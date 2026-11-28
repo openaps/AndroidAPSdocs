@@ -48,7 +48,7 @@ Avaa Autotune-näkymä napauttamalla **Autotune**-kortin **Avaa lisäosa**:
 - Last Run is a link that recover your latest valid calculation. If you didn't launch Autotune on current day, or if previous results was removed with a modification of calculation parameter above, then you can recover parameters and results of the latest successful run.
 - Warning show you for example some information about selected profile (if you have several IC values or several ISF values)
   - Note: Autotune calculation works with only a single IC and a single ISF value. There is currently no existing Autotune algorithm to tune a circadian IC or circadian ISF. If your input profile  has several values, you can see in warning section the average value taken into account to tune your profile.
-- Check Input Profile button open the Profile Viewer to allow you a quick verification of your profile (Units, IC, ISF, basal and target)
+- Tarkista lähtöprofiili -painike avaa Profile Viewer -näkymän, jossa voit nopeasti tarkistaa profiilisi (yksiköt, IC, ISF, basaali ja tavoite)
   - Note: Autotune will only tune your IC (single value), ISF (single value) and basal (with circadian variation). Units and target will remain unchanged in output profile.
 
 - ”Suorita Autotune” käynnistää Autotune-laskennan valitulla profiililla ja valitulla datapäivien määrällä
@@ -126,7 +126,7 @@ Avaa Autotune-näkymä napauttamalla **Autotune**-kortin **Avaa lisäosa**:
 - **Luokittele UAM basaaliksi** (oletuksena pois): Tämä asetus on tarkoitettu käyttäjille, jotka käyttävät AAPS:ää syöttämättä lainkaan hiilihydraatteja (Full UAM). It will prevent (when Off) to categorize UAM as basal.
   - Note: if you have at least one hour of Carbs absorption detected during one day, then all data categorized as "UAM" will be categorized as basal, whatever this setting (On or Off)
 - **Säätöpäivien oletusmäärä** (oletus 5): Tällä asetuksella voit määrittää oletusarvon. Aina kun valitset Autotune-lisäosassa uuden profiilin, **Tietojen päivien määrä** korvataan tällä oletusarvolla
-- **Use circadian IC/ISF** (default Off): see [Circadian IC or ISF profile](#autotune-circadian-ic-or-isf-profile) below.
+- **Käytä vuorokausirytmin mukaista IC/ISF:ää** (oletus pois): katso alempaa kohta [Vuorokausivaihteleva IC- tai ISF-profiili](#autotune-circadian-ic-or-isf-profile).
 
 (autotune-other-settings)=
 ### Other settings
@@ -143,7 +143,7 @@ Avaa Autotune-näkymä napauttamalla **Autotune**-kortin **Avaa lisäosa**:
 
 ### Circadian IC or ISF profile
 
-- If you have important variation of IC and/or you ISF in your profile, and you fully trust in your circadian time and variation, then you can enable **Use circadian IC/ISF** (called "Apply average result in circadian IC/ISF" in older versions)
+- Jos profiilisi IC- ja/tai ISF-arvoissa on suurta vaihtelua ja luotat täysin vuorokausirytmisi ajoitukseen ja vaihteluun, voit ottaa käyttöön asetuksen **Käytä vuorokausirytmin mukaista IC/ISF:ää** (vanhemmissa versioissa ”Apply average result in circadian IC/ISF”)
 
   - Note that Autotune calculation will always be done with a single value, and circadian variation will not be tuned by Autotune. This setting only apply average variation calculated for IC and/or ISF on your circadian values
 
