@@ -39,7 +39,7 @@ If none of the links solve your problem, see [Where can I get help](WhereCanIGet
 * [Profile: "Basal rate is not compatible with the current pump"](#your-aaps-profile-basal-not-compatible)
 * [Pump: "Data is coming from different pump"](#config-builder-wrong-pump-data)
 * [Nightscout Client](TroubleshootingNsClient.md)
-* **"AAPS settings cannot be read"** at start: the settings are encrypted with a key that Android keeps for **AAPS**, and that key does not open them any more, for example after the key store of the phone was reset. While this screen is shown, **AAPS** is not running and does not control the pump. Tap **Retry**: it closes and restarts **AAPS**. If that does not help, restart the phone. Use **Start fresh** only when nothing else helps: it sets the unreadable settings file aside (it is renamed and kept) and starts **AAPS** with empty settings. Then import your last [settings export](../Maintenance/ExportImportSettings.md).
+* **”AAPS-asetuksia ei voi lukea”** käynnistyksessä: asetukset on salattu avaimella, jota Android säilyttää **AAPS**:ää varten, eikä tämä avain enää avaa niitä, esimerkiksi sen jälkeen, kun puhelimen keystore on nollattu. While this screen is shown, **AAPS** is not running and does not control the pump. Napauta **Yritä uudelleen**: se sulkee **AAPS**:n ja käynnistää sen uudelleen. If that does not help, restart the phone. Käytä **Aloita alusta** -vaihtoehtoa vain, kun mikään muu ei auta: se siirtää lukukelvottoman asetustiedoston sivuun (se nimetään uudelleen ja säilytetään) ja käynnistää **AAPS**:n tyhjillä asetuksilla. Then import your last [settings export](../Maintenance/ExportImportSettings.md).
 
 ### Usage
 
@@ -64,7 +64,7 @@ For known issues with Bluetooth connections, dropouts of pump/pods, or activatio
 
 ### Battery optimization
 
-**AAPS** can help you find the right settings for your phone: open the **menu** (☰) > **About** and tap **Don't kill my app?**. It opens the instructions for your phone brand on [Don't kill my app](https://dontkillmyapp.com/). The [setup wizard](#setup-wizard-bluetooth-battery-optimisation) also asks you to turn off battery optimization for **AAPS** and Bluetooth.
+**AAPS** voi auttaa sinua löytämään puhelimellesi oikeat asetukset: avaa **valikko** (☰) > **Tietoja** ja napauta **Don't kill my app?**. It opens the instructions for your phone brand on [Don't kill my app](https://dontkillmyapp.com/). Myös [ohjattu käyttöönotto](#setup-wizard-bluetooth-battery-optimisation) pyytää sinua poistamaan akun optimoinnin käytöstä **AAPS**:ltä ja Bluetoothilta.
 
 Android has implemented battery saving setting that are enabled by default. These settings automatically suspend/pause applications that are not required for the system to function to help conserve the amount of battery energy used by apps that don't always need to be running.
 
