@@ -1,9 +1,9 @@
-# State of translation for the app and the documentation
+# Κατάσταση μετάφρασης της εφαρμογής και της τεκμηρίωσης
 
 Η κατάσταση ενημερώνεται μία φορά την ώρα και δείχνει μόνο την κατάσταση στο Crowdin.
 
 ```{tip}
-Be careful the percentage of proofreading is always lower than or equal to the percentage of translations but Crowdin shows it on top of the translations.
+Προσοχή: το ποσοστό επιμέλειας είναι πάντα μικρότερο ή ίσο με το ποσοστό μετάφρασης, αλλά το Crowdin το εμφανίζει πάνω από το ποσοστό μετάφρασης.
 Είναι καλύτερο να κοιτάτε μόνο το ποσοστό μετάφρασης, για να δείτε αν υπάρχει δουλειά να γίνει.
 ```
 
