@@ -178,7 +178,7 @@ Useful links to known issues and steps to resolve for Phones
 ## Remote control
 
 * [AAPSClient and remote control (pairing, commands not received)](#client-master-control-troubleshooting)
-* ['Nightscout access token' issues](#remotecontrol-nightscout-access-token)
+* [’Nightscoutin käyttötunniste’ -ongelmat](#remotecontrol-nightscout-access-token)
 * [SMS commands](#SMSCommands-troubleshooting)
 * [Android Auto](#android-auto-troubleshooting)
 
