@@ -131,7 +131,7 @@
 
 Θα πρέπει να βρείτε γιατί παίρνετε διπλά δεδομένα γλυκόζης αίματος:
 
-* Είναι ενεργοποιημένο το Dexcom bridge στον ιστότοπο Nightscout σας; Απενεργοποιήστε το bridge από τον πίνακα διαχείρισης (administration panel) του Nightscout σας: επεξεργαστείτε τη μεταβλητή "enable" και αφαιρέστε από εκεί το "bridge". (For Heroku [details can be found here](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
+* Είναι ενεργοποιημένο το Dexcom bridge στον ιστότοπο Nightscout σας; Απενεργοποιήστε το bridge από τον πίνακα διαχείρισης (administration panel) του Nightscout σας: επεξεργαστείτε τη μεταβλητή "enable" και αφαιρέστε από εκεί το "bridge". (Για το Heroku [λεπτομέρειες θα βρείτε εδώ](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
 * Στέλνουν πολλές πηγές τις τιμές BG σας στο Nightscout; Αν χρησιμοποιείτε την εφαρμογή BYODA, ενεργοποιήστε την αποστολή στο **AAPS**, αλλά μην την ενεργοποιήσετε στο xDrip, αν το χρησιμοποιείτε.
 * Έχετε ακόλουθους (followers) που λαμβάνουν τις τιμές BG σας αλλά τις στέλνουν και ξανά στον ιστότοπο Nightscout σας;
 * Τελευταία λύση: Στις [ρυθμίσεις του NSClient](#Preferences-nsclient), επιλέξτε τις ρυθμίσεις Συγχρονισμού και απενεργοποιήστε την επιλογή "Λήψη δεδομένων CGM από το NS".
@@ -247,7 +247,7 @@
 
 Αν ξεπεραστεί το κρίσιμο όριο, οι τιμές εμφανίζονται με κόκκινο χρώμα.
 
-The age is always shown in its short form, whatever the screen size: *4h* on the first day, *3d4h* later.
+Η ηλικία εμφανίζεται πάντα στη σύντομη μορφή της, όποιο κι αν είναι το μέγεθος της οθόνης: *4h* την πρώτη ημέρα, *3d4h* αργότερα.
 
 Τα όρια αλλάζουν από το μικρό εικονίδιο **Ρυθμίσεις** που εμφανίζεται όταν η γραμμή κατάστασης είναι **ανοιγμένη** (βέλος δεξιά) — δείτε [Ενδείξεις κατάστασης](#Preferences-status-lights).
 
@@ -308,11 +308,11 @@ The age is always shown in its short form, whatever the screen size: *4h* on the
 
 (aaps-screens-graph-clock-change)=
 
-#### Clock changes
+#### Αλλαγές ώρας
 
-When the clock of the phone jumped, at a daylight saving change or in a new time zone, a dashed vertical line marks that moment in the BG graph, with a small clock icon at its foot. The same dashed line runs through the [additional graphs](#aaps-screens-additional-graphs) below.
+Όταν το ρολόι του τηλεφώνου άλλαξε απότομα, σε αλλαγή θερινής ώρας ή σε νέα ζώνη ώρας, μια διακεκομμένη κάθετη γραμμή δείχνει αυτή τη στιγμή στο γράφημα BG, με ένα μικρό εικονίδιο ρολογιού στη βάση της. Η ίδια διακεκομμένη γραμμή περνά και από τα [πρόσθετα γραφήματα](#aaps-screens-additional-graphs) παρακάτω.
 
-![The clock-change marker: a dashed line with a clock icon, next to the now line](../images/main/graph_clock_change.png)
+![Η ένδειξη αλλαγής ώρας: μια διακεκομμένη γραμμή με εικονίδιο ρολογιού, δίπλα στη γραμμή του τώρα](../images/main/graph_clock_change.png)
 
 (AapsScreens-activate-optional-information)=
 
@@ -342,7 +342,7 @@ When the clock of the phone jumped, at a daylight saving change or in a new time
 
 Όταν δύο προβλέψεις δίνουν τις ίδιες τιμές, οι τελείες τους επικαλύπτονται και βλέπετε μόνο ένα από τα χρώματα (για παράδειγμα, UAM πάνω από IOB όταν η BG είναι σταθερή).
 
-* **COB** line (orange): [carbs on board](CobCalculation.md) (orange is used throughout AAPS for COB and carbs)
+* Γραμμή **COB** (πορτοκαλί): [ενεργοί υδατάνθρακες](CobCalculation.md) (το πορτοκαλί χρησιμοποιείται σε όλο το AAPS για COB και υδατάνθρακες)
     
     Αυτή η γραμμή πρόβλεψης δείχνει πού θα πάει η BG σας (όχι το ίδιο το COB!) με βάση τις τρέχουσες ρυθμίσεις του **Προφίλ**, αν οι αποκλίσεις λόγω απορρόφησης υδατανθράκων μείνουν σταθερές. Αυτή η γραμμή εμφανίζεται μόνο εάν υπάρχουν γνωστοί Ενεργοί Υδατάνθρακες.
 
@@ -364,7 +364,7 @@ When the clock of the phone jumped, at a daylight saving change or in a new time
 
 * Γραμμή **aCOB** (απαλή, διάφανη πορτοκαλί): επιταχυμένη απορρόφηση υδατανθράκων
     
-    Similar to COB, but assuming a static 10 mg/dL/5m (0.555 mmol/L/5m) carb absorption rate. Έχει καταργηθεί και έχει περιορισμένη χρησιμότητα.
+    Παρόμοια με το COB, αλλά υποθέτει σταθερό ρυθμό απορρόφησης υδατανθράκων 10 mg/dl/5m (0,555 mmol/l/5m). Έχει καταργηθεί και έχει περιορισμένη χρησιμότητα.
     
     *Αυτή η γραμμή εμφανίζεται μόνο όταν χρησιμοποιείται ο παλαιότερος αλγόριθμος [AMA](#Config-Builder-aps).*
 
@@ -422,9 +422,9 @@ When the clock of the phone jumped, at a daylight saving change or in a new time
 
 Οι περισσότεροι χρήστες βρίσκουν αρκετή την παρακάτω διαμόρφωση πρόσθετων γραφημάτων:
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* Γράφημα 1 με IOB, BAS
+* Γράφημα 2 με COB, Αλλαγή ευαισθησίας
+* Γράφημα 3 με Αποκλίσεις και BGI.
 
 #### Απόλυτη ινσουλίνη (ABS)
 
@@ -470,7 +470,7 @@ When the clock of the phone jumped, at a daylight saving change or in a new time
 
 Αυτά τα δεδομένα μπορεί να είναι διαθέσιμα όταν χρησιμοποιείτε ένα [έξυπνο ρολόι Wear OS](../WearOS/WearOsSmartwatch.md). Ενεργοποιήστε τα στην εφαρμογή Wear του **AAPS** και δώστε άδεια για τα δεδομένα υγείας.
 
-Steps are drawn as columns, and the heart rate as a curved line that breaks where the watch sent no data.
+Τα βήματα σχεδιάζονται ως στήλες και ο καρδιακός ρυθμός ως καμπύλη γραμμή, που διακόπτεται εκεί όπου το ρολόι δεν έστειλε δεδομένα.
 
 #### Αποκλίσεις (DEV)
 
@@ -486,7 +486,7 @@ Steps are drawn as columns, and the heart rate as a curved line that breaks wher
 
 ![Αποκλίσεις και BGI](../images/main/graph_dev_bgi.png)
 
-Είναι καλός συνδυασμός να εμφανίζετε αυτή τη γραμμή μαζί με τις μπάρες αποκλίσεων. They share the same scale, but it is a different one than the other optional data, so it is a good idea to display them on a separate graph, as shown above. Η σύγκριση της γραμμής BGI με τις μπάρες αποκλίσεων είναι ένας ακόμη τρόπος να καταλάβετε πώς αλλάζει η **BG**. Εδώ, τη στιγμή που σημειώνεται με **1**, οι μπάρες αποκλίσεων είναι πολύ πάνω από τη γραμμή BGI: η BG ανεβαίνει περισσότερο από όσο εξηγεί μόνο η δράση της ινσουλίνης (για παράδειγμα μετά από υδατάνθρακες). Τη στιγμή που σημειώνεται με **2**, οι μπάρες αποκλίσεων είναι κάτω από το μηδέν (κόκκινες): η BG είναι χαμηλότερη από ό,τι περίμενε ο αλγόριθμος.
+Είναι καλός συνδυασμός να εμφανίζετε αυτή τη γραμμή μαζί με τις μπάρες αποκλίσεων. Έχουν την ίδια κλίμακα, αλλά διαφορετική από τα άλλα προαιρετικά δεδομένα, γι' αυτό είναι καλή ιδέα να τα εμφανίζετε σε ξεχωριστό γράφημα, όπως φαίνεται παραπάνω. Η σύγκριση της γραμμής BGI με τις μπάρες αποκλίσεων είναι ένας ακόμη τρόπος να καταλάβετε πώς αλλάζει η **BG**. Εδώ, τη στιγμή που σημειώνεται με **1**, οι μπάρες αποκλίσεων είναι πολύ πάνω από τη γραμμή BGI: η BG ανεβαίνει περισσότερο από όσο εξηγεί μόνο η δράση της ινσουλίνης (για παράδειγμα μετά από υδατάνθρακες). Τη στιγμή που σημειώνεται με **2**, οι μπάρες αποκλίσεων είναι κάτω από το μηδέν (κόκκινες): η BG είναι χαμηλότερη από ό,τι περίμενε ο αλγόριθμος.
 
 ### Ενότητα F - Γραμμή εργαλείων QuickLaunch
 
@@ -508,13 +508,13 @@ Steps are drawn as columns, and the heart rate as a curved line that breaks wher
 
 Αν ενεργοποιήσετε το **Εκκίνηση Τρώω σύντομα ΤΤ**, μπορείτε να ξεκινήσετε αυτόματα τον [προσωρινό στόχο «Γεύμα Σύντομα»](#TempTargets-eating-soon-temp-target).
 
-If you do not want to bolus through the pump but record an insulin amount (i.e. insulin given by pen) enable "**Bolus will be recorded only (not delivered by pump)**". Μια πρόσθετη γραμμή **Χρόνος**, ρυθμισμένη στο **Τώρα**, σας επιτρέπει να καταγράψετε μια ένεση ινσουλίνης που έγινε στο παρελθόν: χρησιμοποιήστε **-** / **+** για να την αλλάξετε, ή πατήστε το βέλος για να γράψετε τα λεπτά ή να επιλέξετε ημερομηνία και ώρα.
+Αν δεν θέλετε να κάνετε bolus μέσω της αντλίας αλλά μόνο να καταγράψετε μια ποσότητα ινσουλίνης (π.χ. ινσουλίνη από πένα), ενεργοποιήστε το "**Το Bolus μόνο θα καταγραφεί (δε θα χορηγηθεί από την αντλία)**". Μια πρόσθετη γραμμή **Χρόνος**, ρυθμισμένη στο **Τώρα**, σας επιτρέπει να καταγράψετε μια ένεση ινσουλίνης που έγινε στο παρελθόν: χρησιμοποιήστε **-** / **+** για να την αλλάξετε, ή πατήστε το βέλος για να γράψετε τα λεπτά ή να επιλέξετε ημερομηνία και ώρα.
 
 ![Η γραμμή Χρόνος, κλειστή](../images/v4/Screens/insulin_dialog_record_only_time.png) ![Η γραμμή Χρόνος, ανοιγμένη με το βέλος](../images/v4/Screens/insulin_dialog_time_open.png)
 
 Μπορείτε να χρησιμοποιήσετε τα κουμπιά **+0.5 / +1.0 / +2.0** για να αυξήσετε γρήγορα την ποσότητα ινσουλίνης. Οι τιμές των βημάτων αλλάζουν στις [ρυθμίσεις του Οδηγού Bolus](#Preferences-deliver-this-part-of-bolus-wizard-result).
 
-Ο διάλογος ινσουλίνης μπορεί να χρησιμοποιηθεί και όταν η αντλία είναι σε αναστολή ή αποσυνδεδεμένη, π.χ. για να καταγράψετε ινσουλίνη που κάνατε με πένα. In this case, "**Bolus will be recorded only (not delivered by pump)**" is forced on (shown in red) and additional fields appear to select the insulin type and a **Time** offset for an injection made in the past:
+Ο διάλογος ινσουλίνης μπορεί να χρησιμοποιηθεί και όταν η αντλία είναι σε αναστολή ή αποσυνδεδεμένη, π.χ. για να καταγράψετε ινσουλίνη που κάνατε με πένα. Σε αυτή την περίπτωση, το "**Το Bolus μόνο θα καταγραφεί (δε θα χορηγηθεί από την αντλία)**" είναι υποχρεωτικά ενεργό (εμφανίζεται με κόκκινο) και εμφανίζονται πρόσθετα πεδία για να επιλέξετε τον τύπο ινσουλίνης και μια μετατόπιση **Χρόνος** για ένεση που έγινε στο παρελθόν:
 
 ![Διάλογος ινσουλίνης με την αντλία αποσυνδεδεμένη](../images/main/insulin_dialog_pump_disconnected.png)
 
@@ -528,7 +528,7 @@ If you do not want to bolus through the pump but record an insulin amount (i.e. 
 
 **Χρόνος υδατανθράκων**: Πότε θα φάτε / πότε φάγατε τους υδατάνθρακες.
 
-**Duration**: To be used for ["extended carbs"](ExtendedCarbs.md). Αυτή η γραμμή είναι κλειστή, ώστε να μη γράψετε κατά λάθος τα γραμμάρια σε αυτήν: χρησιμοποιήστε **-** / **+** για να την αλλάξετε, ή πατήστε το βέλος για να την ανοίξετε και να γράψετε μια τιμή.
+**Διάρκεια**: Χρησιμοποιείται για [«εκτεταμένους υδατάνθρακες»](ExtendedCarbs.md). Αυτή η γραμμή είναι κλειστή, ώστε να μη γράψετε κατά λάθος τα γραμμάρια σε αυτήν: χρησιμοποιήστε **-** / **+** για να την αλλάξετε, ή πατήστε το βέλος για να την ανοίξετε και να γράψετε μια τιμή.
 
 Μπορείτε να χρησιμοποιήσετε τα κουμπιά **+5 / +10 / +20** για να αυξήσετε γρήγορα την ποσότητα υδατανθράκων.
 
@@ -620,20 +620,20 @@ If you do not want to bolus through the pump but record an insulin amount (i.e. 
 
 ![Ορισμός ειδοποίησης για μελλοντικούς υδατάνθρακες](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-The reminder starts when the bolus has been delivered. While it runs, a **Time to eat** bar on the main screen counts down, with **Stop** and **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Besides **Silence alarm** (the screen stays open) and **Silence and close**, the alarm screen offers **+5 min**, which starts a new five-minute wait. Once it has rung, the bar reads *The time is up* with **+5 min** and **Dismiss**; **Silence and close** removes the bar too. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
+Η υπενθύμιση ξεκινά όταν το bolus έχει χορηγηθεί. Όσο τρέχει, μια μπάρα **Ώρα για φαγητό** στην κύρια οθόνη μετρά αντίστροφα, με **Διακοπή** και **+5 λεπ.**. Το **+5 λεπ.** μεταθέτει το τέλος της αναμονής πέντε λεπτά αργότερα και η μπάρα δείχνει τη συνολική αναμονή. Όταν έρθει η ώρα, η υπενθύμιση χτυπά με τον δικό της ήχο, ένα απαλό χρονόμετρο κουζίνας. Εκτός από τα **Σίγαση συναγερμού** (η οθόνη μένει ανοιχτή) και **Σίγαση και κλείσιμο**, η οθόνη συναγερμού έχει και το **+5 λεπ.**, που ξεκινά μια νέα αναμονή πέντε λεπτών. Αφού χτυπήσει, η μπάρα γράφει *Ο χρόνος τελείωσε* με **+5 λεπ.** και **Παράβλεψη**· το **Σίγαση και κλείσιμο** αφαιρεί και τη μπάρα. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. Η μπάρα και ο συναγερμός εμφανίζονται επίσης στο **AAPSClient** και στο [ρολόι](#WearOsSmartwatch-wizard-carb-time). Η υπενθύμιση δεν δημιουργεί χρονόμετρο στην εφαρμογή ρολογιού του τηλεφώνου σας. Αν το Android δεν επιτρέπει στο **AAPS** να ορίζει ξυπνητήρια, ο οδηγός σας ζητά να επιτρέψετε τα *Ξυπνητήρια και υπενθυμίσεις* για το **AAPS** στις ρυθμίσεις του Android. Το καμπανάκι δεν εμφανίζεται για χρόνο υδατανθράκων στο παρελθόν.
 
-![The Time to eat bar on the main screen, with +5 min and Stop](../images/main/main_eat_reminder_bar.png)
+![Η μπάρα Ώρα για φαγητό στην κύρια οθόνη, με +5 λεπ. και Διακοπή](../images/main/main_eat_reminder_bar.png)
 
-![The Time to eat alarm screen: +5 min, Silence alarm, Silence and close](../images/main/eat_reminder_alarm.png)
+![Η οθόνη συναγερμού Ώρα για φαγητό: +5 λεπ., Σίγαση συναγερμού, Σίγαση και κλείσιμο](../images/main/eat_reminder_alarm.png)
 
-Το πεδίο **BG** είναι συνήθως ήδη συμπληρωμένο με την τελευταία μέτρηση από το CGM σας. Εάν δεν έχετε λειτουργικό CGM τότε θα είναι κενό. Όταν η μέτρηση είναι πρόσφατη, η γραμμή **BG** μένει κλειστή. The field follows new readings while the wizard is open, until you change it yourself.
+Το πεδίο **BG** είναι συνήθως ήδη συμπληρωμένο με την τελευταία μέτρηση από το CGM σας. Εάν δεν έχετε λειτουργικό CGM τότε θα είναι κενό. Όταν η μέτρηση είναι πρόσφατη, η γραμμή **BG** μένει κλειστή. Το πεδίο ακολουθεί τις νέες μετρήσεις όσο ο οδηγός είναι ανοιχτός, μέχρι να το αλλάξετε εσείς.
 
-Το κουμπί αποτελέσματος στο κάτω μέρος δείχνει το προτεινόμενο bolus· όταν το πατήσετε, ζητά επιβεβαίωση πριν χορηγηθεί οποιαδήποτε ινσουλίνη. While the confirmation is waiting, the loop gives no SMB, so the bolus you confirm is still right. If an SMB is being delivered at that moment, **OK** waits until it has finished.
+Το κουμπί αποτελέσματος στο κάτω μέρος δείχνει το προτεινόμενο bolus· όταν το πατήσετε, ζητά επιβεβαίωση πριν χορηγηθεί οποιαδήποτε ινσουλίνη. Όσο περιμένει η επιβεβαίωση, το κύκλωμα δεν δίνει SMB, ώστε το bolus που επιβεβαιώνετε να είναι ακόμα σωστό. Αν εκείνη τη στιγμή χορηγείται ένα SMB, το **OK** περιμένει μέχρι να τελειώσει.
 
 Καλό είναι να ξέρετε:
 
 * Αν το υπολογισμένο bolus είναι πάνω από το **[Μέγιστο bolus](#Preferences-maximum-bolus)**, μειώνεται στο μέγιστο bolus, και η επιβεβαίωση δείχνει την προειδοποίηση "Ορίστηκε περιορισμός Bolus". Ένας [Γρήγορος Οδηγός](../DailyLifeWithAaps/QuickWizards.md) αντίθετα απορρίπτεται.
-* When the bolus is only recorded (for example while the pump is disconnected), the "**Bolus will be recorded only (not delivered by pump)**" warning stays at the top of the dialog, also when you scroll.
+* Όταν το bolus μόνο καταγράφεται (για παράδειγμα όσο η αντλία είναι αποσυνδεδεμένη), η προειδοποίηση "**Το Bolus μόνο θα καταγραφεί (δε θα χορηγηθεί από την αντλία)**" μένει στο πάνω μέρος του διαλόγου, και όταν κάνετε κύλιση.
 * Ένα bolus που δίνετε χειροκίνητα έχει προτεραιότητα έναντι ενός [SMB](#Open-APS-features-super-micro-bolus-smb) που περιμένει να χορηγηθεί: το SMB ακυρώνεται και το κύκλωμα υπολογίζει ξανά. Αν ένα SMB χορηγείται αυτή τη στιγμή, το bolus σας απορρίπτεται με το μήνυμα "Χορηγείται τώρα ένα SMB. Δοκιμάστε ξανά όταν τελειώσει." Δεν χορηγείται ινσουλίνη, και οι υδατάνθρακες που καταχωρήσατε με αυτό το bolus δεν αποθηκεύονται: περιμένετε λίγο και καταχωρήστε τους ξανά.
 
 (AapsScreens-wrong-cob-detection)=
