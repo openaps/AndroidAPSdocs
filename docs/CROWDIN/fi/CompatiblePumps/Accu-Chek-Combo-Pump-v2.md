@@ -124,7 +124,7 @@ It is very important to make sure that battery optimizations are turned off. AAP
 
 * Napauta pumppunäkymässä **Pariksi yhdistäminen**. **Yhdistä pariksi pumpun kanssa** -näkymä avautuu. Noudata näytön ohjeita ja napauta sitten **Aloita pariksi yhdistäminen**. When Android asks for permission to make the phone visible to other Bluetooth devices, tap **Allow**. Eventually, the Combo shows a 10-digit pairing PIN on its screen, and **AAPS** asks for it. Syötä PIN-koodi kenttään **10-numeroinen PIN**.
 
-  ![The Pair with pump screen with the Start pairing button](../images/combo/combov2-pairing-screen-1.png)
+  ![Yhdistä pariksi pumpun kanssa -näkymä ja Aloita pariksi yhdistäminen -painike](../images/combo/combov2-pairing-screen-1.png)
 
   ![Android asking to make the phone visible to other Bluetooth devices](../images/combo/combov2-pairing-bt-visible-prompt.png)
 
@@ -265,13 +265,13 @@ The driver does its best to connect to the Combo, and uses a couple of tricks to
 
 #### Restore reachability of the pump
 
-* When AAPS reports a **pump unreachable** alarm, first release the keylock and **press any key on the pump** (e.g. "down" button). Heti kun pumpun näyttö on sammunut, napauta **Päivitä** Accu-Chek Combon pumppunäkymässä (**Hallinta** > **Pumppu**). Mostly then the communication works again.
+* Kun AAPS ilmoittaa **Pumppu ei ole tavoitettavissa** -hälytyksestä, avaa ensin näppäinlukko ja **paina mitä tahansa pumpun painiketta** (esim. ”alas”-painiketta). Heti kun pumpun näyttö on sammunut, napauta **Päivitä** Accu-Chek Combon pumppunäkymässä (**Hallinta** > **Pumppu**). Mostly then the communication works again.
 * If that does not help, reboot your smartphone. After the restart, AAPS will be reactivated and a new connection will be established with the pump.
 
-* The tests with different smartphones have shown that certain smartphones trigger the "pump unreachable" error more often than others. See [AAPS Phones](#Phones-list-of-tested-phones) for successfully tested smartphones.
+* Eri älypuhelimilla tehdyt testit ovat osoittaneet, että tietyt älypuhelimet aiheuttavat ”Pumppu ei ole tavoitettavissa” -virheen useammin kuin toiset. See [AAPS Phones](#Phones-list-of-tested-phones) for successfully tested smartphones.
 
 #### Root causes and consequences of frequent communication errors
-* On phones with **low memory** (or **aggressive power-saving** settings), AAPS is often shut down. Tämän huomaa siitä, että päänäkymän hoitopainikkeet (pikatoimintopalkki) eivät näy AAPS:ää avattaessa, koska järjestelmä on vasta käynnistymässä. This can trigger "pump unreachable alarms" at startup. Pumppunäkymän (**Hallinta** > **Pumppu**) **Viimeisin yhteys** -kentästä näet, milloin AAPS viimeksi oli yhteydessä pumppuun.
+* On phones with **low memory** (or **aggressive power-saving** settings), AAPS is often shut down. Tämän huomaa siitä, että päänäkymän hoitopainikkeet (pikatoimintopalkki) eivät näy AAPS:ää avattaessa, koska järjestelmä on vasta käynnistymässä. Tämä voi laukaista käynnistyksen yhteydessä ”Pumppu ei ole tavoitettavissa” -hälytyksiä. Pumppunäkymän (**Hallinta** > **Pumppu**) **Viimeisin yhteys** -kentästä näet, milloin AAPS viimeksi oli yhteydessä pumppuun.
 
 ![No connection to pump](../images/combo/combov2-tips-no-connection-to-pump.png)
 
