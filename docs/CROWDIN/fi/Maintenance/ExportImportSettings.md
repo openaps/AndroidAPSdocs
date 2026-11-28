@@ -79,7 +79,7 @@ Exporting the AAPS settings to file enables you to restore its configuration to 
 
    ![Settings exported message](../images/Maintenance/export_settings_done_local.png)
 
-   ![Cloud export successful message](../images/Maintenance/export_settings_done_cloud.png)
+   ![Ilmoitus ”Pilvivienti onnistui”](../images/Maintenance/export_settings_done_cloud.png)
 
 3. Using the file explorer on your phone (commonly called “Files” or “My Files”) navigate to Internal Storage > AAPS > preferences. Here you will see a copy of all exported preferences files. The file name should be `YYYY-MM-DD_Time_appname.json`. Upload this file to the cloud platform of your choice. Then from the cloud platform, also download a copy to your local computer.
 
@@ -174,7 +174,7 @@ Oletuksena tuonti ei muuta pumppuasetuksiasi: **Kokoonpano**-kohdassa valittu pu
 
 11. Once the file is decrypted, decide what to do with the pump settings. Jos uusi puhelin ottaa käyttöön saman pumpun, valitse **Korvaa myös pumpun asetukset**, jolloin yhdistäminen ja pumppuasetukset tulevat tiedostosta. Leave the box unticked to keep the pump this phone is already paired with. Napauta sitten **Tuo**.
 
-    ![Decrypted settings file with the Also replace pump settings box and the Import button](../images/Maintenance/import_settings_review.png)
+    ![Salauksesta purettu asetustiedosto, jossa on Korvaa myös pumpun asetukset -ruutu ja Tuo-painike](../images/Maintenance/import_settings_review.png)
 
 12. **AAPS** kysyy **Otetaanko tuodut asetukset käyttöön?** ja kertoo, kuinka monta asetusta muuttuu ja, jos jätit ruudun valitsematta, kuinka monta pumppuasetusta säilyy. Mitään ei ole vielä kirjoitettu, joten **Peruuta** jättää puhelimesi täsmälleen ennalleen. Tap **OK** to apply.
 
