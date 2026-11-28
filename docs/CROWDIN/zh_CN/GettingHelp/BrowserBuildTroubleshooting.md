@@ -1,6 +1,6 @@
 (aaps-ci-troubleshooting)=
 
-# Browser build: troubleshooting
+# 浏览器构建：故障排除
 
 ```{note}
 This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
@@ -96,7 +96,7 @@ Right after the repository is created, GitHub may not have read its workflow fil
 
 - **No Download link, or the GitHub app opened**: the GitHub app cannot download builds. Open the build in Chrome as explained in [step 5](#aaps-builder-step5). To stop GitHub links opening in the app: Android **Settings** → **Apps** → **GitHub** → **Open by default** → turn off **Open supported links**.
 
-## AAPS-CI Troubleshooting
+## AAPS-CI 故障排除
 
 (aaps-ci-read-the-logs)=
 ### First: find out what went wrong
@@ -150,32 +150,32 @@ Tap **Re-run jobs**. You can also start a new build from **Run workflow** as usu
 ![Re-run dialog](../images/Building-the-App/CI/aaps_ci_rerun_2.png)
 
 (aaps-ci-preparation-web)=
-### aaps-ci-preparation web page
+### aaps-ci-preparation 网页
   - The preparation page is displayed by a temporary local server (for example Simple Web Server on a computer), which also receives the Google refresh token.
   - If you see the screen below, the local server has stopped or is not reachable.
-  - Close the preparation page, check that the local server is running, then reopen aaps-ci-preparation.html the same way as in Step 2 and complete the remaining steps. This is needed in particular when creating the initial Google connection during setup.
+  - Close the preparation page, check that the local server is running, then reopen aaps-ci-preparation.html the same way as in Step 2 and complete the remaining steps. 在设置过程中首次建立 Google 连接时尤其需要这样做。
 
   ![aaps_ci_html_not_found](../images/Building-the-App/CI/aaps_ci_html_not_found.png)
 
 (aaps-ci-google-token-expired)=
-### Google Refresh Token Expired
-  - Google OAuth2 refresh tokens will expire if not used for 6 months, and may also become invalid under other conditions (e.g., you have changed your Google account password, or manually revoked access). For more details, see the [Google OAuth2 documentation](https://developers.google.com/identity/protocols/oauth2).
+### Google 刷新令牌已过期
+  - Google OAuth2 刷新令牌如果 6 个月未使用就会过期，在其他情况下也可能失效（例如，您更改了 Google 账户密码，或手动撤销了访问权限）。更多详情请参阅 [Google OAuth2 文档](https://developers.google.com/identity/protocols/oauth2)。
   - In the [build log](#aaps-ci-read-the-logs), the step **Retrieving Google Drive access token** fails with `invalid_grant` and `Token has been expired or revoked.`:
 
   ![aaps_ci_token_expired](../images/Building-the-App/CI/aaps_ci_token_expired.png)
 
   - If your build fails due to an expired or revoked Google refresh token, you will need to redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps to obtain a new `GDRIVE_OAUTH2` token, [update the secret](#aaps-ci-update-secret) in your GitHub repository, then [re-run the build](#aaps-ci-rerun).
-  - If the authorization fails again, or Google does not ask for your consent anymore, remove the existing AAPS access from your Google Account first, see [below](#aaps-ci-google-remove-access).
+  - 如果授权再次失败，或者 Google 不再请求您的同意，请先从您的 Google 账户中删除现有的 AAPS 访问权限，请参阅[下文](#aaps-ci-google-remove-access)。
 
 (aaps-ci-google-remove-access)=
-### Remove AAPS Access From Your Google Account And Restart The Authorization
-  - If the Google Drive authorization keeps failing, or you want to start again from a clean state, first remove the access you previously gave to AAPS, then redo the authorization.
-  - On your phone, open [https://myaccount.google.com](https://myaccount.google.com), tap **Security**, scroll down to **Your connections to third-party apps & services** and open the list of linked apps. You can also go directly to [https://myaccount.google.com/connections](https://myaccount.google.com/connections).
-  - Tap **AAPS** in the list.
+### 从您的 Google 账户中删除 AAPS 的访问权限并重新开始授权
+  - 如果 Google Drive 授权一直失败，或者您想从干净的状态重新开始，请先删除您之前授予 AAPS 的访问权限，然后重新进行授权。
+  - 在手机上打开 [https://myaccount.google.com](https://myaccount.google.com)，点击**安全性**，向下滚动到**您与第三方应用和服务之间的关联**（Your connections to third-party apps & services），然后打开已关联应用的列表。您也可以直接打开 [https://myaccount.google.com/connections](https://myaccount.google.com/connections)。
+  - 点击列表中的 **AAPS**。
 
   ![aaps_ci_google_access_1](../images/Building-the-App/CI/aaps_ci_google_access_1.png)
 
-  - The page shows the access you gave to AAPS (the Google Drive files used with the app). Tap **Delete all** to remove the connection, or tap **See details** to review it first.
+  - 该页面显示您授予 AAPS 的访问权限（与该应用一起使用的 Google Drive 文件）。点击**全部删除**（Delete all）删除该关联，或者先点击**查看详情**（See details）查看。
 
   ![aaps_ci_google_access_2](../images/Building-the-App/CI/aaps_ci_google_access_2.png)
 
@@ -187,11 +187,11 @@ Tap **Re-run jobs**. You can also start a new build from **Run workflow** as usu
 
   ![aaps_ci_google_access_4](../images/Building-the-App/CI/aaps_ci_google_access_4_confirm.png)
 
-  - Google confirms that AAPS no longer has access. AAPS no longer appears in the list of linked apps.
+  - Google confirms that AAPS no longer has access. AAPS 不再出现在已关联应用的列表中。
 
   ![aaps_ci_google_access_5](../images/Building-the-App/CI/aaps_ci_google_access_5_removed.png)
 
-  - Now restart the authorization cleanly: close **both** the preparation page and the file manager app, reopen aaps-ci-preparation.html from the file manager and redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps. Google will ask you to grant access again and the page will provide a new `GDRIVE_OAUTH2` token.
+  - 现在干净地重新开始授权：关闭准备页面和文件管理器应用（**两者都要**关闭），从文件管理器重新打开 aaps-ci-preparation.html，然后重新完成 [Google Drive 授权](#aaps-ci-google-drive-auth)步骤。 Google 会再次请求您授予访问权限，页面会提供一个新的 `GDRIVE_OAUTH2` 令牌。
   - [Update the `GDRIVE_OAUTH2` secret](#aaps-ci-update-secret) in your GitHub repository with the new token, then [re-run the build](#aaps-ci-rerun).
 
 (aaps-ci-disable-software)=
@@ -199,16 +199,16 @@ Tap **Re-run jobs**. You can also start a new build from **Run workflow** as usu
   - Disable any VPN or security app (firewall, antimalware,...) on the phone before trying to get the OAuth key.
 
 (aaps-ci-actions-permission)=
-### Check GitHub Actions Permission Settings
-  - Make sure GitHub Actions policies are set to “Allow all actions and reusable workflows” (Settings → Actions → General). If you change it, press **Save** below the options.
+### 检查 GitHub Actions 权限设置
+  - 请确保 GitHub Actions 策略设置为“Allow all actions and reusable workflows”（允许所有操作和可重复使用的工作流）（Settings → Actions → General）。 If you change it, press **Save** below the options.
 
   ![aaps_ci_actions_permission](../images/Building-the-App/CI/aaps-ci-actions-permission.png)
 
 `actions/checkout@v4` and `actions/setup-java@v4` are not allowed to be used in `xxxxx/AndroidAPS`. Actions in this workflow must be: within a repository owned by `xxxxx`
 
 (aaps-ci-workflow-permissions)=
-### Check GitHub Workflow Permissions Settings
-  - If the build fails immediately with an "Invalid workflow file" error similar to the one below, the default workflow permissions of your repository are too restrictive:
+### 检查 GitHub 工作流权限设置
+  - 如果构建立即失败，并出现与下面类似的“Invalid workflow file”（无效的工作流文件）错误，说明您的仓库的默认工作流权限限制太严格：
 
 ```
 Invalid workflow file
@@ -217,7 +217,7 @@ Error calling workflow 'xxxxx/AndroidAPS/.github/workflows/cleanup-workflow-runs
 The nested job 'cleanup' is requesting 'actions: write', but is only allowed 'actions: none'.
 ```
 
-  - Make sure Workflow permissions are set to “Read and write permissions” (Settings → Actions → General → Workflow permissions), then save and re-run the build workflow.
+  - 请确保 Workflow permissions 设置为“Read and write permissions”（读写权限）（Settings → Actions → General → Workflow permissions），然后保存并重新运行构建工作流。
 
   ![aaps_ci_workflow_permissions](../images/Building-the-App/CI/aaps-ci-workflow-permissions.jpg)
 
@@ -232,4 +232,4 @@ The nested job 'cleanup' is requesting 'actions: write', but is only allowed 'ac
   ![Password entered with an added backslash](../images/Building-the-App/CI/aaps_ci_password_escaped.png)
 
   - If the build still fails when signing the APK although your password is correct, and the password contains `$`, a backtick, `"` or `\`, the workflow file in your fork is older than September 2026 and still parses these characters. [Sync your fork](#Update-to-new-version-update-your-repo) with the latest dev, then re-run the build workflow.
-  - The vertical bar `|` is a special case. The preparation page of [Option 1](#aaps-ci-option1) combines the keystore, passwords and alias into one `KEYSTORE_SET` secret separated by `|`, and the workflow splits it on that character. The password generated by the preparation page contains only letters and digits, so this cannot happen with Option 1. It can only happen if you assembled a `KEYSTORE_SET` secret yourself from a password containing `|`. In that case, delete `KEYSTORE_SET` and enter the separate secrets of [Option 2](#aaps-ci-option2) instead.
+  - 竖线 `|` 是一个特殊情况。[选项 1](#aaps-ci-option1) 的准备页面会把密钥库、密码和别名合并成一个 `KEYSTORE_SET` secret，用 `|` 分隔，工作流再按这个字符把它拆开。准备页面生成的密码只包含字母和数字，所以使用选项 1 时不会出现这个问题。只有当您自己用包含 `|` 的密码组合出 `KEYSTORE_SET` secret 时，才会出现这个问题。这种情况下，请删除 `KEYSTORE_SET`，改为输入[选项 2](#aaps-ci-option2) 中的各个单独的 secret。
