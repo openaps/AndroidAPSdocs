@@ -5,7 +5,7 @@
 ```{admonition} Accu-Chek Combo is being phased out
 :class: note
 
-Roche is withdrawing from the insulin pump market to refocus its diabetes portfolio on the Accu-Chek SmartGuide CGM. It has communicated the end of sales of both the Accu-Chek Combo and Accu-Chek Insight pumps; its remaining Accu-Chek Solo micropump is also being wound down (last deliveries in Germany at the end of 2025). The change is being rolled out by region, starting in Germany, with other European markets expected to follow. If you rely on this pump, plan ahead for a transition to a supported pump.
+Roche is withdrawing from the insulin pump market to refocus its diabetes portfolio on the Accu-Chek SmartGuide CGM. 罗氏已宣布停止销售 Accu-Chek Combo 和 Accu-Chek Insight 两款泵；剩下的 Accu-Chek Solo 微型泵也在逐步停用（德国的最后供货在 2025 年底）。这一变化按地区推行，从德国开始，其他欧洲市场预计随后跟进。如果您依赖这款泵，请提前计划换用一款受支持的泵。
 ```
 
 ```{contents} Table of contents
@@ -15,8 +15,8 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
 
 ## AAPS支持的胰岛素泵功能
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* Automatic DST and timezone handling.
+* 通过手机自带的蓝牙与 **AAPS** 通讯，不需要额外的通讯设备。
+* 自动处理夏令时（DST）和时区。
 
 ## 硬件和软件要求
 
@@ -25,7 +25,7 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
 * A compatible phone running Android 12 or newer. 详情请参阅[版本说明](#maintenance-android-version-aaps-version)。
 * The **AAPS** app installed on your phone.
 
-某些手机可能比其他手机表现更好，这取决于其蓝牙支持的质量以及是否具有额外且非常激进的省电逻辑。手机列表详见[AAPS Phones](#Phones-list-of-tested-phones)文档。请注意，这并非完整列表，仅反映用户个人使用体验。我们鼓励您分享使用体验，以此帮助他人（这些项目的核心理念正是薪火相传）。
+某些手机可能比其他手机表现更好，这取决于其蓝牙支持的质量以及是否具有额外且非常激进的省电逻辑。手机列表详见[手机](#Phones-list-of-tested-phones)页面。请注意，这并非完整列表，仅反映用户个人使用体验。我们鼓励您分享使用体验，以此帮助他人（这些项目的核心理念正是薪火相传）。
 
 (combov2-before-you-begin)=
 ## 在您开始前
@@ -38,11 +38,11 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
 * 仅支持一个基础率配置文件（第一个配置文件）。
 * The lowest basal rate in your **Profile** is 0.05 U/h. **AAPS** refuses a **Profile** with a lower rate. The Combo rounds basal rates to its own steps (0.01 U/h below 1 U/h, 0.05 U/h up to 10 U/h, 0.1 U/h above). **AAPS** uses the rates the pump really gives.
 * Temporary basal rates are limited to 500% of the current basal rate. **AAPS** takes this limit into account.
-* 若当前泵上激活的配置文件不是1号配置文件，循环功能将被禁用。 This continues until profile no. 1 is made the active one; when that is done, the next time AAPS connects (either on its own after a while or because you tap **Refresh** on the Accu-Chek Combo pump screen), it will notice that profile no. 1 is the current one, and enable the loop again.
-* 若循环系统请求取消正在运行的临时基础率，Combo泵将改为设置15分钟90%或110%的临时基础率替代。这是因为直接取消临时基础率会触发泵体警报并伴随强烈震动，且该震动功能无法关闭。
+* 若当前泵上激活的配置文件不是 1 号配置文件，闭环将被禁用。 This continues until profile no. 1 is made the active one; when that is done, the next time AAPS connects (either on its own after a while or because you tap **Refresh** on the Accu-Chek Combo pump screen), it will notice that profile no. 1 is the current one, and enable the loop again.
+* 若闭环请求取消正在运行的临时基础率，Combo 泵将改为设置 15 分钟 90% 或 110% 的临时基础率。这是因为直接取消临时基础率会触发泵体警报并伴随强烈震动，且该震动功能无法关闭。
 * 蓝牙连接稳定性因手机型号而异，可能导致"无法连接泵体"警报，此时将完全无法建立与泵的连接。 If that error occurs, make sure Bluetooth is enabled, tap **Refresh** on the pump screen (**Manage** > **Pump**) to see if this was caused by an intermittent issue and if still no connection is established, reboot the phone which should usually fix this.
 * There is another issue where a restart doesn't help but a button on the pump must be pressed (which resets the pump's Bluetooth stack), before the pump accepts connections from the phone again.
-* 应避免在泵体上直接设置临时基础率，因循环系统已接管临时基础率控制权。检测泵上新设置的临时基础率最长可能需要20分钟，且其效果仅从被检测到的那一刻起计算，因此在最坏情况下，可能有20分钟的临时基础率未被计入活性胰岛素量。
+* 应避免在泵上直接设置临时基础率，因为闭环会接管临时基础率的控制。检测泵上新设置的临时基础率最长可能需要20分钟，且其效果仅从被检测到的那一刻起计算，因此在最坏情况下，可能有20分钟的临时基础率未被计入活性胰岛素量。
 
 The driver is currently written to support the following languages on the Combo. （此设置与AAPS应用语言无关——特指Combo泵液晶屏显示的语言。）
 
@@ -73,7 +73,7 @@ The driver is currently written to support the following languages on the Combo.
 
 ## 手机设置
 
-务必确保已关闭电池优化功能。 AAPS已自动检测是否受电池优化影响，并在界面中提示要求关闭该功能。但在现代安卓手机上，蓝牙_本身_就是一个应用（系统应用）。通常，该"蓝牙应用"_默认启用电池优化功能_。这将导致手机为省电终止蓝牙应用时，蓝牙功能可能停止响应。这意味着必须在蓝牙系统应用的设置中同时关闭电池优化功能。遗憾的是，不同手机查找该蓝牙系统应用的方式各不相同。在原生安卓系统中，请前往设置 -> 应用 -> 查看全部N个应用（N代表您手机上的应用总数）。然后点击右上角菜单，选择"显示系统应用"或"全部应用"。现在，在展开的应用列表中查找"蓝牙"应用。选择该应用后，在其"应用信息"界面点击"电池"选项。在此界面关闭电池优化功能（有时称为"电池用量"）。
+务必确保已关闭电池优化功能。 AAPS已自动检测是否受电池优化影响，并在界面中提示要求关闭该功能。但在现代安卓手机上，蓝牙_本身_就是一个应用（系统应用）。通常，该"蓝牙应用"_默认启用电池优化功能_。这将导致手机为省电终止蓝牙应用时，蓝牙功能可能停止响应。这意味着必须在蓝牙系统应用的设置中同时关闭电池优化功能。遗憾的是，不同手机查找该蓝牙系统应用的方式各不相同。在原生 Android 系统中，请前往设置 -> 应用 -> 查看全部 N 个应用（N 代表您手机上的应用总数）。然后点击右上角菜单，选择"显示系统应用"或"全部应用"。现在，在展开的应用列表中查找"蓝牙"应用。选择该应用后，在其"应用信息"界面点击"电池"选项。在此界面关闭电池优化功能（有时称为"电池用量"）。
 
 ## Combo 设置
 
@@ -90,19 +90,19 @@ The driver is currently written to support the following languages on the Combo.
 
   - **推荐设置**（截图中蓝色标记部分）
 
-     * 请按需设置药筒低量警报
+     * 请按需设置储药器低量警报
      * 请根据治疗方案设置最大单次大剂量值，以防软件漏洞风险
      * 同理，请设置临时基础率最长持续时间作为安全防护。请至少允许3小时，因为"断开泵体3小时"的选项会设置3小时0%输注率。
      * 启用泵体按键锁功能以防止通过泵体直接输注大剂量，特别是当泵体之前使用过且用户已养成快速输注习惯时。
      * 将屏幕超时和菜单超时分别设为最小值5.5和5。这能让AAPS更快从错误状态恢复，并减少此类错误发生时可能产生的振动次数。
 
-  ![Screenshot of user menu settings](../images/combo/combo-menu-settings.png)
+  ![用户菜单设置截图](../images/combo/combo-menu-settings.png)
 
-  ![Screenshot of TBR settings](../images/combo/combo-tbr-settings.png)
+  ![临时基础率设置截图](../images/combo/combo-tbr-settings.png)
 
-  ![Screenshot of bolus settings](../images/combo/combo-bolus-settings.png)
+  ![大剂量设置截图](../images/combo/combo-bolus-settings.png)
 
-  ![Screenshot of bolus settings](../images/combo/combo-insulin-settings.png)
+  ![胰岛素储药器设置截图](../images/combo/combo-insulin-settings.png)
 
 ## 激活驱动程序并与Combo配对
 
@@ -132,15 +132,15 @@ The driver is currently written to support the following languages on the Combo.
 
   The next pictures are from an older **AAPS** version. The steps and texts are the same, but the screens look slightly different.
 
-  ![Screenshot of Combo Pairing UI 3](../images/combo/combov2-pairing-screen-3.png)
+  ![Combo 配对界面截图 3](../images/combo/combov2-pairing-screen-3.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-4.png)
+  ![Combo 配对界面截图 4](../images/combo/combov2-pairing-screen-4.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-5.png)
+  ![Combo 配对界面截图 4](../images/combo/combov2-pairing-screen-5.png)
 
 * If the PIN is entered incorrectly, **AAPS** shows **PIN did not work. Check if there was a typo. If this keeps happening, cancel and retry pairing.**
 
-  ![Screenshot of Combo Pairing UI 3](../images/combo/combov2-pairing-screen-incorrect-pin.png)
+  ![Combo 配对界面截图 3](../images/combo/combov2-pairing-screen-incorrect-pin.png)
 
 * When **Successfully paired with Combo** is shown, tap **OK**. You return to the pump screen, which now shows the pump status (see [Accu-Chek Combo pump screen contents](#combov2-tab-contents) below). The **Pairing** button is replaced by **Unpair**.
 
@@ -202,7 +202,7 @@ These settings are available for the Combo driver (**Configuration** > **Pump** 
 Pairing and unpairing are done on the pump screen, not in the settings (see above).
 
 (combov2-autodetections)=
-## 自动检测并执行电池及储药器更换操作
+## 自动检测并自动记录电池和储药器更换
 
 驱动程序通过持续监测电池电量及储药器余量，可自动识别电池更换与储药器更换操作。若Combo在上次状态更新时报告电池电量低，而本次更新显示电量恢复正常，驱动程序将判定用户已完成电池更换。储药器余量采用相同逻辑判定：若当前余量高于先前数值，则视为已完成储药器更换。
 
@@ -234,7 +234,7 @@ Combo通过远程终端界面显示警报信息。 Warnings are shown with a "Wx
 * 请注意这并非商业化产品，尤其在初始阶段，用户需持续监控并充分理解系统功能、使用限制及潜在故障模式。强烈建议不具备完全理解该系统能力的人员不要使用。
 * 由于Combo远程控制功能的工作原理，多项操作（特别是设置基础率配置文件）相比其他胰岛素泵更为缓慢。这是Combo无法克服的固有缺陷。
 * 切勿在胰岛素泵上设置或取消临时基础率。闭环系统需完全掌控临时基础率，否则无法可靠运行，因无法确定用户在胰岛素泵上设置的临时基础率起始时间。
-* 当AAPS与胰岛素泵通信时（泵体显示蓝牙标识期间），请勿操作泵体任何按键。此操作将中断蓝牙连接。 Only do that if there are problems with establishing a connection (see [the "Before you begin" section above](#combov2-before-you-begin)).
+* 当AAPS与胰岛素泵通讯时（泵体显示蓝牙标识期间），请勿操作泵体任何按键。此操作将中断蓝牙连接。仅当建立连接出现问题时才这样做（参见[上文“在您开始前”章节](#combov2-before-you-begin)）。
 * 大剂量注射期间请勿操作任何按键。特别提醒：切勿通过按键操作来消除警报。 See [the section about alerts](#combov2-alerts) for a more detailed explanation why.
 
 ## Combo无法建立连接时的排查清单
@@ -330,10 +330,10 @@ The OpenAPS algorithm does not support a parallel extended bolus or multiwave bo
 
 ## 获取帮助途径
 
-Development of the Combo driver is done by the community on a **volunteer** basis. Before requesting help, please:
+Development of the Combo driver is done by the community on a **volunteer** basis. 在寻求帮助之前，请：
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **阅读**本文档的相关部分，确认该功能应该如何工作。
+2. 在 [Discord](https://discord.gg/4fQUWHZ4Mw) 的 *#AAPS* 频道，或在其他[社区频道](../GettingHelp/WhereCanIGetHelp.md)中**提问**。
+3. **报告错误**：先搜索[现有的问题（issues）](https://github.com/nightscout/AndroidAPS/issues)；如果没有找到您的问题，请创建一个[新问题](https://github.com/nightscout/AndroidAPS/issues)，并附上您的[日志文件](../GettingHelp/AccessingLogFiles.md)。
 
 When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
