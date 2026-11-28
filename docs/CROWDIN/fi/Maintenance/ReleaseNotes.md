@@ -105,13 +105,13 @@ Release date: 31-10-2026
 
 **Wear OS**
 
-- [Watch app](../WearOS/WearOsSmartwatch.md) rebuilt in Compose, new tiles and complications, automatic watch face install (Watch Face Push) on Wear OS 6+ @olorinmaia @Philoul
+- [Kellosovellus](../WearOS/WearOsSmartwatch.md) tehty uudelleen Composella, uudet ruudut ja komplikaatiot, kellotaulun automaattinen asennus (Watch Face Push) Wear OS 6:ssa ja uudemmissa @olorinmaia @Philoul
 - CustomWatchface available for WearOS 6.0 (GW7, GW8, GW9...) with a WFF dedicated watchface @Philoul @olorinmaia
-- CustomWatchface can now include 5 Complication slots you can customize (new feature only available for older watches) @Philoul
-- New [WFF watchface based on AAPS complications](#wearos-complications-watchface-setup) @olorinmaia
+- CustomWatchface voi nyt sisältää 5 mukautettavaa komplikaatiopaikkaa (uusi ominaisuus vain vanhemmille kelloille) @Philoul
+- Uusi [AAPS-komplikaatioihin perustuva WFF-kellotaulu](#wearos-complications-watchface-setup) @olorinmaia
 - Corrections in Bolus wizard and Quick wizard result @olorinmaia
 - New BG graph and Running mode activity in main menu @olorinmaia
-- Bolus wizard: [meal type](#WearOsSmartwatch-wizard-meal-type) page that splits the carbs like the phone wizard, and [carb time](#WearOsSmartwatch-wizard-carb-time) with the *time to eat* reminder on the watch @olorinmaia
+- Boluslaskuri: [Ateriatyyppi](#WearOsSmartwatch-wizard-meal-type)-sivu, joka jakaa hiilihydraatit kuten puhelimen boluslaskuri, ja [syöntiaika](#WearOsSmartwatch-wizard-carb-time) sekä *Aika syödä* -muistutus kellossa @olorinmaia
 - [Phone alarms on the watch](#WearOsSmartwatch-phone-alarms): the watch shows the alarm and offers Silence and Mute 5 min @olorinmaia
 
 **Build**
@@ -269,7 +269,7 @@ Release date: 31-12-2025
 
 **New features**
 
-* Running mode @MilosKozak
+* Käyttötila @MilosKozak
   * Show [loop status history](#AapsScreens-running-mode) in treatment tabs
   * Show and allow changing [loop status from AAPSClient](#RemoteControl_aapsclient).<br>NB : needs the setting [NSClient > Synchronization > Receive Running mode events](#Preferences-nsclient-synchronization)
 * [New CGMs](../Getting-Started/CompatiblesCgms.md) : Glunovo, Intelligo, Sinocare
@@ -282,8 +282,8 @@ Release date: 31-12-2025
 * dramatically reduced battery usage @MilosKozak
 * UI improvements and fixes @olorinmaia
 * almost complete rewritten code to match current level of libs (WearOS 2 previously) @MilosKozak
-* 2 new complications for extended data @Philoul
-* Migrated to modern complication provider with DataStore @MilosKozak
+* 2 uutta komplikaatiota laajennetuille tiedoille @Philoul
+* Siirretty nykyaikaiseen komplikaatioiden tarjoajaan (complication provider) DataStoren kanssa @MilosKozak
 
 **Memory Leak Fixes**
 
