@@ -30,43 +30,43 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
     
     * The Insight pump should only be connected to one device at a time. If you have previously used the Insight remote control (meter), you must remove the meter from the paired devices list of your pump: **Menu** > **Settings** > **Communication** > **Remove device**.
     
-       ![Screenshot of Remove Meter Insight](../images/Insight_RemoveMeter.png)
+       ![Kuvakaappaus: Insight, mittarin poistaminen](../images/Insight_RemoveMeter.png)
     
-    * In [Configuration > Pump](#Config-Builder-pump), select the **Accu-Chek Insight** card. Only one pump can be active at a time.
+    * Valitse kohdassa [Kokoonpano > Pumppu](#Config-Builder-pump) **Accu-Chek Insight** -kortti. Only one pump can be active at a time.
     
-       ![Configuration > Pump with the Accu-Chek Insight plugin](../images/v4/Configuration/configuration_pump_list_1.png)
+       ![Kokoonpano > Pumppu ja Accu-Chek Insight -lisäosa](../images/v4/Configuration/configuration_pump_list_1.png)
     
-       Once it is selected, the **Accu-Chek Insight** card shows two buttons, **Settings** and **Open plugin**:
+       Kun se on valittu, **Accu-Chek Insight** -kortissa näkyy kaksi painiketta, **Asetukset** ja **Avaa lisäosa**:
     
-       ![The Accu-Chek Insight plugin selected in Configuration > Pump](../images/v4/Pumps/accu_chek_insight_enabled.png)
+       ![Accu-Chek Insight -lisäosa valittuna kohdassa Kokoonpano > Pumppu](../images/v4/Pumps/accu_chek_insight_enabled.png)
     
-       **Settings** opens the settings of the Accu-Chek Insight driver (see [Settings in AAPS](#Accu-Chek-Insight-Pump-settings-in-aaps)).
+       **Asetukset** avaa Accu-Chek Insight -ajurin asetukset (katso [Asetukset AAPS:ssä](#Accu-Chek-Insight-Pump-settings-in-aaps)).
     
-       **Open plugin** (or **Manage → Pump**) opens the Accu-Chek Insight pump screen. Before a pump is paired it looks like this:
+       **Avaa lisäosa** (tai **Hallinta → Pumppu**) avaa Accu-Chek Insightin pumppunäkymän. Ennen kuin pumppu on yhdistetty, näkymä näyttää tältä:
     
-       ![Accu-Chek Insight pump screen before pairing](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
+       ![Accu-Chek Insightin pumppunäkymä ennen yhdistämistä](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
     
     (accu-chek-insight-pairing)=
-    ### Pairing
+    ### Yhdistäminen
     
-    * On the pump screen, tap **Insight pairing**. The pairing wizard opens and searches for nearby Bluetooth devices (top of the picture below).
+    * Napauta pumppunäkymässä **Insightin pariksi yhdistäminen**. The pairing wizard opens and searches for nearby Bluetooth devices (top of the picture below).
     * On the Insight pump, go to **Menu** > **Settings** > **Communication** > **Add Device**. The pump shows the following screen (bottom of the picture below) with the serial number of the pump.
     
        ![Screenshot of Insight Pairing 1](../images/Insight_Pairing1.png)
     
-    * Back on your phone, tap the pump serial number in the list of Bluetooth devices. If Android asks you to confirm the pairing, tap **Pair**.
+    * Back on your phone, tap the pump serial number in the list of Bluetooth devices. Jos Android pyytää vahvistamaan yhdistämisen, napauta **Muodosta laitepari** (Pair).
     
        ![Screenshot of Insight Pairing 2](../images/Insight_Pairing2.png)
     
-    * The pump and the phone both show a code. Check that the codes are the same on both devices. Confirm on the pump, and tap **Yes** on the phone. (Tap **No** if the codes do not match.)
+    * The pump and the phone both show a code. Check that the codes are the same on both devices. Vahvista pumpulla ja napauta puhelimessa **Kyllä**. (Napauta **Ei**, jos koodit eivät täsmää.)
     
-       ![Screenshot of Insight Pairing 3](../images/Insight_Pairing3.png)
+       ![Kuvakaappaus: Insight-yhdistäminen 3](../images/Insight_Pairing3.png)
     
-    * The phone shows **Pairing completed**. Tap **Exit** to return to the pump screen.
+    * Puhelin näyttää ilmoituksen **Pariksi yhdistäminen valmis**. Palaa pumppunäkymään napauttamalla **Poistu**.
     
-       ![Screenshot of Insight Pairing 4](../images/Insight_Pairing4.png)
+       ![Kuvakaappaus: Insight-yhdistäminen 4](../images/Insight_Pairing4.png)
     
-    * To check that all is well, look at the pump screen (**Manage → Pump**). Once the pump is paired, it shows information about the pump, such as **Serial number**, **Manufacturing date**, **Release software version** and **Bluetooth address**.
+    * Tarkista, että kaikki on kunnossa, katsomalla pumppunäkymää (**Hallinta → Pumppu**). Kun pumppu on yhdistetty, näkymässä on tietoja pumpusta, kuten **Sarjanumero**, **Valmistuspäivä**, **Julkaisuohjelmiston versio** ja **Bluetooth-osoite**.
     
        ![Screenshot of Insight Pairing Information](../images/Insight_PairingInformation.png)
     
@@ -75,38 +75,38 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
        Apart from the top of the first picture, the pairing screenshots above are from an earlier **AAPS** version and may look different in **AAPS** 4.
        ```
     
-    * To remove the pairing, tap **Unpair** on the pump screen and confirm **Reset pairing information?**. The **Insight pairing** button then appears again.
+    * Voit poistaa yhdistämisen napauttamalla pumppunäkymässä **Pura pariliitos** ja vahvistamalla **Nollataanko pariliitoksen tiedot?**. Tämän jälkeen **Insightin pariksi yhdistäminen** -painike näkyy taas.
     
     Note: There is no permanent connection between the pump and the phone. **AAPS** only connects when needed (for example to set a temporary basal rate, give a bolus or read the pump history). Otherwise the batteries of the phone and the pump would drain far too fast.
     
     (Accu-Chek-Insight-Pump-settings-in-aaps)=
-    ## Settings in AAPS
+    ## Asetukset AAPS:ssä
     
-    Open the settings with **Settings** on the **Accu-Chek Insight** card in **Configuration** > **Pump**, or with the gear icon in the top-right corner of the pump screen.
+    Avaa asetukset **Accu-Chek Insight** -kortin **Asetukset**-painikkeella kohdassa **Kokoonpano** > **Pumppu** tai pumppunäkymän oikean yläkulman ratas-kuvakkeella.
     
-    ![Accu-Chek Insight driver settings](../images/v4/Pumps/accu_chek_insight_settings.png)
+    ![Accu-Chek Insight -ajurin asetukset](../images/v4/Pumps/accu_chek_insight_settings.png)
     
-    In the Insight settings in **AAPS** you can enable the following options:
+    **AAPS**:n Insight-asetuksissa voit ottaa käyttöön seuraavat asetukset:
     
-    * **Log reservoir changes**: automatically records an insulin cartridge change when you change the cartridge in the pump.
+    * **Kirjaa säiliön vaihdot**: kirjaa automaattisesti insuliiniampullin vaihdon, kun vaihdat ampullin pumppuun.
     
-    * **Log tube changes**: adds a note to the **AAPS** database when you run the "tube filling" program on the pump.
+    * **Kirjaa letkun vaihdot**: lisää **AAPS**:n tietokantaan muistiinpanon, kun ajat pumpulla ”tube filling” -ohjelman (letkun täyttö).
     
-    * **Log site changes**: adds a note to the **AAPS** database when you run the "cannula filling" program on the pump. **Note: A site change also resets Autosens.**
+    * **Kirjaa kanyylin vaihdot**: lisää **AAPS**:n tietokantaan muistiinpanon, kun ajat pumpulla ”cannula filling” -ohjelman (kanyylin täyttö). **Huomautus: Kanyylin vaihto nollaa myös Autosensin.**
     
-    * **Log battery changes**: records a battery change when you put a new battery in the pump.
+    * **Kirjaa pariston vaihdot**: kirjaa pariston vaihdon, kun asetat pumppuun uuden pariston.
     
-    * **Log operating mode changes**: adds a note to the **AAPS** database whenever you start, stop or pause the pump.
+    * **Kirjaa käyttötilan muutokset**: lisää **AAPS**:n tietokantaan muistiinpanon aina, kun käynnistät, pysäytät tai keskeytät pumpun.
     
-    * **Log alerts**: adds a note to the **AAPS** database whenever the pump issues an alert (except reminders, bolus and TBR cancellation, which are not recorded).
+    * **Kirjaa hälytykset**: lisää **AAPS**:n tietokantaan muistiinpanon aina, kun pumppu antaa varoituksen (paitsi muistutuksia sekä boluksen ja TBR:n peruutuksia, joita ei kirjata).
     
-    * **Enable TBR emulation**: the Insight pump can only set temporary basal rates (TBRs) up to 250%. To get around this limit, TBR emulation tells the pump to deliver an extended bolus for the extra insulin if a TBR of more than 250% is requested.
+    * **Ota TBR-emulointi käyttöön**: Insight-pumppu voi asettaa tilapäisiä basaaleja (TBR) vain 250 %:iin asti. To get around this limit, TBR emulation tells the pump to deliver an extended bolus for the extra insulin if a TBR of more than 250% is requested.
     
-      **Note: Only use one extended bolus at a time. Several extended boluses at the same time might cause errors.**
+      **Note: Only use one extended bolus at a time. Useat samanaikaiset jatketut bolukset voivat aiheuttaa virheitä.**
     
-    * **Disable vibrations on manual bolus delivery**: stops the Insight pump from vibrating when it delivers a manual bolus (or extended bolus). Only available with Insight firmware 3.x.
+    * **Poista värinä käytöstä manuaalisen boluksen annostelussa**: estää Insight-pumppua värisemästä, kun se antaa käsin annetun boluksen (tai jatketun boluksen). Käytettävissä vain Insightin laiteohjelmistossa 3.x.
     
-    * **Disable vibrations on automated bolus delivery**: stops the Insight pump from vibrating when it delivers an automatic bolus (SMB or temp basal with TBR emulation). Only available with Insight firmware 3.x.
+    * **Poista värinä käytöstä automaattisen boluksen annostelussa**: estää Insight-pumppua värisemästä, kun se antaa automaattisen boluksen (SMB tai tilapäinen basaali TBR-emuloinnilla). Only available with Insight firmware 3.x.
     
     * **Min. recovery duration [s]** and **Max. recovery duration [s]**: how long **AAPS** waits before trying again after a failed connection attempt. You can choose from 0 to 20 seconds. If you have connection problems, choose a longer wait time.
         <br><br>Example for min. recovery duration = 5 and max. recovery duration = 20
@@ -119,23 +119,23 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
           <br>retry -> no connection -> wait <b>20</b> sec.
           <br>...
     
-    * **Disconnect delay [s]**: how long (in seconds) **AAPS** waits before disconnecting from the pump after an operation is finished. You can choose from 0 to 15 seconds. The default value is 5 seconds.
+    * **Yhteyden katkaisun viive [s]**: kuinka kauan (sekunteina) **AAPS** odottaa ennen kuin se katkaisee yhteyden pumppuun toiminnon päätyttyä. You can choose from 0 to 15 seconds. The default value is 5 seconds.
     
     For periods when the pump was stopped, **AAPS** logs a temporary basal rate of 0%.
     
-    ### The pump screen
+    ### Pumppunäkymä
     
-    The Accu-Chek Insight pump screen (**Manage → Pump**) shows the current status of the pump, for example **Status**, **Last connected**, **Operating mode**, **Battery**, **Reservoir level**, today's total daily doses (**TDD Bolus**, **TDD Basal**), basal rates and the last bolus. Once the pump is paired, it has these buttons:
+    Accu-Chek Insightin pumppunäkymä (**Hallinta → Pumppu**) näyttää pumpun nykyisen tilan, esimerkiksi **Tila**, **Viimeksi yhdistetty**, **Käyttötila**, **Paristo**, **Säiliön taso**, tämän päivän kokonaisannokset (**TDD-bolus**, **TDD-basaali**), basaalitasot ja viimeisimmän boluksen. Kun pumppu on yhdistetty, näkymässä on nämä painikkeet:
     
-    * **Refresh**: refreshes the pump status.
+    * **Päivitä**: päivittää pumpun tilan.
     * **Enable notification of TBR end (pump setting)** / **Disable notification of TBR end (pump setting)**: a standard Insight pump sounds an alarm when a TBR finishes. This button turns that alarm on or off without the need for configuration software.
-    * **Unpair**: removes the pairing with the pump (see [Pairing](#accu-chek-insight-pairing)).
+    * **Pura pariliitos**: poistaa yhdistämisen pumppuun (katso [Yhdistäminen](#accu-chek-insight-pairing)).
     
     ![Screenshot of Insight Status](../images/Insight_Status2.png)
     
     ```{admonition} Older screenshot
     :class: note
-    The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump screen looks different and also has an **Unpair** button.
+    The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä pumppunäkymä näyttää erilaiselta, ja siinä on myös **Pura pariliitos** -painike.
     
 
 ## Settings in the pump
@@ -176,7 +176,7 @@ Just use one extended bolus at a time as multiple extended boluses at the same t
 
 ### Time out
 
-Sometimes the Insight pump does not answer while **AAPS** sets up the connection. **AAPS** then shows the notification "Timeout during handshake - reset bluetooth".
+Sometimes the Insight pump does not answer while **AAPS** sets up the connection. **AAPS** näyttää silloin ilmoituksen ”Aikakatkaisu kättelyn aikana - nollaa Bluetooth”.
 
 ![Insight Reset Bluetooth](../images/Insight_ResetBT.png)
 
