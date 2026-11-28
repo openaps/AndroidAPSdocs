@@ -1,9 +1,9 @@
-# State of translation for the app and the documentation
+# Estado de la traducción de la app y de la documentación
 
 El estado se actualiza una vez por hora y refleja únicamente el estado de Crowdin.
 
 ```{tip}
-Be careful the percentage of proofreading is always lower than or equal to the percentage of translations but Crowdin shows it on top of the translations.
+Ten cuidado: el porcentaje de revisión siempre es menor o igual que el porcentaje de traducción, pero Crowdin lo muestra encima de la barra de traducción.
 Es mejor fijarse sólo en el nivel porcentual de las traducciones para ver si hay que trabajar.
 ```
 
