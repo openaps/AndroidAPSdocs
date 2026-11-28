@@ -114,7 +114,7 @@ Si la fuente de datos de **AAPS** no es xDrip, pero puedes mostrar los datos de 
 
 ![imagen](../images/remote_control_and_following/xdrip4ios.jpg)
 
-xDripSwift was created from porting the original xDrip app to iOS and evolved into "xDrip for iOS", written as **xDrip4iOS**.
+xDripSwift se creó al portar la app original xDrip a iOS y evolucionó a «xDrip for iOS», escrito **xDrip4iOS**.
 
 ```{admonition} Further detail about how to attempt to obtain the original **xDrip4iOS** app
 :class: dropdown
@@ -150,7 +150,7 @@ El [grupo de Facebook de xDrip4iOS](https://www.facebook.com/groups/853994615056
 * Apple iPad (necesita la versión de software 13.0 o posterior)
 * Google Android (guarda la app web en tu pantalla de inicio)
 
-Usuarios de Sugarmate dicen que se puede usar con Apple CarPlay en EE. UU. para mostrar los valores de glucosa mientras conduces. Todavía no se sabe si esto es posible en países fuera de EE. UU. If you know more about this, please add details in here to the documentation by completing a [pull request](../SupportingAaps/HowToEditTheDocs.md), which is quick and easy to do.
+Usuarios de Sugarmate dicen que se puede usar con Apple CarPlay en EE. UU. para mostrar los valores de glucosa mientras conduces. Todavía no se sabe si esto es posible en países fuera de EE. UU. Si sabes más sobre esto, añade los detalles aquí en la documentación con una [pull request](../SupportingAaps/HowToEditTheDocs.md), que es rápida y fácil de hacer.
 
 
 ### [Spike](https://spike-app.com/) (iOS)
