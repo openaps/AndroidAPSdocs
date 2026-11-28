@@ -14,7 +14,7 @@
 
 **Desventajas**
 
-* Recommended only for experienced loopers. Some settings are not easy to recognize: you have to know from experience with a big Android AAPS phone how and where things are located. Some AAPS buttons are small and hard to tap: you need a precise touch, not stubby fingers.
+* Recomendado solo para loopers con experiencia. Algunos ajustes no son fáciles de reconocer: tienes que saber, por tu experiencia con un teléfono Android grande con AAPS, cómo y dónde está cada cosa. Algunos botones de AAPS son pequeños y difíciles de tocar: necesitas un toque preciso, no dedos gruesos.
 * Sólo se puede utilizar como LooperPhone. Es mejor tener un smartphone normal en tu bolsillo. 
 
 ### Optimización de la duración de la batería
@@ -43,6 +43,6 @@ Recuerda desactivar Google Play Protect.
 
 ### Conexión remota para la apk Wear
 
-For certain smart watches, like the Samsung Galaxy, 'Remote connection' under Advanced features in the Galaxy Wearable app must be switched **on** to use the Jelly, **Wear.apk** & **AAPS** remotely via Wi-Fi.
+En algunos relojes inteligentes, como el Samsung Galaxy, hay que **activar** «Conexión remota» en Funciones avanzadas de la app Galaxy Wearable para usar el Jelly, **Wear.apk** y **AAPS** a distancia por wifi.
 
 ![Galaxy Wearable, Funciones avanzadas, Conexión remota activada](../images/wearos/galaxy_wearable_remote_connection.png)
