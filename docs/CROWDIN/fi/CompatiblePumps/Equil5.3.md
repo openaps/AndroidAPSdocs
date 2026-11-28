@@ -10,7 +10,7 @@ These instructions are for configuring the Equil insulin pump.
 ## Pump capabilities with AAPS
 
 * Tubeless patch pump that communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
+* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Säiliön täyttäminen, esitäyttö (priming) ja akun vaihto tehdään pumpun ohjatuissa toiminnoissa, joten **Pumpun pariston vaihto** -toimintoa ei tarjota.
 * **Esitäyttö/täyttö** on tarjolla **Hallinta**-paneelissa, pikatoimintopalkissa ja päänäkymän laajennetussa tilapaneelissa. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
 * While the pump is suspended or stopped, **AAPS** records a 0 U/h temporary basal, so no basal insulin is counted in IOB.
 * DST and timezone changes must be handled manually.
@@ -81,7 +81,7 @@ The wizard has these steps. Paina **Seuraava** siirtyäksesi eteenpäin tai **Pe
 1. **Valitse insuliini**: näytetään vain, jos olet määrittänyt useamman kuin yhden insuliinin. Select the insulin in the reservoir.
 1. **Esitäyttö/täyttö**: pumppu **ei** saa olla pohjalevyllään. Paina **Esitäyttö/täyttö** ja täytä säiliötä, kunnes neulan kärjessä on insuliinipisara. Paina **Seuraava**.
 
-   ![Prime / Fill step](../images/Equil/prime_fill.png)
+   ![Esitäyttö / täyttö -vaihe](../images/Equil/prime_fill.png)
 1. **Pistokohtien kierto**: näytetään vain, jos **Hallitse pumpun pistokohtien kiertoa** on otettu käyttöön pistokohtien kierron asetuksissa. Napauta kohtaa, johon kiinnität pumpun, tai paina **Ohita**.
 1. **Kiinnitä pumppu**: kiinnitä pumppu pohjalevyynsä.
 
@@ -104,7 +104,7 @@ Once the pump is paired, the pump screen shows these buttons:
 
 * **Päivitä**: lukee pumpun tilan ja historiatiedot heti.
 * **Keskeytä** / **Jatka annostelua**: keskeyttää tai käynnistää uudelleen insuliinin annostelun.
-* **Vaihda säiliö**: opastaa sinut irrottamaan pumpun, asentamaan uuden säiliön (ja tarvittaessa uuden akun), täyttämään ja kiinnittämään sen uudelleen. The first step asks *Will you also put on a new infusion set (base plate and cannula)?*
+* **Vaihda säiliö**: opastaa sinut irrottamaan pumpun, asentamaan uuden säiliön (ja tarvittaessa uuden akun), täyttämään ja kiinnittämään sen uudelleen. Ensimmäisessä vaiheessa kysytään *Asetatko myös uuden infuusiosetin (pohjalevy ja kanyyli)?*
   * **Kyllä, uusi infuusiosetti**: valitset pistokohdan, kanyyli täytetään ja **AAPS** kirjaa insuliinin vaihdon ja kanyylin vaihdon.
   * **Ei, vain säiliö tai paristo**: kanyylia ei täytetä, ja **AAPS** kirjaa vain insuliinin vaihdon.
 
@@ -117,7 +117,7 @@ Once the pump is paired, the pump screen shows these buttons:
 
 ### Alarms
 
-* The low insulin alarm sounds once at each level (10 U, 5 U and 2 U) and when the reservoir is empty. The low battery alarm sounds once at 10% and once at 5%. Each level alarms only once until the next reservoir change.
+* The low insulin alarm sounds once at each level (10 U, 5 U and 2 U) and when the reservoir is empty. Paristo vähissä -hälytys kuuluu kerran 10 %:n ja kerran 5 %:n kohdalla. Each level alarms only once until the next reservoir change.
 * Pump alarms and stops are also recorded as announcements in the treatments, at the time the pump logged them, so you can see later when and why the pump stopped.
 * If the reservoir runs empty during a bolus, **AAPS** records only the insulin given until then and tells you both amounts.
 
