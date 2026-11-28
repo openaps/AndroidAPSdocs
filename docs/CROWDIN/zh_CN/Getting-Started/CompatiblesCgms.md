@@ -2,7 +2,7 @@
 
 本节简要概述了所有与**AAPS**兼容的**持续血糖监测系统（CGMs）/扫描式血糖监测系统（FGMs）**。
 
-*Tip*: If you can display your glucose data in xDrip app, you can choose xDrip as **BG** source in **AAPS**.
+*提示*：如果您可以在 xDrip 应用中显示血糖数据，就可以在 **AAPS** 中选择 xDrip 作为**血糖**来源。
 
 <!-- List of hidden pages to avoid overcrowding the table of contents -->
 
@@ -30,31 +30,31 @@
 
 * [一般建议](../CompatibleCgms/GeneralCGMRecommendation.md)
 * [数据平滑](../CompatibleCgms/SmoothingBloodGlucoseData.md)
-* [xDrip Settings](../CompatibleCgms/xDrip.md)
-* [将Nightscout作为血糖来源](../CompatibleCgms/CgmNightscoutUpload.md)：虽然可以将Nightscout用作闭环胰岛素输注的血糖来源，但**并不推荐这种方法**，因为它依赖于稳定的移动数据或Wi-Fi连接。这意味着，只有当您与Nightscout站点在线连接时，您的**CGM（持续葡萄糖监测系统）**数据才会被**AAPS**接收。 For a more reliable setup, using a CGM with local broadcast from the receiver (as listed below) to **AAPS** is a much better option.
+* [xDrip 设置](../CompatibleCgms/xDrip.md)
+* [将Nightscout作为血糖来源](../CompatibleCgms/CgmNightscoutUpload.md)：虽然可以将Nightscout用作闭环胰岛素输注的血糖来源，但**并不推荐这种方法**，因为它依赖于稳定的移动数据或Wi-Fi连接。这意味着，只有当您与Nightscout站点在线连接时，您的**CGM（持续葡萄糖监测系统）**数据才会被**AAPS**接收。为了获得更可靠的设置，最好使用能从接收器（如下表所列）在本地将数据广播给 **AAPS** 的 CGM。
 
-| CGM                                                                                                    | 可用的[血糖数据源](#Config-Builder-bg-source)                                                                                                         |
-| ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [德康 G7](../CompatibleCgms/DexcomG7.md)                                                                 | BYODA, [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader) |
-| [Dexcom ONE+](../CompatibleCgms/DexcomG7.md)                                                           | [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader)        |
-| [Dexcom Stelo](../CompatibleCgms/DexcomG7.md)                                                          | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG7-notification-reader)                                                   |
-| [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                                             | BYODA, [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader)                                            |
-| [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                                                            | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader)                                                   |
-| [Libre 3/3+](../CompatibleCgms/Libre3.md)                                                              | [Juggluco](../CompatibleCgms/Juggluco.md) (with or without xDrip)                                                                             |
-| [Libre 2/2+](../CompatibleCgms/Libre2.md)                                                              | [xDrip](../CompatibleCgms/xDrip.md) (EU only) or [Juggluco](../CompatibleCgms/Juggluco.md) (with or without xDrip)                            |
-| [Libre 1](../CompatibleCgms/Libre1.md)                                                                 | [xDrip](../CompatibleCgms/xDrip.md) (Diabox sends its readings through the xDrip source), Glimp or Tomato (MiaoMiao). 需要发射器                   |
-| [Eversense](../CompatibleCgms/Eversense.md)                                                            | [xDrip](../CompatibleCgms/xDrip.md), ESEL/Eversense patched App or Notification Reader                                                        |
-| [Enlite (MM640G/MM630G)](../CompatibleCgms/MM640g.md)                                                  | [xDrip](../CompatibleCgms/xDrip.md) or MM640g + 600SeriesAndroidUploader App                                                                  |
-| [PocTech](../CompatibleCgms/PocTech.md)                                                                | PocTech app                                                                                                                                   |
-| Glunovo                                                                                                | Glunovo App                                                                                                                                   |
-| Intelligo                                                                                              | Intelligo App                                                                                                                                 |
-| [Ottai](../CompatibleCgms/OttaiM8.md), [Syai](../CompatibleCgms/SyaiTagX1.md)                          | Syai/Ottai (with the Ottai or Syai Tag app)                                                                                                   |
-| 硅基 CGM                                                                                                 | [Juggluco](../CompatibleCgms/Juggluco.md) or SI App (with the patched SI App or the Sibionics App)                                            |
-| 三诺 (Sinocare)                                                                                          | Sino App (with the patched Sino App)                                                                                                          |
-| MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                     | MicroTech CGM App                                                                                                                             |
-| Instara                                                                                                | Instara (with the Instara App)                                                                                                                |
-| [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                            | xDrip Companion App or [Juggluco](../CompatibleCgms/Juggluco.md)                                                                              |
-| Any CGM whose official app shows the glucose value in a notification (Dexcom, Medtronic, Eversense, …) | Notification Reader                                                                                                                           |
+| CGM                                                                          | 可用的[血糖数据源](#Config-Builder-bg-source)                                                                                                         |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [德康 G7](../CompatibleCgms/DexcomG7.md)                                       | BYODA, [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader) |
+| [Dexcom ONE+](../CompatibleCgms/DexcomG7.md)                                 | [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader)        |
+| [Dexcom Stelo](../CompatibleCgms/DexcomG7.md)                                | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG7-notification-reader)                                                   |
+| [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                   | BYODA, [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader)                                            |
+| [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                                  | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader)                                                   |
+| [Libre 3/3+](../CompatibleCgms/Libre3.md)                                    | [Juggluco](../CompatibleCgms/Juggluco.md)（使用或不使用 xDrip）                                                                                       |
+| [Libre 2/2+](../CompatibleCgms/Libre2.md)                                    | [xDrip](../CompatibleCgms/xDrip.md)（仅限欧盟）或 [Juggluco](../CompatibleCgms/Juggluco.md)（使用或不使用 xDrip）                                            |
+| [Libre 1](../CompatibleCgms/Libre1.md)                                       | [xDrip](../CompatibleCgms/xDrip.md)（Diabox 通过 xDrip 来源发送读数）、Glimp 或 Tomato（MiaoMiao）。需要发射器                                                    |
+| [Eversense](../CompatibleCgms/Eversense.md)                                  | [xDrip](../CompatibleCgms/xDrip.md)、ESEL/Eversense 修改版应用或通知读取器                                                                                |
+| [Enlite (MM640G/MM630G)](../CompatibleCgms/MM640g.md)                        | [xDrip](../CompatibleCgms/xDrip.md) 或 MM640g + 600SeriesAndroidUploader 应用                                                                    |
+| [PocTech](../CompatibleCgms/PocTech.md)                                      | PocTech app                                                                                                                                   |
+| Glunovo                                                                      | Glunovo App                                                                                                                                   |
+| Intelligo                                                                    | Intelligo App                                                                                                                                 |
+| [Ottai](../CompatibleCgms/OttaiM8.md)、[Syai](../CompatibleCgms/SyaiTagX1.md) | Syai/Ottai（使用 Ottai 或 Syai Tag 应用）                                                                                                            |
+| 硅基 CGM                                                                       | [Juggluco](../CompatibleCgms/Juggluco.md) 或 SI 应用（使用修改版 SI 应用或 Sibionics 应用）                                                                  |
+| 三诺 (Sinocare)                                                                | Sino 应用（使用修改版 Sino 应用）                                                                                                                        |
+| MicroTech（Aidex、LinX、LinX Vista、Equil G. Smart 2、Diaexpert 2）                | 微泰 CGM 应用                                                                                                                                     |
+| Instara                                                                      | Instara（使用 Instara 应用）                                                                                                                        |
+| [Caresens](../CompatibleCgms/Caresens.md)、Simplera、iCan、LinX、SmartGuide      | xDrip 配套应用或 [Juggluco](../CompatibleCgms/Juggluco.md)                                                                                         |
+| 任何官方应用会在通知中显示血糖值的 CGM（Dexcom、Medtronic、Eversense……）                          | 通知读取器                                                                                                                                         |
 
 (GettingStarted-TrustedBGSource)=
 
@@ -76,7 +76,7 @@
 | Dexcom ONE      |                                 xDrip (**Direct, Native**), <br/>Dexcom app ([Notification Reader](#DexcomG6-notification-reader))                                 |
 | Dexcom Stelo    |                                 xDrip (**Direct, Native**), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader))                                 |
 | Libre 2/2+ (EU) |                                  xDrip (OOP2), <br/>Juggluco (**xDrip broadcast** without xDrip, or **Patched Libre** with xDrip)                                  |
-| Libre 2/2+/3/3+ |                                              Juggluco (**xDrip broadcast** without xDrip, or **Patched Libre** with xDrip)                                               |
+| Libre 2/2+/3/3+ |                                                Juggluco（不使用 xDrip 时用 **xDrip broadcast**，或与 xDrip 一起使用 **Patched Libre**）                                                |
 | Syai, Ottai     |                      Syai or Ottai app (**Syai/Ottai** source or **Notification Reader**), <br/>Juggluco (**xDrip broadcast** without xDrip)                       |
 
 **Note: xDrip Companion apps, Medtronic, Eversense and all other sensors are not trusted data sources.**
