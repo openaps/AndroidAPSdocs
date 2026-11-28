@@ -131,7 +131,7 @@ Ole varovainen, kun valitset **automaatioiden** ehdossa ”negatiivisen arvon”
 
 **Esimerkki 1:** Ehto **”on pienempi kuin”** ”-0,1 mmol/L” (tai ”-2 mg/dL”):
 
-Trigger an **Automation** for any number which is **strictly less than** -0.1 (-2). This includes numbers like -0.2, -0.3, -0.4 (-4, -6, -8) and so on. Remember that -0.1 (-2) itself **is not** included in this condition. (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
+Trigger an **Automation** for any number which is **strictly less than** -0.1 (-2). This includes numbers like -0.2, -0.3, -0.4 (-4, -6, -8) and so on. Remember that -0.1 (-2) itself **is not** included in this condition. (Ehto ”on yhtä suuri tai pienempi kuin -0,1 mmol/L (-2 mg/dL)” _sisältäisi_ arvon -0,1 mmol/L tai -2 mg/dL).
 
 **Esimerkki 2:** Ehto ”on suurempi kuin” -0,1 mmol/L (-2 mg/dL):
 
@@ -240,7 +240,7 @@ none
 * **Kesto** (kesto): käytetään tapahtumille **Muistiinpano**, **Liikunta** ja **Kanyylin vaihto**. **Kysymys** ja **Tiedote** eivät sisällä kestoa: ne kirjaavat sen sijaan nykyisen verensokerisi.
 * **Kanyylin vaihto** nollaa kanyylin iän, aivan kuin olisit kirjannut kanyylin vaihdon käsin. Example: some pumps (like the Combo) record a reservoir change by themselves, but not the site change. Jos vaihdat aina molemmat samalla kertaa, sääntö, jossa **Insuliinin ikä** on alle 1 tunti ja **Kanyylin ikä** yli 24 tuntia, voi kirjata kanyylin vaihdon puolestasi.
 
-![The events of the Note action](../images/Automations/automation_action_careportal_events.png) ![The Note action set to Pump Site Change](../images/Automations/automation_action_careportal_site_change.png)
+![The events of the Note action](../images/Automations/automation_action_careportal_events.png) ![Muistiinpano-toiminto asetettuna tapahtumaan Kanyylin vaihto](../images/Automations/automation_action_careportal_site_change.png)
 
 **Toiminnot:** **Lähetä SMS kaikkiin numeroihin** (**Hälytykset**-ryhmässä)
 
