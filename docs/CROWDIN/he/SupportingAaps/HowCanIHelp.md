@@ -8,13 +8,13 @@
 
 (donate-to-aaps)=
 
-### How can I donate?
+### איך אפשר לתרום כסף?
 
-You can support **AAPS** in several ways:
+אפשר לתמוך ב-**AAPS** בכמה דרכים:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** אפשר לתרום ב-[donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** עזרה במימון המאמץ להשיג ל-AAPS אישור כמכשיר רפואי, ב-[ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** שליחה לכתובת הזו **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## אני יודע/ת לכתוב קוד! איך משתתפים?
 
