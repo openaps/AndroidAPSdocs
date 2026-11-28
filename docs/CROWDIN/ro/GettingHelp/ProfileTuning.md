@@ -1,7 +1,7 @@
 # Ajustarea profilului AAPS
 
 ```{admonition} This is NOT a medical advice
-:class: avertizare
+:class: warning
 Vă rugăm să lucrați cu echipa dumneavoastră de îngrijire pentru a primi sprijin și sfaturi cu privire la managementul diabetului dumneavoastră.</br>
 Utilizați acest ghid numai după ce [ați configurat corect **profilul**](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md), urmând toate obiectivele **AAPS**.
 ```
