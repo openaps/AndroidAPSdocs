@@ -22,7 +22,7 @@ Vous avez besoin d'au moins un **Profil** enregistré. Un **Pourcentage de profi
 
     <br />1. Sur l'écran principal, **appuyez sur le nom du profil** (à côté de l'icône étoile). L'[écran Profil](#ProfileSwitch-manage-v4) s'ouvre sur la carte du **Profil** en cours, marquée **ACTIF**.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![Appuyez sur le nom du profil sur l'écran principal pour ouvrir l'écran Profil](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. Pour garder le même **Profil**, laissez la carte **ACTIF** sélectionnée. Pour changer de **Profil** en même temps, faites glisser vers une autre carte.
     3. Appuyez sur le bouton rond **▶** (**Activer**) en bas à droite. L'écran **Activer** s'ouvre.
@@ -78,7 +78,7 @@ Sélectionnez un profil et appuyez sur **▶ Activer**. L'écran **Activer** vou
 
 ![L'écran Activer — pourcentage, durée, décalage horaire, heure](../images/v4/Profiles/profile_activate.png)
 
-- **Pourcentage** (30–250 %, commence à 100 % à chaque fois) — ajuste tout le profil. 100 % l'utilise tel quel ; par exemple, 70 % réduit de 30 % le basal et la dose d'insuline calculée (bolus de repas et corrections). Il ne change pas vos cibles de glycémie ni l'absorption des glucides. See [Profile Percentage](#ProfileSwitch-profile-percentage) for the full effect.
+- **Pourcentage** (30–250 %, commence à 100 % à chaque fois) — ajuste tout le profil. 100 % l'utilise tel quel ; par exemple, 70 % réduit de 30 % le basal et la dose d'insuline calculée (bolus de repas et corrections). Il ne change pas vos cibles de glycémie ni l'absorption des glucides. Voir [Pourcentage de profil](#ProfileSwitch-profile-percentage) pour l'effet complet.
 - **Durée** (0–10080 minutes, soit jusqu'à 7 jours) — combien de temps dure le changement. **0 = sans limite** (jusqu'au prochain changement) ; une valeur autre que zéro revient au profil précédent à la fin.
 - **Cible Temp / Activité** — apparaît seulement si vous réglez une **Durée** et un **Pourcentage** inférieur à 100 %. Activez-la pour démarrer aussi une [cible temporaire Activité](#TempTargets-activity-temp-target) pour la même durée, comme avant une activité physique.
 - **Décalage horaire** — affiche *0h* ; appuyez sur **Changer** pour avancer ou reculer le programme de 23 heures au maximum (utile pour le travail posté ou les voyages). Voir [Décalage horaire](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile).
