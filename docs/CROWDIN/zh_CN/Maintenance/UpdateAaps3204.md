@@ -59,12 +59,12 @@ Gradle版本由源代码仓库锁定，在拉取/更新代码时将自动获取�
 
 ## 3.2.0.4构建过程中的帮助与支持
 
-若在构建**AAPS**应用时遇到困难，请先查阅专用[Android Studio故障排除](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html)章节。
+如果在构建 **AAPS** 应用的过程中遇到困难，有一个专门的 [**Android Studio 故障排除**](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html)章节，请先查阅。
 
 如果你认为构建说明中有错误、遗漏或令人困惑的地方，或者你仍然在努力解决问题，请联系[Facebook](https://www.facebook.com/groups/AndroidAPSUsers)或[Discord](https://discord.gg/4fQUWHZ4Mw)上的其他**AAPS**用户组。如果你想自己更改某些内容（如更新截图_等_），请提交一个[拉取请求（PR）](../SupportingAaps/HowToEditTheDocs.md)。
 
 ```{note}
-本页面同时展示了新版和经典版Android Studio用户界面的示例图片。
+本页面同时提供 **New**（新版）和旧版（**Classic**，经典版）Android Studio 用户界面的示例图片。
 ```
 
 ## 3.2.0.x至3.2.0.4更新概览
