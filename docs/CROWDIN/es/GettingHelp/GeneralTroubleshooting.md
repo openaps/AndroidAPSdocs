@@ -39,7 +39,7 @@ Si ninguno de los enlaces resuelve tu problema, mira [¿Dónde puedo obtener ayu
 * [Perfil: «La tasa basal no es compatible con la bomba actual»](#your-aaps-profile-basal-not-compatible)
 * [Bomba: «Los datos proceden de una bomba diferente»](#config-builder-wrong-pump-data)
 * [Nightscout Client](TroubleshootingNsClient.md)
-* **"AAPS settings cannot be read"** at start: the settings are encrypted with a key that Android keeps for **AAPS**, and that key does not open them any more, for example after the key store of the phone was reset. While this screen is shown, **AAPS** is not running and does not control the pump. Tap **Retry**: it closes and restarts **AAPS**. If that does not help, restart the phone. Use **Start fresh** only when nothing else helps: it sets the unreadable settings file aside (it is renamed and kept) and starts **AAPS** with empty settings. Then import your last [settings export](../Maintenance/ExportImportSettings.md).
+* **«No se pueden leer los ajustes de AAPS»** al iniciar: los ajustes están cifrados con una clave que Android guarda para **AAPS**, y esa clave ya no los abre, por ejemplo después de que se restableciera el almacén de claves del teléfono. Mientras se muestra esta pantalla, **AAPS** no está funcionando y no controla la bomba. Pulsa **Reintentar**: cierra y vuelve a iniciar **AAPS**. Si eso no ayuda, reinicia el teléfono. Usa **Empezar de nuevo** solo cuando nada más ayude: aparta el archivo de ajustes que no se puede leer (se le cambia el nombre y se conserva) e inicia **AAPS** con los ajustes vacíos. Después importa tu última [exportación de ajustes](../Maintenance/ExportImportSettings.md).
 
 ### Uso
 
