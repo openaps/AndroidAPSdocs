@@ -21,7 +21,7 @@ Some of these issues likely apply to other Bluetooth Insulin pumps too, the Medt
 
 Newer versions of Android have enabled Battery optimisation for the system Bluetooth app. This is known to cause some issues for Bluetooth pumps and CGMs.
 
-If you followed the [Setup Wizard](../SettingUpAaps/SetupWizard.md) and followed the configuration settings in the [Bluetooth Battery Optimisation](#setup-wizard-bluetooth-battery-optimisation) section then this setting should be correct, however if you followed an older version of this guide it's possible you have not changed this setting.
+Jos noudatit [ohjattua käyttöönottoa](../SettingUpAaps/SetupWizard.md) ja sen [Bluetoothin akun optimointi](#setup-wizard-bluetooth-battery-optimisation) -osion asetuksia, tämän asetuksen pitäisi olla oikein. Jos kuitenkin noudatit tämän oppaan vanhempaa versiota, et ehkä ole muuttanut tätä asetusta.
 
 Verify this is correctly configured if you have pump and CGM disconnections.
 
@@ -130,18 +130,18 @@ If an app is revoked you will need to scroll down until you see the list of revo
 
 ## Android 15 Frequent Bluetooth connection problems
 
-After upgrading Android or moving to a recent phone, **AAPS** frequently loses Bluetooth connection to the pump. The problem disappears temporarily when restarting the phone. If you use an **Omnipod DASH** and your phone runs Android 15, turning on the **Bluetooth bonding** setting may help improve the stability of the Bluetooth connection. To turn it on:
+After upgrading Android or moving to a recent phone, **AAPS** frequently loses Bluetooth connection to the pump. The problem disappears temporarily when restarting the phone. Jos käytät **Omnipod DASHia** ja puhelimessasi on Android 15, **Bluetooth-sidonta** -asetuksen kytkeminen päälle voi parantaa Bluetooth-yhteyden vakautta. To turn it on:
 
 ```{admonition} Android 16
 :class: warning
-Only turn on **Bluetooth bonding** on Android 15, and only if you experience connectivity issues. DO NOT turn on bonding on Android 16.
+Kytke **Bluetooth-sidonta** päälle vain Android 15:ssä ja vain, jos sinulla on yhteysongelmia. DO NOT turn on bonding on Android 16.
 ```
 
-1. Open the [Dash settings](#omnipod-dash-settings): open the DASH pump screen with **Manage** > **Pump** and press the **Settings** (gear) icon in the top-right corner.
+1. Avaa [Dash-asetukset](#omnipod-dash-settings): avaa DASH-pumppunäkymä valinnalla **Hallinta** > **Pumppu** ja paina oikean yläkulman **Asetukset**-kuvaketta (ratas).
 
    ![The DASH pump screen](../images/v4/Pumps/dash_pump_screen.png)
 
-2. Open the **Advanced Settings** section and turn on **Bluetooth bonding**.
+2. Avaa **Lisäasetukset** -osio ja kytke **Bluetooth-sidonta** päälle.
 
    ![Bluetooth bonding in the Advanced Settings section](../images/v4/Pumps/dash_settings_advanced.png)
 
