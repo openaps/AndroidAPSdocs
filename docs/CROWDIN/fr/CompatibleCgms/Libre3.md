@@ -22,7 +22,7 @@ Cette méthode utilise Juggluco pour recevoir les données brutes du capteur, à
 ### Étape 1 : Configurez Juggluco
 Téléchargez et installez l'application Juggluco depuis [ce lien](https://www.juggluco.nl/Juggluco/download.html). Suivez les instructions [ici](https://www.juggluco.nl/Juggluco/libre3/)
 
-Vérifiez que vous envoyez les glycémies à xDrip : dans les paramètres de Juggluco, vous pouvez configurer Juggluco pour envoyer ses glycémies à d'autres applications. Juggluco can send three types of such broadcasts: The **Patched Libre broadcast** was originally used by the patched Librelink app and can be used to send glucose values to xDrip.
+Vérifiez que vous envoyez les glycémies à xDrip : dans les paramètres de Juggluco, vous pouvez configurer Juggluco pour envoyer ses glycémies à d'autres applications. Juggluco peut envoyer trois types de diffusions (broadcasts) de ce genre : le **Patched Libre broadcast** était utilisé à l'origine par l'application Librelink patchée et peut servir à envoyer les glycémies à xDrip.
 
 ### Étape 2 : Configurez xDrip
 
