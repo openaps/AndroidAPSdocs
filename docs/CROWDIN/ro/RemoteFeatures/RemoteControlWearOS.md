@@ -309,13 +309,13 @@ If **AAPS** had to limit the dose, for example because the calculated bolus is a
     
     The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. A carbs entry shows its carbs in g, an insulin entry its fixed dose in U. A tap runs the entry after a confirmation on the watch. There is nothing to set on the watch: edit the entries on the phone, and turn on **Show on Watch** under **Device Selection** for each entry you want on the tile. Outside the valid hours of all your entries, the tile shows **No config available**.
     
-    ![A QuickWizard entry with Show on Watch turned on, and the tile it appears on](../images/wearos/quickwizard_watch_phone.png)
+    ![O intrare Asistent Rapid cu Afișați pe ceas activat și panoul în care apare](../images/wearos/quickwizard_watch_phone.png)
     
-    ### Scene tile
+    ### Panoul Scenariu
     
-    ![Scene tile](../images/wearos/tiles/tile_scene.png)
+    ![Panoul Scenariu](../images/wearos/tiles/tile_scene.png)
     
-    The [Scenes](#scenes-from-watch) of the phone. Each of the four places is set to **Automatic**, **None** or one scene in the tile settings. An **Automatic** place takes the next scene from the phone's list that no other place has claimed. A place set to a scene that no longer exists on the phone shows **Unavailable**.
+    [Scenariile](#scenes-from-watch) de pe telefon. Each of the four places is set to **Automatic**, **None** or one scene in the tile settings. An **Automatic** place takes the next scene from the phone's list that no other place has claimed. A place set to a scene that no longer exists on the phone shows **Unavailable**.
     
     ![Scene tile settings, four places set to Automatic](../images/wearos/tiles/tile_settings_scene.png)
     
@@ -361,17 +361,17 @@ If **AAPS** had to limit the dose, for example because the calculated bolus is a
     
     Notă: nu toate ecranele pot folosi modul mereu-aprins foarte bine. Poate cauza arderea ecranului, în special pe ecranele OLED mai vechi. În general, ceasurile vor estompa afișajul pentru a preveni arsurile; vă rugăm să verificați manualul, cu fabricantul sau internetul pentru recomandări.
     
-    ![Watchface Nightstand](../images/wearos/Watchface_nightstand.jpg)
+    ![Cadran pentru noptieră](../images/wearos/Watchface_nightstand.jpg)
     
-    ![Simplified UI](../images/wearos/Watchface_simplified_ui.png)
+    ![Interfață simplificată](../images/wearos/Watchface_simplified_ui.png)
     
     (WearOsSmartwatch-phone-alarms)=
     
-    ## Phone alarms on the watch
+    ## Alarmele telefonului pe ceas
     
-    ![A phone alarm on the watch](../images/wearos/alarm/phone_alarm_ringing.png)
+    ![O alarmă a telefonului pe ceas](../images/wearos/alarm/phone_alarm_ringing.png)
     
-    The watch shows the alarms of the phone, so you see why the phone makes a sound and can answer from the wrist. Ceasul vibrează și apoi din nou la fiecare jumătate de minut, timp de cinci minute, până când răspundeți. O notificare afișează titlul și textul alarmei, cu aceleași răspunsuri ca mementoul [Este timpul să mâncați](#WearOsSmartwatch-wizard-carb-time):
+    Ceasul afișează alarmele telefonului, astfel încât vedeți de ce telefonul scoate un sunet și puteți răspunde de la încheietură. Ceasul vibrează și apoi din nou la fiecare jumătate de minut, timp de cinci minute, până când răspundeți. O notificare afișează titlul și textul alarmei, cu aceleași răspunsuri ca mementoul [Este timpul să mâncați](#WearOsSmartwatch-wizard-carb-time):
     
     * **Opriți sunetul** sau o glisare: alarma se oprește, iar ecranul de alarmă de pe telefon se închide.
     * **Amuțiți 5 min**: alarma se oprește și sună din nou după cinci minute, pe telefon și pe ceas.
