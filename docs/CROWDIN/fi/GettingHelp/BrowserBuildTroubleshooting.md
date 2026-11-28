@@ -130,7 +130,7 @@ Asking for help? Share the name of the failed step and the error lines (a screen
 (aaps-ci-update-secret)=
 #### Update a secret
 
-Many fixes mean replacing the value of a secret. In your GitHub copy of AndroidAPS, go to **Settings** → **Secrets and variables** → **Actions** and tap the pencil next to the secret.
+Many fixes mean replacing the value of a secret. Siirry AndroidAPS-kopiossasi GitHubissa kohtaan **Settings** → **Secrets and variables** → **Actions** ja napauta secretin vieressä olevaa kynää.
 
 ![Secrets list](../images/Building-the-App/CI/aaps_ci_secret_update_1.png)
 
