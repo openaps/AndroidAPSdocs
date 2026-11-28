@@ -184,11 +184,11 @@ Ennen kuin voit aktivoida podin, varmista, että RileyLink on yhdistetty ja **Ri
 
     > ![Activate_Pod_7](../images/omnipod/Activate_Pod_7.png)
 
-08. Näkyviin tulee vahvistusikkuna: ”Kun painat OK, kanyyli asetetaan”. **ONLY press OK if you are ready to deploy the cannula**.
+08. Näkyviin tulee vahvistusikkuna: ”Kun painat OK, kanyyli asetetaan”. **Paina OK VAIN, jos olet valmis asettamaan kanyylin**.
 
     > ![Activate_Pod_8](../images/omnipod/Activate_Pod_8.png)
 
-09. On the **Insert Cannula** screen, it may take some time before the Omnipod responds and inserts the cannula (1-2 minutes maximum), so be patient.
+09. **Aseta kanyyli** -näytössä voi kestää jonkin aikaa, ennen kuin Omnipod vastaa ja asettaa kanyylin (enintään 1–2 minuuttia), joten ole kärsivällinen.
 
     > Jos RileyLink on aktivoitavan podin kantaman ulkopuolella, saat virheilmoituksen **Ei vastausta podilta**. Jos näin käy, siirrä RileyLink lähemmäs podia (noin 30 cm tai lähemmäs), mutta ei podin päälle tai aivan sen viereen, ja paina **Yritä uudelleen**.
     > 
@@ -204,7 +204,7 @@ Ennen kuin voit aktivoida podin, varmista, että RileyLink on yhdistetty ja **Ri
 
     > ![Activate_Pod_12](../images/omnipod/Activate_Pod_12.png)
 
-11. Näkyviin tulee **Podi aktivoitu** -näyttö. Check that the cannula has been inserted correctly, and change your pod if you think it has not. Paina **Valmis**. Congratulations! You have now started a new active pod session.
+11. Näkyviin tulee **Podi aktivoitu** -näyttö. Tarkista, että kanyyli on asettunut oikein, ja vaihda podi, jos epäilet, ettei se ole. Paina **Valmis**. Congratulations! You have now started a new active pod session.
 
     > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
     > 
@@ -225,7 +225,7 @@ Ennen kuin voit aktivoida podin, varmista, että RileyLink on yhdistetty ja **Ri
     ```
 
 ```{note}
-Jos aktivointi keskeytyi täytön jälkeen (esimerkiksi sovellus suljettiin), paina uudelleen **Aktivoi podi**. The wizard continues from the cannula insertion steps.
+Jos aktivointi keskeytyi täytön jälkeen (esimerkiksi sovellus suljettiin), paina uudelleen **Aktivoi podi**. Ohjattu toiminto jatkuu kanyylin asettamisen vaiheista.
 ```
 
 ### Deactivating a Pod
@@ -451,7 +451,7 @@ This screen shows information and status for both the currently paired pod commu
 
 > - **Osoite:** Yhdistetyn podin viestintälaitteen MAC-osoite.
 > - **Nimi:** Yhdistetyn podin viestintälaitteen Bluetooth-nimi.
-> - **Akun varaus:** Yhdistetyn podin viestintälaitteen akun nykyinen varaustaso. Only shown when **Show battery level reported by OrangeLink/EmaLink/DiaLink** is enabled.
+> - **Akun varaus:** Yhdistetyn podin viestintälaitteen akun nykyinen varaustaso. Näkyy vain, kun **Näytä OrangeLinkin/EmaLinkin/DiaLinkin ilmoittama akun varaus** on käytössä.
 > - **Yhteyden tila**: Podin viestintälaitteen ja AAPS-puhelimen välisen Bluetooth-yhteyden nykyinen tila.
 > - **Yhteysvirhe:** Jos podin viestintälaitteen Bluetooth-yhteydessä on virhe, sen tiedot näkyvät tässä.
 > - **Laiteohjelmiston versio:** Tällä hetkellä yhdistetyn podin viestintälaitteen laiteohjelmistoversio.
@@ -534,7 +534,7 @@ The screenshot above is from an earlier **AAPS** version, where this screen was 
 
 - **Podin tila:** Näyttää aktiivisen podin tilan (esimerkiksi **Ei aktiivista podia**, **Käynnissä** tai **Keskeytetty**).
 
-- **Viimeisin yhteys:** Näyttää, milloin aktiiviseen podiin saatiin viimeksi yhteys. The text turns red when the [pump unreachable threshold](#OmnipodEros-troubleshooting) is exceeded.
+- **Viimeisin yhteys:** Näyttää, milloin aktiiviseen podiin saatiin viimeksi yhteys. Teksti muuttuu punaiseksi, kun [pumpun yhteyskatkon raja](#OmnipodEros-troubleshooting) ylittyy.
 
 - *Hetki sitten* – alle 20 sekuntia sitten.
 - *Alle minuutti sitten* – yli 20 mutta alle 60 sekuntia sitten.
@@ -738,7 +738,7 @@ Settings for the pod communication device. Itse laite yhdistetään pumppunäkym
 
 - **Käytä hakua:** Etsii laitteita ennen yhdistämistä OrangeLinkiin. This can improve connections. It can also be used with other RileyLink clones if needed.
 
-- **Show battery level reported by OrangeLink/EmaLink/DiaLink:** Reports the actual battery level of the OrangeLink/EmaLink/DiaLink. It is **strongly recommended** that all OrangeLink/EmaLink/DiaLink users enable this setting.
+- **Näytä OrangeLinkin/EmaLinkin/DiaLinkin ilmoittama akun varaus:** Ilmoittaa OrangeLinkin/EmaLinkin/DiaLinkin todellisen akun varaustason. It is **strongly recommended** that all OrangeLink/EmaLink/DiaLink users enable this setting.
 
 - DOES NOT work with the original RileyLink.
 - May not work with RileyLink alternatives.
@@ -747,7 +747,7 @@ Settings for the pod communication device. Itse laite yhdistetään pumppunäkym
 
 - **Ota pariston vaihdon kirjaus käyttöön Toiminnoissa:** Käytettävissä vain, kun yllä oleva akun varaustason ilmoitusasetus on käytössä. Some pod communication devices can use regular batteries that you can change. Kun tämä asetus on käytössä, voit tallentaa [Careportal-merkinnän](#aaps-screens-careportal) **Pumpun pariston vaihto**, joka kirjaa vaihdon ja nollaa pariston iän.
 
-### Confirmation Beeps
+### Vahvistusäänimerkit
 
 Provides confirmation beeps from the pod for bolus, basal, SMB, and TBR delivery and changes.
 
