@@ -13,7 +13,7 @@ Temporary targets can be defined within those boundaries :
 | Minimum | 4 mmol/L or 72 mg/dL   |
 | Maximum | 10 mmol/L or 180 mg/dL |
 
-**AAPS**:ssä on kolme sisäänrakennettua **tilapäisen tavoitteen** esiasetusta: liikuntaan (**Activity**), aterioihin (**Ateria pian**) ja ennakoituun hypoglykemiaan (**Hypo**). Ne löytyvät **Tilapäinen tavoite** -näkymästä (**Hallinta** → **Tilapäinen tavoite**), jonka voit avata myös napauttamalla päänäkymän **target chip** -painiketta.
+**AAPS**:ssä on kolme sisäänrakennettua **tilapäisen tavoitteen** esiasetusta: liikuntaan (**Aktiivisuus**), aterioihin (**Ateria pian**) ja ennakoituun hypoglykemiaan (**Hypo**). Ne löytyvät **Tilapäinen tavoite** -näkymästä (**Hallinta** → **Tilapäinen tavoite**), jonka voit avata myös napauttamalla päänäkymän **target chip** -painiketta.
 
 Users should have realistic expectations on the results that can be achieved when selecting a **Temp-Target** in **AAPS**. The success of attaining a desired **BG** target will vary depending on a multiple factors ranging from: the reliability of the user’s **AAPS** settings, overall **BG** control, **IOB**, insulin sensitivity, insulin resistance, level of exertion undertaken during the exercise and so forth.
 
@@ -46,7 +46,7 @@ Users may also wish to consider:
 
 ### TT - Eating soon
 
-![TT Eating soon](../images/v4/TempTarget/TempTarget1.png)
+![TT Ateria pian](../images/v4/TempTarget/TempTarget1.png)
 
 **BG Target (default preset, adjustable)**
 
@@ -88,11 +88,11 @@ The screen has three parts:
 
 1. **Preset carousel** (top) — swipe through your TT presets. Each card shows the preset's **name**, **target** and **duration**; the currently running TT is highlighted.
 2. **Editori** (keskellä) – **Tilapäinen tavoite** ja **Kesto**, joita todella käytetään, sekä **Aktivointi**-päivämäärä ja -aika (aloitus).
-3. **Action bar** (bottom) — **➕ add**, **delete** and the **▶ activate** button.
+3. **Toimintopalkki** (alhaalla) – **➕ Lisää**, **Poista** ja **▶ Aktivoi** -painike.
 
 Selecting a preset card loads its **target** and **duration** into the editor.
 
-```{admonition} Sisäänrakennetut ja mukautetut esiasetukset :class: note Sisäänrakennetut esiasetukset – **Ateria pian**, **Activity** ja **Hypo** – ovat aina olemassa, eikä niitä **voi poistaa** (voit kuitenkin muuttaa niiden arvoja ja tallentaa). Any presets you create yourself are **custom** and can be edited or deleted freely.
+```{admonition} Sisäänrakennetut ja mukautetut esiasetukset :class: note Sisäänrakennetut esiasetukset – **Ateria pian**, **Aktiivisuus** ja **Hypo** – ovat aina olemassa, eikä niitä **voi poistaa** (voit kuitenkin muuttaa niiden arvoja ja tallentaa). Any presets you create yourself are **custom** and can be edited or deleted freely.
 
     <br />### Tilapäisen tavoitteen aktivointi
     
@@ -104,7 +104,7 @@ Selecting a preset card loads its **target** and **duration** into the editor.
     
     ```{admonition} Lukujen muokkaus koskee vain tätä kertaa – se ei muuta esiasetusta
     :class: important
-    Editorin **tavoite** ja **kesto** ovat arvot, joita **Aktivoi** käyttää *juuri nyt*. If you change them, that change is **temporary**: it applies only to this activation and **does not modify the saved preset**. This lets you "tweak and activate" a one-off TT (for example activate *Activity* at a slightly different target today) without permanently altering the preset.
+    Editorin **tavoite** ja **kesto** ovat arvot, joita **Aktivoi** käyttää *juuri nyt*. If you change them, that change is **temporary**: it applies only to this activation and **does not modify the saved preset**. Näin voit ”säätää ja aktivoida” kertaluonteisen TT:n (esimerkiksi aktivoida *Aktiivisuus*-esiasetuksen tänään hieman eri tavoitteella) muuttamatta esiasetusta pysyvästi.
     
 
 ### Saving changes to a preset
