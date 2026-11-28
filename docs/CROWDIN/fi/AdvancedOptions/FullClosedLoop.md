@@ -106,9 +106,9 @@ Erratic consumption of snacks and sweet drinks that are loaded with fast absorbi
 
 When exercising or being active, with a pump or hybrid closed loop it is recommended that the user reduces **IOB** prior to exercise.
 
-With **FCL**, the algorithm is tuned to detect **UAM** and automatically deliver insulin to counter **BG** rises.  A high **Temp Target** and lower **Profile Percentage** (effective already around meal start) should be set well in advance of any activity.
+With **FCL**, the algorithm is tuned to detect **UAM** and automatically deliver insulin to counter **BG** rises.  Korkea **tilapäinen tavoite** ja pienempi **profiilin prosenttiosuus** (voimassa jo aterian alun tienoilla) on asetettava hyvissä ajoin ennen liikuntaa.
 
-Unusual or erratic exercise activity levels present difficulties for **FCL**. Planning ahead is required for exercise (especially if you want to reduce the need for rescue carbs/snacks during sports low). After an active day it is recommended that a lower  **Percentage Profile** is set for overnight after the evening meal is fully digested: set in **Automations** an elevated (>100 mg/dL) **BG**  target, with **Enable SMB with high temp target** switched off in **AAPS** **Settings**.
+Unusual or erratic exercise activity levels present difficulties for **FCL**. Planning ahead is required for exercise (especially if you want to reduce the need for rescue carbs/snacks during sports low). Aktiivisen päivän jälkeen on suositeltavaa asettaa yöksi pienempi **profiilin prosenttiosuus**, kun ilta-ateria on kokonaan sulanut: aseta **automaatioissa** korotettu (>100 mg/dL) **verensokeri**tavoite ja kytke **AAPS**:n **Asetukset**-kohdasta pois **Ota SMB käyttöön korkealla tilapäisellä tavoitteella**.
 
 ## Hurdles for kids
 
@@ -126,13 +126,13 @@ In **HCL** safety restrictions are implemented regarding bolus sizes that can be
 
 **FCL** loopers no longer need to give a sizable bolus around meal start. The impact of this means that restrictions in size limits for **SMBs** must be widened to make the loop capable of delivering large enough **SMBs**.
 
-If you are operating with **AAPS** in the Master release, it is suggested **AAPS**' **Settings** are set up with the maximum allowed **SMB** size so that **FCL** can give (maxUAMSMBBasalMinutes=120, i.e. 2 hours worth of basal at that daytime).
+Jos käytät **AAPS**:n Master-versiota, on suositeltavaa, että **AAPS**:n **Asetukset**-kohdassa sallitaan suurin mahdollinen **SMB**-koko, jonka **FCL** voi antaa (maxUAMSMBBasalMinutes=120, eli kyseisen vuorokaudenajan 2 tunnin basaalimäärä).
 
-If your basal rate is very low, the resulting **SMB** limits might be too low to allow sufficient control to tackle postprandial **BG** rises. One possible solution is to avoid diets that cause strong **BG** spikes. The [Auto ISF](#Open-APS-features-auto-isf) algorithm (only available in a dev build with engineering mode) has a **SMB max range extension** setting that expands the standard maximum of 2 hours worth of basal by a factor of >1, and lets you raise the default 50% **SMB delivery ratio**.
+If your basal rate is very low, the resulting **SMB** limits might be too low to allow sufficient control to tackle postprandial **BG** rises. One possible solution is to avoid diets that cause strong **BG** spikes. [Auto ISF](#Open-APS-features-auto-isf) -algoritmissa (saatavilla vain dev-versiossa, jossa engineering mode on käytössä) on **SMB:n enimmäisalueen laajennus** -asetus, joka laajentaa vakiomaksimia (2 tunnin basaalimäärä) kertoimella >1, ja sen avulla voit nostaa **SMB-annostelusuhde** -asetuksen oletusarvoa 50 %.
 
 **Follow the instructions to enable AAPS to mimic your bolussing via a couple of SMBs**.
 
-Check the **APS** plugin screen (**Configuration → APS → Open plugin**) periodically to see whether your **SMBs** are allowed to be sufficient enough to deliver the required insulin needed for the loop around meal starts.
+Tarkista ajoittain **APS**-lisäosan näkymästä (**Kokoonpano → APS → Avaa lisäosa**), sallitaanko **SMB**:iesi olla riittävän suuria, jotta ne antavat aterian alun tienoilla tarvittavan insuliinin.
 
 If not, your tuning efforts will sometimes come to nothing!
 
@@ -161,7 +161,7 @@ Boxes to tick at the top. You have the option:
 
 - In your **Automation** list, you can tick the check-mark (to the left of each field) OFF => This de-activates that **Automation**. For instance you can do this for all breakfast related **FCL** **Automations** to go to **HCL** for breakfast(s).
 
-- For each **Automation** rule you can tick the box for User action => then the defined Actions will not automatically be executed when Conditions apply. Rather, the **AAPS** main screen will alert you whenever your **FCL** would automatically give a **SMB**. You have the opportunity then to say ‘yes’ or ‘no’. This is extremely useful in your tuning phase.
+- Jokaiselle **automaatio**säännölle voit valita ruudun ”Käyttäjän toiminto” => tällöin määritettyjä toimintoja ei suoriteta automaattisesti, kun ehdot täyttyvät. Sen sijaan **AAPS**:n päänäkymä ilmoittaa sinulle aina, kun **FCL** antaisi automaattisesti **SMB**:n. You have the opportunity then to say ‘yes’ or ‘no’. This is extremely useful in your tuning phase.
 
 This feature can be useful for certain situations like “foot to floor” syndrome where there is a sudden rise in **BG** when getting up in the morning, but the user wants to prevent a fully automatic “breakfast started” response.
 
@@ -199,7 +199,7 @@ If Conditions apply, **AAPS** would give 1 or 2 **SMBs** in the next 12 minutes,
 
 The same **Automation** probably will kick in also in higher carb meals, once the steep rise as defined in Automation#1 is over.
 
-You need to “stage” these two (+ maybe a third) **Automations** to fit with what you see in your meal (variety) => Setting appropriate jump sizes, **iob** criteria, and amplifications will be an iterative tuning process.  Also, if you include appropriate time slots in the Conditions, you can easy do different Automations for your different daily meals times (breakfast, lunch, dinner).
+You need to “stage” these two (+ maybe a third) **Automations** to fit with what you see in your meal (variety) => Setting appropriate jump sizes, **iob** criteria, and amplifications will be an iterative tuning process.  Jos lisäät ehtoihin sopivat aikavälit, voit myös helposti tehdä eri automaatiot päivän eri ateria-ajoille (aamiainen, lounas, päivällinen).
 
 Note that, still in the rise phase (!), the "overflow" of **iob** must be blocked so that the late effects of the **insulin** (the "**tail**" after 3-5 hours) will not exceed the braking capacity of the loop through zero-temping (“taking away” basal, to reduce hypo risk).
 
@@ -207,7 +207,7 @@ With large meals there is **sometimes a second increase**. By then, usually also
 
 Soon after a few initial **SMBs** are given comes a **balanced phase** where moderate delivery of insulin should cover the additional carbs absorbed. (Except in low carb meals, where the loop might see too weak of a **BG** rise, and go into zero-temping right away already now).
 
-The **AAPS** main screen (where you see cob=0 in **UAM** full loop) might in this phase ask for more carbs required. In **UAM** mode that simply means, you could make a very rough plausibility check: Is that amount of carbs likely in your body, un-absorbed from your meal just about an hour ago (about which you gave your loop no info)?
+**AAPS**:n päänäkymä (jossa näet **UAM**-full loop -käytössä cob=0) voi tässä vaiheessa pyytää lisää hiilihydraatteja. In **UAM** mode that simply means, you could make a very rough plausibility check: Is that amount of carbs likely in your body, un-absorbed from your meal just about an hour ago (about which you gave your loop no info)?
 
 
 ### iob threshold
@@ -272,7 +272,7 @@ In order to prevent hypo in post-meal hours 3 – 5, reduce the aggressiveness b
 - The iob threshold could be differentiated according to meals: By cloning the automations, you could easily differentiate for breakfast, lunch, and dinner time slots (or even for geo-locations, like company cafeteria, or at mother-in-law etc)
 > You could differentiate within these time slots even further by setting different TTs for low carb vs. fast carb, etc., and thus be able to “code for” different meal classes that may occur at this time of day, and call them up with **Automations** specially tuned for them. This is probably not necessary, unless your diet habits do vary a lot.
 
-Before a special meal challenge, you can raise your **iob** threshold, or make another change in any of your Automations within under 5 seconds, right on your AAPS phone (**Manage → Automation**).
+Ennen erityistä ateriahaastetta voit nostaa **iob**-kynnystäsi tai tehdä muun muutoksen mihin tahansa automaatioosi alle 5 sekunnissa suoraan AAPS-puhelimellasi (**Hallinta → Automaatio**).
 
 The hypo danger some hours after the meal is essentially a question of whether your meal composition was such, that the **insulin tails from fighting the bulk of carbs** will be **consumed by “extended carbs”** (excessive/delayed carb absorption/protein/fat/fibre).
 
@@ -280,8 +280,8 @@ Over time you will learn patterns, tune your Automations – maybe even adjust y
 
 ### Order of programmed Automations
 
-Problems can arise with overlapping definitions in **Automations**. Example: The problem is that delta >8 is also delta >5, i.e. there may be two competing **Automations** What does the loop do then? It always decides according to the sequence in which your **Automations** appear in **Manage → Automation**.  Example: The delta > +8 rule must come first (and launch the strongest boost if all conditions apply); then comes the check for delta >5 (and a milder response). If done the other way round, the delta>8 rule would never come into effect because the delta>5 already applies, case closed.
-> Tip for Automations: Order changes are very easy to make. In **Manage → Automation**, touch and hold the **=** handle on the right of a rule and drag it to another position.
+Problems can arise with overlapping definitions in **Automations**. Example: The problem is that delta >8 is also delta >5, i.e. there may be two competing **Automations** What does the loop do then? Se ratkaisee aina sen järjestyksen mukaan, jossa **automaatiosi** näkyvät kohdassa **Hallinta → Automaatio**.  Example: The delta > +8 rule must come first (and launch the strongest boost if all conditions apply); then comes the check for delta >5 (and a milder response). If done the other way round, the delta>8 rule would never come into effect because the delta>5 already applies, case closed.
+> Tip for Automations: Order changes are very easy to make. Kohdassa **Hallinta → Automaatio** kosketa pitkään säännön oikealla puolella olevaa **=**-kahvaa ja vedä se toiseen kohtaan.
 
 Also it is very easy and quick to adjust any conditions or actions at any time, within seconds, just on your AAPS smartphone; for instance if you head into a very special eating event. (But don’t forget to set it back to normal on/for the next day).
 
@@ -291,7 +291,7 @@ Also it is very easy and quick to adjust any conditions or actions at any time, 
 
 ### How to get back into Hybrid Closed Loop
 
-You can untick the checkboxes of the **Automations** related to your **FCL**, and go back to bolusing for meals and make carb inputs again. If you had removed the **Insulin** or **Calculator** buttons from your main screen, add them back in the [QuickLaunch toolbar](#quicklaunch) configuration (they always remain available under **Treatments** in the bottom navigation). Be aware that now it is again up to you to bolus for meals.
+You can untick the checkboxes of the **Automations** related to your **FCL**, and go back to bolusing for meals and make carb inputs again. Jos olet poistanut **Insuliini**- tai **Laskuri**-painikkeet päänäkymästä, lisää ne takaisin [pikatoimintopalkin](#quicklaunch) asetuksissa (ne ovat aina käytettävissä alanavigoinnin **Hoidot**-kohdassa). Be aware that now it is again up to you to bolus for meals.
 
 It may be wise to do **FCL** only for meals (time slots) where **Automations** are fully defined and clicked on, and un-click only those for the other meal times when you like to do **HCL** (or have none defined yet, in your transition period).
 
@@ -323,12 +323,12 @@ For instance, it is perfectly possible, without any extra steps after **Automati
 
 - Meals are falsely recognized
     - Check whether you could set bigger deltas to trigger first **SMB**
-    - Click “User action” in the related Automation, so in the future you can ad hoc decide to block execution of the Automation if not meal-related
+    - Valitse ”Käyttäjän toiminto” kyseisessä automaatiossa, jotta voit jatkossa päättää tilanteen mukaan estää automaation suorittamisen, jos tilanne ei liity ateriaan
     - To prevent snacks from triggering **SMBs** as for a meal, set a TT>100 when snacking (as you would do in sports and for anti-hypo snacks, anyways)
 - SMBs deliver overall too much insulin
-    - Check (real-time) in the **APS** plugin screen whether **SMB max range extension** must be set smaller
+    - Tarkista (reaaliajassa) **APS**-lisäosan näkymästä, pitääkö **SMB:n enimmäisalueen laajennus** -asetusta pienentää
     - Check (real-time) in the **APS** plugin screen whether **Percentage Profile** must  be set smaller
-    - SMB delivery ratio probably can be set smaller. Note in this case, it works across the board for all **SMBs** (all time slots),
+    - Asetusta ”SMB-annostelusuhde” voi luultavasti pienentää. Note in this case, it works across the board for all **SMBs** (all time slots),
 - Problems with insulin “tail” after meals
     - You may need to take a snack (seeing hypo prediction) or glucose tablets (if already in hypo zone). But note that the carbs required the loop might tell you at some point are very likely exaggerated as the loop has absolutely zero info on your carb intake (while you may be able to guess how much more, incl. from fats and proteins) is still waiting to be absorbed.
     - A valuable information would be whether the problem originates mostly in the bg rise phase already. Then setting a lower iobTH might be an easy remedy.
