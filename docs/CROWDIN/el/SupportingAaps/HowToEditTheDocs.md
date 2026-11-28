@@ -403,7 +403,7 @@ Instead of: *“You should just think of it as a complete statement.”*
 
 - Αγνοήστε επιλογές/εναλλακτικές/…. Καμία ασάφεια
 
-- Μεταβάσεις βημάτων: τελειώστε ένα βήμα με μια πρόταση που οδηγεί λογικά στο επόμενο βήμα. Example: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- Μεταβάσεις βημάτων: τελειώστε ένα βήμα με μια πρόταση που οδηγεί λογικά στο επόμενο βήμα. Παράδειγμα: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
 
 - Τίτλος **Tutorial** (επικεφαλίδα επιπέδου 1)
 
@@ -489,7 +489,7 @@ Instead of: *“You should just think of it as a complete statement.”*
         
         Χρησιμοποιείτε προστακτική με συνθήκη.
         
-        *Refer to the x reference guide for a full list of options.*
+        *Δείτε τον οδηγό αναφοράς του x για πλήρη λίστα επιλογών.*
         
         Μη γεμίζετε τον πρακτικό οδηγό how-to με κάθε πιθανό πράγμα που μπορεί να κάνει ο χρήστης σχετικά με το x.
 
