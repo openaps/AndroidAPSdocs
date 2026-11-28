@@ -13,40 +13,40 @@ Please follow the instructions in the [update manual](UpdateToNewVersion.md) to 
 
 ```{admonition} Upgrading from AAPS v3?
 :class: tip
-See [What changed in AAPS v4](V4Changes.md) for the notable behavioral changes — features that have moved, been renamed, or been removed.
+有关值得注意的行为变化（已移动、已重命名或已删除的功能），请参见 [AAPS v4 的变化](V4Changes.md)。
 ```
 
-You will receive a notification like this when a new update is available:
+当有新的更新可用时，您会收到类似这样的通知：
 
 ![Update info](../images/AAPS_LoopDisable90days.png)
 
 如果在到期日之前未更新，**AAPS**将切换至开环模式。
 
-See [End of life](EndOfLife.md) for AAPS version end dates.
+有关 AAPS 各版本的终止日期，请参见[版本终止日期](EndOfLife.md)。
 
-**Do not ignore the notification.** New versions of **AAPS** provide important safety fixes. Therefore, every **AAPS** user must update to the latest version as soon as possible. This is an effort to try to improve the safety for each **AAPS** user and the DIY community. 感谢您的理解。
+**不要忽略该通知。**新版本的 **AAPS** 提供重要的安全修复。因此，每位 **AAPS** 用户都必须尽快更新到最新版本。 This is an effort to try to improve the safety for each **AAPS** user and the DIY community. 感谢您的理解。
 
 (maintenance-android-version-aaps-version)=
 
 ## Android版本与AAPS版本
 
-If your smartphone uses an Android Version older than Android 12 you will not be able to use AAPS v3.4 and up as it requires at least Android 12.
+如果您的智能手机使用的 Android 版本低于 Android 12，您将无法使用 AAPS v3.4 及更高版本，因为它至少需要 Android 12。
 
 为允许旧版Android用户继续使用旧版AAPS，我们推送了仅修改版本验证的新版本，不包含其他改进。不包含其他改进。
 
-Find your Android version in the table below and use the matching **AAPS** version. The code is downloaded from <https://github.com/nightscout/AndroidAPS> using the branch shown.
+在下表中找到您的 Android 版本，并使用对应的 **AAPS** 版本。代码从 <https://github.com/nightscout/AndroidAPS> 下载，使用表中所示的分支。
 
-| Your Android version | AAPS version to use | Branch to download                                               |
-| -------------------- | ------------------- | ---------------------------------------------------------------- |
-| Android 12 and up    | Latest version      | [master](https://github.com/nightscout/AndroidAPS) (default)     |
-| Android 11           | **3.3.2.1**         | [3.3.2.1](https://github.com/nightscout/AndroidAPS/tree/3.3.2.1) |
-| Android 9, 10        | **3.2.0.4**         | [3.2.0.4](https://github.com/nightscout/AndroidAPS/tree/3.2.0.4) |
-| Android 8            | **2.8.2.1**         | [2.8.2.1](https://github.com/nightscout/AndroidAPS/tree/2.8.2.1) |
-| Android 7            | **2.6.2**           | [2.6.2](https://github.com/nightscout/AndroidAPS/tree/2.6.2)     |
+| 您的 Android 版本     | 应使用的 AAPS 版本 | 要下载的分支                                                           |
+| ----------------- | ------------ | ---------------------------------------------------------------- |
+| Android 12 and up | 最新版本         | [master](https://github.com/nightscout/AndroidAPS)（默认）           |
+| Android 11        | **3.3.2.1**  | [3.3.2.1](https://github.com/nightscout/AndroidAPS/tree/3.3.2.1) |
+| Android 9、10      | **3.2.0.4**  | [3.2.0.4](https://github.com/nightscout/AndroidAPS/tree/3.2.0.4) |
+| Android 8         | **2.8.2.1**  | [2.8.2.1](https://github.com/nightscout/AndroidAPS/tree/2.8.2.1) |
+| Android 7         | **2.6.2**    | [2.6.2](https://github.com/nightscout/AndroidAPS/tree/2.6.2)     |
 
 ## WearOS版本
 
-- AAPS requires WearOS 3.0, 3.2 or 3.5 (Android 11, API level 30) or newer. WearOS 2 watches are not supported.
+- AAPS 需要 WearOS 3.0、3.2 或 3.5（Android 11，API 级别 30）或更新版本。不支持 WearOS 2 手表。
 
 ```{tip}
 WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-WearOS5)。
@@ -64,59 +64,59 @@ Release date: 31-10-2026
 
 **New features**
 
-- New user interface: phone app rebuilt in Jetpack Compose @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md) @MilosKozak
-- Kotlin Multiplatform migration, client for Windows, Mac, Linux desktop and iOS @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): save a set of actions and run them together @MilosKozak
-- [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md): send commands from a client phone to the master @MilosKozak
-  - [Client roles](#client-master-control-roles): Read-only, Meals, Caregiver or Admin for each client @MilosKozak
-  - [Hardened mode](#client-master-control-hardened-mode): with client control on, the master takes changes only from paired clients @MilosKozak
-  - Pairing with a QR code that also sets up Nightscout on the client, or with a PIN; the pairing secret is replaced right after pairing @MilosKozak
-  - [Own Nightscout token](#client-master-control-own-token) for each client, with only the rights a client needs @MilosKozak
-- [Insulin concentration](../AdvancedOptions/InsulinConcentration.md) support (U200, U500) across pumps, wizard and profiles @Philoul @MilosKozak
-- Insulin management: insulin catalogue, nicknames, selection in profile and wizard @Philoul
-- Calibration plugin @MilosKozak
-- [Smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md): Unscented Kalman Filter (UKF) @piecycle
+- 新的用户界面：手机应用使用 Jetpack Compose 重新构建 @MilosKozak
+- [全局搜索](../DailyLifeWithAaps/GlobalSearch.md) @MilosKozak
+- Kotlin Multiplatform 迁移，适用于 Windows、Mac、Linux 桌面和 iOS 的客户端 @MilosKozak
+- [情景](../DailyLifeWithAaps/Scenes.md)：保存一组操作并一起运行 @MilosKozak
+- [主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)：从客户端手机向主机发送指令 @MilosKozak
+  - [客户端角色](#client-master-control-roles)：为每个客户端设置只读、餐食、照护者或管理员 @MilosKozak
+  - [强化模式](#client-master-control-hardened-mode)：开启客户端控制后，主机只接受来自已配对客户端的更改 @MilosKozak
+  - 使用二维码配对（同时在客户端上设置 Nightscout），或使用 PIN 码配对；配对密钥在配对后立即更换 @MilosKozak
+  - 每个客户端使用[自己的 Nightscout 令牌](#client-master-control-own-token)，只具有客户端所需的权限 @MilosKozak
+- 在泵、向导和配置文件中支持[胰岛素浓度](../AdvancedOptions/InsulinConcentration.md)（U200、U500） @Philoul @MilosKozak
+- 胰岛素管理：胰岛素目录、昵称，以及在配置文件和向导中选择胰岛素 @Philoul
+- 校准插件 @MilosKozak
+- [平滑](../CompatibleCgms/SmoothingBloodGlucoseData.md)：无迹卡尔曼滤波器（UKF） @piecycle
 - New [automation actions](#automations-automation-action): **Change smoothing** @olorinmaia, and **Run**, **Enable** or **Disable scene** @MilosKozak
-- [Site rotation](#Aapsscreens-site-rotation): track and rotate infusion sites @Philoul @MilosKozak
-- [Autotune](../AdvancedOptions/Autotune.md) rework @Philoul
-- New [widgets](../DailyLifeWithAaps/Widgets.md) @MilosKozak @t1dude
-- Accessibility: the phone app works with a screen reader - named controls, spoken status, graph descriptions and headings to skim @MilosKozak
-- [Settings import](../Maintenance/ExportImportSettings.md): can keep the pump settings @MilosKozak
-- Persistent notification uses Android live updates, with Samsung Now bar support and the delta @premnirmal
-- BG graph: [press and hold](#aaps-screens-graph-press-and-hold) to see the values at a reading, on every graph of the overview @t1dude @olorinmaia
-- Performance improvements @MilosKozak
-- Automatic e-carbs in Bolus wizard @MilosKozak
+- [部位轮换](#Aapsscreens-site-rotation)：记录并轮换输注部位 @Philoul @MilosKozak
+- 重写 [Autotune](../AdvancedOptions/Autotune.md) @Philoul
+- 新的[小部件](../DailyLifeWithAaps/Widgets.md) @MilosKozak @t1dude
+- 无障碍：手机应用可与屏幕阅读器配合使用，包括有名称的控件、朗读状态、图表描述以及便于快速浏览的标题 @MilosKozak
+- [设置导入](../Maintenance/ExportImportSettings.md)：可以保留泵设置 @MilosKozak
+- 常驻通知使用 Android 实时更新（live updates），支持 Samsung Now bar，并显示增量 @premnirmal
+- 血糖图表：在主界面的每个图表上[长按](#aaps-screens-graph-press-and-hold)，即可查看某个读数处的数值 @t1dude @olorinmaia
+- 性能改进 @MilosKozak
+- 大剂量向导中的自动扩展碳水（eCarbs） @MilosKozak
 
 **New devices**
 
-- **CareLevo**: new [pump driver](../CompatiblePumps/CareLevo.md) @Kisu-Choi @MilosKozak
-- **Dana-i2**: support @MilosKozak
-- **Instara**: new CGM source @leohunt
+- **CareLevo**：新的[泵驱动程序](../CompatiblePumps/CareLevo.md) @Kisu-Choi @MilosKozak
+- **Dana-i2**：新增支持 @MilosKozak
+- **Instara**：新的 CGM 血糖来源 @leohunt
 
 **Pump Driver Improvements**
 
-- Pump overview screens rebuilt for Insight, Medtronic, Medtrum, Omnipod, Dana, Diaconn and Equil @MilosKozak
+- 重新构建了 Insight、Medtronic、Medtrum、Omnipod、Dana、Diaconn 和 Equil 的泵概览界面 @MilosKozak
 - **Omnipod DASH**: PDM style Ref codes and readable fault descriptions, drift compensation always on, better bolus type reporting @nl-ruud
-- **Omnipod**: hard-end date for Dash & Eros @mcnelson
-- **DanaR, RS**: pump emulator for testing @MilosKozak
-- **Equil**: pump emulator for testing @MilosKozak
-- Many pump and loop fixes @MilosKozak and others
+- **Omnipod**：Dash 和 Eros 的硬性截止时间 @mcnelson
+- **DanaR, RS**：用于测试的泵模拟器 @MilosKozak
+- **Equil**：用于测试的泵模拟器 @MilosKozak
+- 许多泵和闭环修复 @MilosKozak 及其他人
 
 **Wear OS**
 
-- [Watch app](../WearOS/WearOsSmartwatch.md) rebuilt in Compose, new tiles and complications, automatic watch face install (Watch Face Push) on Wear OS 6+ @olorinmaia @Philoul
-- CustomWatchface available for WearOS 6.0 (GW7, GW8, GW9...) with a WFF dedicated watchface @Philoul @olorinmaia
-- CustomWatchface can now include 5 Complication slots you can customize (new feature only available for older watches) @Philoul
-- New [WFF watchface based on AAPS complications](#wearos-complications-watchface-setup) @olorinmaia
-- Corrections in Bolus wizard and Quick wizard result @olorinmaia
-- New BG graph and Running mode activity in main menu @olorinmaia
-- Bolus wizard: [meal type](#WearOsSmartwatch-wizard-meal-type) page that splits the carbs like the phone wizard, and [carb time](#WearOsSmartwatch-wizard-carb-time) with the *time to eat* reminder on the watch @olorinmaia
-- [Phone alarms on the watch](#WearOsSmartwatch-phone-alarms): the watch shows the alarm and offers Silence and Mute 5 min @olorinmaia
+- [手表应用](../WearOS/WearOsSmartwatch.md)使用 Compose 重新构建，新的卡片和小工具，在 Wear OS 6+ 上自动安装表盘（Watch Face Push） @olorinmaia @Philoul
+- CustomWatchface 现已可用于 WearOS 6.0（GW7、GW8、GW9...），使用专用的 WFF 表盘 @Philoul @olorinmaia
+- CustomWatchface 现在可以包含 5 个可自定义的小工具位置（新功能仅适用于较旧的手表） @Philoul
+- 新的[基于 AAPS 小工具的 WFF 表盘](#wearos-complications-watchface-setup) @olorinmaia
+- 修正了大剂量向导和快速向导的结果 @olorinmaia
+- 主菜单中新增血糖图表和运行模式界面 @olorinmaia
+- 大剂量向导：新增[餐食类型](#WearOsSmartwatch-wizard-meal-type)页面，像手机向导一样分配碳水化合物；新增[碳水时间](#WearOsSmartwatch-wizard-carb-time)，并在手表上提供*吃饭时间*提醒 @olorinmaia
+- [手表上的手机警报](#WearOsSmartwatch-phone-alarms)：手表显示警报，并提供“静音”和“静音 5 分” @olorinmaia
 
 **Build**
 
-- CI workflows for tag/branch builds, JDK version mapping @Angus-repo
+- 用于标签/分支构建的 CI 工作流，JDK 版本映射 @Angus-repo
 
 **Contributors**
 
@@ -130,7 +130,7 @@ Full changelog: <https://github.com/nightscout/AndroidAPS/compare/3.4.2.6...4.0.
 
 ## Version 3.4.2.6
 
-- Equil: improve stability @MilosKozak
+- Equil：提高稳定性 @MilosKozak
 
 ---
 
@@ -306,7 +306,7 @@ Release date: 31-12-2025
 
 * various improvements @MilosKozak @Philoul @olorinmaia
 
-**自动操作**
+**自动化**
 
 * New SMB control action - enable/disable SMB via automation @MilosKozak
 
@@ -325,16 +325,16 @@ Release date: 31-12-2025
 
 ## Version 3.3.2.1
 
-Release date: 13-08-2025
+发布日期：2025年8月13日
 
-- Fixed Omnipod Bluetooth connection on Android 16
-- CI process (Browser build)
-- Fix mmol-mgdl conversion
-- Fix wrong time selection in dialogs in some timezones
-- Fix reading keys in simple mode
-- Fix missed predictions on wear
-- Improved ConfigBuilder
-- Improved NSCv3 full sync
+- 修复了 Android 16 上 Omnipod 的蓝牙连接
+- CI 流程（浏览器构建）
+- 修复 mmol-mgdl 转换
+- 修复了某些时区中对话框里时间选择错误的问题
+- 修复简单模式下读取设置项（keys）的问题
+- 修复手表上预测缺失的问题
+- 改进配置构建器
+- 改进 NSCv3 完全同步
 
 ---
 
@@ -555,14 +555,14 @@ Release date: 29-12-2024
 
 发布日期：2024年02月27日
 
-这是最后一个支持Android 10的版本。如果如法升级到Android 11, [请将 AAPS 升级到 3.2.0.4](#update-aaps-3204).
+这是最后一个支持Android 10的版本。如果您无法升级到 Android 11，[请将 AAPS 更新到 3.2.0.4](#update-aaps-3204)。
 
 **变更内容**
 
 - 支持xDrip G7
-- 修复美敦力
+- Medtrum 修复
 - 修复自动化图标
-- 修复绕过目标1
+- 修复完成目标 1 的问题
 
 ---
 
@@ -824,9 +824,9 @@ Release date: 03-11-2018
 ```{admonition} First version of **AAPS**
 :class: note
 
-The first test version started in 2015 and the first release was in 2016.
+第一个测试版本于 2015 年开始，第一个正式版本于 2016 年发布。
 
-The exact chronology of these releases is not available at the moment but as this question has been asked several times we document it here.
+这些版本的确切时间顺序目前无法提供，但由于这个问题已被问过多次，我们在这里记录下来。
 
 ```
 ![AAPS 1.0](../images/update/AAPS1.0.png)
