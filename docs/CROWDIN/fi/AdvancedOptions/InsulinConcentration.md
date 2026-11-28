@@ -175,7 +175,7 @@ When you start from U100 insulin, all your profile, historical data and reports 
 1. Select the target concentration in the dropdown menu (e.g. `U200`).
 1. Then select the right insulin below. Kunnes vahvistat, insuliinin nimen yläpuolella lukee **Otetaan käyttöön** (eikä **Nyt käytössä**).
 
-   ![An insulin picked but not confirmed yet: Will be activated](../images/v4/Insulin/insulin_will_be_activated.png)
+   ![Valittu mutta vielä vahvistamaton insuliini: Otetaan käyttöön](../images/v4/Insulin/insulin_will_be_activated.png)
 
 1. **Tärkeää:** pitoisuuden vaihto kirjataan AAPS:ään vasta, kun profiilin vaihto on viety pumppuun.
    - This step is mandatory for all Patch/Pod pumps.
