@@ -232,9 +232,9 @@ Users are encouraged to keep their phone Android version up-to-date, including w
 :class: warning
 Samsung has an unfortunate track record of forcing updates on their phones, which can cause Bluetooth connectivity issues. To disable these forced updates, you need to switch the phone to "developer mode":
 
-1. Go to **Settings** > **About phone** > **Software information**, then tap **Build number** until it confirms you have unlocked developer mode.
+1. Siirry kohtaan **Asetukset** > **Puhelimen tiedot** > **Ohjelmistotiedot** (Settings > About phone > Software information) ja napauta **Koontiversion numero** (Build number) -kohtaa, kunnes puhelin vahvistaa, että kehittäjätila on otettu käyttöön.
 2. Go back to the main **Settings** menu, where you should see a new **Developer options** menu item.
-3. Open **Developer options**, scroll to find **Auto system update**, and turn it off.
+3. Avaa **Kehittäjäasetukset**, vieritä kohtaan **Automaattinen järjestelmäpäivitys** (Auto system update) ja poista se käytöstä.
 ```
 
 ```{admonition} Google Play Protect potential issue
