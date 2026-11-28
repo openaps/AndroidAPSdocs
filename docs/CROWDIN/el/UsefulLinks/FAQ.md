@@ -74,7 +74,7 @@
   * το τρέχον [apk](../SettingUpAaps/BuildingAaps.md) του AAPS και κάθε άλλης εφαρμογής που χρησιμοποιείτε (π.χ. xDrip, Juggluco, BYODA).
   * το αρχείο keystore σας (από τη δημιουργία του apk) και τον κωδικό του,
   * τα πιο πρόσφατα αρχεία εξαγωγής ρυθμίσεων από το AAPS και τις άλλες εφαρμογές σας,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * τον κύριο κωδικό του **AAPS**: χωρίς αυτόν δεν μπορείτε να εισαγάγετε το αρχείο ρυθμίσεων. Αν τον ξεχάσατε, δείτε [Πώς επαναφέρω τον κύριο κωδικό;](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -175,7 +175,7 @@
 
 Με το κύκλωμα θα πρέπει να δοκιμάσετε τα εξής βήματα:
 
-* Make a [profile switch](#ProfileSwitch-change-percentage) below 100%: tap the profile name on the main screen, tap the round **▶** button, then set **Percentage** and **Duration**.
+* Κάντε μια [αλλαγή προφίλ](#ProfileSwitch-change-percentage) κάτω από 100%: πατήστε το όνομα του προφίλ στην κύρια οθόνη, πατήστε το στρογγυλό κουμπί **▶** και μετά ορίστε **Ποσοστό** και **Διάρκεια**.
 * Ορίστε έναν [προσωρινό στόχο άσκησης](#TempTargets-activity-temp-target) πάνω από τον συνηθισμένο σας στόχο. Με ποσοστό κάτω από 100 % και μια διάρκεια, η ίδια οθόνη **Ενεργοποίηση** προσφέρει έναν διακόπτη **Προσωρινός στόχος / Άσκηση** που ξεκινά και τα δύο μαζί.
 * Αν χρησιμοποιείτε SMB, βεβαιωθείτε ότι οι επιλογές [«Ενεργοποίηση SMB με υψηλό προσωρινό στόχο»](#Open-APS-features-enable-smb-with-high-temp-targets) και [«Ενεργοποίηση SMB πάντα»](#Open-APS-features-enable-smb-always) είναι απενεργοποιημένες.
 
@@ -194,7 +194,7 @@
 Το αλκοολούχο ποτό είναι επικίνδυνο σε λειτουργία κλειστού κυκλώματος, καθώς ο αλγόριθμος δεν μπορεί να προβλέψει σωστά το BG που επηρεάζεται από το αλκοόλ. Πρέπει να βρείτε τη δική σας μέθοδο αντιμετώπισης χρησιμοποιώντας τις παρακάτω λειτουργίες του AAPS:
 
 * Απενεργοποίηση λειτουργίας κλειστού κυκλώματος και θεραπεία του διαβήτη χειροκίνητα ή
-* setting high temp targets and deactivating UAM to avoid the loop increasing IOB due to an unannounced meal or
+* θέτοντας υψηλούς προσωρινούς στόχους και απενεργοποιώντας το UAM, ώστε το κύκλωμα να μην αυξάνει το IOB λόγω ενός γεύματος που δεν έχει καταχωρηθεί ή
 * κάντε [αλλαγή προφίλ](#ProfileSwitch-change-percentage) σε αισθητά λιγότερο από 100% 
 
 Το πρότυπο [σεναρίου](#scenes) *Αλκοόλ* είναι ένα σημείο εκκίνησης που μπορείτε να προσαρμόσετε στη δική σας μέθοδο.
@@ -294,7 +294,7 @@
 1. Δημιουργήστε ένα κενό αρχείο με όνομα `PasswordReset` (χωρίς επέκταση αρχείου) στον υποφάκελο `extra` του φακέλου AAPS (συνήθως `AAPS/extra`).
 2. Κάντε επανεκκίνηση του **AAPS**. Η αντλία σας πρέπει να είναι συνδεδεμένη: το **AAPS** δείχνει «Αναμονή για την αντλία…» και πρέπει να διαβάσει τον σειριακό αριθμό της αντλίας μέσα σε 30 δευτερόλεπτα.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  Για επανεκκίνηση, κλείστε το **AAPS** από το **μενού** (☰) > **Έξοδος** και μετά ανοίξτε το ξανά. Το **AAPS** ψάχνει το αρχείο μόνο όταν ξεκινά από την αρχή. Δεν αρκεί να κλείσετε την οθόνη ή να σύρετε την εφαρμογή έξω από τη λίστα, γιατί το **AAPS** συνεχίζει να τρέχει στο παρασκήνιο. Αν δεν εμφανιστεί το «Αναμονή για την αντλία…», χρησιμοποιήστε την **Αναγκαστική διακοπή** στις **Πληροφορίες εφαρμογής** του **AAPS** στο Android ή κάντε επανεκκίνηση του τηλεφώνου σας. Μπορείτε επίσης να εγκαταστήσετε ξανά το τωρινό apk του **AAPS** πάνω από την εγκατεστημένη εφαρμογή: έτσι οι ρυθμίσεις σας διατηρούνται.
 
 3. Το **AAPS** δείχνει «Ο κωδικός ορίστηκε!»: ο κύριος κωδικός σας είναι τώρα ο **σειριακός αριθμός της αντλίας**. Το αρχείο `PasswordReset` διαγράφεται αυτόματα.
 
@@ -367,9 +367,9 @@
 
 #### Η συσκευή Link/αντλία/pod δεν αποκρίνεται (RL/OL/EmaLink…)
 
-With some phones, there are Bluetooth disconnects from the Links (RL/OL/EmaLink).
+Σε ορισμένα τηλέφωνα η σύνδεση Bluetooth με τις συσκευές Link (RL/OL/EmaLink) διακόπτεται.
 
-Some also have non responsive Links (AAPS says that they are connected but the Links can't reach or command the pump).
+Σε κάποια άλλα οι συσκευές Link δεν αποκρίνονται (το AAPS λέει ότι είναι συνδεδεμένες, αλλά οι συσκευές Link δεν μπορούν να φτάσουν ή να δώσουν εντολές στην αντλία).
 
 Δοκιμάστε πρώτα το κουμπί **Επαναφορά RileyLink** στην οθόνη της αντλίας (δείτε τη σελίδα της αντλίας σας: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). Αν αυτό δεν βοηθήσει, ο πιο εύκολος τρόπος για να λειτουργήσουν ξανά όλα αυτά μαζί είναι:
 
@@ -423,5 +423,5 @@ Some also have non responsive Links (AAPS says that they are connected but the L
 
 Διαβάστε πρώτα αυτές τις ενότητες:
 
-* [Export and import settings](#omnipod-dash-export-import) on the Omnipod DASH page, and [Tubeless pumps](#ExportImportSettings-tubeless-pumps): on the new phone, tick **Also replace pump settings** and use a file exported while wearing your current Pod,
+* [Εξαγωγή και εισαγωγή ρυθμίσεων](#omnipod-dash-export-import) στη σελίδα του Omnipod DASH και [Αντλίες χωρίς σωληνάκι](#ExportImportSettings-tubeless-pumps): στο νέο τηλέφωνο, επιλέξτε **Αντικατάσταση και των ρυθμίσεων αντλίας** και χρησιμοποιήστε ένα αρχείο που εξήχθη ενώ φοράτε το τωρινό σας Pod,
 * [Απόρριψη ενός pod](#omnipod-dash-discard-pod), για να αφαιρέσετε μετά το Pod από το παλιό τηλέφωνο. Κρατήστε το παλιό τηλέφωνο σε λειτουργία πτήσης μέχρι να απορριφθεί το Pod, ώστε τα δύο τηλέφωνα να μην επικοινωνούν ποτέ με το Pod την ίδια ώρα.
