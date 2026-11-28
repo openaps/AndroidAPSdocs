@@ -80,7 +80,7 @@ The first three smartwatch options require the smartwatch to have **Wear OS** in
 If you install **AAPS** wear.apk on a **Wear OS** watch, there are a range of different custom **AAPS** watchfaces which can be selected. Voit myös käyttää älykellon tavallista kellotaulua, jossa **AAPS**:n tiedot näkyvät kellotaulun pienissä ruuduissa, joita kutsutaan ”komplikaatioiksi”. Komplikaatio on mikä tahansa ominaisuus, joka näkyy kellotaulussa kellonajan lisäksi.
 
 ```{note}
-Recent **Wear OS** changes progressively break the custom **AAPS** watchfaces (the higher the Wear OS version, the more severe), although **complications** keep working. Before buying or updating a watch, read [Wear OS watch face changes](#wearos-watchface-changes).
+Viimeaikaiset **Wear OS** -muutokset rikkovat vähitellen mukautettuja **AAPS**-kellotauluja (mitä uudempi Wear OS -versio, sitä vakavammin), mutta **komplikaatiot** toimivat edelleen. Before buying or updating a watch, read [Wear OS watch face changes](#wearos-watchface-changes).
 ```
 
 
@@ -98,7 +98,7 @@ Further details about the watchfaces, and day-to-day use, including how to make 
 
 (Watchfaces-tizen)= (watches-external-companion-apps)=
 
-## External Companion Apps
+## Ulkoiset kumppanisovellukset
 
 **AAPS** can broadcast its status to other apps installed on the same phone: glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Several watch companion apps read this broadcast and display the data on watches that **AAPS** does not support directly. Jos haluat lähettää tiedot, ota **Ulkoiset kumppanisovellukset** käyttöön kohdassa **Kokoonpano** > **Viestintä** (katso [Ulkoiset kumppanisovellukset](#external-companion-apps) Kokoonpano-sivulla). The broadcast is sent with each new reading and cannot be requested: a refresh button in the companion app has no effect on **AAPS**.
 
@@ -107,7 +107,7 @@ Further details about the watchfaces, and day-to-day use, including how to make 
 Companion apps known to use this broadcast:
 
 - [WatchDrip+](https://bigdigital.home.blog/) for Xiaomi and Amazfit watches, see [Xiaomi and Amazfit watches](#watches-xiaomi-amazfit) below.
-- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) for Wear OS watches, as a complication or a widget. It is a useful fallback on Wear OS versions where the **AAPS** watchfaces are unreliable, see [Set up AAPS on your Wear OS watch](../WearOS/WearOsSmartwatch.md). Its companion app GlucoDataAuto shows the same data in a car with Android Auto.
+- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) Wear OS -kelloille, komplikaationa tai widgetinä. It is a useful fallback on Wear OS versions where the **AAPS** watchfaces are unreliable, see [Set up AAPS on your Wear OS watch](../WearOS/WearOsSmartwatch.md). Its companion app GlucoDataAuto shows the same data in a car with Android Auto.
 - [G-Watch app](https://play.google.com/store/apps/details?id=sk.trupici.g_watch) for Samsung Tizen watches, and its later Wear OS port. In earlier **AAPS** versions the plugin was named **Samsung Tizen** after this app.
 
 ```{warning}
