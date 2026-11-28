@@ -91,7 +91,7 @@ Kun määrität AAPS:ää toimimaan Medtronic-pumppusi kanssa, sinun on asetetta
     - NiMH (laajennettu näkymä)
 - **Käytä hakua**: ottaa käyttöön Bluetooth-haun ennen yhteyden muodostamista Rileylink-yhteensopiviin laitteisiisi. This should improve the reliability of your connection to the device.
 
-- **Show battery level reported by OrangeLink/EmaLink/DiaLink**: This feature is only supported on newer link devices such as the EmaLink or OrangeLink. Arvo näkyy Medtronic-pumppunäkymässä kohdassa **RileyLinkin akku**.
+- **Näytä OrangeLinkin/EmaLinkin/DiaLinkin ilmoittama akun varaus**: tätä ominaisuutta tukevat vain uudemmat link-laitteet, kuten EmaLink tai OrangeLink. Arvo näkyy Medtronic-pumppunäkymässä kohdassa **RileyLinkin akku**.
 - **Aseta neutraalit tilapäiset basaalit**: oletuksena Medtronic-pumput piippaavat tasatunnein, kun tilapäinen basaalitaso on käytössä. Enabling this option can help reduce the number of beeps heard by interrupting a temporary basal at the hour change in order to suppress the beep.
 
 (pairing-your-rileylink-compatible-device)=
@@ -109,7 +109,7 @@ Your RileyLink compatible device is paired from the Medtronic pump screen, not f
 Avaa Medtronic-pumppunäkymä valitsemalla **Hallinta** > **Pumppu**. The pump screen displays the current pump status information along with some Medtronic specific actions (see the pump screen picture above).
 
 - **RileyLinkin tila**: puhelimesi ja Rileylink-yhteensopivan laitteen välisen yhteyden nykyinen tila. This should show as Connected at all times. Any other status may require user intervention. 
-- **RileyLinkin akku**: EmaLink- tai OrangeLink-laitteesi nykyinen akun varaustaso. Only shown if **Show battery level reported by OrangeLink/EmaLink/DiaLink** is enabled in the Medtronic settings.
+- **RileyLinkin akku**: EmaLink- tai OrangeLink-laitteesi nykyinen akun varaustaso. Näkyy vain, jos **Näytä OrangeLinkin/EmaLinkin/DiaLinkin ilmoittama akun varaus** on otettu käyttöön Medtronic-asetuksissa.
 - **Pumpun tila**: pumppuyhteyden nykyinen tila. As the pump will not be constantly connected this will primarily show the sleep icon. Muita mahdollisia tiloja on useita, esimerkiksi ”Herätetään”, kun AAPS yrittää antaa komentoa, tai muut mahdolliset pumppukomennot, kuten ”Hae aika”, ”Aseta TBR” jne.
 - **Paristo**: näyttää pariston tilan Medtronic-asetusten **Paristotyyppi (Power View)** -kohdassa valitun arvon perusteella.
 - **Viimeisin yhteys**: kuinka kauan sitten viimeisin onnistunut pumppuyhteys muodostettiin.
@@ -224,9 +224,9 @@ On the back of the pump you will find a line detailing your model number along w
 
 (MedtronicPump-pump-unreachable)=
 
-### How to fix the "pump unreachable" error
+### Näin korjaat ”Pumppu ei ole tavoitettavissa” -virheen
 
-Some Medtronic pumps report a "pump unreachable" error after an **AAPS** update. To fix it, change the encoding type:
+Jotkin Medtronic-pumput ilmoittavat ”Pumppu ei ole tavoitettavissa” -virheestä **AAPS**-päivityksen jälkeen. To fix it, change the encoding type:
 
 1. Siirry kohtaan **Kokoonpano** > **Pumppu** ja napauta **Medtronic**-kortissa **Asetukset**.
 2. Aseta **Medtronic-koodaus** -asetukseksi **Laitteistopohjainen 4b6b-koodaus**.
