@@ -2,7 +2,7 @@
 
 ## AAPS如何计算COB值
 
-当用户以饮食记录或碳水化合物校正方式输入碳水化合物时，**AAPS**将把该计算结果纳入当前活性碳水化合物（**COB**）。​ **AAPS**然后根据观察到的用户**BG**（血糖）值的偏差来计算用户碳水化合物的吸收情况。 The rate of absorption depends on the carb’s sensitivity factor (**CSF**). This is not a feature within the user’s **Profile** but is calculated by **AAPS** according to **ISF/I:C** setup, and is determined by how many mg/dL 1 g of carbs will raise the user’s **BG**.
+当用户以饮食记录或碳水化合物校正方式输入碳水化合物时，**AAPS**将把该计算结果纳入当前活性碳水化合物（**COB**）。​ **AAPS**然后根据观察到的用户**BG**（血糖）值的偏差来计算用户碳水化合物的吸收情况。 The rate of absorption depends on the carb’s sensitivity factor (**CSF**). 这不是用户**配置文件**中的一项设置，而是由 **AAPS** 根据 **ISF/I:C** 设置计算出来的，它表示 1 g 碳水化合物会使用户的**血糖**升高多少 mg/dL。
 
 ## 碳水化合物敏感系数（Carb Sensitivity Factor，CSF）
 
@@ -14,11 +14,11 @@
 
 - _increase_ **IC** - by increasing the carbs absorbed every 5 minutes thus shorten total time of absorption;
 
-- 增加<1>ISF</strong>——通过减少每5分钟吸收的碳水化合物量来延长总吸收时间；
+- _增加_ **ISF**——通过减少每 5 分钟吸收的碳水化合物来延长总吸收时间；以及
 
 - _change_ **Profile Percentage** - increase/decrease both values thus has no impact on carbs absorption time.
 
-For example, if the user’s **Profile** **ISF** is 100 and the **I:C** is 5, the user’s Carb Sensitivity Factor would be 20. For every 20 mg/dL the user’s **BG** goes up, 1 g of carbs will be calculated as absorbed by **AAPS**. 正的**IOB**也会影响**COB**的计算。 So, if **AAPS** predicts the user’s **BG** to go down by 20 mg/dL because of **IOB** and it instead stayed flat, **AAPS** would also calculate 1 g of carbs as absorbed.
+For example, if the user’s **Profile** **ISF** is 100 and the **I:C** is 5, the user’s Carb Sensitivity Factor would be 20. 用户的**血糖**每升高 20 mg/dL，**AAPS** 就会计算为吸收了 1 g 碳水化合物。正的**IOB**也会影响**COB**的计算。因此，如果 **AAPS** 预测由于 **IOB** 用户的**血糖**会下降 20 mg/dL，但血糖实际上保持平稳，**AAPS** 也会计算为吸收了 1 g 碳水化合物。
 
 根据用户在**AAPS**中选择的敏感性算法，碳水化合物也会通过以下描述的方法被吸收。
 
@@ -28,11 +28,11 @@ For example, if the user’s **Profile** **ISF** is 100 and the **I:C** is 5, th
 
 ![Oref1](../images/cob_oref0_orange_II.png)
 
-![COB graph with Oref1 cut-off](../images/cob_oref0_orange_I.png)
+![采用 Oref1 截断的 COB 图](../images/cob_oref0_orange_I.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version — in **AAPS** 4 the graphs look slightly different, but the **COB** graph carries the same information.
+上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中图表看起来略有不同，但 **COB** 图表显示的信息相同。
 ```
 
 
@@ -51,11 +51,11 @@ The screenshot above is from an earlier **AAPS** version — in **AAPS** 4 the g
 
 ### AAPS如何检测错误的COB值
 
-通常，__AAPS__通过**BG</0>偏差来检测碳水化合物的吸收情况。若用户已输入碳水化合物但**AAPS**无法通过**BG**偏差检测其预估吸收量，系统将采用[min_5m_carbimpact](#Preferences-min_5m_carbimpact)方法进行吸收量计算（即所谓的"回退机制"）。​ 由于这种方法只计算最小碳水化合物吸收量，而不考虑**BG**偏差，因此可能会导致错误的COB值。</p>
+通常，__AAPS__ 通过**血糖**偏差来检测碳水化合物的吸收情况。若用户已输入碳水化合物但**AAPS**无法通过**BG**偏差检测其预估吸收量，系统将采用[min_5m_carbimpact](#Preferences-min_5m_carbimpact)方法进行吸收量计算（即所谓的"回退机制"）。​ 由于这种方法只计算最小碳水化合物吸收量，而不考虑**BG**偏差，因此可能会导致错误的COB值。
 
 ![关于错误的碳水化合物吸收量（COB）值的提示](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
 
-In the screenshot above, 66% of time the carb absorption was calculated by the min_5m_carbimpact instead of the value detected from deviations. 这表明用户实际的**活性碳水**可能比算法计算的要少。
+在上面的截图中，有 66% 的时间，碳水吸收是用 min_5m_carbimpact 计算的，而不是用从偏差中检测到的值。这表明用户实际的**活性碳水**可能比算法计算的要少。
 
 ### 如何应对此警告
 
@@ -76,23 +76,23 @@ In the screenshot above, 66% of time the carb absorption was calculated by the m
 
 ## 手动校正输入的碳水化合物
 
-If carbs are over or underestimated this can be corrected through the **Treatments history** screen as described [here](#screens-bolus-carbs).
+如果碳水化合物被高估或低估，可以按照[这里](#screens-bolus-carbs)的说明，在**治疗历史**界面中进行更正。
 
 
 ## 碳水修正 - 如何删除治疗中的碳水化合物条目
 
 
-The **Treatments history** screen can be used to correct a faulty carb entry by deleting it. 这可能是因为用户高估或低估了碳水化合物的摄入量：
+可以使用**治疗历史**界面删除错误的碳水化合物条目来进行更正。这可能是因为用户高估或低估了碳水化合物的摄入量：
 
-![Deleting a carb entry from Treatments history](../images/treatments_history_delete_carbs.png)
+![从治疗历史中删除碳水化合物条目](../images/treatments_history_delete_carbs.png)
 
-1. Check and remember actual **COB** and **IOB** on the **AAPS** main screen.
-2. Open **Treatments history** (drawer menu → *Treatments history*), tab **Carbs and bolus**. Depending on the pump, the carbs might show together with insulin in one line or as a separate entry (e.g. with Dana RS).
-3. **Long-press** the faulty carb entry — the list switches to **selection mode** with a checkbox on every line, and the entry is ticked (marked **1** above). Tick any further entries you want to remove as well.
-4. Tap the **🗑 Delete** icon in the top bar (marked **2**) and confirm — the confirmation dialog lists exactly what will be removed.
-5. Make sure carbs are removed successfully by checking **COB** on the **AAPS** main screen again.
-6. Do the same for **IOB** if there is just one line including carbs and insulin.
+1. 在 **AAPS** 主界面上查看并记住当前的 **COB** 和 **IOB**。
+2. 打开**治疗历史**（侧边菜单 → *治疗历史*），进入**碳水与大剂量**标签页。 Depending on the pump, the carbs might show together with insulin in one line or as a separate entry (e.g. with Dana RS).
+3. **长按**错误的碳水化合物条目，列表会切换到**选择模式**，每一行都有一个复选框，该条目已被勾选（上图中标记为 **1**）。同时勾选您还想删除的其他条目。
+4. 点击顶部栏中的 **🗑 删除**图标（标记为 **2**）并确认。确认对话框会准确列出将要删除的内容。
+5. 再次查看 **AAPS** 主界面上的 **COB**，确认碳水化合物已成功删除。
+6. 如果碳水化合物和胰岛素在同一行中，请对 **IOB** 做同样的检查。
 7. 如果碳水化合物没有按预期移除，并且如本节所述添加了额外的碳水化合物，那么活性碳水（**COB**）的输入将会过高，这可能导致**AAPS**输送过多的胰岛素。
-8. Enter the correct carbs amount through the **Carbs** dialog (**Treatments** → **Carbs**) and set the correct event time.
-9. If there was just one line including carbs and insulin the user should also re-add the amount of insulin. Make sure to set the correct event time and check **IOB** on the main screen after confirming the new entry.
+8. 通过**碳水化合物**对话框（**治疗** → **碳水化合物**）输入正确的碳水化合物数量，并设置正确的事件时间。
+9. 如果碳水化合物和胰岛素在同一行中，用户还应重新添加胰岛素的数量。请确保设置正确的事件时间，并在确认新条目后查看主界面上的 **IOB**。
 
