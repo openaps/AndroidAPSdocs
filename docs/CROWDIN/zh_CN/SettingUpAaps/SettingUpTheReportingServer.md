@@ -40,7 +40,7 @@ Nightscout是开源软件。任何人都可以使用免费或付费服务来创�
 (SettingUpTheReportingServer-tidepool)=
 ## Tidepool
 
-Tidepool has been available in **AAPS** since version 3.2 which was released in late 2023.
+从 2023 年底发布的 3.2 版本起，**AAPS** 就支持 Tidepool。
 
 ```{admonition} Tidepool with **AAPS** is only for reporting
 :class: danger
@@ -53,10 +53,10 @@ Tidepool是一个[开源](https://github.com/tidepool-org)项目。它提供在T
 有关如何使用AAPS设置Tidepool的更多信息，请[见此](../SettingUpAaps/Tidepool.md)。
 
 ```{admonition} **AAPS** has the uploader for Tidepool integrated
-:class: 注意
-您**不需要**使用Tidepool的上传器应用程序：**AAPS**将为您上传血糖、治疗和基础率。您只需要一个Tidepool个人帐户。不要使用单独的Tidepool上传器工具上传您的数据，因为这会导致数值重复。  
+:class: note
+您**不需要**使用 Tidepool 的上传器应用：**AAPS** 会为您上传血糖、治疗和基础率。您只需要一个Tidepool个人帐户。不要使用单独的Tidepool上传器工具上传您的数据，因为这会导致数值重复。  
 ```
 
 ## 下一步
 
-Once you have set up your reporting server, you can configure **AAPS** on your phone with the [Setup Wizard](./SetupWizard.md), which will also link **AAPS** to your reporting server.
+设置好报告服务器后，您可以使用[设置向导](./SetupWizard.md)在手机上配置 **AAPS**，设置向导也会把 **AAPS** 连接到您的报告服务器。
