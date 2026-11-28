@@ -4,7 +4,7 @@
 
 GitHub Actions 构建流程
 
-**为什么 3.3.2.1 是“强制底线”？**
+**支持的最低 AAPS 版本是 3.3.2.1。**
 
 ## 自行构建而非下载
 
@@ -14,24 +14,24 @@ GitHub Actions 构建流程
 
 (Building-APK-without-a-computer)=
 
-## Choose how to build
+## 选择构建方式
 
-Pick the method that matches the device you build from:
+请选择与您用来构建的设备相符的方法：
 
-### On an Android phone: AAPS Builder (recommended)
+### 在 Android 手机上：AAPS Builder（推荐）
 
-A setup page walks you through creating your own private build repository in GitHub. Nothing to install, no preparation file, and you start each build yourself. You download the app directly from GitHub. Google Drive is optional.
+设置页面会一步一步引导您在 GitHub 中创建自己的私有构建仓库。无需安装任何东西，也不需要准备文件，每次构建都由您自己启动。您直接从 GitHub 下载应用。 Google Drive 是可选的。
 
-This also works from a computer browser.
+这在电脑浏览器中也可以使用。
 
-**→ [Build with AAPS Builder](BrowserBuildAapsBuilder.md)**
+**→ [使用 AAPS Builder 构建](BrowserBuildAapsBuilder.md)**
 
 ### On a computer or an iPhone / iPad: fork and preparation file
 
-You make a copy (fork) of the AAPS source code in GitHub, create your keystore with a preparation file, and the built app is saved to your Google Drive. Follow the four steps below.
+您在 GitHub 中复制一份 AAPS 源代码（复刻，fork），用准备文件创建您的密钥库，构建好的应用会保存到您的 Google Drive 中。请按照下面的四个步骤操作。
 
 ```{note}
-**Already building with a fork?** Keep updating it as described in [Update with a browser](../Maintenance/UpdateBrowserBuild.md), or switch to AAPS Builder. To switch, first get a copy of your keystore from your fork: see [Coming from the previous browser build](#aaps-builder-from-fork).
+**已经在使用复刻构建**？请按照 [使用浏览器更新](../Maintenance/UpdateBrowserBuild.md) 中的说明继续更新，或者改用 AAPS Builder。要改用 AAPS Builder，请先从您的复刻中获取一份密钥库副本：请参阅 [从以前的浏览器构建转过来](#aaps-builder-from-fork)。
 ```
 
 你需要在浏览器中打开多个标签页，并频繁地在它们之间切换。例如使用 Chrome 浏览器：
@@ -42,36 +42,36 @@ You make a copy (fork) of the AAPS source code in GitHub, create your keystore w
 你需要在不同的标签页之间来回切换：建议在开始前关闭所有已打开的标签页，以防在切换过程中迷失操作步骤。
 ```
 
-#### What you'll need
+#### 您需要准备的东西
 
 - A **Google account**, so the built app can be saved to your Google Drive.
-- A **GitHub account** (free) – you create this in Step 1.
-- A **web browser** that can keep several tabs open at once (Chrome is assumed below).
-- A small **helper to run the preparation file**. Which one you need depends on the device you build from – there is nothing to install now, Step 2 walks you through it for your device:
+- 一个 **GitHub 账户**（免费），您会在第 1 步中创建它。
+- 一个可以同时打开多个标签页的**网页浏览器**（下面以 Chrome 为例）。
+- 一个小的**用来运行准备文件的辅助工具**。您需要哪一个取决于您用来构建的设备。现在不需要安装任何东西，第 2 步会针对您的设备一步一步引导您：
   - **Computer (Windows / Mac / Linux):** Simple Web Server.
-  - **iPhone / iPad:** no extra app – you use the built-in Files app and browser.
+  - **iPhone / iPad：**不需要额外的应用，您使用系统自带的“文件”应用和浏览器。
 
-#### The steps
+#### 步骤
 
-The browser build is a series of choices. Follow these steps in order:
+浏览器构建由一系列选择组成。请按顺序完成这些步骤：
 
-1. **[Create your GitHub fork](BrowserBuildFork.md)** – make your personal copy of the AAPS source code.
-2. **[Create your signing keystore](BrowserBuildKeystore.md)** – the key decision: generate a new keystore (Option 1) or upload your existing one (Option 2), then follow the page for your device.
-3. **[Authorize Google Drive](BrowserBuildGoogleDrive.md)** – let GitHub save the built app to your Google Drive.
-4. **[Build the APK](BrowserBuildAPK.md)** – run the GitHub Actions workflow and pick your version and variant.
+1. **[创建您的 GitHub 复刻](BrowserBuildFork.md)**：创建您自己的 AAPS 源代码副本。
+2. **[创建您的签名密钥库](BrowserBuildKeystore.md)**：这是关键的决定：生成新的密钥库（选项 1）或上传您现有的密钥库（选项 2），然后按照适合您设备的页面操作。
+3. **[授权 Google Drive](BrowserBuildGoogleDrive.md)**：允许 GitHub 将构建好的应用保存到您的 Google Drive。
+4. **[构建 APK](BrowserBuildAPK.md)**：运行 GitHub Actions 工作流，并选择您的版本和变体。
 
-If you run into trouble, see **[Browser build troubleshooting](../GettingHelp/BrowserBuildTroubleshooting.md)**. For optional operations with a fork, see [exporting your keystore](#ci-keystore-export) or [cherry-picking a commit](#github-cherry-pick).
+如果遇到问题，请参阅 **[浏览器构建：故障排除](../GettingHelp/BrowserBuildTroubleshooting.md)**。 For optional operations with a fork, see [exporting your keystore](#ci-keystore-export) or [cherry-picking a commit](#github-cherry-pick).
 
 ----
 
-**Start with [Step 1 – Create your GitHub fork](BrowserBuildFork.md) →**
+**从 [第 1 步 – 创建您的 GitHub 复刻](BrowserBuildFork.md) 开始 →**
 
 ```{toctree}
 :hidden:
 
 AAPS Builder <BrowserBuildAapsBuilder.md>
-Step 1: Create your fork <BrowserBuildFork.md>
-Step 2: Create your keystore <BrowserBuildKeystore.md>
-Step 3: Authorize Google Drive <BrowserBuildGoogleDrive.md>
-Step 4: Build the APK <BrowserBuildAPK.md>
+第 1 步：创建您的复刻 <BrowserBuildFork.md>
+第 2 步：创建您的密钥库 <BrowserBuildKeystore.md>
+第 3 步：授权 Google Drive <BrowserBuildGoogleDrive.md>
+第 4 步：构建 APK <BrowserBuildAPK.md>
 ```
