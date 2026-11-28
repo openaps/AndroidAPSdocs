@@ -9,7 +9,7 @@
 
 (troubleshooting_androidstudio-lost-keystore)=
 ## 丢失密钥库
-If you lost your keystore or its password, an apk signed with a new keystore cannot update your current **AAPS**: you have to uninstall and reinstall it. See [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+如果您丢失了密钥库（keystore）或它的密码，用新密钥库签名的 APK 无法更新您当前的 **AAPS**：您必须卸载后重新安装。请参见[使用新的密钥库重新安装 AAPS](#reinstall-aaps)。
 
 ## Gradle 同步失败
 Gradle 同步可能因多种原因失败。当提示"Gradle sync failed"时，请点击 Android Studio 底部"Build"标签(1)查看具体错误信息(2)
@@ -37,7 +37,7 @@ Build file 'C:\Data\50-Android\AndroidAPS\app\build.gradle.kts' line: 243
 ```
 
 #### 步骤 1 - 检查 Git 安装
-  * Open the terminal tab (1) at the bottom of Android Studio and copy the following text and paste or type into the terminal (2).
+  * 打开 Android Studio 底部的 terminal 标签页（1），复制下面的文本，粘贴或输入到终端中（2）。
     ```
     git --version
     ```
@@ -64,7 +64,7 @@ Build file 'C:\Data\50-Android\AndroidAPS\app\build.gradle.kts' line: 243
 
     记录所在目录路径
 
-  * Go to the Environment variables in Windows, select the variable "PATH" and click edit. 添加 Git 所在目录
+  * Go to the Environment variables in Windows, select the variable "PATH" and click edit. 添加您找到的 Git 安装目录。
 
   * 保存并关闭
 
@@ -73,12 +73,12 @@ Build file 'C:\Data\50-Android\AndroidAPS\app\build.gradle.kts' line: 243
 (troubleshooting-android-studio-check-for-uncommitted-changes)=
 #### 步骤 2：检查未提交的更改
 
-  * 在 Android Studio 左侧打开"Commit"标签(1)![提交标签-未提交更改](../images/studioTroubleshooting/04_CommitTabWithChanges.png)
-  * You can see either "Changes" (called "Default changeset" in older Android Studio versions) (2) or "Unversioned Files" (3):
+  * 在 Android Studio 中，打开左侧的 'Commit' 标签页（1）。 ![提交标签-未提交更改](../images/studioTroubleshooting/04_CommitTabWithChanges.png)
+  * 您可以看到 "Changes"（在较旧的 Android Studio 版本中称为 "Default changeset"）（2）或 "Unversioned Files"（3）：
 
-    * For "Changes", you probably updated 'Gradle' or changed some of the file contents by mistake.
+    * 如果是 "Changes"，您可能更新了 'Gradle'，或者不小心更改了某些文件的内容。
 
-    * Right click on "Changes" and select "Rollback…" (1)
+    * 右键点击 "Changes"，然后选择 "Rollback…" (1)
 
       ![回滚更改](../images/studioTroubleshooting/05_CommitTabRollback.png)
 
@@ -88,7 +88,7 @@ Build file 'C:\Data\50-Android\AndroidAPS\app\build.gradle.kts' line: 243
 
     * 使用文件管理器移动或剪切文件至安全位置
 
-    * 返回 Android Studio，点击 Commit 标签中的刷新按钮(4)确保文件已移除
+    * 返回 Android Studio，点击 Commit 标签页中的刷新按钮（4），确保该文件已不在 **AAPS** 目录中。
 
       若无其他更改，继续[步骤 3](#gradle-resync)
 
@@ -146,12 +146,12 @@ If you experience the above error message, you need to download a correct JVM ve
 
 ![打开 Gradle 设置](../images/studioTroubleshooting/161_GradleSettings.png)
 
-3.  在“Gradle JDK”字段中，检查是否已选择正确的版本（1）。若未选择，点击该字段查看列表中是否已有目标版本。​ 下方示例显示JVM 21对应的选项标记为“jbr-21”。若列表中已有，直接选中即可完成配置。 If not available, then select **Download JDK** (2).
+3.  在 **Gradle JDK** 字段中，检查是否已选择合适的版本（1）。如果没有，请点击该字段，查看列表中是否已有该版本。下方示例显示JVM 21对应的选项标记为“jbr-21”。若列表中已有，直接选中即可完成配置。如果没有，请选择 **Download JDK**（2）。
 
 
 ![选择 JDK 17](../images/studioTroubleshooting/162_DownloadJDK.png)
 
-4. 在版本(1)中选择 **AAPS** 要求的 JDK，供应商(2)任选，位置(3)保持默认。 Click **Download** (4).
+4. 在版本(1)中选择 **AAPS** 要求的 JDK，供应商(2)任选，位置(3)保持默认。点击 **Download**（4）。
 
 ![Select JDK 17](../images/studioTroubleshooting/163_JDKSelection.png)
 
@@ -196,7 +196,7 @@ If you experience the above error message, you need to download a correct JVM ve
 (gradle-resync)=
 ### 重新同步 Gradle
 
-  If you can still see the message that the gradle sync failed, now select the link **Try again** (1). ![Gradle 同步失败提示](../images/studioTroubleshooting/01_GradleSyncFailed.png)
+  如果您仍然看到 gradle 同步失败的消息，请点击链接 **Try again**（1）。 ![Gradle 同步失败提示](../images/studioTroubleshooting/01_GradleSyncFailed.png)
 
 
   若无错误提示，可手动触发同步：
@@ -215,7 +215,7 @@ When you generate the signed apk, you might get the notification that generation
 
 ![APK generated with 0 build variants](../images/studioTroubleshooting/14_BuildWith0Variants.png)
 
-此为假性警告。检查输出目录即可找到生成的 apk 文件。
+此为假性警告。检查您在生成时（[Generate Signed APK](#Building-APK-generate-signed-apk) 步骤）选择的 "Destination folder" 目录，您会在那里找到生成的 APK！
 
 
 ## 应用生成时存在编译器/Kotlin 警告
@@ -231,7 +231,7 @@ APK 已成功生成，可传输至手机安装。
 
 * 若使用修改版 Dexcom G6 应用：该版本已过时，请改用[BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
 
-* If you are using xDrip: identify receiver as described on [xDrip settings page](#xdrip-identify-receiver).
+* 如果您使用 xDrip：请按照 [xDrip 设置页面](#xdrip-identify-receiver)上的说明设置 identify receiver。
 
 
 ## APK 安装失败
@@ -239,15 +239,15 @@ APK 已成功生成，可传输至手机安装。
 ![phone app not installed](../images/studioTroubleshooting/Update_AppNotInstalled.png)
 
 * 确认已将"app-full-release.apk"传输至手机
-* This error usually means the new apk is signed with a different keystore than your installed **AAPS**. If you still have your previous keystore, select it and build again. Otherwise, see [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+* 这个错误通常表示新的 APK 使用的密钥库与您已安装的 **AAPS** 不同。如果您还有以前的密钥库，请选择它并重新构建。否则，请参见[使用新的密钥库重新安装 AAPS](#reinstall-aaps)。
 * 若手机显示"未安装应用"：
 
 1. [导出设置](../Maintenance/ExportImportSettings.md)（在已安装的 AAPS 中）
 2. 卸载手机上的 **AAPS**
-3. Enable airplane mode & turn off Bluetooth.
+3. 开启飞行模式并关闭蓝牙。
 4. 安装新版 apk
 5. [导入配置](../Maintenance/ExportImportSettings.md)
-6. Turn Bluetooth back on and disable airplane mode
+6. 重新打开蓝牙，并关闭飞行模式
 
 ## 安装成功但版本未更新
 
