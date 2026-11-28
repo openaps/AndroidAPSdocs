@@ -43,7 +43,7 @@ Caractéristiques principales de l'**Omnipod DASH** (« DASH ») :
       **AAPS** établit automatiquement une nouvelle connexion Bluetooth avec le Pod à chaque fois qu'il doit envoyer une commande (par ex. un Bolus). Après l'envoi de la commande, la connexion Bluetooth est tout de suite coupée.
        - **REMARQUE :**
          - La connexion Bluetooth peut être interrompue ou perturbée par d'autres appareils Bluetooth reliés au téléphone qui fait tourner **AAPS**, comme des écouteurs, etc. Ces appareils peuvent causer des erreurs de connexion ou des problèmes d'activation du pod sur certains modèles de téléphones. Il est conseillé de consulter la liste des [configurations matérielles testées](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) pour connaître les configurations qui fonctionnent, quand vous choisissez le téléphone pour l'Omnipod DASH.
-         - There are a number of known issues with Bluetooth which can cause pod activation problems (See [Troubleshooting](#omnipod-dash-troubleshooting) for advice on other Bluetooth issues) specifically the [Bluetooth related issues](#omnipod-dash-bluetooth-related-issues) section.
+         - Il existe plusieurs problèmes connus avec le Bluetooth qui peuvent causer des problèmes d'activation du pod (voir [Dépannage](#omnipod-dash-troubleshooting) pour des conseils sur d'autres problèmes Bluetooth), en particulier la section [Problèmes liés au Bluetooth](#omnipod-dash-bluetooth-related-issues).
     - Le téléphone doit avoir **Android 12 ou plus récent**, avec **AAPS** compilé et installé selon les instructions [**Compilation d'AAPS**](../SettingUpAaps/BuildingAaps.md). Utilisez toujours la dernière version publiée.
 - Un [**système de mesure du glucose en continu (MGC)**](../Getting-Started/CompatiblesCgms.md) compatible
 
@@ -399,7 +399,7 @@ Il est utile pour vérifier les bolus, les DBT et les commandes de basal envoyé
 
 2. L'écran **Historique Pod** s'ouvre avec le filtre **Tous** choisi. Il liste chaque commande avec son heure et son résultat, de la plus récente à la plus ancienne, groupées par jour. Utilisez les boutons de filtre en haut (par exemple **Bolus** ou **Basales**) pour n'afficher qu'un type de commande. Appuyez sur la flèche retour pour revenir à l'écran de la pompe DASH.
 
-   ![The Pod History filter buttons](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![The Pod History list with TBRs, an SMB and a basal correction](../images/v4/Pumps/dash_pod_history_list.png)
+   ![Les boutons de filtre de l'Historique Pod](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![La liste de l'Historique Pod avec des DBT, un SMB et une correction de basal](../images/v4/Pumps/dash_pod_history_list.png)
 
    Pour les bolus, la quantité est suivie du type de bolus quand ce n'est pas un bolus normal, par exemple *0,05 U (SMB)* ou *0,05 U (Correction du basal)*. Une correction du basal est un très petit bolus (une impulsion du pod, 0,05 U) que le pilote envoie tout seul ; vous ne l'avez pas demandé.
 
@@ -490,13 +490,13 @@ Choisissez si **AAPS** joue un son avec ses notifications quand il n'est pas sû
 
 ## Âge de l'insuline et de la canule
 
-La [ligne d'état](#screens-sensor-level-battery) de l'écran principal affiche l'âge de votre insuline et de votre canule. With Omnipod, these work a little differently than with tube-based pumps: the cannula row is called **Patch pump**.
+La [ligne d'état](#screens-sensor-level-battery) de l'écran principal affiche l'âge de votre insuline et de votre canule. Avec Omnipod, ces éléments fonctionnent un peu différemment qu'avec les pompes à tubulure : la ligne de la canule s'appelle **Pompe Patch**.
 
-**AAPS** enregistre automatiquement un changement de canule et un changement d'insuline à chaque activation d'un pod. This resets the **Patch pump** and **Insulin** ages to zero after every pod change. Vous n'avez pas besoin de les enregistrer vous-même avec **Amorcer/Remplir**. C'est parce que le pod insère la canule directement dans la peau là où il est collé : Omnipod n'utilise pas de tubulure.
+**AAPS** enregistre automatiquement un changement de canule et un changement d'insuline à chaque activation d'un pod. Cela remet à zéro l'âge de la **Pompe Patch** et de l'**Insuline** après chaque changement de pod. Vous n'avez pas besoin de les enregistrer vous-même avec **Amorcer/Remplir**. C'est parce que le pod insère la canule directement dans la peau là où il est collé : Omnipod n'utilise pas de tubulure.
 
 L'âge de la **Pile pompe** n'est pas indiqué : la pile et le réservoir d'insuline sont intégrés dans chaque pod, et la pile dure toujours plus longtemps que le pod lui-même (80 heures au maximum).
 
-![Expanded status panel with Omnipod DASH: Patch pump and Insulin ages, no Pump battery row](../images/v4/Pumps/dash_status_panel.png)
+![Panneau d'état détaillé avec Omnipod DASH : âges de la Pompe Patch et de l'Insuline, pas de ligne Pile pompe](../images/v4/Pumps/dash_status_panel.png)
 
 ### Niveau
 
