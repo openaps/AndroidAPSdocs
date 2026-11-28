@@ -59,11 +59,11 @@ xDrip can read notifications from the vendor app, like ESEL does. 没有回填�
 
 - Download and install xDrip: [xDrip](https://github.com/NightscoutFoundation/xDrip)
 - As data source in xDrip “Companion App” must be selected.
-- Select xDrip in [**Configuration → BG Source**](#Config-Builder-bg-source).
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- 在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 xDrip。
+- 请按照 xDrip 设置页面 [xDrip 设置](../CompatibleCgms/xDrip.md) 中的说明调整 xDrip 设置。
 - 在AAPS中启用[指数平滑功能](../CompatibleCgms/SmoothingBloodGlucoseData.md)。
 
-## Notification Reader
+## 通知读取器
 
 **AAPS** can read the glucose values directly from the notifications posted by the official Eversense app, without any other app in between. 没有回填功能。
 
