@@ -21,7 +21,7 @@ Plugins are grouped by **category** — for example _Smoothing_, _Calibration_, 
 Inside a category you see the plugins available for it. בקטגוריות של בחירה יחידה בוחרים את התוסף הפעיל; בחלק מהקטגוריות אפשר לבחור כמה תוספים (_“בחרו את כל האפשרויות המתאימות”_). Each plugin offers two actions:
 
 - **Open plugin** — opens the plugin's own screen.
-- **Settings** — opens the plugin's preferences (settings may be grouped into expandable sections).
+- **הגדרות** — פותח את ההעדפות של התוסף (ההגדרות יכולות להיות מקובצות בחלקים שאפשר להרחיב).
 
 ![A category showing its plugins, each with “Open plugin” and “Settings”](../images/v4/Configuration/configuration_open_plugin.png)
 
@@ -111,7 +111,7 @@ In **AAPS** 4 there is no list of insulin types to choose from. כל אינסו�
 
 יש לשנות את השיא מהערך המומלץ רק אם מבינים את ההשפעה של השינוי. [גרף עקומת האינסולין](#AapsScreens-insulin-profile) עוזר להבין את העקומות.
 
-#### Novorapid
+#### נובוראפיד
 
 ![Insulin curve with the Novorapid peak](../images/Profile/ConfBuild_Insulin_RAO.png)
 
@@ -136,7 +136,7 @@ In **AAPS** 4 there is no list of insulin types to choose from. כל אינסו�
 #### Custom peak
 
 - There is no separate "Free-Peak Oref" insulin type in **AAPS** 4: enter any **Peak** (35 to 120 minutes) directly in the [insulin editor](#Config-Builder-insulin), without using a preset.
-- A custom peak is useful if you use an insulin that is not in the list, or a mixture of different insulins.
+- שיא מותאם אישית שימושי אם משתמשים באינסולין שאינו ברשימה, או בתערובת של סוגי אינסולין שונים.
 
 (Config-Builder-insulin-dia)=
 ### Duration of insulin action (DIA) and peak
@@ -189,9 +189,9 @@ In this example, the peak setting is 55 minutes, DIA is 8 hours and [insulin con
 #### Further reading on DIA and peak configuration
 
 - [Technical details and historical background from the AAPS predecessor, OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html#understanding-the-new-iob-curves-based-on-exponential-activity-curves).
-- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) on Diabettech.
-- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) on See My CGM (archive).
-- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) and other articles on Bionic Wookie, recommending a DIA of 9h for Lyumjev, Fiasp, NovoRapid, Humalog.
+- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) באתר Diabettech.
+- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) באתר See My CGM (ארכיון).
+- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) ומאמרים נוספים באתר Bionic Wookie, שממליצים על DIA של 9 שעות עבור Lyumjev, Fiasp, NovoRapid, Humalog.
 
 (Config-Builder-bg-source)=
 ## מקור ערכי הסוכר
@@ -222,7 +222,7 @@ Scroll down to see the other sources:
 - Instara - Instara App
 - Random BG - generates random BG data for testing. אפשר להפעיל אותו רק בבנייה הנדסית (בנייה למפתחים) עם **משאבה וירטואלית**, ולכן בהתקנה רגילה של **AAPS** אי אפשר להשתמש בו.
 
-## Smoothing
+## החלקה
 
 ![Configuration > Smoothing](../images/v4/Configuration/configuration_smoothing.png)
 
@@ -233,9 +233,9 @@ See [Smoothing blood glucose data](../CompatibleCgms/SmoothingBloodGlucoseData.m
 Choose how **AAPS** treats the values it receives from your sensor:
 
 - **No calibration**: the sensor values are used as they are. יש להשתמש באפשרות הזו כאשר החיישן כבר מכויל מהמפעל ומדויק. זו ברירת המחדל.
-- **Linear calibration**: **AAPS** corrects the sensor values with a slope and an offset that it computes from your fingerstick entries.
+- **כיול ליניארי**: **AAPS** מתקן את ערכי החיישן בעזרת שיפוע והיסט שהוא מחשב ממדידות האצבע שלכם.
 
-How to use **Linear calibration**:
+איך משתמשים ב**כיול ליניארי**:
 
 1. יש לבחור **כיול ליניארי** בקטגוריה **כיול**.
 2. כשמכניסים חיישן חדש, יש לרשום את החלפת החיישן: להשתמש ב**רישום החלפת חיישן** במסך הכיול, או להזין הכנסת חיישן CGM בפורטל הטיפולים. כך **AAPS** יודע מתי התחיל החיישן הנוכחי. אם **AAPS** מזהה פער של יותר מ-30 דקות בערכים, הוא עשוי לבקש לסמן החלפת חיישן; הבקשה הזו מופיעה רק במכשיר הראשי, לא במכשיר לקוח.
@@ -251,23 +251,23 @@ A calibration is accepted only when:
 How the correction works:
 
 - **AAPS** draws a straight line through the pairs of the current sensor: `corrected value = slope × sensor value + offset`.
-- Newer pairs count more than older ones: a pair that is 2 days old counts about 37 %, a 4-day-old pair about 14 %. כך הקו עוקב אחרי החיישן כאשר הוא סוטה עם הזמן.
+- לזוגות חדשים יש משקל גבוה יותר מאשר לזוגות ישנים: לזוג בן יומיים יש משקל של כ-37 %, ולזוג בן 4 ימים כ-14 %. כך הקו עוקב אחרי החיישן כאשר הוא סוטה עם הזמן.
 - At least **2 pairs** are needed.
-- If the pairs are close together (less than 54 mg/dL / 3 mmol/L apart), only the values are shifted (offset, no slope).
+- אם הזוגות קרובים זה לזה (הפרש של פחות מ-54 mg/dL / 3 mmol/L), רק הערכים מוזזים (היסט, בלי שיפוע).
 - The slope is kept between 0.55 and 1.6. A slope outside this range is limited to the nearest value.
-- Safety limit: if the correction at 100 mg/dL (5.5 mmol/L) would be more than ±30 mg/dL (1.7 mmol/L), no correction is applied. כך אתם מוגנים מפני הזנה שגויה.
+- מגבלת בטיחות: אם התיקון ב-100 mg/dL (5.5 mmol/L) יהיה גדול מ-±30 mg/dL (1.7 mmol/L), לא מוחל תיקון. כך אתם מוגנים מפני הזנה שגויה.
 
 What it changes:
 
 - The corrected value is used everywhere: the BG on the main screen, the graph and the loop. ערכי החיישן עצמם לא משתנים. התיקון מוחל מעליהם, גם על הערכים הקודמים של החיישן הנוכחי.
-- A new sensor change starts from zero. זוגות מחיישנים קודמים כבר לא נחשבים.
-- On the graph, a calibration is shown as a marker at the fingerstick value.
-- Calibrations are synchronized through Nightscout, so your clients show the same corrected values.
+- החלפת חיישן חדשה מתחילה מאפס. זוגות מחיישנים קודמים כבר לא נחשבים.
+- בגרף, כיול מוצג כסימן בערך של מדידת האצבע.
+- הכיולים מסונכרנים דרך Nightscout, כך שמכשירי הלקוח מציגים את אותם ערכים מתוקנים.
 
 Check and remove entries:
 
 - **Open plugin** shows the status (for example _Slope 0.85, mid-range correction -0.4_), a chart of your pairs with the line, and the list of entries.
-- If an entry is wrong (for example, you had sugar on your finger), tap the bin icon next to it. הקו מחושב מחדש מיד.
+- אם רשומה שגויה (למשל, היה סוכר על האצבע), יש ללחוץ על סמל הפח שלידה. הקו מחושב מחדש מיד.
 
 ```{admonition} Using xDrip+ as BG source?
 :class: note
@@ -302,7 +302,7 @@ When you select another pump, **AAPS** asks you to confirm the change:
 - [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)
 - Dana R Korean (for domestic DanaR pump)
 - Dana Rv2 (DanaR pump with unofficial firmware upgrade)
-- [Dana-i/RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)
+- [Dana-i / RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)
 - [Accu Chek Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)
 - [Accu Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)
 - Omnipod for [Omnipod Eros](../CompatiblePumps/OmnipodEros.md)
@@ -351,7 +351,7 @@ Select the desired APS algorithm for therapy adjustments. You can view the activ
   - In simple terms, the benefits are after you give yourself a meal bolus, the system can high-temp more quickly IF you enter carbs reliably.
 - [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb)
   - Super Micro Bolus: most recent algorithm recommended for all users.
-  - In contrast to AMA, SMB does not use temporary basal rates to control glucose levels, but mainly small **Super Micro Boluses**.
+  - בניגוד ל־AMA, SMB אינו משתמש בבזאליים זמניים לשליטה ברמות הגלוקוז, אלא בעיקר ב**בולוסים זעירים מאוד** (Super Micro Boluses).
   - Note : It is recommended to use this algorithm from the beginning, even though you will not actually get SMBs delivered until [Objective 9](#objectives-objective9).
 - [Auto ISF](#Open-APS-features-auto-isf)
   - אלגוריתם ניסיוני למשתמשים מתקדמים. הוא מופיע ברשימה רק אחרי שהמשימות הושלמו.
