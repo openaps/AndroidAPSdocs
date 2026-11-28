@@ -1,40 +1,40 @@
-# End of life
+# 版本终止日期
 
-Even if your current AAPS system works exactly the way you like, upgrading is still worth it because newer releases bring safety fixes and bug corrections you may never notice until they matter, keep compatibility with new phone OS versions, CGM apps, pump firmware and Nightscout changes, add algorithm improvements and features that have been tested by the wider community, and ensure you stay on a version that is still supported and that others can actually help you troubleshoot. Some previous AAPS versions deliberately have no expiration date so they can keep working on older Android versions, so the lack of an expiration warning is not a sign that your version is still up to date or supported.
+即使您当前的 AAPS 系统完全按照您喜欢的方式工作，升级仍然是值得的。原因是：新版本带来安全修复和错误修正，您可能直到出问题时才会注意到它们；新版本与新的手机操作系统版本、CGM 应用、泵固件和 Nightscout 的变化保持兼容；新版本加入了经过更大社区测试的算法改进和新功能；并且可以确保您使用的版本仍然受到支持，别人也真正能够帮助您排除故障。一些以前的 AAPS 版本特意没有设置到期日期，这样它们可以在较旧的 Android 版本上继续工作。因此，没有到期警告并不表示您的版本仍然是最新的或仍然受到支持。
 
-Each AAPS version can have an end date. After this date, AAPS may [limit the loop](#version-enforcement). AAPS warns you before a version expires. Plan to update before the end date, and follow the [update guide](UpdateToNewVersion.md).
+每个 AAPS 版本都可以有一个终止日期。在此日期之后，AAPS 可能会[限制闭环](#version-enforcement)。 AAPS 会在版本到期之前提醒您。请计划在终止日期之前更新，并按照[更新指南](UpdateToNewVersion.md)操作。
 
-## How to use this page
+## 如何使用本页
 
-1. In AAPS, open the **menu** (☰) at the top left and choose **About**. You will see your AAPS version there.
-2. Find the same version in the first table below. Read the end date next to it. Dates are written as **year-month-day**. For example, `2026-10-30` means 30 October 2026.
-3. Check the [Release Notes](ReleaseNotes.md) and the [update guide](UpdateToNewVersion.md) before you update. The version you can use also depends on your phone's Android version.
+1. In AAPS, open the **menu** (☰) at the top left and choose **About**. 您会在那里看到您的 AAPS 版本。
+2. 在下面的第一个表格中找到相同的版本。查看它旁边的终止日期。日期的格式为**年-月-日**。例如，`2026-10-30` 表示 2026 年 10 月 30 日。
+3. 更新前，请查看[发布说明](ReleaseNotes.md)和[更新指南](UpdateToNewVersion.md)。您可以使用的版本还取决于您手机的 Android 版本。
 
-The table does not show an end date for every AAPS version. If your version is missing, its end date may not have been set yet. This does not mean it will be supported forever.
+表格中并没有列出每个 AAPS 版本的终止日期。如果您的版本不在表格中，可能是它的终止日期还没有确定。这并不表示它会永远受到支持。
 
-## AAPS version end dates
+## AAPS 版本终止日期
 
-<div id="aaps-eol-status" role="status" aria-live="polite">Loading AAPS version data…</div>
+<div id="aaps-eol-status" role="status" aria-live="polite">正在加载 AAPS 版本数据……</div>
 <noscript>
-  Turn on JavaScript to see the tables.
+  请开启 JavaScript 以查看表格。
 </noscript>
 
 <div id="aaps-eol-versions" class="wy-table-responsive" hidden>
   <table>
-    <thead><tr><th scope="col">AAPS version</th><th scope="col">End date</th></tr></thead>
+    <thead><tr><th scope="col">AAPS 版本</th><th scope="col">终止日期</th></tr></thead>
     <tbody></tbody>
   </table>
 </div>
 
-## Android API levels
+## Android API 级别
 
-Android gives each system version an **API level**, which is a number used by apps. For example, API level 30 is Android 11. The table below uses API levels from AAPS version data. The AAPS version in each row is the value listed for the API level shown. This is not a full list of versions you can install.
+Android 为每个系统版本分配一个 **API 级别**，这是应用使用的一个数字。例如，API 级别 30 就是 Android 11。下表使用的是 AAPS 版本数据中的 API 级别。每一行中的 AAPS 版本是为所示 API 级别列出的值。这不是您可以安装的所有版本的完整列表。
 
 To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>
-    <thead><tr><th scope="col">Android API level</th><th scope="col">AAPS version listed</th></tr></thead>
+    <thead><tr><th scope="col">Android API 级别</th><th scope="col">列出的 AAPS 版本</th></tr></thead>
     <tbody></tbody>
   </table>
 </div>
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Could not load AAPS version data. Please try again later.';
+    status.textContent = 'Could not load AAPS version data. 请稍后再试。';
   }
 });
 </script>
