@@ -81,7 +81,7 @@
     
     * 从主菜单选择查看功能，然后打开子菜单中的运输信息
     * Number 3 is manufacturing date. 
-    * v3/i版本中该密码仅用于锁定泵体菜单。该密码不用于通信交互，也无需在AAPS中输入。
+    * v3/i版本中该密码仅用于锁定泵体菜单。该密码不用于通讯交互，也无需在AAPS中输入。
 
 (DanaRS-Insulin-Pump-change-password-on-pump)=
 
@@ -102,7 +102,7 @@
 
 * 按确定输入旧密码。
 
-* Enter **old password** (Default password see [above](#DanaRS-Insulin-Pump-default-password)) and press OK
+* 输入**旧密码**（默认密码见[上文](#DanaRS-Insulin-Pump-default-password)），然后按 OK
     
     ![DanaRS Enter old password](../images/DanaRSPW_04_11PWenter.png)
 
@@ -112,7 +112,7 @@
     
     ![DanaRS New password](../images/DanaRSPW_05_PWnew.png)
 
-* 按 "确定 "按钮确认。
+* 按“确定”（OK）按钮确认。
 
 * 按 OK 保存设置。
     
@@ -126,13 +126,13 @@
 
 ## Dana RS 特定错误
 
-### 胰岛素输送过程中的错误
+### 胰岛素输注过程中的错误
 
 若AAPS与Dana RS在大剂量胰岛素输注期间断开连接（例如泵体输注时远离手机），将显示以下提示信息并触发警报音。
 
 ![Alarm insulin delivery](../images/DanaRS_Error_bolus.png)
 
-* 多数情况下仅为通信故障，实际胰岛素输注剂量仍准确。
+* 多数情况下仅为通讯故障，实际胰岛素输注剂量仍准确。
 * Check in the pump history that the correct bolus was given. You can do this on the pump itself, or in **AAPS** on the pump screen (**Manage** > **Pump**) > **Pump history** > **Boluses**.
 * Delete the error entry in [treatments](#screens-bolus-carbs) if you wish.
 * The real amount is read and recorded at the next connection. To force this, tap **Refresh** on the pump screen, or just wait for the next connection.
