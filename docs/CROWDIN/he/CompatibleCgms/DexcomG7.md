@@ -40,9 +40,9 @@ Dexcom BYODA is now a very old version of the app and cannot be updated. לא ז
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** אינו מחשיב את xDrip במצב Companion App כ[מקור מהימן לערכי סוכר](#GettingStarted-TrustedBGSource): לכן SMB לא מותר בכל זמן.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+כדי לקרוא את ההתראות של אפליקציית Dexcom בלי xDrip, כמקור נתונים מהימן, השתמשו ב[קורא התראות](#DexcomG7-notification-reader).
 ```
 
 ### קריאת ההתראות של אפליקציית Dexcom
@@ -106,49 +106,49 @@ To read the Dexcom app notifications without xDrip, as a trusted data source, us
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. קורא התראות (G7, ONE+ ו-Stelo)
 
-אפליקציית Dexcom הרשמית נשארת מחוברת לחיישן. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+אפליקציית Dexcom הרשמית נשארת מחוברת לחיישן. **AAPS** קורא את ערך הסוכר ישירות מההתראה של אפליקציית Dexcom, בלי אפליקציה נוספת באמצע.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+ערכים מאפליקציות Dexcom G7, ONE+ ו-Stelo הם [מקור מהימן לערכי סוכר](#GettingStarted-TrustedBGSource): אפשר להתיר SMB בכל עת.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+בהשוואה לשיטות האחרות בדף זה, לקורא ההתראות יש מגבלות:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **אין חץ מגמה** ו**אין השלמת נתונים בדיעבד (backfill)**: ערכים שלא התקבלו כשהטלפון היה כבוי או מחוץ לטווח הולכים לאיבוד.
+- כל ערך מקבל את הזמן שבו ההתראה הופיעה, ולא את הזמן המדויק של מדידת החיישן.
+- נקראים רק ערכים בין 40 ל-405 mg/dL (בין 2.2 ל-22.5 mmol/L). "LOW" ו-"HIGH" אינם נקראים.
+- Stelo מספק ערך כל 15 דקות.
 
-### Set up the Dexcom app
+### הגדרת אפליקציית Dexcom
 
 - השאירו את אפליקציית Dexcom מותקנת ומחוברת לחיישן.
-- Make sure the Dexcom app shows the current glucose value in its notification. ההתראות שלה חייבות להישאר גלויות: אין להשתיק או להסתיר אותן.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- ודאו שאפליקציית Dexcom מציגה את ערך הסוכר הנוכחי בהתראה שלה. ההתראות שלה חייבות להישאר גלויות: אין להשתיק או להסתיר אותן.
+- השתמשו באפליקציית Dexcom באותן יחידות סוכר (mg/dL או mmol/L) כמו ב-**AAPS**. אחרת **AAPS** לא יכול לקרוא את הערך.
 
 ### תצורה ב-AAPS
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- בחרו **קורא התראות** ב-[**הגדרות תצורה ← מקור ערכי הסוכר**](#Config-Builder-bg-source) ואשרו את ההחלפה.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![מקור ערכי הסוכר: נבחר קורא התראות](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- כשחוזרים למסך הראשי, **AAPS** מציג **נדרשות הרשאות**. ליד **גישה להתראות**, הקישו על **מתן הרשאה**.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![נדרשות הרשאות: גישה להתראות](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android פותח את רשימת הגישה להתראות שלו (השם שלה תלוי בגרסת Android, למשל *Notification read, reply & control*). בחרו **AAPS**, הפעילו את **Allow notification access** (מתן גישה להתראות) ואשרו עם **Allow**.
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android מבקש לאשר גישה להתראות עבור AAPS](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android מזהיר ש-**AAPS** יוכל לקרוא את כל ההתראות שלכם. **AAPS** קורא רק את ההתראות של אפליקציות CGM נתמכות ומתעלם מכל השאר.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![הגישה להתראות אושרה עבור AAPS](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. לאחר מכן חזרו למסך הגישה להתראות ואשרו את הגישה.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- אם **Allow notification access** מופיע באפור (*Controlled by Restricted Setting*), Android חוסם אותו כי **AAPS** לא הותקן מחנות Play. פתחו את פרטי האפליקציה של **AAPS** (לחיצה ארוכה על הסמל של **AAPS** > **App info**), הקישו על תפריט שלוש הנקודות בחלק העליון של המסך ובחרו **Allow restricted settings**. לאחר מכן חזרו למסך הגישה להתראות ואשרו את הגישה.
+- ערכים מופיעים ב-**AAPS** כאשר אפליקציית Dexcom מציגה ערך חדש.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+אם בהתראה של אפליקציית Dexcom מופיע יותר ממספר סוכר אחד, או אף מספר, **AAPS** מדלג על ההתראה הזו.
 ```
