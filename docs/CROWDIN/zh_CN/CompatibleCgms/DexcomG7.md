@@ -1,42 +1,42 @@
-# Dexcom G7, ONE+ and Stelo
+# Dexcom G7、ONE+ 和 Stelo
 
 
 ## 提前做好准备至关重要
 
-Noteworthy is the fact that the G7, ONE+ and Stelo systems, compared to the G6, do not smooth the values, neither in the app, nor in the reader. 更多详情请参见[此处](https://www.dexcom.com/en-us/faqs/why-does-past-cgm-data-look-different-from-past-data-on-receiver-and-follow-app)。
+值得注意的是：与 G6 相比，G7、ONE+ 和 Stelo 系统不会平滑数值，无论在应用中还是在接收器中都不会。更多详情请参见[此处](https://www.dexcom.com/en-us/faqs/why-does-past-cgm-data-look-different-from-past-data-on-receiver-and-follow-app)。
 
 ```{admonition} Smoothing method 
 请参阅[Dexcom G7/ONE+/Stelo适用的平滑方法建议](../CompatibleCgms/SmoothingBloodGlucoseData.md)
 ```
 
-## 1. xDrip (direct connection to G7, ONE+ or Stelo)
+## 1. xDrip（直接连接 G7、ONE+ 或 Stelo）
 
-- xDrip connects to the sensor itself: uninstall the Dexcom app, as only one app can connect to the sensor. To keep the Dexcom app, use [xDrip Companion App](#DexcomG7-xdrip-companion-app) instead.
-- Follow the instructions here: [xDrip G7, ONE+ and Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html). A recent xDrip release is required — see the linked page for the minimum version.
-- Select xDrip in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- xDrip 自己连接传感器：请卸载 Dexcom 应用，因为同一时间只能有一个应用连接传感器。如果要保留 Dexcom 应用，请改用 [xDrip Companion App（伴侣应用）](#DexcomG7-xdrip-companion-app)。
+- 请按照此处的说明操作：[xDrip G7、ONE+ 和 Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html)。需要较新的 xDrip 版本，最低版本请参见链接的页面。
+- 在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 xDrip。
 
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- 请按照 xDrip 设置页面 [xDrip 设置](../CompatibleCgms/xDrip.md) 中的说明调整 xDrip 设置。
 
-## 2. Build Your Own Dexcom App (G7 only)
+## 2. 自建 Dexcom 应用（BYODA，仅限 G7）
 
 ```{admonition} Old app version
 :class: warning
-Dexcom BYODA is now a very old version of the app and cannot be updated. Not available for ONE+ or Stelo.
+Dexcom BYODA 现在已经是该应用的一个非常旧的版本，并且无法更新。不适用于 ONE+ 或 Stelo。
 ```
 
--   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) supports local broadcast to AAPS
+-   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750)（BYODA，自建 Dexcom 应用）支持向 AAPS 进行本地广播
 
--   This app lets you use your Dexcom G7 with any Android smartphone.
--   Uninstall the original Dexcom app
+-   此应用让您可以在任何 Android 智能手机上使用 Dexcom G7。
+-   卸载原版 Dexcom 应用
 -   安装下载的 apk
--   Enter sensor code in patched app
+-   在修改版应用中输入传感器代码
 -   After a short time BYODA should pick up the sensor signal.
 
 (DexcomG7-xdrip-companion-app)=
 
-## 3. xDrip Companion App (G7, ONE+ and Stelo)
+## 3. xDrip Companion App（G7、ONE+ 和 Stelo）
 
-The official Dexcom app stays connected to the sensor. xDrip reads the glucose values from the notifications of the Dexcom app and sends them to **AAPS**.
+官方 Dexcom 应用保持与传感器的连接。 xDrip 从 Dexcom 应用的通知中读取血糖值，并发送给 **AAPS**。
 
 ```{admonition} Not a trusted data source
 :class: note
@@ -45,50 +45,50 @@ The official Dexcom app stays connected to the sensor. xDrip reads the glucose v
 To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
 ```
 
-### Read the Dexcom app notifications
+### 读取 Dexcom 应用的通知
 
-- Keep the Dexcom app installed and connected to the sensor. Its notifications must stay visible: do not silence or hide them.
-- Download and install [xDrip](https://github.com/NightscoutFoundation/xDrip). Use the same glucose units in xDrip as in the Dexcom app.
-- In xDrip, go to **Settings** > **Hardware Data Source** and select **Companion App**.
+- 请保持 Dexcom 应用已安装并已连接传感器。它的通知必须保持可见：不要将其静音或隐藏。
+- 下载并安装 [xDrip](https://github.com/NightscoutFoundation/xDrip)。在 xDrip 中使用与 Dexcom 应用相同的血糖单位。
+- 在 xDrip 中，进入 **设置** > **硬件数据源**，然后选择 **伴侣应用**。
 
-  ![xDrip Hardware Data Source: Companion App](../images/xDrip_Companion_DataSource.png)
+  ![xDrip 硬件数据来源：Companion App](../images/xDrip_Companion_DataSource.png)
 
-- xDrip asks for permission to read notifications. Tap **OK**, then select **xDrip** in the list and turn on **Allow notification access**.
+- xDrip 会请求读取通知的权限。点击 **OK**，然后在列表中选择 **xDrip**，并打开 **允许通知使用权**。
 
-  ![Notification access list](../images/xDrip_Companion_NotificationAccess1.png)
+  ![通知使用权列表](../images/xDrip_Companion_NotificationAccess1.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because xDrip was not installed from the Play Store:
+- 如果 **允许通知使用权** 显示为灰色（*受限制的设置控制*），这是因为 xDrip 不是从 Play 商店安装的，Android 阻止了它：
 
-  ![Notification access controlled by restricted setting](../images/xDrip_Companion_Restricted.png)
+  ![通知使用权受限制的设置控制](../images/xDrip_Companion_Restricted.png)
 
-  Open the xDrip app info (long press the xDrip icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Then go back to the notification access screen and allow it.
+  打开 xDrip 的应用信息（长按 xDrip 图标 > **应用信息**），点击右上角的三点菜单，然后选择 **允许受限制的设置**。然后返回通知使用权界面并允许它。
 
-  ![App info: Allow restricted settings](../images/xDrip_Companion_AllowRestricted.png)
+  ![应用信息：允许受限制的设置](../images/xDrip_Companion_AllowRestricted.png)
 
-  ![Notification access allowed for xDrip](../images/xDrip_Companion_NotificationAccess2.png)
+  ![已为 xDrip 允许通知使用权](../images/xDrip_Companion_NotificationAccess2.png)
 
-- Readings appear in xDrip when the Dexcom app shows a new value. If nothing appears, you may need to start a sensor in xDrip: this has no effect on the real sensor. Stelo gives a reading every 15 minutes in this mode.
+- 当 Dexcom 应用显示新数值时，读数会出现在 xDrip 中。如果没有显示任何数据，您可能需要在 xDrip 中启动传感器：这对真实的传感器没有任何影响。在此模式下，Stelo 每 15 分钟提供一个读数。
 
-### Companion Bluetooth (G7)
+### Companion Bluetooth（G7）
 
-When the Dexcom app is connected to a G7 sensor, xDrip can also listen to the readings the sensor sends to the Dexcom app over Bluetooth. xDrip does not pair with the sensor and you do not need to enter the sensor code: the Dexcom app stays in control.
+当 Dexcom 应用连接到 G7 传感器时，xDrip 还可以监听传感器通过蓝牙发送给 Dexcom 应用的读数。 xDrip 不与传感器配对，您也不需要输入传感器代码：Dexcom 应用仍然保持控制。
 
-With **Companion Bluetooth**, xDrip gets the exact time and trend of each reading from the sensor, instead of the time the notification appeared, and fills gaps when the phone was out of range (backfill).
+使用 **Companion Bluetooth** 时，xDrip 从传感器获得每个读数的准确时间和趋势，而不是通知出现的时间；并且在手机超出范围时补齐缺失的数据（回填，backfill）。
 
-- In xDrip, go to **Settings** > **Less common settings** > **Bluetooth Settings** and enable **Companion Bluetooth**.
+- 在 xDrip 中，进入 **设置** > **较少使用设置** > **蓝牙设置**，然后启用 **伴侣蓝牙**。
 
-  ![xDrip Bluetooth Settings: Companion Bluetooth](../images/xDrip_Companion_Bluetooth.png)
+  ![xDrip 蓝牙设置：Companion Bluetooth](../images/xDrip_Companion_Bluetooth.png)
 
-- This does not work on all phones and Android versions. Disable it if you see problems.
-- If an old Dexcom sensor is still in the phone's Bluetooth list, xDrip might listen to the wrong one: in Android **Settings** > **Connected devices**, forget sensors you no longer use.
-- Companion Bluetooth is made for the G7. With ONE+ and Stelo, rely on notifications.
+- 这并非在所有手机和 Android 版本上都有效。如果出现问题，请将其禁用。
+- 如果旧的 Dexcom 传感器仍在手机的蓝牙列表中，xDrip 可能会监听错误的传感器：请在 Android **设置** > **已连接的设备** 中，忘记（取消配对）您不再使用的传感器。
+- Companion Bluetooth 是为 G7 设计的。对于 ONE+ 和 Stelo，请依靠通知。
 
 ### AAPS 中的配置
 
-- Select xDrip in [**Configuration → BG Source**](#Config-Builder-bg-source).
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- 在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 xDrip。
+- 请按照 xDrip 设置页面 [xDrip 设置](../CompatibleCgms/xDrip.md) 中的说明调整 xDrip 设置。
 
-## 4. Juggluco (G7 and ONE+)
+## 4. Juggluco（G7 和 ONE+）
 
 Version 9.0+ required
 
@@ -98,7 +98,7 @@ Version 9.0+ required
 
 - 避免其他传感器干扰：请将旧款Dexcom传感器移出蓝牙覆盖范围。
 
-- 将G7传感器连接至Juggluco：打开Juggluco → 左侧菜单 → 照片选项。扫描G7传感器注射器上的二维码。请等待最多5分钟，让Juggluco查找传感器。
+- 将G7传感器连接至Juggluco：打开Juggluco → 左侧菜单 → 照片选项。扫描 G7 传感器敷贴器上的数据矩阵码（Data Matrix）。请等待最多5分钟，让Juggluco查找传感器。
 
 - 配对要求：需同意将传感器与Juggluco进行配对。请确保配对过程中屏幕保持解锁状态。若配对失败，请等待5分钟后再重试。
 
@@ -108,7 +108,7 @@ Version 9.0+ required
 
 ## 5. Notification Reader (G7, ONE+ and Stelo)
 
-The official Dexcom app stays connected to the sensor. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+官方 Dexcom 应用保持与传感器的连接。 **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
 
 ```{admonition} Trusted data source
 :class: note
@@ -124,8 +124,8 @@ Compared to the other methods on this page, the Notification Reader has limits:
 
 ### Set up the Dexcom app
 
-- Keep the Dexcom app installed and connected to the sensor.
-- Make sure the Dexcom app shows the current glucose value in its notification. Its notifications must stay visible: do not silence or hide them.
+- 请保持 Dexcom 应用已安装并已连接传感器。
+- Make sure the Dexcom app shows the current glucose value in its notification. 它的通知必须保持可见：不要将其静音或隐藏。
 - Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
 
 ### AAPS 中的配置
@@ -146,7 +146,7 @@ Compared to the other methods on this page, the Notification Reader has limits:
 
   ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Then go back to the notification access screen and allow it.
+- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. 然后返回通知使用权界面并允许它。
 - Readings appear in **AAPS** when the Dexcom app shows a new value.
 
 ```{warning}
