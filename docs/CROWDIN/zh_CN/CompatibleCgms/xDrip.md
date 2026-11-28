@@ -59,7 +59,7 @@ Remember to disable Import Sounds to avoid xDrip making a ringtone every time AA
 - If you discover problems with local broadcast (AAPS not receiving BG values from xDrip) go to → Hamburger Menu (1) Settings (2) → Inter-app settings (3) → Identify receiver (7) and enter `info.nightscout.androidaps` for AAPS build (if you are using PumpControl build, please enter `info.nightscout.aapspumpcontrol` instead!!).
 - 注意：自动校正功能有时会将字母i改为大写。输入`info.nightscout.androidaps`（或PumpControl版输入`info.nightscout.aapspumpcontrol`）时，**必须全部使用小写字母**。 Capital I would prevent the App from receiving BG values from xDrip.
     
-    ![xDrip Basic Inter-app Settings Identify receiver](../images/xDrip_InterApp_NS.png)
+    ![xDrip 基本应用间设置中的识别接收器](../images/xDrip_InterApp_NS.png)
 
 ## Use AAPS to calibrate in xDrip
 
@@ -103,7 +103,7 @@ Follow the instructions:
 - Keep the old transmitter out of Bluetooth range to prevent reconnection.
 - Then follow [Start a G6 or ONE transmitter](https://navid200.github.io/xDrip/docs/Starting-G6.html).
 
-### Dexcom G7, ONE+ and Stelo
+### Dexcom G7、ONE+ 和 Stelo
 
 - Follow the [G7, ONE+ and Stelo instructions](https://navid200.github.io/xDrip/docs/Dexcom/G7.html) (a recent xDrip release is required — see the linked page).
 - See also the [Dexcom G7, ONE+ and Stelo page](../CompatibleCgms/DexcomG7.md) for the available setups with **AAPS**.
@@ -150,7 +150,7 @@ Follow the instructions:
 
 ### 连接Libre发射器并启动传感器
 
-- If your sensor requires it (Libre 2 EU and Libre 1 US) install the latest out of process algorithm.
+- 如果您的传感器需要（欧盟版 Libre 2 和美国版 Libre 1），请安装最新的 out of process algorithm（独立进程算法）。
 
 - Your sensor must be already started using the vendor app or the reader (xDrip cannot start or stop Libre sensors).
 
@@ -176,7 +176,7 @@ Follow the instructions:
     
     → 点击汉堡菜单(1) → 选择"启动传感器"(2) → 点击"启动传感器"(3) → 设置您使用读卡器或厂商应用启动传感器的准确时间。若非今日启动，请选择"不是今天"(4)。
 
-![xDrip Start Libre Transmitter & Sensor 3](../images/xDrip_Libre_Transmitter03.png)
+![xDrip 启动 Libre 发射器和传感器 3](../images/xDrip_Libre_Transmitter03.png)
 
 (xdrip-libre2-patched-app)=
 
@@ -188,6 +188,6 @@ Follow the instructions:
     
     ![xDrip Libre Patched app 1](../images/xDrip_Libre_Patched01.png)
 
-- 您可以在"较少使用的设置"→"额外日志设置"→"日志记录附加标签"下添加`BgReading:d,xdrip libre_receiver:v`。这将记录额外的错误信息以便故障排除。
+- 您可以在 Less Common Settings->Extra Logging Settings->Extra tags for logging 下添加 `BgReading:d,xdrip libre_receiver:v`。这将记录额外的错误信息以便故障排除。
 
-![xDrip LibreLink logging](../images/Libre2_Tags.png)
+![xDrip LibreLink 日志](../images/Libre2_Tags.png)
