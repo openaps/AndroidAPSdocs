@@ -7,7 +7,7 @@ tocdepth: 1
 ## October 2026
 
 - [Browser build with AAPS Builder](#aaps-builder): build workflow version 8, now maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository. Setting up is one step shorter: [step 1](#aaps-builder-step1) of the [setup page](#aaps-builder-setup) creates your private repository as a copy of that repository, with the build workflow already in it, so there is no workflow to add any more. From now on the build steps are updated for you: your repository runs the version released by the AAPS developers at every build, without any change on your side (and still no automatic build). The build itself does not change, and your existing repository keeps working. To get these automatic updates, replace your `.github/workflows/build.yml` once as explained in [Updating AAPS](#aaps-builder-updates). Your `KEYSTORE_SET` secret stays as it is. The optional [Google Drive step](#aaps-builder-google-drive) now works on the setup page itself, on a phone or a computer: no preparation file needed @psonnera
-- [Smartwatches and AAPS](#watches-external-companion-apps): the **Samsung Tizen** section becomes **External Companion Apps** and lists the apps that read the **AAPS** broadcast (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 and later connect directly to **AAPS** without xDrip+: setup steps added, also summarized in [Configuration](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) and [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md). Bluejay watches: GTS discontinued, current model updated @psonnera
+- [Älykellot ja AAPS](#watches-external-companion-apps): **Samsung Tizen** -osion nimi on nyt **Ulkoiset kumppanisovellukset**, ja siinä luetellaan sovellukset, jotka lukevat **AAPS**:n broadcast-lähetystä (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 and later connect directly to **AAPS** without xDrip+: setup steps added, also summarized in [Configuration](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) and [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md). Bluejay watches: GTS discontinued, current model updated @psonnera
 - [Browser build with AAPS Builder](#aaps-builder): build workflow version 6. The build steps now use exact, reviewed versions of GitHub's tools and build machine, and the build explains clearly when the wrong text was pasted into the `KEYSTORE_SET` secret. The [setup page](#aaps-builder-setup) is now part of the documentation and translated, checks your GitHub username, and has clearer help for the secret, "Page not found" (404) and the GitHub app. If your `.github/workflows/build.yml` says version 5 or earlier, replace it as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
 - [AAPS web installer](#web-installer): now a documentation page, translated like the others. The old address still works @psonnera
 - [Browser build with AAPS Builder](#aaps-builder): build workflow version 3 adds the `aapsclient3Release` variant (**AAPSClient3**, AAPS 4.0 and later). To build it, replace your `.github/workflows/build.yml` as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
@@ -81,7 +81,7 @@ tocdepth: 1
 ## October 2024
 
 - Update of several pages:
-  - [How long will it take](#preparing-how-long-will-it-take), [Component Overview](../Getting-Started/ComponentOverview.md), [Completing the objectives](../SettingUpAaps/CompletingTheObjectives.md), [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md), [Config Builder](../SettingUpAaps/ConfigBuilder.md) & [Preferences](../SettingUpAaps/Preferences.md), [AAPS screens](../DailyLifeWithAaps/AapsScreens.md) @emilise
+  - [Kuinka kauan se kestää](#preparing-how-long-will-it-take), [Järjestelmän osat](../Getting-Started/ComponentOverview.md), [Tehtävien suorittaminen](../SettingUpAaps/CompletingTheObjectives.md), [AAPS-profiilisi](../SettingUpAaps/YourAapsProfile.md), [Kokoonpano (Config Builder)](../SettingUpAaps/ConfigBuilder.md) & [Asetukset](../SettingUpAaps/Preferences.md), [AAPS:n näkymät](../DailyLifeWithAaps/AapsScreens.md) @emilise
   - [COB Calculation](../DailyLifeWithAaps/CobCalculation.md), [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
 - [Building instructions for Android Studio Ladybug](../SettingUpAaps/BuildingAaps.md) @tanja
 - Technical work (deployment process for the documentation, files organization...) @psonnera & @emilise
@@ -240,32 +240,32 @@ AAPS 3.1 documentation is available [here](https://androidaps.readthedocs.io/en/
 - Update - quick walk-through for experienced users
 - Docs - update [edit](#edit-the-docs-code-syntax) and [translation](#translations-translation-of-the-documentation).
 
-**October 2019**
+**Lokakuu 2019**
 
-- [AAPS version 2.5](#Releasenotes-version-2-5-0) updates (especially on [update page](../Maintenance/UpdateToNewVersion.md))
-- [Accu-Chek Insight - log options](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [COB calculation on separate page](../DailyLifeWithAaps/CobCalculation.md)
-- [COB - wrong COB value detection](#CobCalculation-detection-of-wrong-cob-values)
-- [Dexcom G6 specific troubleshooting](#DexcomG6-troubleshooting-g6)
-- [Objectives update version 2.5](../SettingUpAaps/CompletingTheObjectives.md)
-- [Preferences update](../SettingUpAaps/Preferences.md)
-- [SGLT-2 inhibitors - do not use when looping](#PreparingForAaps-no-sglt-2-inhibitors)
-- [SMS Commands Troubleshooting](#SMSCommands-troubleshooting)
-- [xDrip - update G6 transmitter replacement](#xdrip-replace-transmitter)
+- [AAPS-version 2.5](#Releasenotes-version-2-5-0) päivitykset (erityisesti [päivityssivulla](../Maintenance/UpdateToNewVersion.md))
+- [Accu-Chek Insight – lokiasetukset](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [COB-laskenta omalla sivullaan](../DailyLifeWithAaps/CobCalculation.md)
+- [COB – väärän COB-arvon tunnistus](#CobCalculation-detection-of-wrong-cob-values)
+- [Dexcom G6:n vianmääritys](#DexcomG6-troubleshooting-g6)
+- [Tehtävien päivitys, versio 2.5](../SettingUpAaps/CompletingTheObjectives.md)
+- [Asetusten päivitys](../SettingUpAaps/Preferences.md)
+- [SGLT-2:n estäjät – älä käytä loopin kanssa](#PreparingForAaps-no-sglt-2-inhibitors)
+- [SMS-komentojen vianmääritys](#SMSCommands-troubleshooting)
+- [xDrip – G6-lähettimen vaihdon päivitys](#xdrip-replace-transmitter)
 
-**September 2019**
+**Syyskuu 2019**
 
-- [Automate](../DailyLifeWithAaps/Automations.md)
-- [Bolus calculator](#AapsScreens-wrong-cob-detection) - slow carb absorption
-- [Nightscout security](#Nightscout-security-considerations)
-- [Profile timeshift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (more details)
-- [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md)
-- [What is a closed loop system?](#Introduction-what-does-hybrid-closed-loop-mean)
+- [Automaatiot](../DailyLifeWithAaps/Automations.md)
+- [Boluslaskuri](#AapsScreens-wrong-cob-detection) – hiilihydraattien hidas imeytyminen
+- [Nightscoutin tietoturva](#Nightscout-security-considerations)
+- [Profiilin ajansiirto](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (lisätietoja)
+- [Etäseuranta](../RemoteFeatures/RemoteMonitoring.md)
+- [Mikä on closed loop -järjestelmä?](#Introduction-what-does-hybrid-closed-loop-mean)
 
-**August 2019**
+**Elokuu 2019**
 
-- Dexcom G6 patched app region
-- [Dexcom G6 new transmitter](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
+- Dexcom G6:n muokatun (patched) sovelluksen alue
+- [Dexcom G6:n uusi lähetin](#xdrip-connect-g6-transmitter-for-the-first-time) (”firefly” / 8G...)
 - What do I need? - new structure & additional information
 - New structure
 ```
