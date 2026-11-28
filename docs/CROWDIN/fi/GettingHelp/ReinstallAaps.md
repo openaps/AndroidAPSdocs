@@ -23,7 +23,7 @@ If you still have your keystore, you don't need this page: reuse it and [update 
 - The settings file does not contain your treatment and glucose history. If you upload to [Nightscout](../SettingUpAaps/SettingUpTheReportingServer.md), you can load it back after the reinstall (step 8).
 - You need your [**master password**](#Preferences-master-password): the settings file is encrypted with it. Resetting a forgotten master password does not help here: a settings file can only be imported with the password it was exported with (see [How to reset the master password?](#FAQ-reset-master-password)).
 - **Omnipod and Medtrum users:** read [Tubeless pumps](#ExportImportSettings-tubeless-pumps) first. Your settings file must have been exported during the pod or patch you are wearing now.
-- If needed, [set up your CGM/BG source receiver](../Getting-Started/CompatiblesCgms.md) before you start.
+- [Määritä tarvittaessa CGM:n tai verensokerilähteen vastaanotin](../Getting-Started/CompatiblesCgms.md) ennen kuin aloitat.
 
 (reinstall-aaps-steps)=
 ## Steps
@@ -121,7 +121,7 @@ You don't need to set a master password in the new **AAPS** first. Kirjoita kent
 
 Valitse **Korvaa myös pumpun asetukset**: ilman sitä pumppuasi ja sen asetuksia ei palauteta. Omnipod and Medtrum users: only tick it if the file was exported during your current pod or patch (see [Tubeless pumps](#ExportImportSettings-tubeless-pumps)).
 
-![Also replace pump settings ticked](../images/ReinstallAaps/reinstall_import_replace_pump.png)
+![Korvaa myös pumpun asetukset valittuna](../images/ReinstallAaps/reinstall_import_replace_pump.png)
 
 Napauta **Tuo**, sitten **OK** ottaaksesi asetukset käyttöön ja vielä **OK** ilmoituksessa **Asetukset otettu käyttöön**.
 
