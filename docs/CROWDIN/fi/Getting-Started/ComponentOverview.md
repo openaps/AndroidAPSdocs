@@ -9,7 +9,7 @@
 
 The foundation of **AAPS** safety features discussed in this documentation is built on the safety features of the hardware used to build your system. For closing an automated insulin dosing loop, it is critically important that you only use an insulin pump and CGM that are tested, fully functioning and approved by the official instances of your country. Hardware or software modifications to these components can cause unexpected insulin dosing, causing significant risk to the user. If you find or get offered broken, modified or self-made insulin pumps or CGM receivers, **do not use** these for creating an **AAPS** system.
 
-Additionally, it is equally important to only use original supplies such as inserters, cannulas and insulin containers approved by the manufacturer for use with your pump or CGM. Using untested or modified supplies can cause CGM inaccuracy and insulin dosing errors. Insulin is highly dangerous when misdosed - please do not play with your life by hacking with your supplies.
+Lisäksi on yhtä tärkeää käyttää vain alkuperäisiä tarvikkeita, kuten asettimia, kanyyleja ja insuliinisäiliöitä, jotka valmistaja on hyväksynyt käytettäväksi pumppusi tai CGM:si kanssa. Using untested or modified supplies can cause CGM inaccuracy and insulin dosing errors. Insulin is highly dangerous when misdosed - please do not play with your life by hacking with your supplies.
 
 Last but not least, you must not take SGLT-2 inhibitors (gliflozins) as they incalculably lower blood sugar levels. The combination with a system that lowers basal rates in order to increase BG is especially dangerous as due to the gliflozin this rise in BG might not happen and a dangerous state of lack of insulin can happen. [More information here](#PreparingForAaps-no-sglt-2-inhibitors).
 ```
@@ -28,7 +28,7 @@ The **Profile** includes:
 
 Most loopers use circadian BR, ISF and CR, which adapt hormonal insulin sensitivity during the day.
 
-Alongside your **Profile**, you also need to configure your **insulin** in **Manage → Insulin settings**, including its DIA (duration of insulin action) — see [Insulin settings](#Config-Builder-insulin-dia).
+**Profiilin** lisäksi sinun on määritettävä **insuliinisi** kohdassa **Hallinta → Insuliiniasetukset**, mukaan lukien sen DIA (insuliinin vaikutusaika) — katso [Insuliiniasetukset](#Config-Builder-insulin-dia).
 
 More information about your **Profile** [on the dedicated page](../SettingUpAaps/YourAapsProfile.md).
 
@@ -64,7 +64,7 @@ The main component of the system. In order to install the app, you have to build
 
 A reporting server displays your glucose and treatment data, and creates reports for detailed analysis. There are currently two reporting servers available for use with AAPS: [Nightscout](#SettingUpTheReportingServer-nightscout) and [Tidepool](#SettingUpTheReportingServer-tidepool). They both provide ways to visualize your diabetes data over time, provide statistics about the **time in range** (TIR) and other measures.
 
-The Reporting server is independent of the other modules. If you don’t want to use a reporting server, you should know that it is not mandatory for running **AAPS** in the long term. But you still need to set one up, as it is required to fulfill [**Objective 1**](#objectives-objective1).
+The Reporting server is independent of the other modules. If you don’t want to use a reporting server, you should know that it is not mandatory for running **AAPS** in the long term. Sinun on kuitenkin otettava se käyttöön, koska sitä tarvitaan [**tehtävän 1**](#objectives-objective1) suorittamiseen.
 
 Additional information on how to set up your reporting server can be found [here](../SettingUpAaps/SettingUpTheReportingServer.md).
 
@@ -86,4 +86,4 @@ It sometimes takes a while to get all the modules for closing the loop. But no w
 
 You can keep on reading through the docs here, get in touch with other loopers online or offline, [read](../UsefulLinks/BackgroundReading.md) documentations or what other loopers write (even if you have to be careful, not everything is correct or good for you to reproduce).
 
-**Done?** If you have your **AAPS** components all together (congrats!) or at least enough to start in open loop mode, you should first read through the [Objective description](../SettingUpAaps/CompletingTheObjectives.md) before each new Objective, and set up your hardware.
+**Valmista?** Jos sinulla on kaikki **AAPS**-järjestelmän osat koossa (onnittelut!) tai ainakin tarpeeksi open loop -tilan aloittamiseen, lue ensin [tehtävien kuvaus](../SettingUpAaps/CompletingTheObjectives.md) ennen jokaista uutta tehtävää ja ota laitteistosi käyttöön.
