@@ -1,6 +1,6 @@
 # Μελλοντικοί (πιθανοί) οδηγοί αντλιών
 
-This is a list of some pumps on the market, the status of their support in other looping systems, and their status in AAPS. At the end there is some information about what a pump needs to be "Loop capable".
+Αυτή είναι μια λίστα με κάποιες αντλίες που υπάρχουν στην αγορά, την κατάσταση υποστήριξής τους σε άλλα συστήματα κυκλώματος και την κατάστασή τους στο AAPS. Στο τέλος υπάρχουν κάποιες πληροφορίες για το τι χρειάζεται μια αντλία για να είναι "ικανή για κύκλωμα".
 
     {contents} Περιεχόμενα
     :depth: 1
@@ -44,7 +44,7 @@ Tandem: t:Mobi ([Αρχική σελίδα](https://www.tandemdiabetes.com/))
 
 ### Αντλία ινσουλίνης Willcare ([Αρχική σελίδα](http://shinmyungmedi.com/en/))
 
-**Loop status:** At the moment it is not a Loop candidate, but their staff contacted us and they are interested in making the pump loopable (it seems to be missing only the get/set profile commands).
+**Κατάσταση κυκλώματος:** Προς το παρόν δεν είναι υποψήφια για κύκλωμα, αλλά το προσωπικό της εταιρείας επικοινώνησε μαζί μας και ενδιαφέρεται να κάνει την αντλία κατάλληλη για κύκλωμα (φαίνεται ότι λείπουν μόνο οι εντολές λήψης/ορισμού προφίλ).
 
 **Απαιτήσεις υλικού για το AAPS:** Καμία. Φαίνεται ότι έχει Bluetooth.
 
