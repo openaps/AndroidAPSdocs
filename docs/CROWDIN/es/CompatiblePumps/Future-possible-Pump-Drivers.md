@@ -1,6 +1,6 @@
 # Posibles (futuros) drivers para Bombas
 
-This is a list of some pumps on the market, the status of their support in other looping systems, and their status in AAPS. At the end there is some information about what a pump needs to be "Loop capable".
+Esta es una lista de algunas bombas del mercado, del estado de su compatibilidad con otros sistemas de lazo y de su estado en AAPS. Al final hay información sobre lo que necesita una bomba para poder usarse en un lazo ("Loop capable").
 
     {contents} Índice
     :depth: 1
@@ -44,7 +44,7 @@ Tandem: t:Mobi ([página web](https://www.tandemdiabetes.com/))
 
 ### Bomba de insulina Willcare ([página web](http://shinmyungmedi.com/en/))
 
-**Loop status:** At the moment it is not a Loop candidate, but their staff contacted us and they are interested in making the pump loopable (it seems to be missing only the get/set profile commands).
+**Estado del lazo:** Por ahora no es candidata para el lazo, pero su personal nos ha contactado y están interesados en hacer que la bomba funcione con el lazo (parece que solo le faltan los comandos para leer y establecer el perfil).
 
 **Requisitos de hardware para AAPS:** ninguno. Parece estar habilitado para BT.
 
