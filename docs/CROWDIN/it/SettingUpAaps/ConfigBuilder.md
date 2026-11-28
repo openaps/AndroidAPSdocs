@@ -2,53 +2,53 @@
 
 ```{admonition} Coming from AAPS v3?
 :class: note
-The **Config Builder** is now called **Configuration** and is in the **menu** (☰). See [What changed in AAPS v4](#v4-changes).
+Il **Config Builder** ora si chiama **Configurazione** e si trova nel **menu** (☰). Vedi [Cosa è cambiato in AAPS v4](#v4-changes).
 ```
 
-**Configuration** is where you choose which plugins are active (CGM, pump, APS algorithm, sensitivity, sync, …) and open each plugin and its settings. The [walkthrough](#configuration-v4) is below; the rest of this page describes each section in detail.
+In **Configurazione** scegli quali plugin sono attivi (CGM, micro, algoritmo APS, sensibilità, sincronizzazione, …) e apri ogni plugin e le sue impostazioni. The [walkthrough](#configuration-v4) is below; the rest of this page describes each section in detail.
 
 (configuration-v4)=
-## Configuration in AAPS v4
+## Configurazione in AAPS v4
 
-In **AAPS** v4, tap the **menu** (☰) in the **top-left** corner of the main screen and choose **Configuration** (_“Set up your configuration (CGM, pump, …) and enable features”_).
+In **AAPS** v4, tocca il **menu** (☰) nell'**angolo in alto a sinistra** della schermata principale e scegli **Configurazione** (_“Imposta la tua configurazione (CGM, Micro, ...) e abilita funzionalità”_).
 
-![The top-left menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
+![Il menu in alto a sinistra con la voce Configurazione](../images/v4/Configuration/configuration_menu.png)
 
-Plugins are grouped by **category** — for example _Smoothing_, _Calibration_, _Sensitivity detection_, _APS_, _Communication_ and _General_. Each row shows the category name and the **currently active** plugin (e.g. _APS → OpenAPS SMB_). Tocca una riga per aprire una categoria.
+I plugin sono raggruppati per **categoria**, per esempio _Smoothing_, _Calibrazione_, _Rilevamento sensibilità_, _APS_, _Comunicazione_ e _Generale_. Each row shows the category name and the **currently active** plugin (e.g. _APS → OpenAPS SMB_). Tocca una riga per aprire una categoria.
 
-![The Configuration screen, listing plugin categories](../images/v4/Configuration/configuration_plugins.png)
+![La schermata Configurazione, con l'elenco delle categorie di plugin](../images/v4/Configuration/configuration_plugins.png)
 
-Inside a category you see the plugins available for it. For single-choice categories you pick the active one; some categories are multi-select (_“Choose any that apply”_). Each plugin offers two actions:
+Dentro una categoria vedi i plugin disponibili per quella categoria. For single-choice categories you pick the active one; some categories are multi-select (_“Choose any that apply”_). Ogni plugin offre due azioni:
 
-- **Open plugin** — opens the plugin's own screen.
-- **Settings** — opens the plugin's preferences (settings may be grouped into expandable sections).
+- **Apri plugin**: apre la schermata del plugin.
+- **Impostazioni** — apre le preferenze del plugin (le impostazioni possono essere raggruppate in sezioni espandibili).
 
-![A category showing its plugins, each with “Open plugin” and “Settings”](../images/v4/Configuration/configuration_open_plugin.png)
+![Una categoria con i suoi plugin, ognuno con “Apri plugin” e “Impostazioni”](../images/v4/Configuration/configuration_open_plugin.png)
 
 (configuration_sync_icon)=
-### The mobile icon — “synced from the master”
+### L'icona del telefono: “sincronizzato dal master”
 
-A small **mobile (phone) icon** next to a category or setting means that item is **synchronized from the master** — its value/selection is delivered to this device over the NSClientV3 (Nightscout) channel.
+Una piccola **icona del telefono** accanto a una categoria o a un'impostazione indica che quella voce è **sincronizzata dal master**: il suo valore/la sua scelta arriva a questo dispositivo tramite il canale NSClientV3 (Nightscout).
 
-On a **client** (**AAPSClient**) these items are **kept in sync with the master**. The icon is only shown on a client, so it does not appear in the screenshot above, which was taken on the main **AAPS** app. On a client it typically appears on _Smoothing_, _Calibration_, _Sensitivity detection_ and _APS_. Exactly how the master and clients stay aligned — and which settings you can change from either side — is covered under [Master ↔ Client control](#client-master-config-prefs).
+On a **client** (**AAPSClient**) these items are **kept in sync with the master**. L'icona è mostrata solo su un client, quindi non compare nello screenshot qui sopra, che è stato fatto nell'app principale **AAPS**. Su un client di solito compare su _Smoothing_, _Calibrazione_, _Rilevamento sensibilità_ e _APS_. Exactly how the master and clients stay aligned — and which settings you can change from either side — is covered under [Master ↔ Client control](#client-master-config-prefs).
 
-The same icon also appears **inside the settings**, next to the individual preferences that are synced. In the example below _Absorption cutoff_ carries the icon; settings without the icon are configured per device:
+The same icon also appears **inside the settings**, next to the individual preferences that are synced. Nell'esempio qui sotto _Taglio di assorbimento_ ha l'icona; le impostazioni senza l'icona sono configurate su ogni dispositivo:
 
-![A plugin's settings — the mobile icon marks the synced preferences](../images/v4/ClientMaster/preferences_synced_icon.png)
+![Le impostazioni di un plugin: l'icona del telefono indica le preferenze sincronizzate](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Items **without** the icon are configured **per device**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL**, **access token** and **websockets** are set on each phone individually, so they do **not** show the mobile icon.
+Le voci **senza** l'icona sono configurate **su ogni dispositivo**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL**, **access token** and **websockets** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 
 (Config-Builder-tab-or-hamburger-menu)=
-## Opening a plugin screen
+## Aprire la schermata di un plugin
 
-Each plugin screen is opened in one of these ways (the tabs and the eye checkbox of **AAPS** v3 are gone, see [What changed in AAPS v4](#v4-changes)):
+Puoi aprire la schermata di ogni plugin in uno di questi modi (le schede e la casella con l'occhio di **AAPS** v3 non ci sono più, vedi [Cosa è cambiato in AAPS v4](#v4-changes)):
 
-- **Configuration** → the plugin's category → **Open plugin**,
-- the **Manage** sheet of the bottom navigation, for the screens you use most (Profile, Insulin settings, Pump, Automation, Food...),
-- a [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) button that you add yourself,
-- the **search bar** on the main screen.
+- **Configurazione** → la categoria del plugin → **Apri plugin**,
+- il pannello **Gestisci** nella barra di navigazione in basso, per le schermate che usi di più (Profilo, Impostazioni insulina, Micro, Automazione, Cibo...),
+- un pulsante di [Avvio Rapido](../DailyLifeWithAaps/QuickLaunch.md) che aggiungi tu,
+- la **barra di ricerca** nella schermata principale.
 
 ```{contents}
 :backlinks: entry
@@ -59,103 +59,103 @@ Each plugin screen is opened in one of these ways (the tabs and the eye checkbox
 
 ## Profilo
 
-This module cannot be disabled as it is a core part of **AAPS**.
+Questo modulo non può essere disattivato perché è una parte centrale di **AAPS**.
 
-See [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) for a basic understanding of what goes inside your **Profile**.
+Vedi [Il tuo profilo AAPS](../SettingUpAaps/YourAapsProfile.md) per capire le basi di cosa contiene il tuo **Profilo**.
 
 (insulin)=
 (Config-Builder-insulin)=
 ## Insulin
 
-![Insulin settings](../images/manage/insulin_settings.png)
+![Impostazioni insulina](../images/manage/insulin_settings.png)
 
-In **AAPS** 4 the insulin is no longer a plugin selected in **Configuration**. Open **Manage → Insulin settings** to set up the insulin you are using.
+In **AAPS** 4 l'insulina non è più un plugin da selezionare in **Configurazione**. Apri **Gestisci → Impostazioni insulina** per configurare l'insulina che usi.
 
 L'editor dell'insulina ti permette di:
 
-- give the insulin an **Insulin nickname** so it is easy to recognise,
-- set the **Peak** (time to maximum insulin activity, in minutes) and the **DIA** (Duration of Insulin Action, in hours), either by typing the value or using the **–** / **+** buttons,
-- tap a **Load peak from** preset button — **Novorapid** (75 min), **Fiasp** (55 min) or **Lyumjev** (45 min) — to fill in the standard peak time for that insulin in one step.
+- dare all'insulina un **Soprannome dell'insulina**, così è facile riconoscerla,
+- impostare il **Picco** (tempo fino alla massima attività dell'insulina, in minuti) e il **DIA** (durata dell'azione dell'insulina, in ore), scrivendo il valore o usando i pulsanti **–** / **+**,
+- toccare un pulsante preimpostato di **Carica picco da** (**NovoRapid** (75 min), **Fiasp** (55 min) o **Lyumjev** (45 min)) per inserire in un solo passo il tempo del picco standard di quell'insulina.
 
 Gli intervalli consentiti sono gli stessi per qualsiasi insulina:
 
-- **DIA**: 5 to 9 hours (5 to 10 hours if the patient type is set to **Pregnant**). See [Duration of insulin action (DIA) and peak](#Config-Builder-insulin-dia) to choose a value.
-- **Peak**: 35 to 120 minutes.
+- **DIA**: da 5 a 9 ore (da 5 a 10 ore se il tipo di paziente è impostato su **Gravidanza**). Vedi [Durata dell'azione dell'insulina (DIA) e picco](#Config-Builder-insulin-dia) per scegliere un valore.
+- **Picco**: da 35 a 120 minuti.
 
-The **IOB** (insulin on board) and **Activity** curves shown at the bottom of the editor update as you change the values, so you can see straight away how your settings shape the insulin action.
+Le curve **IOB** (insulina attiva) e **Attività** mostrate in fondo all'editor si aggiornano mentre cambi i valori, così vedi subito come le tue impostazioni cambiano l'azione dell'insulina.
 
-More information to understand the Insulin Profile as shown in **AAPS** [here](#AapsScreens-insulin-profile).
+Altre informazioni per capire il profilo dell'insulina come viene mostrato in **AAPS** si trovano [qui](#AapsScreens-insulin-profile).
 
 (Config-Builder-insulin-change-active)=
 ### Cambiare l'insulina in uso (DIA o picco)
 
-The insulin marked **ACTIVE** is the one your running profile uses. Its fields are greyed out: you cannot edit or delete it. This way, the insulin name shown in your running profile always matches the settings actually in use.
+L'insulina segnata come **ATTIVO** è quella usata dal tuo profilo in esecuzione. Its fields are greyed out: you cannot edit or delete it. This way, the insulin name shown in your running profile always matches the settings actually in use.
 
 Per cambiare il DIA o il picco che usi:
 
-1. Open **Manage → Insulin settings**. If the screen opens read-only (a **✏️ pencil** in the top bar), tap the pencil and unlock your settings.
-2. Tap **+** (_Add new insulin_). **AAPS** creates a copy of the insulin shown on screen.
-3. Set the new **Peak** and/or **DIA**, then tap the save icon (top right).
-4. Tap **▶** (_Activate insulin_) and confirm. The new insulin becomes **ACTIVE**.
+1. Apri **Gestisci → Impostazioni insulina**. Se la schermata si apre in sola lettura (una **✏️ matita** nella barra superiore), tocca la matita e sblocca le impostazioni.
+2. Tocca **+** (_Aggiungi nuova insulina_). **AAPS** crea una copia dell'insulina mostrata sullo schermo.
+3. Imposta il nuovo **Picco** e/o il nuovo **DIA**, poi tocca l'icona di salvataggio (in alto a destra).
+4. Tocca **▶** (_Attiva insulina_) e conferma. La nuova insulina ora è segnata come **ATTIVO**.
 
 ```{admonition} The name includes peak and DIA
 :class: note
-**AAPS** adds the peak, DIA and concentration to the insulin name automatically (for example _Fiasp 55m 8h U100_), so you can tell your configurations apart at a glance.
+**AAPS** aggiunge in automatico il picco, il DIA e la concentrazione al nome dell'insulina (per esempio _Fiasp 55m 8h U100_), così puoi distinguere a colpo d'occhio le tue configurazioni.
 ```
 
 You can delete the old insulin once it is no longer active.
 
-### The "Load peak from" presets
+### I preset di "Carica picco da"
 
-In **AAPS** 4 there is no list of insulin types to choose from. Every insulin uses the same exponential activity curve; only its **Peak** and **DIA** differ. The **Load peak from** presets in the insulin editor fill in the recommended peak for the most common insulins in one tap (the small ⓘ next to **Load peak from** lists them with their peak values). You can still adjust the **Peak** and **DIA** afterwards.
+In **AAPS** 4 non c'è un elenco di tipi di insulina da cui scegliere. Every insulin uses the same exponential activity curve; only its **Peak** and **DIA** differ. The **Load peak from** presets in the insulin editor fill in the recommended peak for the most common insulins in one tap (the small ⓘ next to **Load peak from** lists them with their peak values). You can still adjust the **Peak** and **DIA** afterwards.
 
 Only change the peak away from its recommended value if you understand the effect of doing so. Il [grafico della curva dell'insulina](#AapsScreens-insulin-profile) ti aiuta a capire le curve.
 
-#### Novorapid
+#### NovoRapid
 
-![Insulin curve with the Novorapid peak](../images/Profile/ConfBuild_Insulin_RAO.png)
+![Curva dell'insulina con il picco di NovoRapid](../images/Profile/ConfBuild_Insulin_RAO.png)
 
-- recommended for Humalog, Novolog and Novorapid (called _Rapid-Acting Oref_ in **AAPS** v3)
-- Peak = 75 minutes after injection
+- consigliato per Humalog, Novolog e NovoRapid (chiamato _Rapid-Acting Oref_ in **AAPS** v3)
+- Picco = 75 minuti dopo l'iniezione
 
 #### Fiasp
 
-![Insulin curve with the Fiasp peak](../images/Profile/ConfBuild_Insulin_URO.png)
+![Curva dell'insulina con il picco di Fiasp](../images/Profile/ConfBuild_Insulin_URO.png)
 
-- recommended for Fiasp (called _Ultra-Rapid Oref_ in **AAPS** v3)
-- Peak = 55 minutes after injection
+- consigliato per Fiasp (chiamato _Ultra-Rapid Oref_ in **AAPS** v3)
+- Picco = 55 minuti dopo l'iniezione
 
 (Config-Builder-lyumjev)=
 #### Lyumjev
 
-![Insulin curve with the Lyumjev peak](../images/Profile/ConfBuild_Insulin_L.png)
+![Curva dell'insulina con il picco di Lyumjev](../images/Profile/ConfBuild_Insulin_L.png)
 
-- recommended for Lyumjev
-- Peak = 45 minutes after injection
+- consigliato per Lyumjev
+- Picco = 45 minuti dopo l'iniezione
 
-#### Custom peak
+#### Picco personalizzato
 
-- There is no separate "Free-Peak Oref" insulin type in **AAPS** 4: enter any **Peak** (35 to 120 minutes) directly in the [insulin editor](#Config-Builder-insulin), without using a preset.
-- A custom peak is useful if you use an insulin that is not in the list, or a mixture of different insulins.
+- In **AAPS** 4 non esiste un tipo di insulina separato "Free-Peak Oref": inserisci qualsiasi **Picco** (da 35 a 120 minuti) direttamente nell'[editor dell'insulina](#Config-Builder-insulin), senza usare un preset.
+- Un picco personalizzato è utile se usi un'insulina che non è nell'elenco, o una miscela di insuline diverse.
 
 (Config-Builder-insulin-dia)=
-### Duration of insulin action (DIA) and peak
+### Durata dell'azione dell'insulina (DIA) e picco
 
 ```{warning}
-In looping, decreasing DIA or peak will always increase administered insulin. DIA works differently in AAPS than in commercial AID systems, and careless changes to these settings can change insulin dosing in a way which is much larger or smaller than expected.
+Nel loop, ridurre il DIA o il picco aumenta sempre l'insulina somministrata. In AAPS il DIA funziona in modo diverso rispetto ai sistemi AID commerciali, e modifiche fatte senza attenzione a queste impostazioni possono cambiare il dosaggio dell'insulina molto più o molto meno del previsto.
 ```
 
-AAPS models the timeline of insulin action with a mathematical formula, configured using **DIA** and the closely related **peak** settings. Il DIA è la durata teorica fino a quando l'IOB arriva a zero, e il picco è il momento in cui l'effetto dell'insulina è più forte. This yields an IOB curve and an activity curve, which is simply the **rate** of IOB decay.
+AAPS descrive l'andamento nel tempo dell'azione dell'insulina con una formula matematica, configurata con le impostazioni **DIA** e **picco**, che sono strettamente legate. Il DIA è la durata teorica fino a quando l'IOB arriva a zero, e il picco è il momento in cui l'effetto dell'insulina è più forte. Da qui si ottengono una curva dell'IOB e una curva di attività, che è semplicemente la **velocità** con cui l'IOB diminuisce.
 
-Consider that when AAPS is looping, it's normal to have periods of [zero-temping](#Open-APS-features-super-micro-bolus-smb). This missing basal insulin is fully subtracted from the IOB, explaining why IOB will in practice reach zero many hours earlier than the configured DIA. You can inspect [bolus IOB and basal IOB](#aaps-screens-iob-cob-basal-sens) separately from the main screen.
+Considera che, quando AAPS è in loop, è normale avere periodi di [basale temporanea zero (zero-temping)](#Open-APS-features-super-micro-bolus-smb). This missing basal insulin is fully subtracted from the IOB, explaining why IOB will in practice reach zero many hours earlier than the configured DIA. Puoi vedere separatamente l'[IOB del bolo e l'IOB basale](#aaps-screens-iob-cob-basal-sens) dalla schermata principale.
 
-To configure DIA and peak, tap **Manage** in the main screen, and then tap **Insulin settings**. AAPS displays the active insulin configuration like this:
+Per configurare il DIA e il picco, tocca **Gestisci** nella schermata principale e poi tocca **Impostazioni insulina**. AAPS displays the active insulin configuration like this:
 
-![Sample insulin configuration](../images/manage/insulin_profile.png)
+![Esempio di configurazione dell'insulina](../images/manage/insulin_profile.png)
 
-In this example, the peak setting is 55 minutes, DIA is 8 hours and [insulin concentration](#Insulin-Concentration) is the standard 100 IU/mL.
+In questo esempio il picco è impostato a 55 minuti, il DIA a 8 ore e la [concentrazione dell'insulina](#Insulin-Concentration) è quella standard di 100 UI/mL.
 
-Due to the influence of zero-temping explained above and the formula used for IOB decay in AAPS, most users set a clearly higher DIA than in commercial systems. In general, many people find that a **DIA** of 9h works well for them. After you have more experience with AAPS and have a well-tuned profile, you can try to find personalized DIA and peak settings with the information below.
+Due to the influence of zero-temping explained above and the formula used for IOB decay in AAPS, most users set a clearly higher DIA than in commercial systems. In generale, molte persone trovano che un **DIA** di 9 h funzioni bene per loro. After you have more experience with AAPS and have a well-tuned profile, you can try to find personalized DIA and peak settings with the information below.
 
 ````{admonition} Details on the impact of DIA and peak configuration
 :class: dropdown
@@ -186,118 +186,118 @@ Quando DIA e picco vengono modificati in questo modo, ogni punto della curva si 
 
 ````
 
-#### Further reading on DIA and peak configuration
+#### Altre letture sulla configurazione di DIA e picco
 
-- [Technical details and historical background from the AAPS predecessor, OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html#understanding-the-new-iob-curves-based-on-exponential-activity-curves).
-- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) on Diabettech.
-- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) on See My CGM (archive).
-- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) and other articles on Bionic Wookie, recommending a DIA of 9h for Lyumjev, Fiasp, NovoRapid, Humalog.
+- [Dettagli tecnici e storia da OpenAPS, il predecessore di AAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html#understanding-the-new-iob-curves-based-on-exponential-activity-curves).
+- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) su Diabettech.
+- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) su See My CGM (archivio).
+- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) e altri articoli su Bionic Wookie, che consigliano un DIA di 9 ore per Lyumjev, Fiasp, NovoRapid, Humalog.
 
 (Config-Builder-bg-source)=
 ## Sorgente Glicemia
-Select the blood glucose source you are using. See [BG Source](../Getting-Started/CompatiblesCgms.md) page for more setup information.
+Seleziona la sorgente della glicemia che usi. See [BG Source](../Getting-Started/CompatiblesCgms.md) page for more setup information.
 
-![Configuration > BG Source](../images/v4/Configuration/configuration_bg_source.png)
+![Configurazione > Sorgente Glicemia](../images/v4/Configuration/configuration_bg_source.png)
 
-Scroll down to see the other sources:
+Scorri verso il basso per vedere le altre sorgenti:
 
-![Configuration > BG Source, continued](../images/v4/Configuration/configuration_bg_source_2.png)
+![Configurazione > Sorgente Glicemia, continua](../images/v4/Configuration/configuration_bg_source_2.png)
 
-![Configuration > BG Source, end of the list](../images/v4/Configuration/configuration_bg_source_3.png)
+![Configurazione > Sorgente Glicemia, fine dell'elenco](../images/v4/Configuration/configuration_bg_source_3.png)
 
-- [xDrip+ BG](../CompatibleCgms/xDrip.md) - also for compatible apps such as [Juggluco](../CompatibleCgms/Juggluco.md)
-- [NSClient BG](../CompatibleCgms/CgmNightscoutUpload.md) - only if you know what you are doing, see [BG Source](../Getting-Started/CompatiblesCgms.md).
+- [BG xDrip+](../CompatibleCgms/xDrip.md) - anche per app compatibili come [Juggluco](../CompatibleCgms/Juggluco.md)
+- [BG NSClient](../CompatibleCgms/CgmNightscoutUpload.md) - solo se sai cosa stai facendo, vedi [Sorgente Glicemia](../Getting-Started/CompatiblesCgms.md).
 - [MM640g](../CompatibleCgms/MM640g.md)
-- Glimp - only version 4.15.57 and newer are supported
+- Glimp - sono supportate solo la versione 4.15.57 e le più recenti
 - [BYODA (Build Your Own Dexcom App)](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app).
-- MicroTech CGM App - for the Aidex / LinX CGM
+- MicroTech CGM App - per il CGM Aidex / LinX
 - [Poctech](../CompatibleCgms/PocTech.md)
-- Tomato (MiaoMiao) - Tomato App for MiaoMiao device
-- [Glunovo](https://infinovo.com/) - Glunovo App for Glunovo CGM system
-- Intelligo - Intelligo App
-- Syai/Ottai - for the Syai and Ottai apps (see [Syai Tag](../CompatibleCgms/SyaiTagX1.md) and [Ottai](../CompatibleCgms/OttaiM8.md))
-- SI App - patched SI App or Sibionics App for Sibionics CGM
-- Sino App - patched app for Sinocare CGM
-- Notification Reader - reads glucose values from the notifications shown by official CGM apps (Dexcom, Medtronic, Eversense, etc.)
-- Instara - Instara App
-- Random BG - generates random BG data for testing. It can only be enabled in an engineering (developer) build with the **Virtual Pump**, so in a normal **AAPS** installation it cannot be used.
+- Tomato (MiaoMiao) - app Tomato per il dispositivo MiaoMiao
+- [Glunovo](https://infinovo.com/) - app Glunovo per il sistema CGM Glunovo
+- Intelligo - app Intelligo
+- Syai/Ottai - per le app Syai e Ottai (vedi [Syai Tag](../CompatibleCgms/SyaiTagX1.md) e [Ottai](../CompatibleCgms/OttaiM8.md))
+- App SI - SI App modificata (patched) o app Sibionics per il CGM Sibionics
+- App Sino - app modificata (patched) per il CGM Sinocare
+- Lettore Notifiche - legge i valori della glicemia dalle notifiche mostrate dalle app CGM ufficiali (Dexcom, Medtronic, Eversense, ecc.)
+- Instara - app Instara
+- BG casuale - genera dati glicemici casuali per i test. It can only be enabled in an engineering (developer) build with the **Virtual Pump**, so in a normal **AAPS** installation it cannot be used.
 
 ## Smoothing
 
-![Configuration > Smoothing](../images/v4/Configuration/configuration_smoothing.png)
+![Configurazione > Smoothing](../images/v4/Configuration/configuration_smoothing.png)
 
-See [Smoothing blood glucose data](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+Vedi [Smoothing dei dati glicemici](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ## Calibrazione
 
-Choose how **AAPS** treats the values it receives from your sensor:
+Scegli come **AAPS** tratta i valori che riceve dal tuo sensore:
 
-- **No calibration**: the sensor values are used as they are. Usala quando il sensore è già calibrato in fabbrica e preciso. This is the default.
-- **Linear calibration**: **AAPS** corrects the sensor values with a slope and an offset that it computes from your fingerstick entries.
+- **Nessuna calibrazione**: i valori del sensore sono usati così come sono. Usala quando il sensore è già calibrato in fabbrica e preciso. This is the default.
+- **Calibrazione lineare**: **AAPS** corregge i valori del sensore con una pendenza e uno scostamento che calcola dalle tue misure capillari.
 
-How to use **Linear calibration**:
+Come usare **Calibrazione lineare**:
 
 1. Seleziona **Calibrazione lineare** nella categoria **Calibrazione**.
 2. When you insert a new sensor, log the sensor change: use **Log sensor change** on the calibration screen, or enter a CGM sensor insert in the Careportal. Così **AAPS** sa quando è iniziata la sessione del sensore. Se **AAPS** nota un'interruzione di più di 30 minuti nelle letture, può chiederti di segnare un cambio sensore; questa richiesta appare solo sul master, non su un client.
 3. Apri il plugin e premi **Aggiungi calibrazione**. Inserisci il tuo valore capillare. **AAPS** lo abbina al valore del sensore degli ultimi 10 minuti.
 
-A calibration is accepted only when:
+Una calibrazione è accettata solo se:
 
-- a sensor change is logged and at least **2 hours** have passed since then (warm-up),
-- your glucose is stable. If it changes too fast, the dialog tells you and shows the limit,
-- there is a CGM reading from the last 10 minutes,
-- it is for the current moment. Non puoi inserire valori capillari più vecchi.
+- è registrato un cambio sensore e da allora sono passate almeno **2 ore** (riscaldamento),
+- la tua glicemia è stabile. Se cambia troppo velocemente, la finestra te lo dice e mostra il limite,
+- c'è una lettura del CGM degli ultimi 10 minuti,
+- è per il momento attuale. Non puoi inserire valori capillari più vecchi.
 
-How the correction works:
+Come funziona la correzione:
 
-- **AAPS** draws a straight line through the pairs of the current sensor: `corrected value = slope × sensor value + offset`.
-- Newer pairs count more than older ones: a pair that is 2 days old counts about 37 %, a 4-day-old pair about 14 %. Così la linea segue il tuo sensore quando i suoi valori si spostano nel tempo.
-- At least **2 pairs** are needed.
-- If the pairs are close together (less than 54 mg/dL / 3 mmol/L apart), only the values are shifted (offset, no slope).
-- The slope is kept between 0.55 and 1.6. A slope outside this range is limited to the nearest value.
-- Safety limit: if the correction at 100 mg/dL (5.5 mmol/L) would be more than ±30 mg/dL (1.7 mmol/L), no correction is applied. Questo ti protegge da un inserimento sbagliato.
+- **AAPS** traccia una retta attraverso le coppie del sensore attuale: `corrected value = slope × sensor value + offset`.
+- Le coppie più recenti contano più di quelle vecchie: una coppia di 2 giorni conta circa il 37 %, una coppia di 4 giorni circa il 14 %. Così la linea segue il tuo sensore quando i suoi valori si spostano nel tempo.
+- Servono almeno **2 coppie**.
+- Se le coppie sono vicine tra loro (meno di 54 mg/dL / 3 mmol/L di distanza), i valori vengono solo spostati (scostamento, senza pendenza).
+- La pendenza è mantenuta tra 0,55 e 1,6. Una pendenza fuori da questo intervallo viene limitata al valore più vicino.
+- Limite di sicurezza: se la correzione a 100 mg/dL (5,5 mmol/L) fosse più di ±30 mg/dL (1,7 mmol/L), non viene applicata nessuna correzione. Questo ti protegge da un inserimento sbagliato.
 
-What it changes:
+Cosa cambia:
 
-- The corrected value is used everywhere: the BG on the main screen, the graph and the loop. Le letture del sensore in sé non vengono modificate. La correzione viene applicata sopra, anche alle letture precedenti del sensore attuale.
-- A new sensor change starts from zero. Le coppie dei sensori precedenti non contano più.
-- On the graph, a calibration is shown as a marker at the fingerstick value.
-- Calibrations are synchronized through Nightscout, so your clients show the same corrected values.
+- Il valore corretto è usato ovunque: la glicemia nella schermata principale, il grafico e il loop. Le letture del sensore in sé non vengono modificate. La correzione viene applicata sopra, anche alle letture precedenti del sensore attuale.
+- Un nuovo cambio sensore riparte da zero. Le coppie dei sensori precedenti non contano più.
+- Nel grafico, una calibrazione appare come un segno all'altezza del valore capillare.
+- Le calibrazioni vengono sincronizzate tramite Nightscout, così i tuoi client mostrano gli stessi valori corretti.
 
-Check and remove entries:
+Controllare e rimuovere le voci:
 
-- **Open plugin** shows the status (for example _Slope 0.85, mid-range correction -0.4_), a chart of your pairs with the line, and the list of entries.
-- If an entry is wrong (for example, you had sugar on your finger), tap the bin icon next to it. La linea viene ricalcolata subito.
+- **Apri plugin** mostra lo stato (per esempio _Pendenza 0,85, correzione a metà intervallo -0,4_), un grafico delle tue coppie con la retta e l'elenco delle voci.
+- Se una voce è sbagliata (per esempio avevi dello zucchero sul dito), premi l'icona del cestino accanto alla voce. La linea viene ricalcolata subito.
 
 ```{admonition} Using xDrip+ as BG source?
 :class: note
-xDrip+ has its own calibration. Calibrate in one place only, so that the sensor values are not corrected twice.
+xDrip+ ha una sua calibrazione. Calibra in un solo posto, così i valori del sensore non vengono corretti due volte.
 ```
 
 ```{admonition} Calibrate with care
 :class: warning
-A wrong fingerstick value leads to wrong glucose values and therefore to wrong insulin dosing. Wash your hands before measuring, and do not calibrate while your glucose is changing fast.
+Un valore capillare sbagliato porta a valori di glicemia sbagliati e quindi a dosi di insulina sbagliate. Lavati le mani prima di misurare e non calibrare mentre la glicemia cambia velocemente.
 ```
 
-![Configuration > Calibration](../images/v4/Configuration/configuration_calibration.png)
+![Configurazione > Calibrazione](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
 ## Micro
-Seleziona il micro che usi. See [Compatible pumps](../Getting-Started/CompatiblePumps.md) page for more setup information.
+Seleziona il micro che usi. Vedi la pagina [Micro compatibili](../Getting-Started/CompatiblePumps.md) per altre informazioni sulla configurazione.
 
-![Configuration > Pump](../images/v4/Configuration/configuration_pump_list_1.png)
+![Configurazione > Micro](../images/v4/Configuration/configuration_pump_list_1.png)
 
 Scroll down to see all the pump drivers:
 
-![Configuration > Pump, continued](../images/v4/Configuration/configuration_pump_list_2.png)
+![Configurazione > Micro, continua](../images/v4/Configuration/configuration_pump_list_2.png)
 
-![Configuration > Pump, continued](../images/v4/Configuration/configuration_pump_list_3.png)
+![Configurazione > Micro, continua](../images/v4/Configuration/configuration_pump_list_3.png)
 
-![Configuration > Pump, end of the list](../images/v4/Configuration/configuration_pump_list_4.png)
+![Configurazione > Micro, fine dell'elenco](../images/v4/Configuration/configuration_pump_list_4.png)
 
-When you select another pump, **AAPS** asks you to confirm the change:
+Quando selezioni un altro micro, **AAPS** ti chiede di confermare il cambio:
 
-![Switch plugin confirmation](../images/v4/Pumps/switch_plugin_dialog.png)
+![Conferma del cambio di plugin](../images/v4/Pumps/switch_plugin_dialog.png)
 
 - [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)
 - Dana R Korean (for domestic DanaR pump)
@@ -305,8 +305,8 @@ When you select another pump, **AAPS** asks you to confirm the change:
 - [Dana-i/RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)
 - [Accu Chek Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)
 - [Accu Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)
-- Omnipod for [Omnipod Eros](../CompatiblePumps/OmnipodEros.md)
-- Dash for [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md)
+- Omnipod per [Omnipod Eros](../CompatiblePumps/OmnipodEros.md)
+- Dash per [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md)
 - [Medtronic](../CompatiblePumps/MedtronicPump.md)
 - [Diaconn G8](../CompatiblePumps/DiaconnG8.md)
 - [EOPatch2](../CompatiblePumps/EOPatch2.md)
@@ -314,158 +314,158 @@ When you select another pump, **AAPS** asks you to confirm the change:
 - [Equil 5.3](../CompatiblePumps/Equil5.3.md)
 - [Carelevo](../CompatiblePumps/CareLevo.md)
 - [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)
-- Virtual pump: open loop - **AAPS** suggestions only
-  - as you make your first steps with **AAPS**, during the first [objectives](../SettingUpAaps/CompletingTheObjectives.md)
+- Micro virtuale: loop aperto - solo suggerimenti di **AAPS**
+  - quando muovi i primi passi con **AAPS**, durante i primi [obiettivi](../SettingUpAaps/CompletingTheObjectives.md)
   - for pump which doesn't have any driver yet
 
 (config-builder-wrong-pump-data)=
 ### Message: "Data is coming from different pump"
 
-**AAPS** remembers the pump it is connected to (pump type and serial number). If it receives data from another pump, for example after your pump was replaced by a new one of the same model, it shows this message and ignores the data from that pump:
+**AAPS** ricorda il micro a cui è connesso (tipo di micro e numero di serie). If it receives data from another pump, for example after your pump was replaced by a new one of the same model, it shows this message and ignores the data from that pump:
 
-![Data is coming from different pump](../images/Screen_DifferentPump.png)
+![I dati arrivano da un micro differente](../images/Screen_DifferentPump.png)
 
-To use the new pump, change the pump driver: select **Virtual pump**, confirm, then select your pump again. **AAPS** then registers the pump it is connected to now.
+Per usare il nuovo micro, cambia il driver del micro: seleziona **Micro virtuale**, conferma, poi seleziona di nuovo il tuo micro. Poi **AAPS** registra il micro a cui è connesso ora.
 
 (Config-Builder-sensitivity-detection)=
 
 ## Rilevamento sensibilità
 
-![Configuration > Sensitivity detection](../images/v4/Configuration/configuration_sensitivity_detection.png)
+![Configurazione > Rilevamento sensibilità](../images/v4/Configuration/configuration_sensitivity_detection.png)
 
-Seleziona il tipo di rilevamento della sensibilità. For more details of different designs please [read on here](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). This will analyze historical data on the go and make adjustments if it recognizes that you are reacting more sensitively (or conversely, more resistant) to insulin than usual. More details about how the sensitivity ratio itself is calculated can be found in [Key AAPS Features > Autosens](#Open-APS-features-autosens).
+Seleziona il tipo di rilevamento della sensibilità. Per più dettagli sui diversi tipi, [leggi qui](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). This will analyze historical data on the go and make adjustments if it recognizes that you are reacting more sensitively (or conversely, more resistant) to insulin than usual. Altri dettagli su come viene calcolato il rapporto di sensibilità si trovano in [Funzioni principali di AAPS > Autosens](#Open-APS-features-autosens).
 
-You can view your sensitivity on the main screen in an [additional graph](#AapsScreens-section-g-additional-graphs), by selecting SENS% and watching the white line. Note, you need to be in [Objective 8](#objectives-objective8) in order to let Sensitivity Detection/[Autosens](#Open-APS-features-autosens) automatically adjust the amount of insulin delivered. Before reaching that objective, the Autosens percentage / the line in your graph is displayed for information only.
+Puoi vedere la tua sensibilità nella schermata principale in un [grafico aggiuntivo](#AapsScreens-section-g-additional-graphs), selezionando SENS% e guardando la linea bianca. Nota: devi essere all'[Obiettivo 8](#objectives-objective8) perché il rilevamento della sensibilità/[Autosens](#Open-APS-features-autosens) possa correggere in automatico la quantità di insulina erogata. Before reaching that objective, the Autosens percentage / the line in your graph is displayed for information only.
 
 ### Impostazioni assorbimento
-If you use Oref1 with **SMB** you must change **min_5m_carbimpact** to 8. The value is only used during gaps in **CGM** readings or when physical activity "uses up" all the blood glucose rise that would otherwise cause **AAPS** to decay COB. At times when [carb absorption](../DailyLifeWithAaps/CobCalculation.md) can't be dynamically worked out based on your blood's reactions it inserts a default decay to your carbs. Basically, it is a failsafe.
+Se usi Oref1 con **SMB**, devi cambiare **min_5m_carbimpact** a 8. Il valore è usato solo quando mancano letture del **CGM** o quando l'attività fisica "consuma" tutto l'aumento della glicemia che altrimenti porterebbe **AAPS** a ridurre i COB. Nei momenti in cui l'[assorbimento dei carboidrati](../DailyLifeWithAaps/CobCalculation.md) non può essere calcolato in modo dinamico in base alle reazioni della tua glicemia, applica ai tuoi carboidrati una riduzione predefinita. Basically, it is a failsafe.
 
 (Config-Builder-aps)=
 ## APS
 
-![Configuration > APS](../images/v4/Configuration/configuration_aps.png)
+![Configurazione > APS](../images/v4/Configuration/configuration_aps.png)
 
-Select the desired APS algorithm for therapy adjustments. You can view the active detail of the chosen algorithm with **Open plugin**.
+Select the desired APS algorithm for therapy adjustments. Puoi vedere i dettagli attivi dell'algoritmo scelto con **Apri plugin**.
 - OpenAPS AMA
   - Advanced Meal Assist: older algorithm not recommended anymore.
   - In simple terms, the benefits are after you give yourself a meal bolus, the system can high-temp more quickly IF you enter carbs reliably.
 - [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb)
   - Super Micro Bolus: most recent algorithm recommended for all users.
-  - In contrast to AMA, SMB does not use temporary basal rates to control glucose levels, but mainly small **Super Micro Boluses**.
-  - Note : It is recommended to use this algorithm from the beginning, even though you will not actually get SMBs delivered until [Objective 9](#objectives-objective9).
+  - Al contrario di AMA, SMB non usa le velocità basali temporanee per controllare la glicemia, ma soprattutto piccoli **Super Micro Boli**.
+  - Nota: è consigliato usare questo algoritmo fin dall'inizio, anche se gli SMB non saranno davvero erogati fino all'[Obiettivo 9](#objectives-objective9).
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Algoritmo sperimentale per utenti esperti. It is only listed once the objectives are completed.
 
-If switching from AMA to SMB algorithm, _min_5m_carbimpact_ must be changed manually to **8** (default value for SMB) in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+Se passi dall'algoritmo AMA a SMB, devi cambiare a mano _min_5m_carbimpact_ a **8** (valore predefinito per SMB) in [Impostazioni → Impostazioni assorbimento](#Preferences-min_5m_carbimpact).
 
 ## Loop
 
-This module cannot be disabled as it is a core part of **AAPS**.
+Questo modulo non può essere disattivato perché è una parte centrale di **AAPS**.
 
-![Configuration > Loop](../images/v4/Configuration/configuration_loop.png)
+![Configurazione > Loop](../images/v4/Configuration/configuration_loop.png)
 
 ## Vincoli
 
-![Configuration > Constraints](../images/v4/Configuration/configuration_constraints.png)
+![Configurazione > Vincoli](../images/v4/Configuration/configuration_constraints.png)
 
 ### Obiettivi
 
-**AAPS** has a learning program (a series of objectives) that you have to fulfill step by step. This should guide you safely through setting up a closed loop system.
+**AAPS** ha un programma di apprendimento (una serie di obiettivi) che devi completare passo dopo passo. This should guide you safely through setting up a closed loop system.
 
-See [Objectives](../SettingUpAaps/CompletingTheObjectives.md) page for more information.
+Vedi la pagina [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md) per altre informazioni.
 
 ## Comunicazione
 
-In this category (called **Synchronization** in **AAPS** v3), you choose if/where you want **AAPS** to send your data to.
+In questa categoria (chiamata **Sincronizzazione** in **AAPS** v3) scegli se e dove vuoi che **AAPS** invii i tuoi dati.
 
-![Configuration > Communication](../images/v4/Configuration/configuration_communication.png)
+![Configurazione > Comunicazione](../images/v4/Configuration/configuration_communication.png)
 
 Scroll down to see the rest of the list:
 
-![Configuration > Communication, continued](../images/v4/Configuration/configuration_communication_2.png)
+![Configurazione > Comunicazione, continua](../images/v4/Configuration/configuration_communication_2.png)
 
 ### NSClientV3
 
-Can be used as a [reporting server](../SettingUpAaps/SettingUpTheReportingServer.md) and/or for [remote monitoring](../RemoteFeatures/RemoteMonitoring.md), [remote control](../RemoteFeatures/RemoteControl.md).
+Può essere usato come [server di report](../SettingUpAaps/SettingUpTheReportingServer.md) e/o per il [monitoraggio remoto](../RemoteFeatures/RemoteMonitoring.md) e il [controllo remoto](../RemoteFeatures/RemoteControl.md).
 
-See [Synchronization with the reporting server](#SetupWizard-synchronization-with-the-reporting-server-and-more) to set up NSClientV3 synchronization.
+Vedi [Sincronizzazione con il server di report](#SetupWizard-synchronization-with-the-reporting-server-and-more) per configurare la sincronizzazione con NSClientV3.
 
 ### Tidepool
 
-Can be used as a [reporting server](../SettingUpAaps/SettingUpTheReportingServer.md).
+Può essere usato come [server di report](../SettingUpAaps/SettingUpTheReportingServer.md).
 
-See [Tidepool](../SettingUpAaps/Tidepool.md).
+Vedi [Tidepool](../SettingUpAaps/Tidepool.md).
 
 ### xDrip
 
-Used to **send** data such as glucose values and treatments to xDrip+ on the same phone. Its settings also hold **Send status to xDrip+**, a status line with IOB and COB that xDrip+ and some watch companion apps display.
+Serve a **inviare** dati, come i valori della glicemia e i trattamenti, a xDrip+ sullo stesso telefono. Nelle sue impostazioni c'è anche **Invia lo status a xDrip+**, una riga di stato con IOB e COB che xDrip+ e alcune app companion per orologi mostrano.
 
 ### Open Humans
 
-See [Open Humans](../SupportingAaps/OpenHumans.md).
+Vedi [Open Humans](../SupportingAaps/OpenHumans.md).
 
 (Config-Builder-wear)=
 ### Smartwatch
-Monitor and control **AAPS** from a Wear OS watch. Setting up the watch is explained on [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md). After enabling the plugin, choose its options in [Settings > Wear](#preferences-wear). Using the watch is explained on [Operation of AAPS via your Wear OS smartwatch](../RemoteFeatures/RemoteControlWearOS.md).
+Controlla e gestisci **AAPS** da un orologio Wear OS. La configurazione dell'orologio è spiegata in [Smartwatch Wear OS](../WearOS/WearOsSmartwatch.md). Dopo aver attivato il plugin, scegli le sue opzioni in [Impostazioni > Smartwatch](#preferences-wear). L'uso dell'orologio è spiegato in [Usare AAPS con il tuo smartwatch Wear OS](../RemoteFeatures/RemoteControlWearOS.md).
 
 (external-companion-apps)=
 ### App companion esterne
 
-Broadcasts **AAPS** status data on the phone so that other apps installed on it can display it — for example watch or widget companion apps. The broadcast includes glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Enable it only if a companion app you use asks for this data.
+Trasmette i dati di stato di **AAPS** sul telefono, così le altre app installate possono mostrarli, per esempio app companion per orologi o widget. The broadcast includes glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Enable it only if a companion app you use asks for this data.
 
-Apps known to read this broadcast are [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi and Amazfit watches), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS complications and widgets, and Android Auto through GlucoDataAuto) and the G-Watch app. Their setup is described on [Smartwatches and AAPS](#watches-external-companion-apps). Some of them also use **Send status to xDrip+** from the **xDrip** plugin above for a status line with IOB and COB.
+Le app che leggono questa trasmissione sono [WatchDrip+](https://bigdigital.home.blog/) (orologi Xiaomi e Amazfit), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (complicazioni e widget per Wear OS, e Android Auto tramite GlucoDataAuto) e l'app G-Watch. La loro configurazione è descritta in [Smartwatch e AAPS](#watches-external-companion-apps). Alcune usano anche **Invia lo status a xDrip+** del plugin **xDrip** qui sopra, per una riga di stato con IOB e COB.
 
-In earlier versions this plugin was called **Samsung Tizen**, after the [G-Watch app for Samsung Tizen watches](#Watchfaces-tizen) it was first made for.
+Nelle versioni precedenti questo plugin si chiamava **Samsung Tizen**, dall'[app G-Watch per orologi Samsung Tizen](#Watchfaces-tizen) per cui era stato creato all'inizio.
 
 ### Garmin
 
 Connessione a un dispositivo Garmin (Fenix, Edge...)
 ## Treatments
-Open the **menu** (☰) and select [Treatments history](#aaps-screens-treatments) to see the treatments that have been recorded. Should you wish to edit or delete an entry (e.g. you ate less carbs than you expected) then select 'Remove' and enter the new value (change the time if necessary) through **Treatments → Carbs** in the bottom navigation (see [Carbs](#screens-bolus-carbs)).
+Apri il **menu** (☰) e seleziona [Cronologia trattamenti](#aaps-screens-treatments) per vedere i trattamenti registrati. Se vuoi modificare o cancellare una voce (per es. hai mangiato meno carboidrati del previsto), seleziona 'Rimuovi' e inserisci il nuovo valore (cambia l'ora se serve) tramite **Trattamenti → CHO** nella barra di navigazione in basso (vedi [CHO](#screens-bolus-carbs)).
 
 ## Generale
 
-In **AAPS** 4 the **General** category of **Configuration** only lists **Autotune**. The other features described below are always available and no longer need to be enabled here; each paragraph says where to find them.
+In **AAPS** 4 la categoria **Generale** di **Configurazione** contiene solo **Autotune**. The other features described below are always available and no longer need to be enabled here; each paragraph says where to find them.
 
-![Configuration > General](../images/v4/Configuration/configuration_general.png)
+![Configurazione > Generale](../images/v4/Configuration/configuration_general.png)
 
 ### Overview
 
-The [main screen](#AapsScreens-the-homescreen) of **AAPS** is not a plugin any more and has no settings of its own in **Configuration**. The options that used to be here are in **Settings** (gear icon): [Show notes in dialogs](#Preferences-show-notes-field-in-treatments-dialogs), [Status lights](#Preferences-status-lights) and the [Bolus percentage](#Preferences-deliver-this-part-of-bolus-wizard-result) used by the bolus wizard. The super bolus option of **AAPS** 3.x is [not available as a setting](#Preferences-advanced-settings-overview) in **AAPS** 4.
+La [schermata principale](#AapsScreens-the-homescreen) di **AAPS** non è più un plugin e non ha impostazioni proprie in **Configurazione**. Le opzioni che prima erano qui si trovano in **Impostazioni** (icona dell'ingranaggio): [Mostra le note nelle finestre di dialogo](#Preferences-show-notes-field-in-treatments-dialogs), [Indicatori di stato](#Preferences-status-lights) e la [Percentuale bolo](#Preferences-deliver-this-part-of-bolus-wizard-result) usata dal calcolatore. L'opzione super bolo di **AAPS** 3.x [non è disponibile come impostazione](#Preferences-advanced-settings-overview) in **AAPS** 4.
 
 (Config-Builder-actions)=
 ### Actions
 
-The Actions tab of **AAPS** 3.x no longer exists. Its buttons are now in the **Manage** sheet — see [Where did the Actions tab go?](#screens-action-tab).
+La scheda Azioni di **AAPS** 3.x non esiste più. I suoi pulsanti ora sono nel pannello **Gestisci**: vedi [Dov'è finita la scheda Azioni?](#screens-action-tab).
 
 ### Automation
 
-**Manage → Automation** lets you manage your [Automations](../DailyLifeWithAaps/Automations.md), starting at [Objective 10](#objectives-objective10).
+**Gestisci → Automazione** ti permette di gestire le tue [Automazioni](../DailyLifeWithAaps/Automations.md), a partire dall'[Obiettivo 10](#objectives-objective10).
 
 (Config-Builder-sms-communicator)=
 ### SMS Communicator
-Allows remote caregivers to control some **AAPS** features via SMS, see [SMS Commands](../RemoteFeatures/SMSCommands.md) for more setup information.
+Permette a chi si prende cura di te di controllare a distanza alcune funzioni di **AAPS** tramite SMS; vedi [Comandi SMS](../RemoteFeatures/SMSCommands.md) per altre informazioni sulla configurazione.
 
 ### Cibo
-**Manage → Food** displays the food presets defined in the Nightscout food database, see [Nightscout Readme](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods) for more setup information.
+**Gestisci → Cibo** mostra i cibi preimpostati definiti nel database degli alimenti di Nightscout; vedi il [Readme di Nightscout](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods) per altre informazioni sulla configurazione.
 
-Note: Entries cannot be used in the **AAPS** calculator. (Solo visualizzazione)
+Nota: le voci non possono essere usate nel calcolatore di **AAPS**. (Solo visualizzazione)
 
 (Config-Builder-autotune)=
 ### Autotune
 
-You can enable Autotune, see [here](../AdvancedOptions/Autotune.md).
+Puoi attivare Autotune, vedi [qui](../AdvancedOptions/Autotune.md).
 
 ### Manutenzione
 
-Open the **menu** (☰) and select **Maintenance** to export / import settings and manage log files.
+Apri il **menu** (☰) e seleziona **Manutenzione** per esportare / importare le impostazioni e gestire i file di log.
 
-![Maintenance screen, log files](../images/screens/maintenance.png)
+![Schermata Manutenzione, file di log](../images/screens/maintenance.png)
 
-![Maintenance screen, file management](../images/screens/maintenance_2.png)
+![Schermata Manutenzione, gestione dei file](../images/screens/maintenance_2.png)
 
-![Maintenance screen, database management](../images/screens/maintenance_3.png)
+![Schermata Manutenzione, gestione del database](../images/screens/maintenance_3.png)
 
 ### Configurazione (Config Builder)
 
-Now called **Configuration**: this current page.
+Ora si chiama **Configurazione**: è questa pagina.
