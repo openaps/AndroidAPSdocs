@@ -17,7 +17,7 @@ Read more in the [article](https://www.diabettech.com/artificial-pancreas/diy-lo
 ## If using G6 or ONE with xDrip
 
 - If not already set up, download [xDrip](https://github.com/NightscoutFoundation/xDrip) and adjust its settings following the [xDrip settings page](../CompatibleCgms/xDrip.md).
-- Select xDrip in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- Valitse xDrip kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
 - The Dexcom G6 and ONE transmitters can simultaneously be connected to the Dexcom receiver (or alternatively the t:slim pump) and one app on your phone.
 - When using xDrip as receiver uninstall the Dexcom app first. **You cannot connect xDrip and Dexcom app with the transmitter at the same time!**
 - If you need Clarity and want to profit from xDrip alarms use the [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) (only G6) with local broadcast to xDrip.
@@ -44,7 +44,7 @@ Dexcom BYODA is now a very old version of the app and cannot be updated.
 
 ### Settings for AAPS
 
--   Select **BYODA** in [**Configuration → BG Source**](#Config-Builder-bg-source).
+-   Valitse **BYODA** kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
 
 -   If you don't receive any values select any other data source, then re-select **BYODA** to trigger the demand for permissions to establish the connection between AAPS and BYODA-broadcast.
 
@@ -65,7 +65,7 @@ Readings from the Dexcom G6 and ONE apps are a [trusted BG data source](#Getting
 
 Compared to BYODA or xDrip, the Notification Reader has limits:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
+- **Ei trendinuolta** eikä **puuttuvien lukemien täydennystä (backfill)**: lukemat, jotka jäivät saamatta puhelimen ollessa pois päältä tai kantaman ulkopuolella, menetetään.
 - Each reading gets the time the notification appeared, not the exact time of the sensor reading.
 - Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
 
@@ -77,11 +77,11 @@ Compared to BYODA or xDrip, the Notification Reader has limits:
 
 ### Configuration in AAPS
 
--   Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+-   Valitse **Ilmoitusten lukija** kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source) ja vahvista vaihto.
 
     ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
 
--   Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+-   Kun palaat päänäkymään, **AAPS** näyttää ilmoituksen **Käyttöoikeuksia tarvitaan**. Napauta **Ilmoitusten käyttöoikeus** -kohdan vieressä **Myönnä**.
 
     ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
 
