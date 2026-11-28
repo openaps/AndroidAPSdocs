@@ -54,7 +54,7 @@ Más abajo hay estadísticas de tiempo en rango estrecho (TITR) de 70–140 mg/d
 
 **Habla de los objetivos con tu endocrinólogo**
 
-Tu diabetes puede ser diferente. Debes hablar de cualquier objetivo propuesto con tu endocrinólogo o tu equipo médico. If used correctly, AAPS’ statistics can be an effective tool to follow __BG__ trends and monitor progress.
+Tu diabetes puede ser diferente. Debes hablar de cualquier objetivo propuesto con tu endocrinólogo o tu equipo médico. Si se usan bien, las estadísticas de AAPS pueden ser una herramienta útil para seguir las tendencias de __glucosa__ y ver tu progreso.
 
 ![Estadísticas](../images/Maintenance/statistics3.png)
 
@@ -90,7 +90,7 @@ Debajo del AGP, la tarjeta **Pentágono de glucosa (CGP)** dibuja como un pentá
 - **TDD Bruta** / **TDD Limpia**: elige la dosis diaria total tal como se administró, o la TDD menos la insulina para carbohidratos.
 - **Desfase de ciclo**: mueve el inicio del ciclo (de 0 a 27 días).
 
-![Statistics: the Cycle tab with the TDD Cycle Pattern](../images/Maintenance/statistics_cycle.png)
+![Estadísticas: la pestaña Ciclo con el Patrón de ciclo de insulina total diaria](../images/Maintenance/statistics_cycle.png)
 
 Se necesitan al menos 56 días de datos (2 ciclos). Con menos datos, la tarjeta muestra **No hay datos suficientes (se necesitan al menos 56 días para 2 ciclos)**. El patrón solo se calcula cuando abres la pestaña **Ciclo**, porque lee 168 días de datos.
 
@@ -119,7 +119,7 @@ Al final de cada línea, unos iconos pequeños muestran de dónde vienen los dat
 ![Carbohidratos y bolos](../images/Maintenance/TreatmentsView1.png)
 
 En esta pestaña puedes ver el registro de bolos y carbohidratos. Cada bolo (línea **1**) muestra la IOB restante asociada junto a la cantidad de insulina. El origen del bolo puede ser:
-* Meal (manually entered through the Insulin, Quick Wizard or Bolus Wizard buttons)
+* Comida (introducida a mano con los botones Insulina, Asistente rápido o Asistente de bolo)
 * SMB, cuando se usa la función SMB
 
 Las entradas de carbohidratos (línea **2**) se muestran con su cantidad en gramos.
@@ -149,9 +149,9 @@ Aquí se muestran las **basales temporales** aplicadas por el lazo. Cuando una e
 * IOB positiva si la basal temporal fue más alta que la del perfil
 * IOB negativa con una basal temporal a cero (como en la línea **1**) o si la basal temporal fue más baja que la del perfil
 
-Deleting the entries only affects your reports in Nightscout and will probably distort your real IOB - it is not recommended.
+Borrar las entradas solo afecta a tus informes en Nightscout y probablemente falseará tu IOB real; no se recomienda.
 
-On the left of a line, a red S means “Suspend”: it happens when basal is not currently delivered. Es una situación normal, por ejemplo, mientras cambias un pod.
+A la izquierda de una línea, una S roja significa «Suspender»: ocurre cuando la basal no se está administrando en ese momento. Es una situación normal, por ejemplo, mientras cambias un pod.
 
 ### Objetivo temporal
 
@@ -180,7 +180,7 @@ Esta pestaña muestra todas las notas y entradas del portal de cuidados guardada
 
 ![Modo de funcionamiento](../images/Maintenance/TreatmentsView6.png)
 
-This tab shows the history of [loop status](#AapsScreens-loop-status) changes: open, closed, LGS, suspend, disconnect.
+Esta pestaña muestra el historial de cambios del [estado del lazo](#AapsScreens-loop-status): abierto, cerrado, LGS, suspendido, desconectado.
 
 ### Entrada de usuario
 
