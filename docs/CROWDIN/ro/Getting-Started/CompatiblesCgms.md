@@ -35,11 +35,11 @@ This section provides a brief overview of all compatible **CGMs/FGMs** with **AA
 
 | CGM                                                                                                    | Available [BG Sources](#Config-Builder-bg-source)                                                                                             |
 | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Dexcom G7](../CompatibleCgms/DexcomG7.md)                                                             | BYODA, [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader) |
-| [Dexcom ONE+](../CompatibleCgms/DexcomG7.md)                                                           | [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader)        |
-| [Dexcom Stelo](../CompatibleCgms/DexcomG7.md)                                                          | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG7-notification-reader)                                                   |
-| [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                                             | BYODA, [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader)                                            |
-| [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                                                            | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader)                                                   |
+| [Dexcom G7](../CompatibleCgms/DexcomG7.md)                                                             | BYODA, [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) sau [Cititor notificări](#DexcomG7-notification-reader) |
+| [Dexcom ONE+](../CompatibleCgms/DexcomG7.md)                                                           | [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) sau [Cititor notificări](#DexcomG7-notification-reader)        |
+| [Dexcom Stelo](../CompatibleCgms/DexcomG7.md)                                                          | [xDrip](../CompatibleCgms/xDrip.md) sau [Cititor notificări](#DexcomG7-notification-reader)                                                   |
+| [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                                             | BYODA, [xDrip](../CompatibleCgms/xDrip.md) sau [Cititor notificări](#DexcomG6-notification-reader)                                            |
+| [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                                                            | [xDrip](../CompatibleCgms/xDrip.md) sau [Cititor notificări](#DexcomG6-notification-reader)                                                   |
 | [Libre 3/3+](../CompatibleCgms/Libre3.md)                                                              | [Juggluco](../CompatibleCgms/Juggluco.md) (cu sau fără xDrip)                                                                                 |
 | [Libre 2/2+](../CompatibleCgms/Libre2.md)                                                              | [xDrip](../CompatibleCgms/xDrip.md) (EU only) or [Juggluco](../CompatibleCgms/Juggluco.md) (with or without xDrip)                            |
 | [Libre 1](../CompatibleCgms/Libre1.md)                                                                 | [xDrip](../CompatibleCgms/xDrip.md) (Diabox sends its readings through the xDrip source), Glimp or Tomato (MiaoMiao). Necesită transmițător   |
@@ -66,28 +66,28 @@ In order for **AAPS** to correctly identify them, the app sending **BG** reading
 
 Trusted data sources allow **SMB** delivery, all the time.
 
-**AAPS** checks the sensor named in the latest **BG** reading it received, whichever **BG** source delivered it. After you change your **BG** source, the **SMB** "always" settings appear only once the first reading from the new source has arrived.
+**AAPS** verifică senzorul numit în ultima valoare de **glicemie** primită, indiferent de sursa de **glicemie** care a trimis-o. După ce schimbați sursa de **glicemie**, setările **SMB** „întotdeauna” apar doar după ce a sosit prima valoare de la noua sursă.
 
-| Senzor          |                                                                                 CGM app                                                                                  |
-| --------------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| Dexcom G6       |                             BYODA, xDrip (**Direct, Native**), <br/>Dexcom app ([Notification Reader](#DexcomG6-notification-reader))                              |
-| Dexcom G7       | BYODA, xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** without xDrip), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader)) |
-| Dexcom ONE+     |    xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** without xDrip), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader))     |
-| Dexcom ONE      |                                 xDrip (**Direct, Native**), <br/>Dexcom app ([Notification Reader](#DexcomG6-notification-reader))                                 |
-| Dexcom Stelo    |                                 xDrip (**Direct, Native**), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader))                                 |
-| Libre 2/2+ (EU) |                                  xDrip (OOP2), <br/>Juggluco (**xDrip broadcast** without xDrip, or **Patched Libre** with xDrip)                                  |
-| Libre 2/2+/3/3+ |                                                 Juggluco (**xDrip broadcast** fără xDrip sau **Patched Libre** cu xDrip)                                                 |
-| Syai, Ottai     |                      Syai or Ottai app (**Syai/Ottai** source or **Notification Reader**), <br/>Juggluco (**xDrip broadcast** without xDrip)                       |
+| Senzor          |                                                                                  CGM app                                                                                   |
+| --------------- |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Dexcom G6       |                            BYODA, xDrip (**Direct, Native**), <br/>aplicația Dexcom ([Cititor notificări](#DexcomG6-notification-reader))                            |
+| Dexcom G7       | BYODA, xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** fără xDrip), <br/>aplicația Dexcom ([Cititor notificări](#DexcomG7-notification-reader)) |
+| Dexcom ONE+     |    xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** fără xDrip), <br/>aplicația Dexcom ([Cititor notificări](#DexcomG7-notification-reader))     |
+| Dexcom ONE      |                               xDrip (**Direct, Native**), <br/>aplicația Dexcom ([Cititor notificări](#DexcomG6-notification-reader))                                |
+| Dexcom Stelo    |                               xDrip (**Direct, Native**), <br/>aplicația Dexcom ([Cititor notificări](#DexcomG7-notification-reader))                                |
+| Libre 2/2+ (EU) |                                     xDrip (OOP2), <br/>Juggluco (**xDrip broadcast** fără xDrip sau **Patched Libre** cu xDrip)                                      |
+| Libre 2/2+/3/3+ |                                                  Juggluco (**xDrip broadcast** fără xDrip sau **Patched Libre** cu xDrip)                                                  |
+| Syai, Ottai     |                      Aplicația Syai sau Ottai (sursa **Syai/Ottai** sau **Cititor notificări**), <br/>Juggluco (**xDrip broadcast** fără xDrip)                      |
 
-**Note: xDrip Companion apps, Medtronic, Eversense and all other sensors are not trusted data sources.**
+**Notă: aplicațiile xDrip Companion, Medtronic, Eversense și toți ceilalți senzori nu sunt surse de date de încredere.**
 
 ```{admonition} Online BG sources are not recommended for closed looping
 :class: warning
-Some sources that need an internet connection can also be trusted:
-- xDrip **Dexcom Share follower** (any Dexcom sensor)
-- the **Nightscout** BG source (**AAPSClient**, or **AAPS** following your Nightscout site), when the uploader names one of the sensors above
+Unele surse care au nevoie de o conexiune la internet pot fi și ele de încredere:
+- xDrip **Dexcom Share follower** (orice senzor Dexcom)
+- sursa de glicemie **Nightscout** (**AAPSClient** sau **AAPS** care urmărește site-ul dumneavoastră Nightscout), când aplicația care încarcă datele (uploader) numește unul dintre senzorii de mai sus
 
-These sources are **not recommended** for a closed loop. When your phone or the CGM uploader loses its connection, **AAPS** receives no **BG** readings and cannot loop. Readings also arrive late, after the delay of the cloud service. Use a CGM app that sends its readings to **AAPS** directly on the phone (as listed in the table above) whenever possible.
+Aceste surse **nu sunt recomandate** pentru o buclă închisă. Când telefonul dumneavoastră sau aplicația care încarcă datele CGM pierde conexiunea, **AAPS** nu primește valori de **glicemie** și nu poate rula bucla. În plus, valorile ajung mai târziu, din cauza întârzierii serviciului cloud. Folosiți, ori de câte ori este posibil, o aplicație CGM care trimite valorile direct la **AAPS** pe telefon (așa cum este listat în tabelul de mai sus).
 
-Other follower modes (xDrip Nightscout or Web follower, CareLink follower, Juggluco Nightscout) are never trusted.
+Alte moduri de urmăritor (xDrip Nightscout sau Web follower, CareLink follower, Juggluco Nightscout) nu sunt niciodată de încredere.
 ```
