@@ -39,15 +39,15 @@ Avaa CareLevon asetukset painamalla oikean yläkulman **Asetukset**-kuvaketta (r
 
 ![Carelevo driver settings](../images/v4/Pumps/carelevo_settings.png)
 
-### Low Insulin Notification Setting
+### Insuliini vähissä -ilmoituksen asetus
 
 The patch notifies you when the insulin remaining in the reservoir reaches the chosen amount. It can be set from 20 U to 50 U in 5 U steps. The default is 30 U. Independently of this setting, the patch raises a critical alarm and stops delivering insulin when less than 10 U remain.
 
-### Patch Usage Notification Setting
+### Patchin käyttöajan ilmoituksen asetus
 
 The patch notifies you when it has been worn for the chosen number of hours, so you can plan the change. It can be set from 24 to 167 hours. The default is 116 hours.
 
-### Patch Info Alarm
+### Patchin infohälytys
 
 When this is on, the patch beeps when a bolus, extended bolus or temporary basal starts and when it ends. The default is off.
 
