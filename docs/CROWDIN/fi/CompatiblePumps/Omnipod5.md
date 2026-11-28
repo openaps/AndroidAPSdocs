@@ -62,7 +62,7 @@ The same limits as for DASH apply:
 (omnipod5-select)=
 ## Select Omnipod 5 in AAPS
 
-1. Open the **menu** (☰) in the top-left corner of the main screen and select **Configuration**.
+1. Avaa päänäkymän vasemmasta yläkulmasta **valikko** (☰) ja valitse **Kokoonpano**.
 2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
 3. The **Omnipod 5** card now shows two buttons:
    - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
@@ -153,7 +153,7 @@ The certificate is stored encrypted on the phone. It is not part of the exported
 
    The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
 
-   If you have never activated a **Profile** in **AAPS** before, the wizard first shows the **Profile required** step: select the profile to apply on activation and continue.
+   Jos et ole koskaan aiemmin aktivoinut **profiilia** **AAPS**:ssä, ohjattu toiminto näyttää ensin **Profiili vaaditaan** -vaiheen: valitse profiili, joka otetaan käyttöön aktivoinnissa, ja jatka.
 
 2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. Do not remove the pod's needle cap yet.
 
@@ -163,23 +163,23 @@ The certificate is stored encrypted on the phone. It is not part of the exported
 
    ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. If you use more than one insulin in **AAPS**, the **Select Insulin** step is shown. **Will be activated** shows the insulin **AAPS** will use. If you filled the pod with a different insulin, press **Change** and select it. **AAPS** applies a **Profile Switch** with this insulin when the activation is finished. Press **Next**.
+3. Jos käytät **AAPS**:ssä useampaa kuin yhtä insuliinia, näkyviin tulee **Valitse insuliini** -vaihe. **Will be activated** shows the insulin **AAPS** will use. Jos täytit podin eri insuliinilla, paina **Vaihda** ja valitse se. **AAPS** tekee tällä insuliinilla **Profiilin vaihto** -toiminnon, kun aktivointi on valmis. Paina **Seuraava**.
 
-   ![The Select Insulin step](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
+   ![Valitse insuliini -vaihe](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. On the **Initialize Pod** step, **AAPS** pairs with the new pod and primes it. You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. Press **Next**.
+4. **Alusta podi** -vaiheessa **AAPS** yhdistää uuden podin pariksi ja täyttää sen. You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. Paina **Seuraava**.
 
    ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
    If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
 
-5. If you manage pump site rotation in **AAPS** (**Manage pump site rotation** in the [Site Rotation](#Aapsscreens-site-rotation) settings), the **Site location** step is shown. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. Jos hallitset pumpun pistokohtien kiertoa **AAPS**:ssä (**Hallitse pumpun pistokohtien kiertoa** [Site Rotation](#Aapsscreens-site-rotation) -asetuksissa), näkyviin tulee **Pistokohdan sijainti** -vaihe. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
 
-   ![The Site location step](../images/v4/Pumps/omnipod5_wizard_site_location.png)
+   ![Pistokohdan sijainti -vaihe](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
 6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. Press **Next**.
+   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. Paina **Seuraava**.
 
    ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
@@ -187,13 +187,13 @@ The certificate is stored encrypted on the phone. It is not part of the exported
 
    ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. On the **Insert Cannula** step, **AAPS** sets your basal schedule and the pod inserts the cannula. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. Press **Next**.
+8. **Aseta kanyyli** -vaiheessa **AAPS** asettaa basaaliaikataulusi ja podi asettaa kanyylin. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. Paina **Seuraava**.
 
    ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
 
    ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. The **Pod Activated** step is shown. Check that the cannula has been inserted correctly. Change the pod if you think it has not. Press **Finish**.
+9. Näkyviin tulee **Podi aktivoitu** -vaihe. Check that the cannula has been inserted correctly. Change the pod if you think it has not. Paina **Valmis**.
 
    ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
@@ -248,7 +248,7 @@ Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until t
 
 ### Pod faults
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Insulin delivery stopped. Change Pod now. Check your BG.*
+When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Insuliinin annostelu pysähtyi. Vaihda podi nyt. Check your BG.*
 
 Check your blood glucose, then [deactivate the pod](#omnipod-dash-deactivate-pod) and activate a new one. A failed pod cannot be used again.
 
