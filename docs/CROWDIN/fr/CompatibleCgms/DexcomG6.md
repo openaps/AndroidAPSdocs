@@ -21,7 +21,7 @@ Pour en savoir plus, lisez l'[article](https://www.diabettech.com/artificial-pan
 - Les transmetteurs Dexcom G6 et ONE peuvent être connectés en même temps au récepteur Dexcom (ou à la pompe t:slim) et à une application sur votre téléphone.
 - Si vous utilisez xDrip comme récepteur, désinstallez d'abord l'application Dexcom. **Vous ne pouvez pas connecter xDrip et l'application Dexcom au transmetteur en même temps !**
 - Si vous avez besoin de Clarity et voulez profiter des alarmes xDrip, utilisez [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) (G6 uniquement) avec la diffusion locale vers xDrip.
-- You can also use xDrip as a companion app of the official Dexcom app, but you might experience delays in BG readings. To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG6-notification-reader).
+- Vous pouvez aussi utiliser xDrip comme application compagnon de l'application Dexcom officielle, mais les glycémies peuvent arriver avec du retard. Pour lire les notifications de l'application Dexcom sans xDrip, comme source de données fiable, utilisez le [Lecteur de notifications](#DexcomG6-notification-reader).
 - Avec les transmetteurs actuels, xDrip utilise toujours l'[algorithme natif](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) du transmetteur ; il n'y a aucune raison de le désactiver. Les [redémarrages préventifs](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) ne fonctionnent qu'avec les anciens transmetteurs (firmware 1.6.5.25 ou antérieur), où ils sont nécessaires pour éviter que le capteur s'arrête après 10 jours ; les transmetteurs récents (Firefly) les ignorent. Lisez [Restart a sensor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) (redémarrer un capteur) avant tout redémarrage.
 - Tout ce qui concerne le capteur et le transmetteur eux-mêmes est documenté sur la [page Dexcom de xDrip](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
 
@@ -54,50 +54,50 @@ Dexcom BYODA est maintenant une très ancienne version de l'application et ne pe
 -   La commande 'start sensor' doit être exécutée dans xDrip pour recevoir des valeurs. Cela n'affectera pas votre capteur actuel contrôlé par Build Your Own Dexcom App.
 
 (DexcomG6-notification-reader)=
-## If using G6 or ONE with the Notification Reader
+## Si vous utilisez G6 ou ONE avec le Lecteur de notifications
 
-The official Dexcom G6 or ONE app stays connected to the transmitter. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+L'application Dexcom G6 ou ONE officielle reste connectée au transmetteur. **AAPS** lit la valeur de glycémie directement dans la notification de l'application Dexcom, sans autre application entre les deux.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G6 and ONE apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Les valeurs des applications Dexcom G6 et ONE sont une [source de glycémie fiable](#GettingStarted-TrustedBGSource) : les SMB peuvent être autorisés en permanence.
 ```
 
-Compared to BYODA or xDrip, the Notification Reader has limits:
+Par rapport à BYODA ou xDrip, le Lecteur de notifications a des limites :
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
+- **Pas de flèche de tendance** et **pas de complément des données manquantes (backfill)** : les valeurs manquées pendant que le téléphone était éteint ou hors de portée sont perdues.
+- Chaque valeur reçoit l'heure d'apparition de la notification, et non l'heure exacte de la mesure du capteur.
+- Seules les valeurs entre 40 et 405 mg/dl (2,2 et 22,5 mmol/l) sont lues. « LOW » et « HIGH » ne sont pas lus.
 
-### Set up the Dexcom app
+### Configurer l'application Dexcom
 
--   Keep the Dexcom app installed and connected to the transmitter.
--   Make sure the Dexcom app shows the current glucose value in its notification. Ses notifications doivent rester visibles : ne les rendez pas silencieuses et ne les masquez pas.
--   Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+-   Gardez l'application Dexcom installée et connectée au transmetteur.
+-   Vérifiez que l'application Dexcom affiche la valeur de glycémie actuelle dans sa notification. Ses notifications doivent rester visibles : ne les rendez pas silencieuses et ne les masquez pas.
+-   Utilisez les mêmes unités de glycémie (mg/dl ou mmol/l) dans l'application Dexcom que dans **AAPS**. Sinon, **AAPS** ne peut pas lire la valeur.
 
 ### Configuration dans AAPS
 
--   Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+-   Sélectionnez **Lecteur de notifications** dans [**Configuration → Source GLY**](#Config-Builder-bg-source) et confirmez le changement.
 
-    ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+    ![Source GLY : Lecteur de notifications sélectionné](../images/NotificationReader_BgSource.png)
 
--   Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+-   De retour sur l'écran principal, **AAPS** affiche **Autorisations requises**. À côté de **Accès aux notifications**, appuyez sur **Autoriser**.
 
-    ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+    ![Autorisations requises : Accès aux notifications](../images/NotificationReader_Permissions.png)
 
--   Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+-   Android ouvre sa liste d'accès aux notifications (son nom dépend de votre version d'Android, par exemple *Lecture, réponse et contrôle des notifications*). Sélectionnez **AAPS**, activez **Autoriser l'accès aux notifications** et confirmez avec **Autoriser**.
 
-    ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+    ![Android demande d'autoriser l'accès aux notifications pour AAPS](../images/NotificationReader_AllowDialog.png)
 
-    Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+    Android avertit qu'**AAPS** pourrait lire toutes vos notifications. **AAPS** lit seulement les notifications des applications MGC prises en charge et ignore toutes les autres.
 
-    ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+    ![Accès aux notifications autorisé pour AAPS](../images/NotificationReader_AccessOn.png)
 
--   If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Revenez ensuite à l'écran d'accès aux notifications et autorisez-le.
--   Readings appear in **AAPS** when the Dexcom app shows a new value.
+-   Si **Autoriser l'accès aux notifications** est grisé (*Contrôlé par un paramètre restreint*), Android le bloque parce qu'**AAPS** n'a pas été installé depuis le Play Store. Ouvrez les infos de l'application **AAPS** (appui long sur l'icône **AAPS** > **Infos sur l'appli**), appuyez sur le menu à trois points en haut à droite et sélectionnez **Autoriser les paramètres restreints**. Revenez ensuite à l'écran d'accès aux notifications et autorisez-le.
+-   Les valeurs apparaissent dans **AAPS** quand l'application Dexcom affiche une nouvelle valeur.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Si la notification de l'application Dexcom affiche plus d'un nombre de glycémie, ou aucun, **AAPS** ignore cette notification.
 ```
 
 
