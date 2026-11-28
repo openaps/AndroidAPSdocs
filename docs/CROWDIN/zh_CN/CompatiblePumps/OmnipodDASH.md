@@ -11,74 +11,74 @@ These instructions are for configuring the **Omnipod DASH** generation pump **(N
 
 Key characteristics of the **Omnipod DASH** ('DASH'):
 
-- The DASH pods are identified by a **blue needle cap** (the older EROS pod has a clear needle cap). 除标识外，两种储药器的物理尺寸完全一致。
+- The DASH pods are identified by a **blue needle cap** (the older EROS pod has a clear needle cap). 除此之外，两种 Pod 的物理尺寸完全相同。
 - DASH 无需蓝牙连接/桥接设备（不需要 RileyLink、OrangeLink 或 EmaLink）。
-- The DASH's Bluetooth connection is used only when sending a command (e.g a Bolus), and disconnects right after issuing the command.
-- **AAPS** 将等待储药器可连接状态时发送指令。
-- 在储药器激活时，**AAPS** 将自动搜寻并连接新的 DASH 储药器。
-- Expected range from phone: 5-10 meters (YMMV).
+- DASH 只在发送指令（例如大剂量）时才使用蓝牙连接，发出指令后会立即断开连接。
+- **AAPS** 会等到 Pod 可以连接时再发送指令。
+- 激活 Pod 时，**AAPS** 会查找并连接新的 DASH Pod。
+- 与手机的预期距离：5-10 米（因情况而异）。
 
 (omnipod-dash-constraints)=
 
-## Omnipod DASH known AAPS constraints/issues
+## Omnipod DASH 在 AAPS 中的已知限制和问题
 - General advice is to run **AAPS** on Android 14 or 16. Android 15 has many reported [issues](https://github.com/nightscout/AndroidAPS/issues/3471) from the community. However, if you do run on Android 15 you will likely need to turn on **Bluetooth bonding** (in the **Advanced Settings** section of the [Dash settings](#omnipod-dash-advanced-settings)) to successfully activate and use Pods, see [General Troubleshooting](../GettingHelp/GeneralTroubleshooting.md) for more info on the Bonding settings.
 - DST and timezone changes are not applied automatically. After a clock change you must update the pod manually: press **Refresh** on the DASH pump screen, then press **Set time** (shown when the pod and phone time zones differ) or perform a **Profile Switch** (see [Timezone change for Omnipod Dash](#timezone-traveling-with-pumps)).
-- Dash only supports basal rate in 0.05 U/h steps. If you try to set Basal with 0.01 steps in your **AAPS profile**, AAPS will not give a warning even though the pod will round up the rate into 0.05 steps. If you open **Pod History** on the DASH pump screen, it will display that 0.05 basal was set. This also means the lowest basal rate allowed by the DASH in **AAPS** is 0.05U/h.
+- Dash 只支持以 0.05 U/h 为步长的基础率。如果您在 **AAPS 配置文件**中以 0.01 为步长设置基础率，AAPS 不会给出警告，但 Pod 会把基础率向上取整到 0.05 的步长。 If you open **Pod History** on the DASH pump screen, it will display that 0.05 basal was set. 这也意味着，在 **AAPS** 中 DASH 允许的最低基础率是 0.05 U/h。
 - The settings file contains the active Pod session. Export your settings after each Pod activation, and see [Export and import settings](#omnipod-dash-export-import) before importing settings.
-- When setting a new basal profile, DASH will suspend delivery before setting the new basal **Profile**. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. See section [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) for details.
-- If alerts are configured, and the pod is about to expire, the pod will keep beeping until alerts are silenced, see [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for details.
-- There are a number of known issues with Bluetooth which can cause pod activation problems. See [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md) for the known issue and solutions to these problems.
+- 设置新的基础率配置文件时，DASH 会先暂停输注，然后再设置新的基础率**配置文件**。 If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. 详情请参见[恢复胰岛素输注](#omnipod-dash-resuming-insulin-delivery)一节。
+- 如果已配置警报，而 Pod 即将过期，Pod 会一直蜂鸣，直到警报被静默为止。详情请参见[静默 Pod 警报](#omnipod-dash-silencing-pod-alerts)。
+- 蓝牙有一些已知问题，可能导致 Pod 激活出现问题。关于这些问题的已知原因和解决方法，请参见[蓝牙故障排除](../GettingHelp/BluetoothTroubleshooting.md)。
 
 (hardware-software-requirements)=
 
 (omnipod-dash-hardware-software-requirements)=
 ## 硬件和软件要求
 
-- Omnipod DASH is identified by the blue needle cap.
+- Omnipod DASH 可通过蓝色针帽识别。
 
 ![Omnipod Pod](../images/DASH_images/Omnipod_Pod.png)
 
 - **A Compatible Android phone** with Bluetooth Low Energy (BLE) (see [Phones](../Getting-Started/Phones.md) for more info). In addition, the following information will help guide you on other key considerations around successfully activating and using the DASH on a compatible phone:
-    -  The **AAPS** Omnipod Dash driver connects with the DASH Pod using Bluetooth.  
-      **AAPS** will automatically establish a new Bluetooth connection to the Pod every time it needs to send a command (e.g a Bolus), after sending the command the Bluetooth connection is immediately disconnected.
+    -  **AAPS** 的 Omnipod Dash 驱动程序通过蓝牙与 DASH Pod 连接。  
+      每次需要发送指令（例如大剂量）时，**AAPS** 都会自动与 Pod 建立新的蓝牙连接；指令发送后，蓝牙连接会立即断开。
        - **注意：**
-         - The Bluetooth connection can be interrupted/disturbed by other Bluetooth devices linked to the phone that is running **AAPS**, like earbuds etc... Devices like this can cause connection errors or pod activation issues on some models of phones. It's a good idea to review the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) list for known working configurations when choosing the phone for an Omnipod DASH setup.
+         - 蓝牙连接可能会被连接到运行 **AAPS** 的手机上的其他蓝牙设备（例如耳机等）中断或干扰。在某些型号的手机上，这类设备可能导致连接错误或 Pod 激活问题。 It's a good idea to review the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) list for known working configurations when choosing the phone for an Omnipod DASH setup.
          - There are a number of known issues with Bluetooth which can cause pod activation problems (See [Troubleshooting](#omnipod-dash-troubleshooting) for advice on other Bluetooth issues) specifically the [Bluetooth related issues](#omnipod-dash-bluetooth-related-issues) section.
     - The phone must run **Android 12 or newer**, with **AAPS** built and installed using the [**Build APK**](../SettingUpAaps/BuildingAaps.md) instructions. Always run the latest released version.
-- A supported [**Continuous Glucose Monitor (CGM)**](../Getting-Started/CompatiblesCgms.md)
+- 一台支持的[**连续血糖监测仪（CGM）**](../Getting-Started/CompatiblesCgms.md)
 
-The instructions below explain how to activate a new pod session using **AAPS**. You should wait for your current Pod to be close to expiry, as you will need to activate a new Pod with **AAPS**. Once a pod is de-activated it cannot be reused/re-activated, the de-activation is final.
+下面的说明介绍如何使用 **AAPS** 激活新的 Pod 使用周期。 You should wait for your current Pod to be close to expiry, as you will need to activate a new Pod with **AAPS**. Pod 一旦停用，就不能再使用或重新激活，停用是不可撤销的。
 
 ## 在您开始前
 
-Ensure you have read and understand this whole guide, have read and understand the **Before You Begin** section, as well as  **[Omnipod and AAPS Constraints and Issues](#omnipod-dash-constraints)** to avoid running into a known problem.
+请确保您已阅读并理解整个指南，已阅读并理解**开始之前**一节，以及**[Omnipod 和 AAPS 的限制与问题](#omnipod-dash-constraints)**，以免遇到已知问题。
 
-### **SAFETY FIRST** - You **SHOULD NOT** try to connect **AAPS** to a pod for the first time without having access to all of the following:
-1. Extra pods (3 or more spare)
-2. Spare Insulin and MDI equipment
-3. A working Omnipod PDM (In case **AAPS** fails)
-4. Supported Phones are a must! (See [Hardware/Software Requirements](#hardware-software-requirements))
-5. Correct version of AAPS built and installed
+### **安全第一** - 如果没有准备好以下全部物品，您**不应**首次尝试将 **AAPS** 连接到 Pod：
+1. 备用 Pod（3 个或更多）
+2. 备用胰岛素和每日多次注射（MDI）用具
+3. 一台可正常工作的 Omnipod PDM（以防 **AAPS** 出现故障）
+4. 必须使用受支持的手机！（参见[硬件/软件要求](#hardware-software-requirements)）
+5. 已构建并安装正确版本的 AAPS
 
-### Your Omnipod Dash PDM will become redundant after the AAPS Dash driver activates your pod.
-- Before using **AAPS** you or your care giver would have had to manage the Pod using the Omnipod PDM (or in some regions a Phone app) to send commands to your DASH (e.g a Bolus).
-- The DASH can only facilitate a single Bluetooth device (e.g PDM or Phone) connection to manage and send commands.
-- The device that successfully activates the pod is the only device allowed to communicate with that Pod from that point forward. This means that once you activate a DASH with your Android phone using **AAPS**, **you will no longer be able to use your PDM with that pod!** For the time that Pod is active the **AAPS** Dash driver running on your Android phone is now the new PDM for your pod.
-- **DO NOT Throw away your PDM!** It is recommended to keep it around as a backup and for emergencies, for instance when your phone gets lost or **AAPS** is not working correctly.
+### AAPS Dash 驱动程序激活您的 Pod 后，您的 Omnipod Dash PDM 就不能再用于该 Pod。
+- 在使用 **AAPS** 之前，您或您的照护者是用 Omnipod PDM（在某些地区是手机应用）管理 Pod，并向 DASH 发送指令（例如大剂量）。
+- DASH 只能与一个蓝牙设备（例如 PDM 或手机）连接，由它来管理 Pod 并发送指令。
+- 成功激活 Pod 的设备，从此就是唯一可以与该 Pod 通讯的设备。这意味着，一旦您通过 **AAPS** 用 Android 手机激活了 DASH，**您就不能再用 PDM 控制该 Pod 了！**在该 Pod 使用期间，您 Android 手机上运行的 **AAPS** Dash 驱动程序就是这个 Pod 的新 PDM。
+- **不要扔掉您的 PDM！**建议保留它作为备用，以备紧急情况，例如手机丢失或 **AAPS** 无法正常工作时。
 
-### Your pod **WILL NOT** stop delivering insulin when it is not connected to AAPS.
-Default basal rates are programmed on the pod on activation as defined in the current active [**Profile**](../SettingUpAaps/YourAapsProfile.md).  
-As long as **AAPS** is operational it will send basal rate adjustment commands that run for a maximum of 120 minutes.  
-When for some reason the pod does not receive any new commands (for instance because communication was lost due to Pod ➜ phone distance) the pod will automatically fall back to default basal rates as defined in your [**Profile**](../SettingUpAaps/YourAapsProfile.md).
+### Pod 与 AAPS 断开连接时，**不会**停止输注胰岛素。
+激活时，Pod 中会写入默认基础率，即当前生效的[**配置文件**](../SettingUpAaps/YourAapsProfile.md)中定义的基础率。  
+只要 **AAPS** 正常运行，它就会发送调整基础率的指令，每条指令最多运行 120 分钟。  
+如果 Pod 由于某种原因没有收到任何新指令（例如因为 Pod 与手机距离太远而失去通讯），Pod 会自动回到您的[**配置文件**](../SettingUpAaps/YourAapsProfile.md)中定义的默认基础率。
 
-### AAPS Profile(s) do not support 30 minute basal rate time frames
-If you are new to **AAPS** and are setting up your basal rate [**Profile**](../SettingUpAaps/YourAapsProfile.md) for the first time, please be aware that basal rates starting on a half-hour basis are not supported. For example, on your Omnipod PDM, if you have a basal rate of 1.1 units which starts at 09:30 and has a duration of 2 hours ending at 11:30, it is not possible replicate this exact Basal **Profile** in **AAPS**.  
-You will need to change this 1.1 unit basal rate to a time range of either 9:00-11:00 or 10:00-12:00. Even though the DASH hardware itself supports the 30 minute basal rate **Profile** increments, **AAPS** does NOT support this feature.
+### AAPS 配置文件不支持以 30 分钟为时间段的基础率
+如果您是 **AAPS** 新用户，并且第一次设置基础率[**配置文件**](../SettingUpAaps/YourAapsProfile.md)，请注意：不支持从半点开始的基础率。例如，在 Omnipod PDM 上，如果您有一个 1.1 单位的基础率，从 09:30 开始，持续 2 小时，到 11:30 结束，那么在 **AAPS** 中无法完全照样设置这个基础率**配置文件**。  
+您需要把这个 1.1 单位的基础率的时间段改为 9:00-11:00 或 10:00-12:00。虽然 DASH 硬件本身支持以 30 分钟为单位设置基础率**配置文件**，但 **AAPS** 不支持此功能。
 
-### 0U/h Profile basal rates are NOT supported in AAPS
-While the DASH does support a zero basal rate, **AAPS** uses multiples of the user's **Profile** basal rate to determine automated treatment; it cannot function with a zero basal rate.  
-Instead a temporary zero basal rate can be achieved through the "Disconnect pump" function, or through a combination of Disable Loop/Temp Basal Rate or Suspend Loop/Temp Basal Rate.  
-**NOTE:** The lowest basal rate allowed by the DASH in **AAPS** is 0.05U/h.
+### AAPS 不支持 0 U/h 的配置文件基础率
+虽然 DASH 支持零基础率，但 **AAPS** 是以用户**配置文件**基础率的倍数来决定自动治疗的，因此无法在零基础率下工作。  
+您可以使用“断开泵连接”功能，或者组合使用“禁用闭环/临时基础率”或“暂停闭环/临时基础率”，来实现临时的零基础率。  
+**注意：**在 **AAPS** 中 DASH 允许的最低基础率是 0.05 U/h。
 
 ## 在AAPS中选择Dash
 
@@ -112,7 +112,7 @@ To check that **Omnipod Dash** is selected, open **Manage** (bottom navigation o
 
 (omnipod-dash-tab)=
 
-## The DASH pump screen
+## DASH 泵界面
 
 The DASH pump screen is where you manage your pods: activate and deactivate them, refresh the pod status, silence alerts and look at the pod history. Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod Dash** card in **Configuration** > **Pump**.
 
@@ -193,7 +193,7 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
 
 - **Set time:** Updates the pod to the time zone of your phone by sending your basal **Profile** again. Shown only when the time zone of the pod differs from the time zone of your phone.
 
-- [**Activate Pod**](#omnipod-dash-activate-pod): Primes and activates a new pod. Shown when no pod is active.
+- [**激活Pod**](#omnipod-dash-activate-pod)：充盈并激活新的 Pod。 Shown when no pod is active.
 
 - [**Deactivate Pod**](#omnipod-dash-deactivate-pod): Deactivates the active pod. Shown as soon as a pod is paired with **AAPS**, also when an activation stopped part-way (for example because the pod failed during activation). **AAPS** asks you to confirm before it deactivates the pod.
 
@@ -257,7 +257,7 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
 
    ![Activate_Pod_9](../images/DASH_images/Activate_Pod/Activate_Pod_9.jpg)
 
-8. On the **Insert Cannula** step, **AAPS** sets your basal schedule and the pod inserts the cannula. This can take some time (1-2 minutes maximum). **Be patient!**
+8. On the **Insert Cannula** step, **AAPS** sets your basal schedule and the pod inserts the cannula. This can take some time (1-2 minutes maximum). **请耐心等待！**
 
    ***NOTE:** It is good practice to pinch the skin near the cannula insertion point before the cannula is inserted. This helps the needle go in smoothly and lowers your chance of occlusions (blockages).*
 
@@ -271,7 +271,7 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
 
     Press **Finish**.
 
-    恭喜！您已成功开启新储药器使用周期。
+    恭喜！您已开始新的 Pod 使用周期。
 
     ![Activate_Pod_13](../images/DASH_images/Activate_Pod/Activate_Pod_13.jpg)
 
@@ -339,7 +339,7 @@ Only discard a pod when all communication with it keeps failing. If **AAPS** can
 
 (omnipod-dash-silencing-pod-alerts)=
 
-## Silencing Pod Alerts
+## 静默 Pod 警报
 
 This section explains how to stop the pod beeps when the pod approaches the end of its life. When these beeps start depends on the **Alerts** settings (see [Dash Settings](#omnipod-dash-settings)):
 
@@ -517,15 +517,15 @@ The DASH pump screen shows the level as follows:
 
 ## 故障排除
 
-This section covers common known issues and solutions for Omnipod DASH use with AAPS. There is also [General Troubleshooting](../GettingHelp/GeneralTroubleshooting.md) section in the documentation that should be reviewed as it covers relevant topics for some Pod issues too.
+本节介绍在 AAPS 中使用 Omnipod DASH 时常见的已知问题及解决方法。文档中还有[常规故障排除](../GettingHelp/GeneralTroubleshooting.md)一节，也请阅读，因为其中的内容也涉及一些 Pod 问题。
 
 ---
 
 (omnipod-dash-bluetooth-related-issues)=
 
-## Bluetooth related issues
+## 蓝牙相关问题
 
-For known issues with Bluetooth connections, dropouts of pump/pods, or activation and connection issues [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md)
+关于蓝牙连接、泵/Pod 掉线以及激活和连接方面的已知问题，请参见[蓝牙故障排除](../GettingHelp/BluetoothTroubleshooting.md)
 
 ---
 
@@ -534,16 +534,16 @@ For known issues with Bluetooth connections, dropouts of pump/pods, or activatio
 ### Delivery suspended
 
   - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
-  - 在执行**配置文件切换**时，DASH必须在设置新的基础率**配置文件**前暂停胰岛素输注。若两条指令间通信失败，输注可能保持暂停状态。当发生此情况时：
+  - 在执行**配置文件切换**时，DASH必须在设置新的基础率**配置文件**前暂停胰岛素输注。若两条指令间通讯失败，输注可能保持暂停状态。当发生此情况时：
      - 胰岛素输注将完全停止，包括基础率、超微大剂量(SMB)、手动大剂量等所有输注功能。
-     - 系统可能显示某条指令未确认的通知（具体取决于通信失败发生的时机）。
+     - 系统可能显示某条指令未确认的通知（具体取决于通讯失败发生的时机）。
      - **AAPS**将每15分钟尝试设置新的基础率配置文件。
      - 若输注仍处于暂停状态（恢复输注失败），**AAPS**将每15分钟显示一次输注暂停的提醒通知。
      - The [**Resume Delivery**](#omnipod-dash-resuming-insulin-delivery) button is shown on the DASH pump screen if you want to resume delivery manually.
-     - 若**AAPS**自动恢复输注失败（当储药器无法连接、静音等情况发生时），储药器将每分钟发出4次蜂鸣、持续3分钟；若暂停状态超过20分钟仍未恢复，则每15分钟重复此警报模式。
+     - 如果 **AAPS** 无法自行恢复输注（例如 Pod 无法连接、声音被静音等），Pod 会开始蜂鸣：3 分钟内每分钟蜂鸣 4 次；如果输注暂停超过 20 分钟，之后每 15 分钟重复一次。
   - For unconfirmed commands, press **Refresh** on the DASH pump screen to confirm or deny them.
 
-*****NOTE:** When you hear beeps from the pod, do not assume that delivery will continue without checking the phone, delivery might stay suspended, ***so you need to check !******
+*****注意：**听到 Pod 发出蜂鸣时，不要不看手机就认为输注会继续。输注可能仍处于暂停状态，***所以您必须检查！******
 
 (omnipod-dash-resuming-insulin-delivery)=
 
@@ -566,8 +566,8 @@ When insulin delivery is suspended, you need to tell the pod to resume insulin d
 
 ### Pod Failures
 
-- 储药器偶尔会因各种问题发生故障，包括储药器自身的硬件问题。
-- It is best practice not to raise support / replacement cases with Insulet, since AAPS is not an approved method of using the Pods.
+- Pod 偶尔会因各种问题而失效，包括 Pod 本身的硬件问题。
+- 最好不要向 Insulet 提出支持或更换申请，因为 AAPS 不是经过批准的 Pod 使用方式。
 - 故障代码列表可[**在此查阅**](https://github.com/openaps/openomni/wiki/Fault-event-codes)以帮助判断故障原因。
 
 When a pod fails, it stops delivering insulin and beeps continuously. **AAPS** shows a notification on the main screen with the fault code and name, and the *Ref:* code, for example *Pod Fault: 020 ALARM_OCCLUDED*. Press **Dismiss** to close the notification. This does not stop the pod beeping.
@@ -581,15 +581,15 @@ On the DASH pump screen, the **Pod Status** field shows **ALARM**, the **Errors*
 A failed pod cannot be used again. Check your blood glucose, then [deactivate the pod](#omnipod-dash-deactivate-pod) and activate a new one.
 
 ---
-### Preventing error 49 pod failures
+### 预防 49 号 Pod 故障
 
-该故障与指令对应的储药器状态错误或胰岛素输注指令执行出错有关。此时驱动程序和储药器对实际状态的判断出现分歧。出于内置安全机制，储药器会触发不可恢复的49号错误代码(0x31)，导致俗称"尖叫器"的状态——这种持续恼人的蜂鸣声只能通过在储药器背面指定位置打孔来停止。 "49号储药器故障"的具体成因通常难以追溯。 It can happen, for example, after application crashes, when running a development version or after a re-installation.
+该故障与某条指令执行时 Pod 状态不正确，或与胰岛素输注指令执行出错有关。此时驱动程序和 Pod 对实际状态的判断不一致。出于内置的安全机制，Pod 随后会报出不可恢复的 49 号错误代码（0x31），最终变成所谓的“尖叫器”（screamer）：一种持续、恼人的长鸣，只能在 Pod 背面相应的位置扎一个孔才能停止。 “49 号 Pod 故障”的确切原因通常很难查明。 It can happen, for example, after application crashes, when running a development version or after a re-installation.
 
 ---
 
-### Pump Unreachable Alerts
+### 泵无法连接警报
 
-When no communication can be established with the pod for a pre-configured time a “Pump unreachable” alert will be raised. Pump unreachable alerts can be configured by pressing the **Settings** (gear) icon on the top right of the main screen, then selecting **Local Alerts** ➜ **Pump unreachable threshold**. 建议将警报阈值设置为**120**分钟后触发。
+如果在预设的时间内无法与 Pod 建立通讯，将发出“泵无法连接”警报。 Pump unreachable alerts can be configured by pressing the **Settings** (gear) icon on the top right of the main screen, then selecting **Local Alerts** ➜ **Pump unreachable threshold**. 建议将警报阈值设置为**120**分钟后触发。
 
 ---
 (omnipod-dash-export-import)=
@@ -605,51 +605,51 @@ On the phone that is already running the Pod, leave **Also replace pump settings
 If the imported settings contain a Pod that is no longer active, see the next section.
 
 ---
-### Importing settings that contain Pod state from an inactive Pod
+### 导入包含已停用 Pod 状态的设置
 
-当导入包含已停用储药器数据的设置时，AAPS将尝试与其建立连接，这显然会导致失败。 You cannot activate a new Pod in this situation.
+导入包含已停用 Pod 数据的设置时，AAPS 会尝试连接该 Pod，这显然会失败。 You cannot activate a new Pod in this situation.
 
-To remove the old pod session:
+要移除旧的 Pod 使用周期：
 1. On the DASH pump screen, press **Deactivate Pod**. The deactivation will most likely fail.
 2. When it fails, press **Discard Pod** and confirm (see [Discarding a pod](#omnipod-dash-discard-pod)).
 3. Once the old pod is removed, you can activate a new pod.
 
 ### Generic error: java.lang.IllegalStateException: Trying to set a Bluetooth Address to ***, but it is already set to ***.
 
-If you receive this error when attempting to Initialize a new pod **AAPS** fails as it still has settings for an old pod stored in configuration.
+如果您在尝试初始化新 Pod 时收到此错误，原因是 **AAPS** 的配置中仍保存着旧 Pod 的设置，所以操作失败。
 
 ![omnipod_address_in_use](../images/DASH_images/Errors/omnipod_address_in_use.png)
 
-This can happen if you restore from a backup, or a pod deactivation fails.
+这可能发生在您从备份恢复之后，或 Pod 停用失败时。
 
 To resolve it, press **Cancel** to leave the activation. On the DASH pump screen, press **Discard Pod** if it is shown. Otherwise press **Deactivate Pod**, and when the deactivation fails, press **Discard Pod** (see [Discarding a pod](#omnipod-dash-discard-pod)).
 
-You should now be able to Activate a new pod.
+现在您应该可以激活新的 Pod 了。
 
 ---
 ### Reinstalling AAPS
 
-When uninstalling **AAPS** you will lose all your settings, objectives and the current Pod session. **To restore them make sure you have a recent exported settings file available!**
+卸载 **AAPS** 时，您会丢失所有设置、目标（Objectives）和当前的 Pod 使用周期。**为了能够恢复它们，请确保您有一个最近导出的设置文件！**
 
 When on an active Pod, use an export made during the current Pod session (see [Export and import settings](#omnipod-dash-export-import)).
 
-1. Export your settings and store a copy in a safe place (e.g Google Drive).
+1. 导出您的设置，并把副本保存在安全的地方（例如 Google Drive）。
 2. 卸载**AAPS**并重启您的手机。
 3. 安装新版本的**AAPS**。
 4. 导入您的设置文件。
-5. 请核对所有偏好设置（可选择重新导入设置文件）。
-6. 激活新储药器。
+5. 请核对所有首选项（可选择重新导入设置文件）。
+6. 激活新的 Pod。
 7. 操作完成后：请导出当前设置文件。
 
 ---
 ### Updating AAPS to a newer version
 
-多数情况下无需卸载旧版本。您可直接安装新版本进行"就地升级"。 This is also possible when on an active Pod session.
+多数情况下无需卸载旧版本。您可直接安装新版本进行"就地升级"。在 Pod 使用期间也可以这样做。
 
 1. 请导出您的设置文件。
 2. 安装新版**AAPS**。
 3. 请确认安装是否成功
-4. 恢复原储药器使用或激活新储药器。
+4. 恢复该 Pod 的输注（RESUME），或激活新的 Pod。
 5. 操作完成后：请导出当前设置文件。
 
 ---
@@ -674,19 +674,19 @@ The Omnipod Dash driver presents a variety of unique alerts on the **main screen
 DASH系统的所有开发工作均由社区**志愿者**无偿完成；在请求协助前，请谨记以下准则：
 
 -  **第0级：**查阅本文档相关章节，确保您已理解遇到问题的功能模块的正确运作方式。
--  **第1级：**若参照本文档仍无法解决问题，请通过[此邀请链接](https://discord.gg/4fQUWHZ4Mw)加入**Discord**平台的*#AAPS*频道寻求帮助。 There are also numerous Facebook and other groups you can ask in too (see [**Getting Help**](../GettingHelp/WhereCanIGetHelp.md))
+-  **第1级：**若参照本文档仍无法解决问题，请通过[此邀请链接](https://discord.gg/4fQUWHZ4Mw)加入**Discord**平台的*#AAPS*频道寻求帮助。您也可以在许多 Facebook 群组和其他群组中提问（参见[**获取帮助**](../GettingHelp/WhereCanIGetHelp.md)）
 -  **Level 2:** Search existing issues to see if your issue has already been reported at [Issues](https://github.com/nightscout/AndroidAPS/issues). If it exists, please confirm/comment/add information on your problem. 如果没有，请创建一个[新问题](https://github.com/nightscout/AndroidAPS/issues)并附上[您的日志文件](../GettingHelp/AccessingLogFiles.md)。
 -  **请保持耐心——我们社区成员多为热心志愿者，问题的解决往往需要用户和开发者双方投入时间与耐心。**
 
-When requesting help come prepared with the following information to help those in the community with your specific questions and problems:
-- Android phone make and model
-- Android OS version (e.g 15 or 16)
-  - Did you recently upgrade your Android OS version?
-- The version of **AAPS** you are running
-- Plain english description of the problem you are facing considering some of the following things
-   - Was it working before now?
-   - When did it work or not work?
-   - Did you make any changes to configuration or profile settings?
+请求帮助时，请准备好以下信息，以便社区成员帮助您解决具体的问题：
+- Android 手机的品牌和型号
+- Android 系统版本（例如 15 或 16）
+  - 您最近是否升级了 Android 系统版本？
+- 您正在使用的 **AAPS** 版本
+- 用简单的语言描述您遇到的问题，并考虑以下几点
+   - 之前它是否正常工作？
+   - 它什么时候正常工作，什么时候不正常？
+   - 您是否更改过配置或配置文件设置？
    - Did you pair a new Bluetooth device?
-   - Did you upgrade or install a new app?
-   - How long was it working before it stopped working?
+   - 您是否升级或安装过新的应用？
+   - 它在停止工作之前正常工作了多长时间？
