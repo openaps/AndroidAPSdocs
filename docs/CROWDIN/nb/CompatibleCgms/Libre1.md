@@ -10,12 +10,12 @@ Kontroller at senderen og appen du vil bruke, er kompatible med sensoren din.
 Noen sendere er fortsatt tilgjengelige på markedet:
 
 -   [MiaoMiao Reader](https://www.miaomiao.cool/) (versjon 1, 2 eller 3), også tilgjengelig på AliExpress.
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). Også tilgjengelig på AliExpress.
+-   Bubble / Mini / Nano fra europeiske forhandlere ([BubbleShop](https://bubbleshop.eu/)) eller, for russiske brukere, [her](https://vk.com/saharmonitor/). Også tilgjengelig på AliExpress.
 -   Atom for russiske brukere.
 
 ## 1. Bruke xDrip
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
+-   xDrip støtter Miaomiao, Blucon, Atom og LibreAlarm.
 -   Du kan trygt laste ned [den nyeste APK-filen (stabil)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk), med mindre du trenger nye funksjoner. Da bør du bruke det nyeste [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases).
 -   Følg oppsettinstruksjonene på [siden om xDrip-innstillinger](../CompatibleCgms/xDrip.md).
 -    Du trenger også OOP2 for Libre 1 US (og Libre 2 EU).
