@@ -10,15 +10,15 @@
 - Όταν κυκλοφορεί μια νέα έκδοση, η ίδια η εφαρμογή **AAPS** θα σας δείξει ένα μήνυμα (banner) για τη νέα έκδοση.
 - Η νέα έκδοση θα ανακοινωθεί επίσης στο Facebook τη στιγμή της κυκλοφορίας.
 - Μετά την κυκλοφορία, διαβάστε προσεκτικά τις [Σημειώσεις έκδοσης](ReleaseNotes.md) και λύστε τις απορίες σας με την κοινότητα στο Facebook ή στο Discord, πριν ξεκινήσετε την ενημέρωση.
-- Updating from **AAPS** 3.x? Read [What changed in AAPS v4](V4Changes.md) first: it lists the features that moved, were renamed or were removed.
-- Do not forget to [export your settings](ExportImportSettings.md). When you import them again after the update, you choose whether the pump settings are replaced too.
+- Ενημερώνετε από το **AAPS** 3.x; Διαβάστε πρώτα το [Τι άλλαξε στο AAPS v4](V4Changes.md): δείχνει τις λειτουργίες που μετακινήθηκαν, μετονομάστηκαν ή αφαιρέθηκαν.
+- Μην ξεχάσετε να [εξαγάγετε τις ρυθμίσεις σας](ExportImportSettings.md). Όταν τις εισαγάγετε ξανά μετά την ενημέρωση, επιλέγετε αν θα αντικατασταθούν και οι ρυθμίσεις της αντλίας.
 
 ## Ενημέρωση του AAPS με δημιουργία μέσω browser
 
 Έχετε ήδη κάνει build της εφαρμογής AAPS μέσω browser; Ακολουθήστε τις οδηγίες για τη μέθοδο που χρησιμοποιήσατε:
 
-- **AAPS Builder**: you build from the **Build AAPS** page of your private repository (usually named `my-aaps`) and download the app from GitHub. Follow [Updating AAPS with AAPS Builder](#aaps-builder-updates). Δεν υπάρχει fork για συγχρονισμό.
-- **Fork and preparation file**: you run the **AAPS-CI** workflow in your own copy (fork) of AndroidAPS, a repository named `AndroidAPS` in your GitHub account, and the app lands in your Google Drive. Follow [Update with a browser (fork)](./UpdateBrowserBuild.md).
+- **AAPS Builder**: κάνετε build από τη σελίδα **Build AAPS** του ιδιωτικού σας αποθετηρίου (συνήθως με όνομα `my-aaps`) και κατεβάζετε την εφαρμογή από το GitHub. Ακολουθήστε την [Ενημέρωση του AAPS με το AAPS Builder](#aaps-builder-updates). Δεν υπάρχει fork για συγχρονισμό.
+- **Fork και αρχείο προετοιμασίας**: τρέχετε το workflow **AAPS-CI** στο δικό σας αντίγραφο (fork) του AndroidAPS, ένα αποθετήριο με όνομα `AndroidAPS` στον λογαριασμό σας στο GitHub, και η εφαρμογή αποθηκεύεται στο Google Drive σας. Ακολουθήστε την [Ενημέρωση μέσω browser (fork)](./UpdateBrowserBuild.md).
 
 ## Ενημέρωση του AAPS με το Android Studio
 
@@ -30,14 +30,14 @@
 
 (Update-to-new-version-check-aaps-version-on-phone)=
 
-## After the update
+## Μετά την ενημέρωση
 
-These steps are the same for every build method. Ελέγξτε στις [Σημειώσεις έκδοσης](../Maintenance/ReleaseNotes.md) αν υπάρχουν ειδικές οδηγίες μετά την ενημέρωση.
+Αυτά τα βήματα είναι ίδια για κάθε τρόπο δημιουργίας. Ελέγξτε στις [Σημειώσεις έκδοσης](../Maintenance/ReleaseNotes.md) αν υπάρχουν ειδικές οδηγίες μετά την ενημέρωση.
 
 Αφού εγκαταστήσετε το νέο apk:
 
-- you can check the **AAPS** version on your phone by opening the **menu** (☰) on the top left and then **About** (as per the screenshot below). The current **AAPS** version can be viewed;
-- make sure you have imported your settings; and
-- please check your **AAPS** settings under **Settings** and ensure these remain accurate.
+- μπορείτε να ελέγξετε την έκδοση του **AAPS** στο τηλέφωνό σας: ανοίξτε το **μενού** (☰) πάνω αριστερά και μετά **Σχετικά** (όπως στην παρακάτω εικόνα). Μπορείτε να δείτε την τρέχουσα έκδοση του **AAPS**·
+- βεβαιωθείτε ότι έχετε εισαγάγει τις ρυθμίσεις σας· και
+- ελέγξτε τις ρυθμίσεις του **AAPS** στις **Ρυθμίσεις** και βεβαιωθείτε ότι είναι ακόμα σωστές.
 
 ![Παράθυρο «Σχετικά» με την εγκατεστημένη έκδοση του AAPS](../images/update/about_dialog_version.png)
