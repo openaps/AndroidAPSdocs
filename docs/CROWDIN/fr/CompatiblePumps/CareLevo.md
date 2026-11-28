@@ -136,7 +136,7 @@ L'injection d'insuline est arrêtée. Agissez tout de suite :
 * **Insuline faible** : il reste moins de 10 U. Désactivez le patch et changez-le.
 * **Patch expiré** : le patch est arrivé en fin de vie. Désactivez le patch et changez-le.
 * **Batterie faible** : jetez le patch et changez-le.
-* **High/Low Temperature**: move to a suitable temperature, between 40 ℉ and 99 ℉ (4.4 ℃ and 37.2 ℃).
+* **Température haute/basse** : allez dans un endroit à température adaptée, entre 40 ℉ et 99 ℉ (4.4 ℃ et 37.2 ℃).
 * **Arrêt automatique** : le patch s'est arrêté car l'alerte Arrêt automatique a été ignorée. Appuyez sur **Démarrer l'insuline** pour relancer l'injection basale.
 * **Délai de pose du patch dépassé**, **Échec de l'autodiagnostic**, **Erreur du patch**, **Occlusion** et **Erreur d'insertion de l'aiguille** : désactivez le patch et changez-le.
 
