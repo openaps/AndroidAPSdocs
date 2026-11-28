@@ -182,7 +182,7 @@ Când ați terminat, apăsați „**URMĂTOR**” pentru a trece la ecranul urm�
 
 This screen is only shown when **AAPS** finds settings exported earlier in the **AAPS** directory ("Stored settings found"), for example when you reinstall the app or move to a new phone.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Pentru a restaura configurația anterioară, apăsați „**Importați setări**” — vedeți [Exportarea și importarea setărilor](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - To start with a new configuration, press "**NEXT**" and continue with the Wizard.
 
 ![Importați setările](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Press "**Nightscout URL**" and enter your personal Nightscout server address (th
 
 Press "**Nightscout access token**" and enter the access token for your Nightscout server. Fără acest jeton, accesul nu va funcționa. Dacă nu îl aveți încă, consultați documentația pentru configurarea serverului de raportare.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Lăsați „**Utilizați websockets**” activat, pentru comunicarea în timp real cu Nightscout. Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane.
 
 Celelalte secțiuni pot rămâne deocamdată la valorile implicite. They are described here so you know where to find them later:
 
