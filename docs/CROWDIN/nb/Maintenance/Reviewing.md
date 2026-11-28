@@ -73,7 +73,7 @@ HbA1c: et estimat av den resulterende glykerte hemoglobinen, basert på gjennoms
 
 - **Diagrammet**: én dag fra midnatt til midnatt. Linjen er **Median** (halvparten av målingene dine på det klokkeslettet var lavere, halvparten høyere). Rundt den viser ett bånd den midterste halvparten av målingene dine (**25–75%**), og et bredere bånd de fleste av dem (**10–90%**). Et smalt bånd betyr at glukosen din er lik fra dag til dag på det klokkeslettet. Stiplede linjer markerer **Lav verdi**, 140 mg/dL (7,8 mmol/L) og **Høy verdi**.
 - **Glykemisk oversikt**: tiden i målområdet ditt, i det snevre målområdet (70–140 mg/dL eller 3,9–7,8 mmol/L), over målområdet og under det, deretter **Gjennomsnitt** og **Median** for glukosen. Målområdet ditt er **Lav verdi** og **Høy verdi** som er satt under [Område for visualisering](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Som HbA1c ovenfor stemmer de ikke nødvendigvis med HbA1c-målinger i blodet.
+- **eA1c** og **GMI**: to estimater av HbA1c beregnet fra CGM-målingene dine, vist i % med den samme verdien i mmol/mol under. Som HbA1c ovenfor stemmer de ikke nødvendigvis med HbA1c-målinger i blodet.
 - **SD** (standardavvik) og **CV** (variasjonskoeffisient): hvor mye glukosen din varierer. En lavere verdi betyr jevnere glukose.
 - **Dager**: hvor mange dager med CGM-data som ble brukt.
 
@@ -90,7 +90,7 @@ Under AGP tegner kortet **Glukosepentagon (CGP)** fem mål for glukosen din de s
 - **Rå TDD** / **Renset TDD**: velg den totale daglige dosen slik den ble gitt, eller TDD minus insulin for karbohydrater.
 - **Syklusforskyvning**: flytter starten på syklusen (0 til 27 dager).
 
-![Statistics: the Cycle tab with the TDD Cycle Pattern](../images/Maintenance/statistics_cycle.png)
+![Statistikk: Syklus-fanen med TDD-syklusmønster](../images/Maintenance/statistics_cycle.png)
 
 Det trengs minst 56 dager med data (2 sykluser). Med mindre data viser kortet **Ikke nok data (trenger minst 56 dager for 2 sykluser)**. Mønsteret beregnes bare når du åpner fanen **Syklus**, fordi det leser 168 dager med data.
 
