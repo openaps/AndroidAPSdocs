@@ -11,7 +11,7 @@
 
 ```{admonition} Which devices can run AAPSClient?
 :class: note
-From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. See the [table of downloads by device](#aapsclient-platforms).
+Από την έκδοση 4 του **AAPS**, το **AAPSClient** λειτουργεί σε τηλέφωνα και tablet Android, σε ρολόγια Wear OS και σε υπολογιστές (Windows, Mac και Linux). Για iPhone δεν υπάρχει έτοιμο αρχείο για λήψη: δημιουργείτε την εφαρμογή μόνοι σας. Δείτε τον [πίνακα με τα αρχεία λήψης ανά συσκευή](#aapsclient-platforms).
 ```
 
 ```{contents} Table of contents
@@ -36,38 +36,38 @@ From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on W
 (aapsclient-platforms)=
 ## Πώς να αποκτήσετε την εφαρμογή
 
-All the ready-made files are in the *Assets* list of the latest release on [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (click *Assets* at the bottom of the release to expand it). In the table, *x.y.z* stands for the version number. Choose the file that matches your device:
+Όλα τα έτοιμα αρχεία είναι στη λίστα *Assets* της πιο νέας έκδοσης στο [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (πατήστε *Assets* στο κάτω μέρος της έκδοσης για να ανοίξει η λίστα). Στον πίνακα, το *x.y.z* σημαίνει τον αριθμό της έκδοσης. Επιλέξτε το αρχείο που ταιριάζει στη συσκευή σας:
 
-| Device                  | File to download                    | Σημειώσεις                                                                                                                                                                                   |
-| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Install it like the main app: see [Download and installation of AAPSClient](#RemoteControl_aapsclient) and [Transferring and installing](../SettingUpAaps/TransferringAndInstallingAaps.md). |
-| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Goes with the AAPSClient app on the phone. See [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md).                                                                                          |
-| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                                    |
-| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                                       |
-| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                                        |
-| iPhone                  | καμία                               | There is no App Store version and no download. You build the app yourself, see [AAPSClient on an iPhone](#aapsclient-iphone).                                                                |
+| Συσκευή                   | Αρχείο για λήψη                     | Σημειώσεις                                                                                                                                                                                         |
+| ------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Τηλέφωνο ή tablet Android | `app-aapsclient-release_x.y.z.apk`  | Εγκαταστήστε το όπως την κύρια εφαρμογή: δείτε [Λήψη και εγκατάσταση του AAPSClient](#RemoteControl_aapsclient) και [Μεταφορά και εγκατάσταση](../SettingUpAaps/TransferringAndInstallingAaps.md). |
+| Ρολόι Wear OS             | `wear-aapsclient-release_x.y.z.apk` | Πάει μαζί με την εφαρμογή AAPSClient στο τηλέφωνο. Δείτε [Έξυπνο ρολόι Wear OS](../WearOS/WearOsSmartwatch.md).                                                                                    |
+| Υπολογιστής Windows       | `AAPSClient-x.y.z.msi`              | Ανοίξτε το αρχείο για να γίνει η εγκατάσταση.                                                                                                                                                      |
+| Mac                       | `AAPSClient-x.y.z.dmg`              | Δείτε τη σημείωση για το macOS κάτω από τον πίνακα.                                                                                                                                                |
+| Linux (Debian, Ubuntu)    | `aapsclient_x.y.z_amd64.deb`        | Εγκαταστήστε το με τον διαχειριστή πακέτων σας.                                                                                                                                                    |
+| iPhone                    | καμία                               | Δεν υπάρχει έκδοση στο App Store ούτε αρχείο για λήψη. Δημιουργείτε την εφαρμογή μόνοι σας, δείτε [Το AAPSClient σε iPhone](#aapsclient-iphone).                                                   |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. It is a second client app that installs next to the first one, so one device can follow two people (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** is not in the release assets: build it yourself ([build variants](#browserbuild-variant)).
+**Παρακολουθείτε δύο άτομα;** Κάθε αρχείο παραπάνω υπάρχει και ως *aapsclient2* / *AAPSClient2*. Είναι μια δεύτερη εφαρμογή πελάτη που εγκαθίσταται δίπλα στην πρώτη, ώστε μία συσκευή να μπορεί να παρακολουθεί δύο άτομα (δείτε [Για τα AAPSClient, AAPSClient2 και AAPSClient3](#remotecontrol-aapsclient-versions)). Το **AAPSClient3** δεν υπάρχει στα αρχεία (assets) της έκδοσης: δημιουργήστε το μόνοι σας ([παραλλαγές του build](#browserbuild-variant)).
 
-**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Leave them out.
+**Αρχεία που δεν χρειάζεστε:** τα αρχεία *pumpcontrol* (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) δεν είναι πελάτης. Αγνοήστε τα.
 
-**Mac: the first start.** The app is not notarized by Apple, so macOS blocks it the first time you open it. Click *Done*, then open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*.
+**Mac: η πρώτη εκκίνηση.** Η εφαρμογή δεν είναι επικυρωμένη (notarized) από την Apple, γι' αυτό το macOS την μπλοκάρει την πρώτη φορά που την ανοίγετε. Πατήστε *Τέλος* (Done), μετά ανοίξτε *Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια* (System Settings → Privacy & Security), κάντε κύλιση προς τα κάτω και πατήστε *Άνοιγμα ούτως ή άλλως* (Open Anyway).
 
-**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. Set up **Nightscout** in the client, then on the master add the client with a **PIN** and type the 8-digit PIN in the client (**Pair with master**). See [Pairing with the master](#aapsclient-pairing-with-the-master).
+**Υπολογιστής: πώς να συνδεθείτε.** Ένας υπολογιστής δεν έχει κάμερα, οπότε ο κωδικός QR δεν μπορεί να σαρωθεί. Ρυθμίστε το **Nightscout** στον πελάτη. Μετά, στην κύρια συσκευή, προσθέστε τον πελάτη με **PIN** και γράψτε το PIN 8 ψηφίων στον πελάτη (**Σύζευξη με κύρια συσκευή**). Δείτε [Σύζευξη με την κύρια συσκευή](#aapsclient-pairing-with-the-master).
 
-**Same version everywhere.** The master and all its clients must run the same **AAPS** version. When you update the master, update the clients too.
+**Ίδια έκδοση παντού.** Η κύρια συσκευή και όλοι οι πελάτες της πρέπει να έχουν την ίδια έκδοση του **AAPS**. Όταν ενημερώνετε την κύρια συσκευή, ενημερώστε και τους πελάτες.
 
 (aapsclient-iphone)=
-### AAPSClient on an iPhone
+### Το AAPSClient σε iPhone
 
-There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
+Δεν υπάρχει **AAPSClient** στο App Store ούτε έτοιμο αρχείο για λήψη, γι' αυτό δημιουργείτε την εφαρμογή μόνοι σας:
 
-- You need a Mac with **Xcode** and an Apple developer account.
-- The project is the `ios` folder of the [AndroidAPS repository on GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
-- A build for a real iPhone is signed with your own Apple developer team. A build for the iPhone simulator does not need one.
-- There is no step-by-step guide yet. This page will be updated when there is one.
+- Χρειάζεστε έναν Mac με **Xcode** και λογαριασμό προγραμματιστή Apple (Apple developer).
+- Το project είναι ο φάκελος `ios` του [αποθετηρίου AndroidAPS στο GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
+- Ένα build για πραγματικό iPhone υπογράφεται με τη δική σας ομάδα προγραμματιστή Apple (Apple developer team). Ένα build για τον προσομοιωτή iPhone (simulator) δεν τη χρειάζεται.
+- Δεν υπάρχει ακόμα οδηγός βήμα προς βήμα. Αυτή η σελίδα θα ενημερωθεί όταν υπάρξει.
 
-The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
+Η έκδοση για iPhone κάνει σύζευξη με την κύρια συσκευή όπως και οι άλλες. Σε αντίθεση με τις εκδόσεις για υπολογιστή, το iPhone μπορεί να σαρώσει τον κωδικό QR της κύριας συσκευής με την κάμερά του.
 
 ## Πρώτη εκκίνηση: ένας συντομότερος Οδηγός εγκατάστασης
 
@@ -75,11 +75,11 @@ The iPhone version pairs with the master like the others. Unlike the computer ve
 
 1. **Καλώς ήρθατε**, **άδεια χρήσης**, **Άδειες** και **Κύριος κωδικός** — ίδια με την κύρια εφαρμογή, δείτε [Οδηγός εγκατάστασης του AAPS](../SettingUpAaps/SetupWizard.md).
 2. Ο πελάτης **δεν** ζητά **Μονάδες** ή το **χαμηλό/υψηλό σημείο**: τα παίρνει από το κύριο τηλέφωνο μόλις συνδεθεί στο Nightscout. Μπορείτε να τα δείτε αργότερα στις **Ρυθμίσεις**, όπου ένα μικρό **εικονίδιο τηλεφώνου** δείχνει ότι [συγχρονίζονται με το κύριο τηλέφωνο](#client-master-config-prefs). Μπορείτε να τα αλλάξετε μόνο όταν η κύρια συσκευή είναι προσβάσιμη.
-3. **Ρύθμιση από την κύρια συσκευή** — στην κύρια συσκευή, ανοίξτε **Διαχείριση → Εξουσιοδοτημένοι πελάτες**, προσθέστε αυτό το τηλέφωνο με **κωδικό QR** και πατήστε εδώ **Σάρωση του κωδικού QR**. Μία σάρωση ρυθμίζει το Nightscout με ένα δικό του διακριτικό για αυτό το τηλέφωνο και, αν ο κωδικός περιέχει σύζευξη, κάνει και τη σύζευξη του τηλεφώνου. Το τηλέφωνο παίρνει επίσης ως όνομα εγκατάστασης το όνομα με το οποίο προστέθηκε στην κύρια συσκευή (τα γράμματα με τόνους ή σημεία γίνονται απλά γράμματα: το «Miloš» γίνεται «Milos»). **Μετά τη σάρωση, η ρύθμιση έχει τελειώσει**: ο οδηγός κλείνει, γιατί τα επόμενα βήματα θα έδειχναν μόνο αυτό που έκανε ήδη ο κωδικός. Χωρίς κωδικό QR, παραλείψτε αυτό το βήμα. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
+3. **Ρύθμιση από την κύρια συσκευή** — στην κύρια συσκευή, ανοίξτε **Διαχείριση → Εξουσιοδοτημένοι πελάτες**, προσθέστε αυτό το τηλέφωνο με **κωδικό QR** και πατήστε εδώ **Σάρωση του κωδικού QR**. Μία σάρωση ρυθμίζει το Nightscout με ένα δικό του διακριτικό για αυτό το τηλέφωνο και, αν ο κωδικός περιέχει σύζευξη, κάνει και τη σύζευξη του τηλεφώνου. Το τηλέφωνο παίρνει επίσης ως όνομα εγκατάστασης το όνομα με το οποίο προστέθηκε στην κύρια συσκευή (τα γράμματα με τόνους ή σημεία γίνονται απλά γράμματα: το «Miloš» γίνεται «Milos»). **Μετά τη σάρωση, η ρύθμιση έχει τελειώσει**: ο οδηγός κλείνει, γιατί τα επόμενα βήματα θα έδειχναν μόνο αυτό που έκανε ήδη ο κωδικός. Χωρίς κωδικό QR, παραλείψτε αυτό το βήμα. (Όχι σε υπολογιστή: δεν έχει κάμερα, δείτε [Πώς να αποκτήσετε την εφαρμογή](#aapsclient-platforms).)
 
    ![Το βήμα Ρύθμιση από την κύρια συσκευή με το κουμπί Σάρωση του κωδικού QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Επικοινωνία** — η λίστα προσθέτων δείχνει μόνο ό,τι χρειάζεται ένας ακόλουθος (NSClientV3, xDrip+, Wear, Εξωτερικές συνοδευτικές εφαρμογές, Garmin). Αν δεν σαρώσατε κωδικό QR, ενεργοποιήστε το **NSClientV3** και εισάγετε την **ίδια Διεύθυνση Nightscout** όπως στο κύριο τηλέφωνο και ένα διακριτικό πρόσβασης (access token), με ενεργοποιημένα τα **websockets** — ακριβώς όπως περιγράφεται στο [Συγχρονισμός](#RemoteControl_aapsclient). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+4. **Επικοινωνία** — η λίστα προσθέτων δείχνει μόνο ό,τι χρειάζεται ένας ακόλουθος (NSClientV3, xDrip+, Wear, Εξωτερικές συνοδευτικές εφαρμογές, Garmin). Αν δεν σαρώσατε κωδικό QR, ενεργοποιήστε το **NSClientV3** και εισάγετε την **ίδια Διεύθυνση Nightscout** όπως στο κύριο τηλέφωνο και ένα διακριτικό πρόσβασης (access token), με ενεργοποιημένα τα **websockets** — ακριβώς όπως περιγράφεται στο [Συγχρονισμός](#RemoteControl_aapsclient). Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα.
 
    ![Το βήμα Επικοινωνία στον πελάτη](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
