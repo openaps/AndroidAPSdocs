@@ -31,27 +31,27 @@ Create an empty file named `enable_autotune` in the `extra` subfolder of your ph
 
 ![Enable Autotune](../images/Autotune/Autotune_0.png)
 
-Restart **AAPS**. Then open the **menu** (☰), select **Configuration**, then the **General** category, and tick **Autotune**. The card then shows **Settings** and **Open plugin**:
+Restart **AAPS**. Avaa sitten **valikko** (☰), valitse **Kokoonpano**, sitten **Yleiset**-luokka ja valitse **Autotune**. Kortissa näkyvät sen jälkeen **Asetukset** ja **Avaa lisäosa**:
 
 ![Autotune ticked in Configuration > General](../images/v4/Configuration/configuration_general_autotune.png)
 
 ## Autotune user interface
 
-Tap **Open plugin** on the **Autotune** card to open the Autotune screen:
+Avaa Autotune-näkymä napauttamalla **Autotune**-kortin **Avaa lisäosa**:
 
 ![Autotune screen with the profile, the number of days of data and a warning about the selected profile](../images/Autotune/Autotune_1b.png)
 
 - You can select in the Profile dropdown menu the input profile you want to tune (by default your current active profile is selected)
-  - Note: each time you select a new profile, previous results will be removed and the **Number of days of data** will be set to its default value
-- Then **Number of days of data** (called **Tune days** in older versions) is to select the number of days used in calculation to tune your profile. The minimum value is 1 day and the maximum value 30 days. This number should not be too small to get correct iterative and smooth results (above 7 days for each calculation)
-  - Note: each time you change the **Number of days of data**, previous results will be removed
+  - Huomautus: aina kun valitset uuden profiilin, aiemmat tulokset poistetaan ja **Tietojen päivien määrä** palautetaan oletusarvoonsa
+- Kohdassa **Tietojen päivien määrä** (vanhemmissa versioissa **Tune days**) valitaan, montako päivää laskennassa käytetään profiilisi hienosäätöön. The minimum value is 1 day and the maximum value 30 days. This number should not be too small to get correct iterative and smooth results (above 7 days for each calculation)
+  - Huomautus: aina kun muutat **Tietojen päivien määrä** -arvoa, aiemmat tulokset poistetaan
 - Last Run is a link that recover your latest valid calculation. If you didn't launch Autotune on current day, or if previous results was removed with a modification of calculation parameter above, then you can recover parameters and results of the latest successful run.
 - Warning show you for example some information about selected profile (if you have several IC values or several ISF values)
   - Note: Autotune calculation works with only a single IC and a single ISF value. There is currently no existing Autotune algorithm to tune a circadian IC or circadian ISF. If your input profile  has several values, you can see in warning section the average value taken into account to tune your profile.
 - Check Input Profile button open the Profile Viewer to allow you a quick verification of your profile (Units, IC, ISF, basal and target)
   - Note: Autotune will only tune your IC (single value), ISF (single value) and basal (with circadian variation). Units and target will remain unchanged in output profile.
 
-- "Run Autotune" will launch Autotune calculation with selected profile and the selected number of days of data
+- ”Suorita Autotune” käynnistää Autotune-laskennan valitulla profiililla ja valitulla datapäivien määrällä
   - Note: Autotune calculation can take a long time. Once launched, you can switch to another view (home, ...) and come back later in Autotune plugin to see results
 
   ![Autotune Run start](../images/Autotune/Autotune_2b.png)
@@ -62,46 +62,46 @@ Tap **Open plugin** on the **Autotune** card to open the Autotune screen:
 
   ![Autotune during run](../images/Autotune/Autotune_3b.png)
 
-- When Autotune calculation is finished, you will see the result (Tuned profile) and four buttons below.
+- Kun Autotune-laskenta on valmis, näet tuloksen (hienosäädetty profiili ”Säädetty”) ja sen alla neljä painiketta.
 
   ![Autotune Result](../images/Autotune/Autotune_4b.png)
 
-- It's important to always compare input profile (column "Profile"), output profile (column "Tuned") and the percentage of variation for each value (Column "%").
+- On tärkeää verrata aina syöteprofiilia (sarake ”Profiili”), tulosprofiilia (sarake ”Säädetty”) ja kunkin arvon muutosprosenttia (sarake ”%”).
 
-- For basal rates, you also have the number of "missing days". You have missing days when Autotune don't have enough data categorized as "Basal" to tune basal rate for this period (for example after each meal when you have carbs absorption). This number should be as low as possible especially when basal is important (for example during the night or at the end of the afternoon)
+- For basal rates, you also have the number of "missing days". Puuttuvia päiviä syntyy, kun Autotunella ei ole tarpeeksi ”Basaali”-luokiteltua dataa basaalitason hienosäätöön kyseiselle jaksolle (esimerkiksi jokaisen aterian jälkeen, kun hiilihydraatit imeytyvät). This number should be as low as possible especially when basal is important (for example during the night or at the end of the afternoon)
 
-- The "Compare profiles" button open the profile comparator view. Input profile is in blue, and output profile (named "Tuned") is in red.
+- ”Vertaa profiileja” -painike avaa profiilien vertailunäkymän. Syöteprofiili on sininen ja tulosprofiili (nimeltään ”Säädetty”) punainen.
 
   - Note: in the example below input profile has circadian variation for IC and ISF, but output calculated profile has a single value. If it's important for you to get a circadian output profile see [Circadian IC or ISF profile](#autotune-circadian-ic-or-isf-profile) below.
 
   ![Autotune Compare profiles](../images/Autotune/Autotune_5.png)
 
-- If you trust results (low percentage of variation between input profile and output profile), you can click on "Activate profile" button and then click on OK to validated.
+- Jos luotat tuloksiin (syöte- ja tulosprofiilin välinen muutosprosentti on pieni), voit napsauttaa ”Aktivoi profiili” -painiketta ja vahvistaa napsauttamalla OK.
 
-  - "Activate profile" will automatically create a new profile "Tuned" in your profile list (**Manage → Profile**).
-  - If you already have a profile named "Tuned" in **Manage → Profile**, then this profile will be updated with calculated Autotune profile before the activation
+  - ”Aktivoi profiili” luo automaattisesti profiililistaasi (**Hallinta → Profiili**) uuden profiilin ”Säädetty”.
+  - Jos kohdassa **Hallinta → Profiili** on jo profiili nimeltä ”Säädetty”, tämä profiili päivitetään lasketulla Autotune-profiililla ennen aktivointia
 
   ![Autotune Activate profile](../images/Autotune/Autotune_6.png)
 
-- If you think Tuned profile must be adjusted (for example if you think some variation are too important), then you can click on "Copy to local profile" button
+- Jos mielestäsi ”Säädetty”-profiilia on säädettävä (esimerkiksi jos jotkin muutokset ovat mielestäsi liian suuria), voit napsauttaa ”Kopioi paikalliseksi profiiliksi” -painiketta
 
-  - A new profile with the prefix "Tuned" and the date and time of the run will be created in **Manage → Profile**
+  - Kohtaan **Hallinta → Profiili** luodaan uusi profiili, jonka nimessä on etuliite ”Säädetty” sekä ajon päivämäärä ja kellonaika
 
   ![Autotune Copy to local profile](../images/Autotune/Autotune_7.png)
 
-- You can then edit the Tuned profile: open **Manage** > **Profile**, swipe to the card named "Tuned" with the date and time of the run, and tap the **Edit** (pencil) button
+- Voit sen jälkeen muokata ”Säädetty”-profiilia: avaa **Hallinta** > **Profiili**, pyyhkäise korttiin, jonka nimi on ”Säädetty” ja ajon päivämäärä ja kellonaika, ja napauta **Muokkaa**-painiketta (kynä)
 
   - the values in the profile will be rounded in the user interface to your pump capabilities
 
   ![Autotune local profile update](../images/Autotune/Autotune_8.png)
 
-- If you want to replace your input profile with Autotune result, click on "Update input profile" button and validate the Popup with OK
+- Jos haluat korvata syöteprofiilisi Autotunen tuloksella, napsauta ”Päivitä lähtöprofiili” -painiketta ja vahvista ponnahdusikkuna valitsemalla OK
 
-  - Note: if you click on "Activate profile" after "Update input profile", then you will activate your updated profile and not the default "Tuned" profile.
+  - Huomautus: jos napsautat ”Aktivoi profiili” ”Päivitä lähtöprofiili” -toiminnon jälkeen, aktivoit päivitetyn profiilisi etkä oletusarvoista ”Säädetty”-profiilia.
 
   ![Autotune Update input profile](../images/Autotune/Autotune_9.png)
 
-- If you have updated your input profile, then the "Update input profile" button is replaced by "Revert input profile" button (see screenshot below). You can that way immediately see if your current input profile in **Manage → Profile** already includes the result of last run or not. You also have the possibility to recover your input profile without autotune result with this button
+- Jos olet päivittänyt syöteprofiilisi, ”Päivitä lähtöprofiili” -painikkeen tilalle tulee ”Palauta lähtöprofiili” -painike (katso kuvakaappaus alla). Näin näet heti, sisältääkö nykyinen syöteprofiilisi kohdassa **Hallinta → Profiili** jo viimeisimmän ajon tuloksen vai ei. You also have the possibility to recover your input profile without autotune result with this button
 
   ![Autotune Update input profile](../images/Autotune/Autotune_10.png)
 
@@ -117,21 +117,21 @@ Tap **Open plugin** on the **Autotune** card to open the Autotune screen:
 
 ```{admonition} Only DEV
 :class: note
-The **Auto switch profile** feature is only available in Dev/Engineering mode.
+**Vaihda profiili automaattisesti** -toiminto on käytettävissä vain Dev/Engineering-tilassa.
 ```
 
-- **Auto switch profile** (default Off): see [Run Autotune with an automation rule](#autotune-run-autotune-with-an-automation-rule) below. If you change this setting to On, the input profile will automatically be updated by the Tuned profile, and it will be activated.
-  - **Be Careful, you must trust and verify during several following days, that after an update and activation of Tuned profile without modification, it improves your loop**
+- **Vaihda profiili automaattisesti** (oletuksena pois): katso alempaa kohta [Autotunen ajaminen automaatiosäännöllä](#autotune-run-autotune-with-an-automation-rule). Jos kytket tämän asetuksen päälle, syöteprofiili päivitetään automaattisesti ”Säädetty”-profiililla ja se aktivoidaan.
+  - **Ole varovainen: sinun on varmistettava ja tarkistettava useiden seuraavien päivien ajan, että ”Säädetty”-profiilin päivitys ja aktivointi ilman muutoksia parantaa looppiasi**
 
-- **Categorize UAM as basal** (default Off): This setting is for the users using AAPS without any carbs entered (Full UAM). It will prevent (when Off) to categorize UAM as basal.
+- **Luokittele UAM basaaliksi** (oletuksena pois): Tämä asetus on tarkoitettu käyttäjille, jotka käyttävät AAPS:ää syöttämättä lainkaan hiilihydraatteja (Full UAM). It will prevent (when Off) to categorize UAM as basal.
   - Note: if you have at least one hour of Carbs absorption detected during one day, then all data categorized as "UAM" will be categorized as basal, whatever this setting (On or Off)
-- **Default tune days** (default 5): You can define the default value with this setting. Each time you select a new profile in the Autotune plugin, the **Number of days of data** will be replaced by this default value
+- **Säätöpäivien oletusmäärä** (oletus 5): Tällä asetuksella voit määrittää oletusarvon. Aina kun valitset Autotune-lisäosassa uuden profiilin, **Tietojen päivien määrä** korvataan tällä oletusarvolla
 - **Use circadian IC/ISF** (default Off): see [Circadian IC or ISF profile](#autotune-circadian-ic-or-isf-profile) below.
 
 (autotune-other-settings)=
 ### Other settings
 
-- Autotune also uses Max autosens ratio and Min autosens ratio to limit variation. You can see and adjust these values in [**Settings** > **Absorption settings** > **Advanced Settings**](../SettingUpAaps/Preferences.md) (**Autosens max** and **Autosens min**).
+- Autotune also uses Max autosens ratio and Min autosens ratio to limit variation. Näet ja voit säätää näitä arvoja kohdassa [**Asetukset** > **Imeytymisasetukset** > **Lisäasetukset**](../SettingUpAaps/Preferences.md) (**Autosens max** ja **Autosens min**).
 
   ![Autosens max and Autosens min in the advanced absorption settings](../images/preferences/settings_absorption_advanced.png)
 
@@ -147,7 +147,7 @@ The **Auto switch profile** feature is only available in Dev/Engineering mode.
 
   - Note that Autotune calculation will always be done with a single value, and circadian variation will not be tuned by Autotune. This setting only apply average variation calculated for IC and/or ISF on your circadian values
 
-- See on screenshot below Tuned profile with Apply average variation Off (on the left) and On (on the right)
+- Alla olevassa kuvakaappauksessa näkyy ”Säädetty”-profiili, kun Apply average variation on Off (vasemmalla) ja On (oikealla)
 
   ![Autotune default screen](../images/Autotune/Autotune_13.png)
 
@@ -155,9 +155,9 @@ The **Auto switch profile** feature is only available in Dev/Engineering mode.
 
 ### Tune specific days of the week
 
-- If you tap the **eye** icon on the right of the **Number of days of data** field, you will see the day selection. You can specify which day of the week should be included in Autotune calculation (in screenshot below you can see an example for "working days" with Saturday and Sunday removed from autotune calculation)
-  - If the number of days included in Autotune calculation is lower than the **Number of days of data**, then you will see how many days will be included on the right of the days selector (10 days in the example below)
-  - This setting gives good results only if the number of remaining days is not too small (for example if you Tune a specific profile for week end days with only Sunday and Saturday selected, you should set **Number of days of data** to at least 21 or 28 to have 6 or 8 days included in Autotune calculation)
+- Jos napautat **Tietojen päivien määrä** -kentän oikealla puolella olevaa **silmä**-kuvaketta, näet päivien valinnan. You can specify which day of the week should be included in Autotune calculation (in screenshot below you can see an example for "working days" with Saturday and Sunday removed from autotune calculation)
+  - Jos Autotune-laskentaan otettujen päivien määrä on pienempi kuin **Tietojen päivien määrä**, näet päivävalitsimen oikealla puolella, montako päivää laskentaan otetaan mukaan (alla olevassa esimerkissä 10 päivää)
+  - Tämä asetus antaa hyviä tuloksia vain, jos jäljelle jääviä päiviä ei ole liian vähän (esimerkiksi jos hienosäädät viikonloppupäivien profiilia ja valittuina ovat vain sunnuntai ja lauantai, aseta **Tietojen päivien määrä** vähintään arvoon 21 tai 28, jotta Autotune-laskentaan tulee mukaan 6 tai 8 päivää)
 
   ![Autotune default screen](../images/Autotune/Autotune_14b.png)
 
@@ -173,7 +173,7 @@ The **Auto switch profile** feature is only available in Dev/Engineering mode.
 
 ```{admonition} Only DEV
 :class: note
-The **Auto switch profile** feature is only available in Dev/Engineering mode.
+**Vaihda profiili automaattisesti** -toiminto on käytettävissä vain Dev/Engineering-tilassa.
 ```
 
 First step is to define correct trigger for an automation rule with Autotune:
@@ -188,19 +188,19 @@ Note: for more information on how to set an automation rule, see [here](../Daily
 
   ![Autotune default screen](../images/Autotune/Autotune_17.png)
 
-- Then you can select the **Run Autotune** action (in the **Loop & insulin** group)
+- Sen jälkeen voit valita **Suorita Autotune** -toiminnon (ryhmässä **Loop & insuliini**)
 
   ![Autotune default screen](../images/Autotune/Autotune_18.png)
 
-- You can then adjust the parameters of the action for your run. In a new action, **Select profile to tune** shows the first profile of your local profile list, the **Tune days** field is empty and all days are selected. Choose the profile to tune and enter the number of **Tune days** (1 to 30).
+- You can then adjust the parameters of the action for your run. Uudessa toiminnossa **Valitse säädettävä profiili** näyttää paikallisen profiililistasi ensimmäisen profiilin, **Säätöpäivät** -kenttä on tyhjä ja kaikki päivät ovat valittuina. Valitse säädettävä profiili ja syötä päivien määrä kenttään **Säätöpäivät** (1–30).
 
   ![Autotune default screen](../images/Autotune/Autotune_19b.png)
 
-- After a few days, if you fully trust Autotune results and percentage of modification is low, you can modify [Autotune settings](#autotune-plugin-settings) "**Auto switch profile**" to enabled to automatically update and activate profile tuned after calculation.
+- Jos muutaman päivän jälkeen luotat täysin Autotunen tuloksiin ja muutosprosentti on pieni, voit ottaa [Autotunen asetuksissa](#autotune-plugin-settings) käyttöön asetuksen ”**Vaihda profiili automaattisesti**”, jolloin hienosäädetty profiili päivitetään ja aktivoidaan automaattisesti laskennan jälkeen.
 
 Note: if you want to automatically tune profiles for specific days of the week (for example a profile for "Weekend days" and another one for "Working days"), then create one rule for each profile, select the same days in Trigger and in Autotune Action, Tune days must be high enough to be sure tuning will be done with at least 6 or 8 days, and don't forget to select time after 4AM in trigger...
 
-- See below an example of rule that runs every working day (Monday to Friday) at 04:00 and tunes the profile "Normal" with 14 **Tune days**, working days only (so only 10 days are included in the Autotune calculation).
+- Alla on esimerkki säännöstä, joka ajetaan jokaisena arkipäivänä (maanantaista perjantaihin) klo 04.00 ja joka säätää profiilia ”Normal” arvolla 14 kentässä **Säätöpäivät**, vain arkipäivät (joten Autotune-laskentaan otetaan mukaan vain 10 päivää).
 
   ![Autotune default screen](../images/Autotune/Autotune_20b.png)
 
