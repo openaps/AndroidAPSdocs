@@ -13,35 +13,35 @@ eCarbs are carbs that are split up over several hours. For standard meals with m
 
 ## Mechanics of using eCarbs
 
-To enter eCarbs, open the **Carbs** dialog (**Treatments** → **Carbs**), enter the total carbs, set a **Duration**, and optionally shift the start with **Carb time** (*numbers below are just examples, you will need to try your own values to arrive at satisfactory glucose response for your use-cases*):
+Syötä eCarbs avaamalla **Hiilihydraatit**-valintaikkuna (**Hoidot** → **Hiilihydraatit**), syötä hiilihydraattien kokonaismäärä, aseta **Kesto** ja siirrä halutessasi alkua asetuksella **Hiilihydraattien aika** (*alla olevat luvut ovat vain esimerkkejä; sinun on kokeiltava omia arvojasi, jotta saat tilanteisiisi sopivan glukoosivasteen*):
 
 ![Enter carbs](../images/eCarbs_Dialog.png)
 
-The eCarbs on the main screen: the number in brackets in the **COB** field shows the carbs still to come, and the **COB** graph shows each future eCarbs entry as an orange marker. If you don't see a **COB** graph, add one with **Add graph** below the graphs (see [AAPS screens](../DailyLifeWithAaps/AapsScreens.md)).
+eCarbs päänäkymässä: **COB**-kentän sulkeissa oleva luku näyttää vielä tulossa olevat hiilihydraatit, ja **COB**-kuvaaja näyttää jokaisen tulevan eCarbs-merkinnän oranssina merkkinä. Jos **COB**-kuvaajaa ei näy, lisää se kuvaajien alla olevalla painikkeella **Lisää kuvaaja** (katso [AAPS:n näkymät](../DailyLifeWithAaps/AapsScreens.md)).
 
 ![eCarbs in the COB field and on the COB graph](../images/eCarbs_Graph.png)
 
 (AapsScreens-carbs-type)=
-## Carbs type in the Bolus wizard: bread, cake or pizza
+## Hiilihydraattien tyyppi boluslaskurissa: Leipä, Kakku tai Pizza
 
-In the [Bolus wizard](#aaps-screens-bolus-wizard), three buttons below the **Carbs** field let you choose how fast your meal is absorbed. Pick one before you confirm. Depending on the type, **AAPS** takes a part of the carbs you typed as normal carbs, and adds [extended carbs ("eCarbs")](#Extended-Carbs-extended-carbs-ecarbs) later for slow, rich meals. Press the **(i)** icon next to the buttons to see the typical foods for the selected type and what it does to your carbs.
+[Boluslaskuri](#aaps-screens-bolus-wizard)-näkymässä **Hiilihydraatit**-kentän alla olevilla kolmella painikkeella valitset, kuinka nopeasti ateriasi imeytyy. Pick one before you confirm. Depending on the type, **AAPS** takes a part of the carbs you typed as normal carbs, and adds [extended carbs ("eCarbs")](#Extended-Carbs-extended-carbs-ecarbs) later for slow, rich meals. Press the **(i)** icon next to the buttons to see the typical foods for the selected type and what it does to your carbs.
 
-| Type                | Typical foods (examples from the app)                                                                | Carbs now, used for the bolus | eCarbs added                                         |
-| ------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
-| **Bread** (default) | Bread, savory pastries, yogurt, fruit, potatoes, rice, oatmeal, vegetables                           | 100 %                         | None                                                 |
-| **Cake**            | Dumplings, pasta, Asian dishes rich in carbs and fats, sweet and yeast pastries, cereals, honey, jam | 90 %                          | 20 %, starting 60 minutes later, spread over 2 hours |
-| **Pizza**           | Lasagna, pizza, hamburgers, fries, baked potatoes, chips                                             | 80 %                          | 35 %, starting 60 minutes later, spread over 3 hours |
+| Type               | Typical foods (examples from the app)                                                                | Carbs now, used for the bolus | eCarbs added                                         |
+| ------------------ | ---------------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
+| **Leipä** (oletus) | Bread, savory pastries, yogurt, fruit, potatoes, rice, oatmeal, vegetables                           | 100 %                         | None                                                 |
+| **Cake**           | Dumplings, pasta, Asian dishes rich in carbs and fats, sweet and yeast pastries, cereals, honey, jam | 90 %                          | 20 %, starting 60 minutes later, spread over 2 hours |
+| **Pizza**          | Lasagna, pizza, hamburgers, fries, baked potatoes, chips                                             | 80 %                          | 35 %, starting 60 minutes later, spread over 3 hours |
 
 **Example**: you type 100 g and choose **Pizza**. The bolus is calculated for 80 g, recorded now. 35 g of eCarbs start 1 hour later and are spread over 3 hours.
 
 Good to know:
-* This is not a simple split: with **Cake** and **Pizza**, the carbs recorded add up to **more than you typed** (110 % and 115 %). The extra is only in the eCarbs.
+* Tämä ei ole pelkkä jako: **Kakku**- ja **Pizza**-tyypeillä kirjattujen hiilihydraattien summa on **enemmän kuin syötit** (110 % ja 115 %). The extra is only in the eCarbs.
 * The bolus only covers the carbs taken now. **AAPS** does not bolus up front for the eCarbs: the loop takes them into account once they start, like any other [eCarbs](#Extended-Carbs-extended-carbs-ecarbs).
-* If you set a **Carb time**, the eCarbs start 60 minutes after that time.
+* Jos asetat **Hiilihydraattien aika** -ajan, eCarbs alkavat 60 minuuttia sen jälkeen.
 * The confirmation dialog shows the eCarbs on their own line, _e.g._ "eCarbs 35g / 3h (+60min)".
 * Grams are rounded down to whole numbers.
 * The percentages, delays and durations are fixed; they can't be changed in the settings.
-* The choice is not remembered: the wizard opens on **Bread** every time.
+* Valintaa ei muisteta: boluslaskuri avautuu joka kerta valinnalla **Leipä**.
 
 ______________________________________________________________________
 
@@ -51,13 +51,13 @@ ______________________________________________________________________
 
 ## Recommended setup, example scenario, and important notes
 
-The recommended setup is to use the OpenAPS SMB APS plugin, with SMBs enabled as well as the *Enable SMB with COB* preference being enabled.
+Suositeltu asetus on käyttää OpenAPS SMB -algoritmilisäosaa niin, että SMB:t ovat käytössä ja myös asetus *Ota SMB käyttöön COB:n aikana* on päällä.
 
-A scenario e.g. for a Pizza might be to give a (partial) bolus up front via the *Bolus wizard* and then use the *Carbs* dialog to enter the remaining carbs for a duration of 4-6 hours, starting after 1 or 2 hours.
+Esimerkiksi pizzan kanssa voit antaa (osittaisen) boluksen heti *boluslaskurilla* ja syöttää sitten loput hiilihydraatit *Hiilihydraatit*-valintaikkunassa 4–6 tunnin kestolla niin, että ne alkavat 1 tai 2 tunnin kuluttua.
 
-For a quicker start, the *Bolus wizard* can add eCarbs for you: choose the [carbs type](#AapsScreens-carbs-type) **Cake** or **Pizza** below the **Carbs** field (see above). The amounts and timing are fixed, so use the *Carbs* dialog instead if you want other values.
+Nopeampaa aloitusta varten *Boluslaskuri* voi lisätä eCarbs puolestasi: valitse **Hiilihydraatit**-kentän alta [hiilihydraattien tyypiksi](#AapsScreens-carbs-type) **Kakku** tai **Pizza** (katso yllä). Määrät ja ajoitus ovat kiinteitä, joten käytä sen sijaan *Hiilihydraatit*-valintaikkunaa, jos haluat muita arvoja.
 
-**Important notes:** You'll need to try out and see which concrete values work for you of course. You might also carefully adjust the setting *max minutes of basal to limit SMB to* to make the algorithm more or less aggressive. With low carb, high fat/protein meals it may be enough to only use eCarbs without manual boluses (see the blog post above). When eCarbs are generated, a Careportal note is also created to document all inputs, to make it easier to iterate and improve inputs.
+**Important notes:** You'll need to try out and see which concrete values work for you of course. Voit myös varovasti säätää asetusta *Basaalin enimmäisminuutit SMB:n rajoittamiseen*, jotta algoritmi toimii aggressiivisemmin tai varovaisemmin. With low carb, high fat/protein meals it may be enough to only use eCarbs without manual boluses (see the blog post above). When eCarbs are generated, a Careportal note is also created to document all inputs, to make it easier to iterate and improve inputs.
 
 (extended-bolus-and-why-they-wont-work-in-closed-loop-environment)=
 ## Extended boluses and why they don't work in a closed-loop environment
@@ -69,23 +69,23 @@ As mentioned above extended or multiwave boluses do not really work in a closed 
 
 Some people were asking for an option to use extended bolus in AAPS anyway as they wanted to treat special foods the way they are used to.
 
-That's why **AAPS** offers an extended bolus for users of Dana and Insight pumps: open **Manage** and select **Extended Bolus**.
+Siksi **AAPS** tarjoaa jatketun boluksen Dana- ja Insight-pumppujen käyttäjille: avaa **Hallinta** ja valitse **Jatkettu bolus**.
 
 **AAPS** first warns you that the closed loop will be stopped while the extended bolus runs. Tap **OK** to continue:
 
 ![Warning: extended bolus stops closed loop mode](../images/extended_bolus_stops_loop.png)
 
-Enter the **Insulin** amount and the **Duration**, then tap the confirm button at the bottom and **OK**:
+Syötä **Insuliini**-määrä ja **Kesto**, napauta sitten alareunan vahvistuspainiketta ja **OK**:
 
 ![Extended bolus dialog with 2 U over 60 minutes](../images/extended_bolus_dialog.png)
 
 On the Insight pump, the extended bolus is *not available* if [TBR emulation](#Accu-Chek-Insight-Pump-settings-in-aaps) is used.
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the loop icon on the main screen changes), and closed loop is switched on again automatically when the extended bolus ends:
+Jatketun boluksen aikana loop toimii **Open Loop** -tilassa (päänäkymän loop-kuvake muuttuu), ja closed loop kytketään automaattisesti takaisin päälle, kun jatkettu bolus päättyy:
 
-![Open Loop icon on the main screen while an extended bolus is running](../images/extended_bolus_main_screen.png)
+![Open Loop -kuvake päänäkymässä jatketun boluksen aikana](../images/extended_bolus_main_screen.png)
 
-The **Manage** menu shows a **Cancel** button with the rate and the elapsed / total time (for example **Cancel 2.00 U/h 1/60'**). Tap it to stop the extended bolus early:
+**Hallinta**-valikossa näkyy **Peruuta**-painike, jossa on annosnopeus ja kulunut / kokonaisaika (esimerkiksi **Cancel 2.00 U/h 1/60'**). Tap it to stop the extended bolus early:
 
 ![Cancel button of a running extended bolus in the Manage menu](../images/extended_bolus_running_manage.png)
 
