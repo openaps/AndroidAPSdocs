@@ -1,6 +1,6 @@
 # Your AAPS profile
 
-Your **AAPS Profile** is a set of four key parameters which define how **AAPS** should deliver insulin in response to your sensor glucose levels. These are the main parameters **AAPS** is built upon. As you progress through the **Objectives**, you will unlock additional modifiable parameters (like SMB settings), but the performance of these features rely on your underlying **Profile** being correct. The **Profile** incorporates:
+Your **AAPS Profile** is a set of four key parameters which define how **AAPS** should deliver insulin in response to your sensor glucose levels. These are the main parameters **AAPS** is built upon. Kun etenet **tehtävissä**, saat käyttöön lisää muokattavia parametreja (kuten SMB-asetukset), mutta näiden ominaisuuksien toimivuus riippuu siitä, että perustana oleva **profiilisi** on oikein. The **Profile** incorporates:
 * [glucose targets](#profile-glucose-targets),
 * [basal rates](#your-aaps-profile-basal-rates) (BR),
 * [insulin sensitivity factors](#your-aaps-profile-insulin-sensitivity-factor) (ISF) and
@@ -8,7 +8,7 @@ Your **AAPS Profile** is a set of four key parameters which define how **AAPS** 
 
 ```{admonition} Where did DIA go?
 :class: note
-The **duration of insulin action (DIA)** is no longer part of your **Profile**. It is set per insulin instead — see [Manage → Insulin settings](#Config-Builder-insulin-dia).
+The **duration of insulin action (DIA)** is no longer part of your **Profile**. Se asetetaan sen sijaan insuliinikohtaisesti – katso [Hallinta → Insuliiniasetukset](#Config-Builder-insulin-dia).
 ```
 
 As part of **AAPS**’ management, users should continually assess and scrutinize the accuracy of their **Profile** settings. It is recommended to take the settings in the order they are presented here. Aim to get one setting right before changing another. Work in small steps rather than making large changes at once. Don't forget to activate the new profile after each change. Regularly [back up your **Profile**](#YourAapsProfile_Profile-backup) settings by exporting your settings.
@@ -59,7 +59,7 @@ The **figure below** shows an example of how the target can be set in an **AAPS*
 
 **BG** targets are set according to your personal preferences and requirements. For example, if you are concerned about hypos at night, you may set your target slightly higher at 117 mg/dL (6.5 mmol/L) from 9 pm - 7am. If you want to make sure you have plenty of insulin on board (IOB) in the morning before bolusing for breakfast, you may set a lower target of 81 mg/dL (4.5 mmol/L) from 7 am - 8 am.
 
-When In [Open Loop](#KeyAapsFeatures-OpenLoop), especially when progressing through [the first objectives](../SettingUpAaps/CompletingTheObjectives.md), using a wide range target can be a good option while you are learning how **AAPS** behaves and adjusting your **Profile**.<br/> When In [Closed Loop](#KeyAapsFeatures-ClosedLoop) (starting at **[Objective 6](#objectives-objective6)**), it is recommended to reduce the range until you have a single target for each time of the day (_Low_ target = _High_ target), to make sure that **AAPS** reacts promptly to **BG** fluctuations.
+Kun käytät [Open Loop](#KeyAapsFeatures-OpenLoop) -tilaa, erityisesti edetessäsi [ensimmäisissä tehtävissä](../SettingUpAaps/CompletingTheObjectives.md), laaja tavoitealue voi olla hyvä vaihtoehto, kun opettelet, miten **AAPS** toimii, ja säädät **profiiliasi**.<br/> Kun käytät [Closed Loop](#KeyAapsFeatures-ClosedLoop) -tilaa (alkaen **[tehtävästä 6](#objectives-objective6)**), aluetta suositellaan kavennettavaksi, kunnes sinulla on jokaiselle vuorokaudenajalle yksi tavoite (_alaraja_ = _yläraja_). Näin **AAPS** reagoi nopeasti **verensokerin** vaihteluihin.
 
 (your-aaps-profile-basal-rates)=
 
@@ -95,7 +95,7 @@ Setting your basal rates right is done by trial and error, and should be done in
 
 There are basal testing methods which usually entails observing your basal rates and insulin needs during an <u>intermittent</u> fasting over a 24-hour period. Although you need to test your basal rates for the whole day, it is not recommended to fast during 24h straight. This is because the body triggers mechanisms such as hormones to compensate. A recommended way is to fast over 3 different days for a period of 8 hours.
 
-The recommended method is to suspend the loop (for safety you can set AAPS to [**LGS**](#KeyAapsFeatures-LGS) to avoid lows, as done for achieving [objective 6](#objectives-objective6)), which will revert to your default background basal rate. Observe how your **BG** changes: if it is dropping, basal rate is too high. And vice versa.<br/> An alternative method (may be more tricky) is to keep the loop running, and seeing how **IOB** changes. If **IOB** is negative, your basal rate is too high. And vice versa. Beware that this method relies on **ISF** to correct **BG**, and thus depends on other variables to be set reasonably well for it to be successful.<br/> Another way of adjusting your basal rates is to watch the loop action during the night, when all COB have decayed. This method is particularly useful for children, when fasting is difficult or insulin needs change often. [Dr Saleh Adi from Tidepool](https://www.youtube.com/watch?v=-fpWnGRhLSo) provides useful ways on how to analyze overnight BG lines in order to optimize your basal rates.
+Suositeltu menetelmä on keskeyttää loop (turvallisuuden vuoksi voit asettaa AAPS:n [**LGS**](#KeyAapsFeatures-LGS)-tilaan matalien verensokerien välttämiseksi, kuten [tehtävän 6](#objectives-objective6) suorittamisessa), jolloin käytössä on oletusbasaalitasosi. Observe how your **BG** changes: if it is dropping, basal rate is too high. And vice versa.<br/> An alternative method (may be more tricky) is to keep the loop running, and seeing how **IOB** changes. If **IOB** is negative, your basal rate is too high. And vice versa. Beware that this method relies on **ISF** to correct **BG**, and thus depends on other variables to be set reasonably well for it to be successful.<br/> Another way of adjusting your basal rates is to watch the loop action during the night, when all COB have decayed. This method is particularly useful for children, when fasting is difficult or insulin needs change often. [Dr Saleh Adi from Tidepool](https://www.youtube.com/watch?v=-fpWnGRhLSo) provides useful ways on how to analyze overnight BG lines in order to optimize your basal rates.
 
 See [here](../GettingHelp/ProfileTuning.md) how to tweak your basal profile, analyzing patterns in closed loop.
 
@@ -106,7 +106,7 @@ When taking action on the result of your basal testing, changes in the **Profile
 
 Each pump has limits: a lowest and a highest basal rate it can deliver and, for some pumps (for example Dana, Accu-Chek Combo, Medtronic and Diaconn G8), basal rates that can only change on the full hour. **AAPS** checks your profile against the pump you use, **after** applying the percentage you choose.
 
-If a basal rate is outside these limits, the **Activate** screen shows this message and the **Activate** button stays grey:
+Jos jokin basaalitaso on näiden rajojen ulkopuolella, **Aktivoi**-näkymässä näkyy tämä ilmoitus ja **Aktivoi**-painike pysyy harmaana:
 
 ![Activate screen with the message "Basal rate is not compatible with the current pump"](../images/v4/Profiles/profile_activate_pump_incompatible.png)
 
@@ -230,7 +230,7 @@ Assuming your basal rates are correct, you can test by checking if **IOB** is ze
 
 **Why should I try to get my profile settings right? Can’t the loop just take care of it?**
 
-A hybrid closed loop _can_ attempt to make insulin delivery adjustments to minimize poor glycemic control that results from having incorrect **Profile** values. It can do this, for example, by withholding insulin delivery if you are going to hypo. However, you can achieve much better glycemic control if your **Profile** settings are already as close as possible to what your body needs. This is one of the reasons that **AAPS** uses staged objectives to move from open loop pumping towards hybrid closed loop. In addition, there will be times when you need to open the loop (sensor warmups, sensor failure _etc._), sometimes in the middle of the night, and you will want to have your settings right for these situations.
+A hybrid closed loop _can_ attempt to make insulin delivery adjustments to minimize poor glycemic control that results from having incorrect **Profile** values. It can do this, for example, by withholding insulin delivery if you are going to hypo. However, you can achieve much better glycemic control if your **Profile** settings are already as close as possible to what your body needs. Tämä on yksi syy siihen, että **AAPS** käyttää vaiheittaisia tehtäviä siirryttäessä open loop -pumppuhoidosta kohti hybrid closed loop -järjestelmää. In addition, there will be times when you need to open the loop (sensor warmups, sensor failure _etc._), sometimes in the middle of the night, and you will want to have your settings right for these situations.
 
 If you are starting with **AAPS** after using a different open or closed-loop pumping system, you will already have a reasonable idea of what values to use for basal rates (**BR**), insulin sensitivity factors (**ISF**) and insulin-to-carb ratios (**ICR**).
 
@@ -254,7 +254,7 @@ Negative **IOB** means the amount of absolute insulin (basal + bolus) in your bo
 Here are some reasons why you may have negative IOB, and what action to take:
 * a too strong basal: tweak your **Profile**
 * too much bolus at the previous meal: tweak your **Profile** or check if you are bolusing at the right time.
-* DIA set too short on your insulin type, resulting in insulin stacking: tweak it in [Manage → Insulin settings](#Config-Builder-insulin-dia)
+* Insuliinityypillesi asetettu DIA on liian lyhyt, jolloin insuliinia kasautuu (insulin stacking): säädä sitä kohdassa [Hallinta → Insuliiniasetukset](#Config-Builder-insulin-dia)
 * physical activity: next time, consider using a lower [Profile percentage](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) during activity to account for increased sensitivity.
 
 ## Manage your Profiles
@@ -266,25 +266,25 @@ Here are some reasons why you may have negative IOB, and what action to take:
 (your-aaps-profile-create-and-edit-profiles)=
 ### Create and edit Profiles
 
-In **AAPS** v4 your profiles live on the **Manage** screen (bottom navigation) → **Profile**, shown as a swipeable card carousel with an action bar (**➕ Add**, **✏️ Edit**, **⧉ Clone**, **🗑️ Delete**, **▶ Activate**). For managing and activating a profile, see [Managing and activating profiles](#ProfileSwitch-manage-v4). Coming from **AAPS** v3, where profiles had their own tab? See [What changed in AAPS v4](#v4changes-manage).
+**AAPS** v4:ssä profiilisi löytyvät **Hallinta**-näkymästä (alanavigointi) → **Profiili**. Ne näkyvät pyyhkäistävinä kortteina, joiden alla on toimintopalkki (**➕ Lisää**, **✏️ Muokkaa**, **⧉ Kloonaa**, **🗑️ Poista**, **▶ Aktivoi**). For managing and activating a profile, see [Managing and activating profiles](#ProfileSwitch-manage-v4). Coming from **AAPS** v3, where profiles had their own tab? See [What changed in AAPS v4](#v4changes-manage).
 
 Tapping **✏️ Edit** opens the editor. Set the profile **name** and **units**, then fill in the four schedules using the tabs:
 
 - **IC** — insulin-to-carb ratio (g/U)
 - **ISF** — insulin sensitivity factor
 - **BAS** — basal rates
-- **TARG** — target range
+- **TAV** – tavoitealue
 
 ![The profile editor — IC / ISF / BAS / TARG tabs](../images/setup-wizard/Wizard-Profile-IC.png)
 
-Each schedule is a list of **time blocks**: add a block, set its start time and value, then **Save**.
+Jokainen aikataulu on luettelo **aikajaksoista** (time blocks): lisää jakso, aseta sen alkamisaika ja arvo ja napauta sitten **Tallenna**.
 
-If you make any changes to your **Profile**, make sure you are editing the correct **Profile**: the card of the profile in use is marked **ACTIVE**, but the card selected on screen may be another one.
+Jos muutat **profiiliasi**, varmista, että muokkaat oikeaa **profiilia**: käytössä olevan profiilin kortissa on merkintä **AKTIIVINEN**, mutta näytöllä valittuna oleva kortti voi olla jokin toinen.
 
 (your-aaps-profile-profile-from-scratch-for-a-kid)=
 ### Build a Profile from scratch for a kid
 
-The [Profile Helper](#aaps-screens-profile-helper) (menu ☰ → **Profile helper**) may help you to create a profile for a child (up to 18 years).
+[Profiiliapuri](#aaps-screens-profile-helper) (valikko ☰ → **Profiiliapuri**) voi auttaa sinua luomaan profiilin lapselle (enintään 18-vuotiaalle).
 
 **Important note:**
 
@@ -292,18 +292,18 @@ The [Profile Helper](#aaps-screens-profile-helper) (menu ☰ → **Profile helpe
 
 Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years.
 
-![Profile Helper Kids 1](../images/v4/Profiles/ProfileHelperKids1.png)
+![Profiiliapuri, lapset 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
-1. Make sure you are on the **Profile 1** tab.
-2. In **Profile type**, make sure you have "Default profile" selected.
+1. Varmista, että olet **Profiili 1** -välilehdellä.
+2. Varmista, että **Profiilin tyyppi** -kohdassa on valittuna ”Oletusprofiili”.
 3. Adjust Default profile (based on hospital data set) by entering kids age and either TDD Total **or** weight.
-4. Change to the **Profile 2** tab.
-5. Press **Profile type** and select "DPV Default profile".
+4. Vaihda **Profiili 2** -välilehdelle.
+5. Paina **Profiilin tyyppi** ja valitse ”DPV-oletusprofiili”.
 6. Adjust DPV Default profile (based on another hospital data set) by entering kids age, TDD Total and percentage of basal. Note that the DPV data set provides **basal rates** only, so IC and ISF are shown as zero for this profile.
-7. Open the **Comparison** tab. Comparison of the two adjusted profiles will be displayed (see screenshot below).
-8. If you want to start tweaking your profile based on one of these suggestions, use the **Clone** button at the bottom of the comparison.
+7. Avaa **Vertailu**-välilehti. Comparison of the two adjusted profiles will be displayed (see screenshot below).
+8. Jos haluat alkaa hienosäätää profiiliasi jonkin näistä ehdotuksista pohjalta, käytä vertailun alareunassa olevaa **Kloonaa**-painiketta.
 
-![Profile Helper Kids 2](../images/v4/Profiles/ProfileHelperKids2.png)
+![Profiiliapuri, lapset 2](../images/v4/Profiles/ProfileHelperKids2.png)
 
 ### Switch Profile
 
@@ -314,9 +314,9 @@ See [Profile switch & Profile Percentage](../DailyLifeWithAaps/ProfileSwitch-Pro
 
 ![Profile Switch](../images/Maintenance/TreatmentsView4.png)
 
-The [Treatments history](#aaps-screens-treatments) shows all past **Profile Switches**. When going to the **Profile switch** tab, you can use a past **Profile Switch** as a base to create a new **Profile**. In this case, timeshift and percentage will be applied to the new local profile. Use the **Clone** button shown on line **2**.
+[Hoitohistoria](#aaps-screens-treatments)-näkymässä näkyvät kaikki aiemmat **profiilin vaihdot**. **Profiilin vaihto** -välilehdellä voit käyttää aiempaa **profiilin vaihtoa** pohjana uudelle **profiilille**. In this case, timeshift and percentage will be applied to the new local profile. Käytä rivillä **2** näkyvää **Kloonaa**-painiketta.
 
-You can now go to the [Profile screen](#your-aaps-profile-create-and-edit-profiles) (**Manage → Profile**) to edit the newly created Profile.
+Nyt voit siirtyä [Profiili-näkymään](#your-aaps-profile-create-and-edit-profiles) (**Hallinta → Profiili**) ja muokata juuri luotua profiilia.
 
 (YourAapsProfile_Profile-backup)=
 ### Profile backup
@@ -329,7 +329,7 @@ Being a core setting of your looping system, your **Profiles** are highly sensit
 
 ### Editing Profiles from Nightscout
 
-If enabled, **Profile** changes made directly in Nightscout can be received in **AAPS**. The setting is called "**Receive profile store from NS**" and is part of the **Nightscout data acceptance** options (accepting data from Nightscout is turned off by default, see the [Client control step of the Setup Wizard](../SettingUpAaps/SetupWizard.md)); you can find it quickly with the **search bar** on the main screen. While client control is on, the setting is hidden and **AAPS** takes no profile changes from Nightscout ([hardened mode](#client-master-control-hardened-mode)); edit the profile on a paired client instead, or load it once with **Full sync**.
+If enabled, **Profile** changes made directly in Nightscout can be received in **AAPS**. Asetuksen nimi on ”**Vastaanota profiilivarasto NS:stä**”, ja se kuuluu **Tietojen vastaanotto Nightscoutista** -asetuksiin (tietojen vastaanotto Nightscoutista on oletuksena pois päältä, katso [ohjatun käyttöönoton Client-ohjaus -vaihe](../SettingUpAaps/SetupWizard.md)). Löydät asetuksen nopeasti päänäkymän **hakupalkilla** (search bar). Kun client-ohjaus on käytössä, asetus on piilotettu eikä **AAPS** ota vastaan profiilin muutoksia Nightscoutista ([kovennettu tila](#client-master-control-hardened-mode)). Muokkaa profiilia sen sijaan yhdistetyllä client-laitteella tai lataa se kerran **Täysi synkronointi** -toiminnolla.
 
 This can be helpful when about to make major changes to a more extensive **Profile**. They can be entered more easily via the web interface, _e.g._ to manually copy data from a spreadsheet.
 
@@ -340,16 +340,16 @@ To do this, however, it is important to clone the whole **database record** cons
 (your-aaps-profile-compare-profiles)=
 ### Compare two Profiles
 
-You can also use the [Profile Helper](#aaps-screens-profile-helper) (menu ☰ → **Profile helper**) to compare two different profiles or profile switches (percentage of one of your profiles used in a [profile switch](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) before).
+Voit myös käyttää [Profiiliapuria](#aaps-screens-profile-helper) (valikko ☰ → **Profiiliapuri**) kahden eri profiilin tai profiilin vaihdon vertailuun (profiilin vaihto = jonkin profiilisi prosenttiosuus, jota on aiemmin käytetty [profiilin vaihdossa](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)).
 
-![Profile Helper 1](../images/v4/Profiles/ProfileHelper1.png)
+![Profiiliapuri 1](../images/v4/Profiles/ProfileHelper1.png)
 
-1. Make sure you are on the **Profile 1** tab.
-2. In **Profile type**, select "Available profile" to choose between all stored **Profiles**.
+1. Varmista, että olet **Profiili 1** -välilehdellä.
+2. Valitse **Profiilin tyyppi** -kohdassa ”Käytettävissä oleva profiili”, niin voit valita kaikista tallennetuista **profiileista**.
 3. Choose the **Profile** you want to compare from.
-4. Change to the **Profile 2** tab.
-5. In **Profile type**, select "Profile switch" to choose in the history of all your **Profile Switches**.
+4. Vaihda **Profiili 2** -välilehdelle.
+5. Valitse **Profiilin tyyppi** -kohdassa ”Profiilin vaihto”, niin voit valita kaikkien **profiilin vaihtojesi** historiasta.
 6. Choose the **Profile Switch** you want to compare to.
-7. Open the **Comparison** tab. Comparison of the two profiles will be displayed (see screenshot below).
+7. Avaa **Vertailu**-välilehti. Comparison of the two profiles will be displayed (see screenshot below).
 
-![Profile Helper 2](../images/v4/Profiles/ProfileHelper2.png)
+![Profiiliapuri 2](../images/v4/Profiles/ProfileHelper2.png)
