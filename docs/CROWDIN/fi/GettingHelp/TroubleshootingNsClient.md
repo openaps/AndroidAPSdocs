@@ -8,7 +8,7 @@ If nobody is following you on Nightscout you can choose to pause NSClient to sav
 
 * How to detect an unstable connection?
 
-Open the NSClient screen (**Configuration** > **Communication** > **NSClientV3** > **Open plugin**) and watch the **Status** and the log. With websockets enabled, the status should stay "connected", with almost no reconnection messages in the log. If you see many reconnections, then there is a problem.
+Avaa NSClient-näkymä (**Kokoonpano** > **Viestintä** > **NSClientV3** > **Avaa lisäosa**) ja seuraa kohtaa **Tila** ja lokia. With websockets enabled, the status should stay "connected", with almost no reconnection messages in the log. If you see many reconnections, then there is a problem.
 
 * Restart
 
@@ -38,7 +38,7 @@ A workaround to connection issues in Azure is to set in Application settings HTT
 
 * No BG reading from Nightscout
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: in the [NSClientV3 settings](#Preferences-nsclient), open **Synchronization** and turn on **Receive CGM data from NS**. This option is hidden while client control is on ([hardened mode](#client-master-control-hardened-mode)); in that case check that **NSClient BG** is selected in **Configuration** → **BG Source**.
+Jos **AAPS** muodostaa yhteyden Nightscoutiin oikein, mutta verensokerin kohdalla näkyy N/A: avaa [NSClientV3:n asetuksissa](#Preferences-nsclient) **Synkronointi** ja kytke päälle **Vastaanota CGM-tiedot NS:stä**. Tämä vaihtoehto on piilossa, kun client control on käytössä ([hardened mode](#client-master-control-hardened-mode)); tarkista siinä tapauksessa, että kohdassa **Kokoonpano** → **Verensokerilähde** on valittuna **NSClient BG**.
 
 * If you still get an error...
 
