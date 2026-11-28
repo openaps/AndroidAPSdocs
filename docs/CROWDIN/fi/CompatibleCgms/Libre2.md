@@ -20,7 +20,7 @@ There are some good reasons to use a Bluetooth transmitter:
 ![OOP2 Calibration](../images/Libre2_OOP2Calibration.png)
 
 -   The Libre 2 sensor can be used 14.5 days as the Libre 1
--   8 hours backfilling is fully supported
+-   Puuttuvien tietojen täydentäminen 8 tunnin ajalta on täysin tuettu
 
 Remark: The transmitter can be used in parallel to the LibreLink app without interfering with it.
 
@@ -36,9 +36,9 @@ After a sensor change xDrip will automatically detect the new sensor and will de
 
 ### Configure AAPS (for looping only)
 
--   In **AAPS**, open the **menu** (☰) in the top-left corner, go to **Configuration** > **BG Source** and select **xDrip+**
+-   Avaa **AAPS**:ssä vasemman yläkulman **valikko** (☰), siirry kohtaan **Kokoonpano** > **Verensokerilähde** ja valitse **xDrip+**
 
-![Configuration > BG Source with xDrip+ BG selected](../images/v4/Configuration/configuration_bg_source.png)
+![Kokoonpano > Verensokerilähde, xDrip+ BG valittuna](../images/v4/Configuration/configuration_bg_source.png)
 
 -   If AAPS does not receive BG values when phone is in airplane mode, use 'Identify receiver' as described on [xDrip settings page](#xdrip-identify-receiver).
 
@@ -53,7 +53,7 @@ Only Libre 2 and 2+ **EU** models.
 - Follow [these instructions](./Libre2MinimalL00per.md) to setup xDrip as the original documentation links to an obsolete OOP2  version.
 - Follow setup instructions on [xDrip settings page](../CompatibleCgms/xDrip.md).
 
--   Select xDrip+ in [Configuration > BG Source](#Config-Builder-bg-source).
+-   Valitse xDrip+ kohdassa [Kokoonpano > Verensokerilähde](#Config-Builder-bg-source).
 
 (libre2-value-smoothing-raw-values)=
 
@@ -85,7 +85,7 @@ You can calibrate the Libre2 **with an offset of -40 mg/dL to +20 mg/dL \[-2.2 m
 
 ![Diabox](../images/Diabox.png)
 
-- Select xDrip+ in [Configuration > BG Source](#Config-Builder-bg-source).
+- Valitse xDrip+ kohdassa [Kokoonpano > Verensokerilähde](#Config-Builder-bg-source).
 
 ## 4. Use Juggluco
 
