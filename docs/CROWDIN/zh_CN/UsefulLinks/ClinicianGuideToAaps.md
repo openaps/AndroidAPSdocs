@@ -1,12 +1,12 @@
 # 致临床医生——AAPS的一般介绍和使用指南
 
 ```{note}
-This page is a high-level introduction for clinicians. It was last reviewed in June 2026. AAPS develops continuously, so for the most accurate and up-to-date detail always refer to the [main AAPS documentation](../index.md).
+本页面是写给临床医生的概括性介绍。本页面最后一次审阅是在 2026 年 6 月。 AAPS 一直在持续开发，所以要了解最准确、最新的细节，请始终参考 [AAPS 主文档](../index.md)。
 ```
 
 本页面专为两类用户设计，对开源人工胰腺技术（如AAPS）感兴趣的临床医师，以及需向医师分享此类信息的患者。
 
-本指南包含关于DIY闭环系统的高阶信息，特别是AAPS的工作原理。如需了解这些主题的更多详细信息，请查阅[在线版AAPS完整文档](../index.md)。如有疑问，可向患者进一步了解详情，或随时联系社区咨询。 (If you’re not on social media (e.g. [Twitter](https://twitter.com/kozakmilos) or Facebook), feel free to email developers@aaps.app). [您也可在此查阅部分最新研究及疗效相关数据](https://openaps.org/outcomes/)。
+本指南包含关于DIY闭环系统的高阶信息，特别是AAPS的工作原理。如需了解这些主题的更多详细信息，请查阅[在线版AAPS完整文档](../index.md)。如有疑问，可向患者进一步了解详情，或随时联系社区咨询。（如果您不使用社交媒体（例如 [Twitter](https://twitter.com/kozakmilos) 或 Facebook），也可以随时发邮件到 developers@aaps.app。）[您也可在此查阅部分最新研究及疗效相关数据](https://openaps.org/outcomes/)。
 
 ## 构建DIY闭环系统的步骤：
 
@@ -14,7 +14,7 @@ This page is a high-level introduction for clinicians. It was last reviewed in J
 
 * 查找[兼容的泵](../Getting-Started/CompatiblePumps.md)、[兼容的Android设备](../Getting-Started/Phones.md)和[兼容的CGM来源](../Getting-Started/CompatiblesCgms.md)。
 * [下载AAPS源代码并构建软件](../SettingUpAaps/BuildingAaps.md)。
-* [配置软件以与糖尿病设备进行通信，并指定设置和安全偏好](../SettingUpAaps/SetupWizard.md)。
+* [配置软件以与糖尿病设备进行通讯，并指定设置和安全偏好](../SettingUpAaps/SetupWizard.md)。
 
 ## DIY闭环系统的工作原理
 
@@ -26,12 +26,12 @@ If the device running AAPS breaks or goes out of range of the pump, once the lat
 
 ## 数据采集方式：
 
-在AAPS中，Android设备运行一个特殊的应用程序进行数学计算，该设备与支持的泵通过蓝牙通信。 AAPS can communicate with other devices and to the cloud via Wi-Fi or mobile data to gather additional information, and to report to the patient, caregivers, and loved ones about what it’s doing and why.
+在AAPS中，Android设备运行一个特殊的应用程序进行数学计算，该设备与支持的泵通过蓝牙通讯。 AAPS 可以通过 Wi-Fi 或移动数据与其他设备和云端通讯，以收集更多信息，并向患者、照护者和亲人报告它在做什么以及为什么这样做。
 
 Android设备需要：
 
-* 与泵通信并读取历史记录——已输送多少胰岛素
-* 与CGM通信（直接或通过云端）——查看血糖水平
+* 与泵通讯并读取历史记录——已输送多少胰岛素
+* 与CGM通讯（直接或通过云端）——查看血糖水平
 
 当设备收集到这些数据后，算法会运行并根据设置（ISF、碳水化合物比例、DIA、目标等）做出决策。如果需要，它会向泵发出命令以修改胰岛素输送速率。
 
@@ -87,9 +87,9 @@ AAPS使用与OpenAPS相同的核心算法和功能集。算法会做出多个预
 
 患者最重要的调整原则是：​每次仅修改一个参数，并观察2-3天效果后，再决定是否调整其他设置（除非明显恶化，此时应立即恢复至先前参数）。人类倾向于一次性调整所有参数，但这样做可能导致后续设置更加不理想，且难以恢复到已知的良好状态。
 
-调整设置最强大的工具之一是基础率、胰岛素敏感系数和碳水比率的自动计算工具。 This is called “[Autotune](#autotune-how-autotune-calculates-adjustments)”. It is designed to allow the data to guide you or your patient in making incremental changes to settings. 在社群中，最佳实践是在尝试手动调整设置之前，先运行（或查看）Autotune报告。 Autotune is built into AAPS as a plugin (**Configuration** → **General** → **Autotune**); see [Autotune](../AdvancedOptions/Autotune.md). It can be run on demand or automatically. 由于这些参数既是标准泵胰岛素输注的前提条件，也是闭环胰岛素输注的基础，因此讨论Autotune结果并调整这些参数，自然成为与临床医生沟通的重要环节。
+调整设置最强大的工具之一是基础率、胰岛素敏感系数和碳水比率的自动计算工具。这称为 “[Autotune](#autotune-how-autotune-calculates-adjustments)”。 It is designed to allow the data to guide you or your patient in making incremental changes to settings. 在社群中，最佳实践是在尝试手动调整设置之前，先运行（或查看）Autotune报告。 Autotune 作为插件内置在 AAPS 中（**配置** → **一般** → **Autotune**）；请参见 [Autotune](../AdvancedOptions/Autotune.md)。它可以按需运行，也可以自动运行。由于这些参数既是标准泵胰岛素输注的前提条件，也是闭环胰岛素输注的基础，因此讨论Autotune结果并调整这些参数，自然成为与临床医生沟通的重要环节。
 
-此外，人类行为（从手动糖尿病管理模式中学到的）往往会影响治疗效果，即便是使用DIY闭环系统时也是如此。 For example, if BG is predicted to go low and AAPS reduces insulin on the way down, only a small amount of carbs (e.g. 3-4g carbs) may be needed to bring BG up from 70 mg/dL (3.9 mmol/L). 然而，在许多情况下，患者可能会选择摄入更多碳水化合物进行治疗（例如坚持"15法则"），这将导致血糖更快上升——既因额外的葡萄糖摄入，也因在低血糖发生前胰岛素输注量已被调低。
+此外，人类行为（从手动糖尿病管理模式中学到的）往往会影响治疗效果，即便是使用DIY闭环系统时也是如此。例如，如果预测血糖会变低，而 AAPS 在血糖下降过程中已经减少了胰岛素，那么可能只需要少量碳水化合物（例如 3-4 g）就能把血糖从 70 mg/dL（3.9 mmol/L）升上来。然而，在许多情况下，患者可能会选择摄入更多碳水化合物进行治疗（例如坚持"15法则"），这将导致血糖更快上升——既因额外的葡萄糖摄入，也因在低血糖发生前胰岛素输注量已被调低。
 
 ## OpenAPS
 
@@ -104,4 +104,4 @@ AAPS使用与OpenAPS相同的核心算法和功能集。算法会做出多个预
 * [完整的AAPS文档](../index.md)
 * [OpenAPS参考设计](https://OpenAPS.org/reference-design/)（该文档阐述了OpenAPS如何实现安全性设计）：https://openaps.org/reference-design/
 * [完整的OpenAPS文档](https://openaps.readthedocs.io/en/latest/index.html) 
-  * See [how AAPS turns predictions into a dosing decision](#aaps-screens-how-predictions-become-a-dosing-decision) in this documentation, or [OpenAPS's determine-basal documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html#understanding-the-determine-basal-logic) for the underlying algorithm in full technical detail
+  * 请参见本文档中的[AAPS 如何把预测转化为给药决策](#aaps-screens-how-predictions-become-a-dosing-decision)，或参见 [OpenAPS 的 determine-basal 文档](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html#understanding-the-determine-basal-logic)，了解底层算法的完整技术细节
