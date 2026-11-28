@@ -185,11 +185,11 @@ Det er alt!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Det nye insulinet er allerede i pumpen før profilen med den nye konsentrasjonen er skrevet til den. Til den er skrevet, gir pumpen feil mengde insulin.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Så lenge profilen ikke er skrevet ennå, avviser **AAPS** boluser, SMB-er, midlertidige basaler og forlengede boluser: *Profilen med det nye insulinet er ikke skrevet til pumpen ennå. Insulin kan ikke gis før den er skrevet.* Priming og avbryting virker fortsatt.
+- Hvis skrivingen av profilen mislykkes, gir **AAPS** alarmen **Insulinbyttet mislyktes**, og gir den igjen ved hvert nytt forsøk til profilen er skrevet. **Koble fra eller ta av pumpen**, sjekk BS-en din og gi insulin på en annen måte hvis du trenger det. Koble til pumpen igjen først når profilen er skrevet.
+- Hvis selve primingen mislykkes, blir insulinet heller ikke byttet. Hvis det nye insulinet allerede er i pumpen, må du ikke koble til pumpen, og du må kjøre insulinbyttet på nytt.
 ```
 
 Hvis et midlertidig **profilbytte** (et med varighet) kjører når du bytter insulin, får også profilen som kommer tilbake når det midlertidige byttet er over, det nye insulinet. Det gamle insulinet kommer ikke tilbake.
