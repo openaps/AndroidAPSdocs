@@ -422,9 +422,9 @@ AAPS לא נותן אינסולין לפי ערך הסוכר הנוכחי בלב
 
 Most users find the following configuration of additional graphs to be adequate :
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* גרף 1 עם IOB, BAS
+* גרף 2 עם COB, שינוי ברגישות
+* גרף 3 עם סטיות ו-BGI.
 
 #### אינסולין מוחלט (ABS)
 
