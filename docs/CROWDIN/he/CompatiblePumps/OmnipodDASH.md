@@ -399,7 +399,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 2. המסך **היסטוריית הפוד** נפתח כשהמסנן **הכול** נבחר. הוא מציג כל פקודה עם השעה והתוצאה שלה, מהחדשה לישנה, מקובצות לפי ימים. ניתן להשתמש בלחצני הסינון בחלק העליון (למשל **בולוסים** או **בזאלים**) כדי להציג רק סוג אחד של פקודות. יש ללחוץ על חץ החזרה כדי לחזור למסך המשאבה DASH.
 
-   ![The Pod History filter buttons](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![The Pod History list with TBRs, an SMB and a basal correction](../images/v4/Pumps/dash_pod_history_list.png)
+   ![כפתורי הסינון במסך היסטוריית הפוד](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![רשימת היסטוריית הפוד עם TBR, SMB ותיקון בזאלי](../images/v4/Pumps/dash_pod_history_list.png)
 
    בבולוסים, אחרי הכמות מופיע סוג הבולוס כשזה לא בולוס רגיל, למשל *0.05 U (SMB)* או *0.05 U (תיקון בזאלי)*. תיקון בזאלי הוא בולוס קטן מאוד (פעימה אחת של הפוד, 0.05 U) שמנהל ההתקן שולח בעצמו; לא אתם ביקשתם אותו.
 
@@ -490,13 +490,13 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 ## גיל האינסולין והצינורית
 
-[שורת המצב](#screens-sensor-level-battery) במסך הראשי מציגה את הגיל של האינסולין ושל הצינורית. With Omnipod, these work a little differently than with tube-based pumps: the cannula row is called **Patch pump**.
+[שורת המצב](#screens-sensor-level-battery) במסך הראשי מציגה את הגיל של האינסולין ושל הצינורית. עם Omnipod הם פועלים מעט אחרת מאשר עם משאבות עם צינור: שורת הצינורית נקראת **משאבה ללא צינורית**.
 
-**AAPS** רושם אוטומטית החלפת צינורית והחלפת אינסולין בכל פעם שמפעילים פוד. This resets the **Patch pump** and **Insulin** ages to zero after every pod change. אין צורך לרשום אותם בעצמכם עם **תיחול/מילוי**. הסיבה היא שהפוד מכניס את הצינורית ישירות לעור במקום שבו הוא מודבק: Omnipod לא משתמש בצינור.
+**AAPS** רושם אוטומטית החלפת צינורית והחלפת אינסולין בכל פעם שמפעילים פוד. פעולה זו מאפסת את הגיל של **משאבה ללא צינורית** ושל **אינסולין** לאפס אחרי כל החלפת פוד. אין צורך לרשום אותם בעצמכם עם **תיחול/מילוי**. הסיבה היא שהפוד מכניס את הצינורית ישירות לעור במקום שבו הוא מודבק: Omnipod לא משתמש בצינור.
 
 הגיל של **סוללת המשאבה** לא מדווח: הסוללה ומכל האינסולין מובנים בכל פוד, והסוללה תמיד מחזיקה יותר זמן מהפוד עצמו (80 שעות לכל היותר).
 
-![Expanded status panel with Omnipod DASH: Patch pump and Insulin ages, no Pump battery row](../images/v4/Pumps/dash_status_panel.png)
+![לוח מצב מורחב עם Omnipod DASH: הגיל של משאבה ללא צינורית ושל אינסולין, ללא שורת סוללת המשאבה](../images/v4/Pumps/dash_status_panel.png)
 
 ### Level
 
