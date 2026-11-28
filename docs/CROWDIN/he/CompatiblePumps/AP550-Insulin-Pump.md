@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# משאבת האינסולין AP550
 
-_Insulin Pump uAP 550S_
+_משאבת האינסולין uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_הוראות אלה מיועדות להגדרת AAPS והמשאבה אם משתמשים ב-uAP 550S. הדרייבר מתקשר עם המשאבה דרך Bluetooth LE._
 
-The pump runs on standard **AAA batteries**.
+המשאבה פועלת על **סוללות AAA** רגילות.
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## Pairing pump
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* במסך הראשי של AAPS יש ללחוץ על התפריט (☰) בפינה העליונה ולעבור אל **הגדרות תצורה**.
+* בחלק של המשאבה יש לבחור **AP550**. ![AAPS AP550 בהגדרות תצורה](../images/AP550/configureBuilder.jpg)
+* מסך הסקירה של AP550 נפתח. יש ללחוץ על כרטיס החיבור שבו כתוב **"משאבת האינסולין לא מצומדת"**. אפשר גם ללחוץ על הכפתור התחתון **"צימוד"**
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![מסך הסקירה של AAPS AP550, ללא צימוד](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* אשף הצימוד מתחיל. אפשר למצוא את המשאבה בשתי דרכים:
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **סריקה** — האשף מחפש משאבות קרובות במשך 15 שניות ומציג אותן לפי שם ומספר סידורי (המספר הסידורי של המשאבה נמצא על המדבקה בגב המשאבה). יש ללחוץ על המשאבה שלכם ברשימה.
+  2. **קוד QR** — יש ללחוץ על "סריקת קוד QR" ולכוון את המצלמה אל קוד ה-QR ש**בגב המשאבה**. קוד ה-QR מכיל את הדגם ואת המספר הסידורי. לאחר מכן AAPS מחפש עד שהוא מוצא את המשאבה עם המספר הסידורי הזה.
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![אשף הצימוד של AP550, סריקה](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* AAPS מתחבר למשאבה ("מתחבר דרך Bluetooth...").
+* **יש להזין את קוד הצימוד בן 6 הספרות שמוצג על המשאבה.** צריך לאשר את הקוד גם על המשאבה. זה עובד כמו צימוד Bluetooth רגיל, למשל בין טלפון למערכת השמע ברכב. ![AP550 הזנת קוד הצימוד](../images/AP550/Enter_pairing_code.jpg)
+* אם הקוד שגוי, אפשר לנסות פעם נוספת. אחרי קוד שגוי בפעם השנייה החיבור מתנתק, ויש להתחיל שוב משלב הסריקה.
+* כשהצימוד מצליח, מוצגת ההודעה "צימוד המשאבה הצליח". יש ללחוץ על OK כדי לחזור למסך הסקירה.
 
-## Operating the pump
+## הפעלת המשאבה
 
-The default password to enter the menu on the pump is **211**.
+סיסמת ברירת המחדל לכניסה לתפריט במשאבה היא **211**.
 
 
-### Unlocking the pump
+### ביטול נעילת המשאבה
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **יש להקיש פעמיים על העיגול שבמסך** כדי להעיר את המסך.
+2. יש ללחוץ על **כפתור ביטול הנעילה**.
+3. **יש להחליק למעלה** כדי לבטל את הנעילה. ![AP550 ביטול נעילת המשאבה](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### הכפתורים של המשאבה
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+הטבלה הבאה מציגה את הכפתורים הנפוצים במשאבת AP550 ומה כל אחד מהם עושה. צילום מסך אחד יכול להציג כמה כפתורים יחד; במקרה כזה התמונה תופסת כמה שורות, ולכל כפתור יש שורת תיאור משלו.
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>כפתור</th>
     <th>Description</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="כפתורים"></td>
+    <td>1: Stop pump Injection (עצירת ההזרקה)</td>
   </tr>
-  <tr><td>2: bolus</td></tr>
-  <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>2: bolus (בולוס)</td></tr>
+  <tr><td>3: basal (בזאלי)</td></tr>
+  <tr><td>4: Change the infusion set (החלפת סט העירוי)</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="כפתורים"></td>
+    <td>1: Settings (הגדרות)</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2: History (היסטוריה)</td></tr>
+  <tr><td>3: Device Info (מידע על המכשיר)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="תפריט בזאלי"></td>
+    <td>1: Normal Basal Rate (קצב בזאלי רגיל)</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2: Temporary Basal Rate (קצב בזאלי זמני)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="כפתורים"></td>
+    <td>1: הגדרת קצב בזאלי זמני באחוזים.</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2: הגדרת קצב בזאלי זמני כקצב (יח׳/שעה)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="כפתורים"></td>
+    <td>1: Manual Bolus (בולוס ידני)</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2: Preset Bolus (בולוס מוגדר מראש)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
-    <td>1: Alarm</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="כפתורים"></td>
+    <td>1: Alarm (התראה)</td>
   </tr>
-  <tr><td>2: Time</td></tr>
-  <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>2: Time (זמן)</td></tr>
+  <tr><td>3: Infusion (הזרקה)</td></tr>
+  <tr><td>4: Wireless (אלחוטי)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="כפתורים"></td>
+    <td>1: Bolus Settings (הגדרות בולוס)</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2: Low Reservoir Threshold (סף מכל נמוך)</td></tr>
+  <tr><td>3: Max basal (בזאלי מקסימלי)</td></tr>
+  <tr><td>4: Max bolus (בולוס מקסימלי)</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### החלפת המכל וסט העירוי
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+הכפתור **Change the infusion set** (החלפת סט העירוי) בתפריט הראשי משמש בכל פעם שצריך לפתוח את קו ההזרקה. יש שני מצבים:
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* האינסולין במכל נגמר, ויש להחליף את המכל במכל חדש:
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550 החלפת מכל, שלבים 1 עד 3](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550 החלפת מכל, שלבים 4 עד 6](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550 החלפת מכל, שלבים 7 עד 9](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550 החלפת מכל, שלבים 10 עד 12](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550 החלפת מכל, שלבים 13 ו-14](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* יש להחליף את סט העירוי (הצינור והצינורית):
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550 תיחול בלבד, שלבים 1 עד 3](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550 תיחול בלבד, שלבים 4 עד 6](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550 תיחול בלבד, שלבים 7 עד 9](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550 תיחול בלבד, שלבים 10 עד 12](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### התראות המשאבה
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+המשאבה מציגה מסך התראה כשמשהו דורש את תשומת הלב שלכם. התמונה הבאה מציגה את ההתראות כפי שהן מופיעות במשאבה, יחד עם הכפתורים שאפשר ללחוץ עליהם. כל התראה מוסברת בטבלה.
 
 
 <table>
   <tr>
     <th>Alarm</th>
-    <th>Meaning / what to do</th>
+    <th>משמעות / מה לעשות</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="התראות המשאבה"></td>
+    <td><strong>H1 Pump battery empty</strong> — סוללות ה-AAA ריקות. יש להחליף אותן מיד.</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 Abnormal pump motor</strong> — המשאבה זיהתה תקלה במנוע. יש להפסיק להשתמש במשאבה ולפנות לספק.</td></tr>
+  <tr><td><strong>H3 Insulin depleted</strong> — האינסולין נגמר. לא ניתן להשלים את ההזרקה.</td></tr>
+  <tr><td><strong>H4 Occlusion</strong> — הצינור או הצינורית חסומים. יש לבדוק את סט העירוי ולהחליף אותו אם צריך.</td></tr>
+  <tr><td><strong>L1 Reservoir empty</strong> — לא זוהה מכל.</td></tr>
+  <tr><td><strong>L2 Pipeline detachment</strong> — הצינור התנתק. יש לחבר מחדש את סט העירוי או להחליף אותו.</td></tr>
+  <tr><td><strong>L3 Low battery</strong> — הסוללות כמעט ריקות. יש להחליף אותן בקרוב.</td></tr>
+  <tr><td><strong>L4 Insufficient insulin</strong> — כמות האינסולין שנשארה נמוכה מסף ההתראה.</td></tr>
 </table>
 
-### Pump prompts
+### הודעות המשאבה
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+בנוסף להתראות, המשאבה מציגה גם **הודעות**: מסכים קצרים שמבקשים לאשר פעולה או שמודיעים על מצב המשאבה. הטבלה הבאה מציגה כל מסך הודעה ומסבירה מה הוא אומר.
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>הודעה</th><th>משמעות</th>
+    <th>הודעה</th><th>משמעות</th>
+    <th>הודעה</th><th>משמעות</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="הודעה 1"></td>
+    <td>המכשיר היה כבוי זמן רב מדי. יש להגדיר מחדש את השעה.</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="הודעה 2"></td>
+    <td>הערך גבוה מהמקסימום. יש להזין שוב.</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="הודעה 3"></td>
+    <td>הוזרקו ** יח׳ לפני ** דקות.</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="הודעה 4"></td>
+    <td>בבולוס הזה אפשר להזריק לכל היותר ** יח׳.</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="הודעה 5"></td>
+    <td>הגעתם למגבלת הבולוס ל-4 שעות: ** יח׳.</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="הודעה 6"></td>
+    <td>הגעתם למגבלת הבולוס היומית: ** יח׳.</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="הודעה 7"></td>
+    <td>הבולוס בוטל. יש לבדוק את הרישום.</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="הודעה 8"></td>
+    <td>לא ניתן לחדש את ההזרקה כל עוד ההתראה הנוכחית פעילה.</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="הודעה 9"></td>
+    <td>בולוס בתהליך. לא ניתן להחליף את סט העירוי.</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="הודעה 10"></td>
+    <td>קצב בזאלי זמני פעיל. לא ניתן להחליף את סט העירוי.</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="הודעה 11"></td>
+    <td>בולוס בתהליך. לא ניתן לערוך.</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="הודעה 12"></td>
+    <td>קצב בזאלי זמני פעיל. לא ניתן לערוך.</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="הודעה 13"></td>
+    <td>המינון הוא 0. לא ניתן להגדיר.</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="הודעה 14"></td>
+    <td>ההזרקה מושהית. יש לעבור למסך הבית כדי לחדש את ההזרקה.</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="הודעה 15"></td>
+    <td>כל ההזרקות מושהות. לא ניתן לערוך.</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="הודעה 16"></td>
+    <td>הסוללה אינה חדשה.</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="הודעה 17"></td>
+    <td>יש להחליף את הסוללה.</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="הודעה 18"></td>
+    <td>יש להגדיר מחדש את השעה.</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="הודעה 19"></td>
+    <td>יש להגדיר מחדש את הפרמטרים של משאבת האינסולין.</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="הודעה 20"></td>
+    <td>יש פעולה שלא הסתיימה.</td>
   </tr>
 </table>
 
-## Overview screen
+## מסך הסקירה
 
-The AP550 overview screen shows the state of the pump:
+מסך הסקירה של AP550 מציג את מצב המשאבה:
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* כרטיס החיבור בחלק העליון: יש ללחוץ עליו כדי **להתחבר** או **להתנתק**.
+* שורות מידע: מספר סידורי, סוללה, התחברות אחרונה, יחידות יומיות, מכל, בזאלי בסיסי, צעד בזאלי, צעד בולוס, קושחה, בולוס מקסימלי, בזאלי מקסימלי.
+* **היסטוריית המשאבה** — בולוסים, בזאלי זמני, התראות, מילויים ועוד. ההיסטוריה הזו מגיעה מהמשאבה עצמה ונשמרת בטלפון.
+* **עצירת הזרקה במשאבה / חידוש הזרקה במשאבה** — השהיה או חידוש של המשאבה. AAPS מבקש לאשר קודם.
+* **מצב חיבור** — רשימה של אירועי התחברות והתנתקות קודמים.
+* **הפעלה/כיבוי של צליל המשאבה** — השתקה או ביטול השתקה של המשאבה. AAPS מבקש לאשר קודם.
 
 ## הגדרות
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+את הגדרות המשאבה פותחים דרך הגדרות תצורה (גלגל השיניים ליד AP550):
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
+* **הצגת בזאלי באחוזים** — המשאבה משתמשת בבזאלי זמני באחוזים (10 % – 300 %). כשהאפשרות פעילה, AAPS שולח ומציג בזאלי זמני באחוזים במקום ביח׳/שעה.
+* **התראת סיכון להיפוגליקמיה** — המשאבה מזהירה כשצפויה רמת סוכר נמוכה בזמן הקרוב. AAPS בודק את הסיכון פעם ביום ואחרי כל בולוס.
 * **Unpair** — forgets the pump.
 
-## Bolus limits
+## מגבלות בולוס
 
-The pump and the driver limit how much insulin can be given:
+המשאבה והדרייבר מגבילים את כמות האינסולין שאפשר לתת:
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* בולוס בודד מקסימלי — מוגדר במשאבה.
+* **מגבלת סך הבולוס ל-4 שעות** — פי 2 מהבולוס המקסימלי של המשאבה.
+* **מגבלת סך הבולוס היומית** — פי 4 מהבולוס המקסימלי של המשאבה.
 
-AAPS blocks a bolus which would go over one of these limits.
+AAPS חוסם בולוס שיעבור אחת מהמגבלות האלה.
 
-## Errors and alarms
+## שגיאות והתראות
 
-### Errors during insulin delivery
+### שגיאות בזמן הזרקת אינסולין
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+אם החיבור נקטע בזמן שבולוס פועל (למשל כשמתרחקים מהטלפון), AAPS מציג הודעה שהתקשורת עם המשאבה אבדה ומבקש **לבדוק במשאבה כמה בולוס הוזרק בפועל**. הכמות האמיתית נקראת מהמשאבה בהתחברות הבאה.
 
-### Delivery error codes
+### קודי שגיאה בהזרקה
 
-When a delivery fails, the pump reports a code. The most important ones:
+כשהזרקה נכשלת, המשאבה מדווחת על קוד. החשובים ביותר:
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| קוד | משמעות                                              |
+| --- | --------------------------------------------------- |
+| 01  | ההזרקה הושהתה ידנית                                 |
+| 03  | תקלה במנוע המשאבה                                   |
+| 04  | סוללת המשאבה ריקה                                   |
+| 05  | הגעתם למגבלת המינון היומית                          |
+| 06  | חסימה (חסימה בצינור המשאבה)                         |
+| 07  | המכל ריק                                            |
+| 08  | הצינור התנתק                                        |
+| 09  | בולוס מעל המקסימום של המשאבה                        |
+| 10  | סוללה חלשה — או שבולוס / בזאלי זמני כבר פועל במשאבה |
+| 12  | שגיאת תקשורת, יש לחבר מחדש את המשאבה                |
 
 ### בעיה בחיבור
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+בזמן ש-AAPS מנסה להגיע למשאבה, הוא מזכיר כל כמה דקות:
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. יש לוודא שהמשאבה נמצאת בטווח החיפוש.
+2. יש לוודא שה-Bluetooth מופעל במשאבה ובטלפון.
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+אם AAPS לא מקבל נתוני רמת סוכר בדם במשך יותר מ-10 דקות, הוא מציג התראה ("נתוני רמת הסוכר בדם של AAPS אבדו") כדי שתוכלו לבדוק את החיבור.
 
-### Basal profile mismatch
+### אי-התאמה בפרופיל הבזאלי
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+אם הפרופיל הבזאלי במשאבה לא תואם לפרופיל ב-AAPS, המשאבה מדווחת על הקצב שלה (למשל "קצב בזאלי במשאבה: 0.80 יח׳/שעה, יש להגדיר מחדש את הפרופיל"). יש לשלוח שוב את הפרופיל מ-AAPS.
 
-## Unpair and switching phone
+## ביטול צימוד והחלפת טלפון
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **ביטול צימוד** — בהגדרות המשאבה יש ללחוץ על "ביטול צימוד" ולאשר. הדרייבר שוכח את הכתובת ואת המספר הסידורי של המשאבה. המשאבה נשארת מצומדת בהגדרות ה-Bluetooth של Android; אפשר להסיר אותה גם שם אם רוצים.
+* **צימוד משאבה אחרת** — פשוט להפעיל שוב את אשף הצימוד. צימוד של משאבה חדשה מחליף את הרישום הישן, וההיסטוריה של המשאבה הישנה לא מתמזגת.
+* **החלפת טלפון** — לבטל את הצימוד בטלפון הישן (או פשוט לצמד מחדש), ואז [לייצא את ההגדרות](../Maintenance/ExportImportSettings.md) בטלפון הישן, להתקין את AAPS בטלפון החדש, ו [לייבא את ההגדרות](../Maintenance/ExportImportSettings.md). אם החיבור לא חוזר, יש לצמד את המשאבה מחדש כפי שמתואר [למעלה](#AP550-Insulin-Pump-pairing-pump).
 
-## Timezone traveling with AP550
+## נסיעות בין אזורי זמן עם AP550
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+ה-AP550 לא תומך בשינויי שעה של יותר מ-24 שעות. אם נוסעים בין אזורי זמן, AAPS מעדכן את השעה במשאבה בהתחברות הבאה אחרי שהשעה בטלפון השתנתה. אם ההפרש גדול מ-24 שעות, AAPS מבקש לבדוק קודם את השעה בטלפון ובמשאבה.
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+חשוב לזכור: שינויי שעה במשאבה עלולים לגרום לרישומי בזאלי שגויים בהיסטוריית המשאבה. ראו גם [נסיעות בין אזורי זמן עם משאבות](#timezone-traveling-with-pumps).
