@@ -35,7 +35,7 @@ When using **Dynamic ISF**, the **ISF** values entered in the **Profile** are no
 
 The section circled in red shows: `profile ISF` -> `ISF as calculated by DynISF`. <br/> Tapping on this section shows a dialog with additional information, such as the **ISF** used for the calculator and carbs absorption (see [Other usages of ISF](#dynisf-other-usages-of-isf) below).
 
-The **DynISF** value can also be shown in a graph: tap **Add graph** below the graphs on the main screen and select **VSENS** (variable sensitivity). It shows as a white line (bottom of the image above).
+**DynISF**-arvon voi näyttää myös kuvaajana: napauta päänäkymän kuvaajien alla **Lisää kuvaaja** ja valitse **VHERK** (vaihteleva herkkyys). It shows as a white line (bottom of the image above).
 
 ## How is Dynamic ISF calculated?
 
@@ -57,7 +57,7 @@ The **TDD** used in the above equation is weighted one third of each of the abov
 
 ### Dynamic ISF Adjustment Factor
 
-This is set within the user’s **Settings** and is used to make **Dynamic ISF** more or less aggressive. See the [Preferences](#dyn-isf-preferences) section below.
+Tämä määritetään käyttäjän **Asetukset**-kohdassa, ja sillä tehdään **Dynamic ISF**:stä aggressiivisempi tai varovaisempi. See the [Preferences](#dyn-isf-preferences) section below.
 
 ### Insulin Divisor
 The insulin divisor depends on the peak of the insulin used and is inversely proportional to the peak time. For Lyumjev this value is 75, for Fiasp, 65 and regular rapid insulin, 55.
@@ -89,14 +89,14 @@ When using **Dynamic ISF**, the **ISF** used here is the average of past 24h Dyn
 
 ### ISF in Bolus Wizard
 
-When using the [Bolus wizard](#aaps-screens-bolus-wizard), **ISF** is used if **BG** is above target to add a correction.
+Kun käytät [boluslaskuria](#aaps-screens-bolus-wizard), **ISF**:ää käytetään korjauksen lisäämiseen, jos **verensokeri** on tavoitteen yläpuolella.
 
 When using **Dynamic ISF**, the **ISF** used here is the average of past 24h Dynamic ISF values.
 
 (dyn-isf-preferences)=
 ## Settings
 
-Check **Use dynamic sensitivity** in [Settings > OpenAPS SMB](#Preferences-openaps-smb-settings) to activate. New settings become available once selected.
+Ota käyttöön valitsemalla **Käytä dynaamista herkkyyttä** kohdassa [Asetukset > OpenAPS SMB](#Preferences-openaps-smb-settings). New settings become available once selected.
 
 ![Dynamic ISF settings](../images/preferences/settings_dynamic_isf.png)
 
@@ -109,9 +109,9 @@ The **Adjustment Factor** is a value between 1% and 300%. This acts as a multipl
 * Increasing this value above 100 % makes **DynISF** more aggressive: the **ISF** values become *smaller* (_i.e._ more insulin required to decrease **BG** levels a small amount)
 * Lowering this value under 100% makes **DynISF** less aggressive: the **ISF** values become larger (_i.e._ less insulin required to decrease **BG** levels a small amount).
 
-The **Adjustment Factor** is also altered when activating a [**Profile Switch** with percentage](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). A lower **Profile Percentage** will lower the **Adjustment Factor**, and vice versa in respect of higher **Profile Percentage**.
+**Adjustment Factor** muuttuu myös, kun otat käyttöön [prosenttiosuudella tehdyn **profiilin vaihdon**](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). A lower **Profile Percentage** will lower the **Adjustment Factor**, and vice versa in respect of higher **Profile Percentage**.
 
-For example, if your **Adjustment Factor** is 80%, and **Profile Switch** to 80% is actioned, the resulting **Adjustment Factor** will be `0.8*0.8=0.64`.
+Esimerkiksi jos **Adjustment Factor** on 80 % ja **profiilin vaihto** 80 %:iin tehdään, tuloksena oleva **Adjustment Factor** on `0.8*0.8=0.64`.
 
 This means that, when using **DynISF**, you can use **Profile Percentage** to temporarily fine tune your sensitivity manually. This can be useful for physical activity (lower percentage), illness (higher percentage), etc.
 
@@ -121,7 +121,7 @@ This means that, when using **DynISF**, you can use **Profile Percentage** to te
 
 ### DynamicISF adjust sensitivity
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens, and uses the last 24h **TDD**/7D **TDD** as the basis for increasing and decreasing basal rate, in the same way that standard Autosens does. This calculated value is also used to adjust target, if the options to adjust target with sensitivity are enabled. Unlike Autosens, this option does not adjust **ISF** values.
+Tämä asetus (*”Säädä herkkyyden laskentaa, kun DynamicISF on käytössä”*) korvaa Autosensin ja käyttää viimeisten 24 tunnin **TDD**:n ja 7 päivän **TDD**:n suhdetta basaalitason nostamisen ja laskemisen perustana samalla tavalla kuin tavallinen Autosens. This calculated value is also used to adjust target, if the options to adjust target with sensitivity are enabled. Unlike Autosens, this option does not adjust **ISF** values.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Things to consider when activating Dynamic ISF
