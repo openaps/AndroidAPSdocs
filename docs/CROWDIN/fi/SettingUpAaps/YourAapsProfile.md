@@ -299,7 +299,7 @@ Profile helper offers data sets from two different hospitals for children to fin
 3. Adjust Default profile (based on hospital data set) by entering kids age and either TDD Total **or** weight.
 4. Vaihda **Profiili 2** -välilehdelle.
 5. Paina **Profiilin tyyppi** ja valitse ”DPV-oletusprofiili”.
-6. Adjust DPV Default profile (based on another hospital data set) by entering kids age, TDD Total and percentage of basal. Note that the DPV data set provides **basal rates** only, so IC and ISF are shown as zero for this profile.
+6. Säädä DPV-oletusprofiilia (perustuu toisen sairaalan aineistoon) syöttämällä lapsen ikä, TDD Total ja basaalin prosenttiosuus. Note that the DPV data set provides **basal rates** only, so IC and ISF are shown as zero for this profile.
 7. Avaa **Vertailu**-välilehti. Comparison of the two adjusted profiles will be displayed (see screenshot below).
 8. Jos haluat alkaa hienosäätää profiiliasi jonkin näistä ehdotuksista pohjalta, käytä vertailun alareunassa olevaa **Kloonaa**-painiketta.
 
