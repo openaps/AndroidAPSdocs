@@ -374,13 +374,13 @@ Avaa ”Helppokäyttökeskus” (Ease of Access Centre).
 
 Avaa sitten ”Käytä tietokonetta ilman näyttöä” (Use computer without a display) Enter-näppäimellä.
 
-Under **Hear text read aloud**, select **turn on narrator** and **turn on audio display**, then click **apply**.
+Valitse kohdassa **Kuule teksti ääneen luettuna** (Hear text read aloud) **Ota Lukija käyttöön** (turn on narrator) ja **Ota äänikuvaus käyttöön** (turn on audio display) ja napsauta sitten **Käytä** (apply).
 
 or:
 
 2) Press Windows key and enter “Control Panel” in the search field, open with Enter. Avautuu ”Kaikki ohjauspaneelin kohteet” (All Control Panel Items).
 
-Press the letter E to get to “Ease of Access Centre”, open with Enter.
+Paina E-kirjainta päästäksesi kohtaan ”Helppokäyttökeskus” (Ease of Access Centre) ja avaa se Enter-näppäimellä.
 
 Avaa sitten ”Käytä tietokonetta ilman näyttöä” (Use computer without a display) Enter-näppäimellä.
 
