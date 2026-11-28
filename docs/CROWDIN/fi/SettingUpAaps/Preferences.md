@@ -39,18 +39,18 @@
 
 (preferences-simple-mode)= **Yksinkertainen tila**
 
-The **simple mode** is activated by default when you first install **AAPS**. Kun **Yksinkertainen tila** on käytössä, suuri osa asetuksista on piilotettu, ja ne korvataan ennalta määritetyillä arvoilla. Poista yksinkertainen tila käytöstä, kun olet tutustunut **AAPS**:n käyttöliittymään ja asetuksiin.
+**Yksinkertainen tila** on oletuksena käytössä, kun asennat **AAPS**:n ensimmäisen kerran. Kun **Yksinkertainen tila** on käytössä, suuri osa asetuksista on piilotettu, ja ne korvataan ennalta määritetyillä arvoilla. Poista yksinkertainen tila käytöstä, kun olet tutustunut **AAPS**:n käyttöliittymään ja asetuksiin.
 
-**Insulin concentration support**
+**Insuliinin pitoisuuden tuki**
 
 - Enables support for different insulin concentrations (U50, U200, ...). Only enable this if you really use a concentration other than U100, and read the warnings carefully.
 - Setting hidden in [simple mode](#preferences-simple-mode).
 
-**Keep screen on**
+**Pidä näyttö päällä**
 
 - Forces Android to keep the screen on at all times. This is useful for presentations etc. But it consumes a lot of battery power. Therefore, it is recommended to connect the smartphone to a charger cable.
 
-**Instance name**
+**Instanssin nimi**
 
 - The name of the person using this phone. It tells this **AAPS** instance apart in reports and synchronization, for example if two children with type 1 diabetes in your family use **AAPS**.
 - Used in the names of exported settings files.
@@ -67,18 +67,18 @@ The skin selection from **AAPS** 3.x (Original, Low resolution, Large display...
 ![Asetukset > Ulkoasu](../images/preferences/settings_appearance.png)
 
 (Preferences-range-for-visualization)=
-### Range for visualization
+### Näytettävä alue
 
 Choose the high and low marks for the BG-graph on **AAPS** main screen and smartwatch. It is only the visualization, not the target range for your BG. Example: 70 - 180 mg/dL or 3.9 - 10 mmol/L
 
 (Preferences-show-notes-field-in-treatments-dialogs)=
-### Show notes in dialogs
+### Näytä muistiinpanot valintaikkunoissa
 
 Gives you the option to add short text notes to your treatments (bolus wizard, carbs, insulin...)
 
 Setting hidden in [simple mode](#preferences-simple-mode).
 
-### App Color Scheme
+### Sovelluksen värimalli
 
 Choose between the light theme, the dark theme, or following the phone's system setting.
 
@@ -117,7 +117,7 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 
 If the app is protected, you must enter the password or use the phone's biometric authentication to open **AAPS**, and again when you come back to it after the [protection timeout](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Jos peruutat kehotteen tai tunnistus epäonnistuu, **AAPS** näyttää ilmoituksen *Todennus epäonnistui* ja sulkee näkymänsä. It still runs in the background if it was opened successfully before.
 
 ### Bolus protection
 
@@ -154,7 +154,7 @@ If you cancel the prompt or the authentication fails, **AAPS** shows *Authorizat
 - It is recommended to set this to a sensible amount that corresponds roughly to the maximum amount of bolus insulin that you are ever likely to need for a meal or correction dose.
 - This restriction is also applied to the results of the bolus calculator.
 
-### Maximum carbs allowed
+### Suurin sallittu hiilihydraattimäärä
 
 - Defines the maximum amount of carbs, in grams, that **AAPS** bolus calculator is allowed to dose for.
 - This setting exists as a safety limit to prevent the delivery of a massive bolus due to accidental input or user error.
@@ -255,7 +255,7 @@ When using [SMB](#objectives-objective9), many people do not meal-bolus 100% of 
 * for people with slow digestion: sending all the bolus upfront can cause hypo because the insulin action is faster than the digestion.
 * to leave more room to **AAPS** to deal by itself with **BG rise**. In both cases, **AAPS** will compensate for the missing part of the bolus with SMBs, if/when deemed adequate.
 
-**Use bolus advisor**
+**Käytä bolusneuvojaa**
 
 When enabled, if you use the bolus wizard while you are in hyperglycemia, you will get a warning, prompting you if you wish to pre-bolus and eat later, when your **BG** gets back in range.
 
@@ -269,7 +269,7 @@ The Superbolus option of **AAPS** 3.x is not available as a setting in **AAPS** 
 See [AAPS screens > The main screen > Loop status](#AapsScreens-loop-status) to change loop mode now.
 
 (Preferences-minimal-request-change)=
-### Open mode minimum change
+### Open Loop -tilan pienin muutos
 
 When using **Open loop**, you will receive notifications every time **AAPS** recommends adjusting the basal rate. Voit vähentää ilmoitusten määrää joko käyttämällä [laajempaa verensokerin tavoitealuetta](#profile-glucose-targets) tai suurentamalla asetuksen ”**Open Loop -tilan pienin muutos**” prosenttiarvoa. This defines the relative change required to trigger a notification.
 
@@ -312,7 +312,7 @@ Osion alareunan **Lisäasetukset** sisältää arvoja, joita sinun ei yleensä t
 ![Asetukset > Imeytymisasetukset](../images/preferences/settings_absorption.png)
 
 (Preferences-min_5m_carbimpact)=
-### SMB min 5m carbs impact (min_5m_carbimpact)
+### SMB: hiilihydraattien vähimmäisvaikutus / 5 min (min_5m_carbimpact)
 
 Setting hidden in [simple mode](#preferences-simple-mode).
 
@@ -435,7 +435,7 @@ Tämä osio näkyy, kun **Wear**-lisäosa on otettu käyttöön kohdassa [Kokoon
 
 ![Asetukset > Wear](../images/preferences/settings_wear.png)
 
-- **Wear-ohjaus**: sallii hoitojen ja muiden toimintojen lähettämisen kellosta. Without it, the watch only displays data: the phone refuses any command from the watch, and tapping a complication that would open a control screen opens the **AAPS** menu on the watch instead.
+- **Wear-ohjaus**: sallii hoitojen ja muiden toimintojen lähettämisen kellosta. Ilman sitä kello vain näyttää tietoja: puhelin hylkää kaikki kellon komennot, ja komplikaation napauttaminen, joka avaisi ohjausnäkymän, avaa sen sijaan kellon **AAPS**-valikon.
 
 **Kellon boluslaskurin asetukset** määrittää, mitkä laskelmat sisältyvät kellon boluslaskurin tulokseen. On the watch you only enter the carbs; these switches replace the choices you would make in the bolus wizard on the phone:
 
@@ -542,7 +542,7 @@ If you select a subdirectory of AAPS, you will see an error message. Tap "OK" an
 
 ![Local directory location](../images/preferences/maintenance_settings_wrongdirectory.png)
 
-Android can silently take the directory permission away, for example after you reinstall **AAPS** or clear its storage. When that happens, **AAPS** shows a persistent **Access to the AAPS directory was lost** notification and local settings export stops working until you come back here and select the directory again. Do this promptly, otherwise your backups on the phone are no longer refreshed.
+Android can silently take the directory permission away, for example after you reinstall **AAPS** or clear its storage. Kun näin käy, **AAPS** näyttää pysyvän ilmoituksen **Pääsy AAPS-kansioon menetettiin**, ja asetusten paikallinen vienti lakkaa toimimasta, kunnes palaat tänne ja valitset kansion uudelleen. Do this promptly, otherwise your backups on the phone are no longer refreshed.
 
 (preferences-maintenance-cloud)=
 
@@ -556,7 +556,7 @@ You can export your settings, logs and CSV data to a cloud service.
 
 2. Valitse kohdassa **Valitse tallennustyyppi** vaihtoehto **Google Drive**.
 
-   ![Select Storage Type dialog](../images/preferences/maintenance_cloud_select_storage.png)
+   ![Valitse tallennustyyppi -ikkuna](../images/preferences/maintenance_cloud_select_storage.png)
 
 3. A Google sign-in page opens. Choose the Google account that will hold your backups (you can use a [dedicated Google account](../UsefulLinks/DedicatedGoogleAccountForAaps.md)).
 
@@ -568,7 +568,7 @@ You can export your settings, logs and CSV data to a cloud service.
 
 5. Kun palaat **AAPS**:ään, päänäkymän alareunaan tulee viesti **Tunnistautuminen pilvitallennukseen onnistui**:
 
-   ![Cloud storage authentication successful message](../images/preferences/maintenance_cloud_auth_success.png)
+   ![Tunnistautuminen pilvitallennukseen onnistui -viesti](../images/preferences/maintenance_cloud_auth_success.png)
 
    **Ylläpito**-valikossa kohdassa **Pilvikansio** on nyt vihreä piste, ja **Pilvi**-painikkeet kohtien **Lähetä lokit**, **Vie asetukset**, **Tuo asetukset** ja **Vie käyttäjän merkinnät Exceliin (csv)** vieressä ovat käytettävissä.
 
