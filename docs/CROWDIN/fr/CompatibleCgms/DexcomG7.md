@@ -40,9 +40,9 @@ L'application Dexcom officielle reste connectée au capteur. xDrip lit les valeu
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** ne considère pas xDrip en mode Companion App comme une [source de glycémie fiable](#GettingStarted-TrustedBGSource) : les SMB ne sont pas autorisés en permanence.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+Pour lire les notifications de l'application Dexcom sans xDrip, comme source de données fiable, utilisez le [Lecteur de notifications](#DexcomG7-notification-reader).
 ```
 
 ### Lire les notifications de l'application Dexcom
@@ -106,49 +106,49 @@ Version 9.0 ou plus récente nécessaire
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. Lecteur de notifications (G7, ONE+ et Stelo)
 
-L'application Dexcom officielle reste connectée au capteur. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+L'application Dexcom officielle reste connectée au capteur. **AAPS** lit la valeur de glycémie directement dans la notification de l'application Dexcom, sans autre application entre les deux.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Les valeurs des applications Dexcom G7, ONE+ et Stelo sont une [source de glycémie fiable](#GettingStarted-TrustedBGSource) : les SMB peuvent être autorisés en permanence.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+Par rapport aux autres méthodes de cette page, le Lecteur de notifications a des limites :
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **Pas de flèche de tendance** et **pas de complément des données manquantes (backfill)** : les valeurs manquées pendant que le téléphone était éteint ou hors de portée sont perdues.
+- Chaque valeur reçoit l'heure d'apparition de la notification, et non l'heure exacte de la mesure du capteur.
+- Seules les valeurs entre 40 et 405 mg/dl (2,2 et 22,5 mmol/l) sont lues. « LOW » et « HIGH » ne sont pas lus.
+- Stelo donne une valeur toutes les 15 minutes.
 
-### Set up the Dexcom app
+### Configurer l'application Dexcom
 
 - Gardez l'application Dexcom installée et connectée au capteur.
-- Make sure the Dexcom app shows the current glucose value in its notification. Ses notifications doivent rester visibles : ne les rendez pas silencieuses et ne les masquez pas.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- Vérifiez que l'application Dexcom affiche la valeur de glycémie actuelle dans sa notification. Ses notifications doivent rester visibles : ne les rendez pas silencieuses et ne les masquez pas.
+- Utilisez les mêmes unités de glycémie (mg/dl ou mmol/l) dans l'application Dexcom que dans **AAPS**. Sinon, **AAPS** ne peut pas lire la valeur.
 
 ### Configuration dans AAPS
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- Sélectionnez **Lecteur de notifications** dans [**Configuration → Source GLY**](#Config-Builder-bg-source) et confirmez le changement.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![Source GLY : Lecteur de notifications sélectionné](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- De retour sur l'écran principal, **AAPS** affiche **Autorisations requises**. À côté de **Accès aux notifications**, appuyez sur **Autoriser**.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![Autorisations requises : Accès aux notifications](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android ouvre sa liste d'accès aux notifications (son nom dépend de votre version d'Android, par exemple *Lecture, réponse et contrôle des notifications*). Sélectionnez **AAPS**, activez **Autoriser l'accès aux notifications** et confirmez avec **Autoriser**.
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android demande d'autoriser l'accès aux notifications pour AAPS](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android avertit qu'**AAPS** pourrait lire toutes vos notifications. **AAPS** lit seulement les notifications des applications MGC prises en charge et ignore toutes les autres.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![Accès aux notifications autorisé pour AAPS](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Revenez ensuite à l'écran d'accès aux notifications et autorisez-le.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- Si **Autoriser l'accès aux notifications** est grisé (*Contrôlé par un paramètre restreint*), Android le bloque parce qu'**AAPS** n'a pas été installé depuis le Play Store. Ouvrez les infos de l'application **AAPS** (appui long sur l'icône **AAPS** > **Infos sur l'appli**), appuyez sur le menu à trois points en haut à droite et sélectionnez **Autoriser les paramètres restreints**. Revenez ensuite à l'écran d'accès aux notifications et autorisez-le.
+- Les valeurs apparaissent dans **AAPS** quand l'application Dexcom affiche une nouvelle valeur.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Si la notification de l'application Dexcom affiche plus d'un nombre de glycémie, ou aucun, **AAPS** ignore cette notification.
 ```
