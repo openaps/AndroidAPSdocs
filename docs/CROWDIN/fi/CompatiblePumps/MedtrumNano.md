@@ -82,7 +82,7 @@ Napauta **Asetukset** **Medtrum**-kortissa kohdassa **Kokoonpano** > **Pumppu**.
 **Sarjanumero**-asetusta ei enää ole. **AAPS** finds your pump base with a Bluetooth scan the first time you activate a patch (see [Step 3](#medtrum-activate-patch)), and remembers its serial number. To use a different pump base, see [Unpair](#medtrum-unpair).
 ```
 
-#### Alarm Settings
+#### Hälytysasetukset
 
 ***Default: Beep.***
 
@@ -113,13 +113,13 @@ This setting changes the behavior of the patch. When enabled, the patch expires 
 
 If this setting is disabled, the patch does not warn you before it stops. With recent pump base firmware, a patch runs for 5 days at most.
 
-#### Pump expiry warning [hours]
+#### Pumpun vanhenemisvaroitus [tuntia]
 
 ***Default: 72 hours.***
 
 This setting changes the time of the expiration warning. When [Patch Expiration](#medtrum-patch-expiration) is enabled, **AAPS** shows a notification this many hours after activation.
 
-#### Hourly Maximum Insulin [Units]
+#### Tunnin enimmäisinsuliini [yksikköä]
 
 ***Default: 25U.***
 
@@ -127,7 +127,7 @@ This setting changes the maximum amount of insulin that can be delivered in one 
 
 Set this to a sensible value for your insulin requirements.
 
-#### Daily Maximum Insulin [Units]
+#### Päivän enimmäisinsuliini [yksikköä]
 
 ***Default: 80U.***
 
@@ -135,7 +135,7 @@ This setting changes the maximum amount of insulin that can be delivered in one 
 
 Set this to a sensible value for your insulin requirements.
 
-#### Scan on connection error
+#### Etsi pumppua yhteysvirheen jälkeen
 
 ***Default: Off.***
 
@@ -171,7 +171,7 @@ This setting is forced on when the Medtrum driver is enabled. It alerts you when
 
 For safety reasons this setting cannot be disabled.
 
-##### Pump unreachable threshold
+##### Pumpun yhteyskatkon raja
 
 ***Default: 30 min.***
 
@@ -331,20 +331,20 @@ The screen can show these rows. Some rows only appear when they have a value.
 - **Patch vanhenee**: päivämäärä ja kellonaika, jolloin patch vanhenee. Näyttää **Ei käytössä**, jos [Patch Expiration](#medtrum-patch-expiration) ei ole käytössä.
 
 (medtrum-active-alarms)=
-### Active alarms
+### Aktiiviset hälytykset
 
 This row shows any alarms that are active right now, for example a low reservoir or an expiring patch.
 
-### Refresh
+### Päivitä
 
 This button refreshes the status of the patch. It is only available when a patch is active and **AAPS** is not connected to the pump at that moment.
 
-### Change Patch
+### Vaihda patch
 
 This button starts the wizard to change the patch. See [Activate patch](#medtrum-activate-patch) for more information.
 
 (medtrum-unpair)=
-### Unpair
+### Pura pariliitos
 
 This button only appears when **AAPS** knows a pump base. It clears the stored pump base serial number and disconnects. Kun seuraavan kerran aktivoit patchin, **AAPS** etsii pumppuyksikköä uudelleen (vaihe **Etsi pumppu**). Use this if you switch to a different pump base. Only do this when no patch is active.
 
