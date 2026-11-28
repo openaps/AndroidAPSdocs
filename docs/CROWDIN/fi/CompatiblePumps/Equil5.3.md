@@ -11,7 +11,7 @@ These instructions are for configuring the Equil insulin pump.
 
 * Tubeless patch pump that communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
 * **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **Esitäyttö/täyttö** on tarjolla **Hallinta**-paneelissa, pikatoimintopalkissa ja päänäkymän laajennetussa tilapaneelissa. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
 * While the pump is suspended or stopped, **AAPS** records a 0 U/h temporary basal, so no basal insulin is counted in IOB.
 * DST and timezone changes must be handled manually.
 
@@ -26,26 +26,26 @@ These instructions are for configuring the Equil insulin pump.
 
 ### Select Equil pump
 
-Open the **menu** (☰) in the top-left corner, choose **[Configuration](#Config-Builder-pump)**, and under **Pump** select **Equil**.
+Avaa vasemman yläkulman **valikko** (☰), valitse **[Kokoonpano](#Config-Builder-pump)** ja valitse kohdasta **Pumppu** vaihtoehto **Equil**.
 
-Once it is selected, the **Equil** card shows two buttons, **Settings** and **Open plugin**:
+Kun se on valittu, **Equil**-kortissa näkyy kaksi painiketta, **Asetukset** ja **Avaa lisäosa**:
 
-![The Equil plugin selected in Configuration > Pump](../images/v4/Pumps/equil_enabled.png)
+![Equil-lisäosa valittuna kohdassa Kokoonpano > Pumppu](../images/v4/Pumps/equil_enabled.png)
 
-**Open plugin** (or **Manage** → **Pump**) opens the Equil pump screen. Before a pump is paired it looks like this:
+**Avaa lisäosa** (tai **Hallinta** → **Pumppu**) avaa Equil-pumppunäkymän. Before a pump is paired it looks like this:
 
 ![Equil pump screen before pairing](../images/v4/Pumps/equil_pump_screen.png)
 
 ### Settings
 
-Open the Equil settings with **Settings** on the **Equil** card, or with the gear icon in the top-right corner of the pump screen.
+Avaa Equil-asetukset **Equil**-kortin **Asetukset**-painikkeella tai pumppunäkymän oikean yläkulman rataskuvakkeella.
 
 ![Equil driver settings](../images/v4/Pumps/equil_settings.png)
 
-* **Low battery alarm**: warns you when the pump battery is low.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
-* **Alert tone**: how the pump alerts you: **Mute**, **Vibrate only**, **Tone only** or **Vibrate and tone**.
-* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)**, **3 U/min**, **6 U/min** or **12 U/min**. A faster bolus may give more occlusion alarms.
+* **Paristo vähissä -hälytys**: varoittaa, kun pumpun akun varaus on vähissä.
+* **Säiliö vähissä -hälytys**: varoittaa, kun säiliössä on vähän insuliinia.
+* **Hälytysääni**: miten pumppu hälyttää: **Äänetön**, **Vain värinä**, **Vain ääni** tai **Värinä ja ääni**.
+* **Bolusnopeus**: kuinka nopeasti bolus annetaan: **1,5 U/min (vakio)**, **3 U/min**, **6 U/min** tai **12 U/min**. A faster bolus may give more occlusion alarms.
 
 ![The Bolus speed choices in the Equil settings](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -58,39 +58,39 @@ When you change your **max basal** or **max bolus**, **AAPS** sends the new valu
 
 ### Pair the pump
 
-On the pump screen, press **Pair**. A wizard guides you through each step. The row of dots at the top shows how far along you are.
+Paina pumppunäkymässä **Yhdistä pariksi**. A wizard guides you through each step. The row of dots at the top shows how far along you are.
 
 If Android asks whether **AAPS** may find and connect to nearby devices, press **Allow**. **AAPS** needs this to find the pump.
 
 ![Android asking for permission to find nearby devices](../images/Equil/activate1.png)
 
-The wizard has these steps. Press **Next** to move on, or **Cancel** to leave the wizard.
+The wizard has these steps. Paina **Seuraava** siirtyäksesi eteenpäin tai **Peruuta** poistuaksesi ohjatusta toiminnosta.
 
-1. **Profile required**: only shown if you have never activated a **Profile** in **AAPS**. Select the profile to use and press **Activate profile**.
-1. **Assemble pump**: put together the pump, the filled reservoir and the charged battery.
+1. **Profiili vaaditaan**: näytetään vain, jos et ole koskaan aktivoinut **profiilia** **AAPS**:ssä. Valitse käytettävä profiili ja paina **Aktivoi profiili**.
+1. **Kokoa pumppu**: kokoa pumppu, täytetty säiliö ja ladattu akku yhteen.
 
    ![Assemble pump step](../images/Equil/activate2.png)
 
-1. **Find Pump**: **AAPS** scans for nearby Equil pumps. Select your pump from the list.
+1. **Etsi pumppu**: **AAPS** etsii lähellä olevia Equil-pumppuja. Select your pump from the list.
 
    ![Find Pump step with an Equil pump in the list](../images/Equil/find_pump.png)
-1. **Pair device**: you can enter a pairing password in **Set pair password**. It must be 4 characters long, chosen from `ABCDEF0123456789`. Press **Pair**.
+1. **Yhdistä laite pariksi**: voit syöttää yhdistämisen salasanan kohtaan **Aseta pariksi yhdistämisen salasana**. It must be 4 characters long, chosen from `ABCDEF0123456789`. Paina **Yhdistä pariksi**.
 
    ![Pair device step with the pairing password](../images/Equil/activate3.png)
 
-1. **Select Insulin**: only shown if you have more than one insulin set up. Select the insulin in the reservoir.
-1. **Prime / Fill**: the pump must **not** be on its base plate. Press **Prime/Fill** and prime the reservoir until there is a drop of insulin on the needle tip. Press **Next**.
+1. **Valitse insuliini**: näytetään vain, jos olet määrittänyt useamman kuin yhden insuliinin. Select the insulin in the reservoir.
+1. **Esitäyttö/täyttö**: pumppu **ei** saa olla pohjalevyllään. Paina **Esitäyttö/täyttö** ja täytä säiliötä, kunnes neulan kärjessä on insuliinipisara. Paina **Seuraava**.
 
    ![Prime / Fill step](../images/Equil/prime_fill.png)
-1. **Site Rotation**: only shown if **Manage pump site rotation** is turned on in the site rotation settings. Tap where you will attach the pump, or press **Skip**.
-1. **Attach pump**: attach the pump to its base plate.
+1. **Pistokohtien kierto**: näytetään vain, jos **Hallitse pumpun pistokohtien kiertoa** on otettu käyttöön pistokohtien kierron asetuksissa. Napauta kohtaa, johon kiinnität pumpun, tai paina **Ohita**.
+1. **Kiinnitä pumppu**: kiinnitä pumppu pohjalevyynsä.
 
    ![Attach pump step](../images/Equil/attach_pump.png)
-1. **Prime cannula**: once the pump is on the base plate, press **Purge air** to remove air from the cannula. Press **Next**.
+1. **Kanyylin esitäyttö**: kun pumppu on pohjalevyllä, paina **Poista ilma** poistaaksesi ilman kanyylista. Paina **Seuraava**.
 
    ![Prime cannula step with the Purge air button](../images/Equil/prime_cannula.png)
 
-1. **Confirm**: put the pump on your body and press **Finish**.
+1. **Vahvista**: kiinnitä pumppu kehoosi ja paina **Valmis**.
 
    ![Confirm step with the Finish button](../images/Equil/confirm.png)
 
@@ -102,18 +102,18 @@ If you set your own pairing password (recommended for your safety), store it som
 
 Once the pump is paired, the pump screen shows these buttons:
 
-* **Refresh**: reads the state and the history of the pump now.
-* **Suspend** / **Resume delivery**: stop or restart insulin delivery.
-* **Change reservoir**: guides you through detaching the pump, fitting a new reservoir (and, if needed, a new battery), priming and attaching it again. The first step asks *Will you also put on a new infusion set (base plate and cannula)?*
-  * **Yes, new infusion set**: you choose the site, the cannula is primed, and **AAPS** records an insulin change and a cannula change.
-  * **No, only reservoir or battery**: the cannula is not primed and **AAPS** records only an insulin change.
+* **Päivitä**: lukee pumpun tilan ja historiatiedot heti.
+* **Keskeytä** / **Jatka annostelua**: keskeyttää tai käynnistää uudelleen insuliinin annostelun.
+* **Vaihda säiliö**: opastaa sinut irrottamaan pumpun, asentamaan uuden säiliön (ja tarvittaessa uuden akun), täyttämään ja kiinnittämään sen uudelleen. The first step asks *Will you also put on a new infusion set (base plate and cannula)?*
+  * **Kyllä, uusi infuusiosetti**: valitset pistokohdan, kanyyli täytetään ja **AAPS** kirjaa insuliinin vaihdon ja kanyylin vaihdon.
+  * **Ei, vain säiliö tai paristo**: kanyylia ei täytetä, ja **AAPS** kirjaa vain insuliinin vaihdon.
 
   After a reservoir change the battery level shows **-** until **AAPS** reads it again from the pump.
 
   ![The first step of Change reservoir asks about a new infusion set](../images/Equil/change_reservoir_question.png)
 
-* **History**: shows the events recorded by the pump.
-* **Unpair device**: guides you through detaching the pump and unpairing it from **AAPS**. This stops insulin delivery, moves the pump plunger back to the bottom, and deletes the pairing.
+* **Historia**: näyttää pumpun kirjaamat tapahtumat.
+* **Pura laitteen pariliitos**: opastaa sinut irrottamaan pumpun ja purkamaan sen yhdistämisen **AAPS**:stä. This stops insulin delivery, moves the pump plunger back to the bottom, and deletes the pairing.
 
 ### Alarms
 
