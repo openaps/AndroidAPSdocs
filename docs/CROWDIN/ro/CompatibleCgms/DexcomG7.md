@@ -40,9 +40,9 @@ Aplicația oficială Dexcom rămâne conectată la senzor. xDrip reads the gluco
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** nu consideră xDrip în modul Companion App o [sursă de date de glicemie de încredere](#GettingStarted-TrustedBGSource): SMB nu sunt permise tot timpul.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+Pentru a citi notificările aplicației Dexcom fără xDrip, ca sursă de date de încredere, folosiți [Cititor notificări](#DexcomG7-notification-reader).
 ```
 
 ### Citirea notificărilor aplicației Dexcom
@@ -106,49 +106,49 @@ Versiunea 9.0+ necesară
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. Cititor notificări (G7, ONE+ și Stelo)
 
-Aplicația oficială Dexcom rămâne conectată la senzor. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+Aplicația oficială Dexcom rămâne conectată la senzor. **AAPS** citește valoarea glicemiei direct din notificarea aplicației Dexcom, fără nicio altă aplicație intermediară.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Valorile din aplicațiile Dexcom G7, ONE+ și Stelo sunt o [sursă de date de glicemie de încredere](#GettingStarted-TrustedBGSource): SMB-urile pot fi permise tot timpul.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+Față de celelalte metode de pe această pagină, Cititor notificări are limite:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **Fără săgeată de tendință** și **fără completarea datelor lipsă (backfill)**: valorile pierdute cât timp telefonul a fost oprit sau în afara razei se pierd.
+- Fiecare valoare primește ora la care a apărut notificarea, nu ora exactă a citirii senzorului.
+- Sunt citite doar valorile între 40 și 405 mg/dL (2,2 și 22,5 mmol/L). "LOW" și "HIGH" nu sunt citite.
+- Stelo oferă o valoare la fiecare 15 minute.
 
-### Set up the Dexcom app
+### Configurați aplicația Dexcom
 
 - Păstrați aplicația Dexcom instalată și conectată la senzor.
-- Make sure the Dexcom app shows the current glucose value in its notification. Its notifications must stay visible: do not silence or hide them.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- Asigurați-vă că aplicația Dexcom afișează valoarea curentă a glicemiei în notificarea sa. Its notifications must stay visible: do not silence or hide them.
+- Folosiți în aplicația Dexcom aceleași unități de glicemie (mg/dL sau mmol/L) ca în **AAPS**. Altfel **AAPS** nu poate citi valoarea.
 
 ### Configurarea în AAPS
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- Selectați **Cititor notificări** în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source) și confirmați schimbarea.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![Sursă glicemie: Cititor notificări selectat](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- Când reveniți pe ecranul principal,**AAPS** afișează **Permisiuni necesare**. Lângă **Acces la notificări**, apăsați **Acordați**.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![Permisiuni necesare: Acces la notificări](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android deschide lista sa de acces la notificări (numele ei depinde de versiunea de Android, de exemplu *Notification read, reply & control*). Selectați **AAPS**, activați **Permiteți accesul la notificări** și confirmați cu **Permiteți**.
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android cere să permiteți accesul la notificări pentru AAPS](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android avertizează că **AAPS** ar putea citi toate notificările dumneavoastră. **AAPS** citește doar notificările aplicațiilor CGM acceptate și le ignoră pe toate celelalte.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![Acces la notificări permis pentru AAPS](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Then go back to the notification access screen and allow it.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- Dacă **Permiteți accesul la notificări** este gri (*Controlat de o setare restricționată*), Android îl blochează deoarece **AAPS** nu a fost instalat din Play Store. Deschideți informațiile aplicației **AAPS** (apăsați lung pe pictograma **AAPS** > **Informații despre aplicație**), apăsați meniul cu trei puncte din dreapta sus și selectați **Permiteți setările restricționate**. Then go back to the notification access screen and allow it.
+- Valorile apar în **AAPS** când aplicația Dexcom afișează o valoare nouă.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Dacă notificarea aplicației Dexcom arată mai mult de un număr de glicemie sau niciunul, **AAPS** ignoră acea notificare.
 ```
