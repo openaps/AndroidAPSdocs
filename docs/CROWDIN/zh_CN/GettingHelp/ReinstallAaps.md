@@ -17,7 +17,7 @@ You need to uninstall and reinstall **AAPS** when your new apk is signed with a 
 If you still have your keystore, you don't need this page: reuse it and [update **AAPS**](../Maintenance/UpdateToNewVersion.md) in place.
 
 (reinstall-aaps-before)=
-## Before you start
+## 开始之前
 
 - Uninstalling **AAPS** deletes all its settings, your [objectives](../SettingUpAaps/CompletingTheObjectives.md) and the current pump connection. You get them back by importing your **settings file**, so make sure you have a recent one.
 - The settings file does not contain your treatment and glucose history. If you upload to [Nightscout](../SettingUpAaps/SettingUpTheReportingServer.md), you can load it back after the reinstall (step 8).
@@ -113,7 +113,7 @@ Open the menu (☰) > **Maintenance**, select the **Local** chip next to **Impor
 
 The list shows each file with its **AAPS** version and how old it is. Choose the file you exported in step 1.
 
-![List of settings files to import](../images/ReinstallAaps/reinstall_import_file_list.png)
+![可导入的设置文件列表](../images/ReinstallAaps/reinstall_import_file_list.png)
 
 You don't need to set a master password in the new **AAPS** first. Type the master password you used for the export in **Decryption password** and tap **Decrypt**. **File was encrypted with a different password** is expected: the new **AAPS** doesn't know your password yet. The import restores it with your other settings.
 
