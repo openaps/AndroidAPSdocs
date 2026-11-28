@@ -45,11 +45,11 @@ Cliquez [ici](<https://drive.google.com/file/d/1dMZTIolO-kd2eB0soP7boEVtHeCDEQBF
  Voici les étapes montrées dans la vidéo :
 
 Dans cet exemple : 
-- Your existing “_Everyday_” Google account is <donald.muck42@gmail.com>; ![](../images/Building-the-App/building_0002.png)
+- Votre compte Google existant «_de tous les jours_ » est <donald.muck42@gmail.com> ; ![](../images/Building-the-App/building_0002.png)
 - Votre nouveau compte Gmail « _AAPS_ » sera : <donald.muck42.aaps@gmail.com> ; ![](../images/Building-the-App/building_0003.png)
 
 
-### Go to <https://myaccount.google.com> 
+### Allez sur <https://myaccount.google.com> 
 
  Si vous êtes déjà connecté à Google, vous arriverez sur la page **Mon compte** de votre compte « de tous les jours ». (1) Click on the top right of the page on your profile picture (in this case, a simple ![](../images/Building-the-App/building_0002.png)) (2) select “_add another account_”.
 
