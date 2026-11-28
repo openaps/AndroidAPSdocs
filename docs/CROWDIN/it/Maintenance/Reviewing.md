@@ -10,7 +10,7 @@
 
 - Tap the **date card** to pick the day you want to review.
 - The graphs open zoomed out to show the **whole selected day**. Pinch to zoom in on part of it.
-- Use the **<** and **>** arrows to move one day back or forward, and **Now** to return to the current day.
+- Usa le frecce **<** e **>** per spostarti di un giorno indietro o avanti, e **Adesso** per tornare al giorno corrente.
 - I grafici mostrano gli stessi dati dei grafici della schermata principale (glicemia, trattamenti, basale, IOB, COB, attività, deviazioni...).
 
 (reviewing-statistics)=
@@ -34,7 +34,7 @@ The **Total Daily Dose** card shows one line per day for the previous days (up t
 - **Basale**: solo la basale.
 - **Bolus**: the sum of bolus treatments and SMBs.
 - **TDD Total**: the Total Daily Dose of insulin (**TDD**), the sum of bolus and basal insulin delivered during the day.
-- **Carbs**: declared carbs and eCarbs treatments.
+- **CHO**: i carboidrati dichiarati e i trattamenti CHO estesi.
 
 The **TDD** section is calculated when you open the page and takes a few seconds to compute. Tocca **Ricalcola** per calcolarla di nuovo.
 
@@ -79,7 +79,7 @@ The **Ambulatory Glucose Profile** (**AGP**) shows how your glucose usually move
 
 ![Statistiche: la scheda Glicemia con il grafico AGP](../images/Maintenance/statistics_agp.png) ![Statistics: Glycemic overview and glucose metrics](../images/Maintenance/statistics_agp2.png)
 
-Below the AGP, the **Glucose Pentagon (CGP)** card draws five measures of your last 14 days of glucose as a pentagon. A smaller pentagon means better glucose control.
+Sotto l'AGP, la scheda **Pentagono del glucosio (CGP)** disegna come pentagono cinque misure della tua glicemia degli ultimi 14 giorni. A smaller pentagon means better glucose control.
 
 ![Statistics: the Glucose Pentagon](../images/Maintenance/statistics_cgp.png)
 
@@ -90,7 +90,7 @@ Below the AGP, the **Glucose Pentagon (CGP)** card draws five measures of your l
 - **Raw TDD** / **Cleaned TDD**: choose the total daily dose as delivered, or the TDD minus insulin for carbs.
 - **Scostamento ciclo**: sposta l'inizio del ciclo (da 0 a 27 giorni).
 
-![Statistics: the Cycle tab with the TDD Cycle Pattern](../images/Maintenance/statistics_cycle.png)
+![Statistiche: la scheda Ciclo con il Pattern ciclo TDD](../images/Maintenance/statistics_cycle.png)
 
 Servono almeno 56 giorni di dati (2 cicli). Con meno dati, la scheda mostra **Dati insufficienti (servono almeno 56 giorni per 2 cicli)**. Il pattern viene calcolato solo quando apri la scheda **Ciclo**, perché legge 168 giorni di dati.
 
@@ -104,7 +104,7 @@ Open the **menu** (☰) in the top-left corner of the main screen and select **T
 * Basale temporanea
 * [Target temporaneo](../DailyLifeWithAaps/TempTargets.md)
 * [Cambio profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
-* Careportal: notes and careportal entries
+* Careportale: note e voci del Careportale
 * Modalità esecuzione: cronologia dello stato del loop
 * Voce utente: altre note che non vengono inviate a Nightscout
 
@@ -124,21 +124,21 @@ In questa scheda puoi vedere il registro dei boli e dei carboidrati. Each bolus 
 
 Le voci dei carboidrati (riga **2**) sono mostrate con la loro quantità in grammi.
 
-If you have used the [Bolus Wizard](#aaps-screens-bolus-wizard) to calculate insulin dosage, you can press the “Calc” text on the bolus line to show the details of how the bolus was calculated.
+Se hai usato il [Calcolatore](#aaps-screens-bolus-wizard) per calcolare la dose di insulina, puoi toccare il testo “Calc” sulla riga del bolo per vedere i dettagli di come è stato calcolato il bolo.
 
 Depending on the pump used, insulin and carbs can be shown in one single line, or will result in multiple lines: one for the calculation detail, one for the carbs, one for the bolus itself.
 
 The Treatments history can be used to correct faulty carb entries (_i.e._ you over- or underestimated carbs). Nota che non è possibile modificare una voce esistente: devi seguire questa procedura:
 
-1. Check and remember actual COB and IOB on the main screen.
+1. Controlla e annota i COB e l'IOB attuali nella schermata principale.
 2. Depending on pump, carbs might be shown together with insulin in one line or as a separate entry (i.e. with Dana RS).
 3. Remove the entry with the faulty carb amount: press the trashcan icon, select the lines to remove, and then press the trashcan icon again to finalize.
-4. Make sure carbs are removed successfully by checking COB on the main screen again.
+4. Controlla che i carboidrati siano stati rimossi, guardando di nuovo i COB nella schermata principale.
 5. Do the same for IOB if there is just one line including carbs and insulin.
 
-   → If carbs are not removed as intended, and you add additional carbs as explained here (6.), COB will be too high and that might lead to too high insulin delivery.
+   → Se i carboidrati non vengono rimossi come previsto e ne aggiungi altri come spiegato qui (6.), i COB saranno troppo alti e questo potrebbe portare a un'erogazione di insulina troppo alta.
 
-6. Enter the correct carb amount again (**Treatments → Carbs** in the bottom navigation, or a [QuickLaunch](#quicklaunch) **Carbs** button) and make sure to set the correct event time.
+6. Inserisci di nuovo la quantità corretta di carboidrati (**Trattamenti → CHO** nella navigazione in basso, oppure un pulsante **CHO** di [QuickLaunch](#quicklaunch)) e assicurati di impostare l'ora corretta dell'evento.
 7. If there is just one line including carbs and insulin you have to add also the amount of insulin. Make sure to set the correct event time and check IOB on the main screen after confirming the new entry.
 
 ### Basale temporanea
@@ -173,7 +173,7 @@ You can use the **Clone** button shown on line **2** to make a copy of a **Profi
 
 ![Care portal](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in Nightscout.
+Questa scheda mostra tutte le note e le voci del Careportale registrate in Nightscout.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Modalità esecuzione
