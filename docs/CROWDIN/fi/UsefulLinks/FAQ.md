@@ -120,7 +120,7 @@ Tarkista [NSClientin yhteysasetukset](#Preferences-nsclient): **Käytä mobiilid
 
 (FAQ-advanced-filtering)=
 
-#### Why does AAPS say 'SMB always and after carbs disabled because active BG source doesn't support advanced filtering'?
+#### Miksi AAPS sanoo ”SMB aina ja hiilihydraattien jälkeen poistettu käytöstä, koska aktiivinen verensokerilähde ei tue edistynyttä suodatusta”?
 
 **Ota SMB aina käyttöön** ja **Ota SMB käyttöön hiilihydraattien jälkeen** ovat käytettävissä vain [luotetun verensokeritietojen lähteen](#GettingStarted-TrustedBGSource) kanssa: sensorin ja CGM-sovelluksen, joka pystyy kertomaan **AAPS**:lle, mistä sensorista lukemat tulevat. With any other BG source, **AAPS** switches these two options off and shows this message. Check the list of trusted sources and, if your sensor is listed, make sure you use one of the CGM apps shown for it. Katso myös [Verensokeritietojen tasoitus](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
@@ -149,7 +149,7 @@ You can find the AAPS wallpaper for your phone on the [phones page](#Phones-phon
 
 ### Daily usage
 
-Many of the situations below can be prepared once as a [scene](#scenes): a preset that switches profile, temp target and other settings with one tap. **AAPS** offers ready-made templates, for example *Exercise*, *Sleep*, *Alcohol* or *Bathing*.
+Many of the situations below can be prepared once as a [scene](#scenes): a preset that switches profile, temp target and other settings with one tap. **AAPS** tarjoaa valmiita malleja, esimerkiksi *Liikunta*, *Uni*, *Alkoholi* tai *Kylpeminen*.
 
 #### Hygiene
 
@@ -157,7 +157,7 @@ Many of the situations below can be prepared once as a [scene](#scenes): a prese
 
 ##### What to do when taking a shower or bath?
 
-You can remove the pump while taking a shower or bath. For this short period of time you may not need it, but you should tell AAPS that you've disconnected so that the IOB calculations are correct. See [description above](#FAQ-disconnect-pump). The *Bathing* [scene](#scenes) template does this for you.
+You can remove the pump while taking a shower or bath. For this short period of time you may not need it, but you should tell AAPS that you've disconnected so that the IOB calculations are correct. See [description above](#FAQ-disconnect-pump). [Tilannepohja](#scenes) *Kylpeminen* tekee tämän puolestasi.
 
 #### Work
 
@@ -181,7 +181,7 @@ When looping you should try these steps:
 
 Pre- and post-processing of these settings is important. Tee muutokset ajoissa ennen liikuntaa ja ota huomioon lihasten glykogeenivarastojen täyttymisen vaikutus.
 
-The *Exercise* and *Post-exercise Night* [scene](#scenes) templates bundle these settings, so you can start them with one tap. If you do sports regularly at the same time (i.e. sports class in your gym) you can consider using [automation](../DailyLifeWithAaps/Automations.md) to start the profile switch and TT, or the scene. Location based automation might also be an idea but makes preprocessing more difficult.
+[Tilannepohjat](#scenes) *Liikunta* ja *Liikunnan jälkeinen yö* kokoavat nämä asetukset yhteen, joten voit käynnistää ne yhdellä napautuksella. If you do sports regularly at the same time (i.e. sports class in your gym) you can consider using [automation](../DailyLifeWithAaps/Automations.md) to start the profile switch and TT, or the scene. Location based automation might also be an idea but makes preprocessing more difficult.
 
 The percentage of the profile switch, the value for your activity temp target and best time for the changes are individual. Start on the safe side if you are looking for the right value for you (start with lower percentage and higher TT).
 
@@ -197,7 +197,7 @@ Drinking alcohol is risky in closed loop mode as the algorithm cannot predict th
 * setting high temp targets and deactivating UAM to avoid the loop increasing IOB due to an unannounced meal or
 * do a [profile switch](#ProfileSwitch-change-percentage) to noticeably less than 100% 
 
-The *Alcohol* [scene](#scenes) template is a starting point you can adapt to your own method.
+[Tilannepohja](#scenes) *Alkoholi* on lähtökohta, jota voit muokata oman tapasi mukaan.
 
 When drinking alcohol, you always have to have an eye on your CGM to manually avoid a hypoglycemia by eating carbs.
 
@@ -217,7 +217,7 @@ Some people have discovered problems with local broadcast (AAPS not receiving BG
 
 ![xDrip Basic Inter-app Settings Identify receiver](../images/xDrip_InterApp_NS.png)
 
-If you want different settings at night (for example a higher target), the *Sleep* [scene](#scenes) template is a good starting point.
+Jos haluat yöksi eri asetukset (esimerkiksi korkeamman tavoitteen), [tilannepohja](#scenes) *Uni* on hyvä lähtökohta.
 
 #### Traveling
 
@@ -346,7 +346,7 @@ Avaa **valikko** (☰) ja valitse **Hoitohistoria**. Long press an entry to sele
 
 #### How to configure battery savings?
 
-Your phone may suspend **AAPS** and related apps (CGM app, Bluetooth) when you are not using it. **AAPS** then cannot do its work, and Bluetooth connections to the sensor and pump (or RileyLink) may be shut down, causing "pump unreachable" alerts and communication errors.
+Your phone may suspend **AAPS** and related apps (CGM app, Bluetooth) when you are not using it. Silloin **AAPS** ei voi tehdä työtään, ja Bluetooth-yhteydet sensoriin ja pumppuun (tai RileyLinkiin) voivat katketa, mikä aiheuttaa ”Pumppu ei ole tavoitettavissa” -hälytyksiä ja tiedonsiirtovirheitä.
 
 Turn off battery optimization for **AAPS**, your CGM app (e.g. xDrip) and the Bluetooth system app. The way to do this depends on the phone's brand, model and Android version:
 
