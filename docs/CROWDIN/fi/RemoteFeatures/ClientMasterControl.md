@@ -30,7 +30,7 @@ In **AAPS** v3, **AAPSClient** could only write unsigned care-portal treatments 
 
 The guiding principle is **the master is in charge**:
 
-1. The client sends an *intent* (“bolus 2 U”, “start the Exercise scene”, “set this temp target”…).
+1. Client lähettää *aikeen* (”bolus 2 U”, ”käynnistä Exercise-tilanne”, ”aseta tämä tilapäinen tavoite”…).
 2. The **master** re-computes and **caps** the action against its **own** live data (profile, IOB, COB, current temp target, pump), and **authors the exact confirmation** the user will see.
 3. The client (or watch) shows the **master's** confirmation text — it never builds its own.
 4. On confirmation the master **executes once** and reports the result back to the client.
@@ -41,12 +41,12 @@ What this means for you:
 - **A role for each client**: you decide what each client may do, from *Read-only* to *Admin* — see [Client roles](#client-master-control-roles).
 - **Insulin bolus from a client**: the master delivers it on its pump, and the client shows the delivery progress.
 - **The master decides**: it caps every action against its own constraints and writes the confirmation shown on the client.
-- **Only paired clients change therapy**: while client control is on, the master no longer takes treatments or changes typed directly into Nightscout — see [Hardened mode](#client-master-control-hardened-mode).
+- **Vain pariksi yhdistetyt clientit muuttavat hoitoa**: kun client-ohjaus on käytössä, master ei enää ota vastaan hoitoja tai muutoksia, jotka on kirjoitettu suoraan Nightscoutiin – katso [Hardened mode](#client-master-control-hardened-mode).
 - **Each client gets its own Nightscout token** with only the rights a client needs — see [The client's own Nightscout token](#client-master-control-own-token).
 - **Master offline**: actions are blocked with a clear message.
 - **Revoking a client** takes one tap (per client), or use the master's switch to stop all clients.
 
-Actions that can be triggered from a client: **bolus**, **carbs / eCarbs**, **temporary target** (set & cancel), **profile switch**, **loop / running-mode** change, **temp basal** (set & cancel), **extended bolus** (set & cancel), **insulin selection**, and **[scenes](../DailyLifeWithAaps/Scenes.md)**. A subset of bidirectional **preferences** is also kept in sync between master and clients.
+Clientistä voi käynnistää nämä toiminnot: **bolus**, **hiilihydraatit / eCarbs**, **tilapäinen tavoite** (asetus ja peruminen), **profiilin vaihto**, **loopin / käyttötilan** muutos, **tilapäinen basaali** (asetus ja peruminen), **jatkettu bolus** (asetus ja peruminen), **insuliinin valinta** ja **[tilanteet](../DailyLifeWithAaps/Scenes.md)**. A subset of bidirectional **preferences** is also kept in sync between master and clients.
 
 ---
 
@@ -57,7 +57,7 @@ Actions that can be triggered from a client: **bolus**, **carbs / eCarbs**, **te
 - The **master** runs the normal `full` **AAPS** build and is connected to your pump.
 - The **master** uses **NSClientV3** with your Nightscout and is showing *connected*. Give it an **admin token** of your Nightscout: with it the master can make a token of its own for each client and show it to the client as a QR code.
 - The **client** runs **[AAPSClient](AapsClient.md)** (or **AAPSClient2** / **AAPSClient3** for further patients — see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). It must use the **same** Nightscout. If you set it up with the master's QR code, the client gets its Nightscout address and token from the master; otherwise set up **NSClientV3** on it yourself first.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. While client control is on, **AAPS** keeps websockets on, on the master and on paired clients. Your Nightscout host must support websockets.
+- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. Kun client-ohjaus on käytössä, **AAPS** pitää websocketit päällä masterissa ja pariksi yhdistetyissä clienteissa. Your Nightscout host must support websockets.
 ```
 
 Pairing and synchronization are two different things:
@@ -72,13 +72,13 @@ Pairing and synchronization are two different things:
 (client_master_master_setup)=
 ### 1. On the master — enable control and add a client
 
-On the master, open the **Manage** screen and choose **Authorized clients**.
+Avaa masterissa **Hallinta**-näkymä ja valitse **Valtuutetut clientit**.
 
-Turn on **Allow client control** (it is **off** by default). This is the master kill-switch: with it off, no client can send commands, but your paired clients are kept so you can turn it back on later. Turning it on also turns on [Hardened mode](#client-master-control-hardened-mode), shown as "*Hardened mode on*" with an **(i)** that explains it. In [Simple Mode](#preferences-simple-mode) client control is always on, so the switch is not shown.
+Kytke **Salli client-ohjaus** päälle (se on oletuksena **pois**). This is the master kill-switch: with it off, no client can send commands, but your paired clients are kept so you can turn it back on later. Turning it on also turns on [Hardened mode](#client-master-control-hardened-mode), shown as "*Hardened mode on*" with an **(i)** that explains it. [Yksinkertaisessa tilassa](#preferences-simple-mode) client-ohjaus on aina päällä, joten kytkintä ei näytetä.
 
-![Authorized clients screen on the master](../images/v4/ClientMaster/authorized_clients_master.png)
+![Valtuutetut clientit -näkymä masterissa](../images/v4/ClientMaster/authorized_clients_master.png)
 
-Tap the **+** button (bottom right) to add a client. In the **New client** dialog:
+Tap the **+** button (bottom right) to add a client. **Uusi client** -valintaikkunassa:
 
 1. Enter a **device name**, so you can recognize it in the list.
 2. Choose **how the phone is set up** (see the table below).
@@ -123,12 +123,12 @@ The PIN protects the pairing secret that is exchanged through Nightscout. Share 
 
 You can scan the master's QR code in two places:
 
-- in the client's **Setup Wizard**, on the step "**Set up from the master**", which comes before the Nightscout step. One scan then sets up Nightscout and, with a code that pairs, also the pairing, so the setup is finished: the wizard closes and the home screen opens;
-- at any time later from **Manage → Pair with master → Scan QR code**.
+- clientin **Ohjattu käyttöönotto** -toiminnossa vaiheessa ”**Määritä masterista**”, joka tulee ennen Nightscout-vaihetta. One scan then sets up Nightscout and, with a code that pairs, also the pairing, so the setup is finished: the wizard closes and the home screen opens;
+- milloin tahansa myöhemmin kohdasta **Hallinta → Yhdistä pariksi masterin kanssa → Skannaa QR-koodi**.
 
-The first time, **AAPSClient** asks for the **camera** permission. If you refuse it, the screen says that the camera is needed, and you can allow it with **Try again** or pair with the PIN instead.
+The first time, **AAPSClient** asks for the **camera** permission. Jos kieltäydyt, näyttö kertoo, että kamera tarvitaan. Voit sallia sen painamalla **Yritä uudelleen** tai yhdistää pariksi PIN-koodilla.
 
-Point the camera at the code. The client shows what the code does — the Nightscout address and, for a code that pairs, the master it pairs with — and asks "**Use this code?**". Tap **Use**: the client turns on **NSClientV3**, replaces its Nightscout address and token with the ones from the code and turns on websockets. A code that pairs also pairs the phone; it says hello to the master as soon as it has connected to Nightscout.
+Point the camera at the code. Client näyttää, mitä koodi tekee – Nightscout-osoitteen ja pariksi yhdistävän koodin kohdalla myös masterin, johon se yhdistää – ja kysyy ”**Käytetäänkö tätä koodia?**”. Napauta **Käytä**: client ottaa käyttöön **NSClientV3**:n, korvaa Nightscout-osoitteensa ja käyttötunnisteensa koodin tiedoilla ja kytkee websocketit päälle. A code that pairs also pairs the phone; it says hello to the master as soon as it has connected to Nightscout.
 
 ![The client's Set up from the master wizard step](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -139,28 +139,28 @@ A computer without camera: use the PIN there.
 
 #### Entering the PIN
 
-On the client, open **Manage → Pair with master** (or the wizard step **Pair with master**, after the Nightscout step), **enter the 8-digit PIN** shown on the master and tap **Pair**. The client uses the PIN to securely retrieve the pairing offer through Nightscout, then asks "**Pair with this master?**" and shows the master's identifier. Tap **Pair** to confirm (see [Pairing with the master](#aapsclient-pairing-with-the-master) for a screenshot).
+Avaa clientissä **Hallinta → Yhdistä pariksi masterin kanssa** (tai ohjatun toiminnon vaihe **Yhdistä pariksi masterin kanssa** Nightscout-vaiheen jälkeen), **syötä masterissa näkyvä 8-numeroinen PIN-koodi** ja napauta **Yhdistä pariksi**. Client hakee PIN-koodin avulla turvallisesti yhdistämistarjouksen Nightscoutin kautta, kysyy sitten ”**Yhdistetäänkö pariksi tämän masterin kanssa?**” ja näyttää masterin tunnisteen. Vahvista napauttamalla **Yhdistä pariksi** (kuvakaappaus kohdassa [Yhdistäminen pariksi masterin kanssa](#aapsclient-pairing-with-the-master)).
 
-![Pair-with-master screen on the client before pairing — enter the PIN here](../images/v4/ClientMaster/pair_with_master_unpaired.png)
+![Clientin Yhdistä pariksi masterin kanssa -näkymä ennen pariksi yhdistämistä – syötä PIN-koodi tähän](../images/v4/ClientMaster/pair_with_master_unpaired.png)
 
 #### After pairing
 
-Once a client is paired it sends a **Hello** to the master and appears in the master's **Authorized clients** list as **Active**, with a *“last seen”* time. The client knows its [role](#client-master-control-roles) from the pairing, so it shows the right buttons at once. A pairing made in the Setup Wizard finishes the wizard. In the same step the two phones replace the pairing secret with a new one that never travelled (see [Security notes](#client-master-control-security)), and a client that was set up with the PIN gets its own Nightscout token (see [The client's own Nightscout token](#client-master-control-own-token)). A client can be paired with **one** master at a time; to pair with a different master, **Unpair** first.
+Kun client on yhdistetty pariksi, se lähettää masterille **Hello**-viestin ja näkyy masterin **Valtuutetut clientit** -luettelossa tilassa **Aktiivinen** sekä *”Nähty viimeksi”* -ajan kanssa. The client knows its [role](#client-master-control-roles) from the pairing, so it shows the right buttons at once. Ohjattu käyttöönotto -toiminnossa tehty pariksi yhdistäminen päättää ohjatun toiminnon. In the same step the two phones replace the pairing secret with a new one that never travelled (see [Security notes](#client-master-control-security)), and a client that was set up with the PIN gets its own Nightscout token (see [The client's own Nightscout token](#client-master-control-own-token)). Client voi olla yhdistettynä pariksi vain **yhden** masterin kanssa kerrallaan; jos haluat yhdistää sen toiseen masteriin, valitse ensin **Pura pariliitos**.
 
-![Pair-with-master screen on the client (already-paired state)](../images/v4/ClientMaster/pair_with_master_client.png)
+![Clientin Yhdistä pariksi masterin kanssa -näkymä (jo pariksi yhdistetty)](../images/v4/ClientMaster/pair_with_master_client.png)
 
 ### 3. Managing clients
 
-From the master's **Authorized clients** screen you can, at any time:
+Masterin **Valtuutetut clientit** -näkymässä voit milloin tahansa:
 
 - **Change the role** of a client with the row of four buttons under its name. The new role takes effect at once, without pairing again.
 - **See which Nightscout token** a client writes with: "*Own Nightscout token*" is what you want. A red line "*Uses the Nightscout token …, which has more rights than a client needs*" means the client still uses a token with more rights, usually your admin token — see [The client's own Nightscout token](#client-master-control-own-token).
 - **Revoke** a single client — tap the **trash** icon next to it. The client can no longer send commands until it is paired again. Its own Nightscout token is deleted too, so it can no longer read your Nightscout either.
-- **Stop all control** without losing the pairings — turn off **Allow client control**.
+- **Pysäyttää kaiken ohjauksen** menettämättä pariksi yhdistämisiä – kytke **Salli client-ohjaus** pois.
 
-Phones set up with **QR code: Nightscout only** are listed below the clients, under "**Read Nightscout only**". For each of them you can show the QR code again (to set up the same phone again) or delete its token, which ends its access to your Nightscout.
+Puhelimet, jotka on otettu käyttöön vaihtoehdolla **QR-koodi: vain Nightscout**, näkyvät clientien alla otsikon ”**Vain Nightscoutin luku**” alla. For each of them you can show the QR code again (to set up the same phone again) or delete its token, which ends its access to your Nightscout.
 
-![Authorized clients with a paired client (role buttons, own Nightscout token) and a phone under Read Nightscout only](../images/v4/ClientMaster/authorized_clients_roles.png)
+![Valtuutetut clientit, jossa on pariksi yhdistetty client (roolipainikkeet, oma Nightscout-käyttötunniste) ja puhelin kohdassa Vain Nightscoutin luku](../images/v4/ClientMaster/authorized_clients_roles.png)
 
 ---
 
@@ -169,31 +169,31 @@ Phones set up with **QR code: Nightscout only** are listed below the clients, un
 
 Each paired client has a **role**. The master checks it for every command, and the client shows only what its role allows. A new role takes effect at once, without pairing again. The roles build on each other: each one can do everything the one before it can.
 
-| Role          | The client may                                                                                                                                                                                                                |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Read-only** | only show data. It stays paired, so it is ready when you give it a higher role.                                                                                                                                               |
-| **Meals**     | give a bolus, use the bolus wizard and QuickWizard, enter carbs, and stop a running bolus. Carbs entered here can make the loop give more insulin.                                                                            |
-| **Caregiver** | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations and removing records. It cannot change settings or presets. |
-| **Admin**     | do everything, settings and presets included (QuickWizard, temp target presets, scenes, profiles, automation, insulin).                                                                                                       |
+| Role          | The client may                                                                                                                                                                                                                                                          |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Read-only** | only show data. It stays paired, so it is ready when you give it a higher role.                                                                                                                                                                                         |
+| **Meals**     | antaa boluksen, käyttää boluslaskuria ja pikalaskuria, syöttää hiilihydraatteja ja pysäyttää käynnissä olevan boluksen. Carbs entered here can make the loop give more insulin.                                                                                         |
+| **Caregiver** | tehdä kaiken, mitä käyttäjä tekee **AAPS**:ssä: tilapäiset tavoitteet, profiilin ja insuliinin vaihdot, loop-tila, tilapäinen basaali, jatkettu bolus, tilanteet, careportal-tapahtumat, kalibroinnit ja merkintöjen poistaminen. It cannot change settings or presets. |
+| **Admin**     | tehdä kaiken, myös asetukset ja esiasetukset (pikalaskuri, tilapäisten tavoitteiden esiasetukset, tilanteet, profiilit, automaatio, insuliini).                                                                                                                         |
 
-The **(i)** at the top of the **Authorized clients** screen shows the same explanation. On the client, **Manage → Pair with master** shows the phone's own role.
+**Valtuutetut clientit** -näkymän yläosan **(i)** näyttää saman selityksen. Clientissä **Hallinta → Yhdistä pariksi masterin kanssa** näyttää puhelimen oman roolin.
 
 ---
 
 (client-master-control-hardened-mode)=
 ## Hardened mode
 
-When **Allow client control** is on, the master is in **hardened mode**: it takes changes only from paired clients. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps.
+Kun **Salli client-ohjaus** on päällä, master on **kovennetussa tilassa**: se ottaa muutoksia vastaan vain pariksi yhdistetyiltä clienteilta. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps.
 
-- The settings for accepting data from Nightscout (**NSClientV3 → Synchronization**) are hidden while hardened mode is on; **AAPS** uses them as if they were off.
+- Nightscoutista tulevien tietojen vastaanottamisen asetukset (**NSClientV3 → Synkronointi**) ovat piilossa, kun kovennettu tila on päällä; **AAPS** käyttää niitä kuin ne olisivat pois päältä.
 - The master still **uploads** all its data to Nightscout, BG included, and keeps **websockets** on.
 - If the master gets its **BG from Nightscout**, it still takes BG from there.
 - To load the history on a **new** master, use **Full sync** in **NSClientV3**: it takes everything that is in Nightscout, profiles included.
 - [SMS commands](SMSCommands.md) are not affected.
 
-A paired client follows the master's hardened mode: it keeps websockets on, and the same Nightscout settings are hidden on it. An unpaired client keeps its own settings.
+Pariksi yhdistetty client noudattaa masterin kovennettua tilaa: se pitää websocketit päällä, ja samat Nightscout-asetukset ovat piilossa myös siinä. An unpaired client keeps its own settings.
 
-[Simple Mode](#preferences-simple-mode) always turns hardened mode on. To turn it off, leave Simple Mode and turn off **Allow client control** on the master.
+[Yksinkertainen tila](#preferences-simple-mode) kytkee kovennetun tilan aina päälle. Jos haluat kytkeä sen pois, poistu yksinkertaisesta tilasta ja kytke masterissa **Salli client-ohjaus** pois.
 
 ```{admonition} Why hardened mode
 :class: note
@@ -211,7 +211,7 @@ A client does not need an admin token. It only reads your Nightscout and sends i
 - write to the `settings` collection, the channel to the master,
 - snooze Nightscout alarms.
 
-The token belongs to a Nightscout role named **`aaps-client`**, which the master creates the first time it needs it. You can see the role and the tokens (named `aaps-` and the client's name) in the **Admin tools** of your Nightscout site. If the role is changed there, the master sets it back the next time it makes a token or you open **Authorized clients**.
+The token belongs to a Nightscout role named **`aaps-client`**, which the master creates the first time it needs it. You can see the role and the tokens (named `aaps-` and the client's name) in the **Admin tools** of your Nightscout site. Jos roolia muutetaan siellä, master palauttaa sen, kun se seuraavan kerran luo käyttötunnisteen tai kun avaat **Valtuutetut clientit** -näkymän.
 
 How a client gets its token:
 
@@ -228,11 +228,11 @@ The master never deletes or changes a Nightscout token it did not make (one with
 
 ### Triggering an action from the client
 
-Use the client exactly as you would the phone itself: open **Carbs**, **Insulin**, **Temp Target**, **Profile**, **Scenes**, the **Manage** sheet, etc., and fill in the values.
+Käytä clientiä täsmälleen kuten itse puhelinta: avaa **Hiilihydraatit**, **Insuliini**, **Tilapäinen tavoite**, **Profiili**, **Tilanteet**, **Hallinta**-paneeli jne. ja täytä arvot.
 
-When you confirm, the client briefly shows **“Contacting master…”**, the **master** computes and caps the action, and the client then displays the **master's own confirmation** — the exact lines, values and colors the master would show on its own screen. Review them and tap **OK** to go ahead.
+Kun vahvistat, client näyttää hetken tekstiä **”Yhdistetään masteriin…”**, **master** laskee ja rajoittaa toiminnon, ja client näyttää sitten **masterin oman vahvistuksen** – täsmälleen ne rivit, arvot ja värit, jotka master näyttäisi omalla näytöllään. Review them and tap **OK** to go ahead.
 
-![A scene confirmation authored by the master and shown on the client](../images/v4/ClientMaster/confirmation_master_authored.png)
+![Masterin laatima tilanteen vahvistus clientissä näytettynä](../images/v4/ClientMaster/confirmation_master_authored.png)
 
 The same applies to a simple carbs entry — the amount shown for confirmation is the one the master computed:
 
@@ -277,19 +277,19 @@ Pairing does more than relay one-off actions — it also keeps the **configurati
 
 ### Configuration (which plugins are active)
 
-The active **plugins** (APS algorithm, sensitivity, smoothing, …) are chosen on the **master** and **mirrored** to every paired client. On a client these selections are marked with a small **mobile icon** in the [Configuration](#configuration_sync_icon) screen — change them on the master and the clients follow automatically and vice versa.
+The active **plugins** (APS algorithm, sensitivity, smoothing, …) are chosen on the **master** and **mirrored** to every paired client. Clientissä nämä valinnat on merkitty pienellä **puhelinkuvakkeella** [Kokoonpano](#configuration_sync_icon)-näkymässä – muuta niitä masterissa, niin clientit seuraavat automaattisesti, ja päinvastoin.
 
 On a client, the mobile icon appears on *Smoothing*, *Calibration*, *Sensitivity detection* and *APS* (synced from the master), but not on *Communication*:
 
-![Configuration list on a client — the mobile icon marks the categories synced with the master](../images/v4/ClientMaster/configuration_client.png)
+![Clientin Kokoonpano-luettelo – puhelinkuvake merkitsee masterin kanssa synkronoidut luokat](../images/v4/ClientMaster/configuration_client.png)
 
 Connection details that are unique to each device — most importantly the **NSClient Nightscout URL / access token** — are *not* synced. Each phone has its own; on a client they come from the master's QR code, or you set them yourself.
 
 ### Profiles
 
-Your **profile list** is also kept in sync between the master and its paired clients. On a paired client, **Manage → Profile** shows the same profiles as the master; you can **edit** a profile or **activate** one, and — like every other command — the change is sent to the **master**, applied there, and synced back.
+Your **profile list** is also kept in sync between the master and its paired clients. Pariksi yhdistetyssä clientissä **Hallinta → Profiili** näyttää samat profiilit kuin master; voit **muokata** profiilia tai **aktivoida** profiilin, ja – kuten kaikki muutkin komennot – muutos lähetetään **masterille**, toteutetaan siellä ja synkronoidaan takaisin.
 
-The first time you activate a profile on a newly installed client, the client may show "*No insulin is in use yet*" and ask you to **select the insulin**. Choose the insulin that is active on the master (**Manage → Insulin settings** on the master shows it).
+The first time you activate a profile on a newly installed client, the client may show "*No insulin is in use yet*" and ask you to **select the insulin**. Valitse insuliini, joka on käytössä masterissa (masterin **Hallinta → Insuliiniasetukset** näyttää sen).
 
 On a client that is **not paired**, the Profile screen is still available but **view-only**: the client shows the profiles it receives through Nightscout (it needs them for its own calculations), but there is no edit or activate button — there is no master to send the change to.
 
@@ -318,9 +318,9 @@ Because the master is the authority for the stored value, editing a master-contr
 - **Every command is signed** (HMAC). The master rejects anything whose signature does not match a paired client.
 - **Replay is prevented** by a per-client monotonic counter, and every command **expires** after a short time-to-live.
 - **Least rights in Nightscout**: each client has its [own Nightscout token](#client-master-control-own-token), which can only read and write to the client-control channel. Once it has used it, the master takes its commands only with that token. Removing the client deletes it.
-- **Only signed changes**: in [hardened mode](#client-master-control-hardened-mode) the master ignores therapy changes typed directly into Nightscout.
+- **Vain allekirjoitetut muutokset**: [kovennetussa tilassa](#client-master-control-hardened-mode) master ei huomioi suoraan Nightscoutiin kirjoitettuja hoitomuutoksia.
 - **The master signs what it shares**: the settings, the client list and the "master is alive" sign that the master puts in Nightscout for its clients carry the master's signature. A client takes them only when the signature is the master's, so another client's token cannot change them. The client learns the master's key when it pairs, or from the QR code for a phone that only reads Nightscout. A refused document shows in the NSClient log as "*✕ SETTINGS … refused*".
-- **You stay in control**: give each client the [role](#client-master-control-roles) it needs, revoke a client with one tap, or disable everything with **Allow client control**.
+- **Sinä pysyt ohjaksissa**: anna kullekin clientille sen tarvitsema [rooli](#client-master-control-roles), peru clientin oikeudet yhdellä napautuksella tai poista kaikki käytöstä kytkimellä **Salli client-ohjaus**.
 ```
 
 ```{admonition} After restoring a backup
@@ -363,7 +363,7 @@ A code that pairs works for about two minutes. Add the client again on the maste
 
 **The client says "This phone is paired already"**
 
-Unpair it first (**Manage → Pair with master → Unpair**), then scan again. A **Nightscout only** code works on a paired phone too.
+Pura ensin yhdistäminen (**Hallinta → Yhdistä pariksi masterin kanssa → Pura pariliitos**) ja skannaa sitten uudelleen. A **Nightscout only** code works on a paired phone too.
 
 **Pairing is cancelled with "The pairing secret could not be stored"**
 
@@ -371,11 +371,11 @@ Nothing was changed. Start the pairing again. If it keeps failing, restart **AAP
 
 **The client says it is not paired**
 
-Pair again from **Manage → Pair with master**. Check that the client is **Active** in the master's **Authorized clients** list.
+Yhdistä uudelleen pariksi kohdasta **Hallinta → Yhdistä pariksi masterin kanssa**. Tarkista, että client on tilassa **Aktiivinen** masterin **Valtuutetut clientit** -luettelossa.
 
 **Nothing happens after pairing**
 
-Make sure **Allow client control** is ON on the master, and that the master is connected to Nightscout.
+Varmista, että **Salli client-ohjaus** on masterissa päällä (ON) ja että master on yhteydessä Nightscoutiin.
 
 ### Commands
 
@@ -395,7 +395,7 @@ The master checks every command again against its current state: for example, th
 
 **Treatments entered on the Nightscout website are not applied**
 
-This is expected in [hardened mode](#client-master-control-hardened-mode). Enter them on a paired client instead.
+Tämä on odotettua [kovennetussa tilassa](#client-master-control-hardened-mode). Enter them on a paired client instead.
 
 ### Nightscout tokens and settings
 
@@ -409,7 +409,7 @@ The client still writes with a token that has more rights than it needs. The mas
 
 **The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
 
-Somebody else wrote the master's settings document, or the master has a new key (for example after its data was cleared). A paired client takes the new key by itself the next time it connects to Nightscout. A phone that only reads Nightscout needs the master's QR code again (**Read Nightscout only → show the code**).
+Somebody else wrote the master's settings document, or the master has a new key (for example after its data was cleared). A paired client takes the new key by itself the next time it connects to Nightscout. Puhelin, joka vain lukee Nightscoutia, tarvitsee masterin QR-koodin uudelleen (**Vain Nightscoutin luku → Näytä QR-koodi**).
 
 **A client can no longer read Nightscout**
 
