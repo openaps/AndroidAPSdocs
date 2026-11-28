@@ -13,7 +13,7 @@
 
 智能手表-根据型号的不同-可以与**AAPS**以许多不同的方式结合使用。它们可以用来完全或部分控制**AAPS**，或者仅仅用来远程检查血糖水平、活性胰岛素量和其他参数。
 
-在许多情况下，将智能手表与**AAPS**集成在一起都很有用，比如在开车或骑自行（摩托）车以及锻炼期间。 Some people feel that looking at a watch (in a meeting, party, dinner table etc.) is more discreet than looking at a phone. From a security perspective, a smartwatch can also be beneficial while on the move, enabling the user to keep their **AAPS** phone stored out of sight (like inside a bag), while still using the smartwatch for remote control.
+在许多情况下，将智能手表与**AAPS**集成在一起都很有用，比如在开车或骑自行（摩托）车以及锻炼期间。有些人觉得看手表（在会议、聚会、餐桌上等）比看手机更不引人注意。从安全的角度看，外出时智能手表也很有用：用户可以把 **AAPS** 手机放在看不见的地方（例如包里），同时仍然用智能手表进行远程控制。
 
 ## 对于使用**AAPS**的父母/照料者来说的具体优势
 
@@ -21,35 +21,35 @@ For a child - if their **AAPS** phone is nearby - a caregiver can use a smartwat
 
 智能手表可以作为基于手机的远程控制选项或[仅用于数据跟踪模式](../RemoteFeatures/FollowingOnly.md)的_补充_，或者作为这些选项的_替代_。
 
-此外，与依赖于移动网络或Wi-Fi连接的父母/照料者追踪手机不同，通过蓝牙连接的智能手表可以在偏远地区发挥作用，比如洞穴中、船上或半山腰。 If both devices (**AAPS** phone and smartwatch) are on the same Wi-Fi network, they can also use Wi-Fi.
+此外，与依赖于移动网络或Wi-Fi连接的父母/照料者追踪手机不同，通过蓝牙连接的智能手表可以在偏远地区发挥作用，比如洞穴中、船上或半山腰。如果两个设备（**AAPS** 手机和智能手表）在同一个 Wi-Fi 网络中，它们也可以通过 Wi-Fi 连接。
 
 ## 不同类型的智能手表与AAPS交互模式
 
 目前，智能手表与**AAPS**结合使用主要有五种方式。如下表所示： 
 
-| 手表设置   | 功能                                             | 要求                                                                                                                                                                                                                                                                                                                  |
-| ------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 独立使用   | 无手机AAPS                                        | 全功能Android智能手表（请检查最低Android版本要求） 运行 **app-fullRelease** 应用程序                                                                                                                                                                                                                                                        |
-| 完全远程控制 | 大多数AAPS功能                                      | Android **Wear OS**手表（请检查Android/API版本）<1>运行**wear-fullRelease**版本</br>                                                                                                                                                                                                                                             |
-| 远程控制   | AAPSClient 功能                                  | Android **Wear OS** 手表（请检查Android/API版本）</br>运行**[wear-aapsclientRelease](https://github.com/nightscout/AndroidAPS/releases)**版本                                                                                                                                                                                    |
-| 远程控制   | 部分AAPSClient功能                                 | Garmin watches</br>(older Samsung Tizen and Fitbit setups only, not recommended)</br>See below.                                                                                                                                                                                                                     |
-| 显示     | Glucose, trend, IOB, COB, loop and pump status | Many smartwatches, through a companion app on the **AAPS** phone fed by the [External Companion Apps](#watches-external-companion-apps) broadcast: [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi, Amazfit), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS), G-Watch</br>See below. |
+| 手表设置   | 功能                   | 要求                                                                                                                                                                                                                                         |
+| ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 独立使用   | 无手机AAPS              | 完整 Android 智能手表（请检查最低 Android 版本）</br>运行 **app-fullRelease**                                                                                                                                                                               |
+| 完全远程控制 | 大多数AAPS功能            | Android **Wear OS** 手表（请检查 Android/API 版本）</br>运行 **wear-fullRelease**                                                                                                                                                                     |
+| 远程控制   | AAPSClient 功能        | Android **Wear OS** 手表（请检查Android/API版本）</br>运行**[wear-aapsclientRelease](https://github.com/nightscout/AndroidAPS/releases)**版本                                                                                                           |
+| 远程控制   | 部分AAPSClient功能       | Garmin 手表</br>（仅限较旧的 Samsung Tizen 和 Fitbit 设置，不推荐）</br>见下文。                                                                                                                                                                               |
+| 显示     | 血糖、趋势、IOB、COB、闭环和泵状态 | 很多智能手表都可以通过 **AAPS** 手机上的配套应用来显示数据，这些应用使用[外部配套应用](#watches-external-companion-apps)广播的数据：[WatchDrip+](https://bigdigital.home.blog/)（小米、Amazfit）、[GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler)（Wear OS）、G-Watch</br>见下文。 |
 
 ## 在购买智能手表之前…
 
-您购买的智能手表的具体型号取决于所需的功能。 You may find useful information on the [Phones page](#Phones-list-of-tested-phones), including a list of tested phones that also contains some smartwatches.
+您购买的智能手表的具体型号取决于所需的功能。您可以在[手机页面](#Phones-list-of-tested-phones)上找到有用的信息，包括一份已测试手机的列表，其中也有一些智能手表。
 
-Popular watch brands include Samsung Galaxy, Garmin, Fossil and Mi band. 上表中总结的不同选项将在下文进行更详细的解释，以帮助您决定哪种智能手表适合您的情况。
+常见的手表品牌有 Samsung Galaxy、Garmin、Fossil 和小米手环（Mi band）。上表中总结的不同选项将在下文进行更详细的解释，以帮助您决定哪种智能手表适合您的情况。
 
 如果您打算将智能手表与手机上的**AAPS**集成，以便与**AAPS**进行远程交互，您还需要考虑这两个设备是否兼容，特别是如果您的手机较旧或型号不常见时。
 
 一般来说，如果您只想追踪血糖数值，而不与**AAPS**进行交互，那么您可以选择范围更广、价格更实惠且更简单的手表。
 
-选择智能手表的最佳方式是在Discord或Facebook的**AAPS**群组中搜索“手表”相关的帖子。 Have a read of others' experiences, and post any specific questions if your query isn't answered by older posts.
+选择智能手表的最佳方式是在Discord或Facebook的**AAPS**群组中搜索“手表”相关的帖子。请阅读其他人的经验；如果以前的帖子没有回答您的问题，可以发帖提问。
 
-## 全选Android
+## 完整 Android
 
-这听起来是一个很有吸引力的选择，对吧？ However, at present, only a few enthusiasts are experimenting with **AAPS** on a stand-alone watch. There are a limited number of smartwatches with a reasonable interface which also work well with standalone use of **AAPS** and your CGM app. Popular models include the LEMFO LEM 15 Pro and 16. 您需要将**AAPS**“完整”版本的apk（通常安装在智能手机上的apk）而不是**AAPS**“穿戴”版本的apk加载到手表上。
+这听起来是一个很有吸引力的选择，对吧？ However, at present, only a few enthusiasts are experimenting with **AAPS** on a stand-alone watch. 界面合理、又能很好地独立运行 **AAPS** 和 CGM 应用的智能手表数量有限。常见的型号有 LEMFO LEM 15 Pro 和 16。您需要将**AAPS**“完整”版本的apk（通常安装在智能手机上的apk）而不是**AAPS**“穿戴”版本的apk加载到手表上。
 
 虽然没有明确的规格可以帮助您了解一款手表是否适合独立使用**AAPS**，但以下参数将有所帮助：
 
@@ -67,7 +67,7 @@ If you are interested in setting up a standalone watch, read the posts and comme
 
 **AAPS**代码中包含一个可安装在[**Wear OS**智能手表](https://wearos.google.com/#oem-carousel)上的应用程序扩展。
 
-![Configuration > Communication with Wear enabled](../images/v4/Configuration/configuration_communication_wear.png)
+![配置 > 通讯，已启用 Wear](../images/v4/Configuration/configuration_communication_wear.png)
 
 请确认您的智能手表满足**AAPS**的[先决条件](#maintenance-android-version-aaps-version)。
 
@@ -75,12 +75,12 @@ If you are interested in setting up a standalone watch, read the posts and comme
 
 前三款智能手表选项都要求智能手表必须安装**Wear OS**。
 
-**Wear OS**是运行在一些现代Android智能手表上的操作系统。如果智能手表的描述中仅表明其与Android和iOS_兼容_，这并不意味着它运行的是Wear OS。它可能是某种其他特定于供应商的操作系统，该操作系统与**AAPS**不兼容。 To support installation and use of any version of **AAPS** or **AAPSClient**, a smartwatch must be running **Wear OS 3.0, 3.2 or 3.5** (Android 11, API level 30) **or newer**. Each Wear OS release follows the Android version it is based on: **Wear OS 3** is Android 11 (API level 30), **Wear OS 4** is Android 13 (API level 33), **Wear OS 5** is Android 14 (API level 34) and **Wear OS 6** is Android 16 (API level 36). Watches on Wear OS 2 cannot run **AAPS**.
+**Wear OS**是运行在一些现代Android智能手表上的操作系统。如果智能手表的描述中仅表明其与Android和iOS_兼容_，这并不意味着它运行的是Wear OS。它可能是某种其他特定于供应商的操作系统，该操作系统与**AAPS**不兼容。要安装和使用任何版本的 **AAPS** 或 **AAPSClient**，智能手表必须运行 **Wear OS 3.0、3.2 或 3.5**（Android 11，API 级别 30）**或更新版本**。每个 Wear OS 版本都基于一个 Android 版本：**Wear OS 3** 是 Android 11（API 级别 30），**Wear OS 4** 是 Android 13（API 级别 33），**Wear OS 5** 是 Android 14（API 级别 34），**Wear OS 6** 是 Android 16（API 级别 36）。运行 Wear OS 2 的手表不能运行 **AAPS**。
 
-如果您在**Wear OS**手表上安装**AAPS**的wear.apk，则可以选择一系列不同的自定义**AAPS**表盘。或者，您可以使用标准的智能手机表盘，并在表盘上以称为“小工具”的小磁贴形式包含您的**AAPS**信息。除了时间之外，表盘上显示的任何功能都被称为“小工具（complication）”。
+如果您在**Wear OS**手表上安装**AAPS**的wear.apk，则可以选择一系列不同的自定义**AAPS**表盘。或者，您也可以使用普通的智能手机表盘，把 **AAPS** 信息放在表盘上称为“小工具”（complications）的小区域中显示。除了时间之外，表盘上显示的任何功能都被称为“小工具（complication）”。
 
 ```{note}
-Recent **Wear OS** changes progressively break the custom **AAPS** watchfaces (the higher the Wear OS version, the more severe), although **complications** keep working. Before buying or updating a watch, read [Wear OS watch face changes](#wearos-watchface-changes).
+最近的 **Wear OS** 更新正在逐步破坏自定义的 **AAPS** 表盘（Wear OS 版本越高，问题越严重），但 **小工具** 仍然可以正常工作。购买或更新手表之前，请阅读 [Wear OS 表盘的变化](#wearos-watchface-changes)。
 ```
 
 
@@ -98,38 +98,38 @@ Recent **Wear OS** changes progressively break the custom **AAPS** watchfaces (t
 
 (Watchfaces-tizen)= (watches-external-companion-apps)=
 
-## External Companion Apps
+## 外部配套应用
 
-**AAPS** can broadcast its status to other apps installed on the same phone: glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Several watch companion apps read this broadcast and display the data on watches that **AAPS** does not support directly. To send the data, enable **External Companion Apps** in **Configuration** > **Communication** (see [External Companion Apps](#external-companion-apps) on the Configuration page). The broadcast is sent with each new reading and cannot be requested: a refresh button in the companion app has no effect on **AAPS**.
+**AAPS** 可以把它的状态广播给同一部手机上安装的其他应用：血糖和趋势、IOB、COB、基础率和临时基础率、配置文件名称、闭环状态、手机和泵的电量、储药器剩余量和大剂量进度。有几个手表配套应用会读取这个广播，并在 **AAPS** 不直接支持的手表上显示这些数据。要发送数据，请在 **配置** > **通讯** 中启用 **外部配套应用**（请参阅配置页面上的[外部配套应用](#external-companion-apps)）。每次有新读数时都会发送广播，无法主动请求：配套应用中的刷新按钮对 **AAPS** 没有作用。
 
-![Configuration > Communication: the External Companion Apps card](../images/v4/Configuration/configuration_external_companion_apps.png)
+![配置 > 通讯：外部配套应用卡片](../images/v4/Configuration/configuration_external_companion_apps.png)
 
-Companion apps known to use this broadcast:
+已知使用这个广播的配套应用：
 
-- [WatchDrip+](https://bigdigital.home.blog/) for Xiaomi and Amazfit watches, see [Xiaomi and Amazfit watches](#watches-xiaomi-amazfit) below.
-- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) for Wear OS watches, as a complication or a widget. It is a useful fallback on Wear OS versions where the **AAPS** watchfaces are unreliable, see [Set up AAPS on your Wear OS watch](../WearOS/WearOsSmartwatch.md). Its companion app GlucoDataAuto shows the same data in a car with Android Auto.
-- [G-Watch app](https://play.google.com/store/apps/details?id=sk.trupici.g_watch) for Samsung Tizen watches, and its later Wear OS port. In earlier **AAPS** versions the plugin was named **Samsung Tizen** after this app.
+- [WatchDrip+](https://bigdigital.home.blog/)，用于小米和 Amazfit 手表，请参阅下文的[小米和 Amazfit 手表](#watches-xiaomi-amazfit)。
+- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler)，用于 Wear OS 手表，以小工具或小部件的形式显示。在 **AAPS** 表盘不可靠的 Wear OS 版本上，它是一个有用的备选方案，请参阅[在您的 Wear OS 手表上设置 AAPS](../WearOS/WearOsSmartwatch.md)。它的配套应用 GlucoDataAuto 可以通过 Android Auto 在汽车中显示相同的数据。
+- [G-Watch 应用](https://play.google.com/store/apps/details?id=sk.trupici.g_watch)，用于 Samsung Tizen 手表，以及它后来的 Wear OS 版本。在早期的 **AAPS** 版本中，这个插件以该应用命名，叫做 **Samsung Tizen**。
 
 ```{warning}
-The **G-Watch app** and its **Wear OS** port are no longer maintained, and Samsung has moved its smartwatches from Tizen to Wear OS. G-Watch is only relevant for existing, older setups and is not recommended for a new installation. Check the dedicated [Facebook group](https://www.facebook.com/groups/gwatchapp) for the latest news.
+**G-Watch 应用** 及其 **Wear OS** 版本已不再维护，而且 Samsung 已把它的智能手表从 Tizen 改为 Wear OS。 G-Watch 只适用于现有的旧设置，不推荐用于新安装。最新消息请查看专门的 [Facebook 群组](https://www.facebook.com/groups/gwatchapp)。
 ```
 
 (Watchfaces-garmin)=
 
 ## Garmin（佳明）
 
-There are some watch faces for Garmin that integrate with [AAPS](https://apps.garmin.com/search?keywords=androidaps), on the Garmin ConnectIQ store.
+Garmin ConnectIQ 商店中有一些可以与 [AAPS](https://apps.garmin.com/search?keywords=androidaps) 集成的 Garmin 表盘。
 
-![Configuration > Communication: the Garmin card](../images/v4/Configuration/configuration_garmin.png)
+![配置 > 通讯：Garmin 卡片](../images/v4/Configuration/configuration_garmin.png)
 
-[AAPS Glucose Watch](https://apps.garmin.com/apps/3d163641-8b13-456e-84c3-470ecd781fb1)与**AAPS**实现了直接集成。它除了显示葡萄糖读数外，还显示闭环状态数据（如活性胰岛素和临时基础率），并将心率读数发送到**AAPS**。 It is available in the ConnectIQ store; enable the **Garmin** plugin in **Configuration → Communication**. ![AAPS Glucose Watch watchface with numbered fields](../images/watches/Garmin_WF-annotated.png)
+[AAPS Glucose Watch](https://apps.garmin.com/apps/3d163641-8b13-456e-84c3-470ecd781fb1)与**AAPS**实现了直接集成。它除了显示葡萄糖读数外，还显示闭环状态数据（如活性胰岛素和临时基础率），并将心率读数发送到**AAPS**。它可以在 ConnectIQ 商店中获取；请在 **配置 → 通讯** 中启用 **Garmin** 插件。 ![带编号字段的 AAPS Glucose Watch 表盘](../images/watches/Garmin_WF-annotated.png)
 
-1. Highest and lowest glucose values on the graph
-2. Glucose change per minute
-3. Insulin on board (IOB)
-4. Time since the last glucose reading (minutes:seconds)
-5. Temporary basal rate, as a percentage of the profile basal rate
-6. Glucose graph of the last 2 hours
+1. 图表上的最高和最低血糖值
+2. 每分钟的血糖变化
+3. 活性胰岛素（IOB）
+4. 距上次血糖读数的时间（分:秒）
+5. 临时基础率，以配置文件基础率的百分比表示
+6. 过去 2 小时的血糖图表
 7. 当前血糖值
 
 
@@ -137,10 +137,10 @@ There are some watch faces for Garmin that integrate with [AAPS](https://apps.ga
 ## Fitbit
 
 ```{warning}
-Google is moving Fitbit into Google Health and is removing third-party apps and watch faces from Fitbit watches in the EU. Fitbit watchfaces are therefore **no longer a recommended option**, and buying a Fitbit for use with **AAPS** is not recommended.
+Google 正在把 Fitbit 并入 Google Health，并正在从欧盟的 Fitbit 手表上移除第三方应用和表盘。因此，Fitbit 表盘 **不再是推荐的选择**，也不建议为了配合 **AAPS** 使用而购买 Fitbit。
 ```
 
-For existing Fitbit watches, the [Nightscout webpages](https://nightscout.github.io/nightscout/wearable/#fitbit) list some monitoring-only options, such as [Glance](https://glancewatchface.com/). These are third-party watchfaces too, so the same EU restriction applies.
+对于现有的 Fitbit 手表，[Nightscout 网页](https://nightscout.github.io/nightscout/wearable/#fitbit)列出了一些仅用于监控的选择，例如 [Glance](https://glancewatchface.com/)。这些也是第三方表盘，所以同样受欧盟的限制。
 
 ## 仅跟踪（Following only）模式
 
@@ -153,20 +153,20 @@ For existing Fitbit watches, the [Nightscout webpages](https://nightscout.github
 (watches-xiaomi-amazfit)=
 ### 小米和Amazfit手表
 
-**WatchDrip+** is a community-developed companion app that displays glucose and loop data on various smartwatch models, mostly Xiaomi (_e.g._ Mi Band) and Amazfit brands:
+**WatchDrip+** 是一个由社区开发的配套应用，可以在多种智能手表上显示血糖和闭环数据，主要是小米（_例如_小米手环）和 Amazfit 品牌：
 
 ![image](../images/watches/watch_watchdrip_plus.png)
 
-Since version 0.5, **WatchDrip+** reads its data directly from **AAPS**, without xDrip+ as a relay. On the **AAPS** phone:
+从 0.5 版本开始，**WatchDrip+** 直接从 **AAPS** 读取数据，不再需要 xDrip+ 中转。在 **AAPS** 手机上：
 
-1. Enable **External Companion Apps** in **Configuration** > **Communication**, see [above](#watches-external-companion-apps). It provides the current glucose, delta, trend arrow, IOB and pump status.
-2. Enable the **xDrip** plugin in **Configuration** > **Communication** and turn on **Send status to xDrip+** in its settings. It provides the IOB/COB status line, and the glucose graph on the watch fills in after a few readings.
-3. If xDrip+ is installed on the phone, disable its **Broadcast Service API** (xDrip+ > Settings > Inter-app settings) so that the watch does not receive the data twice. If xDrip+ was only relaying data to the watch, you can uninstall it.
+1. 在 **配置** > **通讯** 中启用 **外部配套应用**，请参阅[上文](#watches-external-companion-apps)。它提供当前血糖、增量、趋势箭头、IOB 和泵状态。
+2. 在 **配置** > **通讯** 中启用 **xDrip** 插件，并在它的设置中打开 **发送状态至 xDrip+**。它提供 IOB/COB 状态行；几次读数之后，手表上的血糖图表就会填满。
+3. 如果手机上安装了 xDrip+，请关闭它的 **Broadcast Service API**（xDrip+ > 设置 > 应用间设置），以免手表收到两次数据。如果 xDrip+ 只是用来把数据转发到手表，您可以卸载它。
 
-The refresh button of WatchDrip+ has no effect with **AAPS**: the data arrives with each new reading.
+WatchDrip+ 的刷新按钮对 **AAPS** 没有作用：每次有新读数时数据就会到达。
 
 
-You can read more about them, including how to set them up, on the [WatchDrip+ website](https://bigdigital.home.blog/). 这些手表的优点是体积小且相对实惠。它们是一种广受欢迎的选择，特别是适合孩子和手腕较小的人佩戴。
+您可以在 [WatchDrip+ 网站](https://bigdigital.home.blog/)上了解更多信息，包括如何设置。这些手表的优点是体积小且相对实惠。它们是一种广受欢迎的选择，特别是适合孩子和手腕较小的人佩戴。
 
 ### Pebble watch
 
@@ -180,14 +180,14 @@ Pebble手表（[现已停产](https://en.wikipedia.org/wiki/Pebble_(watch))）�
 ### [Bluejay 手表](https://bluejay.website/)
 
 
-![BlueJay U3 watch](../images/watches/bluejay_u3.png)
+![BlueJay U3 手表](../images/watches/bluejay_u3.png)
 
 
-这些独特的技术设备能够**直接**从Dexcom发射器接收血糖数据。 It is not widely known that Dexcom G6/G7 transmitters actually broadcast the current glucose data on _two_ separate channels, a phone channel and a medical channel. The Bluejay watches can be set to receive glucose data on either channel, so if **AAPS** is using the phone channel, then the Bluejay watches can use the medical channel.
+这些独特的技术设备能够**直接**从Dexcom发射器接收血糖数据。很少有人知道，Dexcom G6/G7 发射器实际上通过_两个_独立的通道广播当前血糖数据：一个手机通道和一个医疗通道。 Bluejay 手表可以设置为从任一通道接收血糖数据，所以如果 **AAPS** 使用手机通道，Bluejay 手表就可以使用医疗通道。
 
-The key advantage is that the watch is independent of both the phone and the looping system. 例如，如果你在海滩或主题公园将泵与 **AAPS** 手机断开连接，且超出了手机的蓝牙覆盖范围，你仍然可以直接通过 Bluejay 手表获取 Dexcom 传感器的读数。
+主要优点是手表既不依赖手机，也不依赖闭环系统。例如，如果您在海滩或主题公园把泵和 **AAPS** 手机断开，并且超出了 **AAPS** 手机的范围，您仍然可以通过 Bluejay 手表直接获取 Dexcom 的读数。
 
-The original **Bluejay GTS** is discontinued and cannot read the Dexcom G7. The later models (U1, then the current **U3**, sold as early access at the time of writing) are full Android watches running xDrip, which collect from the Dexcom G6 and G7 directly. The vendor describes the watch as a research tool, not for medical use. Reported disadvantages are that it does not always pick up a reading every 5 minutes and that the battery needs frequent charging. Check the [Bluejay website](https://bluejay.website/) for the current model and availability.
+最初的 **Bluejay GTS** 已停产，而且不能读取 Dexcom G7。后来的型号（U1，以及目前的 **U3**，在撰写本文时以抢先体验的方式销售）是运行 xDrip 的完整 Android 手表，可以直接从 Dexcom G6 和 G7 读取数据。厂商把这款手表描述为研究工具，不用于医疗用途。用户报告的缺点是：它不一定每 5 分钟都能收到一个读数，而且电池需要经常充电。请查看 [Bluejay 网站](https://bluejay.website/)，了解当前型号和供货情况。
 
 ### Apple watch
 
