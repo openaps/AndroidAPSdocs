@@ -10,7 +10,7 @@
 
 Μην αφήνετε καμία άλλη εφαρμογή να στέλνει δεδομένα (γλυκόζη αίματος και θεραπείες) στο Nightscout.
 
-→ Hamburger Menu (1) → Settings (2) → Cloud Upload (3) → Nightscout Sync (REST-API) (4) → Switch **OFF** `Enabled` (5)
+→ Μενού hamburger (1) → Settings (2) → Cloud Upload (3) → Nightscout Sync (REST-API) (4) → Γυρίστε σε **OFF** το `Enabled` (5)
 
 ![Βασικές ρυθμίσεις xDrip 1](../images/xDrip_Basic1.png)
 
@@ -34,7 +34,7 @@
 
 ### **Inter-app Settings** (Broadcast)
 
-If you use AAPS, you must activate broadcasting in xDrip's Inter-App settings so the data is forwarded to AAPS.
+Αν χρησιμοποιείτε το AAPS, πρέπει να ενεργοποιήσετε την εκπομπή (broadcast) στο Inter-App settings του xDrip, ώστε τα δεδομένα να προωθούνται στο AAPS.
 
 → Μενού hamburger (1) → Settings (2) → Inter-app settings (3) → Broadcast locally **ON** (4)
 
