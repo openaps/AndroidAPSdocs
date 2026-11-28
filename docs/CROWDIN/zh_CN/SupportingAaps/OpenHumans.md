@@ -9,13 +9,13 @@
 以下数据将被上传至您的Open Humans账户：
 
 - 血糖值
-- Careportal事件（除备注外）
-- 扩展大剂量(方波)
+- 护理记录事件（备注除外）
+- 扩展大剂量
 - 配置文件切换
 - 每日总剂量
 - 临时基础率
 - 临时目标
-- 偏好设置
+- 首选项
 - 应用版本
 - 设备型号
 - 屏幕尺寸
@@ -63,7 +63,7 @@ The screenshots above show an earlier version of the Open Humans website and sti
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the confirmation screens are **Final touches** and **We're done!**, there is no queue size, and the buttons are **Upload now** and **Logout**.
+上面的截图来自较早的 **AAPS** 版本。 In **AAPS** 4 the confirmation screens are **Final touches** and **We're done!**, there is no queue size, and the buttons are **Upload now** and **Logout**.
 ```
 
 15. 您可以通过登录 [Open Humans 网站](https://www.openhumans.org) 管理数据。
