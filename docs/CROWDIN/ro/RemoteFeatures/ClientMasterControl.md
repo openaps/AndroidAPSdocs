@@ -57,7 +57,7 @@ Actions that can be triggered from a client: **bolus**, **carbs / eCarbs**, **te
 - **Dispozitivul principal** rulează versiunea normală `full` a **AAPS** și este conectat la pompa dumneavoastră.
 - The **master** uses **NSClientV3** with your Nightscout and is showing *connected*. Give it an **admin token** of your Nightscout: with it the master can make a token of its own for each client and show it to the client as a QR code.
 - The **client** runs **[AAPSClient](AapsClient.md)** (or **AAPSClient2** / **AAPSClient3** for further patients — see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). Trebuie să folosească **același** Nightscout. If you set it up with the master's QR code, the client gets its Nightscout address and token from the master; otherwise set up **NSClientV3** on it yourself first.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. While client control is on, **AAPS** keeps websockets on, on the master and on paired clients. Your Nightscout host must support websockets.
+- Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. O comandă este validă doar câteva secunde: fără websockets, eșuează în loc să ajungă cu întârziere. While client control is on, **AAPS** keeps websockets on, on the master and on paired clients. Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets.
 ```
 
 Asocierea și sincronizarea sunt două lucruri diferite:
@@ -134,7 +134,7 @@ Prima dată, **AAPSClient** cere permisiunea pentru **cameră**. If you refuse i
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+Un computer fără cameră: folosiți acolo PIN-ul.
 ```
 
 #### Introducerea PIN-ului
@@ -336,11 +336,11 @@ If a client is restored from a backup that rolls its command counter backwards, 
 
 Pentru probleme cu Nightscout / sincronizarea, vedeți mai întâi [Depanare NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Asociere
 
-**The QR code options cannot be chosen in the New client dialog**
+**Opțiunile cu cod QR nu pot fi alese în dialogul Client nou**
 
-The dialog says why:
+Dialogul spune de ce:
 
 - *Not an admin token*: give the master an admin token of your Nightscout, or add the client with the **PIN**.
 - *Not connected*: wait until the master shows *connected* in **NSClientV3**.
@@ -353,19 +353,19 @@ One of your own Nightscout tokens is called `aaps-` and this name. Alegeți alt 
 
 Alegeți alt nume sau eliminați mai întâi acel client.
 
-**The client says "This code is from another AAPS version"**
+**Clientul spune „Acest cod este de la o altă versiune AAPS”**
 
 Dispozitivul principal și clientul trebuie să ruleze **aceeași** versiune de **AAPS**. Update the older one.
 
-**The client says "This code has expired"**
+**Clientul spune „Acest cod a expirat”**
 
 A code that pairs works for about two minutes. Adăugați din nou clientul pe dispozitivul principal pentru a obține un cod nou.
 
-**The client says "This phone is paired already"**
+**Clientul spune „Acest telefon este deja asociat”**
 
 Unpair it first (**Manage → Pair with master → Unpair**), then scan again. Un cod **doar Nightscout** funcționează și pe un telefon asociat.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**Asocierea este anulată cu „Secretul de asociere nu a putut fi salvat”**
 
 Nu s-a schimbat nimic. Porniți din nou asocierea. Dacă nu reușește în continuare, reporniți **AAPSClient** și încercați încă o dată.
 
@@ -387,7 +387,7 @@ Verificați dacă:
 - ambele telefoane sunt conectate în **NSClientV3** la același site Nightscout,
 - **websockets** sunt pornite pe ambele telefoane.
 
-Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**. Dacă conexiunea websocket se întrerupe mereu, controlul de la distanță nu funcționează. Vedeți [Depanare NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 **Dispozitivul principal refuză o comandă**
 
@@ -399,15 +399,15 @@ Acest lucru este normal în [modul securizat](#client-master-control-hardened-mo
 
 ### Coduri de acces și setări Nightscout
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**Clientul spune „Dispozitivul principal a refuzat-o: acest telefon scrie în Nightscout cu alt cod de acces decât cel propriu”**
 
 The client used its own Nightscout token before and now writes with another one, for example after a token was typed into its Nightscout settings. Eliminați clientul de pe dispozitivul principal și adăugați-l din nou (vedeți [Codul de acces Nightscout propriu al clientului](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**Cardul clientului afișează în roșu „Folosește codul de acces Nightscout …”**
 
 The client still writes with a token that has more rights than it needs. Dispozitivul principal îi trimite clientului, după asociere, codul de acces propriu al clientului, dar numai dacă dispozitivul principal are un cod de acces de administrator. Verificați codul de acces al dispozitivului principal sau configurați din nou clientul cu un cod QR.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**Jurnalul NSClient de pe client afișează „✕ SETTINGS … refused”, iar setările lui nu mai urmează dispozitivul principal**
 
 Somebody else wrote the master's settings document, or the master has a new key (for example after its data was cleared). Un client asociat preia singur noua cheie data viitoare când se conectează la Nightscout. A phone that only reads Nightscout needs the master's QR code again (**Read Nightscout only → show the code**).
 
