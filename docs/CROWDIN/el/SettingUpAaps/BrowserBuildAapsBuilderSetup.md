@@ -255,7 +255,7 @@ A value from the AAPS preparation page of the other browser build works too: ope
 - <span data-aapsb-msg="errAscii">Use only a–z, A–Z, 0–9 and symbols such as ! ? # – χωρίς κενά, χωρίς γράμματα με τόνους και όχι |</span>
 - <span data-aapsb-msg="errMatch">Οι κωδικοί δεν είναι ίδιοι.</span>
 - <span data-aapsb-msg="working">Δημιουργία κλειδιού…</span>
-- <span data-aapsb-msg="okNew">Key created. Download the backup below, then continue with step 3.</span>
+- <span data-aapsb-msg="okNew">Το κλειδί δημιουργήθηκε. Download the backup below, then continue with step 3.</span>
 - <span data-aapsb-msg="gNoUrl">Paste the whole address of the Google tab first.</span>
 - <span data-aapsb-msg="gNoCode">This address has no answer from Google. Copy the whole address of the tab that shows the error, starting with http://127.0.0.1:47913/</span>
 - <span data-aapsb-msg="gDenied">Google access was not allowed. Tap "Connect Google Drive" again and allow access.</span>
