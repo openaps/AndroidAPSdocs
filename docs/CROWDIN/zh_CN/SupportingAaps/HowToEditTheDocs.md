@@ -161,7 +161,7 @@ Image names should conform to one of the following naming rules. 示例中我使
 - 网页截图类图片的宽度应控制在**1050像素**以内。
 - 流程图类图示的宽度应不超过**1050像素**。
 - 应用界面截图的宽度应限制在**500像素**以内。如非必要，请勿将图片并排排列。
-- Screenshots from the watch (**Wear OS**) should be up to **360 pixels wide**. Never upscale a screenshot that is smaller.
+- 手表（**Wear OS**）的截图宽度最多为 **360 像素**。不要放大较小的截图。
 
 ### 链接
 
@@ -207,10 +207,9 @@ Furthermore you can add collapsing notes for detailed information, so that users
     :class: note
     这是一个注释。
     ```
-    ```
     
 
-```{admonition} 注释标题 :class: note 这是一个注释。 ```
+```{admonition} 注释标题 :class: note 这是一个注释。
 
     <br />#### 警告
     
@@ -392,7 +391,7 @@ Instead of: *“You should just think of it as a complete statement.”*
 
 ##### ![Image](../images/styleguide03.png) 教程类内容（例如教孩子打发蛋白）
 
-- 叙述者直接与读者对话："本教程中**您**将..."（少数情况下可用"我们"体现共同参与感）
+- 叙述者直接对读者说话：在本教程中，**您**将 （我们）在少数情况下可以用来表达 “我们一起完成” 的想法
 
 - 将来时态 → 用于表示最终目标
 
@@ -554,7 +553,7 @@ Instead of: *“You should just think of it as a complete statement.”*
 
 #### AAPS通用要点
 
-- For glucose values, state both mg/dL and mmol/L in each occurrence (also consider this for screenshots, if possible).
+- 对于血糖值，每次出现时都要同时写出 mg/dL 和 mmol/L（如果可以，截图也要考虑这一点）。
 
 - 为保持统一性，请使用"AAPS"而非"Android APS"。
 
