@@ -347,7 +347,7 @@ On the **BT Device** (swipe left) screen you can verify further connection detai
 
 &nbsp;
 
-- **3rd party NFC scanning device no longer required** 3rd party NFC scanning devices such as (Miaomiao or Blucon) are no longer needed *(but can still be used)* to collect readings as the sensor alone can deliver them now via Bluetooth. Less hardware means less things to go wrong, less devices to charge and a more minimalistic setup.
+- **Kolmannen osapuolen NFC-lukulaitetta ei enää tarvita** Kolmannen osapuolen NFC-lukulaitteita (kuten Miaomiao tai Blucon) ei enää tarvita lukemien keräämiseen *(mutta niitä voi edelleen käyttää)*, koska sensori voi nyt lähettää lukemat itse Bluetoothin kautta. Less hardware means less things to go wrong, less devices to charge and a more minimalistic setup.
 
 &nbsp;
 
@@ -379,12 +379,12 @@ On the **BT Device** (swipe left) screen you can verify further connection detai
 
 &nbsp;
 
-- **3rd Party NFC Scanning Devices can still be used**. Yes, I listed this as a disadvantage but I also wanted to point out that if something goes wrong with the sensor and LL captures control of it, you can always fall back to placing an NFC scanning device on the sensor to get readings in xDrip. You can also use this device instead of a direct Bluetooth connection if you are more comfortable with a setup consisting of a 3rd party NFC scanning device (Miaomiao, Blucon). Sometimes certain phones do not operate well with the native Bluetooth sensor bonding and data retrieval. You can use these devices as a backup or as normal usage, either way you still have this as an option.
+- **3rd Party NFC Scanning Devices can still be used**. Yes, I listed this as a disadvantage but I also wanted to point out that if something goes wrong with the sensor and LL captures control of it, you can always fall back to placing an NFC scanning device on the sensor to get readings in xDrip. Voit myös käyttää tällaista laitetta suoran Bluetooth-yhteyden sijaan, jos kolmannen osapuolen NFC-lukulaitteella (Miaomiao, Blucon) toimiva kokoonpano tuntuu sinusta mukavammalta. Sometimes certain phones do not operate well with the native Bluetooth sensor bonding and data retrieval. You can use these devices as a backup or as normal usage, either way you still have this as an option.
 - If you are planning on using the **FSL Reader** as an NFC scanning device to take readings, you MUST start the FSL2 sensor with the **VERY FIRST NFC scan** to warm up the sensor with the **READER FIRST**.
 
 &nbsp;
 
-- **LV data will not be uploaded automatically** Since the LL app does not have a constant Bluetooth connection (because LL should not be running simultaneously with xDrip once the sensor is actively sending Bluetooth readings) then it is not receiving readings automatically from the sensor. This means that blood glucose data is not automatically being uploaded to LV and by extension other phones with LL. I mark this as a disadvantage as I know many parents rely on this functionality as well as those that are forced to use the LV reporting for their healthcare provider. You can still open the LL app and scan every 8 hours to get the back-filled data from the sensor into LL (3 times every day, at least every 8 hours, but more scans would likely be needed to capture all 24 hours of data) but again this is a manual process.
+- **LV data will not be uploaded automatically** Since the LL app does not have a constant Bluetooth connection (because LL should not be running simultaneously with xDrip once the sensor is actively sending Bluetooth readings) then it is not receiving readings automatically from the sensor. This means that blood glucose data is not automatically being uploaded to LV and by extension other phones with LL. I mark this as a disadvantage as I know many parents rely on this functionality as well as those that are forced to use the LV reporting for their healthcare provider. Voit edelleen avata LL-sovelluksen ja skannata sensorin 8 tunnin välein, jotta sensorin jälkikäteen täydennetyt tiedot siirtyvät LL:ään (3 kertaa päivässä, vähintään 8 tunnin välein, mutta kaikkien 24 tunnin tietojen saamiseksi tarvitaan luultavasti useampia skannauksia), mutta tämäkin on käsin tehtävä toimenpide.
 
 &nbsp;
 
