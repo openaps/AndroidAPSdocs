@@ -21,7 +21,7 @@ Si activas el **Comunicador por SMS** en **AAPS**, ten en cuenta que el teléfon
 
 Además, se recomienda permitir un [segundo número de teléfono](#SMSCommands-authorized-phone-numbers) para los comandos SMS. Así puedes usar el segundo número para [desactivar](#SMSCommands-other) el comunicador por SMS si tu teléfono remoto principal queda comprometido.
 
-The default minimum time delay between bolus commands is 15 minutes, counted from the moment the pump accepts a bolus. Por seguridad, tienes que añadir al menos dos números de teléfono autorizados para poder bajarlo a un tiempo más corto. Si intentas poner otro bolo remoto en los 15 minutos siguientes al bolo anterior, recibirás la respuesta «Bolo remoto no disponible. Inténtalo de nuevo más tarde»
+El tiempo mínimo por defecto entre comandos de bolo es de 15 minutos, contado desde el momento en que la bomba acepta un bolo. Por seguridad, tienes que añadir al menos dos números de teléfono autorizados para poder bajarlo a un tiempo más corto. Si intentas poner otro bolo remoto en los 15 minutos siguientes al bolo anterior, recibirás la respuesta «Bolo remoto no disponible. Inténtalo de nuevo más tarde»
 
 AAPS también te avisará por mensaje de texto si tus comandos remotos, como un bolo o un cambio de perfil, se han ejecutado. Es aconsejable, por seguridad, configurar esta función para que los textos de confirmación se envíen al menos a dos números de teléfono diferentes, así si falla (o ha sido robado) uno, quedará el otro.
 
@@ -201,18 +201,18 @@ La columna *Aut.* de las tablas de abajo indica si cada comando necesita esta au
 
 ### Datos del MCG
 
-| Comando    | Aut. | Función y *respuesta*                                                                                                                                                                                                             |
-| ---------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BG         | No   | Devuelve: última glucosa, delta, IOB (bolo y basal), COB<br/>*Última glucemia: 5,6 hace 4 min, Delta: -0,2 mmol, IOB: 0,20U (Bolo: 0,10U Basal: 0,10U)*                                                                     |
-| CAL 5.6/90 | Sí   | Will calibrate the CGM with a value of 5.6/90<br/>(use the value appropriate to your glucose units)<br/>Works only if properly set-up in **AAPS**.<br/>*Calibration sent. Receiving must be enabled in xDrip+.* |
+| Comando    | Aut. | Función y *respuesta*                                                                                                                                                                                                                             |
+| ---------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BG         | No   | Devuelve: última glucosa, delta, IOB (bolo y basal), COB<br/>*Última glucemia: 5,6 hace 4 min, Delta: -0,2 mmol, IOB: 0,20U (Bolo: 0,10U Basal: 0,10U)*                                                                                     |
+| CAL 5.6/90 | Sí   | Calibra el MCG con un valor de 5.6/90<br/>(usa el valor adecuado para tus unidades de glucosa)<br/>Solo funciona si está bien configurado en **AAPS**.<br/>*Calibración enviada. La recepción debe estar habilitada en xDrip+.* |
 
 ### Bomba
 
-| Comando              | Aut. | Función y *respuesta*                                                                                |
-| -------------------- | ---- | ---------------------------------------------------------------------------------------------------- |
-| PUMP                 | No   | LastConn: 1 min ago<br/>Temp: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batt: 100 |
-| PUMP DISCONNECT *30* | Sí   | Para desconectar la bomba durante *30* minutos                                                       |
-| PUMP CONNECT         | Sí   | Bomba reconectada                                                                                    |
+| Comando              | Aut. | Función y *respuesta*                                                                                                     |
+| -------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------- |
+| PUMP                 | No   | Última conexión hace: 1 min<br/>Basal temporal: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batería: 100 |
+| PUMP DISCONNECT *30* | Sí   | Para desconectar la bomba durante *30* minutos                                                                            |
+| PUMP CONNECT         | Sí   | Bomba reconectada                                                                                                         |
 
 ### Basal
 
@@ -229,14 +229,14 @@ Algunas bombas aceptan una basal temporal solo en porcentaje, otras solo en U/h.
 
 ### Lazo
 
-| Comando           | Aut. | Función y *respuesta*                                                                                                                                                                                                                                                              |
-| ----------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LOOP STATUS       | No   | Response depends on actual status:<br/> - *Loop is disabled* if the loop is disabled<br/> - *Loop is enabled* if the loop is closed, open or LGS<br/> - *Pump disconnected* if the pump is disconnected<br/> - *Suspended (10 m)* if the loop is suspended |
-| LOOP STOP/DISABLE | Sí   | La bomba vuelve a la dosis basal programada.<br/>*El lazo se ha desactivado*                                                                                                                                                                                                 |
-| LOOP SUSPEND 20   | Sí   | *Loop suspended*                                                                                                                                                                                                                                                                   |
-| LOOP RESUME       | Sí   | *Lazo reanudado*                                                                                                                                                                                                                                                                   |
-| LOOP CLOSED       | Sí   | *Current running mode: Closed Loop*                                                                                                                                                                                                                                                |
-| LOOP LGS          | Sí   | *Current running mode: Low Glucose Suspend*                                                                                                                                                                                                                                        |
+| Comando           | Aut. | Función y *respuesta*                                                                                                                                                                                                                                                                                                  |
+| ----------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LOOP STATUS       | No   | La respuesta depende del estado real:<br/> - *El lazo está desactivado* si el lazo está desactivado<br/> - *El lazo está activado* si el lazo está cerrado, abierto o en LGS<br/> - *Bomba desconectada* si la bomba está desconectada<br/> - *Suspendido (10 min)* si el lazo está suspendido |
+| LOOP STOP/DISABLE | Sí   | La bomba vuelve a la dosis basal programada.<br/>*El lazo se ha desactivado*                                                                                                                                                                                                                                     |
+| LOOP SUSPEND 20   | Sí   | *Lazo suspendido*                                                                                                                                                                                                                                                                                                      |
+| LOOP RESUME       | Sí   | *Lazo reanudado*                                                                                                                                                                                                                                                                                                       |
+| LOOP CLOSED       | Sí   | *Modo de funcionamiento actual: Lazo cerrado*                                                                                                                                                                                                                                                                          |
+| LOOP LGS          | Sí   | *Modo de funcionamiento actual: Suspensión por glucosa baja (LGS)*                                                                                                                                                                                                                                                     |
 
 ### Bolo
 
@@ -348,6 +348,6 @@ Si la otra aplicación está instalada en varios teléfonos, asegúrate de desac
 (sms-commands-too-many-messages)=
 ### Recibo demasiados mensajes de texto de los comandos SMS. ¿Puedo reducir la frecuencia o hacer que paren?
 
-Usar comandos SMS puede generar muchos mensajes automáticos del teléfono con **AAPS** al teléfono del cuidador. También recibirás mensajes, por ejemplo «Perfil basal actualizado en la bomba», si tienes automatizaciones configuradas en **AAPS**. Puede ser útil tener SMS ilimitados en el plan del teléfono con **AAPS** (y en el de cada teléfono de cuidador) si se van a enviar muchos SMS, y desactivar las notificaciones, alarmas o vibraciones de SMS en todos los teléfonos. No es posible usar comandos SMS sin recibir estas actualizaciones. Por eso, quizá quieras otra forma de comunicarte directamente con tu hijo (si tiene edad suficiente) en lugar de SMS. Common alternative communication apps used by **AAPS** caregivers include WhatsApp, LINE, Telegram, and Facebook Messenger.
+Usar comandos SMS puede generar muchos mensajes automáticos del teléfono con **AAPS** al teléfono del cuidador. También recibirás mensajes, por ejemplo «Perfil basal actualizado en la bomba», si tienes automatizaciones configuradas en **AAPS**. Puede ser útil tener SMS ilimitados en el plan del teléfono con **AAPS** (y en el de cada teléfono de cuidador) si se van a enviar muchos SMS, y desactivar las notificaciones, alarmas o vibraciones de SMS en todos los teléfonos. No es posible usar comandos SMS sin recibir estas actualizaciones. Por eso, quizá quieras otra forma de comunicarte directamente con tu hijo (si tiene edad suficiente) en lugar de SMS. Las apps de comunicación alternativas que más usan los cuidadores de **AAPS** son WhatsApp, LINE, Telegram y Facebook Messenger.
 
-It is possible to disable the "Basal profile in pump updated" SMS, when the Profile change originated from Nightscout. To do this, create a file named **exactly** `do_not_send_sms_on_profile_change` in the `extra` dir of your AAPS directory.
+Puedes desactivar el SMS «Perfil basal actualizado en la bomba» cuando el cambio de perfil viene de Nightscout. Para hacerlo, crea un archivo llamado **exactamente** `do_not_send_sms_on_profile_change` en la carpeta `extra` de tu directorio de AAPS.
