@@ -9,15 +9,15 @@
 - 当有新版本发布时，请尽快更新至最新版本的 **AAPS**。
 - 当有新版本可用时，**AAPS** 应用内会显示新版本的信息横幅。
 - 新版本发布时也会在 Facebook 上同步公告。
-- Following the release, please read the [Release Notes](ReleaseNotes.md) in detail, and clarify any queries with the community on Facebook or Discord, before proceeding with the update.
+- 发布后，请先仔细阅读[发布说明](ReleaseNotes.md)，如有疑问，请在 Facebook 或 Discord 上向社区问清楚，然后再进行更新。
 - Updating from **AAPS** 3.x? Read [What changed in AAPS v4](V4Changes.md) first: it lists the features that moved, were renamed or were removed.
 - Do not forget to [export your settings](ExportImportSettings.md). When you import them again after the update, you choose whether the pump settings are replaced too.
 
 ## Update AAPS with browser build
 
-You already built your AAPS app with a browser? Follow the instructions for the method you used:
+您已经用浏览器构建过 AAPS 应用？请按照您所用方法的说明操作：
 
-- **AAPS Builder**: you build from the **Build AAPS** page of your private repository (usually named `my-aaps`) and download the app from GitHub. Follow [Updating AAPS with AAPS Builder](#aaps-builder-updates). There is no fork to sync.
+- **AAPS Builder**: you build from the **Build AAPS** page of your private repository (usually named `my-aaps`) and download the app from GitHub. Follow [Updating AAPS with AAPS Builder](#aaps-builder-updates). 没有需要同步的复刻（fork）。
 - **Fork and preparation file**: you run the **AAPS-CI** workflow in your own copy (fork) of AndroidAPS, a repository named `AndroidAPS` in your GitHub account, and the app lands in your Google Drive. Follow [Update with a browser (fork)](./UpdateBrowserBuild.md).
 
 ## Update AAPS with Android Studio
@@ -32,7 +32,7 @@ Use the [same instructions](../SettingUpAaps/CLIBuild.md) as when building AAPS 
 
 ## After the update
 
-These steps are the same for every build method. 请查阅 [版本说明](../Maintenance/ReleaseNotes.md) 确认是否有更新后的特别注意事项。
+These steps are the same for every build method. 请查阅[发布说明](../Maintenance/ReleaseNotes.md)，确认更新后是否有特别的操作说明。
 
 After you installed the new apk:
 
