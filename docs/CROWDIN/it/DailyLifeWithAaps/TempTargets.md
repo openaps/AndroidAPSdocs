@@ -96,11 +96,11 @@ Selecting a preset card loads its **target** and **duration** into the editor.
 
     <br />### Activating a temporary target
     
-    Swipe to the preset you want (its values load into the editor), optionally adjust the **target**/**duration** in the editor, then tap **▶ Activate**. A confirmation shows the exact target, duration and reason before anything starts:
+    Swipe to the preset you want (its values load into the editor), optionally adjust the **target**/**duration** in the editor, then tap **▶ Activate**. Una conferma mostra il target, la durata e il motivo esatti prima che parta qualcosa:
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![Conferma di attivazione](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    Dopo la conferma, il target temporaneo parte subito (oppure all'ora di **Attivazione** scelta) e dura per la **durata** impostata.
     
     ```{admonition} Editing the numbers is a one-off — it does not change the preset
     :class: important
