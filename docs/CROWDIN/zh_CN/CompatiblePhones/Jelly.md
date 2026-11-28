@@ -19,7 +19,7 @@
 
 ### 电池寿命优化
 
-The Jelly comes with strong optimization features that **must** be disabled for AAPS (and other DIY apps like BYODA, xDrip, OOP2, Juggluco, etc...).
+Jelly 自带很强的优化功能，必须为 AAPS（以及 BYODA、xDrip、OOP2、Juggluco 等其他 DIY 应用）**停用**这些功能。
 
 ![](../images/Jelly_Settings1.png)
 
@@ -41,8 +41,8 @@ To avoid interference with **AAPS**, the Jelly Star 'battery usage' should be di
 
 Remember to disable Google Play Protect.
 
-### Remote Connection for Wear apk
+### Wear apk 的远程连接
 
 For certain smart watches, like the Samsung Galaxy, 'Remote connection' under Advanced features in the Galaxy Wearable app must be switched **on** to use the Jelly, **Wear.apk** & **AAPS** remotely via Wi-Fi.
 
-![Galaxy Wearable, Advanced features, Remote connection switched on](../images/wearos/galaxy_wearable_remote_connection.png)
+![Galaxy Wearable，高级功能，远程连接已打开](../images/wearos/galaxy_wearable_remote_connection.png)
