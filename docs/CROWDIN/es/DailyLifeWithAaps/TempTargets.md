@@ -19,7 +19,7 @@ Los usuarios deben tener expectativas realistas sobre los resultados que se pued
 
 Un **objetivo temporal** puede tardar unos 30 minutos o más en alcanzar el objetivo de **glucosa** deseado. **AAPS** no puede alcanzar un objetivo de **glucosa** de forma inmediata, y los usuarios deben tenerlo en cuenta al elegir un **objetivo temporal**.
 
-The sections below summarize the features of **Temp-Target Activity**, **Temp-Target Eating soon** and **Temp-Target Hypo**. Los valores que se muestran son los predeterminados de fábrica — puedes [ajustar cada preajuste](#TempTargets-change-preset-defaults) a tus necesidades.
+Las secciones siguientes resumen las funciones del **objetivo temporal - Actividad**, el **objetivo temporal - Comiendo Pronto** y el **objetivo temporal - Hipo**. Los valores que se muestran son los predeterminados de fábrica — puedes [ajustar cada preajuste](#TempTargets-change-preset-defaults) a tus necesidades.
 
 ### OT - Actividad
 
@@ -96,11 +96,11 @@ Al elegir una tarjeta de preajuste, su **objetivo** y su **duración** se cargan
 
     <br />### Activar un objetivo temporal
     
-    Desliza hasta el preajuste que quieres (sus valores se cargan en el editor), si quieres ajusta el **objetivo**/la **duración** en el editor y luego toca **▶ Activar**. A confirmation shows the exact target, duration and reason before anything starts:
+    Desliza hasta el preajuste que quieres (sus valores se cargan en el editor), si quieres ajusta el **objetivo**/la **duración** en el editor y luego toca **▶ Activar**. Una confirmación muestra el objetivo, la duración y el motivo exactos antes de que empiece nada:
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![Confirmación de la activación](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    Después de confirmar, el objetivo temporal empieza de inmediato (o a la hora de **Activación** elegida) y dura la **duración** indicada.
     
     ```{admonition} Editar los números es solo para una vez — no cambia el preajuste
     :class: important
@@ -193,9 +193,9 @@ A veces, al comer carbohidratos para tratar una hipoglucemia, la **glucosa** del
 
 Algunos usuarios quieren evitar que se den **SMB** durante el **objetivo temporal Hipo**. Para ello, desactiva *'Habilitar SMB con objetivo temporal elevado'* en **Ajustes** → **OpenAPS SMB** (ver más abajo):
 
-- Advanced, objective 9: the user can enable *“High temp target raises sensitivity”* for **Temp-Targets** of 100 mg/dL (5.6 mmol/L) or higher in OpenAPS SMB, **AAPS** will be more sensitive.
+- Avanzado, objetivo 9: el usuario puede activar *«Objetivo temporal alto aumenta la sensibilidad»* para **objetivos temporales** de 100 mg/dl (5,6 mmol/l) o más en OpenAPS SMB; así **AAPS** será más sensible.
 
-- Advanced, objective 9: the user can deactivate *“Enable SMB with high temp target”*, so that even if **AAPS** has COB > 0, “Enable SMB with low temp target” or “Enable SMB always” enabled and OpenAPS SMB active, **AAPS** will not give SMBs while high temp targets are active.
+- Avanzado, objetivo 9: el usuario puede desactivar *«Habilitar SMB con objetivo temporal elevado»*, para que **AAPS** no dé SMB mientras haya objetivos temporales altos activos, aunque **AAPS** tenga COB > 0, «Habilitar SMB con objetivo temporal bajo» o «Habilitar SMB siempre» activados y OpenAPS SMB activo.
 
 Nota: si abres el **diálogo Carbohidratos** cuando tu glucosa está por debajo de 72 mg/dl o 4 mmol/l, **AAPS** marca automáticamente el interruptor **Iniciar OT Hipo**.
 
@@ -219,9 +219,9 @@ Además, si *'Habilitar SMB con objetivo temporal elevado'* está desactivado, *
 
 ## Objetivo temporal Comiendo Pronto
 
-**Temp-Target Eating soon** can help accomplish a gentle drive down of **BG** and ensure there is ample **IOB** before eating.
+El **objetivo temporal - Comiendo Pronto** puede ayudar a bajar la **glucosa** de forma suave y asegurar que haya suficiente **IOB** antes de comer.
 
-This can be an important tool for those users who do not pre bolus, however the efficacy of **Temp-Target Eating soon** will depend on a number of factors including: the user’s settings, if they eat a low carb diet and whether they are using a fast acting insulin (like Fiasp or Lyumjev) in order to eliminate the need to pre bolus. Ordinarily, until users are experienced in **AAPS** they should expect to pre bolus when using **Temp-Target Eating soon** and this is particularly so, if eating a high carb diet.
+Puede ser una herramienta importante para los usuarios que no hacen prebolo. Sin embargo, la eficacia del **objetivo temporal - Comiendo Pronto** depende de varios factores, entre ellos: los ajustes del usuario, si sigue una dieta baja en carbohidratos y si usa una insulina de acción rápida (como Fiasp o Lyumjev) para no necesitar el prebolo. Normalmente, hasta que tengan experiencia con **AAPS**, los usuarios deben contar con hacer un prebolo al usar el **objetivo temporal - Comiendo Pronto**, sobre todo si siguen una dieta alta en carbohidratos.
 
 Puedes leer más sobre el «modo Eating soon» (comiendo pronto) en el artículo ['How to do “eating soon” mode'](https://diyps.org/2015/03/26/how-to-do-eating-soon-mode-diyps-lessons-learned/) (en inglés) o [aquí](https://diyps.org/tag/eating-soon-mode/).
 
