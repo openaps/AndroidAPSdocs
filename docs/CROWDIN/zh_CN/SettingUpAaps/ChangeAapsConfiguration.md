@@ -2,42 +2,42 @@
 
 在完成**[设置向导](../SettingUpAaps/SetupWizard.md)**后，如果您只想更改**AAPS**配置的某些部分，则无需再次运行整个向导。
 
-There are three routes to change **AAPS**' configuration. As to which route you take, it is simply a matter of convenience or personal preference, as each route leads to the same settings.
+更改 **AAPS** 配置有三种途径。选择哪种途径只是方便与否或个人喜好的问题，因为每种途径都通向相同的设置。
 
 这些途径如下：
 
-1. The **Configuration** screen,
-2. The **Settings** screen or
-3. A plugin's **Settings**, opened from its category in **Configuration**.
+1. **配置**界面，
+2. **设置**界面，或
+3. 插件的**设置**，从**配置**中该插件所在的类别打开。
 
 在这里，我们解释一下在每种情况下哪种选择最为方便：
 
 ## 配置
 
-Open the **menu** (☰) in the top-left corner of the main screen and choose **Configuration**:
+打开主界面左上角的**菜单**（☰），然后选择**配置**：
 
-![Open Configuration from the top-left menu](../images/v4/Configuration/configuration_menu.png)
+![从左上角菜单打开“配置”](../images/v4/Configuration/configuration_menu.png)
 
-**Configuration** is used to **choose which plugins are active** — your CGM, pump, APS algorithm, sensitivity detection, synchronization and more, grouped by category. It is the same screen the Setup Wizard configured for you.
+**配置**用于**选择哪些插件处于启用状态**——您的 CGM、泵、APS 算法、灵敏度检测、同步等，按类别分组。它就是设置向导为您配置的那个界面。
 
-The documentation of the Configuration screen is available [here](../SettingUpAaps/ConfigBuilder.md).
+“配置”界面的说明文档请见[这里](../SettingUpAaps/ConfigBuilder.md)。
 
 ## 设置
 
-Tap the **Settings** (gear) icon in the top-right corner of the main screen. This opens the settings of **all enabled plugins in a single place**, grouped into expandable sections:
+点击主界面右上角的**设置**（齿轮）图标。这会在**一个地方显示所有已启用插件的设置**，并分成可展开的部分：
 
-![The Settings screen with its expandable sections](../images/v4/Configuration/settings_overview.png)
+![带有可展开部分的“设置”界面](../images/v4/Configuration/settings_overview.png)
 
 如果您不确定在哪里查找配置选项，这是一个不错的选择，但如果您知道只想更改某个特定插件的配置，它可能会有点繁琐。
 
-The documentation of the settings is available [here](../SettingUpAaps/Preferences.md).
+设置的说明文档请见[这里](../SettingUpAaps/Preferences.md)。
 
-## A plugin's Settings
+## 插件的设置
 
-Inside **Configuration**, open a category and tap "**Settings**" underneath the active plugin. You are taken directly to the settings of **that plugin only**:
+在**配置**中打开一个类别，然后点击已启用插件下方的“**设置**”。您会直接进入**仅该插件**的设置：
 
-![Settings and Open plugin underneath the active plugin](../images/v4/Configuration/configuration_open_plugin.png)
+![已启用插件下方的“设置”和“打开插件”](../images/v4/Configuration/configuration_open_plugin.png)
 
-For example, this is a good route if you know that you want to change the configuration for your pump: open **Configuration → Pump**, then tap "**Settings**" under the selected pump.
+例如，如果您知道要更改泵的配置，这是一个好的途径：打开**配置 → 胰岛素泵**，然后点击所选泵下方的“**设置**”。
 
-This is a "shortcut" to the same settings shown on the general **Settings** screen.
+这是通往通用**设置**界面中相同设置的“快捷方式”。
