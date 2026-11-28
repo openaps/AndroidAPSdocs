@@ -3,7 +3,7 @@
 # Dépannage de la compilation dans le navigateur
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Cette page rassemble des conseils de dépannage pour la [Compilation dans le navigateur](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
