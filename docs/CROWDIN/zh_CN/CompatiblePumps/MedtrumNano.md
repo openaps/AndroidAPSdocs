@@ -14,14 +14,14 @@
 * AAPS驱动程序不支持扩展大剂量功能
 
 ## 硬件和软件要求
-* **兼容的移宇(Medtrum)泵底板与储药器贴片**
+* **兼容的移宇（Medtrum）泵底座与储药器贴片**
     - 当前支持：
         - Medtrum TouchCare Nano 200U with pumpbase refs: **MD0201** and **MD8201**.
-        - 移宇TouchCare 300U胰岛素泵（配套泵基座型号：**MD8301**）
+        - 移宇 TouchCare 300U，泵底座型号：**MD8301**。
         - 若您持有不受支持的型号，并愿意捐赠硬件或协助测试，请通过Discord[此处](https://discordapp.com/channels/629952586895851530/1076120802476441641)联系我们。
 * **AAPS built and installed** using the [Build APK](../SettingUpAaps/BuildingAaps.md) instructions.
 * **兼容的Android手机**（需具备BLE蓝牙连接功能）
-    - 请参阅AAPS[版本说明](../Maintenance/ReleaseNotes.md)
+    - 请参阅 AAPS [发布说明](../Maintenance/ReleaseNotes.md)
 
 ## 在您开始前
 
@@ -31,13 +31,13 @@
 
 *这并不意味着您应当丢弃您的PDM设备。建议将其妥善保管作为应急备用，例如当手机遗失或AAPS运行异常时。*
 
-**当未连接AAPS时，您的胰岛素泵不会停止输注胰岛素** 胰岛素泵将按照当前使用方案中设定的基础率持续输注。只要AAPS处于运行状态，就会发送最长持续120分钟的临时基础率指令。若因某些原因（如因胰岛素泵与手机距离过远导致通信中断）泵体未能接收到新指令，临时基础率结束后将自动恢复为泵体预设的基础率。
+**当未连接AAPS时，您的胰岛素泵不会停止输注胰岛素** 泵中已按当前激活的配置文件设定了默认基础率。只要AAPS处于运行状态，就会发送最长持续120分钟的临时基础率指令。若因某些原因（如因胰岛素泵与手机距离过远导致通讯中断）泵体未能接收到新指令，临时基础率结束后将自动恢复为泵体预设的基础率。
 
 **The AAPS Profile does not support a 30 minute basal rate time frame** If you are new to AAPS and are setting up your basal rate profile for the first time, please be aware that basal rates starting on a half-hour basis are not supported, and you will need to adjust your basal rate profile to start on the hour. 例如，若您设置了09:30开始、持续2小时至11:30结束的1.1单位基础率，该设置将无法生效。您需要将这个1.1单位的基础率时间段调整为9:00-11:00或10:00-12:00。尽管移宇胰岛素泵硬件本身支持30分钟基础率间隔设置，但AAPS当前算法尚无法兼容此类设置。
 
-**AAPS不支持0U/h基础率方案设置**。虽然移宇胰岛素泵确实支持零基础率，但AAPS需基于基础率倍数进行自动化治疗计算，因此无法兼容零基础率设置。 The minimum profile basal rate is 0.05 U/h.
+**AAPS 不支持 0 U/h 的配置文件基础率** 虽然移宇胰岛素泵支持零基础率，但 AAPS 使用配置文件基础率的倍数来决定自动治疗，因此无法在零基础率下工作。 The minimum profile basal rate is 0.05 U/h.
 
-可通过"断开泵连接"功能，或结合停用循环/临时基础率与暂停循环/临时基础率功能，实现临时零基础率设置。
+可以通过“断开泵连接”功能，或者组合使用“禁用闭环/临时基础率”或“暂停闭环/临时基础率”，实现临时零基础率。
 
 ## 设置
 
@@ -59,7 +59,7 @@ If in doubt, you can also select **Virtual Pump** and select **Medtrum** later, 
 
 On an existing installation you can select the **Medtrum** pump in [Configuration > Pump](#Config-Builder-pump):
 
-Open the top-left **menu** (☰), tap **Configuration** > **Pump**, and select the **Medtrum** card. Only one pump can be active at a time.
+Open the top-left **menu** (☰), tap **Configuration** > **Pump**, and select the **Medtrum** card. 同一时间只能启用一个泵。
 
 ![Configuration > Pump with the Medtrum plugin](../images/v4/Configuration/configuration_pump_list_4.png)
 
@@ -84,7 +84,7 @@ There is no **Serial Number** setting any more. **AAPS** finds your pump base wi
 
 #### Alarm Settings
 
-***默认设置：蜂鸣提示。***
+***默认设置：蜂鸣声。***
 
 This setting changes the way that the pump alerts you when there is a warning or error.
 
@@ -93,7 +93,7 @@ This setting changes the way that the pump alerts you when there is a warning or
 
 Note: In silent mode **AAPS** still sounds the alarm, depending on your phone's volume settings. If you do not respond to the alarm, the patch eventually beeps.
 
-#### 胰岛素泵警告通知
+#### 泵警告通知
 
 ***默认状态：启用。***
 
@@ -105,7 +105,7 @@ This setting changes the way **AAPS** shows notifications for non-critical pump 
 We recommend leaving this enabled when the pump alarms are set to **Silent**. In either case these warnings are also shown on the Medtrum pump screen under [Active alarms](#medtrum-active-alarms).
 
 (medtrum-patch-expiration)=
-#### 贴片到期警告
+#### 贴片到期
 
 ***默认状态：启用。***
 
@@ -151,7 +151,7 @@ These settings are not part of the Medtrum driver. Open them from the **Settings
 
 Open **Settings** > **Pump**:
 
-![Settings > Pump](../images/preferences/settings_pump.png)
+![设置 > 胰岛素泵](../images/preferences/settings_pump.png)
 
 **BT Watchdog** switches off the phone's Bluetooth for one second if **AAPS** cannot connect to the pump. This may help on some phones where Bluetooth freezes.
 
@@ -161,9 +161,9 @@ Enable this setting if you often have connection problems with your pump.
 
 Open **Settings** > **Local alerts**:
 
-![Settings > Local alerts](../images/preferences/settings_local_alerts.png)
+![设置 > 本地警报](../images/preferences/settings_local_alerts.png)
 
-##### 若胰岛素泵无法连接则发出警报
+##### 如果无法连接泵，则发出警报
 
 ***默认状态：启用。***
 
@@ -222,39 +222,39 @@ When the patch is detected and filled, the **Next** button appears. Tap it.
 
 This step only appears if you have more than one insulin set up in **AAPS**. Select the insulin you are filling the patch with. **AAPS** applies a profile switch with this insulin after activation.
 
-#### 预充贴片
+#### 充盈贴片
 
-![Half press](../images/medtrum/activation/HalfPress.png)
+![半按](../images/medtrum/activation/HalfPress.png)
 
 Do **not** remove the safety lock. Half-press the needle button on the patch, then tap **Next** to start priming.
 
-![Prime progress](../images/medtrum/activation/PrimeProgress.png)
+![充盈进度](../images/medtrum/activation/PrimeProgress.png)
 
 Wait for priming to complete.
 
-![Prime complete](../images/medtrum/activation/PrimeComplete.png)
+![充盈完成](../images/medtrum/activation/PrimeComplete.png)
 
 When priming is complete, tap **Next** to continue.
 
-#### Site Rotation
+#### 部位轮换
 
 This step only appears if you manage pump sites with [Site Rotation](#Aapsscreens-site-rotation) (setting **Manage pump site rotation**). Choose where you place the patch on your body, or skip this step.
 
-#### Attach patch
+#### 安装贴片
 
-![Attach patch](../images/medtrum/activation/AttachPatch.png)
+![安装贴片](../images/medtrum/activation/AttachPatch.png)
 
 Clean the skin and remove the stickers. Remove the safety lock, attach the patch to your body, and press the needle button to insert the cannula.
 
 Tap **Next** to activate the patch.
 
-#### Activate patch
+#### 激活贴片
 
-![Activate patch](../images/medtrum/activation/ActivatePatch.png)
+![激活贴片](../images/medtrum/activation/ActivatePatch.png)
 
 **AAPS** activates the pump and sets the initial basal rate. Please wait. When activation is complete, the following screen appears:
 
-![Activation complete](../images/medtrum/activation/ActivationComplete.png)
+![激活完成](../images/medtrum/activation/ActivationComplete.png)
 
 ```{admonition} Older screenshot
 :class: note
@@ -277,11 +277,11 @@ To deactivate the active patch, open the [Medtrum pump screen](#nano-overview) (
 
 You are asked to confirm that you want to deactivate the current patch. **This cannot be undone.** Tap **Next** to deactivate, or **Cancel** to return to the pump screen.
 
-![Deactivate progress](../images/medtrum/activation/DeactivateProgress.png)
+![停用进度](../images/medtrum/activation/DeactivateProgress.png)
 
 If **AAPS** cannot deactivate the patch (for example because the pump base has already been removed from the patch), tap **Discard** to forget the current patch session. You can then activate a new patch.
 
-![Deactivate complete](../images/medtrum/activation/DeactivateComplete.png)
+![停用完成](../images/medtrum/activation/DeactivateComplete.png)
 
 When deactivation is complete, retract the needle and remove the patch from your body. Remove the pump base and dispose of the used patch. Tap **OK** to return to the pump screen, or **Next** to start activating a new patch.
 
@@ -295,7 +295,7 @@ If a patch activation is interrupted, for example because the phone battery runs
 
 Tap **Next** to resume the activation. Tap **Discard** to reset the activation status, so you can activate a new patch.
 
-![Reading activation status](../images/medtrum/activation/ReadingActivationStatus.png)
+![正在读取激活状态](../images/medtrum/activation/ReadingActivationStatus.png)
 
 ```{admonition} Older screenshot
 :class: note
@@ -371,7 +371,7 @@ The imported settings file must be from the patch session you are using now, oth
 
 After a settings import, the driver syncs the history with the pump. This can take a while, depending on the age of the settings file. The progress ("Syncing records, ... left") is shown on the main screen:
 
-![Sync progress](../images/medtrum/SyncProgress.png)
+![同步进度](../images/medtrum/SyncProgress.png)
 
 (medtrum-nano-troubleshooting)=
 
@@ -383,8 +383,8 @@ If you have connection timeouts or other connection problems:
 - In the Android app settings for **AAPS**, set the Location permission to "Allow all the time".
 - Try enabling **Scan on connection error** (Medtrum settings > **Advanced Settings**) and **BT Watchdog** (**Settings** > **Pump**), see [Step 2](#medtrum-step-2).
 
-### Bluetooth issues
-For known issues with Bluetooth connections, dropouts of pump/pods, or activation and connection issues [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md)
+### 蓝牙问题
+关于蓝牙连接、泵/Pod 掉线以及激活和连接方面的已知问题，请参见[蓝牙故障排除](../GettingHelp/BluetoothTroubleshooting.md)
 
 ### 激活中断
 
@@ -393,12 +393,12 @@ If the activation is interrupted, for example by an empty phone battery or a pho
 ### 预防贴片故障
 
 贴片可能出现多种故障。为避免频繁出现故障：
-- 请确保泵基座正确嵌入贴片且无可见缝隙。
+- 请确保泵底座已正确安装在贴片中，并且看不到缝隙。
 - 填充贴片时请勿对推杆施加过大压力。请勿超过您所用型号的最大填充量进行填充。
 
 ## 获取帮助途径
 
-移宇驱动器的所有开发工作均由社区**志愿者**完成；请您在寻求帮助前谨记这一事实并遵循以下准则：
+移宇驱动程序的所有开发工作均由社区**志愿者**完成；请您在寻求帮助前谨记这一事实并遵循以下准则：
 
 -  **第0级：**查阅本文档相关章节，确保您已理解遇到问题的功能模块的正确运作方式。
 -  **第一级：**若您遇到的问题无法通过本文档解决，请通过[此邀请链接](https://discord.gg/4fQUWHZ4Mw)加入**Discord**平台的*#Medtrum*频道寻求帮助。
