@@ -35,7 +35,7 @@ El [sistema Omnipod](https://www.omnipod.com/current-podders/resources/omnipod-s
 
 - ![Omnipod_Pod](../images/omnipod/Omnipod_Pod.png)  **Dispositivo de administración de insulina**
 
-> Component that will interpret commands received from the Pod communication device originating from your AAPS enabled phone.
+> Componente que interpreta los comandos que recibe del dispositivo de comunicación con el pod y que vienen de tu teléfono con AAPS.
 > 
 > > - Un pod Omnipod nuevo (generación Eros - **NO DASH**)
 
@@ -47,7 +47,7 @@ En esta página, **RileyLink** significa cualquiera de los dispositivos de comun
 
 **LA SEGURIDAD ES LO PRIMERO** - no hagas este proceso en un lugar donde no puedas solucionar un error (pods de reserva, insulina, RileyLink cargado y teléfono son imprescindibles).
 
-**Tu PDM de Omnipod dejará de funcionar después de que el controlador Omnipod de AAPS active tu pod**. Antes usabas tu PDM de Omnipod para enviar comandos a tu pod Omnipod Eros. Un pod Omnipod Eros solo permite que un único dispositivo se comunique con él. El dispositivo que activa el pod con éxito es, desde ese momento, el único dispositivo que puede comunicarse con él. Esto significa que, cuando activas un pod Omnipod Eros con tu RileyLink a través del controlador Omnipod de AAPS, **ya no podrás usar tu PDM con ese pod**. El controlador Omnipod de AAPS con el RileyLink es ahora tu PDM. *This does NOT mean you should throw away your PDM, it is recommended to keep it around as a backup, and for emergencies when AAPS is not working correctly.*
+**Tu PDM de Omnipod dejará de funcionar después de que el controlador Omnipod de AAPS active tu pod**. Antes usabas tu PDM de Omnipod para enviar comandos a tu pod Omnipod Eros. Un pod Omnipod Eros solo permite que un único dispositivo se comunique con él. El dispositivo que activa el pod con éxito es, desde ese momento, el único dispositivo que puede comunicarse con él. Esto significa que, cuando activas un pod Omnipod Eros con tu RileyLink a través del controlador Omnipod de AAPS, **ya no podrás usar tu PDM con ese pod**. El controlador Omnipod de AAPS con el RileyLink es ahora tu PDM. *Esto NO significa que debas tirar tu PDM. Te recomendamos guardarlo como reserva y para emergencias, cuando AAPS no funcione bien.*
 
 **Solo un RileyLink a la vez puede comunicarse con un pod.** **AAPS** recuerda un RileyLink emparejado. Si emparejas otro distinto, sustituye al anterior.
 
@@ -828,7 +828,7 @@ Hay algunos puntos en los que el pod Omnipod es diferente de las bombas con tubo
 
 Las edades de la **insulina** y de la **cánula** en la [fila de estado](#screens-sensor-level-battery) de la pantalla principal **vuelven** a 0 días y 0 horas **después de cada cambio de pod**. Esto se debe a cómo está construida y cómo funciona la bomba Omnipod. La **batería de la bomba** y el **reservorio de insulina** están dentro de cada pod. Como el pod inserta la cánula directamente en la piel, en el lugar donde se coloca el pod, las bombas Omnipod no usan un tubo tradicional. *Por eso, después de un cambio de pod, la edad de cada uno de estos valores vuelve a cero automáticamente.* La **Edad de la batería de la bomba** no se muestra, porque la batería del pod siempre dura más que el pod (máximo 80 horas).
 
-![Expanded status panel of a patch pump: cannula and insulin ages at 0h after a pod change, no pump battery row](../images/omnipod/Actions_Tab.png)
+![Panel de estado ampliado de una bomba de parche: edad de la cánula y de la insulina en 0h después de un cambio de pod, sin fila de batería de la bomba](../images/omnipod/Actions_Tab.png)
 
 ### Niveles
 
@@ -896,7 +896,7 @@ No se ha detectado ninguna sesión de pod activa. Puedes descartar esta alerta u
 
 Alerta informativa de que el pod está suspendido.
 
-#### Error al establecer el perfil basal. ¡La administración puede estar suspendida! Please manually refresh the Pod status on the pump screen and resume delivery if needed.
+#### Error al establecer el perfil basal. ¡La administración puede estar suspendida! Actualiza manualmente el estado del pod en la pantalla de la bomba y reanuda la administración si hace falta.
 
 Alerta informativa de que ha fallado la configuración del perfil basal del pod. Abre la pantalla de la bomba Omnipod y pulsa **Actualizar** y, si hace falta, **Reanudar la entrega**.
 
