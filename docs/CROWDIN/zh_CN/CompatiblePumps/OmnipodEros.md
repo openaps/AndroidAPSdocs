@@ -17,9 +17,9 @@ The [Omnipod System](https://www.omnipod.com/current-podders/resources/omnipod-s
 
 ## 硬件和软件要求
 
-- **Pod 通信设备**
+- **Pod 通讯设备**
 
-> 该组件实现AAPS手机端与Eros系列储药器间的通信桥接功能。
+> 该组件实现AAPS手机端与Eros系列储药器间的通讯桥接功能。
 > 
 > > - ![OrangeLink](../images/omnipod/OrangeLink.png)  [OrangeLink Website](https://getrileylink.org/product/orangelink)
 > > - ![RileyLink](../images/omnipod/RileyLink.png) [433MHz RileyLink](https://getrileylink.org/product/rileylink433)
@@ -29,7 +29,7 @@ The [Omnipod System](https://www.omnipod.com/current-podders/resources/omnipod-s
 
 - ![Android_phone](../images/omnipod/Android_phone.png)  **移动电话设备**
 
-> 该组件负责运行AAPS并向储药器通信设备发送控制指令。
+> 该组件负责运行AAPS并向 Pod 通讯设备发送控制指令。
 > 
 > > - Supported [Android phone](#Phones-list-of-tested-phones) with **AAPS** and related components set up.
 
@@ -37,7 +37,7 @@ The [Omnipod System](https://www.omnipod.com/current-podders/resources/omnipod-s
 
 > Component that will interpret commands received from the Pod communication device originating from your AAPS enabled phone.
 > 
-> > - 全新Omnipod储药器（Eros系列 - **非DASH型号**）
+> > - 全新 Omnipod Pod（Eros系列 - **非DASH型号**）
 
 These instructions assume that you are starting a new pod session. If this is not the case, please be patient and start this process at your next pod change.
 
@@ -47,11 +47,11 @@ In this page, **RileyLink** means any of the pod communication devices listed ab
 
 **安全第一** - 请勿在无法处理突发故障的环境中操作（必须备有备用储药器、胰岛素、电量充足的RileyLink及手机设备）。
 
-**AAPS Omnipod驱动激活储药器后，您的Omnipod PDM将无法继续使用**。此前您通过Omnipod PDM向Eros储药器发送指令。 Eros储药器仅允许单一设备与其建立通信连接。成功激活储药器的设备将成为此后唯一获准与其通信的设备。这意味着当您通过AAPS Omnipod驱动使用RileyLink激活Eros储药器后，**PDM将无法再控制该储药器**。配备RileyLink的AAPS Omnipod驱动现已成为您的实际控制设备。 *This does NOT mean you should throw away your PDM, it is recommended to keep it around as a backup, and for emergencies when AAPS is not working correctly.*
+**AAPS Omnipod驱动激活 Pod 后，您的Omnipod PDM将无法继续使用**。此前您通过Omnipod PDM向Eros Pod 发送指令。 Eros Pod 仅允许单一设备与其建立通讯连接。成功激活 Pod 的设备将成为此后唯一获准与其通讯的设备。这意味着当您通过AAPS Omnipod驱动使用RileyLink激活Eros Pod 后，**PDM将无法再控制该 Pod**。配备RileyLink的AAPS Omnipod驱动现已成为您的实际控制设备。 *This does NOT mean you should throw away your PDM, it is recommended to keep it around as a backup, and for emergencies when AAPS is not working correctly.*
 
 **Only one RileyLink at a time can communicate with a pod.** **AAPS** remembers one paired RileyLink. If you pair a different one, it replaces the previous one.
 
-**当RileyLink超出通信范围时，储药器不会停止工作。**若RileyLink超出有效距离或信号受阻无法与当前储药器通信，储药器仍将持续输注基础胰岛素。激活储药器时，AAPS中设定的基础率配置文件将被写入新储药器。若与储药器通信中断，设备将自动切换至此预设基础率方案运行。在RileyLink重新进入通信范围并恢复连接前，您将无法发送新指令。
+**当RileyLink超出通讯范围时，Pod 不会停止工作。**若RileyLink超出有效距离或信号受阻无法与当前 Pod 通讯，Pod 仍将持续输注基础胰岛素。激活 Pod 时，AAPS中设定的基础率配置文件将被写入新 Pod。若与 Pod 通讯中断，设备将自动切换至此预设基础率方案运行。在RileyLink重新进入通讯范围并恢复连接前，您将无法发送新指令。
 
 **AAPS不支持30分钟间隔的基础率配置。** 若您初次使用AAPS并设置基础率，请注意系统不支持半点起始的基础率方案，需调整为整点起始的配置模式。例如：若您设有1.1单位的基础率方案，起始时间为09:30并持续2小时至11:30结束，此配置将无法生效。您需将该1.1单位基础率的时间范围调整为9:00-11:00或10:00-12:00。虽然Omnipod硬件本身支持30分钟间隔的基础率配置，但AAPS算法目前无法兼容此类设置。
 
@@ -95,9 +95,9 @@ To verify that you have enabled the Omnipod driver, open **Manage** > **Pump** f
 
 All pod and RileyLink functions are buttons on the [Omnipod pump screen](#OmnipodEros-omnipod-pod-tab) (**Manage** > **Pump**). Some buttons only appear in certain situations, for example when a pod is active.
 
-> ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png) 刷新储药器连接状态
+> ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png) 刷新 Pod 连接状态
 > 
-> ![pod_management](../images/omnipod/ICONS/omnipod_overview_pod_management.png) 储药器管理（激活/停用设备、播放测试提示音、查看RileyLink统计及输注历史）
+> ![pod_management](../images/omnipod/ICONS/omnipod_overview_pod_management.png) Pod 管理（激活/停用设备、播放测试提示音、查看RileyLink统计及输注历史）
 
 ```{admonition} Older screenshot
 :class: note
@@ -145,11 +145,11 @@ To switch to another RileyLink (for example a backup device), press **Pair Riley
 
 (OmnipodEros-activating-a-pod)=
 
-### 激活储药器
+### 激活 Pod
 
 Before you can activate a pod, make sure your RileyLink is paired and **RileyLink Status** shows **Connected**. The **Activate Pod** button stays disabled until the RileyLink is ready.
 
-*重要提示：出于安全防护机制，储药器激活配对时的通信距离存在严格限制。配对前储药器射频信号较弱，但成功配对后将恢复全功率信号传输。 During these procedures, make sure that your pod is* [within close proximity](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) *(~30 cm away or less) but not on top of or right next to the RileyLink.*
+*重要提示：出于安全防护机制，Pod 激活配对时的通讯距离存在严格限制。配对前 Pod 射频信号较弱，但成功配对后将恢复全功率信号传输。 During these procedures, make sure that your pod is* [within close proximity](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) *(~30 cm away or less) but not on top of or right next to the RileyLink.*
 
 01. Open the Omnipod pump screen (**Manage** > **Pump**) and press **Activate Pod**.
 
@@ -162,7 +162,7 @@ Before you can activate a pod, make sure your RileyLink is paired and **RileyLin
     >     The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 **Activate Pod** is a button on the Omnipod pump screen instead of in the **POD MGMT** menu.
     > ```
 
-02. 此时将显示**填充储药器**界面。 Fill a new pod with enough insulin for 3 days and listen for two beeps. They mean that the minimum amount of 80 units has been filled. Empty the fill syringe completely, even after hearing the two beeps. 计算3天所需胰岛素总量时，请注意储药器初始化将消耗12至15单位胰岛素。 Do not remove the pod's needle cap yet.
+02. 此时将显示**填充 Pod**界面。 Fill a new pod with enough insulin for 3 days and listen for two beeps. They mean that the minimum amount of 80 units has been filled. Empty the fill syringe completely, even after hearing the two beeps. 计算3天所需胰岛素总量时，请注意 Pod 初始化将消耗12至15单位胰岛素。 Do not remove the pod's needle cap yet.
 
     > ![Activate_Pod_3](../images/omnipod/Activate_Pod_3.png)
     > 
@@ -170,7 +170,7 @@ Before you can activate a pod, make sure your RileyLink is paired and **RileyLin
 
 03. **Select Insulin** (only shown if you have more than one insulin configured): select the insulin you are filling the pod with and press **Next**. A profile switch with this insulin is applied after activation.
 
-04. 在**初始化储药器**界面，储药器将开始自检（您会听到"咔嗒"一声，随后是一连串滴答声，表明储药器正在进行自检程序）。若RileyLink超出待激活储药器的有效范围，您将收到**储药器无响应**的错误提示。 If this occurs, [move the RileyLink closer](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) (~30 cm away or less) to but not on top of or right next to the Pod and press **Retry**.
+04. 在**初始化 Pod**界面，Pod 将开始自检（您会听到"咔嗒"一声，随后是一连串滴答声，表明 Pod 正在进行自检程序）。若RileyLink超出待激活 Pod 的有效范围，您将收到**Pod 无响应**的错误提示。 If this occurs, [move the RileyLink closer](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) (~30 cm away or less) to but not on top of or right next to the Pod and press **Retry**.
 
     > ![Activate_Pod_4](../images/omnipod/Activate_Pod_4.png) ![Activate_Pod_5](../images/omnipod/Activate_Pod_5.png)
 
@@ -190,7 +190,7 @@ Before you can activate a pod, make sure your RileyLink is paired and **RileyLin
 
 09. On the **Insert Cannula** screen, it may take some time before the Omnipod responds and inserts the cannula (1-2 minutes maximum), so be patient.
 
-    > 若RileyLink超出待激活储药器的有效范围，您将收到**储药器无响应**的错误提示。 If this occurs, move the RileyLink closer (~30 cm away or less) to but not on top of or right next to the Pod and press **Retry**.
+    > 若RileyLink超出待激活 Pod 的有效范围，您将收到**Pod 无响应**的错误提示。 If this occurs, move the RileyLink closer (~30 cm away or less) to but not on top of or right next to the Pod and press **Retry**.
     > 
     > 若RileyLink超出蓝牙范围或未与手机保持有效连接，您将收到**RileyLink无响应**的错误提示。 If this occurs, move the RileyLink closer to the phone and press **Retry**.
     > 
@@ -204,7 +204,7 @@ Before you can activate a pod, make sure your RileyLink is paired and **RileyLin
 
     > ![Activate_Pod_12](../images/omnipod/Activate_Pod_12.png)
 
-11. The **Pod Activated** screen is displayed. Check that the cannula has been inserted correctly, and change your pod if you think it has not. Press **Finish**. 恭喜！您已成功开启新的储药器使用会话。
+11. The **Pod Activated** screen is displayed. Check that the cannula has been inserted correctly, and change your pod if you think it has not. Press **Finish**. 恭喜！您已成功开启新的 Pod 使用会话。
 
     > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
     > 
@@ -228,11 +228,11 @@ Before you can activate a pod, make sure your RileyLink is paired and **RileyLin
 If activation was interrupted after priming (for example the app was closed), press **Activate Pod** again. The wizard continues from the cannula insertion steps.
 ```
 
-### 停用储药器
+### 停用 Pod
 
-正常情况下，储药器使用寿命为3天（72小时），触发过期警告后仍可延长使用8小时，总使用时长达80小时。
+正常情况下，Pod 使用寿命为3天（72小时），触发过期警告后仍可延长使用8小时，总使用时长达80小时。
 
-要停用储药器（无论是因到期还是故障）：
+要停用 Pod（无论是因到期还是故障）：
 
 1. Open the Omnipod pump screen (**Manage** > **Pump**) and press **Deactivate Pod**.
 
@@ -255,7 +255,7 @@ If activation was interrupted after priming (for example the app was closed), pr
    > 
    > > ![Deactivate_Pod_5](../images/omnipod/Deactivate_Pod_5.png)  ![Deactivate_Pod_6](../images/omnipod/Deactivate_Pod_6.png)
 
-4. A green checkmark appears when deactivation is successful. Press **Next** to display the **Pod Deactivated** screen. 当前使用周期已终止，您现在可以移除储药器。
+4. A green checkmark appears when deactivation is successful. Press **Next** to display the **Pod Deactivated** screen. 当前使用周期已终止，您现在可以移除 Pod。
 
    > ![Deactivate_Pod_7](../images/omnipod/Deactivate_Pod_7.png)
 
@@ -306,7 +306,7 @@ If the command fails, a **Warning** dialog shows "Failed to suspend delivery" wi
 
 #### Resuming Insulin Delivery
 
-此指令用于命令当前暂停中的储药器恢复胰岛素输注。命令成功处理后，胰岛素将根据当前时间从活动基础配置文件中恢复使用当前基础率进行正常输注。 Pod将重新接受大剂量、临时基础率和超微大剂量的指令。
+此指令用于命令当前暂停中的 Pod 恢复胰岛素输注。命令成功处理后，胰岛素将根据当前时间从活动基础配置文件中恢复使用当前基础率进行正常输注。 Pod将重新接受大剂量、临时基础率和超微大剂量的指令。
 
 1. Open the Omnipod pump screen and check that **Pod Status** shows **Suspended**. Press **Resume Delivery**.
 
@@ -325,7 +325,7 @@ If the command fails, a **Warning** dialog shows "Failed to suspend delivery" wi
 
 If the command fails, a **Warning** dialog shows "Failed to resume delivery" with the reason. Check the RileyLink connection and try again.
 
-### Silencing Pod Alerts
+### 静默 Pod 警报
 
 *NOTE - The **Silence Alerts** button is only shown on the Omnipod pump screen while the pod has an active alert (for example the pod expiration or low reservoir alert), and only if **Automatically silence Pod alerts** is disabled.*
 
@@ -405,7 +405,7 @@ The **RileyLink Stats** screen shows the settings of your RileyLink and active p
 
 The **RileyLink Stats** button is hidden by default. To show it on the Omnipod pump screen, enable **Show RileyLink Stats button in Pod Management menu** in the [Omnipod settings](#OmnipodEros-omnipod-settings) under **Other**.
 
-#### 手动重建Pod通信设备蓝牙连接
+#### 手动重建Pod通讯设备蓝牙连接
 
 If your pod communication device was out of Bluetooth range of your phone for a while, **RileyLink Status** may report **RileyLink unreachable** on the Omnipod pump screen. **AAPS** normally reconnects by itself when the device is back in range. If it does not:
 
@@ -413,11 +413,11 @@ If your pod communication device was out of Bluetooth range of your phone for a 
 
 2. On the Omnipod pump screen, press **Reset RileyLink**. A message confirms **RileyLink configuration reset**. See the [Reset RileyLink notes](#OmnipodEros-reset-rileylink-config-notes) below.
 
-3. 若**蓝牙连接**未能恢复，请尝试手动关闭手机蓝牙功能后再重新开启。
+3. 若**蓝牙连接**未能恢复，请尝试手动**关闭**手机蓝牙功能，然后重新**开启**。
 
 4. If it still does not reconnect, press **Pair RileyLink** and select your RileyLink again.
 
-5. After a successful reconnection, **RileyLink Status** shows **Connected**. You can also check **Connection Status** on the **Settings** tab of the **RileyLink Stats** screen. 恭喜！您已成功将配置的pod通信设备重新连接至AAPS系统！
+5. After a successful reconnection, **RileyLink Status** shows **Connected**. You can also check **Connection Status** on the **Settings** tab of the **RileyLink Stats** screen. 恭喜！您已成功将配置的pod通讯设备重新连接至AAPS系统！
 
 ![RileyLink_Bluetooth_Reset_1](../images/omnipod/RileyLink_Bluetooth_Reset_1.png) ![RileyLink_Bluetooth_Reset_2](../images/omnipod/RileyLink_Bluetooth_Reset_2.png)
 
@@ -432,7 +432,7 @@ If your pod communication device was out of Bluetooth range of your phone for a 
 The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 you reconnect with **Reset RileyLink** or **Pair RileyLink** on the Omnipod pump screen instead of the refresh button on the RileyLink Settings screen.
 ```
 
-#### Pod通信设备与活动Pod设置
+#### Pod通讯设备与活动Pod设置
 
 This screen shows information and status for both the currently paired pod communication device and the currently active Omnipod Eros pod. The information refreshes automatically.
 
@@ -452,9 +452,9 @@ This screen shows information and status for both the currently paired pod commu
 > - **Address:** MAC address of the paired pod communication device.
 > - **Name:** Bluetooth name of the paired pod communication device.
 > - **Battery Level:** The current battery level of the connected pod communication device. Only shown when **Show battery level reported by OrangeLink/EmaLink/DiaLink** is enabled.
-> - **连接状态**：pod通信设备与运行AAPS的手机之间的当前蓝牙连接状态。
+> - **连接状态**：pod通讯设备与运行AAPS的手机之间的当前蓝牙连接状态。
 > - **Connection Error:** If there is an error with the pod communication device Bluetooth connection, details are displayed here.
-> - **固件版本：** 当前连接的pod通信设备上安装的固件版本。
+> - **固件版本：** 当前连接的pod通讯设备上安装的固件版本。
 
 ##### Device fields - With an Active Pod
 
@@ -464,7 +464,7 @@ This screen shows information and status for both the currently paired pod commu
 > - **Pump Serial Number:** Serial number of the currently activated pod.
 > - **Pump Frequency:** Radio frequency used to communicate with the pod.
 > - **Last Used Frequency:** Last known radio frequency the pod used to communicate with the pod communication device.
-> - **最后设备联系时间：** pod与pod通信设备最后一次建立联系的具体日期和时间。
+> - **最后设备联系时间：** pod与pod通讯设备最后一次建立联系的具体日期和时间。
 
 (omnipod-eros-rileylink-and-active-pod-history)=
 #### RileyLink与活动Pod历史记录
@@ -516,7 +516,7 @@ The screenshot above is from an earlier **AAPS** version, where this screen was 
 - *Not Started* - no RileyLink is paired yet, or the connection has not started.
 - *RileyLink unreachable* - pod communication device is either not within Bluetooth range of the phone, powered off or has a failure preventing Bluetooth communication.
 - *RileyLink ready* - pod communication device is powered on and actively initializing the Bluetooth connection.
-- *已连接* - pod通信设备已开机、连接并可通过蓝牙进行主动通信。
+- *已连接* - pod通讯设备已开机、连接并可通过蓝牙进行主动通讯。
 
 - **Unique ID:** Displays the address of the active pod.
 
@@ -662,7 +662,7 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is
 - **RileyLink Stats:** Opens the RileyLink Stats screen with two tabs. Only shown if enabled in the settings (**Show RileyLink Stats button in Pod Management menu**).
 
 - **设置** - 显示RileyLink和活动pod的设置信息
-- **历史记录** - 显示RileyLink与Pod的通信历史
+- **历史记录** - 显示RileyLink与Pod的通讯历史
 
   ![rileylink_stats](../images/omnipod/ICONS/omnipod_overview_pod_management_rileylink_stats.png)
 
@@ -705,9 +705,9 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is
 
 #### *Reset RileyLink Notes*
 
-- 此功能主要用于当前活动的pod通信设备无响应且通信处于卡死状态时。
+- 此功能主要用于当前活动的pod通讯设备无响应且通讯处于卡死状态时。
 - If the pod communication device is turned off and then back on, press **Reset RileyLink** so that these communication parameters are set again in the pod communication device.
-- 如未执行此操作，则在pod通信设备完成电源循环后必须重新启动AAPS。
+- 如未执行此操作，则在pod通讯设备完成电源循环后必须重新启动AAPS。
 - This button **DOES NOT** need to be pressed when switching between different pod communication devices.
 
 (OmnipodEros-omnipod-settings)=
@@ -742,14 +742,14 @@ Settings for the pod communication device. You pair the device itself with the *
 
 - 不适用于原始RileyLink。
 - 可能不适用于RileyLink替代设备。
-- 启用 - 报告支持的pod通信设备的当前电池电量。
+- 启用 - 报告支持的pod通讯设备的当前电池电量。
 - 禁用 - 报告值为"不适用"。
 
 - **Enable battery change logging in Actions:** Only available when the battery reporting setting above is enabled. Some pod communication devices can use regular batteries that you can change. With this setting enabled, you can record a **Pump Battery Change** [careportal entry](#aaps-screens-careportal) to note the change and reset the battery age.
 
 ### Confirmation Beeps
 
-提供储药器对大剂量注射、基础率、超微大剂量(SMB)和临时基础率(TBR)输送及变更的确认提示音。
+提供 Pod 对大剂量注射、基础率、超微大剂量(SMB)和临时基础率(TBR)输送及变更的确认提示音。
 
 - ***启用大剂量提示音：** 设置是否在大剂量给药时播放确认提示音。
 - **Basal beeps enabled:** Enable or disable confirmation beeps when a new basal rate is set, active basal rate is canceled or current basal rate is changed.
@@ -758,9 +758,9 @@ Settings for the pod communication device. You pair the device itself with the *
 
 ### Alerts
 
-当pod到期、关机或根据设定的阈值单位检测到储药器药量不足时，提供AAPS警报和Nightscout通知。
+当 Pod 到期、关机或根据设定的阈值单位检测到储药器药量不足时，提供AAPS警报和Nightscout通知。
 
-*请注意：自警报触发后与储药器首次通信时，AAPS将始终针对任何警报发出通知。 Dismissing the notification will NOT silence the alert UNLESS **Automatically silence Pod alerts** is enabled. To silence the alert MANUALLY, open the Omnipod pump screen and press **Silence Alerts**.*
+*请注意：自警报触发后与 Pod 首次通讯时，AAPS将始终针对任何警报发出通知。 Dismissing the notification will NOT silence the alert UNLESS **Automatically silence Pod alerts** is enabled. To silence the alert MANUALLY, open the Omnipod pump screen and press **Silence Alerts**.*
 
 - **\*Expiration reminder enabled:** When enabled, the pod beeps when the time set below is reached.
 - **Alert at hours before shutdown (80 Hours):** The number of hours before the pod shuts down (80 hours after activation) at which the expiration reminder is triggered (1 to 8 hours, default 8).
@@ -826,7 +826,7 @@ The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 there 
 
 There are a few items that are specific to how the Omnipod pod differs from tube based pumps, especially after applying a new pod.
 
-The **insulin** and **cannula** ages in the [status row](#screens-sensor-level-battery) of the main screen are **reset** to 0 days and 0 hours **after each pod change**. 这是由于Omnipod胰岛素泵的构造和工作原理决定的。**泵电池**和**胰岛素储药器**均内置于每个储药器单元内部。由于储药器在敷贴时会直接将输注套管插入皮肤，Omnipod泵不使用传统导管。*因此更换储药器后，这些数值的使用时长会自动归零。* **泵电池使用时长**不显示报告，因为储药器内置电池的寿命始终超过储药器使用期限（最长80小时）。
+The **insulin** and **cannula** ages in the [status row](#screens-sensor-level-battery) of the main screen are **reset** to 0 days and 0 hours **after each pod change**. 这是由于Omnipod胰岛素泵的构造和工作原理决定的。**泵电池**和**胰岛素储药器**均内置于每个 Pod 内部。由于 Pod 在敷贴时会直接将输注套管插入皮肤，Omnipod泵不使用传统导管。*因此更换 Pod 后，这些数值的使用时长会自动归零。* **泵电池使用时长**不显示报告，因为 Pod 内置电池的寿命始终超过 Pod 使用期限（最长80小时）。
 
 ![Expanded status panel of a patch pump: cannula and insulin ages at 0h after a pod change, no pump battery row](../images/omnipod/Actions_Tab.png)
 
@@ -858,13 +858,13 @@ Omnipod Eros Pod中的胰岛素量报告不精确。 This is because it is not k
 
 ### Pod Failures
 
-储药器偶尔会因各种问题发生故障，包括储药器自身的硬件问题。最佳做法是不要向Insulet公司报修，因为AAPS并非官方认可的使用方案。故障代码列表可[在此处](https://github.com/openaps/openomni/wiki/Fault-event-codes)查看，以帮助确定原因。
+Pod 偶尔会因各种问题而失效，包括 Pod 本身的硬件问题。最佳做法是不要向Insulet公司报修，因为AAPS并非官方认可的使用方案。故障代码列表可[在此处](https://github.com/openaps/openomni/wiki/Fault-event-codes)查看，以帮助确定原因。
 
-### Preventing error 49 pod failures
+### 预防 49 号 Pod 故障
 
-该故障与指令对应的储药器状态错误或胰岛素输注指令执行出错有关。 We recommend that you set Nightscout synchronization to *upload only*: keep all the "Receive ... from NS" options disabled in the synchronization settings of the Nightscout client (see [Nightscout](../SettingUpAaps/Nightscout.md)) to prevent possible failures.
+该故障与某条指令执行时 Pod 状态不正确，或与胰岛素输注指令执行出错有关。 We recommend that you set Nightscout synchronization to *upload only*: keep all the "Receive ... from NS" options disabled in the synchronization settings of the Nightscout client (see [Nightscout](../SettingUpAaps/Nightscout.md)) to prevent possible failures.
 
-### Pump Unreachable Alerts
+### 泵无法连接警报
 
 We recommend setting pump unreachable alerts to **120 minutes**. Press the **Settings** (gear) icon at the top right of the main screen, select **Local alerts** > **Pump unreachable threshold** and set it to **120**.
 
@@ -890,7 +890,7 @@ Please note that the Omnipod driver presents a variety of unique alerts on the *
 
 #### 无活动Pod
 
-未检测到活动的Pod会话。该警报可通过点击**暂缓**临时关闭，但在新储药器激活前将持续触发。该警报激活后将自动静音。
+未检测到活动的Pod会话。该警报可通过点击**延后**临时关闭，但在新 Pod激活前将持续触发。该警报激活后将自动静音。
 
 #### Pod已暂停
 
@@ -920,7 +920,7 @@ Alert that the SMB bolus success could not be verified. Check the **Last Bolus**
 
 ### Omnipod与RileyLink的最佳摆放位置
 
-RileyLink用于与Omnipod Pod通信的天线是433 MHz螺旋天线。由于其结构特性，它辐射出全向信号，就像一个三维环形，z轴代表垂直立式天线。这意味着RileyLink存在最佳摆放位置，特别是在Pod激活和停用过程中。
+RileyLink用于与Omnipod Pod通讯的天线是433 MHz螺旋天线。由于其结构特性，它辐射出全向信号，就像一个三维环形，z轴代表垂直立式天线。这意味着RileyLink存在最佳摆放位置，特别是在Pod激活和停用过程中。
 
 ![Toroid_w_CS](../images/omnipod/Toroid_w_CS.png)
 
@@ -930,7 +930,7 @@ RileyLink用于与Omnipod Pod通信的天线是433 MHz螺旋天线。由于其�
 
 下图展示了Pod激活和停用过程中RileyLink的最佳摆放方式。 Pod在其他位置也可能激活，但采用下图所示位置的成功率最高。
 
-*注：若在最佳摆放位置下仍出现Pod与RileyLink通信失败，可能是电池电量不足导致天线传输范围缩小。为避免此问题，请确保RileyLink在此过程中电量充足或直接连接充电线。*
+*注：若在最佳摆放位置下仍出现Pod与RileyLink通讯失败，可能是电池电量不足导致天线传输范围缩小。为避免此问题，请确保RileyLink在此过程中电量充足或直接连接充电线。*
 
 ![Omnipod_pod_and_RileyLink_Position](../images/omnipod/Omnipod_pod_and_RileyLink_Position.png)
 
