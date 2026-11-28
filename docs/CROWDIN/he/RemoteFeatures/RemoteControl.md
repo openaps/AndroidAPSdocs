@@ -7,8 +7,8 @@
 
 There are four highly effective tools for remotely managing **AAPS**:
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), mainly for following: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [פקודות SMS](#RemoteControl_SMS-Commands) (טלפון העוקב יכול להיות Android או iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (מכשיר העוקב הוא טלפון או טאבלט Android, או מחשב Windows, Mac או Linux; ב-iPhone [בונים את האפליקציה בעצמכם](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS או מחשב/מכשיר אחר), בעיקר למעקב: ראו את ההערה על [שליטה ממכשיר לקוח](#client-master-control) בסעיף ההוא.  
+4) [שעונים חכמים](#RemoteControl_smartwatches) (Android)
 
 The first three are mostly appropriate for caregivers/parents, but smartwatches are very useful for caregivers/parents **and** for adults with diabetes themselves.
 
@@ -74,9 +74,9 @@ Transferred by a USB cable onto the follower phone; or Dragged into Google drive
 
 - יש להזין את **אסימון גישה של Nightscout** באותן הגדרות. נא לפעול לפי ההנחיות [כאן](https://nightscout.github.io/nightscout/security/#create-a-token). בטלפון **AAPS** יש להשתמש ב**אסימון מנהל (admin)**: בעזרתו **AAPS** יוצר אסימון נפרד לכל טלפון עוקב.
 
-- Enable **Use websockets** on **both** phones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. בשני הטלפונים הם גם מאיצים את הסנכרון, במחיר של צריכת סוללה מעט גבוהה יותר.
+- יש להפעיל את **שימוש ב־WebSockets** ב**שני** הטלפונים. Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. בלעדיהם, **AAPSClient** יכול לעקוב אחרי **AAPS** אבל לא יכול לשלוט בו. בשני הטלפונים הם גם מאיצים את הסנכרון, במחיר של צריכת סוללה מעט גבוהה יותר.
 
-  Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+  השרת המארח של Nightscout חייב לתמוך ב-websockets. אם חיבור ה-websocket מתנתק שוב ושוב, השליטה מרחוק לא עובדת. ראו [פתרון תקלות ב-NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 ![הגדרות > NSClientV3 עם כתובת Nightscout, אסימון גישה של Nightscout ושימוש ב־WebSockets](../images/preferences/settings_nsclient.png)
 
