@@ -1,11 +1,11 @@
-# Configuration (Config Builder)
+# 配置（配置构建器）
 
 ```{admonition} Coming from AAPS v3?
 :class: note
 The **Config Builder** is now called **Configuration** and is in the **menu** (☰). See [What changed in AAPS v4](#v4-changes).
 ```
 
-**Configuration** is where you choose which plugins are active (CGM, pump, APS algorithm, sensitivity, sync, …) and open each plugin and its settings. The [walkthrough](#configuration-v4) is below; the rest of this page describes each section in detail.
+**Configuration** is where you choose which plugins are active (CGM, pump, APS algorithm, sensitivity, sync, …) and open each plugin and its settings. 下面是[操作步骤](#configuration-v4)；本页其余部分详细介绍每个部分。
 
 (configuration-v4)=
 ## Configuration in AAPS v4
@@ -14,11 +14,11 @@ In **AAPS** v4, tap the **menu** (☰) in the **top-left** corner of the main sc
 
 ![The top-left menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
 
-Plugins are grouped by **category** — for example _Smoothing_, _Calibration_, _Sensitivity detection_, _APS_, _Communication_ and _General_. Each row shows the category name and the **currently active** plugin (e.g. _APS → OpenAPS SMB_). Tap a row to open a category.
+Plugins are grouped by **category** — for example _Smoothing_, _Calibration_, _Sensitivity detection_, _APS_, _Communication_ and _General_. 每一行显示类别名称和**当前启用的**插件（例如 _APS → OpenAPS SMB_）。点击一行可打开一个类别。
 
 ![The Configuration screen, listing plugin categories](../images/v4/Configuration/configuration_plugins.png)
 
-Inside a category you see the plugins available for it. For single-choice categories you pick the active one; some categories are multi-select (_“Choose any that apply”_). Each plugin offers two actions:
+Inside a category you see the plugins available for it. 单选类别中，您选择要启用的那一个；有些类别可以多选（_“选择所有适用的项”_）。 Each plugin offers two actions:
 
 - **Open plugin** — opens the plugin's own screen.
 - **Settings** — opens the plugin's preferences (settings may be grouped into expandable sections).
@@ -30,13 +30,13 @@ Inside a category you see the plugins available for it. For single-choice catego
 
 A small **mobile (phone) icon** next to a category or setting means that item is **synchronized from the master** — its value/selection is delivered to this device over the NSClientV3 (Nightscout) channel.
 
-On a **client** (**AAPSClient**) these items are **kept in sync with the master**. The icon is only shown on a client, so it does not appear in the screenshot above, which was taken on the main **AAPS** app. On a client it typically appears on _Smoothing_, _Calibration_, _Sensitivity detection_ and _APS_. Exactly how the master and clients stay aligned — and which settings you can change from either side — is covered under [Master ↔ Client control](#client-master-config-prefs).
+在**客户端**（**AAPSClient**）上，这些项目**与主机保持同步**。 The icon is only shown on a client, so it does not appear in the screenshot above, which was taken on the main **AAPS** app. On a client it typically appears on _Smoothing_, _Calibration_, _Sensitivity detection_ and _APS_. 主机和客户端如何保持一致，以及双方各自可以更改哪些设置，请参阅[主机 ↔ 客户端控制](#client-master-config-prefs)。
 
-The same icon also appears **inside the settings**, next to the individual preferences that are synced. In the example below _Absorption cutoff_ carries the icon; settings without the icon are configured per device:
+同一个图标也会出现在**设置内部**，位于每个被同步的首选项旁边。 In the example below _Absorption cutoff_ carries the icon; settings without the icon are configured per device:
 
 ![A plugin's settings — the mobile icon marks the synced preferences](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Items **without** the icon are configured **per device**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL**, **access token** and **websockets** are set on each phone individually, so they do **not** show the mobile icon.
+Items **without** the icon are configured **per device**. 最重要的例子是 **NSClientV3（通讯）** 连接本身：**Nightscout URL**、**访问令牌**和 **websockets** 在每部手机上分别设置，因此它们**不**显示手机图标。
 
 ---
 
@@ -71,13 +71,13 @@ See [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) for a basic underst
 
 In **AAPS** 4 the insulin is no longer a plugin selected in **Configuration**. Open **Manage → Insulin settings** to set up the insulin you are using.
 
-The insulin editor lets you:
+在胰岛素编辑器中，您可以：
 
 - give the insulin an **Insulin nickname** so it is easy to recognise,
 - set the **Peak** (time to maximum insulin activity, in minutes) and the **DIA** (Duration of Insulin Action, in hours), either by typing the value or using the **–** / **+** buttons,
 - tap a **Load peak from** preset button — **Novorapid** (75 min), **Fiasp** (55 min) or **Lyumjev** (45 min) — to fill in the standard peak time for that insulin in one step.
 
-The allowed ranges are the same whatever insulin you use:
+无论您使用哪种胰岛素，允许的范围都相同：
 
 - **DIA**: 5 to 9 hours (5 to 10 hours if the patient type is set to **Pregnant**). See [Duration of insulin action (DIA) and peak](#Config-Builder-insulin-dia) to choose a value.
 - **Peak**: 35 to 120 minutes.
@@ -87,11 +87,11 @@ The **IOB** (insulin on board) and **Activity** curves shown at the bottom of th
 More information to understand the Insulin Profile as shown in **AAPS** [here](#AapsScreens-insulin-profile).
 
 (Config-Builder-insulin-change-active)=
-### Changing the insulin in use (DIA or peak)
+### 更改正在使用的胰岛素（DIA 或峰值）
 
-The insulin marked **ACTIVE** is the one your running profile uses. Its fields are greyed out: you cannot edit or delete it. This way, the insulin name shown in your running profile always matches the settings actually in use.
+The insulin marked **ACTIVE** is the one your running profile uses. 它的字段显示为灰色：您不能编辑或删除它。这样，您当前运行的配置文件中显示的胰岛素名称始终与实际使用的设置一致。
 
-To change the DIA or peak you are using:
+要更改您正在使用的 DIA 或峰值：
 
 1. Open **Manage → Insulin settings**. If the screen opens read-only (a **✏️ pencil** in the top bar), tap the pencil and unlock your settings.
 2. Tap **+** (_Add new insulin_). **AAPS** creates a copy of the insulin shown on screen.
@@ -103,13 +103,13 @@ To change the DIA or peak you are using:
 **AAPS** adds the peak, DIA and concentration to the insulin name automatically (for example _Fiasp 55m 8h U100_), so you can tell your configurations apart at a glance.
 ```
 
-You can delete the old insulin once it is no longer active.
+旧的胰岛素不再处于激活状态后，您可以将其删除。
 
 ### The "Load peak from" presets
 
-In **AAPS** 4 there is no list of insulin types to choose from. Every insulin uses the same exponential activity curve; only its **Peak** and **DIA** differ. The **Load peak from** presets in the insulin editor fill in the recommended peak for the most common insulins in one tap (the small ⓘ next to **Load peak from** lists them with their peak values). You can still adjust the **Peak** and **DIA** afterwards.
+In **AAPS** 4 there is no list of insulin types to choose from. 每种胰岛素都使用相同的指数活性曲线；只有**峰值**和 **DIA** 不同。胰岛素编辑器中的**载入峰值来源**预设只需点击一次，就能为最常用的胰岛素填入推荐的峰值（**载入峰值来源**旁边的小 ⓘ 会列出这些胰岛素及其峰值）。之后您仍然可以调整**峰值**和 **DIA**。
 
-Only change the peak away from its recommended value if you understand the effect of doing so. The [insulin curve graph](#AapsScreens-insulin-profile) helps you to understand the curves.
+只有在您了解其影响时，才将峰值改为推荐值以外的值。[胰岛素曲线图](#AapsScreens-insulin-profile)可以帮助您理解这些曲线。
 
 #### Novorapid
 
@@ -118,7 +118,7 @@ Only change the peak away from its recommended value if you understand the effec
 - recommended for Humalog, Novolog and Novorapid (called _Rapid-Acting Oref_ in **AAPS** v3)
 - Peak = 75 minutes after injection
 
-#### Fiasp
+#### Fiasp(超速效门冬)
 
 ![Insulin curve with the Fiasp peak](../images/Profile/ConfBuild_Insulin_URO.png)
 
@@ -145,17 +145,17 @@ Only change the peak away from its recommended value if you understand the effec
 In looping, decreasing DIA or peak will always increase administered insulin. DIA works differently in AAPS than in commercial AID systems, and careless changes to these settings can change insulin dosing in a way which is much larger or smaller than expected.
 ```
 
-AAPS models the timeline of insulin action with a mathematical formula, configured using **DIA** and the closely related **peak** settings. DIA is the theoretical duration until IOB reaches zero and peak is the point in time when the effect of insulin is strongest. This yields an IOB curve and an activity curve, which is simply the **rate** of IOB decay.
+AAPS models the timeline of insulin action with a mathematical formula, configured using **DIA** and the closely related **peak** settings. DIA 是 IOB 降到零所需的理论时间，峰值是胰岛素作用最强的时间点。 This yields an IOB curve and an activity curve, which is simply the **rate** of IOB decay.
 
-Consider that when AAPS is looping, it's normal to have periods of [zero-temping](#Open-APS-features-super-micro-bolus-smb). This missing basal insulin is fully subtracted from the IOB, explaining why IOB will in practice reach zero many hours earlier than the configured DIA. You can inspect [bolus IOB and basal IOB](#aaps-screens-iob-cob-basal-sens) separately from the main screen.
+Consider that when AAPS is looping, it's normal to have periods of [zero-temping](#Open-APS-features-super-micro-bolus-smb). 这部分缺少的基础胰岛素会从 IOB 中全部减去，这就解释了为什么实际上 IOB 会比设置的 DIA 早很多小时降到零。 You can inspect [bolus IOB and basal IOB](#aaps-screens-iob-cob-basal-sens) separately from the main screen.
 
-To configure DIA and peak, tap **Manage** in the main screen, and then tap **Insulin settings**. AAPS displays the active insulin configuration like this:
+To configure DIA and peak, tap **Manage** in the main screen, and then tap **Insulin settings**. AAPS 这样显示当前启用的胰岛素配置：
 
 ![Sample insulin configuration](../images/manage/insulin_profile.png)
 
 In this example, the peak setting is 55 minutes, DIA is 8 hours and [insulin concentration](#Insulin-Concentration) is the standard 100 IU/mL.
 
-Due to the influence of zero-temping explained above and the formula used for IOB decay in AAPS, most users set a clearly higher DIA than in commercial systems. In general, many people find that a **DIA** of 9h works well for them. After you have more experience with AAPS and have a well-tuned profile, you can try to find personalized DIA and peak settings with the information below.
+由于上面说明的零临时基础率的影响，以及 AAPS 中计算 IOB 衰减所用的公式，大多数用户设置的 DIA 明显高于商用系统。 In general, many people find that a **DIA** of 9h works well for them. 当您对 AAPS 有了更多经验，并且配置文件已经调整好后，可以根据下面的信息尝试找到适合您个人的 DIA 和峰值设置。
 
 ````{admonition} Details on the impact of DIA and peak configuration
 :class: dropdown
@@ -195,7 +195,7 @@ Note that when DIA and peak are adjusted in this fashion, every point in the cur
 
 (Config-Builder-bg-source)=
 ## 血糖数据源
-Select the blood glucose source you are using. See [BG Source](../Getting-Started/CompatiblesCgms.md) page for more setup information.
+Select the blood glucose source you are using. 更多设置信息请参阅[血糖来源](../Getting-Started/CompatiblesCgms.md)页面。
 
 ![Configuration > BG Source](../images/v4/Configuration/configuration_bg_source.png)
 
@@ -220,7 +220,7 @@ Scroll down to see the other sources:
 - Sino App - patched app for Sinocare CGM
 - Notification Reader - reads glucose values from the notifications shown by official CGM apps (Dexcom, Medtronic, Eversense, etc.)
 - Instara - Instara App
-- Random BG - generates random BG data for testing. It can only be enabled in an engineering (developer) build with the **Virtual Pump**, so in a normal **AAPS** installation it cannot be used.
+- Random BG - generates random BG data for testing. 它只能在带有**虚拟泵**的工程（开发者）构建版本中启用，因此在正常的 **AAPS** 安装中无法使用。
 
 ## Smoothing
 
@@ -232,7 +232,7 @@ See [Smoothing blood glucose data](../CompatibleCgms/SmoothingBloodGlucoseData.m
 
 Choose how **AAPS** treats the values it receives from your sensor:
 
-- **No calibration**: the sensor values are used as they are. Use this when the sensor is already factory-calibrated and accurate. This is the default.
+- **No calibration**: the sensor values are used as they are. 当传感器已经出厂校准并且准确时，请使用此选项。这是默认设置。
 - **Linear calibration**: **AAPS** corrects the sensor values with a slope and an offset that it computes from your fingerstick entries.
 
 How to use **Linear calibration**:
@@ -287,7 +287,7 @@ A wrong fingerstick value leads to wrong glucose values and therefore to wrong i
 
 ![Configuration > Pump](../images/v4/Configuration/configuration_pump_list_1.png)
 
-Scroll down to see all the pump drivers:
+向下滚动可查看所有泵驱动程序：
 
 ![Configuration > Pump, continued](../images/v4/Configuration/configuration_pump_list_2.png)
 
@@ -319,9 +319,9 @@ When you select another pump, **AAPS** asks you to confirm the change:
   - 对于尚未有驱动程序的泵
 
 (config-builder-wrong-pump-data)=
-### Message: "Data is coming from different pump"
+### 消息：“数据来自不同的胰岛素泵”
 
-**AAPS** remembers the pump it is connected to (pump type and serial number). If it receives data from another pump, for example after your pump was replaced by a new one of the same model, it shows this message and ignores the data from that pump:
+**AAPS** remembers the pump it is connected to (pump type and serial number). 如果它收到来自另一个泵的数据，例如您的泵被同型号的新泵替换后，它会显示此消息，并忽略来自该泵的数据：
 
 ![Data is coming from different pump](../images/Screen_DifferentPump.png)
 
@@ -354,7 +354,7 @@ If you use Oref1 with **SMB** you must change **min_5m_carbimpact** to 8. The va
   - In contrast to AMA, SMB does not use temporary basal rates to control glucose levels, but mainly small **Super Micro Boluses**.
   - Note : It is recommended to use this algorithm from the beginning, even though you will not actually get SMBs delivered until [Objective 9](#objectives-objective9).
 - [Auto ISF](#Open-APS-features-auto-isf)
-  - Experimental algorithm for advanced users. It is only listed once the objectives are completed.
+  - 供高级用户使用的实验性算法。只有在完成目标后才会列出。
 
 If switching from AMA to SMB algorithm, _min_5m_carbimpact_ must be changed manually to **8** (default value for SMB) in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
@@ -374,13 +374,13 @@ This module cannot be disabled as it is a core part of **AAPS**.
 
 See [Objectives](../SettingUpAaps/CompletingTheObjectives.md) page for more information.
 
-## Communication
+## 通讯
 
 In this category (called **Synchronization** in **AAPS** v3), you choose if/where you want **AAPS** to send your data to.
 
 ![Configuration > Communication](../images/v4/Configuration/configuration_communication.png)
 
-Scroll down to see the rest of the list:
+向下滚动可查看列表的其余部分：
 
 ![Configuration > Communication, continued](../images/v4/Configuration/configuration_communication_2.png)
 
@@ -409,9 +409,9 @@ See [Open Humans](../SupportingAaps/OpenHumans.md).
 Monitor and control **AAPS** from a Wear OS watch. Setting up the watch is explained on [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md). After enabling the plugin, choose its options in [Settings > Wear](#preferences-wear). Using the watch is explained on [Operation of AAPS via your Wear OS smartwatch](../RemoteFeatures/RemoteControlWearOS.md).
 
 (external-companion-apps)=
-### External Companion Apps
+### 外部配套应用
 
-Broadcasts **AAPS** status data on the phone so that other apps installed on it can display it — for example watch or widget companion apps. The broadcast includes glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Enable it only if a companion app you use asks for this data.
+Broadcasts **AAPS** status data on the phone so that other apps installed on it can display it — for example watch or widget companion apps. 广播内容包括血糖和趋势、IOB、COB、基础率和临时基础率、配置文件名称、闭环状态、手机和泵的电池、储药器余量以及大剂量进度。只有当您使用的配套应用需要这些数据时才启用它。
 
 Apps known to read this broadcast are [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi and Amazfit watches), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS complications and widgets, and Android Auto through GlucoDataAuto) and the G-Watch app. Their setup is described on [Smartwatches and AAPS](#watches-external-companion-apps). Some of them also use **Send status to xDrip+** from the **xDrip** plugin above for a status line with IOB and COB.
 
@@ -425,7 +425,7 @@ Open the **menu** (☰) and select [Treatments history](#aaps-screens-treatments
 
 ## 常规
 
-In **AAPS** 4 the **General** category of **Configuration** only lists **Autotune**. The other features described below are always available and no longer need to be enabled here; each paragraph says where to find them.
+In **AAPS** 4 the **General** category of **Configuration** only lists **Autotune**. 下面介绍的其他功能始终可用，不再需要在这里启用；每一段都会说明在哪里找到它们。
 
 ![Configuration > General](../images/v4/Configuration/configuration_general.png)
 
@@ -438,7 +438,7 @@ The [main screen](#AapsScreens-the-homescreen) of **AAPS** is not a plugin any m
 
 The Actions tab of **AAPS** 3.x no longer exists. Its buttons are now in the **Manage** sheet — see [Where did the Actions tab go?](#screens-action-tab).
 
-### 自动操作
+### 自动化
 
 **Manage → Automation** lets you manage your [Automations](../DailyLifeWithAaps/Automations.md), starting at [Objective 10](#objectives-objective10).
 
