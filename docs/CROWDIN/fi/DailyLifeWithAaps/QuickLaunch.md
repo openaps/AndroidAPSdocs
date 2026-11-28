@@ -49,7 +49,7 @@ Each selected action has:
 - a **−** button — **remove** it from the toolbar,
 - ja vain **Profiili**-pikakuvakkeella **✏️**-painike sen prosenttiosuuden ja keston muokkaamiseen (katso [Profiilin pikakuvakkeet](#profile-shortcuts)).
 
-Changes take effect **immediately** — there is no separate *Save*. Adding an action drops it at the end of the toolbar; reorder it from there.
+Muutokset tulevat voimaan **heti** — erillistä *Tallenna*-painiketta ei ole. Adding an action drops it at the end of the toolbar; reorder it from there.
 
 ---
 
@@ -68,7 +68,7 @@ Jokapäiväiset hoito- ja CGM-valintaikkunat:
 - **CGM** — open your CGM app (e.g. xDrip).
 - **Kalibrointi** — kalibroi CGM-sensori.
 
-### Care Portal
+### Careportal
 
 The care-portal events and device-maintenance records:
 
@@ -81,7 +81,7 @@ The care-portal events and device-maintenance records:
 
 Nämä ovat samat kohdat, joihin muuten pääsisit **[Hoidot](#v4changes-treatments)**- ja **[Hallinta](#v4changes-manage)**-valikoista — pikatoimintopalkki vain tuo käyttämäsi kohdat yleisnäkymään.
 
-### Manage
+### Hallinta
 
 The screens of the **[Manage](#v4changes-manage)** sheet, in the same order, so you can open the one you use most from the toolbar:
 
