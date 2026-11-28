@@ -94,7 +94,7 @@ JSON文件可通过记事本（或notepad++）文本编辑器编辑（推荐能�
     "color": "#BC906A"
 }
 ```
-To have second_hand colored with default BG color (lowRange, midRange or highRange), you just have to modify the latest line with the keyValue `bgColor`
+要让 second_hand（秒针）使用默认的血糖颜色（lowRange、midRange 或 highRange），您只需修改最后一行，使用 keyValue `bgColor`
 
 ```json
     "color": "bgColor"
@@ -305,13 +305,13 @@ Now if you want a dedicated background image, you only have to include within th
 
 (cwf-reference-preference-feature)=
 
-### 偏好设置功能
+### 首选项功能
 
-CustomWatchface可自动调整部分手表偏好设置，以确保表盘正确显示（前提是用户已在Wear偏好设置中授予权限）。
+CustomWatchface可自动调整部分手表首选项，以确保表盘正确显示（前提是用户已在Wear首选项中授予权限）。
 
-但此功能需谨慎使用。偏好设置与所有其他表盘共用。使用此功能需遵循以下规则：
+但此功能需谨慎使用。首选项与所有其他表盘共用。使用此功能需遵循以下规则：
 
-- 切勿设置与隐藏视图相关的偏好设置
+- 切勿设置与隐藏视图相关的首选项
 - 尽量最大化可见视图
 - 可随意放大某些视图的宽度：
   - TBR可显示为百分比（宽度较小）或绝对值（宽度较大）
@@ -416,7 +416,7 @@ DynData是最强大的功能，可根据内部数值（如血糖值、血糖水�
 
 (cwf-reference-background-management)=
 
-#### Background management
+#### 背景管理
 
 首先，关于血糖值图像，此处别无选择——必须置于背景层（否则会遮挡图表视图导致不可见！）因此需将血糖值映射至背景层，再根据血糖值旋转背景图像。
 
@@ -464,7 +464,7 @@ DynData是最强大的功能，可根据内部数值（如血糖值、血糖水�
 
 在`"rotateSgv"`区块中，另两个键(`"minData":`和`"maxData":`)用于将数据范围调整为30至330。通过这些最小和最大值，我们可以直接使用数据值（无需转换）来旋转背景（以度为单位）。在此设置下，所有高于330mgdl的血糖值都将被限制在图像上限330度。
 
-#### Chart management
+#### 图表管理
 
 图表默认背景为透明，为遮盖背景图像中的血糖刻度，需添加专用背景图（该图含蒸汽朋克表盘的整体阴影效果）。 The link to chartBackground.jpg file is done with `"background":` key
 
@@ -482,7 +482,7 @@ DynData是最强大的功能，可根据内部数值（如血糖值、血糖水�
 ```
 (cwf-reference-avg-delta-management)=
 
-#### Avg delta management
+#### 平均增量管理
 
 为实现平均差值的动态范围调控，我们将使用四个自由文本视图。 freetext1用于调控刻度图像，freetext2至freetext4则根据刻度控制指针旋转。
 
@@ -684,12 +684,12 @@ The other dynData blocks are defined the same way to tune `"avgDelta10"`and `"av
 
 ### DynPref功能
 
-在阅读本章前，需先掌握[dynData](#cwf-reference-dyndata-feature)的工作原理，因DynPref是其高级应用：现在您将能根据用户偏好设置来调整每个DynData区块：
+在阅读本章前，需先掌握[dynData](#cwf-reference-dyndata-feature)的工作原理，因DynPref是其高级应用：现在您将能根据用户首选项来调整每个DynData区块：
 
 为演示DynPref功能，我们将使用两个示例：
 
 - 蒸汽朋克表盘（简易应用：通过同一表盘集成mgdl与mmol版本，根据aaps中选择的单位自动切换）。
-- AAPS V2表盘将结合多项偏好设置，实现根据暗色模式及匹配分隔线偏好来管理文本颜色与背景。
+- AAPS V2表盘将结合多项首选项，实现根据暗色模式及匹配分隔线偏好来管理文本颜色与背景。
 
 #### 蒸汽朋克表盘中dynPref的简易应用
 
@@ -739,17 +739,17 @@ Within Steampunk, we have two sets of images according to units: `background` im
 ```
 可见定义于`background`视图区块的dynpref键（`"dynPref": "rotateSgv"`）已存在于json文件末尾的`dynPref`区块中：
 
-该区块必须包含`"prefKey"`键，用于指定需调用的偏好设置项。本示例中，键`"key_units"`关联手机端AAPS选择的单位，其值为`"true"`表示选择mgdl单位，`"false"`表示选择mmol单位。
+该区块必须包含`"prefKey"`键，用于指定需调用的首选项项。本示例中，键`"key_units"`关联手机端AAPS选择的单位，其值为`"true"`表示选择mgdl单位，`"false"`表示选择mmol单位。
 
-随后您将看到两个采用"dynData"格式的json区块，系统将根据所选偏好设置调用对应区块。
+随后您将看到两个采用"dynData"格式的json区块，系统将根据所选首选项调用对应区块。
 
 Note that the "HardCoded" file name for Background image is now replaced by a dynamic image that will be the same whatever the BG value (`Background_mgdl.png`file if key_units is "true", `Background_mmol.png` if key_units is false), and we also include an `"invalidImage"` key to always have a background image even if no data has been received from the phone.
 
-#### 在AAPS V2中整合dynPref的多项偏好设置
+#### 在AAPS V2中整合dynPref的多项首选项
 
-Most of the time, when you set a preference, it's not to get "dynamic behavior", but only the results according to what you select, but within dynPref, it's considered as a dynamic feature...
+大多数时候，您设置一个首选项并不是为了得到“动态行为”，而只是为了得到与您的选择相应的结果；但在 dynPref 中，它被视为一种动态功能……
 
-- 当`dynData`需要指定包含图像、字体颜色、颜色等参数的完整区块时，`dynPref`则能根据特定偏好设置逐项组合各参数。
+- 当`dynData`需要指定包含图像、字体颜色、颜色等参数的完整区块时，`dynPref`则能根据特定首选项逐项组合各参数。
 - 此处将演示如何将分隔线偏好与暗色偏好关联：当启用时（true），暗色表盘（dark参数为true）显示黑底白字，浅色表盘（dark为false）则显示白底黑字...
 
 首先查看json文件起始部分：
@@ -812,7 +812,7 @@ Lets now take a look on items included into the "divider banner" (in example bel
     "dynPref": "matchDivider"
 },
 ```
-在dynPref区块中可见分隔线参数（`key_match_divider`键）包含"true"和"false"两个区块，这两个区块仅用于定义视图将采用"dark"动态区块（与横幅外其他视图完全相同的背景和文本颜色），或采用"white"动态区块（为背景和文本设置相反颜色）...
+在dynPref区块中匹配分隔线参数（`key_match_divider`键）包含"true"和"false"两个区块，这两个区块仅用于定义视图将采用"dark"动态区块（与横幅外其他视图完全相同的背景和文本颜色），或采用"white"动态区块（为背景和文本设置相反颜色）...
 
 ```text
 "matchDivider": {
@@ -922,7 +922,7 @@ So the text will be in white on black background and the size 24 will replace de
 
 #### dynPref使用技巧
 
-- 您可以组合任意数量的偏好设置，但需注意描述区块数量会呈指数级增长：若串联3个参数且需定义所有情形（假设每个参数仅有2种取值），则需描述8个区块...
+- 您可以组合任意数量的首选项，但需注意描述区块数量会呈指数级增长：若串联3个参数且需定义所有情形（假设每个参数仅有2种取值），则需描述8个区块...
 - 注意避免构建"无限循环"（例如当dynpref1区块需由dynpref2区块补充，而dynpref2区块又需由dynpref1区块补充时...）。此时这些dynpref区块将被视为无效...
 - Do not forget to include the numeric index after the key (when you use for example `"textsize"`key within a view, you will have to use `"textsize1"`within the dynPref  value block, because it's a "dynData" format, so linked to value with a single step in this case)
 - 每个视图仅应设置一个`"valueKey"`键，因此若最终`dynData`区块由多个`dynPref`区块构建时，切勿包含多个`"valueKey"`（及其关联的`"minData"`、`"maxData"`等参数）。
@@ -941,7 +941,7 @@ If you use a zip "v2" with a watch that includes CustomWatchface V1, you will ha
 - [全新临时目标视图](#cwf-reference-new-temp-target-feature)
 - [全新储药器余量视图](#cwf-reference-new-reservoir-level-feature)
 - [全新格式设置功能](#cwf-reference-new-formating-feature)
-- [Show External data for Follower](#cwf-reference-show-external-datas) (up to 3 set of data within one single Watchface, for AAPS, AAPSCLIENT and AAPSCLIENT2)
+- [为关注者显示外部数据](#cwf-reference-show-external-datas)（一个表盘内最多 3 组数据，分别来自 AAPS、AAPSCLIENT 和 AAPSCLIENT2）
 
 (cwf-reference-new-status-feature)=
 
@@ -954,8 +954,8 @@ If you use a zip "v2" with a watch that includes CustomWatchface V1, you will ha
 These previous watchfaces have been removed and replaced by 3 new custom watchfaces in AAPS 3.3.0.
 
 - 最低显示信息为IOB值（无论手表IOB参数如何设置始终可见）
-- 若在偏好设置中启用，则显示详细IOB值（大剂量IOB|基础率IOB）
-- 以及BGI值（同样需在偏好设置中启用）
+- 若在首选项中启用，则显示详细IOB值（大剂量IOB|基础率IOB）
+- 以及BGI值（同样需在首选项中启用）
 
 该`"status"`视图通过`"key_show_loop_status"`键（位于dynPref内）关联，用于管理可见性。
 
@@ -1192,7 +1192,7 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 
 (cwf-reference-preference-keys)=
 
-#### 偏好设置键
+#### 首选项键
 
 | 键                             | 默认值与注释                                                                                                                         |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -1343,7 +1343,7 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 | `"twinView"`             | string  | 另一视图的键（通常该视图也包含twinView参数，其中引用了本视图的键）                                                        |
 | `"topOffsetTwinHidden"`  | int     | 若孪生视图隐藏时垂直位移的像素数（正值或负值）<br />topOffsetTwinHidden = (孪生视图topOffset - 本视图topOffset)/2    |
 | `"leftOffsetTwinHidden"` | int     | 若孪生视图隐藏时水平位移的像素数（正值或负值）<br />leftOffsetTwinHidden = (孪生视图leftOffset - 本视图leftOffset)/2 |
-| `"dynPref"`              | string  | 指定关联动态偏好设置及动画效果（颜色、图像、位移、旋转）的键区块名称<br />`"dynPref": "customName",`（见下文）                |
+| `"dynPref"`              | string  | 指定关联动态首选项及动画效果（颜色、图像、位移、旋转）的键区块名称<br />`"dynPref": "customName",`（见下文）                 |
 
 (cwf-reference-textview-keys)=
 
@@ -1474,19 +1474,19 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 
 | 键                | 类型     | 备注                                                                                                                                                                                                                                                               |
 | ---------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"dynPref"`      | 区块     | 定义视图将使用的所有动态偏好设置块。通常放置在最后一个视图或dynData块之后。<br />本块内定义的所有键都将作为视图块中的键值使用：<br />`"dynPref": { 动态偏好设置块 }`<br />每个块由自定义名称和若干内部键组成：<br />`"自定义名称": { 单个动态偏好设置块 }`                                                                               |
-| `"dynPref"`      | string | *在视图块内*<br />指定使用的动态dynPref块名称（通常与关联视图键或关联偏好设置同名）。                                                                                                                                                                                                         |
-| `"dynPref"`      | string | *在包含于dynPref块的部分dynData块内*<br />指定用于补全dynData块的动态dynPref块名称。这允许您根据多项偏好设置来调整dynData块                                                                                                                                                                        |
-| `"dynPrefColor"` | string | 此键专用于包含所有主颜色（高值颜色、中值颜色、低值颜色、图表颜色等）的主配置块。若需根据偏好设置调整主颜色时使用此键                                                                                                                                                                                                       |
+| `"dynPref"`      | 区块     | 定义视图将使用的所有动态首选项块。通常放置在最后一个视图或dynData块之后。<br />本块内定义的所有键都将作为视图块中的键值使用：<br />`"dynPref": { 动态首选项块 }`<br />每个块由自定义名称和若干内部键组成：<br />`"自定义名称": { 单个动态首选项块 }`                                                                                  |
+| `"dynPref"`      | string | *在视图块内*<br />指定使用的动态dynPref块名称（通常与关联视图键或关联首选项同名）。                                                                                                                                                                                                          |
+| `"dynPref"`      | string | *在包含于dynPref块的部分dynData块内*<br />指定用于补全dynData块的动态dynPref块名称。这允许您根据多项首选项来调整dynData块                                                                                                                                                                         |
+| `"dynPrefColor"` | string | 此键专用于包含所有主颜色（高值颜色、中值颜色、低值颜色、图表颜色等）的主配置块。若需根据首选项调整主颜色时使用此键                                                                                                                                                                                                        |
 | `"prefKey"`      | string | 指定用于获取用户偏好的键值（参见下方[PrefKey取值](#cwf-reference-prefkey-values)）。此键应在`dynPref`块中使用。<br />根据偏好键的不同，`dynPref`块应包含与prefKey取值数量相同的键。<br />注意多数情况下偏好为"布尔型"，因此dynPref块中通常包含这两个dynData块：<br />`"true": { dynData块 },`<br />`"false": { dynData块 }` |
-| `"true"`         | 区块     | 大多数偏好设置将使用布尔值`"true"`或`"false"`。指定用户选择偏好为true时使用的dynData块。<br />注意：若该块同时包含`"dynPref":`键，此dynData块将与其他块合并。这允许您根据一项偏好调整颜色，同时根据另一项偏好调整文本大小                                                                                                                    |
-| `"false"`        | 区块     | 大多数偏好设置将使用布尔值`"true"`或`"false"`。指定用户选择偏好为false时使用的dynData块。<br />注意：若该块同时包含`"dynPref":`键，此dynData块将与其他块合并。这允许您根据一项偏好调整颜色，同时根据另一项偏好调整文本大小                                                                                                                   |
+| `"true"`         | 区块     | 大多数首选项将使用布尔值`"true"`或`"false"`。指定用户选择偏好为true时使用的dynData块。<br />注意：若该块同时包含`"dynPref":`键，此dynData块将与其他块合并。这允许您根据一项偏好调整颜色，同时根据另一项偏好调整文本大小                                                                                                                     |
+| `"false"`        | 区块     | 大多数首选项将使用布尔值`"true"`或`"false"`。指定用户选择偏好为false时使用的dynData块。<br />注意：若该块同时包含`"dynPref":`键，此dynData块将与其他块合并。这允许您根据一项偏好调整颜色，同时根据另一项偏好调整文本大小                                                                                                                    |
 
 (cwf-reference-prefkey-values)=
 
 ### PrefKey取值
 
-上文[偏好设置键](#cwf-reference-preference-keys)章节中包含的所有键都可用于调整视图参数
+上文[首选项键](#cwf-reference-preference-keys)章节中包含的所有键都可用于调整视图参数
 
 You can also use these additional keys below included into AAPS (Custom) specific parameters:
 
@@ -1494,4 +1494,4 @@ You can also use these additional keys below included into AAPS (Custom) specifi
 | --------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `"key_units"`         | boolean | *true*: AAPS中选定单位为mgdl时<br />*false*: AAPS中选定单位为mmol时                                                                                                                 |
 | `"key_dark"`          | boolean | *true*: to use a dark background<br />*false*: to use a light background<br />Note: this parameter is often used in previous AAPS watchfaces (AAPS, AAPS V2...) |
-| `"key_match_divider"` | boolean | *true*: AAPS、AAPS v2表盘中的分隔线将不可见 <br />*false*: AAPS、AAPS v2表盘中的分隔线将可见 <br />注：该设置常与深色偏好结合使用（通过在`dynData`块中使用`dynPref`键），以设置与深色参数相同或相反的文本颜色（及背景）...              |
+| `"key_match_divider"` | boolean | *true*：AAPS、AAPS v2 表盘中的分隔线将不可见<br />*false*：AAPS、AAPS v2 表盘中的分隔线将可见<br />注意：此设置常与深色偏好结合使用（在 `dynData` 块中使用 `dynPref` 键），把文本颜色（及背景）设为与深色参数相同或相反的颜色……            |
