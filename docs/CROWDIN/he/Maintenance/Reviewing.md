@@ -36,7 +36,7 @@ Most values are referenced by ADA 2023 [recommendations](https://diabetesjournal
 - **מינון יומי מצטבר כולל**: המינון היומי הכולל של אינסולין (**TDD**), סכום אינסולין הבולוס והבזאלי שניתן במהלך היום.
 - **פחמימות**: טיפולי פחמימות ופחמימות ממושכות שהוזנו.
 
-החלק **TDD** מחושב כשפותחים את הדף, והחישוב לוקח כמה שניות. יש להקיש על **חשב מחדש** כדי לחשב אותו שוב.
+החלק **TDD** מחושב כשפותחים את הדף, והחישוב לוקח כמה שניות. יש להקיש על **חישוב מחדש** כדי לחשב אותו שוב.
 
 ![סטטיסטיקה: לשונית האינסולין עם המינון היומי הכולל](../images/Maintenance/statistics2.png)
 
@@ -58,7 +58,7 @@ Your diabetes may vary. יש לדון בכל יעד מוצע עם האנדוקר
 
 ![Statistics](../images/Maintenance/statistics3.png)
 
-למטה, הכרטיס **זמן בטווח דקסקום** מציג סטטיסטיקה מפורטת של **TIR** ל-14 ימים.
+למטה, הכרטיס **זמן בטווח (TIR) של Dexcom** מציג סטטיסטיקה מפורטת של **TIR** ל-14 ימים.
 
 **SD**: Standard Deviation, an [indicator](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3125941/) of BG variability (the highest = the worst).
 
@@ -99,7 +99,7 @@ HbA1c: the estimate of the resulting glycated hemoglobin, based on the average o
 
 יש לפתוח את **התפריט** (☰) בפינה העליונה של המסך הראשי ולבחור **היסטוריית טיפולים**. בתצוגה זו ניתן לראות ולשנות את ההיסטוריה של הטיפולים הבאים, כל אחד בלשונית משלו (יש להחליק את שורת הלשוניות כדי לראות את כולן):
 
-* פחמ' ובולוס
+* פחמימות ובולוס
 * [בולוס ממושך](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
 * בזאלי זמני
 * [יעד זמני](../DailyLifeWithAaps/TempTargets.md)
@@ -114,7 +114,7 @@ HbA1c: the estimate of the resulting glycated hemoglobin, based on the average o
 * סמל **פח אשפה**: הרשומה נמחקה (הוא מוצג רק כשמציגים רשומות שנמחקו בעזרת סמל ה**עין** בחלק העליון של המסך)
 
 (screens-bolus-carbs)=
-### פחמ' ובולוס
+### פחמימות ובולוס
 
 ![פחמימות & בולוס](../images/Maintenance/TreatmentsView1.png)
 
