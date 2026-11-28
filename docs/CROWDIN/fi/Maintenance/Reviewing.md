@@ -2,15 +2,15 @@
 
 ## AAPS History Browser
 
-**AAPS** keeps all your history (**BG**, treatments, basal, targets, **Profile Switch**, …) in a local database on the phone. This database is not part of the [settings export](../Maintenance/ExportImportSettings.md). You can review it in **AAPS** itself with the **History browser** and the **Statistics** screen described below. For long-term reviews and reports, upload your data to [Nightscout](../SettingUpAaps/Nightscout.md) or [Tidepool](../SettingUpAaps/Tidepool.md).
+**AAPS** keeps all your history (**BG**, treatments, basal, targets, **Profile Switch**, …) in a local database on the phone. This database is not part of the [settings export](../Maintenance/ExportImportSettings.md). Voit tarkastella sitä itse **AAPS**:ssä alla kuvatuilla **Historiaselain**- ja **Tilastot**-näkymillä. For long-term reviews and reports, upload your data to [Nightscout](../SettingUpAaps/Nightscout.md) or [Tidepool](../SettingUpAaps/Tidepool.md).
 
-**AAPS** history can be reviewed in the **History browser**: open the **menu** (☰) and select **History browser**.
+**AAPS**:n historiaa voi tarkastella **Historiaselain** -näkymässä: avaa **valikko** (☰) ja valitse **Historiaselain**.
 
 ![History browser](../images/v4/Screens/history_browser.png)
 
 - Tap the **date card** to pick the day you want to review.
 - The graphs open zoomed out to show the **whole selected day**. Pinch to zoom in on part of it.
-- Use the **<** and **>** arrows to move one day back or forward, and **Now** to return to the current day.
+- Siirry päivä taaksepäin tai eteenpäin nuolilla **<** ja **>**, ja palaa nykyiseen päivään painikkeella **Nyt**.
 - The graphs show the same data as the main screen graphs (BG, treatments, basal, IOB, COB, activity, deviations...).
 
 (reviewing-statistics)=
@@ -20,25 +20,25 @@
 
 Most values are referenced by ADA 2023 [recommendations](https://diabetesjournals.org/care/article/46/Supplement_1/S97/148053/6-Glycemic-Targets-Standards-of-Care-in-Diabetes).
 
-To open them, open the **menu** (☰) and select **Statistics**.
+Avaa ne avaamalla **valikko** (☰) ja valitsemalla **Tilastot**.
 
-![Menu with Statistics](../images/Maintenance/statistics.png)
+![Valikko, jossa Tilastot](../images/Maintenance/statistics.png)
 
-The **Statistics** screen has four tabs: **Insulin**, **Time in Range**, **Glucose** and **Cycle**. Tap a tab, or swipe left or right to move between them.
+**Tilastot**-näkymässä on neljä välilehteä: **Insuliini**, **Aika tavoitealueella**, **Glukoosi** ja **Kierto**. Tap a tab, or swipe left or right to move between them.
 
 (reviewing-tdd)=
 ### Insulin tab: Total Daily Dose
 
-The **Total Daily Dose** card shows one line per day for the previous days (up to one week) for which **AAPS** has insulin data, then their **Average**, then **Today** so far. Right after installing **AAPS**, only **Today** is shown. The columns are:
+**Päivän kokonaisinsuliiniannos** -kortti näyttää yhden rivin kultakin edelliseltä päivältä (enintään viikon ajalta), jolta **AAPS**:llä on insuliinitietoja, sitten niiden keskiarvon (**Keskiarvo**) ja sitten tähänastisen päivän (**Tänään**). Heti **AAPS**:n asentamisen jälkeen näkyy vain **Tänään**. The columns are:
 
-- **Basal**: only basal.
+- **Basaali**: vain basaali.
 - **Bolus**: the sum of bolus treatments and SMBs.
-- **TDD Total**: the Total Daily Dose of insulin (**TDD**), the sum of bolus and basal insulin delivered during the day.
-- **Carbs**: declared carbs and eCarbs treatments.
+- **TDD yhteensä**: päivän kokonaisinsuliiniannos (**TDD**), eli päivän aikana annosteltujen bolus- ja basaali-insuliinien summa.
+- **Hiilihydraatit**: syötetyt hiilihydraatit ja eCarbs-hoidot.
 
-The **TDD** section is calculated when you open the page and takes a few seconds to compute. Tap **Recalculate** to compute it again.
+The **TDD** section is calculated when you open the page and takes a few seconds to compute. Laske uudelleen napauttamalla **Laske uudelleen**.
 
-![Statistics: the Insulin tab with the Total Daily Dose](../images/Maintenance/statistics2.png)
+![Tilastot: Insuliini-välilehti ja Päivän kokonaisinsuliiniannos](../images/Maintenance/statistics2.png)
 
 The **TDD** is your bolus plus basal insulin per day. Some doctors use - especially for new pumpers - a basal-bolus ratio of 50:50: the total base basal (**TBB**, the sum of your basal rates over 24 hours) should then be about half of the TDD. Others prefer a TBB of 32 % to 37 % of the TDD.
 
@@ -60,7 +60,7 @@ Your diabetes may vary. Any suggested targets should be discussed with your endo
 
 Below, the **Dexcom TIR** card shows detailed 14 days **TIR** statistics.
 
-**SD**: Standard Deviation, an [indicator](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3125941/) of BG variability (the highest = the worst).
+**SD**: keskihajonta, verensokerin vaihtelun [mittari](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3125941/) (suurin = huonoin).
 
 HbA1c: the estimate of the resulting glycated hemoglobin, based on the average of CGM measurements. This is an indicative value that might not match blood HbA1c tests.
 
@@ -69,41 +69,41 @@ HbA1c: the estimate of the resulting glycated hemoglobin, based on the average o
 (reviewing-statistics-agp)=
 ### Glucose tab: Ambulatory Glucose Profile (AGP)
 
-The **Ambulatory Glucose Profile** (**AGP**) shows how your glucose usually moves over the day. Choose the period with the buttons at the top: **Today**, **24h**, **7d**, **30d** or **90d**.
+**Ambulatorinen glukoosiprofiili** (**AGP**) näyttää, miten glukoosiarvosi tavallisesti vaihtelevat päivän aikana. Valitse ajanjakso yläreunan painikkeilla: **Tänään**, **24 h**, **7 pv**, **30 pv** tai **90 pv**.
 
-- **The chart**: one day from midnight to midnight. The line is the **Median** (half of your readings at that hour were lower, half were higher). Around it, one band holds the middle half of your readings (**25–75%**) and a wider band most of them (**10–90%**). A narrow band means your glucose is similar from day to day at that hour. Dashed lines mark your **LOW mark**, 140 mg/dL (7.8 mmol/L) and your **HIGH mark**.
-- **Glycemic overview**: the time spent in your range, in the tight range (70–140 mg/dL or 3.9–7.8 mmol/L), above your range and below it, then your **Average** and **Median** glucose. Your range is the **LOW mark** and **HIGH mark** set in [Range for visualization](#Preferences-range-for-visualization).
+- **The chart**: one day from midnight to midnight. Viiva on mediaani (**Mediaani**): puolet lukemistasi kyseisellä tunnilla oli pienempiä ja puolet suurempia. Around it, one band holds the middle half of your readings (**25–75%**) and a wider band most of them (**10–90%**). A narrow band means your glucose is similar from day to day at that hour. Katkoviivat merkitsevät arvoja **ALARAJA**, 140 mg/dL (7,8 mmol/L) ja **YLÄRAJA**.
+- **Glukoositasapainon yhteenveto**: aika tavoitealueellasi, tiukalla tavoitealueella (70–140 mg/dL tai 3,9–7,8 mmol/L), tavoitealueen yläpuolella ja alapuolella, sitten glukoosisi keskiarvo (**Keskiarvo**) ja mediaani (**Mediaani**). Tavoitealueesi on asetuksissa [Näytettävä alue](#Preferences-range-for-visualization) määritetty **ALARAJA** ja **YLÄRAJA**.
 - **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Like the HbA1c above, they might not match your blood HbA1c tests.
 - **SD** (standard deviation) and **CV** (coefficient of variation): how much your glucose varies. A lower value means steadier glucose.
-- **Days**: how many days of CGM data were used.
+- **Päivät**: kuinka monen päivän CGM-tietoja käytettiin.
 
-![Statistics: the Glucose tab with the AGP chart](../images/Maintenance/statistics_agp.png) ![Statistics: Glycemic overview and glucose metrics](../images/Maintenance/statistics_agp2.png)
+![Tilastot: Glukoosi-välilehti ja AGP-kuvaaja](../images/Maintenance/statistics_agp.png) ![Tilastot: Glukoositasapainon yhteenveto ja glukoosimittarit](../images/Maintenance/statistics_agp2.png)
 
 Below the AGP, the **Glucose Pentagon (CGP)** card draws five measures of your last 14 days of glucose as a pentagon. A smaller pentagon means better glucose control.
 
-![Statistics: the Glucose Pentagon](../images/Maintenance/statistics_cgp.png)
+![Tilastot: Glukoosiviisikulmio](../images/Maintenance/statistics_cgp.png)
 
 ### Cycle tab: TDD Cycle Pattern
 
-**TDD Cycle Pattern** overlays your daily insulin totals in 28-day cycles, to help you spot recurring patterns. Each cycle is drawn as a line (**Individual cycles**), together with their average.
+**TDD Cycle Pattern** overlays your daily insulin totals in 28-day cycles, to help you spot recurring patterns. Jokainen sykli piirretään viivana (**Yksittäiset kierrot**) yhdessä niiden keskiarvon kanssa.
 
-- **Raw TDD** / **Cleaned TDD**: choose the total daily dose as delivered, or the TDD minus insulin for carbs.
-- **Cycle offset**: moves the start of the cycle (0 to 27 days).
+- **Raaka TDD** / **Puhdistettu TDD**: valitse päivän kokonaisinsuliiniannos sellaisenaan kuin se annosteltiin tai TDD, josta on vähennetty hiilihydraateille annettu insuliini.
+- **Kierron siirtymä**: siirtää syklin alkua (0–27 päivää).
 
 ![Statistics: the Cycle tab with the TDD Cycle Pattern](../images/Maintenance/statistics_cycle.png)
 
-At least 56 days of data (2 cycles) are needed. With less data, the card shows **Not enough data (need at least 56 days for 2 cycles)**. The pattern is calculated only when you open the **Cycle** tab, because it reads 168 days of data.
+At least 56 days of data (2 cycles) are needed. Jos tietoja on vähemmän, kortti näyttää viestin **Ei tarpeeksi tietoja (2 kiertoon tarvitaan vähintään 56 päivää)**. Kuvio lasketaan vasta, kun avaat **Kierto**-välilehden, koska se lukee 168 päivän tiedot.
 
 (aaps-screens-treatments)=
-## Treatments history
+## Hoitohistoria
 
-Open the **menu** (☰) in the top-left corner of the main screen and select **Treatments history**. In this view, you can view and alter the history of the following treatments, each on its own tab (swipe the tab row to see all of them):
+Avaa päänäkymän vasemman yläkulman **valikko** (☰) ja valitse **Hoitohistoria**. In this view, you can view and alter the history of the following treatments, each on its own tab (swipe the tab row to see all of them):
 
 * Carbs and bolus
 * [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
 * Temp basal
 * [Temporary target](../DailyLifeWithAaps/TempTargets.md)
-* [Profile switch](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
+* [Profiilin vaihto](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
 * Careportal: notes and careportal entries
 * Running mode : history of loop status
 * User entry: other notes that are not sent to Nightscout
@@ -124,11 +124,11 @@ On this tab you can view the bolus and carbs log. Each bolus (line **1**) shows 
 
 The carbs entries (line **2**) are shown with their amount in grams.
 
-If you have used the [Bolus Wizard](#aaps-screens-bolus-wizard) to calculate insulin dosage, you can press the “Calc” text on the bolus line to show the details of how the bolus was calculated.
+Jos olet laskenut insuliiniannoksen [boluslaskurilla](#aaps-screens-bolus-wizard), voit painaa bolusrivin tekstiä ”Laskuri” nähdäksesi, miten bolus laskettiin.
 
 Depending on the pump used, insulin and carbs can be shown in one single line, or will result in multiple lines: one for the calculation detail, one for the carbs, one for the bolus itself.
 
-The Treatments history can be used to correct faulty carb entries (_i.e._ you over- or underestimated carbs). Note that it is not possible to edit an existing entry, you need to follow the following process:
+Hoitohistoria-näkymän avulla voit korjata virheelliset hiilihydraattimerkinnät (_esim._ jos arvioit hiilihydraatit liian suuriksi tai pieniksi). Note that it is not possible to edit an existing entry, you need to follow the following process:
 
 1. Check and remember actual COB and IOB on the main screen.
 2. Depending on pump, carbs might be shown together with insulin in one line or as a separate entry (i.e. with Dana RS).
@@ -138,12 +138,12 @@ The Treatments history can be used to correct faulty carb entries (_i.e._ you ov
 
    → If carbs are not removed as intended, and you add additional carbs as explained here (6.), COB will be too high and that might lead to too high insulin delivery.
 
-6. Enter the correct carb amount again (**Treatments → Carbs** in the bottom navigation, or a [QuickLaunch](#quicklaunch) **Carbs** button) and make sure to set the correct event time.
+6. Syötä oikea hiilihydraattimäärä uudelleen (alanavigoinnin **Hoidot → Hiilihydraatit** tai [pikatoimintopalkin](#quicklaunch) **Hiilihydraatit**-painike) ja varmista, että asetat oikean tapahtuma-ajan.
 7. If there is just one line including carbs and insulin you have to add also the amount of insulin. Make sure to set the correct event time and check IOB on the main screen after confirming the new entry.
 
 ### Temp basal
 
-![Temp Basal](../images/Maintenance/TreatmentsView2.png)
+![Tilapäinen basaali](../images/Maintenance/TreatmentsView2.png)
 
 The **temp basals** applied by the loop are shown here. When there is still an impact on the IOB for an entry, the information is shown next to the rate (line **1**). It can be:
 * Positive IOB if the temp basal was higher than the one set in the Profile
@@ -159,7 +159,7 @@ On the left of a line, a red S means “Suspend”: it happens when basal is not
 
 The history of temporary targets can be seen here.
 
-### Profile switch
+### Profiilin vaihto
 
 ![Profile Switch](../images/Maintenance/TreatmentsView4.png)
 
@@ -167,7 +167,7 @@ The history of profile switches can be seen here. You may see multiple entries e
 
 Deleting the entries only affects your reports in Nightscout and will never actually change the current profile.
 
-You can use the **Clone** button shown on line **2** to make a copy of a **Profile Switch**. See [Your AAPS Profile > Manage your profiles](#your-aaps-profile-clone-profile-switch) for more information.
+Voit kopioida **profiilin vaihdon** rivillä **2** näkyvällä **Kloonaa**-painikkeella. See [Your AAPS Profile > Manage your profiles](#your-aaps-profile-clone-profile-switch) for more information.
 
 ### Careportal
 
