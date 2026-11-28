@@ -25,7 +25,7 @@ You can support **AAPS** in several ways:
 太棒了！文档贡献是极受社区推崇的回馈方式，您的付出将推动项目持续发展！​
 
 * 有关Wiki的Discord频道请访问：[AndroidAPS](https://discord.gg/4fQUWHZ4Mw)​ 
-* 英文Wiki的提交操作指南详见：[如何创建PR](../SupportingAaps/HowToEditTheDocs.md)​ Other languages are only translated from English and can't be edited for consistency reasons.
+* 英文Wiki的提交操作指南详见：[如何创建PR](../SupportingAaps/HowToEditTheDocs.md)​ 其他语言只从英文翻译，为了保持一致，不能直接编辑。
 
 ## 我掌握多门语言，愿参与应用程序或文档的翻译工作。​
 
