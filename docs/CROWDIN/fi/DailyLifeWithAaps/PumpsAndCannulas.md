@@ -46,7 +46,7 @@ Only delete insulin delivery from **AAPS** with EXTREME caution, in case insulin
 
 Jos haluat poistaa boluksia ja SMB:itä, joiden tiedät jääneen annostelematta, avaa **valikko** (☰), valitse [Hoitohistoria](#aaps-screens-treatments) ja poista **Hiilihydraatit ja bolus** -välilehdellä kirjatut boluksesi varovaisesti alkaen hetkestä, jolloin ongelma tapahtui. This will correct the "insulin on board" (IOB) value which is key for **AAPS**' calculations; if you now return to the main screen you will see that the IOB has reduced. Be aware that you cannot delete basal insulin which **AAPS** calculates to have been delivered, so that will still be taken into account by **AAPS**.
 
-In less obvious cases of insulin delivery problems _e.g._ leakages, occlusions or tunneling where either you are not sure when the issue started, or think some of the insulin was delivered, you need to be careful. You may detect these issues either by "smelling" the insulin, seeing a wet adhesive, encountering high glucose values or by getting an alarm. As you will never know how much insulin you got into your skin (which might be starting to work after a while) it will be hard to determine the correct amount of insulin which needs to be deducted from the current "insulin on board" (IOB) value. One strategy is to pause looping for 5 hours (or your specific duration of insulin action) after you resolved the insulin delivery problem, and resume looping afterwards. This will ensure that IOB is correct once you restart looping.
+Jos insuliinin annostelun ongelma on vähemmän ilmeinen, _esim._ vuoto, tukos tai insuliinin valuminen kanyylia pitkin (tunneling), etkä tiedä, milloin ongelma alkoi, tai uskot, että osa insuliinista annosteltiin, sinun on oltava varovainen. You may detect these issues either by "smelling" the insulin, seeing a wet adhesive, encountering high glucose values or by getting an alarm. As you will never know how much insulin you got into your skin (which might be starting to work after a while) it will be hard to determine the correct amount of insulin which needs to be deducted from the current "insulin on board" (IOB) value. One strategy is to pause looping for 5 hours (or your specific duration of insulin action) after you resolved the insulin delivery problem, and resume looping afterwards. This will ensure that IOB is correct once you restart looping.
 
 (pumps-cannulas-disconnecting)=
 ## Disconnecting the pump for showering or activity
@@ -91,7 +91,7 @@ Which strategy you prefer is highly personal, and is best determined by trial an
 
 ![Settings](../images/SiteRotation/Settings.png)
 
-![User profile for site rotation dialog](../images/SiteRotation/Type.png)
+![Käyttäjäprofiili pistokohtien kiertoon -ikkuna](../images/SiteRotation/Type.png)
 
 *Huomautus: tämä asetus määrää, avautuuko Pistokohtien kierto -ikkuna (Edit mode) automaattisesti, kun uusi merkintä tehdään ”Esitäyttö/täyttö”- tai ”Sensorin asetus” -painikkeella.*
 
