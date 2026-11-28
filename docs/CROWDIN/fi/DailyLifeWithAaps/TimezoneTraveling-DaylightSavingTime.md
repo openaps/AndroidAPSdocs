@@ -6,7 +6,7 @@ When the time zone of your phone changes, **AAPS** calculates **IOB**, basal and
 
 ## Timezone change for Omnipod Dash
 
-* Refresh the pump status in **Manage → Pump**
+* Päivitä pumpun tila kohdassa **Hallinta → Pumppu**
 * Temporarily select a different **Profile** and then switch back to your original or desired **Profile**
 
 ## Timezone change for DanaR, Korean DanaR
@@ -30,8 +30,8 @@ To avoid this there are two possibilities:
 * Time-shift your **Profile** according to time difference between home time and destination time.
    
    * Tap the **Profile** name on the main screen to open the [Profile screen](#ProfileSwitch-manage-v4)
-   * Select your **Profile** and tap **▶ Activate**
-   * Set '**Time shift**' according to your destination and tap **Activate**.
+   * Valitse **profiilisi** ja napauta **▶ Aktivoi**
+   * Aseta '**Ajansiirto**' (aikasiirto) kohteesi mukaan ja napauta **Aktivoi**.
    
    ![Profile switch with time shift](../images/v4/Profiles/ProfileSwitchTimeShift2.png)
    
@@ -129,6 +129,6 @@ If you bolus with **AAPS'** calculator please do not use **COB** and **IOB** dat
 
 3. In **AAPS** refresh your pump and switch to your desired **Profile**.
 
-4. Check **AAPS's** **IOB** and **COB** and if this is inaccurate disable the **Loop** for at least one DIA or the maximum carb absorption time (**Absorption max time**), whichever is longer.
+4. Tarkista **AAPS**:n **IOB** ja **COB**, ja jos ne ovat epätarkkoja, poista **loop** käytöstä vähintään yhden DIA:n ajaksi tai hiilihydraattien enimmäisimeytymisajan (**Imeytymisen enimmäisaika**) ajaksi sen mukaan, kumpi on pidempi.
 
 5. Actions to take after the clock change. A good time to make revert to local time zone is with low **IOB**. E.g. an hour before a meal such as breakfast. Ideally your **COB** and **IOB** should both be close to zero.
