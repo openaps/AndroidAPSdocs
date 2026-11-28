@@ -399,7 +399,7 @@ It is useful to check the boluses, TBRs and basal commands that were sent to the
 
 2. The **Pod History** screen opens with the **All** filter selected. Elenca ogni comando con l'ora e il risultato, dal più recente, raggruppati per giorno. Use the filter buttons at the top (for example **Boluses** or **Basals**) to show only one type of command. Premi la freccia indietro per tornare alla schermata del micro DASH.
 
-   ![The Pod History filter buttons](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![The Pod History list with TBRs, an SMB and a basal correction](../images/v4/Pumps/dash_pod_history_list.png)
+   ![I pulsanti filtro di Storico pod](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![L'elenco di Storico pod con TBR, un SMB e una correzione della basale](../images/v4/Pumps/dash_pod_history_list.png)
 
    For boluses, the amount is followed by the bolus type when it is not a normal bolus, for example *0.05 U (SMB)* or *0.05 U (Basal correction)*. Una correzione basale è un bolo molto piccolo (un impulso del pod, 0,05 U) che il driver invia da solo; non l'hai richiesto tu.
 
@@ -490,13 +490,13 @@ Choose whether **AAPS** plays a sound with its notifications when it is uncertai
 
 ## Insulin and cannula age
 
-The [status row](#screens-sensor-level-battery) on the main screen shows the age of your insulin and cannula. With Omnipod, these work a little differently than with tube-based pumps: the cannula row is called **Patch pump**.
+The [status row](#screens-sensor-level-battery) on the main screen shows the age of your insulin and cannula. Con Omnipod queste righe funzionano in modo un po' diverso rispetto ai micro con catetere: la riga della cannula si chiama **Micro a patch**.
 
-**AAPS** registra automaticamente un cambio cannula e un cambio insulina ogni volta che attivi un pod. This resets the **Patch pump** and **Insulin** ages to zero after every pod change. You do not need to record them yourself with **Prime/Fill**. This is because the pod inserts the cannula directly into the skin where it is attached: Omnipod does not use a tube.
+**AAPS** registra automaticamente un cambio cannula e un cambio insulina ogni volta che attivi un pod. Questo azzera le età di **Micro a patch** e **Insulina** dopo ogni cambio del pod. You do not need to record them yourself with **Prime/Fill**. This is because the pod inserts the cannula directly into the skin where it is attached: Omnipod does not use a tube.
 
 **Pump battery** age is not reported: the battery and the insulin reservoir are built into each pod, and the battery always lasts longer than the pod itself (maximum 80 hours).
 
-![Expanded status panel with Omnipod DASH: Patch pump and Insulin ages, no Pump battery row](../images/v4/Pumps/dash_status_panel.png)
+![Pannello di stato esteso con Omnipod DASH: età di Micro a patch e Insulina, nessuna riga Batteria micro](../images/v4/Pumps/dash_status_panel.png)
 
 ### Livello
 
