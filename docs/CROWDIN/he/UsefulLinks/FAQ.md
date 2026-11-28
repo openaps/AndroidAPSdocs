@@ -74,7 +74,7 @@ Thirdly, you have to learn and **understand the OpenAPS reference design to chec
   * קובץ ה-[apk](../SettingUpAaps/BuildingAaps.md) הנוכחי של AAPS ושל כל אפליקציה אחרת שבה אתם משתמשים (למשל xDrip, Juggluco, BYODA).
   * קובץ ה-keystore שלכם (מבניית ה-apk) והסיסמה שלו,
   * קובצי ייצוא ההגדרות האחרונים שלכם מ-AAPS ומהאפליקציות האחרות שלכם,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * הסיסמה הראשית שלכם ל-**AAPS**: בלעדיה לא ניתן לייבא את קובץ ההגדרות. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
