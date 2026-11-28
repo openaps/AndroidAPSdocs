@@ -13,7 +13,7 @@ Read [Smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) suggesti
 
 - xDrip connects to the sensor itself: uninstall the Dexcom app, as only one app can connect to the sensor. To keep the Dexcom app, use [xDrip Companion App](#DexcomG7-xdrip-companion-app) instead.
 - Follow the instructions here: [xDrip G7, ONE+ and Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html). A recent xDrip release is required — see the linked page for the minimum version.
-- Select xDrip in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- Valitse xDrip kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
 
 - Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
 
@@ -80,12 +80,12 @@ With **Companion Bluetooth**, xDrip gets the exact time and trend of each readin
   ![xDrip Bluetooth Settings: Companion Bluetooth](../images/xDrip_Companion_Bluetooth.png)
 
 - This does not work on all phones and Android versions. Disable it if you see problems.
-- If an old Dexcom sensor is still in the phone's Bluetooth list, xDrip might listen to the wrong one: in Android **Settings** > **Connected devices**, forget sensors you no longer use.
+- Jos vanha Dexcom-sensori on yhä puhelimen Bluetooth-luettelossa, xDrip saattaa kuunnella väärää sensoria: unohda käyttämättömät sensorit Androidin kohdassa **Asetukset** > **Yhdistetyt laitteet**.
 - Companion Bluetooth is made for the G7. With ONE+ and Stelo, rely on notifications.
 
 ### Configuration in AAPS
 
-- Select xDrip in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- Valitse xDrip kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
 - Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
 
 ## 4. Juggluco (G7 and ONE+)
@@ -117,7 +117,7 @@ Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](
 
 Compared to the other methods on this page, the Notification Reader has limits:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
+- **Ei trendinuolta** eikä **puuttuvien lukemien täydennystä (backfill)**: lukemat, jotka jäivät saamatta puhelimen ollessa pois päältä tai kantaman ulkopuolella, menetetään.
 - Each reading gets the time the notification appeared, not the exact time of the sensor reading.
 - Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
 - Stelo gives a reading every 15 minutes.
@@ -130,11 +130,11 @@ Compared to the other methods on this page, the Notification Reader has limits:
 
 ### Configuration in AAPS
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- Valitse **Ilmoitusten lukija** kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source) ja vahvista vaihto.
 
   ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- Kun palaat päänäkymään, **AAPS** näyttää ilmoituksen **Käyttöoikeuksia tarvitaan**. Napauta **Ilmoitusten käyttöoikeus** -kohdan vieressä **Myönnä**.
 
   ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
 
