@@ -82,7 +82,7 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 ### Accu-Chek Solo
 
-**备注：** 社区未能成功与Solo泵通信。
+**备注：** 社区未能成功与Solo泵通讯。
 
 ## 泵实现闭环的要求
 
