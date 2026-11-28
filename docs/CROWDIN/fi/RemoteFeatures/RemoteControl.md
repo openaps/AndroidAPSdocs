@@ -78,7 +78,7 @@ The user must ensure that __both__ the AAPS and AAPS Client phones are synched t
 
   Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-![Settings > NSClientV3 with Nightscout URL, Nightscout access token and Use websockets](../images/preferences/settings_nsclient.png)
+![Asetukset > NSClientV3, jossa Nightscout URL, Nightscoutin käyttötunniste ja Käytä websocketeja](../images/preferences/settings_nsclient.png)
 
 
 The user should ensure that both __AAPSClient__ and __AAPS__ are showing  ‘connected’ in the **NSClientV3** screen of each phone. At this point **AAPSClient** follows **AAPS** (BG, treatments, profile), but it cannot control it yet: pair the two phones as described below.
@@ -100,11 +100,11 @@ Tarkista, että asetukset toimivat: syötä hiilihydraatteja **AAPSClient**-sove
 
 (remotecontrol-nightscout-access-token)=
 
-### Troubleshooting 'Nightscout access token' configuration issues
+### ’Nightscoutin käyttötunniste’ -asetusten ongelmien vianmääritys
 
-The precise 'Nightscout access token' configuration may differ depending upon whether your Nightscout provider is a paid for hosted site or not.
+’Nightscoutin käyttötunniste’ -asetuksen tarkka määritys voi vaihdella sen mukaan, onko Nightscout-palveluntarjoajasi maksullinen palvelu vai ei.
 
-If you are struggling with **AAPS** to accept the 'Nightscout access token' and using a paid for hosted Nightscout site, you may wish to first liaise with your Nightscout provider on how to resolve the 'Nightscout access token' difficulties. Otherwise, please reach out to the **AAPS** group but please double check that you have correctly followed the notes before doing so [here](https://nightscout.github.io/nightscout/security/#create-a-token).
+Jos **AAPS** ei hyväksy ’Nightscoutin käyttötunniste’ -tunnistetta ja käytät maksullista Nightscout-palvelua, kannattaa ensin kysyä Nightscout-palveluntarjoajaltasi, miten ’Nightscoutin käyttötunniste’ -ongelmat ratkaistaan. Otherwise, please reach out to the **AAPS** group but please double check that you have correctly followed the notes before doing so [here](https://nightscout.github.io/nightscout/security/#create-a-token).
 
 ### What AAPSClient offers
 
