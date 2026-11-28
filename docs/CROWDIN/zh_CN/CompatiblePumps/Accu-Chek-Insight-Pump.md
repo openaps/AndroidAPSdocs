@@ -1,88 +1,88 @@
 # Accu-Chek Insight
 
-**本软件属于人工胰腺DIY解决方案组件，并非商业产品，需用户自行研习系统原理及操作方法。本工具无法替代糖尿病自主管理，但若愿投入必要时间研习，可助您改善病情并提升生活质量。请勿操之过急，预留充足时间循序渐进学习。使用后果需自行承担全部责任。**
+**本软件是 DIY 人工胰腺解决方案的一部分，不是商业产品， 需要您自己阅读、学习并理解这个系统，包括如何使用它。它不会替您完成全部的糖尿病管理， 但如果您愿意投入必要的时间， 它可以帮助您改善糖尿病控制和生活质量。不要急于求成， 请给自己留出学习的时间。您要为自己使用它的一切行为 独自承担责任。**
 
-```{admonition} Accu-Chek Insight is being phased out :class: note
+```{admonition} Accu-Chek Insight 正在逐步停用 :class: note
 
-Roche is withdrawing from the insulin pump market to refocus its diabetes portfolio on the Accu-Chek SmartGuide CGM. It has communicated the end of sales of both the Accu-Chek Combo and Accu-Chek Insight pumps; its remaining Accu-Chek Solo micropump is also being wound down (last deliveries in Germany at the end of 2025). The change is being rolled out by region, starting in Germany, with other European markets expected to follow. Support for the Insight is already listed as ended (see [Pumps no longer sold](./Future-possible-Pump-Drivers.md)). If you rely on this pump, plan ahead for a transition to a supported pump.
+罗氏（Roche）正在退出胰岛素泵市场，把糖尿病业务重点重新放在 Accu-Chek SmartGuide CGM 上。罗氏已宣布停止销售 Accu-Chek Combo 和 Accu-Chek Insight 两款泵；剩下的 Accu-Chek Solo 微型泵也在逐步停用（德国的最后供货在 2025 年底）。这一变化按地区推行，从德国开始，其他欧洲市场预计随后跟进。 Insight 的支持已被列为已结束（请参阅[不再销售的泵](./Future-possible-Pump-Drivers.md)）。如果您依赖这款泵，请提前计划换用一款受支持的泵。
 
     <br />```{note}
-    Before **AAPS** had a native Insight driver, the Insight was controlled through the separate [SightRemote](https://github.com/TebbeUbben/SightRemote) app. SightRemote is no longer needed or maintained: if you still have it installed from those days, uninstall it and use a current version of **AAPS** instead.
+    在 **AAPS** 拥有自己的 Insight 驱动程序之前，Insight 是通过单独的 [SightRemote](https://github.com/TebbeUbben/SightRemote) 应用控制的。现在已不需要 SightRemote，它也不再维护：如果您手机上还装着当时的 SightRemote，请将其卸载，改用当前版本的 **AAPS**。
     
 
-```{contents} Table of contents :depth: 1 :local: true
+```{contents} 目录 :depth: 1 :local: true
 
-    <br />## Pump capabilities with AAPS
+    <br />## 泵与 AAPS 配合使用时的功能
     
-    * Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-    * Automatic DST and timezone handling.
+    * 通过手机自带的蓝牙与 **AAPS** 通讯，不需要额外的通讯设备。
+    * 自动处理夏令时（DST）和时区。
     
-    ## Hardware and software requirements
+    ## 硬件和软件要求
     
-    * A Roche Accu-Chek Insight pump (any firmware, they all work)
+    * 一台罗氏 Accu-Chek Insight 泵（任何固件版本都可以使用）
     
-    Note: AAPS will write data always in **first basal rate profile in the pump**.
+    注意：AAPS 始终将数据写入 **泵中的第一个基础率配置文件**。
     
-    * An Android phone running Android 12 or newer (see [Phones](../Getting-Started/Phones.md))
-    * The AAPS app installed on your phone
+    * 一部运行 Android 12 或更高版本的 Android 手机（请参阅[手机](../Getting-Started/Phones.md)）
+    * 手机上已安装 AAPS 应用
     
-    ## Setup
+    ## 设置
     
-    * The Insight pump should only be connected to one device at a time. If you have previously used the Insight remote control (meter), you must remove the meter from the paired devices list of your pump: **Menu** > **Settings** > **Communication** > **Remove device**.
+    * Insight 泵同一时间只能连接一台设备。如果您以前使用过 Insight 遥控器（血糖仪），必须先从泵的已配对设备列表中删除该血糖仪：**Menu**（菜单）> **Settings**（设置）> **Communication**（通讯）> **Remove device**（删除设备）。
     
        ![Screenshot of Remove Meter Insight](../images/Insight_RemoveMeter.png)
     
-    * In [Configuration > Pump](#Config-Builder-pump), select the **Accu-Chek Insight** card. Only one pump can be active at a time.
+    * 在[配置 > 胰岛素泵](#Config-Builder-pump)中，选择 **Accu-Chek Insight** 卡片。同一时间只能启用一个泵。
     
-       ![Configuration > Pump with the Accu-Chek Insight plugin](../images/v4/Configuration/configuration_pump_list_1.png)
+       ![配置 > 胰岛素泵，带有 Accu-Chek Insight 插件](../images/v4/Configuration/configuration_pump_list_1.png)
     
-       Once it is selected, the **Accu-Chek Insight** card shows two buttons, **Settings** and **Open plugin**:
+       选中后，**Accu-Chek Insight** 卡片会显示两个按钮：**设置** 和 **打开插件**：
     
-       ![The Accu-Chek Insight plugin selected in Configuration > Pump](../images/v4/Pumps/accu_chek_insight_enabled.png)
+       ![在配置 > 胰岛素泵中已选中的 Accu-Chek Insight 插件](../images/v4/Pumps/accu_chek_insight_enabled.png)
     
-       **Settings** opens the settings of the Accu-Chek Insight driver (see [Settings in AAPS](#Accu-Chek-Insight-Pump-settings-in-aaps)).
+       **设置** 打开 Accu-Chek Insight 驱动程序的设置（请参阅 [AAPS 中的设置](#Accu-Chek-Insight-Pump-settings-in-aaps)）。
     
-       **Open plugin** (or **Manage → Pump**) opens the Accu-Chek Insight pump screen. Before a pump is paired it looks like this:
+       **打开插件**（或 **管理 → 胰岛素泵**）打开 Accu-Chek Insight 泵界面。泵配对之前，界面如下所示：
     
-       ![Accu-Chek Insight pump screen before pairing](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
+       ![配对前的 Accu-Chek Insight 泵界面](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
     
     (accu-chek-insight-pairing)=
-    ### Pairing
+    ### 配对
     
-    * On the pump screen, tap **Insight pairing**. The pairing wizard opens and searches for nearby Bluetooth devices (top of the picture below).
-    * On the Insight pump, go to **Menu** > **Settings** > **Communication** > **Add Device**. The pump shows the following screen (bottom of the picture below) with the serial number of the pump.
+    * 在泵界面上，点击 **Insight 配对**。配对向导打开，并搜索附近的蓝牙设备（下图上部）。
+    * 在 Insight 泵上，进入 **Menu**（菜单）> **Settings**（设置）> **Communication**（通讯）> **Add Device**（添加设备）。泵会显示下面的界面（下图下部），其中有泵的序列号。
     
        ![Screenshot of Insight Pairing 1](../images/Insight_Pairing1.png)
     
-    * Back on your phone, tap the pump serial number in the list of Bluetooth devices. If Android asks you to confirm the pairing, tap **Pair**.
+    * 回到手机上，在蓝牙设备列表中点击泵的序列号。如果 Android 要求您确认配对，请点击 **配对**。
     
        ![Screenshot of Insight Pairing 2](../images/Insight_Pairing2.png)
     
-    * The pump and the phone both show a code. Check that the codes are the same on both devices. Confirm on the pump, and tap **Yes** on the phone. (Tap **No** if the codes do not match.)
+    * 泵和手机都会显示一个代码。请检查两台设备上的代码是否相同。在泵上确认，然后在手机上点击 **是**。（如果代码不一致，请点击 **否**。）
     
        ![Screenshot of Insight Pairing 3](../images/Insight_Pairing3.png)
     
-    * The phone shows **Pairing completed**. Tap **Exit** to return to the pump screen.
+    * 手机显示 **配对已完成**。点击 **退出** 返回泵界面。
     
        ![Screenshot of Insight Pairing 4](../images/Insight_Pairing4.png)
     
-    * To check that all is well, look at the pump screen (**Manage → Pump**). Once the pump is paired, it shows information about the pump, such as **Serial number**, **Manufacturing date**, **Release software version** and **Bluetooth address**.
+    * 要检查一切是否正常，请查看泵界面（**管理 → 胰岛素泵**）。泵配对后，界面会显示泵的信息，例如 **序列号**、**生产日期**、**发行软件版本** 和 **蓝牙地址**。
     
        ![Screenshot of Insight Pairing Information](../images/Insight_PairingInformation.png)
     
-       ```{admonition} Older screenshot
+       ```{admonition} 旧截图
        :class: note
-       Apart from the top of the first picture, the pairing screenshots above are from an earlier **AAPS** version and may look different in **AAPS** 4.
+       除第一张图的上部以外，上面的配对截图来自较早的 **AAPS** 版本，在 **AAPS** 4 中可能看起来不同。
        ```
     
-    * To remove the pairing, tap **Unpair** on the pump screen and confirm **Reset pairing information?**. The **Insight pairing** button then appears again.
+    * 要删除配对，请在泵界面上点击 **取消配对**，然后确认 **重置配对信息？**。之后会再次出现 **Insight 配对** 按钮。
     
-    Note: There is no permanent connection between the pump and the phone. **AAPS** only connects when needed (for example to set a temporary basal rate, give a bolus or read the pump history). Otherwise the batteries of the phone and the pump would drain far too fast.
+    注意：泵和手机之间没有持续的连接。 **AAPS** 只在需要时才连接（例如设置临时基础率、输注大剂量或读取泵的历史记录时）。否则手机和泵的电池都会耗电太快。
     
     (Accu-Chek-Insight-Pump-settings-in-aaps)=
-    ## Settings in AAPS
+    ## AAPS 中的设置
     
-    Open the settings with **Settings** on the **Accu-Chek Insight** card in **Configuration** > **Pump**, or with the gear icon in the top-right corner of the pump screen.
+    要打开设置，请在 **配置** > **胰岛素泵** 中点击 **Accu-Chek Insight** 卡片上的 **设置**，或点击泵界面右上角的齿轮图标。
     
     ![Accu-Chek Insight driver settings](../images/v4/Pumps/accu_chek_insight_settings.png)
     
@@ -90,61 +90,61 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
     
     * **Log reservoir changes**: automatically records an insulin cartridge change when you change the cartridge in the pump.
     
-    * **Log tube changes**: adds a note to the **AAPS** database when you run the "tube filling" program on the pump.
+    * **记录管路更换**：当您在泵上运行“tube filling”（管路充盈）程序时，在 **AAPS** 数据库中添加一条备注。
     
-    * **Log site changes**: adds a note to the **AAPS** database when you run the "cannula filling" program on the pump. **Note: A site change also resets Autosens.**
+    * **记录位置更换**：当您在泵上运行“cannula filling”（导管充盈）程序时，在 **AAPS** 数据库中添加一条备注。**注意：更换输注部位也会重置 Autosens。**
     
-    * **Log battery changes**: records a battery change when you put a new battery in the pump.
+    * **记录电池更换**：当您给泵装入新电池时，记录一次电池更换。
     
-    * **Log operating mode changes**: adds a note to the **AAPS** database whenever you start, stop or pause the pump.
+    * **记录操作模式更改**：每当您启动、停止或暂停泵时，在 **AAPS** 数据库中添加一条备注。
     
-    * **Log alerts**: adds a note to the **AAPS** database whenever the pump issues an alert (except reminders, bolus and TBR cancellation, which are not recorded).
+    * **记录报警**：每当泵发出警报时，在 **AAPS** 数据库中添加一条备注（提醒、大剂量取消和 TBR 取消除外，它们不会被记录）。
     
-    * **Enable TBR emulation**: the Insight pump can only set temporary basal rates (TBRs) up to 250%. To get around this limit, TBR emulation tells the pump to deliver an extended bolus for the extra insulin if a TBR of more than 250% is requested.
+    * **启用 TBR (临时基础率) 模拟**：Insight 泵设置的临时基础率（TBR）最高只能到 250%。为了绕过这个限制，当请求的 TBR 超过 250% 时，TBR 模拟会让泵用扩展大剂量输注额外的胰岛素。
     
-      **Note: Only use one extended bolus at a time. Several extended boluses at the same time might cause errors.**
+      **注意：同一时间只能使用一个扩展大剂量。同时使用多个扩展大剂量可能会导致错误。**
     
-    * **Disable vibrations on manual bolus delivery**: stops the Insight pump from vibrating when it delivers a manual bolus (or extended bolus). Only available with Insight firmware 3.x.
+    * **在手动输注大剂量时禁用振动**：Insight 泵输注手动大剂量（或扩展大剂量）时不再振动。仅适用于 Insight 固件 3.x。
     
-    * **Disable vibrations on automated bolus delivery**: stops the Insight pump from vibrating when it delivers an automatic bolus (SMB or temp basal with TBR emulation). Only available with Insight firmware 3.x.
+    * **在自动输注大剂量时禁用振动**：Insight 泵输注自动大剂量（SMB 或使用 TBR 模拟的临时基础率）时不再振动。仅适用于 Insight 固件 3.x。
     
-    * **Min. recovery duration [s]** and **Max. recovery duration [s]**: how long **AAPS** waits before trying again after a failed connection attempt. 可设置0至20秒的间隔时间。 If you have connection problems, choose a longer wait time.
-        <br><br>Example for min. 恢复间隔最小值=5 recovery duration = 20
-        <br><br>no connection -> wait <b>5</b> sec.
-          <br>  retry -> no connection -> wait <b>6</b> sec.
-          <br>  retry -> no connection -> wait <b>7</b> sec.
-          <br>  retry -> no connection -> wait <b>8</b> sec.
-          <br>...
-          <br>retry -> no connection -> wait <b>20</b> sec.
-          <br>retry -> no connection -> wait <b>20</b> sec.
-          <br>...
+    * **最小恢复持续时间 [s]** 和 **最大恢复时间 [s]**：连接尝试失败后，**AAPS** 等待多久再重试。可设置0至20秒的间隔时间。如果您遇到连接问题，请选择更长的等待时间。
+        <br><br>示例：最小恢复时间 = 5，最大恢复时间 = 20
+        <br><br>无连接 -> 等待 <b>5</b> 秒。
+          <br>  重试 -> 无连接 -> 等待 <b>6</b> 秒。
+          <br>  重试 -> 无连接 -> 等待 <b>7</b> 秒。
+          <br>  重试 -> 无连接 -> 等待 <b>8</b> 秒。
+          <br>……
+          <br>重试 -> 无连接 -> 等待 <b>20</b> 秒。
+          <br>重试 -> 无连接 -> 等待 <b>20</b> 秒。
+          <br>……
     
-    * **Disconnect delay [s]**: how long (in seconds) **AAPS** waits before disconnecting from the pump after an operation is finished. You can choose from 0 to 15 seconds. The default value is 5 seconds.
+    * **断开连接延迟 [s]**：操作完成后，**AAPS** 等待多久（以秒为单位）再与泵断开连接。可设置0至15秒的间隔时间。默认值为 5 秒。
     
-    For periods when the pump was stopped, **AAPS** logs a temporary basal rate of 0%.
+    在泵停止的时间段内，**AAPS** 会记录 0% 的临时基础率。
     
-    ### The pump screen
+    ### 泵界面
     
-    The Accu-Chek Insight pump screen (**Manage → Pump**) shows the current status of the pump, for example **Status**, **Last connected**, **Operating mode**, **Battery**, **Reservoir level**, today's total daily doses (**TDD Bolus**, **TDD Basal**), basal rates and the last bolus. Once the pump is paired, it has these buttons:
+    Accu-Chek Insight 泵界面（**管理 → 胰岛素泵**）显示泵的当前状态，例如 **状态**、**上次连接**、**操作模式**、**电池**、**储药器量**、今天的每日总剂量（**大剂量日总量**、**基础日总量**）、基础率和最后一次大剂量。泵配对后，界面上有这些按钮：
     
-    * **Refresh**: refreshes the pump status.
-    * **Enable notification of TBR end (pump setting)** / **Disable notification of TBR end (pump setting)**: a standard Insight pump sounds an alarm when a TBR finishes. This button turns that alarm on or off without the need for configuration software.
-    * **Unpair**: removes the pairing with the pump (see [Pairing](#accu-chek-insight-pairing)).
+    * **刷新**：刷新泵的状态。
+    * **启用 TBR (临时基础率) 结束通知 (泵设置)** / **禁用TBR (临时基础率) 结束通知 (泵设置)**：标准的 Insight 泵在 TBR 结束时会发出警报。这个按钮可以打开或关闭该警报，不需要配置软件。
+    * **取消配对**：删除与泵的配对（请参阅[配对](#accu-chek-insight-pairing)）。
     
     ![Screenshot of Insight Status](../images/Insight_Status2.png)
     
-    ```{admonition} Older screenshot
+    ```{admonition} 旧截图
     :class: note
-    The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump screen looks different and also has an **Unpair** button.
+    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，泵界面看起来不同，并且还有一个 **取消配对** 按钮。
     
 
 ## 泵体参数设置
 
 按以下方式配置泵体警报：
 
-* 菜单 > 设置 > 设备设置 > 模式设置 > 静音 > 信号 > 声音
-* 菜单 > 设置 > 设备设置 > 模式设置 > 静音 > 音量 > 0（删除所有条）
-* 菜单 > 模式 > 信号模式 > 静音
+* Menu（菜单）> Settings（设置）> Device settings（设备设置）> Mode settings（模式设置）> Quiet（静音）> Signal（信号）> Sound（声音）
+* Menu（菜单）> Settings（设置）> Device settings（设备设置）> Mode settings（模式设置）> Quiet（静音）> Volume（音量）> 0（删除所有条）
+* Menu（菜单）> Modes（模式）> Signal mode（信号模式）> Quiet（静音）
 
 该设置将静默所有泵体警报，由AAPS判定警报相关性。若AAPS未确认警报，泵体将逐级提升提示强度（先鸣响后震动）。
 
@@ -152,7 +152,7 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
 
 ### 振动
 
-根据泵体固件版本差异，Insight可能在每次大剂量输注时短暂震动（如AAPS执行超微大剂量或临时基础率模拟触发延长大剂量时）。
+根据泵的固件版本不同，Insight 每次输注大剂量时都会短暂振动（例如 AAPS 发出 SMB 时，或 TBR 模拟输注扩展大剂量时）。
 
 * 固件 1.x：设计上没有振动。
 * 固件 2.x：无法禁用振动。
@@ -172,15 +172,15 @@ Insight泵体内置微型电池，可在更换可拆卸电池时维持时钟等�
 
 ### 扩展大剂量(方波)
 
-请勿同时设置多个延长大剂量，单次仅允许一个延长大剂量运行，否则可能引发错误。
+同一时间只使用一个扩展大剂量，因为同时运行多个扩展大剂量可能会导致错误。
 
 ### 超时
 
-Sometimes the Insight pump does not answer while **AAPS** sets up the connection. **AAPS** then shows the notification "Timeout during handshake - reset bluetooth".
+有时在 **AAPS** 建立连接时，Insight 泵没有应答。这时 **AAPS** 会显示通知“握手时超时-重启蓝牙”。
 
 ![Insight Reset Bluetooth](../images/Insight_ResetBT.png)
 
-If this happens, turn off Bluetooth on the pump AND on the phone for about 10 seconds, then turn it back on.
+如果出现这种情况，请把泵和手机上的蓝牙都关闭约 10 秒钟，然后再打开。
 
 ## 携带Insight泵跨时区注意事项
 
@@ -188,10 +188,10 @@ If this happens, turn off Bluetooth on the pump AND on the phone for about 10 se
 
 ## 获取帮助途径
 
-Development of the Insight driver is done by the community on a **volunteer** basis. Before requesting help, please:
+Insight 驱动程序由社区**志愿**开发。在寻求帮助之前，请：
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **阅读**本文档的相关章节，确认该功能应该如何工作。
+2. 在 [Discord](https://discord.gg/4fQUWHZ4Mw) 的 *#AAPS* 频道或其他[社区频道](../GettingHelp/WhereCanIGetHelp.md)中**提问**。
+3. **报告问题**：先搜索[现有问题](https://github.com/nightscout/AndroidAPS/issues)；如果您的问题不在其中，请创建一个[新问题](https://github.com/nightscout/AndroidAPS/issues)，并附上您的[日志文件](../GettingHelp/AccessingLogFiles.md)。
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+寻求帮助时，请提供您的手机品牌和型号、Android 版本、**AAPS** 版本，以及用简单英文写的问题描述（有什么变化，上次正常工作是什么时候）。
