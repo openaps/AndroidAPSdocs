@@ -7,7 +7,7 @@
 
 -   Start sensor
 
-- Select **Syai/Ottai** in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- Valitse **Syai/Ottai** kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
 
 Enable broadcast in the Ottai app:
 
