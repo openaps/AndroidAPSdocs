@@ -1,8 +1,8 @@
-# Set up AAPS on your Wear OS watch
+# AAPS:n määrittäminen Wear OS -kelloon
 
 The instructions below apply to the **AAPS Wear** apk that you need to build. If you haven’t built it yet, see the linked guide [here](../WearOS/BuildingAapsWearOS.md). When building, make sure to use the same keystore file that you used for the phone **AAPS** apk.
 
-You can also use some of the information for the **AAPSClient** and **PumpControl** **Wear** apk. Each **Wear** app will communicate with its matching phone app. For example: the **AAPSClient Wear** app can be used to display **AAPSClient** data and not **AAPS** data. When several client flavors (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) are installed side by side, each one's tiles carry a small header in that flavor's accent colour so you can tell them apart while swiping.
+You can also use some of the information for the **AAPSClient** and **PumpControl** **Wear** apk. Each **Wear** app will communicate with its matching phone app. For example: the **AAPSClient Wear** app can be used to display **AAPSClient** data and not **AAPS** data. Kun useita client-versioita (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) on asennettu rinnakkain, kunkin ruuduissa on pieni otsikko kyseisen version korostusvärillä, jotta erotat ne toisistaan pyyhkäistessäsi.
 
 ## Wear OS Versions and compatibility
 
@@ -35,35 +35,35 @@ If your watch runs a version where AAPS watchfaces are unreliable, you can inste
 
 Watches running **Wear OS 6 or newer** cannot run the classic AAPS watchfaces as watchfaces. For these watches the AAPS watch app brings two watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which of the two is on the watch:
 
-- **Custom watchface** (default): shows the custom watchface you loaded from the phone with **Load Watchface** (see [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface)). The watch draws your design as a picture, so every existing custom watchface works. The complication slots a custom watchface may define are **not available** in this picture, because Wear OS only delivers complication data to a real watchface. Long-press the face to reach its one setting: whether the always-on display shows a plain clock or your own design, dimmed.
+- **Mukautettu kellotaulu** (oletus): näyttää mukautetun kellotaulun, jonka latasit puhelimesta **Lataa kellotaulu** -toiminnolla (katso [AAPS-kellotauluun vaihtaminen](#WearOS_changing-to-AAPS-watchface)). The watch draws your design as a picture, so every existing custom watchface works. The complication slots a custom watchface may define are **not available** in this picture, because Wear OS only delivers complication data to a real watchface. Long-press the face to reach its one setting: whether the always-on display shows a plain clock or your own design, dimmed.
 - **Complications watchface** (the **AAPS V4** watchface): its **seven complication slots** come **preconfigured with AAPS data**: BG value, IOB, COB, the [BG Graph complication](#Watchfaces-complications), basal rate / temp target, and the **Running Mode** icon in the top-left slot (tap it to change the loop mode from the watch). Tap the time at the top to open the watch's alarm app. You can change what each slot shows in the watch face editor.
 
-You choose on the phone: open the **Wear** plugin and, under **Watchface installed on watch**, select one of the two. This card is only shown while a Wear OS 6 or newer watch is connected. **AAPS** asks you to confirm, because the watch replaces its face immediately. Switching away from the **Complications watchface** also resets the complications you changed in the watch face editor back to the defaults, and the confirmation says so. While the **Complications watchface** is selected, the custom watchface buttons are hidden and a preview of the face is shown instead. If you load a custom watchface while the **Complications watchface** is selected, **AAPS** reminds you to switch to **Custom watchface** to see it on the watch.
+Valinta tehdään puhelimessa: avaa **Wear**-lisäosa ja valitse kohdassa **Kelloon asennettu kellotaulu** toinen kahdesta. This card is only shown while a Wear OS 6 or newer watch is connected. **AAPS** asks you to confirm, because the watch replaces its face immediately. Switching away from the **Complications watchface** also resets the complications you changed in the watch face editor back to the defaults, and the confirmation says so. Kun **Komplikaatiokellotaulu** on valittuna, mukautetun kellotaulun painikkeet piilotetaan ja niiden sijaan näytetään kellotaulun esikatselu. Jos lataat mukautetun kellotaulun, kun **Komplikaatiokellotaulu** on valittuna, **AAPS** muistuttaa sinua vaihtamaan kohtaan **Mukautettu kellotaulu**, jotta näet sen kellossa.
 
 - The selected watchface is **installed and activated automatically** the first time the AAPS watch app runs on such a watch, and it is **updated automatically** together with the watch app.
-- If you removed the watchface, an **Install watchface** entry appears at the bottom of the watch's AAPS **main menu** — tap it to reinstall.
+- Jos poistit kellotaulun, kellon AAPS-sovelluksen **päävalikon** alaosaan ilmestyy kohta **Asenna kellotaulu** — asenna kellotaulu uudelleen napauttamalla sitä.
 
-While a watch running Wear OS 5 or older is connected, the **Watchface installed on watch** card is not shown at all (the mechanism it relies on requires Wear OS 6); the classic watchfaces run there as before.
+Kun yhdistettynä on kello, jossa on Wear OS 5 tai vanhempi, **Kelloon asennettu kellotaulu** -korttia ei näytetä lainkaan (sen käyttämä mekanismi vaatii Wear OS 6:n); perinteiset kellotaulut toimivat niissä kuten ennenkin.
 
 (wearos-complications-watchface-setup)=
 
 ### Complications watchface — recommended setup
 
-The **Complications watchface** has seven complication slots. Long-press the watchface, tap **Customize**, and pick a data source for each slot. The slots are numbered as in the watch face editor: **1** left, **2** centre, **3** right, **4** the graph, **5** bottom, **6** top-left and **7** top-right.
+The **Complications watchface** has seven complication slots. Long-press the watchface, tap **Customize**, and pick a data source for each slot. Paikat on numeroitu kuten kellotaulun muokkaimessa: **1** vasen, **2** keski, **3** oikea, **4** kuvaaja, **5** ala, **6** vasen ylä ja **7** oikea ylä.
 
 | Default setup                                                                                   | Alternative setup                                                                                       |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | ![Complications watchface, default setup](../images/wearos/complications_watchface_default.png) | ![Complications watchface, alternative setup](../images/wearos/complications_watchface_alternative.png) |
 
-| Slot | Position  | Default                                                             | Alternative                           |
-| ---- | --------- | ------------------------------------------------------------------- | ------------------------------------- |
-| 1    | Left      | IoB Icon                                                            | CoB & IoB                             |
-| 2    | Centre    | Blood Glucose                                                       | Blood Glucose                         |
-| 3    | Right     | CoB Icon                                                            | BR & Target                           |
-| 4    | Graph     | BG Graph                                                            | BG Graph                              |
-| 5    | Bottom    | BR & Target                                                         | Uploader/Phone Battery                |
-| 6    | Top-left  | Running mode                                                        | Running mode                          |
-| 7    | Top-right | Uploader/Phone Battery, or an app shortcut to **AAPS Snooze Alert** | App shortcut to **AAPS Snooze Alert** |
+| Slot | Position  | Default                                                                                   | Alternative                                        |
+| ---- | --------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| 1    | Left      | IoB Icon                                                                                  | CoB & IoB                                          |
+| 2    | Centre    | Blood Glucose                                                                             | Blood Glucose                                      |
+| 3    | Right     | CoB Icon                                                                                  | BR & Target                                        |
+| 4    | Kuvaaja   | BG Graph                                                                                  | BG Graph                                           |
+| 5    | Bottom    | BR & Target                                                                               | Uploader/Phone Battery                             |
+| 6    | Top-left  | Running mode                                                                              | Running mode                                       |
+| 7    | Top-right | Lähettävän laitteen/puhelimen akku tai sovelluksen pikakuvake **AAPS: hälytyksen torkku** | Sovelluksen pikakuvake **AAPS: hälytyksen torkku** |
 
 The **AAPS Snooze Alert** shortcut is picked from the watch's own **App shortcut** complications. Tapping it snoozes the alarm that is sounding on the phone.
 
@@ -152,7 +152,7 @@ See troubleshooting tips [below](#BuildingAapsWearOs-WearOS5-TShoot).
 
 This provides all the necessary detail (best to open the video on a separate device so you can watch it while setting up the phone).
 
-As mentioned in the video, once complete, switch ADB debugging off on the watch, to avoid draining the smartwatch battery.
+Kuten videossa mainitaan, poista valmiina kellosta käytöstä ADB-virheenkorjaus (ADB debugging), jotta älykellon akku ei tyhjene.
 
 Alternatively, but not for Wear OS 5, you can:
 
@@ -227,23 +227,23 @@ You will see a Wi-Fi pairing code and IP address and port appearing:
 ### General troubleshooting recommendations for Wear OS 5
 
 - Do not use Wi-Fi Tethering. That won't work.
-- You do not need to enable adb debugging on the phone (only on the watch). Disable adb debugging on the Phone.
+- Sinun ei tarvitse ottaa ADB-virheenkorjausta (adb debugging) käyttöön puhelimessa (vain kellossa). Poista ADB-virheenkorjaus (adb debugging) käytöstä puhelimessa.
 - Make sure you are connecting to your local network where phone and watch can see each other (do not use your Wi-Fi guest network to connect).
 - Make sure both watch and phone are on the same network and Wi-Fi device. Especially Wi-Fi repeaters or access points may create problems.
 - Make sure to be near your main router, then restart both phone and watch.
 
 **Pairing :**
 
-- Watch: Wireless Debugging: note the IP address.
+- Kello: Langaton virheenkorjaus (Wireless Debugging): kirjoita IP-osoite muistiin.
 - Wear Installer: Enter the IP in the Wear Installer app.
-- Select Pair new, note the pairing code and port number displayed.
+- Valitse Muodosta laitepari (Pair new) ja kirjoita muistiin näytetty yhdistämiskoodi ja porttinumero.
 - Wear Installer: enter the pairing code + space + port number.
 - Wear installer should report pairing was successful. If it does not, exit the Wear Installer, then try again.
 
 Once paired you should be able to install the AAPS wear apk:
 
 - Exit/close, then restart Wear Installer.
-- On wireless debug, note the IP and Port number and make sure you check/enter the IP and port number in Wear Installer.
+- Kirjoita Langaton virheenkorjaus (Wireless debugging) -näkymästä muistiin IP-osoite ja porttinumero ja tarkista tai syötä ne Wear Installeriin.
 - Note: the port number is different from the one used for pairing!
 
 ## Setting up the connection between the watch and the phone from **AAPS**
@@ -252,13 +252,13 @@ The final step is to configure **AAPS** on the phone to interact with **Wear.apk
 
 * Go to the **AAPS** app on the phone
 
-* Open the **menu** (☰) in the top-left corner and go to **Configuration** > **Communication**
+* Avaa vasemman yläkulman **valikko** (☰) ja siirry kohtaan **Kokoonpano** > **Viestintä**
 
 * Tick the **Wear** box
 
-![Configuration > Communication with Wear enabled](../images/v4/Configuration/configuration_communication_wear.png)
+![Kokoonpano > Viestintä, Wear käytössä](../images/v4/Configuration/configuration_communication_wear.png)
 
-To bolus or take other actions from the watch, also turn on **Wear control** in [Settings > Wear](#preferences-wear).
+Jos haluat antaa boluksia tai tehdä muita toimintoja kellosta, ota käyttöön myös **Wear-ohjaus** kohdassa [Asetukset > Wear](#preferences-wear).
 
 To change to a different **AAPS**  watchface, long-press the watchface on the home screen of the watch and tap **Customize**. Then swipe right until you get to all the **AAPS**  faces.
 
@@ -280,7 +280,7 @@ For certain smart watches, like the Samsung Galaxy, 'Remote Connection' under Sa
 2.  Check that the smartwatch is connected to the internet (and not just connected to the phone via Bluetooth).
 3.  Check that the **AAPS** Phone and smartwatch are paired or linked in Samsung app.
 4.  It may also help to do a hard restart of Phone and smartwatch (meaning turning phone on and off)
-5.  Assuming you have managed to download the Wear.apk onto your phone but you are not receiving any BG data, _check_ that you have side-loaded the correct **AAPS** Wear apk onto the watch: the watch app of a browser build is the `aaps-wear-….apk` file, see [Building the Wear app](../WearOS/BuildingAapsWearOS.md). If the file you installed is any of the following: a) an **AAPSClient** Wear apk (while the phone runs **AAPS**); b) a `.aab` file; or c) a file with the word ‘debug’ in its name, you have not selected the correct Wear OS apk during the build.
+5.  Jos olet onnistunut lataamaan Wear.apk:n puhelimeesi, mutta et saa verensokeritietoja, _tarkista_, että olet asentanut kelloon oikean **AAPS**:n Wear-apk:n: selainrakennuksen kellosovellus on tiedosto `aaps-wear-….apk`, katso [Wear-sovelluksen rakentaminen](../WearOS/BuildingAapsWearOS.md). If the file you installed is any of the following: a) an **AAPSClient** Wear apk (while the phone runs **AAPS**); b) a `.aab` file; or c) a file with the word ‘debug’ in its name, you have not selected the correct Wear OS apk during the build.
 6.  Check that your router is not isolating the devices from one another.
 
 More troubleshooting tips can be found [here](https://freepoc.org/wear-installer-help-page/#:~:text=If%20you%20are%20having%20problems,your%20phone%20and%20your%20watch.)
@@ -291,7 +291,7 @@ More troubleshooting tips can be found [here](https://freepoc.org/wear-installer
 
 There are a number of watchfaces available in the standard build of the AAPS Wear OS APK build. Once you have installed the AAPS Wear APK on your watch, they will be available. Here are the steps for selecting one:
 
-1. On your watch (assuming WearOS), long press on your current watchface to bring up the watchface selector screen and scroll all the way to the right until you see the "Add Watch Face" button and select it
+1. Paina kellossasi (oletuksena WearOS) pitkään nykyistä kellotaulua, jolloin kellotaulun valintanäyttö avautuu. Vieritä aivan oikealle, kunnes näet painikkeen ”Lisää kellotaulu” (Add Watch Face), ja valitse se
 
 ![Watchface selector with the Add watch face button](../images/wearos/watchface_add.png)
 
@@ -299,19 +299,19 @@ There are a number of watchfaces available in the standard build of the AAPS Wea
 
 ![List of AAPS watchfaces, with AAPS (Custom)](../images/wearos/watchface_list_aaps.png)
 
-3. Now open AAPS on your phone and open the Wear plugin: **Configuration** > **Communication** > **Wear** > **Open plugin** (tick **Wear** first if it is not enabled).
+3. Avaa nyt AAPS puhelimessasi ja avaa Wear-lisäosa: **Kokoonpano** > **Viestintä** > **Wear** > **Avaa lisäosa** (valitse ensin **Wear**, jos se ei ole käytössä).
 
 ![Wear plugin with the Custom Watchface card](../images/wearos/wear_plugin_custom_watchface.png)
 
-4. Click on the "Load Watchface" button and select the watchface that you like
+4. Napsauta painiketta ”Lataa kellotaulu” ja valitse haluamasi kellotaulu
 
 ![Select Custom Watchface list](../images/wearos/select_custom_watchface.png)
 
-5. Check your watch, the "AAPS (Custom)" watchface should now be displaying the skin that you have selected. Give it a few seconds to refresh. The **Wear** screen on the phone now shows the name of the loaded watchface and a preview of it. **Infos Watchface** lists its details and the fields it contains, and **More watchfaces** opens the [exchange site](../ExchangeSiteCustomWatchfaces/index.md) where you can download other custom watchfaces. You may now customize the complications, etc. by long pressing the watchface and then pressing the "Customize" button on the watchface image.
+5. Check your watch, the "AAPS (Custom)" watchface should now be displaying the skin that you have selected. Give it a few seconds to refresh. The **Wear** screen on the phone now shows the name of the loaded watchface and a preview of it. **Kellotaulun tiedot** näyttää kellotaulun tiedot ja sen sisältämät kentät, ja **Lisää kellotauluja** avaa [vaihtosivuston](../ExchangeSiteCustomWatchfaces/index.md), josta voit ladata muita mukautettuja kellotauluja. Voit nyt mukauttaa komplikaatioita ym. painamalla kellotaulua pitkään ja painamalla sitten kellotaulun kuvan alla olevaa painiketta ”Muokkaa” (Customize).
 
 ```{admonition} Complications on a custom watchface
 :class: note
-Custom watchfaces made with version 3.0 or newer of the custom watchface format can contain up to five complication slots, with their position and size defined by the watchface (**Complication layout**). On the watch, long-press the watchface, tap **Customize** and tap **Complication 1** to **Complication 5** to choose the data source shown in each slot. The same rows are listed in the watch's AAPS app under **Settings** > **AAPS(Custom)**; tapping one there opens the same picker. **Complication type priority** decides whether a slot prefers a value or gauge, text, or an icon when the data source offers several. A changed priority only applies the next time you pick a data source for that slot.
+Custom watchfaces made with version 3.0 or newer of the custom watchface format can contain up to five complication slots, with their position and size defined by the watchface (**Complication layout**). On the watch, long-press the watchface, tap **Customize** and tap **Complication 1** to **Complication 5** to choose the data source shown in each slot. Samat rivit näkyvät kellon AAPS-sovelluksessa kohdassa **Asetukset** > **AAPS(Custom)**; rivin napauttaminen avaa saman valitsimen. **Complication type priority** decides whether a slot prefers a value or gauge, text, or an icon when the data source offers several. A changed priority only applies the next time you pick a data source for that slot.
 
 These slots only work on watches running **Wear OS 5 or older**, where the custom watchface runs as a real watchface. On **Wear OS 6 and newer**, the custom watchface is shown as a picture without its complication slots, and steps 1 and 2 above are not needed: make sure **Custom watchface** is selected under **Watchface installed on watch** in the phone's **Wear** plugin (see [the watchface AAPS installs](#wearos-aaps-v4-watchface)).
 ```
