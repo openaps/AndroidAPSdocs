@@ -33,7 +33,7 @@ Please note that Facebook has recently removed external links shared within the 
 
 ### 捷克与斯洛伐克
 
-* [AAPS CZ](https://www.facebook.com/groups/AndroidAPSCZ/): Czech-speaking users of AndroidAPS
+* [AAPS CZ](https://www.facebook.com/groups/AndroidAPSCZ/)：说捷克语的 AndroidAPS 用户
 
 ### 法国
 
