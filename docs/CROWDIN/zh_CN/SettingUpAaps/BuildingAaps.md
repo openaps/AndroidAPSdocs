@@ -8,9 +8,9 @@
 
 ---
 
-Three methods are available to build the AAPS app:
+有三种方法可以构建 AAPS 应用：
 
-### Build with a browser (recommended)
+### 使用浏览器构建（推荐）
 
 You can build the app in a web browser using GitHub Actions. From an Android phone, the [AAPS Builder](#aaps-builder) setup page walks you through it, and you start each build yourself. From a computer or an iPhone, you can also build with a fork and save the app in your Google Drive.
 
@@ -18,17 +18,17 @@ You can build the app in a web browser using GitHub Actions. From an Android pho
 
 ----
 
-### Build with Android Studio
+### 使用 Android Studio 构建
 
-You can build the app with your computer using Android Studio. This used to be the only build option, nowadays Android Studio is mostly used by developers who consider making code changes.
+您可以在电脑上使用 Android Studio 构建应用。这曾经是唯一的构建方式， 现在 Android Studio 主要由打算修改代码的开发者使用。
 
 **[Follow these instructions.](./ComputerBuild.md)**
 
 ----
 
-### Build using the command-line
+### 使用命令行构建
 
-This option is intended for those who prefer to build AAPS in local command-line, without installing Android Studio.
+此选项适合希望在本地命令行中构建 AAPS、而不安装 Android Studio 的用户。
 
 **[Follow these instructions.](./CLIBuild.md)**
 
@@ -43,7 +43,7 @@ Each build method has its own troubleshooting section:
 * **Browser build** from a computer or an iPhone: [Browser build troubleshooting](#aaps-ci-troubleshooting)
 * **Android Studio**: [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
 
-Lost your keystore or its password? See [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+Lost your keystore or its password? 请参见[使用新的密钥库重新安装 AAPS](#reinstall-aaps)。
 
 If the app is built but does not install on your phone, see [Transferring and installing AAPS](TransferringAndInstallingAaps.md).
 
