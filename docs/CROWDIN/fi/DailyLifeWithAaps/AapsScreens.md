@@ -52,7 +52,7 @@ Next to the BG circle, an icon shows the running mode of the loop (from top to b
 
 Press the icon to open the Loop dialog. The dialog's content depends on the current state:
 
-* While the loop is **running** (closed, open or LGS), you can switch the running mode (Closed Loop, Low Glucose Suspend, Open Loop or Disable loop), **suspend** the loop or **disconnect** the pump for a chosen duration.
+* Kun loop on **käynnissä** (closed, open tai LGS), voit vaihtaa käyttötilaa (Closed Loop, Low Glucose Suspend, Open Loop tai Poista loop käytöstä), **keskeyttää** loopin tai **irrottaa** pumpun valitsemaksesi ajaksi.
 * While the loop is **disabled**, you can re-enable it by selecting a running mode, or disconnect the pump.
 * Kun loop on **keskeytetty**, voit **jatkaa** sitä, irrottaa pumpun tai pidentää keskeytystä valitsemalla uuden keston kohdasta **Keskeytä loop**.
 * Kun pumppu on **irrotettu**, voit **yhdistää** pumpun uudelleen tai pidentää irrotusta valitsemalla uuden keston kohdasta **Irrota pumppu**.
@@ -103,7 +103,7 @@ Pump disconnected — the remaining time is shown next to the icon. Hoitopainikk
 
 A validation is required after each selection.
 
-```{admonition} Alarm: the pump did not accept the zero temp basal :class: warning While the pump is disconnected, **AAPS** keeps a zero temporary basal on the pump and sets it again if it is missing. If this still fails after 10 minutes, **AAPS** raises an urgent alarm: *"The pump did not accept the zero temp basal. It may still be giving basal insulin. Check the pump."* The alarm repeats every 15 minutes until the zero temporary basal is set or the disconnection ends. If you see it, check your pump: it may be delivering basal insulin although **AAPS** shows it as disconnected.
+```{admonition} Alarm: the pump did not accept the zero temp basal :class: warning While the pump is disconnected, **AAPS** keeps a zero temporary basal on the pump and sets it again if it is missing. Jos tämä ei vieläkään onnistu 10 minuutin kuluttua, **AAPS** antaa kiireellisen hälytyksen: *”Pumppu ei hyväksynyt nollabasaalia. Se saattaa yhä antaa basaali-insuliinia. Tarkista pumppu.”* Hälytys toistuu 15 minuutin välein, kunnes tilapäinen nollabasaali on asetettu tai irrotus päättyy. If you see it, check your pump: it may be delivering basal insulin although **AAPS** shows it as disconnected.
 
     <br />Huomaa: tarjolla olevat tilat riippuvat siitä, miten pitkälle olet edennyt [tehtävissä](../SettingUpAaps/CompletingTheObjectives.md) — Closed Loop ja LGS tulevat käyttöön vasta, kun suoritat niitä.
     
@@ -120,7 +120,7 @@ A validation is required after each selection.
     
       ![Kaksinkertaiset verensokeritiedot: LGS-loop-kuvake ja verensokerilähteen pikakuvake punaisella varoitusmerkillä](../images/bg_warn_red.png)
     
-    Paina loop-kuvaketta: yläreunan **Rajoitukset**-kortti kertoo syyn: "BgQualityCheck: LGS mode due to doubled values in BG source" (LGS-tila verensokerilähteen kaksinkertaisten arvojen vuoksi).
+    Paina loop-kuvaketta: yläreunan **Rajoitukset**-kortti kertoo syyn: ”BgQualityCheck: LGS-tila verensokerilähteen kaksoisarvojen vuoksi”.
     
       ![Running mode dialog: LGS due to doubled values](../images/main/bg_doubled_constraint.png)
     
@@ -202,11 +202,11 @@ If **AAPS** detects resistance or sensitivity, the target will change from what 
 
 ![IOB, COB, basal and sensitivity](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **Syringe**: insulin on board (IOB) - amount of active insulin inside your body  
+1. **Ruisku**: insulin on board (IOB) - amount of active insulin inside your body  
     The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
     * IOB may be negative if there have recently been periods of reduced basal.
     * Press the chip to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
-2. **Grain**: [carbs on board (COB)](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before
+2. **Vilja**: [aktiiviset hiilihydraatit (COB)](../DailyLifeWithAaps/CobCalculation.md) – aiemmin syömäsi hiilihydraatit, jotka eivät ole vielä imeytyneet
 3. The teal button on the right reflects the **current basal delivery**: a flat line when the profile basal is running, a changed icon while a temporary basal rate is active
 4. The **percentage row** shows the current sensitivity ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). When the loop changes your ISF, the row also shows the profile ISF, an arrow and the ISF the loop uses now, for example "80% 2.0 ↗ 2.5". Press it to see the Autosens value and the effective ISF (second dialog in the picture). If the loop works with a different value than the last Autosens result (for example because a temp target changes your sensitivity), the dialog also shows that value as **Autosens in algorithm**. When Autosens is off, the loop keeps your profile ISF and no effective ISF is shown.
 
@@ -288,7 +288,7 @@ This information is also shown on this graph :
 * Loop status: color band at the top of the graph when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus (in the screenshot: purple, then yellow). Näiden muutosten historia on luettelossa [Käyttötila](#AapsScreens-running-mode)
 * [SMBs](#Open-APS-features-super-micro-bolus-smb) are not drawn on the BG graph (there would be one every few minutes): they are shown on the [IOB graph](#aaps-screens-iob).
 
-Tap a **BG check** in the graph to see its value, and its note if you wrote one.
+Napauta kuvaajassa **Verensokerin mittaus** -merkintää nähdäksesi sen arvon ja muistiinpanon, jos kirjoitit sellaisen.
 
 (aaps-screens-graph-press-and-hold)=
 
@@ -414,7 +414,7 @@ Valitse painikkeet (chips), jotka vastaavat tietoja, jotka haluat nähdä täss�
 
 Voit luoda uuden kuvaajan painamalla viimeisen kuvaajan alla olevaa **Lisää kuvaaja** -painiketta ja valitsemalla sen painikkeet samalla tavalla:
 
-![Add graph](../images/main/graph_add.png)
+![Lisää kuvaaja](../images/main/graph_add.png)
 
 Uusi kuvaaja lisätään muiden alle — tässä toinen lisäkuvaaja, jossa **HERK%** ja **POIK**:
 
@@ -506,7 +506,7 @@ While the pump is **disconnected**, the treatment buttons stay in the toolbar, f
 
 To give a certain amount of insulin without using the [bolus calculator](#aaps-screens-bolus-wizard).
 
-Kun otat käyttöön **Aloita Ateria pian -TT** -asetuksen, voit käynnistää automaattisesti [”Eating soon” -tilapäisen tavoitteen](#TempTargets-eating-soon-temp-target).
+Kun otat käyttöön **Aloita Ateria pian -TT** -asetuksen, voit käynnistää automaattisesti [”Ateria pian” -tilapäisen tavoitteen](#TempTargets-eating-soon-temp-target).
 
 Jos et halua antaa bolusta pumpulla vaan kirjata insuliinimäärän (esim. kynällä annetun insuliinin), ota käyttöön ”**Bolus vain kirjataan (pumppu ei annostele sitä)**”. Lisärivi **Aika**, jonka arvo on **Nyt**, antaa sinun kirjata aiemmin pistetyn insuliinin: muuta sitä painikkeilla **-** / **+** tai napauta nuolta kirjoittaaksesi minuutit tai valitaksesi päivämäärän ja kellonajan.
 
@@ -548,7 +548,7 @@ The bottom navigation bar gives access to:
     
     ![Hoidot-paneeli](../images/v4/Screens/treatments_sheet.png)
 
-* **Tilanteet** — näkyy vain, jos sinulla on vähintään yksi [tilanne](../DailyLifeWithAaps/Scenes.md) tai **Automaatio**-sääntö, joka on merkitty **Käyttäjän toiminto** -toiminnoksi. It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. Paneelin yläreunan **kynä** avaa kohdan **Hallinta → Tilanteet**.
+* **Tilanteet** — näkyy vain, jos sinulla on vähintään yksi [tilanne](../DailyLifeWithAaps/Scenes.md) tai **Automaatio**-sääntö, joka on merkitty **Käyttäjän toiminto** -toiminnoksi. Se avaa paneelin, josta voit käynnistää ne; kohdat, joita ei voi käynnistää juuri nyt, näkyvät himmennettyinä, ja syy kerrotaan. Paneelin yläreunan **kynä** avaa kohdan **Hallinta → Tilanteet**.
 
 * **Hallinta** — keskus kaikelle, mitä hallinnoit **AAPS**:ssä: Profiili, Insuliiniasetukset, Tilapäinen tavoite, Pikalaskuri, Tilanteet, Automaatio, Ruoka, Pistokohtien kierto, Pumppu ja Valtuutetut clientit. Below them are device and basal actions such as Sensor Insert and Temp Basal. Jotkin kohdat näkyvät vain, kun ne koskevat kokoonpanoasi — esimerkiksi Esitäyttö/täyttö ja pariston vaihto riippuvat pumpustasi, ja Tilapäinen basaali, Jatkettu bolus sekä Careportal-merkinnät on piilotettu [yksinkertaisessa tilassa](#preferences-simple-mode):
     
@@ -598,7 +598,7 @@ The icon row below the header shows which inputs enter the calculation (BG, tren
 
 ### Section J - Entry fields
 
-Kirjoita **Hiilihydraatit**-kenttään arviosi niiden hiilihydraattien määrästä **grammoina**, joille haluat antaa bolusta. Kentän alla olevilla **+**-painikkeilla voit lisätä hiilihydraatteja nopeasti. **AAPS** only works with grams: if you count in bread units or exchanges (*e.g.* DAFNE "CHO" exchanges), convert them to grams before entering them. See the [note about bread units](#your-aaps-profile-insulin-to-carbs-ratio) on the profile page.
+Kirjoita **Hiilihydraatit**-kenttään arviosi niiden hiilihydraattien määrästä **grammoina**, joille haluat antaa bolusta. Kentän alla olevilla **+**-painikkeilla voit lisätä hiilihydraatteja nopeasti. **AAPS** toimii vain grammoilla: jos lasket leipäyksikköinä tai vaihtoyksikköinä (*esim.* DAFNE-menetelmän ”CHO”-yksiköt), muunna ne grammoiksi ennen syöttämistä. See the [note about bread units](#your-aaps-profile-insulin-to-carbs-ratio) on the profile page.
 
 #### Carbs type: bread, cake or pizza
 
@@ -620,11 +620,11 @@ Napauta mitä tahansa kohtaa **Profiili**-rivillä avataksesi profiiliesi luette
 
 ![Set alarm for future carbs](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-The reminder starts when the bolus has been delivered. Sen ollessa käynnissä päänäytön **Aika syödä** -palkki laskee aikaa alaspäin, ja siinä ovat painikkeet **Lopeta** ja **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Hälytysnäytössä on **Hiljennä hälytys** (näyttö pysyy auki) ja **Hiljennä ja sulje** -painikkeiden lisäksi **+5 min**, joka aloittaa uuden viiden minuutin odotuksen. Kun muistutus on soinut, palkissa lukee *Aika on kulunut*, ja siinä ovat **+5 min** ja **Hylkää**. **Hiljennä ja sulje** poistaa myös palkin. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
+The reminder starts when the bolus has been delivered. Sen ollessa käynnissä päänäytön **Aika syödä** -palkki laskee aikaa alaspäin, ja siinä ovat painikkeet **Lopeta** ja **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Hälytysnäytössä on **Hiljennä hälytys** (näyttö pysyy auki) ja **Hiljennä ja sulje** -painikkeiden lisäksi **+5 min**, joka aloittaa uuden viiden minuutin odotuksen. Kun muistutus on soinut, palkissa lukee *Aika on kulunut*, ja siinä ovat **+5 min** ja **Hylkää**. **Hiljennä ja sulje** poistaa myös palkin. Kun muistutus on käynnissä, puhelimen ilmoitus kertoo, milloin muistutus soi, esimerkiksi *Soi klo 19.25*, ja näyttää jäljellä olevan ajan otsikossaan; kello ei näytä tätä ilmoitusta toiseen kertaan. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). Muistutus ei luo ajastinta puhelimesi kellosovellukseen. Jos Android ei anna **AAPS**:n asettaa hälytyksiä, laskuri pyytää sinua sallimaan **AAPS**:lle *Hälytykset ja muistutukset* -oikeuden Androidin asetuksissa. The bell is not offered for a carb time in the past.
 
 ![The Time to eat bar on the main screen, with +5 min and Stop](../images/main/main_eat_reminder_bar.png)
 
-![The Time to eat alarm screen: +5 min, Silence alarm, Silence and close](../images/main/eat_reminder_alarm.png)
+![Aika syödä -hälytysnäyttö: +5 min, Hiljennä hälytys, Hiljennä ja sulje](../images/main/eat_reminder_alarm.png)
 
 **VS**-kentässä on tavallisesti valmiina CGM:si viimeisin lukema. If you don't have a working CGM then it will be blank. Kun lukema on tuore, **VS**-rivi pysyy suljettuna. The field follows new readings while the wizard is open, until you change it yourself.
 
@@ -634,7 +634,7 @@ Good to know:
 
 * If the calculated bolus is above your **[Maximum bolus](#Preferences-maximum-bolus)**, it is reduced to the max bolus, and the confirmation shows the warning "Bolus constraint applied". [Pikalaskuri](../DailyLifeWithAaps/QuickWizards.md) sen sijaan hylätään.
 * Kun bolus vain kirjataan (esimerkiksi pumpun ollessa irrotettuna), varoitus ”**Bolus vain kirjataan (pumppu ei annostele sitä)**” pysyy valintaikkunan yläreunassa myös vierittäessäsi.
-* A bolus you give by hand has priority over an [SMB](#Open-APS-features-super-micro-bolus-smb) that is waiting to be delivered: the SMB is dropped and the loop calculates again. If an SMB is being delivered right now, your bolus is refused with the message "An SMB is being delivered right now. Try again when it has finished." No insulin is given, and carbs entered with that bolus are not saved: wait a moment and enter them again.
+* A bolus you give by hand has priority over an [SMB](#Open-APS-features-super-micro-bolus-smb) that is waiting to be delivered: the SMB is dropped and the loop calculates again. Jos SMB:tä annostellaan juuri nyt, bolus hylätään viestillä ”SMB:tä annostellaan juuri nyt. Yritä uudelleen, kun se on valmis.” Insuliinia ei anneta, eikä boluksen kanssa syötettyjä hiilihydraatteja tallenneta: odota hetki ja syötä ne uudelleen.
 
 (AapsScreens-wrong-cob-detection)=
 
@@ -664,7 +664,7 @@ Voit kirjata ne päänäytön laajennetusta tilapaneelista, **Hallinta**-paneeli
 
 ![Sensor Insert dialog](../images/dialogs/sensor_insert.png)
 
-![Pump Battery Change dialog](../images/dialogs/pump_battery_change.png) Exercise, announcement, question and note entries reflect the Nightscout careportal and are special forms of notes.
+![Pumpun pariston vaihto -valintaikkuna](../images/dialogs/pump_battery_change.png) Exercise, announcement, question and note entries reflect the Nightscout careportal and are special forms of notes.
 
 Vieritä **Hallinta**-paneelissa alas ja paina **Careportal** näyttääksesi nämä merkinnät: **Verensokerin mittaus**, **Muistiinpano**, **Liikunta**, **Kysymys** ja **Tiedote**.
 
@@ -769,7 +769,7 @@ Allows you to ride back in **AAPS** history. See the dedicated page [Reviewing y
 
 Avaa **valikko** (☰) ja valitse **Tilastot**.
 
-Gives you statistics about your Total Daily Dose, Time In Range, your glucose profile over the day (AGP) and your insulin cycle pattern, on four tabs. See the dedicated page [Reviewing your data > Statistics](#reviewing-statistics).
+Näyttää neljällä välilehdellä tilastot päivän kokonaisinsuliiniannoksesta (TDD), ajasta tavoitealueella (TIR), glukoosiprofiilistasi vuorokauden aikana (AGP) ja insuliinikiertojesi mallista. See the dedicated page [Reviewing your data > Statistics](#reviewing-statistics).
 
 (aaps-screens-profile-helper)=
 
