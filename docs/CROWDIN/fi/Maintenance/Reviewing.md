@@ -27,7 +27,7 @@ Avaa ne avaamalla **valikko** (☰) ja valitsemalla **Tilastot**.
 **Tilastot**-näkymässä on neljä välilehteä: **Insuliini**, **Aika tavoitealueella**, **Glukoosi** ja **Kierto**. Tap a tab, or swipe left or right to move between them.
 
 (reviewing-tdd)=
-### Insulin tab: Total Daily Dose
+### Insuliini-välilehti: Päivän kokonaisinsuliiniannos
 
 **Päivän kokonaisinsuliiniannos** -kortti näyttää yhden rivin kultakin edelliseltä päivältä (enintään viikon ajalta), jolta **AAPS**:llä on insuliinitietoja, sitten niiden keskiarvon (**Keskiarvo**) ja sitten tähänastisen päivän (**Tänään**). Heti **AAPS**:n asentamisen jälkeen näkyy vain **Tänään**. The columns are:
 
@@ -44,7 +44,7 @@ The **TDD** is your bolus plus basal insulin per day. Some doctors use - especia
 
 Like most rules of thumb, this is of limited real validity. Your diabetes may vary!
 
-### Time in Range tab
+### Aika tavoitealueella -välilehti
 
 Time In Range (**TIR**): 70-180 mg/dL or 3.9-10 mmol/L.
 
@@ -67,14 +67,14 @@ HbA1c: the estimate of the resulting glycated hemoglobin, based on the average o
 ![Statistics](../images/Maintenance/statistics4.png)
 
 (reviewing-statistics-agp)=
-### Glucose tab: Ambulatory Glucose Profile (AGP)
+### Glukoosi-välilehti: Ambulatorinen glukoosiprofiili (AGP)
 
 **Ambulatorinen glukoosiprofiili** (**AGP**) näyttää, miten glukoosiarvosi tavallisesti vaihtelevat päivän aikana. Valitse ajanjakso yläreunan painikkeilla: **Tänään**, **24 h**, **7 pv**, **30 pv** tai **90 pv**.
 
 - **The chart**: one day from midnight to midnight. Viiva on mediaani (**Mediaani**): puolet lukemistasi kyseisellä tunnilla oli pienempiä ja puolet suurempia. Around it, one band holds the middle half of your readings (**25–75%**) and a wider band most of them (**10–90%**). A narrow band means your glucose is similar from day to day at that hour. Katkoviivat merkitsevät arvoja **ALARAJA**, 140 mg/dL (7,8 mmol/L) ja **YLÄRAJA**.
 - **Glukoositasapainon yhteenveto**: aika tavoitealueellasi, tiukalla tavoitealueella (70–140 mg/dL tai 3,9–7,8 mmol/L), tavoitealueen yläpuolella ja alapuolella, sitten glukoosisi keskiarvo (**Keskiarvo**) ja mediaani (**Mediaani**). Tavoitealueesi on asetuksissa [Näytettävä alue](#Preferences-range-for-visualization) määritetty **ALARAJA** ja **YLÄRAJA**.
 - **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Like the HbA1c above, they might not match your blood HbA1c tests.
-- **SD** (standard deviation) and **CV** (coefficient of variation): how much your glucose varies. A lower value means steadier glucose.
+- **SD** (keskihajonta) ja **CV** (variaatiokerroin): kuinka paljon glukoosisi vaihtelee. A lower value means steadier glucose.
 - **Päivät**: kuinka monen päivän CGM-tietoja käytettiin.
 
 ![Tilastot: Glukoosi-välilehti ja AGP-kuvaaja](../images/Maintenance/statistics_agp.png) ![Tilastot: Glukoositasapainon yhteenveto ja glukoosimittarit](../images/Maintenance/statistics_agp2.png)
@@ -83,14 +83,14 @@ Below the AGP, the **Glucose Pentagon (CGP)** card draws five measures of your l
 
 ![Tilastot: Glukoosiviisikulmio](../images/Maintenance/statistics_cgp.png)
 
-### Cycle tab: TDD Cycle Pattern
+### Kierto-välilehti: TDD-jaksokuvio
 
-**TDD Cycle Pattern** overlays your daily insulin totals in 28-day cycles, to help you spot recurring patterns. Jokainen sykli piirretään viivana (**Yksittäiset kierrot**) yhdessä niiden keskiarvon kanssa.
+**TDD-jaksokuvio** näyttää päivittäiset insuliinin kokonaismääräsi päällekkäin 28 päivän jaksoissa, jotta huomaat toistuvat mallit. Jokainen sykli piirretään viivana (**Yksittäiset kierrot**) yhdessä niiden keskiarvon kanssa.
 
 - **Raaka TDD** / **Puhdistettu TDD**: valitse päivän kokonaisinsuliiniannos sellaisenaan kuin se annosteltiin tai TDD, josta on vähennetty hiilihydraateille annettu insuliini.
 - **Kierron siirtymä**: siirtää syklin alkua (0–27 päivää).
 
-![Statistics: the Cycle tab with the TDD Cycle Pattern](../images/Maintenance/statistics_cycle.png)
+![Tilastot: Kierto-välilehti ja TDD-jaksokuvio](../images/Maintenance/statistics_cycle.png)
 
 At least 56 days of data (2 cycles) are needed. Jos tietoja on vähemmän, kortti näyttää viestin **Ei tarpeeksi tietoja (2 kiertoon tarvitaan vähintään 56 päivää)**. Kuvio lasketaan vasta, kun avaat **Kierto**-välilehden, koska se lukee 168 päivän tiedot.
 
@@ -99,7 +99,7 @@ At least 56 days of data (2 cycles) are needed. Jos tietoja on vähemmän, kortt
 
 Avaa päänäkymän vasemman yläkulman **valikko** (☰) ja valitse **Hoitohistoria**. In this view, you can view and alter the history of the following treatments, each on its own tab (swipe the tab row to see all of them):
 
-* Carbs and bolus
+* Hiilihydraatit ja bolus
 * [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
 * Temp basal
 * [Temporary target](../DailyLifeWithAaps/TempTargets.md)
@@ -114,7 +114,7 @@ At the end of each line, small icons show where the data comes from or has been 
 * **Trash can** icon: the entry has been deleted (it is shown only when you display deleted entries with the **eye** icon at the top right)
 
 (screens-bolus-carbs)=
-### Carbs and bolus
+### Hiilihydraatit ja bolus
 
 ![Carbs & bolus](../images/Maintenance/TreatmentsView1.png)
 
@@ -176,9 +176,9 @@ Voit kopioida **profiilin vaihdon** rivillä **2** näkyvällä **Kloonaa**-pain
 This tab shows all notes and careportal entries recorded in Nightscout.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
-### Running mode
+### Käyttötila
 
-![Running mode](../images/Maintenance/TreatmentsView6.png)
+![Käyttötila](../images/Maintenance/TreatmentsView6.png)
 
 This tab shows the history of [loop status](#AapsScreens-loop-status) changes: open, closed, LGS, suspend, disconnect.
 
