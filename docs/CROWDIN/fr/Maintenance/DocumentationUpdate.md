@@ -38,7 +38,7 @@ tocdepth: 1
 
 ## Janvier 2025
 
-- [3.4](#version3400) release and documentation update roll-up (Wizard, Computer build versions, Config Builder)
+- Version [3.4](#version3400) et regroupement des mises à jour de la documentation (Assistant, versions de la compilation sur ordinateur, Configuration)
 - Mise à jour de la liste des MGC. Dexcom G5, Tomato et Glimp supprimés.
 - [Interface de rotation du site](#Aapsscreens-site-rotation)
 - [Mode de fonctionnement](#AapsScreens-running-mode)
