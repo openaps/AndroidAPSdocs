@@ -25,7 +25,7 @@ Section **2) Build the app** explains why you need to build the **AAPS** app you
 
 Section **3) Setting up the reporting server** covers choosing and [setting up your reporting server](./SettingUpAaps/SettingUpTheReportingServer.md) (Nightscout or Tidepool) so you can review and share your data.
 
-Section **4) [Configure AAPS](./SettingUpAaps/SetupWizard.md)** covers setting up the **AAPS** app using the setup Wizard, linking it with your CGM app and either a real or virtual insulin pump, as well as linking **AAPS** to your reporting server. You are then introduced to everything **AAPS** can do, through a safe, carefully paced, step-by-step process. This makes sure that you (or your child) are thoroughly familiar and comfortable navigating all the different levels and menu configurations before moving on to the next phase, commonly called the next "Objective". You keep progressing this way until you have enough experience to begin using the more advanced options in the app. These Objectives are specially designed in such a way that will gradually unlock more possibilities of **AAPS** and switch from Open Loop to Closed Loop.
+Osio **4) [AAPS:n määrittäminen](./SettingUpAaps/SetupWizard.md)** käsittelee **AAPS**-sovelluksen käyttöönottoa ohjatun käyttöönoton avulla, sen yhdistämistä CGM-sovellukseesi ja joko oikeaan tai virtuaaliseen insuliinipumppuun sekä **AAPS**:n yhdistämistä raportointipalvelimeesi. You are then introduced to everything **AAPS** can do, through a safe, carefully paced, step-by-step process. Näin varmistetaan, että sinä (tai lapsesi) tunnet hyvin kaikki eri tasot ja valikkoasetukset ja osaat käyttää niitä varmasti, ennen kuin siirryt seuraavaan vaiheeseen, jota kutsutaan yleisesti seuraavaksi ”tehtäväksi”. You keep progressing this way until you have enough experience to begin using the more advanced options in the app. Nämä tehtävät on suunniteltu niin, että ne avaavat vähitellen lisää **AAPS**:n mahdollisuuksia ja siirtävät sinut Open Loopista Closed Loopiin.
 
 Section **5) [Daily life with AAPS](./DailyLifeWithAaps/AapsScreens.md)** covers key **AAPS** features, to help you use (and customize) **AAPS**. This includes understanding the screens, carbs-on-board, sensitivity, DynamicISF, profile switching, temp targets, extended carbs (or eCarbs), automations, and [reviewing your data](./Maintenance/Reviewing.md) in the history browser and statistics. It also covers frequent topics like how to manage different types of meals, how to deal with cannula and sensor changes, smartphone updates, daylight saving changes, [traveling with AAPS](DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md), and sports. Common questions and answers are located within the troubleshooting section.
 
@@ -49,7 +49,7 @@ Section **12) Resources**, contains archived or additional documentation, includ
 
 ```{admonition} SAFETY NOTICE
 :class: danger
-The safety of **AAPS** relies on the safety features of your hardware (phone, pump, CGM). Only use a fully functioning FDA/CE approved insulin pump and CGM. Do not use broken, modified or self-built insulin pumps or CGM receivers. Only use original consumable supplies (inserters, cannulas and insulin reservoirs) approved by the manufacturer for use with your pump and CGM. Using untested or modified supplies can cause inaccuracy and insulin dosing errors, resulting in significant risk to the user. 
+The safety of **AAPS** relies on the safety features of your hardware (phone, pump, CGM). Only use a fully functioning FDA/CE approved insulin pump and CGM. Do not use broken, modified or self-built insulin pumps or CGM receivers. Käytä vain alkuperäisiä kulutustarvikkeita (asettimia, kanyyleja ja insuliinisäiliöitä), jotka valmistaja on hyväksynyt käytettäväksi pumppusi ja CGM:si kanssa. Using untested or modified supplies can cause inaccuracy and insulin dosing errors, resulting in significant risk to the user. 
 
 Do not use **AAPS** if you take SGLT-2 inhibitors (gliflozins), as they lower blood sugar levels. You increase the risk of diabetic ketoacidosis (DKA) due to reduced insulin delivery and hypoglycemia due to lowered blood sugar levels. 
 ```
@@ -107,38 +107,38 @@ Setting up the reporting server <./SettingUpAaps/SettingUpTheReportingServer.md>
 - Tidepool <./SettingUpAaps/Tidepool.md>
 ```
 ```{toctree}
-:caption: 4) Configure AAPS
+:caption: 4) AAPS:n määrittäminen
 
-Setup Wizard <./SettingUpAaps/SetupWizard.md>
-Your AAPS Profile <./SettingUpAaps/YourAapsProfile.md>
-Change AAPS configuration <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Configuration (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Settings <./SettingUpAaps/Preferences.md>
-Completing the objectives <./SettingUpAaps/CompletingTheObjectives.md>
+Ohjattu käyttöönotto <./SettingUpAaps/SetupWizard.md>
+AAPS-profiilisi <./SettingUpAaps/YourAapsProfile.md>
+AAPS:n kokoonpanon muuttaminen <./SettingUpAaps/ChangeAapsConfiguration.md>
+- Kokoonpano (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
+- Asetukset <./SettingUpAaps/Preferences.md>
+Tehtävien suorittaminen <./SettingUpAaps/CompletingTheObjectives.md>
 ```
 
 ```{toctree}
-:caption: 5) Daily Life with AAPS
+:caption: 5) Arki AAPS:n kanssa
 
-AAPS Screens <./DailyLifeWithAaps/AapsScreens.md>
-Key AAPS Features <./DailyLifeWithAaps/KeyAapsFeatures.md>
-COB calculation <./DailyLifeWithAaps/CobCalculation.md>
-Sensitivity detection <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
+AAPS:n näkymät <./DailyLifeWithAaps/AapsScreens.md>
+AAPS:n tärkeimmät ominaisuudet <./DailyLifeWithAaps/KeyAapsFeatures.md>
+COB-laskenta <./DailyLifeWithAaps/CobCalculation.md>
+Herkkyyden tunnistus <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
 Dynamic ISF <./DailyLifeWithAaps/DynamicISF.md>
-Profile Switch & Profile Percentage <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-Temp-Targets <./DailyLifeWithAaps/TempTargets.md>
-Extended carbs <./DailyLifeWithAaps/ExtendedCarbs.md>
-QuickWizards <./DailyLifeWithAaps/QuickWizards.md>
-Scenes <./DailyLifeWithAaps/Scenes.md>
-Automations <./DailyLifeWithAaps/Automations.md>
-QuickLaunch toolbar <./DailyLifeWithAaps/QuickLaunch.md>
-Home screen widgets <./DailyLifeWithAaps/Widgets.md>
-Food database <./DailyLifeWithAaps/Food.md>
-Global search <./DailyLifeWithAaps/GlobalSearch.md>
-Reviewing your data <./Maintenance/Reviewing.md>
-AAPS for children <./DailyLifeWithAaps/AapsForChildren.md>
-Pumps and cannulas <./DailyLifeWithAaps/PumpsAndCannulas.md>
-Timezone traveling & Daylight Saving Time <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
+Profiilin vaihto ja profiilin prosenttiosuus <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
+Tilapäiset tavoitteet <./DailyLifeWithAaps/TempTargets.md>
+Jatketut hiilihydraatit (eCarbs) <./DailyLifeWithAaps/ExtendedCarbs.md>
+Pikalaskurit <./DailyLifeWithAaps/QuickWizards.md>
+Tilanteet <./DailyLifeWithAaps/Scenes.md>
+Automaatiot <./DailyLifeWithAaps/Automations.md>
+Pikatoimintopalkki <./DailyLifeWithAaps/QuickLaunch.md>
+Aloitusnäytön widgetit <./DailyLifeWithAaps/Widgets.md>
+Ruokatietokanta <./DailyLifeWithAaps/Food.md>
+Yleinen haku <./DailyLifeWithAaps/GlobalSearch.md>
+Tietojesi tarkastelu <./Maintenance/Reviewing.md>
+AAPS lapsille <./DailyLifeWithAaps/AapsForChildren.md>
+Pumput ja kanyylit <./DailyLifeWithAaps/PumpsAndCannulas.md>
+Aikavyöhykkeet matkoilla ja kesäaika <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
 
 ```
 
