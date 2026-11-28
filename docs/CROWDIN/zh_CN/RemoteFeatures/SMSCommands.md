@@ -4,34 +4,34 @@
 :depth: 2
 ```
 
-Most remote adjustments (temp targets, carbs, profile switches and, once the client is paired, boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). SMS commands remain an alternative that works without internet, and the only remote option if you use an iPhone as a follower and do not have **AAPSClient** yet.
+大多数远程调整（临时目标、碳水化合物、配置文件切换，以及客户端配对后的大剂量）都可以在联网的 Android 手机上使用 [**AAPSClient** 应用](../RemoteFeatures/RemoteMonitoring.md)完成，参见[主机 ↔ 客户端控制](#client-master-control)（iPhone 版的 **AAPSClient** 正在开发中，参见 [AAPSClient](AapsClient.md)）。短信指令仍然是一种不需要网络的替代方式；如果您用 iPhone 作为关注者手机，并且还没有 **AAPSClient**，它也是唯一的远程方式。
 
 **SMS命令真的很有用：**
 1. 用于日常远程控制
 
-2. If you want to remotely bolus insulin without a paired **AAPSClient**
+2. 如果您想在没有已配对的 **AAPSClient** 的情况下远程输注胰岛素大剂量
 
 3. 在互联网接收不良的区域，文本消息能够传输，但数据/互联网电话接收受限。这在前往偏远地区（如露营、滑雪）时非常有用。
 
-4. If your other method of remote control (**AAPSClient**) is temporarily not working
+4. 如果您的其他远程控制方式（**AAPSClient**）暂时无法使用
 
 ## 安全第一
 
-如果您在**AAPS**中启用了**短信通信器**，请考虑到用于发送远程指令的手机可能会被盗，或者被其他人使用。请始终至少使用PIN码锁定您的手机。强烈推荐使用强密码和/或生物识别锁定，并确保这与APK主密码（导出**AAPS**设置所需的密码）不同。
+如果您在**AAPS**中启用了**短信通讯器**，请考虑到用于发送远程指令的手机可能会被盗，或者被其他人使用。请始终至少使用PIN码锁定您的手机。强烈推荐使用强密码和/或生物识别锁定，并确保这与APK主密码（导出**AAPS**设置所需的密码）不同。
 
-此外，建议允许[第二个电话号码](#SMSCommands-authorized-phone-numbers)用于短信指令。这样，如果您的主远程手机被盗，您可以使用第二个号码[禁用](#SMSCommands-other)短信通信器。
+此外，建议允许[第二个电话号码](#SMSCommands-authorized-phone-numbers)用于短信指令。这样，如果您的主远程手机被盗，您可以使用第二个号码[禁用](#SMSCommands-other)短信通讯器。
 
 The default minimum time delay between bolus commands is 15 minutes, counted from the moment the pump accepts a bolus. 出于安全考虑，您必须至少添加两个授权电话号码才能将此时间间隔缩短。如果您在上次大剂量注射后的15分钟内再次尝试远程大剂量注射，您将收到响应“远程大剂量注射不可用。请稍后再试”。
 
-AAPS还会通过短信通知您，远程指令（如大剂量注射或配置切换）是否已执行。建议至少设置两个不同的电话号码来接收确认短信，以防其中一个接收手机被盗。
+AAPS还会通过短信通知您，远程指令（如大剂量注射或配置文件切换）是否已执行。建议至少设置两个不同的电话号码来接收确认短信，以防其中一个接收手机被盗。
 
 **If you bolus through SMS Commands, you must enter carbs separately (second SMS, AAPSClient...)!** If you fail to do so, the IOB would be correct with too low COB, potentially leading to not performed correction bolus as **AAPS** assumes that you have too much active insulin.
 
 对于敏感指令，必须使用带有基于时间的一次性密码的身份验证器应用程序来提高安全性。
 
-如果您想移除某个照护者手机发送短信指令的能力，请在**AAPS**中使用紧急按钮“[重置身份验证器](#sms-commands-authenticator-setup)”或发送短信指令“[SMS停止](#SMSCommands-other)”。通过重置身份验证器，您将使所有照护者的手机无效。您需要重新设置它们。
+如果您想移除某个照护者手机发送短信指令的能力，请在 **AAPS** 中使用紧急按钮“[重置身份验证器](#sms-commands-authenticator-setup)”，或发送短信指令“[SMS stop](#SMSCommands-other)”。通过重置身份验证器，您将使所有照护者的手机无效。您需要重新设置它们。
 
-## 短信指令使用
+## 设置短信指令
 
 ```{contents} The overall process is as follows
 :depth: 1
@@ -59,10 +59,10 @@ AAPS还会通过短信通知您，远程指令（如大剂量注射或配置切�
 
 ```{admonition} "App was denied access to SMS"
 :class: tip
-Android can block the **SMS** permission for apps that were not installed from an app store, like **AAPS**. If you see this message when you grant the **SMS** permission, open the phone's **Settings > Apps > AAPS**, tap the **⋮** menu (top right) and select **Allow restricted settings**. Then grant the **SMS** permission again.
+对于不是从应用商店安装的应用（例如 **AAPS**），Android 可能会阻止 **短信** 权限。如果您在授予 **短信** 权限时看到这条消息，请打开手机的 **设置 > 应用 > AAPS**，点击右上角的 **⋮** 菜单，然后选择 **允许受限制的设置**。然后再次授予 **短信** 权限。
 ```
 
-![App was denied access to SMS](../images/remote_control_and_following/sms_permission_restricted.png)
+![应用被拒绝访问短信](../images/remote_control_and_following/sms_permission_restricted.png)
 
 ### 日期时间同步
 
@@ -76,13 +76,13 @@ Android can block the **SMS** permission for apps that were not installed from a
 
 ### AAPS设置
 
-Now that the phone settings have been checked, in the **AAPS** app itself, go to [**Configuration** → **Communication**](../SettingUpAaps/ConfigBuilder.md) and enable the **SMS Communicator** plugin.
+检查完手机设置后，在 **AAPS** 应用中进入 [**配置** → **通讯**](../SettingUpAaps/ConfigBuilder.md)，然后启用 **SMS短信通讯器** 插件。
 
-Open the **SMS Communicator** settings.
+打开 **SMS短信通讯器** 的设置。
 
-Enable **Allow remote commands via SMS**. The **Additional mandatory PIN at token end** and **Authenticator setup** options only appear once this is enabled:
+启用**通过SMS短信允许远程命令**。只有启用此项后，才会出现**验证码末尾强制附加的PIN码**和**身份验证器设置**选项：
 
-![SMS Communicator settings](../images/remote_control_and_following/sms_communicator_settings.png)
+![SMS短信通讯器设置](../images/remote_control_and_following/sms_communicator_settings.png)
 
 (SMSCommands-authorized-phone-numbers)=
 #### 允许的手机号码
@@ -93,15 +93,15 @@ Enable **Allow remote commands via SMS**. The **Additional mandatory PIN at toke
 * 法国手机号码：+33612344567
 * _等等。_
 
-请注意，基于您的位置，号码前的“+”可能需要或不需要。 To determine this, send a sample text which will show the received format on the **SMS Communicator** plugin screen (**Configuration** → **Communication** → **SMS Communicator** → **Open plugin**).
+请注意，基于您的位置，号码前的“+”可能需要或不需要。要确定格式，请发送一条测试短信，**SMS短信通讯器**插件界面会显示收到的格式（**配置** → **通讯** → **SMS短信通讯器** → **打开插件**）。
 
-如果您要添加多个手机号码，请用分号分隔它们，**号码之间不要有空格**（这很重要！）。 Select **OK**:
+如果您要添加多个手机号码，请用分号分隔它们，**号码之间不要有空格**（这很重要！）。选择**确定**：
 
 ![允许的手机号码](../images/remote_control_and_following/sms_allowed_numbers.png)
 
-#### Remote bolus min distance
+#### 远程大剂量最小间隔（时间）
 
-- You can define the minimum delay (in minutes) between two boluses issued via SMS.
+- 您可以设置两次通过短信发出的大剂量之间的最短间隔（以分钟为单位）。
 - 出于安全考虑，您必须至少添加两个授权电话号码才能编辑此值。
 
 #### 验证码末尾强制附加的PIN码
@@ -119,13 +119,13 @@ For a safer PIN, do not use the same digit many times (_e.g._ 111111) or a seque
 
 #### 身份验证器设置
 
-* Tap **Authenticator setup** and follow the step-by-step instructions on the screen.
+* 点击**身份验证器设置**，然后按照屏幕上的步骤说明操作。
 * 在_照护者手机_上打开已安装的身份验证器应用程序，设置新连接，
-* Use the caregiver phone to scan the QR code shown under **Scan code to setup AAPS OTP codes**.
+* 用照护者手机扫描**扫描二维码以安装AAPS随机验证码密钥**下方显示的二维码。
 
 ![Authenticator setup with QR code](../images/remote_control_and_following/sms_authenticator_setup.png)
 
-* Under **Test One-Time-Password**, enter the one-time passcode from the authenticator app on the caregiver phone followed by your PIN in **Code to check**:
+* 在**测试一次性验证码**下，在**验证码检查**中输入照护者手机上身份验证器应用显示的一次性密码，后面接上您的 PIN 码：
 
 Example:
 * 身份验证器应用程序的令牌是457051
@@ -140,7 +140,7 @@ You should now be set up with SMS commands.
 
 Use the **Reset Authenticators** button at the bottom of the **Authenticator setup** screen if you want to remove provisioned authenticators. (By resetting authenticator you make ALL already provisioned authenticators invalid. You will need to set them up again.)
 
-## 设置短信指令
+## 短信指令的使用
 
 ### 使用短信指令的第一步
 
@@ -203,7 +203,7 @@ The *Auth* column in the tables below, indicates whether such a strong authentic
 
 | 指令         | 身份验证 | 功能与*回复*                                                                                                                                                                                                                           |
 | ---------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BG         | 否    | 回复: last BG, delta, IOB (bolus and basal), COB<br/>*Last BG: 5.6 4min ago, Delta: -0,2 mmol, IOB: 0.20U (Bolus: 0.10U Basal: 0.10U)*                                                                                        |
+| BG         | 否    | 回复：最新血糖、增量、IOB（大剂量和基础率）、COB<br/>*Last BG: 5.6 4min ago, Delta: -0,2 mmol, IOB: 0.20U (Bolus: 0.10U Basal: 0.10U)*                                                                                                           |
 | CAL 5.6/90 | 是    | Will calibrate the CGM with a value of 5.6/90<br/>(use the value appropriate to your glucose units)<br/>Works only if properly set-up in **AAPS**.<br/>*Calibration sent. Receiving must be enabled in xDrip+.* |
 
 ### 胰岛素泵
@@ -242,23 +242,23 @@ Some pumps take a temp basal only in percent, others only in U/h. If you use the
 
 Remote bolus is not allowed within 15 min (this value is editable only if 2 phone numbers added) after last bolus command or remote commands! In this case, the response would be *Remote bolus not available. Try again later.* This response is also sent when the pump is currently delivering a bolus.
 
-| 指令                   | 身份验证 | 功能与*回复*                                                                                                                                                           |
-| -------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BOLUS 1.2            | 是    |                                                                                                                                                                   |
-| BOLUS 0.60 MEAL      | 是    | 给予指定的大剂量注射0.60U<br/>**并**设置[即将用餐的临时目标](#TempTargets-eating-soon-temp-target)                                                                                |
-| CARBS 5              | 是    | 输入5g碳水，不包含大剂量                                                                                                                                                     |
-| CARBS 5 17:35/5:35PM | 是    | 在17：30输入5g碳水，<br/>可接受的时间格式取决于<br/>手机上的时间设置（12小时/24小时）。                                                                                                |
-| EXTENDED 2 120       | 是    | To start extended bolus 2U for 120 min.<br/>Only for [compatible pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
-| EXTENDED STOP/CANCEL | 是    | 停止扩展大剂量                                                                                                                                                           |
+| 指令                   | 身份验证 | 功能与*回复*                                                                                                                           |
+| -------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------- |
+| BOLUS 1.2            | 是    |                                                                                                                                   |
+| BOLUS 0.60 MEAL      | 是    | 输注指定的 0.60 U 大剂量<br/>**并且**设置[“马上吃饭”临时目标](#TempTargets-eating-soon-temp-target)                                             |
+| CARBS 5              | 是    | 输入5g碳水，不包含大剂量                                                                                                                     |
+| CARBS 5 17:35/5:35PM | 是    | 在 17:35 录入 5 g 碳水化合物。<br/>可接受的时间格式取决于<br/>手机上的时间设置（12 小时/24 小时）。                                                      |
+| EXTENDED 2 120       | 是    | 开始 2 U 的扩展大剂量，持续 120 分钟。<br/>仅适用于[兼容的泵](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)。 |
+| EXTENDED STOP/CANCEL | 是    | 停止扩展大剂量                                                                                                                           |
 
 ### 配置文件
 
-| 指令             | 身份验证 | 功能与*回复*                                                      |
-| -------------- | ---- | ------------------------------------------------------------ |
-| PROFILE STATUS | 否    | 当前配置和百分比                                                     |
-| PROFILE LIST   | 否    | **AAPS**中的当前配置文件列表，例如：<br/>1. 配置文件1<br/>2. 配置文件2 |
-| PROFILE 1      | 是    | 切换到列表中的配置1。 <br/>使用列表返回的数字，<br/>而不是您保存的配置名称      |
-| PROFILE 2 30   | 是    | 切换到配置2的30%                                                   |
+| 指令             | 身份验证 | 功能与*回复*                                                                         |
+| -------------- | ---- | ------------------------------------------------------------------------------- |
+| PROFILE STATUS | 否    | 当前配置和百分比                                                                        |
+| PROFILE LIST   | 否    | **AAPS**中的当前配置文件列表，例如：<br/>1. 配置文件1<br/>2. 配置文件2                    |
+| PROFILE 1      | 是    | 切换到列表中的配置文件 1。<br/>请使用 **PROFILE LIST** 返回的编号，<br/>而不是您保存时使用的配置文件名称 |
+| PROFILE 2 30   | 是    | 切换到配置2的30%                                                                      |
 
 The percentage must be between 30 and 250 %, as in the app. A value outside this range is refused before you are asked for the authentication code.
 
@@ -273,12 +273,12 @@ The percentage must be between 30 and 250 %, as in the app. A value outside this
 (SMSCommands-other)=
 ### 其他
 
-| 指令               | 身份验证 | 功能与*回复*                                                                                                                                                                                                                                                                |
-| ---------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RESTART          | 是    | Restarts AAPS. Useful if you got issues that normally is resolved with a restart.                                                                                                                                                                                      |
-| SMS DISABLE/STOP | 是    | To disable the SMS Remote Service, reply with the code.<br/>Keep in mind that you'll be able to reactivate it directly<br/>from the **AAPS** master smartphone only.                                                                                       |
-| HELP             | 否    | Returns all functions available for interrogation:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>Send further ***HELP ***FUNCTION****** command to list<br/>all options available in this section. |
-| HELP BOLUS       |      | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                                                                                                   |
+| 指令               | 身份验证 | 功能与*回复*                                                                                                                                                                              |
+| ---------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| RESTART          | 是    | 重启 AAPS。当遇到通常重启就能解决的问题时，这个指令很有用。                                                                                                                                                     |
+| SMS DISABLE/STOP | 是    | To disable the SMS Remote Service, reply with the code.<br/>Keep in mind that you'll be able to reactivate it directly<br/>from the **AAPS** master smartphone only.     |
+| HELP             | 否    | 返回所有可查询的功能：<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>再发送 ***HELP ***FUNCTION****** 指令，可以列出<br/>该部分中所有可用的选项。 |
+| HELP BOLUS       |      | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                 |
 
 (SMSCommands-troubleshooting)=
 ## 故障排除与常见问题
@@ -288,7 +288,7 @@ The percentage must be between 30 and 250 %, as in the app. A value outside this
 :local: true
 ```
 
-### 我们不能通过SMS命令做什么？
+### 我们_不能_用短信指令做什么？
 
 1)  **You cannot set a _temporary_ profile switch** (so for example, setting "profile exercise" for 60 minutes), although you can permanently switch to “profile exercise”. Temporary profile switches can instead be set through **AAPSClient**.
 
@@ -316,7 +316,7 @@ On the caregiver phone and/or **AAPS** phone, try disabling the following option
   - 打开Messages中的特定SMS对话
   - 选择右上角的点状选项
   - 选择“详细信息”
-  - 激活“仅发送SMS和MMS消息” ![禁用RCS作为聊天消息](../images/remote_control_and_following/SMSdisableRCS.png)
+  - 启用“仅发送 SMS 和 MMS 消息” ![禁用RCS作为聊天消息](../images/remote_control_and_following/SMSdisableRCS.png)
 
 ### 执行命令时出错
 
