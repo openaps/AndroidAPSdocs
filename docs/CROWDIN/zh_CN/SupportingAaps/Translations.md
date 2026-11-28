@@ -15,8 +15,9 @@
     ## 应用翻译
     
     (translations-translate-strings-for-AAPS-app)=
-    ### 翻译AAPS应用字符串
-    * 若无特定字符串偏好，直接点击"全部翻译"按钮即可开始。系统将显示待翻译的字符串。
+    ### 翻译 AAPS 应用字符串
+    
+    * 如果您对要翻译的字符串没有偏好，直接点击“全部翻译”（Translate All）按钮即可开始。系统将显示待翻译的字符串。
     
        ![Click translate all](../images/translations-click-translate-all.png)
     
@@ -24,13 +25,14 @@
     
        ![Click strings.xml](../images/translations-click-strings.png)
     
-    * 在左侧翻译句子：添加新译文或编辑现有建议
+    * 在左侧翻译句子：添加新的译文，或使用并编辑建议
     
        ![Translation app](../images/translations-translate.png)
     
-    ### 校对AAPS应用字符串
     
-    * 校对人员需从语言首页选择"校对"模式开始工作。
+    ### 校对 AAPS 应用字符串
+    
+    * 校对员从语言首页开始时，选择“校对”（Proofread）。
     
        ![Proofreading mode app](../images/translations-proofreading-mode.png) 
     
