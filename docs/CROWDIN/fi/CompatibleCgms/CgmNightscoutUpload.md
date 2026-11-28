@@ -6,5 +6,5 @@ Use this option if you have any other CGM set up that can send your BG data **on
 This data source will not work when you are offline, when you experience network issues or when your Nightscout site is down. Use with caution.
 ```
 
--   Set up **NSClientV3** (**Configuration → Communication**) with your Nightscout site information.
--   Select NSClient BG in [**Configuration → BG Source**](#Config-Builder-bg-source).
+-   Määritä **NSClientV3** (**Kokoonpano → Viestintä**) Nightscout-sivustosi tiedoilla.
+-   Valitse NSClient BG kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
