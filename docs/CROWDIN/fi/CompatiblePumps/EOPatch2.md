@@ -37,15 +37,15 @@ There are three settings:
 
 ![EOPatch2 settings](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Säiliö vähissä -hälytykset
 
 A warning appears when the insulin left in the patch drops to this amount or less. You can set it from 10 to 50 U, in steps of 5 U. The default is 10 U.
 
-### Patch Expiration Reminder
+### Patchin vanhenemisen muistutus
 
 Reminds you how much time is left before the current patch expires. You can set it from 1 to 24 hours, in steps of 1 hour. The default is 4 hours.
 
-### Patch buzzer Reminders
+### Patchin äänimuistutukset
 
 When this is on, the patch beeps when a bolus, extended bolus or temporary basal starts and when it ends. It has no effect on your normal basal. The default is off.
 
@@ -100,19 +100,19 @@ The two Bluetooth pairing screenshots are from an earlier **AAPS** version: the 
 
 Valitse insuliini, jolla täytit patch-pumpun, ja paina **Seuraava**. **AAPS** applies a profile switch with this insulin after activation.
 
-### Prepare for attaching the Patch
+### Valmistele patchin kiinnitys
 
 Poista kiinnitysteippi patch-pumpusta ja paina sitten **Seuraava**.
 
 Jos neula työntyy ulos tai jos patch-pumppu on märkä tai likainen tai sen kiinnitysteippi on taittunut, paina sen sijaan **Hävitä** ja käytä uutta patch-pumppua.
 
-![Prepare for attaching the Patch step](../images/EOPatch/eopatch_prepare_attaching.png)
+![Valmistele patchin kiinnitys -vaihe](../images/EOPatch/eopatch_prepare_attaching.png)
 
 ### Site location
 
 Tämä vaihe näkyy vain, jos **Hallitse pumpun pistokohtien kiertoa** on otettu käyttöön pistokohtien kierron asetuksissa. Napauta kehokaaviosta kohtaa, johon kiinnität patch-pumpun, ja paina **Seuraava**, tai paina **Ohita**.
 
-### Attaching the Patch
+### Patchin kiinnittäminen
 
 Insulin should go into a spot with fatty tissue under the skin, but few nerves or blood vessels. The abdomen, arm or thigh are good choices. Clean and dry the site, then attach the patch to your skin.
 
@@ -123,7 +123,7 @@ Tarkista pistokohta ja paina sitten **Aloita turvatarkistus**.
 - If the patch does not stick completely, air can get between the patch and your skin. This weakens the adhesive and the water resistance of the patch.
 ```
 
-![Attaching the Patch step](../images/EOPatch/eopatch_attaching.png)
+![Patchin kiinnittäminen -vaihe](../images/EOPatch/eopatch_attaching.png)
 
 ### Safety check
 
@@ -133,7 +133,7 @@ The safety check takes about 30 seconds. When it is finished, the patch beeps on
 For safe use, do not turn the needle action lever until the safety check is complete.
 ```
 
-![Attaching the Patch step with the Start safety check button](../images/EOPatch/eopatch_start_safety_check.png) ![Safety check in progress](../images/EOPatch/eopatch_safety_check_in_progress.png)
+![Patchin kiinnittäminen -vaihe ja Aloita turvatarkistus -painike](../images/EOPatch/eopatch_start_safety_check.png) ![Safety check in progress](../images/EOPatch/eopatch_safety_check_in_progress.png)
 
 ```{admonition} Older screenshot
 :class: note
@@ -174,7 +174,7 @@ The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä pump
 
 ```{admonition} If the patch does not respond
 :class: warning
-If **AAPS** cannot reach the patch, it may show a page about turning off the patch's alarm by hand: remove the patch from your body, peel off the adhesive tape, and use a clip to press firmly into the hole next to the insulin fill port.
+Jos **AAPS** ei saa yhteyttä patchiin, se voi näyttää sivun patchin hälytyksen sammuttamisesta käsin: irrota patch kehostasi, irrota liimateippi ja paina klipsillä tiukasti insuliinin täyttöaukon vieressä olevaan reikään.
 
 **Hävitä patch** -sivulla on myös **Pakotettu nollaus** -painike. It only clears the patch from **AAPS**, without sending any command to the patch. The patch keeps delivering insulin until its battery runs out or you turn it off by hand. Use it only if a normal discard fails, and remove the patch from your body.
 ```
@@ -191,7 +191,7 @@ Suspending insulin delivery also cancels any extended bolus and temporary basal.
 
 Insulin delivery is suspended for the time you chose.
 
-![The EOPatch2 pump screen with the SUSPEND button](../images/EOPatch/eopatch_pump_screen_suspend.png) ![Suspend confirmation dialog](../images/EOPatch/eopatch_suspend_confirm.png) ![Basal Suspending Time dialog](../images/EOPatch/eopatch_suspend_duration.png)
+![The EOPatch2 pump screen with the SUSPEND button](../images/EOPatch/eopatch_pump_screen_suspend.png) ![Suspend confirmation dialog](../images/EOPatch/eopatch_suspend_confirm.png) ![Basaalin keskeytysaika -ikkuna](../images/EOPatch/eopatch_suspend_duration.png)
 
 ```{admonition} Older screenshot
 :class: note
@@ -203,7 +203,7 @@ The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä pump
 1. Avaa pumppunäkymä (**Hallinta** → **Pumppu**) ja paina **Jatka pumppua**.
 1. Paina **Jatka insuliinin annostelua** -ikkunassa **Vahvista**.
 
-![The EOPatch2 pump screen with the RESUME button](../images/EOPatch/eopatch_pump_screen_resume.png) ![Resume insulin delivery dialog](../images/EOPatch/eopatch_resume_confirm.png)
+![The EOPatch2 pump screen with the RESUME button](../images/EOPatch/eopatch_pump_screen_resume.png) ![Jatka insuliinin annostelua -ikkuna](../images/EOPatch/eopatch_resume_confirm.png)
 
 ```{admonition} Older screenshot
 :class: note
