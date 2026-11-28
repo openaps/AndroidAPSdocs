@@ -226,7 +226,7 @@ aucun
 
 **Options :**
 
-* select the [smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) to switch to. The list is the same as under **Configuration** > **Smoothing**, and the action does exactly what a change there does: the new method is saved, synced to paired clients, and the BG data is smoothed again right away.
+* choisissez la [méthode de lissage](../CompatibleCgms/SmoothingBloodGlucoseData.md) à activer. The list is the same as under **Configuration** > **Smoothing**, and the action does exactly what a change there does: the new method is saved, synced to paired clients, and the BG data is smoothed again right away.
 * s'exécute seulement si cette méthode de lissage n'est pas déjà active. **AAPS** ajoute automatiquement à la règle la ligne « **Conditions préalables : Lissage … n'est pas actif** ». Une fois le lissage choisi actif, la règle est ignorée sans message.
 * Example: a new sensor is often noisy during its first day. Two rules with the **Sensor age** trigger give stronger filtering while the sensor settles, and lag-free smoothing after that:
   * **Sensor age** less than 24 h: **Change smoothing** to **Unscented Kalman Filter**
@@ -297,7 +297,7 @@ Pour changer la priorité des règles d'**Automatisation**, maintenez le doigt s
 
 Pour supprimer une règle d'**Automatisation**, touchez l'icône de la corbeille.
 
-![Delete automation rules](../images/Automations/automation_rule_delete.png)
+![Suppression des règles d'automatisation](../images/Automations/automation_rule_delete.png)
 
 ## Exemples d'Automatisations
 
