@@ -99,7 +99,7 @@ If you have more than one phone number to add, separate them by semicolons, with
 
 ![Allowed phone numbers](../images/remote_control_and_following/sms_allowed_numbers.png)
 
-#### Remote bolus min distance
+#### Etäboluksen vähimmäisväli
 
 - You can define the minimum delay (in minutes) between two boluses issued via SMS.
 - For safety reasons you have to add at least two authorized phone numbers to edit this value.
@@ -224,19 +224,19 @@ The *Auth* column in the tables below, indicates whether such a strong authentic
 | BASAL 30% 50      | Yes  | To start basal 30% for 50 min    |
 | BASAL STOP/CANCEL | Yes  | To stop temp basal               |
 
-Some pumps take a temp basal only in percent, others only in U/h. If you use the other form, **AAPS** answers *"This pump takes a temp basal only in percent, not in U/h."* (or the reverse) and sets nothing. The duration must be a multiple of your pump's temp basal duration step.
+Some pumps take a temp basal only in percent, others only in U/h. Jos käytät toista muotoa, **AAPS** vastaa *”Tämä pumppu hyväksyy tilapäisen basaalin vain prosentteina, ei U/h-arvona.”* (tai päinvastoin) eikä aseta mitään. The duration must be a multiple of your pump's temp basal duration step.
 
 
 ### Loop
 
-| Command           | Auth | Function & *Response*                                                                                                                                                                                                                                                              |
-| ----------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LOOP STATUS       | No   | Response depends on actual status:<br/> - *Loop is disabled* if the loop is disabled<br/> - *Loop is enabled* if the loop is closed, open or LGS<br/> - *Pump disconnected* if the pump is disconnected<br/> - *Suspended (10 m)* if the loop is suspended |
-| LOOP STOP/DISABLE | Yes  | Pumppu palaa ohjelmoituun basaalitasoon.<br/>*Loop on poistettu käytöstä*                                                                                                                                                                                                    |
-| LOOP SUSPEND 20   | Yes  | *Loop suspended*                                                                                                                                                                                                                                                                   |
-| LOOP RESUME       | Yes  | *Loopia jatkettu*                                                                                                                                                                                                                                                                  |
-| LOOP CLOSED       | Yes  | *Current running mode: Closed Loop*                                                                                                                                                                                                                                                |
-| LOOP LGS          | Yes  | *Current running mode: Low Glucose Suspend*                                                                                                                                                                                                                                        |
+| Command           | Auth | Function & *Response*                                                                                                                                                                                                                                                                        |
+| ----------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LOOP STATUS       | No   | Vastaus riippuu todellisesta tilasta:<br/> - *Loop ei ole käytössä*, jos loop on pois käytöstä<br/> - *Loop on käytössä*, jos loop on closed, open tai LGS<br/> - *Pumppu irrotettu*, jos pumppu on irrotettu<br/> - *Keskeytetty (10 min)*, jos loop on keskeytetty |
+| LOOP STOP/DISABLE | Yes  | Pumppu palaa ohjelmoituun basaalitasoon.<br/>*Loop on poistettu käytöstä*                                                                                                                                                                                                              |
+| LOOP SUSPEND 20   | Yes  | *Loop keskeytetty*                                                                                                                                                                                                                                                                           |
+| LOOP RESUME       | Yes  | *Loopia jatkettu*                                                                                                                                                                                                                                                                            |
+| LOOP CLOSED       | Yes  | *Current running mode: Closed Loop*                                                                                                                                                                                                                                                          |
+| LOOP LGS          | Yes  | *Nykyinen käyttötila: Low Glucose Suspend*                                                                                                                                                                                                                                                   |
 
 ### Bolus
 
@@ -348,6 +348,6 @@ If the other app is installed on multiple phones make sure to deactivate upload 
 (sms-commands-too-many-messages)=
 ### I am getting far too many text messages from SMS Commands. Can I reduce the frequency, or make them stop?
 
-Using SMS commands may generate a lot of automated messages from the **AAPS** phone to the caregiver’s phone. You will also receive messages, for example “basal profile in pump updated” if you have automations set up in **AAPS**. It can be useful to have unlimited SMS allowance on your **AAPS** phone plan (and for each caregiver phone used) if a lot of SMS will be sent, and to deactivate SMS notifications, alarms or vibrations on all phones. It is not possible to use SMS commands and not receive these updates. Because of this, you may want an alternative way to communicate directly with your child (if they are old enough), instead of SMS. Common alternative communication apps used by **AAPS** caregivers include WhatsApp, LINE, Telegram, and Facebook Messenger.
+Using SMS commands may generate a lot of automated messages from the **AAPS** phone to the caregiver’s phone. Saat myös viestejä, esimerkiksi ”Pumpun basaaliprofiili päivitetty”, jos **AAPS**:ssä on automaatioita. It can be useful to have unlimited SMS allowance on your **AAPS** phone plan (and for each caregiver phone used) if a lot of SMS will be sent, and to deactivate SMS notifications, alarms or vibrations on all phones. It is not possible to use SMS commands and not receive these updates. Because of this, you may want an alternative way to communicate directly with your child (if they are old enough), instead of SMS. Common alternative communication apps used by **AAPS** caregivers include WhatsApp, LINE, Telegram, and Facebook Messenger.
 
 ”Pumpun basaaliprofiili päivitetty” -tekstiviestin voi poistaa käytöstä, kun profiilin muutos on tullut Nightscoutista. To do this, create a file named **exactly** `do_not_send_sms_on_profile_change` in the `extra` dir of your AAPS directory.
