@@ -22,7 +22,7 @@ Aveți nevoie de cel puțin un **Profil** salvat. A **Profile Percentage** is al
 
     <br />1. Pe ecranul principal, **apăsați numele profilului** (lângă pictograma stea). The [Profile screen](#ProfileSwitch-manage-v4) opens on the card of the running **Profile**, marked **ACTIVE**.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![Apăsați numele profilului de pe ecranul principal pentru a deschide ecranul Profil](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. Pentru a păstra același **Profil**, lăsați selectat cardul **ACTIV**. To change **Profile** at the same time, swipe to another card.
     3. Apăsați butonul rotund **▶** (**Activați**) din dreapta jos. Se deschide ecranul **Activați**.
