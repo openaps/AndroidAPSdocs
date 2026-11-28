@@ -1,19 +1,19 @@
-# AAPS Setup Wizard
+# AAPS:n ohjattu käyttöönotto
 
 ```{contents} In this page
 :backlinks: entry
 :depth: 2
 ```
 
-When you first start **AAPS** you are guided by the "**Setup Wizard**", to quickly setup all the basic configurations of your app in one go. **Setup Wizard** guides you, in order to avoid forgetting something crucial. For example, the **permission settings** are fundamental for setting up **AAPS** correctly.
+Kun käynnistät **AAPS**:n ensimmäisen kerran, ”**Ohjattu käyttöönotto**” opastaa sinua, jotta voit tehdä sovelluksen kaikki perusmääritykset nopeasti yhdellä kertaa. **Ohjattu käyttöönotto** opastaa sinua, jotta et unohda mitään tärkeää. For example, the **permission settings** are fundamental for setting up **AAPS** correctly.
 
-However, it's not mandatory to get everything completely configured in the first run of using the **Setup Wizard** and you can easily exit the Wizard and come back to it later. There are three routes available after the **Setup Wizard** to further optimize/change the configuration. These will be explained in the next section. So, it's okay if you skip some points in the Setup Wizard, you can easily configure them later.
+Kaikkea ei kuitenkaan tarvitse määrittää valmiiksi heti ensimmäisellä kerralla, kun käytät **Ohjattua käyttöönottoa**, vaan voit helposti poistua siitä ja palata siihen myöhemmin. **Ohjatun käyttöönoton** jälkeen määrityksiä voi optimoida tai muuttaa kolmella tavalla. These will be explained in the next section. Voit siis hyvin ohittaa joitakin ohjatun käyttöönoton kohtia ja määrittää ne helposti myöhemmin.
 
-During, and directly after using the **Setup Wizard** you may not notice any significant observable changes in **AAPS**. To enable your **AAPS** loop, you have to follow the **Objectives** to enable feature after feature. You will start **Objective 1** at the end of the Setup Wizard. You are the master of **AAPS**, not the other way around.
+**Ohjatun käyttöönoton** aikana ja heti sen jälkeen et ehkä huomaa **AAPS**:ssä merkittäviä näkyviä muutoksia. Jotta voit ottaa **AAPS**-loopin käyttöön, sinun on edettävä **tehtävien** mukaan ja otettava toiminnot käyttöön yksi kerrallaan. Aloitat **tehtävän 1** ohjatun käyttöönoton lopussa. You are the master of **AAPS**, not the other way around.
 
 ```{admonition} Preview Objectives
 :class: note
-If you are keen to know the structure of the objectives, please read [Completing the objectives](../SettingUpAaps/CompletingTheObjectives.md) but then come back here to run the Setup Wizard first.
+Jos haluat tietää, miten tehtävät rakentuvat, lue [Tehtävien suorittaminen](../SettingUpAaps/CompletingTheObjectives.md), mutta palaa sitten tänne ja käy ohjattu käyttöönotto läpi ensin.
 
 ```
 
@@ -27,15 +27,15 @@ If there is an error in the documentation or you have a better idea for how some
 ```
 ## Welcome message
 
-When the Setup Wizard opens, it greets you with a short welcome message and immediately shows a "**Permissions Required**" panel at the bottom of the screen (see next section).
+Kun ohjattu käyttöönotto avautuu, se tervehtii sinua lyhyellä tervetuloviestillä ja näyttää heti näytön alareunassa ”**Käyttöoikeuksia tarvitaan**” -paneelin (katso seuraava osio).
 
-Once you have granted the permissions, the panel closes and the welcome screen shows a "**Next**" button. Press "**NEXT**" to continue:
+Kun olet myöntänyt käyttöoikeudet, paneeli sulkeutuu ja tervetulonäyttöön tulee ”**Seuraava**”-painike. Press "**NEXT**" to continue:
 
 ![Welcome](../images/setup-wizard/Wizard-Welcome.png)
 
 ## Required permissions
 
-**AAPS** needs a few permissions to operate correctly. The Wizard groups them on a single "**Permissions Required**" panel, each with its own "**Grant**" button. Grant them one by one — the icon next to each item turns into a tick once it is done.
+**AAPS** needs a few permissions to operate correctly. Ohjattu käyttöönotto kokoaa ne yhteen ”**Käyttöoikeuksia tarvitaan**” -paneeliin, ja jokaisella on oma ”**Myönnä**”-painikkeensa. Grant them one by one — the icon next to each item turns into a tick once it is done.
 
 ![Permissions](../images/setup-wizard/Wizard-Permissions.png)
 
@@ -45,7 +45,7 @@ Battery consumption on smartphones is a consideration, as the performance of bat
 
 However, **AAPS** needs to run regularly, _e.g._ to receive the glucose readings every few minutes and then apply the algorithm to decide how to deal with your glucose levels, based on your specifications. Therefore it must be excluded from battery optimization.
 
-Press "**Grant**" next to "**Battery Optimization**", then select "**Allow**" on the "Let app always run in background?" dialog:
+Paina ”**Akun optimointi**” -kohdan vieressä ”**Myönnä**” ja valitse sitten ”Let app always run in background?” -valintaikkunassa ”**Salli**”:
 
 ![Allow Background](../images/setup-wizard/Wizard-Permissions-Battery.png)
 
@@ -55,7 +55,7 @@ Press "**Grant**" next to "**Battery Optimization**", then select "**Allow**" on
 
 **AAPS** needs to store its settings and log information on the permanent storage of your smartphone. Permanent storage means that it will be available even after rebooting your smartphone. Other information is just lost, as it is not saved to permanent storage.
 
-Press "**Grant**" next to "**AAPS Directory**". This opens the file system on your phone and lets you choose where **AAPS** stores its information.
+Paina ”**AAPS-kansio**” -kohdan vieressä ”**Myönnä**”. This opens the file system on your phone and lets you choose where **AAPS** stores its information.
 
 ```{tip}
 Choosing the default AAPS directory is recommended.</br>
@@ -76,24 +76,24 @@ Android requires special permission for apps if they want to send you notificati
 
 While it is a good feature to disable notifications _e.g._ from social media apps, it is essential that you allow **AAPS** to send you notifications.
 
-Press "**Grant**" next to "**Notifications**" and select "**Allow**" at the system prompt:
+Paina ”**Ilmoitukset**” -kohdan vieressä ”**Myönnä**” ja valitse järjestelmän kehotteessa ”**Salli**”:
 
 ![Allow notifications](../images/setup-wizard/Wizard-Permissions-Notifications.png)
 
 ### Alarms and reminders
 
-On **Android 14 and newer**, **AAPS** needs the "**Alarms and reminders**" permission so that alarms can wake the screen while **AAPS** is in the background, and so that reminders (for example from an **Automation**) ring on time.
+**Android 14:ssä ja uudemmissa** **AAPS** tarvitsee ”**Hälytykset ja muistutukset**” -käyttöoikeuden, jotta hälytykset voivat herättää näytön, kun **AAPS** on taustalla, ja jotta muistutukset (esimerkiksi **Automaatio**-toiminnosta) tulevat ajallaan.
 
-This item is only shown while it is needed. Once **AAPS** is excluded from battery optimization (see above), Android grants exact alarms automatically and the item disappears. If it is still listed, press "**Grant**" next to "**Alarms and reminders**". This opens a system settings screen for **AAPS**; enable the toggle and return to **AAPS**. On Android 13 and older this item does not appear and no action is needed.
+This item is only shown while it is needed. Once **AAPS** is excluded from battery optimization (see above), Android grants exact alarms automatically and the item disappears. Jos kohta on edelleen luettelossa, paina ”**Hälytykset ja muistutukset**” -kohdan vieressä ”**Myönnä**”. This opens a system settings screen for **AAPS**; enable the toggle and return to **AAPS**. On Android 13 and older this item does not appear and no action is needed.
 
-Once all the permissions show a tick (three, or four on Android 14 and newer), the "**Permissions Required**" panel closes by itself and you can press "**NEXT**" on the welcome screen to continue.
+Kun kaikissa käyttöoikeuksissa näkyy valintamerkki (kolme, tai Android 14:ssä ja uudemmissa neljä), ”**Käyttöoikeuksia tarvitaan**” -paneeli sulkeutuu itsestään ja voit jatkaa painamalla tervetulonäytössä ”**Seuraava**”.
 
 (setup-wizard-bluetooth-battery-optimisation)=
 ### Bluetooth battery optimization
 
 ```{admonition} Extra Android setting, not part of the Wizard
 :class: note
-The following is additional Android configuration done outside of the Setup Wizard. It is not one of the "Grant" buttons above, but it is important for a reliable pump connection.
+Seuraavat ovat Androidin lisämäärityksiä, jotka tehdään ohjatun käyttöönoton ulkopuolella. Tämä ei ole yksi yllä olevista ”Myönnä”-painikkeista, mutta se on tärkeää luotettavan pumppuyhteyden kannalta.
 ```
 
 Newer versions of Android have added battery optimization to the system Bluetooth application too.
@@ -140,13 +140,13 @@ In the end user license agreement there is important information about the legal
 
 If you don't understand, or can't agree to the end user license agreement please don't use **AAPS** at all!
 
-If you understand and agree, please press the "**I UNDERSTAND AND AGREE**" button and follow the Setup Wizard:
+Jos ymmärrät ja hyväksyt, paina ”**YMMÄRRÄN JA HYVÄKSYN**” -painiketta ja jatka ohjatun käyttöönoton ohjeiden mukaan:
 
 ![EULA](../images/setup-wizard/Wizard-EULA.png)
 
-A "**Next**" button appears once you have agreed. Press "**NEXT**".
+”**Seuraava**”-painike tulee näkyviin, kun olet hyväksynyt. Press "**NEXT**".
 
-The next screen, "**Permissions**", lists the permissions again. They should all show a tick, as you granted them at the start. If one is missing, press "**Grant**" next to it. Press "**NEXT**" to continue:
+Seuraavassa näytössä, ”**Käyttöoikeudet**”, käyttöoikeudet luetellaan uudelleen. They should all show a tick, as you granted them at the start. Jos jokin puuttuu, paina sen vieressä ”**Myönnä**”. Press "**NEXT**" to continue:
 
 ![Permissions granted](../images/setup-wizard/Wizard-Permissions-Granted.png)
 
@@ -154,11 +154,11 @@ The next screen, "**Permissions**", lists the permissions again. They should all
 
 As the configuration of **AAPS** contains some sensitive data (_e.g._ the access token for your Nightscout server) it is encrypted by a password you set here.
 
-The Wizard shows "**Password not set**". Press "**Set**":
+Ohjattu käyttöönotto näyttää tekstin ”**Salasanaa ei ole asetettu**”. Paina ”**Aseta**”:
 
 ![Master password not set](../images/setup-wizard/Wizard-MasterPassword-NotSet.png)
 
-This opens the "**Protection**" screen. Press "**Master password**" (shown as "Password not set"):
+Tämä avaa ”**Suojaus**”-näkymän. Paina ”**Pääsalasana**” (näkyy tekstinä ”Salasanaa ei ole asetettu”):
 
 ![Protection](../images/setup-wizard/Wizard-Protection.png)
 
@@ -166,13 +166,13 @@ Enter the same password in both fields and press "**OK**":
 
 ![Password](../images/setup-wizard/Wizard-Password.png)
 
-Go back with the arrow in the top left corner. The Wizard now shows "**Password set!**":
+Go back with the arrow in the top left corner. Ohjattu käyttöönotto näyttää nyt tekstin ”**Salasana asetettu!**”:
 
 ![Master password set](../images/setup-wizard/Wizard-MasterPassword-Set.png)
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-Please **DO NOT LOSE YOUR MASTER PASSWORD**. Make a note of it _e.g._ on Google Drive, which is a good place as it is backed up by Google for you. Your smartphone or PC can crash and you may have no actual copy. If you forget your Master Password, it can be difficult to recover your profile configuration and progress through the **Objectives** at a later date. See [How to reset the master password?](#FAQ-reset-master-password)
+Please **DO NOT LOSE YOUR MASTER PASSWORD**. Make a note of it _e.g._ on Google Drive, which is a good place as it is backed up by Google for you. Your smartphone or PC can crash and you may have no actual copy. Jos unohdat pääsalasanasi, profiilimääritystesi ja **Tehtävät**-edistymisesi palauttaminen myöhemmin voi olla vaikeaa. See [How to reset the master password?](#FAQ-reset-master-password)
 ```
 
 When you are done, press "**NEXT**" to go to the next screen.
@@ -180,10 +180,10 @@ When you are done, press "**NEXT**" to go to the next screen.
 (setup-wizard-import-settings)=
 ## Import settings
 
-This screen is only shown when **AAPS** finds settings exported earlier in the **AAPS** directory ("Stored settings found"), for example when you reinstall the app or move to a new phone.
+Tämä näyttö näytetään vain, jos **AAPS** löytää **AAPS**-hakemistosta aiemmin viedyt asetukset (”Tallennettuja asetuksia löytyi”), esimerkiksi kun asennat sovelluksen uudelleen tai siirryt uuteen puhelimeen.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
-- To start with a new configuration, press "**NEXT**" and continue with the Wizard.
+- Jos haluat palauttaa aiemmat määrityksesi, paina ”**Tuo asetukset**” – katso [Asetusten vienti ja tuonti](../Maintenance/ExportImportSettings.md). Onnistuneen tuonnin jälkeen ohjattu käyttöönotto sulkeutuu: tuodut asetukset korvaavat jäljellä olevat vaiheet.
+- Jos haluat aloittaa uusilla määrityksillä, paina ”**Seuraava**” ja jatka ohjattua käyttöönottoa.
 
 ![Import settings](../images/setup-wizard/Wizard-ImportSettings.png)
 
@@ -191,13 +191,13 @@ This screen is only shown when **AAPS** finds settings exported earlier in the *
 
 Please select if your glucose values are in mg/dL or mmol/L, then press the "**NEXT**" button:
 
-![Units](../images/setup-wizard/Wizard-Units.png)
+![Yksiköt](../images/setup-wizard/Wizard-Units.png)
 
 ## Display Settings
 
-Here you set the "**LOW mark**" and "**HIGH mark**" for the sensor glucose display. Glucose values between these two marks are shown as "in range". You can leave the default values (72 and 180 mg/dL) for now, and edit them later.
+Tässä asetat sensorin glukoosinäytölle rajat ”**ALARAJA**” ja ”**YLÄRAJA**”. Näiden kahden rajan väliset glukoosiarvot näytetään tavoitealueella oleviksi. You can leave the default values (72 and 180 mg/dL) for now, and edit them later.
 
-The values you choose only affect the graphical presentation of the diagram, and nothing else.
+Valitsemasi arvot vaikuttavat vain kuvaajan esitykseen, eivät mihinkään muuhun.
 
 Your glucose target _e.g._ is configured separately in your profile.
 
@@ -210,15 +210,15 @@ Adjust the marks with the "−" / "+" buttons if needed, then press the "**NEXT*
 (SetupWizard-synchronization-with-the-reporting-server-and-more)=
 ## Communication
 
-The "**Communication**" screen lists the plugins used to upload, synchronize and broadcast your data:
+”**Viestintä**”-näkymässä luetellaan lisäosat, joilla tietojasi ladataan, synkronoidaan ja lähetetään:
 
-- **SMS Communicator** – remote control of **AAPS** using SMS commands
+- **SMS-viestintä** – **AAPS**:n etäohjaus SMS-komennoilla
 - **NSClientV3** – synchronizes your data with Nightscout using the v3 API
 - **Tidepool** – uploads data to Tidepool
 - **xDrip** – sends data to xDrip
 - **Open Humans** – upload and donate your diabetes data to scientific projects
 - **Wear** – monitor and control **AAPS** from a WearOS watch
-- **External Companion Apps** – data broadcasting to various external apps
+- **Ulkoiset kumppanisovellukset** – tietojen lähetys erilaisiin ulkoisiin sovelluksiin
 - **Garmin** – connection to a Garmin device
 
 ![Communication](../images/setup-wizard/Wizard-Communication.png)
@@ -231,7 +231,7 @@ You could configure several of these now, but for the first run we will just foc
 
 In this example we use Nightscout as reporting server. Tick the box on the right of "**NSClientV3**" to enable it. For Tidepool it is even simpler, as you only need your personal login information.
 
-Once enabled, press "**Settings**" below NSClientV3 to configure it:
+Kun se on käytössä, määritä se painamalla NSClientV3:n alla ”**Asetukset**”:
 
 ![NSClientV3](../images/setup-wizard/Wizard-Communication-NSClient.png)
 
@@ -241,38 +241,38 @@ Here you configure the Nightscout reporting server. The NSClientV3 settings are 
 
 Press "**Nightscout URL**" and enter your personal Nightscout server address (the URL you set up yourself, or were given by your service provider). Confirm with "**OK**".
 
-Press "**Nightscout access token**" and enter the access token for your Nightscout server. Without this token, access will not work. If you don't have it yet, please check the documentation for setting up the reporting server.
+Paina ”**Nightscoutin käyttötunniste**” ja kirjoita Nightscout-palvelimesi käyttötunniste (access token). Without this token, access will not work. If you don't have it yet, please check the documentation for setting up the reporting server.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Jätä ”**Käytä websocketeja**” käyttöön, jotta yhteys Nightscoutiin toimii reaaliajassa. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
 
 The remaining sections can be left at their defaults for now. They are described here so you know where to find them later:
 
-**Alarm options** — Nightscout alarms, announcements and stale-data thresholds. Leave the switches off for now; we only open them so you are aware of the options.
+**Hälytysasetukset** – Nightscoutin hälytykset, tiedotteet ja vanhojen tietojen raja-arvot. Leave the switches off for now; we only open them so you are aware of the options.
 
-**Connection settings** — choose how data is transferred. Caregivers must enable "**Use cellular data**", otherwise the phone of the person they care for (_e.g._ a child) cannot upload outside Wi-Fi range, _e.g._ on the way to school. Other users can disable cellular transfer to save data or battery. If in doubt, leave everything enabled.
+**Yhteysasetukset** – valitse, miten tiedot siirretään. Omaisten on otettava käyttöön ”**Käytä mobiilidataa**”, muuten hoidettavan henkilön (_esim._ lapsen) puhelin ei voi ladata tietoja Wi-Fi-verkon kantaman ulkopuolella, _esim._ koulumatkalla. Other users can disable cellular transfer to save data or battery. If in doubt, leave everything enabled.
 
 ![Connection settings](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
 
-**Advanced Settings** — enable "**Log app start event**" if you want to see in Nightscout when the app restarts (useful for caregivers). Keep "**Create announcements from errors**" and "**Create announcements from carbs required**" enabled. Leave "**Use slow sync**" off; you would only use it if the Nightscout server is slow to process a large amount of data.
+**Lisäasetukset** – ota käyttöön ”**Kirjaa sovelluksen käynnistys**”, jos haluat nähdä Nightscoutissa, milloin sovellus käynnistyy uudelleen (hyödyllistä omaisille). Pidä ”**Luo tiedotteet virheistä**” ja ”**Luo tiedotteet hiilihydraattitarpeesta**” käytössä. Jätä ”**Käytä hidasta synkronointia**” pois päältä; sitä tarvitaan vain, jos Nightscout-palvelin käsittelee suuria tietomääriä hitaasti.
 
 ![Advanced settings](../images/setup-wizard/Wizard-NSClientV3-Advanced.png)
 
 Go back to the list of plugins and press "**NEXT**" to go to the next screen.
 
-## Client control
+## Client-ohjaus
 
-From **AAPS** version 4, client devices running **AAPSClient** can be **paired** with this phone (the **master**) and control it with signed commands sent over Nightscout. This is the new recommended way to control **AAPS** remotely — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for the full explanation and setup.
+**AAPS**-versiosta 4 alkaen **AAPSClient**-sovellusta käyttävät client-laitteet voidaan **yhdistää pariksi** tämän puhelimen (**master**) kanssa, ja ne voivat ohjata sitä Nightscoutin kautta lähetetyillä allekirjoitetuilla komennoilla. This is the new recommended way to control **AAPS** remotely — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for the full explanation and setup.
 
-There is nothing you have to configure on this screen now; you can pair clients at any time later from **Manage → Authorized clients**. There you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Tässä näytössä sinun ei tarvitse nyt määrittää mitään; voit yhdistää client-laitteita milloin tahansa myöhemmin kohdasta **Hallinta → Valtuutetut clientit**. Siellä lisäät client-laitteen **QR-koodilla** (se määrittää Nightscoutin myös client-laitteeseen) tai **PIN-koodilla** ja annat sille **roolin**.
 
-- "**Authorized clients**" — manage the paired client devices allowed to control this master.
-- "**Nightscout data acceptance**" — accepting treatments and data entered directly in Nightscout (the old, less secure way) is now turned off by default. Only open these settings if you still need it, _e.g._ to enter data through Nightscout or third-party apps.
+- ”**Valtuutetut clientit**” – hallitse yhdistettyjä client-laitteita, joilla on lupa ohjata tätä master-puhelinta.
+- ”**Tietojen vastaanotto Nightscoutista**” – suoraan Nightscoutiin syötettyjen hoitojen ja tietojen hyväksyminen (vanha, vähemmän turvallinen tapa) on nyt oletuksena pois päältä. Only open these settings if you still need it, _e.g._ to enter data through Nightscout or third-party apps.
 
-When client control is already on — always in [Simple Mode](#preferences-simple-mode) — this phone is in [hardened mode](#client-master-control-hardened-mode): it takes changes only from paired clients, so the screen explains hardened mode instead of offering the "**Nightscout data acceptance**" settings.
+Kun client-ohjaus on jo käytössä – [yksinkertaisessa tilassa](#preferences-simple-mode) aina – tämä puhelin on [kovennetussa tilassa](#client-master-control-hardened-mode): se ottaa muutoksia vastaan vain yhdistetyiltä client-laitteilta, joten näytössä selitetään kovennettu tila eikä tarjota ”**Tietojen vastaanotto Nightscoutista**” -asetuksia.
 
-![Client control](../images/setup-wizard/Wizard-ClientControl.png)
+![Client-ohjaus](../images/setup-wizard/Wizard-ClientControl.png)
 
-"**Nightscout data acceptance**" opens the "**Synchronization**" settings, where each kind of data received from Nightscout has its own switch:
+”**Tietojen vastaanotto Nightscoutista**” avaa ”**Synkronointi**”-asetukset, joissa jokaisella Nightscoutista vastaanotettavalla tietotyypillä on oma kytkimensä:
 
 ![Nightscout data acceptance settings](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
@@ -283,7 +283,7 @@ Press "**NEXT**" to go to the next screen.
 
 Here you enter the name of the person using this phone. It tells this **AAPS** instance apart from others in reports and when synchronizing, for example if two children in your family use **AAPS**. It is also used in the names of exported settings files and shown on the watch.
 
-It can be anything. You can change it later in **Settings → General → Instance name**.
+It can be anything. Voit muuttaa sitä myöhemmin kohdassa **Asetukset → Yleiset → Instanssin nimi**.
 
 Press "**NEXT**" to go to the next screen.
 
@@ -291,7 +291,7 @@ Press "**NEXT**" to go to the next screen.
 
 ## Patient type
 
-Here you select your "Patient type" which is important, as the **AAPS** software has different limits, depending on the age of the patient. This is important for security and safety reasons.
+Tässä valitset ”Potilastyyppi” -asetuksen. Se on tärkeä, koska **AAPS**-ohjelmistossa on potilaan iän mukaan erilaiset rajat. This is important for security and safety reasons.
 
 Here is where you also configure the **maximum allowed bolus** for a meal. That is, the largest bolus you need to give to cover your typical meals. It's a security feature to help avoid accidentally overdosing when you are bolusing for a meal.
 
@@ -305,11 +305,11 @@ After setting these values, press "**NEXT**" to go to the next screen:
 
 Here you configure the insulin used in your pump. New insulin profiles require a **DIA of at least 5 h**.
 
-Press the "**Insulin**" button to open the insulin editor:
+Avaa insuliinieditori painamalla ”**Insuliini**”-painiketta:
 
 ![Insulin](../images/setup-wizard/Wizard-Insulin.png)
 
-In the editor you can give the insulin a **nickname** and set its **Peak** (in minutes) and **DIA** (in hours). The quickest way is to load a preset with "**Load peak from**" — choose **Novorapid**, **Fiasp** or **Lyumjev** — and the peak is filled in for you. The graph at the bottom previews the resulting insulin activity curve.
+Editorissa voit antaa insuliinille **lempinimen** ja asettaa sen **Huippu**-arvon (minuutteina) ja **DIA**-arvon (tunteina). Nopein tapa on ladata valmis esiasetus kohdasta ”**Lataa huippuaika lähteestä**” – valitse **Novorapid**, **Fiasp** tai **Lyumjev** – jolloin huippu täytetään puolestasi. Alareunan kuvaaja näyttää esikatselun tuloksena syntyvästä insuliinin vaikutuskäyrästä.
 
 ![Insulin editor](../images/setup-wizard/Wizard-Insulin-Novorapid.png)
 
@@ -326,7 +326,7 @@ If you are a new **AAPS** user, set **DIA** to 9 hours — see [Duration of insu
 
 ```{admonition} "Insulin configuration changed" dialog
 :class: note
-If a paired client (_e.g._ another phone) has changed the insulin configuration, a dialog appears. Press **OK** to load their changes, or **Cancel** to keep editing (your next save will overwrite theirs).
+Jos yhdistetty client-laite (_esim._ toinen puhelin) on muuttanut insuliinimäärityksiä, näkyviin tulee valintaikkuna. Lataa sen muutokset painamalla **OK** tai jatka muokkaamista painamalla **Peruuta** (seuraava tallennuksesi korvaa sen muutokset).
 ```
 
 ![Insulin changed](../images/setup-wizard/Wizard-Insulin-Changed.png)
@@ -341,7 +341,7 @@ Many sources are available — scroll through the list and select the one you us
 
 ![BG Source](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows two buttons: "**Settings**" to adjust how the data is received, and "**Open plugin**" to open the source's own screen. In the example below, **BYODA** is selected. Some sources have nothing to configure at this stage, so you can usually go straight to the next screen:
+Kun valitset lähteen, sen kortti laajenee ja näyttää kaksi painiketta: ”**Asetukset**”, jolla säädetään tietojen vastaanottoa, ja ”**Avaa lisäosa**”, joka avaa lähteen oman näkymän. In the example below, **BYODA** is selected. Some sources have nothing to configure at this stage, so you can usually go straight to the next screen:
 
 ![BG Source settings](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
@@ -350,7 +350,7 @@ After making your selection, press "**NEXT**" to go to the next screen.
 (setup-wizard-profile)=
 ## Profile
 
-Now we are entering a very important part of the Setup Wizard.
+Nyt siirrymme ohjatun käyttöönoton hyvin tärkeään osaan.
 
 Please read the documentation about [profiles](../SettingUpAaps/YourAapsProfile.md) before you try to enter your profile details on the following screen.
 
@@ -363,11 +363,11 @@ It's required that you have determined and discussed your profile with your doct
 If a robot has an incorrect input it will fail - consistently. **AAPS** can only work with the information it is given. If your profile is too strong, you risk hypoglycemia, and if it is too weak, you risk hyperglycemia. 
 ```
 
-Press the "**Profile**" button to open the profile editor:
+Avaa profiilieditori painamalla ”**Profiili**”-painiketta:
 
 ![Profile](../images/setup-wizard/Wizard-Profile.png)
 
-The editor opens empty ("No records available"). Press the "**+**" button at the bottom to create a new profile:
+Editori avautuu tyhjänä (”Ei tietueita”). Press the "**+**" button at the bottom to create a new profile:
 
 ![Profile empty](../images/setup-wizard/Wizard-Profile-Empty.png)
 
@@ -382,7 +382,7 @@ It is not intended to be an accurate profile or something very well optimized, b
 Don't use it for actually looping!
 ```
 
-The new profile (for example "**LocalProfile1**") has four tabs: **IC**, **ISF**, **BAS** and **TARG**. Press the pencil next to the profile name to rename it. Fill in every tab — a tab stays red and shows an error message until it contains valid values:
+Uudessa profiilissa (esimerkiksi ”**LocalProfile1**”) on neljä välilehteä: **IC**, **ISF**, **BAS** ja **TAV**. Press the pencil next to the profile name to rename it. Fill in every tab — a tab stays red and shows an error message until it contains valid values:
 
 ![New profile with errors](../images/setup-wizard/Wizard-Profile-New-Error.png)
 
@@ -398,7 +398,7 @@ Press "**BAS**" and enter your [basal values](#your-aaps-profile-basal-rates):
 
 ![BAS](../images/setup-wizard/Wizard-Profile-BAS.png)
 
-Press "**TARG**" and enter your blood sugar target values.
+Paina ”**TAV**” ja syötä verensokerin tavoitearvosi.
 
 For open looping this target can be a wider range, as otherwise **AAPS** notifies you permanently to change the temporary basal rate or another setting, which can be exhausting.
 
@@ -410,7 +410,7 @@ When all four tabs are valid, the **save icon** (top right) becomes active. Pres
 
 ![Save icon](../images/setup-wizard/Wizard-Profile-SaveIcon.png)
 
-Close the editor with the "**X**" in the top left corner. The profile summary then shows its name, its total daily basal (∑), the units and the IC and ISF values with their graphs:
+Close the editor with the "**X**" in the top left corner. Profiilin yhteenvedossa näkyvät sitten sen nimi, päivän kokonaisbasaali (∑), yksiköt sekä IC- ja ISF-arvot kuvaajineen:
 
 ![Save](../images/setup-wizard/Wizard-Profile-Save.png)
 
@@ -419,11 +419,11 @@ Close the editor with the "**X**" in the top left corner. The profile summary th
 You can have several profiles defined, but only one activated profile running at any given time.
 ```
 
-Press the "**▶**" (activate) button at the bottom right. The "**Activate**" screen opens. As no insulin is in use yet, it first asks you to select the insulin you are using, so that the profile switch can record it. The "**Activate**" button stays greyed out until you do:
+Press the "**▶**" (activate) button at the bottom right. ”**Aktivoi**”-näkymä avautuu. As no insulin is in use yet, it first asks you to select the insulin you are using, so that the profile switch can record it. ”**Aktivoi**”-painike pysyy harmaana, kunnes teet sen:
 
 ![Select the insulin first](../images/setup-wizard/Wizard-Profile-Switch-NoInsulin.png)
 
-Press "**Select Insulin**" and choose the insulin you configured earlier. Leave the percentage at 100 % and press "**Activate**":
+Paina ”**Valitse insuliini**” ja valitse aiemmin määrittämäsi insuliini. Jätä prosenttiosuudeksi 100 % ja paina ”**Aktivoi**”:
 
 ![Activate](../images/setup-wizard/Wizard-Profile-Activate.png)
 
@@ -442,7 +442,7 @@ Your profile is now active. Press "**NEXT**" to go to the next screen.
 
 Now you select your insulin pump. Please read the documentation for your [insulin pump](../Getting-Started/CompatiblePumps.md).
 
-Scroll the list and select your pump. In this example we use the "**Virtual Pump**", which is useful while you are still learning and have not connected a real pump yet:
+Scroll the list and select your pump. Tässä esimerkissä käytämme ”**Virtuaalipumppu**” -lisäosaa, joka on hyödyllinen silloin, kun vielä opettelet etkä ole vielä yhdistänyt oikeaa pumppua:
 
 ![Pump](../images/setup-wizard/Wizard-Pump.png)
 
@@ -450,19 +450,19 @@ Many pumps are supported — scroll down to find yours:
 
 ![Pump more](../images/setup-wizard/Wizard-Pump-More.png)
 
-When you select a real pump, **AAPS** asks for a confirmation, because it will copy the basal rates of your profile to the pump and overwrite the basal rates stored there. Press "**OK**" only if the basal rates in your **AAPS** profile are correct; otherwise press "**Cancel**" and switch to the pump later:
+When you select a real pump, **AAPS** asks for a confirmation, because it will copy the basal rates of your profile to the pump and overwrite the basal rates stored there. Paina ”**OK**” vain, jos **AAPS**-profiilisi basaalitasot ovat oikein; muuten paina ”**Peruuta**” ja vaihda pumppuun myöhemmin:
 
 ![Confirmation when selecting a hardware pump](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
-If the pump you select communicates over Bluetooth, **AAPS** asks for permission to connect to nearby devices once you finish the Wizard (see [Bluetooth permission](#setup-wizard-bluetooth-permission)).
+Jos valitsemasi pumppu viestii Bluetoothin kautta, **AAPS** pyytää lupaa yhdistää lähellä oleviin laitteisiin, kun olet käynyt ohjatun käyttöönoton loppuun (katso [Bluetooth-käyttöoikeus](#setup-wizard-bluetooth-permission)).
 
-If you have already set up your profile and know how to connect your pump, feel free to connect it now. Otherwise leave it on **Virtual Pump** for the moment — you can change it anytime, or leave the Setup Wizard using the arrow in the top left corner and let **AAPS** first show you some blood glucose values.
+If you have already set up your profile and know how to connect your pump, feel free to connect it now. Muuten jätä toistaiseksi valinnaksi **Virtuaalipumppu** – voit vaihtaa sen milloin tahansa tai poistua ohjatusta käyttöönotosta vasemman yläkulman nuolella ja antaa **AAPS**:n ensin näyttää sinulle verensokeriarvoja.
 
 Press "**NEXT**" to go to the next screen.
 
 ## APS algorithm
 
-Use the OpenAPS SMB algorithm as your APS algorithm. Despite the name, the SMB feature of the algorithm is disabled until you are familiar with AAPS and have worked through the first objectives. OpenAPS SMB is newer and generally better than OpenAPS AMA anyway.
+Use the OpenAPS SMB algorithm as your APS algorithm. Nimestä huolimatta algoritmin SMB-toiminto on poissa käytöstä, kunnes olet tutustunut AAPS:ään ja käynyt läpi ensimmäiset tehtävät. OpenAPS SMB is newer and generally better than OpenAPS AMA anyway.
 
 SMB is disabled at the start because the SMB feature reacts faster to a blood sugar increase, using a Super Micro Bolus instead of increasing the basal rate percentage. Because your profile is generally not as good in the beginning as it is after some experience, the feature is disabled at first.
 
@@ -471,13 +471,13 @@ SMB is disabled at the start because the SMB feature reacts faster to a blood su
 OpenAPS AMA is the most basic algorithm which does not support micro boluses to correct high values. There might be circumstances where it is better to use this algorithm but it is not the recommendation.
 ```
 
-Select "**OpenAPS SMB**", then press "**Settings**" to see the details:
+Valitse ”**OpenAPS SMB**” ja katso tiedot painamalla ”**Asetukset**”:
 
 ![APS](../images/setup-wizard/Wizard-APS.png)
 
-The only option here is "**Use dynamic sensitivity**". Leave it off and change nothing for now — just read the text.
+Ainoa vaihtoehto tässä on ”**Käytä dynaamista herkkyyttä**”. Leave it off and change nothing for now — just read the text.
 
-Due to the limitations which are imposed by the **Objectives** you can't use either "closed loop" or "SMB features" at the moment anyway.
+**Tehtävien** asettamien rajoitusten vuoksi et voi tällä hetkellä joka tapauksessa käyttää ”closed loop”- etkä ”SMB”-toimintoja.
 
 Go back and press "**NEXT**" to go to the next screen:
 
@@ -489,46 +489,46 @@ Leave "**Sensitivity Oref1**" selected as the standard sensitivity plugin:
 
 ![Sensitivity](../images/setup-wizard/Wizard-Sensitivity.png)
 
-If you press "**Settings**" you can review the absorption settings; the defaults (_e.g._ a 6 h absorption cutoff) are fine for now.
+Jos painat ”**Asetukset**”, voit tarkistaa imeytymisasetukset; oletusarvot (_esim._ 6 h:n imeytymisen katkaisuaika) sopivat toistaiseksi.
 
 ![Sensitivity settings](../images/setup-wizard/Wizard-Sensitivity-Settings.png)
 
 Press "**NEXT**" to go to the next screen.
 
-## Start Objective 1
+## Tehtävän 1 aloittaminen
 
-You are now entering the Objectives — the qualification for access to further **AAPS** features.
+Siirryt nyt tehtäviin – ne ovat edellytys **AAPS**:n muiden toimintojen käyttöön saamiselle.
 
-Press "**Open Objectives**":
+Paina ”**Avaa Tehtävät**”:
 
 ![Objectives](../images/setup-wizard/Wizard-Objectives.png)
 
-Here we start Objective 1, even if at the moment our setup is not completely ready to successfully complete this Objective. But this is the start.
+Tässä aloitamme tehtävän 1, vaikka asetuksemme eivät vielä ole täysin valmiita tämän tehtävän onnistuneeseen suorittamiseen. But this is the start.
 
-Press the "**Start**" button of **Objective 1**:
+Paina **tehtävän 1** ”**Aloita**”-painiketta:
 
-![Objectives list](../images/setup-wizard/Wizard-Objectives-List.png)
+![Tehtävät-luettelo](../images/setup-wizard/Wizard-Objectives-List.png)
 
 The objective expands to show its individual checks. You can see that you already made some progress, while other items are still to be done:
 
 ![Objective started](../images/setup-wizard/Wizard-Objectives-Started.png)
 
-Go back, then press "**FINISH**" to complete the Setup Wizard:
+Palaa takaisin ja viimeistele ohjattu käyttöönotto painamalla ”**VALMIS**”:
 
 ![Finish](../images/setup-wizard/Wizard-Objectives-Finish.png)
 
-After pressing "**FINISH**" you arrive at the main screen of **AAPS**. A "**Notification**" panel may open with information messages, for example about the profile switch you just made — press "**Dismiss**" below each message to clear it.
+Kun olet painanut ”**VALMIS**”, siirryt **AAPS**:n päänäkymään. ”**Ilmoitus**”-paneeli voi avautua tiedotusviesteineen, esimerkiksi juuri tekemästäsi profiilin vaihdosta – poista kukin viesti painamalla sen alla ”**Hylkää**”.
 
-If you accidentally leave the Setup Wizard at any point, you can either simply re-start the Wizard, or change the [configuration of the AAPS loop](../SettingUpAaps/ChangeAapsConfiguration.md) manually.
+Jos poistut vahingossa ohjatusta käyttöönotosta missä tahansa vaiheessa, voit joko käynnistää sen uudelleen tai muuttaa [AAPS-loopin määrityksiä](../SettingUpAaps/ChangeAapsConfiguration.md) käsin.
 
 (setup-wizard-bluetooth-permission)=
 ## Bluetooth permission
 
-If you select a pump that connects over Bluetooth (for example **Omnipod Dash**), a banner reminds you that **AAPS** needs Bluetooth permission. You can press "**Dismiss**" for now — the permission is granted after you finish the Wizard:
+If you select a pump that connects over Bluetooth (for example **Omnipod Dash**), a banner reminds you that **AAPS** needs Bluetooth permission. Voit toistaiseksi painaa ”**Hylkää**” – käyttöoikeus myönnetään, kun olet käynyt ohjatun käyttöönoton loppuun:
 
 ![Bluetooth needed](../images/setup-wizard/Wizard-Pump-Bluetooth.png)
 
-Once the Setup Wizard is finished, the **AAPS** main screen shows a "**Permissions Required**" panel. The other permissions are already granted; press "**Grant**" next to "**Bluetooth**":
+Kun ohjattu käyttöönotto on valmis, **AAPS**:n päänäkymässä näkyy ”**Käyttöoikeuksia tarvitaan**” -paneeli. Muut käyttöoikeudet on jo myönnetty; paina ”**Bluetooth**”-kohdan vieressä ”**Myönnä**”:
 
 ![Bluetooth Grant](../images/setup-wizard/Wizard-Bluetooth-Permission.png)
 
@@ -536,4 +536,4 @@ Select "**Allow**" so **AAPS** can find and connect to your pump:
 
 ![Bluetooth Allow](../images/setup-wizard/Wizard-Bluetooth-Allow.png)
 
-If your **AAPS** loop is now fully setup, please move on to the next section ["Completing the objectives"](../SettingUpAaps/CompletingTheObjectives.md).
+Jos **AAPS**-looppisi on nyt kokonaan määritetty, siirry seuraavaan osioon [”Tehtävien suorittaminen”](../SettingUpAaps/CompletingTheObjectives.md).
