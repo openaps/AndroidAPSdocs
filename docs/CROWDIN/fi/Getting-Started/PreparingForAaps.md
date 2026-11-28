@@ -16,9 +16,9 @@ Many experience-related details in the **AAPS** documentation make more sense wh
 “With great power comes great responsibility…”
 
 ### Technical safety
-**AAPS** has an extensive set of safety features. These impose constraints which are gradually removed through staged completion of a series of [Objectives](../SettingUpAaps/CompletingTheObjectives.md) which involve testing specific parameters and answering multiple choice questions. **AAPS** features are unlocked as the Objectives are successfully completed. This process allows the user to migrate safely in stages from Open Loop to Closed Loop, while learning about the different features of **AAPS**.
+**AAPS** has an extensive set of safety features. Niistä seuraa rajoituksia, jotka poistuvat vähitellen, kun suoritat vaiheittain [tehtäviä](../SettingUpAaps/CompletingTheObjectives.md). Niissä testataan tiettyjä parametreja ja vastataan monivalintakysymyksiin. **AAPS**:n ominaisuudet avautuvat sitä mukaa, kun tehtävät suoritetaan onnistuneesti. This process allows the user to migrate safely in stages from Open Loop to Closed Loop, while learning about the different features of **AAPS**.
 
-The [Objectives](../SettingUpAaps/CompletingTheObjectives.md) have been designed to achieve the best possible introduction to **AAPS**, taking into consideration the typical errors and general trends **AAPS** developers have observed with new users. Mistakes can happen because the beginner is inexperienced and too eager to get started with **AAPS**, or has overlooked key points. The [Objectives](../SettingUpAaps/CompletingTheObjectives.md) aim to minimize these issues.
+[Tehtävät](../SettingUpAaps/CompletingTheObjectives.md) on suunniteltu antamaan paras mahdollinen johdatus **AAPS**:ään, ja niissä on huomioitu tyypilliset virheet ja yleiset suuntaukset, joita **AAPS**-kehittäjät ovat havainneet uusilla käyttäjillä. Mistakes can happen because the beginner is inexperienced and too eager to get started with **AAPS**, or has overlooked key points. [Tehtävien](../SettingUpAaps/CompletingTheObjectives.md) tarkoitus on vähentää näitä ongelmia.
 
 ### Medical safety
 ```{admonition} Avoid permanent and painful damage to your eyes and nerves
@@ -64,9 +64,9 @@ Common brand names of SGLT-2 inhibitors include: Invokana, Farxiga, Jardiance, G
 
 ### Key principles of looping with AAPS
 
-The key principles and concepts of looping must be understood before using **AAPS**. This is achieved by investing your personal time into reading the **AAPS** documentation, and completing the Objectives which aim to provide you with a solid platform for safe and effective use of **AAPS**. The volume of **AAPS** documentation may seem overwhelming at first but be patient and trust the process - with the proper approach, you'll get there!
+The key principles and concepts of looping must be understood before using **AAPS**. Tämä onnistuu, kun käytät omaa aikaasi **AAPS**-dokumentaation lukemiseen ja suoritat tehtävät, joiden tarkoitus on antaa sinulle vankka pohja **AAPS**:n turvalliseen ja tehokkaaseen käyttöön. The volume of **AAPS** documentation may seem overwhelming at first but be patient and trust the process - with the proper approach, you'll get there!
 
-The speed of progression will depend upon the individual, but be aware that completion of all the objectives typically takes 6 - 9 weeks. Many people start to build, install and set up **AAPS** well in advance of starting to use it. To aid with this, the system has a "virtual pump" which can be used during completion of the early objectives, so that you can become familiar with **AAPS** without actually using it to deliver insulin. A detailed breakdown of the timeline is given below, be aware that by objective 7 of **AAPS** you are closed looping, the later objectives add in additional features like **SMB** and **automations** which are useful to some users, but not essential to the core function of **AAPS**.
+Eteneminen riippuu yksilöstä, mutta huomaa, että kaikkien tehtävien suorittaminen kestää tyypillisesti 6–9 viikkoa. Many people start to build, install and set up **AAPS** well in advance of starting to use it. Tämän helpottamiseksi järjestelmässä on ”virtuaalipumppu”, jota voi käyttää ensimmäisten tehtävien aikana. Näin voit tutustua **AAPS**:ään ilman, että sillä annostellaan insuliinia. Yksityiskohtainen aikataulu on alla. Huomaa, että **AAPS**:n tehtävän 7 kohdalla käytät jo closed loopia; myöhemmät tehtävät tuovat lisäominaisuuksia, kuten **SMB**:n ja **automaatiot**, jotka ovat hyödyllisiä joillekin käyttäjille, mutta eivät välttämättömiä **AAPS**:n perustoiminnalle.
 
 Success with **AAPS** requires a proactive approach, a willingness to reflect on the BG data and flexibility to make the necessary adjustments to **AAPS** in order to improve your outcomes. Just as it is nearly impossible to learn to play a sport by reading about the rules alone, the same can be said of **AAPS**.
 
@@ -161,32 +161,32 @@ Both **Nightscout** and **AAPS** must be updated approximately once a year, as i
 (preparing-how-long-will-it-take)=
 ## How long will it take to set everything up?
 
-As mentioned earlier, using **AAPS** is more of a “journey” that requires investment of your personal time. It is not a one-time setup. Current estimates for building **AAPS**, installing and configuring **AAPS** and **CGM** software and getting from open loop to hybrid closed looping with **AAPS** are about 4 to 6 months overall. It is therefore suggested that you prioritize building the **AAPS** app and working through the early objectives as soon as possible, even if you are still using a different insulin delivery system (you can use a virtual pump up to objective 5).
+As mentioned earlier, using **AAPS** is more of a “journey” that requires investment of your personal time. It is not a one-time setup. Current estimates for building **AAPS**, installing and configuring **AAPS** and **CGM** software and getting from open loop to hybrid closed looping with **AAPS** are about 4 to 6 months overall. Siksi on suositeltavaa, että rakennat **AAPS**-sovelluksen ja käyt läpi ensimmäiset tehtävät mahdollisimman pian, vaikka käyttäisit vielä muuta insuliinin annostelujärjestelmää (voit käyttää virtuaalipumppua tehtävään 5 asti).
 
-Some of the objectives require a given amount of days to pass to make sure you understand the new functionality. It is not possible to bypass this waiting time; these minimum waiting times have been set for your own safety.
+Joissakin tehtävissä on kuluttava tietty määrä päiviä, jotta varmistetaan, että ymmärrät uuden toiminnon. It is not possible to bypass this waiting time; these minimum waiting times have been set for your own safety.
 
 Here is an approximate timeframe:
 
-| Tasks                                                         |           Approx time            |
-| ------------------------------------------------------------- |:--------------------------------:|
-| Initial reading of the documentation                          |             1-2 days             |
-| Configuring GitHub to allow the browser build                 |            1-4 hours             |
-| Setting up a reporting server                                 |              1 hour              |
-| Installing a CGM app (xDrip, BYODA, …)                        |              1 hour              |
-| Configuring CGM → xDrip → AAPS initially                      |              1 hour              |
-| Configuring AAPS → pump initially                             |              1 hour              |
-| Configuring AAPS → Nightscout/Tidepool (reporting only)       |              1 hour              |
-| Optional: Configuring Nightscout ↔ **AAPS** & NSFollowers     |              1 hour              |
-| Objective 1: Setting up visualization and monitoring          |              1 hour              |
-| Objective 2: Learn how to control AAPS                        |             2 hours              |
-| Objective 3: Prove your knowledge                             |          Up to 14 days           |
-| Objective 4: Starting on an open loop                         |        Minimum of 7 days         |
-| Objective 5: Understanding your open loop                     |              7 days              |
-| Objective 6: Starting to close the loop (Low Glucose Suspend) |   Minimum of 5, up to 14 days    |
-| Objective 7: Tuning the closed loop                           |  Minimum of 1 day, up to 7 days  |
-| Objective 8: Adjust basals and ratios, enable Autosens        | Minimum of 7 days, up to 14 days |
-| Objective 9: Enabling Super Micro Bolus (SMB)                 |        Minimum of 28 days        |
-| Objective 10: Automation                                      |        Minimum of 28 days        |
+| Tasks                                                           |           Approx time            |
+| --------------------------------------------------------------- |:--------------------------------:|
+| Initial reading of the documentation                            |             1-2 days             |
+| Configuring GitHub to allow the browser build                   |            1-4 hours             |
+| Setting up a reporting server                                   |              1 hour              |
+| Installing a CGM app (xDrip, BYODA, …)                          |              1 hour              |
+| Configuring CGM → xDrip → AAPS initially                        |              1 hour              |
+| Configuring AAPS → pump initially                               |              1 hour              |
+| Configuring AAPS → Nightscout/Tidepool (reporting only)         |              1 hour              |
+| Optional: Configuring Nightscout ↔ **AAPS** & NSFollowers       |              1 hour              |
+| Tehtävä 1: Visualisoinnin ja seurannan määrittäminen            |              1 hour              |
+| Tehtävä 2: Opi ohjaamaan AAPS:ää                                |             2 hours              |
+| Tehtävä 3: Osoita tietosi                                       |          Up to 14 days           |
+| Tehtävä 4: Aloitus open loopilla                                |        Minimum of 7 days         |
+| Tehtävä 5: Open loopin ymmärtäminen                             |              7 days              |
+| Tehtävä 6: Loopin sulkemisen aloittaminen (Low Glucose Suspend) |   Minimum of 5, up to 14 days    |
+| Tehtävä 7: Closed loopin hienosäätö                             |  Minimum of 1 day, up to 7 days  |
+| Tehtävä 8: Säädä basaaleja ja suhteita, ota Autosens käyttöön   | Minimum of 7 days, up to 14 days |
+| Tehtävä 9: Super Micro Bolusin (SMB) käyttöönotto               |        Minimum of 28 days        |
+| Tehtävä 10: Automaatio                                          |        Minimum of 28 days        |
 
 Once you are fully operational on **AAPS**, you will still need to regularly fine tune your settings in order to improve your overall diabetic management.
 
@@ -198,7 +198,7 @@ In addition to the medical warnings in the [safety section](#preparing-safety-fi
 
 #### Insulin choice
 
-**AAPS** calculations are based on insulin concentrations of 100U/ml (same as pump’s standard). You configure your insulin in **Manage → Insulin settings**: set its **Peak** and **DIA**, or use **Load peak from** to fill in the standard peak time of one of the presets:
+**AAPS** calculations are based on insulin concentrations of 100U/ml (same as pump’s standard). Insuliini määritetään kohdassa **Hallinta → Insuliiniasetukset**: aseta sen **Huippu** ja **DIA**, tai käytä **Lataa huippuaika lähteestä** -toimintoa, joka täyttää jonkin esiasetuksen vakiohuippuajan:
 
 - **Novorapid** (also for Humalog and NovoLog)
 - **Fiasp**
