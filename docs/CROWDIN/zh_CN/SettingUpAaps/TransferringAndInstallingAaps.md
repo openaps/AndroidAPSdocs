@@ -1,19 +1,19 @@
 # 在智能手机上传输和安装AAPS
 
-在之前的部分，[构建AAPS](../SettingUpAaps/BuildingAaps.md)中，您已经在计算机上构建了AAPS应用程序（这是一个.apk文件）。
+在上一部分[构建 **AAPS**](../SettingUpAaps/BuildingAaps.md) 中，您已经在电脑上构建了 **AAPS** 应用（一个 .apk 文件）。
 
-The next steps are to **transfer** the **AAPS** APK file (as well as other apps you may need, like BYODA, xDrip or another CGM receiver app) to your Android smartphone, and then **install** the app(s). Following installation of **AAPS** on the smartphone, you will then be able to move onto [**configuring the AAPS loop**](../SettingUpAaps/SetupWizard.md).
+接下来的步骤是把 **AAPS** APK 文件（以及您可能需要的其他应用，例如 BYODA、xDrip 或其他 CGM 接收应用）**传输**到您的 Android 智能手机上，然后**安装**这些应用。在智能手机上安装**AAPS**之后，您就可以继续进行[**配置AAPS闭环**](../SettingUpAaps/SetupWizard.md)了。
 
-This page also explains [Android developer verification](#android-developer-verification), a change Google is rolling out from September 2026 that affects installing self-built apps, and the [free installation methods](#android-developer-verification-free-methods) that keep working after the change.
+本页还介绍了 [Android 开发者验证](#android-developer-verification)（Google 从 2026 年 9 月开始推行的一项变更，会影响自己构建的应用的安装），以及在变更后仍然可用的[免费安装方法](#android-developer-verification-free-methods)。
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-## Installing AAPS by tapping the APK file
+## 通过点击 APK 文件安装 AAPS
 
-Today, you install **AAPS** by transferring the APK file to your phone and opening ("tapping") it. 有多种方法可以将**AAPS** APK文件从计算机传输到智能手机。在这里，我们介绍两种不同的方法：
+目前，您安装 **AAPS** 的方法是把 APK 文件传输到手机上，然后打开（“点击”）它。有多种方法可以将**AAPS** APK文件从计算机传输到智能手机。在这里，我们介绍两种不同的方法：
 
 * 方法一 - 使用您的Google drive（Gdrive）
 * 方法二 - 使用USB数据线
@@ -22,7 +22,7 @@ Today, you install **AAPS** by transferring the APK file to your phone and openi
 
 ```{admonition} Android developer verification
 :class: warning
-Google is rolling out [Android developer verification](#android-developer-verification) from September 2026 (starting in Brazil, Indonesia, Singapore and Thailand; worldwide in 2027). Where it is enforced, installing an APK by tapping the file — as described in both options below — is blocked. In that case, use one of the [free installation methods](#android-developer-verification-free-methods) further down this page.
+Google 从 2026 年 9 月开始推行 [Android 开发者验证](#android-developer-verification)（先在巴西、印度尼西亚、新加坡和泰国推行；2027 年推广到全球）。在强制执行验证的地方，通过点击文件安装 APK（即下面两种方法所述的方式）会被阻止。这种情况下，请使用本页下方的一种[免费安装方法](#android-developer-verification-free-methods)。
 ```
 
 ### 方法 1. 使用Google drive传输文件
@@ -33,7 +33,7 @@ Google is rolling out [Android developer verification](#android-developer-verifi
 
 ![启动云盘应用程序](../images/install/GoogleDriveInWebbrowser.png)
 
-Click **New** at the top left (or right-click an empty area below your files and folders) and select **File upload**.
+点击左上角的**新建**（或在文件和文件夹下方的空白处点击右键），然后选择**上传文件**。
 
 ![使用Google Drive应用程序上传apk文件](../images/install/GoogleDriveUploadFile.png)
 
@@ -45,19 +45,19 @@ Click **New** at the top left (or right-click an empty area below your files and
 
 ![启动Google Drive应用程序](../images/install/GoogleDriveMobileAPPLaunch.png)
 
-Launch the apk installation by tapping the filename in the Google Drive App on the mobile.
+在手机上的 Google Drive 应用中点击文件名，开始安装 apk。
 
 ![启动apk安装](../images/install/GoogleDriveMobileUploadedAPK.png)
 
-In case you get a security notice that you are not allowed to install apps from Google Drive at the moment, tap "Settings" and allow it for that short moment, then disallow it afterwards, as it is a security risk to leave it enabled all the time.
+如果您收到安全提示，说您目前不允许从 Google Drive 安装应用，请点击“设置”，只在这段很短的时间内允许，之后再禁止，因为一直开启会带来安全风险。
 
 ![Google Drive安全提示](../images/install/GoogleDriveMobileMissingSecuritySetting.png)
 
 ![Google Drive安全提示](../images/install/GoogleDriveMobileSettingSecuritySetting.png)
 
-After the installation finishes, you are done with this step.
+安装完成后，这一步就完成了。
 
-You should see the **AAPS** icon and be able to open the app.
+您应该能够看到**AAPS**图标，并能够打开应用程序。
 
 ```{warning}
 **重要安全提示​**
@@ -68,35 +68,35 @@ You should see the **AAPS** icon and be able to open the app.
 
 ### 方法 2. 使用USB数据线传输文件
 
-The second way to transfer the AAPS apk file is with a [USB cable](https://support.google.com/android/answer/9064445?hl=en).
+传输 AAPS apk 文件的第二种方法是使用 [USB 数据线](https://support.google.com/android/answer/9064445?hl=en)。
 
 使用USB数据线将电脑上的文件传输到手机上的“下载”文件夹中。
 
 在手机上，您需要允许从未知来源安装应用。有关如何执行此操作的说明可以在互联网上找到（_例如_[这里](https://www.expressvpn.com/de/support/vpn-setup/enable-apk-installs-android/)或[这里](https://www.androidcentral.com/unknown-sources)）。
 
-Once you have transferred the file by dragging it across, open the "Downloads" folder on the phone and press the AAPS apk file:
+把文件拖过去传输完成后，在手机上打开“下载”（Downloads）文件夹，然后点击 AAPS apk 文件：
 
-![The apk file in the Downloads folder](../images/install/install_01_downloads_apk.png)
+![“下载”文件夹中的 apk 文件](../images/install/install_01_downloads_apk.png)
 
-The first time, Android tells you that the phone is not allowed to install unknown apps from this source. Press "**Settings**":
+第一次安装时，Android 会提示该手机不允许安装来自此来源的未知应用。点击“**设置**”：
 
-![Security notice for unknown apps](../images/install/install_02_unknown_apps_notice.png)
+![未知应用的安全提示](../images/install/install_02_unknown_apps_notice.png)
 
-Enable "**Allow from this source**", then go back:
+启用“**允许来自此来源的应用**”，然后返回：
 
-![Allow from this source enabled](../images/install/install_04_unknown_apps_allowed.png)
+![已启用“允许来自此来源的应用”](../images/install/install_04_unknown_apps_allowed.png)
 
-Press the apk file again and select "**Install**":
+再次点击 apk 文件，然后选择“**安装**”：
 
-![Install prompt](../images/install/install_05_install_prompt.png)
+![安装提示](../images/install/install_05_install_prompt.png)
 
-When the installation is finished, press "**Open**" to start **AAPS**, or "**Done**" to open it later:
+安装完成后，点击“**打开**”启动 **AAPS**，或点击“**完成**”以后再打开：
 
-![App installed](../images/install/install_07_app_installed.png)
+![应用已安装](../images/install/install_07_app_installed.png)
 
 ```{warning}
-**IMPORTANT SAFETY NOTICE**
-Remember to disable "Allow from this source" again after the installation, as it is a security risk to leave it enabled all the time.
+**重要安全提示**
+安装完成后，请记得再次关闭“允许来自此来源的应用”，因为一直开启会带来安全风险。
 ```
 
 请继续[配置AAPS闭环](../SettingUpAaps/SetupWizard.md)。
@@ -104,171 +104,171 @@ Remember to disable "Allow from this source" again after the installation, as it
 (transferring-installing-play-protect-warning)=
 ## Google Play Protect 警告
 
-When you install **AAPS**, Google Play Protect may warn you that the app is unsafe, was built for an older version of Android and doesn't include the latest privacy protections.
+安装 **AAPS** 时，Google Play Protect 可能会警告您：该应用不安全，是为旧版 Android 构建的，并且不包含最新的隐私保护功能。
 
 ![Google Play Protect 警告](../images/troubleshooting/InstallGPP.png)
 
-This is expected for an app you built yourself. Tap **More details**, then **Install anyway**.
+对于自己构建的应用，这是正常的。点击**更多详情**，然后点击**仍然安装**。
 
-If the installation is **blocked** with a message about an unverified developer (not just a warning), see [Android developer verification](#android-developer-verification) below.
+如果安装被**阻止**，并显示有关未经验证的开发者的消息（不只是警告），请参阅下文的 [Android 开发者验证](#android-developer-verification)。
 
 (android-developer-verification)=
 
-## Android developer verification
+## Android 开发者验证
 
-Google is introducing **Android developer verification**: on most Android phones, apps will only install if they were registered with Google by a verified developer. This also applies to apps installed from an APK file ("sideloading") — which is how you install the **AAPS** app you built yourself.
+Google 正在推出 **Android 开发者验证**：在大多数 Android 手机上，只有由经过验证的开发者在 Google 注册过的应用才能安装。这也适用于通过 APK 文件安装的应用（“侧载”），而您自己构建的 **AAPS** 应用正是这样安装的。
 
-### What is changing
+### 有什么变化
 
-When you install **AAPS** on a phone with Google services (a "certified" Android device — virtually every phone sold with the Play Store), Android will check whether the app comes from a developer registered with Google. If not, the normal installation by tapping the APK file is blocked.
+当您在带有 Google 服务的手机（“经过认证”的 Android 设备，几乎所有带 Play 商店销售的手机都是）上安装 **AAPS** 时，Android 会检查该应用是否来自在 Google 注册过的开发者。如果不是，通过点击 APK 文件进行的正常安装就会被阻止。
 
-**The check happens when an app is installed or updated.** It does not remove apps that are already installed and running.
+**检查发生在安装或更新应用时。**它不会删除已经安装并正在运行的应用。
 
-Google is rolling this out gradually:
+Google 正在逐步推行这项变更：
 
-| When               | What happens                                                                                                                              |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| August 2026        | Free "limited distribution" developer accounts are open worldwide, and the "advanced flow" starts rolling out to phones                   |
-| September 30, 2026 | Verification is enforced in **Brazil, Indonesia, Singapore and Thailand**, for apps installed from Google Play and a few other app stores |
-| 2027               | Enforcement expands to the **rest of the world** and to **all installations**, including APK files                                        |
+| 时间              | 会发生什么                                                    |
+| --------------- | -------------------------------------------------------- |
+| 2026年8月         | 免费的“有限分发”开发者账号向全球开放，“高级流程”开始逐步推送到手机                      |
+| 2026 年 9 月 30 日 | 在**巴西、印度尼西亚、新加坡和泰国**，对从 Google Play 和其他少数应用商店安装的应用强制执行验证 |
+| 2027            | 强制执行扩大到**世界其他地区**和**所有安装方式**，包括 APK 文件                   |
 
-Details are published by Google on the [Android developer verification](https://developer.android.com/developer-verification) pages, including a [FAQ](https://developer.android.com/developer-verification/guides/faq). Google may still adjust dates and details; this page will be updated as the rollout progresses.
+Google 在 [Android 开发者验证](https://developer.android.com/developer-verification)页面上发布了详细信息，其中包括[常见问题](https://developer.android.com/developer-verification/guides/faq)。 Google 可能仍会调整日期和细节；本页会随推行进展而更新。
 
-### Does this affect me?
+### 这会影响我吗？
 
-- **Building AAPS is not affected at all.** The [browser build](#browser-build), the [Android Studio build](ComputerBuild.md) and the [CLI build](CLIBuild.md) work exactly as before, and your keystore does not change.
-- **Your current AAPS keeps running.** Verification is only checked when installing or updating an app.
-- **If you live in Brazil, Indonesia, Singapore or Thailand:** from September 30, 2026, verification is enforced for apps installed from Google Play and a few other app stores. Google states that installing an APK file directly is not covered by this first step, so **AAPS** should still install as usual. Nevertheless, prepare one of the [free installation methods](#android-developer-verification-free-methods) below now, so that you are not caught out if this changes.
-- **If you live anywhere else:** nothing changes for you before 2027, and doing nothing for now is a legitimate choice. But set up one of the [free installation methods](#android-developer-verification-free-methods) below while nothing is broken: discovering the block on the day an update is refused, with the [advanced flow's](#android-developer-verification-advanced-flow) 24-hour wait ahead of you, is the wrong moment.
-- **Old phones:** verification applies to phones running Android 7 or higher, which means every phone able to run **AAPS**.
+- **构建 AAPS 完全不受影响。**[浏览器构建](#browser-build)、[Android Studio 构建](ComputerBuild.md)和[命令行（CLI）构建](CLIBuild.md)与以前完全一样，您的密钥库（keystore）也不会改变。
+- **您当前的 AAPS 会继续运行。**只有在安装或更新应用时才会检查验证。
+- **如果您住在巴西、印度尼西亚、新加坡或泰国：**从 2026 年 9 月 30 日起，对从 Google Play 和其他少数应用商店安装的应用强制执行验证。 Google 表示，第一步不包括直接安装 APK 文件，因此 **AAPS** 应该仍能照常安装。尽管如此，请现在就准备好下面的一种[免费安装方法](#android-developer-verification-free-methods)，以免情况变化时措手不及。
+- **如果您住在其他任何地方：**2027 年之前您这边不会有任何变化，暂时什么都不做也是合理的选择。但请趁一切还正常时，设置好下面的一种[免费安装方法](#android-developer-verification-free-methods)：如果到某次更新被拒绝的那天才发现被阻止，而[高级流程](#android-developer-verification-advanced-flow)还需要等待 24 小时，那就太晚了。
+- **旧手机：**验证适用于运行 Android 7 或更高版本的手机，也就是所有能运行 **AAPS** 的手机。
 
 (android-developer-verification-free-methods)=
 
-## Free ways to install AAPS
+## 免费安装 AAPS 的方法
 
-You do **not** need to pay Google anything to keep using **AAPS**. There are several free methods; pick the one that matches your situation.
+您**不**需要向 Google 付任何费用就能继续使用 **AAPS**。有几种免费方法，请选择适合您情况的一种。
 
 ```{admonition} Which method should I use?
 :class: tip
-- You have a **computer** (whichever way you built **AAPS**): use [ADB](#android-developer-verification-adb) or, if you prefer to avoid the command line, the [web installer](#android-developer-verification-web). Both are exempt from verification, have no limits, and need no Google account.
-- You have **no computer at all**: use the [advanced flow](#android-developer-verification-advanced-flow) on your phone.
-- You prefer to register with Google so the normal "tap the APK" installation keeps working: a [free limited distribution account](#android-developer-verification-limited-account) exists, but it is untested with **AAPS**.
+- 您有**电脑**（无论您用哪种方式构建 **AAPS**）：使用 [ADB](#android-developer-verification-adb)，如果您不想用命令行，可以使用[网页安装程序](#android-developer-verification-web)。两者都不需要验证，没有限制，也不需要 Google 账号。
+- 您**完全没有电脑**：在手机上使用[高级流程](#android-developer-verification-advanced-flow)。
+- 您希望在 Google 注册，使正常的“点击 APK”安装继续可用：有一种[免费的有限分发账号](#android-developer-verification-limited-account)，但它尚未在 **AAPS** 上测试过。
 ```
 
 (android-developer-verification-adb)=
 
-### Option 1: Install with ADB (computer needed)
+### 方法 1：使用 ADB 安装（需要电脑）
 
-ADB (Android Debug Bridge) is Google's official tool for installing apps from a computer onto a phone with a USB cable. Google has confirmed that **apps installed with ADB do not require verification** — there is no waiting period, no device limit and no registration.
+ADB（Android Debug Bridge）是 Google 官方的工具，用于通过 USB 数据线把应用从电脑安装到手机上。 Google 已确认**使用 ADB 安装的应用不需要验证**：没有等待期，没有设备数量限制，也不需要注册。
 
-One-time preparation:
+一次性准备：
 
-1. On your phone, enable the hidden developer options: go to **Settings** > **About phone** (on some phones **Software information**) and tap **Build number** seven times, until the phone confirms you are a developer.
-1. Go back to the main **Settings**, open the new **Developer options** entry and enable **USB debugging**.
-1. On your computer, make sure ADB is available:
-   - If you use **Android Studio**, ADB is already installed with it.
-   - Otherwise, download Google's free [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) and unzip the folder. No installation is needed; ADB is the `adb` program inside that folder.
+1. 在手机上启用隐藏的开发者选项：进入 **设置** > **关于手机**（某些手机上是 **软件信息**），点击 **版本号** 七次，直到手机提示您已处于开发者模式。
+1. 返回 **设置** 主界面，打开新出现的 **开发者选项**，然后启用 **USB 调试**。
+1. 在电脑上，确保 ADB 可用：
+   - 如果您使用 **Android Studio**，ADB 已经随它一起安装好了。
+   - 否则，请下载 Google 免费的 [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools)，并解压该文件夹。不需要安装；ADB 就是该文件夹中的 `adb` 程序。
 
-Installing (and later updating) **AAPS**:
+安装（以及以后更新）**AAPS**：
 
-1. Connect the phone to the computer with a USB cable. There is no need to transfer the APK file to the phone first: ADB sends it straight from the computer.
-1. On the phone, accept the **Allow USB debugging?** prompt (the first time only).
-1. On the computer, open a terminal (command prompt) in the folder containing ADB and the **AAPS** APK file, and run:
+1. 用 USB 数据线将手机连接到电脑。不需要先把 APK 文件传输到手机上：ADB 会直接从电脑发送它。
+1. 在手机上，接受 **允许 USB 调试吗？** 提示（仅第一次）。
+1. 在电脑上，在包含 ADB 和 **AAPS** APK 文件的文件夹中打开终端（命令提示符），然后运行：
 
    ```
    adb install -r app-full-release.apk
    ```
 
-   Replace `app-full-release.apk` with the actual name of your APK file. The `-r` option updates an already installed **AAPS** while keeping all its data and settings.
+   将 `app-full-release.apk` 替换为您的 APK 文件的实际名称。 `-r` 选项会更新已经安装的 **AAPS**，同时保留它的所有数据和设置。
 
-1. Wait for `Success` to be displayed. **AAPS** is now installed on your phone.
+1. 等待显示 `Success`。 **AAPS** 现在已经安装到您的手机上了。
 
-The same command is used for every future update. The [Wear OS pages](../WearOS/WearOsSmartwatch.md) already use ADB in the same way to install the watch app.
+以后每次更新都使用同样的命令。 [Wear OS 页面](../WearOS/WearOsSmartwatch.md)已经以同样的方式使用 ADB 来安装手表应用。
 
-If you would rather not use a cable: on Android 11 and later, **wireless debugging** (also under **Developer options**) can do the same over Wi-Fi, after a one-time pairing with a code shown on the phone.
+如果您不想用数据线：在 Android 11 及更高版本上，**无线调试**（同样在 **开发者选项** 中）可以通过 Wi-Fi 完成同样的操作，只需先用手机上显示的配对码进行一次配对。
 
 (android-developer-verification-web)=
 
-### Option 2: Install from a web page (computer, no command line)
+### 方法 2：从网页安装（需要电脑，不需要命令行）
 
-If the command line is not for you, a web page can do exactly what ADB does, directly from your browser. Because it talks to the phone through the same mechanism as ADB, it carries the **same exemption from verification** — but there is nothing to download, no folder to unzip and no command to type.
+如果您不习惯使用命令行，可以用一个网页直接在浏览器中完成 ADB 所做的一切。因为它通过与 ADB 相同的机制与手机通讯，所以它同样**不需要验证**，但不需要下载任何东西，不需要解压文件夹，也不需要输入命令。
 
-This is the easiest route if you used the [browser build](#browser-build) and have never opened a command line.
+如果您使用的是[浏览器构建](#browser-build)，而且从未打开过命令行，这是最简单的方式。
 
-1. Enable **USB debugging** on the phone (steps 1 and 2 of the [ADB method](#android-developer-verification-adb) above — one-time setup).
-1. Open the **[AAPS web installer](#web-installer)** in your browser.
-1. Connect the phone with a USB cable and follow the instructions on the page: connect, choose your APK file, and install.
+1. 在手机上启用 **USB 调试**（见上面 [ADB 方法](#android-developer-verification-adb)的第 1 步和第 2 步，只需设置一次）。
+1. 在浏览器中打开 **[AAPS 网页安装程序](#web-installer)**。
+1. 用 USB 数据线连接手机，然后按照页面上的说明操作：连接，选择您的 APK 文件，然后安装。
 
-Three things to know:
+需要知道的三件事：
 
-- It only works in **Chrome, Edge or Opera**. Firefox and Safari cannot talk to USB devices.
-- Only one program can use the phone's ADB connection at a time, so **close Android Studio** (or anything else that uses ADB) before connecting.
-- A web page connected this way gets full control of your phone. **Use only the address above**, from the **AAPS** documentation — never an installer page found through a search engine. The **AAPS** web installer runs entirely in your browser: your APK file is not uploaded anywhere.
+- 它只能在 **Chrome、Edge 或 Opera** 中使用。 Firefox 和 Safari 无法与 USB 设备通讯。
+- 同一时间只能有一个程序使用手机的 ADB 连接，因此在连接前请**关闭 Android Studio**（或其他使用 ADB 的程序）。
+- 以这种方式连接的网页会获得对您手机的完全控制权。**只使用上面的地址**，即 **AAPS** 文档中给出的地址，绝不要使用通过搜索引擎找到的安装页面。 **AAPS** 网页安装程序完全在您的浏览器中运行：您的 APK 文件不会上传到任何地方。
 
 ```{admonition} No computer? A second phone works too
 :class: tip
-The web installer also works from **Chrome on another Android phone** with a USB-C to USB-C cable — so a parent can install **AAPS** onto a child's phone with no computer in the house.
+网页安装程序也可以在**另一部 Android 手机上的 Chrome** 中使用，只需一根 USB-C 转 USB-C 数据线，这样即使家里没有电脑，家长也能把 **AAPS** 安装到孩子的手机上。
 ```
 
 (android-developer-verification-advanced-flow)=
 
-### Option 3: The "advanced flow" on your phone (no computer needed)
+### 方法 3：在手机上使用“高级流程”（不需要电脑）
 
-Google provides an escape hatch for experienced users who understand the risks of installing unverified apps, called the **advanced flow**. Google started rolling it out to phones in August 2026, ahead of enforcement, so you can set it up now. It is a one-time setup on the phone itself, which **takes 24 hours** to complete:
+Google 为了解安装未经验证应用风险的有经验用户提供了一条例外途径，称为**高级流程**（advanced flow）。 Google 在强制执行之前，于 2026 年 8 月开始向手机推送这一功能，因此您现在就可以设置它。这是在手机上进行的一次性设置，需要 **24 小时**才能完成：
 
-1. Enable the hidden developer options (see step 1 of the ADB method above), then open **Settings** > **Developer options** > **Apps from unverified developers**.
-1. Turn on **Allow apps from unverified developers**. The phone asks for your screen lock to confirm it is you.
-1. The phone asks whether someone is asking you to turn on this setting, and explains that banks, government agencies or police would never ask you to do so. Read the warning and confirm that nobody is pressuring or guiding you (this is a protection against scammers).
-1. **Restart your phone.** This starts a one-time **24-hour waiting period**.
-1. After 24 hours, go back to **Settings** > **Developer options** > **Apps from unverified developers** to finish the setup.
-1. Choose whether to allow unverified apps for **7 days** or **indefinitely**. For **AAPS**, choose **indefinitely**, otherwise your next update will be blocked once the 7 days have passed.
+1. 启用隐藏的开发者选项（见上面 ADB 方法的第 1 步），然后打开 **设置** > **开发者选项** > **来自未经验证的开发者的应用**。
+1. 打开 **允许来自未经验证的开发者的应用**。手机会要求您输入屏幕锁定密码，以确认是您本人。
+1. 手机会询问是否有人要求您打开此设置，并说明银行、政府机构或警察绝不会要求您这样做。阅读警告，并确认没有人在逼迫或指导您（这是防范诈骗者的保护措施）。
+1. **重启手机。**这会开始一次性的 **24 小时等待期**。
+1. 24 小时后，再次进入 **设置** > **开发者选项** > **来自未经验证的开发者的应用**，完成设置。
+1. 选择允许未经验证的应用 **7 天**还是**无限期**。对于 **AAPS**，请选择**无限期**，否则 7 天过后，您的下一次更新就会被阻止。
 
-After this setup, installing or updating the **AAPS** APK works as it does today, with one extra warning that the app is from an unverified developer — tap **Install anyway**.
+完成此设置后，安装或更新 **AAPS** APK 的方式与现在相同，只是会多一个警告，说明该应用来自未经验证的开发者，请点击**仍然安装**。
 
-Good to know:
+需要了解：
 
-- You can turn **Developer options** off again afterwards: the advanced flow stays enabled. Google also does not give apps (such as banking apps) any way to detect that the advanced flow is enabled.
-- If you turn the advanced flow off, installing **or updating** **AAPS** is blocked again (your installed **AAPS** keeps running). You have a 10-minute window to turn it back on; after that, the 24-hour waiting period starts again.
-- Changing the phone's clock does not shorten the waiting period, and ADB cannot skip it.
-- Google states that your choice follows your Google account to your other devices, so a new phone should not mean another 24-hour wait.
-- If you cannot find **Apps from unverified developers** in the developer options, your phone has not received the feature yet. It is delivered by a system component called **Android Developer Verifier**, which Google is rolling out gradually through the Play Store. You can help it along by opening **Android Developer Verifier** in the Play Store.
+- 之后您可以再次关闭 **开发者选项**：高级流程会保持启用。 Google 也不会给应用（例如银行应用）任何方法来检测高级流程是否已启用。
+- 如果您关闭高级流程，安装**或更新** **AAPS** 会再次被阻止（已安装的 **AAPS** 会继续运行）。您有 10 分钟的时间可以重新打开它；超过时间后，24 小时等待期会重新开始。
+- 更改手机时钟不会缩短等待期，ADB 也无法跳过等待期。
+- Google 表示，您的选择会随您的 Google 账号同步到您的其他设备，因此换新手机时应该不需要再等待 24 小时。
+- 如果您在开发者选项中找不到 **来自未经验证的开发者的应用**，说明您的手机还没有收到此功能。此功能由一个名为 **Android Developer Verifier** 的系统组件提供，Google 正在通过 Play 商店逐步推送它。您可以在 Play 商店中打开 **Android Developer Verifier**，以加快推送。
 
 ```{note}
-Google describes this as a first version and may still change the screens and steps; this section will be updated with screenshots once the final version is available.
+Google 称这是第一个版本，屏幕和步骤可能还会变化；最终版本发布后，本节会补充截图。
 ```
 
 (android-developer-verification-limited-account)=
 
-### Option 4: Register with Google (free limited distribution account)
+### 方法 4：在 Google 注册（免费的有限分发账号）
 
-Google offers a **free** developer account type for hobbyists and personal use, called a **limited distribution account**, open to everyone since August 2026:
+Google 为业余爱好者和个人使用提供了一种**免费**的开发者账号类型，称为**有限分发账号**，从 2026 年 8 月起向所有人开放：
 
-- **No government ID** and **no fee** (unlike the paid developer account, which is not needed for personal **AAPS** use). You do need a Google account with 2-step verification, a Google payments profile holding your legal name and address, and a contact email address.
-- You register your app's package name in Google's Android Developer Console, and authorize the phones it may be installed on, up to **20 devices**, through a handshake with a QR code or link between the phone and the console.
-- Once registered, the normal installation (tapping the APK file) works again on the authorized phones, without ADB and without the advanced flow.
-- A limited distribution account can later be upgraded to a full account, but not the other way round.
+- **不需要政府身份证件**，**不收费**（与付费开发者账号不同，个人使用 **AAPS** 不需要付费账号）。您需要一个开启了两步验证的 Google 账号、一个包含您法定姓名和地址的 Google 付款资料，以及一个联系电子邮件地址。
+- 您需要在 Google 的 Android Developer Console 中注册应用的软件包名称，并通过手机与控制台之间的二维码或链接握手，授权最多 **20 台设备**安装该应用。
+- 注册后，在已授权的手机上，正常安装方式（点击 APK 文件）就可以再次使用，不需要 ADB，也不需要高级流程。
+- 有限分发账号以后可以升级为完整账号，但不能反过来。
 
 ```{warning}
-Google has not explained how registration works when many people build the same open-source app: every self-built **AAPS** uses the same package name (`info.nightscout.androidaps`) with a different signing key, and Google's FAQ states that a package name already in use by others cannot be claimed outright and requires an additional review. The outcome of such a review is unknown, and the paid developer account ($25 and a government ID) does not help here: paying only removes the 20-device cap, not the package name review.
+Google 还没有说明，当很多人构建同一个开源应用时注册如何进行：每个自己构建的 **AAPS** 都使用相同的软件包名称（`info.nightscout.androidaps`），但签名密钥不同，而 Google 的常见问题中说明，已被他人使用的软件包名称不能直接认领，需要额外审核。这种审核的结果未知，付费开发者账号（25 美元和政府身份证件）在这里也没有帮助：付费只会取消 20 台设备的上限，不会免除软件包名称的审核。
 
-For this reason, step-by-step instructions cannot be written yet. This section will be completed once registration has been tested with **AAPS**. In the meantime, ADB, the web installer and the advanced flow above are reliable alternatives.
+因此，目前还无法编写分步说明。在 **AAPS** 上测试过注册之后，本节会补充完整。在此期间，上面的 ADB、网页安装程序和高级流程都是可靠的替代方法。
 ```
 
-## What does not change
+## 哪些不会改变
 
-- Building **AAPS** yourself, with any of the three [build methods](BuildingAaps.md).
-- Your GitHub account, your build repository (AAPS Builder) or fork, and your keystore.
-- Your installed **AAPS** app, your settings and your [objectives](CompletingTheObjectives.md).
-- Phones without Google services, and [ADB installations](#android-developer-verification-adb) in general.
+- 使用三种[构建方法](BuildingAaps.md)中的任意一种自己构建 **AAPS**。
+- 您的 GitHub 账号、您的构建仓库（AAPS Builder）或复刻（fork），以及您的密钥库（keystore）。
+- 您已安装的 **AAPS** 应用、您的设置和您的[目标（Objectives）](CompletingTheObjectives.md)。
+- 没有 Google 服务的手机，以及一般的 [ADB 安装](#android-developer-verification-adb)。
 
 ## 获取帮助途径
 
-1. **Read** Google's [developer verification FAQ](https://developer.android.com/developer-verification/guides/faq) for questions about the verification itself.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md), if an installation is blocked.
-3. When asking for help, include your phone make and model, Android version, your country, and the exact message displayed when the installation fails.
+1. 有关验证本身的问题，请**阅读** Google 的[开发者验证常见问题](https://developer.android.com/developer-verification/guides/faq)。
+2. 如果安装被阻止，请在 [Discord](https://discord.gg/4fQUWHZ4Mw) 的 *#AAPS* 频道或其他[社区频道](../GettingHelp/WhereCanIGetHelp.md)中**提问**。
+3. 请求帮助时，请说明您的手机品牌和型号、Android 版本、所在国家，以及安装失败时显示的确切消息。
 
 ```{toctree}
 :hidden:
 
-AAPS web installer <WebInstaller.md>
+AAPS 网页安装器 <WebInstaller.md>
 ```
