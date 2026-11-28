@@ -10,7 +10,7 @@ Quand **AAPS** est installé pour la première fois, chaque objectif doit être 
 
 Les **Objectifs 1 à 8** vous guident de la configuration d'**AAPS** sur votre smartphone jusqu'à la boucle fermée hybride « de base ». Cela prend environ 6 semaines. Vous pouvez aller jusqu'à l'**Objectif 5** avec une pompe virtuelle (et en utilisant pendant ce temps une autre méthode pour l'administration de l'insuline). Les **Objectifs 9 et 10** servent à tester des fonctions plus avancées d'**AAPS**, pour mieux contrôler votre diabète. Ils prennent jusqu'à 3 mois, peut-être plus. Plus de détails sur une estimation du temps nécessaire sont disponibles ici : [Combien de temps cela prendra-t-il ?](#preparing-how-long-will-it-take)
 
-As well as progressing through the **Objectives**, if required, you can also remove your progress and [go back to an earlier objective](#CompletingTheObjectives-go-back-in-objectives).
+En plus d'avancer dans les **Objectifs**, vous pouvez aussi, si nécessaire, supprimer votre progression et [revenir à un objectif précédent](#CompletingTheObjectives-go-back-in-objectives).
 
 ## Sauvegardez vos paramètres
 
@@ -94,7 +94,7 @@ Temps minimum pour compléter cet objectif : **7 jours**. Vous serez obligé d'
 - Utilisez des [**Cibles temporaires**](../DailyLifeWithAaps/TempTargets.md) si nécessaire. Après avoir traité une hypo, utilisez la « cible temporaire Hypo » prédéfinie pour éviter que le système corrige trop fort quand la glycémie remonte.
 - Si vous êtes encore en [Mode simple](#preferences-simple-mode) à ce stade, c'est sans doute le bon moment pour le désactiver.
 
-To reduce the number of proposed basal rate changes while in Open Loop, you can still use the tips described in [**Objective 3**](#objectives-objective3). Vous pouvez aussi modifier le pourcentage minimum des changements de débit basal recommandés avec le paramètre « **Mode boucle ouverte, changement minimum** » dans **Paramètres → Boucle**. Plus la valeur est élevée, moins vous recevrez de notifications de changement.
+Pour réduire le nombre de changements de débit basal proposés en Boucle Ouverte, vous pouvez toujours utiliser les conseils de l'[**Objectif 3**](#objectives-objective3). Vous pouvez aussi modifier le pourcentage minimum des changements de débit basal recommandés avec le paramètre « **Mode boucle ouverte, changement minimum** » dans **Paramètres → Boucle**. Plus la valeur est élevée, moins vous recevrez de notifications de changement.
 
 ![Boucle ouverte, changement minimum demandé](../images/objectives/OpenLoop_MinimalRequestChange2.png)
 
@@ -202,7 +202,7 @@ Dans l'**Objectif 9**, vous allez découvrir et utiliser le **« Super Micro Bo
 Temps minimum pour compléter cet objectif : **28 jours**. Vous serez obligé d'attendre que ce temps soit écoulé. Vous ne pouvez pas passer à l'Objectif suivant avant la fin de ce délai.
 
 - La [section SMB de cette documentation](#Open-APS-features-super-micro-bolus-smb) et la [partie sur oref1 dans la documentation openAPS](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html) sont à lire absolument pour comprendre les **SMB** et le concept de **basal temporaire à zéro**.
-- Ensuite, vous pouvez [augmenter maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) pour que les **SMB** fonctionnent plus efficacement. maxIOB comprend maintenant toute l'**IA**, pas seulement le basal accumulé. Ce seuil met les **SMB** en pause jusqu'à ce que l'IA descende sous cette valeur (_par ex._ **maxIOB** est réglé à 7 U et un bolus de 8 U est fait pour couvrir un repas : les SMB sont mis en pause et ne sont pas donnés tant que l'**IA** ne descend pas sous 7 U). Un bon début est de régler **maxIOB** = **bolus repas moyen + 3x le basal quotidien max**, où « basal quotidien max » est la valeur horaire maximum sur toutes les tranches horaires de la journée. See [objective 7](#objectives-objective7) as reference.
+- Ensuite, vous pouvez [augmenter maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) pour que les **SMB** fonctionnent plus efficacement. maxIOB comprend maintenant toute l'**IA**, pas seulement le basal accumulé. Ce seuil met les **SMB** en pause jusqu'à ce que l'IA descende sous cette valeur (_par ex._ **maxIOB** est réglé à 7 U et un bolus de 8 U est fait pour couvrir un repas : les SMB sont mis en pause et ne sont pas donnés tant que l'**IA** ne descend pas sous 7 U). Un bon début est de régler **maxIOB** = **bolus repas moyen + 3x le basal quotidien max**, où « basal quotidien max » est la valeur horaire maximum sur toutes les tranches horaires de la journée. Voir l'[objectif 7](#objectives-objective7) comme référence.
 - Évaluez votre vitesse d'absorption des glucides et pensez à modifier le paramètre « min_5m_carbimpact » dans [Paramètres → Paramètres d’absorption → min_5m_carbimpact](#Preferences-min_5m_carbimpact) si vous la trouvez trop lente ou trop rapide.
 
 (objectives-objective10)=
