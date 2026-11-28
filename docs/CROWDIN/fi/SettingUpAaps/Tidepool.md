@@ -42,7 +42,7 @@ Note: the Tidepool organization has brought the iOS Loop product to market with 
 
 - Avaa Tidepool-lisäosan ”**Asetukset**”-näkymästä kohta ”**Yhteysasetukset**”. Oletuksena ”**Käytä Nightscoutin yhteysasetuksia**” on päällä, joten Tidepool lataa tiedot samoilla ehdoilla, jotka olet asettanut Nightscoutille. Turn it off if you want separate conditions for Tidepool, for example to upload to Tidepool only on Wi-Fi and while charging, while Nightscout also uses mobile data.
 
-![Connection settings with Use Nightscout connection settings on](../images/v4/Tidepool/tidepool_connection_settings.png) ![Separate connection settings for Tidepool](../images/v4/Tidepool/tidepool_connection_settings_separate.png)
+![Yhteysasetukset, joissa ”Käytä Nightscoutin yhteysasetuksia” on päällä](../images/v4/Tidepool/tidepool_connection_settings.png) ![Separate connection settings for Tidepool](../images/v4/Tidepool/tidepool_connection_settings_separate.png)
 
 For more assistance on how to use your data once it is uploaded to Tidepool please visit: [https://www.tidepool.org/viewing-your-data](https://www.tidepool.org/viewing-your-data)
 
