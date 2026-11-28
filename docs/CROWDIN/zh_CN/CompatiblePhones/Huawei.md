@@ -1,57 +1,57 @@
-# How to configure a Huawei phone
+# 如何设置华为手机
 
-**Which phones this page covers:** Huawei phones running **EMUI 12 to EMUI 15**. All of these are based on Android 12, the minimum for the current version of **AAPS**. On a phone with an older EMUI version, you can only use an [older AAPS version](#maintenance-android-version-aaps-version).
+**本页适用的手机：**运行 **EMUI 12 至 EMUI 15** 的华为手机。这些版本都基于 Android 12，这是当前版本 **AAPS** 的最低要求。如果手机的 EMUI 版本较旧，您只能使用[较旧的 AAPS 版本](#maintenance-android-version-aaps-version)。
 
-```{admonition} HarmonyOS NEXT / HarmonyOS 5 phones :class: warning
+```{admonition} HarmonyOS NEXT / HarmonyOS 5 手机 :class: warning
 
-Recent Huawei phones sold in China run HarmonyOS NEXT (HarmonyOS 5 and above). This system is not Android anymore and cannot run **AAPS**. ```
+在中国销售的较新的华为手机运行 HarmonyOS NEXT（鸿蒙 HarmonyOS 5 及更高版本）。这个系统已经不是 Android，无法运行 **AAPS**。 ```
 
-Huawei phones close apps running in the background very aggressively. Apply all the settings below to **AAPS** and to your CGM app (for example xDrip+ or Juggluco), otherwise the loop and glucose readings may stop when the screen is off.
+华为手机会非常积极地关闭在后台运行的应用。请对 **AAPS** 和您的 CGM 应用（例如 xDrip+ 或 Juggluco）应用以下所有设置，否则在屏幕关闭时，闭环和血糖读数可能会停止。
 
-Menu names can differ slightly between models. If you can't find a setting, type its name in the search bar at the top of **Settings**.
+不同型号的菜单名称可能略有不同。如果找不到某个设置，请在**设置**顶部的搜索栏中输入它的名称。
 
-The screenshots below come from an older EMUI version. The settings are the same on EMUI 12 to 15.
+下面的截图来自较旧的 EMUI 版本。 EMUI 12 至 15 中的设置是相同的。
 
-## Ignore battery optimization
+## 忽略电池优化
 
-1. Open **Settings > Apps > Apps**.
-2. Tap the menu **⋮** in the top right corner and select **Special access > Battery optimization**.
-3. Tap the arrow at the top of the list and select **All apps**.
-4. Select **AAPS** and choose **Don't allow**. Huawei won't optimize apps in this list anymore.
-5. Repeat for your CGM app.
+1. 打开**设置 > 应用 > 应用管理**。
+2. 点击右上角的菜单 **⋮**，然后选择**特殊访问权限 > 电池优化**。
+3. 点击列表顶部的箭头，然后选择**所有应用**。
+4. 选择 **AAPS**，然后选择**不允许**。华为将不再优化此列表中的应用。
+5. 对您的 CGM 应用重复此操作。
 
-![Huawei - ignore battery optimization](../images/Huawei_BatteryOptimization.png)
+![华为 - 忽略电池优化](../images/Huawei_BatteryOptimization.png)
 
-## App launch: allow running in the background
+## 应用启动管理：允许在后台运行
 
-1. Open **Settings > Battery > App launch** (or **Settings > Apps > Apps >** select the app **> Battery > App launch**).
-2. Find **AAPS** and turn off **Manage automatically**.
-3. In the **Manage manually** window, turn on all three options: 
-    - **Auto-launch**
-    - **Secondary launch** (can be launched by other apps)
-    - **Run in background**
-4. Repeat for your CGM app.
+1. 打开**设置 > 电池 > 应用启动管理**（或**设置 > 应用 > 应用管理 >** 选择该应用 **> 电池 > 应用启动管理**）。
+2. 找到 **AAPS**，然后关闭**自动管理**。
+3. 在**手动管理**窗口中，打开全部三个选项： 
+    - **允许自启动**
+    - **允许关联启动**（可以被其他应用启动）
+    - **允许后台活动**
+4. 对您的 CGM 应用重复此操作。
 
-![Huawei - battery options](../images/Huawei_BatteryOptions.png)
+![华为 - 电池选项](../images/Huawei_BatteryOptions.png)
 
-## Lock AAPS in the recent apps
+## 在最近任务中锁定 AAPS
 
-Locked apps are not closed when you clear the recent apps list.
+清除最近任务列表时，已锁定的应用不会被关闭。
 
-1. Open the recent apps list.
-2. Swipe down on the **AAPS** card. A lock symbol appears on the card.
-3. Do the same for your CGM app.
+1. 打开最近任务列表。
+2. 在 **AAPS** 卡片上向下滑动。卡片上会出现一个锁的图标。
+3. 对您的 CGM 应用做同样的操作。
 
-![Huawei - lock app](../images/Huawei_LockApp.png)
+![华为 - 锁定应用](../images/Huawei_LockApp.png)
 
-## Power saving mode
+## 省电模式
 
-Keep **Power saving mode** and **Ultra power saving** turned off (**Settings > Battery**). They close background apps regardless of the settings above.
+请保持**省电模式**和**超级省电**处于关闭状态（**设置 > 电池**）。无论上面的设置如何，它们都会关闭后台应用。
 
-## If AAPS still stops in the background
+## 如果 AAPS 仍然在后台停止运行
 
-See [Don't kill my app](https://dontkillmyapp.com/huawei) for more Huawei-specific solutions.
+更多针对华为手机的解决方法，请参阅 [Don't kill my app](https://dontkillmyapp.com/huawei)。
 
-## Honor phones
+## 荣耀手机
 
-Honor is a separate brand now and its phones run MagicOS instead of EMUI. The background settings are very similar: look for **App launch** in the app's battery settings, turn off **Manage automatically** and allow all three options, then remove the app from battery optimization.
+荣耀（Honor）现在是一个独立的品牌，它的手机运行 MagicOS，而不是 EMUI。后台设置非常相似：在应用的电池设置中找到**应用启动管理**，关闭**自动管理**并允许全部三个选项，然后将该应用从电池优化中移除。
