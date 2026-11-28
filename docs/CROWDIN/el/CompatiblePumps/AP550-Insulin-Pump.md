@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# Αντλία ινσουλίνης AP550
 
-_Insulin Pump uAP 550S_
+_Αντλία ινσουλίνης uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_Αυτές οι οδηγίες είναι για τη ρύθμιση του AAPS και της αντλίας σας, αν χρησιμοποιείτε την uAP 550S. Ο οδηγός (driver) επικοινωνεί με την αντλία μέσω Bluetooth LE._
 
-The pump runs on standard **AAA batteries**.
+Η αντλία λειτουργεί με κοινές **μπαταρίες AAA**.
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## Σύζευξη αντλίας
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* Στην αρχική οθόνη του AAPS πατήστε το μενού (τρεις γραμμές) πάνω αριστερά και πηγαίνετε στη **Διαμόρφωση**.
+* Στην ενότητα της αντλίας επιλέξτε **AP550**. ![Διαμόρφωση του AAPS για την AP550](../images/AP550/configureBuilder.jpg)
+* Ανοίγει η οθόνη επισκόπησης της AP550. Πατήστε την κάρτα σύνδεσης που γράφει **«Η αντλία ινσουλίνης δεν έχει συζευχθεί»**. Μπορείτε επίσης να πατήσετε το κουμπί **«Σύζευξη»** στο κάτω μέρος
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![Επισκόπηση της AP550, χωρίς σύζευξη](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* Ξεκινά ο οδηγός σύζευξης. Μπορείτε να βρείτε την αντλία με δύο τρόπους:
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **Σάρωση** — ο οδηγός ψάχνει για κοντινές αντλίες για 15 δευτερόλεπτα και τις δείχνει σε λίστα με όνομα και σειριακό αριθμό (ο σειριακός αριθμός της αντλίας είναι στην ετικέτα στο πίσω μέρος). Πατήστε την αντλία σας στη λίστα.
+  2. **Κωδικός QR** — πατήστε «Σάρωση κωδικού QR» και στρέψτε την κάμερα στον κωδικό QR στο **πίσω μέρος της αντλίας**. Ο κωδικός QR περιέχει το μοντέλο και τον σειριακό αριθμό. Μετά το AAPS ψάχνει μέχρι να βρει την αντλία με αυτόν τον σειριακό αριθμό.
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![Οδηγός σύζευξης AP550, σάρωση](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* Το AAPS συνδέεται με την αντλία («Γίνεται σύνδεση Bluetooth...»).
+* **Γράψτε τον 6ψήφιο κωδικό σύζευξης που δείχνει η αντλία.** Πρέπει επίσης να επιβεβαιώσετε τον κωδικό στην αντλία. Λειτουργεί όπως μια κανονική σύζευξη Bluetooth, για παράδειγμα τηλεφώνου και ηχοσυστήματος αυτοκινήτου. ![AP550, εισαγωγή του κωδικού σύζευξης](../images/AP550/Enter_pairing_code.jpg)
+* Αν ο κωδικός είναι λάθος, μπορείτε να δοκιμάσετε μία φορά ακόμα. Μετά από δεύτερο λάθος κωδικό η σύνδεση κόβεται και ξεκινάτε πάλι από το βήμα της σάρωσης.
+* Όταν η σύζευξη πετύχει, βλέπετε «Επιτυχής σύζευξη αντλίας». Πατήστε OK για να γυρίσετε στην επισκόπηση.
 
-## Operating the pump
+## Χειρισμός της αντλίας
 
-The default password to enter the menu on the pump is **211**.
+Ο προεπιλεγμένος κωδικός για να μπείτε στο μενού της αντλίας είναι **211**.
 
 
-### Unlocking the pump
+### Ξεκλείδωμα της αντλίας
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **Πατήστε δύο φορές τον κύκλο στην οθόνη** για να ανάψει η οθόνη.
+2. Πατήστε το **κουμπί ξεκλειδώματος**.
+3. **Σύρετε προς τα πάνω** για ξεκλείδωμα. ![AP550, ξεκλείδωμα της αντλίας](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### Κουμπιά της αντλίας
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+Ο παρακάτω πίνακας δείχνει τα συνηθισμένα κουμπιά της αντλίας AP550 και τι κάνει το καθένα. Μια εικόνα οθόνης μπορεί να δείχνει πολλά κουμπιά μαζί· τότε η εικόνα πιάνει πολλές γραμμές και κάθε κουμπί έχει τη δική του γραμμή με περιγραφή.
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>Κουμπί</th>
     <th>Περιγραφή</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="κουμπιά"></td>
+    <td>1: Διακοπή έγχυσης της αντλίας (Stop pump Injection)</td>
   </tr>
-  <tr><td>2: bolus</td></tr>
-  <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>2: Bolus</td></tr>
+  <tr><td>3: Βασικός ρυθμός (basal)</td></tr>
+  <tr><td>4: Αλλαγή του σετ έγχυσης (Change the infusion set)</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="κουμπιά"></td>
+    <td>1: Ρυθμίσεις (Settings)</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2: Ιστορικό (History)</td></tr>
+  <tr><td>3: Πληροφορίες συσκευής (Device Info)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="μενού βασικού ρυθμού"></td>
+    <td>1: Κανονικός βασικός ρυθμός (Normal Basal Rate)</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2: Προσωρινός βασικός ρυθμός (Temporary Basal Rate)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="κουμπιά"></td>
+    <td>1: Ορισμός προσωρινού βασικού ρυθμού ως ποσοστό.</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2: Ορισμός προσωρινού βασικού ρυθμού ως ρυθμός (U/h)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="κουμπιά"></td>
+    <td>1: Χειροκίνητο bolus (Manual Bolus)</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2: Προκαθορισμένο bolus (Preset Bolus)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
-    <td>1: Alarm</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="κουμπιά"></td>
+    <td>1: Συναγερμός (Alarm)</td>
   </tr>
-  <tr><td>2: Time</td></tr>
-  <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>2: Ώρα (Time)</td></tr>
+  <tr><td>3: Έγχυση (Infusion)</td></tr>
+  <tr><td>4: Ασύρματη σύνδεση (Wireless)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="κουμπιά"></td>
+    <td>1: Ρυθμίσεις bolus (Bolus Settings)</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2: Όριο χαμηλής δεξαμενής (Low Reservoir Threshold)</td></tr>
+  <tr><td>3: Μέγιστος βασικός ρυθμός (Max basal)</td></tr>
+  <tr><td>4: Μέγιστο bolus (Max bolus)</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### Αλλαγή της δεξαμενής και του σετ έγχυσης
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+Το κουμπί **Change the infusion set** (αλλαγή του σετ έγχυσης) στο κύριο μενού χρησιμοποιείται κάθε φορά που πρέπει να ανοίξει η γραμμή χορήγησης. Υπάρχουν δύο περιπτώσεις:
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* η ινσουλίνη στη δεξαμενή τελείωσε και η δεξαμενή πρέπει να αλλαχτεί με νέα:
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550, αλλαγή δεξαμενής, βήματα 1 έως 3](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550, αλλαγή δεξαμενής, βήματα 4 έως 6](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550, αλλαγή δεξαμενής, βήματα 7 έως 9](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550, αλλαγή δεξαμενής, βήματα 10 έως 12](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550, αλλαγή δεξαμενής, βήματα 13 και 14](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* το σετ έγχυσης (σωληνάκι και καθετήρας) πρέπει να αλλαχτεί:
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550, μόνο πλήρωση, βήματα 1 έως 3](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550, μόνο πλήρωση, βήματα 4 έως 6](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550, μόνο πλήρωση, βήματα 7 έως 9](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550, μόνο πλήρωση, βήματα 10 έως 12](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### Συναγερμοί της αντλίας
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+Η αντλία δείχνει μια οθόνη συναγερμού όταν κάτι χρειάζεται την προσοχή σας. Η παρακάτω εικόνα δείχνει τους συναγερμούς όπως εμφανίζονται στην αντλία, μαζί με τα κουμπιά που μπορείτε να πατήσετε. Κάθε συναγερμός εξηγείται στον πίνακα.
 
 
 <table>
   <tr>
     <th>Συναγερμός</th>
-    <th>Meaning / what to do</th>
+    <th>Σημασία / τι να κάνετε</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="συναγερμοί της αντλίας"></td>
+    <td><strong>H1 Pump battery empty</strong> (άδεια μπαταρία αντλίας) — οι μπαταρίες AAA είναι άδειες. Αλλάξτε τις αμέσως.</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 Abnormal pump motor</strong> (βλάβη στο μοτέρ της αντλίας) — η αντλία βρήκε βλάβη στο μοτέρ. Σταματήστε να χρησιμοποιείτε την αντλία και επικοινωνήστε με τον προμηθευτή σας.</td></tr>
+  <tr><td><strong>H3 Insulin depleted</strong> (η ινσουλίνη τελείωσε) — Η ινσουλίνη τελείωσε. Η χορήγηση δεν μπορεί να ολοκληρωθεί.</td></tr>
+  <tr><td><strong>H4 Occlusion</strong> (απόφραξη) — το σωληνάκι ή ο καθετήρας έχει φράξει. Ελέγξτε το σετ έγχυσης και αλλάξτε το αν χρειάζεται.</td></tr>
+  <tr><td><strong>L1 Reservoir empty</strong> (δεξαμενή άδεια) —  Δεν βρέθηκε δεξαμενή.</td></tr>
+  <tr><td><strong>L2 Pipeline detachment</strong> (αποσύνδεση σωληνακιού) — το σωληνάκι έχει βγει. Συνδέστε ξανά ή αλλάξτε το σετ έγχυσης.</td></tr>
+  <tr><td><strong>L3 Low battery</strong> (χαμηλή μπαταρία) — οι μπαταρίες είναι σχεδόν άδειες. Αλλάξτε τις σύντομα.</td></tr>
+  <tr><td><strong>L4 Insufficient insulin</strong> (λίγη ινσουλίνη) — Η ινσουλίνη που έμεινε είναι κάτω από το όριο του συναγερμού.</td></tr>
 </table>
 
-### Pump prompts
+### Μηνύματα της αντλίας
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+Εκτός από τους συναγερμούς, η αντλία δείχνει και **μηνύματα**: σύντομες οθόνες που σας ζητούν να επιβεβαιώσετε μια ενέργεια ή που σας ενημερώνουν για την κατάσταση της αντλίας. Ο πίνακας παρακάτω δείχνει κάθε οθόνη μηνύματος και εξηγεί τι σημαίνει.
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>Μήνυμα</th><th>Σημασία</th>
+    <th>Μήνυμα</th><th>Σημασία</th>
+    <th>Μήνυμα</th><th>Σημασία</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="μήνυμα 1"></td>
+    <td>Η συσκευή ήταν σβηστή για πολύ χρόνο. Ρυθμίστε ξανά την ώρα.</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="μήνυμα 2"></td>
+    <td>Η τιμή είναι πάνω από το μέγιστο. Γράψτε την ξανά.</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="μήνυμα 3"></td>
+    <td>Χορηγήθηκαν ** U πριν από ** λεπτά.</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="μήνυμα 4"></td>
+    <td>Για αυτό το bolus μπορούν να χορηγηθούν το πολύ ** U.</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="μήνυμα 5"></td>
+    <td>Έχει φτάσει το όριο bolus 4 ωρών: ** U.</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="μήνυμα 6"></td>
+    <td>Έχει φτάσει το ημερήσιο όριο bolus: ** U.</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="μήνυμα 7"></td>
+    <td>Το bolus ακυρώθηκε. Ελέγξτε την καταγραφή.</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="μήνυμα 8"></td>
+    <td>Η έγχυση δεν μπορεί να συνεχιστεί όσο υπάρχει ο τρέχων συναγερμός.</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="μήνυμα 9"></td>
+    <td>Bolus σε εξέλιξη. Δεν επιτρέπεται η αλλαγή του σετ έγχυσης.</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="μήνυμα 10"></td>
+    <td>Προσωρινός βασικός ρυθμός σε εξέλιξη. Δεν επιτρέπεται η αλλαγή του σετ έγχυσης.</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="μήνυμα 11"></td>
+    <td>Bolus σε εξέλιξη. Δεν επιτρέπεται η επεξεργασία.</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="μήνυμα 12"></td>
+    <td>Προσωρινός βασικός ρυθμός σε εξέλιξη. Δεν επιτρέπεται η επεξεργασία.</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="μήνυμα 13"></td>
+    <td>Η δόση είναι 0. Δεν μπορεί να οριστεί.</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="μήνυμα 14"></td>
+    <td>Η έγχυση είναι σε παύση. Πηγαίνετε στην αρχική οθόνη για να συνεχίσετε την έγχυση.</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="μήνυμα 15"></td>
+    <td>Όλες οι εγχύσεις είναι σε παύση. Δεν επιτρέπεται η επεξεργασία.</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="μήνυμα 16"></td>
+    <td>Δεν είναι καινούρια μπαταρία.</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="μήνυμα 17"></td>
+    <td>Αλλάξτε την μπαταρία.</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="μήνυμα 18"></td>
+    <td>Ρυθμίστε ξανά την ώρα.</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="μήνυμα 19"></td>
+    <td>Ρυθμίστε ξανά τις παραμέτρους της αντλίας ινσουλίνης.</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="μήνυμα 20"></td>
+    <td>Υπάρχει μια ενέργεια που δεν ολοκληρώθηκε.</td>
   </tr>
 </table>
 
-## Overview screen
+## Οθόνη επισκόπησης
 
-The AP550 overview screen shows the state of the pump:
+Η οθόνη επισκόπησης της AP550 δείχνει την κατάσταση της αντλίας:
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* Κάρτα σύνδεσης στο πάνω μέρος: πατήστε την για **σύνδεση** ή **αποσύνδεση**.
+* Γραμμές πληροφοριών: σειριακός αριθμός, μπαταρία, τελευταία σύνδεση, ημερήσιες μονάδες, δεξαμενή, βασικός ρυθμός, βήμα βασικού ρυθμού, βήμα bolus, firmware, μέγιστο bolus, μέγιστος βασικός ρυθμός.
+* **Ιστορικό αντλίας** — bolus, προσωρινοί βασικοί ρυθμοί, συναγερμοί, γεμίσματα και άλλα. Αυτό το ιστορικό έρχεται από την ίδια την αντλία και μένει στο τηλέφωνο.
+* **Διακοπή έγχυσης αντλίας / Συνέχιση έγχυσης αντλίας** — αναστολή ή συνέχιση της αντλίας. Το AAPS σας ζητά πρώτα επιβεβαίωση.
+* **Κατάσταση σύνδεσης** — μια λίστα με παλαιότερες συνδέσεις και αποσυνδέσεις.
+* **Ενεργοποίηση/απενεργοποίηση ήχου αντλίας** — σίγαση ή ενεργοποίηση του ήχου της αντλίας. Το AAPS σας ζητά πρώτα επιβεβαίωση.
 
 ## Ρυθμίσεις
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+Ανοίξτε τις ρυθμίσεις της αντλίας από τη Διαμόρφωση (γρανάζι δίπλα στο AP550):
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
-* **Unpair** — forgets the pump.
+* **Εμφάνιση βασικού ρυθμού ως ποσοστό** — η αντλία χρησιμοποιεί προσωρινούς βασικούς ρυθμούς σε ποσοστό (10% – 300%). Όταν αυτό είναι ενεργό, το AAPS στέλνει και δείχνει τους προσωρινούς βασικούς ρυθμούς ως ποσοστό αντί για U/h.
+* **Ειδοποίηση κινδύνου υπογλυκαιμίας** — η αντλία προειδοποιεί όταν μια χαμηλή γλυκόζη είναι πιθανή στο κοντινό μέλλον. Το AAPS ελέγχει τον κίνδυνο μία φορά την ημέρα και μετά από κάθε bolus.
+* **Κατάργηση σύζευξης** — ξεχνά την αντλία.
 
-## Bolus limits
+## Όρια bolus
 
-The pump and the driver limit how much insulin can be given:
+Η αντλία και ο οδηγός περιορίζουν πόση ινσουλίνη μπορεί να δοθεί:
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* Μέγιστο μεμονωμένο bolus — ορίζεται στην αντλία.
+* **Συνολικό όριο bolus 4 ωρών** — 2× το μέγιστο bolus της αντλίας.
+* **Ημερήσιο συνολικό όριο bolus** — 4× το μέγιστο bolus της αντλίας.
 
-AAPS blocks a bolus which would go over one of these limits.
+Το AAPS μπλοκάρει ένα bolus που θα ξεπερνούσε ένα από αυτά τα όρια.
 
-## Errors and alarms
+## Σφάλματα και συναγερμοί
 
-### Errors during insulin delivery
+### Σφάλματα κατά τη χορήγηση ινσουλίνης
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+Αν η σύνδεση χαθεί ενώ γίνεται ένα bolus (για παράδειγμα απομακρυνθείτε από το τηλέφωνο), το AAPS δείχνει ένα μήνυμα ότι έχασε την επικοινωνία με την αντλία και σας ζητά να **ελέγξετε στην αντλία πόσο bolus χορηγήθηκε πραγματικά**. Η πραγματική ποσότητα διαβάζεται από την αντλία στην επόμενη σύνδεση.
 
-### Delivery error codes
+### Κωδικοί σφαλμάτων χορήγησης
 
-When a delivery fails, the pump reports a code. The most important ones:
+Όταν μια χορήγηση αποτύχει, η αντλία στέλνει έναν κωδικό. Οι πιο σημαντικοί:
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| Κωδικός | Σημασία                                                                          |
+| ------- | -------------------------------------------------------------------------------- |
+| 01      | Χειροκίνητη παύση της έγχυσης                                                    |
+| 03      | Βλάβη στο μοτέρ της αντλίας                                                      |
+| 04      | Άδεια μπαταρία αντλίας                                                           |
+| 05      | Έφτασε το ημερήσιο όριο δόσης                                                    |
+| 06      | Απόφραξη (φραγμένο σωληνάκι της αντλίας)                                         |
+| 07      | Δεξαμενή άδεια                                                                   |
+| 08      | Αποσύνδεση σωληνακιού                                                            |
+| 09      | Bolus πάνω από το μέγιστο της αντλίας                                            |
+| 10      | Χαμηλή μπαταρία — ή ένα bolus / προσωρινός βασικός ρυθμός τρέχει ήδη στην αντλία |
+| 12      | Σφάλμα επικοινωνίας, συνδέστε ξανά την αντλία                                    |
 
 ### Προβλήματα σύνδεσης
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+Όσο το AAPS προσπαθεί να βρει την αντλία, σας το θυμίζει κάθε λίγα λεπτά:
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. Βεβαιωθείτε ότι η αντλία είναι εντός εμβέλειας.
+2. Βεβαιωθείτε ότι το Bluetooth της αντλίας και του τηλεφώνου είναι ενεργό.
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+Αν το AAPS δεν λάβει δεδομένα γλυκόζης αίματος για πάνω από 10 λεπτά, δείχνει μια ειδοποίηση («Χάθηκαν τα δεδομένα γλυκόζης αίματος του AAPS») για να ελέγξετε τη σύνδεση.
 
-### Basal profile mismatch
+### Διαφορά στο προφίλ βασικού ρυθμού
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+Αν το προφίλ βασικού ρυθμού στην αντλία δεν ταιριάζει με το προφίλ στο AAPS, η αντλία δείχνει τον δικό της ρυθμό (για παράδειγμα «βασικός ρυθμός αντλίας: 0,80 U/h, ορίστε ξανά το προφίλ»). Στείλτε ξανά το προφίλ σας από το AAPS.
 
-## Unpair and switching phone
+## Κατάργηση σύζευξης και αλλαγή τηλεφώνου
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **Κατάργηση σύζευξης** — στις ρυθμίσεις της αντλίας πατήστε «Κατάργηση σύζευξης» και επιβεβαιώστε. Ο οδηγός ξεχνά τη διεύθυνση και τον σειριακό αριθμό της αντλίας. Η αντλία μένει συζευγμένη στις ρυθμίσεις Bluetooth του Android· μπορείτε να την αφαιρέσετε και από εκεί, αν θέλετε.
+* **Σύζευξη με άλλη αντλία** — απλά ξεκινήστε πάλι τον οδηγό σύζευξης. Η σύζευξη με νέα αντλία αντικαθιστά την παλιά καταχώριση, και το ιστορικό της παλιάς αντλίας δεν ενώνεται με το νέο.
+* **Αλλαγή τηλεφώνου** — καταργήστε τη σύζευξη στο παλιό τηλέφωνο (ή απλά κάντε ξανά σύζευξη), μετά κάντε [εξαγωγή ρυθμίσεων](../Maintenance/ExportImportSettings.md) στο παλιό τηλέφωνο, εγκαταστήστε το AAPS στο νέο τηλέφωνο και κάντε [εισαγωγή ρυθμίσεων](../Maintenance/ExportImportSettings.md). Αν η σύνδεση δεν επανέλθει, κάντε ξανά σύζευξη της αντλίας όπως περιγράφεται [παραπάνω](#AP550-Insulin-Pump-pairing-pump).
 
-## Timezone traveling with AP550
+## Αλλαγή ζώνης ώρας με την AP550
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+Η AP550 δεν υποστηρίζει αλλαγές ώρας πάνω από 24 ώρες. Αν ταξιδεύετε σε άλλες ζώνες ώρας, το AAPS ενημερώνει την ώρα της αντλίας στην επόμενη σύνδεση, αφού αλλάξει η ώρα του τηλεφώνου. Αν η διαφορά είναι πάνω από 24 ώρες, το AAPS σας ζητά να ελέγξετε πρώτα την ώρα στο τηλέφωνο και στην αντλία.
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+Να θυμάστε ότι οι αλλαγές ώρας στην αντλία μπορεί να προκαλέσουν λάθος καταγραφές βασικού ρυθμού στο ιστορικό της αντλίας. Δείτε επίσης [Ταξίδια σε άλλες ζώνες ώρας με αντλίες](#timezone-traveling-with-pumps).
