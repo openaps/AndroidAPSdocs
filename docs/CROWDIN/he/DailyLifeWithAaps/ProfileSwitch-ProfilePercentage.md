@@ -22,7 +22,7 @@ When first embarking on your **AAPS** journey, you will need to create a **Profi
 
     <br />1. במסך הראשי, **יש ללחוץ על שם הפרופיל** (ליד סמל הכוכב). [מסך הפרופיל](#ProfileSwitch-manage-v4) נפתח על הכרטיס של ה**פרופיל** הפעיל, שמסומן **פעיל**.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![לחיצה על שם הפרופיל במסך הראשי פותחת את מסך הפרופיל](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. כדי להשאיר את אותו **פרופיל**, יש להשאיר את הכרטיס **פעיל** בחור. כדי להחליף **פרופיל** באותו זמן, יש להחליק לכרטיס אחר.
     3. יש ללחוץ על הלחצן העגול **▶** (**הפעלה**) בפינה התחתונה. נפתח המסך **הפעלה**.
