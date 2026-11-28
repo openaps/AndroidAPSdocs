@@ -8,13 +8,13 @@ Developers are parents, caregivers, loved ones and people with diabetes working 
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Cum pot face o donație?
 
-You can support **AAPS** in several ways:
+Puteți susține **AAPS** în mai multe moduri:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** donați la [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** ajutați la finanțarea efortului de a certifica AAPS ca dispozitiv medical, la [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** trimiteți la această adresă **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## Pot scrie cod! Cum pot participa?
 
