@@ -57,7 +57,7 @@
 - **המכשיר הראשי** מריץ את בניית ה-`full` הרגילה של **AAPS** ומחובר למשאבה שלכם.
 - **המכשיר הראשי** משתמש ב-**NSClientV3** עם ה-Nightscout שלכם ומציג *מחובר*. יש לתת לו **אסימון מנהל (admin)** של ה-Nightscout שלכם: בעזרתו המכשיר הראשי יכול ליצור אסימון נפרד לכל מכשיר לקוח ולהציג אותו למכשיר הלקוח כקוד QR.
 - **מכשיר הלקוח** מריץ את **[AAPSClient](AapsClient.md)** (או **AAPSClient2** / **AAPSClient3** למטופלים נוספים — ראו [על AAPSClient, AAPSClient2 ו-AAPSClient3](#remotecontrol-aapsclient-versions)). הוא חייב להשתמש **באותו** Nightscout. אם מגדירים אותו עם קוד ה-QR של המכשיר הראשי, מכשיר הלקוח מקבל את כתובת ה-Nightscout ואת האסימון מהמכשיר הראשי; אחרת יש להגדיר בו קודם את **NSClientV3** בעצמכם.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. כל עוד השליטה ממכשירי לקוח מופעלת, **AAPS** משאיר את ה-websockets מופעלים, במכשיר הראשי ובמכשירי הלקוח המצומדים. Your Nightscout host must support websockets.
+- Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. פקודה תקפה רק למשך כמה שניות: בלי websockets היא נכשלת, במקום להגיע באיחור. כל עוד השליטה ממכשירי לקוח מופעלת, **AAPS** משאיר את ה-websockets מופעלים, במכשיר הראשי ובמכשירי הלקוח המצומדים. השרת המארח של Nightscout חייב לתמוך ב-websockets.
 ```
 
 צימוד וסנכרון הם שני דברים שונים:
@@ -134,7 +134,7 @@
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+מחשב בלי מצלמה: יש להשתמש שם ב-PIN.
 ```
 
 #### הזנת ה-PIN
@@ -336,11 +336,11 @@ A computer without camera: use the PIN there.
 
 לבעיות Nightscout / סנכרון יש לעיין קודם ב[פתרון תקלות ב-NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### צימוד
 
-**The QR code options cannot be chosen in the New client dialog**
+**אי אפשר לבחור את האפשרויות של קוד QR בחלון מכשיר לקוח חדש**
 
-The dialog says why:
+החלון מסביר למה:
 
 - *האסימון אינו אסימון מנהל (admin)*: יש לתת למכשיר הראשי אסימון מנהל של ה-Nightscout שלכם, או להוסיף את מכשיר הלקוח עם **PIN**.
 - *לא מחובר*: יש לחכות עד שהמכשיר הראשי מציג *מחובר* ב-**NSClientV3**.
@@ -353,19 +353,19 @@ The dialog says why:
 
 יש לבחור שם אחר, או להסיר קודם את מכשיר הלקוח ההוא.
 
-**The client says "This code is from another AAPS version"**
+**מכשיר הלקוח אומר "הקוד הזה הוא מגרסה אחרת של AAPS"**
 
 במכשיר הראשי ובמכשיר הלקוח חייבת לפעול **אותה** גרסה של **AAPS**. יש לעדכן את המכשיר עם הגרסה הישנה יותר.
 
-**The client says "This code has expired"**
+**מכשיר הלקוח אומר "תוקף הקוד הזה פג"**
 
 קוד שמצמד עובד בערך שתי דקות. יש להוסיף שוב את מכשיר הלקוח במכשיר הראשי כדי לקבל קוד חדש.
 
-**The client says "This phone is paired already"**
+**מכשיר הלקוח אומר "טלפון זה כבר מצומד"**
 
 יש לבטל קודם את הצימוד (**ניהול ← צימוד למכשיר ראשי ← ביטול צימוד**), ואז לסרוק שוב. קוד **רק Nightscout** עובד גם בטלפון מצומד.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**הצימוד מבוטל עם ההודעה "לא ניתן היה לשמור את הסוד לצימוד"**
 
 שום דבר לא שונה. יש להתחיל את הצימוד מחדש. אם זה ממשיך להיכשל, יש להפעיל מחדש את **AAPSClient** ולנסות שוב.
 
@@ -387,7 +387,7 @@ The dialog says why:
 - שני הטלפונים מחוברים ב-**NSClientV3** לאותו אתר Nightscout,
 - **websockets** מופעלים בשני הטלפונים.
 
-Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**. אם חיבור ה-websocket מתנתק שוב ושוב, השליטה מרחוק לא עובדת. ראו [פתרון תקלות ב-NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 **המכשיר הראשי דוחה פקודה**
 
@@ -399,15 +399,15 @@ Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**. If the w
 
 ### אסימונים והגדרות של Nightscout
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**מכשיר הלקוח אומר "המכשיר הראשי דחה את הפקודה: טלפון זה כותב ל-Nightscout עם אסימון אחר ולא עם האסימון שלו"**
 
 מכשיר הלקוח השתמש קודם באסימון ה-Nightscout הנפרד שלו ועכשיו כותב עם אסימון אחר, למשל אחרי שהוקלד אסימון בהגדרות ה-Nightscout שלו. יש להסיר את מכשיר הלקוח במכשיר הראשי ולהוסיף אותו שוב (ראו [אסימון ה-Nightscout הנפרד של מכשיר הלקוח](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**הכרטיס של מכשיר הלקוח מציג "משתמש באסימון ה-Nightscout …" באדום**
 
 מכשיר הלקוח עדיין כותב עם אסימון שיש לו יותר הרשאות ממה שהוא צריך. המכשיר הראשי שולח למכשיר הלקוח את האסימון האישי שלו (של מכשיר הלקוח) אחרי הצימוד, אבל רק אם למכשיר הראשי יש אסימון מנהל (admin). יש לבדוק את האסימון של המכשיר הראשי, או להגדיר שוב את מכשיר הלקוח עם קוד QR.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**יומן NSClient במכשיר הלקוח מציג "✕ SETTINGS … refused" וההגדרות שלו כבר לא עוקבות אחרי המכשיר הראשי**
 
 מישהו אחר כתב את מסמך ההגדרות של המכשיר הראשי, או שלמכשיר הראשי יש מפתח חדש (למשל אחרי שהנתונים שלו נמחקו). מכשיר לקוח מצומד מקבל את המפתח החדש בעצמו בפעם הבאה שהוא מתחבר ל-Nightscout. טלפון שרק קורא את Nightscout צריך שוב את קוד ה-QR של המכשיר הראשי (**קריאת Nightscout בלבד ← הצגת קוד QR**).
 
