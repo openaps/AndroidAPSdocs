@@ -1,12 +1,12 @@
 # Key AAPS features
 
-## Loop mode
+## Loopin käyttötila
 
-The loop status is shown on the main screen with one of the icons below.
+Loopin tila näkyy päänäkymässä yhtenä alla olevista kuvakkeista.
 
 **AAPS** offers several loop modes, such as Closed Loop (1), Low Glucose Suspend (LGS - 2) and Open Loop (3).
 
-See [AAPS screens > The main screen > Loop status](#AapsScreens-loop-status) for information on how to select the loop mode and on the other icons in the picture (4 to 6).
+Katso kohdasta [AAPS:n näkymät > Päänäkymä > Loopin tila](#AapsScreens-loop-status), miten loop-tila valitaan ja mitä kuvan muut kuvakkeet (4–6) tarkoittavat.
 
 ![Loop status](../images/main/main_loop_status.png)
 
@@ -18,13 +18,13 @@ See [AAPS screens > The main screen > Loop status](#AapsScreens-loop-status) for
 
 The suggestions will not be executed automatically (as in closed loop). The suggestions have to be enacted by the user manually into the pump (if using virtual pump) or by using a button if **AAPS** is connected to a real pump.
 
-When **AAPS** has a suggestion, a **Loop** entry with a green dot appears in the bottom navigation of the main screen. Press it to read the suggestion ("Accept new temp basal") with its rate, duration and reason, then press **Perform** to carry it out:
+When **AAPS** has a suggestion, a **Loop** entry with a green dot appears in the bottom navigation of the main screen. Paina sitä, niin näet ehdotuksen (”Hyväksy uusi tilapäinen basaali”) tason, keston ja perustelun. Toteuta ehdotus painamalla **Suorita**:
 
 ![Open loop suggestion with the Perform button](../images/screens/loop_tab.png)
 
 A suggestion is only valid for a few minutes. If it is older than about 9 minutes, or if the loop has been suspended or the pump disconnected in the meantime, **AAPS** refuses it and nothing is sent to the pump (*"This suggestion is too old. Nothing was sent to the pump. Wait for the next one."*). Wait for the next suggestion.
 
-This option is for getting to know how **AAPS** works or if you are using an unsupported pump. You will be in Open Loop, no matter what choice you make here, until the end of **[Objective 5](#objectives-objective5)**.
+This option is for getting to know how **AAPS** works or if you are using an unsupported pump. Olet Open Loop -tilassa riippumatta siitä, mitä tässä valitset, kunnes **[tehtävä 5](#objectives-objective5)** on suoritettu.
 
 (KeyAapsFeatures-LGS)=
 
@@ -34,9 +34,9 @@ In this mode, [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over
 
 This means that if blood glucose is dropping, **AAPS** can reduce the basal for you. But if blood glucose is rising, no automatic correction will be made. Your basal rates will remain the same as defined in your current **Profile**. Only if IOB is negative (from a previous Low Glucose Suspend) additional insulin will be given to lower **BG**.
 
-This mode is available starting at **[Objective 6](#objectives-objective6)**.
+Tämä tila on käytettävissä tehtävästä **[6](#objectives-objective6)** alkaen.
 
-Besides selecting it yourself, **AAPS** can also switch to this mode on its own: while you are working on **[Objective 6](#objectives-objective6)**, and whenever it detects duplicate BG readings (see [BG warning sign](#aaps-screens-bg-warning-sign)).
+Sen lisäksi, että voit valita tämän tilan itse, **AAPS** voi myös vaihtaa siihen itse: kun suoritat tehtävää **[6](#objectives-objective6)** ja aina kun se havaitsee päällekkäisiä verensokerilukemia (katso [verensokerin varoitusmerkki](#aaps-screens-bg-warning-sign)).
 
 (KeyAapsFeatures-ClosedLoop)=
 
@@ -46,7 +46,7 @@ Besides selecting it yourself, **AAPS** can also switch to this mode on its own:
 
 The Closed Loop works within numerous safety limits, which can be set individually.
 
-Closed Loop is only possible if you are in **[Objective 7](#objectives-objective7)** or higher and use a supported pump.
+Closed Loop on mahdollinen vain, jos olet tehtävässä **[7](#objectives-objective7)** tai pidemmällä ja käytät tuettua pumppua.
 
 (autosens)= (Open-APS-features-autosens)=
 
@@ -95,7 +95,7 @@ SMBs are shown on the [IOB graph](#aaps-screens-iob) with blue triangles. [Press
 
 SMB doesn't decide on its own that insulin is needed — it draws on the same blended BG predictions (eventual BG, zero-temp, COB, UAM) described in [how AAPS turns predictions into a dosing decision](#aaps-screens-how-predictions-become-a-dosing-decision). SMB and zero-temping are simply the two tools AAPS uses to act on that decision.
 
-**You must have started [objective 9](#objectives-objective9) to use SMB.**
+**Sinun on täytynyt aloittaa [tehtävä 9](#objectives-objective9), jotta voit käyttää SMB:tä.**
 
 See also [OpenAPS's oref1/SMB documentation](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html#understanding-super-micro-bolus-smb) for the full technical treatment, or [Tim's info on SMB](https://www.diabettech.com/artificial-pancreas/understanding-smb-and-oref1/) for a community write-up.
 
@@ -115,10 +115,10 @@ For example, if the highest basal rate in your profile was 0.5 U/h you could mul
 
 **AAPS** limits this value as a 'hard limit' according to [Settings > Safety > Patient age](#preferences-patient-type). The hard limits are as follows:
 
-- Child: 2
-- Teenager: 5
-- Adult: 10
-- Insulin-resistant adult: 12
+- Lapsi: 2
+- Nuori: 5
+- Aikuinen: 10
+- Insuliiniresistentti aikuinen: 12
 - Pregnant: 25
 
 *See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
@@ -166,17 +166,17 @@ When enabled, new settings become available.
 
 If this option is enabled, the sensitivity detection (autosens) can raise the target when sensitivity is detected (below 100%). In this case your target will be raised by the percentage of the detected sensitivity.
 
-If the target is modified due to sensitivity detection, it will be displayed with a green background on your main screen.
+Jos tavoitetta muutetaan herkkyyden tunnistuksen vuoksi, se näkyy päänäkymässäsi vihreällä taustalla.
 
 ![Target modified by autosens](../images/main/main_target_modified_by_autosens.png)
 
-This setting is available when one of "Use dynamic sensitivity" or "Use Autosens" are enabled.
+Tämä asetus on käytettävissä, kun joko ”Käytä dynaamista herkkyyttä” tai ”Käytä Autosensia” on käytössä.
 
 #### Resistance lowers target
 
 If this option is enabled, the sensitivity detection (autosens) can lower the target when resistance is detected (above 100%). In this case your target will be lowered by the percentage of the detected resistance.
 
-This setting is available when one of "Use dynamic sensitivity" or "Use Autosens" are enabled.
+Tämä asetus on käytettävissä, kun joko ”Käytä dynaamista herkkyyttä” tai ”Käytä Autosensia” on käytössä.
 
 ### Enable SMB
 
@@ -186,19 +186,19 @@ When enabled, new settings become available.
 
 (Open-APS-features-enable-smb-with-high-temp-targets)=
 
-#### Enable SMB with high temp target
+#### Ota SMB käyttöön korkealla tilapäisellä tavoitteella
 
-If this setting is enabled, **SMBs** will still be delivered even if the user has selected a high **Temp Target** (defined as 100 mg/dL or 5.6 mmol/L and above, regardless of **Profile** target). Use caution when enabling it: **SMBs** can become overly aggressive if your settings are not well tuned or if your **Profile** is subject to frequent variation (for example, with children).
+Jos tämä asetus on käytössä, **SMB**-boluksia annetaan edelleen, vaikka käyttäjä olisi valinnut korkean **tilapäisen tavoitteen** (korkea tarkoittaa 100 mg/dL tai 5,6 mmol/L ja yli, riippumatta **profiilin** tavoitteesta). Use caution when enabling it: **SMBs** can become overly aggressive if your settings are not well tuned or if your **Profile** is subject to frequent variation (for example, with children).
 
-When this setting is disabled, a high **Temp Target** turns **SMBs** off. For example, if this option is disabled, **SMBs** can be disabled by setting a **Temp Target** of 100 mg/dL or 5.6 mmol/L and above. This option will also disable **SMBs** regardless of what other condition is trying to enable SMB — apart from a low **Temp Target** such as **Eating Soon** (or any **Temp Target** of 98 mg/dL or 5.4 mmol/L and below), which may still deliver **SMBs** to drive **BG** towards the target.
+Kun tämä asetus ei ole käytössä, korkea **tilapäinen tavoite** poistaa **SMB**:t käytöstä. Jos tämä asetus ei esimerkiksi ole käytössä, **SMB**:t voi poistaa käytöstä asettamalla **tilapäisen tavoitteen**, joka on 100 mg/dL tai 5,6 mmol/L tai yli. Tämä asetus poistaa **SMB**:t käytöstä myös riippumatta siitä, mikä muu ehto yrittää ottaa SMB:n käyttöön – lukuun ottamatta matalaa **tilapäistä tavoitetta**, kuten **Ateria pian** (tai mitä tahansa **tilapäistä tavoitetta**, joka on 98 mg/dL tai 5,4 mmol/L tai alle), jolloin **SMB**-boluksia voidaan edelleen antaa **verensokerin** ohjaamiseksi kohti tavoitetta.
 
-This setting does not turn **SMB** on by itself. With a high temp target, **SMB** is only given if one of the other settings below (for example **Enable SMB always** or **Enable SMB with COB**) also allows it.
+This setting does not turn **SMB** on by itself. Korkealla tilapäisellä tavoitteella **SMB**:tä annetaan vain, jos jokin muista alla olevista asetuksista (esimerkiksi **Ota SMB aina käyttöön** tai **Ota SMB käyttöön COB:n aikana**) myös sallii sen.
 
 (Open-APS-features-enable-smb-always)=
 
-#### Enable SMB always
+#### Ota SMB aina käyttöön
 
-If this setting is enabled, SMB is always enabled (independent of COB, temp targets or boluses). If this setting is enabled, the rest of the enable settings below will have no effect. However, if **Enable SMB with high temp targets** is disabled and a high temp target is set, SMBs will be disabled.
+If this setting is enabled, SMB is always enabled (independent of COB, temp targets or boluses). If this setting is enabled, the rest of the enable settings below will have no effect. Jos **Ota SMB käyttöön korkealla tilapäisellä tavoitteella** ei kuitenkaan ole käytössä ja korkea tilapäinen tavoite on asetettu, SMB:t eivät ole käytössä.
 
 This setting is only available if **AAPS** detects that you are using a [reliable BG source](#GettingStarted-TrustedBGSource), with advanced filtering. FreeStyle Libre 1 is not considered a reliable source due to the risk of infinitely repeating old BG data in case of sensor failure.
 
@@ -208,24 +208,24 @@ Noisy data could cause **AAPS** to believe BG is rising really fast, resulting i
 
 If this setting is enabled, SMB is enabled when the COB is greater than 0.
 
-This setting is not visible if "Enable SMB always" is switched on.
+Tämä asetus ei näy, jos ”Ota SMB aina käyttöön” on päällä.
 
-#### Enable SMB with low temp target
+#### Ota SMB käyttöön matalalla tilapäisellä tavoitteella
 
-If this setting is enabled, SMB is enabled when a temp target is set (eating soon, activity, hypo, custom). If this setting is enabled but **Enable SMB with high temp target** is disabled, SMB will be enabled when a low temp target is set (98 mg/dL or 5.4 mmol/L and below) but disabled when a high temp target is set.
+If this setting is enabled, SMB is enabled when a temp target is set (eating soon, activity, hypo, custom). Jos tämä asetus on käytössä, mutta **Ota SMB käyttöön korkealla tilapäisellä tavoitteella** ei ole käytössä, SMB on käytössä matalalla tilapäisellä tavoitteella (98 mg/dL tai 5,4 mmol/L tai alle), mutta ei korkealla tilapäisellä tavoitteella.
 
-This setting is not visible if "Enable SMB always" is switched on.
+Tämä asetus ei näy, jos ”Ota SMB aina käyttöön” on päällä.
 
 #### Enable SMB after carbs
 
 If enabled, SMB is enabled for 6h after carbohydrates are announced, even if COB has reached 0.
 
-For safety reasons, this setting is only available if **AAPS** detects that you are using a reliable BG source. It is not visible if "Enable SMB always" is switched on.
+For safety reasons, this setting is only available if **AAPS** detects that you are using a reliable BG source. Se ei näy, jos ”Ota SMB aina käyttöön” on päällä.
 
 This setting is only available if **AAPS** detects that you are using a [reliable BG source,](#GettingStarted-TrustedBGSource) with advanced filtering. FreeStyle Libre 1 is not considered a reliable source due to the risk of infinitely repeating old BG data in case of sensor failure.
 
-Noisy data could cause **AAPS** to believe BG is rising really fast, resulting in the administration of unnecessary SMBs. For more information about noise and data smoothing, see [here](../CompatibleCgms/SmoothingBloodGlucoseData.md).  
-This setting is not visible if "Enable SMB always" is switched on.
+Noisy data could cause **AAPS** to believe BG is rising really fast, resulting in the administration of unnecessary SMBs. Lisätietoa kohinasta ja tietojen tasoituksesta on [täällä](../CompatibleCgms/SmoothingBloodGlucoseData.md).  
+Tämä asetus ei näy, jos ”Ota SMB aina käyttöön” on päällä.
 
 #### SMB interval
 
@@ -249,9 +249,9 @@ Default value: 30 min.
 
 This setting allows you to adjust the strength of SMB during UAM, when there are no more carbs.
 
-Default value : the same as **Max minutes of basal to limit SMB**.
+Oletusarvo: sama kuin **Basaalin enimmäisminuutit SMB:n rajoittamiseen**.
 
-This setting is only visible if "Enable SMB" and "Enable UAM" are switched on.
+Tämä asetus näkyy vain, jos ”Ota SMB käyttöön” ja ”Ota UAM käyttöön” ovat päällä.
 
 (enable-uam)=
 
@@ -269,9 +269,9 @@ Minimum grams of carbs to display a carbs suggestion alert. Eating of additional
 
 Carb required notifications can be pushed to Nightscout if wished, in which case an announcement will be shown and broadcast.
 
-In any case, the required carbs will be displayed in the COB section on your main screen.
+Joka tapauksessa tarvittavat hiilihydraatit näytetään päänäkymän COB-osiossa.
 
-![Display carbs required on main screen](../images/main/main_screen_carbs_required.png)
+![Tarvittavat hiilihydraatit päänäkymässä](../images/main/main_screen_carbs_required.png)
 
 ### Advanced Settings
 
@@ -279,7 +279,7 @@ For the full parameter reference (including settings not covered here), see [Ope
 
 **Always use short average delta instead of simple delta** If you enable this feature, **AAPS** uses the short average delta/blood glucose from the last 15 minutes, which is usually the average of the last three values. This helps **AAPS** to be steadier with noisy data sources like xDrip and Libre.
 
-**Max daily safety multiplier** This is an important safety limit. The default setting (which is unlikely to need adjusting) is 3. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 3x the highest hourly basal rate programmed in a user’s pump and/or profile. Example: if your highest basal rate is 1.0 U/h and max daily safety multiplier is 3, then **AAPS** can set a maximum temporary basal rate of 3.0 U/h (= 3 x 1.0 U/h).
+**Päivän maksimibasaalin turvakerroin** Tämä on tärkeä turvaraja. The default setting (which is unlikely to need adjusting) is 3. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 3x the highest hourly basal rate programmed in a user’s pump and/or profile. Example: if your highest basal rate is 1.0 U/h and max daily safety multiplier is 3, then **AAPS** can set a maximum temporary basal rate of 3.0 U/h (= 3 x 1.0 U/h).
 
 Default value: 3 (shouldn’t be changed unless you really need to and know what you are doing)
 
@@ -295,11 +295,11 @@ Default value: 4 (shouldn’t be changed unless you really need to and know what
 
 **Auto ISF** is an **experimental** algorithm for advanced users. It is built on OpenAPS SMB and adds rules that make the insulin sensitivity factor (ISF) stronger or weaker depending on how your glucose behaves.
 
-It is a development feature: it can only be switched on in a [dev build](../AdvancedOptions/DevBranch.md) with **Engineering Mode** enabled. In a regular release build it stays forced off and is therefore not shown in **Configuration → APS**. Completing the [Objectives](../SettingUpAaps/CompletingTheObjectives.md) does not unlock it.
+It is a development feature: it can only be switched on in a [dev build](../AdvancedOptions/DevBranch.md) with **Engineering Mode** enabled. Tavallisessa julkaisuversiossa se on pakotetusti pois käytöstä, eikä sitä siksi näytetä kohdassa **Kokoonpano → APS**. [Tehtävien](../SettingUpAaps/CompletingTheObjectives.md) suorittaminen ei avaa sitä käyttöön.
 
-After selecting it, its **Settings** contain the OpenAPS SMB settings plus an **AutoISF settings** group:
+Kun olet valinnut sen, sen **Asetukset**-kohdassa ovat OpenAPS SMB:n asetukset sekä **AutoISF-asetukset** -ryhmä:
 
-- **Enable AutoISF**: turns the ISF adjustments on. Without it, the algorithm behaves like OpenAPS SMB.
+- **Ota AutoISF käyttöön**: ottaa ISF:n säädöt käyttöön. Without it, the algorithm behaves like OpenAPS SMB.
 - **AutoISF min** and **AutoISF max**: how weak and how strong the ISF is allowed to become, in the same way as the Autosens limits. With the default value 1.0 the effect is switched off.
 - **Weights**: each one drives one rule, and the default value 0.0 switches the rule off. 
   - while glucose **accelerates**, ISF is strengthened (more insulin);
@@ -307,9 +307,9 @@ After selecting it, its **Settings** contain the OpenAPS SMB settings plus an **
   - while glucose is **below target**, ISF is weakened;
   - while glucose is **above target**, ISF is strengthened;
   - a **post-prandial** weight and a **duration** weight act after meals and when glucose stays high for a long time.
-- **SMB delivery ratio** (with a minimum, a maximum and a BG range): what share of the insulin required can be delivered as SMB.
-- **SMB max range extension**: by what factor the usual SMB size limit ([max minutes of basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minutes by default) may be exceeded. The default value 1 changes nothing; up to 5 is possible. Increase this experimental value slowly and with caution.
-- **IOB threshold percent**: the percentage of max IOB above which SMBs are disabled.
+- **SMB-annostelusuhde** (minimi, maksimi ja verensokerialue): kuinka suuri osa tarvittavasta insuliinista voidaan annostella SMB:nä.
+- **SMB:n enimmäisalueen laajennus**: millä kertoimella SMB:n tavallisen kokorajan ([max minutes of basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), oletuksena 30 minuuttia) saa ylittää. The default value 1 changes nothing; up to 5 is possible. Increase this experimental value slowly and with caution.
+- **IOB-rajan prosenttiosuus**: max IOB:n prosenttiosuus, jonka ylittyessä SMB:t poistetaan käytöstä.
 
     {admonition} Only for experienced users
     :class: danger
@@ -331,10 +331,10 @@ You cannot choose any value: For safety reason, there is a 'hard limit', which d
 
 The hardcoded parameters in **AAPS** are:
 
-- Child: 2
-- Teenager: 5
-- Adult: 10
-- Insulin resistant adult: 12
+- Lapsi: 2
+- Nuori: 5
+- Aikuinen: 10
+- Insuliiniresistentti aikuinen: 12
 - Pregnant: 25
 
 *See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
@@ -345,10 +345,10 @@ This parameter limits the maximum of basal IOB where **AAPS** still works. If th
 
 The default value is 2, but you should raise this parameter slowly to see how much it affects you and which value fits best. It is different for everyone and also depends on the average total daily dose (TDD). For safety reason, there is a limit, which depends on the patient age. The 'hard limit' for maxIOB is lower in AMA than in SMB.
 
-- Child: 3
-- Teenager: 5
-- Adult: 7
-- Insulin resistant adult: 12
+- Lapsi: 3
+- Nuori: 5
+- Aikuinen: 7
+- Insuliiniresistentti aikuinen: 12
 - Pregnant: 25
 
 *See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
@@ -368,7 +368,7 @@ If you have this option enabled, autosens can adjust targets (next to basal and 
 
 **Always use short average delta instead of simple delta** If you enable this feature, **AAPS** uses the short average delta/blood glucose from the last 15 minutes, which is usually the average of the last three values. This helps **AAPS** to work more steady with noisy data sources like xDrip and Libre.
 
-**Max daily safety multiplier** This is an important safety limit. The default setting (which is unlikely to need adjusting) is 3. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 3x the highest hourly basal rate programmed in a user’s pump. Example: if your highest basal rate is 1.0 U/h and max daily safety multiplier is 3, then **AAPS** can set a maximum temporary basal rate of 3.0 U/h (= 3 x 1.0 U/h).
+**Päivän maksimibasaalin turvakerroin** Tämä on tärkeä turvaraja. The default setting (which is unlikely to need adjusting) is 3. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 3x the highest hourly basal rate programmed in a user’s pump. Example: if your highest basal rate is 1.0 U/h and max daily safety multiplier is 3, then **AAPS** can set a maximum temporary basal rate of 3.0 U/h (= 3 x 1.0 U/h).
 
 Default value: 3 (shouldn’t be changed unless you really need to and know what you are doing)
 
@@ -386,13 +386,13 @@ Default value: 2
 
 ## Overview of hard-coded limits
 
-|            | Child | Teenager | Adult | Insulin resistant adult | Pregnant |
-| ---------- | ----- | -------- | ----- | ----------------------- | -------- |
-| MAXBOLUS   | 5     | 10       | 17    | 25                      | 60       |
-| MINDIA     | 5     | 5        | 5     | 5                       | 5        |
-| MAXDIA     | 9     | 9        | 9     | 9                       | 10       |
-| MINIC      | 2     | 2        | 2     | 2                       | 0.3      |
-| MAXIC      | 100   | 100      | 100   | 100                     | 100      |
-| MAXIOB_AMA | 3     | 5        | 7     | 12                      | 25       |
-| MAXIOB_SMB | 7     | 13       | 22    | 30                      | 70       |
-| MAXBASAL   | 2     | 5        | 10    | 12                      | 25       |
+|            | Lapsi | Nuori | Aikuinen | Insuliiniresistentti aikuinen | Pregnant |
+| ---------- | ----- | ----- | -------- | ----------------------------- | -------- |
+| MAXBOLUS   | 5     | 10    | 17       | 25                            | 60       |
+| MINDIA     | 5     | 5     | 5        | 5                             | 5        |
+| MAXDIA     | 9     | 9     | 9        | 9                             | 10       |
+| MINIC      | 2     | 2     | 2        | 2                             | 0.3      |
+| MAXIC      | 100   | 100   | 100      | 100                           | 100      |
+| MAXIOB_AMA | 3     | 5     | 7        | 12                            | 25       |
+| MAXIOB_SMB | 7     | 13    | 22       | 30                            | 70       |
+| MAXBASAL   | 2     | 5     | 10       | 12                            | 25       |
