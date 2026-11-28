@@ -7,33 +7,33 @@
 
 (the-homescreen)= (AapsScreens-the-homescreen)=
 
-## The main screen
+## 主界面
 
-![Main screen](../images/main/Home_Homescreen.png)
+![主界面](../images/main/Home_Homescreen.png)
 
 这是你打开**AAPS**后首先看到的界面，它包含了你日常所需的大部分信息。
 
-### Section A - Top bar
+### A 部分 - 顶部栏
 
-* The **menu** (☰) on the left opens the navigation drawer with **Treatments history**, **History browser**, **Statistics**, **Profile helper**, **Maintenance**, **Setup Wizard**, **Configuration** and more.
-* The **search bar** finds settings, dialogs and documentation — just start typing (see [Global search](../DailyLifeWithAaps/GlobalSearch.md)).
-* The **Settings** (gear) icon on the right opens all [settings](../SettingUpAaps/Preferences.md).
+* 左侧的**菜单**（☰）会打开侧边导航菜单，其中有**治疗历史**、**历史浏览**、**统计**、**配置文件助手**、**维护**、**设置向导**、**配置**等。
+* **搜索栏**可以查找设置、对话框和文档——直接开始输入即可（请参阅[全局搜索](../DailyLifeWithAaps/GlobalSearch.md)）。
+* 右侧的**设置**（齿轮）图标会打开所有[设置](../SettingUpAaps/Preferences.md)。
 
 (aaps-screens-profile--target)=
 
-### Section B - Status block
+### B 部分 - 状态区
 
 #### 当前血糖
 
-The latest blood glucose reading from your CGM is shown in the big circle on the left, together with the difference to the previous reading (delta) and the age of the reading.
+左侧的大圆圈中显示 CGM 的最新血糖读数，以及与上一个读数的差值（增量）和该读数距今的时间。
 
 BG值的颜色反映其状态与预定义[范围](#Preferences-range-for-visualization)的关系：
 
-* green = in range
-* red = below range
-* yellow = above range
+* 绿色 = 在范围内
+* 红色 = 低于范围
+* 黄色 = 高于范围
 
-![BG circle in range, green](../images/main/Home_Delta.png) ![BG circle above range, yellow](../images/main/Home_Delta_high.png) ![BG circle below range, red](../images/main/Home_Delta_low.png)
+![血糖圆圈在范围内，绿色](../images/main/Home_Delta.png) ![血糖圆圈高于范围，黄色](../images/main/Home_Delta_high.png) ![血糖圆圈低于范围，红色](../images/main/Home_Delta_low.png)
 
 (loop-status)= (AapsScreens-loop-status)=
 
@@ -41,104 +41,104 @@ BG值的颜色反映其状态与预定义[范围](#Preferences-range-for-visuali
 
 ![闭环状态](../images/main/main_loop_status.png)
 
-Next to the BG circle, an icon shows the running mode of the loop (from top to bottom in the picture):
+血糖圆圈旁边的图标显示闭环的运行模式（图中从上到下）：
 
-1. Green circle = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
-2. Purple circle with dotted line = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
-3. Blue circle with dotted line = [open loop](#KeyAapsFeatures-OpenLoop)
-4. Red circle with cross = loop disabled (not working permanently)
-5. Red pause icon = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown next to the icon
-6. Grey circle with plug = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown next to the icon
+1. 绿色圆圈 = [闭环](#KeyAapsFeatures-ClosedLoop)，闭环正在运行
+2. 带虚线的紫色圆圈 = [低血糖暂停（LGS）](#KeyAapsFeatures-LGS)
+3. 带虚线的蓝色圆圈 = [开环](#KeyAapsFeatures-OpenLoop)
+4. 带叉的红色圆圈 = 闭环已禁用（长期不工作）
+5. 红色暂停图标 = 闭环已暂停（暂时停止，但仍会输注基础胰岛素）- 剩余时间显示在图标旁边
+6. 带插头的灰色圆圈 = 泵已断开（暂时完全不输注胰岛素）- 剩余时间显示在图标旁边
 
-Press the icon to open the Loop dialog. The dialog's content depends on the current state:
+按下该图标可打开闭环对话框。对话框的内容取决于当前状态：
 
-* While the loop is **running** (closed, open or LGS), you can switch the running mode (Closed Loop, Low Glucose Suspend, Open Loop or Disable loop), **suspend** the loop or **disconnect** the pump for a chosen duration.
-* While the loop is **disabled**, you can re-enable it by selecting a running mode, or disconnect the pump.
-* While the loop is **suspended**, you can **resume** it, disconnect the pump, or pick a new duration under **Suspend loop** to extend the suspension.
-* While the pump is **disconnected**, you can **reconnect** the pump, or pick a new duration under **Disconnect pump** to extend the disconnection.
+* 当闭环处于**运行**状态（闭环、开环或 LGS）时，您可以切换运行模式（闭环、低血糖暂停、开环或禁用闭环），在选定的时长内**暂停**闭环，或**断开**泵连接。
+* 当闭环处于**禁用**状态时，您可以选择一种运行模式来重新启用它，或断开泵连接。
+* 当闭环处于**暂停**状态时，您可以**恢复**闭环、断开泵连接，或在**暂停闭环**下选择新的时长来延长暂停。
+* 当泵处于**断开**状态时，您可以**重新连接**泵，或在**断开泵连接**下选择新的时长来延长断开时间。
 
-When you extend a suspension or a disconnection, the new duration **starts from now**: it replaces the remaining time, it is not added to it. You do not have to resume or reconnect first.
+当您延长暂停或断开时，新的时长**从现在开始计算**：它会替换剩余时间，而不是加到剩余时间上。您不需要先恢复或重新连接。
 
-The dialog while the loop is running in closed loop:
+闭环以闭环模式运行时的对话框：
 
-![Loop dialog in closed loop](../images/loop/loop_dialog_closed_loop.png)
+![闭环模式下的闭环对话框](../images/loop/loop_dialog_closed_loop.png)
 
-The dialog while the loop is suspended, with **Resume** and the durations to extend the suspension:
+闭环暂停时的对话框，带有**恢复**和用于延长暂停的时长：
 
-![Loop dialog while the loop is suspended](../images/loop/loop_dialog_suspended.png)
+![闭环暂停时的闭环对话框](../images/loop/loop_dialog_suspended.png)
 
-The dialog while the pump is disconnected, with **Reconnect Pump** and the durations to extend the disconnection:
+泵断开时的对话框，带有**重新连接泵**和用于延长断开的时长：
 
-![Loop dialog while the pump is disconnected](../images/loop/loop_dialog_disconnected.png)
+![泵断开时的闭环对话框](../images/loop/loop_dialog_disconnected.png)
 
-The dialog in Low Glucose Suspend, in open loop and while the loop is disabled only differs in the running modes it offers:
+在低血糖暂停、开环和闭环禁用状态下，对话框的区别只在于它提供的运行模式：
 
-![Loop dialog in Low Glucose Suspend](../images/loop/loop_dialog_lgs.png)
+![低血糖暂停模式下的闭环对话框](../images/loop/loop_dialog_lgs.png)
 
-![Loop dialog in open loop](../images/loop/loop_dialog_open_loop.png)
+![开环模式下的闭环对话框](../images/loop/loop_dialog_open_loop.png)
 
-![Loop dialog while the loop is disabled](../images/loop/loop_dialog_disabled.png)
+![闭环禁用时的闭环对话框](../images/loop/loop_dialog_disabled.png)
 
-This is how the main screen looks in each mode. The color band at the top of the graph changes at the time of the switch.
+下面是每种模式下主界面的样子。在切换的时间点，图表顶部的颜色条会发生变化。
 
-Low Glucose Suspend:
+低血糖暂停：
 
-![Main screen in Low Glucose Suspend](../images/main/main_screen_loop_lgs.png)
+![低血糖暂停模式下的主界面](../images/main/main_screen_loop_lgs.png)
 
-Open loop:
+开环：
 
-![Main screen in open loop](../images/main/main_screen_loop_open.png)
+![开环模式下的主界面](../images/main/main_screen_loop_open.png)
 
-Loop disabled:
+闭环已禁用：
 
-![Main screen with the loop disabled](../images/main/main_screen_loop_disabled.png)
+![闭环禁用时的主界面](../images/main/main_screen_loop_disabled.png)
 
-Loop suspended — the remaining time is shown next to the icon:
+闭环已暂停——剩余时间显示在图标旁边：
 
-![Main screen with the loop suspended](../images/main/main_screen_loop_suspended.png)
+![闭环暂停时的主界面](../images/main/main_screen_loop_suspended.png)
 
-Pump disconnected — the remaining time is shown next to the icon. The treatment buttons stay in the QuickLaunch toolbar, so you can still record insulin given with a pen or carbs:
+泵已断开——剩余时间显示在图标旁边。治疗按钮仍保留在快速启动器工具栏中，因此您仍可以记录用胰岛素笔注射的胰岛素或碳水化合物：
 
-![Main screen with the pump disconnected](../images/main/main_screen_pump_disconnected.png)
+![泵断开时的主界面](../images/main/main_screen_pump_disconnected.png)
 
-A validation is required after each selection.
+每次选择后都需要确认。
 
-```{admonition} Alarm: the pump did not accept the zero temp basal :class: warning While the pump is disconnected, **AAPS** keeps a zero temporary basal on the pump and sets it again if it is missing. If this still fails after 10 minutes, **AAPS** raises an urgent alarm: *"The pump did not accept the zero temp basal. It may still be giving basal insulin. Check the pump."* The alarm repeats every 15 minutes until the zero temporary basal is set or the disconnection ends. If you see it, check your pump: it may be delivering basal insulin although **AAPS** shows it as disconnected.
+```{admonition} 警报：泵未接受零临时基础率 :class: warning 泵断开期间，**AAPS** 会在泵上保持零临时基础率，如果它丢失了，会重新设置。如果 10 分钟后仍然失败，**AAPS** 会发出紧急警报：*“泵未接受零临时基础率。它可能仍在输注基础胰岛素。请检查泵。”*该警报每 15 分钟重复一次，直到零临时基础率设置成功或断开结束。如果您看到它，请检查您的泵：虽然 **AAPS** 显示泵已断开，但泵可能仍在输注基础胰岛素。
 
-    <br />Note: the modes offered depend on your progress in the [Objectives](../SettingUpAaps/CompletingTheObjectives.md) — Closed Loop and LGS only become available as you complete them.
+    <br />注意：可用的模式取决于您在[目标（Objectives）](../SettingUpAaps/CompletingTheObjectives.md)中的进度——只有完成相应目标后，闭环和 LGS 才可用。
     
     (aaps-screens-bg-warning-sign)=
-    #### BG warning sign
+    #### 血糖警告标志
     
-    If **AAPS** detects a problem with the BG readings it receives, a shortcut to your BG source (named after it, for example **xDrip+ BG**) appears in the bottom bar of the main screen, with a red warning badge. Tap it to open the [BG source screen](#aaps-screens-bg-source).
+    如果 **AAPS** 发现收到的血糖读数有问题，主界面底部栏会出现一个指向您的血糖来源的快捷方式（以血糖来源命名，例如 **xDrip+ 血糖**），并带有红色警告标记。点击它可打开[血糖来源界面](#aaps-screens-bg-source)。
     
-    ##### Duplicate BG data
+    ##### 重复的血糖数据
     
-    The red warning sign is signaling you to get active immediately: You are receiving **duplicate BG data**, which prevents the loop from doing its work right. **AAPS** cannot calculate your BG trend reliably from duplicated readings, so it stops correcting.
+    红色警告标志提示您需要立即采取行动：您正在接收**重复的血糖数据**，这会使闭环无法正常工作。 **AAPS** 无法根据重复的读数可靠地计算血糖趋势，因此会停止矫正。
     
-    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the loop icon turns purple.
+    如果您的闭环处于闭环模式，**AAPS** 会将其切换为[低血糖暂停（LGS）](#KeyAapsFeatures-LGS)模式：闭环图标变为紫色。
     
-      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
+      ![重复的血糖数据：LGS 闭环图标和带红色警告标记的血糖来源快捷方式](../images/bg_warn_red.png)
     
-    Press the loop icon: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
+    按下闭环图标：顶部的**约束条件**卡片会告诉您原因：“BgQualityCheck: 因血糖来源中存在翻倍数值而进入 LGS 模式”。
     
-      ![Running mode dialog: LGS due to doubled values](../images/main/bg_doubled_constraint.png)
+      ![运行模式对话框：因数值翻倍而进入 LGS](../images/main/bg_doubled_constraint.png)
     
-    ```{admonition} Your loop is running in Low Glucose Suspend
+    ```{admonition} 您的闭环正以低血糖暂停模式运行
     :class: note
-    Your loop keeps running, but only to protect you against lows: **AAPS** can still reduce or suspend your basal, and it will not give any correction insulin until you solve this issue !
+    您的闭环会继续运行，但只用于防止低血糖：**AAPS** 仍可以降低或暂停您的基础率，但在您解决此问题之前，它不会输注任何矫正胰岛素！
     
 
 你需要找出为什么会收到重复的BG：
 
 * 你的Nightscout站点是否启用了Dexcom桥接？通过访问你的Nightscout实例的管理面板，编辑“enable”变量并删除“bridge”部分来禁用桥接。 (For Heroku [details can be found here](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* 是否有多个源将你的BG上传到Nightscout？ If you use the BYODA app, enable the upload in **AAPS** but do not enable it in xDrip, if you use that.
+* 是否有多个源将你的BG上传到Nightscout？如果您使用 BYODA 应用，请在 **AAPS** 中启用上传；如果您也使用 xDrip，请不要在 xDrip 中启用上传。
 * 是否有关注者可能收到你的BG但又将其再次上传到你的Nightscout站点？
-* Last resort: In [NSClient settings](#Preferences-nsclient), select the Synchronization settings and disable the "Receive CGM data from NS" option.
+* 最后的办法：在 [NSClient 设置](#Preferences-nsclient)中，选择同步设置，并禁用“从 NS 接收 CGM 数据”选项。
 
-To remove the warning immediately and get your loop correcting again, delete the duplicate entries from the BG source screen: tap the shortcut in the bottom bar. The duplicate reading is highlighted in red. Long press a reading to start selecting, tick the duplicates and tap the trash icon at the top right.
+要立即消除警告并让闭环重新开始矫正，请在血糖来源界面中删除重复的条目：点击底部栏中的快捷方式。重复的读数以红色突出显示。长按一个读数开始选择，勾选重复的读数，然后点击右上角的垃圾桶图标。
 
-![BG source screen: duplicates selected for deletion](../images/main/bg_source_delete_duplicates.png)
+![血糖来源界面：已选择要删除的重复读数](../images/main/bg_source_delete_duplicates.png)
 
 但是，如果有很多重复项，可能更容易：
 
@@ -146,42 +146,42 @@ To remove the warning immediately and get your loop correcting again, delete the
 * 在维护菜单中重置你的数据库，
 * 再次[导入你的设置](../Maintenance/ExportImportSettings.md)。
 
-    {admonition} Switch back to Closed Loop yourself
+    {admonition} 请自己切换回闭环
     :class: important
-    **AAPS** does not return to **Closed Loop** on its own once the duplicates are gone. Press the loop icon on the main screen and select **Closed Loop** again.
+    重复读数删除后，**AAPS** 不会自动返回**闭环**模式。请按下主界面上的闭环图标，然后再次选择**闭环**。
 
-##### Flat BG data
+##### 平坦的血糖数据
 
-With some BG sources (Libre 1, AiDEX, Glutec, Medtronic and sources that do not report their sensor type), **AAPS** also checks for readings that do not change: if your BG has changed by less than 2 mg/dL (0.1 mmol/L) for 45 minutes, the data is considered wrong. The BG source shortcut then shows a red flat-trend badge, and the loop stops any high temporary basal and gives no correction insulin until the readings change again. Check your sensor and the app that sends the readings.
+对于某些血糖来源（Libre 1、AiDEX、Glutec、Medtronic 以及不报告传感器类型的来源），**AAPS** 还会检查没有变化的读数：如果您的血糖在 45 分钟内变化小于 2 mg/dL（0.1 mmol/L），这些数据会被视为错误数据。此时血糖来源快捷方式会显示红色的平坦趋势标记，闭环会停止任何高临时基础率，并且在读数重新变化之前不输注矫正胰岛素。请检查您的传感器和发送读数的应用。
 
-##### Irregular BG data
+##### 不规则的血糖数据
 
-When readings arrive at irregular intervals or some are missing, **AAPS** recalculates 5-minute values from the readings it has. This happens for example after a sensor change, or with Libre sensors, whose timing slips a minute or two every few hours. The loop keeps working and you do not have to take any action. **AAPS** 4 no longer shows a yellow warning sign for this.
+当读数到达的间隔不规则或部分读数缺失时，**AAPS** 会根据已有的读数重新计算 5 分钟间隔的数值。例如在更换传感器之后，或者使用 Libre 传感器时（其时间每隔几个小时会偏移一两分钟），就会发生这种情况。闭环会继续工作，您不需要采取任何操作。 **AAPS** 4 不再为此显示黄色警告标志。
 
 #### 当前配置文件
 
-The current profile is displayed next to the star icon.
+当前配置文件显示在星形图标旁边。
 
-Tap the profile name to open the [Profile screen](#aaps-screens-profile), where you can view the profile details and [switch between different profiles](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+点击配置文件名称可打开[配置文件界面](#aaps-screens-profile)，您可以在其中查看配置文件详情并[在不同的配置文件之间切换](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)。
 
-To **change the profile percentage** (and its duration), tap the profile name, then tap the round **▶** (Activate) button at the bottom right of the Profile screen. In **AAPS** 3.x this screen opened with a long press on the profile name; in **AAPS** 4 a long press does nothing. Step by step: [Change the Profile Percentage](#ProfileSwitch-change-percentage).
+要**更改配置文件百分比**（及其持续时间），请点击配置文件名称，然后点击配置文件界面右下角的圆形 **▶**（激活）按钮。在 **AAPS** 3.x 中，长按配置文件名称会打开此界面；在 **AAPS** 4 中，长按没有任何作用。分步说明：[更改配置文件百分比](#ProfileSwitch-change-percentage)。
 
-![Profile with an active profile switch](../images/main/main_profile_switch.png)
+![带有生效中的配置文件切换的配置文件](../images/main/main_profile_switch.png)
 
 1. 使用标准配置文件激活时的常规显示。
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the profile name turns yellow while a temporary profile switch is running.
-3. Profile switch with a time shift of 1 hour and a remaining duration of 9 minutes.
+2. 指定百分比为 90%、剩余时长为 9 分钟的配置文件切换——临时配置文件切换运行期间，配置文件名称会变为黄色。
+3. 时间偏移为 1 小时、剩余时长为 9 分钟的配置文件切换。
 
 #### 血糖控制目标值
 
 ![临时目标剩余时长](../images/main/main_temp_target.png)
 
-The current target blood glucose level is displayed below the profile name.
+当前的目标血糖值显示在配置文件名称下方。
 
-Short press the target to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen.
+短按目标可打开**[临时目标](../DailyLifeWithAaps/TempTargets.md)**界面。
 
-1. Regular display: the target range defined in your profile.
-2. If a temp target is set, the target turns yellow/orange with the icon of the used preset, and the remaining time in minutes is shown in brackets.
+1. 常规显示：您的配置文件中设置的目标范围。
+2. 如果设置了临时目标，目标会变为黄色/橙色，并显示所用预设的图标，剩余时间（分钟）显示在括号中。
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -189,59 +189,59 @@ Short press the target to open the **[Temporary Target](../DailyLifeWithAaps/Tem
 
 当使用[SMB算法](#Config-Builder-aps)和[Autosens](#Open-APS-features-autosens)功能时，**AAPS**可以根据敏感性动态调整目标。
 
-Enable either one or both of the following options in [OpenAPS SMB settings](#Preferences-openaps-smb-settings):
+在 [OpenAPS SMB 设置](#Preferences-openaps-smb-settings)中启用以下一个或两个选项：
 
-* "Sensitivity raises target" and/or
-* "Resistance lowers target"
+* “敏感时提高目标”和/或
+* “抗药时降低目标”
 
-If **AAPS** detects resistance or sensitivity, the target will change from what is set from profile, and the displayed target changes color to indicate the adjustment.
+如果 **AAPS** 检测到胰岛素抵抗或胰岛素敏感性升高，目标将与配置文件中设置的不同，显示的目标会改变颜色来表示这一调整。
 
 (aaps-screens-iob-cob-basal-sens)=
 
-#### IOB, COB, basal and sensitivity
+#### IOB、COB、基础率和灵敏度
 
-![IOB, COB, basal and sensitivity](../images/main/main_iob_cob_basal_sensitivity.png)
+![IOB、COB、基础率和灵敏度](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **Syringe**: insulin on board (IOB) - amount of active insulin inside your body  
-    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
+1. **注射器**：活性胰岛素（IOB）- 您体内有效的胰岛素量  
+    如果只有标准基础率在运行，并且之前的大剂量已没有剩余胰岛素，活性胰岛素的数值将为零。 
     * 如果最近有一段时间基础量减少，IOB可能为负数。
-    * Press the chip to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
-2. **Grain**: [carbs on board (COB)](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before
-3. The teal button on the right reflects the **current basal delivery**: a flat line when the profile basal is running, a changed icon while a temporary basal rate is active
-4. The **percentage row** shows the current sensitivity ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). When the loop changes your ISF, the row also shows the profile ISF, an arrow and the ISF the loop uses now, for example "80% 2.0 ↗ 2.5". Press it to see the Autosens value and the effective ISF (second dialog in the picture). If the loop works with a different value than the last Autosens result (for example because a temp target changes your sensitivity), the dialog also shows that value as **Autosens in algorithm**. When Autosens is off, the loop keeps your profile ISF and no effective ISF is shown.
+    * 按下该标签可查看大剂量胰岛素和基础胰岛素各占多少（图中第一个对话框——这里是基础率降低一段时间后 IOB 为负数的情况）
+2. **谷物**：[活性碳水化合物（COB）](../DailyLifeWithAaps/CobCalculation.md) - 您之前吃下但尚未吸收的碳水化合物
+3. 右侧的青绿色按钮反映**当前基础率输注**：配置文件基础率运行时显示一条平线，临时基础率生效时图标会改变
+4. **百分比行**显示当前的灵敏度（[Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)）。当闭环更改您的 ISF 时，该行还会显示配置文件 ISF、一个箭头以及闭环当前使用的 ISF，例如“80% 2.0 ↗ 2.5”。按下它可查看 Autosens 数值和有效 ISF（图中第二个对话框）。如果闭环使用的数值与最近一次 Autosens 结果不同（例如因为临时目标改变了您的灵敏度），对话框还会将该数值显示为**算法中的 Autosens**。当 Autosens 关闭时，闭环会保持您的配置文件 ISF，不显示有效 ISF。
 
-The IOB dialog, opened by pressing the IOB chip:
+按下 IOB 标签打开的 IOB 对话框：
 
-![IOB dialog with bolus IOB and basal IOB](../images/main/main_chip_iob.png)
+![显示大剂量 IOB 和基础 IOB 的 IOB 对话框](../images/main/main_chip_iob.png)
 
-Press the teal button to see the temporary basal rate that is running, when it started and how long it has been running:
+按下青绿色按钮可查看正在运行的临时基础率、开始时间以及已运行的时长：
 
-![Temp basal dialog](../images/main/main_chip_temp_basal.png)
+![临时基础率对话框](../images/main/main_chip_temp_basal.png)
 
 (aaps-screens-carbs-required)=
 
 #### 需要碳水
 
-![Carbs required shown in the COB chip](../images/main/main_screen_carbs_required.png)
+![COB 标签中显示的需要碳水](../images/main/main_screen_carbs_required.png)
 
 当参考设计检测到需要碳水时，会给出碳水建议。
 
 这是当oref算法认为它不能通过零临时基础率来拯救你，你需要碳水来修复时。
 
-碳水通知比大剂量计算器的通知更复杂。 You might see a carbs suggestion while the bolus calculator does not show missing carbs.
+碳水通知比大剂量计算器的通知更复杂。您可能会看到碳水建议，而大剂量计算器并没有显示缺少碳水。
 
 如果需要，可以将碳水通知推送到Nightscout，在这种情况下，将显示并广播公告。
 
-### Section C - Status row
+### C 部分 - 状态行
 
-![Status row](../images/main/main_status_row.png)
+![状态行](../images/main/main_status_row.png)
 
-The status row gives a visual warning for
+状态行会对以下内容给出可视警告
 
 * 管路使用时间
-* Insulin age (days reservoir is used) and reservoir level (units)
+* 胰岛素使用时间（储药器已使用的天数）和储药器余量（单位）
 * 探头使用时间
-* Pump battery age and level (%)
+* 泵电池使用时间和电量（%）
 
 如果超过阈值警告，值将以黄色显示。
 
@@ -249,11 +249,11 @@ The status row gives a visual warning for
 
 The age is always shown in its short form, whatever the screen size: *4h* on the first day, *3d4h* later.
 
-Thresholds can be changed via the small **Settings** icon shown when the status row is **expanded** (chevron on the right) — see [Status lights](#Preferences-status-lights).
+阈值可以通过状态行**展开**时（右侧的箭头）显示的小**设置**图标来更改——请参阅[状态指示灯](#Preferences-status-lights)。
 
-The expanded status panel also has a button at the end of some rows to record a change, which resets the corresponding age: **Add** on the **Sensor** row records a sensor insertion. If your pump supports it, **Prime/Fill** appears on the **Cannula** (or **Patch pump**) and **Insulin** rows, and **Add** on the **Pump battery** row.
+展开的状态面板中，部分行的末尾还有一个按钮，用于记录更换，这会重置对应的使用时间：**传感器**行上的**添加**会记录一次传感器植入。如果您的泵支持，**输注导管**（或**贴片泵**）行和**胰岛素**行上会出现**充盈/填充**，**泵电池**行上会出现**添加**。
 
-![Expanded status panel with Prime/Fill on the Cannula and Insulin rows and Add on the Sensor and Pump battery rows](../images/main/main_status_row_expanded.png)
+![展开的状态面板：输注导管行和胰岛素行上有充盈/填充，传感器行和泵电池行上有添加](../images/main/main_status_row_expanded.png)
 
 根据你使用的泵，你可能不会看到所有这些图标。
 
@@ -261,50 +261,50 @@ The expanded status panel also has a button at the end of some rows to record a 
 
 #### 传感器电量
 
-适用于带有额外发射器（如MiaoMiao 2）的CGM。 (Technically sensor has to send battery level information to xDrip.)
+适用于带有额外发射器（如MiaoMiao 2）的CGM。（技术上，传感器必须向 xDrip 发送电池电量信息。）
 
-Thresholds can be set in [Status lights](#Preferences-status-lights).
+阈值可以在[状态指示灯](#Preferences-status-lights)中设置。
 
 (aaps-screens-main-graph)=
 
-### Section D - Main graph
+### D 部分 - 主图表
 
-![Main graph](../images/main/main_graph.png)
+![主图表](../images/main/main_graph.png)
 
-该图表显示从动态（CGM）读取的血糖（BG）。
+该图表显示从连续血糖监测（CGM）读取的血糖（BG）。
 
-Use scroll and pinch-zoom gestures on the graph to change the visible time frame.
+在图表上使用滑动和双指缩放手势可以更改显示的时间范围。
 
 绿色区域反映你的目标范围。
 
-This information is also shown on this graph :
+此图表上还显示以下信息：
 
-* Manual boluses: blue triangle just above the BG curve, pointing down at the reading of that moment, with the insulin amount
-* Carbs entries: orange triangle just below the BG curve, pointing up at the reading, with the carb amount. A meal entered with its bolus looks like one marker, split by the reading.
-* The triangles come in three sizes (small, medium, large), following the amount compared with the largest of the day. If there is no BG reading at that time (sensor gap), the triangle is drawn at the bottom of the graph.
-* BG checks and calibrations: drawn at their own measured value, so you can compare them with the sensor curve
-* Target as defined in the profile or modified by temporary target: green line
-* Profile switches: star icons at the top of the graph
-* Loop status: color band at the top of the graph when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus (in the screenshot: purple, then yellow). The history of these changes is listed in [Running mode](#AapsScreens-running-mode)
-* [SMBs](#Open-APS-features-super-micro-bolus-smb) are not drawn on the BG graph (there would be one every few minutes): they are shown on the [IOB graph](#aaps-screens-iob).
+* 手动大剂量：血糖曲线正上方的蓝色三角形，向下指向当时的读数，并显示胰岛素量
+* 碳水化合物记录：血糖曲线正下方的橙色三角形，向上指向该读数，并显示碳水化合物量。与大剂量一起输入的一餐看起来像一个被读数分成两半的标记。
+* 三角形有三种大小（小、中、大），根据其数量与当天最大数量的比较来决定。如果当时没有血糖读数（传感器数据中断），三角形会画在图表底部。
+* 指血检查和校准：画在其实际测量值的位置，便于您与传感器曲线比较
+* 配置文件中设置的目标，或被临时目标修改后的目标：绿线
+* 配置文件切换：图表顶部的星形图标
+* 闭环状态：当[运行模式](#AapsScreens-loop-status)不是闭环时，图表顶部会显示颜色条：蓝色 = 开环，紫色 = LGS，红色 = 闭环已禁用，黄色 = 闭环已暂停，灰色 = 泵已断开，橙色 = 超级大剂量（截图中：先紫色，再黄色）。这些变更的历史记录列在[运行模式](#AapsScreens-running-mode)中
+* [SMB](#Open-APS-features-super-micro-bolus-smb) 不会画在血糖图表上（否则每隔几分钟就会有一个）：它们显示在 [IOB 图表](#aaps-screens-iob)上。
 
-Tap a **BG check** in the graph to see its value, and its note if you wrote one.
+点击图表中的**指血检查**可查看其数值，以及您写下的备注（如果有）。
 
 (aaps-screens-graph-press-and-hold)=
 
-#### See the values at a given time
+#### 查看某一时间点的数值
 
-**Press and hold** the BG graph for a moment to see the values at one reading. A dot marks the nearest reading, a dashed line is drawn at that time in all the graphs, and a pop-up at the top of the graph shows:
+**按住**血糖图表片刻，可查看某个读数的数值。一个圆点标记最近的读数，所有图表中都会在该时间画一条虚线，图表顶部的弹出框会显示：
 
-* the time and the BG value
-* IOB, COB (only when it is above 0 g) and the basal rate at that time — the basal icon shows whether a temporary basal rate was running, as on the main screen
-* any bolus, SMB or carbs at that time, with the same triangles as in the graphs
+* 时间和血糖值
+* 该时间的 IOB、COB（仅当大于 0 g 时）和基础率——基础率图标会显示当时是否有临时基础率在运行，与主界面上相同
+* 该时间的任何大剂量、SMB 或碳水化合物，使用与图表中相同的三角形
 
-Keep your finger on the screen and move it left or right to go from one reading to the next. You feel a light tick at each reading, and the graph does not scroll while you do this. The pop-up stays for 2 seconds after you lift your finger.
+手指保持在屏幕上并向左或向右移动，可以从一个读数移到下一个读数。每到一个读数，您都会感到轻微的振动，并且在此期间图表不会滚动。手指离开后，弹出框会保留 2 秒。
 
-This works the same way on the [additional graphs](#aaps-screens-additional-graphs) below the BG graph (IOB, COB...): press and hold any of them.
+这在血糖图表下方的[附加图表](#aaps-screens-additional-graphs)（IOB、COB……）上的操作方式相同：按住其中任意一个即可。
 
-![Press and hold the BG graph: the pop-up shows time, BG, IOB and basal](../images/main/graph_press_and_hold.png)
+![按住血糖图表：弹出框显示时间、血糖、IOB 和基础率](../images/main/graph_press_and_hold.png)
 
 (aaps-screens-graph-clock-change)=
 
@@ -318,51 +318,51 @@ When the clock of the phone jumped, at a daylight saving change or in a new time
 
 #### 激活可选信息
 
-Press the **pencil** icon in the top-right corner of the graph to open the graph settings:
+按下图表右上角的**铅笔**图标可打开图表设置：
 
-![Main graph setting](../images/main/main_graph_settings.png)
+![主图设置](../images/main/main_graph_settings.png)
 
-* **Graph height** adjusts how tall the graph is drawn.
-* **ACT** overlays the insulin activity curve: a solid yellow-green line <span style="background:#141218;color:#D3F166;padding:0 0.3em;border:1px solid #141218;border-radius:4px">━━━━</span> (not to be confused with the dotted yellow UAM prediction)
-* **PRED** overlays the [prediction lines](#aaps-screens-prediction-lines) (see below)
+* **图表高度**用于调整图表的高度。
+* **ACT** 会叠加显示胰岛素活性曲线：一条黄绿色实线 <span style="background:#141218;color:#D3F166;padding:0 0.3em;border:1px solid #141218;border-radius:4px">━━━━</span>（不要与黄色点线的 UAM 预测混淆）
+* **PRED** 会叠加显示[预测线](#aaps-screens-prediction-lines)（见下文）
 
 (aaps-screens-prediction-lines)=
 
 #### 预测线
 
-When **PRED** is on, AAPS draws its predictions as **dotted lines** to the right of the "now" line. Each prediction has its own color. The dark theme uses lighter shades of the same colors, and a line inside the green target range can look slightly greener.
+当 **PRED** 打开时，AAPS 会在“现在”线的右侧以**点线**画出预测。每条预测线都有自己的颜色。深色主题使用相同颜色的较浅色调，位于绿色目标范围内的线看起来会略偏绿。
 
-| Line                   | Light theme                                                                                                                       | Dark theme                                                                                                                         | What it predicts            |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| **IOB** (blue)         | <span style="background:#FFFFFF;color:#1E88E5;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#64B5F6;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | insulin only                |
-| **COB** (orange)       | <span style="background:#FFFFFF;color:#FB8C00;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#FFB74D;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | carbs on board              |
-| **UAM** (yellow)       | <span style="background:#FFFFFF;color:#C9BD60;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#E6D39A;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | unannounced meal            |
-| **ZT** (cyan)          | <span style="background:#FFFFFF;color:#00D2D2;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#4DD4D4;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | zero-temp (insulin stopped) |
-| **aCOB** (pale orange) | <span style="background:#FFFFFF;color:rgba(251,140,0,0.5);padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span> | <span style="background:#141218;color:rgba(255,183,77,0.5);padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span> | older AMA algorithm only    |
+| 线条            | 亮色主题                                                                                                                              | 暗色主题                                                                                                                               | 预测内容          |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| **IOB**（蓝色）   | <span style="background:#FFFFFF;color:#1E88E5;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#64B5F6;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | 仅胰岛素          |
+| **COB**（橙色）   | <span style="background:#FFFFFF;color:#FB8C00;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#FFB74D;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | 活性碳水化合物       |
+| **UAM**（黄色）   | <span style="background:#FFFFFF;color:#C9BD60;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#E6D39A;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | 未报备进餐         |
+| **ZT**（青色）    | <span style="background:#FFFFFF;color:#00D2D2;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#4DD4D4;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | 零临时基础率（停止胰岛素） |
+| **aCOB**（浅橙色） | <span style="background:#FFFFFF;color:rgba(251,140,0,0.5);padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span> | <span style="background:#141218;color:rgba(255,183,77,0.5);padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span> | 仅限较旧的 AMA 算法  |
 
-When two predictions give the same values, their dots overlap and you only see one of the colors (for example, UAM on top of IOB when BG is flat).
+当两条预测给出相同的数值时，它们的圆点会重叠，您只能看到其中一种颜色（例如血糖平稳时，UAM 覆盖在 IOB 上）。
 
 * **COB** line (orange): [carbs on board](CobCalculation.md) (orange is used throughout AAPS for COB and carbs)
     
     此预测线显示基于当前**配置文件**设置，假设由于碳水吸收的偏差保持恒定，你的BG（而不是COB本身！）将走向何处。此线仅在已知COB时出现。
 
-* **IOB** line (blue): insulin on board (blue is used throughout AAPS for IOB and insulin)
+* **IOB** 线（蓝色）：活性胰岛素（在整个 AAPS 中，IOB 和胰岛素都使用蓝色）
     
     这条预测线显示了仅在胰岛素影响下会发生的情况。例如，如果你注入了一些胰岛素但没有摄入任何碳水化合物。
 
-* **ZT** line (cyan): zero-temp (predicted BG if temporary basal rate at 0% would be set)
+* **ZT** 线（青色）：零临时基础率（如果设置 0% 临时基础率时的预测血糖）
     
-    此预测线显示如果泵停止所有胰岛素输送（0% TBR），BG轨迹线将如何变化。 The line stops once it rises above your target.
+    此预测线显示如果泵停止所有胰岛素输送（0% TBR），BG轨迹线将如何变化。该线一旦升到您的目标以上就会停止。
     
     *当使用[SMB](#Config-Builder-aps)算法时，此线才会出现。*
 
-* **UAM** line (yellow): [unannounced meals](#SensitivityDetectionAndCob-sensitivity-oref1)
+* **UAM** 线（黄色）：[未报备进餐](#SensitivityDetectionAndCob-sensitivity-oref1)
     
-    未宣布的用餐意味着检测到由于用餐、肾上腺素或其他影响导致的血糖水平显著升高。预测线类似于**橙色的COB线**，但它假设偏差将以恒定速率逐渐减小（通过延长当前的降低速率）。
+    未报备进餐（UAM）是指检测到由于进餐、肾上腺素或其他因素导致的血糖显著升高。预测线类似于**橙色的COB线**，但它假设偏差将以恒定速率逐渐减小（通过延长当前的降低速率）。
     
-    *This line appears only when the [SMB](#Config-Builder-aps) algorithm is used, **Enable UAM** is on in the OpenAPS SMB settings, and BG is rising more than insulin alone explains.*
+    *只有当使用 [SMB](#Config-Builder-aps) 算法、在 OpenAPS SMB 设置中打开了**启用 UAM**，并且血糖上升超过仅由胰岛素能解释的程度时，这条线才会出现。*
 
-* **aCOB** line (pale, see-through orange): accelerated carbohydrate absorption
+* **aCOB** 线（浅色、半透明的橙色）：加速的碳水化合物吸收
     
     Similar to COB, but assuming a static 10 mg/dL/5m (0.555 mmol/L/5m) carb absorption rate. 已弃用且用途有限。
     
@@ -372,17 +372,17 @@ When two predictions give the same values, their dots overlap and you only see o
 
 (aaps-screens-how-predictions-become-a-dosing-decision)=
 
-#### How AAPS turns predictions into a dosing decision
+#### AAPS 如何将预测转化为给药决定
 
-AAPS doesn't dose insulin based on your current BG alone — every loop cycle (roughly every 5 minutes) it looks at all of the prediction lines above together and works out the safest course of action.
+AAPS 不会只根据您当前的血糖来给药——在每个闭环周期（大约每 5 分钟），它会同时查看上面所有的预测线，并计算出最安全的做法。
 
-The core rule is **safety first**: if *any* prediction line, in any time frame, dips below your low safety threshold, AAPS issues a zero-temp (0% temporary basal rate) and withholds further insulin, even if your current BG is high. Only once every prediction line stays above that threshold will AAPS consider giving more insulin.
+核心规则是**安全第一**：如果*任何*一条预测线在任何时间段内低于您的低血糖安全阈值，AAPS 就会设置零临时基础率（0% 临时基础率）并停止输注更多胰岛素，即使您当前的血糖很高。只有当每条预测线都保持在该阈值以上时，AAPS 才会考虑输注更多胰岛素。
 
-When it is safe to give more insulin, AAPS looks at where BG is ultimately predicted to end up (the **eventual BG**) across the blended predictions, and works out how much correction is needed to bring that eventual BG back to target — delivered either as an increased temporary basal rate, or (if the oref1/[SMB](#Open-APS-features-super-micro-bolus-smb) algorithm is enabled) as a small immediate bolus. If BG is high now but is already trending down enough on its own, AAPS will hold off, or may even reduce the basal rate, rather than add insulin that would only push a later low even lower.
+当可以安全地输注更多胰岛素时，AAPS 会查看综合预测中血糖最终预计会到达的位置（**最终血糖**），并计算需要多少矫正量才能使最终血糖回到目标——通过提高临时基础率来输注，或者（如果启用了 oref1/[SMB](#Open-APS-features-super-micro-bolus-smb) 算法）以一个小的即时大剂量来输注。如果血糖现在很高，但已经在自行充分下降，AAPS 会暂缓输注，甚至可能降低基础率，而不是增加胰岛素，因为增加的胰岛素只会让之后的低血糖更低。
 
-For worked examples of this decision logic with real screenshots, see the [dosing scenarios in the Clinician's guide](#clinicianguide-dosing-scenarios) — they were written for a clinician audience but apply to any AAPS user.
+有关此决策逻辑的实例和真实截图，请参阅[临床医生指南中的给药场景](#clinicianguide-dosing-scenarios)——这些内容是为临床医生编写的，但适用于所有 AAPS 用户。
 
-*For the full technical treatment of how these predictions and the resulting dosing decision are calculated, see [OpenAPS's determine-basal documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html).*
+*有关这些预测以及由此产生的给药决定如何计算的完整技术说明，请参阅 [OpenAPS 的 determine-basal 文档](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html)。*
 
 #### 基础率
 
@@ -400,25 +400,25 @@ For worked examples of this decision logic with real screenshots, see the [dosin
 
 (AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
 
-### Section E - Additional graphs
+### E 部分 - 附加图表
 
-You can activate additional graphs below the main graph. When in [Simple Mode](#preferences-simple-mode), additional graphs are preset and cannot be changed. 如果希望设置自己的附加图表配置，请关闭**简单模式**。
+您可以在主图表下方启用附加图表。在[简单模式](#preferences-simple-mode)下，附加图表是预设的，不能更改。如果希望设置自己的附加图表配置，请关闭**简单模式**。
 
-The additional graphs follow the main graph: when you scroll or zoom the BG graph, they move with it. A sideways drag on an additional graph also scrolls all the graphs. They have no time labels of their own — read the time on the BG graph.
+附加图表跟随主图表：当您滚动或缩放血糖图表时，它们会一起移动。在附加图表上横向拖动也会滚动所有图表。它们没有自己的时间标签——请在血糖图表上读取时间。
 
-To configure an additional graph, press the **pencil** icon in its top-right corner:
+要配置附加图表，请按下其右上角的**铅笔**图标：
 
 ![附加图表设置](../images/main/main_additional_graph_settings.png)
 
-Select the chips corresponding to the data you want to see on this graph; the **Remove** button deletes the graph.
+选择与您想在此图表上看到的数据对应的标签；**删除**按钮会删除该图表。
 
-To create one more graph, press **Add graph** below the last graph and select its chips in the same way:
+要再创建一个图表，请按下最后一个图表下方的**添加图表**，并以同样的方式选择它的标签：
 
-![Add graph](../images/main/graph_add.png)
+![添加图表](../images/main/graph_add.png)
 
-The new graph is added below the others — here a second additional graph with **SENS%** and **DEV**:
+新图表会添加在其他图表下方——这里是第二个附加图表，带有 **SENS%** 和 **DEV**：
 
-![Main screen with a second additional graph](../images/main/main_screen_additional_graph.png)
+![带有第二个附加图表的主界面](../images/main/main_screen_additional_graph.png)
 
 大多数用户发现以下附加图表配置足够：
 
@@ -426,25 +426,25 @@ The new graph is added below the others — here a second additional graph with 
 * Graph 2 with COB, Sensitivity change
 * Graph 3 with Deviations and BGI.
 
-#### Absolute insulin (ABS)
+#### 绝对胰岛素（ABS）
 
 包括大剂量**和基础量**的活性胰岛素。
 
 (aaps-screens-iob)=
 
-#### Insulin on board (IOB)
+#### 活性胰岛素（IOB）
 
-显示您体内已有的胰岛素（= 您体内活跃的胰岛素）。它包括来自追加量（bolus）和临时基础量（basal）的胰岛素（**但不包括在您的个人档案中设置的基础率**）。
+显示您体内已有的胰岛素（= 您体内活跃的胰岛素）。它包括来自大剂量和临时基础率的胰岛素（**但不包括在您的配置文件中设置的基础率**）。
 
-如果在胰岛素作用时间（DIA）内没有[SMBs](#Open-APS-features-super-micro-bolus-smb)、没有追加量（boluses）也没有临时基础率（TBR），那么这个值就会是零。
+如果在胰岛素作用持续时间（DIA）内没有[SMB](#Open-APS-features-super-micro-bolus-smb)、没有大剂量也没有临时基础率（TBR），那么这个值就会是零。
 
-SMBs are shown on this graph as blue triangles, in three sizes following the amount compared with the largest SMB of the day.
+SMB 在此图表上显示为蓝色三角形，有三种大小，根据其数量与当天最大 SMB 的比较来决定。
 
 如果长时间没有大剂量且零/低临时基础量，IOB可能为负数。
 
-Decaying depends on your [DIA and insulin type settings](#Config-Builder-insulin-dia).
+衰减取决于您的 [DIA 和胰岛素类型设置](#Config-Builder-insulin-dia)。
 
-#### Carbs On Board (COB)
+#### 活性碳水化合物（COB）
 
 显示你体内的碳水（= 体内尚未衰减的碳水）。
 
@@ -452,7 +452,7 @@ Decaying depends on your [DIA and insulin type settings](#Config-Builder-insulin
 
 如果它检测到比预期更高的碳水吸收率，将给予胰岛素，这将增加IOB（或多或少，取决于你的安全设置）。
 
-#### Sensitivity change (SENS%)
+#### 灵敏度变化（SENS%）
 
 显示[Autosens](#Open-APS-features-autosens)检测到的灵敏度。
 
@@ -460,19 +460,19 @@ Decaying depends on your [DIA and insulin type settings](#Config-Builder-insulin
 
 请注意，您需要在[目标8](#objectives-objective8)中才能允许灵敏度检测/[Autosens](#Open-APS-features-autosens)自动调整胰岛素的输送量。在达到该目标之前，图表中的线条仅用于显示信息。
 
-### Variable sensitivity (VSENS)
+### 可变灵敏度（VSENS）
 
 显示由[DynamicISF](../DailyLifeWithAaps/DynamicISF.md)算法计算的敏感度参数。仅在使用此功能时显示数据。
 
 (screen-heart-rate-steps)=
 
-#### Heart rate (HR) & Steps
+#### 心率（HR）和步数
 
 使用[Wear智能手表](../WearOS/WearOsSmartwatch.md)时可能获取此类数据。需在**AAPS** Wear应用中启用这些功能并授予健康数据权限。
 
 Steps are drawn as columns, and the heart rate as a curved line that breaks where the watch sent no data.
 
-#### Deviations (DEV)
+#### 偏差（DEV）
 
 * **灰色**条显示由于碳水引起的偏差。
 * **绿色**条显示BG高于算法预期。绿色条用于在[Autosens](#Open-APS-features-autosens)中增加抗药性。
@@ -480,95 +480,95 @@ Steps are drawn as columns, and the heart rate as a curved line that breaks wher
 * **黄色**条显示由于UAM引起的偏差。
 * **黑色**条显示未考虑用于敏感性的小偏差。
 
-#### Blood Glucose Impact (-BGI)
+#### 血糖影响（-BGI）
 
 此线显示仅基于胰岛素活动，BG“应该”上升或下降的程度。
 
-![Deviations and BGI](../images/main/graph_dev_bgi.png)
+![偏差和 BGI](../images/main/graph_dev_bgi.png)
 
-将BGI线和偏差条一起显示是一个好主意。 They share the same scale, but it is a different one than the other optional data, so it is a good idea to display them on a separate graph, as shown above. 比较BGI线和偏差条是了解**BG**如何波动的另一种方法。 Here, at the time marked **1**, the Deviation bars are well above the BGI line: BG rises more than insulin activity alone explains (for example after carbs). At the time marked **2**, the Deviation bars are below zero (red): BG is lower than the algorithm expected.
+将BGI线和偏差条一起显示是一个好主意。 They share the same scale, but it is a different one than the other optional data, so it is a good idea to display them on a separate graph, as shown above. 比较BGI线和偏差条是了解**BG**如何波动的另一种方法。这里，在标记为 **1** 的时间，偏差条远高于 BGI 线：血糖上升超过了仅由胰岛素活性能解释的程度（例如在吃碳水化合物之后）。在标记为 **2** 的时间，偏差条低于零（红色）：血糖低于算法的预期。
 
-### Section F - QuickLaunch toolbar
+### F 部分 - 快速启动器工具栏
 
-![QuickLaunch toolbar](../images/main/main_quicklaunch_toolbar.png)
+![快速启动器工具栏](../images/main/main_quicklaunch_toolbar.png)
 
-The floating toolbar at the bottom of the screen holds your **[QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md)** actions. The small **gear** opens the QuickLaunch configuration where you choose which buttons are shown (treatments, careportal entries, CGM actions, the screens of the **Manage** sheet, [Quick Wizard](../DailyLifeWithAaps/QuickWizards.md) buttons, [Scenes](../DailyLifeWithAaps/Scenes.md) and more).
+屏幕底部的浮动工具栏中有您的**[快速启动器](../DailyLifeWithAaps/QuickLaunch.md)**操作。小**齿轮**会打开快速启动器配置，您可以在其中选择显示哪些按钮（治疗、护理记录条目、CGM 操作、**管理**面板中的界面、[快速向导](../DailyLifeWithAaps/QuickWizards.md)按钮、[情景](../DailyLifeWithAaps/Scenes.md)等）。
 
-A typical configuration is shown above: **Insulin**, **Carbs** and the **Bolus wizard**.
+上图显示了一个典型的配置：**胰岛素**、**碳水**和**大剂量向导**。
 
-While the pump is **disconnected**, the treatment buttons stay in the toolbar, for example to record insulin given with a pen (see [Insulin](#aaps-screens-buttons-insulin) below). The same actions are also available in the [Treatments sheet](#aaps-screens-treatments-sheet) of the bottom navigation.
+当泵处于**断开**状态时，治疗按钮会保留在工具栏中，例如用于记录用胰岛素笔注射的胰岛素（请参阅下文的[胰岛素](#aaps-screens-buttons-insulin)）。同样的操作也可以在底部导航栏的[治疗面板](#aaps-screens-treatments-sheet)中找到。
 
 (aaps-screens-buttons-insulin)=
 
 #### 胰岛素
 
-![Insulin dialog](../images/v4/Screens/insulin_dialog.png)
+![胰岛素对话框](../images/v4/Screens/insulin_dialog.png)
 
 To give a certain amount of insulin without using the [bolus calculator](#aaps-screens-bolus-wizard).
 
-By enabling **Start Eating soon TT**, you can automatically start your [eating soon temp target](#TempTargets-eating-soon-temp-target).
+启用**开始“马上吃饭”临时目标**后，您可以自动启动[马上吃饭临时目标](#TempTargets-eating-soon-temp-target)。
 
-If you do not want to bolus through the pump but record an insulin amount (i.e. insulin given by pen) enable "**Bolus will be recorded only (not delivered by pump)**". An additional **Time** row, set to **Now**, lets you record an insulin injection made in the past: use **-** / **+** to change it, or tap the chevron to type the minutes or pick a date and time.
+If you do not want to bolus through the pump but record an insulin amount (i.e. insulin given by pen) enable "**Bolus will be recorded only (not delivered by pump)**". 另外还有一个**时间**行，默认设为**现在**，可让您记录过去进行的胰岛素注射：使用 **-** / **+** 来更改，或点击箭头图标输入分钟数或选择日期和时间。
 
-![The Time row, folded](../images/v4/Screens/insulin_dialog_record_only_time.png) ![The Time row, opened with the chevron](../images/v4/Screens/insulin_dialog_time_open.png)
+![折叠的时间行](../images/v4/Screens/insulin_dialog_record_only_time.png) ![用箭头图标打开的时间行](../images/v4/Screens/insulin_dialog_time_open.png)
 
-You can use the **+0.5 / +1.0 / +2.0** buttons to quickly increase the insulin quantity. The increment values can be changed in the [Bolus wizard settings](#Preferences-deliver-this-part-of-bolus-wizard-result).
+您可以使用 **+0.5 / +1.0 / +2.0** 按钮快速增加胰岛素量。增量值可以在[大剂量向导设置](#Preferences-deliver-this-part-of-bolus-wizard-result)中更改。
 
-The insulin dialog can be used when the pump is suspended or disconnected as well, e.g. to record insulin injected with a pen. In this case, "**Bolus will be recorded only (not delivered by pump)**" is forced on (shown in red) and additional fields appear to select the insulin type and a **Time** offset for an injection made in the past:
+当泵已暂停或断开时，也可以使用胰岛素对话框，例如记录用胰岛素笔注射的胰岛素。 In this case, "**Bolus will be recorded only (not delivered by pump)**" is forced on (shown in red) and additional fields appear to select the insulin type and a **Time** offset for an injection made in the past:
 
-![Insulin dialog with pump disconnected](../images/main/insulin_dialog_pump_disconnected.png)
+![泵断开时的胰岛素对话框](../images/main/insulin_dialog_pump_disconnected.png)
 
 #### 碳水化合物
 
-![Carbs dialog](../images/v4/Screens/carbs_dialog.png)
+![碳水化合物对话框](../images/v4/Screens/carbs_dialog.png)
 
 要记录碳水而不给予大剂量。
 
-Certain [pre-set temporary targets](#TempTargets-hypo-temp-target) (Hypo, Eating soon, Activity) can be started directly with the switches on top.
+某些[预设的临时目标](#TempTargets-hypo-temp-target)（低血糖、马上吃饭、活动）可以直接通过顶部的开关启动。
 
-**Carb time**: When will you / have you been eating carbs.
+**碳水时间**：您将在何时吃 / 已在何时吃了碳水化合物。
 
-**Duration**: To be used for ["extended carbs"](ExtendedCarbs.md). This row is folded, so that you do not type the grams into it by mistake: use **-** / **+** to change it, or tap the chevron to open it and type a value.
+**Duration**: To be used for ["extended carbs"](ExtendedCarbs.md). 此行是折叠的，这样您就不会误把克数输入到这里：使用 **-** / **+** 来更改，或点击箭头图标打开它并输入数值。
 
-You can use the **+5 / +10 / +20** buttons to quickly increase the carb amount.
+您可以使用 **+5 / +10 / +20** 按钮快速增加碳水化合物量。
 
 #### 快速向导
 
-Easily enter amount of carbs and set calculation basics with a single pre-configured button.
+通过一个预先配置的按钮，轻松输入碳水化合物量并设置计算基础。
 
-Details are set up in [Quick Wizard](../DailyLifeWithAaps/QuickWizards.md).
+详细信息在[快速向导](../DailyLifeWithAaps/QuickWizards.md)中设置。
 
 (aaps-screens-treatments-sheet)=
 
-### Section G - Bottom navigation
+### G 部分 - 底部导航栏
 
-The bottom navigation bar gives access to:
+底部导航栏可以打开：
 
-* **Treatments** — a quick-actions sheet with your treatment actions:
+* **治疗**——包含您的治疗操作的快速操作面板：
     
-    ![Treatments sheet](../images/v4/Screens/treatments_sheet.png)
+    ![治疗面板](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenes** — shown only when you have at least one [scene](../DailyLifeWithAaps/Scenes.md) or an **Automation** rule marked as **User action**. It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. The **pencil** at the top of the sheet opens **Manage → Scenes**.
+* **情景**——仅当您至少有一个[情景](../DailyLifeWithAaps/Scenes.md)，或有一条标记为**用户操作**的**自动化**规则时才显示。 It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. 面板顶部的**铅笔**会打开**管理 → 情景**。
 
-* **Manage** — the hub for everything you manage in **AAPS**: Profile, Insulin settings, Temp Target, QuickWizard, Scenes, Automation, Food, Site Rotation, Pump and Authorized clients. Below them are device and basal actions such as Sensor Insert and Temp Basal. Some items only appear when they apply to your setup — for example Prime/Fill and battery change depend on your pump, and Temp Basal, Extended Bolus and the Careportal entries are hidden in [Simple Mode](#preferences-simple-mode):
+* **管理**——管理 **AAPS** 中所有内容的中心：配置文件、胰岛素设置、临时目标、快速向导、情景、自动化、食物、部位轮换、胰岛素泵和已授权的客户端。它们下方是设备和基础率操作，例如传感器植入和临时基础率。有些项目只有在适用于您的设置时才会出现——例如充盈/填充和更换电池取决于您的泵，而临时基础率、扩展大剂量和护理记录条目在[简单模式](#preferences-simple-mode)下是隐藏的：
     
-    ![Manage sheet](../images/v4/Screens/manage_sheet.png)
+    ![管理面板](../images/v4/Screens/manage_sheet.png)
 
-* **Objectives** — your progress through the [Objectives](../SettingUpAaps/CompletingTheObjectives.md); a badge shows how many are completed. This item disappears once all objectives are finished, and is not present on **AAPSClient**.
+* **目标**——您在[目标（Objectives）](../SettingUpAaps/CompletingTheObjectives.md)中的进度；标记显示已完成的数量。所有目标完成后，此项目会消失，并且在 **AAPSClient** 上不显示。
 
 (aaps-screens-notifications)=
 
 #### Notifications
 
-A **notification bubble** may appear above the bottom bar, on the right. It collects the active notifications of **AAPS**; the small number shows how many there are. Its color follows the most important one: red for an urgent message, green for a simple information.
+底部栏上方右侧可能会出现一个**通知气泡**。它汇集了 **AAPS** 的当前通知；小数字表示通知的数量。它的颜色跟随最重要的一条通知：紧急消息为红色，普通讯息为绿色。
 
-![Main screen with the notification bubble](../images/main/main_screen_notification_bubble.png)
+![带有通知气泡的主界面](../images/main/main_screen_notification_bubble.png)
 
-Tap the bubble to open the **Notification** panel. Each message shows the time it was raised. Press **Dismiss** below a message to remove it; some messages have another button instead, to take you to the setting that needs your attention.
+点击气泡可打开**通知**面板。每条消息都显示其产生的时间。按下消息下方的**关闭**可将其移除；有些消息带有另一个按钮，可带您前往需要注意的设置。
 
-![Notification panel with one message and its Dismiss button](../images/main/notification_panel.png)
+![带有一条消息及其关闭按钮的通知面板](../images/main/notification_panel.png)
 
-![Notification panel](../images/main/main_notification_panel.png)
+![通知面板](../images/main/main_notification_panel.png)
 
 (bolus-wizard)= (aaps-screens-bolus-wizard)=
 
@@ -580,45 +580,45 @@ Tap the bubble to open the **Notification** panel. Each message shows the time i
 
 ### I部分
 
-The **Calculation** header shows the calculated bolus. 如果活性胰岛素量超过了计算后的大剂量，那么它将仅显示仍需的碳水化合物量。
+**计算**标题显示计算出的大剂量。如果活性胰岛素量超过了计算后的大剂量，那么它将仅显示仍需的碳水化合物量。
 
-The bolus calculator can be used whatever your current **BG**, including when it is too high or too low. If **BG** is above target, a correction is added to the meal bolus. If **BG** is below target, the bolus is reduced and, if the insulin already on board is more than needed, the calculator tells you how many carbs are still required instead of proposing insulin.
+无论您当前的**血糖**是多少，都可以使用大剂量计算器，包括血糖过高或过低时。如果**血糖**高于目标，会在餐时大剂量中加入矫正量。如果**血糖**低于目标，大剂量会减少；如果活性胰岛素已经超过需要的量，计算器会告诉您还需要多少碳水化合物，而不是建议输注胰岛素。
 
-The icon row below the header shows which inputs enter the calculation (BG, trend, IOB, temporary target, COB). Pressing an icon enables / disables this entry from the calculation; the **(i)** icon shows the detailed numbers behind the calculation.
+标题下方的图标行显示哪些输入参与计算（血糖、趋势、IOB、临时目标、COB）。按下图标可在计算中启用 / 禁用该项；**(i)** 图标会显示计算背后的详细数值。
 
 #### COB和IOB的组合及其含义
 
-* For safety reasons, the IOB input cannot be disabled when COB is enabled as you might run the risk of too much insulin as **AAPS** is not accounting for what’s already given.
-* If you enable COB and IOB, unabsorbed carbs that are not already covered with insulin + all insulin that has been delivered as TBR or SMB will be taken into account.
-* If you enable IOB without COB, **AAPS** takes account of already delivered insulin but won’t cover that off against any carbs still to be absorbed. 这会导致出现“缺少碳水化合物”的通知。
+* 出于安全原因，启用 COB 时不能禁用 IOB 输入，否则 **AAPS** 不会考虑已经输注的胰岛素，您可能会面临胰岛素过多的风险。
+* 如果您同时启用 COB 和 IOB，会考虑尚未被胰岛素覆盖的未吸收碳水化合物，以及以 TBR 或 SMB 方式输注的所有胰岛素。
+* 如果您只启用 IOB 而不启用 COB，**AAPS** 会考虑已经输注的胰岛素，但不会用它来抵消仍待吸收的碳水化合物。这会导致出现“缺少碳水化合物”的通知。
 * If you bolus for **additional food** shortly after a meal bolus (e.g. additional dessert) it can be helpful to **disable all inputs**. 这样，只有新的碳水化合物会被添加，因为主餐不一定会被完全吸收，所以在餐后大剂量之后不久，IOB（体内剩余胰岛素量）不会与COB（体内剩余碳水化合物量）准确匹配。
-* For safety reasons, a **temporary target** is only included in the calculation if you enable its input manually.
+* 出于安全原因，只有当您手动启用**临时目标**输入时，它才会被计入计算。
 
 (AapsScreens-section-j)=
 
-### Section J - Entry fields
+### J 部分 - 输入字段
 
-In the **Carbs** field, you add your estimate of the amount of carbs, **in grams**, that you want to bolus for; the **+** buttons below it add carbs quickly. **AAPS** only works with grams: if you count in bread units or exchanges (*e.g.* DAFNE "CHO" exchanges), convert them to grams before entering them. See the [note about bread units](#your-aaps-profile-insulin-to-carbs-ratio) on the profile page.
+在**碳水化合物**字段中，输入您估计要为其输注大剂量的碳水化合物量（**以克为单位**）；下方的 **+** 按钮可快速增加碳水化合物。 **AAPS** 只使用克：如果您用面包单位或交换份（*例如* DAFNE “CHO” 交换份）计算，请在输入前先换算为克。请参阅配置文件页面上的[关于面包单位的说明](#your-aaps-profile-insulin-to-carbs-ratio)。
 
-#### Carbs type: bread, cake or pizza
+#### 碳水类型：面包、蛋糕或披萨
 
-Below the **Carbs** field, the **Bread**, **Cake** and **Pizza** buttons tell **AAPS** how fast the meal is absorbed. With **Cake** and **Pizza**, the bolus covers only a part of the carbs now and the rest is added later as eCarbs. See [Carbs type: bread, cake or pizza](#AapsScreens-carbs-type) on the Extended carbs page for the percentages and timing.
+在**碳水化合物**字段下方，**面包**、**蛋糕**和**披萨**按钮告诉 **AAPS** 这顿饭的吸收速度。选择**蛋糕**和**披萨**时，大剂量现在只覆盖一部分碳水化合物，其余部分稍后作为扩展碳水（eCarbs）添加。有关百分比和时间，请参阅扩展碳水化合物页面上的[碳水类型：面包、蛋糕或披萨](#AapsScreens-carbs-type)。
 
-The **Correction** row is if you want to modify the end dosage for some reason.
+如果您出于某种原因想修改最终剂量，可以使用**修正**行。
 
-Only the **Carbs** field is always open. The other rows (**Correction**, **Carb time**, **BG** and **Use percentage**) are folded: they show their value with **-** / **+** buttons, so you can change it in small steps. Tap the chevron to open a row and type a value, and tap it again to close the row. This avoids typing grams into the **Correction** field by mistake.
+只有**碳水化合物**字段始终是打开的。其他行（**修正**、**碳水时间**、**血糖**和**使用百分比**）是折叠的：它们显示数值以及 **-** / **+** 按钮，因此您可以小幅调整数值。点击箭头图标可打开某一行并输入数值，再次点击可关闭该行。这样可以避免误把克数输入到**修正**字段中。
 
-![Folded rows in the bolus wizard](../images/v4/Screens/bolus_wizard_bottom.png)
+![大剂量向导中的折叠行](../images/v4/Screens/bolus_wizard_bottom.png)
 
-Tap anywhere on the **Profile** row to open the list of your profiles, then tap a name to use that profile for this calculation.
+点击**配置文件**行的任意位置可打开您的配置文件列表，然后点击一个名称，即可在本次计算中使用该配置文件。
 
-![The list of profiles in the bolus wizard](../images/v4/Screens/bolus_wizard_profile_list.png)
+![大剂量向导中的配置文件列表](../images/v4/Screens/bolus_wizard_profile_list.png)
 
 **碳水时间**字段用于预先注射大剂量，这样您可以告诉系统，在预期摄入碳水化合物之前会有一段时间的延迟。如果您是为了之前摄入的碳水化合物而注射大剂量，您可以在此字段中输入负数。
 
-**Set alarm** (eating reminder): when a carb time in the future is entered, a "**Set alarm**" switch appears so that you are reminded at the given time, when to eat the carbs you have input into **AAPS**:
+**设置闹钟**（进餐提醒）：当输入未来的碳水时间时，会出现“**设置闹钟**”开关，以便在指定时间提醒您吃下已输入 **AAPS** 的碳水化合物：
 
-![Set alarm for future carbs](../images/v4/Screens/bolus_wizard_set_alarm.png)
+![为未来的碳水化合物设置闹钟](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
 The reminder starts when the bolus has been delivered. While it runs, a **Time to eat** bar on the main screen counts down, with **Stop** and **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Besides **Silence alarm** (the screen stays open) and **Silence and close**, the alarm screen offers **+5 min**, which starts a new five-minute wait. Once it has rung, the bar reads *The time is up* with **+5 min** and **Dismiss**; **Silence and close** removes the bar too. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
 
@@ -626,15 +626,15 @@ The reminder starts when the bolus has been delivered. While it runs, a **Time t
 
 ![The Time to eat alarm screen: +5 min, Silence alarm, Silence and close](../images/main/eat_reminder_alarm.png)
 
-The **BG** field is normally already populated with the latest reading from your CGM. 如果您没有正在工作的动态（CGM），则该字段将为空。 When the reading is recent, the **BG** row stays folded. The field follows new readings while the wizard is open, until you change it yourself.
+**血糖**字段通常已自动填入 CGM 的最新读数。如果您没有正在工作的 CGM，则该字段将为空。当读数是最近的读数时，**血糖**行保持折叠。 The field follows new readings while the wizard is open, until you change it yourself.
 
-The result button at the bottom shows the proposed bolus; pressing it asks for confirmation before any insulin is delivered. While the confirmation is waiting, the loop gives no SMB, so the bolus you confirm is still right. If an SMB is being delivered at that moment, **OK** waits until it has finished.
+底部的结果按钮显示建议的大剂量；按下它后，在输注任何胰岛素之前都会要求确认。 While the confirmation is waiting, the loop gives no SMB, so the bolus you confirm is still right. If an SMB is being delivered at that moment, **OK** waits until it has finished.
 
-Good to know:
+需要了解：
 
-* If the calculated bolus is above your **[Maximum bolus](#Preferences-maximum-bolus)**, it is reduced to the max bolus, and the confirmation shows the warning "Bolus constraint applied". A [QuickWizard](../DailyLifeWithAaps/QuickWizards.md) is refused instead.
+* 如果计算出的大剂量超过您的**[最大大剂量限制](#Preferences-maximum-bolus)**，它会被降低到最大大剂量，并且确认界面会显示警告“已应用大剂量限制”。而[快速向导](../DailyLifeWithAaps/QuickWizards.md)则会被拒绝。
 * When the bolus is only recorded (for example while the pump is disconnected), the "**Bolus will be recorded only (not delivered by pump)**" warning stays at the top of the dialog, also when you scroll.
-* A bolus you give by hand has priority over an [SMB](#Open-APS-features-super-micro-bolus-smb) that is waiting to be delivered: the SMB is dropped and the loop calculates again. If an SMB is being delivered right now, your bolus is refused with the message "An SMB is being delivered right now. Try again when it has finished." No insulin is given, and carbs entered with that bolus are not saved: wait a moment and enter them again.
+* 您手动输注的大剂量优先于正在等待输注的 [SMB](#Open-APS-features-super-micro-bolus-smb)：该 SMB 会被放弃，闭环会重新计算。如果此刻正在输注 SMB，您的大剂量会被拒绝，并显示消息“当前正在输注 SMB。请在其完成后再试。”不会输注任何胰岛素，与该大剂量一起输入的碳水化合物也不会被保存：请稍等片刻后重新输入。
 
 (AapsScreens-wrong-cob-detection)=
 
@@ -646,74 +646,74 @@ Good to know:
 
 有关详细信息，请参阅[COB计算页面](#CobCalculation-detection-of-wrong-cob-values)上的提示。
 
-Looking for the **Actions** tab of **AAPS** 3.x? Its functions moved to the main screen, the **Manage** sheet and the QuickLaunch toolbar: see [Where did the Actions tab go?](#screens-action-tab).
+在找 **AAPS** 3.x 的**手动操作**标签页吗？它的功能已移到主界面、**管理**面板和快速启动器工具栏中：请参阅[手动操作标签页去哪儿了？](#screens-action-tab)。
 
 (aaps-screens-careportal)=
 
-## Careportal entries
+## 护理记录条目
 
-The ages and levels shown in the [status row](#screens-sensor-level-battery) (sensor, insulin, cannula, pump battery) are based on careportal entries: **Prime/Fill** (records pump site and insulin cartridge changes), **Sensor Insert** and **Pump Battery Change**.
+[状态行](#screens-sensor-level-battery)中显示的使用时间和余量（传感器、胰岛素、输注导管、泵电池）基于护理记录条目：**充盈/填充**（记录泵输注部位和储药器的更换）、**传感器植入**和**泵电池更换**。
 
-You can record them from the expanded status panel on the main screen, from the **Manage** sheet, or with [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) buttons.
+您可以在主界面上展开的状态面板中、在**管理**面板中，或通过[快速启动器](../DailyLifeWithAaps/QuickLaunch.md)按钮记录它们。
 
-**Prime/Fill** records a pump site change and/or an insulin cartridge change, and can deliver a prime amount:
+**充盈/填充**会记录泵输注部位更换和/或储药器更换，并可以输注充盈量：
 
-![Prime/Fill dialog](../images/dialogs/prime_fill.png)
+![充盈/填充对话框](../images/dialogs/prime_fill.png)
 
-**Sensor Insert** and **Pump Battery Change** only ask for the time of the event:
+**传感器植入**和**泵电池更换**只需要输入事件的时间：
 
-![Sensor Insert dialog](../images/dialogs/sensor_insert.png)
+![传感器植入对话框](../images/dialogs/sensor_insert.png)
 
-![Pump Battery Change dialog](../images/dialogs/pump_battery_change.png) Exercise, announcement, question and note entries reflect the Nightscout careportal and are special forms of notes.
+![泵电池更换对话框](../images/dialogs/pump_battery_change.png) 运动、通告、问题和备注条目对应 Nightscout 护理记录，是特殊形式的备注。
 
-In the **Manage** sheet, scroll down and press **Careportal** to show these entries: **BG Check**, **Note**, **Exercise**, **Question** and **Announcement**.
+在**管理**面板中向下滚动并按下**护理记录**，即可显示这些条目：**指血检查**、**备注**、**运动**、**问题**和**通告**。
 
-![Careportal section of the Manage sheet](../images/v4/Screens/manage_sheet_careportal.png)
+![管理面板中的护理记录部分](../images/v4/Screens/manage_sheet_careportal.png)
 
-**BG Check**, **Question** and **Announcement** let you enter a glucose value (from a meter, the sensor or another source), a note and the time of the event. In **Question** and **Announcement**, the glucose row is folded and shows the meter type next to the value: if you change the value, the type changes from **Sensor** to **Meter**.
+**指血检查**、**问题**和**通告**可让您输入血糖值（来自血糖仪、传感器或其他来源）、备注和事件的时间。在**问题**和**通告**中，血糖行是折叠的，并在数值旁边显示测量类型：如果您更改数值，类型会从**传感器**变为**血糖仪**。
 
-![Question with the folded glucose row](../images/dialogs/careportal_question.png)
+![带有折叠血糖行的问题对话框](../images/dialogs/careportal_question.png)
 
-![BG Check dialog](../images/dialogs/careportal_bg_check.png)
+![指血检查对话框](../images/dialogs/careportal_bg_check.png)
 
-**Note** and **Exercise** let you enter a duration (a folded row: use **-** / **+**, or tap the chevron to type it), a note and the time of the event:
+**备注**和**运动**可让您输入持续时间（折叠行：使用 **-** / **+**，或点击箭头图标输入）、备注和事件的时间：
 
-![Exercise dialog](../images/dialogs/careportal_exercise.png)
+![运动对话框](../images/dialogs/careportal_exercise.png)
 
-In all these dialogs (**Prime/Fill**, **Sensor Insert**, **Pump Battery Change** and the careportal entries), the time of the event uses the same **Time** row as the [insulin dialog](#aaps-screens-buttons-insulin) and the bolus wizard: use **-** / **+** to move the time in 5-minute steps (up to one week back and 12 hours ahead), or tap the chevron to pick any date and time.
+在所有这些对话框（**充盈/填充**、**传感器植入**、**泵电池更换**和护理记录条目）中，事件时间使用与[胰岛素对话框](#aaps-screens-buttons-insulin)和大剂量向导相同的**时间**行：使用 **-** / **+** 以 5 分钟为步长调整时间（最早一周前，最晚 12 小时后），或点击箭头图标选择任意日期和时间。
 
-## Site Rotation
+## 部位轮换
 
-**Manage → Site Rotation** records where each cannula and sensor was placed on a body map, so you can rotate your sites: see [Site Rotation](#Aapsscreens-site-rotation) on the Pumps and cannulas page.
+**管理 → 部位轮换**会在身体图上记录每个输注导管和传感器的放置位置，以便您轮换部位：请参阅“泵和输注导管”页面上的[部位轮换](#Aapsscreens-site-rotation)。
 
-**TDD** (total daily dose) and the basal/bolus ratio rule of thumb are explained with the [Statistics Insulin tab](#reviewing-tdd).
+**TDD**（每日总剂量）以及基础率/大剂量比例的经验法则，在[统计中的胰岛素标签页](#reviewing-tdd)中有说明。
 
 (AapsScreens-insulin-profile)=
 
 ## 胰岛素
 
-![Insulin screen](../images/manage/insulin_profile.png)
+![胰岛素界面](../images/manage/insulin_profile.png)
 
-**Manage → Insulin settings** shows and manages your insulin configurations. Each configuration is shown on a card with its **peak time** and **[DIA](#Config-Builder-insulin-dia)**; the one in use is marked **ACTIVE**. Below the card you see the activity curve. You can edit the nickname, peak and DIA of any configuration except the active one: to change the insulin you are using, [add a new configuration and activate it](#Config-Builder-insulin-change-active).
+**管理 → 胰岛素设置**会显示并管理您的胰岛素配置。每个配置都显示在一张卡片上，带有其**峰值时间**和 **[DIA](#Config-Builder-insulin-dia)**；正在使用的配置标记为**激活**。卡片下方显示活性曲线。除正在使用的配置外，您可以编辑任何配置的昵称、峰值和 DIA：要更改正在使用的胰岛素，请[添加一个新配置并激活它](#Config-Builder-insulin-change-active)。
 
-See [Duration of insulin action](#Config-Builder-insulin-dia) to learn more about what it is and how to set it.
+请参阅[胰岛素作用持续时间](#Config-Builder-insulin-dia)，了解它是什么以及如何设置。
 
 ## 泵状态
 
-![Virtual Pump status screen](../images/v4/Pumps/virtual_pump_screen.png)
+![虚拟泵状态界面](../images/v4/Pumps/virtual_pump_screen.png)
 
-**Manage → Pump** (or **Configuration → Pump → Open plugin**) shows the status of your pump: last connection, base basal rate, battery, reservoir...
+**管理 → 胰岛素泵**（或**配置 → 胰岛素泵 → 打开插件**）会显示您的泵的状态：上次连接、基本基础率、电池、储药器……
 
 * 显示的信息取决于您的泵型号。
 * 有关详细信息，请参阅[泵页面](../Getting-Started/CompatiblePumps.md)。
 
 ## 闭环、AMA / SMB
 
-**Configuration → Loop → Open plugin** (and **Configuration → APS → Open plugin**) show details about the algorithm's calculations and why **AAPS** acts the way it does: last run, the resulting request, and the constraints. The **Loop** screen lists only the constraints that actually limited the delivered temp basal rate or SMB (and why closed loop is not allowed, if that is the case); the **APS** screen lists every constraint that went into the calculation.
+**配置 → 闭环 → 打开插件**（以及**配置 → APS → 打开插件**）会显示算法计算的详细信息，以及 **AAPS** 为什么这样做：上次运行、由此产生的请求以及约束条件。**闭环**界面只列出实际限制了所输注的临时基础率或 SMB 的约束条件（如果不允许闭环，还会列出原因）；**APS** 界面则列出参与计算的所有约束条件。
 
 每次系统从CGM获取新读数时，都会运行计算。
 
-For more details see the [APS section of the Configuration page](#Config-Builder-aps).
+有关更多详细信息，请参阅[配置页面的 APS 部分](#Config-Builder-aps)。
 
 (aaps-screens-profile)=
 
@@ -721,43 +721,43 @@ For more details see the [APS section of the Configuration page](#Config-Builder
 
 ![配置文件](../images/screens/Screenshots_Profile.png)
 
-**Manage → Profile** (or a tap on the profile name on the main screen) opens the Profile screen: your profiles as a swipeable card carousel, with buttons to add, edit, clone, delete and **activate** a profile.
+**管理 → 配置文件**（或点击主界面上的配置文件名称）会打开配置文件界面：您的配置文件以可滑动的卡片轮播显示，并带有添加、编辑、克隆、删除和**激活**配置文件的按钮。
 
 配置文件包含有关你的个人糖尿病设置的信息，有关更多信息，请参阅详细的**[配置文件](../SettingUpAaps/YourAapsProfile.md)**页面。
 
-## 自动操作
+## 自动化
 
-![自动操作](../images/v4/Screens/automation_overview.png)
+![自动化](../images/v4/Screens/automation_overview.png)
 
-**Manage → Automation** lists your automation rules. 请参阅[专用页面](../DailyLifeWithAaps/Automations.md)。
+**管理 → 自动化**会列出您的自动化规则。请参阅[专用页面](../DailyLifeWithAaps/Automations.md)。
 
 ## NSClient
 
 ![NSClient](../images/screens/Screenshots_NSClient.png)
 
-**Configuration → Communication → NSClientV3 → Open plugin** displays the status of the connection with your Nightscout site: URL, websocket status, queue and a log of the synchronization activity.
+**配置 → 通讯 → NSClientV3 → 打开插件**会显示与您的 Nightscout 站点的连接状态：URL、websocket 状态、队列以及同步活动日志。
 
-Settings can be changed in [NSClient settings](#Preferences-nsclient).
+可以在 [NSClient 设置](#Preferences-nsclient)中更改设置。
 
 有关故障排除，请参阅此[页面](../GettingHelp/TroubleshootingNsClient.md)。
 
 (aaps-screens-bg-source)=
 
-## BG Source - xDrip, BYODA...
+## 血糖来源 - xDrip、BYODA……
 
-![BG Source screen](../images/screens/Screenshots_BGSource.png)
+![血糖来源界面](../images/screens/Screenshots_BGSource.png)
 
-**Configuration → BG Source → Open plugin** shows the history of CGM readings and offers the option to remove readings in case of failure (i.e. compression low) or duplicate readings.
+**配置 → 血糖来源 → 打开插件**会显示 CGM 读数的历史记录，并提供在出现故障（例如压迫性低值）或重复读数时删除读数的选项。
 
-## Treatments history
+## 治疗历史
 
-Open the **menu** (☰) and select **Treatments history** to view, check and correct everything **AAPS** has recorded: carbs and boluses, temp basals, temporary targets, profile switches, careportal entries, loop mode changes and user entries. See [Treatments history](#aaps-screens-treatments) on the Reviewing your data page.
+打开**菜单**（☰）并选择**治疗历史**，可以查看、检查和更正 **AAPS** 记录的所有内容：碳水化合物和大剂量、临时基础率、临时目标、配置文件切换、护理记录条目、闭环模式变更以及用户条目。请参阅“查看您的数据”页面上的[治疗历史](#aaps-screens-treatments)。
 
 ## 历史浏览器
 
-![History browser](../images/v4/Screens/history_browser.png)
+![历史浏览](../images/v4/Screens/history_browser.png)
 
-Open the **menu** (☰) and select **History browser**.
+打开**菜单**（☰）并选择**历史浏览**。
 
 允许您在**AAPS**历史记录中回溯。请参阅专门页面[查看您的数据>历史记录浏览器](../Maintenance/Reviewing.md)。
 
@@ -767,24 +767,24 @@ Open the **menu** (☰) and select **History browser**.
 
 ![统计数据](../images/v4/Screens/statistics.png)
 
-Open the **menu** (☰) and select **Statistics**.
+打开**菜单**（☰）并选择**统计**。
 
-Gives you statistics about your Total Daily Dose, Time In Range, your glucose profile over the day (AGP) and your insulin cycle pattern, on four tabs. 请参阅专用页面[查看您的数据>统计信息](#reviewing-statistics)。
+在四个标签页上为您提供有关每日总剂量、在目标范围的时间、全天血糖概况（AGP）以及胰岛素周期模式的统计信息。请参阅专用页面[查看您的数据>统计信息](#reviewing-statistics)。
 
 (aaps-screens-profile-helper)=
 
 ## 配置文件助手
 
-Open the **menu** (☰) and select **Profile helper**.
+打开**菜单**（☰）并选择**配置文件助手**。
 
-![Profile helper](../images/screens/profile_helper.png)
+![配置文件助手](../images/screens/profile_helper.png)
 
-The Profile helper lets you compare profiles and generate starting profiles for children. See [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) — sections [Build a Profile from scratch for a kid](#your-aaps-profile-profile-from-scratch-for-a-kid) and [Compare two Profiles](#your-aaps-profile-compare-profiles).
+配置文件助手可以比较配置文件，并为儿童生成初始配置文件。请参阅[您的 AAPS 配置文件](../SettingUpAaps/YourAapsProfile.md)——[为儿童从零开始创建配置文件](#your-aaps-profile-profile-from-scratch-for-a-kid)和[比较两个配置文件](#your-aaps-profile-compare-profiles)部分。
 
 (aaps-screens-widgets)=
 
-## Home screen widgets
+## 主屏幕小部件
 
-**AAPS** provides five widgets that you can add to your phone's home screen, to see your data without opening the app. See the dedicated page [Home screen widgets](../DailyLifeWithAaps/Widgets.md).
+**AAPS** 提供五个小部件，您可以将它们添加到手机主屏幕上，无需打开应用即可查看数据。请参阅专门页面[主屏幕小部件](../DailyLifeWithAaps/Widgets.md)。
 
-![AAPS widgets on the home screen](../images/widgets/home_widgets_full_circle_small.png)
+![主屏幕上的 AAPS 小部件](../images/widgets/home_widgets_full_circle_small.png)
