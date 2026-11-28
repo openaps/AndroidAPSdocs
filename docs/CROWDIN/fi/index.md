@@ -11,7 +11,7 @@
 
 Android APS (**AAPS**) is an open source app for people living with insulin-dependent diabetes. It is an artificial pancreas system (APS) which runs on Android smartphones. **AAPS** uses an OpenAPS software algorithm and aims to do what a real pancreas does: keep blood sugar levels within healthy limits by using automated insulin dosing. To use **AAPS** you need **three** compatible devices: **(1)** an Android phone, **(2)** a continuous glucose monitor (CGM), and **(3)** an FDA/CE approved insulin pump. You can also add **(4)** cloud services to remotely control **AAPS**, share your data, and store it on a reporting server, and **(5)** a smartwatch.
 
-This documentation explains how to set up and use **AAPS**. You can navigate through the **AAPS** documentation either through the menu on the left (and the handy **Search docs** function), or by using the [index](#index-aaps-documentation-index) at the bottom of this page.
+This documentation explains how to set up and use **AAPS**. Voit liikkua **AAPS**-dokumentaatiossa joko vasemman reunan valikon kautta (ja kätevän **Search docs** -hakutoiminnon avulla) tai tämän sivun alareunan [hakemiston](#index-aaps-documentation-index) kautta.
 
 ## Overview of the AAPS documentation ("The docs")
 
