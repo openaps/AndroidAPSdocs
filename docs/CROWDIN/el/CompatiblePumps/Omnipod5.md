@@ -1,11 +1,11 @@
 (omnipod5)=
 # Omnipod 5
 
-These instructions are for using **Omnipod 5** pods with **AAPS**.
+Αυτές οι οδηγίες είναι για τη χρήση των Pod **Omnipod 5** με το **AAPS**.
 
 ```{admonition} In development
 :class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+Ο οδηγός (driver) του Omnipod 5 είναι υπό ανάπτυξη. Δεν είναι ακόμα μέρος μιας κυκλοφορημένης έκδοσης του **AAPS** και λειτουργεί μόνο σε δοκιμαστικά builds. Οι οθόνες και τα βήματα σε αυτή τη σελίδα μπορεί να αλλάξουν ακόμα πριν από την κυκλοφορία.
 ```
 
 ```{contents} Table of contents
@@ -14,245 +14,245 @@ The Omnipod 5 driver is in development. It is not part of a released **AAPS** ve
 ```
 
 (omnipod5-how-it-works)=
-## How AAPS uses Omnipod 5
+## Πώς χρησιμοποιεί το AAPS το Omnipod 5
 
-The Omnipod 5 driver works in almost the same way as the [Omnipod DASH driver](../CompatiblePumps/OmnipodDASH.md):
+Ο οδηγός του Omnipod 5 λειτουργεί σχεδόν με τον ίδιο τρόπο όπως ο [οδηγός του Omnipod DASH](../CompatiblePumps/OmnipodDASH.md):
 
-- **AAPS** connects to the pod over the phone's Bluetooth. No RileyLink or other bridge device is needed.
-- **AAPS** connects only to send a command (for example a bolus or a **TBR**) or to read the pod status, and disconnects right after.
-- **AAPS** controls the pod as a normal pump: it sets the basal rates, **TBRs**, boluses and **SMBs**. The pod's own automated mode is never used.
-- The doses and limits are the same as for DASH: boluses in 0.05 U steps, basal rates in 0.05 U/h steps (minimum 0.05 U/h), **TBRs** up to 30 U/h for up to 12 hours.
-- Extended boluses are not supported.
+- Το **AAPS** συνδέεται με το Pod μέσω του Bluetooth του τηλεφώνου. Δεν χρειάζεται RileyLink ή άλλη συσκευή-γέφυρα.
+- Το **AAPS** συνδέεται μόνο για να στείλει μια εντολή (για παράδειγμα ένα bolus ή έναν **TBR**) ή για να διαβάσει την κατάσταση του Pod, και αποσυνδέεται αμέσως μετά.
+- Το **AAPS** ελέγχει το Pod ως κανονική αντλία: ορίζει τους βασικούς ρυθμούς, τους **TBR**, τα bolus και τα **SMB**. Η αυτόματη λειτουργία του ίδιου του Pod δεν χρησιμοποιείται ποτέ.
+- Οι δόσεις και τα όρια είναι τα ίδια όπως για το DASH: bolus σε βήματα των 0,05 U, βασικοί ρυθμοί σε βήματα των 0,05 U/h (ελάχιστο 0,05 U/h), **TBR** έως 30 U/h για έως 12 ώρες.
+- Τα εκτεταμένα bolus δεν υποστηρίζονται.
 
-The main difference with DASH is the **personal certificate**. **AAPS** needs it to pair with an Omnipod 5 pod. You get it once, before you activate your first pod, by signing in with your GitHub account (see [Get your Omnipod 5 certificate](#omnipod5-certificate)).
+Η κύρια διαφορά από το DASH είναι το **προσωπικό πιστοποιητικό**. Το **AAPS** το χρειάζεται για να κάνει σύζευξη με ένα Pod Omnipod 5. Το παίρνετε μία φορά, πριν ενεργοποιήσετε το πρώτο σας Pod, συνδεόμενοι με τον λογαριασμό σας στο GitHub (δείτε [Πάρτε το πιστοποιητικό σας για το Omnipod 5](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
 ## Απαιτήσεις
 
-- Omnipod 5 pods.
-- A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
-- A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
-- An internet connection on the phone the first time you activate a pod.
-- A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
+- Pod Omnipod 5.
+- Ένα συμβατό τηλέφωνο Android με Bluetooth Low Energy (δείτε [Τηλέφωνα](../Getting-Started/Phones.md)).
+- Ένα build του **AAPS** που περιέχει τον οδηγό του Omnipod 5.
+- Έναν [λογαριασμό GitHub](#omnipod5-github-account) με επιβεβαιωμένη διεύθυνση e-mail, που υπάρχει τουλάχιστον 7 ημέρες.
+- Σύνδεση στο internet στο τηλέφωνο την πρώτη φορά που ενεργοποιείτε ένα Pod.
+- Ένα υποστηριζόμενο [σύστημα συνεχούς μέτρησης γλυκόζης (CGM)](../Getting-Started/CompatiblesCgms.md), συνδεδεμένο με το **AAPS** όπως συνήθως.
 
-### Safety first
+### Πρώτα η ασφάλεια
 
-Do not connect **AAPS** to a pod for the first time without:
+Μη συνδέσετε το **AAPS** με ένα Pod για πρώτη φορά χωρίς:
 
-1. Spare pods (3 or more).
-2. Spare insulin and equipment for injections.
-3. A working Omnipod 5 controller or app, in case **AAPS** fails.
+1. Εφεδρικά Pod (3 ή περισσότερα).
+2. Εφεδρική ινσουλίνη και εξοπλισμό για ενέσεις.
+3. Έναν ελεγκτή ή εφαρμογή Omnipod 5 που λειτουργεί, για την περίπτωση που το **AAPS** αποτύχει.
 
-### The pod only talks to AAPS
+### Το Pod επικοινωνεί μόνο με το AAPS
 
-The device that activates a pod is the only device that can control it. Once **AAPS** has activated a pod, you cannot use your Omnipod 5 controller or app with that pod. Keep your controller or app anyway, as a backup for the next pod.
+Η συσκευή που ενεργοποιεί ένα Pod είναι η μόνη συσκευή που μπορεί να το ελέγχει. Όταν το **AAPS** ενεργοποιήσει ένα Pod, δεν μπορείτε να χρησιμοποιήσετε τον ελεγκτή ή την εφαρμογή Omnipod 5 με αυτό το Pod. Κρατήστε όμως τον ελεγκτή ή την εφαρμογή σας, ως εφεδρεία για το επόμενο Pod.
 
-### The pod keeps delivering insulin without AAPS
+### Το Pod συνεχίζει να χορηγεί ινσουλίνη χωρίς το AAPS
 
-On activation, **AAPS** programs the basal rates of your active [**Profile**](../SettingUpAaps/YourAapsProfile.md) on the pod. **TBRs** set by **AAPS** run for a limited time. If the phone loses contact with the pod, the pod goes back to these basal rates when the **TBR** ends.
+Κατά την ενεργοποίηση, το **AAPS** προγραμματίζει στο Pod τους βασικούς ρυθμούς του ενεργού σας [**Προφίλ**](../SettingUpAaps/YourAapsProfile.md). Οι **TBR** που ορίζει το **AAPS** διαρκούν για περιορισμένο χρόνο. Αν το τηλέφωνο χάσει την επαφή με το Pod, το Pod επιστρέφει σε αυτούς τους βασικούς ρυθμούς όταν τελειώσει ο **TBR**.
 
-### Profile limits
+### Όρια του προφίλ
 
-The same limits as for DASH apply:
+Ισχύουν τα ίδια όρια όπως για το DASH:
 
-- **AAPS** profiles only support basal rates that start on the full hour. A rate starting at 09:30 must be moved to 09:00 or 10:00.
-- Basal rates of 0 U/h are not supported in a **Profile**. Use a zero **TBR**, **Disconnect pump** or **Suspend loop** instead.
+- Τα προφίλ του **AAPS** υποστηρίζουν μόνο βασικούς ρυθμούς που ξεκινούν σε ακέραιη ώρα. Ένας ρυθμός που ξεκινά στις 09:30 πρέπει να μετακινηθεί στις 09:00 ή στις 10:00.
+- Βασικοί ρυθμοί 0 U/h δεν υποστηρίζονται σε ένα **Προφίλ**. Χρησιμοποιήστε αντί γι' αυτό έναν μηδενικό προσωρινό βασικό ρυθμό (**TBR**), **Αποσύνδεση αντλίας** ή **Αναστολή κυκλώματος**.
 
 (omnipod5-select)=
-## Select Omnipod 5 in AAPS
+## Επιλογή του Omnipod 5 στο AAPS
 
 1. Ανοίξτε το **μενού** (☰) πάνω αριστερά στην κύρια οθόνη και επιλέξτε **Διαμόρφωση**.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
-3. The **Omnipod 5** card now shows two buttons:
-   - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
-   - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
+2. Πατήστε **Αντλία** και επιλέξτε **Omnipod 5** (*«Ενσωμάτωση αντλίας Omnipod 5.»*).
+3. Η κάρτα **Omnipod 5** δείχνει τώρα δύο κουμπιά:
+   - Το **Ρυθμίσεις** ανοίγει τις [ρυθμίσεις του Omnipod 5](#omnipod5-settings).
+   - Το **Άνοιγμα πρόσθετου** ανοίγει την [οθόνη αντλίας του Omnipod 5](#omnipod5-pump-screen).
 
-![The Omnipod 5 plugin selected in Configuration > Pump](../images/v4/Pumps/omnipod5_enabled.png)
+![Το πρόσθετο Omnipod 5 επιλεγμένο στη Διαμόρφωση > Αντλία](../images/v4/Pumps/omnipod5_enabled.png)
 
 (omnipod5-pump-screen)=
-## The Omnipod 5 pump screen
+## Η οθόνη αντλίας του Omnipod 5
 
-Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod 5** card. This is where you activate and deactivate pods, refresh the pod status and look at the pod history.
+Ανοίξτε την με **Διαχείριση** > **Αντλία** ή με το **Άνοιγμα πρόσθετου** στην κάρτα **Omnipod 5**. Εδώ ενεργοποιείτε και απενεργοποιείτε τα Pod, ανανεώνετε την κατάσταση του Pod και βλέπετε το ιστορικό του Pod.
 
-Without an active pod, the **Pod Status** field shows **No Active Pod** and the **Activate Pod** button is shown:
+Χωρίς ενεργό Pod, το πεδίο **Κατάσταση Pod** δείχνει **Χωρίς Ενεργό Pod** και εμφανίζεται το κουμπί **Ενεργοποίηση Pod**:
 
-![The Omnipod 5 pump screen without an active pod](../images/v4/Pumps/omnipod5_pump_screen.png)
+![Η οθόνη αντλίας του Omnipod 5 χωρίς ενεργό Pod](../images/v4/Pumps/omnipod5_pump_screen.png)
 
-With an active pod, the screen shows the pod information and the **Deactivate Pod** button:
+Με ενεργό Pod, η οθόνη δείχνει τις πληροφορίες του Pod και το κουμπί **Απενεργοποίηση Pod**:
 
-![The Omnipod 5 pump screen with an active pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
+![Η οθόνη αντλίας του Omnipod 5 με ενεργό Pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
 
-The fields and buttons are the same as on the DASH pump screen: see [Fields](#omnipod-dash-tab) and the button list below it. A few notes:
+Τα πεδία και τα κουμπιά είναι τα ίδια όπως στην οθόνη αντλίας του DASH: δείτε [Πεδία](#omnipod-dash-tab) και τη λίστα κουμπιών από κάτω. Μερικές σημειώσεις:
 
-- **Delivery Status** is only shown in engineering mode builds.
-- **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
-- There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- Το **Κατάσταση Παράδοσης** εμφανίζεται μόνο σε builds με λειτουργία engineering mode.
+- Το **Δεξαμενή** δείχνει *Πάνω από 50,00 U* μέχρι το Pod να έχει λιγότερες από 50 μονάδες. Μετά δείχνει την ακριβή ποσότητα.
+- Μετά από ένα σφάλμα του Pod, το πεδίο **Ειδοποίηση PDM** δείχνει το σφάλμα όπως θα το έδειχνε η εφαρμογή Omnipod 5, για παράδειγμα *Εντοπίστηκε απόφραξη*, *Το Pod έμεινε χωρίς ινσουλίνη*, *Το Pod έληξε*, *Το Pod απενεργοποιήθηκε* ή *Σφάλμα Pod*.
+- Δεν υπάρχει κουμπί για αναστολή του Pod. Για να σταματήσετε τη χορήγηση ινσουλίνης για λίγο, ορίστε έναν μηδενικό προσωρινό βασικό ρυθμό (**TBR**).
 
-The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
+Το εικονίδιο **Ρυθμίσεις** (γρανάζι) πάνω δεξιά ανοίγει τις [ρυθμίσεις του Omnipod 5](#omnipod5-settings).
 
 (omnipod5-certificate)=
-## Get your Omnipod 5 certificate
+## Πάρτε το πιστοποιητικό σας για το Omnipod 5
 
-**AAPS** needs a personal certificate to pair with Omnipod 5 pods. You get it once, by signing in with GitHub. After that, you can activate new pods without an internet connection.
+Το **AAPS** χρειάζεται ένα προσωπικό πιστοποιητικό για να κάνει σύζευξη με Pod Omnipod 5. Το παίρνετε μία φορά, συνδεόμενοι με το GitHub. Μετά από αυτό, μπορείτε να ενεργοποιείτε νέα Pod χωρίς σύνδεση στο internet.
 
-You do not have to start this step yourself: when you press **Activate Pod** and no certificate is installed yet, **AAPS** opens the **Import certificate** screen first.
+Δεν χρειάζεται να ξεκινήσετε αυτό το βήμα μόνοι σας: όταν πατάτε **Ενεργοποίηση Pod** και δεν υπάρχει ακόμα εγκατεστημένο πιστοποιητικό, το **AAPS** ανοίγει πρώτα την οθόνη **Εισαγωγή πιστοποιητικού**.
 
 (omnipod5-github-account)=
-### Your GitHub account
+### Ο λογαριασμός σας στο GitHub
 
-Use the GitHub account you use to build **AAPS**. The account must:
+Χρησιμοποιήστε τον λογαριασμό GitHub που χρησιμοποιείτε για το build του **AAPS**. Ο λογαριασμός πρέπει:
 
-- have a **verified e-mail address**: you must have clicked the confirmation link that GitHub sent you,
-- be at least **7 days old**.
+- να έχει **επιβεβαιωμένη διεύθυνση e-mail**: πρέπει να έχετε πατήσει τον σύνδεσμο επιβεβαίωσης που σας έστειλε το GitHub,
+- να υπάρχει τουλάχιστον **7 ημέρες**.
 
-If you do not have a GitHub account yet, see [Building AAPS](../SettingUpAaps/BuildingAaps.md). Create it at least a week before you plan to start with Omnipod 5.
+Αν δεν έχετε ακόμα λογαριασμό GitHub, δείτε [Δημιουργία του AAPS](../SettingUpAaps/BuildingAaps.md). Δημιουργήστε τον τουλάχιστον μία εβδομάδα πριν σκοπεύετε να ξεκινήσετε με το Omnipod 5.
 
 ### Βήματα
 
-1. Make sure the phone is connected to the internet. Open the Omnipod 5 pump screen and press **Activate Pod**.
+1. Βεβαιωθείτε ότι το τηλέφωνο είναι συνδεδεμένο στο internet. Ανοίξτε την οθόνη αντλίας του Omnipod 5 και πατήστε **Ενεργοποίηση Pod**.
 
-   If there is no internet connection, **AAPS** shows *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.* Connect the phone to the internet and press **Try again**.
+   Αν δεν υπάρχει σύνδεση στο internet, το **AAPS** δείχνει *Δεν είναι δυνατή η σύνδεση. Χρειάζεται σύνδεση στο internet για να ληφθεί το πιστοποιητικό σας για το Omnipod 5.* Συνδέστε το τηλέφωνο στο internet και πατήστε **Δοκιμάστε ξανά**.
 
-   ![The Import certificate screen without an internet connection](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
+   ![Η οθόνη Εισαγωγή πιστοποιητικού χωρίς σύνδεση στο internet](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
 
-2. The **Import certificate** screen opens and loads the **Connect O5 to AAPS** page. Read it and press **Sign in with GitHub**.
+2. Η οθόνη **Εισαγωγή πιστοποιητικού** ανοίγει και φορτώνει τη σελίδα **Connect O5 to AAPS**. Διαβάστε την και πατήστε **Sign in with GitHub** (σύνδεση με το GitHub).
 
-   Your GitHub login is only used for this step. It is not stored by **AAPS**.
+   Τα στοιχεία σύνδεσής σας στο GitHub χρησιμοποιούνται μόνο για αυτό το βήμα. Δεν αποθηκεύονται από το **AAPS**.
 
-   ![The Connect O5 to AAPS page](../images/v4/Pumps/omnipod5_certificate_github.png)
+   ![Η σελίδα Connect O5 to AAPS](../images/v4/Pumps/omnipod5_certificate_github.png)
 
-3. The GitHub sign-in page opens: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager is the service that issues your certificate. Enter your GitHub username or e-mail address and your password, and press **Sign in**.
+3. Ανοίγει η σελίδα σύνδεσης του GitHub: *Sign in to GitHub to continue to OSAID Keymanager*. Το OSAID Keymanager είναι η υπηρεσία που εκδίδει το πιστοποιητικό σας. Εισαγάγετε το όνομα χρήστη ή τη διεύθυνση e-mail σας στο GitHub και τον κωδικό σας, και πατήστε **Sign in**.
 
-   ![The GitHub sign-in page](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
+   ![Η σελίδα σύνδεσης του GitHub](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
 
-4. If you use two-factor authentication on GitHub, confirm the sign-in the way you usually do. For example, open the GitHub Mobile app and enter the digits shown on the phone.
+4. Αν χρησιμοποιείτε έλεγχο ταυτότητας δύο παραγόντων στο GitHub, επιβεβαιώστε τη σύνδεση όπως κάνετε συνήθως. Για παράδειγμα, ανοίξτε την εφαρμογή GitHub Mobile και εισαγάγετε τα ψηφία που εμφανίζονται στο τηλέφωνο.
 
-   ![The GitHub two-factor authentication page](../images/v4/Pumps/omnipod5_certificate_2fa.png)
+   ![Η σελίδα ελέγχου ταυτότητας δύο παραγόντων του GitHub](../images/v4/Pumps/omnipod5_certificate_2fa.png)
 
-5. For a moment, *You are being redirected to the authorized application* is shown. Wait: you do not need to tap the link.
+5. Για λίγο εμφανίζεται το *You are being redirected to the authorized application*. Περιμένετε: δεν χρειάζεται να πατήσετε τον σύνδεσμο.
 
-   ![The redirect page](../images/v4/Pumps/omnipod5_certificate_redirect.png)
+   ![Η σελίδα ανακατεύθυνσης](../images/v4/Pumps/omnipod5_certificate_redirect.png)
 
-6. **AAPS** shows *Omnipod 5 certificate imported* and the activation wizard opens at the **Fill Pod** step. Continue with [Activate Pod](#omnipod5-activate-pod), step 2.
+6. Το **AAPS** δείχνει *Το πιστοποιητικό Omnipod 5 εισήχθη* και ο οδηγός ενεργοποίησης ανοίγει στο βήμα **Γέμισμα Pod**. Συνεχίστε με την [Ενεργοποίηση Pod](#omnipod5-activate-pod), βήμα 2.
 
-GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) with *user:email* scope was authorized for your account. This is expected: the service only reads your e-mail address to check your account.
+Το GitHub σας στέλνει ένα e-mail ότι μια εφαρμογή τρίτου (*OSAID Keymanager*) με εύρος (scope) *user:email* εξουσιοδοτήθηκε για τον λογαριασμό σας. Αυτό είναι αναμενόμενο: η υπηρεσία διαβάζει μόνο τη διεύθυνση e-mail σας για να ελέγξει τον λογαριασμό σας.
 
-![The GitHub e-mail after signing in](../images/v4/Pumps/omnipod5_certificate_github_email.png)
+![Το e-mail του GitHub μετά τη σύνδεση](../images/v4/Pumps/omnipod5_certificate_github_email.png)
 
 ```{admonition} New phone or reinstall
 :class: note
-The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+Το πιστοποιητικό αποθηκεύεται κρυπτογραφημένο στο τηλέφωνο. Δεν είναι μέρος των ρυθμίσεων που εξάγονται. Μετά από επανεγκατάσταση του **AAPS** ή σε νέο τηλέφωνο, το **AAPS** σας ζητά να συνδεθείτε ξανά με το GitHub την επόμενη φορά που θα πατήσετε **Ενεργοποίηση Pod**. Βεβαιωθείτε ότι το τηλέφωνο έχει σύνδεση στο internet εκείνη τη στιγμή.
 ```
 
 (omnipod5-activate-pod)=
 ## Ενεργοποίηση Pod
 
-1. Open the Omnipod 5 pump screen (**Manage** > **Pump**) and press **Activate Pod**.
+1. Ανοίξτε την οθόνη αντλίας του Omnipod 5 (**Διαχείριση** > **Αντλία**) και πατήστε **Ενεργοποίηση Pod**.
 
-   The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
+   Την πρώτη φορά, το **AAPS** σας ζητά πρώτα να [πάρετε το πιστοποιητικό σας](#omnipod5-certificate).
 
    Αν δεν έχετε ενεργοποιήσει ποτέ πριν ένα **Προφίλ** στο **AAPS**, ο οδηγός δείχνει πρώτα το βήμα **Απαιτείται προφίλ**: επιλέξτε το προφίλ που θα εφαρμοστεί κατά την ενεργοποίηση και συνεχίστε.
 
-2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. Μην αφαιρέσετε ακόμα το καπάκι της βελόνας του Pod.
+2. Στο βήμα **Γέμισμα Pod**, γεμίστε ένα νέο Pod με αρκετή ινσουλίνη για 3 ημέρες, **τουλάχιστον 80 μονάδες**. Ακούστε για δύο μπιπ από το Pod: σημαίνουν ότι έχει γεμίσει το ελάχιστο των 80 μονάδων. Αδειάστε τελείως τη σύριγγα γεμίσματος, ακόμα και μετά τα δύο μπιπ. Μην αφαιρέσετε ακόμα το καπάκι της βελόνας του Pod.
 
-   ***NOTE:** Priming the pod uses about 3-10 units. Keep this in mind when you calculate the insulin you need for 3 days.*
+   ***ΣΗΜΕΙΩΣΗ:** Η πλήρωση του Pod χρησιμοποιεί περίπου 3–10 μονάδες. Λάβετε το υπόψη όταν υπολογίζετε την ινσουλίνη που χρειάζεστε για 3 ημέρες.*
 
-   Keep the new pod close to the phone and press **Next**.
+   Κρατήστε το νέο Pod κοντά στο τηλέφωνο και πατήστε **Επόμενο**.
 
-   ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
+   ![Το βήμα Γέμισμα Pod](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. Αν χρησιμοποιείτε περισσότερες από μία ινσουλίνες στο **AAPS**, εμφανίζεται το βήμα **Επιλογή ινσουλίνης**. **Will be activated** shows the insulin **AAPS** will use. Αν γεμίσατε το Pod με διαφορετική ινσουλίνη, πατήστε **Αλλαγή** και επιλέξτε την. Το **AAPS** κάνει μια **Αλλαγή Προφίλ** με αυτή την ινσουλίνη όταν τελειώσει η ενεργοποίηση. Πατήστε **Επόμενο**.
+3. Αν χρησιμοποιείτε περισσότερες από μία ινσουλίνες στο **AAPS**, εμφανίζεται το βήμα **Επιλογή ινσουλίνης**. Το **Θα ενεργοποιηθεί** δείχνει την ινσουλίνη που θα χρησιμοποιήσει το **AAPS**. Αν γεμίσατε το Pod με διαφορετική ινσουλίνη, πατήστε **Αλλαγή** και επιλέξτε την. Το **AAPS** κάνει μια **Αλλαγή Προφίλ** με αυτή την ινσουλίνη όταν τελειώσει η ενεργοποίηση. Πατήστε **Επόμενο**.
 
    ![Το βήμα Επιλογή ινσουλίνης](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. Στο βήμα **Αρχικοποίηση Pod**, το **AAPS** κάνει σύζευξη με το νέο Pod και πλήρωση του Pod. You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. Πατήστε **Επόμενο**.
+4. Στο βήμα **Αρχικοποίηση Pod**, το **AAPS** κάνει σύζευξη με το νέο Pod και πλήρωση του Pod. Ακούτε ένα κλικ και μετά μια σειρά από ήχους «τικ» καθώς το Pod κάνει πλήρωση. Όταν τελειώσει, εμφανίζεται το κουμπί **Επόμενο**. Πατήστε **Επόμενο**.
 
-   ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
+   ![Το βήμα Αρχικοποίηση Pod κατά τη σύζευξη](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![Το βήμα Αρχικοποίηση Pod όταν έχει τελειώσει](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
-   If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+   Αν εμφανιστεί ένα σφάλμα όπως *Η αναζήτηση απέτυχε* ή *Βρέθηκαν πάρα πολλά Pod*, πατήστε **Επανάληψη**. Για το *Βρέθηκαν πάρα πολλά Pod*, απομακρυνθείτε πρώτα από άλλα Pod που περιμένουν να ενεργοποιηθούν.
 
-5. Αν διαχειρίζεστε την εναλλαγή σημείων της αντλίας στο **AAPS** (**Διαχείριση εναλλαγής σημείων αντλίας** στις ρυθμίσεις [Εναλλαγή σημείων](#Aapsscreens-site-rotation)), εμφανίζεται το βήμα **Σημείο τοποθέτησης**. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. Αν διαχειρίζεστε την εναλλαγή σημείων της αντλίας στο **AAPS** (**Διαχείριση εναλλαγής σημείων αντλίας** στις ρυθμίσεις [Εναλλαγή σημείων](#Aapsscreens-site-rotation)), εμφανίζεται το βήμα **Σημείο τοποθέτησης**. Πατήστε στο διάγραμμα του σώματος πού θα τοποθετήσετε το Pod και πατήστε **Επόμενο** ή πατήστε **Παράλειψη**.
 
    ![Το βήμα Σημείο τοποθέτησης](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
-6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
+6. Προετοιμάστε το σημείο έγχυσης: πλύνετε τα χέρια σας, καθαρίστε το δέρμα με σαπούνι και νερό ή με μαντηλάκι οινοπνεύματος, και αφήστε το να στεγνώσει τελείως.
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. Πατήστε **Επόμενο**.
+   Στο βήμα **Τοποθέτηση Pod**, αφαιρέστε το καπάκι της βελόνας του Pod. Αν ο καθετήρας ή οτιδήποτε άλλο προεξέχει από το Pod, **ΣΤΑΜΑΤΗΣΤΕ**: πατήστε **Ακύρωση** και ξεκινήστε ξανά με νέο Pod. Αν όλα φαίνονται κανονικά, αφαιρέστε το χαρτί από την κόλλα και κολλήστε το Pod στο σημείο που διαλέξατε. Πατήστε **Επόμενο**.
 
-   ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
+   ![Το βήμα Τοποθέτηση Pod](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
-7. A dialog asks you to confirm: *When you press OK, the cannula will be inserted.* **Press OK only when the pod is attached to your body.**
+7. Ένα παράθυρο σας ζητά επιβεβαίωση: *Όταν πατήσετε OK, θα γίνει εισαγωγή του καθετήρα.* **Πατήστε OK μόνο όταν το Pod είναι κολλημένο στο σώμα σας.**
 
-   ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
+   ![Η επιβεβαίωση πριν από την εισαγωγή του καθετήρα](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. Στο βήμα **Εισαγωγή Καθετήρα**, το **AAPS** ορίζει το πρόγραμμα του βασικού ρυθμού σας και το Pod εισάγει τον καθετήρα. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. Πατήστε **Επόμενο**.
+8. Στο βήμα **Εισαγωγή Καθετήρα**, το **AAPS** ορίζει το πρόγραμμα του βασικού ρυθμού σας και το Pod εισάγει τον καθετήρα. Αυτό μπορεί να διαρκέσει 1–2 λεπτά. Όταν γίνει η εισαγωγή του καθετήρα, εμφανίζεται το κουμπί **Επόμενο**. Πατήστε **Επόμενο**.
 
-   ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
+   ***ΣΗΜΕΙΩΣΗ:** Αν τσιμπήσετε το δέρμα κοντά στο Pod πριν από την εισαγωγή του καθετήρα, ο καθετήρας μπαίνει πιο ομαλά.*
 
-   ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
+   ![Το βήμα Εισαγωγή Καθετήρα σε εξέλιξη](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![Το βήμα Εισαγωγή Καθετήρα όταν έχει τελειώσει](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. Εμφανίζεται το βήμα **Pod Ενεργοποιημένο**. Check that the cannula has been inserted correctly. Change the pod if you think it has not. Πατήστε **Τέλος**.
+9. Εμφανίζεται το βήμα **Pod Ενεργοποιημένο**. Ελέγξτε ότι ο καθετήρας έχει μπει σωστά. Αλλάξτε το Pod αν πιστεύετε ότι δεν έχει μπει σωστά. Πατήστε **Τέλος**.
 
-   ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
+   ![Το βήμα Pod Ενεργοποιημένο](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
-10. The pump screen now shows your active pod, with **Pod Status** *Running*. **Activate Pod** is replaced by **Deactivate Pod**: you must deactivate the active pod before you can activate a new one.
+10. Η οθόνη αντλίας δείχνει τώρα το ενεργό σας Pod, με **Κατάσταση Pod** *Σε λειτουργία*. Το **Ενεργοποίηση Pod** αντικαθίσταται από το **Απενεργοποίηση Pod**: πρέπει να απενεργοποιήσετε το ενεργό Pod πριν μπορέσετε να ενεργοποιήσετε ένα νέο.
 
-    ***NOTE:** Export your settings after each pod activation, and copy the file to a safe place off your phone (see [Export settings](../Maintenance/ExportImportSettings.md)).*
+    ***ΣΗΜΕΙΩΣΗ:** Κάντε εξαγωγή των ρυθμίσεών σας μετά από κάθε ενεργοποίηση Pod και αντιγράψτε το αρχείο σε ασφαλές μέρος εκτός του τηλεφώνου σας (δείτε [Εξαγωγή ρυθμίσεων](../Maintenance/ExportImportSettings.md)).*
 
-If an activation stopped after the pod was primed, pressing **Activate Pod** continues from the **Attach Pod** step.
+Αν μια ενεργοποίηση σταμάτησε αφού έγινε η πλήρωση του Pod, πατώντας **Ενεργοποίηση Pod** συνεχίζετε από το βήμα **Τοποθέτηση Pod**.
 
 (omnipod5-daily-use)=
-## Deactivating, alerts and pod history
+## Απενεργοποίηση, ειδοποιήσεις και ιστορικό του Pod
 
-These work in the same way as with DASH:
+Αυτά λειτουργούν με τον ίδιο τρόπο όπως με το DASH:
 
-- [Deactivate Pod](#omnipod-dash-deactivate-pod), and [Discarding a pod](#omnipod-dash-discard-pod) when the pod no longer responds.
-- [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
-- [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
-- [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [Απενεργοποίηση Pod](#omnipod-dash-deactivate-pod), και [Απόρριψη ενός Pod](#omnipod-dash-discard-pod) όταν το Pod δεν απαντά πια.
+- [Συνέχιση της χορήγησης ινσουλίνης](#omnipod-dash-resuming-insulin-delivery) όταν η χορήγηση έμεινε σε αναστολή μετά από μια **Αλλαγή Προφίλ**.
+- [Σίγαση ειδοποιήσεων του Pod](#omnipod-dash-silencing-pod-alerts) για τις ειδοποιήσεις λήξης και χαμηλής δεξαμενής.
+- [Προβολή ιστορικού του Pod](#omnipod-dash-view-pod-history), μαζί με τα μικρά bolus *Διόρθωση βασικού* που στέλνει ο οδηγός μόνος του.
 
-A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
+Ένα Pod λήγει 72 ώρες μετά την ενεργοποίηση (**Το Pod Λήγει**). Συνεχίζει να χορηγεί ινσουλίνη για μια περίοδο χάριτος 8 ωρών και σταματά στο **Οριστικό τέλος Pod**, 80 ώρες μετά την ενεργοποίηση.
 
 (omnipod5-settings)=
-## Omnipod 5 settings
+## Ρυθμίσεις του Omnipod 5
 
-Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
+Ανοίξτε τις με το εικονίδιο **Ρυθμίσεις** (γρανάζι) στην οθόνη αντλίας του Omnipod 5 ή με το **Ρυθμίσεις** στην κάρτα **Omnipod 5** στη **Διαμόρφωση** > **Αντλία**.
 
-The settings are the same as the DASH settings, in three sections:
+Οι ρυθμίσεις είναι ίδιες με τις ρυθμίσεις του DASH, σε τρεις ενότητες:
 
-- [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
-- **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
+- [Ήχοι Επιβεβαίωσης](#omnipod-dash-settings): μπιπ του Pod για bolus, βασικό ρυθμό, **SMB** και **TBR**.
+- **Ειδοποιήσεις**: η υπενθύμιση λήξης, η ειδοποίηση λήξης και η ειδοποίηση χαμηλής δεξαμενής. Όταν τις αλλάζετε ενώ ένα Pod είναι ενεργό, το **AAPS** στέλνει τις νέες ρυθμίσεις ειδοποιήσεων στο Pod.
+- **Ειδοποιήσεις**: αν το **AAPS** παίζει έναν ήχο όταν δεν είναι σίγουρο ότι χορηγήθηκε ένας **TBR**, ένα **SMB** ή ένα bolus, και όταν η χορήγηση είναι σε αναστολή.
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+Δεν υπάρχει ενότητα **Ρυθμίσεις για Προχωρημένους**: η δέσμευση (bonding) Bluetooth δεν είναι διαθέσιμη για το Omnipod 5.
 
 (omnipod5-troubleshooting)=
 ## Αντιμετώπιση προβλημάτων
 
-Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
+Τα περισσότερα προβλήματα είναι τα ίδια όπως με το DASH: δείτε [Αντιμετώπιση προβλημάτων](#omnipod-dash-troubleshooting) και [Προβλήματα σχετικά με το Bluetooth](../GettingHelp/BluetoothTroubleshooting.md). Τα παρακάτω αφορούν μόνο το Omnipod 5.
 
-### Certificate problems
+### Προβλήματα με το πιστοποιητικό
 
-- *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
-- The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
-- *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
-- *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *Δεν είναι δυνατή η σύνδεση. Χρειάζεται σύνδεση στο internet για να ληφθεί το πιστοποιητικό σας για το Omnipod 5.*: συνδέστε το τηλέφωνο στο internet και πατήστε **Δοκιμάστε ξανά**.
+- Η σύνδεση στο GitHub απορρίπτεται: ελέγξτε ότι η διεύθυνση e-mail του λογαριασμού σας στο GitHub είναι επιβεβαιωμένη και ότι ο λογαριασμός υπάρχει τουλάχιστον 7 ημέρες.
+- *Σφάλμα κατά την εισαγωγή του πιστοποιητικού* ή *Δεν ήταν δυνατή η εισαγωγή του πιστοποιητικού. Δοκιμάστε ξανά.*: επιστρέψτε στην οθόνη αντλίας και πατήστε ξανά **Ενεργοποίηση Pod**.
+- *Το WebView αυτής της συσκευής δεν υποστηρίζει τη γέφυρα πιστοποιητικού.*: ενημερώστε το **Android System WebView** από το Google Play Store και δοκιμάστε ξανά.
 
-### Uncertain commands
+### Αβέβαιες εντολές
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+Αν το τηλέφωνο χάσει την επαφή με το Pod ενώ στέλνει μια εντολή, το **AAPS** μπορεί να μην είναι σίγουρο αν η εντολή εκτελέστηκε. Τότε δείχνει μια ειδοποίηση, για παράδειγμα *Δεν είναι δυνατό να επιβεβαιωθεί αν το SMB bolus (0,55 U) πέτυχε. Ανανεώστε την κατάσταση του Pod για να επιβεβαιώσετε ή να απορρίψετε αυτή την εντολή.*
 
-Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
+Πατήστε **Ανανέωση** στην οθόνη αντλίας του Omnipod 5 μόλις το Pod είναι εντός εμβέλειας. Μέχρι να επιβεβαιωθεί ή να απορριφθεί η αβέβαιη εντολή, το **AAPS** δεν στέλνει νέα bolus ή **TBR** (*Μια προηγούμενη δόση δεν μπόρεσε να επιβεβαιωθεί με το Pod, οπότε δεν στάλθηκε νέα.*).
 
-### Pod faults
+### Σφάλματα του Pod
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Η χορήγηση ινσουλίνης σταμάτησε. Αλλάξτε τώρα το Pod. Check your BG.*
+Όταν ένα Pod παρουσιάσει βλάβη, σταματά να χορηγεί ινσουλίνη και κάνει μπιπ. Το **AAPS** δείχνει μια ειδοποίηση με τον κωδικό του σφάλματος. Το πεδίο **Ειδοποίηση PDM** στην οθόνη αντλίας σας λέει τι συνέβη, όπως θα το έλεγε η εφαρμογή Omnipod 5, για παράδειγμα *Εντοπίστηκε απόφραξη. Η χορήγηση ινσουλίνης σταμάτησε. Αλλάξτε τώρα το Pod. Ελέγξτε τη γλυκόζη αίματος (BG).*
 
 Ελέγξτε τη γλυκόζη αίματός σας, μετά [απενεργοποιήστε το Pod](#omnipod-dash-deactivate-pod) και ενεργοποιήστε ένα νέο. Ένα Pod που απέτυχε δεν μπορεί να χρησιμοποιηθεί ξανά.
 
 (omnipod5-help)=
 ## Πού θα βρείτε βοήθεια
 
-The Omnipod 5 driver is made by volunteers. Read this page and the [Omnipod DASH page](../CompatiblePumps/OmnipodDASH.md) first. Then ask in the *#AAPS* channel on **Discord** ([invite link](https://discord.gg/4fQUWHZ4Mw)) or see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md). Report bugs on [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) with your [log files](../GettingHelp/AccessingLogFiles.md).
+Ο οδηγός του Omnipod 5 φτιάχνεται από εθελοντές. Διαβάστε πρώτα αυτή τη σελίδα και τη [σελίδα του Omnipod DASH](../CompatiblePumps/OmnipodDASH.md). Μετά ρωτήστε στο κανάλι *#AAPS* στο **Discord** ([σύνδεσμος πρόσκλησης](https://discord.gg/4fQUWHZ4Mw)) ή δείτε [Πού μπορώ να βρω βοήθεια;](../GettingHelp/WhereCanIGetHelp.md). Αναφέρετε σφάλματα στα [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) με τα [αρχεία καταγραφής](../GettingHelp/AccessingLogFiles.md) σας.
