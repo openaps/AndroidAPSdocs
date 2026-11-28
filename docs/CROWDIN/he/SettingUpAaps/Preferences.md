@@ -379,7 +379,7 @@ More information on the dedicated [Tidepool](../SettingUpAaps/Tidepool.md) page.
 - ב-Nightscout, צרו *[אסימון מנהל (admin)](https://nightscout.github.io/nightscout/security/#create-a-token)* (נדרש [Nightscout 15](https://nightscout.github.io/update/update/) כדי להשתמש ב-API V3) והזינו אותו ב**אסימון גישה של Nightscout** (לא ה-API Secret שלכם!). ב-**AAPSClient** ניתן במקום זאת לסרוק את קוד ה-QR של הטלפון הראשי, וכך מוגדר אסימון נפרד למכשיר הלקוח. מכשיר לקוח שצומד עם PIN מקבל אסימון משלו מהטלפון הראשי אחרי הצימוד. ראו [אסימון ה-Nightscout הנפרד של מכשיר הלקוח](#client-master-control-own-token).
 - This enables data to be read and written between both the Nightscout website and **AAPS**.
 - Double check for typos here if you are stuck in Objective 1.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- השאירו את "שימוש ב־WebSockets" מופעל (מומלץ). Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronization
@@ -479,19 +479,19 @@ Settings should be self-explanatory.
 
 **עקיפת מצב 'נא לא להפריע'** (מופעל כברירת מחדל): ההתראות של **AAPS** מצלצלות גם כשהטלפון במצב שקט או במצב 'נא לא להפריע'. יש לכבות את האפשרות אם **AAPS** צריך לכבד את המצבים האלה: אז ההתראות לא מצלצלות, ובמצב 'נא לא להפריע' הן רק רוטטות, בטלפון ובשעון. הצעות של הלולאה שמגיעות במצב 'נא לא להפריע' מוצגות ללא צליל.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. החלקה של הודעת ההתראה הצידה במגש ההודעות משתיקה את ההתראה. כאשר פותחים את **AAPS** מאוחר יותר, התראה שלא קיבלה מענה מוצגת שוב.
+כאשר התראה מצלצלת, מסך ההתראה מציע **השתקה ל-5 דקות**, **השתקת ההתראה** (המסך נשאר פתוח, כך שאפשר לקרוא את ההודעה) ו**השתקה וסגירה**. החלקה של הודעת ההתראה הצידה במגש ההודעות משתיקה את ההתראה. כאשר פותחים את **AAPS** מאוחר יותר, התראה שלא קיבלה מענה מוצגת שוב.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### צליל, עוצמת קול ורטט של ההתראות
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **צליל**: צלילי ההתראות של **AAPS** מובנים ואי אפשר לשנות אותם.
+- **עוצמת קול**: ל-**AAPS** אין הגדרת עוצמת קול משלו. כאשר **עקיפת מצב 'נא לא להפריע'** מופעלת, ההתראות פועלות לפי עוצמת הקול של השעון המעורר בטלפון. כשהאפשרות כבויה, הן פועלות לפי עוצמת הקול של ההתראות.
+- **הגברת עוצמת הקול של ההתראות באופן הדרגתי** (מופעל כברירת מחדל): ההתראה מתחילה בשקט ונעשית חזקה יותר. יש לכבות את האפשרות כדי שההתראה תצלצל מיד בעוצמה מלאה.
+- **רטט**: בהגדרות הטלפון, עברו אל **אפליקציות** > **AAPS** > **התראות**. הרשימה **התראות AAPS** מופיעה שם אחרי ההתראה הראשונה. הקישו על התראה כדי להפעיל או לכבות את ה**רטט** שלה. השאירו את ההתראות האלה מופעלות.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![התראות AAPS בהגדרות ההתראות של הטלפון](../images/preferences/settings_alarm_channels.png) ![הגדרת הרטט של התראה אחת של AAPS](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- התראות הסוכר (גבוה, נמוך, אין נתונים) מגיעות מאפליקציית ה-CGM או מ-Nightscout: יש להגדיר את הצליל והרטט שלהן שם.
 
 (preferences-maintenance-settings)=
 ## הגדרות תחזוקה
