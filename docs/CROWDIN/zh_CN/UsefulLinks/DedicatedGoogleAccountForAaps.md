@@ -1,4 +1,4 @@
-# **为AAPS设置专用谷歌账户（可选）**
+# 为AAPS设置专用谷歌账户（可选）
 
 一些**AAPS**用户倾向于使用他们的主要电子邮件账户作为**AAPS**账户。另外，一些**AAPS**用户（或其护理人员）会设置一个专用的**AAPS**电子邮件账户——这是可选的，下面我们将举例说明如何操作。
 
@@ -8,14 +8,14 @@
 :class: dropdown
 
 - Dedicated Google Drive space means you will not risk filling up your personal Google Drive limit with **Export settings**.
-- Each version of **AAPS** (and supporting apps like xDrip, BYODA, etc) will be stored in one single place which is independent of your computer hardware. 如果你的电脑或手机被盗/丢失/损坏，你仍然可以访问。
+- 每个版本的 **AAPS**（以及 xDrip、BYODA 等辅助应用）都会保存在同一个地方，与您的电脑硬件无关。如果你的电脑或手机被盗/丢失/损坏，你仍然可以访问。
 -通过统一设置，它将简化具有相似文件夹结构的用户之间的在线支持。
-- 根据设置（见下文），您将在社区内拥有一个作为别名的独立身份进行通信，这可以保护您的隐私。 
-- 在使用AAPS和需要成人帐户的相关功能时，患有1型糖尿病（T1D）的儿童可以作为未成年人保留他们自己的“日常”电子邮件帐户。
+- 根据设置（见下文），您将在社区内拥有一个作为别名的独立身份进行通讯，这可以保护您的隐私。 
+- 在使用 **AAPS** 以及需要成人账户的相关功能时，患有 1 型糖尿病（T1D）的儿童作为未成年人，可以保留他们自己的“日常”电子邮件账户。
 - Gmail允许你在同一个电话号码下注册最多4个账户。
 ```
 
-## **如何为AAPS设置专用谷歌账户**
+## 如何为AAPS设置专用谷歌账户
 
 （⌛大约需要10分钟）
 
@@ -23,12 +23,12 @@
 
 要求：
 
-* You have a Windows’ PC (Windows 10 or newer) and an Android phone (Android 12 or newer) which will host the **AAPS** app. 这些设备都要安装最新的安全更新，可以访问互联网并具有管理员权限，因为某些步骤需要下载和安装程序。
+* 您有一台 Windows 电脑（Windows 10 或更新版本）和一部运行 **AAPS** 应用的 Android 手机（Android 12 或更新版本）。这些设备都要安装最新的安全更新，可以访问互联网并具有管理员权限，因为某些步骤需要下载和安装程序。
 * Android手机已经使用你的个人“日常”电子邮件地址（如Gmail账户）进行了设置。
 
 ```{admonition} Things to consider when setting up your new account
 :class: dropdown
-出于隐私考虑，你可以使用一个与你的名字不同但与账户相关的名称（如t1dsuperstar）。然后，你可以在AAPS公共论坛上使用它，同时保持你的真实身份私密。由于谷歌要求提供恢复电子邮件和电话号码，因此该账户仍然可以追溯。
+出于隐私考虑，你可以使用一个与你的名字不同但与账户相关的名称（如t1dsuperstar）。然后，您可以在 **AAPS** 公共论坛上使用它，同时不暴露您的真实身份。由于谷歌要求提供恢复电子邮件和电话号码，因此该账户仍然可以追溯。
 - 新的**AAPS**账户将使用与你的“日常”账户相同的电话号码进行验证。它将使用“日常”电子邮件地址进行验证；
 -我们将设置邮件转发功能，以便任何发送到新的专用AAPS帐户的电子邮件都将转发到主帐户（因此无需检查两个不同的邮箱）；
 -为您的_日常_Gmail帐户和专用的AAPS Gmail帐户使用不同的密码
@@ -39,7 +39,7 @@
 
 ```{admonition} Video Walkthrough!
 :class: note
-Click [here](<https://drive.google.com/file/d/1dMZTIolO-kd2eB0soP7boEVtHeCDEQBF/view?usp=drive_link>) for a video walkthrough of how to set up a dedicated Google account.
+点击[这里](<https://drive.google.com/file/d/1dMZTIolO-kd2eB0soP7boEVtHeCDEQBF/view?usp=drive_link>)观看如何设置专用 Google 账户的视频讲解。
 ```
 
  视频中概述的步骤如下：
@@ -79,15 +79,15 @@ Gmail现在会向你发送一个唯一的代码以供输入进行验证。
 
 ### 输入恢复电子邮件地址
 
-在此例中，它将是你的现有“日常”电子邮件……
+在此例中，它将是您现有的“_日常_”电子邮件……
 
 ### 完成账户设置
 
-Gmail将显示账户名称。它将要求你接受Gmail的条款和条件并确认你的个性化设置。它将要求你接受Gmail的条款和条件&确认你的个性化设置。
+Gmail 将显示账户名称。它将要求你接受Gmail的条款和条件&确认你的个性化设置。
 
 ### 自定义新个人资料显示
 
-此时，你应该在Gmail的我的账户页面上，显示你的新AAPS专用电子邮件账户。个人资料图片将默认设置为您的名字的首字母。 Change it to something unique to avoid confusion… in this example, Donald.Muck.AAPS has replaced ![](../images/Building-the-App/building_0002.png) with ![](../images/Building-the-App/building_0003.png).
+此时，您应该在 Gmail 的“我的账户”页面上，页面显示的是您新的 **AAPS** 专用电子邮件账户。个人资料图片将默认设置为您的名字的首字母。 Change it to something unique to avoid confusion… in this example, Donald.Muck.AAPS has replaced ![](../images/Building-the-App/building_0002.png) with ![](../images/Building-the-App/building_0003.png).
 
 ![](../images/Building-the-App/building_0007.png)\
 ![](../images/Building-the-App/building_0008.png)
@@ -139,7 +139,7 @@ Gmail将显示账户名称。它将要求你接受Gmail的条款和条件并确�
 1. 刷新底部窗口
 2. 勾选“转发收到的邮件”
 3. 并归档Gmail的副本（以保持你的新专用邮箱整洁）
-4. 滚动到页面底部以保存你的更改 \
+4. 滚动到页面最底部，保存您的更改\
    ![](../images/Building-the-App/building_0013.png)
 
 ![](../images/Building-the-App/building_0014.png)
