@@ -1,10 +1,10 @@
 <!-- Android Studio Build, FKA Computer Build. Preserve filenames to avoid breaking URLs. -->
 
-# Android Studio Build
+# Android Studio 构建
 
-This is the traditional method to build your AAPS app.
+这是构建 AAPS 应用的传统方法。
 
-You can build the app without a computer using the [Browser Build](./BrowserBuild.md) method.
+您也可以不用电脑，使用[浏览器构建](./BrowserBuild.md)方法来构建应用。
 
 ## 自行构建而非下载
 
@@ -23,12 +23,12 @@ You can build the app without a computer using the [Browser Build](./BrowserBuil
 | ----------------------- | ---------------------------------------- | ---------------------------------------- | ------ |:--- |
 | 2.6.2                   | 3.6.1                                    |                                          | 5.6.4  | 11  |
 | 2.8.2.1                 | 4.1.1                                    |                                          | 6.1.1  | 13  |
-| [3.1.0.3](#version3100) | 2020.3.1                                 | tested up to Quail 4                     | 7.3.3  | 17  |
-| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                      | tested up to Quail 4                     | 8.2    | 17  |
-| [3.3.1.3](#version3300) | Ladybug 功能更新包 (2024.2.2)                 | tested up to Quail 4                     | 8.10   | 21  |
-| [3.3.2](#version3300)   | Meerkat (2024.3.1)                       | tested up to Quail 4                     | 8.11.1 | 21  |
-| [3.3.2.1](#version3321) | Narwhal (2025.1.2)                       | tested up to Quail 4                     | 8.13   | 21  |
-| [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                       | tested up to Quail 4                     | 9      | 21  |
+| [3.1.0.3](#version3100) | 2020.3.1                                 | 已测试至 Quail 4                             | 7.3.3  | 17  |
+| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                      | 已测试至 Quail 4                             | 8.2    | 17  |
+| [3.3.1.3](#version3300) | Ladybug 功能更新包 (2024.2.2)                 | 已测试至 Quail 4                             | 8.10   | 21  |
+| [3.3.2](#version3300)   | Meerkat (2024.3.1)                       | 已测试至 Quail 4                             | 8.11.1 | 21  |
+| [3.3.2.1](#version3321) | Narwhal (2025.1.2)                       | 已测试至 Quail 4                             | 8.13   | 21  |
+| [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                       | 已测试至 Quail 4                             | 9      | 21  |
 | [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                      | Latest                                   | 9.8    | 21  |
 
 推荐版本是已内置适配的JVM版本。推荐版本同时也是构建**AAPS**的最低可用版本。若使用低于"推荐"的版本将**无法**完成构建。若选用其他版本，可能遭遇与JVM版本相关的兼容性问题。请参考[Android Studio问题排查指南](#troubleshooting_androidstudio-uncommitted-changes)解决。若您当前的Android Studio版本未在下表中列出，则需先升级至支持版本。
@@ -74,15 +74,15 @@ Gradle版本由源代码仓库锁定，在拉取/更新代码时将自动获取�
 
 ## 构建过程中的帮助和支持
 
-If you run into difficulties in the process of building the **AAPS** app, there is a dedicated [**troubleshooting Android Studio**](../GettingHelp/TroubleshootingAndroidStudio.md) section, please consult that first.
+如果在构建 **AAPS** 应用的过程中遇到困难，有一个专门的 [**Android Studio 故障排除**](../GettingHelp/TroubleshootingAndroidStudio.md) 部分，请先查阅它。
 
 如果你认为构建说明中有错误、遗漏或令人困惑的地方，或者你仍然在努力解决问题，请联系[Facebook](https://www.facebook.com/groups/AndroidAPSUsers)或[Discord](https://discord.gg/4fQUWHZ4Mw)上的其他**AAPS**用户组。如果你想自己更改某些内容（如更新截图_等_），请提交一个[拉取请求（PR）](../SupportingAaps/HowToEditTheDocs.md)。
 
 ## 构建AAPS应用的逐步指南。
 
 ```{admonition} WARNING
-:class:警告
-如果你之前已经构建过AAPS，则无需再次执行以下所有步骤。请直接跳转到[更新指南](../Maintenance/UpdateToNewVersion.md)！
+:class: warning
+如果您之前已经构建过 AAPS，则无需再次执行以下所有步骤。请直接跳转到[更新指南](../Maintenance/UpdateToNewVersion.md)！
 ```
 
 ```{contents} The overall steps for building the **AAPS** apk file
@@ -98,15 +98,16 @@ Since **Android Studio** runs on Windows, Mac OS X and Linux platforms, there mi
 ### Git安装步骤
 
 ```{admonition} Why Git? 
-:class: 下拉菜单（dropdown？）
-Git是一个“_版本控制系统_”（VCS）。\
-Git是一个程序，允许您跟踪代码中的更改并与他人协作。您将使用Git从GitHub网站将**AAPS**源代码的副本复制到您的本地计算机。 Then, you will use Android Studio on your computer to build the **AAPS** application (apk). 
+:class: dropdown
+
+Git 被称为“_版本控制系统_”（VCS）。\
+Git 是一个程序，可以让您跟踪代码的更改，并与他人协作。您将使用Git从GitHub网站将**AAPS**源代码的副本复制到您的本地计算机。 Then, you will use Android Studio on your computer to build the **AAPS** application (apk). 
 ```
 
 (BuildingAaps-steps-for-installing-git)=
 #### 安装Git的步骤
 
-1.  检查**Git**是否已安装</0。 You can do this by typing “git” in the Windows search bar – if you see **“Git bash”** or some other form of Git, it is already installed and you can go straight to [installing Android Studio](#Building-APK-install-android-studio):
+1.  检查您是否已经安装了 **Git**。 You can do this by typing “git” in the Windows search bar – if you see **“Git bash”** or some other form of Git, it is already installed and you can go straight to [installing Android Studio](#Building-APK-install-android-studio):
 
 
 ![已安装的Git](../images/Building-the-App/001_check_git_installed.png)
@@ -131,15 +132,15 @@ Git是一个程序，允许您跟踪代码中的更改并与他人协作。您�
 - **在以下步骤中，您必须始终保持在线状态，因为Android Studio会下载多个更新。**
 
 ```{admonition} What is Android Studio?
-:class: 下拉菜单（dropdown？）
-Android Studio 是一个运行在计算机上的程序。 Android Studio允许您从互联网下载源代码（使用Git），并构建智能手机（和智能手表）应用程序。在您的PC上使用Android Studio构建新的或更新的应用程序，不会破坏当前在智能手机上运行的AAPS循环版本，因为它们是完全独立的过程。 
+:class: dropdown
+Android Studio 是一个运行在计算机上的程序。 Android Studio允许您从互联网下载源代码（使用Git），并构建智能手机（和智能手表）应用程序。在电脑上用 Android Studio 构建新的或更新的应用，不会“破坏”您手机上正在运行闭环的当前 **AAPS** 版本，这是两个完全独立的过程。 
 ```
 
 安装Android Studio时最重要的一点就是**要有耐心！**在安装和设置过程中，Android Studio会下载大量内容，这需要一些时间。
 
 ```{admonition} Different UI
 :class: warning
-Important note: Android Studio changed its UI during the last releases. This guide shows the steps with the *new UI*. The screenshots were taken with "Ladybug", so newer versions may look slightly different. If you still use the older UI, you might want to change Android Studio to the new UI first following [these instructions](#computerbuild-NewUI).
+Important note: Android Studio changed its UI during the last releases. 本指南按照*新界面*（New UI）展示各个步骤。截图是用“Ladybug”版本拍摄的，因此较新的版本看起来可能略有不同。如果您仍在使用旧的界面，您可能需要先按照[这些说明](#computerbuild-NewUI)把 Android Studio 切换到新界面。
 ```
 
 Android Studio版本至关重要。请参考[前文说明](#Building-APK-recommended-specification-of-computer-for-building-apk-file)选择合适的Android Studio版本。
@@ -209,10 +210,11 @@ In the last step, click on "Finish" to start Android Studio for the first time.
 ### 下载AAPS代码。
 
 ```{admonition} Why can it take a long time to download the AAPS code?
-:class: 下拉菜单（dropdown？）
-当**AAPS**首次被下载时，Android Studio将通过互联网连接到Github网站，以下载**AAPS**的源代码。这个过程大约需要1分钟。 
+:class: dropdown
 
-然后，Android Studio将使用Gradle（一种Android应用开发工具）来识别在您的计算机上构建这些项目所需的其他组件。 
+第一次下载 **AAPS** 时，Android Studio 会通过互联网连接到 Github 网站，下载 **AAPS** 的源代码。这个过程大约需要1分钟。 
+
+然后，Android Studio 会使用 **Gradle**（一种 Android 应用开发工具）来识别在您的计算机上构建这些项目所需的其他组件。 
 ```
 
 在Android Studio的欢迎屏幕上，检查左侧是否已高亮显示“**项目**”(1)。
@@ -238,7 +240,7 @@ In the last step, click on "Finish" to start Android Studio for the first time.
 
 ```{admonition} INFORMATION
 :class: note
-Make a note of the directory. 这是您的源代码存储的位置！
+请记下该目录。这是您的源代码存储的位置！
 ```
 
 您现在将看到一个屏幕，告诉您存储库正在被克隆：
@@ -259,11 +261,10 @@ Make a note of the directory. 这是您的源代码存储的位置！
 (computerbuild-NewUI)=
 ```{admonition} New UI
 :class: note
-Android Studio changed its UI recently. 新安装的Android Studio默认使用新的用户界面！
+Android Studio 最近更改了它的界面。新安装的Android Studio默认使用新的用户界面！
 
 只有当您的Android Studio看起来与新的用户界面不同时，您才可能需要切换到新的用户界面：
-点击左上角的汉堡菜单，然后选择**设置**（在Apple计算机上可能是**偏好设置**）。
-In **Appearance & Behavior**, go to **New UI** and tick **Enable new UI**. 然后重启Android Studio以开始使用新UI。
+点击左上角的汉堡菜单，然后选择**设置**（在Apple计算机上可能是**偏好设置**）。在 **Appearance & Behavior** 中，进入 **New UI**，并勾选 **Enable new UI**。然后重启Android Studio以开始使用新UI。
 
 如果您找不到**新UI**选项，不用担心：您已经在使用它了！
 ```
@@ -276,8 +277,9 @@ Android Studio将自动开始“Gradle项目同步”，这将需要几分钟时
 ![AS_download_dependencies](../images/Building-the-App/036_GradleSyncing.png)
 
 ```{admonition} NEVER UPDATE GRADLE!
-:class:警告
-Android Studio可能会建议更新Gradle系统。不要更新Gradle！ 这会带来麻烦。
+:class: warning
+
+Android Studio 可能会建议更新 gradle 系统。**切勿更新 gradle**！这会带来麻烦。
 ```
 
 仅限Windows计算机：你可能会遇到Windows Defender运行的通知：点击**Automatically**并确认，这将使构建运行得更快！
@@ -294,7 +296,7 @@ Android Studio可能会建议更新Gradle系统。不要更新Gradle！ 这会�
 
 * 仅限Windows用户：在[安装Git](#install-git-if-you-dont-have-it)后确保你已经重启了计算机。如果之前没有重启，现在请重启并重新打开Android Studio。
 
-在**Android Studio**左上角，打开汉堡菜单，导航到**File**> **Settings**（Windows上）或**Android Studio** > **Preferences**（Mac上）。 This opens the following window, click to expand the dropdown called **Version Control** (1) and select **Git** (2)
+在**Android Studio**左上角，打开汉堡菜单，导航到**File**> **Settings**（Windows上）或**Android Studio** > **Preferences**（Mac上）。这会打开下面的窗口，点击展开名为 **Version Control**（1）的下拉菜单，然后选择 **Git**（2）
 
 ![Version_control_Git](../images/Building-the-App/038_SettingsGit.png)
 
@@ -308,10 +310,10 @@ Check if **Android Studio** can automatically locate the correct **Path to Git e
    ![Git_version_displayed](../images/Building-the-App/039_GitTestSuccess.png)
 
 
-If you find that **git.exe** is not found automatically, or that clicking "Test" results in an error, you can either
-* 手动输入你[之前](#BuildingAaps-steps-for-installing-git)保存的路径，要么
+如果您发现 **git.exe** 没有被自动找到，或者点击“Test”后出现错误，您可以
+* 手动输入您[之前](#BuildingAaps-steps-for-installing-git)记下的路径，或者
 * click on the folder icon (1) and manually navigate to the directory where **git.exe** was installed [earlier](#BuildingAaps-steps-for-installing-git)
-* 使用Test按钮验证你的设置！
+* 使用 **Test** 按钮验证您的设置！
 
   ![Git not found](../images/Building-the-App/039_GitTestError.png)
 
@@ -319,9 +321,9 @@ If you find that **git.exe** is not found automatically, or that clicking "Test"
 ### 构建AAPS的“签名版”APK文件
 
 ```{admonition} Why does the AAPS app need to be "signed"?
-:class:下拉菜单（dropdown？）
-Android要求每个应用都必须被_签名_，以确保它只能在以后从发布原始应用的同一可信来源更新。有关此主题的更多信息，请访问[这个链接]
-(https://developer.android.com/studio/publish/app-signing.html#generate-key). 
+:class: dropdown
+
+Android 要求每个应用都必须被_签名_，以确保以后只能从发布原始应用的同一个可信来源更新它。有关此主题的更多信息，请访问[此链接](https://developer.android.com/studio/publish/app-signing.html#generate-key)。 
 
 这意味着我们生成一个签名或“keystore”文件，并在构建**AAPS**应用时使用它。
 ```
@@ -334,16 +336,16 @@ Android要求每个应用都必须被_签名_，以确保它只能在以后从�
 
 ![Build apk](../images/Building-the-App/040_GenerateSignedAPK.png)
 
-Select "APK" (1) instead of "Android App Bundle" and click "Next" (2):
+选择“APK”（1）而不是“Android App Bundle”，然后点击“Next”（2）：
 
 ![APK instead of bundle](../images/Building-the-App/041_APK.png)
 
-In the next screen, make sure that "Module" is set to "AndroidAPS.app" (1). The part before ".app" is the name of the folder you cloned the code into.
+在下一个界面中，确保“Module”设置为“AndroidAPS.app”（1）。 “.app”前面的部分是您克隆代码时所用文件夹的名称。
 
 (Building-APK-wearapk)=
 ```{admonition} INFORMATION!
 :class: note
-If you want to create the apk for your watch, you now need to select AndroidAPS.wear!
+如果您要为手表创建 apk，现在需要选择 AndroidAPS.wear！
 ```
 ![Create_key_store](../images/Building-the-App/042_CreateNewKey.png)
 
@@ -351,7 +353,7 @@ If you want to create the apk for your watch, you now need to select AndroidAPS.
 
 ```{admonition} INFORMATION!
 :class: note
-You will only need to create the keystore once.
+您只需要创建一次密钥库。
 If you have built AAPS before, do NOT create a new keystore but select your existing one and enter its passwords!
 ```
 
@@ -370,10 +372,10 @@ If you have built AAPS before, do NOT create a new keystore but select your exis
 
 * 现在选择一个简单的密码（并记下它），在密码框（2）中输入它，并确认密码（2）。
 
-  密钥库和密钥的密码不需要非常复杂。 If you lose your password in the future, see [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+  密钥库和密钥的密码不需要非常复杂。如果您以后忘记了密码，请参见[使用新的密钥库重新安装 AAPS](#reinstall-aaps)。
 
 ```{warning}
-**Avoid special characters in your passwords.** Use only letters and digits for the keystore and key passwords. In particular, do not use `$`, a backtick, `"` or `\`. If you later switch to the [Browser build](#aaps-ci-option2) and reuse this keystore, these characters can make the signing step fail, see [Browser build troubleshooting](#aaps-ci-password-special-characters).
+**密码中不要使用特殊字符**。密钥库密码和密钥密码只使用字母和数字。尤其不要使用 `$`、反引号、`"` 或 `\`。如果您以后改用[浏览器构建](#aaps-ci-option2)并重复使用这个密钥库，这些字符可能会导致签名步骤失败，请参见[浏览器构建：故障排除](#aaps-ci-password-special-characters)。
 ```
 
 * 默认的密钥别名（3）是“key0”，请保持不变。
@@ -381,8 +383,8 @@ If you have built AAPS before, do NOT create a new keystore but select your exis
 * 现在您需要为您的密钥设置一个密码。为了简单起见，如果您愿意，可以使用与上面设置的密钥库相同的密码。输入密码（4）并确认它。
 
 ```{admonition} WARNING!
-:class:警告
-记下这些密码！在构建下一个AAPS更新时，您将需要它们！
+:class: warning
+请记下这些密码！在构建下一个AAPS更新时，您将需要它们！
 ```
 
 * 有效期默认为25年，保持不变。
@@ -397,11 +399,11 @@ If you have built AAPS before, do NOT create a new keystore but select your exis
 ![Remember passwords](../images/Building-the-App/044_RememberPwd.png)
 
 
-On the next screen, select build variant "fullRelease" (1) and click "Create" (3). You should remember the destination folder displayed at (2), as later you will find your built apk file there!
+在下一个界面中，选择构建变体“fullRelease”（1），然后点击“Create”（3）。请记住（2）处显示的目标文件夹，因为以后您会在那里找到构建好的 apk 文件！
 
    ![Select build variant](../images/Building-the-App/045_BuildPath.png)
 
-Android Studio现在将构建AAPS apk。在右下角会显示“Gradle 构建运行中”（2）。此过程需要一些时间，具体取决于您的计算机和互联网连接，因此**请耐心等待！**如果您想查看构建进度，请点击Android Studio底部的“build”小锤子图标（1）：
+Android Studio 现在将构建 **AAPS** apk。右下角会显示“Gradle Build running”（2）。此过程需要一些时间，具体取决于您的计算机和互联网连接，因此**请耐心等待！**如果您想查看构建进度，请点击Android Studio底部的“build”小锤子图标（1）：
 
 ![Gradle Running](../images/Building-the-App/046_BuildRunning.png)
 
@@ -409,7 +411,7 @@ Android Studio现在将构建AAPS apk。在右下角会显示“Gradle 构建运
 
 ![Android_Studio_building](../images/Building-the-App/047_BuildDetails.png)
 
-构建完成后，Android Studio 将显示“构建成功”的信息。您可能会看到一个弹出通知，您可以点击它以选择“定位”。 If you miss this, click on the notification icon (1) to bring up the Notifications, and then on **locate** (2):
+构建完成后，Android Studio 会显示“BUILD SUCCESSFUL”信息。您可能会看到一个弹出通知，您可以点击它以选择“定位”。如果您错过了它，请点击通知图标（1）打开通知，然后点击 **locate**（2）：
 
 ![Build finished](../images/Building-the-App/049_ReopenNotification.png)
 
@@ -417,11 +419,11 @@ Android Studio现在将构建AAPS apk。在右下角会显示“Gradle 构建运
 
 在通知框中，点击蓝色链接“定位”：
 
-![Locate build](../images/Building-the-App/048_BuildFinished.png) 构建成功后，您将收到通知，并可以通过点击通知中的链接来定位您的apk文件。
+![Locate build](../images/Building-the-App/048_BuildFinished.png) 您的文件管理器会打开，并显示您刚刚构建的 apk 文件。
 
    ![File location apk](../images/Building-the-App/050_LocateAPK.png)
 
-恭喜！现在您已经构建了AAPS apk文件，接下来您将把这个文件传输到您的智能手机上。
+恭喜！现在您已经构建了 **AAPS** apk 文件，在文档的下一部分中，您将把这个文件传输到您的智能手机上。
 
 ```{tip}
 如果您认为将来可能会使用Android Wear智能手表，那么现在是构建AAPS Wear apk的最佳时机，以确保它与您的AAPS apk同步。
