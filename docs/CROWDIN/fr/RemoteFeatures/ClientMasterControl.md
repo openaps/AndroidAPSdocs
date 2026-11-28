@@ -336,9 +336,9 @@ Si un client est restauré depuis une sauvegarde qui fait reculer son compteur d
 
 Pour les problèmes de Nightscout / de synchronisation, voir d'abord [Dépannage NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Appairage
 
-**The QR code options cannot be chosen in the New client dialog**
+**Les options QR code ne peuvent pas être choisies dans la fenêtre Nouveau client**
 
 La fenêtre explique pourquoi :
 
@@ -353,15 +353,15 @@ Un de vos propres jetons Nightscout s'appelle `aaps-` suivi de ce nom. Choisisse
 
 Choisissez un autre nom, ou supprimez d'abord ce client.
 
-**The client says "This code is from another AAPS version"**
+**Le client affiche « Ce code provient d'une autre version d'AAPS »**
 
 Le maître et le client doivent utiliser la **même** version d'**AAPS**. Mettez à jour le plus ancien.
 
-**The client says "This code has expired"**
+**Le client affiche « Ce code a expiré »**
 
 Un code qui appaire est valable environ deux minutes. Ajoutez de nouveau le client sur le maître pour obtenir un nouveau code.
 
-**The client says "This phone is paired already"**
+**Le client affiche « Ce téléphone est déjà appairé »**
 
 Dissociez-le d'abord (**Gestion → Associer au maître → Dissocier**), puis scannez de nouveau. Un code **Nightscout uniquement** fonctionne aussi sur un téléphone appairé.
 
@@ -399,15 +399,15 @@ C'est normal en [mode renforcé](#client-master-control-hardened-mode). Saisisse
 
 ### Jetons Nightscout et paramètres
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**Le client affiche « Le maître l'a refusé : ce téléphone écrit sur Nightscout avec un autre jeton que le sien »**
 
 Le client utilisait avant son propre jeton Nightscout et écrit maintenant avec un autre, par exemple après qu'un jeton a été saisi dans ses paramètres Nightscout. Supprimez le client sur le maître et ajoutez-le de nouveau (voir [Le jeton Nightscout propre au client](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**La carte du client affiche « Utilise le jeton Nightscout … » en rouge**
 
 Le client écrit encore avec un jeton qui a plus de droits que nécessaire. Le maître envoie au client son propre jeton après l'appairage, mais seulement si le maître a un jeton administrateur. Vérifiez le jeton du maître, ou configurez de nouveau le client avec un QR code.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**Le journal NSClient du client affiche « ✕ SETTINGS … refused » et ses paramètres ne suivent plus le maître**
 
 Quelqu'un d'autre a écrit le document de paramètres du maître, ou le maître a une nouvelle clé (par exemple après l'effacement de ses données). Un client appairé prend la nouvelle clé tout seul la prochaine fois qu'il se connecte à Nightscout. Un téléphone qui lit seulement Nightscout a de nouveau besoin du QR code du maître (**Lecture Nightscout uniquement → afficher le code**).
 
