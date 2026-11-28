@@ -28,13 +28,13 @@
 
 **Γλώσσα**
 
-- By default **AAPS** follows the language of the phone (recommended).
+- Από προεπιλογή το **AAPS** ακολουθεί τη γλώσσα του τηλεφώνου (συνιστάται).
 
-- If you want **AAPS** in another language than the phone, choose it here. On Android 13 and newer, **AAPS** registers it as its own app language in Android, so all its screens, the main screen, the widgets and the way numbers are written follow it.
+- Αν θέλετε το **AAPS** σε άλλη γλώσσα από αυτή του τηλεφώνου, επιλέξτε την εδώ. Στο Android 13 και νεότερα, το **AAPS** τη δηλώνει στο Android ως τη δική του γλώσσα εφαρμογής. Έτσι όλες οι οθόνες του, η κύρια οθόνη, τα widgets και ο τρόπος που γράφονται οι αριθμοί την ακολουθούν.
 - The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
 
 - Όταν αλλάζετε τη γλώσσα, τα κείμενα του **AAPS** αλλάζουν αμέσως στη νέα γλώσσα. Αν κάποια κείμενα εμφανίζονται ακόμη στην παλιά γλώσσα, επανεκκινήστε το **AAPS**.
-- On Android 12 this setting is not shown: **AAPS** always uses the language of the phone.
+- Στο Android 12 η ρύθμιση αυτή δεν εμφανίζεται: το **AAPS** χρησιμοποιεί πάντα τη γλώσσα του τηλεφώνου.
 - Η ρύθμιση είναι κρυμμένη στην [απλή λειτουργία](#preferences-simple-mode).
 
 (preferences-simple-mode)= **Απλή λειτουργία**
@@ -96,7 +96,7 @@ A custom password or PIN that you never entered counts as no protection: **AAPS*
 
 Είναι υποχρεωτικός για να μπορείτε να κάνετε [εξαγωγή ρυθμίσεων](../Maintenance/ExportImportSettings.md), γιατί από την έκδοση 2.7 αυτές κρυπτογραφούνται.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Αν ξεχάσατε τον κύριο κωδικό σας, δείτε [Πώς επαναφέρω τον κύριο κωδικό;](#FAQ-reset-master-password)
 
 **Η βιομετρική προστασία μπορεί να μη λειτουργεί σε τηλέφωνα OnePlus. Αυτό είναι γνωστό πρόβλημα της OnePlus σε ορισμένα τηλέφωνα.**
 
@@ -143,7 +143,7 @@ If you cancel the prompt or the authentication fails, **AAPS** shows *Authorizat
 
 - Τα όρια ασφαλείας ορίζονται με βάση την ηλικία που επιλέγετε σε αυτή τη ρύθμιση.
 - Αν αρχίσετε να φτάνετε αυτά τα σταθερά όρια (όπως το μέγιστο bolus), είναι ώρα να ανεβείτε ένα επίπεδο.
-- It's a bad idea to select higher than real age because it can lead to overdosing by entering the wrong value in the insulin dialog (by skipping the decimal separator, for example).
+- Είναι κακή ιδέα να επιλέξετε μεγαλύτερη ηλικία από την πραγματική, γιατί μπορεί να οδηγήσει σε υπερδοσολογία αν δώσετε λάθος τιμή στον διάλογο ινσουλίνης (για παράδειγμα, αν ξεχάσετε την υποδιαστολή).
 - Αν θέλετε να μάθετε τις ακριβείς τιμές αυτών των σταθερών ορίων ασφαλείας, δείτε τη λειτουργία του αλγορίθμου που χρησιμοποιείτε σε [αυτή τη σελίδα](../DailyLifeWithAaps/KeyAapsFeatures.md).
 
 (Preferences-maximum-bolus)=
@@ -282,7 +282,7 @@ If you cancel the prompt or the authentication fails, **AAPS** shows *Authorizat
 - [Advanced meal assist (OpenAPS AMA)](#Open-APS-features-advanced-meal-assist-ama) – ο αλγόριθμος όπως ήταν το 2017
 - [Super Micro Bolus (OpenAPS SMB)](#Open-APS-features-super-micro-bolus-smb) – ο πιο πρόσφατος αλγόριθμος, προτείνεται για αρχάριους
 
-As of [**AAPS** version 3.3](#version3300), the [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) feature has been moved into OpenAPS SMB.
+Από την [**AAPS** έκδοση 3.3](#version3300), η λειτουργία [Δυναμική ISF](../DailyLifeWithAaps/DynamicISF.md) έχει μεταφερθεί στο OpenAPS SMB.
 
 ### OpenAPS AMA
 
@@ -379,7 +379,7 @@ As of [**AAPS** version 3.3](#version3300), the [Dynamic ISF](../DailyLifeWithAa
 - Στο Nightscout, δημιουργήστε ένα *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (χρειάζεται [Nightscout 15](https://nightscout.github.io/update/update/) για να χρησιμοποιηθεί το V3 API) και γράψτε το στο **Διακριτικό πρόσβασης Nightscout** (όχι το API Secret σας!). Στο **AAPSClient** μπορείτε αντί γι' αυτό να σαρώσετε τον κωδικό QR του κύριου τηλεφώνου, που ρυθμίζει ένα δικό του διακριτικό (token) για τον πελάτη. Ένας πελάτης που έκανε σύζευξη με το PIN παίρνει το δικό του διακριτικό από το κύριο τηλέφωνο μετά τη σύζευξη. Δείτε [Το δικό του διακριτικό Nightscout του πελάτη](#client-master-control-own-token).
 - Αυτό επιτρέπει την ανάγνωση και την εγγραφή δεδομένων ανάμεσα στον ιστότοπο Nightscout και το **AAPS**.
 - Ελέγξτε προσεκτικά για τυπογραφικά λάθη εδώ, αν έχετε κολλήσει στο Βήμα 1.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Αφήστε ενεργό το «Χρήση websockets» (συνιστάται). Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα.
 
 (Preferences-nsclient-synchronization)=
 ### Συγχρονισμός
@@ -418,7 +418,7 @@ As of [**AAPS** version 3.3](#version3300), the [Dynamic ISF](../DailyLifeWithAa
 - Για να διαγράψετε όλα τα SSID, γράψτε ένα κενό διάστημα στο πεδίο.
 
 (Preferences-advanced-settings-nsclient)=
-### Advanced settings (NSClientV3)
+### Ρυθμίσεις για Προχωρημένους (NSClientV3)
 
 ![Ρυθμίσεις για προχωρημένους του NSClient](../images/preferences/settings_nsclient_advanced.png)
 
@@ -477,21 +477,21 @@ As of [**AAPS** version 3.3](#version3300), the [Dynamic ISF](../DailyLifeWithAa
 
 Οι ρυθμίσεις εξηγούνται μόνες τους.
 
-**Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
+**Παράκαμψη της λειτουργίας Μην ενοχλείτε** (ενεργό από προεπιλογή): οι συναγερμοί του **AAPS** χτυπούν ακόμα κι όταν το τηλέφωνο είναι σε σίγαση ή σε λειτουργία «Μην ενοχλείτε». Απενεργοποιήστε το αν το **AAPS** πρέπει να σέβεται αυτές τις λειτουργίες: τότε οι συναγερμοί δεν χτυπούν, και στη λειτουργία «Μην ενοχλείτε» μόνο δονούνται, στο τηλέφωνο και στο ρολόι. Οι προτάσεις του κυκλώματος που έρχονται κατά τη λειτουργία «Μην ενοχλείτε» εμφανίζονται χωρίς ήχο.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
+Όταν χτυπά ένας συναγερμός, η οθόνη του συναγερμού προσφέρει **Σίγαση για 5 λεπτά**, **Σίγαση συναγερμού** (η οθόνη μένει ανοιχτή, ώστε να μπορείτε να διαβάσετε το μήνυμα) και **Σίγαση και κλείσιμο**. Αν σύρετε την ειδοποίηση του συναγερμού έξω από τη λίστα ειδοποιήσεων, ο συναγερμός σιγεί. Όταν ανοίξετε αργότερα το **AAPS**, ένας συναγερμός που δεν απαντήσατε εμφανίζεται ξανά.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Ήχος, ένταση και δόνηση συναγερμού
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Ήχος**: οι ήχοι συναγερμού του **AAPS** είναι ενσωματωμένοι και δεν αλλάζουν.
+- **Ένταση**: το **AAPS** δεν έχει δική του ρύθμιση έντασης. Όταν η **Παράκαμψη της λειτουργίας Μην ενοχλείτε** είναι ενεργή, οι συναγερμοί ακολουθούν την ένταση ξυπνητηριού του τηλεφώνου. Όταν είναι ανενεργή, ακολουθούν την ένταση ειδοποιήσεων.
+- **Σταδιακή αύξηση έντασης ειδοποίησης** (ενεργό από προεπιλογή): ο συναγερμός ξεκινά χαμηλά και δυναμώνει σιγά σιγά. Απενεργοποιήστε το για να χτυπά αμέσως στην πλήρη ένταση.
+- **Δόνηση**: στις ρυθμίσεις του τηλεφώνου, πηγαίνετε στις **Εφαρμογές** > **AAPS** > **Ειδοποιήσεις**. Η λίστα **Συναγερμοί AAPS** εμφανίζεται εκεί μετά τον πρώτο συναγερμό. Πατήστε έναν συναγερμό για να ενεργοποιήσετε ή να απενεργοποιήσετε τη **Δόνηση** του. Κρατήστε αυτούς τους συναγερμούς ενεργούς.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![Οι συναγερμοί του AAPS στις ρυθμίσεις ειδοποιήσεων του τηλεφώνου](../images/preferences/settings_alarm_channels.png) ![Ρύθμιση δόνησης ενός συναγερμού του AAPS](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Οι συναγερμοί γλυκόζης (υψηλή, χαμηλή, χωρίς δεδομένα) έρχονται από την εφαρμογή του CGM σας ή από το Nightscout: ρυθμίστε τον ήχο και τη δόνησή τους εκεί.
 
 (preferences-maintenance-settings)=
 ## Ρυθμίσεις συντήρησης
@@ -508,7 +508,7 @@ When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence a
 
 Μπορείτε να βοηθήσετε στην ανάπτυξη του **AAPS** στέλνοντας αναφορές σφαλμάτων στους προγραμματιστές.
 
-**Αυτοματοποιημένη εξαγωγή ρυθμίσεων**<br/> Αν ενεργοποιήσετε αυτή τη λειτουργία, επιτρέπετε στο **AAPS** να κάνει εξαγωγή ρυθμίσεων χωρίς ενέργεια του χρήστη. For this the master password is securely stored on your phone (only) at the next manual export. Ο αποθηκευμένος κωδικός θα χρησιμοποιείται για έως 4 εβδομάδες. Μετά από 4 εβδομάδες θα λάβετε ειδοποίηση ότι ο κωδικός πρόκειται να λήξει. Σε μια περίοδο χάριτος 1 εβδομάδας, μπορείτε να ανανεώσετε τον κωδικό κάνοντας χειροκίνητη εξαγωγή ρυθμίσεων από το μενού συντήρησης.
+**Αυτοματοποιημένη εξαγωγή ρυθμίσεων**<br/> Αν ενεργοποιήσετε αυτή τη λειτουργία, επιτρέπετε στο **AAPS** να κάνει εξαγωγή ρυθμίσεων χωρίς ενέργεια του χρήστη. Για τον σκοπό αυτό ο κύριος κωδικός αποθηκεύεται με ασφάλεια στο τηλέφωνό σας (μόνο εκεί) στην επόμενη χειροκίνητη εξαγωγή. Ο αποθηκευμένος κωδικός θα χρησιμοποιείται για έως 4 εβδομάδες. Μετά από 4 εβδομάδες θα λάβετε ειδοποίηση ότι ο κωδικός πρόκειται να λήξει. Σε μια περίοδο χάριτος 1 εβδομάδας, μπορείτε να ανανεώσετε τον κωδικό κάνοντας χειροκίνητη εξαγωγή ρυθμίσεων από το μενού συντήρησης.
 
 Όταν περάσει η περίοδος χάριτος της 1 εβδομάδας, ο αποθηκευμένος κωδικός λήγει και κάθε αυτόματη εξαγωγή ρυθμίσεων θα διακόπτεται με ειδοποίηση προς τον χρήστη, που θα του ζητά να δώσει ξανά τον κωδικό. Οι [(**αυτόματες εξαγωγές ρυθμίσεων**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) θα καταγράφονται στις λίστες 'Careportal' και 'Καταχώρηση χρήστη' του **AAPS**, στις Θεραπείες.
 
