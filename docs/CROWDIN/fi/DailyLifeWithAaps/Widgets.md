@@ -24,11 +24,11 @@ Five widgets are available. They are listed under **AAPS** in the Android widget
 | **AAPS BG + IOB + COB (compact)** | 4 × 1        | One line with BG and trend arrow, IOB and COB.                                                                                                                                                                                                             |
 | **AAPS BG graph**                 | 3 × 1        | The BG value with a small graph of the recent readings.                                                                                                                                                                                                    |
 
-The **AAPS widget**, the **glucose circle** and the **Small** widget on a home screen:
+**AAPS-widget**, **AAPS-glukoosiympyrä** ja **AAPS pieni** -widget aloitusnäytössä:
 
 ![AAPS widget, glucose circle and Small widget on the home screen](../images/widgets/home_widgets_full_circle_small.png)
 
-The **compact** widget and the **BG graph** widget:
+**tiivis**-widget ja **AAPS-VS-kuvaaja** -widget:
 
 ![Compact widget and BG graph widget on the home screen](../images/widgets/home_widgets_compact_graph.png)
 
@@ -45,7 +45,7 @@ The exact steps depend on your phone and its launcher. On most phones:
    ![The widget picker](../images/widgets/widget_picker_list.png)
 
 2. Open **AAPS** in the list and tap the widget you want.
-3. Press **Add** (or drag the widget to the place you want).
+3. Paina **Lisää** tai vedä widget haluamaasi kohtaan.
 
    ![The Add button below the selected widget](../images/widgets/widget_picker_add_button.png)
 
@@ -61,10 +61,10 @@ If the home screen page is full, the phone puts the widget on a new page.
 
 Tap the **pencil** button shown on the widget just after you added it. Later, long-press the widget to get the handles and the pencil back.
 
-The **Widget configuration** dialog has two settings:
+**Widgetin asetukset** -valintaikkunassa on kaksi asetusta:
 
-- **Configure opacity** — how opaque the background of the widget is. A low value lets the wallpaper show through.
-- **Use black color** — use a black background instead of the default one.
+- **Säädä peittävyys** — kuinka peittävä widgetin tausta on. A low value lets the wallpaper show through.
+- **Käytä mustaa väriä** — käytä mustaa taustaa oletustaustan sijaan.
 
 ![Widget configuration](../images/widgets/widget_configuration.png)
 
