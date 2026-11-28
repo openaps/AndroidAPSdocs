@@ -3,33 +3,33 @@
 # בנייה בדפדפן: פתרון תקלות
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+דף זה מרכז עצות לפתרון תקלות ב[בנייה בדפדפן](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### שלב 1: המאגר
 
 (aaps-builder-ts-repo-exists)=
 
 #### "my-aaps already exists in this account"
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![המאגר כבר קיים](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+המאגר הזה כבר קיים אצלכם, למשל מניסיון קודם. יש לסגור את הכרטיסייה של GitHub, להשאיר את השם הזה בשלב 1 של דף ההגדרה ולהמשיך. אם כבר ביצעתם בשבילו את שלבים 2 ו-3, המפתח שלכם עדיין נמצא בו: יש להמשיך ל[שלב 4](#aaps-builder-step4). אם הוא נוצר עם גרסה קודמת של דף ההגדרה, יש לעדכן את ה-workflow שלו פעם אחת, כמו שמוסבר ב[עדכון AAPS](#aaps-builder-updates). מעדיפים להתחיל מחדש? יש להקליד שם אחר, למשל `my-aaps-2`, ולהשתמש באותו keystore בשלב 2.
 
 (aaps-builder-ts-user-not-found)=
 
 #### "No GitHub user with this name"
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![אין משתמש GitHub כזה](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - **"No GitHub user with this name"** בשלב 1: יש להקליד את שם המשתמש שלכם ב-GitHub, כמו שהוא מופיע בפרופיל GitHub שלכם, לא את כתובת הדוא"ל.
 - **אין כפתור "Build AAPS" או "Run workflow", או שהמאגר ריק**: המאגר לא נוצר מהתבנית. יש למחוק אותו (**Settings** ← בתחתית הדף ← **Delete this repository**) ולבצע שוב את [שלב 1](#aaps-builder-step1) עם הכפתור **Create my private repository**.
 
-### Step 3: the secret
+### שלב 3: ה-secret
 
 (aaps-builder-ts-404)=
 
@@ -39,7 +39,7 @@ You already have this repository, for example from an earlier attempt. Close the
 
 - **"Page not found" (404) כשדף ההגדרה פותח את GitHub**: יש להתחבר ל-github.com באותו דפדפן (GitHub מציג 404 למאגרים פרטיים כשלא מחוברים). אם אתם מחוברים, שם המשתמש או שם המאגר בשלב 1 של דף ההגדרה לא תואמים למאגר שלכם. יש להקליד את השמות המדויקים.
 
-### Step 4: the build
+### שלב 4: הבנייה
 
 (aaps-builder-ts-workflow-not-found)=
 
@@ -47,52 +47,52 @@ You already have this repository, for example from an earlier attempt. Close the
 
 ![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+מיד אחרי שהמאגר נוצר, ייתכן ש-GitHub עוד לא קרא את קובץ ה-workflow שלו: **Build AAPS** חסר בכרטיסייה **Actions**, ואין כפתור **Run workflow**. כל שינוי קטן בקובץ גורם ל-GitHub לקרוא אותו:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. במאגר שלכם, יש לפתוח את **Code**, אחר כך את התיקייה `.github`, אחר כך את `workflows`, ואחר כך את הקובץ `build.yml`.
+2. יש ללחוץ על התפריט **⋯** בפינה הימנית העליונה של הקובץ, ואז על **Edit file… In place** (במחשב, ללחוץ על העיפרון).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![תפריט הקובץ](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. יש ללחוץ ממש בסוף הטקסט ולהוסיף שורה ריקה (Enter). יש ללחוץ על **Commit changes…** למעלה.
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![העורך](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. יש ללחוץ שוב על **Commit changes**.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. יש לפתוח שוב את הכרטיסייה **Actions**: **Build AAPS** נמצא עכשיו ברשימת ה-workflows (בטלפון, הרשימה נפתחת עם הסמל שליד **All workflows**). יש ללחוץ עליו, ואז על **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![רשימת ה-workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### הבנייה נכשלה (איקס אדום)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. בדף ההגדרה, יש ללחוץ על **Open my builds** וללחוץ על הבנייה עם האיקס האדום.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![בנייה שנכשלה](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. דף הבנייה מציג **Failure** (כישלון), ואיזה חלק נכשל: **AAPS / Check** (המאגר, ה-secret, הגרסה או הווריאנט: שום דבר לא נבנה) או **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![דף הבנייה: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. יש לגלול למטה אל **Annotations**, עם האצבע על הטקסט, לא על התרשים. השורות האדומות מסבירות את הבעיה: יש ללחוץ על **Show more** כדי לקרוא את כל ההודעה, ואז למצוא אותה בהמשך.
 
    ![Annotations (הערות)](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **"Secret KEYSTORE_SET is missing"**: יש לבצע את שלב 3 של דף ההגדרה.
 - **הבנייה נעצרת עם "This repository is PUBLIC"**: במאגר שלכם יש לפתוח **Settings** ← **General** ← **Danger Zone** ← **Change visibility** ← **Private**, ואז לבנות שוב.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
+- **"Version … does not exist"**: אפשר לבנות רק גרסאות של **AAPS** שיצאו לשימוש, אלה שמופיעות ב[דף ה-tags](https://github.com/nightscout/AndroidAPS/tags) של nightscout/AndroidAPS, כמו `3.3.2.0`. שם של ענף (branch) כמו `dev` לא עובד. יש להשתמש ב-`latest`, או להקליד tag בדיוק כמו ברשימה.
 - **"Variant … is not supported"**: קובץ ה-workflow שלכם הוא גרסה ישנה. יש להחליף אותו כמו שמוסבר ב[עדכון AAPS](#aaps-builder-updates).
 - **"The secret is too short"**, **"The secret is not a valid code"** או **"The secret does not contain a keystore"**: הודבק ב-secret טקסט שגוי, לרוב המילה `KEYSTORE_SET` עצמה, או רק חלק מהקוד. במאגר שלכם, יש לפתוח **Settings** ← **Secrets and variables** ← **Actions**, לערוך את `KEYSTORE_SET` ולהדביק שוב את הקוד הארוך מ-**Copy secret** (אם סגרתם את דף ההגדרה, קודם יש לבצע שוב את שלב 2 שלו).
 - **"Keystore, password or alias is wrong"**: יש לבדוק את הסיסמה ואת ה-alias של ה-keystore, ואז לבצע שוב את שלבים 2 ו-3 של דף ההגדרה.
 - **"Google Drive access has expired or was revoked"**: יש לבצע שוב את [שלב 6](#aaps-builder-google-drive) ולעדכן את ה-secret `GDRIVE_OAUTH2`.
 - **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. אף פעם אין לשתף את התוכן של ה-secrets שלכם.
+- **שגיאה אחרת**: יש [לקרוא את יומן הבנייה](#aaps-ci-read-the-logs), ואז [להריץ שוב את הבנייה](#aaps-ci-rerun). אם היא נכשלת שוב באותה דרך, יש לבקש עזרה ולציין את שם השלב שנכשל ואת שורות השגיאה. אף פעם אין לשתף את התוכן של ה-secrets שלכם.
 
-### Step 5: the app
+### שלב 5: האפליקציה
 
 - **אין קישור Download, או שנפתחה אפליקציית GitHub**: אפליקציית GitHub לא יכולה להוריד בניות. יש לפתוח את הבנייה ב-Chrome כמו שמוסבר ב[שלב 5](#aaps-builder-step5). כדי שקישורים של GitHub לא ייפתחו באפליקציה: ב-Android **Settings** (הגדרות) ← **Apps** (אפליקציות) ← **GitHub** ← **Open by default** (פתיחה כברירת מחדל) ← לכבות את **Open supported links** (פתיחת קישורים נתמכים).
 
