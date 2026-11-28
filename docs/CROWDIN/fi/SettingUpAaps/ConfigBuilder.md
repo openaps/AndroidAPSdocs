@@ -94,7 +94,7 @@ Insuliini, jossa on merkintä **AKTIIVINEN**, on se, jota käytössä oleva prof
 To change the DIA or peak you are using:
 
 1. Avaa **Hallinta → Insuliiniasetukset**. If the screen opens read-only (a **✏️ pencil** in the top bar), tap the pencil and unlock your settings.
-2. Tap **+** (_Add new insulin_). **AAPS** creates a copy of the insulin shown on screen.
+2. Napauta **+** (_Lisää uusi insuliini_). **AAPS** creates a copy of the insulin shown on screen.
 3. Aseta uusi **Huippu** ja/tai **DIA** ja napauta sitten tallennuskuvaketta (oikeassa yläkulmassa).
 4. Tap **▶** (_Activate insulin_) and confirm. Uusi insuliini saa merkinnän **AKTIIVINEN**.
 
@@ -145,7 +145,7 @@ Only change the peak away from its recommended value if you understand the effec
 In looping, decreasing DIA or peak will always increase administered insulin. DIA works differently in AAPS than in commercial AID systems, and careless changes to these settings can change insulin dosing in a way which is much larger or smaller than expected.
 ```
 
-AAPS models the timeline of insulin action with a mathematical formula, configured using **DIA** and the closely related **peak** settings. DIA is the theoretical duration until IOB reaches zero and peak is the point in time when the effect of insulin is strongest. This yields an IOB curve and an activity curve, which is simply the **rate** of IOB decay.
+AAPS mallintaa insuliinin vaikutuksen aikajanaa matemaattisella kaavalla, joka määritetään **DIA**-asetuksella ja siihen läheisesti liittyvällä **Huippu**-asetuksella (huippuaika). DIA is the theoretical duration until IOB reaches zero and peak is the point in time when the effect of insulin is strongest. This yields an IOB curve and an activity curve, which is simply the **rate** of IOB decay.
 
 Consider that when AAPS is looping, it's normal to have periods of [zero-temping](#Open-APS-features-super-micro-bolus-smb). This missing basal insulin is fully subtracted from the IOB, explaining why IOB will in practice reach zero many hours earlier than the configured DIA. Voit tarkastella [bolus-IOB:tä ja basaali-IOB:tä](#aaps-screens-iob-cob-basal-sens) erikseen päänäkymästä.
 
@@ -210,7 +210,7 @@ Scroll down to see the other sources:
 - [MM640g](../CompatibleCgms/MM640g.md)
 - Glimp - only version 4.15.57 and newer are supported
 - [BYODA (Build Your Own Dexcom App)](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app).
-- MicroTech CGM App - for the Aidex / LinX CGM
+- MicroTech CGM -sovellus - Aidex / LinX CGM -järjestelmälle
 - [Poctech](../CompatibleCgms/PocTech.md)
 - Tomato (MiaoMiao) - Tomato App for MiaoMiao device
 - [Glunovo](https://infinovo.com/) - Glunovo App for Glunovo CGM system
@@ -222,7 +222,7 @@ Scroll down to see the other sources:
 - Instara - Instara App
 - Random BG - generates random BG data for testing. Sen voi ottaa käyttöön vain engineering-versiossa (kehittäjäversio) **Virtuaalipumppu**-lisäosan kanssa, joten tavallisessa **AAPS**-asennuksessa sitä ei voi käyttää.
 
-## Smoothing
+## Tasoitus
 
 ![Kokoonpano > Tasoitus](../images/v4/Configuration/configuration_smoothing.png)
 
@@ -325,7 +325,7 @@ When you select another pump, **AAPS** asks you to confirm the change:
 
 ![Data is coming from different pump](../images/Screen_DifferentPump.png)
 
-To use the new pump, change the pump driver: select **Virtual pump**, confirm, then select your pump again. **AAPS** then registers the pump it is connected to now.
+Jos haluat käyttää uutta pumppua, vaihda pumppuajuri: valitse **Virtuaalipumppu**, vahvista ja valitse sitten oma pumppusi uudelleen. **AAPS** then registers the pump it is connected to now.
 
 (Config-Builder-sensitivity-detection)=
 
@@ -409,7 +409,7 @@ See [Open Humans](../SupportingAaps/OpenHumans.md).
 Monitor and control **AAPS** from a Wear OS watch. Kellon käyttöönotto kuvataan sivulla [AAPS:n määrittäminen Wear OS -kelloon](../WearOS/WearOsSmartwatch.md). Kun olet ottanut lisäosan käyttöön, valitse sen asetukset kohdassa [Asetukset > Wear](#preferences-wear). Using the watch is explained on [Operation of AAPS via your Wear OS smartwatch](../RemoteFeatures/RemoteControlWearOS.md).
 
 (external-companion-apps)=
-### External Companion Apps
+### Ulkoiset kumppanisovellukset
 
 Broadcasts **AAPS** status data on the phone so that other apps installed on it can display it — for example watch or widget companion apps. The broadcast includes glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Enable it only if a companion app you use asks for this data.
 
