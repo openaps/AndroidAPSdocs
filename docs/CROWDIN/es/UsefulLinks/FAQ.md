@@ -74,7 +74,7 @@ Debes llevar contigo el mismo material de emergencia que cualquier otra persona 
   * el [apk](../SettingUpAaps/BuildingAaps.md) actual de AAPS y de las demás apps que uses (por ejemplo, xDrip, Juggluco, BYODA).
   * tu archivo del almacén de claves (keystore) (de cuando compilaste el apk) y su contraseña,
   * tus últimos archivos de exportación de ajustes de AAPS y de tus otras apps,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * tu contraseña maestra de **AAPS**: sin ella no puedes importar el archivo de ajustes. Si la olvidaste, mira [¿Cómo restablecer la contraseña maestra?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -175,7 +175,7 @@ Así tendrías más carbohidratos activos, pero al mismo tiempo el lazo los cont
 
 Cuando uses el lazo, prueba estos pasos:
 
-* Make a [profile switch](#ProfileSwitch-change-percentage) below 100%: tap the profile name on the main screen, tap the round **▶** button, then set **Percentage** and **Duration**.
+* Haz un [cambio de perfil](#ProfileSwitch-change-percentage) por debajo del 100 %: toca el nombre del perfil en la pantalla principal, toca el botón redondo **▶** y luego ajusta **Porcentaje** y **Duración**.
 * Pon un [objetivo temporal de actividad](#TempTargets-activity-temp-target) por encima de tu objetivo normal. Con un porcentaje por debajo del 100 % y una duración, la misma pantalla **Activar** ofrece un interruptor **Objetivo temporal / Actividad** que inicia los dos a la vez.
 * Si usas SMB, asegúrate de que [«Habilitar SMB con objetivo temporal elevado»](#Open-APS-features-enable-smb-with-high-temp-targets) y [«Habilitar SMB siempre»](#Open-APS-features-enable-smb-always) están desactivados.
 
@@ -194,7 +194,7 @@ Puedes quitarte la bomba para estar «libre», pero debes decírselo a AAPS para
 Beber alcohol es arriesgado en modo de lazo cerrado, porque el algoritmo no puede predecir correctamente la glucosa influida por el alcohol. Tienes que encontrar tu propio método para manejar esto con las siguientes funciones de AAPS:
 
 * desactivar el modo de lazo cerrado y tratar la diabetes de forma manual, o
-* setting high temp targets and deactivating UAM to avoid the loop increasing IOB due to an unannounced meal or
+* poner objetivos temporales altos y desactivar UAM para evitar que el lazo aumente la IOB por una comida no anunciada, o
 * haz un [cambio de perfil](#ProfileSwitch-change-percentage) a bastante menos del 100 % 
 
 La plantilla de [escena](#scenes) *Alcohol* es un punto de partida que puedes adaptar a tu propio método.
@@ -294,7 +294,7 @@ Si olvidaste tu contraseña maestra, puedes restablecerla al número de serie de
 1. Crea un archivo vacío llamado `PasswordReset` (sin extensión de archivo) en la subcarpeta `extra` de tu directorio de AAPS (normalmente `AAPS/extra`).
 2. Reinicia **AAPS**. Tu bomba debe estar conectada: **AAPS** muestra «Esperando a la bomba…» y tiene que leer el número de serie de la bomba en 30 segundos.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  Para reiniciar, cierra **AAPS** con **menú** (☰) > **Salir** y vuelve a abrirlo. **AAPS** solo busca el archivo cuando arranca desde cero. No basta con cerrar la pantalla o deslizar la app para quitarla, porque **AAPS** sigue funcionando en segundo plano. Si no aparece «Esperando a la bomba…», usa **Forzar detención** en la **Información de la aplicación** de Android de **AAPS**, o reinicia el teléfono. También funciona instalar de nuevo tu apk actual de **AAPS** sobre la app instalada: así se conservan tus ajustes.
 
 3. **AAPS** muestra «¡Contraseña establecida!»: tu contraseña maestra es ahora el **número de serie de tu bomba**. El archivo `PasswordReset` se borra automáticamente.
 
@@ -367,9 +367,9 @@ También puedes cambiar cuándo salta la alerta: pulsa el icono de **Ajustes** (
 
 #### Mi Link/bomba/pod no responde (RL/OL/EmaLink…)
 
-With some phones, there are Bluetooth disconnects from the Links (RL/OL/EmaLink).
+Con algunos teléfonos hay desconexiones de Bluetooth con los dispositivos Link (RL/OL/EmaLink).
 
-Some also have non responsive Links (AAPS says that they are connected but the Links can't reach or command the pump).
+Otros tienen dispositivos Link que no responden (AAPS dice que están conectados, pero el Link no puede comunicarse con la bomba ni darle órdenes).
 
 Primero prueba el botón **Restablecer RileyLink** en la pantalla de la bomba (consulta la página de tu bomba: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). Si esto no ayuda, la forma más fácil de que todas estas partes vuelvan a funcionar juntas es:
 
@@ -423,5 +423,5 @@ El estado del Pod se incluye en los ajustes exportados, así que puedes pasar un
 
 Primero lee estas secciones:
 
-* [Export and import settings](#omnipod-dash-export-import) on the Omnipod DASH page, and [Tubeless pumps](#ExportImportSettings-tubeless-pumps): on the new phone, tick **Also replace pump settings** and use a file exported while wearing your current Pod,
+* [Exportar e importar ajustes](#omnipod-dash-export-import) en la página de Omnipod DASH, y [Bombas sin tubo](#ExportImportSettings-tubeless-pumps): en el teléfono nuevo, marca **También reemplazar la configuración de la bomba** y usa un archivo exportado mientras llevas el Pod actual,
 * [Desechar un pod](#omnipod-dash-discard-pod), para quitar después el Pod del teléfono antiguo. Mantén el teléfono antiguo en modo avión hasta que el Pod se deseche, para que los dos teléfonos nunca hablen con el Pod a la vez.
