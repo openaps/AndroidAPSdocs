@@ -1,11 +1,11 @@
 (omnipod5)=
 # Omnipod 5
 
-These instructions are for using **Omnipod 5** pods with **AAPS**.
+ההוראות האלה מיועדות לשימוש בפודים של **Omnipod 5** עם **AAPS**.
 
 ```{admonition} In development
 :class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+מנהל ההתקן של Omnipod 5 נמצא בפיתוח. הוא עדיין לא חלק מגרסה רשמית של **AAPS**, והוא פועל רק בגרסאות בדיקה. המסכים והשלבים בדף הזה עוד יכולים להשתנות לפני השחרור.
 ```
 
 ```{contents} Table of contents
@@ -14,245 +14,245 @@ The Omnipod 5 driver is in development. It is not part of a released **AAPS** ve
 ```
 
 (omnipod5-how-it-works)=
-## How AAPS uses Omnipod 5
+## איך AAPS עובד עם Omnipod 5
 
-The Omnipod 5 driver works in almost the same way as the [Omnipod DASH driver](../CompatiblePumps/OmnipodDASH.md):
+מנהל ההתקן של Omnipod 5 עובד כמעט כמו [מנהל ההתקן של Omnipod DASH](../CompatiblePumps/OmnipodDASH.md):
 
-- **AAPS** connects to the pod over the phone's Bluetooth. No RileyLink or other bridge device is needed.
-- **AAPS** connects only to send a command (for example a bolus or a **TBR**) or to read the pod status, and disconnects right after.
-- **AAPS** controls the pod as a normal pump: it sets the basal rates, **TBRs**, boluses and **SMBs**. The pod's own automated mode is never used.
-- The doses and limits are the same as for DASH: boluses in 0.05 U steps, basal rates in 0.05 U/h steps (minimum 0.05 U/h), **TBRs** up to 30 U/h for up to 12 hours.
-- Extended boluses are not supported.
+- **AAPS** מתחבר לפוד דרך ה-Bluetooth של הטלפון. אין צורך ב-RileyLink או במכשיר גישור אחר.
+- **AAPS** מתחבר רק כדי לשלוח פקודה (למשל בולוס או **בזאלי זמני (TBR)**) או כדי לקרוא את סטטוס הפוד, ומתנתק מיד אחר כך.
+- **AAPS** שולט בפוד כמו במשאבה רגילה: הוא מגדיר את הקצבים הבזאליים, **בזאלי זמני**, בולוסים ו-**SMB**. המצב האוטומטי של הפוד עצמו אף פעם לא בשימוש.
+- המינונים והמגבלות זהים ל-DASH: בולוסים בצעדים של 0.05 יח', קצבים בזאליים בצעדים של 0.05 יח'/שעה (מינימום 0.05 יח'/שעה), **בזאלי זמני** עד 30 יח'/שעה למשך עד 12 שעות.
+- בולוסים ממושכים אינם נתמכים.
 
-The main difference with DASH is the **personal certificate**. **AAPS** needs it to pair with an Omnipod 5 pod. You get it once, before you activate your first pod, by signing in with your GitHub account (see [Get your Omnipod 5 certificate](#omnipod5-certificate)).
+ההבדל העיקרי לעומת DASH הוא **התעודה האישית**. **AAPS** צריך אותה כדי לבצע צימוד עם פוד של Omnipod 5. מקבלים אותה פעם אחת, לפני הפעלת הפוד הראשון, באמצעות כניסה עם חשבון GitHub (ראו [קבלת תעודת Omnipod 5](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
 ## Requirements
 
-- Omnipod 5 pods.
-- A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
-- A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
-- An internet connection on the phone the first time you activate a pod.
-- A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
+- פודים של Omnipod 5.
+- טלפון Android תואם עם Bluetooth Low Energy (ראו [טלפונים](../Getting-Started/Phones.md)).
+- גרסת **AAPS** שכוללת את מנהל ההתקן של Omnipod 5.
+- [חשבון GitHub](#omnipod5-github-account) עם כתובת דוא"ל מאומתת, שנפתח לפני 7 ימים לפחות.
+- חיבור לאינטרנט בטלפון בפעם הראשונה שמפעילים פוד.
+- [מד CGM](../Getting-Started/CompatiblesCgms.md) נתמך, שמחובר ל-**AAPS** כרגיל.
 
-### Safety first
+### בטיחות מעל הכול
 
-Do not connect **AAPS** to a pod for the first time without:
+אין לחבר את **AAPS** לפוד בפעם הראשונה בלי:
 
-1. Spare pods (3 or more).
-2. Spare insulin and equipment for injections.
-3. A working Omnipod 5 controller or app, in case **AAPS** fails.
+1. פודים רזרביים (3 או יותר).
+2. אינסולין רזרבי וציוד להזרקות.
+3. בקר או אפליקציה של Omnipod 5 שעובדים, למקרה ש-**AAPS** נכשל.
 
-### The pod only talks to AAPS
+### הפוד מדבר רק עם AAPS
 
-The device that activates a pod is the only device that can control it. Once **AAPS** has activated a pod, you cannot use your Omnipod 5 controller or app with that pod. Keep your controller or app anyway, as a backup for the next pod.
+המכשיר שמפעיל פוד הוא המכשיר היחיד שיכול לשלוט בו. אחרי ש-**AAPS** הפעיל פוד, אי אפשר להשתמש בבקר או באפליקציה של Omnipod 5 עם הפוד הזה. בכל זאת כדאי לשמור את הבקר או האפליקציה, כגיבוי לפוד הבא.
 
-### The pod keeps delivering insulin without AAPS
+### הפוד ממשיך לתת אינסולין גם בלי AAPS
 
-On activation, **AAPS** programs the basal rates of your active [**Profile**](../SettingUpAaps/YourAapsProfile.md) on the pod. **TBRs** set by **AAPS** run for a limited time. If the phone loses contact with the pod, the pod goes back to these basal rates when the **TBR** ends.
+בזמן ההפעלה, **AAPS** מתכנת בפוד את הקצבים הבזאליים של [**הפרופיל**](../SettingUpAaps/YourAapsProfile.md) הפעיל שלכם. **בזאלי זמני** ש-**AAPS** מגדיר פועל לזמן מוגבל. אם הטלפון מאבד קשר עם הפוד, הפוד חוזר לקצבים הבזאליים האלה כשה**בזאלי הזמני** מסתיים.
 
-### Profile limits
+### מגבלות הפרופיל
 
-The same limits as for DASH apply:
+חלות אותן מגבלות כמו ב-DASH:
 
-- **AAPS** profiles only support basal rates that start on the full hour. A rate starting at 09:30 must be moved to 09:00 or 10:00.
-- Basal rates of 0 U/h are not supported in a **Profile**. Use a zero **TBR**, **Disconnect pump** or **Suspend loop** instead.
+- פרופילים של **AAPS** תומכים רק בקצבים בזאליים שמתחילים בשעה עגולה. קצב שמתחיל ב-09:30 צריך לעבור ל-09:00 או ל-10:00.
+- קצבים בזאליים של 0 יח'/שעה אינם נתמכים ב**פרופיל**. במקום זאת יש להשתמש ב**בזאלי זמני** של אפס, ב**ניתוק המשאבה** או ב**השהיית הלולאה**.
 
 (omnipod5-select)=
-## Select Omnipod 5 in AAPS
+## בחירת Omnipod 5 ב-AAPS
 
 1. יש לפתוח את **התפריט** (☰) בפינה העליונה של המסך הראשי ולבחור **הגדרות תצורה**.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
-3. The **Omnipod 5** card now shows two buttons:
-   - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
-   - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
+2. יש להקיש על **משאבה** ולבחור **Omnipod 5** (*"חיבור משאבת Omnipod 5."*).
+3. בכרטיס **Omnipod 5** מופיעים עכשיו שני לחצנים:
+   - **הגדרות** פותח את [הגדרות Omnipod 5](#omnipod5-settings).
+   - **פתיחת תוסף** פותח את [מסך המשאבה של Omnipod 5](#omnipod5-pump-screen).
 
-![The Omnipod 5 plugin selected in Configuration > Pump](../images/v4/Pumps/omnipod5_enabled.png)
+![התוסף Omnipod 5 נבחר בהגדרות תצורה > משאבה](../images/v4/Pumps/omnipod5_enabled.png)
 
 (omnipod5-pump-screen)=
-## The Omnipod 5 pump screen
+## מסך המשאבה של Omnipod 5
 
-Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod 5** card. This is where you activate and deactivate pods, refresh the pod status and look at the pod history.
+פותחים אותו דרך **ניהול** > **משאבה**, או עם **פתיחת תוסף** בכרטיס **Omnipod 5**. כאן מפעילים ומשביתים פודים, מרעננים את סטטוס הפוד ורואים את היסטוריית הפוד.
 
-Without an active pod, the **Pod Status** field shows **No Active Pod** and the **Activate Pod** button is shown:
+כשאין פוד פעיל, השדה **סטטוס הפוד** מציג **אין פוד פעיל**, ומוצג הלחצן **הפעלת פוד**:
 
-![The Omnipod 5 pump screen without an active pod](../images/v4/Pumps/omnipod5_pump_screen.png)
+![מסך המשאבה של Omnipod 5 בלי פוד פעיל](../images/v4/Pumps/omnipod5_pump_screen.png)
 
-With an active pod, the screen shows the pod information and the **Deactivate Pod** button:
+כשיש פוד פעיל, המסך מציג את פרטי הפוד ואת הלחצן **השבתת פוד**:
 
-![The Omnipod 5 pump screen with an active pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
+![מסך המשאבה של Omnipod 5 עם פוד פעיל](../images/v4/Pumps/omnipod5_pump_screen_active.png)
 
-The fields and buttons are the same as on the DASH pump screen: see [Fields](#omnipod-dash-tab) and the button list below it. A few notes:
+השדות והלחצנים זהים לאלה שבמסך המשאבה של DASH: ראו [שדות](#omnipod-dash-tab) ואת רשימת הלחצנים שמתחת. כמה הערות:
 
-- **Delivery Status** is only shown in engineering mode builds.
-- **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
-- There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- **סטטוס הזרקה** מוצג רק בגרסאות במצב הנדסה.
+- **מכל** מציג *נותרו יותר מ־50.00 יח'* עד שבפוד נשארות פחות מ-50 יחידות. אחר כך הוא מציג את הכמות המדויקת.
+- אחרי תקלה בפוד, השדה **התראת PDM** מציג את התקלה כמו שהאפליקציה של Omnipod 5 הייתה מציגה אותה, למשל *זוהתה חסימה*, *נגמר האינסולין בפוד*, *תוקף הפוד פג*, *הפוד כבה* או *שגיאת פוד*.
+- אין לחצן להשהיית הפוד. כדי לעצור את מתן האינסולין לזמן מה, יש להגדיר **בזאלי זמני** של אפס.
 
-The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
+הסמל **הגדרות** (גלגל שיניים) בפינה העליונה פותח את [הגדרות Omnipod 5](#omnipod5-settings).
 
 (omnipod5-certificate)=
-## Get your Omnipod 5 certificate
+## קבלת תעודת Omnipod 5
 
-**AAPS** needs a personal certificate to pair with Omnipod 5 pods. You get it once, by signing in with GitHub. After that, you can activate new pods without an internet connection.
+**AAPS** צריך תעודה אישית כדי לבצע צימוד עם פודים של Omnipod 5. מקבלים אותה פעם אחת, באמצעות כניסה עם GitHub. אחר כך אפשר להפעיל פודים חדשים בלי חיבור לאינטרנט.
 
-You do not have to start this step yourself: when you press **Activate Pod** and no certificate is installed yet, **AAPS** opens the **Import certificate** screen first.
+אין צורך להתחיל את השלב הזה בעצמכם: כשלוחצים על **הפעלת פוד** ועדיין לא מותקנת תעודה, **AAPS** פותח קודם את המסך **ייבוא תעודה**.
 
 (omnipod5-github-account)=
-### Your GitHub account
+### חשבון ה-GitHub שלכם
 
-Use the GitHub account you use to build **AAPS**. The account must:
+יש להשתמש בחשבון ה-GitHub שבו אתם בונים את **AAPS**. החשבון חייב:
 
-- have a **verified e-mail address**: you must have clicked the confirmation link that GitHub sent you,
-- be at least **7 days old**.
+- להיות עם **כתובת דוא"ל מאומתת**: צריך ללחוץ על קישור האישור ש-GitHub שלח לכם,
+- להיות בן **7 ימים לפחות**.
 
-If you do not have a GitHub account yet, see [Building AAPS](../SettingUpAaps/BuildingAaps.md). Create it at least a week before you plan to start with Omnipod 5.
+אם עדיין אין לכם חשבון GitHub, ראו [בניית AAPS](../SettingUpAaps/BuildingAaps.md). כדאי לפתוח אותו לפחות שבוע לפני שמתכננים להתחיל עם Omnipod 5.
 
 ### שלבים
 
-1. Make sure the phone is connected to the internet. Open the Omnipod 5 pump screen and press **Activate Pod**.
+1. יש לוודא שהטלפון מחובר לאינטרנט. יש לפתוח את מסך המשאבה של Omnipod 5 וללחוץ על **הפעלת פוד**.
 
-   If there is no internet connection, **AAPS** shows *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.* Connect the phone to the internet and press **Try again**.
+   אם אין חיבור לאינטרנט, **AAPS** מציג *לא ניתן להתחבר. נדרש חיבור לאינטרנט כדי לקבל את תעודת Omnipod 5 שלכם.* יש לחבר את הטלפון לאינטרנט וללחוץ על **ניסיון חוזר**.
 
-   ![The Import certificate screen without an internet connection](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
+   ![המסך ייבוא תעודה בלי חיבור לאינטרנט](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
 
-2. The **Import certificate** screen opens and loads the **Connect O5 to AAPS** page. Read it and press **Sign in with GitHub**.
+2. המסך **ייבוא תעודה** נפתח וטוען את הדף **Connect O5 to AAPS**. יש לקרוא אותו וללחוץ על **Sign in with GitHub** (כניסה עם GitHub).
 
-   Your GitHub login is only used for this step. It is not stored by **AAPS**.
+   פרטי הכניסה שלכם ל-GitHub משמשים רק לשלב הזה. **AAPS** לא שומר אותם.
 
-   ![The Connect O5 to AAPS page](../images/v4/Pumps/omnipod5_certificate_github.png)
+   ![הדף Connect O5 to AAPS](../images/v4/Pumps/omnipod5_certificate_github.png)
 
-3. The GitHub sign-in page opens: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager is the service that issues your certificate. Enter your GitHub username or e-mail address and your password, and press **Sign in**.
+3. נפתח דף הכניסה של GitHub: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager הוא השירות שמנפיק את התעודה שלכם. יש להזין את שם המשתמש או כתובת הדוא"ל שלכם ב-GitHub ואת הסיסמה, וללחוץ על **Sign in**.
 
-   ![The GitHub sign-in page](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
+   ![דף הכניסה של GitHub](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
 
-4. If you use two-factor authentication on GitHub, confirm the sign-in the way you usually do. For example, open the GitHub Mobile app and enter the digits shown on the phone.
+4. אם אתם משתמשים באימות דו-שלבי ב-GitHub, יש לאשר את הכניסה בדרך הרגילה שלכם. למשל, לפתוח את האפליקציה GitHub Mobile ולהזין את הספרות שמוצגות בטלפון.
 
-   ![The GitHub two-factor authentication page](../images/v4/Pumps/omnipod5_certificate_2fa.png)
+   ![דף האימות הדו-שלבי של GitHub](../images/v4/Pumps/omnipod5_certificate_2fa.png)
 
-5. For a moment, *You are being redirected to the authorized application* is shown. Wait: you do not need to tap the link.
+5. לרגע מוצגת ההודעה *You are being redirected to the authorized application*. יש להמתין: אין צורך להקיש על הקישור.
 
-   ![The redirect page](../images/v4/Pumps/omnipod5_certificate_redirect.png)
+   ![דף ההפניה](../images/v4/Pumps/omnipod5_certificate_redirect.png)
 
-6. **AAPS** shows *Omnipod 5 certificate imported* and the activation wizard opens at the **Fill Pod** step. Continue with [Activate Pod](#omnipod5-activate-pod), step 2.
+6. **AAPS** מציג *תעודת Omnipod 5 יובאה* ואשף ההפעלה נפתח בשלב **מילוי פוד**. יש להמשיך עם [הפעלת פוד](#omnipod5-activate-pod), שלב 2.
 
-GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) with *user:email* scope was authorized for your account. This is expected: the service only reads your e-mail address to check your account.
+GitHub שולח לכם דוא"ל שאפליקציה של צד שלישי (*OSAID Keymanager*) עם הרשאה *user:email* קיבלה גישה לחשבון שלכם. זה צפוי: השירות קורא רק את כתובת הדוא"ל שלכם כדי לבדוק את החשבון.
 
-![The GitHub e-mail after signing in](../images/v4/Pumps/omnipod5_certificate_github_email.png)
+![הדוא"ל מ-GitHub אחרי הכניסה](../images/v4/Pumps/omnipod5_certificate_github_email.png)
 
 ```{admonition} New phone or reinstall
 :class: note
-The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+התעודה נשמרת מוצפנת בטלפון. היא לא חלק מההגדרות המיוצאות. אחרי התקנה מחדש של **AAPS** או בטלפון חדש, **AAPS** מבקש להיכנס שוב עם GitHub בפעם הבאה שלוחצים על **הפעלת פוד**. יש לוודא שבאותו רגע יש לטלפון חיבור לאינטרנט.
 ```
 
 (omnipod5-activate-pod)=
 ## Activate Pod
 
-1. Open the Omnipod 5 pump screen (**Manage** > **Pump**) and press **Activate Pod**.
+1. יש לפתוח את מסך המשאבה של Omnipod 5 (**ניהול** > **משאבה**) וללחוץ על **הפעלת פוד**.
 
-   The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
+   בפעם הראשונה, **AAPS** מבקש קודם [לקבל את התעודה שלכם](#omnipod5-certificate).
 
    אם מעולם לא הפעלתם **פרופיל** ב-**AAPS**, האשף מציג קודם את השלב **נדרש פרופיל**: יש לבחור את הפרופיל שיוחל בזמן ההפעלה ולהמשיך.
 
-2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. אין להסיר עדיין את מכסה המחט של הפוד.
+2. בשלב **מילוי פוד**, יש למלא פוד חדש באינסולין שמספיק ל-3 ימים, **לפחות 80 יחידות**. יש להקשיב לשני צפצופים מהפוד: הם אומרים שמולא המינימום של 80 יחידות. יש לרוקן את מזרק המילוי עד הסוף, גם אחרי שני הצפצופים. אין להסיר עדיין את מכסה המחט של הפוד.
 
-   ***NOTE:** Priming the pod uses about 3-10 units. Keep this in mind when you calculate the insulin you need for 3 days.*
+   ***הערה:** תיחול הפוד משתמש בכ-3-10 יחידות. יש לזכור זאת כשמחשבים את כמות האינסולין שצריך ל-3 ימים.*
 
-   Keep the new pod close to the phone and press **Next**.
+   יש להחזיק את הפוד החדש קרוב לטלפון וללחוץ על **הבא**.
 
-   ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
+   ![השלב מילוי פוד](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. אם אתם משתמשים ביותר מסוג אינסולין אחד ב-**AAPS**, מוצג השלב **בחירת אינסולין**. **Will be activated** shows the insulin **AAPS** will use. אם מילאתם את הפוד באינסולין אחר, יש ללחוץ על **שינוי** ולבחור אותו. **AAPS** מבצע **החלפת פרופיל** עם אינסולין זה כשההפעלה מסתיימת. יש ללחוץ על **הבא**.
+3. אם אתם משתמשים ביותר מסוג אינסולין אחד ב-**AAPS**, מוצג השלב **בחירת אינסולין**. **יופעל** מציג את האינסולין ש-**AAPS** ישתמש בו. אם מילאתם את הפוד באינסולין אחר, יש ללחוץ על **שינוי** ולבחור אותו. **AAPS** מבצע **החלפת פרופיל** עם אינסולין זה כשההפעלה מסתיימת. יש ללחוץ על **הבא**.
 
    ![שלב בחירת האינסולין](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. בשלב **אתחול פוד**, **AAPS** מצמד את הפוד החדש ומתחל אותו. You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. יש ללחוץ על **הבא**.
+4. בשלב **אתחול פוד**, **AAPS** מצמד את הפוד החדש ומתחל אותו. שומעים קליק, ואחריו סדרה של תקתוקים בזמן שהפוד מבצע תיחול. כשזה מסתיים, מופיע הלחצן **הבא**. יש ללחוץ על **הבא**.
 
-   ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
+   ![השלב אתחול פוד בזמן הצימוד](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![השלב אתחול פוד בסיום](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
-   If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+   אם מוצגת שגיאה כמו *הסריקה נכשלה* או *נמצאו יותר מדי פודים*, יש ללחוץ על **ניסיון חוזר**. במקרה של *נמצאו יותר מדי פודים*, יש קודם להתרחק מפודים אחרים שמחכים להפעלה.
 
-5. אם אתם מנהלים סבב אתרי משאבה ב-**AAPS** (**ניהול סבב אתרי משאבה** בהגדרות [סבב אתרי עירוי](#Aapsscreens-site-rotation)), מוצג השלב **מיקום האתר**. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. אם אתם מנהלים סבב אתרי משאבה ב-**AAPS** (**ניהול סבב אתרי משאבה** בהגדרות [סבב אתרי עירוי](#Aapsscreens-site-rotation)), מוצג השלב **מיקום האתר**. יש להקיש על המקום בגוף שבו תדביקו את הפוד בתרשים הגוף וללחוץ על **הבא**, או ללחוץ על **דילוג**.
 
    ![שלב מיקום האתר](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
-6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
+6. יש להכין את אתר העירוי: לשטוף ידיים, לנקות את העור במים וסבון או במגבון אלכוהול, ולתת לו להתייבש לגמרי.
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. יש ללחוץ על **הבא**.
+   בשלב **הדביקו את הפוד**, יש להסיר את מכסה המחט של הפוד. אם הצינורית או כל דבר אחר בולט מהפוד, **עצרו**: יש ללחוץ על **ביטול** ולהתחיל מחדש עם פוד חדש. אם הכול נראה רגיל, יש להסיר את נייר ההגנה של המדבקה ולהדביק את הפוד במקום שנבחר. יש ללחוץ על **הבא**.
 
-   ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
+   ![השלב הדביקו את הפוד](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
-7. A dialog asks you to confirm: *When you press OK, the cannula will be inserted.* **Press OK only when the pod is attached to your body.**
+7. חלון מבקש אישור: *בלחיצה על אישור הצינורית תוכנס.* **יש ללחוץ על אישור רק כשהפוד מודבק לגוף.**
 
-   ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
+   ![האישור לפני הכנסת הצינורית](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. בשלב **הכנסת צינורית**, **AAPS** מגדיר את הלו"ז הבזאלי שלכם והפוד מכניס את הצינורית. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. יש ללחוץ על **הבא**.
+8. בשלב **הכנסת צינורית**, **AAPS** מגדיר את הלו"ז הבזאלי שלכם והפוד מכניס את הצינורית. זה יכול לקחת 1-2 דקות. כשהצינורית הוכנסה, מופיע הלחצן **הבא**. יש ללחוץ על **הבא**.
 
-   ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
+   ***הערה:** צביטת העור ליד הפוד לפני הכנסת הצינורית עוזרת לצינורית להיכנס בקלות.*
 
-   ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
+   ![השלב הכנסת צינורית בביצוע](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![השלב הכנסת צינורית בסיום](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. מוצג השלב **הפוד הופעל**. Check that the cannula has been inserted correctly. Change the pod if you think it has not. יש ללחוץ על **סיום**.
+9. מוצג השלב **הפוד הופעל**. יש לבדוק שהצינורית הוכנסה כמו שצריך. יש להחליף את הפוד אם נראה לכם שלא. יש ללחוץ על **סיום**.
 
-   ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
+   ![השלב הפוד הופעל](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
-10. The pump screen now shows your active pod, with **Pod Status** *Running*. **Activate Pod** is replaced by **Deactivate Pod**: you must deactivate the active pod before you can activate a new one.
+10. מסך המשאבה מציג עכשיו את הפוד הפעיל שלכם, עם **סטטוס הפוד** *פועל*. **הפעלת פוד** מוחלף ב-**השבתת פוד**: צריך להשבית את הפוד הפעיל לפני שאפשר להפעיל פוד חדש.
 
-    ***NOTE:** Export your settings after each pod activation, and copy the file to a safe place off your phone (see [Export settings](../Maintenance/ExportImportSettings.md)).*
+    ***הערה:** אחרי כל הפעלת פוד יש לייצא את ההגדרות ולהעתיק את הקובץ למקום בטוח מחוץ לטלפון (ראו [ייצוא הגדרות](../Maintenance/ExportImportSettings.md)).*
 
-If an activation stopped after the pod was primed, pressing **Activate Pod** continues from the **Attach Pod** step.
+אם הפעלה נעצרה אחרי תיחול הפוד, לחיצה על **הפעלת פוד** ממשיכה מהשלב **הדביקו את הפוד**.
 
 (omnipod5-daily-use)=
-## Deactivating, alerts and pod history
+## השבתה, התראות והיסטוריית הפוד
 
-These work in the same way as with DASH:
+אלה עובדים כמו ב-DASH:
 
-- [Deactivate Pod](#omnipod-dash-deactivate-pod), and [Discarding a pod](#omnipod-dash-discard-pod) when the pod no longer responds.
-- [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
-- [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
-- [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [השבתת פוד](#omnipod-dash-deactivate-pod), ו[השלכת פוד](#omnipod-dash-discard-pod) כשהפוד כבר לא מגיב.
+- [חידוש מתן אינסולין](#omnipod-dash-resuming-insulin-delivery) כשמתן האינסולין נשאר מושהה אחרי **החלפת פרופיל**.
+- [השתקת התראות הפוד](#omnipod-dash-silencing-pod-alerts) עבור התראות התפוגה והמכל הנמוך.
+- [צפייה בהיסטוריית הפוד](#omnipod-dash-view-pod-history), כולל הבולוסים הקטנים של *תיקון בזאלי* שמנהל ההתקן שולח בעצמו.
 
-A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
+תוקף הפוד פג 72 שעות אחרי ההפעלה (**תפוגת הפוד**). הוא ממשיך לתת אינסולין בתקופת חסד של 8 שעות ונעצר ב**מועד הסיום הסופי של הפוד**, 80 שעות אחרי ההפעלה.
 
 (omnipod5-settings)=
-## Omnipod 5 settings
+## הגדרות Omnipod 5
 
-Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
+פותחים אותן עם הסמל **הגדרות** (גלגל שיניים) במסך המשאבה של Omnipod 5, או עם **הגדרות** בכרטיס **Omnipod 5** ב**הגדרות תצורה** > **משאבה**.
 
-The settings are the same as the DASH settings, in three sections:
+ההגדרות זהות להגדרות של DASH, בשלושה חלקים:
 
-- [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
-- **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
+- [צפצופי אימות](#omnipod-dash-settings): צפצופים של הפוד עבור בולוס, בזאלי, **SMB** ו**בזאלי זמני**.
+- **התראות**: התזכורת לפני תפוגה, התראת התפוגה והתראת המכל הנמוך. כשמשנים אותן בזמן שיש פוד פעיל, **AAPS** שולח לפוד את הגדרות ההתראות החדשות.
+- **הודעות**: האם **AAPS** משמיע צליל כשהוא לא בטוח ש**בזאלי זמני**, **SMB** או בולוס ניתנו, וכשמתן האינסולין מושהה.
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+אין חלק **הגדרות מתקדמות**: צימוד Bluetooth לא זמין עבור Omnipod 5.
 
 (omnipod5-troubleshooting)=
 ## פתרון תקלות
 
-Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
+רוב הבעיות זהות לאלה של DASH: ראו [פתרון בעיות](#omnipod-dash-troubleshooting) ו[פתרון בעיות Bluetooth](../GettingHelp/BluetoothTroubleshooting.md). הבעיות הבאות ייחודיות ל-Omnipod 5.
 
-### Certificate problems
+### בעיות בתעודה
 
-- *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
-- The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
-- *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
-- *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *לא ניתן להתחבר. נדרש חיבור לאינטרנט כדי לקבל את תעודת Omnipod 5 שלכם.*: יש לחבר את הטלפון לאינטרנט וללחוץ על **ניסיון חוזר**.
+- הכניסה ל-GitHub נדחית: יש לבדוק שכתובת הדוא"ל של חשבון ה-GitHub שלכם מאומתת ושהחשבון בן 7 ימים לפחות.
+- *שגיאה בייבוא התעודה* או *לא ניתן היה לייבא את התעודה. בבקשה נסו שוב.*: יש לחזור למסך המשאבה וללחוץ שוב על **הפעלת פוד**.
+- *רכיב ה-WebView של המכשיר הזה לא תומך בגשר התעודה.*: יש לעדכן את **Android System WebView** מחנות Google Play ולנסות שוב.
 
-### Uncertain commands
+### פקודות לא ודאיות
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+אם הטלפון מאבד קשר עם הפוד בזמן שליחת פקודה, ייתכן ש-**AAPS** לא יודע אם הפקודה בוצעה. אז הוא מציג הודעה, למשל *לא ניתן לוודא אם בולוס ה-SMB (0.55 יח') הצליח. יש לרענן את סטטוס הפוד כדי לאשר או לשלול את הפקודה הזו.*
 
-Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
+יש ללחוץ על **רענון** במסך המשאבה של Omnipod 5 כשהפוד בטווח. עד שהפקודה הלא ודאית מאושרת או נשללת, **AAPS** לא שולח בולוסים חדשים או **בזאלי זמני** חדש (*לא ניתן היה לאשר מנה קודמת מול הפוד, ולכן מנה חדשה לא נשלחה.*).
 
-### Pod faults
+### תקלות פוד
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. מתן האינסולין הופסק. החליפו פוד עכשיו. Check your BG.*
+כשפוד מתקלקל, הוא מפסיק לתת אינסולין ומצפצף. **AAPS** מציג הודעה עם קוד התקלה. השדה **התראת PDM** במסך המשאבה מסביר מה קרה, כמו שהאפליקציה של Omnipod 5 הייתה מסבירה, למשל *זוהתה חסימה. מתן האינסולין הופסק. החליפו פוד עכשיו. בדקו את רמת הסוכר.*
 
 יש לבדוק את רמת הסוכר בדם, ואז [להשבית את הפוד](#omnipod-dash-deactivate-pod) ולהפעיל פוד חדש. לא ניתן להשתמש שוב בפוד שנכשל.
 
 (omnipod5-help)=
 ## Where to get help
 
-The Omnipod 5 driver is made by volunteers. Read this page and the [Omnipod DASH page](../CompatiblePumps/OmnipodDASH.md) first. Then ask in the *#AAPS* channel on **Discord** ([invite link](https://discord.gg/4fQUWHZ4Mw)) or see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md). Report bugs on [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) with your [log files](../GettingHelp/AccessingLogFiles.md).
+מנהל ההתקן של Omnipod 5 נבנה על ידי מתנדבים. יש לקרוא קודם את הדף הזה ואת [הדף Omnipod DASH](../CompatiblePumps/OmnipodDASH.md). אחר כך אפשר לשאול בערוץ *#AAPS* ב-**Discord** ([קישור הזמנה](https://discord.gg/4fQUWHZ4Mw)) או לעיין ב[איפה אפשר לקבל עזרה](../GettingHelp/WhereCanIGetHelp.md). יש לדווח על באגים ב-[GitHub issues](https://github.com/nightscout/AndroidAPS/issues) ולצרף את [קובצי היומן](../GettingHelp/AccessingLogFiles.md) שלכם.
