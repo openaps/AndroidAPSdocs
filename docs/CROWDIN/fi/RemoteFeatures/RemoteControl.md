@@ -64,17 +64,17 @@ The same rule applies when you install several client apps (**AAPSClient**, **AA
 
 Once the __AAPSClient__ apk is installed on the follower phone, make sure **NSClientV3** is set up the same way on both phones for Nightscout 15 (see the [update notes](../Maintenance/UpdateToNewVersion.md)). The example below shows the synchronization set-up with NSClientV3 and Nightscout 15; other data sources are available in __AAPS__ (e.g. xDrip).
 
-In **Configuration** > **Communication**, the user synchronizes their data with Nightscout through __NSClientV3__ (using the v3 API), set up the same way for both __AAPS__ and the follower phone.
+Kohdassa **Kokoonpano** > **Viestintä** käyttäjä synkronoi tietonsa Nightscoutin kanssa __NSClientV3__:n avulla (v3-rajapintaa käyttäen), ja se määritetään samalla tavalla sekä __AAPS__:ssä että seuraajan puhelimessa.
 
-![Configuration > Communication with NSClientV3 selected](../images/v4/Configuration/configuration_communication.png)
+![Kokoonpano > Viestintä, NSClientV3 valittuna](../images/v4/Configuration/configuration_communication.png)
 
 The user must ensure that __both__ the AAPS and AAPS Client phones are synched together by setting up NSClientV3 on each. On the follower phone this can be done by scanning a QR code shown by **AAPS** instead, see [Pairing AAPSClient with AAPS](#remotecontrol-pairing) below:
 
-- Enter your **Nightscout URL** in the NSClientV3 **Settings**
+- Syötä **Nightscout URL** NSClientV3:n **Asetukset**-kohtaan
 
-- Enter your **Nightscout access token** in the same settings. Please follow the notes [here](https://nightscout.github.io/nightscout/security/#create-a-token). On the **AAPS** phone use an **admin token**: with it **AAPS** makes a token of its own for each follower phone.
+- Syötä **Nightscoutin käyttötunniste** samoihin asetuksiin. Please follow the notes [here](https://nightscout.github.io/nightscout/security/#create-a-token). On the **AAPS** phone use an **admin token**: with it **AAPS** makes a token of its own for each follower phone.
 
-- Enable **Use websockets** on **both** phones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. On both phones they also make synchronization faster, at the cost of slightly higher battery use.
+- Ota **Käytä websocketeja** käyttöön **molemmissa** puhelimissa. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. On both phones they also make synchronization faster, at the cost of slightly higher battery use.
 
   Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -86,17 +86,17 @@ The user should ensure that both __AAPSClient__ and __AAPS__ are showing  ‘con
 (remotecontrol-pairing)=
 ### Pairing AAPSClient with AAPS (remote control)
 
-From **AAPS** version 4, **AAPSClient** controls **AAPS** through a secure, **paired** connection. Synchronization alone is not enough: until the phones are paired, **AAPSClient** only shows **Manage** with a view-only **Profile** and **Pair with master**.
+From **AAPS** version 4, **AAPSClient** controls **AAPS** through a secure, **paired** connection. Pelkkä synkronointi ei riitä: ennen kuin puhelimet on yhdistetty pariksi, **AAPSClient** näyttää vain **Hallinta**-välilehden, jossa on vain luku -tilassa oleva **Profiili** sekä **Yhdistä pariksi masterin kanssa**.
 
-1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, and always on in Simple Mode).
+1. Avaa **AAPS**-puhelimessa **Hallinta → Valtuutetut clientit** ja ota käyttöön **Salli client-ohjaus** (se on oletuksena pois päältä ja yksinkertaisessa tilassa aina päällä).
 2. Tap **+**, enter a name for the follower phone, choose how it is set up and choose its **role**:
-   - **QR code: Nightscout and pairing** — **AAPS** shows a QR code that sets up Nightscout on the follower phone and pairs it, in one scan. This needs an admin token in the **AAPS** phone's NSClientV3 settings.
+   - **QR-koodi: Nightscout ja pariksi yhdistäminen** — **AAPS** näyttää QR-koodin, joka ottaa Nightscoutin käyttöön seuraajan puhelimessa ja yhdistää sen pariksi yhdellä skannauksella. This needs an admin token in the **AAPS** phone's NSClientV3 settings.
    - **PIN** — for a follower phone without a camera, already connected to Nightscout: note the one-time **PIN** (valid for about two minutes).
-3. On the **AAPSClient** phone, scan the code (in the Setup Wizard, or **Manage → Pair with master → Scan QR code**), or open **Manage → Pair with master** and enter the PIN. Confirm.
+3. Skannaa koodi **AAPSClient**-puhelimessa (ohjatussa käyttöönotossa tai kohdassa **Hallinta → Yhdistä pariksi masterin kanssa → Skannaa QR-koodi**) tai avaa **Hallinta → Yhdistä pariksi masterin kanssa** ja syötä PIN. Confirm.
 
-The follower phone then appears as **Active** in the **Authorized clients** list, and **AAPSClient** shows **Treatments**, **Scenes** and **Manage**. The follower phone gets a Nightscout token of its own, with only the rights it needs. The full procedure, with screenshots and troubleshooting, is on [Master ↔ Client control](#client_master_master_setup).
+Seuraajan puhelin näkyy sitten tilassa **Aktiivinen** **Valtuutetut clientit** -luettelossa, ja **AAPSClient** näyttää välilehdet **Hoidot**, **Tilanteet** ja **Hallinta**. The follower phone gets a Nightscout token of its own, with only the rights it needs. The full procedure, with screenshots and troubleshooting, is on [Master ↔ Client control](#client_master_master_setup).
 
-Check that the set-up works: enter carbs on **AAPSClient**, confirm the amount shown, and check that the entry appears in **Treatments** on both phones.
+Tarkista, että asetukset toimivat: syötä hiilihydraatteja **AAPSClient**-sovelluksessa, vahvista näytetty määrä ja tarkista, että merkintä näkyy **Hoidot**-näkymässä molemmissa puhelimissa.
 
 (remotecontrol-nightscout-access-token)=
 
@@ -110,16 +110,16 @@ If you are struggling with **AAPS** to accept the 'Nightscout access token' and 
 
 Once paired, **AAPSClient** offers the caregiver almost the same screens as **AAPS** itself:
 
-- **Treatments**: insulin bolus, carbs and the bolus wizard.
-- **Scenes**: start and stop [scenes](../DailyLifeWithAaps/Scenes.md).
-- **Manage**: profiles, insulin settings, temporary targets, QuickWizard, automation, food, site rotation, pairing and the running temp basal.
+- **Hoidot**: insuliinibolus, hiilihydraatit ja boluslaskuri.
+- **Tilanteet**: [tilanteiden](../DailyLifeWithAaps/Scenes.md) käynnistys ja lopetus.
+- **Hallinta**: profiilit, insuliiniasetukset, tilapäiset tavoitteet, pikalaskuri, automaatio, ruoat, pistokohtien kierto, pariksi yhdistäminen ja käynnissä oleva tilapäinen basaali.
 - **Main menu**: treatments history, history browser, statistics, maintenance, configuration.
 
-There is no pump and no objectives on **AAPSClient**. See [The AAPSClient app](AapsClient.md) for a detailed description.
+**AAPSClient**-sovelluksessa ei ole pumppua eikä tehtäviä. See [The AAPSClient app](AapsClient.md) for a detailed description.
 
 **AAPSClient** lets the caregiver make most of the adjustments allowed directly in **AAPS**, **including insulin boluses**, remotely over the mobile or internet network. Every command is signed and sent through Nightscout to the **AAPS** phone, which checks it against its own data, caps it, shows you its own confirmation, and only then executes it. **AAPSClient** _can_ be much faster than [SMS Commands](../RemoteFeatures/SMSCommands.md), especially for commands that would need authentication.
 
-Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied while client control is on: **AAPS** is then in [hardened mode](#client-master-control-hardened-mode) and takes changes only from paired clients. With client control off, they are applied only if the matching **Receive** options are enabled in the [Synchronization section of NSClient preferences](#Preferences-nsclient-synchronization).
+Nightscoutiin muilla tavoilla (esimerkiksi Nightscout-verkkosivustolla) syötettyjä hoitoja ei toteuteta, kun client-ohjaus on päällä: **AAPS** on silloin [kovennetussa tilassa](#client-master-control-hardened-mode) ja hyväksyy muutoksia vain pariksi yhdistetyiltä client-sovelluksilta. With client control off, they are applied only if the matching **Receive** options are enabled in the [Synchronization section of NSClient preferences](#Preferences-nsclient-synchronization).
 
 Remote control through **AAPSClient** is only recommended if your synchronization is working well (_i.e._ you don’t see unwanted data changes like self-modification of TT, TBR etc).
 
@@ -187,7 +187,7 @@ There is a huge amount of information on the status of the **AAPS** system in th
 2. Bolus wizard preview
 3. Press on Basal to see your current profile and basal information
 4. Time since latest CGM reading in AAPS
-5. **Pump**: insulin, battery % and when AAPS last connected to it
+5. **Pumppu**: insuliini, paristo % ja milloin AAPS oli viimeksi yhteydessä pumppuun
 6. Last time AAPS refreshed - if this is longer than 5 mins it can indicate a connection issue between AAPS phone and pump/CGM
 7. Press on IOB to see split of basal and bolus insulin
 8. Insulin age in reservoir
@@ -204,11 +204,11 @@ Press "refresh" at the bottom of the page to close the popup.
 (RemoteControl_nightscout-treatments)=
 ### Sending treatments through the Nightscout app to AAPS
 
-In **AAPS** 4 the supported way to control **AAPS** remotely is a **paired AAPSClient**, see [Master ↔ Client control](#client-master-control): each client has a [role](#client-master-control-roles) that limits what it may do, and every command is signed by the client, then checked and confirmed by the **AAPS** phone. While client control is on, the **AAPS** phone is in [hardened mode](#client-master-control-hardened-mode): treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied. The Nightscout app is then a tool for following only.
+In **AAPS** 4 the supported way to control **AAPS** remotely is a **paired AAPSClient**, see [Master ↔ Client control](#client-master-control): each client has a [role](#client-master-control-roles) that limits what it may do, and every command is signed by the client, then checked and confirmed by the **AAPS** phone. Kun client-ohjaus on päällä, **AAPS**-puhelin on [kovennetussa tilassa](#client-master-control-hardened-mode): Nightscout-verkkosivustolla tai Nightscout-sovelluksessa syötettyjä hoitoja, tilapäisiä tavoitteita ja profiilin vaihtoja **ei** toteuteta. The Nightscout app is then a tool for following only.
 
 ```{admonition} Only when client control is off
 :class: warning
-If **Allow client control** is off in **Manage → Authorized clients** (and Simple Mode is off), **AAPS** applies careportal entries from Nightscout only for the data types you turned on under **Receive** in the [Synchronization section of the NSClientV3 settings](#Preferences-nsclient-synchronization): carbs, temporary targets, profile switches and the other careportal entries. Insulin is never delivered this way: a "Correction bolus" entered in Nightscout is only *announced*, and **AAPS** counts it as insulin on board without delivering it. This set-up is not recommended for remote control; use a paired **AAPSClient** instead.
+Jos **Salli client-ohjaus** on pois päältä kohdassa **Hallinta → Valtuutetut clientit** (eikä yksinkertainen tila ole päällä), **AAPS** toteuttaa Nightscoutin careportal-merkinnät vain niille tietotyypeille, jotka olet ottanut käyttöön kohdassa **Receive** [NSClientV3-asetusten Synkronointi-osiossa](#Preferences-nsclient-synchronization): hiilihydraatit, tilapäiset tavoitteet, profiilin vaihdot ja muut careportal-merkinnät. Insulin is never delivered this way: a "Correction bolus" entered in Nightscout is only *announced*, and **AAPS** counts it as insulin on board without delivering it. This set-up is not recommended for remote control; use a paired **AAPSClient** instead.
 ```
 
 Read more about **Nightscout** options [here](https://nightscout.github.io/)
@@ -235,7 +235,7 @@ Although this could potentially be useful for deleting announced (but not boluse
 
 ![Wear Remote 1](../images/remote_control_and_following/Wear_Remote1.png)
 
-Once you have [setup **AAPS** on your watch](../WearOS/BuildingAapsWearOS.md), extensive details about the smartwatch faces and their functions can be found in [Operation of Wear AAPS on a Smartwatch](../WearOS/WearOsSmartwatch.md).
+Kun olet [ottanut **AAPS**:n käyttöön kellossasi](../WearOS/BuildingAapsWearOS.md), kattavat tiedot älykellon kellotauluista ja niiden toiminnoista löydät sivulta [AAPS:n määrittäminen Wear OS -kelloon](../WearOS/WearOsSmartwatch.md).
 
 As a brief overview, the following functions can be triggered from the smartwatch:
 
@@ -255,7 +255,7 @@ As a brief overview, the following functions can be triggered from the smartwatc
 
 * check loop status
 
-* check and change profile, CPP (Circadian Percentage Profile = time shift + percentage)
+* tarkistaa ja vaihtaa profiilin, CPP (Circadian Percentage Profile = ajansiirto + prosenttiosuus)
 
 * show TDD (Total daily dose = bolus + basal per day)
 
