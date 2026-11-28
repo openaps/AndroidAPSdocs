@@ -1,12 +1,12 @@
-# Smoothing blood glucose data
+# Verensokeritietojen tasoitus
 
 If **BG** data is jumpy/noisy, **AAPS** may dose insulin incorrectly resulting in highs or lows. If you observe errors or experience jumpy data with your CGM it is important to disable the loop until the problem is resolved. Depending on your CGM, such issues may be due to the CGM configuration in **AAPS** (as explained further below); or a CGM sensor site issue (which may require replacing the CGM sensor).
 
 ## Smoothing data within AAPS
 
-**AAPS** offers the option to smooth the data within **AAPS** rather than within the CGM app. Open the **menu** (☰), select [**Configuration**](../SettingUpAaps/ConfigBuilder.md), then **Smoothing**. There are four options, and only one can be active at a time: **No smoothing**, **Exponential smoothing**, **Average smoothing** and **Unscented Kalman Filter**.
+**AAPS** offers the option to smooth the data within **AAPS** rather than within the CGM app. Avaa **valikko** (☰), valitse [**Kokoonpano**](../SettingUpAaps/ConfigBuilder.md) ja sitten **Tasoitus**. Vaihtoehtoja on neljä, ja vain yksi voi olla kerrallaan käytössä: **Ei tasoitusta**, **Eksponentiaalinen tasoitus**, **Keskiarvotasoitus** ja **Unscented Kalman Filter**.
 
-![Configuration > Smoothing](../images/v4/Configuration/configuration_smoothing.png)
+![Kokoonpano > Tasoitus](../images/v4/Configuration/configuration_smoothing.png)
 
 ### Exponential smoothing
 
@@ -28,7 +28,7 @@ This option uses a statistical model to continuously estimate your true glucose 
 
 ## Suggestions to use smoothing
 
-You can also change the smoothing method automatically, for example depending on the sensor age, with the **Change smoothing** [Automation action](#automations-automation-action).
+Voit myös vaihtaa tasoitusmenetelmää automaattisesti, esimerkiksi sensorin iän mukaan, [automaation toiminnolla](#automations-automation-action) **Vaihda tasoitus**.
 
 |               | Exponential |  Average  | No Smoothing |
 | ------------- |:-----------:|:---------:|:------------:|
