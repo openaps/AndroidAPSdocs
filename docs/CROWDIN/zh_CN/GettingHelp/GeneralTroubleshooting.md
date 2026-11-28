@@ -2,16 +2,16 @@
 
 # 故障排除
 
-**Start here when something is not working.** Troubleshooting information lives on many pages across the documentation. This page brings it together: it is a single collection of links, sorted by topic, to help you solve the most common problems.
+**当某些功能不正常时，请从这里开始。**故障排除信息分布在文档的许多页面中。本页把这些信息汇总在一起：它是一个按主题排序的链接集合，帮助您解决最常见的问题。
 
-If you do not find your answer below, also check:
+如果在下面没有找到答案，还可以查看：
 
-* the [FAQ](../UsefulLinks/FAQ.md) for answers to frequent questions, and
-* the [Profile tuning guide](ProfileTuning.md) if your loop runs but your glucose control needs improving.
+* [闭环常见问题（FAQ）](../UsefulLinks/FAQ.md)，其中有常见问题的解答，以及
+* [配置文件调整指南](ProfileTuning.md)，如果您的闭环在运行，但血糖控制需要改善。
 
 ```{admonition} Still stuck?
 :class: tip
-If none of the links solve your problem, see [Where can I get help](WhereCanIGetHelp.md) to ask the community (Facebook, Discord), or send your [log files](AccessingLogFiles.md) to the developers.
+如果这些链接都无法解决您的问题，请参阅 [在哪里可以获得帮助](WhereCanIGetHelp.md) 向社区（Facebook、Discord）提问，或将您的 [日志文件](AccessingLogFiles.md) 发送给开发人员。
 ```
 
 ---
@@ -22,59 +22,59 @@ If none of the links solve your problem, see [Where can I get help](WhereCanIGet
 
 ### 构建与更新
 
-* If the build fails, see [If the build fails](#building-aaps-troubleshooting): it lists the troubleshooting section for each build method:
+* 如果构建失败，请参阅 [如果构建失败](#building-aaps-troubleshooting)：其中列出了每种构建方法的故障排除部分：
   * [AAPS Builder](#aaps-builder-troubleshooting)
   * [AAPS 浏览器构建指南](#aaps-ci-troubleshooting)
   * [Android Studio](TroubleshootingAndroidStudio.md)
-* Lost keystore, or new keystore: [Reinstalling AAPS](#reinstall-aaps)
-* Updating **AAPS**: [with AAPS Builder](#aaps-builder-updates), [with a browser build (fork)](#update-browser-build-troubleshooting), [with Android Studio](#update-computer-build-troubleshooting)
+* 密钥库丢失或使用新的密钥库：[重新安装 AAPS](#reinstall-aaps)
+* 更新 **AAPS**：[使用 AAPS Builder](#aaps-builder-updates)、[使用浏览器构建（复刻）](#update-browser-build-troubleshooting)、[使用 Android Studio](#update-computer-build-troubleshooting)
 
 ### 安装
 
-* [Google Play Protect warning](#transferring-installing-play-protect-warning): the app is reported as unsafe.
-* Installation **blocked** with a message about an unverified developer: see [Android developer verification](#android-developer-verification) for the free installation methods.
+* [Google Play 保护机制警告](#transferring-installing-play-protect-warning)：应用被报告为不安全。
+* 安装被**阻止**，并显示有关未经验证的开发者的消息：请参阅 [Android 开发者验证](#android-developer-verification)，了解免费的安装方法。
 
 ### 设置
 
-* [Profile: "Basal rate is not compatible with the current pump"](#your-aaps-profile-basal-not-compatible)
-* [Pump: "Data is coming from different pump"](#config-builder-wrong-pump-data)
-* [Nightscout Client](TroubleshootingNsClient.md)
+* [配置文件：“基础率与当前泵不兼容”](#your-aaps-profile-basal-not-compatible)
+* [泵：“数据来自不同的胰岛素泵”](#config-builder-wrong-pump-data)
+* [Nightscout 客户端](TroubleshootingNsClient.md)
 * **"AAPS settings cannot be read"** at start: the settings are encrypted with a key that Android keeps for **AAPS**, and that key does not open them any more, for example after the key store of the phone was reset. While this screen is shown, **AAPS** is not running and does not control the pump. Tap **Retry**: it closes and restarts **AAPS**. If that does not help, restart the phone. Use **Start fresh** only when nothing else helps: it sets the unreadable settings file aside (it is renamed and kept) and starts **AAPS** with empty settings. Then import your last [settings export](../Maintenance/ExportImportSettings.md).
 
-### Usage
+### 使用
 
-* [Wrong carb values (slow carbs absorption)](#CobCalculation-detection-of-wrong-cob-values)
-* [Automations](#automations-troubleshooting)
-* [Full closed loop](#full-closed-loop-troubleshooting)
+* [碳水化合物数值错误（碳水化合物缓慢吸收）](#CobCalculation-detection-of-wrong-cob-values)
+* [自动化](#automations-troubleshooting)
+* [全闭环](#full-closed-loop-troubleshooting)
 
 ---
 
 (generaltroubleshooting-bluetooth-related-issues)=
 
 
-## Bluetooth related issues
+## 蓝牙相关问题
 
-For known issues with Bluetooth connections, dropouts of pump/pods, or activation and connection issues [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md)
+关于蓝牙连接、泵/Pod 掉线以及激活和连接方面的已知问题，请参见[蓝牙故障排除](../GettingHelp/BluetoothTroubleshooting.md)
 
 ---
 
 (generaltroubleshooting-android-related-issues)=
 
-## Android Related Issues
+## Android 相关问题
 
-### Battery optimization
+### 电池优化
 
-**AAPS** can help you find the right settings for your phone: open the **menu** (☰) > **About** and tap **Don't kill my app?**. It opens the instructions for your phone brand on [Don't kill my app](https://dontkillmyapp.com/). The [setup wizard](#setup-wizard-bluetooth-battery-optimisation) also asks you to turn off battery optimization for **AAPS** and Bluetooth.
+**AAPS** 可以帮助您找到适合您手机的设置：打开**菜单**（☰）> **关于**，然后点击**不要关闭我的应用？**。它会在 [Don't kill my app](https://dontkillmyapp.com/) 网站上打开适用于您手机品牌的说明。[设置向导](#setup-wizard-bluetooth-battery-optimisation)也会要求您为 **AAPS** 和蓝牙关闭电池优化。
 
-Android has implemented battery saving setting that are enabled by default. These settings automatically suspend/pause applications that are not required for the system to function to help conserve the amount of battery energy used by apps that don't always need to be running.
+Android 实现了默认启用的省电设置。 These settings automatically suspend/pause applications that are not required for the system to function to help conserve the amount of battery energy used by apps that don't always need to be running.
 
-When this is enabled, it will very likely cause issue for **AAPS** and other supporting apps like **xDrip**.
+如果启用了电池优化，很可能会给 **AAPS** 和其他辅助应用（例如 **xDrip**）带来问题。
 
-It's important to ensure that you have disabled Battery Optimization to ensure **AAPS** and other supporting apps remain active all the time.
+务必确保您已禁用电池优化，以保证 **AAPS** 和其他辅助应用一直保持运行。
 
 Depending on your phone model and make there may be more than one location and setting which needs to have this disabled.
 
-***NOTE:** Follow the steps below to Disable Battery Optimization for the Bluetooth service if your phone has this option, the same steps can be used to disable for **AAPS** and other apps, however the screenshots will only show how to do this for the Bluetooth service.*
+***注意：**如果您的手机有此选项，请按照以下步骤为蓝牙服务禁用电池优化。同样的步骤也可用于为 **AAPS** 和其他应用禁用电池优化，但截图只展示如何为蓝牙服务操作。*
 
 #### Pixel手机（原生安卓系统）
 
@@ -94,7 +94,7 @@ Depending on your phone model and make there may be more than one location and s
 
   ![蓝牙应用](../images/troubleshooting/pixel/03_bluetooth.png)
 
-* Click the "App battery usage" and select "Unrestricted" (called "Not optimized" on some older Android versions).
+* 点击“应用的电池用量”，然后选择“无限制”（在一些较旧的 Android 版本中叫“未优化”）。
 
   ![蓝牙电池优化](../images/troubleshooting/pixel/04_btunrestricted.png)
 
@@ -109,7 +109,7 @@ Depending on your phone model and make there may be more than one location and s
 
   ![显示系统应用](../images/troubleshooting/samsung/Samsung02_ShowSystemApps.png)
 
-* Now search the Bluetooth app and select it to see its settings.
+* 现在搜索蓝牙应用，并选择它以查看其设置。
 
   ![蓝牙应用](../images/troubleshooting/samsung/Samsung03_BtApp.png)
 
@@ -117,13 +117,13 @@ Depending on your phone model and make there may be more than one location and s
 
   ![电池设置](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
-* Set it to "Unrestricted" (called "Not optimized" on some older Android versions).
+* 将其设为“无限制”（在一些较旧的 Android 版本中叫“未优化”）。
 
-  ![Unrestricted](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
+  ![无限制](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
 
 #### Huawei phones
 
-See this guide for [Huawei Bluetooth & battery optimization](../CompatiblePhones/Huawei.md)
+请参阅这份指南：[华为手机的蓝牙和电池优化](../CompatiblePhones/Huawei.md)
 
 ---
 
@@ -135,7 +135,7 @@ Useful links to known issues and steps to resolve for CGMs.
 
 * [常规](#general-cgm-troubleshooting)
 * [Dexcom G6](#DexcomG6-troubleshooting-g6)
-* [Libre 2 with Minimal Looper](#minimallooper-troubleshooting)
+* [Libre 2 与 Minimal Looper](#minimallooper-troubleshooting)
 * [Libre 3](#libre3-experiences-and-troubleshooting)
 * [xDrip - 无 CGM 数据](#xdrip-identify-receiver)
 * [xDrip - Dexcom 故障排除](#xdrip-troubleshooting-dexcom-g5-g6-and-xdrip)
@@ -169,7 +169,7 @@ Useful links to known issues and steps to resolve for Phones
 
 * [List of tested phone and device setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)
 * [Jelly](../CompatiblePhones/Jelly.md)
-* [Huawei Bluetooth & battery optimization](../CompatiblePhones/Huawei.md)
+* [华为手机的蓝牙和电池优化](../CompatiblePhones/Huawei.md)
 
 ---
 
@@ -177,8 +177,8 @@ Useful links to known issues and steps to resolve for Phones
 
 ## 远程控制
 
-* [AAPSClient and remote control (pairing, commands not received)](#client-master-control-troubleshooting)
-* ['Nightscout access token' issues](#remotecontrol-nightscout-access-token)
+* [AAPSClient 和远程控制（配对、收不到指令）](#client-master-control-troubleshooting)
+* [“Nightscout 访问令牌”问题](#remotecontrol-nightscout-access-token)
 * [短信指令](#SMSCommands-troubleshooting)
 * [Android Auto](#android-auto-troubleshooting)
 
@@ -191,6 +191,6 @@ Useful links to known issues and steps to resolve for Phones
 Useful links to known issues and steps to resolve for Smartwatches
 
 * [穿戴应用故障排除](#Watchfaces-troubleshooting-the-wear-app)
-* [Watch and phone do not communicate](#wear-os-watch-phone-communication)
+* [手表和手机无法通讯](#wear-os-watch-phone-communication)
 * [Wear OS 5](#wear-os-5-troubleshooting)
-* [Building the Wear app](#building-aaps-wear-os-troubleshooting)
+* [构建 Wear 应用](#building-aaps-wear-os-troubleshooting)
