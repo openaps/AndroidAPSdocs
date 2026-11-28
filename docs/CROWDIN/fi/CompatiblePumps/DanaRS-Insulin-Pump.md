@@ -70,7 +70,7 @@
 
 * **Automaattinen lukitus**: Dana-i2-pumpussa **Käyttäjän asetukset** -näkymässä (pumppunäkymässä, **Hallinta** > **Pumppu**) on **Automaattinen lukitus** -kytkin pumpun automaattisen lukituksen asetukselle. Paina muutoksen jälkeen **Tallenna asetukset pumppuun**.
 * **Easy mode**: pumppumalleissa, joissa on helppo valikkotila, pumppunäkymässä näkyy **Easy mode** -rivi, jonka arvo on **Päällä** tai **Pois**.
-* If a Dana-i2 refuses a bolus, **AAPS** shows the reason, for example *Pump is not primed*, *Not enough insulin in the reservoir* or *Easy sleep mode is on in the pump*.
+* Jos Dana-i2 hylkää boluksen, **AAPS** näyttää syyn, esimerkiksi *Pumppua ei ole esitäytetty*, *Säiliössä ei ole tarpeeksi insuliinia* tai *Pumpussa on Easy sleep -tila päällä*.
 
 (DanaRS-Insulin-Pump-default-password)=
 
