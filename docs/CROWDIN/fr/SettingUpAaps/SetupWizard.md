@@ -182,7 +182,7 @@ Quand vous avez terminé, appuyez sur « **SUIVANT** » pour passer à l'écra
 
 Cet écran n'est affiché que si **AAPS** trouve des paramètres exportés auparavant dans le répertoire **AAPS** (« Paramètres sauvegardés trouvés »), par exemple quand vous réinstallez l'application ou passez à un nouveau téléphone.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Pour restaurer votre configuration précédente, appuyez sur « **Importer les paramètres** » : voir [Exporter et importer les paramètres](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - Pour commencer avec une nouvelle configuration, appuyez sur « **SUIVANT** » et continuez avec l'assistant.
 
 ![Importer les paramètres](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Appuyez sur « **URL Nightscout** » et saisissez l'adresse de votre serveur N
 
 Appuyez sur « **Jeton d'accès Nightscout** » et saisissez le jeton d'accès de votre serveur Nightscout. Sans ce jeton, l'accès ne fonctionnera pas. Si vous ne l'avez pas encore, consultez la documentation sur la mise en place du serveur de rapports.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Laissez « **Utiliser les websockets** » activé pour une communication en temps réel avec Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
 
 Les autres sections peuvent garder leurs valeurs par défaut pour l'instant. Elles sont décrites ici pour que vous sachiez où les trouver plus tard :
 
@@ -454,7 +454,7 @@ Quand vous choisissez une vraie pompe, **AAPS** demande une confirmation, car il
 
 ![Confirmation lors du choix d'une pompe physique](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
-If the pump you select communicates over Bluetooth, **AAPS** asks for permission to connect to nearby devices once you finish the Wizard (see [Bluetooth permission](#setup-wizard-bluetooth-permission)).
+Si la pompe choisie communique par Bluetooth, **AAPS** demande l'autorisation de se connecter aux appareils à proximité une fois l'assistant terminé (voir [Autorisation Bluetooth](#setup-wizard-bluetooth-permission)).
 
 Si vous avez déjà configuré votre profil et savez comment connecter votre pompe, vous pouvez la connecter maintenant. Sinon, laissez la **Pompe virtuelle** pour le moment. Vous pouvez la changer à tout moment, ou quitter l'Assistant de configuration avec la flèche en haut à gauche et laisser d'abord **AAPS** vous montrer quelques valeurs de glycémie.
 
