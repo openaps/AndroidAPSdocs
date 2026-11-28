@@ -1,7 +1,7 @@
 (food)=
 # Food (your food database)
 
-The **Food** database is your personal list of saved foods. Each entry stores a food's **carbs** (and, optionally, its fat, protein, energy and a category), so you can keep the things you eat often in one place and start a bolus from a saved food with its carbs already filled in.
+**Ruoka**-tietokanta on henkilökohtainen luettelosi tallennetuista ruoista. Each entry stores a food's **carbs** (and, optionally, its fat, protein, energy and a category), so you can keep the things you eat often in one place and start a bolus from a saved food with its carbs already filled in.
 
 ```{contents} Table of contents
 :depth: 2
@@ -12,7 +12,7 @@ The **Food** database is your personal list of saved foods. Each entry stores a 
 
 ## Opening the food database
 
-Open the **Manage** screen (bottom navigation) and choose **Food** (*“Manage food database entries”*). In **AAPS** v4 Food is **no longer a plugin** — there is nothing to enable; it is a standalone screen reached from the [Manage sheet](#v4changes-manage).
+Avaa **Hallinta**-näkymä (alareunan navigointi) ja valitse **Ruoka** (*“Hallitse ruokatietokannan merkintöjä”*). In **AAPS** v4 Food is **no longer a plugin** — there is nothing to enable; it is a standalone screen reached from the [Manage sheet](#v4changes-manage).
 
 ---
 
@@ -27,29 +27,29 @@ Your foods are shown as a scrollable list. Each row shows the food's **name**, i
 - **➕** (bottom-right) — add a new food (see below).
 - Tap a row to **edit** that food.
 
-If the list (or the current filter) has no entries, the screen shows **No data**.
+Jos luettelossa (tai nykyisessä suodatuksessa) ei ole merkintöjä, näkymässä lukee **Ei tietoja**.
 
 ---
 
 ## Adding and editing a food
 
-Tap **➕** to add, or tap an existing row to edit. An editor opens as a bottom sheet (**Add Food** / **Edit Food**):
+Tap **➕** to add, or tap an existing row to edit. Editori avautuu alhaalta nousevana paneelina (**Lisää ruoka** / **Muokkaa ruokaa**):
 
 ![The food editor — name, category, portion, carbs and macros](../images/v4/Food/food_editor.png)
 
 The fields are:
 
-- **Name** — required (you can't save without it).
-- **Category** and **Subcategory** — optional, used to group/filter foods.
-- **Portion** and **Unit** — the typical serving size; **Unit** defaults to **g**.
-- **Carbs (g)** — the carbohydrate amount for the food.
-- **Fat (g)**, **Protein (g)**, **Energy (kJ)** — optional nutrition values.
+- **Nimi** — pakollinen (et voi tallentaa ilman sitä).
+- **Luokka** ja **Alaluokka** — valinnaisia, käytetään ruokien ryhmittelyyn ja suodattamiseen.
+- **Annos** ja **Yksikkö** — tavallinen annoskoko. **Yksikkö** on oletuksena **g**.
+- **Hiilihydraatit (g)** — ruoan hiilihydraattimäärä.
+- **Rasva (g)**, **Proteiini (g)**, **Energia (kJ)** — valinnaisia ravintoarvoja.
 
-Tap **Save** to store it, or **Cancel** to discard. When editing an existing food the editor also has a **Delete** button.
+Tallenna napauttamalla **Tallenna** tai hylkää napauttamalla **Peruuta**. Kun muokkaat olemassa olevaa ruokaa, editorissa on myös **Poista**-painike.
 
 ```{admonition} Deleting is undoable
 :class: note
-Deleting a food shows a **“Food deleted”** message with an **Undo** action, so an accidental delete is easy to reverse.
+Kun poistat ruoan, näkyviin tulee **“Ruoka poistettu”** -ilmoitus ja **Kumoa**-toiminto, joten vahingossa tehdyn poiston voi helposti perua.
 ```
 
 ---
@@ -60,7 +60,7 @@ Each food row has a **calculator** button. Tapping it opens the **bolus wizard**
 
 ```{admonition} The carbs value is used as-is
 :class: note
-The food's stored **carbs** number is passed straight to the wizard — **AAPS** does not multiply it by the portion or by how much you ate. If you have a different amount, adjust the carbs in the wizard before confirming. (There is no food picker *inside* the bolus wizard or the carbs dialog; you start from the food row here.)
+The food's stored **carbs** number is passed straight to the wizard — **AAPS** does not multiply it by the portion or by how much you ate. If you have a different amount, adjust the carbs in the wizard before confirming. (Boluslaskurissa tai Hiilihydraatit-valintaikkunassa ei ole ruoan valintaa *sisällä*; aloitat tässä ruokariviltä.)
 ```
 
 ---
@@ -83,7 +83,7 @@ Note that the food database is **not** part of the master ↔ client signed cont
 
 ## Not on the watch
 
-The food database is a **phone** feature — there is no food browser, tile or menu on a **Wear OS watch**.
+Ruokatietokanta on **puhelimen** ominaisuus — **Wear OS -kellossa** ei ole ruokaselainta, ruutua eikä valikkoa.
 
 ---
 
