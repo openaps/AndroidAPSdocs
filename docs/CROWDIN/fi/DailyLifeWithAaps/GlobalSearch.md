@@ -39,7 +39,7 @@ This means a guide or forum post written in English still leads you to the right
 Results are grouped into these categories:
 
 - **Lisäosat** — jokainen buildissasi näkyvä lisäosa (samat, jotka on lueteltu [kokoonpanossa](../SettingUpAaps/ConfigBuilder.md)). Each plugin row carries its **enable switch**, so you can enable or disable a plugin right from the results — tapping the row of a disabled (toggleable) plugin enables it.
-- **Valintaikkunat** — hoito-, toiminto- ja hallintanäkymät (Boluslaskuri, Insuliini, Jatkettu bolus, Kalibrointi, Tilapäinen tavoite, Profiili, …). Screens that don't apply to your build are left out (for example *Pair with master* on a master, *Authorized clients* on a client).
+- **Valintaikkunat** — hoito-, toiminto- ja hallintanäkymät (Boluslaskuri, Insuliini, Jatkettu bolus, Kalibrointi, Tilapäinen tavoite, Profiili, …). Näkymät, jotka eivät koske buildiasi, jätetään pois (esimerkiksi *Yhdistä pariksi masterin kanssa* master-laitteessa ja *Valtuutetut clientit* client-laitteessa).
 - **Asetusryhmät** — asetusten **näkymät** ja alanäkymät, sekä sisäänrakennetut (Yleiset, Ulkoasu, Suojaus, Hälytykset, Ylläpito, …) että lisäosien omat, sekä dialogeista avattavat pienet asetusryhmät (Täyttö-painikkeet, Insuliini- ja Hiilihydraatit-painikkeiden askeleet, tilavalojen kynnysarvot, boluslaskurin asetukset, …).
 - **Asetukset** — jokainen **yksittäinen asetus**, jolla on otsikko. These are filtered to your build/mode, so you only see settings that actually apply (APS / NSClient / pump-control).
 - **Dokumentaatio** — sivut verkossa olevasta **AndroidAPS-dokumentaatiosta** (katso alla).
