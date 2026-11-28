@@ -69,7 +69,7 @@ There is no **AAPSClient** in the App Store and no ready-made file to download, 
 
 The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
 
-## First start: a shorter Setup Wizard
+## Ensimmäinen käynnistys: lyhyempi ohjattu käyttöönotto
 
 Ensimmäisellä käynnistyskerralla **AAPSClient** suorittaa saman **Ohjattu käyttöönotto** -toiminnon, jonka tunnet **AAPS**:stä, mutta paljon vähemmillä vaiheilla – seuraajassa ei määritetä profiilia, insuliinia, pumppua, APS:ää eikä tehtäviä:
 
@@ -77,7 +77,7 @@ Ensimmäisellä käynnistyskerralla **AAPSClient** suorittaa saman **Ohjattu kä
 2. The client does **not** ask for **units** or the **low/high marks**: it takes them from the main phone as soon as it is connected to Nightscout. Näet ne myöhemmin kohdassa **Asetukset**, jossa pieni **puhelinkuvake** näyttää, että ne on [synkronoitu pääpuhelimen kanssa](#client-master-config-prefs). They can only be edited while the master is reachable.
 3. **Määritä masterista** – avaa masterissa **Hallinta → Valtuutetut clientit**, lisää tämä puhelin **QR-koodilla** ja napauta tässä **Skannaa QR-koodi**. One scan sets up Nightscout with a token of this phone's own and, with a code that pairs, also pairs the phone. The phone also takes the name it was added with on the master as its instance name (letters with accents become plain letters, "Miloš" becomes "Milos"). **After the scan, the setup is finished**: the wizard closes, because the next steps would only show what the code did. Without a QR code, skip this step. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
 
-   ![The Set up from the master step with the Scan the QR code button](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
+   ![Määritä masterista -vaihe ja Skannaa QR-koodi -painike](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
 4. **Viestintä** – lisäosaluettelossa on vain se, mitä seuraaja tarvitsee (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token, with **websockets** enabled — exactly as described in [Synchronization](#RemoteControl_aapsclient). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
 
