@@ -2,7 +2,7 @@
 
 # NSClient故障排除
 
-NSClient依赖与Nightscout的稳定通信。不稳定的连接会导致同步错误和高数据使用量。
+NSClient依赖与Nightscout的稳定通讯。不稳定的连接会导致同步错误和高数据使用量。
 
 如果没有人通过Nightscout关注你，可以选择暂停NSClient以节省电量，或设置NSClient仅在Wi-Fi连接和/或充电时连接。
 
