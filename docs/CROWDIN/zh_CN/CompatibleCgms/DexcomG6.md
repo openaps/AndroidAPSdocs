@@ -6,18 +6,18 @@
 
 ## 使用G6和ONE闭环系统的一般提示
 
-- 最近的发射器被称为"萤火虫"。传感器必须在移除发射器后才能重启（发射器本身不可重置），且这些传感器不会生成原始数据。
+- 最近的发射器被称为 Firefly（萤火虫）。传感器必须在移除发射器后才能重启（发射器本身不可重置），且这些传感器不会生成原始数据。
 
 - 如需重启传感器，请确保已准备好校准并密切监测数值波动。
 
 - 对出厂校准的G6/ONE传感器进行预热可能导致检测结果出现波动。若进行预热操作，为获得最佳效果，您很可能需要对传感器进行校准。
 
-更多详情请阅读Tim Street发表在[http://www.diabettech.com](https://www.diabettech.com)上的[文章](https://www.diabettech.com/artificial-pancreas/diy-looping-and-cgm/)。
+更多详情请阅读 Tim Street 发表在 [www.diabettech.com](https://www.diabettech.com) 上的[文章](https://www.diabettech.com/artificial-pancreas/diy-looping-and-cgm/)。
 
 ## If using G6 or ONE with xDrip
 
 - If not already set up, download [xDrip](https://github.com/NightscoutFoundation/xDrip) and adjust its settings following the [xDrip settings page](../CompatibleCgms/xDrip.md).
-- Select xDrip in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- 在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 xDrip。
 - Dexcom G6和ONE发射器可同时连接至Dexcom接收器（或替代使用的t:slim泵）及手机上的一个应用程序。
 - When using xDrip as receiver uninstall the Dexcom app first. **You cannot connect xDrip and Dexcom app with the transmitter at the same time!**
 - If you need Clarity and want to profit from xDrip alarms use the [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) (only G6) with local broadcast to xDrip.
@@ -30,7 +30,7 @@
 
 ```{admonition} Old app version
 :class: warning
-Dexcom BYODA is now a very old version of the app and cannot be updated.
+Dexcom BYODA 现在已经是该应用的一个非常旧的版本，并且无法更新。
 ```
 
 -   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) supports local broadcast to AAPS and/or xDrip
@@ -39,7 +39,7 @@ Dexcom BYODA is now a very old version of the app and cannot be updated.
 -   若您先前使用过原版Dexcom应用或修改版Dexcom应用，请将其卸载（**切勿终止**当前正在运行的传感器）。
 -   安装下载的 apk
 -   在修改版应用中输入传感器代码和发射器序列号。
--   在手机设置中依次进入：应用 > Dexcom G6 > 权限 > 其他权限，然后点击"访问Dexcom应用"。
+-   在手机设置中依次进入：应用 > Dexcom G6 > 权限 > 其他权限，然后点击“Access Dexcom app”（访问 Dexcom 应用）。
 -   After a short time BYODA should pick up the transmitter signal.
 
 ### AAPS 设置
@@ -72,7 +72,7 @@ Compared to BYODA or xDrip, the Notification Reader has limits:
 ### Set up the Dexcom app
 
 -   Keep the Dexcom app installed and connected to the transmitter.
--   Make sure the Dexcom app shows the current glucose value in its notification. Its notifications must stay visible: do not silence or hide them.
+-   Make sure the Dexcom app shows the current glucose value in its notification. 它的通知必须保持可见：不要将其静音或隐藏。
 -   Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
 
 ### AAPS 中的配置
@@ -93,7 +93,7 @@ Compared to BYODA or xDrip, the Notification Reader has limits:
 
     ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
 
--   If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Then go back to the notification access screen and allow it.
+-   If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. 然后返回通知使用权界面并允许它。
 -   Readings appear in **AAPS** when the Dexcom app shows a new value.
 
 ```{warning}
