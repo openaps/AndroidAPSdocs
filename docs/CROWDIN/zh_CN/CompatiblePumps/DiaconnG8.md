@@ -7,53 +7,53 @@
 
 ## AAPS支持的胰岛素泵功能
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* DST and timezone changes must be handled manually.
+* 通过手机自带的蓝牙与 **AAPS** 通讯，不需要额外的通讯设备。
+* 夏令时和时区的变化必须手动处理。
 
 ## 胰岛素泵蓝牙配对
 
-- Tap the **menu** (☰) in the top-left corner.
+- 点击左上角的**菜单**（☰）。
 
-![The menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
+![带有“配置”项的菜单](../images/v4/Configuration/configuration_menu.png)
 
-- Tap **Configuration** > **Pump** and select **Diaconn G8**.
+- 点击 **配置** > **胰岛素泵**，然后选择 **Diaconn G8**。
 
-![Configuration > Pump with the Diaconn G8 plugin](../images/v4/Configuration/configuration_pump_list_3.png)
+![配置 > 胰岛素泵，显示 Diaconn G8 插件](../images/v4/Configuration/configuration_pump_list_3.png)
 
-Once it is selected, the **Diaconn G8** card shows two buttons, **Settings** and **Open plugin**:
+选择后，**Diaconn G8** 卡片会显示两个按钮：**设置** 和 **打开插件**：
 
-![The Diaconn G8 plugin selected in Configuration > Pump](../images/v4/Pumps/diaconn_g8_enabled.png)
+![在“配置 > 胰岛素泵”中已选择的 Diaconn G8 插件](../images/v4/Pumps/diaconn_g8_enabled.png)
 
-**Settings** opens the settings of the Diaconn G8 driver (see [Diaconn G8 insulin pump option setting](#diaconn-g8-insulin-pump-option-setting) below).
+**设置** 会打开 Diaconn G8 驱动程序的设置（请参见下文的[Diaconn G8 胰岛素泵选项设置](#diaconn-g8-insulin-pump-option-setting)）。
 
-**Open plugin** (or **Manage** > **Pump**) opens the Diaconn G8 pump screen. Before a pump is paired it looks like this:
+**打开插件**（或 **管理** > **胰岛素泵**）会打开 Diaconn G8 泵界面。配对泵之前，它看起来是这样的：
 
-![Diaconn G8 pump screen before pairing](../images/v4/Pumps/diaconn_g8_pump_screen.png)
+![配对前的 Diaconn G8 泵界面](../images/v4/Pumps/diaconn_g8_pump_screen.png)
 
 ![image](../images/DiaconnG8/DiaconnG8_04.jpg)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 pairing starts from the **Pair** button on the pump screen; there is no **Selected pump** setting.
+上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，配对从泵界面上的 **配对** 按钮开始；没有 **Selected pump**（所选泵）设置。
 ```
 
-- On the pump screen, tap **Pair**. The **Diaconn Pump Pairing** screen opens and **AAPS** scans for nearby pumps.
-- Tap your insulin pump's model number once it appears in the list (for example **DIACONN-65010**).
+- 在泵界面上，点击 **配对**。 The **Diaconn Pump Pairing** screen opens and **AAPS** scans for nearby pumps.
+- 当您的胰岛素泵型号出现在列表中时，点击它（例如 **DIACONN-65010**）。
 
-![Diaconn Pump Pairing screen scanning for pumps](../images/DiaconnG8/DiaconnG8_05.png)
+![Diaconn 泵配对界面正在扫描泵](../images/DiaconnG8/DiaconnG8_05.png)
 
 - 有两种方法可以检查您的型号：
 
 1. 泵背面 SN 码的最后 5 位数字。
-2. 点击 O 按钮 \> Information（信息）> BLE > 最后 5 位数字。
+2. 点击 O 按钮 > Information（信息）> BLE > 最后 5 位数字。
 
 ![image](../images/DiaconnG8/DiaconnG8_06.jpg)
 
-- Once you select your pump, a window appears asking for a PIN code. Enter the PIN number displayed on your pump to complete the connection.
+- 选择泵后，会出现一个要求输入 PIN 码的窗口。输入泵上显示的 PIN 码，完成连接。
 
  ![image](../images/DiaconnG8/DiaconnG8_07.jpg)
 
-- When **Pairing successful!** is shown, tap **OK** to go back to the pump screen.
+- 显示 **配对成功！** 后，点击 **确定** 返回泵界面。
 
 ## 泵状态检查和日志同步
 
@@ -65,7 +65,7 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 pairing 
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump status is shown on the pump screen (**Manage** > **Pump**) and synchronized with the **Refresh** button.
+上面的截图来自较早的 **AAPS** 版本。 In **AAPS** 4 the pump status is shown on the pump screen (**Manage** > **Pump**) and synchronized with the **Refresh** button.
 ```
 
 (diaconn-g8-bluetooth-troubleshooting)=
@@ -76,7 +76,7 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump
 
 ### Method 1) Restart AAPS, then check the pump again
 
-- Tap the **menu** (☰) in the top-left corner.
+- 点击左上角的**菜单**（☰）。
 - Tap **Exit** at the bottom of the menu.
 
 ![The menu with the Exit entry at the bottom](../images/v4/Configuration/configuration_menu.png)
@@ -122,17 +122,17 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 a battery change is recorded with **Manage** > **Pump Battery Change**; there is no **Actions** tab.
+上面的截图来自较早的 **AAPS** 版本。 In **AAPS** 4 a battery change is recorded with **Manage** > **Pump Battery Change**; there is no **Actions** tab.
 ```
 
 ### 扩展大剂量功能
 
 - 使用扩展大剂量功能将关闭闭环系统。
-- See [this page](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) for details why extended bolus does not work in a closed loop environment.
+- 扩展大剂量为什么不能在闭环环境中使用，详情请参阅[此页面](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment)。
 
 ## 获取帮助途径
 
-Development of the Diaconn G8 driver is done by the community on a **volunteer** basis. Before requesting help, please:
+Development of the Diaconn G8 driver is done by the community on a **volunteer** basis. 在寻求帮助之前，请：
 
 1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
 2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
