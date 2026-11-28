@@ -37,11 +37,11 @@ Există trei setări:
 
 ![Setările EOPatch2](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Alarme de rezervor aproape gol
 
 A warning appears when the insulin left in the patch drops to this amount or less. You can set it from 10 to 50 U, in steps of 5 U. The default is 10 U.
 
-### Patch Expiration Reminder
+### Memento de expirare plasture
 
 Reminds you how much time is left before the current patch expires. You can set it from 1 to 24 hours, in steps of 1 hour. Valoarea implicită este 4 ore.
 
