@@ -22,7 +22,7 @@
 
 **Azure** = cloud computing platform to host **Nightscout** web app → see also **Nightscout**.
 
-**BAT** = status light for low pump battery, shown in the status row of **AAPS'** main screen → see also **CAN** / **RES** / **SEN**.
+**BAT** = pumpun paristo vähissä -merkkivalo, joka näkyy **AAPS:n** päänäkymän tilarivillä → katso myös **CAN** / **RES** / **SEN**.
 
 **BG** = blood glucose.
 
