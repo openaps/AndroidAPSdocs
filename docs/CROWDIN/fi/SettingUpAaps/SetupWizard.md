@@ -274,7 +274,7 @@ Kun client-ohjaus on jo käytössä – [yksinkertaisessa tilassa](#preferences-
 
 ”**Tietojen vastaanotto Nightscoutista**” avaa ”**Synkronointi**”-asetukset, joissa jokaisella Nightscoutista vastaanotettavalla tietotyypillä on oma kytkimensä:
 
-![Nightscout data acceptance settings](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
+![Tietojen vastaanotto Nightscoutista -asetukset](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Press "**NEXT**" to go to the next screen.
 
