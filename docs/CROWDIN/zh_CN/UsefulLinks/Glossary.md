@@ -36,7 +36,7 @@
 
 **BYODA** = 构建您自己的 Dexcom 应用。 一种生成用户自有 Dexcom 应用程序的方式，用于读取 Dexcom G6 的传感器数据。
 
-**CAGE** = 导管年龄。 Displayed on **AAPS'** main screen and in Nightscout, based on the user's **Prime/Fill** careportal entries → see also **Nightscout**.
+**CAGE** = 管路使用时间（Cannula AGE）。 Displayed on **AAPS'** main screen and in Nightscout, based on the user's **Prime/Fill** careportal entries → see also **Nightscout**.
 
 **CAN** = status light for overdue cannula change, shown in the status row of **AAPS'** main screen → see also **BAT** / **RES** / **SEN**.
 
@@ -46,7 +46,7 @@
 
 **COB** = 活性碳水化合物量。这是用户当前可供消化的碳水化合物量 → 参见 IOB。
 
-**CSF** = 碳水系数。即：用户的 **BG** 在吸收 1 克碳水化合物后会增加多少。
+**CSF** = 碳水敏感系数（Carbs Sensitivity Factor）。即：用户的 **BG** 在吸收 1 克碳水化合物后会增加多少。
 
 **DIA** = 胰岛素作用持续时间 Further info → [Wiki - 'DIA'](#Config-Builder-insulin-dia) and see also → [DIABETTECH - 'DIA'](https://www.diabettech.com/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/).
 
@@ -54,7 +54,7 @@
 
 **Dynamic ISF (or DynISF)** = a feature within **AAPS** that adapts the insulin sensitivity factor (**ISF**) dynamically based on the user’s **TDD** and **BG**.
 
-**缓释碳水化合物(eCarbs)** = 延时释放的碳水化合物(extended Carbs)。 Carbs split up over several hours (e.g. to cover fat/protein), which lets **AAPS** spread the insulin like an extended bolus. Further info → [Wiki - 'Extended Carbs'](../DailyLifeWithAaps/ExtendedCarbs.md)
+**eCarbs** = 扩展碳水（extended Carbs）。 Carbs split up over several hours (e.g. to cover fat/protein), which lets **AAPS** spread the insulin like an extended bolus. Further info → [Wiki - 'Extended Carbs'](../DailyLifeWithAaps/ExtendedCarbs.md)
 
 **FCL** = Full Closed Loop. A loop which needs no mealtime input from the user: no carb counting and no meal bolus. Further info → [Wiki - 'full closed loop'](../AdvancedOptions/FullClosedLoop.md) and see also **HCL**.
 
@@ -72,7 +72,7 @@
 
 **IOB** = 活性胰岛素，Insulin On Board。用户体内的活性胰岛素。 See [Wiki - Insulin on Board](#aaps-screens-iob)
 
-**ISF** = 胰岛素敏感性因子。一单位胰岛素预计会减少的血糖量。 Unit is either mg/dL/U or mmol/L/U. These are not equivalent without a conversion!
+**ISF** = 胰岛素敏感系数（Insulin Sensitivity Factor）。一单位胰岛素预计会减少的血糖量。 Unit is either mg/dL/U or mmol/L/U. These are not equivalent without a conversion!
 
 **Keystore (or JKS)** = a Java Key Store which is an encrypted file where your personal developer certificates and keys will be stored required for your **AAPS'** build (and rebuild).
 
@@ -80,7 +80,7 @@
 
 **LineageOS** = 用于智能手机等设备的免费开源操作系统。 When using Accu-Chek Combo see [Wiki - Combo pump](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md).
 
-**Log 文件** = **AAPS’** 记录用户操作的文件（用于故障排除和调试）。 Further info → [Wiki - 'log files'](../GettingHelp/AccessingLogFiles.md).
+**日志文件** = **AAPS** 记录用户操作的文件（用于故障排除和调试）。 Further info → [Wiki - 'log files'](../GettingHelp/AccessingLogFiles.md).
 
 **maxIOB** = 活性胰岛素总量上限。这是一项安全功能，可防止**AAPS**超出用户设定值输送胰岛素。 Further info → [Wiki - 'Maximum total IOB OpenAPS can’t go over'](#Open-APS-features-maximum-total-iob-openaps-cant-go-over).
 
@@ -98,7 +98,7 @@
 
 **开环系统** = **AAPS**的一项功能，它会推荐调整方案，但需要用户在**AAPS**上手动执行这些调整。 Further info → [Wiki - 'Open Loop'](#KeyAapsFeatures-OpenLoop).
 
-**Oref0 / Oref1** = 敏感性检测及"参考设计实现版本0/1"。 It is the key algorithm behind OpenAPS. Further info → [Wiki - 'sensitivity detection'](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+**Oref0 / Oref1** = 灵敏度检测以及“参考设计实现版本 0/1”。 It is the key algorithm behind OpenAPS. Further info → [Wiki - 'sensitivity detection'](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 **OS-AID** = Open-Source Automated Insulin Delivery. An **AID** system built from open-source software, such as **AAPS**, **OpenAPS**, Loop or Trio. These systems are not formally approved by health bodies (FDA, NHS etc.) → see also **AID**.
 
@@ -106,9 +106,9 @@
 
 **PH** = 泵历史记录。 This can be accessed in **AAPS’** treatments history: open the **menu** (☰) at the top left of the main screen and select **Treatments**.
 
-**Predictions** = 基于不同计算方法预测未来的**BG**值。 Further info → [Wiki - 'prediction lines'](#aaps-screens-prediction-lines).
+**预测** = 基于不同计算方法，对未来 **BG** 值的预测。 Further info → [Wiki - 'prediction lines'](#aaps-screens-prediction-lines).
 
-**Profile** = 用户的基本治疗设置（基础率、**DIA**、**IC**、**ISF**、**BG**目标）。 **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**), but **Nightscout** **Profiles** can be copied (synchronised) to **AAPS**. Further info → [Wiki - 'Your AAPS profile'](../SettingUpAaps/YourAapsProfile.md).
+**配置文件** = 用户的基本治疗设置（基础率、**DIA**、**IC**、**ISF**、**BG** 目标）。 **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**), but **Nightscout** **Profiles** can be copied (synchronised) to **AAPS**. Further info → [Wiki - 'Your AAPS profile'](../SettingUpAaps/YourAapsProfile.md).
 
 **Profile switch** = (temporary) switch of the user’s **Profile** to a different **Profile** saved within **AAPS**.
 
@@ -124,28 +124,28 @@
 
 **Sensitivity detection** = calculation of sensitivity to insulin as a result of exercise, hormones etc. see also → [DIABETTECH - 'Autosens'](https://www.diabettech.com/what-conclusions-can-we-draw-when-investigating-insulin-sensitivity-using-the-autosens-function-within-openaps-an-n1-study/).
 
-**Sensor noise** = 描述**CGM**读取值不稳定导致**BG**值“跳动”的术语。 Further info → [Wiki - 'Smoothing blood glucose data'](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+**传感器噪声（Sensor noise）** = 描述 **CGM** 读数不稳定、导致 **BG** 值“跳动”的术语。 Further info → [Wiki - 'Smoothing blood glucose data'](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
-**SMB** = 超微大剂量（Super Micro Bolus）。 **AAPS**的一项功能，用于快速注射胰岛素以调整**BG**。 Further info → [Wiki - '**SMB**'](#Open-APS-features-super-micro-bolus-smb) and see also **UAM**.
+**SMB** = 微型大剂量（Super Micro Bolus）。 **AAPS** 的一项功能，用于更快地输注胰岛素以调整 **BG**。 Further info → [Wiki - '**SMB**'](#Open-APS-features-super-micro-bolus-smb) and see also **UAM**.
 
-**Super bolus** = 超级大剂量，将基础胰岛素调整为餐前胰岛素以更快速地调整**BG**。
+**超级大剂量（Super bolus）** = 把基础胰岛素转为大剂量胰岛素，以更快地调整 **BG**。
 
 **TBB** = 总基础胰岛素（24小时基础率总和） → 参见**TBR** / **TDD**。
 
 **TBR** = temporary basal rate → see also **TBB** / **TDD**.
 
-**TDD** = 每日总剂量（每日餐前胰岛素+基础胰岛素） → 参见**TBB** / **TBR**。
+**TDD** = 每日总剂量（每天的大剂量 + 基础率） → 参见 **TBB** / **TBR**。
 
 **TT** = temporary target: temporary increase/decrease of the user’s **BG** target (range) e.g. for eating or sport activities. Further info → [Wiki - 'temp targets'](../DailyLifeWithAaps/TempTargets.md).
 
-**UAM** = 未报告的进食。检测因饮食、肾上腺素或其他因素导致的**血糖**水平显著升高，并尝试对此进行调整。 Further info → [Wiki - 'UAM'](#enable-uam) and see also **SMB**.
+**UAM** = 未报备进餐（unannounced meals）。检测因饮食、肾上腺素或其他因素导致的**血糖**水平显著升高，并尝试对此进行调整。 Further info → [Wiki - 'UAM'](#enable-uam) and see also **SMB**.
 
 **Virtual pump** = an **AAPS** feature which allows the user to try **AAPS’** functions, or lets PWD whose pump model has no **AAPS** driver use **AAPS** as an open loop → see also **Open Loop**.
 
-**Wallpaper** = **AAPS**背景图片，参见手机页面。
+**壁纸（Wallpaper）** = **AAPS** 背景图片，参见手机页面。
 
 **xDrip** = open source software to read **CGM** systems.
 
-**Zero-temp** = 暂时基础率为0%（无基础胰岛素注射）。
+**Zero-temp** = 0% 的临时基础率（不输注基础胰岛素）。
 
 → 参见[OpenAPS文档](https://openaps.readthedocs.io/en/latest/docs/Resources/glossary.html)
