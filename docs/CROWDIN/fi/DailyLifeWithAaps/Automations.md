@@ -11,7 +11,7 @@
 
 Automation performs specific actions based on one or more conditions or triggers. Triggers can include irregular events like low or high blood glucose (BG) levels, or a set amount of negative insulin on board (IOB). Automations can also handle recurring events, such as meals or exercise at certain times of day, or when the user is within a specific distance of a GPS location or a Wi-Fi SSID area. Automation can execute AAPS settings backups based on a schedule or on every Pod change.
 
-Automation rules are created and modified from the **Automation** screen (**Manage → Automation**). Each rule is defined by two properties:
+Automaatiosääntöjä luodaan ja muokataan **Automaatio**-näkymässä (**Hallinta → Automaatio**). Each rule is defined by two properties:
 
 - One or more conditions or 'triggers' that start an action.
 
@@ -36,11 +36,11 @@ There are a wide range of Automation options, and users are encouraged to study 
 
 The example below illustrates how an **Automation** can enable steps to be eliminated.
 
-User exercises every morning at 6 am: he needs to remember to manually set a "Temp Target-Activity" in AAPS at 5am, before exercising.
+Käyttäjä liikkuu joka aamu klo 6: hänen on muistettava asettaa AAPS:ssä käsin tilapäinen tavoite ”Aktiivisuus” klo 5 ennen liikuntaa.
 
 ![Manual actions without automation](../images/Automations/automation_concept_manual.png)
 
-The user has set an **Automation** to trigger a 5am ‘Temp Target-Activity’ to ensure their **BG** and **IOB** are optimal, in preparation for their 6 am exercise:
+Käyttäjä on asettanut **automaation** käynnistämään klo 5 tilapäisen tavoitteen ”Aktiivisuus”, jotta hänen **verensokerinsa** ja **IOB**:nsa ovat sopivat klo 6 alkavaa liikuntaa varten:
 
 ![Actions done by an automation](../images/Automations/automation_concept_automated.png)
 
@@ -64,7 +64,7 @@ The user has set an **Automation** to trigger a 5am ‘Temp Target-Activity’ t
 
 ## Where are Automations located in AAPS?
 
-Open **Manage** in the bottom navigation of the main screen and select **Automation**.
+Avaa päänäkymän alareunan navigoinnista **Hallinta** ja valitse **Automaatio**.
 
 ## How can I set up an Automation?
 
@@ -73,7 +73,7 @@ To set up an **Automation**, press the **+** button on the Automation screen to 
 ![Automation create](../images/Automations/automation_create.png)
 
 * give your ‘rule’ a title (Task name);
-* press "**EDIT**" under **Condition**. On the **Condition** screen, choose how the triggers are combined (**And**, **Or**, **Exclusive or**) and press "**Add trigger**":
+* paina **Ehto**-kohdan alla ”**MUOKKAA**”. Valitse **Ehto**-näkymässä, miten laukaisimet yhdistetään (**Ja**, **Tai**, **Poissulkeva tai**), ja paina ”**Lisää laukaisin**”:
 
 ![Automation condition](../images/Automations/automation_trigger_editor.png)
 
@@ -81,11 +81,11 @@ To set up an **Automation**, press the **+** button on the Automation screen to 
 
 ![Automation triggers](../images/Automations/automation_triggers.png)
 
-* press "**ADD**" under **Action** and select one action:
+* paina **Toiminto**-kohdan alla ”**LISÄÄ**” ja valitse yksi toiminto:
 
 ![Automation actions](../images/Automations/automation_actions.png)
 
-* save the rule with the **Save** button, and make sure the checkbox left of the rule name is ‘ticked’ to activate the **Automation**:
+* tallenna sääntö **Tallenna**-painikkeella ja varmista, että säännön nimen vasemmalla puolella oleva valintaruutu on valittuna, jotta **automaatio** on käytössä:
 
 ![Automation activated](../images/Automations/automation_rule_activated.png)
 
@@ -94,7 +94,7 @@ To deactivate an **Automation** rule, untick the box left of the name of the **A
 ![Automation rules switched on and off](../images/Automations/automation_rule_activated_deactivated.png)
 
 
-When setting up an **Automation**, you can first test it by activating the ‘notification’ option under "Actions". This triggers **AAPS** to first display a notification rather than actually automating an action. When you are comfortable that the notification has been triggered at the correct time/conditions, the **Automation** rule can be updated to replace the ‘Notification’ with an ‘Action’.
+Kun määrität **automaatiota**, voit ensin testata sitä valitsemalla kohdassa ”Toiminnot” vaihtoehdon ”Ilmoitus”. This triggers **AAPS** to first display a notification rather than actually automating an action. Kun olet varma, että ilmoitus tulee oikeaan aikaan ja oikeilla ehdoilla, voit päivittää **automaatiosäännön** niin, että ”Ilmoitus” korvataan varsinaisella toiminnolla.
 
 ![Alert actions](../images/Automations/automation_alert_actions.png)
 
@@ -125,24 +125,24 @@ There are safety limits set for **Automations**:
 Please be careful when selecting a negative value in **Automation**
 ```
 
-Caution must be taken when selecting a ‘negative value’ within the ‘Condition’ like "less than" in **Automations**. For example:
+Ole varovainen, kun valitset **automaatioiden** ehdossa ”negatiivisen arvon”, esimerkiksi ehdolla ”on pienempi kuin”. For example:
 
 ![Comparison operators](../images/Automations/automation_comparison_operators.png)
 
-**Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
+**Esimerkki 1:** Ehto **”on pienempi kuin”** ”-0,1 mmol/L” (tai ”-2 mg/dL”):
 
 Trigger an **Automation** for any number which is **strictly less than** -0.1 (-2). This includes numbers like -0.2, -0.3, -0.4 (-4, -6, -8) and so on. Remember that -0.1 (-2) itself **is not** included in this condition. (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
 
-**Example 2:** Creating a Condition "is greater than" -0.1mmol/L (-2mg/dL) will:
+**Esimerkki 2:** Ehto ”on suurempi kuin” -0,1 mmol/L (-2 mg/dL):
 
 Trigger an **Automation** for any number which is **greater than** -0.1mmol/L (-2mg/dL). This includes numbers like 0, 0.2, 0.4mmol/L, (0, 4, 8mg/dL) and any other positive number.
 
 It is important to carefully consider the exact intention of your **Automation** when choosing these conditions and values.
 
 (automations-automation-triggers)=
-## Automation Triggers
+## Automaation laukaisimet
 
-![Automation Triggers](../images/Automations/automation_triggers.png)
+![Automaation laukaisimet](../images/Automations/automation_triggers.png)
 
 Scroll down to see the rest of the list:
 
@@ -155,9 +155,9 @@ There are various ‘Triggers’ that can be selected by the user. Triggers are 
 **Options:**
 
 Several conditions can be linked with
-* “And”
-* “Or”
-* “Exclusive or” (which means that if one - and only one of the - conditions applies, the action(s) will happen)
+* “Ja”
+* “Tai”
+* “Poissulkeva tai” (tarkoittaa, että toiminto tai toiminnot suoritetaan, jos yksi – ja vain yksi – ehdoista täyttyy)
 
 **Trigger:** time vs. recurring time
 
@@ -176,9 +176,9 @@ Several conditions can be linked with
 
 **Options:**
 
-* Use passive location: **AAPS** only takes locations when other apps are requesting it.
-* Use network location: Location of your Wi-Fi.
-* Use GPS location (Attention! This can cause excessive battery drain!)
+* Käytä passiivista sijaintia: **AAPS** hakee sijainnin vain, kun muut sovellukset pyytävät sitä.
+* Käytä verkkosijaintia: Wi-Fi-verkkosi sijainti.
+* Käytä GPS-sijaintia (Huomio! This can cause excessive battery drain!)
 
 **Triggers** : pump and sensor data
 
@@ -191,94 +191,94 @@ Several conditions can be linked with
 Note that for all age related triggers the equal comparison is unlikely to trigger, so in that case two triggers are required to create a range
 
 * Reservoir level trigger: Available for all pumps, comparison "NOT\_AVAILABLE" is not working for this trigger as the value is always filled in **AAPS**
-* Pump battery level trigger: Available for supported pumps, comparison "NOT\_AVAILABLE" is not working for this trigger as the value is always filled in **AAPS**
+* Pumpun pariston varaus -laukaisin: käytettävissä tuetuissa pumpuissa. Vertailu ”NOT\_AVAILABLE” ei toimi tässä laukaisimessa, koska arvo on **AAPS**:ssä aina täytetty
 
 (automations-automation-action)=
 ## Action
 
-![Automation Actions](../images/Automations/automation_actions.png)
+![Automaation toiminnot](../images/Automations/automation_actions.png)
 
 Scroll down to see the rest of the list:
 
 ![Automation Actions, continued](../images/Automations/automation_action_picker_2.png)
 
-**Actions:** start **Temp Target**
+**Toiminnot:** aloita **tilapäinen tavoite**
 
 **Options:**
 
 * **BG** must be between 72 mg/dL and 180 mg/dL (4 mmol/L and 10 mmol/L)
-* **TT** works only if there is no previous Temp Target — **AAPS** adds this automatically as a "**Preconditions: Temp target not exists**" line to the rule
+* **TT** toimii vain, jos aiempaa tilapäistä tavoitetta ei ole — **AAPS** lisää sääntöön tämän automaattisesti rivinä ”**Esiehdot: Temp target not exists**”
 
-**Actions:** stop **Temp Target**
+**Toiminnot:** lopeta **tilapäinen tavoite**
 
 **Options:**
 
 none
 
-**Actions:** **Profile Percentage**
+**Toiminnot:** **Profiilin prosenttiosuus**
 
 **Options:**
 
 * **Profile** must be between 50% and 130%
 * works only if the previous Percentage is 100%
 
-**Actions:** **Change smoothing** (in the **Loop & insulin** group)
+**Toiminnot:** **Vaihda tasoitus** (**Loop & insuliini** -ryhmässä)
 
 **Options:**
 
-* select the [smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) to switch to. The list is the same as under **Configuration** > **Smoothing**, and the action does exactly what a change there does: the new method is saved, synced to paired clients, and the BG data is smoothed again right away.
+* select the [smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) to switch to. Luettelo on sama kuin kohdassa **Kokoonpano** > **Tasoitus**, ja toiminto tekee täsmälleen saman kuin muutos siellä: uusi menetelmä tallennetaan, synkronoidaan pariksi yhdistettyihin client-laitteisiin, ja verensokeritiedot tasoitetaan heti uudelleen.
 * runs only if that smoothing method is not already active — **AAPS** adds this automatically as a "**Preconditions: Smoothing … is not active**" line to the rule. Once the selected smoothing is active, the rule is skipped silently.
-* Example: a new sensor is often noisy during its first day. Two rules with the **Sensor age** trigger give stronger filtering while the sensor settles, and lag-free smoothing after that:
-  * **Sensor age** less than 24 h: **Change smoothing** to **Unscented Kalman Filter**
-  * **Sensor age** more than 24 h: **Change smoothing** to **Average smoothing**
+* Example: a new sensor is often noisy during its first day. Kaksi **Sensorin ikä** -laukaisimella varustettua sääntöä antavat voimakkaamman suodatuksen sensorin tasaantuessa ja sen jälkeen viiveettömän tasoituksen:
+  * **Sensorin ikä** alle 24 h: **Vaihda tasoitus** → **Unscented Kalman Filter**
+  * **Sensorin ikä** yli 24 h: **Vaihda tasoitus** → **Keskiarvotasoitus**
 
-**Actions:** **Note** (in the **Alerts** group of the list)
+**Toiminnot:** **Muistiinpano** (luettelon **Hälytykset**-ryhmässä)
 
 **Options:**
 
-* select the event to record: **Note**, **Exercise**, **Question**, **Announcement** or **Pump Site Change**, and an optional note. The name of the action changes to the event you select.
-* **Duration**: used for **Note**, **Exercise** and **Pump Site Change**. **Question** and **Announcement** have no duration: they record your current BG instead.
-* **Pump Site Change** resets the cannula age, as if you had recorded a site change by hand. Example: some pumps (like the Combo) record a reservoir change by themselves, but not the site change. If you always change both together, a rule with **Insulin age** less than 1 hour and **Cannula age** more than 24 hours can record the site change for you.
+* valitse kirjattava tapahtuma: **Muistiinpano**, **Liikunta**, **Kysymys**, **Tiedote** tai **Kanyylin vaihto**, sekä halutessasi muistiinpano. The name of the action changes to the event you select.
+* **Kesto** (kesto): käytetään tapahtumille **Muistiinpano**, **Liikunta** ja **Kanyylin vaihto**. **Kysymys** ja **Tiedote** eivät sisällä kestoa: ne kirjaavat sen sijaan nykyisen verensokerisi.
+* **Kanyylin vaihto** nollaa kanyylin iän, aivan kuin olisit kirjannut kanyylin vaihdon käsin. Example: some pumps (like the Combo) record a reservoir change by themselves, but not the site change. Jos vaihdat aina molemmat samalla kertaa, sääntö, jossa **Insuliinin ikä** on alle 1 tunti ja **Kanyylin ikä** yli 24 tuntia, voi kirjata kanyylin vaihdon puolestasi.
 
 ![The events of the Note action](../images/Automations/automation_action_careportal_events.png) ![The Note action set to Pump Site Change](../images/Automations/automation_action_careportal_site_change.png)
 
-**Actions:** **Send SMS to all numbers** (in the **Alerts** group)
+**Toiminnot:** **Lähetä SMS kaikkiin numeroihin** (**Hälytykset**-ryhmässä)
 
 **Options:**
 
 * enter the text of the message. It is sent to all the phone numbers allowed in the [SMS Communicator](../RemoteFeatures/SMSCommands.md) settings. The SMS Communicator plugin must be enabled.
 
-**Actions:** **Change profile to** (in the **Profile** group)
+**Toiminnot:** **Vaihda profiiliksi** (**Profiili**-ryhmässä)
 
 **Options:**
 
 * select the **Profile** to activate. It is activated at 100%, without timeshift. If this profile is already active, the action does nothing.
 
-**Actions:** **Enable/disable SMB** (in the **Loop & insulin** group)
+**Toiminnot:** **Ota SMB käyttöön / poista käytöstä** (**Loop & insuliini** -ryhmässä)
 
 **Options:**
 
-* choose **On** or **Off**. This changes the **Enable SMB** setting of OpenAPS SMB, exactly as if you had changed it in **Settings**, and stays until you or another rule change it back.
+* valitse **Päällä** tai **Pois**. Tämä muuttaa OpenAPS SMB:n asetusta **Ota SMB käyttöön** täsmälleen niin kuin olisit muuttanut sitä **Asetukset**-kohdassa, ja muutos pysyy, kunnes sinä tai jokin toinen sääntö muuttaa sen takaisin.
 
-**Actions:** **Run Autotune** (in the **Loop & insulin** group)
+**Toiminnot:** **Suorita Autotune** (**Loop & insuliini** -ryhmässä)
 
 **Options:**
 
 * select the profile to tune and the number of days: see [Run Autotune with an automation rule](#autotune-run-autotune-with-an-automation-rule).
 
-**Actions:** **Stop processing** (in the **Loop & insulin** group)
+**Toiminnot:** **Lopeta käsittely** (**Loop & insuliini** -ryhmässä)
 
 **Options:**
 
 * none. While the conditions of a rule with this action are true, **AAPS** does not check the rules below it in the list. As soon as its conditions are false again, the rules below are checked as usual. Add it to a rule that must take priority over the rules below it (see [the order of the Automations](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Toiminnot:** **Suorita tilanne**, **Ota tilanne käyttöön**, **Poista tilanne käytöstä** (**Tilanteet**-ryhmässä)
 
 **Options:**
 
-* select the [scene](Scenes.md) to run, enable or disable.
+* valitse [tilanne](Scenes.md), joka ajetaan, otetaan käyttöön tai poistetaan käytöstä.
 
-Once the ‘Action’ is added,  the default values must be changed to the desired number by clicking and adjusting the default values.
+Kun toiminto on lisätty, oletusarvot on muutettava halutuiksi napsauttamalla ja säätämällä niitä.
 
 ![Temp target action values](../images/Automations/automation_action_temp_target_values.png)
 
@@ -314,15 +314,15 @@ This **Automation** triggers an automatic **Temp Target** when **BG** falls belo
 
 ![Example: lunch rule](../images/Automations/automation_example_lunch_rule.png)
 
-This **Automation** has been created for a user who eats their lunch at work around the same time every weekday but triggered only if the user is situated within a set ‘location’.  So if the user is not at work one day, this **Automation** will not activate.
+Tämä **automaatio** on luotu käyttäjälle, joka syö lounaansa töissä suunnilleen samaan aikaan joka arkipäivä. Se käynnistyy vain, jos käyttäjä on määritetyssä sijainnissa (”Sijainti”).  So if the user is not at work one day, this **Automation** will not activate.
 
 This **Automation** will set a low **Temp Target** (Eating Soon) at 13:00 to drive BG to 90 mg/dL (or 5 mmol/L) in preparation for lunch.
 
-The ‘Trigger’ location has a name, a position (tap **Pick from map**, or use your current location) and a radius in metres, and fires when you are inside (or outside) the area:
+Laukaisimella ”Sijainti” on nimi, sijainti (napauta **Valitse kartalta** tai käytä nykyistä sijaintiasi) ja säde metreinä. Se laukeaa, kun olet alueen sisällä (tai ulkopuolella):
 
 ![Example: lunch rule with location condition](../images/Automations/automation_example_lunch_location_condition.png)
 
-Because of the ‘And’ connection, the **Automation** only happens during the ‘chosen time’ and if the user is at the selected location.
+”Ja”-yhdistelyn vuoksi **automaatio** toteutuu vain ”valittuna aikana” ja jos käyttäjä on valitussa sijainnissa.
 
 The **Automation** will not be triggered on any other time at this location or at this time outside the 50-metre radius around the chosen position.
 
@@ -360,7 +360,7 @@ Here is the screenshot detailing the **Automation** triggers:
 
 Screenshots detailing the Automation triggers:
 
-1) Condition: Recurring time = M,T,W,T,F At 8:00am 1) Action: Settings Export (For "Text in treatments" enter "Daily")
+1) Ehto: Toistuva aika = M,T,W,T,F At 8:00am 1) Toiminto: Asetusten vienti (kirjoita kohtaan ”Teksti hoitoihin” ”Daily”)
 
 ![Scheduled exports](../images/Automations/automation_settings_export_daily.png)
 
@@ -370,7 +370,7 @@ Note: Export execution will be logged on Careportal
 
 Screenshots detailing the Automation triggers:
 
-1) Condition: Pod Activation 1) Action: Settings Export (For "Text in treatments" enter "Pod Activation: settings export")
+1) Ehto: Podin aktivointi 1) Toiminto: Asetusten vienti (kirjoita kohtaan ”Teksti hoitoihin” ”Pod Activation: settings export”)
 
 ![Export on Pod activation](../images/Automations/automation_settings_export_pod_activation.png)
 
@@ -379,10 +379,10 @@ Note: Export execution will be logged on Careportal. Note : Automation will not 
 
 ## Automation Logs
 
-**AAPS** shows a log of the most recent **Automation** events at the bottom of the **Automation** screen, below the rules. Use it to verify that your rules triggered when you expected them to.
+**AAPS** näyttää viimeisimpien **automaatiotapahtumien** lokin **Automaatio**-näkymän alaosassa sääntöjen alapuolella. Use it to verify that your rules triggered when you expected them to.
 
 In the example below, the **Low glucose temp target** rule (1) (see [Low Glucose Temp Target](#automations-low-glucose-temp-target) above) is enabled. The log (2) shows that at 03:09 PM, glucose fell below 70 mg/dL and the rule triggered:
-* the action was "Start temp target: 110mg/dL@30 min": a **Temp Target** of 110 mg/dL for 30 minutes;
+* toiminto oli ”Aloita tilapäinen tavoite: 110mg/dL@30 min”: **tilapäinen tavoite** 110 mg/dL 30 minuutiksi;
 * **OK** at the end means that the action was carried out successfully.
 
 ![Automation screen: an enabled rule (1) and its log entry (2)](../images/Automations/automation_example_log.png)
