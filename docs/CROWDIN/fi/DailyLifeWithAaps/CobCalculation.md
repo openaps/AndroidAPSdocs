@@ -59,7 +59,7 @@ In the screenshot above, 66% of time the carb absorption was calculated by the m
 
 ### How to deal with this warning?
 
-- Consider cancelling the treatment - press ‘Cancel’ instead of OK.
+- Harkitse hoidon perumista - paina ”Peruuta” äläkä OK.
 - Calculate your upcoming meal again with bolus wizard leaving **COB** unticked.
 - If you need a correction bolus, enter it manually.
 - Be careful not to overdose or stack insulin!
@@ -76,23 +76,23 @@ This could be because:
 
 ## Manual correction of carbs entered
 
-If carbs are over or underestimated this can be corrected through the **Treatments history** screen as described [here](#screens-bolus-carbs).
+Jos hiilihydraatit on arvioitu liian suuriksi tai liian pieniksi, tämän voi korjata **Hoitohistoria** -näkymässä [tässä](#screens-bolus-carbs) kuvatulla tavalla.
 
 
 ## Carb correction - how to delete a Carb entry from Treatments
 
 
-The **Treatments history** screen can be used to correct a faulty carb entry by deleting it. This may be because the user over or underestimated the carb entry:
+**Hoitohistoria** -näkymässä virheellisen hiilihydraattimerkinnän voi korjata poistamalla sen. This may be because the user over or underestimated the carb entry:
 
 ![Deleting a carb entry from Treatments history](../images/treatments_history_delete_carbs.png)
 
 1. Check and remember actual **COB** and **IOB** on the **AAPS** main screen.
-2. Open **Treatments history** (drawer menu → *Treatments history*), tab **Carbs and bolus**. Depending on the pump, the carbs might show together with insulin in one line or as a separate entry (e.g. with Dana RS).
+2. Avaa **Hoitohistoria** (sivuvalikko → *Hoitohistoria*), välilehti **Hiilihydraatit ja bolus**. Depending on the pump, the carbs might show together with insulin in one line or as a separate entry (e.g. with Dana RS).
 3. **Long-press** the faulty carb entry — the list switches to **selection mode** with a checkbox on every line, and the entry is ticked (marked **1** above). Tick any further entries you want to remove as well.
 4. Tap the **🗑 Delete** icon in the top bar (marked **2**) and confirm — the confirmation dialog lists exactly what will be removed.
 5. Make sure carbs are removed successfully by checking **COB** on the **AAPS** main screen again.
 6. Do the same for **IOB** if there is just one line including carbs and insulin.
 7. If carbs are not removed as intended and additional carbs are added as explained in this section, the **COB** entry will be too high and this could lead to **AAPS** delivering too much insulin.
-8. Enter the correct carbs amount through the **Carbs** dialog (**Treatments** → **Carbs**) and set the correct event time.
-9. If there was just one line including carbs and insulin the user should also re-add the amount of insulin. Make sure to set the correct event time and check **IOB** on the main screen after confirming the new entry.
+8. Syötä oikea hiilihydraattimäärä **Hiilihydraatit**-valintaikkunassa (**Hoidot** → **Hiilihydraatit**) ja aseta oikea tapahtuma-aika.
+9. If there was just one line including carbs and insulin the user should also re-add the amount of insulin. Muista asettaa oikea tapahtuma-aika ja tarkistaa **IOB** päänäkymästä, kun olet vahvistanut uuden merkinnän.
 
