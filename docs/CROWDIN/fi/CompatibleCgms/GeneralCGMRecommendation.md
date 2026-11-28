@@ -1,4 +1,4 @@
-# General CGM recommendations
+# Yleisiä CGM-suosituksia
 
 ## CGM hygiene
 
@@ -13,7 +13,7 @@ Whichever CGM system you are using, if you are going to use blood based calibrat
 
 ## Setting sensor (G6)
 
-When setting sensor, it is recommended not to press the inserter too firmly in order to avoid bleeding. The sensor contacts should not come into contact with blood.
+Kun asetat sensoria, asetinta ei kannata painaa liian lujaa, jotta vältät verenvuodon. The sensor contacts should not come into contact with blood.
 
 After setting the sensor, the transmitter can be clicked into the sensor holder. Caution! First click in the square side and then press down the round side.
 
@@ -32,10 +32,10 @@ Often a "Sensor Error" can be corrected by immediate drinking and massage around
 
 ### Jumpy values
 
-You might try to change settings for noise blocking in xDrip (Settings - Inter-App Settings - Noise Blocking) i.e. "Block Very High noise and worse". See also [Smoothing BG data](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+You might try to change settings for noise blocking in xDrip (Settings - Inter-App Settings - Noise Blocking) i.e. "Block Very High noise and worse". Katso myös [Verensokeritietojen tasoitus](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ### Negative Sensor Age
 
 ![Sensor age on the Sensor row of the expanded status panel](../images/main/main_status_row_expanded.png)
 
-The sensor age is shown on the **Sensor** row of the status panel on the main screen (tap the chevron to expand it). A negative age occurs if there is either a double "Sensor Insert" [careportal entry](#aaps-screens-careportal) or a sensor insert with wrong date. Open **Treatments history** (menu ☰), select the **Careportal** tab and delete the wrong entry.
+Sensorin ikä näkyy päänäkymän tilapaneelin **Sensori**-rivillä (laajenna paneeli napauttamalla nuolta). Negatiivinen ikä syntyy, jos [Careportal-merkintöjä](#aaps-screens-careportal) ”Sensorin asetus” on kaksi tai jos sensorin asetusmerkinnän päivämäärä on väärä. Avaa **Hoitohistoria** (valikko ☰), valitse **Careportal**-välilehti ja poista virheellinen merkintä.
