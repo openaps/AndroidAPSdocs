@@ -1,14 +1,14 @@
-# Update with Android Studio
+# 使用 Android Studio 更新
 
 ## 自行构建而非下载
 
-**AAPS** is not available to download, due to regulations concerning medical devices. 构建该应用供自己使用是合法的，但不得将副本提供给他人详情请参阅[常见问题页面](../UsefulLinks/FAQ.md)。
+由于医疗器械相关法规，**AAPS** 不提供下载。构建该应用供自己使用是合法的，但不得将副本提供给他人详情请参阅[常见问题页面](../UsefulLinks/FAQ.md)。
 
 ```{note}
 In case you want to build **AAPS** on a new computer: copy your back-up keystore file to the new computer. 然后按照 [首次构建 **AAPS** 流程](../SettingUpAaps/BuildingAaps.md) 操作，而非本指南。唯一区别在于您可以选择已复制的密钥库文件而无需新建。
 ```
 
-## Overview for updating to a new version of AAPS with Android Studio
+## 使用 Android Studio 更新到 AAPS 新版本的概览
 
 ```{contents} Steps for updating to a new version of AAPS
 :depth: 1
@@ -23,9 +23,9 @@ In case you experience problems, see separate page for [troubleshooting Android 
 
 若忘记操作方法，请参阅[导出与导入设置](ExportImportSettings.md)。
 
-### Check your Android Studio version
+### 检查您的 Android Studio 版本
 
-The minimal version required is described in the [Building Instructions](#Building-APK-recommended-specification-of-computer-for-building-apk-file). If your version is older, please [update Android Studio first](#Building-APK-install-android-studio)!
+所需的最低版本见[构建说明](#Building-APK-recommended-specification-of-computer-for-building-apk-file)。如果您的版本较旧，请[先更新 Android Studio](#Building-APK-install-android-studio)！
 
 (Update-to-new-version-update-your-local-copy)=
 ### Update your local copy
@@ -66,7 +66,7 @@ The minimal version required is described in the [Building Instructions](#Buildi
 
 This check is particularly indicated if you have already built a previous version of **AAPS** on the same computer.
 
-Check in the [Building Instructions](#Building-APK-recommended-specification-of-computer-for-building-apk-file) the required version for JVM, matching the **AAPS** version you are now building. 然后按照[不兼容的 Gradle JVM](#incompatible-gradle-jvm)中的步骤确保当前使用正确版本。
+请在[构建说明](#Building-APK-recommended-specification-of-computer-for-building-apk-file)中查看与您现在要构建的 **AAPS** 版本相符的 JVM 版本要求。然后按照[不兼容的 Gradle JVM](#incompatible-gradle-jvm)中的步骤确保当前使用正确版本。
 
 (Update-to-new-version-build-the-signed-apk)=
 ### 构建签名 APK
@@ -84,7 +84,7 @@ Check in the [Building Instructions](#Building-APK-recommended-specification-of-
 
 See the instructions for [transferring and installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md). Where Google's [Android developer verification](#android-developer-verification) is enforced (from September 2026, depending on your country), install with [ADB](#android-developer-verification-adb) instead of tapping the APK file.
 
-Continue [here](#Update-to-new-version-check-aaps-version-on-phone).
+从[这里](#Update-to-new-version-check-aaps-version-on-phone)继续。
 
 (update-computer-build-troubleshooting)=
 
