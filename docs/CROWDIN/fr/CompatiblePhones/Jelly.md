@@ -14,7 +14,7 @@
 
 **Inconvénients**
 
-* Recommended only for experienced loopers. Some settings are not easy to recognize: you have to know from experience with a big Android AAPS phone how and where things are located. Some AAPS buttons are small and hard to tap: you need a precise touch, not stubby fingers.
+* Recommandé uniquement pour les boucleurs expérimentés. Certains paramètres ne sont pas faciles à reconnaître : il faut savoir, grâce à l'expérience avec un grand téléphone Android AAPS, comment et où les choses se trouvent. Certains boutons d'AAPS sont petits et difficiles à toucher : il faut un toucher précis, pas de gros doigts.
 * Peut uniquement être utilisé comme "téléphone de boucle". Il est préférable d'avoir un smartphone normal dans votre poche. 
 
 ### Optimisation de l'autonomie de la batterie
@@ -43,6 +43,6 @@ N'oubliez pas de désactiver Google Play Protect.
 
 ### Connexion à distance pour l'apk Wear
 
-For certain smart watches, like the Samsung Galaxy, 'Remote connection' under Advanced features in the Galaxy Wearable app must be switched **on** to use the Jelly, **Wear.apk** & **AAPS** remotely via Wi-Fi.
+Pour certaines montres connectées, comme la Samsung Galaxy, l'option « Connexion à distance » dans les Fonctions avancées de l'application Galaxy Wearable doit être **activée** pour utiliser le Jelly, **Wear.apk** & **AAPS** à distance via le Wi-Fi.
 
 ![Galaxy Wearable, Fonctions avancées, Connexion à distance activée](../images/wearos/galaxy_wearable_remote_connection.png)
