@@ -1,31 +1,31 @@
-# AAPS for children
+# AAPS lapsille
 
-**AAPS** can be used successfully with type 1 kids as well. However, there are some things to consider.
+**AAPS**:ää voi käyttää menestyksekkäästi myös tyypin 1 diabetesta sairastavilla lapsilla. Huomioitavia asioita on kuitenkin muutamia.
 
-## Things to consider
+## Huomioitavaa
 
-### Initial Profile
+### Ensimmäinen profiili
 
-Setting the correct [**Profile**](../SettingUpAaps/YourAapsProfile.md) (basal rate, ISF, I:C...) and [insulin type](#Config-Builder-insulin-dia) (DIA) may prove difficult for children with type 1, especially when growth hormones are involved. Take your time to test and ensure that you are happy with your child’s basal, I:C, ISF and DIA. Test them in real life with your kid next to you before starting remote monitoring and remote treatment. Weekends or school holidays might be a good time for that.
+Oikean [**profiilin**](../SettingUpAaps/YourAapsProfile.md) (basaalitaso, ISF, I:C...) ja [insuliinityypin](#Config-Builder-insulin-dia) (DIA) asettaminen voi olla vaikeaa tyypin 1 diabetesta sairastavilla lapsilla, varsinkin kun kasvuhormonit vaikuttavat. Varaa aikaa testaamiseen ja varmista, että olet tyytyväinen lapsesi basaaliin, I:C-suhteeseen, ISF:ään ja DIA:han. Testaa asetukset arjessa lapsesi ollessa vieressäsi ennen kuin aloitat etäseurannan ja etähoidon. Viikonloput tai koulujen lomat voivat olla siihen hyvää aikaa.
 
-### Monitor and adjust your child’s Profile where necessary
+### Seuraa ja säädä lapsesi profiilia tarvittaessa
 
-As the child grows, **Profile** adjustments will be necessary in order to account for your child’s body’s demands and needs. However this issue exists for all type 1 children including those who are on other pumps or injections.
+Lapsen kasvaessa **profiilia** on säädettävä, jotta se vastaa lapsen kehon tarpeita. Sama ongelma koskee kuitenkin kaikkia tyypin 1 diabetesta sairastavia lapsia, myös niitä, jotka käyttävät muita pumppuja tai pistoshoitoa.
 
-### Keeping the phone in range
+### Puhelimen pitäminen kantaman sisällä
 
-Think about how you will keep the child’s phone in range of their pump and **CGM**. This can be challenging with children who are too young to be responsible for a phone. An **AAPS** phone with a good Bluetooth connection range should be selected as well as finding a comfortable way for the child to carry the pump and phone. Many solutions exist, like insulin pump belts that also have space for a phone, or a harness to carry like a backpack.
+Mieti, miten pidät lapsen puhelimen hänen pumppunsa ja **CGM**:n kantaman sisällä. Tämä voi olla haastavaa lapsilla, jotka ovat liian nuoria huolehtimaan puhelimesta itse. Valitse **AAPS**-puhelin, jonka Bluetooth-yhteyden kantama on hyvä, ja keksi lapselle mukava tapa kantaa pumppua ja puhelinta. Ratkaisuja on monia, esimerkiksi insuliinipumppuvyöt, joissa on tilaa myös puhelimelle, tai reppumaisesti kannettavat valjaat.
 
-### How to protect your child’s AAPS from being misused?
+### Miten suojaat lapsesi AAPS:n väärinkäytöltä?
 
-There are several protection settings available in **AAPS** to prevent the child or a stranger from misusing **AAPS**. See [Settings → Protection](#Preferences-protection) to add password or biometric protection to boluses, settings changes, or even **AAPS** itself.
+**AAPS**:ssä on useita suojausasetuksia, joilla voit estää lasta tai vierasta henkilöä käyttämästä **AAPS**:ää väärin. Katso kohdasta [Asetukset → Suojaus](#Preferences-protection), miten lisäät salasana- tai biometrisen suojauksen boluksille, asetusten muutoksille tai jopa koko **AAPS**:lle.
 
-## Remote monitoring and remote control
+## Etäseuranta ja etäohjaus
 
-Remote monitoring is an essential functionality when using **AAPS** for children. See the dedicated section [Remote Monitoring](../RemoteFeatures/RemoteMonitoring.md) to explore possible options.
+Etäseuranta on olennainen toiminto, kun **AAPS**:ää käytetään lapsilla. Katso mahdollisista vaihtoehdoista oma osionsa [Etäseuranta](../RemoteFeatures/RemoteMonitoring.md).
 
-Remote monitoring and treatment can be hugely beneficial for parents of a type 1 child and this is particularly so when the child attends kindergarten and elementary school. But make sure the teachers and educators are aware of your kid's treatment plan.
+Etäseuranta ja etähoito voivat olla erittäin hyödyllisiä tyypin 1 diabetesta sairastavan lapsen vanhemmille, varsinkin kun lapsi on päiväkodissa tai alakoulussa. Varmista kuitenkin, että opettajat ja kasvattajat tuntevat lapsesi hoitosuunnitelman.
 
-Work out how adding in remote control is going to work with/enhance the existing plan. Many parents find it helpful to have a separate line of communication with childcare providers, for example a cheap small teacher "follow" phone.
+Mieti, miten etäohjauksen lisääminen toimii nykyisen suunnitelman kanssa tai parantaa sitä. Monet vanhemmat pitävät hyödyllisenä erillistä yhteyskanavaa lastenhoitajien kanssa, esimerkiksi halpaa pientä ”seuranta”-puhelinta opettajalle.
 
-Examples for school care plans can be found in the [files section of AAPS users](https://www.facebook.com/groups/AndroidAPSUsers/files/) on Facebook. 
+Esimerkkejä koulun hoitosuunnitelmista löydät Facebookista [AAPS-käyttäjäryhmän tiedostoista](https://www.facebook.com/groups/AndroidAPSUsers/files/). 
