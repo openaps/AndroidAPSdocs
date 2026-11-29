@@ -16,7 +16,7 @@
 
 ![Результати глобального пошуку, згруповані за категоріями](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Поки поле порожнє, **AAPS** показує ваші **Нещодавні пошуки**, спочатку найновіші (до десяти). Натисніть один із них, щоб виконати цей пошук знову, або натисніть **✕** в кінці рядка, щоб видалити зі списку лише цей пошук. Пошук додається до списку, коли ви відкриваєте один із його результатів, тому не дописані до кінця слова не зберігаються. Список зберігається лише на цьому телефоні: він не входить в експорт налаштувань і не надсилається в **AAPSClient**.
 
 Очистіть поле кнопкою **✕** або закрийте пошук кнопкою **Назад** пристрою.
 
@@ -75,7 +75,7 @@ While the box is empty, **AAPS** shows your **Recent searches**, newest first (u
 - **Налаштування** → відкриває налаштування **на його місці** (переходить до нього на його екрані).
 - **Документація** → відкриває сторінку у вашому браузері.
 
-Opening settings and protected actions still respects your **[protection](#Preferences-protection)** (PIN/password), exactly as it would if you had navigated there by hand. Після дії з результатом ви можете натиснути **Назад**, щоб повернутися до результатів пошуку.
+Відкриття налаштувань і захищених дій і далі враховує ваш **[захист](#Preferences-protection)** (PIN/пароль) — так само, як якби ви перейшли туди вручну. Після дії з результатом ви можете натиснути **Назад**, щоб повернутися до результатів пошуку.
 
 ---
 
