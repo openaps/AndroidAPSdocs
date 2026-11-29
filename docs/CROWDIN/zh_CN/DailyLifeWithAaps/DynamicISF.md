@@ -16,14 +16,14 @@
 
 要使用**动态 ISF**，**AAPS** 的数据库中需要至少 7 天的用户 **AAPS** 数据。
 
-## What does Dynamic ISF do?
+## 动态 ISF 有什么作用？
 
 **动态 ISF** 根据以下因素动态调整胰岛素敏感系数（**ISF**）：
 
 - 每日胰岛素总剂量（**TDD**）；以及
 - 当前和预测的血糖值。
 
-When using **Dynamic ISF**, the **ISF** values entered in the **Profile** are not used at all anymore, except as a fallback if there is not enough TDD data in **AAPS** database (*i.e.* fresh reinstallation of the app).
+使用**动态 ISF** 时，**配置文件**中输入的 **ISF** 值将完全不再使用，只有当 **AAPS** 数据库中没有足够的 TDD 数据时（*即*刚刚重新安装应用），才会作为备用使用。
 
 **SMB/AMA 示例** - 用户**配置文件**中由用户设定并被 **SMB** 和 **AMA** 使用的静态 **ISF**。
 
@@ -33,11 +33,11 @@ When using **Dynamic ISF**, the **ISF** values entered in the **Profile** are no
 
 ![动态ISF](../images/DynamicISF/DynISF2.png)
 
-红色圆圈标注部分显示：`配置文件 ISF` -> `由 DynISF 计算的 ISF`。 <br/> Tapping on this section shows a dialog with additional information, such as the **ISF** used for the calculator and carbs absorption (see [Other usages of ISF](#dynisf-other-usages-of-isf) below).
+红色圆圈标注部分显示：`配置文件 ISF` -> `由 DynISF 计算的 ISF`。 <br/> 点击此区域会显示一个对话框，其中有更多信息，例如计算器和碳水吸收所使用的 **ISF**（请参阅下文 [ISF 的其他用途](#dynisf-other-usages-of-isf)）。
 
 **DynISF** 值也可以显示在图表中：点击主界面图表下方的**添加图表**，然后选择 **VSENS**（可变敏感度）。它显示为一条白线（上图底部）。
 
-## How is Dynamic ISF calculated?
+## 动态 ISF 是如何计算的？
 
 **动态 ISF** 使用 Chris Wilson 的模型来确定 **ISF**，而不是使用用户在**配置文件**中设置的静态 **ISF** 值。详细解释可参考： [Chris Wilson on Insulin Sensitivity (Correction Factor) with Loop and Learn, 2/6/2022](https://www.youtube.com/watch?v=oL49FhOts3c)。
 
@@ -70,8 +70,8 @@ TDD将使用以下值的组合：
 
 **未来 ISF** 使用相同公式，但可能以 **预测最低 BG** 替代**当前 BG**。[按 oref1 计算的](#aaps-screens-how-predictions-become-a-dosing-decision)**最低预测血糖**，是在整个预测过程中预计血糖会达到的最低值。
 
-* If the current **BG** is above target<br/> **and** if **BG** levels are flat, within +/- 3 mg/dL:<br/>BG is used in the formula as follows: `average(minimum predicted BG, current BG)`.
-* If eventual **BG** is above target and glucose levels are increasing,<br/> **or** eventual **BG** is above current **BG**:<br/>BG is used in the formula as follows: `current BG`.
+* 如果当前**血糖**高于目标<br/> **并且****血糖**水平平稳，在 +/- 3 mg/dL 以内：<br/>公式中按以下方式使用血糖：`average(minimum predicted BG, current BG)`。
+* 如果最终**血糖**高于目标并且血糖正在上升，<br/> **或者**最终**血糖**高于当前**血糖**：<br/>公式中按以下方式使用血糖：`current BG`。
 * 其他情况：<br/>公式中按以下方式使用血糖：`minimum predicted BG`。
 
 下面的截图展示了上述情况，是一个简化的说明。橙色点使用**预测血糖**，紫色点使用**平均值（预测血糖，当前血糖）**，蓝色点使用**当前血糖**。
@@ -111,7 +111,7 @@ TDD将使用以下值的组合：
 
 激活[带百分比的**配置文件切换**](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)时，**调整系数**也会改变。较低的**配置文件百分比**会降低**调整系数**，较高的**配置文件百分比**则会提高它。
 
-For example, if your **Adjustment Factor** is 80%, and **Profile Switch** to 80% is actioned, the resulting **Adjustment Factor** will be `0.8*0.8=0.64`.
+例如，如果您的**调整系数**是 80%，并执行了 80% 的**配置文件切换**，那么得到的**调整系数**将是 `0.8*0.8=0.64`。
 
 这意味着使用 **DynISF** 时，可通过 **配置文件百分比** 手动临时调节敏感度，适用于运动（降低百分比）、疾病（提高百分比）等场景。
 
@@ -133,4 +133,4 @@ For example, if your **Adjustment Factor** is 80%, and **Profile Switch** to 80%
   * 生活方式波动大（饮食或运动不规律）；
   * TDD 或敏感度日间差异显著。
 * **调整系数**的初始值没有精确的设置指南。不过，作为起点：假设您的**配置文件**数值正确，当血糖处于目标范围内且 **BG** 水平平稳时，**DynISF** 值应与您之前**配置文件**中的值大致相同。<br/>如果您发现**动态 ISF** 过于激进，请降低**调整系数**，反之亦然。
-* 尽管 **DynISF** 完全不使用**配置文件 ISF**，但如果您发现您的敏感度与之前存储在**配置文件**中的值相差很大，您应该考虑及时更新配置文件。 This may be useful in case you lose your **AAPS** data (_e.g._ new phone, new **AAPS** version…), as your **Profile ISF** will be used as fallback for the next 7 days.
+* 尽管 **DynISF** 完全不使用**配置文件 ISF**，但如果您发现您的敏感度与之前存储在**配置文件**中的值相差很大，您应该考虑及时更新配置文件。如果您丢失了 **AAPS** 数据（_例如_换了新手机、新的 **AAPS** 版本……），这会很有用，因为在接下来的 7 天中，将使用您**配置文件中的 ISF** 作为备用。
