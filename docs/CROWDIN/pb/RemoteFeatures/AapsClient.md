@@ -38,7 +38,7 @@ Até três apps cliente podem ser instalados lado a lado no mesmo telefone segui
 
 Todos os arquivos prontos estão na lista *Assets* da versão mais recente no [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (clique em *Assets* no final da versão para abrir a lista). Na tabela, *x.y.z* é o número da versão. Escolha o arquivo certo para o seu dispositivo:
 
-| Device                     | Arquivo para baixar                 | Notas                                                                                                                                                                                                      |
+| Dispositivo                | Arquivo para baixar                 | Notas                                                                                                                                                                                                      |
 | -------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Telefone ou tablet Android | `app-aapsclient-release_x.y.z.apk`  | Instale como o app principal: veja [Download e instalação do AAPSClient](#RemoteControl_aapsclient) e [Transferir e instalar o AAPS no seu smartphone](../SettingUpAaps/TransferringAndInstallingAaps.md). |
 | Relógio Wear OS            | `wear-aapsclient-release_x.y.z.apk` | Funciona junto com o app AAPSClient do telefone. Veja [Smartwatch Wear OS](../WearOS/WearOsSmartwatch.md).                                                                                                 |
