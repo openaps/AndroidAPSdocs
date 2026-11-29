@@ -1,17 +1,17 @@
 # Android Auto
 
-**AAPS** is capable of sending you information about your current status as a message, directly into Android Auto in your car.
+**AAPS** יכול לשלוח לכם מידע על המצב הנוכחי שלכם כהודעה ישירות ל-Android Auto במכונית שלכם.
 
-## Requirements
+## דרישות
 
 **AAPS** משתמש בתכונה של Android Auto המאפשרת להעביר הודעות מאפליקציות בטלפון לתצוגה של מערכת השמע במכונית.
 
-That means that:
+משמעות הדבר היא:
 
 * מערכת Android צריכה לאפשר ל-**AAPS** להציג התראות, וגם
 * מכיוון ש-**AAPS** הוא אפליקציה לא רשמית, אפשרו שימוש ב-"unknown sources" (מקורות לא ידועים) ב-Android Auto.
 
-![AAPS CGM data on Android Auto](../images/android_auto_01.png)
+![נתוני CGM של AAPS ב-Android Auto](../images/android_auto_01.png)
 
 (androidauto-check-that-aaps-can-show-notifications)=
 
@@ -39,7 +39,7 @@ That means that:
 
 גשו למכונית וחברו את הטלפון למערכת השמע שלה.
 
-You should now see a screen similar to this screen.
+כעת אתם אמורים לראות מסך דומה למסך זה.
 
 ![הפעלת מצב מפתח](../images/android_auto_05.png)
 
@@ -51,11 +51,11 @@ You should now see a screen similar to this screen.
 
 כעת נפעיל את מצב המפתח בטלפון.
 
-The first screen looks like this. Scroll down to the end of the page.
+המסך הראשון נראה כך. גללו לסוף הדף.
 
 ![הפעלת מצב מפתח](../images/android_auto_07.png)
 
-There you see the version of Android Auto listed. Tap 10 times (in word ten) on the version of Android Auto. באמצעות רצף נסתר זה הפעלתם כעת את מצב המפתח.
+שם מופיעה גרסת Android Auto. לחצו 10 פעמים (במילים: עשר) על גרסת Android Auto. באמצעות רצף נסתר זה הפעלתם כעת את מצב המפתח.
 
 ![הפעלת מצב מפתח](../images/android_auto_08.png)
 
@@ -69,15 +69,15 @@ There you see the version of Android Auto listed. Tap 10 times (in word ten) on 
 
 כעת ניתן לצאת ממצב המפתח אם רוצים. לשם כך, לחצו על תפריט שלוש הנקודות בחלק העליון של המסך.
 
-## Show notifications in car
+## הצגת התראות במכונית
 
 לחצו על **סמל המספר** בחלק התחתון של מסך Android Auto במכונית.
 
-![number icon - Android Auto in car](../images/android_auto_11.png)
+![סמל מספר - Android Auto במכונית](../images/android_auto_11.png)
 
-Your CGM data will be shown as follows:
+נתוני ה-CGM שלכם יוצגו כך:
 
-![AAPS CGM data on Android Auto](../images/android_auto_01.png)
+![נתוני CGM של AAPS ב-Android Auto](../images/android_auto_01.png)
 
 (android-auto-troubleshooting)=
 
