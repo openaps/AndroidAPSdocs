@@ -2,7 +2,7 @@
 
 Autotune插件是OpenAPS Autotune 算法在AAPS中的具体实现。它会分析您最近的 AAPS 历史记录，对基础率、ISF 和碳水系数提出调整建议。
 
-Autotune Plugin is available in AAPS releases since [3.4](#version3400) but is hidden by default.
+Autotune 插件从 [3.4](#version3400) 版本起在 AAPS 中提供，但默认是隐藏的。
 
 (autotune-how-autotune-calculates-adjustments)=
 ## Autotune 如何计算调整值
@@ -27,7 +27,7 @@ Autotune 可以通过三种方式运行：在插件中手动运行一次（如�
 
 在手机 [AAPS 目录](#preferences-maintenance-settings)的 `extra` 子文件夹中创建一个名为 `enable_autotune` 的空文件。
 
-***NOTE: Ensure you check in the AAPS settings where your AAPS Directory is, and that you placed the file in the correct one. Several users have put the file into the wrong folder.***
+***注意：请务必在 AAPS 设置中确认您的 AAPS 目录在哪里，并确认您把文件放在了正确的目录中。有几位用户把文件放到了错误的文件夹中。***
 
 ![启用 Autotune](../images/Autotune/Autotune_0.png)
 
@@ -78,7 +78,7 @@ Autotune 可以通过三种方式运行：在插件中手动运行一次（如�
 
 - 若优化结果可信（输入与输出配置文件间变化百分比偏低），您可依次点击"激活配置文件"按钮，再点击"确认"完成参数生效验证。
 
-  - "Activate profile" will automatically create a new profile "Tuned" in your profile list (**Manage → Profile**).
+  - “激活配置文件”会在您的配置文件列表（**管理 → 配置文件**）中自动创建一个新的配置文件“已调整”（Tuned）。
   - 如果在**管理 → 配置文件**中已经有名为“已调整”（Tuned）的配置文件，那么在激活之前，该配置文件会被计算出的 Autotune 配置文件更新
 
   ![Autotune 激活配置文件](../images/Autotune/Autotune_6.png)
@@ -97,11 +97,11 @@ Autotune 可以通过三种方式运行：在插件中手动运行一次（如�
 
 - 若需将Autotune优化结果替换当前输入配置文件，请点击"更新输入配置文件"按钮，在弹出窗口中点击"确认"完成验证
 
-  - Note: if you click on "Activate profile" after "Update input profile", then you will activate your updated profile and not the default "Tuned" profile.
+  - 注意：如果您在“更新输入配置文件”之后点击“激活配置文件”，那么您激活的是更新后的配置文件，而不是默认的“已调整”（Tuned）配置文件。
 
   ![Autotune 更新输入配置文件](../images/Autotune/Autotune_9.png)
 
-- 若您已更新输入配置文件，原"更新输入配置文件"按钮将替换为"恢复输入配置文件"按钮（参见下方截图说明）。这样您可以马上看到**管理 → 配置文件**中当前的输入配置文件是否已经包含上次运行的结果。 You also have the possibility to recover your input profile without autotune result with this button
+- 若您已更新输入配置文件，原"更新输入配置文件"按钮将替换为"恢复输入配置文件"按钮（参见下方截图说明）。这样您可以马上看到**管理 → 配置文件**中当前的输入配置文件是否已经包含上次运行的结果。您也可以用这个按钮恢复不含 Autotune 结果的输入配置文件
 
   ![Autotune 更新输入配置文件](../images/Autotune/Autotune_10.png)
 
@@ -123,7 +123,7 @@ Autotune 可以通过三种方式运行：在插件中手动运行一次（如�
 - **自动切换配置文件**（默认：关）：参见下方的[通过自动化规则运行Autotune](#autotune-run-autotune-with-an-automation-rule)。若将此设置切换为"开启"状态，系统将自动使用优化配置文件（Tuned profile）更新输入配置文件，并自动激活更新后的配置。
   - **警告：在随后数日内，您必须对未经修改即更新激活的优化配置文件（Tuned profile）进行持续验证，确保其确实能提升闭环系统运行效果。**
 
-- **Categorize UAM as basal** (default Off): This setting is for the users using AAPS without any carbs entered (Full UAM). 当设置为"关闭"时，系统将禁止将未标记餐食（UAM）归类为基础率。
+- **将 UAM 归类为基础率**（默认：关）：此设置适用于使用 AAPS 时完全不输入碳水化合物的用户（完全 UAM）。当设置为"关闭"时，系统将禁止将未标记餐食（UAM）归类为基础率。
   - 注意：若系统在一天内检测到至少1小时的碳水化合物吸收活动，则无论当前设置为"开启"或"关闭"，所有标记为"未标记餐食（UAM）"的数据都将被归类为基础率。
 - **默认调节天数**（默认：5）：您可以用此设置定义默认值。每次在 Autotune 插件中选择新的配置文件时，**数据天数**都会被替换为这个默认值
 - **使用昼夜节律 IC/ISF**（默认：关）：参见下方的[昼夜节律IC或ISF配置文件](#autotune-circadian-ic-or-isf-profile)。
@@ -157,7 +157,7 @@ Autotune 可以通过三种方式运行：在插件中手动运行一次（如�
 
 - 如果点击**数据天数**字段右侧的**眼睛**图标，您会看到日期选择。您可指定每周参与Autotune计算的特定日期（如下图所示示例：已排除周六周日的"工作日"模式将不纳入计算范围）。
   - 如果计入 Autotune 计算的天数少于**数据天数**，那么您会在日期选择器右侧看到将计入多少天（下例中为 10 天）
-  - This setting gives good results only if the number of remaining days is not too small (for example if you Tune a specific profile for week end days with only Sunday and Saturday selected, you should set **Number of days of data** to at least 21 or 28 to have 6 or 8 days included in Autotune calculation)
+  - 只有当剩余天数不太少时，此设置才会得到好的结果（例如，如果您只为周末调整某个配置文件，只选择了周日和周六，那么应将**数据天数**设为至少 21 或 28，这样 Autotune 计算中才会包含 6 或 8 天）
 
   ![Autotune 默认界面](../images/Autotune/Autotune_14b.png)
 
@@ -188,7 +188,7 @@ Autotune 可以通过三种方式运行：在插件中手动运行一次（如�
 
   ![Autotune 默认界面](../images/Autotune/Autotune_17.png)
 
-- Then you can select the **Run Autotune** action (in the **Loop & insulin** group)
+- 然后您可以选择**运行 Autotune**动作（在**闭环 & 胰岛素**组中）
 
   ![Autotune 默认界面](../images/Autotune/Autotune_18.png)
 
@@ -212,7 +212,7 @@ Autotune算法依赖数据库中的历史数据进行计算，因此若您在新
 
 Autotune仅作为辅助工具，使用者需定期核验计算生成的配置文件是否符合临床预期。若存在任何疑问，请修改Autotune设置（如调整计算天数等参数），或者将计算结果复制至本地配置文件，或者使用前手动调整配置文件参数。
 
-务必手动运行Autotune多日以验证结果可靠性后，方可应用调校方案。​ And it's only when you fully trust Autotune results, and when variation becomes tiny between previous profile and calculated profile then you start to use Automation (Never before)
+务必手动运行Autotune多日以验证结果可靠性后，方可应用调校方案。​ 只有当您完全信任 Autotune 结果，并且之前的配置文件和计算出的配置文件之间的变化变得很小时，才开始使用自动化（绝不要提前）
 
 - Autotune的适配性因人而异——**若对计算结果存疑，请停止使用**​
 
