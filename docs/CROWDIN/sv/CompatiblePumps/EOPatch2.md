@@ -37,11 +37,11 @@ Det finns tre inställningar:
 
 ![Inställningar för EOPatch2](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Varningar för låg reservoar
 
 En varning visas när insulinet som är kvar i podden sjunker till den här mängden eller lägre. Du kan ställa in 10 till 50 U, i steg om 5 U. Standardvärdet är 10 U.
 
-### Patch Expiration Reminder
+### Påminnelse om att byta pod
 
 Påminner dig om hur lång tid det är kvar innan den aktuella podden går ut. Du kan ställa in 1 till 24 timmar, i steg om 1 timme. Standardvärdet är 4 timmar.
 
