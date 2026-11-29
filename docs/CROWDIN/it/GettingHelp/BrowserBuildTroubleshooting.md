@@ -1,6 +1,6 @@
 (aaps-ci-troubleshooting)=
 
-# Browser build: troubleshooting
+# Build da browser: risoluzione problemi
 
 ```{note}
 Questa pagina raccoglie consigli per risolvere i problemi della [Build da browser](../SettingUpAaps/BrowserBuild.md).
@@ -26,8 +26,8 @@ Hai già questo repository, per esempio da un tentativo precedente. Chiudi la sc
 
 ![Nessun utente GitHub](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
-- **"No GitHub user with this name"** in step 1: type your GitHub username, as shown in your GitHub profile, not your e-mail.
-- **No "Build AAPS" or "Run workflow" button, or the repository is empty**: the repository was not created from the template. Delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-step1) again with the **Create my private repository** button.
+- **"Nessun utente GitHub con questo nome"** nel passo 1: scrivi il tuo nome utente GitHub, come appare nel tuo profilo GitHub, non la tua e-mail.
+- **Manca il pulsante "Build AAPS" o "Run workflow", oppure il repository è vuoto**: il repository non è stato creato dal template. Cancellalo (**Settings** → in fondo alla pagina → **Delete this repository**) e rifai il [passo 1](#aaps-builder-step1) con il pulsante **Crea il mio repository privato**.
 
 ### Passo 3: il secret
 
@@ -82,66 +82,66 @@ Subito dopo la creazione del repository, GitHub potrebbe non aver ancora letto i
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
-- **"Secret KEYSTORE_SET is missing"**: do step 3 of the setup page.
-- **The build stops with "This repository is PUBLIC"**: in your repository, open **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**, then build again.
+- **"Secret KEYSTORE_SET is missing"**: fai il passo 3 della pagina di configurazione.
+- **La build si ferma con "This repository is PUBLIC"**: nel tuo repository apri **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**, poi rifai la build.
 - **"Version … does not exist"**: si possono creare solo le versioni rilasciate di **AAPS**, quelle nella [pagina dei tag](https://github.com/nightscout/AndroidAPS/tags) di nightscout/AndroidAPS, come `3.3.2.0`. Il nome di un branch come `dev` non funziona. Usa `latest`, oppure scrivi un tag esattamente come è nell'elenco.
-- **"Variant … is not supported"**: your workflow file is an older version. Sostituiscilo come spiegato in [Aggiornare AAPS](#aaps-builder-updates).
-- **"The secret is too short"**, **"The secret is not a valid code"** or **"The secret does not contain a keystore"**: the wrong text was pasted into the secret, often the word `KEYSTORE_SET` itself, or only part of the code. In your repository, open **Settings** → **Secrets and variables** → **Actions**, edit `KEYSTORE_SET` and paste the long code from **Copy secret** again (redo step 2 of the setup page first if you closed it).
-- **"Keystore, password or alias is wrong"**: check your keystore's password and alias, then redo steps 2 and 3 of the setup page.
-- **"Google Drive access has expired or was revoked"**: redo [step 6](#aaps-builder-google-drive) and update the `GDRIVE_OAUTH2` secret.
-- **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
+- **"Variant … is not supported"**: il tuo file workflow è una versione vecchia. Sostituiscilo come spiegato in [Aggiornare AAPS](#aaps-builder-updates).
+- **"Il secret è troppo corto"**, **"Il secret non è un codice valido"** o **"Il secret non contiene un keystore"**: nel secret è stato incollato il testo sbagliato, spesso la parola `KEYSTORE_SET` stessa, oppure solo una parte del codice. Nel tuo repository apri **Settings** → **Secrets and variables** → **Actions**, modifica `KEYSTORE_SET` e incolla di nuovo il lungo codice di **Copia secret** (prima rifai il passo 2 della pagina di configurazione, se l'hai chiusa).
+- **"Keystore, password or alias is wrong"**: controlla la password e l'alias del tuo keystore, poi rifai i passi 2 e 3 della pagina di configurazione.
+- **"Google Drive access has expired or was revoked"**: rifai il [passo 6](#aaps-builder-google-drive) e aggiorna il secret `GDRIVE_OAUTH2`.
+- **"Process completed with exit code 1" e una riga rossa con solo un link a `services.gradle.org`**, dopo meno di un minuto: la build non è riuscita a scaricare Gradle, uno strumento che le serve per compilare l'app. Il sito di Gradle non rispondeva. Il tuo repository e le tue impostazioni sono a posto. Aspetta mezz'ora, poi [avvia di nuovo la build](#aaps-ci-rerun).
 - **Un altro errore**: [leggi il log della build](#aaps-ci-read-the-logs), poi [avvia di nuovo la build](#aaps-ci-rerun). Se non riesce di nuovo nello stesso modo, chiedi aiuto indicando il nome del passaggio non riuscito e le righe di errore. Non condividere mai il contenuto dei tuoi secret.
 
 ### Passo 5: l'app
 
-- **Nessun link Download, oppure si è aperta l'app GitHub**: l'app GitHub non può scaricare le build. Apri la build in Chrome come spiegato nel [passo 5](#aaps-builder-step5). To stop GitHub links opening in the app: Android **Settings** → **Apps** → **GitHub** → **Open by default** → turn off **Open supported links**.
+- **Nessun link Download, oppure si è aperta l'app GitHub**: l'app GitHub non può scaricare le build. Apri la build in Chrome come spiegato nel [passo 5](#aaps-builder-step5). Per non far aprire i link di GitHub nell'app: **Impostazioni** di Android → **App** → **GitHub** → **Apri per impostazione predefinita** → disattiva **Apri link supportati**.
 
-## AAPS-CI Troubleshooting
+## Risoluzione problemi di AAPS-CI
 
 (aaps-ci-read-the-logs)=
-### First: find out what went wrong
+### Prima di tutto: capire cosa è andato storto
 
-Quando una build fallisce, GitHub conserva un log di ogni passo. Il log ti dice quale passo è fallito e perché. Read it before you try anything else: the error message is what you look for on this page, and what helpers will ask for.
+Quando una build fallisce, GitHub conserva un log di ogni passo. Il log ti dice quale passo è fallito e perché. Leggilo prima di fare altro: il messaggio di errore è ciò che cerchi in questa pagina e ciò che ti chiederanno le persone che ti aiutano.
 
-1. In your GitHub copy of AndroidAPS, open **Actions**. Una build fallita ha una croce rossa. Tocca il suo nome.
+1. Nella tua copia di AndroidAPS su GitHub apri **Actions**. Una build fallita ha una croce rossa. Tocca il suo nome.
 
-   ![Failed run in the Actions list](../images/Building-the-App/CI/aaps_ci_logs_1_runs.png)
+   ![Esecuzione fallita nell'elenco di Actions](../images/Building-the-App/CI/aaps_ci_logs_1_runs.png)
 
-2. The run summary shows **Failure** and, below, the job that failed (**Build AAPS**, with a red cross).
+2. Il riepilogo dell'esecuzione mostra **Failure** e, sotto, il job fallito (**Build AAPS**, con una croce rossa).
 
    ![Riepilogo dell'esecuzione](../images/Building-the-App/CI/aaps_ci_logs_2_summary.png)
 
-3. Scroll down to **Annotations** and tap the red **Build AAPS** line.
+3. Scorri fino a **Annotations** e tocca la riga rossa **Build AAPS**.
 
    ![Annotations](../images/Building-the-App/CI/aaps_ci_logs_3_annotations.png)
 
-4. Si apre il job. Steps with a grey tick worked. Il passo con la croce rossa è quello fallito: GitHub lo apre per te. The steps after it were skipped (grey circle).
+4. Si apre il job. I passi con la spunta grigia sono riusciti. Il passo con la croce rossa è quello fallito: GitHub lo apre per te. I passi dopo di lui sono stati saltati (cerchio grigio).
 
    ![Passi del job](../images/Building-the-App/CI/aaps_ci_logs_4_job.png)
 
-5. Leggi le righe subito sopra `Error: Process completed with exit code 1.`: spiegano il problema. In this example, the step **Retrieving Google Drive access token** failed with `invalid_grant` and `Token has been expired or revoked.`, see [Google Refresh Token Expired](#aaps-ci-google-token-expired).
+5. Leggi le righe subito sopra `Error: Process completed with exit code 1.`: spiegano il problema. In questo esempio il passo **Retrieving Google Drive access token** è fallito con `invalid_grant` e `Token has been expired or revoked.`, vedi [Il refresh token di Google è scaduto](#aaps-ci-google-token-expired).
 
    ![Errore nel log](../images/Building-the-App/CI/aaps_ci_logs_5_error.png)
 
 ```{tip}
-Chiedi aiuto? Share the name of the failed step and the error lines (a screenshot like the one above is fine). Non condividere mai il contenuto dei tuoi secret.
+Chiedi aiuto? Condividi il nome del passo fallito e le righe di errore (va bene anche uno screenshot come quello sopra). Non condividere mai il contenuto dei tuoi secret.
 ```
 
 (aaps-ci-update-secret)=
 #### Aggiornare un secret
 
-Many fixes mean replacing the value of a secret. In your GitHub copy of AndroidAPS, go to **Settings** → **Secrets and variables** → **Actions** and tap the pencil next to the secret.
+Molte soluzioni consistono nel sostituire il valore di un secret. Nella tua copia di AndroidAPS su GitHub vai su **Settings** → **Secrets and variables** → **Actions** e tocca la matita accanto al secret.
 
-![Secrets list](../images/Building-the-App/CI/aaps_ci_secret_update_1.png)
+![Elenco dei secret](../images/Building-the-App/CI/aaps_ci_secret_update_1.png)
 
 Inserisci o incolla il nuovo valore e tocca **Update secret**. GitHub non mostra mai il vecchio valore: il campo è sempre vuoto.
 
 ![Update secret](../images/Building-the-App/CI/aaps_ci_secret_update_2.png)
 
 (aaps-ci-rerun)=
-#### Run the build again after a fix
+#### Rilanciare la build dopo una correzione
 
-Once you have fixed the cause, you do not need to start from scratch: open the failed run, tap **...** (top right), then **Re-run failed jobs**.
+Dopo aver risolto la causa non devi ricominciare da capo: apri l'esecuzione fallita, tocca **...** (in alto a destra), poi **Re-run failed jobs**.
 
 ![Menu Re-run](../images/Building-the-App/CI/aaps_ci_rerun_1.png)
 
@@ -151,64 +151,64 @@ Tocca **Re-run jobs**. Puoi anche avviare una nuova build da **Run workflow**, c
 
 (aaps-ci-preparation-web)=
 ### Pagina web aaps-ci-preparation
-  - The preparation page is displayed by a temporary local server (for example Simple Web Server on a computer), which also receives the Google refresh token.
+  - La pagina di preparazione viene mostrata da un server locale temporaneo (per esempio Simple Web Server su un computer), che riceve anche il refresh token di Google.
   - Se vedi la schermata qui sotto, il server locale si è fermato o non è raggiungibile.
-  - Close the preparation page, check that the local server is running, then reopen aaps-ci-preparation.html the same way as in Step 2 and complete the remaining steps. This is needed in particular when creating the initial Google connection during setup.
+  - Chiudi la pagina di preparazione, controlla che il server locale sia in esecuzione, poi riapri aaps-ci-preparation.html come nel Passo 2 e completa i passi rimanenti. Serve soprattutto quando crei la prima connessione con Google durante la configurazione.
 
   ![aaps_ci_html_not_found](../images/Building-the-App/CI/aaps_ci_html_not_found.png)
 
 (aaps-ci-google-token-expired)=
-### Google Refresh Token Expired
-  - Google OAuth2 refresh tokens will expire if not used for 6 months, and may also become invalid under other conditions (e.g., you have changed your Google account password, or manually revoked access). For more details, see the [Google OAuth2 documentation](https://developers.google.com/identity/protocols/oauth2).
-  - In the [build log](#aaps-ci-read-the-logs), the step **Retrieving Google Drive access token** fails with `invalid_grant` and `Token has been expired or revoked.`:
+### Il refresh token di Google è scaduto
+  - I refresh token OAuth2 di Google scadono se non vengono usati per 6 mesi. Possono diventare non validi anche in altri casi (per esempio se hai cambiato la password del tuo account Google o hai revocato l'accesso a mano). Per maggiori dettagli, consulta la [documentazione OAuth2 di Google](https://developers.google.com/identity/protocols/oauth2).
+  - Nel [log della build](#aaps-ci-read-the-logs) il passo **Retrieving Google Drive access token** fallisce con `invalid_grant` e `Token has been expired or revoked.`:
 
   ![aaps_ci_token_expired](../images/Building-the-App/CI/aaps_ci_token_expired.png)
 
-  - If your build fails due to an expired or revoked Google refresh token, you will need to redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps to obtain a new `GDRIVE_OAUTH2` token, [update the secret](#aaps-ci-update-secret) in your GitHub repository, then [re-run the build](#aaps-ci-rerun).
-  - If the authorization fails again, or Google does not ask for your consent anymore, remove the existing AAPS access from your Google Account first, see [below](#aaps-ci-google-remove-access).
+  - Se la build fallisce perché il refresh token di Google è scaduto o revocato, devi rifare i passi di [Google Drive Auth](#aaps-ci-google-drive-auth) per ottenere un nuovo token `GDRIVE_OAUTH2`, [aggiornare il secret](#aaps-ci-update-secret) nel tuo repository GitHub e poi [rilanciare la build](#aaps-ci-rerun).
+  - Se l'autorizzazione fallisce di nuovo, o Google non ti chiede più il consenso, rimuovi prima l'accesso esistente di AAPS dal tuo account Google, vedi [qui sotto](#aaps-ci-google-remove-access).
 
 (aaps-ci-google-remove-access)=
-### Remove AAPS Access From Your Google Account And Restart The Authorization
-  - If the Google Drive authorization keeps failing, or you want to start again from a clean state, first remove the access you previously gave to AAPS, then redo the authorization.
-  - On your phone, open [https://myaccount.google.com](https://myaccount.google.com), tap **Security**, scroll down to **Your connections to third-party apps & services** and open the list of linked apps. You can also go directly to [https://myaccount.google.com/connections](https://myaccount.google.com/connections).
-  - Tap **AAPS** in the list.
+### Rimuovere l'accesso di AAPS dal tuo account Google e ripartire con l'autorizzazione
+  - Se l'autorizzazione di Google Drive continua a fallire, o vuoi ripartire da zero, rimuovi prima l'accesso che avevi dato ad AAPS, poi rifai l'autorizzazione.
+  - Sul telefono apri [https://myaccount.google.com](https://myaccount.google.com), tocca **Security**, scorri fino a **Your connections to third-party apps & services** e apri l'elenco delle app collegate. Puoi anche andare direttamente a [https://myaccount.google.com/connections](https://myaccount.google.com/connections).
+  - Tocca **AAPS** nell'elenco.
 
   ![aaps_ci_google_access_1](../images/Building-the-App/CI/aaps_ci_google_access_1.png)
 
-  - La pagina mostra l'accesso che hai dato ad AAPS (i file di Google Drive usati con l'app). Tap **Delete all** to remove the connection, or tap **See details** to review it first.
+  - La pagina mostra l'accesso che hai dato ad AAPS (i file di Google Drive usati con l'app). Tocca **Delete all** per rimuovere la connessione, oppure **See details** per controllarla prima.
 
   ![aaps_ci_google_access_2](../images/Building-the-App/CI/aaps_ci_google_access_2.png)
 
-  - On the details page, tap **Remove all access**.
+  - Nella pagina dei dettagli tocca **Remove all access**.
 
   ![aaps_ci_google_access_3](../images/Building-the-App/CI/aaps_ci_google_access_3.png)
 
-  - Tap **Confirm**.
+  - Tocca **Confirm**.
 
   ![aaps_ci_google_access_4](../images/Building-the-App/CI/aaps_ci_google_access_4_confirm.png)
 
-  - Google conferma che AAPS non ha più accesso. AAPS no longer appears in the list of linked apps.
+  - Google conferma che AAPS non ha più accesso. AAPS non compare più nell'elenco delle app collegate.
 
   ![aaps_ci_google_access_5](../images/Building-the-App/CI/aaps_ci_google_access_5_removed.png)
 
-  - Now restart the authorization cleanly: close **both** the preparation page and the file manager app, reopen aaps-ci-preparation.html from the file manager and redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps. Google will ask you to grant access again and the page will provide a new `GDRIVE_OAUTH2` token.
-  - [Update the `GDRIVE_OAUTH2` secret](#aaps-ci-update-secret) in your GitHub repository with the new token, then [re-run the build](#aaps-ci-rerun).
+  - Ora riparti con un'autorizzazione pulita: chiudi **sia** la pagina di preparazione sia l'app di gestione file, riapri aaps-ci-preparation.html dalla gestione file e rifai i passi di [Google Drive Auth](#aaps-ci-google-drive-auth). Google ti chiederà di nuovo l'accesso e la pagina ti darà un nuovo token `GDRIVE_OAUTH2`.
+  - [Aggiorna il secret `GDRIVE_OAUTH2`](#aaps-ci-update-secret) nel tuo repository GitHub con il nuovo token, poi [rilancia la build](#aaps-ci-rerun).
 
 (aaps-ci-disable-software)=
 ### Disattivare i software che possono disturbare la verifica OAuth
   - Prima di provare a ottenere la chiave OAuth, disattiva sul telefono ogni VPN o app di sicurezza (firewall, antimalware, ...).
 
 (aaps-ci-actions-permission)=
-### Check GitHub Actions Permission Settings
-  - Make sure GitHub Actions policies are set to “Allow all actions and reusable workflows” (Settings → Actions → General). Se lo cambi, premi **Save** sotto le opzioni.
+### Controllare i permessi di GitHub Actions
+  - Controlla che le regole di GitHub Actions siano su “Allow all actions and reusable workflows” (Settings → Actions → General). Se lo cambi, premi **Save** sotto le opzioni.
 
   ![aaps_ci_actions_permission](../images/Building-the-App/CI/aaps-ci-actions-permission.png)
 
 `actions/checkout@v4` and `actions/setup-java@v4` are not allowed to be used in `xxxxx/AndroidAPS`. Actions in this workflow must be: within a repository owned by `xxxxx`
 
 (aaps-ci-workflow-permissions)=
-### Check GitHub Workflow Permissions Settings
-  - If the build fails immediately with an "Invalid workflow file" error similar to the one below, the default workflow permissions of your repository are too restrictive:
+### Controllare i permessi dei workflow di GitHub
+  - Se la build fallisce subito con un errore "Invalid workflow file" simile a quello qui sotto, i permessi predefiniti dei workflow del tuo repository sono troppo restrittivi:
 
 ```
 Invalid workflow file
@@ -217,19 +217,19 @@ Error calling workflow 'xxxxx/AndroidAPS/.github/workflows/cleanup-workflow-runs
 The nested job 'cleanup' is requesting 'actions: write', but is only allowed 'actions: none'.
 ```
 
-  - Make sure Workflow permissions are set to “Read and write permissions” (Settings → Actions → General → Workflow permissions), then save and re-run the build workflow.
+  - Controlla che i permessi dei workflow siano su “Read and write permissions” (Settings → Actions → General → Workflow permissions), poi salva e riavvia il workflow di build.
 
   ![aaps_ci_workflow_permissions](../images/Building-the-App/CI/aaps-ci-workflow-permissions.jpg)
 
 (aaps-ci-password-special-characters)=
-### Build Fails Checking The Keystore Password
-  - In the [build log](#aaps-ci-read-the-logs), the step **Validating keystore, alias and password** fails with `Either KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, or KEY_ALIAS is incorrect`, followed by `Keystore was tampered with, or password was incorrect`. The build stops there: the keystore and passwords are checked before AAPS is built.
+### La build fallisce al controllo della password del keystore
+  - Nel [log della build](#aaps-ci-read-the-logs) il passo **Validating keystore, alias and password** fallisce con `Either KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, or KEY_ALIAS is incorrect`, seguito da `Keystore was tampered with, or password was incorrect`. La build si ferma lì: keystore e password vengono controllati prima di creare AAPS.
 
-  ![Wrong keystore password in the build log](../images/Building-the-App/CI/aaps_ci_password_wrong.png)
+  ![Password del keystore errata nel log della build](../images/Building-the-App/CI/aaps_ci_password_wrong.png)
 
-  - The build workflow keeps every character of your passwords intact. Enter `KEYSTORE_PASSWORD` and `KEY_PASSWORD` exactly as they are, without adding a backslash or any other escape character. If you added backslashes, [update the secrets](#aaps-ci-update-secret) with the password exactly as it is. The example below is wrong: the password is `Example2026`, the backslash was added.
+  - Il workflow di build mantiene intatto ogni carattere delle tue password. Inserisci `KEYSTORE_PASSWORD` e `KEY_PASSWORD` esattamente come sono, senza aggiungere backslash o altri caratteri di escape. Se hai aggiunto dei backslash, [aggiorna i secret](#aaps-ci-update-secret) con la password esattamente com'è. L'esempio qui sotto è sbagliato: la password è `Example2026`, il backslash è stato aggiunto.
 
-  ![Password entered with an added backslash](../images/Building-the-App/CI/aaps_ci_password_escaped.png)
+  ![Password inserita con un backslash aggiunto](../images/Building-the-App/CI/aaps_ci_password_escaped.png)
 
-  - If the build still fails when signing the APK although your password is correct, and the password contains `$`, a backtick, `"` or `\`, the workflow file in your fork is older than September 2026 and still parses these characters. [Sync your fork](#Update-to-new-version-update-your-repo) with the latest dev, then re-run the build workflow.
-  - The vertical bar `|` is a special case. The preparation page of [Option 1](#aaps-ci-option1) combines the keystore, passwords and alias into one `KEYSTORE_SET` secret separated by `|`, and the workflow splits it on that character. La password generata dalla pagina di preparazione contiene solo lettere e cifre, quindi con l'Opzione 1 questo non può succedere. Può succedere solo se hai creato tu un secret `KEYSTORE_SET` con una password che contiene `|`. In that case, delete `KEYSTORE_SET` and enter the separate secrets of [Option 2](#aaps-ci-option2) instead.
+  - Se la build fallisce ancora durante la firma dell'APK anche se la password è corretta, e la password contiene `$`, un apice inverso (backtick), `"` o `\`, il file workflow nel tuo fork è precedente a settembre 2026 e interpreta ancora questi caratteri. [Sincronizza il tuo fork](#Update-to-new-version-update-your-repo) con l'ultimo dev, poi rilancia il workflow di build.
+  - La barra verticale `|` è un caso particolare. La pagina di preparazione dell'[Opzione 1](#aaps-ci-option1) unisce keystore, password e alias in un unico secret `KEYSTORE_SET`, separati da `|`, e il workflow lo divide in base a quel carattere. La password generata dalla pagina di preparazione contiene solo lettere e cifre, quindi con l'Opzione 1 questo non può succedere. Può succedere solo se hai creato tu un secret `KEYSTORE_SET` con una password che contiene `|`. In quel caso cancella `KEYSTORE_SET` e inserisci invece i secret separati dell'[Opzione 2](#aaps-ci-option2).
