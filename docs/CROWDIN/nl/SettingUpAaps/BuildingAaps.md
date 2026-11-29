@@ -12,7 +12,7 @@ Er zijn drie manieren om de AAPS-app te bouwen:
 
 ### Bouwen in de browser (aanbevolen)
 
-You can build the app in a web browser using GitHub Actions. Op een Android-telefoon helpt de setup-pagina van [AAPS Builder](#aaps-builder) je stap voor stap, en je start elke build zelf. Op een computer of een iPhone kun je ook bouwen met een fork en de app opslaan in je Google Drive.
+Je kunt de app in een webbrowser bouwen met GitHub Actions. Op een Android-telefoon helpt de setup-pagina van [AAPS Builder](#aaps-builder) je stap voor stap, en je start elke build zelf. Op een computer of een iPhone kun je ook bouwen met een fork en de app opslaan in je Google Drive.
 
 **[Volg deze instructies.](./BrowserBuild.md)**
 
