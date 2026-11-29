@@ -2,7 +2,7 @@
 
 # Su Bluetooth susijusios problemos
 
-Kai kuriems naudotojams nepavyksta aktyvuoti Omnipod DASH, kyla Medtrum Nano ryšio problemų ar kitų su Bluetooth susijusių Pod klaidų. Many of these issues can be traced to one of the following issues.
+Kai kuriems naudotojams nepavyksta aktyvuoti Omnipod DASH, kyla Medtrum Nano ryšio problemų ar kitų su Bluetooth susijusių Pod klaidų. Daugelio šių problemų priežastis gali būti viena iš toliau nurodytų.
 
 Kai kurios šių problemų tikriausiai aktualios ir kitoms Bluetooth insulino pompoms. Žinoma, kad Medtrum Nano, kaip ir Omnipod DASH, turi problemų dėl leidimo „Nearby devices“ (netoliese esantys įrenginiai).
 
@@ -84,7 +84,7 @@ Atlikite šiuos veiksmus, kad atšauktumėte leidimą „Nearby device“ visoms
 
 4. Browse the list of apps and press on the app you wish to revoke **Nearby devices** permissions for.
 
-   In this guide **Android Auto (1)** is the app we will revoke the permission on.
+   Šiame vadove leidimas atšaukiamas programėlei **Android Auto (1)**.
 
    Kad daugiau Pod netaptų nebetinkami naudoti, iš pradžių visiems patariame atšaukti šį leidimą visoms programėlėms, išskyrus **AAPS**.
 
@@ -107,17 +107,17 @@ Jei nežinote, kuri programėlė sukelia problemą, atšaukite leidimą visoms (
 
 2. Browse the list of apps and press on the app you wish to allow **Nearby devices** permissions for.
 
-   In this guide **Android Auto (1)** is the app we will allow the permission on.
+   Šiame vadove leidimas suteikiamas programėlei **Android Auto (1)**.
 
-   You will notice that **Android Auto (1)** is missing in the app list after the permission is revoked. This is because the **Android Auto** app is a **System app** and by default system apps are hidden.
+   Atšaukus leidimą pastebėsite, kad **Android Auto (1)** programėlių sąraše nebėra. Taip yra todėl, kad **Android Auto** yra **sistemos programėlė**, o sistemos programėlės pagal numatytuosius nustatymus yra paslėptos.
 
    ![android_auto_nearby_dev_missing](../images/android_16/android_auto_nearby_dev_missing.png)
 
-3. To show hidden system apps press the **three-dot menu (⋮) (1)** in the top right corner, then press **"Show system" (2)**. You should now be able to see the hidden system app in the list **Android Auto (3)**.
+3. To show hidden system apps press the **three-dot menu (⋮) (1)** in the top right corner, then press **"Show system" (2)**. Dabar sąraše turėtumėte matyti paslėptą sistemos programėlę **Android Auto (3)**.
 
 ```{admonition} Find your app
 :class: tip
-If an app is revoked you will need to scroll down until you see the list of revoked apps lower down in the list.
+Jei programėlei leidimas atšauktas, slinkite žemyn, kol žemiau sąraše pamatysite programėles, kurioms leidimas atšauktas.
 ```
 
    ![android_auto_nearby_dev_missing_hamburger](../images/android_16/android_auto_nearby_dev_missing_hamburger.png) ![android_auto_nearby_show_system](../images/android_16/android_auto_nearby_show_system.png) ![android_nearby_dev_system](../images/android_16/android_nearby_dev_system.png)
@@ -130,7 +130,7 @@ If an app is revoked you will need to scroll down until you see the list of revo
 
 ## Android 15: dažnos Bluetooth ryšio problemos
 
-Atnaujinus Android arba pradėjus naudoti naujesnį telefoną, **AAPS** dažnai praranda Bluetooth ryšį su pompa. The problem disappears temporarily when restarting the phone. Jei naudojate **Omnipod DASH**, o telefone veikia Android 15, įjungus nustatymą **Bluetooth susiejimas** gali pagerėti Bluetooth ryšio stabilumas. To turn it on:
+Atnaujinus Android arba pradėjus naudoti naujesnį telefoną, **AAPS** dažnai praranda Bluetooth ryšį su pompa. Paleidus telefoną iš naujo, problema laikinai išnyksta. Jei naudojate **Omnipod DASH**, o telefone veikia Android 15, įjungus nustatymą **Bluetooth susiejimas** gali pagerėti Bluetooth ryšio stabilumas. Kaip jį įjungti:
 
 ```{admonition} Android 16
 :class: warning
@@ -139,12 +139,12 @@ Parinktį **Bluetooth susiejimas** įjunkite tik Android 15 sistemoje ir tik jei
 
 1. Atidarykite [DASH nustatymus](#omnipod-dash-settings): atverkite DASH pompos ekraną per **Valdymas** > **Pompa** ir viršutiniame dešiniajame kampe paspauskite **Nustatymai** (krumpliaračio) piktogramą.
 
-   ![The DASH pump screen](../images/v4/Pumps/dash_pump_screen.png)
+   ![DASH pompos ekranas](../images/v4/Pumps/dash_pump_screen.png)
 
-2. Open the **Advanced Settings** section and turn on **Bluetooth bonding**.
+2. Atidarykite skiltį **Papildomi nustatymai** ir įjunkite **Bluetooth susiejimas**.
 
-   ![Bluetooth bonding in the Advanced Settings section](../images/v4/Pumps/dash_settings_advanced.png)
+   ![Bluetooth susiejimas skyriuje „Papildomi nustatymai“](../images/v4/Pumps/dash_settings_advanced.png)
 
-3. If the phone shows a pairing request, accept it.
+3. Jei telefone pasirodo susiejimo prašymas, patvirtinkite jį.
 
 4. Restart your phone.
