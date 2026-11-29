@@ -159,7 +159,7 @@ Tai reiškia, kad **6 mokymo etape**, jei jutiklio gliukozės reikšmės krinta,
 - Po hipoglikemijos gydymo laikinai galite matyti gliukozės šuolius, nes atšokimo metu bazės padidinti negalima.
 
 (objectives-objective7)=
-## Objective 7: Tuning the closed loop, raising maxIOB above 0 and gradually lowering BG targets
+## 7 mokymo etapas: uždaro ciklo derinimas, maxIOB didinimas virš 0 ir laipsniškas KG tikslų mažinimas
 
 Kad atliktumėte **7 mokymo etapą**, turite uždaryti ciklą ir padidinti [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over). **6 mokymo etape** **maxIOB** buvo automatiškai nustatytas lygus nuliui dėl režimo Stabdymas esant žemai glikemijai. Dabar taip nebėra. **AAPS** pradės naudoti jūsų nustatytą maxIOB reikšmę aukštoms gliukozės reikšmėms koreguoti. [Paprastuoju režimu](#preferences-simple-mode) **AAPS** maxIOB nustato automatiškai, ir jums nereikia jo keisti.
 
