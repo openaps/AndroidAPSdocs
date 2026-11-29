@@ -30,7 +30,7 @@
 
 要记录您对硬件设置的测试，请填写此[表格](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform)。填写表单数据后，表格每 5 分钟自动更新一次。
 
-Any problems with the spreadsheet, please contact its maintainer, *@theodoor5137*, on Discord, or see the page on [how to get help](../GettingHelp/WhereCanIGetHelp.md).
+如果表格有任何问题，请在 Discord 上联系表格维护者 *@theodoor5137*，或参阅[如何获得帮助](../GettingHelp/WhereCanIGetHelp.md)页面。
 
 ## 我没找到我的手机。
 
