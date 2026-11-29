@@ -1,19 +1,19 @@
 (aaps-ci-option2)=
 
-# Option 2 – Upload your existing keystore
+# Vaihtoehto 2 – Lataa nykyinen keystoresi
 
 ```{note}
-This is part of [Step 2 – Create your signing keystore](BrowserBuildKeystore.md) of the [Browser build](BrowserBuild.md). Make sure you have read the [Option 1 vs Option 2 decision](#aaps-ci-preparation).
+Tämä on osa [selainrakennuksen](BrowserBuild.md) [vaihetta 2 – Luo allekirjoitus-keystore](BrowserBuildKeystore.md). Varmista, että olet lukenut [valinnan vaihtoehdon 1 ja vaihtoehdon 2 välillä](#aaps-ci-preparation).
 ```
 
-Option 2 reuses the JKS you already created on a previous build of AAPS from a computer in Android Studio. It is suitable for users who already have a JKS and know the JKS password and alias.
+Vaihtoehto 2 käyttää uudelleen JKS-tiedostoa, jonka loit jo aiemmassa AAPS:n rakentamisessa tietokoneella Android Studiolla. Se sopii käyttäjille, joilla on jo JKS-tiedosto ja jotka tietävät sen salasanan ja aliaksen.
 
-For `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD`, enter your actual password and alias in GitHub – those from Android Studio, see below where you used them.
+Kirjoita GitHubiin kohtiin `KEYSTORE_PASSWORD`, `KEY_ALIAS` ja `KEY_PASSWORD` todellinen salasanasi ja aliaksesi – ne, joita käytit Android Studiossa (katso alta, missä käytit niitä).
 
 ```{warning}
-**Passwords with special characters.** Enter your passwords exactly as they are. Do not add a backslash or any other escape character: the build workflow keeps every character intact, and an added backslash becomes part of the password.
+**Salasanat, joissa on erikoismerkkejä.** Kirjoita salasanat täsmälleen sellaisinaan. Älä lisää kenoviivaa tai muuta escape-merkkiä: build-työnkulku säilyttää jokaisen merkin sellaisenaan, ja lisätystä kenoviivasta tulee osa salasanaa.
 
-If the build still fails at the signing step and your password contains `$`, a backtick, `"` or `\`, the workflow file in your fork is outdated. [Sync your fork](#Update-to-new-version-update-your-repo) with the latest dev and re-run the build. See [Browser build troubleshooting](#aaps-ci-password-special-characters).
+Jos build-ajo epäonnistuu silti allekirjoitusvaiheessa ja salasanassasi on `$`, takahipsu (backtick), `"` tai `\`, forkkisi työnkulkutiedosto on vanhentunut. [Synkronoi forkkisi](#Update-to-new-version-update-your-repo) uusimpaan dev-haaraan ja aja build uudelleen. Katso [Selainrakennuksen vianmääritys](#aaps-ci-password-special-characters).
 ```
 
 ```{admonition} KEY + PASSWORDS
@@ -22,22 +22,22 @@ If the build still fails at the signing step and your password contains `$`, a b
 ![Remember passwords](../images/Building-the-App/044_RememberPwd.png)
 ```
 
-## Choose your device
+## Valitse laitteesi
 
 ```{tip}
-Building from an **Android phone**? Use [AAPS Builder](BrowserBuildAapsBuilder.md) instead: it needs no preparation file.
+Rakennatko **Android-puhelimella**? Käytä sen sijaan [AAPS Builderia](BrowserBuildAapsBuilder.md): se ei tarvitse valmistelutiedostoa.
 ```
 
-Follow the page that matches the device you are building from:
+Noudata sen laitteen sivua, jolla rakennat:
 
-- **[Computer](BrowserBuildO2Computer.md)** – Windows, Mac or Linux.
+- **[Tietokone](BrowserBuildO2Computer.md)** – Windows, Mac tai Linux.
 
 ```{tip}
-You can switch device at any time – just open the matching page.
+Voit vaihtaa laitetta milloin tahansa – avaa vain vastaava sivu.
 ```
 
 ```{toctree}
 :hidden:
 
-Computer <BrowserBuildO2Computer.md>
+Tietokone <BrowserBuildO2Computer.md>
 ```
