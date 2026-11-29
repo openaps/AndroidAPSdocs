@@ -8,13 +8,13 @@
 
 (donate-to-aaps)=
 
-### How can I donate?
+### 어떻게 기부할 수 있습니까?
 
-You can support **AAPS** in several ways:
+여러 방법으로 **AAPS**를 후원할 수 있습니다:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/)에서 기부하십시오.
+* **Ko-fi:** [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone)에서 AAPS를 의료기기로 인증받기 위한 노력에 자금을 지원하십시오.
+* **Bitcoin:** 이 주소로 보내십시오 **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## 코드를 작성할 수 있습니다! 어떻게 참여합니까?
 
