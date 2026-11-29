@@ -153,7 +153,7 @@ Bu adım, GitHub hesabınızda oluşturma iş akışı zaten içinde olan, AAPS 
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). Bkz. [sorun giderme](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
@@ -372,7 +372,7 @@ Dosyanın ilk satırı sürümünü gösterir.
 
 ## Troubleshooting
 
-Something went wrong? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+Bir şeyler ters gitti? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:
