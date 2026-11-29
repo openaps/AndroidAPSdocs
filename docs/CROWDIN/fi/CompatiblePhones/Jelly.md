@@ -2,47 +2,47 @@
 
 ## Jelly Star Mini
 
-**Features**
+**Ominaisuudet**
 
 * Android 13
-* 8 GB RAM
+* 8 Gt RAM-muistia
 
-**Advantages**
+**Edut**
 
-* It's really small.
-* Even if you tell people, they might not consider it as a normal smartphone and will accept it more easily as an exception when phones are normally not allowed.
+* Se on todella pieni.
+* Vaikka kertoisit siitä muille, he eivät ehkä pidä sitä tavallisena älypuhelimena ja hyväksyvät sen helpommin poikkeuksena tilanteissa, joissa puhelimet eivät yleensä ole sallittuja.
 
-**Disadvantages**
+**Haitat**
 
-* Recommended only for experienced loopers. Some settings are not easy to recognize: you have to know from experience with a big Android AAPS phone how and where things are located. Some AAPS buttons are small and hard to tap: you need a precise touch, not stubby fingers.
-* Can only be used as LooperPhone. It's better to have a normal smartphone in your pocket. 
+* Suositellaan vain kokeneille loopin käyttäjille. Joitakin asetuksia ei ole helppo tunnistaa: sinun on tiedettävä kokemuksesta tavallisen kokoisen Android-AAPS-puhelimen kanssa, miten ja missä asiat sijaitsevat. Jotkin AAPS:n painikkeet ovat pieniä ja vaikeita napauttaa: tarvitset tarkan kosketuksen, paksut sormet eivät sovi.
+* Sopii käytettäväksi vain loop-puhelimena (LooperPhone). Taskussa on parempi olla tavallinen älypuhelin. 
 
-### Battery life optimization
+### Akunkeston optimointi
 
-The Jelly comes with strong optimization features that **must** be disabled for AAPS (and other DIY apps like BYODA, xDrip, OOP2, Juggluco, etc...).
+Jellyssä on tehokkaita optimointitoimintoja, jotka **on** poistettava käytöstä AAPS:ltä (ja muilta DIY-sovelluksilta, kuten BYODA, xDrip, OOP2, Juggluco jne.).
 
 ![](../images/Jelly_Settings1.png)
 
-You can leave Intelligent assistance enabled, but it **must be disabled for DIY apps**.
+Voit jättää Intelligent assistance -toiminnon käyttöön, mutta se **on poistettava käytöstä DIY-sovelluksilta**.
 
 ![](../images/Jelly_Settings2.png)
 
-You can enable NFC for Libre sensors.
+Voit ottaa NFC:n käyttöön Libre-sensoreita varten.
 
 ![](../images/Jelly_Settings3.png)
 
-### Battery life optimization
+### Akunkeston optimointi
 
-To avoid interference with **AAPS**, the Jelly Star 'battery usage' should be disabled by selecting 'unrestricted' for **AAPS** (and for other **DIY apps** like BYODA, xDrip, OOP2, Juggluco, etc...).
+Jotta Jelly Star ei häiritse **AAPS**:ää, sen ”battery usage” -asetus on poistettava käytöstä valitsemalla ”unrestricted” **AAPS**:lle (ja muille **DIY-sovelluksille**, kuten BYODA, xDrip, OOP2, Juggluco jne.).
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
 ### Google Play Protect
 
-Remember to disable Google Play Protect.
+Muista poistaa Google Play Protect käytöstä.
 
-### Remote Connection for Wear apk
+### Remote Connection Wear-apk:lle
 
-For certain smart watches, like the Samsung Galaxy, 'Remote connection' under Advanced features in the Galaxy Wearable app must be switched **on** to use the Jelly, **Wear.apk** & **AAPS** remotely via Wi-Fi.
+Joidenkin älykellojen, kuten Samsung Galaxyn, kanssa Galaxy Wearable -sovelluksen Advanced features -kohdan 'Remote connection' on kytkettävä **päälle**, jotta Jellyä, **Wear.apk**:ta & **AAPS**:ää voi käyttää etänä Wi-Fin kautta.
 
 ![Galaxy Wearable, lisäominaisuudet (Advanced features), etäyhteys (Remote connection) päällä](../images/wearos/galaxy_wearable_remote_connection.png)
