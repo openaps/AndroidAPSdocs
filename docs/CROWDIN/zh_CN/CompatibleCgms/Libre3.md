@@ -22,7 +22,7 @@ Freestyle Libre 3 (FSL3) 需要特殊设置才能将血糖值传输至AAPS系统
 ### 步骤 1：设置 Juggluco
 从[此处](https://www.juggluco.nl/Juggluco/download.html)下载并安装 Juggluco 应用程序。按照[此处](https://www.juggluco.nl/Juggluco/libre3/)的说明进行操作
 
-请确保您把血糖值发送到 xDrip：在 Juggluco 的设置中，您可以设置 Juggluco 把血糖值发送给其他应用。 Juggluco can send three types of such broadcasts: The **Patched Libre broadcast** was originally used by the patched Librelink app and can be used to send glucose values to xDrip.
+请确保您把血糖值发送到 xDrip：在 Juggluco 的设置中，您可以设置 Juggluco 把血糖值发送给其他应用。 Juggluco 可以发送三种这样的广播：**Patched Libre broadcast** 最初由修改版 Librelink 应用使用，可用于把血糖值发送给 xDrip。
 
 ### 步骤 2：设置 xDrip
 
@@ -44,11 +44,11 @@ Freestyle Libre 3 (FSL3) 需要特殊设置才能将血糖值传输至AAPS系统
 
 ### 步骤3：在xDrip中启动传感器
 
-在 xDrip 中用 "Start Sensor" 和 "not today" 启动传感器。无需将手机紧贴传感器。实际上，"启动传感器"功能并不会真正启动任何Libre 3传感器，也不会与其产生任何物理交互。这只是告诉 xDrip 有一个新传感器正在提供血糖值。 If available, enter two blood-measured values for the initial calibration. 现在 xDrip 中应每 5 分钟显示一次血糖值。若因手机距离过远导致数值遗漏，系统将不会进行数据回填。
+在 xDrip 中用 "Start Sensor" 和 "not today" 启动传感器。无需将手机紧贴传感器。实际上，"启动传感器"功能并不会真正启动任何Libre 3传感器，也不会与其产生任何物理交互。这只是告诉 xDrip 有一个新传感器正在提供血糖值。如果可以，请输入两个指血测量值作为初始校准。现在 xDrip 中应每 5 分钟显示一次血糖值。若因手机距离过远导致数值遗漏，系统将不会进行数据回填。
 
 如果仍然没有数据，请至少等待15-20分钟。
 
-更换传感器后，xDrip 会自动识别新传感器，并删除所有校准数据。 You may check your blood glucose after activation and make a new initial calibration.
+更换传感器后，xDrip 会自动识别新传感器，并删除所有校准数据。激活后您可以检查血糖，并重新进行一次初始校准。
 
 ### 步骤 4：配置 AAPS
 
@@ -69,7 +69,7 @@ Freestyle Libre 3 (FSL3) 需要特殊设置才能将血糖值传输至AAPS系统
 
 ![Terminate sensor](../images/libre3/step_14.jpg)
 
-注意：当有两个传感器同时工作时，Juggluco 会把两个传感器中最新的数值发送给 xDrip。 If the sensors are not calibrated to read BG similarly, this may result in jumpy BG values being reported to xDrip. 如果不慎终止了错误的传感器，只需重新扫描该传感器即可重新激活。
+注意：当有两个传感器同时工作时，Juggluco 会把两个传感器中最新的数值发送给 xDrip。如果两个传感器读出的血糖值不相近（没有校准一致），xDrip 收到的血糖值可能会来回跳动。如果不慎终止了错误的传感器，只需重新扫描该传感器即可重新激活。
 
 ## 在Libre 3和Juggluco应用之间切换传感器
 
@@ -99,4 +99,4 @@ Freestyle Libre 3 (FSL3) 需要特殊设置才能将血糖值传输至AAPS系统
 
 原始说明：[jkaltes 网站](https://www.juggluco.nl/Juggluco/libre3/)
 
-Additional GitHub repo: [GitHub link](https://github.com/maheini/FreeStyle-Libre-3-patch)
+其他 GitHub 仓库：[GitHub 链接](https://github.com/maheini/FreeStyle-Libre-3-patch)
