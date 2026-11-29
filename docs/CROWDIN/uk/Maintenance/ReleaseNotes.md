@@ -58,11 +58,11 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
 
 (version400)=
 
-## Version 4.0.0
+## Версія 4.0.0
 
-Release date: 31-10-2026
+Дата випуску: 31-10-2026
 
-**New features**
+**Нові функції**
 
 - Новий інтерфейс користувача: застосунок для телефона перебудовано на Jetpack Compose @MilosKozak
 - [Глобальний пошук](../DailyLifeWithAaps/GlobalSearch.md) @MilosKozak
@@ -88,13 +88,13 @@ Release date: 31-10-2026
 - Покращення продуктивності @MilosKozak
 - Автоматичні eCarbs у калькуляторі болюса @MilosKozak
 
-**New devices**
+**Нові пристрої**
 
 - **CareLevo**: новий [драйвер помпи](../CompatiblePumps/CareLevo.md) @Kisu-Choi @MilosKozak
 - **Dana-i2**: підтримка @MilosKozak
 - **Instara**: нове джерело CGM @leohunt
 
-**Pump Driver Improvements**
+**Покращення драйверів помп**
 
 - Екрани огляду помп перебудовано для Insight, Medtronic, Medtrum, Omnipod, Dana, Diaconn і Equil @MilosKozak
 - **Omnipod DASH**: коди Ref як у PDM і зрозумілі описи несправностей, компенсація дрейфу завжди увімкнена, краще відображення типу болюса @nl-ruud
@@ -114,21 +114,21 @@ Release date: 31-10-2026
 - Калькулятор болюса: сторінка [тип їжі](#WearOsSmartwatch-wizard-meal-type), яка розподіляє вуглеводи так само, як калькулятор на телефоні, і [час вуглеводів](#WearOsSmartwatch-wizard-carb-time) з нагадуванням *Час їсти* на годиннику @olorinmaia
 - [Тривоги телефона на годиннику](#WearOsSmartwatch-phone-alarms): годинник показує тривогу і пропонує «Вимкнути звук» і «Без звуку 5 хв» @olorinmaia
 
-**Build**
+**Збірка**
 
 - Робочі процеси CI для збірок з тегів/гілок, відповідність версій JDK @Angus-repo
 
-**Contributors**
+**Учасники**
 
 @MilosKozak @Philoul @olorinmaia @Kisu-Choi @leohunt @piecycle @Angus-repo @mcnelson @t1dude @premnirmal @nl-ruud
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/3.4.2.6...4.0.0>
+Повний список змін: <https://github.com/nightscout/AndroidAPS/compare/3.4.2.6...4.0.0>
 
 ---
 
 (version3426)=
 
-## Version 3.4.2.6
+## Версія 3.4.2.6
 
 - Equil: покращено стабільність @MilosKozak
 
@@ -136,121 +136,121 @@ Full changelog: <https://github.com/nightscout/AndroidAPS/compare/3.4.2.6...4.0.
 
 (version3425)=
 
-**Version 3.4.2.5**
+**Версія 3.4.2.5**
 
-- Equil fix race condition @MilosKozak
+- Equil: виправлено стан гонитви (race condition) @MilosKozak
 
 ---
 
 (version3424)=
 
-**Version 3.4.2.4**
+**Версія 3.4.2.4**
 
-- Equil fixes @MilosKozak
-- NS profile sync fix @MilosKozak
+- Виправлення Equil @MilosKozak
+- Виправлено синхронізацію профілю NS @MilosKozak
 
 ---
 
 (version3423)=
 
-**Version 3.4.2.3**
+**Версія 3.4.2.3**
 
-- Dash: Drift resolution @nl-ruud
-- NSClientV3: Fix gap after reconnection @MilosKozak
-- Automation: Fix deserialization @MilosKozak
-- Equil: Fix battery report @MilosKozak
-- Cleanup workflow @vanelsberg
-- Equil: improve error recovery @MilosKozak
-- DanaRS: fix domestic pump communication @MilosKozak
-- Insight: Fix TBR sync @MilosKozak
-- Dash: Fix activation bug @nl-ruud
+- Dash: виправлення дрейфу @nl-ruud
+- NSClientV3: виправлено пропуск даних після повторного підключення @MilosKozak
+- Автоматизація: виправлено десеріалізацію @MilosKozak
+- Equil: виправлено звіт про батарею @MilosKozak
+- Очищення робочого процесу (workflow) @vanelsberg
+- Equil: покращено відновлення після помилок @MilosKozak
+- DanaRS: виправлено звʼязок з помпою для внутрішнього ринку (domestic) @MilosKozak
+- Insight: виправлено синхронізацію TBR @MilosKozak
+- Dash: виправлено помилку активації @nl-ruud
 
 ---
 
 (version3422)=
 
-**Version 3.4.2.2**
+**Версія 3.4.2.2**
 
-- Fixing issues with Equil and Medtronic
-- Improve safety of Medtrum
+- Виправлено проблеми з Equil і Medtronic
+- Покращено безпеку Medtrum
 
 ---
 
 (version3421)=
 
-**Version 3.4.2.1**
+**Версія 3.4.2.1**
 
-- Equil: fix Pairing and progress dialog @MilosKozak
+- Equil: виправлено спарювання і діалог прогресу @MilosKozak
 
 ---
 
 (version3420)=
 
-**Version 3.4.2.0**
+**Версія 3.4.2.0**
 
-Release date: 02-04-2026
+Дата випуску: 02-04-2026
 
-- Equil: Fix resistance for different models @hhfcvmars
-- Tidepool: Fix session @MilosKozak
-- Medtrum: Fix activation path by preventing double fill @MilosKozak
-- COB: Fix COB calculation (covers dangerous edge case) @MilosKozak
+- Equil: виправлено опір для різних моделей @hhfcvmars
+- Tidepool: виправлено сесію @MilosKozak
+- Medtrum: виправлено процес активації, щоб не було подвійного заповнення @MilosKozak
+- COB: виправлено розрахунок COB (стосується небезпечного граничного випадку) @MilosKozak
 
 ---
 
 (version3410)=
 
-**Version 3.4.1.0**
+**Версія 3.4.1.0**
 
-Release date: 08-03-2026
+Дата випуску: 08-03-2026
 
-**Core**
+**Ядро**
 
-- Fix DST handling @MilosKozak
-- Improve and unify normal target identification (mgdl > 99, mmol > 5.5) @MilosKozak
-- SMS: protect RESTART by PIN @MilosKozak
-- Maintenance: warn if wrong directory selected @MilosKozak
+- Виправлено обробку переходу на літній/зимовий час @MilosKozak
+- Покращено й уніфіковано визначення нормальної цілі (мг/дл > 99, ммоль/л > 5,5) @MilosKozak
+- SMS: команда RESTART захищена PIN-кодом @MilosKozak
+- Обслуговування: попередження, якщо вибрано неправильний каталог @MilosKozak
 
-**Pump Driver Improvements**
+**Покращення драйверів помп**
 
 - **Omnipod DASH**: код драйвера BLE перенесено в модуль omnipod/common @jwoglom
 - **Omnipod DASH**: спроба виправити стан підключення @MilosKozak
-- **Omnipod**: validate profile before pod activation to prevent wasting pods (#4534) @brianV
-- **Medtronic**: fix same encoding type displayed in settings dialog @mifi100
-- **Medtronic**: prepare pump common classes (Tandem preparation) @andy-rozman
-- **RileyLink**: encoding fix (#4519) @mifi100
-- **Equil**: expand insulin pump compatibility by serial number prefix (#4510) @hhfcvmars
-- **Equil**: add logging @MilosKozak
-- **Diaconn G8**: fix log sync bug and add firmware 3.58+ support @miyeongkim
-- **Diaconn**: fix TBR duration unit conversion @miyeongkim
-- **Diaconn**: use commandQueue.loadEvents() for history sync @miyeongkim
-- Allow insulin delivery while loop is suspended but pump is available @cschuijt
+- **Omnipod**: перевірка профілю перед активацією Pod, щоб не втрачати Pod (#4534) @brianV
+- **Medtronic**: виправлено показ того самого типу кодування в діалозі налаштувань @mifi100
+- **Medtronic**: підготовка спільних класів помп (підготовка до Tandem) @andy-rozman
+- **RileyLink**: виправлення кодування (#4519) @mifi100
+- **Equil**: розширено сумісність інсулінових помп за префіксом серійного номера (#4510) @hhfcvmars
+- **Equil**: додано журналювання @MilosKozak
+- **Diaconn G8**: виправлено помилку синхронізації журналу і додано підтримку прошивки 3.58+ @miyeongkim
+- **Diaconn**: виправлено перетворення одиниць тривалості TBR @miyeongkim
+- **Diaconn**: commandQueue.loadEvents() використовується для синхронізації історії @miyeongkim
+- Дозволено введення інсуліну, коли петля призупинена, але помпа доступна @cschuijt
 
-**Cloud / Backup**
+**Хмара / резервні копії**
 
-- Add backup to Google Drive @Angus-repo
-- Notify UI on cloud storage error state change @Angus-repo
-- Allow both local and cloud storage at the same time @Angus-repo
+- Додано резервне копіювання в Google Drive @Angus-repo
+- Сповіщення в інтерфейсі, коли змінюється стан помилки хмарного сховища @Angus-repo
+- Можна одночасно використовувати локальне і хмарне сховище @Angus-repo
 
 **Tidepool**
 
-- Improve Tidepool OAuth2 migration @MilosKozak
-- Fix indefinite Tidepool BLOCKED state, fix rejecting empty SSIDs @michaeln-synapse
+- Покращено перехід Tidepool на OAuth2 @MilosKozak
+- Виправлено безкінечний стан BLOCKED у Tidepool, виправлено відхилення порожніх SSID @michaeln-synapse
 
 **NSClient**
 
-- NSCv3: improve reconnection @MilosKozak
+- NSCv3: покращено повторне підключення @MilosKozak
 
 **Wear OS**
 
-- Display New IOB in Wizard Result if IOB is used in calculations @olorinmaia
-- Fix Wear BolusProgress with Total Amount @Philoul
+- Показ нового IOB у результаті калькулятора, якщо IOB використовується в розрахунках @olorinmaia
+- Виправлено BolusProgress на годиннику із загальною кількістю @Philoul
 
-**UI**
+**Інтерфейс**
 
-- Improve ic_none icon for Site Rotation @Philoul
-- Fix site rotation manage pump setting not being used @samfundev
+- Покращено значок ic_none для чергування місць введення @Philoul
+- Виправлено: налаштування помпи в керуванні чергуванням місць введення не використовувалося @samfundev
 
-**Contributors**
+**Учасники**
 
 @MilosKozak @Philoul @olorinmaia @jwoglom @mifi100 @andy-rozman @Angus-repo @brianV @cschuijt @hhfcvmars @miyeongkim @samfundev @michaeln-synapse
 
@@ -258,66 +258,66 @@ Release date: 08-03-2026
 
 (version3400)=
 
-**Version 3.4.0.0**
+**Версія 3.4.0.0**
 
-Release date: 31-12-2025
+Дата випуску: 31-12-2025
 
-**Before upgrading:**
+**Перед оновленням:**
 
-* This version requires Google Android 12.0 or above. Check your phone version before attempting to update.
-* Update to latest Android Studio or better setup using browser build.
+* Ця версія потребує Google Android 12.0 або новішого. Перевірте версію Android на телефоні, перш ніж оновлювати.
+* Оновіть Android Studio до останньої версії, або краще використовуйте збірку в браузері.
 
-**New features**
+**Нові функції**
 
-* Running mode @MilosKozak
-  * Show [loop status history](#AapsScreens-running-mode) in treatment tabs
-  * Show and allow changing [loop status from AAPSClient](#RemoteControl_aapsclient).<br>NB : needs the setting [NSClient > Synchronization > Receive Running mode events](#Preferences-nsclient-synchronization)
-* [New CGMs](../Getting-Started/CompatiblesCgms.md) : Glunovo, Intelligo, Sinocare
-* [Site rotation](#Aapsscreens-site-rotation) support @Philoul
-* New [automation action](#automations-automation-action) : enable or disable SMBs @MilosKozak
+* Робочий режим @MilosKozak
+  * Показ [історії стану петлі](#AapsScreens-running-mode) на вкладках терапії
+  * Показ і зміна [стану петлі з AAPSClient](#RemoteControl_aapsclient).<br>Увага: потрібне налаштування [NSClient > Синхронізація > Отримувати робочий режим з NS](#Preferences-nsclient-synchronization)
+* [Нові CGM](../Getting-Started/CompatiblesCgms.md): Glunovo, Intelligo, Sinocare
+* Підтримка [чергування місць введення](#Aapsscreens-site-rotation) @Philoul
+* Нова [дія автоматизації](#automations-automation-action): увімкнути або вимкнути SMB @MilosKozak
 * CGM Syai — це [довірене джерело](#GettingStarted-TrustedBGSource), і він підтримує розширену фільтрацію @MilosKozak
 
-**Wear OS Improvements**
+**Покращення Wear OS**
 
-* dramatically reduced battery usage @MilosKozak
-* UI improvements and fixes @olorinmaia
-* almost complete rewritten code to match current level of libs (WearOS 2 previously) @MilosKozak
-* 2 new complications for extended data @Philoul
-* Migrated to modern complication provider with DataStore @MilosKozak
+* значно менше використання батареї @MilosKozak
+* покращення і виправлення інтерфейсу @olorinmaia
+* код майже повністю переписано під поточний рівень бібліотек (раніше WearOS 2) @MilosKozak
+* 2 нові віджети (complications) для розширених даних @Philoul
+* Перехід на сучасний постачальник віджетів (complication provider) з DataStore @MilosKozak
 
-**Memory Leak Fixes**
+**Виправлення витоків памʼяті**
 
-* Fixed memory leaks in code @MilosKozak
-* Added LeakCanary memory leak reporting to Firebase Crashlytics @MilosKozak
+* Виправлено витоки памʼяті в коді @MilosKozak
+* Додано звіти LeakCanary про витоки памʼяті в Firebase Crashlytics @MilosKozak
 
-**Pump Driver Improvements**
+**Покращення драйверів помп**
 
-* **DanaI**: fixed disconnection issues @MilosKozak
-* **RileyLink**: Speedup communication by minimizing delays @mifi100
-* **Medtrum**: Added patch activation time and age display @vanelsberg, password uppercase fix @MilosKozak
-* **Combo**: Fixed Test race conditions @MilosKozak @dv1
-* **Equil**: Optimized connectivity, reduced battery usage @MilosKozak
+* **DanaI**: виправлено проблеми з розривом звʼязку @MilosKozak
+* **RileyLink**: швидший звʼязок завдяки меншим затримкам @mifi100
+* **Medtrum**: додано показ часу активації та віку патча @vanelsberg, виправлено великі літери в паролі @MilosKozak
+* **Combo**: виправлено стани гонитви (race conditions) у тестах @MilosKozak @dv1
+* **Equil**: оптимізовано підключення, менше використання батареї @MilosKozak
 
-**Nightscout Sync**
+**Синхронізація з Nightscout**
 
-* Improved deduplication on NS failure @MilosKozak
+* Покращено усунення дублікатів при збої NS @MilosKozak
 
-**UI/UX Improvements**
+**Покращення інтерфейсу та зручності**
 
-* various improvements @MilosKozak @Philoul @olorinmaia
+* різні покращення @MilosKozak @Philoul @olorinmaia
 
 **Автоматизація**
 
-* New SMB control action - enable/disable SMB via automation @MilosKozak
+* Нова дія керування SMB: увімкнути/вимкнути SMB через автоматизацію @MilosKozak
 
-**Testing**
+**Тестування**
 
-* Added comprehensive unit tests for Equil, Eopatch, Dana, and Medtronic pumps @MilosKozak
-* Improved test stability and coverage across multiple modules @MilosKozak
+* Додано повні модульні тести для помп Equil, Eopatch, Dana і Medtronic @MilosKozak
+* Покращено стабільність тестів і покриття в багатьох модулях @MilosKozak
 
 **Tidepool**
 
-* Tidepool OAUTH2 (Support for new Tidepool authentication) @MilosKozak
+* Tidepool OAUTH2 (підтримка нової автентифікації Tidepool) @MilosKozak
 
 ---
 
@@ -363,189 +363,189 @@ Release date: 31-12-2025
    - Доступна нова версія (не впливає на AAPS)
    - Термін дії застосунку закінчується в певну дату в майбутньому (ще не впливає на AAPS) / закінчився (AAPS перейде в режим LGS)
 
-**News**
+**Новини**
 
-* SMS RESTART command @MilosKozak
-* Watch Profile switch parameters @olorinmaia
-* Dark mode AAPS V2 watchface @olorinmaia
-* G7 data exchange improvements @olorinmaia
-* Widget configuration @MilosKozak
-* Radiobuttons UI improvements @olorinmaia
-* Automation: position choosing from map @MilosKozak
-* Version visible on main screens @MilosKozak
-* Compilation with existing git system is enforced (no zip downloads)
-* Show version on main screen @MilosKozak
-* Tidepool upload improvements @ConstantinMatheis
+* SMS-команда RESTART @MilosKozak
+* Параметри перемикання профілю на годиннику @olorinmaia
+* Темний режим циферблата AAPS V2 @olorinmaia
+* Покращення обміну даними G7 @olorinmaia
+* Налаштування віджета @MilosKozak
+* Покращення інтерфейсу RadioButtons @olorinmaia
+* Автоматизація: вибір місця на карті @MilosKozak
+* Версія видна на головних екранах @MilosKozak
+* Обовʼязкова компіляція з наявною системою git (без завантаження zip)
+* Показ версії на головному екрані @MilosKozak
+* Покращення вивантаження в Tidepool @ConstantinMatheis
 
-**Bug fixes**
+**Виправлення помилок**
 
-* Dash unbonding fix @Andreas
-* Garmin fixes @robertbuessow @suside
-* Fix of IOB displaying in dialogs @olorinmaia
-* Objectives spelling and validation improvements @MilosKozak
-* Fixed rendering of emulated TBRs @MilosKozak
-* Fixed bypassing security @tdrkDev
-
----
-
-**Version 3.3.1.3**
-
-Release date: 21-01-2025
-
-**Bug fixes**
-
-* Dash: bonding is optional (default off) @MilosKozak
-* Equil: fixed bolus 10+U, alarm improvements @EquilHack
-* Garmin: watch improvements @swissalpine
-* Watch improvements @olorinmaia
-* Control loop status from watch @tdrkDev
-* Stability improvements
-
-*  **New [setup of Authenticator](#sms-commands-authenticator-setup) may be needed.**
+* Виправлення розірвання звʼязування (unbonding) Dash @Andreas
+* Виправлення Garmin @robertbuessow @suside
+* Виправлено показ IOB у діалогах @olorinmaia
+* Покращено правопис і перевірку відповідей у завданнях @MilosKozak
+* Виправлено показ емульованих TBR @MilosKozak
+* Виправлено обхід захисту @tdrkDev
 
 ---
 
-**Version 3.3.1.2**
+**Версія 3.3.1.3**
 
-Release date: 15-01-2025
+Дата випуску: 21-01-2025
+
+**Виправлення помилок**
+
+* Dash: звʼязування (bonding) необовʼязкове (за замовчуванням вимкнено) @MilosKozak
+* Equil: виправлено болюс 10+ Од, покращено тривоги @EquilHack
+* Garmin: покращення для годинника @swissalpine
+* Покращення для годинника @olorinmaia
+* Керування станом петлі з годинника @tdrkDev
+* Покращення стабільності
+
+*  **Можливо, потрібно буде знову [налаштувати Authenticator](#sms-commands-authenticator-setup).**
+
+---
+
+**Версія 3.3.1.2**
+
+Дата випуску: 15-01-2025
 
 **Як оновити**
 
-* [Android Studio version called "Ladybug Feature Drop"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) or above is required to build this version. **This is not the same as plain "Ladybug".** If you already built a 3.3.x version, you need to upgrade Android Studio again.
+* Щоб зібрати цю версію, потрібна [версія Android Studio під назвою "Ladybug Feature Drop"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) або новіша. **Це не те саме, що звичайна "Ladybug".** Якщо ви вже зібрали версію 3.3.x, вам потрібно знову оновити Android Studio.
 
-**Bug fixes**
+**Виправлення помилок**
 
-* Dash: use bonding on Android 15+
-* Restored Dexcom button on Overview
-* Equil: allowed remove non working pump
-* Warn when DynISF Adjustment Factor is zero
-* NSCv3: resolve websocket communication on phones with slightly different time
-* SMS Commands: fix OneTimePassword. **New [setup of Authenticator](#sms-commands-authenticator-setup) may be needed.**
-* Fix issue where some preferences could not be edited anymore.
-* Fix reset of master password with virtual pump.
-* Fixed import of large settings backup files.
-
----
-
-**Version 3.3.1.0**
-
-Release date: 06-01-2025
-
-**UI changes**
-
-* [Added colors to differentiate between AAPSClient and AAPSClient2](#RemoteControl_aapsclient) @MilosKozak
-* Improved Users actions layout and icons
-
-**Other functionalities**
-
-* New automation trigger : [steps count](#screen-heart-rate-steps) @Roman Rihter
-* Allow to receive everything on NSCv3 full sync (including data previously not synced such as TBR) @MilosKozak
-* NSClient v3 : make Announcement work (_i.e._ from AAPSClient to AAPS) @MilosKozak
-
-**Technical changes & bug fixes**
-
-* Fix Insight crash @philoul
-* Fix creation of extra-numerous deviceStatus entries in Nightscout @MilosKozak
-* Fix carbs absorption @MilosKozak
-* Fixed color of RadioButtons & CheckBoxes @MilosKozak
-* Fixed bug in DynISF percentage migration @MilosKozak
-* Resolved misplaced DynISF notification @MilosKozak
-* Fixed bug in watchfaces @philoul
+* Dash: звʼязування (bonding) на Android 15+
+* Повернуто кнопку Dexcom на екран «Огляд»
+* Equil: можна видалити помпу, яка не працює
+* Попередження, коли коефіцієнт коригування DynISF дорівнює нулю
+* NSCv3: виправлено звʼязок через websocket на телефонах з трохи різним часом
+* SMS-команди: виправлено OneTimePassword. **Можливо, потрібно буде знову [налаштувати Authenticator](#sms-commands-authenticator-setup).**
+* Виправлено проблему, коли деякі налаштування більше не можна було змінити.
+* Виправлено скидання головного пароля з віртуальною помпою.
+* Виправлено імпорт великих файлів резервної копії налаштувань.
 
 ---
 
-**Version 3.3.0.0**
+**Версія 3.3.1.0**
 
-Release date: 29-12-2024
+Дата випуску: 06-01-2025
 
-**Main features**
+**Зміни інтерфейсу**
 
-* **[Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md)** feature is no more a dedicated plugin, but is now included as an option of [OpenAPS SMB](#Config-Builder-aps) plugin, along with some changes in its behavior:
-  * **Profile Switch** and **Profile Percentage** is now taken into account for **Dynamic ISF** in respect of dynamic sensitivity strengthness
-  * The average **ISF** of the last 24h is calculated and this value is used for bolus wizard and **COB** calculation. **Profile ISF** value is not used at all (except fallback when history data is not available)
-  * DynamicISF documentation page has been rewritten. Please read the important section [Things to consider when activating Dynamic ISF](#dyn-isf-things-to-consider-when-activating-dynamicisf).
-* [Enable “SMB always” and “SMB after carbs”](#Open-APS-features-enable-smb-always) for FreeStyle Libre 2 and Libre 3 users
-  * Note : Requires latest version of xDrip+ or Juggluco.
-* New **Automation** triggers
-* Unattended settings exports
+* [Додано кольори, щоб розрізняти AAPSClient і AAPSClient2](#RemoteControl_aapsclient) @MilosKozak
+* Покращено вигляд і значки дій користувача
+
+**Інші функції**
+
+* Новий тригер автоматизації: [кількість кроків](#screen-heart-rate-steps) @Roman Rihter
+* Можна отримувати все при повній синхронізації NSCv3 (зокрема дані, які раніше не синхронізувалися, наприклад TBR) @MilosKozak
+* NSClient v3: оголошення тепер працюють (_тобто_ з AAPSClient до AAPS) @MilosKozak
+
+**Технічні зміни та виправлення помилок**
+
+* Виправлено збій Insight @philoul
+* Виправлено створення надто великої кількості записів deviceStatus у Nightscout @MilosKozak
+* Виправлено засвоєння вуглеводів @MilosKozak
+* Виправлено колір RadioButtons і CheckBoxes @MilosKozak
+* Виправлено помилку в перенесенні відсотка DynISF @MilosKozak
+* Виправлено неправильно розміщене сповіщення DynISF @MilosKozak
+* Виправлено помилку в циферблатах @philoul
+
+---
+
+**Версія 3.3.0.0**
+
+Дата випуску: 29-12-2024
+
+**Основні функції**
+
+* Функція **[Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md)** більше не окремий плагін. Тепер це параметр плагіна [OpenAPS SMB](#Config-Builder-aps), і її поведінка дещо змінилася:
+  * **Перемикання профілю** і **відсоток профілю** тепер враховуються для **Dynamic ISF** щодо сили динамічної чутливості
+  * Розраховується середній **ISF** за останні 24 год, і це значення використовується для калькулятора болюса та розрахунку **COB**. Значення **ISF профілю** взагалі не використовується (крім запасного варіанта, коли немає історичних даних)
+  * Сторінку документації DynamicISF переписано. Будь ласка, прочитайте важливий розділ [Що врахувати перед увімкненням Dynamic ISF](#dyn-isf-things-to-consider-when-activating-dynamicisf).
+* [«Увімкнути SMB завжди» і «Увімкнути SMB після вуглеводів»](#Open-APS-features-enable-smb-always) для користувачів FreeStyle Libre 2 і Libre 3
+  * Примітка: потрібна остання версія xDrip+ або Juggluco.
+* Нові тригери **автоматизації**
+* Фоновий експорт налаштувань
 
 **Як оновити**
 
-* Before upgrading:
-  * **<span style="color:red">This version requires Google Android 11.0 or above</span>**. Check your phone version before attempting to update.
-  * If you use the “old” Combo driver with ruffy device, migrate to the [native Combo driver](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) before update
-  * You will lose your [additional graphs](#AapsScreens-section-g-additional-graphs) on the HomeScreen during upgrade: make a manual note of your current configuration if needed, so that you can recreate them after upgrade.
-  * The [Bluetooth connectivity issues some people encounter on Android 15](../Getting-Started/Phones.md) are **NOT** solved by this release (this is an Android issue, not **AAPS**). A fix is available in 3.3.1.2.
-  * The BYODA button on the homescreen is no longer available due to Android limitations. This is fixed in 3.3.1.2.
-* Update instructions: follow the [Update to a new version](../Maintenance/UpdateToNewVersion.md) guide.
-  * [Android Studio version called "Ladybug"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) or above is required to build this version. If you already have an older version of Android Studio installed, you may need to <span style="color:red">configure the JVM version to 21</span>. See [Troubleshooting Android Studio > Incompatible Gradle JVM](#incompatible-gradle-jvm).
-  * Tip - if you do not want to lose your **AAPS** history ALWAYS do an UPDATE and NOT an UNINSTALL/INSTALL. As a precaution, back up your current **AAPS** settings and old APK to revert to an old version should anything go wrong.
-* After upgrading:
-  * Set the new [“AAPS directory” setting](#preferences-maintenance-logdirectory), in the Maintenance tab.
+* Перед оновленням:
+  * **<span style="color:red">Ця версія потребує Google Android 11.0 або новішого</span>**. Перевірте версію Android на телефоні, перш ніж оновлювати.
+  * Якщо ви використовуєте «старий» драйвер Combo з пристроєм ruffy, перейдіть на [рідний драйвер Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) перед оновленням
+  * Під час оновлення ви втратите свої [додаткові графіки](#AapsScreens-section-g-additional-graphs) на головному екрані: якщо потрібно, запишіть вручну поточне налаштування, щоб після оновлення створити їх знову.
+  * [Проблеми з підключенням Bluetooth, які деякі люди мають на Android 15](../Getting-Started/Phones.md), цей випуск **НЕ** вирішує (це проблема Android, а не **AAPS**). Виправлення є у версії 3.3.1.2.
+  * Кнопки BYODA на головному екрані більше немає через обмеження Android. Це виправлено у версії 3.3.1.2.
+* Інструкції з оновлення: виконайте кроки з посібника [Оновлення до нової версії](../Maintenance/UpdateToNewVersion.md).
+  * Щоб зібрати цю версію, потрібна [версія Android Studio під назвою "Ladybug"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) або новіша. Якщо у вас уже встановлена старіша версія Android Studio, можливо, вам потрібно буде <span style="color:red">встановити версію JVM 21</span>. Дивіться [Усунення проблем з Android Studio > Incompatible Gradle JVM](#incompatible-gradle-jvm).
+  * Порада: якщо ви не хочете втратити історію **AAPS**, ЗАВЖДИ робіть ОНОВЛЕННЯ, а НЕ ВИДАЛЕННЯ/ВСТАНОВЛЕННЯ. Про всяк випадок зробіть резервну копію поточних налаштувань **AAPS** і збережіть старий APK, щоб повернутися до старої версії, якщо щось піде не так.
+* Після оновлення:
+  * Встановіть нове [налаштування «Каталог AAPS»](#preferences-maintenance-logdirectory) на вкладці «Обслуговування».
 
-**Detailed changes**
+**Детальні зміни**
 
-**CGMs and Pumps**
+**CGM і помпи**
 
-* [Enable “SMB always” and “SMB after carbs”](#Open-APS-features-enable-smb-always) for FreeStyle Libre 2 and Libre 3 users @MilosKozak
-* [Medtrum driver](../CompatiblePumps/MedtrumNano.md) improvements @jbr77rr
-  * Communication improvements, including new setting to workaround problems on some smartphones
-  * Show reservoir level at start of activation
-  * Fix bug where activation returns to start and user cannot finish the activation
-  * Feedback for sync status and other clarifications
-* New supported pump : [Equil 5.3](../CompatiblePumps/Equil5.3.md) @EquilHack
-* New supported CGMs : [Ottai](../CompatibleCgms/OttaiM8.md) @ottai-developer and [Syai Tag](../CompatibleCgms/SyaiTagX1.md) @syai-dev
-* Insight driver rewritten to kotlin @Philoul
-* Removed old ruffy dependent Combo driver
+* [«Увімкнути SMB завжди» і «Увімкнути SMB після вуглеводів»](#Open-APS-features-enable-smb-always) для користувачів FreeStyle Libre 2 і Libre 3 @MilosKozak
+* Покращення [драйвера Medtrum](../CompatiblePumps/MedtrumNano.md) @jbr77rr
+  * Покращення звʼязку, зокрема нове налаштування, яке обходить проблеми на деяких смартфонах
+  * Показ рівня резервуара на початку активації
+  * Виправлено помилку, коли активація поверталася на початок і користувач не міг її завершити
+  * Зворотний звʼязок про стан синхронізації та інші пояснення
+* Нова підтримувана помпа: [Equil 5.3](../CompatiblePumps/Equil5.3.md) @EquilHack
+* Нові підтримувані CGM: [Ottai](../CompatibleCgms/OttaiM8.md) @ottai-developer і [Syai Tag](../CompatibleCgms/SyaiTagX1.md) @syai-dev
+* Драйвер Insight переписано на kotlin @Philoul
+* Видалено старий драйвер Combo, який залежав від ruffy
 
-**UI changes**
+**Зміни інтерфейсу**
 
-* [Simple mode](#preferences-simple-mode) activated by default on fresh install @MilosKozak
-* New [QuickWizard](#Preferences-quick-wizard) options @radicalb
-  * The QuickWizard now uses the same logic for bolus calculation and display as the calculator. Тепер у Швидкому майстрі можна використовувати поле «Час прийому вуглеводів», щоб ввести болюс заздалегідь.
-* New [graph scale menu](#aaps-screens-main-graph); [additional graphs menu](#AapsScreens-activate-optional-information) UI improvements @Philoul
-* [ConfigBuilder layout improvement](../SettingUpAaps/ConfigBuilder.md) @MilosKozak
-  * Sections are now collapsed by default. Use arrow to expand.
-* Variable sensitivity visible in AAPSClient
-* BolusWizard UI improvements @kenzo44
-* Fix text display in pump tabs when using light theme @jbr77rr
+* [Простий режим](#preferences-simple-mode) увімкнено за замовчуванням при новому встановленні @MilosKozak
+* Нові параметри [Швидкого майстра](#Preferences-quick-wizard) @radicalb
+  * Швидкий майстер тепер використовує ту саму логіку розрахунку і показу болюсу, що й калькулятор. Тепер у Швидкому майстрі можна використовувати поле «Час прийому вуглеводів», щоб ввести болюс заздалегідь.
+* Нове [меню масштабу графіка](#aaps-screens-main-graph); покращення інтерфейсу [меню додаткових графіків](#AapsScreens-activate-optional-information) @Philoul
+* [Покращено вигляд Конфігурації (ConfigBuilder)](../SettingUpAaps/ConfigBuilder.md) @MilosKozak
+  * Тепер розділи за замовчуванням згорнуті. Щоб розгорнути, натисніть стрілку.
+* Змінна чутливість видна в AAPSClient
+* Покращення інтерфейсу калькулятора болюса @kenzo44
+* Виправлено показ тексту на вкладках помп при світлій темі @jbr77rr
 
-**Other functionalities**
+**Інші функції**
 
-* [Unattended settings exports](#ExportImportSettings-Automating-Settings-Export) @vanelsberg
-* New [Automation trigger](#automations-automation-triggers) @vanelsberg
-  * Pod Activation (patch pump only)
-* New [Automation triggers](#automations-automation-triggers) @jbr77rr
-  * Cannula age, Insulin age, Battery age, Sensor age, Reservoir level, Pump battery level
-* Allowing negative carbs entry @MilosKozak
-* New Parameter [“AAPS directory”](#preferences-maintenance-settings) to choose a storage directory different from the default one.
-* Allow for [insulin records when pump suspended](#aaps-screens-buttons-insulin) @jbr77rr
-* Updated [Objective 2](#objectives-objective2) @MilosKozak
-  * Check that master password is set and known
-* Random carbs in test mode @MilosKozak
-* Fixed bug in TDD calculation @MilosKozak
-* SMS Commands : allow to [**not** send SMS for profile change](#sms-commands-too-many-messages) coming from NS @MilosKozak
+* [Фоновий експорт налаштувань](#ExportImportSettings-Automating-Settings-Export) @vanelsberg
+* Новий [тригер автоматизації](#automations-automation-triggers) @vanelsberg
+  * Активація Pod (лише для патч-помп)
+* Нові [тригери автоматизації](#automations-automation-triggers) @jbr77rr
+  * Вік канюлі, вік інсуліну, вік батареї, вік сенсора, рівень резервуара, рівень батареї помпи
+* Дозволено вводити відʼємні вуглеводи @MilosKozak
+* Новий параметр [«Каталог AAPS»](#preferences-maintenance-settings), щоб вибрати інший каталог для зберігання, ніж стандартний.
+* Дозволено [записи інсуліну, коли помпа призупинена](#aaps-screens-buttons-insulin) @jbr77rr
+* Оновлено [Завдання 2](#objectives-objective2) @MilosKozak
+  * Перевірка, що головний пароль встановлено і ви його знаєте
+* Випадкові вуглеводи в тестовому режимі @MilosKozak
+* Виправлено помилку в розрахунку TDD @MilosKozak
+* SMS-команди: можна [**не** надсилати SMS про зміну профілю](#sms-commands-too-many-messages), яка прийшла з NS @MilosKozak
 
 **Розумні годинники**
 
-* wear and watchfaces improvement @Philoul @MilosKozak @olorinmaia
-* Watch tiles from Automation actions @Philoul
-* Combined watchfaces from AAPS, AAPSClient and AAPSClient2 to monitor more patients @Philoul @MilosKozak
+* покращення для годинника і циферблатів @Philoul @MilosKozak @olorinmaia
+* Плитки годинника з дій автоматизації @Philoul
+* Обʼєднані циферблати з AAPS, AAPSClient і AAPSClient2, щоб стежити за більшою кількістю пацієнтів @Philoul @MilosKozak
 * EXTRA: show\_user\_actions\_on\_watch\_only @MilosKozak
 
-**Technical changes**
+**Технічні зміни**
 
-* [log files location change](#Accessing-logfiles-accessing-logfiles)
-* new internal modules structure @MilosKozak
-* split persistence layer from main code @MilosKozak
-* build files rewritten to kts @MilosKozak
-* algorithms rewritten to kotlin for better performance @MilosKozak
-* tons of new unit tests @MilosKozak and others
-* more code converted to kotlin @MilosKozak
-* new preferences management, xml \-\> kotlin @MilosKozak
-* new CI configuration, run CI on own servers @MilosKozak
-* libraries updated to latest version, toml @MilosKozak
-* migration to kotlin 2.0, java 21 @MilosKozak
+* [змінено розташування файлів журналу](#Accessing-logfiles-accessing-logfiles)
+* нова внутрішня структура модулів @MilosKozak
+* шар збереження даних відокремлено від основного коду @MilosKozak
+* файли збірки переписано на kts @MilosKozak
+* алгоритми переписано на kotlin для кращої продуктивності @MilosKozak
+* дуже багато нових модульних тестів @MilosKozak та інші
+* більше коду переведено на kotlin @MilosKozak
+* нове керування налаштуваннями, xml \-\> kotlin @MilosKozak
+* нова конфігурація CI, CI працює на власних серверах @MilosKozak
+* бібліотеки оновлено до останніх версій, toml @MilosKozak
+* перехід на kotlin 2.0, java 21 @MilosKozak
 
 ---
 
@@ -568,94 +568,94 @@ Release date: 29-12-2024
 
 (version3200)=
 
-**Version 3.2.0.0 dedicated to @Philoul**
+**Версія 3.2.0.0 присвячена @Philoul**
 
-Release date: 23-10-2023
+Дата випуску: 23-10-2023
 
-**Important hints**
+**Важливі підказки**
 
-- NS 15 is required
-- While using websockets in NS v3 plugin treatments entered through NS UI (plus button) and other applications using v1 API are not sent to AAPS. This will be fixed in future release of NS. Always use the same client (v1 or v3) in AAPS and AAPSClient until NS fully switch to v3 internally. The same is valid for AAPS and AAPSClient itself.
-- Websockets in v3 plugin work in a similar manner as v1 plugin. Without websockets enabled AAPS schedules regularly downloads from NS which should lead to lower power consumption because NS is not permanently connected. On the opposite side it means delays in exchanging data. Please read [here](#Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS) the important comments from the dev team before you use it!
-- If you are using xdrip as cgm source you must select it again after update due to internal changes
-- Tidepool can be used as a replacement of NS to pass first objective
-- If you send to xDrip+ you must configure xDrip synchronization plugin. In order to receive BGs from AAPS in xDrip, “xDrip+ Sync Follower” must be selected as source
-- If you want to switch to ComboV2 driver, Ruffy must be uninstalled and pump paired again to AAPS
-- In order to use DynISF plugin you have to start Objective 11 (all previous must be in finished state to allow start of 11)
+- Потрібен NS 15
+- Якщо в плагіні NS v3 використовуються websockets, то терапія, введена через інтерфейс NS (кнопка «плюс») та іншими застосунками, які використовують API v1, не надсилається в AAPS. Це буде виправлено в майбутньому випуску NS. Завжди використовуйте той самий клієнт (v1 або v3) в AAPS і AAPSClient, доки NS повністю не перейде всередині на v3. Те саме стосується самих AAPS і AAPSClient.
+- Websockets у плагіні v3 працюють подібно до плагіна v1. Без websockets AAPS регулярно планує завантаження з NS. Це має зменшити споживання енергії, бо NS не підключений постійно. З іншого боку, це означає затримки в обміні даними. Будь ласка, прочитайте [тут](#Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS) важливі зауваження від команди розробників, перш ніж використовувати його!
+- Якщо ви використовуєте xDrip як джерело CGM, після оновлення вам потрібно вибрати його знову через внутрішні зміни
+- Tidepool можна використовувати замість NS, щоб пройти перше завдання
+- Якщо ви надсилаєте дані в xDrip+, вам потрібно налаштувати плагін синхронізації xDrip. Щоб отримувати значення ГК з AAPS в xDrip, як джерело потрібно вибрати “xDrip+ Sync Follower”
+- Якщо ви хочете перейти на драйвер ComboV2, Ruffy потрібно видалити, а помпу знову спарувати з AAPS
+- Щоб використовувати плагін DynISF, вам потрібно почати Завдання 11 (усі попередні завдання мають бути завершені, щоб можна було почати 11)
 
 **Зміни**
 
-- EOPatch2 / GlucomenDay pump driver @jungsomyeonggithub @MilosKozak
-- ComboV2 pump driver (no need of Ruffy) @dv1
-- Medtrum Nano driver @jbr7rr
-- Korean DanaI support @MilosKozak
-- Glunovo CGM support @christinadamianou
-- G7 support @MilosKozak @rICTx-T1D @khskekec
-- NSClient v3 plugin @MilosKozak
-- Tidepool support @MilosKozak
-- Smoothing plugin @MilosKozak, @justmara, Exponential smoothing @nichi (Tsunami), Average smoothing @jbr7rr
-- DynamicISF plugin @Chris Wilson, @tim2000s
-- Garmin watchface & HeartRate support @buessow
-- New logo @thiagomsoares
-- New watchface @Philoul
-- fixed tons of issues from 3.1 version
-- allow add notes on more places @Sergey Zorchenko
-- UI fixes @MilosKozak @osodebailar @Andries-Smit @yodax @Philoul @dv1 @paravoid
-- new SMS commands LOOP LGS/CLOSED @pzadroga
-- wear translations @Andries-Smit
-- xdrip communication moved to separate module @MilosKozak
-- internal changes: updated libs versions, rx3 migration, new modules structure @MilosKozak
-- Diaconn driver fixes @miyeongkim
-- more database maintenance options @MilosKozak
-- AAPSClient provides info if main phone is plugged in electricity @MilosKozak
-- Change in BolusWizard. If CGM is not available percentage is ignored (ie 100% is used)
-- migration to kts build system @MilosKozak
-- improved CI integration @MilosKozak @buessow
-- tests cleanup @ryanhaining @MilosKozak
-- new 110k+ lines of code, changed 240k lines, 6884 changed files
+- Драйвер помпи EOPatch2 / GlucomenDay @jungsomyeonggithub @MilosKozak
+- Драйвер помпи ComboV2 (Ruffy більше не потрібен) @dv1
+- Драйвер Medtrum Nano @jbr7rr
+- Підтримка корейської DanaI @MilosKozak
+- Підтримка CGM Glunovo @christinadamianou
+- Підтримка G7 @MilosKozak @rICTx-T1D @khskekec
+- Плагін NSClient v3 @MilosKozak
+- Підтримка Tidepool @MilosKozak
+- Плагін згладжування @MilosKozak, @justmara, експоненційне згладжування @nichi (Tsunami), згладжування за середнім @jbr7rr
+- Плагін DynamicISF @Chris Wilson, @tim2000s
+- Циферблат Garmin і підтримка частоти серцевих скорочень (HeartRate) @buessow
+- Новий логотип @thiagomsoares
+- Новий циферблат @Philoul
+- виправлено дуже багато проблем з версії 3.1
+- нотатки можна додавати в більшій кількості місць @Sergey Zorchenko
+- Виправлення інтерфейсу @MilosKozak @osodebailar @Andries-Smit @yodax @Philoul @dv1 @paravoid
+- нові SMS-команди LOOP LGS/CLOSED @pzadroga
+- переклади для годинника (Wear) @Andries-Smit
+- звʼязок з xDrip перенесено в окремий модуль @MilosKozak
+- внутрішні зміни: оновлені версії бібліотек, перехід на rx3, нова структура модулів @MilosKozak
+- виправлення драйвера Diaconn @miyeongkim
+- більше можливостей обслуговування бази даних @MilosKozak
+- AAPSClient показує, чи основний телефон підключений до електромережі @MilosKozak
+- Зміна в калькуляторі болюса. Якщо CGM недоступний, відсоток ігнорується (тобто використовується 100 %)
+- перехід на систему збірки kts @MilosKozak
+- покращена інтеграція з CI @MilosKozak @buessow
+- очищення тестів @ryanhaining @MilosKozak
+- понад 110 тис. нових рядків коду, 240 тис. змінених рядків, 6884 змінені файли
 
 (Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Важливі зауваження щодо використання API v3 і v1 для Nightscout з AAPS**
 
-v1 is the old protocol used for exchanging data between NS web site and NS server. It has many limitations
-- v1 sends only 2 days of data
+v1 — це старий протокол для обміну даними між вебсайтом NS і сервером NS. Він має багато обмежень
+- v1 надсилає дані лише за 2 дні
 - v1 надсилає всі дані за 2 дні при кожному повторному підключенні
-- using websockets is mandatory = permanent connection, more battery consumption
-- during frequent disconnects to NS connection is paused for 15 minutes to prevent high data usage
+- websockets обовʼязкові = постійне підключення, більше споживання батареї
+- при частих розривах звʼязку з NS підключення призупиняється на 15 хвилин, щоб не витрачати багато даних
 
-v3 is new protocol. More safe and efficient
-- while using tokens you can better define access rights
-- protocol is more efficient on both sides (AAPS & NS)
-- It can read up to 3 months of data from NS
-- you can choose to use or to not use websockets on every device (using means faster updates, not using means lower power consumption, but slower updates ie. minutes)
-- NSClient is not paused on disconnections
+v3 — це новий протокол. Безпечніший і ефективніший
+- з токенами можна точніше визначити права доступу
+- протокол ефективніший з обох боків (AAPS і NS)
+- Він може читати з NS дані до 3 місяців
+- на кожному пристрої можна вибрати, використовувати websockets чи ні (з ними оновлення швидші, без них — менше споживання енергії, але оновлення повільніші, тобто хвилини)
+- NSClient не призупиняється при розривах звʼязку
 
-LIMITATIONS
-- NS 15 must be used with AAPS 3.2
-- v3 doesn't see updates done by v1 protocol (probably it will be resolved in some future version of NS)
-- in the opposite direction, because of the old ineffective method of tracking changes, v1 sees changes done by v3
-- remember NS still uses v1 internally so far thus is not possible to enter data through NS web UI if you are using v3. You must use AAPSClient or SMS if you want to enter data remotely
+ОБМЕЖЕННЯ
+- З AAPS 3.2 потрібно використовувати NS 15
+- v3 не бачить змін, зроблених через протокол v1 (імовірно, це буде вирішено в одній із майбутніх версій NS)
+- у зворотному напрямку, через старий неефективний спосіб відстеження змін, v1 бачить зміни, зроблені v3
+- памʼятайте, що NS поки що всередині використовує v1, тому, якщо ви використовуєте v3, вводити дані через веб-інтерфейс NS неможливо. Якщо ви хочете вводити дані віддалено, вам потрібно використовувати AAPSClient або SMS
 
-RECOMMENDED SETTING
-- because of all above you should choose only one method and use it on all devices (remember all other uploaders at time of writing this are using v1). If you decide to go to v3, select v3 in AAPS and all AAPSClients
-- v3 is preferred because of efficiency
-- using websockets or not using with v3 depends on your preference
-- ДУЖЕ рекомендовано, щоб AAPS збирав усі дані, а потім вивантажував їх у NS як єдиний вивантажувач. All other devices/applications should only read from NS. By doing it you'll prevent conflicts and sync errors. This is valid for getting BG data to NS using Dexcom Share connector etc. too
+РЕКОМЕНДОВАНЕ НАЛАШТУВАННЯ
+- через усе сказане вище вам слід вибрати лише один спосіб і використовувати його на всіх пристроях (памʼятайте, що на момент написання всі інші вивантажувачі використовують v1). Якщо ви вирішите перейти на v3, виберіть v3 в AAPS і в усіх AAPSClient
+- v3 краще через ефективність
+- використовувати websockets з v3 чи ні — залежить від ваших уподобань
+- ДУЖЕ рекомендовано, щоб AAPS збирав усі дані, а потім вивантажував їх у NS як єдиний вивантажувач. Усі інші пристрої/застосунки мають лише читати з NS. Так ви уникнете конфліктів і помилок синхронізації. Це стосується і передавання даних ГК в NS через Dexcom Share connector тощо
 
 ---
 
 (version3100)=
 
-**Version 3.1.0**
+**Версія 3.1.0**
 
-Release date: 19-07-2022
+Дата випуску: 19-07-2022
 
 [Примітки до випуску](https://github.com/nightscout/AndroidAPS/releases/tag/3.1.0)
 
 ---
 
-**Version 3.0.0**
+**Версія 3.0.0**
 
-Release date: 31-01-2022
+Дата випуску: 31-01-2022
 
 [Примітки до випуску](https://github.com/nightscout/AndroidAPS/releases/tag/3.0.0)
 
@@ -663,11 +663,11 @@ Release date: 31-01-2022
 
 (version2821)=
 
-## Version 2.8.2.1
+## Версія 2.8.2.1
 
-Release date: 05-10-2021
+Дата випуску: 05-10-2021
 
-This version is the last one supporting Android 8. [Примітки до випуску](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2.1)
+Це остання версія, яка підтримує Android 8. [Примітки до випуску](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2.1)
 
 ---
 
@@ -681,9 +681,9 @@ This version is the last one supporting Android 8. [Примітки до вип
 
 (version-2811)= (important-hints-2-8-1-1)=
 
-**Version 2.8.1.1**
+**Версія 2.8.1.1**
 
-Release date: 12-01-2021
+Дата випуску: 12-01-2021
 
 [Примітки до випуску](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.1.1)
 
@@ -691,9 +691,9 @@ Release date: 12-01-2021
 
 (Releasenotes-version-2-8-0)=
 
-**Version 2.8.0**
+**Версія 2.8.0**
 
-Release date: 01-01-2021
+Дата випуску: 01-01-2021
 
 [Примітки до випуску](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.0)
 
@@ -701,9 +701,9 @@ Release date: 01-01-2021
 
 (Releasenotes-version-2-7-0)=
 
-**Version 2.7.0**
+**Версія 2.7.0**
 
-Release date: 24-09-2020
+Дата випуску: 24-09-2020
 
 [Примітки до випуску](https://github.com/nightscout/AndroidAPS/releases/tag/2.7.0)
 
@@ -711,41 +711,41 @@ Release date: 24-09-2020
 
 (Releasenotes-version-2-6-1-4)=
 
-**Version 2.6.1.4**
+**Версія 2.6.1.4**
 
-Release date: 04-05-2020
+Дата випуску: 04-05-2020
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2614)
 
 ---
 
-**Version 2.6.1.3**
+**Версія 2.6.1.3**
 
-Release date: 03-05-2020
+Дата випуску: 03-05-2020
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2613)
 
 ---
 
-**Version 2.6.1.2**
+**Версія 2.6.1.2**
 
-Release date: 19-04-2020
+Дата випуску: 19-04-2020
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2612)
 
 ---
 
-**Version 2.6.1.1**
+**Версія 2.6.1.1**
 
-Release date: 06-04-2020
+Дата випуску: 06-04-2020
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2611)
 
 ---
 
-**Version 2.6.1**
+**Версія 2.6.1**
 
-Release date: 21-03-2020
+Дата випуску: 21-03-2020
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-261)
 
@@ -753,17 +753,17 @@ Release date: 21-03-2020
 
 (Releasenotes-version-2-6-0)=
 
-**Version 2.6.0**
+**Версія 2.6.0**
 
-Release date: 29-02-2020
+Дата випуску: 29-02-2020
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-260)
 
 ---
 
-**Version 2.5.1**
+**Версія 2.5.1**
 
-Release date: 31-10-2019
+Дата випуску: 31-10-2019
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-251)
 
@@ -771,49 +771,49 @@ Release date: 31-10-2019
 
 (Releasenotes-version-2-5-0)=
 
-**Version 2.5.0**
+**Версія 2.5.0**
 
-Release date: 26-10-2019
+Дата випуску: 26-10-2019
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-250)
 
 ---
 
-**Version 2.3**
+**Версія 2.3**
 
-Release date: 25-04-2019
+Дата випуску: 25-04-2019
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-23)
 
 ---
 
-**Version 2.2.2**
+**Версія 2.2.2**
 
-Release date: 07-04-2019
+Дата випуску: 07-04-2019
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-222)
 
 ---
 
-**Version 2.2**
+**Версія 2.2**
 
-Release date: 29-03-2019
+Дата випуску: 29-03-2019
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-22)
 
 ---
 
-**Version 2.1**
+**Версія 2.1**
 
-Release date: 03-03-2019
+Дата випуску: 03-03-2019
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-21)
 
 ---
 
-**Version 2.0**
+**Версія 2.0**
 
-Release date: 03-11-2018
+Дата випуску: 03-11-2018
 
 [Примітки до випуску](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-20)
 
