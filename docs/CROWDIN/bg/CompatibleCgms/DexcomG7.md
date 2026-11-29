@@ -40,9 +40,9 @@ Dexcom BYODA вече е много стара версия на приложе�
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** не смята xDrip в режим Companion App за [надежден източник на данни за КЗ](#GettingStarted-TrustedBGSource): SMB не са разрешени по всяко време.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+За да четете известията на приложението Dexcom без xDrip, като надежден източник на данни, използвайте [Четец на Нотификации](#DexcomG7-notification-reader).
 ```
 
 ### Четене на известията от приложението Dexcom
@@ -106,49 +106,49 @@ To read the Dexcom app notifications without xDrip, as a trusted data source, us
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. Четец на Нотификации (G7, ONE+ и Stelo)
 
-Официалното приложение Dexcom остава свързано със сензора. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+Официалното приложение Dexcom остава свързано със сензора. **AAPS** чете стойността на глюкозата директно от известието на приложението Dexcom, без друго приложение между тях.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Стойностите от приложенията Dexcom G7, ONE+ и Stelo са [надежден източник на данни за КЗ](#GettingStarted-TrustedBGSource): SMB могат да бъдат разрешени по всяко време.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+В сравнение с другите методи на тази страница, Четецът на Нотификации има ограничения:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **Няма стрелка за тенденцията** и **няма попълване на пропуските (backfill)**: стойностите, пропуснати докато телефонът е бил изключен или извън обхват, се губят.
+- Всяка стойност получава времето, в което се е появило известието, а не точното време на измерването от сензора.
+- Четат се само стойности между 40 и 405 mg/dl (2,2 и 22,5 mmol/l). „LOW“ и „HIGH“ не се четат.
+- Stelo дава стойност на всеки 15 минути.
 
-### Set up the Dexcom app
+### Настройте приложението Dexcom
 
 - Оставете приложението Dexcom инсталирано и свързано със сензора.
-- Make sure the Dexcom app shows the current glucose value in its notification. Известията му трябва да остават видими: не ги заглушавайте и не ги скривайте.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- Уверете се, че приложението Dexcom показва текущата стойност на глюкозата в известието си. Известията му трябва да остават видими: не ги заглушавайте и не ги скривайте.
+- Използвайте в приложението Dexcom същите мерни единици за глюкозата (mg/dl или mmol/l) като в **AAPS**. Иначе **AAPS** не може да прочете стойността.
 
 ### Конфигурация в AAPS
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- Изберете **Четец на Нотификации** в [**Конфигурация → Източник на КЗ**](#Config-Builder-bg-source) и потвърдете смяната.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![Източник на КЗ: избран е Четец на Нотификации](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- Обратно на главния екран **AAPS** показва **Нужни са разрешения**. До **Достъп до Нотификации** докоснете **Позволи**.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![Нужни са разрешения: Достъп до Нотификации](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android отваря своя списък с достъп до известията (името му зависи от версията на Android, например *Notification read, reply & control*). Изберете **AAPS**, включете **Разрешаване на достъпа до известията** (Allow notification access) и потвърдете с **Разрешаване** (Allow).
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android иска да разрешите достъпа до известията за AAPS](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android предупреждава, че **AAPS** може да чете всичките ви известия. **AAPS** чете само известията на поддържаните приложения за CGM и пренебрегва всички останали.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![Достъпът до известията е разрешен за AAPS](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. След това се върнете на екрана за достъп до известията и го разрешете.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- Ако **Разрешаване на достъпа до известията** (Allow notification access) е в сиво (*Контролира се от ограничена настройка* (Controlled by Restricted Setting)), Android го блокира, защото **AAPS** не е инсталиран от Play Store. Отворете информацията за приложението **AAPS** (продължително натискане на иконата на **AAPS** > **Информация за приложението** (App info)), докоснете менюто с трите точки горе вдясно и изберете **Разрешаване на ограничените настройки** (Allow restricted settings). След това се върнете на екрана за достъп до известията и го разрешете.
+- Стойностите се появяват в **AAPS**, когато приложението Dexcom покаже нова стойност.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Ако известието на приложението Dexcom показва повече от едно число за глюкозата или нито едно, **AAPS** пропуска това известие.
 ```
