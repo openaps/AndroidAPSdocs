@@ -172,7 +172,7 @@ Vraťte se zpět šipkou v levém horním rohu. Průvodce teď zobrazí „**Hes
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**NEZTRAŤTE SVÉ HLAVNÍ HESLO**. Poznamenejte si ho _např._ na Disk Google. To je dobré místo, protože Google ho za vás zálohuje. Váš telefon nebo poočítač se může porouchat a vy byste mohli skončit bez vašeho aktuálního hesla. Pokud byste ztratili Hlavní heslo do aplikace (Master password), bylo by v budoucnu obtížné obnovit nastavení profilu a vaše splněné **Cíle**. See [How to reset the master password?](#FAQ-reset-master-password)
+**NEZTRAŤTE SVÉ HLAVNÍ HESLO**. Poznamenejte si ho _např._ na Disk Google. To je dobré místo, protože Google ho za vás zálohuje. Váš telefon nebo poočítač se může porouchat a vy byste mohli skončit bez vašeho aktuálního hesla. Pokud byste ztratili Hlavní heslo do aplikace (Master password), bylo by v budoucnu obtížné obnovit nastavení profilu a vaše splněné **Cíle**. Viz [Jak resetovat hlavní heslo?](#FAQ-reset-master-password)
 ```
 
 Až budete hotovi, stiskněte „**DALŠÍ**“ a přejděte na další obrazovku.
@@ -182,7 +182,7 @@ Až budete hotovi, stiskněte „**DALŠÍ**“ a přejděte na další obrazovk
 
 Tato obrazovka se zobrazí, jen když **AAPS** najde v adresáři **AAPS** dříve exportované nastavení („Nalezeno uložené nastavení“), například když aplikaci přeinstalujete nebo přecházíte na nový telefon.
 
-- Chcete-li obnovit předchozí konfiguraci, stiskněte „**Importovat nastavení**“ – viz [Vytváření a obnova záloh](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Chcete-li obnovit předchozí konfiguraci, stiskněte „**Importovat nastavení**“ – viz [Vytváření a obnova záloh](../Maintenance/ExportImportSettings.md). Po úspěšném importu se Průvodce nastavením zavře: importovaná nastavení nahradí zbývající kroky.
 - Chcete-li začít s novou konfigurací, stiskněte „**DALŠÍ**“ a pokračujte v Průvodci.
 
 ![Importujte nastavení](../images/setup-wizard/Wizard-ImportSettings.png)
