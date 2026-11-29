@@ -14,7 +14,7 @@ Omnipod 5 ([דף הבית](https://www.omnipod.com/))
 
 ![מנהל ההתקן ל-Omnipod 5 בפיתוח](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+ראו [Omnipod 5](../CompatiblePumps/Omnipod5.md) כדי להבין איך עובד מנהל ההתקן שנמצא בפיתוח.
 
 Tandem: t:Mobi ([דף הבית](https://www.tandemdiabetes.com/))
 
@@ -24,15 +24,15 @@ Tandem: t:Mobi ([דף הבית](https://www.tandemdiabetes.com/))
 
 ### Kaleido ([Homepage](https://www.hellokaleido.com/))
 
-**Loop status:** Pump is a Loop candidate, but protocol is unknown at the time. No interest in open source from the vendor.
+**מצב התמיכה בלולאה:** המשאבה מועמדת לשימוש בלולאה, אך הפרוטוקול אינו ידוע כרגע. לספק אין עניין בקוד פתוח.
 
-**Hardware requirement for AAPS:** None. It seems to be BT enabled.
+**דרישות חומרה עבור AAPS:** אין. נראה שהיא תומכת ב-BT.
 
 ### Tandem: t:slim X3 ([דף הבית](https://www.tandemdiabetes.com/about-us/pipeline))
 
 **מצב התמיכה בלולאה:** אולי מועמדת לשימוש בלולאה בעתיד. התקווה היא ש-t:slim X3 תאפשר שליטה מלאה מהטלפון, מה שיאפשר תמיכה ב-AAPS, אך לוח הזמנים והתכונות עדיין לא ידועים.
 
-**Hardware requirement for AAPS:** None. צפוי שתתמוך ב-Bluetooth.
+**דרישות חומרה עבור AAPS:** אין. צפוי שתתמוך ב-Bluetooth.
 
 **הערות:** עדיין לא יצאה לשוק. נראה ש-Tandem דוחה שוב ושוב את t:slim X3 בתוכניות שלה, לטובת t:Mobi (כולל גרסה ללא צינורית) ו-Sigi (משאבת הפאץ' שלה).
 
@@ -40,25 +40,25 @@ Tandem: t:Mobi ([דף הבית](https://www.tandemdiabetes.com/))
 
 **מצב התמיכה בלולאה:** מועמדת לשימוש בלולאה.
 
-**Hardware requirement for AAPS:** None. היא תומכת ב-Bluetooth.
+**דרישות חומרה עבור AAPS:** אין. היא תומכת ב-Bluetooth.
 
-### Willcare Insulin pump ([Homepage](http://shinmyungmedi.com/en/))
+### משאבת האינסולין Willcare ([דף הבית](http://shinmyungmedi.com/en/))
 
 **מצב התמיכה בלולאה:** כרגע אינה מועמדת לשימוש בלולאה, אך צוות החברה פנה אלינו והוא מעוניין להתאים את המשאבה לשימוש בלולאה (נראה שחסרות רק פקודות קריאה והגדרה של פרופיל).
 
-**Hardware requirement for AAPS:** None. It seems to be BT enabled.
+**דרישות חומרה עבור AAPS:** אין. נראה שהיא תומכת ב-BT.
 
-**Comments:** Since company is interested in integration with AAPS, they might do implementation themselves.
+**הערות:** מכיוון שהחברה מעוניינת בשילוב עם AAPS, ייתכן שתבצע את המימוש בעצמה.
 
 ### Ypsopump ([דף הבית](https://www.ypsomed.com/))
 
 **מצב התמיכה בלולאה:** מועמדת לשימוש בלולאה. הקהילה פענחה את פרוטוקול ה-Bluetooth של המשאבה (reverse engineering), כך שתקשורת איתה אפשרית עקרונית.
 
-**Hardware requirement for AAPS:** None. היא תומכת ב-Bluetooth.
+**דרישות חומרה עבור AAPS:** אין. היא תומכת ב-Bluetooth.
 
 **הערות:** ה-Ypsopump מגנה על תקשורת ה-Bluetooth שלה בהצפנה כבדה של צד שלישי. העבודה איתה דורשת ידע טכני רב, ולכן קשה לבנות מנהל התקן אמין ולתחזק אותו. עדיין אין מנהל התקן AAPS שמוכן לשימוש יומיומי.
 
-## Pumps no longer sold (companies no longer operating)
+## משאבות שכבר אינן נמכרות (החברות אינן פעילות עוד)
 
 ### Animas Vibe
 
@@ -68,13 +68,13 @@ Tandem: t:Mobi ([דף הבית](https://www.tandemdiabetes.com/))
 
 ### Accu-Chek Insight
 
-**Comments:** End of support March 2025.
+**הערות:** התמיכה הסתיימה במרץ 2025.
 
 ## משאבות שלא מתאימות ללולאה
 
 ### Medtronic Bluetooth
 
-**Comments:** Medtronic [withdrew](https://www.tidepool.org/blog/tidepool-loop-partner-update-ace-pumps).
+**הערות:** Medtronic [פרשה](https://www.tidepool.org/blog/tidepool-loop-partner-update-ace-pumps).
 
 ### Tandem: t:slim X2 ([Homepage](https://www.tandemdiabetes.com/))
 
@@ -82,39 +82,39 @@ Tandem: t:Mobi ([דף הבית](https://www.tandemdiabetes.com/))
 
 ### Accu-Chek Solo
 
-**Comments:** No community success in communicating with the Solo pump.
+**הערות:** הקהילה לא הצליחה לתקשר עם משאבת Solo.
 
-## Requirements for pumps being loopable
+## דרישות ממשאבות לשימוש בלולאה
 
-**Prerequisite**
+**תנאי מוקדם**
 
-- Pump has to support some kind of remote control. (BT, Radio frequency, etc)
-- Protocol is hacked/documented/etc.
+- המשאבה חייבת לתמוך בסוג כלשהו של שליטה מרחוק. (BT, תדר רדיו וכדומה)
+- הפרוטוקול פוענח, תועד וכדומה.
 
 **דרישות מינימום**
 
-- Set Temporary Basal Rate
-- Get Status
-- Cancel Temporary Basal Rate
+- הגדרת בזאלי זמני
+- קבלת מצב
+- ביטול בזאלי זמני
 
-**For oref1(SMB) or Bolusing:**
+**עבור oref1(SMB) או מתן בולוס:**
 
 - הגדרת בולוס
 
-**Good to have**
+**רצוי שיהיה**
 
 - Cancel Bolus
-- Get Basal Profile (almost requirement)
-- Set Basal Profile (nice to have)
-- Read History 
+- קריאת פרופיל בזאלי (כמעט חובה)
+- הגדרת פרופיל בזאלי (רצוי)
+- קריאת היסטוריה 
 
-**Other (not required but good to have)**
+**אחר (לא נדרש, אך רצוי)**
 
 - הגדרת בולוס ממושך
-- Cancel Extended Bolus
-- Read History
-- Read TDD
+- ביטול בולוס ממושך
+- קריאת היסטוריה
+- קריאת TDD
 
-### Other pumps support
+### תמיכה במשאבות אחרות
 
-If you have any other pumps you would like to see status on, please contact us on discord.
+אם יש משאבות אחרות שברצונכם לראות את מצב התמיכה בהן, צרו איתנו קשר ב-Discord.
