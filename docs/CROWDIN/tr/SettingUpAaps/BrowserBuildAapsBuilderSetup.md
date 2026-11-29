@@ -53,20 +53,20 @@ Depo şablondan oluşturulmamış. Onu silin (**Settings** → sayfanın en alt�
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-You already have your repository: close the GitHub tab and go on with this page. If your key is already in it, continue with [step 4](#aaps-builder-setup-step4). Bkz. [sorun giderme](#aaps-builder-ts-repo-exists).
+Deponuz zaten var: GitHub sekmesini kapatın ve bu sayfayla devam edin. Anahtarınız zaten depodaysa [4. adımla](#aaps-builder-setup-step4) devam edin. Bkz. [sorun giderme](#aaps-builder-ts-repo-exists).
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Kopyanızı güncelleme (mevcut AAPS Builder deposu)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. `KEYSTORE_SET` secret'ınız olduğu gibi kalır.
+Derleme adımları sizin için güncellenir: her derlemede deponuz, AAPS geliştiricilerinin nightscout/aaps-builder içinde yayımladığı sürümü çalıştırır ve deponuzda hiçbir şey değişmez. İş akışı (workflow) dosyanızı yalnızca [Doküman güncellemeleri & değişiklikleri](../Maintenance/DocumentationUpdate.md) bunu duyurduğunda (örneğin yeni bir derleme varyantı için) veya deponuz bu sayfanın önceki bir sürümüyle ya da eski şablondan oluşturulduysa bir kez değiştirirsiniz. `KEYSTORE_SET` secret'ınız olduğu gibi kalır.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow (En yeni iş akışını aç)</a>
 
    Bilgisayarda, dosyanın sağ üst köşesindeki **kopyalama simgesine** ("Copy raw file") tıklayın. Telefonda bunun yerine <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">düz metin sürümünü</a> açın, metne basılı tutun → **Tümünü seç** → **Kopyala**.
 2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file (İş akışı dosyamı aç)</a>
 
-   `.github/workflows/build.yml` dosyasını <code class="aapsb-repoUrl"></code> içinde açar. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+   `.github/workflows/build.yml` dosyasını <code class="aapsb-repoUrl"></code> içinde açar. Dosyanın sağ üstündeki **⋯** menüsüne, ardından **Edit file… In place** seçeneğine dokunun (bilgisayarda kaleme tıklayın).
 3. Tüm metni kopyaladığınız iş akışıyla değiştirin (telefonda: basılı tutun → **Tümünü seç** → **Yapıştır**), ardından **Commit changes…** düğmesine iki kez tıklayın. Dosyanın ilk satırı sürümünü gösterir.
 
 </div>
@@ -158,7 +158,7 @@ Oluşturma bitince e-posta almak ister misiniz? GitHub size yalnızca bir oluşt
 :class: warning
 
 1. Deponuzu açın ve `workflows/build.yml` dosyasını içeren bir `.github` klasörü olduğunu kontrol edin. Depo boşsa şablondan oluşturulmamıştır: onu silin (**Settings** → sayfanın en altı → **Delete this repository**) ve düğmeyle [1. adımı](#aaps-builder-setup-step1) yeniden yapın.
-2. The file is there, but GitHub shows "This workflow does not exist": see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+2. Dosya orada ama GitHub "This workflow does not exist" (bu iş akışı yok) gösteriyor: [sorun giderme](#aaps-builder-ts-workflow-not-found) bölümüne bakın.
 3. Actions sekmesini açın. İş akışlarının devre dışı olduğunu söylüyorsa, onları etkinleştirmek için yeşil düğmeye tıklayın. Ardından listede "Build AAPS" öğesine tıklayın.
 ```
 
@@ -204,7 +204,7 @@ APK'nın Google Drive'ınızda da görünmesini (süresiz saklanır) ister misin
    Google yeni bir sekmede açılır. Google hesabınızı seçin ve AAPS'in kendi dosyalarını görmesine ve değiştirmesine izin verin. Google uygulamanın doğrulanmadığını söylerse "Advanced" (Gelişmiş), ardından "Go to …" (… sitesine git) seçeneğine dokunun.
 2. Ardından yeni sekme **"This site can't be reached"** (bu siteye ulaşılamıyor) veya **"127.0.0.1 refused to connect"** (127.0.0.1 bağlanmayı reddetti) gibi bir hata gösterir. **Bu beklenen bir durumdur.** Google'ın yanıtı o sekmenin adresindedir.
 
-   Tap the address bar of that tab, then the copy icon next to the address (on a computer: select the whole address and copy it). Adres `http://127.0.0.1:47913/` ile başlar. Birkaç dakika içinde bu sayfaya geri dönün: yanıt yalnızca kısa bir süre geçerlidir.
+   O sekmenin adres çubuğuna, ardından adresin yanındaki kopyalama simgesine dokunun (bilgisayarda: adresin tamamını seçip kopyalayın). Adres `http://127.0.0.1:47913/` ile başlar. Birkaç dakika içinde bu sayfaya geri dönün: yanıt yalnızca kısa bir süre geçerlidir.
 3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here (Kopyalanan adresi buraya yapıştırın)</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2 (GDRIVE_OAUTH2'yi al)</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>
