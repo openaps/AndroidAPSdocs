@@ -12,8 +12,8 @@ Libre2 OOP（在[此处](#Libre2_OOP2)查找）生成的血糖读数与原装读
 
 使用蓝牙发射器存在若干重要优势：
 
--   You can choose various OOP2 calibration strategies (1): have the reader values using "no calibration", or calibrate the sensor like a Libre 1 using "calibrate based on raw" or ultimately calibrate the reader-like values with "calibrate based on glucose".  
-  Make sure to leave OOP1 disabled (2).
+-   您可以选择不同的 OOP2 校准策略（1）：选择 "no calibration" 得到与读取器相同的数值，或选择 "calibrate based on raw" 像 Libre 1 一样校准传感器，或者选择 "calibrate based on glucose" 校准与读取器相同的数值。  
+  请确保 OOP1 保持禁用（2）。
 
     → 汉堡菜单 → 设置 → 较少使用的设置 → 其他杂项选项
 
@@ -30,9 +30,9 @@ Libre2 OOP（在[此处](#Libre2_OOP2)查找）生成的血糖读数与原装读
 
 ![xDrip 启动 Libre 发射器和传感器 3](../images/xDrip_Libre_Transmitter03.png)
 
-此操作不会实际启动任何 Libre2 传感器， 也不会与传感器有任何交互。这只是告诉 xDrip 有一个新 传感器正在提供血糖值。 If available, enter two blood-measured values for the initial calibration. 现在 xDrip 中应每 5 分钟 显示一次血糖值。跳过的数值， 例如因为您离手机太远而漏掉的数值，不会 回填。
+此操作不会实际启动任何 Libre2 传感器， 也不会与传感器有任何交互。这只是告诉 xDrip 有一个新 传感器正在提供血糖值。如果可以，请输入两个指血 测量值作为初始校准。现在 xDrip 中应每 5 分钟 显示一次血糖值。跳过的数值， 例如因为您离手机太远而漏掉的数值，不会 回填。
 
-更换传感器后，xDrip 会自动识别新传感器， 并删除所有校准数据。 You may check your blood glucose after activation and make a new initial calibration.
+更换传感器后，xDrip 会自动识别新传感器， 并删除所有校准数据。激活后您可以检查血糖， 并重新进行一次初始校准。
 
 ### 配置 AAPS（仅用于闭环）
 
@@ -40,7 +40,7 @@ Libre2 OOP（在[此处](#Libre2_OOP2)查找）生成的血糖读数与原装读
 
 ![配置 > 血糖来源，已选择 xDrip+ BG](../images/v4/Configuration/configuration_bg_source.png)
 
--   If AAPS does not receive BG values when phone is in airplane mode, use 'Identify receiver' as described on [xDrip settings page](#xdrip-identify-receiver).
+-   如果手机处于飞行模式时 AAPS 收不到血糖值， 请按照 [xDrip 设置页面](#xdrip-identify-receiver)上的说明使用 'Identify receiver'。
 
 ## 2. 使用 xDrip 直接连接
 
@@ -66,7 +66,7 @@ xDrip 不支持直接连接美国（US）和澳大利亚（AUS）版本的 Libre
 
 这对于闭环是强制性的。曲线看起来平滑，闭环结果非常好。警报所依据的原始值 跳动稍大一些，但与读取器 显示的数值一致。此外，可以在 xDrip 图表中显示 原始值，以便及时应对血糖的 快速变化。请启用 Less Common Settings \> Advanced Settings for Libre2 \> "show Raw values" 和 "show Sensors Infos"。这样原始值会额外显示为 白色小点，并且系统菜单中 可以查看更多传感器信息。
 
-当血糖快速波动时，原始数值极具参考价值。 Even if the dots are jumpier you would detect the tendency much better than using the smoothed line to make proper therapy decisions.
+当血糖快速波动时，原始数值极具参考价值。即使这些点跳动得更厉害，您也能比使用平滑曲线更好地看出变化趋势， 从而做出正确的治疗决定。
 
 → 汉堡菜单 → 设置 → 较不常见的设置 → Libre 2 的高级设置
 
@@ -76,7 +76,7 @@ xDrip 不支持直接连接美国（US）和澳大利亚（AUS）版本的 Libre
 
 #### 校准
 
-You can calibrate the Libre2 **with an offset of -40 mg/dL to +20 mg/dL \[-2.2 mmol/L to +1.1 mmol/L\]** (intercept). 斜率参数不可调整。请在设置新传感器后 用指血检查，注意传感器植入后最初 12 小时内读数可能不准确。由于可能存在与血液测量值的显著差异，请每24小时进行验证，必要时重新校准。如果 几天后传感器读数完全不对， 就应该更换传感器。
+您可以用 **-40 mg/dL 至 +20 mg/dL 的偏移量 \[-2.2 mmol/L 至 +1.1 mmol/L\]**（截距）校准 Libre2。斜率参数不可调整。请在设置新传感器后 用指血检查，注意传感器植入后最初 12 小时内读数可能不准确。由于可能存在与血液测量值的显著差异，请每24小时进行验证，必要时重新校准。如果 几天后传感器读数完全不对， 就应该更换传感器。
 
 ## 3. 使用 Diabox
 
