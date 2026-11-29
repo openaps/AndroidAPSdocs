@@ -3,10 +3,10 @@
 # Opzione 1 – Genera un nuovo keystore
 
 ```{note}
-This is part of [Step 2 – Create your signing keystore](BrowserBuildKeystore.md) of the [Browser build](BrowserBuild.md). Controlla di aver letto la [scelta tra Opzione 1 e Opzione 2](#aaps-ci-preparation).
+Questa pagina fa parte del [Passo 2 – Crea il tuo keystore di firma](BrowserBuildKeystore.md) della [Build da browser](BrowserBuild.md). Controlla di aver letto la [scelta tra Opzione 1 e Opzione 2](#aaps-ci-preparation).
 ```
 
-L'Opzione 1 genera per te un keystore di firma completamente nuovo. It is suitable for first-time users, or those without a JKS, or who have forgotten the password or alias.
+L'Opzione 1 genera per te un keystore di firma completamente nuovo. Va bene per chi lo fa la prima volta, per chi non ha un JKS o per chi ha dimenticato la password o l'alias.
 
 ## Scegli il tuo dispositivo
 
@@ -14,13 +14,13 @@ L'Opzione 1 genera per te un keystore di firma completamente nuovo. It is suitab
 Fai la build da un **telefono Android**? Usa invece [AAPS Builder](BrowserBuildAapsBuilder.md): non serve il file di preparazione.
 ```
 
-Follow the page that matches the device you are building from:
+Segui la pagina adatta al dispositivo da cui fai la build:
 
-- **[Computer](BrowserBuildO1Computer.md)** – Windows, Mac or Linux.
+- **[Computer](BrowserBuildO1Computer.md)**: Windows, Mac o Linux.
 - **[iPhone / iPad](BrowserBuildO1iPhone.md)**.
 
 ```{tip}
-You can switch device at any time – just open the matching page.
+Puoi cambiare dispositivo in qualsiasi momento: basta aprire la pagina giusta.
 ```
 
 ```{toctree}
