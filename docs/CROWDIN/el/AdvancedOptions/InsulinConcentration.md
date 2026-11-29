@@ -185,11 +185,11 @@
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Η νέα ινσουλίνη είναι ήδη στην αντλία πριν γραφτεί σε αυτήν το προφίλ με τη νέα συγκέντρωση. Μέχρι να γραφτεί, η αντλία δίνει λάθος ποσότητα ινσουλίνης.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Όσο το προφίλ δεν έχει γραφτεί ακόμα, το **AAPS** αρνείται bolus, SMB, TBR και εκτεταμένα bolus: *Το προφίλ με τη νέα ινσουλίνη δεν έχει γραφτεί ακόμα στην αντλία. Δεν μπορεί να χορηγηθεί ινσουλίνη μέχρι να γραφτεί.* Η πλήρωση και η ακύρωση λειτουργούν κανονικά.
+- Αν η εγγραφή του προφίλ αποτύχει, το **AAPS** δίνει τον συναγερμό **Η αλλαγή ινσουλίνης απέτυχε**, και τον δίνει ξανά σε κάθε νέα προσπάθεια μέχρι να γραφτεί το προφίλ. **Αποσυνδέστε ή αφαιρέστε την αντλία**, ελέγξτε τη γλυκόζη αίματος (BG) και δώστε ινσουλίνη με άλλον τρόπο αν χρειάζεται. Συνδέστε ξανά την αντλία μόνο αφού γραφτεί το προφίλ.
+- Αν αποτύχει η ίδια η πλήρωση, ούτε η ινσουλίνη αλλάζει. Αν η νέα ινσουλίνη είναι ήδη στην αντλία, μη συνδέσετε την αντλία και κάντε ξανά την αλλαγή ινσουλίνης.
 ```
 
 Αν μια προσωρινή **Αλλαγή Προφίλ** (με διάρκεια) είναι ενεργή όταν αλλάζετε την ινσουλίνη, η νέα ινσουλίνη δίνεται και στο προφίλ που επιστρέφει όταν τελειώσει η προσωρινή αλλαγή. Η παλιά ινσουλίνη δεν επιστρέφει.
