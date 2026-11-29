@@ -74,7 +74,7 @@ AAPS用于控制您的泵并输注胰岛素。根据欧洲现行的规定，所�
   * AAPS 以及您使用的其他应用（例如 xDrip、Juggluco、BYODA）的当前[apk](../SettingUpAaps/BuildingAaps.md)。
   * 您的密钥库（keystore）文件（构建 apk 时生成）及其密码，
   * AAPS 和其他应用最新的设置导出文件，
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * 您的 **AAPS** 主密码：没有它，就无法导入设置文件。如果您忘记了它，请参阅[如何重置主密码？](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -161,7 +161,7 @@ NSClient 状态会显示没有发送数据的原因：
 
 #### 工作
 
-根据您的工作，您可以选择在工作日使用不同的胰岛素系数。作为闭环用户，您应该考虑为典型的工作日使用[配置文件切换](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)。例如，如果您的工作强度较低（如坐在办公桌前），您可以切换到高于 100% 的配置；如果您整天活动且站立，则可以切换到低于 100% 的配置。 You could also consider a high or low temporary target or a [time shift of your profile](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) when working much earlier or later than regular, or if you work different shifts. 您也可以创建第二个配置文件（例如“家”和“工作日”），每天切换到您实际需要的配置文件，或将您的工作日设置保存为一个[情景](#scenes)。
+根据您的工作，您可以选择在工作日使用不同的胰岛素系数。作为闭环用户，您应该考虑为典型的工作日使用[配置文件切换](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)。例如，如果您的工作强度较低（如坐在办公桌前），您可以切换到高于 100% 的配置；如果您整天活动且站立，则可以切换到低于 100% 的配置。如果您的工作时间比平常早很多或晚很多，或者您需要轮班，也可以考虑使用较高或较低的临时目标，或者[对配置文件进行时间偏移](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile)。您也可以创建第二个配置文件（例如“家”和“工作日”），每天切换到您实际需要的配置文件，或将您的工作日设置保存为一个[情景](#scenes)。
 
 ### 休闲活动
 
@@ -175,7 +175,7 @@ NSClient 状态会显示没有发送数据的原因：
 
 使用闭环时，您可以尝试以下步骤：
 
-* Make a [profile switch](#ProfileSwitch-change-percentage) below 100%: tap the profile name on the main screen, tap the round **▶** button, then set **Percentage** and **Duration**.
+* 进行一次低于 100% 的[配置文件切换](#ProfileSwitch-change-percentage)：点击主界面上的配置文件名称，点击圆形的**▶**按钮，然后设置**百分比**和**持续时间**。
 * 将[活动临时目标](#TempTargets-activity-temp-target)设置为高于你的标准目标。当百分比低于 100% 并设置了持续时间时，同一个**激活**界面会提供一个**临时目标 / 活动**开关，可以同时启动两者。
 * 如果使用SMB，请确保禁用["在高临时目标时启用SMB"](#Open-APS-features-enable-smb-with-high-temp-targets)和["始终启用SMB"](#Open-APS-features-enable-smb-always)选项。
 
@@ -194,7 +194,7 @@ NSClient 状态会显示没有发送数据的原因：
 在闭环模式下饮酒存在风险，因为算法无法准确预测酒精对血糖的影响。您需要通过AAPS的以下功能来探索适合自己的处理方法：
 
 * 停用闭环模式并手动控制糖尿病，或
-* setting high temp targets and deactivating UAM to avoid the loop increasing IOB due to an unannounced meal or
+* 设置较高的临时目标并停用 UAM，以避免闭环因未报备进餐而增加 IOB，或
 * 进行[配置文件切换](#ProfileSwitch-change-percentage)，使百分比明显低于 100% 
 
 *饮酒*[情景](#scenes)模板是一个起点，您可以根据自己的方法进行调整。
@@ -294,7 +294,7 @@ NSClient 状态会显示没有发送数据的原因：
 1. 在 AAPS 目录的 `extra` 子文件夹（通常为 `AAPS/extra`）中创建一个名为 `PasswordReset` 的空文件（没有文件扩展名）。
 2. 重新启动 **AAPS**。泵必须处于连接状态：**AAPS** 会显示“正在等待泵…”，并需要在 30 秒内读取泵的序列号。
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  要重新启动，请通过**菜单**（☰）> **退出**退出 **AAPS**，然后再次打开它。 **AAPS** 只有在完全重新启动时才会查找该文件。关闭屏幕或划掉应用是不够的，因为 **AAPS** 会继续在后台运行。如果没有出现“正在等待泵…”，请在 **AAPS** 的 Android **应用信息**中使用**强行停止**，或重新启动手机。在已安装的应用之上再次安装您当前的 **AAPS** apk 也可以：这样会保留您的设置。
 
 3. **AAPS** 显示“密码已设置！”：您的主密码现在是您的**泵序列号**。 `PasswordReset` 文件会被自动删除。
 
@@ -367,9 +367,9 @@ NSClient 状态会显示没有发送数据的原因：
 
 #### 我的 Link/泵/Pod 无响应（RL/OL/EmaLink…）
 
-With some phones, there are Bluetooth disconnects from the Links (RL/OL/EmaLink).
+在某些手机上，Link（RL/OL/EmaLink）会出现蓝牙断开。
 
-Some also have non responsive Links (AAPS says that they are connected but the Links can't reach or command the pump).
+有些手机上的 Link 还会无响应（AAPS 显示已连接，但 Link 无法连接或控制泵）。
 
 请先尝试泵界面上的**重置 RileyLink**按钮（请参阅您的泵的页面：[Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump)、[Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)）。如果这样没有帮助，让所有这些部件一起正常工作的最简单方法是：
 
@@ -405,7 +405,7 @@ Some also have non responsive Links (AAPS says that they are connected but the L
 
 血糖来源快捷方式上的红色警告标记是 AAPS 的一项安全功能。完整说明请参阅[血糖警告标志](#aaps-screens-bg-warning-sign)。
 
-底部栏中血糖来源快捷方式上的红色警告标记（旧版本中的红色三角形）表示您有重复的血糖值，AAPS 无法准确计算增量。闭环会被切换到**低血糖暂停**模式：它仍会减少或暂停您的基础率，以防止低血糖，但不会给予矫正胰岛素。您需要将每个重复的值删除一个，才能清除此警告。点击该快捷方式，打开您的[血糖来源界面](#aaps-screens-bg-source)：重复的值会以红色突出显示。长按您要删除的一行，在每组重复的行中勾选一行，然后点击垃圾桶图标。如果存在过多重复血糖值，您可能需要重置AAPS数据库。 In this case, you'll also lose stats, IOB, COB, selected profile.
+底部栏中血糖来源快捷方式上的红色警告标记（旧版本中的红色三角形）表示您有重复的血糖值，AAPS 无法准确计算增量。闭环会被切换到**低血糖暂停**模式：它仍会减少或暂停您的基础率，以防止低血糖，但不会给予矫正胰岛素。您需要将每个重复的值删除一个，才能清除此警告。点击该快捷方式，打开您的[血糖来源界面](#aaps-screens-bg-source)：重复的值会以红色突出显示。长按您要删除的一行，在每组重复的行中勾选一行，然后点击垃圾桶图标。如果存在过多重复血糖值，您可能需要重置AAPS数据库。这种情况下，您还会丢失统计数据、IOB、COB 和所选的配置文件。
 
 警告消失后，AAPS 不会自行回到**闭环**。点击主界面上的闭环图标，然后再次选择**闭环**。
 
@@ -423,5 +423,5 @@ Pod 状态包含在导出的设置中，因此可以在转移前导出设置，�
 
 请先阅读以下部分：
 
-* [Export and import settings](#omnipod-dash-export-import) on the Omnipod DASH page, and [Tubeless pumps](#ExportImportSettings-tubeless-pumps): on the new phone, tick **Also replace pump settings** and use a file exported while wearing your current Pod,
-* [丢弃 Pod](#omnipod-dash-discard-pod)，用于之后从旧手机中移除 Pod。 Keep the old phone in airplane mode until the Pod is discarded, so that the two phones never talk to the Pod at the same time.
+* Omnipod DASH 页面上的[导出和导入设置](#omnipod-dash-export-import)，以及[无管泵](#ExportImportSettings-tubeless-pumps)：在新手机上勾选**同时替换泵设置**，并使用在佩戴当前 Pod 时导出的文件，
+* [丢弃 Pod](#omnipod-dash-discard-pod)，用于之后从旧手机中移除 Pod。在 Pod 被丢弃之前，请让旧手机保持飞行模式，这样两部手机就不会同时与 Pod 通讯。
