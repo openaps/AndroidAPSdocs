@@ -38,7 +38,7 @@ tocdepth: 1
 
 ## Січень 2025
 
-- [3.4](#version3400) release and documentation update roll-up (Wizard, Computer build versions, Config Builder)
+- Випуск [3.4](#version3400) і зведене оновлення документації (калькулятор, версії для збірки на комп’ютері, Конфігурація)
 - Оновлення списку CGM. Dexcom G5, Tomato, Glimp видалено.
 - [Інтерфейс чергування місць введення](#Aapsscreens-site-rotation)
 - [Робочий режим](#AapsScreens-running-mode)
