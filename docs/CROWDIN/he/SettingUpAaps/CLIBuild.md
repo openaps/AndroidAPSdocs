@@ -6,19 +6,19 @@
 הדרך הפשוטה ביותר לבנות את AAPS היא [בנייה בדפדפן](./BrowserBuild.md).
 ```
 
-Tested with Fedora and Debian Linux, other systems should work with minimal adjustments.
+נבדק ב-Fedora וב-Debian Linux; מערכות אחרות אמורות לפעול עם התאמות מינימליות.
 
-## Requirements
+## דרישות
 
-Consult the minimum required Java version from [this table](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Install the appropriate OpenJDK package using the system package manager. For example in Debian, the packages are named like `openjdk-21-jdk`. It should include `javac` and `keytool` binaries.
+בדקו את גרסת Java המינימלית הנדרשת ב[טבלה זו](#Building-APK-recommended-specification-of-computer-for-building-apk-file). התקינו את חבילת OpenJDK המתאימה באמצעות מנהל החבילות של המערכת. למשל ב-Debian, שמות החבילות הם כגון `openjdk-21-jdk`. היא אמורה לכלול את קובצי ההפעלה `javac` ו-`keytool`.
 
-Download the *Android Command line tools* package from the [Android Studio page](https://developer.android.com/studio#command-line-tools-only). Android Studio itself is not required. More information about installing this package is found in [sdkmanager docs](https://developer.android.com/tools/sdkmanager). After the package is installed, you should manually set two [environment variables](https://developer.android.com/tools/variables): `ANDROID_HOME` and `PATH`. Finally, run `sdkmanager --licenses` to finish the installation.
+הורידו את חבילת *Android Command line tools* מ[דף Android Studio](https://developer.android.com/studio#command-line-tools-only). אין צורך ב-Android Studio עצמו. מידע נוסף על התקנת חבילה זו מופיע ב[תיעוד sdkmanager](https://developer.android.com/tools/sdkmanager). לאחר התקנת החבילה, עליכם להגדיר ידנית שני [משתני סביבה](https://developer.android.com/tools/variables): `ANDROID_HOME` ו-`PATH`. לבסוף, הריצו `sdkmanager --licenses` כדי לסיים את ההתקנה.
 
-## Building AAPS with Gradle wrapper
+## בניית AAPS באמצעות Gradle wrapper
 
-### 1. Generate a Java keystore file for signing AAPS
+### 1. יצירת קובץ Java keystore לחתימת AAPS
 
-If you already have a keystore file for signing AAPS, reuse that.
+אם כבר יש לכם קובץ keystore לחתימת AAPS, השתמשו בו שוב.
 
 ```sh
 keytool -genkeypair -v \
@@ -29,19 +29,19 @@ keytool -genkeypair -v \
   -validity 20000
 ```
 
-You will need the keystore file and passphrase every time you update AAPS.
+תזדקקו לקובץ ה-keystore ולסיסמה בכל פעם שתעדכנו את AAPS.
 
-### 2. Compile the AAPS APK file
+### 2. הידור קובץ APK של AAPS
 
-Clone the [git repo](https://github.com/nightscout/AndroidAPS) if not already cloned. AAPS משתמש בענף master לגרסה היציבה האחרונה; יש לוודא שאתם על הענף או ה-tag שאתם רוצים לבנות.
+שכפלו את [מאגר git](https://github.com/nightscout/AndroidAPS) אם טרם שוכפל. AAPS משתמש בענף master לגרסה היציבה האחרונה; יש לוודא שאתם על הענף או ה-tag שאתם רוצים לבנות.
 
-Run `./gradlew :app:assembleFullRelease` in the repo. It automatically downloads Gradle, dependencies, and then compiles the code. When the build succeeds, you should have an unsigned APK at `app/build/outputs/apk/full/release/app-full-release-unsigned.apk`. It should have also installed an `apksigner` binary to `$ANDROID_HOME`. Update your `PATH` again.
+הריצו `./gradlew :app:assembleFullRelease` במאגר. הפעולה מורידה אוטומטית את Gradle ואת התלויות, ואז מהדרת את הקוד. כאשר הבנייה מצליחה, אמור להיות לכם APK לא חתום ב-`app/build/outputs/apk/full/release/app-full-release-unsigned.apk`. הפעולה אמורה גם להתקין קובץ הפעלה `apksigner` ב-`$ANDROID_HOME`. עדכנו שוב את `PATH`.
 
-### 3. Create a signed APK file from the unsigned one
+### 3. יצירת קובץ APK חתום מהקובץ הלא חתום
 
 <!-- Suggest building outside the git repo, to minimize risk of accidental APK commits -->
 
-Change to your home directory and create a signed APK file:
+עברו לתיקיית הבית שלכם וצרו קובץ APK חתום:
 
 ```sh
 apksigner sign \
@@ -51,4 +51,4 @@ apksigner sign \
   ./AndroidAPS/app/build/outputs/apk/full/release/app-full-release-unsigned.apk
 ```
 
-Now you have `app-full-release-signed.apk` ready for installation or upgrade.
+כעת הקובץ `app-full-release-signed.apk` מוכן להתקנה או לשדרוג.
