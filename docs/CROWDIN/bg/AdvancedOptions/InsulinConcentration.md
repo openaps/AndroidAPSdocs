@@ -185,11 +185,11 @@
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Новият инсулин вече е в помпата, преди профилът с новата концентрация да бъде записан в нея. Докато профилът не бъде записан, помпата подава грешно количество инсулин.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Докато профилът още не е записан, **AAPS** отказва болуси, SMB, TBR и удължени болуси: *Профилът с новия инсулин все още не е записан в помпата. Не може да се доставя инсулин, докато профилът не бъде записан.* Пълненето и отменянето все още работят.
+- Ако записването на профила е неуспешно, **AAPS** подава аларма **Смяната на инсулина е неуспешна** и я подава отново при всеки нов опит, докато профилът не бъде записан. **Разкачете или свалете помпата**, проверете КЗ и при нужда приложете инсулин по друг начин. Свържете отново помпата едва след като профилът бъде записан.
+- Ако самото пълнене е неуспешно, инсулинът също не се сменя. Ако новият инсулин вече е в помпата, не свързвайте помпата и изпълнете смяната на инсулина отново.
 ```
 
 Ако при смяната на инсулина е активна временна **Смяна на профил** (такава с продължителност), новият инсулин се задава и на профила, който се връща, когато временната смяна приключи. Старият инсулин не се връща.
