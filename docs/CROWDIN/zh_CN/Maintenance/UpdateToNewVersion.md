@@ -13,20 +13,20 @@
 - 要从 **AAPS** 3.x 更新？请先阅读[AAPS v4 中的变化](V4Changes.md)：其中列出了被移动、改名或删除的功能。
 - 不要忘记[导出您的设置](ExportImportSettings.md)。更新后再次导入设置时，您可以选择是否也替换泵的设置。
 
-## Update AAPS with browser build
+## 使用浏览器构建更新 AAPS
 
 您已经用浏览器构建过 AAPS 应用？请按照您所用方法的说明操作：
 
 - **AAPS Builder**：您在私有仓库（通常名为 `my-aaps`）的 **Build AAPS** 页面上构建，并从 GitHub 下载应用。请按照[使用 AAPS Builder 更新 AAPS](#aaps-builder-updates) 操作。没有需要同步的复刻（fork）。
 - **复刻（fork）和准备文件**：您在自己的 AndroidAPS 副本（复刻）中运行 **AAPS-CI** 工作流，即您 GitHub 账户中名为 `AndroidAPS` 的仓库，应用会保存到您的 Google Drive 中。请按照[使用浏览器更新（复刻）](./UpdateBrowserBuild.md)操作。
 
-## Update AAPS with Android Studio
+## 使用 Android Studio 更新 AAPS
 
 请按照[这些说明](./UpdateComputerBuild.md)操作。
 
-## Update AAPS with the command-line
+## 使用命令行更新 AAPS
 
-Use the [same instructions](../SettingUpAaps/CLIBuild.md) as when building AAPS previously, but pull new changes with git.
+使用与之前构建 AAPS 时 [相同的说明](../SettingUpAaps/CLIBuild.md)，但使用 git 拉取新的更改。
 
 (Update-to-new-version-check-aaps-version-on-phone)=
 
@@ -34,7 +34,7 @@ Use the [same instructions](../SettingUpAaps/CLIBuild.md) as when building AAPS 
 
 这些步骤对每种构建方法都相同。请查阅[发布说明](../Maintenance/ReleaseNotes.md)，确认更新后是否有特别的操作说明。
 
-After you installed the new apk:
+安装新的 apk 后：
 
 - 您可以在手机上打开左上角的**菜单**（☰），然后点击**关于**，查看 **AAPS** 版本（如下面的截图所示）。可以查看当前的 **AAPS** 版本；
 - 确保您已导入设置；并且
