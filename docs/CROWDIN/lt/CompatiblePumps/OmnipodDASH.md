@@ -399,7 +399,7 @@ Joje patogu patikrinti į Pod išsiųstus bolusus, laikinas bazes ir valandinės
 
 2. Atsidaro ekranas **Pod istorija**, kuriame pasirinktas filtras **Visi**. Jame išvardytos visos komandos su laiku ir rezultatu, naujausios viršuje, sugrupuotos pagal dienas. Viršuje esančiais filtro mygtukais (pavyzdžiui, **Bolusai** arba **Bazė**) galite rodyti tik vieno tipo komandas. Paspauskite rodyklę atgal, kad grįžtumėte į DASH pompos ekraną.
 
-   ![The Pod History filter buttons](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![The Pod History list with TBRs, an SMB and a basal correction](../images/v4/Pumps/dash_pod_history_list.png)
+   ![Pod istorijos filtrų mygtukai](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Pod istorijos sąrašas su laikinomis bazėmis (TBR), SMB ir bazės korekcija](../images/v4/Pumps/dash_pod_history_list.png)
 
    Bolusų atveju po kiekio nurodomas boluso tipas, jei tai ne įprastas bolusas, pavyzdžiui, *0,05 V (SMB)* arba *0,05 V (Bazės korekcija)*. Bazės korekcija yra labai mažas bolusas (vienas Pod impulsas, 0,05 V), kurį tvarkyklė siunčia pati; jūs jo neprašėte.
 
@@ -490,13 +490,13 @@ Pasirinkite, ar **AAPS** leidžia garsą su savo pranešimais, kai neaišku, ar 
 
 ## Insulino ir kaniulės amžius
 
-Pagrindinio ekrano [būsenos eilutėje](#screens-sensor-level-battery) rodomas jūsų insulino ir kaniulės amžius. With Omnipod, these work a little differently than with tube-based pumps: the cannula row is called **Patch pump**.
+Pagrindinio ekrano [būsenos eilutėje](#screens-sensor-level-battery) rodomas jūsų insulino ir kaniulės amžius. Naudojant Omnipod, šie rodikliai veikia šiek tiek kitaip nei su pompomis su vamzdeliu: kaniulės eilutė vadinasi **Patch pompa**.
 
-Kiekvieną kartą aktyvuojant Pod, **AAPS** automatiškai įrašo kaniulės keitimą ir insulino keitimą. This resets the **Patch pump** and **Insulin** ages to zero after every pod change. Jums nereikia jų įrašyti patiems per **Užpildymas**. Taip yra todėl, kad Pod įveda kaniulę tiesiai į odą toje vietoje, kur yra priklijuotas: Omnipod nenaudoja vamzdelio.
+Kiekvieną kartą aktyvuojant Pod, **AAPS** automatiškai įrašo kaniulės keitimą ir insulino keitimą. Po kiekvieno Pod keitimo **Patch pompa** ir **Insulinas** laikai nustatomi į nulį. Jums nereikia jų įrašyti patiems per **Užpildymas**. Taip yra todėl, kad Pod įveda kaniulę tiesiai į odą toje vietoje, kur yra priklijuotas: Omnipod nenaudoja vamzdelio.
 
 **Pompos baterija**: amžius nerodomas, nes baterija ir insulino rezervuaras yra įmontuoti kiekviename Pod, o baterija visada veikia ilgiau nei pats Pod (daugiausia 80 valandų).
 
-![Expanded status panel with Omnipod DASH: Patch pump and Insulin ages, no Pump battery row](../images/v4/Pumps/dash_status_panel.png)
+![Išplėstinis būsenos skydelis su Omnipod DASH: Patch pompos ir insulino laikai, be pompos baterijos eilutės](../images/v4/Pumps/dash_status_panel.png)
 
 ### Level
 
