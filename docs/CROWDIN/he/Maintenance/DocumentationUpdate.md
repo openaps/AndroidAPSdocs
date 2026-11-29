@@ -2,7 +2,7 @@
 tocdepth: 1
 - - -
 
-# Docs updates & changes
+# עדכונים ושינויים בתיעוד
 
 ## אוקטובר 2026
 
@@ -31,68 +31,68 @@ tocdepth: 1
 - [בנייה בדפדפן](#browser-build): המבנה שונה לתהליך של כמה דפים שמתחיל בהחלטה (Fork → keystore אפשרות 1/אפשרות 2 עם דף נפרד לכל מכשיר → Google Drive → בנייה → פתרון תקלות); הוסרו לשוניות מקוננות, והתקנת File Manager Plus הפכה לשלב בולט @psonnera
 - [מבוא](../Getting-Started/Introduction.md): המונחים הוחלפו מ-*DIY* ל-*OS-AID* (Open-Source Automated Insulin Delivery), נוספו Trio ו-Stelo, וטבלת התאימות של משאבות/CGM עודכנה @tmhastings
 
-## March 2026
+## מרץ 2026
 
-- [Add CLI Build option](../SettingUpAaps/CLIBuild.md) @je-l
-- Rename *Computer Build* to *Android Studio Build*. Preserve file names for URLs.
+- [הוספת אפשרות בנייה באמצעות CLI](../SettingUpAaps/CLIBuild.md) @je-l
+- שינוי השם *בנייה במחשב* ל-*בנייה ב-Android Studio*. שמירת שמות הקבצים עבור כתובות URL.
 
-## January 2025
+## ינואר 2025
 
 - השקת [3.4](#version3400) וריכוז עדכוני התיעוד (אשף, גרסאות בנייה במחשב, הגדרות תצורה)
-- CGM list update. Dexcom G5, Tomato, Glimp removed.
+- עדכון רשימת CGM. הסרת Dexcom G5, Tomato ו-Glimp.
 - [ממשק סבב אתרי עירוי](#Aapsscreens-site-rotation)
 - [מצב הפעלה](#AapsScreens-running-mode)
 - [Autotune](../AdvancedOptions/Autotune.md)
 
-## December 2025
+## דצמבר 2025
 
-- [Profile tuning](../GettingHelp/ProfileTuning.md) from @robrub
+- [כוונון פרופיל](../GettingHelp/ProfileTuning.md) מאת @robrub
 
-## October 2025
+## אוקטובר 2025
 
-- DiaKEM: new installs don't work after servers upgrade @psonnera
+- DiaKEM: התקנות חדשות אינן פועלות לאחר שדרוג השרתים @psonnera
 - הוסרה אפליקציית Libre 2 המתוקנת (מיושנת): היא לא עובדת עם חיישנים חדשים @psonnera
 - עיבוד מחדש של דף Omnipod DASH @XiTatiON
 
-## August 2025
+## אוגוסט 2025
 
-- Updated versions and Android Studio prerequisites
-- Added [3.3.2.1](#version3321) release, removed Android 16 references (fixed)
-- Added [Browser Build](#browser-build) @Angus
+- עדכון גרסאות ודרישות מקדימות של Android Studio
+- הוספת גרסה [3.3.2.1](#version3321), הסרת אזכורי Android 16 (תוקן)
+- הוספת [בנייה בדפדפן](#browser-build) @Angus
 
-## May 2025
+## מאי 2025
 
-- Added [3.2.0.4 upgrade page](#update-aaps-3204) @psonnera
+- הוספת [דף שדרוג ל-3.2.0.4](#update-aaps-3204) @psonnera
 
-## January 2025
+## ינואר 2025
 
-- Quick wizard [long press feature](#Preferences-quick-wizard) @emilise
-- [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) page rewritten @emilise
+- [תכונת לחיצה ארוכה](#Preferences-quick-wizard) באשף המהיר @emilise
+- כתיבה מחדש של דף [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) @emilise
 
-## December 2024
+## דצמבר 2024
 
-- Documentation of [3.3 version](#version3300) @emilise
+- תיעוד [גרסה 3.3](#version3300) @emilise
 
-## November 2024
+## נובמבר 2024
 
-- Update of [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) @emilise
+- עדכון [פרופיל AAPS שלכם](../SettingUpAaps/YourAapsProfile.md) @emilise
 - ארגון מחדש של התוכן על [שעונים חכמים עם Wear OS](../WearOS/BuildingAapsWearOS.md) @psonnera
 
-## October 2024
+## אוקטובר 2024
 
-- Update of several pages:
+- עדכון כמה דפים:
   - [כמה זמן זה ייקח](#preparing-how-long-will-it-take), [סקירת רכיבים](../Getting-Started/ComponentOverview.md), [השלמת המשימות](../SettingUpAaps/CompletingTheObjectives.md), [פרופיל AAPS שלכם](../SettingUpAaps/YourAapsProfile.md), [הגדרות תצורה](../SettingUpAaps/ConfigBuilder.md) ו-[העדפות](../SettingUpAaps/Preferences.md), [מסכי AAPS](../DailyLifeWithAaps/AapsScreens.md) @emilise
   - [חישוב פחמימות פעילות (COB)](../DailyLifeWithAaps/CobCalculation.md), [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
-- [Building instructions for Android Studio Ladybug](../SettingUpAaps/BuildingAaps.md) @tanja
+- [הוראות בנייה ב-Android Studio Ladybug](../SettingUpAaps/BuildingAaps.md) @tanja
 - עבודה טכנית (תהליך הפריסה של התיעוד, ארגון הקבצים...) @psonnera ו-@emilise
 
 ***
 
-Missing history from March 2022 to September 2024
+חסרה היסטוריה ממרץ 2022 עד ספטמבר 2024
 
-With 3.2 rework, some obsolete information was removed. You can find it in the previous documentation version:
+במהלך העיבוד מחדש עבור 3.2, הוסר חלק מהמידע המיושן. ניתן למצוא אותו בגרסה הקודמת של התיעוד:
 
-AAPS 3.1 documentation is available [here](https://androidaps.readthedocs.io/en/3.1/index.html).
+תיעוד AAPS 3.1 זמין [כאן](https://androidaps.readthedocs.io/en/3.1/index.html).
 
 ***
 
@@ -266,6 +266,6 @@ AAPS 3.1 documentation is available [here](https://androidaps.readthedocs.io/en/
 
 - אזור של אפליקציית Dexcom G6 המתוקנת
 - [משדר חדש ל-Dexcom G6](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
-- מה דרוש לי? - new structure & additional information
-- New structure
+- מה דרוש לי? - מבנה חדש ומידע נוסף
+- מבנה חדש
 ```
