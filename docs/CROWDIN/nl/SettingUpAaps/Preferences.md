@@ -293,7 +293,7 @@ Alle instellingen voor OpenAPS AMA staan beschreven in het eigen gedeelte in [Be
 
 Alle instellingen voor OpenAPS SMB staan beschreven in het eigen gedeelte in [Belangrijkste functies van AAPS > Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb).
 
-Welke instellingen je ziet, hangt af van je voortgang in de [Doelen](../SettingUpAaps/CompletingTheObjectives.md) en van de [Eenvoudige modus](#preferences-simple-mode). Bij een nieuwe installatie wordt alleen **Gebruik dynamische gevoeligheid** getoond. Als de doelen zijn afgerond, ziet de sectie er zo uit:
+Welke instellingen je ziet, hangt af van je voortgang in de [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md) en van de [Eenvoudige modus](#preferences-simple-mode). Bij een nieuwe installatie wordt alleen **Gebruik dynamische gevoeligheid** getoond. Als de leerdoelen zijn afgerond, ziet de sectie er zo uit:
 
 ![Instellingen > OpenAPS SMB, eerste deel](../images/preferences/settings_openaps_smb_1.png)
 
@@ -378,7 +378,7 @@ Bij gebruik van NSClientV3 moeten alle uploaders de Nightscout API v3 gebruiken.
 - **Zorg ervoor dat de URL is ingevuld ZONDER /api/v1/ aan het eind.**
 - Maak in Nightscout een *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* aan (hiervoor heb je [Nightscout 15](https://nightscout.github.io/update/update/) nodig om de V3 API te gebruiken) en vul het in bij **Nightscout toegangstoken** (niet je API Secret!). Op **AAPSClient** kun je in plaats daarvan de QR-code van de AAPS-telefoon scannen. Daarmee krijgt de client een eigen token. Een client die met de pincode is gekoppeld, krijgt na het koppelen een eigen token van de AAPS-telefoon. Zie [Het eigen Nightscout-token van de client](#client-master-control-own-token).
 - Hiermee kunnen gegevens worden gelezen en geschreven tussen de Nightscout-website en **AAPS**.
-- Als je vastzit in Doel 1, controleer dan goed of je hier geen typfouten hebt gemaakt.
+- Als je vastzit in Leerdoel 1, controleer dan goed of je hier geen typfouten hebt gemaakt.
 - Laat "Websockets gebruiken" aan staan (aanbevolen). Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons.
 
 (Preferences-nsclient-synchronization)=
