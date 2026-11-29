@@ -32,9 +32,9 @@ Jeśli Twoja strona działa na Azure, wiele osób zauważyło, że problemy z po
 
 Obejście problemów z połączeniem w Azure: w Application settings ustaw HTTP protocol na 2.0 i Websockets na ON
 
-    {admonition} Remote control needs websockets
+    {admonition} Zdalne sterowanie wymaga websocketów
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    Websockety są **obowiązkowe** do zdalnego sterowania z **AAPSClient**, na obu telefonach. Jeśli połączenie websocket ciągle się zrywa, zdalne sterowanie nie działa. Synchronizacja danych nadal działa, ale wolniej. Twój serwer Nightscout musi obsługiwać websockety.
 
 * Brak odczytów BG z Nightscout
 
