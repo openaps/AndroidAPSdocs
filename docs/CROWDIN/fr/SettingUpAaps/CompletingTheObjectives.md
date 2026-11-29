@@ -39,7 +39,7 @@ L'**Objectif 1** demande à l'utilisateur de faire sa configuration technique de
 - Si vous utilisez Tidepool :
   - Suivez les instructions de la page [Tidepool](../SettingUpAaps/Tidepool.md) pour que **Tidepool** puisse recevoir et afficher les données d'**AAPS**.
 
-Note: *You may need to wait for the next sensor glucose reading to arrive before **AAPS** will recognize it.*
+Remarque : *vous devrez peut-être attendre la prochaine mesure de glycémie du capteur avant qu'**AAPS** la reconnaisse.*
 
 (objectives-objective2)=
 ## Objectif 2 : Apprendre à contrôler AAPS
@@ -51,7 +51,7 @@ L'**Objectif 2** demande de faire plusieurs « tâches », comme le montre la 
 Les tâches pour compléter l'**Objectif 2** sont :
 - Réglez votre **Profil** à 90 % pour une durée de 10 min.
   - _Astuce_ : touchez le nom de votre profil sur l'écran principal pour ouvrir l'écran **Profil**, puis utilisez le bouton **Activer** (▶) et réglez le pourcentage et la durée. Plus d'informations dans [Changement de profil et pourcentage de profil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-  - _Remarque_ : **AAPS** n'accepte pas de débits basaux inférieurs à 0,05 U/h. If your **Profile** includes rates 0.05U/hr or lower you will need to create a temporary **Profile** with higher basal rates before completing this task. Revenez à votre **Profil** normal après avoir fait cette tâche.
+  - _Remarque_ : **AAPS** n'accepte pas de débits basaux inférieurs à 0,05 U/h. Si votre **Profil** contient des débits de 0,05 U/h ou moins, vous devez créer un **Profil** temporaire avec des débits de basal plus élevés avant de terminer cette tâche. Revenez à votre **Profil** normal après avoir fait cette tâche.
 - Simulez « prendre une douche » en [déconnectant votre pompe](#AapsScreens-loop-status) dans **AAPS** pour une durée de 1 h.
   - _Astuce_ : appuyez sur l'icône de la boucle sur l'écran principal pour ouvrir la fenêtre Boucle, puis choisissez une durée sous **Déconnecter la pompe**.
 - Terminez la « douche » en reconnectant votre pompe.
@@ -119,7 +119,7 @@ Vous pouvez régler la [cible de glycémie de votre **Profil**](#profile-glucose
 ```{admonition} If you have been using a virtual pump, change to a real insulin pump now!
 :class: note
 
-Si vous êtes en boucle ouverte avec une pompe virtuelle, **arrêtez-vous ici**. Only tap **Verify** at the end of this **Objective** once you have changed to using a "real" pump which delivers insulin.
+Si vous êtes en boucle ouverte avec une pompe virtuelle, **arrêtez-vous ici**. N'appuyez sur **Vérifiez** à la fin de cet **Objectif** qu'après être passé à une « vraie » pompe qui délivre de l'insuline.
 
 ```
 
@@ -167,14 +167,14 @@ Temps minimum pour compléter cet objectif : **1 jour**. Vous serez obligé d'a
 
 - Choisissez **Boucle Fermée** en appuyant sur l'[icône de la boucle](#AapsScreens-loop-status) sur l'écran principal et en choisissant **Boucle Fermée** comme mode. Restez en **Boucle Fermée** pendant 1 jour.
 
-- Slowly raise your 'Max IOB for SMB' (in OpenAPS called 'max-iob') above 0, until you find the settings that work best for you.
+- Augmentez lentement votre « IA max pour SMB » (appelé « max-iob » dans OpenAPS) au-dessus de 0, jusqu'à trouver les réglages qui vous conviennent le mieux.
 
 La recommandation par défaut pour ce paramètre est « **bolus repas moyen + 3x le basal quotidien max** », où « basal quotidien max » est la valeur horaire maximum sur toutes les tranches horaires de la journée.
 
 ![basal quotidien max](../images/MaxDailyBasal2.png)
 
 Cette recommandation doit être considérée comme un point de départ. Si vous utilisez cette règle mais qu'AAPS délivre trop d'insuline quand la glycémie monte, vous devrez peut-être :
-* lower the "Max IOB for SMB" value;
+* diminuer la valeur « IA max pour SMB » ;
 * revoyez les paramètres de votre **Profil**, en ne faisant qu'un seul ajustement à la fois.
 
 Ou bien, si vous êtes très résistant à l'insuline, augmentez la valeur **maxIOB** avec beaucoup de prudence.
