@@ -31,7 +31,7 @@
 - Από προεπιλογή το **AAPS** ακολουθεί τη γλώσσα του τηλεφώνου (συνιστάται).
 
 - Αν θέλετε το **AAPS** σε άλλη γλώσσα από αυτή του τηλεφώνου, επιλέξτε την εδώ. Στο Android 13 και νεότερα, το **AAPS** τη δηλώνει στο Android ως τη δική του γλώσσα εφαρμογής. Έτσι όλες οι οθόνες του, η κύρια οθόνη, τα widgets και ο τρόπος που γράφονται οι αριθμοί την ακολουθούν.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Η ρύθμιση λέγεται πάντα **Language** και κάθε γλώσσα εμφανίζεται με το δικό της όνομα (για παράδειγμα *Deutsch*, *Français* ή *Polski*). Έτσι μπορείτε να βρείτε ξανά τη γλώσσα σας, ακόμα κι όταν το **AAPS** είναι ρυθμισμένο σε γλώσσα που δεν μπορείτε να διαβάσετε.
 
 - Όταν αλλάζετε τη γλώσσα, τα κείμενα του **AAPS** αλλάζουν αμέσως στη νέα γλώσσα. Αν κάποια κείμενα εμφανίζονται ακόμη στην παλιά γλώσσα, επανεκκινήστε το **AAPS**.
 - Στο Android 12 η ρύθμιση αυτή δεν εμφανίζεται: το **AAPS** χρησιμοποιεί πάντα τη γλώσσα του τηλεφώνου.
@@ -87,9 +87,9 @@
 
 ![Ρυθμίσεις > Προστασία](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Όποια προστασία κι αν επιλέξετε (προσαρμοσμένος κωδικός, PIN ή βιομετρικά), το παράθυρο ελέγχου δέχεται επίσης τον **κύριο κωδικό** σας. Αν ξεχάσετε έναν προσαρμοσμένο κωδικό ή PIN, πληκτρολογήστε αντί γι' αυτόν τον κύριο κωδικό.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Ένας προσαρμοσμένος κωδικός ή PIN που δεν πληκτρολογήσατε ποτέ μετράει ως καθόλου προστασία: το **AAPS** δεν τον ζητά.
 
 (Preferences-master-password)=
 ### Κύριος κωδικός
@@ -115,9 +115,9 @@ A custom password or PIN that you never entered counts as no protection: **AAPS*
 
 ### Προστασία εφαρμογής
 
-Αν η εφαρμογή είναι προστατευμένη, πρέπει να δώσετε τον κωδικό ή να χρησιμοποιήσετε τη βιομετρική πιστοποίηση του τηλεφώνου για να ανοίξετε το **AAPS**, και ξανά όταν επιστρέφετε σε αυτό μετά τον [χρόνο λήξης προστασίας](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Αν η εφαρμογή είναι προστατευμένη, πρέπει να δώσετε τον κωδικό ή να χρησιμοποιήσετε τη βιομετρική πιστοποίηση του τηλεφώνου για να ανοίξετε το **AAPS**, και ξανά όταν επιστρέφετε σε αυτό μετά τον [χρόνο λήξης προστασίας](#Preferences-password-and-pin-retention). Μέχρι να το κάνετε, η οθόνη μένει καλυμμένη: η BG, το IOB και τα γραφήματά σας δεν φαίνονται πίσω από το παράθυρο ελέγχου.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Αν ακυρώσετε το παράθυρο ελέγχου ή αν αποτύχει η ταυτοποίηση, το **AAPS** δείχνει *Η εξουσιοδότηση απέτυχε* και κλείνει την οθόνη του. Συνεχίζει να λειτουργεί στο παρασκήνιο, αν είχε ανοίξει σωστά πριν.
 
 ### Προστασία Bolus
 
