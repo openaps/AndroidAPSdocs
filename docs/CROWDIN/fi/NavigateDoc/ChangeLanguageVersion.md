@@ -1,23 +1,23 @@
-# Change language and version
+# Kielen ja version vaihtaminen
 
-The documentation you are currently reading is available in several languages and is specific to a given version of **AAPS**. Both the language and the version can be changed from the menu at the bottom right of the screen.
+Lukemasi dokumentaatio on saatavilla useilla kielillä, ja se koskee tiettyä **AAPS**-versiota. Sekä kielen että version voi vaihtaa näytön oikeassa alakulmassa olevasta valikosta.
 
 ```{note}
-Click on the bar at the bottom right of the screen to open the language and version selection menu.
+Avaa kielen ja version valintavalikko napsauttamalla näytön oikeassa alakulmassa olevaa palkkia.
 ```
 
-![Open language menu](../images/documentation_language_menu.png)
+![Kielivalikon avaaminen](../images/documentation_language_menu.png)
 
-## Change language
+## Kielen vaihtaminen
 
-In the menu, select the language you want to read the documentation in.
+Valitse valikosta kieli, jolla haluat lukea dokumentaatiota.
 
-Feel welcome to join [Crowdin](https://crowdin.com/project/androidapsdocs) translators and proofreaders to help translate the documentation into your language.
+Olet tervetullut [Crowdinin](https://crowdin.com/project/androidapsdocs) kääntäjien ja oikolukijoiden joukkoon auttamaan dokumentaation kääntämisessä omalle kielellesi.
 
-## Change version
+## Version vaihtaminen
 
-The current version is shown in the bottom right of the screen. To switch to a different version, click on the current version and select the version you need.
+Nykyinen versio näkyy näytön oikeassa alakulmassa. Vaihda toiseen versioon napsauttamalla nykyistä versiota ja valitsemalla tarvitsemasi versio.
 
 ```{warning}
-When changing language and/or version, you might get a 404 - Page not found, if the language or version page doesn't exist. This will frequently happen when switching version but should not happen when changing language: the page will show in English if not translated yet.
+Kun vaihdat kieltä ja/tai versiota, saatat saada virheen 404 - Page not found (sivua ei löydy), jos sivua ei ole kyseisellä kielellä tai kyseisessä versiossa. Näin käy usein versiota vaihdettaessa, mutta ei pitäisi käydä kieltä vaihdettaessa: sivu näytetään englanniksi, jos sitä ei ole vielä käännetty.
 ```
