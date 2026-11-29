@@ -121,7 +121,7 @@ Naciśnij **Odrzuć Patch** na ekranie pompy i potwierdź. Podawanie insuliny zo
 
 Gdy alarm krytyczny zatrzymał patch, alarm zamiast tego oferuje **Dezaktywuj Patch**. Naciśnięcie tego przycisku odrzuca patch w ten sam sposób.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Jeśli nie można połączyć się z patchem, nadal możesz go usunąć. **AAPS** usuwa go i przestaje uwzględniać jego bazę tymczasową i bolus przedłużony, ale sam patch nie dostał polecenia zatrzymania. **AAPS** ostrzega: *Nie udało się połączyć z Patchem. Został usunięty z AAPS, ale nie zatrzymany, i może nadal podawać insulinę. Zdejmij go.* Natychmiast zdejmij patch z ciała.
 
 (carelevo-alarms-and-notifications)=
 
