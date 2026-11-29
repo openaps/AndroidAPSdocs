@@ -10,8 +10,8 @@ Denne vejledning beskriver, hvordan du konfigurerer insulinpumpen Equil.
 ## Pumpens funktioner med AAPS
 
 * Slangefri patchpumpe, der kommunikerer med **AAPS** via telefonens egen Bluetooth, uden en ekstra kommunikationsenhed.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** behandler Equil som en patchpumpe med et reservoir på 200 E: hovedskærmen viser statuslysene for patchpumper. Påfyldning af reservoiret, klargøring og batteriskift sker i pumpens guider, så **Skift af pumpebatteri** tilbydes ikke.
+* **Klargør/Fyld** tilbydes i arket **Administrer**, i Hurtigstart og i det udvidede statuspanel på hovedskærmen. Brug den kun, mens pumpen er **taget af bundpladen**, så insulinen går ud i luften: som al klargøring tælles den ikke med i IOB, så en klargøring, mens pumpen sidder på, giver insulin, som loopet ikke kender til.
 * Mens pumpen er sat på pause eller stoppet, registrerer **AAPS** en midlertidig basal på 0 E/t, så der ikke tælles basalinsulin med i IOB.
 * Sommertid og skift af tidszone skal håndteres manuelt.
 
@@ -43,7 +43,7 @@ Når den er valgt, viser kortet **Equil** to knapper, **Indstillinger** og **Åb
 ![Indstillinger for Equil-driveren](../images/v4/Pumps/equil_settings.png)
 
 * **Alarm for lavt batteri**: advarer dig, når pumpens batteri er lavt.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Alarm for lavt reservoir**: advarer dig, når der er lidt insulin tilbage i reservoiret.
 * **Alarmlyd**: hvordan pumpen advarer dig: **Lydløs**, **Kun vibration**, **Kun lyd** eller **Vibration og lyd**.
 * **Bolushastighed**: hvor hurtigt en bolus gives: **1,5 E/min (standard)**, **3 E/min**, **6 E/min** eller **12 E/min**. En hurtigere bolus kan give flere okklusionsalarmer.
 
