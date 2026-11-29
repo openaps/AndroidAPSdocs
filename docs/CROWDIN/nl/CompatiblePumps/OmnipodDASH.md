@@ -7,27 +7,27 @@ Deze instructies zijn voor het instellen van de pomp van de **Omnipod DASH**-gen
 :local: true
 ```
 
-## Omnipod DASH specificaties
+## Omnipod DASH-specificaties
 
 Belangrijkste kenmerken van de **Omnipod DASH** ('DASH'):
 
-- De DASH-pods herken je aan een **blauwe naalddop** (de oudere EROS-pod heeft een doorzichtige naalddop). Verder zijn de pods qua afmetingen gelijk.
+- De DASH-Pods herken je aan een **blauwe naalddop** (de oudere EROS-Pod heeft een doorzichtige naalddop). Verder zijn de Pods qua afmetingen gelijk.
 - DASH heeft geen BLE-brug (link) nodig (GEEN RileyLink, OrangeLink of EmaLink nodig).
 - De Bluetooth-verbinding van de DASH wordt alleen gebruikt bij het sturen van een opdracht (bijv. een bolus) en wordt direct daarna verbroken.
-- **AAPS** wacht tot de pod bereikbaar is om opdrachten te sturen.
-- Bij het activeren van een pod zoekt **AAPS** een nieuwe DASH-pod en maakt er verbinding mee.
+- **AAPS** wacht tot de Pod bereikbaar is om opdrachten te sturen.
+- Bij het activeren van een Pod zoekt **AAPS** een nieuwe DASH-Pod en maakt er verbinding mee.
 - Verwacht bereik vanaf de telefoon: 5–10 meter (dit kan per situatie verschillen).
 
 (omnipod-dash-constraints)=
 
 ## Bekende beperkingen/problemen van Omnipod DASH in AAPS
 - Het algemene advies is om **AAPS** te gebruiken op Android 14 of 16. Over Android 15 zijn in de community veel [problemen](https://github.com/nightscout/AndroidAPS/issues/3471) gemeld. Als je toch Android 15 gebruikt, moet je waarschijnlijk **Bluetooth bonding** aanzetten (in het deel **Geavanceerde instellingen** van de [Dash-instellingen](#omnipod-dash-advanced-settings)) om Pods goed te kunnen activeren en gebruiken. Zie [Probleemoplossing](../GettingHelp/GeneralTroubleshooting.md) voor meer info over de instellingen voor bonding.
-- Zomertijd en wijzigingen van tijdzone worden niet automatisch toegepast. Na een wijziging van de klok moet je de pod zelf bijwerken: druk op **Vernieuwen** op het DASH-pompscherm en druk dan op **Tijd instellen** (zichtbaar als de tijdzones van pod en telefoon verschillen) of doe een **Profiel wissel** (zie [Tijdzonewijziging voor Omnipod Dash](#timezone-traveling-with-pumps)).
-- Dash ondersteunt alleen basaalstanden in stappen van 0,05 E/u. Als je in je **AAPS-profiel** een basaal instelt met stappen van 0,01, geeft AAPS geen waarschuwing, ook al rondt de pod de stand naar boven af op stappen van 0,05. Als je **Pod Historie** opent op het DASH-pompscherm, zie je dat er 0,05 basaal is ingesteld. Dit betekent ook dat de laagste basaalstand die de DASH in **AAPS** toestaat 0,05 E/u is.
-- Het instellingenbestand bevat de actieve Pod-sessie. Exporteer je instellingen na elke Pod-activering, en lees [Instellingen exporteren en importeren](#omnipod-dash-export-import) voordat je instellingen importeert.
-- Bij het instellen van een nieuw basaal profiel onderbreekt DASH de toediening voordat het nieuwe basale **Profiel** wordt ingesteld. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Zie het deel [Insulinetoediening hervatten](#omnipod-dash-resuming-insulin-delivery) voor details.
-- Als waarschuwingen zijn ingesteld en de pod bijna verloopt, blijft de pod piepen tot de waarschuwingen zijn stilgezet. Zie [Pod-alarmen stilzetten](#omnipod-dash-silencing-pod-alerts) voor details.
-- Er zijn een aantal bekende problemen met Bluetooth die problemen bij het activeren van een pod kunnen geven. Zie [Bluetooth-probleemoplossing](../GettingHelp/BluetoothTroubleshooting.md) voor de bekende problemen en oplossingen.
+- Zomertijd en wijzigingen van tijdzone worden niet automatisch toegepast. Na een wijziging van de klok moet je de Pod zelf bijwerken: druk op **Vernieuwen** op het DASH-pompscherm en druk dan op **Tijd instellen** (zichtbaar als de tijdzones van Pod en telefoon verschillen) of doe een **Profielwissel** (zie [Tijdzonewijziging voor Omnipod Dash](#timezone-traveling-with-pumps)).
+- Dash ondersteunt alleen basaalstanden in stappen van 0,05 E/u. Als je in je **AAPS-profiel** een basaal instelt met stappen van 0,01, geeft AAPS geen waarschuwing, ook al rondt de Pod de stand naar boven af op stappen van 0,05. Als je **Pod-geschiedenis** opent op het DASH-pompscherm, zie je dat er 0,05 basaal is ingesteld. Dit betekent ook dat de laagste basaalstand die de DASH in **AAPS** toestaat 0,05 E/u is.
+- Het instellingenbestand bevat de actieve Podsessie. Exporteer je instellingen na elke Podactivering, en lees [Instellingen exporteren en importeren](#omnipod-dash-export-import) voordat je instellingen importeert.
+- Bij het instellen van een nieuw basaalprofiel onderbreekt DASH de toediening voordat het nieuwe basale **Profiel** wordt ingesteld. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Zie het deel [Insulinetoediening hervatten](#omnipod-dash-resuming-insulin-delivery) voor details.
+- Als waarschuwingen zijn ingesteld en de Pod bijna verloopt, blijft de Pod piepen tot de waarschuwingen zijn gedempt. Zie [Pod-alarmen dempen](#omnipod-dash-silencing-pod-alerts) voor details.
+- Er zijn een aantal bekende problemen met Bluetooth die problemen bij het activeren van een Pod kunnen geven. Zie [Bluetooth-probleemoplossing](../GettingHelp/BluetoothTroubleshooting.md) voor de bekende problemen en oplossingen.
 
 (hardware-software-requirements)=
 
@@ -42,34 +42,34 @@ Belangrijkste kenmerken van de **Omnipod DASH** ('DASH'):
     -  De Omnipod Dash-driver van **AAPS** maakt via Bluetooth verbinding met de DASH Pod.  
       **AAPS** maakt automatisch een nieuwe Bluetooth-verbinding met de Pod elke keer dat het een opdracht moet sturen (bijv. een bolus). Na het sturen van de opdracht wordt de Bluetooth-verbinding direct verbroken.
        - **Opmerking:**
-         - De Bluetooth-verbinding kan worden onderbroken of verstoord door andere Bluetooth-apparaten die gekoppeld zijn aan de telefoon waarop **AAPS** draait, zoals oordopjes enz. Zulke apparaten kunnen op sommige telefoonmodellen verbindingsfouten of problemen bij het activeren van een pod geven. Bekijk bij het kiezen van een telefoon voor Omnipod DASH de lijst met [geteste hardware-opstellingen](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true). Daar staan combinaties die bekend goed werken.
+         - De Bluetooth-verbinding kan worden onderbroken of verstoord door andere Bluetooth-apparaten die gekoppeld zijn aan de telefoon waarop **AAPS** draait, zoals oordopjes enz. Zulke apparaten kunnen op sommige telefoonmodellen verbindingsfouten of problemen bij het activeren van een Pod geven. Bekijk bij het kiezen van een telefoon voor Omnipod DASH de lijst met [geteste hardware-opstellingen](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true). Daar staan combinaties die bekend goed werken.
          - There are a number of known issues with Bluetooth which can cause pod activation problems (See [Troubleshooting](#omnipod-dash-troubleshooting) for advice on other Bluetooth issues) specifically the [Bluetooth related issues](#omnipod-dash-bluetooth-related-issues) section.
     - De telefoon moet **Android 12 of nieuwer** hebben, met **AAPS** gebouwd en geïnstalleerd volgens de instructies [**APK bouwen**](../SettingUpAaps/BuildingAaps.md). Gebruik altijd de nieuwste uitgebrachte versie.
 - Een ondersteunde [**Continue glucosemonitor (CGM)**](../Getting-Started/CompatiblesCgms.md)
 
-De instructies hieronder leggen uit hoe je met **AAPS** een nieuwe pod-sessie activeert. You should wait for your current Pod to be close to expiry, as you will need to activate a new Pod with **AAPS**. Als een pod is gedeactiveerd, kan hij niet opnieuw worden gebruikt of geactiveerd. Het deactiveren is definitief.
+De instructies hieronder leggen uit hoe je met **AAPS** een nieuwe Pod-sessie activeert. You should wait for your current Pod to be close to expiry, as you will need to activate a new Pod with **AAPS**. Als een Pod is gedeactiveerd, kan hij niet opnieuw worden gebruikt of geactiveerd. Het deactiveren is definitief.
 
 ## Voordat je begint
 
 Zorg dat je deze hele handleiding hebt gelezen en begrijpt, en ook het deel **Voordat je begint** en **[Beperkingen en problemen van Omnipod en AAPS](#omnipod-dash-constraints)**, zodat je geen bekend probleem tegenkomt.
 
-### **VEILIGHEID VOOROP** - Je **MOET NIET** proberen **AAPS** voor het eerst met een pod te verbinden zonder dat je al het volgende bij de hand hebt:
-1. Extra pods (3 of meer als reserve)
+### **VEILIGHEID VOOROP** - Je **MOET NIET** proberen **AAPS** voor het eerst met een Pod te verbinden zonder dat je al het volgende bij de hand hebt:
+1. Extra Pods (3 of meer als reserve)
 2. Reserve-insuline en spullen voor MDI (pen of spuit)
 3. Een werkende Omnipod PDM (voor het geval **AAPS** niet werkt)
 4. Een ondersteunde telefoon is een must! (Zie [Hardware-/softwarevereisten](#hardware-software-requirements))
 5. De juiste versie van AAPS gebouwd en geïnstalleerd
 
-### Je Omnipod Dash PDM is niet meer nodig nadat de Dash-driver van AAPS je pod heeft geactiveerd.
+### Je Omnipod Dash PDM is niet meer nodig nadat de Dash-driver van AAPS je Pod heeft geactiveerd.
 - Voordat je **AAPS** gebruikt, heb jij of je verzorger de Pod beheerd met de Omnipod PDM (of in sommige regio's een telefoon-app) om opdrachten naar je DASH te sturen (bijv. een bolus).
 - De DASH kan maar met één Bluetooth-apparaat (bijv. PDM of telefoon) verbonden zijn om te beheren en opdrachten te sturen.
-- Het apparaat dat de pod activeert, is vanaf dat moment het enige apparaat dat met die Pod mag communiceren. Dit betekent dat als je een DASH met je Android-telefoon activeert via **AAPS**, **je je PDM niet meer kunt gebruiken met die pod!** Zolang die Pod actief is, is de Dash-driver van **AAPS** op je Android-telefoon de nieuwe PDM voor je pod.
+- Het apparaat dat de Pod activeert, is vanaf dat moment het enige apparaat dat met die Pod mag communiceren. Dit betekent dat als je een DASH met je Android-telefoon activeert via **AAPS**, **je je PDM niet meer kunt gebruiken met die Pod!** Zolang die Pod actief is, is de Dash-driver van **AAPS** op je Android-telefoon de nieuwe PDM voor je Pod.
 - **GOOI JE PDM NIET WEG!** Bewaar hem als reserve en voor noodgevallen, bijvoorbeeld als je telefoon kwijt is of **AAPS** niet goed werkt.
 
-### Je pod stopt **NIET** met insuline toedienen als hij niet verbonden is met AAPS.
-Bij het activeren worden de standaard basaalstanden in de pod gezet, zoals ze in het huidige actieve [**Profiel**](../SettingUpAaps/YourAapsProfile.md) staan.  
+### Je Pod stopt **NIET** met insuline toedienen als hij niet verbonden is met AAPS.
+Bij het activeren worden de standaard basaalstanden in de Pod gezet, zoals ze in het huidige actieve [**Profiel**](../SettingUpAaps/YourAapsProfile.md) staan.  
 Zolang **AAPS** werkt, stuurt het opdrachten om de basaalstand aan te passen die maximaal 120 minuten lopen.  
-Als de pod om een of andere reden geen nieuwe opdrachten krijgt (bijvoorbeeld omdat de verbinding verloren is door de afstand tussen Pod en telefoon), gaat de pod automatisch terug naar de standaard basaalstanden uit je [**Profiel**](../SettingUpAaps/YourAapsProfile.md).
+Als de Pod om een of andere reden geen nieuwe opdrachten krijgt (bijvoorbeeld omdat de verbinding verloren is door de afstand tussen Pod en telefoon), gaat de Pod automatisch terug naar de standaard basaalstanden uit je [**Profiel**](../SettingUpAaps/YourAapsProfile.md).
 
 ### AAPS-profielen ondersteunen geen basale tijdblokken van 30 minuten
 Als je nieuw bent met **AAPS** en je basale [**Profiel**](../SettingUpAaps/YourAapsProfile.md) voor het eerst instelt: basaalstanden die op een half uur beginnen worden niet ondersteund. Een voorbeeld: als je op je Omnipod PDM een basaalstand van 1,1 eenheden hebt die om 09:30 begint en 2 uur duurt tot 11:30, kun je dit basale **Profiel** niet precies zo in **AAPS** zetten.  
@@ -77,7 +77,7 @@ Je moet deze basaalstand van 1,1 eenheden dan veranderen naar een tijdblok van 9
 
 ### Basaalstanden van 0 E/u in het profiel worden NIET ondersteund in AAPS
 De DASH ondersteunt wel een basaalstand van nul, maar **AAPS** gebruikt veelvouden van de basaalstand uit het **Profiel** van de gebruiker om automatische behandelingen te bepalen. Het kan daarom niet werken met een basaalstand van nul.  
-Een tijdelijke basaalstand van nul kun je wel krijgen met de functie "Verbreek verbinding met de pomp", of met een combinatie van Loop uitschakelen/tijdelijke basaalstand of Onderbreek loop/tijdelijke basaalstand.  
+Een tijdelijke basaalstand van nul kun je wel krijgen met de functie "Verbreek verbinding met de pomp", of met een combinatie van Deactiveer loop/tijdelijke basaalstand of Onderbreek loop/tijdelijke basaalstand.  
 **LET OP:** De laagste basaalstand die de DASH in **AAPS** toestaat is 0,05 E/u.
 
 ## Dash selecteren in AAPS
@@ -193,7 +193,7 @@ De knoppen onderaan het pompscherm veranderen met de status van de pod. Alleen d
 
 - **Tijd instellen:** Zet de pod op de tijdzone van je telefoon door je basale **Profiel** opnieuw te sturen. Alleen getoond als de tijdzone van de pod anders is dan de tijdzone van je telefoon.
 
-- [**Activeer Pod**](#omnipod-dash-activate-pod): Vult en activeert een nieuwe pod. Getoond als er geen pod actief is.
+- [**Activeer Pod**](#omnipod-dash-activate-pod): Vult en activeert een nieuwe Pod. Getoond als er geen pod actief is.
 
 - [**Deactiveer Pod**](#omnipod-dash-deactivate-pod): Deactiveert de actieve pod. Getoond zodra een pod gekoppeld is met **AAPS**, ook als een activering halverwege is gestopt (bijvoorbeeld omdat de pod tijdens het activeren defect raakte). **AAPS** vraagt je om te bevestigen voordat het de pod deactiveert.
 
@@ -271,7 +271,7 @@ De knoppen onderaan het pompscherm veranderen met de status van de pod. Alleen d
 
     Druk op **Voltooien**.
 
-    Gefeliciteerd! Je hebt nu een nieuwe pod-sessie gestart.
+    Gefeliciteerd! Je hebt nu een nieuwe Pod-sessie gestart.
 
     ![Activate_Pod_13](../images/DASH_images/Activate_Pod/Activate_Pod_13.jpg)
 
@@ -339,7 +339,7 @@ Verwijder een pod alleen als alle communicatie ermee blijft mislukken. Als **AAP
 
 (omnipod-dash-silencing-pod-alerts)=
 
-## Pod-alarmen stilzetten
+## Pod-alarmen dempen
 
 Dit deel legt uit hoe je de piepjes van de pod stopt als de pod het einde van zijn levensduur nadert. Wanneer deze piepjes beginnen, hangt af van de instellingen bij **Waarschuwingen** (zie [Dash-instellingen](#omnipod-dash-settings)):
 
@@ -380,7 +380,7 @@ De waarschuwing voor een laag reservoir werkt op dezelfde manier. Als de insulin
 
 (omnipod-dash-view-pod-history)=
 
-## Pod Historie bekijken
+## Pod-geschiedenis bekijken
 
 Dit deel legt uit hoe je de historie van je actieve pod bekijkt en filtert op type actie. De pod-historie toont de opdrachten die naar je actieve pod zijn gestuurd en de resultaten daarvan, tijdens zijn levensduur van drie dagen (72–80 uur).
 
@@ -517,7 +517,7 @@ Extra opmerking:
 
 ## Probleemoplossing
 
-Dit deel behandelt bekende problemen en oplossingen bij het gebruik van Omnipod DASH met AAPS. Er is ook een deel [Probleemoplossing](../GettingHelp/GeneralTroubleshooting.md) in de documentatie. Lees dat ook, want het behandelt ook onderwerpen die voor sommige Pod-problemen belangrijk zijn.
+Dit deel behandelt bekende problemen en oplossingen bij het gebruik van Omnipod DASH met AAPS. Er is ook een deel [Probleemoplossing](../GettingHelp/GeneralTroubleshooting.md) in de documentatie. Lees dat ook, want het behandelt ook onderwerpen die voor sommige Podproblemen belangrijk zijn.
 
 ---
 
@@ -525,7 +525,7 @@ Dit deel behandelt bekende problemen en oplossingen bij het gebruik van Omnipod 
 
 ## Problemen met Bluetooth
 
-Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/pods, of problemen met activeren en verbinden: zie [Bluetooth-probleemoplossing](../GettingHelp/BluetoothTroubleshooting.md)
+Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/Pods, of problemen met activeren en verbinden: zie [Bluetooth-probleemoplossing](../GettingHelp/BluetoothTroubleshooting.md)
 
 ---
 
@@ -534,16 +534,16 @@ Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/pods, 
 ### Toediening onderbroken
 
   - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
-  - Bij een **Profiel wissel** moet DASH de toediening onderbreken voordat het nieuwe basale **Profiel** wordt ingesteld. Als de communicatie tussen de twee opdrachten mislukt, kan de toediening onderbroken blijven. Als dit gebeurt:
+  - Bij **Profielwisselingen** moet DASH de toediening onderbreken voordat het nieuwe basale **Profiel** wordt ingesteld. Als de communicatie tussen de twee opdrachten mislukt, kan de toediening onderbroken blijven. Als dit gebeurt:
      - Er wordt geen insuline toegediend, ook geen basaal, SMB, handmatige bolus enz.
      - Je kunt een melding krijgen dat een van de opdrachten niet bevestigd is: dit hangt af van het moment waarop de fout gebeurde.
-     - **AAPS** probeert elke 15 minuten het nieuwe basale profiel in te stellen.
+     - **AAPS** probeert elke 15 minuten het nieuwe basaalprofiel in te stellen.
      - **AAPS** toont elke 15 minuten een melding dat de toediening onderbroken is, zolang de toediening nog onderbroken is (hervatten van de toediening is mislukt).
      - De knop [**Toediening hervatten**](#omnipod-dash-resuming-insulin-delivery) wordt op het DASH-pompscherm getoond als je de toediening zelf wilt hervatten.
-     - Als het **AAPS** zelf niet lukt om de toediening te hervatten (dit gebeurt als de pod niet bereikbaar is, het geluid uit staat enz.), gaat de pod 3 minuten lang elke minuut 4 keer piepen. Dit herhaalt zich elke 15 minuten als de toediening langer dan 20 minuten onderbroken blijft.
+     - Als het **AAPS** zelf niet lukt om de toediening te hervatten (dit gebeurt als de Pod niet bereikbaar is, het geluid uit staat enz.), gaat de Pod 3 minuten lang elke minuut 4 keer piepen. Dit herhaalt zich elke 15 minuten als de toediening langer dan 20 minuten onderbroken blijft.
   - Voor niet-bevestigde opdrachten druk je op **Vernieuwen** op het DASH-pompscherm om ze te bevestigen of af te wijzen.
 
-*****LET OP:** Als je de pod hoort piepen, ga er dan niet van uit dat de toediening doorgaat zonder op de telefoon te kijken. De toediening kan onderbroken blijven, ***dus je moet het controleren!******
+*****LET OP:** Als je de Pod hoort piepen, ga er dan niet van uit dat de toediening doorgaat zonder op de telefoon te kijken. De toediening kan onderbroken blijven, ***dus je moet het controleren!******
 
 (omnipod-dash-resuming-insulin-delivery)=
 
@@ -564,7 +564,7 @@ Als de insulinetoediening onderbroken is, moet je de pod vertellen dat hij de in
 ---
 (omnipod-dash-pod-failures)=
 
-### Pod-storingen
+### Podstoringen
 
 - Pods falen soms door allerlei problemen, ook door hardwareproblemen met de Pod zelf.
 - Het is beter om geen ondersteunings- of vervangingsverzoeken bij Insulet in te dienen, omdat AAPS geen goedgekeurde manier is om de Pods te gebruiken.
@@ -581,15 +581,15 @@ Op het DASH-pompscherm toont het veld **Pod Status** **ALARM**, het veld **Foutm
 Een defecte pod kan niet opnieuw worden gebruikt. Controleer je bloedglucose, en [deactiveer daarna de pod](#omnipod-dash-deactivate-pod) en activeer een nieuwe.
 
 ---
-### Pod-storingen met fout 49 voorkomen
+### Podstoringen met fout 49 voorkomen
 
-Deze fout heeft te maken met een verkeerde pod-status voor een opdracht, of met een fout tijdens een opdracht voor insulinetoediening. Dit gebeurt als de driver en de Pod het niet eens zijn over de werkelijke status. De Pod reageert dan (als ingebouwde veiligheidsmaatregel) met een onherstelbare foutcode 49 (0x31). Dit eindigt in wat bekendstaat als een “screamer”: de lange, irritante pieptoon die alleen stopt als je op de juiste plek aan de achterkant van de Pod een gat prikt. De precieze oorzaak van een “49 pod-storing” is vaak moeilijk te vinden. It can happen, for example, after application crashes, when running a development version or after a re-installation.
+Deze fout heeft te maken met een verkeerde Pod-status voor een opdracht, of met een fout tijdens een opdracht voor insulinetoediening. Dit gebeurt als de driver en de Pod het niet eens zijn over de werkelijke status. De Pod reageert dan (als ingebouwde veiligheidsmaatregel) met een onherstelbare foutcode 49 (0x31). Dit eindigt in wat bekendstaat als een “screamer”: de lange, irritante pieptoon die alleen stopt als je op de juiste plek aan de achterkant van de Pod een gat prikt. De precieze oorzaak van een “Pod-storing 49” is vaak moeilijk te vinden. It can happen, for example, after application crashes, when running a development version or after a re-installation.
 
 ---
 
 ### Waarschuwingen ‘Pomp niet beschikbaar’
 
-Als er gedurende een ingestelde tijd geen verbinding met de pod kan worden gemaakt, verschijnt een waarschuwing “Pomp niet beschikbaar”. Waarschuwingen voor een onbereikbare pomp stel je in door op het pictogram **Instellingen** (tandwiel) rechtsboven in het hoofdscherm te drukken en dan **Lokale alarmen** ➜ **Maximale tijd pomp onbereikbaar** te kiezen. De aanbevolen waarde is een waarschuwing na **120** minuten.
+Als er gedurende een ingestelde tijd geen verbinding met de Pod kan worden gemaakt, verschijnt een waarschuwing “Pomp niet beschikbaar”. Waarschuwingen voor een onbereikbare pomp stel je in door op het pictogram **Instellingen** (tandwiel) rechtsboven in het hoofdscherm te drukken en dan **Lokale alarmen** ➜ **Maximale tijd pomp onbereikbaar** te kiezen. De aanbevolen waarde is een waarschuwing na **120** minuten.
 
 ---
 (omnipod-dash-export-import)=
@@ -609,27 +609,27 @@ Als de geïmporteerde instellingen een Pod bevatten die niet meer actief is, zie
 
 Als je instellingen importeert met gegevens van een Pod die niet meer actief is, probeert AAPS daarmee verbinding te maken. Dat mislukt natuurlijk. In deze situatie kun je geen nieuwe Pod activeren.
 
-Om de oude pod-sessie te verwijderen:
+Om de oude Pod-sessie te verwijderen:
 1. Druk op het DASH-pompscherm op **Deactiveer Pod**. Het deactiveren mislukt waarschijnlijk.
 2. Als het mislukt, druk dan op **Pod verwijderen** en bevestig (zie [Een pod verwijderen](#omnipod-dash-discard-pod)).
 3. Als de oude pod verwijderd is, kun je een nieuwe pod activeren.
 
 ### Generic error: java.lang.IllegalStateException: Trying to set a Bluetooth Address to ***, but it is already set to ***.
 
-Als je deze fout krijgt bij het initialiseren van een nieuwe pod, mislukt **AAPS** omdat het nog instellingen van een oude pod in de configuratie heeft.
+Als je deze fout krijgt bij het initialiseren van een nieuwe Pod, mislukt **AAPS** omdat het nog instellingen van een oude Pod in de configuratie heeft.
 
 ![omnipod_address_in_use](../images/DASH_images/Errors/omnipod_address_in_use.png)
 
-Dit kan gebeuren als je een back-up terugzet, of als het deactiveren van een pod mislukt.
+Dit kan gebeuren als je een back-up terugzet, of als het deactiveren van een Pod mislukt.
 
 Om het op te lossen, druk je op **Annuleren** om het activeren te verlaten. Druk op het DASH-pompscherm op **Pod verwijderen** als die knop zichtbaar is. Druk anders op **Deactiveer Pod**, en als het deactiveren mislukt, druk dan op **Pod verwijderen** (zie [Een pod verwijderen](#omnipod-dash-discard-pod)).
 
-Je kunt nu een nieuwe pod activeren.
+Je kunt nu een nieuwe Pod activeren.
 
 ---
 ### AAPS opnieuw installeren
 
-Als je **AAPS** verwijdert, verlies je al je instellingen, doelen en de huidige Pod-sessie. **Zorg dat je een recent geëxporteerd instellingenbestand hebt om ze terug te zetten!**
+Als je **AAPS** verwijdert, verlies je al je instellingen, leerdoelen en de huidige Pod-sessie. **Zorg dat je een recent geëxporteerd instellingenbestand hebt om ze terug te zetten!**
 
 Gebruik bij een actieve Pod een export die gemaakt is tijdens de huidige Pod-sessie (zie [Instellingen exporteren en importeren](#omnipod-dash-export-import)).
 
@@ -638,18 +638,18 @@ Gebruik bij een actieve Pod een export die gemaakt is tijdens de huidige Pod-ses
 3. Installeer de nieuwe versie van **AAPS**.
 4. Importeer je instellingen.
 5. Controleer alle instellingen (importeer eventueel de instellingen opnieuw).
-6. Activeer een nieuwe pod.
+6. Activeer een nieuwe Pod.
 7. Als je klaar bent: exporteer de huidige instellingen.
 
 ---
 ### AAPS bijwerken naar een nieuwere versie
 
-Meestal is verwijderen niet nodig. Je kunt een installatie “over de bestaande heen” doen door de installatie van de nieuwe versie te starten. Dit kan ook tijdens een actieve Pod-sessie.
+Meestal is verwijderen niet nodig. Je kunt een installatie “over de bestaande heen” doen door de installatie van de nieuwe versie te starten. Dit kan ook tijdens een actieve Podsessie.
 
 1. Exporteer je instellingen.
 2. Installeer de nieuwe versie van **AAPS**.
 3. Controleer of de installatie is gelukt
-4. HERVAT de Pod of activeer een nieuwe pod.
+4. HERVAT de Pod of activeer een nieuwe Pod.
 5. Als je klaar bent: exporteer de huidige instellingen.
 
 ---
