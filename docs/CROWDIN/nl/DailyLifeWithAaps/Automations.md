@@ -60,7 +60,7 @@ De gebruiker heeft een **Automatisering** ingesteld die om 5:00 uur een ‘Tijde
 
 ## Wanneer kan ik Automatisering gaan gebruiken?
 
-Je kunt **Automatisering** gebruiken vanaf **Doel 10**.
+Je kunt **Automatisering** gebruiken vanaf **Leerdoel 10**.
 
 ## Waar vind je Automatisering in AAPS?
 
