@@ -8,13 +8,13 @@ Kūrėjai – tai tėvai, prižiūrintys asmenys, artimieji ir diabetu sergantys
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Kaip galiu paaukoti?
 
-You can support **AAPS** in several ways:
+**AAPS** galite paremti keliais būdais:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** paaukokite svetainėje [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** padėkite finansuoti pastangas sertifikuoti AAPS kaip medicinos priemonę svetainėje [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** siųskite šiuo adresu **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## Aš moku rašyti kodą! How do I participate?
 
