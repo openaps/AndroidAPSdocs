@@ -1,24 +1,24 @@
 (aaps-ci-google-drive-auth)=
 
-# Browser build – Step 3: Authorize Google Drive
+# Build da browser – Passo 3: Autorizza Google Drive
 
 ```{note}
-This is **Step 3** of the [Browser build](BrowserBuild.md). Prima completa il [Passo 2 – Crea il tuo keystore di firma](BrowserBuildKeystore.md).
+Questo è il **Passo 3** della [Build da browser](BrowserBuild.md). Prima completa il [Passo 2 – Crea il tuo keystore di firma](BrowserBuildKeystore.md).
 ```
 
 ```{warning}
-No matter which of the prior sets of instructions you followed (Option 1 or Option 2), you MUST add the Google Drive authorization to successfully use the Browser Build.
+Qualunque istruzione tu abbia seguito prima (Opzione 1 o Opzione 2), DEVI aggiungere l'autorizzazione di Google Drive per usare la build da browser.
 ```
 
-Note: If you already followed this part in the video, you can now skip to [Step 4 – Build the APK](BrowserBuildAPK.md).
+Nota: se hai già fatto questa parte nel video, puoi passare direttamente al [Passo 4 – Crea l'APK](BrowserBuildAPK.md).
 
 ```{warning}
-If the Google authorization does not start or the preparation page fails, close the preparation page, open `aaps-ci-preparation.html` again the same way as in Step 2, and start this step again. See [troubleshooting](#aaps-ci-preparation-web).
+Se l'autorizzazione di Google non parte o la pagina di preparazione dà errore, chiudi la pagina di preparazione, riapri `aaps-ci-preparation.html` nello stesso modo del Passo 2 e ricomincia questo passo. Vedi [risoluzione problemi](#aaps-ci-preparation-web).
 ```
 
 Torna alla scheda della pagina di preparazione.
 
-Scroll down to the Google Drive Auth section and tap Start Auth.
+Scorri in basso fino alla sezione Google Drive Auth e tocca Start Auth.
 
 ![](../images/Building-the-App/CI/BrowserBuildStep44.png)
 
@@ -28,27 +28,27 @@ Seleziona il tuo account Google.
 
 Scorri in basso e accetta l'accesso. La pagina web ne ha bisogno per ottenere la chiave di autenticazione di Google Drive.
 
-Tap Continue.
+Tocca Continue.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH2.png)
 
-The `GDRIVE_OAUTH2` field will populate, tap the top Copy button.
+Il campo `GDRIVE_OAUTH2` si compila da solo: tocca il primo pulsante Copy in alto.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH3.png)
 
 Torna alla scheda di GitHub.
 
-Scroll down to Repository secrets and tap New repository secret.
+Scorri in basso fino a Repository secrets e tocca New repository secret.
 
-If you followed Option 1 you should see this:
+Se hai seguito l'Opzione 1, dovresti vedere questo:
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH4.png)
 
-If you followed Option 2 there will be more keys:
+Se hai seguito l'Opzione 2, ci saranno più chiavi:
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH4b.png)
 
-In the Name field, paste the text you just copied. Use a long touch on the text box to show the paste menu.
+Nel campo Name incolla il testo che hai appena copiato. Tieni premuto a lungo sulla casella di testo per far comparire il menu Incolla.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH5.png)
 
@@ -60,18 +60,18 @@ Tocca il secondo pulsante Copy.
 
 Torna alla scheda di GitHub.
 
-1. Nel campo Secret incolla il testo che hai appena copiato. Use a long touch on the text box to show the paste menu.
+1. Nel campo Secret incolla il testo che hai appena copiato. Tieni premuto a lungo sulla casella di testo per far comparire il menu Incolla.
 
-2. Tap Add secret.
+2. Tocca Add secret.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH7.png)
 
-You should have either two (option 1) or five (option 2) secrets entries now.
+Ora dovresti avere due segreti (Opzione 1) o cinque segreti (Opzione 2).
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH8.png)
 
-GitHub will now be able to store the AAPS apk file in your Google Drive, once built.
+Da ora GitHub potrà salvare il file apk di AAPS nel tuo Google Drive, quando sarà creato.
 
 ----
 
-**Next: [Step 4 – Build the APK](BrowserBuildAPK.md) →**
+**Avanti: [Passo 4 – Crea l'APK](BrowserBuildAPK.md) →**
