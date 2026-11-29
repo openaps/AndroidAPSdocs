@@ -89,7 +89,7 @@ En liten scenikon bredvid ett körläge, ett tillfälligt målvärde eller ett p
 
 Tre inställningar på klockan lägger var och en till en sida efter **Kolhydrater**. De är avstängda som standard. Öppna huvudmenyn i **AAPS**, sedan **Inställningar** > **Gränssnitt**, och slå på de du vill ha. Om fler än en är på kommer sidorna i ordningen **Måltidstyp**, **KH-tid**, **Procent**. Prickarna längst ned i kalkylatorn visar hur många sidor den har.
 
-| Settings                                                                                   | Måltidstyp                                                                | Kolhydrattid                                                                | Procent                                                                 |
+| Inställningar                                                                              | Måltidstyp                                                                | Kolhydrattid                                                                | Procent                                                                 |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | ![Kalkylatorinställningar på klockan](../images/wearos/calculator/calculator_settings.png) | ![Sidan Måltidstyp](../images/wearos/calculator/calculator_meal_type.png) | ![Sidan Kolhydrattid](../images/wearos/calculator/calculator_carb_time.png) | ![Sidan Procent](../images/wearos/calculator/calculator_percentage.png) |
 
