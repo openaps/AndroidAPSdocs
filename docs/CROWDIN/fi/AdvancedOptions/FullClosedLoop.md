@@ -5,52 +5,52 @@
 :depth: 2
 ```
 
-The main attraction of Full Closed Looping **FCL** is that it has the potential to mimic an artificial pancreas and make daily management easier without having the need to bolus for meals.
+Full closed loop -käytön (**FCL**, täysin itsesäätelevä järjestelmä) suurin vetovoima on, että se voi jäljitellä keinohaimaa ja helpottaa päivittäistä hoitoa ilman, että aterioille tarvitsee ottaa bolusta.
 
-Whilst **hybrid closed loop** ('HCL') is algorithm based, it still requires the user to manually deliver boluses prior to meals. As a result, the loop may go into a temporary shut-off (temporary zero basal) to prevent over delivery of insulin.
+Vaikka **hybrid closed loop** ('HCL', osittain itsesäätelevä insuliinipumppujärjestelmä) perustuu algoritmiin, käyttäjän on silti annettava bolukset itse ennen aterioita. Tämän vuoksi loop voi pysäyttää annostelun tilapäisesti (tilapäinen nollabasaali) estääkseen insuliinin yliannostelun.
 
-In **FCL** mealsize-related bolus are no longer required: leave it to the algorithm!  **AAPS** can handle meals without the user giving any bolus, and without making carb inputs, in a mode called ‘un-announced meals’ **(‘UAM’)**. **UAM** allows **AAPS** to better tolerate incorrect carb inputs by being more aggressive.
+**FCL**-käytössä aterian kokoon perustuvia boluksia ei enää tarvita: jätä se algoritmin hoidettavaksi!  **AAPS** pystyy hoitamaan ateriat ilman, että käyttäjä ottaa bolusta tai syöttää hiilihydraatteja, tilassa nimeltä ‘un-announced meals’ (ilmoittamattomat ateriat) **(‘UAM’)**. **UAM** auttaa **AAPS**:ää sietämään virheellisiä hiilihydraattimerkintöjä paremmin, koska se toimii aggressiivisemmin.
 
-## What to expect?
+## Mitä on odotettavissa?
 
-There are many published studies on the favourable results **FCL** can achieve. For further reading refer to the following:
+On julkaistu monia tutkimuksia hyvistä tuloksista, joita **FCL**:llä voidaan saavuttaa. Lisää luettavaa:
 
 1) ![NationalLibraryOfMedicine](../images/Logo_of_U.S._National_Library_of_Medicine.png) ![PubMed](../images/US-NLM-PubMed-Logo.png) National Library of Medicine, PubMed [First Use of Open-Source Automated Insulin Delivery AndroidAPS in Full Closed-Loop Scenario: Pancreas4ALL Randomized Pilot Study](https://pubmed.ncbi.nlm.nih.gov/36826996/);
 
 2) ![NationalLibraryOfMedicine](../images/Logo_of_U.S._National_Library_of_Medicine.png) ClinicalTrials.gov National Library of Medicine, Clinical Trial [Feasibility and Safety Study of the Automated Insulin Delivery Closed Loop System Pancreas4ALL (ASAP)](https://www.clinicaltrials.gov/study/NCT04835350?term=Feasibility%20and%20Safety%20Study%20of%20the%20Automated%20Insulin%20Delivery%20Closed%20Loop%20System%20Pancreas4ALL%20(ASAP)&rank=1)
 
-Success for **FCL** requires the user to:
+Onnistunut **FCL** edellyttää, että käyttäjä:
 
-- check whether they met the **FCL** requisites;
-- set up **Automations** that are tailored for  their daily management’s needs; and
-- fine tune and adjust the **AAPS** settings (notably **Automations**).
-
-
-## General considerations why (not to) move from HCL to FCL
-
-**FCL** is not for everyone:
-
-- Some **FCL** users achieve TIR (70-180) around 90% and HbA1c under 6%, however other users prefer tighter control. Notably, minimizing values over 140 mg/dL at diets with rapid carbs probably requires pre-bolusing.
-- **AAPS** tuning can be challenging. It is not for those users who feel overwhelmed by AAPS.  You will need to dedicate a few weeks in order to adjust and fine tune your **FCL**. Investing such time can yield better results and **BG** control.
-- Meal management may become easier, however exercise can still be challenging in **FCL**. Most of us like to limit sports snacks in an attempt to control body weight.
-- Difficulties still remain to establish a **FCL** for kids (discussed below).
+- tarkistaa, täyttyvätkö **FCL**:n edellytykset;
+- määrittää omiin päivittäisiin hoitotarpeisiinsa sopivat **automaatiot**; ja
+- hienosäätää **AAPS**:n asetuksia (erityisesti **automaatioita**).
 
 
-## Well-tuned hybrid closed loop
+## Yleisiä näkökohtia: miksi siirtyä (tai olla siirtymättä) HCL:stä FCL:ään
 
-It is advisable to first establish a well-tuned **HCL** before considering the transition to **FCL**.  Success with **FCL** requires a highly personalised individualised tuning of the user’s setting so that **AAPS** can give insulin to closely mimic YOUR successful hybrid closed loop mode.
+**FCL** ei sovi kaikille:
 
-**FCL** requires the user to set up and tune their **Automations**. However the user must have a confident understanding of their insulin management needs before embarking on **FCL**. Errors can be masked with counter-errors. This can create an unstable **FCL** system, and make it hard to later correct. You should expect to reach a comparable %TIR with your FCL as you see today in your **HCL**.
+- Jotkut **FCL**:n käyttäjät saavuttavat noin 90 %:n TIR:n (70–180) ja alle 6 %:n HbA1c:n, mutta toiset haluavat tiukemman hoitotasapainon. Erityisesti yli 140 mg/dL:n arvojen minimointi nopeita hiilihydraatteja sisältävällä ruokavaliolla vaatii luultavasti boluksen ottamista etukäteen ennen ateriaa.
+- **AAPS**:n hienosäätö voi olla haastavaa. Se ei sovi käyttäjille, jotka kokevat AAPS:n ylivoimaiseksi.  Sinun on varattava muutama viikko **FCL**:n säätämiseen ja hienosäätöön. Ajan käyttäminen tähän voi tuottaa parempia tuloksia ja paremman **verensokerin** hallinnan.
+- Aterioiden hoito voi helpottua, mutta liikunta voi silti olla haastavaa **FCL**-käytössä. Useimmat meistä haluavat rajoittaa liikunnan aikaisia välipaloja painonhallinnan vuoksi.
+- Lasten **FCL**:n toteuttamisessa on edelleen vaikeuksia (käsitellään alempana).
 
-**FCL is a DIY set up of Automations determined by the user by analyzing their data from both their successful HCL and  initial FCL experience when tuning your settings.**
 
-## Fast insulin (Lyumjev, Fiasp)
+## Hyvin säädetty hybrid closed loop
 
-**FCL** requires fast insulin.  This is so that at the start of meal-related **BG** rise, **FCL** is able to keep **BG** in range (by common definition, under 180 mg/dL (10 mmol/L)).
+On suositeltavaa saada ensin aikaan hyvin säädetty **HCL**, ennen kuin harkitset siirtymistä **FCL**:ään.  Onnistunut **FCL** edellyttää käyttäjän asetusten hyvin henkilökohtaista hienosäätöä, jotta **AAPS** voi antaa insuliinia tavalla, joka jäljittelee tarkasti SINUN toimivaa hybrid closed loop -käyttöäsi.
 
-A modelling study (details see LINK FullLoop V2/March2023; there section 2.2) can show in quantitative terms that *faster insulins*
+**FCL** edellyttää, että käyttäjä määrittää ja hienosäätää **automaatiot**. Käyttäjän on kuitenkin ymmärrettävä omat insuliinitarpeensa varmasti ennen kuin hän aloittaa **FCL**:n. Virheet voivat peittyä vastakkaisilla virheillä. Tämä voi tehdä **FCL**-järjestelmästä epävakaan, ja sitä on myöhemmin vaikea korjata. Voit odottaa saavuttavasi FCL:llä suunnilleen saman %TIR-arvon kuin nykyisellä **HCL**:lläsi.
 
-Source:
+**FCL on käyttäjän itse rakentama (DIY) automaatioiden kokonaisuus, jonka käyttäjä määrittää analysoimalla tietojaan sekä onnistuneesta HCL-käytöstään että FCL:n alkuvaiheen kokemuksista asetuksia hienosäätäessään.**
+
+## Nopea insuliini (Lyumjev, Fiasp)
+
+**FCL** vaatii nopeaa insuliinia.  Näin **FCL** pystyy aterian aiheuttaman **verensokerin** nousun alussa pitämään **verensokerin** tavoitealueella (yleisen määritelmän mukaan alle 180 mg/dL (10 mmol/L)).
+
+Mallinnustutkimus (lisätietoja: LINK FullLoop V2/March2023; siellä osio 2.2) voi osoittaa määrällisesti, että *nopeammat insuliinit*
+
+Lähde:
 
 ![IEEEControlSystemsMagazine](../images/IEEE_Control_Systems_Society_Logo_RGB.jpg) ![ResearchGate](../images/researchgate-logo-white.svg)
 
@@ -58,290 +58,290 @@ Source:
 
 IEEE Control Systems Magazine, ResearchGate [The Artificial Pancreas and Meal Control: An Overview of Postprandial Glucose Regulation in Type 1 Diabetes](https://www.researchgate.net/publication/322866519_The_Artificial_Pancreas_and_Meal_Control_An_Overview_of_Postprandial_Glucose_Regulation_in_Type_1_Diabetes);
 
-- will result in significantly lower **BG** peaks than slower insulins;
-- tolerate a couple of minutes delayed first meal bolus while not incurring unacceptable height of peaks; and
-- minimize the effect on **BG** peak from different carb loads (meal sizes).
+- johtavat merkittävästi matalampiin **verensokeri**huippuihin kuin hitaammat insuliinit;
+- sietävät muutaman minuutin viiveen ensimmäisessä ateriaboluksessa ilman kohtuuttoman korkeita huippuja; ja
+- pienentävät eri hiilihydraattimäärien (aterioiden koon) vaikutusta **verensokeri**huippuun.
 
-**FCL** is unlikely to be effective with insulin other than Lyumjev or Fiasp, unless the user is on a very moderate to low carb diet.
+**FCL** tuskin toimii tehokkaasti muilla insuliineilla kuin Lyumjevilla tai Fiaspilla, ellei käyttäjä noudata hyvin maltillista tai vähähiilihydraattista ruokavaliota.
 
-However, Fiasp or Lyumjev can result in frequent pump occlusions, even after optimizing things like needle length. It is important to have an eye on the cannula or pod time. Many users find 48 hours to be the efficacy insulin limit before resulting in cannula/pod failure.
+Fiasp tai Lyumjev voi kuitenkin aiheuttaa toistuvia pumpun tukoksia, vaikka esimerkiksi neulan pituus olisi optimoitu. On tärkeää seurata kanyylin tai podin käyttöaikaa. Monien käyttäjien kokemuksen mukaan insuliinin teho säilyy noin 48 tuntia, minkä jälkeen kanyyli tai podi alkaa pettää.
 
-## Prerequisites
+## Edellytykset
 
-**BG** values and stable Bluetooth connectivity are required to ensure **AAPS** can optimally perform without losing valuable time. **FCL** requires a 24/7 technically stable system:
+**Verensokeri**arvot ja vakaa Bluetooth-yhteys ovat välttämättömiä, jotta **AAPS** toimii parhaalla tavalla menettämättä arvokasta aikaa. **FCL** vaatii teknisesti vakaan järjestelmän ympäri vuorokauden (24/7):
 
-- your **CGM’s performance**. Your CGM should not produce jumpy **BG** values that could be misinterpreted by **FCL** as a sign of a starting meal. Similarly, **CGM** calibrations can produce jumpy results.
-- how and where any **CGM** smoothing is done, and what this might imply for your tuning. Notably how delta is defined, and AAPS recognizing this as being sign of a starting meal.
-- Bluetooth stability for the pump and CGM;
-- avoiding (or at least early recognition of) pump occlusion;
-- data flow and your phone's apps used and difference between days of sensor usage;
-- keeping all **AAPS** components well charged and in spare parts close proximity; and
-- actioning cannula (or pod) changes always early enough to lower the risk of occlusion;
+- **CGM:si toimivuus**. CGM:si ei saa tuottaa hyppiviä **verensokeri**arvoja, jotka **FCL** voisi tulkita väärin merkiksi alkavasta ateriasta. Samoin **CGM**:n kalibroinnit voivat aiheuttaa hyppiviä tuloksia.
+- miten ja missä **CGM**-tietojen tasoitus tehdään, ja mitä se voi tarkoittaa hienosäädöllesi. Erityisesti se, miten delta määritellään ja miten AAPS tunnistaa sen merkiksi alkavasta ateriasta.
+- pumpun ja CGM:n Bluetooth-yhteyden vakaus;
+- pumpun tukosten välttäminen (tai ainakin niiden varhainen tunnistaminen);
+- tiedonkulku ja puhelimesi käyttämät sovellukset sekä erot sensorin eri käyttöpäivien välillä;
+- kaikkien **AAPS**:n osien pitäminen hyvin ladattuina ja varaosien pitäminen lähellä; ja
+- kanyylin (tai podin) vaihtaminen aina riittävän ajoissa tukosriskin pienentämiseksi;
 
-The above will vary depending on your **AAPS** component system and your lifestyle.
+Yllä olevat asiat vaihtelevat **AAPS**-järjestelmäsi osien ja elämäntapasi mukaan.
 
-## Meal-related limitations
+## Aterioihin liittyvät rajoitukset
 
-- Setting up a **FCL** may be easier for people whose diets do not consist of food components with a rapid high effect on **BG**, and meal patterns that do not wildly vary day-to-day. This does not necessarily mean low carb.
+- **FCL**:n käyttöönotto voi olla helpompaa ihmisille, joiden ruokavalio ei sisällä ruoka-aineita, jotka nostavat **verensokeria** nopeasti ja paljon, ja joiden ateriarytmi ei vaihtele rajusti päivästä toiseen. Tämä ei välttämättä tarkoita vähähiilihydraattista ruokavaliota.
 
-- Fat or protein rich diets, or slow digestion/gastroparesis, make things easier rather than harder for **FCL**  because late carbs nicely cover for inevitable “tails” of late action from bolus needed around peak time.
+- Rasva- tai proteiinipitoinen ruokavalio tai hidas ruoansulatus/gastropareesi tekevät asiat **FCL**:lle pikemminkin helpommiksi kuin vaikeammiksi, koska myöhäiset hiilihydraatit kattavat hyvin huippuhetken ympärillä tarvitun boluksen väistämättömän myöhäisen vaikutuksen ”hännän”.
 
-### Glycemic index and effect on blood glucose
+### Glykeeminen indeksi ja vaikutus verensokeriin
 
-The challenge for the **UAM** mode rises with rising 'Effect on Blood Glucose' ('EBG')
+Haaste **UAM**-tilalle kasvaa sitä mukaa, mitä suurempi ’vaikutus verensokeriin’ (’Effect on Blood Glucose’, ’EBG’) on
 
-- Start moderate/low, and tune your **Profile's** settings. Only then, "test" meals with high **EBG**.
-- Consider a < 50% initial bolus if consuming very high **EBG**.
+- Aloita maltillisesti/matalalta ja hienosäädä **profiilisi** asetukset. Vasta sen jälkeen ”testaa” aterioita, joiden **EBG** on korkea.
+- Harkitse < 50 %:n alkubolusta, jos syöt ruokaa, jonka **EBG** on hyvin korkea.
 
-1) **No EBG**: e.g. fresh meat, fish, eggs, bacon, oils, cheese. 2) **Low EBG**: e.g. fresh vegetables and berries, mushrooms, nuts, milk, yoghurt, cottage cheese. 3) **Moderate EBG**: e.g. whole grain bread/noodles, potatoes, wild rice, oats, dried fruits. 4) **High EBG**: e.g. wheat breads, baguette, toast, waffles, cookies, mash potatoes, noodles, rice. 5) **Very High EBG**: e.g. sugar, sweet drinks, fruit juices, cornflakes, candy, sweets, potato chips, salty pretzel sticks.
+1) **Ei EBG:tä**: esim. tuore liha, kala, kananmunat, pekoni, öljyt, juusto. 2) **Matala EBG**: esim. tuoreet vihannekset ja marjat, sienet, pähkinät, maito, jogurtti, raejuusto. 3) **Kohtalainen EBG**: esim. täysjyväleipä/-nuudelit, perunat, villiriisi, kaura, kuivatut hedelmät. 4) **Korkea EBG**: esim. vehnäleivät, patonki, paahtoleipä, vohvelit, keksit, perunamuusi, nuudelit, riisi. 5) **Hyvin korkea EBG**: esim. sokeri, makeat juomat, hedelmämehut, maissihiutaleet, karkit, makeiset, perunalastut, suolaiset pretzel-tikut.
 
-![Glycemic index and effect on blood glucose](../images/fullClosedLoop01.png)
+![Glykeeminen indeksi ja vaikutus verensokeriin](../images/fullClosedLoop01.png)
 
-The most difficult meals for **FCL** are those foods exclusively very high and high **EBG** components (see red in the picture): Not only does **BG** shoot up rapidly, but also there is little fat/protein/fibre component to balance the inevitable “tail” of insulin activity that would come with attempts to control the high glucose earlier on.
+**FCL**:lle vaikeimpia aterioita ovat ne, jotka koostuvat pelkästään ruoka-aineista, joiden **EBG** on hyvin korkea tai korkea (ks. punainen kuvassa): **verensokeri** ei ainoastaan nouse nopeasti, vaan aterian rasva-, proteiini- ja kuituosuus on myös pieni, eikä se tasapainota insuliinin vaikutuksen väistämätöntä ”häntää”, joka seuraa yrityksistä hillitä korkeaa glukoosia jo aiemmin.
 
-Erratic consumption of snacks and sweet drinks that are loaded with fast absorbing carbs is problematic for **FCL**.
-
-
-## Preparing for activity/sports
-
-When exercising or being active, with a pump or hybrid closed loop it is recommended that the user reduces **IOB** prior to exercise.
-
-With **FCL**, the algorithm is tuned to detect **UAM** and automatically deliver insulin to counter **BG** rises.  Korkea **tilapäinen tavoite** ja pienempi **profiilin prosenttiosuus** (voimassa jo aterian alun tienoilla) on asetettava hyvissä ajoin ennen liikuntaa.
-
-Unusual or erratic exercise activity levels present difficulties for **FCL**. Planning ahead is required for exercise (especially if you want to reduce the need for rescue carbs/snacks during sports low). Aktiivisen päivän jälkeen on suositeltavaa asettaa yöksi pienempi **profiilin prosenttiosuus**, kun ilta-ateria on kokonaan sulanut: aseta **automaatioissa** korotettu (>100 mg/dL) **verensokeri**tavoite ja kytke **AAPS**:n **Asetukset**-kohdasta pois **Ota SMB käyttöön korkealla tilapäisellä tavoitteella**.
-
-## Hurdles for kids
-
-**FCL** can present extra challenges for children and these include:
-
-- Lyumjev or Fiasp may not be available or well tolerated.
-- Hourly basal rate may be very low, providing a poor basis for big **SMBs**.
-- Diet may be rich in sweet components. With the typical low blood volume of a small body, strong tendency towards very high **BG** spikes.
-- Growth hormones and going through marked changes of insulin sensitivity makes it difficult to keep the **FCL** accurately tuned.
+Nopeasti imeytyviä hiilihydraatteja sisältävien välipalojen ja makeiden juomien epäsäännöllinen nauttiminen on **FCL**:lle ongelmallista.
 
 
-## Enabling boosted SMBs: safety
+## Valmistautuminen liikuntaan/urheiluun
 
-In **HCL** safety restrictions are implemented regarding bolus sizes that can be automatically given by the loop.
+Kun liikut tai olet aktiivinen, pumppua tai hybrid closed loopia käytettäessä on suositeltavaa, että käyttäjä vähentää **IOB**:tä ennen liikuntaa.
 
-**FCL** loopers no longer need to give a sizable bolus around meal start. The impact of this means that restrictions in size limits for **SMBs** must be widened to make the loop capable of delivering large enough **SMBs**.
+**FCL**:ssä algoritmi on säädetty tunnistamaan **UAM**-tilanteet ja annostelemaan insuliinia automaattisesti **verensokerin** nousujen torjumiseksi.  Korkea **tilapäinen tavoite** ja pienempi **profiilin prosenttiosuus** (voimassa jo aterian alun tienoilla) on asetettava hyvissä ajoin ennen liikuntaa.
+
+Epätavalliset tai epäsäännölliset liikuntamäärät tuottavat **FCL**:lle vaikeuksia. Liikunta vaatii ennakkosuunnittelua (erityisesti, jos haluat vähentää liikunnan aikaisten matalien verensokerien vuoksi tarvittavia ”pelastushiilihydraatteja”/välipaloja). Aktiivisen päivän jälkeen on suositeltavaa asettaa yöksi pienempi **profiilin prosenttiosuus**, kun ilta-ateria on kokonaan sulanut: aseta **automaatioissa** korotettu (>100 mg/dL) **verensokeri**tavoite ja kytke **AAPS**:n **Asetukset**-kohdasta pois **Ota SMB käyttöön korkealla tilapäisellä tavoitteella**.
+
+## Lasten haasteet
+
+**FCL** voi tuoda lapsille lisähaasteita, kuten:
+
+- Lyumjev tai Fiasp ei ehkä ole saatavilla tai sitä ei siedetä hyvin.
+- Tuntikohtainen basaalitaso voi olla hyvin matala, mikä on huono pohja suurille **SMB**:ille.
+- Ruokavalio voi sisältää paljon makeaa. Pienen kehon tyypillisesti pienen veritilavuuden vuoksi taipumus hyvin korkeisiin **verensokeri**piikkeihin on voimakas.
+- Kasvuhormonit ja insuliiniherkkyyden huomattavat muutokset vaikeuttavat **FCL**:n pitämistä tarkasti säädettynä.
+
+
+## Tehostettujen SMB:iden käyttöönotto: turvallisuus
+
+**HCL**:ssä on turvarajoituksia sille, kuinka suuria boluksia loop voi antaa automaattisesti.
+
+**FCL**:n käyttäjien ei enää tarvitse ottaa isoa bolusta aterian alussa. Tämän vuoksi **SMB**:iden kokorajoituksia on laajennettava, jotta loop pystyy antamaan riittävän suuria **SMB**:itä.
 
 Jos käytät **AAPS**:n Master-versiota, on suositeltavaa, että **AAPS**:n **Asetukset**-kohdassa sallitaan suurin mahdollinen **SMB**-koko, jonka **FCL** voi antaa (maxUAMSMBBasalMinutes=120, eli kyseisen vuorokaudenajan 2 tunnin basaalimäärä).
 
-If your basal rate is very low, the resulting **SMB** limits might be too low to allow sufficient control to tackle postprandial **BG** rises. One possible solution is to avoid diets that cause strong **BG** spikes. [Auto ISF](#Open-APS-features-auto-isf) -algoritmissa (saatavilla vain dev-versiossa, jossa engineering mode on käytössä) on **SMB:n enimmäisalueen laajennus** -asetus, joka laajentaa vakiomaksimia (2 tunnin basaalimäärä) kertoimella >1, ja sen avulla voit nostaa **SMB-annostelusuhde** -asetuksen oletusarvoa 50 %.
+Jos basaalitasosi on hyvin matala, siitä johdetut **SMB**-rajat voivat olla liian matalia aterianjälkeisten **verensokerin** nousujen riittävään hallintaan. Yksi mahdollinen ratkaisu on välttää ruokavaliota, joka aiheuttaa voimakkaita **verensokeri**piikkejä. [Auto ISF](#Open-APS-features-auto-isf) -algoritmissa (saatavilla vain dev-versiossa, jossa engineering mode on käytössä) on **SMB:n enimmäisalueen laajennus** -asetus, joka laajentaa vakiomaksimia (2 tunnin basaalimäärä) kertoimella >1, ja sen avulla voit nostaa **SMB-annostelusuhde** -asetuksen oletusarvoa 50 %.
 
-**Follow the instructions to enable AAPS to mimic your bolussing via a couple of SMBs**.
+**Seuraa ohjeita, jotta AAPS voi jäljitellä bolustamistasi muutaman SMB:n avulla**.
 
 Tarkista ajoittain **APS**-lisäosan näkymästä (**Kokoonpano → APS → Avaa lisäosa**), sallitaanko **SMB**:iesi olla riittävän suuria, jotta ne antavat aterian alun tienoilla tarvittavan insuliinin.
 
-If not, your tuning efforts will sometimes come to nothing!
+Muuten hienosäätöponnistelusi menevät joskus hukkaan!
 
 
 ```{admonition} Boosting **ISF** can become dangerous
 :class: danger
 
-Carefully observe/analyze the **SMB** sizes shortly after your meal commences. Tune in steps, and do not vary more than 1 or 2 parameters at a time.
+Seuraa ja analysoi huolellisesti **SMB**-kokoja pian aterian alettua. Säädä vaiheittain, äläkä muuta kerralla useampaa kuin 1 tai 2 parametria.
 
-Your **AAPS'** setting must be sufficiently set up to cope with your (!) variety of meals.
+**AAPS**:n asetusten on oltava riittävän hyvin määritetyt, jotta ne selviävät sinun (!) aterioidesi vaihtelusta.
 ```
 
-## Meal detection/your Automations for boosting
+## Aterioiden tunnistus / tehostusautomaatiot
 
-For successful **FCL**, **ISF** is the key tuning parameter. When utilising **AAPS** Master + **Automations**, a **> 100% profile change must automatically be triggered upon meal recognition** (via glucose deltas), and provide the sharpened **ISF**.
+Onnistuneessa **FCL**:ssä **ISF** on tärkein säädettävä parametri. Kun käytät **AAPS**:n Master-versiota + **automaatioita**, **> 100 %:n profiilin muutos on käynnistettävä automaattisesti, kun ateria tunnistetaan** (glukoosideltojen perusteella), ja sen on annettava tehostettu **ISF**.
 
-**AAPS** Master allows up to 130% temporary **Profile** in **HCL** mode. Boosting the **ISF** is done in 3 steps:
+**AAPS**:n Master-versio sallii **HCL**-tilassa enintään 130 %:n tilapäisen **profiilin**. **ISF**:n tehostaminen tehdään 3 vaiheessa:
 
-- Step 1 -  review the **ISF** applicable for this meal time hour within the **Profile**, and see whether e.g. Autosens suggest a modification that takes care of the current (last few hours’) insulin sensitivity status of the body.
-- Step 2 - apply a factor (1/Profile%, as set in **Automation**) to boost **ISF**.
-- Step 3 - check that the suggested **ISF** falls within set safety limits.
+- Vaihe 1 – tarkista tämän ateria-ajan tunnille **profiilissa** määritetty **ISF** ja katso, ehdottaako esim. Autosens muutosta, joka ottaa huomioon kehon nykyisen (viime tuntien) insuliiniherkkyyden.
+- Vaihe 2 – käytä kerrointa (1/Profile%, kuten **automaatiossa** asetettu) **ISF**:n tehostamiseen.
+- Vaihe 3 – tarkista, että ehdotettu **ISF** pysyy asetettujen turvarajojen sisällä.
 
-### FCL's Automation templates
+### FCL:n automaatiomallit
 
-Boxes to tick at the top. You have the option:
+Yläosassa on valintaruudut. Sinulla on seuraavat vaihtoehdot:
 
-- In your **Automation** list, you can tick the check-mark (to the left of each field) OFF => This de-activates that **Automation**. For instance you can do this for all breakfast related **FCL** **Automations** to go to **HCL** for breakfast(s).
+- **Automaatio**luettelossasi voit poistaa valintamerkin (kunkin kentän vasemmalla puolella) => Tämä poistaa kyseisen **automaation** käytöstä. Voit tehdä näin esimerkiksi kaikille aamiaiseen liittyville **FCL**-**automaatioille**, jolloin aamiaisella käytetään **HCL**:ää.
 
-- Jokaiselle **automaatio**säännölle voit valita ruudun ”Käyttäjän toiminto” => tällöin määritettyjä toimintoja ei suoriteta automaattisesti, kun ehdot täyttyvät. Sen sijaan **AAPS**:n päänäkymä ilmoittaa sinulle aina, kun **FCL** antaisi automaattisesti **SMB**:n. You have the opportunity then to say ‘yes’ or ‘no’. This is extremely useful in your tuning phase.
+- Jokaiselle **automaatio**säännölle voit valita ruudun ”Käyttäjän toiminto” => tällöin määritettyjä toimintoja ei suoriteta automaattisesti, kun ehdot täyttyvät. Sen sijaan **AAPS**:n päänäkymä ilmoittaa sinulle aina, kun **FCL** antaisi automaattisesti **SMB**:n. Voit silloin vastata ”kyllä” tai ”ei”. Tämä on erittäin hyödyllistä hienosäätövaiheessa.
 
-This feature can be useful for certain situations like “foot to floor” syndrome where there is a sudden rise in **BG** when getting up in the morning, but the user wants to prevent a fully automatic “breakfast started” response.
+Tästä ominaisuudesta voi olla hyötyä tietyissä tilanteissa, kuten ”foot to floor” -ilmiössä, jossa **verensokeri** nousee äkillisesti aamulla ylös noustessa, mutta käyttäjä haluaa estää täysin automaattisen ”aamiainen alkoi” -reaktion.
 
-The section below provides guidance how to bundle **Automation’s** Conditions and how to tackle situations in which the **AAPS** should increase (or decrease) insulin delivery. As **ISF** cannot directly be tuned, raising **Profile Percentage** over 100% will do the same for our purposes.
+Alla oleva osio neuvoo, miten **automaatioiden** ehtoja yhdistellään ja miten toimitaan tilanteissa, joissa **AAPS**:n pitäisi lisätä (tai vähentää) insuliinin annostelua. Koska **ISF**:ää ei voi säätää suoraan, **profiilin prosenttiosuuden** nostaminen yli 100 %:n ajaa meidän tarkoituksessamme saman asian.
 
-### Automated big SMBs at bg rise
+### Automaattiset suuret SMB:t verensokerin noustessa
 
-The key to successful **FCL**: **at the beginning of BG increases from meals, very large automatic SMBs must be given by the loop as quickly as possible** “to catch up” with the required **IOB** needed (compare with your typical administered bolus for similar meal in **HCL**!)
+Onnistuneen **FCL**:n avain: **kun verensokeri alkaa nousta aterian vuoksi, loopin on annettava hyvin suuria automaattisia SMB:itä mahdollisimman nopeasti**, jotta tarvittava **IOB** ”saadaan kiinni” (vertaa tyypilliseen bolukseesi vastaavalla aterialla **HCL**:ssä!)
 
-To achieve this, data from your **HCL** should be analyzed to determine which **deltas** might not be meal-related and which might be.
+Tätä varten **HCL**-tietojasi on analysoitava, jotta voidaan päätellä, mitkä **deltat** eivät ehkä liity ateriaan ja mitkä saattavat liittyä.
 
-- As you can define the **Automation** within a pre-defined time-window, you need only to analyze there.
-- If you do very different kinds of meals (e.g. a rather high carb breakfast, but low carb lunch) you can choose to do two different (sets of) **Automations** for each of the time slots.
-- Exclude the nights if you see occasional jumps from a compression lows
-- Usually, just using the delta of the past 5 minutes suffices.
-- But you can also make use one of the average deltas. By comparing the deltas in the conditions of your **Automations** you could even define actions of different aggressiveness depending on whether the **BG** rises in an accelerated way or not.
+- Koska voit määrittää **automaation** ennalta määritettyyn aikaikkunaan, sinun tarvitsee analysoida vain sitä.
+- Jos syöt hyvin erilaisia aterioita (esim. melko hiilihydraattipitoinen aamiainen mutta vähähiilihydraattinen lounas), voit tehdä kumpaakin aikaväliä varten erilaiset **automaatiot** (tai automaatioryhmät).
+- Jätä yöt pois, jos näet satunnaisia hyppäyksiä, jotka johtuvat compression low -lukemista (sensorin puristumisesta johtuvista virheellisistä matalista lukemista)
+- Yleensä pelkkä viimeisten 5 minuutin delta riittää.
+- Voit kuitenkin käyttää myös jotakin keskiarvodeltoista. Vertaamalla deltoja **automaatioidesi** ehdoissa voit jopa määrittää eri aggressiivisuuden toimintoja sen mukaan, nouseeko **verensokeri** kiihtyvästi vai ei.
 
-> ( delta – short avg delta )>n   is a term that could be used for acceleration detection , to trigger first **SMB** at earliest sign of rising **BG**. -                                                                             
-> Caution: not possible to use with poor or highly smoothened **CGM** values!
+> ( delta – short avg delta )>n   on lauseke, jota voi käyttää kiihtyvyyden tunnistamiseen, jotta ensimmäinen **SMB** käynnistyy heti, kun **verensokerin** nousun ensimmäinen merkki näkyy. -                                                                             
+> Huomio: ei voi käyttää, jos **CGM**-arvot ovat huonolaatuisia tai voimakkaasti tasoitettuja!
 
-A **CGM** with patchy data puts the user in a bad spot because, to be on the safe side,  you need to „sandbag“ your definition which delta is surely a sign of a started meal. This means:
+Katkonaista dataa tuottava **CGM** asettaa käyttäjän huonoon asemaan, koska varmuuden vuoksi sinun on ”pelattava varman päälle” määritellessäsi, mikä delta on varmasti merkki alkaneesta ateriasta. Tämä tarkoittaa:
 
-- **FCL** loses additional time, resulting in higher **BG** peaks and lower %**TIR**;
-- you cannot use an earlier or smaller delta which could trigger, also without a meal, the **SMBs** that are supposed to make up for a user bolus in **FCL**.
+- **FCL** menettää lisää aikaa, mikä johtaa korkeampiin **verensokeri**huippuihin ja matalampaan %**TIR**-arvoon;
+- et voi käyttää aikaisempaa tai pienempää deltaa, joka voisi ilman ateriaakin käynnistää ne **SMB**:t, joiden on tarkoitus korvata käyttäjän bolus **FCL**:ssä.
 
-Furthermore, first rises after a meal are characterized by **low iob** present. With that in mind, an Automation(#1) for a dinner might look like this:
+Lisäksi aterian jälkeisille ensimmäisille nousuille on tyypillistä, että **iob on matala**. Tätä silmällä pitäen päivällisen automaatio (#1) voisi näyttää tältä:
 
-![Automation #1: delta of 8 or more and IOB below 4 in the evening starts profile 130% for 12 min](../images/fullClosedLoop02.png)
+![Automaatio #1: delta 8 tai enemmän ja IOB alle 4 illalla käynnistää 130 %:n profiilin 12 minuutiksi](../images/fullClosedLoop02.png)
 
-Automation #1
+Automaatio #1
 
-If Conditions apply, **AAPS** would give 1 or 2 **SMBs** in the next 12 minutes, using a boosted **ISF** according to the set elevated **Profile Percentage** (in the example, a 30% boost of insulinReq). As long as these Conditions apply, the **Automation**  rule extends by another 12 minutes. A low carb meal might have slower **BG** rise characteristics. It would benefit from another Automation (#2) that kicks in at lower delta, and gives a weaker insulin boost.
+Jos ehdot täyttyvät, **AAPS** antaa seuraavien 12 minuutin aikana 1 tai 2 **SMB**:tä käyttäen tehostettua **ISF**:ää, joka perustuu asetettuun korotettuun **profiilin prosenttiosuuteen** (esimerkissä insulinReq-arvon 30 %:n tehostus). Niin kauan kuin nämä ehdot täyttyvät, **automaatio**sääntö jatkuu aina 12 minuuttia lisää. Vähähiilihydraattisen aterian jälkeen **verensokeri** voi nousta hitaammin. Sitä täydentäisi hyvin toinen automaatio (#2), joka käynnistyy pienemmällä deltalla ja antaa heikomman insuliinitehostuksen.
 
-![Automation #2: delta of 5 or more and IOB below 5.5 starts profile 115% for 12 min](../images/fullClosedLoop03.png)
+![Automaatio #2: delta 5 tai enemmän ja IOB alle 5,5 käynnistää 115 %:n profiilin 12 minuutiksi](../images/fullClosedLoop03.png)
 
-The same **Automation** probably will kick in also in higher carb meals, once the steep rise as defined in Automation#1 is over.
+Sama **automaatio** käynnistyy luultavasti myös hiilihydraattipitoisemmilla aterioilla, kun automaatiossa #1 määritetty jyrkkä nousu on ohi.
 
-You need to “stage” these two (+ maybe a third) **Automations** to fit with what you see in your meal (variety) => Setting appropriate jump sizes, **iob** criteria, and amplifications will be an iterative tuning process.  Jos lisäät ehtoihin sopivat aikavälit, voit myös helposti tehdä eri automaatiot päivän eri ateria-ajoille (aamiainen, lounas, päivällinen).
+Sinun on ”porrastettava” nämä kaksi (+ ehkä kolmas) **automaatiota** sopimaan siihen, mitä näet aterioissasi (niiden vaihtelussa) => Sopivien hyppykokojen, **iob**-ehtojen ja tehostusten asettaminen on toistuva hienosäätöprosessi.  Jos lisäät ehtoihin sopivat aikavälit, voit myös helposti tehdä eri automaatiot päivän eri ateria-ajoille (aamiainen, lounas, päivällinen).
 
-Note that, still in the rise phase (!), the "overflow" of **iob** must be blocked so that the late effects of the **insulin** (the "**tail**" after 3-5 hours) will not exceed the braking capacity of the loop through zero-temping (“taking away” basal, to reduce hypo risk).
+Huomaa, että jo nousuvaiheessa (!) **iob**:n ”ylivuoto” on estettävä, jotta **insuliinin** myöhäiset vaikutukset (”**häntä**” 3–5 tunnin kohdalla) eivät ylitä loopin jarrutuskykyä nollabasaalin avulla (”zero-temping”, basaalin ”poistaminen” hypoglykemiariskin pienentämiseksi).
 
-With large meals there is **sometimes a second increase**. By then, usually also the iob has dropped a bit, and the more aggressive Automations take effect again. (Check that your iob condition in Automation #2 is not set too low for this to happen).
+Suurten aterioiden yhteydessä tulee **joskus toinen nousu**. Siihen mennessä myös iob on yleensä hieman laskenut, ja aggressiivisemmat automaatiot tulevat taas voimaan. (Tarkista, ettei automaation #2 iob-ehto ole asetettu niin matalaksi, että tämä estyy).
 
-Soon after a few initial **SMBs** are given comes a **balanced phase** where moderate delivery of insulin should cover the additional carbs absorbed. (Except in low carb meals, where the loop might see too weak of a **BG** rise, and go into zero-temping right away already now).
+Pian muutaman ensimmäisen **SMB**:n jälkeen tulee **tasapainovaihe**, jossa maltillisen insuliinin annostelun pitäisi kattaa lisää imeytyvät hiilihydraatit. (Paitsi vähähiilihydraattisilla aterioilla, joissa loop saattaa nähdä liian heikon **verensokerin** nousun ja siirtyä jo nyt suoraan nollabasaaliin).
 
-**AAPS**:n päänäkymä (jossa näet **UAM**-full loop -käytössä cob=0) voi tässä vaiheessa pyytää lisää hiilihydraatteja. In **UAM** mode that simply means, you could make a very rough plausibility check: Is that amount of carbs likely in your body, un-absorbed from your meal just about an hour ago (about which you gave your loop no info)?
+**AAPS**:n päänäkymä (jossa näet **UAM**-full loop -käytössä cob=0) voi tässä vaiheessa pyytää lisää hiilihydraatteja. **UAM**-tilassa se tarkoittaa yksinkertaisesti, että voit tehdä hyvin karkean uskottavuustarkistuksen: Onko kehossasi todennäköisesti noin paljon hiilihydraatteja imeytymättä noin tunti sitten syömästäsi ateriasta (josta et antanut loopillesi mitään tietoa)?
 
 
-### iob threshold
+### iob-kynnys
 
-Often, **Automations** #1 and/or #2 make iob rise to heights that typically are enough for **your** meals. For personalised tuning, look in your **HCL** data at the max iob values that occur with well-managed meals (often: your meal bolus), and above which magnitude a hypo (or requirement for extra carbs) occurred at the end.
+Usein **automaatiot** #1 ja/tai #2 nostavat iob:n tasolle, joka tyypillisesti riittää **sinun** aterioillesi. Henkilökohtaista hienosäätöä varten katso **HCL**-tiedoistasi, mitkä ovat suurimmat iob-arvot hyvin hoidetuilla aterioilla (usein: ateriabolus) ja minkä suuruuden yläpuolella lopussa on tullut hypoglykemia (tai lisähiilihydraattien tarve).
 
-Sensible **iob thresholds** at which you should reduce aggressiveness of your loop, might not be the same for every meal. But especially in the first hour after the start of a meal, which is very crucial in the **UAM** mode. It will differ for each user. For some users just about 30g/hour get absorbed, and to define a meaningful **iob** independent of the exact meal can be possible.
+Järkevät **iob-kynnykset**, joiden kohdalla loopin aggressiivisuutta kannattaa vähentää, eivät välttämättä ole samat kaikille aterioille. Erityisesti kuitenkin aterian alkua seuraavana ensimmäisenä tuntina, joka on **UAM**-tilassa hyvin ratkaiseva. Se vaihtelee käyttäjäkohtaisesti. Joillakin käyttäjillä imeytyy vain noin 30 g tunnissa, ja silloin voi olla mahdollista määrittää mielekäs **iob** aterian tarkasta koostumuksesta riippumatta.
 
-For exceptional meals, or to lower it if sports follow, the **iob** threshold can rapidly be set differently in your **Automation**.
+Poikkeuksellisia aterioita varten, tai jos haluat laskea sitä ennen liikuntaa, **iob**-kynnyksen voi nopeasti asettaa toisin **automaatiossasi**.
 
-Automation (#3), "iobTH reached => **SMBs** off”, is defined to end (or pause, until another wave of carb-related rise hits) the aggressive **SMB** boosting.
+Automaatio (#3), ”iobTH reached => **SMBs** off”, on määritetty lopettamaan (tai keskeyttämään, kunnes seuraava hiilihydraattien aiheuttama nousuaalto alkaa) aggressiivinen **SMB**-tehostus.
 
-![Automation #3: IOB of 5.5 or more with no temp target running starts a temp target of 111 mg/dL](../images/fullClosedLoop04.png)
+![Automaatio #3: IOB 5,5 tai enemmän eikä tilapäistä tavoitetta käynnissä käynnistää tilapäisen tavoitteen 111 mg/dL](../images/fullClosedLoop04.png)
 
-Automation #3
+Automaatio #3
 
-It tells the loop that above your set **iob threshold** it's better not to use any more **SMBs**
+Se kertoo loopille, että asettamasi **iob-kynnyksen** yläpuolella on parempi olla käyttämättä enää **SMB**:itä
 
-- The given example does that by setting TT=111 (which is kind of arbitrary; pick a number>100 that you easy recognize as your automated **SMB** shut-off)
-- In **AAPS**' [Settings → OpenAPS SMB](#Preferences-openaps-smb-settings), generally do not allow **SMB** at elevated target.                                                                                                                   
-  The insulin required will then have to be delivered with much more caution through the bottleneck of **TBRs**
+- Annettu esimerkki tekee tämän asettamalla TT=111 (arvo on melko mielivaltainen; valitse luku>100, jonka tunnistat helposti automaattiseksi **SMB**-katkaisuksesi)
+- **AAPS**:n kohdassa [Asetukset → OpenAPS SMB](#Preferences-openaps-smb-settings) älä yleensä salli **SMB**:tä korotetulla tavoitteella.                                                                                                                   
+  Tarvittava insuliini on silloin annettava paljon varovaisemmin **TBR**:ien pullonkaulan kautta
 
-**Caution: Automation #3 only works when there is no active TT.** So, in case you worked with EatingSoonTT, it must be ended by that time, which usually should be 30-40 minutes after meal start.
+**Huomio: automaatio #3 toimii vain, kun mikään TT ei ole aktiivinen.** Jos siis käytit EatingSoonTT:tä, sen on oltava päättynyt siihen mennessä, yleensä 30–40 minuuttia aterian alun jälkeen.
 
-One way to do this is to set up an **Automation** Condition that ends an eventually running EatingSoonTT under the Condition **iob**>65% * iobTH.
-> Ways to work with EatingSoonTT Some loopers set (by pressing the TT button, or automated via a lowered **Profile** **BG** target if eating time slots are fairly fixed) an EatingSoonTT roughly an hour or more before meal start, just to guarantee a low starting **BG** and slightly increased  **iob**. But, assuming the **FCL** is always en route towards target, this might not yield much and you may prefer to define an **Automation** that sets an EatingSoonTT at recognition of meal start (glucose delta, or acceleration = delta > avg delta). A low **TT** is important in this stage because any **SMB** is calculated by your loop using (predicted glucose minus TT)/sens, so a small TT makes the resulting insulinReq bigger.
+Yksi tapa tehdä tämä on määrittää **automaatioon** ehto, joka lopettaa mahdollisesti käynnissä olevan EatingSoonTT:n ehdolla **iob**>65% * iobTH.
+> Tapoja käyttää EatingSoonTT:tä Jotkut loopin käyttäjät asettavat EatingSoonTT:n (painamalla TT-painiketta, tai automaattisesti laskemalla **profiilin** **verensokeri**tavoitetta, jos ruokailuajat ovat melko kiinteät) noin tunti tai enemmän ennen aterian alkua, jotta **verensokeri** on aterian alkaessa matala ja **iob** hieman koholla. Jos kuitenkin oletetaan, että **FCL** on aina matkalla kohti tavoitetta, tästä ei ehkä ole paljon hyötyä, ja voit mieluummin määrittää **automaation**, joka asettaa EatingSoonTT:n, kun aterian alku tunnistetaan (glukoosin delta tai kiihtyvyys = delta > avg delta). Matala **TT** on tässä vaiheessa tärkeä, koska loop laskee jokaisen **SMB**:n kaavalla (ennustettu glukoosi miinus TT)/sens, joten matala TT suurentaa tuloksena saatavaa insulinReq-arvoa.
 
-After the first boosted **SMB**s were given, your set iobTH and **Automation** #3 should strike a good balance of limiting the glucose peak, but also not leading to a hypo after the meal.
+Kun ensimmäiset tehostetut **SMB**:t on annettu, asettamasi iobTH:n ja **automaation** #3 pitäisi löytää hyvä tasapaino: glukoosihuippu rajoittuu, mutta aterian jälkeen ei tule hypoglykemiaa.
 
-If your breakfast substantially deviates in carb content from your average dinner, you may benefit from defining **Automations** that apply in the respective times of day, and have different **iobTH** (possibly also different deltas, and different **Percentage Profile** set). Both, you with defining your meal spectrum and settings (notably, **iobTH**), and the loop managing the unfolding **BG** curve, must accept certain peak heights for reducing hypo danger towards the end of the **DIAs** from **SMBs**.
+Jos aamiaisesi hiilihydraattimäärä poikkeaa huomattavasti keskimääräisestä päivällisestäsi, sinun voi olla hyödyllistä määrittää **automaatiot**, jotka ovat voimassa vastaavina vuorokaudenaikoina ja joilla on eri **iobTH** (ehkä myös eri deltat ja eri **profiilin prosenttiosuus**). Sekä sinun, kun määrität ateriavalikoimasi ja asetuksesi (erityisesti **iobTH**:n), että loopin, kun se hallitsee kehittyvää **verensokeri**käyrää, on hyväksyttävä tietyt huippukorkeudet, jotta hypoglykemian vaara **SMB**:iden **DIA**:n lopussa pienenee.
 
-### Stagnation at high bg values
+### Verensokeri jää korkealle
 
-In case, after a “rich” meal, a long-lasting stagnation with **high BG** value is seen, **Automation** #4 (below), “post-meal High”, helps deal with fatty acid resistance: After multi-course meals, large greasy pizza, raclette evening, the glucose curve can form two humps or, very often, an elongated high plateau.
+Jos ”runsaan” aterian jälkeen nähdään pitkäkestoinen pysähtyminen **korkeaan verensokeriin**, **automaatio** #4 (alla), ”post-meal High”, auttaa rasvahappojen aiheuttamaan insuliiniresistenssiin: Monen ruokalajin aterioiden, suuren rasvaisen pizzan tai raclette-illan jälkeen glukoosikäyrään voi muodostua kaksi kumpua tai hyvin usein pitkä korkea tasanne.
 
-![Automation #4: glucose above 160 mg/dL and Autosens below 120% starts profile 120% for 15 min](../images/fullClosedLoop05.png)
+![Automaatio #4: glukoosi yli 160 mg/dL ja Autosens alle 120 % käynnistää 120 %:n profiilin 15 minuutiksi](../images/fullClosedLoop05.png)
 
-Automation #4
+Automaatio #4
 
-![Automation #5: profile at 120% and glucose below 150 mg/dL switches back to the normal profile](../images/fullClosedLoop06.png)
+![Automaatio #5: profiili 120 % ja glukoosi alle 150 mg/dL palauttaa normaalin profiilin](../images/fullClosedLoop06.png)
 
-Automation #5
+Automaatio #5
 
-Automation #4, “post-meal High”, is also suitable in hybrid closed loop.
+Automaatio #4, ”post-meal High”, sopii myös hybrid closed loop -käyttöön.
 
-In addition, a termination-Automation #5, “Stop pmH”, is needed, so that the aggressiveness of the insulin administration is reduced, as soon as the glucose value is falling. (However, often the loop will limit more insulin anyways for hypo prevention because predicted glucose runs low already).
+Lisäksi tarvitaan lopetusautomaatio #5, ”Stop pmH”, jotta insuliinin annostelun aggressiivisuutta vähennetään heti, kun glukoosiarvo laskee. (Usein loop rajoittaa kuitenkin lisäinsuliinia joka tapauksessa hypoglykemian ehkäisemiseksi, koska ennustettu glukoosi on jo matala).
 
-## Hypo prevention
+## Hypoglykemian ehkäisy
 
-The core problem is that the **UAM** **FCL** (without carb inputs) can have **no idea how many g of carbs are still available** for absorption, and might use up that “tail” insulin, without you going into a hypo from it.
+Ydinongelma on, että **UAM**-**FCL** (ilman hiilihydraattimerkintöjä) **ei voi tietää, kuinka monta grammaa hiilihydraatteja on vielä imeytymättä** – hiilihydraatteja, jotka voisivat kuluttaa tuon ”hännän” insuliinin niin, ettet joudu sen vuoksi hypoglykemiaan.
 
-Using boosted **SMBs**, the **FCL** “caught up” with what we formerly did with a meal bolus. But, **at the “tail” end of insulin activity, hypo prevention can become a serious topic**.
+Tehostettujen **SMB**:iden avulla **FCL** ”otti kiinni” sen, minkä ennen teimme ateriaboluksella. Mutta **insuliinin vaikutuksen ”hännän” loppupäässä hypoglykemian ehkäisystä voi tulla vakava kysymys**.
 
-In preparation for **FCL**, the user must take a closer look at the **time course of iob** for typical meals, and judge **when it becomes too much, and how you can catch that by tuning your Automations**. That is possible because we have several adjusting screws. It can be a challenge to get this right
+**FCL**:ään valmistautuessaan käyttäjän on tarkasteltava lähemmin **iob:n kehitystä ajan mittaan** tyypillisillä aterioilla ja arvioitava, **milloin sitä on liikaa ja miten voit estää sen hienosäätämällä automaatioitasi**. Tämä on mahdollista, koska meillä on useita säätöruuveja. Tämän saaminen kohdalleen voi olla haastavaa
 
-Generally, it makes no sense to keep optimizing settings for one kind of meal. Once you have a good-enough setting e.g. for one kind of lunch you frequently have, test how this works with other kinds, and how you would “compromise”.
+Yleensä ei ole järkevää jatkaa asetusten optimointia vain yhdenlaiselle aterialle. Kun sinulla on riittävän hyvä asetus esimerkiksi yhdelle usein syömällesi lounastyypille, testaa, miten se toimii muiden aterioiden kanssa ja miten tekisit ”kompromissin”.
 
-In order to prevent hypo in post-meal hours 3 – 5, reduce the aggressiveness before too much iob comes together. Specific approaches:
+Ehkäistäksesi hypoglykemian 3–5 tuntia aterian jälkeen vähennä aggressiivisuutta, ennen kuin iob:tä kertyy liikaa. Keinoja:
 
-- Become milder and milder with the **ISF** already during the glucose rise, as in Automation examples #1 and #2 given.
-- Define the iob threshold, from which **AAPS** is made significantly more cautious (Automation #3, above). Note this **iob** can be exceeded, by the last **SMB** before it went into effect; and then further by TBRs if the loop sees insulinReq. Carbs getting absorbed will provide a counter-movement towards lower iob.
-- The iob threshold could be differentiated according to meals: By cloning the automations, you could easily differentiate for breakfast, lunch, and dinner time slots (or even for geo-locations, like company cafeteria, or at mother-in-law etc)
-> You could differentiate within these time slots even further by setting different TTs for low carb vs. fast carb, etc., and thus be able to “code for” different meal classes that may occur at this time of day, and call them up with **Automations** specially tuned for them. This is probably not necessary, unless your diet habits do vary a lot.
+- Lievennä **ISF**:ää asteittain jo glukoosin nousun aikana, kuten automaatioesimerkeissä #1 ja #2.
+- Määritä iob-kynnys, josta alkaen **AAPS** toimii huomattavasti varovaisemmin (automaatio #3 yllä). Huomaa, että tämä **iob** voi ylittyä viimeisen ennen sen voimaantuloa annetun **SMB**:n vuoksi, ja sen jälkeen vielä lisää TBR:ien vuoksi, jos loop näkee insulinReq-tarvetta. Imeytyvät hiilihydraatit vetävät iob:tä vastakkaiseen suuntaan, matalammaksi.
+- iob-kynnyksen voi eriyttää aterioiden mukaan: Kloonaamalla automaatiot voit helposti eriyttää ne aamiais-, lounas- ja päivällisaikoihin (tai jopa sijainteihin, kuten työpaikkaruokalaan tai anoppilaan jne.)
+> Voit eriyttää näitä aikavälejä vielä lisää asettamalla eri TT:t esimerkiksi vähähiilihydraattisille ja nopeita hiilihydraatteja sisältäville aterioille, ja näin ”koodata” eri ateriatyyppejä, joita tähän vuorokaudenaikaan voi esiintyä, ja käynnistää ne niille erikseen hienosäädetyillä **automaatioilla**. Tämä ei luultavasti ole tarpeen, ellei ruokailutottumuksesi vaihtele paljon.
 
 Ennen erityistä ateriahaastetta voit nostaa **iob**-kynnystäsi tai tehdä muun muutoksen mihin tahansa automaatioosi alle 5 sekunnissa suoraan AAPS-puhelimellasi (**Hallinta → Automaatio**).
 
-The hypo danger some hours after the meal is essentially a question of whether your meal composition was such, that the **insulin tails from fighting the bulk of carbs** will be **consumed by “extended carbs”** (excessive/delayed carb absorption/protein/fat/fibre).
+Hypoglykemian vaara muutama tunti aterian jälkeen riippuu pohjimmiltaan siitä, oliko ateriasi koostumus sellainen, että **hiilihydraattien pääosan torjumiseen annetun insuliinin ”hännät”** **kuluvat ”jatkettuihin hiilihydraatteihin”** (runsas/viivästynyt hiilihydraattien imeytyminen, proteiini, rasva, kuitu).
 
-Over time you will learn patterns, tune your Automations – maybe even adjust your eating habits a bit, e.g. just enjoy the occasional late little(!) snack that may help maintain a good **balance of insulin activity and carb absorption** for the **entire** meal (digestion, absorption) time, and thus make life for your loop (and for yourself) easier.
+Ajan myötä opit tunnistamaan toistuvia kuvioita ja hienosäädät automaatioitasi – ehkä jopa muutat hieman ruokailutottumuksiasi. Voit esimerkiksi nauttia satunnaisen myöhäisen pienen(!) välipalan, joka voi auttaa ylläpitämään hyvää **insuliinin vaikutuksen ja hiilihydraattien imeytymisen tasapainoa** **koko** aterian (ruoansulatuksen, imeytymisen) ajan. Näin teet elämän helpommaksi loopillesi (ja itsellesi).
 
-### Order of programmed Automations
+### Ohjelmoitujen automaatioiden järjestys
 
-Problems can arise with overlapping definitions in **Automations**. Example: The problem is that delta >8 is also delta >5, i.e. there may be two competing **Automations** What does the loop do then? Se ratkaisee aina sen järjestyksen mukaan, jossa **automaatiosi** näkyvät kohdassa **Hallinta → Automaatio**.  Example: The delta > +8 rule must come first (and launch the strongest boost if all conditions apply); then comes the check for delta >5 (and a milder response). If done the other way round, the delta>8 rule would never come into effect because the delta>5 already applies, case closed.
-> Tip for Automations: Order changes are very easy to make. Kohdassa **Hallinta → Automaatio** kosketa pitkään säännön oikealla puolella olevaa **=**-kahvaa ja vedä se toiseen kohtaan.
+Ongelmia voi syntyä, jos **automaatioiden** määritelmät menevät päällekkäin. Esimerkki: Ongelma on, että delta >8 on myös delta >5, eli kaksi **automaatiota** voi kilpailla keskenään. Mitä loop silloin tekee? Se ratkaisee aina sen järjestyksen mukaan, jossa **automaatiosi** näkyvät kohdassa **Hallinta → Automaatio**.  Esimerkki: Sääntö delta > +8 on oltava ensin (ja se käynnistää voimakkaimman tehostuksen, jos kaikki ehdot täyttyvät); sen jälkeen tulee tarkistus delta >5 (ja lievempi reaktio). Jos järjestys on päinvastainen, sääntö delta>8 ei koskaan tulisi voimaan, koska delta>5 täyttyy jo ensin, eikä muuta tarvita.
+> Vinkki automaatioihin: Järjestyksen muuttaminen on hyvin helppoa. Kohdassa **Hallinta → Automaatio** kosketa pitkään säännön oikealla puolella olevaa **=**-kahvaa ja vedä se toiseen kohtaan.
 
-Also it is very easy and quick to adjust any conditions or actions at any time, within seconds, just on your AAPS smartphone; for instance if you head into a very special eating event. (But don’t forget to set it back to normal on/for the next day).
+Lisäksi minkä tahansa ehdon tai toiminnon säätäminen milloin tahansa on hyvin helppoa ja nopeaa, sekunneissa, suoraan AAPS-älypuhelimellasi; esimerkiksi jos olet menossa hyvin erityiseen ruokailutilaisuuteen. (Muista kuitenkin palauttaa se normaaliksi seuraavaksi päiväksi).
 
 (full-closed-loop-troubleshooting)=
 
-## Troubleshooting
+## Vianmääritys
 
-### How to get back into Hybrid Closed Loop
+### Paluu hybrid closed loop -käyttöön
 
-You can untick the checkboxes of the **Automations** related to your **FCL**, and go back to bolusing for meals and make carb inputs again. Jos olet poistanut **Insuliini**- tai **Laskuri**-painikkeet päänäkymästä, lisää ne takaisin [pikatoimintopalkin](#quicklaunch) asetuksissa (ne ovat aina käytettävissä alanavigoinnin **Hoidot**-kohdassa). Be aware that now it is again up to you to bolus for meals.
+Voit poistaa **FCL**:ään liittyvien **automaatioiden** valintaruutujen valinnat ja palata ottamaan bolukset aterioille ja syöttämään hiilihydraatit taas. Jos olet poistanut **Insuliini**- tai **Laskuri**-painikkeet päänäkymästä, lisää ne takaisin [pikatoimintopalkin](#quicklaunch) asetuksissa (ne ovat aina käytettävissä alanavigoinnin **Hoidot**-kohdassa). Muista, että nyt aterioiden bolukset ovat taas sinun vastuullasi.
 
-It may be wise to do **FCL** only for meals (time slots) where **Automations** are fully defined and clicked on, and un-click only those for the other meal times when you like to do **HCL** (or have none defined yet, in your transition period).
+Voi olla viisasta käyttää **FCL**:ää vain niille aterioille (aikaväleille), joille **automaatiot** on määritetty kokonaan ja valittu käyttöön, ja poistaa valinta vain muiden ateria-aikojen automaatioista, kun haluat käyttää **HCL**:ää (tai kun niille ei ole vielä määritetty automaatioita siirtymävaiheessa).
 
-For instance, it is perfectly possible, without any extra steps after **Automations** for dinner time slots are defined, to do **FCL** only for dinners, while breakfast and lunch are done in a **HCL** as you are used to.
+Esimerkiksi on täysin mahdollista ilman lisävaiheita, kun päivällisen aikavälien **automaatiot** on määritetty, käyttää **FCL**:ää vain päivällisillä, kun taas aamiainen ja lounas hoidetaan **HCL**:llä totuttuun tapaan.
 
 
 
-### Are the pre-conditions for FCL still given?
+### Ovatko FCL:n edellytykset edelleen voimassa?
 
-- Is the basic **Profile** still correct?
-- Has the **CGM** quality deteriorated
-- Refer to pre-requisites (above).
+- Ovatko **profiilisi** perusasetukset edelleen oikeat?
+- Onko **CGM**:n laatu heikentynyt
+- Katso edellytykset (yllä).
 
-### Glucose goes too high
+### Glukoosi nousee liian korkealle
 
-- Meals are not recognized asap
-    - Check regarding Bluetooth (in)stability
-    - Check whether you could set smaller deltas to trigger first **SMB**
-    - Experiment with an aperitif, soup a couple of minutes before meal start
-- SMBs are too weak
-    - Check order of **Automations** (e.g.: big delta before small delta)
-    - Check (real-time) in the **APS** plugin screen whether hourly profile basal and set minutes (max 120) limit allowed SMB size
-    - Check (real-time) in the **APS** plugin screen whether %profile must  be set bigger
-- If all your settings are at the limit, you may have to live with the temporary high, or adjust your diet.
-> If you are ready to test a dev build, [Auto ISF](#Open-APS-features-auto-isf) also allows further expanded SMB sizes. Some users also resort to using a small pre-bolus in their “FCL”. However, this interferes with how glucose curve and hence detection of rises and triggered **SMBs** behave, and is therefore not easy to implement with convincing overall benefit.
-- An important observation by pilot users was, that how your glucose and iob curves approach meal start matters a lot regarding how you peak from carbs: Going down (e.g. towards a set EatingSoonTT), building some iob, and curving already towards strong positive acceleration seems very helpful to keep peaks low.
+- Ateriaa ei tunnisteta riittävän nopeasti
+    - Tarkista Bluetooth-yhteyden (epä)vakaus
+    - Tarkista, voisitko asettaa pienempiä deltoja ensimmäisen **SMB**:n käynnistämiseksi
+    - Kokeile aperitiivia tai keittoa muutama minuutti ennen aterian alkua
+- SMB:t ovat liian heikkoja
+    - Tarkista **automaatioiden** järjestys (esim.: suuri delta ennen pientä deltaa)
+    - Tarkista (reaaliajassa) **APS**-lisäosan näkymästä, rajoittavatko profiilin tuntibasaali ja asetetut minuutit (enintään 120) sallittua SMB-kokoa
+    - Tarkista (reaaliajassa) **APS**-lisäosan näkymästä, pitääkö profiilin prosenttiosuutta suurentaa
+- Jos kaikki asetuksesi ovat jo rajoilla, sinun on ehkä hyväksyttävä tilapäisesti korkea verensokeri tai muutettava ruokavaliotasi.
+> Jos olet valmis testaamaan dev-versiota, [Auto ISF](#Open-APS-features-auto-isf) sallii myös entistä suuremmat SMB-koot. Jotkut käyttäjät ottavat ”FCL”-käytössäänkin pienen ennakkoboluksen. Tämä kuitenkin vaikuttaa siihen, miten glukoosikäyrä ja siten nousujen tunnistus ja käynnistyvät **SMB**:t käyttäytyvät, joten sitä ei ole helppo toteuttaa niin, että siitä olisi vakuuttavaa kokonaishyötyä.
+- Pilottikäyttäjät havaitsivat tärkeän asian: se, miten glukoosi- ja iob-käyräsi lähestyvät aterian alkua, vaikuttaa paljon siihen, kuinka korkealle hiilihydraatit nostavat huippua: Laskeva suunta (esim. kohti asetettua EatingSoonTT:tä), hieman kertynyttä iob:tä ja käyrän kääntyminen jo kohti voimakasta positiivista kiihtyvyyttä näyttävät auttavan paljon pitämään huiput matalina.
 
-### Glucose goes too low
+### Glukoosi laskee liian matalalle
 
-- Meals are falsely recognized
-    - Check whether you could set bigger deltas to trigger first **SMB**
+- Ateria tunnistetaan virheellisesti
+    - Tarkista, voisitko asettaa suurempia deltoja ensimmäisen **SMB**:n käynnistämiseksi
     - Valitse ”Käyttäjän toiminto” kyseisessä automaatiossa, jotta voit jatkossa päättää tilanteen mukaan estää automaation suorittamisen, jos tilanne ei liity ateriaan
-    - To prevent snacks from triggering **SMBs** as for a meal, set a TT>100 when snacking (as you would do in sports and for anti-hypo snacks, anyways)
-- SMBs deliver overall too much insulin
+    - Jotta välipalat eivät käynnistäisi **SMB**:itä kuin ateria, aseta välipalan ajaksi TT>100 (kuten tekisit joka tapauksessa liikunnan ja hypoglykemiaa ehkäisevien välipalojen yhteydessä)
+- SMB:t antavat kaiken kaikkiaan liikaa insuliinia
     - Tarkista (reaaliajassa) **APS**-lisäosan näkymästä, pitääkö **SMB:n enimmäisalueen laajennus** -asetusta pienentää
-    - Check (real-time) in the **APS** plugin screen whether **Percentage Profile** must  be set smaller
-    - Asetusta ”SMB-annostelusuhde” voi luultavasti pienentää. Note in this case, it works across the board for all **SMBs** (all time slots),
-- Problems with insulin “tail” after meals
-    - You may need to take a snack (seeing hypo prediction) or glucose tablets (if already in hypo zone). But note that the carbs required the loop might tell you at some point are very likely exaggerated as the loop has absolutely zero info on your carb intake (while you may be able to guess how much more, incl. from fats and proteins) is still waiting to be absorbed.
-    - A valuable information would be whether the problem originates mostly in the bg rise phase already. Then setting a lower iobTH might be an easy remedy.
-    - If the need for additional carbs happens frequently, note down how many grams were needed (not counting what you eventually took too much and required extra insulin again).  Then use your profile IC value to estimate how much insulin less the **SMB** should have delivered, and go with this info into your tuning (regarding the **Percentage Profile** in **Automations**, or maybe also your set iobTH). This may relate to the **SMBs** given when glucose was high, or also to the **SMBs** during the **BG** rise.
-    - It could well be that you simply have to accept higher **BG** peaks for not going low. Or change diet to something with lower amounts of carbs, and higher amount of protein and fats.
+    - Tarkista (reaaliajassa) **APS**-lisäosan näkymästä, pitääkö **profiilin prosenttiosuutta** pienentää
+    - Asetusta ”SMB-annostelusuhde” voi luultavasti pienentää. Huomaa, että tässä tapauksessa se vaikuttaa kaikkiin **SMB**:ihin (kaikkiin aikaväleihin),
+- Insuliinin ”häntään” liittyvät ongelmat aterioiden jälkeen
+    - Sinun on ehkä syötävä välipala (kun näet hypoglykemiaennusteen) tai glukoositabletteja (jos olet jo hypoglykemian puolella). Huomaa kuitenkin, että loopin jossain vaiheessa ilmoittama hiilihydraattitarve on hyvin todennäköisesti liioiteltu, koska loopilla ei ole mitään tietoa siitä, kuinka paljon syömiäsi hiilihydraatteja odottaa vielä imeytymistä (sinä taas voit ehkä arvioida, kuinka paljon, myös rasvoista ja proteiineista).
+    - Hyödyllistä olisi tietää, alkaako ongelma pääosin jo verensokerin nousuvaiheessa. Silloin matalampi iobTH voi olla helppo ratkaisu.
+    - Jos lisähiilihydraatteja tarvitaan usein, kirjaa ylös, montako grammaa tarvittiin (älä laske mukaan sitä, minkä mahdollisesti söit liikaa ja mikä vaati taas lisäinsuliinia).  Arvioi sitten profiilisi IC-arvon avulla, kuinka paljon vähemmän insuliinia **SMB**:n olisi pitänyt antaa, ja käytä tätä tietoa hienosäädössäsi (**profiilin prosenttiosuuden** osalta **automaatioissa**, tai ehkä myös asettamasi iobTH:n osalta). Tämä voi liittyä **SMB**:ihin, jotka annettiin glukoosin ollessa korkea, tai myös **verensokerin** nousun aikana annettuihin **SMB**:ihin.
+    - Voi hyvin olla, että sinun on yksinkertaisesti hyväksyttävä korkeammat **verensokeri**huiput, jotta et mene matalalle. Tai vaihda ruokavalioon, jossa on vähemmän hiilihydraatteja ja enemmän proteiinia ja rasvaa.
 
 
-### More info
+### Lisätietoja
 
-Make sure you stay in touch with other **FCL** users.
+Pidä yhteyttä muihin **FCL**:n käyttäjiin.
 
-Discussion Full Closed Loop using Automations:
+Keskustelua full closed loop -käytöstä automaatioiden avulla:
 
-- English:   [Discord Channel](https://discord.gg/ChXj8BaKwA)
+- Englanniksi:   [Discord-kanava](https://discord.gg/ChXj8BaKwA)
 
-- German:  [German Looper Community](https://de.loopercommunity.org/t/ueber-die-kategorie-full-loop/10107)
+- Saksaksi:  [German Looper Community](https://de.loopercommunity.org/t/ueber-die-kategorie-full-loop/10107)
