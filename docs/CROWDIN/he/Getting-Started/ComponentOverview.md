@@ -2,31 +2,31 @@
 
 **AAPS** הוא לא רק אפליקציה (שבונים בעצמכם); הוא אחד מכמה רכיבים של מערכת הלולאה הסגורה שלכם. לפני שבוחרים רכיבים, כדאי לקרוא את התיעוד של כל רכיב.
 
-![Components overview](../images/modules.png)
+![סקירת רכיבים](../images/modules.png)
 
 ```{admonition} IMPORTANT SAFETY NOTICE
 :class: important
 
-The foundation of **AAPS** safety features discussed in this documentation is built on the safety features of the hardware used to build your system. For closing an automated insulin dosing loop, it is critically important that you only use an insulin pump and CGM that are tested, fully functioning and approved by the official instances of your country. שינויים בחומרה או בתוכנה ברכיבים אלה עלולים לגרום למינון בלתי צפוי של אינסולין, ולגרום לסיכון משמעותי למשתמש. If you find or get offered broken, modified or self-made insulin pumps or CGM receivers, **do not use** these for creating an **AAPS** system.
+הבסיס לתכונות הבטיחות של **AAPS** הנדונות בתיעוד זה נשען על תכונות הבטיחות של החומרה המשמשת לבניית המערכת שלכם. לסגירת לולאה אוטומטית למינון אינסולין, חיוני להשתמש רק במשאבת אינסולין וב־CGM שנבדקו, פועלים באופן מלא ואושרו על ידי הגופים הרשמיים במדינתכם. שינויים בחומרה או בתוכנה ברכיבים אלה עלולים לגרום למינון בלתי צפוי של אינסולין, ולגרום לסיכון משמעותי למשתמש. אם מצאתם או הוצעו לכם משאבות אינסולין או מקלטי CGM פגומים, ששונו או שיוצרו עצמאית, **אל תשתמשו** בהם ליצירת מערכת **AAPS**.
 
-Additionally, it is equally important to only use original supplies such as inserters, cannulas and insulin containers approved by the manufacturer for use with your pump or CGM. Using untested or modified supplies can cause CGM inaccuracy and insulin dosing errors. Insulin is highly dangerous when misdosed - please do not play with your life by hacking with your supplies.
+בנוסף, חשוב באותה מידה להשתמש רק בציוד מקורי, כגון מחדירים, צינוריות ומכלי אינסולין, שאושר על ידי היצרן לשימוש עם המשאבה או ה־CGM שלכם. שימוש בציוד שלא נבדק או ששונה עלול לגרום לאי־דיוק של CGM ולשגיאות במינון אינסולין. אינסולין מסוכן מאוד במינון שגוי. אל תשחקו בחייכם באמצעות שינויים מאולתרים בציוד שלכם.
 
-Last but not least, you must not take SGLT-2 inhibitors (gliflozins) as they incalculably lower blood sugar levels. השילוב עם מערכת שמפחיתה קצבים בזאליים כדי להעלות את רמת הסוכר מסוכן במיוחד, מכיוון שבגלל הגליפלוזין עלייה זו ברמת הסוכר עלולה לא להתרחש, ועלול להיווצר מצב מסוכן של חוסר באינסולין. [More information here](#PreparingForAaps-no-sglt-2-inhibitors).
+לבסוף, אסור ליטול מעכבי SGLT-2 (גליפלוזינים), מכיוון שהם מורידים את רמות הסוכר באופן שלא ניתן לחישוב. השילוב עם מערכת שמפחיתה קצבים בזאליים כדי להעלות את רמת הסוכר מסוכן במיוחד, מכיוון שבגלל הגליפלוזין עלייה זו ברמת הסוכר עלולה לא להתרחש, ועלול להיווצר מצב מסוכן של חוסר באינסולין. [מידע נוסף כאן](#PreparingForAaps-no-sglt-2-inhibitors).
 ```
 
-## Necessary Modules
+## רכיבים נדרשים
 
-### Good individual dosage algorithm for your diabetes therapy
+### אלגוריתם מינון אישי מתאים לטיפול בסוכרת שלכם
 
-זה לא משהו שיוצרים או קונים, אבל זה כנראה ה"רכיב" שהכי ממעיטים בחשיבותו - והוא חיוני. כשנותנים לאלגוריתם לעזור בניהול הסוכרת, הוא צריך לדעת את ההגדרות הנכונות, כדי שלא יעשה טעויות חמורות. Even if you are still missing other modules, you can already verify and adapt your **Profile** in collaboration with your diabetes team.
+זה לא משהו שיוצרים או קונים, אבל זה כנראה ה"רכיב" שהכי ממעיטים בחשיבותו - והוא חיוני. כשנותנים לאלגוריתם לעזור בניהול הסוכרת, הוא צריך לדעת את ההגדרות הנכונות, כדי שלא יעשה טעויות חמורות. גם אם עדיין חסרים לכם רכיבים אחרים, תוכלו כבר לאמת ולהתאים את ה**פרופיל** שלכם בשיתוף צוות הסוכרת שלכם.
 
-The **Profile** includes:
+ה**פרופיל** כולל:
 
 - BR (קצבים בזאליים): מספק אינסולין רקע;
-- ISF (insulin sensitivity factor): how much your blood glucose level will be reduced by 1 unit of insulin;
+- ISF (גורם הרגישות לאינסולין): בכמה תרד רמת הסוכר שלכם בעקבות 1 יחידת אינסולין;
 - CR (יחס פחמימות): כמה גרם פחמימות מכוסים על ידי יחידת אינסולין אחת.
 
-Most loopers use circadian BR, ISF and CR, which adapt hormonal insulin sensitivity during the day.
+רוב משתמשי הלולאה משתמשים ב־BR, ISF ו־CR המשתנים לאורך היממה ומתאימים לרגישות ההורמונלית לאינסולין במהלך היום.
 
 בנוסף ל**פרופיל**, יש להגדיר גם את ה**אינסולין** ב-**ניהול ← הגדרות אינסולין**, כולל ה-DIA שלו (משך פעולת האינסולין) - ראו [הגדרות אינסולין](#Config-Builder-insulin-dia).
 
@@ -46,21 +46,21 @@ Most loopers use circadian BR, ISF and CR, which adapt hormonal insulin sensitiv
 
 אבל היתרונות של DanaR/RS ו-Dana-i לעומת ה-Combo כמשאבה המועדפת הם:
 
-- Initial pairing is simpler with the Dana-i/RS. But you usually only do this once so it only impacts if you want to test a new feature with different pumps.
-- So far the Combo works with screen parsing. In general that works great but it is slow. For looping this does not matter much as everything works in the background. עם זאת, נדרש זמן חיבור ארוך יותר, ולכן יש יותר זמן שבו חיבור ה-BT עלול להתנתק. זה לא נוח אם מתרחקים מהטלפון בזמן מתן בולוס ובישול.
-- The Combo vibrates on the end of TBRs, the DanaR vibrates (or beeps) on SMB. At nighttime, you are likely to be using TBRs more than SMB.  The Dana-i/RS is configurable so that it does neither beep nor vibrate.
-- Reading the history on the Dana-i/RS in a few seconds with carbs makes it possible to switch phones easily while offline and continue looping as soon as some CGM values are in.
-- All pumps **AAPS** can talk with are waterproof on delivery. Only the Dana pumps are also "waterproof by warranty" due to the sealed battery compartment and reservoir filling system.
+- הצימוד הראשוני פשוט יותר ב־Dana-i/RS. אך בדרך כלל עושים זאת רק פעם אחת, ולכן הדבר משפיע רק אם ברצונכם לבדוק תכונה חדשה עם משאבות שונות.
+- עד כה, Combo פועלת באמצעות ניתוח המסך. באופן כללי, הדבר פועל מצוין, אך הוא איטי. בהפעלת לולאה אין לכך חשיבות רבה, מכיוון שהכול פועל ברקע. עם זאת, נדרש זמן חיבור ארוך יותר, ולכן יש יותר זמן שבו חיבור ה-BT עלול להתנתק. זה לא נוח אם מתרחקים מהטלפון בזמן מתן בולוס ובישול.
+- Combo רוטטת בסיום בזאליים זמניים, ו־DanaR רוטטת (או מצפצפת) בעת SMB. בלילה סביר שתשתמשו בבזאליים זמניים יותר מאשר ב־SMB.  ניתן להגדיר את Dana-i/RS כך שלא תצפצף ולא תרטוט.
+- קריאת ההיסטוריה ב־Dana-i/RS בתוך כמה שניות, כולל פחמימות, מאפשרת להחליף טלפונים בקלות במצב לא מקוון ולהמשיך בלולאה ברגע שמתקבלים כמה ערכי CGM.
+- כל המשאבות ש־**AAPS** יכול לתקשר איתן עמידות למים בעת מסירתן. רק משאבות Dana גם "עמידות למים במסגרת האחריות", בזכות תא הסוללה האטום ומערכת מילוי המכל.
 
 ### מקור ערכי הסוכר
 
 ראו את הדף המיוחד [מערכות CGM תואמות](../Getting-Started/CompatiblesCgms.md).
 
-### **AAPS**-.apk file
+### קובץ **AAPS**-.apk
 
 הרכיב הראשי של המערכת. כדי להתקין את האפליקציה, צריך קודם לבנות את קובץ ה-apk בעצמכם. ההוראות נמצאות [כאן](../SettingUpAaps/BuildingAaps.md).
 
-### Reporting server
+### שרת דיווח
 
 שרת דיווח מציג את נתוני הסוכר והטיפולים שלכם, ויוצר דוחות לניתוח מפורט. כרגע יש שני שרתי דיווח שאפשר להשתמש בהם עם AAPS: [Nightscout](#SettingUpTheReportingServer-nightscout) ו-[Tidepool](#SettingUpTheReportingServer-tidepool). שניהם מאפשרים להציג את נתוני הסוכרת שלכם לאורך זמן, ונותנים סטטיסטיקות על **זמן בטווח** (TIR) ומדדים אחרים.
 
@@ -68,9 +68,9 @@ Most loopers use circadian BR, ISF and CR, which adapt hormonal insulin sensitiv
 
 מידע נוסף על הגדרת שרת הדיווח נמצא [כאן](../SettingUpAaps/SettingUpTheReportingServer.md).
 
-## Optional Modules
+## רכיבים אופציונליים
 
-### Smartwatch
+### שעון חכם
 
 אפשר לבחור כל שעון חכם עם **Wear OS 3** ומעלה. פרטים נוספים בדף [שעונים חכמים](../Getting-Started/Watches.md).
 
@@ -80,9 +80,9 @@ Most loopers use circadian BR, ISF and CR, which adapt hormonal insulin sensitiv
 
 גם אם אין צורך באפליקציית xDrip כ**מקור ערכי הסוכר**, עדיין אפשר להשתמש בה, למשל להתראות או לתצוגה אחרת של רמת הסוכר. אפשר להגדיר כמה התראות שרוצים, לקבוע מתי כל התראה פעילה, לבחור אם היא יכולה לעקוף את מצב השקט, ועוד. מידע על xDrip נמצא [כאן](../CompatibleCgms/xDrip.md). שימו לב: התיעוד של האפליקציה הזו לא תמיד מעודכן, כי היא משתנה מהר.
 
-## What to do while waiting for modules
+## מה לעשות בזמן ההמתנה לרכיבים
 
-לפעמים לוקח זמן להשיג את כל הרכיבים שנדרשים כדי לסגור את הלולאה. אבל אין מה לדאוג, יש הרבה דברים שאפשר לעשות בזמן ההמתנה. It is **necessary** to check and (where appropriate) adapt basal rates (BR), insulin-carb ratio (IC), insulin-sensitivity-factors (ISF) etc. ואולי לולאה פתוחה היא דרך טובה לבדוק את המערכת ולהכיר את **AAPS**. במצב זה, **AAPS** נותן המלצות לטיפול, ואתם מבצעים אותן ידנית.
+לפעמים לוקח זמן להשיג את כל הרכיבים שנדרשים כדי לסגור את הלולאה. אבל אין מה לדאוג, יש הרבה דברים שאפשר לעשות בזמן ההמתנה. **חובה** לבדוק, ובמידת הצורך להתאים, את הקצבים הבזאליים (BR), את יחס האינסולין לפחמימות (IC), את גורמי הרגישות לאינסולין (ISF) וכו'. ואולי לולאה פתוחה היא דרך טובה לבדוק את המערכת ולהכיר את **AAPS**. במצב זה, **AAPS** נותן המלצות לטיפול, ואתם מבצעים אותן ידנית.
 
 אפשר להמשיך לקרוא כאן את התיעוד, ליצור קשר עם משתמשי לולאה אחרים ברשת או מחוצה לה, [לקרוא](../UsefulLinks/BackgroundReading.md) מסמכים או את מה שמשתמשי לולאה אחרים כותבים (אבל צריך להיזהר: לא כל מה שכתוב נכון, ולא הכול מתאים לכם).
 
