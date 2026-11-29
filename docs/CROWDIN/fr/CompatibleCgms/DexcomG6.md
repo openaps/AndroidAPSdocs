@@ -40,7 +40,7 @@ Dexcom BYODA est maintenant une très ancienne version de l'application et ne pe
 -   Installez l'apk téléchargé
 -   Entrez le code du capteur et le numéro de série du transmetteur dans l'application patchée.
 -   Dans les paramètres du téléphone, allez dans applications > Dexcom G6 > autorisations > autorisations supplémentaires et appuyez sur 'Access Dexcom app'.
--   After a short time BYODA should pick up the transmitter signal.
+-   Au bout d'un court moment, BYODA devrait capter le signal du transmetteur.
 
 ### Paramètres pour AAPS
 
