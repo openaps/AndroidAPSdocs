@@ -64,7 +64,7 @@ Het belangrijkste onderdeel van het systeem. Om de app te installeren, moet je e
 
 Een rapportageserver toont je glucose- en behandelgegevens en maakt rapporten voor een gedetailleerde analyse. Er zijn nu twee rapportageservers die je met AAPS kunt gebruiken: [Nightscout](#SettingUpTheReportingServer-nightscout) en [Tidepool](#SettingUpTheReportingServer-tidepool). Met beide kun je je diabetesgegevens over een langere tijd bekijken, en ze geven statistieken over de **tijd binnen bereik** (TIR) en andere waarden.
 
-De rapportageserver staat los van de andere onderdelen. Als je geen rapportageserver wilt gebruiken: op de lange termijn is die niet verplicht om **AAPS** te gebruiken. Maar je moet er toch een instellen, omdat dit nodig is voor [**Doel 1**](#objectives-objective1).
+De rapportageserver staat los van de andere onderdelen. Als je geen rapportageserver wilt gebruiken: op de lange termijn is die niet verplicht om **AAPS** te gebruiken. Maar je moet er toch een instellen, omdat dit nodig is voor [**Leerdoel 1**](#objectives-objective1).
 
 Meer informatie over het instellen van je rapportageserver vind je [hier](../SettingUpAaps/SettingUpTheReportingServer.md).
 
@@ -86,4 +86,4 @@ Het duurt soms even voordat je alle onderdelen hebt om de loop te sluiten. Maar 
 
 Je kunt hier verder lezen in de documentatie, online of offline contact zoeken met andere loopers, documentatie [lezen](../UsefulLinks/BackgroundReading.md) of lezen wat andere loopers schrijven (wees wel voorzichtig: niet alles klopt of is goed voor jou om na te doen).
 
-**Klaar?** Als je alle onderdelen voor **AAPS** hebt (gefeliciteerd!), of in elk geval genoeg om in open loop te starten, lees dan eerst de [beschrijving van de doelen](../SettingUpAaps/CompletingTheObjectives.md) voor elk nieuw doel, en stel je hardware in.
+**Klaar?** Als je alle onderdelen voor **AAPS** hebt (gefeliciteerd!), of in elk geval genoeg om in open loop te starten, lees dan eerst de [beschrijving van de leerdoelen](../SettingUpAaps/CompletingTheObjectives.md) voor elk nieuw leerdoel, en stel je hardware in.
