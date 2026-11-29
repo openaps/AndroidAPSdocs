@@ -73,10 +73,10 @@ Dabar savo kopiją sinchronizavote (atnaujinote) su naujausia **AAPS** versija. 
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Keep the branch set to master. In **Select AAPS Version**, check that **4.0.0**, the newest version at the top of the list, is selected. If your fork is not up to date, the preselected version is an older one: if you run the workflow with the form as it opens, you rebuild that older version and your app is not updated. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
+5. Atšaką palikite master. Lauke **Select AAPS Version** patikrinkite, ar pasirinkta **4.0.0** – naujausia versija sąrašo viršuje. Jei jūsų fork nėra atnaujintas, iš anksto pasirinkta senesnė versija: jei paleisite darbo eigą su forma tokia, kokia ji atsidaro, iš naujo sukursite tą senesnę versiją ir jūsų programėlė nebus atnaujinta. Pasirinkite [variantą](#browserbuild-variant) (fullRelease) ir spauskite Run workflow.
 
    ```{note}
-   The list of versions is part of the workflow in your fork. If **4.0.0** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   Versijų sąrašas yra jūsų fork darbo eigos dalis. Jei **4.0.0** nėra, jūsų fork dar nesinchronizuotas: grįžkite į [Atnaujinkite savo GitHub saugyklą](#Update-to-new-version-update-your-repo).
    ```
 
 
