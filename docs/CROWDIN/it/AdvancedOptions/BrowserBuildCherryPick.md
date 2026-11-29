@@ -1,28 +1,28 @@
 (github-cherry-pick)=
 
-# Browser build: cherry-pick a commit
+# Build da browser: cherry-pick di un commit
 
 ```{note}
-This is an optional, advanced operation. It only works if you build with a **fork** ([Browser build steps 1–4](../SettingUpAaps/BrowserBuild.md)). **AAPS Builder** repositories do not include this workflow.
+È un'operazione avanzata e facoltativa. Funziona solo se fai la build con un **fork** ([Build da browser, passi 1–4](../SettingUpAaps/BrowserBuild.md)). I repository di **AAPS Builder** non includono questo workflow.
 ```
 
-Use this only when a developer asks you to test a specific change (they give you one or more commit hashes) before it is in a released version.
+Usalo solo quando uno sviluppatore ti chiede di provare una modifica precisa (ti dà uno o più hash di commit) prima che sia in una versione rilasciata.
 
 ## Prima di iniziare
 
-- [Sync your fork](#Update-to-new-version-update-your-repo): this workflow builds the current state of your branch, not a version you pick from a list.
-- Google Drive must be authorized ([Step 3](../SettingUpAaps/BrowserBuildGoogleDrive.md)): the built app is saved there, like a normal build.
+- [Sincronizza il tuo fork](#Update-to-new-version-update-your-repo): questo workflow compila lo stato attuale del tuo branch, non una versione scelta da un elenco.
+- Google Drive deve essere autorizzato ([Passo 3](../SettingUpAaps/BrowserBuildGoogleDrive.md)): l'app compilata viene salvata lì, come in una build normale.
 
-## Run the workflow
+## Avvia il workflow
 
-1. In your GitHub fork of AndroidAPS, open **Actions**.
+1. Nel tuo fork GitHub di AndroidAPS apri **Actions**.
 2. Espandi **All workflows** e seleziona **Cherry Pick CI (Pre-release Feature Backport)**.
 3. Tocca **Run workflow** e compila:
 
    ![aaps_cherry-pick_ci](../images/Building-the-App/CI/aaps_cherry_pick_ci.png)
 
    - **Use workflow from**: il branch a cui aggiungere i commit, di solito `master`.
-   - **Upstream repository**: where the commits come from. Lascia `nightscout/AndroidAPS`, a meno che lo sviluppatore non ti abbia detto altro.
-   - **Commit hash(es) to cherry-pick**: the hash(es) you were given, separated by spaces.
-   - **Select Build Variant**: see [variants](#browserbuild-variant) (normally `fullRelease`).
-4. Tap **Run workflow**. Quando ha finito, l'app è nel tuo Google Drive, come dopo una [build normale](../SettingUpAaps/BrowserBuildAPK.md).
+   - **Upstream repository**: il repository da cui arrivano i commit. Lascia `nightscout/AndroidAPS`, a meno che lo sviluppatore non ti abbia detto altro.
+   - **Commit hash(es) to cherry-pick**: l'hash (o gli hash) che ti hanno dato, separati da spazi.
+   - **Select Build Variant**: vedi le [varianti](#browserbuild-variant) (di solito `fullRelease`).
+4. Tocca **Run workflow** (esegui workflow). Quando ha finito, l'app è nel tuo Google Drive, come dopo una [build normale](../SettingUpAaps/BrowserBuildAPK.md).
