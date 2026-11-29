@@ -96,11 +96,11 @@ Wybranie karty presetu wczytuje jej **cel** i **czas trwania** do edytora.
 
     <br />### Aktywacja celu tymczasowego
     
-    Przewiń do wybranego presetu (jego wartości wczytają się do edytora), opcjonalnie zmień **cel**/**czas trwania** w edytorze, a potem dotknij **▶ Aktywuj**. A confirmation shows the exact target, duration and reason before anything starts:
+    Przewiń do wybranego presetu (jego wartości wczytają się do edytora), opcjonalnie zmień **cel**/**czas trwania** w edytorze, a potem dotknij **▶ Aktywuj**. Zanim cokolwiek się zacznie, potwierdzenie pokazuje dokładny cel, czas trwania i powód:
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![Potwierdzenie aktywacji](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    Po potwierdzeniu cel tymczasowy zaczyna działać od razu (albo o wybranym czasie **Aktywacji**) i trwa przez ustawiony **czas trwania**.
     
     ```{admonition} Zmiana liczb działa tylko raz — nie zmienia presetu
     :class: important
