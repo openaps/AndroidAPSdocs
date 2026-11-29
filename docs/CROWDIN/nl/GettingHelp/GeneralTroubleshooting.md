@@ -39,7 +39,7 @@ Lost geen van de links je probleem op? Lees dan [Waar kan ik hulp krijgen?](Wher
 * [Profiel: "Basaalstand is niet compatibel met de huidige pomp"](#your-aaps-profile-basal-not-compatible)
 * [Pomp: "Data komt van een andere pomp"](#config-builder-wrong-pump-data)
 * [Nightscout Client](TroubleshootingNsClient.md)
-* **"AAPS settings cannot be read"** at start: the settings are encrypted with a key that Android keeps for **AAPS**, and that key does not open them any more, for example after the key store of the phone was reset. While this screen is shown, **AAPS** is not running and does not control the pump. Tap **Retry**: it closes and restarts **AAPS**. If that does not help, restart the phone. Use **Start fresh** only when nothing else helps: it sets the unreadable settings file aside (it is renamed and kept) and starts **AAPS** with empty settings. Then import your last [settings export](../Maintenance/ExportImportSettings.md).
+* **"AAPS instellingen kunnen niet gelezen worden"** bij het starten: de instellingen zijn versleuteld met een sleutel die Android voor **AAPS** bewaart, en die sleutel opent ze niet meer, bijvoorbeeld nadat de sleutelopslag (key store) van de telefoon is gereset. Zolang dit scherm te zien is, draait **AAPS** niet en bestuurt het de pomp niet. Tik op **Opnieuw proberen**: dit sluit **AAPS** en start het opnieuw. Als dat niet helpt, start de telefoon dan opnieuw op. Gebruik **Opnieuw beginnen** alleen als niets anders helpt: het zet het onleesbare instellingenbestand opzij (het krijgt een andere naam en blijft bewaard) en start **AAPS** met lege instellingen. Importeer daarna je laatste [export van de instellingen](../Maintenance/ExportImportSettings.md).
 
 ### Gebruik
 
@@ -54,7 +54,7 @@ Lost geen van de links je probleem op? Lees dan [Waar kan ik hulp krijgen?](Wher
 
 ## Problemen met Bluetooth
 
-Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/pods, of problemen met activeren en verbinden: zie [Bluetooth-probleemoplossing](../GettingHelp/BluetoothTroubleshooting.md)
+Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/Pods, of problemen met activeren en verbinden: zie [Bluetooth-probleemoplossing](../GettingHelp/BluetoothTroubleshooting.md)
 
 ---
 
