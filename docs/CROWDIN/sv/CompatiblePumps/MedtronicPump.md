@@ -151,7 +151,7 @@ Dialogrutan RL-status har två flikar:
 
 (medtronic-actions)=
 
-## Actions
+## Åtgärder
 
 När Medtronic-drivrutinen används finns två extra åtgärder på pumpskärmen (**Hantera** > **Pump**):
 
