@@ -160,7 +160,7 @@ Android 16에서는 다음 단계를 따르십시오. 다른 버전에서는 제
 
 그러면 "**보안**" 화면이 열립니다. "**마스터 비밀번호**"("비밀번호가 설정되지 않았습니다."로 표시됨)를 누르십시오:
 
-![Protection](../images/setup-wizard/Wizard-Protection.png)
+![보안](../images/setup-wizard/Wizard-Protection.png)
 
 두 입력란에 같은 비밀번호를 입력하고 "**확인**"을 누르십시오:
 
@@ -172,7 +172,7 @@ Android 16에서는 다음 단계를 따르십시오. 다른 버전에서는 제
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**마스터 비밀번호를 절대 잃어버리지 마십시오**. 비밀번호를 _예를 들어_ Google Drive에 적어 두십시오. Google Drive는 Google이 백업해 주므로 좋은 장소입니다. 스마트폰이나 PC가 고장 나면 실제 사본이 하나도 없을 수 있습니다. 마스터 비밀번호를 잊어버리면 나중에 프로파일 구성과 **목표** 진행 상황을 복구하기 어려울 수 있습니다. See [How to reset the master password?](#FAQ-reset-master-password)
+**마스터 비밀번호를 절대 잃어버리지 마십시오**. 비밀번호를 _예를 들어_ Google Drive에 적어 두십시오. Google Drive는 Google이 백업해 주므로 좋은 장소입니다. 스마트폰이나 PC가 고장 나면 실제 사본이 하나도 없을 수 있습니다. 마스터 비밀번호를 잊어버리면 나중에 프로파일 구성과 **목표** 진행 상황을 복구하기 어려울 수 있습니다. [마스터 비밀번호는 어떻게 초기화합니까?](#FAQ-reset-master-password)를 참조하십시오.
 ```
 
 다 되면 "**다음**"을 눌러 다음 화면으로 가십시오.
@@ -182,7 +182,7 @@ Android 16에서는 다음 단계를 따르십시오. 다른 버전에서는 제
 
 이 화면은 **AAPS**가 **AAPS** 디렉터리에서 이전에 내보낸 설정을 찾았을 때만 표시됩니다("저장된 설정이 있습니다."). 예를 들어 앱을 다시 설치하거나 새 휴대폰으로 옮길 때입니다.
 
-- 이전 구성을 복원하려면 "**설정 가져오기**"를 누르십시오. [백업 만들기와 복원하기](../Maintenance/ExportImportSettings.md)를 참조하십시오. After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- 이전 구성을 복원하려면 "**설정 가져오기**"를 누르십시오. [백업 만들기와 복원하기](../Maintenance/ExportImportSettings.md)를 참조하십시오. 가져오기에 성공하면 설정 마법사가 닫힙니다: 가져온 설정이 남은 단계를 대신합니다.
 - 새 구성으로 시작하려면 "**다음**"을 누르고 마법사를 계속하십시오.
 
 ![설정 가져오기](../images/setup-wizard/Wizard-ImportSettings.png)
