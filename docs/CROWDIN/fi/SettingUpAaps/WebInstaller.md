@@ -1,71 +1,71 @@
 (web-installer)=
 
-# AAPS web installer
+# AAPS-verkkoasennin
 
-Install the **AAPS** APK you built onto your Android phone, straight from this browser, over a USB cable. No command line, nothing to download. Installed this way (the ADB way), apps are **exempt from Google's Android developer verification**.
+Asenna rakentamasi **AAPS**-APK Android-puhelimeesi suoraan tästä selaimesta USB-kaapelin kautta. Ei komentoriviä, ei mitään ladattavaa. Tällä tavalla (ADB:n kautta) asennetut sovellukset **eivät tarvitse Googlen Androidin kehittäjävahvistusta** (developer verification).
 
 ```{admonition} This page runs entirely in your browser
 :class: tip
 
-Your APK file and your phone's data never leave this computer: the page cannot send data anywhere (its *Content-Security-Policy* blocks all uploads; you can check this in the browser's developer tools, Network tab). Only ever use this page at its official address, linked from [Transferring and installing AAPS](#android-developer-verification-web) in the **AAPS** documentation.
+APK-tiedostosi ja puhelimesi tiedot eivät koskaan poistu tältä tietokoneelta: sivu ei voi lähettää tietoja minnekään (sen *Content-Security-Policy* estää kaikki lähetykset; voit tarkistaa tämän selaimen kehittäjätyökalujen Network-välilehdeltä). Käytä tätä sivua vain sen virallisessa osoitteessa, johon on linkki **AAPS**-dokumentaation sivulla [AAPS:n siirtäminen ja asentaminen älypuhelimeen](#android-developer-verification-web).
 ```
 
 <noscript>
 
-**JavaScript is disabled.** This page needs JavaScript to talk to your phone.
+**JavaScript on poistettu käytöstä.** Tämä sivu tarvitsee JavaScriptiä keskustellakseen puhelimesi kanssa.
 
 </noscript>
 
 <div id="aapsi-unsupported" class="aapsi-box aapsi-error" hidden>
 
-**This browser cannot talk to USB devices.** Please open this page in **Google Chrome**, **Microsoft Edge** or **Opera**, on a computer or an Android device. Firefox, Safari and all iPhone browsers do not support WebUSB.
+**Tämä selain ei pysty keskustelemaan USB-laitteiden kanssa.** Avaa tämä sivu **Google Chromessa**, **Microsoft Edgessä** tai **Operassa** tietokoneella tai Android-laitteella. Firefox, Safari ja kaikki iPhonen selaimet eivät tue WebUSB:tä.
 
 </div>
 
 (web-installer-prepare)=
 
-## Step 1 – Before you start
+## Vaihe 1 – Ennen kuin aloitat
 
-- **Enable USB debugging** on the phone (one-time setup):
+- **Ota puhelimessa käyttöön USB debugging** (kertaluonteinen asetus):
   - Avaa **Asetukset** > **Tietoja puhelimesta** ja napauta **Koontiversion numero** seitsemän kertaa, kunnes puhelin vahvistaa, että olet kehittäjä.
   - Palaa **Asetukset**-päävalikkoon, avaa **Kehittäjäasetukset** ja ota käyttöön **USB-virheenkorjaus**.
-- Connect the phone with a **data-capable USB cable** (some charging cables cannot transfer data: if the phone is never detected, try another cable).
-- **Close Android Studio** and any other program that uses ADB: only one program can talk to the phone at a time.
-- Have your **AAPS APK file** ready on this computer (for the browser build, download it from your Google Drive first).
+- Liitä puhelin **tiedonsiirtoon kykenevällä USB-kaapelilla** (jotkin latauskaapelit eivät siirrä tietoja: jos puhelinta ei koskaan tunnisteta, kokeile toista kaapelia).
+- **Sulje Android Studio** ja kaikki muut ADB:tä käyttävät ohjelmat: vain yksi ohjelma voi keskustella puhelimen kanssa kerrallaan.
+- Pidä **AAPS-APK-tiedostosi** valmiina tällä tietokoneella (selainrakennuksessa lataa se ensin Google Drivestasi).
 
-No computer? This page also works from Chrome on *another Android phone*, connected with a USB-C to USB-C cable.
+Eikö sinulla ole tietokonetta? Tämä sivu toimii myös Chromessa *toisella Android-puhelimella*, joka on liitetty USB-C–USB-C-kaapelilla.
 
 (web-installer-connect)=
 
-## Step 2 – Connect your phone
+## Vaihe 2 – Yhdistä puhelimesi
 
-Click the button, then pick your phone in the list the browser shows.
+Napsauta painiketta ja valitse sitten puhelimesi selaimen näyttämästä luettelosta.
 
-<button class="aapsi-btn" type="button" id="aapsi-connect-btn">Connect phone</button> <button class="aapsi-btn aapsi-secondary" type="button" id="aapsi-disconnect-btn" hidden>Disconnect</button>
+<button class="aapsi-btn" type="button" id="aapsi-connect-btn">Yhdistä puhelin</button> <button class="aapsi-btn aapsi-secondary" type="button" id="aapsi-disconnect-btn" hidden>Katkaise yhteys</button>
 
 <span class="aapsi-status" id="aapsi-connect-status"></span>
 
 <div class="aapsi-box aapsi-warn" id="aapsi-authorize-hint" hidden>
 
-**Look at your phone now:** tap **Allow** on the "Allow USB debugging?" message, and tick *"Always allow from this computer"*. Don't see it? Unlock the phone's screen, or unplug and replug the cable.
+**Katso nyt puhelintasi:** napauta **Allow** viestissä ”Allow USB debugging?” ja valitse *”Always allow from this computer”*. Etkö näe sitä? Avaa puhelimen näytön lukitus tai irrota kaapeli ja liitä se uudelleen.
 
 </div>
 
 <div id="aapsi-connect-help" hidden>
 
-```{admonition} The phone doesn't show up, or connecting fails?
+```{admonition} Puhelin ei näy, tai yhdistäminen epäonnistuu?
 :class: note
 
-- Check that **USB debugging** is on ([step 1](#web-installer-prepare)) and the cable is a data cable.
-- Close **Android Studio**, or run `adb kill-server` if you have ADB installed, then unplug and replug the phone.
-- On Windows, an OEM USB driver installed for your phone can also hold the connection: unplug other Android tools and try again.
+- Tarkista, että **USB debugging** on päällä ([vaihe 1](#web-installer-prepare)) ja että kaapeli on datakaapeli.
+- Sulje **Android Studio** tai suorita `adb kill-server`, jos ADB on asennettu, ja irrota sitten puhelin ja liitä se uudelleen.
+- Windowsissa puhelimellesi asennettu valmistajan (OEM) USB-ajuri voi myös varata yhteyden: irrota muut Android-työkalut ja yritä uudelleen.
 ```
 
 </div>
 
 (web-installer-file)=
 
-## Step 3 – Choose your AAPS APK file
+## Vaihe 3 – Valitse AAPS-APK-tiedostosi
 
 <input type="file" id="aapsi-apk-input" accept=".apk" disabled />
 
@@ -73,11 +73,11 @@ Click the button, then pick your phone in the list the browser shows.
 
 (web-installer-install)=
 
-## Step 4 – Install
+## Vaihe 4 – Asenna
 
-Updating an existing **AAPS**? All its settings and history are kept, exactly like `adb install -r`.
+Päivitätkö olemassa olevaa **AAPS**:ää? Kaikki sen asetukset ja historiatiedot säilyvät, aivan kuten komennolla `adb install -r`.
 
-<button class="aapsi-btn" type="button" id="aapsi-install-btn" disabled>Install on phone</button>
+<button class="aapsi-btn" type="button" id="aapsi-install-btn" disabled>Asenna puhelimeen</button>
 
 <div id="aapsi-progress-wrap" hidden>
 
@@ -88,7 +88,7 @@ Updating an existing **AAPS**? All its settings and history are kept, exactly li
 
 <div class="aapsi-box aapsi-success" id="aapsi-result-success" hidden>
 
-**AAPS is installed.** You can unplug the phone. Jos tämä oli ensimmäinen asennuksesi, jatka [ohjattuun käyttöönottoon](SetupWizard.md).
+**AAPS on asennettu.** Voit irrottaa puhelimen. Jos tämä oli ensimmäinen asennuksesi, jatka [ohjattuun käyttöönottoon](SetupWizard.md).
 
 </div>
 
@@ -96,7 +96,7 @@ Updating an existing **AAPS**? All its settings and history are kept, exactly li
 
 <span id="aapsi-error-message"></span>
 
-Technical details:
+Tekniset tiedot:
 
 <pre id="aapsi-error-details"></pre>
 
@@ -104,37 +104,37 @@ Technical details:
 
 ----
 
-Part of the **AAPS** documentation. Built on the open-source [Tango (ya-webadb)](https://github.com/yume-chan/ya-webadb) libraries (MIT license). Page source and build instructions: [openaps/AndroidAPSdocs](https://github.com/openaps/AndroidAPSdocs).
+Osa **AAPS**-dokumentaatiota. Perustuu avoimen lähdekoodin [Tango (ya-webadb)](https://github.com/yume-chan/ya-webadb) -kirjastoihin (MIT-lisenssi). Sivun lähdekoodi ja rakennusohjeet: [openaps/AndroidAPSdocs](https://github.com/openaps/AndroidAPSdocs).
 
-**AAPS** is a DIY system, not a commercial product: you build it, you install it, you are responsible for it. This page is provided by the community without any warranty.
+**AAPS** on itse tehtävä (DIY) järjestelmä, ei kaupallinen tuote: sinä rakennat sen, sinä asennat sen ja sinä olet vastuussa siitä. Yhteisö tarjoaa tämän sivun ilman minkäänlaista takuuta.
 
 <div id="aapsi-msgs" hidden>
 
-- <span data-aapsi-msg="noDetails">(no further details)</span>
-- <span data-aapsi-msg="errSignature">This APK was built with a different signing key than the AAPS already installed on the phone. Use the same keystore as before, or export your AAPS settings and uninstall the old AAPS first (uninstalling loses all its settings and history: export first!).</span>
-- <span data-aapsi-msg="errDowngrade">The phone already has a newer version of this app. To go back to an older version, export your settings and uninstall the current app first.</span>
-- <span data-aapsi-msg="errStorage">There is not enough free storage on the phone. Free up some space and try again.</span>
-- <span data-aapsi-msg="errInvalidApk">The phone does not recognize this file as a valid APK. Check that you selected the right file and that the download completed.</span>
-- <span data-aapsi-msg="errOldSdk">The Android version on this phone is too old for this APK.</span>
-- <span data-aapsi-msg="errCanceled">The installation was declined on the phone. Watch the phone's screen and allow the installation when asked.</span>
-- <span data-aapsi-msg="errBusy">Another program is using the phone's ADB connection. Close Android Studio (or run "adb kill-server"), unplug and replug the cable, then try again.</span>
-- <span data-aapsi-msg="errLost">The connection to the phone was lost. Check the cable, then connect again.</span>
-- <span data-aapsi-msg="errGeneric">The installation failed. See the technical details below, and ask for help on the AAPS community channels if needed.</span>
-- <span data-aapsi-msg="errDisconnectedDuringInstall">The phone was disconnected during the installation. Reconnect it and try again: nothing is broken.</span>
-- <span data-aapsi-msg="waitingPick">Waiting for you to pick a device…</span>
-- <span data-aapsi-msg="noDevice">No device selected. Is USB debugging enabled, and is the cable a data cable?</span>
-- <span data-aapsi-msg="connecting">Connecting…</span>
-- <span data-aapsi-msg="phoneDisconnected">The phone was disconnected.</span>
-- <span data-aapsi-msg="androidDevice">Android device</span>
-- <span data-aapsi-msg="connectedTo">Connected to {name}.</span>
-- <span data-aapsi-msg="couldNotConnect">Could not connect.</span>
-- <span data-aapsi-msg="disconnected">Disconnected.</span>
-- <span data-aapsi-msg="notApk">"{file}" is not an .apk file. Please select the AAPS APK you built.</span>
-- <span data-aapsi-msg="emptyFile">This file is empty. Please check the download and select it again.</span>
-- <span data-aapsi-msg="notRealApk">"{file}" does not look like a real APK file. Did you select the right file?</span>
-- <span data-aapsi-msg="selected">Selected: {file} ({size})</span>
-- <span data-aapsi-msg="copying">Copying to phone… {done} of {total}</span>
-- <span data-aapsi-msg="installingOnPhone">Installing on the phone… (this can take a minute)</span>
+- <span data-aapsi-msg="noDetails">(ei lisätietoja)</span>
+- <span data-aapsi-msg="errSignature">Tämä APK on rakennettu eri allekirjoitusavaimella kuin puhelimeen jo asennettu AAPS. Käytä samaa keystorea kuin aiemmin tai vie AAPS-asetuksesi ja poista vanha AAPS ensin (asennuksen poistaminen hävittää kaikki sen asetukset ja historiatiedot: vie asetukset ensin!).</span>
+- <span data-aapsi-msg="errDowngrade">Puhelimessa on jo tämän sovelluksen uudempi versio. Jos haluat palata vanhempaan versioon, vie asetuksesi ja poista nykyinen sovellus ensin.</span>
+- <span data-aapsi-msg="errStorage">Puhelimessa ei ole tarpeeksi vapaata tallennustilaa. Vapauta tilaa ja yritä uudelleen.</span>
+- <span data-aapsi-msg="errInvalidApk">Puhelin ei tunnista tätä tiedostoa kelvolliseksi APK:ksi. Tarkista, että valitsit oikean tiedoston ja että lataus valmistui.</span>
+- <span data-aapsi-msg="errOldSdk">Tämän puhelimen Android-versio on liian vanha tälle APK:lle.</span>
+- <span data-aapsi-msg="errCanceled">Asennus hylättiin puhelimessa. Seuraa puhelimen näyttöä ja salli asennus, kun sitä pyydetään.</span>
+- <span data-aapsi-msg="errBusy">Toinen ohjelma käyttää puhelimen ADB-yhteyttä. Sulje Android Studio (tai suorita ”adb kill-server”), irrota kaapeli ja liitä se uudelleen ja yritä sitten uudelleen.</span>
+- <span data-aapsi-msg="errLost">Yhteys puhelimeen katkesi. Tarkista kaapeli ja yhdistä sitten uudelleen.</span>
+- <span data-aapsi-msg="errGeneric">Asennus epäonnistui. Katso alla olevat tekniset tiedot ja pyydä tarvittaessa apua AAPS-yhteisön kanavilla.</span>
+- <span data-aapsi-msg="errDisconnectedDuringInstall">Puhelimen yhteys katkesi asennuksen aikana. Yhdistä se uudelleen ja yritä uudelleen: mitään ei ole rikki.</span>
+- <span data-aapsi-msg="waitingPick">Odotetaan, että valitset laitteen…</span>
+- <span data-aapsi-msg="noDevice">Laitetta ei ole valittu. Onko USB-virheenkorjaus käytössä, ja onko kaapeli datakaapeli?</span>
+- <span data-aapsi-msg="connecting">Yhdistetään…</span>
+- <span data-aapsi-msg="phoneDisconnected">Puhelimen yhteys katkesi.</span>
+- <span data-aapsi-msg="androidDevice">Android-laite</span>
+- <span data-aapsi-msg="connectedTo">Yhdistetty laitteeseen {name}.</span>
+- <span data-aapsi-msg="couldNotConnect">Yhdistäminen ei onnistunut.</span>
+- <span data-aapsi-msg="disconnected">Yhteys katkaistu.</span>
+- <span data-aapsi-msg="notApk">”{file}” ei ole .apk-tiedosto. Valitse rakentamasi AAPS-APK.</span>
+- <span data-aapsi-msg="emptyFile">Tämä tiedosto on tyhjä. Tarkista lataus ja valitse tiedosto uudelleen.</span>
+- <span data-aapsi-msg="notRealApk">”{file}” ei näytä oikealta APK-tiedostolta. Valitsitko oikean tiedoston?</span>
+- <span data-aapsi-msg="selected">Valittu: {file} ({size})</span>
+- <span data-aapsi-msg="copying">Kopioidaan puhelimeen… {done}/{total}</span>
+- <span data-aapsi-msg="installingOnPhone">Asennetaan puhelimeen… (tämä voi kestää hetken)</span>
 - <span data-aapsi-msg="megabytes">{n} MB</span>
 
 </div>
