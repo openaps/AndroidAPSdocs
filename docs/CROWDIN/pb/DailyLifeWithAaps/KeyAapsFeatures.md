@@ -18,7 +18,7 @@ O **AAPS** avalia continuamente todos os dados disponíveis (IOB, COB, glicose..
 
 As sugestões não são executadas automaticamente (como no loop fechado). As sugestões precisam ser aplicadas pelo usuário manualmente na bomba (se usar a bomba virtual) ou com um botão, se o **AAPS** estiver conectado a uma bomba real.
 
-When **AAPS** has a suggestion, a **Loop** entry with a green dot appears in the bottom navigation of the main screen. Toque nele para ler a sugestão ("Aceitar nova basal temporária") com a taxa, a duração e o motivo, e depois toque em **Executar** para aplicá-la:
+Quando o **AAPS** tem uma sugestão, um item **Loop** com um ponto verde aparece na navegação inferior da tela principal. Toque nele para ler a sugestão ("Aceitar nova basal temporária") com a taxa, a duração e o motivo, e depois toque em **Executar** para aplicá-la:
 
 ![Sugestão do loop aberto com o botão Executar](../images/screens/loop_tab.png)
 
@@ -125,7 +125,7 @@ O **AAPS** limita este valor com um 'limite rígido' de acordo com [Configuraç�
 
 (Open-APS-features-maximum-total-iob-openaps-cant-go-over)=
 
-### Max IOB for SMB
+### Max IOB para SMB
 
 Este valor determina a **Insulina ativa (IOB)** máxima (IOB de basal e de bólus) abaixo da qual o **AAPS** vai ficar enquanto funciona no modo loop fechado. Ele também é conhecido como **maxIOB**.
 
@@ -339,7 +339,7 @@ Os parâmetros fixos no código do **AAPS** são:
 
 *Veja também a [visão geral dos limites fixos no código](#Open-APS-features-overview-of-hard-coded-limits).*
 
-### Max IOB for AMA
+### Max IOB para AMA
 
 Este parâmetro limita o máximo de IOB basal com o qual o **AAPS** ainda funciona. Se o IOB for maior, ele para de dar insulina basal adicional até que o IOB basal fique abaixo do limite.
 
