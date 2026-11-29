@@ -7,8 +7,8 @@
 
 Yra keturi labai veiksmingi įrankiai **AAPS** valdyti nuotoliniu būdu:
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), mainly for following: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [SMS komandos](#RemoteControl_SMS-Commands) (sekėjo telefonas gali būti Android arba iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (sekėjo įrenginys – Android telefonas ar planšetė arba Windows, Mac ar Linux kompiuteris; iPhone telefonui [programėlę susikuriate patys](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS arba kitas kompiuteris / įrenginys), daugiausia sekimui: žr. pastabą apie [kliento valdymą](#client-master-control) tame skyriuje.  
+4) [Išmanieji laikrodžiai](#RemoteControl_smartwatches) (Android)
 
 Pirmieji trys labiau tinka prižiūrintiems asmenims / tėvams, o išmanieji laikrodžiai labai naudingi prižiūrintiems asmenims / tėvams **ir** patiems suaugusiems, sergantiems diabetu.
 
@@ -74,9 +74,9 @@ Naudotojas turi užtikrinti, kad __abu__ telefonai – AAPS ir AAPS Client – b
 
 - Tuose pačiuose nustatymuose laukelyje **Nightscout prieigos raktas** įveskite savo prieigos raktą. Vadovaukitės [šiais](https://nightscout.github.io/nightscout/security/#create-a-token) nurodymais. **AAPS** telefone naudokite **admin prieigos raktą**: su juo **AAPS** kiekvienam sekėjo telefonui sukuria atskirą prieigos raktą.
 
-- Enable **Use websockets** on **both** phones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. Abiejuose telefonuose jie taip pat pagreitina sinchronizaciją, bet šiek tiek daugiau naudoja bateriją.
+- **Abiejuose** telefonuose įjunkite **Naudoti WebSocket**. Nuotoliniam valdymui iš **AAPSClient** WebSocket yra **privalomi** abiejuose telefonuose. Be jų **AAPSClient** gali sekti **AAPS**, bet negali jo valdyti. Abiejuose telefonuose jie taip pat pagreitina sinchronizaciją, bet šiek tiek daugiau naudoja bateriją.
 
-  Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+  Jūsų Nightscout talpinimo paslauga turi palaikyti websockets. Jei websocket ryšys vis nutrūksta, nuotolinis valdymas neveikia. Žr. [NSClient trikčių šalinimas](../GettingHelp/TroubleshootingNsClient.md).
 
 ![Parametrai > NSClientV3 su Nightscout URL, Nightscout prieigos raktu ir Naudoti WebSocket](../images/preferences/settings_nsclient.png)
 
