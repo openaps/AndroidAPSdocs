@@ -3,33 +3,33 @@
 # Bouwen in de browser: probleemoplossing
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Op deze pagina staan tips voor het oplossen van problemen bij [Bouwen in de browser](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### Stap 1: de repository
 
 (aaps-builder-ts-repo-exists)=
 
 #### "my-aaps already exists in this account"
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Repository bestaat al](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Je hebt deze repository al, bijvoorbeeld van een eerdere poging. Sluit het tabblad van GitHub, houd die naam aan in stap 1 van de instellingspagina en ga verder. Heb je stap 2 en 3 er al voor gedaan, dan zit je sleutel er nog in: ga verder met [stap 4](#aaps-builder-step4). Is die gemaakt met een eerdere versie van de instellingspagina, werk dan de workflow één keer bij, zoals uitgelegd in [AAPS bijwerken](#aaps-builder-updates). Wil je liever opnieuw beginnen? Typ een andere naam, bijvoorbeeld `my-aaps-2`, en gebruik dezelfde keystore in stap 2.
 
 (aaps-builder-ts-user-not-found)=
 
 #### "No GitHub user with this name"
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![Geen GitHub-gebruiker](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - **"No GitHub user with this name"** in stap 1: typ je GitHub-gebruikersnaam zoals die in je GitHub-profiel staat, niet je e-mailadres.
-- **No "Build AAPS" or "Run workflow" button, or the repository is empty**: the repository was not created from the template. Verwijder de repository (**Settings** → onderaan de pagina → **Delete this repository**) en doe [stap 1](#aaps-builder-step1) opnieuw met de knop **Mijn privé-repository maken**.
+- **Geen knop "Build AAPS" of "Run workflow", of de repository is leeg**: de repository is niet gemaakt van de template. Verwijder de repository (**Settings** → onderaan de pagina → **Delete this repository**) en doe [stap 1](#aaps-builder-step1) opnieuw met de knop **Mijn privé-repository maken**.
 
-### Step 3: the secret
+### Stap 3: het secret
 
 (aaps-builder-ts-404)=
 
@@ -39,7 +39,7 @@ You already have this repository, for example from an earlier attempt. Close the
 
 - **"Page not found" (404) als de instellingspagina GitHub opent**: log in op github.com in dezelfde browser (GitHub toont 404 voor privé-repository's als je niet bent ingelogd). Als je wel bent ingelogd, dan komt de gebruikersnaam of de naam van de repository in stap 1 van de instellingspagina niet overeen met je repository. Typ de precieze namen.
 
-### Step 4: the build
+### Stap 4: de build
 
 (aaps-builder-ts-workflow-not-found)=
 
@@ -47,54 +47,54 @@ You already have this repository, for example from an earlier attempt. Close the
 
 ![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Vlak nadat de repository is gemaakt, heeft GitHub het workflow-bestand misschien nog niet gelezen: **Build AAPS** ontbreekt op het tabblad **Actions**, en er is geen knop **Run workflow**. Met elke kleine wijziging in het bestand leest GitHub het wel:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. Open in je repository **Code**, dan de map `.github`, dan `workflows`, dan het bestand `build.yml`.
+2. Tik op het menu **⋯** rechtsboven bij het bestand, dan op **Edit file… In place** (op een computer: klik op het potlood).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Menu van het bestand](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Tik helemaal aan het einde van de tekst en voeg een lege regel toe (Enter). Tik bovenaan op **Commit changes…**.
 
    ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. Tik nog een keer op **Commit changes**.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. Open opnieuw het tabblad **Actions**: **Build AAPS** staat nu in de lijst met workflows (op een telefoon open je de lijst met het pictogram links van **All workflows**). Tik erop, en dan op **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![Lijst met workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### De build is mislukt (rood kruis)
 
 1. Tik op de instellingspagina op **Mijn builds openen** en tik op de build met het rode kruis.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Mislukte build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. De pagina van de build toont **Failure**, en welk deel mislukt is: **AAPS / Check** (de repository, het secret, de versie of de variant: er is niets gebouwd) of **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Pagina van de build: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Scrol naar beneden naar **Annotations**, met je vinger op de tekst, niet op het schema. De rode regels leggen het probleem uit: tik op **Show more** om de hele melding te lezen, en zoek die hieronder op.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
-- **"Secret KEYSTORE_SET is missing"**: do step 3 of the setup page.
+- **"Secret KEYSTORE_SET is missing"**: doe stap 3 van de instellingspagina.
 - **De build stopt met "This repository is PUBLIC"**: open in je repository **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private** en bouw opnieuw.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
-- **"Variant … is not supported"**: your workflow file is an older version. Replace it as explained in [Updating AAPS](#aaps-builder-updates).
+- **"Version … does not exist"**: je kunt alleen uitgebrachte versies van **AAPS** bouwen, de versies op de [pagina met tags](https://github.com/nightscout/AndroidAPS/tags) van nightscout/AndroidAPS, zoals `3.3.2.0`. Een naam van een branch, zoals `dev`, werkt niet. Gebruik `latest`, of typ een tag precies zoals in de lijst.
+- **"Variant … is not supported"**: je workflow-bestand is een oudere versie. Vervang het zoals uitgelegd in [AAPS bijwerken](#aaps-builder-updates).
 - **"The secret is too short"**, **"The secret is not a valid code"** of **"The secret does not contain a keystore"**: er is verkeerde tekst in het secret geplakt, vaak het woord `KEYSTORE_SET` zelf, of maar een deel van de code. Open in je repository **Settings** → **Secrets and variables** → **Actions**, bewerk `KEYSTORE_SET` en plak opnieuw de lange code van **Secret kopiëren** (doe eerst stap 2 van de instellingspagina opnieuw als je die gesloten hebt).
-- **"Keystore, password or alias is wrong"**: check your keystore's password and alias, then redo steps 2 and 3 of the setup page.
-- **"Google Drive access has expired or was revoked"**: redo [step 6](#aaps-builder-google-drive) and update the `GDRIVE_OAUTH2` secret.
-- **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Deel nooit de inhoud van je secrets.
+- **"Keystore, password or alias is wrong"**: controleer het wachtwoord en de alias van je keystore en doe dan stap 2 en 3 van de instellingspagina opnieuw.
+- **"Google Drive access has expired or was revoked"**: doe [stap 6](#aaps-builder-google-drive) opnieuw en werk het secret `GDRIVE_OAUTH2` bij.
+- **"Process completed with exit code 1" en een rode regel met alleen een link naar `services.gradle.org`**, na minder dan een minuut: de build kon Gradle niet downloaden, een hulpmiddel dat nodig is om de app te bouwen. De website van Gradle reageerde niet. Je repository en je instellingen zijn in orde. Wacht een half uur en [start de build dan opnieuw](#aaps-ci-rerun).
+- **Een andere fout**: [lees het log van de build](#aaps-ci-read-the-logs) en [start de build dan opnieuw](#aaps-ci-rerun). Mislukt de build weer op dezelfde manier, vraag dan om hulp en geef de naam van de mislukte stap en de foutregels. Deel nooit de inhoud van je secrets.
 
-### Step 5: the app
+### Stap 5: de app
 
-- **Geen link Download, of de GitHub-app ging open**: de GitHub-app kan geen builds downloaden. Open the build in Chrome as explained in [step 5](#aaps-builder-step5). Zo zorg je dat GitHub-links niet meer in de app openen: Android **Instellingen** → **Apps** → **GitHub** → **Standaard openen** → zet **Ondersteunde links openen** uit.
+- **Geen link Download, of de GitHub-app ging open**: de GitHub-app kan geen builds downloaden. Open de build in Chrome zoals uitgelegd in [stap 5](#aaps-builder-step5). Zo zorg je dat GitHub-links niet meer in de app openen: Android **Instellingen** → **Apps** → **GitHub** → **Standaard openen** → zet **Ondersteunde links openen** uit.
 
 ## AAPS-CI probleemoplossing
 
@@ -195,8 +195,8 @@ Tik op **Re-run jobs**. Je kunt ook zoals gewoonlijk een nieuwe build starten me
   - [Werk het secret `GDRIVE_OAUTH2` bij](#aaps-ci-update-secret) in je GitHub-repository met het nieuwe token en [start de build opnieuw](#aaps-ci-rerun).
 
 (aaps-ci-disable-software)=
-### Disable Software That May Interfere With OAuth Verification
-  - Disable any VPN or security app (firewall, antimalware,...) on the phone before trying to get the OAuth key.
+### Software uitschakelen die de OAuth-verificatie kan verstoren
+  - Schakel elke VPN- of beveiligingsapp (firewall, antimalware, ...) op de telefoon uit voordat je de OAuth-sleutel probeert te krijgen.
 
 (aaps-ci-actions-permission)=
 ### Instellingen voor GitHub Actions-rechten controleren
