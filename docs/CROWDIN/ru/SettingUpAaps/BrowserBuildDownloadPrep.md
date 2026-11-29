@@ -5,7 +5,7 @@
 ````{admonition} Note
 :class: note
 
-1. If you open this page from within an app (via a web view), the HTML file may not download. Вместо этого скопируйте адрес и откройте его в браузере:
+1. Если вы открываете эту страницу из приложения (через веб-просмотр), файл HTML может не загрузиться. Вместо этого скопируйте адрес и откройте его в браузере:
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/download/release-v1.1.2/aaps-ci-preparation.html
 ```
