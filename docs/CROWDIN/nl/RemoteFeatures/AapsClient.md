@@ -11,7 +11,7 @@
 
 ```{admonition} Which devices can run AAPSClient?
 :class: note
-From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. See the [table of downloads by device](#aapsclient-platforms).
+Vanaf **AAPS** versie 4 werkt **AAPSClient** op Android-telefoons en -tablets, op Wear OS-horloges en op computers (Windows, Mac en Linux). Voor een iPhone is er geen kant-en-klare download: je bouwt de app zelf. Zie de [tabel met downloads per apparaat](#aapsclient-platforms).
 ```
 
 ```{contents} Table of contents
@@ -36,38 +36,38 @@ Op dezelfde volgtelefoon kun je tot drie client-apps naast elkaar installeren, d
 (aapsclient-platforms)=
 ## De app downloaden
 
-All the ready-made files are in the *Assets* list of the latest release on [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (click *Assets* at the bottom of the release to expand it). In the table, *x.y.z* stands for the version number. Choose the file that matches your device:
+Alle kant-en-klare bestanden staan in de lijst *Assets* van de nieuwste release op [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (klik onderaan de release op *Assets* om de lijst te openen). In de tabel staat *x.y.z* voor het versienummer. Kies het bestand dat bij je apparaat past:
 
-| Device                  | File to download                    | Notities                                                                                                                                                                                     |
-| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Install it like the main app: see [Download and installation of AAPSClient](#RemoteControl_aapsclient) and [Transferring and installing](../SettingUpAaps/TransferringAndInstallingAaps.md). |
-| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Goes with the AAPSClient app on the phone. See [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md).                                                                                          |
-| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                                    |
-| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                                       |
-| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                                        |
-| iPhone                  | geen                                | There is no App Store version and no download. You build the app yourself, see [AAPSClient on an iPhone](#aapsclient-iphone).                                                                |
+| Apparaat                    | Bestand om te downloaden            | Notities                                                                                                                                                                                          |
+| --------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android-telefoon of -tablet | `app-aapsclient-release_x.y.z.apk`  | Installeer het net als de hoofdapp: zie [AAPSClient downloaden en installeren](#RemoteControl_aapsclient) en [AAPS overzetten en installeren](../SettingUpAaps/TransferringAndInstallingAaps.md). |
+| Wear OS-horloge             | `wear-aapsclient-release_x.y.z.apk` | Hoort bij de app AAPSClient op de telefoon. Zie [AAPS instellen op je Wear OS-horloge](../WearOS/WearOsSmartwatch.md).                                                                            |
+| Windows-computer            | `AAPSClient-x.y.z.msi`              | Open het bestand om te installeren.                                                                                                                                                               |
+| Mac                         | `AAPSClient-x.y.z.dmg`              | Zie de opmerking over macOS onder de tabel.                                                                                                                                                       |
+| Linux (Debian, Ubuntu)      | `aapsclient_x.y.z_amd64.deb`        | Installeer het met je pakketbeheerder.                                                                                                                                                            |
+| iPhone                      | geen                                | Er is geen versie in de App Store en geen download. Je bouwt de app zelf, zie [AAPSClient op een iPhone](#aapsclient-iphone).                                                                     |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. It is a second client app that installs next to the first one, so one device can follow two people (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** is not in the release assets: build it yourself ([build variants](#browserbuild-variant)).
+**Volg je twee personen?** Elk bestand hierboven bestaat ook als *aapsclient2* / *AAPSClient2*. Dat is een tweede client-app die naast de eerste wordt geïnstalleerd, zodat één apparaat twee personen kan volgen (zie [Over AAPSClient, AAPSClient2 en AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** staat niet bij de bestanden van de release: bouw die zelf ([bouwvarianten](#browserbuild-variant)).
 
-**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Leave them out.
+**Bestanden die je kunt negeren:** de *pumpcontrol*-bestanden (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) zijn geen client. Sla die over.
 
-**Mac: the first start.** The app is not notarized by Apple, so macOS blocks it the first time you open it. Click *Done*, then open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*.
+**Mac: de eerste keer starten.** De app is niet door Apple genotariseerd (gecontroleerd), daarom blokkeert macOS hem de eerste keer dat je hem opent. Klik op *Done* (Gereed), open dan *System Settings → Privacy & Security* (Systeeminstellingen → Privacy en beveiliging), scroll omlaag en klik op *Open Anyway* (Toch openen).
 
-**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. Set up **Nightscout** in the client, then on the master add the client with a **PIN** and type the 8-digit PIN in the client (**Pair with master**). See [Pairing with the master](#aapsclient-pairing-with-the-master).
+**Computer: zo maak je verbinding.** Een computer heeft geen camera, dus de QR-code kan niet worden gescand. Stel **Nightscout** in op de client. Voeg daarna op de master de client toe met een **PIN** en typ de PIN van 8 cijfers in op de client (**Koppel met master**). Zie [Koppelen met de master](#aapsclient-pairing-with-the-master).
 
-**Same version everywhere.** The master and all its clients must run the same **AAPS** version. When you update the master, update the clients too.
+**Overal dezelfde versie.** De master en al zijn clients moeten dezelfde **AAPS**-versie draaien. Werk je de master bij, werk dan ook de clients bij.
 
 (aapsclient-iphone)=
-### AAPSClient on an iPhone
+### AAPSClient op een iPhone
 
-There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
+Er is geen **AAPSClient** in de App Store en geen kant-en-klaar bestand om te downloaden, dus je bouwt de app zelf:
 
-- You need a Mac with **Xcode** and an Apple developer account.
-- The project is the `ios` folder of the [AndroidAPS repository on GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
-- A build for a real iPhone is signed with your own Apple developer team. A build for the iPhone simulator does not need one.
-- There is no step-by-step guide yet. This page will be updated when there is one.
+- Je hebt een Mac met **Xcode** en een Apple-ontwikkelaarsaccount nodig.
+- Het project is de map `ios` in de [AndroidAPS-repository op GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
+- Een build voor een echte iPhone wordt ondertekend met je eigen Apple-ontwikkelaarsteam. Een build voor de iPhone-simulator heeft dat niet nodig.
+- Er is nog geen stap-voor-stap handleiding. Deze pagina wordt bijgewerkt zodra die er is.
 
-The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
+De iPhone-versie koppelt met de master net als de andere versies. Anders dan de computerversies kan de iPhone de QR-code van de master scannen met zijn camera.
 
 ## Eerste start: een kortere Setup Wizard
 
@@ -75,11 +75,11 @@ Bij de eerste start doorloopt **AAPSClient** dezelfde **Setup Wizard** die je ke
 
 1. **Welkom**, **licentieovereenkomst**, **Machtigingen** en **Hoofdwachtwoord**: hetzelfde als in de hoofdapp, zie de [Setup Wizard van AAPS](../SettingUpAaps/SetupWizard.md).
 2. De client vraagt **niet** naar de **eenheden** of de **LAAG/HOOG grens**: die neemt hij over van de AAPS-telefoon zodra hij met Nightscout verbonden is. Je kunt ze later zien in **Instellingen**, waar een klein **telefoonicoon** laat zien dat ze [gesynchroniseerd zijn met de AAPS-telefoon](#client-master-config-prefs). Je kunt ze alleen bewerken als de master bereikbaar is.
-3. **Instellen vanaf de master**: open op de master **Beheren → Geautoriseerde clients**, voeg deze telefoon toe met een **QR-code** en tik hier op **Scan de QR-code**. Eén scan stelt Nightscout in met een eigen token voor deze telefoon en, met een code die koppelt, koppelt hij ook de telefoon. De telefoon neemt ook de naam over waarmee hij op de master is toegevoegd, als naam van dit exemplaar (letters met accenten worden gewone letters, "Miloš" wordt "Milos"). **Na de scan is het instellen klaar**: de wizard sluit, omdat de volgende stappen alleen zouden laten zien wat de code al heeft gedaan. Heb je geen QR-code? Sla deze stap dan over. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
+3. **Instellen vanaf de master**: open op de master **Beheren → Geautoriseerde clients**, voeg deze telefoon toe met een **QR-code** en tik hier op **Scan de QR-code**. Eén scan stelt Nightscout in met een eigen token voor deze telefoon en, met een code die koppelt, koppelt hij ook de telefoon. De telefoon neemt ook de naam over waarmee hij op de master is toegevoegd, als naam van dit exemplaar (letters met accenten worden gewone letters, "Miloš" wordt "Milos"). **Na de scan is het instellen klaar**: de wizard sluit, omdat de volgende stappen alleen zouden laten zien wat de code al heeft gedaan. Heb je geen QR-code? Sla deze stap dan over. (Niet op een computer: die heeft geen camera, zie [De app downloaden](#aapsclient-platforms).)
 
    ![De stap Instellen vanaf de master met de knop Scan de QR-code](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Communicatie**: de lijst met plugins toont alleen wat een volger nodig heeft (NSClientV3, xDrip+, Wear, Externe Companion Apps, Garmin). Heb je geen QR-code gescand? Zet dan **NSClientV3** aan en vul **dezelfde Nightscout URL** in als op de AAPS-telefoon, plus een toegangstoken, met **websockets** aan, precies zoals beschreven in [Synchronisatie](#RemoteControl_aapsclient). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+4. **Communicatie**: de lijst met plugins toont alleen wat een volger nodig heeft (NSClientV3, xDrip+, Wear, Externe Companion Apps, Garmin). Heb je geen QR-code gescand? Zet dan **NSClientV3** aan en vul **dezelfde Nightscout URL** in als op de AAPS-telefoon, plus een toegangstoken, met **websockets** aan, precies zoals beschreven in [Synchronisatie](#RemoteControl_aapsclient). Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons.
 
    ![De stap Communicatie op de client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
