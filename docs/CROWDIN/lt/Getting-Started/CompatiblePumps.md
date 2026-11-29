@@ -1,6 +1,6 @@
-# Compatible Pumps
+# Suderinamos pompos
 
-AAPS works with a number of insulin pumps. The following list shows the currently supported devices. Skliaustuose nurodyta, ar AAPS su pompa ryšį palaiko per telefono Bluetooth funkciją, ar jam reikia RileyLink suderinamo įrenginio.
+AAPS veikia su kelių modelių insulino pompomis. Toliau pateiktame sąraše nurodyti šiuo metu palaikomi įrenginiai. Skliaustuose nurodyta, ar AAPS su pompa ryšį palaiko per telefono Bluetooth funkciją, ar jam reikia RileyLink suderinamo įrenginio.
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -39,15 +39,15 @@ AAPS works with a number of insulin pumps. The following list shows the currentl
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; tvarkyklė kuriama, tik testinės versijos)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) (reikia [papildomo ryšio įrenginio](#CompatiblePumps-additional-communication-device))
 
-## My pump is not listed
+## Mano pompos sąraše nėra
 
 Kitų pompų, kurios ateityje galėtų veikti su AAPS, būsena aprašyta puslapyje [Ateities (galimos) pompų tvarkyklės](../CompatiblePumps/Future-possible-Pump-Drivers.md).
 
 (CompatiblePumps-additional-communication-device)=
-## Additional communication device
+## Papildomas ryšio įrenginys
 
 Jei papildomas ryšio įrenginys nenurodytas, insulino pompa su **AAPS** susisiekia per integruotą Android Bluetooth dalį. Papildomo įrenginio, kuris verstų ryšio protokolą, nereikia.
 
