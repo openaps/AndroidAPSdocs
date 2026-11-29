@@ -1,85 +1,85 @@
 # Configurare AAPS sul tuo orologio Wear OS
 
-The instructions below apply to the **AAPS Wear** apk that you need to build. If you haven’t built it yet, see the linked guide [here](../WearOS/BuildingAapsWearOS.md). When building, make sure to use the same keystore file that you used for the phone **AAPS** apk.
+Le istruzioni qui sotto valgono per l'apk **AAPS Wear** che devi creare. Se non l'hai ancora creato, vedi la guida [qui](../WearOS/BuildingAapsWearOS.md). Quando lo crei, assicurati di usare lo stesso file keystore che hai usato per l'apk **AAPS** del telefono.
 
-You can also use some of the information for the **AAPSClient** and **PumpControl** **Wear** apk. Each **Wear** app will communicate with its matching phone app. Per esempio: l'app **AAPSClient Wear** può essere usata per mostrare i dati di **AAPSClient** e non quelli di **AAPS**. When several client flavors (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) are installed side by side, each one's tiles carry a small header in that flavor's accent colour so you can tell them apart while swiping.
+Puoi usare in parte queste informazioni anche per l'apk **Wear** di **AAPSClient** e di **PumpControl**. Ogni app **Wear** comunica con la corrispondente app del telefono. Per esempio: l'app **AAPSClient Wear** può essere usata per mostrare i dati di **AAPSClient** e non quelli di **AAPS**. Quando sono installati insieme più versioni del client (**AAPSClient**, **AAPSClient2**, **AAPSClient3**), i riquadri di ognuna hanno una piccola intestazione nel colore della versione, così le distingui mentre scorri.
 
 ## Versioni di Wear OS e compatibilità
 
 (wearos-watchface-changes)=
 
-### Wear OS watch face changes (impact on AAPS watchfaces)
+### Modifiche ai quadranti Wear OS (effetto sui quadranti AAPS)
 
 ```{admonition} Why newer Wear OS watches break AAPS watchfaces
 :class: warning
 
-In June 2025 Google [announced changes](https://android-developers.googleblog.com/2025/06/upcoming-changes-to-wear-os-watch-faces.html) that phase out the legacy watch face engine (the AndroidX / Wearable Support Library, or "WSL", engine) in favour of the newer declarative **Watch Face Format**. The **AAPS** custom watchfaces are built on the legacy engine, so the newer the Wear OS version, the more likely an AAPS watchface is to misbehave or stop working.
+A giugno 2025 Google ha [annunciato modifiche](https://android-developers.googleblog.com/2025/06/upcoming-changes-to-wear-os-watch-faces.html) che eliminano gradualmente il vecchio motore dei quadranti (quello basato su AndroidX / Wearable Support Library, o "WSL") a favore del nuovo formato dichiarativo **Watch Face Format**. I quadranti personalizzati di **AAPS** sono costruiti sul vecchio motore: più nuova è la versione di Wear OS, più è probabile che un quadrante AAPS funzioni male o smetta di funzionare.
 
-This affects the **watchfaces** specifically — AAPS **complications**, tiles and remote-control functions are not impacted. It is also why **a firmware/system update on a Wear OS watch can break AAPS watchfaces**, and a watch cannot be rolled back to an older Wear OS version afterwards. If your AAPS watchface currently works, **disable automatic watch updates**.
+Questo riguarda in particolare i **quadranti**: le **complicazioni** di AAPS, i riquadri (tile) e le funzioni di controllo remoto non sono interessati. È anche il motivo per cui **un aggiornamento del firmware/sistema di un orologio Wear OS può rompere i quadranti AAPS**, e poi non si può tornare a una versione precedente di Wear OS. Se il tuo quadrante AAPS funziona ora, **disattiva gli aggiornamenti automatici dell'orologio**.
 ```
 
-The table below summarises how Google's change affects the AAPS (legacy-engine) watchfaces by Wear OS version:
+La tabella qui sotto riassume come la modifica di Google influisce sui quadranti AAPS (vecchio motore) in base alla versione di Wear OS:
 
-| Versione di Wear OS     | Android di base | Livello API | Impact on AAPS (legacy) watchfaces                                                                                                                                                          |
-| ----------------------- | --------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16      | 36          | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, or the AAPS V4 complications watchface |
-| Wear OS 5               | Android 14      | 34          | **Grave** — la modalità attiva (interattiva) spesso non funziona, le complicazioni si bloccano, le animazioni si fermano                                                                    |
-| Wear OS 4               | Android 13      | 33          | **Moderate** — throttling, missed updates, partial failures                                                                                                                                 |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11      | 30          | **Basso** — il vecchio motore è ancora supportato                                                                                                                                           |
+| Versione di Wear OS     | Android di base | Livello API | Effetto sui quadranti AAPS (vecchi)                                                                                                                                                                                |
+| ----------------------- | --------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Wear OS 6               | Android 16      | 36          | **I vecchi quadranti non sono più disponibili** — AAPS installa invece un [quadrante Watch Face Format](#wearos-aaps-v4-watchface): il tuo quadrante personalizzato, oppure il quadrante con complicazioni AAPS V4 |
+| Wear OS 5               | Android 14      | 34          | **Grave** — la modalità attiva (interattiva) spesso non funziona, le complicazioni si bloccano, le animazioni si fermano                                                                                           |
+| Wear OS 4               | Android 13      | 33          | **Moderato** — rallentamenti, aggiornamenti persi, guasti parziali                                                                                                                                                 |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11      | 30          | **Basso** — il vecchio motore è ancora supportato                                                                                                                                                                  |
 
-If your watch runs a version where AAPS watchfaces are unreliable, you can instead display AAPS data through **complications** on a compatible watchface, or use [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) with a complication, fed by the [External Companion Apps](#external-companion-apps) plugin of **AAPS**. On **Wear OS 6 and newer**, AAPS installs a replacement watchface built in the new format — see below.
+Se sul tuo orologio i quadranti AAPS non sono affidabili, puoi invece mostrare i dati di AAPS con le **complicazioni** di un quadrante compatibile, oppure usare [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) con una complicazione, alimentato dal plugin [App companion esterne](#external-companion-apps) di **AAPS**. Con **Wear OS 6 e successivi**, AAPS installa un quadrante sostitutivo costruito nel nuovo formato — vedi sotto.
 
 (wearos-aaps-v4-watchface)=
 
-### Wear OS 6 and newer — the watchface AAPS installs
+### Wear OS 6 e successivi — il quadrante che installa AAPS
 
-Watches running **Wear OS 6 or newer** cannot run the classic AAPS watchfaces as watchfaces. For these watches the AAPS watch app brings two watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which of the two is on the watch:
+Gli orologi con **Wear OS 6 o successivo** non possono usare i quadranti AAPS classici come quadranti. Per questi orologi l'app AAPS dell'orologio include due quadranti costruiti nel nuovo **Watch Face Format** di Google. Wear OS permette a un'app di installare solo **un** quadrante, quindi scegli tu quale dei due mettere sull'orologio:
 
-- **Custom watchface** (default): shows the custom watchface you loaded from the phone with **Load Watchface** (see [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface)). The watch draws your design as a picture, so every existing custom watchface works. The complication slots a custom watchface may define are **not available** in this picture, because Wear OS only delivers complication data to a real watchface. Long-press the face to reach its one setting: whether the always-on display shows a plain clock or your own design, dimmed.
-- **Complications watchface** (the **AAPS V4** watchface): its **seven complication slots** come **preconfigured with AAPS data**: BG value, IOB, COB, the [BG Graph complication](#Watchfaces-complications), basal rate / temp target, and the **Running Mode** icon in the top-left slot (tap it to change the loop mode from the watch). Tocca l'ora in alto per aprire l'app sveglia dell'orologio. You can change what each slot shows in the watch face editor.
+- **Watchface personalizzata** (predefinita): mostra il quadrante personalizzato che hai caricato dal telefono con **Carica watchface** (vedi [Passare a un quadrante AAPS](#WearOS_changing-to-AAPS-watchface)). L'orologio disegna il tuo design come un'immagine, quindi funzionano tutti i quadranti personalizzati esistenti. Gli slot di complicazione che un quadrante personalizzato può definire **non sono disponibili** in questa immagine, perché Wear OS invia i dati delle complicazioni solo a un vero quadrante. Tieni premuto il quadrante per aprire la sua unica impostazione: se lo schermo sempre attivo mostra un semplice orologio o il tuo design, attenuato.
+- **Watchface con complicazioni** (il quadrante **AAPS V4**): i suoi **sette slot di complicazione** sono **già configurati con i dati di AAPS**: valore BG, IOB, COB, la [complicazione Grafico BG](#Watchfaces-complications), velocità basale / target temporaneo e l'icona **Modalità di esecuzione** nello slot in alto a sinistra (toccala per cambiare la modalità del loop dall'orologio). Tocca l'ora in alto per aprire l'app sveglia dell'orologio. Puoi cambiare cosa mostra ogni slot nell'editor del quadrante.
 
-You choose on the phone: open the **Wear** plugin and, under **Watchface installed on watch**, select one of the two. This card is only shown while a Wear OS 6 or newer watch is connected. **AAPS** asks you to confirm, because the watch replaces its face immediately. Switching away from the **Complications watchface** also resets the complications you changed in the watch face editor back to the defaults, and the confirmation says so. While the **Complications watchface** is selected, the custom watchface buttons are hidden and a preview of the face is shown instead. Se carichi una watchface personalizzata mentre è selezionata la **Watchface con complicazioni**, **AAPS** ti ricorda di passare a **Watchface personalizzata** per vederla sull'orologio.
+La scelta si fa sul telefono: apri il plugin **Smartwatch** e, sotto **Watchface installata sull'orologio**, seleziona uno dei due. Questa scheda compare solo quando è connesso un orologio con Wear OS 6 o successivo. **AAPS** ti chiede conferma, perché l'orologio sostituisce subito il suo quadrante. Passare dalla **Watchface con complicazioni** a un'altra reimposta anche ai valori predefiniti le complicazioni che avevi cambiato nell'editor del quadrante, e la conferma te lo dice. Quando è selezionata la **Watchface con complicazioni**, i pulsanti della watchface personalizzata sono nascosti e al loro posto compare un'anteprima del quadrante. Se carichi una watchface personalizzata mentre è selezionata la **Watchface con complicazioni**, **AAPS** ti ricorda di passare a **Watchface personalizzata** per vederla sull'orologio.
 
-- The selected watchface is **installed and activated automatically** the first time the AAPS watch app runs on such a watch, and it is **updated automatically** together with the watch app.
-- If you removed the watchface, an **Install watchface** entry appears at the bottom of the watch's AAPS **main menu** — tap it to reinstall.
+- Il quadrante selezionato viene **installato e attivato automaticamente** la prima volta che l'app AAPS dell'orologio gira su un orologio di questo tipo, e viene **aggiornato automaticamente** insieme all'app dell'orologio.
+- Se hai rimosso il quadrante, in fondo al **menu principale** di AAPS sull'orologio compare la voce **Installa watchface**: toccala per reinstallarlo.
 
-While a watch running Wear OS 5 or older is connected, the **Watchface installed on watch** card is not shown at all (the mechanism it relies on requires Wear OS 6); the classic watchfaces run there as before.
+Quando è connesso un orologio con Wear OS 5 o precedente, la scheda **Watchface installata sull'orologio** non compare affatto (il meccanismo su cui si basa richiede Wear OS 6); i quadranti classici funzionano come prima.
 
 (wearos-complications-watchface-setup)=
 
-### Complications watchface — recommended setup
+### Watchface con complicazioni — configurazione consigliata
 
-The **Complications watchface** has seven complication slots. Long-press the watchface, tap **Customize**, and pick a data source for each slot. The slots are numbered as in the watch face editor: **1** left, **2** centre, **3** right, **4** the graph, **5** bottom, **6** top-left and **7** top-right.
+La **Watchface con complicazioni** ha sette slot di complicazione. Tieni premuto il quadrante, tocca **Personalizza** e scegli una sorgente di dati per ogni slot. Gli slot sono numerati come nell'editor del quadrante: **1** sinistra, **2** centro, **3** destra, **4** il grafico, **5** in basso, **6** in alto a sinistra e **7** in alto a destra.
 
 | Configurazione predefinita                                                                                       | Configurazione alternativa                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | ![Watchface con complicazioni, configurazione predefinita](../images/wearos/complications_watchface_default.png) | ![Watchface con complicazioni, configurazione alternativa](../images/wearos/complications_watchface_alternative.png) |
 
-| Slot | Posizione          | Predefinita                                                         | Alternativa                           |
-| ---- | ------------------ | ------------------------------------------------------------------- | ------------------------------------- |
-| 1    | Sinistra           | Icona IoB                                                           | CoB & IoB                             |
-| 2    | Centro             | Glicemia                                                            | Glicemia                              |
-| 3    | Destra             | Icona CoB                                                           | BR & Target                           |
-| 4    | Grafico            | Grafico BG                                                          | Grafico BG                            |
-| 5    | In basso           | BR & Target                                                         | Batteria uploader/telefono            |
-| 6    | In alto a sinistra | Modalità esecuzione                                                 | Modalità esecuzione                   |
-| 7    | In alto a destra   | Uploader/Phone Battery, or an app shortcut to **AAPS Snooze Alert** | App shortcut to **AAPS Snooze Alert** |
+| Slot | Posizione          | Predefinita                                                                          | Alternativa                                   |
+| ---- | ------------------ | ------------------------------------------------------------------------------------ | --------------------------------------------- |
+| 1    | Sinistra           | Icona IoB                                                                            | CoB e IoB                                     |
+| 2    | Centro             | Glicemia                                                                             | Glicemia                                      |
+| 3    | Destra             | Icona CoB                                                                            | Basale e Target                               |
+| 4    | Grafico            | Grafico BG                                                                           | Grafico BG                                    |
+| 5    | In basso           | Basale e Target                                                                      | Batteria uploader/telefono                    |
+| 6    | In alto a sinistra | Modalità esecuzione                                                                  | Modalità esecuzione                           |
+| 7    | In alto a destra   | Batteria uploader/telefono, oppure una scorciatoia all'app **Posticipa avviso AAPS** | Scorciatoia all'app **Posticipa avviso AAPS** |
 
-La scorciatoia **Posticipa avviso AAPS** si sceglie tra le complicazioni **Scorciatoia app** dell'orologio. Tapping it snoozes the alarm that is sounding on the phone.
+La scorciatoia **Posticipa avviso AAPS** si sceglie tra le complicazioni **Scorciatoia app** dell'orologio. Toccandola si posticipa l'allarme che sta suonando sul telefono.
 
 ```{tip}
-Turn on **Always-on display** on the watch (**Settings** > **Display**). The watchface then keeps showing your glucose when the wrist is down, instead of a blank or a plain clock.
+Attiva **Schermo sempre attivo** sull'orologio (**Impostazioni** > **Schermo**). Così il quadrante continua a mostrare la tua glicemia anche con il polso abbassato, invece di uno schermo vuoto o di un semplice orologio.
 ```
 
 ```{admonition} No complication data while the watch is locked
 :class: note
-If a **Lock type** is set under **Settings** > **Security and privacy**, the watch hides complication data while it is locked, and the watchface shows empty slots until you unlock it. To keep the data visible, turn off **Hide information** in the same menu.
+Se sotto **Impostazioni** > **Sicurezza e privacy** è impostato un **Tipo di blocco**, l'orologio nasconde i dati delle complicazioni quando è bloccato, e il quadrante mostra slot vuoti finché non lo sblocchi. Per tenere i dati visibili, disattiva **Nascondi informazioni** nello stesso menu.
 ```
 
 ### Wear OS 3
 
-Install the **AAPS Wear** apk using [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV), Easy Fire Tools (described below) or ADB.  
-No limitation in **AAPS Wear** operations.
+Installa l'apk **AAPS Wear** con [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV), Easy Fire Tools (descritto sotto) oppure ADB.  
+Nessuna limitazione nel funzionamento di **AAPS Wear**.
 
 (BuildingAapsWearOs-WearOS5)=
 
@@ -87,107 +87,107 @@ No limitation in **AAPS Wear** operations.
 
 Esempio: Galaxy Watch 4, 5, 6, 7 e Ultra o Pixel Watch che **non** sono ancora stati aggiornati a Wear OS 6. Controlla la versione in **Impostazioni** > **Informazioni sull'orologio** > **Software**.
 
-Installa l'apk **AAPS Wear** con [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) (per Wear OS 5 segui [questo video](https://www.youtube.com/watch?v=yef_qGvcCnk)). All **AAPS Wear** functions work, but the classic **AAPS** watchfaces are limited as described in the table above: throttled on Wear OS 4, often failing on Wear OS 5.
+Installa l'apk **AAPS Wear** con [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) (per Wear OS 5 segui [questo video](https://www.youtube.com/watch?v=yef_qGvcCnk)). Tutte le funzioni di **AAPS Wear** funzionano, ma i quadranti **AAPS** classici sono limitati come descritto nella tabella sopra: rallentati con Wear OS 4, spesso non funzionanti con Wear OS 5.
 
 ```{admonition} Wear OS 5
 :class: warning
-On Wear OS 5 the AAPS watchface has to be selected with Wear Installer 2 right after installing the Wear app: the installer offers the **AAPS (Custom)** watchface at the end of the installation. If you accidentally switch to another watchface, repeat the installation. Changing the watchface settings (Dark, Matching divider, etc.) may not be possible.
+Con Wear OS 5 il quadrante AAPS va selezionato con Wear Installer 2 subito dopo aver installato l'app Wear: alla fine dell'installazione l'installer offre il quadrante **AAPS (Personalizzato)**. Se per sbaglio passi a un altro quadrante, ripeti l'installazione. Potrebbe non essere possibile cambiare le impostazioni del quadrante (Scuro, Divisore abbinato, ecc.).
 
-If the classic watchface currently works for you, **disable automatic watch updates**: the next firmware update is likely to break it. If you update to Wear OS 6 anyway, read the section above: **AAPS** then installs its own watchface in the new format.
+Se il quadrante classico ora funziona per te, **disattiva gli aggiornamenti automatici dell'orologio**: il prossimo aggiornamento del firmware probabilmente lo romperà. Se aggiorni comunque a Wear OS 6, leggi la sezione sopra: **AAPS** installa allora un suo quadrante nel nuovo formato.
 ```
 
-If the watchface is too unreliable, consider [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) with a complication instead. It needs the [External Companion Apps](#external-companion-apps) plugin enabled in **AAPS**.
+Se il quadrante è troppo poco affidabile, valuta invece [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) con una complicazione. Richiede il plugin [App companion esterne](#external-companion-apps) abilitato in **AAPS**.
 
-### Wear OS 6 and newer
+### Wear OS 6 e successivi
 
 Esempio: Galaxy Watch 4 e successivi con One UI 8 Watch, Pixel Watch dopo l'aggiornamento del 2025. La maggior parte degli orologi Galaxy e Pixel ha ricevuto questo aggiornamento.
 
-Installa l'apk **AAPS Wear** con [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV). The classic watchfaces are not available; **AAPS** installs the watchface selected on the phone automatically, see [the watchface AAPS installs](#wearos-aaps-v4-watchface). No limitation in **AAPS Wear** operations.
+Installa l'apk **AAPS Wear** con [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV). I quadranti classici non sono disponibili; **AAPS** installa in automatico il quadrante selezionato sul telefono, vedi [il quadrante che installa AAPS](#wearos-aaps-v4-watchface). Nessuna limitazione nel funzionamento di **AAPS Wear**.
 
 ## Come configurare uno smartwatch Samsung Galaxy Watch 4 con **AAPS**
 
-This section assumes you are totally new to Smartwatches, and gives you basic orientation of a popular watch, the **Galaxy Watch 4**, followed by a step-by-step guide to setup **AAPS** on the watch.
+Questa sezione parte dal presupposto che tu non abbia mai usato uno smartwatch. Ti dà un orientamento di base su un orologio molto diffuso, il **Galaxy Watch 4**, e poi una guida passo passo per configurare **AAPS** sull'orologio.
 
-_This guide was written for a Galaxy Watch running Wear OS 3._ On Wear OS 4 and later the watch asks for a **pairing code** when a phone or computer connects over ADB. Wear Installer 2 e la procedura da terminale [qui sotto](#BuildingAapsWearOs-WearOS5-TShoot) lo supportano entrambi.
+_Questa guida è stata scritta per un Galaxy Watch con Wear OS 3._ Con Wear OS 4 e successivi l'orologio chiede un **codice di accoppiamento** quando un telefono o un computer si connette via ADB. Wear Installer 2 e la procedura da terminale [qui sotto](#BuildingAapsWearOs-WearOS5-TShoot) lo supportano entrambi.
 
-Here are basic setup guides for the [Galaxy Watch 5](https://www.youtube.com/watch?v=Y5upzOIxwTU) and [Galaxy Watch 6](https://www.youtube.com/watch?v=D6bq20KzPW0)
+Qui trovi guide di base per la configurazione del [Galaxy Watch 5](https://www.youtube.com/watch?v=Y5upzOIxwTU) e del [Galaxy Watch 6](https://www.youtube.com/watch?v=D6bq20KzPW0)
 
-## Basic smartwatch familiarity
+## Per iniziare con lo smartwatch
 
 Dopo la configurazione di base dell'orologio come nel video sopra, apri il Play Store sul telefono e scarica queste app: "Galaxy Wearable", “Samsung” e “Easy Fire tools” oppure "Wear Installer 2".
 
-There are plenty of 3rd party YouTube videos which will help you with getting familiar with your new smartwatch, for example:
+Ci sono molti video di terze parti su YouTube che ti aiutano a prendere confidenza con il tuo nuovo smartwatch, per esempio:
 
 [https://www.youtube.com/watch?v=tSVkqWNmO2c](https://www.youtube.com/watch?v=tSVkqWNmO2c)
 
-The app “Galaxy Wearable” also has an instruction manual section in it. Open galaxy wearable on the phone, search for the watch, attempt to pair the watch with the phone. A seconda della versione, potrebbe chiederti di installare dal Play Store un'altra app, “galaxy watch 4 plugin” (il download richiede un po' di tempo). Install this on the phone, and then attempt to pair the watch and phone again in the wearable app. Go through a series of menus and tick various preferences.
+Anche l'app “Galaxy Wearable” ha una sezione con il manuale di istruzioni. Apri Galaxy Wearable sul telefono, cerca l'orologio e prova ad accoppiare l'orologio con il telefono. A seconda della versione, potrebbe chiederti di installare dal Play Store un'altra app, “galaxy watch 4 plugin” (il download richiede un po' di tempo). Installala sul telefono, poi prova di nuovo ad accoppiare orologio e telefono nell'app Wearable. Passa attraverso una serie di menu e seleziona le varie preferenze.
 
-## Setting up a Samsung account
+## Creare un account Samsung
 
-You need to make sure that the email account you use to set up the Samsung account has a date-of-birth such that the user is age 13+, as otherwise the Samsung permissions are really difficult to approve. If you have given your child under 13 a Gmail account and are using that email address, you cannot simply change it to an adult account. One way around this is to modify the current date-of-birth to make the current age 12 years and 364 days old. The following day, the account will be converted to an adult account, and you can progress with the setup of the Samsung account.
+Devi assicurarti che l'account email che usi per creare l'account Samsung abbia una data di nascita che indichi un utente di almeno 13 anni, altrimenti è davvero difficile approvare le autorizzazioni Samsung. Se hai dato a tuo figlio sotto i 13 anni un account Gmail e usi quell'indirizzo email, non puoi semplicemente trasformarlo in un account per adulti. Una soluzione è modificare la data di nascita attuale in modo che l'età risulti di 12 anni e 364 giorni. Il giorno dopo l'account sarà convertito in un account per adulti e potrai continuare con la configurazione dell'account Samsung.
 
 (remote-control-transferring-the-aaps-wear-app-onto-your-aaps-phone)=
 
-## Transferring the **AAPS** Wear app onto your **AAPS** phone
+## Trasferire l'app **AAPS** Wear sul telefono con **AAPS**
 
-Loading the Wear.apk from Android Studio to your phone can be done either by:
+Puoi caricare Wear.apk da Android Studio al telefono in uno di questi modi:
 
-a)  using a USB cable to put the **AAPS** wear apk file onto the phone, and then “side-load” it to the watch. Transfer Wear.apk to the phone via USB into the downloads folder; or
+a)  usando un cavo USB per copiare il file apk wear di **AAPS** sul telefono, e poi installarlo sull'orologio con il “side-load”. Trasferisci Wear.apk al telefono via USB nella cartella Download; oppure
 
-b)  cut and paste Wear.apk from Android Studio onto your Gdrive.
+b)  copia e incolla Wear.apk da Android Studio nel tuo Google Drive.
 
 
-To side-load AAPS onto the watch You can use either: 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge (ADB) Here we recommend Wear Installer 2, because the instructions and process in the video are so clear and well-explained. If Wear Installer 2 does not work for you, try Easy Fire Tools or ADB, both described below.
+Per installare AAPS sull'orologio con il side-load puoi usare: 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge (ADB) Qui consigliamo Wear Installer 2, perché le istruzioni e la procedura nel video sono molto chiare e ben spiegate. Se Wear Installer 2 non funziona per te, prova Easy Fire Tools o ADB, entrambi descritti sotto.
 
-### Using Wear Installer 2 to side-load **AAPS** Wear from the phone onto the watch
+### Usare Wear Installer 2 per installare **AAPS** Wear dal telefono all'orologio con il side-load
 
  ![Icona dell'app Wear Installer 2](../images/wearos/wear_installer2_icon.png)
 
-Wear Installer 2, developed by [Malcolm Bryant](https://www.youtube.com/@Freepoc) can be downloaded from Google Play onto your phone and can be used to side-load the AAPS wear app onto the watch. The app includes a handy ‘how to sideload’ [video.](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV)
+Wear Installer 2, sviluppato da [Malcolm Bryant](https://www.youtube.com/@Freepoc), si scarica da Google Play sul telefono e serve a installare l'app AAPS wear sull'orologio con il side-load. L'app include un utile [video](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) su come fare il side-load.
 
 ```{tip}
 Per gli orologi con Wear OS 5 segui [questo video](https://www.youtube.com/watch?v=yef_qGvcCnk).
-See troubleshooting tips [below](#BuildingAapsWearOs-WearOS5-TShoot).
+Vedi i consigli per risolvere i problemi [sotto](#BuildingAapsWearOs-WearOS5-TShoot).
 ```
 
-This provides all the necessary detail (best to open the video on a separate device so you can watch it while setting up the phone).
+Qui trovi tutti i dettagli necessari (conviene aprire il video su un altro dispositivo, così puoi guardarlo mentre configuri il telefono).
 
-As mentioned in the video, once complete, switch ADB debugging off on the watch, to avoid draining the smartwatch battery.
+Come spiegato nel video, quando hai finito disattiva il debug ADB sull'orologio, per non scaricare la batteria dello smartwatch.
 
 In alternativa, ma non per Wear OS 5, puoi:
 
-### Use Easy Fire tools to side-load the **AAPS** wear on the watch
+### Usare Easy Fire tools per installare **AAPS** wear sull'orologio con il side-load
 
 1)   Scarica _[Easy Fire Tools](https://play.google.com/store/apps/details?id=de.agondev.easyfiretools&hl=en)_ dal Play Store sul telefono
 
 ![immagine](../images/wearos/easyfire01.png)
 
-2)  Make yourself a developer in the watch (once set up and connected to phone):
+2)  Diventa sviluppatore sull'orologio (dopo averlo configurato e collegato al telefono):
 
-Go to **Settings** > **System** > **About** > **Versions** (the menu names vary between watch brands — on some watches it is **About watch** > **Software info** > **Software version**).
+Vai in **Impostazioni** > **Sistema** > **Informazioni** > **Versioni** (i nomi dei menu cambiano da marca a marca — su alcuni orologi è **Informazioni sull'orologio** > **Informazioni sul software** > **Versione software**).
 
 ![immagine](../images/wearos/easyfire02.png)
 
-Rapidly tap on **Build number** (or **Software version**) several times until a message tells you that you are now a developer.
+Tocca rapidamente **Numero build** (o **Versione software**) più volte, finché un messaggio ti dice che ora sei uno sviluppatore.
 
 ![immagine](../images/wearos/easyfire03.png)
 
-Go back to **Settings** > **System**: a new **Developer options** menu is now shown.
+Torna in **Impostazioni** > **Sistema**: ora compare un nuovo menu **Opzioni sviluppatore**.
 
-In **Developer options**, turn on **ADB debugging** and **Wireless debugging**, and confirm the prompts. Wireless debugging then shows the watch's **IP address & Port**, something like: **192.168.1.214** : 5555. Ti serve solo l'indirizzo IP (qui **192.168.1.214**), non il numero di porta dopo i due punti. Note that the IP address can change, for example every time you change to a new phone handset for AAPS.
+In **Opzioni sviluppatore** attiva **Debug ADB** e **Debug wireless**, e conferma le richieste. Il debug wireless mostra poi **indirizzo IP e porta** dell'orologio, qualcosa come: **192.168.1.214** : 5555. Ti serve solo l'indirizzo IP (qui **192.168.1.214**), non il numero di porta dopo i due punti. Nota che l'indirizzo IP può cambiare, per esempio ogni volta che cambi telefono per AAPS.
 
 ![immagine](../images/wearos/easyfire04.png)
 
-STEP 3)     Enter IP address _e.g._ **192.168.1.214** into Easy Fire tools on the phone (go into the left hamburger, settings and enter the IP address).
+PASSO 3)     Inserisci l'indirizzo IP, _ad es._ **192.168.1.214**, in Easy Fire tools sul telefono (apri il menu hamburger a sinistra, vai nelle impostazioni e inserisci l'indirizzo IP).
 
 ![immagine](../images/wearos/easyfire05.png)
 
-Then click the plug socket icon on the top right. It will turn green when connected.
+Poi tocca l'icona della presa in alto a destra. Diventerà verde quando è connesso.
 
 ![immagine](../images/wearos/easyfire06.png)
 
 
-STEP 4) Follow the instructions [here](https://wearablestouse.com/blog/2022/01/04/install-apps-apk-samsung-galaxy-watch-4/?utm_content=cmp-true) to side-load (i.e. transfer)  aaps-wear.apk onto the smartwatch using Easy Fire tools
+PASSO 4) Segui le istruzioni [qui](https://wearablestouse.com/blog/2022/01/04/install-apps-apk-samsung-galaxy-watch-4/?utm_content=cmp-true) per installare con il side-load (cioè trasferire) aaps-wear.apk sullo smartwatch usando Easy Fire tools
 
 
 ![immagine](../images/wearos/easyfire07.png)
@@ -196,29 +196,29 @@ STEP 4) Follow the instructions [here](https://wearablestouse.com/blog/2022/01/0
 (BuildingAapsWearOs-WearOS5-TShoot)=
 
 ### Usare il terminale
-Connect your smartwatch and computer to the same Wi-Fi network.
+Collega lo smartwatch e il computer alla stessa rete Wi-Fi.
 
 - Per installare ADB scaricalo da: https://developer.android.com/tools/releases/platform-tools
 - Apri un terminale.
-- Su Windows, crea una nuova cartella chiamata `adb` nel disco `C:`. Open the `platform-tools-latest-windows.zip` file you downloaded above. Copy all files inside `platform-tools` to `C:\adb` and open this folder with a command prompt (right click and Open in Terminal). Type the command below to set the path to the folder where ADB is located: `setx PATH "%PATH%;C:\adb"`
+- Su Windows, crea una nuova cartella chiamata `adb` nel disco `C:`. Apri il file `platform-tools-latest-windows.zip` che hai scaricato sopra. Copia tutti i file di `platform-tools` in `C:\adb` e apri questa cartella con un prompt dei comandi (clic destro e Apri nel Terminale). Scrivi il comando qui sotto per impostare il percorso della cartella dove si trova ADB: `setx PATH "%PATH%;C:\adb"`
 - Su Mac, invece di installarlo a mano, puoi usare homebrew: `brew install android-platform-tools`
 
 Sull'orologio:
-- Go to Settings → About watch → **Software Information**
-- Tap Software version 7 times until you see Developer mode enabled.
-- Vai in Impostazioni → Opzioni sviluppatore. Enable **ADB debugging**
-- Go to Settings → Developer options → Wireless debugging → **Pair new device**
+- Vai in Impostazioni → Informazioni sull'orologio → **Informazioni sul software**
+- Tocca 7 volte Versione software finché compare Modalità sviluppatore abilitata.
+- Vai in Impostazioni → Opzioni sviluppatore. Abilita **Debug ADB**
+- Vai in Impostazioni → Opzioni sviluppatore → Debug wireless → **Associa nuovo dispositivo**
 
-You will see a Wi-Fi pairing code and IP address and port appearing:
+Vedrai comparire un codice di accoppiamento Wi-Fi, un indirizzo IP e una porta:
 
-![Watch screen showing the Wi-Fi pairing code and IP address and port](../images/wearos/watch_wifi_pairing_code.png)
+![Schermo dell'orologio con il codice di accoppiamento Wi-Fi, l'indirizzo IP e la porta](../images/wearos/watch_wifi_pairing_code.png)
 
 - Nel terminale: `adb pair ipaddress:port` Ad es. `adb pair 10.10.1.125:36299`
-- You will be asked for the pairing code. Inseriscilo.
+- Ti verrà chiesto il codice di accoppiamento. Inseriscilo.
 - Vedrai una risposta:<br> `Successfully paired to 10.10.1.125:36299 [guid=adb-RXXXW20LMKJY-eh5zBj]`<br>
-- In the terminal type: <br>`adb devices`.<br> You should see something like:<br> `List of devices attached`<br> `10.10.1.125:36299  offline`<br> `adb-RFAW20LMKJY-eh5zBj._adb-tls-connect._tcp   device`<br>
+- Nel terminale scrivi: <br>`adb devices`.<br> Dovresti vedere qualcosa come:<br> `List of devices attached`<br> `10.10.1.125:36299  offline`<br> `adb-RFAW20LMKJY-eh5zBj._adb-tls-connect._tcp   device`<br>
 
-- Now go to the folder on your computer where the Wear apk is and type<br> `adb install wear-full.apk` <br>with wear-full.apk replaced by the name of your apk file.
+- Ora vai nella cartella del computer dove si trova l'apk Wear e scrivi<br> `adb install wear-full.apk` <br>sostituendo wear-full.apk con il nome del tuo file apk.
 - Vedrai:<br> `Performing Streamed Install`<br> `Success`
 
 
@@ -226,116 +226,116 @@ You will see a Wi-Fi pairing code and IP address and port appearing:
 
 ### Consigli generali per risolvere i problemi con Wear OS 5
 
-- Do not use Wi-Fi Tethering. That won't work.
-- You do not need to enable adb debugging on the phone (only on the watch). Disattiva il debug ADB sul telefono.
-- Make sure you are connecting to your local network where phone and watch can see each other (do not use your Wi-Fi guest network to connect).
-- Assicurati che orologio e telefono siano sulla stessa rete e sullo stesso dispositivo Wi-Fi. Especially Wi-Fi repeaters or access points may create problems.
-- Make sure to be near your main router, then restart both phone and watch.
+- Non usare la condivisione di connessione Wi-Fi (tethering). Non funzionerà.
+- Non serve abilitare il debug ADB sul telefono (solo sull'orologio). Disattiva il debug ADB sul telefono.
+- Assicurati di essere connesso alla tua rete locale, dove telefono e orologio possono vedersi (non usare la rete Wi-Fi ospiti).
+- Assicurati che orologio e telefono siano sulla stessa rete e sullo stesso dispositivo Wi-Fi. In particolare, ripetitori Wi-Fi e access point possono creare problemi.
+- Stai vicino al router principale, poi riavvia sia il telefono sia l'orologio.
 
 **Accoppiamento:**
 
 - Orologio: Debug wireless: annota l'indirizzo IP.
 - Wear Installer: inserisci l'IP nell'app Wear Installer.
-- Select Pair new, note the pairing code and port number displayed.
+- Seleziona Associa nuovo, annota il codice di accoppiamento e il numero di porta mostrati.
 - Wear Installer: inserisci il codice di accoppiamento + spazio + numero di porta.
-- Wear installer should report pairing was successful. If it does not, exit the Wear Installer, then try again.
+- Wear Installer dovrebbe segnalare che l'accoppiamento è riuscito. Se non succede, esci da Wear Installer e riprova.
 
-Once paired you should be able to install the AAPS wear apk:
+Dopo l'accoppiamento dovresti poter installare l'apk AAPS wear:
 
-- Exit/close, then restart Wear Installer.
-- On wireless debug, note the IP and Port number and make sure you check/enter the IP and port number in Wear Installer.
+- Esci/chiudi Wear Installer, poi riavvialo.
+- In Debug wireless annota IP e numero di porta, e controlla/inserisci IP e numero di porta in Wear Installer.
 - Nota: il numero di porta è diverso da quello usato per l'accoppiamento!
 
 ## Configurare la connessione tra l'orologio e il telefono da **AAPS**
 
-The final step is to configure **AAPS** on the phone to interact with **Wear.apk** on the watch. To do this, enable the Wear plugin:
+L'ultimo passo è configurare **AAPS** sul telefono perché comunichi con **Wear.apk** sull'orologio. Per farlo, abilita il plugin Smartwatch:
 
-* Go to the **AAPS** app on the phone
+* Vai nell'app **AAPS** sul telefono
 
 * Apri il **menu** (☰) in alto a sinistra e vai in **Configurazione** > **Comunicazione**
 
-* Tick the **Wear** box
+* Seleziona la casella **Smartwatch**
 
-![Configuration > Communication with Wear enabled](../images/v4/Configuration/configuration_communication_wear.png)
+![Configurazione > Comunicazione con Smartwatch attivata](../images/v4/Configuration/configuration_communication_wear.png)
 
-To bolus or take other actions from the watch, also turn on **Wear control** in [Settings > Wear](#preferences-wear).
+Per erogare un bolo o fare altre azioni dall'orologio, attiva anche **Controllo dello smartwatch** in [Impostazioni > Smartwatch](#preferences-wear).
 
-To change to a different **AAPS**  watchface, long-press the watchface on the home screen of the watch and tap **Customize**. Then swipe right until you get to all the **AAPS**  faces.
+Per passare a un altro quadrante di **AAPS**, tieni premuto il quadrante sulla schermata principale dell'orologio e tocca **Personalizza**. Poi scorri verso destra fino a vedere tutti i quadranti **AAPS**.
 
-If the **AAPS** Wear.apk has been successfully side-loaded onto the smartwatch, it will look like this:
-
-
-![Wear plugin showing the connected Galaxy Watch, and the AAPS app on the watch](../images/wearos/wear_apk_installed.png)
+Se Wear.apk di **AAPS** è stato installato correttamente sull'orologio con il side-load, avrà questo aspetto:
 
 
-For certain smart watches, like the Samsung Galaxy, 'Remote Connection' under Samsung Galaxy's Advanced Features must be switched **on** to use **Wear.apk** & **AAPS** remotely via Wi-Fi.
+![Il plugin Smartwatch con l'orologio Galaxy connesso, e l'app AAPS sull'orologio](../images/wearos/wear_apk_installed.png)
+
+
+Per alcuni smartwatch, come i Samsung Galaxy, per usare **Wear.apk** e **AAPS** da remoto via Wi-Fi bisogna **attivare** 'Connessione remota' nelle Funzioni avanzate di Samsung Galaxy.
 
 ![Galaxy Wearable, Funzioni avanzate, Connessione remota attivata](../images/wearos/galaxy_wearable_remote_connection.png)
 
 (wear-os-watch-phone-communication)=
 
-### Troubleshooting the **AAPS** watch- **AAPS** phone communication
+### Risolvere i problemi di comunicazione tra l'orologio con **AAPS** e il telefono con **AAPS**
 
-1.  If EasyFire tools does not connect or if you are receiving ‘authorisation failed’ > check IP address has been correctly entered.
-2.  Check that the smartwatch is connected to the internet (and not just connected to the phone via Bluetooth).
-3.  Check that the **AAPS** Phone and smartwatch are paired or linked in Samsung app.
-4.  It may also help to do a hard restart of Phone and smartwatch (meaning turning phone on and off)
-5.  Assuming you have managed to download the Wear.apk onto your phone but you are not receiving any BG data, _check_ that you have side-loaded the correct **AAPS** Wear apk onto the watch: the watch app of a browser build is the `aaps-wear-….apk` file, see [Building the Wear app](../WearOS/BuildingAapsWearOS.md). If the file you installed is any of the following: a) an **AAPSClient** Wear apk (while the phone runs **AAPS**); b) a `.aab` file; or c) a file with the word ‘debug’ in its name, you have not selected the correct Wear OS apk during the build.
+1.  Se EasyFire tools non si connette o ricevi ‘authorisation failed’ > controlla di aver inserito correttamente l'indirizzo IP.
+2.  Controlla che lo smartwatch sia connesso a internet (e non solo al telefono via Bluetooth).
+3.  Controlla che il telefono con **AAPS** e lo smartwatch siano accoppiati o collegati nell'app Samsung.
+4.  Può aiutare anche un riavvio completo di telefono e smartwatch (cioè spegnerli e riaccenderli)
+5.  Se sei riuscito a scaricare Wear.apk sul telefono ma non ricevi nessun dato BG, _controlla_ di aver installato sull'orologio con il side-load l'apk **AAPS** Wear giusto: l'app dell'orologio di una build da browser è il file `aaps-wear-….apk`, vedi [Creare AAPS per Wear OS](../WearOS/BuildingAapsWearOS.md). Se il file che hai installato è uno di questi: a) un apk Wear di **AAPSClient** (mentre il telefono usa **AAPS**); b) un file `.aab`; oppure c) un file con la parola ‘debug’ nel nome, durante la build non hai scelto l'apk Wear OS corretto.
 6.  Controlla che il router non isoli i dispositivi l'uno dall'altro.
 
-More troubleshooting tips can be found [here](https://freepoc.org/wear-installer-help-page/#:~:text=If%20you%20are%20having%20problems,your%20phone%20and%20your%20watch.)
+Altri consigli per risolvere i problemi si trovano [qui](https://freepoc.org/wear-installer-help-page/#:~:text=If%20you%20are%20having%20problems,your%20phone%20and%20your%20watch.)
 
 (WearOS_changing-to-AAPS-watchface)=
 
-## Changing to an AAPS Watchface on your WearOS watch
+## Passare a un quadrante AAPS sul tuo orologio Wear OS
 
-There are a number of watchfaces available in the standard build of the AAPS Wear OS APK build. Once you have installed the AAPS Wear APK on your watch, they will be available. Here are the steps for selecting one:
+Nella build standard dell'APK AAPS per Wear OS sono disponibili diversi quadranti. Dopo aver installato l'APK AAPS Wear sull'orologio, saranno disponibili. Ecco i passi per sceglierne uno:
 
-1. On your watch (assuming WearOS), long press on your current watchface to bring up the watchface selector screen and scroll all the way to the right until you see the "Add Watch Face" button and select it
+1. Sul tuo orologio (con Wear OS), tieni premuto il quadrante attuale per aprire la schermata di selezione dei quadranti, scorri fino in fondo a destra finché vedi il pulsante "Aggiungi quadrante" e selezionalo
 
-![Watchface selector with the Add watch face button](../images/wearos/watchface_add.png)
+![Selettore dei quadranti con il pulsante Aggiungi quadrante](../images/wearos/watchface_add.png)
 
-2. Scroll through the list until you find "AAPS (Custom)" (depending on the watch, the watch faces of installed apps are listed under a "Downloaded" section or grouped by app) and click the middle of the image to add it to your shortlist of current watchfaces. Don't worry about the current appearance of the "AAPS (Custom)" watchface, we will select your preferred skin in the next step.
+2. Scorri l'elenco finché trovi "AAPS (Personalizzato)" (a seconda dell'orologio, i quadranti delle app installate sono sotto una sezione "Scaricati" o raggruppati per app) e tocca il centro dell'immagine per aggiungerlo all'elenco dei quadranti attuali. Non preoccuparti dell'aspetto attuale del quadrante "AAPS (Personalizzato)": sceglieremo la tua skin preferita al passo successivo.
 
-![List of AAPS watchfaces, with AAPS (Custom)](../images/wearos/watchface_list_aaps.png)
+![Elenco dei quadranti AAPS, con AAPS (Personalizzato)](../images/wearos/watchface_list_aaps.png)
 
-3. Now open AAPS on your phone and open the Wear plugin: **Configuration** > **Communication** > **Wear** > **Open plugin** (tick **Wear** first if it is not enabled).
+3. Ora apri AAPS sul telefono e apri il plugin Smartwatch: **Configurazione** > **Comunicazione** > **Smartwatch** > **Apri plugin** (seleziona prima **Smartwatch** se non è abilitato).
 
-![Wear plugin with the Custom Watchface card](../images/wearos/wear_plugin_custom_watchface.png)
+![Il plugin Smartwatch con la scheda Watchface personalizzata](../images/wearos/wear_plugin_custom_watchface.png)
 
-4. Click on the "Load Watchface" button and select the watchface that you like
+4. Tocca il pulsante "Carica watchface" e seleziona il quadrante che ti piace
 
-![Select Custom Watchface list](../images/wearos/select_custom_watchface.png)
+![Elenco Seleziona watchface personalizzata](../images/wearos/select_custom_watchface.png)
 
-5. Check your watch, the "AAPS (Custom)" watchface should now be displaying the skin that you have selected. Give it a few seconds to refresh. The **Wear** screen on the phone now shows the name of the loaded watchface and a preview of it. **Infos Watchface** lists its details and the fields it contains, and **More watchfaces** opens the [exchange site](../ExchangeSiteCustomWatchfaces/index.md) where you can download other custom watchfaces. You may now customize the complications, etc. by long pressing the watchface and then pressing the "Customize" button on the watchface image.
+5. Controlla l'orologio: il quadrante "AAPS (Personalizzato)" dovrebbe mostrare la skin che hai scelto. Dagli qualche secondo per aggiornarsi. La schermata **Smartwatch** sul telefono ora mostra il nome della watchface caricata e un'anteprima. **Informazioni watchface** elenca i suoi dettagli e i campi che contiene, e **Più quadranti** apre il [sito di scambio per quadranti personalizzati](../ExchangeSiteCustomWatchfaces/index.md) dove puoi scaricare altri quadranti personalizzati. Ora puoi personalizzare le complicazioni ecc. tenendo premuto il quadrante e toccando il pulsante "Personalizza" sull'immagine del quadrante.
 
 ```{admonition} Complications on a custom watchface
 :class: note
-Custom watchfaces made with version 3.0 or newer of the custom watchface format can contain up to five complication slots, with their position and size defined by the watchface (**Complication layout**). On the watch, long-press the watchface, tap **Customize** and tap **Complication 1** to **Complication 5** to choose the data source shown in each slot. The same rows are listed in the watch's AAPS app under **Settings** > **AAPS(Custom)**; tapping one there opens the same picker. **Complication type priority** decides whether a slot prefers a value or gauge, text, or an icon when the data source offers several. A changed priority only applies the next time you pick a data source for that slot.
+Le watchface personalizzate create con la versione 3.0 o successiva del formato possono contenere fino a cinque slot di complicazione, con posizione e dimensione definite dalla watchface (**Layout di complicazioni**). Sull'orologio tieni premuto il quadrante, tocca **Personalizza** e tocca da **Complicazione 1** a **Complicazione 5** per scegliere la sorgente di dati mostrata in ogni slot. Le stesse righe sono elencate nell'app AAPS dell'orologio sotto **Impostazioni** > **AAPS(Personalizzato)**; toccandone una si apre lo stesso selettore. **Priorità tipo di complicazione** decide se uno slot preferisce un valore o indicatore, un testo o un'icona, quando la sorgente di dati ne offre diversi. Una priorità modificata vale solo la prossima volta che scegli una sorgente di dati per quello slot.
 
-These slots only work on watches running **Wear OS 5 or older**, where the custom watchface runs as a real watchface. On **Wear OS 6 and newer**, the custom watchface is shown as a picture without its complication slots, and steps 1 and 2 above are not needed: make sure **Custom watchface** is selected under **Watchface installed on watch** in the phone's **Wear** plugin (see [the watchface AAPS installs](#wearos-aaps-v4-watchface)).
+Questi slot funzionano solo su orologi con **Wear OS 5 o precedente**, dove il quadrante personalizzato gira come un vero quadrante. Con **Wear OS 6 e successivi** il quadrante personalizzato viene mostrato come un'immagine senza i suoi slot di complicazione, e i passi 1 e 2 sopra non servono: assicurati che sia selezionata **Watchface personalizzata** sotto **Watchface installata sull'orologio** nel plugin **Smartwatch** del telefono (vedi [il quadrante che installa AAPS](#wearos-aaps-v4-watchface)).
 ```
 
-## AAPSv2 watchface - Legend
+## Quadrante AAPSv2 - Legenda
 
-![Legend AAPSv2 watchface](../images/wearos/Watchface_Legend.png)
+![Legenda del quadrante AAPSv2](../images/wearos/Watchface_Legend.png)
 
 A - tempo dall'ultima esecuzione del loop
 
-B - CGM reading
+B - valore del CGM
 
-C - minutes since last CGM reading
+C - minuti dall'ultimo valore del CGM
 
-D - change compared to last CGM reading (in mmol or mg/dL)
+D - variazione rispetto all'ultimo valore del CGM (in mmol o mg/dL)
 
-E - average change CGM reading last 15 minutes
+E - variazione media del valore del CGM negli ultimi 15 minuti
 
 F - batteria del telefono
 
-G - basal rate (shown in U/h during standard rate and in % during TBR)
+G - velocità basale (in U/h con la basale standard e in % durante una TBR)
 
 H - BGI (blood glucose impact, effetto sulla glicemia) -> quanto la glicemia “dovrebbe” salire o scendere solo in base all'attività dell'insulina.
 
-I - carbs (carbs on board | e-carbs in the future)
+I - carboidrati (CHO attivi | eCarbs futuri)
 
 J - insulina attiva (da bolo | da basale)
