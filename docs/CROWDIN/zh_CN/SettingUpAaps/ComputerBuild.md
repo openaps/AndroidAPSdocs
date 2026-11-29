@@ -29,7 +29,7 @@
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                       | 已测试至 Quail 4                             | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                       | 已测试至 Quail 4                             | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                       | 已测试至 Quail 4                             | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                      | Latest                                   | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                      | 最新版本                                     | 9.8    | 21  |
 
 推荐版本是已内置适配的JVM版本。推荐版本同时也是构建**AAPS**的最低可用版本。若使用低于"推荐"的版本将**无法**完成构建。若选用其他版本，可能遭遇与JVM版本相关的兼容性问题。请参考[Android Studio问题排查指南](#troubleshooting_androidstudio-uncommitted-changes)解决。若您当前的Android Studio版本未在下表中列出，则需先升级至支持版本。
 
@@ -41,27 +41,27 @@ Gradle版本由源代码仓库锁定，在拉取/更新代码时将自动获取�
 <tbody>
   <tr>
     <th class="tg-baqh">操作系统 (仅限 64 位)</th>
-    <td class="tg-baqh">Windows 10 or higher</td>
-    <td class="tg-baqh">macOS 12 or higher</td>
-    <td class="tg-baqh">Any Linux distribution that supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 or later</td>
+    <td class="tg-baqh">Windows 10 或更高版本</td>
+    <td class="tg-baqh">macOS 12 或更高版本</td>
+    <td class="tg-baqh">任何支持 Gnome、KDE 或 Unity DE 的 Linux 发行版；&nbsp;&nbsp;GNU C 库（glibc）2.31 或更高版本</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">CPU（仅限64位）</th>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">virtualization support</a> (Intel VT-x or AMD-V) enabled in the BIOS</td>
-    <td class="tg-baqh">Apple Silicon (M1 or newer), or 6th generation Intel Core or newer (support for Intel Macs is being phased out)</td>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with virtualization support (Intel VT-x or AMD-V) enabled in the BIOS</td>
+    <td class="tg-baqh">2017 年或之后的 x86_64 CPU（Intel 第 8 代 Core i5、AMD Ryzen 或更新的型号），并且在 BIOS 中启用了<a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">虚拟化支持</a>（Intel VT-x 或 AMD-V）</td>
+    <td class="tg-baqh">Apple Silicon（M1 或更新的型号），或第 6 代 Intel Core 或更新的型号（对 Intel Mac 的支持正在逐步取消）</td>
+    <td class="tg-baqh">2017 年或之后的 x86_64 CPU（Intel 第 8 代 Core i5、AMD Ryzen 或更新的型号），并且在 BIOS 中启用了虚拟化支持（Intel VT-x 或 AMD-V）</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">内存（RAM）</th>
-    <td class="tg-baqh" colspan="3"><p align="center">16GB or more (8GB is the strict minimum for Android Studio alone, 32GB is recommended)</td>
+    <td class="tg-baqh" colspan="3"><p align="center">16GB 或以上（仅运行 Android Studio 最少需要 8GB，推荐 32GB）</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">硬盘</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 32GB free space. 建议使用SSD（固态硬盘）。</td>
+    <td class="tg-baqh" colspan="3"><p align="center">至少 32GB 可用空间。建议使用SSD（固态硬盘）。</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">分辨率</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 minimum (1920 x 1080 recommended)<br></td>
+    <td class="tg-baqh" colspan="3"><p align="center">最低 1280 x 800（推荐 1920 x 1080）<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">网络连接</th>
@@ -92,7 +92,7 @@ Gradle版本由源代码仓库锁定，在拉取/更新代码时将自动获取�
 
 在本指南中，您将看到构建**AAPS** apk文件的_示例_截图。由于我们用于构建**AAPS** apk的软件**Android Studio**会定期更新，这些截图可能与您的安装界面不完全一致，但您仍然可以按照它们进行操作。
 
-Since **Android Studio** runs on Windows, Mac OS X and Linux platforms, there might also be minor differences in the steps for the different  platforms.
+由于 **Android Studio** 可以在 Windows、Mac OS X 和 Linux 平台上运行，不同平台的步骤也可能有细微差别。
 
 (install-git-if-you-dont-have-it)=
 ### Git安装步骤
@@ -101,18 +101,18 @@ Since **Android Studio** runs on Windows, Mac OS X and Linux platforms, there mi
 :class: dropdown
 
 Git 被称为“_版本控制系统_”（VCS）。\
-Git 是一个程序，可以让您跟踪代码的更改，并与他人协作。您将使用Git从GitHub网站将**AAPS**源代码的副本复制到您的本地计算机。 Then, you will use Android Studio on your computer to build the **AAPS** application (apk). 
+Git 是一个程序，可以让您跟踪代码的更改，并与他人协作。您将使用Git从GitHub网站将**AAPS**源代码的副本复制到您的本地计算机。然后，您将在电脑上使用 Android Studio 构建 **AAPS** 应用（apk）。 
 ```
 
 (BuildingAaps-steps-for-installing-git)=
 #### 安装Git的步骤
 
-1.  检查您是否已经安装了 **Git**。 You can do this by typing “git” in the Windows search bar – if you see **“Git bash”** or some other form of Git, it is already installed and you can go straight to [installing Android Studio](#Building-APK-install-android-studio):
+1.  检查您是否已经安装了 **Git**。您可以通过在Windows搜索栏中输入“git”来进行检查。如果看到**“Git bash”**或其他形式的Git，则表示已安装，您可以直接跳到[安装Android Studio](#Building-APK-install-android-studio)部分。
 
 
 ![已安装的Git](../images/Building-the-App/001_check_git_installed.png)
 
-2. If you don’t have Git installed, download and install the latest version for your system from the "Download" section [**here**](https://git-scm.com/downloads). 任何最新版本的Git都应该可以工作，请根据您的系统（Mac、Windows或Linux）选择正确的版本。
+2. 如果您没有安装 Git，请从[**此处**](https://git-scm.com/downloads)的“Download”部分下载并安装适合您系统的最新版本。任何最新版本的Git都应该可以工作，请根据您的系统（Mac、Windows或Linux）选择正确的版本。
 
 **Mac用户注意：**Git网页还会指导您安装一个名为“homebrew”的附加程序以辅助安装。如果您通过Homebrew安装Git，则无需更改任何首选项。
 
@@ -140,7 +140,7 @@ Android Studio 是一个运行在计算机上的程序。 Android Studio允许�
 
 ```{admonition} Different UI
 :class: warning
-Important note: Android Studio changed its UI during the last releases. 本指南按照*新界面*（New UI）展示各个步骤。截图是用“Ladybug”版本拍摄的，因此较新的版本看起来可能略有不同。如果您仍在使用旧的界面，您可能需要先按照[这些说明](#computerbuild-NewUI)把 Android Studio 切换到新界面。
+重要提示：Android Studio 在最近几个版本中更改了它的界面。本指南按照*新界面*（New UI）展示各个步骤。截图是用“Ladybug”版本拍摄的，因此较新的版本看起来可能略有不同。如果您仍在使用旧的界面，您可能需要先按照[这些说明](#computerbuild-NewUI)把 Android Studio 切换到新界面。
 ```
 
 Android Studio版本至关重要。请参考[前文说明](#Building-APK-recommended-specification-of-computer-for-building-apk-file)选择合适的Android Studio版本。
@@ -155,7 +155,7 @@ Android Studio版本至关重要。请参考[前文说明](#Building-APK-recomme
 
 ![欢迎来到Android_Studio_Setup](../images/Building-the-App/011_InstallLadybug.png)
 
-If you want to save hard disk space, you can uncheck Android Virtual Device: it is not used for building **AAPS**.
+如果您想节省硬盘空间，可以取消勾选 Android Virtual Device：构建 **AAPS** 时不会用到它。
 
 ![选择组件](../images/Building-the-App/012_InstallLadybug.png)
 
@@ -169,7 +169,7 @@ If you want to save hard disk space, you can uncheck Android Virtual Device: it 
 
 ![安装完成](../images/Building-the-App/015_InstallLadybug.png)
 
-In the last step, click on "Finish" to start Android Studio for the first time.
+在最后一步，点击“Finish”，第一次启动 Android Studio。
 
 ![完成Android_Studio安装](../images/Building-the-App/016_InstallLadybug.png)
 
@@ -300,7 +300,7 @@ Android Studio 可能会建议更新 gradle 系统。**切勿更新 gradle**！�
 
 ![Version_control_Git](../images/Building-the-App/038_SettingsGit.png)
 
-Check if **Android Studio** can automatically locate the correct **Path to Git executable** by clicking the button "Test" (1):
+点击“Test”按钮（1），检查 **Android Studio** 是否能自动找到正确的 **Path to Git executable**（Git 可执行文件路径）：
 
 ![Git Executable](../images/Building-the-App/039_GitTest.png)
 
@@ -312,7 +312,7 @@ Check if **Android Studio** can automatically locate the correct **Path to Git e
 
 如果您发现 **git.exe** 没有被自动找到，或者点击“Test”后出现错误，您可以
 * 手动输入您[之前](#BuildingAaps-steps-for-installing-git)记下的路径，或者
-* click on the folder icon (1) and manually navigate to the directory where **git.exe** was installed [earlier](#BuildingAaps-steps-for-installing-git)
+* 点击文件夹图标（1），然后手动找到[之前](#BuildingAaps-steps-for-installing-git)安装 **git.exe** 的目录
 * 使用 **Test** 按钮验证您的设置！
 
   ![Git not found](../images/Building-the-App/039_GitTestError.png)
@@ -353,8 +353,7 @@ Android 要求每个应用都必须被_签名_，以确保以后只能从发布�
 
 ```{admonition} INFORMATION!
 :class: note
-您只需要创建一次密钥库。
-If you have built AAPS before, do NOT create a new keystore but select your existing one and enter its passwords!
+您只需要创建一次密钥库。如果您以前构建过 AAPS，请不要创建新的密钥库，而是选择您现有的密钥库并输入它的密码！
 ```
 
 **_注意：_** keystore是一个文件，用于存储签名应用的信息。它是加密的，并且信息通过密码保护。
@@ -367,7 +366,7 @@ If you have built AAPS before, do NOT create a new keystore but select your exis
 
 ```{admonition} WARNING!
 :class:警告
-请务必记下您的keystore存储位置。 You will need it when you build the next AAPS update!
+请务必记下您的keystore存储位置。在构建下一个 AAPS 更新时，您将需要它！
 ```
 
 * 现在选择一个简单的密码（并记下它），在密码框（2）中输入它，并确认密码（2）。
