@@ -27,7 +27,7 @@ Si vous (ou votre suiveur **AAPSClient**) synchronisiez encore avec l'ancien plu
 - Saisissez votre **URL Nightscout** et un **jeton d'accès** (NSClientV3 utilise un jeton d'accès, *pas* l'ancien API secret ; voir [créer un jeton](https://nightscout.github.io/nightscout/security/#create-a-token)).
 - Votre site Nightscout doit prendre en charge l'**API v3** (Nightscout 15 ou plus récent).
 - Si vous utilisez les **websockets**, activez-les ou désactivez-les sur **les deux** téléphones, le maître et le suiveur, jamais sur un seul.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones.
 ```
 
 Cela change seulement la façon dont l'application communique avec Nightscout. Vos données sur Nightscout ne changent pas.
@@ -111,7 +111,7 @@ Dans **AAPS** v4, l'insuline marquée **ACTIF** dans **Gestion → Paramètres I
 
 Lors de la mise à jour, **AAPS** garde l'insuline et la DAI déjà enregistrées par vos changements de profil de la v3. S'il trouve des enregistrements plus anciens dont l'insuline est connue mais pas la DAI, il utilise pour eux une DAI par défaut et affiche un message une seule fois, par exemple *Les enregistrements plus anciens n'avaient pas de durée d'insuline, donc 9,0 heures a été utilisé pour Lyumjev. Vérifiez vos paramètres d'insuline — les enregistrements déjà migrés ne sont pas mis à jour par la suite.* Si vous voyez ce message, vérifiez vos paramètres d'insuline.
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+Quand vous [importez des paramètres](../Maintenance/ExportImportSettings.md) exportés depuis **AAPS** 3.x, **AAPS** ajoute l'insuline de cette sauvegarde à votre liste d'insulines et vous indique laquelle, par exemple *Ajoutée à votre liste d'insulines depuis la sauvegarde : Free-Peak Oref 38m 6h U100.* Cette insuline n'est pas encore utilisée : choisissez la bonne insuline quand vous activez votre profil, et faites-le avant que vos anciens traitements soient téléchargés depuis Nightscout.
 
 ```{admonition} What you need to do
 :class: important
