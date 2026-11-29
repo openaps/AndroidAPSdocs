@@ -82,11 +82,11 @@ Priklausomai nuo telefono modelio ir gamintojo šią funkciją gali reikėti iš
 
   ![Android nustatymai¦Apps](../images/troubleshooting/pixel/01_androidsettings.png)
 
-* Select "See all apps"
+* Pasirinkite „Žr. visas programas“.
 
-  ![Visos programėlės (See all apps)](../images/troubleshooting/pixel/02_apps.png)
+  ![Žr. visas programas (See all apps)](../images/troubleshooting/pixel/02_apps.png)
 
-* On the menu on the right, select "Show system" apps.
+* Dešinėje esančiame meniu pasirinkite „Rodyti sistemą“, kad būtų rodomos sistemos programėlės.
 
   ![Sistemos programėlių rodymas (Show system apps)](../images/troubleshooting/pixel/03_allapps.png)
 
@@ -94,7 +94,7 @@ Priklausomai nuo telefono modelio ir gamintojo šią funkciją gali reikėti iš
 
   ![Bluetooth programėlė](../images/troubleshooting/pixel/03_bluetooth.png)
 
-* Paspauskite „App battery usage“ ir pasirinkite „Unrestricted“ (kai kuriose senesnėse Android versijose – „Not optimized“).
+* Paspauskite „Programos akumuliatoriaus naudojimas“ ir pasirinkite „Neribojama“ (kai kuriose senesnėse Android versijose – „Neoptimizuota“).
 
   ![Bluetooth baterijos optimizavimas](../images/troubleshooting/pixel/04_btunrestricted.png)
 
@@ -113,13 +113,13 @@ Priklausomai nuo telefono modelio ir gamintojo šią funkciją gali reikėti iš
 
   ![Bluetooth programėlė](../images/troubleshooting/samsung/Samsung03_BtApp.png)
 
-* Select "battery".
+* Pasirinkite „Akumuliatorius“.
 
   ![Battery](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
-* Nustatykite „Unrestricted“ (kai kuriose senesnėse Android versijose – „Not optimized“).
+* Nustatykite „Neribojama“ (kai kuriose senesnėse Android versijose – „Neoptimizuota“).
 
-  ![Unrestricted](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
+  ![Neribojama](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
 
 #### Huawei telefonai
 
