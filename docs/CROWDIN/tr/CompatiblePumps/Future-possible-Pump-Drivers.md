@@ -14,7 +14,7 @@ Omnipod 5 ([Ana Sayfa](https://www.omnipod.com/))
 
 ![Geliştirme aşamasındaki Omnipod 5 sürücüsü](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Geliştirilmekte olan sürücünün nasıl çalıştığı için [Omnipod 5](../CompatiblePumps/Omnipod5.md) sayfasına bakın.
 
 Tandem: t:Mobi ([Ana Sayfa](https://www.tandemdiabetes.com/))
 
