@@ -26,7 +26,7 @@ GitHub Actions 构建流程
 
 **→ [使用 AAPS Builder 构建](BrowserBuildAapsBuilder.md)**
 
-### On a computer or an iPhone / iPad: fork and preparation file
+### 在电脑或 iPhone / iPad 上：复刻和准备文件
 
 您在 GitHub 中复制一份 AAPS 源代码（复刻，fork），用准备文件创建您的密钥库，构建好的应用会保存到您的 Google Drive 中。请按照下面的四个步骤操作。
 
@@ -44,11 +44,11 @@ GitHub Actions 构建流程
 
 #### 您需要准备的东西
 
-- A **Google account**, so the built app can be saved to your Google Drive.
+- 一个 **Google 账户**，用于将构建好的应用保存到您的 Google Drive 中。
 - 一个 **GitHub 账户**（免费），您会在第 1 步中创建它。
 - 一个可以同时打开多个标签页的**网页浏览器**（下面以 Chrome 为例）。
 - 一个小的**用来运行准备文件的辅助工具**。您需要哪一个取决于您用来构建的设备。现在不需要安装任何东西，第 2 步会针对您的设备一步一步引导您：
-  - **Computer (Windows / Mac / Linux):** Simple Web Server.
+  - **电脑（Windows / Mac / Linux）：**Simple Web Server。
   - **iPhone / iPad：**不需要额外的应用，您使用系统自带的“文件”应用和浏览器。
 
 #### 步骤
@@ -60,7 +60,7 @@ GitHub Actions 构建流程
 3. **[授权 Google Drive](BrowserBuildGoogleDrive.md)**：允许 GitHub 将构建好的应用保存到您的 Google Drive。
 4. **[构建 APK](BrowserBuildAPK.md)**：运行 GitHub Actions 工作流，并选择您的版本和变体。
 
-如果遇到问题，请参阅 **[浏览器构建：故障排除](../GettingHelp/BrowserBuildTroubleshooting.md)**。 For optional operations with a fork, see [exporting your keystore](#ci-keystore-export) or [cherry-picking a commit](#github-cherry-pick).
+如果遇到问题，请参阅 **[浏览器构建：故障排除](../GettingHelp/BrowserBuildTroubleshooting.md)**。关于复刻的可选操作，请参阅[导出您的密钥库](#ci-keystore-export)或[挑选（cherry-pick）一个提交](#github-cherry-pick)。
 
 ----
 
