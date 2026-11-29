@@ -24,12 +24,12 @@
 
 * אם הבנייה נכשלת, ראו [אם הבנייה נכשלת](#building-aaps-troubleshooting): שם מופיע החלק של פתרון התקלות לכל שיטת בנייה:
   * [AAPS Builder](#aaps-builder-troubleshooting)
-  * [Browser build](#aaps-ci-troubleshooting)
+  * [בנייה בדפדפן](#aaps-ci-troubleshooting)
   * [Android Studio](TroubleshootingAndroidStudio.md)
 * ה-keystore אבד, או keystore חדש: [התקנה מחדש של AAPS](#reinstall-aaps)
 * עדכון **AAPS**: [עם AAPS Builder](#aaps-builder-updates), [עם בנייה בדפדפן (fork)](#update-browser-build-troubleshooting), [עם Android Studio](#update-computer-build-troubleshooting)
 
-### Installing
+### התקנה
 
 * [אזהרה של Google Play Protect](#transferring-installing-play-protect-warning): האפליקציה מסומנת כלא בטוחה.
 * ההתקנה **נחסמת** עם הודעה על מפתח לא מאומת: ראו [אימות מפתחים ב-Android](#android-developer-verification) לשיטות ההתקנה החינמיות.
@@ -52,7 +52,7 @@
 (generaltroubleshooting-bluetooth-related-issues)=
 
 
-## Bluetooth related issues
+## בעיות הקשורות ל־Bluetooth
 
 לבעיות מוכרות בחיבורי Bluetooth, לניתוקים של משאבות/פודים או לבעיות בהפעלה ובחיבור, ראו [פתרון תקלות Bluetooth](../GettingHelp/BluetoothTroubleshooting.md)
 
@@ -66,23 +66,23 @@
 
 **AAPS** יכול לעזור למצוא את ההגדרות הנכונות לטלפון: פתחו את **התפריט** (☰) > **אודות** והקישו על **איך לא להשבית את האפליקציה שלי?**. כך נפתחות ההוראות ליצרן הטלפון שלכם באתר [Don't kill my app](https://dontkillmyapp.com/). גם [אשף ההתקנה](#setup-wizard-bluetooth-battery-optimisation) מבקש לכבות את אופטימיזציית הסוללה עבור **AAPS** ועבור Bluetooth.
 
-Android has implemented battery saving setting that are enabled by default. הגדרות אלה משהות אוטומטית אפליקציות שאינן נדרשות לפעולת המערכת, כדי לחסוך באנרגיית הסוללה שצורכות אפליקציות שאינן חייבות לפעול כל הזמן.
+ב־Android קיימות הגדרות לחיסכון בסוללה המופעלות כברירת מחדל. הגדרות אלה משהות אוטומטית אפליקציות שאינן נדרשות לפעולת המערכת, כדי לחסוך באנרגיית הסוללה שצורכות אפליקציות שאינן חייבות לפעול כל הזמן.
 
 כאשר אופטימיזציית הסוללה מופעלת, סביר מאוד שהיא תגרום לבעיות ב-**AAPS** ובאפליקציות תומכות אחרות כמו **xDrip**.
 
 חשוב לוודא שהשבתתם את אופטימיזציית הסוללה, כדי ש-**AAPS** ואפליקציות תומכות אחרות יישארו פעילים כל הזמן.
 
-Depending on your phone model and make there may be more than one location and setting which needs to have this disabled.
+בהתאם לדגם הטלפון וליצרן, ייתכן שתצטרכו להשבית זאת ביותר ממיקום ומהגדרה אחת.
 
 ***הערה:** אם אפשרות זו קיימת בטלפון, פעלו לפי השלבים הבאים כדי להשבית את אופטימיזציית הסוללה עבור שירות ה-Bluetooth. אפשר להשתמש באותם שלבים גם עבור **AAPS** ואפליקציות אחרות, אבל צילומי המסך מראים רק את שירות ה-Bluetooth.*
 
-#### Pixel phones (stock Android)
+#### טלפוני Pixel (Android מקורי)
 
-* Go to the Android settings, select "Apps".
+* עברו להגדרות Android ובחרו "Apps".
 
   ![הגדרות Android¦Apps](../images/troubleshooting/pixel/01_androidsettings.png)
 
-* Select "See all apps"
+* בחרו "See all apps"
 
   ![See all apps (הצגת כל האפליקציות)](../images/troubleshooting/pixel/02_apps.png)
 
@@ -99,11 +99,11 @@ Depending on your phone model and make there may be more than one location and s
   ![אופטימיזציית סוללה של BT](../images/troubleshooting/pixel/04_btunrestricted.png)
 
 
-#### Samsung phones
+#### טלפוני Samsung
 
 * עברו להגדרות Android ובחרו "Apps"
 
-* On the icon that supposedly changes the sorting algorithm (1), select "Show system apps" (2).
+* בסמל שאמור לשנות את אלגוריתם המיון (1), בחרו "Show system apps" (2).
 
   ![מסנן אפליקציות](../images/troubleshooting/samsung/Samsung01_Apps.png)
 
@@ -113,7 +113,7 @@ Depending on your phone model and make there may be more than one location and s
 
   ![אפליקציית Bluetooth](../images/troubleshooting/samsung/Samsung03_BtApp.png)
 
-* Select "battery".
+* בחרו "battery".
 
   ![Battery](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
@@ -121,7 +121,7 @@ Depending on your phone model and make there may be more than one location and s
 
   ![Unrestricted (ללא הגבלה)](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
 
-#### Huawei phones
+#### טלפוני Huawei
 
 ראו את המדריך [Bluetooth ואופטימיזציית סוללה בטלפוני Huawei](../CompatiblePhones/Huawei.md)
 
@@ -131,13 +131,13 @@ Depending on your phone model and make there may be more than one location and s
 
 ## חיישן סוכר רציף (CGM)
 
-Useful links to known issues and steps to resolve for CGMs.
+קישורים שימושיים לבעיות מוכרות ולשלבי פתרון במערכות CGM.
 
 * [General](#general-cgm-troubleshooting)
 * [Dexcom G6](#DexcomG6-troubleshooting-g6)
 * [Libre 2 עם Minimal Looper](#minimallooper-troubleshooting)
 * [Libre 3](#libre3-experiences-and-troubleshooting)
-* [xDrip - no CGM data](#xdrip-identify-receiver)
+* [xDrip - אין נתוני CGM](#xdrip-identify-receiver)
 * [xDrip - פתרון תקלות ב-Dexcom](#xdrip-troubleshooting-dexcom-g5-g6-and-xdrip)
 
 ---
@@ -146,7 +146,7 @@ Useful links to known issues and steps to resolve for CGMs.
 
 ## משאבות
 
-Useful links to known issues and steps to resolve for Pumps
+קישורים שימושיים לבעיות מוכרות ולשלבי פתרון במשאבות
 
 * [Accu-Chek Combo](#combov2-tips-for-basic-usage)
 * [Accu-Chek Insight](#Accu-Chek-Insight-Pump-insight-specific-errors)
@@ -165,9 +165,9 @@ Useful links to known issues and steps to resolve for Pumps
 
 ## טלפונים
 
-Useful links to known issues and steps to resolve for Phones
+קישורים שימושיים לבעיות מוכרות ולשלבי פתרון בטלפונים
 
-* [List of tested phone and device setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)
+* [רשימת תצורות טלפון ומכשירים שנבדקו](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)
 * [Jelly](../CompatiblePhones/Jelly.md)
 * [Bluetooth ואופטימיזציית סוללה בטלפוני Huawei](../CompatiblePhones/Huawei.md)
 
@@ -179,7 +179,7 @@ Useful links to known issues and steps to resolve for Phones
 
 * [AAPSClient ושליטה מרחוק (צימוד, פקודות שלא מתקבלות)](#client-master-control-troubleshooting)
 * [בעיות עם אסימון הגישה ל-Nightscout ('Nightscout access token')](#remotecontrol-nightscout-access-token)
-* [SMS commands](#SMSCommands-troubleshooting)
+* [פקודות SMS](#SMSCommands-troubleshooting)
 * [Android Auto](#android-auto-troubleshooting)
 
 ---
@@ -188,7 +188,7 @@ Useful links to known issues and steps to resolve for Phones
 
 ## שעונים חכמים
 
-Useful links to known issues and steps to resolve for Smartwatches
+קישורים שימושיים לבעיות מוכרות ולשלבי פתרון בשעונים חכמים
 
 * [פתרון תקלות באפליקציית Wear](#Watchfaces-troubleshooting-the-wear-app)
 * [השעון והטלפון לא מתקשרים זה עם זה](#wear-os-watch-phone-communication)
