@@ -1,153 +1,153 @@
 (reinstall-aaps)=
-# Reinstalling AAPS with a new keystore
+# AAPS:n uudelleenasennus (uusi keystore)
 
-Every **AAPS** apk is signed with a **keystore**. An update only installs over your current **AAPS** if it is signed with the **same keystore**: all your settings and data are then kept. That's why it is recommended to store the keystore and its password in a safe place.
+Jokainen **AAPS**-apk on allekirjoitettu **keystorella**. Päivitys asentuu nykyisen **AAPS**:n päälle vain, jos se on allekirjoitettu **samalla keystorella**: silloin kaikki asetuksesi ja tietosi säilyvät. Siksi keystore ja sen salasana kannattaa säilyttää turvallisessa paikassa.
 
-If you try to install an apk signed with a different keystore than before, you will get an error message explaining that the installation failed!
+Jos yrität asentaa apk:n, joka on allekirjoitettu eri keystorella kuin aiemmin, saat virheilmoituksen, jonka mukaan asennus epäonnistui!
 
 (reinstall-aaps-when)=
-## When do you need to reinstall?
+## Milloin uudelleenasennus on tarpeen?
 
-You need to uninstall and reinstall **AAPS** when your new apk is signed with a different keystore, for example:
+Sinun on poistettava **AAPS** ja asennettava se uudelleen, kun uusi apk on allekirjoitettu eri keystorella, esimerkiksi kun:
 
-- You cannot find your old keystore or its password.
-- You created a new keystore, for example with [Option 1 of the browser build](../SettingUpAaps/BrowserBuildKeystore.md) or **Create a new key** in [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md).
-- You build on a new computer and did not copy your keystore to it.
+- Et löydä vanhaa keystoreasi tai sen salasanaa.
+- Olet luonut uuden keystoren, esimerkiksi [selainrakennuksen vaihtoehdolla 1](../SettingUpAaps/BrowserBuildKeystore.md) tai [AAPS Builderin](../SettingUpAaps/BrowserBuildAapsBuilder.md) toiminnolla **Create a new key**.
+- Rakennat sovelluksen uudella tietokoneella etkä ole kopioinut keystorea siihen.
 
-If you still have your keystore, you don't need this page: reuse it and [update **AAPS**](../Maintenance/UpdateToNewVersion.md) in place.
+Jos sinulla on vielä keystoresi, et tarvitse tätä sivua: käytä sitä uudelleen ja [päivitä **AAPS**](../Maintenance/UpdateToNewVersion.md) nykyisen asennuksen päälle.
 
 (reinstall-aaps-before)=
-## Before you start
+## Ennen kuin aloitat
 
-- **AAPS**:n poistaminen poistaa kaikki sen asetukset, [tehtäväsi](../SettingUpAaps/CompletingTheObjectives.md) ja nykyisen pumppuyhteyden. You get them back by importing your **settings file**, so make sure you have a recent one.
-- The settings file does not contain your treatment and glucose history. If you upload to [Nightscout](../SettingUpAaps/SettingUpTheReportingServer.md), you can load it back after the reinstall (step 8).
-- You need your [**master password**](#Preferences-master-password): the settings file is encrypted with it. Resetting a forgotten master password does not help here: a settings file can only be imported with the password it was exported with (see [How to reset the master password?](#FAQ-reset-master-password)).
-- **Omnipod and Medtrum users:** read [Tubeless pumps](#ExportImportSettings-tubeless-pumps) first. Your settings file must have been exported during the pod or patch you are wearing now.
+- **AAPS**:n poistaminen poistaa kaikki sen asetukset, [tehtäväsi](../SettingUpAaps/CompletingTheObjectives.md) ja nykyisen pumppuyhteyden. Saat ne takaisin tuomalla **asetustiedostosi**, joten varmista, että sinulla on tuore asetustiedosto.
+- Asetustiedosto ei sisällä hoito- ja glukoosihistoriaasi. Jos lähetät tietoja [Nightscoutiin](../SettingUpAaps/SettingUpTheReportingServer.md), voit ladata ne takaisin uudelleenasennuksen jälkeen (vaihe 8).
+- Tarvitset [**pääsalasanasi**](#Preferences-master-password): asetustiedosto on salattu sillä. Unohtuneen pääsalasanan nollaaminen ei auta tässä: asetustiedoston voi tuoda vain sillä salasanalla, jolla se on viety (katso [Miten pääsalasanan voi nollata?](#FAQ-reset-master-password)).
+- **Omnipodin ja Medtrumin käyttäjät:** lue ensin kohta [Letkuttomat pumput](#ExportImportSettings-tubeless-pumps). Asetustiedostosi on pitänyt viedä sen podin tai patchin aikana, joka sinulla on nyt käytössä.
 - [Määritä tarvittaessa CGM:n tai verensokerilähteen vastaanotin](../Getting-Started/CompatiblesCgms.md) ennen kuin aloitat.
 
 (reinstall-aaps-steps)=
-## Steps
+## Vaiheet
 
-The pictures show a move from **AAPS** 3.4 (steps 1 to 3) to **AAPS** 4 (steps 6 to 8). Other versions look slightly different.
+Kuvissa siirrytään **AAPS** 3.4:stä (vaiheet 1–3) **AAPS** 4:ään (vaiheet 6–8). Muut versiot näyttävät hieman erilaisilta.
 
 (reinstall-aaps-export)=
-### 1. Export your settings
+### 1. Vie asetuksesi
 
-Export your settings with the **AAPS** currently installed on your phone. See [Settings Export](#ExportImportSettings-Settings-Export) for details.
+Vie asetuksesi puhelimeesi tällä hetkellä asennetulla **AAPS**:llä. Lisätietoja on kohdassa [Asetusten vienti](#ExportImportSettings-Settings-Export).
 
-**AAPS** 3.4:ssä: avaa **Ylläpito** ja napauta **Export options**. Under **User Settings**, tick **Local Storage** and tap **OK**.
+**AAPS** 3.4:ssä: avaa **Ylläpito** ja napauta **Export options**. Valitse kohdassa **User Settings** **Local Storage** ja napauta **OK**.
 
-*Note: you can also use [Cloud Storage](#preferences-maintenance-cloud) to have a safety backup copy: that's a good idea, but keep Local Storage for recovering settings quickly.*
+*Huomautus: voit käyttää myös [Cloud Storage](#preferences-maintenance-cloud) -tallennusta varmuuskopiona: se on hyvä ajatus, mutta pidä Local Storage käytössä, jotta saat asetukset palautettua nopeasti.*
 
-![Export options with User Settings set to Local Storage](../images/ReinstallAaps/reinstall_export_options_local.png)
+![Export options, jossa User Settings -asetuksena on Local Storage](../images/ReinstallAaps/reinstall_export_options_local.png)
 
-The button now reads **Export settings (local)**. Tap it.
+Painikkeessa lukee nyt **Export settings (local)**. Napauta sitä.
 
 ![Ylläpito-näkymä ja Vie asetukset (Paikallinen) -painike](../images/ReinstallAaps/reinstall_export_settings_local.png)
 
-**AAPS** shows the name of the file it will create. Tap **OK**, type your master password and tap **OK**.
+**AAPS** näyttää luotavan tiedoston nimen. Napauta **OK**, kirjoita pääsalasanasi ja napauta **OK**.
 
-![Export settings confirmation with the file name](../images/ReinstallAaps/reinstall_export_confirm.png)
+![Asetusten viennin vahvistus ja tiedoston nimi](../images/ReinstallAaps/reinstall_export_confirm.png)
 
 **AAPS** 4:ssä: avaa **Ylläpito**, valitse **Vie asetukset** -kohdan vierestä **Paikallinen** ja napauta **Vie asetukset**.
 
 (reinstall-aaps-copy)=
-### 2. Copy the settings file off your phone
+### 2. Kopioi asetustiedosto pois puhelimesta
 
-The file is in the **preferences** folder of your [**AAPS** directory](#SetupWizard-StoragePermission), named like `2026-10-13_222735_full.json`. Copy or upload it to an external location (i.e. your computer, cloud storage service...). The file normally stays on your phone after the uninstall, but keep a copy elsewhere in case.
+Tiedosto on [**AAPS**-hakemistosi](#SetupWizard-StoragePermission) **preferences**-kansiossa, ja sen nimi on muotoa `2026-10-13_222735_full.json`. Kopioi tai lähetä se ulkoiseen sijaintiin (esim. tietokoneellesi tai pilvitallennuspalveluun...). Tiedosto jää yleensä puhelimeen sovelluksen poistamisen jälkeen, mutta pidä varmuuden vuoksi kopio myös muualla.
 
 (reinstall-aaps-nightscout-before)=
-### 3. Synchronize with Nightscout
+### 3. Synkronoi Nightscoutin kanssa
 
-This step is not mandatory but recommended if you use [DynISF](#Open-APS-features-DynamicISF): it will allow you to resume directly with the current settings instead of waiting 5 days to build necessary data for the plugin. NSClient V3 needs to be [enabled and configured](../SettingUpAaps/SettingUpTheReportingServer.md).
+Tämä vaihe ei ole pakollinen, mutta sitä suositellaan, jos käytät [DynISF](#Open-APS-features-DynamicISF):ää: voit jatkaa suoraan nykyisillä asetuksilla sen sijaan, että odottaisit 5 päivää, että lisäosan tarvitsemat tiedot kertyvät. NSClient V3:n on oltava [käytössä ja määritetty](../SettingUpAaps/SettingUpTheReportingServer.md).
 
-Make sure Nightscout has all your data before you uninstall.
+Varmista ennen poistamista, että kaikki tietosi ovat Nightscoutissa.
 
 Avaa **NSClient**, napauta näytön alareunan **Täysi synkronointi** -painiketta ja sitten **OK**.
 
-![NSClient screen with the Full synchronization button](../images/ReinstallAaps/reinstall_ns_fullsync_menu_before.png)
+![NSClient-näkymä ja Full synchronization -painike](../images/ReinstallAaps/reinstall_ns_fullsync_menu_before.png)
 
-*Note: the time necessary depends on your Nightscout hosting service.*
+*Huomautus: tarvittava aika riippuu Nightscoutin palveluntarjoajasta.*
 
-![Full synchronization confirmation](../images/ReinstallAaps/reinstall_ns_fullsync_confirm.png)
+![Full synchronization -vahvistus](../images/ReinstallAaps/reinstall_ns_fullsync_confirm.png)
 
-**AAPS** then offers to clean up its database. **OK** removes data older than 3 months from the phone, which makes the synchronization much faster. **Peruuta** synkronoi siivoamatta. The phone database is deleted when you uninstall anyway, so both are fine.
+Sen jälkeen **AAPS** tarjoutuu siivoamaan tietokantansa. **OK** poistaa puhelimesta yli 3 kuukautta vanhat tiedot, mikä nopeuttaa synkronointia huomattavasti. **Peruuta** synkronoi siivoamatta. Puhelimen tietokanta poistetaan joka tapauksessa, kun poistat sovelluksen, joten kumpikin vaihtoehto käy.
 
-![Database cleanup question](../images/ReinstallAaps/reinstall_ns_fullsync_cleanup.png)
+![Kysymys tietokannan siivoamisesta](../images/ReinstallAaps/reinstall_ns_fullsync_cleanup.png)
 
-Leave **AAPS** running until the synchronization is finished.
+Anna **AAPS**:n olla käynnissä, kunnes synkronointi on valmis.
 
 (reinstall-aaps-build)=
-### 4. Build the new apk
+### 4. Rakenna uusi apk
 
-[Build](../SettingUpAaps/BuildingAaps.md) a new signed apk with your new keystore and transfer it to your phone.
+[Rakenna](../SettingUpAaps/BuildingAaps.md) uusi allekirjoitettu apk uudella keystorellasi ja siirrä se puhelimeesi.
 
 (reinstall-aaps-uninstall)=
-### 5. Uninstall AAPS
+### 5. Poista AAPS
 
 Napauta puhelimesi kohdassa **Asetukset** > **Sovellukset** > **AAPS** **Poista asennus** ja vahvista valitsemalla **OK**.
 
-![App info of AAPS with the Uninstall button](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
+![AAPS:n sovellustiedot ja Uninstall-painike](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
 
 (reinstall-aaps-install)=
-### 6. Install and start the new AAPS
+### 6. Asenna ja käynnistä uusi AAPS
 
-[Install](../SettingUpAaps/TransferringAndInstallingAaps.md) the new apk and start **AAPS**. [Ohjattu käyttöönotto](../SettingUpAaps/SetupWizard.md) pyytää **AAPS**:n tarvitsemat käyttöoikeudet: napauta jokaisen kohdalla **Myönnä**. This also turns [battery optimization](#setup-wizard-bluetooth-battery-optimisation) off again.
+[Asenna](../SettingUpAaps/TransferringAndInstallingAaps.md) uusi apk ja käynnistä **AAPS**. [Ohjattu käyttöönotto](../SettingUpAaps/SetupWizard.md) pyytää **AAPS**:n tarvitsemat käyttöoikeudet: napauta jokaisen kohdalla **Myönnä**. Samalla [akun optimointi](#setup-wizard-bluetooth-battery-optimisation) kytkeytyy taas pois.
 
 ![Ohjatun käyttöönoton Permissions Required -luettelo](../images/ReinstallAaps/reinstall_permissions.png)
 
 Valitse kohtaan **AAPS-kansio** sama **AAPS**-kansio kuin aiemmin (se, jossa on **preferences**-kansio), napauta **Käytä tätä kansiota** ja **Salli**.
 
-![Selecting the existing AAPS folder](../images/ReinstallAaps/reinstall_aaps_directory.png)
+![Olemassa olevan AAPS-kansion valitseminen](../images/ReinstallAaps/reinstall_aaps_directory.png)
 
 Kun **AAPS** löytää viedyt asetuksesi, ohjattu käyttöönotto näyttää [Tallennettuja asetuksia löytyi](#setup-wizard-import-settings) -näkymän, jossa voit tuoda ne. Voit myös sulkea ohjatun toiminnon ja tuoda asetukset **Ylläpito**-näkymästä alla kuvatulla tavalla.
 
 (reinstall-aaps-import)=
-### 7. Import your settings
+### 7. Tuo asetuksesi
 
-If the settings file is no longer on your phone, copy it back to the **preferences** folder of your **AAPS** directory.
+Jos asetustiedosto ei ole enää puhelimessasi, kopioi se takaisin **AAPS**-hakemistosi **preferences**-kansioon.
 
 Avaa valikko (☰) > **Ylläpito**, valitse **Tuo asetukset** -kohdan vierestä **Paikallinen** ja napauta **Tuo asetukset**.
 
 ![Ylläpito-näkymä ja Tuo asetukset](../images/ReinstallAaps/reinstall_maintenance_import.png)
 
-The list shows each file with its **AAPS** version and how old it is. Choose the file you exported in step 1.
+Luettelossa näkyy jokaisen tiedoston **AAPS**-versio ja ikä. Valitse tiedosto, jonka veit vaiheessa 1.
 
-![List of settings files to import](../images/ReinstallAaps/reinstall_import_file_list.png)
+![Luettelo tuotavista asetustiedostoista](../images/ReinstallAaps/reinstall_import_file_list.png)
 
-You don't need to set a master password in the new **AAPS** first. Kirjoita kenttään **Salauksen purkamisen salasana** pääsalasana, jota käytit viennissä, ja napauta **Pura salaus**. Ilmoitus **Tiedosto salattiin eri salasanalla** on odotettu: uusi **AAPS** ei vielä tunne salasanaasi. The import restores it with your other settings.
+Uuteen **AAPS**:ään ei tarvitse ensin asettaa pääsalasanaa. Kirjoita kenttään **Salauksen purkamisen salasana** pääsalasana, jota käytit viennissä, ja napauta **Pura salaus**. Ilmoitus **Tiedosto salattiin eri salasanalla** on odotettu: uusi **AAPS** ei vielä tunne salasanaasi. Tuonti palauttaa sen muiden asetustesi mukana.
 
-![Decryption password for the settings file](../images/ReinstallAaps/reinstall_import_password.png)
+![Asetustiedoston salauksen purkusalasana](../images/ReinstallAaps/reinstall_import_password.png)
 
-Valitse **Korvaa myös pumpun asetukset**: ilman sitä pumppuasi ja sen asetuksia ei palauteta. Omnipod and Medtrum users: only tick it if the file was exported during your current pod or patch (see [Tubeless pumps](#ExportImportSettings-tubeless-pumps)).
+Valitse **Korvaa myös pumpun asetukset**: ilman sitä pumppuasi ja sen asetuksia ei palauteta. Omnipodin ja Medtrumin käyttäjät: valitse se vain, jos tiedosto on viety nykyisen podin tai patchin aikana (katso [Letkuttomat pumput](#ExportImportSettings-tubeless-pumps)).
 
 ![Korvaa myös pumpun asetukset valittuna](../images/ReinstallAaps/reinstall_import_replace_pump.png)
 
 Napauta **Tuo**, sitten **OK** ottaaksesi asetukset käyttöön ja vielä **OK** ilmoituksessa **Asetukset otettu käyttöön**.
 
-![Apply imported settings confirmation](../images/ReinstallAaps/reinstall_import_apply.png)
+![Tuotujen asetusten käyttöönoton vahvistus](../images/ReinstallAaps/reinstall_import_apply.png)
 
 (reinstall-aaps-nightscout-after)=
-### 8. Get your history back from Nightscout
+### 8. Hae historiasi takaisin Nightscoutista
 
-Avaa valikko (☰) > [**Kokoonpano**](../SettingUpAaps/ChangeAapsConfiguration.md) > **Viestintä** ja napauta **NSClientV3**-kohdan alla **Avaa lisäosa**. Tarkista, että tilana näkyy **Yhdistetty**. If it doesn't, see [Troubleshooting NSClient](TroubleshootingNsClient.md).
+Avaa valikko (☰) > [**Kokoonpano**](../SettingUpAaps/ChangeAapsConfiguration.md) > **Viestintä** ja napauta **NSClientV3**-kohdan alla **Avaa lisäosa**. Tarkista, että tilana näkyy **Yhdistetty**. Jos ei näy, katso [NSClientin vianmääritys](TroubleshootingNsClient.md).
 
-![Communication with the NSClientV3 Open plugin button](../images/ReinstallAaps/reinstall_ns_open_plugin.png)
+![Viestintä-näkymä ja NSClientV3:n Avaa lisäosa -painike](../images/ReinstallAaps/reinstall_ns_open_plugin.png)
 
-Napauta näytön alareunan **Täysi synkronointi** -painiketta ja **OK**. The database is new, so you can answer the cleanup question either way.
+Napauta näytön alareunan **Täysi synkronointi** -painiketta ja **OK**. Tietokanta on uusi, joten voit vastata siivouskysymykseen kummin päin tahansa.
 
-![NSClientV3 screen with the Full synchronization button](../images/ReinstallAaps/reinstall_ns_fullsync_menu_after.png)
+![NSClientV3-näkymä ja Täysi synkronointi -painike](../images/ReinstallAaps/reinstall_ns_fullsync_menu_after.png)
 
-**AAPS** loads your data from Nightscout. The log shows **Full sync finished** when it is done.
+**AAPS** lataa tietosi Nightscoutista. Kun lataus on valmis, lokissa näkyy **Full sync finished**.
 
-![NSClientV3 log with Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
+![NSClientV3-loki ja Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=
-### 9. Check and keep looping
+### 9. Tarkista ja jatka loopin käyttöä
 
-Check that your pump is connected and your CGM values arrive, then keep on looping.
+Tarkista, että pumppusi on yhdistetty ja CGM-arvot tulevat perille, ja jatka sitten loopin käyttöä.
 
 (reinstall-aaps-afterwards)=
-## Afterwards
+## Jälkikäteen
 
-Always keep using your new keystore from now on, and store it with its password somewhere safe, off your phone. See [Creating back-ups](../Maintenance/ExportImportSettings.md).
+Käytä tästä lähtien aina uutta keystoreasi ja säilytä se salasanoineen turvallisessa paikassa muualla kuin puhelimessasi. Katso [Varmuuskopioiden luominen](../Maintenance/ExportImportSettings.md).
