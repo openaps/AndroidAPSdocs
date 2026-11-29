@@ -1,66 +1,66 @@
-# Building the Wear AAPS app
+# Creare l'app AAPS per Wear OS
 
-L'app **AAPS** per uno smartwatch Wear OS (l'**apk Wear**, `aaps-wear-….apk`) è un file di installazione separato dall'app **AAPS** per il telefono. You need both: the phone app runs the loop, the watch app shows its data and can send commands to it. The watch app is installed from the phone, see [Set up AAPS on your Wear OS watch](WearOsSmartwatch.md).
+L'app **AAPS** per uno smartwatch Wear OS (l'**apk Wear**, `aaps-wear-….apk`) è un file di installazione separato dall'app **AAPS** per il telefono. Ti servono entrambe: l'app sul telefono esegue il loop, l'app sull'orologio ne mostra i dati e può inviarle comandi. L'app per l'orologio si installa dal telefono, vedi [AAPS su smartwatch Wear OS](WearOsSmartwatch.md).
 
 Le due app funzionano insieme solo se corrispondono:
 
-- **Same AAPS version** on the phone and on the watch.
-- **Same keystore** used to sign both apps.
+- La **stessa versione di AAPS** sul telefono e sull'orologio.
+- Lo **stesso keystore** usato per firmare entrambe le app.
 
-The simplest way to guarantee this is to build both apps **at the same time**, in the same build. The browser build does this for you: every build produces the phone apk and the Wear apk together. With Android Studio or the command line, you build the Wear apk as a second step right after the phone apk.
+Il modo più semplice per esserne sicuri è creare entrambe le app **nello stesso momento**, nella stessa build. La build da browser lo fa per te: ogni build produce insieme l'apk del telefono e l'apk Wear. Con Android Studio o da riga di comando, crei l'apk Wear come secondo passaggio, subito dopo l'apk del telefono.
 
 ```{note}
-Already using **AAPS** on your phone but no Wear apk from the same build? Build both apps again, with the same keystore, and reinstall the phone app too. A Wear apk built months later, or with a different Android Studio version, is unlikely to be compatible with the phone app.
+Usi già **AAPS** sul telefono, ma non hai l'apk Wear della stessa build? Crea di nuovo entrambe le app, con lo stesso keystore, e reinstalla anche l'app sul telefono. Un apk Wear creato mesi dopo, o con una versione diversa di Android Studio, difficilmente è compatibile con l'app sul telefono.
 ```
 
 ## Versioni di Wear OS supportate
 
-**AAPS** runs on watches with **Wear OS 3.0, 3.2 or 3.5** (Android 11, API level 30) **or newer** (Wear OS 4, 5 and 6). Gli orologi con Wear OS 2 non sono supportati.
+**AAPS** funziona su orologi con **Wear OS 3.0, 3.2 o 3.5** (Android 11, API level 30) **o più recente** (Wear OS 4, 5 e 6). Gli orologi con Wear OS 2 non sono supportati.
 
 ```{warning}
-AAPS Watchfaces are available for Wear OS smartwatches with API level 30 to 33 (Wear OS 3.0, 3.2, 3.5 and 4).<br>
-Newer Wear OS versions progressively break the AAPS watchfaces — see [Wear OS watch face changes](#wearos-watchface-changes) and the [Wear OS 5 limitations](#BuildingAapsWearOs-WearOS5).
+I quadranti di AAPS sono disponibili per smartwatch Wear OS con API level da 30 a 33 (Wear OS 3.0, 3.2, 3.5 e 4).<br>
+Le versioni più recenti di Wear OS rovinano via via i quadranti di AAPS: vedi [Modifiche ai quadranti di Wear OS](#wearos-watchface-changes) e le [limitazioni di Wear OS 5](#BuildingAapsWearOs-WearOS5).
 ```
 
 (building-aaps-wear-os-method)=
 
 ## Ottenere l'apk Wear con il tuo metodo di build
 
-Follow the section for the method you use to [build AAPS](../SettingUpAaps/BuildingAaps.md).
+Segui la sezione del metodo che usi per [creare AAPS](../SettingUpAaps/BuildingAaps.md).
 
 (building-aaps-wear-os-browser)=
 
-### Browser build (recommended)
+### Build da browser (consigliata)
 
-**Nothing extra to do.** Every browser build produces two files from the same source and the same keystore:
+**Non devi fare nulla di più.** Ogni build da browser produce due file, dallo stesso codice e con lo stesso keystore:
 
-- `aaps-….apk`: the phone app.
-- `aaps-wear-….apk`: the watch app.
+- `aaps-….apk`: l'app per il telefono.
+- `aaps-wear-….apk`: l'app per l'orologio.
 
-L'apk Wear segue la [variante](#browserbuild-variant) che hai scelto per la build: `fullRelease` dà l'app **AAPS Wear**, `aapsclientRelease` l'app **AAPSClient Wear**, `pumpcontrolRelease` l'app **PumpControl Wear**. Each Wear app only talks to its matching phone app.
+L'apk Wear segue la [variante](#browserbuild-variant) che hai scelto per la build: `fullRelease` dà l'app **AAPS Wear**, `aapsclientRelease` l'app **AAPSClient Wear**, `pumpcontrolRelease` l'app **PumpControl Wear**. Ogni app Wear comunica solo con la sua app corrispondente sul telefono.
 
 Dove trovare l'apk Wear:
 
-- **AAPS Builder**: nella pagina della build, scorri in basso fino ad **Artifacts** (file prodotti) e scarica `aaps-wear-….apk` accanto all'app del telefono, come mostrato in [Passo 5 – Installa l'app sul telefono](#aaps-builder-step5). Download it on the phone that runs **AAPS** if you install the watch app from the phone (Wear Installer 2 or Easy Fire Tools), or on your computer if you use ADB.
+- **AAPS Builder**: nella pagina della build, scorri in basso fino ad **Artifacts** (file prodotti) e scarica `aaps-wear-….apk` accanto all'app del telefono, come mostrato in [Passo 5 – Installa l'app sul telefono](#aaps-builder-step5). Scaricalo sul telefono che esegue **AAPS** se installi l'app dell'orologio dal telefono (Wear Installer 2 o Easy Fire Tools), oppure sul computer se usi ADB.
 
   ![Artifacts con le app per il telefono e per l'orologio](../images/Building-the-App/CI/AapsBuilder52_Artifacts.png)
 
-- **Fork with Google Drive**: open your Google Drive, folder `AAPS`, then the folder of the version you built. It contains the phone apk and the Wear apk, see [Step 4 – Build the APK](#github-build-apk).
+- **Fork con Google Drive**: apri il tuo Google Drive, la cartella `AAPS`, poi la cartella della versione che hai creato. Contiene l'apk del telefono e l'apk Wear, vedi [Build da browser – Passo 4: Crea l'APK](#github-build-apk).
 
   ![Posizione su Google Drive](../images/update/CI/GitHubActions5.png)
 
-Conserva l'apk Wear insieme all'apk del telefono nei tuoi backup. With **AAPS Builder**, the files stay on the build page for 14 days only.
+Conserva l'apk Wear insieme all'apk del telefono nei tuoi backup. Con **AAPS Builder**, i file restano sulla pagina della build solo per 14 giorni.
 
-Next: install the Wear apk on the watch, see [Set up AAPS on your Wear OS watch](WearOsSmartwatch.md).
+Poi: installa l'apk Wear sull'orologio, vedi [AAPS su smartwatch Wear OS](WearOsSmartwatch.md).
 
 (building-aaps-wear-os-android-studio)=
 
 ### Android Studio
 
-L'apk Wear si crea come l'apk del telefono, con una seconda build firmata. Do it right after the phone apk, with the same Android Studio version and the same keystore.
+L'apk Wear si crea come l'apk del telefono, con una seconda build firmata. Fallo subito dopo l'apk del telefono, con la stessa versione di Android Studio e lo stesso keystore.
 
-- Follow the instructions for [Android Studio Build](../SettingUpAaps/ComputerBuild.md).
-- When you reach [module selection](#Building-APK-wearapk) in "Build the AAPS signed apk", make sure to select **`AndroidAPS.wear`**.
+- Segui le istruzioni di [Build con Android Studio](../SettingUpAaps/ComputerBuild.md).
+- Quando arrivi alla [selezione del modulo](#Building-APK-wearapk) in "Crea l'apk firmato di AAPS", assicurati di selezionare **`AndroidAPS.wear`**.
 
 ![Modulo Wear](../images/Building-the-App/wear_build1.png)
 
@@ -68,28 +68,28 @@ Seleziona "**fullRelease**" per generare il file apk Wear di **AAPS**.
 
 ![Modulo Wear](../images/Building-the-App/wear_build2.png)
 
-If you prefer, you can build **“pumpcontrolRelease”** instead, from the drop-down menu, which will allow you to just remotely control the pump but without looping.
+Se preferisci, dal menu a discesa puoi creare invece **“pumpcontrolRelease”**: ti permette di controllare il micro a distanza, ma senza il loop.
 
-Next: install the Wear apk on the watch, see [Set up AAPS on your Wear OS watch](WearOsSmartwatch.md).
+Poi: installa l'apk Wear sull'orologio, vedi [AAPS su smartwatch Wear OS](WearOsSmartwatch.md).
 
 (building-aaps-wear-os-troubleshooting)=
 
-#### Troubleshooting the Android Studio build
+#### Risoluzione problemi della build con Android Studio
 
-In the process of building the full **AAPS** app (and in fact any signed app), Android Studio generates a .json file in the same folder. This then causes errors with [uncommitted changes](#troubleshooting_androidstudio-uncommitted-changes) when you try to build the next signed app, like the **AAPS** wear app. The quickest way to resolve this is to navigate to the folder where the full AAPS app has been built, your folder is probably something like:
+Durante la creazione dell'app **AAPS** completa (e in realtà di qualsiasi app firmata), Android Studio genera un file .json nella stessa cartella. Questo causa poi errori di [modifiche non committate](#troubleshooting_androidstudio-uncommitted-changes) quando provi a creare la app firmata successiva, come l'app Wear di **AAPS**. Il modo più rapido per risolvere è andare nella cartella in cui è stata creata l'app AAPS completa. La tua cartella è probabilmente simile a questa:
 
 `C:\Users\Your Name\AndroidStudioProjects\AndroidAPS\app\full\release.`
 
-Elimina il file .json che non serve, oppure spostalo fuori dalla cartella. Then try to build the **AAPS** wear app again. If that doesn't work, the more detailed [troubleshooting guide](../GettingHelp/TroubleshootingAndroidStudio.md) will help you to identify the specific file causing the issue, which could also be your keystore file.
+Elimina il file .json che non serve, oppure spostalo fuori dalla cartella. Poi prova di nuovo a creare l'app Wear di **AAPS**. Se non funziona, la [guida alla risoluzione dei problemi](../GettingHelp/TroubleshootingAndroidStudio.md) più dettagliata ti aiuta a individuare il file che causa il problema. Potrebbe essere anche il tuo file keystore.
 
 (building-aaps-wear-os-cli)=
 
 ### Riga di comando
 
-Follow [Build instructions for the command-line](../SettingUpAaps/CLIBuild.md) and repeat the compile and sign steps for the `wear` module, with the same keystore:
+Segui [Build da riga di comando](../SettingUpAaps/CLIBuild.md) e ripeti i passaggi di compilazione e firma per il modulo `wear`, con lo stesso keystore:
 
 ```sh
 ./gradlew :wear:assembleFullRelease
 ```
 
-L'apk Wear non firmato viene scritto in `wear/build/outputs/apk/full/release/`. Sign it with `apksigner` exactly like the phone apk, then install it on the watch, see [Set up AAPS on your Wear OS watch](WearOsSmartwatch.md).
+L'apk Wear non firmato viene scritto in `wear/build/outputs/apk/full/release/`. Firmalo con `apksigner` esattamente come l'apk del telefono, poi installalo sull'orologio, vedi [AAPS su smartwatch Wear OS](WearOsSmartwatch.md).
