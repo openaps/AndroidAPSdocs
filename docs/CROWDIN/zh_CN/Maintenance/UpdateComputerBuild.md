@@ -5,7 +5,7 @@
 由于医疗器械相关法规，**AAPS** 不提供下载。构建该应用供自己使用是合法的，但不得将副本提供给他人详情请参阅[常见问题页面](../UsefulLinks/FAQ.md)。
 
 ```{note}
-In case you want to build **AAPS** on a new computer: copy your back-up keystore file to the new computer. 然后按照 [首次构建 **AAPS** 流程](../SettingUpAaps/BuildingAaps.md) 操作，而非本指南。唯一区别在于您可以选择已复制的密钥库文件而无需新建。
+如果您想在新电脑上构建 **AAPS**：请把备份的密钥库文件复制到新电脑上。然后按照 [首次构建 **AAPS** 流程](../SettingUpAaps/BuildingAaps.md) 操作，而非本指南。唯一区别在于您可以选择已复制的密钥库文件而无需新建。
 ```
 
 ## 使用 Android Studio 更新到 AAPS 新版本的概览
@@ -15,7 +15,7 @@ In case you want to build **AAPS** on a new computer: copy your back-up keystore
 :local: true
 ```
 
-In case you experience problems, see separate page for [troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
+如果遇到问题，请参阅单独的 [Android Studio 故障排除](../GettingHelp/TroubleshootingAndroidStudio.md)页面。
 
 ### Export your settings
 
@@ -53,7 +53,7 @@ In case you experience problems, see separate page for [troubleshooting Android 
 * 等待下载完成，底部状态栏会显示进度。完成后，会显示成功消息。
 
   ```{note}
-  更新的文件可能不同！ This is not an indication of a problem.
+  更新的文件可能不同！这并不表示有问题。
   ```
 
    ![Android Studio - Pull 成功](../images/update/06_GitPullSuccess.png)
@@ -82,7 +82,7 @@ This check is particularly indicated if you have already built a previous versio
 若您使用 Android Studio 中已有的密钥库完成构建，则无需删除手机上的现有应用。安装APK时，按照提示安装更新。对于其他场景，例如在Android Studio中为您的签名APK建立新的密钥库，您需要在安装APK之前删除旧的应用程序。**确保导出您的设置！**
 ```
 
-See the instructions for [transferring and installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md). Where Google's [Android developer verification](#android-developer-verification) is enforced (from September 2026, depending on your country), install with [ADB](#android-developer-verification-adb) instead of tapping the APK file.
+请参阅[在智能手机上传输和安装 AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md) 的说明。在 Google 强制实行 [Android 开发者验证](#android-developer-verification)的地区（从 2026 年 9 月起，取决于您所在的国家），请使用 [ADB](#android-developer-verification-adb) 安装，而不是点击 APK 文件安装。
 
 从[这里](#Update-to-new-version-check-aaps-version-on-phone)继续。
 
@@ -94,6 +94,6 @@ See the instructions for [transferring and installing AAPS](../SettingUpAaps/Tra
 
 深呼吸！
 
-Then check if your problem is already documented on the separate page [troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
+然后查看您的问题是否已在单独的 [Android Studio 故障排除](../GettingHelp/TroubleshootingAndroidStudio.md)页面中有说明。
 
 If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
