@@ -41,8 +41,8 @@
 为便于AAPS远程发送指令，需在泵上配置以下设置。美敦力715泵上更改每个设置所需的操作步骤已在各项设置后用括号标出。具体步骤可能因泵型号和/或固件版本而异。
 
 - **启用泵的远程模式**（在泵上按Act键，进入Utilities -> Remote Options，选择On，在下一屏幕选择Add ID并添加任意随机ID如111111）。远程ID列表中必须至少有一个ID，泵才会接收远程通讯。
-- **Set Max Basal** (On the pump press Act and go to Basal and then select Max Basal Rate) As an example setting this value to four times your maximum standard basal rate would allow a 400% Temporary Basal Rate. 泵允许的最大值为每小时34.9单位。
-- **Set Max Bolus** (On the pump press Act and go to Bolus and then select Max Bolus) This is the largest bolus that the pump will accept. 泵允许的最大值为25单位。
+- **设置最大基础率**（在泵上按 Act，进入 Basal，然后选择 Max Basal Rate）。例如，把此值设为您标准基础率最大值的四倍，就允许 400% 的临时基础率。泵允许的最大值为每小时34.9单位。
+- **设置最大大剂量**（在泵上按 Act，进入 Bolus，然后选择 Max Bolus）。这是泵能接受的最大大剂量。泵允许的最大值为25单位。
 - **将配置文件设为标准**。（在泵上按Act键，进入Basal然后选择Patterns）泵只需一个配置文件，因为AAPS将在您的手机上管理不同的配置文件。无需其他模式。
 - **设置临时基础率类型**（在泵上按Act键，进入Basal然后选择Temp Basal Type）。选择绝对量（非百分比）。
 
@@ -75,13 +75,13 @@
 
 - **泵序列号**：显示在泵背面，以SN开头。只需输入显示的6位数字，无需输入任何字母字符（例如123456）。
 - **泵型号**：您正在使用的泵型号（例如522）。 
-- **泵频率**：根据泵的原始销售地区有两种选项。 Please check the [FAQ](#MedtronicPump-faq) if you are unsure which option to select: 
-    - for US & Canada, frequency used is 916 MHz
-    - for Worldwide, frequency used is 868 MHz
+- **泵频率**：根据泵的原始销售地区有两种选项。如果您不确定选择哪个选项，请查看[常见问题解答](#MedtronicPump-faq)： 
+    - 美国和加拿大使用的频率是 916 MHz
+    - 全球其他地区使用的频率是 868 MHz
 - **泵上的最大基础率(U/h)**：必须与泵上的设置保持一致（参见上文“泵的配置”部分）。同样，必须谨慎选择此设置，因为它决定了 AAPS 能通过基础率输注多少胰岛素。这将实际设定临时基础率的最大值。例如，将此值设为标准最大基础率的四倍，将允许400%的临时基础率。泵允许的最大值为每小时34.9单位。
 - **泵上的最大大剂量（U）**（每小时）：必须与泵上的设置保持一致（参见上文“泵的配置”部分）。此设置需要慎重考虑，因为它决定了 AAPS 能设置的最大大剂量。
 - **启动大剂量之前的延迟**：发出大剂量指令后，到指令真正发送给泵之前等待的秒数。这段时间让用户在错误发送大剂量指令时可以取消该大剂量。无法取消已通过 AAPS 开始的大剂量。取消已开始的大剂量的唯一方法是手动暂停泵，然后再恢复。
-- **Medtronic Encoding**: Determines where the Medtronic encoding is carried out (hardware or software). 首选选择硬件编码（即由Rileylink兼容设备执行），这样可减少数据传输量。若出现频繁断开连接的情况，选择软件编码（即由AAPS执行）可能有所帮助。如果您在Rileylink设备上使用0.x版本固件，此设置将被忽略。
+- **美敦力 编码**：决定美敦力编码在哪里进行（硬件或软件）。首选选择硬件编码（即由Rileylink兼容设备执行），这样可减少数据传输量。若出现频繁断开连接的情况，选择软件编码（即由AAPS执行）可能有所帮助。如果您在Rileylink设备上使用0.x版本固件，此设置将被忽略。
 - **电池类型 (电源视图)**：为了正确判断剩余电量，您应选择正在使用的 AAA 电池类型。当选择非简易视图时，AAPS将显示计算得出的剩余电量百分比及电压值。可选选项如下：
     
     - 未选择 (简单视图)
@@ -166,7 +166,7 @@ AAPS使用序列号进行同步，且该序列号会暴露给NS。由于掌握�
 
 ### OpenAPS用户
 
-OpenAPS用户须知：AAPS与美敦力泵配合使用的方案与OpenAPS完全不同。使用 AAPS 时，与泵交互的主要方式是通过您的手机。 In normal use cases it is likely that the only time it is required to use the pump menu is when changing reservoirs. 这与使用 OpenAPS 时很不同：在 OpenAPS 中，通常至少有一部分大剂量是通过泵上的快速大剂量按钮输注的。如果用泵手动输注大剂量，而 AAPS 同时也尝试输注，可能会出现问题。系统设有检查机制来预防此类问题，但仍应尽可能避免这种情况。
+OpenAPS用户须知：AAPS与美敦力泵配合使用的方案与OpenAPS完全不同。使用 AAPS 时，与泵交互的主要方式是通过您的手机。在正常使用中，通常只有在更换储药器时才需要使用泵的菜单。这与使用 OpenAPS 时很不同：在 OpenAPS 中，通常至少有一部分大剂量是通过泵上的快速大剂量按钮输注的。如果用泵手动输注大剂量，而 AAPS 同时也尝试输注，可能会出现问题。系统设有检查机制来预防此类问题，但仍应尽可能避免这种情况。
 
 ### 日志记录
 
@@ -200,7 +200,7 @@ GNARL 代码完全支持 AAPS 中美敦力驱动程序使用的所有功能，�
 
 (MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump)=
 
-### What to do if I lose connection to RileyLink and/or pump?
+### 如果与 RileyLink 和/或泵失去连接，该怎么办？
 
 可尝试以下多种方法解决连接问题。
 
@@ -220,7 +220,7 @@ GNARL 代码完全支持 AAPS 中美敦力驱动程序使用的所有功能，�
 
 - NA - 北美地区（频率选择中需选"美国及加拿大(916 MHz)"）
 - CA - 加拿大（频率选择中需选"美国及加拿大(916 MHz)"）
-- WW - Worldwide (in frequency selection you need to select "Worldwide (868 MHz)")
+- WW - 全球（在频率选择中需要选择“全球 (868 Mhz)”）
 
 (MedtronicPump-pump-unreachable)=
 
@@ -229,7 +229,7 @@ GNARL 代码完全支持 AAPS 中美敦力驱动程序使用的所有功能，�
 有些美敦力泵在 **AAPS** 更新后会报告“泵无法连接”（pump unreachable）错误。要修复此问题，请更改编码类型：
 
 1. 进入 **配置** > **胰岛素泵**，然后点击 **Medtronic** 卡片上的 **设置**。
-2. Set **Medtronic Encoding** to **Hardware 4b6b Encoding**.
+2. 把 **美敦力 编码** 设为 **硬件 4b6b 编码**。
 
 ## 获取帮助途径
 
