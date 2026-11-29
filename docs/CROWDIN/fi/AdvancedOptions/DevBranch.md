@@ -1,24 +1,24 @@
-# Development branch
+# Dev-haara
 
 ```{warning}
-Dev branch is for the further development of AAPS only. It should be used on a separate phone for testing <font color="#FF0000">**not for actual looping!**</font>
+Dev-haara on tarkoitettu vain AAPS:n jatkokehitykseen. Sitä tulee käyttää testaukseen erillisellä puhelimella, <font color="#FF0000">**ei varsinaiseen loopin käyttöön!**</font>
 ```
 
-The most stable version of AAPS to use is that in the [Master branch](https://github.com/nightscout/AndroidAPS/tree/master). It is advised to stay on the Master branch for actual looping.
+AAPS:n vakain versio on [master-haarassa](https://github.com/nightscout/AndroidAPS/tree/master). Varsinaiseen loopin käyttöön on suositeltavaa pysyä master-haarassa.
 
-The dev version of AAPS is only for developers and testers comfortable dealing with stacktraces, looking through log files and maybe firing up the debugger to produce bug reports that are helpful to the developers (in short: people that know what they are doing without being assisted!). Therefore many unfinished features are disabled. To enable these features enter **Engineering Mode** by creating a file named `engineering_mode` in the directory /AAPS/extra. Enabling the engineering mode might break the loop entirely.
+AAPS:n dev-versio on tarkoitettu vain kehittäjille ja testaajille, jotka osaavat käsitellä stacktraceja, tutkia lokitiedostoja ja tarvittaessa käynnistää debuggerin tehdäkseen kehittäjille hyödyllisiä virheraportteja (lyhyesti: ihmisille, jotka tietävät mitä tekevät ilman apua!). Siksi monet keskeneräiset ominaisuudet on poistettu käytöstä. Ota nämä ominaisuudet käyttöön siirtymällä **Engineering-tilaan**: luo tiedosto nimeltä `engineering_mode` hakemistoon /AAPS/extra. Engineering-tilan käyttöönotto voi rikkoa loopin kokonaan.
 
-However, the Dev branch is a good place to see what features are being tested and to help iron out the bugs and give feedback on how the new features work in practice. Often people will test the Dev branch on an old phone and pump until they are confident it is stable - any use of it is at your own risk. When testing any new features, remember that you are choosing to test a still-in-development feature. Do so at your own risk & with due diligence to keep yourself safe.
+Dev-haara on kuitenkin hyvä paikka nähdä, mitä ominaisuuksia testataan, auttaa korjaamaan virheitä ja antaa palautetta siitä, miten uudet ominaisuudet toimivat käytännössä. Usein dev-haaraa testataan vanhalla puhelimella ja pumpulla, kunnes ollaan varmoja, että se on vakaa – kaikki käyttö on omalla vastuullasi. Kun testaat uusia ominaisuuksia, muista, että olet itse valinnut testata vielä kehitteillä olevaa ominaisuutta. Tee se omalla vastuullasi ja huolellisesti, jotta pysyt turvassa.
 
-If you find a bug or think something wrong has happened when using the Dev branch, then view the [issues tab](https://github.com/nightscout/AndroidAPS/issues) to check whether anyone else has found it, or add it yourself if not. The more information you can share here the better (don't forget you may need to share your [log files](../GettingHelp/AccessingLogFiles.md)). The new features can also be discussed on [discord](https://discord.gg/4fQUWHZ4Mw).
+Jos löydät virheen tai epäilet, että jokin meni pieleen dev-haaraa käyttäessäsi, tarkista [issues-välilehdeltä](https://github.com/nightscout/AndroidAPS/issues), onko joku muu jo löytänyt sen, ja jos ei, lisää se itse. Mitä enemmän tietoa voit jakaa, sen parempi (muista, että sinun on ehkä jaettava myös [lokitiedostosi](../GettingHelp/AccessingLogFiles.md)). Uusista ominaisuuksista voi keskustella myös [Discordissa](https://discord.gg/4fQUWHZ4Mw).
 
-A dev version has an expiration date. This seems inconvenient when using it satisfactorily, but serves a purpose. When a single dev version is doing the rounds, it is easier to keep track of bugs that people are reporting. The developers do not want to be in a position where there are three versions of dev in the wild where bugs are fixed in some and not others, and people continue to report the fixed ones.
+Dev-versiolla on viimeinen käyttöpäivä. Tämä tuntuu hankalalta, jos versio toimii hyvin, mutta sillä on tarkoituksensa. Kun liikkeellä on vain yksi dev-versio, ihmisten raportoimia virheitä on helpompi seurata. Kehittäjät eivät halua tilannetta, jossa käytössä on kolme dev-versiota, joista virheet on korjattu joistakin mutta ei kaikista, ja ihmiset raportoivat yhä jo korjattuja virheitä.
 
 (branch-ci-test)=
 
-## Test a specific branch (branch-ci)
+## Tietyn haaran testaaminen (branch-ci)
 
-To build a test branch, select branch-ci, which allows you to choose a specific branch for APK creation. You can use this method when you need to test the dev branch.
+Testihaaran rakentamiseksi valitse branch-ci, jolla voit valita tietyn haaran APK:n luomista varten. Voit käyttää tätä tapaa, kun haluat testata dev-haaraa.
 
 ![aaps_ci_branch_ci1](../images/Building-the-App/CI/aaps_ci_branch_ci1.png)
 
@@ -26,11 +26,11 @@ To build a test branch, select branch-ci, which allows you to choose a specific 
 
 (github-pr-test)=
 
-## Test items in a pull request (GitHub CI actions deploy)
+## Pull requestin muutosten testaaminen (GitHub CI actions deploy)
 
-Available from 3.3.2.1.dev
+Saatavilla versiosta 3.3.2.1.dev alkaen
 
-- Suitable for testers or those helping with testing.
+- Sopii testaajille tai testauksessa auttaville.
 
 ```{eval-rst}
 .. raw:: html
@@ -51,22 +51,22 @@ Available from 3.3.2.1.dev
 
 ![aaps_ci_pr_ci](../images/Building-the-App/CI/aaps_ci_pr_ci.png)
 
-- Target repository: the repository that contains the PR, in the format owner/repo. Leave the default **nightscout/AndroidAPS** unless you were told to use another repository (only developers should do this).
+- Target repository: repositorio, jossa PR on, muodossa owner/repo. Jätä oletusarvoksi **nightscout/AndroidAPS**, ellei sinua ole neuvottu käyttämään toista repositoriota (vain kehittäjien pitäisi tehdä näin).
 
-- PR number: Please enter the PR number that you want to test.
+- PR number: Kirjoita sen pull requestin (PR) numero, jota haluat testata.
 
-- PR reference types: PR reference types include two options:
+- PR reference types: Vaihtoehtoja on kaksi:
     
     - head:
-    - Fetches the actual content from the PR author’s branch (i.e., the original commit history without any merge operations).
-    - This is equivalent to the original state of the PR branch, as if it were fetched directly from a fork or feature branch.
+    - Hakee varsinaisen sisällön PR:n tekijän haarasta (eli alkuperäisen commit-historian ilman yhdistämistoimintoja).
+    - Tämä vastaa PR-haaran alkuperäistä tilaa, ikään kuin se haettaisiin suoraan forkista tai feature-haarasta.
     
     - merge:
     
-    - Fetches the result of GitHub’s pre-simulated merge of the PR into the target branch (e.g., dev).
-    - This is a virtual merge commit automatically created by GitHub.
-    - This commit only exists when the PR has no conflicts and is mergeable.
+    - Hakee tuloksen GitHubin valmiiksi simuloimasta PR:n yhdistämisestä (merge) kohdehaaraan (esim. dev).
+    - Tämä on GitHubin automaattisesti luoma virtuaalinen merge-commit.
+    - Tämä commit on olemassa vain, jos PR:ssä ei ole ristiriitoja ja sen voi yhdistää.
     
     - variant:
     
-    - Please refer to [variant](#browserbuild-variant)
+    - Katso [variantti](#browserbuild-variant)
