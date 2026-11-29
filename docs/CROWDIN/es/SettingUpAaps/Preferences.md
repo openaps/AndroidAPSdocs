@@ -31,7 +31,7 @@ En **AAPS** v4, las preferencias están en la pantalla **Ajustes**. Hay tres for
 - Por defecto, **AAPS** usa el idioma del teléfono (recomendado).
 
 - Si quieres **AAPS** en otro idioma distinto al del teléfono, elígelo aquí. En Android 13 y versiones más nuevas, **AAPS** lo registra en Android como su propio idioma de la app, así que todas sus pantallas, la pantalla principal, los widgets y la forma de escribir los números lo siguen.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- El ajuste siempre se llama **Language**, y cada idioma aparece con su propio nombre (por ejemplo *Deutsch*, *Français* o *Polski*). Así puedes volver a encontrar tu idioma, incluso cuando **AAPS** está en un idioma que no sabes leer.
 
 - Cuando cambias el idioma, los textos de **AAPS** pasan al nuevo idioma de inmediato. Si algunos textos siguen en el idioma anterior, reinicia **AAPS**.
 - En Android 12 este ajuste no se muestra: **AAPS** siempre usa el idioma del teléfono.
@@ -87,9 +87,9 @@ Elige entre el tema claro, el tema oscuro o seguir el ajuste del sistema del tel
 
 ![Ajustes > Protección](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Sea cual sea la protección que elijas (contraseña personalizada, PIN o biometría), la solicitud también acepta tu **contraseña maestra**. Si olvidas una contraseña personalizada o un PIN, escribe en su lugar la contraseña maestra.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Una contraseña personalizada o un PIN que nunca has introducido cuenta como sin protección: **AAPS** no la pide.
 
 (Preferences-master-password)=
 ### KEEP
@@ -115,9 +115,9 @@ Si olvidaste tu contraseña maestra, mira [¿Cómo restablecer la contraseña ma
 
 ### KEEP
 
-Si la aplicación está protegida, tienes que introducir la contraseña o usar la autenticación biométrica del teléfono para abrir **AAPS**, y otra vez cuando vuelvas a ella después del [tiempo de espera de protección](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Si la aplicación está protegida, tienes que introducir la contraseña o usar la autenticación biométrica del teléfono para abrir **AAPS**, y otra vez cuando vuelvas a ella después del [tiempo de espera de protección](#Preferences-password-and-pin-retention). Hasta que lo hagas, la pantalla queda tapada: tu glucosa, tu IOB y los gráficos no se pueden leer detrás de la solicitud.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Si cancelas la solicitud o falla la autenticación, **AAPS** muestra *Autorización errónea* y cierra su pantalla. Sigue funcionando en segundo plano si antes se abrió correctamente.
 
 ### KEEP
 
