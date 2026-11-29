@@ -1,37 +1,37 @@
 (medtrum-nano-300u)=
 # Medtrum Nano 200U / 300U
 
-These instructions are for configuring the Medtrum insulin pump.
+הוראות אלה מיועדות להגדרת משאבת האינסולין Medtrum.
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-## Pump capabilities with AAPS
-* All loop functionality supported (SMB, TBR etc)
-* Automatic DST and timezone handling
+## יכולות המשאבה עם AAPS
+* כל תפקודי הלולאה נתמכים (SMB, TBR וכו')
+* טיפול אוטומטי בשעון קיץ (DST) ובאזורי זמן
 * בולוס ממושך אינו נתמך במנהל ההתקן של AAPS
 
-## Hardware and software requirements
+## דרישות חומרה ותוכנה
 * **בסיסי משאבה של Medtrum ופאצ'ים (מכלים) תואמים**
-    - Currently supported:
+    - נתמכים כעת:
         - Medtrum TouchCare Nano 200U עם בסיסי משאבה מדגמים **MD0201** ו־**MD8201**.
         - Medtrum TouchCare 300U עם בסיס משאבה מדגם **MD8301**.
-        - If you have an unsupported model and are willing to donate hardware or assist with testing, please contact us via discord [here](https://discordapp.com/channels/629952586895851530/1076120802476441641).
+        - אם יש לכם דגם שאינו נתמך ואתם מוכנים לתרום חומרה או לסייע בבדיקות, פנו אלינו דרך discord [כאן](https://discordapp.com/channels/629952586895851530/1076120802476441641).
 * **AAPS בנוי ומותקן** לפי ההוראות ב־[בניית ה־APK](../SettingUpAaps/BuildingAaps.md).
 * **טלפון Android תואם** עם חיבור בלוטות' (BLE)
-    - See AAPS [Release Notes](../Maintenance/ReleaseNotes.md)
+    - ראו את [הערות הגרסה](../Maintenance/ReleaseNotes.md) של AAPS
 
-## Before you begin
+## לפני שמתחילים
 
 **בטיחות קודמת לכל** אין לבצע תהליך זה בסביבה שבה לא ניתן להתאושש משגיאה (חובה שיהיו פאצ'ים נוספים, אינסולין ומכשירים לשליטה במשאבה).
 
 **ה־PDM ואפליקציית Medtrum לא יעבדו עם פאץ' שהופעל באמצעות AAPS.** ייתכן שבעבר השתמשתם ב־PDM או באפליקציית Medtrum כדי לשלוח פקודות למשאבה. מטעמי אבטחה, ניתן להשתמש בפאץ' שהופעל רק עם המכשיר או האפליקציה שבאמצעותם הוא הופעל.
 
-*This does NOT mean that you should throw away your PDM. It is recommended to keep it somewhere safe as a backup in case of emergencies, for instance if your phone gets lost or AAPS is not working correctly.*
+*אין פירוש הדבר שעליכם לזרוק את ה־PDM. מומלץ לשמור אותו במקום בטוח כגיבוי למקרי חירום, למשל אם הטלפון אבד או AAPS אינו פועל כראוי.*
 
-**Your pump will not stop delivering insulin when it is not connected to AAPS** Default basal rates are programmed on the pump as defined in the current active profile. As long as AAPS is operational, it will send temporary basal rate commands that run for a maximum of 120 minutes. אם מסיבה כלשהי המשאבה אינה מקבלת פקודות חדשות (למשל, כי התקשורת אבדה עקב המרחק בין המשאבה לטלפון), היא תחזור לקצב הבזאלי המוגדר בה כברירת מחדל לאחר סיום הבזאלי הזמני.
+**המשאבה לא תפסיק לתת אינסולין כאשר אינה מחוברת ל־AAPS** מינוני ברירת המחדל הבזאליים מתוכנתים במשאבה לפי הפרופיל הפעיל הנוכחי. כל עוד AAPS פועל, הוא ישלח פקודות בזאלי זמני שיימשכו לכל היותר 120 דקות. אם מסיבה כלשהי המשאבה אינה מקבלת פקודות חדשות (למשל, כי התקשורת אבדה עקב המרחק בין המשאבה לטלפון), היא תחזור לקצב הבזאלי המוגדר בה כברירת מחדל לאחר סיום הבזאלי הזמני.
 
 **פרופיל AAPS אינו תומך במשבצות זמן של 30 דקות לקצב הבזאלי** אם AAPS חדש עבורכם ואתם מגדירים את פרופיל הקצב הבזאלי בפעם הראשונה, שימו לב: קצבים בזאליים שמתחילים בחצי שעה אינם נתמכים, ויש להתאים את פרופיל הקצב הבזאלי כך שכל מינון יתחיל בשעה עגולה. לדוגמה, אם יש קצב בזאלי של 1.1 יחידות שמתחיל בשעה 09:30, נמשך שעתיים ומסתיים בשעה 11:30, זה לא יעבוד. יהיה עליכם לשנות את טווח הזמן של קצב בזאלי זה, 1.1 יחידות, ל־9:00-11:00 או ל־10:00-12:00. אף שחומרת משאבת Medtrum עצמה תומכת במקטעים של 30 דקות בפרופיל הקצב הבזאלי, האלגוריתמים של AAPS אינם יכולים כרגע להתחשב בהם.
 
@@ -45,7 +45,7 @@ These instructions are for configuring the Medtrum insulin pump.
 כאשר מפעילים פאץ' עם **AAPS**, **חובה** לכבות כל מכשיר אחר שיכול לתקשר עם בסיס המשאבה של Medtrum, למשל PDM פעיל או אפליקציית Medtrum.
 ```
 
-### Step 1: Select Medtrum pump
+### שלב 1: בחירת משאבת Medtrum
 
 #### Option 1: New installations
 
@@ -72,7 +72,7 @@ These instructions are for configuring the Medtrum insulin pump.
 ![מסך המשאבה של Medtrum לפני צימוד](../images/v4/Pumps/medtrum_pump_screen.png)
 
 (medtrum-step-2)=
-### Step 2: Change Medtrum settings
+### שלב 2: שינוי הגדרות Medtrum
 
 יש ללחוץ על **הגדרות** בכרטיס **Medtrum** ב־**הגדרות תצורה** > **משאבה**. אפשר גם ללחוץ על סמל גלגל השיניים בפינה העליונה של מסך המשאבה של Medtrum. כך נפתחות **הגדרות משאבת Medtrum**:
 
@@ -93,12 +93,12 @@ These instructions are for configuring the Medtrum insulin pump.
 
 הערה: במצב שקט **AAPS** עדיין משמיע את ההתראה, בהתאם להגדרות עוצמת הקול של הטלפון. אם לא מגיבים להתראה, הפאץ' יצפצף בסופו של דבר.
 
-#### Notification on pump warning
+#### התראה על אזהרת משאבה
 
-***Default: Enabled.***
+***ברירת מחדל: מופעל.***
 
 הגדרה זו משנה את האופן שבו **AAPS** מציג הודעות על אזהרות משאבה שאינן קריטיות. כאשר ההגדרה מופעלת, מוצגת הודעה בטלפון כאשר מתרחשת אזהרת משאבה, כולל:
-- Low battery
+- סוללה חלשה
 - מכל נמוך (20 יחידות)
 - הפאץ' יפוג בקרוב
 
@@ -107,7 +107,7 @@ These instructions are for configuring the Medtrum insulin pump.
 (medtrum-patch-expiration)=
 #### תפוגת הפאץ'
 
-***Default: Enabled.***
+***ברירת מחדל: מופעל.***
 
 הגדרה זו משנה את התנהגות הפאץ'. כאשר ההגדרה מופעלת, תוקף הפאץ' פג לאחר 3 ימים, והוא נותן אזהרה קולית אם הצליל מופעל. לאחר 3 ימים ו־8 שעות הפאץ' מפסיק לפעול.
 
@@ -115,31 +115,31 @@ These instructions are for configuring the Medtrum insulin pump.
 
 #### אזהרת תפוגת משאבה [שעות]
 
-***Default: 72 hours.***
+***ברירת מחדל: 72 שעות.***
 
 הגדרה זו משנה את מועד אזהרת התפוגה. כאשר [תפוגת הפאץ'](#medtrum-patch-expiration) מופעלת, **AAPS** מציג הודעה מספר זה של שעות לאחר ההפעלה.
 
 #### אינסולין מקסימלי לשעה [יחידות]
 
-***Default: 25U.***
+***ברירת מחדל: 25U.***
 
-This setting changes the maximum amount of insulin that can be delivered in one hour. אם חורגים ממגבלה זו, הפאץ' מושהה ומפעיל התראה. ניתן לאפס את ההתראה בעזרת הלחצן **איפוס התראות** במסך המשאבה, ראו [איפוס התראות](#nano-reset-alarms).
+הגדרה זו משנה את כמות האינסולין המרבית שניתן לתת בשעה אחת. אם חורגים ממגבלה זו, הפאץ' מושהה ומפעיל התראה. ניתן לאפס את ההתראה בעזרת הלחצן **איפוס התראות** במסך המשאבה, ראו [איפוס התראות](#nano-reset-alarms).
 
-Set this to a sensible value for your insulin requirements.
+הגדירו ערך סביר בהתאם לצורכי האינסולין שלכם.
 
 #### מקסימום אינסולין יומי [יחידות]
 
-***Default: 80U.***
+***ברירת מחדל: 80U.***
 
-This setting changes the maximum amount of insulin that can be delivered in one day. אם חורגים ממגבלה זו, הפאץ' מושהה ומפעיל התראה. ניתן לאפס את ההתראה בעזרת הלחצן **איפוס התראות** במסך המשאבה, ראו [איפוס התראות](#nano-reset-alarms).
+הגדרה זו משנה את כמות האינסולין המרבית שניתן לתת ביום אחד. אם חורגים ממגבלה זו, הפאץ' מושהה ומפעיל התראה. ניתן לאפס את ההתראה בעזרת הלחצן **איפוס התראות** במסך המשאבה, ראו [איפוס התראות](#nano-reset-alarms).
 
-Set this to a sensible value for your insulin requirements.
+הגדירו ערך סביר בהתאם לצורכי האינסולין שלכם.
 
 #### סריקה בשגיאת חיבור
 
-***Default: Off.***
+***ברירת מחדל: כבוי.***
 
-Located under **Advanced Settings**.
+נמצאת תחת **הגדרות מתקדמות**.
 
 יש להפעיל הגדרה זו רק אם יש בעיות חיבור. כאשר ההגדרה מופעלת, מנהל ההתקן סורק שוב לאיתור המשאבה לפני שהוא מנסה להתחבר אליה מחדש. יש לוודא שהרשאת המיקום של **AAPS** מוגדרת ל־"Allow all the time" (לאפשר כל הזמן).
 
@@ -165,15 +165,15 @@ Located under **Advanced Settings**.
 
 ##### התראה כאשר המשאבה אינה זמינה
 
-***Default: Enabled.***
+***ברירת מחדל: מופעל.***
 
 הגדרה זו מופעלת באופן קבוע כאשר מנהל ההתקן של Medtrum פעיל. היא מתריעה כאשר המשאבה אינה זמינה. מצב זה יכול לקרות כאשר המשאבה מחוץ לטווח, או כאשר היא אינה מגיבה בגלל פאץ' או בסיס משאבה תקולים, למשל כאשר מים חודרים בין בסיס המשאבה לפאץ'.
 
-For safety reasons this setting cannot be disabled.
+מטעמי בטיחות, לא ניתן להשבית הגדרה זו.
 
 ##### סף למשאבה לא זמינה
 
-***Default: 30 min.***
+***ברירת מחדל: 30 דקות.***
 
 הגדרה זו קובעת כמה זמן **AAPS** ממתין לפני שהוא מתריע שהמשאבה אינה זמינה.
 
@@ -182,7 +182,7 @@ For safety reasons this setting cannot be disabled.
 (medtrum-activate-patch)=
 ### שלב 3: הפעלת פאץ'
 
-**Before you continue:**
+**לפני שתמשיכו:**
 - יש להכין את בסיס המשאבה של Medtrum ופאץ' מכל חדש.
 - יש לכבות מכשירים אחרים שיכולים לתקשר עם משאבת Medtrum (PDM ואפליקציית Medtrum).
 - רצוי לוודא ש־**AAPS** מוגדר ושיש [פרופיל מופעל](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). אם אין פרופיל פעיל, ההפעלה מתחילה בשלב **נדרש פרופיל**, שבו בוחרים את הפרופיל להפעלה.
@@ -208,7 +208,7 @@ For safety reasons this setting cannot be disabled.
 
 3. **הפעלת פאץ'**: רק כאשר **AAPS** כבר מכיר את בסיס המשאבה. במסך כתוב "אין פאץ' פעיל. לחצו על **הבא** כדי להתחיל בתהליך ההפעלה." יש לוודא שבסיס המשאבה **לא** מחובר עדיין לפאץ', ואז ללחוץ על **הבא**.
 
-![Start Activation](../images/medtrum/activation/StartActivation.png)
+![התחלת ההפעלה](../images/medtrum/activation/StartActivation.png)
 
 #### חיבור ומילוי הפאץ'
 
@@ -224,15 +224,15 @@ For safety reasons this setting cannot be disabled.
 
 #### תיחול הפאץ'
 
-![Half press](../images/medtrum/activation/HalfPress.png)
+![חצי לחיצה](../images/medtrum/activation/HalfPress.png)
 
 **אין** להסיר את נעילת הבטיחות. יש ללחוץ חצי לחיצה על לחצן המחט בפאץ', ואז ללחוץ על **הבא** כדי להתחיל בתיחול.
 
-![Prime progress](../images/medtrum/activation/PrimeProgress.png)
+![התקדמות התיחול](../images/medtrum/activation/PrimeProgress.png)
 
 יש להמתין להשלמת התיחול.
 
-![Prime complete](../images/medtrum/activation/PrimeComplete.png)
+![התיחול הושלם](../images/medtrum/activation/PrimeComplete.png)
 
 כאשר התיחול הושלם, יש ללחוץ על **הבא** כדי להמשיך.
 
@@ -254,7 +254,7 @@ For safety reasons this setting cannot be disabled.
 
 **AAPS** מפעיל את המשאבה ומגדיר את הקצב הבזאלי ההתחלתי. יש להמתין. כאשר ההפעלה הושלמה, מופיע המסך הבא:
 
-![Activation complete](../images/medtrum/activation/ActivationComplete.png)
+![ההפעלה הושלמה](../images/medtrum/activation/ActivationComplete.png)
 
 ```{admonition} Older screenshot
 :class: note
@@ -277,25 +277,25 @@ For safety reasons this setting cannot be disabled.
 
 תתבקשו לאשר שברצונכם להשבית את הפאץ' הנוכחי. **לא ניתן לבטל פעולה זו.** יש ללחוץ על **הבא** כדי להשבית, או על **ביטול** כדי לחזור למסך המשאבה.
 
-![Deactivate progress](../images/medtrum/activation/DeactivateProgress.png)
+![התקדמות ההשבתה](../images/medtrum/activation/DeactivateProgress.png)
 
 אם **AAPS** אינו יכול להשבית את הפאץ' (למשל כי בסיס המשאבה כבר הוסר מהפאץ'), יש ללחוץ על **השלכה** כדי לשכוח את סשן הפאץ' הנוכחי. לאחר מכן ניתן להפעיל פאץ' חדש.
 
-![Deactivate complete](../images/medtrum/activation/DeactivateComplete.png)
+![ההשבתה הושלמה](../images/medtrum/activation/DeactivateComplete.png)
 
 כאשר ההשבתה הושלמה, יש להחזיר את המחט לאחור ולהסיר את הפאץ' מהגוף. יש להסיר את בסיס המשאבה ולהשליך את הפאץ' המשומש. יש ללחוץ על **אישור** כדי לחזור למסך המשאבה, או על **הבא** כדי להתחיל בהפעלת פאץ' חדש.
 
 (nano-resume-interrupted-activation)=
 
-### Resume interrupted activation
+### חידוש הפעלה שנקטעה
 
 אם הפעלת פאץ' נקטעת, למשל כי הסוללה של הטלפון נגמרה, ניתן להמשיך אותה. יש לפתוח את [מסך המשאבה של Medtrum](#nano-overview) (**ניהול ← משאבה**) וללחוץ על **החלפת פאץ'**.
 
-![Resume interrupted activation](../images/medtrum/activation/ActivationInProgress.png)
+![חידוש הפעלה שנקטעה](../images/medtrum/activation/ActivationInProgress.png)
 
 יש ללחוץ על **הבא** כדי להמשיך בהפעלה. יש ללחוץ על **השלכה** כדי לאפס את מצב ההפעלה, כך שניתן יהיה להפעיל פאץ' חדש.
 
-![Reading activation status](../images/medtrum/activation/ReadingActivationStatus.png)
+![קריאת מצב ההפעלה](../images/medtrum/activation/ReadingActivationStatus.png)
 
 ```{admonition} Older screenshot
 :class: note
@@ -350,18 +350,18 @@ For safety reasons this setting cannot be disabled.
 
 (nano-reset-alarms)=
 
-### Reset alarms
+### איפוס התראות
 
 הלחצן **איפוס התראות** מופיע במסך המשאבה רק כאשר הפאץ' השהה את עצמו, למשל לאחר התראה על חריגה מהאינסולין היומי המרבי. יש ללחוץ עליו כדי לאפס את ההתראות ולחדש את מתן האינסולין.
 
-![Reset alarms](../images/medtrum/ResetAlarms.png)
+![איפוס התראות](../images/medtrum/ResetAlarms.png)
 
 ```{admonition} Older screenshot
 :class: note
 צילום המסך למעלה הוא מגרסה קודמת של **AAPS**. ב־**AAPS** 4 מסך המשאבה נראה אחרת, אבל הלחצן **איפוס התראות** פועל באותו אופן.
 ```
 
-## Switching phone, export/import settings
+## החלפת טלפון, ייצוא/ייבוא הגדרות
 
 כאשר עוברים לטלפון חדש, יש לבצע את הפעולות הבאות:
 * [ייצוא הגדרות](../Maintenance/ExportImportSettings.md) בטלפון הישן.
@@ -371,36 +371,36 @@ For safety reasons this setting cannot be disabled.
 
 לאחר ייבוא הגדרות, מנהל ההתקן מסנכרן את ההיסטוריה עם המשאבה. זה יכול לקחת זמן, בהתאם לגיל קובץ ההגדרות. ההתקדמות ("מסנכרן רשומות, ... נותרו לסיום") מוצגת במסך הראשי:
 
-![Sync progress](../images/medtrum/SyncProgress.png)
+![התקדמות הסנכרון](../images/medtrum/SyncProgress.png)
 
 (medtrum-nano-troubleshooting)=
 
 ## פתרון תקלות
 
-### Connection issues
+### בעיות חיבור
 
 אם יש פסקי זמן בחיבור או בעיות חיבור אחרות:
 - בהגדרות האפליקציה של Android עבור **AAPS**, יש להגדיר את הרשאת המיקום ל־"Allow all the time" (לאפשר כל הזמן).
 - כדאי לנסות להפעיל את **סריקה בשגיאת חיבור** (הגדרות Medtrum > **הגדרות מתקדמות**) ואת **מנגנון ניטור בלוטות׳** (**הגדרות** > **משאבה**), ראו [שלב 2](#medtrum-step-2).
 
-### Bluetooth issues
+### בעיות Bluetooth
 לבעיות מוכרות בחיבורי Bluetooth, לניתוקים של משאבות/פודים או לבעיות בהפעלה ובחיבור, ראו [פתרון תקלות Bluetooth](../GettingHelp/BluetoothTroubleshooting.md)
 
-### Activation interrupted
+### ההפעלה נקטעה
 
 אם ההפעלה נקטעת, למשל בגלל סוללת טלפון ריקה או קריסה של הטלפון, ניתן להמשיך אותה. יש ללחוץ על **החלפת פאץ'** במסך המשאבה ולפעול לפי השלבים ב־[חידוש הפעלה שנקטעה](#nano-resume-interrupted-activation).
 
 ### מניעת תקלות בפאץ'
 
-הפאץ' עלול להציג מגוון שגיאות. To prevent frequent errors:
+הפאץ' עלול להציג מגוון שגיאות. כדי למנוע שגיאות תכופות:
 - יש לוודא שבסיס המשאבה יושב כראוי בפאץ' ושאין רווחים נראים לעין.
 - בעת מילוי הפאץ', אין להפעיל כוח רב מדי על הבוכנה. אין לנסות למלא את הפאץ' מעבר לכמות המרבית של הדגם שלכם.
 
-## Where to get help
+## היכן לקבל עזרה
 
-All of the development work for the Medtrum driver is done by the community on a **volunteer** basis; we ask that you to remember that fact and use the following guidelines before requesting assistance:
+כל עבודת הפיתוח של מנהל ההתקן של Medtrum נעשית בידי הקהילה **בהתנדבות**; אנו מבקשים שתזכרו זאת ותפעלו לפי ההנחיות הבאות לפני בקשת עזרה:
 
 -  **רמה 0:** קראו את הסעיף הרלוונטי בתיעוד זה כדי להבין כיצד אמור לפעול הדבר שבו אתם מתקשים.
--  **Level 1:** If you are still encountering problems that you are not able to resolve by using this document, then please go to the *#Medtrum* channel on **Discord** by using [this invite link](https://discord.gg/4fQUWHZ4Mw).
--  **רמה 2:** חפשו בדיווחים הקיימים כדי לבדוק אם הבעיה שלכם כבר דווחה ב-[Issues](https://github.com/nightscout/AAPS/issues). אם קיים דיווח, אשרו שגם אצלכם קיימת הבעיה, הגיבו או הוסיפו מידע על הבעיה שלכם. If not, please create a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach [your log files](../GettingHelp/AccessingLogFiles.md).
+-  **רמה 1:** אם אתם עדיין נתקלים בבעיות שאינכם מצליחים לפתור באמצעות מסמך זה, עברו לערוץ *#Medtrum* ב־**Discord** באמצעות [קישור הזמנה זה](https://discord.gg/4fQUWHZ4Mw).
+-  **רמה 2:** חפשו בדיווחים הקיימים כדי לבדוק אם הבעיה שלכם כבר דווחה ב-[Issues](https://github.com/nightscout/AAPS/issues). אם קיים דיווח, אשרו שגם אצלכם קיימת הבעיה, הגיבו או הוסיפו מידע על הבעיה שלכם. אם לא, פתחו [דיווח תקלה חדש](https://github.com/nightscout/AndroidAPS/issues) וצרפו את [קובצי היומן שלכם](../GettingHelp/AccessingLogFiles.md).
 -  **היו סבלניים - רוב חברי הקהילה שלנו מורכבים ממתנדבים בעלי אופי טוב, ופתרון בעיות דורש לעתים קרובות זמן וסבלנות מצד המשתמשים והמפתחים כאחד.**
