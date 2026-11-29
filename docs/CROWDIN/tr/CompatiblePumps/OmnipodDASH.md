@@ -25,7 +25,7 @@ Bu talimatlar **Omnipod DASH** nesli pompayı **(Omnipod Eros DEĞİL)** yapıla
 - Yaz saati (DST) ve saat dilimi değişiklikleri otomatik olarak uygulanmaz. Saat değiştikten sonra Pod'u elle güncellemeniz gerekir: DASH pompa ekranında **Yenile**'ye, ardından **Saati ayarla**'ya basın (Pod ile telefonun saat dilimleri farklı olduğunda görünür) veya bir **Profil değişimi** yapın (bkz. [Omnipod Dash için saat dilimi değişikliği](#timezone-traveling-with-pumps)).
 - Dash, bazal oranı yalnızca 0,05 Ü/sa adımlarla destekler. **AAPS profilinizde** bazalı 0,01 adımlarla ayarlamaya çalışırsanız, Pod oranı 0,05 adımlara yuvarlasa da AAPS uyarı vermez. DASH pompa ekranında **Pod Geçmişi**'ni açarsanız, 0,05 bazal ayarlandığını gösterir. Bu aynı zamanda **AAPS**'te DASH için izin verilen en düşük bazal oranın 0,05 Ü/sa olduğu anlamına gelir.
 - Ayar dosyası etkin Pod oturumunu içerir. Her Pod etkinleştirmesinden sonra ayarlarınızı dışa aktarın ve ayarları içe aktarmadan önce [Ayarları dışa ve içe aktarma](#omnipod-dash-export-import) bölümüne bakın.
-- Yeni bir bazal profil ayarlanırken DASH, yeni bazal **Profili** ayarlamadan önce iletimi askıya alır. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Ayrıntılar için [İnsülin İletimine Devam Etme](#omnipod-dash-resuming-insulin-delivery) bölümüne bakın.
+- Yeni bir bazal profil ayarlanırken DASH, yeni bazal **Profili** ayarlamadan önce iletimi askıya alır. İletişim kesintisi veya hata olursa, **AAPS** bazal profili yeniden ayarlayana kadar (her 15 dakikada bir) veya siz iletimi elle devam ettirene kadar iletim askıda kalabilir. Ayrıntılar için [İnsülin İletimine Devam Etme](#omnipod-dash-resuming-insulin-delivery) bölümüne bakın.
 - Alarmlar yapılandırılmışsa ve Pod'un süresi dolmak üzereyse, alarmlar susturulana kadar Pod bip sesi çıkarmaya devam eder; ayrıntılar için [Pod Alarmlarını Susturma](#omnipod-dash-silencing-pod-alerts) bölümüne bakın.
 - Pod etkinleştirme sorunlarına yol açabilen, Bluetooth ile ilgili bir dizi bilinen sorun vardır. Bilinen sorun ve bu sorunların çözümleri için [Bluetooth sorunlarını giderme](../GettingHelp/BluetoothTroubleshooting.md) sayfasına bakın.
 
@@ -150,7 +150,7 @@ Sağ üst köşedeki **Ayarlar** (dişli) simgesi [Dash ayarlarını](#omnipod-d
 
 - **Pod Zorunlu Sonu:** Pod'un ek süresinin sonu (**Pod Sona Erme** zamanından 8 saat sonra; en uzun Pod ömrü 80 saattir). Ek süre başladığında (**Pod Sona Erme** zamanında) metin sarıya, zorunlu sondan önceki son 4 saatte kırmızıya döner. Ek süre boyunca kalan süreyi de gösterir, örneğin *(17dk kaldı)*. Pod, zorunlu sonda insülin vermeyi durdurur ve değiştirilmesi gerekir.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  !["Pod Sona Erme" sarı ve "Pod Zorunlu Sonu" kırmızı, zorunlu sona bir saatten az kala](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Pod Durumu:** Pod'un durumu: **Aktif Pod Yok**, **Kurulum devam ediyor**, **Çalışıyor**, **Askıya Alındı** veya bir Pod hatasından sonra **ALARM**.
 
@@ -189,7 +189,7 @@ Pompa ekranının altındaki düğmeler Pod'un durumuna göre değişir. Yalnız
 - **Alarmları Sustur:** Pod'un alarm bip seslerini durdurur (örneğin Pod süre sonu veya düşük rezervuar). Yalnızca Pod'da etkin bir alarm varken gösterilir. Bkz. [Pod Alarmlarını Susturma](#omnipod-dash-silencing-pod-alerts).
 
 - **İletime devam et:** Askıya alınmış bir Pod'da insülin iletimine devam eder. Yalnızca iletim askıya alındığında gösterilir. Bkz. [İnsülin İletimine Devam Etme](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - ***Askıya al** düğmesi yoktur. İnsülin iletimini bir süreliğine durdurmak için ana ekrandaki [döngü simgesinden](#AapsScreens-loop-status) **Pompa bağlantısını kes**'i kullanın: bkz. [Pompanın bağlantısını kesme](#pumps-cannulas-disconnecting).*
 
 - **Saati ayarla:** Bazal **Profilinizi** yeniden göndererek Pod'u telefonunuzun saat dilimine göre günceller. Yalnızca Pod'un saat dilimi telefonunuzun saat diliminden farklı olduğunda gösterilir.
 
@@ -301,7 +301,7 @@ Bir Pod'u devre dışı bırakmak için (süresi dolduğu ya da arızalandığı
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![Pod'u devre dışı bırakmadan önceki onay](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. **AAPS** Pod'u devre dışı bırakırken **Pod Devre dışı bırakılıyor** adımı gösterilir. Pod, devre dışı bırakmanın başarılı olduğunu bip sesiyle onaylar.
 
@@ -533,7 +533,7 @@ Bluetooth bağlantılarıyla, pompa/Pod bağlantısının kopmasıyla veya etkin
 
 ### İletim askıya alındı
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - DASH pompa ekranında **Askıya al** düğmesi yoktur. İnsülin iletimini bir süreliğine durdurmak için ana ekrandaki [döngü simgesine](#AapsScreens-loop-status) basın ve ihtiyacınız olan süreyle **Pompa bağlantısını kes**'i seçin. **AAPS**, Pod'da sıfır **GBO** ayarlar ve **AİNS** değerinizi doğru tutar. Bkz. [Pompanın bağlantısını kesme](#pumps-cannulas-disconnecting).
   - **Profil değişimleri** sırasında DASH, yeni bazal **Profili** ayarlamadan önce iletimi askıya almak zorundadır. İki komut arasında iletişim başarısız olursa, iletim askıya alınabilir. Bu olduğunda:
      - Bazal, SMB, Manuel bolus vb. içeren insülin iletimi olmayacaktır.
      - Komutlardan birinin onaylanmadığına dair bir bildirim olabilir: bu, hatanın ne zaman gerçekleştiğine bağlıdır.
