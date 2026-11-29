@@ -7,25 +7,25 @@
 ודאו שהגשר והאפליקציה שברצונכם להשתמש בהם תואמים לחיישן שלכם.  
 ```
 
-Some bridges are still available on the market:
+כמה גשרים עדיין זמינים בשוק:
 
--   [MiaoMiao Reader](https://www.miaomiao.cool/) (version 1, 2 or 3) also available on AliExpress.
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). Also available on AliExpress.
--   Atom for Russian users.
+-   [MiaoMiao Reader](https://www.miaomiao.cool/) (גרסה 1, 2 או 3) זמין גם ב־AliExpress.
+-   Bubble / Mini / Nano מספקים אירופיים ([BubbleShop](https://bubbleshop.eu/)), או למשתמשים ברוסיה [כאן](https://vk.com/saharmonitor/). זמין גם ב־AliExpress.
+-   Atom למשתמשים ברוסיה.
 
 ## 1. שימוש ב־xDrip
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
+-   xDrip תומך ב־Miaomiao, ב־Blucon, ב־Atom וב־LibreAlarm.
 -   ניתן להוריד בבטחה את [ה־APK העדכני ביותר (היציב)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk), אלא אם יש צורך בתכונות חדשות. במקרה זה יש להשתמש ב־[Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases) העדכני ביותר.
 -   פעלו לפי הוראות ההגדרה בדף [הגדרות xDrip](../CompatibleCgms/xDrip.md).
--    You also need OOP2 for Libre 1 US (and Libre 2 EU).
+-    נדרש גם OOP2 עבור Libre 1 US (וגם Libre 2 EU).
 -   בחרו xDrip ב-[**הגדרות תצורה ← מקור ערכי הסוכר**](#Config-Builder-bg-source).
 
 (libre1-diabox)=
-## 2. Using Diabox
+## 2. שימוש ב־Diabox
 
 - Diabox היא אפליקציית היצרן של Bubble.
-- Install [Diabox](https://t.me/s/DiaboxApp). In Settings, Integration, enable Share data with other apps.
+- התקינו את [Diabox](https://t.me/s/DiaboxApp). ב־Settings, Integration, הפעילו Share data with other apps.
 
 ![Diabox](../images/Diabox.png)
 
