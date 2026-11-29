@@ -375,7 +375,7 @@ Kokeile ensin pumppunäkymän **Nollaa RileyLink** -painiketta (katso pumppusi s
 
 1. Sammuta Link-laite.
 2. Sulje **AAPS** (**valikko** (☰) > **Poistu**).
-3. Paina **AAPS**-kuvaketta pitkään, avaa Androidin **App info**, napauta **Force stop** ja sitten **Storage** > **Clear cache** (ÄLÄ tyhjennä tallennustilaa/tietoja!).
+3. Paina **AAPS**-kuvaketta pitkään, avaa Androidin **Sovelluksen tiedot**, napauta **Pakota lopetus** ja sitten **Tallennustila** > **Tyhjennä välimuisti** (ÄLÄ tyhjennä tallennustilaa/tietoja!).
 4. Harvoin jotkin puhelimet on tässä vaiheessa käynnistettävä uudelleen. Voit kokeilla ilman uudelleenkäynnistystä.
 5. Käynnistä Link-laite.
 6. Käynnistä **AAPS**.
