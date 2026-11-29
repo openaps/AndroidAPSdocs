@@ -45,7 +45,7 @@
 | מחשב Windows           | `AAPSClient-x.y.z.msi`              | יש לפתוח את הקובץ כדי להתקין.                                                                                                                                   |
 | Mac                    | `AAPSClient-x.y.z.dmg`              | ראו את ההערה על macOS מתחת לטבלה.                                                                                                                               |
 | Linux (Debian, Ubuntu) | `aapsclient_x.y.z_amd64.deb`        | יש להתקין בעזרת מנהל החבילות.                                                                                                                                   |
-| iPhone                 | none                                | אין גרסה ב-App Store ואין קובץ להורדה. בונים את האפליקציה בעצמכם, ראו [AAPSClient ב-iPhone](#aapsclient-iphone).                                                |
+| iPhone                 | ללא                                 | אין גרסה ב-App Store ואין קובץ להורדה. בונים את האפליקציה בעצמכם, ראו [AAPSClient ב-iPhone](#aapsclient-iphone).                                                |
 
 **עוקבים אחרי שני אנשים?** כל קובץ שלמעלה קיים גם בתור *aapsclient2* / *AAPSClient2*. זו אפליקציית לקוח שנייה שמותקנת לצד הראשונה, כך שמכשיר אחד יכול לעקוב אחרי שני אנשים (ראו [על AAPSClient, AAPSClient2 ו-AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** לא נמצאת בקבצים של הגרסה: יש לבנות אותה בעצמכם ([וריאנטים של בנייה](#browserbuild-variant)).
 
