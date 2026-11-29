@@ -2,7 +2,7 @@
 
 ## 为科研捐献您的数据
 
-您可通过向研究项目捐献数据来助力科研社区！ This helps scientists to pay it forward, develop new scientific ideas and make open source closed loop systems better known. AAPS已支持与[Open Humans](https://www.openhumans.org)平台同步数据，该平台允许您上传、关联并存储个人数据（包括基因、活动及健康数据等）。
+您可通过向研究项目捐献数据来助力科研社区！这帮助科学家们把帮助传递下去，发展新的科学想法，并让更多人了解开源闭环系统。 AAPS已支持与[Open Humans](https://www.openhumans.org)平台同步数据，该平台允许您上传、关联并存储个人数据（包括基因、活动及健康数据等）。
 
 您始终拥有数据的完全控制权，可自主决定支持哪些研究项目并授予其数据访问权限。根据您参与的具体项目，数据会以不同方式和程度被分析使用。
 
@@ -25,45 +25,45 @@
 ## 设置
 
 1. 如果尚未注册，请先在 [Open Humans](https://www.openhumans.org) 创建账户。您可以选择复用现有的 Google 或 Facebook 账户。
-2. Enable the **Open Humans** plugin in [**Configuration** > **Communication**](../SettingUpAaps/ConfigBuilder.md).
+2. 在 [**配置** > **通讯**](../SettingUpAaps/ConfigBuilder.md) 中启用 **Open Humans** 插件。
 
-![Open Humans enabled in Configuration > Communication](../images/OHUploader1.png)
+![在 配置 > 通讯 中已启用 Open Humans](../images/OHUploader1.png)
 
-3. Tap **Settings** on the **Open Humans** card. You can restrict uploads to times when the phone uses Wi-Fi (**WiFi only**) and/or is charging (**Charging only**).
+3. 点击 **Open Humans** 卡片上的 **设置**。您可以限制只在手机使用 Wi-Fi 时（**仅使用 WiFi**）和/或正在充电时（**仅在充电时**）上传。
 
-![Open Humans settings with WiFi only and Charging only](../images/OHUploader_settings.png)
+![已开启 仅使用 WiFi 和 仅在充电时 的 Open Humans 设置](../images/OHUploader_settings.png)
 
-4. Tap **Open plugin** on the **Open Humans** card, then tap **Setup**.
+4. 点击 **Open Humans** 卡片上的 **打开插件**，然后点击 **设置**。
 
-![Open Humans plugin screen with the Setup button](../images/OHUploader_setup.png)
+![带有 设置 按钮的 Open Humans 插件界面](../images/OHUploader_setup.png)
 
-5. On the **Welcome to Open Humans** screen, tap **Next**. Read the **Consent** screen carefully: it shows the terms of use and which data is uploaded and not uploaded.
-6. Switch on **I understand and agree.** (1) and tap **Login to Open Humans** (2).
+5. 在 **欢迎使用 Open Humans** 界面上，点击 **下一步**。请仔细阅读 **同意** 界面：它显示了使用条款，以及哪些数据会上传、哪些数据不会上传。
+6. 打开 **我理解并同意**（1），然后点击 **登陆到Open Humans**（2）。
 
-![Open Humans Welcome and Consent screens in AAPS](../images/OHUploader2.png)
+![AAPS 中的 Open Humans 欢迎界面和同意界面](../images/OHUploader2.png)
 
 7. 将打开 Open Humans 网站。使用您的账户凭证登录。
-8. Decide whether you want to hide your AAPS Uploader membership in your public Open Humans profile (1).
-9. Click **Authorize project** (2).
+8. 请决定是否要在您公开的 Open Humans 个人资料中隐藏您的 AAPS Uploader 成员身份（1）。
+9. 点击 **Authorize project**（2）。
 
-![Login and project authorization on the Open Humans website](../images/OHUploader_web.png)
+![在 Open Humans 网站上登录并授权项目](../images/OHUploader_web.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above show an earlier version of the Open Humans website and still use the old project name **AndroidAPS Uploader**. The steps are the same.
+上面的截图显示的是 Open Humans 网站的旧版本，仍然使用旧的项目名称 **AndroidAPS Uploader**。操作步骤是一样的。
 ```
 
-10. Back in **AAPS**, the **Final touches** screen asks whether you want to proceed. Tap **Proceed**.
-11. Wait until **We're done!** appears, then tap **Close**. From now on, your phone uploads data in the background from time to time.
-12. The **Open Humans** plugin screen now shows your **Project Member ID**. Tap **Upload now** if you want to start an upload right away.
-13. Tap **Logout** if you want to stop uploading data to Open Humans.
+10. 回到 **AAPS** 后，**最后一步** 界面会询问您是否要继续。点击 **继续**。
+11. 等到出现 **成功完成！**，然后点击 **关闭**。从现在起，您的手机会不时在后台上传数据。
+12. **Open Humans** 插件界面现在会显示您的 **项目成员ID**。如果您想马上开始上传，请点击 **现在上传**。
+13. 如果您想停止向 Open Humans 上传数据，请点击 **登出**。
 14. Android 通知将提示上传运行状态。
 
 ![Open Humans finish setup](../images/OHUploader3.png)
 
 ```{admonition} Older screenshot
 :class: note
-上面的截图来自较早的 **AAPS** 版本。 In **AAPS** 4 the confirmation screens are **Final touches** and **We're done!**, there is no queue size, and the buttons are **Upload now** and **Logout**.
+上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，确认界面是 **最后一步** 和 **成功完成！**，没有队列大小，按钮是 **现在上传** 和 **登出**。
 ```
 
 15. 您可以通过登录 [Open Humans 网站](https://www.openhumans.org) 管理数据。
@@ -76,7 +76,7 @@ The screenshots above show an earlier version of the Open Humans website and sti
 
 "OPEN" 项目汇集了患者创新者、临床医生、社会科学家、计算机科学家和患者倡导组织的国际跨部门联盟，旨在研究越来越多糖尿病患者使用的 DIY 人工胰腺系统（DIY APS）的各个方面。详情请见其[网站](https://www.open-diabetes.eu/)。
 
-In September 2020 the 'OPEN' project launched a [survey](https://survey.open-diabetes.eu/) including the option to donate data you uploaded to Open Humans. 其网站和调查内提供了如何向"OPEN" 项目捐赠数据的[教程](https://open-diabetes.eu/en/open-survey/survey-tutorials/)。
+2020 年 9 月，'OPEN' 项目发起了一项[调查](https://survey.open-diabetes.eu/)，其中可以选择捐赠您上传到 Open Humans 的数据。其网站和调查内提供了如何向"OPEN" 项目捐赠数据的[教程](https://open-diabetes.eu/en/open-survey/survey-tutorials/)。
 
 ### [OpenAPS 数据共享库](https://www.openhumans.org/activity/openaps-data-commons/)
 
@@ -98,7 +98,7 @@ OpenAPS 数据共享库旨在为 DIYAPS 社区提供简便的数据共享方式�
 
 ## 数据隐私
 
-Open Humans 通过为每个项目分配数字 ID 来保护隐私。 This allows projects to recognize but not identify you. AAPS 上传的应用 ID 类似，仅用于数据管理。更多信息请参考：
+Open Humans 通过为每个项目分配数字 ID 来保护隐私。这样项目可以认出您，但无法确定您的身份。 AAPS 上传的应用 ID 类似，仅用于数据管理。更多信息请参考：
 
 - [Open Humans 数据使用政策](https://www.openhumans.org/data-use/)
 - [Open Humans GDPR](https://www.openhumans.org/gdpr/)
