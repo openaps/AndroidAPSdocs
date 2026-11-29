@@ -1,31 +1,31 @@
 (aaps-ci-option1)=
 
-# Option 1 – Generate a new keystore
+# Vaihtoehto 1 – Luo uusi keystore
 
 ```{note}
-This is part of [Step 2 – Create your signing keystore](BrowserBuildKeystore.md) of the [Browser build](BrowserBuild.md). Make sure you have read the [Option 1 vs Option 2 decision](#aaps-ci-preparation).
+Tämä on osa [selainrakennuksen](BrowserBuild.md) [vaihetta 2 – Luo allekirjoitus-keystore](BrowserBuildKeystore.md). Varmista, että olet lukenut [valinnan vaihtoehdon 1 ja vaihtoehdon 2 välillä](#aaps-ci-preparation).
 ```
 
-Option 1 generates a brand-new signing keystore for you. It is suitable for first-time users, or those without a JKS, or who have forgotten the password or alias.
+Vaihtoehto 1 luo sinulle täysin uuden allekirjoitus-keystoren. Se sopii ensikertalaisille, niille, joilla ei ole JKS-tiedostoa, sekä niille, jotka ovat unohtaneet salasanan tai aliaksen.
 
-## Choose your device
+## Valitse laitteesi
 
 ```{tip}
-Building from an **Android phone**? Use [AAPS Builder](BrowserBuildAapsBuilder.md) instead: it needs no preparation file.
+Rakennatko **Android-puhelimella**? Käytä sen sijaan [AAPS Builderia](BrowserBuildAapsBuilder.md): se ei tarvitse valmistelutiedostoa.
 ```
 
-Follow the page that matches the device you are building from:
+Noudata sen laitteen sivua, jolla rakennat:
 
-- **[Computer](BrowserBuildO1Computer.md)** – Windows, Mac or Linux.
+- **[Tietokone](BrowserBuildO1Computer.md)** – Windows, Mac tai Linux.
 - **[iPhone / iPad](BrowserBuildO1iPhone.md)**.
 
 ```{tip}
-You can switch device at any time – just open the matching page.
+Voit vaihtaa laitetta milloin tahansa – avaa vain vastaava sivu.
 ```
 
 ```{toctree}
 :hidden:
 
-Computer <BrowserBuildO1Computer.md>
+Tietokone <BrowserBuildO1Computer.md>
 iPhone / iPad <BrowserBuildO1iPhone.md>
 ```
