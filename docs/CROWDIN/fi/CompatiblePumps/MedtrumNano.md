@@ -141,7 +141,7 @@ Aseta tähän järkevä arvo insuliinintarpeesi mukaan.
 
 Löytyy kohdasta **Lisäasetukset**.
 
-Ota tämä käyttöön vain, jos sinulla on yhteysongelmia. Kun asetus on käytössä, ajuri etsii pumppua uudelleen ennen kuin se yrittää muodostaa yhteyden siihen uudelleen. Varmista, että **AAPS**:n sijaintilupa (Location) on asetettu tilaan ”Allow all the time”.
+Ota tämä käyttöön vain, jos sinulla on yhteysongelmia. Kun asetus on käytössä, ajuri etsii pumppua uudelleen ennen kuin se yrittää muodostaa yhteyden siihen uudelleen. Varmista, että **AAPS**:n sijaintilupa (Sijainti) on asetettu tilaan ”Salli aina”.
 
 ### Vaihe 2b: AAPS:n hälytysasetukset
 
@@ -380,7 +380,7 @@ Asetusten tuonnin jälkeen ajuri synkronoi historiatiedot pumpun kanssa. Tämä 
 ### Yhteysongelmat
 
 Jos sinulla on yhteyden aikakatkaisuja tai muita yhteysongelmia:
-- Aseta **AAPS**:n Android-sovellusasetuksissa sijaintilupa (Location) tilaan ”Allow all the time”.
+- Aseta **AAPS**:n Android-sovellusasetuksissa sijaintilupa (Sijainti) tilaan ”Salli aina”.
 - Kokeile ottaa käyttöön **Etsi pumppua yhteysvirheen jälkeen** (Medtrum-asetukset > **Lisäasetukset**) ja **BT Watchdog** (**Asetukset** > **Pumppu**), katso [Vaihe 2](#medtrum-step-2).
 
 ### Bluetooth-ongelmat
