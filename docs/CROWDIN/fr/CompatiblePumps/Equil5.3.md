@@ -10,8 +10,8 @@ Ces instructions expliquent comment configurer la pompe à insuline Equil.
 ## Fonctionnalités de la pompe avec AAPS
 
 * Pompe patch sans tubulure qui communique avec **AAPS** par le Bluetooth natif de votre téléphone, sans appareil de communication supplémentaire.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** traite l'Equil comme une pompe patch avec un réservoir de 200 U : l'écran principal affiche les voyants d'état d'une pompe patch. Le remplissage du réservoir, l'amorçage et le changement de batterie se font dans les assistants de la pompe, donc **Changement pile pompe** n'est pas proposé.
+* **Amorcer/Remplir** est proposé dans le panneau **Gestion**, dans la barre QuickLaunch et dans le panneau d'état développé de l'écran principal. Utilisez-le uniquement quand la pompe est **hors de sa plaque de base**, pour que l'insuline parte dans l'air : comme tout amorçage, il n'est pas compté dans l'IA, donc un amorçage avec la pompe attachée délivre de l'insuline que la boucle ne connaît pas.
 * Quand la pompe est suspendue ou arrêtée, **AAPS** enregistre un débit basal temporaire de 0 U/h ; ainsi, aucune insuline basale n'est comptée dans l'IA.
 * Les changements d'heure d'été et de fuseau horaire doivent être faits à la main.
 
@@ -43,7 +43,7 @@ Ouvrez les paramètres Equil avec **Paramètres** sur la carte **Equil**, ou ave
 ![Paramètres du pilote Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Alarme batterie faible** : vous avertit quand la pile de la pompe est faible.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Alerte réservoir bas** : vous avertit quand il reste peu d'insuline dans le réservoir.
 * **Son d'alerte** : comment la pompe vous alerte : **Muet**, **Vibreur uniquement**, **Son uniquement** ou **Son et vibreur**.
 * **Vitesse du bolus** : la vitesse à laquelle un bolus est délivré : **1,5 U/min (standard)**, **3 U/min**, **6 U/min** ou **12 U/min**. Un bolus plus rapide peut donner plus d'alarmes d'occlusion.
 
