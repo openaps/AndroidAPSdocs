@@ -1,6 +1,6 @@
 # 创建和恢复备份
 
-在手机上安装AAPS后，它就变成了你每天依赖的“医疗设备”。强烈建议制定一个 紧急备份计划，以应对手机出现故障、被盗或丢失的情况。 Therefore, it is essential to prepare by asking yourself: "What if?"
+在手机上安装AAPS后，它就变成了你每天依赖的“医疗设备”。强烈建议制定一个 紧急备份计划，以应对手机出现故障、被盗或丢失的情况。因此，必须提前做好准备，问问自己：“如果……怎么办？”
 
 为了将你的AAPS设置恢复到现有手机或新手机上，重要的是要将以下项目保存在安全的位置（即：不要保存在手机上）。最好的做法是至少保留两份单独的备份：放在本地硬盘、U 盘，以及（推荐）Google Drive 或 Microsoft 365 OneDrive 等云存储上。把备份存在云端，您就可以随时随地通过手机获取恢复设置所需的一切。
 
@@ -8,7 +8,7 @@
 
 ```{admonition} Android backups and phone-transfer tools do not carry your AAPS settings
 :class: warning
-Since **AAPS** 4.0 the settings are kept in an encrypted store on the phone, and they are left out of the Google backup and of the phone-to-phone transfer of a new phone. A settings export, as described on this page, is the only way to carry them over.
+从 **AAPS** 4.0 开始，设置保存在手机上的加密存储中，不包含在 Google 备份中，也不包含在新手机的手机到手机数据迁移中。本页所述的设置导出是迁移设置的唯一方法。
 ```
 
 为了能够恢复，手头备有以下项目是很重要的：
@@ -59,11 +59,11 @@ Since **AAPS** 4.0 the settings are kept in an encrypted store on the phone, and
 
 * 每当您计划对配置进行重大更改时（更改SMB设置、更改胰岛素类型、更换泵、更改自动化设置），应在更改前后备份您的**设置**。这样，您既拥有最新的设置，也拥有更改前的副本，以防需要恢复。
 
-* Tubeless pumps (Such as Omnipod and Medtrum) users only: the **Settings** file contains connection details on your current pod and can be used to restore connection to that pod with a new phone. 如果您在开始使用当前pod后没有导出首选项的副本，那么在需要更换当前手机时，您将需要启动新pod。
+* 仅限无管路泵（例如 Omnipod 和 Medtrum）用户：**设置**文件包含您当前 Pod 的连接信息，可用于在新手机上恢复与该 Pod 的连接。如果您在开始使用当前pod后没有导出首选项的副本，那么在需要更换当前手机时，您将需要启动新pod。
 
 **如何手动备份：**
 
-1. If this is your first time importing or exporting **Settings** you will need to set a master password in [Settings > Protection](#Preferences-master-password). 设置密码并记录在安全的地方。_没有此密码，您将无法访问您的**设置**备份。 _
+1. 如果这是您第一次导入或导出**设置**，您需要在[设置 > 保护](#Preferences-master-password)中设置主密码。设置密码并记录在安全的地方。_没有此密码，您将无法访问您的**设置**备份。 _
 
 2. 在 **AAPS** 主界面上，打开 **菜单**（☰）> **维护**。用 **导出设置** 旁边的 **本地** 和 **云** 标签选择保存文件的位置（请参阅下文的 **导入导出设置**），然后点击 **导出设置**。 **AAPS** 会显示文件保存的位置：**本地** 显示文件名，**云** 显示 **Google Drive**。点击 **确定**。
 
@@ -97,7 +97,7 @@ Since **AAPS** 4.0 the settings are kept in an encrypted store on the phone, and
 
 **注意**：_导出的设置将使用您的 AAPS 主密码加密：没有导出时使用的主密码， 您将无法导入设置文件！_
 
-If you forgot your master password, you can [reset it](#FAQ-reset-master-password), but settings files exported with the old password still need the old one.
+如果您忘记了主密码，可以[重置它](#FAQ-reset-master-password)，但用旧密码导出的设置文件仍然需要旧密码。
 
 ### 导入导出设置
 要导出或导入设置，请打开 **菜单**（☰），然后选择 **维护**。在 **文件管理** 下，**导出设置** 和 **导入设置** 旁边的 **本地** 和 **云** 标签用于选择设置文件保存到哪里或从哪里读取：**本地** 是手机上的 AAPS 目录；设置好[云目录](#preferences-maintenance-cloud)后，就可以使用 **云**。点击一个标签可以打开或关闭它；至少有一个始终保持选中，两行使用相同的选择。然后点击 **导出设置** 或 **导入设置** 本身开始。
@@ -107,11 +107,11 @@ If you forgot your master password, you can [reset it](#FAQ-reset-master-passwor
 (ExportImportSettings-Automating-Settings-Export)=
 ### 自动化设置导出
 
-To automate settings exports [(**see Automation**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) open [**Settings** > **Maintenance**](#preferences-maintenance-settings), expand **Unattended Settings Export** and switch on **Enable automated settings export**.
+要自动导出设置[（**请参阅自动化**）](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export)，请打开[**设置** > **维护**](#preferences-maintenance-settings)，展开 **无人值守设置导出**，然后打开 **启用自动设置导出**。
 
 此后可通过[自动化](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export)功能配置定期（_如_每周）或pod更换后的设置导出。
 
-_**Note:** On importing settings, the user always needs to enter the AAPS master password!_
+_**注意：**导入设置时，用户总是需要输入 AAPS 主密码！_
 
 ![设置 > 维护 > 无人值守设置导出，带有“启用自动设置导出”开关](../images/Maintenance/settings_unattended_export.png)
 
@@ -154,7 +154,7 @@ _如果您使用相同密钥库构建的APK更新**AAPS**，则无需遵循此�
 
 3. 退出设置向导。我们将从**设置**的备份副本中导入所有需要的设置
 
-4. From the **AAPS** main screen press **Grant** and allow all permissions listed in the **Permissions Required** panel on the top
+4. 在 **AAPS** 主界面上点击 **允许**，并允许顶部 **需要权限** 面板中列出的所有权限
 
 5. 在 **AAPS** 主界面上，在[设置 > 保护](#Preferences-master-password)中把主密码设置为与备份时使用的相同的密码。
 
@@ -178,7 +178,7 @@ _如果您使用相同密钥库构建的APK更新**AAPS**，则无需遵循此�
 
 12. **AAPS** 会询问 **应用导入的设置吗？**，并告诉您有多少设置会改变；如果您没有勾选此框，还会告诉您保留了多少泵设置。此时还没有写入任何内容，所以点击 **取消** 会让您的手机完全保持原样。点击 **确定** 应用。
 
-    ![Apply imported settings dialog](../images/Maintenance/import_settings_apply.png)
+    ![“应用导入的设置吗？”对话框](../images/Maintenance/import_settings_apply.png)
 
 13. **AAPS** 会立即应用导入的设置，无需重启。只有设置发生变化的插件才会重启。在此期间，**AAPS** 显示 **正在应用设置…**；如果泵正忙，它会显示 **正在等待泵…**，并在泵空闲后应用设置。如果一分钟后泵仍然很忙，**AAPS** 会提供重试。**设置已应用** 消息表示导入的设置已经生效。导入期间排队的任何治疗都会被丢弃，**AAPS** 会告诉您它已被取消，因此不会有任何命令被发送到泵两次。
 
