@@ -1,46 +1,46 @@
 (Extended-Carbs-extended-carbs-ecarbs)=
-# Extended carbs / "eCarbs"
+# Carboidrati estesi (eCarbs)
 
 ## Cosa sono gli eCarbs e quando sono utili?
 
-With a regular pump therapy, extended boluses are a good way to deal with fatty or otherwise slowly-absorbed meals which increase blood glucose longer than the insulin is in effect. In a loop context, however, extended boluses don't make as much sense (and pose technical difficulties), since they're basically a fixed high temporary basal rate, which goes against how the loop works, which is adjusting the basal rate dynamically. For details see [extended bolus](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) below.
+Nella terapia con un normale micro, i boli estesi sono un buon modo per gestire i pasti grassi o comunque ad assorbimento lento, che alzano la glicemia più a lungo di quanto duri l'effetto dell'insulina. Con un loop, però, i boli estesi hanno meno senso (e creano difficoltà tecniche): sono in pratica una basale temporanea alta e fissa, e questo va contro il modo di lavorare del loop, che regola la basale in modo dinamico. Per i dettagli vedi [bolo esteso](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) qui sotto.
 
-The need to deal with such meals still exists though. Which is why AAPS supports so called extended carbs or eCarbs.
+Ma il bisogno di gestire questi pasti resta. Per questo AAPS supporta i cosiddetti carboidrati estesi, o eCarbs.
 
-eCarbs are carbs that are split up over several hours. For standard meals with more carbohydrates than fat/protein, entering the carbs up front (and reducing the initial bolus if needed) is usually sufficient to prevent too-early insulin delivery.  But for slower-absorbing meals where full carb entry up front results in too much IOB from SMB, eCarbs can be used to more accurately simulate how the carbs (and any carb equivalents you enter for other macronutrients) are absorbed and influence the blood glucose. With this information, the loop can administer SMBs more gradually to deal with those carbs, which can be seen as a dynamic extended bolus (this should also work without SMBs, but is probably less effective).
+Gli eCarbs sono carboidrati distribuiti su più ore. Per i pasti normali, con più carboidrati che grassi/proteine, di solito basta inserire subito tutti i carboidrati (e, se serve, ridurre il bolo iniziale) per evitare di erogare insulina troppo presto.  Per i pasti ad assorbimento più lento, in cui inserire subito tutti i carboidrati porta a troppa IOB a causa degli SMB, si possono usare gli eCarbs: simulano meglio come vengono assorbiti i carboidrati (e gli equivalenti in carboidrati che inserisci per gli altri macronutrienti) e come influenzano la glicemia. Con questa informazione il loop può erogare gli SMB in modo più graduale per questi carboidrati: è come un bolo esteso dinamico (dovrebbe funzionare anche senza SMB, ma probabilmente è meno efficace).
 
-**Note:** eCarbs aren't limited to fatty / protein heavy meals: they can also be used to help in any situation where there are influences that increase the blood sugar, e.g. other medication like corticosteroids.
+**Nota:** gli eCarbs non sono limitati ai pasti ricchi di grassi o proteine: si possono usare in ogni situazione in cui qualcosa fa salire la glicemia, per esempio altri farmaci come i corticosteroidi.
 
 ## Come funzionano gli eCarbs
 
-To enter eCarbs, open the **Carbs** dialog (**Treatments** → **Carbs**), enter the total carbs, set a **Duration**, and optionally shift the start with **Carb time** (*numbers below are just examples, you will need to try your own values to arrive at satisfactory glucose response for your use-cases*):
+Per inserire gli eCarbs, apri la finestra **Carboidrati** (**Trattamenti** → **Carboidrati**), inserisci i carboidrati totali, imposta una **Durata** e, se vuoi, sposta l'inizio con **Tempo Carbo** (*i numeri qui sotto sono solo esempi: dovrai provare i tuoi valori per ottenere una risposta glicemica soddisfacente nei tuoi casi*):
 
-![Enter carbs](../images/eCarbs_Dialog.png)
+![Inserisci carboidrati](../images/eCarbs_Dialog.png)
 
-The eCarbs on the main screen: the number in brackets in the **COB** field shows the carbs still to come, and the **COB** graph shows each future eCarbs entry as an orange marker. If you don't see a **COB** graph, add one with **Add graph** below the graphs (see [AAPS screens](../DailyLifeWithAaps/AapsScreens.md)).
+Gli eCarbs nella schermata principale: il numero tra parentesi nel campo **COB** mostra i carboidrati ancora da arrivare, e il grafico dei **COB** mostra ogni futuro inserimento di eCarbs come un indicatore arancione. Se non vedi un grafico dei **COB**, aggiungilo con **Aggiungi grafico** sotto i grafici (vedi [Le schermate di AAPS](../DailyLifeWithAaps/AapsScreens.md)).
 
-![eCarbs in the COB field and on the COB graph](../images/eCarbs_Graph.png)
+![Gli eCarbs nel campo COB e nel grafico dei COB](../images/eCarbs_Graph.png)
 
 (AapsScreens-carbs-type)=
 ## Tipo di carboidrati nel Calcolatore: pane, dolce o pizza
 
-In the [Bolus wizard](#aaps-screens-bolus-wizard), three buttons below the **Carbs** field let you choose how fast your meal is absorbed. Scegline uno prima di confermare. Depending on the type, **AAPS** takes a part of the carbs you typed as normal carbs, and adds [extended carbs ("eCarbs")](#Extended-Carbs-extended-carbs-ecarbs) later for slow, rich meals. Press the **(i)** icon next to the buttons to see the typical foods for the selected type and what it does to your carbs.
+Nel [Calcolatore](#aaps-screens-bolus-wizard), tre pulsanti sotto il campo **Carboidrati** ti permettono di scegliere quanto velocemente viene assorbito il tuo pasto. Scegline uno prima di confermare. In base al tipo, **AAPS** considera come carboidrati normali una parte di quelli che hai scritto, e più tardi aggiunge [carboidrati estesi ("eCarbs")](#Extended-Carbs-extended-carbs-ecarbs) per i pasti lenti e ricchi. Premi l'icona **(i)** accanto ai pulsanti per vedere gli alimenti tipici del tipo selezionato e cosa fa ai tuoi carboidrati.
 
-| Tipo                   | Cibi tipici (esempi dall'app)                                                                        | Carboidrati subito, usati per il bolo | eCarbs aggiunti                                         |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------- |
-| **Pane** (predefinito) | Bread, savory pastries, yogurt, fruit, potatoes, rice, oatmeal, vegetables                           | 100 %                                 | Nessuno                                                 |
-| **Dolce**              | Dumplings, pasta, Asian dishes rich in carbs and fats, sweet and yeast pastries, cereals, honey, jam | 90 %                                  | 20 %, a partire da 60 minuti dopo, distribuiti su 2 ore |
-| **Pizza**              | Lasagne, pizza, hamburger, patatine fritte, patate al forno, chips                                   | 80 %                                  | 35 %, a partire da 60 minuti dopo, distribuiti su 3 ore |
+| Tipo                   | Cibi tipici (esempi dall'app)                                                                                                   | Carboidrati subito, usati per il bolo | eCarbs aggiunti                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------- |
+| **Pane** (predefinito) | Pane, prodotti da forno salati, yogurt, frutta, patate, riso, fiocchi d'avena, verdure                                          | 100 %                                 | Nessuno                                                 |
+| **Dolce**              | Gnocchi, pasta, piatti asiatici ricchi di carboidrati e grassi, dolci e prodotti da forno lievitati, cereali, miele, marmellata | 90 %                                  | 20 %, a partire da 60 minuti dopo, distribuiti su 2 ore |
+| **Pizza**              | Lasagne, pizza, hamburger, patatine fritte, patate al forno, chips                                                              | 80 %                                  | 35 %, a partire da 60 minuti dopo, distribuiti su 3 ore |
 
-**Example**: you type 100 g and choose **Pizza**. The bolus is calculated for 80 g, recorded now. 35 g di eCarbs iniziano 1 ora dopo e sono distribuiti su 3 ore.
+**Esempio**: scrivi 100 g e scegli **Pizza**. Il bolo viene calcolato su 80 g, registrati subito. 35 g di eCarbs iniziano 1 ora dopo e sono distribuiti su 3 ore.
 
-Good to know:
-* This is not a simple split: with **Cake** and **Pizza**, the carbs recorded add up to **more than you typed** (110 % and 115 %). The extra is only in the eCarbs.
-* The bolus only covers the carbs taken now. **AAPS** does not bolus up front for the eCarbs: the loop takes them into account once they start, like any other [eCarbs](#Extended-Carbs-extended-carbs-ecarbs).
+Da sapere:
+* Non è una semplice divisione: con **Dolce** e **Pizza** i carboidrati registrati sommano **più di quelli che hai scritto** (110 % e 115 %). Il di più è solo negli eCarbs.
+* Il bolo copre solo i carboidrati assunti subito. **AAPS** non fa il bolo subito per gli eCarbs: il loop li prende in considerazione quando iniziano, come qualsiasi altro [eCarbs](#Extended-Carbs-extended-carbs-ecarbs).
 * Se imposti un **Tempo carboidrati**, gli eCarbs iniziano 60 minuti dopo quell'ora.
-* The confirmation dialog shows the eCarbs on their own line, _e.g._ "eCarbs 35g / 3h (+60min)".
+* La finestra di conferma mostra gli eCarbs su una riga a parte, _per es._ "eCarbs 35g / 3h (+60min)".
 * I grammi vengono arrotondati per difetto a numeri interi.
-* The percentages, delays and durations are fixed; they can't be changed in the settings.
+* Le percentuali, i ritardi e le durate sono fissi: non si possono cambiare nelle impostazioni.
 * La scelta non viene ricordata: il calcolatore si apre ogni volta su **Pane**.
 
 ______________________________________________________________________
@@ -49,54 +49,54 @@ Un modo per gestire grassi e proteine con questa funzione è descritto qui: [htt
 
 ______________________________________________________________________
 
-## Recommended setup, example scenario, and important notes
+## Configurazione consigliata, esempio e note importanti
 
-The recommended setup is to use the OpenAPS SMB APS plugin, with SMBs enabled as well as the *Enable SMB with COB* preference being enabled.
+La configurazione consigliata è usare il plugin APS OpenAPS SMB, con gli SMB attivi e con l'opzione *Abilita SMB con COB* attiva.
 
-A scenario e.g. for a Pizza might be to give a (partial) bolus up front via the *Bolus wizard* and then use the *Carbs* dialog to enter the remaining carbs for a duration of 4-6 hours, starting after 1 or 2 hours.
+Per esempio, per una pizza puoi fare un bolo (parziale) subito con il *Calcolatore* e poi usare la finestra *Carboidrati* per inserire i carboidrati restanti con una durata di 4-6 ore, a partire da 1 o 2 ore dopo.
 
-For a quicker start, the *Bolus wizard* can add eCarbs for you: choose the [carbs type](#AapsScreens-carbs-type) **Cake** or **Pizza** below the **Carbs** field (see above). The amounts and timing are fixed, so use the *Carbs* dialog instead if you want other values.
+Per iniziare più in fretta, il *Calcolatore* può aggiungere gli eCarbs per te: scegli il [tipo di carboidrati](#AapsScreens-carbs-type) **Dolce** o **Pizza** sotto il campo **Carboidrati** (vedi sopra). Quantità e tempi sono fissi: se vuoi altri valori, usa invece la finestra *Carboidrati*.
 
-**Important notes:** You'll need to try out and see which concrete values work for you of course. You might also carefully adjust the setting *max minutes of basal to limit SMB to* to make the algorithm more or less aggressive. With low carb, high fat/protein meals it may be enough to only use eCarbs without manual boluses (see the blog post above). When eCarbs are generated, a Careportal note is also created to document all inputs, to make it easier to iterate and improve inputs.
+**Note importanti:** naturalmente dovrai provare per vedere quali valori concreti funzionano per te. Puoi anche regolare con cautela l'impostazione *max minutes of basal to limit SMB to* per rendere l'algoritmo più o meno aggressivo. Con pasti poveri di carboidrati e ricchi di grassi/proteine può bastare usare solo gli eCarbs, senza boli manuali (vedi l'articolo del blog sopra). Quando vengono creati gli eCarbs, viene creata anche una nota nel Careportal che documenta tutti i dati inseriti, così è più facile fare prove e migliorarli.
 
 (extended-bolus-and-why-they-wont-work-in-closed-loop-environment)=
 ## Boli estesi: perché non funzionano in un loop chiuso
 
-As mentioned above extended or multiwave boluses do not really work in a closed loop environment. [Vedi sotto](#why-extended-boluses-won-t-work-in-a-closed-loop-environment) per i dettagli
+Come detto sopra, i boli estesi o multionda non funzionano davvero con il loop chiuso. [Vedi sotto](#why-extended-boluses-won-t-work-in-a-closed-loop-environment) per i dettagli
 
 (Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)=
-### Extended bolus and switch to open loop - Dana and Insight pump only
+### Bolo esteso e passaggio al loop aperto: solo per i micro Dana e Insight
 
-Some people were asking for an option to use extended bolus in AAPS anyway as they wanted to treat special foods the way they are used to.
+Alcune persone hanno chiesto comunque un'opzione per usare il bolo esteso in AAPS, per trattare alimenti particolari come sono abituate a fare.
 
 Per questo **AAPS** offre un bolo esteso agli utenti dei micro Dana e Insight: apri **Gestisci** e seleziona **Bolo esteso**.
 
-**AAPS** first warns you that the closed loop will be stopped while the extended bolus runs. Tap **OK** to continue:
+**AAPS** ti avvisa subito che il loop chiuso verrà fermato mentre il bolo esteso è in corso. Premi **OK** per continuare:
 
 ![Avviso: il bolo esteso ferma la modalità loop chiuso](../images/extended_bolus_stops_loop.png)
 
-Enter the **Insulin** amount and the **Duration**, then tap the confirm button at the bottom and **OK**:
+Inserisci la quantità di **Insulina** e la **Durata**, poi premi il pulsante di conferma in basso e **OK**:
 
 ![Finestra del bolo esteso con 2 U in 60 minuti](../images/extended_bolus_dialog.png)
 
-On the Insight pump, the extended bolus is *not available* if [TBR emulation](#Accu-Chek-Insight-Pump-settings-in-aaps) is used.
+Con il micro Insight, il bolo esteso *non è disponibile* se si usa l'[emulazione TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the loop icon on the main screen changes), and closed loop is switched on again automatically when the extended bolus ends:
+Mentre il bolo esteso è in corso, il loop funziona in modalità **Loop aperto** (cambia l'icona del loop nella schermata principale); il loop chiuso si riattiva da solo quando il bolo esteso finisce:
 
-![Open Loop icon on the main screen while an extended bolus is running](../images/extended_bolus_main_screen.png)
+![Icona Loop aperto nella schermata principale durante un bolo esteso](../images/extended_bolus_main_screen.png)
 
-The **Manage** menu shows a **Cancel** button with the rate and the elapsed / total time (for example **Cancel 2.00 U/h 1/60'**). Tap it to stop the extended bolus early:
+Il menu **Gestisci** mostra un pulsante **Annulla** con la velocità e il tempo trascorso / totale (per esempio **Annulla 2.00 U/h 1/60'**). Premilo per fermare prima il bolo esteso:
 
 ![Pulsante Annulla di un bolo esteso in corso nel menu Gestisci](../images/extended_bolus_running_manage.png)
 
 (why-extended-boluses-won-t-work-in-a-closed-loop-environment)=
-### Why extended boluses won't work in a closed loop environment
+### Perché i boli estesi non funzionano con il loop chiuso
 
-1. The loop determines that now 1.55U/h is to be delivered. Per l'algoritmo non importa se vengono erogate come bolo esteso o come TBR. In fact, some of the pumps use the extended bolus. Cosa dovrebbe succedere allora? Most pump drivers then stop the extended bolus -> You didn't even need to start it.
+1. Il loop stabilisce che ora vanno erogate 1,55 U/h. Per l'algoritmo non importa se vengono erogate come bolo esteso o come TBR. In effetti, alcuni micro usano il bolo esteso. Cosa dovrebbe succedere allora? La maggior parte dei driver dei micro ferma il bolo esteso -> non serviva nemmeno avviarlo.
 
-2. If you had the extended bolus as input, what should happen in the model?
+2. Se avessi inserito il bolo esteso, cosa dovrebbe succedere nel modello?
 
-   1. Should it be considered neutral together with the BR and looped on it? Then the loop should also be able to reduce the bolus if, for example, you get too low and all the "neutral" insulin is taken away?
-   2. Should the extended bolus simply be added? So the loop should simply be allowed to continue? Even in the worst hypo? I don't think this is so good: A hypo is foreseen but it must not be prevented?
+   1. Dovrebbe essere considerato neutro insieme alla basale, e il loop dovrebbe lavorarci sopra? Allora il loop dovrebbe poter ridurre anche il bolo se, per esempio, vai troppo in basso e tutta l'insulina "neutra" viene tolta?
+   2. Il bolo esteso dovrebbe invece essere semplicemente sommato? Quindi il loop dovrebbe poter continuare come se niente fosse? Anche durante l'ipo più grave? Non credo sia una buona soluzione: si prevede un'ipo ma non la si può evitare?
 
-3. The IOB that the extended bolus builds up materializes after 5 minutes at the next run. Accordingly, the loop would give less basal. So not much changes... except that the possibility of hypo avoidance is taken.
+3. L'IOB che il bolo esteso accumula si manifesta dopo 5 minuti, all'esecuzione successiva. Di conseguenza il loop darebbe meno basale. Quindi non cambia molto... tranne che si perde la possibilità di evitare l'ipo.
