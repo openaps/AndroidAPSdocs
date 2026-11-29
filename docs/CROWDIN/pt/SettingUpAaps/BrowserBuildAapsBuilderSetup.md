@@ -26,7 +26,7 @@ Primeiro, inicie sessão em github.com neste navegador (não tem conta? crie uma
 Mantenha a sugestão. Já criou o seu repositório com outro nome? Escreva aqui exatamente esse nome.
 
 ```{note}
-**Já tem um repositório do AAPS Builder** (criado com uma versão anterior desta página)? Não crie um novo: escreva aqui exatamente o nome dele, salte o botão abaixo e atualize o workflow uma vez: veja **Updating your copy** no fim deste passo. Os seus secrets ficam como estão.
+**Já tem um repositório do AAPS Builder** (criado com uma versão anterior desta página)? Não crie um novo: escreva aqui exatamente o nome dele, salte o botão abaixo e atualize o workflow uma vez: veja **Atualizar a sua cópia** no fim deste passo. Os seus secrets ficam como estão.
 
 Se mesmo assim quiser um repositório novo, escolha um nome que ainda não tenha, por exemplo `my-aaps-2`, e use a mesma keystore no passo 2.
 
@@ -53,20 +53,20 @@ Não foi criado a partir do modelo. Apague-o (**Settings** → fim da página �
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-Já tem o seu repositório: feche o separador do GitHub e continue nesta página. Se a sua chave já lá estiver, continue com o [passo 4](#aaps-builder-setup-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+Já tem o seu repositório: feche o separador do GitHub e continue nesta página. Se a sua chave já lá estiver, continue com o [passo 4](#aaps-builder-setup-step4). Consulte a [resolução de problemas](#aaps-builder-ts-repo-exists).
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Atualizar a sua cópia (repositório do AAPS Builder existente)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. O seu secret `KEYSTORE_SET` fica como está.
+Os passos de compilação são atualizados por si: em cada compilação, o seu repositório usa a versão publicada pelos programadores do AAPS em nightscout/aaps-builder, e nada muda no seu repositório. Só tem de substituir o seu ficheiro de workflow quando as [Atualizações e alterações da documentação](../Maintenance/DocumentationUpdate.md) o anunciarem (por exemplo, para uma nova variante de compilação), ou uma vez, se o seu repositório foi criado com uma versão anterior desta página ou a partir do modelo antigo. O seu secret `KEYSTORE_SET` fica como está.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
+   Num computador, clique no **ícone de copiar** («Copy raw file») no canto superior direito do ficheiro. Num telefone, abra antes a <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">versão em texto simples</a>, mantenha o dedo premido no texto → **Selecionar tudo** → **Copiar**.
 2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Toque no menu **⋯** no canto superior direito do ficheiro e depois em **Edit file… In place** (num computador, clique no lápis).
+   Abre `.github/workflows/build.yml` em <code class="aapsb-repoUrl"></code>. Toque no menu **⋯** no canto superior direito do ficheiro e depois em **Edit file… In place** (num computador, clique no lápis).
 3. Substitua todo o texto pelo workflow copiado (num telefone: mantenha premido → **Selecionar tudo** → **Colar**) e depois clique duas vezes em **Commit changes…**. A primeira linha do ficheiro mostra a versão dele.
 
 </div>
