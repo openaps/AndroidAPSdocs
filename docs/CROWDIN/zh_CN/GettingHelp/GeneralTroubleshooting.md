@@ -66,19 +66,19 @@
 
 **AAPS** 可以帮助您找到适合您手机的设置：打开**菜单**（☰）> **关于**，然后点击**不要关闭我的应用？**。它会在 [Don't kill my app](https://dontkillmyapp.com/) 网站上打开适用于您手机品牌的说明。[设置向导](#setup-wizard-bluetooth-battery-optimisation)也会要求您为 **AAPS** 和蓝牙关闭电池优化。
 
-Android 实现了默认启用的省电设置。 These settings automatically suspend/pause applications that are not required for the system to function to help conserve the amount of battery energy used by apps that don't always need to be running.
+Android 实现了默认启用的省电设置。这些设置会自动暂停/挂起那些不是系统正常运行所必需的应用，以帮助节省不总是需要运行的应用所消耗的电量。
 
 如果启用了电池优化，很可能会给 **AAPS** 和其他辅助应用（例如 **xDrip**）带来问题。
 
 务必确保您已禁用电池优化，以保证 **AAPS** 和其他辅助应用一直保持运行。
 
-Depending on your phone model and make there may be more than one location and setting which needs to have this disabled.
+根据手机型号和品牌不同，可能需要在多个地方和设置中进行此项禁用操作。
 
 ***注意：**如果您的手机有此选项，请按照以下步骤为蓝牙服务禁用电池优化。同样的步骤也可用于为 **AAPS** 和其他应用禁用电池优化，但截图只展示如何为蓝牙服务操作。*
 
 #### Pixel手机（原生安卓系统）
 
-* Go to the Android settings, select "Apps".
+* 进入 Android 设置，选择“应用”。
 
   ![Android 设置 > 应用](../images/troubleshooting/pixel/01_androidsettings.png)
 
@@ -121,7 +121,7 @@ Depending on your phone model and make there may be more than one location and s
 
   ![无限制](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
 
-#### Huawei phones
+#### 华为手机
 
 请参阅这份指南：[华为手机的蓝牙和电池优化](../CompatiblePhones/Huawei.md)
 
@@ -131,7 +131,7 @@ Depending on your phone model and make there may be more than one location and s
 
 ## 持续血糖监测仪（CGM）
 
-Useful links to known issues and steps to resolve for CGMs.
+指向 CGM 已知问题及解决步骤的有用链接。
 
 * [常规](#general-cgm-troubleshooting)
 * [Dexcom G6](#DexcomG6-troubleshooting-g6)
@@ -146,7 +146,7 @@ Useful links to known issues and steps to resolve for CGMs.
 
 ## 胰岛素泵
 
-Useful links to known issues and steps to resolve for Pumps
+指向胰岛素泵已知问题及解决步骤的有用链接
 
 * [Accu-Chek Combo](#combov2-tips-for-basic-usage)
 * [Accu-Chek Insight](#Accu-Chek-Insight-Pump-insight-specific-errors)
@@ -165,9 +165,9 @@ Useful links to known issues and steps to resolve for Pumps
 
 ## 手机
 
-Useful links to known issues and steps to resolve for Phones
+指向手机已知问题及解决步骤的有用链接
 
-* [List of tested phone and device setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)
+* [已测试手机和设备配置列表](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)
 * [Jelly](../CompatiblePhones/Jelly.md)
 * [华为手机的蓝牙和电池优化](../CompatiblePhones/Huawei.md)
 
@@ -188,7 +188,7 @@ Useful links to known issues and steps to resolve for Phones
 
 ## 智能手表
 
-Useful links to known issues and steps to resolve for Smartwatches
+指向智能手表已知问题及解决步骤的有用链接
 
 * [穿戴应用故障排除](#Watchfaces-troubleshooting-the-wear-app)
 * [手表和手机无法通讯](#wear-os-watch-phone-communication)
