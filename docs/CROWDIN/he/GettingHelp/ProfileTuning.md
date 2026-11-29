@@ -2,8 +2,8 @@
 
 ```{admonition} This is NOT a medical advice
 :class: warning
-Please work with your care team for support and advice on your diabetes management.</br>
-Use this guide only once you have [set up your **Profile** correctly](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md), following all **AAPS** objectives.
+עבדו עם הצוות המטפל שלכם לקבלת תמיכה וייעוץ בניהול הסוכרת.</br>
+השתמשו במדריך זה רק לאחר ש[הגדרתם את **הפרופיל** כראוי](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md), תוך ביצוע כל משימות **AAPS**.
 ```
 
 המדריך הזה מסביר את ההיגיון של התוצאות של אלגוריתם OpenAPS עם __פרופיל__ מסוים, ומפרט אילו ערכים ב-**AAPS** אפשר לשנות כשרואים מצבים או דפוסים מסוימים. ההמלצות על בדיקת הבזאלי שבהמשך עשויות להיות שונות ממה שהצוות המטפל שלכם ממליץ.
@@ -12,31 +12,31 @@ Use this guide only once you have [set up your **Profile** correctly](https://an
 
 ## איך לשנות את הגדרות הפרופיל
 
-1. Ensure you have read and understand __AAPS’__ recommended settings and advice below. אם לא תפעלו לפי ההמלצות האלה, תהליך ההתאמה עלול להיות קשה יותר, והסיכוי לקבל __פרופיל__ מכוונן היטב יהיה קטן יותר
-2. Carefully observe and compare, **over several days**, what is happening with your __BG__ and __IOB__.
+1. ודאו שקראתם והבנתם את ההגדרות המומלצות של __AAPS__ ואת ההנחיות הבאות. אם לא תפעלו לפי ההמלצות האלה, תהליך ההתאמה עלול להיות קשה יותר, והסיכוי לקבל __פרופיל__ מכוונן היטב יהיה קטן יותר
+2. התבוננו בקפידה והשוו, **במשך כמה ימים**, את מה שקורה ל__סוכר בדם (BG)__ ול__אינסולין הפעיל (IOB)__ שלכם.
 3. שימו לב לדפוסים ב-**AAPS** שחוזרים בערך באותה שעה (כמעט) בכל יום.
-4. It's important to do this over several days. Poor results tend to be yielded from using data observed on a single day to make __Profile’s__ adjustment decisions.
+4. חשוב לעשות זאת במשך כמה ימים. שימוש בנתונים שנצפו ביום אחד בלבד לקבלת החלטות על התאמת ה__פרופיל__ נוטה להוביל לתוצאות גרועות.
 5. רק לאחר שזיהיתם דפוס חוזר, למשל קפיצה ב__סוכר בדם (BG)__ או ערך __אינסולין פעיל (IOB)__ שלילי בשעה 13:00, התחילו לבצע שינויים קטנים ב__פרופיל__ שלכם.
-6. It's important to limit the changes you make to one thing at a time. לדוגמה: להגדיל את הקצב הבזאלי ב-10% בסביבות השעה 13:00.
-7. After every change, it's important to monitor the impact on your __BG__ and __IOB__ for the next few days.
-8. Repeat this pattern, observe, decide, tweak again if needed
+6. חשוב להגביל את השינויים לדבר אחד בכל פעם. לדוגמה: להגדיל את הקצב הבזאלי ב-10% בסביבות השעה 13:00.
+7. לאחר כל שינוי, חשוב לעקוב אחר השפעתו על __הסוכר בדם (BG)__ ועל __האינסולין הפעיל (IOB)__ בימים הבאים.
+8. חזרו על התהליך: התבוננו, החליטו וכווננו שוב במידת הצורך
 
-Don't rush, go slow!
+אל תמהרו, התקדמו לאט!
 
 ## הגדרות והמלצות מומלצות בזמן כוונון הבזאלי
 
-- Do all testing with [closed loop enabled](#AapsScreens-loop-status).
-- **Turn <u>OFF</u> all [automations](../DailyLifeWithAaps/Automations.md)**
+- בצעו את כל הבדיקות כאשר [הלולאה הסגורה מופעלת](#AapsScreens-loop-status).
+- **<u>כבו</u> את כל [האוטומציות](../DailyLifeWithAaps/Automations.md)**
 - **<u>כבו</u> את [DynISF](#Open-APS-features-DynamicISF), [AutoISF](#Open-APS-features-auto-isf), [AutoSens](#Open-APS-features-autosens)** כדי שלא ינסו להתאים את הפרופיל שלכם.
 - אל תבצעו פעולות משתמש ידניות (בולוס ידני, יעדים זמניים וכו'…) במהלך הבדיקה: תנו למערכת להשתמש רק בהגדרות ה**פרופיל**.
-- עבור [הגרפים הנוספים](#AapsScreens-section-g-additional-graphs): בגרף 1 השתמשו באינסולין פעיל בגוף ובבזאלי. בגרף 2 השתמשו בפחמימות פעילות (ובשינוי ברגישות). בגרף 3 השתמשו בסטיות ובהשפעת רמת הסוכר בדם. When asking for advice, always include those on your screenshots.
+- עבור [הגרפים הנוספים](#AapsScreens-section-g-additional-graphs): בגרף 1 השתמשו באינסולין פעיל בגוף ובבזאלי. בגרף 2 השתמשו בפחמימות פעילות (ובשינוי ברגישות). בגרף 3 השתמשו בסטיות ובהשפעת רמת הסוכר בדם. כשאתם מבקשים ייעוץ, כללו אותם תמיד בצילומי המסך.
 - COB=0[*](#profiletuning-cob-zero)
 
 דברים נוספים שעדיף להימנע מהם, כי הם משפיעים על הנתונים ועלולים להוביל למסקנות שגויות:
-- No physical activities.
-- No stress.
-- No illness.
-- No extreme weather like high or low temperatures.
+- ללא פעילות גופנית.
+- ללא מתח.
+- ללא מחלה.
+- ללא מזג אוויר קיצוני, כגון טמפרטורות גבוהות או נמוכות.
 - ללא תקלות בסשן של המשאבה או של ה-CGM.
 - ללא פחמימות שלא הוכרזו.
 
@@ -48,75 +48,75 @@ Don't rush, go slow!
 
 ***COB = 0**
 
-Meaning that the meal is digested, and there are no more carbs in your body.
+כלומר, הארוחה התעכלה ואין עוד פחמימות בגוף.
 
 **AAPS** עשוי להציג [COB=0 גם כשעדיין יש פחמימות פעילות](../DailyLifeWithAaps/CobCalculation.md).
 
-## [Profile](../SettingUpAaps/YourAapsProfile.md) definitions
+## הגדרות [הפרופיל](../SettingUpAaps/YourAapsProfile.md)
 
-A too **strong Profile** indicates some combination of the following:
+**פרופיל חזק** מדי מצביע על שילוב כלשהו של הדברים הבאים:
 
 - ערך ה-[ISF](#your-aaps-profile-insulin-sensitivity-factor) קטן מדי.
 - ערך ה[בזאלי](#your-aaps-profile-basal-rates) גדול מדי.
 - ערך ה-[I:C](#your-aaps-profile-insulin-to-carbs-ratio) קטן מדי.
 
-## IOB Observations
+## תצפיות על אינסולין פעיל (IOB)
 
-*Note: you can also use Loopalyzer IOB graph in Nightscout reports to view IOB on several days.*
+*הערה: ניתן להשתמש גם בגרף IOB של Loopalyzer בדוחות Nightscout כדי לצפות באינסולין הפעיל לאורך כמה ימים.*
 
 אם אחרי כמה ימים אתם רואים את הדפוסים הבאים, כדאי לשקול את השינויים הבאים:
 
-### IOB positive
+### אינסולין פעיל (IOB) חיובי
 
 - ייתכן שהקצב הבזאלי ב**פרופיל** אינו חזק מספיק (הדבר עשוי לנבוע גם ממזון שלא הוכרז, ממחלה, מספיגה לקויה באתר העירוי וכו')
 
-![Positive IOB](../images/troubleshooting/profiletuning/PositiveInsulin.png)
+![אינסולין פעיל (IOB) חיובי](../images/troubleshooting/profiletuning/PositiveInsulin.png)
 
-### IOB negative
+### אינסולין פעיל (IOB) שלילי
 
 - הבזאלי הבסיסי חזק מדי.
 - ייתכן שזו השפעה של פעילות גופנית קודמת.
 
-![Negative IOB](../images/troubleshooting/profiletuning/NegativeInsulin.png)
+![אינסולין פעיל (IOB) שלילי](../images/troubleshooting/profiletuning/NegativeInsulin.png)
 
-- Previous meal: too much bolus (which resulted in a very long zero temp basal)
+- הארוחה הקודמת: בולוס גדול מדי (שגרם לבזאלי זמני אפס ממושך מאוד)
 
-![Negative IOB](../images/troubleshooting/profiletuning/NegativeInsulin2.png)
+![אינסולין פעיל (IOB) שלילי](../images/troubleshooting/profiletuning/NegativeInsulin2.png)
 
 ## תצפיות על יעד הסוכר בדם
 
-### Stuck High
+### נשאר גבוה
 
 - ערך ה-__ISF__ גבוה ואינו חזק מספיק (האינסולין המחושב חלש מדי)
 
-![Stuck High](../images/troubleshooting/profiletuning/StuckHigh.png)
+![נשאר גבוה](../images/troubleshooting/profiletuning/StuckHigh.png)
 
 - ייתכן שהבזאלי ב__פרופיל__ אינו חזק מספיק (ל-**SMB** אין מספיק "מלאי בזאלי" לשימוש)
-- A security ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) might have kicked in and is limiting insulin injection. בדקו במסך התוסף **APS** (**הגדרות תצורה ← APS ← פתיחת תוסף**); ראו [SMB](#Open-APS-features-super-micro-bolus-smb).
-- Technical issue: site absorption, infusion set, ...
+- ייתכן שהופעל מנגנון בטיחות ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) שמגביל את הזרקת האינסולין. בדקו במסך התוסף **APS** (**הגדרות תצורה ← APS ← פתיחת תוסף**); ראו [SMB](#Open-APS-features-super-micro-bolus-smb).
+- בעיה טכנית: ספיגה באתר העירוי, סט העירוי, ...
 
-### Stuck Low
+### נשאר נמוך
 
-- __ISF__ too strong and the number needs to be raised higher
+- __ISF__ חזק מדי ויש להעלות את ערכו
 - הקצב הבזאלי ב__פרופיל__ חזק מדי (אם גם האינסולין הפעיל (IOB) שלילי)
 
-### Rollercoaster (ups and downs)
+### רכבת הרים (עליות וירידות)
 
-- **ISF** too strong? See your [AAPS Profile](#your-aaps-profile-insulin-sensitivity-factor)
+- **ISF** חזק מדי? ראו את [פרופיל AAPS](#your-aaps-profile-insulin-sensitivity-factor) שלכם
 
-![Rollercoaster](../images/troubleshooting/profiletuning/StrongISF.png)
+![רכבת הרים](../images/troubleshooting/profiletuning/StrongISF.png)
 
-## BG After Meals Observations
+## תצפיות על הסוכר בדם לאחר ארוחות
 
-### Fast rise and BG going high
+### עלייה מהירה והסוכר בדם נעשה גבוה
 
 - המזון מכיל פחמימות מהירות (כמו מיץ פירות).
 - כדאי לשקול בולוס מקדים, או בולוס מקדים מעט מוקדם יותר.
 - הבולוס (IC או % שמוזרק) אינו חזק מספיק.
 
-![Rise High](../images/troubleshooting/profiletuning/FastRise.png)
+![עלייה לרמה גבוהה](../images/troubleshooting/profiletuning/FastRise.png)
 
-### Fast rise and then BG going low
+### עלייה מהירה ולאחריה ירידה של הסוכר בדם לרמה נמוכה
 
 - כדאי לשקול בולוס מקדים. ייתכן שה**פרופיל** שלכם אגרסיבי מדי (תיקון יתר של העלייה)
 - הבולוס חזק מדי.
@@ -127,16 +127,16 @@ A too **strong Profile** indicates some combination of the following:
 
 1. קודם כול, הגדרות הבזאלי הבסיסי ב**פרופיל** שלכם צריכות להיות נכונות.
 2. התחילו כשאתם ביעד, ועדיף בלי אינסולין פעיל (IOB) שלילי.
-3. רשמו את סך האינסולין שניתן, לפי **ניהול ← משאבה** (או היסטוריית המשאבה), וקראו לו "אינסולין בהתחלה". Very accurately measure a known portion of carbs, and record the start time and Start IOB. אחר כך הזינו את הפחמימות ואת הבולוס ב-**AAPS** בעזרת האשף (עם ה-I:C שמוגדר כרגע). Don't forget to eat the carbs ;)
-4. לאחר כמה שעות, כאשר COB=0[*](#profiletuning-cob-zero) וחזרתם ליעד, רשמו את שעת הסיום ואת האינסולין הפעיל (IOB) בסיום. בדקו את סך האינסולין שניתן, כמו קודם, וקראו לו "אינסולין בסיום". *NOTE: The time frame is NOT important, as long as it is longer than your digestion*
+3. רשמו את סך האינסולין שניתן, לפי **ניהול ← משאבה** (או היסטוריית המשאבה), וקראו לו "אינסולין בהתחלה". מדדו במדויק מנה ידועה של פחמימות, ורשמו את שעת ההתחלה ואת האינסולין הפעיל (IOB) ההתחלתי. אחר כך הזינו את הפחמימות ואת הבולוס ב-**AAPS** בעזרת האשף (עם ה-I:C שמוגדר כרגע). אל תשכחו לאכול את הפחמימות ;)
+4. לאחר כמה שעות, כאשר COB=0[*](#profiletuning-cob-zero) וחזרתם ליעד, רשמו את שעת הסיום ואת האינסולין הפעיל (IOB) בסיום. בדקו את סך האינסולין שניתן, כמו קודם, וקראו לו "אינסולין בסיום". *הערה: משך הזמן אינו חשוב, כל עוד הוא ארוך ממשך העיכול שלכם*
 5. להפרש בין כמות האינסולין בהתחלה לכמות האינסולין בסיום, הוסיפו או הפחיתו את ההפרש: IOB בסיום פחות IOB בהתחלה. אחר כך הפחיתו את האינסולין הבזאלי שחושב לפי הגדרות ה**פרופיל** שלכם.
-6. אם __הסוכר בדם (BG)__ ביעד, תקבלו את סך האינסולין ששימש ל"עיכול" הפחמימות. Calculate your **I:C**.
+6. אם __הסוכר בדם (BG)__ ביעד, תקבלו את סך האינסולין ששימש ל"עיכול" הפחמימות. חשבו את **I:C** שלכם.
 
-### Explanations for the I:C calculations
+### הסברים לחישובי I:C
 
 - עם **פרופיל** שבו הבזאלי הבסיסי נכון, בכל פרק זמן אתם אמורים להישאר ביעד, עם אינסולין פעיל (IOB) קרוב ל-0. אתם מקבלים רק את הקצב הבזאלי של ה**פרופיל**.
-- You add carbs and bolus to this mix. המתינו עד שהגוף יעכל את כל הפחמימות ותחזרו ליעד ה**סוכר בדם (BG)**. Your insulin usage will be the sum of your basal + the insulin needed for the carbs. You calculate the insulin used for your basal (by using your **Profile**) and the surplus will be the insulin used to digest the carbs.
-- If the time frame is too short, there will be carbs undigested, thus your "insulin needed for the carbs" will be wrong.
-- If the time frame is too long, nothing bad will happen. You'll use all your carbs and you'll get more basal. At the end, you'll subtract the basal from the total insulin used, the extended time frame (with more basal use) will not affect the result.
+- אתם מוסיפים לכך פחמימות ובולוס. המתינו עד שהגוף יעכל את כל הפחמימות ותחזרו ליעד ה**סוכר בדם (BG)**. צריכת האינסולין תהיה סכום האינסולין הבזאלי + האינסולין הדרוש לפחמימות. חשבו את האינסולין ששימש לבזאלי (באמצעות ה**פרופיל**), והיתרה תהיה האינסולין ששימש לעיכול הפחמימות.
+- אם פרק הזמן קצר מדי, יישארו פחמימות שלא התעכלו, ולכן "האינסולין הדרוש לפחמימות" יהיה שגוי.
+- אם פרק הזמן ארוך מדי, לא יקרה דבר רע. תנצלו את כל הפחמימות ותקבלו יותר אינסולין בזאלי. בסיום תפחיתו את האינסולין הבזאלי מסך האינסולין שנצרך; פרק הזמן הארוך יותר (עם צריכה רבה יותר של אינסולין בזאלי) לא ישפיע על התוצאה.
 
 נכתב במקור על ידי @Robby (Discord) כטיפים ועצות לכוונון **פרופיל AAPS** שלכם, ונבדק ונערך על ידי הקהילה (תודה!).
