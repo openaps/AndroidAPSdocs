@@ -29,7 +29,7 @@ Accepter des données venant de Nightscout (changements de profil, traitements, 
 
 #### Ne pas synchroniser depuis Nightscout
 
-Keeping all the "Receive … from NS" options disabled makes sure no Nightscout change will be used by AAPS:
+En laissant désactivées toutes les options « Recevoir … depuis NS », vous êtes sûr qu'AAPS n'utilisera aucune modification faite dans Nightscout :
 
 ![Envoi vers Nightscout uniquement](../images/preferences/settings_nsclient_sync.png)
 
