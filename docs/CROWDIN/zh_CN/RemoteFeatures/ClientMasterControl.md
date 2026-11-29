@@ -1,9 +1,9 @@
 (client-master-control)=
-# Master ↔ Client control (signed remote control)
+# 主机 ↔ 客户端控制（已签名的远程控制）
 
-From **AAPS** version 4, a follower phone running **AAPSClient** can do much more than *announce* treatments through Nightscout: once it has been **paired** with the main phone, it can send **signed commands** that the main phone (the **master**) checks, confirms and executes — including delivering an **insulin bolus** on the master's pump.
+从 **AAPS** 第 4 版起，运行 **AAPSClient** 的关注者手机不仅能通过 Nightscout *通告*治疗，还能做更多事情：与主手机**配对**后，它可以发送**已签名的命令**，由主手机（**主机**）检查、确认并执行，包括在主机的泵上输注**胰岛素大剂量**。
 
-This page explains how it works, and how to set it up and use it.
+本页说明它的工作原理，以及如何设置和使用。
 
 ```{contents} Table of contents
 :depth: 2
@@ -12,257 +12,257 @@ This page explains how it works, and how to set it up and use it.
 
 ```{admonition} Wording used on this page
 :class: note
-- **Master** = the main **AAPS** phone that owns the pump and runs the loop (the `full` app).
-- **Client** = an **AAPSClient** phone with no pump that follows and now also *controls* the master.
-- Both phones must be connected to the **same Nightscout** site. All communication still travels through Nightscout — no direct connection between the phones is needed.
+- **主机** = 连接泵并运行闭环的主 **AAPS** 手机（`full` 版应用）。
+- **客户端** = 没有泵的 **AAPSClient** 手机，它跟踪主机，现在也可以*控制*主机。
+- 两部手机必须连接到**同一个 Nightscout** 网站。所有通讯仍然通过 Nightscout 进行，手机之间不需要直接连接。
 ```
 
 ---
 
-## How it works
+## 工作原理
 
 ```{admonition} Coming from AAPS v3?
 :class: note
-In **AAPS** v3, **AAPSClient** could only write unsigned care-portal treatments to Nightscout, and could not deliver a bolus. Remote control now needs a one-time [pairing](#client_master_master_setup). See also [What changed in AAPS v4](#v4changes-remote-control).
+在 **AAPS** v3 中，**AAPSClient** 只能向 Nightscout 写入未签名的护理记录治疗，并且不能输注大剂量。现在远程控制需要进行一次[配对](#client_master_master_setup)。另请参阅 [AAPS v4 中的变化](#v4changes-remote-control)。
 ```
 
-**AAPS** v4 uses a dedicated **Client-Control** channel. It still rides on your Nightscout site (in the `settings` collection), but every message is **cryptographically signed** with a secret that only the two phones know. The secret is handed over once, during **pairing**, and replaced by a new one right after it, so it never travels in clear text.
+**AAPS** v4 使用专用的**客户端控制**通道。它仍然通过您的 Nightscout 网站传输（在 `settings` 集合中），但每条消息都使用只有两部手机知道的密钥进行**加密签名**。该密钥只在**配对**时交换一次，并在配对后立即换成新的密钥，因此它从不以明文传输。
 
-The guiding principle is **the master is in charge**:
+基本原则是**由主机决定**：
 
-1. The client sends an *intent* (“bolus 2 U”, “start the Exercise scene”, “set this temp target”…).
-2. The **master** re-computes and **caps** the action against its **own** live data (profile, IOB, COB, current temp target, pump), and **authors the exact confirmation** the user will see.
-3. The client (or watch) shows the **master's** confirmation text — it never builds its own.
-4. On confirmation the master **executes once** and reports the result back to the client.
+1. 客户端发送一个*意图*（“大剂量 2 U”、“启动运动情景”、“设定这个临时目标”……）。
+2. **主机**根据**自己的**实时数据（配置文件、IOB、COB、当前临时目标、泵）重新计算并**限制**该操作，并**编写用户将看到的确切确认内容**。
+3. 客户端（或手表）显示**主机的**确认文本，它从不自己生成确认文本。
+4. 确认后，主机**只执行一次**，并把结果报告给客户端。
 
-What this means for you:
+这对您意味着：
 
-- **Signed commands**: only the clients you paired can send commands (per-client pairing secret and signature). Old or replayed commands are rejected.
-- **A role for each client**: you decide what each client may do, from *Read-only* to *Admin* — see [Client roles](#client-master-control-roles).
-- **Insulin bolus from a client**: the master delivers it on its pump, and the client shows the delivery progress.
-- **The master decides**: it caps every action against its own constraints and writes the confirmation shown on the client.
-- **Only paired clients change therapy**: while client control is on, the master no longer takes treatments or changes typed directly into Nightscout — see [Hardened mode](#client-master-control-hardened-mode).
-- **Each client gets its own Nightscout token** with only the rights a client needs — see [The client's own Nightscout token](#client-master-control-own-token).
-- **Master offline**: actions are blocked with a clear message.
-- **Revoking a client** takes one tap (per client), or use the master's switch to stop all clients.
+- **已签名的命令**：只有您配对过的客户端才能发送命令（每个客户端有自己的配对密钥和签名）。旧的或重放的命令会被拒绝。
+- **每个客户端有一个角色**：您决定每个客户端可以做什么，从*只读*到*管理员*，请参阅[客户端角色](#client-master-control-roles)。
+- **来自客户端的胰岛素大剂量**：主机在自己的泵上输注，客户端显示输注进度。
+- **由主机决定**：主机根据自己的限制条件限制每个操作，并编写在客户端上显示的确认内容。
+- **只有已配对的客户端能更改治疗**：客户端控制开启时，主机不再接受直接在 Nightscout 中输入的治疗或更改，请参阅[强化模式](#client-master-control-hardened-mode)。
+- **每个客户端都有自己的 Nightscout 令牌**，只有客户端需要的权限，请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
+- **主机离线**：操作会被阻止，并显示清楚的消息。
+- **撤销客户端**只需点击一下（每个客户端单独操作），也可以用主机上的开关停止所有客户端。
 
-Actions that can be triggered from a client: **bolus**, **carbs / eCarbs**, **temporary target** (set & cancel), **profile switch**, **loop / running-mode** change, **temp basal** (set & cancel), **extended bolus** (set & cancel), **insulin selection**, and **[scenes](../DailyLifeWithAaps/Scenes.md)**. A subset of bidirectional **preferences** is also kept in sync between master and clients.
+可以从客户端触发的操作：**大剂量**、**碳水化合物 / 扩展碳水**、**临时目标**（设定和取消）、**配置文件切换**、**闭环 / 运行模式**更改、**临时基础率**（设定和取消）、**扩展大剂量**（设定和取消）、**胰岛素选择**以及**[情景](../DailyLifeWithAaps/Scenes.md)**。一部分双向**首选项**也会在主机和客户端之间保持同步。
 
 ---
 
-## Roles and prerequisites
+## 角色和前提条件
 
 ```{admonition} Before you start
 :class: important
-- The **master** runs the normal `full` **AAPS** build and is connected to your pump.
-- The **master** uses **NSClientV3** with your Nightscout and is showing *connected*. Give it an **admin token** of your Nightscout: with it the master can make a token of its own for each client and show it to the client as a QR code.
-- The **client** runs **[AAPSClient](AapsClient.md)** (or **AAPSClient2** / **AAPSClient3** for further patients — see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). It must use the **same** Nightscout. If you set it up with the master's QR code, the client gets its Nightscout address and token from the master; otherwise set up **NSClientV3** on it yourself first.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. While client control is on, **AAPS** keeps websockets on, on the master and on paired clients. Your Nightscout host must support websockets.
+- **主机**运行普通的 `full` **AAPS** 构建版本，并连接到您的泵。
+- **主机**通过 **NSClientV3** 连接您的 Nightscout，并显示*已连接*。请给它一个您的 Nightscout 的**管理员令牌**：有了它，主机可以为每个客户端制作一个自己的令牌，并以二维码的形式显示给客户端。
+- **客户端**运行 **[AAPSClient](AapsClient.md)**（或用于更多患者的 **AAPSClient2** / **AAPSClient3**，请参阅[关于 AAPSClient、AAPSClient2 和 AAPSClient3](#remotecontrol-aapsclient-versions)）。它必须使用**同一个** Nightscout。如果您用主机的二维码来设置它，客户端会从主机获得 Nightscout 地址和令牌；否则请先自己在客户端上设置 **NSClientV3**。
+- 在两部手机上，websockets 对于通过 **AAPSClient** 进行远程控制都是**必需的**。命令只在几秒钟内有效：没有 websockets 时，命令会失败，而不会延迟到达。客户端控制开启时，**AAPS** 会在主机和已配对的客户端上保持 websockets 开启。您的 Nightscout 主机服务必须支持 websockets。
 ```
 
-Pairing and synchronization are two different things:
+配对和同步是两件不同的事：
 
-- **Synchronization** (data: BG, treatments, profile) is set up as before — see [Synchronization](#RemoteControl_aapsclient). The master's QR code can do it for you on the client.
-- **Pairing** (control: the signed command channel described here) is the new step below.
+- **同步**（数据：血糖、治疗、配置文件）的设置方法和以前一样，请参阅[同步](#RemoteControl_aapsclient)。主机的二维码可以在客户端上帮您完成同步设置。
+- **配对**（控制：本页描述的已签名命令通道）是下面的新步骤。
 
 ---
 
-## Setting it up
+## 设置
 
 (client_master_master_setup)=
-### 1. On the master — enable control and add a client
+### 1. 在主机上：启用控制并添加客户端
 
-On the master, open the **Manage** screen and choose **Authorized clients**.
+在主机上，打开**管理**界面，选择**已授权的客户端**。
 
-Turn on **Allow client control** (it is **off** by default). This is the master kill-switch: with it off, no client can send commands, but your paired clients are kept so you can turn it back on later. Turning it on also turns on [Hardened mode](#client-master-control-hardened-mode), shown as "*Hardened mode on*" with an **(i)** that explains it. In [Simple Mode](#preferences-simple-mode) client control is always on, so the switch is not shown.
+打开**允许客户端控制**（默认为**关闭**）。这是主机的总开关：关闭时，任何客户端都不能发送命令，但您已配对的客户端会保留，以后可以再次打开。打开它的同时也会打开[强化模式](#client-master-control-hardened-mode)，显示为“*强化模式开启*”，旁边有一个 **(i)** 按钮用于说明。在[简单模式](#preferences-simple-mode)下，客户端控制始终开启，因此不显示该开关。
 
-![Authorized clients screen on the master](../images/v4/ClientMaster/authorized_clients_master.png)
+![主机上的“已授权的客户端”界面](../images/v4/ClientMaster/authorized_clients_master.png)
 
-Tap the **+** button (bottom right) to add a client. In the **New client** dialog:
+点击 **+** 按钮（右下角）添加客户端。在**新客户端**对话框中：
 
-1. Enter a **device name**, so you can recognize it in the list.
-2. Choose **how the phone is set up** (see the table below).
-3. Choose its **[role](#client-master-control-roles)**. Nothing is selected for you: the right role depends on who uses the phone.
+1. 输入**设备名称**，以便在列表中识别它。
+2. 选择**此手机是如何设置的**（请参阅下表）。
+3. 选择它的**[角色](#client-master-control-roles)**。系统不会替您预先选择：合适的角色取决于谁使用这部手机。
 
-![New client dialog on the master: device name, how the phone is set up, and its role](../images/v4/ClientMaster/new_client_master.png)
+![主机上的“新客户端”对话框：设备名称、手机的设置方式及其角色](../images/v4/ClientMaster/new_client_master.png)
 
-| Way                                 | What the new phone gets                                                       | Use it when                                                                                            |
-| ----------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **QR code: Nightscout and pairing** | the Nightscout address, its own Nightscout token and the pairing, in one scan | the new phone has a camera: the quickest way, nothing to type                                          |
-| **QR code: Nightscout only**        | the Nightscout address and its own Nightscout token, no pairing               | the phone should only **show** data and never send commands                                            |
-| **PIN**                             | the pairing only; it keeps the Nightscout settings it has                     | the phone has no camera (or the master cannot make tokens); it must be connected to Nightscout already |
+| 方式                     | 新手机获得的内容                                    | 适用情况                                   |
+| ---------------------- | ------------------------------------------- | -------------------------------------- |
+| **二维码：Nightscout 和配对** | Nightscout 地址、它自己的 Nightscout 令牌以及配对，一次扫描完成 | 新手机有摄像头：最快的方式，无需输入任何内容                 |
+| **二维码：仅Nightscout**    | Nightscout 地址和它自己的 Nightscout 令牌，不配对        | 这部手机只应**显示**数据，永远不发送命令                 |
+| **PIN**                | 只有配对；它保留已有的 Nightscout 设置                   | 手机没有摄像头（或主机无法制作令牌）；它必须已经连接到 Nightscout |
 
-The two QR code ways need an **admin token** in the master's **NSClientV3** settings, because the master makes the client's token in Nightscout. Without one, the QR code options are shown but cannot be chosen, and the dialog says why; the **PIN** always works.
+两种二维码方式都需要在主机的 **NSClientV3** 设置中有一个**管理员令牌**，因为主机要在 Nightscout 中制作客户端的令牌。没有管理员令牌时，二维码选项会显示但无法选择，对话框会说明原因；**PIN** 方式始终可用。
 
-#### With a QR code
+#### 使用二维码
 
-Tap **OK**: the master makes the client's Nightscout token and shows a **QR code**. A code that also pairs works for about **two minutes**; the screen counts down and closes by itself when the client has paired. Scan it on the new phone as described in [On the client](#client_master_client_setup).
+点击**确定**：主机制作客户端的 Nightscout 令牌，并显示一个**二维码**。同时用于配对的二维码有效期约为**两分钟**；界面会倒计时，客户端配对完成后会自动关闭。按照[在客户端上](#client_master_client_setup)中的说明，在新手机上扫描它。
 
 ```{admonition} The QR code is a secret
 :class: warning
-Anyone who sees the QR code can read your Nightscout, and a code that pairs also carries the pairing. Show it only to the new phone. **AAPS** blocks screenshots while the code is on screen.
+任何看到该二维码的人都能读取您的 Nightscout，而用于配对的二维码还包含配对信息。只向新手机显示它。二维码显示在屏幕上时，**AAPS** 会禁止截屏。
 ```
 
-![The master's QR code screen with its countdown (code blurred)](../images/v4/ClientMaster/qr_code_master.png)
+![主机的二维码界面及其倒计时（二维码已模糊处理）](../images/v4/ClientMaster/qr_code_master.png)
 
-#### With a PIN
+#### 使用 PIN 码
 
-Tap **OK**: the master displays an 8-digit **pairing PIN**, shown in two groups of four (for example `1234 5678`). This PIN is **one-time** and **expires after about two minutes**. As with the QR code, the master refuses a client name that is already in its list: each client gets its own Nightscout token under its name.
+点击**确定**：主机显示一个 8 位数的**配对 PIN 码**，分为两组，每组四位（例如 `1234 5678`）。此 PIN 码**只能使用一次**，并且**约两分钟后过期**。与二维码方式一样，主机会拒绝其列表中已有的客户端名称：每个客户端都以自己的名称获得自己的 Nightscout 令牌。
 
-![Master pairing screen showing the one-time PIN (the PIN shown here is expired)](../images/v4/ClientMaster/pairing_pin_master.png)
+![显示一次性 PIN 码的主机配对界面（此处显示的 PIN 码已过期）](../images/v4/ClientMaster/pairing_pin_master.png)
 
 ```{admonition} The pairing PIN is a secret
 :class: warning
-The PIN protects the pairing secret that is exchanged through Nightscout. Share it only with the device you are pairing, do not post it publicly, and let it expire if you do not use it. A fresh PIN can always be generated by tapping **+** again.
+PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在配对的设备，不要公开发布，不用时就让它过期。再次点击 **+** 随时可以生成新的 PIN 码。
 ```
 
 (client_master_client_setup)=
-### 2. On the client — pair with the master
+### 2. 在客户端上：与主机配对
 
-#### Scanning the QR code
+#### 扫描二维码
 
-You can scan the master's QR code in two places:
+您可以在两个地方扫描主机的二维码：
 
-- in the client's **Setup Wizard**, on the step "**Set up from the master**", which comes before the Nightscout step. One scan then sets up Nightscout and, with a code that pairs, also the pairing, so the setup is finished: the wizard closes and the home screen opens;
-- at any time later from **Manage → Pair with master → Scan QR code**.
+- 在客户端的**设置向导**中，在“**从主机进行设置**”这一步，它在 Nightscout 步骤之前。扫描一次即可设置 Nightscout；如果是用于配对的二维码，还会同时完成配对，这样设置就完成了：向导关闭，主屏幕打开；
+- 以后随时可以通过**管理 → 与主机配对 → 扫描二维码**进行扫描。
 
-The first time, **AAPSClient** asks for the **camera** permission. If you refuse it, the screen says that the camera is needed, and you can allow it with **Try again** or pair with the PIN instead.
+第一次扫描时，**AAPSClient** 会请求**摄像头**权限。如果您拒绝，界面会提示需要摄像头，您可以通过**重试**允许使用摄像头，或改用 PIN 码配对。
 
-Point the camera at the code. The client shows what the code does — the Nightscout address and, for a code that pairs, the master it pairs with — and asks "**Use this code?**". Tap **Use**: the client turns on **NSClientV3**, replaces its Nightscout address and token with the ones from the code and turns on websockets. A code that pairs also pairs the phone; it says hello to the master as soon as it has connected to Nightscout.
+将摄像头对准二维码。客户端会显示该二维码的作用（Nightscout 地址，如果是用于配对的二维码，还会显示要配对的主机），并询问“**使用此代码吗？**”。点击**使用**：客户端会开启 **NSClientV3**，用二维码中的 Nightscout 地址和令牌替换原有的地址和令牌，并开启 websockets。用于配对的二维码还会完成手机配对；手机一连接到 Nightscout，就会向主机发送问候消息。
 
-![The client's Set up from the master wizard step](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
+![客户端上的“从主机进行设置”向导步骤](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+没有摄像头的电脑：请在那里使用 PIN 码。
 ```
 
-#### Entering the PIN
+#### 输入 PIN 码
 
-On the client, open **Manage → Pair with master** (or the wizard step **Pair with master**, after the Nightscout step), **enter the 8-digit PIN** shown on the master and tap **Pair**. The client uses the PIN to securely retrieve the pairing offer through Nightscout, then asks "**Pair with this master?**" and shows the master's identifier. Tap **Pair** to confirm (see [Pairing with the master](#aapsclient-pairing-with-the-master) for a screenshot).
+在客户端上，打开**管理 → 与主机配对**（或 Nightscout 步骤之后的向导步骤**与主机配对**），**输入主机上显示的 8 位数 PIN 码**，然后点击**配对**。客户端使用该 PIN 码通过 Nightscout 安全地获取配对请求，然后询问“**与此主机配对？**”，并显示主机的标识。点击**配对**进行确认（截图请参阅[与主机配对](#aapsclient-pairing-with-the-master)）。
 
-![Pair-with-master screen on the client before pairing — enter the PIN here](../images/v4/ClientMaster/pair_with_master_unpaired.png)
+![配对前客户端上的“与主机配对”界面：在此输入 PIN 码](../images/v4/ClientMaster/pair_with_master_unpaired.png)
 
-#### After pairing
+#### 配对之后
 
-Once a client is paired it sends a **Hello** to the master and appears in the master's **Authorized clients** list as **Active**, with a *“last seen”* time. The client knows its [role](#client-master-control-roles) from the pairing, so it shows the right buttons at once. A pairing made in the Setup Wizard finishes the wizard. In the same step the two phones replace the pairing secret with a new one that never travelled (see [Security notes](#client-master-control-security)), and a client that was set up with the PIN gets its own Nightscout token (see [The client's own Nightscout token](#client-master-control-own-token)). A client can be paired with **one** master at a time; to pair with a different master, **Unpair** first.
+客户端配对后，会向主机发送 **Hello**（问候）消息，并以**已激活**状态出现在主机的**已授权的客户端**列表中，同时显示*“上次活跃时间”*。客户端通过配对得知自己的[角色](#client-master-control-roles)，因此会立即显示正确的按钮。在设置向导中完成配对后，向导也随之完成。在同一步中，两部手机会把配对密钥换成一个从未传输过的新密钥（请参阅[安全说明](#client-master-control-security)），而用 PIN 码设置的客户端会获得自己的 Nightscout 令牌（请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)）。一个客户端同一时间只能与**一台**主机配对；要与另一台主机配对，请先**取消配对**。
 
-![Pair-with-master screen on the client (already-paired state)](../images/v4/ClientMaster/pair_with_master_client.png)
+![客户端上的“与主机配对”界面（已配对状态）](../images/v4/ClientMaster/pair_with_master_client.png)
 
-### 3. Managing clients
+### 3. 管理客户端
 
-From the master's **Authorized clients** screen you can, at any time:
+在主机的**已授权的客户端**界面中，您可以随时：
 
-- **Change the role** of a client with the row of four buttons under its name. The new role takes effect at once, without pairing again.
-- **See which Nightscout token** a client writes with: "*Own Nightscout token*" is what you want. A red line "*Uses the Nightscout token …, which has more rights than a client needs*" means the client still uses a token with more rights, usually your admin token — see [The client's own Nightscout token](#client-master-control-own-token).
-- **Revoke** a single client — tap the **trash** icon next to it. The client can no longer send commands until it is paired again. Its own Nightscout token is deleted too, so it can no longer read your Nightscout either.
-- **Stop all control** without losing the pairings — turn off **Allow client control**.
+- 用客户端名称下方的一排四个按钮**更改客户端的角色**。新角色立即生效，无需重新配对。
+- **查看客户端用哪个 Nightscout 令牌写入**：显示“*使用自己的 Nightscout 令牌*”就是正确的状态。红色的“*使用 Nightscout 令牌 …，其权限超出客户端所需*”表示该客户端仍在使用权限更多的令牌，通常是您的管理员令牌，请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
+- **撤销**单个客户端：点击它旁边的**垃圾桶**图标。在重新配对之前，该客户端不能再发送命令。它自己的 Nightscout 令牌也会被删除，因此它也无法再读取您的 Nightscout。
+- **停止所有控制**而不丢失配对：关闭**允许客户端控制**。
 
-Phones set up with **QR code: Nightscout only** are listed below the clients, under "**Read Nightscout only**". For each of them you can show the QR code again (to set up the same phone again) or delete its token, which ends its access to your Nightscout.
+用**二维码：仅Nightscout**设置的手机列在客户端下方的“**仅读取 Nightscout**”下。对其中每一部手机，您都可以再次显示二维码（用于重新设置同一部手机），或删除它的令牌，这样它就不能再访问您的 Nightscout。
 
-![Authorized clients with a paired client (role buttons, own Nightscout token) and a phone under Read Nightscout only](../images/v4/ClientMaster/authorized_clients_roles.png)
+![“已授权的客户端”界面：一个已配对的客户端（角色按钮、自己的 Nightscout 令牌）和一部在“仅读取 Nightscout”下的手机](../images/v4/ClientMaster/authorized_clients_roles.png)
 
 ---
 
 (client-master-control-roles)=
-## Client roles
+## 客户端角色
 
-Each paired client has a **role**. The master checks it for every command, and the client shows only what its role allows. A new role takes effect at once, without pairing again. The roles build on each other: each one can do everything the one before it can.
+每个已配对的客户端都有一个**角色**。主机对每条命令都会检查该角色，客户端只显示其角色允许的内容。新角色立即生效，无需重新配对。角色是逐级叠加的：每个角色都能做前一个角色能做的所有事情。
 
-| Role          | The client may                                                                                                                                                                                                                |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Read-only** | only show data. It stays paired, so it is ready when you give it a higher role.                                                                                                                                               |
-| **Meals**     | give a bolus, use the bolus wizard and QuickWizard, enter carbs, and stop a running bolus. Carbs entered here can make the loop give more insulin.                                                                            |
-| **Caregiver** | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations and removing records. It cannot change settings or presets. |
-| **Admin**     | do everything, settings and presets included (QuickWizard, temp target presets, scenes, profiles, automation, insulin).                                                                                                       |
+| 角色      | 客户端可以                                                                                  |
+| ------- | -------------------------------------------------------------------------------------- |
+| **只读**  | 只显示数据。它保持配对状态，因此当您给它更高的角色时，它可以马上使用。                                                    |
+| **餐食**  | 输注大剂量，使用大剂量向导和快速向导，输入碳水化合物，以及停止正在进行的大剂量。在这里输入的碳水化合物可能使闭环输注更多胰岛素。                       |
+| **照护者** | 执行用户在 **AAPS** 中做的所有操作：临时目标、配置文件和胰岛素切换、闭环模式、临时基础率、扩展大剂量、情景、护理记录事件、校准以及删除记录。它不能更改设置或预设。 |
+| **管理员** | 执行所有操作，包括设置和预设（快速向导、临时目标预设、情景、配置文件、自动化、胰岛素）。                                           |
 
-The **(i)** at the top of the **Authorized clients** screen shows the same explanation. On the client, **Manage → Pair with master** shows the phone's own role.
+**已授权的客户端**界面顶部的 **(i)** 显示相同的说明。在客户端上，**管理 → 与主机配对**显示这部手机自己的角色。
 
 ---
 
 (client-master-control-hardened-mode)=
-## Hardened mode
+## 强化模式
 
-When **Allow client control** is on, the master is in **hardened mode**: it takes changes only from paired clients. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps.
+当**允许客户端控制**开启时，主机处于**强化模式**：它只接受来自已配对客户端的更改。它**不**接受直接在 Nightscout 中（例如在 Nightscout 网站或其他应用中）做出的治疗、临时目标、配置文件更改、运行模式更改或删除操作。
 
-- The settings for accepting data from Nightscout (**NSClientV3 → Synchronization**) are hidden while hardened mode is on; **AAPS** uses them as if they were off.
-- The master still **uploads** all its data to Nightscout, BG included, and keeps **websockets** on.
-- If the master gets its **BG from Nightscout**, it still takes BG from there.
-- To load the history on a **new** master, use **Full sync** in **NSClientV3**: it takes everything that is in Nightscout, profiles included.
-- [SMS commands](SMSCommands.md) are not affected.
+- 强化模式开启期间，接受来自 Nightscout 数据的设置（**NSClientV3 → 同步**）会被隐藏；**AAPS** 会把它们当作已关闭来处理。
+- 主机仍会把它的所有数据（包括血糖）**上传**到 Nightscout，并保持 **websockets** 开启。
+- 如果主机**从 Nightscout 获取血糖**，它仍然会从那里获取血糖。
+- 要在**新的**主机上加载历史记录，请使用 **NSClientV3** 中的**完全同步**：它会获取 Nightscout 中的所有内容，包括配置文件。
+- [短信指令](SMSCommands.md)不受影响。
 
-A paired client follows the master's hardened mode: it keeps websockets on, and the same Nightscout settings are hidden on it. An unpaired client keeps its own settings.
+已配对的客户端跟随主机的强化模式：它保持 websockets 开启，同样的 Nightscout 设置在它上面也会被隐藏。未配对的客户端保留它自己的设置。
 
-[Simple Mode](#preferences-simple-mode) always turns hardened mode on. To turn it off, leave Simple Mode and turn off **Allow client control** on the master.
+[简单模式](#preferences-simple-mode)总是会开启强化模式。要关闭强化模式，请退出简单模式，并在主机上关闭**允许客户端控制**。
 
 ```{admonition} Why hardened mode
 :class: note
-Everything a paired client sends is signed, checked and confirmed by the master. A treatment typed into the Nightscout website is not: anybody with write access to your Nightscout could add it. In hardened mode only signed commands can change what the master does.
+已配对的客户端发送的所有内容都经过签名，并由主机检查和确认。在 Nightscout 网站上输入的治疗则不是这样：任何对您的 Nightscout 有写入权限的人都可以添加治疗。在强化模式下，只有已签名的命令才能改变主机的行为。
 ```
 
 ---
 
 (client-master-control-own-token)=
-## The client's own Nightscout token
+## 客户端自己的 Nightscout 令牌
 
-A client does not need an admin token. It only reads your Nightscout and sends its commands to the master through it; it uploads nothing itself. So the master gives each client a Nightscout token of its own, with just these rights:
+客户端不需要管理员令牌。它只读取您的 Nightscout，并通过它把命令发送给主机；它自己不上传任何内容。因此，主机会给每个客户端一个它自己的 Nightscout 令牌，只有以下权限：
 
-- read everything,
-- write to the `settings` collection, the channel to the master,
-- snooze Nightscout alarms.
+- 读取所有内容，
+- 写入 `settings` 集合（通往主机的通道），
+- 延后 Nightscout 警报。
 
-The token belongs to a Nightscout role named **`aaps-client`**, which the master creates the first time it needs it. You can see the role and the tokens (named `aaps-` and the client's name) in the **Admin tools** of your Nightscout site. If the role is changed there, the master sets it back the next time it makes a token or you open **Authorized clients**.
+该令牌属于名为 **`aaps-client`** 的 Nightscout 角色，主机在第一次需要时会创建这个角色。您可以在 Nightscout 网站的 **Admin tools**（管理工具）中看到该角色和这些令牌（名称为 `aaps-` 加上客户端名称）。如果在那里更改了该角色，主机会在下次制作令牌或您打开**已授权的客户端**时把它改回来。
 
-How a client gets its token:
+客户端如何获得它的令牌：
 
-- **Set up with a QR code**: the token is in the code.
-- **Paired with the PIN** (or paired before this existed): after pairing, the master sends the client its own token through the paired channel, encrypted. The client first checks that a login with it works, then uses it instead of the token it had. This needs an admin token on the master; without one, the client keeps its token, and its card on the master shows the red line.
+- **用二维码设置**：令牌就在二维码中。
+- **用 PIN 码配对**（或在此功能出现之前已配对）：配对后，主机通过已配对的通道把客户端自己的令牌加密发送给它。客户端先检查用该令牌能否登录，然后用它代替原来的令牌。这需要主机上有管理员令牌；如果没有，客户端会保留它原来的令牌，它在主机上的卡片会显示那行红字。
 
-**A client keeps its own token.** Once the master has seen a client write with its own token, it takes that client's commands only with that token. A command written with another token (for example an admin token typed into the client later, or another client's token) is refused, even though the client is paired, and the client says "*The master refused it: this phone writes to Nightscout with another token than its own*". Its card on the master says so in red. The client still shows as online, so you can see what is wrong. To fix it, remove the client on the master and add it again.
+**客户端会一直使用自己的令牌。**主机一旦看到某个客户端用它自己的令牌写入，以后就只接受该客户端用这个令牌发出的命令。用其他令牌写入的命令（例如后来在客户端中输入的管理员令牌，或其他客户端的令牌）会被拒绝，即使该客户端已配对也一样，客户端会显示“*主机拒绝了该请求：此手机写入 Nightscout 时使用的令牌与其自身令牌不一致*”。它在主机上的卡片也会用红字显示这一点。客户端仍显示为在线，因此您可以看出问题所在。要解决这个问题，请在主机上移除该客户端，然后重新添加。
 
-The master never deletes or changes a Nightscout token it did not make (one with other roles than `aaps-client`): those are yours. It deletes a client's own token when you remove the client.
+主机从不删除或更改不是它制作的 Nightscout 令牌（具有 `aaps-client` 以外角色的令牌）：那些是您自己的令牌。当您移除客户端时，主机会删除该客户端自己的令牌。
 
 ---
 
-## Using remote control
+## 使用远程控制
 
-### Triggering an action from the client
+### 从客户端触发操作
 
-Use the client exactly as you would the phone itself: open **Carbs**, **Insulin**, **Temp Target**, **Profile**, **Scenes**, the **Manage** sheet, etc., and fill in the values.
+使用客户端的方式和使用主机手机本身完全一样：打开**碳水化合物**、**胰岛素**、**临时目标**、**配置文件**、**情景**、**管理**面板等，并填入数值。
 
-When you confirm, the client briefly shows **“Contacting master…”**, the **master** computes and caps the action, and the client then displays the **master's own confirmation** — the exact lines, values and colors the master would show on its own screen. Review them and tap **OK** to go ahead.
+您确认后，客户端会短暂显示**“正在联系主机…”**，**主机**计算并限制该操作，然后客户端显示**主机自己的确认内容**，即主机在自己屏幕上会显示的完全相同的行、数值和颜色。请检查这些内容，然后点击**确定**继续。
 
-![A scene confirmation authored by the master and shown on the client](../images/v4/ClientMaster/confirmation_master_authored.png)
+![由主机编写并在客户端上显示的情景确认](../images/v4/ClientMaster/confirmation_master_authored.png)
 
-The same applies to a simple carbs entry — the amount shown for confirmation is the one the master computed:
+简单的碳水化合物输入也是如此，确认时显示的数量是主机计算出的数量：
 
-![Carbs confirmation authored by the master](../images/v4/ClientMaster/carbs_confirmation_client.png)
+![由主机编写的碳水化合物确认](../images/v4/ClientMaster/carbs_confirmation_client.png)
 
-After you confirm, the master executes the action once and the result is reflected back on the client.
+您确认后，主机执行一次该操作，结果会反映到客户端上。
 
-### Insulin bolus from a client
+### 来自客户端的胰岛素大剂量
 
-This is the main new capability in v4. A bolus started on a client is **delivered by the master on its pump**; the master caps it against its own constraints, and the client shows **live delivery progress** while it runs (and an alarm if the pump reports a failure).
+这是 v4 中主要的新功能。在客户端上启动的大剂量**由主机在它的泵上输注**；主机根据自己的限制条件对其进行限制，输注过程中客户端会显示**实时输注进度**（如果泵报告失败，还会显示警报）。
 
 ```{admonition} Boluses are always confirmed and capped on the master
 :class: note
-A client never decides the delivered amount on its own. The master recomputes and caps it, you confirm the master-authored amount, and only then is it delivered.
+客户端从不自己决定输注量。主机重新计算并限制输注量，您确认主机给出的数量，然后才会输注。
 ```
 
 (clientmastercontrol-when-the-master-is-offline)=
-### When the master is offline
+### 当主机离线时
 
-If the master is not reachable (its phone is off/asleep, not connected to Nightscout, or websockets are down), control actions on the client are **blocked before anything is sent**, and you get a clear message. Nothing is half-applied.
+如果无法联系到主机（主机手机已关机或处于休眠状态、未连接到 Nightscout，或 websockets 已断开），客户端上的控制操作会**在发送任何内容之前被阻止**，并显示清楚的消息。不会出现只执行了一半的情况。
 
-![Client message when the master is offline](../images/v4/ClientMaster/master_offline_error.png)
+![主机离线时客户端显示的消息](../images/v4/ClientMaster/master_offline_error.png)
 
-The client re-checks reachability automatically and re-enables control once the master is back online.
+客户端会自动重新检查能否联系到主机，主机重新上线后会再次启用控制。
 
 (clientmastercontrol-wear-os-on-a-client)=
 
-### Wear OS (watch) on a client
+### 客户端上的 Wear OS（手表）
 
-A watch paired to a **client** phone relays its actions through the client to the master (watch → client → master). The watch shows the **master's** confirmation lines and the real result, just like the phone. Setting up the watch is unchanged — see [Wear OS](../WearOS/WearOsSmartwatch.md).
+与**客户端**手机配对的手表会通过客户端把操作转发给主机（手表 → 客户端 → 主机）。手表会显示**主机的**确认内容和实际结果，和手机一样。手表的设置方法没有变化，请参阅 [Wear OS](../WearOS/WearOsSmartwatch.md)。
 
 
 <!-- 📷 SCREENSHOT NEEDED (optional): watch confirmation screen relayed from the master,
@@ -271,61 +271,61 @@ A watch paired to a **client** phone relays its actions through the client to th
 ---
 
 (client-master-config-prefs)=
-## Changing configuration and preferences
+## 更改配置和首选项
 
-Pairing does more than relay one-off actions — it also keeps the **configuration** and many **preferences** aligned between the master and its clients.
+配对不只是转发单次操作，它还会让主机和客户端之间的**配置**和许多**首选项**保持一致。
 
-### Configuration (which plugins are active)
+### 配置（哪些插件处于启用状态）
 
-The active **plugins** (APS algorithm, sensitivity, smoothing, …) are chosen on the **master** and **mirrored** to every paired client. On a client these selections are marked with a small **mobile icon** in the [Configuration](#configuration_sync_icon) screen — change them on the master and the clients follow automatically and vice versa.
+启用的**插件**（APS 算法、灵敏度、平滑……）在**主机**上选择，并**同步**到每个已配对的客户端。在客户端上，这些选择在[配置](#configuration_sync_icon)界面中用一个小的**手机图标**标记。在主机上更改后，客户端会自动跟随，反之亦然。
 
-On a client, the mobile icon appears on *Smoothing*, *Calibration*, *Sensitivity detection* and *APS* (synced from the master), but not on *Communication*:
+在客户端上，手机图标出现在*平滑*、*校准*、*灵敏度检测*和 *APS*（从主机同步）上，但不出现在*通讯*上：
 
-![Configuration list on a client — the mobile icon marks the categories synced with the master](../images/v4/ClientMaster/configuration_client.png)
+![客户端上的配置列表：手机图标标记与主机同步的类别](../images/v4/ClientMaster/configuration_client.png)
 
-Connection details that are unique to each device — most importantly the **NSClient Nightscout URL / access token** — are *not* synced. Each phone has its own; on a client they come from the master's QR code, or you set them yourself.
+每台设备独有的连接信息，最重要的是 **NSClient 的 Nightscout URL / 访问令牌**，*不会*同步。每部手机都有自己的连接信息；在客户端上，它们来自主机的二维码，或者由您自己设置。
 
-### Profiles
+### 配置文件
 
-Your **profile list** is also kept in sync between the master and its paired clients. On a paired client, **Manage → Profile** shows the same profiles as the master; you can **edit** a profile or **activate** one, and — like every other command — the change is sent to the **master**, applied there, and synced back.
+您的**配置文件列表**也会在主机和已配对的客户端之间保持同步。在已配对的客户端上，**管理 → 配置文件**显示与主机相同的配置文件；您可以**编辑**配置文件或**激活**配置文件，与其他所有命令一样，更改会发送到**主机**，在主机上应用，然后同步回来。
 
-The first time you activate a profile on a newly installed client, the client may show "*No insulin is in use yet*" and ask you to **select the insulin**. Choose the insulin that is active on the master (**Manage → Insulin settings** on the master shows it).
+在新安装的客户端上第一次激活配置文件时，客户端可能会显示“*尚未使用任何胰岛素*”，并要求您**选择胰岛素**。请选择主机上正在使用的胰岛素（主机上的**管理 → 胰岛素设置**会显示它）。
 
-On a client that is **not paired**, the Profile screen is still available but **view-only**: the client shows the profiles it receives through Nightscout (it needs them for its own calculations), but there is no edit or activate button — there is no master to send the change to.
+在**未配对**的客户端上，配置文件界面仍然可用，但**只能查看**：客户端显示它通过 Nightscout 收到的配置文件（它自己的计算需要这些配置文件），但没有编辑或激活按钮，因为没有主机可以接收更改。
 
-### 偏好设置
+### 首选项
 
-A subset of **preferences** is **bidirectional**: you can change them on the **master or on a paired client**, and the change is synchronized to the other side. When you change such a preference on a client, it is sent to the master over the signed channel, applied there, and the authoritative value is sent back — so what you see on the client is always what the master stored. If the same preference is changed on two devices at almost the same time, the **most recent edit wins**. For a setting with a slider, the new value is sent when you lift your finger.
+一部分**首选项**是**双向**的：您可以在**主机或已配对的客户端上**更改它们，更改会同步到另一方。当您在客户端上更改这样的首选项时，更改会通过已签名的通道发送给主机，在主机上应用，然后主机把最终的值发送回来，所以您在客户端上看到的始终是主机保存的值。如果同一个首选项几乎同时在两台设备上被更改，**以最后一次修改为准**。对于带滑块的设置，新值会在您松开手指时发送。
 
-Inside the settings, the same small **mobile icon** marks the individual preferences that are synced. In the example below *Absorption cutoff* is synced (mobile icon), while settings without the icon are device-local:
+在设置中，同样的小**手机图标**标记了单个已同步的首选项。在下面的示例中，*吸收截止时间*是同步的（手机图标），而没有图标的设置只在本设备上有效：
 
-![A plugin's settings — the mobile icon marks the synced preferences](../images/v4/ClientMaster/preferences_synced_icon.png)
+![插件的设置：手机图标标记已同步的首选项](../images/v4/ClientMaster/preferences_synced_icon.png)
 
 ```{admonition} The master must be online to change synced settings from a client
 :class: note
-Because the master is the authority for the stored value, editing a master-controlled configuration item or a bidirectional preference from a client requires the master to be **reachable**. When the master is offline those controls are disabled on the client (see [When the master is offline](#clientmastercontrol-when-the-master-is-offline)).
+由于保存的值以主机为准，从客户端编辑由主机控制的配置项或双向首选项时，主机必须**可以联系到**。主机离线时，客户端上的这些控制项会被禁用（请参阅[当主机离线时](#clientmastercontrol-when-the-master-is-offline)）。
 ```
 
 ---
 
 (client-master-control-security)=
-## Security notes
+## 安全说明
 
 ```{admonition} How the channel is protected
 :class: tip
-- **Pairing secret**: the master hands it to the client once — protected by the PIN in a Nightscout document, or inside the QR code — and both store it encrypted.
-- **A new secret right after pairing**: the client's first message after pairing starts a key exchange, and from then on both phones use a secret that never travelled. A secret that someone may have seen (a photographed QR code, a PIN offer read from Nightscout) is of no use afterwards. Phones paired before this existed do the same once after the update.
-- **Every command is signed** (HMAC). The master rejects anything whose signature does not match a paired client.
-- **Replay is prevented** by a per-client monotonic counter, and every command **expires** after a short time-to-live.
-- **Least rights in Nightscout**: each client has its [own Nightscout token](#client-master-control-own-token), which can only read and write to the client-control channel. Once it has used it, the master takes its commands only with that token. Removing the client deletes it.
-- **Only signed changes**: in [hardened mode](#client-master-control-hardened-mode) the master ignores therapy changes typed directly into Nightscout.
-- **The master signs what it shares**: the settings, the client list and the "master is alive" sign that the master puts in Nightscout for its clients carry the master's signature. A client takes them only when the signature is the master's, so another client's token cannot change them. The client learns the master's key when it pairs, or from the QR code for a phone that only reads Nightscout. A refused document shows in the NSClient log as "*✕ SETTINGS … refused*".
-- **You stay in control**: give each client the [role](#client-master-control-roles) it needs, revoke a client with one tap, or disable everything with **Allow client control**.
+- **配对密钥**：主机只把它交给客户端一次（由 PIN 码保护放在 Nightscout 文档中，或放在二维码中），两部手机都以加密方式保存它。
+- **配对后立即换用新密钥**：配对后客户端发出的第一条消息会启动密钥交换，从此两部手机使用一个从未传输过的密钥。别人可能看到过的密钥（被拍照的二维码、从 Nightscout 读取的 PIN 码配对请求）在此之后就没有用了。在此功能出现之前已配对的手机，会在更新后执行一次同样的操作。
+- **每条命令都经过签名**（HMAC）。主机会拒绝任何签名与已配对客户端不匹配的内容。
+- **防止重放**：每个客户端有一个只增不减的计数器，而且每条命令在短暂的有效时间后会**过期**。
+- **Nightscout 中的最小权限**：每个客户端都有[自己的 Nightscout 令牌](#client-master-control-own-token)，它只能读取，并且只能写入客户端控制通道。客户端用过该令牌后，主机就只接受用这个令牌发出的命令。移除客户端时会删除该令牌。
+- **只接受已签名的更改**：在[强化模式](#client-master-control-hardened-mode)下，主机会忽略直接在 Nightscout 中输入的治疗更改。
+- **主机对它共享的内容签名**：主机为客户端放在 Nightscout 中的设置、客户端列表和“主机在线”标志都带有主机的签名。客户端只在签名属于主机时才接受它们，因此其他客户端的令牌无法更改它们。客户端在配对时获得主机的密钥；对于只读取 Nightscout 的手机，则从二维码获得。被拒绝的文档会在 NSClient 日志中显示为“*✕ SETTINGS … refused*”。
+- **控制权在您手中**：给每个客户端分配它需要的[角色](#client-master-control-roles)，点击一下即可撤销客户端，或用**允许客户端控制**关闭全部功能。
 ```
 
 ```{admonition} After restoring a backup
 :class: warning
-If a client is restored from a backup that rolls its command counter backwards, the master will reject its next commands as replays. Simply **unpair and pair again** to recover.
+如果从备份恢复客户端，导致它的命令计数器回退，主机会把它接下来的命令当作重放而拒绝。只需**取消配对并重新配对**即可恢复。
 ```
 
 ---
@@ -334,86 +334,86 @@ If a client is restored from a backup that rolls its command counter backwards, 
 
 ## 故障排除
 
-For Nightscout / synchronization problems first see [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+遇到 Nightscout / 同步问题时，请先参阅 [NSClient 故障排除](../GettingHelp/TroubleshootingNsClient.md)。
 
-### Pairing
+### 配对
 
-**The QR code options cannot be chosen in the New client dialog**
+**在“新客户端”对话框中无法选择二维码选项**
 
-The dialog says why:
+对话框会说明原因：
 
-- *Not an admin token*: give the master an admin token of your Nightscout, or add the client with the **PIN**.
-- *Not connected*: wait until the master shows *connected* in **NSClientV3**.
+- *不是管理员令牌*：给主机一个您的 Nightscout 的管理员令牌，或用 **PIN** 方式添加客户端。
+- *未连接*：请等待主机在 **NSClientV3** 中显示*已连接*。
 
-**"Nightscout has a token with this name and other rights"**
+**“Nightscout 中已存在同名但权限不同的令牌”**
 
-One of your own Nightscout tokens is called `aaps-` and this name. Choose another name for the client.
+您自己的某个 Nightscout 令牌名称是 `aaps-` 加上这个名称。请为客户端选择其他名称。
 
-**"A client with this name is in the list already"**
+**“列表中已存在同名客户端”**
 
-Choose another name, or remove that client first.
+请选择其他名称，或先移除该客户端。
 
-**The client says "This code is from another AAPS version"**
+**客户端显示“此代码来自另一个 AAPS 版本”**
 
-Master and client must run the **same** version of **AAPS**. Update the older one.
+主机和客户端必须运行**相同**版本的 **AAPS**。请更新较旧的那一台。
 
-**The client says "This code has expired"**
+**客户端显示“此代码已过期”**
 
-A code that pairs works for about two minutes. Add the client again on the master to get a new code.
+用于配对的二维码有效期约为两分钟。请在主机上重新添加客户端，以获得新的二维码。
 
-**The client says "This phone is paired already"**
+**客户端显示“此手机已配对”**
 
-Unpair it first (**Manage → Pair with master → Unpair**), then scan again. A **Nightscout only** code works on a paired phone too.
+请先取消配对（**管理 → 与主机配对 → 取消配对**），然后重新扫描。**仅Nightscout** 二维码也可以在已配对的手机上使用。
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**配对被取消，并显示“配对密钥无法存储”**
 
-Nothing was changed. Start the pairing again. If it keeps failing, restart **AAPSClient** and try once more.
+没有做任何更改。请重新开始配对。如果仍然失败，请重启 **AAPSClient**，然后再试一次。
 
-**The client says it is not paired**
+**客户端显示它未配对**
 
-Pair again from **Manage → Pair with master**. Check that the client is **Active** in the master's **Authorized clients** list.
+从**管理 → 与主机配对**重新配对。请检查该客户端在主机的**已授权的客户端**列表中是否为**已激活**状态。
 
-**Nothing happens after pairing**
+**配对后没有任何反应**
 
-Make sure **Allow client control** is ON on the master, and that the master is connected to Nightscout.
+请确认主机上的**允许客户端控制**已开启，并且主机已连接到 Nightscout。
 
 ### 指令
 
-**The client says the master is offline, or commands fail**
+**客户端显示主机离线，或命令失败**
 
-Check that:
+请检查：
 
-- the master phone is awake and **AAPS** is running,
-- both phones are connected in **NSClientV3**, to the same Nightscout site,
-- **websockets** are enabled on both phones.
+- 主机手机处于唤醒状态，并且 **AAPS** 正在运行，
+- 两部手机都在 **NSClientV3** 中连接到同一个 Nightscout 网站，
+- 两部手机都已启用 **websockets**。
 
-Websockets are **mandatory** for remote control from **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+从 **AAPSClient** 进行远程控制时，websockets 是**必需的**。如果 websocket 连接不断断开，远程控制就无法工作。请参阅 [NSClient 故障排除](../GettingHelp/TroubleshootingNsClient.md)。
 
-**A command is rejected by the master**
+**主机拒绝了命令**
 
-The master checks every command again against its current state: for example, the chosen profile no longer exists, or the pump type does not match. Check on the master.
+主机会根据自己的当前状态再次检查每条命令：例如，所选的配置文件已不存在，或者泵类型不匹配。请在主机上检查。
 
-**Treatments entered on the Nightscout website are not applied**
+**在 Nightscout 网站上输入的治疗没有被应用**
 
-This is expected in [hardened mode](#client-master-control-hardened-mode). Enter them on a paired client instead.
+这在[强化模式](#client-master-control-hardened-mode)下是正常的。请改为在已配对的客户端上输入。
 
-### Nightscout tokens and settings
+### Nightscout 令牌和设置
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**客户端显示“主机拒绝了该请求：此手机写入 Nightscout 时使用的令牌与其自身令牌不一致”**
 
-The client used its own Nightscout token before and now writes with another one, for example after a token was typed into its Nightscout settings. Remove the client on the master and add it again (see [The client's own Nightscout token](#client-master-control-own-token)).
+该客户端以前使用自己的 Nightscout 令牌，现在却用另一个令牌写入，例如在它的 Nightscout 设置中输入了一个令牌之后。请在主机上移除该客户端，然后重新添加（请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)）。
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**客户端的卡片用红字显示“使用 Nightscout 令牌 …”**
 
-The client still writes with a token that has more rights than it needs. The master sends the client its own token after pairing, but only if the master has an admin token. Check the master's token, or set the client up again with a QR code.
+该客户端仍在使用权限超出所需的令牌写入。配对后主机会把客户端自己的令牌发送给它，但前提是主机有管理员令牌。请检查主机的令牌，或用二维码重新设置该客户端。
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**客户端的 NSClient 日志显示“✕ SETTINGS … refused”，并且它的设置不再跟随主机**
 
-Somebody else wrote the master's settings document, or the master has a new key (for example after its data was cleared). A paired client takes the new key by itself the next time it connects to Nightscout. A phone that only reads Nightscout needs the master's QR code again (**Read Nightscout only → show the code**).
+有其他人写入了主机的设置文档，或者主机有了新密钥（例如在清除其数据之后）。配对的客户端下次连接到 Nightscout 时，会自动获取新密钥。只读取 Nightscout 的手机需要再次扫描主机的二维码（**仅读取 Nightscout → 显示二维码**）。
 
-**A client can no longer read Nightscout**
+**客户端无法再读取 Nightscout**
 
-Its token was deleted, for example because the client was removed on the master. Add it again.
+它的令牌已被删除，例如因为该客户端已在主机上被移除。请重新添加它。
 
 ---
 
