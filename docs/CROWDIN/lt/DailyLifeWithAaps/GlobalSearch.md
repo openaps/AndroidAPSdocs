@@ -16,7 +16,7 @@ Paspauskite lauką **🔍 Ieškoti** **pagrindinio ekrano** viršuje (šalia men
 
 ![Visuotinės paieškos rezultatai, sugrupuoti pagal kategoriją](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Kol laukas tuščias, **AAPS** rodo jūsų **Paskutinės paieškos**, pradedant naujausia (iki dešimties). Bakstelėkite vieną, kad vėl atliktumėte tą paiešką, arba bakstelėkite **✕** eilutės gale, kad iš sąrašo pašalintumėte tik tą paiešką. Paieška į sąrašą įtraukiama, kai atidarote vieną iš jos rezultatų, todėl neužbaigti žodžiai neišsaugomi. Sąrašas saugomas tik šiame telefone: jis neįtraukiamas į nustatymų eksportą ir nesiunčiamas į **AAPSClient**.
 
 Lauką išvalykite mygtuku **✕** arba paiešką uždarykite įrenginio mygtuku **Atgal**.
 
