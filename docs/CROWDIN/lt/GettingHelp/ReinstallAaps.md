@@ -85,9 +85,9 @@ Palikite **AAPS** veikti, kol sinchronizacija baigsis.
 (reinstall-aaps-uninstall)=
 ### 5. Pašalinkite AAPS
 
-Telefono **Settings** > **Apps** > **AAPS** paspauskite **Uninstall** (pašalinti) ir patvirtinkite su **OK**.
+Telefono skiltyje **Nustatymai** > **Programos** > **AAPS** paspauskite **Pašalinti** ir patvirtinkite su **Gerai**.
 
-![AAPS programėlės informacija su mygtuku Uninstall](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
+![AAPS programėlės informacija su mygtuku Pašalinti](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
 
 (reinstall-aaps-install)=
 ### 6. Įdiekite ir paleiskite naująją AAPS
