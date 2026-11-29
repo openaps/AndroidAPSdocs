@@ -1,32 +1,32 @@
-# Juggluco settings
+# הגדרות Juggluco
 
-If not already set up, then download [Juggluco](https://www.juggluco.nl/Juggluco/download.html).
+אם טרם הגדרתם אותו, הורידו את [Juggluco](https://www.juggluco.nl/Juggluco/download.html).
 
-Follow the [instructions](https://www.juggluco.nl/Jugglucohelp/introhelp.html) to connect your sensor.
+פעלו לפי [ההוראות](https://www.juggluco.nl/Jugglucohelp/introhelp.html) לחיבור החיישן שלכם.
 
-## Basic settings for all CGM systems
+## הגדרות בסיסיות לכל מערכות CGM
 
-### Disable Nightscout uploader
+### השבתת ההעלאה ל־Nightscout
 
 אין לאפשר לאף אפליקציה אחרת להעלות נתונים (ערכי סוכר וטיפולים) ל־Nightscout.
 
-Disable any active uploader to Nightscout in Juggluco.
+השביתו ב־Juggluco כל רכיב פעיל להעלאה ל־Nightscout.
 
-![Disable Nightscout Upload](../images/juggluco/DisableNightscoutUpload.png)
+![השבתת ההעלאה ל־Nightscout](../images/juggluco/DisableNightscoutUpload.png)
 
 (juggluco-to-aaps)=
 
-## Juggluco to AAPS
+## מ־Juggluco ל־AAPS
 
-Juggluco can send blood glucose directly to AAPS, enabling SMBs always if you are using a [trusted sensor](#GettingStarted-TrustedBGSource).
+Juggluco יכול לשלוח ערכי סוכר ישירות ל־AAPS, וכך לאפשר SMB בכל עת אם אתם משתמשים ב[חיישן מהימן](#GettingStarted-TrustedBGSource).
 
-When using a Libre 2/2+/3/3+ sensor, minute-by-minute readings will be sent to AAPS but will not trigger minute-by-minute calculations in AAPS.
+בשימוש בחיישן Libre 2/2+/3/3+, קריאות יישלחו ל־AAPS מדי דקה, אך לא יפעילו חישובים ב־AAPS מדי דקה.
 
-Enable xDrip broadcast in Juggluco (do not enable Patched Libre), confirm and save the AAPS package information. בחרו ב־AAPS את xDrip כמקור ערכי הסוכר.
+הפעילו xDrip broadcast ב־Juggluco (אל תפעילו Patched Libre), אשרו ושמרו את פרטי החבילה של AAPS. בחרו ב־AAPS את xDrip כמקור ערכי הסוכר.
 
-Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in AAPS.
+החילו [החלקה](./SmoothingBloodGlucoseData.md) מספקת ב־AAPS.
 
-![Juggluco to AAPS](../images/juggluco/Juggluco-AAPS.png)
+![מ־Juggluco ל־AAPS](../images/juggluco/Juggluco-AAPS.png)
 
 (juggluco-to-xdrip)=
 
@@ -34,7 +34,7 @@ Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in AAPS.
 
 Juggluco יכול לשלוח ערכי סוכר ל־xDrip, ו־xDrip ישלח אותם ל־AAPS.
 
-Enable Patched Libre in Juggluco (do not enable xDrip broadcast), confirm and save the dexdrip package information. בחרו ב־AAPS את xDrip כמקור ערכי הסוכר.
+הפעילו Patched Libre ב־Juggluco (אל תפעילו xDrip broadcast), אשרו ושמרו את פרטי החבילה של dexdrip. בחרו ב־AAPS את xDrip כמקור ערכי הסוכר.
 
 במידת הצורך, החילו [החלקה](./SmoothingBloodGlucoseData.md) מספקת ב־AAPS. בשימוש בחיישן Libre 2/2+/3/3+, xDrip ממצע את הקריאות מדי דקה לקריאות של 5 דקות ו[גם מחליק](#libre2-value-smoothing-raw-values) אותן.
 
