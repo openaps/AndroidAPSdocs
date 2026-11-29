@@ -10,8 +10,8 @@ Aquestes instruccions serveixen per configurar la bomba d'insulina Equil.
 ## Capacitats de la bomba amb AAPS
 
 * Bomba patch sense tub que es comunica amb **AAPS** pel Bluetooth propi del telèfon, sense cap dispositiu de comunicació addicional.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** tracta l'Equil com una bomba patch amb un reservori de 200 U: la pantalla principal mostra els llums d'estat de bomba patch. L'ompliment del reservori, l'encebament i el canvi de pila es fan amb els assistents de la bomba, per això no s'ofereix **Canvi de pila de la bomba**.
+* S'ofereix **Encebar** al full **Gestionar**, a la barra d'accés ràpid i al panell d'estat desplegat de la pantalla principal. Feu-lo servir només mentre la bomba està **fora de la placa base**, perquè la insulina vagi a l'aire: com qualsevol encebament, no es compta a l'IOB, així que un encebament amb la bomba col·locada administra insulina que el llaç no coneix.
 * Mentre la bomba està suspesa o aturada, **AAPS** registra una basal temporal de 0 U/h, de manera que no es compta cap insulina basal a l'IOB.
 * Els canvis d'horari d'estiu i de fus horari s'han de fer a mà.
 
@@ -43,7 +43,7 @@ Obriu la configuració d'Equil amb **Configuració** a la targeta **Equil**, o a
 ![Configuració del controlador Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Alarma de bateria baixa**: us avisa quan la pila de la bomba és baixa.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Alarma de reservori baix**: us avisa quan queda poca insulina al reservori.
 * **So d'alerta**: com us avisa la bomba: **Silenci**, **Només vibració**, **Només so** o **Vibració i so**.
 * **Velocitat del bolus**: amb quina rapidesa s'administra un bolus: **1,5 U/min (estàndard)**, **3 U/min**, **6 U/min** o **12 U/min**. Un bolus més ràpid pot provocar més alarmes d'oclusió.
 
