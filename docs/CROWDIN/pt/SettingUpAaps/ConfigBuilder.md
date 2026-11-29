@@ -21,7 +21,7 @@ Os plugins estão agrupados por **categoria** — por exemplo _Suavização_, _C
 Dentro de uma categoria vê os plugins disponíveis para ela. Nas categorias de escolha única, escolhe o plugin ativo; algumas categorias permitem escolher vários (_«Escolha todos os que se aplicam.»_). Cada plugin oferece duas ações:
 
 - **Abrir plugin** — abre o ecrã próprio do plugin.
-- **Settings** — opens the plugin's preferences (settings may be grouped into expandable sections).
+- **Definições** — abre as preferências do plugin (as definições podem estar agrupadas em secções que se expandem).
 
 ![Uma categoria com os seus plugins, cada um com «Abrir plugin» e «Definições»](../images/v4/Configuration/configuration_open_plugin.png)
 
@@ -116,14 +116,14 @@ Só altere o pico para um valor diferente do recomendado se entender o efeito de
 ![Curva da insulina com o pico da Novorapid](../images/Profile/ConfBuild_Insulin_RAO.png)
 
 - recomendado para Humalog, Novolog e Novorapid (chamado _Rapid-Acting Oref_ no **AAPS** v3)
-- Peak = 75 minutes after injection
+- Pico = 75 minutos após injeção
 
 #### Fiasp
 
 ![Curva da insulina com o pico da Fiasp](../images/Profile/ConfBuild_Insulin_URO.png)
 
 - recomendado para Fiasp (chamado _Ultra-Rapid Oref_ no **AAPS** v3)
-- Peak = 55 minutes after injection
+- Pico = 55 minutos após injeção
 
 (Config-Builder-lyumjev)=
 #### Lyumjev
@@ -131,12 +131,12 @@ Só altere o pico para um valor diferente do recomendado se entender o efeito de
 ![Curva da insulina com o pico da Lyumjev](../images/Profile/ConfBuild_Insulin_L.png)
 
 - recomendado para Lyumjev
-- Peak = 45 minutes after injection
+- Pico = 45 minutos após injeção
 
 #### Pico personalizado
 
 - Não há um tipo de insulina «Oref Pico-Livre» separado no **AAPS** 4: escreva qualquer **Pico** (35 a 120 minutos) diretamente no [editor da insulina](#Config-Builder-insulin), sem usar um botão predefinido.
-- A custom peak is useful if you use an insulin that is not in the list, or a mixture of different insulins.
+- Um pico personalizado é útil se usar uma insulina que não está na lista, ou uma mistura de insulinas diferentes.
 
 (Config-Builder-insulin-dia)=
 ### Duração da ação da insulina (DAI) e pico
@@ -189,9 +189,9 @@ Repare que, quando a DAI e o pico são ajustados desta forma, cada ponto da curv
 #### Mais leitura sobre a configuração da DAI e do pico
 
 - [Detalhes técnicos e contexto histórico do antecessor do AAPS, o OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html#understanding-the-new-iob-curves-based-on-exponential-activity-curves).
-- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) on Diabettech.
-- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) on See My CGM (archive).
-- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) and other articles on Bionic Wookie, recommending a DIA of 9h for Lyumjev, Fiasp, NovoRapid, Humalog.
+- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) (porque erramos muitas vezes na DAI que usamos, e porque isso importa), no Diabettech.
+- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) (curvas exponenciais da insulina + Fiasp), no See My CGM (arquivo).
+- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) (modelo revisto do Humalog num loop fechado) e outros artigos no Bionic Wookie, que recomendam uma DAI de 9 h para Lyumjev, Fiasp, NovoRapid e Humalog.
 
 (Config-Builder-bg-source)=
 ## Fonte da Glicose
@@ -222,7 +222,7 @@ Deslize para baixo para ver as outras fontes:
 - Instara - app Instara
 - Glicose aleatória - gera dados de glicose aleatórios para testes. Só pode ser ativada numa compilação de engenharia (de programador) com a **Bomba virtual**, por isso não pode ser usada numa instalação normal do **AAPS**.
 
-## Smoothing
+## Suavização
 
 ![Configuração > Suavização](../images/v4/Configuration/configuration_smoothing.png)
 
@@ -233,7 +233,7 @@ Veja [Suavizar os dados da glicose](../CompatibleCgms/SmoothingBloodGlucoseData.
 Escolha como o **AAPS** trata os valores que recebe do seu sensor:
 
 - **Sem calibração**: os valores do sensor são usados tal como chegam. Use esta opção quando o sensor já vem calibrado de fábrica e é preciso. Esta é a opção por defeito.
-- **Linear calibration**: **AAPS** corrects the sensor values with a slope and an offset that it computes from your fingerstick entries.
+- **Calibração linear**: o **AAPS** corrige os valores do sensor com um declive e um desvio que calcula a partir das suas medições de glicose capilar.
 
 Como usar a **Calibração linear**:
 
