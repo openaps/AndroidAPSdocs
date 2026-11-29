@@ -55,13 +55,13 @@
 | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | ![Циферблат с дополнениями, настройка по умолчанию](../images/wearos/complications_watchface_default.png) | ![Циферблат с дополнениями, альтернативная настройка](../images/wearos/complications_watchface_alternative.png) |
 
-| Ячейка | Положение     | Default                                                                       | Альтернатива                                  |
+| Ячейка | Положение     | По умолчанию                                                                  | Альтернатива                                  |
 | ------ | ------------- | ----------------------------------------------------------------------------- | --------------------------------------------- |
-| 1      | Слева         | IoB Icon                                                                      | CoB & IoB                                     |
-| 2      | В центре      | Blood Glucose                                                                 | Blood Glucose                                 |
-| 3      | Справа        | CoB Icon                                                                      | BR & Target                                   |
-| 4      | Graph         | BG Graph                                                                      | BG Graph                                      |
-| 5      | Внизу         | BR & Target                                                                   | Uploader/Phone Battery                        |
+| 1      | Слева         | Иконка актИнс                                                                 | АктУг & актИнс                                |
+| 2      | В центре      | Гликемия                                                                      | Гликемия                                      |
+| 3      | Справа        | Иконка актУг                                                                  | БС & Цель                                     |
+| 4      | График        | График ГК                                                                     | График ГК                                     |
+| 5      | Внизу         | БС & Цель                                                                     | Батарея загрузчика/телефона                   |
 | 6      | Слева вверху  | Режим работы                                                                  | Режим работы                                  |
 | 7      | Справа вверху | Батарея загрузчика/телефона или ярлык приложения **Отложить оповещения AAPS** | Ярлык приложения **Отложить оповещения AAPS** |
 
@@ -124,7 +124,7 @@ The app “Galaxy Wearable” also has an instruction manual section in it. Open
 
 ## Setting up a Samsung account
 
-Убедитесь, что в учетной записи электронной почты, с которой вы создаете учетную запись Samsung, указана дата рождения, по которой пользователю 13 лет или больше. Иначе разрешения Samsung очень трудно подтвердить. If you have given your child under 13 a Gmail account and are using that email address, you cannot simply change it to an adult account. One way around this is to modify the current date-of-birth to make the current age 12 years and 364 days old. The following day, the account will be converted to an adult account, and you can progress with the setup of the Samsung account.
+Убедитесь, что в учетной записи электронной почты, с которой вы создаете учетную запись Samsung, указана дата рождения, по которой пользователю 13 лет или больше. Иначе разрешения Samsung очень трудно подтвердить. If you have given your child under 13 a Gmail account and are using that email address, you cannot simply change it to an adult account. Один из вариантов заключается в том, чтобы изменить текущую дату рождения и сделать текущий возраст 12 лет и 364 дня. The following day, the account will be converted to an adult account, and you can progress with the setup of the Samsung account.
 
 (remote-control-transferring-the-aaps-wear-app-onto-your-aaps-phone)=
 
