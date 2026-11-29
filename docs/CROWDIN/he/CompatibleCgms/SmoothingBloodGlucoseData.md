@@ -1,8 +1,8 @@
 # החלקת נתוני הגלוקוז בדם
 
-If **BG** data is jumpy/noisy, **AAPS** may dose insulin incorrectly resulting in highs or lows. אם מופיעות שגיאות או שנתוני ה־CGM קופצים, חשוב להשבית את הלולאה עד שהבעיה נפתרת. בהתאם ל־CGM שלכם, בעיות כאלה יכולות לנבוע מהגדרות ה־CGM ב־**AAPS** (כפי שמוסבר בהמשך), או מבעיה במקום החדרת החיישן (ואז ייתכן שיש להחליף את חיישן ה־CGM).
+אם נתוני **הסוכר** תנודתיים/רועשים, **AAPS** עלול לתת מינון אינסולין שגוי שיוביל לרמות סוכר גבוהות או נמוכות. אם מופיעות שגיאות או שנתוני ה־CGM קופצים, חשוב להשבית את הלולאה עד שהבעיה נפתרת. בהתאם ל־CGM שלכם, בעיות כאלה יכולות לנבוע מהגדרות ה־CGM ב־**AAPS** (כפי שמוסבר בהמשך), או מבעיה במקום החדרת החיישן (ואז ייתכן שיש להחליף את חיישן ה־CGM).
 
-## Smoothing data within AAPS
+## החלקת נתונים בתוך AAPS
 
 **AAPS** מאפשר להחליק את הנתונים בתוך **AAPS** ולא בתוך אפליקציית ה־CGM. פתחו את ה**תפריט** (☰), בחרו [**הגדרות תצורה**](../SettingUpAaps/ConfigBuilder.md) ואז **החלקה**. יש ארבע אפשרויות, ורק אחת מהן יכולה להיות פעילה בכל פעם: **ללא החלקה**, **החלקה מעריכית**, **החלקת ממוצע** ו־**מסנן קלמן Unscented (UKF)**.
 
@@ -10,13 +10,13 @@ If **BG** data is jumpy/noisy, **AAPS** may dose insulin incorrectly resulting i
 
 ### Exponential smoothing
 
-In general, this is the recommended option to start with, as it is most aggressive in resolving noise and rewrites the most recent value. However, see the table below for other specific recommendations.
+באופן כללי, זו האפשרות המומלצת להתחלה, מכיוון שהיא האגרסיבית ביותר בהפחתת רעש ומשכתבת את הערך העדכני ביותר. עם זאת, ראו המלצות ספציפיות נוספות בטבלה שלהלן.
 
-### Average smoothing
+### החלקת ממוצע
 
-This option works similar to back smoothing that was previously implemented on certain CGM platforms. It is more reactive to recent changes in BG value and therefore more prone to responding incorrectly to noisy CGM data.
+אפשרות זו פועלת באופן דומה להחלקה לאחור שיושמה בעבר בחלק מפלטפורמות CGM. היא מגיבה יותר לשינויים האחרונים בערך הסוכר, ולכן מועדת יותר לתגובה שגויה לנתוני CGM רועשים.
 
-### No Smoothing
+### ללא החלקה
 
 יש להשתמש באפשרות זו רק אם אפליקציית האיסוף שלכם כבר מחליקה כראוי את נתוני ה־CGM לפני שהם נשלחים ל־**AAPS**.
 
@@ -26,19 +26,19 @@ This option works similar to back smoothing that was previously implemented on c
 
 (smoothing-xdrip-dexcom-g6)=
 
-## Suggestions to use smoothing
+## המלצות לשימוש בהחלקה
 
 ניתן גם לשנות את שיטת ההחלקה באופן אוטומטי, למשל לפי גיל החיישן, בעזרת [פעולת האוטומציה](#automations-automation-action) **שינוי החלקה**.
 
-|               | Exponential |  Average  | No Smoothing |
-| ------------- |:-----------:|:---------:|:------------:|
-| G5/G6/ONE     |  If noisy   |           | Recommended  |
-| G7/ONE+/Stelo |  If noisy   | If stable |              |
+|               |  מעריכית  | Average | ללא החלקה |
+| ------------- |:---------:|:-------:|:---------:|
+| G5/G6/ONE     | אם יש רעש |         |   מומלץ   |
+| G7/ONE+/Stelo | אם יש רעש | אם יציב |           |
 
-Libre sensors are noisy and can require smoothing. בשימוש בחיבור ישיר של xDrip, או במקור הנתונים של אפליקציה מתוקנת (קבלת נתונים מאפליקציה אחרת, כולל Juggluco), [ההחלקה כבר מתבצעת בתוך האפליקציה](#libre2-value-smoothing-raw-values).
+חיישני Libre רועשים ועשויים לדרוש החלקה. בשימוש בחיבור ישיר של xDrip, או במקור הנתונים של אפליקציה מתוקנת (קבלת נתונים מאפליקציה אחרת, כולל Juggluco), [ההחלקה כבר מתבצעת בתוך האפליקציה](#libre2-value-smoothing-raw-values).
 
-| Sensor / Data source | Juggluco | xDrip בחיבור ישיר | xDrip עם גשר | xDrip עם אפליקציה מתוקנת |
-| -------------------- |:--------:|:-----------------:|:------------:|:------------------------:|
-| Libre 1/14 days/Pro  |   N.A.   |       N.A.        |   Average    |           N.A.           |
-| Libre 2/2+ (EU)      | Average  |       None        |   Average    |           None           |
-| Libre 2/2+/3/3+      | Average  |       N.A.        |     N.A.     |           None           |
+| חיישן / מקור נתונים | Juggluco | xDrip בחיבור ישיר | xDrip עם גשר | xDrip עם אפליקציה מתוקנת |
+| ------------------- |:--------:|:-----------------:|:------------:|:------------------------:|
+| Libre 1/14 ימים/Pro | לא ישים  |      לא ישים      |   Average    |         לא ישים          |
+| Libre 2/2+ (EU)     | Average  |       None        |   Average    |           None           |
+| Libre 2/2+/3/3+     | Average  |      לא ישים      |   לא ישים    |           None           |
