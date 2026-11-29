@@ -37,11 +37,11 @@ Yra trys nustatymai:
 
 ![EOPatch2 nustatymai](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Senkančio rezervuaro perspėjimai
 
 Įspėjimas rodomas, kai pompoje likęs insulino kiekis sumažėja iki šio kiekio ar mažiau. Galite nustatyti nuo 10 iki 50 V, 5 V žingsniais. Numatyta reikšmė yra 10 V.
 
-### Patch Expiration Reminder
+### Priminimas apie pompos galiojimą
 
 Primena, kiek laiko liko, kol baigsis dabartinės pompos galiojimas. Galite nustatyti nuo 1 iki 24 valandų, 1 valandos žingsniais. Numatyta reikšmė yra 4 valandos.
 
