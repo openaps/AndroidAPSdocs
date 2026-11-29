@@ -26,7 +26,7 @@ AAPS可与多种胰岛素泵配合使用。下面的列表显示了当前支持�
 
 - [Accu-Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)（蓝牙；另见[基本使用技巧](#combov2-tips-for-basic-usage)）
 - [Accu-Chek Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md) (蓝牙)
-- [AP550](../CompatiblePumps/AP550-Insulin-Pump.md) (Bluetooth)
+- [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)（蓝牙）
 - [CareLevo](../CompatiblePumps/CareLevo.md)（蓝牙）
 - [DanaR](../CompatiblePumps/DanaR-Insulin-Pump.md) (蓝牙)
 - [DanaRS](../CompatiblePumps/DanaRS-Insulin-Pump.md) (蓝牙)
@@ -39,7 +39,7 @@ AAPS可与多种胰岛素泵配合使用。下面的列表显示了当前支持�
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md)（蓝牙）
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md)（蓝牙）
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md)（蓝牙）
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md)（蓝牙；驱动程序正在开发中，仅限测试版本）
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md)（需要[额外的通讯设备](#CompatiblePumps-additional-communication-device)）
 
 ## 我的胰岛素泵未列出
