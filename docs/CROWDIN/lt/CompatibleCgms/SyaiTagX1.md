@@ -1,19 +1,19 @@
 # Syai X1
 
 
-## Using X1 And Syai Tag app
+## X1 naudojimas su Syai Tag programėle
 
--   Install the apk from <https://play.google.com/store/apps/details?id=com.syai.tag>.
+-   Įdiekite apk iš <https://play.google.com/store/apps/details?id=com.syai.tag>.
 
--   Start X1 sensor
+-   Paleiskite X1 jutiklį
 
 - Skiltyje [**Konfigūracija → Glikemijos šaltinis**](#Config-Builder-bg-source) pasirinkite **Syai/Ottai**.
 
 Įjunkite transliaciją Syai programėlėje:
 
-1. Select Profile
+1. Pasirinkite „Profile“
 2. Syai Health Ecosystem
-3. Tap Connect Now with AAPS, accept the third party data transfer agreement
-4. Enable share data with AAPS
+3. Paspauskite „Connect Now with AAPS“ ir sutikite su duomenų perdavimo trečiajai šaliai sutartimi
+4. Įjunkite „share data with AAPS“
 
 ![Syai](../images/Syai.png)
