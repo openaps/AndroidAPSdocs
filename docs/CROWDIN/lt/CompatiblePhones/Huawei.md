@@ -15,7 +15,7 @@ Toliau pateiktos ekrano nuotraukos yra iš senesnės EMUI versijos. EMUI 12–15
 ## Baterijos optimizavimo ignoravimas
 
 1. Atverkite **Settings > Apps > Apps**.
-2. Viršutiniame dešiniajame kampe spauskite meniu **⋮** ir pasirinkite **Special access > Battery optimization** (specialioji prieiga > baterijos optimizavimas).
+2. Viršutiniame dešiniajame kampe spauskite meniu **⋮** ir pasirinkite **Speciali prieiga > Akumuliatoriaus optimizavimas** (Special access > Battery optimization).
 3. Spauskite rodyklę sąrašo viršuje ir pasirinkite **All apps** (visos programos).
 4. Pasirinkite **AAPS** ir nurodykite **Don't allow** (neleisti). Šiame sąraše esančių programėlių Huawei nebeoptimizuos.
 5. Tą patį pakartokite su savo NGJ programėle.
