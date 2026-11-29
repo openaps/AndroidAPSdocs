@@ -96,11 +96,11 @@ Bir ön ayar kartını seçmek, onun **hedefini** ve **süresini** düzenleyiciy
 
     <br />### Geçici hedefi etkinleştirme
     
-    İstediğiniz ön ayara kaydırın (değerleri düzenleyiciye yüklenir), isterseniz düzenleyicide **hedefi**/**süreyi** değiştirin, sonra **▶ Etkinleştir** düğmesine dokunun. A confirmation shows the exact target, duration and reason before anything starts:
+    İstediğiniz ön ayara kaydırın (değerleri düzenleyiciye yüklenir), isterseniz düzenleyicide **hedefi**/**süreyi** değiştirin, sonra **▶ Etkinleştir** düğmesine dokunun. Herhangi bir şey başlamadan önce bir onay tam hedefi, süreyi ve nedeni gösterir:
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![Etkinleştirme onayı](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    Onayladıktan sonra geçici hedef hemen (veya seçilen **Etkinleştirme** zamanında) başlar ve ayarlanan **süre** boyunca çalışır.
     
     ```{admonition} Sayıları düzenlemek tek seferliktir — ön ayarı değiştirmez
     :class: important
