@@ -168,7 +168,7 @@ Siirry kohtaan **Asetukset** > **Järjestelmä** > **Tietoja** > **Versiot** (Se
 
 ![kuva](../images/wearos/easyfire02.png)
 
-Napauta nopeasti useita kertoja kohtaa **Koontiversio** (Build number) tai **Ohjelmistoversio** (Software version), kunnes ilmoitus kertoo, että olet nyt kehittäjä.
+Napauta nopeasti useita kertoja kohtaa **Koontiversion numero** (Build number) tai **Ohjelmistoversio** (Software version), kunnes ilmoitus kertoo, että olet nyt kehittäjä.
 
 ![kuva](../images/wearos/easyfire03.png)
 
