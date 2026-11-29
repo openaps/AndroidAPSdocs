@@ -338,9 +338,9 @@ Nightscout / senkronizasyon sorunları için önce [NSClient'te Sorun Giderme](.
 
 ### Eşleştirme
 
-**The QR code options cannot be chosen in the New client dialog**
+**Yeni istemci penceresinde QR kodu seçenekleri seçilemiyor**
 
-The dialog says why:
+Pencere nedenini söyler:
 
 - *Yönetici belirteci değil*: ana birime Nightscout'unuzun bir yönetici (admin) belirtecini verin veya istemciyi **PIN** ile ekleyin.
 - *Bağlantı yok*: ana birim **NSClientV3** içinde *bağlı* durumunu gösterene kadar bekleyin.
@@ -353,19 +353,19 @@ Kendi Nightscout belirteçlerinizden birinin adı `aaps-` ve bu addan oluşuyor.
 
 Başka bir ad seçin veya önce o istemciyi kaldırın.
 
-**The client says "This code is from another AAPS version"**
+**İstemci "Bu kod başka bir AAPS sürümüne ait" diyor**
 
 Ana birim ve istemci **AAPS**'in **aynı** sürümünü çalıştırmalıdır. Eski olanı güncelleyin.
 
-**The client says "This code has expired"**
+**İstemci "Bu kodun süresi doldu" diyor**
 
 Eşleştirme yapan bir kod yaklaşık iki dakika geçerlidir. Yeni bir kod almak için istemciyi ana birimde tekrar ekleyin.
 
-**The client says "This phone is paired already"**
+**İstemci "Bu telefon zaten eşleştirilmiş" diyor**
 
 Önce eşleşmeyi kaldırın (**Yönet → Ana birimle eşleştir → Eşleşmeyi Kaldır**), sonra tekrar taratın. **Yalnızca Nightscout** kodu eşleştirilmiş bir telefonda da çalışır.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**Eşleştirme "Eşleştirme sırrı kaydedilemedi" mesajıyla iptal ediliyor**
 
 Hiçbir şey değiştirilmedi. Eşleştirmeyi yeniden başlatın. Hata devam ederse **AAPSClient** uygulamasını yeniden başlatın ve bir kez daha deneyin.
 
@@ -399,15 +399,15 @@ Bu, [güçlendirilmiş mod](#client-master-control-hardened-mode) açıkken bekl
 
 ### Nightscout belirteçleri ve ayarları
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**İstemci "Ana birim bunu reddetti: bu telefon, Nightscout'a kendisine ait olandan farklı bir belirteçle (token) veri gönderiyor" diyor**
 
 İstemci daha önce kendi Nightscout belirtecini kullanıyordu ve şimdi başka bir belirteçle yazıyor. Örneğin Nightscout ayarlarına bir belirteç yazıldıktan sonra bu olabilir. İstemciyi ana birimde kaldırın ve tekrar ekleyin (bkz. [İstemcinin kendi Nightscout belirteci](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**İstemcinin kartı kırmızı renkte "… Nightscout belirtecini kullanıyor" gösteriyor**
 
 İstemci hâlâ ihtiyacından fazla yetkisi olan bir belirteçle yazıyor. Ana birim, eşleştirmeden sonra istemciye kendi belirtecini gönderir, ancak yalnızca ana birimin bir yönetici (admin) belirteci varsa. Ana birimin belirtecini kontrol edin veya istemciyi bir QR kodu ile yeniden kurun.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**İstemcideki NSClient günlüğü "✕ SETTINGS … refused" gösteriyor ve istemcinin ayarları artık ana birimi izlemiyor**
 
 Ana birimin ayarlar belgesini başka biri yazdı veya ana birimin yeni bir anahtarı var (örneğin verileri silindikten sonra). Eşleştirilmiş bir istemci, Nightscout'a bir sonraki bağlanışında yeni anahtarı kendiliğinden alır. Yalnızca Nightscout okuyan bir telefonun ana birimin QR koduna tekrar ihtiyacı vardır (**Yalnızca Nightscout okuma → QR kodunu göster**).
 
