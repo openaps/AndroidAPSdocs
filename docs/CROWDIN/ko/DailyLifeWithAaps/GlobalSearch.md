@@ -16,7 +16,7 @@
 
 ![범주별로 묶인 전체 검색 결과](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+검색 창이 비어 있으면 **AAPS**가 **최근 검색**을 최신 순으로(최대 10개) 표시합니다. 항목을 누르면 해당 검색을 다시 실행하고, 행 끝의 **✕**를 누르면 그 검색만 목록에서 삭제합니다. 검색 결과 중 하나를 열 때 그 검색이 목록에 추가되므로, 입력하다 만 단어는 저장되지 않습니다. 목록은 이 휴대폰에만 저장됩니다: 설정 내보내기에 포함되지 않으며 **AAPSClient**로 전송되지 않습니다.
 
 **✕**로 검색 창을 지우거나, 장치의 **뒤로** 버튼으로 검색을 닫으십시오.
 
