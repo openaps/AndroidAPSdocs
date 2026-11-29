@@ -36,6 +36,6 @@ Juggluco peut envoyer la glycémie à xDrip, qui l'envoie ensuite à AAPS.
 
 Activez « Patched Libre » dans Juggluco (n'activez pas « xDrip broadcast »), confirmez et enregistrez les informations du paquet dexdrip. Sélectionnez la source de glycémie xDrip dans AAPS.
 
-Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in AAPS if necessary. When using a Libre 2/2+/3/3+ sensor, xDrip will average the minute-by-minute readings to 5-minute readings and [also smooth](#libre2-value-smoothing-raw-values) them.
+Si nécessaire, appliquez un [lissage](./SmoothingBloodGlucoseData.md) suffisant dans AAPS. Avec un capteur Libre 2/2+/3/3+, xDrip fait la moyenne des valeurs reçues toutes les minutes pour obtenir des valeurs toutes les 5 minutes, et les [lisse aussi](#libre2-value-smoothing-raw-values).
 
 ![Juggluco vers xDrip](../images/juggluco/Juggluco-xDrip+.png)
