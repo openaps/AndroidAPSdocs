@@ -6,59 +6,59 @@ tocdepth: 1
 
 ## Ottobre 2026
 
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 8, now maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository. Setting up is one step shorter: [step 1](#aaps-builder-step1) of the [setup page](#aaps-builder-setup) creates your private repository as a copy of that repository, with the build workflow already in it, so there is no workflow to add any more. From now on the build steps are updated for you: your repository runs the version released by the AAPS developers at every build, without any change on your side (and still no automatic build). La build in sé non cambia e il tuo repository esistente continua a funzionare. To get these automatic updates, replace your `.github/workflows/build.yml` once as explained in [Updating AAPS](#aaps-builder-updates). Your `KEYSTORE_SET` secret stays as it is. The optional [Google Drive step](#aaps-builder-google-drive) now works on the setup page itself, on a phone or a computer: no preparation file needed @psonnera
-- [Smartwatch e AAPS](#watches-external-companion-apps): la sezione **Samsung Tizen** diventa **App companion esterne** ed elenca le app che leggono la trasmissione (broadcast) di **AAPS** (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 and later connect directly to **AAPS** without xDrip+: setup steps added, also summarized in [Configuration](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) and [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md). Orologi Bluejay: GTS non più prodotto, aggiornato il modello attuale @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 6. The build steps now use exact, reviewed versions of GitHub's tools and build machine, and the build explains clearly when the wrong text was pasted into the `KEYSTORE_SET` secret. The [setup page](#aaps-builder-setup) is now part of the documentation and translated, checks your GitHub username, and has clearer help for the secret, "Page not found" (404) and the GitHub app. If your `.github/workflows/build.yml` says version 5 or earlier, replace it as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
-- [AAPS web installer](#web-installer): now a documentation page, translated like the others. Il vecchio indirizzo funziona ancora @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 3 adds the `aapsclient3Release` variant (**AAPSClient3**, AAPS 4.0 and later). To build it, replace your `.github/workflows/build.yml` as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
-- [Dexcom G7](../CompatibleCgms/DexcomG7.md): removed the patched Dexcom G7 app (DiaKEM), which no longer works for new installs @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 2. Automatic weekly builds are removed (no schedule, no `AUTO_BUILD` / `AUTO_VARIANT` variables, no `built/…` tags): every build is started by you, with the version and variant you choose, and the workflow only has read access to your repository. If your `.github/workflows/build.yml` says version 1, replace it as explained in [Updating AAPS](#aaps-builder-updates). Added screenshots for every step @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): the build workflow is now part of this documentation. No template repository: you create an empty private repository and add the workflow from the setup page (new step 2). Il workflow non controlla più gli aggiornamenti in un repository esterno. If you created your repository from the earlier template, replace `.github/workflows/build.yml` with the workflow from the setup page as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
-- New page [Browser build with AAPS Builder](#aaps-builder): build AAPS from an Android phone with a setup page hosted on this site, with automatic weekly builds and no preparation file. It replaces the Android instructions of the browser build (File Manager Plus pages removed). AAPS Builder creato da @dio99, documentazione di @psonnera
+- [Build da browser con AAPS Builder](#aaps-builder): versione 8 del workflow di build, ora gestita dagli sviluppatori di AAPS nel repository [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder). La configurazione è più breve di un passaggio: il [passaggio 1](#aaps-builder-step1) della [pagina di configurazione](#aaps-builder-setup) crea il tuo repository privato come copia di quel repository, con il workflow di build già incluso, quindi non devi più aggiungere nessun workflow. D'ora in poi i passaggi di build vengono aggiornati per te: il tuo repository usa a ogni build la versione rilasciata dagli sviluppatori di AAPS, senza nessuna modifica da parte tua (e ancora senza build automatica). La build in sé non cambia e il tuo repository esistente continua a funzionare. Per avere questi aggiornamenti automatici, sostituisci una volta il tuo file `.github/workflows/build.yml` come spiegato in [Aggiornare AAPS](#aaps-builder-updates). Il tuo segreto `KEYSTORE_SET` resta com'è. Il [passaggio facoltativo di Google Drive](#aaps-builder-google-drive) ora funziona nella pagina di configurazione stessa, da telefono o da computer: non serve nessun file di preparazione @psonnera
+- [Smartwatch e AAPS](#watches-external-companion-apps): la sezione **Samsung Tizen** diventa **App companion esterne** ed elenca le app che leggono la trasmissione (broadcast) di **AAPS** (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 e successive si collegano direttamente a **AAPS** senza xDrip+: aggiunti i passaggi di configurazione, riassunti anche in [Configurazione](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) e [Monitoraggio remoto](../RemoteFeatures/RemoteMonitoring.md). Orologi Bluejay: GTS non più prodotto, aggiornato il modello attuale @psonnera
+- [Build da browser con AAPS Builder](#aaps-builder): versione 6 del workflow di build. I passaggi di build ora usano versioni esatte e verificate degli strumenti di GitHub e della macchina di build. Inoltre la build spiega chiaramente quando nel segreto `KEYSTORE_SET` è stato incollato il testo sbagliato. La [pagina di configurazione](#aaps-builder-setup) ora fa parte della documentazione ed è tradotta, controlla il tuo nome utente GitHub e offre un aiuto più chiaro sul segreto, su "Pagina non trovata" (404) e sull'app GitHub. Se il tuo file `.github/workflows/build.yml` indica la versione 5 o precedente, sostituiscilo come spiegato in [Aggiornare AAPS](#aaps-builder-updates) @psonnera
+- [Web installer di AAPS](#web-installer): ora è una pagina della documentazione, tradotta come le altre. Il vecchio indirizzo funziona ancora @psonnera
+- [Build da browser con AAPS Builder](#aaps-builder): la versione 3 del workflow di build aggiunge la variante `aapsclient3Release` (**AAPSClient3**, AAPS 4.0 e successive). Per crearla, sostituisci il tuo file `.github/workflows/build.yml` come spiegato in [Aggiornare AAPS](#aaps-builder-updates) @psonnera
+- [Dexcom G7](../CompatibleCgms/DexcomG7.md): rimossa l'app Dexcom G7 modificata (patched) (DiaKEM), che non funziona più per le nuove installazioni @psonnera
+- [Build da browser con AAPS Builder](#aaps-builder): versione 2 del workflow di build. Le build settimanali automatiche sono state rimosse (nessuna pianificazione, nessuna variabile `AUTO_BUILD` / `AUTO_VARIANT`, nessun tag `built/…`): ogni build viene avviata da te, con la versione e la variante che scegli, e il workflow ha solo l'accesso in lettura al tuo repository. Se il tuo file `.github/workflows/build.yml` indica la versione 1, sostituiscilo come spiegato in [Aggiornare AAPS](#aaps-builder-updates). Aggiunte schermate per ogni passaggio @psonnera
+- [Build da browser con AAPS Builder](#aaps-builder): il workflow di build ora fa parte di questa documentazione. Nessun repository modello: crei un repository privato vuoto e aggiungi il workflow dalla pagina di configurazione (nuovo passaggio 2). Il workflow non controlla più gli aggiornamenti in un repository esterno. Se hai creato il tuo repository dal modello precedente, sostituisci `.github/workflows/build.yml` con il workflow della pagina di configurazione, come spiegato in [Aggiornare AAPS](#aaps-builder-updates) @psonnera
+- Nuova pagina [Build da browser con AAPS Builder](#aaps-builder): crea AAPS da un telefono Android con una pagina di configurazione ospitata su questo sito, con build settimanali automatiche e senza file di preparazione. Sostituisce le istruzioni Android della build da browser (rimosse le pagine su File Manager Plus). AAPS Builder creato da @dio99, documentazione di @psonnera
 
 ## Agosto 2026
 
-- [Transferring and Installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md): merged the *Android developer verification* page into the installation guide, added the [web installer](#android-developer-verification-web) (install the APK straight from the browser, exempt from verification) and wireless ADB @psonnera
+- [Trasferire e installare AAPS sul telefono](../SettingUpAaps/TransferringAndInstallingAaps.md): la pagina sulla *verifica degli sviluppatori Android* è stata unita alla guida all'installazione, è stato aggiunto il [web installer](#android-developer-verification-web) (installa l'APK direttamente dal browser, esente dalla verifica) ed è stato aggiunto ADB wireless @psonnera
 
 ## Luglio 2026
 
-- [Introduction](../Getting-Started/Introduction.md): accuracy review of the APS section. Corrected the Frontiers citation title and link, reframed it as background rather than a current market guide, updated the dual-hormone and full closed loop statements, clarified that the controller is not always a phone app, removed commercial brand names and unsourced user counts, and fixed OS-AID to *Open-Source Automated Insulin Delivery* @psonnera
-- [Glossary](../UsefulLinks/Glossary.md): added **AID**, **FCL**, **HCL** and **OS-AID** entries, cross-linked from **APS** and **Closed Loop** @psonnera
-- New page [Android developer verification](#android-developer-verification): impact of Google's upcoming verification requirement on installing self-built apps, with free installation methods (ADB, advanced flow, limited distribution account) @psonnera
+- [Introduzione](../Getting-Started/Introduction.md): revisione di accuratezza della sezione sull'APS. Corretti il titolo e il link della citazione di Frontiers, riformulata come informazione di contesto e non come guida attuale al mercato, aggiornate le affermazioni su doppio ormone e full closed loop, chiarito che il controller non è sempre un'app per telefono, rimossi i nomi commerciali e i numeri di utenti senza fonte, e corretto OS-AID in *Open-Source Automated Insulin Delivery* @psonnera
+- [Glossario](../UsefulLinks/Glossary.md): aggiunte le voci **AID**, **FCL**, **HCL** e **OS-AID**, con rimandi da **APS** e **Loop chiuso** @psonnera
+- Nuova pagina [Verifica degli sviluppatori Android](#android-developer-verification): impatto del futuro obbligo di verifica di Google sull'installazione di app create da te, con metodi di installazione gratuiti (ADB, procedura avanzata, account di distribuzione limitata) @psonnera
 
 ## Giugno 2026
 
-- [Browser Build](#browser-build): restructured into a decision-first, multi-page flow (Fork → keystore Option 1/Option 2 with a dedicated page per device → Google Drive → Build → Troubleshooting); removed nested tabs and made installing File Manager Plus a prominent step @psonnera
-- [Introduction](../Getting-Started/Introduction.md): terminology switched from *DIY* to *OS-AID* (Open-Source Automated Insulin Delivery), added Trio and Stelo, updated pump/CGM compatibility table @tmhastings
+- [Build da browser](#browser-build): riorganizzata in un percorso su più pagine che parte dalla scelta (Fork → keystore Opzione 1/Opzione 2 con una pagina dedicata per ogni dispositivo → Google Drive → Build → Risoluzione problemi); rimosse le schede annidate e resa evidente l'installazione di File Manager Plus @psonnera
+- [Introduzione](../Getting-Started/Introduction.md): la terminologia passa da *DIY* a *OS-AID* (Open-Source Automated Insulin Delivery), aggiunti Trio e Stelo, aggiornata la tabella di compatibilità di micro e CGM @tmhastings
 
 ## Marzo 2026
 
-- [Add CLI Build option](../SettingUpAaps/CLIBuild.md) @je-l
-- Rename *Computer Build* to *Android Studio Build*. Mantenuti i nomi dei file per gli URL.
+- [Aggiunta l'opzione Build da riga di comando (CLI)](../SettingUpAaps/CLIBuild.md) @je-l
+- *Computer Build* rinominato in *Android Studio Build*. Mantenuti i nomi dei file per gli URL.
 
 ## Gennaio 2025
 
-- [3.4](#version3400) release and documentation update roll-up (Wizard, Computer build versions, Config Builder)
-- CGM list update. Rimossi Dexcom G5, Tomato e Glimp.
+- Versione [3.4](#version3400) e riepilogo degli aggiornamenti della documentazione (Calcolatore, versioni della build da computer, Configurazione)
+- Aggiornamento dell'elenco dei CGM. Rimossi Dexcom G5, Tomato e Glimp.
 - [Interfaccia per la rotazione dei siti](#Aapsscreens-site-rotation)
 - [Modalità esecuzione](#AapsScreens-running-mode)
 - [Autotune](../AdvancedOptions/Autotune.md)
 
 ## Dicembre 2025
 
-- [Profile tuning](../GettingHelp/ProfileTuning.md) from @robrub
+- [Mettere a punto il Profilo di AAPS](../GettingHelp/ProfileTuning.md) da @robrub
 
 ## Ottobre 2025
 
 - DiaKEM: le nuove installazioni non funzionano dopo l'aggiornamento dei server @psonnera
-- Removed Libre 2 patched app (obsolete): doesn't work with new sensors @psonnera
+- Rimossa l'app Libre 2 modificata (patched), perché obsoleta: non funziona con i nuovi sensori @psonnera
 - Pagina di Omnipod DASH rielaborata @XiTatiON
 
 ## Agosto 2025
 
-- Updated versions and Android Studio prerequisites
-- Added [3.3.2.1](#version3321) release, removed Android 16 references (fixed)
-- Added [Browser Build](#browser-build) @Angus
+- Aggiornate le versioni e i prerequisiti di Android Studio
+- Aggiunta la versione [3.3.2.1](#version3321), rimossi i riferimenti ad Android 16 (corretti)
+- Aggiunta la [Build da browser](#browser-build) @Angus
 
 ## Maggio 2025
 
@@ -66,7 +66,7 @@ tocdepth: 1
 
 ## Gennaio 2025
 
-- Quick wizard [long press feature](#Preferences-quick-wizard) @emilise
+- Assistente Rapido - [funzione di pressione prolungata](#Preferences-quick-wizard) @emilise
 - Pagina [ISF Dinamico](../DailyLifeWithAaps/DynamicISF.md) riscritta @emilise
 
 ## Dicembre 2024
@@ -75,22 +75,22 @@ tocdepth: 1
 
 ## Novembre 2024
 
-- Update of [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) @emilise
+- Aggiornamento di [Il tuo Profilo AAPS](../SettingUpAaps/YourAapsProfile.md) @emilise
 - Riorganizzazione dei contenuti sugli [smartwatch Wear OS](../WearOS/BuildingAapsWearOS.md) @psonnera
 
 ## Ottobre 2024
 
 - Aggiornamento di diverse pagine:
-  - [How long will it take](#preparing-how-long-will-it-take), [Component Overview](../Getting-Started/ComponentOverview.md), [Completing the objectives](../SettingUpAaps/CompletingTheObjectives.md), [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md), [Config Builder](../SettingUpAaps/ConfigBuilder.md) & [Preferences](../SettingUpAaps/Preferences.md), [AAPS screens](../DailyLifeWithAaps/AapsScreens.md) @emilise
-  - [COB Calculation](../DailyLifeWithAaps/CobCalculation.md), [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
-- [Building instructions for Android Studio Ladybug](../SettingUpAaps/BuildingAaps.md) @tanja
+  - [Quanto tempo ci vorrà](#preparing-how-long-will-it-take), [Panoramica dei componenti](../Getting-Started/ComponentOverview.md), [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md), [Il tuo profilo AAPS](../SettingUpAaps/YourAapsProfile.md), [Configurazione](../SettingUpAaps/ConfigBuilder.md) e [Preferenze](../SettingUpAaps/Preferences.md), [Le schermate di AAPS](../DailyLifeWithAaps/AapsScreens.md) @emilise
+  - [Calcolo dei CHO attivi](../DailyLifeWithAaps/CobCalculation.md), [ISF Dinamico](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
+- [Istruzioni per creare l'APK con Android Studio Ladybug](../SettingUpAaps/BuildingAaps.md) @tanja
 - Lavoro tecnico (processo di pubblicazione della documentazione, organizzazione dei file...) @psonnera e @emilise
 
 ***
 
-Missing history from March 2022 to September 2024
+Cronologia mancante da marzo 2022 a settembre 2024
 
-With 3.2 rework, some obsolete information was removed. You can find it in the previous documentation version:
+Con la revisione della versione 3.2, sono state rimosse alcune informazioni obsolete. Le trovi nella versione precedente della documentazione:
 
 La documentazione di AAPS 3.1 è disponibile [qui](https://androidaps.readthedocs.io/en/3.1/index.html).
 
