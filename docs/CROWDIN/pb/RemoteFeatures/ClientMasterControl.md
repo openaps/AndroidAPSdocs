@@ -336,11 +336,11 @@ Se um cliente for restaurado de um backup que faz o seu contador de comandos vol
 
 Para problemas com o Nightscout / a sincronização, veja primeiro [Resolução de problemas do NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Pareamento
 
-**The QR code options cannot be chosen in the New client dialog**
+**As opções de código QR não podem ser escolhidas na janela Novo cliente**
 
-The dialog says why:
+A janela explica o motivo:
 
 - *Não é um token de administrador*: dê ao dispositivo principal um token de administrador do seu Nightscout ou adicione o cliente com o **PIN**.
 - *Não conectado*: espere até o dispositivo principal mostrar *Conectado* no **NSClientV3**.
@@ -353,19 +353,19 @@ Um dos seus próprios tokens do Nightscout se chama `aaps-` mais este nome. Esco
 
 Escolha outro nome ou remova esse cliente primeiro.
 
-**The client says "This code is from another AAPS version"**
+**O cliente diz "Este código é de outra versão do AAPS"**
 
 O dispositivo principal e o cliente precisam usar a **mesma** versão do **AAPS**. Atualize o mais antigo.
 
-**The client says "This code has expired"**
+**O cliente diz "Este código expirou"**
 
 Um código que pareia vale por cerca de dois minutos. Adicione o cliente novamente no dispositivo principal para receber um novo código.
 
-**The client says "This phone is paired already"**
+**O cliente diz "Este telefone já está pareado"**
 
 Primeiro desfaça o pareamento (**Gerenciar → Parear com o dispositivo principal → Desfazer pareamento**) e depois escaneie novamente. Um código **somente Nightscout** também funciona em um telefone pareado.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**O pareamento é cancelado com "Não foi possível salvar o segredo de pareamento"**
 
 Nada foi alterado. Inicie o pareamento de novo. Se continuar falhando, reinicie o **AAPSClient** e tente mais uma vez.
 
@@ -399,15 +399,15 @@ Isso é esperado no [modo reforçado](#client-master-control-hardened-mode). Em 
 
 ### Tokens e configurações do Nightscout
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**O cliente diz "O dispositivo principal recusou: este telefone grava no Nightscout com um token diferente do seu"**
 
 O cliente usava antes o seu próprio token do Nightscout e agora grava com outro, por exemplo depois que um token foi digitado nas configurações do Nightscout dele. Remova o cliente no dispositivo principal e adicione-o novamente (veja [O token próprio do Nightscout do cliente](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**O cartão do cliente mostra "Usa o token do Nightscout …" em vermelho**
 
 O cliente ainda grava com um token que tem mais direitos do que precisa. O dispositivo principal envia ao cliente o próprio token do cliente depois do pareamento, mas só se o dispositivo principal tiver um token de administrador. Verifique o token do dispositivo principal ou configure o cliente de novo com um código QR.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**O log do NSClient no cliente mostra "✕ SETTINGS … refused" e as configurações dele não seguem mais o dispositivo principal**
 
 Outra pessoa gravou o documento de configurações do dispositivo principal, ou o dispositivo principal tem uma nova chave (por exemplo, depois que os dados dele foram apagados). Um cliente pareado recebe a nova chave sozinho na próxima vez que se conectar ao Nightscout. Um telefone que só lê o Nightscout precisa do código QR do dispositivo principal de novo (**Somente leitura do Nightscout → Mostrar código QR**).
 
