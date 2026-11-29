@@ -14,16 +14,16 @@
 
 更多详情请阅读 Tim Street 发表在 [www.diabettech.com](https://www.diabettech.com) 上的[文章](https://www.diabettech.com/artificial-pancreas/diy-looping-and-cgm/)。
 
-## If using G6 or ONE with xDrip
+## 如使用G6或ONE搭配xDrip
 
-- If not already set up, download [xDrip](https://github.com/NightscoutFoundation/xDrip) and adjust its settings following the [xDrip settings page](../CompatibleCgms/xDrip.md).
+- 如果还没有设置，请下载 [xDrip](https://github.com/NightscoutFoundation/xDrip)，并按照 [xDrip 设置页面](../CompatibleCgms/xDrip.md) 调整其设置。
 - 在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 xDrip。
 - Dexcom G6和ONE发射器可同时连接至Dexcom接收器（或替代使用的t:slim泵）及手机上的一个应用程序。
-- When using xDrip as receiver uninstall the Dexcom app first. **You cannot connect xDrip and Dexcom app with the transmitter at the same time!**
-- If you need Clarity and want to profit from xDrip alarms use the [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) (only G6) with local broadcast to xDrip.
-- You can also use xDrip as a companion app of the official Dexcom app, but you might experience delays in BG readings. To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG6-notification-reader).
-- xDrip always uses the transmitter's [native algorithm](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) with current transmitters; there is no reason to disable it. [Preemptive restarts](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) only function on old transmitters (firmware 1.6.5.25 or earlier), where they are needed to prevent the sensor stopping after 10 days; recent (Firefly) transmitters ignore them. See [Restart a sensor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) before attempting any restart.
-- Everything related to the sensor and transmitter themselves is documented on the [xDrip Dexcom page](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
+- 将 xDrip 用作接收器时，请先卸载 Dexcom 应用。**您不能同时将 xDrip 和 Dexcom 应用连接到发射器！**
+- 如果您需要 Clarity，又想使用 xDrip 的警报，请使用 [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)（仅限 G6），并开启向 xDrip 的本地广播。
+- 您也可以把 xDrip 用作官方 Dexcom 应用的伴侣应用（Companion App），但血糖读数可能会有延迟。如果要在不使用 xDrip 的情况下读取 Dexcom 应用的通知，并作为可信的数据来源，请使用[通知读取器](#DexcomG6-notification-reader)。
+- 对于当前的发射器，xDrip 总是使用发射器的[原生算法](https://navid200.github.io/xDrip/docs/Native-Algorithm.html)；没有理由禁用它。[预先重启（Preemptive restarts）](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html)只对旧的发射器（固件 1.6.5.25 或更早）有效，在这些发射器上需要它来防止传感器在 10 天后停止；较新的（Firefly）发射器会忽略它。在尝试任何重启之前，请先参见[重启传感器](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html)。
+- 与传感器和发射器本身相关的所有内容，都记录在 [xDrip Dexcom 页面](https://navid200.github.io/xDrip/docs/Dexcom_page.html) 上。
 
 (DexcomG6-if-using-g6-with-build-your-own-dexcom-app)=
 ## 如使用G6搭配自建Dexcom应用（BYODA）
@@ -33,71 +33,71 @@
 Dexcom BYODA 现在已经是该应用的一个非常旧的版本，并且无法更新。
 ```
 
--   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) supports local broadcast to AAPS and/or xDrip
+-   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750)（BYODA，自建 Dexcom 应用）支持向 AAPS 和/或 xDrip 进行本地广播
 
 -   此应用可让您在任意安卓智能手机上使用Dexcom G6。
 -   若您先前使用过原版Dexcom应用或修改版Dexcom应用，请将其卸载（**切勿终止**当前正在运行的传感器）。
 -   安装下载的 apk
 -   在修改版应用中输入传感器代码和发射器序列号。
 -   在手机设置中依次进入：应用 > Dexcom G6 > 权限 > 其他权限，然后点击“Access Dexcom app”（访问 Dexcom 应用）。
--   After a short time BYODA should pick up the transmitter signal.
+-   稍等片刻后，BYODA 应该就能接收到发射器信号。
 
 ### AAPS 设置
 
--   Select **BYODA** in [**Configuration → BG Source**](#Config-Builder-bg-source).
+-   在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 **BYODA**。
 
--   If you don't receive any values select any other data source, then re-select **BYODA** to trigger the demand for permissions to establish the connection between AAPS and BYODA-broadcast.
+-   如果您没有收到任何数值，请先选择任意其他数据来源，然后重新选择 **BYODA**，以触发权限请求， 从而建立 AAPS 与 BYODA 广播之间的连接。
 
-### Settings for xDrip
+### xDrip 设置
 
 -   选择“640G/Eversense”作为数据源。
--   Command 'start sensor' must be performed in xDrip in order to receive values. 此操作不会影响您当前由自建Dexcom应用控制的传感器。
+-   必须在 xDrip 中执行“start sensor”（启动传感器）指令，才能接收数值。此操作不会影响您当前由自建Dexcom应用控制的传感器。
 
 (DexcomG6-notification-reader)=
-## If using G6 or ONE with the Notification Reader
+## G6 或 ONE 与通知读取器一起使用时
 
-The official Dexcom G6 or ONE app stays connected to the transmitter. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+官方 Dexcom G6 或 ONE 应用保持与发射器的连接。 **AAPS** 直接从 Dexcom 应用的通知中读取血糖值，中间不需要任何其他应用。
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G6 and ONE apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+来自 Dexcom G6 和 ONE 应用的读数是[可信的血糖数据来源](#GettingStarted-TrustedBGSource)：SMB 可以一直被允许。
 ```
 
-Compared to BYODA or xDrip, the Notification Reader has limits:
+与 BYODA 或 xDrip 相比，通知读取器有以下限制：
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
+- **没有趋势箭头**，并且**没有回填**：手机关机或超出范围时错过的读数会丢失。
+- 每个读数使用的是通知出现的时间，而不是传感器读数的准确时间。
+- 只读取 40 至 405 mg/dL（2.2 至 22.5 mmol/L）之间的数值。不读取“LOW”和“HIGH”。
 
-### Set up the Dexcom app
+### 设置 Dexcom 应用
 
--   Keep the Dexcom app installed and connected to the transmitter.
--   Make sure the Dexcom app shows the current glucose value in its notification. 它的通知必须保持可见：不要将其静音或隐藏。
--   Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+-   请保持 Dexcom 应用已安装并已连接发射器。
+-   确保 Dexcom 应用在其通知中显示当前血糖值。它的通知必须保持可见：不要将其静音或隐藏。
+-   在 Dexcom 应用中使用与 **AAPS** 相同的血糖单位（mg/dL 或 mmol/L）。否则 **AAPS** 无法读取该数值。
 
 ### AAPS 中的配置
 
--   Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+-   在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 **通知读取器**，并确认切换。
 
-    ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+    ![血糖来源：已选择通知读取器](../images/NotificationReader_BgSource.png)
 
--   Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+-   回到主界面后，**AAPS** 会显示 **需要权限**。在 **通知权限** 旁边，点击 **允许**。
 
-    ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+    ![需要权限：通知权限](../images/NotificationReader_Permissions.png)
 
--   Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+-   Android 会打开它的通知使用权列表（名称取决于您的 Android 版本，例如 *通知读取、回复和控制*）。选择 **AAPS**，打开 **允许通知使用权**，然后点击 **允许** 确认。
 
-    ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+    ![Android 请求允许 AAPS 的通知使用权](../images/NotificationReader_AllowDialog.png)
 
-    Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+    Android 会警告 **AAPS** 可以读取您的所有通知。 **AAPS** 只读取受支持的 CGM 应用的通知，并忽略所有其他通知。
 
-    ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+    ![已为 AAPS 允许通知使用权](../images/NotificationReader_AccessOn.png)
 
--   If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. 然后返回通知使用权界面并允许它。
--   Readings appear in **AAPS** when the Dexcom app shows a new value.
+-   如果 **允许通知使用权** 显示为灰色（*受限制的设置控制*），这是因为 **AAPS** 不是从 Play 商店安装的，Android 阻止了它。打开 **AAPS** 的应用信息（长按 **AAPS** 图标 > **应用信息**），点击右上角的三点菜单，然后选择 **允许受限制的设置**。然后返回通知使用权界面并允许它。
+-   当 Dexcom 应用显示新数值时，读数会出现在 **AAPS** 中。
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+如果 Dexcom 应用的通知显示了多个血糖数字，或者没有显示，**AAPS** 会跳过该通知。
 ```
 
 
