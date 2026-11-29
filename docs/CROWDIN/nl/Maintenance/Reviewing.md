@@ -73,7 +73,7 @@ Het **Ambulant Glucose Profiel** (**AGP**) laat zien hoe je glucose meestal verl
 
 - **De grafiek**: één dag, van middernacht tot middernacht. De lijn is de **Mediaan** (de helft van je metingen op dat uur was lager, de helft was hoger). Daaromheen bevat één band de middelste helft van je metingen (**25–75%**) en een bredere band de meeste metingen (**10–90%**). Een smalle band betekent dat je glucose op dat uur van dag tot dag ongeveer gelijk is. Stippellijnen tonen je **LAAG grens**, 140 mg/dl (7,8 mmol/l) en je **HOOG grens**.
 - **Glycemisch overzicht**: de tijd binnen je bereik, binnen het nauwe bereik (70–140 mg/dl of 3,9–7,8 mmol/l), boven je bereik en eronder, daarna je **Gemiddeld** en **Mediaan** glucose. Je bereik is de **LAAG grens** en **HOOG grens** die zijn ingesteld bij [Bereik voor visualisatie](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Net als de HbA1c hierboven kunnen ze afwijken van je HbA1c-bloedtesten.
+- **eA1c** en **GMI**: twee schattingen van de HbA1c, berekend uit je CGM-waarden, getoond in % met dezelfde waarde in mmol/mol eronder. Net als de HbA1c hierboven kunnen ze afwijken van je HbA1c-bloedtesten.
 - **SD** (standaarddeviatie) en **CV** (variatiecoëfficiënt): hoeveel je glucose schommelt. Een lagere waarde betekent een stabielere glucose.
 - **Dagen**: hoeveel dagen met CGM-gegevens zijn gebruikt.
 
