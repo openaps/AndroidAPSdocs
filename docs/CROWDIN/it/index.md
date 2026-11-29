@@ -5,61 +5,61 @@
 ```{admonition} Latest Release
 :class: note
 
-31 ottobre 2026: è uscita la versione 4.0.0. Check the [Release Notes](#latestrelease) to see what's new and follow the instructions in the [update manual](./Maintenance/UpdateToNewVersion.md) to update.
+31 ottobre 2026: è uscita la versione 4.0.0. Controlla le [Note di rilascio](#latestrelease) per vedere le novità e segui le istruzioni del [manuale di aggiornamento](./Maintenance/UpdateToNewVersion.md) per aggiornare.
 
 ```
 
-Android APS (**AAPS**) is an open source app for people living with insulin-dependent diabetes. È un sistema di pancreas artificiale (APS) che funziona su smartphone Android. **AAPS** uses an OpenAPS software algorithm and aims to do what a real pancreas does: keep blood sugar levels within healthy limits by using automated insulin dosing. To use **AAPS** you need **three** compatible devices: **(1)** an Android phone, **(2)** a continuous glucose monitor (CGM), and **(3)** an FDA/CE approved insulin pump. You can also add **(4)** cloud services to remotely control **AAPS**, share your data, and store it on a reporting server, and **(5)** a smartwatch.
+Android APS (**AAPS**) è un'app open source per le persone che convivono con il diabete insulino-dipendente. È un sistema di pancreas artificiale (APS) che funziona su smartphone Android. **AAPS** usa un algoritmo software OpenAPS e punta a fare ciò che fa un vero pancreas: mantenere la glicemia entro limiti sani grazie all'erogazione automatica di insulina. Per usare **AAPS** servono **tre** dispositivi compatibili: **(1)** un telefono Android, **(2)** un sistema di monitoraggio continuo della glicemia (CGM) e **(3)** un micro per insulina approvato FDA/CE. Puoi aggiungere anche **(4)** servizi cloud per controllare **AAPS** da remoto, condividere i tuoi dati e salvarli su un server di report, e **(5)** uno smartwatch.
 
-Questa documentazione spiega come configurare e usare **AAPS**. You can navigate through the **AAPS** documentation either through the menu on the left (and the handy **Search docs** function), or by using the [index](#index-aaps-documentation-index) at the bottom of this page.
+Questa documentazione spiega come configurare e usare **AAPS**. Puoi navigare nella documentazione di **AAPS** con il menu a sinistra (e la comoda funzione **Cerca nei documenti**), oppure con l'[indice](#index-aaps-documentation-index) in fondo a questa pagina.
 
-## Overview of the AAPS documentation ("The docs")
+## Panoramica della documentazione di AAPS ("i documenti")
 
-Section **1) Getting Started**, the [Introduction](Getting-Started/Introduction.md) explains the general concept of what an artificial pancreas system (APS) is designed to do. It outlines the background of looping in general, why **AAPS** was developed, compares **AAPS** to other systems, and addresses safety. It gives suggestions about how to talk to your clinical team about **AAPS**, explains why you need to build the **AAPS** app yourself rather than just downloading it, and gives an overview of the typical connectivity of an **AAPS** system. It also addresses accessibility, and who is likely to benefit from **AAPS**.
+Sezione **1) Per iniziare**: l'[Introduzione](Getting-Started/Introduction.md) spiega il concetto generale di ciò che deve fare un sistema di pancreas artificiale (APS). Spiega il contesto del loop in generale, perché è nato **AAPS**, confronta **AAPS** con altri sistemi e tratta la sicurezza. Dà suggerimenti su come parlare di **AAPS** con il tuo team di cura, spiega perché devi creare tu l'app **AAPS** invece di scaricarla e dà una panoramica della tipica connettività di un sistema **AAPS**. Tratta anche l'accessibilità e chi può trarre vantaggio da **AAPS**.
 
-[Preparing for AAPS](./Getting-Started/PreparingForAaps.md) gives more detail about safety considerations, and the phones, CGMs (Continuous Glucose Monitors) and insulin pumps which are compatible with **AAPS**. It gives an overview of the process you will go through, and provides an approximate timeline for gaining full functionality of **AAPS**. Questa sezione ti prepara dal punto di vista tecnico a mettere insieme il tuo sistema **AAPS** nel modo più rapido ed efficiente possibile. La sottosezione [CGM compatibili](./Getting-Started/CompatiblesCgms.md) spiega come ottimizzare la configurazione del tuo CGM e quali opzioni di smoothing sono le migliori.
+[Prepararsi a iniziare con AAPS](./Getting-Started/PreparingForAaps.md) spiega meglio gli aspetti di sicurezza e quali telefoni, CGM (sistemi di monitoraggio continuo della glicemia) e micro per insulina sono compatibili con **AAPS**. Dà una panoramica del percorso che farai e un calendario indicativo per arrivare a usare tutte le funzioni di **AAPS**. Questa sezione ti prepara dal punto di vista tecnico a mettere insieme il tuo sistema **AAPS** nel modo più rapido ed efficiente possibile. La sottosezione [CGM compatibili](./Getting-Started/CompatiblesCgms.md) spiega come ottimizzare la configurazione del tuo CGM e quali opzioni di smoothing sono le migliori.
 
-Now that you have a solid understanding of the process, you can start assembling your **AAPS** loop.
+Ora che hai ben chiaro il percorso, puoi iniziare a montare il tuo loop **AAPS**.
 
-Section **2) Build the app** explains why you need to build the **AAPS** app yourself rather than just downloading it, and takes you step-by-step through [building it](./SettingUpAaps/BuildingAaps.md) (using a browser, Android Studio, or the command line) and then transferring and installing it on your phone. It starts with an optional step, setting up a [dedicated Google account](./UsefulLinks/DedicatedGoogleAccountForAaps.md) to hold your builds and backups. It also explains [Android developer verification](#android-developer-verification), a change Google is rolling out from September 2026 that affects how self-built apps are installed.
+La sezione **2) Creare l'app** spiega perché devi creare tu l'app **AAPS** invece di scaricarla, e ti guida passo dopo passo nella sua [creazione](./SettingUpAaps/BuildingAaps.md) (con un browser, Android Studio o la riga di comando) e poi nel trasferimento e nell'installazione sul telefono. Inizia con un passo facoltativo: creare un [account Google dedicato](./UsefulLinks/DedicatedGoogleAccountForAaps.md) dove conservare le tue build e i tuoi backup. Spiega anche la [verifica degli sviluppatori Android](#android-developer-verification), una modifica che Google introduce da settembre 2026 e che riguarda il modo di installare le app create da soli.
 
-Section **3) Setting up the reporting server** covers choosing and [setting up your reporting server](./SettingUpAaps/SettingUpTheReportingServer.md) (Nightscout or Tidepool) so you can review and share your data.
+La sezione **3) Configurare il server di report** spiega come scegliere e [configurare il tuo server di report](./SettingUpAaps/SettingUpTheReportingServer.md) (Nightscout o Tidepool) per rivedere e condividere i tuoi dati.
 
-Section **4) [Configure AAPS](./SettingUpAaps/SetupWizard.md)** covers setting up the **AAPS** app using the setup Wizard, linking it with your CGM app and either a real or virtual insulin pump, as well as linking **AAPS** to your reporting server. You are then introduced to everything **AAPS** can do, through a safe, carefully paced, step-by-step process. This makes sure that you (or your child) are thoroughly familiar and comfortable navigating all the different levels and menu configurations before moving on to the next phase, commonly called the next "Objective". You keep progressing this way until you have enough experience to begin using the more advanced options in the app. These Objectives are specially designed in such a way that will gradually unlock more possibilities of **AAPS** and switch from Open Loop to Closed Loop.
+La sezione **4) [Configurare AAPS](./SettingUpAaps/SetupWizard.md)** spiega come configurare l'app **AAPS** con la configurazione guidata, collegarla alla tua app CGM e a un micro reale o virtuale, e collegare **AAPS** al tuo server di report. Poi scopri tutto ciò che **AAPS** può fare, con un percorso sicuro, attento e graduale. Così sei certo che tu (o tuo figlio) conosca bene e si trovi a proprio agio con tutti i livelli e le configurazioni dei menu, prima di passare alla fase successiva, di solito chiamata il prossimo "Obiettivo". Continui così finché non hai abbastanza esperienza per iniziare a usare le opzioni più avanzate dell'app. Questi Obiettivi sono pensati per sbloccare gradualmente più funzioni di **AAPS** e passare dal Loop aperto al Loop chiuso.
 
-Section **5) [Daily life with AAPS](./DailyLifeWithAaps/AapsScreens.md)** covers key **AAPS** features, to help you use (and customize) **AAPS**. This includes understanding the screens, carbs-on-board, sensitivity, DynamicISF, profile switching, temp targets, extended carbs (or eCarbs), automations, and [reviewing your data](./Maintenance/Reviewing.md) in the history browser and statistics. It also covers frequent topics like how to manage different types of meals, how to deal with cannula and sensor changes, smartphone updates, daylight saving changes, [traveling with AAPS](DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md), and sports. Common questions and answers are located within the troubleshooting section.
+La sezione **5) [Vita quotidiana con AAPS](./DailyLifeWithAaps/AapsScreens.md)** tratta le funzioni principali di **AAPS**, per aiutarti a usare (e personalizzare) **AAPS**. Comprende: capire le schermate, i CHO attivi, la sensibilità, l'ISF Dinamico, il cambio profilo, i Target Temporanei, i carboidrati estesi (o eCarbs), le automazioni e [rivedere i tuoi dati](./Maintenance/Reviewing.md) nel browser della cronologia e nelle statistiche. Tratta anche temi frequenti come gestire diversi tipi di pasto, come comportarsi con i cambi di cannula e sensore, gli aggiornamenti dello smartphone, il cambio dell'ora legale, i [viaggi con AAPS](DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) e lo sport. Le domande e risposte più comuni si trovano nella sezione sulla risoluzione dei problemi.
 
-Section **6) [Remote AAPS features](./RemoteFeatures/RemoteControl.md)** highlights a real strength of **AAPS**. There are a wide range of possibilities for remotely sending commands to, or simply following the data from **AAPS**. This is equally useful for carers who want to use **AAPS** for minors, and for adults with diabetes who either want to monitor their sugars (and other metrics) more conveniently than just on their phone (on a watch, in the car _etc._), or wish to have significant others to also monitor the data. This section also provides guidance for using Android Auto so you can view glucose levels in the car.
+La sezione **6) [Funzioni remote di AAPS](./RemoteFeatures/RemoteControl.md)** mette in luce un vero punto di forza di **AAPS**. Ci sono molte possibilità per inviare comandi da remoto ad **AAPS**, o semplicemente seguirne i dati. È utile sia a chi assiste minori e vuole usare **AAPS**, sia agli adulti con diabete che vogliono controllare la glicemia (e altri dati) in modo più comodo che solo sul telefono (su un orologio, in auto _ecc._), o che desiderano far seguire i dati anche alle persone vicine. Questa sezione spiega anche come usare Android Auto per vedere la glicemia in auto.
 
-Section **7) [Wear OS smartwatches](./WearOS/BuildingAapsWearOS.md)** gives information and procedures to use an Android **Wear OS** smartwatch with the dedicated **AAPS** watchfaces or custom watchfaces, either as a remote control of your phone or just a display indicator.
-
-
-Section **8) [Maintenance of AAPS](./Maintenance/ExportImportSettings.md)** covers how to export and back up your settings (which is very important in case you lose/break your phone), gives the latest version notes, details how to update **AAPS** and explains what happens when a version reaches its end of life. Puoi aspettarti una nuova versione e 2-3 aggiornamenti obbligatori all'anno. You are required to do these updates as with all software, as any minor bugs are ironed out, and improvements to **AAPS** are made. There is a dedicated "updating" troubleshooting section with the common queries.
-
-La sezione **9) [Aiuto e risoluzione dei problemi](GettingHelp/WhereCanIGetHelp.md)** ti indica i posti migliori dove trovare aiuto generale su **AAPS**. It is the single place to go when something is not working: the [Troubleshooting](GettingHelp/GeneralTroubleshooting.md) hub collects, by topic, the solutions to the most common problems, and the [FAQ](UsefulLinks/FAQ.md) answers frequent questions. This is very important so that you can get in touch with others as quickly as possible, clarify questions and solve the usual pitfalls. A lot of people are already using **AAPS** successfully, but everyone has a question at some point that they couldn't solve on their own. Due to the large number of users, the response times to questions are usually very quick, typically only a few hours. Don’t worry about asking for help, there is no such thing as a dumb question! We encourage users of any/all levels of experience to ask as many questions as they feel is necessary to help get them up and running safely. This section includes general troubleshooting for **AAPS** and **AAPSClient** (a companion following app) as well as explaining how to send your **AAPS** data (logfiles) to the developers for investigation, if you think a technical issue with **AAPS** needs looking at.
-
-Section **10)** covers **[Advanced AAPS options](./AdvancedOptions/FullClosedLoop.md)** such as how to progress from using **AAPS** for hybrid-closed looping (bolusing for meals _etc._) to full closed looping (no bolusing), how to [tune your profile](./GettingHelp/ProfileTuning.md) and use Autotune, and details development and engineering modes. Most users get on just fine with the main or "Master" **AAPS** version without looking into these options, this section is for users who already have good control and are looking to further improve their setup.
-
-In section **11) [How to support AAPS](SupportingAaps/HowCanIHelp.md)** we provide information so that you can support this project. You can donate money, equipment or expertise. Puoi proporre o fare tu stesso modifiche alla documentazione, aiutare con la [traduzione della documentazione](SupportingAaps/Translations.md) e condividere i tuoi dati con il progetto Open Humans.
-
-Section **12) Resources**, contains archived or additional documentation, including a subsection for [clinicians](UsefulLinks/ClinicianGuideToAaps.md) who have expressed interest in open source artificial pancreas technology such as **AAPS**, or for patients who want to share such information with their clinicians, this topic is also addressed in the introduction. More diabetes and looping references and resources are also contained in this section. It includes the [Glossary](./UsefulLinks/Glossary.md), a list of the acronyms (or short-term names) used throughout **AAPS**. This is where to go to find out what the terms ISF or TT, stand for, for example.
+La sezione **7) [Smartwatch Wear OS](./WearOS/BuildingAapsWearOS.md)** dà informazioni e procedure per usare uno smartwatch Android **Wear OS** con i quadranti dedicati di **AAPS** o con quadranti personalizzati, come telecomando del telefono o solo come indicatore.
 
 
- ### Vuoi iniziare con **AAPS**? Read more about **AAPS** in the [Introduction](Getting-Started/Introduction.md).
+La sezione **8) [Manutenzione di AAPS](./Maintenance/ExportImportSettings.md)** spiega come esportare e salvare le tue impostazioni (molto importante se perdi o rompi il telefono), riporta le note dell'ultima versione, spiega come aggiornare **AAPS** e che cosa succede quando una versione arriva a fine vita. Puoi aspettarti una nuova versione e 2-3 aggiornamenti obbligatori all'anno. Questi aggiornamenti sono necessari, come per ogni software, perché correggono piccoli errori e migliorano **AAPS**. C'è una sezione dedicata agli "aggiornamenti" nella risoluzione dei problemi, con le domande più comuni.
+
+La sezione **9) [Aiuto e risoluzione dei problemi](GettingHelp/WhereCanIGetHelp.md)** ti indica i posti migliori dove trovare aiuto generale su **AAPS**. È l'unico posto dove andare quando qualcosa non funziona: l'hub [Risoluzione problemi](GettingHelp/GeneralTroubleshooting.md) raccoglie, per argomento, le soluzioni ai problemi più comuni e le [Domande frequenti (FAQ)](UsefulLinks/FAQ.md) rispondono alle domande più frequenti. È molto importante, per metterti in contatto il prima possibile con altre persone, chiarire i dubbi e risolvere i problemi più comuni. Molte persone usano già **AAPS** con successo, ma prima o poi ognuno ha una domanda che non riesce a risolvere da solo. Grazie al grande numero di utenti, i tempi di risposta alle domande sono di solito molto rapidi, in genere poche ore. Non preoccuparti di chiedere aiuto: non esistono domande stupide! Invitiamo gli utenti di qualsiasi livello di esperienza a fare tutte le domande che ritengono necessarie per iniziare in sicurezza. Questa sezione comprende la risoluzione dei problemi generale per **AAPS** e **AAPSClient** (un'app companion di sola visualizzazione), e spiega come inviare agli sviluppatori i dati di **AAPS** (file di log) per un controllo, se pensi che ci sia un problema tecnico di **AAPS**.
+
+La sezione **10)** tratta le **[Opzioni avanzate di AAPS](./AdvancedOptions/FullClosedLoop.md)**, come passare dall'uso di **AAPS** con loop ibrido (bolo per i pasti _ecc._) al full closed loop (senza bolo), come [mettere a punto il tuo profilo](./GettingHelp/ProfileTuning.md) e usare Autotune, e illustra le modalità di sviluppo e di engineering. La maggior parte degli utenti si trova benissimo con la versione principale, o "Master", di **AAPS**, senza guardare queste opzioni. Questa sezione è per chi ha già un buon controllo e vuole migliorare ancora il proprio sistema.
+
+Nella sezione **11) [Come aiutare AAPS](SupportingAaps/HowCanIHelp.md)** trovi le informazioni per sostenere questo progetto. Puoi donare denaro, attrezzature o competenze. Puoi proporre o fare tu stesso modifiche alla documentazione, aiutare con la [traduzione della documentazione](SupportingAaps/Translations.md) e condividere i tuoi dati con il progetto Open Humans.
+
+La sezione **12) Risorse** contiene documentazione archiviata o aggiuntiva, tra cui una sottosezione per i [clinici](UsefulLinks/ClinicianGuideToAaps.md) interessati alla tecnologia open source del pancreas artificiale come **AAPS**, o per i pazienti che vogliono condividere queste informazioni con i propri clinici. Il tema è trattato anche nell'introduzione. In questa sezione trovi anche altri riferimenti e risorse sul diabete e sul loop. Include il [Glossario](./UsefulLinks/Glossary.md), un elenco degli acronimi (o nomi brevi) usati in **AAPS**. Qui trovi, per esempio, che cosa significano i termini ISF o TT.
+
+
+ ### Vuoi iniziare con **AAPS**? Scopri di più su **AAPS** nell'[Introduzione](Getting-Started/Introduction.md).
 
 ```{admonition} SAFETY NOTICE
 :class: danger
-La sicurezza di **AAPS** dipende dalle funzioni di sicurezza del tuo hardware (telefono, micro, CGM). Only use a fully functioning FDA/CE approved insulin pump and CGM. Do not use broken, modified or self-built insulin pumps or CGM receivers. Only use original consumable supplies (inserters, cannulas and insulin reservoirs) approved by the manufacturer for use with your pump and CGM. Using untested or modified supplies can cause inaccuracy and insulin dosing errors, resulting in significant risk to the user. 
+La sicurezza di **AAPS** dipende dalle funzioni di sicurezza del tuo hardware (telefono, micro, CGM). Usa solo un micro e un CGM completamente funzionanti e approvati FDA/CE. Non usare micro o ricevitori CGM rotti, modificati o costruiti in proprio. Usa solo materiali di consumo originali (inseritori, cannule e serbatoi di insulina) approvati dal produttore per il tuo micro e il tuo CGM. L'uso di materiali non testati o modificati può causare imprecisioni ed errori nel dosaggio dell'insulina, con un rischio significativo per l'utente. 
 
-Do not use **AAPS** if you take SGLT-2 inhibitors (gliflozins), as they lower blood sugar levels. You increase the risk of diabetic ketoacidosis (DKA) due to reduced insulin delivery and hypoglycemia due to lowered blood sugar levels. 
+Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassano i livelli di zucchero nel sangue. Aumenti il rischio di chetoacidosi diabetica (DKA) per la ridotta erogazione di insulina e di ipoglicemia per i livelli più bassi di zucchero nel sangue. 
 ```
 
 ```{admonition} Disclaimer
 :class: note
 
-- All information and code described here is for informational and educational purposes only. Use [Nightscout](https://nightscout.github.io/) and **AAPS** at your own risk, and do not use the information or code to make medical decisions. Nightscout currently makes no attempt at HIPAA privacy compliance. 
-- Use of code from github.com is without warranty or formal support of any kind. Please review this repository's LICENSE for details.
-- All product and company names, trademarks, servicemarks, registered trademarks, and registered servicemarks are the property of their respective holders. Their use is for information purposes and does not imply any affiliation with or endorsement by them.
+- Tutte le informazioni e il codice descritti qui sono solo a scopo informativo e didattico. Usa [Nightscout](https://nightscout.github.io/) e **AAPS** a tuo rischio e non usare le informazioni o il codice per prendere decisioni mediche. Nightscout al momento non fa alcun tentativo di conformità alla normativa HIPAA sulla privacy. 
+- Il codice di github.com è usato senza garanzia né supporto formale di alcun tipo. Per i dettagli, leggi il file LICENSE di questo repository.
+- Tutti i nomi di prodotti e aziende, i marchi, i marchi di servizio, i marchi registrati e i marchi di servizio registrati sono di proprietà dei rispettivi titolari. Vengono usati solo a scopo informativo e non implicano alcuna affiliazione o approvazione da parte loro.
 
 **AAPS** non ha alcun legame con, e non è approvato da: [SOOIL](http://www.sooil.com/eng/), [Dexcom](https://www.dexcom.com/), [Accu-Chek, Roche Diabetes Care](https://www.accu-chek.com/), [Insulet](https://www.insulet.com/), [Medtronic](https://www.medtronic.com/), [Diaconn](https://www.diaconn.com/en/index.html), [EOFlow](http://www.eoflow.com/), [MicroTech Medical (Equil)](https://www.microtechmd.com/), [Medtrum](https://www.medtrum.com/), [Senseonics (Eversense)](https://www.senseonics.com/), [i-SENS (CareSens)](https://i-sens.com/), [POCTech](https://poctechcorp.com/en/), [Ottai](https://ottai.com/) o [Syai](https://www.syai.com/).
 
@@ -70,34 +70,34 @@ Do not use **AAPS** if you take SGLT-2 inhibitors (gliflozins), as they lower bl
 ## Indice della documentazione di AAPS
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Usare questa documentazione
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Cambiare lingua e versione <./NavigateDoc/ChangeLanguageVersion.md>
+Cercare nella documentazione <./NavigateDoc/SearchDoc.md>
+Aggiornamenti della documentazione <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
-:caption: 1) Getting started
+:caption: 1) Per iniziare
 
-Introduction to AAPS <./Getting-Started/Introduction.md>
-Preparing for AAPS <./Getting-Started/PreparingForAaps.md>
-Component Overview <./Getting-Started/ComponentOverview.md>
-- Compatible pumps <./Getting-Started/CompatiblePumps.md>
-- Compatible CGMs <./Getting-Started/CompatiblesCgms.md>
-- Compatible phones  <./Getting-Started/Phones.md>
-- Compatible watches  <./Getting-Started/Watches.md>
+Introduzione ad APS e AAPS <./Getting-Started/Introduction.md>
+Prepararsi a iniziare con AAPS <./Getting-Started/PreparingForAaps.md>
+Panoramica dei componenti <./Getting-Started/ComponentOverview.md>
+- Micro compatibili <./Getting-Started/CompatiblePumps.md>
+- CGM compatibili <./Getting-Started/CompatiblesCgms.md>
+- Telefoni <./Getting-Started/Phones.md>
+- Smartwatch e AAPS <./Getting-Started/Watches.md>
 ```
 
 ```{toctree}
-:caption: 2) Build the app
+:caption: 2) Creare l'app
 
-Dedicated Google account for AAPS (optional) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-Building AAPS <./SettingUpAaps/BuildingAaps.md>
-- Browser Build <./SettingUpAaps/BrowserBuild.md>
-- Android Studio Build <./SettingUpAaps/ComputerBuild.md>
-- CLI Build <./SettingUpAaps/CLIBuild.md>
-Transferring and Installing AAPS <./SettingUpAaps/TransferringAndInstallingAaps.md>
+Un account Google dedicato per AAPS (opzionale) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
+Creare AAPS <./SettingUpAaps/BuildingAaps.md>
+- Build da browser <./SettingUpAaps/BrowserBuild.md>
+- Build con Android Studio <./SettingUpAaps/ComputerBuild.md>
+- Build da riga di comando <./SettingUpAaps/CLIBuild.md>
+Trasferire e installare AAPS sul telefono <./SettingUpAaps/TransferringAndInstallingAaps.md>
 ```
 ```{toctree}
 :caption: 3) Configurare il server di report
@@ -107,116 +107,116 @@ Configurare il server di report <./SettingUpAaps/SettingUpTheReportingServer.md>
 - Tidepool <./SettingUpAaps/Tidepool.md>
 ```
 ```{toctree}
-:caption: 4) Configure AAPS
+:caption: 4) Configurare AAPS
 
-Setup Wizard <./SettingUpAaps/SetupWizard.md>
-Your AAPS Profile <./SettingUpAaps/YourAapsProfile.md>
-Change AAPS configuration <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Configuration (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Settings <./SettingUpAaps/Preferences.md>
-Completing the objectives <./SettingUpAaps/CompletingTheObjectives.md>
+Configurazione guidata di AAPS <./SettingUpAaps/SetupWizard.md>
+Il tuo profilo AAPS <./SettingUpAaps/YourAapsProfile.md>
+Modificare la configurazione di AAPS <./SettingUpAaps/ChangeAapsConfiguration.md>
+- Configurazione <./SettingUpAaps/ConfigBuilder.md>
+- Impostazioni <./SettingUpAaps/Preferences.md>
+Obiettivi <./SettingUpAaps/CompletingTheObjectives.md>
 ```
 
 ```{toctree}
-:caption: 5) Daily Life with AAPS
+:caption: 5) Vita quotidiana con AAPS
 
-AAPS Screens <./DailyLifeWithAaps/AapsScreens.md>
-Key AAPS Features <./DailyLifeWithAaps/KeyAapsFeatures.md>
-COB calculation <./DailyLifeWithAaps/CobCalculation.md>
-Sensitivity detection <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-Dynamic ISF <./DailyLifeWithAaps/DynamicISF.md>
-Profile Switch & Profile Percentage <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-Temp-Targets <./DailyLifeWithAaps/TempTargets.md>
-Extended carbs <./DailyLifeWithAaps/ExtendedCarbs.md>
-QuickWizards <./DailyLifeWithAaps/QuickWizards.md>
-Scenes <./DailyLifeWithAaps/Scenes.md>
-Automations <./DailyLifeWithAaps/Automations.md>
-QuickLaunch toolbar <./DailyLifeWithAaps/QuickLaunch.md>
-Home screen widgets <./DailyLifeWithAaps/Widgets.md>
-Food database <./DailyLifeWithAaps/Food.md>
-Global search <./DailyLifeWithAaps/GlobalSearch.md>
-Reviewing your data <./Maintenance/Reviewing.md>
-AAPS for children <./DailyLifeWithAaps/AapsForChildren.md>
-Pumps and cannulas <./DailyLifeWithAaps/PumpsAndCannulas.md>
-Timezone traveling & Daylight Saving Time <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
+Le schermate di AAPS <./DailyLifeWithAaps/AapsScreens.md>
+Funzioni principali di AAPS <./DailyLifeWithAaps/KeyAapsFeatures.md>
+Calcolo dei CHO attivi (COB) <./DailyLifeWithAaps/CobCalculation.md>
+Rilevamento della sensibilità <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
+ISF Dinamico <./DailyLifeWithAaps/DynamicISF.md>
+Cambio profilo e Percentuale profilo <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
+Target Temporanei <./DailyLifeWithAaps/TempTargets.md>
+Carboidrati estesi (eCarbs) <./DailyLifeWithAaps/ExtendedCarbs.md>
+Assistente Rapido <./DailyLifeWithAaps/QuickWizards.md>
+Scene <./DailyLifeWithAaps/Scenes.md>
+Automazioni <./DailyLifeWithAaps/Automations.md>
+Barra QuickLaunch <./DailyLifeWithAaps/QuickLaunch.md>
+Widget della schermata Home <./DailyLifeWithAaps/Widgets.md>
+Database degli alimenti <./DailyLifeWithAaps/Food.md>
+Ricerca globale <./DailyLifeWithAaps/GlobalSearch.md>
+Rivedere i tuoi dati <./Maintenance/Reviewing.md>
+AAPS per i bambini <./DailyLifeWithAaps/AapsForChildren.md>
+Micro e cannule <./DailyLifeWithAaps/PumpsAndCannulas.md>
+Cambio di fuso orario e ora legale <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
 
 ```
 
 ```{toctree}
-:caption: 6) Remote AAPS features
+:caption: 6) Funzioni remote di AAPS
 
-Remote monitoring <./RemoteFeatures/RemoteMonitoring.md>
-Following Only <./RemoteFeatures/FollowingOnly.md>
+Monitoraggio remoto <./RemoteFeatures/RemoteMonitoring.md>
+Solo monitoraggio <./RemoteFeatures/FollowingOnly.md>
 Android Auto <./RemoteFeatures/AndroidAuto.md>
-Remote control <./RemoteFeatures/RemoteControl.md>
-The AAPSClient app <./RemoteFeatures/AapsClient.md>
-Master ↔ Client control <./RemoteFeatures/ClientMasterControl.md>
-SMS Commands <./RemoteFeatures/SMSCommands.md>
+Controllo remoto <./RemoteFeatures/RemoteControl.md>
+L'app AAPSClient <./RemoteFeatures/AapsClient.md>
+Controllo Master ↔ Client <./RemoteFeatures/ClientMasterControl.md>
+Comandi SMS <./RemoteFeatures/SMSCommands.md>
 
 ```
 ```{toctree}
-:caption: 7) Wear OS Smartwatches
+:caption: 7) Smartwatch Wear OS
 
-AAPS for Wear OS <./WearOS/BuildingAapsWearOS.md>
-Use the smartwatch <./WearOS/WearOsSmartwatch.md>
-Remote control <./RemoteFeatures/RemoteControlWearOS.md>
-Custom watchfaces reference <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-Exchange site custom watchfaces <./ExchangeSiteCustomWatchfaces/index.md>
-
-```
-
-```{toctree}
-:caption: 8) Maintenance of AAPS
-
-Export/Import Settings <./Maintenance/ExportImportSettings.md>
-AAPS Release Notes <./Maintenance/ReleaseNotes.md>
-What changed in AAPS v4 <./Maintenance/V4Changes.md>
-Updating to a new version of AAPS <./Maintenance/UpdateToNewVersion.md>
-- Browser Update (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
-- Android Studio Update <./Maintenance/UpdateComputerBuild.md>
-End of life <./Maintenance/EndOfLife.md>
+AAPS per Wear OS <./WearOS/BuildingAapsWearOS.md>
+Usare lo smartwatch <./WearOS/WearOsSmartwatch.md>
+Controllo remoto <./RemoteFeatures/RemoteControlWearOS.md>
+Riferimento per i quadranti personalizzati <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
+Sito di scambio per quadranti personalizzati <./ExchangeSiteCustomWatchfaces/index.md>
 
 ```
 
 ```{toctree}
-:caption: 9) Help & Troubleshooting
+:caption: 8) Manutenzione di AAPS
 
-Where can I get help with AAPS <./GettingHelp/WhereCanIGetHelp.md>
-Troubleshooting (start here) <./GettingHelp/GeneralTroubleshooting.md>
-- Bluetooth troubleshooting <./GettingHelp/BluetoothTroubleshooting.md>
-- Troubleshooting NSClient <./GettingHelp/TroubleshootingNsClient.md>
-- Troubleshooting Android Studio <./GettingHelp/TroubleshootingAndroidStudio.md>
-- Browser build troubleshooting <./GettingHelp/BrowserBuildTroubleshooting.md>
-- Reinstalling AAPS (new keystore) <./GettingHelp/ReinstallAaps.md>
-- Accessing logfiles <./GettingHelp/AccessingLogFiles.md>
-FAQ <./UsefulLinks/FAQ.md>
+Creare e ripristinare i backup <./Maintenance/ExportImportSettings.md>
+Note di rilascio <./Maintenance/ReleaseNotes.md>
+Cosa è cambiato in AAPS v4 <./Maintenance/V4Changes.md>
+Aggiornare a una nuova versione o a un altro branch <./Maintenance/UpdateToNewVersion.md>
+- Aggiornare con un browser (fork) <./Maintenance/UpdateBrowserBuild.md>
+- Aggiornare con Android Studio <./Maintenance/UpdateComputerBuild.md>
+Fine del ciclo di vita <./Maintenance/EndOfLife.md>
+
 ```
 
 ```{toctree}
-:caption: 10) Advanced AAPS options
+:caption: 9) Aiuto e risoluzione dei problemi
+
+Dove posso trovare aiuto? <./GettingHelp/WhereCanIGetHelp.md>
+Risoluzione problemi (inizia da qui) <./GettingHelp/GeneralTroubleshooting.md>
+- Risoluzione problemi Bluetooth <./GettingHelp/BluetoothTroubleshooting.md>
+- Risoluzione problemi di NSClient <./GettingHelp/TroubleshootingNsClient.md>
+- Risoluzione problemi di Android Studio <./GettingHelp/TroubleshootingAndroidStudio.md>
+- Build da browser: risoluzione problemi <./GettingHelp/BrowserBuildTroubleshooting.md>
+- Reinstallare AAPS con un nuovo keystore <./GettingHelp/ReinstallAaps.md>
+- Accedere ai file di log <./GettingHelp/AccessingLogFiles.md>
+Domande frequenti (FAQ) <./UsefulLinks/FAQ.md>
+```
+
+```{toctree}
+:caption: 10) Opzioni avanzate di AAPS
 
 Full Closed Loop <./AdvancedOptions/FullClosedLoop.md>
-Profile Tuning Guide <./GettingHelp/ProfileTuning.md>
+Mettere a punto il Profilo di AAPS <./GettingHelp/ProfileTuning.md>
 Autotune <./AdvancedOptions/Autotune.md>
-Insulin concentration <./AdvancedOptions/InsulinConcentration.md>
-Dev branch <./AdvancedOptions/DevBranch.md>
-Browser build: cherry-pick a commit <./AdvancedOptions/BrowserBuildCherryPick.md>
+Concentrazione dell'insulina <./AdvancedOptions/InsulinConcentration.md>
+Branch di sviluppo (dev) <./AdvancedOptions/DevBranch.md>
+Build da browser: cherry-pick di un commit <./AdvancedOptions/BrowserBuildCherryPick.md>
 
 ```
 ```{toctree}
-:caption: 11) How to support AAPS
+:caption: 11) Come sostenere AAPS
 
-How to help <./SupportingAaps/HowCanIHelp.md>
-Editing the docs <./SupportingAaps/HowToEditTheDocs.md>
-Translating the app and docs <./SupportingAaps/Translations.md>
-State of translations <./SupportingAaps/StateOfTranslations.md>
+Come aiutare AAPS <./SupportingAaps/HowCanIHelp.md>
+Modificare la documentazione <./SupportingAaps/HowToEditTheDocs.md>
+Tradurre app e documentazione <./SupportingAaps/Translations.md>
+Stato delle traduzioni di app e documentazione <./SupportingAaps/StateOfTranslations.md>
 Open Humans Uploader <./SupportingAaps/OpenHumans.md>
 
 ```
 ```{toctree}
-:caption: 12) Resources
+:caption: 12) Risorse
 
-Glossary <./UsefulLinks/Glossary.md>
-General diabetes and looping resources <./UsefulLinks/BackgroundReading.md>
-For Clinicians <./UsefulLinks/ClinicianGuideToAaps.md>
+Glossario <./UsefulLinks/Glossary.md>
+Risorse generali sul diabete e sul loop <./UsefulLinks/BackgroundReading.md>
+Per i clinici <./UsefulLinks/ClinicianGuideToAaps.md>
 ```
