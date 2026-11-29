@@ -1,150 +1,150 @@
 (bluetoothtroubleshooting-bluetooth-related-issues)=
 
-# Bluetooth related issues
+# Bluetoothiin liittyvät ongelmat
 
-Some users have been running into issues with Omnipod DASH activation failures, Medtrum Nano connectivity problems, and other pod errors related to Bluetooth. Many of these issues can be traced to one of the following issues.
+Joillakin käyttäjillä on ollut ongelmia Omnipod DASH -podien aktivoinnin epäonnistumisen, Medtrum Nano -yhteysongelmien ja muiden Bluetoothiin liittyvien podivirheiden kanssa. Monet näistä ongelmista johtuvat jostakin seuraavista syistä.
 
-Some of these issues likely apply to other Bluetooth Insulin pumps too, the Medtrum Nano has known issues with nearby device permission as well as the Omnipod DASH.
+Osa näistä ongelmista koskee todennäköisesti myös muita Bluetooth-insuliinipumppuja: Medtrum Nanolla on tunnettuja ongelmia ”Nearby devices” -luvan (lähellä olevat laitteet) kanssa, kuten myös Omnipod DASHilla.
 
 ---
 
 (bluetoothtroubleshooting-cannot-start-omnipod-with-android-16)=
 
-## Cannot start Omnipod with Android 16
-- Android 16 needs at a minimum **AAPS** version 3.3.2.1 for the Omnipod DASH to work correctly, as this version has fixes added to specifically address known problems introduced in Android 16 for Omnipod.
+## Omnipodia ei voi käynnistää Android 16:lla
+- Android 16 vaatii Omnipod DASHin oikeaan toimintaan vähintään **AAPS**-version 3.3.2.1, koska tähän versioon on lisätty korjauksia nimenomaan Android 16:n Omnipodille aiheuttamiin tunnettuihin ongelmiin.
 
 ---
 
 (bluetoothtroubleshooting-bluetooth-battery-optimisation)=
 
-## Bluetooth Battery Optimisation
+## Bluetoothin akun optimointi
 
-Newer versions of Android have enabled Battery optimisation for the system Bluetooth app. This is known to cause some issues for Bluetooth pumps and CGMs.
+Androidin uudemmissa versioissa akun optimointi on otettu käyttöön järjestelmän Bluetooth-sovellukselle. Tämän tiedetään aiheuttavan ongelmia Bluetooth-pumpuille ja CGM-järjestelmille.
 
 Jos noudatit [ohjattua käyttöönottoa](../SettingUpAaps/SetupWizard.md) ja sen [Bluetoothin akun optimointi](#setup-wizard-bluetooth-battery-optimisation) -osion asetuksia, tämän asetuksen pitäisi olla oikein. Jos kuitenkin noudatit tämän oppaan vanhempaa versiota, et ehkä ole muuttanut tätä asetusta.
 
-Verify this is correctly configured if you have pump and CGM disconnections.
+Tarkista, että tämä on määritetty oikein, jos pumpun ja CGM:n yhteys katkeilee.
 
 ---
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission)=
 
-## Apps that use the "Nearby devices" Android permission can cause connection drops and Pod activation problems
+## Sovellukset, jotka käyttävät Androidin ”Nearby devices” -lupaa, voivat aiheuttaa yhteyskatkoja ja podin aktivointiongelmia
 
-Android allows you to control what each app is able to do or access on your phone via a permission model. For each app installed you can choose to allow or deny specific permissions, e.g. access files on the device, access to Bluetooth, scan for nearby devices etc.
+Androidissa voit lupien avulla määrittää, mitä kukin sovellus saa tehdä tai käyttää puhelimessasi. Voit sallia tai estää kunkin asennetun sovelluksen tietyt luvat, esim. pääsyn laitteen tiedostoihin, pääsyn Bluetoothiin, lähellä olevien laitteiden haun jne.
 
-**AAPS** requires a number of specific permissions to function, one which is required to ensure that Pods work is the "Nearby devices" permission. There are many other applications which also require this permission, the community is finding that a number of applications when they are granted this permission can cause issues with activating new Pods on some devices.
+**AAPS** tarvitsee toimiakseen useita erityisiä lupia, ja yksi podien toiminnalle välttämättömistä on ”Nearby devices” -lupa. Monet muutkin sovellukset tarvitsevat tämän luvan, ja yhteisö on huomannut, että useat sovellukset voivat joissakin laitteissa aiheuttaa ongelmia uusien podien aktivoinnissa, kun niille on annettu tämä lupa.
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission-known-apps)=
 
-### Apps that use "Nearby device" permissions and are known to have caused problems:
+### Sovellukset, jotka käyttävät ”Nearby device” -lupia ja joiden tiedetään aiheuttaneen ongelmia:
 
-Apps in this list have been discussed in one or more places in the community as causing problems for Omnipod DASH devices and in some cases Medtrum Nano too.
+Tämän luettelon sovellusten on yhteisössä yhdessä tai useammassa paikassa kerrottu aiheuttaneen ongelmia Omnipod DASH -laitteille ja joissakin tapauksissa myös Medtrum Nanolle.
 
 ```{admonition} Updating the list
 :class: note
-Ping @XiTatiON on #omnipod-dash Discord channel to discuss apps to be added to this list.
+Jos haluat ehdottaa sovelluksia tähän luetteloon, ota yhteyttä käyttäjään @XiTatiON Discordin #omnipod-dash-kanavalla.
 ```
 
-- **myBMW** MyBMW interrupted Medtrum Nano and Omnipod DASH. The MyBMW app prompts regarding permission for "find nearby devices" only once, if you don't grant it, it still works absolutely OK
+- **myBMW** MyBMW häiritsi Medtrum Nanoa ja Omnipod DASHia. MyBMW-sovellus kysyy ”find nearby devices” -lupaa vain kerran; jos et anna lupaa, sovellus toimii silti täysin normaalisti
 
-- **Amazon Alexa**  Removing "Nearby devices" for Alexa app resolved problem for some people but will break the ability to pair Matter IoT devices
+- **Amazon Alexa**  ”Nearby devices” -luvan poistaminen Alexa-sovellukselta ratkaisi ongelman joillakin, mutta silloin Matter IoT -laitteita ei voi enää yhdistää
 
-- **MINI app**  Appears the app is based on myBMW app and might mirror its behavior as a result
+- **MINI app**  Sovellus näyttää perustuvan myBMW-sovellukseen, joten se voi toimia samalla tavalla
 
-- **BM2** Solar Battery Monitoring app, used in some camper van and camping solar setups: when the app was running, it prevented activation of a new Pod. Force Stopping the app while activating a new pod is a workaround to the issue. Running the app after that didn't appear to interfere with Dash functionality (On a Pixel 8 Pro running A16).
+- **BM2** Aurinkoakun valvontasovellus, jota käytetään joissakin matkailuautojen ja retkeilyn aurinkosähköjärjestelmissä: kun sovellus oli käynnissä, uuden podin aktivointi ei onnistunut. Ongelman voi kiertää pakottamalla sovelluksen pysähtymään (Force stop) uuden podin aktivoinnin ajaksi. Sovelluksen käyttäminen sen jälkeen ei näyttänyt häiritsevän Dashin toimintaa (Pixel 8 Pro, Android 16).
 
 (bluetoothtroubleshooting-revoke-nearby-device-permission)=
 
-### How to revoke "Nearby device" permissions for other apps:
-If you are facing issues activating a new Pod and you are running on the correct supported version of **AAPS** for your version of Android, it may be necessary to revoke the permission for other apps while activating a new Pod.
+### Muiden sovellusten ”Nearby device” -lupien peruminen:
+Jos uuden podin aktivoinnissa on ongelmia ja käytät Android-versiollesi oikeaa tuettua **AAPS**-versiota, lupa voi olla tarpeen perua muilta sovelluksilta uuden podin aktivoinnin ajaksi.
 
-Follow this procedure to revoke the "Nearby device" permission for all apps except **AAPS**:
+Peru ”Nearby device” -lupa kaikilta sovelluksilta paitsi **AAPS**:ltä näin:
 
 ```{admonition} Menus and settings
 :class: note
-The screenshots and instructions in this guide are from a Vanilla Android 16 install on Google Pixel 8 Pro. Other manufacturers and devices will likely not exactly match these menus and settings descriptions, adjust the steps to suit the device you have and if you are stuck see [Where to get help for dash](#omnipod-dash-where-to-get-help-for-dash) section on how to reach out to the community for support.
+Tämän oppaan kuvakaappaukset ja ohjeet ovat Google Pixel 8 Pro -puhelimesta, jossa on muokkaamaton (Vanilla) Android 16. Muiden valmistajien laitteiden valikot ja asetukset eivät todennäköisesti vastaa täsmälleen näitä kuvauksia. Sovella vaiheita omaan laitteeseesi, ja jos jäät jumiin, katso osiosta [Mistä saa apua Dashin kanssa](#omnipod-dash-where-to-get-help-for-dash), miten saat tukea yhteisöltä.
 ```
 
-1. Open Android settings on your phone, scroll down and press on **Security and privacy (1)**.
+1. Avaa puhelimen Android-asetukset, vieritä alas ja paina **Security and privacy (1)**.
 
     ![android_settings_sec_priv](../images/android_16/android_settings_sec_priv.png)
 
-2. Scroll down and press on **Privacy controls (1)**.
+2. Vieritä alas ja paina **Privacy controls (1)**.
 
    ![android_sec_priv](../images/android_16/android_sec_priv.png)
 
-3. Press on **Permission manager (1)**.
+3. Paina **Permission manager (1)**.
 
    ![android_priv_control](../images/android_16/android_priv_control.png)
 
-3. Scroll down and press on **Nearby devices (1)**.
+3. Vieritä alas ja paina **Nearby devices (1)**.
 
    ![android_perm_man_nearby_dev](../images/android_16/android_perm_man_nearby_dev.png)
 
-4. Browse the list of apps and press on the app you wish to revoke **Nearby devices** permissions for.
+4. Selaa sovellusluetteloa ja paina sovellusta, jolta haluat perua **Nearby devices** -luvat.
 
-   In this guide **Android Auto (1)** is the app we will revoke the permission on.
+   Tässä oppaassa perumme luvan sovellukselta **Android Auto (1)**.
 
-   To avoid bricking more pods we advise everyone initially to revoke the permission on all apps except **AAPS**.
+   Jotta podeja ei pilaantuisi lisää, suosittelemme aluksi kaikille luvan perumista kaikilta sovelluksilta paitsi **AAPS**:ltä.
 
 ```{admonition} Which app to select?
 :class: tip
-If you are unsure which app is causing you an issue, disable them all (remember to check the list of known problem apps too and start with those) and if you can spare a few bricked pods on the way, enable the permission on one new app before every new Pod activation, until you can narrow down which app specifically causes your Pod issues. If you do identify new problematic apps please let us know on the #omnipod-dash Discord channel.
+Jos et ole varma, mikä sovellus aiheuttaa ongelman, poista lupa kaikilta (muista tarkistaa myös tunnettujen ongelmasovellusten luettelo ja aloita niistä). Jos sinulla on varaa menettää muutama podi matkan varrella, anna lupa yhdelle uudelle sovellukselle ennen jokaista uuden podin aktivointia, kunnes saat selville, mikä sovellus tarkalleen aiheuttaa podiongelmasi. Jos löydät uusia ongelmallisia sovelluksia, kerro niistä meille Discordin #omnipod-dash-kanavalla.
 ```
 
    ![android_nearby_dev](../images/android_16/android_nearby_dev.png)
 
-5. To revoke the permission Press on **Don't allow (1)**, then Press on **Don't allow anyway (2)**. If done correctly you should see **Don't allow (3)** as the selected Toggle option. You can now go back to the **Nearby device** menu by pressing the **Back arrow (4)** and change this setting on other apps if required.
+5. Peru lupa painamalla **Don't allow (1)** ja sitten **Don't allow anyway (2)**. Jos teit tämän oikein, valittuna vaihtoehtona näkyy **Don't allow (3)**. Voit nyt palata **Nearby device** -valikkoon painamalla **Back arrow (4)** (takaisin-nuoli) ja muuttaa asetusta tarvittaessa muissakin sovelluksissa.
 
    ![android_auto_nearby_dev](../images/android_16/android_auto_nearby_dev.png) ![android_auto_nearby_dev](../images/android_16/android_auto_nearby_dont_allow_anyway.png)  ![android_auto_nearby_dev](../images/android_16/android_auto_nearby_dont_allow.png)
 
 (bluetoothtroubleshooting-re-enable-nearby-device-permission)=
 
-### How to re-enable "Nearby device" permissions for system apps and other apps:
+### ”Nearby device” -lupien palauttaminen järjestelmäsovelluksille ja muille sovelluksille:
 
-1. If required Reference the **"How to revoke 'Nearby device' permissions for other apps"** section on how to get to the app privacy settings, then once in the **Nearby device** configuration proceed to 2.
+1. Katso tarvittaessa osiosta **”Muiden sovellusten 'Nearby device' -lupien peruminen”**, miten pääset sovellusten tietosuoja-asetuksiin, ja kun olet **Nearby device** -asetuksissa, jatka kohtaan 2.
 
-2. Browse the list of apps and press on the app you wish to allow **Nearby devices** permissions for.
+2. Selaa sovellusluetteloa ja paina sovellusta, jolle haluat antaa **Nearby devices** -luvat.
 
-   In this guide **Android Auto (1)** is the app we will allow the permission on.
+   Tässä oppaassa annamme luvan sovellukselle **Android Auto (1)**.
 
-   You will notice that **Android Auto (1)** is missing in the app list after the permission is revoked. This is because the **Android Auto** app is a **System app** and by default system apps are hidden.
+   Huomaat, että **Android Auto (1)** puuttuu sovellusluettelosta, kun lupa on peruttu. Tämä johtuu siitä, että **Android Auto** on **System app** (järjestelmäsovellus), ja järjestelmäsovellukset on oletuksena piilotettu.
 
    ![android_auto_nearby_dev_missing](../images/android_16/android_auto_nearby_dev_missing.png)
 
-3. To show hidden system apps press the **three-dot menu (⋮) (1)** in the top right corner, then press **"Show system" (2)**. You should now be able to see the hidden system app in the list **Android Auto (3)**.
+3. Näytä piilotetut järjestelmäsovellukset painamalla oikean yläkulman **kolmen pisteen valikkoa (⋮) (1)** ja sitten **”Show system” (2)**. Nyt piilotetun järjestelmäsovelluksen pitäisi näkyä luettelossa: **Android Auto (3)**.
 
 ```{admonition} Find your app
 :class: tip
-If an app is revoked you will need to scroll down until you see the list of revoked apps lower down in the list.
+Jos sovelluksen lupa on peruttu, sinun on vieritettävä alas, kunnes näet luettelon alempana perutut sovellukset.
 ```
 
    ![android_auto_nearby_dev_missing_hamburger](../images/android_16/android_auto_nearby_dev_missing_hamburger.png) ![android_auto_nearby_show_system](../images/android_16/android_auto_nearby_show_system.png) ![android_nearby_dev_system](../images/android_16/android_nearby_dev_system.png)
 
-5. Follow the guidance in **"How to revoke 'Nearby device' permissions for other apps"** in reverse to re-enable permissions for each app.
+5. Palauta luvat kullekin sovellukselle noudattamalla osion **”Muiden sovellusten 'Nearby device' -lupien peruminen”** ohjeita käänteisessä järjestyksessä.
 
 ---
 
 (bluetoothtroubleshooting-android-15-bluetooth-connection-problems)=
 
-## Android 15 Frequent Bluetooth connection problems
+## Android 15: toistuvat Bluetooth-yhteysongelmat
 
-After upgrading Android or moving to a recent phone, **AAPS** frequently loses Bluetooth connection to the pump. The problem disappears temporarily when restarting the phone. Jos käytät **Omnipod DASHia** ja puhelimessasi on Android 15, **Bluetooth-sidonta** -asetuksen kytkeminen päälle voi parantaa Bluetooth-yhteyden vakautta. To turn it on:
+Kun Android on päivitetty tai olet siirtynyt uudempaan puhelimeen, **AAPS** menettää usein Bluetooth-yhteyden pumppuun. Ongelma häviää tilapäisesti, kun puhelin käynnistetään uudelleen. Jos käytät **Omnipod DASHia** ja puhelimessasi on Android 15, **Bluetooth-sidonta** -asetuksen kytkeminen päälle voi parantaa Bluetooth-yhteyden vakautta. Kytke se päälle näin:
 
 ```{admonition} Android 16
 :class: warning
-Kytke **Bluetooth-sidonta** päälle vain Android 15:ssä ja vain, jos sinulla on yhteysongelmia. DO NOT turn on bonding on Android 16.
+Kytke **Bluetooth-sidonta** päälle vain Android 15:ssä ja vain, jos sinulla on yhteysongelmia. ÄLÄ kytke sidontaa (bonding) päälle Android 16:ssa.
 ```
 
 1. Avaa [Dash-asetukset](#omnipod-dash-settings): avaa DASH-pumppunäkymä valinnalla **Hallinta** > **Pumppu** ja paina oikean yläkulman **Asetukset**-kuvaketta (ratas).
 
-   ![The DASH pump screen](../images/v4/Pumps/dash_pump_screen.png)
+   ![DASH-pumppunäkymä](../images/v4/Pumps/dash_pump_screen.png)
 
 2. Avaa **Lisäasetukset** -osio ja kytke **Bluetooth-sidonta** päälle.
 
-   ![Bluetooth bonding in the Advanced Settings section](../images/v4/Pumps/dash_settings_advanced.png)
+   ![Bluetooth-sidonta Lisäasetukset-osiossa](../images/v4/Pumps/dash_settings_advanced.png)
 
-3. If the phone shows a pairing request, accept it.
+3. Jos puhelin pyytää yhdistämään laitteet pariksi, hyväksy pyyntö.
 
-4. Restart your phone.
+4. Käynnistä puhelin uudelleen.
