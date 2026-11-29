@@ -82,9 +82,9 @@ Pirmą kartą Android praneš, kad telefonui neleidžiama diegti nežinomų prog
 
 ![Saugos pranešimas apie nežinomas programėles](../images/install/install_02_unknown_apps_notice.png)
 
-Įjunkite „**Allow from this source**“ (Leisti iš šio šaltinio) ir grįžkite atgal:
+Įjunkite „**Leisti iš šio šaltinio**“ (Allow from this source) ir grįžkite atgal:
 
-![Įjungta parinktis Allow from this source](../images/install/install_04_unknown_apps_allowed.png)
+![Įjungta parinktis Leisti iš šio šaltinio](../images/install/install_04_unknown_apps_allowed.png)
 
 Dar kartą paspauskite APK failą ir pasirinkite „**Install**“ (Įdiegti):
 
@@ -96,7 +96,7 @@ Kai diegimas baigsis, spauskite „**Open**“ (Atidaryti), kad paleistumėte **
 
 ```{warning}
 **SVARBUS SAUGOS PRANEŠIMAS**
-Po diegimo nepamirškite vėl išjungti „Allow from this source“, nes palikti šią parinktį visą laiką įjungtą nesaugu.
+Po diegimo nepamirškite vėl išjungti „Leisti iš šio šaltinio“, nes palikti šią parinktį visą laiką įjungtą nesaugu.
 ```
 
 Toliau tęskite [AAPS ciklo konfigūravimą](../SettingUpAaps/SetupWizard.md).
@@ -163,8 +163,8 @@ ADB (Android Debug Bridge) – oficialus Google įrankis programėlėms iš komp
 
 Vienkartinis pasiruošimas:
 
-1. Telefone įjunkite paslėptas kūrėjo parinktis: eikite į **Settings** (Nustatymai) > **About phone** (Apie telefoną) (kai kuriuose telefonuose **Software information** (Programinės įrangos informacija)) ir septynis kartus paspauskite **Build number** (Versijos numeris), kol telefonas patvirtins, kad esate kūrėjas.
-1. Grįžkite į pagrindinį **Settings** meniu, atidarykite naują įrašą **Developer options** (Kūrėjo parinktys) ir įjunkite **USB debugging** (USB derinimas).
+1. Telefone įjunkite paslėptas kūrėjo parinktis: eikite į **Nustatymai** (Settings) > **Apie telefoną** (About phone) (kai kuriuose telefonuose **Programinės įrangos informacija** (Software information)) ir septynis kartus paspauskite **Versijos numeris** (Build number), kol telefonas patvirtins, kad esate kūrėjas.
+1. Grįžkite į pagrindinį meniu **Nustatymai**, atidarykite naują įrašą **Kūrėjo parinktys** (Developer options) ir įjunkite **USB derinimas** (USB debugging).
 1. Kompiuteryje įsitikinkite, kad ADB yra:
    - Jei naudojate **Android Studio**, ADB jau įdiegtas kartu su ja.
    - Kitu atveju atsisiųskite nemokamus Google [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) ir išarchyvuokite aplanką. Diegti nieko nereikia; ADB – tai programa `adb` tame aplanke.
@@ -185,7 +185,7 @@ Vienkartinis pasiruošimas:
 
 Ta pati komanda naudojama visiems būsimiems atnaujinimams. [Wear OS puslapiuose](../WearOS/WearOsSmartwatch.md) ADB jau naudojamas taip pat – laikrodžio programėlei įdiegti.
 
-Jei nenorite naudoti kabelio: Android 11 ir naujesnėse versijose **wireless debugging** (belaidis derinimas, taip pat skiltyje **Developer options**) gali tą patį atlikti per Wi-Fi, po vienkartinio susiejimo su kodu, rodomu telefone.
+Jei nenorite naudoti kabelio: Android 11 ir naujesnėse versijose **belaidis derinimas** (wireless debugging, taip pat skiltyje **Kūrėjo parinktys**) gali tą patį atlikti per Wi-Fi, po vienkartinio susiejimo su kodu, rodomu telefone.
 
 (android-developer-verification-web)=
 
@@ -216,18 +216,18 @@ Ką reikia žinoti:
 
 Patyrusiems naudotojams, kurie supranta nepatvirtintų programėlių diegimo riziką, Google numato atsarginę išeitį – **išplėstinę procedūrą** („advanced flow“). Google ją pradėjo diegti telefonuose 2026 m. rugpjūtį, dar prieš taikymą, todėl galite ją nustatyti jau dabar. Tai vienkartinis nustatymas pačiame telefone, kuris **užtrunka 24 valandas**:
 
-1. Įjunkite paslėptas kūrėjo parinktis (žr. aukščiau aprašyto ADB būdo 1 žingsnį), tada atidarykite **Settings** > **Developer options** > **Apps from unverified developers** (Programėlės iš nepatvirtintų kūrėjų).
+1. Įjunkite paslėptas kūrėjo parinktis (žr. aukščiau aprašyto ADB būdo 1 žingsnį), tada atidarykite **Nustatymai** > **Kūrėjo parinktys** > **Programos iš nepatvirtintų kūrėjų** (Apps from unverified developers).
 1. Įjunkite **Allow apps from unverified developers** (Leisti programėles iš nepatvirtintų kūrėjų). Telefonas paprašys ekrano užrakto, kad patvirtintų, jog tai jūs.
 1. Telefonas paklaus, ar kas nors jūsų prašo įjungti šį nustatymą, ir paaiškins, kad bankai, valstybės institucijos ar policija niekada to neprašytų. Perskaitykite įspėjimą ir patvirtinkite, kad niekas jūsų nespaudžia ir nenurodinėja (tai apsauga nuo sukčių).
 1. **Paleiskite telefoną iš naujo.** Taip prasideda vienkartinis **24 valandų laukimo laikotarpis**.
-1. Po 24 valandų vėl eikite į **Settings** > **Developer options** > **Apps from unverified developers** ir užbaikite nustatymą.
+1. Po 24 valandų vėl eikite į **Nustatymai** > **Kūrėjo parinktys** > **Programos iš nepatvirtintų kūrėjų** ir užbaikite nustatymą.
 1. Pasirinkite, ar leisti nepatvirtintas programėles **7 dienoms**, ar **neribotą laiką**. **AAPS** atveju pasirinkite **neribotą laiką**, nes kitaip praėjus 7 dienoms kitas atnaujinimas bus užblokuotas.
 
 Po šio nustatymo **AAPS** APK diegimas ar atnaujinimas veikia kaip dabar, tik su vienu papildomu įspėjimu, kad programėlė yra iš nepatvirtinto kūrėjo – spauskite **Install anyway** (Vis tiek įdiegti).
 
 Naudinga žinoti:
 
-- Vėliau galite vėl išjungti **Developer options**: išplėstinė procedūra liks įjungta. Be to, Google nesuteikia programėlėms (pvz., bankų programėlėms) jokio būdo nustatyti, kad išplėstinė procedūra įjungta.
+- Vėliau skiltį **Kūrėjo parinktys** galite vėl išjungti: išplėstinė procedūra liks įjungta. Be to, Google nesuteikia programėlėms (pvz., bankų programėlėms) jokio būdo nustatyti, kad išplėstinė procedūra įjungta.
 - Jei išplėstinę procedūrą išjungsite, **AAPS** diegimas **ar atnaujinimas** vėl bus blokuojamas (jau įdiegta **AAPS** ir toliau veiks). Turite 10 minučių jai vėl įjungti; vėliau 24 valandų laukimo laikotarpis prasideda iš naujo.
 - Telefono laikrodžio keitimas laukimo laikotarpio nesutrumpina, o ADB jo praleisti negali.
 - Google teigia, kad jūsų pasirinkimas pagal Google paskyrą perkeliamas į kitus jūsų įrenginius, todėl naujame telefone dar kartą 24 valandas laukti neturėtų reikėti.
