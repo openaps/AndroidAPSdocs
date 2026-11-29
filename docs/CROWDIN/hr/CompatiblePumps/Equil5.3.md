@@ -10,8 +10,8 @@ Ove upute služe za konfiguraciju inzulinske pumpe Equil.
 ## Mogućnosti pumpe s AAPS-om
 
 * Pumpa bez katetera (patch pumpa) koja komunicira s **AAPS-om** preko ugrađenog Bluetootha vašeg telefona, bez dodatnog komunikacijskog uređaja.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** Equil tretira kao pumpu bez katetera sa spremnikom od 200 J: glavni zaslon prikazuje statusna svjetla pumpe bez katetera. Punjenje spremnika, punjenje katetera i zamjena baterije obavljaju se u čarobnjacima pumpe, pa se **Zamjena baterije pumpe** ne nudi.
+* **Punjenje** se nudi na ploči **Upravljanje**, na alatnoj traci Brzo pokretanje i na proširenom panelu statusa na glavnom zaslonu. Koristite ga samo dok pumpa **nije na svojoj baznoj pločici**, tako da inzulin ide u zrak: kao i svako punjenje, ne računa se u aktivni inzulin (IOB), pa punjenje dok je pumpa pričvršćena daje inzulin za koji petlja ne zna.
 * Dok je pumpa suspendirana ili zaustavljena, **AAPS** bilježi privremeni bazal od 0 J/h, pa se bazalni inzulin ne računa u aktivni inzulin (IOB).
 * Promjene ljetnog računanja vremena i vremenske zone morate obaviti ručno.
 
@@ -43,7 +43,7 @@ Postavke pumpe Equil otvorite gumbom **Postavke** na kartici **Equil** ili ikono
 ![Postavke upravljačkog programa Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Alarm za nisku razinu baterije**: upozorava vas kada je baterija pumpe pri kraju.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Alarm za nisku razinu inzulina u spremniku**: upozorava vas kada je razina inzulina u spremniku niska.
 * **Zvuk upozorenja**: kako vas pumpa upozorava: **Bez zvuka**, **Samo vibracija**, **Samo zvuk** ili **Vibracija i zvuk**.
 * **Brzina bolusa**: koliko brzo se daje bolus: **1,5 J/min (standardno)**, **3 J/min**, **6 J/min** ili **12 J/min**. Brži bolus može izazvati više alarma okluzije.
 
