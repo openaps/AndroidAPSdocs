@@ -57,7 +57,7 @@ Vad det betyder för dig:
 - **Huvudenheten** kör det vanliga `full`-bygget av **AAPS** och är ansluten till din pump.
 - **Huvudenheten** använder **NSClientV3** med din Nightscout och visar *Ansluten*. Ge den en **administratörstoken** för din Nightscout: med den kan huvudenheten skapa en egen token för varje klient och visa den för klienten som en QR-kod.
 - **Klienten** kör **[AAPSClient](AapsClient.md)** (eller **AAPSClient2** / **AAPSClient3** för fler personer med diabetes — se [Om AAPSClient, AAPSClient2 och AAPSClient3](#remotecontrol-aapsclient-versions)). Den måste använda **samma** Nightscout. Om du ställer in den med huvudenhetens QR-kod får klienten sin Nightscout-adress och token från huvudenheten; annars ställer du först in **NSClientV3** på den själv.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. När klientstyrning är på håller **AAPS** websockets påslagna, både på huvudenheten och på parkopplade klienter. Your Nightscout host must support websockets.
+- Websockets är **obligatoriska** för fjärrstyrning från **AAPSClient**, på båda telefonerna. Ett kommando gäller bara i några sekunder: utan websockets misslyckas det i stället för att komma fram för sent. När klientstyrning är på håller **AAPS** websockets påslagna, både på huvudenheten och på parkopplade klienter. Din värdtjänst för Nightscout måste ha stöd för websockets.
 ```
 
 Parkoppling och synkronisering är två olika saker:
@@ -134,7 +134,7 @@ Rikta kameran mot koden. Klienten visar vad koden gör — Nightscout-adressen o
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+En dator utan kamera: använd PIN-koden där.
 ```
 
 #### Ange PIN-koden
@@ -336,11 +336,11 @@ Om en klient återställs från en säkerhetskopia som flyttar dess kommandoräk
 
 För problem med Nightscout / synkronisering, se först [Felsökning av NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Parkoppling
 
-**The QR code options cannot be chosen in the New client dialog**
+**Alternativen med QR-kod kan inte väljas i dialogrutan Ny klient**
 
-The dialog says why:
+Dialogrutan förklarar varför:
 
 - *Inte en administratörstoken*: ge huvudenheten en administratörstoken för din Nightscout, eller lägg till klienten med **PIN-kod**.
 - *Inte ansluten*: vänta tills huvudenheten visar *Ansluten* i **NSClientV3**.
@@ -353,19 +353,19 @@ En av dina egna Nightscout-token heter `aaps-` plus det här namnet. Välj ett a
 
 Välj ett annat namn, eller ta bort den klienten först.
 
-**The client says "This code is from another AAPS version"**
+**Klienten säger ”Denna kod är från en annan AAPS-version”**
 
 Huvudenheten och klienten måste köra **samma** version av **AAPS**. Uppdatera den äldre.
 
-**The client says "This code has expired"**
+**Klienten säger ”Denna kod har löpt ut”**
 
 En kod som parkopplar gäller i ungefär två minuter. Lägg till klienten igen på huvudenheten för att få en ny kod.
 
-**The client says "This phone is paired already"**
+**Klienten säger ”Den här telefonen är redan parkopplad”**
 
 Ta först bort parkopplingen (**Hantera → Parkoppla med huvudenheten → Ta bort parkoppling**) och skanna sedan igen. En kod för **Endast Nightscout** fungerar också på en parkopplad telefon.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**Parkopplingen avbryts med ”Parkopplingshemligheten kunde inte sparas”**
 
 Inget har ändrats. Starta parkopplingen igen. Om det fortfarande misslyckas, starta om **AAPSClient** och försök en gång till.
 
@@ -387,7 +387,7 @@ Kontrollera att:
 - båda telefonerna är anslutna i **NSClientV3**, till samma Nightscout-webbplats,
 - **websockets** är påslagna på båda telefonerna.
 
-Websockets är **obligatoriska** för fjärrstyrning från **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Websockets är **obligatoriska** för fjärrstyrning från **AAPSClient**. Om websocket-anslutningen hela tiden bryts fungerar inte fjärrstyrningen. Se [Felsökning av NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 **Huvudenheten avvisar ett kommando**
 
@@ -399,15 +399,15 @@ Det är väntat i [härdat läge](#client-master-control-hardened-mode). Ange de
 
 ### Nightscout-tokens och inställningar
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**Klienten säger ”Huvudenheten avvisade förfrågan: den här telefonen skriver till Nightscout med en annan token än sin egen”**
 
 Klienten använde sin egen Nightscout-token tidigare och skriver nu med en annan, till exempel efter att en token har skrivits in i dess Nightscout-inställningar. Ta bort klienten på huvudenheten och lägg till den igen (se [Klientens egen Nightscout-token](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**Klientens kort visar ”Använder Nightscout-token …” med rött**
 
 Klienten skriver fortfarande med en token som har fler rättigheter än den behöver. Huvudenheten skickar klientens egen token till klienten efter parkopplingen, men bara om huvudenheten har en administratörstoken. Kontrollera huvudenhetens token, eller ställ in klienten igen med en QR-kod.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**NSClient-loggen på klienten visar ”✕ SETTINGS … refused” och klientens inställningar följer inte längre huvudenheten**
 
 Någon annan har skrivit huvudenhetens inställningsdokument, eller så har huvudenheten en ny nyckel (till exempel efter att dess data har rensats). En parkopplad klient hämtar den nya nyckeln själv nästa gång den ansluter till Nightscout. En telefon som bara läser Nightscout behöver huvudenhetens QR-kod igen (**Enbart läsning av Nightscout → Visa QR-kod**).
 
