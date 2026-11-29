@@ -1,62 +1,62 @@
-# Introduction to APS and AAPS
+# Įvadas į APS ir AAPS
 
 ```{contents} In this page
 :backlinks: entry
 :depth: 2
 ```
 
-## What is an “Artificial Pancreas System”?
+## Kas yra „dirbtinės kasos sistema“?
 
-A human pancreas does a lot of things besides regulating blood sugar. Tačiau terminas **„dirbtinės kasos sistema“ (APS)** paprastai reiškia sistemą, kuri automatiškai palaiko gliukozės kiekį kraujyje sveikose ribose.
+Žmogaus kasa atlieka daug kitų funkcijų, ne vien reguliuoja gliukozės kiekį kraujyje. Tačiau terminas **„dirbtinės kasos sistema“ (APS)** paprastai reiškia sistemą, kuri automatiškai palaiko gliukozės kiekį kraujyje sveikose ribose.
 
 Paprasčiausias būdas tai daryti – matuoti **gliukozės kiekį**, pagal šias vertes atlikti **skaičiavimus** ir tada į organizmą tiekti (prognozuojamą) tinkamą **insulino** kiekį. Ji kartoja skaičiavimą kas kelias minutes, visą parą, kiekvieną dieną. Ji naudoja **aliarmus** ir **perspėjimus**, kad praneštų naudotojui, kai reikia įsikišti arba atkreipti dėmesį. Tokią sistemą paprastai sudaro **gliukozės jutiklis**, **insulino pompa** ir **valdymo įrenginys**, kuris atlieka skaičiavimus. **AAPS** ir kitose atvirojo kodo sistemose valdymo įrenginys yra telefono programėlė. Daugumoje komercinių sistemų tai yra pačioje pompoje įdiegta programinė įranga, o telefono programėlė daugiausia naudojama duomenims rodyti ir valdyti.
 
-For background on how closed-loop systems developed and how they work, this 2022 review article is a good starting point. Bear in mind it predates most of the systems available today, so it is not a guide to what is currently on the market:
+Norint susipažinti su uždaro ciklo sistemų raida ir veikimu, verta pradėti nuo šio 2022 m. apžvalginio straipsnio. Atminkite, kad jis parašytas prieš pasirodant daugumai šiandien prieinamų sistemų, todėl pagal jį negalima spręsti apie dabartinę rinką:
 
 ![Frontiers](../images/FRONTIERS_Logo_Grey_RGB.png) [Closed-Loop Insulin Delivery Systems: Past, Present, and Future Directions](https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2022.919942/full) (Templer, _Frontiers in Endocrinology_, 2022).
 
-Vadinamosios „dviejų hormonų“ sistemos kartu su insulinu tiekia gliukagoną. Jų tikslas – išvengti sunkių hipoglikemijų ir dar tiksliau valdyti gliukozės kiekį kraujyje. Pirmoji tokio tipo sistema patvirtinta Europoje, bet ji tiekiama tik per tyrimus ir projektus, o kitos dar kuriamos. None is on general sale yet.
+Vadinamosios „dviejų hormonų“ sistemos kartu su insulinu tiekia gliukagoną. Jų tikslas – išvengti sunkių hipoglikemijų ir dar tiksliau valdyti gliukozės kiekį kraujyje. Pirmoji tokio tipo sistema patvirtinta Europoje, bet ji tiekiama tik per tyrimus ir projektus, o kitos dar kuriamos. Kol kas nė viena iš jų nėra plačiai parduodama.
 
-Dirbtinę kasą galima įsivaizduoti kaip [„jūsų diabeto autopilotą“](https://www.artificialpancreasbook.com/). What does that mean?
+Dirbtinę kasą galima įsivaizduoti kaip [„jūsų diabeto autopilotą“](https://www.artificialpancreasbook.com/). Ką tai reiškia?
 
-In an aircraft, an autopilot does not do the complete job of the human pilot, the pilot cannot sleep through the entire flight. The autopilot aids the work of the pilot. It relieves them of the burden of constantly having to manage the aircraft, allowing the pilot to concentrate on wider monitoring. Autopilotas gauna signalus iš įvairių jutiklių, kompiuteris įvertina duomenis kartu su piloto nurodymais, tada atlieka reikalingus pakeitimus ir perspėja pilotą apie bet kokias problemas. Pilotui nebereikia nuolat priimti sprendimų. Šią analogiją galima pritaikyti ir **AAPS**.
+Lėktuve autopilotas neatlieka viso piloto darbo – pilotas negali miegoti viso skrydžio metu. Autopilotas padeda pilotui dirbti. Taip pilotui nebereikia nuolat valdyti lėktuvo ir jis gali daugiau dėmesio skirti bendrai skrydžio stebėsenai. Autopilotas gauna signalus iš įvairių jutiklių, kompiuteris įvertina duomenis kartu su piloto nurodymais, tada atlieka reikalingus pakeitimus ir perspėja pilotą apie bet kokias problemas. Pilotui nebereikia nuolat priimti sprendimų. Šią analogiją galima pritaikyti ir **AAPS**.
 
 ![image](../images/autopilot.png)
 
 (Introduction-what-does-hybrid-closed-loop-mean)=
-## What does hybrid closed loop mean?
+## Ką reiškia hibridinis uždaras ciklas?
 
 Geriausias sprendimas 1 tipo diabetui būtų „funkcinis išgydymas“ (tikriausiai kasos ląstelių implantas, apsaugotas nuo imuninės sistemos). Kol 1 tipo diabetu sergančiųjų (T1D) bendruomenė to laukia, „visiškai uždaro ciklo“ dirbtinė kasa tikriausiai yra kitas geriausias sprendimas. Tai technologinė sistema, kuriai nereikia jokių naudotojo veiksmų (pvz., suleisti bolusą valgant ar pranešti apie fizinį krūvį) ir kuri gerai reguliuoja gliukozės kiekį kraujyje. Beveik kiekviena kasdien naudojama sistema yra „hibridinis“ uždaras ciklas, nes ji derina automatines technologijas ir naudotojo veiksmus. Pirmosios visiškai uždaro ciklo sistemos Europoje patvirtintos 2026 m., bet kol kas nė viena nėra plačiai prieinama.
 
-## How and why did looping start?
+## Kaip ir kodėl pradėtas taikyti uždaras ciklas?
 
-The development of commercial technology for people with type 1 diabetes (T1D) is very slow. In 2013 the T1D community founded the #WeAreNotWaiting movement. Jie patys sukūrė sistemas iš esamų patvirtintų technologijų (insulino pompų ir jutiklių), kad pagerintų gliukozės kontrolę, saugumą ir gyvenimo kokybę. Jos vadinamos OS-AID (Open-Source Automated Insulin Delivery – atvirojo kodo automatinio insulino tiekimo) sistemomis (anksčiau – DIY, „pasidaryk pats“ sistemos), nes jų oficialiai nėra patvirtinusios sveikatos institucijos (FDA, NHS ir kt.). Yra keturios pagrindinės OS-AID sistemos: [OpenAPS](https://openaps.org/what-is-openaps/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) ir [Trio](https://triodocs.org).
+Komercinių technologijų žmonėms, sergantiems 1 tipo diabetu (T1D), kūrimas vyksta labai lėtai. 2013 m. T1D bendruomenė įkūrė judėjimą #WeAreNotWaiting. Jie patys sukūrė sistemas iš esamų patvirtintų technologijų (insulino pompų ir jutiklių), kad pagerintų gliukozės kontrolę, saugumą ir gyvenimo kokybę. Jos vadinamos OS-AID (Open-Source Automated Insulin Delivery – atvirojo kodo automatinio insulino tiekimo) sistemomis (anksčiau – DIY, „pasidaryk pats“ sistemos), nes jų oficialiai nėra patvirtinusios sveikatos institucijos (FDA, NHS ir kt.). Yra keturios pagrindinės OS-AID sistemos: [OpenAPS](https://openaps.org/what-is-openaps/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) ir [Trio](https://triodocs.org).
 
 Puikus būdas suprasti OS-AID ciklo pagrindus – perskaityti Danos Lewis knygą „Automated Insulin Delivery“. Ją galite nemokamai perskaityti [čia](https://www.artificialpancreasbook.com/) (arba nusipirkti spausdintą knygą). Jei norite daugiau sužinoti apie [OpenAPS](https://openaps.org/what-is-openaps/), iš kurios išsivystė **AAPS**, puikus šaltinis yra [OpenAPS svetainė](https://openaps.org/what-is-openaps/).
 
-Several commercial hybrid closed loop systems have also been launched. Jos labai skiriasi nuo OS-AID sistemų, daugiausia todėl, kad daugelis jų turi „besimokantį algoritmą“, kuris koreguoja tiekiamo insulino kiekį pagal jūsų ankstesnių dienų insulino poreikį. Many people in the OS-AID community have already tried out commercial systems and compared them with their OS-AID system. Daugiau apie tai, kaip skirtingos sistemos skiriasi viena nuo kitos, galite sužinoti paklausę šioms sistemoms skirtose Facebook grupėse, [AAPS Facebook grupėje](https://www.facebook.com/groups/AndroidAPSUsers/) arba [Discord](https://discord.com/invite/4fQUWHZ4Mw).
+Taip pat pasirodė kelios komercinės hibridinio uždaro ciklo sistemos. Jos labai skiriasi nuo OS-AID sistemų, daugiausia todėl, kad daugelis jų turi „besimokantį algoritmą“, kuris koreguoja tiekiamo insulino kiekį pagal jūsų ankstesnių dienų insulino poreikį. Daugelis OS-AID bendruomenės narių jau išbandė komercines sistemas ir palygino jas su savo OS-AID sistema. Daugiau apie tai, kaip skirtingos sistemos skiriasi viena nuo kitos, galite sužinoti paklausę šioms sistemoms skirtose Facebook grupėse, [AAPS Facebook grupėje](https://www.facebook.com/groups/AndroidAPSUsers/) arba [Discord](https://discord.com/invite/4fQUWHZ4Mw).
 
-## What is Android APS (AAPS)?
+## Kas yra Android APS (AAPS)?
 
 ![image](../images/basic-outline-of-AAPS.png)
 
-**Figure 1**. Basic outline of the Android APS (Artificial Pancreas System), AAPS.
+**1 pav**. Pagrindinė AAPS („Android APS“, dirbtinės kasos sistemos) schema.
 
 Android APS (**AAPS**) yra hibridinio uždaro ciklo sistema, arba dirbtinės kasos sistema (APS). Insulino dozes ji apskaičiuoja naudodama patikrintus [OpenAPS](https://openaps.org/) algoritmus (taisyklių rinkinį), kuriuos sukūrė #WeAreNotWaiting T1D bendruomenė.
 
-Kadangi OpenAPS suderinama tik su kai kuriomis senesnėmis insulino pompomis, **AAPS** (kurią galima naudoti su daugiau insulino pompų) pirmą kartą buvo sukurta 2016 m. vienam šeimos nariui, sergančiam 1 tipo diabetu. Nuo tų pirmųjų dienų **AAPS** nuolat kuria ir tobulina savanorių programuotojų ir kitų entuziastų komanda, susijusi su 1 tipo diabeto pasauliu. Today, **AAPS** is used by many thousands of people worldwide. Tai labai lanksčiai pritaikoma ir universali sistema, o kadangi ji yra atvirojo kodo, ji lengvai suderinama su daugeliu kitų atvirojo kodo diabeto programų ir platformų. Pagrindinės dabartinės **AAPS** sistemos sudedamosios dalys parodytos aukščiau esančiame **1 paveiksle**.
+Kadangi OpenAPS suderinama tik su kai kuriomis senesnėmis insulino pompomis, **AAPS** (kurią galima naudoti su daugiau insulino pompų) pirmą kartą buvo sukurta 2016 m. vienam šeimos nariui, sergančiam 1 tipo diabetu. Nuo tų pirmųjų dienų **AAPS** nuolat kuria ir tobulina savanorių programuotojų ir kitų entuziastų komanda, susijusi su 1 tipo diabeto pasauliu. Šiandien **AAPS** visame pasaulyje naudoja tūkstančiai žmonių. Tai labai lanksčiai pritaikoma ir universali sistema, o kadangi ji yra atvirojo kodo, ji lengvai suderinama su daugeliu kitų atvirojo kodo diabeto programų ir platformų. Pagrindinės dabartinės **AAPS** sistemos sudedamosios dalys parodytos aukščiau esančiame **1 paveiksle**.
 
 
 
-## What are the basic components of AAPS?
+## Kokios pagrindinės AAPS sudedamosios dalys?
 
-AAPS „smegenys“ yra **programėlė**, kurią susikuriate patys. There are detailed step-by-step instructions for this. Tada **AAPS programėlę** įdiegiate [suderinamame](../Getting-Started/Phones.md) **Android telefone** (**1**). A number of users prefer their loop on a separate phone to their main phone. So, you don’t necessarily have to be using an Android phone for everything else in your life, just for running your AAPS loop.
+AAPS „smegenys“ yra **programėlė**, kurią susikuriate patys. Tam pateiktos išsamios nuoseklios instrukcijos. Tada **AAPS programėlę** įdiegiate [suderinamame](../Getting-Started/Phones.md) **Android telefone** (**1**). Kai kurie naudotojai uždaro ciklo sistemai renkasi atskirą telefoną. Todėl kasdieniame gyvenime neprivalote viskam naudoti Android telefono – jo reikia tik AAPS uždaro ciklo sistemai.
 
 Be **AAPS**, **Android telefone** taip pat reikės įdiegti dar vieną programėlę. Ši [papildoma programėlė](../Getting-Started/CompatiblesCgms.md) per Bluetooth gauna gliukozės duomenis iš jutiklio (**2**) ir telefono viduje perduoda juos **AAPS programėlei**.
 
 **AAPS programėlė** naudoja OpenAPS sprendimų priėmimo procesą (**algoritmą**). Pradedantieji naudoja pagrindinį **oref0** algoritmą, bet įgiję daugiau patirties su AAPS galite pereiti prie naujesnio **oref1** algoritmo. Kurį algoritmą naudoti (oref0 ar oref1), priklauso nuo to, kuris geriau tinka jūsų situacijai.  Abiem atvejais algoritmas atsižvelgia į daug veiksnių ir greitai atlieka skaičiavimus kaskart, kai iš jutiklio gaunamas naujas rodmuo. Tada algoritmas per Bluetooth siunčia insulino pompai (**3**) nurodymus, kiek insulino tiekti. Visą informaciją per mobiliuosius duomenis arba Wi-Fi galima siųsti į internetą (**4**). Jei norite, šiais duomenimis taip pat galima dalytis su sekėjais ir (arba) juos rinkti analizei. Jei norite, su telefonu taip pat galite susieti [išmanųjį laikrodį](../Getting-Started/Watches.md) (**5**), kad vienu žvilgsniu matytumėte savo duomenis, o kai kuriais laikrodžiais – siųstumėte pagrindines komandas į **AAPS**.
 
-## What are the advantages of the AAPS system?
+## Kokie AAPS sistemos privalumai?
 
 **AAPS** naudojamas OpenAPS algoritmas valdo gliukozės kiekį kraujyje be naudotojo veiksmų, pagal naudotojo nustatytus parametrus (svarbiausi iš jų – valandinė bazė, jautrumo insulinui faktorius, insulino ir angliavandenių santykis, insulino veikimo trukmė ir kt.), ir kas 5 minutes reaguoja į naujus jutiklio duomenis.
 
@@ -83,7 +83,7 @@ Jei skirsite tam laiko, **AAPS** gali padėti:
 
 Galiausiai **AAPS** gali suteikti žmonėms galių geriau valdyti savo diabetą, todėl gliukozės kiekis kraujyje būna stabilesnis, o ilgalaikė sveikata – geresnė.
 
-### Specific advantages include:
+### Konkretūs privalumai:
 
 #### 1) Įdiegtas saugumas
 Jei norite paskaityti apie algoritmų, vadinamų oref0 ir oref1, saugumo funkcijas, [spauskite čia](https://openaps.org/reference-design/). Naudotojas pats valdo savo saugumo apribojimus.
@@ -94,7 +94,7 @@ Jei norite paskaityti apie algoritmų, vadinamų oref0 ir oref1, saugumo funkcij
 
 #### 3) Labai plačiai pritaikoma, su plačiais parametrais
 
-Naudotojai gali lengvai pridėti ar pašalinti modulius ar funkcijas, o **AAPS** galima naudoti ir atviro, ir uždaro ciklo režimu. Here are some examples of the possibilities with the **AAPS** system:
+Naudotojai gali lengvai pridėti ar pašalinti modulius ar funkcijas, o **AAPS** galima naudoti ir atviro, ir uždaro ciklo režimu. Štai keletas **AAPS** sistemos galimybių pavyzdžių:
 
  a) Galimybė 30 min. prieš valgį nustatyti žemesnį **KG** tikslą; tikslą galima nustatyti net iki 72 mg/dl (4,0 mmol/l).
 
@@ -106,9 +106,9 @@ Naudotojai gali lengvai pridėti ar pašalinti modulius ar funkcijas, o **AAPS**
 
  e) **AAPS** leidžia nustatyti skirtingus profilius skirtingoms situacijoms ir lengvai tarp jų perjungti. Pavyzdžiui, funkcijas, kurios padeda algoritmui greičiau sumažinti padidėjusią KG (pvz., supermikrobolusai („**SMB**“) ir nedeklaruotas maistas („**NDM**“)), galima nustatyti taip, kad jos veiktų tik dieną, jei nerimaujate dėl naktinių hipoglikemijų.
 
-Tai tik pavyzdžiai. Visos funkcijos suteikia didelį lankstumą kasdieniame gyvenime, įskaitant sportą, ligą, hormonų ciklus _ir kt._ Ultimately, it is for the user to decide how to use this flexibility, and there is no one-size-fits-all automation for this.
+Tai tik pavyzdžiai. Visos funkcijos suteikia didelį lankstumą kasdieniame gyvenime, įskaitant sportą, ligą, hormonų ciklus _ir kt._ Galiausiai pats naudotojas sprendžia, kaip pasinaudoti šiuo lankstumu: vieno visiems tinkamo automatizavimo nėra.
 
-#### 4) Remote monitoring
+#### 4) Nuotolinis stebėjimas
 Yra keli galimi stebėjimo kanalai (Sugarmate, Dexcom Follow, xDrip, Android Auto _ir kt._). Jie naudingi tėvams, globėjams ir suaugusiesiems tam tikrose situacijose (miegant, vairuojant), kai reikia pritaikomų perspėjimų. Kai kuriose programėlėse (xDrip) aliarmus galima visiškai išjungti. Tai labai patogu, kai naujas jutiklis dar „įsigeria“ ar nusistovi ir dar nenorite su juo naudoti ciklo.
 
 #### 5) Nuotolinis valdymas
@@ -117,94 +117,94 @@ Svarbus **AAPS** pranašumas prieš komercines sistemas – sekėjai gali siųst
 Nuotolinio valdymo funkcijos gali būti labai naudingos, pavyzdžiui, žaidimų aikštelėje, kai norite iš savo telefono suleisti išankstinį bolusą užkandžiui, o jūsų vaikas užsiėmęs žaidimu. Sistemą taip pat galima stebėti išmaniuoju laikrodžiu (_pvz._, Garmin) arba siųsti iš jo pagrindines komandas (_pvz._, Wear OS laikrodžiu, tokiu kaip Samsung Galaxy Watch).
 
 #### 6) Jokių komercinių apribojimų dėl atvirų programų sąsajų
-Be atvirojo kodo požiūrio, kuris leidžia bet kada peržiūrėti **AAPS** išeities kodą, bendras atvirų programavimo sąsajų principas suteikia galimybę ir kitiems kūrėjams prisidėti naujomis idėjomis. **AAPS** glaudžiai integruota su Nightscout. This accelerates development and allows users to add on features to make life with diabetes even more convenient. Geri tokių integracijų pavyzdžiai yra [Nightscout](https://nightscout.github.io/), [Nightscout Reporter](https://nightscout-reporter.zreptil.de/), xDrip, [M5 stack](https://github.com/mlukasek/M5_NightscoutMon/wiki) ir kt. There is ongoing dialogue between open-source developers and those developing commercial systems. Daugelį OS-AID naujovių palaipsniui perima komercinės sistemos, kuriose kūrimas suprantamai vyksta lėčiau, iš dalies todėl, kad skirtingų įmonių sistemų (pompų, programėlių, jutiklių _ir kt._) sąsajas reikia kruopščiai suderinti ir licencijuoti. Tai taip pat gali lėtinti naujoves, kurios patogios pacientui (arba nedidelei pacientų grupei su labai specifiniais poreikiais), bet neduoda didesnio pelno.
+Be atvirojo kodo požiūrio, kuris leidžia bet kada peržiūrėti **AAPS** išeities kodą, bendras atvirų programavimo sąsajų principas suteikia galimybę ir kitiems kūrėjams prisidėti naujomis idėjomis. **AAPS** glaudžiai integruota su Nightscout. Tai spartina kūrimą ir leidžia naudotojams pridėti funkcijų, dėl kurių gyventi sergant diabetu tampa patogiau. Geri tokių integracijų pavyzdžiai yra [Nightscout](https://nightscout.github.io/), [Nightscout Reporter](https://nightscout-reporter.zreptil.de/), xDrip, [M5 stack](https://github.com/mlukasek/M5_NightscoutMon/wiki) ir kt. Atvirojo kodo kūrėjai nuolat bendrauja su komercinių sistemų kūrėjais. Daugelį OS-AID naujovių palaipsniui perima komercinės sistemos, kuriose kūrimas suprantamai vyksta lėčiau, iš dalies todėl, kad skirtingų įmonių sistemų (pompų, programėlių, jutiklių _ir kt._) sąsajas reikia kruopščiai suderinti ir licencijuoti. Tai taip pat gali lėtinti naujoves, kurios patogios pacientui (arba nedidelei pacientų grupei su labai specifiniais poreikiais), bet neduoda didesnio pelno.
 
 #### 7) Išsami programėlės sąsaja
 Su **AAPS** lengva sekti, pavyzdžiui: insulino kiekį pompoje, kaniulės amžių, jutiklio amžių, pompos baterijos amžių, aktyvų insuliną organizme _ir kt._ Daug veiksmų galima atlikti **AAPS** programėlėje (užpildyti pompą, atjungti pompą _ir kt._), o ne pačioje pompoje, todėl pompa gali likti jūsų kišenėje ar ant diržo (arba žmogaus, kuriuo rūpinatės).
 
-#### 8) Accessibility and affordability
-**AAPS** suteikia žmonėms, kurie šiuo metu negali patys susimokėti arba neturi finansavimo ar draudimo, prieigą prie hibridinio uždaro ciklo sistemos, kuri savo koncepcija keleriais metais lenkia komercines sistemas. Šiuo metu norint paruošti **AAPS**, reikia ataskaitų serverio (Nightscout arba Tidepool), nors kasdieniam **AAPS** ciklo veikimui jis nebūtinas. Many people continue to use Nightscout for collecting their data, and for remote monitoring. Nors pati **AAPS** yra nemokama, Nightscout paruošimas vienoje iš įvairių platformų gali kainuoti (0–12 €). Tai priklauso nuo to, kokio lygio pagalbos norite (žr. palyginimo lentelę), ir nuo to, ar Nightscout norite naudoti ir po paruošimo. **AAPS** veikia su daugeliu nebrangių (nuo maždaug 150 €) [Android telefonų](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true). Yra versijų skirtingoms vietovėms ir kalboms, be to, AAPS gali naudoti ir [neregiai](#accessibility-for-users-aaps-who-are-partially-or-completely-blind).
+#### 8) Prieinamumas ir įperkamumas
+**AAPS** suteikia žmonėms, kurie šiuo metu negali patys susimokėti arba neturi finansavimo ar draudimo, prieigą prie hibridinio uždaro ciklo sistemos, kuri savo koncepcija keleriais metais lenkia komercines sistemas. Šiuo metu norint paruošti **AAPS**, reikia ataskaitų serverio (Nightscout arba Tidepool), nors kasdieniam **AAPS** ciklo veikimui jis nebūtinas. Daugelis žmonių ir toliau naudoja Nightscout duomenims rinkti bei nuotolinei stebėsenai. Nors pati **AAPS** yra nemokama, Nightscout paruošimas vienoje iš įvairių platformų gali kainuoti (0–12 €). Tai priklauso nuo to, kokio lygio pagalbos norite (žr. palyginimo lentelę), ir nuo to, ar Nightscout norite naudoti ir po paruošimo. **AAPS** veikia su daugeliu nebrangių (nuo maždaug 150 €) [Android telefonų](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true). Yra versijų skirtingoms vietovėms ir kalboms, be to, AAPS gali naudoti ir [neregiai](#accessibility-for-users-aaps-who-are-partially-or-completely-blind).
 
-#### 9) Support
+#### 9) Pagalba
 Nė viena automatinio insulino tiekimo sistema nėra tobula. Komercinės ir atvirojo kodo sistemos turi daug bendrų ryšio trikdžių ir laikinų įrangos gedimų. Visame pasaulyje per Facebook, Discord ir GitHub pagalbą teikia AAPS naudotojų bendruomenė, kurios nariai sukūrė, tobulino ir šiuo metu naudoja **AAPS**. Komercinėms APS sistemoms taip pat yra Facebook pagalbos grupių ir klinikų ar gamintojų pagalba. Verta pasikalbėti su šių sistemų naudotojais ar buvusiais naudotojais apie dažnus trikdžius, mokymo programos kokybę ir teikiamos nuolatinės pagalbos lygį.
 
 #### 10) Nuspėjamumas, skaidrumas ir saugumas
-**AAPS** yra skaidri, logiška ir nuspėjama, todėl gali būti lengviau suprasti, kada nustatymas neteisingas, ir jį atitinkamai pakoreguoti. Galite tiksliai matyti, ką sistema daro, kodėl ji tai daro, ir nustatyti jos veikimo ribas. Taip valdymas (ir atsakomybė) atsiduria jūsų rankose. This can provide the user with confidence, and a sounder sleep.
+**AAPS** yra skaidri, logiška ir nuspėjama, todėl gali būti lengviau suprasti, kada nustatymas neteisingas, ir jį atitinkamai pakoreguoti. Galite tiksliai matyti, ką sistema daro, kodėl ji tai daro, ir nustatyti jos veikimo ribas. Taip valdymas (ir atsakomybė) atsiduria jūsų rankose. Tai gali suteikti naudotojui daugiau pasitikėjimo ir padėti ramiau miegoti.
 
 #### 11) Prieiga prie pažangių funkcijų kūrimo (dev) versijose, įskaitant visiškai uždarą ciklą
-Ši **AAPS** dokumentacija skirta pagrindinei **AAPS** **„master“** atšakai. However, research and development is going on all the time. Patyrę naudotojai gali norėti išbandyti eksperimentines funkcijas **kūrimo (dev)** atšakoje. Kūrimo naujovės skirtos visiškai uždaro ciklo strategijoms (kad nereikėtų leisti boluso valgant _ir kt._) ir apskritai siekia, kad gyvenimas su 1 tipo diabetu būtų kuo patogesnis.
+Ši **AAPS** dokumentacija skirta pagrindinei **AAPS** **„master“** atšakai. Tačiau tyrimai ir plėtra vyksta nuolat. Patyrę naudotojai gali norėti išbandyti eksperimentines funkcijas **kūrimo (dev)** atšakoje. Kūrimo naujovės skirtos visiškai uždaro ciklo strategijoms (kad nereikėtų leisti boluso valgant _ir kt._) ir apskritai siekia, kad gyvenimas su 1 tipo diabetu būtų kuo patogesnis.
 
-#### 12) Ability to contribute yourself to further improvements
-Type 1 diabetes can be highly frustrating and isolating. Having control over your own diabetes tech, with the possibility to “pay it forward” as soon as you are making progress by helping others on their journey can be really rewarding. You can educate yourself, discover the roadblocks and look for, and even contribute, to new developments and the documentation. There will be others in the community with the same quest that you can bounce ideas off and work with. This is the essence of #WeAreNotWaiting.
+#### 12) Galimybė patiems prisidėti prie tolesnių patobulinimų
+Gyvenimas su 1 tipo diabetu gali būti labai varginantis ir vienišas. Galimybė patiems valdyti savo diabeto technologijas ir, vos pradėjus daryti pažangą, padėti kitiems jų kelyje gali būti labai prasminga. Galite mokytis, atrasti kliūtis, domėtis naujovėmis bei dokumentacija ar net prisidėti prie jų kūrimo. Bendruomenėje rasite kitų žmonių, siekiančių to paties, su kuriais galėsite pasitarti ir bendradarbiauti. Tokia yra #WeAreNotWaiting esmė.
 
-## How does AAPS compare to MDI and open looping?
+## Kaip AAPS palyginti su daugkartinėmis kasdienėmis injekcijomis (MDI) ir atviru ciklu?
 
-Daugkartinės kasdienės injekcijos (MDI, (a) toliau esančiame **2 paveiksle**) paprastai reiškia, kad kartą per dieną leidžiamas ilgai veikiantis insulinas (_pvz._, Tresiba), o valgant ar korekcijai – greičiau veikiantis insulinas (_pvz._, Novorapid, Fiasp). Gydant pompa be ciklo (b), pompa tiekia greitai veikiančio insulino valandinę bazę iš anksto užprogramuotu greičiu, o valgant ar korekcijai bolusai suleidžiami pompa. Ciklo sistemos esmė ta, kad ciklo programėlė naudoja jutiklio gliukozės duomenis ir nurodo pompai sustabdyti insulino tiekimą, kai prognozuoja, kad gliukozė krinta per žemai, ir suleisti papildomo insulino, kai gliukozė kyla ir prognozuojama, kad bus per aukšta (c). Although this figure is oversimplified compared to real-life, it aims to demonstrate the key differences of the approaches. Labai gerą gliukozės kontrolę galima pasiekti bet kuriuo iš šių trijų būdų.
+Daugkartinės kasdienės injekcijos (MDI, (a) toliau esančiame **2 paveiksle**) paprastai reiškia, kad kartą per dieną leidžiamas ilgai veikiantis insulinas (_pvz._, Tresiba), o valgant ar korekcijai – greičiau veikiantis insulinas (_pvz._, Novorapid, Fiasp). Gydant pompa be ciklo (b), pompa tiekia greitai veikiančio insulino valandinę bazę iš anksto užprogramuotu greičiu, o valgant ar korekcijai bolusai suleidžiami pompa. Ciklo sistemos esmė ta, kad ciklo programėlė naudoja jutiklio gliukozės duomenis ir nurodo pompai sustabdyti insulino tiekimą, kai prognozuoja, kad gliukozė krinta per žemai, ir suleisti papildomo insulino, kai gliukozė kyla ir prognozuojama, kad bus per aukšta (c). Nors šis paveikslas supaprastintas, palyginti su tikrove, juo siekiama parodyti pagrindinius šių metodų skirtumus. Labai gerą gliukozės kontrolę galima pasiekti bet kuriuo iš šių trijų būdų.
 
 ![21-06-23 AAPS glucose MDI etc](../images/basic-overview-mdi-open-and-closed-loop.png)
 
 
-**Figure 2**. Pagrindinė (a) MDI, (b) gydymo pompa atviru ciklu ir (c) gydymo pompa hibridiniu uždaru ciklu apžvalga.
+**2 pav**. Pagrindinė (a) MDI, (b) gydymo pompa atviru ciklu ir (c) gydymo pompa hibridiniu uždaru ciklu apžvalga.
 
-## How does AAPS compare to other looping systems?
+## Kaip AAPS palyginti su kitomis uždaro ciklo sistemomis?
 
-2023 m. birželio 25 d. buvo keturios pagrindinės atvirojo kodo uždaro ciklo sistemos: [OpenAPS](https://openaps.readthedocs.io/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) ir [Trio](https://triodocs.org) (anksčiau FreeAPS X). The features of the different systems are shown in the table below:
+2023 m. birželio 25 d. buvo keturios pagrindinės atvirojo kodo uždaro ciklo sistemos: [OpenAPS](https://openaps.readthedocs.io/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) ir [Trio](https://triodocs.org) (anksčiau FreeAPS X). Skirtingų sistemų ypatybės pateiktos toliau esančioje lentelėje:
 
 
-| Device type | Pavadinimas                                                                     | [AAPS](https://wiki.aaps.app)             | [Ciklas](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)              |
-| ----------- | ------------------------------------------------------------------------------- | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------------- | ----------------------------------------- |
-| Phone       | Android                                                                         | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| Phone       | iPhone                                                                          | ![unavailable](../images/unavailable.png) | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| Rig         | tiny computer (1)                                                               | ![unavailable](../images/unavailable.png) | ![unavailable](../images/unavailable.png)     | ![available](../images/available.png)                 | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Dana I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                             | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Dana RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)                            | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)                              | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Omnipod (Dash)](../CompatiblePumps/OmnipodDASH.md)                             | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Omnipod (Eros)](../CompatiblePumps/OmnipodEros.md)                             | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Diaconn G8](../CompatiblePumps/DiaconnG8.md)                                   | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [EOPatch 2](../CompatiblePumps/EOPatch2.md)                                     | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Medtrum TouchCare Nano 200U](../CompatiblePumps/MedtrumNano.md)                | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Medtrum TouchCare 300U](../CompatiblePumps/MedtrumNano.md)                     | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Roche Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)                    | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Roche Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)                   | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Senesnės Medtronic](../CompatiblePumps/MedtronicPump.md)                       | ![available](../images/available.png)     | ![available](../images/available.png)         | ![available](../images/available.png)                 | ![available](../images/available.png)     |
-| PUMP        | [Equil 5.3](../CompatiblePumps/Equil5.3.md)                                     | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [CareLevo](../CompatiblePumps/CareLevo.md)                                      | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)                               | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| NGJ         | [Dexcom G7/One+/Stelo](../CompatibleCgms/DexcomG7.md)                           | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| NGJ         | [Dexcom One](../CompatibleCgms/DexcomG6.md)                                     | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| NGJ         | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                      | ![available](../images/available.png)     | ![available](../images/available.png)         | ![available](../images/available.png)                 | ![available](../images/available.png)     |
-| NGJ         | [Libre 3/3+](../CompatibleCgms/Libre3.md)                                       | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| NGJ         | [Libre 2/2+](../CompatibleCgms/Libre2.md)                                       | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| NGJ         | [Libre 1](../CompatibleCgms/Libre1.md)                                          | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| NGJ         | [Eversense](../CompatibleCgms/Eversense.md)                                     | ![available](../images/available.png)     | ![available](../images/available.png)         | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| NGJ         | [MM640g/MM630g](../CompatibleCgms/MM640g.md)                                    | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| NGJ         | [PocTech](../CompatibleCgms/PocTech.md)                                         | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| NGJ         | [Ottai](../CompatibleCgms/OttaiM8.md)                                           | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| NGJ         | [Syai Tag](../CompatibleCgms/SyaiTagX1.md)                                      | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)     | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| NGJ         | [Nightscout kaip glikemijos šaltinis](../CompatibleCgms/CgmNightscoutUpload.md) | ![available](../images/available.png)     | ![available](../images/available.png)         | ![available](../images/available.png)                 | ![available](../images/available.png)     |
+| Įrenginio tipas | Pavadinimas                                                                     | [AAPS](https://wiki.aaps.app)             | [Ciklas](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)              |
+| --------------- | ------------------------------------------------------------------------------- | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------------- | ----------------------------------------- |
+| Phone           | Android                                                                         | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| Phone           | iPhone                                                                          | ![neprieinama](../images/unavailable.png) | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| Rig             | mažas kompiuteris (1)                                                           | ![neprieinama](../images/unavailable.png) | ![neprieinama](../images/unavailable.png)     | ![prieinama](../images/available.png)                 | ![neprieinama](../images/unavailable.png) |
+| PUMP            | [Dana I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                             | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| PUMP            | [Dana RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)                            | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| PUMP            | [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)                              | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| PUMP            | [Omnipod (Dash)](../CompatiblePumps/OmnipodDASH.md)                             | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| PUMP            | [Omnipod (Eros)](../CompatiblePumps/OmnipodEros.md)                             | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| PUMP            | [Diaconn G8](../CompatiblePumps/DiaconnG8.md)                                   | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| PUMP            | [EOPatch 2](../CompatiblePumps/EOPatch2.md)                                     | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| PUMP            | [Medtrum TouchCare Nano 200U](../CompatiblePumps/MedtrumNano.md)                | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| PUMP            | [Medtrum TouchCare 300U](../CompatiblePumps/MedtrumNano.md)                     | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| PUMP            | [Roche Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)                    | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| PUMP            | [Roche Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)                   | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| PUMP            | [Senesnės Medtronic](../CompatiblePumps/MedtronicPump.md)                       | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![prieinama](../images/available.png)                 | ![prieinama](../images/available.png)     |
+| PUMP            | [Equil 5.3](../CompatiblePumps/Equil5.3.md)                                     | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| PUMP            | [CareLevo](../CompatiblePumps/CareLevo.md)                                      | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| PUMP            | [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)                               | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| NGJ             | [Dexcom G7/One+/Stelo](../CompatibleCgms/DexcomG7.md)                           | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| NGJ             | [Dexcom One](../CompatibleCgms/DexcomG6.md)                                     | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| NGJ             | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                      | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![prieinama](../images/available.png)                 | ![prieinama](../images/available.png)     |
+| NGJ             | [Libre 3/3+](../CompatibleCgms/Libre3.md)                                       | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| NGJ             | [Libre 2/2+](../CompatibleCgms/Libre2.md)                                       | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| NGJ             | [Libre 1](../CompatibleCgms/Libre1.md)                                          | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| NGJ             | [Eversense](../CompatibleCgms/Eversense.md)                                     | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| NGJ             | [MM640g/MM630g](../CompatibleCgms/MM640g.md)                                    | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| NGJ             | [PocTech](../CompatibleCgms/PocTech.md)                                         | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| NGJ             | [Ottai](../CompatibleCgms/OttaiM8.md)                                           | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| NGJ             | [Syai Tag](../CompatibleCgms/SyaiTagX1.md)                                      | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| NGJ             | [Nightscout kaip glikemijos šaltinis](../CompatibleCgms/CgmNightscoutUpload.md) | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![prieinama](../images/available.png)                 | ![prieinama](../images/available.png)     |
 
-_Table notes:_
-1. **Rig** – tai mažas kompiuteris be ekrano, kurį nešiojatės su savimi. Vienas palaikomas įrenginių tipas yra Intel Edison + Explorer Board, kitas – Raspberry Pi + Explorer HAT arba Adafruit RFM69HCW Bonnet. Pirmosios APS sistemos buvo paremtos tokia sąranka, nes mobilieji telefonai negalėjo vykdyti reikalingų algoritmų. Use of these systems has declined, as the setup on mobile phones has become easier, and phones have a display included. Intel has also stopped selling the Intel Edison. Puikūs OpenAPS algoritmai **oref0** ir **oref1** dabar įtraukti į AAPS ir Trio.
+_Lentelės pastabos:_
+1. **Rig** – tai mažas kompiuteris be ekrano, kurį nešiojatės su savimi. Vienas palaikomas įrenginių tipas yra Intel Edison + Explorer Board, kitas – Raspberry Pi + Explorer HAT arba Adafruit RFM69HCW Bonnet. Pirmosios APS sistemos buvo paremtos tokia sąranka, nes mobilieji telefonai negalėjo vykdyti reikalingų algoritmų. Šios sistemos naudojamos rečiau, nes mobiliuosius telefonus tapo lengviau paruošti, be to, jie turi ekraną. „Intel“ taip pat nustojo pardavinėti „Intel Edison“. Puikūs OpenAPS algoritmai **oref0** ir **oref1** dabar įtraukti į AAPS ir Trio.
 
 
 Tarptautinį recenzuotą bendro sutarimo pareiškimą su praktiniais patarimais apie atvirojo kodo ciklo sistemas parašė sveikatos priežiūros specialistai, ir jis skirtas jiems patiems. Jis paskelbtas pirmaujančiame medicinos žurnale 2022 m.: [_Lancet Diabetes Endocrinol_, 2022; 10: 58–74](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_). Jį tikrai verta perskaityti (taip pat ir jūsų diabeto klinikai). Jame apibendrinti pagrindiniai techniniai skirtumai tarp įvairių atvirojo kodo hibridinio uždaro ciklo sistemų.
 
-It is hard to get a “feel” for any system without using it, or talking to others who are using it, so do reach out to others on Facebook/Discord and ask. Dauguma žmonių mano, kad **AAPS** yra nepaprastai pažangi, palyginti su kitomis hibridinio uždaro ciklo sistemomis (ypač komercinėmis), ir turi labai daug pritaikomų nustatymų ir funkcijų, aptartų aukščiau. Some people can find this a little overwhelming at the beginning, but there is no rush to investigate all the possibilities at once. You can progress as slowly or as fast as you would like, and there is help available at every step of the way.
+Sunku susidaryti įspūdį apie sistemą jos neišbandžius arba nepasikalbėjus su ją naudojančiais žmonėmis. Todėl kreipkitės į kitus per Facebook ar Discord ir paklauskite. Dauguma žmonių mano, kad **AAPS** yra nepaprastai pažangi, palyginti su kitomis hibridinio uždaro ciklo sistemomis (ypač komercinėmis), ir turi labai daug pritaikomų nustatymų ir funkcijų, aptartų aukščiau. Kai kuriems žmonėms iš pradžių šios galimybės gali atrodyti kiek pribloškiančios, bet neskubėkite jų visų išnagrinėti iš karto. Galite judėti pirmyn savo tempu, o pagalbos rasite kiekviename žingsnyje.
 
 
 ## Ar AAPS naudoja dirbtinį intelektą ar kokį nors besimokantį algoritmą?
 
-Dabartinė **AAPS** versija (4.0) neturi jokių mašininio mokymosi algoritmų, kelių parametrų insulino atsako modelių ar dirbtinio intelekto. As such, the system is open and transparent in how it works, and has the ability to be understood not just by experts, but also by clinicians and patients. Tai taip pat reiškia, kad jei jūsų dienotvarkė labai keičiasi (pvz., po įtemptos darbo savaitės prasideda ramios atostogos) ir jums greičiausiai reikės gerokai kitokio insulino kiekio, galite iš karto perjungti **AAPS** į silpnesnį ar stipresnį pritaikytą profilį. „Besimokanti sistema“ šį koregavimą atliks už jus automatiškai, bet insulino tiekimą ji greičiausiai pakoreguos lėčiau.
+Dabartinė **AAPS** versija (4.0) neturi jokių mašininio mokymosi algoritmų, kelių parametrų insulino atsako modelių ar dirbtinio intelekto. Taigi sistemos veikimas yra atviras ir skaidrus. Jį gali suprasti ne tik ekspertai, bet ir sveikatos priežiūros specialistai bei pacientai. Tai taip pat reiškia, kad jei jūsų dienotvarkė labai keičiasi (pvz., po įtemptos darbo savaitės prasideda ramios atostogos) ir jums greičiausiai reikės gerokai kitokio insulino kiekio, galite iš karto perjungti **AAPS** į silpnesnį ar stipresnį pritaikytą profilį. „Besimokanti sistema“ šį koregavimą atliks už jus automatiškai, bet insulino tiekimą ji greičiausiai pakoreguos lėčiau.
 
 (which-system-is-right-for-me-or-my-dependent)=
-## Which system is right for me or someone I am caring for?
+## Kuri sistema tinka man ar žmogui, kuriuo rūpinuosi?
 
-Praktiškai sistemos pasirinkimą dažnai riboja tai, kokią pompą jau turite arba galite gauti iš savo sveikatos priežiūros įstaigos, ir koks jūsų telefonas (Apple ar Android). If you don’t yet have a pump you have the biggest choice of systems. Technology is continually evolving, pumps are being discontinued and new pumps and sensors are being released. Dauguma atvirojo kodo sistemų veikia su pagrindiniais jutikliais (Libre ir Dexcom) arba greitai pritaikomos naujiems jutikliams maždaug per metus po jų pasirodymo (šiek tiek laiko reikia saugumo ir stabilumo bandymams).
+Praktiškai sistemos pasirinkimą dažnai riboja tai, kokią pompą jau turite arba galite gauti iš savo sveikatos priežiūros įstaigos, ir koks jūsų telefonas (Apple ar Android). Jei dar neturite pompos, sistemų pasirinkimas jums plačiausias. Technologijos nuolat tobulėja: vienų pompų gamyba nutraukiama, o naujos pompos ir jutikliai pateikiami rinkai. Dauguma atvirojo kodo sistemų veikia su pagrindiniais jutikliais (Libre ir Dexcom) arba greitai pritaikomos naujiems jutikliams maždaug per metus po jų pasirodymo (šiek tiek laiko reikia saugumo ir stabilumo bandymams).
 
 Dauguma **AAPS** naudotojų praneša apie ilgesnį laiką tikslo intervale, sumažėjusį HbA1c ir geresnę gyvenimo kokybę, nes sistema gali naktį miegant automatiškai koreguoti valandinę bazę. Tai galioja daugumai hibridinio uždaro ciklo sistemų. Kai kurie žmonės renkasi labai paprastą, mažai pritaikomą sistemą (tada jums gali labiau tikti komercinė sistema), o kitus toks kontrolės trūkumas labai erzina (tada jums gali labiau tikti atvirojo kodo sistema). Jei diabetas jums (ar žmogui, kuriuo rūpinatės) diagnozuotas neseniai, dažnas kelias – pirmiausia priprasti prie MDI su gliukozės jutikliu, tada pereiti prie pompos, kurią galima naudoti cikle, ir tada prie **AAPS**. Tačiau kai kurie žmonės (ypač maži vaikai) gali iš karto pradėti nuo pompos.
 
-Svarbu žinoti, kad **AAPS** naudotojas turi pats aktyviai ieškoti ir šalinti problemas, padedamas bendruomenės. This is a very different mindset to that when using a commercial system. Su **AAPS** naudotojas turi daugiau kontrolės, bet ir daugiau atsakomybės, ir turi jaustis su tuo gerai.
+Svarbu žinoti, kad **AAPS** naudotojas turi pats aktyviai ieškoti ir šalinti problemas, padedamas bendruomenės. Tai labai skiriasi nuo požiūrio, būdingo naudojant komercinę sistemą. Su **AAPS** naudotojas turi daugiau kontrolės, bet ir daugiau atsakomybės, ir turi jaustis su tuo gerai.
 
 ## Ar saugu naudoti atvirojo kodo sistemas, tokias kaip AAPS?
 
@@ -234,24 +234,24 @@ Naudokite originalias eksploatacines medžiagas, pavyzdžiui, įvediklius, kaniu
 Nevartokite SGLT-2 inhibitorių (gliflozinų), kai naudojate **AAPS**, nes jie neapskaičiuojamai mažina gliukozės kiekį kraujyje. Derinti šį poveikį su sistema, kuri mažina valandinę bazę, kad padidintų KG, yra pavojinga. Daugiau apie tai rasite pagrindiniame [saugumo skyriuje](#preparing-safety-first).
 
 (introduction-how-can-i-approach-discussing-aaps-with-my-clinical-team)=
-## How can I approach discussing AAPS with my clinical team?
+## Kaip aptarti AAPS su savo gydymo komanda?
 
-Naudotojams patariama pasikalbėti su savo gydytojais apie ketinimą naudoti **AAPS**. Nebijokite atvirai pasikalbėti su savo diabeto komanda, jei ketinate naudoti **AAPS** (ar bet kurį kitą OS-AID ciklą). Transparency and trust between patient and doctor is paramount.
+Naudotojams patariama pasikalbėti su savo gydytojais apie ketinimą naudoti **AAPS**. Nebijokite atvirai pasikalbėti su savo diabeto komanda, jei ketinate naudoti **AAPS** (ar bet kurį kitą OS-AID ciklą). Paciento ir gydytojo tarpusavio atvirumas bei pasitikėjimas yra itin svarbūs.
 
-### Suggested approach:
+### Siūlomas būdas:
 Pradėkite pokalbį su gydytoju ir sužinokite, kiek jis išmano diabeto technologijas, tokias kaip NGJ, pompos, hibridiniai ciklai ir komercinės ciklo sistemos, ir kaip jas vertina. Jūsų gydytojas ar endokrinologas turėtų išmanyti pagrindines technologijas ir norėti su jumis aptarti naujausius jo regione prieinamų komercinių ciklo sistemų pasiekimus.
 
 #### Vietos patirtis
 
 Sužinokite, ką jūsų gydytojai ar endokrinologai mano apie OS-AID ciklą, _palyginti su_ komercinėmis ciklo sistemomis, ir įvertinkite, kiek jie apie tai žino. Ar jie žino **AAPS** ir ar gali pasidalyti naudinga darbo su OS-AID ciklą naudojančiais pacientais patirtimi?
 
-Paklauskite, ar jūsų komanda gydo pacientų, kurie jau naudoja OS-AID ciklą. Dėl pacientų konfidencialumo gydytojai negali perduoti jums kitų pacientų duomenų be to žmogaus sutikimo. Tačiau jei norite, **galite** paprašyti perduoti **jūsų** kontaktus OS-AID ciklą naudojančiam pacientui, jei gydytojas mano, kad jūs galite „sutarti“. Pasakykite, kad būtumėte patenkinti, jei tas pacientas su jumis susisiektų aptarti OS-AID ciklo. Gydytojai neprivalo to daryti, bet kai kurie tai daro mielai, nes supranta, kaip svarbi tarpusavio parama valdant 1 tipo diabetą. You may also find it useful to meet local friendly OS-AID loopers. This is of course up to you, and not entirely necessary.
+Paklauskite, ar jūsų komanda gydo pacientų, kurie jau naudoja OS-AID ciklą. Dėl pacientų konfidencialumo gydytojai negali perduoti jums kitų pacientų duomenų be to žmogaus sutikimo. Tačiau jei norite, **galite** paprašyti perduoti **jūsų** kontaktus OS-AID ciklą naudojančiam pacientui, jei gydytojas mano, kad jūs galite „sutarti“. Pasakykite, kad būtumėte patenkinti, jei tas pacientas su jumis susisiektų aptarti OS-AID ciklo. Gydytojai neprivalo to daryti, bet kai kurie tai daro mielai, nes supranta, kaip svarbi tarpusavio parama valdant 1 tipo diabetą. Jums taip pat gali būti naudinga susitikti su draugiškai nusiteikusiais vietos OS-AID naudotojais. Žinoma, tai priklauso nuo jūsų ir nėra visiškai būtina.
 
 #### Nacionalinė ir tarptautinė patirtis
 
 Jei jaučiate, kad jūsų gydymo komanda nepalaiko jūsų ketinimo naudoti **AAPS**, gali padėti šie argumentai:
 
-a) **AAPS** sistemą sukūrė PATYS pacientai ir jų globėjai. Ji pirmiausia sukurta saugumui, bet taip pat remiasi gilia pacientų patirtimi. There are many thousands of **AAPS** users worldwide. Todėl tikėtina, kad tarp jūsų klinikos pacientų yra ir kitų, naudojančių OS-AID ciklą (nesvarbu, ar klinika apie tai žino, ar ne).
+a) **AAPS** sistemą sukūrė PATYS pacientai ir jų globėjai. Ji pirmiausia sukurta saugumui, bet taip pat remiasi gilia pacientų patirtimi. Visame pasaulyje yra tūkstančiai **AAPS** naudotojų. Todėl tikėtina, kad tarp jūsų klinikos pacientų yra ir kitų, naudojančių OS-AID ciklą (nesvarbu, ar klinika apie tai žino, ar ne).
 
 b) Naujausios recenzuotos gairės, paskelbtos pasaulyje pirmaujančiame medicinos žurnale [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)(_1_), patvirtino, kad OS-AID ciklai yra **saugūs** ir **veiksmingai gerina diabeto kontrolę**, įskaitant laiką tikslo intervale. Pirmaujančiuose žurnaluose, pavyzdžiui, [Nature](https://doi.org/10.1038/d41586-023-02648-9)(_3_), reguliariai pasirodo straipsnių, kuriuose aprašoma OS-AID ciklo bendruomenės pažanga.
 
@@ -263,7 +263,7 @@ e) Gydytojo vizitų metu galėsite pateikti **ir NGJ, ir insulino tiekimo ciklu 
 
 f) Jei jūsų gydymo komanda vis dar tvirtai prieštarauja, duokite gydytojui atspausdintus čia tekste nurodytus straipsnius ir nuorodą į **AAPS** skyrių gydytojams: [Gydytojams – bendras **AAPS** įvadas ir vadovas](../UsefulLinks/ClinicianGuideToAaps.md)
 
-#### Support for OS-AID looping by other clinicians
+#### Kitų sveikatos priežiūros specialistų parama OS-AID naudojimui
 
 Straipsnyje, paskelbtame žurnale [Lancet Diabetes Endocrinology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_) (jo rengimui kartu vadovavo King’s ir Guy’s and St Thomas’ NHS Foundation Trust bei dr. Sufyan Hussain, konsultantas diabetologas ir King’s (Londonas) garbės vyresnysis lektorius), pateikiama:
 
@@ -289,7 +289,7 @@ Jei gydytojas klinikoje sužino, kad jo pacientas naudoja OS-AID ciklo sistemą,
 
 Gydytojams (bent jau JK) nedraudžiama skirti nelicencijuotų vaistų, ir jie gali remtis savo klinikiniu sprendimu. Todėl jie turėtų remtis savo klinikiniu sprendimu ir nuspręsti, ar OS-AID APS tinka konkrečiam pacientui, ir aptarti su pacientu, kokius privalumus ir trūkumus mato.
 
-#### The articles referenced above, and other useful links and position statements are listed below:
+#### Pirmiau minėti straipsniai, kitos naudingos nuorodos ir pozicijos pareiškimai pateikti toliau:
 
 1. Open-source automated insulin delivery: international consensus statement and practical guidance for health-care professionals [_Lancet Diabetes Endocrinol_, (2022) _10_, 58–74](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)
 2. [In Silico Trials of an Open-Source Android-Based Artificial Pancreas: A New Paradigm to Test Safety and Efficacy of Do-It-Yourself Systems, 2020](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375)
@@ -304,11 +304,11 @@ Gydytojams (bent jau JK) nedraudžiama skirti nelicencijuotų vaistų, ir jie ga
 
 
 
-## Why can’t I just download AAPS and use it straight away?
+## Kodėl negaliu tiesiog atsisiųsti AAPS ir iškart pradėti naudoti?
 
 **AAPS** programėlės nėra Google Play – dėl teisinių priežasčių ją turite patys sukurti iš išeities kodo. **AAPS** nėra licencijuota, t. y. jos nėra patvirtinusi jokia jokios šalies reguliavimo institucija. Laikoma, kad naudodami **AAPS** jūs atliekate medicininį eksperimentą su savimi, ir tai darote savo rizika.
 
-Setting up the system requires patience, determination and the gradual development of technical knowledge. All the information and support can be found in these documents, elsewhere online, or from others who have already done it. Many thousands of people have successfully built and are currently using **AAPS** worldwide.
+Sistemai parengti reikia kantrybės, ryžto ir palaipsniui įgyjamų techninių žinių. Visą informaciją ir pagalbą rasite šiuose dokumentuose, kitur internete arba iš žmonių, kurie jau yra tai atlikę. Tūkstančiai žmonių visame pasaulyje sėkmingai susikūrė **AAPS** ir dabar ją naudoja.
 
 **AAPS** kūrėjai labai rimtai žiūri į saugumą ir nori, kad kitų patirtis naudojant **AAPS** būtų gera. Todėl būtina, kad kiekvienas naudotojas (arba globėjas, jei naudotojas yra vaikas):
 
@@ -322,35 +322,35 @@ Setting up the system requires patience, determination and the gradual developme
 
 ## Kaip AAPS sistema jungiasi su kitais įrenginiais ir paslaugomis?
 
-**3 paveiksle (žemiau)** parodytas **AAPS** sistemos pavyzdys naudotojui, kuriam nereikia, kad sekėjai sąveikautų su sistema. Additional open-source software and platforms which are not shown can also be integrated.
+**3 paveiksle (žemiau)** parodytas **AAPS** sistemos pavyzdys naudotojui, kuriam nereikia, kad sekėjai sąveikautų su sistema. Taip pat galima integruoti kitą čia neparodytą atvirojo kodo programinę įrangą ir platformas.
 
 ![21-06-23 AAPS connectivity no followers](../images/AAPS-connectivity-no-followers.png)
 
 
-**4 paveiksle (žemiau)** parodytos visos **AAPS** sistemos galimybės naudotojui, kuris turi sekėjų ir kuriam reikia stebėti ir koreguoti sistemą nuotoliniu būdu (pvz., vaikui, sergančiam 1 tipo diabetu). Additional open-source software and platforms which are not shown can also be integrated.
+**4 paveiksle (žemiau)** parodytos visos **AAPS** sistemos galimybės naudotojui, kuris turi sekėjų ir kuriam reikia stebėti ir koreguoti sistemą nuotoliniu būdu (pvz., vaikui, sergančiam 1 tipo diabetu). Taip pat galima integruoti kitą čia neparodytą atvirojo kodo programinę įrangą ir platformas.
 
 ![21-06-23 AAPS overview with followers](../images/AAPS-overview-with-followers.png)
 
-## How does AAPS get continually developed and improved?
+## Kaip AAPS nuolat kuriama ir tobulinama?
 
 Dauguma **AAPS** naudotojų naudoja visiškai išbandytą AAPS **master** versiją, kuri prieš išleidžiant bendruomenei patikrinta dėl klaidų ir problemų. Užkulisiuose kūrėjai bando naujus patobulinimus ir testuoja juos **AAPS** „kūrimo“ (**dev**) versijose su naudotojų bendruomene, kuri mielai greitai atnaujina versijas, kai taisomos klaidos. Jei patobulinimai veikia gerai, jie išleidžiami kaip nauja **AAPS** „master“ versija. Kiekviena nauja master versija paskelbiama Facebook grupėje, kad pagrindiniai **AAPS** naudotojai galėtų apie ją paskaityti ir atsinaujinti į naują master versiją.
 
-Kai kurie patyrę ir drąsūs **AAPS** naudotojai eksperimentuoja su naujomis technologijomis ir **AAPS** programėlės dev versijomis. Mažiau nuotykių ieškantiems naudotojams apie tai gali būti įdomu paskaityti, patiems to nedarant! People tend to share these experiments on the Facebook group too.
+Kai kurie patyrę ir drąsūs **AAPS** naudotojai eksperimentuoja su naujomis technologijomis ir **AAPS** programėlės dev versijomis. Mažiau nuotykių ieškantiems naudotojams apie tai gali būti įdomu paskaityti, patiems to nedarant! Žmonės dažnai dalijasi šiais bandymais ir Facebook grupėje.
 
-You can read more about some of these experiments and discussion on emerging tech here:
+Daugiau apie kai kuriuos iš šių bandymų ir diskusijas apie naujas technologijas galite paskaityti čia:
 
 Tim Street [https://www.diabettech.com/](https://www.diabettech.com/)
 
 David Burren [https://bionicwookie.com/](https://bionicwookie.com/)
 
-## Who can benefit from AAPS?
+## Kam AAPS gali būti naudinga?
 
-| User Type                                   |
-| ------------------------------------------- |
-| ✔️ type 1 diabetic                          |
-| ✔️ caregiver or parent of a type 1 diabetic |
-| ✔️ blind users type 1 diabetic              |
-| ✔️ *clinicians and healthcare professionals |
+| Naudotojo tipas                                                  |
+| ---------------------------------------------------------------- |
+| ✔️ 1 tipo diabetu sergantis žmogus                               |
+| ✔️ 1 tipo diabetu sergančio žmogaus globėjas arba vienas iš tėvų |
+| ✔️ aklas 1 tipo diabetu sergantis naudotojas                     |
+| ✔️ *gydytojai ir kiti sveikatos priežiūros specialistai          |
 
 Aukščiau pateiktoje lentelėje daroma prielaida, kad naudotojas turi ir nuolatinio gliukozės matavimo sistemą, ir insulino pompą.
 
@@ -358,15 +358,15 @@ Aukščiau pateiktoje lentelėje daroma prielaida, kad naudotojas turi ir nuolat
 
 (accessibility-for-users-aaps-who-are-partially-or-completely-blind)=
 
-### Accessibility for AAPS users who are partially or completely blind
+### Prieinamumas silpnaregiams ir neregiams AAPS naudotojams
 
-#### Day to day AAPS use:
-AAPS can be used by blind people. On Android devices, the operating system has a program called TalkBack. This allows screen orientation via voice output as part of the operating system. By using TalkBack you can operate both your smartphone and AAPS without needing to be able to see.
+#### Kasdienis AAPS naudojimas:
+AAPS gali naudoti neregiai. Android įrenginiuose yra operacinės sistemos programa, vadinama TalkBack. Ji padeda orientuotis ekrane naudojant balsinę išvestį – tai operacinės sistemos funkcija. Naudodami TalkBack galite valdyti telefoną ir AAPS net jei nematote ekrano.
 
-#### Building the AAPS app:
-As a user you will build the AAPS app in Android Studio. Many people use Microsoft Windows for this purpose, where there is the screen reader analogous to TalkBack. Kadangi Android Studio yra Java programa, valdymo skydelyje reikia įjungti komponentą „Java Access Bridge“. Kitaip kompiuterio ekrano skaityklė Android Studio programoje nekalbės.
+#### AAPS programėlės kūrimas:
+Kaip naudotojas, AAPS programėlę sukursite naudodami Android Studio. Daugelis žmonių tam naudoja Microsoft Windows, kurioje yra į TalkBack panaši ekrano skaityklė. Kadangi Android Studio yra Java programa, valdymo skydelyje reikia įjungti komponentą „Java Access Bridge“. Kitaip kompiuterio ekrano skaityklė Android Studio programoje nekalbės.
 
-How you do this depends on your operating system, two methods are outlined below:
+Kaip tai padaryti, priklauso nuo operacinės sistemos; toliau aprašyti du būdai:
 
 1) Windows meniu Pradžia paieškos lauke įveskite „Control Panel“ (Valdymo skydas) ir atidarykite paspaudę Enter. Atsidaro langas „All Control Panel Items“ (Visi valdymo skydo elementai).
 
@@ -390,4 +390,4 @@ Viskas, tiesiog uždarykite langą! Dabar ekrano skaityklė turėtų veikti.
 
 
 
-Interested in how to get started with setting up AAPS? Peržiūrėkite skyrių [Pasirengimas pradėti naudoti AAPS](../Getting-Started/PreparingForAaps.md).
+Norite sužinoti, nuo ko pradėti ruošiant AAPS? Peržiūrėkite skyrių [Pasirengimas pradėti naudoti AAPS](../Getting-Started/PreparingForAaps.md).
