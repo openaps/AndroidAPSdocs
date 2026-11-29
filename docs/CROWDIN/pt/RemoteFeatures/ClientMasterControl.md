@@ -336,11 +336,11 @@ Se um cliente for restaurado a partir de uma cópia de segurança que faz recuar
 
 Para problemas do Nightscout / sincronização, veja primeiro [Resolução de problemas do NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Emparelhamento
 
-**The QR code options cannot be chosen in the New client dialog**
+**As opções de código QR não podem ser escolhidas na caixa de diálogo Novo cliente**
 
-The dialog says why:
+A caixa de diálogo explica porquê:
 
 - *Não é um token de administrador*: dê ao telefone principal um token de administrador do seu Nightscout ou adicione o cliente com o **PIN**.
 - *Não ligado*: espere até o telefone principal mostrar *Ligado* no **NSClientV3**.
@@ -353,15 +353,15 @@ Um dos seus próprios tokens do Nightscout chama-se `aaps-` seguido deste nome. 
 
 Escolha outro nome ou remova primeiro esse cliente.
 
-**The client says "This code is from another AAPS version"**
+**O cliente diz «Este código é de outra versão do AAPS»**
 
 O telefone principal e o cliente têm de usar a **mesma** versão do **AAPS**. Atualize o mais antigo.
 
-**The client says "This code has expired"**
+**O cliente diz «Este código expirou»**
 
 Um código que emparelha funciona durante cerca de dois minutos. Adicione outra vez o cliente no telefone principal para obter um novo código.
 
-**The client says "This phone is paired already"**
+**O cliente diz «Este telefone já está emparelhado»**
 
 Desemparelhe-o primeiro (**Gerir → Emparelhar com o telefone principal → Desemparelhar**) e depois leia o código outra vez. Um código **só Nightscout** também funciona num telefone emparelhado.
 
@@ -403,11 +403,11 @@ Isto é normal no [modo reforçado](#client-master-control-hardened-mode). Em ve
 
 O cliente usava antes o seu próprio token do Nightscout e agora escreve com outro, por exemplo depois de ter sido introduzido um token nas definições do Nightscout do cliente. Remova o cliente no telefone principal e adicione-o outra vez (veja [O token do Nightscout próprio do cliente](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**O cartão do cliente mostra «Usa o token do Nightscout …» a vermelho**
 
 O cliente ainda escreve com um token que tem mais direitos do que precisa. O telefone principal envia ao cliente o token próprio do cliente depois do emparelhamento, mas só se o telefone principal tiver um token de administrador. Verifique o token do telefone principal ou configure outra vez o cliente com um código QR.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**O registo do NSClient no cliente mostra "✕ SETTINGS … refused" e as suas definições deixam de seguir o telefone principal**
 
 Outra pessoa escreveu o documento de definições do telefone principal, ou o telefone principal tem uma nova chave (por exemplo, depois de os seus dados terem sido apagados). Um cliente emparelhado recebe a nova chave sozinho, da próxima vez que se ligar ao Nightscout. Um telefone que só lê o Nightscout precisa outra vez do código QR do telefone principal (**Só leitura do Nightscout → Mostrar código QR**).
 
