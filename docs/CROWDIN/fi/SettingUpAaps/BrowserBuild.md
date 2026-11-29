@@ -1,77 +1,77 @@
 (browser-build)=
 
-# Browser build
+# Selainrakennus
 
-Building AAPS with GitHub Actions.
+AAPS:n rakentaminen GitHub Actionsilla.
 
-**Minimum AAPS version supported is 3.3.2.1.**
+**Vanhin tuettu AAPS-versio on 3.3.2.1.**
 
-## Build yourself instead of download
+## Rakenna itse lataamisen sijaan
 
-**The AAPS app (an apk file) is not available for download, due to regulations around medical devices. It is legal to build the app for your own use, but you must not give a copy to others!**
+**AAPS-sovellusta (apk-tiedostoa) ei voi ladata valmiina lääkinnällisiä laitteita koskevien säädösten vuoksi. Sovelluksen rakentaminen omaan käyttöön on laillista, mutta et saa antaa kopiota muille!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+Lisätietoja on [UKK-sivulla](../UsefulLinks/FAQ.md).
 
 (Building-APK-without-a-computer)=
 
-## Choose how to build
+## Valitse rakennustapa
 
-Pick the method that matches the device you build from:
+Valitse tapa, joka sopii laitteeseen, jolla rakennat:
 
-### On an Android phone: AAPS Builder (recommended)
+### Android-puhelimella: AAPS Builder (suositeltu)
 
-A setup page walks you through creating your own private build repository in GitHub. Nothing to install, no preparation file, and you start each build yourself. You download the app directly from GitHub. Google Drive is optional.
+Asetussivu opastaa sinua luomaan oman yksityisen build-repositorion GitHubiin. Mitään ei tarvitse asentaa, valmistelutiedostoa ei tarvita, ja käynnistät jokaisen build-ajon itse. Lataat sovelluksen suoraan GitHubista. Google Drive on valinnainen.
 
-This also works from a computer browser.
+Tämä toimii myös tietokoneen selaimessa.
 
-**→ [Build with AAPS Builder](BrowserBuildAapsBuilder.md)**
+**→ [Rakenna AAPS Builderilla](BrowserBuildAapsBuilder.md)**
 
-### On a computer or an iPhone / iPad: fork and preparation file
+### Tietokoneella tai iPhonella / iPadilla: fork ja valmistelutiedosto
 
-You make a copy (fork) of the AAPS source code in GitHub, create your keystore with a preparation file, and the built app is saved to your Google Drive. Follow the four steps below.
+Teet GitHubissa kopion (forkin) AAPS:n lähdekoodista, luot keystoren valmistelutiedostolla, ja valmis sovellus tallennetaan Google Driveesi. Noudata alla olevia neljää vaihetta.
 
 ```{note}
-**Already building with a fork?** Keep updating it as described in [Update with a browser](../Maintenance/UpdateBrowserBuild.md), or switch to AAPS Builder. To switch, first get a copy of your keystore from your fork: see [Coming from the previous browser build](#aaps-builder-from-fork).
+**Rakennatko jo forkilla?** Jatka sen päivittämistä sivun [Päivitys selaimella](../Maintenance/UpdateBrowserBuild.md) ohjeiden mukaan tai siirry AAPS Builderiin. Ennen siirtymistä hae kopio keystorestasi forkistasi: katso [Siirtyminen aiemmasta selainrakennuksesta](#aaps-builder-from-fork).
 ```
 
-You will need to use multiple tabs in your browser, and switch from one to the other. Example Chrome:
+Tarvitset selaimessa useita välilehtiä ja vaihdat niiden välillä. Esimerkki Chromesta:
 
 ![fork_aaps](../images/Building-the-App/CI/BrowserBuildTabs.png)
 
 ```{note}
-You will need to jump from tab to tab: start with all tabs closed to avoid losing yourself when switching from one to another.
+Joudut siirtymään välilehdeltä toiselle: aloita niin, että kaikki välilehdet ovat suljettuina, jotta et eksy vaihtaessasi niiden välillä.
 ```
 
-#### What you'll need
+#### Mitä tarvitset
 
-- A **Google account**, so the built app can be saved to your Google Drive.
-- A **GitHub account** (free) – you create this in Step 1.
-- A **web browser** that can keep several tabs open at once (Chrome is assumed below).
-- A small **helper to run the preparation file**. Which one you need depends on the device you build from – there is nothing to install now, Step 2 walks you through it for your device:
-  - **Computer (Windows / Mac / Linux):** Simple Web Server.
-  - **iPhone / iPad:** no extra app – you use the built-in Files app and browser.
+- **Google-tili**, jotta valmis sovellus voidaan tallentaa Google Driveesi.
+- **GitHub-tili** (maksuton) – luot sen vaiheessa 1.
+- **Verkkoselain**, jossa voi pitää useita välilehtiä auki yhtä aikaa (alla oletetaan Chrome).
+- Pieni **apuohjelma valmistelutiedoston suorittamiseen**. Tarvittava apuohjelma riippuu laitteesta, jolla rakennat – mitään ei tarvitse asentaa nyt, vaihe 2 opastaa sinut laitteesi mukaan:
+  - **Tietokone (Windows / Mac / Linux):** Simple Web Server.
+  - **iPhone / iPad:** ei lisäsovellusta – käytät sisäänrakennettua Tiedostot-sovellusta ja selainta.
 
-#### The steps
+#### Vaiheet
 
-The browser build is a series of choices. Follow these steps in order:
+Selainrakennus koostuu sarjasta valintoja. Noudata näitä vaiheita järjestyksessä:
 
-1. **[Create your GitHub fork](BrowserBuildFork.md)** – make your personal copy of the AAPS source code.
-2. **[Create your signing keystore](BrowserBuildKeystore.md)** – the key decision: generate a new keystore (Option 1) or upload your existing one (Option 2), then follow the page for your device.
-3. **[Authorize Google Drive](BrowserBuildGoogleDrive.md)** – let GitHub save the built app to your Google Drive.
-4. **[Build the APK](BrowserBuildAPK.md)** – run the GitHub Actions workflow and pick your version and variant.
+1. **[Luo GitHub-fork](BrowserBuildFork.md)** – tee oma kopiosi AAPS:n lähdekoodista.
+2. **[Luo allekirjoitus-keystore](BrowserBuildKeystore.md)** – tärkein valinta: luo uusi keystore (vaihtoehto 1) tai lähetä nykyinen keystoresi (vaihtoehto 2), ja noudata sitten laitteesi sivua.
+3. **[Valtuuta Google Drive](BrowserBuildGoogleDrive.md)** – anna GitHubin tallentaa valmis sovellus Google Driveesi.
+4. **[Rakenna APK](BrowserBuildAPK.md)** – suorita GitHub Actions -työnkulku ja valitse versio ja variantti.
 
-If you run into trouble, see **[Browser build troubleshooting](../GettingHelp/BrowserBuildTroubleshooting.md)**. For optional operations with a fork, see [exporting your keystore](#ci-keystore-export) or [cherry-picking a commit](#github-cherry-pick).
+Jos kohtaat ongelmia, katso **[Selainrakennuksen vianmääritys](../GettingHelp/BrowserBuildTroubleshooting.md)**. Valinnaisia forkiin liittyviä toimintoja varten katso [keystoren vieminen](#ci-keystore-export) tai [commitin cherry-pick](#github-cherry-pick).
 
 ----
 
-**Start with [Step 1 – Create your GitHub fork](BrowserBuildFork.md) →**
+**Aloita [vaiheesta 1 – Luo GitHub-fork](BrowserBuildFork.md) →**
 
 ```{toctree}
 :hidden:
 
 AAPS Builder <BrowserBuildAapsBuilder.md>
-Step 1: Create your fork <BrowserBuildFork.md>
-Step 2: Create your keystore <BrowserBuildKeystore.md>
-Step 3: Authorize Google Drive <BrowserBuildGoogleDrive.md>
-Step 4: Build the APK <BrowserBuildAPK.md>
+Vaihe 1: Luo fork <BrowserBuildFork.md>
+Vaihe 2: Luo keystore <BrowserBuildKeystore.md>
+Vaihe 3: Valtuuta Google Drive <BrowserBuildGoogleDrive.md>
+Vaihe 4: Rakenna APK <BrowserBuildAPK.md>
 ```
