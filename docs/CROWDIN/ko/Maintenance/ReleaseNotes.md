@@ -306,7 +306,7 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 
 * 여러 가지 개선 @MilosKozak @Philoul @olorinmaia
 
-**Automation**
+**자동화**
 
 * 새 SMB 제어 동작 - 자동화로 SMB 활성화/비활성화 @MilosKozak
 
