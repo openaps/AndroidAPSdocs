@@ -1,185 +1,185 @@
 (aaps-ci-troubleshooting)=
 
-# Browser build: troubleshooting
+# Selainrakennuksen vianmääritys
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Tälle sivulle on koottu vianmääritysvinkkejä [selainrakennusta](../SettingUpAaps/BrowserBuild.md) varten.
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### Vaihe 1: repositorio
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### ”my-aaps already exists in this account”
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Repositorio on jo olemassa](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Sinulla on jo tämä repositorio, esimerkiksi aiemmasta yrityksestä. Sulje GitHub-välilehti, pidä sama nimi asetussivun vaiheessa 1 ja jatka. Jos teit sille jo vaiheet 2 ja 3, avaimesi on edelleen siinä: jatka [vaiheesta 4](#aaps-builder-step4). Jos se tehtiin asetussivun aiemmalla versiolla, päivitä sen työnkulku kerran kohdan [AAPS:n päivittäminen](#aaps-builder-updates) ohjeiden mukaan. Haluatko aloittaa alusta? Kirjoita toinen nimi, esimerkiksi `my-aaps-2`, ja käytä samaa keystorea vaiheessa 2.
 
 (aaps-builder-ts-user-not-found)=
 
-#### "No GitHub user with this name"
+#### ”No GitHub user with this name”
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![Ei GitHub-käyttäjää](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
-- **"No GitHub user with this name"** in step 1: type your GitHub username, as shown in your GitHub profile, not your e-mail.
-- **No "Build AAPS" or "Run workflow" button, or the repository is empty**: the repository was not created from the template. Delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-step1) again with the **Create my private repository** button.
+- **”No GitHub user with this name”** vaiheessa 1: kirjoita GitHub-käyttäjänimesi sellaisena kuin se näkyy GitHub-profiilissasi, älä sähköpostiosoitettasi.
+- **Ei ”Build AAPS”- tai ”Run workflow” -painiketta, tai repositorio on tyhjä**: repositoriota ei luotu mallista. Poista se (**Settings** → sivun alaosa → **Delete this repository**) ja tee [vaihe 1](#aaps-builder-step1) uudelleen **Create my private repository** -painikkeella.
 
-### Step 3: the secret
+### Vaihe 3: secret
 
 (aaps-builder-ts-404)=
 
-#### "Page not found" (404)
+#### ”Page not found” (404)
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
-- **"Page not found" (404) when the setup page opens GitHub**: log in to github.com in the same browser (GitHub shows 404 for private repositories when you are not logged in). If you are logged in, the username or repository name in step 1 of the setup page does not match your repository. Type the exact names.
+- **”Page not found” (404), kun asetussivu avaa GitHubin**: kirjaudu sisään github.comiin samassa selaimessa (GitHub näyttää yksityisille repositorioille 404-virheen, jos et ole kirjautunut sisään). Jos olet kirjautunut sisään, asetussivun vaiheessa 1 annettu käyttäjänimi tai repositorion nimi ei vastaa repositoriotasi. Kirjoita nimet täsmälleen oikein.
 
-### Step 4: the build
+### Vaihe 4: build-ajo
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### ”This workflow does not exist”
 
 ![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Heti repositorion luomisen jälkeen GitHub ei ehkä ole vielä lukenut sen työnkulkutiedostoa: **Build AAPS** puuttuu **Actions**-välilehdeltä, eikä **Run workflow** -painiketta ole. Mikä tahansa pieni muutos tiedostoon saa GitHubin lukemaan sen:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. Avaa repositoriossasi **Code**, sitten kansio `.github`, sitten `workflows` ja sitten tiedosto `build.yml`.
+2. Napauta tiedoston oikeassa yläkulmassa olevaa **⋯**-valikkoa ja sitten **Edit file… In place** (tietokoneella napsauta kynää).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Tiedostovalikko](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Napauta tekstin aivan loppua ja lisää tyhjä rivi (Enter). Napauta yläreunassa **Commit changes…**.
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![Editori](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. Napauta uudelleen **Commit changes**.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. Avaa **Actions**-välilehti uudelleen: **Build AAPS** on nyt työnkulkujen luettelossa (puhelimessa luettelo avautuu **All workflows** -kohdan vasemmalla puolella olevasta kuvakkeesta). Napauta sitä ja sitten **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![Työnkulkujen luettelo](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### Build-ajo epäonnistui (punainen rasti)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. Napauta asetussivulla **Open my builds** ja napauta build-ajoa, jossa on punainen rasti.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Epäonnistunut build-ajo](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. Build-ajon sivulla näkyy **Failure** ja se, mikä osa epäonnistui: **AAPS / Check** (repositorio, secret, versio tai variantti: mitään ei rakennettu) tai **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Build-ajon sivu: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Vieritä alas kohtaan **Annotations** pitäen sormea tekstin päällä, ei kaavion. Punaiset rivit selittävät ongelman: lue koko viesti napauttamalla **Show more** ja etsi se sitten alta.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
-- **"Secret KEYSTORE_SET is missing"**: do step 3 of the setup page.
-- **The build stops with "This repository is PUBLIC"**: in your repository, open **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**, then build again.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
-- **"Variant … is not supported"**: your workflow file is an older version. Replace it as explained in [Updating AAPS](#aaps-builder-updates).
-- **"The secret is too short"**, **"The secret is not a valid code"** or **"The secret does not contain a keystore"**: the wrong text was pasted into the secret, often the word `KEYSTORE_SET` itself, or only part of the code. In your repository, open **Settings** → **Secrets and variables** → **Actions**, edit `KEYSTORE_SET` and paste the long code from **Copy secret** again (redo step 2 of the setup page first if you closed it).
-- **"Keystore, password or alias is wrong"**: check your keystore's password and alias, then redo steps 2 and 3 of the setup page.
-- **"Google Drive access has expired or was revoked"**: redo [step 6](#aaps-builder-google-drive) and update the `GDRIVE_OAUTH2` secret.
-- **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Never share the content of your secrets.
+- **”Secret KEYSTORE_SET is missing”**: tee asetussivun vaihe 3.
+- **Build-ajo pysähtyy ilmoitukseen ”This repository is PUBLIC”**: avaa repositoriossasi **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private** ja rakenna sitten uudelleen.
+- **”Version … does not exist”**: vain julkaistuja **AAPS**-versioita voi rakentaa, eli niitä, jotka ovat nightscout/AndroidAPS-repositorion [tags-sivulla](https://github.com/nightscout/AndroidAPS/tags), kuten `3.3.2.0`. Haaran nimi, kuten `dev`, ei toimi. Käytä arvoa `latest` tai kirjoita tagi täsmälleen luettelon mukaisesti.
+- **”Variant … is not supported”**: työnkulkutiedostosi on vanhempi versio. Korvaa se kohdan [AAPS:n päivittäminen](#aaps-builder-updates) ohjeiden mukaan.
+- **”The secret is too short”**, **”The secret is not a valid code”** tai **”The secret does not contain a keystore”**: secretiin liitettiin väärä teksti, usein itse sana `KEYSTORE_SET` tai vain osa koodista. Avaa repositoriossasi **Settings** → **Secrets and variables** → **Actions**, muokkaa secretiä `KEYSTORE_SET` ja liitä pitkä koodi uudelleen kohdasta **Copy secret** (tee ensin asetussivun vaihe 2 uudelleen, jos suljit sivun).
+- **”Keystore, password or alias is wrong”**: tarkista keystoresi salasana ja alias ja tee sitten asetussivun vaiheet 2 ja 3 uudelleen.
+- **”Google Drive access has expired or was revoked”**: tee [vaihe 6](#aaps-builder-google-drive) uudelleen ja päivitä `GDRIVE_OAUTH2`-secret.
+- **”Process completed with exit code 1” ja punainen rivi, jossa on vain linkki osoitteeseen `services.gradle.org`**, alle minuutin kuluttua: build-ajo ei pystynyt lataamaan Gradlea, työkalua, jota se tarvitsee sovelluksen rakentamiseen. Gradlen verkkosivusto ei vastannut. Repositoriosi ja asetuksesi ovat kunnossa. Odota puoli tuntia ja [aja build sitten uudelleen](#aaps-ci-rerun).
+- **Jokin muu virhe**: [lue build-loki](#aaps-ci-read-the-logs) ja [aja build sitten uudelleen](#aaps-ci-rerun). Jos se epäonnistuu uudelleen samalla tavalla, pyydä apua ja kerro epäonnistuneen vaiheen nimi ja virherivit. Älä koskaan jaa secretiesi sisältöä.
 
-### Step 5: the app
+### Vaihe 5: sovellus
 
-- **No Download link, or the GitHub app opened**: the GitHub app cannot download builds. Open the build in Chrome as explained in [step 5](#aaps-builder-step5). Jotta GitHub-linkit eivät avaudu sovelluksessa: Androidin **Asetukset** → **Sovellukset** → **GitHub** → **Avaa oletuksena** → kytke pois **Avaa tuetut linkit**.
+- **Ei Download-linkkiä, tai GitHub-sovellus avautui**: GitHub-sovelluksella ei voi ladata build-ajojen tiedostoja. Avaa build-ajo Chromessa [vaiheen 5](#aaps-builder-step5) ohjeiden mukaan. Jotta GitHub-linkit eivät avaudu sovelluksessa: Androidin **Asetukset** → **Sovellukset** → **GitHub** → **Avaa oletuksena** → kytke pois **Avaa tuetut linkit**.
 
-## AAPS-CI Troubleshooting
+## AAPS-CI:n vianmääritys
 
 (aaps-ci-read-the-logs)=
-### First: find out what went wrong
+### Ensin: selvitä, mikä meni vikaan
 
-When a build fails, GitHub keeps a log of every step. The log tells you which step failed and why. Read it before you try anything else: the error message is what you look for on this page, and what helpers will ask for.
+Kun build-ajo epäonnistuu, GitHub tallentaa lokin jokaisesta vaiheesta. Lokista näet, mikä vaihe epäonnistui ja miksi. Lue se ennen kuin kokeilet mitään muuta: virheilmoitus on se, mitä etsit tältä sivulta ja mitä auttajat kysyvät sinulta.
 
-1. In your GitHub copy of AndroidAPS, open **Actions**. A failed build has a red cross. Tap its name.
+1. Avaa AndroidAPS:n GitHub-kopiossasi **Actions**. Epäonnistuneen build-ajon kohdalla on punainen rasti. Napauta sen nimeä.
 
-   ![Failed run in the Actions list](../images/Building-the-App/CI/aaps_ci_logs_1_runs.png)
+   ![Epäonnistunut ajo Actions-luettelossa](../images/Building-the-App/CI/aaps_ci_logs_1_runs.png)
 
-2. The run summary shows **Failure** and, below, the job that failed (**Build AAPS**, with a red cross).
+2. Ajon yhteenvedossa näkyy **Failure** ja sen alla epäonnistunut työ (**Build AAPS**, punaisella rastilla).
 
-   ![Run summary](../images/Building-the-App/CI/aaps_ci_logs_2_summary.png)
+   ![Ajon yhteenveto](../images/Building-the-App/CI/aaps_ci_logs_2_summary.png)
 
-3. Scroll down to **Annotations** and tap the red **Build AAPS** line.
+3. Vieritä alas kohtaan **Annotations** ja napauta punaista **Build AAPS** -riviä.
 
    ![Annotations](../images/Building-the-App/CI/aaps_ci_logs_3_annotations.png)
 
-4. The job opens. Steps with a grey tick worked. The step with the red cross is the one that failed: GitHub opens it for you. The steps after it were skipped (grey circle).
+4. Työ avautuu. Harmaalla valintamerkillä merkityt vaiheet onnistuivat. Punaisella rastilla merkitty vaihe on se, joka epäonnistui: GitHub avaa sen puolestasi. Sen jälkeiset vaiheet ohitettiin (harmaa ympyrä).
 
-   ![Job steps](../images/Building-the-App/CI/aaps_ci_logs_4_job.png)
+   ![Työn vaiheet](../images/Building-the-App/CI/aaps_ci_logs_4_job.png)
 
-5. Read the lines just above `Error: Process completed with exit code 1.`: they explain the problem. In this example, the step **Retrieving Google Drive access token** failed with `invalid_grant` and `Token has been expired or revoked.`, see [Google Refresh Token Expired](#aaps-ci-google-token-expired).
+5. Lue rivit juuri ennen riviä `Error: Process completed with exit code 1.`: ne selittävät ongelman. Tässä esimerkissä vaihe **Retrieving Google Drive access token** epäonnistui virheillä `invalid_grant` ja `Token has been expired or revoked.`, katso [Googlen refresh token on vanhentunut](#aaps-ci-google-token-expired).
 
-   ![Error in the log](../images/Building-the-App/CI/aaps_ci_logs_5_error.png)
+   ![Virhe lokissa](../images/Building-the-App/CI/aaps_ci_logs_5_error.png)
 
 ```{tip}
-Asking for help? Share the name of the failed step and the error lines (a screenshot like the one above is fine). Never share the content of your secrets.
+Pyydätkö apua? Kerro epäonnistuneen vaiheen nimi ja virherivit (yllä olevan kaltainen kuvakaappaus käy hyvin). Älä koskaan jaa secretiesi sisältöä.
 ```
 
 (aaps-ci-update-secret)=
-#### Update a secret
+#### Päivitä secret
 
-Many fixes mean replacing the value of a secret. Siirry AndroidAPS-kopiossasi GitHubissa kohtaan **Settings** → **Secrets and variables** → **Actions** ja napauta secretin vieressä olevaa kynää.
+Monessa korjauksessa secretin arvo vaihdetaan. Siirry AndroidAPS-kopiossasi GitHubissa kohtaan **Settings** → **Secrets and variables** → **Actions** ja napauta secretin vieressä olevaa kynää.
 
-![Secrets list](../images/Building-the-App/CI/aaps_ci_secret_update_1.png)
+![Secret-luettelo](../images/Building-the-App/CI/aaps_ci_secret_update_1.png)
 
-Enter or paste the new value and tap **Update secret**. GitHub never shows the old value: the field is always empty.
+Syötä tai liitä uusi arvo ja napauta **Update secret**. GitHub ei koskaan näytä vanhaa arvoa: kenttä on aina tyhjä.
 
 ![Update secret](../images/Building-the-App/CI/aaps_ci_secret_update_2.png)
 
 (aaps-ci-rerun)=
-#### Run the build again after a fix
+#### Aja build uudelleen korjauksen jälkeen
 
-Once you have fixed the cause, you do not need to start from scratch: open the failed run, tap **...** (top right), then **Re-run failed jobs**.
+Kun olet korjannut syyn, sinun ei tarvitse aloittaa alusta: avaa epäonnistunut ajo, napauta **...** (oikeassa yläkulmassa) ja sitten **Re-run failed jobs**.
 
-![Re-run menu](../images/Building-the-App/CI/aaps_ci_rerun_1.png)
+![Re-run-valikko](../images/Building-the-App/CI/aaps_ci_rerun_1.png)
 
-Tap **Re-run jobs**. You can also start a new build from **Run workflow** as usual.
+Napauta **Re-run jobs**. Voit myös aloittaa uuden build-ajon tavalliseen tapaan kohdasta **Run workflow**.
 
-![Re-run dialog](../images/Building-the-App/CI/aaps_ci_rerun_2.png)
+![Re-run-ikkuna](../images/Building-the-App/CI/aaps_ci_rerun_2.png)
 
 (aaps-ci-preparation-web)=
-### aaps-ci-preparation web page
-  - The preparation page is displayed by a temporary local server (for example Simple Web Server on a computer), which also receives the Google refresh token.
-  - If you see the screen below, the local server has stopped or is not reachable.
-  - Close the preparation page, check that the local server is running, then reopen aaps-ci-preparation.html the same way as in Step 2 and complete the remaining steps. This is needed in particular when creating the initial Google connection during setup.
+### aaps-ci-preparation-verkkosivu
+  - Valmistelusivun näyttää tilapäinen paikallinen palvelin (esimerkiksi Simple Web Server tietokoneella), joka myös vastaanottaa Googlen refresh tokenin.
+  - Jos näet alla olevan näytön, paikallinen palvelin on pysähtynyt tai siihen ei saada yhteyttä.
+  - Sulje valmistelusivu, tarkista, että paikallinen palvelin on käynnissä, avaa sitten aaps-ci-preparation.html uudelleen samalla tavalla kuin vaiheessa 2 ja suorita loput vaiheet. Tätä tarvitaan erityisesti, kun Google-yhteys luodaan ensimmäisen kerran käyttöönoton aikana.
 
   ![aaps_ci_html_not_found](../images/Building-the-App/CI/aaps_ci_html_not_found.png)
 
 (aaps-ci-google-token-expired)=
-### Google Refresh Token Expired
-  - Google OAuth2 refresh tokens will expire if not used for 6 months, and may also become invalid under other conditions (e.g., you have changed your Google account password, or manually revoked access). For more details, see the [Google OAuth2 documentation](https://developers.google.com/identity/protocols/oauth2).
-  - In the [build log](#aaps-ci-read-the-logs), the step **Retrieving Google Drive access token** fails with `invalid_grant` and `Token has been expired or revoked.`:
+### Googlen refresh token on vanhentunut
+  - Googlen OAuth2-refresh tokenit vanhenevat, jos niitä ei käytetä 6 kuukauteen, ja ne voivat muuttua kelvottomiksi myös muissa tilanteissa (esim. jos olet vaihtanut Google-tilisi salasanan tai perunut käyttöoikeuden käsin). Lisätietoja on [Googlen OAuth2-dokumentaatiossa](https://developers.google.com/identity/protocols/oauth2).
+  - [Build-lokissa](#aaps-ci-read-the-logs) vaihe **Retrieving Google Drive access token** epäonnistuu virheillä `invalid_grant` ja `Token has been expired or revoked.`:
 
   ![aaps_ci_token_expired](../images/Building-the-App/CI/aaps_ci_token_expired.png)
 
-  - If your build fails due to an expired or revoked Google refresh token, you will need to redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps to obtain a new `GDRIVE_OAUTH2` token, [update the secret](#aaps-ci-update-secret) in your GitHub repository, then [re-run the build](#aaps-ci-rerun).
-  - If the authorization fails again, or Google does not ask for your consent anymore, remove the existing AAPS access from your Google Account first, see [below](#aaps-ci-google-remove-access).
+  - Jos build-ajosi epäonnistuu vanhentuneen tai perutun Googlen refresh tokenin vuoksi, sinun on tehtävä [Google Drive Auth](#aaps-ci-google-drive-auth) -vaiheet uudelleen saadaksesi uuden `GDRIVE_OAUTH2`-tokenin, [päivitettävä secret](#aaps-ci-update-secret) GitHub-repositoriossasi ja sitten [ajettava build uudelleen](#aaps-ci-rerun).
+  - Jos valtuutus epäonnistuu uudelleen tai Google ei enää kysy suostumustasi, poista ensin AAPS:n nykyinen käyttöoikeus Google-tililtäsi, katso [alla](#aaps-ci-google-remove-access).
 
 (aaps-ci-google-remove-access)=
-### Remove AAPS Access From Your Google Account And Restart The Authorization
-  - If the Google Drive authorization keeps failing, or you want to start again from a clean state, first remove the access you previously gave to AAPS, then redo the authorization.
-  - On your phone, open [https://myaccount.google.com](https://myaccount.google.com), tap **Security**, scroll down to **Your connections to third-party apps & services** and open the list of linked apps. You can also go directly to [https://myaccount.google.com/connections](https://myaccount.google.com/connections).
-  - Tap **AAPS** in the list.
+### Poista AAPS:n käyttöoikeus Google-tililtäsi ja aloita valtuutus alusta
+  - Jos Google Driven valtuutus epäonnistuu toistuvasti tai haluat aloittaa puhtaalta pöydältä, poista ensin AAPS:lle aiemmin antamasi käyttöoikeus ja tee valtuutus sitten uudelleen.
+  - Avaa puhelimessasi [https://myaccount.google.com](https://myaccount.google.com), napauta **Security**, vieritä alas kohtaan **Your connections to third-party apps & services** ja avaa linkitettyjen sovellusten luettelo. Voit myös siirtyä suoraan osoitteeseen [https://myaccount.google.com/connections](https://myaccount.google.com/connections).
+  - Napauta luettelossa **AAPS**.
 
   ![aaps_ci_google_access_1](../images/Building-the-App/CI/aaps_ci_google_access_1.png)
 
-  - The page shows the access you gave to AAPS (the Google Drive files used with the app). Tap **Delete all** to remove the connection, or tap **See details** to review it first.
+  - Sivulla näkyy AAPS:lle antamasi käyttöoikeus (sovelluksen kanssa käytettävät Google Drive -tiedostot). Poista yhteys napauttamalla **Delete all** tai tarkista se ensin napauttamalla **See details**.
 
   ![aaps_ci_google_access_2](../images/Building-the-App/CI/aaps_ci_google_access_2.png)
 
-  - On the details page, tap **Remove all access**.
+  - Napauta tietosivulla **Remove all access**.
 
   ![aaps_ci_google_access_3](../images/Building-the-App/CI/aaps_ci_google_access_3.png)
 
@@ -187,28 +187,28 @@ Tap **Re-run jobs**. You can also start a new build from **Run workflow** as usu
 
   ![aaps_ci_google_access_4](../images/Building-the-App/CI/aaps_ci_google_access_4_confirm.png)
 
-  - Google confirms that AAPS no longer has access. AAPS no longer appears in the list of linked apps.
+  - Google vahvistaa, että AAPS:llä ei enää ole käyttöoikeutta. AAPS ei enää näy linkitettyjen sovellusten luettelossa.
 
   ![aaps_ci_google_access_5](../images/Building-the-App/CI/aaps_ci_google_access_5_removed.png)
 
-  - Now restart the authorization cleanly: close **both** the preparation page and the file manager app, reopen aaps-ci-preparation.html from the file manager and redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps. Google will ask you to grant access again and the page will provide a new `GDRIVE_OAUTH2` token.
-  - [Update the `GDRIVE_OAUTH2` secret](#aaps-ci-update-secret) in your GitHub repository with the new token, then [re-run the build](#aaps-ci-rerun).
+  - Aloita nyt valtuutus puhtaasti alusta: sulje **sekä** valmistelusivu että tiedostonhallintasovellus, avaa aaps-ci-preparation.html uudelleen tiedostonhallinnasta ja tee [Google Drive Auth](#aaps-ci-google-drive-auth) -vaiheet uudelleen. Google pyytää sinua antamaan käyttöoikeuden uudelleen, ja sivu antaa uuden `GDRIVE_OAUTH2`-tokenin.
+  - [Päivitä `GDRIVE_OAUTH2`-secret](#aaps-ci-update-secret) GitHub-repositoriossasi uudella tokenilla ja [aja build sitten uudelleen](#aaps-ci-rerun).
 
 (aaps-ci-disable-software)=
-### Disable Software That May Interfere With OAuth Verification
-  - Disable any VPN or security app (firewall, antimalware,...) on the phone before trying to get the OAuth key.
+### Poista käytöstä ohjelmistot, jotka voivat häiritä OAuth-vahvistusta
+  - Poista puhelimesta käytöstä kaikki VPN- ja tietoturvasovellukset (palomuuri, haittaohjelmien torjunta, ...) ennen kuin yrität hankkia OAuth-avaimen.
 
 (aaps-ci-actions-permission)=
-### Check GitHub Actions Permission Settings
-  - Make sure GitHub Actions policies are set to “Allow all actions and reusable workflows” (Settings → Actions → General). If you change it, press **Save** below the options.
+### Tarkista GitHub Actionsin lupa-asetukset
+  - Varmista, että GitHub Actionsin käytännöt on asetettu tilaan ”Allow all actions and reusable workflows” (Settings → Actions → General). Jos muutat sitä, paina asetusten alla olevaa **Save**-painiketta.
 
   ![aaps_ci_actions_permission](../images/Building-the-App/CI/aaps-ci-actions-permission.png)
 
 `actions/checkout@v4` and `actions/setup-java@v4` are not allowed to be used in `xxxxx/AndroidAPS`. Actions in this workflow must be: within a repository owned by `xxxxx`
 
 (aaps-ci-workflow-permissions)=
-### Check GitHub Workflow Permissions Settings
-  - If the build fails immediately with an "Invalid workflow file" error similar to the one below, the default workflow permissions of your repository are too restrictive:
+### Tarkista GitHubin työnkulkujen lupa-asetukset
+  - Jos build-ajo epäonnistuu heti alla olevan kaltaisella ”Invalid workflow file” -virheellä, repositoriosi työnkulkujen oletusluvat ovat liian rajoittavat:
 
 ```
 Invalid workflow file
@@ -217,19 +217,19 @@ Error calling workflow 'xxxxx/AndroidAPS/.github/workflows/cleanup-workflow-runs
 The nested job 'cleanup' is requesting 'actions: write', but is only allowed 'actions: none'.
 ```
 
-  - Make sure Workflow permissions are set to “Read and write permissions” (Settings → Actions → General → Workflow permissions), then save and re-run the build workflow.
+  - Varmista, että Workflow permissions on asetettu tilaan ”Read and write permissions” (Settings → Actions → General → Workflow permissions), tallenna ja aja build-työnkulku sitten uudelleen.
 
   ![aaps_ci_workflow_permissions](../images/Building-the-App/CI/aaps-ci-workflow-permissions.jpg)
 
 (aaps-ci-password-special-characters)=
-### Build Fails Checking The Keystore Password
-  - In the [build log](#aaps-ci-read-the-logs), the step **Validating keystore, alias and password** fails with `Either KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, or KEY_ALIAS is incorrect`, followed by `Keystore was tampered with, or password was incorrect`. The build stops there: the keystore and passwords are checked before AAPS is built.
+### Build-ajo epäonnistuu keystoren salasanan tarkistuksessa
+  - [Build-lokissa](#aaps-ci-read-the-logs) vaihe **Validating keystore, alias and password** epäonnistuu virheellä `Either KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, or KEY_ALIAS is incorrect`, jonka jälkeen tulee `Keystore was tampered with, or password was incorrect`. Build-ajo pysähtyy siihen: keystore ja salasanat tarkistetaan ennen kuin AAPS rakennetaan.
 
-  ![Wrong keystore password in the build log](../images/Building-the-App/CI/aaps_ci_password_wrong.png)
+  ![Väärä keystoren salasana build-lokissa](../images/Building-the-App/CI/aaps_ci_password_wrong.png)
 
-  - The build workflow keeps every character of your passwords intact. Enter `KEYSTORE_PASSWORD` and `KEY_PASSWORD` exactly as they are, without adding a backslash or any other escape character. If you added backslashes, [update the secrets](#aaps-ci-update-secret) with the password exactly as it is. The example below is wrong: the password is `Example2026`, the backslash was added.
+  - Build-työnkulku säilyttää salasanojesi jokaisen merkin muuttumattomana. Syötä `KEYSTORE_PASSWORD` ja `KEY_PASSWORD` täsmälleen sellaisinaan lisäämättä kenoviivaa tai muuta escape-merkkiä. Jos lisäsit kenoviivoja, [päivitä secretit](#aaps-ci-update-secret) niin, että salasana on täsmälleen sellaisenaan. Alla oleva esimerkki on väärin: salasana on `Example2026`, ja kenoviiva on lisätty.
 
-  ![Password entered with an added backslash](../images/Building-the-App/CI/aaps_ci_password_escaped.png)
+  ![Salasana, johon on lisätty kenoviiva](../images/Building-the-App/CI/aaps_ci_password_escaped.png)
 
-  - If the build still fails when signing the APK although your password is correct, and the password contains `$`, a backtick, `"` or `\`, the workflow file in your fork is older than September 2026 and still parses these characters. [Sync your fork](#Update-to-new-version-update-your-repo) with the latest dev, then re-run the build workflow.
-  - The vertical bar `|` is a special case. The preparation page of [Option 1](#aaps-ci-option1) combines the keystore, passwords and alias into one `KEYSTORE_SET` secret separated by `|`, and the workflow splits it on that character. The password generated by the preparation page contains only letters and digits, so this cannot happen with Option 1. It can only happen if you assembled a `KEYSTORE_SET` secret yourself from a password containing `|`. In that case, delete `KEYSTORE_SET` and enter the separate secrets of [Option 2](#aaps-ci-option2) instead.
+  - Jos build-ajo epäonnistuu edelleen APK:n allekirjoituksessa, vaikka salasanasi on oikein, ja salasanassa on `$`, gravis (backtick), `"` tai `\`, forkkisi työnkulkutiedosto on syyskuuta 2026 vanhempi ja tulkitsee yhä nämä merkit. [Synkronoi forkkisi](#Update-to-new-version-update-your-repo) uusimpaan dev-versioon ja aja build-työnkulku sitten uudelleen.
+  - Pystyviiva `|` on erikoistapaus. [Vaihtoehdon 1](#aaps-ci-option1) valmistelusivu yhdistää keystoren, salasanat ja aliaksen yhdeksi `KEYSTORE_SET`-secretiksi, jossa osat erotetaan merkillä `|`, ja työnkulku jakaa sen osiin tämän merkin kohdalta. Valmistelusivun luomassa salasanassa on vain kirjaimia ja numeroita, joten näin ei voi käydä vaihtoehdossa 1. Näin voi käydä vain, jos kokosit `KEYSTORE_SET`-secretin itse salasanasta, jossa on merkki `|`. Poista siinä tapauksessa `KEYSTORE_SET` ja syötä sen sijaan [vaihtoehdon 2](#aaps-ci-option2) erilliset secretit.
