@@ -11,7 +11,7 @@
 
 הגרסה הנוכחית של **AAPS** (4.0) דורשת טלפון חכם עם Google **Android 12.0 ומעלה**. אם אתם שוקלים לקנות טלפון חדש (נכון לינואר 2026), **עדיף Android 16**. Android 15 אינו מומלץ.
 
-Check [Facebook or Discord](../GettingHelp/WhereCanIGetHelp.md) for latest updates on this subject.
+בדקו ב-[Facebook או Discord](../GettingHelp/WhereCanIGetHelp.md) את העדכונים האחרונים בנושא.
 
 מטעמי בטיחות, מומלץ מאוד למשתמשים לשמור על גרסת **AAPS** שבנו מעודכנת. עם זאת, עבור משתמשים שאינם יכולים להשתמש במכשיר עם Android 12.0 ומעלה, גרסאות קודמות של **AAPS** שמתאימות לגרסאות Android ישנות עדיין זמינות. ראו: [הערות גרסה](#maintenance-android-version-aaps-version).
 
@@ -22,28 +22,28 @@ Check [Facebook or Discord](../GettingHelp/WhereCanIGetHelp.md) for latest updat
 
 ## רשימת טלפונים שנבדקו
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). Contribute by filling out the [Google form](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) and adding your setup!
+אנו מתחזקים רשימה של [תצורות חומרה שנבדקו](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), שניתן [לעיין בה באמצעות ממשק ידידותי](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). תרמו באמצעות מילוי [טופס Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) והוספת התצורה שלכם!
 
-This list provides user feedback on the usage of a phone along with **AAPS** and a given pump and CGM. It can help you check if your phone / pump / CGM has been used successfully by other users.
+רשימה זו מספקת משוב ממשתמשים על שימוש בטלפון עם **AAPS** ועם משאבה ו-CGM מסוימים. היא יכולה לעזור לכם לבדוק אם משתמשים אחרים השתמשו בהצלחה בטלפון / במשאבה / ב-CGM שלכם.
 
-The document is read-only. בעזרת CTRL-F ניתן לחפש בטקסט של גיליון Google.
+המסמך הוא לקריאה בלבד. בעזרת CTRL-F ניתן לחפש בטקסט של גיליון Google.
 
-To record your test of a hardware setup, please fill in this [form](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform). אחרי מילוי הטופס, הגיליון מתעדכן אוטומטית כל 5 דקות.
+כדי לתעד את הבדיקה שלכם לתצורת חומרה, מלאו את ה[טופס](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) הזה. אחרי מילוי הטופס, הגיליון מתעדכן אוטומטית כל 5 דקות.
 
 אם יש בעיות בגיליון, פנו למתחזק שלו, *@theodoor5137*, ב-Discord, או ראו את הדף [איפה אפשר לקבל עזרה?](../GettingHelp/WhereCanIGetHelp.md).
 
-## I didn't find my phone
+## לא מצאתי את הטלפון שלי
 
-If you have questions regarding a specific phone model, please search or ask in our [Facebook or Discord community](../GettingHelp/WhereCanIGetHelp.md).
+אם יש לכם שאלות על דגם טלפון מסוים, חפשו או שאלו ב[קהילת Facebook או Discord שלנו](../GettingHelp/WhereCanIGetHelp.md).
 
-To make a donation of smartphone or smartwatch models that still need testing, please email <donations@androidaps.org>.
+כדי לתרום דגמי טלפונים חכמים או שעונים חכמים שעדיין זקוקים לבדיקה, שלחו הודעת דוא״ל ל-<donations@androidaps.org>.
 
 (Phones-phone-wallpaper)=
 
 ## תמונת רקע לטלפון
 
-If you want to decorate your phone with more **AAPS**, you can download your background image [here](../images/bg_phone.jpg)!
+אם ברצונכם לקשט את הטלפון בעוד **AAPS**, תוכלו להוריד תמונת רקע [כאן](../images/bg_phone.jpg)!
 
-![phone background](../images/bg_phone_thump.jpg)
+![רקע לטלפון](../images/bg_phone_thump.jpg)
 
-Design: Thiago :)
+עיצוב: Thiago :)
