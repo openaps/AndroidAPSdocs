@@ -2,46 +2,46 @@
 
 # פתרון תקלות ב-NSClient
 
-NSClient relies on stable communication with Nightscout. An unstable connection leads to synchronization errors and high data usage.
+NSClient תלוי בתקשורת יציבה עם Nightscout. חיבור לא יציב מוביל לשגיאות סנכרון ולצריכת נתונים גבוהה.
 
-If nobody is following you on Nightscout you can choose to pause NSClient to save battery life or you can choose to setup NSClient so that it only connects when on Wi-Fi and/or during charging.
+אם איש אינו עוקב אחריכם ב־Nightscout, ניתן לבחור להשהות את NSClient כדי לחסוך בסוללה, או להגדירו כך שיתחבר רק בחיבור Wi-Fi ו/או במהלך טעינה.
 
-* How to detect an unstable connection?
+* כיצד לזהות חיבור לא יציב?
 
-יש לפתוח את מסך NSClient (**הגדרות תצורה** > **תקשורת** > **NSClientV3** > **פתיחת תוסף**) ולעקוב אחרי **מצב** ואחרי היומן. כאשר websockets מופעלים, המצב אמור להישאר "connected" (מחובר), וביומן כמעט לא אמורות להופיע הודעות על התחברות מחדש. If you see many reconnections, then there is a problem.
+יש לפתוח את מסך NSClient (**הגדרות תצורה** > **תקשורת** > **NSClientV3** > **פתיחת תוסף**) ולעקוב אחרי **מצב** ואחרי היומן. כאשר websockets מופעלים, המצב אמור להישאר "connected" (מחובר), וביומן כמעט לא אמורות להופיע הודעות על התחברות מחדש. אם אתם רואים התחברויות חוזרות רבות, קיימת בעיה.
 
-* Restart
+* הפעלה מחדש
 
 כצעד ראשון, יש להפעיל מחדש את Nightscout ואחר כך את הטלפון, כדי לראות אם הבעיה נשארת.
 
 אם Nightscout שלכם מתארח ב־Heroku, ניתן להפעילו מחדש כך: התחברו ל־Heroku, לחצו על שם אפליקציית nightscout שלכם, לחצו על תפריט 'More' ואז על 'Restart all dynos'.
 
-For other hosts, please follow your hosts guidance documentation.
+בשרתים מארחים אחרים, פעלו לפי תיעוד ההנחיות של ספק האירוח שלכם.
 
-* Phone issues
+* בעיות בטלפון
 
-Android may put your phone into a sleep mode. בדקו אם הוגדרה החרגה עבור AAPS באפשרויות צריכת החשמל של הטלפון, כדי לאפשר לו לפעול ברקע כל הזמן.
+Android עשוי להעביר את הטלפון למצב שינה. בדקו אם הוגדרה החרגה עבור AAPS באפשרויות צריכת החשמל של הטלפון, כדי לאפשר לו לפעול ברקע כל הזמן.
 
-Check the NSClient again when in strong network signal location.
+בדקו שוב את NSClient במקום שבו אות הרשת חזק.
 
-Try another phone.
+נסו טלפון אחר.
 
 * Nightscout
 
-If your site is hosted on Azure, many people have found that connection issues have improved since moving to Heroku.
+אם האתר שלכם מתארח ב־Azure, משתמשים רבים מצאו שבעיות החיבור השתפרו לאחר המעבר ל־Heroku.
 
-A workaround to connection issues in Azure is to set in Application settings HTTP protocol to 2.0 and Websockets to ON
+דרך לעקוף בעיות חיבור ב־Azure היא להגדיר ב־Application settings את HTTP protocol ל־2.0 ואת Websockets ל־ON
 
     {admonition} שליטה מרחוק צריכה websockets
     :class: important
     Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. אם חיבור ה-websocket מתנתק שוב ושוב, השליטה מרחוק לא עובדת. סנכרון הנתונים עדיין עובד, אבל לאט יותר. השרת המארח של Nightscout חייב לתמוך ב-websockets.
 
-* No BG reading from Nightscout
+* אין קריאות סוכר בדם מ־Nightscout
 
 אם **AAPS** מתחבר ל-Nightscout כראוי, אבל ערך הסוכר מוצג כ-N/A: ב[הגדרות NSClientV3](#Preferences-nsclient) יש לפתוח את **סנכרון** ולהפעיל את **קבלת נתוני CGM מ־Nightscout**. אפשרות זו מוסתרת כאשר השליטה ממכשיר לקוח מופעלת ([מצב מוקשח](#client-master-control-hardened-mode)); במקרה זה יש לוודא ש**נתוני סוכר מ-NSClient** נבחר ב**הגדרות תצורה** ← **מקור ערכי הסוכר**.
 
-* If you still get an error...
+* אם עדיין מתקבלת שגיאה...
 
-Check the size of your database in MongoDB (or via the database size plugin in nightscout). If you are using the free tier in MongoDB, 496MB means it is full and needs to be cleaned up. [פעלו לפי הוראות Nightscout אלה לבדיקת גודל מסד הנתונים ולמחיקת נתונים](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
+בדקו את גודל מסד הנתונים ב־MongoDB (או באמצעות תוסף גודל מסד הנתונים ב־nightscout). אם אתם משתמשים במסלול החינמי ב־MongoDB, גודל של 496MB פירושו שמסד הנתונים מלא ויש לנקות אותו. [פעלו לפי הוראות Nightscout אלה לבדיקת גודל מסד הנתונים ולמחיקת נתונים](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
 
-Before clearing data from your database and if you haven't already set it up, you should consider donating your AAPS data to the Open Humans project (for research). The instructions are on the [OpenHumans configuration page](../SupportingAaps/OpenHumans.md).
+לפני מחיקת נתונים ממסד הנתונים, ואם עדיין לא הגדרתם זאת, כדאי לשקול לתרום את נתוני AAPS שלכם לפרויקט Open Humans (למחקר). ההוראות נמצאות ב[דף הגדרת OpenHumans](../SupportingAaps/OpenHumans.md).
