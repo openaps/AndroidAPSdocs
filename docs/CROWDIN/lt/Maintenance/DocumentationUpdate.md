@@ -38,7 +38,7 @@ tocdepth: 1
 
 ## 2025 m. sausis
 
-- [3.4](#version3400) release and documentation update roll-up (Wizard, Computer build versions, Config Builder)
+- [3.4](#version3400) versijos ir dokumentacijos atnaujinimų suvestinė (vedlys, kūrimo kompiuteryje versijos, Config Builder)
 - NGJ sąrašo atnaujinimas. Pašalinti Dexcom G5, Tomato, Glimp.
 - [Infuzijos vietų rotacijos sąsaja](#Aapsscreens-site-rotation)
 - [Veikimo režimas](#AapsScreens-running-mode)
