@@ -1,18 +1,18 @@
 # CareSens
 
-There are different ways to use CareSens data with **AAPS**:
+CareSens duomenis su **AAPS** galima naudoti keliais būdais:
 
 - xDrip
 - Juggluco
 
-**Note:** You do not need the Sens365 follower app to connect to AAPS.
+**Pastaba:** norint prijungti prie AAPS, Sens365 sekėjo programėlės nereikia.
 
 ## 1. xDrip
 
-1. Install and set up the official CareSens app.
-2. In CareSens app, go to settings -> Manage Data and Connections -> turn on xDrip switch. Jei norite, skiltyje „others“ išjunkite duomenų ryšius su CareLevo, DIA:CONN, CloudLoop ir kt.
+1. Įdiekite ir sukonfigūruokite oficialią CareSens programėlę.
+2. CareSens programėlėje atverkite settings -> Manage Data and Connections -> įjunkite xDrip jungiklį. Jei norite, skiltyje „others“ išjunkite duomenų ryšius su CareLevo, DIA:CONN, CloudLoop ir kt.
 
-![CareSens App Data Connections](../images/eversenseapp-dataconnections.png)
+![CareSens programėlės duomenų ryšiai](../images/eversenseapp-dataconnections.png)
 
 
 2. Įdiekite xDrip: [xDrip](https://github.com/NightscoutFoundation/xDrip).
@@ -22,8 +22,8 @@ There are different ways to use CareSens data with **AAPS**:
 
 ## 2. Juggluco
 
-1. Install the Juggluco app.
-2. In Juggluco, open the left menu and select `Photo`
+1. Įdiekite Juggluco programėlę.
+2. Juggluco programėlėje atverkite kairįjį meniu ir pasirinkite `Photo`.
 3. Nuskaitykite ant jutiklio pakuotės esantį QR kodą.
-4. In left menu -> settings -> exchange data make sure xDrip broadcast is turned on.
+4. Kairysis meniu -> settings -> exchange data: įsitikinkite, kad įjungta xDrip broadcast parinktis.
 5. **AAPS** skiltyje [**Konfigūracija → Glikemijos šaltinis**](#Config-Builder-bg-source) pasirinkite xDrip.
