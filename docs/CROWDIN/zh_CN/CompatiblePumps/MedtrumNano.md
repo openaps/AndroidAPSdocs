@@ -16,10 +16,10 @@
 ## 硬件和软件要求
 * **兼容的移宇（Medtrum）泵底座与储药器贴片**
     - 当前支持：
-        - Medtrum TouchCare Nano 200U with pumpbase refs: **MD0201** and **MD8201**.
+        - 移宇 TouchCare Nano 200U，泵底座型号：**MD0201** 和 **MD8201**。
         - 移宇 TouchCare 300U，泵底座型号：**MD8301**。
         - 若您持有不受支持的型号，并愿意捐赠硬件或协助测试，请通过Discord[此处](https://discordapp.com/channels/629952586895851530/1076120802476441641)联系我们。
-* **AAPS built and installed** using the [Build APK](../SettingUpAaps/BuildingAaps.md) instructions.
+* 已按照 [构建（Building）AAPS](../SettingUpAaps/BuildingAaps.md) 的说明**构建并安装 AAPS**。
 * **兼容的Android手机**（需具备BLE蓝牙连接功能）
     - 请参阅 AAPS [发布说明](../Maintenance/ReleaseNotes.md)
 
@@ -33,133 +33,133 @@
 
 **当未连接AAPS时，您的胰岛素泵不会停止输注胰岛素** 泵中已按当前激活的配置文件设定了默认基础率。只要AAPS处于运行状态，就会发送最长持续120分钟的临时基础率指令。若因某些原因（如因胰岛素泵与手机距离过远导致通讯中断）泵体未能接收到新指令，临时基础率结束后将自动恢复为泵体预设的基础率。
 
-**The AAPS Profile does not support a 30 minute basal rate time frame** If you are new to AAPS and are setting up your basal rate profile for the first time, please be aware that basal rates starting on a half-hour basis are not supported, and you will need to adjust your basal rate profile to start on the hour. 例如，若您设置了09:30开始、持续2小时至11:30结束的1.1单位基础率，该设置将无法生效。您需要将这个1.1单位的基础率时间段调整为9:00-11:00或10:00-12:00。尽管移宇胰岛素泵硬件本身支持30分钟基础率间隔设置，但AAPS当前算法尚无法兼容此类设置。
+**AAPS 配置文件不支持以 30 分钟为单位的基础率时间段** 如果您是 AAPS 新用户，第一次设置基础率配置文件，请注意：不支持从半点开始的基础率，您需要调整基础率配置文件，让每个时间段都从整点开始。例如，若您设置了09:30开始、持续2小时至11:30结束的1.1单位基础率，该设置将无法生效。您需要将这个1.1单位的基础率时间段调整为9:00-11:00或10:00-12:00。尽管移宇胰岛素泵硬件本身支持30分钟基础率间隔设置，但AAPS当前算法尚无法兼容此类设置。
 
-**AAPS 不支持 0 U/h 的配置文件基础率** 虽然移宇胰岛素泵支持零基础率，但 AAPS 使用配置文件基础率的倍数来决定自动治疗，因此无法在零基础率下工作。 The minimum profile basal rate is 0.05 U/h.
+**AAPS 不支持 0 U/h 的配置文件基础率** 虽然移宇胰岛素泵支持零基础率，但 AAPS 使用配置文件基础率的倍数来决定自动治疗，因此无法在零基础率下工作。配置文件的最低基础率为 0.05 U/h。
 
 可以通过“断开泵连接”功能，或者组合使用“禁用闭环/临时基础率”或“暂停闭环/临时基础率”，实现临时零基础率。
 
 ## 设置
 
 ```{caution}
-When you activate a patch with **AAPS**, you **MUST** turn off every other device that can talk to the Medtrum pump base, for example an active PDM or the Medtrum app.
+当您用 **AAPS** 激活贴片时，**必须**关闭所有其他能与移宇泵底座通讯的设备，例如正在使用的 PDM 或移宇应用。
 ```
 
 ### 步骤1：选择移宇胰岛素泵
 
 #### Option 1: New installations
 
-If you are installing **AAPS** for the first time, the **Setup Wizard** guides you through the setup. Select **Medtrum** when you reach the **Pump** step.
+如果您是第一次安装 **AAPS**，**设置向导**会引导您完成设置。到达 **胰岛素泵** 步骤时，请选择 **移宇**。
 
-If in doubt, you can also select **Virtual Pump** and select **Medtrum** later, after setting up **AAPS** (see option 2).
+如果不确定，您也可以先选择 **虚拟泵**，在设置好 **AAPS** 之后再选择 **移宇**（见方法 2）。
 
-![Setup Wizard pump step](../images/setup-wizard/Wizard-Pump.png)
+![设置向导的胰岛素泵步骤](../images/setup-wizard/Wizard-Pump.png)
 
-#### Option 2: The Configuration screen
+#### 方式二：配置界面
 
-On an existing installation you can select the **Medtrum** pump in [Configuration > Pump](#Config-Builder-pump):
+在已有的安装中，您可以在 [配置 > 胰岛素泵](#Config-Builder-pump) 中选择 **移宇** 泵：
 
-Open the top-left **menu** (☰), tap **Configuration** > **Pump**, and select the **Medtrum** card. 同一时间只能启用一个泵。
+打开左上角的 **菜单**（☰），点击 **配置** > **胰岛素泵**，然后选择 **移宇** 卡片。同一时间只能启用一个泵。
 
-![Configuration > Pump with the Medtrum plugin](../images/v4/Configuration/configuration_pump_list_4.png)
+![配置 > 胰岛素泵，其中有移宇插件](../images/v4/Configuration/configuration_pump_list_4.png)
 
-Once it is selected, the **Medtrum** card shows two buttons, **Settings** and **Open plugin**:
+选中后，**移宇** 卡片会显示两个按钮：**设置** 和 **打开插件**：
 
-![The Medtrum plugin selected in Configuration > Pump](../images/v4/Pumps/medtrum_enabled.png)
+![在配置 > 胰岛素泵中选中的移宇插件](../images/v4/Pumps/medtrum_enabled.png)
 
-**Open plugin** (or **Manage → Pump**) opens the Medtrum pump screen. You use it to change patches and to see the pump status. Before a patch is activated it looks like this:
+**打开插件**（或 **管理 → 胰岛素泵**）会打开移宇泵界面。您可以用它更换贴片和查看泵的状态。激活贴片之前，界面如下：
 
-![Medtrum pump screen before pairing](../images/v4/Pumps/medtrum_pump_screen.png)
+![配对前的移宇泵界面](../images/v4/Pumps/medtrum_pump_screen.png)
 
 (medtrum-step-2)=
 ### 步骤2：调整移宇设置
 
-Tap **Settings** on the **Medtrum** card in **Configuration** > **Pump**. You can also tap the gear icon in the top-right corner of the Medtrum pump screen. This opens the **Medtrum pump settings**:
+在 **配置** > **胰岛素泵** 中，点击 **移宇** 卡片上的 **设置**。您也可以点击移宇泵界面右上角的齿轮图标。这会打开 **Medtrum 泵设置**：
 
-![Medtrum driver settings](../images/v4/Pumps/medtrum_settings.png)
+![移宇驱动程序设置](../images/v4/Pumps/medtrum_settings.png)
 
 ```{note}
-There is no **Serial Number** setting any more. **AAPS** finds your pump base with a Bluetooth scan the first time you activate a patch (see [Step 3](#medtrum-activate-patch)), and remembers its serial number. To use a different pump base, see [Unpair](#medtrum-unpair).
+现在已经没有 **序列号** 设置了。第一次激活贴片时，**AAPS** 会通过蓝牙扫描找到您的泵底座（见[步骤 3](#medtrum-activate-patch)），并记住它的序列号。要使用其他泵底座，请参阅[取消配对](#medtrum-unpair)。
 ```
 
-#### Alarm Settings
+#### 警报设置
 
 ***默认设置：蜂鸣声。***
 
-This setting changes the way that the pump alerts you when there is a warning or error.
+此设置决定出现警告或错误时泵如何提醒您。
 
-- **Beep**: the patch beeps on alarms and warnings.
-- **Silent**: the patch does not alert you on alarms and warnings.
+- **蜂鸣声**：出现警报和警告时，贴片会发出蜂鸣声。
+- **静音**：出现警报和警告时，贴片不会提醒您。
 
-Note: In silent mode **AAPS** still sounds the alarm, depending on your phone's volume settings. If you do not respond to the alarm, the patch eventually beeps.
+注意：在静音模式下，**AAPS** 仍会发出警报，具体取决于手机的音量设置。如果您不响应警报，贴片最终会发出蜂鸣声。
 
 #### 泵警告通知
 
 ***默认状态：启用。***
 
-This setting changes the way **AAPS** shows notifications for non-critical pump warnings. When enabled, a notification is shown on the phone when a pump warning occurs, including:
+此设置决定 **AAPS** 如何显示非紧急的泵警告通知。启用后，出现泵警告时手机上会显示通知，包括：
 - 电量不足
-- Low reservoir (20 units)
-- Patch expires soon
+- 储药器药量低（20 单位）
+- 贴片即将到期
 
-We recommend leaving this enabled when the pump alarms are set to **Silent**. In either case these warnings are also shown on the Medtrum pump screen under [Active alarms](#medtrum-active-alarms).
+当泵警报设置为 **静音** 时，我们建议保持此设置为启用。无论哪种情况，这些警告也会显示在移宇泵界面的 [活动提醒](#medtrum-active-alarms) 下。
 
 (medtrum-patch-expiration)=
 #### 贴片到期
 
 ***默认状态：启用。***
 
-此设置将改变贴片的工作模式。 When enabled, the patch expires after 3 days and gives an audible warning if you have sound enabled. After 3 days and 8 hours the patch stops working.
+此设置将改变贴片的工作模式。启用后，贴片在 3 天后到期；如果您启用了声音，它会发出声音警告。 3 天 8 小时后，贴片停止工作。
 
-If this setting is disabled, the patch does not warn you before it stops. With recent pump base firmware, a patch runs for 5 days at most.
+如果禁用此设置，贴片在停止工作前不会警告您。使用较新的泵底座固件时，一个贴片最多运行 5 天。
 
-#### Pump expiry warning [hours]
+#### 泵到期警告[小时]
 
 ***默认值：72小时。***
 
-This setting changes the time of the expiration warning. When [Patch Expiration](#medtrum-patch-expiration) is enabled, **AAPS** shows a notification this many hours after activation.
+此设置决定到期警告的时间。当 [贴片到期](#medtrum-patch-expiration) 已启用时，**AAPS** 会在激活后经过这么多小时时显示通知。
 
-#### Hourly Maximum Insulin [Units]
+#### 每小时最大胰岛素量[单位]
 
 ***默认值：25单位。***
 
-此设置将修改每小时的最大胰岛素输注量。 If this limit is exceeded, the patch suspends and gives an alarm. You can reset the alarm with the **Reset alarms** button on the pump screen, see [Reset alarms](#nano-reset-alarms).
+此设置将修改每小时的最大胰岛素输注量。如果超过此限制，贴片会暂停输注并发出警报。您可以用泵界面上的 **重置警报** 按钮重置警报，请参阅 [重置警报](#nano-reset-alarms)。
 
 请根据您的胰岛素需求设置合理数值。
 
-#### Daily Maximum Insulin [Units]
+#### 每日最大胰岛素量[单位]
 
 ***默认值：80单位。***
 
-此设置将修改每日最大胰岛素输注量。 If this limit is exceeded, the patch suspends and gives an alarm. You can reset the alarm with the **Reset alarms** button on the pump screen, see [Reset alarms](#nano-reset-alarms).
+此设置将修改每日最大胰岛素输注量。如果超过此限制，贴片会暂停输注并发出警报。您可以用泵界面上的 **重置警报** 按钮重置警报，请参阅 [重置警报](#nano-reset-alarms)。
 
 请根据您的胰岛素需求设置合理数值。
 
-#### Scan on connection error
+#### 连接错误时扫描
 
 ***默认状态：关闭。***
 
 位于**高级设置**项下。
 
-Only enable this if you have connection problems. When enabled, the driver scans for the pump again before trying to reconnect to it. Make sure the Location permission for **AAPS** is set to "Allow all the time".
+只有在遇到连接问题时才启用此设置。启用后，驱动程序会在尝试重新连接泵之前再次扫描泵。请确保 **AAPS** 的位置信息权限设置为“始终允许”。
 
-### Step 2b: AAPS alert settings
+### 步骤 2b：AAPS 警报设置
 
-These settings are not part of the Medtrum driver. Open them from the **Settings** (gear) icon in the top-right corner of the main screen. See [Settings](../SettingUpAaps/Preferences.md) for more.
+这些设置不属于移宇驱动程序。请通过主界面右上角的 **设置**（齿轮）图标打开它们。更多信息请参阅 [设置](../SettingUpAaps/Preferences.md)。
 
 #### 蓝牙看门狗
 
-Open **Settings** > **Pump**:
+打开 **设置** > **胰岛素泵**：
 
 ![设置 > 胰岛素泵](../images/preferences/settings_pump.png)
 
-**BT Watchdog** switches off the phone's Bluetooth for one second if **AAPS** cannot connect to the pump. This may help on some phones where Bluetooth freezes.
+如果 **AAPS** 无法连接泵，**蓝牙看门狗** 会把手机的蓝牙关闭一秒钟。这对某些蓝牙会卡住的手机可能有帮助。
 
-Enable this setting if you often have connection problems with your pump.
+如果您经常遇到与泵的连接问题，请启用此设置。
 
 #### 本地警报
 
-Open **Settings** > **Local alerts**:
+打开 **设置** > **本地警报**：
 
 ![设置 > 本地警报](../images/preferences/settings_local_alerts.png)
 
@@ -167,209 +167,209 @@ Open **Settings** > **Local alerts**:
 
 ***默认状态：启用。***
 
-This setting is forced on when the Medtrum driver is enabled. It alerts you when the pump is unreachable. This can happen when the pump is out of range, or when it is not responding because of a faulty patch or pump base, for example when water leaks between the pump base and the patch.
+启用移宇驱动程序时，此设置会被强制开启。当无法连接泵时，它会提醒您。当泵超出范围，或者因为贴片或泵底座故障而没有响应时（例如水渗入泵底座和贴片之间），就可能发生这种情况。
 
 出于安全考虑，此设置不可禁用。
 
-##### Pump unreachable threshold
+##### 泵无法连接阈值
 
 ***默认值：30分钟。***
 
-This setting changes how long **AAPS** waits before alerting you that the pump is unreachable.
+此设置决定 **AAPS** 在提醒您无法连接泵之前等待多长时间。
 
-You can change this setting when using the Medtrum pump, but we recommend keeping it at 30 minutes for safety reasons.
+使用移宇泵时可以更改此设置，但出于安全考虑，我们建议保持为 30 分钟。
 
 (medtrum-activate-patch)=
 ### 步骤3：激活贴片
 
 **操作前须知：**
-- Have your Medtrum pump base and a new reservoir patch ready.
-- Turn off other devices that can talk to the Medtrum pump (PDM and Medtrum app).
-- Ideally, make sure **AAPS** is set up and a [profile is activated](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). If no profile is active, the activation starts with a **Profile required** step where you choose the profile to activate.
+- 请准备好您的移宇泵底座和一个新的储药器贴片。
+- 请关闭其他能与移宇泵通讯的设备（PDM 和移宇应用）。
+- 最好先确保 **AAPS** 已经设置好，并且已[激活配置文件](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)。如果没有激活的配置文件，激活会从 **需要配置文件** 步骤开始，您在这一步选择要激活的配置文件。
 
-#### Start the activation
+#### 开始激活
 
-Open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**. If you have set up [settings protection](#Preferences-protection), you must enter your password or PIN first.
+打开 [移宇泵界面](#nano-overview)（**管理 → 胰岛素泵**），然后点击 **更换贴片**。如果您设置了[设置保护](#Preferences-protection)，必须先输入密码或 PIN 码。
 
-If a patch is already active, you are asked to deactivate it first, see [Deactivate patch](#nano-deactivate-patch).
+如果已有激活的贴片，系统会先要求您停用它，请参阅 [停用贴片](#nano-deactivate-patch)。
 
-The activation is a step-by-step wizard. 请按照提示操作，完成新贴片的填充和激活。 Tap **Cancel** at any step to stop.
+激活过程是一个分步向导。请按照提示操作，完成新贴片的填充和激活。在任何步骤点击 **取消** 都可以停止。
 
 ```{important}
-Only put the patch on your body and insert the cannula when the wizard tells you to (after priming is complete).
+只有在向导提示时（充盈完成后），才把贴片贴到身上并插入输注导管。
 ```
 
-The first steps you see depend on your setup:
+您看到的前几个步骤取决于您的设置：
 
-1. **Profile required**: only if no profile is active. Select the profile to apply, then continue.
-2. **Find Pump**: only the first time, or after you used [Unpair](#medtrum-unpair). Connect the pump base to a fresh patch to power it on. **AAPS** scans for nearby Medtrum pump bases (their names start with `MT`). Tap yours in the list. **AAPS** saves its serial number, then goes straight to filling the patch.
+1. **需要配置文件**：仅在没有激活的配置文件时出现。选择要使用的配置文件，然后继续。
+2. **查找泵**：仅在第一次，或在您使用 [取消配对](#medtrum-unpair) 之后出现。把泵底座连接到一个新的贴片上，使它通电。 **AAPS** 会扫描附近的移宇泵底座（它们的名称以 `MT` 开头）。在列表中点击您的泵底座。 **AAPS** 会保存它的序列号，然后直接进入填充贴片步骤。
 
-   ![Find Pump step scanning for a Medtrum pump base](../images/medtrum/activation/FindPump.png)
+   ![查找泵步骤正在扫描移宇泵底座](../images/medtrum/activation/FindPump.png)
 
-3. **Activate Patch**: only when **AAPS** already knows your pump base. The screen says "No active patch. Press **Next** to begin the activation process." Make sure the pump base is **not** connected to the patch yet, then tap **Next**.
+3. **激活贴片**：仅在 **AAPS** 已经知道您的泵底座时出现。屏幕显示“无有效贴片。按 **下一步** 开始激活过程。”请确保泵底座**还没有**连接到贴片，然后点击 **下一步**。
 
 ![开始激活](../images/medtrum/activation/StartActivation.png)
 
-#### Connect and fill the patch
+#### 连接并填充贴片
 
 ![填充贴片](../images/medtrum/activation/FillPatch.png)
 
-Connect the pump base to the patch, remove the residual air and fill the patch with insulin. A minimum of 70 units is needed for activation. The screen shows the reservoir level. Do not attach the patch to your body yet.
+把泵底座连接到贴片，排尽残余空气，然后给贴片填充胰岛素。激活至少需要 70 单位。屏幕会显示储药器中的药量。现在还不要把贴片贴到身上。
 
-When the patch is detected and filled, the **Next** button appears. Tap it.
+检测到贴片并完成填充后，会出现 **下一步** 按钮。点击它。
 
-#### Select insulin
+#### 选择胰岛素
 
-This step only appears if you have more than one insulin set up in **AAPS**. Select the insulin you are filling the patch with. **AAPS** applies a profile switch with this insulin after activation.
+只有当您在 **AAPS** 中设置了不止一种胰岛素时，才会出现此步骤。选择您填充到贴片中的胰岛素。激活后，**AAPS** 会用这种胰岛素进行一次配置文件切换。
 
 #### 充盈贴片
 
 ![半按](../images/medtrum/activation/HalfPress.png)
 
-Do **not** remove the safety lock. Half-press the needle button on the patch, then tap **Next** to start priming.
+**不要**取下安全锁。半按贴片上的针头按钮，然后点击 **下一步** 开始充盈。
 
 ![充盈进度](../images/medtrum/activation/PrimeProgress.png)
 
-Wait for priming to complete.
+请等待充盈完成。
 
 ![充盈完成](../images/medtrum/activation/PrimeComplete.png)
 
-When priming is complete, tap **Next** to continue.
+充盈完成后，点击 **下一步** 继续。
 
 #### 部位轮换
 
-This step only appears if you manage pump sites with [Site Rotation](#Aapsscreens-site-rotation) (setting **Manage pump site rotation**). Choose where you place the patch on your body, or skip this step.
+只有当您使用 [部位轮换](#Aapsscreens-site-rotation) 管理输注部位时（设置 **管理泵部位轮换**），才会出现此步骤。选择您把贴片贴在身体的哪个部位，或者跳过此步骤。
 
 #### 安装贴片
 
 ![安装贴片](../images/medtrum/activation/AttachPatch.png)
 
-Clean the skin and remove the stickers. Remove the safety lock, attach the patch to your body, and press the needle button to insert the cannula.
+清洁皮肤并撕下贴纸。取下安全锁，把贴片贴到身上，然后按下针头按钮插入输注导管。
 
-Tap **Next** to activate the patch.
+点击 **下一步** 激活贴片。
 
 #### 激活贴片
 
 ![激活贴片](../images/medtrum/activation/ActivatePatch.png)
 
-**AAPS** activates the pump and sets the initial basal rate. Please wait. When activation is complete, the following screen appears:
+**AAPS** 会激活泵并设置初始基础率。请稍候。激活完成后，会出现以下界面：
 
 ![激活完成](../images/medtrum/activation/ActivationComplete.png)
 
 ```{admonition} Older screenshot
 :class: note
-Apart from **Find Pump**, the activation screenshots above are from an earlier **AAPS** version and may look different in **AAPS** 4.
+除了 **查找泵** 之外，上面的激活截图来自较早的 **AAPS** 版本，在 **AAPS** 4 中可能看起来不同。
 ```
 
-It shows how many units are left in the patch. Tap **OK** to return to the pump screen.
+它显示贴片中还剩多少单位。点击 **确定** 返回泵界面。
 
 ```{tip}
-After a new activation, [export your settings](../Maintenance/ExportImportSettings.md). This lets you recover this patch session later, for example on a new phone.
+新的激活完成后，请[导出您的设置](../Maintenance/ExportImportSettings.md)。这样您以后可以恢复这次贴片会话，例如在新手机上。
 ```
 
 (nano-deactivate-patch)=
 
 ### 停用贴片
 
-To deactivate the active patch, open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**.
+要停用当前的贴片，请打开 [移宇泵界面](#nano-overview)（**管理 → 胰岛素泵**），然后点击 **更换贴片**。
 
 ![停用贴片](../images/medtrum/activation/DeactivatePatch.png)
 
-You are asked to confirm that you want to deactivate the current patch. **This cannot be undone.** Tap **Next** to deactivate, or **Cancel** to return to the pump screen.
+系统会要求您确认要停用当前的贴片。**此操作无法撤销。**点击 **下一步** 停用，或点击 **取消** 返回泵界面。
 
 ![停用进度](../images/medtrum/activation/DeactivateProgress.png)
 
-If **AAPS** cannot deactivate the patch (for example because the pump base has already been removed from the patch), tap **Discard** to forget the current patch session. You can then activate a new patch.
+如果 **AAPS** 无法停用贴片（例如泵底座已经从贴片上取下），请点击 **丢弃** 忘记当前的贴片会话。然后您就可以激活新的贴片。
 
 ![停用完成](../images/medtrum/activation/DeactivateComplete.png)
 
-When deactivation is complete, retract the needle and remove the patch from your body. Remove the pump base and dispose of the used patch. Tap **OK** to return to the pump screen, or **Next** to start activating a new patch.
+停用完成后，收回针头，并把贴片从身上取下。取下泵底座，并处理掉用过的贴片。点击 **确定** 返回泵界面，或点击 **下一步** 开始激活新的贴片。
 
 (nano-resume-interrupted-activation)=
 
 ### 继续中断的激活
 
-If a patch activation is interrupted, for example because the phone battery runs out, you can resume it. Open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**.
+如果贴片激活被中断（例如手机电池没电），您可以继续激活。打开 [移宇泵界面](#nano-overview)（**管理 → 胰岛素泵**），然后点击 **更换贴片**。
 
 ![继续中断的激活](../images/medtrum/activation/ActivationInProgress.png)
 
-Tap **Next** to resume the activation. Tap **Discard** to reset the activation status, so you can activate a new patch.
+点击 **下一步** 继续激活。点击 **丢弃** 重置激活状态，这样您就可以激活新的贴片。
 
 ![正在读取激活状态](../images/medtrum/activation/ReadingActivationStatus.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots in **Deactivate patch** and **Resume interrupted activation** are from an earlier **AAPS** version and may look different in **AAPS** 4.
+**停用贴片** 和 **继续中断的激活** 中的截图来自较早的 **AAPS** 版本，在 **AAPS** 4 中可能看起来不同。
 ```
 
-The driver reads the activation status from the pump. If this works, the wizard continues at the step where it stopped.
+驱动程序会从泵读取激活状态。如果读取成功，向导会从中断的步骤继续。
 
 (nano-overview)=
 
-## Pump screen
+## 泵界面
 
-The Medtrum pump screen (**Manage → Pump**) shows the current status of the Medtrum patch. It also has buttons to change the patch, reset alarms and refresh the status. A banner at the top shows important states, for example **Patch not activated** or **Pump is suspended**.
+移宇泵界面（**管理 → 胰岛素泵**）显示移宇贴片的当前状态。它还有更换贴片、重置警报和刷新状态的按钮。顶部的横幅显示重要状态，例如 **贴片未激活** 或 **泵暂停了**。
 
-![Medtrum pump screen with an active patch](../images/v4/Pumps/medtrum_pump_screen_active.png)
+![贴片已激活的移宇泵界面](../images/v4/Pumps/medtrum_pump_screen_active.png)
 
-The screen can show these rows. Some rows only appear when they have a value.
+界面可以显示以下几行。有些行只在有值时才显示。
 
-- **Last connection**: how long ago **AAPS** last connected to the pump.
-- **Last bolus**: the last bolus that was delivered.
-- **Battery**: the current battery voltage of the patch.
-- **Reservoir**: the current reservoir level.
-- **Serial number**: the serial number of your pump base.
-- **Pump state**: the current state of the pump. For example **Active** (the patch is activated and running normally) or **Stopped** (the patch is not activated).
-- **Base basal rate**: the basal rate from your profile that is running now.
-- **Temp basal**: the temporary basal rate, if one is running.
-- **Active bolus**: the bolus that is being delivered right now.
-- **Active alarms**: see [below](#medtrum-active-alarms).
-- **Pump type**: the model of your pump base.
-- **FW version**: the firmware version of the pump base.
-- **Patch no**: the sequence number of the activated patch. It goes up by one every time you activate a new patch.
-- **Activation**: the date and time the patch was activated, and how long ago that was.
-- **Patch expires**: the date and time when the patch expires. Shows **Not enabled** if [Patch Expiration](#medtrum-patch-expiration) is off.
+- **上次连接**：**AAPS** 上次连接泵是多久以前。
+- **上次大剂量**：最近一次输注的大剂量。
+- **电池**：贴片当前的电池电压。
+- **储药器**：储药器中当前的药量。
+- **序列号**：您的泵底座的序列号。
+- **泵状态**：泵当前的状态。例如 **已激活**（贴片已激活并正常运行）或 **已停止**（贴片未激活）。
+- **基础率**：您的配置文件中当前正在运行的基础率。
+- **临时基础率**：正在运行的临时基础率（如果有）。
+- **活性大剂量**：当前正在输注的大剂量。
+- **活动提醒**：请参阅[下文](#medtrum-active-alarms)。
+- **泵类型**：您的泵底座的型号。
+- **固件版本**：泵底座的固件版本。
+- **贴片编号**：已激活贴片的序号。每次激活新的贴片，它都会加 1。
+- **激活**：贴片激活的日期和时间，以及距今多久。
+- **贴片过期**：贴片到期的日期和时间。如果 [贴片到期](#medtrum-patch-expiration) 已关闭，则显示 **未启用**。
 
 (medtrum-active-alarms)=
-### Active alarms
+### 活动提醒
 
-This row shows any alarms that are active right now, for example a low reservoir or an expiring patch.
+这一行显示当前所有活动的警报，例如储药器药量低或贴片即将到期。
 
-### Refresh
+### 刷新
 
-This button refreshes the status of the patch. It is only available when a patch is active and **AAPS** is not connected to the pump at that moment.
+此按钮刷新贴片的状态。只有当有激活的贴片，并且 **AAPS** 此时没有连接泵时，才能使用它。
 
-### Change Patch
+### 更换贴片
 
-This button starts the wizard to change the patch. 详见[激活贴片](#medtrum-activate-patch)获取更多信息。
+此按钮启动更换贴片的向导。详见[激活贴片](#medtrum-activate-patch)获取更多信息。
 
 (medtrum-unpair)=
-### Unpair
+### 取消配对
 
-This button only appears when **AAPS** knows a pump base. It clears the stored pump base serial number and disconnects. The next time you activate a patch, **AAPS** scans for a pump base again (the **Find Pump** step). Use this if you switch to a different pump base. Only do this when no patch is active.
+只有当 **AAPS** 知道一个泵底座时，才会显示此按钮。它会清除保存的泵底座序列号并断开连接。下次激活贴片时，**AAPS** 会再次扫描泵底座（**查找泵** 步骤）。如果您要换用其他泵底座，请使用此按钮。只有在没有激活的贴片时才这样做。
 
 (nano-reset-alarms)=
 
 ### 重置警报
 
-The **Reset alarms** button only appears on the pump screen when the patch has suspended itself, for example after a maximum daily insulin alarm. Tap it to reset the alarms and resume insulin delivery.
+只有当贴片自己暂停输注时（例如出现每日最大胰岛素量警报之后），泵界面上才会显示 **重置警报** 按钮。点击它可以重置警报并恢复胰岛素输注。
 
 ![重置警报](../images/medtrum/ResetAlarms.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump screen looks different, but the **Reset alarms** button works the same way.
+上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中泵界面看起来不同，但 **重置警报** 按钮的作用相同。
 ```
 
 ## 切换手机，导出/导入设置
 
-When you switch to a new phone, do the following:
-* [Export settings](../Maintenance/ExportImportSettings.md) on your old phone.
-* Transfer the settings file from the old phone to the new phone, and import it into **AAPS**. Tick **Also replace pump settings** on the import screen, otherwise the patch session is not transferred to the new phone.
+换用新手机时，请按以下步骤操作：
+* 在旧手机上[导出设置](../Maintenance/ExportImportSettings.md)。
+* 把设置文件从旧手机传到新手机，然后导入到 **AAPS** 中。在导入界面上勾选 **同时替换泵设置**，否则贴片会话不会转移到新手机。
 
-The imported settings file must be from the patch session you are using now, otherwise the patch will not connect (see [Tubeless pumps](#ExportImportSettings-tubeless-pumps)).
+导入的设置文件必须来自您现在使用的贴片会话，否则贴片无法连接（请参阅[无管泵](#ExportImportSettings-tubeless-pumps)）。
 
-After a settings import, the driver syncs the history with the pump. This can take a while, depending on the age of the settings file. The progress ("Syncing records, ... left") is shown on the main screen:
+导入设置后，驱动程序会与泵同步历史记录。这可能需要一段时间，取决于设置文件有多旧。同步进度（“正在同步记录，剩余……条”）会显示在主界面上：
 
 ![同步进度](../images/medtrum/SyncProgress.png)
 
@@ -379,16 +379,16 @@ After a settings import, the driver syncs the history with the pump. This can ta
 
 ### 连接问题
 
-If you have connection timeouts or other connection problems:
-- In the Android app settings for **AAPS**, set the Location permission to "Allow all the time".
-- Try enabling **Scan on connection error** (Medtrum settings > **Advanced Settings**) and **BT Watchdog** (**Settings** > **Pump**), see [Step 2](#medtrum-step-2).
+如果您遇到连接超时或其他连接问题：
+- 在 **AAPS** 的 Android 应用设置中，把位置信息权限设置为“始终允许”。
+- 尝试启用 **连接错误时扫描**（Medtrum 泵设置 > **高级设置**）和 **蓝牙看门狗**（**设置** > **胰岛素泵**），请参阅[步骤 2](#medtrum-step-2)。
 
 ### 蓝牙问题
 关于蓝牙连接、泵/Pod 掉线以及激活和连接方面的已知问题，请参见[蓝牙故障排除](../GettingHelp/BluetoothTroubleshooting.md)
 
 ### 激活中断
 
-If the activation is interrupted, for example by an empty phone battery or a phone crash, you can resume it. Tap **Change Patch** on the pump screen and follow the steps in [Resume interrupted activation](#nano-resume-interrupted-activation).
+如果激活被中断（例如手机电池没电或手机崩溃），您可以继续激活。点击泵界面上的 **更换贴片**，然后按照 [继续中断的激活](#nano-resume-interrupted-activation) 中的步骤操作。
 
 ### 预防贴片故障
 
@@ -402,5 +402,5 @@ If the activation is interrupted, for example by an empty phone battery or a pho
 
 -  **第0级：**查阅本文档相关章节，确保您已理解遇到问题的功能模块的正确运作方式。
 -  **第一级：**若您遇到的问题无法通过本文档解决，请通过[此邀请链接](https://discord.gg/4fQUWHZ4Mw)加入**Discord**平台的*#Medtrum*频道寻求帮助。
--  **Level 2:** Search existing issues to see if your issue has already been reported at [Issues](https://github.com/nightscout/AAPS/issues). If it exists, please confirm/comment/add information on your problem. 如果没有，请创建一个[新问题](https://github.com/nightscout/AndroidAPS/issues)并附上[您的日志文件](../GettingHelp/AccessingLogFiles.md)。
+-  **第二级：**请在 [Issues](https://github.com/nightscout/AAPS/issues) 中搜索现有问题，看看您的问题是否已经有人报告过。如果已经存在，请确认、评论或补充关于您的问题的信息。如果没有，请创建一个[新问题](https://github.com/nightscout/AndroidAPS/issues)并附上[您的日志文件](../GettingHelp/AccessingLogFiles.md)。
 -  **请保持耐心——我们社区成员多为热心志愿者，问题的解决往往需要用户和开发者双方投入时间与耐心。**
