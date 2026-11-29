@@ -22,7 +22,7 @@
 
 ## Обновление AAPS через Android Studio
 
-Follow [these instructions](./UpdateComputerBuild.md).
+Следуйте [этим инструкциям](./UpdateComputerBuild.md).
 
 ## Обновление AAPS из командной строки
 
