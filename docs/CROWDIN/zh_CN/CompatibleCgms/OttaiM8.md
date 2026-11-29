@@ -7,7 +7,7 @@
 
 -   启动传感器
 
-- Select **Syai/Ottai** in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- 在[**配置 → 血糖来源**](#Config-Builder-bg-source)中选择 **Syai/欧态**。
 
 请在Ottai应用中启用广播功能：
 
