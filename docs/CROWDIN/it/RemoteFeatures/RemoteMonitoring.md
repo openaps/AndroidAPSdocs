@@ -2,34 +2,34 @@
 
 ![Monitorare i bambini](../images/remote_control_and_following/KidsMonitoring.png)
 
-__AAPS__ offers several features for remote monitoring of type 1 diabetic children, and also facilitates remote commands which send instructions to __AAPS__ remotely. Similarly, __AAPSClient__ can also be used for remote monitoring to follow your partner's or friend's __AAPS__.
+__AAPS__ offre diverse funzioni per il monitoraggio remoto dei bambini con diabete di tipo 1, e rende possibili anche i comandi remoti, che inviano istruzioni ad __AAPS__ a distanza. Allo stesso modo, __AAPSClient__ si può usare per il monitoraggio remoto, per seguire __AAPS__ del tuo partner o di un amico.
 
 ## Funzioni
 
 - Il micro del bambino è controllato dal telefono del bambino con __AAPS__.
-- Caregivers can remotely follow viewing all relevant data such as glucose levels, carbs on board, insulin on board etc. using **AAPSClient apk** on their Android phone (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). Le impostazioni modificate in __AAPS__ si sincronizzano con __AAPSClient__ e viceversa.
+- Chi segue può vedere da remoto tutti i dati importanti, come glicemia, CHO attivi, insulina attiva e altro, usando l'**apk di AAPSClient** sul suo telefono Android (una versione di **AAPSClient** per iPhone è in sviluppo, vedi [AAPSClient](AapsClient.md)). Le impostazioni modificate in __AAPS__ si sincronizzano con __AAPSClient__ e viceversa.
 - Chi si prende cura del bambino può ricevere allarmi con l'**app xDrip in modalità follower** sul proprio telefono Android, se è configurata la modalità companion di xDrip.
-- Remote control of __AAPS__ using [SMS Commands](../RemoteFeatures/SMSCommands.md) is secured by two-factor authentication.
-- Remote control through __AAPSClient__ uses the signed command channel introduced in **AAPS** 4: the client must first be **paired** with the master (with a QR code or a PIN), and every command is confirmed and executed by the master. Each caregiver's phone can get its own [role](#client-master-control-roles), from read-only to full control — see [Master ↔ Client control](#client-master-control).
+- Il controllo remoto di __AAPS__ con i [Comandi SMS](../RemoteFeatures/SMSCommands.md) è protetto dall'autenticazione a due fattori.
+- Il controllo remoto tramite __AAPSClient__ usa il canale di comandi firmati introdotto in **AAPS** 4: il client deve prima essere **accoppiato** con il master (con un codice QR o un PIN) e ogni comando viene confermato ed eseguito dal master. Ogni telefono di chi segue può avere un proprio [ruolo](#client-master-control-roles), dalla sola lettura al controllo completo. Vedi [Controllo Master ↔ Client](#client-master-control).
 
 ## Strumenti e app per il monitoraggio remoto
 
 - [Nightscout](https://nightscout.github.io/) nel browser web (soprattutto per vedere i dati).
-- [__AAPSClient__](AapsClient.md) is a stripped down version of __AAPS__ capable of following the master __AAPS__ and, once **paired**, sending remote commands: carbs, __Temp Targets__, __Profile Switches__ and even boluses (see [Master ↔ Client control](#client-master-control)). There are 3 apps: [AAPSClient, AAPSClient2 & AAPSClient3 to download](https://github.com/nightscout/AndroidAPS/releases/), so a caregiver can follow up to three different persons from the same phone (e.g. two children with type 1, each with their own Nightscout account and master __AAPS__).
-- Dexcom follow if you are using original Dexcom app (BG values only).
-- [xDrip](../CompatibleCgms/xDrip.md) in follower mode (mainly BG values and **alarms**).
-- [Sugarmate](https://sugarmate.io/) or [Spike](https://spike-app.com/) on iOS (mainly BG values and **alarms**).
-- Some users find a full remote access tool like [TeamViewer](https://www.teamviewer.com/) to be helpful for advanced remote troubleshooting.
+- [__AAPSClient__](AapsClient.md) è una versione ridotta di __AAPS__ in grado di seguire __AAPS__ del master e, una volta **accoppiata**, di inviare comandi remoti: carboidrati, __Target Temporanei__, __Cambi profilo__ e perfino boli (vedi [Controllo Master ↔ Client](#client-master-control)). Le app sono 3: [AAPSClient, AAPSClient2 e AAPSClient3 da scaricare](https://github.com/nightscout/AndroidAPS/releases/), così chi segue può seguire fino a tre persone diverse dallo stesso telefono (per esempio due bambini con diabete di tipo 1, ognuno con il proprio account Nightscout e il proprio __AAPS__ master).
+- Dexcom Follow, se usi l'app Dexcom originale (solo valori di glicemia).
+- [xDrip](../CompatibleCgms/xDrip.md) in modalità follower (soprattutto valori di glicemia e **allarmi**).
+- [Sugarmate](https://sugarmate.io/) o [Spike](https://spike-app.com/) su iOS (soprattutto valori di glicemia e **allarmi**).
+- Alcuni utenti trovano utile uno strumento di accesso remoto completo come [TeamViewer](https://www.teamviewer.com/) per la risoluzione di problemi avanzata a distanza.
 
-## Smartwatch options
+## Opzioni per lo smartwatch
 
-A smartwatch can be a very useful tool in helping manage __AAPS__ with T1D kids. A couple of different options are possible:
+Uno smartwatch può essere molto utile per gestire __AAPS__ con i bambini con T1D. Ci sono diverse possibilità:
 
-- Option 1 - If __AAPSClient__ is installed on the caregiver's phone, the [AAPSClient WearOS app](https://github.com/nightscout/AndroidAPS/releases/) can be installed on a compatible smartwatch connected to the caregiver's phone. This will show current __BG__, loop status and bolus history, and allow carb entry, __Temp Targets__ and __Profile__ changes. If the client is **paired** with the master, the watch can also start a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
-- Option 2 - The [AAPS WearOS app](../WearOS/WearOsSmartwatch.md) can also be built and installed on a compatible smartwatch, connected to the kid's phone but worn by the caregiver. This includes all the functions listed above as well as the ability to bolus insulin directly, without the need to remove the kid's phone from their person.
-- Option 3 - Display only: a watch that **AAPS** does not support directly (Xiaomi, Amazfit, or a Wear OS watch showing a complication) can display glucose, IOB, COB and loop status through a companion app such as WatchDrip+ or GlucoDataHandler, fed by the **External Companion Apps** plugin of the **AAPS** or **AAPSClient** phone it is connected to. Vedi [App companion esterne](#watches-external-companion-apps).
+- Opzione 1: se __AAPSClient__ è installato sul telefono di chi segue, l'[app AAPSClient WearOS](https://github.com/nightscout/AndroidAPS/releases/) si può installare su uno smartwatch compatibile collegato al telefono di chi segue. Mostra la __glicemia__ attuale, lo stato del loop e la cronologia dei boli, e permette di inserire carboidrati e di cambiare __Target Temporanei__ e __Profilo__. Se il client è **accoppiato** con il master, l'orologio può anche avviare un **bolo**: il comando passa dal client al master, che lo conferma e lo eroga (vedi [Controllo Master ↔ Client](#client-master-control)).
+- Opzione 2: l'[app AAPS WearOS](../WearOS/WearOsSmartwatch.md) si può anche creare e installare su uno smartwatch compatibile, collegato al telefono del bambino ma indossato da chi segue. Include tutte le funzioni elencate sopra e anche la possibilità di erogare un bolo direttamente, senza dover togliere il telefono al bambino.
+- Opzione 3: solo visualizzazione. Un orologio che **AAPS** non supporta direttamente (Xiaomi, Amazfit o un orologio Wear OS con una complicazione) può mostrare glicemia, IOB, CHO attivi e stato del loop tramite un'app companion come WatchDrip+ o GlucoDataHandler, alimentata dal plugin **App companion esterne** di **AAPS** o del telefono con **AAPSClient** a cui è collegato. Vedi [App companion esterne](#watches-external-companion-apps).
 
 ## Cose da considerare
 
-- Consider time gap between master and follower due to time for up and download as well as the fact that __AAPS__ master phone will only upload after loop run.
-- What is your emergency plan for when remote control does not work (_e.g._ network problems or lost Bluetooth connection)? Always consider what will happen with **AAPS** if you suddenly can’t send a new command. **AAPS** overwrites the pump basal, ISF and ICR with the current profile values. Only use temporary profile switches (_i.e._ with a set time duration) if switching to a stronger insulin profile, in case your remote connection is disrupted. Then the pump will revert to the original profile when the time expires.
+- Considera il ritardo tra master e follower, dovuto ai tempi di caricamento e scaricamento e al fatto che il telefono master con __AAPS__ carica i dati solo dopo l'esecuzione del loop.
+- Qual è il tuo piano di emergenza per quando il controllo remoto non funziona (_ad es._ problemi di rete o connessione Bluetooth persa)? Pensa sempre a cosa succede con **AAPS** se all'improvviso non riesci a inviare un nuovo comando. **AAPS** sovrascrive basale, ISF e rapporto IC del micro con i valori del profilo attuale. Usa cambi di profilo temporanei (_cioè_ con una durata stabilita) solo se passi a un profilo con insulina più forte, nel caso la connessione remota si interrompa. Alla scadenza del tempo, il micro tornerà al profilo originale.
