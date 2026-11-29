@@ -7,7 +7,7 @@
 
 -   Démarrer le capteur
 
-- Select **Syai/Ottai** in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- Sélectionnez **Syai/Ottai** dans [**Configuration → Source GLY**](#Config-Builder-bg-source).
 
 Activez la diffusion (broadcast) dans l'application Ottai :
 
