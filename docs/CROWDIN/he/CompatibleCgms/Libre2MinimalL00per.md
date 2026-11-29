@@ -2,79 +2,79 @@
 
 הועבר מ־[MinimalL00per](https://www.minimallooper.com/post/how-to-setup-freestyle-libre-2-and-oop2-to-use-a-native-Bluetooth-connection-in-xdrip) ל־markdown ו**נבדק ועודכן**: 25 באוגוסט 2025, psonnera
 
-בתחתית מסמך זה יש רשימה של הגדרות מונחים. If you are unfamiliar with any terms or abbreviations feel free to *[jump below](#minimallooper-definitions)* for clarification.
+בתחתית מסמך זה יש רשימה של הגדרות מונחים. אם אינכם מכירים מונחים או קיצורים כלשהם, ניתן *[לדלג למטה](#minimallooper-definitions)* לקבלת הבהרה.
 
  
 
-## Configuration
+## תצורה
 
-### Hardware
+### חומרה
 
-- *FSL2 and 2+* **NOTE: US, CAN, NZ, AUS versions are NOT supported**
+- *FSL2 ו־2+* **הערה: גרסאות US, CAN, NZ, AUS אינן נתמכות**
 
-**(OPTIONAL) Reader** (not compatible with FSL2+)
+**(אופציונלי) קורא** (אינו תואם ל־FSL2+)
 
-- Reader 1 (with updated firmware)
+- קורא 1 (עם קושחה מעודכנת)
 
-- Reader 2
+- קורא 2
 
-*NOTE: If you plan to use the Reader in this solution, you MUST START the sensor with the READER FIRST. If you do not do this you will not be able to use the reader to gather readings from the activated sensor. אחרי שהחיישן סיים להתחמם, ניתן לקבל קריאות מאפליקציית LL או מ־xDrip.*
+*הערה: אם אתם מתכננים להשתמש בקורא בפתרון זה, חובה להפעיל תחילה את החיישן באמצעות הקורא. אם לא תעשו זאת, לא תוכלו להשתמש בקורא כדי לאסוף קריאות מהחיישן שהופעל. אחרי שהחיישן סיים להתחמם, ניתן לקבל קריאות מאפליקציית LL או מ־xDrip.*
 
-### Software
+### תוכנה
 
 **OOP** - Out of Process Algorithm, אפליקציית Android APK חיצונית המסייעת באחזור נתוני חיישן גולמיים לקבלת ערכי סוכר בדם. xDrip שולח ל־OOP את הנתונים הגולמיים שנאספו מ־FSL2 דרך BT, ו־OOP מחזיר ל־xDrip ערכי סוכר בדם.
 
 - **OOP2**
 
-  - **Works with European FSL2/2+ sensors only**
+  - **פועל עם חיישני FSL2/2+ אירופיים בלבד**
 
-  - Closed source (not available on GitHub)
+  - קוד סגור (אינו זמין ב־GitHub)
 
   - המטרה היא לפענח את הערכים הגולמיים המוצפנים של החיישן ולהחזיר אותם ל־xDrip. לאחר מכן ניתן להשתמש ב־xDrip עם נתונים גולמיים, שדורשים כיול, או לקבל ערכי סוכר הדומים לאלה של קורא 1.
 
 [***xDrip***](https://jamorham.github.io/)
 
-- [*Nightly*](https://github.com/NightscoutFoundation/xDrip/releases) latest source code built each night. Not thoroughly tested
+- [*Nightly*](https://github.com/NightscoutFoundation/xDrip/releases) קוד המקור העדכני ביותר, שנבנה מדי לילה. לא נבדק ביסודיות
 
-- [*Stable*](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk) latest stable tested release.
+- [*Stable*](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk) הגרסה היציבה והבדוקה העדכנית ביותר.
 
 - **הערה: חיישנים חדשים דורשים אפליקציית OOP2 מעודכנת. לכן מומלץ להשתמש לפחות בגרסה היציבה (Stable) האחרונה של xDrip, שמתאימה ל־OOP2 האחרון.**
 
  
 
-## Process
+## תהליך
 
 - *תחילה הורידו והתקינו את האפליקציות שלהלן*
 - *הסרת אפליקציות שעלולות להתנגש*
 - *כיצד להפעיל חיישן FSL2 במצב Bluetooth מובנה בעזרת LL ו־xDrip
   - [*שלב 1: התקנה והגדרה של האפליקציות*](#minimallooper-step1)
   - [*שלב 2: הגדרות xDrip*](#minimallooper-step2)
-  - [*Step 3: Physically insert the sensor*](#minimallooper-step3)
+  - [*שלב 3: החדרה פיזית של החיישן*](#minimallooper-step3)
   - [*שלב 4: פתחו את אפליקציית LL והפעילו את החיישן בסריקת NFC הראשונה*](#minimallooper-step4)
   - [*שלב 5: פתחו את xDrip וסרקו את חיישן FSL2 ב־NFC*](#minimallooper-step5)
   - [*שלב 6: הפעילו את החיישן החדש ב־xDrip*](#minimallooper-step6)
-  - [*Step 7: Wait 60 seconds and NFC Scan the sensor again*](#minimallooper-step7)
-  - [*Step 8: Data Collection between 3 and 15 Minutes*](#minimallooper-step8)
-  - [*Step 9: Verify Sensor is connected and delivering data*](#minimallooper-step9)
+  - [*שלב 7: המתינו 60 שניות וסרקו שוב את החיישן באמצעות NFC*](#minimallooper-step7)
+  - [*שלב 8: איסוף נתונים במשך 3 עד 15 דקות*](#minimallooper-step8)
+  - [*שלב 9: ודאו שהחיישן מחובר ומספק נתונים*](#minimallooper-step9)
 
 - *[Notes](#minimallooper-notes)*
-- *[Advantages](#minimallooper-advantages)*
-- *[Disadvantages](#minimallooper-disadvantages)*
+- *[יתרונות](#minimallooper-advantages)*
+- *[חסרונות](#minimallooper-disadvantages)*
 - <u>*\[פתרון תקלות\](#minimallooper-troubleshooting)*</u>
 
-## Before You Start
+## לפני שמתחילים
 
-It is strongly recommended to follow this process with a **new sensor**. אף שדווח כי ניתן ליצור חיבור עם חיישן שכבר פועל (***ראו [להלן](#minimallooper-started-sensor)***), סביר מאוד שאפליקציית LL או הקורא ייצרו מפתח שיתוף פרטי חדש לתקשורת במהלך החיבור. המשמעות היא שאחרי הצימוד xDrip לא מכיר את המפתח החדש ולא יוכל לתקשר עם החיישן. Attempt a connection with a running sensor at your own risk, preferably towards the end of the sensor's life.
+מומלץ מאוד לבצע תהליך זה עם **חיישן חדש**. אף שדווח כי ניתן ליצור חיבור עם חיישן שכבר פועל (***ראו [להלן](#minimallooper-started-sensor)***), סביר מאוד שאפליקציית LL או הקורא ייצרו מפתח שיתוף פרטי חדש לתקשורת במהלך החיבור. המשמעות היא שאחרי הצימוד xDrip לא מכיר את המפתח החדש ולא יוכל לתקשר עם החיישן. נסו להתחבר לחיישן שכבר פועל באחריותכם, רצוי לקראת סוף חיי החיישן.
 
 ### תחילה הורידו והתקינו את האפליקציות שלהלן
 
 (Libre2_OOP2)=
 
-- **OOP2** - Versions of the oop2 can be found at:
+- **OOP2** - ניתן למצוא גרסאות של oop2 בכתובות הבאות:
 
-  (*Note: you need to be logged in Google to access the link.*)
+  (*הערה: עליכם להיות מחוברים לחשבון Google כדי לגשת לקישור.*)
 
-*[oop2.apk](https://drive.google.com/file/d/1106h2s12b3Ev9gKCTU2G75q8h9ChHjcz/view?usp=sharing)* - OOP2_21_09_25 (05d1989) **2025.09.21** (latest version)
+*[oop2.apk](https://drive.google.com/file/d/1106h2s12b3Ev9gKCTU2G75q8h9ChHjcz/view?usp=sharing)* - OOP2_21_09_25 (05d1989) **2025.09.21** (הגרסה העדכנית ביותר)
 
 - **xDrip** - **<u>הגרסה העדכנית ביותר</u>** (גרסה מינימלית 2025.09.26) נמצאת בכתובת:
 
@@ -82,19 +82,19 @@ It is strongly recommended to follow this process with a **new sensor**. אף ש
 
 (minimallooper-started-sensor)=
 
-### What if my sensor is already started? האם עדיין אפשר לקבל קריאות ב־xDrip? YES!
+### מה אם החיישן שלי כבר הופעל? האם עדיין אפשר לקבל קריאות ב־xDrip? כן!
 
-Many people have asked if this method can be used with an already active sensor and I can say with a resounding **YES**, you can start an actively running sensor.
+רבים שאלו אם ניתן להשתמש בשיטה זו עם חיישן שכבר פעיל, ואני יכול לומר **כן** נחרץ: ניתן להפעיל חיישן שכבר פועל.
 
 1.  **קודם כול**, ודאו שביצעתם ב־xDrip את שינויי התצורה וההגדרות, ושהתקנתם והגדרתם את OOP2 כפי שמוצג בהמשך.
 
-2.  **THEN**, proceed to *Step 5* and **MAKE SURE** you have force closed LL before you start. Then follow the process to completion.
+2.  **לאחר מכן**, עברו ל*שלב 5* ו**ודאו** שסגרתם בכפייה את LL לפני שאתם מתחילים. לאחר מכן המשיכו בתהליך עד להשלמתו.
 
-*NOTE: You will not be able to use your activated FSL2 sensor with the FSLReader IF IT was not started with the FSLReader first. אם החיישן כן הופעל קודם עם FSLReader, תוכלו **לסרוק** את החיישן ולקבל קריאות גם מהחיישן וגם מאפליקציות כמו LL ו־xDrip.*
+*הערה: לא תוכלו להשתמש בחיישן FSL2 המופעל שלכם עם FSLReader אם הוא לא הופעל תחילה באמצעות FSLReader. אם החיישן כן הופעל קודם עם FSLReader, תוכלו **לסרוק** את החיישן ולקבל קריאות גם מהחיישן וגם מאפליקציות כמו LL ו־xDrip.*
 
 ## כיצד להפעיל חיישן FSL2 במצב Bluetooth מובנה בעזרת LL ו־xDrip
 
-*NOTE: If there are settings in the screenshots that are not called out with a BOX specifically and are UNCHECKED (IE, disabled) then PLEASE KEEP THEM DISABLED. The screenshots are reflective of a working configuration for ALL settings shown. אם ברצונכם לנסות להפעיל/לכבות תכונות אחרות לאחר שהחיישן פועל, תוכלו לעשות זאת באחריותכם.*
+*הערה: אם בצילומי המסך יש הגדרות שאינן מסומנות במפורש במסגרת ושאינן מסומנות בתיבת הסימון (כלומר, מושבתות), השאירו אותן מושבתות. צילומי המסך משקפים תצורה פועלת של כל ההגדרות המוצגות. אם ברצונכם לנסות להפעיל/לכבות תכונות אחרות לאחר שהחיישן פועל, תוכלו לעשות זאת באחריותכם.*
 
 (minimallooper-step1)=
 
@@ -114,9 +114,9 @@ Many people have asked if this method can be used with an already active sensor 
 
   - אם התוצאות לא מגיעות מהר מספיק, שנו ל־**שנייה אחת** (צילום המסך שלהלן מציג הגדרה זו).
 
-**Version 2: 93e5cac-2020.12.08 (latest version)**
+**גרסה 2: 93e5cac-2020.12.08 (הגרסה העדכנית ביותר)**
 
-![OOP2 settings](../images/minimal00per/OOP2settings.png)
+![הגדרות OOP2](../images/minimal00per/OOP2settings.png)
 
 **התקינו את xDrip** בגרסה המינימלית: הגרסה האחרונה. תיעוד נוסף על התקנת xDrip והגדרתו נמצא [*כאן*](../CompatibleCgms/xDrip.md).
 
@@ -128,7 +128,7 @@ Many people have asked if this method can be used with an already active sensor 
 
 ![הגדרות NFC של xDrip](../images/minimal00per/xdripDS.png)
 
-**NFC Scan features**: *settings not mentioned are assumed to be turned off.*
+**NFC Scan features**: *ההנחה היא שהגדרות שלא הוזכרו כבויות.*
 
 - *Use NFC feature*: **מופעל**
 - *Sensor Age or Expiry*: **מופעל**
@@ -141,11 +141,11 @@ Many people have asked if this method can be used with an already active sensor 
 
 ![הגדרות חיבור L2 של xDrip](../images/minimal00per/xdripNFCBT.png)
 
-- *Smooth libre 3 data when using xxx method*: leave default. Increase the value for noisy sensors, decrease when stable.
+- *Smooth libre 3 data when using xxx method*: השאירו את ברירת המחדל. הגדילו את הערך בחיישנים רועשים, והקטינו אותו כאשר הם יציבים.
 
 ![הגדרות החלקה של xDrip](../images/minimal00per/xdripNFCsmooth.png)
 
-**Less Common Settings -\> Bluetooth Settings** (*these are important and can vary with your phone/setup*)
+**Less Common Settings -\> Bluetooth Settings** (*הגדרות אלה חשובות ועשויות להשתנות בהתאם לטלפון/לתצורה שלכם*)
 
 - *Turn Bluetooth on*: **מופעל**
 - *Trust Auto-Connect*: **מופעל**
@@ -157,14 +157,14 @@ Many people have asked if this method can be used with an already active sensor 
 ```{admonition} QR Code
 :class: dropdown
 
-![Setup Bluetooth](../images/minimal00per/qr_libre2direct-nocalib.png)
+![הגדרת Bluetooth](../images/minimal00per/qr_libre2direct-nocalib.png)
 ```
 
 ![הגדרות BT של xDrip](../images/minimal00per/xdripBT1.png)
 
 ![הגדרות NFC של xDrip](../images/minimal00per/xdripBT2.png)
 
-Once scanned the QR code above, if you have a Samsung phone (but this is also useful for many Chinese brands), scan the other QR code below to change the settings for a more reliable connection:
+לאחר סריקת קוד ה־QR שלעיל, אם יש לכם טלפון Samsung (אך הדבר מועיל גם למותגים סיניים רבים), סרקו את קוד ה־QR האחר שלהלן כדי לשנות את ההגדרות לחיבור אמין יותר:
 
 - *Trust Auto-Connect*: **כבוי**
 - *Use Background Scans*: **כבוי**
@@ -172,12 +172,12 @@ Once scanned the QR code above, if you have a Samsung phone (but this is also us
 ```{admonition} QR Code
 :class: dropdown
 
-![Setup Bluetooth](../images/minimal00per/qr_libre2direct_samsung.png)
+![הגדרת Bluetooth](../images/minimal00per/qr_libre2direct_samsung.png)
 ```
 
 ![הגדרות BT של xDrip](../images/minimal00per/xdripBT3.png)
 
-**Advanced settings for FSL2** (*optional but helpful*)
+**Advanced settings for FSL2** (*אופציונלי אך מועיל*)
 
 - *show Raw values in Graph*: **מופעל**
 
@@ -185,9 +185,9 @@ Once scanned the QR code above, if you have a Samsung phone (but this is also us
 
 ![הגדרות BT של xDrip](../images/minimal00per/xdripAS.png)
 
-**Extra Logging Settings** (*needed to debug if not working correctly*)
+**Extra Logging Settings** (*נדרש לאיתור תקלות אם הפעולה אינה תקינה*)
 
-- *Extra tags for logging*: enter this value
+- *Extra tags for logging*: הזינו ערך זה
 
 `BgReading:d,jamorham librereceiver:v,LibreOOPAlgorithm:v,jamorham nsemulator:v,DexCollectionService:v`
 
@@ -197,7 +197,7 @@ Once scanned the QR code above, if you have a Samsung phone (but this is also us
 
 **Less Common Settings -\> Other misc options**
 
-> **Settings for OOP2 Configuration**
+> **הגדרות תצורת OOP2**
 
 - *Out of process Libre algorithm*: **כבוי**
 
@@ -207,31 +207,31 @@ Once scanned the QR code above, if you have a Samsung phone (but this is also us
 
 (minimallooper-step3)=
 
-### Step 3: Physically insert the sensor
+### שלב 3: החדרה פיזית של החיישן
 
 (minimallooper-step4)=
 
 ### שלב 4: פתחו את אפליקציית LL והפעילו את החיישן בסריקת NFC הראשונה
 
-פתחו את אפליקציית LL, סרקו את החיישן שזה עתה הוחדר, ואז סגרו והשביתו את אפליקציית LL או הסירו אותה. **עדיין יש להמתין את מלוא 60 הדקות לחימום החיישן, לפני שממשיכים ומפעילים את החיישן ב־xDrip**. Do not rely on the readings before as the sensor is still internally calibrating and the values vary wildly.
+פתחו את אפליקציית LL, סרקו את החיישן שזה עתה הוחדר, ואז סגרו והשביתו את אפליקציית LL או הסירו אותה. **עדיין יש להמתין את מלוא 60 הדקות לחימום החיישן, לפני שממשיכים ומפעילים את החיישן ב־xDrip**. אל תסתמכו על הקריאות לפני כן, מכיוון שהחיישן עדיין מבצע כיול פנימי והערכים משתנים מאוד.
 
 #### שלב 4a (אופציונלי, שימוש ב־FSLReader):
 
-**Start the FSL2 (not 2+) sensor by scanning it with the FSLReader with very first NFC Scan**
+**הפעילו את חיישן FSL2 (לא 2+) באמצעות סריקתו ב־FSLReader בסריקת ה־NFC הראשונה**
 
 אם רוצים להשתמש ב־**FSLReader** וגם באפליקציית LL או ב־xDrip כדי לקרוא ערכים מחיישן FSL2, **יש לסרוק את חיישן FSL2 החדש קודם עם FSL Reader.** אחרי שהחימום של החיישן מסתיים, ניתן להשתמש באפליקציית LL או ב־xDrip לסריקת קריאות.
 
 *הערה: אפליקציית LL נדרשת רק לסריקת ה־NFC הראשונה לאחר החדרת החיישן. היא משמשת לשליחת אות אתחול החימום. לאחר מכן חובה להשבית את האפליקציה (app settings-\>force close) או להסיר אותה. ניתן להשתמש באפליקציה המתוקנת Patched 2.3 או בגרסאות הרשמיות, אין לכך חשיבות. העיקר הוא למנוע מאפליקציית LL לפעול בזמן ש־xDrip מנסה להתחיל את תהליך הצימוד ב־BT עם החיישן, כי אפליקציית LL משבשת את התקשורת ומפריע לחיבור מחדש ב־Bluetooth.*
 
-*דווח כי כיבוי **הרשאת המיקום** בלבד בהגדרות מערכת Android של אפליקציית LL מספיק כדי למנוע ממנה להפריע לחיבור. This has been reported by a few users to be successful. שוב, **אני ממליץ להשבית את האפליקציה או להסיר אותה**, אך תוכלו לנסות זאת אם ברצונכם להתנסות.*
+*דווח כי כיבוי **הרשאת המיקום** בלבד בהגדרות מערכת Android של אפליקציית LL מספיק כדי למנוע ממנה להפריע לחיבור. כמה משתמשים דיווחו שפעולה זו הצליחה. שוב, **אני ממליץ להשבית את האפליקציה או להסיר אותה**, אך תוכלו לנסות זאת אם ברצונכם להתנסות.*
 
 (minimallooper-step5)=
 
 ### שלב 5: פתחו את xDrip וסרקו את חיישן FSL2 ב־NFC
 
-(*Reminder! Ensure LL is disabled (location turned off) or uninstalled AND you have waited the entire 60 minutes for the sensor to warmup and internally calibrate.*)
+(*תזכורת! ודאו ש־LL מושבת (המיקום כבוי) או הוסר, ושכבר המתנתם את מלוא 60 הדקות לחימום החיישן ולכיולו הפנימי.*)
 
-**סרקו ב־NFC** את חיישן FSL2 עם xDrip. This sends a signal to the sensor to turn on Bluetooth pairing in order to start the bonding process. בתחתית מסך הסקירה של xDrip תופיע לזמן קצר הודעה קטנה עם הטקסט **Scanning**, ואחריה, אם סריקת ה־NFC של חיישן FSL 2 הצליחה, ההודעה **Scanned OK!**.
+**סרקו ב־NFC** את חיישן FSL2 עם xDrip. פעולה זו שולחת לחיישן אות להפעלת צימוד Bluetooth כדי להתחיל בתהליך הצימוד. בתחתית מסך הסקירה של xDrip תופיע לזמן קצר הודעה קטנה עם הטקסט **Scanning**, ואחריה, אם סריקת ה־NFC של חיישן FSL 2 הצליחה, ההודעה **Scanned OK!**.
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripscan1.png)
 
@@ -239,9 +239,9 @@ Once scanned the QR code above, if you have a Samsung phone (but this is also us
 
 ### שלב 6: הפעילו את החיישן החדש ב־xDrip
 
-ב**מסך הסקירה של xDrip** לחצו על **תפריט ההמבורגר** בפינה העליונה של המסך. Then choose **Start Sensor**.
+ב**מסך הסקירה של xDrip** לחצו על **תפריט ההמבורגר** בפינה העליונה של המסך. לאחר מכן בחרו **Start Sensor**.
 
-On the **Start New Sensor** screen press **Start Sensor**. A prompt will ask **Did you insert it today?** Respond by pressing **NOT TODAY**.
+במסך **Start New Sensor**, לחצו על **Start Sensor**. תופיע השאלה **Did you insert it today?** השיבו בלחיצה על **NOT TODAY**.
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripstart.png)
 
@@ -251,13 +251,13 @@ On the **Start New Sensor** screen press **Start Sensor**. A prompt will ask **D
 
 (minimallooper-step7)=
 
-### Step 7: Wait 60 seconds and NFC Scan the sensor again
+### שלב 7: המתינו 60 שניות וסרקו שוב את החיישן באמצעות NFC
 
-נדרשת סריקת NFC שנייה כדי **להוסיף** את החיישן כמכשיר ה־Bluetooth שממנו xDrip יקבל את הקריאות. Once complete you will see a notification stating **NEW SENSOR STARTED**.
+נדרשת סריקת NFC שנייה כדי **להוסיף** את החיישן כמכשיר ה־Bluetooth שממנו xDrip יקבל את הקריאות. בסיום תראו הודעה המציינת **NEW SENSOR STARTED**.
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripscan2.png)
 
-A 60 second waiting period is enforced because the sensor can’t be scanned during this process more than once per minute. If the sensor is scanned too early the warning **Not so quickly, wait 60 seconds** is displayed in the xDrip Overview screen.
+נאכפת המתנה של 60 שניות, מכיוון שלא ניתן לסרוק את החיישן במהלך תהליך זה יותר מפעם בדקה. אם החיישן נסרק מוקדם מדי, האזהרה **Not so quickly, wait 60 seconds** מוצגת במסך הסקירה של xDrip.
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripscan3.png)
 
@@ -267,16 +267,16 @@ A 60 second waiting period is enforced because the sensor can’t be scanned dur
 
 (minimallooper-step8)=
 
-### Step 8: Data Collection between 3 and 15 Minutes
+### שלב 8: איסוף נתונים במשך 3 עד 15 דקות
 
-Between 3 and 15 minutes enough data is collected to display the first values. *If you are still not receiving readings at this time, sometimes it helps to reboot the phone.*
+בתוך 3 עד 15 דקות נאספים מספיק נתונים להצגת הערכים הראשונים. *אם עדיין אינכם מקבלים קריאות בשלב זה, לעיתים הפעלה מחדש של הטלפון עוזרת.*
 
 אם יש לכם טלפון Samsung (או טלפון של אחד ממותגים סיניים רבים) ויש בעיות בקבלת נתונים, סרקו את קוד ה־QR שלהלן ב־xDrip -> Auto Configure.
 
 ```{admonition} QR Code
 :class: dropdown
 
-![Setup Bluetooth](../images/minimal00per/qr_libre2direct_samsung.png)
+![הגדרת Bluetooth](../images/minimal00per/qr_libre2direct_samsung.png)
 ```
 
 הסריקה תשנה את הגדרות ה־Bluetooth של xDrip כך:
@@ -286,24 +286,24 @@ Between 3 and 15 minutes enough data is collected to display the first values. *
 
 (minimallooper-step9)=
 
-### Step 9: Verify Sensor is connected and delivering data
+### שלב 9: ודאו שהחיישן מחובר ומספק נתונים
 
-לחצו על תפריט ההמבורגר בחלק העליון של מסך הסקירה של xDrip ובחרו **System Status**. On the System Status screen the active **Bluetooth Device:** field displays the FSL2 Bluetooth naming convention of **ABB___XXXXXXXXXXX**, where the XXX’s represent the sensor serial number. השדה **Connection Status** מציג **Connected**, והשדה **Sensor Start:** מציג את זמן הפעלת החיישן.
+לחצו על תפריט ההמבורגר בחלק העליון של מסך הסקירה של xDrip ובחרו **System Status**. במסך System Status, השדה הפעיל **Bluetooth Device:** מציג את תבנית השם של FSL2 Bluetooth, שהיא **ABB___XXXXXXXXXXX**, כאשר סימני XXX מייצגים את המספר הסידורי של החיישן. השדה **Connection Status** מציג **Connected**, והשדה **Sensor Start:** מציג את זמן הפעלת החיישן.
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripSSlog.png)
 
 במסך **BT Device** (החליקו שמאלה), ניתן לאמת פרטי חיבור נוספים של החיישן וגם להשתמש במסך זה לפתרון תקלות חיבור. להלן רשימת שדות ומטרותיהם כדי לסייע בפתרון תקלות חיבור.
 
-*NOTE: **<u>DO NOT TOUCH</u> AND CHANGE Bluetooth Pairing from <u>Disabled</u>** in this window. Doing so will attempt a direct pair, it will fail (Not bonded) and you will have to start the process from Step 5 all over again.*
+*הערה: **<u>אל תגעו</u> ב־Bluetooth Pairing ואל תשנו אותו מ־<u>Disabled</u>** בחלון זה. פעולה זו תנסה לבצע צימוד ישיר, שייכשל (Not bonded), ותצטרכו להתחיל שוב את התהליך משלב 5.*
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripSSbond.png)
 
-- **Phone Service State:** The last time the phone made a BT connection to the sensor (it should be less than 5 minutes ago)
-- **Bluetooth Device:** Displays current status of the connection (either **Connected** or **Disconnected**)
-- **Device Mac Address**: This is the hardware ID of the sensor
-- **Bluetooth Pairing**: אמור להיות **<u>Disabled, tap to enable</u>**. Be careful to NOT tap this. If you tap it by mistake, tap it again until it returns to disabled.
-- **Slowest wake up**: You can ignore this. xDrip לא מחכה כל הזמן לקריאות: הוא מתחיל לצפות להן אחרי זמן מסוים (בדרך כלל 5 דקות). אם לא מגיעים נתונים באותו זמן, תופיע ההודעה "Woke up early", כלומר xDrip ציפה שהנתונים יהיו מוכנים, אבל אין נתונים. Slowest wake up is the highest delay encountered before receiving data normally.
-- **Next Wake up**: Should say 5 minutes
+- **Phone Service State:** הפעם האחרונה שבה הטלפון יצר חיבור BT לחיישן (אמורה להיות לפני פחות מ־5 דקות)
+- **Bluetooth Device:** מציג את מצב החיבור הנוכחי (**Connected** או **Disconnected**)
+- **Device Mac Address**: זהו מזהה החומרה של החיישן
+- **Bluetooth Pairing**: אמור להיות **<u>Disabled, tap to enable</u>**. היזהרו שלא ללחוץ על כך. אם לחצתם בטעות, לחצו שוב עד שהאפשרות תחזור להיות מושבתת.
+- **Slowest wake up**: ניתן להתעלם מכך. xDrip לא מחכה כל הזמן לקריאות: הוא מתחיל לצפות להן אחרי זמן מסוים (בדרך כלל 5 דקות). אם לא מגיעים נתונים באותו זמן, תופיע ההודעה "Woke up early", כלומר xDrip ציפה שהנתונים יהיו מוכנים, אבל אין נתונים. Slowest wake up הוא העיכוב הארוך ביותר שנמדד לפני קבלת נתונים באופן תקין.
+- **Next Wake up**: אמור להציג 5 דקות
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripSStat.png)
 
@@ -311,7 +311,7 @@ Between 3 and 15 minutes enough data is collected to display the first values. *
 
 ### Notes
 
-- **שימוש בסריקות NFC של LL אחרי שהצימוד ב־xDrip הושלם**: ניתן לבצע סריקות NFC, אבל קודם יש להשלים את תהליך הצימוד עם xDrip. בדקו תמיד ב־xDrip אם הקריאה של 5 הדקות קרובה (למשל, הקריאה האחרונה הייתה לפני 4 דקות). אם היא קרובה ל־5 דקות, המתינו לקריאת BT החדשה ורק אחר כך בצעו את סריקת ה־NFC. סריקה בזמן הלא נכון תשבש את תהליך ה־BT ב־xDrip, ולא יתקבלו קריאות BT. ייתכן שיעבור זמן עד שהצימוד ייווצר מחדש והשידור יחזור, ולפעמים LL עלול "לגנוב" את חיבור ה־BT של החיישן. עם זאת, בין קריאות BT אלה לא נתקלתי בבעיות בביצוע סריקת NFC ולאחריה השבתה מיידית של האפליקציה. I am not sure if LL needs to be disabled each time but I disable it to be on the safe side.
+- **שימוש בסריקות NFC של LL אחרי שהצימוד ב־xDrip הושלם**: ניתן לבצע סריקות NFC, אבל קודם יש להשלים את תהליך הצימוד עם xDrip. בדקו תמיד ב־xDrip אם הקריאה של 5 הדקות קרובה (למשל, הקריאה האחרונה הייתה לפני 4 דקות). אם היא קרובה ל־5 דקות, המתינו לקריאת BT החדשה ורק אחר כך בצעו את סריקת ה־NFC. סריקה בזמן הלא נכון תשבש את תהליך ה־BT ב־xDrip, ולא יתקבלו קריאות BT. ייתכן שיעבור זמן עד שהצימוד ייווצר מחדש והשידור יחזור, ולפעמים LL עלול "לגנוב" את חיבור ה־BT של החיישן. עם זאת, בין קריאות BT אלה לא נתקלתי בבעיות בביצוע סריקת NFC ולאחריה השבתה מיידית של האפליקציה. איני בטוח אם יש להשבית את LL בכל פעם, אך אני משבית אותו ליתר ביטחון.
 
 - **מה קורה כאן?** כאשר נוצר חיבור Bluetooth, נוצר מפתח משותף פרטי שנדרש כדי לאפשר תקשורת בין החיישן לאפליקציה/למכשיר הפונה אליו. יש סבירות גבוהה שאפליקציית LL או הקורא יוצרים מפתח משותף פרטי חדש לתקשורת במהלך החיבור. המשמעות היא שאחרי הצימוד xDrip לא מכיר את המפתח החדש ולא יוכל לתקשר עם החיישן.
 
@@ -319,7 +319,7 @@ Between 3 and 15 minutes enough data is collected to display the first values. *
 
 &nbsp;
 
-- **הפעלה מחדש של הטלפון**: לאחר ההפעלה מחדש, ולאחר השבתת האפליקציה או סגירתה בכפייה, זכרו לבדוק שאפליקציית LL אינה פועלת. I suggest testing a reboot to see if LL starts again automatically. ניתן לבדוק בהגדרות אפליקציית LL תחת הגדרות האפליקציות של Android בטלפון שלכם. אם היא עדיין מופעלת, השביתו שוב את אפליקציית LL. ייתכן שהסרת אפליקציית LL היא הדרך היחידה למנוע זאת. This is to prevent LL from accidentally stealing the BT bond. Also, after rebooting it will take the same 3-15 minutes to get BT readings from the sensor so be patient and plan for this if you are rebooting close to times you require a BG reading in order to bolus, meals, etc.
+- **הפעלה מחדש של הטלפון**: לאחר ההפעלה מחדש, ולאחר השבתת האפליקציה או סגירתה בכפייה, זכרו לבדוק שאפליקציית LL אינה פועלת. אני מציע לנסות הפעלה מחדש כדי לבדוק אם LL נפתח שוב אוטומטית. ניתן לבדוק בהגדרות אפליקציית LL תחת הגדרות האפליקציות של Android בטלפון שלכם. אם היא עדיין מופעלת, השביתו שוב את אפליקציית LL. ייתכן שהסרת אפליקציית LL היא הדרך היחידה למנוע זאת. המטרה היא למנוע מ־LL לגנוב בטעות את צימוד BT. בנוסף, לאחר הפעלה מחדש יידרשו אותן 3-15 דקות לקבלת קריאות BT מהחיישן. לכן התאזרו בסבלנות והביאו זאת בחשבון אם אתם מפעילים מחדש סמוך לזמן שבו נדרשת לכם קריאת סוכר לצורך בולוס, ארוחות וכדומה.
 
 &nbsp;
 
@@ -335,56 +335,56 @@ Between 3 and 15 minutes enough data is collected to display the first values. *
 
 &nbsp;
 
-- **שימוש במצב טיסה:** יש מצבים שבהם מפעילים מצב טיסה (בזמן טיסה ;-), או בשינה בלילה, כשלא רוצים שאותות Wi-Fi או סלולר יפעלו בטלפון קרוב לראש). הפעלת מצב טיסה עלולה לגרום לבעיות בתקשורת ה־Bluetooth. When switching on flightmode on the phone followed by activating Bluetooth, blood glucose readings will be lost. The only workaround is to restart the collector in xdrip+ -\> System Status -\> Classic Status Page. After restarting the collector the blood glucose readings appeared again.
+- **שימוש במצב טיסה:** יש מצבים שבהם מפעילים מצב טיסה (בזמן טיסה ;-), או בשינה בלילה, כשלא רוצים שאותות Wi-Fi או סלולר יפעלו בטלפון קרוב לראש). הפעלת מצב טיסה עלולה לגרום לבעיות בתקשורת ה־Bluetooth. כאשר מפעילים מצב טיסה בטלפון ואז מפעילים Bluetooth, קריאות הסוכר יאבדו. הפתרון העוקף היחיד הוא להפעיל מחדש את רכיב האיסוף ב־xdrip+ -\> System Status -\> Classic Status Page. לאחר הפעלת רכיב האיסוף מחדש, קריאות הסוכר הופיעו שוב.
 
  
 
 (minimallooper-advantages)=
 
-### Advantages
+### יתרונות
 
-- **אין עוד צורך באפליקציית LL מתוקנת** אין עוד צורך בגרסה מתוקנת של אפליקציית LL כדי לאחזר ערכים מחיישן FSL2. אף שניתן להשתמש באפליקציית LL המתוקנת, הגרסאות הרשמיות של אפליקציית LL יכולות לבצע את סריקת האתחול הראשונה ב־NFC באותו אופן כמו האפליקציה המתוקנת. There is no difference as far as NFC initialization scanning to start the sensor is concerned.
+- **אין עוד צורך באפליקציית LL מתוקנת** אין עוד צורך בגרסה מתוקנת של אפליקציית LL כדי לאחזר ערכים מחיישן FSL2. אף שניתן להשתמש באפליקציית LL המתוקנת, הגרסאות הרשמיות של אפליקציית LL יכולות לבצע את סריקת האתחול הראשונה ב־NFC באותו אופן כמו האפליקציה המתוקנת. אין הבדל בכל הנוגע לסריקת האתחול ב־NFC להפעלת החיישן.
 
 &nbsp;
 
-- **3rd party NFC scanning device no longer required** 3rd party NFC scanning devices such as (Miaomiao or Blucon) are no longer needed *(but can still be used)* to collect readings as the sensor alone can deliver them now via Bluetooth. Less hardware means less things to go wrong, less devices to charge and a more minimalistic setup.
+- **אין עוד צורך במכשיר סריקת NFC של צד שלישי** מכשירי סריקת NFC של צד שלישי (כמו Miaomiao או Blucon) כבר לא נחוצים *(אבל עדיין אפשר להשתמש בהם)* לאיסוף הקריאות, כי החיישן לבדו יכול כעת לשלוח אותן דרך Bluetooth. פחות חומרה פירושה פחות דברים שעלולים להשתבש, פחות מכשירים לטעינה ותצורה מינימלית יותר.
 
 &nbsp;
 
 - **עדיין תוכלו לסרוק קריאות ב־NFC עם קורא FSL2 (גרסה 1 עם קושחה מעודכנת או גרסה 2), אם חיישן FSL2 הופעל קודם עם FSL Reader.** ניתן להמשיך להשתמש בקורא FSL2 העצמאי לסריקת קריאות מהחיישן הפעיל, גם אחרי שהחיישן צומד ל־xDrip דרך Bluetooth.
 
   - **חובה** להפעיל את החיישן בסריקת ה־NFC הראשונה, שמתחילה את חימום החיישן, **קודם עם FSL Reader**. מנקודה זו, גם אפליקציות אחרות יוכלו לקבל קריאות NFC מהחיישן שכעת מופעל.
-- It is my understanding that the FSL2 sensor (as long as it has not established or is not trying to establish a connection) will always advertise its presence (and availability) over BLE exactly every 2 minutes (visible on any Bluetooth device that has the ability to scan for Bluetooth devices). Whichever device is first to respond to this advertisement wins the race and is the *only* device allowed to connect and read the sensor as a private shared key is created during the NFC scan connection process which is used to decrypt FSL 2 communication. The sensor is then unavailable to other devices that do not have this private share key and might also be trying to connect. It seems that the FSL 2 reader always wins this race whatever the “opponent”.
+- למיטב הבנתי, חיישן FSL2 (כל עוד לא יצר חיבור ואינו מנסה ליצור חיבור) מפרסם תמיד את נוכחותו (וזמינותו) באמצעות BLE בדיוק מדי 2 דקות (ניתן לראות זאת בכל מכשיר Bluetooth שיכול לסרוק מכשירי Bluetooth). המכשיר הראשון שמגיב לפרסום זה מנצח במרוץ והוא המכשיר *היחיד* שמורשה להתחבר ולקרוא את החיישן, מכיוון שבמהלך תהליך החיבור בסריקת NFC נוצר מפתח משותף פרטי המשמש לפענוח תקשורת FSL 2. לאחר מכן החיישן אינו זמין למכשירים אחרים שאין להם מפתח שיתוף פרטי זה ושאולי גם מנסים להתחבר. נראה שקורא FSL 2 תמיד מנצח במרוץ זה, ללא קשר ל"יריב".
 
 &nbsp;
 
-- **Minimal hardware device setup** My goal has always been to keep the medical devices attached to my body at a minimum. The FSL2 in combination with the Omnipod system accomplished this goal. This point is even more crucial when I travel (both short and long distances) because the number of items and set changes for those items becomes fewer, which means I have more room for other items in my luggage. אני מקווה שבעתיד תהיה משאבת פאץ' שרק המכל שלה מתחלף, ושהשבב ומערכת המנוע יהיו יחידה שאפשר לשמור ולהשתמש בה שוב. This would cut down on waste and decrease packaging for site changes which again leads to more room in my suitcase for other things.
+- **תצורת מכשירים מינימלית** מטרתי הייתה תמיד לצמצם ככל האפשר את מספר המכשירים הרפואיים המחוברים לגופי. FSL2 בשילוב עם מערכת Omnipod השיג מטרה זו. נקודה זו חשובה אף יותר כשאני נוסע (למרחקים קצרים וארוכים כאחד), מכיוון שמספר הפריטים וערכות ההחלפה שלהם קטן יותר, וכך יש יותר מקום לפריטים אחרים במזוודה שלי. אני מקווה שבעתיד תהיה משאבת פאץ' שרק המכל שלה מתחלף, ושהשבב ומערכת המנוע יהיו יחידה שאפשר לשמור ולהשתמש בה שוב. כך תפחת הפסולת ויצטמצמו האריזות להחלפת אתרי החדרה, ושוב יישאר יותר מקום במזוודה שלי לדברים אחרים.
 
 &nbsp;
 
-- **אין עוד פערים של שעה בהחלפת חיישנים** מכיוון שניתן להפעיל חיישן נוסף באפליקציית LL באמצעות סריקת NFC ראשונית, החיישן הנוכחי יכול להמשיך לפעול ולספק קריאות באמצעות Bluetooth באותו זמן. After 20 minutes you can get readings from the new sensor but it is best to wait 1 hour for the sensor to properly internally calibrate. This means you can stop the current sensor and start up the new one (after it has been set and warmed up with the LL NFC scan an hour earlier) and within 3 to 15 minutes you will have your initial calibrations and readings.
+- **אין עוד פערים של שעה בהחלפת חיישנים** מכיוון שניתן להפעיל חיישן נוסף באפליקציית LL באמצעות סריקת NFC ראשונית, החיישן הנוכחי יכול להמשיך לפעול ולספק קריאות באמצעות Bluetooth באותו זמן. לאחר 20 דקות ניתן לקבל קריאות מהחיישן החדש, אך עדיף להמתין 1 שעה כדי שהחיישן יבצע כיול פנימי כראוי. המשמעות היא שניתן לעצור את החיישן הנוכחי ולהפעיל את החדש (לאחר שהוחדר וחומם באמצעות סריקת NFC של LL שעה קודם לכן), ובתוך 3 עד 15 דקות יהיו לכם הכיולים והקריאות הראשוניים.
 
 &nbsp;
 
 (minimallooper-disadvantages)=
 
-### Disadvantages
+### חסרונות
 
-- **הפעלה מחדש של הטלפון:** מכיוון שתהליך Bluetooth צריך להתחיל שוב כשהטלפון מופעל מחדש, עליכם לוודא תחילה שהשבתתם ידנית את אפליקציית LL (אם לא הסרתם אותה), ולהמתין בסבלנות לקבלת הקריאות הראשונות (3 עד 15 דקות). This means timing phone reboots so they do not occur during critical times like correction boluses or meal and snack times.
+- **הפעלה מחדש של הטלפון:** מכיוון שתהליך Bluetooth צריך להתחיל שוב כשהטלפון מופעל מחדש, עליכם לוודא תחילה שהשבתתם ידנית את אפליקציית LL (אם לא הסרתם אותה), ולהמתין בסבלנות לקבלת הקריאות הראשונות (3 עד 15 דקות). המשמעות היא שיש לתזמן את ההפעלות מחדש של הטלפון כך שלא יתרחשו בזמנים קריטיים כגון מתן בולוסי תיקון או זמני ארוחות וחטיפים.
 
 &nbsp;
 
-- **לא ניתן להפעיל את LL ואת xDrip במקביל לקבלת קריאות Bluetooth**. LL will always try to "steal" the Bluetooth connection to the sensor and bond. If that happens, you are stuck with LL for the rest of the life of the sensor. לכן הפעלת האפליקציות בו־זמנית אינה עובדת תמיד. כפי שאני מציין בהמשך, ניתן להפעיל את אפליקציית LL ולבצע סריקת NFC כדי לקבל קריאה ב־LL (אם צריך להשוות, או לקבל היסטוריה לעצמכם או לדוחות לאנדוקרינולוג). אבל יש להשבית אותה מיד אחרי קבלת הקריאה, ולא לנסות זאת בדקה שלפני הזמן שבו xDrip מקבל את קריאת ה־Bluetooth שלו. I am not sure how using the FSL2 reader works while doing this but I will test that at a later point.
+- **לא ניתן להפעיל את LL ואת xDrip במקביל לקבלת קריאות Bluetooth**. LL תמיד ינסה "לגנוב" את חיבור Bluetooth לחיישן ולהיצמד אליו. אם זה קורה, תיאלצו להישאר עם LL למשך שאר חיי החיישן. לכן הפעלת האפליקציות בו־זמנית אינה עובדת תמיד. כפי שאני מציין בהמשך, ניתן להפעיל את אפליקציית LL ולבצע סריקת NFC כדי לקבל קריאה ב־LL (אם צריך להשוות, או לקבל היסטוריה לעצמכם או לדוחות לאנדוקרינולוג). אבל יש להשבית אותה מיד אחרי קבלת הקריאה, ולא לנסות זאת בדקה שלפני הזמן שבו xDrip מקבל את קריאת ה־Bluetooth שלו. איני בטוח כיצד השימוש בקורא FSL2 עובד במהלך פעולה זו, אך אבדוק זאת בהמשך.
 - כמה משתמשים דיווחו שאפשר להפעיל מחדש את אפליקציית LL, אחרי שהחיישן הופעל בהצלחה ו־xDrip מקבל קריאות. בהרשאות Android של אפליקציית LL, עליכם פשוט לכבות את ההגדרה **Allow Location**. לאחר מכן אמור להיות אפשר להשתמש באפליקציית LL וב־xDrip בו־זמנית. אני ממליץ שלא לבחור אפליקציית ברירת מחדל לסריקת NFC, אלא לבחור בכל סריקת NFC באיזו אפליקציה ברצונכם לקרוא את החיישן. בנוסף, אל תשכחו לסגור בכפייה את אפליקציית LL בהחלפת החיישן הבאה, לאחר סריקת ה־NFC הראשונית לחימום החיישן החדש. אחרי שהחיישן הוגדר ו־xDrip מקבל ממנו קריאות, ניתן להפעיל שוב את אפליקציית LL.
 
 &nbsp;
 
-- **3rd Party NFC Scanning Devices can still be used**. כן, ציינתי זאת כחיסרון, אבל רציתי גם להדגיש: אם משהו משתבש בחיישן ו־LL משתלט עליו, תמיד אפשר לחזור להצמדת מכשיר סריקת NFC לחיישן כדי לקבל קריאות ב־xDrip. You can also use this device instead of a direct Bluetooth connection if you are more comfortable with a setup consisting of a 3rd party NFC scanning device (Miaomiao, Blucon). Sometimes certain phones do not operate well with the native Bluetooth sensor bonding and data retrieval. You can use these devices as a backup or as normal usage, either way you still have this as an option.
+- **עדיין ניתן להשתמש במכשירי סריקת NFC של צד שלישי**. כן, ציינתי זאת כחיסרון, אבל רציתי גם להדגיש: אם משהו משתבש בחיישן ו־LL משתלט עליו, תמיד אפשר לחזור להצמדת מכשיר סריקת NFC לחיישן כדי לקבל קריאות ב־xDrip. ניתן גם להשתמש במכשיר הזה במקום חיבור Bluetooth ישיר, אם נוח לכם יותר במערך שכולל מכשיר סריקת NFC של צד שלישי (Miaomiao, Blucon). לעיתים טלפונים מסוימים אינם פועלים היטב עם הצימוד המובנה לחיישן באמצעות Bluetooth ועם אחזור הנתונים. ניתן להשתמש במכשירים אלה כגיבוי או בשימוש רגיל. בכל מקרה, אפשרות זו עדיין עומדת לרשותכם.
 - אם מתכננים להשתמש ב־**FSL Reader** כמכשיר סריקת NFC לקבלת קריאות, חובה להפעיל את חיישן FSL2 ב**סריקת ה־NFC הראשונה**, שמחממת את החיישן, **קודם עם הקורא**.
 
 &nbsp;
 
-- **נתוני LV לא יועלו אוטומטית** מכיוון שלאפליקציית LL אין חיבור Bluetooth קבוע (כי LL לא אמור לפעול במקביל ל־xDrip אחרי שהחיישן שולח קריאות Bluetooth באופן פעיל), ולכן הוא לא מקבל קריאות מהחיישן באופן אוטומטי. This means that blood glucose data is not automatically being uploaded to LV and by extension other phones with LL. I mark this as a disadvantage as I know many parents rely on this functionality as well as those that are forced to use the LV reporting for their healthcare provider. עדיין ניתן לפתוח את אפליקציית LL ולסרוק מדי 8 שעות כדי לקבל ב־LL את נתוני החיישן שהושלמו בדיעבד (3 פעמים בכל יום, לפחות מדי 8 שעות, אך סביר שיידרשו סריקות נוספות כדי לאסוף את כל נתוני 24 השעות). עם זאת, שוב, זהו תהליך ידני.
+- **נתוני LV לא יועלו אוטומטית** מכיוון שלאפליקציית LL אין חיבור Bluetooth קבוע (כי LL לא אמור לפעול במקביל ל־xDrip אחרי שהחיישן שולח קריאות Bluetooth באופן פעיל), ולכן הוא לא מקבל קריאות מהחיישן באופן אוטומטי. המשמעות היא שנתוני הסוכר אינם מועלים אוטומטית ל־LV, וכתוצאה מכך גם לא לטלפונים אחרים עם LL. אני מציין זאת כחיסרון, מכיוון שאני יודע שהורים רבים מסתמכים על תכונה זו, וכך גם מי שנדרשים להשתמש בדיווח LV עבור הצוות המטפל שלהם. עדיין ניתן לפתוח את אפליקציית LL ולסרוק מדי 8 שעות כדי לקבל ב־LL את נתוני החיישן שהושלמו בדיעבד (3 פעמים בכל יום, לפחות מדי 8 שעות, אך סביר שיידרשו סריקות נוספות כדי לאסוף את כל נתוני 24 השעות). עם זאת, שוב, זהו תהליך ידני.
 
 &nbsp;
 
@@ -397,19 +397,19 @@ Between 3 and 15 minutes enough data is collected to display the first values. *
 - **BLE** - Bluetooth Low Energy
 
 - **FSL** - FreeStyle Libre
-  - **Libre 1 (FSL1)** - NFC only. First version of the sensor
+  - **Libre 1 (FSL1)** - NFC בלבד. הגרסה הראשונה של החיישן
 
-  - **Libre 2 (FSL2)** - Bluetooth ו־NFC. Second version of the sensor.
+  - **Libre 2 (FSL2)** - Bluetooth ו־NFC. הגרסה השנייה של החיישן.
 
-  - **Libre 3 (FSL3)** - Bluetooth and NFC. Third smaller version of the sensor. Not supported by OOP2 (see Juggluco).
+  - **Libre 3 (FSL3)** - Bluetooth ו־NFC. הגרסה השלישית והקטנה יותר של החיישן. אינו נתמך ב־OOP2 (ראו Juggluco).
 
 - **LL** - LibreLink, **אפליקציה** המשמשת להפעלת החיישן בסריקת NFC ראשונית
 
-- **LV** - LibreView, cloud service for sharing data with your endo team (consider using Tidepool or Nightscout)
+- **LV** - LibreView, שירות ענן לשיתוף נתונים עם הצוות האנדוקרינולוגי שלכם (שקלו להשתמש ב־Tidepool או ב־Nightscout)
 
 - **MM** - MiaoMiao, השם והיצרן של מכשיר סריקת NFC של צד שלישי, שמעביר קריאות ל־xDrip דרך Bluetooth.
 
-- **NFC** - Near Field Communication, a physical operation in which you bring the NFC sensor on your phone close to your sensor to start a reading. This is often referred to as “scanning the sensor”, a “sensor scan” or “NFC scan”. This process in no way uses Bluetooth.
+- **NFC** - Near Field Communication, פעולה פיזית שבה מקרבים את חיישן NFC בטלפון שלכם לחיישן שלכם כדי להתחיל קריאה. פעולה זו מכונה לעיתים קרובות "סריקת החיישן", "סריקת חיישן" או "סריקת NFC". תהליך זה אינו משתמש ב־Bluetooth בשום אופן.
 
 - **OOP1** - Out of Process Algorithm גרסה 1, אפליקציית צד שלישי שמקבלת ערכים גולמיים (שהחיישן מעביר ל־xDrip ב־Bluetooth או בסריקת NFC) ומעבדת אותם באלגוריתם (דומה מאוד לאלגוריתם החומרה בשבב החיישן). היא מחזירה ל־xDrip ערך סוכר מכויל (על ידי אלגוריתם OOP1, לא על ידי הכיולים המובנים של xDrip). xDrip מציג את הערך, או מעבד אותו הלאה בכיול של xDrip (כיול מדקירת אצבע) במידת הצורך.
 
@@ -421,57 +421,57 @@ Between 3 and 15 minutes enough data is collected to display the first values. *
 
 ### פתרון תקלות
 
-#### Failure to scan the sensor with NFC
+#### כשל בסריקת החיישן באמצעות NFC
 
-- Make sure your phone NFC reader is enabled in Android settings.
-- The NFC reader must be compatible with **ISO 15693** tags. Some Cubot phones are very difficult to use.
+- ודאו שקורא NFC בטלפון שלכם מופעל בהגדרות Android.
+- קורא NFC חייב להיות תואם לתגי **ISO 15693**. קשה מאוד להשתמש בטלפונים מסוימים של Cubot.
 - בדקו בתיעוד של הטלפון איפה נמצאת אנטנת ה־NFC. קרבו את הטלפון לחיישן והשאירו אותו שם 10 שניות: קריאת NFC ב־xDrip לוקחת יותר זמן מאשר באפליקציית היצרן או בקורא.
 - נסו לסגור את xDrip לפני סריקת החיישן.
 - ודאו שאין אפליקציה אחרת שמנסה לקרוא את החיישן (בזמן הסריקה ייתכן שתופיע בחירה בין כמה אפליקציות: בחרו xDrip ואל תזיזו את הטלפון).
 - נסו את כל השילובים של הגדרות ה־NFC ב־xDrip *Use faster multi-block reading method* ו־*Use Any-tag optimized reading method*. בדרך כלל סריקות NFC אמינות יותר כששתי האפשרויות **כבויות**.
 
-#### Stuck on collecting initial readings
+#### תקוע באיסוף הקריאות הראשוניות
 
-*Note: FSL 2 is not recognized as a trusted data source when calibrated manually.*
+*הערה: FSL 2 אינו מזוהה כמקור נתונים מהימן כאשר הוא מכויל ידנית.*
 
-Set [OOP2 calibration](#minimallooper-OOPsettings) strategy to "No calibration" until you have everything working.
+הגדירו את אסטרטגיית [כיול OOP2](#minimallooper-OOPsettings) ל־"No calibration" עד שהכול פועל.
 
-Then you can decide to calibrate or not.
+לאחר מכן תוכלו להחליט אם לכייל או לא.
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripinitial.png)
 
-#### Sensor is reported as FSL1
+#### החיישן מדווח כ־FSL1
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripL1.png)
 
 ודאו שמותקנות הגרסאות העדכניות ביותר של xDrip ושל OOP2.
 
-#### Connection to the sensor fails
+#### החיבור לחיישן נכשל
 
-- Verify OOP1 is disabled (see [here](#minimallooper-OOPsettings))
+- ודאו ש־OOP1 מושבת (ראו [כאן](#minimallooper-OOPsettings))
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripstreamfail.png)
 
 - ודאו שאפליקציות החיסכון בסוללה וההגדרות בטלפון אינן מעבירות את OOP2 למצב שינה
-- Verify Google Play protect is disabled as it will kill OOP2
-- Did you change Bluetooth Pairing in System Status? Touch it back to bring it back to **<u>Disabled</u>**
+- ודאו ש־Google Play protect מושבת, מכיוון שהוא יסגור את OOP2
+- האם שיניתם את Bluetooth Pairing ב־System Status? לחצו עליו שוב כדי להחזירו ל־**<u>Disabled</u>**
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripSSbond.png)
 
-#### Missed readings
+#### קריאות חסרות
 
 ודאו ש־OOP2 מציג ערכים שאינם 0 או -1. ערכים כאלה עשויים להעיד שהחיישן מתקלקל (דוגמה בהמשך ב־mmol/L).
 
 ![סריקה ב־xDrip](../images/minimal00per/OOP2values.png)
 
-Sensor age has not advanced might also be a sign your sensor has issues. המשמעות היא ש־xDrip קיבל ערך, אבל דחה אותו כי הוא לא היה תקין (שגיאת חיישן).
+גם גיל חיישן שאינו מתקדם עשוי להעיד על בעיות בחיישן שלכם. המשמעות היא ש־xDrip קיבל ערך, אבל דחה אותו כי הוא לא היה תקין (שגיאת חיישן).
 
 ![סריקה ב־xDrip](../images/minimal00per/xdripnotadvanced.png)
 
-#### Restart from scratch sensor pairing
+#### התחלת צימוד החיישן מחדש מאפס
 
 1. תפריט xDrip -> Stop sensor (פעולה זו לא עוצרת את FSL2, היא רק משנה את המצב ב־xDrip ל"לא הופעל")
 2. תפריט xDrip -> System status -> Forget device
-3. סרקו את החיישן ב־NFC של xDrip. Wait at least one minute
-4. תפריט xDrip -> Start sensor. Wait at least one minute
+3. סרקו את החיישן ב־NFC של xDrip. המתינו לפחות דקה אחת
+4. תפריט xDrip -> Start sensor. המתינו לפחות דקה אחת
 5. סרקו את החיישן ב־NFC של xDrip כמה פעמים, ותמיד המתינו לפחות דקה אחת בין שתי סריקות.
