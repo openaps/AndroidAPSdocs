@@ -14,13 +14,13 @@
 :::{tab-item} Wiki
 ### 运行工作流（workflow）以构建已签名的 APK
 
-1. In your GitHub copy of AndroidAPS, select Actions.
-2. Expand All Workflows.
+1. 在您的 GitHub AndroidAPS 副本中，选择 Actions。
+2. 展开 All Workflows。
 3. 选择 AAPS-CI
 
 ![Actions AAPS-CI](../images/update/CI/GitHubActions1.png)
 
-4. Scroll down and tap Run Workflow.
+4. 向下滚动并点击 Run Workflow。
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
@@ -30,14 +30,14 @@
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. You will see the message Workflow run was successfully requested. Refresh your browser page and you will be able to monitor the build progress. When the action completes, the AAPS CI action will show a green tick mark. You have successfully built the updated version of Android APS.
+6. 您将看到消息“Workflow run was successfully requested”。刷新浏览器页面，您将能够监控构建进度。当操作完成时，AAPS CI 操作将显示一个绿色对勾标记。您已成功构建了更新版的 Android APS。
 
 ![Monitor Workflow](../images/update/CI/GitHubActions4.png)
 
 ### 安装 AAPS APK
 
 1. 打开您的 Google Drive
-2. Browse into AAPS, select the new version folder and you will find both the phone and Android Wear versions.
+2. 浏览到 AAPS，选择新版本文件夹，您将找到手机版和 Android Wear 版。
 
 ![Google Drive Location](../images/update/CI/GitHubActions5.png)
 :::
