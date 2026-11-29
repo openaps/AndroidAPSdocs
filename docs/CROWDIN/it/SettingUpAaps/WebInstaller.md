@@ -1,13 +1,13 @@
 (web-installer)=
 
-# AAPS web installer
+# Web installer di AAPS
 
-Install the **AAPS** APK you built onto your Android phone, straight from this browser, over a USB cable. Nessuna riga di comando, niente da scaricare. Installed this way (the ADB way), apps are **exempt from Google's Android developer verification**.
+Installa sul tuo telefono Android l'APK di **AAPS** che hai creato, direttamente da questo browser, con un cavo USB. Nessuna riga di comando, niente da scaricare. Le app installate così (con ADB) sono **esenti dalla verifica degli sviluppatori Android di Google**.
 
 ```{admonition} This page runs entirely in your browser
 :class: tip
 
-Your APK file and your phone's data never leave this computer: the page cannot send data anywhere (its *Content-Security-Policy* blocks all uploads; you can check this in the browser's developer tools, Network tab). Only ever use this page at its official address, linked from [Transferring and installing AAPS](#android-developer-verification-web) in the **AAPS** documentation.
+Il file APK e i dati del telefono non lasciano mai questo computer: la pagina non può inviare dati da nessuna parte (la sua *Content-Security-Policy* blocca tutti i caricamenti; puoi verificarlo negli strumenti per sviluppatori del browser, scheda Network). Usa questa pagina solo dal suo indirizzo ufficiale, indicato in [Trasferire e installare AAPS sul telefono](#android-developer-verification-web) nella documentazione di **AAPS**.
 ```
 
 <noscript>
@@ -18,7 +18,7 @@ Your APK file and your phone's data never leave this computer: the page cannot s
 
 <div id="aapsi-unsupported" class="aapsi-box aapsi-error" hidden>
 
-**This browser cannot talk to USB devices.** Please open this page in **Google Chrome**, **Microsoft Edge** or **Opera**, on a computer or an Android device. Firefox, Safari e tutti i browser per iPhone non supportano WebUSB.
+**Questo browser non può comunicare con i dispositivi USB.** Apri questa pagina con **Google Chrome**, **Microsoft Edge** oppure **Opera**, su un computer o su un dispositivo Android. Firefox, Safari e tutti i browser per iPhone non supportano WebUSB.
 
 </div>
 
@@ -26,12 +26,12 @@ Your APK file and your phone's data never leave this computer: the page cannot s
 
 ## Passo 1 – Prima di iniziare
 
-- **Enable USB debugging** on the phone (one-time setup):
-  - Go to **Settings** > **About phone** and tap **Build number** seven times, until the phone confirms you are a developer.
-  - Back in the main **Settings**, open **Developer options** and switch on **USB debugging**.
-- Connect the phone with a **data-capable USB cable** (some charging cables cannot transfer data: if the phone is never detected, try another cable).
-- **Close Android Studio** and any other program that uses ADB: only one program can talk to the phone at a time.
-- Have your **AAPS APK file** ready on this computer (for the browser build, download it from your Google Drive first).
+- **Attiva il debug USB** sul telefono (si fa una volta sola):
+  - Vai su **Impostazioni** > **Informazioni sul telefono** e tocca sette volte **Numero build**, finché il telefono conferma che sei uno sviluppatore.
+  - Tornato nelle **Impostazioni** principali, apri **Opzioni sviluppatore** e attiva **Debug USB**.
+- Collega il telefono con un **cavo USB che trasferisce dati** (alcuni cavi per la ricarica non trasferiscono dati: se il telefono non viene mai rilevato, prova un altro cavo).
+- **Chiudi Android Studio** e ogni altro programma che usa ADB: solo un programma alla volta può comunicare con il telefono.
+- Tieni pronto su questo computer il **file APK di AAPS** (per la build da browser, scaricalo prima dal tuo Google Drive).
 
 Non hai un computer? Questa pagina funziona anche da Chrome su *un altro telefono Android*, collegato con un cavo da USB-C a USB-C.
 
@@ -53,12 +53,12 @@ Clicca il pulsante, poi scegli il tuo telefono nell'elenco che mostra il browser
 
 <div id="aapsi-connect-help" hidden>
 
-```{admonition} The phone doesn't show up, or connecting fails?
+```{admonition} Il telefono non compare, o la connessione fallisce?
 :class: note
 
-- Check that **USB debugging** is on ([step 1](#web-installer-prepare)) and the cable is a data cable.
+- Controlla che il **Debug USB** sia attivo ([passo 1](#web-installer-prepare)) e che il cavo trasferisca dati.
 - Chiudi **Android Studio**, oppure esegui `adb kill-server` se hai ADB installato, poi scollega e ricollega il telefono.
-- On Windows, an OEM USB driver installed for your phone can also hold the connection: unplug other Android tools and try again.
+- Su Windows, anche un driver USB del produttore installato per il tuo telefono può bloccare la connessione: scollega gli altri strumenti Android e riprova.
 ```
 
 </div>
@@ -75,7 +75,7 @@ Clicca il pulsante, poi scegli il tuo telefono nell'elenco che mostra il browser
 
 ## Passo 4 – Installa
 
-Stai aggiornando un **AAPS** già installato? All its settings and history are kept, exactly like `adb install -r`.
+Stai aggiornando un **AAPS** già installato? Tutte le sue impostazioni e la cronologia restano, proprio come con `adb install -r`.
 
 <button class="aapsi-btn" type="button" id="aapsi-install-btn" disabled>Installa sul telefono</button>
 
@@ -88,7 +88,7 @@ Stai aggiornando un **AAPS** già installato? All its settings and history are k
 
 <div class="aapsi-box aapsi-success" id="aapsi-result-success" hidden>
 
-**AAPS è installato.** Puoi scollegare il telefono. If this was your first installation, continue with the [Setup Wizard](SetupWizard.md).
+**AAPS è installato.** Puoi scollegare il telefono. Se era la tua prima installazione, continua con la [Configurazione guidata di AAPS](SetupWizard.md).
 
 </div>
 
@@ -104,36 +104,36 @@ Dettagli tecnici:
 
 ----
 
-Part of the **AAPS** documentation. Built on the open-source [Tango (ya-webadb)](https://github.com/yume-chan/ya-webadb) libraries (MIT license). Page source and build instructions: [openaps/AndroidAPSdocs](https://github.com/openaps/AndroidAPSdocs).
+Parte della documentazione di **AAPS**. Creata con le librerie open source [Tango (ya-webadb)](https://github.com/yume-chan/ya-webadb) (licenza MIT). Sorgente della pagina e istruzioni di build: [openaps/AndroidAPSdocs](https://github.com/openaps/AndroidAPSdocs).
 
-**AAPS** is a DIY system, not a commercial product: you build it, you install it, you are responsible for it. Questa pagina è offerta dalla community senza alcuna garanzia.
+**AAPS** è un sistema fai da te (DIY), non un prodotto commerciale: lo crei tu, lo installi tu, ne sei responsabile tu. Questa pagina è offerta dalla community senza alcuna garanzia.
 
 <div id="aapsi-msgs" hidden>
 
 - <span data-aapsi-msg="noDetails">(nessun altro dettaglio)</span>
-- <span data-aapsi-msg="errSignature">Questo APK è stato creato con una chiave di firma diversa da quella dell'AAPS già installato sul telefono. Use the same keystore as before, or export your AAPS settings and uninstall the old AAPS first (uninstalling loses all its settings and history: export first!).</span>
-- <span data-aapsi-msg="errDowngrade">The phone already has a newer version of this app. To go back to an older version, export your settings and uninstall the current app first.</span>
-- <span data-aapsi-msg="errStorage">There is not enough free storage on the phone. Free up some space and try again.</span>
-- <span data-aapsi-msg="errInvalidApk">The phone does not recognize this file as a valid APK. Check that you selected the right file and that the download completed.</span>
-- <span data-aapsi-msg="errOldSdk">The Android version on this phone is too old for this APK.</span>
-- <span data-aapsi-msg="errCanceled">The installation was declined on the phone. Watch the phone's screen and allow the installation when asked.</span>
-- <span data-aapsi-msg="errBusy">Another program is using the phone's ADB connection. Chiudi Android Studio (o esegui "adb kill-server"), scollega e ricollega il cavo, poi riprova.</span>
-- <span data-aapsi-msg="errLost">La connessione con il telefono si è interrotta. Check the cable, then connect again.</span>
-- <span data-aapsi-msg="errGeneric">The installation failed. See the technical details below, and ask for help on the AAPS community channels if needed.</span>
-- <span data-aapsi-msg="errDisconnectedDuringInstall">The phone was disconnected during the installation. Reconnect it and try again: nothing is broken.</span>
-- <span data-aapsi-msg="waitingPick">Waiting for you to pick a device…</span>
-- <span data-aapsi-msg="noDevice">No device selected. Is USB debugging enabled, and is the cable a data cable?</span>
-- <span data-aapsi-msg="connecting">Connecting…</span>
-- <span data-aapsi-msg="phoneDisconnected">The phone was disconnected.</span>
-- <span data-aapsi-msg="androidDevice">Android device</span>
-- <span data-aapsi-msg="connectedTo">Connected to {name}.</span>
-- <span data-aapsi-msg="couldNotConnect">Could not connect.</span>
-- <span data-aapsi-msg="disconnected">Disconnected.</span>
-- <span data-aapsi-msg="notApk">"{file}" is not an .apk file. Please select the AAPS APK you built.</span>
-- <span data-aapsi-msg="emptyFile">This file is empty. Controlla il download e selezionalo di nuovo.</span>
-- <span data-aapsi-msg="notRealApk">"{file}" non sembra un vero file APK. Did you select the right file?</span>
-- <span data-aapsi-msg="selected">Selected: {file} ({size})</span>
-- <span data-aapsi-msg="copying">Copying to phone… {done} di {total}</span>
+- <span data-aapsi-msg="errSignature">Questo APK è stato creato con una chiave di firma diversa da quella dell'AAPS già installato sul telefono. Usa lo stesso keystore di prima, oppure esporta le impostazioni di AAPS e disinstalla prima il vecchio AAPS (disinstallando perdi tutte le impostazioni e la cronologia: esporta prima!).</span>
+- <span data-aapsi-msg="errDowngrade">Sul telefono c'è già una versione più recente di questa app. Per tornare a una versione precedente, esporta le impostazioni e disinstalla prima l'app attuale.</span>
+- <span data-aapsi-msg="errStorage">Non c'è abbastanza spazio libero sul telefono. Libera un po' di spazio e riprova.</span>
+- <span data-aapsi-msg="errInvalidApk">Il telefono non riconosce questo file come APK valido. Controlla di aver scelto il file giusto e che il download sia completo.</span>
+- <span data-aapsi-msg="errOldSdk">La versione di Android di questo telefono è troppo vecchia per questo APK.</span>
+- <span data-aapsi-msg="errCanceled">L'installazione è stata rifiutata sul telefono. Guarda lo schermo del telefono e consenti l'installazione quando te lo chiede.</span>
+- <span data-aapsi-msg="errBusy">Un altro programma sta usando la connessione ADB del telefono. Chiudi Android Studio (o esegui "adb kill-server"), scollega e ricollega il cavo, poi riprova.</span>
+- <span data-aapsi-msg="errLost">La connessione con il telefono si è interrotta. Controlla il cavo, poi collegati di nuovo.</span>
+- <span data-aapsi-msg="errGeneric">L'installazione è fallita. Vedi i dettagli tecnici qui sotto e, se serve, chiedi aiuto sui canali della community di AAPS.</span>
+- <span data-aapsi-msg="errDisconnectedDuringInstall">Il telefono è stato scollegato durante l'installazione. Ricollegalo e riprova: non si è rotto nulla.</span>
+- <span data-aapsi-msg="waitingPick">In attesa che tu scelga un dispositivo…</span>
+- <span data-aapsi-msg="noDevice">Nessun dispositivo selezionato. Il debug USB è attivo e il cavo trasferisce dati?</span>
+- <span data-aapsi-msg="connecting">Connessione…</span>
+- <span data-aapsi-msg="phoneDisconnected">Il telefono è stato scollegato.</span>
+- <span data-aapsi-msg="androidDevice">Dispositivo Android</span>
+- <span data-aapsi-msg="connectedTo">Connesso a {name}.</span>
+- <span data-aapsi-msg="couldNotConnect">Impossibile connettersi.</span>
+- <span data-aapsi-msg="disconnected">Disconnesso.</span>
+- <span data-aapsi-msg="notApk">"{file}" non è un file .apk. Scegli l'APK di AAPS che hai creato.</span>
+- <span data-aapsi-msg="emptyFile">Questo file è vuoto. Controlla il download e selezionalo di nuovo.</span>
+- <span data-aapsi-msg="notRealApk">"{file}" non sembra un vero file APK. Hai scelto il file giusto?</span>
+- <span data-aapsi-msg="selected">Selezionato: {file} ({size})</span>
+- <span data-aapsi-msg="copying">Copia sul telefono… {done} di {total}</span>
 - <span data-aapsi-msg="installingOnPhone">Installazione sul telefono… (può richiedere un minuto)</span>
 - <span data-aapsi-msg="megabytes">{n} MB</span>
 
