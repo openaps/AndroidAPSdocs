@@ -108,7 +108,7 @@ Noudata näitä vaiheita Android 16:ssa; muissa versioissa näkymät poikkeavat 
 
    ![settings_apps](../images/setup-wizard/settings_apps.png)
 
-2. Näet sovellusasetukset, mutta luettelo on laajennettava, jotta kaikki sovellukset näkyvät: laajenna se napsauttamalla **See all apps**.
+2. Näet sovellusasetukset, mutta luettelo on laajennettava, jotta kaikki sovellukset näkyvät: laajenna se napsauttamalla **Näytä kaikki sovellukset**.
 
    ![settings_apps](../images/setup-wizard/apps_not_expanded.png)
 
@@ -126,11 +126,11 @@ Noudata näitä vaiheita Android 16:ssa; muissa versioissa näkymät poikkeavat 
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
-5. Valitse Android 12:ssa ja uudemmissa vaihtoehto `Unrestricted`. Android 15:ssä ja uudemmissa sinun on laajennettava asetus `Allow background usage`: napsauta tätä varten punaisella korostettua kohtaa ja viimeistele sitten vaiheen 6 mukaisesti.
+5. Valitse Android 12:ssa ja uudemmissa vaihtoehto `Rajoittamaton`. Android 15:ssä ja uudemmissa sinun on laajennettava asetus `Salli taustakäyttö`: napsauta tätä varten punaisella korostettua kohtaa ja viimeistele sitten vaiheen 6 mukaisesti.
 
    ![bluetooth_settings_apps_12](../images/setup-wizard/app_bluetooth_unrestricted_12-14.png)    ![bluetooth_settings_apps_15](../images/setup-wizard/app_bluetooth_allow_background.png)
 
-6. Valitse Android 16:ssa `Unrestricted`
+6. Valitse Android 16:ssa `Rajoittamaton`
 
    ![settings_apps](../images/setup-wizard/app_bluetooth_allow_background_unrestrict.png)
 
