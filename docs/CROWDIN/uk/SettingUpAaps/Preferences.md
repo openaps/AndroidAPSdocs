@@ -31,7 +31,7 @@
 - За замовчуванням **AAPS** використовує мову телефону (рекомендовано).
 
 - Якщо ви хочете, щоб **AAPS** був іншою мовою, ніж телефон, виберіть її тут. На Android 13 і новіших **AAPS** реєструє її в Android як власну мову застосунку, тому всі його екрани, головний екран, віджети і спосіб запису чисел відповідають їй.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Налаштування завжди називається **Мова**, а кожну мову показано її власною назвою (наприклад, *Deutsch*, *Français* або *Polski*). Так ви знову знайдете свою мову, навіть якщо в **AAPS** вибрано мову, яку ви не можете прочитати.
 
 - Коли ви змінюєте мову, тексти **AAPS** одразу переходять на нову мову. Якщо деякі тексти ще показуються старою мовою, перезапустіть **AAPS**.
 - На Android 12 це налаштування не показується: **AAPS** завжди використовує мову телефону.
@@ -87,9 +87,9 @@
 
 ![Налаштування > Захист](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Який би захист ви не вибрали (власний пароль, PIN або біометрію), у запиті також можна ввести ваш **Головний пароль**. Якщо ви забули власний пароль або PIN, введіть замість нього головний пароль.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Власний пароль або PIN, який ви ніколи не вводили, вважається відсутністю захисту: **AAPS** не запитує його.
 
 (Preferences-master-password)=
 ### Головний пароль
@@ -115,9 +115,9 @@ A custom password or PIN that you never entered counts as no protection: **AAPS*
 
 ### Захист застосунку
 
-Якщо застосунок захищено, потрібно ввести пароль або використати біометричну автентифікацію телефону, щоб відкрити **AAPS**, і зробити це знову, коли ви повертаєтеся до нього після [тайм-ауту захисту](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Якщо застосунок захищено, потрібно ввести пароль або використати біометричну автентифікацію телефону, щоб відкрити **AAPS**, і зробити це знову, коли ви повертаєтеся до нього після [тайм-ауту захисту](#Preferences-password-and-pin-retention). Доки ви цього не зробите, екран залишається закритим: вашу ГК, IOB і графіки не видно за запитом.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Якщо ви скасуєте запит або автентифікація не вдасться, **AAPS** показує *Помилка авторизації* і закриває свій екран. Він і далі працює у фоновому режимі, якщо до цього його було успішно відкрито.
 
 ### Захист болюсу
 
@@ -379,7 +379,7 @@ min_5m_carbimpact задає типовий вплив засвоєння вуг
 - У Nightscout створіть *[токен адміністратора (Admin token)](https://nightscout.github.io/nightscout/security/#create-a-token)* (для API V3 потрібен [Nightscout 15](https://nightscout.github.io/update/update/)) і введіть його в **Токен доступу Nightscout** (не ваш API Secret!). В **AAPSClient** замість цього можна відсканувати QR-код основного телефону. Так клієнт отримає власний токен. Клієнт, спарений за допомогою PIN, отримує власний токен від основного телефону після спарювання. Див. [Власний токен Nightscout клієнта](#client-master-control-own-token).
 - Це дозволяє читати й записувати дані між вебсайтом Nightscout і **AAPS**.
 - Якщо ви застрягли на Завданні 1, ще раз перевірте, чи немає тут помилок.
-- Leave "Use websockets" enabled (recommended). Websockets **обов'язкові** для віддаленого керування з **AAPSClient** на обох телефонах.
+- Залиште «Використовувати websockets» увімкненим (рекомендовано). Websockets **обов'язкові** для віддаленого керування з **AAPSClient** на обох телефонах.
 
 (Preferences-nsclient-synchronization)=
 ### Синхронізація
