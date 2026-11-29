@@ -63,7 +63,7 @@ AAPS будет стремиться к 90 мг/дл или 5,0 ммоль/л в
 
 ### ВЦ - Гипо
 
-![TT Hypo](../images/v4/TempTarget/TempTarget3.png)
+![ВЦ Гипо](../images/v4/TempTarget/TempTarget3.png)
 
 **Целевая ГК (предустановка по умолчанию, можно изменить)**
 
