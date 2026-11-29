@@ -57,9 +57,9 @@ Repozitorij već imate: zatvorite karticu GitHuba i nastavite s ovom stranicom. 
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Ažuriranje vaše kopije (postojeći repozitorij AAPS Buildera)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Vaša tajna `KEYSTORE_SET` ostaje kakva jest.
+Koraci izrade ažuriraju se umjesto vas: pri svakoj izradi vaš repozitorij pokreće verziju koju su AAPS programeri objavili u nightscout/aaps-builder, a u vašem se repozitoriju ništa ne mijenja. Datoteku workflowa zamjenjujete samo kada to najavi stranica [Ažuriranja i promjene dokumentacije](../Maintenance/DocumentationUpdate.md) (na primjer za novu varijantu izrade) ili jednom, ako je vaš repozitorij izrađen sa starijom verzijom ove stranice ili iz starog predloška. Vaša tajna `KEYSTORE_SET` ostaje kakva jest.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Otvori najnoviji workflow</a>
 
