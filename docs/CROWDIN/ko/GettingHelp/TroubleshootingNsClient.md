@@ -32,9 +32,9 @@ Android가 휴대폰을 절전 모드로 전환할 수 있습니다. 휴대폰�
 
 Azure에서 연결 문제를 피하는 방법은 Application settings에서 HTTP protocol을 2.0으로, Websockets를 ON으로 설정하는 것입니다
 
-    {admonition} Remote control needs websockets
+    {admonition} 원격 제어에는 웹소켓이 필요합니다
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다. 웹소켓 연결이 계속 끊기면 원격 제어가 작동하지 않습니다. 데이터 동기화는 계속 작동하지만 더 느려집니다. Nightscout 호스트가 웹소켓을 지원해야 합니다.
 
 * Nightscout에서 혈당 측정값을 받지 못함
 
