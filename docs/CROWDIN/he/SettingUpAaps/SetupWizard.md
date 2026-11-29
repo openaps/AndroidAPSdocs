@@ -108,7 +108,7 @@ Android דורש הרשאה מיוחדת מאפליקציות המבקשות ל�
 
    ![settings_apps](../images/setup-wizard/settings_apps.png)
 
-2. יוצגו הגדרות האפליקציות, אבל יש להרחיב את הרשימה כדי לראות את כל האפליקציות. לחצו על **See all apps** (הצגת כל האפליקציות) כדי להרחיב.
+2. יוצגו הגדרות האפליקציות, אבל יש להרחיב את הרשימה כדי לראות את כל האפליקציות. לחצו על **הצגת כל האפליקציות** כדי להרחיב.
 
    ![settings_apps](../images/setup-wizard/apps_not_expanded.png)
 
@@ -126,11 +126,11 @@ Android דורש הרשאה מיוחדת מאפליקציות המבקשות ל�
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
-5. ב־Android 12+ בחרו באפשרות `Unrestricted`. ב־Android 15+ יש להרחיב את ההגדרה `Allow background usage`: לחצו על הסעיף המודגש באדום כדי לעשות זאת, ואז בצעו את שלב 6 להשלמה.
+5. ב־Android 12+ בחרו באפשרות `ללא הגבלה`. ב־Android 15+ יש להרחיב את ההגדרה `הרשאה לשימוש ברקע`: לחצו על הסעיף המודגש באדום כדי לעשות זאת, ואז בצעו את שלב 6 להשלמה.
 
    ![bluetooth_settings_apps_12](../images/setup-wizard/app_bluetooth_unrestricted_12-14.png)    ![bluetooth_settings_apps_15](../images/setup-wizard/app_bluetooth_allow_background.png)
 
-6. ב־Android 16 בחרו `Unrestricted`
+6. ב־Android 16 בחרו `ללא הגבלה`
 
    ![settings_apps](../images/setup-wizard/app_bluetooth_allow_background_unrestrict.png)
 
