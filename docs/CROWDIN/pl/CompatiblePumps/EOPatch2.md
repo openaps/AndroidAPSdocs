@@ -261,7 +261,7 @@ Poszczególne ostrzeżenia są opisane poniżej.
 | Ostrzeżenie                        | Wyjaśnienie                                                                                                            |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Koniec zawieszenia podaży insuliny | Wybrany czas wstrzymania minął. Naciśnij **Wznów pompę** w powiadomieniu, aby wznowić podawanie insuliny.              |
-| Niski poziom zbiornika             | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                     |
+| Niski poziom zbiornika             | Ilość insuliny pozostała w Patchu jest poniżej wartości ustawionej w opcji **Alarmy niskiego poziomu zbiornika**.      |
 | Okres użytkowania Patcha minął     | Okres użytkowania patcha minął.                                                                                        |
 | Patch wkrótce wygaśnie             | Patch trzeba odrzucić w ciągu 1 godziny.                                                                               |
 | Niekompletna aktywacja Patcha      | Aktywacja patcha została przerwana na dłużej niż 3 minuty po parowaniu. Otwórz ekran pompy i dokończ aktywację patcha. |
