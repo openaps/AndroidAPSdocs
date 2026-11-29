@@ -39,7 +39,7 @@ AAPS birçok insülin pompasıyla çalışır. Aşağıdaki liste şu anda deste
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; sürücü geliştirilme aşamasında, yalnızca test sürümleri)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) ([ek iletişim cihazı](#CompatiblePumps-additional-communication-device) gerekir)
 
 ## Pompam listede yok
