@@ -379,7 +379,7 @@ NSClientV3 kullanırken tüm yükleyiciler Nightscout API v3'ü kullanmalıdır.
 - Nightscout'ta bir *[Admin belirteci](https://nightscout.github.io/nightscout/security/#create-a-token)* oluşturun (V3 API'yi kullanmak için [Nightscout 15](https://nightscout.github.io/update/update/) gerekir) ve bunu **Nightscout erişim belirteci** alanına girin (API Secret'ınızı değil!). **AAPSClient**'ta bunun yerine ana telefonun QR kodunu tarayabilirsiniz. Bu, istemcinin kendi belirtecini ayarlar. PIN ile eşleştirilen bir istemci, eşleştirmeden sonra kendi belirtecini ana telefondan alır. Bkz. [İstemcinin kendi Nightscout belirteci](#client-master-control-own-token).
 - Bu, verilerin hem Nightscout web sitesi hem de **AAPS** arasında okunmasını ve yazılmasını sağlar.
 - 1. Görevde takılıp kalırsanız, burada yazım hatası olup olmadığını iki kez kontrol edin.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- "Websocket'leri kullan" seçeneğini etkin bırakın (önerilir). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
 
 (Preferences-nsclient-synchronization)=
 ### Senkronizasyon
@@ -479,19 +479,19 @@ Ayarlar açıklayıcı olmalıdır.
 
 **Rahatsız Etmeyin modunu geçersiz kıl** (varsayılan olarak açık): **AAPS** alarmları, telefon sessizdeyken veya Rahatsız Etmeyin modundayken bile çalar. **AAPS**'in bu modlara uyması gerekiyorsa bunu kapatın: bu durumda alarmlar çalmaz, Rahatsız Etmeyin modunda ise telefonda ve saatte yalnızca titreşir. Rahatsız Etmeyin modunda gelen döngü önerileri sessiz gösterilir.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Bildirim alanında alarm bildirimini kaydırarak kapatmak alarmı susturur. Daha sonra **AAPS**'i açtığınızda, yanıtlamadığınız bir alarm yeniden gösterilir.
+Bir alarm çaldığında alarm ekranı **5 dakika sessize al**, **Alarmı sessize al** (ekran açık kalır, böylece mesajı okuyabilirsiniz) ve **Sessize al ve kapat** seçeneklerini sunar. Bildirim alanında alarm bildirimini kaydırarak kapatmak alarmı susturur. Daha sonra **AAPS**'i açtığınızda, yanıtlamadığınız bir alarm yeniden gösterilir.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Alarm sesi, ses düzeyi ve titreşim
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Ses**: **AAPS** alarm sesleri uygulamaya yerleşiktir ve değiştirilemez.
+- **Ses düzeyi**: **AAPS**'in kendine ait bir ses düzeyi ayarı yoktur. **Rahatsız Etmeyin modunu geçersiz kıl** açıkken alarmlar telefonun alarm ses düzeyini izler. Kapalıyken bildirim ses düzeyini izler.
+- **Bildirim ses düzeyini kademeli olarak artırın** (varsayılan olarak açık): Alarm sessiz başlar ve giderek yükselir. Alarmın hemen tam ses düzeyinde çalması için bunu kapatın.
+- **Titreşim**: Telefonun ayarlarında **Uygulamalar** > **AAPS** > **Bildirimler** bölümüne gidin. **AAPS alarmları** listesi ilk alarmdan sonra orada görünür. Bir alarmın **Titreşim** ayarını açmak veya kapatmak için o alarma dokunun. Bu alarmları açık tutun.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![Telefonun bildirim ayarlarındaki AAPS alarmları](../images/preferences/settings_alarm_channels.png) ![Bir AAPS alarmının titreşim ayarı](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Glikoz alarmları (yüksek, düşük, veri yok) CGM uygulamanızdan veya Nightscout'tan gelir: Bunların sesini ve titreşimini orada ayarlayın.
 
 (preferences-maintenance-settings)=
 ## Bakım ayarları
