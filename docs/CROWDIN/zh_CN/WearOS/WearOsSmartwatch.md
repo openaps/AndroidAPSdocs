@@ -2,7 +2,7 @@
 
 以下说明适用于您需要自己构建的 **AAPS Wear** apk。如果您还没有构建它，请参阅[此处](../WearOS/BuildingAapsWearOS.md)的指南。构建时，请务必使用与手机 **AAPS** apk 相同的密钥库（keystore）文件。
 
-其中部分信息也适用于 **AAPSClient** 和 **PumpControl** 的 **Wear** apk。 Each **Wear** app will communicate with its matching phone app. 例如：**AAPSClient Wear** 应用可用于显示 **AAPSClient** 的数据，而不是 **AAPS** 的数据。当同时安装了多个客户端版本（**AAPSClient**、**AAPSClient2**、**AAPSClient3**）时，每个版本的卡片上都有一个使用该版本强调色的小标题，这样您在滑动时就能区分它们。
+其中部分信息也适用于 **AAPSClient** 和 **PumpControl** 的 **Wear** apk。每个 **Wear** 应用都会与其对应的手机应用通讯。例如：**AAPSClient Wear** 应用可用于显示 **AAPSClient** 的数据，而不是 **AAPS** 的数据。当同时安装了多个客户端版本（**AAPSClient**、**AAPSClient2**、**AAPSClient3**）时，每个版本的卡片上都有一个使用该版本强调色的小标题，这样您在滑动时就能区分它们。
 
 ## Wear OS版本与兼容性
 
@@ -91,7 +91,7 @@
 
 ```{admonition} Wear OS 5
 :class: warning
-在 Wear OS 5 上，必须在安装 Wear 应用后立即用 Wear Installer 2 选择 AAPS 表盘：安装结束时，安装程序会提供 **AAPS（自定义）** 表盘。如果您不小心切换到了其他表盘，请重新安装一次。 Changing the watchface settings (Dark, Matching divider, etc.) may not be possible.
+在 Wear OS 5 上，必须在安装 Wear 应用后立即用 Wear Installer 2 选择 AAPS 表盘：安装结束时，安装程序会提供 **AAPS（自定义）** 表盘。如果您不小心切换到了其他表盘，请重新安装一次。可能无法更改表盘设置（深色、匹配分隔线等）。
 
 如果经典表盘目前可以正常使用，请**关闭手表的自动更新**：下一次固件更新很可能会使它无法使用。如果您仍然更新到了 Wear OS 6，请阅读上面的部分：**AAPS** 随后会安装它自己的新格式表盘。
 ```
@@ -104,7 +104,7 @@
 
 使用 [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) 安装 **AAPS Wear** apk。经典表盘不可用；**AAPS** 会自动安装在手机上选择的表盘，见 [AAPS 安装的表盘](#wearos-aaps-v4-watchface)。 **AAPS Wear** 功能无限制。
 
-## How to set up a Samsung Galaxy Watch 4 smartwatch with **AAPS**
+## 如何将 Samsung Galaxy Watch 4 智能手表与 **AAPS** 配合设置
 
 本节假设您完全不了解智能手表，并为您提供有关热门手表**Galaxy Watch 4**的基本指导，随后是逐步在手表上安装**AAPS**的指南。
 
@@ -114,17 +114,17 @@ _本指南是针对运行 Wear OS 3 的 Galaxy Watch 编写的。_在 Wear OS 4 
 
 ## 智能手表基本操作
 
-After basic setup of your watch according to the video above, go to the playstore on the phone and download the following apps: "Galaxy Wearable", “Samsung” and either “Easy Fire tools” or "Wear Installer 2".
+按照上面的视频完成手表的基本设置后，在手机上进入 Play 商店并下载以下应用： “Galaxy Wearable”、“Samsung”，以及 “Easy Fire tools” 或 “Wear Installer 2” 二者之一。
 
 YouTube上有许多第三方视频可以帮助您熟悉新智能手表，例如：
 
 [https://www.youtube.com/watch?v=tSVkqWNmO2c](https://www.youtube.com/watch?v=tSVkqWNmO2c)
 
-“Galaxy Wearable”应用中也包含有说明手册部分。在手机上打开Galaxy Wearable，搜索手表，尝试将手表与手机配对。 Depending on your version, this may prompt you to install one more app, “galaxy watch 4 plugin”, from the playstore (takes a while to download). 在手机上安装此应用，然后再次尝试在Wearable应用中配对手表和手机。完成一系列菜单并勾选各种偏好设置。
+“Galaxy Wearable”应用中也包含有说明手册部分。在手机上打开Galaxy Wearable，搜索手表，尝试将手表与手机配对。根据您的版本，系统可能会提示您从 Play 商店再安装一个应用 “galaxy watch 4 plugin”（下载需要一段时间）。在手机上安装此应用，然后再次尝试在Wearable应用中配对手表和手机。完成一系列菜单并勾选各种偏好设置。
 
 ## 设置Samsung账户
 
-您需要确保用于设置Samsung账户的电子邮件账户的出生日期表明用户年满13岁，否则Samsung权限将非常难以批准。如果您为未满13岁的孩子提供了一个Gmail账户，并且正在使用该电子邮件地址，则不能简单地将其更改为成人账户。 One way around this is to modify the current date-of-birth to make the current age 12 years and 364 days old. 第二天，账户将转换为成人账户，您可以继续设置Samsung账户。
+您需要确保用于设置Samsung账户的电子邮件账户的出生日期表明用户年满13岁，否则Samsung权限将非常难以批准。如果您为未满13岁的孩子提供了一个Gmail账户，并且正在使用该电子邮件地址，则不能简单地将其更改为成人账户。一种解决方法是修改当前出生日期，使其当前年龄为12岁364天。第二天，账户将转换为成人账户，您可以继续设置Samsung账户。
 
 (remote-control-transferring-the-aaps-wear-app-onto-your-aaps-phone)=
 
@@ -217,7 +217,7 @@ Wear OS 5以下设备可选方案：
 - 您会看到如下回应：<br> `Successfully paired to 10.10.1.125:36299 [guid=adb-RXXXW20LMKJY-eh5zBj]`<br>
 - 在终端中输入：<br>`adb devices`。<br>您应该会看到类似以下内容：<br> `List of devices attached`<br> `10.10.1.125:36299  offline`<br> `adb-RFAW20LMKJY-eh5zBj._adb-tls-connect._tcp   device`<br>
 
-- Now go to the folder on your computer where the Wear apk is and type<br> `adb install wear-full.apk` <br>with wear-full.apk replaced by the name of your apk file.
+- 现在进入电脑上存放 Wear apk 的文件夹，然后输入<br> `adb install wear-full.apk` <br>并将 wear-full.apk 替换为您的 apk 文件名。
 - 您会看到：<br> `Performing Streamed Install`<br> `Success`
 
 
@@ -234,7 +234,7 @@ Wear OS 5以下设备可选方案：
 **配对流程:**
 
 - 手表端：记录无线调试显示的IP地址
-- Wear Installer: Enter the IP in the Wear Installer app.
+- Wear Installer：在 Wear Installer 应用中输入 IP。
 - 选择"新配对"，记录配对码与端口号
 - Wear Installer：输入配对码 + 空格 + 端口号。
 - Wear Installer应显示"配对成功"。若未显示，请退出Wear Installer后重新尝试。
@@ -259,7 +259,7 @@ Wear OS 5以下设备可选方案：
 
 要从手表输注大剂量或执行其他操作，还需要在[设置 > 手表](#preferences-wear)中打开**穿戴控制**。
 
-To change to a different **AAPS**  watchface, long-press the watchface on the home screen of the watch and tap **Customize**. 然后向右滑动，直到您看到所有**AAPS**表盘。
+要更换为其他 **AAPS** 表盘，请在手表主屏幕上长按 表盘，然后点击 **自定义**。然后向右滑动，直到您看到所有**AAPS**表盘。
 
 如果已成功将**AAPS** Wear.apk侧载到智能手表上，它将如下所示：
 
@@ -333,7 +333,7 @@ F - 手机电量
 
 G - 基础率（标准速率期间以U/h显示，临时基础率（TBR）期间以%显示）
 
-H - BGI (blood glucose impact) -> the degree to which BG “should” be rising or falling based on insulin activity alone.
+H - 血糖影响（BGI） -> 仅根据胰岛素活性，血糖“应该”上升或下降的程度。
 
 I - 碳水化合物（活性碳水化合物|未来的e-carbs）
 
