@@ -7,25 +7,25 @@ Jei norite naudoti Libre kaip NGJ, kuris kas 5 minutes gauna naujas KG reikšmes
 Patikrinkite, ar tarpinis ryšio įrenginys ir programėlė, kurią norite naudoti, suderinami su jūsų jutikliu.  
 ```
 
-Some bridges are still available on the market:
+Kai kurių tarpinių ryšio įrenginių vis dar galima įsigyti:
 
--   [MiaoMiao Reader](https://www.miaomiao.cool/) (version 1, 2 or 3) also available on AliExpress.
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). Also available on AliExpress.
--   Atom for Russian users.
+-   [MiaoMiao Reader](https://www.miaomiao.cool/) (1, 2 arba 3 versija) taip pat galima įsigyti AliExpress.
+-   Bubble / Mini / Nano iš Europos pardavėjų ([BubbleShop](https://bubbleshop.eu/)) arba, naudotojams iš Rusijos, [čia](https://vk.com/saharmonitor/). Taip pat galima įsigyti AliExpress.
+-   Atom Rusijos naudotojams.
 
 ## 1. xDrip naudojimas
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
--   You can safely download the [latest APK (stable)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk) unless you need recent features, in which case you should use the latest [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases).
+-   xDrip palaiko Miaomiao, Blucon, Atom ir LibreAlarm.
+-   Galite saugiai atsisiųsti [naujausią APK (stabilią versiją)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk), nebent jums reikia naujausių funkcijų. Tokiu atveju naudokite naujausią [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases).
 -   Vadovaukitės nustatymo instrukcijomis [xDrip nustatymų puslapyje](../CompatibleCgms/xDrip.md).
--    You also need OOP2 for Libre 1 US (and Libre 2 EU).
+-    Libre 1 US (ir Libre 2 EU) taip pat reikia OOP2.
 -   Pasirinkite xDrip skiltyje [**Konfigūracija → Glikemijos šaltinis**](#Config-Builder-bg-source).
 
 (libre1-diabox)=
-## 2. Using Diabox
+## 2. Diabox naudojimas
 
-- Diabox is the vendor app for Bubble.
-- Install [Diabox](https://t.me/s/DiaboxApp). In Settings, Integration, enable Share data with other apps.
+- Diabox yra Bubble gamintojo programėlė.
+- Įdiekite [Diabox](https://t.me/s/DiaboxApp). Skiltyje „Settings“, „Integration“ įjunkite „Share data with other apps“.
 
 ![Diabox](../images/Diabox.png)
 
