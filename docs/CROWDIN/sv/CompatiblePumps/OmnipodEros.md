@@ -778,7 +778,7 @@ Ger aviseringar i AAPS och hörbara larm i telefonen när det är osäkert om en
 - **\*Ljud för aviseringar om osäker SMB aktiverat:** Aktivera eller inaktivera denna inställning för att få ett ljudlarm och en avisering när AAPS är osäker på om en SMB levererades.
 - **\*Ljud för aviseringar om osäker bolus aktiverat:** Aktivera eller inaktivera denna inställning för att få ett ljudlarm och en avisering när AAPS är osäker på om en bolus levererades.
 
-### Other
+### Annat
 
 Avancerade inställningar som hjälper vid felsökning.
 
