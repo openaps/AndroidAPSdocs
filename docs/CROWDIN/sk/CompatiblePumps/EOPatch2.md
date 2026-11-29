@@ -261,7 +261,7 @@ Jednotlivé upozornenia sú vysvetlené nižšie.
 | Upozornenie                   | Vysvetlenie                                                                                                            |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Koniec pozastavenia inzulínu  | Zvolený čas pozastavenia uplynul. Podávanie inzulínu obnovíte stlačením **Obnoviť pumpu** na notifikácii.              |
-| Nízky stav zásobníka          | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                     |
+| Nízky stav zásobníka          | Množstvo inzulínu, ktoré zostáva v pumpe, je nižšie ako hodnota nastavená v **Výstraha nízkeho stavu zásobníka**.      |
 | Uplynula doba prevádzky pumpy | Doba používania pumpy skončila.                                                                                        |
 | Platnosť pumpy čoskoro vyprší | Pumpu treba zahodiť do 1 hodiny.                                                                                       |
 | Nedokončená aktivácia pumpy   | Aktivácia pumpy bola po spárovaní prerušená na viac ako 3 minúty. Otvorte obrazovku pumpy a dokončite aktiváciu pumpy. |
