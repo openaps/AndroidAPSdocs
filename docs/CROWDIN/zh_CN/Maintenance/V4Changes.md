@@ -1,7 +1,7 @@
 (v4-changes)=
-# What changed in AAPS v4
+# AAPS v4 中的变化
 
-This page collects the notable **changes in behavior** between **AAPS** v3 and v4 — things that work differently, have moved, or have been removed — so existing users know what to expect when they update. See also the [Release Notes](ReleaseNotes.md) and the [update manual](UpdateToNewVersion.md).
+本页汇总了 **AAPS** v3 与 v4 之间值得注意的**行为变化**（工作方式不同、位置移动或已被移除的功能），让现有用户知道更新后会遇到什么。另请参阅[发布说明](ReleaseNotes.md)和[更新手册](UpdateToNewVersion.md)。
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,163 +10,163 @@ This page collects the notable **changes in behavior** between **AAPS** v3 and v
 
 ---
 
-## NSClient v1 has been removed
+## NSClient v1 已被移除
 
-**AAPS** v3 shipped **two** Nightscout synchronization plugins:
+**AAPS** v3 带有**两个** Nightscout 同步插件：
 
-- **NSClient** — the legacy client (the old Nightscout REST / socket.io API, also called *“v1”*), and
-- **NSClientV3** — the client for the newer Nightscout **API v3**.
+- **NSClient**：旧版客户端（使用旧的 Nightscout REST / socket.io API，也称为 *“v1”*），以及
+- **NSClientV3**：用于较新的 Nightscout **API v3** 的客户端。
 
-In **AAPS** v4 the legacy **NSClient (v1)** plugin has been **removed**. Only **NSClientV3** remains for synchronizing with Nightscout.
+在 **AAPS** v4 中，旧版 **NSClient (v1)** 插件已被**移除**。只剩下 **NSClientV3** 用于与 Nightscout 同步。
 
 ```{admonition} What you need to do
 :class: important
-If you (or your **AAPSClient** follower) were still synchronizing with the old **NSClient (v1)** plugin, switch to **NSClientV3** before/after updating:
+如果您（或您的 **AAPSClient** 关注者）仍在使用旧的 **NSClient (v1)** 插件进行同步，请在更新之前或之后切换到 **NSClientV3**：
 
-- Open **[Configuration](../SettingUpAaps/ConfigBuilder.md) → Communication → NSClientV3**.
-- Enter your **Nightscout URL** and an **access token** (NSClientV3 uses an access token, *not* the old API secret — see [creating a token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Your Nightscout site must support the **API v3** (Nightscout 15 or newer).
-- If you use **websockets**, enable or disable them on **both** the master and the follower — never on only one.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- 打开 **[配置](../SettingUpAaps/ConfigBuilder.md) → 通讯 → NSClientV3**。
+- 输入您的 **Nightscout URL** 和**访问令牌**（NSClientV3 使用访问令牌，*而不是*旧的 API 密钥，请参阅[创建令牌](https://nightscout.github.io/nightscout/security/#create-a-token)）。
+- 您的 Nightscout 网站必须支持 **API v3**（Nightscout 15 或更高版本）。
+- 如果您使用 **websockets**，请在主机和关注者上**同时**启用或禁用它们，绝不要只在其中一台上设置。
+- 在两部手机上，websockets 对于通过 **AAPSClient** 进行远程控制都是**必需的**。
 ```
 
-This affects only how the app talks to Nightscout; your data on Nightscout is unchanged.
+这只影响应用与 Nightscout 通讯的方式；您在 Nightscout 上的数据不变。
 
 ---
 
-## The bottom navigation: Treatments, Scenes and Manage
+## 底部导航栏：治疗、情景和管理
 
-In **AAPS** v3 you moved around the app with a row of **tabs** (Overview, Actions, Treatments, …), and several features were **plugins** you enabled in the Config Builder (**Actions**, **Automation**, **Food**, …).
+在 **AAPS** v3 中，您通过一排**标签页**（主界面、手动操作、治疗……）在应用中切换，而且一些功能是需要在配置构建器中启用的**插件**（**手动操作**、**自动化**、**食物**……）。
 
-In **AAPS** v4 the tabs are gone, and so is the eye checkbox in the Config Builder that showed a plugin as a tab. The main screen is the **Overview**, and a **bottom navigation** gives you three sheets. **Actions, Automation and Food are no longer plugins** — there is nothing to enable in [Configuration](../SettingUpAaps/ConfigBuilder.md) (the renamed Config Builder); their functions now live in these sheets.
+在 **AAPS** v4 中，标签页没有了，配置构建器中用于把插件显示为标签页的眼睛复选框也没有了。主屏幕是**主界面**，**底部导航栏**为您提供三个面板。**手动操作、自动化和食物不再是插件**：在[配置](../SettingUpAaps/ConfigBuilder.md)（改名后的配置构建器）中没有需要启用的内容；它们的功能现在位于这些面板中。
 
 (v4changes-treatments)=
-### Treatments — enter and deliver
+### 治疗：输入和输注
 
-The **Treatments** sheet is where you record or deliver a treatment: **Bolus wizard**, **Insulin** (manual bolus), **Carbs**, **Treatment** (insulin + carbs together), **Calibration**, **CGM** (open your CGM app, when one is configured), and your **[QuickWizards](../DailyLifeWithAaps/QuickWizards.md)**.
+**治疗**面板用于记录或输注治疗：**大剂量向导**、**胰岛素**（手动大剂量）、**碳水化合物**、**治疗**（胰岛素和碳水化合物一起）、**校准**、**CGM**（在配置了 CGM 应用时打开它），以及您的**[快速向导](../DailyLifeWithAaps/QuickWizards.md)**。
 
-![The Treatments bottom sheet](../images/v4/BehavioralChanges/treatments_sheet.png)
+![治疗底部面板](../images/v4/BehavioralChanges/treatments_sheet.png)
 
-On a **Wear OS watch** the same treatments are entered from the watch's **AAPS menu** (Bolus wizard / Calculator, eCarbs, Treatment, …):
+在 **Wear OS 手表**上，相同的治疗通过手表的 **AAPS 菜单**输入（大剂量向导 / 计算器、扩展碳水、治疗……）：
 
-![The treatment actions in the watch's AAPS menu](../images/v4/BehavioralChanges/treatments_watch.png)
+![手表 AAPS 菜单中的治疗操作](../images/v4/BehavioralChanges/treatments_watch.png)
 
-### Scenes
+### 情景
 
-Your situation presets — see [Scenes](../DailyLifeWithAaps/Scenes.md).
+您的情景预设：请参阅[情景](../DailyLifeWithAaps/Scenes.md)。
 
 (v4changes-manage)=
-### Manage — manage and activate
+### 管理：管理和激活
 
-The **Manage** sheet is where you manage and activate everything else: **[Profile](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)**, **Insulin settings** (your insulin configurations), **[Temp Target](../DailyLifeWithAaps/TempTargets.md)**, **[QuickWizard](../DailyLifeWithAaps/QuickWizards.md)** presets, **[Scenes](../DailyLifeWithAaps/Scenes.md)**, **Automation**, **Food**, **Site Rotation**, **Pump**, **[Authorized clients](../RemoteFeatures/ClientMasterControl.md)** — plus the pump actions that used to be on the *Actions* tab (**Extended Bolus**, **cancel temp basal**, **Prime/Fill**, **Sensor Insert**, **Pump Battery Change**).
+**管理**面板用于管理和激活其他所有内容：**[配置文件](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)**、**胰岛素设置**（您的胰岛素配置）、**[临时目标](../DailyLifeWithAaps/TempTargets.md)**、**[快速向导](../DailyLifeWithAaps/QuickWizards.md)**预设、**[情景](../DailyLifeWithAaps/Scenes.md)**、**自动化**、**食物**、**部位轮换**、**胰岛素泵**、**[已授权的客户端](../RemoteFeatures/ClientMasterControl.md)**，以及以前位于*手动操作*标签页上的泵操作（**扩展大剂量**、**取消临时基础率**、**充盈/填充**、**传感器植入**、**泵电池更换**）。
 
-![The Manage bottom sheet](../images/v4/BehavioralChanges/manage_sheet.png)
+![管理底部面板](../images/v4/BehavioralChanges/manage_sheet.png)
 
-All of your existing automation rules and food entries are kept; only the way you reach these features has changed.
+您现有的所有自动化规则和食物条目都会保留；只是进入这些功能的方式变了。
 
 (screens-action-tab)=
-#### Where did the Actions tab go?
+#### “手动操作”标签页去哪了？
 
-**AAPS** 3.x had an "Actions" tab. In **AAPS** 4 its functions live in other places:
+**AAPS** 3.x 有一个“手动操作”标签页。在 **AAPS** 4 中，它的功能位于其他地方：
 
-* **Profile switch** and **Profile Percentage**: tap the [profile name](#aaps-screens-profile--target) on the main screen, or **Manage → Profile**. 请参阅[更改配置文件百分比](#ProfileSwitch-change-percentage)。
-* **Temporary target**: press the [target](#aaps-screens-profile--target) on the main screen, or **Manage → Temp Target**.
-* **Prime/Fill**, **Sensor Insert**, **BG check** and the other careportal entries: in the expanded [status panel](#aaps-screens-careportal), in **Manage**, or as [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) buttons.
-* **History browser**, **Statistics** (TDD): in the **menu** (☰).
+* **配置文件切换**和**配置文件百分比**：点击主界面上的[配置文件名称](#aaps-screens-profile--target)，或使用**管理 → 配置文件**。请参阅[更改配置文件百分比](#ProfileSwitch-change-percentage)。
+* **临时目标**：点击主界面上的[目标](#aaps-screens-profile--target)，或使用**管理 → 临时目标**。
+* **充盈/填充**、**传感器植入**、**指血检查**和其他护理记录条目：在展开的[状态面板](#aaps-screens-careportal)中、在**管理**中，或作为[快速启动器](../DailyLifeWithAaps/QuickLaunch.md)按钮。
+* **历史浏览**、**统计**（TDD）：在**菜单**（☰）中。
 
 ```{admonition} Profile switch and profile percentage
 :class: note
-In **AAPS** v3, a long press on the profile name opened the profile switch dialog (percentage, duration, Activity temp target). In **AAPS** v4, **tap** the profile name (or **Manage → Profile**), then tap the round **▶** button at the bottom right to open the same settings. See [Change the Profile Percentage](#ProfileSwitch-change-percentage).
+在 **AAPS** v3 中，长按配置文件名称会打开配置文件切换对话框（百分比、持续时间、活动临时目标）。在 **AAPS** v4 中，请**点击**配置文件名称（或使用**管理 → 配置文件**），然后点击右下角的圆形 **▶** 按钮，打开相同的设置。请参阅[更改配置文件百分比](#ProfileSwitch-change-percentage)。
 ```
 
 ---
 
 (v4changes-read-only-management)=
-## Settings protection now also locks the management screens
+## 设置保护现在也会锁定管理界面
 
-In **AAPS** v3, [Settings protection](#Preferences-settings-protection) asked for your password only when you opened the settings. You could still add or edit profiles in the **Local Profile** tab without it.
+在 **AAPS** v3 中，[设置保护](#Preferences-settings-protection)只在您打开设置时要求输入密码。即使没有密码，您仍然可以在**本地配置文件**标签页中添加或编辑配置文件。
 
-In **AAPS** v4, Settings protection also covers editing on the management screens: **Profile**, **Insulin settings**, **Temp Target** and **QuickWizard**. If your settings are locked, these screens open **read-only**:
+在 **AAPS** v4 中，设置保护也涵盖管理界面上的编辑：**配置文件**、**胰岛素设置**、**临时目标**和**快速向导**。如果您的设置已锁定，这些界面会以**只读**方式打开：
 
-- You can browse the entries and **▶ Activate** or use them.
-- The **Add / Edit / Clone / Delete** buttons are **hidden**. Only the **✏️ pencil** in the top bar shows that you can unlock editing.
+- 您可以浏览条目，并**▶ 激活**或使用它们。
+- **添加 / 编辑 / 克隆 / 删除**按钮会被**隐藏**。只有顶部栏中的**✏️ 铅笔**表示您可以解锁编辑。
 
-![The read-only Profile screen — only Activate at the bottom, pencil in the top bar](../images/v4/Profiles/profile_manage_readonly.png)
+![只读的配置文件界面：底部只有“激活”，顶部栏中有铅笔](../images/v4/Profiles/profile_manage_readonly.png)
 
 ```{admonition} What you need to do
 :class: important
-To add, edit, clone or delete an entry, tap the **✏️ pencil** in the top bar and enter your settings password (or use biometrics). The buttons appear.
+若要添加、编辑、克隆或删除条目，请点击顶部栏中的 **✏️ 铅笔**，然后输入您的设置密码（或使用生物识别）。按钮随即出现。
 
-If you don't need to protect your settings, you can turn Settings protection off in **Settings → Protection**.
+如果您不需要保护设置，可以在**设置 → 保护**中关闭设置保护。
 ```
 
 ---
 
 (v4changes-active-insulin)=
-## The insulin in use can't be edited
+## 正在使用的胰岛素无法编辑
 
-In **AAPS** v3, you could change the DIA of the insulin you were using at any time.
+在 **AAPS** v3 中，您可以随时更改正在使用的胰岛素的 DIA。
 
-In **AAPS** v4, the insulin marked **ACTIVE** in **Manage → Insulin settings** is greyed out: you cannot edit or delete it.
+在 **AAPS** v4 中，**管理 → 胰岛素设置**中标有**激活**的胰岛素会显示为灰色：您不能编辑或删除它。
 
-When you upgrade, **AAPS** keeps the insulin and DIA that your v3 profile switches already stored. If it finds older records whose insulin is known but whose DIA is not, it uses a default DIA for them and shows a message once, for example *Older records had no insulin duration, so 9.0 hours was used for Lyumjev. Check your insulin settings — already migrated records are not updated afterwards.* Check your insulin settings when you see it.
+升级时，**AAPS** 会保留您的 v3 配置文件切换中已存储的胰岛素和 DIA。如果它发现旧记录中胰岛素已知但 DIA 未知，就会为这些记录使用默认 DIA，并显示一次消息，例如*较旧记录没有胰岛素持续时间，因此对 Lyumjev 使用了 9.0 小时。请检查您的胰岛素设置——已迁移的记录之后不会更新。*看到该消息时，请检查您的胰岛素设置。
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+当您[导入设置](../Maintenance/ExportImportSettings.md)（从 **AAPS** 3.x 导出的设置）时，**AAPS** 会把该备份中的胰岛素添加到您的胰岛素列表中，并告诉您是哪一个，例如*已从备份添加至您的胰岛素列表：Free-Peak Oref 38m 6h U100。*这个胰岛素尚未使用：请在激活配置文件时选择正确的胰岛素，并在 Nightscout 下载您较早的治疗记录之前完成此操作。
 
 ```{admonition} What you need to do
 :class: important
-To change the DIA or peak, add a new insulin with **+**, adjust it, save it and **▶ Activate** it. See [Changing the insulin in use](#Config-Builder-insulin-change-active).
+若要更改 DIA 或峰值，请用 **+** 添加一个新的胰岛素，调整它，保存，然后 **▶ 激活**它。请参阅[更换正在使用的胰岛素](#Config-Builder-insulin-change-active)。
 ```
 
 ---
 
 (v4changes-remote-control)=
-## AAPSClient remote control needs pairing
+## AAPSClient 远程控制需要配对
 
-In **AAPS** v3, **AAPSClient** controlled **AAPS** by writing care-portal treatments to Nightscout, and could not deliver a bolus.
+在 **AAPS** v3 中，**AAPSClient** 通过向 Nightscout 写入护理记录治疗来控制 **AAPS**，并且不能输注大剂量。
 
-In **AAPS** v4, the client and the main phone are **paired** once, and every command is signed. The main phone checks and confirms each command, and a client can now also deliver a bolus.
+在 **AAPS** v4 中，客户端和主手机只需**配对**一次，并且每条命令都经过签名。主手机会检查并确认每条命令，客户端现在也可以输注大剂量。
 
-- Each client has a **[role](#client-master-control-roles)** that limits what it may do.
-- While client control is on, the main phone is in **[hardened mode](#client-master-control-hardened-mode)**: treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied.
-- Each client gets a **[Nightscout token of its own](#client-master-control-own-token)** with only the rights it needs.
+- 每个客户端都有一个**[角色](#client-master-control-roles)**，用于限制它可以做什么。
+- 当客户端控制开启时，主手机处于**[强化模式](#client-master-control-hardened-mode)**：直接在 Nightscout 中输入的治疗和更改（网站、其他应用）将不再被应用。
+- 每个客户端都会获得一个**[自己的 Nightscout 令牌](#client-master-control-own-token)**，只带有它需要的权限。
 
 ```{admonition} What you need to do
 :class: important
-Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). With an admin token on the main phone, the main phone shows a QR code that sets up and pairs the client in one scan. If you used to enter treatments on the Nightscout website, enter them on a paired client instead.
+将每个 **AAPSClient** 与主手机配对：请参阅[主机 ↔ 客户端控制](#client-master-control)。如果主手机上有管理员令牌，主手机会显示一个二维码，扫描一次即可设置并配对客户端。如果您以前在 Nightscout 网站上输入治疗，请改为在已配对的客户端上输入。
 ```
 
 ---
 
-## Duplicate BG data now switches the loop to Low Glucose Suspend
+## 重复的血糖数据现在会将闭环切换为低血糖暂停
 
-When **AAPS** receives the same BG reading twice (a red warning badge on the BG source shortcut in the bottom bar), it cannot calculate your trend reliably, so it stops giving correction insulin.
+当 **AAPS** 两次收到相同的血糖读数时（底部栏中血糖来源快捷方式上的红色警告标记），它无法可靠地计算您的趋势，因此会停止输注矫正胰岛素。
 
-In **AAPS** v3 this happened quietly in the background: your loop still showed as **Closed Loop**, even though it could no longer correct.
+在 **AAPS** v3 中，这是在后台悄悄发生的：您的闭环仍显示为**闭环**，尽管它已经不能再进行矫正。
 
-In **AAPS** v4 the change is visible. A closed loop is switched to **Low Glucose Suspend** mode, and the loop dialog tells you why: *"LGS mode due to doubled values in BG source"*. **AAPS** can still reduce or suspend your basal to protect you against lows.
+在 **AAPS** v4 中，这一变化是可见的。闭环会被切换到**低血糖暂停**模式，闭环对话框会告诉您原因：*“因血糖来源中存在重复数值而进入 LGS 模式”*。 **AAPS** 仍然可以降低或暂停您的基础率，以保护您免受低血糖。
 
 ```{admonition} What you need to do
 :class: important
-Find and remove the duplicate readings — see [BG warning sign](#aaps-screens-bg-warning-sign).
+找到并删除重复的读数：请参阅[血糖警告标志](#aaps-screens-bg-warning-sign)。
 
-Once they are gone, **AAPS** stays in **Low Glucose Suspend**. It does not go back to **Closed Loop** on its own: press and hold the loop icon and select **Closed Loop** again.
+删除后，**AAPS** 仍会停留在**低血糖暂停**模式。它不会自己回到**闭环**：请长按闭环图标，然后再次选择**闭环**。
 ```
 
 ---
 
 (v4changes-tidepool)=
-## Tidepool: data now shows under the device name AAPS
+## Tidepool：数据现在显示在设备名称 AAPS 下
 
-In **AAPS** v3, the data uploaded to [Tidepool](../SettingUpAaps/Tidepool.md) was shown in Tidepool under another device name.
+在 **AAPS** v3 中，上传到 [Tidepool](../SettingUpAaps/Tidepool.md) 的数据在 Tidepool 中显示在另一个设备名称下。
 
-In **AAPS** v4, the data is shown under the device name **AAPS**. After the update, **AAPS** starts a new data set in Tidepool. Your older data stays in Tidepool under the old device name.
+在 **AAPS** v4 中，数据显示在设备名称 **AAPS** 下。更新后，**AAPS** 会在 Tidepool 中开始一个新的数据集。您的旧数据仍以旧设备名称保留在 Tidepool 中。
 
 ```{admonition} What you need to do
 :class: important
-Usually nothing: new data simply appears under **AAPS**.
+通常无需任何操作：新数据会直接显示在 **AAPS** 下。
 
-Do **not** run "**Full synchronization**" while the old data is still in Tidepool: the same data would then be there twice. If you want all your data under the new name, use the "**Purge all data**" button on the [Tidepool screen](#tidepool-menu) first (it also deletes the old data uploaded by **AAPS**), then run "**Full synchronization**". Only the data still stored in **AAPS** on your phone can be uploaded again.
+当旧数据仍在 Tidepool 中时，**不要**运行“**完全同步**”：否则相同的数据会出现两次。如果您希望所有数据都显示在新名称下，请先在 [Tidepool 界面](#tidepool-menu) 上使用“**清除所有数据**”按钮（它也会删除 **AAPS** 上传的旧数据），然后运行“**完全同步**”。只有仍存储在您手机上的 **AAPS** 中的数据才能再次上传。
 ```
 
 ---
