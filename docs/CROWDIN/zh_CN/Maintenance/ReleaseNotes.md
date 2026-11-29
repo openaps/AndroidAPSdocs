@@ -9,7 +9,7 @@ Update3_0.md
 UpdateAaps3204.md
 ```
 
-Please follow the instructions in the [update manual](UpdateToNewVersion.md) to update to a new version. 故障排除部分也涵盖了在**AAPS**更新手册页面上更新时遇到的最常见问题。
+要更新到新版本，请按照[更新手册](UpdateToNewVersion.md)中的说明操作。故障排除部分也涵盖了在**AAPS**更新手册页面上更新时遇到的最常见问题。
 
 ```{admonition} Upgrading from AAPS v3?
 :class: tip
@@ -24,7 +24,7 @@ Please follow the instructions in the [update manual](UpdateToNewVersion.md) to 
 
 有关 AAPS 各版本的终止日期，请参见[版本终止日期](EndOfLife.md)。
 
-**不要忽略该通知。**新版本的 **AAPS** 提供重要的安全修复。因此，每位 **AAPS** 用户都必须尽快更新到最新版本。 This is an effort to try to improve the safety for each **AAPS** user and the DIY community. 感谢您的理解。
+**不要忽略该通知。**新版本的 **AAPS** 提供重要的安全修复。因此，每位 **AAPS** 用户都必须尽快更新到最新版本。这是为了努力提高每位 **AAPS** 用户和 DIY 社区的安全。感谢您的理解。
 
 (maintenance-android-version-aaps-version)=
 
@@ -52,17 +52,17 @@ Please follow the instructions in the [update manual](UpdateToNewVersion.md) to 
 WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-WearOS5)。
 ```
 
-Versions with a heading are the latest release for each Android version (see the table above). The other releases follow in between, with their notes or a link to them on GitHub.
+带标题的版本是每个 Android 版本的最新版本（参见上表）。其他版本排在它们之间，附有说明，或附有指向 GitHub 上说明的链接。
 
 (latestrelease)=
 
 (version400)=
 
-## Version 4.0.0
+## 版本 4.0.0
 
-Release date: 31-10-2026
+发布日期：2026年10月31日
 
-**New features**
+**新功能**
 
 - 新的用户界面：手机应用使用 Jetpack Compose 重新构建 @MilosKozak
 - [全局搜索](../DailyLifeWithAaps/GlobalSearch.md) @MilosKozak
@@ -77,7 +77,7 @@ Release date: 31-10-2026
 - 胰岛素管理：胰岛素目录、昵称，以及在配置文件和向导中选择胰岛素 @Philoul
 - 校准插件 @MilosKozak
 - [平滑](../CompatibleCgms/SmoothingBloodGlucoseData.md)：无迹卡尔曼滤波器（UKF） @piecycle
-- New [automation actions](#automations-automation-action): **Change smoothing** @olorinmaia, and **Run**, **Enable** or **Disable scene** @MilosKozak
+- 新的[自动化动作](#automations-automation-action)：**更改平滑** @olorinmaia，以及**运行**、**开启**或**禁用**情景 @MilosKozak
 - [部位轮换](#Aapsscreens-site-rotation)：记录并轮换输注部位 @Philoul @MilosKozak
 - 重写 [Autotune](../AdvancedOptions/Autotune.md) @Philoul
 - 新的[小部件](../DailyLifeWithAaps/Widgets.md) @MilosKozak @t1dude
@@ -88,16 +88,16 @@ Release date: 31-10-2026
 - 性能改进 @MilosKozak
 - 大剂量向导中的自动扩展碳水（eCarbs） @MilosKozak
 
-**New devices**
+**新设备**
 
 - **CareLevo**：新的[泵驱动程序](../CompatiblePumps/CareLevo.md) @Kisu-Choi @MilosKozak
 - **Dana-i2**：新增支持 @MilosKozak
 - **Instara**：新的 CGM 血糖来源 @leohunt
 
-**Pump Driver Improvements**
+**泵驱动程序改进**
 
 - 重新构建了 Insight、Medtronic、Medtrum、Omnipod、Dana、Diaconn 和 Equil 的泵概览界面 @MilosKozak
-- **Omnipod DASH**: PDM style Ref codes and readable fault descriptions, drift compensation always on, better bolus type reporting @nl-ruud
+- **Omnipod DASH**：PDM 风格的 Ref 代码和易读的故障描述，漂移补偿始终开启，更好的大剂量类型报告 @nl-ruud
 - **Omnipod**：Dash 和 Eros 的硬性截止时间 @mcnelson
 - **DanaR, RS**：用于测试的泵模拟器 @MilosKozak
 - **Equil**：用于测试的泵模拟器 @MilosKozak
@@ -114,21 +114,21 @@ Release date: 31-10-2026
 - 大剂量向导：新增[餐食类型](#WearOsSmartwatch-wizard-meal-type)页面，像手机向导一样分配碳水化合物；新增[碳水时间](#WearOsSmartwatch-wizard-carb-time)，并在手表上提供*吃饭时间*提醒 @olorinmaia
 - [手表上的手机警报](#WearOsSmartwatch-phone-alarms)：手表显示警报，并提供“静音”和“静音 5 分” @olorinmaia
 
-**Build**
+**构建**
 
 - 用于标签/分支构建的 CI 工作流，JDK 版本映射 @Angus-repo
 
-**Contributors**
+**贡献者**
 
 @MilosKozak @Philoul @olorinmaia @Kisu-Choi @leohunt @piecycle @Angus-repo @mcnelson @t1dude @premnirmal @nl-ruud
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/3.4.2.6...4.0.0>
+完整更新日志：<https://github.com/nightscout/AndroidAPS/compare/3.4.2.6...4.0.0>
 
 ---
 
 (version3426)=
 
-## Version 3.4.2.6
+## 版本 3.4.2.6
 
 - Equil：提高稳定性 @MilosKozak
 
@@ -136,121 +136,121 @@ Full changelog: <https://github.com/nightscout/AndroidAPS/compare/3.4.2.6...4.0.
 
 (version3425)=
 
-**Version 3.4.2.5**
+**版本 3.4.2.5**
 
-- Equil fix race condition @MilosKozak
+- Equil：修复竞态条件 @MilosKozak
 
 ---
 
 (version3424)=
 
-**Version 3.4.2.4**
+**版本 3.4.2.4**
 
-- Equil fixes @MilosKozak
-- NS profile sync fix @MilosKozak
+- Equil 修复 @MilosKozak
+- NS 配置文件同步修复 @MilosKozak
 
 ---
 
 (version3423)=
 
-**Version 3.4.2.3**
+**版本 3.4.2.3**
 
-- Dash: Drift resolution @nl-ruud
-- NSClientV3: Fix gap after reconnection @MilosKozak
-- Automation: Fix deserialization @MilosKozak
-- Equil: Fix battery report @MilosKozak
-- Cleanup workflow @vanelsberg
-- Equil: improve error recovery @MilosKozak
-- DanaRS: fix domestic pump communication @MilosKozak
-- Insight: Fix TBR sync @MilosKozak
-- Dash: Fix activation bug @nl-ruud
+- Dash：解决时间漂移问题 @nl-ruud
+- NSClientV3：修复重新连接后的数据缺口 @MilosKozak
+- 自动化：修复反序列化 @MilosKozak
+- Equil：修复电池报告 @MilosKozak
+- 清理工作流 @vanelsberg
+- Equil：改进错误恢复 @MilosKozak
+- DanaRS：修复国内版泵的通讯 @MilosKozak
+- Insight：修复 TBR 同步 @MilosKozak
+- Dash：修复激活错误 @nl-ruud
 
 ---
 
 (version3422)=
 
-**Version 3.4.2.2**
+**版本 3.4.2.2**
 
-- Fixing issues with Equil and Medtronic
-- Improve safety of Medtrum
+- 修复 Equil 和 Medtronic 的问题
+- 提高 Medtrum 的安全性
 
 ---
 
 (version3421)=
 
-**Version 3.4.2.1**
+**版本 3.4.2.1**
 
-- Equil: fix Pairing and progress dialog @MilosKozak
+- Equil：修复配对和进度对话框 @MilosKozak
 
 ---
 
 (version3420)=
 
-**Version 3.4.2.0**
+**版本 3.4.2.0**
 
-Release date: 02-04-2026
+发布日期：2026年4月2日
 
-- Equil: Fix resistance for different models @hhfcvmars
-- Tidepool: Fix session @MilosKozak
-- Medtrum: Fix activation path by preventing double fill @MilosKozak
-- COB: Fix COB calculation (covers dangerous edge case) @MilosKozak
+- Equil：修复不同型号的阻力问题 @hhfcvmars
+- Tidepool：修复会话 @MilosKozak
+- Medtrum：通过防止重复充盈修复激活流程 @MilosKozak
+- COB：修复 COB 计算（涉及一种危险的边界情况） @MilosKozak
 
 ---
 
 (version3410)=
 
-**Version 3.4.1.0**
+**版本 3.4.1.0**
 
-Release date: 08-03-2026
+发布日期：2026年3月8日
 
-**Core**
+**核心**
 
-- Fix DST handling @MilosKozak
-- Improve and unify normal target identification (mgdl > 99, mmol > 5.5) @MilosKozak
-- SMS: protect RESTART by PIN @MilosKozak
-- Maintenance: warn if wrong directory selected @MilosKozak
+- 修复夏令时（DST）处理 @MilosKozak
+- 改进并统一正常目标的识别（mgdl > 99，mmol > 5.5） @MilosKozak
+- 短信：用 PIN 码保护 RESTART @MilosKozak
+- 维护：选择了错误的目录时发出警告 @MilosKozak
 
-**Pump Driver Improvements**
+**泵驱动程序改进**
 
-- **Omnipod DASH**: refactor BLE driver code to omnipod/common module @jwoglom
-- **Omnipod DASH**: try to fix connection state @MilosKozak
-- **Omnipod**: validate profile before pod activation to prevent wasting pods (#4534) @brianV
-- **Medtronic**: fix same encoding type displayed in settings dialog @mifi100
-- **Medtronic**: prepare pump common classes (Tandem preparation) @andy-rozman
-- **RileyLink**: encoding fix (#4519) @mifi100
-- **Equil**: expand insulin pump compatibility by serial number prefix (#4510) @hhfcvmars
-- **Equil**: add logging @MilosKozak
-- **Diaconn G8**: fix log sync bug and add firmware 3.58+ support @miyeongkim
-- **Diaconn**: fix TBR duration unit conversion @miyeongkim
-- **Diaconn**: use commandQueue.loadEvents() for history sync @miyeongkim
-- Allow insulin delivery while loop is suspended but pump is available @cschuijt
+- **Omnipod DASH**：把 BLE 驱动代码重构到 omnipod/common 模块 @jwoglom
+- **Omnipod DASH**：尝试修复连接状态 @MilosKozak
+- **Omnipod**：激活 Pod 前验证配置文件，以免浪费 Pod（#4534） @brianV
+- **Medtronic**：修复设置对话框中显示相同编码类型的问题 @mifi100
+- **Medtronic**：准备泵的通用类（为 Tandem 做准备） @andy-rozman
+- **RileyLink**：编码修复（#4519） @mifi100
+- **Equil**：通过序列号前缀扩大胰岛素泵的兼容范围（#4510） @hhfcvmars
+- **Equil**：添加日志记录 @MilosKozak
+- **Diaconn G8**：修复日志同步错误，并新增对固件 3.58+ 的支持 @miyeongkim
+- **Diaconn**：修复 TBR 持续时间的单位换算 @miyeongkim
+- **Diaconn**：使用 commandQueue.loadEvents() 进行历史同步 @miyeongkim
+- 允许在闭环暂停但泵可用时输注胰岛素 @cschuijt
 
-**Cloud / Backup**
+**云 / 备份**
 
-- Add backup to Google Drive @Angus-repo
-- Notify UI on cloud storage error state change @Angus-repo
-- Allow both local and cloud storage at the same time @Angus-repo
+- 新增备份到 Google Drive @Angus-repo
+- 云存储错误状态变化时通知界面 @Angus-repo
+- 允许同时使用本地存储和云存储 @Angus-repo
 
 **Tidepool**
 
-- Improve Tidepool OAuth2 migration @MilosKozak
-- Fix indefinite Tidepool BLOCKED state, fix rejecting empty SSIDs @michaeln-synapse
+- 改进 Tidepool OAuth2 迁移 @MilosKozak
+- 修复 Tidepool 无限期处于 BLOCKED 状态的问题，修复拒绝空 SSID 的问题 @michaeln-synapse
 
 **NSClient**
 
-- NSCv3: improve reconnection @MilosKozak
+- NSCv3：改进重新连接 @MilosKozak
 
 **Wear OS**
 
-- Display New IOB in Wizard Result if IOB is used in calculations @olorinmaia
-- Fix Wear BolusProgress with Total Amount @Philoul
+- 如果计算中使用了 IOB，则在向导结果中显示新的 IOB @olorinmaia
+- 修复 Wear 上大剂量进度（BolusProgress）的总量显示 @Philoul
 
-**UI**
+**用户界面**
 
-- Improve ic_none icon for Site Rotation @Philoul
-- Fix site rotation manage pump setting not being used @samfundev
+- 改进部位轮换的 ic_none 图标 @Philoul
+- 修复“管理泵部位轮换”设置没有生效的问题 @samfundev
 
-**Contributors**
+**贡献者**
 
 @MilosKozak @Philoul @olorinmaia @jwoglom @mifi100 @andy-rozman @Angus-repo @brianV @cschuijt @hhfcvmars @miyeongkim @samfundev @michaeln-synapse
 
@@ -258,66 +258,66 @@ Release date: 08-03-2026
 
 (version3400)=
 
-**Version 3.4.0.0**
+**版本 3.4.0.0**
 
-Release date: 31-12-2025
+发布日期：2025年12月31日
 
-**Before upgrading:**
+**升级前：**
 
-* This version requires Google Android 12.0 or above. Check your phone version before attempting to update.
-* Update to latest Android Studio or better setup using browser build.
+* 此版本需要 Google Android 12.0 或更高版本。尝试更新之前，请先检查您的手机版本。
+* 请更新到最新的 Android Studio，或者最好使用浏览器构建。
 
-**New features**
+**新功能**
 
-* Running mode @MilosKozak
-  * Show [loop status history](#AapsScreens-running-mode) in treatment tabs
-  * Show and allow changing [loop status from AAPSClient](#RemoteControl_aapsclient).<br>NB : needs the setting [NSClient > Synchronization > Receive Running mode events](#Preferences-nsclient-synchronization)
-* [New CGMs](../Getting-Started/CompatiblesCgms.md) : Glunovo, Intelligo, Sinocare
-* [Site rotation](#Aapsscreens-site-rotation) support @Philoul
-* New [automation action](#automations-automation-action) : enable or disable SMBs @MilosKozak
-* Syai CGM is [trusted source](#GettingStarted-TrustedBGSource) and supports advanced filtering @MilosKozak
+* 运行模式 @MilosKozak
+  * 在治疗标签页中显示[闭环状态历史](#AapsScreens-running-mode)
+  * 显示并允许[从 AAPSClient 更改闭环状态](#RemoteControl_aapsclient)。<br>注意：需要启用设置[NSClient > 同步 > 从 Nightscout（NS）接收运行模式](#Preferences-nsclient-synchronization)
+* [新的 CGM](../Getting-Started/CompatiblesCgms.md)：Glunovo、Intelligo、Sinocare
+* 支持[部位轮换](#Aapsscreens-site-rotation) @Philoul
+* 新的[自动化动作](#automations-automation-action)：启用或禁用 SMB @MilosKozak
+* Syai CGM 是[可信来源](#GettingStarted-TrustedBGSource)，并支持高级过滤 @MilosKozak
 
-**Wear OS Improvements**
+**Wear OS 改进**
 
-* dramatically reduced battery usage @MilosKozak
-* UI improvements and fixes @olorinmaia
-* almost complete rewritten code to match current level of libs (WearOS 2 previously) @MilosKozak
-* 2 new complications for extended data @Philoul
-* Migrated to modern complication provider with DataStore @MilosKozak
+* 大幅降低电池消耗 @MilosKozak
+* 界面改进和修复 @olorinmaia
+* 几乎完全重写了代码，以适配当前版本的库（以前是 WearOS 2） @MilosKozak
+* 2 个用于扩展数据的新小工具 @Philoul
+* 迁移到使用 DataStore 的新式小工具提供程序 @MilosKozak
 
-**Memory Leak Fixes**
+**内存泄漏修复**
 
-* Fixed memory leaks in code @MilosKozak
-* Added LeakCanary memory leak reporting to Firebase Crashlytics @MilosKozak
+* 修复了代码中的内存泄漏 @MilosKozak
+* 新增 LeakCanary，将内存泄漏报告到 Firebase Crashlytics @MilosKozak
 
-**Pump Driver Improvements**
+**泵驱动程序改进**
 
-* **DanaI**: fixed disconnection issues @MilosKozak
-* **RileyLink**: Speedup communication by minimizing delays @mifi100
-* **Medtrum**: Added patch activation time and age display @vanelsberg, password uppercase fix @MilosKozak
-* **Combo**: Fixed Test race conditions @MilosKozak @dv1
-* **Equil**: Optimized connectivity, reduced battery usage @MilosKozak
+* **DanaI**：修复断开连接的问题 @MilosKozak
+* **RileyLink**：通过尽量减少延迟加快通讯 @mifi100
+* **Medtrum**：新增贴片激活时间和使用时间显示 @vanelsberg，修复密码大写问题 @MilosKozak
+* **Combo**：修复测试中的竞态条件 @MilosKozak @dv1
+* **Equil**：优化连接，降低电池消耗 @MilosKozak
 
-**Nightscout Sync**
+**Nightscout 同步**
 
-* Improved deduplication on NS failure @MilosKozak
+* 改进 NS 故障时的去重 @MilosKozak
 
-**UI/UX Improvements**
+**UI/UX 改进**
 
-* various improvements @MilosKozak @Philoul @olorinmaia
+* 多项改进 @MilosKozak @Philoul @olorinmaia
 
 **自动化**
 
-* New SMB control action - enable/disable SMB via automation @MilosKozak
+* 新的 SMB 控制动作：通过自动化启用/禁用 SMB @MilosKozak
 
-**Testing**
+**测试**
 
-* Added comprehensive unit tests for Equil, Eopatch, Dana, and Medtronic pumps @MilosKozak
-* Improved test stability and coverage across multiple modules @MilosKozak
+* 为 Equil、Eopatch、Dana 和 Medtronic 泵新增全面的单元测试 @MilosKozak
+* 提高了多个模块的测试稳定性和覆盖率 @MilosKozak
 
 **Tidepool**
 
-* Tidepool OAUTH2 (Support for new Tidepool authentication) @MilosKozak
+* Tidepool OAUTH2（支持新的 Tidepool 认证方式） @MilosKozak
 
 ---
 
@@ -350,7 +350,7 @@ Release date: 31-12-2025
 
 (version-enforcement)=
 
-**Starting this version, notification and version enforcement has been simplified and softened and works the following way:**
+**从此版本开始，通知和版本强制已简化并放宽，工作方式如下：**
 
 *  设备离线时（无网络连接）不会过期，即取消60天和90天的宽限期。
 *  过期后强制进入LGS模式
@@ -363,189 +363,189 @@ Release date: 31-12-2025
    - 新版本可用（不影响AAPS运行）
    - 应用即将/已过期（未过期时不影响AAPS运行，过期后进入LGS模式）
 
-**News**
+**新功能**
 
-* SMS RESTART command @MilosKozak
-* Watch Profile switch parameters @olorinmaia
-* Dark mode AAPS V2 watchface @olorinmaia
-* G7 data exchange improvements @olorinmaia
-* Widget configuration @MilosKozak
-* Radiobuttons UI improvements @olorinmaia
-* Automation: position choosing from map @MilosKozak
-* Version visible on main screens @MilosKozak
-* Compilation with existing git system is enforced (no zip downloads)
-* Show version on main screen @MilosKozak
-* Tidepool upload improvements @ConstantinMatheis
+* SMS RESTART命令 @MilosKozak
+* 手表上的配置文件切换参数 @olorinmaia
+* AAPS V2表盘暗色模式 @olorinmaia
+* G7数据传输改进 @olorinmaia
+* 小部件配置 @MilosKozak
+* 单选按钮UI优化 @olorinmaia
+* 自动化：通过地图选择位置 @MilosKozak
+* 主屏幕显示版本号 @MilosKozak
+* 强制使用现有的 git 系统进行编译（不能下载 zip）
+* 主界面显示版本 @MilosKozak
+* Tidepool上传优化 @ConstantinMatheis
 
-**Bug fixes**
+**问题修复**
 
-* Dash unbonding fix @Andreas
-* Garmin fixes @robertbuessow @suside
-* Fix of IOB displaying in dialogs @olorinmaia
-* Objectives spelling and validation improvements @MilosKozak
-* Fixed rendering of emulated TBRs @MilosKozak
-* Fixed bypassing security @tdrkDev
-
----
-
-**Version 3.3.1.3**
-
-Release date: 21-01-2025
-
-**Bug fixes**
-
-* Dash: bonding is optional (default off) @MilosKozak
-* Equil: fixed bolus 10+U, alarm improvements @EquilHack
-* Garmin: watch improvements @swissalpine
-* Watch improvements @olorinmaia
-* Control loop status from watch @tdrkDev
-* Stability improvements
-
-*  **New [setup of Authenticator](#sms-commands-authenticator-setup) may be needed.**
+* Dash解绑修复 @Andreas
+* Garmin修复 @robertbuessow @suside
+* 对话框IOB显示修复 @olorinmaia
+* 目标拼写与验证改进 @MilosKozak
+* 模拟TBR渲染修复 @MilosKozak
+* 安全绕过修复 @tdrkDev
 
 ---
 
-**Version 3.3.1.2**
+**版本 3.3.1.3**
 
-Release date: 15-01-2025
+发布日期：2025年1月21日
+
+**问题修复**
+
+* Dash：绑定改为可选（默认关闭）@MilosKozak
+* Equil：修复 10 U 以上的大剂量，改进警报 @EquilHack
+* Garmin：手表功能改进 @swissalpine
+* 手表功能优化 @olorinmaia
+* 通过手表控制闭环状态 @tdrkDev
+* 稳定性提升
+
+*  **可能需要重新[设置身份验证器](#sms-commands-authenticator-setup)。**
+
+---
+
+**版本 3.3.1.2**
+
+发布日期：2025年1月15日
 
 **如何升级**
 
-* [Android Studio version called "Ladybug Feature Drop"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) or above is required to build this version. **This is not the same as plain "Ladybug".** If you already built a 3.3.x version, you need to upgrade Android Studio again.
+* 构建此版本需要[Android Studio "Ladybug Feature Drop"版本](#Building-APK-recommended-specification-of-computer-for-building-apk-file)或更高。**这与普通的“Ladybug”版本不同。** 如果您已构建过3.3.x版本，需要再次升级Android Studio。
 
-**Bug fixes**
+**问题修复**
 
-* Dash: use bonding on Android 15+
-* Restored Dexcom button on Overview
-* Equil: allowed remove non working pump
-* Warn when DynISF Adjustment Factor is zero
-* NSCv3: resolve websocket communication on phones with slightly different time
-* SMS Commands: fix OneTimePassword. **New [setup of Authenticator](#sms-commands-authenticator-setup) may be needed.**
-* Fix issue where some preferences could not be edited anymore.
-* Fix reset of master password with virtual pump.
-* Fixed import of large settings backup files.
-
----
-
-**Version 3.3.1.0**
-
-Release date: 06-01-2025
-
-**UI changes**
-
-* [Added colors to differentiate between AAPSClient and AAPSClient2](#RemoteControl_aapsclient) @MilosKozak
-* Improved Users actions layout and icons
-
-**Other functionalities**
-
-* New automation trigger : [steps count](#screen-heart-rate-steps) @Roman Rihter
-* Allow to receive everything on NSCv3 full sync (including data previously not synced such as TBR) @MilosKozak
-* NSClient v3 : make Announcement work (_i.e._ from AAPSClient to AAPS) @MilosKozak
-
-**Technical changes & bug fixes**
-
-* Fix Insight crash @philoul
-* Fix creation of extra-numerous deviceStatus entries in Nightscout @MilosKozak
-* Fix carbs absorption @MilosKozak
-* Fixed color of RadioButtons & CheckBoxes @MilosKozak
-* Fixed bug in DynISF percentage migration @MilosKozak
-* Resolved misplaced DynISF notification @MilosKozak
-* Fixed bug in watchfaces @philoul
+* Dash：在Android 15+使用绑定
+* 恢复主界面上的 Dexcom 按钮
+* Equil：允许移除故障泵
+* 当DynISF 调整系数为零时提示
+* NSCv3：解决时间不同步设备的Websocket通讯
+* 短信指令：修复一次性密码。**可能需要重新[设置身份验证器](#sms-commands-authenticator-setup)。**
+* 修复部分首选项无法再编辑的问题。
+* 修复虚拟泵的主密码重置
+* 修复大设置备份文件的导入
 
 ---
 
-**Version 3.3.0.0**
+**版本 3.3.1.0**
 
-Release date: 29-12-2024
+发布日期：2025年1月6日
 
-**Main features**
+**UI变更**
 
-* **[Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md)** feature is no more a dedicated plugin, but is now included as an option of [OpenAPS SMB](#Config-Builder-aps) plugin, along with some changes in its behavior:
-  * **Profile Switch** and **Profile Percentage** is now taken into account for **Dynamic ISF** in respect of dynamic sensitivity strengthness
-  * The average **ISF** of the last 24h is calculated and this value is used for bolus wizard and **COB** calculation. **Profile ISF** value is not used at all (except fallback when history data is not available)
-  * DynamicISF documentation page has been rewritten. Please read the important section [Things to consider when activating Dynamic ISF](#dyn-isf-things-to-consider-when-activating-dynamicisf).
-* [Enable “SMB always” and “SMB after carbs”](#Open-APS-features-enable-smb-always) for FreeStyle Libre 2 and Libre 3 users
-  * Note : Requires latest version of xDrip+ or Juggluco.
-* New **Automation** triggers
-* Unattended settings exports
+* [为AAPSClient和AAPSClient2添加区分颜色](#RemoteControl_aapsclient) @MilosKozak
+* 优化用户操作布局与图标
+
+**其他功能**
+
+* 新增自动化触发条件：[步数统计](#screen-heart-rate-steps) @Roman Rihter
+* NSCv3 完全同步时允许接收所有数据（包括以前未同步的数据，例如 TBR） @MilosKozak
+* NSClient v3：使通告功能可用（_即_从 AAPSClient 发送到 AAPS） @MilosKozak
+
+**技术调整与修复**
+
+* 修复Insight崩溃 @philoul
+* 修复Nightscout中过多deviceStatus条目生成 @MilosKozak
+* 修复碳水吸收计算 @MilosKozak
+* 修复单选按钮与复选框颜色 @MilosKozak
+* 修复DynISF百分比迁移错误 @MilosKozak
+* 解决DynISF通知错位问题 @MilosKozak
+* 修复表盘显示问题 @philoul
+
+---
+
+**版本 3.3.0.0**
+
+发布日期：2024年12月29日
+
+**主要功能**
+
+* **[动态 ISF](../DailyLifeWithAaps/DynamicISF.md)**功能不再是单独的插件，而是作为 [OpenAPS SMB](#Config-Builder-aps) 插件的一个选项，其行为也有一些变化：
+  * **配置文件切换**和**配置文件百分比**现已被纳入**动态ISF**的计算中，用于调整动态敏感度的应用强度。
+  * 系统会计算过去 24 小时的平均 **ISF**，并把这个值用于大剂量向导和 **COB** 计算。不再使用**配置文件ISF**（历史数据缺失时除外）
+  * 动态 ISF 文档页面已重写。请务必阅读[启用动态ISF的注意事项](#dyn-isf-things-to-consider-when-activating-dynamicisf)。
+* 为FreeStyle Libre 2/3用户启用[“始终SMB”和“碳水后SMB”](#Open-APS-features-enable-smb-always)
+  * 注：需使用最新版xDrip+或Juggluco
+* 新增**自动化**触发条件
+* 无人值守设置导出
 
 **如何升级**
 
-* Before upgrading:
-  * **<span style="color:red">This version requires Google Android 11.0 or above</span>**. Check your phone version before attempting to update.
-  * If you use the “old” Combo driver with ruffy device, migrate to the [native Combo driver](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) before update
-  * You will lose your [additional graphs](#AapsScreens-section-g-additional-graphs) on the HomeScreen during upgrade: make a manual note of your current configuration if needed, so that you can recreate them after upgrade.
-  * The [Bluetooth connectivity issues some people encounter on Android 15](../Getting-Started/Phones.md) are **NOT** solved by this release (this is an Android issue, not **AAPS**). A fix is available in 3.3.1.2.
-  * The BYODA button on the homescreen is no longer available due to Android limitations. This is fixed in 3.3.1.2.
-* Update instructions: follow the [Update to a new version](../Maintenance/UpdateToNewVersion.md) guide.
-  * [Android Studio version called "Ladybug"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) or above is required to build this version. If you already have an older version of Android Studio installed, you may need to <span style="color:red">configure the JVM version to 21</span>. See [Troubleshooting Android Studio > Incompatible Gradle JVM](#incompatible-gradle-jvm).
-  * Tip - if you do not want to lose your **AAPS** history ALWAYS do an UPDATE and NOT an UNINSTALL/INSTALL. As a precaution, back up your current **AAPS** settings and old APK to revert to an old version should anything go wrong.
-* After upgrading:
-  * Set the new [“AAPS directory” setting](#preferences-maintenance-logdirectory), in the Maintenance tab.
+* 升级前：
+  * **<span style="color:red">此版本需要 Google Android 11.0 或更高版本</span>**。尝试更新之前，请先检查您的手机版本。
+  * 如果您使用带 ruffy 设备的“旧”Combo 驱动程序，请在更新前迁移到[原生 Combo 驱动程序](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)
+  * 升级时您会丢失主界面上的[附加图表](#AapsScreens-section-g-additional-graphs)：如有需要，请手动记下当前的配置，以便升级后重新创建。
+  * 此版本**没有**解决[部分用户在 Android 15 上遇到的蓝牙连接问题](../Getting-Started/Phones.md)（这是 Android 的问题，不是 **AAPS** 的问题）。 3.3.1.2 中提供了修复。
+  * 由于 Android 的限制，主界面上的 BYODA 按钮不再可用。此问题已在 3.3.1.2 中修复。
+* 更新说明：请按照[更新到新版本或分支](../Maintenance/UpdateToNewVersion.md)指南操作。
+  * 构建此版本需要[Android Studio “Ladybug” 版本](#Building-APK-recommended-specification-of-computer-for-building-apk-file)或更高版本。如果您已经安装了旧版本的 Android Studio，可能需要<span style="color:red">把 JVM 版本配置为 21</span>。请参见[Android Studio 故障排除 > Gradle JVM 不兼容](#incompatible-gradle-jvm)。
+  * 提示：如果您不想丢失 **AAPS** 历史记录，请始终选择“更新”，而不是“卸载/安装”。为防万一，请备份您当前的 **AAPS** 设置和旧的 APK，以便出现问题时恢复到旧版本。
+* 升级后：
+  * 在维护标签页中设置新的[“AAPS目录”设置](#preferences-maintenance-logdirectory)。
 
-**Detailed changes**
+**详细变更**
 
-**CGMs and Pumps**
+**CGM与泵驱动**
 
-* [Enable “SMB always” and “SMB after carbs”](#Open-APS-features-enable-smb-always) for FreeStyle Libre 2 and Libre 3 users @MilosKozak
-* [Medtrum driver](../CompatiblePumps/MedtrumNano.md) improvements @jbr77rr
-  * Communication improvements, including new setting to workaround problems on some smartphones
-  * Show reservoir level at start of activation
-  * Fix bug where activation returns to start and user cannot finish the activation
-  * Feedback for sync status and other clarifications
-* New supported pump : [Equil 5.3](../CompatiblePumps/Equil5.3.md) @EquilHack
-* New supported CGMs : [Ottai](../CompatibleCgms/OttaiM8.md) @ottai-developer and [Syai Tag](../CompatibleCgms/SyaiTagX1.md) @syai-dev
-* Insight driver rewritten to kotlin @Philoul
-* Removed old ruffy dependent Combo driver
+* 为FreeStyle Libre 2/3用户[启用“始终SMB”和“碳水后SMB”](#Open-APS-features-enable-smb-always) @MilosKozak
+* [Medtrum驱动](../CompatiblePumps/MedtrumNano.md)改进 @jbr77rr
+  * 通讯改进，包括新增一个设置，用于解决部分智能手机上的问题
+  * 激活时显示储药量
+  * 修复激活会回到开头、用户无法完成激活的错误
+  * 同步状态反馈及其他说明
+* 新增支持泵型：[Equil 5.3](../CompatiblePumps/Equil5.3.md) @EquilHack
+* 新增支持CGM：[Ottai](../CompatibleCgms/OttaiM8.md) @ottai-developer 和 [Syai Tag](../CompatibleCgms/SyaiTagX1.md) @syai-dev
+* Insight驱动重写为Kotlin @Philoul
+* 移除旧版依赖ruffy的Combo驱动
 
-**UI changes**
+**UI变更**
 
-* [Simple mode](#preferences-simple-mode) activated by default on fresh install @MilosKozak
-* New [QuickWizard](#Preferences-quick-wizard) options @radicalb
-  * The QuickWizard now uses the same logic for bolus calculation and display as the calculator. You can now use the “carb time” field in QuickWizard to pre-bolus.
-* New [graph scale menu](#aaps-screens-main-graph); [additional graphs menu](#AapsScreens-activate-optional-information) UI improvements @Philoul
-* [ConfigBuilder layout improvement](../SettingUpAaps/ConfigBuilder.md) @MilosKozak
-  * Sections are now collapsed by default. Use arrow to expand.
-* Variable sensitivity visible in AAPSClient
-* BolusWizard UI improvements @kenzo44
-* Fix text display in pump tabs when using light theme @jbr77rr
+* 新安装时默认启用[简单模式](#preferences-simple-mode) @MilosKozak
+* 新的[快速向导](#Preferences-quick-wizard)选项 @radicalb
+  * 快速向导现在使用与计算器相同的逻辑来计算和显示大剂量。现在您可以使用快速向导中的“碳水时间”字段来提前输注大剂量。
+* 新的[图表比例菜单](#aaps-screens-main-graph)；[附加图表菜单](#AapsScreens-activate-optional-information)的界面改进 @Philoul
+* [配置构建器布局](../SettingUpAaps/ConfigBuilder.md)改进 @MilosKozak
+  * 各部分现在默认折叠。使用箭头展开。
+* AAPSClient中显示动态敏感度
+* 大剂量向导界面改进 @kenzo44
+* 浅色主题下泵选项卡文本显示修复 @jbr77rr
 
-**Other functionalities**
+**其他功能**
 
-* [Unattended settings exports](#ExportImportSettings-Automating-Settings-Export) @vanelsberg
-* New [Automation trigger](#automations-automation-triggers) @vanelsberg
-  * Pod Activation (patch pump only)
-* New [Automation triggers](#automations-automation-triggers) @jbr77rr
-  * Cannula age, Insulin age, Battery age, Sensor age, Reservoir level, Pump battery level
-* Allowing negative carbs entry @MilosKozak
-* New Parameter [“AAPS directory”](#preferences-maintenance-settings) to choose a storage directory different from the default one.
-* Allow for [insulin records when pump suspended](#aaps-screens-buttons-insulin) @jbr77rr
-* Updated [Objective 2](#objectives-objective2) @MilosKozak
-  * Check that master password is set and known
-* Random carbs in test mode @MilosKozak
-* Fixed bug in TDD calculation @MilosKozak
-* SMS Commands : allow to [**not** send SMS for profile change](#sms-commands-too-many-messages) coming from NS @MilosKozak
+* [无人值守设置导出](#ExportImportSettings-Automating-Settings-Export) @vanelsberg
+* 新增[自动化触发条件](#automations-automation-triggers) @vanelsberg
+  * Pod激活（仅限贴片泵）
+* 新增[自动化触发条件](#automations-automation-triggers) @jbr77rr
+  * 管路使用时间、胰岛素使用时间、泵电池使用时间、传感器使用时间、储药器量、泵电池电量
+* 允许输入负碳水 @MilosKozak
+* 新增[“AAPS目录”](#preferences-maintenance-settings)参数，可自定义存储路径
+* 泵暂停时允许[胰岛素记录](#aaps-screens-buttons-insulin) @jbr77rr
+* 更新[目标2](#objectives-objective2) @MilosKozak
+  * 检查是否已设置主密码，并且您知道它
+* 测试模式支持随机碳水 @MilosKozak
+* 修复TDD计算错误 @MilosKozak
+* 短信指令：允许对来自 NS 的配置文件更改[**不**发送短信](#sms-commands-too-many-messages) @MilosKozak
 
 **智能手表**
 
-* wear and watchfaces improvement @Philoul @MilosKozak @olorinmaia
-* Watch tiles from Automation actions @Philoul
-* Combined watchfaces from AAPS, AAPSClient and AAPSClient2 to monitor more patients @Philoul @MilosKozak
-* EXTRA: show\_user\_actions\_on\_watch\_only @MilosKozak
+* Wear与表盘功能改进 @Philoul @MilosKozak @olorinmaia
+* 来自自动化动作的手表卡片 @Philoul
+* 整合AAPS、AAPSClient、AAPSClient2表盘以监控多患者 @Philoul @MilosKozak
+* EXTRA：show\_user\_actions\_on\_watch\_only @MilosKozak
 
-**Technical changes**
+**技术调整**
 
-* [log files location change](#Accessing-logfiles-accessing-logfiles)
-* new internal modules structure @MilosKozak
-* split persistence layer from main code @MilosKozak
-* build files rewritten to kts @MilosKozak
-* algorithms rewritten to kotlin for better performance @MilosKozak
-* tons of new unit tests @MilosKozak and others
-* more code converted to kotlin @MilosKozak
-* new preferences management, xml \-\> kotlin @MilosKozak
-* new CI configuration, run CI on own servers @MilosKozak
-* libraries updated to latest version, toml @MilosKozak
-* migration to kotlin 2.0, java 21 @MilosKozak
+* [日志路径变更](#Accessing-logfiles-accessing-logfiles)
+* 新模块结构 @MilosKozak
+* 分离持久层与主代码 @MilosKozak
+* 构建文件转用kts格式 @MilosKozak
+* 算法转用Kotlin提升性能 @MilosKozak
+* 新增大量单元测试 @MilosKozak等
+* 更多代码转为Kotlin @MilosKozak
+* 新的首选项管理，xml \-\> kotlin @MilosKozak
+* 新CI配置，自有服务器运行 @MilosKozak
+* 库更新至最新版，toml配置 @MilosKozak
+* 迁移至Kotlin 2.0，Java 21 @MilosKozak
 
 ---
 
@@ -568,94 +568,94 @@ Release date: 29-12-2024
 
 (version3200)=
 
-**Version 3.2.0.0 dedicated to @Philoul**
+**版本 3.2.0.0 致敬 @Philoul**
 
-Release date: 23-10-2023
+发布日期：2023年10月23日
 
-**Important hints**
+**重要提示**
 
-- NS 15 is required
-- While using websockets in NS v3 plugin treatments entered through NS UI (plus button) and other applications using v1 API are not sent to AAPS. This will be fixed in future release of NS. Always use the same client (v1 or v3) in AAPS and AAPSClient until NS fully switch to v3 internally. The same is valid for AAPS and AAPSClient itself.
-- Websockets in v3 plugin work in a similar manner as v1 plugin. Without websockets enabled AAPS schedules regularly downloads from NS which should lead to lower power consumption because NS is not permanently connected. On the opposite side it means delays in exchanging data. Please read [here](#Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS) the important comments from the dev team before you use it!
-- If you are using xdrip as cgm source you must select it again after update due to internal changes
-- Tidepool can be used as a replacement of NS to pass first objective
-- If you send to xDrip+ you must configure xDrip synchronization plugin. In order to receive BGs from AAPS in xDrip, “xDrip+ Sync Follower” must be selected as source
-- If you want to switch to ComboV2 driver, Ruffy must be uninstalled and pump paired again to AAPS
-- In order to use DynISF plugin you have to start Objective 11 (all previous must be in finished state to allow start of 11)
+- 需要NS 15
+- 使用NS v3插件时，通过NS界面（+按钮）或其他v1 API应用输入的治疗不会同步至AAPS。这将在NS的未来版本中得到修复。在NS全面转用v3前，请确保AAPS与AAPSClient使用相同客户端（v1或v3） 同样适用于AAPS和AAPSClient本身。
+- v3插件的Websocket工作方式类似v1。未启用WebSocket时，AAPS会定期从NS调度下载数据，这应该会降低功耗，因为NS不需要保持永久连接。反之，这会导致数据交换出现延迟。使用前请阅读[开发团队重要说明](#Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)！
+- 如果您使用 xDrip 作为 CGM 来源，由于内部变化，更新后必须重新选择它
+- 可以用 Tidepool 代替 NS 来完成第一个目标
+- 发送数据至xDrip+需配置xDrip同步插件。要在 xDrip 中接收来自 AAPS 的血糖，必须选择“xDrip+ Sync Follower”作为来源
+- 如果您想切换到 ComboV2 驱动程序，必须卸载 Ruffy，并将泵重新与 AAPS 配对
+- 要使用 DynISF 插件，您必须开始目标 11（之前的所有目标都必须已完成，才能开始目标 11）
 
 **变更内容**
 
-- EOPatch2 / GlucomenDay pump driver @jungsomyeonggithub @MilosKozak
-- ComboV2 pump driver (no need of Ruffy) @dv1
-- Medtrum Nano driver @jbr7rr
-- Korean DanaI support @MilosKozak
-- Glunovo CGM support @christinadamianou
-- G7 support @MilosKozak @rICTx-T1D @khskekec
-- NSClient v3 plugin @MilosKozak
-- Tidepool support @MilosKozak
-- Smoothing plugin @MilosKozak, @justmara, Exponential smoothing @nichi (Tsunami), Average smoothing @jbr7rr
-- DynamicISF plugin @Chris Wilson, @tim2000s
-- Garmin watchface & HeartRate support @buessow
-- New logo @thiagomsoares
-- New watchface @Philoul
-- fixed tons of issues from 3.1 version
-- allow add notes on more places @Sergey Zorchenko
-- UI fixes @MilosKozak @osodebailar @Andries-Smit @yodax @Philoul @dv1 @paravoid
-- new SMS commands LOOP LGS/CLOSED @pzadroga
-- wear translations @Andries-Smit
-- xdrip communication moved to separate module @MilosKozak
-- internal changes: updated libs versions, rx3 migration, new modules structure @MilosKozak
-- Diaconn driver fixes @miyeongkim
-- more database maintenance options @MilosKozak
-- AAPSClient provides info if main phone is plugged in electricity @MilosKozak
-- Change in BolusWizard. If CGM is not available percentage is ignored (ie 100% is used)
-- migration to kts build system @MilosKozak
-- improved CI integration @MilosKozak @buessow
-- tests cleanup @ryanhaining @MilosKozak
-- new 110k+ lines of code, changed 240k lines, 6884 changed files
+- EOPatch2/GlucomenDay泵驱动 @jungsomyeonggithub @MilosKozak
+- ComboV2驱动（无需Ruffy）@dv1
+- Medtrum Nano驱动 @jbr7rr
+- 韩国版DanaI支持 @MilosKozak
+- Glunovo CGM支持 @christinadamianou
+- G7支持 @MilosKozak @rICTx-T1D @khskekec
+- NSClient v3插件 @MilosKozak
+- Tidepool支持 @MilosKozak
+- 平滑插件 @MilosKozak, @justmara, 指数平滑@nichi (Tsunami)，平均平滑@jbr7rr
+- DynamicISF插件 @Chris Wilson @tim2000s
+- Garmin表盘与心率支持 @buessow
+- 新徽标 @thiagomsoares
+- 新表盘 @Philoul
+- 修复3.1版本大量问题
+- 更多位置支持添加备注 @Sergey Zorchenko
+- UI修复 @MilosKozak @osodebailar @Andries-Smit @yodax @Philoul @dv1 @paravoid
+- 新增SMS命令LOOP LGS/CLOSED @pzadroga
+- Wear翻译 @Andries-Smit
+- xDrip通信模块分离 @MilosKozak
+- 内部调整：库更新，Rx3迁移，模块结构调整 @MilosKozak
+- Diaconn驱动修复 @miyeongkim
+- 数据库维护选项扩展 @MilosKozak
+- AAPSClient 会显示主手机是否已接通电源 @MilosKozak
+- 大剂量向导的变化。如果 CGM 不可用，则忽略百分比（即使用 100%）
+- 迁移至kts构建系统 @MilosKozak
+- CI集成改进 @MilosKozak @buessow
+- 测试清理 @ryanhaining @MilosKozak
+- 新增11万行代码，修改24万行，涉及6884个文件
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Important comments on using v3 versus v1 API for Nightscout with AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **关于在 AAPS 中使用 Nightscout v3 与 v1 API 的重要说明**
 
-v1 is the old protocol used for exchanging data between NS web site and NS server. It has many limitations
-- v1 sends only 2 days of data
-- v1 sends all 2 days of data on every reconnection
-- using websockets is mandatory = permanent connection, more battery consumption
-- during frequent disconnects to NS connection is paused for 15 minutes to prevent high data usage
+v1 是用于在 NS 网站和 NS 服务器之间交换数据的旧协议。它有许多限制
+- v1仅发送2天的数据
+- v1 每次重新连接时都会发送全部 2 天的数据
+- 必须使用 websockets = 永久连接，耗电更多
+- 当与Nightscout频繁断连时，连接将暂停15分钟以防止数据用量过高。
 
-v3 is new protocol. More safe and efficient
-- while using tokens you can better define access rights
-- protocol is more efficient on both sides (AAPS & NS)
-- It can read up to 3 months of data from NS
-- you can choose to use or to not use websockets on every device (using means faster updates, not using means lower power consumption, but slower updates ie. minutes)
-- NSClient is not paused on disconnections
+v3 是新协议。更加安全高效
+- 在使用令牌时，您可以更好地定义访问权限
+- 协议在双方（AAPS和NS）都更高效
+- 可以从NS读取最多3个月的数据
+- 您可以在每台设备上选择使用或不使用 websockets（使用意味着更新更快；不使用意味着耗电更低，但更新更慢，即以分钟计）
+- NSClient在断开连接时不会暂停
 
-LIMITATIONS
-- NS 15 must be used with AAPS 3.2
-- v3 doesn't see updates done by v1 protocol (probably it will be resolved in some future version of NS)
-- in the opposite direction, because of the old ineffective method of tracking changes, v1 sees changes done by v3
-- remember NS still uses v1 internally so far thus is not possible to enter data through NS web UI if you are using v3. You must use AAPSClient or SMS if you want to enter data remotely
+限制：
+- AAPS 3.2需搭配NS 15使用
+- v3 看不到通过 v1 协议所做的更新（这可能会在 NS 的某个未来版本中解决）
+- 反过来，由于旧的低效变更跟踪方法，v1 能看到 v3 所做的更改
+- 请记住：目前 NS 内部仍使用 v1，因此如果您使用 v3，就无法通过 NS 网页界面输入数据。如果您想远程输入数据，必须使用 AAPSClient 或短信
 
-RECOMMENDED SETTING
-- because of all above you should choose only one method and use it on all devices (remember all other uploaders at time of writing this are using v1). If you decide to go to v3, select v3 in AAPS and all AAPSClients
-- v3 is preferred because of efficiency
-- using websockets or not using with v3 depends on your preference
-- it is HIGHLY recommended to let AAPS gather all data and then upload it to NS as a single uploader. All other devices/applications should only read from NS. By doing it you'll prevent conflicts and sync errors. This is valid for getting BG data to NS using Dexcom Share connector etc. too
+推荐设置：
+- 由于以上所有原因，您应只选择一种方式，并在所有设备上使用它（请记住，在撰写本文时，其他所有上传器都使用 v1）。如果您决定使用v3，请在AAPS和所有AAPSClient中选择v3
+- 优先选择v3以提高效率
+- 是否在v3中使用Websockets取决于您的偏好
+- 强烈建议让 AAPS 收集所有数据，然后作为唯一的上传器上传到 NS。其他所有设备及应用应仅从NS读取数据，禁止写入。遵循此方案可有效避免数据冲突与同步错误。​ 这同样适用于通过 Dexcom Share 连接器等方式把血糖数据传到 NS 的情况
 
 ---
 
 (version3100)=
 
-**Version 3.1.0**
+**版本 3.1.0**
 
-Release date: 19-07-2022
+发布日期：2022年7月19日
 
 [发布说明](https://github.com/nightscout/AndroidAPS/releases/tag/3.1.0)
 
 ---
 
-**Version 3.0.0**
+**版本 3.0.0**
 
-Release date: 31-01-2022
+发布日期：2022年1月31日
 
 [发布说明](https://github.com/nightscout/AndroidAPS/releases/tag/3.0.0)
 
@@ -663,11 +663,11 @@ Release date: 31-01-2022
 
 (version2821)=
 
-## Version 2.8.2.1
+## 版本 2.8.2.1
 
-Release date: 05-10-2021
+发布日期：2021年10月5日
 
-This version is the last one supporting Android 8. [Release notes](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2.1)
+这是最后一个支持Android 8的版本。[发布说明](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2.1)
 
 ---
 
@@ -681,9 +681,9 @@ This version is the last one supporting Android 8. [Release notes](https://githu
 
 (version-2811)= (important-hints-2-8-1-1)=
 
-**Version 2.8.1.1**
+**版本 2.8.1.1**
 
-Release date: 12-01-2021
+发布日期：2021年1月12日
 
 [发布说明](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.1.1)
 
@@ -691,9 +691,9 @@ Release date: 12-01-2021
 
 (Releasenotes-version-2-8-0)=
 
-**Version 2.8.0**
+**版本 2.8.0**
 
-Release date: 01-01-2021
+发布日期：2021年1月1日
 
 [发布说明](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.0)
 
@@ -701,9 +701,9 @@ Release date: 01-01-2021
 
 (Releasenotes-version-2-7-0)=
 
-**Version 2.7.0**
+**版本 2.7.0**
 
-Release date: 24-09-2020
+发布日期：2020年9月24日
 
 [发布说明](https://github.com/nightscout/AndroidAPS/releases/tag/2.7.0)
 
@@ -711,41 +711,41 @@ Release date: 24-09-2020
 
 (Releasenotes-version-2-6-1-4)=
 
-**Version 2.6.1.4**
+**版本 2.6.1.4**
 
-Release date: 04-05-2020
+发布日期：2020年5月4日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2614)
 
 ---
 
-**Version 2.6.1.3**
+**版本 2.6.1.3**
 
-Release date: 03-05-2020
+发布日期：2020年5月3日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2613)
 
 ---
 
-**Version 2.6.1.2**
+**版本 2.6.1.2**
 
-Release date: 19-04-2020
+发布日期：2020年4月19日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2612)
 
 ---
 
-**Version 2.6.1.1**
+**版本 2.6.1.1**
 
-Release date: 06-04-2020
+发布日期：2020年4月6日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2611)
 
 ---
 
-**Version 2.6.1**
+**版本 2.6.1**
 
-Release date: 21-03-2020
+发布日期：2020年3月21日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-261)
 
@@ -753,17 +753,17 @@ Release date: 21-03-2020
 
 (Releasenotes-version-2-6-0)=
 
-**Version 2.6.0**
+**版本 2.6.0**
 
-Release date: 29-02-2020
+发布日期：2020年2月29日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-260)
 
 ---
 
-**Version 2.5.1**
+**版本 2.5.1**
 
-Release date: 31-10-2019
+发布日期：2019年10月31日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-251)
 
@@ -771,49 +771,49 @@ Release date: 31-10-2019
 
 (Releasenotes-version-2-5-0)=
 
-**Version 2.5.0**
+**版本 2.5.0**
 
-Release date: 26-10-2019
+发布日期：2019年10月26日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-250)
 
 ---
 
-**Version 2.3**
+**版本 2.3**
 
-Release date: 25-04-2019
+发布日期：2019年4月25日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-23)
 
 ---
 
-**Version 2.2.2**
+**版本 2.2.2**
 
-Release date: 07-04-2019
+发布日期：2019年4月7日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-222)
 
 ---
 
-**Version 2.2**
+**版本 2.2**
 
-Release date: 29-03-2019
+发布日期：2019年3月29日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-22)
 
 ---
 
-**Version 2.1**
+**版本 2.1**
 
-Release date: 03-03-2019
+发布日期：2019年3月3日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-21)
 
 ---
 
-**Version 2.0**
+**版本 2.0**
 
-Release date: 03-11-2018
+发布日期：2018年11月3日
 
 [发布说明](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-20)
 
