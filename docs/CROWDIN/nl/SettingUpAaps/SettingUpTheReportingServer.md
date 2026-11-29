@@ -59,4 +59,4 @@ Je hoeft de uploader-app van Tidepool **niet** te gebruiken: **AAPS** uploadt bl
 
 ## Volgende stap
 
-Als je je rapportageserver hebt ingesteld, kun je **AAPS** op je telefoon configureren met de [Setup Wizard](./SetupWizard.md). Die koppelt **AAPS** ook aan je rapportageserver.
+Als je je rapportageserver hebt ingesteld, kun je **AAPS** op je telefoon configureren met de [Installatiewizard](./SetupWizard.md). Die koppelt **AAPS** ook aan je rapportageserver.
