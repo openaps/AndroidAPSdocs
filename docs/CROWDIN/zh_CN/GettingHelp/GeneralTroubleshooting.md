@@ -39,7 +39,7 @@
 * [配置文件：“基础率与当前泵不兼容”](#your-aaps-profile-basal-not-compatible)
 * [泵：“数据来自不同的胰岛素泵”](#config-builder-wrong-pump-data)
 * [Nightscout 客户端](TroubleshootingNsClient.md)
-* **"AAPS settings cannot be read"** at start: the settings are encrypted with a key that Android keeps for **AAPS**, and that key does not open them any more, for example after the key store of the phone was reset. While this screen is shown, **AAPS** is not running and does not control the pump. Tap **Retry**: it closes and restarts **AAPS**. If that does not help, restart the phone. Use **Start fresh** only when nothing else helps: it sets the unreadable settings file aside (it is renamed and kept) and starts **AAPS** with empty settings. Then import your last [settings export](../Maintenance/ExportImportSettings.md).
+* 启动时显示**“无法读取 AAPS 设置”**：设置是用 Android 为 **AAPS** 保存的一个密钥加密的，而这个密钥已经无法再打开这些设置，例如在手机的密钥存储被重置之后。显示此界面时，**AAPS** 没有运行，也不会控制泵。点击**重试**：它会关闭并重新启动 **AAPS**。如果这样没有帮助，请重启手机。只有在其他方法都无效时才使用**重新开始**：它会把无法读取的设置文件放到一边（文件会被重命名并保留），然后用空的设置启动 **AAPS**。然后导入您最近一次的[设置导出](../Maintenance/ExportImportSettings.md)。
 
 ### 使用
 
