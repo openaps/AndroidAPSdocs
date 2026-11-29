@@ -422,9 +422,9 @@ Den nya grafen läggs till under de andra – här en andra extra graf med **SEN
 
 De flesta användare tycker att följande inställning av extra grafer räcker:
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* Graf 1 med IOB, BAS
+* Graf 2 med COB, känslighetsändring
+* Graf 3 med avvikelser och BGI.
 
 #### Absolut insulinmängd (ABS)
 
