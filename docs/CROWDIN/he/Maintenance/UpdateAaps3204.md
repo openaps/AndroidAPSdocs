@@ -1,52 +1,52 @@
-# Updating to AAPS 3.2.0.4
+# עדכון ל-AAPS 3.2.0.4
 
 (update-aaps-3204)=
 
 ## בנייה עצמית במקום הורדה
 
-**The AAPS app (an apk file) is not available for download, due to regulations around medical devices. בנייה עצמית של האפליקציה לשימוש אישי הינה חוקית אך אסור לתת את האפליקציה לאחרים!**
+**אפליקציית AAPS (קובץ apk) אינה זמינה להורדה עקב תקנות הנוגעות למכשירים רפואיים. בנייה עצמית של האפליקציה לשימוש אישי הינה חוקית אך אסור לתת את האפליקציה לאחרים!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+לפרטים, ראו את [דף השאלות הנפוצות](../UsefulLinks/FAQ.md).
 
-## Computer and software specifications for building AAPS 3.2.0.4
+## מפרט מחשב ותוכנה לבניית AAPS 3.2.0.4
 
-* A specific **[Android Studio](https://developer.android.com/studio/)** version may be required to build the apk.
+* ייתכן שתידרש גרסה מסוימת של **[Android Studio](https://developer.android.com/studio/)** לבניית ה-apk.
 
-| AAPS Version            | Preferred<br/>Android Studio<br/>Version | Alternative<br/>Android Studio<br/>Version | Gradle | JVM |
-| ----------------------- | ---------------------------------------------------- | ------------------------------------------------------ | ------ |:--- |
-| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                  | up to Meerkat                                          | 8.2    | 17  |
+| AAPS Version            | גרסת<br/>Android Studio<br/>מועדפת | גרסת<br/>Android Studio<br/>חלופית | Gradle | JVM |
+| ----------------------- | ---------------------------------------------- | ---------------------------------------------- | ------ |:--- |
+| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                            | עד Meerkat                                     | 8.2    | 17  |
 
-The "preferred version" is packaged with the appropriate JVM version. הגרסה המועדפת היא גם הגרסה המינימלית שניתן להשתמש בה לבניית **AAPS**. You will **NOT** be able to build on a version older than the "preferred" one. If using a different version, you may encounter issues related to JVM version. ראו את הדף [פתרון תקלות ב-Android Studio](#incompatible-gradle-jvm) לעזרה בפתרון בעיות אלה. If your current Android Studio version is not listed in the table, you must update it first.
+ה"גרסה המועדפת" מגיעה עם גרסת JVM המתאימה. הגרסה המועדפת היא גם הגרסה המינימלית שניתן להשתמש בה לבניית **AAPS**. **לא** תוכלו לבנות בגרסה ישנה מהגרסה ה"מועדפת". בשימוש בגרסה אחרת, ייתכן שתיתקלו בבעיות הקשורות לגרסת JVM. ראו את הדף [פתרון תקלות ב-Android Studio](#incompatible-gradle-jvm) לעזרה בפתרון בעיות אלה. אם גרסת Android Studio הנוכחית שלכם אינה מופיעה בטבלה, יש לעדכן אותה תחילה.
 
-The Gradle version is linked to the source code, you will always get the correct Gradle version when downloading / updating the source code. It is mentioned here for reference only, you don't have to take action on it.
+גרסת Gradle קשורה לקוד המקור. תמיד תקבלו את גרסת Gradle הנכונה בעת הורדת קוד המקור או עדכונו. היא מוזכרת כאן לעיון בלבד, ואין צורך לבצע פעולה לגביה.
 
-* [Windows 32-bit systems](#troubleshooting_androidstudio-unable-to-start-daemon-process) are not supported by Android Studio. Please keep in mind that both **64 bit CPU and 64 bit OS are mandatory condition.** If your system DOES NOT meet this condition, you have to change affected hardware or software or the whole system.
+* [מערכות Windows של 32 סיביות](#troubleshooting_androidstudio-unable-to-start-daemon-process) אינן נתמכות על ידי Android Studio. זכרו ש-**מעבד של 64 סיביות ומערכת הפעלה של 64 סיביות הם תנאי חובה.** אם המערכת שלכם אינה עומדת בתנאי זה, עליכם להחליף את החומרה או התוכנה הרלוונטיות, או את המערכת כולה.
 
 <table class="tg">
 <tbody>
   <tr>
-    <th class="tg-baqh">OS (Only 64 bit)</th>
-    <td class="tg-baqh">Windows 8 or higher</td>
+    <th class="tg-baqh">מערכת הפעלה (64 סיביות בלבד)</th>
+    <td class="tg-baqh">Windows 8 ומעלה</td>
     <td class="tg-baqh">Mac OS 10.14 or higher</td>
-    <td class="tg-baqh">Any Linux supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library 2.31 or later</td>
+    <td class="tg-baqh">כל Linux התומך ב-Gnome, KDE או Unity DE;&nbsp;&nbsp;GNU C Library 2.31 ומעלה</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">CPU (Only 64 bit)</th>
-    <td class="tg-baqh">x86_64 CPU architecture; 2nd generation Intel Core or newer, or AMD CPU with support for a <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-windows" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Windows Hypervisor</span></a></td>
-    <td class="tg-baqh">ARM-based chips, or 2nd generation Intel Core or newer with support for <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-mac" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Hypervisor.Framework</span></a></td>
-    <td class="tg-baqh">x86_64 CPU architecture; 2nd generation Intel Core or newer, or AMD processor with support for AMD Virtualization (AMD-V) and SSSE3</td>
+    <th class="tg-baqh"><p align="center">מעבד (64 סיביות בלבד)</th>
+    <td class="tg-baqh">ארכיטקטורת מעבד x86_64;‏ Intel Core מדור 2 ומעלה, או מעבד AMD עם תמיכה ב-<br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-windows" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Windows Hypervisor</span></a></td>
+    <td class="tg-baqh">שבבים מבוססי ARM, או Intel Core מדור 2 ומעלה עם תמיכה ב-<br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-mac" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Hypervisor.Framework</span></a></td>
+    <td class="tg-baqh">ארכיטקטורת מעבד x86_64;‏ Intel Core מדור 2 ומעלה, או מעבד AMD עם תמיכה ב-AMD Virtualization (AMD-V) וב-SSSE3</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">RAM</th>
     <td class="tg-baqh" colspan="3"><p align="center">8GB or more</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 30GB free space. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">כונן</th>
+    <td class="tg-baqh" colspan="3"><p align="center">לפחות 30GB שטח פנוי. SSD is recommended.</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Resolution</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 Minimum <br></td>
+    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 לפחות<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
@@ -55,87 +55,87 @@ The Gradle version is linked to the source code, you will always get the correct
 </tbody>
 </table>
 
-**It is strongly recommended (not mandatory) to use SSD (Solid State Disk) instead of HDD (Hard Disk Drive) because it will take less time when you are building the AAPS apk file.**  You can still use a HDD when you are building the **AAPS** apk file. If you do, the building process may take a long time to complete, but once it has started, you can leave it running unattended.
+**מומלץ מאוד (אך לא חובה) להשתמש ב-SSD (כונן מצב מוצק) במקום HDD (כונן קשיח), מכיוון שכך בניית קובץ ה-apk של AAPS תימשך פחות זמן.** עדיין ניתן להשתמש ב-HDD לבניית קובץ ה-apk של **AAPS**. אם תעשו זאת, תהליך הבנייה עשוי להימשך זמן רב, אך לאחר שהתחיל ניתן להשאירו פועל ללא השגחה.
 
-## Help and support during 3.2.0.4 building process
+## עזרה ותמיכה במהלך בניית 3.2.0.4
 
 אם אתם נתקלים בקשיים בבניית אפליקציית **AAPS**, קיים סעיף ייעודי של [**פתרון תקלות ב-Android Studio**](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html). עיינו בו תחילה.
 
-If you think something in the building instructions is wrong, missing or confusing, or you are still struggling, please reach out to other **AAPS** users group on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw). If you want to change something yourself (updating screenshots _etc_), please submit a [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
+אם לדעתכם משהו בהוראות הבנייה שגוי, חסר או מבלבל, או שאתם עדיין מתקשים, פנו לקבוצת משתמשי **AAPS** ב-[Facebook](https://www.facebook.com/groups/AndroidAPSUsers) או ב-[Discord](https://discord.gg/4fQUWHZ4Mw). אם ברצונכם לשנות משהו בעצמכם (עדכון צילומי מסך _וכדומה_), הגישו [בקשת משיכה (PR)](../SupportingAaps/HowToEditTheDocs.md).
 
 ```{note}
-This page provides both example pictures for the **New** and old (**Classic**) Android Studio user interfaces.
+דף זה מספק תמונות לדוגמה הן של ממשק המשתמש **New** והן של הממשק הישן (**Classic**) של Android Studio.
 ```
 
-## Overview for updating 3.2.0.x to 3.2.0.4
+## סקירת עדכון מ-3.2.0.x ל-3.2.0.4
 
 ```{contents} Steps for updating to 3.2.0.4
 :depth: 1
 :local: true
 ```
 
-### Export your current settings
+### ייצוא ההגדרות הנוכחיות שלכם
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+ייצאו את ההגדרות שלכם מגרסת **AAPS** הקיימת בטלפון שלכם. ייתכן שלא תזדקקו להן, אך עדיף להיערך מראש.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+אם אינכם זוכרים כיצד לעשות זאת, ראו את דף [ייצוא & ייבוא הגדרות](ExportImportSettings.md).
 
-### Update your local AAPS copy
+### עדכון העותק המקומי של AAPS
 
-* Open your existing AAPS project with Android Studio. You might need to select your project. (Double) click on the AAPS project.
+* פתחו את פרויקט AAPS הקיים שלכם ב-Android Studio. ייתכן שתצטרכו לבחור את הפרויקט שלכם. לחצו (לחיצה כפולה) על פרויקט AAPS.
 
-![Android Studio - Select Project](../images/update/01_ProjectSelection.png)
-
-<br>
-
-![Android Studio - Select Project](https://androidaps.readthedocs.io/en/3.1/_images/01_ProjectSelection.png)
-
-* In the menu bar of Android Studio, select Git -> Fetch
-
-![Android Studio Menu - Git - Fetch](../images/update/02_GitFetch.png)
+![Android Studio - בחירת פרויקט](../images/update/01_ProjectSelection.png)
 
 <br>
 
-![Android Studio Menu - Git - Fetch](https://androidaps.readthedocs.io/en/3.1/_images/02_GitFetch.png)
+![Android Studio - בחירת פרויקט](https://androidaps.readthedocs.io/en/3.1/_images/01_ProjectSelection.png)
 
-* You will see a message in the lower right corner that Fetch was successful.
+* בשורת התפריטים של Android Studio, בחרו Git -> Fetch
 
-![Android Studio Menu - Git - Fetch successful](../images/update/03_GitFetchSuccessful.png)
-
-<br>
-
-![Android Studio Menu - Git - Fetch successful](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
-
-* In the menu bar, now select Git -> Pull
-
-![Android Studio Menu - Git - Pull](../images/update/04_GitPull.png)
+![תפריט Android Studio - Git - Fetch](../images/update/02_GitFetch.png)
 
 <br>
 
-![Android Studio Menu - Git - Pull](https://androidaps.readthedocs.io/en/3.1/_images/04_GitPull.png)
+![תפריט Android Studio - Git - Fetch](https://androidaps.readthedocs.io/en/3.1/_images/02_GitFetch.png)
 
-* Leave all options as they are (origin/master) and select Pull
+* בפינה הימנית התחתונה תופיע הודעה ש-Fetch הצליח.
 
-![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
+![תפריט Android Studio - Git - Fetch הצליח](../images/update/03_GitFetchSuccessful.png)
 
 <br>
 
-![Android Studio - Git - Pull dialog](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
+![תפריט Android Studio - Git - Fetch הצליח](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
 
-* Wait while download is in progress, you will see this as info in the bottom bar. When it's done, you will see a success message.
+* כעת בחרו בשורת התפריטים Git -> Pull
+
+![תפריט Android Studio - Git - Pull](../images/update/04_GitPull.png)
+
+<br>
+
+![תפריט Android Studio - Git - Pull](https://androidaps.readthedocs.io/en/3.1/_images/04_GitPull.png)
+
+* השאירו את כל האפשרויות כפי שהן (origin/master) ובחרו Pull
+
+![Android Studio - תיבת הדו-שיח Git - Pull](../images/update/05_GitPullOptions.png)
+
+<br>
+
+![Android Studio - תיבת הדו-שיח Git - Pull](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
+
+* המתינו בזמן ההורדה. מידע על התקדמותה יופיע בשורה התחתונה. לאחר סיום הפעולה תופיע הודעת הצלחה.
 
   ```{note}
-  The files that were updated may vary! זה לא מעיד על בעיה.
+  הקבצים שעודכנו עשויים להיות שונים! זה לא מעיד על בעיה.
   ```
 
 
-![Android Studio - Pull successful](../images/update/06_GitPullSuccess.png)
+![Android Studio - Pull הצליח](../images/update/06_GitPullSuccess.png)
 
 <br>
 
-![Android Studio - Pull successful](https://androidaps.readthedocs.io/en/3.1/_images/06_GitPullSuccess.png)
+![Android Studio - Pull הצליח](https://androidaps.readthedocs.io/en/3.1/_images/06_GitPullSuccess.png)
 
-* Gradle Sync will be running to download some dependencies. Wait until it is finished.
+* Gradle Sync יפעל כדי להוריד מספר תלויות. המתינו עד לסיום.
 
 ![Android Studio - Gradle Sync](../images/studioSetup/40_BackgroundTasks.png)
 
@@ -143,69 +143,69 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio - Gradle Sync](https://androidaps.readthedocs.io/en/3.1/_images/40_BackgroundTasks.png)
 
-### Select JVM version 17
+### בחירת גרסת JVM 17
 
-- Open the Gradle view by clicking on the elephant (1) on the right side of Android Studio and open the settings (2) and select **Gradle Settings** (3):
+- פתחו את תצוגת Gradle בלחיצה על הפיל (1) בצד ימין של Android Studio, פתחו את ההגדרות (2) ובחרו **Gradle Settings** (3):
 
-![Open Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
+![פתיחת Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
 
 <br>
 
-![Open Gradle Settings](../images/studioTroubleshooting/09_GradleSettings.png)
+![פתיחת Gradle Settings](../images/studioTroubleshooting/09_GradleSettings.png)
 
 - בשדה **Gradle JDK** (1), יש לבדוק שהגרסה המתאימה, **jbr-17**, נבחרה. אם לא, יש ללחוץ על השדה ולבדוק אם היא כבר זמינה ברשימה. אם היא לא ברשימה (בצילום המסך למטה מוצג מחשב שבו רק **jbr-21** זמינה), יש לבחור **Download JDK...** (2).
 
-![Select Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
+![בחירת Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
 
 
 
-- In Version (1), select **17**. In Vendor (2) select JetBrains Runtime or any Vendor. Location (3): do not change.
+- ב-Version (1), בחרו **17**. ב-Vendor (2), בחרו JetBrains Runtime או ספק כלשהו. Location (3): אל תשנו.
 
-![Select JDK 17](https://androidaps.readthedocs.io/en/3.2/_images/163_JDKSelection.png)
+![בחירת JDK 17](https://androidaps.readthedocs.io/en/3.2/_images/163_JDKSelection.png)
 
-- Close the **Settings** dialog with **OK**.
+- סגרו את תיבת הדו־שיח **Settings** באמצעות **OK**.
 
-### Select the AAPS 3.2.0.4 branch
+### בחירת ענף AAPS 3.2.0.4
 
-- At the bottom left, select the Git symbol, right-click on 3.2.0.4 and Checkout.
+- בפינה השמאלית התחתונה בחרו את סמל Git, לחצו לחיצה ימנית על 3.2.0.4 ובחרו Checkout.
 
-![Select Download JDK](../images/studioTroubleshooting/17_Checkout.png)
+![בחירת Download JDK](../images/studioTroubleshooting/17_Checkout.png)
 
 <br>
 
-![Select Download JDK](../images/studioTroubleshooting/17_CheckoutOld.png)
+![בחירת Download JDK](../images/studioTroubleshooting/17_CheckoutOld.png)
 
-### Sync project with Gradle
+### סנכרון הפרויקט עם Gradle
 
 ```{admonition} WARNING!
 :class: warning
-**Never update Gradle.** Always sync it with the project.
+**לעולם אל תעדכנו את Gradle.** תמיד סנכרנו אותו עם הפרויקט.
 ```
 
-Use the elephant icon and Sync Project with Gradle Files (or follow [this](#gradle-resync)) for the new UI.
+בממשק החדש, השתמשו בסמל הפיל וב-Sync Project with Gradle Files (או פעלו לפי [הוראות אלה](#gradle-resync)).
 
 ![Sync Project with Gradle Files](../images/studioTroubleshooting/06_GradleResyncElephant.png)
 
-Or ([this](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html#gradle-resync)) for the classic UI.
+או לפי ([הוראות אלה](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html#gradle-resync)) בממשק הקלאסי.
 
 ![Sync Project with Gradle Files](../images/studioTroubleshooting/06_GradleResyncElephantOld.png)
 
-### Build the Signed 3.2.0.4 APK
+### בניית APK חתום של 3.2.0.4
 
-Your sourcecode is now the current released version, and all prerequisites have been checked. It's time to build the signed apk as described in the [build signed apk section](#Building-APK-generate-signed-apk).
+קוד המקור שלכם הוא כעת הגרסה הנוכחית שפורסמה, וכל הדרישות המקדימות נבדקו. כעת בנו את ה-apk החתום כמתואר ב[סעיף בניית apk חתום](#Building-APK-generate-signed-apk).
 
-### Transfer and install the 3.2.0.4 APK
+### העברה והתקנה של APK 3.2.0.4
 
-You need to transfer the apk to your phone so you can install it.
+יש להעביר את ה-apk לטלפון שלכם כדי שתוכלו להתקין אותו.
 
 ```{note}
-אם השלמתם את הבנייה עם אותו keystore קיים ב-Android Studio, אין צורך להסיר את האפליקציה הקיימת בטלפון שלכם. When you install the apk, follow the prompts to install updates.
-במקרים אחרים, כגון יצירת keystore חדש ב-Android Studio עבור ה-apk החתום שלכם, תצטרכו למחוק את האפליקציה הישנה לפני התקנת ה-apk. **Make sure to export your settings!**
+אם השלמתם את הבנייה עם אותו keystore קיים ב-Android Studio, אין צורך להסיר את האפליקציה הקיימת בטלפון שלכם. בעת התקנת ה-apk, פעלו לפי ההנחיות להתקנת עדכונים.
+במקרים אחרים, כגון יצירת keystore חדש ב-Android Studio עבור ה-apk החתום שלכם, תצטרכו למחוק את האפליקציה הישנה לפני התקנת ה-apk. **ודאו שייצאתם את ההגדרות שלכם!**
 ```
 
-See the instructions for [transferring and installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md)
+ראו את ההוראות ל[העברה והתקנה של AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md)
 
-### Check AAPS version 3.2.0.4 on phone
+### בדיקת גרסת AAPS 3.2.0.4 בטלפון
 
-לאחר התקנת ה-apk החדש, ניתן לבדוק את גרסת AAPS בטלפון: יש ללחוץ על תפריט שלוש הנקודות בחלק העליון של המסך ולאחר מכן על "אודות". You should see the current version.
+לאחר התקנת ה-apk החדש, ניתן לבדוק את גרסת AAPS בטלפון: יש ללחוץ על תפריט שלוש הנקודות בחלק העליון של המסך ולאחר מכן על "אודות". אתם אמורים לראות את הגרסה הנוכחית.
 
