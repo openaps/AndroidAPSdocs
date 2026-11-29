@@ -48,7 +48,7 @@ Build file 'C:\Data\50-Android\AndroidAPS\app\build.gradle.kts' line: 243
 
   * 若显示 Git 版本号（如上图），请继续[步骤 2](#troubleshooting-android-studio-check-for-uncommitted-changes)
 
-  * In case you get a message saying
+  * 如果您收到一条消息，内容为
     ```
     Git: command not found
     ```
@@ -56,15 +56,15 @@ Build file 'C:\Data\50-Android\AndroidAPS\app\build.gradle.kts' line: 243
 
   * [检查 Git 安装](#BuildingAaps-steps-for-installing-git)
 
-  * If you are on Windows and Git was just installed, you should restart your computer to make Git globally available after the installation
+  * 如果您使用 Windows 并且刚刚安装了 Git，安装后应重启电脑，使 Git 在全局可用
 
-  * If Git is installed, you have restarted (if on Windows), and Git still cannot be found:
+  * 如果已经安装了 Git，也已经重启（如果使用 Windows），但仍然找不到 Git：
 
   * 在计算机中搜索"git.exe"文件
 
     记录所在目录路径
 
-  * Go to the Environment variables in Windows, select the variable "PATH" and click edit. 添加您找到的 Git 安装目录。
+  * 在 Windows 中打开环境变量，选择变量 "PATH"，然后点击编辑。添加您找到的 Git 安装目录。
 
   * 保存并关闭
 
@@ -138,7 +138,7 @@ git config --global user.email 您的邮箱@example.com
 原因：错误：无效的源版本：21
 ```
 
-If you experience the above error message, you need to download a correct JVM version before you can try to rebuild:
+如果您遇到上面的错误消息，需要先下载正确的 JVM 版本，然后才能尝试重新构建：
 
 1.  查看[要求表](#Building-APK-recommended-specification-of-computer-for-building-apk-file)确认当前构建的 **AAPS** 版本所需的 JVM 版本
 
@@ -211,7 +211,7 @@ If you experience the above error message, you need to download a correct JVM ve
 
 ## 成功生成签名 APK 但显示 0 个构建变体
 
-When you generate the signed apk, you might get the notification that generation was successful but that '0 build variants' were generated:
+生成已签名的 APK 时，您可能会收到提示：生成成功，但生成了 '0 build variants'：
 
 ![APK generated with 0 build variants](../images/studioTroubleshooting/14_BuildWith0Variants.png)
 
@@ -236,7 +236,7 @@ APK 已成功生成，可传输至手机安装。
 
 ## APK 安装失败
 
-![phone app not installed](../images/studioTroubleshooting/Update_AppNotInstalled.png)
+![手机应用未安装](../images/studioTroubleshooting/Update_AppNotInstalled.png)
 
 * 确认已将"app-full-release.apk"传输至手机
 * 这个错误通常表示新的 APK 使用的密钥库与您已安装的 **AAPS** 不同。如果您还有以前的密钥库，请选择它并重新构建。否则，请参见[使用新的密钥库重新安装 AAPS](#reinstall-aaps)。
@@ -251,7 +251,7 @@ APK 已成功生成，可传输至手机安装。
 
 ## 安装成功但版本未更新
 
-If you built the app successfully, transferred it to your phone and installed it successfully but the version number stays the same then you might have forgotten to [update your local copy](#Update-to-new-version-update-your-local-copy)
+如果您成功构建了应用，传到手机上并成功安装，但版本号没有变化，那么您可能忘了[更新您的本地副本](#Update-to-new-version-update-your-local-copy)
 
 ## 以上方法均无效
 
