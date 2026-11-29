@@ -261,7 +261,7 @@ De verschillende waarschuwingen worden hieronder uitgelegd.
 | Waarschuwing                    | Uitleg                                                                                                                                   |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Einde van insuline onderbreking | De onderbrekingstijd die je hebt gekozen is voorbij. Druk op de melding op **Hervat pomp** om de insulinetoediening opnieuw te starten.  |
-| Laag reservoir                  | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                                       |
+| Laag reservoir                  | De insuline die nog in de patch zit, is minder dan de hoeveelheid die is ingesteld bij **Waarschuwingen bij laag reservoirniveau**.      |
 | Patch levensduur verlopen       | De gebruiksperiode van de patch is voorbij.                                                                                              |
 | Patch vervalt binnenkort        | De patch moet binnen 1 uur worden verwijderd.                                                                                            |
 | Onvolledige Patch activatie     | Het activeren van de patch is na het koppelen meer dan 3 minuten onderbroken. Open het pompscherm en maak het activeren van de patch af. |
