@@ -1,32 +1,32 @@
-# Freestyle Libre 2 and 2+
+# Freestyle Libre 2 ו־2+
 
-חיישן Freestyle Libre 2 הוא כעת CGM אמיתי גם עם האפליקציה הרשמית. Still, LibreLink cannot send data to AAPS. There are several solutions to use it with AAPS.
+חיישן Freestyle Libre 2 הוא כעת CGM אמיתי גם עם האפליקציה הרשמית. עם זאת, LibreLink אינו יכול לשלוח נתונים ל־AAPS. יש כמה פתרונות לשימוש בו עם AAPS.
 
-## 1. Use a Bluetooth bridge and OOP
+## 1. שימוש בגשר Bluetooth וב־OOP
 
-ניתן להשתמש במשדרי Bluetooth עם Libre 2 (EU) או 2+ (EU) ועם אפליקציית אלגוריתם הפועלת בתהליך נפרד. You can receive blood sugar readings every 5 minutes like with the [Libre 1](./Libre1.md).
+ניתן להשתמש במשדרי Bluetooth עם Libre 2 (EU) או 2+ (EU) ועם אפליקציית אלגוריתם הפועלת בתהליך נפרד. ניתן לקבל קריאות סוכר מדי 5 דקות, כמו ב־[Libre 1](./Libre1.md).
 
 יש לוודא שהגשר והאפליקציה שבהם רוצים להשתמש תואמים לחיישן ול־xDrip.
 
-The Libre2 OOP (find it [here](#Libre2_OOP2)) is creating the same BG readings as with the original reader. AAPS with Libre 2 do a 10 to 25 minutes smoothing to avoid certain jumps. See below [Value smoothing & raw values](#libre2-value-smoothing-raw-values). OOP generates readings every 5 minutes with the average of the last 5 minutes. Therefore the BG readings are not that smooth but match the original reader device and faster follow the "real" BG readings. כדי להפעיל לולאה עם OOP, הפעילו ב־xDrip את כל הגדרות ההחלקה.
+Libre2 OOP (ניתן למצוא אותו [כאן](#Libre2_OOP2)) מפיק את אותן קריאות סוכר כמו הקורא המקורי. AAPS עם Libre 2 מבצע החלקה של 10 עד 25 דקות כדי למנוע קפיצות מסוימות. ראו להלן [החלקת ערכים & ערכים גולמיים](#libre2-value-smoothing-raw-values). OOP מפיק קריאות מדי 5 דקות לפי הממוצע של 5 הדקות האחרונות. לכן קריאות הסוכר אינן חלקות כל כך, אך הן תואמות למכשיר הקורא המקורי ועוקבות מהר יותר אחר קריאות הסוכר "האמיתיות". כדי להפעיל לולאה עם OOP, הפעילו ב־xDrip את כל הגדרות ההחלקה.
 
-There are some good reasons to use a Bluetooth transmitter:
+יש כמה סיבות טובות לשימוש במשדר Bluetooth:
 
 -   ניתן לבחור בין כמה שיטות כיול של OOP2 (1): לקבל את ערכי הקורא עם "no calibration", לכייל את החיישן כמו Libre 1 עם "calibrate based on raw", או לכייל את הערכים הדומים לקורא עם "calibrate based on glucose".  
   יש להשאיר את OOP1 כבוי (2).
 
-    → Hamburger Menu → Settings → Less common settings → Other misc. options
+    → תפריט ההמבורגר → Settings → Less common settings → Other misc. options
 
-![OOP2 Calibration](../images/Libre2_OOP2Calibration.png)
+![כיול OOP2](../images/Libre2_OOP2Calibration.png)
 
--   The Libre 2 sensor can be used 14.5 days as the Libre 1
--   8 hours backfilling is fully supported
+-   ניתן להשתמש בחיישן Libre 2 במשך 14.5 ימים, כמו ב־Libre 1
+-   השלמת נתונים בדיעבד של 8 שעות נתמכת במלואה
 
 הערה: ניתן להשתמש במשדר במקביל לאפליקציית LibreLink בלי להפריע לו.
 
-### Start sensor
+### הפעילו חיישן
 
-- → Hamburger Menu (1) → Start sensor (2) → Start sensor (3) → Answer "Not Today" (4).
+- → תפריט ההמבורגר (1) → Start sensor (2) → Start sensor (3) → השיבו "Not Today" (4).
 
 ![xDrip: Start Libre Transmitter & Sensor 3](../images/xDrip_Libre_Transmitter03.png)
 
@@ -34,7 +34,7 @@ There are some good reasons to use a Bluetooth transmitter:
 
 לאחר החלפת חיישן, xDrip מזהה את החיישן החדש באופן אוטומטי ומוחק את כל נתוני הכיול. אחרי ההפעלה ניתן לבדוק את רמת הסוכר בדם ולבצע כיול ראשוני חדש.
 
-### Configure AAPS (for looping only)
+### הגדרת AAPS (ללולאה בלבד)
 
 -   ב־**AAPS**, פתחו את **התפריט** (☰) בחלק העליון של המסך, עברו אל **הגדרות תצורה** > **מקור ערכי הסוכר** ובחרו **xDrip+**
 
@@ -47,7 +47,7 @@ There are some good reasons to use a Bluetooth transmitter:
 ```{admonition} Libre 2 EU only
 :class: warning
 xDrip לא תומך בחיבור ישיר ל־Libre 2 US ו־AUS.
-Only Libre 2 and 2+ **EU** models.
+רק דגמי Libre 2 ו־2+ **EU**.
 ```
 
 - להגדרת xDrip, פעלו לפי [ההוראות האלה](./Libre2MinimalL00per.md), כי התיעוד המקורי מקשר לגרסה ישנה של OOP2.
@@ -57,19 +57,19 @@ Only Libre 2 and 2+ **EU** models.
 
 (libre2-value-smoothing-raw-values)=
 
-### Value smoothing & raw values
+### החלקת ערכים & ערכים גולמיים
 
-מבחינה טכנית, ערך הסוכר הנוכחי נשלח ל־xDrip כל דקה. A weighted average filter calculates a smoothed value over the last 25 minutes by default. You can change the period in the NFC Scan features menu.
+מבחינה טכנית, ערך הסוכר הנוכחי נשלח ל־xDrip כל דקה. מסנן ממוצע משוקלל מחשב כברירת מחדל ערך מוחלק על פני 25 הדקות האחרונות. ניתן לשנות את משך הזמן בתפריט NFC Scan features.
 
-→ Hamburger menu → Settings → NFC Scan features → Smooth libre 3 data when using xxx method
+→ תפריט ההמבורגר → Settings → NFC Scan features → Smooth libre 3 data when using xxx method
 
 ![הגדרות מתקדמות של xDrip עבור Libre 2 וערכים גולמיים](../images/libre3/xDrip_Libre3_Smooth.png)
 
-This is mandatory for looping. The curves look smooth and the loop results are great. הערכים הגולמיים שעליהם מבוססות ההתראות קופצים מעט יותר, אבל הם תואמים לערכים שגם הקורא מציג. בנוסף, ניתן להציג את הערכים הגולמיים בגרף של xDrip, כדי להגיב בזמן לשינויים מהירים. הפעילו את Less Common Settings \> Advanced Settings for Libre2 \> "show Raw values" ואת "show Sensors Infos". לאחר מכן הערכים הגולמיים מוצגים גם כנקודות לבנות קטנות, ומידע נוסף על החיישן זמין בתפריט המערכת.
+זוהי חובה לצורך הפעלת לולאה. העקומות נראות חלקות ותוצאות הלולאה מצוינות. הערכים הגולמיים שעליהם מבוססות ההתראות קופצים מעט יותר, אבל הם תואמים לערכים שגם הקורא מציג. בנוסף, ניתן להציג את הערכים הגולמיים בגרף של xDrip, כדי להגיב בזמן לשינויים מהירים. הפעילו את Less Common Settings \> Advanced Settings for Libre2 \> "show Raw values" ואת "show Sensors Infos". לאחר מכן הערכים הגולמיים מוצגים גם כנקודות לבנות קטנות, ומידע נוסף על החיישן זמין בתפריט המערכת.
 
-The raw values are very helpful when the blood sugar is moving fast. גם אם הנקודות קופצות יותר, קל הרבה יותר לזהות את המגמה מאשר בקו המוחלק, וכך לקבל החלטות טיפול נכונות.
+הערכים הגולמיים מועילים מאוד כאשר רמת הסוכר משתנה במהירות. גם אם הנקודות קופצות יותר, קל הרבה יותר לזהות את המגמה מאשר בקו המוחלק, וכך לקבל החלטות טיפול נכונות.
 
-→ Hamburger menu → Settings → Less common settings → Advanced settings for Libre 2
+→ תפריט ההמבורגר → Settings → Less common settings → Advanced settings for Libre 2
 
 ![הגדרות מתקדמות של xDrip עבור Libre 2 וערכים גולמיים](../images/Libre2_RawValues.png)
 
@@ -77,16 +77,16 @@ The raw values are very helpful when the blood sugar is moving fast. גם אם �
 
 #### כיול
 
-ניתן לכייל את Libre2 **עם היסט (offset) של -40 mg/dL עד +20 mg/dL \[-2.2 mmol/L עד +1.1 mmol/L\]** (intercept). The slope isn't changeable. יש לבדוק בדקירת אצבע לאחר הכנסת חיישן חדש. חשוב לזכור שהוא עלול להיות לא מדויק ב־12 השעות הראשונות לאחר ההכנסה. מכיוון שיכולים להיות הבדלים גדולים לעומת המדידות בדם, יש לבדוק כל 24 שעות ולכייל במידת הצורך. אם החיישן לא מדויק בכלל אחרי כמה ימים, יש להחליף אותו.
+ניתן לכייל את Libre2 **עם היסט (offset) של -40 mg/dL עד +20 mg/dL \[-2.2 mmol/L עד +1.1 mmol/L\]** (intercept). לא ניתן לשנות את השיפוע. יש לבדוק בדקירת אצבע לאחר הכנסת חיישן חדש. חשוב לזכור שהוא עלול להיות לא מדויק ב־12 השעות הראשונות לאחר ההכנסה. מכיוון שיכולים להיות הבדלים גדולים לעומת המדידות בדם, יש לבדוק כל 24 שעות ולכייל במידת הצורך. אם החיישן לא מדויק בכלל אחרי כמה ימים, יש להחליף אותו.
 
-## 3. Use Diabox
+## 3. שימוש ב־Diabox
 
-- Install [Diabox](https://t.me/s/DiaboxApp). In Settings, Integration, enable Share data with other apps.
+- התקינו את [Diabox](https://t.me/s/DiaboxApp). ב־Settings, Integration, הפעילו Share data with other apps.
 
 ![Diabox](../images/Diabox.png)
 
 - בחרו xDrip+ ב־[הגדרות תצורה > מקור ערכי הסוכר](#Config-Builder-bg-source).
 
-## 4. Use Juggluco
+## 4. שימוש ב־Juggluco
 
-See [here](./Juggluco.md).
+ראו [כאן](./Juggluco.md).
