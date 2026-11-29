@@ -8,13 +8,13 @@ Utvecklarna är föräldrar, vårdgivare, närstående och personer med diabetes
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Hur kan jag skänka pengar?
 
-You can support **AAPS** in several ways:
+Du kan stödja **AAPS** på flera sätt:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** skänk pengar på [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** hjälp till att finansiera arbetet med att få AAPS certifierat som medicinteknisk produkt på [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** skicka till den här adressen **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## Jag kan skriva kod! Hur kan jag vara med?
 
