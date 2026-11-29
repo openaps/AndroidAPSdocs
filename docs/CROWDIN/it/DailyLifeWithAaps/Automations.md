@@ -1,120 +1,120 @@
-# Automation
+# Automazione
 
 ```{contents} In this page
 :backlinks: entry
 :depth: 2
 ```
 
-## What is an Automation?
+## Cos'è un'Automazione?
 
-"**Automation**" is a feature which can automate tasks in AAPS.
+"**Automazione**" è una funzione che può automatizzare dei compiti in AAPS.
 
-Automation performs specific actions based on one or more conditions or triggers. Triggers can include irregular events like low or high blood glucose (BG) levels, or a set amount of negative insulin on board (IOB). Automations can also handle recurring events, such as meals or exercise at certain times of day, or when the user is within a specific distance of a GPS location or a Wi-Fi SSID area. Automation can execute AAPS settings backups based on a schedule or on every Pod change.
+L'Automazione esegue azioni specifiche in base a una o più condizioni o trigger. I trigger possono includere eventi irregolari come glicemia bassa o alta, o una certa quantità di insulina attiva (IOB) negativa. Le Automazioni possono gestire anche eventi ricorrenti, come pasti o attività fisica a certi orari, o quando l'utente è entro una certa distanza da una posizione GPS o nell'area di un SSID Wi-Fi. L'Automazione può eseguire il backup delle impostazioni di AAPS con una pianificazione o a ogni cambio di Pod.
 
-Automation rules are created and modified from the **Automation** screen (**Manage → Automation**). Each rule is defined by two properties:
+Le regole di Automazione si creano e si modificano dalla schermata **Automazione** (**Gestisci → Automazione**). Ogni regola è definita da due elementi:
 
-- One or more conditions or 'triggers' that start an action.
+- Una o più condizioni, o "trigger", che avviano un'azione.
 
-    Think of a certain time schedule, an event or properties value in AAPS
+    Pensa a un orario, a un evento o al valore di una proprietà in AAPS
 
 - Una o più azioni da eseguire.
 
     Per esempio un allarme, l'impostazione di una percentuale del profilo o l'esportazione delle impostazioni di AAPS al cambio del pod.
 
 
-There are a wide range of Automation options, and users are encouraged to study these within the AAPS app, in the Automation section. You can also search the AAPS user groups on [**Facebook**](https://www.facebook.com/groups/AndroidAPSUsers) and [**Discord**](https://discord.gg/4fQUWHZ4Mw) for Automation examples from other users.
+Le opzioni di Automazione sono molte e ti consigliamo di guardarle nell'app AAPS, nella sezione Automazione. Puoi anche cercare esempi di Automazioni di altri utenti nei gruppi di utenti AAPS su [**Facebook**](https://www.facebook.com/groups/AndroidAPSUsers) e [**Discord**](https://discord.gg/4fQUWHZ4Mw).
 
-## How Automation can help
+## Come possono aiutare le Automazioni
 
-1. **Automate recurring tasks:** Automatically executing programmed actions without user interaction.
+1. **Automatizzare i compiti ricorrenti:** eseguire azioni programmate senza intervento dell'utente.
 
-1. **Decreasing decision fatigue:** The primary benefit of **Automations** is to relieve the user from the burden of having to make manual interventions in **AAPS**. [Research](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6286423/#ref4) estimates that an average of 180 additional daily decisions have to be made by those living with Type 1 diabetes. **Automations** can lessen the mental load, freeing up the user’s mental energy for other aspects of life.
+1. **Meno stanchezza da decisioni:** il vantaggio principale delle **Automazioni** è togliere all'utente il peso di dover intervenire a mano in **AAPS**. [Una ricerca](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6286423/#ref4) stima che le persone con diabete di tipo 1 debbano prendere in media 180 decisioni in più al giorno. Le **Automazioni** possono alleggerire il carico mentale e liberare energie per altri aspetti della vita.
 
-1. **Potentially improving glycemic control:** for example, **Automations** can help ensure **Temp Targets** are always set when needed, even during busy schedules or periods of forgetfulness. For example, if a child with diabetes has sports scheduled at school on Tuesdays at 10am and Thursdays at 2pm and requires a high Temp Target ('TT') actioned 30 minutes before the sports activity, the **Temp Target** can be enabled by way of an **Automation**.
+1. **Possibile miglior controllo glicemico:** per esempio, le **Automazioni** aiutano a impostare sempre i **Target Temporanei** quando servono, anche con giornate piene o nei momenti di distrazione. Per esempio, se un bambino con diabete ha sport a scuola il martedì alle 10 e il giovedì alle 14 e ha bisogno di un Target Temporaneo ("TT") alto 30 minuti prima dell'attività, il **Target Temporaneo** può essere attivato con un'**Automazione**.
 
-1. **Enabling AAPS to be highly customized** to be more or less aggressive in specific situations, according to a user's preference. For example, triggering a temporary reduced **Profile** % for a set period of time if negative **IOB** develops in the middle of the night, indicating that the existing **Profile** may be too strong.
+1. **Personalizzare molto AAPS** per renderlo più o meno aggressivo in situazioni specifiche, secondo le preferenze dell'utente. Per esempio, avviare per un periodo di tempo definito una **Percentuale del profilo** ridotta se di notte compare **IOB** negativa, segno che il **Profilo** attuale può essere troppo forte.
 
-The example below illustrates how an **Automation** can enable steps to be eliminated.
+L'esempio qui sotto mostra come un'**Automazione** possa eliminare dei passaggi.
 
-User exercises every morning at 6 am: he needs to remember to manually set a "Temp Target-Activity" in AAPS at 5am, before exercising.
+L'utente fa sport ogni mattina alle 6: deve ricordarsi di impostare a mano in AAPS un "Target Temporaneo - Attività" alle 5, prima di allenarsi.
 
 ![Azioni manuali senza automazione](../images/Automations/automation_concept_manual.png)
 
-The user has set an **Automation** to trigger a 5am ‘Temp Target-Activity’ to ensure their **BG** and **IOB** are optimal, in preparation for their 6 am exercise:
+L'utente ha impostato un'**Automazione** che alle 5 avvia un "Target Temporaneo - Attività", per avere **glicemia** e **IOB** ottimali in vista dello sport delle 6:
 
 ![Azioni eseguite da un'automazione](../images/Automations/automation_concept_automated.png)
 
-## Key considerations before starting with Automations
+## Cosa considerare prima di iniziare con le Automazioni
 
-1. Before setting up certain Automations, you should have reasonable **BG** control with **AAPS**. Automations should not be used to compensate for sub-optimal basal, **ISF** or **CR** settings (discussed further below). Avoid setting an automated **Profile switch** to compensate for **BG** rises due to _e.g._ food, these are better dealt with via other strategies (SMBs etc).
+1. Prima di creare certe Automazioni, dovresti avere un buon controllo della **glicemia** con **AAPS**. Le Automazioni non vanno usate per compensare impostazioni non ottimali di basale, **ISF** o **CR** (ne parliamo meglio sotto). Evita di impostare un **Cambio profilo** automatico per compensare i rialzi di **glicemia** dovuti a _per es._ il cibo: è meglio gestirli in altri modi (SMB ecc.).
 
-1. As with any technology, **CGMs**, **Pumps** and phones can malfunction: Technical issues or sensor errors can disrupt the **Automation** actions, and manual intervention may be needed.
+1. Come ogni tecnologia, **CGM**, **micro** e telefoni possono avere guasti: problemi tecnici o errori del sensore possono interrompere le azioni delle **Automazioni** e può servire un intervento manuale.
 
-1. **Requirements for Automations are likely to change as routines change**. When changing between work/school/holiday periods, set a reminder in your calendar to review which **Automations** are currently active (they are easy to activate and de-activate). For example, if you go on holiday, and no longer need an Automation set up for school sports or daily exercise, or need to adjust the timings.
+1. **I requisiti per le Automazioni possono cambiare con il cambiare delle abitudini**. Quando passi da un periodo di lavoro, scuola o vacanza a un altro, imposta un promemoria nel calendario per controllare quali **Automazioni** sono attive (sono facili da attivare e disattivare). Per esempio, se vai in vacanza e non ti serve più un'Automazione creata per lo sport a scuola o per l'attività fisica quotidiana, o devi cambiarne gli orari.
 
-1. **Automations** may conflict with each other, and it is good to review any new **Automation(s)** setting carefully in a safe environment, and understand why an **Automation** may or may not have triggered in the way you expect.
+1. Le **Automazioni** possono andare in conflitto tra loro: controlla con attenzione ogni nuova **Automazione** in un ambiente sicuro e cerca di capire perché un'**Automazione** è scattata, o no, come ti aspettavi.
 
-1. If using Autosens, try to use **Temp Targets** instead of **Profile Switches**. I **Target Temporanei** non riportano Autosens a 0. **Profile Switches** reset Autosens.
+1. Se usi Autosens, prova a usare i **Target Temporanei** invece dei **Cambi profilo**. I **Target Temporanei** non riportano Autosens a 0. I **Cambi profilo** reimpostano Autosens.
 
-1. Most **Automations** should only be set for a **limited time duration**, after which **AAPS** can re-evaluate and repeat the **Automation**, if necessary, and if the condition is still met. For example, "start temp target of 7.0 mmol/L for 30 min" or "start **Profile** 110% for 10 min" _and_ "start temp target of 5.0 mmol/L for 10 min". Using **Automations** to create permanent changes (e.g. to stronger %profile) risks hypoglycemia.
+1. La maggior parte delle **Automazioni** va impostata solo per un **tempo limitato**: poi **AAPS** può valutare di nuovo e ripetere l'**Automazione**, se serve e se la condizione è ancora vera. Per esempio, "avvia un target temporaneo di 7,0 mmol/L per 30 min" oppure "avvia **Profilo** al 110% per 10 min" _e_ "avvia un target temporaneo di 5,0 mmol/L per 10 min". Usare le **Automazioni** per fare cambiamenti permanenti (per es. un profilo con % più forte) rischia di causare ipoglicemia.
 
-## When can I start using Automation?
+## Quando posso iniziare a usare le Automazioni?
 
-**Automations** can be started in **objective 10**.
+Le **Automazioni** si possono usare a partire dall'**obiettivo 10**.
 
-## Where are Automations located in AAPS?
+## Dove si trovano le Automazioni in AAPS?
 
-Open **Manage** in the bottom navigation of the main screen and select **Automation**.
+Apri **Gestisci** nella navigazione in basso della schermata principale e seleziona **Automazione**.
 
-## How can I set up an Automation?
+## Come posso creare un'Automazione?
 
-To set up an **Automation**, press the **+** button on the Automation screen to create a ‘rule’:
+Per creare un'**Automazione**, premi il pulsante **+** nella schermata Automazione per creare una "regola":
 
-![Automation create](../images/Automations/automation_create.png)
+![Creazione di un'Automazione](../images/Automations/automation_create.png)
 
-* give your ‘rule’ a title (Task name);
-* premi "**MODIFICA**" sotto **Condizione**. On the **Condition** screen, choose how the triggers are combined (**And**, **Or**, **Exclusive or**) and press "**Add trigger**":
+* dai un titolo alla "regola" (Nome task);
+* premi "**MODIFICA**" sotto **Condizione**. Nella schermata **Condizione**, scegli come combinare i trigger (**E**, **O**, **O esclusivo**) e premi "**Aggiungi trigger**":
 
-![Automation condition](../images/Automations/automation_trigger_editor.png)
+![Condizione dell'Automazione](../images/Automations/automation_trigger_editor.png)
 
 * aggiungi almeno un trigger:
 
-![Automation triggers](../images/Automations/automation_triggers.png)
+![Trigger delle Automazioni](../images/Automations/automation_triggers.png)
 
 * premi "**AGGIUNGI**" sotto **Azione** e seleziona un'azione:
 
-![Automation actions](../images/Automations/automation_actions.png)
+![Azioni delle Automazioni](../images/Automations/automation_actions.png)
 
-* save the rule with the **Save** button, and make sure the checkbox left of the rule name is ‘ticked’ to activate the **Automation**:
+* salva la regola con il pulsante **Salva** e controlla che la casella a sinistra del nome della regola abbia la "spunta", per attivare l'**Automazione**:
 
 ![Automazione attivata](../images/Automations/automation_rule_activated.png)
 
-Per disattivare una regola di **Automazione**, togli la spunta dalla casella a sinistra del nome dell'**Automazione**. The example below shows an **Automation** as either activated (‘ticked') or deactivated (‘unticked’):
+Per disattivare una regola di **Automazione**, togli la spunta dalla casella a sinistra del nome dell'**Automazione**. L'esempio qui sotto mostra un'**Automazione** attivata (con la "spunta") o disattivata (senza "spunta"):
 
 ![Regole di automazione attivate e disattivate](../images/Automations/automation_rule_activated_deactivated.png)
 
 
-When setting up an **Automation**, you can first test it by activating the ‘notification’ option under "Actions". This triggers **AAPS** to first display a notification rather than actually automating an action. When you are comfortable that the notification has been triggered at the correct time/conditions, the **Automation** rule can be updated to replace the ‘Notification’ with an ‘Action’.
+Quando crei un'**Automazione**, puoi prima provarla attivando l'opzione "notifica" in "Azioni". Così **AAPS** mostra prima una notifica, invece di eseguire davvero un'azione. Quando sei sicuro che la notifica compare al momento e alle condizioni giuste, puoi modificare la regola di **Automazione** e sostituire la "Notifica" con un'"Azione".
 
 ![Azioni di avviso](../images/Automations/automation_alert_actions.png)
 
 ```{admonition} Important note
 :class: note
 
-**Automations** are still active when the Loop is disabled!
+Le **Automazioni** restano attive anche quando il Loop è disabilitato!
 ```
 
 
 ## Quando vengono controllate le regole
 
-**AAPS** checks all **Automation** rules each time a new glucose reading has been processed, so rules are evaluated at the pace of your CGM, also while the phone screen is off. Rules are also checked when the phone starts charging, when the network or location changes, and when a Bluetooth device connects. Only one check runs at a time, so a rule whose actions take a while (for example a pump command) cannot be executed twice.
+**AAPS** controlla tutte le regole di **Automazione** ogni volta che elabora una nuova lettura di glicemia: le regole sono valutate al ritmo del tuo CGM, anche a schermo spento. Le regole vengono controllate anche quando il telefono inizia a ricaricarsi, quando cambia la rete o la posizione e quando si connette un dispositivo Bluetooth. Viene eseguito un solo controllo alla volta, quindi una regola con azioni lunghe (per esempio un comando al micro) non può essere eseguita due volte.
 
 ## Limiti di sicurezza
 
-There are safety limits set for **Automations**:
+Per le **Automazioni** ci sono dei limiti di sicurezza:
 
 * Un **Target Temporaneo** impostato da un'**Automazione** deve essere tra 72 e 180 mg/dL (o tra 4 e 10 mmol/L).
-* The **Profile Percentage** has to be between 50% and 130%.
+* La **Percentuale del profilo** deve essere tra 50% e 130%.
 * Tra un'esecuzione e l'altra di un'**Automazione** (e prima della prima esecuzione) ci sono almeno 5 minuti.
 
 ## Uso corretto dei valori negativi
@@ -125,62 +125,62 @@ There are safety limits set for **Automations**:
 Fai attenzione quando scegli un valore negativo in un'**Automazione**
 ```
 
-Caution must be taken when selecting a ‘negative value’ within the ‘Condition’ like "less than" in **Automations**. Per esempio:
+Fai attenzione quando scegli un "valore negativo" nella "Condizione", come "è inferiore a", nelle **Automazioni**. Per esempio:
 
 ![Operatori di confronto](../images/Automations/automation_comparison_operators.png)
 
-**Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
+**Esempio 1:** creare una condizione **"è inferiore a"** "-0,1 mmol/l" (o "-2 mg/dl") farà:
 
-Trigger an **Automation** for any number which is **strictly less than** -0.1 (-2). This includes numbers like -0.2, -0.3, -0.4 (-4, -6, -8) and so on. Ricorda che -0,1 (-2) stesso **non è** compreso in questa condizione. (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
+Fa scattare un'**Automazione** per ogni numero **strettamente inferiore a** -0,1 (-2). Include numeri come -0,2, -0,3, -0,4 (-4, -6, -8) e così via. Ricorda che -0,1 (-2) stesso **non è** compreso in questa condizione. (La condizione "è uguale o inferiore a -0,1 mmol/l (-2 mg/dl)" _includerebbe_ -0,1 mmol/l o -2 mg/dl).
 
-**Example 2:** Creating a Condition "is greater than" -0.1mmol/L (-2mg/dL) will:
+**Esempio 2:** una Condizione "è maggiore di" -0,1 mmol/L (-2 mg/dL) farà quanto segue:
 
-Trigger an **Automation** for any number which is **greater than** -0.1mmol/L (-2mg/dL). This includes numbers like 0, 0.2, 0.4mmol/L, (0, 4, 8mg/dL) and any other positive number.
+Fa scattare un'**Automazione** per ogni numero **maggiore di** -0,1 mmol/L (-2 mg/dL). Include numeri come 0, 0,2, 0,4 mmol/L, (0, 4, 8 mg/dL) e ogni altro numero positivo.
 
-It is important to carefully consider the exact intention of your **Automation** when choosing these conditions and values.
+È importante pensare bene a cosa vuoi ottenere con la tua **Automazione** quando scegli queste condizioni e questi valori.
 
 (automations-automation-triggers)=
-## Automation Triggers
+## Trigger delle Automazioni
 
-![Automation Triggers](../images/Automations/automation_triggers.png)
+![Trigger delle Automazioni](../images/Automations/automation_triggers.png)
 
-Scroll down to see the rest of the list:
+Scorri in basso per vedere il resto dell'elenco:
 
-![Automation Triggers, continued](../images/Automations/automation_trigger_picker_2.png)
+![Trigger delle Automazioni, seguito](../images/Automations/automation_trigger_picker_2.png)
 
-There are various ‘Triggers’ that can be selected by the user. I trigger sono le condizioni che devono essere vere perché l'automazione venga eseguita. The list below is non-exhaustive:
+L'utente può scegliere tra vari "trigger". I trigger sono le condizioni che devono essere vere perché l'automazione venga eseguita. L'elenco qui sotto non è completo:
 
-**Trigger:** connect conditions
+**Trigger:** collegamento delle condizioni
 
 **Opzioni:**
 
 Più condizioni possono essere collegate con
-* “And”
-* “Or”
-* “Exclusive or” (which means that if one - and only one of the - conditions applies, the action(s) will happen)
+* "E"
+* "O"
+* "O esclusivo" (cioè le azioni avvengono se una sola delle condizioni, e non più di una, è vera)
 
-**Trigger:** time vs. recurring time
+**Trigger:** ora e tempo ricorrente
 
 **Opzioni:**
 
-* time = single time event
-* recurring time = something that happens regularly (i.e. once a week, every working day etc.)
+* ora = singolo evento nel tempo
+* tempo ricorrente = qualcosa che succede con regolarità (per es. una volta a settimana, ogni giorno lavorativo ecc.)
 
 **Trigger:** posizione
 
 **Opzioni:**
 
-* in [Settings > Automation](#preferences-maintenance-settings), the user can select their required location service.
+* in [Impostazioni > Automazione](#preferences-maintenance-settings), l'utente può scegliere il servizio di localizzazione che preferisce.
 
 **Trigger:** servizio di localizzazione
 
 **Opzioni:**
 
-* Use passive location: **AAPS** only takes locations when other apps are requesting it.
-* Use network location: Location of your Wi-Fi.
+* Usa localizzazione passiva: **AAPS** rileva la posizione solo quando la richiedono altre app.
+* Usa localizzazione di rete: posizione del tuo Wi-Fi.
 * Usa localizzazione GPS (Attenzione! Può consumare molta batteria!)
 
-**Triggers** : pump and sensor data
+**Trigger** : dati del micro e del sensore
 
 * Trigger Età della cannula: disponibile per tutti i micro
 * Trigger Età dell'insulina: disponibile per i micro supportati
@@ -188,57 +188,57 @@ Più condizioni possono essere collegate con
 * Trigger Età del sensore: sempre disponibile
 * Trigger Attivazione pod: disponibile per i micro patch
 
-Note that for all age related triggers the equal comparison is unlikely to trigger, so in that case two triggers are required to create a range
+Nota: con tutti i trigger sull'età, il confronto "uguale" difficilmente scatta; in quel caso servono due trigger per creare un intervallo
 
-* Reservoir level trigger: Available for all pumps, comparison "NOT\_AVAILABLE" is not working for this trigger as the value is always filled in **AAPS**
-* Pump battery level trigger: Available for supported pumps, comparison "NOT\_AVAILABLE" is not working for this trigger as the value is always filled in **AAPS**
+* Trigger Livello serbatoio: disponibile per tutti i micro; il confronto "NOT\_AVAILABLE" non funziona con questo trigger, perché in **AAPS** il valore è sempre presente
+* Trigger Livello della batteria del micro: disponibile per i micro supportati; il confronto "NOT\_AVAILABLE" non funziona con questo trigger, perché in **AAPS** il valore è sempre presente
 
 (automations-automation-action)=
-## Action
+## Azione
 
-![Automation Actions](../images/Automations/automation_actions.png)
+![Azioni delle Automazioni](../images/Automations/automation_actions.png)
 
-Scroll down to see the rest of the list:
+Scorri in basso per vedere il resto dell'elenco:
 
-![Automation Actions, continued](../images/Automations/automation_action_picker_2.png)
+![Azioni delle Automazioni, seguito](../images/Automations/automation_action_picker_2.png)
 
-**Actions:** start **Temp Target**
+**Azioni:** avvia un **Target Temporaneo**
 
 **Opzioni:**
 
 * La **glicemia** deve essere tra 72 mg/dL e 180 mg/dL (4 mmol/L e 10 mmol/L)
-* **TT** works only if there is no previous Temp Target — **AAPS** adds this automatically as a "**Preconditions: Temp target not exists**" line to the rule
+* Il **TT** funziona solo se non c'è già un Target Temporaneo: **AAPS** aggiunge in automatico alla regola una riga "**Presupposti: Target temporaneo non esiste**"
 
-**Actions:** stop **Temp Target**
+**Azioni:** ferma un **Target Temporaneo**
 
 **Opzioni:**
 
 nessuno
 
-**Actions:** **Profile Percentage**
+**Azioni:** **Percentuale del profilo**
 
 **Opzioni:**
 
 * Il **Profilo** deve essere tra 50% e 130%
-* works only if the previous Percentage is 100%
+* funziona solo se la Percentuale precedente è 100%
 
-**Actions:** **Change smoothing** (in the **Loop & insulin** group)
-
-**Opzioni:**
-
-* select the [smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) to switch to. The list is the same as under **Configuration** > **Smoothing**, and the action does exactly what a change there does: the new method is saved, synced to paired clients, and the BG data is smoothed again right away.
-* runs only if that smoothing method is not already active — **AAPS** adds this automatically as a "**Preconditions: Smoothing … is not active**" line to the rule. Once the selected smoothing is active, the rule is skipped silently.
-* Example: a new sensor is often noisy during its first day. Two rules with the **Sensor age** trigger give stronger filtering while the sensor settles, and lag-free smoothing after that:
-  * **Sensor age** less than 24 h: **Change smoothing** to **Unscented Kalman Filter**
-  * **Sensor age** more than 24 h: **Change smoothing** to **Average smoothing**
-
-**Actions:** **Note** (in the **Alerts** group of the list)
+**Azioni:** **Cambia smoothing** (nel gruppo **Loop & insulina**)
 
 **Opzioni:**
 
-* seleziona l'evento da registrare: **Nota**, **Esercizio fisico**, **Domanda**, **Avviso** o **Cambio posizione cannula**, e una nota facoltativa. The name of the action changes to the event you select.
+* seleziona il [metodo di smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md) a cui passare. L'elenco è lo stesso di **Configurazione** > **Smoothing**, e l'azione fa esattamente ciò che fa un cambio lì: il nuovo metodo viene salvato, sincronizzato con i client accoppiati e i dati di glicemia vengono subito smussati di nuovo.
+* viene eseguita solo se quel metodo di smoothing non è già attivo: **AAPS** aggiunge in automatico alla regola una riga "**Presupposti: Smoothing … non attivo**". Quando lo smoothing selezionato è già attivo, la regola viene saltata senza avvisi.
+* Esempio: un sensore nuovo è spesso rumoroso nel primo giorno. Due regole con il trigger **Età del sensore** danno un filtro più forte mentre il sensore si assesta, e uno smoothing senza ritardo dopo:
+  * **Età del sensore** inferiore a 24 h: **Cambia smoothing** in **Filtro Kalman**
+  * **Età del sensore** superiore a 24 h: **Cambia smoothing** in **Smoothing medio**
+
+**Azioni:** **Nota** (nel gruppo **Avvisi** dell'elenco)
+
+**Opzioni:**
+
+* seleziona l'evento da registrare: **Nota**, **Esercizio fisico**, **Domanda**, **Avviso** o **Cambio posizione cannula**, e una nota facoltativa. Il nome dell'azione cambia in quello dell'evento che selezioni.
 * **Durata**: usata per **Nota**, **Esercizio fisico** e **Cambio posizione cannula**. **Domanda** e **Avviso** non hanno durata: registrano invece la tua glicemia attuale.
-* **Pump Site Change** resets the cannula age, as if you had recorded a site change by hand. Example: some pumps (like the Combo) record a reservoir change by themselves, but not the site change. If you always change both together, a rule with **Insulin age** less than 1 hour and **Cannula age** more than 24 hours can record the site change for you.
+* **Cambio posizione cannula** azzera l'età della cannula, come se avessi registrato a mano un cambio di posizione. Esempio: alcuni micro (come il Combo) registrano da soli il cambio del serbatoio, ma non il cambio di posizione. Se cambi sempre entrambi insieme, una regola con **Età dell'insulina** inferiore a 1 ora ed **Età della cannula** superiore a 24 ore può registrare il cambio di posizione per te.
 
 ![Gli eventi dell'azione Nota](../images/Automations/automation_action_careportal_events.png) ![L'azione Nota impostata su Cambio posizione cannula](../images/Automations/automation_action_careportal_site_change.png)
 
@@ -246,19 +246,19 @@ nessuno
 
 **Opzioni:**
 
-* enter the text of the message. It is sent to all the phone numbers allowed in the [SMS Communicator](../RemoteFeatures/SMSCommands.md) settings. The SMS Communicator plugin must be enabled.
+* scrivi il testo del messaggio. Viene inviato a tutti i numeri di telefono autorizzati nelle impostazioni di [Comunicazioni SMS](../RemoteFeatures/SMSCommands.md). Il plugin Comunicazioni SMS deve essere attivo.
 
 **Azioni:** **Cambia profilo in** (nel gruppo **Profilo**)
 
 **Opzioni:**
 
-* seleziona il **Profilo** da attivare. Viene attivato al 100%, senza spostamento orario. If this profile is already active, the action does nothing.
+* seleziona il **Profilo** da attivare. Viene attivato al 100%, senza spostamento orario. Se questo profilo è già attivo, l'azione non fa nulla.
 
 **Azioni:** **Attiva/disattiva SMB** (nel gruppo **Loop & insulina**)
 
 **Opzioni:**
 
-* choose **On** or **Off**. This changes the **Enable SMB** setting of OpenAPS SMB, exactly as if you had changed it in **Settings**, and stays until you or another rule change it back.
+* scegli **On** oppure **Off**. Cambia l'impostazione **Abilita SMB** di OpenAPS SMB, esattamente come se la cambiassi in **Impostazioni**, e resta così finché non la rimetti tu o un'altra regola.
 
 **Azioni:** **Esegui Autotune** (nel gruppo **Loop & insulina**)
 
@@ -270,7 +270,7 @@ nessuno
 
 **Opzioni:**
 
-* none. While the conditions of a rule with this action are true, **AAPS** does not check the rules below it in the list. As soon as its conditions are false again, the rules below are checked as usual. Add it to a rule that must take priority over the rules below it (see [the order of the Automations](#Automations-the-order-of-the-automations-in-the-list-matters)).
+* nessuna. Finché le condizioni di una regola con questa azione sono vere, **AAPS** non controlla le regole sotto di essa nell'elenco. Appena le sue condizioni tornano false, le regole sotto vengono controllate come di consueto. Aggiungila a una regola che deve avere la precedenza sulle regole sotto di essa (vedi [l'ordine delle Automazioni](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
 **Azioni:** **Esegui scena**, **Abilita scena**, **Disabilita scena** (nel gruppo **Scene**)
 
@@ -278,13 +278,13 @@ nessuno
 
 * seleziona la [scena](Scenes.md) da eseguire, abilitare o disabilitare.
 
-Once the ‘Action’ is added,  the default values must be changed to the desired number by clicking and adjusting the default values.
+Dopo aver aggiunto l'"Azione", devi cambiare i valori predefiniti con quelli che vuoi, toccandoli e modificandoli.
 
 ![Valori dell'azione Target Temporaneo](../images/Automations/automation_action_temp_target_values.png)
 
 (Automations-the-order-of-the-automations-in-the-list-matters)=
-## The order of the **Automations** in the list matters
- **AAPS** will automate the rules created in the order of preference, starting from the top of the **Automation** list. Per esempio, se l'**Automazione** ‘Low’ è l'**Automazione** più importante, sopra tutte le altre regole, questa **Automazione** deve stare in cima alla lista delle **Automazioni** dell'utente, come mostrato sotto:
+## L'ordine delle **Automazioni** nell'elenco è importante
+ **AAPS** esegue le regole create in ordine di priorità, a partire dall'alto dell'elenco delle **Automazioni**. Per esempio, se l'**Automazione** ‘Low’ è l'**Automazione** più importante, sopra tutte le altre regole, questa **Automazione** deve stare in cima alla lista delle **Automazioni** dell'utente, come mostrato sotto:
 
 
 ![Elenco delle regole di automazione](../images/Automations/automation_rule_list.png)
@@ -293,42 +293,42 @@ Per cambiare la priorità delle regole di **Automazione**, tieni premuta la mani
 
 ![Riordinare le regole di automazione](../images/Automations/automation_rule_reorder.png)
 
-## How to delete Automation rules
+## Come cancellare le regole di Automazione
 
 Per cancellare una regola di **Automazione**, tocca l'icona del cestino.
 
 ![Eliminare le regole di automazione](../images/Automations/automation_rule_delete.png)
 
-## Examples of Automations
+## Esempi di Automazioni
 
-Below are examples of **Automations**. Altre discussioni sulle **Automazioni** e su come gli utenti hanno personalizzato la propria **Automazione** si trovano nei gruppi di discussione su Facebook o su Discord. The examples below should not be replicated without the user having a good understanding of how the **Automation** will work.
+Qui sotto trovi degli esempi di **Automazioni**. Altre discussioni sulle **Automazioni** e su come gli utenti hanno personalizzato la propria **Automazione** si trovano nei gruppi di discussione su Facebook o su Discord. Gli esempi qui sotto non vanno replicati senza aver capito bene come funzionerà l'**Automazione**.
 
 (automations-low-glucose-temp-target)=
 ### Target Temporaneo per glicemia bassa
 
-This **Automation** triggers an automatic **Temp Target** when **BG** falls below a certain threshold — here, when glucose is less than 70 mg/dL, a target of 110 mg/dL is started for 30 minutes:
+Questa **Automazione** avvia automaticamente un **Target Temporaneo** quando la **glicemia** scende sotto una certa soglia: qui, quando la glicemia è inferiore a 70 mg/dl, viene avviato un target di 110 mg/dl per 30 minuti:
 
 ![Esempio: regola per glicemia bassa](../images/Automations/automation_example_low_glucose_rule.png)
 
-### Lunch Time Temp Target (with ‘Location’)
+### Target Temporaneo all'ora di pranzo (con "Posizione")
 
 ![Esempio: regola per il pranzo](../images/Automations/automation_example_lunch_rule.png)
 
-This **Automation** has been created for a user who eats their lunch at work around the same time every weekday but triggered only if the user is situated within a set ‘location’.  Quindi, se un giorno l'utente non è al lavoro, questa **Automazione** non si attiva.
+Questa **Automazione** è pensata per chi pranza al lavoro più o meno alla stessa ora ogni giorno lavorativo, e deve scattare solo se l'utente si trova in una certa "posizione".  Quindi, se un giorno l'utente non è al lavoro, questa **Automazione** non si attiva.
 
-This **Automation** will set a low **Temp Target** (Eating Soon) at 13:00 to drive BG to 90 mg/dL (or 5 mmol/L) in preparation for lunch.
+Questa **Automazione** imposta alle 13:00 un **Target Temporaneo** basso (Pasto a breve) per portare la glicemia a 90 mg/dL (o 5 mmol/L) in vista del pranzo.
 
-The ‘Trigger’ location has a name, a position (tap **Pick from map**, or use your current location) and a radius in metres, and fires when you are inside (or outside) the area:
+Il trigger "Posizione" ha un nome, una posizione (tocca **Scegli dalla mappa**, oppure usa la tua posizione attuale) e un raggio in metri, e scatta quando sei dentro (o fuori) dall'area:
 
 ![Esempio: regola per il pranzo con condizione di posizione](../images/Automations/automation_example_lunch_location_condition.png)
 
-Because of the ‘And’ connection, the **Automation** only happens during the ‘chosen time’ and if the user is at the selected location.
+A causa del collegamento "E", l'**Automazione** scatta solo nell'"ora scelta" e se l'utente si trova nella posizione selezionata.
 
-The **Automation** will not be triggered on any other time at this location or at this time outside the 50-metre radius around the chosen position.
+L'**Automazione** non scatta in nessun altro momento in questo luogo, né a quest'ora fuori dal raggio di 50 metri attorno alla posizione scelta.
 
-### Wi-Fi SSID Location Automation
+### Automazione con posizione basata sull'SSID Wi-Fi
 
-Using a Wi-Fi SSID is a good option to trigger an **Automation** while within range of a specific Wi-Fi network (compared with GPS): it is fairly precise, uses less battery, and works in enclosed spaces where GPS and other location services might not be available.
+Usare un SSID Wi-Fi è una buona opzione per far scattare un'**Automazione** quando sei nel raggio di una rete Wi-Fi specifica (rispetto al GPS): è abbastanza preciso, consuma meno batteria e funziona anche in ambienti chiusi, dove GPS e altri servizi di localizzazione potrebbero non essere disponibili.
 
 Ecco un altro esempio: un **Target Temporaneo** solo nei giorni lavorativi, prima della colazione (1).
 
@@ -337,74 +337,74 @@ L'**Automazione** si attiva alle 5:30 solo dal lunedì al venerdì (2)
 e mentre il telefono è collegato alla rete Wi-Fi di casa (3).
 
 
-Poi imposta un **Target Temporaneo** di 75 mg/dL per 30 minuti (4). One of the advantages of including the location is that it will not trigger if the user is traveling on vacation, for instance.
+Poi imposta un **Target Temporaneo** di 75 mg/dL per 30 minuti (4). Uno dei vantaggi di includere la posizione è che l'Automazione non scatta, per esempio, se l'utente è in viaggio in vacanza.
 
-![Wi-Fi rule: task name (1), weekday time condition (2) and Wi-Fi SSID condition (3)](../images/Automations/automation_example_wifi_rule.png)
+![Regola Wi-Fi: nome del task (1), condizione di orario nei giorni feriali (2) e condizione sull'SSID Wi-Fi (3)](../images/Automations/automation_example_wifi_rule.png)
 
 Scorri in basso per vedere l'azione: un **Target Temporaneo** di 75 mg/dL per 30 minuti (4).
 
-![Wi-Fi rule action: Start temp target of 75 mg/dL for 30 minutes (4)](../images/Automations/automation_example_wifi_action.png)
+![Azione della regola Wi-Fi: avvia un target temporaneo di 75 mg/dL per 30 minuti (4)](../images/Automations/automation_example_wifi_action.png)
 
-Here is the screenshot detailing the **Automation** triggers:
+Ecco lo screenshot con i dettagli dei trigger delle **Automazioni**:
 
-1) Under the main “AND” (both conditions need to be met to trigger) 1) Recurring time = M,T,W,T,F At 5:30am  
+1) Sotto la "E" principale (devono essere vere entrambe le condizioni) 1) Tempo ricorrente = L,M,M,G,V alle 5:30  
 1) Wi-Fi SSID = My_Home_WiFi_Name
 
 ![Esempio: condizione Wi-Fi](../images/Automations/automation_example_wifi_condition.png)
 
 (automating-preference-settings-export)=
 
-## Automating Preference Settings Export
+## Esportare automaticamente le impostazioni delle Preferenze
 
-### Unattended Exports: scheduled (daily)
+### Esportazioni automatiche: pianificate (ogni giorno)
 
-Screenshots detailing the Automation triggers:
+Screenshot con i dettagli dei trigger delle Automazioni:
 
-1) Condition: Recurring time = M,T,W,T,F At 8:00am 1) Action: Settings Export (For "Text in treatments" enter "Daily")
+1) Condizione: Tempo ricorrente = L,M,M,G,V alle 8:00 1) Azione: Esportazione Impostazioni (in "Text in treatments" scrivi "Daily")
 
 ![Esportazioni pianificate](../images/Automations/automation_settings_export_daily.png)
 
-Note: Export execution will be logged on Careportal
+Nota: l'esecuzione dell'esportazione viene registrata nel Careportal
 
-### Unattended Exports: Pod Activation (patch pump only)
+### Esportazioni automatiche: attivazione del Pod (solo micro patch)
 
-Screenshots detailing the Automation triggers:
+Screenshot con i dettagli dei trigger delle Automazioni:
 
-1) Condition: Pod Activation 1) Action: Settings Export (For "Text in treatments" enter "Pod Activation: settings export")
+1) Condizione: Attivazione pod 1) Azione: Esportazione Impostazioni (in "Text in treatments" scrivi "Pod Activation: settings export")
 
-![Export on Pod activation](../images/Automations/automation_settings_export_pod_activation.png)
+![Esportazione all'attivazione del Pod](../images/Automations/automation_settings_export_pod_activation.png)
 
-Note: Export execution will be logged on Careportal. Note : Automation will not trigger **at all** if you have not done a manual settings export before. Vedi [Impostazioni → Manutenzione](#preferences-maintenance-settings) per attivare correttamente l'esportazione automatica delle impostazioni.
+Nota: l'esecuzione dell'esportazione viene registrata nel Careportal. Nota: l'Automazione **non scatta affatto** se prima non hai fatto un'esportazione manuale delle impostazioni. Vedi [Impostazioni → Manutenzione](#preferences-maintenance-settings) per attivare correttamente l'esportazione automatica delle impostazioni.
 
 
-## Automation Logs
+## Registro delle Automazioni
 
-**AAPS** shows a log of the most recent **Automation** events at the bottom of the **Automation** screen, below the rules. Use it to verify that your rules triggered when you expected them to.
+**AAPS** mostra un registro degli eventi di **Automazione** più recenti in fondo alla schermata **Automazione**, sotto le regole. Usalo per verificare che le tue regole siano scattate come ti aspettavi.
 
-In the example below, the **Low glucose temp target** rule (1) (see [Low Glucose Temp Target](#automations-low-glucose-temp-target) above) is enabled. The log (2) shows that at 03:09 PM, glucose fell below 70 mg/dL and the rule triggered:
+Nell'esempio qui sotto è attiva la regola **Target Temporaneo per glicemia bassa** (1) (vedi sopra [Target Temporaneo per glicemia bassa](#automations-low-glucose-temp-target)). Il registro (2) mostra che alle 03:09 PM la glicemia è scesa sotto 70 mg/dL e la regola è scattata:
 * l'azione era "Avvia target temporaneo: 110mg/dL@30 min": un **Target Temporaneo** di 110 mg/dL per 30 minuti;
 * **OK** alla fine significa che l'azione è stata eseguita con successo.
 
-![Automation screen: an enabled rule (1) and its log entry (2)](../images/Automations/automation_example_log.png)
+![Schermata Automazione: una regola attiva (1) e la sua voce nel registro (2)](../images/Automations/automation_example_log.png)
 
 (automations-troubleshooting)=
 
-## Troubleshooting
+## Risoluzione problemi
 
-* Problem: __My automations are not being triggered by AAPS?__
+* Problema: __le mie automazioni non vengono attivate da AAPS?__
 
-Check that the box left of the **Automation** name is ‘ticked’ to ensure the rule is activated:
+Controlla che la casella a sinistra del nome dell'**Automazione** abbia la "spunta", così la regola è attiva:
 
 ![Regole di automazione attivate e disattivate](../images/Automations/automation_rule_activated_deactivated.png)
 
-* Problem: __My automations are being triggered in the wrong order.__
+* Problema: __le mie automazioni vengono attivate nell'ordine sbagliato.__
 
 Controlla l'ordine di priorità delle regole, come spiegato sopra.
 
-* Problem: __A condition shows "Unknown trigger … - mai vero".__
+* Problema: __una condizione mostra "Trigger sconosciuto … - mai vero".__
 
-The rule contains a trigger that this version of **AAPS** cannot read, for example after you went back to an older version or imported settings from a newer one. Such a trigger is never true, so the rule does not run. It is kept unchanged, so a newer version can still use it. Modifica la regola e sostituisci il trigger, oppure aggiorna **AAPS**.
+La regola contiene un trigger che questa versione di **AAPS** non riesce a leggere, per esempio dopo il ritorno a una versione più vecchia o dopo aver importato impostazioni da una versione più nuova. Un trigger così non è mai vero, quindi la regola non viene eseguita. Viene conservato com'è, così una versione più nuova può ancora usarlo. Modifica la regola e sostituisci il trigger, oppure aggiorna **AAPS**.
 
-## Alternatives to Automations
+## Alternative alle Automazioni
 
-For advanced users, there are other possibilities to automate tasks using IFTTT or a third party Android app called Automate. 
+Gli utenti esperti hanno altre possibilità per automatizzare i compiti, con IFTTT o con un'app Android di terze parti chiamata Automate. 
