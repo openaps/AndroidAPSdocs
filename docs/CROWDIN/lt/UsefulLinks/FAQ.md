@@ -294,7 +294,7 @@ Jei pamiršote pagrindinį slaptažodį, galite jį pakeisti į pompos serijos n
 1. Sukurkite tuščią failą, pavadintą `PasswordReset` (be plėtinio), AAPS aplanko poaplankyje `extra` (dažniausiai `AAPS/extra`).
 2. Paleiskite **AAPS** iš naujo. Pompa turi būti prijungta: **AAPS** rodo "Laukiama pompos…" ir per 30 sekundžių turi nuskaityti pompos serijos numerį.
   
-  Norėdami paleisti iš naujo, uždarykite **AAPS** per **meniu** (☰) > **Išeiti**, tada vėl jį atidarykite. **AAPS** ieško failo tik tada, kai paleidžiama visiškai iš naujo. Neužtenka išjungti ekrano ar nubraukti programėlės, nes **AAPS** toliau veikia fone. Jei "Laukiama pompos…" nepasirodo, **AAPS** Android **Programos informacija** lange naudokite **Priverstinai sustabdyti** arba paleiskite telefoną iš naujo. Taip pat galite dar kartą įdiegti dabartinį **AAPS** apk ant įdiegtos programėlės: nustatymai išliks.
+  Norėdami paleisti iš naujo, uždarykite **AAPS** per **meniu** (☰) > **Išeiti**, tada vėl jį atidarykite. **AAPS** ieško failo tik tada, kai paleidžiama visiškai iš naujo. Neužtenka išjungti ekrano ar nubraukti programėlės, nes **AAPS** toliau veikia fone. Jei "Laukiama pompos…" nepasirodo, **AAPS** Android lange **Programos informacija** (App info) naudokite **Priverstinai sustabdyti** (Force stop) arba paleiskite telefoną iš naujo. Taip pat galite dar kartą įdiegti dabartinį **AAPS** apk ant įdiegtos programėlės: nustatymai išliks.
 
 3. **AAPS** rodo "Slaptažodis nustatytas!": jūsų pagrindinis slaptažodis dabar yra **pompos serijos numeris**. Failas `PasswordReset` ištrinamas automatiškai.
 
@@ -375,7 +375,7 @@ Pirmiausia pompos ekrane pabandykite mygtuką **Nustatyti RileyLink iš naujo** 
 
 1. Išjunkite Link įrenginį.
 2. Uždarykite **AAPS** (**meniu** (☰) > **Išeiti**).
-3. Ilgai palaikykite **AAPS** piktogramą, atidarykite Android **App info** (programos informacija), bakstelėkite **Force stop** (priverstinai sustabdyti), tada **Storage** > **Clear cache** (išvalyti talpyklą) (NEVALYKITE saugyklos / duomenų!).
+3. Ilgai palaikykite **AAPS** piktogramą, atidarykite Android langą **Programos informacija** (App info), bakstelėkite **Priverstinai sustabdyti** (Force stop), tada **Saugykla** > **Išvalyti talpyklą** (Storage > Clear cache; NEVALYKITE saugyklos / duomenų!).
 4. Retkarčiais kai kuriuos telefonus šiame žingsnyje reikia perkrauti. Galite pabandyti be perkrovimo.
 5. Įjunkite Link įrenginį.
 6. Paleiskite **AAPS**.
