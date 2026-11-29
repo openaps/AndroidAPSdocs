@@ -4,7 +4,7 @@ tocdepth: 1
 
 # Doküman güncellemeleri & değişiklikleri
 
-## October 2026
+## Ekim 2026
 
 - [AAPS Builder ile tarayıcıda oluşturma](#aaps-builder): oluşturma iş akışı sürüm 8, artık AAPS geliştiricileri tarafından [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) deposunda sürdürülüyor. Kurulum bir adım daha kısa: [kurulum sayfasının](#aaps-builder-setup) [1. adımı](#aaps-builder-step1), özel deponuzu o deponun bir kopyası olarak, oluşturma iş akışı içinde hazır şekilde oluşturur. Bu nedenle artık eklenecek bir iş akışı yoktur. Bundan sonra oluşturma adımları sizin için güncellenir: deponuz her oluşturmada AAPS geliştiricilerinin yayınladığı sürümü çalıştırır, sizin tarafınızda hiçbir değişiklik gerekmez (ve hâlâ otomatik oluşturma yoktur). Oluşturmanın kendisi değişmez ve mevcut deponuz çalışmaya devam eder. Bu otomatik güncellemeleri almak için `.github/workflows/build.yml` dosyanızı [AAPS'i güncelleme](#aaps-builder-updates) bölümünde anlatıldığı gibi bir kez değiştirin. `KEYSTORE_SET` secret'ınız olduğu gibi kalır. İsteğe bağlı [Google Drive adımı](#aaps-builder-google-drive) artık kurulum sayfasının kendisinde, telefonda veya bilgisayarda çalışıyor: hazırlık dosyası gerekmez @psonnera
 - [Akıllı saatler ve AAPS](#watches-external-companion-apps): **Samsung Tizen** bölümü **Harici yardımcı uygulamalar** oldu ve **AAPS** yayınını okuyan uygulamaları listeliyor (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 ve sonrası, xDrip+ olmadan doğrudan **AAPS**'e bağlanır: kurulum adımları eklendi, ayrıca [Konfigürasyon](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) ve [Uzaktan İzleme](../RemoteFeatures/RemoteMonitoring.md) sayfalarında özetlendi. Bluejay saatleri: GTS artık üretilmiyor, güncel model güncellendi @psonnera
@@ -26,7 +26,7 @@ tocdepth: 1
 - [Sözlük](../UsefulLinks/Glossary.md): **AID**, **FCL**, **HCL** ve **OS-AID** girdileri eklendi, **APS** ve **Closed Loop** girdilerinden bağlantı verildi @psonnera
 - Yeni sayfa [Android geliştirici doğrulaması](#android-developer-verification): Google'ın yaklaşan doğrulama zorunluluğunun kendi oluşturduğunuz uygulamaları yüklemeye etkisi ve ücretsiz yükleme yöntemleri (ADB, gelişmiş akış, sınırlı dağıtım hesabı) @psonnera
 
-## June 2026
+## Haziran 2026
 
 - [Tarayıcı ile oluşturma](#browser-build): önce karar verilen, çok sayfalı bir akışa dönüştürüldü (Fork → anahtar deposu Seçenek 1/Seçenek 2, her cihaz için ayrı sayfa → Google Drive → Oluşturma → Sorun giderme); iç içe sekmeler kaldırıldı ve File Manager Plus kurulumu belirgin bir adım yapıldı @psonnera
 - [Giriş](../Getting-Started/Introduction.md): terim *DIY* yerine *OS-AID* (Open-Source Automated Insulin Delivery) olarak değiştirildi, Trio ve Stelo eklendi, pompa/CGM uyumluluk tablosu güncellendi @tmhastings
