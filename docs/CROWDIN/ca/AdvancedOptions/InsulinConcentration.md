@@ -185,11 +185,11 @@ Això és tot!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+La insulina nova ja és a la bomba abans que el perfil amb la concentració nova s'hi escrigui. Fins que no s'escriu, la bomba administra una quantitat d'insulina incorrecta.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Mentre el perfil encara no està escrit, **AAPS** rebutja els bolus, els SMB, les TBR i els bolus estesos: *El perfil amb la insulina nova encara no està escrit a la bomba. No es pot administrar insulina fins que no s'escrigui.* L'encebament i les cancel·lacions continuen funcionant.
+- Si l'escriptura del perfil falla, **AAPS** fa sonar una alarma **Error en el canvi d'insulina**, i la torna a fer sonar a cada reintent fins que el perfil s'escriu. **Desconnecteu o traieu-vos la bomba**, comproveu la glucèmia i, si cal, administreu-vos insulina d'una altra manera. Torneu a connectar la bomba només quan el perfil estigui escrit.
+- Si el mateix encebament falla, la insulina tampoc no es canvia. Si la insulina nova ja és a la bomba, no connecteu la bomba i torneu a fer el canvi d'insulina.
 ```
 
 Si hi ha un **canvi de perfil** temporal (amb una durada) en curs quan canvieu la insulina, la insulina nova també s'assigna al perfil que torna quan s'acaba el canvi temporal. La insulina antiga no torna.
