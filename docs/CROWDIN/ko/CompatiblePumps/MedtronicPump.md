@@ -1,4 +1,4 @@
-# Medtronic Pumps
+# Medtronic 펌프
 
 이 드라이버는 G로 끝나는 모든 모델(530G, 600 시리즈 [630G, 640G, 670G], 700 시리즈 [770G, 780G] 등)을 포함한 최신 모델에서는 작동하지 않습니다.
 
@@ -140,7 +140,7 @@ Medtronic 펌프 화면을 열려면 **관리** > **펌프**로 이동하십시�
 
 (MedtronicPump-rl-status-rileylink-status)=
 
-## RL Status (RileyLink Status)
+## RL 상태 (RileyLink 상태)
 
 ![RileyLink 상태 - 설정](../images/Medtronic04.png) ![RileyLink 상태 - 이력](../images/Medtronic05.png)
 
