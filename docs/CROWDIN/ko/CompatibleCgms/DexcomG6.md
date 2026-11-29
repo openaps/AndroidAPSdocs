@@ -21,7 +21,7 @@
 - Dexcom G6 및 ONE 트랜스미터는 Dexcom 수신기(또는 t:slim 펌프)와 휴대폰의 앱 하나에 동시에 연결할 수 있습니다.
 - xDrip을 수신기로 사용할 때는 먼저 Dexcom 앱을 삭제하십시오. **xDrip과 Dexcom 앱을 동시에 트랜스미터에 연결할 수 없습니다!**
 - Clarity가 필요하고 xDrip 알람도 사용하고 싶다면, xDrip으로 로컬 브로드캐스트하는 [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)(G6만 해당)를 사용하십시오.
-- You can also use xDrip as a companion app of the official Dexcom app, but you might experience delays in BG readings. To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG6-notification-reader).
+- xDrip을 공식 Dexcom 앱의 동반 앱(companion app)으로 사용할 수도 있지만, 혈당 측정값이 늦게 들어올 수 있습니다. xDrip 없이 Dexcom 앱의 알림을 신뢰할 수 있는 데이터 소스로 읽으려면 [알림 읽기](#DexcomG6-notification-reader)를 사용하십시오.
 - 현재 트랜스미터에서 xDrip은 항상 트랜스미터의 [자체 알고리즘(native algorithm)](https://navid200.github.io/xDrip/docs/Native-Algorithm.html)을 사용합니다. 이것을 끌 이유는 없습니다. [선제적 재시작(Preemptive restart)](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html)은 오래된 트랜스미터(펌웨어 1.6.5.25 이하)에서만 작동하며, 여기서는 10일 후 센서가 멈추는 것을 막기 위해 필요합니다. 최신(Firefly) 트랜스미터는 이를 무시합니다. 재시작을 시도하기 전에 [센서 재시작](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html)을 읽어 보십시오.
 - 센서와 트랜스미터 자체에 관한 모든 내용은 [xDrip Dexcom 페이지](https://navid200.github.io/xDrip/docs/Dexcom_page.html)에 설명되어 있습니다.
 
@@ -54,50 +54,50 @@ Dexcom BYODA는 이제 매우 오래된 버전의 앱이며 업데이트할 수 
 -   값을 받으려면 xDrip에서 'start sensor' 명령을 실행해야 합니다. 이 작업은 Build Your Own Dexcom App이 제어하는 현재 센서에 영향을 주지 않습니다.
 
 (DexcomG6-notification-reader)=
-## If using G6 or ONE with the Notification Reader
+## 알림 읽기로 G6 또는 ONE을 사용하는 경우
 
-The official Dexcom G6 or ONE app stays connected to the transmitter. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+공식 Dexcom G6 또는 ONE 앱이 트랜스미터에 계속 연결되어 있습니다. **AAPS**는 다른 앱을 거치지 않고 Dexcom 앱의 알림에서 혈당 값을 직접 읽습니다.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G6 and ONE apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Dexcom G6 및 ONE 앱의 측정값은 [신뢰할 수 있는 혈당 데이터 소스](#GettingStarted-TrustedBGSource)입니다: SMB를 항상 허용할 수 있습니다.
 ```
 
-Compared to BYODA or xDrip, the Notification Reader has limits:
+BYODA나 xDrip과 비교하면 알림 읽기에는 다음과 같은 제한이 있습니다:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
+- **추세 화살표 없음**, **백필 없음**: 휴대폰이 꺼져 있거나 범위 밖에 있던 동안 놓친 측정값은 사라집니다.
+- 각 측정값에는 센서가 실제로 측정한 정확한 시간이 아니라 알림이 나타난 시간이 붙습니다.
+- 40 - 405 mg/dL(2.2 - 22.5 mmol/L) 사이의 값만 읽습니다. "LOW"와 "HIGH"는 읽지 않습니다.
 
-### Set up the Dexcom app
+### Dexcom 앱 설정
 
--   Keep the Dexcom app installed and connected to the transmitter.
--   Make sure the Dexcom app shows the current glucose value in its notification. Dexcom 앱의 알림은 계속 보여야 합니다: 알림을 무음으로 하거나 숨기지 마십시오.
--   Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+-   Dexcom 앱을 설치된 상태로 두고 트랜스미터에 연결된 상태로 유지하십시오.
+-   Dexcom 앱의 알림에 현재 혈당 값이 표시되는지 확인하십시오. Dexcom 앱의 알림은 계속 보여야 합니다: 알림을 무음으로 하거나 숨기지 마십시오.
+-   Dexcom 앱에서 **AAPS**와 같은 혈당 단위(mg/dL 또는 mmol/L)를 사용하십시오. 그렇지 않으면 **AAPS**가 값을 읽을 수 없습니다.
 
 ### AAPS 설정
 
--   Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+-   [**구성 → 혈당 출처**](#Config-Builder-bg-source)에서 **알림 읽기**를 선택하고 전환을 확인하십시오.
 
-    ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+    ![혈당 출처: 알림 읽기 선택됨](../images/NotificationReader_BgSource.png)
 
--   Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+-   메인 화면으로 돌아오면 **AAPS**에 **권한 필요**가 표시됩니다. **알림 접근** 옆의 **허용**을 누르십시오.
 
-    ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+    ![권한 필요: 알림 접근](../images/NotificationReader_Permissions.png)
 
--   Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+-   Android가 알림 액세스 목록을 엽니다(이름은 Android 버전에 따라 다릅니다. 예: *Notification read, reply & control*). **AAPS**를 선택하고 **Allow notification access**(알림 액세스 허용)를 켠 다음 **Allow**(허용)로 확인하십시오.
 
-    ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+    ![Android가 AAPS에 알림 액세스를 허용할지 묻습니다](../images/NotificationReader_AllowDialog.png)
 
-    Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+    Android는 **AAPS**가 모든 알림을 읽을 수 있다고 경고합니다. **AAPS**는 지원되는 CGM 앱의 알림만 읽고 다른 알림은 모두 무시합니다.
 
-    ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+    ![AAPS에 알림 액세스가 허용됨](../images/NotificationReader_AccessOn.png)
 
--   If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. 그런 다음 알림 액세스 화면으로 돌아가서 허용하십시오.
--   Readings appear in **AAPS** when the Dexcom app shows a new value.
+-   **Allow notification access**(알림 액세스 허용)가 회색으로 표시되면(*Controlled by Restricted Setting*), **AAPS**가 Play 스토어에서 설치되지 않았기 때문에 Android가 이를 막고 있는 것입니다. **AAPS** 앱 정보를 여십시오(**AAPS** 아이콘을 길게 누름 > **App info**(앱 정보)). 오른쪽 위의 점 세 개 메뉴를 누르고 **Allow restricted settings**(제한된 설정 허용)를 선택하십시오. 그런 다음 알림 액세스 화면으로 돌아가서 허용하십시오.
+-   Dexcom 앱에 새 값이 표시되면 **AAPS**에 측정값이 나타납니다.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Dexcom 앱 알림에 혈당 숫자가 두 개 이상 있거나 하나도 없으면 **AAPS**는 그 알림을 건너뜁니다.
 ```
 
 
