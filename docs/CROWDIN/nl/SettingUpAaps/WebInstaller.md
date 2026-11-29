@@ -88,7 +88,7 @@ Werk je een bestaande **AAPS** bij? Alle instellingen en geschiedenis blijven be
 
 <div class="aapsi-box aapsi-success" id="aapsi-result-success" hidden>
 
-**AAPS is geïnstalleerd.** Je kunt de telefoon loskoppelen. Was dit je eerste installatie? Ga dan verder met de [Setup Wizard](SetupWizard.md).
+**AAPS is geïnstalleerd.** Je kunt de telefoon loskoppelen. Was dit je eerste installatie? Ga dan verder met de [Installatiewizard](SetupWizard.md).
 
 </div>
 
