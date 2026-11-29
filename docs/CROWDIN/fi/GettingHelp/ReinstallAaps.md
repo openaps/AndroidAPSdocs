@@ -87,7 +87,7 @@ Anna **AAPS**:n olla käynnissä, kunnes synkronointi on valmis.
 
 Napauta puhelimesi kohdassa **Asetukset** > **Sovellukset** > **AAPS** **Poista asennus** ja vahvista valitsemalla **OK**.
 
-![AAPS:n sovellustiedot ja Uninstall-painike](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
+![AAPS:n sovelluksen tiedot ja Poista asennus -painike](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
 
 (reinstall-aaps-install)=
 ### 6. Asenna ja käynnistä uusi AAPS
