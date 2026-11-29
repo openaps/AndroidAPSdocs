@@ -15,51 +15,51 @@
 :local: true
 ```
 
-## Hardware and software requirements
+## דרישות חומרה ותוכנה
 
-- **Pod Communication Device**
+- **התקן תקשורת עם הפוד**
 
-> Component that bridges communication from your AAPS enabled phone to Eros generation pods.
+> רכיב המגשר על התקשורת בין הטלפון שלכם שבו פועל AAPS לבין פודים מדור Eros.
 > 
-> > - ![OrangeLink](../images/omnipod/OrangeLink.png)  [OrangeLink Website](https://getrileylink.org/product/orangelink)
+> > - ![OrangeLink](../images/omnipod/OrangeLink.png)  [אתר OrangeLink](https://getrileylink.org/product/orangelink)
 > > - ![RileyLink](../images/omnipod/RileyLink.png) [RileyLink בתדר 433MHz](https://getrileylink.org/product/rileylink433)
-> > - ![EmaLink](../images/omnipod/EmaLink.png)  [Emalink Website](https://github.com/sks01/EmaLink) - [Contact Info](mailto:getemalink@gmail.com)
-> > - ![DiaLink](../images/omnipod/DiaLink.png)  DiaLink - [Contact Info](mailto:Boshetyn@ukr.net)
-> > - ![LoopLink](../images/omnipod/LoopLink.png)  [LoopLink Website](https://www.getlooplink.org/) - [Contact Info](https://jameswedding.substack.com/) - Untested
+> > - ![EmaLink](../images/omnipod/EmaLink.png)  [אתר Emalink](https://github.com/sks01/EmaLink) - [פרטי קשר](mailto:getemalink@gmail.com)
+> > - ![DiaLink](../images/omnipod/DiaLink.png)  DiaLink - [פרטי קשר](mailto:Boshetyn@ukr.net)
+> > - ![LoopLink](../images/omnipod/LoopLink.png)  [אתר LoopLink](https://www.getlooplink.org/) - [פרטי קשר](https://jameswedding.substack.com/) - לא נבדק
 
-- ![Android_phone](../images/omnipod/Android_phone.png)  **Mobile Phone Device**
+- ![Android_phone](../images/omnipod/Android_phone.png)  **טלפון נייד**
 
-> Component that will operate AAPS and send control commands to the Pod communication device.
+> רכיב שיפעיל את AAPS וישלח פקודות בקרה להתקן התקשורת עם הפוד.
 > 
 > > - [טלפון Android](#Phones-list-of-tested-phones) נתמך, שבו מוגדרים **AAPS** והרכיבים הקשורים אליו.
 
-- ![Omnipod_Pod](../images/omnipod/Omnipod_Pod.png)  **Insulin Delivery Device**
+- ![Omnipod_Pod](../images/omnipod/Omnipod_Pod.png)  **התקן למתן אינסולין**
 
 > רכיב שיפרש פקודות שהתקבלו מהתקן התקשורת עם הפוד ושמקורן בטלפון שלכם שבו פועל AAPS.
 > 
-> > - A new Omnipod pod (Eros generation - **NOT DASH**)
+> > - פוד Omnipod חדש (מדור Eros - **לא DASH**)
 
 ההוראות האלה מניחות שאתם מתחילים עם פוד חדש. אם זה לא המצב, יש להמתין בסבלנות ולהתחיל את התהליך בהחלפת הפוד הבאה.
 
 בדף זה, **RileyLink** פירושו כל אחד מהתקני התקשורת עם הפוד שמופיעים למעלה.
 
-## Before you begin
+## לפני שמתחילים
 
-**SAFETY FIRST** - do not attempt this process in an environment where you cannot recover from an error (extra pods, insulin, charged RileyLink, and phone devices are must-haves).
+**בטיחות קודמת לכול** - אל תנסו לבצע את התהליך בסביבה שבה אין לכם אפשרות להתאושש משגיאה (חובה שיהיו פודים נוספים, אינסולין, RileyLink טעון וטלפונים טעונים).
 
-**Your Omnipod PDM will no longer work after the AAPS Omnipod driver activates your pod**. Previously you used your Omnipod PDM to send commands to your Omnipod Eros pod. An Omnipod Eros pod only allows a single device to send communication to it. The device that successfully activates the pod is the only device allowed to communicate with it from that point forward. This means that once you activate an Omnipod Eros pod with your RileyLink through the AAPS Omnipod driver, **you will no longer be able to use your PDM with your pod**. The AAPS Omnipod driver with the RileyLink is now your acting PDM. *אין פירוש הדבר שעליכם לזרוק את ה-PDM שלכם. מומלץ לשמור אותו כגיבוי ולמקרי חירום שבהם AAPS אינו פועל כראוי.*
+**ה-Omnipod PDM שלכם לא יעבוד עוד עם הפוד לאחר שמנהל ההתקן של Omnipod ב-AAPS יפעיל אותו**. בעבר השתמשתם ב-Omnipod PDM כדי לשלוח פקודות לפוד Omnipod Eros שלכם. פוד Omnipod Eros מאפשר רק להתקן יחיד לשלוח אליו תקשורת. ההתקן שמפעיל את הפוד בהצלחה הוא ההתקן היחיד שמורשה לתקשר איתו מאותו רגע ואילך. משמעות הדבר היא שברגע שתפעילו פוד Omnipod Eros באמצעות RileyLink דרך מנהל ההתקן של Omnipod ב-AAPS, **לא תוכלו עוד להשתמש ב-PDM עם הפוד שלכם**. מנהל ההתקן של Omnipod ב-AAPS יחד עם RileyLink משמש כעת כ-PDM שלכם. *אין פירוש הדבר שעליכם לזרוק את ה-PDM שלכם. מומלץ לשמור אותו כגיבוי ולמקרי חירום שבהם AAPS אינו פועל כראוי.*
 
 **רק RileyLink אחד יכול לתקשר עם פוד בכל רגע נתון.** **AAPS** זוכר RileyLink מצומד אחד. אם מצמדים RileyLink אחר, הוא מחליף את הקודם.
 
-**Your pod will not shut off when the RileyLink is out of range.** When your RileyLink is out of range or the signal is blocked from communicating with the active pod, your pod will continue to deliver basal insulin. Upon activating a pod, the basal profile defined in AAPS will be programmed into the new pod. Should you lose contact with the pod, it will revert to this basal profile. You will not be able to issue new commands until the RileyLink comes back in range and re-establishes the connection.
+**הפוד שלכם לא יכבה כאשר RileyLink נמצא מחוץ לטווח.** כאשר RileyLink נמצא מחוץ לטווח או שהאות חסום ואינו יכול לתקשר עם הפוד הפעיל, הפוד ימשיך לתת אינסולין בזאלי. בעת הפעלת פוד, הפרופיל הבזאלי שהוגדר ב-AAPS יתוכנת בפוד החדש. אם הקשר עם הפוד יאבד, הוא יחזור לפרופיל בזאלי זה. לא תוכלו לשלוח פקודות חדשות עד ש-RileyLink יחזור לטווח ויחדש את החיבור.
 
 **פרופילי קצב בזאלי במרווחים של 30 דקות אינם נתמכים ב-AAPS.** אם אתם חדשים ב-AAPS ומגדירים את פרופיל הקצב הבזאלי בפעם הראשונה, שימו לב שקצבים בזאליים המתחילים בחצי השעה אינם נתמכים, ותצטרכו להתאים את הפרופיל כך שהמינונים יתחילו בשעה עגולה. לדוגמה, אם יש לכם קצב בזאלי של 1.1 יחידות שמתחיל ב-09:30 ונמשך 2 שעות עד 11:30, הוא לא יעבוד.  תצטרכו לעדכן את הקצב הבזאלי הזה של 1.1 יחידות לטווח השעות 9:00-11:00 או 10:00-12:00.  אף שחומרת Omnipod עצמה תומכת בפרופיל קצב בזאלי במרווחים של 30 דקות, האלגוריתמים של AAPS אינם יכולים כרגע להביא אותם בחשבון.
 
-## Enabling the Omnipod Driver in AAPS
+## הפעלת מנהל ההתקן של Omnipod ב-AAPS
 
-You can enable the Omnipod driver in AAPS in **two ways**:
+ניתן להפעיל את מנהל ההתקן של Omnipod ב-AAPS **בשתי דרכים**:
 
-### Option 1: The Setup Wizard
+### אפשרות 1: אשף ההגדרה
 
 אחרי התקנה של גרסה חדשה של AAPS, **אשף ההתקנה** מתחיל אוטומטית. אם כבר ייצאתם את ההגדרות מהתקנה קודמת, ניתן לייבא אותן באשף. בהתקנה חדשה, יש להמשיך לפי ההוראות שלהלן.
 
@@ -69,7 +69,7 @@ You can enable the Omnipod driver in AAPS in **two ways**:
 
 אשף ההתקנה לא מצמד את ה-RileyLink. בסיום האשף, יש לפתוח את מסך המשאבה Omnipod ולצמד את ה-RileyLink כפי שמתואר ב[סעיף הגדרת RileyLink](#OmnipodEros-rileylink-setup).
 
-**OR**
+**או**
 
 ### אפשרות 2: מסך הגדרות התצורה
 
@@ -87,7 +87,7 @@ You can enable the Omnipod driver in AAPS in **two ways**:
 
 ![מסך המשאבה Omnipod לפני הצימוד](../images/v4/Pumps/omnipod_pump_screen.png)
 
-### Verification of Omnipod Driver Selection
+### אימות בחירת מנהל ההתקן של Omnipod
 
 כדי לבדוק שהפעלתם את מנהל ההתקן של Omnipod, יש לפתוח את **ניהול** > **משאבה** מהמסך הראשי. אמור להופיע מסך המשאבה **Omnipod Eros** שמוצג למעלה. אם עדיין לא צימדתם RileyLink, השדה **מצב ריילילינק** מציג **לא התחיל** והשדה **סטטוס הפוד** מציג **אין פוד פעיל**.
 
@@ -95,7 +95,7 @@ You can enable the Omnipod driver in AAPS in **two ways**:
 
 כל הפעולות של הפוד ושל RileyLink הן לחצנים ב[מסך המשאבה Omnipod](#OmnipodEros-omnipod-pod-tab) (**ניהול** > **משאבה**). חלק מהלחצנים מוצגים רק במצבים מסוימים, למשל כאשר יש פוד פעיל.
 
-> ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png) Refresh Pod connectivity and status
+> ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png) רענון מצב החיבור והסטטוס של הפוד
 > 
 > ![pod_management](../images/omnipod/ICONS/omnipod_overview_pod_management.png) ניהול הפוד (הפעלה, השבתה, השמעת צפצוף ניסיון, סטטיסטיקת RileyLink והיסטוריית הפוד)
 
@@ -106,11 +106,11 @@ You can enable the Omnipod driver in AAPS in **two ways**:
 
 (OmnipodEros-rileylink-setup)=
 
-### RileyLink Setup
+### הגדרת RileyLink
 
 אם כבר צימדתם את ה-RileyLink, יש להמשיך ל[סעיף הפעלת פוד](#OmnipodEros-activating-a-pod) שלהלן.
 
-*הערה: סימן חזותי טוב לכך שה-RileyLink אינו מחובר הוא שלחצני הטיפול (סרגל ההפעלה המהירה, QuickLaunch) במסך הראשי חסרים. This will also occur for about the first 30 seconds after AAPS starts, as it is actively connecting to the RileyLink.*
+*הערה: סימן חזותי טוב לכך שה-RileyLink אינו מחובר הוא שלחצני הטיפול (סרגל ההפעלה המהירה, QuickLaunch) במסך הראשי חסרים. זה יקרה גם במשך כ-30 השניות הראשונות לאחר הפעלת AAPS, בזמן שהוא מתחבר ל-RileyLink.*
 
 1. יש לוודא שה-RileyLink טעון במלואו ומופעל.
 
@@ -149,7 +149,7 @@ You can enable the Omnipod driver in AAPS in **two ways**:
 
 לפני שמפעילים פוד, יש לוודא שה-RileyLink מצומד ושהשדה **מצב ריילילינק** מציג **מחובר**. הלחצן **הפעלת פוד** נשאר מושבת עד שה-RileyLink מוכן.
 
-*REMINDER: Pod communication occurs at limited ranges for pod activation pairing due to security safety measures. Before pairing the Pod's radio signal is weaker, however after it has been paired it will operate at full signal power. במהלך הפעולות האלה, יש לוודא שהפוד* [קרוב](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) *(במרחק של כ-30 ס"מ או פחות) ל-RileyLink, אבל לא מעליו ולא צמוד אליו.*
+*תזכורת: במהלך הצימוד לצורך הפעלת הפוד, התקשורת איתו מתבצעת בטווח מוגבל בשל אמצעי אבטחה ובטיחות. לפני הצימוד, אות הרדיו של הפוד חלש יותר, אך לאחר הצימוד הוא יפעל בעוצמת אות מלאה. במהלך הפעולות האלה, יש לוודא שהפוד* [קרוב](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) *(במרחק של כ-30 ס"מ או פחות) ל-RileyLink, אבל לא מעליו ולא צמוד אליו.*
 
 01. יש לפתוח את מסך המשאבה Omnipod (**ניהול** > **משאבה**) וללחוץ על **הפעלת פוד**.
 
@@ -162,7 +162,7 @@ You can enable the Omnipod driver in AAPS in **two ways**:
     >     צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **הפעלת פוד** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
     > ```
 
-02. מסך **מילוי פוד** מוצג. יש למלא פוד חדש באינסולין שיספיק ל-3 ימים ולהקשיב לשני צפצופים. הם מציינים שהוכנסה הכמות המינימלית של 80 יחידות. יש לרוקן את מזרק המילוי לגמרי, גם לאחר שמיעת שני הצפצופים. When calculating the total amount of insulin you need for 3 days, please take into account that priming the pod will use 12 to 15 units. אין להסיר עדיין את מכסה המחט של הפוד.
+02. מסך **מילוי פוד** מוצג. יש למלא פוד חדש באינסולין שיספיק ל-3 ימים ולהקשיב לשני צפצופים. הם מציינים שהוכנסה הכמות המינימלית של 80 יחידות. יש לרוקן את מזרק המילוי לגמרי, גם לאחר שמיעת שני הצפצופים. בעת חישוב כמות האינסולין הכוללת הדרושה לכם ל-3 ימים, הביאו בחשבון שתיחול הפוד יצרוך 12 עד 15 יחידות. אין להסיר עדיין את מכסה המחט של הפוד.
 
     > ![Activate_Pod_3](../images/omnipod/Activate_Pod_3.png)
     > 
@@ -230,9 +230,9 @@ You can enable the Omnipod driver in AAPS in **two ways**:
 
 ### Deactivating a Pod
 
-Under normal circumstances, the life of a pod should run for three days (72 hours) and an additional 8 hours after the pod expiration warning for a total of 80 hours of pod usage.
+בנסיבות רגילות, פוד אמור לפעול במשך שלושה ימים (72 שעות), ועוד 8 שעות לאחר אזהרת סיום חיי הפוד, ובסך הכול 80 שעות שימוש בפוד.
 
-To deactivate a pod (either from expiration or from a pod failure):
+להשבתת פוד (עקב סיום תוקף או תקלה בפוד):
 
 1. יש לפתוח את מסך המשאבה Omnipod (**ניהול** > **משאבה**) וללחוץ על **השבתת פוד**.
 
@@ -283,9 +283,9 @@ To deactivate a pod (either from expiration or from a pod failure):
 
 *הערה - אם לא מוצג לחצן **השהיה***, הוא מוסתר כברירת מחדל. יש להפעיל את **הצגת לחצן "השהיית מתן אינסולין" במסך המשאבה** ב[הגדרות Omnipod](#OmnipodEros-omnipod-settings), בסעיף **אחר**.
 
-#### Suspending Insulin Delivery
+#### השהיית מתן אינסולין
 
-Use this command to put the active pod into a suspended state. In this suspended state, the pod will no longer deliver any insulin. This command mimics the suspend function that the original Omnipod PDM issues to an active pod.
+השתמשו בפקודה זו כדי להעביר את הפוד הפעיל למצב מושהה. במצב מושהה זה, הפוד לא ייתן עוד אינסולין כלל. פקודה זו מחקה את פונקציית ההשהיה שה-Omnipod PDM המקורי שולח לפוד פעיל.
 
 1. יש לפתוח את מסך המשאבה Omnipod (**ניהול** > **משאבה**) וללחוץ על **השהיה**. פקודת ההשהיה נשלחת דרך ה-RileyLink לפוד הפעיל.
 
@@ -304,9 +304,9 @@ Use this command to put the active pod into a suspended state. In this suspended
 
 אם הפקודה נכשלת, מופיע חלון **אזהרה** עם ההודעה "השהיית ההזרקה נכשלה" והסיבה. יש לבדוק את החיבור ל-RileyLink ולנסות שוב.
 
-#### Resuming Insulin Delivery
+#### חידוש מתן אינסולין
 
-Use this command to instruct the active, currently suspended pod to resume insulin delivery. לאחר עיבוד הפקודה, מתן האינסולין יחודש לפי הקצב הבזאלי הנוכחי בהתאם להגדרתו בפרופיל. הפוד יקבל שוב פקודות עבור בולוס, קצב בזאלי זמני ו-SMB.
+השתמשו בפקודה זו כדי להורות לפוד הפעיל, שמושהה כעת, לחדש את מתן האינסולין. לאחר עיבוד הפקודה, מתן האינסולין יחודש לפי הקצב הבזאלי הנוכחי בהתאם להגדרתו בפרופיל. הפוד יקבל שוב פקודות עבור בולוס, קצב בזאלי זמני ו-SMB.
 
 1. יש לפתוח את מסך המשאבה Omnipod ולבדוק שהשדה **סטטוס הפוד** מציג **מושהה**. יש ללחוץ על **חידוש הזרקה**.
 
@@ -325,11 +325,11 @@ Use this command to instruct the active, currently suspended pod to resume insul
 
 אם הפקודה נכשלת, מופיע חלון **אזהרה** עם ההודעה "חידוש ההזרקה נכשל" והסיבה. יש לבדוק את החיבור ל-RileyLink ולנסות שוב.
 
-### Silencing Pod Alerts
+### השתקת התראות הפוד
 
 *הערה - הלחצן **השתקת התראות** מוצג במסך המשאבה Omnipod רק כאשר יש לפוד התראה פעילה (למשל התראת תפוגת הפוד או התראת מכל נמוך), ורק אם האפשרות **השתקה אוטומטית של התראות פוד** כבויה.*
 
-התהליך שלהלן מראה כיצד להשתיק צפצופי פוד שמתחילים כאשר הפוד מגיע לזמן האזהרה לפני שתוקפו פג. זמן האזהרה הזה נקבע בהגדרה **התראה שעות לפני כיבוי הפוד (80 שעות)** שבהגדרות **התראות** של Omnipod. The maximum life of a pod is 80 hours (3 days 8 hours), however Insulet recommends not exceeding the 72 hour (3 days) limit.
+התהליך שלהלן מראה כיצד להשתיק צפצופי פוד שמתחילים כאשר הפוד מגיע לזמן האזהרה לפני שתוקפו פג. זמן האזהרה הזה נקבע בהגדרה **התראה שעות לפני כיבוי הפוד (80 שעות)** שבהגדרות **התראות** של Omnipod. אורך החיים המרבי של פוד הוא 80 שעות (3 ימים ו-8 שעות), אך Insulet ממליצה שלא לחרוג מהמגבלה של 72 שעות (3 ימים).
 
 *הערה - אם הפעלתם את **השתקה אוטומטית של התראות פוד** בהגדרות **התראות** של Omnipod, **AAPS** משתיק את ההתראה אוטומטית בתקשורת הבאה עם הפוד, ואין צורך לעשות זאת ידנית.*
 
@@ -371,11 +371,11 @@ Use this command to instruct the active, currently suspended pod to resume insul
 
 (OmnipodEros-view-pod-history)=
 
-### View Pod History
+### צפייה בהיסטוריית הפוד
 
-פרק זה מתאר כיצד לבדוק את היסטוריית הפוד הפעיל ולסנן אותה לפי קטגוריות פעולה שונות. The pod history tool allows you to view the actions and results committed to your currently active pod during its three day (72 - 80 hours) life.
+פרק זה מתאר כיצד לבדוק את היסטוריית הפוד הפעיל ולסנן אותה לפי קטגוריות פעולה שונות. כלי היסטוריית הפוד מאפשר לצפות בפעולות ובתוצאות שנרשמו עבור הפוד הפעיל הנוכחי שלכם במהלך שלושת ימי חייו (72 - 80 שעות).
 
-This feature is useful for verifying boluses, TBRs, basal changes that were given but you may be unsure if they completed. שאר הקטגוריות שימושיות באופן כללי לפתרון תקלות ולקביעת סדר האירועים שהתרחשו לפני כשל.
+תכונה זו שימושית לבדיקת בולוסים, בזאליים זמניים (TBRs) ושינויים בזאליים שניתנו אך אינכם בטוחים שהושלמו. שאר הקטגוריות שימושיות באופן כללי לפתרון תקלות ולקביעת סדר האירועים שהתרחשו לפני כשל.
 
 *הערה:* פקודות **לא וודאי** יופיעו בהיסטוריית הפוד, אך בשל טבען לא ניתן להבטיח את דיוקן.
 
@@ -399,13 +399,13 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
    >    צילום המסך השני הוא מגרסה קודמת של **AAPS**, וייתכן שהוא נראה אחרת ב-**AAPS** 4.
    > ```
 
-### View RileyLink Settings and History
+### צפייה בהגדרות ובהיסטוריית RileyLink
 
 המסך **סטטיסטיקת ריילילינק** מציג את ההגדרות של ה-RileyLink ושל הפוד הפעיל, ואת היסטוריית התקשורת של שניהם. יש בו שתי לשוניות: **הגדרות** ו**היסטוריה**.
 
 הלחצן **סטטיסטיקת ריילילינק** מוסתר כברירת מחדל. כדי להציג אותו במסך המשאבה Omnipod, יש להפעיל את **הצגת לחצן "סטטיסטיקת ריילילינק" בתפריט ניהול פוד** ב[הגדרות Omnipod](#OmnipodEros-omnipod-settings), בסעיף **אחר**.
 
-#### Manually Re-establish Pod Communication Device Bluetooth Communication
+#### חידוש ידני של תקשורת Bluetooth עם התקן התקשורת של הפוד
 
 אם התקן התקשורת עם הפוד היה מחוץ לטווח ה-Bluetooth של הטלפון במשך זמן מה, ייתכן שהשדה **מצב ריילילינק** במסך המשאבה Omnipod יציג **ריילילינק בלתי נגיש**. בדרך כלל **AAPS** מתחבר מחדש בעצמו כשההתקן חוזר לטווח. אם זה לא קורה:
 
@@ -413,11 +413,11 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 
 2. במסך המשאבה Omnipod, יש ללחוץ על **איפוס RileyLink**. הודעה מאשרת **תצורת RileyLink אופסה**. ראו את [הערות על איפוס RileyLink](#OmnipodEros-reset-rileylink-config-notes) שלהלן.
 
-3. If the **Bluetooth connection** does not re-establish, try manually turning **off** and then back **on** the Bluetooth function on your phone.
+3. אם **חיבור ה-Bluetooth** אינו מתחדש, נסו **לכבות** ידנית את פונקציית ה-Bluetooth בטלפון ואז **להפעיל** אותה מחדש.
 
 4. אם עדיין אין חיבור מחדש, יש ללחוץ על **צימוד RileyLink** ולבחור שוב את ה-RileyLink.
 
-5. אחרי חיבור מחדש מוצלח, השדה **מצב ריילילינק** מציג **מחובר**. ניתן לבדוק גם את **מצב החיבור** בלשונית **הגדרות** של המסך **סטטיסטיקת ריילילינק**. Congratulations, you have now reconnected your configured pod communication device to AAPS!
+5. אחרי חיבור מחדש מוצלח, השדה **מצב ריילילינק** מציג **מחובר**. ניתן לבדוק גם את **מצב החיבור** בלשונית **הגדרות** של המסך **סטטיסטיקת ריילילינק**. ברכות, חיברתם כעת מחדש ל-AAPS את התקן התקשורת עם הפוד שהגדרתם!
 
 ![RileyLink_Bluetooth_Reset_1](../images/omnipod/RileyLink_Bluetooth_Reset_1.png) ![RileyLink_Bluetooth_Reset_2](../images/omnipod/RileyLink_Bluetooth_Reset_2.png)
 
@@ -432,7 +432,7 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 מתחברים מחדש עם **איפוס RileyLink** או **צימוד RileyLink** במסך המשאבה Omnipod, במקום לחצן הרענון במסך RileyLink Settings.
 ```
 
-#### Pod Communication Device and Active Pod Settings
+#### הגדרות התקן התקשורת עם הפוד והפוד הפעיל
 
 המסך הזה מציג מידע ומצב גם על התקן התקשורת עם הפוד שמצומד כעת וגם על פוד Omnipod Eros הפעיל. המידע מתרענן אוטומטית.
 
@@ -467,7 +467,7 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 > - **קשר אחרון עם המכשיר:** התאריך והשעה של הקשר האחרון בין הפוד לבין התקן התקשורת שלו.
 
 (omnipod-eros-rileylink-and-active-pod-history)=
-#### RileyLink and Active Pod History
+#### היסטוריית RileyLink והפוד הפעיל
 
 הלשונית הזו מציגה, מהחדש לישן, כל מצב או פעולה של ה-RileyLink או של הפוד המחובר כעת. ההיסטוריה זמינה רק עבור הפוד הפעיל הנוכחי. אחרי החלפת פוד, ההיסטוריה הזו נמחקת, ורק אירועים של הפוד החדש שהופעל נרשמים ומוצגים.
 
@@ -547,18 +547,18 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 
 - **קצב בזאלי זמני:** מוצג רק בזמן שפועל בזאלי זמני. מוצג בתבנית הבאה:
 
-- Units / hour @ time TBR was issued (minutes run / total minutes TBR will be run)
+- יחידות / שעה @ שעת שליחת הבזאלי הזמני (TBR) (דקות שכבר פעל / סך הדקות שבהן יפעל TBR)
 - *לדוגמה:* 0.00U/h @18:25 ( 90/120 דקות)
 
 - **מכל:** מציג **נותרו יותר מ-50 U** כאשר נותרו במכל יותר מ-50 יחידות. מתחת לערך זה מוצג מספר היחידות המשוער. הטקסט הופך לאדום מתחת לסף המכל הנמוך שהוגדר ב[הגדרות ההתראות](#OmnipodEros-omnipod-settings).
 
-- **סה"כ שהוזרק:** מציג את סך יחידות האינסולין שניתנו מהמכל. *Note this is an approximation as priming and filling the pod is not an exact process.*
+- **סה"כ שהוזרק:** מציג את סך יחידות האינסולין שניתנו מהמכל. *שימו לב שזהו אומדן, מכיוון שתיחול הפוד ומילויו אינם תהליך מדויק.*
 
-- **התראות פוד פעילות:** מיועד להתראות שפועלות כעת בפוד הפעיל. Normally used when pod expiration is past 72 hours and native pod beep alerts are running.
+- **התראות פוד פעילות:** מיועד להתראות שפועלות כעת בפוד הפעיל. משמש בדרך כלל לאחר שחלפו 72 שעות מחיי הפוד והתראות הצפצוף המובנות בו פועלות.
 
-- **שגיאות:** מציג את השגיאה האחרונה שהתרחשה (מוצגת באדום). Review the [Pod history](#OmnipodEros-view-pod-history), [RileyLink history](#omnipod-eros-rileylink-and-active-pod-history) and log files for past errors and more detailed information.
+- **שגיאות:** מציג את השגיאה האחרונה שהתרחשה (מוצגת באדום). עיינו ב[היסטוריית הפוד](#OmnipodEros-view-pod-history), ב[היסטוריית RileyLink](#omnipod-eros-rileylink-and-active-pod-history) ובקובצי היומן כדי לראות שגיאות קודמות ומידע מפורט יותר.
 
-### Buttons
+### לחצנים
 
 הלחצנים בתחתית מסך המשאבה משתנים לפי המצב. לחצנים שאי אפשר להשתמש בהם כרגע מוצגים באפור, למשל כאשר ה-RileyLink אינו מחובר.
 
@@ -629,7 +629,7 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 
 - **השבתת פוד:** משבית את הפוד הפעיל כעת. מוצג מרגע שהפוד מצומד, גם כאשר ההפעלה נעצרה באמצע (למשל, כי הפוד נכשל במהלך ההפעלה). הלחצן זמין רק כאשר ה-RileyLink מחובר. **AAPS** מבקש אישור לפני שהוא משבית את הפוד.
 
-- Use this command to deactivate a screaming pod (error 49).
+- השתמשו בפקודה זו כדי להשבית פוד שמשמיע אזעקה חזקה (שגיאה 49).
 - אם ההשבתה נכשלת, אשף ההשבתה מציע את האפשרות **השלכת הפוד**.
 
   ![deactivate_pod](../images/omnipod/ICONS/omnipod_overview_pod_management_deactivate_pod.png)
@@ -688,9 +688,9 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 
 - **השלכת הפוד:** מוחק את נתוני המצב של פוד שאינו מגיב, אחרי אישור. מוצג רק כאשר פוד הופעל אך לא צומד במלואו, כי השבתה תקינה כבר אינה אפשרית:
 
-- A **pod is not fully paired** and thus ignores deactivate commands.
+- **הפוד אינו מצומד במלואו** ולכן מתעלם מפקודות השבתה.
 - **הפוד נתקע** באמצע תהליך הצימוד, בין שלבים.
-- A **pod simply does not pair at all.**
+- **הפוד פשוט אינו מצומד כלל.**
   > 
   > אחרי השלכת הפוד, **AAPS** כבר לא יכול לתקשר איתו. יש להסיר את הפוד מהגוף.
 
@@ -705,14 +705,14 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 
 #### *הערות על איפוס RileyLink*
 
-- The primary usage of this feature is when the currently active pod communication device is not responding and communication is in a stuck state.
+- השימוש העיקרי בתכונה זו הוא כאשר התקן התקשורת הפעיל כעת עם הפוד אינו מגיב והתקשורת תקועה.
 - אם התקן התקשורת עם הפוד כובה והופעל שוב, יש ללחוץ על **איפוס RileyLink** כדי שפרמטרי התקשורת האלה יוגדרו בו מחדש.
-- If this is NOT done then AAPS will need to be restarted after the pod communication device is power cycled.
+- אם פעולה זו לא תבוצע, יהיה צורך להפעיל מחדש את AAPS לאחר כיבוי והפעלה מחדש של התקן התקשורת עם הפוד.
 - **אין צורך** ללחוץ על הלחצן הזה כשעוברים בין התקני תקשורת שונים עם הפוד.
 
 (OmnipodEros-omnipod-settings)=
 
-## Omnipod Settings
+## הגדרות Omnipod
 
 כדי לפתוח את ההגדרות של מנהל ההתקן של Omnipod, יש:
 
@@ -730,7 +730,7 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 
 ![ההגדרות של מנהל ההתקן של Omnipod](../images/v4/Pumps/omnipod_settings.png)
 
-*NOTE: An asterisk (\*) denotes the default for a setting is enabled.*
+*הערה: כוכבית (\*) מציינת שההגדרה מופעלת כברירת מחדל.*
 
 ### RileyLink
 
@@ -738,18 +738,18 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 
 - **שימוש בסריקה:** סורק לפני ההתחברות ל-OrangeLink. זה יכול לשפר את החיבורים. אפשר להשתמש בזה גם עם תחליפים אחרים של RileyLink, אם צריך.
 
-- **הצגת רמת הסוללה המדווחת על ידי OrangeLink/EmaLink/DiaLink:** מדווח על רמת הסוללה בפועל של OrangeLink/EmaLink/DiaLink. It is **strongly recommended** that all OrangeLink/EmaLink/DiaLink users enable this setting.
+- **הצגת רמת הסוללה המדווחת על ידי OrangeLink/EmaLink/DiaLink:** מדווח על רמת הסוללה בפועל של OrangeLink/EmaLink/DiaLink. **מומלץ מאוד** לכל משתמשי OrangeLink/EmaLink/DiaLink להפעיל הגדרה זו.
 
-- DOES NOT work with the original RileyLink.
-- May not work with RileyLink alternatives.
-- Enabled - Reports the current battery level for supported pod communication devices.
-- Disabled - Reports a value of n/a.
+- אינו פועל עם RileyLink המקורי.
+- ייתכן שלא יפעל עם חלופות ל-RileyLink.
+- מופעל - מדווח על רמת הסוללה הנוכחית של התקני תקשורת נתמכים עם הפוד.
+- מושבת - מדווח על הערך n/a.
 
 - **רישום החלפת סוללה בפעולות:** זמין רק כאשר הגדרת דיווח הסוללה שלמעלה מופעלת. חלק מהתקני התקשורת עם הפוד עובדים עם סוללות רגילות שאפשר להחליף. כשההגדרה הזו מופעלת, אפשר לרשום [רשומת פורטל טיפולים](#aaps-screens-careportal) מסוג **החלפת סוללת משאבה** כדי לתעד את ההחלפה ולאפס את גיל הסוללה.
 
 ### צפצופי אימות
 
-Provides confirmation beeps from the pod for bolus, basal, SMB, and TBR delivery and changes.
+מאפשר צפצופי אישור מהפוד עבור מתן ושינוי של בולוס, בזאלי, SMB ובזאלי זמני (TBR).
 
 - **\*צפצופי בולוס מופעלים:** הפעלה או השבתה של צפצופי אישור בעת מתן בולוס.
 - **צפצופי בזאלי מופעלים:** הפעלת או השבתת צפצופי אישור כאשר נקבע קצב בזאלי חדש, הקצב הבזאלי הפעיל מבוטל או הקצב הבזאלי הנוכחי משתנה.
@@ -758,9 +758,9 @@ Provides confirmation beeps from the pod for bolus, basal, SMB, and TBR delivery
 
 ### Alerts
 
-Provides AAPS alerts and Nightscout announcements for pod expiration, shutdown, low reservoir based on the defined threshold units.
+מספק התראות AAPS והודעות Nightscout על סיום חיי הפוד, כיבוי ומפלס נמוך במכל לפי סף היחידות שהוגדר.
 
-*Note an AAPS notification will ALWAYS be issued for any alert after the initial communication with the pod since the alert was triggered. סגירת ההודעה לא משתיקה את ההתראה, אלא אם האפשרות **השתקה אוטומטית של התראות פוד** מופעלת. כדי להשתיק את ההתראה ידנית, יש לפתוח את מסך המשאבה Omnipod וללחוץ על **השתקת התראות**.*
+*שימו לב שהודעת AAPS תופיע תמיד עבור כל התראה לאחר התקשורת הראשונה עם הפוד מאז שההתראה הופעלה. סגירת ההודעה לא משתיקה את ההתראה, אלא אם האפשרות **השתקה אוטומטית של התראות פוד** מופעלת. כדי להשתיק את ההתראה ידנית, יש לפתוח את מסך המשאבה Omnipod וללחוץ על **השתקת התראות**.*
 
 - **\*תזכורת לתפוגה מופעלת:** כשההגדרה מופעלת, הפוד מצפצף כשמגיע הזמן שמוגדר למטה.
 - **התראה שעות לפני כיבוי הפוד (80 שעות):** כמה שעות לפני כיבוי הפוד (80 שעות לאחר ההפעלה) תופעל תזכורת התפוגה (1 עד 8 שעות, ברירת מחדל 8).
@@ -768,11 +768,11 @@ Provides AAPS alerts and Nightscout announcements for pod expiration, shutdown, 
 - **מספר יחידות:** מספר היחידות שבו תופעל התראת המכל הנמוך של הפוד (5 עד 50, ברירת מחדל 20).
 - **השתקה אוטומטית של התראות פוד:** כשההגדרה מופעלת, עדיין מוצגת הודעה, אבל ההתראה מושתקת אוטומטית בתקשורת הבאה עם הפוד אחרי שההתראה התחילה.
 
-### Notifications
+### הודעות התראה
 
-Provides AAPS notifications and audible phone alerts when it is uncertain if TBR, SMB, or bolus events were successful.
+מספק הודעות AAPS והתראות קוליות בטלפון כשאין ודאות אם בזאלי זמני (TBR), SMB או בולוס הצליחו.
 
-*NOTE: These are notifications only, no audible beep alerts are made.*
+*הערה: אלו הודעות בלבד, ללא התראות צפצוף קוליות.*
 
 - **\*התראת צליל של בזאלי זמני לא ודאי מאופשרת:** הפעילו או השביתו הגדרה זו כדי לקבל התראה קולית והודעה חזותית כאשר AAPS אינו בטוח שבזאלי זמני (TBR) הוגדר בהצלחה.
 - **\*מאופשרת התראת צליל עבור SMB לא ודאי:** הפעילו או השביתו הגדרה זו כדי לקבל התראה קולית והודעה חזותית כאשר AAPS אינו בטוח ש-SMB ניתן בהצלחה.
@@ -780,7 +780,7 @@ Provides AAPS notifications and audible phone alerts when it is uncertain if TBR
 
 ### אחר
 
-Provides advanced settings to assist debugging.
+מספק הגדרות מתקדמות לסיוע בניפוי שגיאות.
 
 - **הצגת לחצן "השהיית מתן אינסולין" במסך המשאבה:** מסתיר או מציג את הלחצן **השהיה** במסך המשאבה Omnipod.
 - **הצגת לחצן "יומן פעימות" בתפריט ניהול פוד:** ההגדרה עדיין מופיעה ברשימה, אבל בגרסה הנוכחית של מסך המשאבה אין לחצן **יומן פעימות**.
@@ -788,7 +788,7 @@ Provides advanced settings to assist debugging.
 - **הצגת לחצן "סטטיסטיקת ריילילינק" בתפריט ניהול פוד:** מסתיר או מציג את הלחצן **סטטיסטיקת ריילילינק** במסך המשאבה Omnipod.
 - **\*זיהוי אזור זמן ושעון קיץ מופעל:** מאפשר לזהות אוטומטית שינויים באזור הזמן, אם משתמשים בטלפון באזור שבו נהוג שעון קיץ.
 
-### Switching or Removing an Active Pod Communication Device (RileyLink)
+### החלפה או הסרה של התקן תקשורת פעיל עם הפוד (RileyLink)
 
 יש הרבה דגמים חלופיים ל-RileyLink המקורי (כמו OrangeLink או EmaLink), ולפעמים צריך כמה התקני תקשורת עם הפוד מאותו סוג או התקן גיבוי, ולכן ייתכן שתצטרכו לעבור להתקן אחר.
 
@@ -830,46 +830,46 @@ Provides advanced settings to assist debugging.
 
 ![לוח המצב המורחב של משאבת פאץ': גיל הצינורית וגיל האינסולין 0h אחרי החלפת פוד, אין שורת סוללת משאבה](../images/omnipod/Actions_Tab.png)
 
-### Levels
+### מפלסים
 
-**Insulin Level**
+**מפלס האינסולין**
 
-Reporting of the amount of insulin in the Omnipod Eros Pod is not exact. הסיבה היא שלא ידוע בדיוק כמה אינסולין הוכנס לפוד, אלא רק שכאשר נשמעים 2 הצפצופים במהלך מילוי הפוד, הוכנסו לפחות 80 יחידות. A Pod can hold a maximum of 200 units. גם התיחול יכול ליצור סטייה, כי הוא אינו תהליך מדויק. With both of these factors, the Omnipod driver has been written to give the best approximation of insulin remaining in the reservoir.
+הדיווח על כמות האינסולין בפוד Omnipod Eros אינו מדויק. הסיבה היא שלא ידוע בדיוק כמה אינסולין הוכנס לפוד, אלא רק שכאשר נשמעים 2 הצפצופים במהלך מילוי הפוד, הוכנסו לפחות 80 יחידות. פוד יכול להכיל לכל היותר 200 יחידות. גם התיחול יכול ליצור סטייה, כי הוא אינו תהליך מדויק. בהתחשב בשני גורמים אלה, מנהל ההתקן של Omnipod נכתב כך שיספק את האומדן הטוב ביותר לכמות האינסולין שנותרה במכל.
 
-> - **Above 50 Units** - Reports a value of 50+U when more than 50 units are currently in the reservoir.
-> - **Below 50 Units** - Reports an approximate calculated value of insulin remaining in the reservoir.
+> - **מעל 50 יחידות** - מדווח על הערך 50+U כשיש כעת במכל יותר מ-50 יחידות.
+> - **מתחת ל-50 יחידות** - מדווח על ערך מחושב משוער של האינסולין שנותר במכל.
 > - **SMS** - מחזירה ערך או 50+U בתגובות של SMS
 > - **Nightscout** - מעלה ל-Nightscout את הערך 50 כאשר יש יותר מ-50 יחידות (גרסה 14.07 ומטה).  גרסאות חדשות יותר ידווחו על ערך של 50+ כאשר מעל 50 יחידות.
 
 **Battery Level**
 
-Battery level reporting is a setting that can be enabled to return the current battery level of pod communication devices, such as the OrangeLink, EmaLink or DiaLink.  The RileyLink hardware is not capable of reporting its battery level.  The battery level is reported after each communication with the pod, so when charging a linear increase may not be observed.  A manual refresh will update the current battery level.  When a supported Pod communication device is disconnected a value of 0% will be reported.
+דיווח על רמת הסוללה הוא הגדרה שניתן להפעיל כדי לקבל את רמת הסוללה הנוכחית של התקני תקשורת עם הפוד, כגון OrangeLink, EmaLink או DiaLink.  חומרת RileyLink אינה מסוגלת לדווח על רמת הסוללה שלה.  רמת הסוללה מדווחת לאחר כל תקשורת עם הפוד, ולכן בזמן טעינה ייתכן שלא תיראה עלייה ליניארית.  A manual refresh will update the current battery level.  כאשר התקן תקשורת נתמך עם הפוד מנותק, ידווח ערך של 0%.
 
-> - **RileyLink hardware is NOT capable of reporting battery level**
+> - **חומרת RileyLink אינה מסוגלת לדווח על רמת הסוללה**
 > - **חובה להפעיל את ההגדרה "הצגת רמת הסוללה המדווחת על ידי OrangeLink/EmaLink/DiaLink" בהגדרות Omnipod כדי לדווח על ערכי רמת הסוללה**
-> - **Battery level reporting ONLY works for OrangeLink, EmaLink and DiaLink Devices**
-> - **Battery Level reporting MAY work for other devices (excluding RileyLink)**
-> - **SMS** - Returns current battery level as a response when an actual level exists, a value of n/a will not be returned
-> - **Nightscout** - Battery level is reported when an actual level exists, a value of n/a will not be reported
+> - **דיווח על רמת הסוללה פועל רק בהתקני OrangeLink, EmaLink ו-DiaLink**
+> - **דיווח על רמת הסוללה עשוי לפעול בהתקנים אחרים (למעט RileyLink)**
+> - **SMS** - מחזיר בתשובה את רמת הסוללה הנוכחית כשקיים ערך בפועל; הערך n/a לא יוחזר
+> - **Nightscout** - רמת הסוללה מדווחת כשקיים ערך בפועל; הערך n/a לא ידווח
 
 (OmnipodEros-troubleshooting)=
 
 ## פתרון תקלות
 
-### Pod Failures
+### תקלות בפוד
 
-Pods fail occasionally due to a variety of issues, including hardware issues with the Pod itself. It is best practice not to call these into Insulet, since AAPS is not an approved use case. A list of fault codes can be found [here](https://github.com/openaps/openomni/wiki/Fault-event-codes) to help determine the cause.
+פודים מתקלקלים מדי פעם עקב מגוון בעיות, לרבות בעיות חומרה בפוד עצמו. מומלץ לא לדווח על מקרים אלה ל-Insulet בטלפון, מכיוון שהשימוש ב-AAPS אינו שימוש מאושר. רשימת קודי תקלות נמצאת [כאן](https://github.com/openaps/openomni/wiki/Fault-event-codes), כדי לסייע בקביעת הסיבה.
 
-### Preventing error 49 pod failures
+### מניעת תקלות פוד עם שגיאה 49
 
-This failure is related to an incorrect pod state for a command or an error during an insulin delivery command. מומלץ להגדיר את הסנכרון עם Nightscout ל*העלאה בלבד*: יש להשאיר כבויות את כל האפשרויות "Receive ... from NS" בהגדרות הסנכרון של לקוח Nightscout (ראו [Nightscout](../SettingUpAaps/Nightscout.md)), כדי למנוע תקלות אפשריות.
+תקלה זו קשורה למצב פוד שאינו מתאים לפקודה, או לשגיאה במהלך פקודת מתן אינסולין. מומלץ להגדיר את הסנכרון עם Nightscout ל*העלאה בלבד*: יש להשאיר כבויות את כל האפשרויות "Receive ... from NS" בהגדרות הסנכרון של לקוח Nightscout (ראו [Nightscout](../SettingUpAaps/Nightscout.md)), כדי למנוע תקלות אפשריות.
 
-### Pump Unreachable Alerts
+### התראות על משאבה לא זמינה
 
 מומלץ להגדיר את ההתראות על משאבה לא זמינה ל-**120 דקות**. יש ללחוץ על סמל **הגדרות** (גלגל שיניים) בפינה העליונה של המסך הראשי, לבחור **התראות מקומיות** > **סף למשאבה לא זמינה** ולהגדיר אותו ל-**120**.
 
 (OmnipodEros-import-settings-from-previous-aaps)=
-### Import Settings from previous AAPS
+### ייבוא הגדרות מגרסת AAPS קודמת
 
 ```{admonition} Importing settings can end your active Pod
 :class: warning
@@ -878,25 +878,25 @@ This failure is related to an incorrect pod state for a command or an error duri
 
 הדרך הבטוחה ביותר להתקין מחדש את **AAPS** היא בין שני פודים:
 
-1. Deactivate your pod session. Verify that you do not have an active pod session.
+1. השביתו את הפוד שבשימוש. ודאו שאין לכם פוד פעיל.
 2. ייצאו את ההגדרות ושמרו עותק במקום בטוח.
-3. Uninstall the previous version of AAPS and restart your phone.
-4. Install the new version of AAPS and verify that you do not have an active pod session.
+3. הסירו את הגרסה הקודמת של AAPS והפעילו מחדש את הטלפון.
+4. התקינו את הגרסה החדשה של AAPS וודאו שאין לכם פוד פעיל.
 5. Import your settings and activate your new pod.
 
-### Omnipod driver alerts
+### התראות מנהל ההתקן של Omnipod
 
-שימו לב שמנהל ההתקן של Omnipod מציג מגוון התראות ייחודיות ב**מסך הראשי**. רובן לידיעה בלבד ואפשר לסגור אותן, וחלקן מציינות פעולה שיש לבצע כדי לפתור את הסיבה להתראה. A summary of the main alerts that you may encounter is listed below:
+שימו לב שמנהל ההתקן של Omnipod מציג מגוון התראות ייחודיות ב**מסך הראשי**. רובן לידיעה בלבד ואפשר לסגור אותן, וחלקן מציינות פעולה שיש לבצע כדי לפתור את הסיבה להתראה. להלן סיכום ההתראות העיקריות שבהן אתם עשויים להיתקל:
 
 #### No active Pod
 
-No active Pod session detected. ניתן לדחות התראה זו זמנית בלחיצה על **נודניק**, אך היא תמשיך לחזור כל עוד לא הופעל פוד חדש. Once activated this alert is automatically silenced.
+לא זוהה פוד פעיל. ניתן לדחות התראה זו זמנית בלחיצה על **נודניק**, אך היא תמשיך לחזור כל עוד לא הופעל פוד חדש. לאחר הפעלת הפוד, התראה זו מושתקת אוטומטית.
 
 #### Pod suspended
 
-Informational alert that Pod has been suspended.
+התראה לידיעה בלבד על כך שהפוד הושהה.
 
-#### Setting basal profile failed. Delivery might be suspended! יש לרענן ידנית את סטטוס הפוד במסך המשאבה ולחדש את מתן האינסולין במידת הצורך.
+#### Setting basal profile failed. ייתכן שמתן האינסולין מושהה! יש לרענן ידנית את סטטוס הפוד במסך המשאבה ולחדש את מתן האינסולין במידת הצורך.
 
 התראה לידיעה בלבד על כך שהגדרת הפרופיל הבזאלי בפוד נכשלה. יש לפתוח את מסך המשאבה Omnipod וללחוץ על **רענן**, ואז על **חידוש הזרקה** במידת הצורך.
 
@@ -906,39 +906,39 @@ Informational alert that Pod has been suspended.
 
 #### לא בטוח אם "בולוס/בזאלי זמני/SMB" הושלם, אנא ודאו ידנית אם הוא הצליח.
 
-Due to the way that the RileyLink and Omnipod communicate, situations can occur where it is *uncertain* if a command was successfully processed. The need to inform the user of this uncertainty was necessary.
+בשל אופן התקשורת בין RileyLink ל-Omnipod, עלולים להתרחש מצבים שבהם *אין ודאות* אם פקודה עובדה בהצלחה. היה צורך ליידע את המשתמשים על אי-ודאות זו.
 
-Below are a few examples of when an uncertain notification can occur.
+להלן כמה דוגמאות למקרים שבהם עשויה להופיע הודעה על אי-ודאות.
 
-- **Boluses** - Uncertain boluses cannot be automatically verified. The notification will remain until the next bolus but a manual pod refresh will clear the message. *By default alerts beeps are enabled for this notification type as the user will manually need to verify them.*
-- **TBRs, Pod Statuses, Profile Switches, Time Changes** - a manual pod refresh will clear the message.
+- **בולוסים** - לא ניתן לוודא אוטומטית בולוסים שהצלחתם אינה ודאית. ההודעה תישאר עד הבולוס הבא, אך רענון ידני של הפוד יסיר אותה. *כברירת מחדל, צפצופי ההתראה מופעלים עבור סוג הודעה זה, מכיוון שעל המשתמשים לבדוק זאת ידנית.*
+- **בזאליים זמניים (TBRs), מצבי פוד, החלפות פרופיל ושינויי שעה** - רענון ידני של הפוד יסיר את ההודעה.
 - **סטיית השעה בפוד -** כאשר השעה בפוד והשעה בטלפון שונות מדי, קשה ללולאה של AAPS לפעול ולתת תחזיות והמלצות מינון מדויקות. אם הפרש השעות בין הפוד לטלפון גדול מ-5 דקות, מופיע הלחצן **הגדרת שעה** במסך המשאבה Omnipod. יש ללחוץ על **הגדרת שעה** כדי לסנכרן את השעה בפוד עם השעה בטלפון. אם אחר כך השדה **סטטוס הפוד** מציג **מושהה**, יש ללחוץ על **חידוש הזרקה** כדי להמשיך את הפעולה הרגילה של הפוד.
 
 ## Best Practices
 
 (OmnipodEros-optimal-omnipod-and-rileylink-positioning)=
 
-### Optimal Omnipod and RileyLink Positioning
+### מיקום מיטבי של Omnipod ו-RileyLink
 
-The antenna used on the RileyLink to communicate with an Omnipod pod is a 433 MHz helical spiral antenna. Due to its construction properties it radiates an omni directional signal like a three dimensional doughnut with the z-axis representing the vertical standing antenna. This means that there are optimal positions for the RileyLink to be placed, especially during pod activation and deactivation routines.
+האנטנה שבה משתמש RileyLink כדי לתקשר עם פוד Omnipod היא אנטנה סלילית בתדר 433 MHz. בשל תכונות המבנה שלה, היא מקרינה אות לכל הכיוונים בצורת טבעת תלת-ממדית, כשציר z מייצג את האנטנה העומדת אנכית. משמעות הדבר היא שיש מיקומים מיטביים להנחת RileyLink, במיוחד במהלך פעולות הפעלה והשבתה של פוד.
 
 ![Toroid_w_CS](../images/omnipod/Toroid_w_CS.png)
 
-> *(Fig 1. Graphical plot of helical spiral antenna in an omnidirectional pattern*)
+> *(איור 1. תרשים גרפי של אנטנה סלילית בתבנית קרינה לכל הכיוונים*)
 
-Because of both safety and security concerns, pod *activation* has to be done at a range *closer (~30 cm away or less)* than other operations such as giving a bolus, setting a TBR or simply refreshing the pod status. Due to the nature of the signal transmission from the RileyLink antenna it is NOT recommended to place the pod directly on top of or right next to the RileyLink.
+משיקולי בטיחות ואבטחה, *הפעלת* הפוד חייבת להתבצע בטווח *קרוב יותר (במרחק של ~30 ס"מ או פחות)* מאשר פעולות אחרות, כגון מתן בולוס, הגדרת בזאלי זמני (TBR) או רענון מצב הפוד בלבד. בשל אופן שידור האות מאנטנת RileyLink, לא מומלץ להניח את הפוד ישירות מעל RileyLink או צמוד אליו.
 
-The image below shows the optimal way to position the RileyLink during pod activation and deactivation procedures. The pod may activate in other positions but you will have the most success using the position in the image below.
+התמונה שלהלן מציגה את הדרך המיטבית למקם את RileyLink במהלך פעולות הפעלה והשבתה של פוד. ניתן להפעיל את הפוד גם במיקומים אחרים, אך הסיכוי להצלחה יהיה הגבוה ביותר במיקום המוצג בתמונה שלהלן.
 
-*Note: If after optimally positioning the pod and RileyLink communication fails, this may be due to a low battery which decreases the transmission range of the RileyLink antenna. To avoid this issue make sure the RileyLink is properly charged or connected directly to a charging cable during this process.*
+*הערה: אם התקשורת נכשלת לאחר מיקום מיטבי של הפוד ו-RileyLink, ייתכן שהסיבה היא סוללה חלשה שמקטינה את טווח השידור של אנטנת RileyLink. כדי להימנע מבעיה זו, ודאו ש-RileyLink טעון כראוי או מחובר ישירות לכבל טעינה במהלך התהליך.*
 
 ![Omnipod_pod_and_RileyLink_Position](../images/omnipod/Omnipod_pod_and_RileyLink_Position.png)
 
-## Where to get help
+## היכן לקבל עזרה
 
-All of the development work for the Omnipod driver is done by the community on a volunteer basis; we ask that you please be considerate and use the following guidelines when requesting assistance:
+כל עבודת הפיתוח של מנהל ההתקן של Omnipod נעשית על ידי הקהילה בהתנדבות; אנו מבקשים להתחשב בכך ולפעול לפי ההנחיות הבאות כשאתם מבקשים עזרה:
 
 - **רמה 0:** קראו את הסעיף הרלוונטי בתיעוד זה כדי להבין כיצד אמור לפעול הדבר שבו אתם מתקשים.
 - **רמה 1:** אם אתם עדיין נתקלים בבעיות שאתם לא מצליחים לפתור באמצעות מסמך זה, אנא עברו לערוץ *#androidaps* ב-**Discord** באמצעות [קישור ההזמנה](https://discord.gg/4fQUWHZ4Mw).
-- **Level 2:** Search existing issues to see if your issue has already been reported; if not, please create a new [issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+- **רמה 2:** חפשו בדיווחים הקיימים כדי לבדוק אם הבעיה שלכם כבר דווחה; אם לא, צרו [דיווח](https://github.com/nightscout/AndroidAPS/issues) חדש וצרפו את [קובצי היומן](../GettingHelp/AccessingLogFiles.md) שלכם.
 - **היו סבלניים - רוב חברי הקהילה שלנו מורכבים ממתנדבים בעלי אופי טוב, ופתרון בעיות דורש לעתים קרובות זמן וסבלנות מצד המשתמשים והמפתחים כאחד.**
