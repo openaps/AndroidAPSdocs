@@ -1,10 +1,10 @@
 # Programėlės ir dokumentacijos vertimo būsena
 
-The state is once per hour updated and reflects only the state in Crowdin.
+Būsena atnaujinama kartą per valandą ir rodo tik Crowdin būseną.
 
 ```{tip}
 Atkreipkite dėmesį: korektūros procentas visada mažesnis už vertimo procentą arba jam lygus, bet Crowdin jį rodo virš vertimo procento.
-It's better to look only at the percentage level of translations to see if work is to be done.
+Geriausia vertinti tik išverstų tekstų procentą, kad matytumėte, ar dar yra ką versti.
 ```
 
 ```{admonition} needed time for final publication
@@ -13,14 +13,14 @@ Po vertimo Crowdin kasdien suplanuotas sinchronizavimas su Github: vertimai perk
 PR priimamas rankiniu būdu, kuo greičiau.
 ```
 
-## state app translation
+## Programėlės vertimo būsena
 
 Kiekvienos kalbos **programėlės** vertimų būsena (šalies kodas, išversta procentų, patikrinta korektūros procentų).
 
-![state app translation](https://badges.awesome-crowdin.com/translation-13588158-309752.png)
+![Programėlės vertimo būsena](https://badges.awesome-crowdin.com/translation-13588158-309752.png)
 
-## state documentation translation
+## Dokumentacijos vertimo būsena
 
 Kiekvienos kalbos **dokumentacijos** vertimų būsena (šalies kodas, išversta procentų, patikrinta korektūros procentų).
 
-![state documentation translation](https://badges.awesome-crowdin.com/translation-13588158-310610.png)
+![Dokumentacijos vertimo būsena](https://badges.awesome-crowdin.com/translation-13588158-310610.png)
