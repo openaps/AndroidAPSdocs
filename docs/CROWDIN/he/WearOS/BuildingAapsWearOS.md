@@ -13,7 +13,7 @@
 כבר משתמשים ב-**AAPS** בטלפון, אבל אין Wear apk מאותה בנייה? יש לבנות שוב את שתי האפליקציות עם אותו keystore, ולהתקין מחדש גם את אפליקציית הטלפון. Wear apk שנבנה חודשים אחר כך, או בגרסה אחרת של Android Studio, כנראה לא יתאים לאפליקציית הטלפון.
 ```
 
-## Supported Wear OS versions
+## גרסאות Wear OS נתמכות
 
 **AAPS** פועל בשעונים עם **Wear OS 3.0, 3.2 או 3.5** (Android 11, רמת API 30) **או חדשה יותר** (Wear OS 4, 5 ו-6). שעונים עם Wear OS 2 אינם נתמכים.
 
@@ -47,7 +47,7 @@
 
 - **Fork עם Google Drive**: יש לפתוח את Google Drive, את התיקייה `AAPS`, ואז את התיקייה של הגרסה שבניתם. היא מכילה את ה-apk לטלפון ואת ה-Wear apk, ראו [שלב 4 – בניית ה-APK](#github-build-apk).
 
-  ![Google Drive Location](../images/update/CI/GitHubActions5.png)
+  ![מיקום ב-Google Drive](../images/update/CI/GitHubActions5.png)
 
 יש לשמור את ה-Wear apk יחד עם ה-apk לטלפון בגיבויים שלכם. ב-**AAPS Builder** הקבצים נשארים בדף הבנייה 14 ימים בלבד.
 
@@ -62,11 +62,11 @@
 - יש לפעול לפי ההוראות ב[בנייה ב-Android Studio](../SettingUpAaps/ComputerBuild.md).
 - כשמגיעים ל[בחירת המודול](#Building-APK-wearapk) בשלב "Build the AAPS signed apk", יש להקפיד לבחור **`AndroidAPS.wear`**.
 
-![Wear module](../images/Building-the-App/wear_build1.png)
+![מודול Wear](../images/Building-the-App/wear_build1.png)
 
 יש לבחור "**fullRelease**" כדי ליצור את קובץ ה-apk של **AAPS** Wear.
 
-![Wear module](../images/Building-the-App/wear_build2.png)
+![מודול Wear](../images/Building-the-App/wear_build2.png)
 
 אפשר גם לבנות במקום זאת את **“pumpcontrolRelease”** מהתפריט הנפתח. גרסה זו מאפשרת רק שליטה מרחוק במשאבה, בלי לולאה.
 
