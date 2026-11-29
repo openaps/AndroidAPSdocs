@@ -25,7 +25,7 @@ Principais características do **Omnipod DASH** ('DASH'):
 - Mudanças de horário de verão e de fuso horário não são aplicadas automaticamente. Depois de uma mudança de relógio, você precisa atualizar o pod manualmente: pressione **Atualizar** na tela da bomba DASH e depois pressione **Configurar a hora** (mostrado quando os fusos horários do pod e do telefone são diferentes) ou faça uma **Troca de Perfil** (veja [Mudança de fuso horário com o Omnipod Dash](#timezone-traveling-with-pumps)).
 - O Dash só aceita taxa basal em passos de 0,05 U/h. Se você tentar definir a basal com passos de 0,01 no seu **perfil do AAPS**, o AAPS não vai mostrar um aviso, mesmo que o pod arredonde a taxa para passos de 0,05. Se você abrir o **Histórico do Pod** na tela da bomba DASH, ele vai mostrar que foi definida uma basal de 0,05. Isso também significa que a menor taxa basal permitida pelo DASH no **AAPS** é 0,05 U/h.
 - O arquivo de configurações contém a sessão do Pod ativo. Exporte as suas configurações depois de cada ativação de Pod, e leia [Exportar e importar configurações](#omnipod-dash-export-import) antes de importar configurações.
-- Ao definir um novo perfil basal, o DASH vai suspender a administração antes de definir o novo **Perfil** basal. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Veja a seção [Retomar a administração de insulina](#omnipod-dash-resuming-insulin-delivery) para mais detalhes.
+- Ao definir um novo perfil basal, o DASH vai suspender a administração antes de definir o novo **Perfil** basal. Se houver uma interrupção ou um erro de comunicação, a administração pode ficar suspensa até o **AAPS** definir o perfil basal de novo (a cada 15 minutos) ou até você retomá-la manualmente. Veja a seção [Retomar a administração de insulina](#omnipod-dash-resuming-insulin-delivery) para mais detalhes.
 - Se os alertas estiverem configurados e o pod estiver perto de expirar, o pod vai continuar bipando até os alertas serem silenciados; veja [Silenciar alertas do Pod](#omnipod-dash-silencing-pod-alerts) para mais detalhes.
 - Existem vários problemas conhecidos com o Bluetooth que podem causar problemas na ativação do pod. Veja [Problemas relacionados ao Bluetooth](../GettingHelp/BluetoothTroubleshooting.md) para o problema conhecido e as soluções para esses problemas.
 
@@ -43,7 +43,7 @@ Principais características do **Omnipod DASH** ('DASH'):
       O **AAPS** estabelece automaticamente uma nova conexão Bluetooth com o Pod toda vez que precisa enviar um comando (por exemplo, um bólus); depois de enviar o comando, a conexão Bluetooth é desconectada imediatamente.
        - **NOTA:**
          - A conexão Bluetooth pode ser interrompida/perturbada por outros dispositivos Bluetooth ligados ao telefone que executa o **AAPS**, como fones de ouvido etc. Dispositivos como esses podem causar erros de conexão ou problemas na ativação do pod em alguns modelos de telefone. É uma boa ideia ver a lista de [configurações de hardware testadas](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) para conhecer configurações que funcionam ao escolher o telefone para usar com o Omnipod DASH.
-         - There are a number of known issues with Bluetooth which can cause pod activation problems (See [Troubleshooting](#omnipod-dash-troubleshooting) for advice on other Bluetooth issues) specifically the [Bluetooth related issues](#omnipod-dash-bluetooth-related-issues) section.
+         - Existem vários problemas conhecidos com o Bluetooth que podem causar problemas na ativação do pod (veja [Resolução de problemas](#omnipod-dash-troubleshooting) para conselhos sobre outros problemas de Bluetooth), especialmente a seção [Problemas relacionados ao Bluetooth](#omnipod-dash-bluetooth-related-issues).
     - O telefone precisa ter **Android 12 ou mais novo**, com o **AAPS** compilado e instalado seguindo as instruções de [**Compilar o APK**](../SettingUpAaps/BuildingAaps.md). Use sempre a versão mais recente lançada.
 - Um [**Monitor Contínuo de Glicose (CGM)**](../Getting-Started/CompatiblesCgms.md) compatível
 
@@ -150,7 +150,7 @@ O ícone **Configurações** (engrenagem) no canto superior direito abre as [Con
 
 - **Fim obrigatório do Pod:** O fim do período de tolerância do pod (8 horas depois de **Pod expira**, para uma vida máxima do pod de 80 horas). O texto fica amarelo quando o período de tolerância começa (em **Pod expira**) e vermelho nas últimas 4 horas antes do fim obrigatório. Durante o período de tolerância, ele também mostra o tempo restante, por exemplo *(17m restantes)*. O pod para de administrar insulina no fim obrigatório e precisa ser trocado.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![Pod expira em amarelo e Fim obrigatório do Pod em vermelho, menos de uma hora antes do fim obrigatório](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Status do Pod:** O estado do pod: **Nenhum Pod Ativo**, **Configuração em andamento**, **Funcionando**, **Suspenso** ou, depois de uma falha do pod, **ALARM**.
 
@@ -189,7 +189,7 @@ Os botões na parte de baixo da tela da bomba mudam conforme o estado do pod. S�
 - **Silenciar alertas:** Para os bipes de alerta do pod (por exemplo, expiração do pod ou reservatório baixo). Mostrado só enquanto o pod tem um alerta ativo. Veja [Silenciar alertas do Pod](#omnipod-dash-silencing-pod-alerts).
 
 - **Retomar administração:** Retoma a administração de insulina em um pod suspenso. Mostrado só quando a administração está suspensa. Veja [Retomar a administração de insulina](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Não existe o botão **Suspender**. Para parar a administração de insulina por um tempo, use **Desconectar bomba** no [ícone do loop](#AapsScreens-loop-status) na tela principal: veja [Desconectar a bomba](#pumps-cannulas-disconnecting).*
 
 - **Configurar a hora:** Atualiza o pod para o fuso horário do seu telefone, enviando de novo o seu **Perfil** basal. Mostrado só quando o fuso horário do pod é diferente do fuso horário do seu telefone.
 
@@ -301,7 +301,7 @@ Para desativar um pod (porque ele expirou ou porque falhou):
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![A confirmação antes de desativar o pod](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. A etapa **Desativando o Pod** é mostrada enquanto o **AAPS** desativa o pod. O pod bipa para confirmar que a desativação foi bem-sucedida.
 
@@ -399,7 +399,7 @@ Ele é útil para verificar os bólus, as TBRs e os comandos de basal que foram 
 
 2. A tela **Histórico do Pod** abre com o filtro **Todos** selecionado. Ela lista cada comando com a hora e o resultado, os mais novos primeiro, agrupados por dia. Use os botões de filtro no alto (por exemplo **Bólus** ou **Basais**) para mostrar só um tipo de comando. Pressione a seta de voltar para retornar à tela da bomba DASH.
 
-   ![The Pod History filter buttons](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![The Pod History list with TBRs, an SMB and a basal correction](../images/v4/Pumps/dash_pod_history_list.png)
+   ![Os botões de filtro do Histórico do Pod](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![A lista do Histórico do Pod com TBRs, um SMB e uma correção basal](../images/v4/Pumps/dash_pod_history_list.png)
 
    Para bólus, a quantidade é seguida pelo tipo de bólus quando não é um bólus normal, por exemplo *0,05 U (SMB)* ou *0,05 U (Correção basal)*. Uma correção basal é um bólus muito pequeno (um pulso do pod, 0,05 U) que o driver envia sozinho; você não pediu esse bólus.
 
@@ -490,13 +490,13 @@ Escolha se o **AAPS** toca um som com as suas notificações quando não tem cer
 
 ## Idade da insulina e da cânula
 
-A [linha de status](#screens-sensor-level-battery) na tela principal mostra a idade da sua insulina e da cânula. With Omnipod, these work a little differently than with tube-based pumps: the cannula row is called **Patch pump**.
+A [linha de status](#screens-sensor-level-battery) na tela principal mostra a idade da sua insulina e da cânula. Com o Omnipod, isso funciona um pouco diferente das bombas com tubo: a linha da cânula se chama **Bomba patch**.
 
-O **AAPS** registra uma troca de cânula e uma troca de insulina automaticamente cada vez que você ativa um pod. This resets the **Patch pump** and **Insulin** ages to zero after every pod change. Você não precisa registrá-las você mesmo com **Purgar/Preencher**. Isso porque o pod insere a cânula diretamente na pele onde ele está colado: o Omnipod não usa tubo.
+O **AAPS** registra uma troca de cânula e uma troca de insulina automaticamente cada vez que você ativa um pod. Isso zera as idades de **Bomba patch** e **Insulina** depois de cada troca de pod. Você não precisa registrá-las você mesmo com **Purgar/Preencher**. Isso porque o pod insere a cânula diretamente na pele onde ele está colado: o Omnipod não usa tubo.
 
 A idade da **Bateria da bomba** não é informada: a bateria e o reservatório de insulina são integrados em cada pod, e a bateria sempre dura mais do que o próprio pod (no máximo 80 horas).
 
-![Expanded status panel with Omnipod DASH: Patch pump and Insulin ages, no Pump battery row](../images/v4/Pumps/dash_status_panel.png)
+![Painel de status expandido com Omnipod DASH: idades de Bomba patch e Insulina, sem linha de Bateria da bomba](../images/v4/Pumps/dash_status_panel.png)
 
 ### Nível
 
@@ -533,7 +533,7 @@ Para problemas conhecidos com conexões Bluetooth, quedas de conexão de bombas/
 
 ### Administração suspensa
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - A tela da bomba DASH não tem o botão **Suspender**. Para parar a administração de insulina por um tempo, toque no [ícone do loop](#AapsScreens-loop-status) na tela principal e selecione **Desconectar bomba** com a duração que você precisa. O **AAPS** define uma **TBR** zero no pod e mantém a sua **IOB** correta. Veja [Desconectar a bomba](#pumps-cannulas-disconnecting).
   - Durante uma **Troca de Perfil**, o DASH precisa suspender a administração antes de definir o novo **Perfil** basal. Se a comunicação falhar entre os dois comandos, a administração pode continuar suspensa. Quando isso acontece:
      - Não haverá administração de insulina, o que inclui basal, SMB, bólus manual etc.
      - Pode aparecer uma notificação de que um dos comandos não foi confirmado: isso depende do momento em que a falha aconteceu.
