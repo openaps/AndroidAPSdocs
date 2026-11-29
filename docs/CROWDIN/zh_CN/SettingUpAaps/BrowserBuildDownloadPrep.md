@@ -1,21 +1,21 @@
-Both keystore options (Option 1 and Option 2) use the same preparation file. Download it:
+两种密钥库选项（选项 1 和选项 2）使用同一个准备文件。下载它：
 
 - [aaps-ci-preparation.html](https://github.com/nightscout/aaps-ci-preparation/releases/download/release-v1.1.2/aaps-ci-preparation.html)
 
 ````{admonition} Note
 :class: note
 
-1. If you open this page from within an app (via a web view), the HTML file may not download. Please copy the URL and open it in your browser instead:
+1. 如果您是在某个应用内部（通过网页视图）打开此页面，HTML 文件可能无法下载。请复制以下网址，改为在您的浏览器中打开：
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/download/release-v1.1.2/aaps-ci-preparation.html
 ```
-Or visit the latest release page:
+或者访问最新发布页面：
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/latest
 ```
 
-2. Backup copy hosted on this site:
- - If the external link is also unavailable, you can use this backup file to download.
+2. 本网站上的备用副本：
+ - 如果外部链接也无法使用，您可以用这个备用文件下载。
 <!--crowdin:disable-->
 
 ```{eval-rst}
