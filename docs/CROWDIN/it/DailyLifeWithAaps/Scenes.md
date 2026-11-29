@@ -1,7 +1,7 @@
 (scenes)=
-# Scenes (situation presets)
+# Scene (preset per le situazioni)
 
-A **scene** is a named preset that applies a **bundle of actions at once** — for example a *Sleep*, *Exercise* or *Sick Day* preset that switches your profile, sets a temporary target, toggles SMB and adds a care-portal note with a single tap, optionally for a set duration.
+Una **scena** è un preset con un nome che applica **un gruppo di azioni in una volta**: per esempio un preset *Sonno*, *Esercizio fisico* o *Giorno di malattia* che cambia il profilo, imposta un target temporaneo, attiva o disattiva gli SMB e aggiunge una nota del Careportal con un solo tocco, se vuoi per una durata stabilita.
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,17 +10,17 @@ A **scene** is a named preset that applies a **bundle of actions at once** — f
 
 ---
 
-## What is a scene
+## Cos'è una scena
 
-Instead of changing several things by hand every time a recurring situation comes up, you set them up once as a scene and activate it with one tap. A scene can bundle any of these actions:
+Invece di cambiare più cose a mano ogni volta che si presenta una situazione ricorrente, le imposti una volta sola come scena e la attivi con un tocco. Una scena può raggruppare queste azioni:
 
-- **Profile switch** — switch profile and/or scale it by percentage (e.g. 70 %).
-- **Temporary target** — set a temp target (e.g. *Activity*, *Eating soon*, or a custom value).
-- **SMB on/off** — enable or disable super-micro-boluses while the scene is active.
-- **Loop mode** — change the running mode (e.g. to a more conservative mode).
-- **Care-portal note** — log an event (e.g. *Exercise*, *Sickness*) so it shows on the graph and in Nightscout.
+- **Cambio profilo**: cambia profilo e/o lo scala in percentuale (ad es. 70 %).
+- **Target temporaneo**: imposta un target temporaneo (ad es. *Attività*, *Pasto a breve*, oppure un valore personalizzato).
+- **SMB on/off**: abilita o disabilita i super-micro-boli mentre la scena è attiva.
+- **Modalità del loop**: cambia la modalità di esecuzione (ad es. con una modalità più prudente).
+- **Nota del Careportal**: registra un evento (ad es. *Esercizio fisico*, *Malattia*) che compare nel grafico e in Nightscout.
 
-A scene also has a **duration** — a fixed time (minutes/hours/days) or *Indefinite (manual end)* — and an **end action** that runs when it finishes: either a **notification**, or it can **chain** into another scene (for example *Sick Day → Exercise*).
+Una scena ha anche una **durata**, che può essere un tempo fisso (minuti/ore/giorni) oppure *Indefinito (fine manuale)*, e un'**azione finale** che viene eseguita quando termina: una **notifica**, oppure il **passaggio a catena** a un'altra scena (per esempio *Giorno di malattia → Esercizio fisico*).
 
 ---
 
@@ -28,14 +28,14 @@ A scene also has a **duration** — a fixed time (minutes/hours/days) or *Indefi
 
 Apri **Gestisci → Scene** per vedere, creare, modificare, abilitare/disabilitare e riordinare le tue scene.
 
-![The Scenes management screen](../images/v4/Scenes/scenes_list.png)
+![La schermata di gestione delle scene](../images/v4/Scenes/scenes_list.png)
 
-Each scene card shows:
+Ogni scheda scena mostra:
 
-- a **checkbox** to enable/disable the scene,
-- an **icon** and **name**,
-- a summary — *“N actions, duration”*, and the **→ chained scene** if it chains into another one,
-- and three buttons: **▶ activate**, **✏️ edit**, **🗑️ delete**.
+- una **casella** per abilitare o disabilitare la scena,
+- un'**icona** e un **nome**,
+- un riepilogo, *“N azioni, durata”*, e la **→ scena a catena** se passa a un'altra scena,
+- e tre pulsanti: **▶ attiva**, **✏️ modifica**, **🗑️ elimina**.
 
 Tocca il pulsante **+** per creare una nuova scena.
 
@@ -43,31 +43,31 @@ Tocca il pulsante **+** per creare una nuova scena.
 
 ## Creare o modificare una scena
 
-### Start from a template
+### Inizia da un modello
 
-Per **creare** una scena, tocca il pulsante **+** nella schermata Scene. The first step is **Start from template**: pick a ready-made scene for a common situation — *Exercise*, *Sick Day*, *Sick Day — Vomiting*, *Sleep*, *Post-exercise Night*, *Pre-meal*, *Alcohol*, *Driving*, *Bathing*, *Luteal Phase*, *Hot Weather*, *Medical Procedure* — or start from a *Blank* scene. Each template **pre-fills the recommended actions** and you can adjust everything in the following steps. For example, the *Sleep* template lasts 8 hours and sets a temporary target: it selects your *Custom* temp target preset if you have one, otherwise you choose a preset in the *Temporary target* step.
+Per **creare** una scena, tocca il pulsante **+** nella schermata Scene. Il primo passo è **Inizia da un modello**: scegli una scena pronta per una situazione comune (*Esercizio fisico*, *Giorno di malattia*, *Giorno di Malattia — Vomito*, *Sonno*, *Notte Post-Esercizio*, *Pre-pasto*, *Alcool*, *Guida*, *Fare il bagno*, *Fase luteale*, *Meteo Caldo*, *Procedura Medica*) oppure parti da una scena *Vuoto*. Ogni modello **compila già le azioni consigliate** e puoi cambiare tutto nei passi successivi. Per esempio, il modello *Sonno* dura 8 ore e imposta un target temporaneo: seleziona il tuo preset di target temporaneo *Personalizzato* se ne hai uno, altrimenti scegli un preset nel passo *Target temporaneo*.
 
 ![“Inizia da un modello”: scegli un punto di partenza](../images/v4/Scenes/templates_picker.png)
 
-After you pick a template, its purpose is explained — *when* and *why* to use it — before you continue:
+Dopo aver scelto un modello, ne viene spiegato lo scopo (*quando* e *perché* usarlo) prima di continuare:
 
 ![La spiegazione di un modello](../images/v4/Scenes/template_explanation.png)
 
-### Step through the actions
+### Passo dopo passo con le azioni
 
-Il resto dell'editor è una breve procedura guidata **passo dopo passo**. Each step is one action type with an *“Include … in scene”* switch — turn it on only for the actions you want this scene to perform, and leave the rest off.
+Il resto dell'editor è una breve procedura guidata **passo dopo passo**. Ogni passo riguarda un tipo di azione e ha un interruttore *“Includi … nella scena”*: attivalo solo per le azioni che vuoi far eseguire a questa scena e lascia spente le altre.
 
 ![L'editor della scena: il passo Cambio profilo](../images/v4/Scenes/scene_editor.png)
 
-Work through the steps with **Next**/**Back**: *Profile switch*, *Temporary target*, *SMB*, *Loop mode*, *Care-portal note*, then the **duration**, the **end action** (notify or chain into another scene), and finally the scene's **name and icon**. Salva quando hai finito. (Per **modificare** una scena esistente, tocca il suo pulsante **✏️**: vai direttamente a questi passi.)
+Scorri i passi con **Avanti**/**Indietro**: *Cambio profilo*, *Target temporaneo*, *SMB*, *Modalità del loop*, *Nota del Careportal*, poi la **durata**, l'**azione finale** (notifica o passaggio a un'altra scena) e infine il **nome e l'icona** della scena. Salva quando hai finito. (Per **modificare** una scena esistente, tocca il suo pulsante **✏️**: vai direttamente a questi passi.)
 
-Each step starts with a short explanation of what the action does. The steps look like this, here with the *Exercise* template:
+Ogni passo inizia con una breve spiegazione di cosa fa l'azione. I passi si presentano così, qui con il modello *Esercizio fisico*:
 
-**Temporary target** — pick one of your temp target presets:
+**Target temporaneo**: scegli uno dei tuoi preset di target temporaneo:
 
 ![Il passo Target temporaneo](../images/v4/Scenes/scene_editor_step3.png)
 
-**SMB** — enable or disable SMB while the scene is active:
+**SMB**: abilita o disabilita gli SMB mentre la scena è attiva:
 
 ![Il passo SMB](../images/v4/Scenes/scene_editor_step4.png)
 
@@ -75,15 +75,15 @@ Each step starts with a short explanation of what the action does. The steps loo
 
 ![Il passo Modalità esecuzione](../images/v4/Scenes/scene_editor_step5.png)
 
-**Careportal** — the event type and note to log:
+**Careportal**: il tipo di evento e la nota da registrare:
 
-![The Careportal step](../images/v4/Scenes/scene_editor_step6.png)
+![Il passo Careportal](../images/v4/Scenes/scene_editor_step6.png)
 
 **Durata**: per quanto tempo la scena resta attiva; 0 significa finché non la termini tu:
 
 ![Il passo Durata](../images/v4/Scenes/scene_editor_step7.png)
 
-**Follow-up scene** — optionally the scene that starts when this one ends:
+**Scena successiva**: se vuoi, la scena che parte quando questa termina:
 
 ![Il passo Scena successiva](../images/v4/Scenes/scene_editor_followup.png)
 
@@ -95,87 +95,87 @@ Each step starts with a short explanation of what the action does. The steps loo
 
 ## Attivare una scena
 
-Activate a scene from the **Scenes** list (the **▶** button) or from the **Scenes** entry in the bottom navigation. In the **Scenes** sheet of the bottom navigation, each scene shows the same summary as in the Scenes list, and the **pencil** at the top of the sheet opens **Manage → Scenes** to create or edit your scenes.
+Attiva una scena dall'elenco **Scene** (il pulsante **▶**) oppure dalla voce **Scene** della navigazione in basso. Nel pannello **Scene** della navigazione in basso, ogni scena mostra lo stesso riepilogo dell'elenco Scene, e la **matita** in alto nel pannello apre **Gestisci → Scene** per creare o modificare le tue scene.
 
-![The Scenes sheet of the bottom navigation](../images/v4/Scenes/scenes_sheet.png)
+![Il pannello Scene della navigazione in basso](../images/v4/Scenes/scenes_sheet.png)
 
-If [bolus protection](#Preferences-protection) is on, **AAPS** asks for it before a scene starts or ends. Changing a scene needs the [settings protection](#Preferences-settings-protection) instead.
+Se la [protezione del bolo](#Preferences-protection) è attiva, **AAPS** la richiede prima che una scena parta o termini. Per cambiare una scena serve invece la [protezione delle impostazioni](#Preferences-settings-protection).
 
-Before anything is applied you get a **confirmation** that lists exactly what the scene will do, so you can review it:
+Prima che venga applicato qualcosa, ricevi una **conferma** che elenca esattamente cosa farà la scena, così puoi controllarla:
 
-![Scene activation confirmation, listing the bundled actions](../images/v4/Scenes/scene_confirmation.png)
+![Conferma di attivazione della scena, con l'elenco delle azioni](../images/v4/Scenes/scene_confirmation.png)
 
-If the scene chains into another one, the confirmation ends with **→** and the name of that follow-up scene, the same way it is shown in the Scenes list.
+Se la scena passa a un'altra scena, la conferma finisce con **→** e il nome della scena successiva, come nell'elenco Scene.
 
-When you start the scene from the **Scenes** entry of the bottom navigation, the confirmation is a simpler dialog with the same list of actions. Premi **OK** per attivare:
+Se avvii la scena dalla voce **Scene** della navigazione in basso, la conferma è una finestra più semplice con lo stesso elenco di azioni. Premi **OK** per attivare:
 
-![Scene confirmation when started from the bottom navigation](../images/v4/Scenes/scene_confirmation_from_sheet.png)
+![Conferma della scena avviata dalla navigazione in basso](../images/v4/Scenes/scene_confirmation_from_sheet.png)
 
-After you confirm, the actions are applied and the **active scene** is shown at the top of the overview with an **End Scene** button. If the scene chains into another one, the banner also names that follow-up scene:
+Dopo la conferma, le azioni vengono applicate e la **scena attiva** compare in alto nella panoramica con un pulsante **Termina scena**. Se la scena passa a un'altra scena, il banner indica anche il nome della scena successiva:
 
 ![Il banner della scena attiva nella panoramica, con il pulsante Termina scena](../images/v4/Scenes/scene_active_banner.png)
 
 Le azioni della scena restano attive finché:
 
 - la sua **durata** finisce (viene eseguita l'**azione finale**: una notifica, oppure il passaggio alla scena successiva), oppure
-- tocchi **Termina scena** per terminarla a mano. If the scene chains into another one, you get two choices: **Skip to** the follow-up scene (the active scene ends and the follow-up starts now), or **End Scene** (the active scene ends and the follow-up does not start).
+- tocchi **Termina scena** per terminarla a mano. Se la scena passa a un'altra scena, hai due scelte: **Salta a** la scena successiva (la scena attiva termina e quella successiva parte subito), oppure **Termina scena** (la scena attiva termina e quella successiva non parte).
 
-A scene without follow-up only asks you to confirm:
+Una scena senza scena successiva ti chiede solo una conferma:
 
 ![Finestra Termina scena](../images/v4/Scenes/scene_end_dialog.png)
 
-Ending a scene **reverts** the changes it made (for example the profile switch and temp target it started). The **End Scene** dialog lists what will be undone, for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Careportal entries made by the scene stay: the dialog then says *CarePortal entries will not be reverted*. The confirmation asks *End scene "..." and revert changes?* and lists what will be undone, one line per change: for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Care-portal notes stay: the list then ends with *CarePortal entries will not be reverted*. You get the same confirmation whether you end the scene from the banner on the main screen or from the Scenes screen.
+Terminare una scena **annulla** le modifiche che aveva fatto (per esempio il cambio profilo e il target temporaneo che aveva avviato). La finestra **Termina scena** elenca cosa verrà annullato, per esempio *Annulla target temporaneo*, *Ripristina la modifica del profilo*, *Riattiva SMB* o *Annulla la modifica della modalità esecuzione*. Le voci del Careportal create dalla scena restano: in questo caso la finestra dice *Le voci del careportale non verranno ripristinate*. La conferma chiede *Terminare la scena "..." e ripristinare le modifiche?* ed elenca cosa verrà annullato, una riga per ogni modifica: per esempio *Annulla target temporaneo*, *Ripristina la modifica del profilo*, *Riattiva SMB* o *Annulla la modifica della modalità esecuzione*. Le note del Careportal restano: in questo caso l'elenco termina con *Le voci del careportale non verranno ripristinate*. Ottieni la stessa conferma sia che termini la scena dal banner nella schermata principale, sia dalla schermata Scene.
 
-While a scene is active, the profile and the target on the main screen carry a small scene icon when the scene set them. The **Scenes** sheet of the bottom navigation stays available to start another scene:
+Mentre una scena è attiva, il profilo e il target nella schermata principale mostrano una piccola icona della scena se è stata la scena a impostarli. Il pannello **Scene** della navigazione in basso resta disponibile per avviare un'altra scena:
 
 ![Il pannello Scene mentre una scena è attiva](../images/v4/Scenes/scenes_sheet_active.png)
 
-When the duration runs out on its own, the changes are reverted straight away and the banner changes to **Scene ended** with a **Dismiss** button. Dismissing only clears the banner from the screen — the scene itself is already over, so automation rules and a chained scene carry on without waiting for it.
+Quando la durata finisce da sola, le modifiche vengono annullate subito e il banner cambia in **Scena conclusa** con un pulsante **Ignora**. Ignorare cancella solo il banner dallo schermo: la scena è già finita, quindi le regole di automazione e una scena successiva proseguono senza aspettare.
 
 ---
 
 ## Avviare le scene dall'Automazione
 
-A scene does not have to be started by hand — **Automation** can run it for you. When you add an action to an automation rule (**Manage → Automation**), the action picker has a **Scenes** category:
+Una scena non deve per forza essere avviata a mano: può avviarla l'**Automazione** per te. Quando aggiungi un'azione a una regola di automazione (**Gestisci → Automazione**), la selezione delle azioni ha una categoria **Scene**:
 
-- **Run scene** — activate a scene when the rule's triggers fire (for example at a set time, when you arrive somewhere, or when glucose crosses a threshold).
-- **Enable scene** / **Disable scene** — make a scene available (or unavailable) without activating it.
+- **Esegui scena**: attiva una scena quando scattano i trigger della regola (per esempio a un'ora stabilita, quando arrivi in un posto o quando la glicemia supera una soglia).
+- **Abilita scena** / **Disabilita scena**: rendono una scena disponibile (o non disponibile) senza attivarla.
 
-![The “Scenes” actions in the Automation action picker](../images/v4/Scenes/automation_scene_action.png)
+![Le azioni “Scene” nella selezione delle azioni dell'Automazione](../images/v4/Scenes/automation_scene_action.png)
 
-Automation can also **react to** a scene: the trigger list includes a **Scene** trigger, so a rule can run only while a particular scene is active. Combined with a scene's **end action** (revert, notify, or chain into another scene), this lets scenes start, follow on and finish automatically.
+L'automazione può anche **reagire a** una scena: nell'elenco dei trigger c'è un trigger **Scena**, quindi una regola può essere eseguita solo mentre è attiva una certa scena. Insieme all'**azione finale** di una scena (annullare, notificare o passare a un'altra scena), questo permette alle scene di partire, susseguirsi e finire in automatico.
 
 ---
 
 ## Scene con Master/Client e con un orologio
 
-The **currently active scene is synchronized** across all of your paired devices — activate it on one phone and the others show it too.
+La **scena attiva in questo momento è sincronizzata** su tutti i tuoi dispositivi accoppiati: la attivi su un telefono e gli altri la mostrano.
 
-A paired **client** (**AAPSClient**) can also activate or end a scene: the request is sent to the **master**, which authors the confirmation and applies the scene on its own state. See [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for how that works.
+Anche un **client** accoppiato (**AAPSClient**) può attivare o terminare una scena: la richiesta viene inviata al **master**, che prepara la conferma e applica la scena nel proprio stato. Vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md) per capire come funziona.
 
 (scenes-from-watch)=
 ### Da un orologio Wear OS
 
-Scenes are available on a **Wear OS watch** as a **Scene tile**. Swipe to the **Scene** tile in the watch's tile carousel (add it from the carousel's tile list first if it isn't there yet) and tap the scene you want to start:
+Le scene sono disponibili su un **orologio Wear OS** come **riquadro Scena**. Scorri fino al riquadro **Scena** nel carosello dei riquadri dell'orologio (se non c'è ancora, aggiungilo prima dall'elenco dei riquadri del carosello) e tocca la scena che vuoi avviare:
 
-![The Scene tile on a Wear OS watch](../images/v4/Scenes/scene_watch_tile.png)
+![Il riquadro Scena su un orologio Wear OS](../images/v4/Scenes/scene_watch_tile.png)
 
-The tile has four slots. By default each slot fills itself **automatically** with the next of your enabled scenes, in the order they have on the phone. To choose yourself, **long-press the tile** and open its settings: for each of the four slots you can keep **Automatic**, pin a **specific scene**, or select **None** to leave the slot empty. A slot pinned to a scene that has since been deleted or disabled shows **Unavailable** — pick another scene for it.
+Il riquadro ha quattro slot. Di default ogni slot si riempie **in automatico** con la scena successiva tra quelle abilitate, nell'ordine che hanno sul telefono. Per scegliere tu, **tieni premuto il riquadro** e apri le sue impostazioni: per ognuno dei quattro slot puoi lasciare **Automatico**, fissare una **scena specifica**, oppure selezionare **Nessuno** per lasciare lo slot vuoto. Uno slot fissato su una scena che nel frattempo è stata eliminata o disabilitata mostra **Non disponibile**: scegli un'altra scena per quello slot.
 
 L'orologio mostra poi una conferma: tocca **✓** per attivare, oppure scorri indietro per annullare:
 
 ![Conferma di una scena sull'orologio](../images/v4/Scenes/scene_watch_confirm.png)
 
-Just like on a client, the **master authors the confirmation and runs the scene**; the watch only relays the request (via the client phone, if the watch is paired to a client).
+Come su un client, il **master prepara la conferma ed esegue la scena**; l'orologio si limita a inoltrare la richiesta (tramite il telefono client, se l'orologio è accoppiato a un client).
 
-While a scene is running — or its **Scene ended** banner is still showing on the phone — the tile shows an **End** button with the name of the scene under it. Tap it to end the active scene, or to clear the leftover banner, from your wrist.
+Mentre una scena è in esecuzione, o finché sul telefono è ancora visibile il banner **Scena conclusa**, il riquadro mostra un pulsante **Fine** con sotto il nome della scena. Toccalo per terminare la scena attiva, o per cancellare il banner rimasto, direttamente dal polso.
 
-If the running scene chains into another one, the tile also shows a **Skip** button with the name of the follow-up scene under it. Sono le stesse due scelte del telefono:
+Se la scena in esecuzione passa a un'altra scena, il riquadro mostra anche un pulsante **Salta** con sotto il nome della scena successiva. Sono le stesse due scelte del telefono:
 
-- **End** — the active scene ends. The confirmation tells you that the follow-up will not start.
-- **Skip** — the active scene ends and the follow-up scene starts now. The confirmation names both scenes.
+- **Fine**: la scena attiva termina. La conferma ti dice che la scena successiva non partirà.
+- **Salta**: la scena attiva termina e la scena successiva parte subito. La conferma indica i nomi di entrambe le scene.
 
-The watch's [Loop Status screen](#WearOsSmartwatch-loop-status) also shows the active scene, the time it has left and its follow-up.
+Anche la [schermata Stato loop](#WearOsSmartwatch-loop-status) dell'orologio mostra la scena attiva, il tempo che le resta e la scena successiva.
 
 ---
 
