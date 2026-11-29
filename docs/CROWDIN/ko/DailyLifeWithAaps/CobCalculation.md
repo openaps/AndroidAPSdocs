@@ -1,4 +1,4 @@
-# COB calculation
+# COB 계산
 
 ## AAPS는 COB 값을 어떻게 계산합니까?
 
