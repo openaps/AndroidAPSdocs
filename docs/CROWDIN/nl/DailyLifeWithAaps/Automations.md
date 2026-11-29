@@ -129,9 +129,9 @@ Wees voorzichtig als je een ‘negatieve waarde’ kiest in een ‘Voorwaarde’
 
 ![Vergelijkingsoperatoren](../images/Automations/automation_comparison_operators.png)
 
-**Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
+**Voorbeeld 1:** Een Voorwaarde **"is minder dan"** "-0,1 mmol/l" (of "-2 mg/dl") zal:
 
-Start een **Automatisering** voor elk getal dat **echt kleiner is dan** -0,1 (-2). Dit zijn getallen zoals -0,2, -0,3, -0,4 (-4, -6, -8) enzovoort. Let op: -0,1 (-2) zelf **valt niet** onder deze voorwaarde. (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
+Start een **Automatisering** voor elk getal dat **echt kleiner is dan** -0,1 (-2). Dit zijn getallen zoals -0,2, -0,3, -0,4 (-4, -6, -8) enzovoort. Let op: -0,1 (-2) zelf **valt niet** onder deze voorwaarde. (De voorwaarde "is gelijk aan of kleiner dan -0,1 mmol/l (-2 mg/dl)" _zou_ -0,1 mmol/l of -2 mg/dl wel meetellen).
 
 **Voorbeeld 2:** Een Voorwaarde "is groter dan" -0,1 mmol/l (-2 mg/dl) zal:
 
@@ -306,7 +306,7 @@ Hieronder staan voorbeelden van **automatiseringen**. Meer over **Automatisering
 (automations-low-glucose-temp-target)=
 ### Lage glucose tijdelijk streefdoel
 
-This **Automation** triggers an automatic **Temp Target** when **BG** falls below a certain threshold — here, when glucose is less than 70 mg/dL, a target of 110 mg/dL is started for 30 minutes:
+Deze **Automatisering** start automatisch een **Tijdelijk streefdoel** als de **BG** onder een bepaalde grens zakt — hier wordt, als de glucose lager is dan 70 mg/dl, 30 minuten lang een streefdoel van 110 mg/dl gestart:
 
 ![Voorbeeld: regel voor lage glucose](../images/Automations/automation_example_low_glucose_rule.png)
 
