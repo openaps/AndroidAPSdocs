@@ -31,7 +31,7 @@
 - По умолчанию **AAPS** использует язык телефона (рекомендуется).
 
 - Если вы хотите, чтобы язык **AAPS** отличался от языка телефона, выберите его здесь. В Android 13 и новее **AAPS** регистрирует его в Android как собственный язык приложения, поэтому все его экраны, главный экран, виджеты и формат чисел следуют ему.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Эта настройка всегда называется **Language** (Язык), и каждый язык указан в списке на нем самом (например, *Deutsch*, *Français* или *Polski*). Так вы всегда найдете свой язык, даже если в **AAPS** выбран язык, который вы не можете прочитать.
 
 - Когда вы меняете язык, тексты **AAPS** сразу переключаются на новый язык. Если некоторые тексты все еще на старом языке, перезапустите **AAPS**.
 - В Android 12 эта настройка не показана: **AAPS** всегда использует язык телефона.
@@ -87,9 +87,9 @@
 
 ![Настройки > Защита](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Какую бы защиту вы ни выбрали (настраиваемый пароль, PIN-код или биометрию), окно запроса также принимает ваш **главный пароль**. Если вы забыли настраиваемый пароль или PIN-код, введите вместо него главный пароль.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Настраиваемый пароль или PIN-код, который вы так и не ввели, считается отсутствием защиты: **AAPS** его не запрашивает.
 
 (Preferences-master-password)=
 ### Master password
@@ -115,9 +115,9 @@ A custom password or PIN that you never entered counts as no protection: **AAPS*
 
 ### Application protection
 
-Если приложение защищено, для открытия **AAPS** нужно ввести пароль или использовать биометрическую аутентификацию телефона, а также снова, когда вы возвращаетесь в приложение после окончания [тайм-аута защиты](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Если приложение защищено, для открытия **AAPS** нужно ввести пароль или использовать биометрическую аутентификацию телефона, а также снова, когда вы возвращаетесь в приложение после окончания [тайм-аута защиты](#Preferences-password-and-pin-retention). Пока вы этого не сделаете, экран остается закрытым: ваши ГК, IOB и графики за окном запроса прочитать нельзя.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Если вы отмените запрос или проверка не пройдет, **AAPS** покажет *Ошибка авторизации* и закроет свой экран. В фоновом режиме он продолжает работать, если до этого был успешно открыт.
 
 ### Bolus protection
 
@@ -312,7 +312,7 @@ Status lights give a visual warning for:
 ![Настройки > Настройки усваиваемости](../images/preferences/settings_absorption.png)
 
 (Preferences-min_5m_carbimpact)=
-### SMB min 5m carbs impact (min_5m_carbimpact)
+### SMB: мин. влияние углеводов за 5 мин (min_5m_carbimpact)
 
 Настройка скрыта в [простом режиме](#preferences-simple-mode).
 
