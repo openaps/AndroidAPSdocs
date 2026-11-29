@@ -11,7 +11,7 @@ Some of these issues likely apply to other Bluetooth Insulin pumps too, the Medt
 (bluetoothtroubleshooting-cannot-start-omnipod-with-android-16)=
 
 ## Cannot start Omnipod with Android 16
-- Android 16 needs at a minimum **AAPS** version 3.3.2.1 for the Omnipod DASH to work correctly, as this version has fixes added to specifically address known problems introduced in Android 16 for Omnipod.
+- Android 16 上的 Omnipod DASH 至少需要 **AAPS** 3.3.2.1 版本才能正常工作，因为该版本专门修复了 Android 16 给 Omnipod 带来的已知问题。
 
 ---
 
@@ -19,11 +19,11 @@ Some of these issues likely apply to other Bluetooth Insulin pumps too, the Medt
 
 ## 蓝牙电池优化
 
-Newer versions of Android have enabled Battery optimisation for the system Bluetooth app. This is known to cause some issues for Bluetooth pumps and CGMs.
+较新的 Android 版本为系统蓝牙应用启用了电池优化。 This is known to cause some issues for Bluetooth pumps and CGMs.
 
-If you followed the [Setup Wizard](../SettingUpAaps/SetupWizard.md) and followed the configuration settings in the [Bluetooth Battery Optimisation](#setup-wizard-bluetooth-battery-optimisation) section then this setting should be correct, however if you followed an older version of this guide it's possible you have not changed this setting.
+如果您按照[设置向导](../SettingUpAaps/SetupWizard.md)操作，并按照[蓝牙电池优化](#setup-wizard-bluetooth-battery-optimisation)部分中的配置进行了设置，那么此设置应该是正确的；但如果您是按照本指南的旧版本操作的，可能还没有更改此设置。
 
-Verify this is correctly configured if you have pump and CGM disconnections.
+如果您的泵和 CGM 出现断开连接，请检查此设置是否正确。
 
 ---
 
@@ -33,7 +33,7 @@ Verify this is correctly configured if you have pump and CGM disconnections.
 
 Android 通过权限模型让您控制每个应用在手机上能够执行的操作或访问的内容。对于已安装的每个应用，您都可以选择允许或拒绝特定的权限，例如访问设备上的文件、使用蓝牙、扫描附近的设备等。
 
-**AAPS** requires a number of specific permissions to function, one which is required to ensure that Pods work is the "Nearby devices" permission. There are many other applications which also require this permission, the community is finding that a number of applications when they are granted this permission can cause issues with activating new Pods on some devices.
+**AAPS** 需要一些特定的权限才能工作，其中保证 Pod 正常工作所必需的一个权限是“附近的设备”权限。 There are many other applications which also require this permission, the community is finding that a number of applications when they are granted this permission can cause issues with activating new Pods on some devices.
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission-known-apps)=
 
@@ -48,22 +48,22 @@ Apps in this list have been discussed in one or more places in the community as 
 
 - **myBMW** MyBMW 曾干扰 Medtrum Nano 和 Omnipod DASH。 The MyBMW app prompts regarding permission for "find nearby devices" only once, if you don't grant it, it still works absolutely OK
 
-- **Amazon Alexa**  Removing "Nearby devices" for Alexa app resolved problem for some people but will break the ability to pair Matter IoT devices
+- **Amazon Alexa**  对一些人来说，取消 Alexa 应用的“附近的设备”权限解决了问题，但这样会无法配对 Matter 智能家居（IoT）设备
 
-- **MINI app**  Appears the app is based on myBMW app and might mirror its behavior as a result
+- **MINI app**  该应用似乎基于 myBMW 应用，因此可能有相同的行为
 
-- **BM2** Solar Battery Monitoring app, used in some camper van and camping solar setups: when the app was running, it prevented activation of a new Pod. Force Stopping the app while activating a new pod is a workaround to the issue. Running the app after that didn't appear to interfere with Dash functionality (On a Pixel 8 Pro running A16).
+- **BM2** 太阳能电池监控应用，用于一些露营车和露营太阳能设备：当该应用运行时，它阻止了新 Pod 的激活。在激活新 Pod 时强制停止该应用，可以绕过这个问题。 Running the app after that didn't appear to interfere with Dash functionality (On a Pixel 8 Pro running A16).
 
 (bluetoothtroubleshooting-revoke-nearby-device-permission)=
 
 ### 如何取消其他应用的“附近的设备”权限：
-If you are facing issues activating a new Pod and you are running on the correct supported version of **AAPS** for your version of Android, it may be necessary to revoke the permission for other apps while activating a new Pod.
+如果您在激活新 Pod 时遇到问题，并且您使用的 **AAPS** 版本正确支持您的 Android 版本，那么在激活新 Pod 时，可能需要取消其他应用的此权限。
 
-Follow this procedure to revoke the "Nearby device" permission for all apps except **AAPS**:
+请按照以下步骤，取消除 **AAPS** 之外所有应用的“附近的设备”权限：
 
 ```{admonition} Menus and settings
 :class: note
-本指南中的截图和说明来自 Google Pixel 8 Pro 上的原生 Android 16。 Other manufacturers and devices will likely not exactly match these menus and settings descriptions, adjust the steps to suit the device you have and if you are stuck see [Where to get help for dash](#omnipod-dash-where-to-get-help-for-dash) section on how to reach out to the community for support.
+本指南中的截图和说明来自 Google Pixel 8 Pro 上的原生 Android 16。其他制造商和设备的菜单和设置可能与这些描述不完全一致，请根据您的设备调整步骤；如果遇到困难，请参阅[在哪里获取 Dash 帮助](#omnipod-dash-where-to-get-help-for-dash)部分，了解如何向社区寻求支持。
 ```
 
 1. Open Android settings on your phone, scroll down and press on **Security and privacy (1)**.
@@ -103,7 +103,7 @@ Follow this procedure to revoke the "Nearby device" permission for all apps exce
 
 ### 如何重新启用系统应用和其他应用的“附近的设备”权限：
 
-1. If required Reference the **"How to revoke 'Nearby device' permissions for other apps"** section on how to get to the app privacy settings, then once in the **Nearby device** configuration proceed to 2.
+1. 如有需要，请参考**“如何取消其他应用的‘附近的设备’权限”**部分，了解如何进入应用的隐私设置；进入 **附近的设备** 设置后，继续第 2 步。
 
 2. 浏览应用列表，点击您要允许“**附近的设备**”权限的应用。
 
@@ -122,7 +122,7 @@ Follow this procedure to revoke the "Nearby device" permission for all apps exce
 
    ![android_auto_nearby_dev_missing_hamburger](../images/android_16/android_auto_nearby_dev_missing_hamburger.png) ![android_auto_nearby_show_system](../images/android_16/android_auto_nearby_show_system.png) ![android_nearby_dev_system](../images/android_16/android_nearby_dev_system.png)
 
-5. Follow the guidance in **"How to revoke 'Nearby device' permissions for other apps"** in reverse to re-enable permissions for each app.
+5. 按照**“如何取消其他应用的‘附近的设备’权限”**中的说明反向操作，为每个应用重新启用权限。
 
 ---
 
