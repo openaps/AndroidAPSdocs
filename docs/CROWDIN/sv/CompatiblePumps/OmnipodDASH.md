@@ -399,7 +399,7 @@ Den är användbar för att kontrollera bolusar, tillfälliga basaler och basalk
 
 2. Skärmen **Pod-historik** öppnas med filtret **Alla** valt. Den listar varje kommando med tid och resultat, nyaste först, grupperat per dag. Använd filterknapparna högst upp (till exempel **Bolusar** eller **Basaldoser**) för att bara visa en typ av kommando. Tryck på bakåtpilen för att gå tillbaka till DASH-pumpskärmen.
 
-   ![The Pod History filter buttons](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![The Pod History list with TBRs, an SMB and a basal correction](../images/v4/Pumps/dash_pod_history_list.png)
+   ![Filterknapparna i Pod-historik](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Listan i Pod-historik med TBR, en SMB och en basalkorrigering](../images/v4/Pumps/dash_pod_history_list.png)
 
    För bolusar följs mängden av bolustypen när det inte är en vanlig bolus, till exempel *0,05 U (SMB)* eller *0,05 U (Basalkorrigering)*. En basalkorrigering är en mycket liten bolus (en puls från podden, 0,05 U) som drivrutinen skickar själv; du har inte begärt den.
 
@@ -490,13 +490,13 @@ Välj om **AAPS** ska spela upp ett ljud med sina aviseringar när det är osäk
 
 ## Insulin- och kanylålder
 
-[Statusraden](#screens-sensor-level-battery) på huvudskärmen visar åldern på ditt insulin och din kanyl. With Omnipod, these work a little differently than with tube-based pumps: the cannula row is called **Patch pump**.
+[Statusraden](#screens-sensor-level-battery) på huvudskärmen visar åldern på ditt insulin och din kanyl. Med Omnipod fungerar de lite annorlunda än med pumpar med slang: raden för kanylen heter **Slanglös pump**.
 
-**AAPS** registrerar automatiskt ett kanylbyte och ett insulinbyte varje gång du aktiverar en pod. This resets the **Patch pump** and **Insulin** ages to zero after every pod change. Du behöver inte registrera dem själv med **Förfyllning**. Det beror på att podden skjuter in kanylen direkt i huden där den sitter: Omnipod använder ingen slang.
+**AAPS** registrerar automatiskt ett kanylbyte och ett insulinbyte varje gång du aktiverar en pod. Det nollställer åldern för **Slanglös pump** och **Insulin** efter varje podbyte. Du behöver inte registrera dem själv med **Förfyllning**. Det beror på att podden skjuter in kanylen direkt i huden där den sitter: Omnipod använder ingen slang.
 
 Åldern för **Pumpbatteri** rapporteras inte: batteriet och insulinreservoaren är inbyggda i varje pod, och batteriet räcker alltid längre än själva podden (högst 80 timmar).
 
-![Expanded status panel with Omnipod DASH: Patch pump and Insulin ages, no Pump battery row](../images/v4/Pumps/dash_status_panel.png)
+![Utökad statuspanel med Omnipod DASH: åldern för Slanglös pump och Insulin, ingen rad för Pumpbatteri](../images/v4/Pumps/dash_status_panel.png)
 
 ### Nivå
 
