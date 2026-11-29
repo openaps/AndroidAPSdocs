@@ -1,9 +1,9 @@
 (aaps-builder)=
 
-# Browser build with AAPS Builder
+# Build da browser con AAPS Builder
 
 ```{note}
-This is the recommended way to build AAPS from an **Android phone**. It also works from any computer browser. For the other ways to build from a computer or an iPhone, see the [Browser build](BrowserBuild.md) overview.
+Questo è il modo consigliato per creare AAPS da un **telefono Android**. Funziona anche da qualsiasi browser su un computer. Per gli altri modi di creare l'app da un computer o da un iPhone, vedi la panoramica [Build da browser](BrowserBuild.md).
 ```
 
 ```{contents} In this page
@@ -11,100 +11,100 @@ This is the recommended way to build AAPS from an **Android phone**. It also wor
 :depth: 2
 ```
 
-**AAPS Builder** builds the AAPS app for you in GitHub, the free code-hosting website. There is nothing to install on your phone, and no preparation file to open.
+**AAPS Builder** crea l'app AAPS per te in GitHub, il sito gratuito che ospita il codice. Non devi installare nulla sul telefono e non c'è nessun file di preparazione da aprire.
 
-Una pagina di configurazione ti guida passo per passo. It takes about 10 minutes the first time:
+Una pagina di configurazione ti guida passo per passo. La prima volta servono circa 10 minuti:
 
-1. Create your own **private copy** of AAPS Builder in your GitHub account: the setup page opens GitHub with everything filled in, you only confirm. The build workflow, the file that tells GitHub how to build AAPS, is already in it.
+1. Crea la tua **copia privata** di AAPS Builder nel tuo account GitHub: la pagina di configurazione apre GitHub con tutto già compilato, tu devi solo confermare. Il workflow di build, il file che dice a GitHub come creare AAPS, c'è già.
 2. Crea o carica la tua **chiave di firma** (il keystore).
-3. Give the key to your repository as a GitHub **secret**.
-4. Fai la **build** dell'app. One build takes 15 to 30 minutes.
+3. Consegna la chiave al tuo repository come **secret** di GitHub.
+4. Fai la **build** dell'app. Una build richiede da 15 a 30 minuti.
 5. **Scarica e installa** l'app sul telefono.
 
-You do **not** need to fork AndroidAPS: the AAPS source code is downloaded from the official AndroidAPS repository at every build. You also do **not** need Google Drive: you download the app directly from GitHub.
+**Non** devi fare il fork di AndroidAPS: il codice sorgente di AAPS viene scaricato dal repository ufficiale di AndroidAPS a ogni build. **Non** serve nemmeno Google Drive: scarichi l'app direttamente da GitHub.
 
 ```{admonition} Where the code comes from
 :class: note
 
-The build workflow is maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository, and your repository is a copy of it. The [workflow](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml) in your copy is short: it runs the [build steps](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/aaps-builder.yml) kept in that repository, so improvements reach you without any change to your repository. Puoi leggere entrambi i file. Durante la build, il workflow scarica solo il codice sorgente ufficiale di AAPS e gli strumenti di build di GitHub. Your keystore never leaves your browser and your private repository.
+Il workflow di build è mantenuto dagli sviluppatori di AAPS nel repository [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder), e il tuo repository ne è una copia. Il [workflow](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml) della tua copia è breve: esegue i [passi di build](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/aaps-builder.yml) che si trovano in quel repository, così i miglioramenti ti arrivano senza cambiare nulla nel tuo repository. Puoi leggere entrambi i file. Durante la build, il workflow scarica solo il codice sorgente ufficiale di AAPS e gli strumenti di build di GitHub. Il tuo keystore non lascia mai il tuo browser e il tuo repository privato.
 ```
 
 (aaps-builder-before-you-start)=
 
 ## Prima di iniziare
 
-You will need:
+Ti serve:
 
-- Un **account GitHub** (gratuito). If you don't have one, create it on [github.com](https://github.com/signup) first.
-- A **web browser**: Chrome on your phone, or any browser on a computer. Log in to github.com in that browser before you start.
-- **GitHub app on your phone?** You can keep it. Some buttons of the setup page then open the app instead of Chrome. La build funziona nell'app, ma l'app **non può scaricare** l'AAPS finito: il [passo 5](#aaps-builder-step5) spiega come passare a Chrome per il download.
-- Your **existing keystore** (`.jks` file), its password and its alias, if you built AAPS before and want to update it without reinstalling.
+- Un **account GitHub** (gratuito). Se non ne hai uno, creane uno prima su [github.com](https://github.com/signup).
+- Un **browser**: Chrome sul telefono, o qualsiasi browser su un computer. Accedi a github.com in quel browser prima di iniziare.
+- **App GitHub sul telefono?** Puoi tenerla. Allora alcuni pulsanti della pagina di configurazione aprono l'app invece di Chrome. La build funziona nell'app, ma l'app **non può scaricare** l'AAPS finito: il [passo 5](#aaps-builder-step5) spiega come passare a Chrome per il download.
+- Il tuo **keystore esistente** (file `.jks`), la sua password e il suo alias, se hai già creato AAPS in passato e vuoi aggiornarlo senza reinstallarlo.
 
 ```{warning}
-**Your build repository must stay private.** Everything a build produces is visible to anyone who can see the repository. La pagina di configurazione crea per te un repository privato. Never change it to public, and don't **fork** AAPS Builder instead: a fork is always public.
+**Il repository di build deve restare privato.** Tutto ciò che una build produce è visibile a chiunque possa vedere il repository. La pagina di configurazione crea per te un repository privato. Non renderlo mai pubblico e non fare invece il **fork** di AAPS Builder: un fork è sempre pubblico.
 
 Un repository privato ha 2000 minuti gratuiti di GitHub Actions al mese, abbastanza per diverse build.
 ```
 
 ```{warning}
-**New key or existing key: this decides whether you can update AAPS.**
+**Chiave nuova o chiave esistente: da questo dipende se potrai aggiornare AAPS.**
 
-- **You already have AAPS on your phone, built with a keystore you still have**: choose **I already have a keystore** on the setup page and upload it. Your next build will update AAPS in place. Built AAPS with the previous browser build (your own fork)? Il tuo keystore è nel tuo fork: [prima fanne una copia](#aaps-builder-from-fork).
-- **You build AAPS for the first time, or you lost your keystore or its password**: choose **Create a new key**. An app signed with a new key **cannot update** an AAPS signed with another key. You must export your settings, copy the file off your phone, uninstall the old AAPS, install the new one, then import your settings: see [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+- **Hai già AAPS sul telefono, creato con un keystore che hai ancora**: scegli **Ho già un keystore** nella pagina di configurazione e caricalo. La prossima build aggiornerà AAPS senza reinstallarlo. Hai creato AAPS con la build da browser precedente (il tuo fork)? Il tuo keystore è nel tuo fork: [prima fanne una copia](#aaps-builder-from-fork).
+- **Crei AAPS per la prima volta, oppure hai perso il keystore o la sua password**: scegli **Crea una nuova chiave**. Un'app firmata con una chiave nuova **non può aggiornare** un AAPS firmato con un'altra chiave. Devi esportare le impostazioni, copiare il file fuori dal telefono, disinstallare il vecchio AAPS, installare il nuovo e poi importare le impostazioni: vedi [Reinstallare AAPS con un nuovo keystore](#reinstall-aaps).
 
-Da quel momento usa sempre la stessa chiave. When you create a new key, download the backup the page offers and store it with its password and its alias (`key0`) somewhere safe, off your phone.
+Da quel momento usa sempre la stessa chiave. Quando crei una nuova chiave, scarica il backup che la pagina offre e conservalo con la sua password e il suo alias (`key0`) in un posto sicuro, fuori dal telefono.
 ```
 
 (aaps-builder-from-fork)=
 
-## Coming from the previous browser build (fork)
+## Se vieni dalla build da browser precedente (fork)
 
-Skip this section if you never built AAPS with the previous browser build method (your own copy, or fork, of AndroidAPS in GitHub, with the preparation file and Google Drive).
+Salta questa sezione se non hai mai creato AAPS con il metodo precedente di build da browser (la tua copia, o fork, di AndroidAPS in GitHub, con il file di preparazione e Google Drive).
 
-Il tuo keystore è salvato come secret nel tuo fork. GitHub non mostra mai più un secret, quindi non puoi copiarlo nel tuo nuovo repository. Get a copy of your keystore first, then use it in [step 2](#aaps-builder-step2) with **I already have a keystore**.
+Il tuo keystore è salvato come secret nel tuo fork. GitHub non mostra mai più un secret, quindi non puoi copiarlo nel tuo nuovo repository. Prima fai una copia del tuo keystore, poi usala nel [passo 2](#aaps-builder-step2) con **Ho già un keystore**.
 
 ```{warning}
-Don't choose **Create a new key**. AAPS built with a new key cannot update the AAPS on your phone.
+Non scegliere **Crea una nuova chiave**. Un AAPS creato con una chiave nuova non può aggiornare l'AAPS che hai sul telefono.
 ```
 
 Qual è il tuo caso?
 
-- **You used Option 2** (you uploaded your own keystore from Android Studio), and you still have the `.jks` file, its passwords and its alias: nothing to do here. Usa quel file nel passo 2.
-- **You used Option 1** (the preparation file created your key), or you no longer have your keystore file: export it from your fork as below.
+- **Hai usato l'Opzione 2** (hai caricato il tuo keystore da Android Studio) e hai ancora il file `.jks`, le sue password e il suo alias: qui non devi fare nulla. Usa quel file nel passo 2.
+- **Hai usato l'Opzione 1** (il file di preparazione ha creato la tua chiave), oppure non hai più il file del keystore: esportalo dal tuo fork come descritto sotto.
 
 Per esportare il keystore dal tuo fork:
 
-1. In your fork, open **Settings** → **Secrets and variables** → **Actions** and add a secret named `ZIP_PASSWORD`. Scegli una password con solo lettere inglesi e numeri. Protegge il file che stai per creare.
-2. Apri la scheda **Actions** del tuo fork, tocca **CI Keystore Export**, poi **Run workflow**. More details: [Export your keystore](#ci-keystore-export).
-3. When the run has a green check, open your Google Drive: the file `keystore.zip` is in the folder **AAPS** → **KeyStore**. If the run fails at the Google Drive step, your fork's Google Drive access has expired: see [Google refresh token expired](#aaps-ci-google-token-expired).
-4. Download `keystore.zip` and open it with your `ZIP_PASSWORD`: on a computer, or on your phone with a file manager app that can open password-protected ZIP files. Contiene:
+1. Nel tuo fork apri **Settings** → **Secrets and variables** → **Actions** e aggiungi un secret chiamato `ZIP_PASSWORD`. Scegli una password con solo lettere inglesi e numeri. Protegge il file che stai per creare.
+2. Apri la scheda **Actions** del tuo fork, tocca **CI Keystore Export**, poi **Run workflow**. Più dettagli: [Esportare il keystore](#ci-keystore-export).
+3. Quando l'esecuzione ha il segno di spunta verde, apri il tuo Google Drive: il file `keystore.zip` è nella cartella **AAPS** → **KeyStore**. Se l'esecuzione fallisce al passo di Google Drive, l'accesso a Google Drive del tuo fork è scaduto: vedi [Google refresh token scaduto](#aaps-ci-google-token-expired).
+4. Scarica `keystore.zip` e aprilo con la tua `ZIP_PASSWORD`: su un computer, oppure sul telefono con un'app di gestione file che sappia aprire i file ZIP protetti da password. Contiene:
    - `keystore.jks`: il tuo keystore,
-   - `keyStoreInfo.txt`: your `KEYSTORE_PASSWORD`, `KEY_PASSWORD` and `ALIAS` (usually `key0`).
+   - `keyStoreInfo.txt`: la tua `KEYSTORE_PASSWORD`, `KEY_PASSWORD` e `ALIAS` (di solito `key0`).
 5. Copia `keystore.jks` sul telefono (o su Google Drive, così puoi sceglierlo da lì).
 
 Nel [passo 2](#aaps-builder-step2) della pagina di configurazione:
 
-1. Tap **I already have a keystore**.
-2. In **Keystore file**, choose `keystore.jks`.
-3. In **Keystore password**, type the `KEYSTORE_PASSWORD` from `keyStoreInfo.txt`.
-4. In **Key alias**, pick or type the `ALIAS` from `keyStoreInfo.txt`.
-5. If `KEY_PASSWORD` is different from `KEYSTORE_PASSWORD`, untick **Key password is the same as the keystore password** and type the `KEY_PASSWORD`.
+1. Tocca **Ho già un keystore**.
+2. In **File keystore**, scegli `keystore.jks`.
+3. In **Password del keystore**, scrivi la `KEYSTORE_PASSWORD` di `keyStoreInfo.txt`.
+4. In **Alias della chiave**, scegli o scrivi l'`ALIAS` di `keyStoreInfo.txt`.
+5. Se `KEY_PASSWORD` è diversa da `KEYSTORE_PASSWORD`, togli la spunta a **La password della chiave è uguale a quella del keystore** e scrivi la `KEY_PASSWORD`.
 
 Conserva `keystore.zip` e la sua `ZIP_PASSWORD` in un posto sicuro, fuori dal telefono: è il backup della tua chiave.
 
-To also save the builds of AAPS Builder in Google Drive, do [step 6](#aaps-builder-google-drive): the setup page gets a new `GDRIVE_OAUTH2` for you. You can keep your fork until AAPS built with AAPS Builder is installed on your phone.
+Per salvare in Google Drive anche le build di AAPS Builder, fai il [passo 6](#aaps-builder-google-drive): la pagina di configurazione ti procura un nuovo `GDRIVE_OAUTH2`. Puoi tenere il tuo fork finché l'AAPS creato con AAPS Builder non è installato sul telefono.
 
 ## Apri la pagina di configurazione
 
 **→ [Apri la pagina di configurazione di AAPS Builder](#aaps-builder-setup)**
 
-La pagina di configurazione fa parte di questa documentazione, nella tua lingua. Keep this page open in another tab as well: the sections below explain each step of the setup page in more detail, with screenshots.
+La pagina di configurazione fa parte di questa documentazione, nella tua lingua. Tieni aperta anche questa pagina in un'altra scheda: le sezioni qui sotto spiegano ogni passo della pagina di configurazione più in dettaglio, con le schermate.
 
 La pagina di configurazione apre ogni pagina di GitHub in una nuova scheda di Chrome. Per tornare alla pagina di configurazione, tocca il pulsante delle schede accanto alla barra degli indirizzi di Chrome (il quadrato con un numero) e scegli la pagina di configurazione di AAPS Builder.
 
 ![Selettore delle schede](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
-The setup page runs entirely in your browser: your key and passwords are never sent anywhere, except into the GitHub secret you paste them into yourself. A GitHub viene inviato solo il tuo nome utente GitHub, per controllare che esista. It remembers your GitHub username and repository name, so you can come back to it at any time to reopen your secrets page or your builds.
+La pagina di configurazione funziona interamente nel tuo browser: la tua chiave e le tue password non vengono mai inviate da nessuna parte, tranne nel secret di GitHub in cui le incolli tu. A GitHub viene inviato solo il tuo nome utente GitHub, per controllare che esista. La pagina ricorda il tuo nome utente GitHub e il nome del repository, così puoi tornarci in qualsiasi momento per riaprire la pagina dei secret o le tue build.
 
 ![La pagina di configurazione di AAPS Builder](../images/Building-the-App/CI/AapsBuilder30_Step1.png)
 
@@ -112,44 +112,44 @@ The setup page runs entirely in your browser: your key and passwords are never s
 
 ## Passo 1 – Crea il tuo repository di build privato
 
-This step creates your own private copy of AAPS Builder in your GitHub account, with the build workflow already in it. Only you can see it and the apps it builds.
+Questo passo crea la tua copia privata di AAPS Builder nel tuo account GitHub, con il workflow di build già dentro. Solo tu puoi vederlo, insieme alle app che crea.
 
-1. Make sure you are logged in to github.com in this browser.
+1. Assicurati di aver fatto l'accesso a github.com in questo browser.
 
-2. In **Your GitHub username**, type your GitHub username, not your e-mail. The page checks it with GitHub: **✓ GitHub user found** means it is right.
+2. In **Il tuo nome utente GitHub**, scrivi il tuo nome utente GitHub, non la tua e-mail. La pagina lo controlla con GitHub: **✓ Utente GitHub trovato** significa che è giusto.
 
-3. In **Name of your repository**, keep the suggestion `my-aaps`. If you already created your repository with another name, type that exact name.
+3. In **Nome del tuo repository**, lascia il suggerimento `my-aaps`. Se hai già creato il repository con un altro nome, scrivi esattamente quel nome.
 
    ```{note}
-   **Hai già un repository AAPS Builder** (creato con una versione precedente della pagina di configurazione)? Don't create a new one: type its exact name, skip **Create my private repository**, and update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). I tuoi secret restano come sono. Se vuoi comunque un nuovo repository, scegli un nome che non hai ancora, per esempio `my-aaps-2`, e usa lo stesso keystore nel passo 2.
+   **Hai già un repository AAPS Builder** (creato con una versione precedente della pagina di configurazione)? Non crearne uno nuovo: scrivi il suo nome esatto, salta **Crea il mio repository privato** e aggiorna il suo workflow una volta, come spiegato in [Aggiornare AAPS](#aaps-builder-updates). I tuoi secret restano come sono. Se vuoi comunque un nuovo repository, scegli un nome che non hai ancora, per esempio `my-aaps-2`, e usa lo stesso keystore nel passo 2.
 
    Non scrivere il nome del tuo fork di AndroidAPS: un fork è pubblico e fa già la build con il suo workflow **AAPS CI**.
    ```
 
-   ![Setup page step 1 filled in](../images/Building-the-App/CI/AapsBuilder31_Step1Filled.png)
+   ![Pagina di configurazione, passo 1 compilato](../images/Building-the-App/CI/AapsBuilder31_Step1Filled.png)
 
-4. Check the line **Your repository:** it shows `github.com/<your username>/my-aaps`. The setup page remembers the name from your last visit: check it every time before you use its buttons.
+4. Controlla la riga **Il tuo repository:**: mostra `github.com/<tuo nome utente>/my-aaps`. La pagina di configurazione ricorda il nome dall'ultima visita: controllalo ogni volta, prima di usare i suoi pulsanti.
 
-5. Tap **Create my private repository**.
+5. Tocca **Crea il mio repository privato**.
 
-   ![The repository line and the Create my private repository button](../images/Building-the-App/CI/AapsBuilder33_Step1Button.png)
+   ![La riga del repository e il pulsante Crea il mio repository privato](../images/Building-the-App/CI/AapsBuilder33_Step1Button.png)
 
-6. GitHub apre **Create a new repository** (crea un nuovo repository) in una nuova scheda. Everything is already filled in: under **Start with a template**, the template `nightscout/aaps-builder` with **Include all branches** off, and under **General**, your account as **Owner** and the name you chose.
+6. GitHub apre **Create a new repository** (crea un nuovo repository) in una nuova scheda. Tutto è già compilato: sotto **Start with a template** c'è il template `nightscout/aaps-builder` con **Include all branches** disattivato, e sotto **General** il tuo account come **Owner** e il nome che hai scelto.
 
-   ![GitHub Create a new repository page](../images/Building-the-App/CI/AapsBuilder32_GitHubNewRepo.png)
+   ![Pagina GitHub "Create a new repository" (crea un nuovo repository)](../images/Building-the-App/CI/AapsBuilder32_GitHubNewRepo.png)
 
-   Don't change anything.
+   Non cambiare nulla.
 
-7. Scroll down: under **Configuration**, **Choose visibility** is already **Private**. Tap the green **Create repository** button.
+7. Scorri in basso: sotto **Configuration**, **Choose visibility** è già su **Private**. Tocca il pulsante verde **Create repository**.
 
-   ![Visibility Private and the Create repository button](../images/Building-the-App/CI/AapsBuilder34_GitHubCreate.png)
+   ![Visibility Private e il pulsante Create repository](../images/Building-the-App/CI/AapsBuilder34_GitHubCreate.png)
 
    GitHub mostra il tuo nuovo repository: contiene una cartella `.github` (con il workflow di build) e un file `README.md`. **Torna alla scheda della pagina di configurazione** per il passo 2: tocca il pulsante delle schede accanto alla barra degli indirizzi di Chrome e scegli la pagina di configurazione.
 
    ![Nuovo repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
-**Il tuo nuovo repository è vuoto**, senza file? It was not created from the template, and it cannot build. Delete it (**Settings** → bottom of the page → **Delete this repository**), then tap **Create my private repository** on the setup page again.
+**Il tuo nuovo repository è vuoto**, senza file? Non è stato creato dal template e non può fare la build. Cancellalo (**Settings** → in fondo alla pagina → **Delete this repository**), poi tocca di nuovo **Crea il mio repository privato** nella pagina di configurazione.
 ```
 
 ```{tip}
@@ -160,217 +160,217 @@ GitHub dice **my-aaps already exists in this account** (my-aaps esiste già in q
 
 ## Passo 2 – La tua chiave di firma
 
-The app must be signed with your own key. Scegli una delle due schede. Read the [new key or existing key warning](#aaps-builder-before-you-start) first.
+L'app deve essere firmata con la tua chiave. Scegli una delle due schede. Leggi prima l'[avviso su chiave nuova o chiave esistente](#aaps-builder-before-you-start).
 
 ![Passo 2 della pagina di configurazione: le due opzioni per la chiave](../images/Building-the-App/CI/AapsBuilder40_Step3.png)
 
-### I already have a keystore
+### Ho già un keystore
 
-1. Tap **I already have a keystore**.
-2. In **Keystore file**, choose your `.jks` file (or `.keystore`, `.p12`, `.pfx`). On a phone, copy the file to your phone or to Google Drive first.
-3. In **Keystore password**, type the keystore password.
-4. In **Key alias**, pick your alias from the list, or type it if there is no list. Per i keystore creati con Android Studio di solito è `key0`.
-5. If your key password is different from the keystore password, untick **Key password is the same as the keystore password** and type the key password.
-6. Tap **Check and continue**.
+1. Tocca **Ho già un keystore**.
+2. In **File keystore**, scegli il tuo file `.jks` (oppure `.keystore`, `.p12`, `.pfx`). Su un telefono, copia prima il file sul telefono o su Google Drive.
+3. In **Password del keystore**, scrivi la password del keystore.
+4. In **Alias della chiave**, scegli il tuo alias dall'elenco, oppure scrivilo se non c'è un elenco. Per i keystore creati con Android Studio di solito è `key0`.
+5. Se la password della chiave è diversa da quella del keystore, togli la spunta a **La password della chiave è uguale a quella del keystore** e scrivi la password della chiave.
+6. Tocca **Controlla e continua**.
 
-La pagina controlla la password e l'alias sul tuo dispositivo. **Keystore OK! Continue with step 3.** means everything is right. If it says the password will be checked when you build, continue anyway: the build tells you if something is wrong.
+La pagina controlla la password e l'alias sul tuo dispositivo. **Keystore OK! Continua con il passo 3.** significa che tutto è a posto. Se dice che la password verrà controllata durante la build, continua comunque: la build ti avvisa se qualcosa non va.
 
-### Create a new key
+### Crea una nuova chiave
 
-1. Tap **Create a new key**.
+1. Tocca **Crea una nuova chiave**.
 
-2. Scegli una password e scrivila due volte. Regole: almeno 8 caratteri, solo le lettere a–z e A–Z, le cifre 0–9 e simboli come `! ? #`. No spaces, no accented letters, and not the `|` character.
+2. Scegli una password e scrivila due volte. Regole: almeno 8 caratteri, solo le lettere a–z e A–Z, le cifre 0–9 e simboli come `! ? #`. Niente spazi, niente lettere accentate e non il carattere `|`.
 
-3. Tap **Create key**. It takes a few seconds before **Key created** appears.
+3. Tocca **Crea chiave**. Servono alcuni secondi prima che compaia **Chiave creata**.
 
-   ![New key form with the password typed twice](../images/Building-the-App/CI/AapsBuilder41_NewKey.png)
+   ![Modulo della nuova chiave con la password scritta due volte](../images/Building-the-App/CI/AapsBuilder41_NewKey.png)
 
-4. Tap **Download backup (aaps-keystore.jks)**. Se Chrome chiede **Scaricare di nuovo il file?**, sul telefono c'è già un backup più vecchio con lo stesso nome: tocca **Scarica di nuovo**. Chrome then saves the new key as `aaps-keystore (1).jks`: that is the file that goes with this key, keep it and don't mix it up with the older one.
+4. Tocca **Scarica il backup (aaps-keystore.jks)**. Se Chrome chiede **Scaricare di nuovo il file?**, sul telefono c'è già un backup più vecchio con lo stesso nome: tocca **Scarica di nuovo**. Chrome salva allora la nuova chiave come `aaps-keystore (1).jks`: è il file che va con questa chiave. Conservalo e non confonderlo con quello più vecchio.
 
-   Keep these three together, somewhere safe off your phone (for example your own cloud storage):
+   Tieni insieme queste tre cose, in un posto sicuro fuori dal telefono (per esempio nel tuo spazio cloud):
 
    - il file `aaps-keystore.jks`,
    - la tua password,
    - l'alias della chiave: **`key0`**.
 
-   You need all three if you ever build AAPS another way, for example with Android Studio. Le chiavi create con una versione precedente della pagina di configurazione hanno l'alias `aaps`.
+   Ti servono tutti e tre se un giorno creerai AAPS in un altro modo, per esempio con Android Studio. Le chiavi create con una versione precedente della pagina di configurazione hanno l'alias `aaps`.
 
-   ![Key created and the backup box](../images/Building-the-App/CI/AapsBuilder42_KeyCreated.png)
+   ![Chiave creata e riquadro del backup](../images/Building-the-App/CI/AapsBuilder42_KeyCreated.png)
 
 (aaps-builder-step3)=
 
-## Step 3 – Give the key to your repository
+## Passo 3 – Consegna la chiave al tuo repository
 
-Il passo 3 si sblocca quando il passo 2 è fatto. Your key, its passwords and its alias are packed into one value, the `KEYSTORE_SET` secret.
+Il passo 3 si sblocca quando il passo 2 è fatto. La tua chiave, le sue password e il suo alias vengono riuniti in un unico valore, il secret `KEYSTORE_SET`.
 
-1. Tap **Open the secrets page**.
+1. Tocca **Apri la pagina dei secret**.
 
 ![Passo 3 della pagina di configurazione](../images/Building-the-App/CI/AapsBuilder43_Step4.png)
 
-2. GitHub apre la pagina **New secret** (nuovo secret) del tuo repository. On a phone, it is below the settings menu: scroll down.
+2. GitHub apre la pagina **New secret** (nuovo secret) del tuo repository. Su un telefono si trova sotto il menu delle impostazioni: scorri verso il basso.
 
-![GitHub New secret form](../images/Building-the-App/CI/AapsBuilder11_NewSecret.png)
+![Modulo "New secret" di GitHub](../images/Building-the-App/CI/AapsBuilder11_NewSecret.png)
 
-3. Switch to the setup page tab and tap **Copy name**. Switch back to the GitHub tab and paste it into the small **Name** field. Il nome è `KEYSTORE_SET`.
+3. Passa alla scheda della pagina di configurazione e tocca **Copia nome**. Torna alla scheda di GitHub e incollalo nel piccolo campo **Name** (nome). Il nome è `KEYSTORE_SET`.
 
-4. Switch to the setup page tab and tap **Copy secret**. Switch back to the GitHub tab and paste it into the big **Secret** box (long press on a phone). The secret is a very long code, thousands of characters: the setup page shows its first characters next to the button. Don't paste the word `KEYSTORE_SET` there.
+4. Passa alla scheda della pagina di configurazione e tocca **Copia secret**. Torna alla scheda di GitHub e incollalo nel grande riquadro **Secret** (su un telefono, con una pressione lunga). Il secret è un codice molto lungo, di migliaia di caratteri: la pagina di configurazione ne mostra i primi caratteri accanto al pulsante. Non incollarci la parola `KEYSTORE_SET`.
 
-5. Tocca **Add secret** (aggiungi secret). `KEYSTORE_SET` now shows under **Repository secrets**.
+5. Tocca **Add secret** (aggiungi secret). `KEYSTORE_SET` ora compare sotto **Repository secrets** (secret del repository).
 
-![Repository secrets list with KEYSTORE_SET](../images/Building-the-App/CI/AapsBuilder13_SecretList.png)
+![Elenco dei secret del repository con KEYSTORE_SET](../images/Building-the-App/CI/AapsBuilder13_SecretList.png)
 
-You only need to do this once.
+Questo passo si fa una volta sola.
 
 ```{tip}
-GitHub shows **Page not found** (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise the username or repository name in step 1 doesn't match your repository. Controlla il nome su github.com, correggilo nel passo 1 e tocca di nuovo il pulsante.
+GitHub mostra **Page not found** (404, pagina non trovata)? Prima controlla di aver fatto l'accesso a github.com in questo browser: GitHub mostra 404 per i repository privati quando non hai fatto l'accesso. Altrimenti il nome utente o il nome del repository del passo 1 non corrisponde al tuo repository. Controlla il nome su github.com, correggilo nel passo 1 e tocca di nuovo il pulsante.
 ```
 
 (aaps-builder-step4)=
 
 ## Passo 4 – Fai la build dell'app
 
-1. On the setup page, tap **Open the build page**. GitHub apre la pagina **Build AAPS** del tuo repository.
+1. Nella pagina di configurazione, tocca **Apri la pagina di build**. GitHub apre la pagina **Build AAPS** del tuo repository.
 
-   ![GitHub Build AAPS page with the Run workflow button](../images/Building-the-App/CI/AapsBuilder15_BuildPage.png)
+   ![Pagina GitHub "Build AAPS" con il pulsante Run workflow](../images/Building-the-App/CI/AapsBuilder15_BuildPage.png)
 
-   If the **GitHub app** opens instead: tap **RUN WORKFLOW**, check the version and the variant, and tap **RUN WORKFLOW** again. The app may still show **Nothing to see here**: pull the list down to refresh it and see your build. Poi continua con il passo 4 qui sotto.
+   Se si apre invece l'**app GitHub**: tocca **RUN WORKFLOW**, controlla la versione e la variante, e tocca di nuovo **RUN WORKFLOW**. L'app può ancora mostrare **Nothing to see here** (niente da vedere): trascina l'elenco verso il basso per aggiornarlo e vedere la tua build. Poi continua con il passo 4 qui sotto.
 
-2. If GitHub asks, tap the green button to enable workflows.
+2. Se GitHub lo chiede, tocca il pulsante verde per attivare i workflow.
 
-   The list of workflows shows two entries: use **Build AAPS**. Ignora **AAPS Builder**: contiene i passi di build e non ha il pulsante **Run workflow**.
+   L'elenco dei workflow mostra due voci: usa **Build AAPS**. Ignora **AAPS Builder**: contiene i passi di build e non ha il pulsante **Run workflow**.
 
-3. Tap **Run workflow**. Si apre un piccolo modulo:
-   - **Version**: keep `latest` to build the newest AAPS release, or type a release number such as `4.0.0`.
-   - **Variant**: keep `fullRelease` for normal use with a pump. Le altre varianti sono spiegate in [varianti di build](#browserbuild-variant). `aapsclient3Release` crea **AAPSClient3**, disponibile dalla versione 4.0 di **AAPS** (vedi [Informazioni su AAPSClient, AAPSClient2 e AAPSClient3](#remotecontrol-aapsclient-versions)).
+3. Tocca **Run workflow** (esegui workflow). Si apre un piccolo modulo:
+   - **Version** (versione): lascia `latest` per creare l'ultima release di AAPS, oppure scrivi un numero di release come `4.0.0`.
+   - **Variant** (variante): lascia `fullRelease` per il normale uso con un micro. Le altre varianti sono spiegate in [varianti di build](#browserbuild-variant). `aapsclient3Release` crea **AAPSClient3**, disponibile dalla versione 4.0 di **AAPS** (vedi [Informazioni su AAPSClient, AAPSClient2 e AAPSClient3](#remotecontrol-aapsclient-versions)).
    - Tocca il pulsante verde **Run workflow**.
 
-   ![Run workflow form with latest and fullRelease](../images/Building-the-App/CI/AapsBuilder16_RunWorkflow.png)
+   ![Modulo "Run workflow" con latest e fullRelease](../images/Building-the-App/CI/AapsBuilder16_RunWorkflow.png)
 
 4. La build parte e mostra **In progress** (in corso), con due parti: **AAPS / Check**, poi **AAPS / Build AAPS**.
 
    ![Build in corso](../images/Building-the-App/CI/AapsBuilder45_BuildRunning.png)
 
-5. Aspetta da 15 a 30 minuti. A green check means the build is done. A red cross means it failed: open the build to read the message, then see [troubleshooting](#aaps-builder-troubleshooting).
+5. Aspetta da 15 a 30 minuti. Un segno di spunta verde significa che la build è finita. Una croce rossa significa che è fallita: apri la build per leggere il messaggio, poi vedi la [risoluzione dei problemi](#aaps-builder-troubleshooting).
 
-   ![Finished build with a green check](../images/Building-the-App/CI/AapsBuilder22_BuildDone.png)
+   ![Build finita con il segno di spunta verde](../images/Building-the-App/CI/AapsBuilder22_BuildDone.png)
 
    ```{tip}
-   **E-mail when a build is done:** GitHub only e-mails you when a build fails. To also get an e-mail when it succeeds: on github.com, open your profile picture → **Settings** → **Notifications** → **System** → **Actions**, and untick **Only notify for failed workflows**.
+   **E-mail a build finita:** GitHub ti scrive solo quando una build fallisce. Per riceverla anche quando riesce: su github.com apri la tua immagine del profilo → **Settings** → **Notifications** → **System** → **Actions**, e togli la spunta a **Only notify for failed workflows**.
    ```
 
 Se non c'è il pulsante **Build AAPS** o **Run workflow**:
 
-- Apri il tuo repository e controlla che abbia una cartella `.github` con il file `workflows/build.yml`. If the repository is empty, it was not created from the template: delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-step1) again with the button.
+- Apri il tuo repository e controlla che abbia una cartella `.github` con il file `workflows/build.yml`. Se il repository è vuoto, non è stato creato dal template: cancellalo (**Settings** → in fondo alla pagina → **Delete this repository**) e rifai il [passo 1](#aaps-builder-step1) con il pulsante.
 - Il file c'è, ma GitHub mostra **This workflow does not exist** (questo workflow non esiste): vedi la [risoluzione dei problemi](#aaps-builder-ts-workflow-not-found).
-- Apri la scheda **Actions**. If it says workflows are disabled, tap the green button to enable them, then tap **Build AAPS** in the list.
+- Apri la scheda **Actions**. Se dice che i workflow sono disattivati, tocca il pulsante verde per attivarli, poi tocca **Build AAPS** nell'elenco.
 
 (aaps-builder-step5)=
 
 ## Passo 5 – Installa l'app sul telefono
 
 ```{warning}
-**Before every update**, [export your settings](#ExportImportSettings-Automating-Settings-Export) in AAPS and copy the file **off the phone** (Google Drive, Dropbox…). Keep several older exports and the APK files there too, so you can always go back.
+**Prima di ogni aggiornamento**, [esporta le impostazioni](#ExportImportSettings-Automating-Settings-Export) in AAPS e copia il file **fuori dal telefono** (Google Drive, Dropbox…). Conserva lì anche diverse esportazioni precedenti e i file APK, così puoi sempre tornare indietro.
 ```
 
-1. On your phone, open the setup page in **Chrome**. Log in to github.com if asked.
-2. Tap **Open my builds**, then the newest build with a green check.
+1. Sul telefono, apri la pagina di configurazione in **Chrome**. Accedi a github.com, se richiesto.
+2. Tocca **Apri le mie build**, poi la build più recente con il segno di spunta verde.
 
    ```{admonition} The GitHub app opened instead of Chrome?
    :class: note
 
-   L'app GitHub non può scaricare le build. In the app, open the newest build, then tap **Artifacts ↗**, or tap the share icon at the top and choose **Chrome** (or **Copy link**, then paste the link in Chrome's address bar). La build si apre in Chrome: continua lì con il passo successivo.
+   L'app GitHub non può scaricare le build. Nell'app apri la build più recente, poi tocca **Artifacts ↗**, oppure tocca l'icona di condivisione in alto e scegli **Chrome** (oppure **Copy link**, poi incolla il link nella barra degli indirizzi di Chrome). La build si apre in Chrome: continua lì con il passo successivo.
 
-   To stop GitHub links opening in the app: Android **Settings** → **Apps** → **GitHub** → **Open by default** → turn off **Open supported links**.
+   Per non far aprire i link di GitHub nell'app: **Impostazioni** di Android → **App** → **GitHub** → **Apri per impostazione predefinita** → disattiva **Apri link supportati**.
    ```
 
    ![Build finita: stato Success e 2 artifact](../images/Building-the-App/CI/AapsBuilder50_RunSummary.png)
 
-3. Scroll down to the build summary and tap the **Download AAPS** link.
+3. Scorri fino al riepilogo della build e tocca il link **Download AAPS**.
 
    ![Riepilogo della build con il link Download AAPS](../images/Building-the-App/CI/AapsBuilder51_DownloadLink.png)
 
    ```{tip}
-   Scroll with your finger on the text, not on the diagram of the build steps: the diagram moves instead of the page.
+   Scorri con il dito sul testo, non sul diagramma dei passi della build: il diagramma si muove al posto della pagina.
    ```
 
-   You can also scroll further down to **Artifacts** and tap the download icon next to `aaps-….apk`.
+   Puoi anche scorrere più in basso fino a **Artifacts** e toccare l'icona di download accanto a `aaps-….apk`.
 
    ![Artifacts con le app per il telefono e per l'orologio](../images/Building-the-App/CI/AapsBuilder52_Artifacts.png)
 
-4. Quando il download è finito, apri il menu di Chrome **⋮** → **Download**, tocca `aaps-….apk` e scegli **Installa**. If asked, allow installing apps from this source.
+4. Quando il download è finito, apri il menu di Chrome **⋮** → **Download**, tocca `aaps-….apk` e scegli **Installa**. Se richiesto, consenti l'installazione di app da questa fonte.
 
    ![Download di Chrome con l'APK di AAPS](../images/Building-the-App/CI/AapsBuilder29_Downloads.png)
 
-`aaps-wear-….apk` è l'app per lo smartwatch. Skip it if you don't use one.
+`aaps-wear-….apk` è l'app per lo smartwatch. Saltalo se non ne usi uno.
 
 L'app resta nella pagina della build per **14 giorni**. Non compare sotto **Code** nel tuo repository. Copiala in un posto sicuro, fuori dal telefono, insieme alle esportazioni delle impostazioni.
 
-For more ways to install the app, see [Transferring and Installing AAPS](TransferringAndInstallingAaps.md).
+Per altri modi di installare l'app, vedi [Trasferire e installare AAPS sul telefono](TransferringAndInstallingAaps.md).
 
 ```{note}
-From September 2026, Google's [Android developer verification](#android-developer-verification) may block installing the APK by tapping the file, depending on your country. Le soluzioni gratuite sono spiegate in quella pagina.
+Da settembre 2026, la [verifica degli sviluppatori Android](#android-developer-verification) di Google può impedire di installare l'APK toccando il file, a seconda del tuo Paese. Le soluzioni gratuite sono spiegate in quella pagina.
 ```
 
 (aaps-builder-google-drive)=
 
 ## Passo 6 (facoltativo) – Salva l'app anche in Google Drive
 
-You can also have each build saved to your Google Drive, in the folder `AAPS/<version>`. È facoltativo: l'app è sempre disponibile nella pagina della build.
+Puoi anche far salvare ogni build sul tuo Google Drive, nella cartella `AAPS/<version>`. È facoltativo: l'app è sempre disponibile nella pagina della build.
 
-Serve un altro secret, `GDRIVE_OAUTH2`. Step 6 of the setup page gets it from Google for you, on a phone or a computer. **AAPS** can then only see and change the files it creates in your Google Drive, nothing else.
+Serve un altro secret, `GDRIVE_OAUTH2`. Il passo 6 della pagina di configurazione te lo procura da Google, su un telefono o su un computer. **AAPS** potrà così vedere e modificare solo i file che crea nel tuo Google Drive, nient'altro.
 
-1. On the setup page, tap **Connect Google Drive**. Google si apre in una nuova scheda.
+1. Nella pagina di configurazione, tocca **Collega Google Drive**. Google si apre in una nuova scheda.
 
-2. Scegli il tuo account Google e consenti l'accesso. If Google says the app is not verified, tap **Advanced**, then **Go to …**.
+2. Scegli il tuo account Google e consenti l'accesso. Se Google dice che l'app non è verificata, tocca **Advanced** (avanzate), poi **Go to …** (vai a…).
 
    ![Scegli un account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
    ![Continua](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. The new tab then shows an error such as **This site can't be reached** or **127.0.0.1 refused to connect**. **È normale:** la risposta di Google è nell'indirizzo di quella scheda. Tocca la barra degli indirizzi, poi l'icona di copia accanto all'indirizzo (su un computer: seleziona tutto l'indirizzo e copialo). Inizia con `http://127.0.0.1:47913/`.
+3. La nuova scheda mostra allora un errore come **This site can't be reached** o **127.0.0.1 refused to connect**. **È normale:** la risposta di Google è nell'indirizzo di quella scheda. Tocca la barra degli indirizzi, poi l'icona di copia accanto all'indirizzo (su un computer: seleziona tutto l'indirizzo e copialo). Inizia con `http://127.0.0.1:47913/`.
 
    ![Impossibile raggiungere il sito](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
    ![Icona di copia](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
-4. Go back to the setup page tab within a few minutes: Google's answer is only valid for a short time, and only once. Paste the address into **Paste the copied address here** and tap **Get GDRIVE_OAUTH2**. The page shows **GDRIVE_OAUTH2 is ready**.
+4. Torna alla scheda della pagina di configurazione entro pochi minuti: la risposta di Google vale solo per poco tempo e una sola volta. Incolla l'indirizzo in **Incolla qui l'indirizzo copiato** e tocca **Ottieni GDRIVE_OAUTH2**. La pagina mostra **GDRIVE_OAUTH2 è pronto**.
 
    ![Indirizzo incollato](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
    ![GDRIVE_OAUTH2 è pronto](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
-5. Tap **Open the secrets page**. Tap **Copy name**, then paste it into the small **Name** field (the name is `GDRIVE_OAUTH2`). Tap **Copy secret**, paste it into the big **Secret** box and tap **Add secret**.
+5. Tocca **Apri la pagina dei secret**. Tocca **Copia nome**, poi incollalo nel piccolo campo **Name** (il nome è `GDRIVE_OAUTH2`). Tocca **Copia secret**, incollalo nel grande riquadro **Secret** e tocca **Add secret**.
 
    ![Aggiungi il secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
-From the next build, the APKs are also saved in Google Drive.
+Dalla prossima build, gli APK vengono salvati anche su Google Drive.
 
-Already have a `GDRIVE_OAUTH2` value from the preparation file of the other browser build methods? Funziona anche quello: aggiungilo come secret `GDRIVE_OAUTH2`.
+Hai già un valore `GDRIVE_OAUTH2` dal file di preparazione degli altri metodi di build da browser? Funziona anche quello: aggiungilo come secret `GDRIVE_OAUTH2`.
 
-Google blocca l'accesso se non fai build per 6 mesi o se cambi la password di Google. The build then tells you so: redo these steps. See [Google refresh token expired](#aaps-ci-google-token-expired).
+Google blocca l'accesso se non fai build per 6 mesi o se cambi la password di Google. In quel caso la build te lo segnala: ripeti questi passi. Vedi [Google refresh token scaduto](#aaps-ci-google-token-expired).
 
 (aaps-builder-updates)=
 
 ## Aggiornare AAPS
 
-Your repository never builds anything by itself: you decide when to build, which version and which variant. Quando esce una nuova versione di AAPS:
+Il tuo repository non crea mai nulla da solo: sei tu a decidere quando fare la build, quale versione e quale variante. Quando esce una nuova versione di AAPS:
 
-1. [Back up your settings](#aaps-builder-step5) as explained in step 5.
+1. [Fai il backup delle impostazioni](#aaps-builder-step5) come spiegato nel passo 5.
 2. Fai la build della nuova versione come nel [passo 4](#aaps-builder-step4). Lascia `latest`, oppure scrivi il numero della versione.
 3. Scaricala e installala come nel [passo 5](#aaps-builder-step5).
 
-**Updates of the build steps** reach you by themselves: at every build, your repository runs the build steps released by the AAPS developers in nightscout/aaps-builder. Nothing changes in your repository, and there is no automatic build.
+**Gli aggiornamenti dei passi di build** ti arrivano da soli: a ogni build il tuo repository esegue i passi di build rilasciati dagli sviluppatori di AAPS in nightscout/aaps-builder. Nel tuo repository non cambia nulla e non c'è nessuna build automatica.
 
-**Updates of your workflow file** are rare: only when the **Run workflow** form changes, for example for a new build variant, or once if your repository was made with an earlier version of the setup page (an empty repository with a short workflow file) or from the old template. The [Docs updates & changes](../Maintenance/DocumentationUpdate.md) page says so. Your `KEYSTORE_SET` secret stays as it is. On the setup page, open **Updating your copy** at the end of step 1:
+**Gli aggiornamenti del tuo file workflow** sono rari: servono solo quando cambia il modulo **Run workflow**, per esempio per una nuova variante di build, oppure una volta se il tuo repository è stato creato con una versione precedente della pagina di configurazione (un repository vuoto con un breve file workflow) o dal vecchio template. Lo dice la pagina [Aggiornamenti e modifiche della documentazione](../Maintenance/DocumentationUpdate.md). Il tuo segreto `KEYSTORE_SET` resta com'è. Nella pagina di configurazione apri **Aggiornare la tua copia**, alla fine del passo 1:
 
-1. Tap **Open the newest workflow**. On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the **plain-text version** instead, press and hold the text, then **Select all** and **Copy**.
+1. Tocca **Apri il workflow più recente**. Su un computer, clicca sull'**icona di copia** ("Copy raw file") in alto a destra del file. Su un telefono, apri invece la **versione in solo testo**, tieni premuto sul testo, poi tocca **Select all** e **Copy**.
 2. Tocca **Apri il mio file workflow**, poi il menu **⋯** in alto a destra del file e **Edit file… In place** (su un computer, clicca sulla matita).
-3. Replace the whole text with the copied workflow (long press on a phone: **Select all**, then **Paste**).
-4. Tap **Commit changes…**, then **Commit changes**.
+3. Sostituisci tutto il testo con il workflow copiato (su un telefono, pressione lunga: **Select all**, poi **Paste**).
+4. Tocca **Commit changes…**, poi **Commit changes**.
 
 La prima riga del file mostra la sua versione.
 
-## Troubleshooting
+## Risoluzione problemi
 
 Qualcosa è andato storto? Vedi la [risoluzione problemi di AAPS Builder](#aaps-builder-troubleshooting).
 
