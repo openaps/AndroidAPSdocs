@@ -6,7 +6,7 @@
 * Žurnalų failus rasite AAPS duomenų aplanke `Android\data\info.nightscout.androidaps\files`.  
     Pagrindinio atminties aplanko pavadinimas gali šiek tiek skirtis, priklausomai nuo telefono.
 * Jei naudojate [AAPSClient](#RemoteControl_aapsclient), žurnalų failai yra aplanke `Android\data\info.nightscout.aapsclient\files`.
-* Pastaba: **AAPS 3.3** versijoje žurnalų failų vieta pasikeitė. See the previous versions' documentation if needed.
+* Pastaba: **AAPS 3.3** versijoje žurnalų failų vieta pasikeitė. Jei reikia, žr. ankstesnių versijų dokumentaciją.
 
 ![žurnalai](../images/aapslog.png)
 
