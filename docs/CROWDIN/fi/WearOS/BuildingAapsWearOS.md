@@ -1,55 +1,55 @@
 # Wear AAPS -sovelluksen rakentaminen
 
-The **AAPS** app for a Wear OS smartwatch (the **Wear apk**, `aaps-wear-….apk`) is a separate installation file from the **AAPS** phone app. You need both: the phone app runs the loop, the watch app shows its data and can send commands to it. Kellon sovellus asennetaan puhelimesta, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).
+Wear OS -älykellon **AAPS**-sovellus (**Wear apk**, `aaps-wear-….apk`) on eri asennustiedosto kuin puhelimen **AAPS**-sovellus. Tarvitset molemmat: puhelimen sovellus ajaa loopia, kellon sovellus näyttää sen tiedot ja voi lähettää sille komentoja. Kellon sovellus asennetaan puhelimesta, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).
 
-The two apps only work together when they match:
+Sovellukset toimivat yhdessä vain, kun ne vastaavat toisiaan:
 
-- **Same AAPS version** on the phone and on the watch.
-- **Same keystore** used to sign both apps.
+- **Sama AAPS-versio** puhelimessa ja kellossa.
+- **Sama keystore** molempien sovellusten allekirjoitukseen.
 
-The simplest way to guarantee this is to build both apps **at the same time**, in the same build. The browser build does this for you: every build produces the phone apk and the Wear apk together. With Android Studio or the command line, you build the Wear apk as a second step right after the phone apk.
+Helpoin tapa varmistaa tämä on rakentaa molemmat sovellukset **samaan aikaan**, samalla rakennuskerralla. Selainrakennus tekee tämän puolestasi: jokainen rakennuskerta tuottaa puhelimen apk:n ja Wear-apk:n yhdessä. Android Studiolla tai komentorivillä rakennat Wear-apk:n toisena vaiheena heti puhelimen apk:n jälkeen.
 
 ```{note}
-Already using **AAPS** on your phone but no Wear apk from the same build? Build both apps again, with the same keystore, and reinstall the phone app too. A Wear apk built months later, or with a different Android Studio version, is unlikely to be compatible with the phone app.
+Käytätkö jo **AAPS**:ää puhelimessasi, mutta sinulla ei ole Wear-apk:ta samalta rakennuskerralta? Rakenna molemmat sovellukset uudelleen samalla keystorella ja asenna myös puhelimen sovellus uudelleen. Kuukausia myöhemmin tai eri Android Studio -versiolla rakennettu Wear-apk ei todennäköisesti ole yhteensopiva puhelimen sovelluksen kanssa.
 ```
 
-## Supported Wear OS versions
+## Tuetut Wear OS -versiot
 
-**AAPS** runs on watches with **Wear OS 3.0, 3.2 or 3.5** (Android 11, API level 30) **or newer** (Wear OS 4, 5 and 6). Watches with Wear OS 2 are not supported.
+**AAPS** toimii kelloissa, joissa on **Wear OS 3.0, 3.2 tai 3.5** (Android 11, API-taso 30) **tai uudempi** (Wear OS 4, 5 ja 6). Wear OS 2 -kelloja ei tueta.
 
 ```{warning}
-AAPS Watchfaces are available for Wear OS smartwatches with API level 30 to 33 (Wear OS 3.0, 3.2, 3.5 and 4).<br>
-Newer Wear OS versions progressively break the AAPS watchfaces — see [Wear OS watch face changes](#wearos-watchface-changes) and the [Wear OS 5 limitations](#BuildingAapsWearOs-WearOS5).
+AAPS-kellotaulut ovat saatavilla Wear OS -älykelloille, joiden API-taso on 30–33 (Wear OS 3.0, 3.2, 3.5 ja 4).<br>
+Uudemmat Wear OS -versiot rikkovat AAPS-kellotauluja vähitellen — katso [Wear OS -kellotaulujen muutokset](#wearos-watchface-changes) ja [Wear OS 5:n rajoitukset](#BuildingAapsWearOs-WearOS5).
 ```
 
 (building-aaps-wear-os-method)=
 
-## Get the Wear apk with your build method
+## Wear-apk:n hankkiminen rakennustavallasi
 
-Follow the section for the method you use to [build AAPS](../SettingUpAaps/BuildingAaps.md).
+Seuraa sen tavan ohjetta, jolla [rakennat AAPS:n](../SettingUpAaps/BuildingAaps.md).
 
 (building-aaps-wear-os-browser)=
 
-### Browser build (recommended)
+### Selainrakennus (suositeltu)
 
-**Nothing extra to do.** Every browser build produces two files from the same source and the same keystore:
+**Mitään ylimääräistä ei tarvitse tehdä.** Jokainen selainrakennus tuottaa kaksi tiedostoa samasta lähdekoodista ja samalla keystorella:
 
-- `aaps-….apk`: the phone app.
-- `aaps-wear-….apk`: the watch app.
+- `aaps-….apk`: puhelimen sovellus.
+- `aaps-wear-….apk`: kellon sovellus.
 
-The Wear apk follows the [variant](#browserbuild-variant) you selected for the build: `fullRelease` gives the **AAPS Wear** app, `aapsclientRelease` the **AAPSClient Wear** app, `pumpcontrolRelease` the **PumpControl Wear** app. Each Wear app only talks to its matching phone app.
+Wear-apk vastaa [varianttia](#browserbuild-variant), jonka valitsit rakentamiseen: `fullRelease` tuottaa **AAPS Wear** -sovelluksen, `aapsclientRelease` **AAPSClient Wear** -sovelluksen ja `pumpcontrolRelease` **PumpControl Wear** -sovelluksen. Kukin Wear-sovellus toimii vain sitä vastaavan puhelinsovelluksen kanssa.
 
-Where to find the Wear apk:
+Mistä Wear-apk löytyy:
 
-- **AAPS Builder**: on the build page, scroll down to **Artifacts** and download `aaps-wear-….apk` next to the phone app, as shown in [Step 5 – Install the app on your phone](#aaps-builder-step5). Download it on the phone that runs **AAPS** if you install the watch app from the phone (Wear Installer 2 or Easy Fire Tools), or on your computer if you use ADB.
+- **AAPS Builder**: vieritä build-sivulla alas kohtaan **Artifacts** ja lataa `aaps-wear-….apk` puhelimen sovelluksen vierestä, kuten kohdassa [Vaihe 5 – Asenna sovellus puhelimeesi](#aaps-builder-step5) näytetään. Lataa se puhelimeen, jossa **AAPS** toimii, jos asennat kellon sovelluksen puhelimesta (Wear Installer 2 tai Easy Fire Tools), tai tietokoneellesi, jos käytät ADB:tä.
 
-  ![Artifacts with the phone and watch apps](../images/Building-the-App/CI/AapsBuilder52_Artifacts.png)
+  ![Artifacts, joissa puhelin- ja kellosovellus](../images/Building-the-App/CI/AapsBuilder52_Artifacts.png)
 
-- **Fork with Google Drive**: open your Google Drive, folder `AAPS`, then the folder of the version you built. It contains the phone apk and the Wear apk, see [Step 4 – Build the APK](#github-build-apk).
+- **Fork ja Google Drive**: avaa Google Drivesi, kansio `AAPS` ja sitten rakentamasi version kansio. Siinä ovat puhelimen apk ja Wear-apk, katso [Vaihe 4 – Rakenna APK](#github-build-apk).
 
-  ![Google Drive Location](../images/update/CI/GitHubActions5.png)
+  ![Sijainti Google Drivessa](../images/update/CI/GitHubActions5.png)
 
-Keep the Wear apk together with the phone apk in your backups. With **AAPS Builder**, the files stay on the build page for 14 days only.
+Säilytä Wear-apk varmuuskopioissasi yhdessä puhelimen apk:n kanssa. **AAPS Builderissa** tiedostot säilyvät build-sivulla vain 14 päivää.
 
 Seuraavaksi: asenna Wear-apk kelloon, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).
 
@@ -57,39 +57,39 @@ Seuraavaksi: asenna Wear-apk kelloon, katso [AAPS:n määrittäminen Wear OS -ke
 
 ### Android Studio
 
-The Wear apk is built like the phone apk, as a second signed build. Do it right after the phone apk, with the same Android Studio version and the same keystore.
+Wear-apk rakennetaan kuten puhelimen apk, toisena allekirjoitettuna rakennuskertana. Tee se heti puhelimen apk:n jälkeen, samalla Android Studio -versiolla ja samalla keystorella.
 
-- Follow the instructions for [Android Studio Build](../SettingUpAaps/ComputerBuild.md).
-- When you reach [module selection](#Building-APK-wearapk) in "Build the AAPS signed apk", make sure to select **`AndroidAPS.wear`**.
+- Seuraa ohjetta [Rakentaminen Android Studiolla](../SettingUpAaps/ComputerBuild.md).
+- Kun pääset ohjeen ”Rakenna allekirjoitettu AAPS-apk” kohtaan [moduulin valinta](#Building-APK-wearapk), valitse **`AndroidAPS.wear`**.
 
-![Wear module](../images/Building-the-App/wear_build1.png)
+![Wear-moduuli](../images/Building-the-App/wear_build1.png)
 
-Select "**fullRelease**" to generate the **AAPS** Wear apk file.
+Valitse ”**fullRelease**”, niin saat **AAPS**:n Wear-apk-tiedoston.
 
-![Wear module](../images/Building-the-App/wear_build2.png)
+![Wear-moduuli](../images/Building-the-App/wear_build2.png)
 
-If you prefer, you can build **“pumpcontrolRelease”** instead, from the drop-down menu, which will allow you to just remotely control the pump but without looping.
+Voit halutessasi rakentaa avattavasta valikosta sen sijaan version **“pumpcontrolRelease”**. Sillä voit vain ohjata pumppua etänä, ilman loopia.
 
 Seuraavaksi: asenna Wear-apk kelloon, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).
 
 (building-aaps-wear-os-troubleshooting)=
 
-#### Troubleshooting the Android Studio build
+#### Android Studio -rakennuksen vianmääritys
 
-In the process of building the full **AAPS** app (and in fact any signed app), Android Studio generates a .json file in the same folder. This then causes errors with [uncommitted changes](#troubleshooting_androidstudio-uncommitted-changes) when you try to build the next signed app, like the **AAPS** wear app. The quickest way to resolve this is to navigate to the folder where the full AAPS app has been built, your folder is probably something like:
+Kun rakennat koko **AAPS**-sovelluksen (ja itse asiassa minkä tahansa allekirjoitetun sovelluksen), Android Studio luo samaan kansioon .json-tiedoston. Tämä aiheuttaa sitten virheitä [commitoimattomista muutoksista](#troubleshooting_androidstudio-uncommitted-changes), kun yrität rakentaa seuraavan allekirjoitetun sovelluksen, kuten **AAPS**:n Wear-sovelluksen. Nopein ratkaisu on mennä kansioon, johon koko AAPS-sovellus on rakennettu. Kansiosi on luultavasti jotain tällaista:
 
 `C:\Users\Your Name\AndroidStudioProjects\AndroidAPS\app\full\release.`
 
-Either delete, or move the unneeded .json file out of the folder. Then try to build the **AAPS** wear app again. If that doesn't work, the more detailed [troubleshooting guide](../GettingHelp/TroubleshootingAndroidStudio.md) will help you to identify the specific file causing the issue, which could also be your keystore file.
+Poista tarpeeton .json-tiedosto tai siirrä se pois kansiosta. Yritä sitten rakentaa **AAPS**:n Wear-sovellus uudelleen. Jos se ei auta, tarkempi [vianmääritysopas](../GettingHelp/TroubleshootingAndroidStudio.md) auttaa löytämään tiedoston, joka aiheuttaa ongelman. Se voi olla myös keystore-tiedostosi.
 
 (building-aaps-wear-os-cli)=
 
-### Command line
+### Komentorivi
 
-Follow [Build instructions for the command-line](../SettingUpAaps/CLIBuild.md) and repeat the compile and sign steps for the `wear` module, with the same keystore:
+Seuraa ohjetta [Rakentaminen komentorivillä (CLI)](../SettingUpAaps/CLIBuild.md) ja toista käännös- ja allekirjoitusvaiheet `wear`-moduulille samalla keystorella:
 
 ```sh
 ./gradlew :wear:assembleFullRelease
 ```
 
-The unsigned Wear apk is written under `wear/build/outputs/apk/full/release/`. Allekirjoita se `apksigner`-työkalulla täsmälleen kuten puhelimen apk ja asenna se sitten kelloon, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).
+Allekirjoittamaton Wear-apk tallentuu kansioon `wear/build/outputs/apk/full/release/`. Allekirjoita se `apksigner`-työkalulla täsmälleen kuten puhelimen apk ja asenna se sitten kelloon, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).
