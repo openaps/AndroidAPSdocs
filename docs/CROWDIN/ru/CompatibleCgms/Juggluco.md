@@ -30,7 +30,7 @@ Juggluco может передавать гликемию непосредств
 
 (juggluco-to-xdrip)=
 
-## Juggluco to xDrip
+## Из Juggluco в xDrip
 
 Juggluco может передавать гликемию в xDrip, а xDrip затем передает ее в AAPS.
 
@@ -38,4 +38,4 @@ Juggluco может передавать гликемию в xDrip, а xDrip з�
 
 При необходимости примените достаточное [сглаживание](./SmoothingBloodGlucoseData.md) в AAPS. При использовании сенсора Libre 2/2+/3/3+ xDrip усредняет ежеминутные значения до 5-минутных и [также сглаживает](#libre2-value-smoothing-raw-values) их.
 
-![Juggluco to xDrip](../images/juggluco/Juggluco-xDrip+.png)
+![Из Juggluco в xDrip](../images/juggluco/Juggluco-xDrip+.png)
