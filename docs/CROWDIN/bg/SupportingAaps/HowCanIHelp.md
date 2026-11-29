@@ -8,13 +8,13 @@
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Как мога да направя дарение?
 
-You can support **AAPS** in several ways:
+Можете да подкрепите **AAPS** по няколко начина:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** дарете на [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** помогнете за финансирането на усилията AAPS да бъде сертифициран като медицинско изделие на [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** изпратете на този адрес **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## Мога да пиша код! Как да участвам?
 
