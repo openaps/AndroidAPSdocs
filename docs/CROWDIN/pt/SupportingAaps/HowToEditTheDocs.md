@@ -2,7 +2,7 @@
 
 **Esta descrição serve apenas para editar a documentação em inglês. Toda a informação nova tem de ser adicionada primeiro em inglês. Se quer traduzir para outras línguas (obrigado), use o [crowdin](https://crowdin.com/project/androidapsdocs).**
 
-For hints how to format text (headline, bold...) and set links please see the ["code syntax"](#edit-the-docs-code-syntax) section of this page.
+Para dicas sobre como formatar o texto (títulos, negrito...) e criar links, veja a secção ["Sintaxe do código"](#edit-the-docs-code-syntax) desta página.
 
 ## Geral
 
@@ -34,7 +34,7 @@ Ou clique no ícone do lápis que aparece na barra superior do conteúdo da pág
 
 3. Qualquer uma das opções do passo 2 cria um novo branch no SEU repositório, onde as suas alterações ficam guardadas. Faça as suas alterações no ficheiro.
 
-Usamos markdown nas páginas da documentação. Os ficheiros têm a extensão ".md". A especificação do Markdown não é fixa e, neste momento, usamos o myst_parser nos nossos ficheiros markdown. Take care to use the correct syntax as [described below](#edit-the-docs-code-syntax).
+Usamos markdown nas páginas da documentação. Os ficheiros têm a extensão ".md". A especificação do Markdown não é fixa e, neste momento, usamos o myst_parser nos nossos ficheiros markdown. Tenha o cuidado de usar a sintaxe correta, como [descrito abaixo](#edit-the-docs-code-syntax).
 
 ![Editar branch](../images/docs_pr_edit_file.png)
 
@@ -54,7 +54,7 @@ Usamos markdown nas páginas da documentação. Os ficheiros têm a extensão ".
 
 ![Acompanhamento do PR](../images/docs_pr_tracking.png)
 
-PS: o seu fork e o seu branch continuam na sua conta pessoal do GitHub. After you get a notification that your PR has been merged, you can delete your branch if you are done with it (Step 7's notification area will provide a link to delete the branch once it has been closed or merged). Nas próximas alterações, se seguir este procedimento, as alterações começam sempre a partir de uma versão atualizada dos repositórios do AndroidAPSdocs. Se escolher outro método para iniciar um PR (por exemplo, editar a partir do branch master do seu repositório fork), tem de garantir que o seu repositório está atualizado: faça primeiro um «compare» e integre todas as atualizações feitas desde a última vez que atualizou o seu fork. Como as pessoas costumam esquecer-se de atualizar os seus repositórios, recomendamos usar o processo de PR descrito acima até estar habituado a fazer "compares".
+PS: o seu fork e o seu branch continuam na sua conta pessoal do GitHub. Depois de receber uma notificação de que foi feito o merge do seu PR, pode apagar o seu branch se já não precisar dele (a área de notificações do passo 7 dá um link para apagar o branch depois de ter sido fechado ou integrado). Nas próximas alterações, se seguir este procedimento, as alterações começam sempre a partir de uma versão atualizada dos repositórios do AndroidAPSdocs. Se escolher outro método para iniciar um PR (por exemplo, editar a partir do branch master do seu repositório fork), tem de garantir que o seu repositório está atualizado: faça primeiro um «compare» e integre todas as atualizações feitas desde a última vez que atualizou o seu fork. Como as pessoas costumam esquecer-se de atualizar os seus repositórios, recomendamos usar o processo de PR descrito acima até estar habituado a fazer "compares".
 
 (edit-the-docs-code-syntax)=
 
