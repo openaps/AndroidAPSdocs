@@ -399,7 +399,7 @@ Je užitočná na kontrolu bolusov, dočasných bazálov (TBR) a bazálnych prí
 
 2. Obrazovka **História Podu** sa otvorí s vybraným filtrom **Všetko**. Zobrazuje každý príkaz s jeho časom a výsledkom, od najnovšieho, zoskupené podľa dní. Pomocou tlačidiel filtra v hornej časti (napríklad **Bolusy** alebo **Bazály**) zobrazíte iba jeden typ príkazu. Stlačením šípky späť sa vrátite na obrazovku pumpy DASH.
 
-   ![The Pod History filter buttons](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![The Pod History list with TBRs, an SMB and a basal correction](../images/v4/Pumps/dash_pod_history_list.png)
+   ![Tlačidlá filtrov v Histórii Podu](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Zoznam v Histórii Podu s dočasnými bazálmi (TBR), jedným SMB a korekciou bazálu](../images/v4/Pumps/dash_pod_history_list.png)
 
    Pri bolusoch nasleduje za množstvom typ bolusu, ak nejde o normálny bolus, napríklad *0,05 U (SMB)* alebo *0,05 U (Korekcia bazálu)*. Korekcia bazálu je veľmi malý bolus (jeden pulz Podu, 0,05 U), ktorý ovládač odošle sám; vy ste oň nežiadali.
 
@@ -490,13 +490,13 @@ Zvoľte, či má **AAPS** pri svojich notifikáciách prehrať zvuk, keď si nie
 
 ## Vek inzulínu a kanyly
 
-[Riadok stavu](#screens-sensor-level-battery) na hlavnej obrazovke zobrazuje vek vášho inzulínu a kanyly. With Omnipod, these work a little differently than with tube-based pumps: the cannula row is called **Patch pump**.
+[Riadok stavu](#screens-sensor-level-battery) na hlavnej obrazovke zobrazuje vek vášho inzulínu a kanyly. S Omnipodom to funguje trochu inak ako s pumpami s hadičkou: riadok pre kanylu sa volá **Náplasťová pumpa**.
 
-**AAPS** pri každej aktivácii Podu automaticky zaznamená výmenu kanyly a výmenu inzulínu. This resets the **Patch pump** and **Insulin** ages to zero after every pod change. Nemusíte ich zaznamenávať sami cez **Plnenie/doplňovanie**. Je to preto, že Pod zavádza kanylu priamo do kože v mieste, kde je nalepený: Omnipod nepoužíva hadičku.
+**AAPS** pri každej aktivácii Podu automaticky zaznamená výmenu kanyly a výmenu inzulínu. Po každej výmene Podu sa vek položiek **Náplasťová pumpa** a **Inzulín** vynuluje. Nemusíte ich zaznamenávať sami cez **Plnenie/doplňovanie**. Je to preto, že Pod zavádza kanylu priamo do kože v mieste, kde je nalepený: Omnipod nepoužíva hadičku.
 
 Vek **Batéria pumpy** sa nezobrazuje: batéria aj zásobník inzulínu sú zabudované v každom Pode a batéria vždy vydrží dlhšie ako samotný Pod (maximálne 80 hodín).
 
-![Expanded status panel with Omnipod DASH: Patch pump and Insulin ages, no Pump battery row](../images/v4/Pumps/dash_status_panel.png)
+![Rozbalený panel stavu s Omnipod DASH: vek položiek Náplasťová pumpa a Inzulín, bez riadku Batéria pumpy](../images/v4/Pumps/dash_status_panel.png)
 
 ### Úroveň
 
