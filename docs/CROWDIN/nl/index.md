@@ -25,7 +25,7 @@ Deel **2) De app bouwen** legt uit waarom je de **AAPS**-app zelf moet bouwen in
 
 Deel **3) De rapportageserver instellen** gaat over het kiezen en [instellen van je rapportageserver](./SettingUpAaps/SettingUpTheReportingServer.md) (Nightscout of Tidepool), zodat je je gegevens kunt bekijken en delen.
 
-Deel **4) [AAPS configureren](./SettingUpAaps/SetupWizard.md)** gaat over het instellen van de **AAPS**-app met de Setup Wizard, het koppelen aan je CGM-app en aan een echte of virtuele insulinepomp, en het koppelen van **AAPS** aan je rapportageserver. Daarna leer je alles wat **AAPS** kan, in een veilig en zorgvuldig stap-voor-stap proces in een rustig tempo. Zo weet je zeker dat jij (of je kind) alle niveaus en menu-instellingen goed kent en er zeker mee bent, voordat je naar de volgende fase gaat, die meestal het volgende "Doel" wordt genoemd. Zo ga je verder tot je genoeg ervaring hebt om de meer geavanceerde opties in de app te gebruiken. Deze Doelen zijn zo opgebouwd dat ze stap voor stap meer mogelijkheden van **AAPS** vrijgeven, en je overstapt van open loop naar gesloten loop.
+Deel **4) [AAPS configureren](./SettingUpAaps/SetupWizard.md)** gaat over het instellen van de **AAPS**-app met de Installatiewizard, het koppelen aan je CGM-app en aan een echte of virtuele insulinepomp, en het koppelen van **AAPS** aan je rapportageserver. Daarna leer je alles wat **AAPS** kan, in een veilig en zorgvuldig stap-voor-stap proces in een rustig tempo. Zo weet je zeker dat jij (of je kind) alle niveaus en menu-instellingen goed kent en er zeker mee bent, voordat je naar de volgende fase gaat, die meestal het volgende "Leerdoel" wordt genoemd. Zo ga je verder tot je genoeg ervaring hebt om de meer geavanceerde opties in de app te gebruiken. Deze leerdoelen zijn zo opgebouwd dat ze stap voor stap meer mogelijkheden van **AAPS** vrijgeven, en je overstapt van open loop naar gesloten loop.
 
 Deel **5) [Dagelijks leven met AAPS](./DailyLifeWithAaps/AapsScreens.md)** behandelt de belangrijkste functies van **AAPS**, zodat je **AAPS** kunt gebruiken (en aanpassen). Hierbij gaat het om de schermen, actieve koolhydraten (COB), gevoeligheid, Dynamische ISF, profiel wissel, tijdelijke streefdoelen, vertraagde koolhydraten (eCarbs), automatisering en het [bekijken van je gegevens](./Maintenance/Reviewing.md) in de geschiedenis en de statistieken. Het behandelt ook veelvoorkomende onderwerpen, zoals omgaan met verschillende soorten maaltijden, canule- en sensorwissels, updates van je smartphone, de overgang naar zomer- en wintertijd, [reizen met AAPS](DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) en sporten. Veelgestelde vragen en antwoorden zijn terug te vinden in de probleemoplossing-sectie.
 
@@ -109,12 +109,12 @@ De rapportageserver instellen <./SettingUpAaps/SettingUpTheReportingServer.md>
 ```{toctree}
 :caption: 4) AAPS configureren
 
-Setup Wizard van AAPS <./SettingUpAaps/SetupWizard.md>
+Installatiewizard van AAPS <./SettingUpAaps/SetupWizard.md>
 Je AAPS-profiel <./SettingUpAaps/YourAapsProfile.md>
 Wijzigingen maken in de configuratie van AAPS <./SettingUpAaps/ChangeAapsConfiguration.md>
 - Configuratie (Configurator) <./SettingUpAaps/ConfigBuilder.md>
 - Instellingen (voorkeuren) <./SettingUpAaps/Preferences.md>
-De Doelen voltooien <./SettingUpAaps/CompletingTheObjectives.md>
+Leerdoelen voltooien <./SettingUpAaps/CompletingTheObjectives.md>
 ```
 
 ```{toctree}
