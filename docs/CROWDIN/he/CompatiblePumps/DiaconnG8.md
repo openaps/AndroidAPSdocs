@@ -5,12 +5,12 @@
 :local: true
 ```
 
-## Pump capabilities with AAPS
+## יכולות המשאבה עם AAPS
 
 * מתקשרת עם **AAPS** דרך ה-Bluetooth המובנה של הטלפון, ללא מכשיר תקשורת נוסף.
 * את המעבר לשעון קיץ/חורף ואת שינויי אזור הזמן יש לבצע ידנית.
 
-## Insulin Pump Bluetooth Pairing
+## צימוד Bluetooth למשאבת האינסולין
 
 - יש להקיש על **התפריט** (☰) בפינה העליונה של המסך.
 
@@ -30,7 +30,7 @@
 
 ![מסך המשאבה Diaconn G8 לפני הצימוד](../images/v4/Pumps/diaconn_g8_pump_screen.png)
 
-![image](../images/DiaconnG8/DiaconnG8_04.jpg)
+![תמונה](../images/DiaconnG8/DiaconnG8_04.jpg)
 
 ```{admonition} Older screenshot
 :class: note
@@ -42,26 +42,26 @@
 
 ![המסך צימוד משאבת Diaconn מחפש משאבות](../images/DiaconnG8/DiaconnG8_05.png)
 
-- There are two options to check your model number:
+- יש שתי אפשרויות לבדוק את מספר הדגם שלכם:
 
-1. The last 5 digits of the SN number on the back of the pump.
-2. Click on O button > Information > BLE > Last 5 digits.
+1. 5 הספרות האחרונות של מספר ה-SN בגב המשאבה.
+2. לחצו על לחצן O > Information > BLE > 5 הספרות האחרונות.
 
-![image](../images/DiaconnG8/DiaconnG8_06.jpg)
+![תמונה](../images/DiaconnG8/DiaconnG8_06.jpg)
 
 - לאחר בחירת המשאבה, נפתח חלון שמבקש קוד PIN. יש להזין את מספר ה-PIN שמוצג על המשאבה כדי להשלים את החיבור.
 
- ![image](../images/DiaconnG8/DiaconnG8_07.jpg)
+ ![תמונה](../images/DiaconnG8/DiaconnG8_07.jpg)
 
 - כשמופיע **הצימוד בוצע בהצלחה!**, יש להקיש על **אישור** כדי לחזור למסך המשאבה.
 
-## Pump status check and log synchronization
+## בדיקת מצב המשאבה וסנכרון יומנים
 
 - לאחר שהמשאבה מחוברת, יש לפתוח את מסך המשאבה (**ניהול** > **משאבה**). המסך מציג את מצב המשאבה (סוללה, מכל, התחברות אחרונה, בולוס אחרון, קצב בזאלי ועוד).
 - יש להקיש על **רענן** כדי להתחבר למשאבה, לעדכן את המצב ולסנכרן את היומנים.
 - יש להקיש על **היסטוריית המשאבה** כדי לראות את ההיסטוריה שנקראה מהמשאבה.
 
-![image](../images/DiaconnG8/DiaconnG8_08.jpg)
+![תמונה](../images/DiaconnG8/DiaconnG8_08.jpg)
 
 ```{admonition} Older screenshot
 :class: note
@@ -72,7 +72,7 @@
 
 ## פתרון תקלות Bluetooth
 
-**What to do in the case of an unstable Bluetooth connection with the pump.**
+**מה לעשות במקרה של חיבור Bluetooth לא יציב למשאבה.**
 
 ### שיטה 1) להפעיל מחדש את AAPS ואז לבדוק שוב את המשאבה
 
@@ -85,26 +85,26 @@
 
 ### שיטה 2) אם השיטה הראשונה לא עוזרת, לנתק את ה-Bluetooth ולחבר אותו מחדש.
 
-- Press and hold the Bluetooth button at the top for about 3 seconds.
+- לחצו לחיצה ממושכת על לחצן Bluetooth בחלק העליון למשך כ-3 שניות.
 
-![image](../images/DiaconnG8/DiaconnG8_11.jpg)
+![תמונה](../images/DiaconnG8/DiaconnG8_11.jpg)
 
-- Click on the Setting button on the paired Diaconn G8 Insulin pump.
+- לחצו על לחצן ההגדרות של משאבת האינסולין Diaconn G8 המצומדת.
 
-![image](../images/DiaconnG8/DiaconnG8_12.jpg)
+![תמונה](../images/DiaconnG8/DiaconnG8_12.jpg)
 
-- Unpair.
+- בטלו את הצימוד.
 
-![image](../images/DiaconnG8/DiaconnG8_13.jpg)
+![תמונה](../images/DiaconnG8/DiaconnG8_13.jpg)
 
 - ב-**AAPS**, יש לפתוח את מסך המשאבה (**ניהול** > **משאבה**), להקיש על **ביטול צימוד** ולאשר **לאפס את נתוני הצימוד?**.
-- Repeat the Bluetooth pairing process for the pump (see above).
+- חזרו על תהליך צימוד ה-Bluetooth למשאבה (ראו לעיל).
 
-## Further Information
+## מידע נוסף
 
 (diaconn-g8-insulin-pump-option-setting)=
 
-### Diaconn G8 Insulin pump option setting
+### הגדרת אפשרויות משאבת האינסולין Diaconn G8
 
 - **הגדרות תצורה** > **משאבה** > **Diaconn G8** > **הגדרות**
 - או, במסך המשאבה (**ניהול** > **משאבה**), להקיש על סמל ההגדרות (גלגל שיניים) בפינה העליונה של המסך.
@@ -115,10 +115,10 @@
 - אם האפשרות **רישום החלפת מכל** מופעלת, הפרטים הרלוונטיים מועלים אוטומטית לפורטל הטיפולים כשמתרחש אירוע "החלפת אינסולין".
 - אם האפשרות **רישום החלפת מחט** מופעלת, הפרטים הרלוונטיים מועלים אוטומטית לפורטל הטיפולים כשמתרחש אירוע "החלפת אתר עירוי" (Site Change).
 - אם האפשרות **רישום החלפת צינורית** מופעלת, הפרטים הרלוונטיים נוספים אוטומטית כהערה כשמתרחש אירוע "החלפת צינורית".
-- אם האפשרות **רישום החלפת סוללה** מופעלת, הפרטים הרלוונטיים מועלים אוטומטית לפורטל הטיפולים כשמתרחש אירוע "החלפת סוללה". אפשר גם לרשום החלפת סוללה ידנית דרך **ניהול** > **החלפת סוללת משאבה**. (Note: To change the battery, please stop all in-progress injection functions before proceeding.)
+- אם האפשרות **רישום החלפת סוללה** מופעלת, הפרטים הרלוונטיים מועלים אוטומטית לפורטל הטיפולים כשמתרחש אירוע "החלפת סוללה". אפשר גם לרשום החלפת סוללה ידנית דרך **ניהול** > **החלפת סוללת משאבה**. (הערה: כדי להחליף את הסוללה, עצרו את כל פעולות ההזרקה המתבצעות לפני שתמשיכו.)
 - **סנכרון Diaconn Cloud** שולח את יומני המשאבה אל Diaconn Cloud.
 
-![Diaconn G8 actions menu](../images/DiaconnG8/DiaconnG8_15.jpg)
+![תפריט הפעולות של Diaconn G8](../images/DiaconnG8/DiaconnG8_15.jpg)
 
 ```{admonition} Older screenshot
 :class: note
@@ -130,7 +130,7 @@
 - שימוש בבולוס ממושך משבית את הלולאה הסגורה.
 - ראו [דף זה](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) לפרטים על הסיבה שבולוס ממושך אינו פועל בלולאה סגורה.
 
-## Where to get help
+## היכן לקבל עזרה
 
 הפיתוח של מנהל ההתקן Diaconn G8 נעשה על ידי הקהילה על בסיס **התנדבותי**. לפני שמבקשים עזרה, יש:
 
