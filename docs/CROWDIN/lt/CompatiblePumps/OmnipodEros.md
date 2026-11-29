@@ -828,7 +828,7 @@ Yra keletas dalykų, kuriais Omnipod Pod skiriasi nuo pompų su vamzdeliu, ypač
 
 **Insulino** ir **kaniulės** amžius pagrindinio ekrano [būsenos eilutėje](#screens-sensor-level-battery) **po kiekvieno Pod keitimo** **nustatomas** į 0 dienų ir 0 valandų. Taip yra dėl to, kaip sukurta ir veikia Omnipod pompa. **Pompos baterija** ir **insulino rezervuaras** yra kiekvieno Pod viduje. Kadangi Pod įveda kaniulę tiesiai į odą toje vietoje, kur priklijuotas Pod, Omnipod pompos nenaudoja įprasto vamzdelio. *Todėl po Pod keitimo šių reikšmių amžius automatiškai nustatomas į nulį.* **Pompos baterijos amžius** nerodomas, nes Pod baterija visada veikia ilgiau nei pats Pod (daugiausia 80 valandų).
 
-![Expanded status panel of a patch pump: cannula and insulin ages at 0h after a pod change, no pump battery row](../images/omnipod/Actions_Tab.png)
+![Patch pompos išskleistas būsenos skydelis: kaniulės ir insulino amžius 0h po Pod keitimo, be pompos baterijos eilutės](../images/omnipod/Actions_Tab.png)
 
 ### Lygiai
 
