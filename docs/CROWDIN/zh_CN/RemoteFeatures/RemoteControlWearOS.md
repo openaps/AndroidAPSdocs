@@ -287,7 +287,7 @@
     | --- | --- | --- | --- | --- | --- |
     | ![治疗对话框，胰岛素页面](../images/wearos/dialogs/dialog_treatment.png) | ![胰岛素对话框](../images/wearos/dialogs/dialog_insulin.png) | ![碳水对话框](../images/wearos/dialogs/dialog_carbs.png) | ![扩展碳水对话框](../images/wearos/dialogs/dialog_ecarbs.png) | ![临时目标对话框，持续时间页面](../images/wearos/dialogs/dialog_temp_target.png) | ![配置文件切换对话框](../images/wearos/dialogs/dialog_profile_switch.png) |
     
-    [1] 在手表的 **设置** > **界面** 中开启 **计算器百分比**，即可在大剂量计算器中显示百分比输入。 The default percentage comes from the phone's ["Bolus percentage"](#Preferences-deliver-this-part-of-bolus-wizard-result). 其他计算器设置是手机上 **设置** > **大剂量向导设置** 中的设置。
+    [1] 在手表的 **设置** > **界面** 中开启 **计算器百分比**，即可在大剂量计算器中显示百分比输入。默认百分比来自手机的[“大剂量百分比”](#Preferences-deliver-this-part-of-bolus-wizard-result)。其他计算器设置是手机上 **设置** > **大剂量向导设置** 中的设置。
     
     [2] 在手表的 **设置** > **界面** 中开启 **计算器餐食类型**，即可显示 **餐食类型** 页面，您可以在其中选择 **面包**、**蛋糕** 或 **披萨**，将慢速进餐的碳水化合物分为现在的碳水和稍后的扩展碳水。请参阅[选择餐食类型](#WearOsSmartwatch-wizard-meal-type)。
     
@@ -309,13 +309,13 @@
     
     手机上开启了 **在手表上显示** 的[快速向导](#quickwizards)条目，在其有效时间段内显示。碳水化合物条目显示其碳水化合物量（g），胰岛素条目显示其固定剂量（U）。点击后，在手表上确认，即运行该条目。在手表上无需设置：请在手机上编辑条目，并在每个需要显示在卡片上的条目的 **选择设备** 下开启 **在手表上显示**。当不在任何条目的有效时间段内时，卡片显示 **无可用配置**。
     
-    ![A QuickWizard entry with Show on Watch turned on, and the tile it appears on](../images/wearos/quickwizard_watch_phone.png)
+    ![一个开启了“在手表上显示”的快速向导条目，以及显示它的卡片](../images/wearos/quickwizard_watch_phone.png)
     
-    ### Scene tile
+    ### 情景卡片
     
-    ![Scene tile](../images/wearos/tiles/tile_scene.png)
+    ![情景卡片](../images/wearos/tiles/tile_scene.png)
     
-    The [Scenes](#scenes-from-watch) of the phone. 在卡片设置中，四个位置中的每一个都可以设为 **自动**、**无** 或某个情景。设为 **自动** 的位置会使用手机列表中下一个未被其他位置占用的情景。如果某个位置设定的情景在手机上已不存在，该位置显示 **不可用**。
+    手机上的[情景](#scenes-from-watch)。在卡片设置中，四个位置中的每一个都可以设为 **自动**、**无** 或某个情景。设为 **自动** 的位置会使用手机列表中下一个未被其他位置占用的情景。如果某个位置设定的情景在手机上已不存在，该位置显示 **不可用**。
     
     ![情景卡片设置，四个位置都设为自动](../images/wearos/tiles/tile_settings_scene.png)
     
@@ -357,21 +357,21 @@
     
     简化界面模式适用于 Digital Style 和自定义表盘。简化界面是可选的，可以在表盘设置中配置（长按表盘，点击“编辑”或齿轮图标）。选择配置项“简化界面”，并将其设为“充电中”或“充电时始终亮屏”。
     
-    Android开发者选项使您的手表能够在充电时保持唤醒状态。如何启用开发者选项，请参阅[官方文档](https://developer.android.com/training/wearables/get-started/debugging)。 Set the “Stay awake when charging” to “on” in the developer options.
+    Android开发者选项使您的手表能够在充电时保持唤醒状态。如何启用开发者选项，请参阅[官方文档](https://developer.android.com/training/wearables/get-started/debugging)。在开发者选项中将“充电时保持唤醒状态”（Stay awake when charging）设为“开启”。
     
     注意：并非所有显示屏都能很好地处理常亮状态。它可能会导致屏幕烧屏，尤其是在较旧的OLED显示屏上。手表通常会调暗显示屏以防止烧屏；请查阅您的用户手册、制造商网站或互联网以获取建议。
     
-    ![Watchface Nightstand](../images/wearos/Watchface_nightstand.jpg)
+    ![床头钟表盘](../images/wearos/Watchface_nightstand.jpg)
     
-    ![Simplified UI](../images/wearos/Watchface_simplified_ui.png)
+    ![简化界面](../images/wearos/Watchface_simplified_ui.png)
     
     (WearOsSmartwatch-phone-alarms)=
     
-    ## Phone alarms on the watch
+    ## 手机警报在手表上的显示
     
-    ![A phone alarm on the watch](../images/wearos/alarm/phone_alarm_ringing.png)
+    ![手表上显示的手机警报](../images/wearos/alarm/phone_alarm_ringing.png)
     
-    The watch shows the alarms of the phone, so you see why the phone makes a sound and can answer from the wrist. 手表会振动，并在 5 分钟内每半分钟振动一次，直到您做出回应。通知会显示警报的标题和内容，回应方式与[吃饭时间](#WearOsSmartwatch-wizard-carb-time)提醒相同：
+    手表会显示手机的警报，因此您可以知道手机为什么发出声音，并可以直接在手腕上回应。手表会振动，并在 5 分钟内每半分钟振动一次，直到您做出回应。通知会显示警报的标题和内容，回应方式与[吃饭时间](#WearOsSmartwatch-wizard-carb-time)提醒相同：
     
     * **静音**，或滑走通知：警报停止，手机上的警报界面关闭。
     * **静音 5 分**：警报停止，5 分钟后在手机和手表上再次响起。
@@ -385,7 +385,7 @@
     
     ## 警报延后快捷方式
     
-    手表会自己[显示警报](#WearOsSmartwatch-phone-alarms)；此快捷方式是另一种静音方式，只需按一下。可以创建一个快捷方式来延后 AAPS 的警报。通过手表静音声音既方便又快捷，无需伸手拿手机。 Note: you still have to check your alarm message on your phone and handle it accordingly, but you can check that later. 如果您的手表有两个按键，可以为 `AAPS Snooze Alert`（AAPS 警报延后）程序指定一个按键。
+    手表会自己[显示警报](#WearOsSmartwatch-phone-alarms)；此快捷方式是另一种静音方式，只需按一下。可以创建一个快捷方式来延后 AAPS 的警报。通过手表静音声音既方便又快捷，无需伸手拿手机。注意：您仍然需要查看手机上的警报消息并做相应处理，但可以稍后再查看。如果您的手表有两个按键，可以为 `AAPS Snooze Alert`（AAPS 警报延后）程序指定一个按键。
     
     要在 Samsung Watch 4 上关联按键，请进入 `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`（设置 > 高级功能 > 自定义按键 > 按两次 > AAPS 警报延后）
     
@@ -400,7 +400,7 @@
     
     Wear OS 手表是电量非常有限的设备。手表表壳的大小限制了内置电池的容量。尽管在硬件和软件方面取得了最近的进步，Wear OS手表仍然需要每天充电。
     
-    If an experienced battery span is shorter than a day (from dawn to dusk), here are some tips to troubleshoot the issues.
+    如果实际电池续航不到一天（从早到晚），以下是一些排查问题的建议。
     
     主要的耗电来源有：
     
@@ -435,7 +435,7 @@
     
     如果您想制作自己的表盘，请按照[这里的指南](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md)操作。
     
-    Once you have built a custom watchface, you can share your own **AAPS** custom watchface with others, the zip-file can be uploaded in the folder "ExchangeSiteCustomWatchfaces" via a Pull Request into GitHub. 在合并拉取请求时，文档团队会提取 CustomWatchface.png 文件，并在其文件名前加上 ZIP 文件的文件名。
+    制作好自定义表盘后，您可以与他人分享您自己的 **AAPS** 自定义表盘：可以通过 GitHub 上的拉取请求（Pull Request）将 zip 文件上传到 "ExchangeSiteCustomWatchfaces" 文件夹。在合并拉取请求时，文档团队会提取 CustomWatchface.png 文件，并在其文件名前加上 ZIP 文件的文件名。
     
     (WearOsSmartwatch-complications-watchface-download)=
     
