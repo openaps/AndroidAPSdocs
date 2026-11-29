@@ -37,7 +37,7 @@ Android allows you to control what each app is able to do or access on your phon
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission-known-apps)=
 
-### Apps that use "Nearby device" permissions and are known to have caused problems:
+### Приложения, выдача разрешения "Устройство поблизости" которым может вызывать проблемы:
 
 Приложения из этого списка неоднократно обсуждались в сообществе как вызывающие проблемы в работе Omnipod DASH, а в некоторых случаях и Medtrum Nano.
 
@@ -56,7 +56,7 @@ Android allows you to control what each app is able to do or access on your phon
 
 (bluetoothtroubleshooting-revoke-nearby-device-permission)=
 
-### How to revoke "Nearby device" permissions for other apps:
+### Как отозвать разрешения "Устройства поблизости" для других приложений:
 Если у вас проблемы с активацией нового пода, а вы используете правильную поддерживаемую версию **AAPS** для вашей версии Android, может понадобиться отозвать разрешение у других приложений на время активации нового пода.
 
 Выполните эту процедуру, чтобы отозвать разрешение "Устройства поблизости" у всех приложений, кроме **AAPS**:
