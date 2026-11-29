@@ -37,11 +37,11 @@ Il y a trois paramètres :
 
 ![Paramètres EOPatch2](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Alertes réservoir bas
 
 Un avertissement s'affiche quand l'insuline restante dans le patch descend à cette quantité ou moins. Vous pouvez le régler de 10 à 50 U, par pas de 5 U. La valeur par défaut est 10 U.
 
-### Patch Expiration Reminder
+### Rappel d'expiration du Patch
 
 Vous rappelle combien de temps il reste avant l'expiration du patch actuel. Vous pouvez le régler de 1 à 24 heures, par pas de 1 heure. La valeur par défaut est 4 heures.
 
