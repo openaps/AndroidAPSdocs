@@ -32,7 +32,7 @@
     - **פעולה ברקע (Run in background)**
 4. חזרו על הפעולה עבור אפליקציית ה־CGM.
 
-![Huawei - battery options](../images/Huawei_BatteryOptions.png)
+![Huawei - אפשרויות סוללה](../images/Huawei_BatteryOptions.png)
 
 ## נעילת AAPS ברשימת האפליקציות האחרונות
 
