@@ -73,7 +73,7 @@ HbA1c: apskaičiuotas glikuoto hemoglobino įvertis pagal NGJ matavimų vidurkį
 
 - **Grafikas**: viena para nuo vidurnakčio iki vidurnakčio. Linija yra **Mediana** (pusė jūsų rodmenų tą valandą buvo mažesni, pusė – didesni). Aplink ją viena juosta apima vidurinę jūsų rodmenų pusę (**25–75 %**), o platesnė juosta – didžiąją jų dalį (**10–90 %**). Siaura juosta reiškia, kad tą valandą jūsų gliukozė kiekvieną dieną yra panaši. Brūkšninės linijos žymi jūsų ribas: **Žemoji riba**, 140 mg/dL (7,8 mmol/l) ir **Aukštoji riba**.
 - **Glikemijos apžvalga**: laikas jūsų intervale, siaurame intervale (70–140 mg/dL arba 3,9–7,8 mmol/l), virš jūsų intervalo ir žemiau jo, tada jūsų gliukozės **Vidurkis** ir **Mediana**. Jūsų intervalą sudaro **Žemoji riba** ir **Aukštoji riba**, nustatytos parametre [Vizualizacijos diapazonas](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Kaip ir aukščiau aprašytas HbA1c, jie gali nesutapti su jūsų HbA1c kraujo tyrimų rezultatais.
+- **eA1c** ir **GMI**: du HbA1c įverčiai, apskaičiuoti pagal jūsų NGJ rodmenis; jie rodomi procentais (%), o po jais ta pati reikšmė mmol/mol. Kaip ir aukščiau aprašytas HbA1c, jie gali nesutapti su jūsų HbA1c kraujo tyrimų rezultatais.
 - **SD** (standartinis nuokrypis) ir **CV** (variacijos koeficientas): kiek svyruoja jūsų gliukozė. Mažesnė reikšmė reiškia stabilesnę gliukozę.
 - **D.**: kiek dienų NGJ duomenų panaudota.
 
