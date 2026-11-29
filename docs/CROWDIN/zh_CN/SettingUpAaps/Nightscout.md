@@ -29,7 +29,7 @@ Nightscout的`API_SECRET`是您的站点主密码：请勿公开分享。
 
 #### 不要从Nightscout同步
 
-Keeping all the "Receive … from NS" options disabled makes sure no Nightscout change will be used by AAPS:
+关闭所有 "从 NS 接收……" 选项，可以确保 AAPS 不会使用 Nightscout 中的任何更改：
 
 ![Nightscout仅上传](../images/preferences/settings_nsclient_sync.png)
 
