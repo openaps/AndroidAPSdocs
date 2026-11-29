@@ -1,10 +1,10 @@
 # הגדרת AAPS בשעון Wear OS
 
-The instructions below apply to the **AAPS Wear** apk that you need to build. If you haven’t built it yet, see the linked guide [here](../WearOS/BuildingAapsWearOS.md). When building, make sure to use the same keystore file that you used for the phone **AAPS** apk.
+ההוראות הבאות חלות על ה־apk של **AAPS Wear** שעליכם לבנות. אם עדיין לא בניתם אותו, ראו את המדריך המקושר [כאן](../WearOS/BuildingAapsWearOS.md). בעת הבנייה, הקפידו להשתמש באותו קובץ keystore שבו השתמשתם עבור ה־apk של **AAPS** בטלפון.
 
-You can also use some of the information for the **AAPSClient** and **PumpControl** **Wear** apk. כל אפליקציית **Wear** מתקשרת עם אפליקציית הטלפון התואמת לה. לדוגמה: ניתן להשתמש באפליקציה **AAPSClient Wear** להצגת נתוני **AAPSClient**, ולא נתוני **AAPS**. כאשר כמה גרסאות לקוח (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) מותקנות זו לצד זו, לאריחים של כל גרסה יש כותרת קטנה בצבע ההדגשה שלה, כדי שאפשר יהיה להבחין ביניהן בזמן ההחלקה.
+ניתן להשתמש בחלק מהמידע גם עבור ה־apk של **AAPSClient** ושל **PumpControl** ל־**Wear**. כל אפליקציית **Wear** מתקשרת עם אפליקציית הטלפון התואמת לה. לדוגמה: ניתן להשתמש באפליקציה **AAPSClient Wear** להצגת נתוני **AAPSClient**, ולא נתוני **AAPS**. כאשר כמה גרסאות לקוח (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) מותקנות זו לצד זו, לאריחים של כל גרסה יש כותרת קטנה בצבע ההדגשה שלה, כדי שאפשר יהיה להבחין ביניהן בזמן ההחלקה.
 
-## Wear OS Versions and compatibility
+## גרסאות Wear OS ותאימות
 
 (wearos-watchface-changes)=
 
@@ -78,8 +78,8 @@ You can also use some of the information for the **AAPSClient** and **PumpContro
 
 ### Wear OS 3
 
-Install the **AAPS Wear** apk using [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV), Easy Fire Tools (described below) or ADB.  
-No limitation in **AAPS Wear** operations.
+התקינו את ה-apk של **AAPS Wear** באמצעות [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV),‏ Easy Fire Tools (מתואר להלן) או ADB.  
+אין מגבלות על פעולות **AAPS Wear**.
 
 (BuildingAapsWearOs-WearOS5)=
 
@@ -106,149 +106,149 @@ No limitation in **AAPS Wear** operations.
 
 ## איך להגדיר שעון חכם Samsung Galaxy Watch 4 עם **AAPS**
 
-This section assumes you are totally new to Smartwatches, and gives you basic orientation of a popular watch, the **Galaxy Watch 4**, followed by a step-by-step guide to setup **AAPS** on the watch.
+סעיף זה מניח שאין לכם ניסיון קודם בשעונים חכמים, ומספק היכרות בסיסית עם שעון פופולרי, **Galaxy Watch 4**, ולאחריה מדריך שלב אחר שלב להגדרת **AAPS** בשעון.
 
 _המדריך הזה נכתב עבור Galaxy Watch עם Wear OS 3._ ב-Wear OS 4 ואילך השעון מבקש **קוד צימוד** כאשר טלפון או מחשב מתחברים דרך ADB. גם Wear Installer 2 וגם התהליך במסוף [שלהלן](#BuildingAapsWearOs-WearOS5-TShoot) תומכים בכך.
 
-Here are basic setup guides for the [Galaxy Watch 5](https://www.youtube.com/watch?v=Y5upzOIxwTU) and [Galaxy Watch 6](https://www.youtube.com/watch?v=D6bq20KzPW0)
+להלן מדריכי הגדרה בסיסיים ל-[Galaxy Watch 5](https://www.youtube.com/watch?v=Y5upzOIxwTU) ול-[Galaxy Watch 6](https://www.youtube.com/watch?v=D6bq20KzPW0)
 
-## Basic smartwatch familiarity
+## היכרות בסיסית עם שעון חכם
 
 לאחר ההגדרה הבסיסית של השעון לפי הסרטון שלעיל, עברו ל-Play Store בטלפון והורידו את האפליקציות הבאות: "Galaxy Wearable", “Samsung” ואת “Easy Fire tools” או "Wear Installer 2".
 
-There are plenty of 3rd party YouTube videos which will help you with getting familiar with your new smartwatch, for example:
+יש סרטוני YouTube רבים של צדדים שלישיים שיעזרו לכם להכיר את השעון החכם החדש, למשל:
 
 [https://www.youtube.com/watch?v=tSVkqWNmO2c](https://www.youtube.com/watch?v=tSVkqWNmO2c)
 
-גם האפליקציה “Galaxy Wearable” כוללת סעיף של מדריך הוראות. Open galaxy wearable on the phone, search for the watch, attempt to pair the watch with the phone. בהתאם לגרסה, ייתכן שתתבקשו להתקין עוד אפליקציה אחת, “galaxy watch 4 plugin”, מ-Play Store (ההורדה נמשכת זמן מה). התקינו אותה בטלפון, ואז נסו שוב לצמד את השעון והטלפון באפליקציה wearable. Go through a series of menus and tick various preferences.
+גם האפליקציה “Galaxy Wearable” כוללת סעיף של מדריך הוראות. פתחו galaxy wearable בטלפון, חפשו את השעון ונסו לצמד אותו לטלפון. בהתאם לגרסה, ייתכן שתתבקשו להתקין עוד אפליקציה אחת, “galaxy watch 4 plugin”, מ-Play Store (ההורדה נמשכת זמן מה). התקינו אותה בטלפון, ואז נסו שוב לצמד את השעון והטלפון באפליקציה wearable. עברו בסדרת התפריטים וסמנו את ההעדפות השונות.
 
-## Setting up a Samsung account
+## הגדרת חשבון Samsung
 
-ודאו שבחשבון הדוא"ל שמשמש להגדרת חשבון Samsung מוגדר תאריך לידה של משתמש בגיל 13 ומעלה, אחרת קשה מאוד לאשר את ההרשאות של Samsung. If you have given your child under 13 a Gmail account and are using that email address, you cannot simply change it to an adult account. דרך אחת לעקוף את זה היא לשנות את תאריך הלידה כך שהגיל הנוכחי יהיה 12 שנים ו-364 ימים. The following day, the account will be converted to an adult account, and you can progress with the setup of the Samsung account.
+ודאו שבחשבון הדוא"ל שמשמש להגדרת חשבון Samsung מוגדר תאריך לידה של משתמש בגיל 13 ומעלה, אחרת קשה מאוד לאשר את ההרשאות של Samsung. אם נתתם לילדכם שמתחת לגיל 13 חשבון Gmail ואתם משתמשים בכתובת דוא"ל זו, לא ניתן פשוט לשנות אותו לחשבון מבוגר. דרך אחת לעקוף את זה היא לשנות את תאריך הלידה כך שהגיל הנוכחי יהיה 12 שנים ו-364 ימים. ביום הבא החשבון יומר לחשבון מבוגר, ותוכלו להתקדם בהגדרת חשבון Samsung.
 
 (remote-control-transferring-the-aaps-wear-app-onto-your-aaps-phone)=
 
 ## העברת אפליקציית **AAPS** Wear לטלפון **AAPS** שלכם
 
-Loading the Wear.apk from Android Studio to your phone can be done either by:
+ניתן להעביר את Wear.apk מ-Android Studio לטלפון באחת הדרכים הבאות:
 
-a)  using a USB cable to put the **AAPS** wear apk file onto the phone, and then “side-load” it to the watch. Transfer Wear.apk to the phone via USB into the downloads folder; or
+a) שימוש בכבל USB להעברת קובץ ה-apk של **AAPS** wear לטלפון, ואז התקנה צדדית שלו בשעון. העבירו את Wear.apk לטלפון באמצעות USB, לתיקיית ההורדות; או
 
-b)  cut and paste Wear.apk from Android Studio onto your Gdrive.
+b) גזרו והדביקו את Wear.apk מ-Android Studio אל Gdrive שלכם.
 
 
-To side-load AAPS onto the watch You can use either: 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge (ADB) Here we recommend Wear Installer 2, because the instructions and process in the video are so clear and well-explained. אם Wear Installer 2 לא עובד אצלכם, נסו את Easy Fire Tools או ADB. שניהם מתוארים בהמשך.
+להתקנה צדדית של AAPS בשעון ניתן להשתמש באחד מאלה: 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge (ADB) אנו ממליצים כאן על Wear Installer 2, מכיוון שההוראות והתהליך בסרטון ברורים ומוסברים היטב. אם Wear Installer 2 לא עובד אצלכם, נסו את Easy Fire Tools או ADB. שניהם מתוארים בהמשך.
 
-### Using Wear Installer 2 to side-load **AAPS** Wear from the phone onto the watch
+### שימוש ב-Wear Installer 2 להתקנה צדדית של **AAPS** Wear מהטלפון בשעון
 
  ![סמל האפליקציה Wear Installer 2](../images/wearos/wear_installer2_icon.png)
 
 ניתן להוריד לטלפון מ-Google Play את Wear Installer 2, שפותח על ידי [Malcolm Bryant](https://www.youtube.com/@Freepoc), ולהשתמש בו להתקנה צדדית של אפליקציית AAPS wear בשעון. האפליקציה כוללת [סרטון](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) שימושי שמסביר איך לבצע התקנה צדדית.
 
 ```{tip}
-For Wear OS 5 watches follow [this video](https://www.youtube.com/watch?v=yef_qGvcCnk).
+לשעוני Wear OS 5, פעלו לפי [סרטון זה](https://www.youtube.com/watch?v=yef_qGvcCnk).
 ראו עצות לפתרון תקלות [להלן](#BuildingAapsWearOs-WearOS5-TShoot).
 ```
 
 הסרטון מספק את כל הפרטים הנדרשים (עדיף לפתוח אותו במכשיר נפרד, כדי לצפות בו בזמן הגדרת הטלפון).
 
-As mentioned in the video, once complete, switch ADB debugging off on the watch, to avoid draining the smartwatch battery.
+כפי שמצוין בסרטון, לאחר הסיום כבו את ADB debugging בשעון כדי למנוע התרוקנות של סוללת השעון החכם.
 
-Alternatively, but not for Wear OS 5, you can:
+לחלופין, אך לא עבור Wear OS 5, תוכלו:
 
-### Use Easy Fire tools to side-load the **AAPS** wear on the watch
+### להשתמש ב-Easy Fire tools להתקנה צדדית של **AAPS** wear בשעון
 
-1)   Download _[Easy Fire Tools](https://play.google.com/store/apps/details?id=de.agondev.easyfiretools&hl=en)_ from the Play Store onto phone
+1) הורידו את _[Easy Fire Tools](https://play.google.com/store/apps/details?id=de.agondev.easyfiretools&hl=en)_ מ-Play Store לטלפון
 
-![image](../images/wearos/easyfire01.png)
+![תמונה](../images/wearos/easyfire01.png)
 
-2)  Make yourself a developer in the watch (once set up and connected to phone):
+2) הפעילו מצב מפתח בשעון (לאחר שהוגדר וחובר לטלפון):
 
 עברו אל **Settings** > **System** > **About** > **Versions** (שמות התפריטים שונים בין יצרני השעונים — בחלק מהשעונים זה **About watch** > **Software info** > **Software version**).
 
-![image](../images/wearos/easyfire02.png)
+![תמונה](../images/wearos/easyfire02.png)
 
 הקישו במהירות כמה פעמים על **Build number** (או **Software version**), עד שתופיע הודעה שמצב המפתחים הופעל.
 
-![image](../images/wearos/easyfire03.png)
+![תמונה](../images/wearos/easyfire03.png)
 
 חזרו אל **Settings** > **System**: עכשיו מוצג תפריט חדש, **Developer options**.
 
 ב-**Developer options**, הפעילו את **ADB debugging** ואת **Wireless debugging**, ואשרו את ההודעות. מסך Wireless debugging מציג אז את **IP address & Port** של השעון, למשל: **192.168.1.214** : 5555. צריך רק את כתובת ה-IP (כאן **192.168.1.214**), בלי מספר הפורט שאחרי הנקודתיים. שימו לב שכתובת ה-IP יכולה להשתנות, למשל בכל פעם שעוברים לטלפון חדש עבור AAPS.
 
-![image](../images/wearos/easyfire04.png)
+![תמונה](../images/wearos/easyfire04.png)
 
-STEP 3)     Enter IP address _e.g._ **192.168.1.214** into Easy Fire tools on the phone (go into the left hamburger, settings and enter the IP address).
+שלב 3) הזינו את כתובת ה-IP, _למשל_ **192.168.1.214**, ב-Easy Fire tools בטלפון (פתחו את תפריט ההמבורגר השמאלי, עברו להגדרות והזינו את כתובת ה-IP).
 
-![image](../images/wearos/easyfire05.png)
+![תמונה](../images/wearos/easyfire05.png)
 
-Then click the plug socket icon on the top right. It will turn green when connected.
+לאחר מכן לחצו על סמל שקע החשמל בצד ימין למעלה. הוא יהפוך לירוק לאחר החיבור.
 
-![image](../images/wearos/easyfire06.png)
-
-
-STEP 4) Follow the instructions [here](https://wearablestouse.com/blog/2022/01/04/install-apps-apk-samsung-galaxy-watch-4/?utm_content=cmp-true) to side-load (i.e. transfer)  aaps-wear.apk onto the smartwatch using Easy Fire tools
+![תמונה](../images/wearos/easyfire06.png)
 
 
-![image](../images/wearos/easyfire07.png)
+שלב 4) פעלו לפי ההוראות [כאן](https://wearablestouse.com/blog/2022/01/04/install-apps-apk-samsung-galaxy-watch-4/?utm_content=cmp-true) להתקנה צדדית (כלומר העברה) של aaps-wear.apk בשעון החכם באמצעות Easy Fire tools
+
+
+![תמונה](../images/wearos/easyfire07.png)
 
 
 (BuildingAapsWearOs-WearOS5-TShoot)=
 
-### Using the terminal
-Connect your smartwatch and computer to the same Wi-Fi network.
+### שימוש במסוף
+חברו את השעון החכם והמחשב לאותה רשת Wi-Fi.
 
-- To install ADB download it from: https://developer.android.com/tools/releases/platform-tools
-- Open a terminal.
-- For Windows, create a new folder named `adb` under your disk `C:`. Open the `platform-tools-latest-windows.zip` file you downloaded above. Copy all files inside `platform-tools` to `C:\adb` and open this folder with a command prompt (right click and Open in Terminal). Type the command below to set the path to the folder where ADB is located: `setx PATH "%PATH%;C:\adb"`
-- For Mac instead of installing manually you can use homebrew: `brew install android-platform-tools`
+- להתקנת ADB, הורידו אותו מ: https://developer.android.com/tools/releases/platform-tools
+- פתחו מסוף.
+- ב-Windows, צרו תיקייה חדשה בשם `adb` בכונן `C:`. פתחו את הקובץ `platform-tools-latest-windows.zip` שהורדתם לעיל. העתיקו את כל הקבצים שבתוך `platform-tools` אל `C:\adb` ופתחו תיקייה זו בשורת פקודה (לחיצה ימנית ואז Open in Terminal). הקלידו את הפקודה שלהלן כדי להגדיר את הנתיב לתיקייה שבה נמצא ADB: `setx PATH "%PATH%;C:\adb"`
+- ב-Mac, במקום התקנה ידנית, ניתן להשתמש ב-homebrew: `brew install android-platform-tools`
 
-On the watch:
-- Go to Settings → About watch → **Software Information**
-- Tap Software version 7 times until you see Developer mode enabled.
-- Go to Settings → Developer options. Enable **ADB debugging**
-- Go to Settings → Developer options → Wireless debugging → **Pair new device**
+בשעון:
+- עברו אל Settings → About watch → **Software Information**
+- הקישו על Software version‏ 7 פעמים עד שתראו Developer mode enabled.
+- עברו אל Settings → Developer options. הפעילו **ADB debugging**
+- עברו אל Settings → Developer options → Wireless debugging → **Pair new device**
 
 יופיעו קוד צימוד של Wi-Fi, כתובת IP ופורט:
 
 ![מסך השעון מציג את קוד הצימוד של Wi-Fi, את כתובת ה-IP ואת הפורט](../images/wearos/watch_wifi_pairing_code.png)
 
-- In the terminal: `adb pair ipaddress:port` E.g. `adb pair 10.10.1.125:36299`
-- You will be asked for the pairing code. Enter it.
-- You will see a response:<br> `Successfully paired to 10.10.1.125:36299 [guid=adb-RXXXW20LMKJY-eh5zBj]`<br>
-- In the terminal type: <br>`adb devices`.<br> You should see something like:<br> `List of devices attached`<br> `10.10.1.125:36299  offline`<br> `adb-RFAW20LMKJY-eh5zBj._adb-tls-connect._tcp   device`<br>
+- במסוף: `adb pair ipaddress:port` למשל `adb pair 10.10.1.125:36299`
+- תתבקשו להזין את קוד הצימוד. הזינו אותו.
+- תראו את התשובה:<br> `Successfully paired to 10.10.1.125:36299 [guid=adb-RXXXW20LMKJY-eh5zBj]`<br>
+- במסוף, הקלידו: <br>`adb devices`.<br> אתם אמורים לראות משהו כזה:<br> `List of devices attached`<br> `10.10.1.125:36299  offline`<br> `adb-RFAW20LMKJY-eh5zBj._adb-tls-connect._tcp   device`<br>
 
 - עכשיו עברו במחשב לתיקייה שבה נמצא ה-apk של Wear, והקלידו<br> `adb install wear-full.apk` <br>במקום wear-full.apk יש לכתוב את השם של קובץ ה-apk שלכם.
-- You will see:<br> `Performing Streamed Install`<br> `Success`
+- תראו:<br> `Performing Streamed Install`<br> `Success`
 
 
 (wear-os-5-troubleshooting)=
 
 ### המלצות כלליות לפתרון תקלות ב-Wear OS 5
 
-- Do not use Wi-Fi Tethering. That won't work.
-- You do not need to enable adb debugging on the phone (only on the watch). Disable adb debugging on the Phone.
-- Make sure you are connecting to your local network where phone and watch can see each other (do not use your Wi-Fi guest network to connect).
-- Make sure both watch and phone are on the same network and Wi-Fi device. Especially Wi-Fi repeaters or access points may create problems.
-- Make sure to be near your main router, then restart both phone and watch.
+- אל תשתמשו בשיתוף אינטרנט באמצעות Wi-Fi. זה לא יעבוד.
+- אין צורך להפעיל adb debugging בטלפון (רק בשעון). השביתו adb debugging בטלפון.
+- ודאו שאתם מתחברים לרשת המקומית שבה הטלפון והשעון יכולים לזהות זה את זה (אל תשתמשו ברשת Wi-Fi לאורחים לצורך החיבור).
+- ודאו שהשעון והטלפון נמצאים באותה רשת ומחוברים לאותו התקן Wi-Fi. במיוחד מגבירי Wi-Fi או נקודות גישה עלולים ליצור בעיות.
+- הקפידו להיות ליד הנתב הראשי, ואז הפעילו מחדש את הטלפון והשעון.
 
-**Pairing :**
+**צימוד:**
 
-- Watch: Wireless Debugging: note the IP address.
+- בשעון: Wireless Debugging: רשמו את כתובת ה-IP.
 - Wear Installer: הזינו את כתובת ה-IP באפליקציה Wear Installer.
-- Select Pair new, note the pairing code and port number displayed.
+- בחרו Pair new ורשמו את קוד הצימוד ומספר הפורט המוצגים.
 - Wear Installer: הזינו את קוד הצימוד + רווח + מספר הפורט.
-- Wear installer should report pairing was successful. If it does not, exit the Wear Installer, then try again.
+- Wear installer אמור לדווח שהצימוד הצליח. אם לא, צאו מ-Wear Installer ונסו שוב.
 
-Once paired you should be able to install the AAPS wear apk:
+לאחר הצימוד, אתם אמורים להיות מסוגלים להתקין את ה-apk של AAPS wear:
 
-- Exit/close, then restart Wear Installer.
-- On wireless debug, note the IP and Port number and make sure you check/enter the IP and port number in Wear Installer.
-- Note: the port number is different from the one used for pairing!
+- צאו מ-Wear Installer או סגרו אותו, ואז הפעילו אותו מחדש.
+- ב-Wireless debug, רשמו את כתובת ה-IP ומספר הפורט, והקפידו לבדוק או להזין אותם ב-Wear Installer.
+- הערה: מספר הפורט שונה מזה ששימש לצימוד!
 
-## Setting up the connection between the watch and the phone from **AAPS**
+## הגדרת החיבור בין השעון לטלפון מתוך **AAPS**
 
-The final step is to configure **AAPS** on the phone to interact with **Wear.apk** on the watch. לשם כך יש להפעיל את התוסף Wear:
+השלב האחרון הוא להגדיר את **AAPS** בטלפון לתקשורת עם **Wear.apk** בשעון. לשם כך יש להפעיל את התוסף Wear:
 
 * עברו לאפליקציית **AAPS** בטלפון
 
@@ -260,9 +260,9 @@ The final step is to configure **AAPS** on the phone to interact with **Wear.apk
 
 כדי לתת בולוס או לבצע פעולות אחרות מהשעון, הפעילו גם את **שליטה באמצעות Wear** ב-[הגדרות > Wear](#preferences-wear).
 
-כדי לעבור לפני שעון אחרים של **AAPS**, יש ללחוץ לחיצה ארוכה על פני השעון במסך הבית של השעון ולהקיש על **Customize**. Then swipe right until you get to all the **AAPS**  faces.
+כדי לעבור לפני שעון אחרים של **AAPS**, יש ללחוץ לחיצה ארוכה על פני השעון במסך הבית של השעון ולהקיש על **Customize**. לאחר מכן החליקו ימינה עד שתגיעו לכל פני השעון של **AAPS**.
 
-If the **AAPS** Wear.apk has been successfully side-loaded onto the smartwatch, it will look like this:
+אם **AAPS** Wear.apk הותקן בהצלחה בהתקנה צדדית בשעון החכם, הוא ייראה כך:
 
 
 ![התוסף Wear מציג את שעון ה-Galaxy המחובר, ואת אפליקציית AAPS בשעון](../images/wearos/wear_apk_installed.png)
@@ -276,22 +276,22 @@ If the **AAPS** Wear.apk has been successfully side-loaded onto the smartwatch, 
 
 ### פתרון תקלות בתקשורת בין שעון **AAPS** לטלפון **AAPS**
 
-1.  If EasyFire tools does not connect or if you are receiving ‘authorisation failed’ > check IP address has been correctly entered.
-2.  Check that the smartwatch is connected to the internet (and not just connected to the phone via Bluetooth).
+1.  אם EasyFire tools אינו מתחבר או שאתם מקבלים ‘authorisation failed’ > בדקו שכתובת ה-IP הוזנה כראוי.
+2.  בדקו שהשעון החכם מחובר לאינטרנט (ולא רק לטלפון באמצעות Bluetooth).
 3.  בדקו שטלפון **AAPS** והשעון החכם מצומדים או מקושרים באפליקציה של Samsung.
-4.  It may also help to do a hard restart of Phone and smartwatch (meaning turning phone on and off)
+4.  ייתכן שיועיל גם להפעיל מחדש את הטלפון והשעון החכם באמצעות כיבוי והפעלה
 5.  אם הצלחתם להוריד את Wear.apk לטלפון אבל לא מתקבלים נתוני סוכר, _בדקו_ שהתקנתם בשעון את ה-apk הנכון של **AAPS** Wear: אפליקציית השעון של בנייה בדפדפן היא הקובץ `aaps-wear-….apk`, ראו [בניית אפליקציית Wear](../WearOS/BuildingAapsWearOS.md). אם הקובץ שהתקנתם הוא אחד מאלה: a) apk של **AAPSClient** Wear (כשבטלפון פועל **AAPS**); b) קובץ `.aab`; או c) קובץ שבשמו מופיעה המילה ‘debug’, לא בחרתם את ה-apk הנכון של Wear OS בזמן הבנייה.
-6.  Check that your router is not isolating the devices from one another.
+6.  בדקו שהנתב אינו מבודד את ההתקנים זה מזה.
 
 עצות נוספות לפתרון תקלות נמצאות [כאן](https://freepoc.org/wear-installer-help-page/#:~:text=If%20you%20are%20having%20problems,your%20phone%20and%20your%20watch.)
 
 (WearOS_changing-to-AAPS-watchface)=
 
-## Changing to an AAPS Watchface on your WearOS watch
+## מעבר לפני שעון של AAPS בשעון WearOS שלכם
 
-There are a number of watchfaces available in the standard build of the AAPS Wear OS APK build. Once you have installed the AAPS Wear APK on your watch, they will be available. Here are the steps for selecting one:
+בבנייה הרגילה של APK של AAPS Wear OS זמינים כמה פני שעון. לאחר התקנת APK של AAPS Wear בשעון, הם יהיו זמינים. אלה השלבים לבחירתם:
 
-1. On your watch (assuming WearOS), long press on your current watchface to bring up the watchface selector screen and scroll all the way to the right until you see the "Add Watch Face" button and select it
+1. בשעון (בהנחה שהוא WearOS), לחצו לחיצה ארוכה על פני השעון הנוכחיים כדי לפתוח את מסך בחירת פני השעון. גללו עד הסוף ימינה עד שתראו את הלחצן "Add Watch Face", ובחרו בו
 
 ![מסך בחירת פני השעון עם הלחצן Add watch face](../images/wearos/watchface_add.png)
 
@@ -307,7 +307,7 @@ There are a number of watchfaces available in the standard build of the AAPS Wea
 
 ![בחירה מרשימת פני השעון המותאמים אישית](../images/wearos/select_custom_watchface.png)
 
-5. בדקו את השעון: פני השעון "AAPS (בהתאמה אישית)" אמורים עכשיו להציג את העיצוב שבחרתם. Give it a few seconds to refresh. המסך **Wear** בטלפון מציג עכשיו את השם של פני השעון שנטענו ותצוגה מקדימה שלהם. **מידע על פני השעון** מציג את הפרטים שלהם ואת השדות שהם כוללים, ו-**עוד פני שעון** פותח את [אתר השיתוף](../ExchangeSiteCustomWatchfaces/index.md), שבו ניתן להוריד פני שעון מותאמים אישית נוספים. עכשיו ניתן להתאים אישית את הרכיבים (complications) ועוד, בלחיצה ארוכה על פני השעון ואז לחיצה על הלחצן "Customize" בתמונת פני השעון.
+5. בדקו את השעון: פני השעון "AAPS (בהתאמה אישית)" אמורים עכשיו להציג את העיצוב שבחרתם. המתינו כמה שניות לרענון. המסך **Wear** בטלפון מציג עכשיו את השם של פני השעון שנטענו ותצוגה מקדימה שלהם. **מידע על פני השעון** מציג את הפרטים שלהם ואת השדות שהם כוללים, ו-**עוד פני שעון** פותח את [אתר השיתוף](../ExchangeSiteCustomWatchfaces/index.md), שבו ניתן להוריד פני שעון מותאמים אישית נוספים. עכשיו ניתן להתאים אישית את הרכיבים (complications) ועוד, בלחיצה ארוכה על פני השעון ואז לחיצה על הלחצן "Customize" בתמונת פני השעון.
 
 ```{admonition} Complications on a custom watchface
 :class: note
@@ -316,19 +316,19 @@ There are a number of watchfaces available in the standard build of the AAPS Wea
 המשבצות האלה פועלות רק בשעונים עם **Wear OS 5 או ישנה יותר**, שבהם פני השעון המותאמים אישית פועלים כפני שעון אמיתיים. ב-**Wear OS 6 ומעלה**, פני השעון המותאמים אישית מוצגים כתמונה בלי משבצות הרכיבים, ואין צורך בשלבים 1 ו-2 שלמעלה: ודאו ש**פני שעון מותאמים אישית** נבחרו תחת **פני השעון שמותקנים בשעון** בתוסף **Wear** בטלפון (ראו [פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface)).
 ```
 
-## AAPSv2 watchface - Legend
+## פני השעון AAPSv2 - מקרא
 
-![Legend AAPSv2 watchface](../images/wearos/Watchface_Legend.png)
+![מקרא פני השעון AAPSv2](../images/wearos/Watchface_Legend.png)
 
-A - time since last loop run
+A - הזמן מאז הפעלת הלולאה האחרונה
 
-B - CGM reading
+B - קריאת CGM
 
-C - minutes since last CGM reading
+C - דקות מאז קריאת ה-CGM האחרונה
 
 D - השינוי לעומת קריאת ה-CGM הקודמת (ב-mmol או ב-mg/dL)
 
-E - average change CGM reading last 15 minutes
+E - השינוי הממוצע בקריאת CGM ב-15 הדקות האחרונות
 
 F - phone battery
 
@@ -336,6 +336,6 @@ G - קצב בזאלי (מוצג ב-U/h בזמן קצב רגיל וב-% בזמן 
 
 H - BGI (השפעה על הסוכר בדם) -> המידה שבה הסוכר “אמור” לעלות או לרדת על סמך פעילות האינסולין בלבד.
 
-I - carbs (carbs on board | e-carbs in the future)
+I - פחמימות (פחמימות פעילות | פחמימות ממושכות עתידיות)
 
-J - insulin on board (from bolus | from basal)
+J - אינסולין פעיל (מבולוס | מבזאלי)
