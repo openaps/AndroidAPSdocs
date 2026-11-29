@@ -16,7 +16,7 @@ Voor hulp bij CGM-bronnen: gebruik de Facebookgroepen of Discord-kanalen van dat
 
 Word lid van de grote [AndroidAPS Facebookgroep](https://www.facebook.com/groups/1900195340201874/) en/of van [AndroidAPS op Discord](https://discord.gg/4fQUWHZ4Mw). Je kunt hier vragen stellen over het algoritme, over problemen met installeren en bouwen van de APK in Android Studio, over het gebruik van de app en je kunt er tips krijgen over hoe je optimaal gebruik van AAPS kunt maken. Er is ook een groep voor gebruikers van de Combo-pomp, [AAPSCombo](https://www.facebook.com/groups/127507891261169/), omdat hun setup net iets specifieker is.
 
-Let op: Facebook heeft onlangs externe links verwijderd die in de **AAPS** Facebookgroep gedeeld zijn. Dit geldt voor huidige en oude berichten met externe links naar de **AAPS**-notities / Read the docs. Ben je een nieuwe gebruiker en werk je de Doelen door en bekijk je oude **AAPS** Facebookberichten? Zoek dan voor meer hulp op de belangrijkste termen die in de **AAPS**-notities genoemd worden.
+Let op: Facebook heeft onlangs externe links verwijderd die in de **AAPS** Facebookgroep gedeeld zijn. Dit geldt voor huidige en oude berichten met externe links naar de **AAPS**-notities / Read the docs. Ben je een nieuwe gebruiker en werk je de leerdoelen door en bekijk je oude **AAPS** Facebookberichten? Zoek dan voor meer hulp op de belangrijkste termen die in de **AAPS**-notities genoemd worden.
 
 ## Andere Engelstalige bronnen
 
