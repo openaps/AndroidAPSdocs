@@ -142,7 +142,7 @@ Voor de duidelijkheid toont de gebruikersinterface waar nodig zowel echte als ge
 
 ### De functie inschakelen
 
-Vanwege de veiligheidsrisico's staat deze parameter standaard niet aan. Om hem aan te zetten: rond Doel 3 af en schakel **Insuline concentratie ondersteuning** in bij Algemene instellingen.
+Vanwege de veiligheidsrisico's staat deze parameter standaard niet aan. Om hem aan te zetten: rond Leerdoel 3 af en schakel **Insuline concentratie ondersteuning** in bij Algemene instellingen.
 
 ### Een nieuwe insuline met een andere concentratie maken
 
