@@ -10,7 +10,7 @@ Als je net begint met **AAPS**, moet je een **Profiel** maken, begrijpen hoe je 
 
 - Nachtdienst of ploegendienst - voor wie in ploegen werkt, kan een tijdverschuiving in het **Profiel** worden ingesteld. Je verandert het aantal uren in het **Profiel** naar hoeveel later/eerder de gebruiker gaat slapen of wakker wordt.
 
-Why use a **Profile Percentage** rather than a temporary basal adjustment? To be more effective in its application a **Profile Percentage** applies a proportionate reduction or increase across: basal, ISF and I:C. Zo berekent **AAPS** een evenwichtige aanpak bij het geven van de insuline van de gebruiker. Een lager basaal in het **Profiel** van de gebruiker in **AAPS** helpt weinig als het algoritme dezelfde verhoudingen voor ISF en I:C blijft gebruiken.
+Waarom een **Profiel percentage** gebruiken in plaats van een tijdelijke aanpassing van het basaal? Om effectiever te zijn, past een **Profiel percentage** een evenredige verlaging of verhoging toe op: basaal, ISF en I:C. Zo berekent **AAPS** een evenwichtige aanpak bij het geven van de insuline van de gebruiker. Een lager basaal in het **Profiel** van de gebruiker in **AAPS** helpt weinig als het algoritme dezelfde verhoudingen voor ISF en I:C blijft gebruiken.
 
 (ProfileSwitch-change-percentage)=
 
@@ -22,7 +22,7 @@ Je hebt minstens één opgeslagen **Profiel** nodig. Een **Profiel percentage** 
 
     <br />1. Tik op het hoofdscherm **op de profielnaam** (naast het sterpictogram). Het [Profiel-scherm](#ProfileSwitch-manage-v4) opent op de kaart van het actieve **Profiel**, gemarkeerd met **ACTIEF**.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![Tik op de profielnaam op het hoofdscherm om het Profiel-scherm te openen](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. Wil je hetzelfde **Profiel** houden, laat dan de kaart **ACTIEF** geselecteerd. Wil je tegelijk van **Profiel** wisselen, veeg dan naar een andere kaart.
     3. Tik op de ronde knop **▶** (**Activeer**) rechtsonder. Het scherm **Activeer** opent.
@@ -54,9 +54,9 @@ Je hebt minstens één opgeslagen **Profiel** nodig. Een **Profiel percentage** 
 
 In **AAPS** v4 beheer en activeer je profielen vanuit het scherm **Beheren** (onderste navigatie) → **Profiel** (*“Profielen beheren en activeren”*).
 
-Het Profiel-scherm toont je profielen als een **carrousel van kaarten waar je doorheen kunt vegen**. De kaart van het actieve profiel is gemarkeerd met **ACTIEF** en toont de totale basaal per dag (bijv. *∑ 30,15 E*). Below the selected card you see that profile's details — the **Insulin** type, and the **IC**, **ISF**, **basal** and **target** schedules with graphs.
+Het Profiel-scherm toont je profielen als een **carrousel van kaarten waar je doorheen kunt vegen**. De kaart van het actieve profiel is gemarkeerd met **ACTIEF** en toont de totale basaal per dag (bijv. *∑ 30,15 E*). Onder de geselecteerde kaart zie je de details van dat profiel — het type **Insuline**, en de schema's voor **KH-ratio**, **ISF**, **basaal** en **streefdoel** met grafieken.
 
-When a temporary switch is running, the **ACTIVE** card shows its percentage and time shift with the time left, for example *110% +2 h · 2 h 40 min*, above a progress bar. Both are refreshed every 30 seconds. The details below then have two columns: the values of the profile in blue, and the values in use with the percentage in red.
+Als er een tijdelijke wissel loopt, toont de kaart **ACTIEF** het percentage en de tijdverschuiving met de resterende tijd, bijvoorbeeld *110% +2 h · 2 h 40 min*, boven een voortgangsbalk. Beide worden elke 30 seconden vernieuwd. De details hieronder hebben dan twee kolommen: de waarden van het profiel in blauw, en de waarden die met het percentage gebruikt worden in rood.
 
 ![Het Profiel-scherm — profielcarrousel, details en actiebalk](../images/v4/Profiles/profile_manage.png)
 
@@ -78,7 +78,7 @@ Kies een profiel en tik op **▶ Activeer**. In het scherm **Activeer** bepaal j
 
 ![Het scherm Activeer — percentage, tijdsduur, tijdverschuiving, tijd](../images/v4/Profiles/profile_activate.png)
 
-- **Percentage** (30–250%, begint elke keer op 100%) — schaalt het hele profiel. 100% gebruikt het zoals het is; 70% verlaagt bijvoorbeeld het basaal en de berekende insulinedosis (zowel maaltijdbolussen als correcties) met 30%. Het verandert je glucosestreefwaarden en de opname van koolhydraten niet. See [Profile Percentage](#ProfileSwitch-profile-percentage) for the full effect.
+- **Percentage** (30–250%, begint elke keer op 100%) — schaalt het hele profiel. 100% gebruikt het zoals het is; 70% verlaagt bijvoorbeeld het basaal en de berekende insulinedosis (zowel maaltijdbolussen als correcties) met 30%. Het verandert je glucosestreefwaarden en de opname van koolhydraten niet. Zie [Profiel percentage](#ProfileSwitch-profile-percentage) voor het volledige effect.
 - **Tijdsduur** (0–10080 minuten, dat is tot 7 dagen) — hoe lang de wissel duurt. **0 = onbeperkt** (tot je opnieuw wisselt); bij een waarde boven 0 gaat AAPS aan het einde terug naar het vorige profiel.
 - **Tijdelijk streefdoel / Activiteit** — verschijnt alleen als je een **Tijdsduur** en een **Percentage** onder 100% instelt. Zet het aan om ook een [tijdelijk streefdoel Activiteit](#TempTargets-activity-temp-target) te starten voor dezelfde tijdsduur, zoals je voor het sporten zou doen.
 - **Tijd verschuiving** — toont *0h*; tik op **Wijzigen** om het schema tot 23 uur vooruit of terug te zetten (handig bij ploegendienst of reizen). Zie [Tijdverschuiving](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile).
@@ -127,23 +127,23 @@ Het effect van een **Profiel** percentage staat in de tabel hieronder:
 
 | Profiel wissel  
 Percentage |    Effect     |     I:C  
-g/E     | Example  
+g/E     | Voorbeeld  
 15 g |          ISF  
 mmol/l/E  
 mg/dl/E          | E om te dalen  
 2mmol/l  
 40mg/dl |
-|:---------------------------:|:-------------:|:-----------------:|:--------------:|:------------------------------------------:|:---------------------------------:|
+|:---------------------------:|:-------------:|:-----------------:|:----------------:|:------------------------------------------:|:---------------------------------:|
 |             90%             |    Zwakker    | 5/0,9  
-=**5,55** |     2,7 E      | 2,2/0,9  
+=**5,55** |      2,7 E       | 2,2/0,9  
 =**2,4**  
   
 40/0,9  
 =**44,4** |               0,8 E               |
-|          **100%**           | **Standaard** |       **5**       |    **3 E**     |                **2,2  
+|          **100%**           | **Standaard** |       **5**       |     **3 E**      |                **2,2  
 40**                |             **0,9** E             |
 |            130%             |    Sterker    | 5/1,3  
-=**3,85** |     3,9 E      | 2,2/1,3  
+=**3,85** |      3,9 E       | 2,2/1,3  
 =**1,7**  
   
 40/1,3  
@@ -155,7 +155,7 @@ mg/dl/E          | E om te dalen
 
 Een ‘tijdverschuiving’ in het **Profiel** van de gebruiker verschuift de instellingen van het **Profiel** over de klok van de dag (‘circadiaan’) met het ingevoerde aantal uren. Dit kan handig zijn voor:
 
-- **night shift or pattern workers**: work night shifts by altering the number of hours to how much later/earlier in the **Profile** the user will go to bed or wake up; 
+- **wie 's nachts of in ploegen werkt**: verander bij nachtdiensten het aantal uren in het **Profiel** naar hoeveel later/eerder de gebruiker gaat slapen of wakker wordt; 
 - **gebruikers die tijdens het reizen van tijdzone wisselen**; of
 - **kinderen met type 1**: die een vaste bedtijd hebben en bij wie de insulineresistentie al in hun **Profiel** is verwerkt. Als het kind om welke reden dan ook later naar bed gaat, kan de verzorger een ‘tijdverschuiving’ toepassen op het **Profiel** van het kind. Zo reageert **AAPS** op de insulineresistentie op het tijdstip dat de gebruiker wil.
 
@@ -171,7 +171,7 @@ Het gaat er altijd om van welk uur de instellingen van het **Profiel** de instel
 
 ![Richting van de tijdverschuiving bij een profiel wissel](../images/v4/Profiles/ProfileSwitch_PlusMinus2.png)
 
-This mechanism of taking snapshots of the **Profile** allows a much more precise calculation of the past and the possibility to track **Profile** changes.
+Door zo momentopnamen van het **Profiel** te maken, kan het verleden veel nauwkeuriger worden berekend en kun je wijzigingen in het **Profiel** volgen.
 
 (ProfileSwitch-keep-for-later)=
 
