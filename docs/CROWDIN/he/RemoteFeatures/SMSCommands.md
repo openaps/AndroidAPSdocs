@@ -6,30 +6,30 @@
 
 את רוב השינויים מרחוק (יעדים זמניים, פחמימות, החלפות פרופיל, ואחרי צימוד של מכשיר הלקוח גם בולוסים) אפשר לבצע עם [האפליקציה **AAPSClient**](../RemoteFeatures/RemoteMonitoring.md) בטלפון Android עם חיבור לאינטרנט, ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control) (גרסת iPhone של **AAPSClient** נמצאת בפיתוח, ראו [AAPSClient](AapsClient.md)). פקודות SMS נשארות חלופה שעובדת בלי אינטרנט, והן האפשרות היחידה לשליטה מרחוק אם משתמשים ב-iPhone כטלפון עוקב ועדיין אין **AAPSClient**.
 
-**SMS commands are really useful:**
-1. For routine remote control
+**פקודות SMS שימושיות מאוד:**
+1. לשליטה מרחוק בשגרה
 
 2. אם רוצים לתת בולוס אינסולין מרחוק בלי **AAPSClient** מצומד
 
-3. In a region of poor internet reception, where text messages are able to get through, but data/internet phone reception is limited. This is very useful when going to remote areas (e.g. camping, skiing).
+3. באזור עם קליטת אינטרנט חלשה, שבו הודעות טקסט יכולות לעבור אך קליטת הנתונים/האינטרנט בטלפון מוגבלת. הדבר שימושי מאוד בעת נסיעה לאזורים מרוחקים (למשל קמפינג או סקי).
 
 4. אם שיטת השליטה מרחוק האחרת (**AAPSClient**) לא עובדת זמנית
 
-## Safety First
+## בטיחות תחילה
 
-אם מפעילים את **תקשורת SMS** ב-**AAPS**, יש לזכור שהטלפון שהוגדר לשליחת פקודות מרחוק עלול להיגנב ו/או לשמש אדם אחר. Always lock your phone handset with at least a PIN. מומלץ מאוד להשתמש בסיסמה חזקה ו/או בנעילה ביומטרית, ולוודא שהן שונות מהסיסמה הראשית (Master password) של ה-APK (הסיסמה הנדרשת לייצוא הגדרות **AAPS**).
+אם מפעילים את **תקשורת SMS** ב-**AAPS**, יש לזכור שהטלפון שהוגדר לשליחת פקודות מרחוק עלול להיגנב ו/או לשמש אדם אחר. נעלו תמיד את הטלפון באמצעות קוד PIN לפחות. מומלץ מאוד להשתמש בסיסמה חזקה ו/או בנעילה ביומטרית, ולוודא שהן שונות מהסיסמה הראשית (Master password) של ה-APK (הסיסמה הנדרשת לייצוא הגדרות **AAPS**).
 
-Additionally, it is recommended to allow a [second phone number](#SMSCommands-authorized-phone-numbers) for SMS commands. כך אפשר להשתמש במספר השני כדי [להשבית](#SMSCommands-other) את תקשורת SMS, אם הטלפון הראשי לשליטה מרחוק נפרץ או נפל לידיים אחרות.
+בנוסף, מומלץ לאשר [מספר טלפון שני](#SMSCommands-authorized-phone-numbers) לפקודות SMS. כך אפשר להשתמש במספר השני כדי [להשבית](#SMSCommands-other) את תקשורת SMS, אם הטלפון הראשי לשליטה מרחוק נפרץ או נפל לידיים אחרות.
 
-זמן ההמתנה המינימלי המוגדר כברירת מחדל בין פקודות בולוס הוא 15 דקות, החל מהרגע שבו המשאבה מקבלת בולוס. For safety reasons, you have to add at least two authorised phone numbers to change this to a shorter time delay. If you try to remotely bolus again within 15 minutes of the previous bolus, you will receive the response “Remote bolus not available. Try again later”
+זמן ההמתנה המינימלי המוגדר כברירת מחדל בין פקודות בולוס הוא 15 דקות, החל מהרגע שבו המשאבה מקבלת בולוס. מטעמי בטיחות, עליכם להוסיף לפחות שני מספרי טלפון מורשים כדי לקצר את זמן ההמתנה. אם תנסו לתת שוב בולוס מרחוק בתוך 15 דקות מהבולוס הקודם, תקבלו את התגובה "בולוס מרחוק אינו זמין. נסו שוב מאוחר יותר"
 
-AAPS will also inform you by text message if your remote commands, such as a bolus or a profile change, have been carried out. It is advisable to set this up so that confirmation texts are sent to at least two different phone numbers in case one of the receiving phones is stolen.
+AAPS יודיע לכם גם בהודעת טקסט אם פקודות מרחוק, כגון בולוס או שינוי פרופיל, בוצעו. מומלץ להגדיר זאת כך שהודעות האישור יישלחו לפחות לשני מספרי טלפון שונים, למקרה שאחד הטלפונים המקבלים ייגנב.
 
 **אם נותנים בולוס באמצעות פקודות SMS, חובה להזין את הפחמימות בנפרד (SMS שני, AAPSClient...)!** אם לא עושים זאת, האינסולין הפעיל (IOB) יהיה נכון אבל הפחמימות הפעילות (COB) יהיו נמוכות מדי. כתוצאה מכך ייתכן שבולוס תיקון לא יינתן, כי **AAPS** יחשוב שיש יותר מדי אינסולין פעיל.
 
-For the sensitive commands, an authenticator app with a time-based one-time password must be used to increase safety.
+לפקודות רגישות יש להשתמש באפליקציית אימות עם סיסמה חד-פעמית מבוססת זמן כדי להגביר את הבטיחות.
 
-אם רוצים לבטל לטלפון של מטפל את האפשרות לשלוח פקודות SMS, יש להשתמש בלחצן החירום "[איפוס מאמתים](#sms-commands-authenticator-setup)" ב-**AAPS**, או לשלוח את פקודת ה-SMS "[SMS stop](#SMSCommands-other)". By resetting authenticators you make ALL the caregivers' phones invalid. You will need to set them up again.
+אם רוצים לבטל לטלפון של מטפל את האפשרות לשלוח פקודות SMS, יש להשתמש בלחצן החירום "[איפוס מאמתים](#sms-commands-authenticator-setup)" ב-**AAPS**, או לשלוח את פקודת ה-SMS "[SMS stop](#SMSCommands-other)". איפוס אמצעי האימות מבטל את התוקף של כל טלפוני המטפלים. יהיה עליכם להגדיר אותם מחדש.
 
 ## Setup SMS commands
 
@@ -39,23 +39,23 @@ For the sensitive commands, an authenticator app with a time-based one-time pass
 ```
 
 (sms-commands-authenticator-setup)=
-### Authenticator setup
+### הגדרת אפליקציית אימות
 
-Two-factor authentication is used to improve safety.
+אימות דו-שלבי משמש לשיפור הבטיחות.
 
-On the caregiver phone, download (from the App store or Google play) and install an Authenticator app. Popular free apps are:
+בטלפון המטפל, הורידו (מ-App store או מ-Google play) והתקינו אפליקציית אימות. אפליקציות חינמיות נפוצות:
   - [Authy](https://authy.com/download/)
   - Google Authenticator - [Android](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2) / [iOS](https://apps.apple.com/de/app/google-authenticator/id388497605)
   - [LastPass Authenticator](https://lastpass.com/auth/)
   - [FreeOTP Authenticator](https://freeotp.github.io/)
 
-These Authenticator apps produce a time-limited, one-time 6-digit password, similar to mobile banking or shopping. You can use an alternative Authenticator app, as long as it supports RFC 6238 TOTP tokens. The Microsoft Authenticator does not work.
+אפליקציות אימות אלה מפיקות סיסמה חד-פעמית בת 6 ספרות ומוגבלת בזמן, בדומה לבנקאות או לקניות בטלפון. ניתן להשתמש באפליקציית אימות אחרת, כל עוד היא תומכת באסימוני TOTP לפי RFC 6238. Microsoft Authenticator אינו פועל.
 
-### Check phone settings
+### בדיקת הגדרות הטלפון
 
-On your phone, go to **Apps > AAPS > Permissions**. Make sure **SMS** and **Phone** are allowed.
+בטלפון שלכם, עברו אל **Apps > AAPS > Permissions**. ודאו שההרשאות **SMS** ו-**Phone** מאושרות.
 
-![image](../images/remote_control_and_following/remote-control-08.png)
+![תמונה](../images/remote_control_and_following/remote-control-08.png)
 
 ```{admonition} "App was denied access to SMS"
 :class: tip
@@ -64,15 +64,15 @@ Android יכולה לחסום את ההרשאה **SMS** לאפליקציות ש�
 
 ![App was denied access to SMS (האפליקציה לא קיבלה גישה ל-SMS)](../images/remote_control_and_following/sms_permission_restricted.png)
 
-### Date and time syncing
+### סנכרון תאריך ושעה
 
-The time on both phones must be synchronized. Best practice is set automatically from network. Time differences might lead to authentication problems.
+השעה בשני הטלפונים חייבת להיות מסונכרנת. הדרך המומלצת היא הגדרה אוטומטית מהרשת. הפרשי שעות עלולים לגרום לבעיות אימות.
 
-On both the **AAPS** phone and the caregiver phone, check the date and time are synched. Exactly how you do this depends on your specific device, you may need to try out different settings.
+בדקו שהתאריך והשעה מסונכרנים הן בטלפון **AAPS** והן בטלפון המטפל. האופן המדויק תלוי במכשיר שלכם; ייתכן שתצטרכו לנסות הגדרות שונות.
 
-Example (for Samsung S23): **Settings > General management > Date and time**: make sure that **Automatic date and time** is checked.
+לדוגמה (עבור Samsung S23): ‏**Settings > General management > Date and time**: ודאו ש-**Automatic date and time** מסומן.
 
-Some options may be greyed out, due to needing admin via a family account if the phone has been set up as a child account. This date and time setting is called “set automatically” on a caregiver/parent iPhone. If you are not sure if you have synched the handsets, don’t worry, you can set up the SMS commands and troubleshoot afterward if it seems to be causing problems (ask for help if needed).
+חלק מהאפשרויות עשויות להיות אפורות, מכיוון שנדרשות הרשאות מנהל דרך חשבון משפחתי אם הטלפון הוגדר כחשבון ילד. ב-iPhone של מטפל או הורה, הגדרת התאריך והשעה נקראת "set automatically". אם אינכם בטוחים שסנכרנתם את הטלפונים, אין צורך לדאוג: ניתן להגדיר את פקודות ה-SMS ולפתור בעיות לאחר מכן אם נראה שזה גורם לבעיות (בקשו עזרה במידת הצורך).
 
 ### AAPS settings
 
@@ -87,40 +87,40 @@ Some options may be greyed out, due to needing admin via a family account if the
 (SMSCommands-authorized-phone-numbers)=
 #### Allowed phone numbers
 
-Enter the caregiver phone number(s). Include the country code and exclude the first “0” of the phone number, as shown in these examples:
-* UK phone number: +447976304596
-* US phone number: +11234567890
-* FR phone number:  +33612344567
-* _etc._
+הזינו את מספרי הטלפון של המטפלים. כללו את קידומת המדינה והשמיטו את ה-"0" הראשון של מספר הטלפון, כפי שמוצג בדוגמאות הבאות:
+* מספר טלפון בבריטניה: +447976304596
+* מספר טלפון בארה"ב: +11234567890
+* מספר טלפון בצרפת: +33612344567
+* _וכדומה._
 
-Note that the “+” in front of the number may or may not be required based on your location. כדי לבדוק זאת, יש לשלוח הודעת ניסיון. הפורמט שהתקבל יוצג במסך התוסף **תקשורת SMS** (**הגדרות תצורה** ← **תקשורת** ← **תקשורת SMS** ← **פתיחת תוסף**).
+שימו לב שייתכן שהסימן "+" לפני המספר נדרש או אינו נדרש, בהתאם למיקומכם. כדי לבדוק זאת, יש לשלוח הודעת ניסיון. הפורמט שהתקבל יוצג במסך התוסף **תקשורת SMS** (**הגדרות תצורה** ← **תקשורת** ← **תקשורת SMS** ← **פתיחת תוסף**).
 
-If you have more than one phone number to add, separate them by semicolons, with **NO space between numbers** (this is critical!). יש לבחור **אישור**:
+אם יש לכם יותר ממספר טלפון אחד להוסיף, הפרידו ביניהם בנקודה ופסיק, **ללא רווח בין המספרים** (זה חיוני!). יש לבחור **אישור**:
 
 ![Allowed phone numbers](../images/remote_control_and_following/sms_allowed_numbers.png)
 
 #### מרחק מינימלי לבולוס מרחוק
 
 - אפשר להגדיר את זמן ההמתנה המינימלי (בדקות) בין שני בולוסים שניתנים באמצעות SMS.
-- For safety reasons you have to add at least two authorized phone numbers to edit this value.
+- מטעמי בטיחות, עליכם להוסיף לפחות שני מספרי טלפון מורשים כדי לערוך ערך זה.
 
-#### Additional mandatory PIN at token end
+#### PIN נוסף חובה בסוף האסימון
 
-For safety reasons, the reply code must be followed by a PIN. Choose a PIN which you (and any other caregivers) are going to use at the end of the authenticator code when the SMS command is sent.
+מטעמי בטיחות, יש להוסיף PIN לאחר קוד התגובה. בחרו PIN שבו אתם (וכל מטפל נוסף) תשתמשו בסוף קוד האימות בעת שליחת פקודת SMS.
 
-PIN requirements are:
+דרישות ה-PIN:
 
 * לפחות 6 ספרות
 * ספרות בלבד
 
 כדי שה-PIN יהיה בטוח יותר, לא כדאי להשתמש באותה ספרה פעמים רבות (_למשל_ 111111) או ברצף (_למשל_ 123456).
 
-![Additional mandatory PIN at token end](../images/remote_control_and_following/sms_pin.png)
+![PIN נוסף חובה בסוף האסימון](../images/remote_control_and_following/sms_pin.png)
 
-#### Authenticator setup
+#### הגדרת אפליקציית אימות
 
 * יש ללחוץ על **הגדרת מאמת** ולבצע את ההוראות שעל המסך, שלב אחר שלב.
-* Open your installed authenticator app on the _caregiver’s phone_, set up a new connection and
+* פתחו את אפליקציית האימות שהתקנתם ב_טלפון המטפל_, הגדירו חיבור חדש ואז
 * יש להשתמש בטלפון המטפל כדי לסרוק את קוד ה-QR שמוצג תחת **סרקו את הקוד כדי להגדיר את קודי ה-OTP של AAPS**.
 
 ![הגדרת מאמת עם קוד QR](../images/remote_control_and_following/sms_authenticator_setup.png)
@@ -128,8 +128,8 @@ PIN requirements are:
 * תחת **בדיקת סיסמה חד-פעמית**, יש להזין בשדה **קוד לבדיקה** את הסיסמה החד-פעמית מאפליקציית האימות בטלפון המטפל, ואחריה את ה-PIN שלכם:
 
 לדוגמה:
-* The token from the authenticator app is 457051
-* Your mandatory PIN is 2401
+* האסימון מאפליקציית האימות הוא 457051
+* ה-PIN הנדרש שלכם הוא 2401
 * קוד לבדיקה: 4570512401
 
 אם הקוד נכון, הטקסט האדום "קוד PIN שגוי" יתחלף אוטומטית ל-"אישור" בירוק. **אין לחצן שצריך ללחוץ עליו!** התהליך הסתיים. אחרי הזנת הקוד אין לחצן "אישור" שצריך ללחוץ עליו:
@@ -140,13 +140,13 @@ PIN requirements are:
 
 אם רוצים להסיר מאמתים שהוגדרו, יש להשתמש בלחצן **איפוס מאמתים** בתחתית המסך **הגדרת מאמת**. (איפוס המאמתים הופך את כל המאמתים שהוגדרו כלא חוקיים. תצטרכו להגדירם מחדש.)
 
-## SMS commands usage
+## שימוש בפקודות SMS
 
-### First steps using SMS commands
+### צעדים ראשונים בשימוש בפקודות SMS
 
 1)  כדי לבדוק שהכול הוגדר נכון, יש לבדוק את החיבור: לשלוח מטלפון המטפל לטלפון **AAPS** הודעת SMS עם הטקסט "bg". אמורה להגיע תגובה דומה לזו שמוצגת כאן:
 
-![image](../images/remote_control_and_following/remote-control-06.png)
+![תמונה](../images/remote_control_and_following/remote-control-06.png)
 
 אם לא מגיעה שום תגובה, ראו את החלק [פתרון תקלות](#SMSCommands-troubleshooting) שלמטה.
 
@@ -154,7 +154,7 @@ PIN requirements are:
 
 בפעם הראשונה ששולחים פקודת SMS, כדאי לעשות זאת ליד טלפון **AAPS**, כדי לראות איך זה עובד:
 
-![image](../images/remote_control_and_following/remote-control-16.png)
+![תמונה](../images/remote_control_and_following/remote-control-16.png)
 
 טלפון המטפל יקבל מ-**AAPS** הודעת SMS בתשובה, שמאשרת אם פקודת ה-SMS מרחוק בוצעה בהצלחה.
 
@@ -162,7 +162,7 @@ PIN requirements are:
 
 **טיפ**: אם שולחים הרבה הודעות SMS, כדאי שתהיה חבילת SMS ללא הגבלה בתוכנית הסלולר (לכל טלפון שמשתמשים בו).
 
-### Delivering mealtime boluses through SMS commands
+### מתן בולוסים לארוחות באמצעות פקודות SMS
 
 אפשר לתת בולוס אינסולין מרחוק באמצעות **פקודות SMS** או דרך **AAPSClient** מצומד (ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control)); אי אפשר לעשות זאת דרך אתר Nightscout. גם פחמימות אפשר להזין דרך SMS או דרך **AAPSClient**. ב-SMS אי אפשר לשלוח פקודת פחמימות ופקודת אינסולין באותה הודעה. יש לשלוח את הפקודות האלה בנפרד, כך:
 
@@ -187,11 +187,11 @@ PIN requirements are:
 **טבלאות פקודות ה-SMS** שלמטה מציגות את כל פקודות ה-SMS האפשריות. _ערכים לדוגמה_ מופיעים כדי לעזור להבין. לפקודות יש אותו טווח ערכים אפשריים (יעדים, אחוז פרופיל וכו') כמו באפליקציית **AAPS** עצמה.
 
 (authentication-or-not)=
-### Authentication or not?
+### האם נדרש אימות?
 
 חלק מפקודות ה-SMS מקבלות תגובה מיידית, וחלק מהן דורשות **אימות** חזק דרך אפליקציית האימות. שאלה פשוטה כמו "**BG**" (שמבקשת את רמת הסוכר הנוכחית) מהירה להקלדה, לא צריכה אימות, ומחזירה את פרטי המצב של **AAPS** שמוצגים למטה:
 
-![image](../images/remote_control_and_following/remote-control-06.png)
+![תמונה](../images/remote_control_and_following/remote-control-06.png)
 
 פקודות שצריכות יותר אבטחה דורשות להזין קוד, לדוגמה:
 
@@ -199,86 +199,86 @@ PIN requirements are:
 
 העמודה *אימות* בטבלאות שלמטה מציינת אם כל פקודה דורשת אימות חזק כזה.
 
-### CGM data
+### נתוני CGM
 
-| Command    | Auth | Function & *Response*                                                                                                                                                                    |
-| ---------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BG         | No   | מחזירה: ערך סוכר אחרון, דלתא, אינסולין פעיל (בולוס ובזאלי), פחמימות פעילות<br/>*סוכר אחרון: 5.6 לפני 4 דקות, דלתא: -0,2 mmol, אינסולין פעיל: 0.20U (בולוס: 0.10U בזאלי: 0.10U)*    |
-| CAL 5.6/90 | Yes  | תכייל את ה-CGM עם ערך 5.6/90<br/>(השתמשו בערך המתאים ליחידות הגלוקוז שלכם)<br/>פועלת רק אם הוגדרה כראוי ב-**AAPS**.<br/>*הכיול נשלח. יש לאשר את קבלת כיולים ב-xDrip+.* |
+| פקודה      | אימות | פעולה & *תגובה*                                                                                                                                                                          |
+| ---------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BG         | No    | מחזירה: ערך סוכר אחרון, דלתא, אינסולין פעיל (בולוס ובזאלי), פחמימות פעילות<br/>*סוכר אחרון: 5.6 לפני 4 דקות, דלתא: -0,2 mmol, אינסולין פעיל: 0.20U (בולוס: 0.10U בזאלי: 0.10U)*    |
+| CAL 5.6/90 | Yes   | תכייל את ה-CGM עם ערך 5.6/90<br/>(השתמשו בערך המתאים ליחידות הגלוקוז שלכם)<br/>פועלת רק אם הוגדרה כראוי ב-**AAPS**.<br/>*הכיול נשלח. יש לאשר את קבלת כיולים ב-xDrip+.* |
 
 ### Pump
 
-| Command              | Auth | Function & *Response*                                                                                                   |
-| -------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------- |
-| PUMP                 | No   | חיבור אחרון: לפני 1 דקות<br/>בזאלי זמני: 0.00U/h @11:38 5/30min<br/>אינסולין פעיל: 0.5U מכל: 34U סוללה: 100 |
-| PUMP DISCONNECT *30* | Yes  | To disconnect pump for *30* minutes                                                                                     |
-| PUMP CONNECT         | Yes  | Pump reconnected                                                                                                        |
+| פקודה                | אימות | פעולה & *תגובה*                                                                                                         |
+| -------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------- |
+| PUMP                 | No    | חיבור אחרון: לפני 1 דקות<br/>בזאלי זמני: 0.00U/h @11:38 5/30min<br/>אינסולין פעיל: 0.5U מכל: 34U סוללה: 100 |
+| PUMP DISCONNECT *30* | Yes   | לניתוק המשאבה למשך *30* דקות                                                                                            |
+| PUMP CONNECT         | Yes   | Pump reconnected                                                                                                        |
 
 ### Basal
 
-| Command           | Auth | Function & *Response*            |
-| ----------------- | ---- | -------------------------------- |
-| BASAL 0.3         | Yes  | To start basal 0.3U/h for 30 min |
-| BASAL 0.3 20      | Yes  | To start basal 0.3U/h for 20 min |
-| BASAL 30%         | Yes  | To start basal 30% for 30 min    |
-| BASAL 30% 50      | Yes  | To start basal 30% for 50 min    |
-| BASAL STOP/CANCEL | Yes  | To stop temp basal               |
+| פקודה             | אימות | פעולה & *תגובה*                     |
+| ----------------- | ----- | ----------------------------------- |
+| BASAL 0.3         | Yes   | להתחלת בזאלי של 0.3U/h למשך 30 דקות |
+| BASAL 0.3 20      | Yes   | להתחלת בזאלי של 0.3U/h למשך 20 דקות |
+| BASAL 30%         | Yes   | להתחלת בזאלי של 30% למשך 30 דקות    |
+| BASAL 30% 50      | Yes   | להתחלת בזאלי של 30% למשך 50 דקות    |
+| BASAL STOP/CANCEL | Yes   | לעצירת בזאלי זמני                   |
 
 חלק מהמשאבות מקבלות בזאלי זמני רק באחוזים, ואחרות רק ב-U/h. אם משתמשים בצורה האחרת, **AAPS** עונה *"משאבה זו מקבלת בזאלי זמני באחוזים בלבד, ולא ביח׳/שעה."* (או להפך) ולא מגדיר שום דבר. המשך חייב להיות כפולה של צעד המשך של הבזאלי הזמני במשאבה שלכם.
 
 
 ### לולאה
 
-| Command           | Auth | Function & *Response*                                                                                                                                                                                                             |
-| ----------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LOOP STATUS       | No   | התגובה תלויה במצב בפועל:<br/> - *הלולאה מושבתת* אם הלולאה מושבתת<br/> - *לולאה פעילה* אם הלולאה סגורה, פתוחה או במצב LGS<br/> - *המשאבה מנותקת* אם המשאבה מנותקת<br/> - *מושהה (10 דק')* אם הלולאה מושהית |
-| LOOP STOP/DISABLE | Yes  | המשאבה תחזור לקצב הבזאלי שתוכנת מראש.<br/>*הלולאה הושבתה*                                                                                                                                                                   |
-| LOOP SUSPEND 20   | Yes  | *לולאה מושהית*                                                                                                                                                                                                                    |
-| LOOP RESUME       | Yes  | *Loop resumed*                                                                                                                                                                                                                    |
-| LOOP CLOSED       | Yes  | *מצב ההפעלה הנוכחי: לולאה סגורה*                                                                                                                                                                                                  |
-| LOOP LGS          | Yes  | *מצב ההפעלה הנוכחי: השהיה עקב ערך סוכר נמוך*                                                                                                                                                                                      |
+| פקודה             | אימות | פעולה & *תגובה*                                                                                                                                                                                                                   |
+| ----------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LOOP STATUS       | No    | התגובה תלויה במצב בפועל:<br/> - *הלולאה מושבתת* אם הלולאה מושבתת<br/> - *לולאה פעילה* אם הלולאה סגורה, פתוחה או במצב LGS<br/> - *המשאבה מנותקת* אם המשאבה מנותקת<br/> - *מושהה (10 דק')* אם הלולאה מושהית |
+| LOOP STOP/DISABLE | Yes   | המשאבה תחזור לקצב הבזאלי שתוכנת מראש.<br/>*הלולאה הושבתה*                                                                                                                                                                   |
+| LOOP SUSPEND 20   | Yes   | *לולאה מושהית*                                                                                                                                                                                                                    |
+| LOOP RESUME       | Yes   | *לולאה חודשה*                                                                                                                                                                                                                     |
+| LOOP CLOSED       | Yes   | *מצב ההפעלה הנוכחי: לולאה סגורה*                                                                                                                                                                                                  |
+| LOOP LGS          | Yes   | *מצב ההפעלה הנוכחי: השהיה עקב ערך סוכר נמוך*                                                                                                                                                                                      |
 
 ### Bolus
 
 לא ניתן לבצע בולוס מרחוק בתוך 15 דקות (ניתן לשנות ערך זה רק לאחר הוספת 2 מספרי טלפונים) לאחר הפקודה מרחוק או פקודת הבולוס האחרונה! במקרה כזה התגובה תהיה *בולוס מרחוק אינו זמין. נסו שוב מאוחר יותר.* התגובה הזו נשלחת גם כשהמשאבה נותנת בולוס באותו רגע.
 
-| Command              | Auth | Function & *Response*                                                                                                                                         |
-| -------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BOLUS 1.2            | Yes  |                                                                                                                                                               |
-| BOLUS 0.60 MEAL      | Yes  | נותנת את הבולוס שצוין, 0.60U<br/>**וגם** מגדירה את [היעד הזמני לאכילה בקרוב](#TempTargets-eating-soon-temp-target)                                      |
-| CARBS 5              | Yes  | To enter 5g, without a bolus                                                                                                                                  |
-| CARBS 5 17:35/5:35PM | Yes  | To enter 5g at 17:35.<br/>The acceptable time format depends<br/> on the time setting (12h/24h) on the phone.                                     |
-| EXTENDED 2 120       | Yes  | להתחלת בולוס ממושך של 2U למשך 120 דקות.<br/>רק עבור [משאבות תואמות](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
-| EXTENDED STOP/CANCEL | Yes  | לעצירת בולוס ממושך                                                                                                                                            |
+| פקודה                | אימות | פעולה & *תגובה*                                                                                                                                               |
+| -------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BOLUS 1.2            | Yes   |                                                                                                                                                               |
+| BOLUS 0.60 MEAL      | Yes   | נותנת את הבולוס שצוין, 0.60U<br/>**וגם** מגדירה את [היעד הזמני לאכילה בקרוב](#TempTargets-eating-soon-temp-target)                                      |
+| CARBS 5              | Yes   | להזנת 5g, ללא בולוס                                                                                                                                           |
+| CARBS 5 17:35/5:35PM | Yes   | להזנת 5g בשעה 17:35.<br/>פורמט הזמן המותר תלוי<br/> בהגדרת השעה (12h/24h) בטלפון.                                                                 |
+| EXTENDED 2 120       | Yes   | להתחלת בולוס ממושך של 2U למשך 120 דקות.<br/>רק עבור [משאבות תואמות](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
+| EXTENDED STOP/CANCEL | Yes   | לעצירת בולוס ממושך                                                                                                                                            |
 
 ### Profile
 
-| Command        | Auth | Function & *Response*                                                                                                                                        |
-| -------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| PROFILE STATUS | No   | Current profile and percentage                                                                                                                               |
-| PROFILE LIST   | No   | The current list of profiles in **AAPS**, e.g.:<br/>1. Profile1<br/> 2. Profile2                                                                 |
-| PROFILE 1      | Yes  | To switch profile to profile 1 in the list.<br/>Use the numbers as returned by the **PROFILE LIST**,<br/>not the profile names as you saved them |
-| PROFILE 2 30   | Yes  | To switch profile to Profile2 30%                                                                                                                            |
+| פקודה          | אימות | פעולה & *תגובה*                                                                                                 |
+| -------------- | ----- | --------------------------------------------------------------------------------------------------------------- |
+| PROFILE STATUS | No    | הפרופיל והאחוז הנוכחיים                                                                                         |
+| PROFILE LIST   | No    | רשימת הפרופילים הנוכחית ב-**AAPS**, למשל:<br/>1. Profile1<br/> 2. Profile2                          |
+| PROFILE 1      | Yes   | למעבר לפרופיל 1 ברשימה.<br/>השתמשו במספרים שמחזירה **PROFILE LIST**,<br/>ולא בשמות הפרופילים ששמרתם |
+| PROFILE 2 30   | Yes   | למעבר לפרופיל Profile2 באחוז 30%                                                                                |
 
 האחוז חייב להיות בין 30 ל-250 %, כמו באפליקציה. ערך מחוץ לטווח הזה נדחה עוד לפני שמבקשים את קוד האימות.
 
 ### יעדים זמניים
 
-| Command                   | Auth | Function & *Response*                |
-| ------------------------- | ---- | ------------------------------------ |
-| TARGET MEAL/ACTIVITY/HYPO | Yes  | להגדרת היעד הזמני MEAL/ACTIVITY/HYPO |
-| TARGET STOP/CANCEL        | Yes  | לביטול היעד הזמני                    |
+| פקודה                     | אימות | פעולה & *תגובה*                      |
+| ------------------------- | ----- | ------------------------------------ |
+| TARGET MEAL/ACTIVITY/HYPO | Yes   | להגדרת היעד הזמני MEAL/ACTIVITY/HYPO |
+| TARGET STOP/CANCEL        | Yes   | לביטול היעד הזמני                    |
 
 
 (SMSCommands-other)=
 ### אחר
 
-| Command          | Auth | Function & *Response*                                                                                                                                                                                                                                    |
-| ---------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RESTART          | Yes  | Restarts AAPS. Useful if you got issues that normally is resolved with a restart.                                                                                                                                                                        |
-| SMS DISABLE/STOP | Yes  | לביטול שירות השליטה מרחוק באמצעות SMS, יש להשיב עם הקוד.<br/>יש לזכור שאפשר להפעיל אותו מחדש<br/>רק ישירות מהסמארטפון הראשי של **AAPS**.                                                                                                     |
-| HELP             | No   | מחזירה את כל הפונקציות שאפשר לשאול עליהן:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>כדי לקבל רשימה של כל האפשרויות בחלק מסוים, יש לשלוח<br/>את הפקודה ***HELP ***FUNCTION******. |
-| HELP BOLUS       |      | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                                                                                     |
+| פקודה            | אימות | פעולה & *תגובה*                                                                                                                                                                                                                                          |
+| ---------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RESTART          | Yes   | מפעילה מחדש את AAPS. שימושית אם נתקלתם בבעיות שבדרך כלל נפתרות בהפעלה מחדש.                                                                                                                                                                              |
+| SMS DISABLE/STOP | Yes   | לביטול שירות השליטה מרחוק באמצעות SMS, יש להשיב עם הקוד.<br/>יש לזכור שאפשר להפעיל אותו מחדש<br/>רק ישירות מהסמארטפון הראשי של **AAPS**.                                                                                                     |
+| HELP             | No    | מחזירה את כל הפונקציות שאפשר לשאול עליהן:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>כדי לקבל רשימה של כל האפשרויות בחלק מסוים, יש לשלוח<br/>את הפקודה ***HELP ***FUNCTION******. |
+| HELP BOLUS       |       | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                                                                                     |
 
 (SMSCommands-troubleshooting)=
 ## פתרון תקלות ושאלות נפוצות
@@ -288,7 +288,7 @@ PIN requirements are:
 :local: true
 ```
 
-### What _can’t_ we do with SMS commands?
+### מה _לא ניתן_ לעשות עם פקודות SMS?
 
 1)  **אי אפשר להגדיר החלפת פרופיל _זמנית_** (למשל להגדיר "profile exercise" למשך 60 דקות), אבל אפשר לעבור לצמיתות ל-"profile exercise". במקום זאת, אפשר להגדיר החלפות פרופיל זמניות דרך **AAPSClient**.
 
@@ -298,55 +298,55 @@ PIN requirements are:
 
 **אם אין לכם גישה לטלפון AAPS**, אפשר להשתמש בפקודות SMS לפתרון בקירוב: למשל, בפקודה "target meal" כדי להגדיר יעד של 5.0 למשך 45 דקות (יעדי ברירת המחדל האחרים הם 8.0 לפעילות או להיפוגליקמיה, ראו טבלה). אבל בפקודות SMS אי אפשר לקבוע ערך יעד _מסוים_ (למשל 5.6 למשך 60 דקות). לשם כך צריך להשתמש ב-**AAPSClient**.
 
-### What happens if I change my mind about a command I have just sent?
+### מה קורה אם שיניתי את דעתי לגבי פקודה ששלחתי זה עתה?
 
 **AAPS** יבצע רק את הפקודה האחרונה. לכן, אם מקלידים "bolus 1.5", ואז, בלי לאמת, שולחים פקודה חדשה "bolus 1", הפקודה הקודמת של 1.5 לא תבוצע. **AAPS** תמיד ישלח לטלפון המטפל תגובה שמאשרת מהי פקודת ה-SMS, לפני שמתבקשים להזין את קוד האימות, וגם תגובה אחרי הפעולה.
 
-### Why didn't I get a response to an SMS command?
+### מדוע לא קיבלתי תגובה לפקודת SMS?
 
 ייתכן שזה קורה מאחת הסיבות האלה:
 
 1)  ההודעה לא הגיעה לטלפון (בעיות רשת). 2)  **AAPS** עדיין מעבד את הבקשה (_למשל_ בולוס, שמתן שלו יכול לקחת זמן, בהתאם לקצב הבולוס). 3)  לטלפון **AAPS** אין חיבור Bluetooth טוב למשאבה כשהפקודה מתקבלת, והפקודה נכשלה (בדרך כלל זה יוצר התראה בטלפון **AAPS**).
 
-### No response whatsoever for SMS commands
+### אין תגובה כלל לפקודות SMS
 
 בטלפון המטפל ו/או בטלפון **AAPS**, כדאי לנסות להשבית את האפשרויות הבאות:
-* **Send as chat message** (שליחה כהודעת צ'אט) ![Disable SMS as chat message](../images/remote_control_and_following/SMSdisableChat.png)
-* If using Android Messages App or Google Messages App, disable RCS messaging:
-  - open the specific SMS conversation in Messages
+* **Send as chat message** (שליחה כהודעת צ'אט) ![השבתת SMS כהודעת צ'אט](../images/remote_control_and_following/SMSdisableChat.png)
+* אם אתם משתמשים באפליקציית Android Messages או Google Messages, השביתו הודעות RCS:
+  - פתחו את שיחת ה-SMS המסוימת ב-Messages
   - יש לבחור בסמל שלוש הנקודות של האפשרויות בחלק העליון של המסך
-  - select "Details"
-  - Activate "Only send SMS and MMS messages" ![Disable RCS as chat message](../images/remote_control_and_following/SMSdisableRCS.png)
+  - בחרו "Details"
+  - הפעילו "Only send SMS and MMS messages" ![השבתת RCS כהודעת צ'אט](../images/remote_control_and_following/SMSdisableRCS.png)
 
-### Errors carrying out commands
+### שגיאות בביצוע פקודות
 
 יש כמה סיבות אפשריות לכך שהפקודה לא מצליחה:
 
-* SMS commands setup isn’t complete/correct
-* You sent a command which had an incorrect format (like “disconnect pump 45” instead of “pump disconnect 45”)
-* You used an incorrect, or expired authenticator code (it is usually good to wait a few seconds for a fresh code, if the current one is about to expire)
-* The code+PIN was OK, but there was a delay in the SMS leaving/arriving, which led **AAPS** to calculate that the authenticator code had expired
-* The **AAPS** phone is out of range/contact with the pump
-* The system is already busy delivering a bolus
+* הגדרת פקודות ה-SMS אינה מלאה או אינה נכונה
+* שלחתם פקודה בפורמט שגוי (כגון "disconnect pump 45" במקום "pump disconnect 45")
+* השתמשתם בקוד אימות שגוי או שפג תוקפו (בדרך כלל כדאי להמתין כמה שניות לקוד חדש אם הקוד הנוכחי עומד לפוג)
+* הקוד וה-PIN היו תקינים, אך חל עיכוב בשליחת ה-SMS או בהגעתו, ולכן **AAPS** חישב שקוד האימות פג
+* טלפון **AAPS** נמצא מחוץ לטווח או ללא קשר עם המשאבה
+* המערכת כבר עסוקה במתן בולוס
 
 שגיאות נפוצות מוצגות בדוגמאות שלמטה:
 
-![image](../images/remote_control_and_following/remote-control-17.png)
+![תמונה](../images/remote_control_and_following/remote-control-17.png)
 
-### How can I stop a command once it has been authenticated?
+### כיצד ניתן לעצור פקודה לאחר שאומתה?
 
 אי אפשר. עם זאת, אפשר לבטל בולוס שנשלח ב-SMS בטלפון **AAPS** עצמו, פשוט בביטול בחלון הקופץ של הבולוס, אם מספיקים בזמן. את רוב פקודות ה-SMS (חוץ ממתן בולוס והזנת פחמימות) קל לבטל, או לנקוט פעולות כדי להקטין השפעות לא רצויות אם נעשתה טעות.
 
 גם בטעויות במתן בולוס ובהזנת פחמימות אפשר עדיין לפעול. למשל, אם הזנתם 20 גרם פחמימות אבל הילד אכל רק 10 גרם, ואתם (או מטפל שנמצא במקום) לא יכולים למחוק את הטיפול ישירות בטלפון **AAPS**, אפשר להגדיר יעד זמני גבוה או פרופיל מופחת, כדי ש-**AAPS** יפעל בצורה פחות אגרסיבית.
 
-### Multiple SMS
+### הודעות SMS חוזרות
 
 אם אותה הודעה מגיעה שוב ושוב (_למשל_ החלפת פרופיל), ייתכן שנוצרה בטעות לולאה עם אפליקציות אחרות. למשל, זו יכולה להיות xDrip. במקרה כזה, יש לוודא ש-xDrip (או כל אפליקציה אחרת) לא מעלה טיפולים ל-NightScout.
 
 אם האפליקציה האחרת מותקנת בכמה טלפונים, יש להשבית את ההעלאה בכולם.
 
 (sms-commands-too-many-messages)=
-### מגיעות אליי יותר מדי הודעות טקסט מפקודות SMS. Can I reduce the frequency, or make them stop?
+### מגיעות אליי יותר מדי הודעות טקסט מפקודות SMS. האם ניתן להפחית את התדירות או להפסיק אותן?
 
 שימוש בפקודות SMS עלול ליצור הרבה הודעות אוטומטיות מטלפון **AAPS** לטלפון המטפל. יגיעו גם הודעות כמו "הפרופיל הבזאלי עודכן במשאבה", אם הוגדרו אוטומציות ב-**AAPS**. אם נשלחות הרבה הודעות SMS, כדאי שתהיה חבילת SMS ללא הגבלה בתוכנית הסלולר של טלפון **AAPS** (ושל כל טלפון מטפל), וכדאי להשבית את הצלילים, ההתראות או הרטט של הודעות SMS בכל הטלפונים. אי אפשר להשתמש בפקודות SMS בלי לקבל את העדכונים האלה. לכן ייתכן שתרצו דרך אחרת לתקשר ישירות עם הילד (אם הוא מספיק גדול), במקום SMS. אפליקציות תקשורת חלופיות נפוצות שמטפלים ב-**AAPS** משתמשים בהן הן WhatsApp, LINE, Telegram ו-Facebook Messenger.
 
