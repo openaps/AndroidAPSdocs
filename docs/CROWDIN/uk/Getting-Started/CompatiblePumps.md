@@ -39,7 +39,7 @@ AAPS працює з низкою інсулінових помп. У списк
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; драйвер у розробці, лише тестові збірки)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) (потрібен [додатковий пристрій зв'язку](#CompatiblePumps-additional-communication-device))
 
 ## Моєї помпи немає в списку
