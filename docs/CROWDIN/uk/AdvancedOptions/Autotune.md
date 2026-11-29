@@ -2,7 +2,7 @@
 
 Плагін Autotune — це реалізація алгоритму OpenAPS autotune в AAPS. Він аналізує вашу недавню історію AAPS і пропонує зміни базальних швидкостей, ISF та вуглеводного коефіцієнта.
 
-Autotune Plugin is available in AAPS releases since [3.4](#version3400) but is hidden by default.
+Плагін Autotune доступний у версіях AAPS з [3.4](#version3400), але типово прихований.
 
 (autotune-how-autotune-calculates-adjustments)=
 ## Як Autotune розраховує зміни
