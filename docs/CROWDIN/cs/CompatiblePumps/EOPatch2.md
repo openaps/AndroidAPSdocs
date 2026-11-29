@@ -37,11 +37,11 @@ Jsou zde tři nastavení:
 
 ![Nastavení EOPatch2](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Upozornění na nízký stav zásobníku
 
 Varování se zobrazí, když množství inzulínu v patchi klesne na tuto hodnotu nebo níže. Můžete nastavit hodnotu od 10 do 50 U, v krocích po 5 U. Výchozí hodnota je 10 U.
 
-### Patch Expiration Reminder
+### Připomenutí expirace pumpy
 
 Připomene vám, kolik času zbývá do konce platnosti aktuálního patche. Můžete nastavit hodnotu od 1 do 24 hodin, v krocích po 1 hodině. Výchozí hodnota je 4 hodiny.
 
