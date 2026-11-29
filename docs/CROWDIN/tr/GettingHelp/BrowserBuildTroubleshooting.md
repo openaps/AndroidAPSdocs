@@ -3,7 +3,7 @@
 # Tarayıcı ile oluşturma: sorun giderme
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Bu sayfa, [Tarayıcı ile oluşturma](../SettingUpAaps/BrowserBuild.md) için sorun giderme ipuçlarını toplar.
 ```
 
 (aaps-builder-troubleshooting)=
