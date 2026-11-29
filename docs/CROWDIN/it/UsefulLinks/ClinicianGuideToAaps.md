@@ -1,22 +1,22 @@
-# For Clinicians – A General Introduction and Guide to AAPS
+# Per i clinici: introduzione generale e guida ad AAPS
 
 ```{note}
-This page is a high-level introduction for clinicians. È stata rivista l'ultima volta a giugno 2026. AAPS develops continuously, so for the most accurate and up-to-date detail always refer to the [main AAPS documentation](../index.md).
+Questa pagina è un'introduzione di alto livello per i clinici. È stata rivista l'ultima volta a giugno 2026. AAPS si sviluppa di continuo: per i dettagli più precisi e aggiornati consulta sempre la [documentazione principale di AAPS](../index.md).
 ```
 
-This page is intended for clinicians who have expressed interest in open source artificial pancreas technology such as AAPS, or for patients who want to share such information with their clinicians.
+Questa pagina è pensata per i clinici interessati alla tecnologia open source di pancreas artificiale come AAPS, o per i pazienti che vogliono condividere queste informazioni con i loro clinici.
 
-This guide has some high-level information about DIY closed looping and specifically how AAPS works. Per maggiori dettagli su tutti questi argomenti, consulta la [documentazione completa di AAPS online](../index.md). Se hai domande, chiedi più dettagli al tuo paziente, oppure contatta pure la community con le tue domande. (If you’re not on social media (e.g. [Twitter](https://twitter.com/kozakmilos) or Facebook), feel free to email developers@aaps.app). [Qui puoi trovare anche alcuni degli studi e dei dati sui risultati più recenti](https://openaps.org/outcomes/).
+Questa guida contiene informazioni di alto livello sui loop chiusi fai da te e in particolare su come funziona AAPS. Per maggiori dettagli su tutti questi argomenti, consulta la [documentazione completa di AAPS online](../index.md). Se hai domande, chiedi più dettagli al tuo paziente, oppure contatta pure la community con le tue domande. (Se non usi i social media (per esempio [Twitter](https://twitter.com/kozakmilos) o Facebook), puoi scrivere a developers@aaps.app). [Qui puoi trovare anche alcuni degli studi e dei dati sui risultati più recenti](https://openaps.org/outcomes/).
 
-## The steps for building a DIY Closed Loop:
+## I passi per costruire un loop chiuso fai da te (DIY):
 
-To start using AAPS, the following steps should be taken:
+Per iniziare a usare AAPS vanno fatti questi passi:
 
-* Find a [compatible pump](../Getting-Started/CompatiblePumps.md), a [compatible Android device](../Getting-Started/Phones.md), and a [compatible CGM source](../Getting-Started/CompatiblesCgms.md).
-* [Download the AAPS source code and build the software](../SettingUpAaps/BuildingAaps.md).
-* [Configure the software to talk to their diabetes devices and specify settings and safety preferences](../SettingUpAaps/SetupWizard.md).
+* Trova un [micro compatibile](../Getting-Started/CompatiblePumps.md), un [dispositivo Android compatibile](../Getting-Started/Phones.md) e una [sorgente CGM compatibile](../Getting-Started/CompatiblesCgms.md).
+* [Scarica il codice sorgente di AAPS e crea il software](../SettingUpAaps/BuildingAaps.md).
+* [Configura il software perché comunichi con i dispositivi per il diabete e imposta le impostazioni e le preferenze di sicurezza](../SettingUpAaps/SetupWizard.md).
 
-## How A DIY Closed Loop Works
+## Come funziona un loop chiuso fai da te (DIY)
 
 Senza un sistema a loop chiuso, una persona con diabete raccoglie i dati dal micro e dal CGM, decide cosa fare e agisce.
 
@@ -26,7 +26,7 @@ Se il dispositivo su cui gira AAPS si rompe o va fuori dalla portata del micro, 
 
 ## Come vengono raccolti i dati:
 
-With AAPS, an Android device runs a special app to do the math, the device communicates using Bluetooth with a supported pump. AAPS can communicate with other devices and to the cloud via Wi-Fi or mobile data to gather additional information, and to report to the patient, caregivers, and loved ones about what it’s doing and why.
+Con AAPS un dispositivo Android esegue un'app speciale che fa i calcoli e comunica via Bluetooth con un micro compatibile. AAPS può comunicare con altri dispositivi e con il cloud, via Wi-Fi o dati mobili, per raccogliere informazioni aggiuntive e per riferire al paziente, a chi lo assiste e ai suoi cari cosa sta facendo e perché.
 
 Il dispositivo Android deve:
 
@@ -43,29 +43,29 @@ Il software open source è progettato per permettere al dispositivo di fare faci
 
 Dato che il parametro di ingresso più importante è il valore della glicemia che arriva dal CGM, è importante avere dati CGM di alta qualità.
 
-AAPS is designed to transparently track all input data it gathers, the resulting recommendation, and any action taken. Per questo in ogni momento è facile rispondere alla domanda “perché sta facendo X?” guardando i log.
+AAPS è progettata per tenere traccia in modo trasparente di tutti i dati che raccoglie, della raccomandazione che ne risulta e di ogni azione eseguita. Per questo in ogni momento è facile rispondere alla domanda “perché sta facendo X?” guardando i log.
 
-## Examples of AAPS algorithm decision making:
+## Esempi di decisioni dell'algoritmo di AAPS:
 
 AAPS usa lo stesso algoritmo di base e lo stesso insieme di funzioni di OpenAPS. L'algoritmo fa più previsioni (in base alle impostazioni e alla situazione), che rappresentano diversi scenari di quello che potrebbe succedere in futuro. In Nightscout queste sono mostrate come “linee viola”. AAPS usa colori diversi per distinguere queste [linee di previsione](#aaps-screens-prediction-lines). Nei log è indicato quale di queste previsioni e quale intervallo di tempo determinano le azioni necessarie.
 
-### Here are examples of the purple prediction lines, and how they might differ:
+### Ecco alcuni esempi di linee di previsione viola e di come possono differire:
 
 ![Esempi di linee di previsione viola](../images/Prediction_lines.jpg)
 
 (clinicianguide-dosing-scenarios)=
 
-### Here are examples of different time frames that influence the needed adjustments to insulin delivery:
+### Ecco alcuni esempi di intervalli di tempo diversi che influenzano le correzioni necessarie all'erogazione di insulina:
 
-### Scenario 1 - Zero Temp for safety
+### Scenario 1 - Zero temp per sicurezza
 
-In questo esempio la glicemia sta salendo a breve termine; però si prevede che sarà bassa su un intervallo di tempo più lungo. Infatti si prevede che scenda sotto il target *e* sotto la soglia di sicurezza. For safety to prevent the low, AAPS will issue a zero temp (temporary basal rate at 0%), until the eventualBG (in any time frame) is above threshold.
+In questo esempio la glicemia sta salendo a breve termine; però si prevede che sarà bassa su un intervallo di tempo più lungo. Infatti si prevede che scenda sotto il target *e* sotto la soglia di sicurezza. Per sicurezza, per prevenire l'ipoglicemia, AAPS imposta una zero temp (basale temporanea allo 0%) finché la eventualBG (in qualsiasi intervallo di tempo) non è sopra la soglia.
 
 ![Scenario di dosaggio 1](../images/Dosing_scenario_1.jpg)
 
-### Scenario 2 - Zero temp for safety
+### Scenario 2 - Zero temp per sicurezza
 
-In questo esempio si prevede che la glicemia scenda a breve termine, ma che alla fine sia sopra il target. However, because the near-term low is actually below the safety threshold, AAPS will issue a zero temp, until there is no longer any point of the prediction line that is below threshold.
+In questo esempio si prevede che la glicemia scenda a breve termine, ma che alla fine sia sopra il target. Però, siccome la glicemia bassa a breve termine è in realtà sotto la soglia di sicurezza, AAPS imposta una zero temp finché nessun punto della linea di previsione è sotto la soglia.
 
 ![Scenario di dosaggio 2](../images/Dosing_scenario_2.jpg)
 
@@ -77,31 +77,31 @@ In questo esempio una previsione a breve termine mostra un calo sotto il target.
 
 ### Scenario 4 - Basale temporanea bassa per sicurezza
 
-In this example, AAPS sees that BG is spiking well above target. Però, a causa dei tempi d'azione dell'insulina, nel corpo c'è già abbastanza insulina per riportare alla fine la glicemia nell'intervallo target. Infatti si prevede che alla fine la glicemia sia sotto il target. Therefore, AAPS will not provide extra insulin so it will not contribute to a longer-timeframe low. Anche se la glicemia è alta o in salita, qui è probabile una basale temporanea bassa.
+In questo esempio AAPS vede che la glicemia sale molto sopra il target. Però, a causa dei tempi d'azione dell'insulina, nel corpo c'è già abbastanza insulina per riportare alla fine la glicemia nell'intervallo target. Infatti si prevede che alla fine la glicemia sia sotto il target. Quindi AAPS non eroga insulina extra, per non contribuire a una glicemia bassa su un intervallo di tempo più lungo. Anche se la glicemia è alta o in salita, qui è probabile una basale temporanea bassa.
 
 ![Scenario di dosaggio 4](../images/Dosing_scenario_4.jpg)
 
 ## Ottimizzare le impostazioni e fare modifiche
 
-As a clinician who may not have experience with AAPS or DIY closed loops, you may find it challenging to help your patient optimize their settings or make changes to improve their outcomes. We have multiple tools and [guides](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/optimize-your-settings.html) in the community that help patients make small, tested adjustments to improve their settings.
+Se sei un clinico senza esperienza con AAPS o con i loop chiusi fai da te, potrebbe essere difficile aiutare il tuo paziente a ottimizzare le impostazioni o a fare modifiche per migliorare i suoi risultati. Nella community abbiamo vari strumenti e [guide](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/optimize-your-settings.html) che aiutano i pazienti a fare piccole modifiche, verificate, per migliorare le loro impostazioni.
 
 La cosa più importante per i pazienti è fare una sola modifica alla volta e osservarne l'effetto per 2-3 giorni prima di decidere di cambiare un'altra impostazione (a meno che non sia chiaramente una modifica sbagliata che peggiora le cose: in quel caso devono tornare subito all'impostazione precedente). La tendenza umana è girare tutte le manopole e cambiare tutto insieme; ma chi lo fa rischia di arrivare a impostazioni ancora meno adatte in futuro, e di avere difficoltà a tornare a uno stato noto e buono.
 
-Uno degli strumenti più utili per modificare le impostazioni è uno strumento di calcolo automatico per velocità basali, ISF e rapporto CHO. This is called “[Autotune](#autotune-how-autotune-calculates-adjustments)”. È progettato per lasciare che siano i dati a guidare te o il tuo paziente nel fare piccole modifiche graduali alle impostazioni. Nella community è buona pratica eseguire (o rivedere) prima i report di Autotune, prima di provare a modificare le impostazioni a mano. Autotune è integrato in AAPS come plugin (**Configurazione** → **Generale** → **Autotune**); vedi [Autotune](../AdvancedOptions/Autotune.md). It can be run on demand or automatically. As these parameters are a prerequisite both for standard pump insulin delivery and for closed loop insulin delivery, discussion of the autotune results and adjustment of these parameters would be the natural link to the clinician.
+Uno degli strumenti più utili per modificare le impostazioni è uno strumento di calcolo automatico per velocità basali, ISF e rapporto CHO. Si chiama “[Autotune](#autotune-how-autotune-calculates-adjustments)”. È progettato per lasciare che siano i dati a guidare te o il tuo paziente nel fare piccole modifiche graduali alle impostazioni. Nella community è buona pratica eseguire (o rivedere) prima i report di Autotune, prima di provare a modificare le impostazioni a mano. Autotune è integrato in AAPS come plugin (**Configurazione** → **Generale** → **Autotune**); vedi [Autotune](../AdvancedOptions/Autotune.md). Può essere eseguito su richiesta o in automatico. Poiché questi parametri sono un prerequisito sia per l'erogazione standard di insulina del micro sia per quella a loop chiuso, discutere i risultati di Autotune e la regolazione di questi parametri sarebbe il collegamento naturale con il clinico.
 
 Inoltre il comportamento umano (imparato con la gestione manuale del diabete) spesso influenza i risultati, anche con un loop chiuso fai da te. Per esempio, se si prevede che la glicemia scenda e AAPS riduce l'insulina durante la discesa, può bastare una piccola quantità di carboidrati (per esempio 3-4 g) per far risalire la glicemia da 70 mg/dL (3,9 mmol/L). Però in molti casi una persona può scegliere di trattare l'ipoglicemia con molti più carboidrati (per esempio seguendo la regola del 15), e questo causa un picco più rapido, sia per il glucosio in più sia perché l'insulina era stata ridotta nel periodo prima dell'ipoglicemia.
 
 ## OpenAPS
 
-**Questa guida è stata adattata da [The clinician's guide to OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Resources/clinician-guide-to-OpenAPS.html).** OpenAPS è un sistema sviluppato per funzionare su un piccolo computer portatile (di solito chiamato "rig"). AAPS usa molte delle tecniche implementate in OpenAPS e ne condivide gran parte della logica e degli algoritmi: per questo questa guida è molto simile alla guida originale. Much of the information about OpenAPS can be easily adapted to AAPS, with the main difference being the hardware platform where each piece of software is run.
+**Questa guida è stata adattata da [The clinician's guide to OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Resources/clinician-guide-to-OpenAPS.html).** OpenAPS è un sistema sviluppato per funzionare su un piccolo computer portatile (di solito chiamato "rig"). AAPS usa molte delle tecniche implementate in OpenAPS e ne condivide gran parte della logica e degli algoritmi: per questo questa guida è molto simile alla guida originale. Gran parte delle informazioni su OpenAPS si possono adattare facilmente ad AAPS: la differenza principale è la piattaforma hardware su cui gira ciascun software.
 
 ## Riepilogo
 
-This is meant to be a high-level overview of how AAPS works. For more details, ask your patient, reach out to the community, or read the full AAPS documentation available online.
+Vuole essere una panoramica di alto livello di come funziona AAPS. Per maggiori dettagli, chiedi al tuo paziente, contatta la community oppure leggi la documentazione completa di AAPS disponibile online.
 
 Altre letture consigliate:
 
 * La [documentazione completa di AAPS](../index.md)
 * L'[OpenAPS Reference Design](https://OpenAPS.org/reference-design/), che spiega come OpenAPS è progettato per la sicurezza: https://openaps.org/reference-design/
 * La [documentazione completa di OpenAPS](https://openaps.readthedocs.io/en/latest/index.html) 
-  * See [how AAPS turns predictions into a dosing decision](#aaps-screens-how-predictions-become-a-dosing-decision) in this documentation, or [OpenAPS's determine-basal documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html#understanding-the-determine-basal-logic) for the underlying algorithm in full technical detail
+  * Vedi [come AAPS trasforma le previsioni in una decisione di dosaggio](#aaps-screens-how-predictions-become-a-dosing-decision) in questa documentazione, oppure la [documentazione determine-basal di OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html#understanding-the-determine-basal-logic) per l'algoritmo sottostante in tutti i dettagli tecnici
