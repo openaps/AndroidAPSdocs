@@ -28,13 +28,13 @@ In **AAPS** v4 vind je de voorkeuren op het scherm **Instellingen**. Er zijn dri
 
 **Taal**
 
-- By default **AAPS** follows the language of the phone (recommended).
+- Standaard volgt **AAPS** de taal van de telefoon (aanbevolen).
 
-- If you want **AAPS** in another language than the phone, choose it here. On Android 13 and newer, **AAPS** registers it as its own app language in Android, so all its screens, the main screen, the widgets and the way numbers are written follow it.
+- Wil je **AAPS** in een andere taal dan de telefoon, kies die dan hier. Op Android 13 en nieuwer registreert **AAPS** deze taal in Android als eigen app-taal. Daardoor volgen alle schermen, het hoofdscherm, de widgets en de manier waarop getallen worden geschreven deze taal.
 - The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
 
 - Als je de taal verandert, worden de teksten van **AAPS** meteen in de nieuwe taal getoond. Zie je nog teksten in de oude taal? Start **AAPS** dan opnieuw.
-- On Android 12 this setting is not shown: **AAPS** always uses the language of the phone.
+- Op Android 12 wordt deze instelling niet getoond: **AAPS** gebruikt altijd de taal van de telefoon.
 - Instelling verborgen in [eenvoudige modus](#preferences-simple-mode).
 
 (preferences-simple-mode)= **Eenvoudige modus**
@@ -96,7 +96,7 @@ A custom password or PIN that you never entered counts as no protection: **AAPS*
 
 Verplicht om [instellingen te kunnen exporteren](../Maintenance/ExportImportSettings.md), omdat die vanaf versie 2.7 versleuteld zijn.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Ben je je hoofdwachtwoord vergeten, zie dan [Hoe reset ik het hoofdwachtwoord?](#FAQ-reset-master-password)
 
 **Biometrische beveiliging werkt misschien niet op OnePlus-telefoons. Dit is een bekend probleem van OnePlus op sommige telefoons.**
 
@@ -143,7 +143,7 @@ If you cancel the prompt or the authentication fails, **AAPS** shows *Authorizat
 
 - Veiligheidslimieten worden ingesteld op basis van de leeftijd die je in deze instelling selecteert.
 - Als je deze harde limieten (zoals max bolus) vaak bereikt, is het tijd om één stap hoger te kiezen.
-- It's a bad idea to select higher than real age because it can lead to overdosing by entering the wrong value in the insulin dialog (by skipping the decimal separator, for example).
+- Het is een slecht idee om een hogere leeftijd te kiezen dan de echte leeftijd. Dat kan leiden tot een overdosis als je een verkeerde waarde invoert in het insulinedialoog (bijvoorbeeld als je het decimaalteken vergeet).
 - Wil je de echte getallen van deze vaste veiligheidslimieten weten? Scroll dan op [deze pagina](../DailyLifeWithAaps/KeyAapsFeatures.md) naar de algoritmefunctie die je gebruikt.
 
 (Preferences-maximum-bolus)=
@@ -282,7 +282,7 @@ Afhankelijk van je instellingen in [Configuratie > APS](../SettingUpAaps/ConfigB
 - [Advanced meal assist (OpenAPS AMA)](#Open-APS-features-advanced-meal-assist-ama) - stand van het algoritme in 2017
 - [Super Micro Bolus (OpenAPS SMB)](#Open-APS-features-super-micro-bolus-smb) - het nieuwste algoritme, aanbevolen voor beginners
 
-As of [**AAPS** version 3.3](#version3300), the [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) feature has been moved into OpenAPS SMB.
+Vanaf [**AAPS** versie 3.3](#version3300) is de functie [Dynamische ISF](../DailyLifeWithAaps/DynamicISF.md) verplaatst naar OpenAPS SMB.
 
 ### OpenAPS AMA
 
@@ -379,7 +379,7 @@ Bij gebruik van NSClientV3 moeten alle uploaders de Nightscout API v3 gebruiken.
 - Maak in Nightscout een *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* aan (hiervoor heb je [Nightscout 15](https://nightscout.github.io/update/update/) nodig om de V3 API te gebruiken) en vul het in bij **Nightscout toegangstoken** (niet je API Secret!). Op **AAPSClient** kun je in plaats daarvan de QR-code van de AAPS-telefoon scannen. Daarmee krijgt de client een eigen token. Een client die met de pincode is gekoppeld, krijgt na het koppelen een eigen token van de AAPS-telefoon. Zie [Het eigen Nightscout-token van de client](#client-master-control-own-token).
 - Hiermee kunnen gegevens worden gelezen en geschreven tussen de Nightscout-website en **AAPS**.
 - Als je vastzit in Doel 1, controleer dan goed of je hier geen typfouten hebt gemaakt.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Laat "Websockets gebruiken" aan staan (aanbevolen). Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronisatie
@@ -418,7 +418,7 @@ De schakelaar "**Client controle toestaan**" staat niet meer in deze instellinge
 - Om alle SSID's te verwijderen, vul je een spatie in dit veld in.
 
 (Preferences-advanced-settings-nsclient)=
-### Advanced settings (NSClientV3)
+### Geavanceerde instellingen (NSClientV3)
 
 ![Geavanceerde instellingen NSClient](../images/preferences/settings_nsclient_advanced.png)
 
@@ -477,21 +477,21 @@ Selecteer welke locatieservice moet worden gebruikt:
 
 Instellingen spreken voor zich.
 
-**Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
+**Niet storen-stand negeren** (standaard aan): de alarmen van **AAPS** gaan ook af als de telefoon op stil of op Niet storen staat. Zet het uit als **AAPS** rekening moet houden met die standen: de alarmen gaan dan niet af, en bij Niet storen trillen ze alleen, op de telefoon en op het horloge. Loop-voorstellen die binnenkomen tijdens Niet storen worden zonder geluid getoond.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
+Als een alarm afgaat, biedt het alarmscherm **5 minuten dempen**, **Alarmen dempen** (het scherm blijft open, zodat je de melding kunt lezen) en **Dempen en sluiten**. Als je de alarmmelding in het meldingenpaneel wegveegt, wordt het alarm gedempt. Als je **AAPS** later opent, wordt een alarm dat je niet hebt beantwoord opnieuw getoond.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Alarmgeluid, volume en trillen
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Geluid**: de alarmgeluiden van **AAPS** zijn ingebouwd en kunnen niet worden veranderd.
+- **Volume**: **AAPS** heeft geen eigen volume-instelling. Met **Niet storen-stand negeren** aan volgen de alarmen het alarmvolume van de telefoon. Staat het uit, dan volgen ze het meldingsvolume.
+- **Geleidelijk volume voor meldingen verhogen** (standaard aan): het alarm begint zacht en wordt steeds harder. Zet het uit om meteen op vol volume af te gaan.
+- **Trillen**: ga in de instellingen van de telefoon naar **Apps** > **AAPS** > **Meldingen**. De lijst **AAPS alarmen** verschijnt daar na het eerste alarm. Tik op een alarm om **Trillen** aan of uit te zetten. Laat deze alarmen aan staan.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![AAPS-alarmen in de meldingsinstellingen van de telefoon](../images/preferences/settings_alarm_channels.png) ![Trilinstelling van één AAPS-alarm](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Glucose-alarmen (hoog, laag, geen gegevens) komen van je CGM-app of van Nightscout: stel daar het geluid en het trillen in.
 
 (preferences-maintenance-settings)=
 ## Onderhoud instellingen
@@ -508,7 +508,7 @@ When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence a
 
 Je kunt helpen **AAPS** verder te ontwikkelen door crashrapporten naar de ontwikkelaars te sturen.
 
-**Automatisch instellingen exporteren**<br/> Als je deze functie aanzet, mag **AAPS** instellingen exporteren zonder dat jij iets hoeft te doen. For this the master password is securely stored on your phone (only) at the next manual export. Het opgeslagen wachtwoord wordt maximaal 4 weken gebruikt. Na 4 weken krijg je een melding dat het wachtwoord bijna verloopt. Tijdens een extra periode van 1 week kun je het wachtwoord dan vernieuwen door handmatig instellingen te exporteren vanuit het menu Onderhoud.
+**Automatisch instellingen exporteren**<br/> Als je deze functie aanzet, mag **AAPS** instellingen exporteren zonder dat jij iets hoeft te doen. Hiervoor wordt het hoofdwachtwoord bij de volgende handmatige export veilig opgeslagen op je telefoon (alleen daar). Het opgeslagen wachtwoord wordt maximaal 4 weken gebruikt. Na 4 weken krijg je een melding dat het wachtwoord bijna verloopt. Tijdens een extra periode van 1 week kun je het wachtwoord dan vernieuwen door handmatig instellingen te exporteren vanuit het menu Onderhoud.
 
 Als deze extra periode van 1 week voorbij is, verloopt het opgeslagen wachtwoord. Elke automatische export van instellingen stopt dan en je krijgt een melding met de vraag om het wachtwoord opnieuw in te voeren. [(**Automatische exports van instellingen**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) worden vastgelegd in de lijsten 'Careportal' en 'Gebruikersinvoer' van **AAPS** onder Behandelingen.
 
