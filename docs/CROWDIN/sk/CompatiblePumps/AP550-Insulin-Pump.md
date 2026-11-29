@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# Inzulínová pumpa AP550
 
-_Insulin Pump uAP 550S_
+_Inzulínová pumpa uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_Tento návod popisuje, ako nastaviť AAPS a pumpu, ak používate uAP 550S. Ovládač komunikuje s pumpou cez Bluetooth LE._
 
-The pump runs on standard **AAA batteries**.
+Pumpa používa bežné **batérie AAA**.
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## Párovanie pumpy
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* Na hlavnej obrazovke AAPS ťuknite na ponuku (☰) v ľavom hornom rohu a prejdite do **Konfigurácia**.
+* V sekcii Pumpa vyberte **AP550**. ![AAPS AP550 v Konfigurácii](../images/AP550/configureBuilder.jpg)
+* Otvorí sa obrazovka prehľadu AP550. Ťuknite na kartu pripojenia s textom **„Inzulínová pumpa nie je spárovaná“**. Môžete tiež ťuknúť na tlačidlo dole **„Spárovať“**
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![Prehľad AAPS AP550, pumpa nie je spárovaná](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* Spustí sa sprievodca párovaním. Pumpu môžete nájsť dvoma spôsobmi:
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **Skenovať** — sprievodca 15 sekúnd hľadá pumpy v okolí a zobrazí ich podľa názvu a sériového čísla (sériové číslo pumpy je na štítku na zadnej strane). V zozname ťuknite na svoju pumpu.
+  2. **QR kód** — ťuknite na „Skenovať QR kód“ a namierte fotoaparát na QR kód na **zadnej strane pumpy**. QR kód obsahuje model a sériové číslo. AAPS potom hľadá, kým nenájde pumpu s týmto sériovým číslom.
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![Sprievodca párovaním AP550, skenovanie](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* AAPS sa pripojí k pumpe („Bluetooth sa pripája...“).
+* **Zadajte 6-miestny párovací kód, ktorý sa zobrazí na pumpe.** Kód musíte potvrdiť aj na pumpe. Funguje to ako bežné párovanie cez Bluetooth, napríklad telefónu s autorádiom. ![AP550, zadanie párovacieho kódu](../images/AP550/Enter_pairing_code.jpg)
+* Ak je kód nesprávny, môžete to skúsiť ešte raz. Po druhom nesprávnom kóde sa spojenie preruší a začnete znova krokom skenovania.
+* Keď sa párovanie podarí, zobrazí sa „Pumpa bola úspešne spárovaná“. Ťuknutím na OK sa vrátite na prehľad.
 
-## Operating the pump
+## Ovládanie pumpy
 
-The default password to enter the menu on the pump is **211**.
+Predvolené heslo na vstup do ponuky pumpy je **211**.
 
 
-### Unlocking the pump
+### Odomknutie pumpy
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **Dvakrát ťuknite na krúžok na displeji**, aby sa displej zobudil.
+2. Ťuknite na **tlačidlo odomknutia**.
+3. Na odomknutie **potiahnite prstom nahor**. ![AP550, odomknutie pumpy](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### Tlačidlá pumpy
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+V tabuľke nižšie sú bežné tlačidlá pumpy AP550 a čo každé z nich robí. Jeden obrázok môže ukazovať viac tlačidiel naraz; v takom prípade obrázok zaberá viac riadkov a každé tlačidlo má vlastný riadok s popisom.
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>Tlačidlo</th>
     <th>Popis</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="tlačidlá"></td>
+    <td>1: Stop pump Injection (zastaviť podávanie inzulínu)</td>
   </tr>
   <tr><td>2: bolus</td></tr>
-  <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>3: basal (bazál)</td></tr>
+  <tr><td>4: Change the infusion set (výmena infúznej súpravy)</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="tlačidlá"></td>
+    <td>1: Settings (nastavenia)</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2: History (história)</td></tr>
+  <tr><td>3: Device Info (informácie o zariadení)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="ponuka bazálu"></td>
+    <td>1: Normal Basal Rate (bežná bazálna dávka)</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2: Temporary Basal Rate (dočasná bazálna dávka)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="tlačidlá"></td>
+    <td>1: Nastavenie dočasnej bazálnej dávky v percentách.</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2: Nastavenie dočasnej bazálnej dávky ako hodnoty (U/h)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="tlačidlá"></td>
+    <td>1: Manual Bolus (ručný bolus)</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2: Preset Bolus (prednastavený bolus)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
-    <td>1: Alarm</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="tlačidlá"></td>
+    <td>1: Alarm (alarm)</td>
   </tr>
-  <tr><td>2: Time</td></tr>
-  <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>2: Time (čas)</td></tr>
+  <tr><td>3: Infusion (podávanie)</td></tr>
+  <tr><td>4: Wireless (bezdrôtové pripojenie)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="tlačidlá"></td>
+    <td>1: Bolus Settings (nastavenia bolusu)</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2: Low Reservoir Threshold (hranica nízkej hladiny zásobníka)</td></tr>
+  <tr><td>3: Max basal (maximálny bazál)</td></tr>
+  <tr><td>4: Max bolus (maximálny bolus)</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### Výmena zásobníka a infúznej súpravy
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+Tlačidlo **Change the infusion set** v hlavnej ponuke použijete vždy, keď treba otvoriť cestu podávania inzulínu. Sú dve situácie:
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* inzulín v zásobníku sa minul a zásobník treba vymeniť za nový:
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550, výmena zásobníka, kroky 1 až 3](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550, výmena zásobníka, kroky 4 až 6](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550, výmena zásobníka, kroky 7 až 9](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550, výmena zásobníka, kroky 10 až 12](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550, výmena zásobníka, kroky 13 a 14](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* treba vymeniť infúznu súpravu (hadičku a kanylu):
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550, iba plnenie, kroky 1 až 3](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550, iba plnenie, kroky 4 až 6](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550, iba plnenie, kroky 7 až 9](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550, iba plnenie, kroky 10 až 12](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### Alarmy pumpy
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+Keď niečo vyžaduje vašu pozornosť, pumpa zobrazí obrazovku alarmu. Na obrázku nižšie sú alarmy tak, ako sa zobrazujú na pumpe, spolu s tlačidlami, ktoré môžete stlačiť. Každý alarm je vysvetlený v tabuľke.
 
 
 <table>
   <tr>
     <th>Alarm</th>
-    <th>Meaning / what to do</th>
+    <th>Význam / čo urobiť</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="alarmy pumpy"></td>
+    <td><strong>H1 Pump battery empty</strong> — batérie AAA sú vybité. Ihneď ich vymeňte.</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 Abnormal pump motor</strong> — pumpa zistila poruchu motora. Prestaňte pumpu používať a kontaktujte svojho dodávateľa.</td></tr>
+  <tr><td><strong>H3 Insulin depleted</strong> — inzulín sa minul. Podanie nie je možné dokončiť.</td></tr>
+  <tr><td><strong>H4 Occlusion</strong> — hadička alebo kanyla je upchatá. Skontrolujte infúznu súpravu a v prípade potreby ju vymeňte.</td></tr>
+  <tr><td><strong>L1 Reservoir empty</strong> — nebol zistený žiadny zásobník.</td></tr>
+  <tr><td><strong>L2 Pipeline detachment</strong> — hadička sa odpojila. Znova pripojte alebo vymeňte infúznu súpravu.</td></tr>
+  <tr><td><strong>L3 Low battery</strong> — batérie sú takmer vybité. Čoskoro ich vymeňte.</td></tr>
+  <tr><td><strong>L4 Insufficient insulin</strong> — zostávajúci inzulín je pod hranicou alarmu.</td></tr>
 </table>
 
-### Pump prompts
+### Hlásenia pumpy
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+Okrem alarmov pumpa zobrazuje aj **hlásenia**: krátke obrazovky, ktoré vás žiadajú potvrdiť akciu alebo vás informujú o stave pumpy. V tabuľke nižšie je každá obrazovka hlásenia a vysvetlenie, čo znamená.
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>Hlásenie</th><th>Význam</th>
+    <th>Hlásenie</th><th>Význam</th>
+    <th>Hlásenie</th><th>Význam</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="hlásenie 1"></td>
+    <td>Zariadenie bolo príliš dlho vypnuté. Znova nastavte čas.</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="hlásenie 2"></td>
+    <td>Hodnota je vyššia ako maximum. Zadajte ju znova.</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="hlásenie 3"></td>
+    <td>Podané ** U pred ** minútami.</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="hlásenie 4"></td>
+    <td>Pri tomto boluse je možné podať najviac ** U.</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="hlásenie 5"></td>
+    <td>Bol dosiahnutý 4-hodinový limit bolusu: ** U.</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="hlásenie 6"></td>
+    <td>Bol dosiahnutý denný limit bolusu: ** U.</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="hlásenie 7"></td>
+    <td>Bolus bol prerušený. Skontrolujte záznam.</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="hlásenie 8"></td>
+    <td>Pri aktuálnom alarme nie je možné obnoviť podávanie.</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="hlásenie 9"></td>
+    <td>Prebieha bolus. Výmena infúznej súpravy nie je povolená.</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="hlásenie 10"></td>
+    <td>Prebieha dočasná bazálna dávka. Výmena infúznej súpravy nie je povolená.</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="hlásenie 11"></td>
+    <td>Prebieha bolus. Úpravy nie sú povolené.</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="hlásenie 12"></td>
+    <td>Prebieha dočasná bazálna dávka. Úpravy nie sú povolené.</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="hlásenie 13"></td>
+    <td>Dávka je 0. Nie je možné nastaviť.</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="hlásenie 14"></td>
+    <td>Podávanie je pozastavené. Na obnovenie podávania prejdite na hlavnú obrazovku.</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="hlásenie 15"></td>
+    <td>Všetky podávania sú pozastavené. Úpravy nie sú povolené.</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="hlásenie 16"></td>
+    <td>Nie je to nová batéria.</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="hlásenie 17"></td>
+    <td>Vymeňte batériu.</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="hlásenie 18"></td>
+    <td>Znova nastavte čas.</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="hlásenie 19"></td>
+    <td>Znova nastavte parametre inzulínovej pumpy.</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="hlásenie 20"></td>
+    <td>Jedna operácia nie je dokončená.</td>
   </tr>
 </table>
 
-## Overview screen
+## Obrazovka prehľadu
 
-The AP550 overview screen shows the state of the pump:
+Obrazovka prehľadu AP550 zobrazuje stav pumpy:
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* Karta pripojenia hore: ťuknutím na ňu sa **pripojíte** alebo **odpojíte**.
+* Riadky s informáciami: sériové číslo, batéria, posledné pripojenie, denné jednotky, zásobník, základná bazálna dávka, krok bazálu, krok bolusu, firmvér, maximálny bolus, maximálny bazál.
+* **História pumpy** — bolusy, dočasné bazály, alarmy, doplnenia a ďalšie. Táto história pochádza priamo z pumpy a zostáva v telefóne.
+* **Zastaviť podávanie / Obnoviť podávanie** — pozastaví alebo obnoví pumpu. AAPS vás najprv požiada o potvrdenie.
+* **Stav pripojenia** — zoznam minulých pripojení a odpojení.
+* **Zapnúť/vypnúť zvuk pumpy** — stlmí alebo zapne zvuk pumpy. AAPS vás najprv požiada o potvrdenie.
 
 ## Nastavenia
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+Nastavenia pumpy otvoríte cez Konfiguráciu (ozubené koliesko vedľa AP550):
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
-* **Unpair** — forgets the pump.
+* **Zobraziť bazál v percentách** — pumpa používa dočasné bazály v percentách (10 % – 300 %). Keď je táto možnosť zapnutá, AAPS posiela a zobrazuje dočasné bazály v percentách namiesto U/h.
+* **Upozornenie na riziko hypoglykémie** — pumpa varuje, keď je pravdepodobná nízka glykémia v blízkej budúcnosti. AAPS kontroluje riziko raz denne a po každom boluse.
+* **Zrušiť párovanie** — zabudne pumpu.
 
-## Bolus limits
+## Limity bolusu
 
-The pump and the driver limit how much insulin can be given:
+Pumpa a ovládač obmedzujú, koľko inzulínu je možné podať:
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* Maximálny jednorazový bolus — nastavuje sa v pumpe.
+* **Celkový limit bolusu za 4 hodiny** — 2× maximálny bolus pumpy.
+* **Celkový denný limit bolusu** — 4× maximálny bolus pumpy.
 
-AAPS blocks a bolus which would go over one of these limits.
+AAPS zablokuje bolus, ktorý by prekročil niektorý z týchto limitov.
 
-## Errors and alarms
+## Chyby a alarmy
 
-### Errors during insulin delivery
+### Chyby počas podávania inzulínu
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+Ak sa počas bolusu preruší spojenie (napríklad odídete od telefónu), AAPS zobrazí správu, že stratil komunikáciu s pumpou, a požiada vás, aby ste **na pumpe skontrolovali, koľko bolusu sa naozaj podalo**. Skutočné množstvo sa načíta z pumpy pri ďalšom pripojení.
 
-### Delivery error codes
+### Kódy chýb podávania
 
-When a delivery fails, the pump reports a code. The most important ones:
+Keď podanie zlyhá, pumpa nahlási kód. Najdôležitejšie kódy:
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| Kód | Význam                                                          |
+| --- | --------------------------------------------------------------- |
+| 01  | Podávanie ručne pozastavené                                     |
+| 03  | Porucha motora pumpy                                            |
+| 04  | Batéria pumpy je vybitá                                         |
+| 05  | Dosiahnutý denný limit dávky                                    |
+| 06  | Oklúzia (upchatie hadičky pumpy)                                |
+| 07  | Zásobník je prázdny                                             |
+| 08  | Odpojenie hadičky                                               |
+| 09  | Bolus vyšší ako maximum pumpy                                   |
+| 10  | Slabá batéria — alebo v pumpe už prebieha bolus / dočasný bazál |
+| 12  | Chyba komunikácie, znova pripojte pumpu                         |
 
 ### Problémy so spojením
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+Kým sa AAPS pokúša spojiť s pumpou, každých niekoľko minút vám pripomenie:
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. Skontrolujte, či je pumpa v dosahu.
+2. Skontrolujte, či je zapnutý Bluetooth v pumpe aj v telefóne.
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+Ak AAPS viac ako 10 minút nedostane údaje glykémie, zobrazí notifikáciu („AAPS stratil údaje glykémie“), aby ste mohli skontrolovať pripojenie.
 
-### Basal profile mismatch
+### Nezhoda bazálneho profilu
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+Ak bazálny profil v pumpe nezodpovedá profilu v AAPS, pumpa nahlási svoju vlastnú dávku (napríklad „pump basal rate: 0.80 U/h, please reset profile“). Znova odošlite profil z AAPS.
 
-## Unpair and switching phone
+## Zrušenie párovania a výmena telefónu
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **Zrušiť párovanie** — v nastaveniach pumpy stlačte „Zrušiť párovanie“ a potvrďte. Ovládač zabudne adresu a sériové číslo pumpy. Pumpa zostane spárovaná v nastaveniach Bluetooth v Androide; ak chcete, môžete ju odstrániť aj tam.
+* **Spárovanie inej pumpy** — jednoducho znova spustite sprievodcu párovaním. Spárovanie novej pumpy nahradí registráciu starej pumpy a história starej pumpy sa nezlúči.
+* **Výmena telefónu** — v starom telefóne zrušte párovanie (alebo len spárujte znova), potom v starom telefóne [exportujte nastavenia](../Maintenance/ExportImportSettings.md), nainštalujte AAPS do nového telefónu a [importujte nastavenia](../Maintenance/ExportImportSettings.md). Ak sa spojenie neobnoví, spárujte pumpu znova podľa postupu [vyššie](#AP550-Insulin-Pump-pairing-pump).
 
-## Timezone traveling with AP550
+## Cestovanie cez časové pásma s AP550
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+AP550 nepodporuje zmeny času o viac ako 24 hodín. Ak cestujete cez časové pásma, AAPS aktualizuje čas v pumpe pri ďalšom pripojení po zmene času v telefóne. Ak je rozdiel väčší ako 24 hodín, AAPS vás najprv požiada, aby ste skontrolovali čas v telefóne a v pumpe.
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+Pamätajte, že posuny času v pumpe môžu spôsobiť nesprávne záznamy bazálu v histórii pumpy. Pozrite aj [Cestovanie cez časové pásma s pumpami](#timezone-traveling-with-pumps).
