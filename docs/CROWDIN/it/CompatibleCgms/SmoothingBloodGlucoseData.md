@@ -1,16 +1,16 @@
 # Smoothing dei dati glicemici
 
-If **BG** data is jumpy/noisy, **AAPS** may dose insulin incorrectly resulting in highs or lows. If you observe errors or experience jumpy data with your CGM it is important to disable the loop until the problem is resolved. Depending on your CGM, such issues may be due to the CGM configuration in **AAPS** (as explained further below); or a CGM sensor site issue (which may require replacing the CGM sensor).
+Se i dati della **glicemia** sono instabili o disturbati, **AAPS** può calcolare male la dose di insulina e causare iperglicemie o ipoglicemie. Se noti errori o dati instabili con il tuo CGM, è importante disattivare il loop finché il problema non è risolto. A seconda del tuo CGM, questi problemi possono dipendere dalla configurazione del CGM in **AAPS** (come spiegato più sotto) oppure dal punto in cui è applicato il sensore (in questo caso potrebbe servire sostituire il sensore).
 
 ## Smoothing dei dati in AAPS
 
-**AAPS** offers the option to smooth the data within **AAPS** rather than within the CGM app. Apri il **menu** (☰), seleziona [**Configurazione**](../SettingUpAaps/ConfigBuilder.md), poi **Smoothing**. There are four options, and only one can be active at a time: **No smoothing**, **Exponential smoothing**, **Average smoothing** and **Unscented Kalman Filter**.
+**AAPS** permette di applicare lo smoothing ai dati dentro **AAPS** invece che nell'app del CGM. Apri il **menu** (☰), seleziona [**Configurazione**](../SettingUpAaps/ConfigBuilder.md), poi **Smoothing**. Ci sono quattro opzioni e ne puoi attivare una sola alla volta: **Nessuno smoothing**, **Smoothing esponenziale**, **Smoothing medio** e **Filtro Kalman**.
 
 ![Configurazione > Smoothing](../images/v4/Configuration/configuration_smoothing.png)
 
 ### Smoothing esponenziale
 
-In general, this is the recommended option to start with, as it is most aggressive in resolving noise and rewrites the most recent value. However, see the table below for other specific recommendations.
+In generale, è l'opzione consigliata per iniziare, perché è la più decisa nell'eliminare il rumore e riscrive il valore più recente. Guarda però la tabella qui sotto per altri consigli specifici.
 
 ### Smoothing medio
 
@@ -18,27 +18,27 @@ Questa opzione funziona in modo simile al back smoothing che in passato era pres
 
 ### Nessuno smoothing
 
-Use this option only if your CGM data is being properly smoothed by your collector app before being transmitted to **AAPS**.
+Usa questa opzione solo se l'app che raccoglie i dati del CGM li regola già bene prima di inviarli a **AAPS**.
 
 ### Unscented Kalman Filter (UKF)
 
-This option uses a statistical model to continuously estimate your true glucose value and its rate of change from the incoming (possibly noisy) readings, automatically adapting to how noisy your sensor currently is. It also detects and rejects sudden outlier readings. It is a more advanced alternative to Exponential and Average smoothing, useful if you want the smoothing to adjust itself to your sensor's changing noise level rather than using a fixed method.
+Questa opzione usa un modello statistico per stimare di continuo il tuo vero valore di glicemia e la sua velocità di variazione a partire dalle letture ricevute (che possono essere disturbate). Si adatta da sola a quanto è disturbato il sensore in quel momento. Riconosce anche le letture anomale improvvise e le scarta. È un'alternativa più avanzata allo smoothing esponenziale e medio. È utile se vuoi che lo smoothing si adatti al livello di disturbo del sensore, che cambia nel tempo, invece di usare un metodo fisso.
 
 (smoothing-xdrip-dexcom-g6)=
 
 ## Suggerimenti per l'uso dello smoothing
 
-You can also change the smoothing method automatically, for example depending on the sensor age, with the **Change smoothing** [Automation action](#automations-automation-action).
+Puoi anche cambiare il metodo di smoothing in automatico, per esempio in base all'età del sensore, con l'[azione di Automazione](#automations-automation-action) **Cambia smoothing**.
 
 |               | Esponenziale  |   Medio    | Nessuno smoothing |
 | ------------- |:-------------:|:----------:|:-----------------:|
 | G5/G6/ONE     | Se disturbato |            |    Consigliato    |
 | G7/ONE+/Stelo | Se disturbato | Se stabile |                   |
 
-Libre sensors are noisy and can require smoothing. When using xDrip direct connection, or the patched app data source (receiving from another app, Juggluco included), [smoothing is already done inside the app](#libre2-value-smoothing-raw-values).
+I sensori Libre sono disturbati e possono richiedere lo smoothing. Se usi la connessione diretta di xDrip o la sorgente dati con app modificata (patched, che riceve i dati da un'altra app, Juggluco compreso), [lo smoothing è già fatto dentro l'app](#libre2-value-smoothing-raw-values).
 
-| Sensor / Data source  | Juggluco | xDrip direct | xDrip bridge | xDrip patched app |
-| --------------------- |:--------:|:------------:|:------------:|:-----------------:|
-| Libre 1/14 giorni/Pro |   N.D.   |     N.D.     |    Medio     |       N.D.        |
-| Libre 2/2+ (EU)       |  Medio   |   Nessuno    |    Medio     |      Nessuno      |
-| Libre 2/2+/3/3+       |  Medio   |     N.D.     |     N.D.     |      Nessuno      |
+| Sensore / Origine dati | Juggluco | xDrip direct | xDrip bridge | xDrip patched app |
+| ---------------------- |:--------:|:------------:|:------------:|:-----------------:|
+| Libre 1/14 giorni/Pro  |   N.D.   |     N.D.     |    Medio     |       N.D.        |
+| Libre 2/2+ (UE)        |  Medio   |   Nessuno    |    Medio     |      Nessuno      |
+| Libre 2/2+/3/3+        |  Medio   |     N.D.     |     N.D.     |      Nessuno      |
