@@ -336,7 +336,7 @@ Ako se klijent vrati iz sigurnosne kopije koja njegov brojač naredbi vraća una
 
 Za probleme s Nightscoutom / sinkronizacijom najprije pogledajte [Rješavanje problema s NSClientom](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Uparivanje
 
 **Opcije s QR kodom ne mogu se odabrati u dijalogu Novi klijent**
 
