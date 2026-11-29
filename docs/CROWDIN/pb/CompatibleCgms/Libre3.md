@@ -22,7 +22,7 @@ Este método usa o Juggluco para receber do sensor dados brutos em intervalos de
 ### Passo 1: Configurar o Juggluco
 Baixe e instale o app Juggluco [aqui](https://www.juggluco.nl/Juggluco/download.html). Siga as instruções [aqui](https://www.juggluco.nl/Juggluco/libre3/)
 
-Certifique-se de enviar os valores de glicose ao xDrip: nas configurações do Juggluco, você pode configurá-lo para enviar o valor de glicose a outros apps. Juggluco can send three types of such broadcasts: The **Patched Libre broadcast** was originally used by the patched Librelink app and can be used to send glucose values to xDrip.
+Certifique-se de enviar os valores de glicose ao xDrip: nas configurações do Juggluco, você pode configurá-lo para enviar o valor de glicose a outros apps. O Juggluco pode enviar três tipos desses broadcasts: o **Patched Libre broadcast** era usado originalmente pelo app Librelink modificado e pode ser usado para enviar valores de glicose ao xDrip.
 
 ### Passo 2: Configurar o xDrip
 
