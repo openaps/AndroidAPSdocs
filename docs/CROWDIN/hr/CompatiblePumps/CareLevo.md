@@ -121,7 +121,7 @@ Na zaslonu pumpe pritisnite **Odbaci pumpu** i potvrdite. Isporuka inzulina se z
 
 Kada je kritični alarm zaustavio pumpu, alarm umjesto toga nudi **Deaktiviraj pumpu**. Pritiskom na taj gumb pumpa se odbacuje na isti način.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Ako se s patch-em ne može uspostaviti veza, i dalje ga možete odbaciti. **AAPS** ga uklanja i prestaje računati njegov privremeni bazal i produženi bolus, ali samom patch-u nije poslana naredba da se zaustavi. **AAPS** vas upozorava: *Veza s patch-em nije uspostavljena. Patch je uklonjen iz AAPS-a, ali nije zaustavljen i možda još isporučuje inzulin. Skinite ga s tijela.* Odmah skinite patch s tijela.
 
 (carelevo-alarms-and-notifications)=
 
