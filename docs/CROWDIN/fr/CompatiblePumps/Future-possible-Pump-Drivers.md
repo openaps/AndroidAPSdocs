@@ -1,6 +1,6 @@
 # Pilotes de pompe futurs (possibles)
 
-This is a list of some pumps on the market, the status of their support in other looping systems, and their status in AAPS. At the end there is some information about what a pump needs to be "Loop capable".
+Voici une liste de quelques pompes du marché, l'état de leur prise en charge dans d'autres systèmes de boucle, et leur état dans AAPS. À la fin, vous trouverez des informations sur ce dont une pompe a besoin pour être « bouclable ».
 
     {contents} Table des matières
     :depth: 1
@@ -14,7 +14,7 @@ Omnipod 5 ([Page d'accueil](https://www.omnipod.com/))
 
 ![Pilote Omnipod 5 en développement](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Voir [Omnipod 5](../CompatiblePumps/Omnipod5.md) pour le fonctionnement du pilote en cours de développement.
 
 Tandem : t:Mobi ([Page d'accueil](https://www.tandemdiabetes.com/))
 
@@ -44,7 +44,7 @@ Tandem : t:Mobi ([Page d'accueil](https://www.tandemdiabetes.com/))
 
 ### Pompe à insuline Willcare ([Page d'accueil](http://shinmyungmedi.com/en/))
 
-**Loop status:** At the moment it is not a Loop candidate, but their staff contacted us and they are interested in making the pump loopable (it seems to be missing only the get/set profile commands).
+**État de la boucle :** Pour le moment, ce n'est pas une candidate à la boucle, mais leur équipe nous a contactés et ils veulent rendre la pompe bouclable (il semble ne manquer que les commandes de lecture/définition du profil).
 
 **Configuration matérielle requise pour AAPS :** Aucune. Il semble qu'elle dispose du Bluetooth.
 
