@@ -40,9 +40,9 @@ Dexcom BYODA는 이제 매우 오래된 버전의 앱이며 업데이트할 수 
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS**는 동반 앱(Companion App) 모드의 xDrip을 [신뢰할 수 있는 혈당 데이터 소스](#GettingStarted-TrustedBGSource)로 보지 않습니다: SMB가 항상 허용되지는 않습니다.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+xDrip 없이 Dexcom 앱의 알림을 신뢰할 수 있는 데이터 소스로 읽으려면 [알림 읽기](#DexcomG7-notification-reader)를 사용하십시오.
 ```
 
 ### Dexcom 앱 알림 읽기
@@ -106,49 +106,49 @@ Dexcom 앱이 G7 센서에 연결되어 있으면, xDrip은 센서가 블루투�
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. 알림 읽기(G7, ONE+ 및 Stelo)
 
-공식 Dexcom 앱이 계속 센서에 연결되어 있습니다. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+공식 Dexcom 앱이 계속 센서에 연결되어 있습니다. **AAPS**는 다른 앱을 거치지 않고 Dexcom 앱의 알림에서 혈당 값을 직접 읽습니다.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Dexcom G7, ONE+ 및 Stelo 앱의 측정값은 [신뢰할 수 있는 혈당 데이터 소스](#GettingStarted-TrustedBGSource)입니다: SMB를 항상 허용할 수 있습니다.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+이 페이지의 다른 방법과 비교하면 알림 읽기에는 다음과 같은 제한이 있습니다:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **추세 화살표 없음**, **백필 없음**: 휴대폰이 꺼져 있거나 범위 밖에 있던 동안 놓친 측정값은 사라집니다.
+- 각 측정값에는 센서가 실제로 측정한 정확한 시간이 아니라 알림이 나타난 시간이 붙습니다.
+- 40 - 405 mg/dL(2.2 - 22.5 mmol/L) 사이의 값만 읽습니다. "LOW"와 "HIGH"는 읽지 않습니다.
+- Stelo는 15분마다 측정값을 보냅니다.
 
-### Set up the Dexcom app
+### Dexcom 앱 설정
 
 - Dexcom 앱을 설치된 상태로 두고 센서에 연결해 두십시오.
-- Make sure the Dexcom app shows the current glucose value in its notification. Dexcom 앱의 알림은 계속 보여야 합니다: 알림을 무음으로 하거나 숨기지 마십시오.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- Dexcom 앱의 알림에 현재 혈당 값이 표시되는지 확인하십시오. Dexcom 앱의 알림은 계속 보여야 합니다: 알림을 무음으로 하거나 숨기지 마십시오.
+- Dexcom 앱에서 **AAPS**와 같은 혈당 단위(mg/dL 또는 mmol/L)를 사용하십시오. 그렇지 않으면 **AAPS**가 값을 읽을 수 없습니다.
 
 ### AAPS 설정
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- [**구성 → 혈당 출처**](#Config-Builder-bg-source)에서 **알림 읽기**를 선택하고 전환을 확인하십시오.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![혈당 출처: 알림 읽기 선택됨](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- 메인 화면으로 돌아오면 **AAPS**에 **권한 필요**가 표시됩니다. **알림 접근** 옆의 **허용**을 누르십시오.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![권한 필요: 알림 접근](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android가 알림 액세스 목록을 엽니다(이름은 Android 버전에 따라 다릅니다. 예: *Notification read, reply & control*). **AAPS**를 선택하고 **Allow notification access**(알림 액세스 허용)를 켠 다음 **Allow**(허용)로 확인하십시오.
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android가 AAPS에 알림 액세스를 허용할지 묻습니다](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android는 **AAPS**가 모든 알림을 읽을 수 있다고 경고합니다. **AAPS**는 지원되는 CGM 앱의 알림만 읽고 다른 알림은 모두 무시합니다.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![AAPS에 알림 액세스가 허용됨](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. 그런 다음 알림 액세스 화면으로 돌아가서 허용하십시오.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- **Allow notification access**(알림 액세스 허용)가 회색으로 표시되면(*Controlled by Restricted Setting*), **AAPS**가 Play 스토어에서 설치되지 않았기 때문에 Android가 이를 막고 있는 것입니다. **AAPS** 앱 정보를 여십시오(**AAPS** 아이콘을 길게 누름 > **App info**(앱 정보)). 오른쪽 위의 점 세 개 메뉴를 누르고 **Allow restricted settings**(제한된 설정 허용)를 선택하십시오. 그런 다음 알림 액세스 화면으로 돌아가서 허용하십시오.
+- Dexcom 앱에 새 값이 표시되면 **AAPS**에 측정값이 나타납니다.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Dexcom 앱 알림에 혈당 숫자가 두 개 이상 있거나 하나도 없으면 **AAPS**는 그 알림을 건너뜁니다.
 ```
