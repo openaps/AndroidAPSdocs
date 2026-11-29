@@ -39,7 +39,7 @@ AAPS radi s nizom inzulinskih pumpi. Sljedeći popis prikazuje trenutačno podr�
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; upravljački program u razvoju, samo testne verzije)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) (potreban je [dodatni komunikacijski uređaj](#CompatiblePumps-additional-communication-device))
 
 ## Moja pumpa nije na popisu
