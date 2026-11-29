@@ -4,7 +4,7 @@
 
 以下描述的步骤仅适用于管路泵，不适用于类似Omnipod、Medtrum Nano、Accu-Chek Solo等贴片泵。这个操作有时称为“换管路”（set change）：“完整”更换包括胰岛素储药器和输注导管，“部分”更换只更换输注导管。
 
-贴片泵在自己的激活向导中自行填充和充盈，它们的输注导管已经在体内。 **AAPS** 不为它们提供充盈功能：**管理** 面板和快速启动器中不显示 **充盈/填充**。 The exception is the [Equil](../CompatiblePumps/Equil5.3.md), which can be taken off its base plate and primed into the air. 请参阅[兼容的胰岛素泵](../Getting-Started/CompatiblePumps.md)中您的泵的页面。
+贴片泵在自己的激活向导中自行填充和充盈，它们的输注导管已经在体内。 **AAPS** 不为它们提供充盈功能：**管理** 面板和快速启动器中不显示 **充盈/填充**。例外是 [Equil](../CompatiblePumps/Equil5.3.md)，它可以从底板上取下，并在空气中充盈。请参阅[兼容的胰岛素泵](../Getting-Started/CompatiblePumps.md)中您的泵的页面。
 
 通过**AAPS**无法进行物理储药器的更换，必须通过泵本身直接进行。一旦完成，这些更换需要在**AAPS**中手动记录。
 
@@ -17,7 +17,7 @@
 
 3. 排气/给管路充盈胰岛素：这步请在泵上操作完成请务必消除管路中的任何气泡。
 
-4. 把新的留置针打入身体并和新的管路进行连接一旦插入管路并拔出针头后，连接的套管现在会有一个小的气泡，这个气泡也需要进行排气处理。 To announce this in **AAPS** and prime the site: open **Prime/Fill** (in the expanded status panel on the main screen, in the **Manage** sheet, or as a [QuickLaunch](QuickLaunch.md) button) and tick **Record pump site change** and/or **Record insulin cartridge change** as appropriate to record the change. 现在点击默认的输注导管充盈量（通常约为 0.3 U，但请检查这个值对您的输注导管是否正确），然后选择 **确定**。阅读摘要信息，然后点击 **确定** 确认执行充盈。
+4. 把新的留置针打入身体并和新的管路进行连接一旦插入管路并拔出针头后，连接的套管现在会有一个小的气泡，这个气泡也需要进行排气处理。要在 **AAPS** 中登记更换并充盈新部位：打开 **充盈/填充**（在主界面展开的状态面板中、在 **管理** 面板中，或作为[快速启动器](QuickLaunch.md)按钮），根据情况勾选 **记录泵管路更换** 和/或 **记录胰岛素储药器更换** 来记录这次更换。现在点击默认的输注导管充盈量（通常约为 0.3 U，但请检查这个值对您的输注导管是否正确），然后选择 **确定**。阅读摘要信息，然后点击 **确定** 确认执行充盈。
 
    ![使用管路泵时，管理面板中的充盈/填充](../images/v4/Screens/manage_sheet_tube_pump.png)
 
@@ -31,7 +31,7 @@
 * 您可以在 **充盈/填充** 设置中设置或调整默认充盈量：在主界面的搜索栏中输入 "prime" 即可打开（请参阅[首选项](../SettingUpAaps/Preferences.md)）。查看您的管路盒中的使用手册，了解应该为您的管路和留置针充盈多少单位（取决于针长和管长）。
 
 * **AAPS** 计算活性胰岛素（IOB）时，不计算用充盈功能输注的胰岛素。这些胰岛素在[治疗历史](#aaps-screens-treatments)中标记为 "Prime"（充盈）。
-* **Prime/Fill** also works while the pump is [disconnected](#pumps-cannulas-disconnecting) in **AAPS**, so you do not need to reconnect the pump before priming a new set. It is refused only while the pump itself reports that it is suspended.
+* 在 **AAPS** 中泵[断开](#pumps-cannulas-disconnecting)时，**充盈/填充** 也可以使用，所以充盈新管路前，您不需要先重新连接泵。只有当泵本身报告它已暂停时，才会拒绝充盈。
 
 * 泵断开期间直接从泵输注的大剂量，**AAPS** 也不会计算在内。如果您在 **AAPS** 中泵已断开时直接从泵输注了大剂量，重新连接泵后，您可以在 **胰岛素** 对话框中登记这些胰岛素（不输注）（请参阅下文[在不实际输注的情况下登记已输注的胰岛素](#pumps-cannulas-announce-insulin)）。
 
@@ -58,7 +58,7 @@
 (pumps-cannulas-announce-insulin)=
 ## 在不实际输送胰岛素的情况下宣布已输送胰岛素
 
-To announce insulin delivered from the pump either while **AAPS** was disconnected, or from pen injections: open the [Insulin dialog](#aaps-screens-buttons-insulin) (**Treatments** in the bottom navigation, or a QuickLaunch button), enter the amount in units and enable **Bolus will be recorded only (not delivered by pump)**. 然后，**时间** 一行（设为 **现在**）可以记录实际注射时间：如果刚刚注射，可以不用管它。如果大剂量是一段时间以前注射的，请用 **-** 把时间往前调（_例如_ -30 分钟），或者点击箭头展开这一行，选择准确的日期和时间。然后，**AAPS**将考虑胰岛素作用持续时间，并相应地计算系统中剩余的胰岛素量。
+要登记 **AAPS** 断开期间从泵输注的胰岛素，或用胰岛素笔注射的胰岛素：打开[胰岛素对话框](#aaps-screens-buttons-insulin)（底部导航栏中的 **治疗**，或快速启动器按钮），输入单位数，并启用 **仅记录大剂量数值(泵不会输注)**。然后，**时间** 一行（设为 **现在**）可以记录实际注射时间：如果刚刚注射，可以不用管它。如果大剂量是一段时间以前注射的，请用 **-** 把时间往前调（_例如_ -30 分钟），或者点击箭头展开这一行，选择准确的日期和时间。然后，**AAPS**将考虑胰岛素作用持续时间，并相应地计算系统中剩余的胰岛素量。
 
 如果您作为照护者使用 **AAPS**，可以通过[短信指令](../RemoteFeatures/SMSCommands.md)很方便地远程断开（和重新连接）泵，例如使用 "pump disconnect 120" 和 "pump connect 120" 这样的指令。远程断开的持续时间范围为1-120分钟（在此示例中为120分钟）。如果**AAPS**手机对您来说不方便访问（例如，被埋在正在跑向游泳综合体的孩子的泵带中，或被青少年紧密守护或正在使用），这将非常有用。
 
@@ -81,7 +81,7 @@ b) 如果您想更积极一些（例如血糖正在升高），可以打开[大�
 **管理 → 部位轮换** 会以查看模式打开部位轮换对话框：
 
 - 用顶部的两个按钮（输注导管图标和传感器图标），您可以只显示输注导管部位、只显示传感器部位，或者两者都显示
-- All Cannula change and Sensor change events from the past 45 days are available.
+- 可以查看过去 45 天内所有的输注导管更换和传感器更换事件。
 - 点击一个部位区域，或点击下方列表中的一条记录，列表就只显示所选区域的记录。所选区域会以浅绿色高亮显示。
 - 点击记录旁边的 **铅笔** 图标，打开编辑视图，更新它的部位、箭头或备注
 
@@ -93,7 +93,7 @@ b) 如果您想更积极一些（例如血糖正在升高），可以打开[大�
 
 ![部位轮换配置对话框](../images/SiteRotation/Type.png)
 
-*Note: this setting decides whether the Site Rotation dialog (Edit mode) opens automatically when a new entry is made with the "Prime/Fill" button or the "Sensor Insert" button.*
+*注意：这个设置决定用“充盈/填充”按钮或“传感器植入”按钮新建记录时，是否自动打开部位轮换对话框（编辑模式）。*
 
 - 如果是直接在泵上更换的部位，您需要打开查看模式，编辑新记录，选择部位和箭头
 
@@ -101,7 +101,7 @@ b) 如果您想更积极一些（例如血糖正在升高），可以打开[大�
 
 - 正在编辑的记录显示在人体图下方，并带有类型图标（输注导管或传感器）
 - 正面和背面视图并排显示：点击您放置的位置
-- Once a site is selected (highlighted in green), the list below shows all entries made in this site in the past 45 days.
+- 选择一个部位后（以绿色高亮显示），下方列表会显示过去 45 天内在这个部位的所有记录。
 
 ![编辑模式](../images/SiteRotation/EditMode.png)
 
