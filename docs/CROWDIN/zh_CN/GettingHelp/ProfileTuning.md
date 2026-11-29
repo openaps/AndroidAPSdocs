@@ -29,7 +29,7 @@ Don't rush, go slow!
 - **<u>关闭</u>所有[自动化](../DailyLifeWithAaps/Automations.md)**
 - **<u>关闭</u> [DynISF](#Open-APS-features-DynamicISF)、[AutoISF](#Open-APS-features-auto-isf)、[AutoSens](#Open-APS-features-autosens)**，这样它们就不会尝试调整您的配置文件。
 - 测试期间不要进行手动操作（手动大剂量、临时目标等……）：只让系统使用**配置文件**中的设置。
-- For the [additional graphs](#AapsScreens-section-g-additional-graphs): on graph 1, use Insulin On Board and Basal. On graph 2, use Carbs On Board (and Sensitivity change). On graph 3, use Deviations and Blood Glucose Impact. 寻求建议时，请务必在截图中包含这些图表。
+- 对于[附加图表](#AapsScreens-section-g-additional-graphs)：在图表 1 中使用“活性胰岛素”和“基础率”。在图表 2 中使用“活性碳水化合物”（以及“敏感度变化”）。在图表 3 中使用“偏差”和“血糖影响”。寻求建议时，请务必在截图中包含这些图表。
 - COB=0[*](#profiletuning-cob-zero)
 
 其他最好避免的情况，因为它们会影响数据，并可能导致错误的结论：
@@ -127,7 +127,7 @@ Meaning that the meal is digested, and there are no more carbs in your body.
 
 1. 首先，您的**配置文件**中需要有正确的默认基础率设置。
 2. 从目标血糖开始，最好没有负的 IOB。
-3. Record the total insulin given in **Manage → Pump** (or pump history) and call it Start insulin. 非常准确地称量一份已知碳水化合物含量的食物，并记录开始时间和开始时的 IOB（Start IOB）。 Then enter carbs and bolus information into **AAPS** using the wizard (with the current configured I:C). 别忘了吃掉这些碳水化合物 ;)
+3. 在**管理 → 胰岛素泵**（或泵历史）中记录已输注的胰岛素总量，记为开始胰岛素（Start insulin）。非常准确地称量一份已知碳水化合物含量的食物，并记录开始时间和开始时的 IOB（Start IOB）。然后使用向导（使用当前配置的 I:C）在 **AAPS** 中输入碳水化合物和大剂量信息。别忘了吃掉这些碳水化合物 ;)
 4. 几个小时后，当 COB=0[*](#profiletuning-cob-zero) 并且您回到目标血糖时，记录结束时间，记下结束时的 IOB（End IOB），并像之前一样查看已输注的胰岛素总量，记为结束胰岛素（End insulin）。 *NOTE: The time frame is NOT important, as long as it is longer than your digestion*
 5. 用开始和结束时的胰岛素总量之差，减去或加上 End IOB - Start IOB 的差值。然后减去根据您的**配置文件**设置计算出的基础胰岛素。
 6. 如果__血糖__在目标范围内，您就得到了“消化”这些碳水化合物所用的胰岛素总量。计算您的 **I:C**。
