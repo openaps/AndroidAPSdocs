@@ -44,7 +44,7 @@ Tandem: t:Mobi（[主页](https://www.tandemdiabetes.com/)）
 
 ### Willcare Insulin pump ([首页](http://shinmyungmedi.com/en/))
 
-**Loop status:** At the moment it is not a Loop candidate, but their staff contacted us and they are interested in making the pump loopable (it seems to be missing only the get/set profile commands).
+**闭环状态：**目前它还不是闭环候选，但他们的员工联系过我们，他们有兴趣让这款泵支持闭环（它似乎只缺少读取/设置配置文件的命令）。
 
 **硬件要求 AAPS：** 无。似乎启用了蓝牙。
 
