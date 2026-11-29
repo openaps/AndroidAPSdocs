@@ -73,7 +73,7 @@ HbA1c: en uppskattning av det glykerade hemoglobinet, baserad på medelvärdet a
 
 - **Diagrammet**: ett dygn från midnatt till midnatt. Linjen är **Medianvärde** (hälften av dina värden vid den timmen var lägre, hälften var högre). Runt linjen visar ett band den mittersta hälften av dina värden (**25–75%**) och ett bredare band de flesta av dem (**10–90%**). Ett smalt band betyder att ditt glukos är ungefär detsamma från dag till dag vid den timmen. Streckade linjer visar din **LÅG-markering**, 140 mg/dl (7,8 mmol/l) och din **HÖG-markering**.
 - **Glykemisk översikt**: tiden inom ditt målområde, inom det snäva målområdet (70–140 mg/dl eller 3,9–7,8 mmol/l), över ditt målområde och under det, sedan ditt **Medelvärde** och **Medianvärde** för glukos. Ditt målområde är **LÅG-markering** och **HÖG-markering** som ställs in i [Gränsvärden för visualisering](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Precis som HbA1c ovan stämmer de kanske inte med HbA1c från dina blodprov.
+- **eA1c** och **GMI**: två uppskattningar av HbA1c som beräknas från dina CGM-värden, visas i % med samma värde i mmol/mol under. Precis som HbA1c ovan stämmer de kanske inte med HbA1c från dina blodprov.
 - **SD** (standardavvikelse) och **CV** (variationskoefficient): hur mycket ditt glukos varierar. Ett lägre värde betyder jämnare glukos.
 - **Dagar**: hur många dagar med CGM-data som användes.
 
@@ -100,7 +100,7 @@ Det behövs minst 56 dagar med data (2 cykler). Med mindre data visar kortet **I
 Öppna **menyn** (☰) i det övre vänstra hörnet av huvudskärmen och välj **Behandlingshistorik**. I den här vyn kan du se och ändra historiken för följande behandlingar, var och en på sin egen flik (svep raden med flikar för att se alla):
 
 * Kolhydrater och bolus
-* [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+* [Förlängd bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
 * Tillfällig basal
 * [Tillfälligt målvärde](../DailyLifeWithAaps/TempTargets.md)
 * [Profilbyte](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
