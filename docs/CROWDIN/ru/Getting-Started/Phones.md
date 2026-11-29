@@ -20,7 +20,7 @@
 
 (Phones-list-of-tested-phones)=
 
-## List of tested phones
+## Список проверенных телефонов
 
 Мы ведем список [проверенных наборов устройств](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), который можно [просматривать в удобном интерфейсе](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). Помогите нам: заполните [форму Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) и добавьте свой набор устройств!
 
