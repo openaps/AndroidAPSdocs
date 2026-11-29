@@ -31,7 +31,7 @@ V **AAPS** v4 nájdete nastavenia na obrazovke **Nastavenia**. Dostanete sa k ni
 - **AAPS** predvolene používa jazyk telefónu (odporúča sa).
 
 - Ak chcete **AAPS** v inom jazyku, ako má telefón, vyberte ho tu. V Androide 13 a novšom ho **AAPS** zaregistruje v Androide ako vlastný jazyk aplikácie, takže sa ním riadia všetky jeho obrazovky, hlavná obrazovka, widgety aj spôsob zápisu čísel.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Nastavenie sa vždy volá **Jazyk** a každý jazyk je uvedený svojím vlastným názvom (napríklad *Deutsch*, *Français* alebo *Polski*). Svoj jazyk tak znova nájdete, aj keď je **AAPS** nastavená na jazyk, ktorý neviete čítať.
 
 - Keď zmeníte jazyk, texty **AAPS** sa hneď prepnú do nového jazyka. Ak sa niektoré texty stále zobrazujú v starom jazyku, reštartujte **AAPS**.
 - V Androide 12 sa toto nastavenie nezobrazuje: **AAPS** vždy používa jazyk telefónu.
@@ -87,16 +87,16 @@ Vyberte svetlú tému, tmavú tému alebo nastavenie systému telefónu.
 
 ![Nastavenia > Ochrana](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Nech zvolíte akúkoľvek ochranu (vlastné heslo, PIN alebo biometriu), výzva prijme aj vaše **hlavné heslo**. Ak zabudnete vlastné heslo alebo PIN, zadajte namiesto nich hlavné heslo.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Vlastné heslo alebo PIN, ktoré ste nikdy nezadali, sa počíta ako žiadna ochrana: **AAPS** si ich nevyžaduje.
 
 (Preferences-master-password)=
 ### Hlavné heslo
 
 Povinné pre možnosť [exportovať nastavenia](../Maintenance/ExportImportSettings.md), pretože sú od verzie 2.7 šifrované.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Ak ste zabudli hlavné heslo, pozrite [Ako resetovať hlavné heslo?](#FAQ-reset-master-password)
 
 **Biometrická ochrana nemusí na telefónoch OnePlus fungovať. Toto je známy problém na niektorých telefónoch OnePlus.**
 
@@ -115,9 +115,9 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 
 ### Ochrana aplikácie
 
-Ak je aplikácia chránená, musíte na otvorenie **AAPS** zadať heslo alebo použiť biometrické overenie telefónu, a to znova, keď sa do nej vrátite po uplynutí [časového limitu ochrany](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Ak je aplikácia chránená, musíte na otvorenie **AAPS** zadať heslo alebo použiť biometrické overenie telefónu, a to znova, keď sa do nej vrátite po uplynutí [časového limitu ochrany](#Preferences-password-and-pin-retention). Kým to neurobíte, obrazovka zostane zakrytá: vašu glykémiu, IOB ani grafy za výzvou nemožno prečítať.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Ak výzvu zrušíte alebo overenie zlyhá, **AAPS** zobrazí *Autorizácia zlyhala* a zatvorí svoju obrazovku. Na pozadí však beží ďalej, ak bola predtým úspešne otvorená.
 
 ### Ochrana bolusu
 
