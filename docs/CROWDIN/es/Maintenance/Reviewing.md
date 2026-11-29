@@ -73,7 +73,7 @@ El **Perfil de Glucosa Ambulatoria** (**AGP**) muestra cómo cambia normalmente 
 
 - **El gráfico**: un día de medianoche a medianoche. La línea es la **Mediana** (a esa hora, la mitad de tus lecturas fueron más bajas y la otra mitad más altas). Alrededor hay una banda con la mitad central de tus lecturas (**25–75%**) y una banda más ancha con la mayoría de ellas (**10–90%**). Una banda estrecha significa que tu glucosa es parecida de un día a otro a esa hora. Unas líneas discontinuas marcan tu **Valor de hipoglucemia**, 140 mg/dl (7,8 mmol/l) y tu **Valor de hiperglucemia**.
 - **Resumen glucémico**: el tiempo pasado en tu rango, en el rango estrecho (70–140 mg/dl o 3,9–7,8 mmol/l), por encima de tu rango y por debajo, después tu glucosa **Promedio** y **Mediana**. Tu rango es el **Valor de hipoglucemia** y el **Valor de hiperglucemia** definidos en [Rango de visualización](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Como la HbA1c de arriba, pueden no coincidir con tus análisis de HbA1c en sangre.
+- **eA1c** y **GMI**: dos estimaciones de la HbA1c calculadas a partir de los valores de tu MCG, en %, con el mismo valor en mmol/mol debajo. Como la HbA1c de arriba, pueden no coincidir con tus análisis de HbA1c en sangre.
 - **SD** (desviación estándar) y **CV** (coeficiente de variación): cuánto varía tu glucosa. Un valor más bajo significa una glucosa más estable.
 - **Días**: cuántos días de datos del MCG se usaron.
 
