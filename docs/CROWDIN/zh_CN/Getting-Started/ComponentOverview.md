@@ -82,7 +82,7 @@ Combo、Insight以及较旧的Medtronic都是可靠的泵，并且可以实现�
 
 ## 在等待模块时该做什么
 
-有时需要一段时间来准备所有用于闭环控制的模块。但别担心，在等待期间有很多事情可以做。 It is **necessary** to check and (where appropriate) adapt basal rates (BR), insulin-carb ratio (IC), insulin-sensitivity-factors (ISF) etc. 而且，开环模式可能是一个测试系统并熟悉**AAPS**的好方法。在使用此模式时，**AAPS**会提供治疗建议，您可以手动执行这些建议。
+有时需要一段时间来准备所有用于闭环控制的模块。但别担心，在等待期间有很多事情可以做。**必须**检查并（在需要时）调整基础率（BR）、碳水系数（IC）、胰岛素敏感系数（ISF）等。而且，开环模式可能是一个测试系统并熟悉**AAPS**的好方法。在使用此模式时，**AAPS**会提供治疗建议，您可以手动执行这些建议。
 
 您可以继续在这里阅读文档，与其他闭环用户进行线上或线下交流，[阅读](../UsefulLinks/BackgroundReading.md)相关文档或其他闭环用户的心得（当然，您需要注意，并非所有内容都是正确的或适合您去尝试的）。
 
