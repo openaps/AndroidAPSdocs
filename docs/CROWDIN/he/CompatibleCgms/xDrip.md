@@ -6,7 +6,7 @@
 
 ## הגדרות בסיסיות לכל מערכות ה־CGM וה־FGM
 
-### Disable Nightscout upload
+### השבתת ההעלאה ל־Nightscout
 
 אין לאפשר לאף אפליקציה אחרת להעלות נתונים (ערכי סוכר וטיפולים) ל־Nightscout.
 
@@ -14,7 +14,7 @@
 
 ![הגדרות בסיסיות של xDrip 1](../images/xDrip_Basic1.png)
 
-#### Disable automatic calibration and treatments
+#### השבתת כיול אוטומטי וטיפולים
 
 ודאו ש־`Automatic Calibration` (7) כבוי. אם תיבת הסימון `Automatic Calibration` מסומנת, הפעילו פעם אחת את `Download treatments` (6), ואז בטלו את הסימון של `Automatic Calibration` וכבו שוב את `Download treatments`.
 
@@ -32,7 +32,7 @@
 
 ![הגדרות בסיסיות של xDrip 3](../images/xDrip_Basic3.png)
 
-### **Inter-app Settings** (Broadcast)
+### **Inter-app Settings** (שידור)
 
 אם אתם משתמשים ב־AAPS, יש להפעיל שידור ב־xDrip בהגדרות Inter-App settings, כדי שהנתונים יעברו ל־AAPS.
 
@@ -70,10 +70,10 @@
 
 כל מה שקשור לחיישן ולמשדר של Dexcom עצמם (הפעלה, עצירה, החלפה, כיול, פתרון תקלות) מתועד ומעודכן ב[תיעוד Dexcom של xDrip](https://navid200.github.io/xDrip/docs/Dexcom_page.html). פעלו לפי ההוראות האלה עבור החיישן. ההגדרות שמחברות את xDrip ל־**AAPS** (מתוארות למעלה בדף זה) הן החלק היחיד שקשור במיוחד ל־AAPS.
 
-### Dexcom G6 and ONE
+### Dexcom G6 ו-ONE
 
 - הגדירו את xDrip לפי [ההגדרות המומלצות](https://navid200.github.io/xDrip/docs/G6-Recommended-Settings.html).
-- The Dexcom G6 and ONE transmitters can simultaneously be connected to the Dexcom receiver (or alternatively the t:slim pump) and one app on your phone.
+- משדרי Dexcom G6 ו-ONE יכולים להיות מחוברים בו-זמנית למקלט Dexcom (או לחלופין למשאבת t:slim) ולאפליקציה אחת בטלפון שלכם.
 - כאשר משתמשים ב-xDrip כמקלט, יש להסיר קודם את אפליקציית Dexcom. **לא ניתן לחבר את xDrip ואת אפליקציית Dexcom למשדר באותו זמן!**
 - אם אתם צריכים את Clarity ורוצים ליהנות מהתכונות של xDrip, השתמשו ב־[Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) עם שידור מקומי ל־xDrip, או השתמשו ב־xDrip כאפליקציה נלווית (companion app) שמקבלת התראות מאפליקציית Dexcom הרשמית (ייתכנו עיכובים בקריאות הסוכר).
 
@@ -123,30 +123,30 @@
     
     ← תפריט ההמבורגר (1) ← Settings (2) ← Less common settings (3) ← Bluetooth Settings (4)
 
-- In Bluetooth Settings set the checkboxes exactly as in the screenshots below (5)
+- ב־Bluetooth Settings, הגדירו את תיבות הסימון בדיוק כמו בצילומי המסך שלהלן (5)
     
-    - Disable watchdogs as they will reset the phone Bluetooth and interrupt your pump connection.
+    - השביתו מנגנוני watchdog, מכיוון שהם יאפסו את Bluetooth בטלפון ויקטעו את החיבור למשאבה שלכם.
     
     ![הגדרות Libre Bluetooth ב־xDrip 1](../images/xDrip_Libre_BTSettings1.png)
 
-- You can try to enable the following settings (7)
+- ניתן לנסות להפעיל את ההגדרות הבאות (7)
     
     - השתמש בסריקה
     - Trust Auto-Connect
     - Use Background Scans
 
-- If you easily lose connection to the bridge or have difficulties recovering connection, **DISABLE THEM** (8).
+- אם החיבור לגשר מתנתק בקלות או שקשה לחדש אותו, **השביתו אותן** (8).
     
     ![הגדרות Libre Bluetooth ב־xDrip 2](../images/xDrip_Libre_BTSettings2.png)
 
-- Leave all other options disabled unless you know why you want to enable them.
+- השאירו את כל האפשרויות האחרות מושבתות, אלא אם אתם יודעים מדוע ברצונכם להפעילן.
     
     ![הגדרות Libre Bluetooth ב־xDrip 3](../images/xDrip_Libre_BTSettings3.png)
 
 ### רמת הסוללה של הקורא החכם של Libre
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
-- Details can be found on [screenshots page](#screens-sensor-level-battery).
+- ניתן להציג ב־AAPS את רמת הסוללה של גשרים כמו MiaoMiao (לא של Blucon).
+- פרטים זמינים ב[דף צילומי המסך](#screens-sensor-level-battery).
 
 ### חיבור משדר Libre והפעלת חיישן
 
@@ -154,13 +154,13 @@
 
 - החיישן חייב להיות כבר מופעל באמצעות אפליקציית היצרן או הקורא (xDrip לא יכול להפעיל או לעצור חיישני Libre).
 
-- Set the data source to Libre Bluetooth.
+- הגדירו את מקור הנתונים ל־Libre Bluetooth.
     
     ← תפריט ההמבורגר (1) ← Settings (2) ← בחרו Libre Bluetooth ב־Hardware Data source (3)
     
     ![הפעלת משדר וחיישן Libre ב־xDrip 1](../images/xDrip_Libre_Transmitter01.png)
 
-- Scan Bluetooth and connect the bridge.
+- סרקו מכשירי Bluetooth וחברו את הגשר.
     
     ← תפריט ההמבורגר (1) ← Scan Bluetooth (2) ← Scan (3)
     
@@ -170,9 +170,9 @@
 
 - הפעילו את החיישן ב־xDrip.
     
-        {admonition} Safety warning
+        {admonition} אזהרת בטיחות
         :class: warning
-        Do not use sensor data before the one hour warm-up is over: the values can be extremely high and cause wrong decisions in AAPS.
+        אל תשתמשו בנתוני החיישן לפני תום שעת החימום: הערכים עלולים להיות גבוהים מאוד ולגרום להחלטות שגויות ב־AAPS.
     
     ← תפריט ההמבורגר (1) ← Start sensor (2) ← Start sensor (3) ← הגדירו את הזמן המדויק שבו הפעלתם את החיישן עם הקורא או עם אפליקציית היצרן. אם לא הפעלתם אותו היום, ענו "Not Today" (4).
 
@@ -182,7 +182,7 @@
 
 ## אפליקציית Libre 2 מתוקנת (patched app)
 
-- Set the data source to Libre patched app.
+- הגדירו את מקור הנתונים ל־Libre patched app.
     
     ← תפריט ההמבורגר (1) ← Settings (2) ← בחרו Libre (patched App) ב־Hardware Data source (3)
     
