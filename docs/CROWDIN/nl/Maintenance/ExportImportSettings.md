@@ -8,7 +8,7 @@ Overweeg een tweede telefoon als reserve aan te schaffen en het terugzetten van 
 
 ```{admonition} Android backups and phone-transfer tools do not carry your AAPS settings
 :class: warning
-Since **AAPS** 4.0 the settings are kept in an encrypted store on the phone, and they are left out of the Google backup and of the phone-to-phone transfer of a new phone. A settings export, as described on this page, is the only way to carry them over.
+Sinds **AAPS** 4.0 worden de instellingen bewaard in een versleutelde opslag op de telefoon. Ze zitten niet in de Google-back-up en niet in de overdracht van telefoon naar telefoon als je een nieuwe telefoon instelt. Een export van de instellingen, zoals op deze pagina beschreven, is de enige manier om ze mee te nemen.
 ```
 
 Om terug te kunnen zetten, is het belangrijk dat je de volgende dingen bij de hand hebt:
@@ -59,11 +59,11 @@ Als je de AAPS-instellingen naar een bestand exporteert, kun je de configuratie 
 
 * Ben je van plan grote wijzigingen in je configuratie te maken (SMB-instellingen wijzigen, ander insulinetype, andere pomp, automatiseringen aanpassen)? Maak dan een back-up van je **Instellingen** vóór en na de wijzigingen. Zo heb je je meest recente instellingen én een kopie van hoe ze vóór de wijzigingen waren, voor het geval je ze terug moet zetten.
 
-* Tubeless pumps (Such as Omnipod and Medtrum) users only: the **Settings** file contains connection details on your current pod and can be used to restore connection to that pod with a new phone. Heb je geen kopie van je instellingen die is geëxporteerd nadat je je huidige pod hebt gestart? Dan moet je een nieuwe pod starten als je je huidige telefoon moet vervangen.
+* Alleen voor gebruikers van pompen zonder slang (zoals Omnipod en Medtrum): het **Instellingen**-bestand bevat de verbindingsgegevens van je huidige pod en kan worden gebruikt om met een nieuwe telefoon de verbinding met die pod te herstellen. Heb je geen kopie van je instellingen die is geëxporteerd nadat je je huidige pod hebt gestart? Dan moet je een nieuwe pod starten als je je huidige telefoon moet vervangen.
 
 **Handmatig een back-up maken:**
 
-1. If this is your first time importing or exporting **Settings** you will need to set a master password in [Settings > Protection](#Preferences-master-password). Stel een wachtwoord in en bewaar het op een veilige plek. _Zonder dit wachtwoord heb je geen toegang tot je back-ups van de **Instellingen**._
+1. Importeer of exporteer je de **Instellingen** voor de eerste keer? Dan moet je een hoofdwachtwoord instellen in [Instellingen > Beveiliging](#Preferences-master-password). Stel een wachtwoord in en bewaar het op een veilige plek. _Zonder dit wachtwoord heb je geen toegang tot je back-ups van de **Instellingen**._
 
 2. Open in het hoofdscherm van **AAPS** het **menu** (☰) > **Onderhoud**. Kies waar het bestand wordt opgeslagen met de chips **Lokaal** en **Cloud** naast **Exporteer instellingen** (zie **Instellingen exporteren of importeren** hieronder) en tik daarna op **Exporteer instellingen**. **AAPS** laat zien waar het bestand naartoe gaat: de bestandsnaam bij **Lokaal**, **Google Drive** bij **Cloud**. Tik op **OK**.
 
@@ -97,7 +97,7 @@ Het is aan te raden om regelmatig de instellingen te exporteren, vooral vóór e
 
 **Let op**: _De geëxporteerde instellingen worden versleuteld met je AAPS hoofdwachtwoord: zonder het hoofdwachtwoord dat bij het exporteren is gebruikt, kun je het instellingenbestand niet importeren!_
 
-If you forgot your master password, you can [reset it](#FAQ-reset-master-password), but settings files exported with the old password still need the old one.
+Ben je je hoofdwachtwoord vergeten, dan kun je het [resetten](#FAQ-reset-master-password), maar voor instellingenbestanden die met het oude wachtwoord zijn geëxporteerd, heb je nog steeds het oude wachtwoord nodig.
 
 ### Instellingen exporteren of importeren
 Om instellingen te exporteren of te importeren, open je het **menu** (☰) en kies je **Onderhoud**. Onder **Bestandsbeheer** kies je met de chips **Lokaal** en **Cloud** naast **Exporteer instellingen** en **Importeer instellingen** waar het instellingenbestand wordt opgeslagen of vandaan wordt gelezen: **Lokaal** is de AAPS map op je telefoon, **Cloud** is beschikbaar zodra er een [Cloud map](#preferences-maintenance-cloud) is ingesteld. Tik op een chip om hem aan of uit te zetten; er blijft altijd minstens één gekozen, en beide rijen gebruiken dezelfde keuze. Tik daarna op **Exporteer instellingen** of **Importeer instellingen** zelf om te beginnen.
@@ -107,7 +107,7 @@ Om instellingen te exporteren of te importeren, open je het **menu** (☰) en ki
 (ExportImportSettings-Automating-Settings-Export)=
 ### Instellingen automatisch exporteren
 
-To automate settings exports [(**see Automation**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) open [**Settings** > **Maintenance**](#preferences-maintenance-settings), expand **Unattended Settings Export** and switch on **Enable automated settings export**.
+Om de instellingen automatisch te exporteren [(**zie Automatisering**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) open je [**Instellingen** > **Onderhoud**](#preferences-maintenance-settings), klap je **Automatisch instellingen exporteren** open en zet je **Schakel automatische instellingen export in** aan.
 
 Je kunt nu een [Automatisering](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) instellen die de instellingen exporteert, regelmatig (_bijv._ elke week) of na een podwissel.
 
@@ -178,7 +178,7 @@ Standaard laat een import je pompinstellingen met rust: de pomp die gekozen is i
 
 12. **AAPS** vraagt **Geïmporteerde instellingen toepassen?** en laat zien hoeveel instellingen er veranderen en, als je het vakje uitgevinkt liet, hoeveel pompinstellingen behouden blijven. Er is nog niets opgeslagen, dus met **Annuleren** blijft je telefoon precies zoals hij was. Tik op **OK** om toe te passen.
 
-    ![Apply imported settings dialog](../images/Maintenance/import_settings_apply.png)
+    ![Dialoogvenster Geïmporteerde instellingen toepassen](../images/Maintenance/import_settings_apply.png)
 
 13. **AAPS** past de geïmporteerde instellingen direct toe, zonder opnieuw op te starten. Alleen de plugins waarvan de instellingen zijn veranderd, worden opnieuw gestart. Terwijl dit loopt, toont **AAPS** **Instellingen toepassen…**; als de pomp bezig is, toont het **Wacht op pomp…** en past het de instellingen toe zodra de pomp vrij is. Is de pomp na één minuut nog steeds bezig, dan biedt **AAPS** aan om het opnieuw te proberen. De melding **Instellingen zijn toegepast** bevestigt dat de geïmporteerde instellingen worden gebruikt. Een behandeling die in de wachtrij stond terwijl de import liep, wordt geschrapt en **AAPS** meldt dat die is geannuleerd, zodat er niets twee keer naar de pomp wordt gestuurd.
 
