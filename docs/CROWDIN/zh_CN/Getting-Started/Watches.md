@@ -17,7 +17,7 @@
 
 ## 对于使用**AAPS**的父母/照料者来说的具体优势
 
-For a child - if their **AAPS** phone is nearby - a caregiver can use a smartwatch to monitor or make modifications without needing to use the **AAPS** phone. 例如，如果**AAPS**手机被藏在泵带中，这一点就非常有用。
+对于孩子，如果他们的 **AAPS** 手机就在附近，照护者可以用智能手表进行监控或修改，而不需要使用 **AAPS** 手机。例如，如果**AAPS**手机被藏在泵带中，这一点就非常有用。
 
 智能手表可以作为基于手机的远程控制选项或[仅用于数据跟踪模式](../RemoteFeatures/FollowingOnly.md)的_补充_，或者作为这些选项的_替代_。
 
@@ -49,19 +49,19 @@ For a child - if their **AAPS** phone is nearby - a caregiver can use a smartwat
 
 ## 完整 Android
 
-这听起来是一个很有吸引力的选择，对吧？ However, at present, only a few enthusiasts are experimenting with **AAPS** on a stand-alone watch. 界面合理、又能很好地独立运行 **AAPS** 和 CGM 应用的智能手表数量有限。常见的型号有 LEMFO LEM 15 Pro 和 16。您需要将**AAPS**“完整”版本的apk（通常安装在智能手机上的apk）而不是**AAPS**“穿戴”版本的apk加载到手表上。
+这听起来是一个很有吸引力的选择，对吧？不过，目前只有少数爱好者在尝试在独立手表上运行 **AAPS**。界面合理、又能很好地独立运行 **AAPS** 和 CGM 应用的智能手表数量有限。常见的型号有 LEMFO LEM 15 Pro 和 16。您需要将**AAPS**“完整”版本的apk（通常安装在智能手机上的apk）而不是**AAPS**“穿戴”版本的apk加载到手表上。
 
 虽然没有明确的规格可以帮助您了解一款手表是否适合独立使用**AAPS**，但以下参数将有所帮助：
 
 1）Android 12或更高版本。 2）能够将手表表盘从“方形”模式切换出来，以使文字更大、更易阅读。 3）电池续航非常出色。 4）良好的蓝牙连接范围。
 
-大多数关于独立**AAPS**手表的困扰都来自于与一个小屏幕的交互，以及当前的AAPS完整应用程序界面尚未为手表设计的事实。 You may prefer to use a stylus to edit **AAPS** settings on the watch, due to the restricted screen size, and some AAPS buttons may not be visible on the watch screen.
+大多数关于独立**AAPS**手表的困扰都来自于与一个小屏幕的交互，以及当前的AAPS完整应用程序界面尚未为手表设计的事实。由于屏幕较小，您可能更喜欢用触控笔在手表上修改 **AAPS** 设置，而且有些 AAPS 按钮可能在手表屏幕上看不到。
 
 额外的挑战是很难获得足够的电池续航时间，并且拥有足够电池续航的手表通常体积庞大且厚重。用户报告说，他们在操作系统和省电设置上遇到了困难，很难在手表上启动传感器，蓝牙连接范围较差（无法同时与传感器和泵保持连接），并且防水性能也令人质疑。以下照片展示了相关示例。
 
 ![image](../images/watches/watch_standalone_aaps_and_xdrip.png)
 
-If you are interested in setting up a standalone watch, read the posts and comments on the **AAPS** Facebook group (good search options are “standalone” and “Lemfo”) and Discord for more information.
+如果您有兴趣设置独立手表，请阅读 **AAPS** Facebook 群组（好的搜索词是 “standalone” 和 “Lemfo”）和 Discord 上的帖子和评论，了解更多信息。
 
 ## Wear OS
 
@@ -175,7 +175,7 @@ WatchDrip+ 的刷新按钮对 **AAPS** 没有作用：每次有新读数时数�
 ![image](../images/watches/watch_pebble_watchface.png)
 
 
-Pebble手表（[现已停产](https://en.wikipedia.org/wiki/Pebble_(watch))）在2013年至2016年期间公开销售，现在可能仍有二手产品可供购买。 Fitbit收购了Pebble。 Pebble用户可以使用Urchin表盘来查看Nightscout数据。显示的数据选项包括活性胰岛素（IOB）、当前活动的临时基础率和预测值。 If open looping you can use IFTTT to create an applet that says if a Notification has been received from **AAPS** then send either an SMS or pushover notification.
+Pebble手表（[现已停产](https://en.wikipedia.org/wiki/Pebble_(watch))）在2013年至2016年期间公开销售，现在可能仍有二手产品可供购买。 Fitbit收购了Pebble。 Pebble用户可以使用Urchin表盘来查看Nightscout数据。显示的数据选项包括活性胰岛素（IOB）、当前活动的临时基础率和预测值。如果使用开环，您可以用 IFTTT 创建一个小程序（applet）：当收到来自 **AAPS** 的通知时，发送短信或 Pushover 通知。
 
 ### [Bluejay 手表](https://bluejay.website/)
 
