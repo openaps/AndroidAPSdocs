@@ -28,13 +28,13 @@
 
 **语言**
 
-- By default **AAPS** follows the language of the phone (recommended).
+- 默认情况下，**AAPS** 跟随手机的语言（推荐）。
 
-- If you want **AAPS** in another language than the phone, choose it here. On Android 13 and newer, **AAPS** registers it as its own app language in Android, so all its screens, the main screen, the widgets and the way numbers are written follow it.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- 如果您希望 **AAPS** 使用与手机不同的语言，请在这里选择。在 Android 13 及更新版本上，**AAPS** 会把它注册为 Android 中自己的应用语言，因此它的所有界面、主界面、小部件以及数字的写法都会跟随这个语言。
+- 这个设置始终叫做 **Language**（语言），每种语言都以它自己的名称列出（例如 *Deutsch*、*Français* 或 *Polski*）。这样，即使 **AAPS** 被设置成您看不懂的语言，您也能再次找到自己的语言。
 
 - 更改语言后，**AAPS** 的文字会立即切换为新语言。如果有些文字仍然显示旧语言，请重新启动 **AAPS**。
-- On Android 12 this setting is not shown: **AAPS** always uses the language of the phone.
+- 在 Android 12 上不显示此设置：**AAPS** 始终使用手机的语言。
 - 该设置在[简单模式](#preferences-simple-mode)下被隐藏。
 
 (preferences-simple-mode)= **简单模式**
@@ -87,16 +87,16 @@
 
 ![设置 > 保护](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+无论您选择哪种保护（自定义密码、PIN 码或生物识别），提示框也接受您的 **主密码**。如果您忘记了自定义密码或 PIN 码，请改为输入主密码。
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+从未输入过的自定义密码或 PIN 码等于没有保护：**AAPS** 不会要求输入它。
 
 (Preferences-master-password)=
 ### 主密码
 
 必须设置主密码才能[导出设置](../Maintenance/ExportImportSettings.md)，因为从版本2.7开始，设置是加密的。
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+如果您忘记了主密码，请参阅[如何重置主密码？](#FAQ-reset-master-password)
 
 **生物识别保护功能可能在一加手机上无法正常工作。这是一些一加手机上已知的问题。**
 
@@ -115,9 +115,9 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 
 ### 应用保护
 
-如果应用受到保护，您必须输入密码或使用手机的生物识别验证才能打开 **AAPS**；在[保护超时](#Preferences-password-and-pin-retention)之后回到应用时，也需要再次验证。 Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+如果应用受到保护，您必须输入密码或使用手机的生物识别验证才能打开 **AAPS**；在[保护超时](#Preferences-password-and-pin-retention)之后回到应用时，也需要再次验证。在您完成验证之前，屏幕会一直被遮住：提示框后面的血糖、IOB 和图表都无法看到。
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+如果您取消提示或验证失败，**AAPS** 会显示 *授权失败* 并关闭它的界面。如果它之前已经成功打开过，它仍然会在后台运行。
 
 ### 大剂量安全验证
 
@@ -143,7 +143,7 @@ If you cancel the prompt or the authentication fails, **AAPS** shows *Authorizat
 
 - 安全限制是根据你在这里选择的年龄来设置的。
 - 如果你开始触及这些硬性限制（比如最大剂量），那就是时候更进一步了。
-- It's a bad idea to select higher than real age because it can lead to overdosing by entering the wrong value in the insulin dialog (by skipping the decimal separator, for example).
+- 选择高于实际年龄的设置是不好的做法，因为在胰岛素对话框中输入错误的值时（例如漏掉了小数点），可能会导致过量输注。
 - 要了解这些硬性安全限制的具体数值，请在[此页面](../DailyLifeWithAaps/KeyAapsFeatures.md)上按您正在使用的算法来找。
 
 (Preferences-maximum-bolus)=
@@ -282,7 +282,7 @@ If you cancel the prompt or the authentication fails, **AAPS** shows *Authorizat
 - [高级膳食助手（OpenAPS AMA）](#Open-APS-features-advanced-meal-assist-ama) - 发布于2017年的算法
 - [超级微小大剂量（OpenAPS SMB）](#Open-APS-features-super-micro-bolus-smb) - 推荐给初学者的最新算法
 
-As of [**AAPS** version 3.3](#version3300), the [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) feature has been moved into OpenAPS SMB.
+从 [**AAPS** 3.3 版本](#version3300)起，[动态 ISF](../DailyLifeWithAaps/DynamicISF.md) 功能已移入 OpenAPS SMB。
 
 ### OpenAPS AMA（高级膳食助手）
 
@@ -371,15 +371,15 @@ NSClient 插件（在配置菜单中显示为 **NSClientV3**）把您的数据�
 ```{admonition} Data uploaders
 :class: warning
 
-使用 NSClientV3 时，所有上传器都必须使用 Nightscout API v3。 If another uploader (for example your CGM app) is not API v3 compliant, **let AAPS upload all data** (BG, treatments, ...) to Nightscout and disable that uploader.
+使用 NSClientV3 时，所有上传器都必须使用 Nightscout API v3。如果其他上传器（例如您的 CGM 应用）不兼容 API v3，请**让 AAPS 上传所有数据**（血糖、治疗等）到 Nightscout，并禁用那个上传器。
 ```
 
-- Set your *Nightscout URL* (i.e. <https://yoursitename.yourplatform.dom>).
+- 设置您的*Nightscout网址*（例如<https://yoursitename.yourplatform.dom>）。
 - **确保网址末尾没有 /api/v1/。**
 - 在 Nightscout 中创建一个 *[Admin 令牌](https://nightscout.github.io/nightscout/security/#create-a-token)*（使用 V3 API 需要 [Nightscout 15](https://nightscout.github.io/update/update/)），并把它填入 **Nightscout 访问令牌**（不是您的 API 密钥！）。在 **AAPSClient** 上，您也可以扫描主手机的二维码，这样会为客户端设置一个它自己的令牌。用 PIN 码配对的客户端，在配对后会从主手机获得自己的令牌。请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
 - 这使得数据能够在Nightscout网站和**AAPS**之间读取和写入。
 - 如果您在目标1中遇到了问题，请仔细检查此处是否有拼写错误。
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- 保持“使用 websockets”为启用状态（推荐）。在 **AAPSClient** 中使用远程控制时，两部手机都**必须**启用 websockets。
 
 (Preferences-nsclient-synchronization)=
 ### 同步
@@ -418,7 +418,7 @@ NSClient 插件（在配置菜单中显示为 **NSClientV3**）把您的数据�
 - 要在字段中删除所有SSID，请输入一个空格。
 
 (Preferences-advanced-settings-nsclient)=
-### Advanced settings (NSClientV3)
+### 高级设置（NSClientV3）
 
 ![NSClient 高级设置](../images/preferences/settings_nsclient_advanced.png)
 
@@ -477,21 +477,21 @@ NSClient 插件（在配置菜单中显示为 **NSClientV3**）把您的数据�
 
 设置一看就能明白。
 
-**Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
+**覆盖勿扰模式**（默认开启）：即使手机处于静音或勿扰模式，**AAPS** 的警报也会响起。如果 **AAPS** 应该遵守这些模式，请关闭它：这时警报不会响，在勿扰模式下手机和手表上只会振动。在勿扰模式期间收到的闭环建议会无声显示。
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
+警报响起时，警报界面提供 **静音 5 分钟**、**静音警报**（界面保持打开，您可以阅读消息）和 **静音并关闭**。在通知栏中滑走警报通知，会使警报静音。之后打开 **AAPS** 时，您没有回应的警报会再次显示。
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### 警报声音、音量和振动
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **声音**：**AAPS** 的警报声音是内置的，不能更改。
+- **音量**：**AAPS** 没有自己的音量设置。开启 **覆盖勿扰模式** 时，警报跟随手机的闹钟音量。关闭时，警报跟随通知音量。
+- **逐步提高通知音量**（默认开启）：警报开始时声音很小，然后逐渐变大。关闭它，警报会立即以最大音量响起。
+- **振动**：在手机设置中，进入 **应用** > **AAPS** > **通知**。第一次警报之后，那里会出现 **AAPS 警报** 列表。点击一个警报，打开或关闭它的 **振动**。请保持这些警报为开启状态。
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![手机通知设置中的 AAPS 警报](../images/preferences/settings_alarm_channels.png) ![一个 AAPS 警报的振动设置](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- 血糖警报（高、低、无数据）来自您的 CGM 应用或 Nightscout：请在那里设置它们的声音和振动。
 
 (preferences-maintenance-settings)=
 ## 维护设置
@@ -508,7 +508,7 @@ When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence a
 
 您可以通过向开发者发送崩溃报告来帮助**AAPS**进一步发展。
 
-**无人值守设置导出**<br/> 启用此功能后，您将允许**AAPS**自动执行设置导出操作，无需用户手动干预。 For this the master password is securely stored on your phone (only) at the next manual export. 存储的密码将有效期长达4周。 4周后，您将收到密码即将到期的通知。在为期 1 周的宽限期内，您可以通过从维护菜单 手动导出设置来刷新密码。
+**无人值守设置导出**<br/> 启用此功能后，您将允许**AAPS**自动执行设置导出操作，无需用户手动干预。为此，主密码会在下一次手动导出时 安全地存储在您的手机上（仅存储在手机上）。存储的密码将有效期长达4周。 4周后，您将收到密码即将到期的通知。在为期 1 周的宽限期内，您可以通过从维护菜单 手动导出设置来刷新密码。
 
 1 周的宽限期过后，存储的密码将过期，任何自动设置导出都将中止，并通知用户，要求 重新输入密码。[（**自动设置导出**）](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export)会被记录到 “治疗”下的 **AAPS** “护理记录”和“用户条目”列表中。
 
