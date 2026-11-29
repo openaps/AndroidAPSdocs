@@ -19,7 +19,7 @@
 
 - 需执行的一个或多个操作。
 
-    Such as an alarm or setting a profile percentage or exporting the AAPS settings on Pod change.
+    例如警报、设置配置文件百分比，或在更换 Pod 时导出 AAPS 设置。
 
 
 有多种自动化选项可供选择，建议用户在AAPS应用的自动化部分中详细研究这些选项。您也可以在 [**Facebook**](https://www.facebook.com/groups/AndroidAPSUsers) 和 [**Discord**](https://discord.gg/4fQUWHZ4Mw) 上的 AAPS 用户群组中搜索其他用户的自动化示例。
@@ -38,11 +38,11 @@
 
 用户每天早上6点锻炼：他需要在锻炼前，即早上5点，手动在AAPS中设置“TT-活动”。
 
-![Manual actions without automation](../images/Automations/automation_concept_manual.png)
+![不使用自动化的手动操作](../images/Automations/automation_concept_manual.png)
 
 用户设置了一个**自动化**，在早上5点触发“TT-活动”，以确保他们的**血糖**和**IOB**在准备6点锻炼时处于最佳状态：
 
-![Actions done by an automation](../images/Automations/automation_concept_automated.png)
+![由自动化完成的动作](../images/Automations/automation_concept_automated.png)
 
 ## 开始使用自动化前的关键考虑
 
@@ -50,7 +50,7 @@
 
 1. 与所有技术一样，**持续葡萄糖监测系统（CGMs）**、**胰岛素泵**和手机都有可能出现故障：技术问题或传感器错误可能会中断**自动化操作**，这时可能需要进行手动干预。
 
-1. **Requirements for Automations are likely to change as routines change**. 在工作/学校/假期之间切换时，请在日历中设置提醒，以审查当前活跃的**自动化**（它们很容易激活和停用）。例如，当您去度假，不再需要为学校体育课或日常运动设置的自动化，或者需要调整时间时。
+1. **随着日常安排的变化，对自动化的需求也可能会改变**。在工作/学校/假期之间切换时，请在日历中设置提醒，以审查当前活跃的**自动化**（它们很容易激活和停用）。例如，当您去度假，不再需要为学校体育课或日常运动设置的自动化，或者需要调整时间时。
 
 1. **自动化**可能会相互冲突，因此最好在安全环境中仔细审查任何新的**自动化**设置，并了解为什么**自动化**可能未按预期触发。
 
@@ -91,12 +91,12 @@
 
 要停用某条**自动化**规则，请取消勾选**自动化**名称左侧的复选框。下面的示例显示了一个已激活（“已勾选”）或已停用（“未勾选”）的**自动化**：
 
-![Automation rules switched on and off](../images/Automations/automation_rule_activated_deactivated.png)
+![开启和关闭的自动化规则](../images/Automations/automation_rule_activated_deactivated.png)
 
 
 在设置**自动化**时，您可以首先通过激活“操作”下的“通知”选项来测试它。这会触发**AAPS**首先显示通知，而不是实际自动化操作。当您确认通知已在正确的时间/条件下触发后，可以更新**自动化**规则，将“通知”替换为“操作”。
 
-![Alert actions](../images/Automations/automation_alert_actions.png)
+![警报动作](../images/Automations/automation_alert_actions.png)
 
 ```{admonition} Important note
 :class: note
@@ -115,7 +115,7 @@
 
 * 由**自动化**设置的**临时目标**必须在 72 至 180 mg/dL（或 4 至 10 mmol/L）之间。
 * **配置文件百分比**必须在 50% 至 130% 之间。
-* There is a 5 minute time limit between executions of **Automation** (and first execution).
+* 两次执行**自动化**之间（以及首次执行）有 5 分钟的时间限制。
 
 ## 正确使用负值
 
@@ -127,11 +127,11 @@
 
 在**自动化**中，在“条件”里选择“负值”（例如“小于”）时必须小心。例如：
 
-![Comparison operators](../images/Automations/automation_comparison_operators.png)
+![比较运算符](../images/Automations/automation_comparison_operators.png)
 
-**Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
+**示例 1：**创建条件**“小于”**“-0.1mmol/L”（或“-2mg/dL”）将会：
 
-当任何**严格小于**-0.1（-2）的数字时触发**自动化**。这包括-0.2、-0.3、-0.4（-4、-6、-8）等数字。请记住，-0.1（-2）本身**不**包括在此条件中。 (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
+当任何**严格小于**-0.1（-2）的数字时触发**自动化**。这包括-0.2、-0.3、-0.4（-4、-6、-8）等数字。请记住，-0.1（-2）本身**不**包括在此条件中。（条件“等于或小于 -0.1mmol/L（-2 mg/dL）”_会_包括 -0.1 mmol/L 或 -2 mg/dL。）
 
 **示例 2：**创建条件“大于” -0.1mmol/L（-2mg/dL）将会：
 
@@ -222,15 +222,15 @@
 * **配置文件**必须在 50% 至 130% 之间
 * 仅当之前的百分比为100%时才有效
 
-**Actions:** **Change smoothing** (in the **Loop & insulin** group)
+**操作：****更改平滑**（在**闭环 & 胰岛素**组中）
 
 **选项：**
 
-* select the [smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) to switch to. The list is the same as under **Configuration** > **Smoothing**, and the action does exactly what a change there does: the new method is saved, synced to paired clients, and the BG data is smoothed again right away.
+* 选择要切换到的[平滑方法](../CompatibleCgms/SmoothingBloodGlucoseData.md)。该列表与**配置** > **平滑**中的列表相同，此动作的效果也与在那里更改完全相同：新方法会被保存，同步到已配对的客户端，并且血糖数据会立即重新平滑。
 * 仅在该平滑方法尚未激活时运行——**AAPS** 会自动在规则中添加一行“**前置条件：平滑 … 未激活**”。所选的平滑方法激活后，该规则会被静默跳过。
-* Example: a new sensor is often noisy during its first day. Two rules with the **Sensor age** trigger give stronger filtering while the sensor settles, and lag-free smoothing after that:
-  * **Sensor age** less than 24 h: **Change smoothing** to **Unscented Kalman Filter**
-  * **Sensor age** more than 24 h: **Change smoothing** to **Average smoothing**
+* 示例：新传感器在第一天经常噪声较大。使用两条带有**传感器使用时间**触发器的规则，可以在传感器稳定期间使用更强的过滤，之后使用无延迟的平滑：
+  * **传感器使用时间**小于 24 小时：**更改平滑**为**无迹卡尔曼滤波器**
+  * **传感器使用时间**大于 24 小时：**更改平滑**为**平均平滑**
 
 **操作：****备注**（在列表的**警报**组中）
 
@@ -242,7 +242,7 @@
 
 ![备注动作的事件](../images/Automations/automation_action_careportal_events.png) ![设为“泵位置变更”的备注动作](../images/Automations/automation_action_careportal_site_change.png)
 
-**Actions:** **Send SMS to all numbers** (in the **Alerts** group)
+**操作：****将 SMS 发送到所有号码**（在**警报**组中）
 
 **选项：**
 
@@ -260,7 +260,7 @@
 
 * 选择**开**或**关**。这会更改 OpenAPS SMB 的**启用 SMB**设置，效果与您在**设置**中更改完全相同，并且会一直保持，直到您或其他规则把它改回来。
 
-**Actions:** **Run Autotune** (in the **Loop & insulin** group)
+**操作：****运行 Autotune**（在**闭环 & 胰岛素**组中）
 
 **选项：**
 
@@ -270,7 +270,7 @@
 
 **选项：**
 
-* 无。 While the conditions of a rule with this action are true, **AAPS** does not check the rules below it in the list. As soon as its conditions are false again, the rules below are checked as usual. 把它添加到一条必须优先于其下方规则的规则中（请参阅[自动化的顺序](#Automations-the-order-of-the-automations-in-the-list-matters)）。
+* 无。当带有此动作的规则的条件为真时，**AAPS** 不会检查列表中位于其下方的规则。一旦其条件再次为假，下方的规则就会照常检查。把它添加到一条必须优先于其下方规则的规则中（请参阅[自动化的顺序](#Automations-the-order-of-the-automations-in-the-list-matters)）。
 
 **操作：****运行情景**、**开启情景**、**禁用情景**（在**情景**组中）
 
@@ -280,39 +280,39 @@
 
 添加“操作”后，必须点击并调整默认值以更改为所需的数字。
 
-![Temp target action values](../images/Automations/automation_action_temp_target_values.png)
+![临时目标动作的值](../images/Automations/automation_action_temp_target_values.png)
 
 (Automations-the-order-of-the-automations-in-the-list-matters)=
 ## **自动化**列表中的顺序很重要
- **AAPS**将按照偏好顺序自动执行创建的规则，从**自动化**列表的顶部开始。 For example, if the ‘Low’ **Automation** is the most important **Automation**, above all other rules, then this **Automation** should appear at the top of the user’s **Automation** list as demonstrated below:
+ **AAPS**将按照偏好顺序自动执行创建的规则，从**自动化**列表的顶部开始。例如，如果“低血糖”**自动化**是最重要的**自动化**，高于其他所有规则，那么这个**自动化**应该显示在用户**自动化**列表的顶部，如下所示：
 
 
-![List of automation rules](../images/Automations/automation_rule_list.png)
+![自动化规则列表](../images/Automations/automation_rule_list.png)
 
-要重新排列**自动化**规则的优先顺序，请按住规则右侧的 **=** 手柄。 Reorder the **Automations** by moving the rules up or down.
+要重新排列**自动化**规则的优先顺序，请按住规则右侧的 **=** 手柄。通过上下移动规则来重新排列**自动化**的顺序。
 
-![Reorder automation rules](../images/Automations/automation_rule_reorder.png)
+![重新排列自动化规则](../images/Automations/automation_rule_reorder.png)
 
 ## 如何删除自动化规则
 
 要删除一个**自动化**规则，请点击垃圾桶图标。
 
-![Delete automation rules](../images/Automations/automation_rule_delete.png)
+![删除自动化规则](../images/Automations/automation_rule_delete.png)
 
 ## 自动化示例
 
-以下是**自动化**的示例。 Further discussion on **Automations** and how users have individualised their **Automation** can be found in Facebook discussions groups or on Discord. 下面的示例不应在用户未充分理解**自动化**将如何工作的情况下复制。
+以下是**自动化**的示例。关于**自动化**以及用户如何个性化设置其**自动化**的更多讨论，可以在 Facebook 讨论群组或 Discord 上找到。下面的示例不应在用户未充分理解**自动化**将如何工作的情况下复制。
 
 (automations-low-glucose-temp-target)=
 ### 低血糖临时目标
 
-This **Automation** triggers an automatic **Temp Target** when **BG** falls below a certain threshold — here, when glucose is less than 70 mg/dL, a target of 110 mg/dL is started for 30 minutes:
+这个**自动化**会在**血糖**低于某个阈值时自动触发一个**临时目标**——在这里，当血糖低于 70 mg/dL 时，启动一个 110 mg/dL、持续 30 分钟的目标：
 
-![Example: low glucose rule](../images/Automations/automation_example_low_glucose_rule.png)
+![示例：低血糖规则](../images/Automations/automation_example_low_glucose_rule.png)
 
 ### 午餐时间临时目标（带“位置”）
 
-![Example: lunch rule](../images/Automations/automation_example_lunch_rule.png)
+![示例：午餐规则](../images/Automations/automation_example_lunch_rule.png)
 
 此**自动化**为在工作日中午左右吃午餐的用户创建，但仅在用户位于设定“位置”时才触发。因此，如果用户某天不在单位，这个**自动化**就不会激活。
 
@@ -320,7 +320,7 @@ This **Automation** triggers an automatic **Temp Target** when **BG** falls belo
 
 位置“触发器”有一个名称、一个位置（点击**从地图中选**，或使用您当前的位置）和一个以米为单位的半径，当您在该区域内（或区域外）时触发：
 
-![Example: lunch rule with location condition](../images/Automations/automation_example_lunch_location_condition.png)
+![示例：带有位置条件的午餐规则](../images/Automations/automation_example_lunch_location_condition.png)
 
 由于“和”连接，**自动化**仅在“选定时间”且用户在选定位置时才发生。
 
@@ -330,11 +330,11 @@ This **Automation** triggers an automatic **Temp Target** when **BG** falls belo
 
 在某个特定 Wi-Fi 网络范围内触发**自动化**时，使用 Wi-Fi SSID 是一个好选择（与 GPS 相比）：它相当精确，更省电，并且可以在 GPS 和其他定位服务可能无法使用的室内空间中工作。
 
-Here is another example of setting up a **Temp Target** for work days only before breakfast (1).
+下面是另一个示例：仅在工作日早餐前设置**临时目标**（1）。
 
 
-The **Automation** will trigger at 05:30am only on Monday-Friday (2)  
-and while being connected to a home Wi-Fi network (3).
+该**自动化**只会在周一至周五（2）的上午 05:30 触发  
+并且需要连接到家中的 Wi-Fi 网络（3）。
 
 
 然后它会设置一个 75 mg/dL、持续 30 分钟的**临时目标**（4）。加入位置条件的好处之一是，例如当用户外出度假时，它就不会触发。
@@ -350,7 +350,7 @@ and while being connected to a home Wi-Fi network (3).
 1) 在主“AND”（而且）条件下（必须同时满足两个条件才会触发） 1) 重复的时间 = 周一、周二、周三、周四、周五 上午 5:30  
 1) Wi-Fi SSID = My_Home_WiFi_Name
 
-![Example: WiFi condition](../images/Automations/automation_example_wifi_condition.png)
+![示例：Wi-Fi 条件](../images/Automations/automation_example_wifi_condition.png)
 
 (automating-preference-settings-export)=
 
@@ -395,7 +395,7 @@ and while being connected to a home Wi-Fi network (3).
 
 请检查**自动化**名称左侧的复选框是否已“勾选”，以确保该规则已激活：
 
-![Automation rules switched on and off](../images/Automations/automation_rule_activated_deactivated.png)
+![开启和关闭的自动化规则](../images/Automations/automation_rule_activated_deactivated.png)
 
 * 问题：__我的自动化触发顺序不正确。__
 
