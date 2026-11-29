@@ -51,7 +51,7 @@ AAPS는 OpenAPS와 같은 핵심 알고리즘과 기능을 사용합니다. 알�
 
 ### 다음은 보라색 예측선의 예와 각 예측선이 어떻게 다를 수 있는지 보여 줍니다:
 
-![Purple prediction line examples](../images/Prediction_lines.jpg)
+![보라색 예측선 예시](../images/Prediction_lines.jpg)
 
 (clinicianguide-dosing-scenarios)=
 
