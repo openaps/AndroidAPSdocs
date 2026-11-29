@@ -1,104 +1,104 @@
-# How to translate strings for the AAPS app or the documentation
+# Sovelluksen ja dokumentaation kääntäminen
 
-* For the strings used in the app go to <https://crowdin.com/project/androidaps> and login using your GitHub account
-* For the documentation please visit <https://crowdin.com/project/androidapsdocs> and login using your GitHub account
+* Sovelluksen merkkijonoja varten mene osoitteeseen <https://crowdin.com/project/androidaps> ja kirjaudu sisään GitHub-tililläsi
+* Dokumentaation käännöksiä varten mene osoitteeseen <https://crowdin.com/project/androidapsdocs> ja kirjaudu sisään GitHub-tililläsi
 
-* Send a join request to the docs team. To do so click on the flag of the desired language and then the button "Join" on the top right corner of the next page. Please specify language, give some information about you and your AAPS experience and if you want to be a translator or proofreader (only people skilled in translating + advanced AAPS users).
+* Lähetä liittymispyyntö dokumentaatiotiimille. Napsauta halutun kielen lippua ja sitten seuraavan sivun oikeassa yläkulmassa olevaa ”Join”-painiketta. Kerro kieli, kerro hieman itsestäsi ja AAPS-kokemuksestasi ja haluatko kääntäjäksi vai oikolukijaksi (vain kokeneet kääntäjät ja edistyneet AAPS:n käyttäjät).
 
-```{admonition} Time for Approval :class: note
+```{admonition} Hyväksymiseen kuluva aika :class: note
 
-The approval is a manual step. As non profit organization we don't provide SLAs but in general the approval will be done in < 1 day. If not please contact the Doc team via Facebook or Discord.
+Hyväksyntä tehdään käsin. Olemme voittoa tavoittelematon organisaatio, joten emme lupaa palvelutasoa (SLA), mutta yleensä hyväksyntä tehdään alle 1 päivässä. Jos näin ei käy, ota yhteyttä dokumentaatiotiimiin Facebookissa tai Discordissa.
 
-    <br />* When we approve you, click the flag
-       ![When we approve you, click the flag](../images/translation_flags.png)
+    <br />* Kun olemme hyväksyneet sinut, napsauta lippua
+       ![Kun olemme hyväksyneet sinut, napsauta lippua](../images/translation_flags.png)
     
-    ## Translation of the app
+    ## Sovelluksen kääntäminen
     
     (translations-translate-strings-for-AAPS-app)=
-    ### Translate strings for AAPS app
+    ### AAPS-sovelluksen merkkijonojen kääntäminen
     
-    * If you have no preference for strings you translate just select the "Translate All" button to start. It will show you the strings which need translation.
+    * Jos sinulla ei ole toivetta käännettävistä merkkijonoista, aloita valitsemalla ”Translate All” -painike. Se näyttää merkkijonot, jotka on vielä käännettävä.
     
-       ![Click translate all](../images/translations-click-translate-all.png)
+       ![Napsauta Translate All](../images/translations-click-translate-all.png)
     
-    * If you want to translate an individual file please search for the file via search dialog or tree structure and click on the filename to start the translation work on strings in that file.
+    * Jos haluat kääntää yksittäisen tiedoston, etsi tiedosto hakuikkunasta tai puurakenteesta ja aloita kyseisen tiedoston merkkijonojen kääntäminen napsauttamalla tiedoston nimeä.
     
-       ![Click strings.xml](../images/translations-click-strings.png)
+       ![Napsauta strings.xml](../images/translations-click-strings.png)
     
-    * Translate sentences on left side by adding new translated text or use & edit suggestion 
+    * Käännä vasemmalla puolella olevat lauseet kirjoittamalla uusi käännös tai käytä ehdotusta ja muokkaa sitä
     
-       ![Translation app](../images/translations-translate.png)
-    
-    
-    ### Proofread strings for AAPS app
-    
-    * Proofreaders start by selecting "Proofread" when starting from the language home screen.
-    
-       ![Proofreading mode app](../images/translations-proofreading-mode.png) 
+       ![Sovelluksen kääntäminen](../images/translations-translate.png)
     
     
-      and approve translated texts 
+    ### AAPS-sovelluksen merkkijonojen oikoluku
     
-       ![approve text](../images/translations-proofreading.png)
+    * Oikolukijat aloittavat valitsemalla kielen aloitusnäytössä ”Proofread”.
     
-    When a proofreader approves a translation it will be added to the next version of AAPS.
+       ![Sovelluksen oikolukutila](../images/translations-proofreading-mode.png)
+    
+    
+      ja hyväksyvät käännetyt tekstit
+    
+       ![tekstin hyväksyminen](../images/translations-proofreading.png)
+    
+    Kun oikolukija hyväksyy käännöksen, se tulee mukaan AAPS:n seuraavaan versioon.
     
     (translations-translation-of-the-documentation)=
-    ## Translation of the documentation
+    ## Dokumentaation kääntäminen
     
-    * Click the name of the docs page you want to translate
+    * Napsauta sen dokumentaatiosivun nimeä, jonka haluat kääntää
     
-    ![Click docs page](../images/translation_WikiPage.png)
+    ![Napsauta dokumentaatiosivua](../images/translation_WikiPage.png)
     
     
-    * Translate sentences by sentence
+    * Käännä lause kerrallaan
     
-        1. The yellow text is the text you are working at the moment.
+        1. Keltainen teksti on teksti, jonka parissa työskentelet juuri nyt.
     
-        1. The green text is already translated. You don't need to do this again.
+        1. Vihreä teksti on jo käännetty. Sitä ei tarvitse kääntää uudelleen.
     
-        1. The red text is the remaining text which have to be translated.
+        1. Punainen teksti on jäljellä oleva teksti, joka on vielä käännettävä.
     
-        1. This is the source text you are working on at the moment
+        1. Tämä on lähdeteksti, jonka parissa työskentelet juuri nyt
     
-        1. This is the translation you are preparing. You can copy the text from above or select one of the suggestions below.
+        1. Tämä on käännös, jota olet tekemässä. Voit kopioida tekstin yläpuolelta tai valita jonkin alla olevista ehdotuksista.
     
-        1. These are the suggestions for a translation. Especially you can see how much Crowdin rates this as a fit, or whether it was already translated in the past and only came back because the text was moved, not changed.
-        1. Press the "save" button to save a proposal for the translation. It will then be passed to a proofreader for final check.
+        1. Nämä ovat käännösehdotuksia. Näet erityisesti, kuinka hyvin Crowdin arvioi ehdotuksen sopivan, tai onko teksti käännetty jo aiemmin ja palannut vain siksi, että sitä siirrettiin eikä muutettu.
+        1. Tallenna käännösehdotus painamalla ”Save”-painiketta. Sen jälkeen käännös siirtyy oikolukijalle lopullista tarkistusta varten.
     
-    ![Translation docs](../images/translation_WikiTranslate.png)
+    ![Dokumentaation kääntäminen](../images/translation_WikiTranslate.png)
     
-    * A translated page will not be published in docs before 
+    * Käännetty sivu julkaistaan dokumentaatiossa vasta, kun
     
-        1. the translation is proofread
+        1. käännös on oikoluettu
     
-        1. the sync run between Crowdin and Github finished (once an hour) which creates a PR for GitHub.
+        1. Crowdinin ja GitHubin välinen synkronointi (kerran tunnissa) on valmis ja on luonut PR:n GitHubiin.
     
-        1. the PR in Github was approved.
+        1. GitHubin PR on hyväksytty.
     
-    In general this needs 1 - 3 days but might during holiday take a little bit longer.
+    Yleensä tähän kuluu 1–3 päivää, mutta lomien aikana se voi kestää hieman kauemmin.
     
-    ### Translating links
+    ### Linkkien kääntäminen
     
-    ```{admonition} Links are not translated anymore
+    ```{admonition} Linkkejä ei enää käännetä
     :class: note
     
-    Links are not translated anymore. In the past we had a topic here but this is gone as through migration to Markdown and the myst_parser we explicitly create labels in the english text and propagate these labels under the hood to the languages.
+    Linkkejä ei enää käännetä. Aiemmin tässä oli oma aiheensa, mutta sitä ei enää tarvita: siirryttäessä Markdowniin ja myst_parseriin luomme englanninkieliseen tekstiin nimenomaiset tunnisteet (labels), ja ne siirtyvät automaattisesti muihin kieliin.
     
     
 
-You are translating the text which represents the link. Please be careful **not** to remove the link, which is represented by a pair of `<0></0>` tags (or other numbers, if there are more links in one paragraph).
+Käännät tekstiä, joka esittää linkkiä. Varo **poistamasta** linkkiä, jota merkitään tagiparilla `<0></0>` (tai muilla numeroilla, jos kappaleessa on useampia linkkejä).
 
-It's the proofreaders job to have a special look on this!
+Oikolukijoiden tehtävä on tarkistaa tämä erityisen huolellisesti!
 
-### Proofreading
+### Oikoluku
 
-* Proofreaders have to switch to Proofreading mode
+* Oikolukijoiden on vaihdettava oikolukutilaan (Proofreading)
     
-    ![Proofreading mode docs](../images/translation_WikiProofreadingmode.png)
+    ![Dokumentaation oikolukutila](../images/translation_WikiProofreadingmode.png)
     
-    and approve translated texts
+    ja hyväksyttävä käännetyt tekstit
     
-    ![approve text](../images/translations-proofreading.png)
+    ![tekstin hyväksyminen](../images/translations-proofreading.png)
 
-* When a proofreader approves a translation it will be added to the next docs build which happens in no fixed schedule on demand but around once a week except during holidays. To speed up the process you can inform docs team about new translations.
+* Kun oikolukija hyväksyy käännöksen, se tulee mukaan seuraavaan dokumentaation rakentamiseen. Dokumentaatiota ei rakenneta kiinteän aikataulun mukaan vaan tarpeen mukaan, yleensä noin kerran viikossa lomia lukuun ottamatta. Voit nopeuttaa prosessia kertomalla dokumentaatiotiimille uusista käännöksistä.
