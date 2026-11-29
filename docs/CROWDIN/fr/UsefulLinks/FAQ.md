@@ -74,7 +74,7 @@ Vous devez avoir avec vous le même équipement d'urgence que toute autre person
   * l'[apk](../SettingUpAaps/BuildingAaps.md) actuel d'AAPS et des autres applications que vous utilisez (par ex. xDrip, Juggluco, BYODA).
   * votre fichier keystore (créé lors de la compilation de l'apk) et son mot de passe,
   * vos derniers fichiers d'export des paramètres d'AAPS et de vos autres applications,
-  * votre mot de passe principal **AAPS** : sans lui, vous ne pouvez pas importer le fichier de paramètres. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * votre mot de passe principal **AAPS** : sans lui, vous ne pouvez pas importer le fichier de paramètres. Si vous l'avez oublié, voir [Comment réinitialiser le mot de passe principal ?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -175,7 +175,7 @@ Vous auriez donc plus de glucides actifs, mais en même temps la boucle les comp
 
 Lors de la boucle, vous devriez essayer ces étapes :
 
-* Make a [profile switch](#ProfileSwitch-change-percentage) below 100%: tap the profile name on the main screen, tap the round **▶** button, then set **Percentage** and **Duration**.
+* Faites un [changement de profil](#ProfileSwitch-change-percentage) en dessous de 100 % : appuyez sur le nom du profil sur l'écran principal, appuyez sur le bouton rond **▶**, puis réglez le **Pourcentage** et la **Durée**.
 * Réglez une [cible temporaire d'activité](#TempTargets-activity-temp-target) au-dessus de votre cible habituelle. Avec un pourcentage inférieur à 100 % et une durée, le même écran **Activer** propose un interrupteur **Cible Temp / Activité** qui lance les deux en même temps.
 * Si vous utilisez les SMB, vérifiez que [« Activer les SMB avec Cibles Temp hautes »](#Open-APS-features-enable-smb-with-high-temp-targets) et [« Activer en permanence les SMB »](#Open-APS-features-enable-smb-always) sont désactivés.
 
@@ -194,7 +194,7 @@ Vous pouvez retirer la pompe pour être « libre », mais vous devez l'indique
 La consommation d'alcool est dangereuse en mode boucle fermée, car l'algorithme ne peut pas prévoir correctement l'effet de l'alcool sur la glycémie. Vous devez trouver votre propre méthode pour gérer cela avec les fonctions suivantes d'AAPS :
 
 * désactivation de la boucle fermée et traitement du diabète manuellement ou
-* setting high temp targets and deactivating UAM to avoid the loop increasing IOB due to an unannounced meal or
+* régler des cibles temporaires hautes et désactiver les RNS pour éviter que la boucle augmente l'IA à cause d'un repas non signalé, ou
 * faire un [changement de profil](#ProfileSwitch-change-percentage) nettement inférieur à 100 % 
 
 Le modèle de [scénario](#scenes) *Alcool* est un point de départ que vous pouvez adapter à votre propre méthode.
@@ -294,7 +294,7 @@ Si vous avez oublié votre mot de passe principal, vous pouvez le réinitialiser
 1. Créez un fichier vide nommé `PasswordReset` (sans extension de fichier) dans le sous-dossier `extra` de votre répertoire AAPS (en général `AAPS/extra`).
 2. Redémarrez **AAPS**. Votre pompe doit être connectée : **AAPS** affiche « En attente de la pompe… » et doit lire le numéro de série de la pompe dans les 30 secondes.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  Pour redémarrer, quittez **AAPS** avec **menu** (☰) > **Quitter**, puis ouvrez-le de nouveau. **AAPS** ne cherche le fichier que quand il démarre complètement. Fermer l'écran ou balayer l'application pour la fermer ne suffit pas, car **AAPS** continue de fonctionner en arrière-plan. Si « En attente de la pompe… » ne s'affiche pas, utilisez **Forcer l'arrêt** dans les **Infos sur l'appli** Android d'**AAPS**, ou redémarrez votre téléphone. Réinstaller votre apk **AAPS** actuel par-dessus l'application installée fonctionne aussi : cela garde vos paramètres.
 
 3. **AAPS** affiche « Mot de passe défini ! » : votre mot de passe principal est maintenant le **numéro de série de la pompe**. Le fichier `PasswordReset` est supprimé automatiquement.
 
@@ -367,7 +367,7 @@ Vous pouvez aussi changer le moment où l'alerte est déclenchée : appuyez sur
 
 #### Mon Link/ma pompe/mon pod ne répond pas (RL/OL/EmaLink…)
 
-With some phones, there are Bluetooth disconnects from the Links (RL/OL/EmaLink).
+Avec certains téléphones, il y a des déconnexions Bluetooth avec les Links (RL/OL/EmaLink).
 
 Parfois, les Links ne répondent plus (AAPS indique qu'ils sont connectés, mais les Links ne peuvent pas joindre ou commander la pompe).
 
@@ -423,5 +423,5 @@ L'état du Pod est inclus dans les paramètres exportés : un Pod actif peut do
 
 Lisez d'abord ces sections :
 
-* [Export and import settings](#omnipod-dash-export-import) on the Omnipod DASH page, and [Tubeless pumps](#ExportImportSettings-tubeless-pumps): on the new phone, tick **Also replace pump settings** and use a file exported while wearing your current Pod,
+* [Exporter et importer les paramètres](#omnipod-dash-export-import) sur la page Omnipod DASH, et [Pompes sans tubulure](#ExportImportSettings-tubeless-pumps) : sur le nouveau téléphone, cochez **Remplacer aussi les paramètres de pompe** et utilisez un fichier exporté pendant que vous portez votre Pod actuel,
 * [Jeter un pod](#omnipod-dash-discard-pod), pour retirer ensuite le Pod de l'ancien téléphone. Gardez l'ancien téléphone en mode avion jusqu'à ce que le Pod soit jeté, pour que les deux téléphones ne communiquent jamais avec le Pod en même temps.
