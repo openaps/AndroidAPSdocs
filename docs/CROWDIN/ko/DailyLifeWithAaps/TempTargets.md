@@ -96,11 +96,11 @@ AAPS는 1시간 동안 160 mg/dL 또는 8.9 mmol/L에 도달하려고 합니다
 
     <br />### 임시 목표 활성화
     
-    원하는 프리셋으로 밀어 이동하고(그 값이 편집기에 불러와집니다), 필요하면 편집기에서 **목표**/**기간**을 조정한 다음 **▶ 활성화**를 탭하십시오. A confirmation shows the exact target, duration and reason before anything starts:
+    원하는 프리셋으로 밀어 이동하고(그 값이 편집기에 불러와집니다), 필요하면 편집기에서 **목표**/**기간**을 조정한 다음 **▶ 활성화**를 탭하십시오. 무엇이든 시작되기 전에 확인 화면에 정확한 목표, 기간, 이유가 표시됩니다:
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![활성화 확인](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    확인하면 임시 목표가 바로(또는 선택한 **활성화** 시간에) 시작되고 설정한 **기간** 동안 실행됩니다.
     
     ```{admonition} 숫자를 바꾸는 것은 이번 한 번만 적용됩니다 — 프리셋은 바뀌지 않습니다
     :class: important
