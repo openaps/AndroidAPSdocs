@@ -1,7 +1,7 @@
 (food)=
-# Food (your food database)
+# Ruokatietokanta
 
-**Ruoka**-tietokanta on henkilökohtainen luettelosi tallennetuista ruoista. Each entry stores a food's **carbs** (and, optionally, its fat, protein, energy and a category), so you can keep the things you eat often in one place and start a bolus from a saved food with its carbs already filled in.
+**Ruoka**-tietokanta on henkilökohtainen luettelosi tallennetuista ruoista. Jokaiseen merkintään tallennetaan ruoan **hiilihydraatit** (ja halutessasi sen rasva, proteiini, energia ja luokka). Näin voit pitää usein syömäsi ruoat yhdessä paikassa ja aloittaa boluksen tallennetusta ruoasta niin, että sen hiilihydraatit on jo täytetty valmiiksi.
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,34 +10,34 @@
 
 ---
 
-## Opening the food database
+## Ruokatietokannan avaaminen
 
-Avaa **Hallinta**-näkymä (alareunan navigointi) ja valitse **Ruoka** (*“Hallitse ruokatietokannan merkintöjä”*). In **AAPS** v4 Food is **no longer a plugin** — there is nothing to enable; it is a standalone screen reached from the [Manage sheet](#v4changes-manage).
+Avaa **Hallinta**-näkymä (alareunan navigointi) ja valitse **Ruoka** (*“Hallitse ruokatietokannan merkintöjä”*). **AAPS** v4:ssä Ruoka **ei ole enää lisäosa** — mitään ei tarvitse ottaa käyttöön. Se on erillinen näkymä, johon pääset [Hallinta-paneelista](#v4changes-manage).
 
 ---
 
-## The food list
+## Ruokaluettelo
 
-Your foods are shown as a scrollable list. Each row shows the food's **name**, its **portion / unit / category**, and its **carbs**:
+Ruokasi näytetään vieritettävänä luettelona. Jokaisella rivillä näkyy ruoan **nimi**, sen **annos / yksikkö / luokka** ja sen **hiilihydraatit**:
 
-![The food database list, with search and the add button](../images/v4/Food/food_list.png)
+![Ruokatietokannan luettelo, haku ja lisäyspainike](../images/v4/Food/food_list.png)
 
-- **🔍 Search** (top) — filter the list by **name** (case-insensitive).
-- **Category filter** — chips let you narrow the list to a **category**; once a category is picked, **subcategory** chips appear for it. (Tap a selected chip again to clear it.)
-- **➕** (bottom-right) — add a new food (see below).
-- Tap a row to **edit** that food.
+- **🔍 Hae** (ylhäällä) — suodata luetteloa **nimen** mukaan (isot ja pienet kirjaimet eivät vaikuta).
+- **Luokkasuodatin** — valintanappien (chips) avulla voit rajata luettelon yhteen **luokkaan**. Kun luokka on valittu, sille tulee näkyviin **alaluokkien** valintanapit. (Poista valinta napauttamalla valittua valintanappia uudelleen.)
+- **➕** (oikeassa alakulmassa) — lisää uusi ruoka (katso alla).
+- Napauta riviä **muokataksesi** ruokaa.
 
 Jos luettelossa (tai nykyisessä suodatuksessa) ei ole merkintöjä, näkymässä lukee **Ei tietoja**.
 
 ---
 
-## Adding and editing a food
+## Ruoan lisääminen ja muokkaaminen
 
-Tap **➕** to add, or tap an existing row to edit. Editori avautuu alhaalta nousevana paneelina (**Lisää ruoka** / **Muokkaa ruokaa**):
+Lisää ruoka napauttamalla **➕**, tai muokkaa ruokaa napauttamalla olemassa olevaa riviä. Editori avautuu alhaalta nousevana paneelina (**Lisää ruoka** / **Muokkaa ruokaa**):
 
-![The food editor — name, category, portion, carbs and macros](../images/v4/Food/food_editor.png)
+![Ruokaeditori — nimi, luokka, annos, hiilihydraatit ja ravintoarvot](../images/v4/Food/food_editor.png)
 
-The fields are:
+Kentät ovat:
 
 - **Nimi** — pakollinen (et voi tallentaa ilman sitä).
 - **Luokka** ja **Alaluokka** — valinnaisia, käytetään ruokien ryhmittelyyn ja suodattamiseen.
@@ -54,34 +54,34 @@ Kun poistat ruoan, näkyviin tulee **“Ruoka poistettu”** -ilmoitus ja **Kumo
 
 ---
 
-## Using a food for a bolus
+## Ruoan käyttäminen bolukseen
 
-Each food row has a **calculator** button. Tapping it opens the **bolus wizard** with that food's **carbs** already filled in and the food's **name** added as the treatment note — so you confirm and deliver without re-typing the carbs.
+Jokaisella ruokarivillä on **laskuri**-painike. Kun napautat sitä, **boluslaskuri** avautuu niin, että ruoan **hiilihydraatit** on jo täytetty ja ruoan **nimi** on lisätty hoidon muistiinpanoksi. Voit siis vahvistaa ja annostella kirjoittamatta hiilihydraatteja uudelleen.
 
 ```{admonition} The carbs value is used as-is
 :class: note
-The food's stored **carbs** number is passed straight to the wizard — **AAPS** does not multiply it by the portion or by how much you ate. If you have a different amount, adjust the carbs in the wizard before confirming. (Boluslaskurissa tai Hiilihydraatit-valintaikkunassa ei ole ruoan valintaa *sisällä*; aloitat tässä ruokariviltä.)
+Ruoalle tallennettu **hiilihydraattimäärä** siirtyy suoraan boluslaskuriin — **AAPS** ei kerro sitä annoksella eikä sillä, kuinka paljon söit. Jos määrä on eri, korjaa hiilihydraatit boluslaskurissa ennen vahvistamista. (Boluslaskurissa tai Hiilihydraatit-valintaikkunassa ei ole ruoan valintaa *sisällä*; aloitat tässä ruokariviltä.)
 ```
 
 ---
 
-## Where foods come from (Nightscout sync)
+## Mistä ruoat tulevat (Nightscout-synkronointi)
 
-The food database is shared through **Nightscout**, but **in one direction only**:
+Ruokatietokanta jaetaan **Nightscoutin** kautta, mutta **vain yhteen suuntaan**:
 
-- **Download:** **AAPS** **reads** foods from your Nightscout site's **food database** and keeps the local list in sync with it. This runs as part of NSClient syncing, so a paired **client/follower** ends up with the same foods too.
-- **Upload:** **AAPS** does **not** push foods **to** Nightscout — NSClient does not support uploading food entries. Foods you create or edit **inside AAPS** therefore stay **on that device** and are not propagated to Nightscout or to your other devices.
+- **Lataus:** **AAPS** **lukee** ruoat Nightscout-sivustosi **ruokatietokannasta** ja pitää paikallisen luettelon synkronoituna sen kanssa. Tämä tapahtuu osana NSClient-synkronointia, joten myös yhdistetyllä **client- tai seuraajalaitteella** on lopulta samat ruoat.
+- **Lähetys:** **AAPS** **ei** lähetä ruokia **Nightscoutiin** — NSClient ei tue ruokamerkintöjen lähettämistä. Ruoat, jotka luot tai joita muokkaat **AAPS:ssä**, jäävät siksi **siihen laitteeseen**, eivätkä ne siirry Nightscoutiin tai muihin laitteisiisi.
 
 ```{admonition} Maintain your shared list in Nightscout
 :class: important
-Because food is **download-only**, the way to share one food list across your phone, your follower/[client](../RemoteFeatures/ClientMasterControl.md) and the rest of your setup is to maintain it in **Nightscout** (its built-in food editor). **AAPS** will pull those entries down. A food added only in **AAPS** is local to that device — and stays put: a download matches Nightscout entries by their Nightscout ID, so it adds and updates those but never overwrites or removes a food you created locally (a food is only removed when its Nightscout copy is deleted in Nightscout).
+Koska ruoat vain **ladataan**, saman ruokaluettelon voi jakaa puhelimen, seuraaja- tai [client](../RemoteFeatures/ClientMasterControl.md)-laitteen ja muun järjestelmäsi kesken ylläpitämällä sitä **Nightscoutissa** (sen sisäänrakennetulla ruokaeditorilla). **AAPS** hakee nämä merkinnät itselleen. Pelkästään **AAPS:ssä** lisätty ruoka on vain siinä laitteessa — ja se myös säilyy: lataus tunnistaa Nightscout-merkinnät niiden Nightscout-tunnisteen perusteella, joten se lisää ja päivittää niitä, mutta ei koskaan korvaa tai poista paikallisesti luomaasi ruokaa (ruoka poistetaan vain, kun sen Nightscout-kopio poistetaan Nightscoutissa).
 
-Note that the food database is **not** part of the master ↔ client signed control channel either — it travels purely as Nightscout data.
+Huomaa, että ruokatietokanta **ei** myöskään kulje master ↔ client -ohjauksen allekirjoitetun ohjauskanavan kautta — se siirtyy pelkästään Nightscout-tietona.
 ```
 
 ---
 
-## Not on the watch
+## Ei kellossa
 
 Ruokatietokanta on **puhelimen** ominaisuus — **Wear OS -kellossa** ei ole ruokaselainta, ruutua eikä valikkoa.
 
