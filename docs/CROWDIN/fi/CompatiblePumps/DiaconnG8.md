@@ -5,14 +5,14 @@
 :local: true
 ```
 
-## Pump capabilities with AAPS
+## Pumpun ominaisuudet AAPS:n kanssa
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* DST and timezone changes must be handled manually.
+* Viestii **AAPS**:n kanssa puhelimen oman Bluetoothin kautta, ilman erillistä viestintälaitetta.
+* Kesäajan ja aikavyöhykkeen muutokset on hoidettava käsin.
 
-## Insulin Pump Bluetooth Pairing
+## Insuliinipumpun yhdistäminen pariksi Bluetoothilla
 
-- Tap the **menu** (☰) in the top-left corner.
+- Napauta vasemman yläkulman **valikkoa** (☰).
 
 ![Valikko, jossa on Kokoonpano-kohta](../images/v4/Configuration/configuration_menu.png)
 
@@ -26,116 +26,116 @@ Kun se on valittu, **Diaconn G8** -kortissa näkyy kaksi painiketta, **Asetukset
 
 **Asetukset** avaa Diaconn G8 -ajurin asetukset (katso alla [Diaconn G8 -insuliinipumpun asetukset](#diaconn-g8-insulin-pump-option-setting)).
 
-**Avaa lisäosa** (tai **Hallinta** > **Pumppu**) avaa Diaconn G8:n pumppunäkymän. Before a pump is paired it looks like this:
+**Avaa lisäosa** (tai **Hallinta** > **Pumppu**) avaa Diaconn G8:n pumppunäkymän. Ennen kuin pumppu on yhdistetty pariksi, näkymä näyttää tältä:
 
-![Diaconn G8 pump screen before pairing](../images/v4/Pumps/diaconn_g8_pump_screen.png)
+![Diaconn G8:n pumppunäkymä ennen pariksi yhdistämistä](../images/v4/Pumps/diaconn_g8_pump_screen.png)
 
-![image](../images/DiaconnG8/DiaconnG8_04.jpg)
+![kuva](../images/DiaconnG8/DiaconnG8_04.jpg)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä yhdistäminen aloitetaan pumppunäkymän **Yhdistä pariksi** -painikkeesta; **Valittu pumppu** -asetusta ei ole.
+Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä yhdistäminen aloitetaan pumppunäkymän **Yhdistä pariksi** -painikkeesta; **Valittu pumppu** -asetusta ei ole.
 ```
 
 - Napauta pumppunäkymässä **Yhdistä pariksi**. **Diaconn-pumpun pariksi yhdistäminen** -näkymä avautuu, ja **AAPS** hakee lähellä olevia pumppuja.
-- Tap your insulin pump's model number once it appears in the list (for example **DIACONN-65010**).
+- Napauta insuliinipumppusi mallinumeroa, kun se näkyy luettelossa (esimerkiksi **DIACONN-65010**).
 
 ![Diaconn-pumpun pariksi yhdistäminen -näkymä hakee pumppuja](../images/DiaconnG8/DiaconnG8_05.png)
 
-- There are two options to check your model number:
+- Voit tarkistaa mallinumeron kahdella tavalla:
 
-1. The last 5 digits of the SN number on the back of the pump.
-2. Click on O button > Information > BLE > Last 5 digits.
+1. Pumpun takana olevan sarjanumeron (SN) viisi viimeistä numeroa.
+2. Paina O-painiketta > Information > BLE > viisi viimeistä numeroa.
 
-![image](../images/DiaconnG8/DiaconnG8_06.jpg)
+![kuva](../images/DiaconnG8/DiaconnG8_06.jpg)
 
-- Once you select your pump, a window appears asking for a PIN code. Enter the PIN number displayed on your pump to complete the connection.
+- Kun valitset pumpun, näkyviin tulee ikkuna, joka pyytää PIN-koodia. Viimeistele yhteys syöttämällä pumpun näytössä näkyvä PIN-koodi.
 
- ![image](../images/DiaconnG8/DiaconnG8_07.jpg)
+ ![kuva](../images/DiaconnG8/DiaconnG8_07.jpg)
 
 - Kun näkyviin tulee **Pariksi yhdistäminen onnistui!**, palaa pumppunäkymään napauttamalla **OK**.
 
-## Pump status check and log synchronization
+## Pumpun tilan tarkistus ja lokien synkronointi
 
-- Kun pumppu on yhdistetty, avaa pumppunäkymä (**Hallinta** > **Pumppu**). It shows the pump status (battery, reservoir, last connection, last bolus, basal rate and more).
+- Kun pumppu on yhdistetty, avaa pumppunäkymä (**Hallinta** > **Pumppu**). Siinä näkyy pumpun tila (paristo, säiliö, viimeisin yhteys, viimeisin bolus, basaalitaso ja muuta).
 - Napauttamalla **Päivitä** muodostat yhteyden pumppuun, päivität tilan ja synkronoit lokit.
 - Napauttamalla **Pumpun historia** näet pumpulta luetut historiatiedot.
 
-![image](../images/DiaconnG8/DiaconnG8_08.jpg)
+![kuva](../images/DiaconnG8/DiaconnG8_08.jpg)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä pumpun tila näkyy pumppunäkymässä (**Hallinta** > **Pumppu**), ja se synkronoidaan **Päivitä**-painikkeella.
+Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä pumpun tila näkyy pumppunäkymässä (**Hallinta** > **Pumppu**), ja se synkronoidaan **Päivitä**-painikkeella.
 ```
 
 (diaconn-g8-bluetooth-troubleshooting)=
 
-## Bluetooth Troubleshooting
+## Bluetooth-vianmääritys
 
-**What to do in the case of an unstable Bluetooth connection with the pump.**
+**Mitä tehdä, jos Bluetooth-yhteys pumppuun on epävakaa.**
 
-### Method 1) Restart AAPS, then check the pump again
+### Tapa 1) Käynnistä AAPS uudelleen ja tarkista sitten pumppu uudelleen
 
-- Tap the **menu** (☰) in the top-left corner.
+- Napauta vasemman yläkulman **valikkoa** (☰).
 - Napauta valikon alaosassa **Poistu**.
 
-![The menu with the Exit entry at the bottom](../images/v4/Configuration/configuration_menu.png)
+![Valikko, jonka alaosassa on Poistu-kohta](../images/v4/Configuration/configuration_menu.png)
 
-- Start **AAPS** again and check the connection to the pump.
+- Käynnistä **AAPS** uudelleen ja tarkista yhteys pumppuun.
 
-### Method 2) If the first method doesn't work, disconnect Bluetooth and then reconnect.
+### Tapa 2) Jos ensimmäinen tapa ei auta, katkaise Bluetooth-yhteys ja muodosta se uudelleen.
 
-- Press and hold the Bluetooth button at the top for about 3 seconds.
+- Pidä yläosan Bluetooth-painiketta painettuna noin 3 sekuntia.
 
-![image](../images/DiaconnG8/DiaconnG8_11.jpg)
+![kuva](../images/DiaconnG8/DiaconnG8_11.jpg)
 
-- Click on the Setting button on the paired Diaconn G8 Insulin pump.
+- Napauta pariksi yhdistetyn Diaconn G8 -insuliinipumpun kohdalla Setting-painiketta.
 
-![image](../images/DiaconnG8/DiaconnG8_12.jpg)
+![kuva](../images/DiaconnG8/DiaconnG8_12.jpg)
 
 - Pura pariliitos.
 
-![image](../images/DiaconnG8/DiaconnG8_13.jpg)
+![kuva](../images/DiaconnG8/DiaconnG8_13.jpg)
 
 - Avaa **AAPS**:ssä pumppunäkymä (**Hallinta** > **Pumppu**), napauta **Pura pariliitos** ja vahvista **Nollataanko pariliitoksen tiedot?**.
-- Repeat the Bluetooth pairing process for the pump (see above).
+- Toista pumpun yhdistäminen pariksi Bluetoothilla (katso yllä).
 
-## Further Information
+## Lisätietoja
 
 (diaconn-g8-insulin-pump-option-setting)=
 
-### Diaconn G8 Insulin pump option setting
+### Diaconn G8 -insuliinipumpun asetukset
 
 - **Kokoonpano** > **Pumppu** > **Diaconn G8** > **Asetukset**
 - Tai napauta pumppunäkymässä (**Hallinta** > **Pumppu**) oikean yläkulman asetuskuvaketta (ratas).
 
-![Diaconn G8 driver settings](../images/v4/Pumps/diaconn_g8_settings.png)
+![Diaconn G8 -ajurin asetukset](../images/v4/Pumps/diaconn_g8_settings.png)
 
 - **Bolusnopeus** määrittää, kuinka nopeasti pumppu antaa boluksen.
 - Jos **Kirjaa säiliön vaihto** -asetus on käytössä, tiedot lähetetään automaattisesti careportaliin, kun pumpussa tapahtuu ”Insulin Change” -tapahtuma.
 - Jos **Kirjaa neulan vaihto** -asetus on käytössä, tiedot lähetetään automaattisesti careportaliin, kun pumpussa tapahtuu ”Site Change” -tapahtuma.
 - Jos **Kirjaa letkun vaihto** -asetus on käytössä, tiedot lisätään automaattisesti muistiinpanoksi, kun pumpussa tapahtuu ”Tube Change” -tapahtuma.
-- Jos **Kirjaa pariston vaihto** -asetus on käytössä, tiedot lähetetään automaattisesti careportaliin, kun pumpussa tapahtuu ”Battery Change” -tapahtuma. Voit myös kirjata pariston vaihdon itse valitsemalla **Hallinta** > **Pumpun pariston vaihto**. (Note: To change the battery, please stop all in-progress injection functions before proceeding.)
+- Jos **Kirjaa pariston vaihto** -asetus on käytössä, tiedot lähetetään automaattisesti careportaliin, kun pumpussa tapahtuu ”Battery Change” -tapahtuma. Voit myös kirjata pariston vaihdon itse valitsemalla **Hallinta** > **Pumpun pariston vaihto**. (Huomautus: Ennen pariston vaihtoa pysäytä kaikki käynnissä olevat annostelutoiminnot.)
 - **Diaconn-pilvisynkronointi** lähettää pumpun lokit Diaconn Cloudiin.
 
-![Diaconn G8 actions menu](../images/DiaconnG8/DiaconnG8_15.jpg)
+![Diaconn G8:n toimintovalikko](../images/DiaconnG8/DiaconnG8_15.jpg)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä pariston vaihto kirjataan valitsemalla **Hallinta** > **Pumpun pariston vaihto**; **Toiminnot**-välilehteä ei ole.
+Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä pariston vaihto kirjataan valitsemalla **Hallinta** > **Pumpun pariston vaihto**; **Toiminnot**-välilehteä ei ole.
 ```
 
-### Extended Bolus function
+### Jatkettu bolus -toiminto
 
-- If you use extended bolus it will disable closed loop.
-- See [this page](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) for details why extended bolus does not work in a closed loop environment.
+- Jatketun boluksen käyttö poistaa closed loopin käytöstä.
+- Katso [tältä sivulta](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment), miksi jatkettu bolus ei toimi closed loop -käytössä.
 
-## Where to get help
+## Mistä saat apua
 
-Development of the Diaconn G8 driver is done by the community on a **volunteer** basis. Before requesting help, please:
+Diaconn G8 -ajurin kehittää yhteisö **vapaaehtoisvoimin**. Ennen kuin pyydät apua:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **Lue** tämän dokumentaation asiaa koskeva kohta ja varmista, miten ominaisuuden on tarkoitus toimia.
+2. **Kysy** [Discordin](https://discord.gg/4fQUWHZ4Mw) *#AAPS*-kanavalla tai jollakin muulla [yhteisön kanavalla](../GettingHelp/WhereCanIGetHelp.md).
+3. **Ilmoita viasta**: hae ensin [olemassa olevista ilmoituksista (issues)](https://github.com/nightscout/AndroidAPS/issues); jos ongelmaasi ei ole listattu, avaa [uusi ilmoitus](https://github.com/nightscout/AndroidAPS/issues) ja liitä mukaan [lokitiedostosi](../GettingHelp/AccessingLogFiles.md).
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+Kun pyydät apua, kerro puhelimesi merkki ja malli, Android-versio, **AAPS**-versio sekä selkeä kuvaus ongelmasta (mikä muuttui ja milloin se viimeksi toimi).
