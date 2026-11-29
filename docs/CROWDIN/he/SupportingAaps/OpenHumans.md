@@ -1,30 +1,30 @@
 # Open Humans Uploader (העלאת נתונים ל-Open Humans)
 
-## Donate your data for science
+## תרמו את הנתונים שלכם למדע
 
-You can help the community by donating your data to research projects! כך תעזרו למדענים להעביר את הטוב הלאה, לפתח רעיונות מדעיים חדשים ולהפוך מערכות לולאה סגורה בקוד פתוח למוכרות יותר. AAPS מוכן לסנכרן את הנתונים שלכם עם [Open Humans](https://www.openhumans.org), פלטפורמה שמאפשרת להעלות, לקשר ולאחסן נתונים אישיים – כמו נתוני גנטיקה, פעילות ובריאות.
+תוכלו לעזור לקהילה באמצעות תרומת הנתונים שלכם לפרויקטי מחקר! כך תעזרו למדענים להעביר את הטוב הלאה, לפתח רעיונות מדעיים חדשים ולהפוך מערכות לולאה סגורה בקוד פתוח למוכרות יותר. AAPS מוכן לסנכרן את הנתונים שלכם עם [Open Humans](https://www.openhumans.org), פלטפורמה שמאפשרת להעלות, לקשר ולאחסן נתונים אישיים – כמו נתוני גנטיקה, פעילות ובריאות.
 
 השליטה המלאה נשארת אצלכם: אתם מחליטים מה קורה לנתונים שלכם ובאילו פרויקטים לתמוך, על ידי מתן גישה לנתונים. בהתאם לפרויקט שהצטרפתם אליו, הנתונים מנותחים ומשמשים אותו בדרכים ובהיקפים שונים.
 
-The following data will be uploaded to your Open Humans account:
+הנתונים הבאים יועלו לחשבון Open Humans שלכם:
 
-- Glucose values
-- Careportal events (except notes)
+- ערכי גלוקוז
+- אירועי פורטל הטיפולים (למעט הערות)
 - בולוסים ממושכים
-- Profile switches
-- Total daily doses
-- Temporary basals
+- החלפות פרופיל
+- מינונים יומיים כוללים
+- בזאליים זמניים
 - יעדים זמניים
 - העדפות
-- Application version
-- Device model
-- Screen dimensions
+- גרסת האפליקציה
+- דגם ההתקן
+- מידות המסך
 
 מידע סודי או פרטי, כמו כתובת ה-URL של Nightscout או ה-API secret, לא יועלה.
 
 ## תצורה
 
-1. Create your account on [Open Humans](https://www.openhumans.org) if not already done. You can reuse your existing Google or Facebook accounts if you wish to.
+1. צרו חשבון ב-[Open Humans](https://www.openhumans.org) אם טרם עשיתם זאת. תוכלו להשתמש בחשבונות Google או Facebook הקיימים שלכם אם תרצו.
 2. יש להפעיל את התוסף **Open Humans** ב[**הגדרות תצורה** > **תקשורת**](../SettingUpAaps/ConfigBuilder.md).
 
 ![Open Humans מופעל בהגדרות תצורה > תקשורת](../images/OHUploader1.png)
@@ -42,7 +42,7 @@ The following data will be uploaded to your Open Humans account:
 
 ![מסכי ברוכים הבאים והסכמה של Open Humans ב-AAPS](../images/OHUploader2.png)
 
-7. Open Humans website will be opened. Login with your credentials.
+7. אתר Open Humans ייפתח. התחברו עם פרטי ההתחברות שלכם.
 8. יש להחליט אם להסתיר את החברות שלכם ב-AAPS Uploader בפרופיל הציבורי שלכם ב-Open Humans (1).
 9. יש ללחוץ על **Authorize project** (2).
 
@@ -59,46 +59,46 @@ The following data will be uploaded to your Open Humans account:
 13. כדי להפסיק להעלות נתונים ל-Open Humans, יש ללחוץ על **התנתקות**.
 14. הודעת Android תודיע לכם שההעלאה מתבצעת.
 
-![Open Humans finish setup](../images/OHUploader3.png)
+![סיום הגדרת Open Humans](../images/OHUploader3.png)
 
 ```{admonition} Older screenshot
 :class: note
 צילום המסך למעלה הוא מגרסה קודמת של **AAPS**. ב-**AAPS** 4 מסכי האישור הם **נגיעות אחרונות** ו-**סיימנו!**, אין גודל תור, והלחצנים הם **העלאה עכשיו** ו-**התנתקות**.
 ```
 
-15. You can manage your data by logging in to the [Open Humans website](https://www.openhumans.org).
+15. ניתן לנהל את הנתונים שלכם באמצעות התחברות ל[אתר Open Humans](https://www.openhumans.org).
 
-![Open Humans manage data](../images/OHWeb.png)
+![ניהול נתונים ב-Open Humans](../images/OHWeb.png)
 
-## Sharing Opportunities
+## אפשרויות שיתוף
 
-### [The 'OPEN' project](https://www.open-diabetes.eu/)
+### [פרויקט 'OPEN'](https://www.open-diabetes.eu/)
 
-פרויקט 'OPEN' מאחד קונסורציום בינלאומי ובין־מגזרי של מטופלים חדשנים, אנשי צוות רפואי, חוקרים במדעי החברה, חוקרים במדעי המחשב וארגונים לקידום זכויות מטופלים. המטרה היא לחקור היבטים שונים של מערכות לבלב מלאכותי בבנייה עצמית (DIY APS), שמספר הולך וגדל של אנשים עם סוכרת משתמש בהן. For more details see their [website](https://www.open-diabetes.eu/).
+פרויקט 'OPEN' מאחד קונסורציום בינלאומי ובין־מגזרי של מטופלים חדשנים, אנשי צוות רפואי, חוקרים במדעי החברה, חוקרים במדעי המחשב וארגונים לקידום זכויות מטופלים. המטרה היא לחקור היבטים שונים של מערכות לבלב מלאכותי בבנייה עצמית (DIY APS), שמספר הולך וגדל של אנשים עם סוכרת משתמש בהן. לפרטים נוספים ראו את [האתר](https://www.open-diabetes.eu/) שלהם.
 
-בספטמבר 2020 השיק פרויקט 'OPEN' [סקר](https://survey.open-diabetes.eu/) הכולל אפשרות לתרום נתונים שהעליתם ל־Open Humans. A [tutorial](https://open-diabetes.eu/en/open-survey/survey-tutorials/) how to donate your data to the 'OPEN' project is available on their site and within the survey itself.
+בספטמבר 2020 השיק פרויקט 'OPEN' [סקר](https://survey.open-diabetes.eu/) הכולל אפשרות לתרום נתונים שהעליתם ל־Open Humans. [מדריך](https://open-diabetes.eu/en/open-survey/survey-tutorials/) לתרומת הנתונים שלכם לפרויקט 'OPEN' זמין באתר שלהם ובסקר עצמו.
 
 ### [OpenAPS Data Commons](https://www.openhumans.org/activity/openaps-data-commons/)
 
-The OpenAPS Data Commons was created to enable a simple way to share data sets from the DIYAPS community for research. The data is shared both with traditional researchers who will create traditional research studies, and with groups or individuals from the community who want to review data as part of their own research projects. The OpenAPS Data Commons uses the 'Open Humans' platform to enable people to easily upload and share their data from DIYAPS including AAPS, Loop, and OpenAPS.
+OpenAPS Data Commons נוצר כדי לאפשר דרך פשוטה לשיתוף מערכי נתונים מקהילת DIYAPS לצורכי מחקר. הנתונים משותפים הן עם חוקרים מסורתיים שיערכו מחקרים מסורתיים והן עם קבוצות או יחידים מהקהילה המעוניינים לבחון נתונים כחלק מפרויקטי המחקר שלהם. OpenAPS Data Commons משתמש בפלטפורמת 'Open Humans' כדי לאפשר לאנשים להעלות ולשתף בקלות נתונים ממערכות DIYAPS, כולל AAPS, Loop ו־OpenAPS.
 
-You can get your data into Open Humans via one of three ways:
+ניתן להעביר את הנתונים שלכם ל־Open Humans באחת משלוש דרכים:
 
-1. use the AAPS uploader option to get your data into Open Humans
-2. use the Nightscout Data Transfer to get your data into Open Humans
-3. manually upload data files into Open Humans.
+1. השתמשו באפשרות ההעלאה של AAPS להעברת הנתונים ל־Open Humans
+2. השתמשו ב־Nightscout Data Transfer להעברת הנתונים ל־Open Humans
+3. העלו קובצי נתונים ידנית ל־Open Humans.
 
-Once you've created an account and gotten your data flowing into Open Humans, make sure to also join the OpenAPS Data Commons in order to donate your data for research if you choose.
+לאחר שיצרתם חשבון והנתונים מתחילים להגיע ל־Open Humans, הקפידו להצטרף גם ל־OpenAPS Data Commons כדי לתרום את הנתונים למחקר אם תבחרו בכך.
 
-## Terms of Use
+## תנאי שימוש
 
-זהו כלי בקוד פתוח שיעתיק את הנתונים שלכם ל־[Open Humans](https://www.openhumans.org). We retain no rights to share your data with third parties without your explicit authorization. הנתונים שהפרויקט והאפליקציה מקבלים מזוהים באמצעות מזהה משתמש אקראי, ויועברו באופן מאובטח לחשבון Open Humans רק לאחר שתאשרו תהליך זה. You can stop uploading and delete your upload data at any time via [www.openhumans.org](https://www.openhumans.org). Beware that some projects that receive data may not support this.
+זהו כלי בקוד פתוח שיעתיק את הנתונים שלכם ל־[Open Humans](https://www.openhumans.org). אין לנו זכות לשתף את הנתונים שלכם עם צדדים שלישיים ללא הרשאתכם המפורשת. הנתונים שהפרויקט והאפליקציה מקבלים מזוהים באמצעות מזהה משתמש אקראי, ויועברו באופן מאובטח לחשבון Open Humans רק לאחר שתאשרו תהליך זה. ניתן להפסיק את ההעלאה ולמחוק את הנתונים שהעליתם בכל עת דרך [www.openhumans.org](https://www.openhumans.org). שימו לב שחלק מהפרויקטים המקבלים נתונים עשויים לא לתמוך בכך.
 
-Also see [Open Humans Terms of Use](https://www.openhumans.org/terms/).
+ראו גם את [תנאי השימוש של Open Humans](https://www.openhumans.org/terms/).
 
-## Data Privacy
+## פרטיות נתונים
 
-Open Humans takes care of protecting your privacy by assigning a numerical ID to you for each project. כך פרויקטים יכולים לזהות שמדובר באותו אדם, אבל לא לדעת מי אתם. מזהה האפליקציה שמעלה AAPS דומה לכך, ומשמש רק לניהול הנתונים. More information can be found here:
+Open Humans מגן על פרטיותכם באמצעות הקצאת מזהה מספרי עבורכם לכל פרויקט. כך פרויקטים יכולים לזהות שמדובר באותו אדם, אבל לא לדעת מי אתם. מזהה האפליקציה שמעלה AAPS דומה לכך, ומשמש רק לניהול הנתונים. מידע נוסף ניתן למצוא כאן:
 
-- [Open Humans Data Use Policy](https://www.openhumans.org/data-use/)
+- [מדיניות השימוש בנתונים של Open Humans](https://www.openhumans.org/data-use/)
 - [Open Humans GDPR](https://www.openhumans.org/gdpr/)
