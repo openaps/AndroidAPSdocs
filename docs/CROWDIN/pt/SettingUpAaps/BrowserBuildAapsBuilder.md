@@ -337,7 +337,7 @@ Também pode guardar cada compilação no seu Google Drive, na pasta `AAPS/<vers
 
    ![Endereço colado](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
-   ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
+   ![O GDRIVE_OAUTH2 está pronto](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. Toque em **Open the secrets page**. Toque em **Copy name** e depois cole-o no pequeno campo **Name** (o nome é `GDRIVE_OAUTH2`). Toque em **Copy secret**, cole-o na caixa grande **Secret** e toque em **Add secret**.
 
@@ -377,5 +377,5 @@ Algo correu mal? Veja a [resolução de problemas do AAPS Builder](#aaps-builder
 ```{toctree}
 :hidden:
 
-AAPS Builder setup page <BrowserBuildAapsBuilderSetup.md>
+Página de configuração do AAPS Builder <BrowserBuildAapsBuilderSetup.md>
 ```
