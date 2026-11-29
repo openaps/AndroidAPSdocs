@@ -81,7 +81,7 @@ tocdepth: 1
 ## Oktober 2024
 
 - Update van meerdere pagina's:
-  - [Hoe lang duurt het](#preparing-how-long-will-it-take), [Overzicht van de onderdelen](../Getting-Started/ComponentOverview.md), [De Doelen voltooien](../SettingUpAaps/CompletingTheObjectives.md), [Je AAPS-profiel](../SettingUpAaps/YourAapsProfile.md), [Configuratie](../SettingUpAaps/ConfigBuilder.md) & [Instellingen](../SettingUpAaps/Preferences.md), [AAPS-schermen](../DailyLifeWithAaps/AapsScreens.md) @emilise
+  - [Hoe lang duurt het](#preparing-how-long-will-it-take), [Overzicht van de onderdelen](../Getting-Started/ComponentOverview.md), [Leerdoelen voltooien](../SettingUpAaps/CompletingTheObjectives.md), [Je AAPS-profiel](../SettingUpAaps/YourAapsProfile.md), [Configuratie](../SettingUpAaps/ConfigBuilder.md) & [Instellingen](../SettingUpAaps/Preferences.md), [AAPS-schermen](../DailyLifeWithAaps/AapsScreens.md) @emilise
   - [COB berekening](../DailyLifeWithAaps/CobCalculation.md), [Dynamische ISF](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
 - [Bouwinstructies voor Android Studio Ladybug](../SettingUpAaps/BuildingAaps.md) @tanja
 - Technisch werk (publicatieproces van de documentatie, indeling van bestanden...) @psonnera & @emilise
@@ -152,7 +152,7 @@ De documentatie van AAPS 3.1 staat [hier](https://androidaps.readthedocs.io/en/3
 - [Tabblad Acties](#screens-action-tab) - meer details op de pagina 'AAPS-schermen'
 - Dexcom G6 met [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
 - [Batterijniveau](#screens-sensor-level-battery) van de Libre smart reader
-- [Doelen](#objectives-objective3) - nieuwe vragen
+- [Leerdoelen](#objectives-objective3) - nieuwe vragen
 - Andere [nieuwe functies van AAPS 2.8.0](#Releasenotes-version-2-8-0)
 
 **December 2020**
@@ -247,7 +247,7 @@ De documentatie van AAPS 3.1 staat [hier](https://androidaps.readthedocs.io/en/3
 - [COB-berekening op een aparte pagina](../DailyLifeWithAaps/CobCalculation.md)
 - [COB - onjuiste COB-waarde herkennen](#CobCalculation-detection-of-wrong-cob-values)
 - [Dexcom G6 specifieke probleemoplossing](#DexcomG6-troubleshooting-g6)
-- [Update van de Doelen voor versie 2.5](../SettingUpAaps/CompletingTheObjectives.md)
+- [Update van de leerdoelen voor versie 2.5](../SettingUpAaps/CompletingTheObjectives.md)
 - [Update van de Instellingen](../SettingUpAaps/Preferences.md)
 - [SGLT-2-remmers - niet gebruiken als je loopt](#PreparingForAaps-no-sglt-2-inhibitors)
 - [Probleemoplossing SMS-commando's](#SMSCommands-troubleshooting)
