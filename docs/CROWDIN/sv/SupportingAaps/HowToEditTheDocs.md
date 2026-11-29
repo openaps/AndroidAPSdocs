@@ -403,7 +403,7 @@ En handledning (tutorial) hjälper eleven att få grundläggande kunskaper. Anv�
 
 - Strunta i alternativ/valmöjligheter/…. Inga oklarheter
 
-- Övergångar mellan steg: avsluta ett steg med en mening som leder vidare till nästa steg i ett logiskt flöde. Exempel: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- Övergångar mellan steg: avsluta ett steg med en mening som leder vidare till nästa steg i ett logiskt flöde. Exempel: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. För att göra det ändrar du dina brandväggsinställningar i nästa steg.*
 
 - **Handledning**: rubrik (rubrik på nivå 1)
 
