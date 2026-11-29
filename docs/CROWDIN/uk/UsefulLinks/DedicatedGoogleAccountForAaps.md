@@ -49,7 +49,7 @@
 - Ваш новий акаунт Gmail для «_AAPS_» буде: <donald.muck42.aaps@gmail.com>; ![](../images/Building-the-App/building_0003.png)
 
 
-### Go to <https://myaccount.google.com> 
+### Перейдіть на <https://myaccount.google.com> 
 
  Якщо ви вже ввійшли в Google, вас буде перенаправлено на вашу «повсякденну» сторінку **My Account** (мій акаунт). (1) Клацніть угорі праворуч на сторінці на своє фото профілю (у цьому випадку просте ![](../images/Building-the-App/building_0002.png)) (2) виберіть «_add another account_» (додати інший акаунт).
 
