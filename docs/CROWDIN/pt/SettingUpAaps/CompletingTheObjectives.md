@@ -10,7 +10,7 @@ Quando o **AAPS** é instalado pela primeira vez, cada objetivo tem de ser concl
 
 Os **Objetivos 1 a 8** guiam-no desde a configuração do **AAPS** no seu smartphone até ao loop fechado híbrido «básico». Isto demora cerca de 6 semanas a concluir. Pode avançar até ao **Objetivo 5** com uma bomba virtual (e, entretanto, usar outro método para administrar a insulina). Os **Objetivos 9 e 10** foram feitos para testar funções mais avançadas do **AAPS**, com o objetivo de controlar melhor a sua diabetes, e vão levar até 3 meses a concluir, talvez mais. Encontra mais detalhes sobre uma estimativa do tempo necessário aqui: [Quanto tempo vai demorar?](#preparing-how-long-will-it-take)
 
-As well as progressing through the **Objectives**, if required, you can also remove your progress and [go back to an earlier objective](#CompletingTheObjectives-go-back-in-objectives).
+Além de avançar nos **Objetivos**, se for preciso, também pode apagar o seu progresso e [voltar a um objetivo anterior](#CompletingTheObjectives-go-back-in-objectives).
 
 ## Fazer uma cópia de segurança das suas definições
 
@@ -94,7 +94,7 @@ Tempo mínimo para concluir este objetivo: **7 dias**. Este é um tempo de esper
 - Use [**Alvos temporários**](../DailyLifeWithAaps/TempTargets.md) quando for preciso. Depois de tratar uma hipoglicemia, use o «alvo temporário de hipoglicemia» predefinido para impedir que o sistema corrija em excesso quando a glicose voltar a subir.
 - Se nesta altura ainda estiver no [Modo simples](#preferences-simple-mode), provavelmente é uma boa altura para o desligar.
 
-To reduce the number of proposed basal rate changes while in Open Loop, you can still use the tips described in [**Objective 3**](#objectives-objective3). Além disso, pode alterar a percentagem mínima das alterações recomendadas da taxa basal com a definição «**Alteração mínima em modo aberto**» em **Definições → Loop**. Quanto maior o valor, menos notificações de alteração vai receber.
+Para reduzir o número de alterações da taxa basal propostas em loop aberto, também pode usar as dicas descritas no [**Objetivo 3**](#objectives-objective3). Além disso, pode alterar a percentagem mínima das alterações recomendadas da taxa basal com a definição «**Alteração mínima em modo aberto**» em **Definições → Loop**. Quanto maior o valor, menos notificações de alteração vai receber.
 
 ![Alteração mínima em modo aberto](../images/objectives/OpenLoop_MinimalRequestChange2.png)
 
@@ -202,7 +202,7 @@ No **Objetivo 9**, vai experimentar e usar o **«Super Micro Bolus (SMB)»** com
 Tempo mínimo para concluir este objetivo: **28 dias**. Este é um tempo de espera obrigatório. Não pode passar ao Objetivo seguinte antes de este tempo terminar.
 
 - A [secção SMB desta documentação](#Open-APS-features-super-micro-bolus-smb) e a [explicação do oref1 na documentação do OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html) são leitura obrigatória para perceber o **SMB** e o conceito de **basal temporária a zero (zero-temping)**.
-- Depois disso, pode [aumentar a IA máxima](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) para que os **SMB** funcionem de forma mais eficaz. A IA máxima inclui agora toda a **IA**, não só a basal acumulada. Este limite pausa os **SMB** até a IA descer abaixo deste valor (_por exemplo,_ a **IA máxima** está definida para 7 U e é dado um bólus de 8 U para uma refeição: os SMB ficam em pausa e não são dados até a **IA** descer abaixo de 7 U). Um bom início é definir **IA máxima** = **bólus médio de refeição + 3x a basal diária máxima**, em que a «basal diária máxima» é o valor horário mais alto em qualquer período do dia. See [objective 7](#objectives-objective7) as reference.
+- Depois disso, pode [aumentar a IA máxima](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) para que os **SMB** funcionem de forma mais eficaz. A IA máxima inclui agora toda a **IA**, não só a basal acumulada. Este limite pausa os **SMB** até a IA descer abaixo deste valor (_por exemplo,_ a **IA máxima** está definida para 7 U e é dado um bólus de 8 U para uma refeição: os SMB ficam em pausa e não são dados até a **IA** descer abaixo de 7 U). Um bom início é definir **IA máxima** = **bólus médio de refeição + 3x a basal diária máxima**, em que a «basal diária máxima» é o valor horário mais alto em qualquer período do dia. Veja o [Objetivo 7](#objectives-objective7) como referência.
 - Avalie a sua taxa de absorção de hidratos de carbono e pense em alterar o parâmetro «min_5m_carbimpact» em [Definições → Definições de absorção → min_5m_carbimpact](#Preferences-min_5m_carbimpact) se a achar demasiado lenta ou demasiado rápida.
 
 (objectives-objective10)=
