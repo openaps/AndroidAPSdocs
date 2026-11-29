@@ -253,7 +253,7 @@ _表格说明：_
 
 a) **AAPS** 系统是由患者及其护理人员设计的。核心设计遵循最高安全标准并深度整合患者真实体验。全世界有成千上万的 **AAPS** 用户。因此，在您所在诊所的患者中，很可能也有其他人在使用 OS-AID 闭环（无论诊所是否知道）。
 
-b) Recent peer-reviewed published guidance in the internationally leading medical journal [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)(_1_) has confirmed that OS-AID loops are **safe** and **effective at improving diabetic control**, including time in range. There are regular articles in leading journals like [Nature](https://doi.org/10.1038/d41586-023-02648-9)(_3_) which highlight the progress of the OS-AID looping community.
+b) 国际领先的医学期刊 [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)（《柳叶刀》）(_1_) 最近发表的经同行评审的指南已经确认，OS-AID 闭环是**安全的**，并且**能有效改善糖尿病控制**，包括在目标范围的时间。 [Nature](https://doi.org/10.1038/d41586-023-02648-9)（《自然》）(_3_) 等领先期刊经常发表文章，介绍 OS-AID 闭环社区的进展。
 
 c) 开始使用 **AAPS** 时，需要通过完成一系列学习目标，_逐步_从“开环”泵治疗，经过低血糖暂停，过渡到混合“闭环”。因此存在一个结构化流程，要求用户必须分阶段通过能力认证，并在启用闭环之前对其基本设置（基础率、ISF 和 ICR）进行调优。
 
@@ -265,7 +265,7 @@ f）如果您的团队仍然强烈反对，请将本文中提到的参考文章�
 
 #### 其他医生对 OS-AID 闭环的支持
 
-The paper published in the [Lancet Diabetes Endocrinology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_) (co-led by King’s and Guy’s and St Thomas’ NHS Foundation Trust, and co-led by Dr Sufyan Hussain, a consultant diabetologist and honorary senior lecturer from King’s in London) provides:
+发表在 [Lancet Diabetes Endocrinology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/) (_1_) 上的论文（由 King’s 和 Guy’s and St Thomas’ NHS Foundation Trust 共同牵头，并由伦敦 King’s 的糖尿病顾问医生和名誉高级讲师 Sufyan Hussain 博士共同牵头）提供了：
 
 a) 为专业人员提供**保证**：OS-AID 人工胰腺系统/开源系统是 1 型糖尿病的一种“安全有效的治疗”选择，并为建议、讨论、支持和记录提供指导；
 
@@ -296,11 +296,11 @@ g) 一项建议是，应更新**监管和法律框架**，以确保明确规定�
 3. A DIY ‘bionic pancreas’ is changing diabetes care — what's next? [_Nature_ (2023), _620_, 940-941](https://doi.org/10.1038/d41586-023-02648-9)
 4. Prescribing unapproved medical devices? The case of DIY artificial pancreas systems [_Medical law international_, (2021), _21_, 42-68](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)
 5. [Berlin Institute of Health position statement, 2022](https://www.bihealth.org/en/notices/do-it-yourself-solutions-for-people-with-diabetes-are-safe-and-recommended)
-6. Do-It-Yourself Automated Insulin Delivery: A Health-care Practitioner User’s Guide (Diabetes Canada position and guide) [_Canadian Journal of Diabetes_ (2023), _47_, E8, 389-397](https://www.canadianjournalofdiabetes.com/article/S1499-2671(23)00138-7/fulltext)
+6. Do-It-Yourself Automated Insulin Delivery: A Health-care Practitioner User’s Guide（加拿大糖尿病协会立场与指南） [_Canadian Journal of Diabetes_ (2023), _47_, E8, 389-397](https://www.canadianjournalofdiabetes.com/article/S1499-2671(23)00138-7/fulltext)
 7.  Netherlands (EN/NL) - for clinicians - [how to help people on open source automated insulin delivery systems](https://www.diabetotech.com/blog/how-to-help-people-on-open-source-automated-insulin-delivery-systems)
 8. First Use of Open-Source Automated Insulin Delivery AndroidAPS in Full Closed-Loop Scenario: Pancreas4ALL Randomized Pilot Study [_Diabetes Technol. Ther._, 25, _5_, 2023](https://www.liebertpub.com/doi/pdf/10.1089/dia.2022.0562?casa_token=D13eFx5vCwwAAAAA:MYvO8hChbViXVJFgov1T11RXBPx2N_wOMThLHwl3TVUxbCuANegPrIFRC5R5VXx_S71FoQYW-qg)
 9. Pre-school and school-aged children benefit from the switch from a sensor-augmented pump to an AndroidAPS hybrid closed loop: A retrospective analysis [_Pediatr. Diabetes_ 2021, _22_, 594-604. 2021](https://onlinelibrary.wiley.com/doi/epdf/10.1111/pedi.13190)
-10. Outcomes of the OPEN project, an EU-funded project into the Outcomes of Patient’s Evidence with Novel, Do-it-Yourself Artificial Pancreas Technology (https://www.open-diabetes.eu/publications)
+10. OPEN 项目的成果。OPEN 是欧盟资助的项目，研究患者使用新型自制人工胰腺技术的证据结果（Outcomes of Patient’s Evidence with Novel, Do-it-Yourself Artificial Pancreas Technology）(https://www.open-diabetes.eu/publications)
 
 
 
@@ -380,7 +380,7 @@ David Burren [https://bionicwookie.com/](https://bionicwookie.com/)
 
 2) 按 Windows 键，在搜索栏中输入 "控制面板"，用回车键打开。它会打开： "所有控制面板项目"。
 
-Press the letter E to get to “Ease of Access Centre”, open with Enter.
+按字母 E 进入 "轻松访问中心"，用回车键打开。
 
 然后用回车键打开 "使用无显示屏计算机"。
 
