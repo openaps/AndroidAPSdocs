@@ -1,41 +1,41 @@
 # Yleisiä CGM-suosituksia
 
-## CGM hygiene
+## CGM-hygienia
 
-Whichever CGM system you are using, if you are going to use blood based calibration, then there are some very clear rules you should apply, whether or not you are using DIY CGM software or the official apps.
+Käytitpä mitä tahansa CGM-järjestelmää, jos aiot kalibroida verinäytteellä, noudata muutamaa hyvin selvää sääntöä, käytätpä itse tehtyä (DIY) CGM-ohjelmistoa tai virallisia sovelluksia.
 
--   Make sure hands and kit are clean.
--   Try to calibrate when you have a series of dots with a flat arrow (15-30 minutes is usually enough)
--   Avoid calibrating when glucose levels are moving up or down.
--   Do “enough” calibrations – on official apps, you will be prompted for once or twice per day checks. On DIY systems you may not be, and should be careful about continuing without calibrations.
--   For sensors not requiring or not allowing calibration, check at least daily real blood sugar. AAPS will be as safe as your sensor readings are reliable.
--   If at all possible, calibrate with some of your readings in a lower range (4-5mmol/L or 72-90mg/dL) and some at a slightly higher level (7-9mmol/L or 126-160mg/dL) as this provides a better range for the point/slope calibration.
+-   Varmista, että kätesi ja välineesi ovat puhtaat.
+-   Yritä kalibroida, kun sinulla on sarja pisteitä ja vaakasuora trendinuoli (15–30 minuuttia riittää yleensä)
+-   Vältä kalibrointia, kun glukoosiarvot nousevat tai laskevat.
+-   Tee ”riittävästi” kalibrointeja – virallinen sovellus pyytää tarkistusta kerran tai kaksi päivässä. Itse tehdyt (DIY) järjestelmät eivät välttämättä pyydä sitä, joten ole varovainen, jos jatkat ilman kalibrointeja.
+-   Jos sensoria ei tarvitse tai ei voi kalibroida, tarkista oikea verensokeri vähintään kerran päivässä. AAPS on vain niin turvallinen kuin sensorilukemasi ovat luotettavia.
+-   Jos mahdollista, kalibroi osalla lukemistasi matalammalla alueella (4–5 mmol/L tai 72–90 mg/dL) ja osalla hieman korkeammalla tasolla (7–9 mmol/L tai 126–160 mg/dL), koska tämä antaa paremman alueen pisteen ja kulmakertoimen (point/slope) kalibroinnille.
 
-## Setting sensor (G6)
+## Sensorin asettaminen (G6)
 
-Kun asetat sensoria, asetinta ei kannata painaa liian lujaa, jotta vältät verenvuodon. The sensor contacts should not come into contact with blood.
+Kun asetat sensoria, asetinta ei kannata painaa liian lujaa, jotta vältät verenvuodon. Sensorin kontaktit eivät saa joutua kosketuksiin veren kanssa.
 
-After setting the sensor, the transmitter can be clicked into the sensor holder. Caution! First click in the square side and then press down the round side.
+Kun sensori on asetettu, lähettimen voi napsauttaa sensorin pidikkeeseen. Huomio! Napsauta ensin neliön muotoinen puoli paikalleen ja paina sitten pyöreä puoli alas.
 
 (general-cgm-troubleshooting)=
-## Troubleshooting
+## Vianmääritys
 
-### Connection problems
+### Yhteysongelmat
 
-Bluetooth connection may be disturbed by other nearby Bluetooth devices such as blood glucose meters, headsets, tablets or kitchen devices such as microwave ovens or ceramic hobs. In this case xDrip does not display any BG values. When Bluetooth connection is re-established the data is backfilled.
+Lähellä olevat muut Bluetooth-laitteet, kuten verensokerimittarit, kuulokkeet, tabletit tai keittiölaitteet (esimerkiksi mikroaaltouunit tai keraamiset keittotasot), voivat häiritä Bluetooth-yhteyttä. Tällöin xDrip ei näytä verensokeriarvoja. Kun Bluetooth-yhteys palautuu, puuttuvat tiedot täydennetään jälkikäteen (backfill).
 
-### Sensor Errors
+### Sensorivirheet
 
-If recurring sensor errors occur try selecting a different body site to set your sensor. The sensor contacts should not come into contact with blood.
+Jos sensorivirheitä toistuu, kokeile asettaa sensori eri kohtaan kehoa. Sensorin kontaktit eivät saa joutua kosketuksiin veren kanssa.
 
-Often a "Sensor Error" can be corrected by immediate drinking and massage around the sensor!
+”Sensor Error” -virheen voi usein korjata juomalla heti ja hieromalla sensorin ympäristöä!
 
-### Jumpy values
+### Hyppivät arvot
 
-You might try to change settings for noise blocking in xDrip (Settings - Inter-App Settings - Noise Blocking) i.e. "Block Very High noise and worse". Katso myös [Verensokeritietojen tasoitus](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+Voit kokeilla muuttaa xDripin kohinan estoasetuksia (Settings - Inter-App Settings - Noise Blocking), esimerkiksi ”Block Very High noise and worse”. Katso myös [Verensokeritietojen tasoitus](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
-### Negative Sensor Age
+### Negatiivinen sensorin ikä
 
-![Sensor age on the Sensor row of the expanded status panel](../images/main/main_status_row_expanded.png)
+![Sensorin ikä laajennetun tilapaneelin Sensori-rivillä](../images/main/main_status_row_expanded.png)
 
 Sensorin ikä näkyy päänäkymän tilapaneelin **Sensori**-rivillä (laajenna paneeli napauttamalla nuolta). Negatiivinen ikä syntyy, jos [Careportal-merkintöjä](#aaps-screens-careportal) ”Sensorin asetus” on kaksi tai jos sensorin asetusmerkinnän päivämäärä on väärä. Avaa **Hoitohistoria** (valikko ☰), valitse **Careportal**-välilehti ja poista virheellinen merkintä.
