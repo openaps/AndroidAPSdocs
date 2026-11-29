@@ -57,9 +57,9 @@ Du har redan ditt repo: stäng GitHub-fliken och fortsätt med den här sidan. O
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Uppdatera din kopia (befintligt AAPS Builder-repo)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Din hemlighet `KEYSTORE_SET` förblir som den är.
+Byggstegen uppdateras åt dig: vid varje bygge kör ditt repo den version som AAPS-utvecklarna har släppt i nightscout/aaps-builder, och ingenting i ditt repo ändras. Du byter bara ut din arbetsflödesfil när [Uppdateringar och ändringar i dokumentationen](../Maintenance/DocumentationUpdate.md) meddelar det (till exempel för en ny byggvariant), eller en gång om ditt repo skapades med en tidigare version av den här sidan eller från den gamla mallen. Din hemlighet `KEYSTORE_SET` förblir som den är.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 
