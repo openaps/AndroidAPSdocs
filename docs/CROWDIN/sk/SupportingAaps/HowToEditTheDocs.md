@@ -489,7 +489,7 @@ Cieľom návodu je pomôcť používateľovi, ktorý už má potrebné znalosti,
         
         Používajte podmienený rozkazovací spôsob.
         
-        *Refer to the x reference guide for a full list of options.*
+        *Úplný zoznam možností nájdete v referenčnej príručke x.*
         
         Nezahlcujte praktický návod všetkým, čo by používateľ mohol v súvislosti s x urobiť.
 
