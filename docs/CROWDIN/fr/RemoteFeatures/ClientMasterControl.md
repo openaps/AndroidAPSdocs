@@ -57,7 +57,7 @@ Actions possibles depuis un client : **bolus**, **glucides / eGlucides**, **cib
 - Le **maître** utilise la version normale `full` d'**AAPS** et est connecté à votre pompe.
 - Le **maître** utilise **NSClientV3** avec votre Nightscout et affiche *connecté*. Donnez-lui un **jeton admin** de votre Nightscout : avec lui, le maître peut créer un jeton propre pour chaque client et le montrer au client sous forme de QR code.
 - Le **client** utilise **[AAPSClient](AapsClient.md)** (ou **AAPSClient2** / **AAPSClient3** pour d'autres patients — voir [À propos d'AAPSClient, AAPSClient2 et AAPSClient3](#remotecontrol-aapsclient-versions)). Il doit utiliser le **même** Nightscout. Si vous le configurez avec le QR code du maître, le client reçoit l'adresse et le jeton Nightscout du maître ; sinon, configurez d'abord vous-même **NSClientV3** sur le client.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. Quand le contrôle par le client est activé, **AAPS** garde les websockets activés, sur le maître et sur les clients appairés. Your Nightscout host must support websockets.
+- Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. Une commande n'est valable que quelques secondes : sans websockets, elle échoue au lieu d'arriver en retard. Quand le contrôle par le client est activé, **AAPS** garde les websockets activés, sur le maître et sur les clients appairés. Votre hébergeur Nightscout doit prendre en charge les websockets.
 ```
 
 L'appairage et la synchronisation sont deux choses différentes :
@@ -107,7 +107,7 @@ Toute personne qui voit le QR code peut lire votre Nightscout, et un code qui ap
 
 #### Avec un PIN
 
-Appuyez sur **OK** : le maître affiche un **code PIN d'appairage** à 8 chiffres, en deux groupes de quatre (par exemple `1234 5678`). Ce PIN est à **usage unique** et **expire après environ deux minutes**. As with the QR code, the master refuses a client name that is already in its list: each client gets its own Nightscout token under its name.
+Appuyez sur **OK** : le maître affiche un **code PIN d'appairage** à 8 chiffres, en deux groupes de quatre (par exemple `1234 5678`). Ce PIN est à **usage unique** et **expire après environ deux minutes**. Comme avec le QR code, le maître refuse un nom de client qui est déjà dans sa liste : chaque client reçoit son propre jeton Nightscout à son nom.
 
 ![Écran d'appairage du maître avec le PIN à usage unique (le PIN affiché ici a expiré)](../images/v4/ClientMaster/pairing_pin_master.png)
 
@@ -134,7 +134,7 @@ Pointez l'appareil photo vers le code. Le client affiche ce que fait le code —
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+Sur un ordinateur sans caméra, utilisez le PIN.
 ```
 
 #### Saisir le PIN
@@ -387,7 +387,7 @@ Vérifiez que :
 - les deux téléphones sont connectés dans **NSClientV3**, au même site Nightscout,
 - les **websockets** sont activés sur les deux téléphones.
 
-Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**. Si la connexion websocket se coupe sans arrêt, le contrôle à distance ne fonctionne pas. Voir [Dépannage NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 **Une commande est refusée par le maître**
 
