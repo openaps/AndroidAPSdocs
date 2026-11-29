@@ -172,7 +172,7 @@ Vráťte sa späť šípkou v ľavom hornom rohu. Sprievodca teraz zobrazuje „
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**NESTRAŤTE SVOJE HLAVNÉ HESLO**. Poznačte si ho _napr._ na Disku Google – je to dobré miesto, pretože Google ho za vás zálohuje. Váš smartfón alebo počítač sa môže pokaziť a nemusíte mať žiadnu aktuálnu kópiu. Ak zabudnete hlavné heslo, môže byť neskôr ťažké obnoviť nastavenie profilu a postup v **Cieľoch**. See [How to reset the master password?](#FAQ-reset-master-password)
+**NESTRAŤTE SVOJE HLAVNÉ HESLO**. Poznačte si ho _napr._ na Disku Google – je to dobré miesto, pretože Google ho za vás zálohuje. Váš smartfón alebo počítač sa môže pokaziť a nemusíte mať žiadnu aktuálnu kópiu. Ak zabudnete hlavné heslo, môže byť neskôr ťažké obnoviť nastavenie profilu a postup v **Cieľoch**. Pozrite [Ako resetovať hlavné heslo?](#FAQ-reset-master-password)
 ```
 
 Keď skončíte, stlačte „**ĎALEJ**“ a prejdite na ďalšiu obrazovku.
@@ -182,7 +182,7 @@ Keď skončíte, stlačte „**ĎALEJ**“ a prejdite na ďalšiu obrazovku.
 
 Táto obrazovka sa zobrazí, len keď **AAPS** nájde v priečinku **AAPS** skôr exportované nastavenia („Nájdené uložené nastavenia“), napríklad keď aplikáciu preinštalujete alebo prechádzate na nový telefón.
 
-- Ak chcete obnoviť predchádzajúcu konfiguráciu, stlačte „**Importovať nastavenia**“ – pozrite [Vytváranie a obnova záloh](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Ak chcete obnoviť predchádzajúcu konfiguráciu, stlačte „**Importovať nastavenia**“ – pozrite [Vytváranie a obnova záloh](../Maintenance/ExportImportSettings.md). Po úspešnom importe sa Sprievodca nastavením zatvorí: importované nastavenia nahradia zostávajúce kroky.
 - Ak chcete začať s novou konfiguráciou, stlačte „**ĎALEJ**“ a pokračujte v Sprievodcovi.
 
 ![Importovať nastavenia](../images/setup-wizard/Wizard-ImportSettings.png)
