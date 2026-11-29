@@ -102,7 +102,7 @@ Stránka nastavenia je súčasťou tejto dokumentácie, vo vašom jazyku. Túto 
 
 Stránka nastavenia otvára každú stránku GitHubu na novej karte Chromu. Ak sa chcete vrátiť na stránku nastavenia, ťuknite na tlačidlo kariet vedľa panela s adresou v Chrome (štvorček s číslom) a zvoľte stránku nastavenia AAPS Builder.
 
-![Tab switcher](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
+![Prepínač kariet](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
 Stránka nastavenia beží celá vo vašom prehliadači: váš kľúč a heslá sa nikam neposielajú, okrem GitHub secretu, do ktorého ich sami vložíte. Na GitHub sa posiela iba vaše používateľské meno na GitHube, aby sa overilo, že existuje. Pamätá si vaše používateľské meno na GitHube a názov repozitára, takže sa k nej môžete kedykoľvek vrátiť a znova otvoriť stránku so secretmi alebo svoje zostavenia.
 
@@ -146,14 +146,14 @@ Tento krok vytvorí vo vašom účte GitHub vlastnú súkromnú kópiu AAPS Buil
 
    GitHub ukáže váš nový repozitár: obsahuje priečinok `.github` (s workflowom zostavenia) a súbor `README.md`. **Vráťte sa na kartu so stránkou nastavenia** kvôli kroku 2: ťuknite na tlačidlo kariet vedľa panela s adresou v Chrome a zvoľte stránku nastavenia.
 
-   ![New repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
+   ![Nový repozitár](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
 **Váš nový repozitár je prázdny**, bez súborov? Nevznikol zo šablóny a nedokáže zostavovať. Vymažte ho (**Settings** → spodná časť stránky → **Delete this repository**) a potom na stránke nastavenia znova ťuknite na **Vytvoriť môj súkromný repozitár**.
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+GitHub hlási **my-aaps already exists in this account** (my-aaps už v tomto účte existuje)? Svoj repozitár už máte: zatvorte kartu GitHubu a pokračujte na stránke nastavenia. Ak je v ňom už váš kľúč, pokračujte [krokom 4](#aaps-builder-step4). Pozrite si časť [riešenie problémov](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
@@ -261,7 +261,7 @@ GitHub ukazuje **Page not found** (404)? Najprv skontrolujte, či ste v tomto pr
 Ak tam nie je tlačidlo **Build AAPS** ani **Run workflow**:
 
 - Otvorte svoj repozitár a skontrolujte, že obsahuje priečinok `.github` so súborom `workflows/build.yml`. Ak je repozitár prázdny, nevznikol zo šablóny: vymažte ho (**Settings** → spodná časť stránky → **Delete this repository**) a urobte [krok 1](#aaps-builder-step1) znova pomocou tlačidla.
-- The file is there, but GitHub shows **This workflow does not exist**: see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+- Súbor tam je, ale GitHub ukazuje **This workflow does not exist**: pozrite [riešenie problémov](#aaps-builder-ts-workflow-not-found).
 - Otvorte kartu **Actions**. Ak sa tam píše, že workflowy sú vypnuté, ťuknite na zelené tlačidlo, ktoré ich povolí, a potom v zozname ťuknite na **Build AAPS**.
 
 (aaps-builder-step5)=
@@ -323,25 +323,25 @@ Potrebuje to ešte jeden secret, `GDRIVE_OAUTH2`. Krok 6 stránky nastavenia ho 
 
 2. Zvoľte svoj účet Google a povoľte prístup. Ak Google hlási, že aplikácia nie je overená, ťuknite na **Rozšírené** (Advanced) a potom na **Prejsť na …** (Go to …).
 
-   ![Choose an account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
+   ![Výber účtu](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
-   ![Continue](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
+   ![Pokračovať](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. Nová karta potom ukáže chybu, napríklad **Táto stránka nie je dostupná** (This site can't be reached) alebo **Server 127.0.0.1 odmietol pripojenie** (127.0.0.1 refused to connect). **Je to v poriadku:** odpoveď Googlu je v adrese tejto karty. Tap the address bar, then the copy icon next to the address (on a computer: select the whole address and copy it). Začína sa na `http://127.0.0.1:47913/`.
+3. Nová karta potom ukáže chybu, napríklad **Táto stránka nie je dostupná** (This site can't be reached) alebo **Server 127.0.0.1 odmietol pripojenie** (127.0.0.1 refused to connect). **Je to v poriadku:** odpoveď Googlu je v adrese tejto karty. Ťuknite na panel s adresou a potom na ikonu kopírovania vedľa adresy (v počítači: označte celú adresu a skopírujte ju). Začína sa na `http://127.0.0.1:47913/`.
 
-   ![This site can't be reached](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
+   ![Táto stránka nie je dostupná (This site can't be reached)](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
-   ![Copy icon](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
+   ![Ikona kopírovania](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
 4. Do niekoľkých minút sa vráťte na kartu so stránkou nastavenia: odpoveď Googlu platí iba krátko a iba raz. Vložte adresu do poľa **Sem vložte skopírovanú adresu** a ťuknite na **Získať GDRIVE_OAUTH2**. Stránka ukáže **GDRIVE_OAUTH2 is ready**.
 
-   ![Address pasted](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
+   ![Vložená adresa](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
-   ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
+   ![GDRIVE_OAUTH2 je pripravený](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. Ťuknite na **Otvoriť stránku secretov**. Ťuknite na **Kopírovať názov** a vložte ho do malého poľa **Name** (názov je `GDRIVE_OAUTH2`). Ťuknite na **Kopírovať secret**, vložte ho do veľkého poľa **Secret** a ťuknite na **Add secret**.
 
-   ![Add the secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
+   ![Pridanie secretu](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
 Od nasledujúceho zostavenia sa súbory APK ukladajú aj na Disk Google.
 
@@ -364,7 +364,7 @@ Váš repozitár nikdy nič nezostaví sám: vy rozhodujete, kedy zostaviť, kto
 **Aktualizácie vášho súboru workflow** sú zriedkavé: iba keď sa zmení formulár **Run workflow**, napríklad kvôli novému variantu zostavenia, alebo raz, ak váš repozitár vznikol staršou verziou stránky nastavenia (prázdny repozitár s krátkym súborom workflow) alebo zo starej šablóny. Stránka [Aktualizácie a zmeny dokumentácie](../Maintenance/DocumentationUpdate.md) to vtedy oznámi. Váš secret `KEYSTORE_SET` zostáva bez zmeny. Na stránke nastavenia otvorte na konci kroku 1 časť **Updating your copy**:
 
 1. Ťuknite na **Otvoriť najnovší workflow**. V počítači kliknite vpravo hore nad súborom na **ikonu kopírovania** („Copy raw file“). V telefóne namiesto toho otvorte **textovú verziu** (plain-text version), stlačte a podržte text a potom zvoľte **Vybrať všetko** (Select all) a **Kopírovať** (Copy).
-2. Ťuknite na **Otvoriť môj súbor workflow**, potom na ponuku **⋯** vpravo hore v súbore a na **Edit file… In place** (on a computer, click the pencil).
+2. Ťuknite na **Otvoriť môj súbor workflow**, potom na ponuku **⋯** vpravo hore v súbore a na **Edit file… In place** (v počítači kliknite na ceruzku).
 3. Nahraďte celý text skopírovaným workflowom (v telefóne dlho podržte prst: **Vybrať všetko**, potom **Prilepiť** (Paste)).
 4. Ťuknite na **Commit changes…** a potom na **Commit changes**.
 
@@ -372,7 +372,7 @@ Prvý riadok súboru ukazuje jeho verziu.
 
 ## Riešenie problémov
 
-Something went wrong? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+Niečo sa pokazilo? Pozrite [riešenie problémov s AAPS Builder](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:
