@@ -35,7 +35,7 @@ Het [Omnipod System](https://www.omnipod.com/current-podders/resources/omnipod-s
 
 - ![Omnipod_Pod](../images/omnipod/Omnipod_Pod.png)  **Apparaat voor insulinetoediening**
 
-> Component that will interpret commands received from the Pod communication device originating from your AAPS enabled phone.
+> Onderdeel dat de opdrachten uitvoert die het van het pod-communicatieapparaat krijgt, en die komen van je telefoon met AAPS.
 > 
 > > - Een nieuwe Omnipod-pod (Eros-generatie - **GEEN DASH**)
 
@@ -47,7 +47,7 @@ Op deze pagina betekent **RileyLink** elk van de pod-communicatieapparaten die h
 
 **VEILIGHEID VOOROP** - begin niet aan dit proces in een situatie waarin je een fout niet kunt herstellen (extra pods, insuline, een opgeladen RileyLink en telefoon zijn een must).
 
-**Je Omnipod PDM werkt niet meer zodra de Omnipod-driver van AAPS je pod heeft geactiveerd**. Eerder gebruikte je je Omnipod PDM om opdrachten te verzenden naar je Eros-pod. Een Eros-pod kan slechts met één apparaat communiceren. Het apparaat dat de pod activeert is het enige apparaat dat vanaf dat moment met de pod kan communiceren. Dit betekent dat je je PDM **niet meer kunt gebruiken met je pod** zodra je een Omnipod Eros-pod hebt geactiveerd met je RileyLink via de Omnipod-driver van AAPS. De Omnipod-driver van AAPS met de RileyLink is nu je PDM. *This does NOT mean you should throw away your PDM, it is recommended to keep it around as a backup, and for emergencies when AAPS is not working correctly.*
+**Je Omnipod PDM werkt niet meer zodra de Omnipod-driver van AAPS je pod heeft geactiveerd**. Eerder gebruikte je je Omnipod PDM om opdrachten te verzenden naar je Eros-pod. Een Eros-pod kan slechts met één apparaat communiceren. Het apparaat dat de pod activeert is het enige apparaat dat vanaf dat moment met de pod kan communiceren. Dit betekent dat je je PDM **niet meer kunt gebruiken met je pod** zodra je een Omnipod Eros-pod hebt geactiveerd met je RileyLink via de Omnipod-driver van AAPS. De Omnipod-driver van AAPS met de RileyLink is nu je PDM. *Dit betekent NIET dat je je PDM moet weggooien. We raden aan om hem te bewaren als back-up en voor noodgevallen, als AAPS niet goed werkt.*
 
 **Er kan maar één RileyLink tegelijk met een pod communiceren.** **AAPS** onthoudt één gekoppelde RileyLink. Als je een andere koppelt, vervangt die de vorige.
 
@@ -162,7 +162,7 @@ Voordat je een pod kunt activeren, moet je RileyLink gekoppeld zijn en moet **Ri
     >     De schermafbeeldingen hierboven komen uit een eerdere versie van **AAPS**. In **AAPS** 4 is **Activeer Pod** een knop op het Omnipod-pompscherm, in plaats van in het menu **POD MGMT**.
     > ```
 
-02. Het scherm **Pod vullen** wordt getoond. Vul een nieuwe pod met genoeg insuline voor 3 dagen en luister naar twee pieptonen. Die betekenen dat de minimale hoeveelheid van 80 eenheden is gevuld. Maak de vulspuit helemaal leeg, ook nadat je de twee piepjes hebt gehoord. Houd er bij het berekenen van de insuline die je voor 3 dagen nodig hebt rekening mee dat het voorvullen van de pod 12 tot 15 eenheden kost. Haal de naalddop nog niet van de pod.
+02. Het scherm **Pod vullen** wordt getoond. Vul een nieuwe pod met genoeg insuline voor 3 dagen en luister naar twee pieptonen. Die betekenen dat de minimale hoeveelheid van 80 eenheden is gevuld. Maak de vulspuit helemaal leeg, ook nadat je de twee piepjes hebt gehoord. Houd er bij het berekenen van de insuline die je voor 3 dagen nodig hebt rekening mee dat het voorvullen van de pod 12 tot 15 eenheden kost. Haal de naalddop nog niet van de Pod.
 
     > ![Activate_Pod_3](../images/omnipod/Activate_Pod_3.png)
     > 
@@ -243,7 +243,7 @@ Om een pod uit te schakelen (nadat hij zijn maximale looptijd heeft bereikt, of 
    >    De schermafbeeldingen hierboven komen uit een eerdere versie van **AAPS**. In **AAPS** 4 is **Deactiveer Pod** een knop op het Omnipod-pompscherm, in plaats van in het menu **POD MGMT**.
    > ```
 
-2. Zorg op het scherm **Deactiveer Pod** eerst dat de RileyLink dicht bij de pod ligt, maar niet op of vlak naast de pod. Druk dan op **Volgende**. Een venster vraagt: *Een gedeactiveerde Pod kan niet opnieuw worden gebruikt. Nu deze Pod deactiveren?* Druk op **OK** om de pod te deactiveren, of op **Annuleren** om hem te houden. Deactiveren stopt alle insulinetoediening en kan niet ongedaan worden gemaakt.
+2. Zorg op het scherm **Deactiveer Pod** eerst dat de RileyLink dicht bij de pod ligt, maar niet op of vlak naast de pod. Druk dan op **Volgende**. Een venster vraagt: *Een gedeactiveerde Pod kan niet opnieuw worden gebruikt. Pod deactiveren?* Druk op **OK** om de Pod te deactiveren, of op **Annuleren** om hem te houden. Deactiveren stopt alle insulinetoediening en kan niet ongedaan worden gemaakt.
 
    > ![Deactivate_Pod_3](../images/omnipod/Deactivate_Pod_3.png)
 
@@ -325,7 +325,7 @@ Gebruik dit commando om de actieve, momenteel onderbroken pod, opdracht te geven
 
 Als de opdracht mislukt, toont een venster **Waarschuwing** de tekst "Hervatten van insulinetoediening is mislukt" met de reden. Controleer de verbinding met de RileyLink en probeer het opnieuw.
 
-### Pod-alarmen stilzetten
+### Pod-alarmen dempen
 
 *LET OP - De knop **Alarmen dempen** staat alleen op het Omnipod-pompscherm als de pod een actieve waarschuwing heeft (bijvoorbeeld de waarschuwing dat de pod verloopt of dat het reservoir bijna leeg is), en alleen als **Podwaarschuwingen automatisch bevestigen** uit staat.*
 
@@ -371,7 +371,7 @@ De schermafbeelding hierboven komt uit een eerdere **AAPS**-versie. In **AAPS** 
 
 (OmnipodEros-view-pod-history)=
 
-### Pod Historie bekijken
+### Pod-geschiedenis bekijken
 
 Deze sectie toont je hoe je je actieve pod geschiedenis kunt beoordelen en kan filteren op verschillende actiecategorieën. Met de podgeschiedenis kun je de acties en resultaten bekijken die naar je huidige actieve pod zijn gestuurd tijdens zijn levensduur van drie dagen (72–80 uur).
 
@@ -528,9 +528,9 @@ De schermafbeelding hierboven komt uit een eerdere versie van **AAPS**, waarin d
 
 - **Tijd op Pod:** toont de huidige tijd op de actieve pod. Het wordt gemarkeerd als het meer dan 5 minuten afwijkt van de tijd op de telefoon.
 
-- **Pod verloopt:** toont de datum en tijd waarop de actieve pod verloopt. De tekst wordt geel in de laatste 4 uur voor dit moment. Hij wordt nooit rood, omdat de pod daarna nog insuline blijft toedienen.
+- **Pod verloopt:** toont de datum en tijd waarop de actieve pod verloopt. De tekst wordt geel in de laatste 4 uur voor dit moment. Hij wordt nooit rood, omdat de Pod daarna nog insuline blijft toedienen.
 
-- **Harde einddatum Pod:** toont het einde van de extra tijd van de pod (8 uur na **Pod verloopt**, voor een maximale levensduur van de pod van 80 uur). De tekst wordt geel als de extra tijd begint (bij **Pod verloopt**) en rood in de laatste 4 uur voor het harde einde. Tijdens de extra tijd toont het veld ook de resterende tijd, bijvoorbeeld *(17m resterend)*. Bij het harde einde stopt de pod met insuline toedienen en moet hij vervangen worden.
+- **Harde einddatum Pod:** toont het einde van de extra tijd van de pod (8 uur na **Pod verloopt**, voor een maximale levensduur van de pod van 80 uur). De tekst wordt geel als de extra tijd begint (bij **Pod verloopt**) en rood in de laatste 4 uur voor het harde einde. Tijdens de extra tijd toont het veld ook de resterende tijd, bijvoorbeeld *(17m resterend)*. Bij het harde einde stopt de Pod met insuline toedienen en moet hij vervangen worden.
 
 - **Pod Status:** toont de status van de actieve pod (bijvoorbeeld **Geen actieve Pod**, **Actief** of **Onderbroken**).
 
@@ -618,7 +618,7 @@ De knoppen onderaan het pompscherm veranderen afhankelijk van de situatie. Knopp
 De schermafbeelding hierboven komt uit een eerdere **AAPS**-versie. In **AAPS** 4 is er geen menu Podbeheer: deze acties zijn knoppen direct op het Omnipod-pompscherm.
 ```
 
-- **Activeer Pod:** vult (voorvullen) en activeert een nieuwe pod. Getoond als er geen pod actief is. De knop is alleen te gebruiken als de RileyLink verbonden is.
+- **Activeer Pod:** vult (voorvullen) en activeert een nieuwe pod. Getoond als er geen Pod actief is. De knop is alleen te gebruiken als de RileyLink verbonden is.
 
   ![activate_pod](../images/omnipod/ICONS/omnipod_overview_pod_management_activate_pod.png)
 
@@ -627,7 +627,7 @@ De schermafbeelding hierboven komt uit een eerdere **AAPS**-versie. In **AAPS** 
   De schermafbeelding hierboven komt uit een eerdere versie van **AAPS**. In **AAPS** 4 is **Activeer Pod** een knop op het Omnipod-pompscherm, in plaats van in het menu Podbeheer.
   ```
 
-- **Deactiveer Pod:** deactiveert de pod die nu actief is. Zichtbaar zodra een pod gekoppeld is, ook als het activeren halverwege is gestopt (bijvoorbeeld omdat de pod tijdens het activeren een fout gaf). De knop is alleen te gebruiken als de RileyLink verbonden is. **AAPS** vraagt je om te bevestigen voordat het de pod deactiveert.
+- **Deactiveer Pod:** deactiveert de pod die nu actief is. Zichtbaar zodra een pod gekoppeld is, ook als het activeren halverwege is gestopt (bijvoorbeeld omdat de pod tijdens het activeren een fout gaf). De knop is alleen te gebruiken als de RileyLink verbonden is. **AAPS** vraagt je om te bevestigen voordat het de Pod deactiveert.
 
 - Gebruik deze opdracht om een pod te deactiveren die een gillend alarm geeft (fout 49).
 - Als het deactiveren mislukt, biedt de deactiveringswizard de optie **Pod verwijderen**.
@@ -747,7 +747,7 @@ Instellingen voor het pod-communicatieapparaat. Je koppelt het apparaat zelf met
 
 - **Loggen van batterijwissel in Acties inschakelen:** alleen beschikbaar als de instelling voor het batterijniveau hierboven aan staat. Sommige pod-communicatieapparaten werken met gewone batterijen die je kunt vervangen. Met deze instelling aan kun je een [careportal-invoer](#aaps-screens-careportal) **Pomp bat. wissel** vastleggen om de wissel te noteren en de leeftijd van de batterij op nul te zetten.
 
-### Bevestigings pieptonen
+### Bevestigingspieptonen
 
 De pod geeft bevestigingspieptonen bij toediening en wijziging van bolus, basaal, SMB en TBR.
 
@@ -828,7 +828,7 @@ Er zijn een paar punten waarin de Omnipod-pod anders werkt dan pompen met een sl
 
 De leeftijden van **insuline** en **canule** in de [statusregel](#screens-sensor-level-battery) van het hoofdscherm worden **na elke podwissel** op 0 dagen en 0 uur **gezet**. Dit komt door de manier waarop de Omnipod-pomp is gebouwd en werkt. De **pompbatterij** en het **insulinereservoir** zitten in elke pod zelf. Omdat de pod de canule direct in de huid brengt op de plek waar de pod zit, gebruiken Omnipod-pompen geen gewone slang. *Daarom worden na een podwissel de leeftijden van deze onderdelen automatisch op nul gezet.* De **Pomp batterij leeftijd** wordt niet getoond, omdat de batterij in de pod altijd langer meegaat dan de pod zelf (maximaal 80 uur).
 
-![Expanded status panel of a patch pump: cannula and insulin ages at 0h after a pod change, no pump battery row](../images/omnipod/Actions_Tab.png)
+![Uitgebreid statuspaneel van een patchpomp: leeftijd van canule en insuline op 0 uur na een podwissel, geen regel voor de pompbatterij](../images/omnipod/Actions_Tab.png)
 
 ### Niveaus
 
@@ -856,13 +856,13 @@ Het tonen van het batterijniveau is een instelling die je kunt aanzetten om het 
 
 ## Probleemoplossing
 
-### Pod-storingen
+### Podstoringen
 
 Pods falen soms door allerlei problemen, ook door hardwareproblemen met de Pod zelf. Het is beter om hiervoor niet naar Insulet te bellen, omdat AAPS geen goedgekeurd gebruik is. [Hier](https://github.com/openaps/openomni/wiki/Fault-event-codes) vind je een lijst met foutcodes die je helpt de oorzaak te vinden.
 
-### Pod-storingen met fout 49 voorkomen
+### Podstoringen met fout 49 voorkomen
 
-Deze fout heeft te maken met een verkeerde pod-status voor een opdracht, of met een fout tijdens een opdracht voor insulinetoediening. We raden aan om de synchronisatie met Nightscout op *alleen uploaden* te zetten: laat alle opties "Ontvang ... van NS" uit staan in de synchronisatie-instellingen van de Nightscout-client (zie [Nightscout](../SettingUpAaps/Nightscout.md)), om mogelijke fouten te voorkomen.
+Deze fout heeft te maken met een verkeerde Pod-status voor een opdracht, of met een fout tijdens een opdracht voor insulinetoediening. We raden aan om de synchronisatie met Nightscout op *alleen uploaden* te zetten: laat alle opties "Ontvang ... van NS" uit staan in de synchronisatie-instellingen van de Nightscout-client (zie [Nightscout](../SettingUpAaps/Nightscout.md)), om mogelijke fouten te voorkomen.
 
 ### Waarschuwingen ‘Pomp niet beschikbaar’
 
@@ -873,7 +873,7 @@ We raden aan om waarschuwingen voor een onbereikbare pomp op **120 minuten** te 
 
 ```{admonition} Importing settings can end your active Pod
 :class: warning
-Laat op de telefoon die de Pod al gebruikt **Vervang ook de pompinstellingen** uitgevinkt: de Pod-sessie blijft dan behouden en alleen de andere instellingen worden geïmporteerd. Vink dit alleen aan bij een bestand dat is geëxporteerd tijdens de Pod die je nu draagt. Zie [Pompen zonder slang](#ExportImportSettings-tubeless-pumps).
+Laat op de telefoon die de Pod al gebruikt **Vervang ook de pompinstellingen** uitgevinkt: de Podsessie blijft dan behouden en alleen de andere instellingen worden geïmporteerd. Vink dit alleen aan bij een bestand dat is geëxporteerd tijdens de Pod die je nu draagt. Zie [Pompen zonder slang](#ExportImportSettings-tubeless-pumps).
 ```
 
 De veiligste manier om **AAPS** opnieuw te installeren is tussen twee Pods:
@@ -896,7 +896,7 @@ Geen actieve podsessie gevonden. Je kunt deze waarschuwing tijdelijk wegdrukken 
 
 Informatieve waarschuwing dat de pod is onderbroken.
 
-#### Instellen van basaal profiel mislukt. De insulinetoediening kan onderbroken zijn! Please manually refresh the Pod status on the pump screen and resume delivery if needed.
+#### Instellen van basaal profiel mislukt. De insulinetoediening kan onderbroken zijn! Vernieuw de Pod-status handmatig op het pompscherm en hervat de toediening indien nodig.
 
 Informatieve waarschuwing dat het instellen van het basaalprofiel van de pod is mislukt. Open het Omnipod-pompscherm en druk op **Vernieuwen**, en daarna zo nodig op **Toediening hervatten**.
 
