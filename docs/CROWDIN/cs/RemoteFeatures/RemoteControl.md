@@ -7,8 +7,8 @@
 
 Existují čtyři vysoce účinné nástroje pro vzdálené řízení **AAPS**:
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), mainly for following: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [SMS příkazy](#RemoteControl_SMS-Commands) (telefon sledujícího může být Android nebo iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (zařízení sledujícího je telefon nebo tablet s Androidem, nebo počítač s Windows, Macem nebo Linuxem; na iPhonu si [aplikaci sestavíte sami](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS nebo jiný počítač/zařízení), hlavně pro sledování: viz poznámku o [ovládání z klienta](#client-master-control) v té části.  
+4) [Chytré hodinky](#RemoteControl_smartwatches) (Android)
 
 První tři možnosti jsou vhodné hlavně pro pečovatele/rodiče, ale chytré hodinky jsou velmi užitečné pro pečovatele/rodiče **i** pro dospělé s diabetem.
 
@@ -74,9 +74,9 @@ Uživatel musí zajistit, aby byly telefon s AAPS i telefon s AAPSClient synchro
 
 - Ve stejném nastavení zadejte **Přístupový token Nightscoutu**. Postupujte prosím podle pokynů [zde](https://nightscout.github.io/nightscout/security/#create-a-token). Na telefonu s **AAPS** použijte **admin token**: s ním **AAPS** vytvoří vlastní token pro každý telefon sledujícího.
 
-- Enable **Use websockets** on **both** phones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. Na obou telefonech také zrychlují synchronizaci, za cenu mírně vyšší spotřeby baterie.
+- Zapněte **Použít websockety** na **obou** telefonech. Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, na obou telefonech. Bez nich může **AAPSClient** **AAPS** sledovat, ale nemůže ho ovládat. Na obou telefonech také zrychlují synchronizaci, za cenu mírně vyšší spotřeby baterie.
 
-  Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+  Váš hosting Nightscoutu musí websockety podporovat. Pokud se spojení přes websockety stále přerušuje, vzdálené ovládání nefunguje. Viz [Řešení problémů s NSClientem](../GettingHelp/TroubleshootingNsClient.md).
 
 ![Nastavení > NSClientV3 s URL Nightscoutu, přístupovým tokenem Nightscoutu a Použít websockety](../images/preferences/settings_nsclient.png)
 
