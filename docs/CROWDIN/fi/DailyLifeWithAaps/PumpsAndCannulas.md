@@ -1,78 +1,78 @@
-# Pumps and cannulas
+# Pumput ja kanyylit
 
-## Changing infusion sets: insulin reservoirs and cannulas
+## Infuusiosettien vaihto: insuliinisäiliöt ja kanyylit
 
-The procedure described below is for tubed pumps only and does not apply to patch pumps like Omnipod, Medtrum Nano, Accu-Chek Solo etc. This procedure is sometimes referred to as a "set change", with a "full" set change including the insulin reservoir and cannula, and a "partial" set change referring to a change of cannula only.
+Alla kuvattu toimenpide koskee vain letkullisia pumppuja, ei patch-pumppuja (letkuttomat pumput), kuten Omnipod, Medtrum Nano, Accu-Chek Solo jne. Tätä toimenpidettä kutsutaan joskus ”setin vaihdoksi”: ”täydessä” setin vaihdossa vaihdetaan insuliinisäiliö ja kanyyli, ”osittaisessa” setin vaihdossa vain kanyyli.
 
-Patch pumps fill and prime themselves in their own activation wizard, and their cannula is already in the body. **AAPS** ei tarjoa niille täyttötoimintoa: **Esitäyttö/täyttö** ei näy **Hallinta**-paneelissa eikä pikatoimintopalkissa. The exception is the [Equil](../CompatiblePumps/Equil5.3.md), which can be taken off its base plate and primed into the air. See the page of your pump in [Compatible pumps](../Getting-Started/CompatiblePumps.md).
+Patch-pumput täyttyvät ja täyttävät kanyylinsa itse omassa aktivointiohjelmassaan, ja niiden kanyyli on jo kehossa. **AAPS** ei tarjoa niille täyttötoimintoa: **Esitäyttö/täyttö** ei näy **Hallinta**-paneelissa eikä pikatoimintopalkissa. Poikkeus on [Equil](../CompatiblePumps/Equil5.3.md), jonka voi irrottaa pohjalevystään ja täyttää ilmaan. Katso pumppusi sivu kohdasta [Yhteensopivat pumput](../Getting-Started/CompatiblePumps.md).
 
-Physical cartridge/reservoir changes cannot be done via **AAPS** and have to be carried out via the pump directly. These need to be logged in **AAPS** manually, once completed.
+Ampullia tai säiliötä ei voi vaihtaa fyysisesti **AAPS**:n kautta, vaan vaihto tehdään suoraan pumpulla. Kun vaihto on tehty, se on kirjattava **AAPS**:ään käsin.
 
 (pumps-cannulas-changing-reservoir-and-cannula)=
-### Guide for changing both the pump reservoir and cannula
+### Ohje sekä pumpun säiliön että kanyylin vaihtamiseen
 
-1. Irrota pumppu **AAPS**:ssä: paina päänäkymän [loop-kuvaketta](#AapsScreens-loop-status) ja valitse **Irrota pumppu** 1 tunniksi. The icon changes to a grey plug icon, indicating that the pump is disconnected.
+1. Irrota pumppu **AAPS**:ssä: paina päänäkymän [loop-kuvaketta](#AapsScreens-loop-status) ja valitse **Irrota pumppu** 1 tunniksi. Kuvake muuttuu harmaaksi pistokekuvakkeeksi, joka kertoo, että pumppu on irrotettu.
 
-2. Physically change the insulin reservoir: physically disconnect your pump from the body, and change the reservoir/cartridge and cannula as per manufacturer's instructions.
+2. Vaihda insuliinisäiliö fyysisesti: irrota pumppu kehostasi ja vaihda säiliö/ampulli ja kanyyli valmistajan ohjeiden mukaan.
 
-3. Prime/fill the tubing and cannula: this can be done directly on the pump. Be sure to eliminate any bubbles in the tubing.
+3. Täytä letku ja kanyyli: tämän voi tehdä suoraan pumpulla. Poista letkusta varmasti kaikki ilmakuplat.
 
-4. Attach the new cannula to the body. Once the cannula is inserted and the needle is removed, the attached cannula now has a small air gap which also needs to be primed. Näin kirjaat tämän **AAPS**:ään ja täytät kanyylin: avaa **Esitäyttö/täyttö** (päänäkymän laajennetusta tilapaneelista, **Hallinta**-paneelista tai [pikatoimintopalkin](QuickLaunch.md) painikkeena) ja valitse tilanteen mukaan **Kirjaa kanyylin vaihto** ja/tai **Kirjaa insuliinisäiliön vaihto**, jotta vaihto kirjataan. Now press the default insulin cannula prime amount (it is usually around 0.3 U, but check this value is correct for your cannula) and select **OK**. Read the summary message, and confirm to execute the priming by tapping **OK**.
+4. Kiinnitä uusi kanyyli kehoon. Kun kanyyli on asetettu ja neula poistettu, kiinnitetyssä kanyylissa on pieni ilmarako, joka on myös täytettävä. Näin kirjaat tämän **AAPS**:ään ja täytät kanyylin: avaa **Esitäyttö/täyttö** (päänäkymän laajennetusta tilapaneelista, **Hallinta**-paneelista tai [pikatoimintopalkin](QuickLaunch.md) painikkeena) ja valitse tilanteen mukaan **Kirjaa kanyylin vaihto** ja/tai **Kirjaa insuliinisäiliön vaihto**, jotta vaihto kirjataan. Paina nyt kanyylin oletustäyttömäärää (se on yleensä noin 0,3 U, mutta tarkista, että arvo on oikea kanyylillesi) ja valitse **OK**. Lue yhteenvetoviesti ja vahvista täyttö napauttamalla **OK**.
 
    ![Esitäyttö/täyttö Hallinta-paneelissa letkullisella pumpulla](../images/v4/Screens/manage_sheet_tube_pump.png)
 
 
 5. Yhdistä pumppu takaisin **AAPS**:ssä: paina harmaata pistokekuvaketta ja valitse **Yhdistä pumppu uudelleen**, jotta looppaus jatkuu.
 
-### Useful information concerning insulin/cannula changes
+### Hyödyllistä tietoa insuliinin ja kanyylin vaihdosta
 
-* Logging a pump site change resets Autosens to 100%. It also resets the corresponding cannula/insulin status lights and ages on the **AAPS** main screen.
+* Kanyylin vaihdon kirjaaminen palauttaa Autosensin arvoon 100 %. Se nollaa myös vastaavat kanyylin/insuliinin tilavalot ja iät **AAPS**:n päänäkymässä.
 
-* Voit asettaa tai säätää oletustäyttömääriä **Esitäyttö/täyttö**-asetuksissa – kirjoita ”prime” päänäkymän hakupalkkiin avataksesi ne (katso [Asetukset](../SettingUpAaps/Preferences.md)). See your instruction booklet in your cannula box for how many units (depending on needle length and tubing length) should be primed for your cannula.
+* Voit asettaa tai säätää oletustäyttömääriä **Esitäyttö/täyttö**-asetuksissa – kirjoita ”prime” päänäkymän hakupalkkiin avataksesi ne (katso [Asetukset](../SettingUpAaps/Preferences.md)). Katso kanyylipakkauksen käyttöohjeesta, montako yksikköä kanyylisi täyttöön tarvitaan (määrä riippuu neulan ja letkun pituudesta).
 
 * **AAPS** ei ota täyttötoiminnolla annosteltua insuliinia huomioon laskiessaan aktiivista insuliinia (IOB), ja se merkitään [Hoitohistoria](#aaps-screens-treatments)-näkymään nimellä ”Esitäyttö”.
-* **Esitäyttö/täyttö** toimii myös, kun pumppu on [irrotettu](#pumps-cannulas-disconnecting) **AAPS**:ssä, joten pumppua ei tarvitse yhdistää takaisin ennen uuden setin täyttöä. It is refused only while the pump itself reports that it is suspended.
+* **Esitäyttö/täyttö** toimii myös, kun pumppu on [irrotettu](#pumps-cannulas-disconnecting) **AAPS**:ssä, joten pumppua ei tarvitse yhdistää takaisin ennen uuden setin täyttöä. Se estetään vain silloin, kun pumppu itse ilmoittaa, että annostelu on keskeytetty.
 
-* Any insulin bolused from the pump during a pump disconnection will also not be taken into account by **AAPS**. Jos annat boluksen suoraan pumpulta, kun **AAPS** on irrotettu, voit pumpun takaisin yhdistämisen jälkeen kirjata tämän insuliinin (antamatta sitä boluksena) **Insuliini**-ikkunassa (katso alta [Annetun insuliinin kirjaaminen ilman bolusta](#pumps-cannulas-announce-insulin)).
+* **AAPS** ei myöskään ota huomioon insuliinia, joka on annettu boluksena pumpulta pumpun irrotuksen aikana. Jos annat boluksen suoraan pumpulta, kun **AAPS** on irrotettu, voit pumpun takaisin yhdistämisen jälkeen kirjata tämän insuliinin (antamatta sitä boluksena) **Insuliini**-ikkunassa (katso alta [Annetun insuliinin kirjaaminen ilman bolusta](#pumps-cannulas-announce-insulin)).
 
 ### Kanyyliin, pistokohtaan, letkuun ja/tai pumppuun liittyvät ongelmat
 
-If you are confident that you haven't received any insulin for a period of time, despite **AAPS** recording that you have, and you know exactly when the issue started (_e.g._ you remove the cannula and see that the cannula was kinked during the insertion process) you can correct this in **AAPS**, while being aware that the insulin may in fact have been delivered but may be slow to act for some reason.
+Jos olet varma, ettet ole saanut insuliinia jonkin aikaa, vaikka **AAPS** on kirjannut sen annetuksi, ja tiedät tarkalleen, milloin ongelma alkoi (_esim._ poistat kanyylin ja huomaat, että se taittui asettamisen aikana), voit korjata tämän **AAPS**:ssä. Muista kuitenkin, että insuliini on ehkä sittenkin annosteltu, mutta se vaikuttaa jostain syystä hitaasti.
 
 ```{admonition} Caution - Risk of Hypoglycemia
 :class: danger
-Only delete insulin delivery from **AAPS** with EXTREME caution, in case insulin _has_ actually been delivered, and monitor BG closely for the next 24 h.
+Poista insuliinin annostelu **AAPS**:stä vain ÄÄRIMMÄISEN varovasti, sillä insuliinia on _voitu_ todellisuudessa annostella, ja seuraa verensokeria tarkasti seuraavat 24 h.
 ```
 
-Jos haluat poistaa boluksia ja SMB:itä, joiden tiedät jääneen annostelematta, avaa **valikko** (☰), valitse [Hoitohistoria](#aaps-screens-treatments) ja poista **Hiilihydraatit ja bolus** -välilehdellä kirjatut boluksesi varovaisesti alkaen hetkestä, jolloin ongelma tapahtui. This will correct the "insulin on board" (IOB) value which is key for **AAPS**' calculations; if you now return to the main screen you will see that the IOB has reduced. Be aware that you cannot delete basal insulin which **AAPS** calculates to have been delivered, so that will still be taken into account by **AAPS**.
+Jos haluat poistaa boluksia ja SMB:itä, joiden tiedät jääneen annostelematta, avaa **valikko** (☰), valitse [Hoitohistoria](#aaps-screens-treatments) ja poista **Hiilihydraatit ja bolus** -välilehdellä kirjatut boluksesi varovaisesti alkaen hetkestä, jolloin ongelma tapahtui. Tämä korjaa aktiivisen insuliinin (IOB) arvon, joka on keskeinen **AAPS**:n laskelmille; kun palaat päänäkymään, näet, että IOB on pienentynyt. Huomaa, että et voi poistaa basaali-insuliinia, jonka **AAPS** laskee annostelluksi, joten **AAPS** ottaa sen edelleen huomioon.
 
-Jos insuliinin annostelun ongelma on vähemmän ilmeinen, _esim._ vuoto, tukos tai insuliinin valuminen kanyylia pitkin (tunneling), etkä tiedä, milloin ongelma alkoi, tai uskot, että osa insuliinista annosteltiin, sinun on oltava varovainen. You may detect these issues either by "smelling" the insulin, seeing a wet adhesive, encountering high glucose values or by getting an alarm. As you will never know how much insulin you got into your skin (which might be starting to work after a while) it will be hard to determine the correct amount of insulin which needs to be deducted from the current "insulin on board" (IOB) value. One strategy is to pause looping for 5 hours (or your specific duration of insulin action) after you resolved the insulin delivery problem, and resume looping afterwards. This will ensure that IOB is correct once you restart looping.
+Jos insuliinin annostelun ongelma on vähemmän ilmeinen, _esim._ vuoto, tukos tai insuliinin valuminen kanyylia pitkin (tunneling), etkä tiedä, milloin ongelma alkoi, tai uskot, että osa insuliinista annosteltiin, sinun on oltava varovainen. Voit huomata nämä ongelmat esimerkiksi insuliinin ”hajusta”, märästä kiinnitystarrasta, korkeista glukoosiarvoista tai hälytyksestä. Koska et koskaan tiedä, paljonko insuliinia ihoosi on päätynyt (ja se voi alkaa vaikuttaa jonkin ajan kuluttua), on vaikea määrittää oikeaa insuliinimäärää, joka pitäisi vähentää nykyisestä aktiivisen insuliinin (IOB) arvosta. Yksi tapa on keskeyttää looppaus 5 tunniksi (tai oman insuliinin vaikutusaikasi (DIA) ajaksi) sen jälkeen, kun olet korjannut insuliinin annosteluongelman, ja jatkaa looppausta sen jälkeen. Näin IOB on oikein, kun aloitat looppauksen uudelleen.
 
 (pumps-cannulas-disconnecting)=
-## Disconnecting the pump for showering or activity
+## Pumpun irrottaminen suihkun tai liikunnan ajaksi
 
-If you take your pump off for showering, bathing, swimming, contact sports or other activities you must let **AAPS** know that no insulin is being delivered, to keep the IOB correct. Pumpun voi irrottaa päänäkymän [loop-kuvakkeella](#AapsScreens-loop-status): paina sitä ja valitse **Irrota pumppu** ja tarvitsemasi kesto. Jos toiminta kestää suunniteltua kauemmin, avaa sama ikkuna uudelleen ja valitse uusi kesto kohdasta **Irrota pumppu**: irrotus pitenee, ja uusi kesto alkaa tästä hetkestä. You do not need to reconnect first.
+Jos irrotat pumpun suihkun, kylvyn, uinnin, kontaktilajien tai muun toiminnan ajaksi, sinun on kerrottava **AAPS**:lle, ettei insuliinia annostella, jotta IOB pysyy oikeana. Pumpun voi irrottaa päänäkymän [loop-kuvakkeella](#AapsScreens-loop-status): paina sitä ja valitse **Irrota pumppu** ja tarvitsemasi kesto. Jos toiminta kestää suunniteltua kauemmin, avaa sama ikkuna uudelleen ja valitse uusi kesto kohdasta **Irrota pumppu**: irrotus pitenee, ja uusi kesto alkaa tästä hetkestä. Pumppua ei tarvitse yhdistää ensin takaisin.
 
-As you are not getting any insulin while the pump is disconnected, you should reconnect every two hours to catch up for the missing basal. You can do this by connecting, bolusing the missing basal amounts (_e.g._ of the last two hours) before disconnecting again. This should help to avoid a severe lack of insulin which could result in diabetic ketoacidosis (DKA). If it is inconvenient to reconnect the pump during activity (cannula site is covered by wearing a wetsuit _etc._), consider a pen injection instead. This manual injection can be logged in **AAPS**, and doesn't have to be logged at the time of injection (just make a note of the time of injection) since you can announce the insulin and backdate the time the insulin was actually given when you reconnect the pump.
+Koska et saa insuliinia pumpun ollessa irrotettuna, sinun kannattaa yhdistää pumppu takaisin kahden tunnin välein ja korvata puuttuva basaali. Voit tehdä tämän yhdistämällä pumpun, antamalla puuttuvan basaalin määrän (_esim._ kahdelta viimeiseltä tunnilta) boluksena ja irrottamalla pumpun sitten uudelleen. Näin vältät vakavan insuliinin puutteen, joka voi johtaa diabeettiseen ketoasidoosiin (DKA). Jos pumpun yhdistäminen takaisin on hankalaa toiminnan aikana (kanyylin kohta on _esim._ märkäpuvun alla), harkitse pistosta insuliinikynällä. Tämän pistoksen voi kirjata **AAPS**:ään, eikä sitä tarvitse kirjata pistoshetkellä (merkitse vain pistoksen aika muistiin), koska voit pumpun takaisin yhdistämisen jälkeen kirjata insuliinin ja asettaa sen todellisen antoajan taaksepäin.
 
 (pumps-cannulas-announce-insulin)=
-## To announce delivered insulin without actually bolusing
+## Annetun insuliinin kirjaaminen ilman bolusta
 
-Näin kirjaat insuliinin, joka annettiin pumpulta **AAPS**:n ollessa irrotettuna, tai kynäpistokset: avaa [Insuliini-ikkuna](#aaps-screens-buttons-insulin) (alanavigoinnin **Hoidot** tai QuickLaunch-painike), syötä määrä yksikköinä ja ota käyttöön **Bolus vain kirjataan (pumppu ei annostele sitä)**. Sen jälkeen **Aika**-rivillä (asetettu arvoon **Nyt**) voit kirjata pistoksen todellisen ajan: voit jättää sen huomiotta, jos pistos annettiin äskettäin. If the bolus was given some time ago, use **-** to move the time back (_e.g._ -30 min), or open the row with the chevron to pick the exact date and time. **AAPS** will then take into account the duration of insulin action and calculate the remaining insulin still in the system accordingly.
+Näin kirjaat insuliinin, joka annettiin pumpulta **AAPS**:n ollessa irrotettuna, tai kynäpistokset: avaa [Insuliini-ikkuna](#aaps-screens-buttons-insulin) (alanavigoinnin **Hoidot** tai QuickLaunch-painike), syötä määrä yksikköinä ja ota käyttöön **Bolus vain kirjataan (pumppu ei annostele sitä)**. Sen jälkeen **Aika**-rivillä (asetettu arvoon **Nyt**) voit kirjata pistoksen todellisen ajan: voit jättää sen huomiotta, jos pistos annettiin äskettäin. Jos bolus annettiin jokin aika sitten, siirrä aikaa taaksepäin painikkeella **-** (_esim._ -30 min) tai avaa rivi nuolikuvakkeella ja valitse tarkka päivämäärä ja aika. **AAPS** ottaa sitten huomioon insuliinin vaikutusajan ja laskee sen mukaan, paljonko insuliinia elimistössä vielä on.
 
-If you are using **AAPS** as a caregiver, you can remotely disconnect (and reconnect) the pump very easily by [SMS command](../RemoteFeatures/SMSCommands.md) using commands such as "pump disconnect 120" and "pump connect 120". The range of duration for remote disconnect is from 1 - 120 min, (in this example it is 120 minutes). This is very useful if the **AAPS** handset is inconvenient for you to access, buried in a pump belt on a kid who is running off towards the swimming complex, or being closely guarded (or in use) by a teenager.
+Jos käytät **AAPS**:ää omaisena, voit irrottaa (ja yhdistää takaisin) pumpun etänä hyvin helposti [SMS-komennolla](../RemoteFeatures/SMSCommands.md), esimerkiksi komennoilla "pump disconnect 120" ja "pump connect 120". Etäirrotuksen kesto voi olla 1–120 min (tässä esimerkissä 120 minuuttia). Tämä on erittäin hyödyllistä, jos **AAPS**-puhelimeen on hankala päästä käsiksi, esimerkiksi kun se on pumppuvyössä uimahalliin juoksevalla lapsella tai teini vartioi sitä tarkasti (tai käyttää sitä).
 
-## Reconnecting the pump after activity
+## Pumpun yhdistäminen takaisin liikunnan jälkeen
 
-After a long disconnection (1 - 2 hours) it is fairly common for **AAPS** to calculate that you now have negative IOB. When you reconnect the pump, depending on preference/current glucose level/planned food or subsequent activity, you can either:
+Pitkän irrotuksen (1–2 tuntia) jälkeen on melko tavallista, että **AAPS** laskee IOB:si olevan nyt negatiivinen. Kun yhdistät pumpun takaisin, voit mieltymyksesi, nykyisen glukoosiarvon, suunnitellun ruokailun tai tulevan liikunnan mukaan joko:
 
-a) Just reconnect the pump in **AAPS** (grey-to-green, for closed loop) and leave it up to **AAPS** to start to deliver insulin again
+a) Yhdistää pumpun vain takaisin **AAPS**:ssä (harmaa muuttuu vihreäksi, closed loop -käytössä) ja antaa **AAPS**:n aloittaa insuliinin annostelu uudelleen
 
-_or_
+_tai_
 
-b) If you want to be more aggressive (for example, you are heading for hyperglycemia), you can open the [Bolus wizard](#aaps-screens-bolus-wizard) and bolus for zero carbs, to immediately deliver the calculated missing insulin as a bolus.
+b) Jos haluat toimia aggressiivisemmin (esimerkiksi olet menossa kohti hyperglykemiaa), voit avata [boluslaskurin](#aaps-screens-bolus-wizard) ja antaa boluksen nollalle hiilihydraatille, jolloin laskettu puuttuva insuliini annostellaan heti boluksena.
 
-Which strategy you prefer is highly personal, and is best determined by trial and error.
+Kumpi tapa sopii sinulle paremmin, on hyvin yksilöllistä, ja sen löytää parhaiten kokeilemalla.
 
 
 (Aapsscreens-site-rotation)=
@@ -80,38 +80,38 @@ Which strategy you prefer is highly personal, and is best determined by trial an
 
 **Hallinta → Pistokohtien kierto** avaa Pistokohtien kierto -ikkunan View mode -tilassa (katselutila):
 
-- With the two buttons at the top (cannula icon and sensor icon), you can show Cannula sites only, Sensor sites only, or both
-- All Cannula change and Sensor change events from the past 45 days are available.
-- Click on a Site area, or in one entry in the list below to filter the list with only entries in selected area. The selected area will be highlighted in light green color.
-- Tap the **pencil** icon next to an entry to open the Edit view and update its Site location, Arrow or Note
+- Ylhäällä olevilla kahdella painikkeella (kanyylikuvake ja sensorikuvake) voit näyttää vain kanyylien kohdat, vain sensorien kohdat tai molemmat
+- Kaikki viimeisten 45 päivän kanyylin- ja sensorinvaihtotapahtumat ovat käytettävissä.
+- Napauta pistokohdan aluetta tai yhtä alla olevan luettelon merkintää, niin luettelossa näkyvät vain valitun alueen merkinnät. Valittu alue korostetaan vaaleanvihreällä.
+- Napauta merkinnän vieressä olevaa **kynä**kuvaketta, niin muokkausnäkymä avautuu ja voit päivittää merkinnän pistokohdan sijainnin, nuolen tai muistiinpanon
 
-![View Mode](../images/SiteRotation/ViewMode.png)
+![Katselutila](../images/SiteRotation/ViewMode.png)
 
 - **Ratas**kuvake (oikealla ylhäällä) avaa asetukset: **Käyttäjäprofiili pistokohtien kiertoon** avaa ikkunan, jossa valitset **Mies**, **Nainen** tai **Lapsi**, ja kytkimillä **Hallitse pumpun pistokohtien kiertoa** ja **Hallitse CGM:n pistokohtien kiertoa** valitset, mitä pistokohtia hallitset.
 
-![Settings](../images/SiteRotation/Settings.png)
+![Asetukset](../images/SiteRotation/Settings.png)
 
 ![Käyttäjäprofiili pistokohtien kiertoon -ikkuna](../images/SiteRotation/Type.png)
 
 *Huomautus: tämä asetus määrää, avautuuko Pistokohtien kierto -ikkuna (Edit mode) automaattisesti, kun uusi merkintä tehdään ”Esitäyttö/täyttö”- tai ”Sensorin asetus” -painikkeella.*
 
-- For Site change done directly from Pump, you have to open the View Mode and Edit the new entry to select Location and Arrow
+- Jos kanyylin vaihto on tehty suoraan pumpulta, sinun on avattava katselutila ja muokattava uutta merkintää, jotta voit valita sijainnin ja nuolen
 
-Edit Mode allows you to select Location, Arrow, and Note associated to selected Entry:
+Muokkaustilassa voit valita valittuun merkintään liittyvän sijainnin, nuolen ja muistiinpanon:
 
-- The entry being edited is shown below the body images, with its type icon (cannula or sensor)
-- Front and back views are shown side by side: tap the area where you placed it
-- Once a site is selected (highlighted in green), the list below shows all entries made in this site in the past 45 days.
+- Muokattava merkintä näkyy kehokuvien alapuolella tyyppikuvakkeineen (kanyyli tai sensori)
+- Etu- ja takanäkymä näkyvät vierekkäin: napauta aluetta, johon asetit sen
+- Kun pistokohta on valittu (korostettu vihreällä), alla olevassa luettelossa näkyvät kaikki tähän kohtaan viimeisten 45 päivän aikana tehdyt merkinnät.
 
-![Edit Mode](../images/SiteRotation/EditMode.png)
+![Muokkaustila](../images/SiteRotation/EditMode.png)
 
 - Voit lisätä valinnaisen nuolen napauttamalla merkinnän oikealla puolella olevaa nuolikuvaketta: **Valitse nuoli** -ikkunassa voit määrittää tarkemman kohdan tai podin asennon
 
-![Position](../images/SiteRotation/EditModeSub.png)
+![Sijainti](../images/SiteRotation/EditModeSub.png)
 
 - Voit myös lisätä valitusta pistokohdasta muistiinpanon (**Muistiinpano**)
-- Tap the **save** icon (upper right) to record the site
+- Tallenna pistokohta napauttamalla **tallennus**kuvaketta (oikealla ylhäällä)
 
-Filtering can be done graphically on the image, or clicking a therapy event in the list To remove filtering, just click on the image outside any sites
+Suodatuksen voi tehdä kuvassa graafisesti tai napauttamalla luettelossa olevaa hoitotapahtumaa Poista suodatus napauttamalla kuvaa minkä tahansa pistokohdan ulkopuolelta
 
-![Filtering](../images/SiteRotation/Filtering.png)
+![Suodatus](../images/SiteRotation/Filtering.png)
