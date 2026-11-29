@@ -7,7 +7,7 @@ _Queste istruzioni servono a configurare AAPS e il tuo micro se usi uAP 550S. Il
 Il micro funziona con normali **batterie AAA**.
 
 (AP550-Insulin-Pump-pairing-pump)=
-## Pairing pump
+## Accoppiamento del micro
 
 * Nella schermata principale di AAPS premi il menu (☰) in alto a sinistra e vai su **Configurazione**.
 * Nella sezione Micro seleziona **AP550**. ![Configurazione AP550 in AAPS](../images/AP550/configureBuilder.jpg)
@@ -243,7 +243,7 @@ La schermata panoramica di AP550 mostra lo stato del micro:
 * **Stato connessione**: un elenco delle connessioni e disconnessioni passate.
 * **Attiva/disattiva suono micro**: disattiva o riattiva il suono del micro. Prima AAPS ti chiede di confermare.
 
-## Settings
+## Impostazioni
 
 Apri le impostazioni del micro da Configurazione (icona a forma di ingranaggio accanto ad AP550):
 
