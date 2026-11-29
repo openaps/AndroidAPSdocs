@@ -82,7 +82,7 @@ Il est fortement recommandé de suivre cette procédure avec un **nouveau capteu
 
 (minimallooper-started-sensor)=
 
-### Et si mon capteur est déjà démarré ? Can I still get readings in xDrip? OUI !
+### Et si mon capteur est déjà démarré ? Puis-je quand même recevoir des valeurs dans xDrip ? OUI !
 
 Beaucoup de personnes ont demandé si cette méthode fonctionne avec un capteur déjà actif, et je peux répondre un grand **OUI** : vous pouvez démarrer un capteur déjà en cours.
 
@@ -94,7 +94,7 @@ Beaucoup de personnes ont demandé si cette méthode fonctionne avec un capteur 
 
 ## Comment démarrer un capteur FSL2 en mode Bluetooth natif avec LL et xDrip
 
-*REMARQUE : si des paramètres sur les captures d'écran ne sont pas mis en évidence par un CADRE et sont DÉCOCHÉS (c.-à-d. désactivés), alors GARDEZ-LES DÉSACTIVÉS. Les captures d'écran montrent une configuration qui fonctionne pour TOUS les paramètres affichés. If you want to experiment turning other features on/off after you have a working sensor, you are free to do so at your own risk.*
+*REMARQUE : si des paramètres sur les captures d'écran ne sont pas mis en évidence par un CADRE et sont DÉCOCHÉS (c.-à-d. désactivés), alors GARDEZ-LES DÉSACTIVÉS. Les captures d'écran montrent une configuration qui fonctionne pour TOUS les paramètres affichés. Si vous voulez essayer d'activer ou de désactiver d'autres fonctions une fois que votre capteur fonctionne, vous pouvez le faire, à vos propres risques.*
 
 (minimallooper-step1)=
 
@@ -253,7 +253,7 @@ Sur l'écran **Start New Sensor**, appuyez sur **Start Sensor**. Une question s'
 
 ### Étape 7 : attendre 60 secondes et scanner à nouveau le capteur en NFC
 
-A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth device that xDrip will use to retrieve the readings. Une fois terminé, vous verrez une notification indiquant **NEW SENSOR STARTED**.
+Un deuxième scan NFC est nécessaire pour **AJOUTER** le capteur comme appareil Bluetooth que xDrip utilisera pour récupérer les valeurs. Une fois terminé, vous verrez une notification indiquant **NEW SENSOR STARTED**.
 
 ![Scan xDrip](../images/minimal00per/xdripscan2.png)
 
@@ -288,7 +288,7 @@ Il changera les paramètres Bluetooth de xDrip comme suit :
 
 ### Étape 9 : vérifier que le capteur est connecté et envoie des données
 
-Appuyez sur le menu hamburger en haut à gauche de l'écran d'accueil de xDrip et choisissez **System Status**. Sur l'écran System Status, le champ **Bluetooth Device:** actif affiche le nom Bluetooth du FSL2 au format **ABB___XXXXXXXXXXX**, où les XXX représentent le numéro de série du capteur. The **Connection Status** field displays **Connected** and the **Sensor Start:** field displays the time the sensor was started.
+Appuyez sur le menu hamburger en haut à gauche de l'écran d'accueil de xDrip et choisissez **System Status**. Sur l'écran System Status, le champ **Bluetooth Device:** actif affiche le nom Bluetooth du FSL2 au format **ABB___XXXXXXXXXXX**, où les XXX représentent le numéro de série du capteur. Le champ **Connection Status** affiche **Connected** et le champ **Sensor Start:** affiche l'heure de démarrage du capteur.
 
 ![Scan xDrip](../images/minimal00per/xdripSSlog.png)
 
@@ -301,8 +301,8 @@ Sur l'écran **BT Device** (balayez vers la gauche), vous pouvez vérifier d'aut
 - **Phone Service State:** la dernière fois que le téléphone a établi une connexion BT avec le capteur (cela doit être il y a moins de 5 minutes)
 - **Bluetooth Device:** affiche l'état actuel de la connexion (**Connected** ou **Disconnected**)
 - **Device Mac Address** : c'est l'identifiant matériel du capteur
-- **Bluetooth Pairing**: This should be **<u>Disabled, tap to enable</u>**. Faites attention à NE PAS appuyer dessus. Si vous appuyez dessus par erreur, appuyez à nouveau jusqu'à ce qu'il revienne sur Disabled.
-- **Slowest wake up** : vous pouvez l'ignorer. xDrip doesn't spend its time waiting for readings: it will start expecting them after a certain time (traditionally 5 minutes). Si aucune donnée n'arrive à ce moment-là, vous verrez "Woke up early", ce qui signifie que xDrip attendait des données mais qu'il n'y en a pas. Slowest wake up est le plus long délai observé avant de recevoir normalement les données.
+- **Bluetooth Pairing** : doit afficher **<u>Disabled, tap to enable</u>**. Faites attention à NE PAS appuyer dessus. Si vous appuyez dessus par erreur, appuyez à nouveau jusqu'à ce qu'il revienne sur Disabled.
+- **Slowest wake up** : vous pouvez l'ignorer. xDrip n'attend pas les valeurs en permanence : il commence à les attendre après un certain temps (en général 5 minutes). Si aucune donnée n'arrive à ce moment-là, vous verrez "Woke up early", ce qui signifie que xDrip attendait des données mais qu'il n'y en a pas. Slowest wake up est le plus long délai observé avant de recevoir normalement les données.
 - **Next Wake up** : doit indiquer 5 minutes
 
 ![Scan xDrip](../images/minimal00per/xdripSStat.png)
@@ -347,7 +347,7 @@ Sur l'écran **BT Device** (balayez vers la gauche), vous pouvez vérifier d'aut
 
 &nbsp;
 
-- **3rd party NFC scanning device no longer required** 3rd party NFC scanning devices such as (Miaomiao or Blucon) are no longer needed *(but can still be used)* to collect readings as the sensor alone can deliver them now via Bluetooth. Moins de matériel signifie moins de pannes possibles, moins d'appareils à recharger et une configuration plus simple.
+- **Plus besoin d'un lecteur NFC tiers** Les lecteurs NFC tiers (comme Miaomiao ou Blucon) ne sont plus nécessaires *(mais peuvent toujours être utilisés)* pour recevoir les valeurs, car le capteur seul peut maintenant les envoyer par Bluetooth. Moins de matériel signifie moins de pannes possibles, moins d'appareils à recharger et une configuration plus simple.
 
 &nbsp;
 
@@ -379,7 +379,7 @@ Sur l'écran **BT Device** (balayez vers la gauche), vous pouvez vérifier d'aut
 
 &nbsp;
 
-- **Les appareils de scan NFC tiers peuvent encore être utilisés**. Oui, j'ai mis cela dans les inconvénients, mais je voulais aussi montrer que si quelque chose ne va pas avec le capteur et que LL en prend le contrôle, vous pouvez toujours revenir à un appareil de scan NFC posé sur le capteur pour obtenir les valeurs dans xDrip. You can also use this device instead of a direct Bluetooth connection if you are more comfortable with a setup consisting of a 3rd party NFC scanning device (Miaomiao, Blucon). Certains téléphones ne fonctionnent pas bien avec l'association Bluetooth native au capteur et la récupération des données. Vous pouvez utiliser ces appareils en secours ou de façon normale. Dans les deux cas, vous gardez cette option.
+- **Les appareils de scan NFC tiers peuvent encore être utilisés**. Oui, j'ai mis cela dans les inconvénients, mais je voulais aussi montrer que si quelque chose ne va pas avec le capteur et que LL en prend le contrôle, vous pouvez toujours revenir à un appareil de scan NFC posé sur le capteur pour obtenir les valeurs dans xDrip. Vous pouvez aussi utiliser cet appareil au lieu d'une connexion Bluetooth directe si vous préférez une configuration avec un lecteur NFC tiers (Miaomiao, Blucon). Certains téléphones ne fonctionnent pas bien avec l'association Bluetooth native au capteur et la récupération des données. Vous pouvez utiliser ces appareils en secours ou de façon normale. Dans les deux cas, vous gardez cette option.
 - Si vous voulez utiliser le **lecteur FSL** comme appareil de scan NFC pour lire les valeurs, vous DEVEZ démarrer le capteur FSL2 avec le **TOUT PREMIER scan NFC** pour préchauffer le capteur **D'ABORD AVEC LE LECTEUR**.
 
 &nbsp;
@@ -399,7 +399,7 @@ Sur l'écran **BT Device** (balayez vers la gauche), vous pouvez vérifier d'aut
 - **FSL** - FreeStyle Libre
   - **Libre 1 (FSL1)** - NFC seulement. Première version du capteur
 
-  - **Libre 2 (FSL2)** - Bluetooth and NFC. Deuxième version du capteur.
+  - **Libre 2 (FSL2)** - Bluetooth et NFC. Deuxième version du capteur.
 
   - **Libre 3 (FSL3)** - Bluetooth et NFC. Troisième version du capteur, plus petite. Pas pris en charge par OOP2 (voir Juggluco).
 
@@ -413,7 +413,7 @@ Sur l'écran **BT Device** (balayez vers la gauche), vous pouvez vérifier d'aut
 
 - **OOP1** - Out of Process Algorithm version 1, l'application tierce qui reçoit les valeurs brutes (envoyées à xDrip par le capteur, par Bluetooth ou scan NFC), puis utilise un algorithme (très proche de l'algorithme matériel de la puce du capteur) pour traiter ces valeurs brutes. Elle renvoie à xDrip une glycémie étalonnée (par l'algorithme OOP1, pas par les étalonnages natifs de xDrip), que xDrip affiche ou traite ensuite avec son propre étalonnage (avec une mesure au doigt) si nécessaire.
 
-- **OOP2** - Out of Process Algorithm version 2, the 3rd party app that receives encrypted data delivered from the FSL 2 sensor (by Bluetooth or NFC scan) and then decrypts the encrypted data. Une fois déchiffrées, les données sont envoyées à xDrip.
+- **OOP2** - Out of Process Algorithm version 2, l'application tierce qui reçoit les données chiffrées envoyées par le capteur FSL 2 (par Bluetooth ou par scan NFC), puis les déchiffre. Une fois déchiffrées, les données sont envoyées à xDrip.
 
  
 
@@ -474,4 +474,4 @@ Si l'âge du capteur n'avance pas, cela peut aussi indiquer un problème avec vo
 2. Menu xDrip -> System status -> Forget device
 3. Scannez le capteur avec le NFC de xDrip. Attendez au moins une minute
 4. Menu xDrip -> Start sensor. Attendez au moins une minute
-5. Scan the sensor with xDrip NFC, a few times, always waiting at least one minute between two scans.
+5. Scannez le capteur plusieurs fois avec le NFC de xDrip, en attendant toujours au moins une minute entre deux scans.
