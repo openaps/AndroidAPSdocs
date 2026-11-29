@@ -54,7 +54,7 @@
 
 **与您的内分泌科医生讨论目标**
 
-糖尿病管理因人而异。任何建议目标值都应与内分泌科医生或医疗团队讨论。 If used correctly, AAPS’ statistics can be an effective tool to follow __BG__ trends and monitor progress.
+糖尿病管理因人而异。任何建议目标值都应与内分泌科医生或医疗团队讨论。如果使用得当，AAPS 的统计可以成为跟踪__血糖__趋势和监测进展的有效工具。
 
 ![统计数据](../images/Maintenance/statistics3.png)
 
@@ -73,7 +73,7 @@ HbA1c: 基于 CGM 测量平均值估算的糖化血红蛋白值。此为指示�
 
 - **图表**：从午夜到午夜的一天。曲线是 **中位数**（在该时刻，您的读数有一半更低，一半更高）。曲线周围的一条带显示您中间一半的读数（**25–75%**），更宽的一条带显示大部分读数（**10–90%**）。带越窄，说明您在该时刻的血糖每天越相似。虚线标出您的 **低值标记**、140 mg/dL（7.8 mmol/L）和您的 **高值标记**。
 - **血糖概览**：在您的范围内、在严格范围内（70–140 mg/dL 或 3.9–7.8 mmol/L）、高于和低于您的范围的时间，然后是您的 **平均值** 和 **中位数** 血糖。您的范围是在[可视化范围](#Preferences-range-for-visualization)中设置的 **低值标记** 和 **高值标记**。
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. 和上面的 HbA1c 一样，它们可能与您的血液 HbA1c 检测结果不一致。
+- **eA1c** 和 **GMI**：根据您的 CGM 读数计算的两种 HbA1c 估计值，以 % 显示，下方显示对应的 mmol/mol 值。和上面的 HbA1c 一样，它们可能与您的血液 HbA1c 检测结果不一致。
 - **SD**（标准差）和 **CV**（变异系数）：您的血糖波动有多大。数值越低，说明血糖越平稳。
 - **天**：使用了多少天的 CGM 数据。
 
@@ -90,7 +90,7 @@ HbA1c: 基于 CGM 测量平均值估算的糖化血红蛋白值。此为指示�
 - **原始 TDD** / **净 TDD**：选择实际输注的每日总剂量，或减去用于碳水化合物的胰岛素后的 TDD。
 - **循环偏移**：移动周期的起点（0 至 27 天）。
 
-![Statistics: the Cycle tab with the TDD Cycle Pattern](../images/Maintenance/statistics_cycle.png)
+![统计：带有 TDD 周期模式的周期选项卡](../images/Maintenance/statistics_cycle.png)
 
 至少需要 56 天的数据（2 个周期）。数据较少时，卡片显示 **数据不足（至少需要 56 天的数据才能完成 2 个周期计算）**。只有在您打开 **周期** 选项卡时才会计算该模式，因为它要读取 168 天的数据。
 
@@ -119,7 +119,7 @@ HbA1c: 基于 CGM 测量平均值估算的糖化血红蛋白值。此为指示�
 ![碳水&大剂量](../images/Maintenance/TreatmentsView1.png)
 
 在此选项卡上，您可以查看大剂量和碳水化合物的记录。每个大剂量（第 **1** 行）在胰岛素量旁边显示与其相关的剩余 IOB。大剂量胰岛素的来源可以是：
-* Meal (manually entered through the Insulin, Quick Wizard or Bolus Wizard buttons)
+* 餐（通过胰岛素、快速向导或大剂量向导按钮手动输入）
 * 使用SMB功能时的SMB
 
 碳水化合物条目（第 **2** 行）显示其克数。
@@ -149,9 +149,9 @@ HbA1c: 基于 CGM 测量平均值估算的糖化血红蛋白值。此为指示�
 * 正 IOB：临时基础率高于配置文件中设置的基础率
 * 负 IOB：零临时基础率（如第 **1** 行），或临时基础率低于配置文件中设置的基础率
 
-Deleting the entries only affects your reports in Nightscout and will probably distort your real IOB - it is not recommended.
+删除条目只会影响您在 Nightscout 中的报告，而且很可能会使您的实际 IOB 失真，因此不建议这样做。
 
-On the left of a line, a red S means “Suspend”: it happens when basal is not currently delivered. 例如，在更换 Pod 的过程中，这是正常情况。
+行的左侧有红色 S 表示“暂停”（Suspend）：当前未输注基础率时会出现。例如，在更换 Pod 的过程中，这是正常情况。
 
 ### 临时目标
 
@@ -180,7 +180,7 @@ On the left of a line, a red S means “Suspend”: it happens when basal is not
 
 ![Running mode](../images/Maintenance/TreatmentsView6.png)
 
-This tab shows the history of [loop status](#AapsScreens-loop-status) changes: open, closed, LGS, suspend, disconnect.
+此选项卡显示[闭环状态](#AapsScreens-loop-status)变化的历史记录：开环、闭环、LGS、暂停、断开连接。
 
 ### 用户条目
 
