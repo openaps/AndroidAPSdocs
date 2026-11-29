@@ -185,11 +185,11 @@
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+האינסולין החדש כבר נמצא במשאבה לפני שהפרופיל עם הריכוז החדש נכתב אליה. עד שהפרופיל נכתב, המשאבה נותנת כמות שגויה של אינסולין.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- כל עוד הפרופיל עדיין לא נכתב, **AAPS** מסרב לבולוסים, ל-SMB, לבזאלי זמני ולבולוסים מורחבים: *הפרופיל עם האינסולין החדש עדיין לא נכתב למשאבה. לא ניתן לתת אינסולין עד שהוא נכתב.* תיחול וביטול עדיין עובדים.
+- אם כתיבת הפרופיל נכשלת, **AAPS** מפעיל התראה **החלפת האינסולין נכשלה**, ומפעיל אותה שוב בכל ניסיון חוזר, עד שהפרופיל נכתב. **יש לנתק או להסיר את המשאבה**, לבדוק את רמת הסוכר בדם ולתת אינסולין בדרך אחרת אם צריך. יש לחבר שוב את המשאבה רק אחרי שהפרופיל נכתב.
+- אם התיחול עצמו נכשל, גם האינסולין לא מוחלף. אם האינסולין החדש כבר נמצא במשאבה, אין לחבר את המשאבה, ויש לבצע שוב את החלפת האינסולין.
 ```
 
 אם **החלפת פרופיל** זמנית (עם משך) פועלת בזמן שמחליפים את האינסולין, האינסולין החדש ניתן גם לפרופיל שחוזר כאשר ההחלפה הזמנית מסתיימת. האינסולין הישן לא חוזר.
