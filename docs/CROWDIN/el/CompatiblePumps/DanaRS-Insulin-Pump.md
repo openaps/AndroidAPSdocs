@@ -38,7 +38,7 @@
 
 * Στην οθόνη της αντλίας, πατήστε **Σύζευξη**. Το **AAPS** αναζητά κοντινές αντλίες.
 
-* Πατήστε την αντλία σας στη λίστα. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* Πατήστε την αντλία σας στη λίστα. Αν το τηλέφωνό σας έχει ακόμα μια παλιά σύζευξη Bluetooth με αυτήν την αντλία (για παράδειγμα αφού καταργήθηκε η σύζευξη στην ίδια την αντλία ή αφού έγινε σύζευξη με άλλο τηλέφωνο), το **AAPS** την αφαιρεί πρώτα και ξεκινά νέα σύζευξη. Δεν χρειάζεται να αφαιρέσετε την αντλία από τις ρυθμίσεις Bluetooth του Android.
     
     ![Η οθόνη σύζευξης με μια αντλία Dana που βρέθηκε στη σάρωση](../images/DanaRS_i_Pairing.png)
 
