@@ -32,9 +32,9 @@ Android може да постави телефона ви в режим на з
 
 Начин да заобиколите проблемите с връзката в Azure е в Application settings да зададете HTTP protocol на 2.0 и Websockets на ON
 
-    {admonition} Remote control needs websockets
+    {admonition} Отдалеченият контрол изисква websockets
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    Websockets са **задължителни** за отдалечен контрол от **AAPSClient** и на двата телефона. Ако връзката през websocket постоянно прекъсва, отдалеченият контрол не работи. Синхронизацията на данните продължава да работи, но по-бавно. Хостингът на вашия Nightscout трябва да поддържа websockets.
 
 * Няма стойности на КЗ от Nightscout
 
