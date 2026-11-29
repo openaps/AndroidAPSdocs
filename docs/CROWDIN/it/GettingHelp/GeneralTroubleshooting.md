@@ -1,17 +1,17 @@
 (generaltroubleshooting)=
 
-# Troubleshooting
+# Risoluzione problemi
 
-**Start here when something is not working.** Troubleshooting information lives on many pages across the documentation. This page brings it together: it is a single collection of links, sorted by topic, to help you solve the most common problems.
+**Parti da qui quando qualcosa non funziona.** Le informazioni per risolvere i problemi sono sparse in molte pagine della documentazione. Questa pagina le raccoglie: è un unico elenco di link, ordinato per argomento, per aiutarti a risolvere i problemi più comuni.
 
 Se qui sotto non trovi la risposta, controlla anche:
 
-* the [FAQ](../UsefulLinks/FAQ.md) for answers to frequent questions, and
-* the [Profile tuning guide](ProfileTuning.md) if your loop runs but your glucose control needs improving.
+* le [Domande frequenti (FAQ)](../UsefulLinks/FAQ.md), per le risposte ai dubbi più comuni, e
+* la [guida alla messa a punto del profilo](ProfileTuning.md), se il loop funziona ma devi migliorare il controllo della glicemia.
 
 ```{admonition} Still stuck?
 :class: tip
-If none of the links solve your problem, see [Where can I get help](WhereCanIGetHelp.md) to ask the community (Facebook, Discord), or send your [log files](AccessingLogFiles.md) to the developers.
+Se nessuno dei link risolve il problema, vedi [Dove posso trovare aiuto](WhereCanIGetHelp.md) per chiedere alla community (Facebook, Discord), oppure invia i tuoi [file di log](AccessingLogFiles.md) agli sviluppatori.
 ```
 
 ---
@@ -20,30 +20,30 @@ If none of the links solve your problem, see [Where can I get help](WhereCanIGet
 
 ## App AAPS
 
-### Building & updating
+### Compilazione e aggiornamento
 
-* If the build fails, see [If the build fails](#building-aaps-troubleshooting): it lists the troubleshooting section for each build method:
+* Se la compilazione non riesce, vedi [Se la compilazione non riesce](#building-aaps-troubleshooting): elenca la sezione di risoluzione problemi per ogni metodo di compilazione:
   * [AAPS Builder](#aaps-builder-troubleshooting)
-  * [Browser build](#aaps-ci-troubleshooting)
+  * [Build da browser](#aaps-ci-troubleshooting)
   * [Android Studio](TroubleshootingAndroidStudio.md)
 * Keystore perso o nuovo keystore: [Reinstallare AAPS](#reinstall-aaps)
-* Updating **AAPS**: [with AAPS Builder](#aaps-builder-updates), [with a browser build (fork)](#update-browser-build-troubleshooting), [with Android Studio](#update-computer-build-troubleshooting)
+* Aggiornare **AAPS**: [con AAPS Builder](#aaps-builder-updates), [con una compilazione dal browser (fork)](#update-browser-build-troubleshooting), [con Android Studio](#update-computer-build-troubleshooting)
 
 ### Installazione
 
 * [Avviso di Google Play Protect](#transferring-installing-play-protect-warning): l'app viene segnalata come non sicura.
-* Installation **blocked** with a message about an unverified developer: see [Android developer verification](#android-developer-verification) for the free installation methods.
+* Installazione **bloccata** con un messaggio su uno sviluppatore non verificato: vedi [Verifica degli sviluppatori Android](#android-developer-verification) per i metodi di installazione gratuiti.
 
-### Settings
+### Impostazioni
 
-* [Profile: "Basal rate is not compatible with the current pump"](#your-aaps-profile-basal-not-compatible)
-* [Pump: "Data is coming from different pump"](#config-builder-wrong-pump-data)
+* [Profilo: "Basal rate is not compatible with the current pump"](#your-aaps-profile-basal-not-compatible)
+* [Micro: "Data is coming from different pump"](#config-builder-wrong-pump-data)
 * [Nightscout Client](TroubleshootingNsClient.md)
-* **"AAPS settings cannot be read"** at start: the settings are encrypted with a key that Android keeps for **AAPS**, and that key does not open them any more, for example after the key store of the phone was reset. While this screen is shown, **AAPS** is not running and does not control the pump. Tap **Retry**: it closes and restarts **AAPS**. If that does not help, restart the phone. Use **Start fresh** only when nothing else helps: it sets the unreadable settings file aside (it is renamed and kept) and starts **AAPS** with empty settings. Then import your last [settings export](../Maintenance/ExportImportSettings.md).
+* **"Le impostazioni AAPS non possono essere lette"** all'avvio: le impostazioni sono cifrate con una chiave che Android conserva per **AAPS**, e questa chiave non le apre più, per esempio dopo un ripristino dell'archivio chiavi del telefono. Finché questa schermata è visibile, **AAPS** non è in esecuzione e non controlla il micro. Tocca **Riprova**: **AAPS** si chiude e si riavvia. Se non basta, riavvia il telefono. Usa **Ricomincia da capo** solo se nient'altro funziona: il file di impostazioni illeggibile viene messo da parte (viene rinominato e conservato) e **AAPS** si avvia con impostazioni vuote. Poi importa la tua ultima [esportazione delle impostazioni](../Maintenance/ExportImportSettings.md).
 
 ### Uso
 
-* [Wrong carb values (slow carbs absorption)](#CobCalculation-detection-of-wrong-cob-values)
+* [Valori dei carboidrati errati (assorbimento lento dei carboidrati)](#CobCalculation-detection-of-wrong-cob-values)
 * [Automazioni](#automations-troubleshooting)
 * [Full closed loop](#full-closed-loop-troubleshooting)
 
@@ -54,7 +54,7 @@ If none of the links solve your problem, see [Where can I get help](WhereCanIGet
 
 ## Problemi legati al Bluetooth
 
-For known issues with Bluetooth connections, dropouts of pump/pods, or activation and connection issues [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md)
+Per i problemi noti con le connessioni Bluetooth, le cadute di connessione di micro/pod, o i problemi di attivazione e connessione, vedi [Risoluzione problemi Bluetooth](../GettingHelp/BluetoothTroubleshooting.md)
 
 ---
 
@@ -64,29 +64,29 @@ For known issues with Bluetooth connections, dropouts of pump/pods, or activatio
 
 ### Ottimizzazione della batteria
 
-**AAPS** può aiutarti a trovare le impostazioni giuste per il tuo telefono: apri il **menu** (☰) > **Informazioni** e tocca **Non terminare l'app?**. It opens the instructions for your phone brand on [Don't kill my app](https://dontkillmyapp.com/). Anche la [configurazione guidata](#setup-wizard-bluetooth-battery-optimisation) ti chiede di disattivare l'ottimizzazione della batteria per **AAPS** e per il Bluetooth.
+**AAPS** può aiutarti a trovare le impostazioni giuste per il tuo telefono: apri il **menu** (☰) > **Informazioni** e tocca **Non terminare l'app?**. Si apre la guida per la marca del tuo telefono sul sito [Don't kill my app](https://dontkillmyapp.com/). Anche la [configurazione guidata](#setup-wizard-bluetooth-battery-optimisation) ti chiede di disattivare l'ottimizzazione della batteria per **AAPS** e per il Bluetooth.
 
-Android has implemented battery saving setting that are enabled by default. These settings automatically suspend/pause applications that are not required for the system to function to help conserve the amount of battery energy used by apps that don't always need to be running.
+Android ha impostazioni di risparmio batteria attive per impostazione predefinita. Queste impostazioni sospendono in automatico le app che non servono al funzionamento del sistema. Così si risparmia la batteria usata dalle app che non devono restare sempre in esecuzione.
 
-When this is enabled, it will very likely cause issue for **AAPS** and other supporting apps like **xDrip**.
+Se è attiva, molto probabilmente causa problemi ad **AAPS** e alle altre app di supporto, come **xDrip**.
 
-It's important to ensure that you have disabled Battery Optimization to ensure **AAPS** and other supporting apps remain active all the time.
+È importante disattivare l'ottimizzazione della batteria, in modo che **AAPS** e le altre app di supporto restino sempre attive.
 
-Depending on your phone model and make there may be more than one location and setting which needs to have this disabled.
+A seconda del modello e della marca del telefono, può esserci più di un punto in cui disattivarla.
 
-***NOTE:** Follow the steps below to Disable Battery Optimization for the Bluetooth service if your phone has this option, the same steps can be used to disable for **AAPS** and other apps, however the screenshots will only show how to do this for the Bluetooth service.*
+***NOTA:** segui i passaggi qui sotto per disattivare l'ottimizzazione della batteria per il servizio Bluetooth, se il tuo telefono ha questa opzione. Gli stessi passaggi valgono per **AAPS** e per le altre app, ma le immagini mostrano solo il caso del servizio Bluetooth.*
 
-#### Pixel phones (stock Android)
+#### Telefoni Pixel (Android puro)
 
-* Go to the Android settings, select "Apps".
+* Vai nelle impostazioni di Android e seleziona "App".
 
   ![Impostazioni Android¦App](../images/troubleshooting/pixel/01_androidsettings.png)
 
-* Select "See all apps"
+* Seleziona "Visualizza tutte le app"
 
-  ![See all apps](../images/troubleshooting/pixel/02_apps.png)
+  ![Visualizza tutte le app](../images/troubleshooting/pixel/02_apps.png)
 
-* On the menu on the right, select "Show system" apps.
+* Nel menu a destra, seleziona "Mostra app di sistema".
 
   ![Mostra app di sistema](../images/troubleshooting/pixel/03_allapps.png)
 
@@ -94,16 +94,16 @@ Depending on your phone model and make there may be more than one location and s
 
   ![App Bluetooth](../images/troubleshooting/pixel/03_bluetooth.png)
 
-* Click the "App battery usage" and select "Unrestricted" (called "Not optimized" on some older Android versions).
+* Tocca "Utilizzo batteria app" e seleziona "Senza limitazioni" (in alcune versioni di Android più vecchie si chiama "Non ottimizzata").
 
-  ![BT Battery optimization](../images/troubleshooting/pixel/04_btunrestricted.png)
+  ![Ottimizzazione della batteria per il Bluetooth](../images/troubleshooting/pixel/04_btunrestricted.png)
 
 
 #### Telefoni Samsung
 
-* Go to the android settings, select "Apps"
+* Vai nelle impostazioni di Android e seleziona "App"
 
-* On the icon that supposedly changes the sorting algorithm (1), select "Show system apps" (2).
+* Tocca l'icona che di solito cambia l'ordinamento (1) e seleziona "Mostra app di sistema" (2).
 
   ![Filtro app](../images/troubleshooting/samsung/Samsung01_Apps.png)
 
@@ -113,40 +113,40 @@ Depending on your phone model and make there may be more than one location and s
 
   ![App Bluetooth](../images/troubleshooting/samsung/Samsung03_BtApp.png)
 
-* Select "battery".
+* Seleziona "Batteria".
 
   ![Batteria](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
-* Set it to "Unrestricted" (called "Not optimized" on some older Android versions).
+* Impostala su "Senza limitazioni" (in alcune versioni di Android più vecchie si chiama "Non ottimizzata").
 
-  ![Unrestricted](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
+  ![Senza limitazioni](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
 
 #### Telefoni Huawei
 
-See this guide for [Huawei Bluetooth & battery optimization](../CompatiblePhones/Huawei.md)
+Vedi questa guida: [Bluetooth e ottimizzazione della batteria su Huawei](../CompatiblePhones/Huawei.md)
 
 ---
 
 (generaltroubleshooting-cgm)=
 
-## Continuous Glucose Monitor (CGM)
+## Sensore di glicemia (CGM)
 
-Useful links to known issues and steps to resolve for CGMs.
+Link utili a problemi noti e ai passaggi per risolverli per i CGM.
 
 * [Generale](#general-cgm-troubleshooting)
 * [Dexcom G6](#DexcomG6-troubleshooting-g6)
 * [Libre 2 con Minimal Looper](#minimallooper-troubleshooting)
 * [Libre 3](#libre3-experiences-and-troubleshooting)
 * [xDrip - nessun dato CGM](#xdrip-identify-receiver)
-* [xDrip - Dexcom troubleshooting](#xdrip-troubleshooting-dexcom-g5-g6-and-xdrip)
+* [xDrip - risoluzione problemi Dexcom](#xdrip-troubleshooting-dexcom-g5-g6-and-xdrip)
 
 ---
 
 (generaltroubleshooting-pumps)=
 
-## Pumps
+## Micro
 
-Useful links to known issues and steps to resolve for Pumps
+Link utili a problemi noti e ai passaggi per risolverli per i micro
 
 * [Accu-Chek Combo](#combov2-tips-for-basic-usage)
 * [Accu-Chek Insight](#Accu-Chek-Insight-Pump-insight-specific-errors)
@@ -165,9 +165,9 @@ Useful links to known issues and steps to resolve for Pumps
 
 ## Telefoni
 
-Useful links to known issues and steps to resolve for Phones
+Link utili a problemi noti e ai passaggi per risolverli per i telefoni
 
-* [List of tested phone and device setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)
+* [Elenco di telefoni e dispositivi testati](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)
 * [Jelly](../CompatiblePhones/Jelly.md)
 * [Bluetooth e ottimizzazione della batteria su Huawei](../CompatiblePhones/Huawei.md)
 
@@ -177,8 +177,8 @@ Useful links to known issues and steps to resolve for Phones
 
 ## Controllo remoto
 
-* [AAPSClient and remote control (pairing, commands not received)](#client-master-control-troubleshooting)
-* ['Nightscout access token' issues](#remotecontrol-nightscout-access-token)
+* [AAPSClient e controllo remoto (accoppiamento, comandi non ricevuti)](#client-master-control-troubleshooting)
+* [Problemi con il "Token di accesso Nightscout"](#remotecontrol-nightscout-access-token)
 * [Comandi SMS](#SMSCommands-troubleshooting)
 * [Android Auto](#android-auto-troubleshooting)
 
@@ -188,9 +188,9 @@ Useful links to known issues and steps to resolve for Phones
 
 ## Smartwatch
 
-Useful links to known issues and steps to resolve for Smartwatches
+Link utili a problemi noti e ai passaggi per risolverli per gli smartwatch
 
-* [Troubleshooting Wear app](#Watchfaces-troubleshooting-the-wear-app)
-* [Watch and phone do not communicate](#wear-os-watch-phone-communication)
+* [Risoluzione problemi dell'app Wear](#Watchfaces-troubleshooting-the-wear-app)
+* [Smartwatch e telefono non comunicano](#wear-os-watch-phone-communication)
 * [Wear OS 5](#wear-os-5-troubleshooting)
-* [Building the Wear app](#building-aaps-wear-os-troubleshooting)
+* [Compilare l'app Wear](#building-aaps-wear-os-troubleshooting)
