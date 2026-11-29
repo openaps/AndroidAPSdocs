@@ -53,7 +53,7 @@ Nämä todennussovellukset tuottavat aikarajoitetun, kertakäyttöisen 6-numeroi
 
 ### Tarkista puhelimen asetukset
 
-Siirry puhelimessasi kohtaan **Apps > AAPS > Permissions**. Varmista, että **SMS** ja **Phone** on sallittu.
+Siirry puhelimessasi kohtaan **Sovellukset > AAPS > Luvat**. Varmista, että **SMS** ja **Phone** on sallittu.
 
 ![kuva](../images/remote_control_and_following/remote-control-08.png)
 
