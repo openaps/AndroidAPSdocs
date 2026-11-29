@@ -57,7 +57,7 @@ Acties die je vanaf een client kunt starten: **bolus**, **koolhydraten / eCarbs*
 - De **master** draait de normale `full` versie van **AAPS** en is verbonden met je pomp.
 - De **master** gebruikt **NSClientV3** met je Nightscout en toont *verbonden*. Geef hem een **beheerderstoken** (admin token) van je Nightscout: daarmee kan de master voor elke client een eigen token maken en dit aan de client tonen als QR-code.
 - De **client** draait **[AAPSClient](AapsClient.md)** (of **AAPSClient2** / **AAPSClient3** voor meer patiënten — zie [Over AAPSClient, AAPSClient2 en AAPSClient3](#remotecontrol-aapsclient-versions)). Hij moet **dezelfde** Nightscout gebruiken. Als je hem instelt met de QR-code van de master, krijgt de client zijn Nightscout-adres en token van de master; stel anders eerst zelf **NSClientV3** op de client in.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. Zolang client besturing aan staat, houdt **AAPS** websockets aan, op de master en op gekoppelde clients. Your Nightscout host must support websockets.
+- Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons. Een opdracht is maar een paar seconden geldig: zonder websockets mislukt hij, in plaats van te laat aan te komen. Zolang client besturing aan staat, houdt **AAPS** websockets aan, op de master en op gekoppelde clients. Je Nightscout-host moet websockets ondersteunen.
 ```
 
 Koppelen en synchroniseren zijn twee verschillende dingen:
@@ -107,7 +107,7 @@ Iedereen die de QR-code ziet, kan je Nightscout lezen, en een code die koppelt b
 
 #### Met een PIN
 
-Tik op **OK**: de master toont een **koppel-PIN** van 8 cijfers, in twee groepen van vier (bijvoorbeeld `1234 5678`). Deze PIN is **eenmalig** en **verloopt na ongeveer twee minuten**. As with the QR code, the master refuses a client name that is already in its list: each client gets its own Nightscout token under its name.
+Tik op **OK**: de master toont een **koppel-PIN** van 8 cijfers, in twee groepen van vier (bijvoorbeeld `1234 5678`). Deze PIN is **eenmalig** en **verloopt na ongeveer twee minuten**. Net als bij de QR-code weigert de master een clientnaam die al in zijn lijst staat: elke client krijgt onder zijn eigen naam een eigen Nightscout-token.
 
 ![Koppelscherm op de master met de eenmalige PIN (de PIN op deze afbeelding is verlopen)](../images/v4/ClientMaster/pairing_pin_master.png)
 
@@ -134,7 +134,7 @@ Richt de camera op de code. De client toont wat de code doet — het Nightscout-
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+Een computer zonder camera: gebruik daar de PIN.
 ```
 
 #### De PIN invoeren
@@ -338,9 +338,9 @@ Voor problemen met Nightscout / synchronisatie, zie eerst [Problemen met NSClien
 
 ### Koppelen
 
-**The QR code options cannot be chosen in the New client dialog**
+**De QR-code-opties kunnen niet worden gekozen in het venster Nieuwe client**
 
-The dialog says why:
+Het venster zegt waarom:
 
 - *Geen beheerderstoken*: geef de master een beheerderstoken van je Nightscout, of voeg de client toe met de **PIN**.
 - *Niet verbonden*: wacht tot de master *verbonden* toont in **NSClientV3**.
@@ -357,15 +357,15 @@ Kies een andere naam, of verwijder eerst die client.
 
 Master en client moeten **dezelfde** versie van **AAPS** draaien. Werk de oudste bij.
 
-**The client says "This code has expired"**
+**De client zegt "Deze code is verlopen"**
 
 Een code die koppelt, werkt ongeveer twee minuten. Voeg de client opnieuw toe op de master om een nieuwe code te krijgen.
 
-**The client says "This phone is paired already"**
+**De client zegt "Deze telefoon is al gekoppeld"**
 
 Ontkoppel hem eerst (**Beheren → Koppel met master → Ontkoppelen**) en scan dan opnieuw. Een code **alleen Nightscout** werkt ook op een gekoppelde telefoon.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**Koppelen wordt geannuleerd met "De koppelingssleutel kon niet worden opgeslagen"**
 
 Er is niets gewijzigd. Start het koppelen opnieuw. Als het blijft mislukken, start **AAPSClient** dan opnieuw op en probeer het nog een keer.
 
@@ -387,7 +387,7 @@ Controleer of:
 - beide telefoons in **NSClientV3** verbonden zijn met dezelfde Nightscout-site,
 - **websockets** op beide telefoons aan staan.
 
-Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**. Als de websocket-verbinding steeds wegvalt, werkt bediening op afstand niet. Zie [Problemen met NSClient oplossen](../GettingHelp/TroubleshootingNsClient.md).
 
 **De master weigert een opdracht**
 
@@ -407,7 +407,7 @@ De client gebruikte eerder zijn eigen Nightscout-token en schrijft nu met een an
 
 De client schrijft nog met een token dat meer rechten heeft dan hij nodig heeft. De master stuurt de client na het koppelen zijn eigen token, maar alleen als de master een beheerderstoken heeft. Controleer het token van de master, of stel de client opnieuw in met een QR-code.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**Het NSClient-log op de client toont "✕ SETTINGS … refused" en de instellingen volgen de master niet meer**
 
 Iemand anders heeft het instellingendocument van de master geschreven, of de master heeft een nieuwe sleutel (bijvoorbeeld nadat zijn gegevens zijn gewist). Een gekoppelde client neemt de nieuwe sleutel vanzelf over de volgende keer dat hij verbinding maakt met Nightscout. Een telefoon die Nightscout alleen leest, heeft de QR-code van de master opnieuw nodig (**Nightscout alleen lezen → Toon QR-code**).
 
