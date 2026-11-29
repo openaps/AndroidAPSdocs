@@ -1,6 +1,6 @@
-# Open Humans Uploader
+# Open Humans 업로더
 
-## Donate your data for science
+## 과학을 위해 데이터를 기증하십시오
 
 연구 프로젝트에 데이터를 기증하여 커뮤니티를 도울 수 있습니다! 이것은 과학자들이 받은 도움을 다시 나누고, 새로운 과학적 아이디어를 만들고, 오픈 소스 폐쇄 루프 시스템을 더 널리 알리는 데 도움이 됩니다. AAPS는 데이터를 [Open Humans](https://www.openhumans.org)와 동기화할 수 있습니다. Open Humans는 유전 정보, 활동 데이터, 건강 데이터 같은 개인 데이터를 업로드하고, 연결하고, 저장할 수 있는 플랫폼입니다.
 
@@ -90,13 +90,13 @@ OpenAPS Data Commons는 DIYAPS 커뮤니티의 데이터 세트를 연구용으�
 
 계정을 만들고 데이터가 Open Humans에 올라가기 시작하면, 원할 경우 데이터를 연구용으로 기증할 수 있도록 OpenAPS Data Commons에도 꼭 참여하십시오.
 
-## Terms of Use
+## 이용 약관
 
 이 도구는 사용자의 데이터를 [Open Humans](https://www.openhumans.org)에 복사하는 오픈 소스 도구입니다. 사용자의 명시적인 승인 없이 제3자에게 데이터를 공유할 권리는 없습니다. 프로젝트와 앱이 받는 데이터는 무작위 사용자 ID로 식별되며, 사용자가 이 과정을 승인한 경우에만 Open Humans 계정으로 안전하게 전송됩니다. [www.openhumans.org](https://www.openhumans.org)에서 언제든지 업로드를 중지하고 업로드된 데이터를 삭제할 수 있습니다. 단, 데이터를 받는 일부 프로젝트는 이 기능을 지원하지 않을 수 있습니다.
 
 [Open Humans 이용 약관](https://www.openhumans.org/terms/)도 참고하십시오.
 
-## Data Privacy
+## 데이터 개인 정보 보호
 
 Open Humans는 프로젝트마다 사용자에게 숫자 ID를 부여하여 개인 정보를 보호합니다. 이를 통해 프로젝트는 사용자를 구별할 수 있지만, 누구인지 알아낼 수는 없습니다. AAPS가 업로드하는 애플리케이션 ID도 이와 비슷하며, 데이터 관리에만 쓰입니다. 자세한 내용은 여기에서 볼 수 있습니다:
 
