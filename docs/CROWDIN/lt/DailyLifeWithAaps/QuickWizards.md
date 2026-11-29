@@ -97,7 +97,7 @@ Greitasis vedlys atmetamas, kai jo dozė didesnė už jūsų maks. bolusą arba 
 - **⧉ Klonuoti** – nukopijuoti esamą kaip pradžios tašką.
 - **🗑️ Ištrinti** – pašalinti greitąjį vedlį.
 
-Kai turite du ar daugiau greitųjų vedlių, galite keisti jų tvarką karuselėje: viršutinėje juostoje paspauskite piktogramą **Keisti tvarką** (⇅), **◀ / ▶ perkėlimo mygtukais** perkelkite centre esančią kortelę, tada patvirtinkite **✓**. (The controls look the same as [reordering profiles](ProfileSwitch-ProfilePercentage.md).)
+Kai turite du ar daugiau greitųjų vedlių, galite keisti jų tvarką karuselėje: viršutinėje juostoje paspauskite piktogramą **Keisti tvarką** (⇅), **◀ / ▶ perkėlimo mygtukais** perkelkite centre esančią kortelę, tada patvirtinkite **✓**. (Valdikliai atrodo taip pat, kaip [keičiant profilių tvarką](ProfileSwitch-ProfilePercentage.md).)
 
 Greitieji vedliai yra sinchronizuojamos konfigūracijos dalis, todėl jie bendri jūsų pagrindiniam įrenginiui ir susietiems klientams.
 
