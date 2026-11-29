@@ -22,7 +22,7 @@
 
 通过自动胰岛素输送，系统执行相同的操作：它从泵、CGM以及记录信息的任何地方（如Nightscout）收集数据，使用这些信息进行计算，并决定需要多少胰岛素（高于或低于基础速率），并使用临时基础速率进行必要的调整，以保持或将血糖水平带入目标范围内。
 
-If the device running AAPS breaks or goes out of range of the pump, once the latest temporary basal rate ends, the pump falls back to being a standard pump with the preprogrammed basal rates running.
+如果运行 AAPS 的设备损坏或离开泵的通讯范围，在最近一次临时基础率结束后，泵会回到普通泵的状态，按预先设定的基础率运行。
 
 ## 数据采集方式：
 
@@ -39,7 +39,7 @@ Android设备需要：
 
 ## 该系统如何确定执行何种操作？
 
-开源软件旨在使设备能够轻松完成人们过去在手动模式下所做的工作，即计算如何调整胰岛素输送。 It first collects data from all the supporting devices and from the cloud, prepares the data and runs the calculations, makes predictions of what BG levels are expected to do during the next hours in different scenarios, and calculates the needed adjustments to keep or bring BG back into target range. 然后，它将任何必要的调整发送到泵。之后，它读取数据，并重复此过程。
+开源软件旨在使设备能够轻松完成人们过去在手动模式下所做的工作，即计算如何调整胰岛素输送。它首先从所有配套设备和云端收集数据，整理数据并进行计算，预测在不同情况下未来几小时内血糖会如何变化，并计算需要做的调整，以保持血糖在目标范围内或使血糖回到目标范围。然后，它将任何必要的调整发送到泵。之后，它读取数据，并重复此过程。
 
 由于最重要的输入参数是来自CGM的血糖水平，因此拥有高质量的CGM数据非常重要。
 
@@ -71,7 +71,7 @@ AAPS使用与OpenAPS相同的核心算法和功能集。算法会做出多个预
 
 ### 场景3 - 需要更多胰岛素
 
-在此示例中，短期预测显示血糖将跌破目标范围。但系统预测其不会跌破安全阈值。最终血糖将回升至目标范围以上。 Therefore, AAPS will refrain from adding any insulin that would contribute to a near-term low (by adding insulin that would make the prediction go below threshold). 系统将在安全允许时评估是否追加胰岛素，使最终预测血糖的最低值回落至目标范围。 *(Depending on settings and the amount and timing of insulin required, this insulin may be delivered via temp basals or SMBs (super micro boluses)).*
+在此示例中，短期预测显示血糖将跌破目标范围。但系统预测其不会跌破安全阈值。最终血糖将回升至目标范围以上。因此，AAPS 不会追加任何会导致短期低血糖的胰岛素（即会使预测值低于阈值的胰岛素）。系统将在安全允许时评估是否追加胰岛素，使最终预测血糖的最低值回落至目标范围。*（根据设置以及所需胰岛素的剂量和时间，这些胰岛素可能通过临时基础率或 SMB（微型大剂量）输注。）*
 
 ![Dosing scenario 3](../images/Dosing_scenario_3.jpg)
 
@@ -87,13 +87,13 @@ AAPS使用与OpenAPS相同的核心算法和功能集。算法会做出多个预
 
 患者最重要的调整原则是：​每次仅修改一个参数，并观察2-3天效果后，再决定是否调整其他设置（除非明显恶化，此时应立即恢复至先前参数）。人类倾向于一次性调整所有参数，但这样做可能导致后续设置更加不理想，且难以恢复到已知的良好状态。
 
-调整设置最强大的工具之一是基础率、胰岛素敏感系数和碳水比率的自动计算工具。这称为 “[Autotune](#autotune-how-autotune-calculates-adjustments)”。 It is designed to allow the data to guide you or your patient in making incremental changes to settings. 在社群中，最佳实践是在尝试手动调整设置之前，先运行（或查看）Autotune报告。 Autotune 作为插件内置在 AAPS 中（**配置** → **一般** → **Autotune**）；请参见 [Autotune](../AdvancedOptions/Autotune.md)。它可以按需运行，也可以自动运行。由于这些参数既是标准泵胰岛素输注的前提条件，也是闭环胰岛素输注的基础，因此讨论Autotune结果并调整这些参数，自然成为与临床医生沟通的重要环节。
+调整设置最强大的工具之一是基础率、胰岛素敏感系数和碳水比率的自动计算工具。这称为 “[Autotune](#autotune-how-autotune-calculates-adjustments)”。它的设计目的是让数据指导您或您的患者逐步调整设置。在社群中，最佳实践是在尝试手动调整设置之前，先运行（或查看）Autotune报告。 Autotune 作为插件内置在 AAPS 中（**配置** → **一般** → **Autotune**）；请参见 [Autotune](../AdvancedOptions/Autotune.md)。它可以按需运行，也可以自动运行。由于这些参数既是标准泵胰岛素输注的前提条件，也是闭环胰岛素输注的基础，因此讨论Autotune结果并调整这些参数，自然成为与临床医生沟通的重要环节。
 
 此外，人类行为（从手动糖尿病管理模式中学到的）往往会影响治疗效果，即便是使用DIY闭环系统时也是如此。例如，如果预测血糖会变低，而 AAPS 在血糖下降过程中已经减少了胰岛素，那么可能只需要少量碳水化合物（例如 3-4 g）就能把血糖从 70 mg/dL（3.9 mmol/L）升上来。然而，在许多情况下，患者可能会选择摄入更多碳水化合物进行治疗（例如坚持"15法则"），这将导致血糖更快上升——既因额外的葡萄糖摄入，也因在低血糖发生前胰岛素输注量已被调低。
 
 ## OpenAPS
 
-**This guide was adapted from [The clinician's guide to OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Resources/clinician-guide-to-OpenAPS.html).** OpenAPS is a system developed to be run on a small portable computer (generally referred to as the "rig"). AAPS采用了OpenAPS中实现的诸多技术，并共享了大量逻辑与算法，因此本指南与原始指南高度相似。关于OpenAPS的大部分信息均可直接适用于AAPS，主要区别在于两者运行的硬件平台不同。
+**本指南改编自 [OpenAPS 临床医生指南](https://openaps.readthedocs.io/en/latest/docs/Resources/clinician-guide-to-OpenAPS.html)。** OpenAPS 是一个设计在小型便携式计算机（通常称为 “rig”）上运行的系统。 AAPS采用了OpenAPS中实现的诸多技术，并共享了大量逻辑与算法，因此本指南与原始指南高度相似。关于OpenAPS的大部分信息均可直接适用于AAPS，主要区别在于两者运行的硬件平台不同。
 
 ## 总结
 
