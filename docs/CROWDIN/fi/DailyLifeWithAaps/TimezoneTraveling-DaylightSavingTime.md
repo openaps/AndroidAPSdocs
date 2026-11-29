@@ -1,134 +1,134 @@
-# Timezone Change and Daylight Saving
+# Aikavyöhykkeen vaihto ja kesäaika
 
-When the time zone of your phone changes, **AAPS** calculates **IOB**, basal and sensitivity for the past again from scratch, about 10 seconds after the change. While this runs, the graphs and values on the main screen may take a moment to update.
+Kun puhelimen aikavyöhyke vaihtuu, **AAPS** laskee **IOB**:n, basaalin ja herkkyyden menneelle ajalle uudelleen alusta noin 10 sekuntia muutoksen jälkeen. Tämän aikana päänäkymän kuvaajien ja arvojen päivittyminen voi kestää hetken.
 
 (timezone-traveling-with-pumps)=
 
-## Timezone change for Omnipod Dash
+## Aikavyöhykkeen vaihto: Omnipod Dash
 
 * Päivitä pumpun tila kohdassa **Hallinta → Pumppu**
-* Temporarily select a different **Profile** and then switch back to your original or desired **Profile**
+* Valitse tilapäisesti toinen **profiili** ja vaihda sitten takaisin alkuperäiseen tai haluamaasi **profiiliin**
 
-## Timezone change for DanaR, Korean DanaR
+## Aikavyöhykkeen vaihto: DanaR, korealainen DanaR
 
-There is no issue with changing timezone in phone because pump doesn't use history
+Aikavyöhykkeen vaihtaminen puhelimessa ei aiheuta ongelmia, koska pumpun historiaa ei käytetä
 
 (timezone-traveling-danarv2-danars)=
 
-## Timezone change for DanaRv2, DanaRS, Dana-i
+## Aikavyöhykkeen vaihto: DanaRv2, DanaRS, Dana-i
 
-These pumps require special care because **AAPS** uses history from the pump but the records in pump do not have timezone stamp. **This means that if you change time zone in your phone, records will be read with different time zone and will be doubled.**
+Nämä pumput vaativat erityistä huolellisuutta, koska **AAPS** käyttää pumpun historiaa, mutta pumpun tallenteissa ei ole aikavyöhykemerkintää. **Tämä tarkoittaa, että jos vaihdat puhelimen aikavyöhykettä, tallenteet luetaan eri aikavyöhykkeellä ja ne tulevat kahteen kertaan.**
 
-To avoid this there are two possibilities:
+Tämän välttämiseksi on kaksi vaihtoehtoa:
 
-### Option 1: Keep home time and timeshift profile
+### Vaihtoehto 1: Pidä kotiaika ja siirrä profiilia ajassa
 
-* Turn off 'Automatic date and time' in your phone's settings (manual time zone change).
+* Kytke puhelimen asetuksista pois 'Automatic date and time' (aikavyöhykkeen vaihto käsin).
 
-* Your phone must keep your standard time as at home for the whole travel period.
+* Puhelimen on pidettävä kotisi normaaliaika koko matkan ajan.
 
-* Time-shift your **Profile** according to time difference between home time and destination time.
+* Siirrä **profiiliasi** ajassa kotiajan ja kohteen ajan erotuksen mukaan.
    
-   * Tap the **Profile** name on the main screen to open the [Profile screen](#ProfileSwitch-manage-v4)
+   * Avaa [profiilinäkymä](#ProfileSwitch-manage-v4) napauttamalla päänäkymässä **profiilin** nimeä
    * Valitse **profiilisi** ja napauta **▶ Aktivoi**
    * Aseta '**Ajansiirto**' (aikasiirto) kohteesi mukaan ja napauta **Aktivoi**.
    
-   ![Profile switch with time shift](../images/v4/Profiles/ProfileSwitchTimeShift2.png)
+   ![Profiilin vaihto ajansiirrolla](../images/v4/Profiles/ProfileSwitchTimeShift2.png)
    
-   * e.g. Vienna -> New York: **Profile Switch** +6 hours
-   * e.g. Vienna -> Sydney: **Profile Switch** -8 hours
+   * esim. Wien -> New York: **profiilin vaihto** +6 tuntia
+   * esim. Wien -> Sydney: **profiilin vaihto** -8 tuntia
 
-### Option 2: Delete pump history
+### Vaihtoehto 2: Poista pumpun historia
 
-* Turn off 'Automatic date and time' in your phone settings (manual time zone change)
+* Kytke puhelimen asetuksista pois 'Automatic date and time' (aikavyöhykkeen vaihto käsin)
 
-When you get off the plane:
+Kun nouset koneesta:
 
-* turn off pump
-* change timezone on phone
-* turn off phone, turn on pump
-* clear history in pump
-* change time in pump
-* turn on phone
-* let phone connect to the pump and fine-tune time
+* sammuta pumppu
+* vaihda aikavyöhyke puhelimessa
+* sammuta puhelin, käynnistä pumppu
+* tyhjennä pumpun historia
+* vaihda pumpun aika
+* käynnistä puhelin
+* anna puhelimen yhdistää pumppuun ja hienosäätää aika
 
 (timezone-traveling-insight)=
 
-## Timezone Change for Insight
+## Aikavyöhykkeen vaihto: Insight
 
-The driver automatically adjusts the time of the pump to the time of the phone.
+Ajuri säätää pumpun ajan automaattisesti puhelimen aikaan.
 
-The Insight also records the history entries in which moment time was changed and from which (old) time to which (new) time. So the correct time can be determined in **AAPS** despite the time change.
+Insight tallentaa historiaan myös sen hetken, jolloin aikaa muutettiin, sekä mistä (vanhasta) ajasta mihin (uuteen) aikaan. Näin **AAPS** pystyy määrittämään oikean ajan kellonajan muutoksesta huolimatta.
 
-It may cause inaccuracies in the **TDDs**. But it shouldn't be a problem.
+Se voi aiheuttaa epätarkkuuksia **TDD**-arvoihin (päivän kokonaisinsuliiniannos). Sen ei kuitenkaan pitäisi olla ongelma.
 
-So the Insight user doesn't have to worry about timezone changes and time changes. There is one exception to this rule: The Insight pump has a small internal battery to power time etc. while you are changing the "real" battery. If changing battery takes too long this internal battery runs out of energy, the clock is reset and you are asked to enter time and date after inserting a new battery. In this case all entries prior to the battery change are skipped in calculation in AAPS as the correct time cannot be identified properly.
+Insightin käyttäjän ei siis tarvitse huolehtia aikavyöhykkeen tai kellonajan muutoksista. Tähän sääntöön on yksi poikkeus: Insight-pumpussa on pieni sisäinen paristo, joka pitää kellon ym. käynnissä sillä aikaa, kun vaihdat ”oikeaa” paristoa. Jos pariston vaihto kestää liian kauan, tämän sisäisen pariston virta loppuu, kello nollautuu ja sinua pyydetään syöttämään aika ja päivämäärä uuden pariston asettamisen jälkeen. Tällöin kaikki ennen pariston vaihtoa tallennetut merkinnät jätetään pois AAPS:n laskennasta, koska oikeaa aikaa ei voida määrittää luotettavasti.
 
-## Timezone Change for Accu-Chek Combo
+## Aikavyöhykkeen vaihto: Accu-Chek Combo
 
-The [Combo driver](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) automatically adjusts the time of the pump to the time of the phone. The Combo cannot store timezones, only local time, which is precisely what the driver programs into the pump. In addition, it stores the timezone in the local AAPS preferences to be able to convert the pump's localtime to a full timestamp that has a timezone offset. The user does not have to do anything; if the time on the Combo deviates too much from the phone's current time, the pump's time is automatically adjusted.
+[Combo-ajuri](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) säätää pumpun ajan automaattisesti puhelimen aikaan. Combo ei pysty tallentamaan aikavyöhykkeitä, vain paikallisen ajan, ja juuri sen ajuri ohjelmoi pumppuun. Lisäksi se tallentaa aikavyöhykkeen AAPS:n paikallisiin asetuksiin, jotta pumpun paikallinen aika voidaan muuntaa täydeksi aikaleimaksi, jossa on aikavyöhykkeen siirtymä. Käyttäjän ei tarvitse tehdä mitään; jos Combon aika poikkeaa liikaa puhelimen nykyisestä ajasta, pumpun aika säädetään automaattisesti.
 
-Note that this takes some time, however, since it can only be done in the remote-terminal mode, which is generally slow. This is a Combo limitation that cannot be overcome.
+Huomaa kuitenkin, että tämä vie jonkin aikaa, koska sen voi tehdä vain remote-terminal-tilassa, joka on yleensä hidas. Tämä on Combon rajoitus, jota ei voi kiertää.
 
-## Timezone Change for Medtrum
+## Aikavyöhykkeen vaihto: Medtrum
 
-The driver automatically adjusts the time of the pump to the time of the phone.
+Ajuri säätää pumpun ajan automaattisesti puhelimen aikaan.
 
-Time zone changes keep the history intact, only TDD may be affected. Manually changing the time on the phone can cause problems with the history and **IOB**. If you change time manually double check the **IOB**.
+Aikavyöhykkeen vaihto säilyttää historian ennallaan, vain TDD voi muuttua. Puhelimen ajan muuttaminen käsin voi aiheuttaa ongelmia historiassa ja **IOB**:ssä. Jos muutat aikaa käsin, tarkista **IOB** huolellisesti.
 
-When the time zone or time changes running **TBRs** are stopped.
+Kun aikavyöhyke tai aika vaihtuu, käynnissä olevat **TBR**:t pysäytetään.
 
 (time-adjustment-daylight-savings-time-dst)=
 
-## DAYLIGHT SAVING (DST)
+## KESÄAIKA (DST)
 
-Time adjustment for daylight savings time.
+Ajan säätö kesäaikaa varten.
 
-Depending on your pump and CGM setup, jumps in time can lead to problems with **AAPS** to function correctly. For some pumps it is better to make time zone adjustments while awake before DST takes place and not during the night.
+Pumpusta ja CGM-kokoonpanosta riippuen ajan hyppäykset voivat estää **AAPS**:ää toimimasta oikein. Joissakin pumpuissa aikavyöhyke kannattaa säätää hereillä ollessa ennen kesäaikaan siirtymistä eikä yöllä.
 
-### DST automatic adjustment for most pumps
+### Kesäajan automaattinen säätö useimmissa pumpuissa
 
-* However, the **Loop** will be deactivated for 3 hours AFTER the DST switch (usually 1am onwards) has taken place and **AAPS** will default to background basal as selected in your **Profile**. This is done for safety reasons - **IOB** may be too high due to duplicated bolus prior to DST change.
-* After DST has taken place, make a **Profile Switch** to the desired **Profile** to enable the **Loop**: tap the profile name on the main screen, then the round **▶** button (see [Activating a profile](#ProfileSwitch-manage-v4)).
-* You will also receive a notification on **AAPS** main screen prior to DST change that the **Loop** has been disabled temporarily. This message will appear without beep, vibration or similar sound.
+* **Loop** kuitenkin poistetaan käytöstä 3 tunniksi kesäaikaan siirtymisen JÄLKEEN (yleensä kello 1:stä alkaen), ja **AAPS** käyttää tällöin **profiilissasi** valittua perusbasaalia. Tämä tehdään turvallisuussyistä – **IOB** voi olla liian suuri, jos ennen kesäaikaan siirtymistä annettu bolus on kirjattu kahteen kertaan.
+* Kun kesäaikaan on siirrytty, tee **profiilin vaihto** haluamaasi **profiiliin**, jotta **loop** otetaan käyttöön: napauta profiilin nimeä päänäkymässä ja sitten pyöreää **▶**-painiketta (katso [Profiilin aktivointi](#ProfileSwitch-manage-v4)).
+* Saat myös **AAPS**:n päänäkymään ennen kesäaikaan siirtymistä ilmoituksen siitä, että **loop** on poistettu tilapäisesti käytöstä. Tämä viesti näkyy ilman merkkiääntä, värinää tai muuta vastaavaa ääntä.
 
-If you bolus with **AAPS'** calculator please do not use **COB** and **IOB** data unless you are sure this data is absolutely correct. Take caution and do not use this feature for a couple of hours after DST switch has taken place.
+Jos annat boluksen **AAPS**:n boluslaskurilla, älä käytä **COB**- ja **IOB**-tietoja, ellet ole varma, että ne ovat täysin oikein. Ole varovainen äläkä käytä tätä toimintoa muutamaan tuntiin kesäaikaan siirtymisen jälkeen.
 
-### DST for Accu-Chek Insight
+### Kesäaika: Accu-Chek Insight
 
-* Change to DST is done automatically. No action required.
+* Siirtyminen kesäaikaan tapahtuu automaattisesti. Toimia ei tarvita.
 
-### DST for Accu-Chek Combo
+### Kesäaika: Accu-Chek Combo
 
-* Change to DST is done automatically. No action required.
+* Siirtyminen kesäaikaan tapahtuu automaattisesti. Toimia ei tarvita.
 
-### DST for Medtrum
+### Kesäaika: Medtrum
 
-* Change to DST is done automatically. No action required.
+* Siirtyminen kesäaikaan tapahtuu automaattisesti. Toimia ei tarvita.
 
-### DST for Omnipod Dash
+### Kesäaika: Omnipod Dash
 
-* Either allow **AAPS** to temporarily default to background basal after DST has taken place as explained above.
-* Otherwise, if you do not want **AAPS** to temporarily default to background basal overnight, you can change the time zone the day before DST is due to take place to avoid overnight disruption. NOTE THIS OPTION MAY CAUSE YOUR POD TO PREMATURELY EXPIRE. PLEASE HAVE SUPPLIES WITH YOU IF OPTING FOR THE FEATURE BELOW.
+* Voit joko antaa **AAPS**:n käyttää tilapäisesti perusbasaalia kesäaikaan siirtymisen jälkeen yllä kuvatulla tavalla.
+* Tai jos et halua **AAPS**:n käyttävän tilapäisesti perusbasaalia yöllä, voit vaihtaa aikavyöhykkeen kesäaikaan siirtymistä edeltävänä päivänä, jotta yö sujuu häiriöittä. HUOMAA, ETTÄ TÄMÄ VAIHTOEHTO VOI SAADA PODISI VANHENEMAAN ENNENAIKAISESTI. OTA TARVIKKEITA MUKAAN, JOS VALITSET ALLA KUVATUN TOIMINNON.
 
-#### Actions to take before the clock change
+#### Toimet ennen kellonajan vaihtumista
 
-1. Switch OFF any Phone's settings that automatically sets the Phone's time zone, so the user can change to a desired time zone that does not use DST. How to enable this will depend on your smartphone and Android version.
+1. Kytke pois kaikki puhelimen asetukset, jotka asettavat puhelimen aikavyöhykkeen automaattisesti, jotta voit vaihtaa haluamaasi aikavyöhykkeeseen, jossa ei käytetä kesäaikaa. Tämän käyttöönotto riippuu älypuhelimestasi ja Android-versiosta.
    
-   * Some phones have two settings, one for automatic setting of the time (which ideally should remain on) and one for automatic setting of the time zone (which you must turn OFF: **Set automatically** under **Time zone** in the screenshot below).
-   * Unfortunately, some Android versions have a single switch to enable automatic setting of both the time and the timezone. You’ll have to turn this off for now.
+   * Joissakin puhelimissa on kaksi asetusta: toinen ajan automaattiseen asetukseen (sen kannattaa pitää päällä) ja toinen aikavyöhykkeen automaattiseen asetukseen (se sinun on kytkettävä POIS: **Set automatically** kohdassa **Time zone** alla olevassa kuvakaappauksessa).
+   * Valitettavasti joissakin Android-versioissa on vain yksi kytkin, joka ottaa käyttöön sekä ajan että aikavyöhykkeen automaattisen asetuksen. Sinun on kytkettävä tämä toistaiseksi pois.
 
 ![Screenshot_20260329-110315 (1)](../images/android_date_time_automatic.png)
 
-2. Find a timezone that has the same time as your current location but doesn't use DST.
+2. Etsi aikavyöhyke, jossa on sama aika kuin nykyisessä sijainnissasi, mutta jossa ei käytetä kesäaikaa.
    
-   * A list of these countries is available [https://greenwichmeantime.com/countries](https://greenwichmeantime.com/countries/)
-   * For Central European Time (CET) this could be "Brazzaville" (Congo). Change your phone's timezone to Congo.
+   * Luettelo näistä maista on saatavilla osoitteessa [https://greenwichmeantime.com/countries](https://greenwichmeantime.com/countries/)
+   * Keski-Euroopan ajassa (CET) tämä voisi olla ”Brazzaville” (Kongo). Vaihda puhelimesi aikavyöhykkeeksi Kongo.
 
 ![Screenshot_20260329-111830](../images/android_date_time_manual.png)
 
-3. In **AAPS** refresh your pump and switch to your desired **Profile**.
+3. Päivitä pumppu **AAPS**:ssä ja vaihda haluamaasi **profiiliin**.
 
 4. Tarkista **AAPS**:n **IOB** ja **COB**, ja jos ne ovat epätarkkoja, poista **loop** käytöstä vähintään yhden DIA:n ajaksi tai hiilihydraattien enimmäisimeytymisajan (**Imeytymisen enimmäisaika**) ajaksi sen mukaan, kumpi on pidempi.
 
-5. Actions to take after the clock change. A good time to make revert to local time zone is with low **IOB**. E.g. an hour before a meal such as breakfast. Ideally your **COB** and **IOB** should both be close to zero.
+5. Toimet kellonajan vaihtumisen jälkeen. Paikalliseen aikavyöhykkeeseen kannattaa palata, kun **IOB** on pieni. Esim. tuntia ennen ateriaa, kuten aamiaista. Mieluiten sekä **COB**:n että **IOB**:n pitäisi olla lähellä nollaa.
