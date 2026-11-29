@@ -15,7 +15,7 @@ Om terug te kunnen zetten, is het belangrijk dat je de volgende dingen bij de ha
 
 - Je **Android Studio keystore-bestand** en het bijbehorende **wachtwoord**: nodig om het AAPS .APK-installatiebestand (opnieuw) te bouwen.
 - Een recente kopie van het **AAPS .APK-installatiebestand**
-- Een recent bestand met **geëxporteerde instellingen**: om belangrijke instellingen terug te zetten (inclusief je doelen!).
+- Een recent bestand met **geëxporteerde instellingen**: om belangrijke instellingen terug te zetten (inclusief je leerdoelen!).
 - Je **AAPS hoofdwachtwoord**
 - Back-ups van extra hulpprogramma's: zoals BYODA en/of xDrip.
 - Persoonlijke notities over je installatie.
@@ -50,12 +50,12 @@ Je kunt de **AAPS map** ook wijzigen op het scherm **Onderhoud** (**menu** (☰)
 
 Met een kopie van het APK-installatiebestand (zie hierboven) en je **Instellingen**-bestand ben je snel weer aan de slag op een bestaande of nieuwe telefoon.
 
-Het **Instellingen**-bestand wordt gebruikt om de AAPS-app aan te passen aan jouw installatie. Ze bevatten onder meer je **Configuratie**-instellingen, de status van je doelen, instellingen voor communicatie met andere diensten (bijv. Nightscout, Tidepool), automatiseringen en profielen.
+Het **Instellingen**-bestand wordt gebruikt om de AAPS-app aan te passen aan jouw installatie. Ze bevatten onder meer je **Configuratie**-instellingen, de status van je leerdoelen, instellingen voor communicatie met andere diensten (bijv. Nightscout, Tidepool), automatiseringen en profielen.
 
-Als je de AAPS-instellingen naar een bestand exporteert, kun je de configuratie later terugzetten naar hoe die op dat moment was. Zoals gezegd bevat het exportbestand naast alle configuratie-instellingen ook de status van je doelen. Die moet je terugzetten als je AAPS **(opnieuw) installeert**. Zonder dit moet je alle doelen opnieuw doorlopen om de gesloten loop te kunnen gebruiken. Met instellingenbestanden kun je ook de "laatst goed werkende" instellingen terugzetten om wijzigingen in de configuratie ongedaan te maken.
+Als je de AAPS-instellingen naar een bestand exporteert, kun je de configuratie later terugzetten naar hoe die op dat moment was. Zoals gezegd bevat het exportbestand naast alle configuratie-instellingen ook de status van je leerdoelen. Die moet je terugzetten als je AAPS **(opnieuw) installeert**. Zonder dit moet je alle leerdoelen opnieuw doorlopen om de gesloten loop te kunnen gebruiken. Met instellingenbestanden kun je ook de "laatst goed werkende" instellingen terugzetten om wijzigingen in de configuratie ongedaan te maken.
 
 **Wanneer een back-up van de AAPS-instellingen maken:**
-* Elke keer als je een doel hebt afgerond, zodat je je voortgang niet kwijtraakt. _Zonder kopie van je **Instellingen** moet je alle doelen opnieuw doorlopen als je AAPS opnieuw moet installeren of je telefoon moet vervangen._
+* Elke keer als je een leerdoel hebt afgerond, zodat je je voortgang niet kwijtraakt. _Zonder kopie van je **Instellingen** moet je alle leerdoelen opnieuw doorlopen als je AAPS opnieuw moet installeren of je telefoon moet vervangen._
 
 * Ben je van plan grote wijzigingen in je configuratie te maken (SMB-instellingen wijzigen, ander insulinetype, andere pomp, automatiseringen aanpassen)? Maak dan een back-up van je **Instellingen** vóór en na de wijzigingen. Zo heb je je meest recente instellingen én een kopie van hoe ze vóór de wijzigingen waren, voor het geval je ze terug moet zetten.
 
@@ -152,7 +152,7 @@ Standaard laat een import je pompinstellingen met rust: de pomp die gekozen is i
 
 2. Start **AAPS** en geef alle gevraagde machtigingen
 
-3. Sluit de Setup Wizard af. We importeren alle benodigde instellingen uit de back-up van de **Instellingen**
+3. Sluit de Installatiewizard af. We importeren alle benodigde instellingen uit de back-up van de **Instellingen**
 
 4. Druk in het hoofdscherm van **AAPS** op **Toestaan** en sta alle machtigingen toe die in het paneel **Vereiste machtigingen** bovenaan staan
 
