@@ -131,7 +131,7 @@ BG值的颜色反映其状态与预定义[范围](#Preferences-range-for-visuali
 
 你需要找出为什么会收到重复的BG：
 
-* 你的Nightscout站点是否启用了Dexcom桥接？通过访问你的Nightscout实例的管理面板，编辑“enable”变量并删除“bridge”部分来禁用桥接。 (For Heroku [details can be found here](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
+* 你的Nightscout站点是否启用了Dexcom桥接？通过访问你的Nightscout实例的管理面板，编辑“enable”变量并删除“bridge”部分来禁用桥接。（有关 Heroku，[可在此处找到详细信息](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku)。）
 * 是否有多个源将你的BG上传到Nightscout？如果您使用 BYODA 应用，请在 **AAPS** 中启用上传；如果您也使用 xDrip，请不要在 xDrip 中启用上传。
 * 是否有关注者可能收到你的BG但又将其再次上传到你的Nightscout站点？
 * 最后的办法：在 [NSClient 设置](#Preferences-nsclient)中，选择同步设置，并禁用“从 NS 接收 CGM 数据”选项。
@@ -247,7 +247,7 @@ BG值的颜色反映其状态与预定义[范围](#Preferences-range-for-visuali
 
 如果超过临界阈值，值将以红色显示。
 
-The age is always shown in its short form, whatever the screen size: *4h* on the first day, *3d4h* later.
+无论屏幕大小，使用时间总是以简短形式显示：第一天显示 *4h*，之后显示 *3d4h*。
 
 阈值可以通过状态行**展开**时（右侧的箭头）显示的小**设置**图标来更改——请参阅[状态指示灯](#Preferences-status-lights)。
 
@@ -308,11 +308,11 @@ The age is always shown in its short form, whatever the screen size: *4h* on the
 
 (aaps-screens-graph-clock-change)=
 
-#### Clock changes
+#### 时钟变更
 
-When the clock of the phone jumped, at a daylight saving change or in a new time zone, a dashed vertical line marks that moment in the BG graph, with a small clock icon at its foot. The same dashed line runs through the [additional graphs](#aaps-screens-additional-graphs) below.
+当手机时钟跳变时（例如夏令时切换或进入新时区），血糖图表中会用一条垂直虚线标记那个时刻，虚线底部有一个小时钟图标。同样的虚线也会贯穿下方的[附加图表](#aaps-screens-additional-graphs)。
 
-![The clock-change marker: a dashed line with a clock icon, next to the now line](../images/main/graph_clock_change.png)
+![时钟变更标记：一条带时钟图标的虚线，位于“现在”线旁边](../images/main/graph_clock_change.png)
 
 (AapsScreens-activate-optional-information)=
 
@@ -342,7 +342,7 @@ When the clock of the phone jumped, at a daylight saving change or in a new time
 
 当两条预测给出相同的数值时，它们的圆点会重叠，您只能看到其中一种颜色（例如血糖平稳时，UAM 覆盖在 IOB 上）。
 
-* **COB** line (orange): [carbs on board](CobCalculation.md) (orange is used throughout AAPS for COB and carbs)
+* **COB** 线（橙色）：[活性碳水化合物](CobCalculation.md)（在整个 AAPS 中，COB 和碳水化合物都使用橙色）
     
     此预测线显示基于当前**配置文件**设置，假设由于碳水吸收的偏差保持恒定，你的BG（而不是COB本身！）将走向何处。此线仅在已知COB时出现。
 
@@ -364,7 +364,7 @@ When the clock of the phone jumped, at a daylight saving change or in a new time
 
 * **aCOB** 线（浅色、半透明的橙色）：加速的碳水化合物吸收
     
-    Similar to COB, but assuming a static 10 mg/dL/5m (0.555 mmol/L/5m) carb absorption rate. 已弃用且用途有限。
+    与 COB 类似，但假设碳水吸收速率固定为 10 mg/dL/5m（0.555 mmol/L/5m）。已弃用且用途有限。
     
     *当使用较旧的[AMA](#Config-Builder-aps)算法时，此线才会出现。*
 
@@ -422,9 +422,9 @@ AAPS 不会只根据您当前的血糖来给药——在每个闭环周期（大
 
 大多数用户发现以下附加图表配置足够：
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* 图 1：IOB、BAS
+* 图 2：COB、灵敏度变化
+* 图 3：偏差和 BGI。
 
 #### 绝对胰岛素（ABS）
 
@@ -470,7 +470,7 @@ SMB 在此图表上显示为蓝色三角形，有三种大小，根据其数量�
 
 使用[Wear智能手表](../WearOS/WearOsSmartwatch.md)时可能获取此类数据。需在**AAPS** Wear应用中启用这些功能并授予健康数据权限。
 
-Steps are drawn as columns, and the heart rate as a curved line that breaks where the watch sent no data.
+步数以柱形显示，心率以曲线显示，手表没有发送数据的地方曲线会断开。
 
 #### 偏差（DEV）
 
@@ -486,7 +486,7 @@ Steps are drawn as columns, and the heart rate as a curved line that breaks wher
 
 ![偏差和 BGI](../images/main/graph_dev_bgi.png)
 
-将BGI线和偏差条一起显示是一个好主意。 They share the same scale, but it is a different one than the other optional data, so it is a good idea to display them on a separate graph, as shown above. 比较BGI线和偏差条是了解**BG**如何波动的另一种方法。这里，在标记为 **1** 的时间，偏差条远高于 BGI 线：血糖上升超过了仅由胰岛素活性能解释的程度（例如在吃碳水化合物之后）。在标记为 **2** 的时间，偏差条低于零（红色）：血糖低于算法的预期。
+将BGI线和偏差条一起显示是一个好主意。它们使用相同的刻度，但与其他可选数据的刻度不同，因此最好将它们显示在单独的图表上，如上图所示。比较BGI线和偏差条是了解**BG**如何波动的另一种方法。这里，在标记为 **1** 的时间，偏差条远高于 BGI 线：血糖上升超过了仅由胰岛素活性能解释的程度（例如在吃碳水化合物之后）。在标记为 **2** 的时间，偏差条低于零（红色）：血糖低于算法的预期。
 
 ### F 部分 - 快速启动器工具栏
 
@@ -508,13 +508,13 @@ To give a certain amount of insulin without using the [bolus calculator](#aaps-s
 
 启用**开始“马上吃饭”临时目标**后，您可以自动启动[马上吃饭临时目标](#TempTargets-eating-soon-temp-target)。
 
-If you do not want to bolus through the pump but record an insulin amount (i.e. insulin given by pen) enable "**Bolus will be recorded only (not delivered by pump)**". 另外还有一个**时间**行，默认设为**现在**，可让您记录过去进行的胰岛素注射：使用 **-** / **+** 来更改，或点击箭头图标输入分钟数或选择日期和时间。
+如果您不想通过泵输注大剂量，而只想记录胰岛素量（例如用胰岛素笔注射的胰岛素），请启用“**仅记录大剂量数值(泵不会输注)**”。另外还有一个**时间**行，默认设为**现在**，可让您记录过去进行的胰岛素注射：使用 **-** / **+** 来更改，或点击箭头图标输入分钟数或选择日期和时间。
 
 ![折叠的时间行](../images/v4/Screens/insulin_dialog_record_only_time.png) ![用箭头图标打开的时间行](../images/v4/Screens/insulin_dialog_time_open.png)
 
 您可以使用 **+0.5 / +1.0 / +2.0** 按钮快速增加胰岛素量。增量值可以在[大剂量向导设置](#Preferences-deliver-this-part-of-bolus-wizard-result)中更改。
 
-当泵已暂停或断开时，也可以使用胰岛素对话框，例如记录用胰岛素笔注射的胰岛素。 In this case, "**Bolus will be recorded only (not delivered by pump)**" is forced on (shown in red) and additional fields appear to select the insulin type and a **Time** offset for an injection made in the past:
+当泵已暂停或断开时，也可以使用胰岛素对话框，例如记录用胰岛素笔注射的胰岛素。在这种情况下，“**仅记录大剂量数值(泵不会输注)**”会被强制打开（以红色显示），并出现额外的字段，用于选择胰岛素类型以及为过去进行的注射设置**时间**偏移：
 
 ![泵断开时的胰岛素对话框](../images/main/insulin_dialog_pump_disconnected.png)
 
@@ -528,7 +528,7 @@ If you do not want to bolus through the pump but record an insulin amount (i.e. 
 
 **碳水时间**：您将在何时吃 / 已在何时吃了碳水化合物。
 
-**Duration**: To be used for ["extended carbs"](ExtendedCarbs.md). 此行是折叠的，这样您就不会误把克数输入到这里：使用 **-** / **+** 来更改，或点击箭头图标打开它并输入数值。
+**持续时间**：用于[“扩展碳水化合物”](ExtendedCarbs.md)。此行是折叠的，这样您就不会误把克数输入到这里：使用 **-** / **+** 来更改，或点击箭头图标打开它并输入数值。
 
 您可以使用 **+5 / +10 / +20** 按钮快速增加碳水化合物量。
 
@@ -548,7 +548,7 @@ If you do not want to bolus through the pump but record an insulin amount (i.e. 
     
     ![治疗面板](../images/v4/Screens/treatments_sheet.png)
 
-* **情景**——仅当您至少有一个[情景](../DailyLifeWithAaps/Scenes.md)，或有一条标记为**用户操作**的**自动化**规则时才显示。 It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. 面板顶部的**铅笔**会打开**管理 → 情景**。
+* **情景**——仅当您至少有一个[情景](../DailyLifeWithAaps/Scenes.md)，或有一条标记为**用户操作**的**自动化**规则时才显示。它会打开一个面板，您可以从中启动它们；当前无法启动的项目会变暗，并显示原因。面板顶部的**铅笔**会打开**管理 → 情景**。
 
 * **管理**——管理 **AAPS** 中所有内容的中心：配置文件、胰岛素设置、临时目标、快速向导、情景、自动化、食物、部位轮换、胰岛素泵和已授权的客户端。它们下方是设备和基础率操作，例如传感器植入和临时基础率。有些项目只有在适用于您的设置时才会出现——例如充盈/填充和更换电池取决于您的泵，而临时基础率、扩展大剂量和护理记录条目在[简单模式](#preferences-simple-mode)下是隐藏的：
     
@@ -591,7 +591,7 @@ If you do not want to bolus through the pump but record an insulin amount (i.e. 
 * 出于安全原因，启用 COB 时不能禁用 IOB 输入，否则 **AAPS** 不会考虑已经输注的胰岛素，您可能会面临胰岛素过多的风险。
 * 如果您同时启用 COB 和 IOB，会考虑尚未被胰岛素覆盖的未吸收碳水化合物，以及以 TBR 或 SMB 方式输注的所有胰岛素。
 * 如果您只启用 IOB 而不启用 COB，**AAPS** 会考虑已经输注的胰岛素，但不会用它来抵消仍待吸收的碳水化合物。这会导致出现“缺少碳水化合物”的通知。
-* If you bolus for **additional food** shortly after a meal bolus (e.g. additional dessert) it can be helpful to **disable all inputs**. 这样，只有新的碳水化合物会被添加，因为主餐不一定会被完全吸收，所以在餐后大剂量之后不久，IOB（体内剩余胰岛素量）不会与COB（体内剩余碳水化合物量）准确匹配。
+* 如果您在餐时大剂量后不久为**额外的食物**输注大剂量（例如额外的甜点），**禁用所有输入**可能会有帮助。这样，只有新的碳水化合物会被添加，因为主餐不一定会被完全吸收，所以在餐后大剂量之后不久，IOB（体内剩余胰岛素量）不会与COB（体内剩余碳水化合物量）准确匹配。
 * 出于安全原因，只有当您手动启用**临时目标**输入时，它才会被计入计算。
 
 (AapsScreens-section-j)=
@@ -620,20 +620,20 @@ If you do not want to bolus through the pump but record an insulin amount (i.e. 
 
 ![为未来的碳水化合物设置闹钟](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-The reminder starts when the bolus has been delivered. While it runs, a **Time to eat** bar on the main screen counts down, with **Stop** and **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Besides **Silence alarm** (the screen stays open) and **Silence and close**, the alarm screen offers **+5 min**, which starts a new five-minute wait. Once it has rung, the bar reads *The time is up* with **+5 min** and **Dismiss**; **Silence and close** removes the bar too. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
+提醒在大剂量输注完成后开始。提醒运行期间，主界面上的**吃饭时间**栏会倒计时，并带有**停止**和 **+5 min**。 **+5 min** 会将等待结束时间推迟五分钟，该栏会显示总等待时间。时间到了时，提醒会用它自己的声音响起，是一种柔和的厨房计时器声音。除了**静音警报**（界面保持打开）和**静音并关闭**外，警报界面还提供 **+5 min**，用于开始新的五分钟等待。响过之后，该栏显示*时间结束*，并带有 **+5 min** 和**关闭**；**静音并关闭**也会移除该栏。提醒运行期间，手机上的通知会显示提醒何时响起，例如*在 19:25 响铃*，并在标题中显示剩余时间；手表不会再次显示此通知。该栏和警报也会显示在 **AAPSClient** 和[手表](#WearOsSmartwatch-wizard-carb-time)上。该提醒不会在手机的时钟应用中创建计时器。如果 Android 不允许 **AAPS** 设置闹钟，向导会要求您在 Android 设置中为 **AAPS** 允许*闹钟和提醒*。过去的碳水时间不会提供铃铛图标。
 
-![The Time to eat bar on the main screen, with +5 min and Stop](../images/main/main_eat_reminder_bar.png)
+![主界面上的吃饭时间栏，带有 +5 min 和停止](../images/main/main_eat_reminder_bar.png)
 
-![The Time to eat alarm screen: +5 min, Silence alarm, Silence and close](../images/main/eat_reminder_alarm.png)
+![吃饭时间警报界面：+5 min、静音警报、静音并关闭](../images/main/eat_reminder_alarm.png)
 
-**血糖**字段通常已自动填入 CGM 的最新读数。如果您没有正在工作的 CGM，则该字段将为空。当读数是最近的读数时，**血糖**行保持折叠。 The field follows new readings while the wizard is open, until you change it yourself.
+**血糖**字段通常已自动填入 CGM 的最新读数。如果您没有正在工作的 CGM，则该字段将为空。当读数是最近的读数时，**血糖**行保持折叠。向导打开期间，该字段会跟随新的读数更新，直到您自己更改它。
 
-底部的结果按钮显示建议的大剂量；按下它后，在输注任何胰岛素之前都会要求确认。 While the confirmation is waiting, the loop gives no SMB, so the bolus you confirm is still right. If an SMB is being delivered at that moment, **OK** waits until it has finished.
+底部的结果按钮显示建议的大剂量；按下它后，在输注任何胰岛素之前都会要求确认。在等待确认期间，闭环不会输注 SMB，因此您确认的大剂量仍然是正确的。如果此时正在输注 SMB，**确定**会等到它完成。
 
 需要了解：
 
 * 如果计算出的大剂量超过您的**[最大大剂量限制](#Preferences-maximum-bolus)**，它会被降低到最大大剂量，并且确认界面会显示警告“已应用大剂量限制”。而[快速向导](../DailyLifeWithAaps/QuickWizards.md)则会被拒绝。
-* When the bolus is only recorded (for example while the pump is disconnected), the "**Bolus will be recorded only (not delivered by pump)**" warning stays at the top of the dialog, also when you scroll.
+* 当大剂量只被记录时（例如泵断开期间），“**仅记录大剂量数值(泵不会输注)**”警告会保留在对话框顶部，滚动时也是如此。
 * 您手动输注的大剂量优先于正在等待输注的 [SMB](#Open-APS-features-super-micro-bolus-smb)：该 SMB 会被放弃，闭环会重新计算。如果此刻正在输注 SMB，您的大剂量会被拒绝，并显示消息“当前正在输注 SMB。请在其完成后再试。”不会输注任何胰岛素，与该大剂量一起输入的碳水化合物也不会被保存：请稍等片刻后重新输入。
 
 (AapsScreens-wrong-cob-detection)=
