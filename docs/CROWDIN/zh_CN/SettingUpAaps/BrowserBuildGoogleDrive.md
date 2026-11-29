@@ -1,77 +1,77 @@
 (aaps-ci-google-drive-auth)=
 
-# Browser build – Step 3: Authorize Google Drive
+# 浏览器构建 – 第 3 步：授权 Google Drive
 
 ```{note}
-This is **Step 3** of the [Browser build](BrowserBuild.md). First complete [Step 2 – Create your signing keystore](BrowserBuildKeystore.md).
+这是[浏览器构建](BrowserBuild.md)的**第 3 步**。请先完成[第 2 步 – 创建您的签名密钥库](BrowserBuildKeystore.md)。
 ```
 
 ```{warning}
-No matter which of the prior sets of instructions you followed (Option 1 or Option 2), you MUST add the Google Drive authorization to successfully use the Browser Build.
+无论您之前按照哪一套说明操作（选项 1 或选项 2），都必须添加 Google Drive 授权，才能成功使用浏览器构建。
 ```
 
-Note: If you already followed this part in the video, you can now skip to [Step 4 – Build the APK](BrowserBuildAPK.md).
+注意：如果您已经在视频中完成了这一部分，现在可以直接跳到[第 4 步 – 构建 APK](BrowserBuildAPK.md)。
 
 ```{warning}
-If the Google authorization does not start or the preparation page fails, close the preparation page, open `aaps-ci-preparation.html` again the same way as in Step 2, and start this step again. See [troubleshooting](#aaps-ci-preparation-web).
+如果 Google 授权没有开始，或准备页面出错，请关闭准备页面，按照第 2 步中相同的方法再次打开 `aaps-ci-preparation.html`，然后重新开始这一步。请参阅[故障排除](#aaps-ci-preparation-web)。
 ```
 
-Return to the preparation page tab.
+返回准备页面的标签页。
 
-Scroll down to the Google Drive Auth section and tap Start Auth.
+向下滚动到 Google Drive Auth 部分，然后点击 Start Auth。
 
 ![](../images/Building-the-App/CI/BrowserBuildStep44.png)
 
-Select your Google account.
+选择您的 Google 帐户。
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH1.png)
 
-Scroll down and accept the access. The web page needs it to obtain the Google Drive authentication key.
+向下滚动并接受访问权限。网页需要此权限以获取 Google Drive 身份验证密钥。
 
-Tap Continue.
+点击“继续”（Continue）。
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH2.png)
 
-The `GDRIVE_OAUTH2` field will populate, tap the top Copy button.
+`GDRIVE_OAUTH2` 字段将会填充，点击顶部的 Copy 按钮。
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH3.png)
 
-Switch back to the GitHub tab.
+切换回 GitHub 标签页。
 
-Scroll down to Repository secrets and tap New repository secret.
+向下滚动到 Repository secrets 并点击 New repository secret。
 
-If you followed Option 1 you should see this:
+如果您遵循了选项 1，您应该看到：
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH4.png)
 
-If you followed Option 2 there will be more keys:
+如果您按照的是选项 2，会有更多的 secret：
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH4b.png)
 
-In the Name field, paste the text you just copied. Use a long touch on the text box to show the paste menu.
+在 Name 字段中，粘贴您刚才复制的文本。长按文本框可显示粘贴菜单。
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH5.png)
 
-Switch to the preparation page tab.
+切换到准备页面的标签页。
 
-Tap the second Copy button.
+点击第二个 Copy 按钮。
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH6.png)
 
-Switch back to the GitHub tab.
+切换回 GitHub 标签页。
 
-1. In the Secret field, paste the text you just copied. Use a long touch on the text box to show the paste menu.
+1. 在 Secret 字段中，粘贴您刚才复制的文本。长按文本框可显示粘贴菜单。
 
-2. Tap Add secret.
+2. 点击 Add secret。
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH7.png)
 
-You should have either two (option 1) or five (option 2) secrets entries now.
+现在您应该有两个（选项 1）或五个（选项 2）secret 条目。
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH8.png)
 
-GitHub will now be able to store the AAPS apk file in your Google Drive, once built.
+构建完成后，GitHub 就能把 AAPS apk 文件保存到您的 Google Drive 中。
 
 ----
 
-**Next: [Step 4 – Build the APK](BrowserBuildAPK.md) →**
+**下一步：[第 4 步 – 构建 APK](BrowserBuildAPK.md) →**
