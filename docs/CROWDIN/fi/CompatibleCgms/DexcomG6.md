@@ -93,7 +93,7 @@ BYODA:an tai xDripiin verrattuna Ilmoitusten lukijalla on rajoituksia:
 
     ![Ilmoitusten käyttöoikeus sallittu AAPS:lle](../images/NotificationReader_AccessOn.png)
 
--   Jos **Allow notification access** on harmaana (*Controlled by Restricted Setting*), Android estää sen, koska **AAPS**:ää ei ole asennettu Play Kaupasta. Avaa **AAPS**:n sovellustiedot (paina pitkään **AAPS**-kuvaketta > **App info**), napauta oikean yläkulman kolmen pisteen valikkoa ja valitse **Allow restricted settings**. Palaa sitten ilmoitusten käyttöoikeusnäyttöön ja salli käyttöoikeus.
+-   Jos **Salli ilmoitusten käyttöoikeus** on harmaana (*Rajoitetun asetuksen hallitsema*), Android estää sen, koska **AAPS**:ää ei ole asennettu Play Kaupasta. Avaa **AAPS**:n sovelluksen tiedot (paina pitkään **AAPS**-kuvaketta > **Sovelluksen tiedot**), napauta oikean yläkulman kolmen pisteen valikkoa ja valitse **Salli rajoitetut asetukset**. Palaa sitten ilmoitusten käyttöoikeusnäyttöön ja salli käyttöoikeus.
 -   Lukemat näkyvät **AAPS**:ssä, kun Dexcom-sovellus näyttää uuden arvon.
 
 ```{warning}
