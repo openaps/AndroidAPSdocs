@@ -57,9 +57,9 @@ Your repository: <code class="aapsb-repoUrl"></code>
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">עדכון העותק שלכם (מאגר AAPS Builder קיים)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. ה-secret שלכם `KEYSTORE_SET` נשאר כמו שהוא.
+שלבי הבנייה מתעדכנים בשבילכם: בכל בנייה, המאגר שלכם מריץ את הגרסה שמפתחי AAPS פרסמו ב-nightscout/aaps-builder, ושום דבר במאגר שלכם לא משתנה. יש להחליף את קובץ ה-workflow רק כש[עדכונים ושינויים בתיעוד](../Maintenance/DocumentationUpdate.md) מודיע על כך (לדוגמה עבור וריאנט בנייה חדש), או פעם אחת אם המאגר שלכם נוצר עם גרסה קודמת של הדף הזה או מהתבנית הישנה. ה-secret שלכם `KEYSTORE_SET` נשאר כמו שהוא.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 
