@@ -57,7 +57,7 @@ Akcie, ktoré je možné spustiť z klienta: **bolus**, **sacharidy / eSacharidy
 - **Hlavné zariadenie** používa bežné zostavenie `full` **AAPS** a je pripojené k vašej pumpe.
 - **Hlavné zariadenie** používa **NSClientV3** s vaším Nightscoutom a ukazuje stav *pripojené*. Dajte mu **token s rolou Admin** z vášho Nightscoutu: s ním si hlavné zariadenie môže pre každého klienta vytvoriť vlastný token a ukázať ho klientovi ako QR kód.
 - **Klient** používa **[AAPSClient](AapsClient.md)** (alebo **AAPSClient2** / **AAPSClient3** pre ďalších pacientov — pozrite [O AAPSClient, AAPSClient2 a AAPSClient3](#remotecontrol-aapsclient-versions)). Musí používať **rovnaký** Nightscout. Ak ho nastavíte pomocou QR kódu z hlavného zariadenia, klient dostane adresu a token Nightscoutu z hlavného zariadenia; inak na ňom najprv sami nastavte **NSClientV3**.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. Kým je ovládanie z klienta zapnuté, **AAPS** nechá websockety zapnuté na hlavnom zariadení aj na spárovaných klientoch. Your Nightscout host must support websockets.
+- Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch. Príkaz platí iba niekoľko sekúnd: bez websocketov zlyhá, namiesto toho, aby prišiel neskoro. Kým je ovládanie z klienta zapnuté, **AAPS** nechá websockety zapnuté na hlavnom zariadení aj na spárovaných klientoch. Váš hosting Nightscoutu musí podporovať websockety.
 ```
 
 Párovanie a synchronizácia sú dve rôzne veci:
@@ -134,7 +134,7 @@ Nasmerujte kameru na kód. Klient ukáže, čo kód robí — adresu Nightscoutu
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+Počítač bez kamery: použite na ňom PIN kód.
 ```
 
 #### Zadanie PIN kódu
@@ -336,11 +336,11 @@ Ak sa klient obnoví zo zálohy, ktorá vráti jeho počítadlo príkazov späť
 
 Pri problémoch s Nightscoutom / synchronizáciou si najprv pozrite [Riešenie problémov s NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Párovanie
 
-**The QR code options cannot be chosen in the New client dialog**
+**Možnosti s QR kódom sa v dialógu Nový klient nedajú vybrať**
 
-The dialog says why:
+Dialóg vysvetľuje prečo:
 
 - *Nie je to token s rolou Admin*: dajte hlavnému zariadeniu token s rolou Admin z vášho Nightscoutu, alebo pridajte klienta pomocou **PIN** kódu.
 - *Nepripojené*: počkajte, kým hlavné zariadenie v **NSClientV3** neukáže stav *pripojené*.
@@ -353,19 +353,19 @@ Jeden z vašich vlastných tokenov v Nightscoute sa volá `aaps-` a tento názov
 
 Zvoľte iný názov, alebo najprv odstráňte toho klienta.
 
-**The client says "This code is from another AAPS version"**
+**Klient hlási „Tento kód pochádza z inej verzie AAPS“**
 
 Hlavné zariadenie aj klient musia používať **rovnakú** verziu **AAPS**. Aktualizujte staršiu z nich.
 
-**The client says "This code has expired"**
+**Klient hlási „Platnosť tohto kódu vypršala“**
 
 Kód, ktorý páruje, platí asi dve minúty. Pridajte klienta na hlavnom zariadení znova a získajte nový kód.
 
-**The client says "This phone is paired already"**
+**Klient hlási „Tento telefón je už spárovaný“**
 
 Najprv zrušte jeho párovanie (**Spravovať → Spárovanie s hlavným zariadením → Zrušiť párovanie**), potom skenujte znova. Kód **iba Nightscout** funguje aj na spárovanom telefóne.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**Párovanie sa zruší so správou „Párovací kľúč sa nepodarilo uložiť“**
 
 Nič sa nezmenilo. Spustite párovanie znova. Ak to stále nefunguje, reštartujte **AAPSClient** a skúste to ešte raz.
 
@@ -387,7 +387,7 @@ Skontrolujte, či:
 - sú oba telefóny v **NSClientV3** pripojené k tej istej stránke Nightscout,
 - sú na oboch telefónoch zapnuté **websockety**.
 
-Websockety sú pre vzdialené ovládanie z **AAPSClient** **povinné**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Websockety sú pre vzdialené ovládanie z **AAPSClient** **povinné**. Ak sa spojenie cez websockety stále prerušuje, vzdialené ovládanie nefunguje. Pozrite [Riešenie problémov s NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 **Hlavné zariadenie odmietne príkaz**
 
@@ -399,15 +399,15 @@ V [režime zvýšeného zabezpečenia](#client-master-control-hardened-mode) je 
 
 ### Tokeny a nastavenia Nightscoutu
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**Klient hlási „Hlavné zariadenie požiadavku odmietlo: tento telefón zapisuje do Nightscoutu pomocou iného tokenu, než vlastného“**
 
 Klient predtým používal vlastný Nightscout token a teraz zapisuje s iným, napríklad po tom, ako niekto zadal token do jeho nastavení Nightscoutu. Odstráňte klienta na hlavnom zariadení a pridajte ho znova (pozrite [Vlastný Nightscout token klienta](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**Karta klienta ukazuje červeným „Používa sa Nightscout token …“**
 
 Klient stále zapisuje s tokenom, ktorý má viac oprávnení, než potrebuje. Hlavné zariadenie po spárovaní pošle klientovi jeho vlastný token, ale iba ak má hlavné zariadenie token s rolou Admin. Skontrolujte token hlavného zariadenia, alebo klienta nastavte znova pomocou QR kódu.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**Log NSClient na klientovi ukazuje „✕ SETTINGS … refused“ a jeho nastavenia už nenasledujú hlavné zariadenie**
 
 Dokument s nastaveniami hlavného zariadenia zapísal niekto iný, alebo má hlavné zariadenie nový kľúč (napríklad po vymazaní jeho dát). Spárovaný klient si nový kľúč prevezme sám, keď sa nabudúce pripojí k Nightscoutu. Telefón, ktorý iba číta Nightscout, potrebuje znova QR kód z hlavného zariadenia (**Len na čítanie z Nightscoutu → Zobraziť QR kód**).
 
