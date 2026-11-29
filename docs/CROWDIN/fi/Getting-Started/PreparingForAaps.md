@@ -1,249 +1,249 @@
-# Preparing to start with AAPS
+# Valmistautuminen AAPS:n käyttöön
 
-Welcome. This documentation aims to guide users who are preparing to set up and start using the Android Artificial Pancreas System (**AAPS**).
+Tervetuloa. Tämä dokumentaatio on tarkoitettu opastamaan käyttäjiä, jotka valmistautuvat ottamaan käyttöön Android Artificial Pancreas Systemin (**AAPS**).
 
-## Finding your way around the documentation
+## Dokumentaatiossa liikkuminen
 
-An **index** and explanation of the documentation structure can be found [here](../index.md), you can also reach it by clicking on the **AAPS** symbol at the top left of the documentation. There you will find an overview of the purpose of the different documentation sections. You can also use the headings to the left of this page to navigate through the documentation. Finally, there is a handy search function, directly below the **AAPS** symbol.
+Dokumentaation rakenteen **hakemisto** ja selitys löytyvät [täältä](../index.md). Pääset sinne myös napsauttamalla **AAPS**-symbolia dokumentaation vasemmassa yläkulmassa. Sieltä löydät yleiskatsauksen dokumentaation eri osioiden tarkoituksesta. Voit myös liikkua dokumentaatiossa tämän sivun vasemmalla puolella olevien otsikoiden avulla. Lisäksi **AAPS**-symbolin alapuolella on kätevä hakutoiminto.
 
-We aim to make it easy to determine both the capabilities and limitations of **AAPS**. It can be disappointing to discover after investing time in reading the documentation that you might not have a compatible insulin pump or CGM, or that **AAPS** offers different functionality than hoped for.
+Pyrimme tekemään **AAPS**:n ominaisuuksien ja rajoitusten selvittämisen helpoksi. Voi olla pettymys huomata dokumentaation lukemiseen käytetyn ajan jälkeen, ettei sinulla ehkä ole yhteensopivaa insuliinipumppua tai CGM:ää tai että **AAPS** toimii eri tavalla kuin toivoit.
 
-Many experience-related details in the **AAPS** documentation make more sense when you are actually using **AAPS** in real-time. Just as it is difficult to learn a sport only by reading the rules, it takes a combination of learning the foundations of the rules for safely operating **AAPS** and then learning how best to apply those rules as you start to use **AAPS**.
+Monet **AAPS**-dokumentaation kokemukseen liittyvät yksityiskohdat ovat ymmärrettävämpiä, kun käytät **AAPS**:ää oikeasti. Aivan kuten urheilulajin oppiminen pelkkiä sääntöjä lukemalla on vaikeaa, myös **AAPS**:n kohdalla tarvitaan sekä turvallisen käytön sääntöjen perusteiden opettelua että sen oppimista, miten sääntöjä parhaiten sovelletaan, kun alat käyttää **AAPS**:ää.
 
 (preparing-safety-first)=
 
-## Safety First
-“With great power comes great responsibility…”
+## Turvallisuus ensin
+”Suuri valta tuo mukanaan suuren vastuun…”
 
-### Technical safety
-**AAPS** has an extensive set of safety features. Niistä seuraa rajoituksia, jotka poistuvat vähitellen, kun suoritat vaiheittain [tehtäviä](../SettingUpAaps/CompletingTheObjectives.md). Niissä testataan tiettyjä parametreja ja vastataan monivalintakysymyksiin. **AAPS**:n ominaisuudet avautuvat sitä mukaa, kun tehtävät suoritetaan onnistuneesti. This process allows the user to migrate safely in stages from Open Loop to Closed Loop, while learning about the different features of **AAPS**.
+### Tekninen turvallisuus
+**AAPS**:ssä on laaja joukko turvaominaisuuksia. Niistä seuraa rajoituksia, jotka poistuvat vähitellen, kun suoritat vaiheittain [tehtäviä](../SettingUpAaps/CompletingTheObjectives.md). Niissä testataan tiettyjä parametreja ja vastataan monivalintakysymyksiin. **AAPS**:n ominaisuudet avautuvat sitä mukaa, kun tehtävät suoritetaan onnistuneesti. Näin käyttäjä voi siirtyä turvallisesti vaiheittain Open Loop -tilasta Closed Loop -tilaan ja oppia samalla **AAPS**:n eri ominaisuuksista.
 
-[Tehtävät](../SettingUpAaps/CompletingTheObjectives.md) on suunniteltu antamaan paras mahdollinen johdatus **AAPS**:ään, ja niissä on huomioitu tyypilliset virheet ja yleiset suuntaukset, joita **AAPS**-kehittäjät ovat havainneet uusilla käyttäjillä. Mistakes can happen because the beginner is inexperienced and too eager to get started with **AAPS**, or has overlooked key points. [Tehtävien](../SettingUpAaps/CompletingTheObjectives.md) tarkoitus on vähentää näitä ongelmia.
+[Tehtävät](../SettingUpAaps/CompletingTheObjectives.md) on suunniteltu antamaan paras mahdollinen johdatus **AAPS**:ään, ja niissä on huomioitu tyypilliset virheet ja yleiset suuntaukset, joita **AAPS**-kehittäjät ovat havainneet uusilla käyttäjillä. Virheitä voi sattua, koska aloittelija on kokematon ja liian innokas aloittamaan **AAPS**:n käytön tai on jättänyt tärkeitä asioita huomiotta. [Tehtävien](../SettingUpAaps/CompletingTheObjectives.md) tarkoitus on vähentää näitä ongelmia.
 
-### Medical safety
+### Lääketieteellinen turvallisuus
 ```{admonition} Avoid permanent and painful damage to your eyes and nerves
 :class: danger
-Caution is advised concerning rapid improvements in blood glucose control and lowering of HbA1c 
+Varovaisuutta suositellaan, kun verensokeritasapaino paranee ja HbA1c laskee nopeasti 
 ```
 
-An important safety consideration is that a **rapid reduction in HbA1c and improved blood glucose control in those who have had elevated glucose levels for some time can cause permanent damage**. Many people with diabetes are unaware of this, and not all clinicians make their patients aware of this issue.
+Tärkeä turvallisuusnäkökohta on, että **HbA1c:n nopea lasku ja verensokeritasapainon paraneminen voi aiheuttaa pysyviä vaurioita niille, joiden glukoosiarvot ovat olleet koholla jo pitkään**. Monet diabetesta sairastavat eivät tiedä tästä, eivätkä kaikki lääkärit kerro potilailleen tästä asiasta.
 
-This damage can include **sight loss, and permanent neuropathy (pain)**. It is possible to avoid this damage occurring, by reducing average glucose levels more slowly. If you currently have an elevated HbA1c and are moving to **AAPS** (or any other closed loop system), _please_ discuss this potential risk with your clinical team before starting, and agree a timescale with gradually decreasing safe glucose targets with them. You can easily set higher glucose targets in **AAPS** initially (currently, the highest target you can select is 11.1 mmol/L but you can also maintain a purposefully weak profile if needed), and then reduce the target as the months pass.
+Näihin vaurioihin voi kuulua **näön menetys ja pysyvä neuropatia (kipu)**. Vaurioiden syntyminen on mahdollista välttää laskemalla keskimääräisiä glukoosiarvoja hitaammin. Jos HbA1c-arvosi on tällä hetkellä koholla ja olet siirtymässä **AAPS**:ään (tai mihin tahansa muuhun closed loop -järjestelmään), _muista_ keskustella tästä mahdollisesta riskistä hoitotiimisi kanssa ennen aloittamista, ja sopikaa yhdessä aikataulu, jossa turvallisia glukoositavoitteita lasketaan vähitellen. Voit helposti asettaa **AAPS**:ssä aluksi korkeammat glukoositavoitteet (tällä hetkellä korkein valittavissa oleva tavoite on 11,1 mmol/L, mutta voit tarvittaessa myös pitää profiilisi tarkoituksella heikkona) ja laskea tavoitetta sitten kuukausien kuluessa.
 
-#### How quickly can I reduce my HbA1c without risking permanent damage?
+#### Kuinka nopeasti voin laskea HbA1c-arvoani ilman pysyvien vaurioiden riskiä?
 
-One retrospective [study](https://pubmed.ncbi.nlm.nih.gov/1464975/) of 76 patients reported that the risk of progression of retinopathy increased by 1.6 times, 2.4 times and 3.8 times if the HbA1c dropped 1%, 2% or 3% respectively over a 6 month period. They suggested that the **"decrease in HbA1c value during any 6-month period should be limited to less than 2% in order to prevent the progression of retinopathy....Too rapid a decrease at the initiation of glycemic control could cause severe or transient exacerbation of the progression of retinopathy."**
+Eräässä 76 potilaan retrospektiivisessä [tutkimuksessa](https://pubmed.ncbi.nlm.nih.gov/1464975/) raportoitiin, että retinopatian etenemisen riski kasvoi 1,6-, 2,4- ja 3,8-kertaiseksi, jos HbA1c laski 6 kuukauden aikana 1 %, 2 % tai 3 % (vastaavasti). He ehdottivat, että **”HbA1c-arvon laskun minkä tahansa 6 kuukauden jakson aikana tulisi rajoittua alle 2 %:iin retinopatian etenemisen ehkäisemiseksi....Liian nopea lasku glukoositasapainon hoidon alussa voi aiheuttaa retinopatian etenemisen vakavan tai ohimenevän pahenemisen.”**
 
-N.B. If you use different HbA1c units (mmol/mol rather than %), click [here](https://www.diabetes.co.uk/hba1c-units-converter.html) for an HbA1c calculator tool.
+Huom. Jos käytät eri HbA1c-yksiköitä (mmol/mol eikä %), [täältä](https://www.diabetes.co.uk/hba1c-units-converter.html) löydät HbA1c-laskurin.
 
-In another retrospective [evaluation](https://academic.oup.com/brain/article/138/1/43/337923) of 954 patients, researchers noted that:
+Toisessa retrospektiivisessä [arvioinnissa](https://academic.oup.com/brain/article/138/1/43/337923), jossa oli 954 potilasta, tutkijat totesivat:
 
-**"With a decrease in HbA1c of 2–3% points over 3 months there was a 20% absolute risk of developing treatment-induced neuropathy in diabetes, with a decrease in HbA1c of >4% points over 3 months the absolute risk of developing treatment-induced neuropathy in diabetes exceeded 80%."**
+**”Kun HbA1c laski 2–3 prosenttiyksikköä 3 kuukaudessa, absoluuttinen riski sairastua diabeteksen hoidon aiheuttamaan neuropatiaan oli 20 %. Kun HbA1c laski >4 prosenttiyksikköä 3 kuukaudessa, absoluuttinen riski sairastua diabeteksen hoidon aiheuttamaan neuropatiaan ylitti 80 %.”**
 
-A [commentary](https://academic.oup.com/brain/article/138/1/2/340563) on this work agreed that to avoid complications **the goal should be to reduce A1c by <2% over 3 months.** You can read other reviews on the topic [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6587545/pdf/DOM-21-454.pdf) and [here](https://www.mdpi.com/1999-4923/15/7/1791).
+Tätä työtä koskevassa [kommentaarissa](https://academic.oup.com/brain/article/138/1/2/340563) oltiin samaa mieltä siitä, että komplikaatioiden välttämiseksi **tavoitteena tulisi olla A1c-arvon laskeminen <2 % 3 kuukauden aikana.** Voit lukea muita aiheen katsauksia [täältä](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6587545/pdf/DOM-21-454.pdf) ja [täältä](https://www.mdpi.com/1999-4923/15/7/1791).
 
-It is generally recognized that _newly_ diagnosed type 1 diabetics (who often have very high HbA1c at diagnosis, before starting insulin therapy) appear to be able to rapidly reduce their HbA1c immediately after diagnosis without encountering these risks to the same extent, because they have not had elevated blood glucose levels for such a sustained period. However, it is still a consideration which you should discuss with your clinician.
+Yleisesti tiedetään, että _äskettäin_ diagnosoidut tyypin 1 diabeetikot (joiden HbA1c on usein hyvin korkea diagnoosihetkellä, ennen insuliinihoidon aloittamista) näyttävät pystyvän laskemaan HbA1c-arvoaan nopeasti heti diagnoosin jälkeen ilman, että näitä riskejä esiintyy samassa määrin, koska heidän verensokerinsa ei ole ollut koholla yhtä pitkään. Se on kuitenkin asia, josta sinun kannattaa keskustella hoitavan lääkärisi kanssa.
 
 (PreparingForAaps-no-sglt-2-inhibitors)=
-### No SGLT-2 inhibitors
+### Ei SGLT2:n estäjiä
 
 ```{admonition} NO SGLT-2 inhibitors
 :class: danger
-SGLT-2 inhibitors, also called gliflozins, inhibit reabsorption of glucose in the kidney. Gliflozins incalculably lower blood sugar levels, and so you MUST NOT take them while using a closed loop system like AAPS! There would be a significant risk of ketoacidosis and/or hypoglycemia! The combination of this medication with a system that lowers basal rates in order to increase BG is especially dangerous. 
+SGLT2:n estäjät, joita kutsutaan myös gliflotsiineiksi, estävät glukoosin takaisinimeytymistä munuaisissa. Gliflotsiinit laskevat verensokeria ennalta arvaamattomasti, joten niitä EI SAA käyttää closed loop -järjestelmän, kuten AAPS:n, kanssa! Ketoasidoosin ja/tai hypoglykemian riski olisi merkittävä! Tämän lääkkeen yhdistäminen järjestelmään, joka laskee basaalitasoja verensokerin nostamiseksi, on erityisen vaarallista. 
 
-In a nutshell:
-- **Example 1: risk of Hypo**
->During lunch, you use **AAPS** to bolus based on consuming 45 g of carbs. The problem is that, unbeknownst to AAPS, the inhibitors cause the body to eliminate some of the carbs. This leaves your body with too much insulin compared to the absorbed carbs, resulting in hypoglycemia.
+Lyhyesti:
+- **Esimerkki 1: hypoglykemian riski**
+>Lounaalla annat **AAPS**:n avulla boluksen 45 g:n hiilihydraattiannokselle. Ongelma on, että estäjät saavat elimistön poistamaan osan hiilihydraateista AAPS:n tietämättä. Tällöin elimistössäsi on liikaa insuliinia imeytyneisiin hiilihydraatteihin nähden, mikä johtaa hypoglykemiaan.
 
-- **Example 2: risk of Ketoacidosis**
->The inhibitors eliminate some of the carbs in the background, causing a reduction in your BG. **AAPS** will automatically instruct the pump to decrease insulin intake, including basal. Over time this can result in your BG remaining below target value, to the point where the body does not have enough background insulin to absorb any carbs, resulting in ketoacidosis. Ordinarily, ketoacidosis develops in T1D patients because their pump fails, which would trigger alerts on their phone and be noticeable due to a high BG value. However, the danger with gliflozins is that there would be no AAPS alerts, as the pump remains operational and the BG potentially remains within target.
+- **Esimerkki 2: ketoasidoosin riski**
+>Estäjät poistavat osan hiilihydraateista taustalla, mikä laskee verensokeriasi. **AAPS** käskee pumppua automaattisesti vähentämään insuliinin annostelua, myös basaalia. Ajan mittaan tämä voi johtaa siihen, että verensokerisi pysyy tavoitearvon alapuolella, kunnes elimistössä ei ole tarpeeksi taustainsuliinia hiilihydraattien hyödyntämiseen, mikä johtaa ketoasidoosiin. Tavallisesti tyypin 1 diabeetikoille kehittyy ketoasidoosi, koska pumppu pettää. Tämä laukaisisi hälytyksiä puhelimessa ja näkyisi korkeana verensokeriarvona. Gliflotsiinien vaara on kuitenkin se, että AAPS ei antaisi hälytyksiä, koska pumppu toimii edelleen ja verensokeri voi pysyä tavoitealueella.
 
-Common brand names of SGLT-2 inhibitors include: Invokana, Farxiga, Jardiance, Glyxambi, Synjardy, Steglatro, and Xigduo XR, others.
+SGLT2:n estäjien yleisiä kauppanimiä ovat muun muassa Invokana, Farxiga, Jardiance, Glyxambi, Synjardy, Steglatro ja Xigduo XR.
 ```
 
 
-### Key principles of looping with AAPS
+### AAPS-loopin keskeiset periaatteet
 
-The key principles and concepts of looping must be understood before using **AAPS**. Tämä onnistuu, kun käytät omaa aikaasi **AAPS**-dokumentaation lukemiseen ja suoritat tehtävät, joiden tarkoitus on antaa sinulle vankka pohja **AAPS**:n turvalliseen ja tehokkaaseen käyttöön. The volume of **AAPS** documentation may seem overwhelming at first but be patient and trust the process - with the proper approach, you'll get there!
+Loopin keskeiset periaatteet ja käsitteet on ymmärrettävä ennen **AAPS**:n käyttöä. Tämä onnistuu, kun käytät omaa aikaasi **AAPS**-dokumentaation lukemiseen ja suoritat tehtävät, joiden tarkoitus on antaa sinulle vankka pohja **AAPS**:n turvalliseen ja tehokkaaseen käyttöön. **AAPS**-dokumentaation määrä voi aluksi tuntua ylivoimaiselta, mutta ole kärsivällinen ja luota prosessiin - oikealla lähestymistavalla pääset perille!
 
-Eteneminen riippuu yksilöstä, mutta huomaa, että kaikkien tehtävien suorittaminen kestää tyypillisesti 6–9 viikkoa. Many people start to build, install and set up **AAPS** well in advance of starting to use it. Tämän helpottamiseksi järjestelmässä on ”virtuaalipumppu”, jota voi käyttää ensimmäisten tehtävien aikana. Näin voit tutustua **AAPS**:ään ilman, että sillä annostellaan insuliinia. Yksityiskohtainen aikataulu on alla. Huomaa, että **AAPS**:n tehtävän 7 kohdalla käytät jo closed loopia; myöhemmät tehtävät tuovat lisäominaisuuksia, kuten **SMB**:n ja **automaatiot**, jotka ovat hyödyllisiä joillekin käyttäjille, mutta eivät välttämättömiä **AAPS**:n perustoiminnalle.
+Eteneminen riippuu yksilöstä, mutta huomaa, että kaikkien tehtävien suorittaminen kestää tyypillisesti 6–9 viikkoa. Moni aloittaa **AAPS**:n rakentamisen, asentamisen ja määrittämisen hyvissä ajoin ennen kuin alkaa käyttää sitä. Tämän helpottamiseksi järjestelmässä on ”virtuaalipumppu”, jota voi käyttää ensimmäisten tehtävien aikana. Näin voit tutustua **AAPS**:ään ilman, että sillä annostellaan insuliinia. Yksityiskohtainen aikataulu on alla. Huomaa, että **AAPS**:n tehtävän 7 kohdalla käytät jo closed loopia; myöhemmät tehtävät tuovat lisäominaisuuksia, kuten **SMB**:n ja **automaatiot**, jotka ovat hyödyllisiä joillekin käyttäjille, mutta eivät välttämättömiä **AAPS**:n perustoiminnalle.
 
-Success with **AAPS** requires a proactive approach, a willingness to reflect on the BG data and flexibility to make the necessary adjustments to **AAPS** in order to improve your outcomes. Just as it is nearly impossible to learn to play a sport by reading about the rules alone, the same can be said of **AAPS**.
+Onnistuminen **AAPS**:n kanssa vaatii aktiivista otetta, halua pohtia verensokeritietoja ja joustavuutta tehdä **AAPS**:ään tarvittavat muutokset tulosten parantamiseksi. Aivan kuten urheilulajia on lähes mahdotonta oppia pelkkiä sääntöjä lukemalla, sama pätee **AAPS**:ään.
 
-#### Plan for delays and minor issues in getting everything set up and running
+#### Varaudu viiveisiin ja pieniin ongelmiin, kun saat kaiken käyttövalmiiksi
 
-In the preliminary stages of getting started with **AAPS**, you may experience difficulties getting all the components of the loop communicating effectively with each other (and potential followers), and when fine-tuning your settings. Some glitches cannot be resolved until **AAPS** is used in everyday life, but plenty of help is available on the Facebook group and Discord. Please plan accordingly and choose "good" times, like a quiet morning of a weekend (i.e. not late at night or when you are tired, or before a big meeting or travel) to troubleshoot and resolve issues.
+**AAPS**:n käytön alkuvaiheessa sinulla voi olla vaikeuksia saada kaikki loopin osat viestimään keskenään (ja mahdollisten seuraajien kanssa) sekä hienosäätää asetuksiasi. Joitakin ongelmia ei voi ratkaista ennen kuin **AAPS** on arkikäytössä, mutta apua on runsaasti saatavilla Facebook-ryhmässä ja Discordissa. Suunnittele siis etukäteen ja valitse ongelmien selvittämiseen ja ratkaisemiseen ”hyvä” aika, kuten rauhallinen viikonloppuaamu (eli ei myöhään illalla tai väsyneenä, eikä ennen tärkeää kokousta tai matkaa).
 
-#### Technology compatibility
+#### Teknologian yhteensopivuus
 
-**AAPS** is only compatible with certain types of insulin pumps, CGMs and phones, and some technology may not be available for use in various countries. In order to avoid any disappointment or frustrations, please read the [CGM](../Getting-Started/CompatiblesCgms.md), [pump](../Getting-Started/CompatiblePumps.md) and [phone](../Getting-Started/Phones.md) sections.
+**AAPS** on yhteensopiva vain tietyntyyppisten insuliinipumppujen, CGM-järjestelmien ja puhelimien kanssa, eikä kaikki teknologia ole saatavilla kaikissa maissa. Välttääksesi pettymykset ja turhautumisen lue [CGM](../Getting-Started/CompatiblesCgms.md)-, [pumppu](../Getting-Started/CompatiblePumps.md)- ja [puhelin](../Getting-Started/Phones.md)-osiot.
 
-#### App build time and progressing to full looping
+#### Sovelluksen rakentamiseen kuluva aika ja eteneminen täyteen loopiin
 
-The time to build the **AAPS** app depends on your level of expertise and technical ability. Typically for inexperienced users, it can take up to half a day or a full day (with help from the community) in order to build **AAPS**. The process will significantly speed up for newer **AAPS** versions, as you become more experienced.
+**AAPS**-sovelluksen rakentamiseen kuluva aika riippuu osaamistasi ja teknisistä taidoistasi. Kokemattomalta käyttäjältä **AAPS**:n rakentaminen voi kestää tyypillisesti puolesta päivästä koko päivään (yhteisön avulla). Prosessi nopeutuu huomattavasti uudempien **AAPS**-versioiden kohdalla, kun kokemusta kertyy.
 
-Several parts of this documentation are dedicated to helping you through the build process:
+Useat tämän dokumentaation osat auttavat sinua rakentamisessa:
 
-- [Building AAPS](../SettingUpAaps/BuildingAaps.md) takes you step-by-step through building the app and installing it on your phone;
+- [AAPS:n rakentaminen](../SettingUpAaps/BuildingAaps.md) opastaa sinut vaihe vaiheelta sovelluksen rakentamisen ja puhelimeen asentamisen läpi;
 
-- the [FAQ](../UsefulLinks/FAQ.md) answers common questions and explains the errors most likely to occur; and
+- [UKK](../UsefulLinks/FAQ.md) vastaa yleisiin kysymyksiin ja selittää todennäköisimmät virheet; ja
 
-- the [Troubleshooting](../GettingHelp/GeneralTroubleshooting.md) hub collects solutions to the most frequent problems, organised by topic.
+- [Vianmääritys](../GettingHelp/GeneralTroubleshooting.md)-osio kokoaa ratkaisut yleisimpiin ongelmiin aiheittain.
 
-How long it takes to get to closed looping depends on the individual; an approximate timeline for reaching full looping with **AAPS** is given [below](#preparing-how-long-will-it-take).
-
-
-#### Keystore & configuration settings export file
-
-A “keystore” (.jks file) is a password encrypted file unique to your own copy of **AAPS**. Your Android phone uses it to ensure that nobody else can upgrade your own copy without the keystore. In short, as part of the **AAPS** build, you should:
-
-1.  Save your keystore file (.jks file used to sign your app) in a safe place;
-
-2.  Keep a note of your password for your keystore file.
-
-How you save the keystore depends on your build method:
-
-- **Android Studio (computer) build**: the keystore is created during the build — see [Generate signed APK](#Building-APK-generate-signed-apk) for instructions on where to save it.
-- **AAPS Builder**: keep the backup file `aaps-keystore.jks` the setup page offered when you created your key, with its password and alias. If you uploaded your own keystore, keep that file.
-- **Browser build with a fork**: use the dedicated [Export keystore](#ci-keystore-export) workflow to download a copy to your Google Drive.
-
-This will ensure that you can use that exact same keystore file each time an updated version of **AAPS** is created. On average, there will be 2 **AAPS** updates required each year.
-
-In addition, **AAPS** provides the ability to [export all your configuration settings](../Maintenance/ExportImportSettings.md). This ensures that you can safely recover your system while changing phones, upgrading/reinstalling the application with minimum disruption. 
-
-#### Troubleshooting
-
-Please feel free to reach out to the AAPS community if there is anything you feel unsure about - there is no such thing as a silly question! All users with various levels of experience are encouraged to ask questions. Response times to questions are usually quick due to the number of **AAPS** users.
-
-##### [ask on the AAPS Facebook group](https://www.facebook.com/groups/AndroidAPSUsers/)
-
-##### [ask on the AAPS Discord channel](https://discord.gg/4fQUWHZ4Mw)
+Closed loopin käyttöön pääsemiseen kuluva aika riippuu yksilöstä; arvioitu aikataulu **AAPS**:n täyteen loop-käyttöön on esitetty [alla](#preparing-how-long-will-it-take).
 
 
+#### Keystore ja asetusten vientitiedosto
+
+”Keystore” (.jks-tiedosto) on salasanalla salattu tiedosto, joka on yksilöllinen juuri sinun **AAPS**-kopiollesi. Android-puhelimesi käyttää sitä varmistaakseen, ettei kukaan muu voi päivittää kopiotasi ilman keystorea. Lyhyesti: **AAPS**:n rakentamisen yhteydessä sinun tulee:
+
+1.  Tallentaa keystore-tiedostosi (.jks-tiedosto, jolla sovellus allekirjoitetaan) turvalliseen paikkaan;
+
+2.  Kirjoittaa muistiin keystore-tiedostosi salasana.
+
+Keystoren tallennustapa riippuu rakennustavastasi:
+
+- **Rakentaminen Android Studiolla (tietokone)**: keystore luodaan rakentamisen aikana - katso sivulta [Generate signed APK](#Building-APK-generate-signed-apk) ohjeet siitä, mihin se tallennetaan.
+- **AAPS Builder**: säilytä varmuuskopiotiedosto `aaps-keystore.jks`, jota asetussivu tarjosi avainta luodessasi, sekä sen salasana ja alias. Jos lähetit oman keystoresi, säilytä se tiedosto.
+- **Selainrakennus forkin avulla**: lataa kopio Google Driveesi erillisellä [Export keystore](#ci-keystore-export) -työnkululla (workflow).
+
+Näin voit käyttää täsmälleen samaa keystore-tiedostoa aina, kun **AAPS**:stä tehdään päivitetty versio. **AAPS**-päivityksiä tarvitaan keskimäärin 2 vuodessa.
+
+Lisäksi **AAPS**:llä voit [viedä kaikki asetuksesi tiedostoon](../Maintenance/ExportImportSettings.md). Näin voit palauttaa järjestelmäsi turvallisesti ja mahdollisimman vähin häiriöin, kun vaihdat puhelinta tai päivität tai asennat sovelluksen uudelleen. 
+
+#### Vianmääritys
+
+Ota rohkeasti yhteyttä AAPS-yhteisöön, jos olet epävarma jostakin - tyhmiä kysymyksiä ei ole! Kaikkia käyttäjiä kokemustasosta riippumatta kannustetaan kysymään. Kysymyksiin vastataan yleensä nopeasti, koska **AAPS**-käyttäjiä on paljon.
+
+##### [kysy AAPS:n Facebook-ryhmässä](https://www.facebook.com/groups/AndroidAPSUsers/)
+
+##### [kysy AAPS:n Discord-kanavalla](https://discord.gg/4fQUWHZ4Mw)
 
 
 
-#### [Where to go for help](../GettingHelp/WhereCanIGetHelp.md)?
 
-This section is aimed to provide new users with links on resources in order to get help including accessing community support made up of both new and experienced users who can clarify questions, and resolve the usual pitfalls that come with AAPS.
 
-#### [Section For Clinicians](../UsefulLinks/ClinicianGuideToAaps.md)
+#### [Mistä saa apua](../GettingHelp/WhereCanIGetHelp.md)?
 
-This is a [section specifically for clinicians](../UsefulLinks/ClinicianGuideToAaps.md) who want to know more about AAPS and open source artificial pancreas technology. There is also guidance on [how to talk to your clinical team](#introduction-how-can-i-approach-discussing-aaps-with-my-clinical-team) in the Introduction.
+Tämän osion tarkoitus on antaa uusille käyttäjille linkkejä lähteisiin, joista saa apua. Näihin kuuluu yhteisön tuki: sekä uudet että kokeneet käyttäjät voivat selventää kysymyksiä ja auttaa ratkaisemaan AAPS:n tavallisimmat ongelmat.
 
-## What are we going to build and install?
+#### [Osio terveydenhuollon ammattilaisille](../UsefulLinks/ClinicianGuideToAaps.md)
 
-This diagram provides an overview of the key components (both hardware and software) of the **AAPS** system:
+Tämä on [erityisesti terveydenhuollon ammattilaisille tarkoitettu osio](../UsefulLinks/ClinicianGuideToAaps.md) niille, jotka haluavat tietää lisää AAPS:stä ja avoimen lähdekoodin keinohaimatekniikasta. Johdanto-sivulla on myös ohjeita siihen, [miten keskustella hoitotiimisi kanssa](#introduction-how-can-i-approach-discussing-aaps-with-my-clinical-team).
+
+## Mitä aiomme rakentaa ja asentaa?
+
+Tämä kaavio antaa yleiskuvan **AAPS**-järjestelmän keskeisistä osista (sekä laitteista että ohjelmistoista):
 
 ![preparing_overview](../images/preparing_images/AAPS_preparing_overview_01.png)
 
 
-In addition to the three basic hardware components (phone, pump, glucose sensor), we also need: 1) The **AAPS** app 2) A reporting server and 3) A continuous glucose monitor (CGM) app
+Kolmen peruslaitteen (puhelin, pumppu, glukoosisensori) lisäksi tarvitaan: 1) **AAPS**-sovellus 2) raportointipalvelin ja 3) jatkuvan glukoosinseurannan (CGM) sovellus
 
-### 1) An Android Phone Application: **AAPS**
+### 1) Android-puhelinsovellus: **AAPS**
 
-**AAPS** is an app that runs on Android smartphones & devices. You are going to build the **AAPS** app (an apk file) yourself, using a step-by-step guide, by downloading the **AAPS** source code from GitHub, installing the necessary programs (Android Studio, GitHub desktop) on your computer and building your own copy of **AAPS** app. You will then transfer the **AAPS** app across to your smartphone (by email, USB cable _etc._) and install it.
+**AAPS** on sovellus, joka toimii Android-älypuhelimissa ja -laitteissa. Rakennat **AAPS**-sovelluksen (apk-tiedoston) itse vaiheittaisen ohjeen avulla: lataat **AAPS**:n lähdekoodin GitHubista, asennat tarvittavat ohjelmat (Android Studio, GitHub desktop) tietokoneellesi ja rakennat oman kopiosi **AAPS**-sovelluksesta. Sen jälkeen siirrät **AAPS**-sovelluksen älypuhelimeesi (sähköpostilla, USB-kaapelilla _tms._) ja asennat sen.
 
-### 2) A reporting server: Nightscout (Tidepool*)
+### 2) Raportointipalvelin: Nightscout (Tidepool*)
 
-In order to fully take advantage of **AAPS**, you need to set up a Nightscout server. You can [do this yourself](https://nightscout.github.io/nightscout/new_user/#free-diy) or alternatively, pay a small fee for a [managed Nightscout service](https://nightscout.github.io/#nightscout-as-a-service) to be set up for you. Nightscout is used to collect data from **AAPS** over time and can generate detailed reports correlating CGM and insulin patterns. It is also possible for caregivers to use Nightscout to remotely communicate with the **AAPS** application, to oversee their child’s diabetic management. Such remote communication features include real-time monitoring of glucose and insulin levels, remote bolusing of insulin (by texting) and meal announcements. Attempting to analyze your diabetes performance by looking at CGM data separately from the pump data is like driving a car where the driver is blind and the passenger describes the scene. Tidepool is also available as an alternative to Nightscout.
+Jotta voit hyödyntää **AAPS**:ää täysin, sinun on otettava käyttöön Nightscout-palvelin. Voit [tehdä tämän itse](https://nightscout.github.io/nightscout/new_user/#free-diy) tai maksaa pienen maksun [hallinnoidusta Nightscout-palvelusta](https://nightscout.github.io/#nightscout-as-a-service), joka otetaan käyttöön puolestasi. Nightscout kerää **AAPS**:n tietoja ajan mittaan, ja se voi luoda yksityiskohtaisia raportteja, joissa CGM-tiedot ja insuliinin käyttö yhdistetään. Omaiset voivat myös käyttää Nightscoutia viestiäkseen etäältä **AAPS**-sovelluksen kanssa ja seuratakseen lapsensa diabeteksen hoitoa. Tällaisia etäominaisuuksia ovat glukoosi- ja insuliinitasojen reaaliaikainen seuranta, boluksen antaminen etänä (tekstiviestillä) ja ateriailmoitukset. Diabeteksen hoitotulosten analysointi tarkastelemalla CGM-tietoja erillään pumpun tiedoista on kuin ajaisi autoa niin, että kuljettaja on sokea ja matkustaja kuvailee näkymää. Tidepool on myös saatavilla Nightscoutin vaihtoehtona.
 
-### 3) CGM sensor app
+### 3) CGM-sensorin sovellus
 
-Depending on your glucose sensor/CGM, you will need a compatible app for receiving glucose readings and sending them to **AAPS**. The different options are shown below and more information is given in the [compatible CGMs section](../Getting-Started/CompatiblesCgms.md):
+Glukoosisensorisi/CGM:si mukaan tarvitset yhteensopivan sovelluksen, joka vastaanottaa glukoosilukemat ja lähettää ne **AAPS**:ään. Eri vaihtoehdot on esitetty alla, ja lisätietoja on [yhteensopivien CGM-järjestelmien osiossa](../Getting-Started/CompatiblesCgms.md):
 
 ![dexcom_options](../images/preparing_images/AAPS_connectivity_Dex_02.png) ![libre_options](../images/preparing_images/AAPSconnectivity_libre.png) ![eversense_options](../images/preparing_images/AAPS_connectivity_eversense.png)
 
-### Maintenance of the **AAPS** system
+### **AAPS**-järjestelmän ylläpito
 
-Both **Nightscout** and **AAPS** must be updated approximately once a year, as improved versions are released. In some cases, the update can be delayed, in others it is strongly recommended or considered essential for safety. Notification of these updates will be given on the Facebook groups and Discord servers. The release notes will make it clear what the scenario is. There are likely to be many people asking similar questions to you at update time, and you will have support for performing the updates.
+Sekä **Nightscout** että **AAPS** on päivitettävä noin kerran vuodessa, kun parannettuja versioita julkaistaan. Joissakin tapauksissa päivitystä voi lykätä, toisissa se on erittäin suositeltava tai turvallisuuden kannalta välttämätön. Näistä päivityksistä ilmoitetaan Facebook-ryhmissä ja Discord-palvelimilla. Julkaisutiedoista (release notes) käy selvästi ilmi, mistä on kyse. Päivitysten aikaan moni kysyy todennäköisesti samanlaisia kysymyksiä kuin sinä, ja saat tukea päivitysten tekemiseen.
 
 (preparing-how-long-will-it-take)=
-## How long will it take to set everything up?
+## Kuinka kauan kaiken käyttöönotto kestää?
 
-As mentioned earlier, using **AAPS** is more of a “journey” that requires investment of your personal time. It is not a one-time setup. Current estimates for building **AAPS**, installing and configuring **AAPS** and **CGM** software and getting from open loop to hybrid closed looping with **AAPS** are about 4 to 6 months overall. Siksi on suositeltavaa, että rakennat **AAPS**-sovelluksen ja käyt läpi ensimmäiset tehtävät mahdollisimman pian, vaikka käyttäisit vielä muuta insuliinin annostelujärjestelmää (voit käyttää virtuaalipumppua tehtävään 5 asti).
+Kuten aiemmin mainittiin, **AAPS**:n käyttö on pikemminkin ”matka”, joka vaatii omaa aikaasi. Se ei ole kertaluonteinen asennus. Nykyisten arvioiden mukaan **AAPS**:n rakentaminen, **AAPS**- ja **CGM**-ohjelmistojen asentaminen ja määrittäminen sekä eteneminen open loop -tilasta hybridi closed loop -tilaan **AAPS**:n kanssa kestää kaikkiaan noin 4–6 kuukautta. Siksi on suositeltavaa, että rakennat **AAPS**-sovelluksen ja käyt läpi ensimmäiset tehtävät mahdollisimman pian, vaikka käyttäisit vielä muuta insuliinin annostelujärjestelmää (voit käyttää virtuaalipumppua tehtävään 5 asti).
 
-Joissakin tehtävissä on kuluttava tietty määrä päiviä, jotta varmistetaan, että ymmärrät uuden toiminnon. It is not possible to bypass this waiting time; these minimum waiting times have been set for your own safety.
+Joissakin tehtävissä on kuluttava tietty määrä päiviä, jotta varmistetaan, että ymmärrät uuden toiminnon. Tätä odotusaikaa ei voi ohittaa; vähimmäisodotusajat on asetettu oman turvallisuutesi vuoksi.
 
-Here is an approximate timeframe:
+Tässä on arvioitu aikataulu:
 
-| Tasks                                                           |           Approx time            |
-| --------------------------------------------------------------- |:--------------------------------:|
-| Initial reading of the documentation                            |             1-2 days             |
-| Configuring GitHub to allow the browser build                   |            1-4 hours             |
-| Setting up a reporting server                                   |              1 hour              |
-| Installing a CGM app (xDrip, BYODA, …)                          |              1 hour              |
-| Configuring CGM → xDrip → AAPS initially                        |              1 hour              |
-| Configuring AAPS → pump initially                               |              1 hour              |
-| Configuring AAPS → Nightscout/Tidepool (reporting only)         |              1 hour              |
-| Optional: Configuring Nightscout ↔ **AAPS** & NSFollowers       |              1 hour              |
-| Tehtävä 1: Visualisoinnin ja seurannan määrittäminen            |              1 hour              |
-| Tehtävä 2: Opi ohjaamaan AAPS:ää                                |             2 hours              |
-| Tehtävä 3: Osoita tietosi                                       |          Up to 14 days           |
-| Tehtävä 4: Aloitus open loopilla                                |        Minimum of 7 days         |
-| Tehtävä 5: Open loopin ymmärtäminen                             |              7 days              |
-| Tehtävä 6: Loopin sulkemisen aloittaminen (Low Glucose Suspend) |   Minimum of 5, up to 14 days    |
-| Tehtävä 7: Closed loopin hienosäätö                             |  Minimum of 1 day, up to 7 days  |
-| Tehtävä 8: Säädä basaaleja ja suhteita, ota Autosens käyttöön   | Minimum of 7 days, up to 14 days |
-| Tehtävä 9: Super Micro Bolusin (SMB) käyttöönotto               |        Minimum of 28 days        |
-| Tehtävä 10: Automaatio                                          |        Minimum of 28 days        |
+| Tehtävät                                                        |             Arvioitu aika              |
+| --------------------------------------------------------------- |:--------------------------------------:|
+| Dokumentaation ensimmäinen lukeminen                            |               1–2 päivää               |
+| GitHubin määrittäminen selainrakennusta varten                  |               1–4 tuntia               |
+| Raportointipalvelimen määrittäminen                             |                1 tunti                 |
+| CGM-sovelluksen asentaminen (xDrip, BYODA, …)                   |                1 tunti                 |
+| CGM → xDrip → AAPS: alkumääritys                                |                1 tunti                 |
+| AAPS → pumppu: alkumääritys                                     |                1 tunti                 |
+| AAPS → Nightscout/Tidepool: määritys (vain raportointi)         |                1 tunti                 |
+| Valinnainen: Nightscout ↔ **AAPS** & NSFollowers: määritys      |                1 tunti                 |
+| Tehtävä 1: Visualisoinnin ja seurannan määrittäminen            |                1 tunti                 |
+| Tehtävä 2: Opi ohjaamaan AAPS:ää                                |                2 tuntia                |
+| Tehtävä 3: Osoita tietosi                                       |           Enintään 14 päivää           |
+| Tehtävä 4: Aloitus open loopilla                                |           Vähintään 7 päivää           |
+| Tehtävä 5: Open loopin ymmärtäminen                             |                7 päivää                |
+| Tehtävä 6: Loopin sulkemisen aloittaminen (Low Glucose Suspend) |    Vähintään 5, enintään 14 päivää     |
+| Tehtävä 7: Closed loopin hienosäätö                             |  Vähintään 1 päivä, enintään 7 päivää  |
+| Tehtävä 8: Säädä basaaleja ja suhteita, ota Autosens käyttöön   | Vähintään 7 päivää, enintään 14 päivää |
+| Tehtävä 9: Super Micro Bolusin (SMB) käyttöönotto               |          Vähintään 28 päivää           |
+| Tehtävä 10: Automaatio                                          |          Vähintään 28 päivää           |
 
-Once you are fully operational on **AAPS**, you will still need to regularly fine tune your settings in order to improve your overall diabetic management.
+Kun **AAPS** on täysin käytössä, sinun on silti hienosäädettävä asetuksiasi säännöllisesti diabeteksen hoidon parantamiseksi.
 
-## Requirements
+## Vaatimukset
 
-### Medical considerations
+### Lääketieteelliset näkökohdat
 
-In addition to the medical warnings in the [safety section](#preparing-safety-first) there are also different parameters, depending on which insulin you are using in the pump.
+[Turvallisuusosion](#preparing-safety-first) lääketieteellisten varoitusten lisäksi parametrit vaihtelevat sen mukaan, mitä insuliinia käytät pumpussa.
 
-#### Insulin choice
+#### Insuliinin valinta
 
-**AAPS** calculations are based on insulin concentrations of 100U/ml (same as pump’s standard). Insuliini määritetään kohdassa **Hallinta → Insuliiniasetukset**: aseta sen **Huippu** ja **DIA**, tai käytä **Lataa huippuaika lähteestä** -toimintoa, joka täyttää jonkin esiasetuksen vakiohuippuajan:
+**AAPS**:n laskelmat perustuvat insuliinipitoisuuteen 100 U/ml (sama kuin pumppujen vakio). Insuliini määritetään kohdassa **Hallinta → Insuliiniasetukset**: aseta sen **Huippu** ja **DIA**, tai käytä **Lataa huippuaika lähteestä** -toimintoa, joka täyttää jonkin esiasetuksen vakiohuippuajan:
 
-- **Novorapid** (also for Humalog and NovoLog)
+- **Novorapid** (myös Humalog ja NovoLog)
 - **Fiasp**
 - **Lyumjev**
 
-Advanced users can enter any peak time (35 to 120 minutes) directly, for example for a mixture of insulins. See [Insulin settings](#Config-Builder-insulin).
+Kokeneet käyttäjät voivat syöttää minkä tahansa huippuajan (35–120 minuuttia) suoraan, esimerkiksi insuliiniseokselle. Katso [Insuliiniasetukset](#Config-Builder-insulin).
 
 
-### Technical
+### Tekniikka
 
-This documentation aims to reduce the technical expertise required to an absolute minimum. To build the **AAPS** app, you have several options — see [Building AAPS](../SettingUpAaps/BuildingAaps.md) for an overview:
+Tämän dokumentaation tavoitteena on vähentää tarvittava tekninen osaaminen ehdottomaan minimiin. **AAPS**-sovelluksen rakentamiseen on useita vaihtoehtoja - katso yleiskatsaus sivulta [AAPS:n rakentaminen](../SettingUpAaps/BuildingAaps.md):
 
-- **Browser build** (recommended): build the app directly from your smartphone using GitHub Actions, with no computer or Android Studio required. With [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) you only need a GitHub account: you download the app directly from GitHub. The fork method also needs a Google account to store the app in your Google Drive.
-- **Android Studio build**: build the app on your computer using Android Studio. This is mostly used by developers who intend to make code changes.
-- **Command-line build**: for users who prefer to build locally without installing Android Studio.
+- **Selainrakennus** (suositeltu): rakenna sovellus suoraan älypuhelimellasi GitHub Actionsin avulla, ilman tietokonetta tai Android Studiota. [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) -työkalulla tarvitset vain GitHub-tilin: lataat sovelluksen suoraan GitHubista. Fork-menetelmä vaatii lisäksi Google-tilin, jotta sovellus voidaan tallentaa Google Driveesi.
+- **Rakentaminen Android Studiolla**: rakenna sovellus tietokoneellasi Android Studion avulla. Tätä käyttävät enimmäkseen kehittäjät, jotka aikovat muuttaa koodia.
+- **Rakentaminen komentorivillä**: käyttäjille, jotka haluavat rakentaa sovelluksen paikallisesti asentamatta Android Studiota.
 
-Beyond building the app, you also need to set up a reporting server, configure several Android phone apps and develop expertise in diabetes management. This can be achieved by moving step-by-step, being patient, and with help from the **AAPS** community. If you are already able to navigate the internet and manage your own Gmail emails, building **AAPS** is a feasible task. Just take your time.
+Sovelluksen rakentamisen lisäksi sinun on myös otettava käyttöön raportointipalvelin, määritettävä useita Android-puhelinsovelluksia ja kehitettävä osaamistasi diabeteksen hoidossa. Tämä onnistuu etenemällä vaihe vaiheelta, olemalla kärsivällinen ja **AAPS**-yhteisön avulla. Jos osaat jo käyttää internetiä ja hoitaa omia Gmail-sähköpostejasi, **AAPS**:n rakentaminen on sinulle mahdollinen tehtävä. Ota vain rauhassa.
 
-### Smartphones
+### Älypuhelimet
 
-#### AAPS and Android Versions
+#### AAPS ja Android-versiot
 
-The current version of **AAPS** (4.0) requires an Android smartphone with Google **Android 12.0 or above**. If you are considering buying a new phone, (as of January 2026), Android 16 is preferred.<br/> Users are strongly encouraged to keep their build of **AAPS** up to date for safety reasons. However, for users unable to use a device with Android 12.0 or newer, earlier versions of **AAPS** compatible for older Android versions, remain available, see: [Release notes](#maintenance-android-version-aaps-version).
+**AAPS**:n nykyinen versio (4.0) vaatii Android-älypuhelimen, jossa on Googlen **Android 12.0 tai uudempi**. Jos harkitset uuden puhelimen ostamista, Android 16 on suositeltava (tammikuun 2026 tilanne).<br/> Käyttäjiä kannustetaan vahvasti pitämään **AAPS**-versionsa ajan tasalla turvallisuussyistä. Jos et kuitenkaan voi käyttää laitetta, jossa on Android 12.0 tai uudempi, vanhemmille Android-versioille sopivia aiempia **AAPS**-versioita on edelleen saatavilla, katso: [Julkaisutiedot](#maintenance-android-version-aaps-version).
 
-#### Smartphone model choice
-The exact model you buy depends on the desired function(s). You can find on the [Phones page](../Getting-Started/Phones.md) recommendations and user feedback about working setups.
+#### Älypuhelinmallin valinta
+Ostamasi malli riippuu toiminnoista, joita haluat. [Puhelimet-sivulta](../Getting-Started/Phones.md) löydät suosituksia ja käyttäjien palautetta toimivista kokoonpanoista.
 
-Users are encouraged to keep their phone Android version up-to-date, including with security parameters. However, if you are new with **AAPS** or are not a technical expert you might want to delay updating your phone until others have done so and confirmed it is safe to do so, on our various forums.
+Käyttäjiä kannustetaan pitämään puhelimensa Android-versio ajan tasalla, myös tietoturvapäivitysten osalta. Jos olet kuitenkin uusi **AAPS**-käyttäjä tai et ole tekniikan asiantuntija, voit halutessasi lykätä puhelimesi päivittämistä, kunnes muut ovat päivittäneet ja vahvistaneet foorumeillamme, että se on turvallista.
 
 ```{admonition} Delaying Samsung phone updates
 :class: warning
-Samsung has an unfortunate track record of forcing updates on their phones, which can cause Bluetooth connectivity issues. To disable these forced updates, you need to switch the phone to "developer mode":
+Samsung on valitettavasti tunnettu siitä, että se pakottaa päivityksiä puhelimiinsa, mikä voi aiheuttaa Bluetooth-yhteysongelmia. Jos haluat poistaa nämä pakotetut päivitykset käytöstä, sinun on otettava puhelimessa käyttöön ”kehittäjätila”:
 
 1. Siirry kohtaan **Asetukset** > **Puhelimen tiedot** > **Ohjelmistotiedot** (Settings > About phone > Software information) ja napauta **Koontiversion numero** (Build number) -kohtaa, kunnes puhelin vahvistaa, että kehittäjätila on otettu käyttöön.
-2. Go back to the main **Settings** menu, where you should see a new **Developer options** menu item.
+2. Palaa **Asetukset**-päävalikkoon, jossa pitäisi nyt näkyä uusi **Kehittäjäasetukset**-valikkokohta.
 3. Avaa **Kehittäjäasetukset**, vieritä kohtaan **Automaattinen järjestelmäpäivitys** (Auto system update) ja poista se käytöstä.
 ```
 
 ```{admonition} Google Play Protect potential issue
 :class: warning
-There have been several reports of **AAPS** being shut down arbitrarily by Google Play Protect every morning. If this happens, you will have to go to the Google Play options and disable **Google Play Protect**. Not all phone models or all Android versions are affected.
+On tullut useita ilmoituksia siitä, että Google Play Protect on sulkenut **AAPS**:n mielivaltaisesti joka aamu. Jos näin käy, sinun on mentävä Google Playn asetuksiin ja poistettava **Google Play Protect** käytöstä. Kaikki puhelinmallit tai Android-versiot eivät ole alttiita tälle.
 ```
 
 ```{admonition} Android developer verification
 :class: note
-From September 2026, Google is gradually introducing [Android developer verification](#android-developer-verification), which changes how a self-built app is installed on the phone. Building **AAPS** is not affected, and free installation methods remain available — see the linked page for details.
+Syyskuusta 2026 alkaen Google ottaa vähitellen käyttöön [Android developer verification](#android-developer-verification) -menettelyn (kehittäjien vahvistus), joka muuttaa itse rakennetun sovelluksen asennustapaa puhelimeen. Tämä ei vaikuta **AAPS**:n rakentamiseen, ja ilmaisia asennustapoja on edelleen saatavilla - katso lisätiedot linkitetyltä sivulta.
 ```
 
