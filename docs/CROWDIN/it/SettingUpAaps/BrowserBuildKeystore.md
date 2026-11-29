@@ -1,82 +1,82 @@
 (aaps-ci-preparation)=
 
-# Browser build – Step 2: Create your signing keystore
+# Build da browser – Passo 2: Crea il tuo keystore di firma
 
 ```{note}
-This is **Step 2** of the [Browser build](BrowserBuild.md). Prima completa il [Passo 1 – Crea il tuo fork GitHub](BrowserBuildFork.md).
+Questo è il **Passo 2** della [Build da browser](BrowserBuild.md). Prima completa il [Passo 1 – Crea il tuo fork GitHub](BrowserBuildFork.md).
 ```
 
-AAPS deve essere firmato con chiavi private salvate in un **Java KeyStore (JKS)**. This is the most important decision of the whole process, because it determines whether you will be able to **upgrade** AAPS later without reinstalling.
+AAPS deve essere firmato con chiavi private salvate in un **Java KeyStore (JKS)**. È la decisione più importante di tutta la procedura, perché stabilisce se potrai **aggiornare** AAPS più avanti senza reinstallarlo.
 
 ```{note}
-In the next steps you will store private information (your keystore, and later your Google Drive access) inside GitHub as **secrets**. A secret is simply an encrypted value that only your own build can read – nobody else, not even people looking at your fork, can see it. This is what keeps your build yours.
+Nei prossimi passi salverai informazioni private (il tuo keystore e, più avanti, l'accesso a Google Drive) dentro GitHub come **segreti**. Un segreto è un valore cifrato che solo la tua build può leggere: nessun altro, nemmeno chi guarda il tuo fork, può vederlo. È questo che rende la build solo tua.
 ```
 
 ## Scegli come gestire il keystore
 
-Read both options and pick the one that matches your situation.
+Leggi entrambe le opzioni e scegli quella adatta al tuo caso.
 
 ### Opzione 1 – Genera un nuovo keystore (nuovi utenti)
 
-Choose this if **any** of these is true:
+Scegli questa opzione se vale **almeno una** di queste cose:
 
 - È la **prima volta** che fai la build di AAPS.
-- You don't have a keystore from a previous Android Studio (computer) build.
+- Non hai un keystore di una build precedente fatta con Android Studio (computer).
 - Hai dimenticato la password o l'alias del tuo keystore.
 
 ```{warning}
-Building AAPS with **Option 1** creates a brand-new keystore, so it **will not allow you to upgrade your existing AAPS** in place. Per passare a questa nuova build devi esportare le impostazioni, disinstallare il vecchio AAPS, installare quello nuovo e importare di nuovo le impostazioni. Follow the steps in [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+Con l'**Opzione 1** si crea un keystore completamente nuovo, quindi **non potrai aggiornare l'AAPS già installato** sopra quello esistente. Per passare a questa nuova build devi esportare le impostazioni, disinstallare il vecchio AAPS, installare quello nuovo e importare di nuovo le impostazioni. Segui i passi di [Reinstallare AAPS con un nuovo keystore](#reinstall-aaps).
 ```
 
 **→ [Continua con l'Opzione 1 – Genera un nuovo keystore](BrowserBuildO1.md)**
 
-### Option 2 – Upload your existing keystore (existing / past users)
+### Opzione 2 – Carica il tuo keystore esistente (utenti già esperti)
 
-Choose this if you **already have** the `.jks` keystore you used on a previous build of AAPS from a computer in Android Studio, **and** you know its password and alias (usually `key0`).
+Scegli questa opzione se **hai già** il keystore `.jks` usato per una build precedente di AAPS fatta da un computer con Android Studio, **e** conosci la sua password e il suo alias (di solito `key0`).
 
-This keeps your current AAPS install upgradeable: future updates will use the same keystore.
+Così la tua installazione attuale di AAPS resta aggiornabile: i prossimi aggiornamenti useranno lo stesso keystore.
 
 **→ [Continua con l'Opzione 2 – Carica il tuo keystore esistente](BrowserBuildO2.md)**
 
 ----
 
 ```{note}
-Nella pagina successiva sceglierai il tuo dispositivo (computer o iPhone). Each device page then walks you through downloading and opening the preparation file the right way for that device, and creating your keystore. The built AAPS app will be saved in your Google Drive.
+Nella pagina successiva sceglierai il tuo dispositivo (computer o iPhone). Ogni pagina per dispositivo ti guida a scaricare e aprire il file di preparazione nel modo giusto per quel dispositivo e a creare il tuo keystore. L'app AAPS creata verrà salvata nel tuo Google Drive.
 ```
 
-**Next: choose [Option 1](BrowserBuildO1.md) or [Option 2](BrowserBuildO2.md) above, then follow the page for your device.**
+**Avanti: scegli l'[Opzione 1](BrowserBuildO1.md) o l'[Opzione 2](BrowserBuildO2.md) qui sopra, poi segui la pagina per il tuo dispositivo.**
 
 ----
 
 (ci-keystore-export)=
 
-## Export your keystore (optional)
+## Esporta il tuo keystore (facoltativo)
 
-If you want to export your stored keystore, use this method.
+Se vuoi esportare il keystore salvato, usa questo metodo.
 
-This script will export your previously configured keystore information (from Option 1 or Option 2) as a password-protected ZIP file to the `/AAPS/KeyStore` directory in your Google Drive.
+Questo script esporta le informazioni del keystore che hai già configurato (con l'Opzione 1 o l'Opzione 2) come file ZIP protetto da password nella cartella `/AAPS/KeyStore` del tuo Google Drive.
 
 ```{warning}
-Before using this export method, make sure your keystore and Google Drive settings have been completed.
+Prima di usare questo metodo di esportazione, assicurati di aver completato le impostazioni del keystore e di Google Drive.
 ```
 
 ### Passi:
 
-1. **Add ZIP Password Secret:**
-   - Go to your repository's **Settings** → **Secrets and variables** → **Actions**
-   - Click **New repository secret**
-   - In the **Name** field, enter: `ZIP_PASSWORD`
-   - In the **Secret** field, enter your custom ZIP encryption password
+1. **Aggiungi il segreto con la password dello ZIP:**
+   - Vai in **Settings** → **Secrets and variables** → **Actions** del tuo repository
+   - Clicca **New repository secret**
+   - Nel campo **Name** scrivi: `ZIP_PASSWORD`
+   - Nel campo **Secret** scrivi la password che vuoi usare per cifrare lo ZIP
    - Per la password usa solo lettere inglesi e numeri (niente simboli speciali)
-   - Click **Add secret**
+   - Clicca **Add secret**
 
    ![aaps_ci_zip_password.png](../images/Building-the-App/CI/aaps_ci_zip_password.png)
 
 2. **Avvia il workflow di esportazione:**
-   - Go to the **Actions** tab in your repository
+   - Vai alla scheda **Actions** del tuo repository
    - Seleziona **CI Keystore Export**
-   - Click **Run workflow**
-   - The exported keystore ZIP file will be saved to your Google Drive
+   - Clicca **Run workflow**
+   - Il file ZIP con il keystore esportato verrà salvato nel tuo Google Drive
 
    ![aaps_ci_keystore_export.png](../images/Building-the-App/CI/aaps_ci_keystore_export.png)
 
