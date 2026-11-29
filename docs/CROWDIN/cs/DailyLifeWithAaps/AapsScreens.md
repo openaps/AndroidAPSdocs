@@ -422,9 +422,9 @@ Nový graf se přidá pod ostatní – zde druhý doplňkový graf se **SENZ%** 
 
 Většině uživatelů vyhovuje toto nastavení doplňkových grafů:
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* Graf 1 s IOB, BAS
+* Graf 2 s COB, změnou citlivosti
+* Graf 3 s odchylkami a BGI.
 
 #### Absolutní inzulín (ABS)
 
