@@ -67,7 +67,7 @@ xDrip umí číst oznámení aplikace výrobce, stejně jako ESEL. Doplňování
 
 **AAPS** umí číst hodnoty glykémie přímo z oznámení oficiální aplikace Eversense, bez jakékoli další aplikace mezi nimi. Doplňování chybějících dat není k dispozici.
 
-This works with the **Eversense 365** app, both the US version and the version for other countries.
+Funguje to s aplikací **Eversense 365**, a to s verzí pro USA i s verzí pro ostatní země.
 
 - Vyberte **Čtečka oznámení** v [**Konfigurace → Zdroj glykémie**](#Config-Builder-bg-source) a na vyžádání povolte **AAPS** přístup k oznámením.
 - Ujistěte se, že aplikace Eversense zobrazuje v oznámení aktuální hodnotu glykémie.
