@@ -1,164 +1,164 @@
 # CareLevo
 
-The CareLevo is a tubeless patch pump made by CareMedi. Each patch holds up to 300 U of insulin and is worn for up to 7 days (168 hours). It communicates with **AAPS** over your phone's Bluetooth, with no additional device.
+CareLevo on CareMedin valmistama letkuton patch-pumppu. Kuhunkin patchiin mahtuu enintään 300 U insuliinia, ja sitä käytetään enintään 7 päivää (168 tuntia). Se viestii **AAPS**:n kanssa puhelimen Bluetoothin kautta, ilman erillistä laitetta.
 
 ```{admonition} New driver
 :class: warning
-The CareLevo driver is new in **AAPS**. Read this whole page before you activate your first patch, and keep the pump's own instructions for use at hand.
+CareLevo-ajuri on uusi **AAPS**:ssä. Lue koko tämä sivu ennen kuin otat ensimmäisen patchisi käyttöön, ja pidä pumpun oma käyttöohje käden ulottuvilla.
 ```
 
-Pienin annos, jonka patch voi annostella, on 0,05 U. Aseta **profiilin** basaalitasot vähintään 0,05 U/h:iin 0,05 U/h:n askelin, muuten **profiilin** olettama insuliini ja patchin annostelema insuliini eroavat hieman toisistaan. **AAPS** uses the basal rates the patch accepted.
+Pienin annos, jonka patch voi annostella, on 0,05 U. Aseta **profiilin** basaalitasot vähintään 0,05 U/h:iin 0,05 U/h:n askelin, muuten **profiilin** olettama insuliini ja patchin annostelema insuliini eroavat hieman toisistaan. **AAPS** käyttää niitä basaalitasoja, jotka patch hyväksyi.
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-## Pump capabilities with AAPS
+## Pumpun ominaisuudet AAPS:n kanssa
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* Bolus in steps of 0.05 U.
-* Basal rates from 0.05 U/h to 15 U/h in steps of 0.05 U/h, with 30-minute basal segments.
-* Temporary basal rates set as an absolute rate, up to 12 hours.
-* Extended bolus up to 8 hours.
-* DST and timezone changes must be handled manually. The patch notifies you when the time zone changes.
+* Viestii **AAPS**:n kanssa puhelimen oman Bluetoothin kautta, ilman erillistä viestintälaitetta.
+* Bolus 0,05 U:n askelin.
+* Basaalitasot 0,05 U/h – 15 U/h 0,05 U/h:n askelin, 30 minuutin basaalisegmentein.
+* Tilapäiset basaalit asetetaan absoluuttisena tasona, enintään 12 tunniksi.
+* Jatkettu bolus enintään 8 tuntia.
+* Kesäajan ja aikavyöhykkeen muutokset on hoidettava käsin. Patch ilmoittaa, kun aikavyöhyke muuttuu.
 
-## Pump Setup
+## Pumpun asetukset
 
 1. Avaa **AAPS**:n päänäkymän vasemman yläkulman **valikko** (☰) ja valitse **Kokoonpano**.
-1. Select **Carelevo** in the Pump section.
-1. Press the Back key to return to the main screen.
+1. Valitse Pumppu-osiossa **Carelevo**.
+1. Palaa päänäkymään Takaisin-näppäimellä.
 
 ![Carelevo-lisäosa valittuna kohdassa Kokoonpano > Pumppu](../images/v4/Pumps/carelevo_enabled.png)
 
-## Settings
+## Asetukset
 
 Avaa pumppunäkymä valitsemalla **Hallinta → Pumppu** (tai **Kokoonpano → Pumppu → Avaa lisäosa**).
 
-Avaa CareLevon asetukset painamalla oikean yläkulman **Asetukset**-kuvaketta (ratas). Three settings are available:
+Avaa CareLevon asetukset painamalla oikean yläkulman **Asetukset**-kuvaketta (ratas). Käytettävissä on kolme asetusta:
 
-![Carelevo driver settings](../images/v4/Pumps/carelevo_settings.png)
+![Carelevo-ajurin asetukset](../images/v4/Pumps/carelevo_settings.png)
 
 ### Insuliini vähissä -ilmoituksen asetus
 
-The patch notifies you when the insulin remaining in the reservoir reaches the chosen amount. It can be set from 20 U to 50 U in 5 U steps. The default is 30 U. Independently of this setting, the patch raises a critical alarm and stops delivering insulin when less than 10 U remain.
+Patch ilmoittaa, kun säiliössä jäljellä oleva insuliini saavuttaa valitun määrän. Sen voi asettaa välille 20–50 U 5 U:n askelin. Oletus on 30 U. Tästä asetuksesta riippumatta patch antaa kriittisen hälytyksen ja lopettaa insuliinin annostelun, kun jäljellä on alle 10 U.
 
 ### Patchin käyttöajan ilmoituksen asetus
 
-The patch notifies you when it has been worn for the chosen number of hours, so you can plan the change. It can be set from 24 to 167 hours. The default is 116 hours.
+Patch ilmoittaa, kun sitä on käytetty valittu määrä tunteja, jotta voit suunnitella vaihdon. Sen voi asettaa välille 24–167 tuntia. Oletus on 116 tuntia.
 
 ### Patchin infohälytys
 
-When this is on, the patch beeps when a bolus, extended bolus or temporary basal starts and when it ends. The default is off.
+Kun tämä on päällä, patch-pumppu piippaa, kun bolus, jatkettu bolus tai tilapäinen basaali alkaa ja kun se päättyy. Oletuksena se on pois päältä.
 
-## The pump screen
+## Pumppunäkymä
 
-![Carelevo pump screen without an active patch](../images/v4/Pumps/carelevo_pump_screen.png)
+![Carelevon pumppunäkymä ilman aktiivista patchia](../images/v4/Pumps/carelevo_pump_screen.png)
 
 Pumppunäkymässä näkyvät **Bluetoothin tila** (Ei aktiivista patchia, Ei yhteyttä tai Yhdistetty), patchin **Sarjanumero**, sen **Käyttöönottoaika** ja **Vanhenee**, nykyinen **Basaalitaso** ja **Tilapäinen basaali**, **Insuliinia jäljellä** (jäljellä / täytetty), **Patchin aikaa jäljellä** ja **Annosteltu insuliini yhteensä**.
 
-The buttons depend on the state of the patch:
+Painikkeet riippuvat patchin tilasta:
 
 * **Ota patch käyttöön**: aloittaa uuden patchin aktivoinnin, katso alla.
 * **Insuliiniopas**: näyttää patchin insuliinilla täyttämisen kaksitoista vaihetta.
 * **Keskeytä annostelu** / **Jatka annostelua**: keskeyttää insuliinin annostelun ja jatkaa sitä, katso alla.
 * **Hävitä patch**: pysäyttää nykyisen patchin, jotta uuden voi aktivoida.
 
-## Activating a patch
+## Patchin käyttöönotto
 
 Varmista ennen aloittamista, että **AAPS**:ssä on aktiivinen **Profiili** ja että Bluetooth on päällä. Patch on aktivoitava rajoitetun ajan kuluessa sen käynnistämisestä; jos aika loppuu, patch antaa **Patchin kiinnityksen aikaraja ylittyi** -hälytyksen, eikä sitä voi käyttää.
 
-Paina pumppunäkymässä **Ota patch käyttöön** ja seuraa vaiheita. You can cancel at any time before the needle is inserted; what you have entered is discarded.
+Paina pumppunäkymässä **Ota patch käyttöön** ja seuraa vaiheita. Voit peruuttaa milloin tahansa ennen neulan asettamista; syöttämäsi tiedot hylätään.
 
-### Select the insulin
+### Valitse insuliini
 
-Confirm the insulin you use. The patch requires rapid-acting U-100 insulin.
+Vahvista käyttämäsi insuliini. Patch vaatii nopeavaikutteista U-100-insuliinia.
 
-### Fill the patch with insulin
+### Täytä patch insuliinilla
 
-Fill the patch with 50 to 300 U, considering how long you will wear it. Paina **Insuliiniopas**, jos tarvitset täyttöohjeet. Then tap the fill amount and select the amount you filled; **AAPS** uses it to show the insulin remaining.
+Täytä patchiin 50–300 U sen mukaan, kuinka kauan aiot käyttää sitä. Paina **Insuliiniopas**, jos tarvitset täyttöohjeet. Napauta sitten täyttömäärää ja valitse täyttämäsi määrä; **AAPS** näyttää sen avulla jäljellä olevan insuliinin.
 
-### Connect the patch
+### Yhdistä patch
 
-1. Take the patch out of its blister and remove the needle cap.
-1. Press the power button of the patch for more than one second. Napauta merkkiäänen jälkeen **Etsi patch**.
+1. Ota patch läpipainopakkauksesta ja irrota neulan suojus.
+1. Paina patchin virtapainiketta yli sekunnin ajan. Napauta merkkiäänen jälkeen **Etsi patch**.
 1. Kun löydetty patch on oikea, napauta **Vahvista**. Jos se ei ole oikea, napauta **Etsi uudelleen**.
 
-### Safety check
+### Turvatarkistus
 
-Kun patch on yhdistetty, paina **Turvatarkistus**. The patch tests itself and primes. Check that a droplet of insulin has formed at the needle tip. Jos pisaraa ei näy, paina **Yritä uudelleen**. Kun tarkistus on valmis, paina **Seuraava**.
+Kun patch on yhdistetty, paina **Turvatarkistus**. Patch testaa itsensä ja tekee esitäytön. Tarkista, että neulan kärkeen on muodostunut insuliinipisara. Jos pisaraa ei näy, paina **Yritä uudelleen**. Kun tarkistus on valmis, paina **Seuraava**.
 
-### Site and patch attachment
+### Pistokohta ja patchin kiinnitys
 
-1. Select the site where you will wear the patch.
-1. Clean the site thoroughly with an alcohol swab.
-1. Remove the backing tape and attach the patch to your skin with the marked dot facing upward.
+1. Valitse pistokohta, jossa aiot käyttää patchia.
+1. Puhdista pistokohta huolellisesti alkoholipyyhkeellä.
+1. Irrota suojakalvo ja kiinnitä patch ihollesi niin, että merkitty piste osoittaa ylöspäin.
 1. Paina **Seuraava**, kun patch on kiinnitetty.
 
-### Insert the needle
+### Aseta neula
 
-1. Turn the safety cap in the direction of the arrow and remove it.
-1. Press the applicator push button all the way down and hold it for 10 seconds. A beep sounds when the needle is inserted.
+1. Käännä suojakorkkia nuolen suuntaan ja irrota se.
+1. Paina applicator-osan painike pohjaan asti ja pidä sitä painettuna 10 sekuntia. Kun neula on asettunut, kuuluu merkkiääni.
 1. Irrota applicator-osa ja paina **Vahvista asetus**.
 
-If the insertion fails, **AAPS** tells you how many attempts are left. Kun yrityksiä ei ole enää jäljellä, patch antaa **Neulan asetusvirhe** -hälytyksen, ja se on vaihdettava.
+Jos asettaminen epäonnistuu, **AAPS** kertoo, montako yritystä on jäljellä. Kun yrityksiä ei ole enää jäljellä, patch antaa **Neulan asetusvirhe** -hälytyksen, ja se on vaihdettava.
 
-Insulin delivery starts as soon as the insertion is confirmed.
+Insuliinin annostelu alkaa heti, kun asettaminen on vahvistettu.
 
-## Bolus messages
+## Bolusilmoitukset
 
-If the patch refuses a bolus, **AAPS** tells you why. For example *Bolus can't be delivered. Bolus available: 2.8 U* means the patch can deliver only that amount now.
+Jos patch hylkää boluksen, **AAPS** kertoo syyn. Esimerkiksi *Bolusta ei voi antaa. Käytettävissä oleva bolus: 2,8 U* tarkoittaa, että patch voi annostella nyt vain tämän määrän.
 
-If you stop a bolus and the patch does not confirm the stop, **AAPS** waits for the bolus to end and records the amount the patch reports. If a bolus was not recorded (for example because it was stopped while it was running), **AAPS** adds it from the patch total and asks you to check IOB before you try again.
+Jos keskeytät boluksen eikä patch vahvista keskeytystä, **AAPS** odottaa boluksen päättymistä ja kirjaa patchin ilmoittaman määrän. Jos bolusta ei kirjattu (esimerkiksi koska se keskeytettiin kesken annostelun), **AAPS** lisää sen patchin kokonaismäärästä ja pyytää sinua tarkistamaan IOB:n ennen kuin yrität uudelleen.
 
-## Suspending and resuming insulin delivery
+## Insuliinin annostelun keskeyttäminen ja jatkaminen
 
 Paina pumppunäkymässä **Keskeytä annostelu** ja valitse, kuinka pitkäksi ajaksi annostelu keskeytetään: 30 minuutista 4 tuntiin 30 minuutin askelin. Annostelu ei jatku itsestään: kun keskeytys päättyy, patch antaa **Aloita insuliini** -varoituksen. Paina pumppunäkymässä **Jatka annostelua** tai varoituksessa **Aloita insuliini** ja vahvista.
 
-## Discarding a patch
+## Patchin hävittäminen
 
-Paina pumppunäkymässä **Hävitä patch** ja vahvista. Insulin delivery stops and the patch can no longer be used. Remove the patch from your body and activate a new one.
+Paina pumppunäkymässä **Hävitä patch** ja vahvista. Insuliinin annostelu loppuu, eikä patchia voi enää käyttää. Irrota patch kehostasi ja ota uusi käyttöön.
 
-Kun kriittinen hälytys on pysäyttänyt patchin, hälytyksessä on sen sijaan vaihtoehto **Poista patch käytöstä**. Pressing it discards the patch the same way.
+Kun kriittinen hälytys on pysäyttänyt patchin, hälytyksessä on sen sijaan vaihtoehto **Poista patch käytöstä**. Sen painaminen hävittää patchin samalla tavalla.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Jos patchia ei tavoiteta, voit silti hävittää sen. **AAPS** poistaa sen ja lakkaa laskemasta sen tilapäistä basaalia ja jatkettua bolusta, mutta itse patchia ei käsketty pysähtymään. **AAPS** varoittaa sinua: *Patchiin ei saatu yhteyttä. Se poistettiin AAPS:stä, mutta sitä ei pysäytetty, ja se voi yhä antaa insuliinia. Irrota se.* Irrota patch kehostasi heti.
 
 (carelevo-alarms-and-notifications)=
 
-## Alarms and notifications
+## Hälytykset ja ilmoitukset
 
-The patch reports three levels of events. All of them are shown as **AAPS** notifications.
+Patch ilmoittaa kolmen tason tapahtumista. Kaikki ne näytetään **AAPS**:n ilmoituksina.
 
-### Critical alarms
+### Kriittiset hälytykset
 
-Insulin delivery has stopped. Act now:
+Insuliinin annostelu on loppunut. Toimi heti:
 
-* **Insuliini vähissä**: jäljellä on alle 10 U. Deactivate the patch and change it.
-* **Patch vanhentunut**: patchin käyttöikä on päättynyt. Deactivate the patch and change it.
+* **Insuliini vähissä**: jäljellä on alle 10 U. Poista patch käytöstä ja vaihda se.
+* **Patch vanhentunut**: patchin käyttöikä on päättynyt. Poista patch käytöstä ja vaihda se.
 * **Paristo vähissä**: hävitä patch ja vaihda se.
 * **Liian korkea/matala lämpötila**: siirry sopivaan lämpötilaan, välille 40 ℉ – 99 ℉ (4,4 ℃ – 37,2 ℃).
 * **Automaattinen sammutus**: patch pysähtyi, koska Auto-Off-varoitus jätettiin huomiotta. Käynnistä basaalin annostelu uudelleen painamalla **Aloita insuliini**.
 * **Patchin kiinnityksen aikaraja ylittyi**, **Itsetestaus epäonnistui**, **Patchin virhe**, **Tukos** ja **Neulan asetusvirhe**: deaktivoi patch ja vaihda se.
 
-### Alerts
+### Hälytykset
 
-Insulin delivery continues, but something needs your attention:
+Insuliinin annostelu jatkuu, mutta jokin vaatii huomiotasi:
 
-* **Insuliini vähissä**: säiliö on saavuttanut **Insuliini vähissä -ilmoituksen asetus** -kohdassa määritetyn määrän. Prepare to change the patch.
+* **Insuliini vähissä**: säiliö on saavuttanut **Insuliini vähissä -ilmoituksen asetus** -kohdassa määritetyn määrän. Valmistaudu vaihtamaan patch.
 * **Patch vanhenee pian** ja **Patchin käyttöaika päättynyt**: vaihda patch.
 * **Paristo vähissä**: valmistaudu vaihtamaan patch.
 * **Liian korkea/matala lämpötila**: annostelu on keskeytetty, kunnes patch on taas välillä 40 ℉ – 99 ℉ (4,4 ℃ – 37,2 ℃).
-* **Automaattinen sammutus**: napauta **OK**. If ignored, the alert escalates to a critical alarm and delivery stops.
+* **Automaattinen sammutus**: napauta **OK**. Jos varoitus jätetään huomiotta, siitä tulee kriittinen hälytys ja annostelu loppuu.
 * **Patchin käyttöönotto kesken**: viimeistele aktivointi napauttamalla **OK**.
 * **Aloita insuliini**: asettamasi keskeytys on päättynyt. Jatka annostelua napauttamalla **Aloita insuliini**.
-* **Kytke Bluetooth päälle** ja **BLE ei yhdistetty**: puhelin ei tavoita patchia. Turn Bluetooth on or check the patch connection.
+* **Kytke Bluetooth päälle** ja **BLE ei yhdistetty**: puhelin ei tavoita patchia. Kytke Bluetooth päälle tai tarkista yhteys patchiin.
 
-### Notices
+### Tiedotteet
 
 Vain tiedoksi: **Insuliini vähissä**, **Patchin käyttöajan ilmoitus** (**Patchin käyttöajan ilmoituksen asetus** -kohdassa määritetty aika on kulunut), **Patchin tarkistusilmoitus**, **Aikavyöhykkeen vaihto** ja **Tarkista verensokeri** (asetetun ajan kuluttua boluksesta).
 
-The patch also reports when its own low glucose suspend (**LGS**) function starts or ends. **AAPS** does not use this function; the loop handles low glucose itself.
+Patch ilmoittaa myös, kun sen oma low glucose suspend -toiminto (**LGS**) alkaa tai päättyy. **AAPS** ei käytä tätä toimintoa; loop hoitaa matalan verensokerin itse.
 
-## Where to get help
+## Mistä saat apua
 
-Report problems with the CareLevo driver on the [AAPS GitHub issues page](https://github.com/nightscout/AndroidAPS/issues) or in the AAPS community channels, see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md).
+Ilmoita CareLevo-ajurin ongelmista [AAPS:n GitHub issues -sivulla](https://github.com/nightscout/AndroidAPS/issues) tai AAPS-yhteisön kanavilla, katso [Mistä saan apua AAPS:n kanssa](../GettingHelp/WhereCanIGetHelp.md).
