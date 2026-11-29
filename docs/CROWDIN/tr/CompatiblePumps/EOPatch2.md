@@ -261,7 +261,7 @@ Farklı uyarılar aşağıda açıklanmıştır.
 | Uyarı                     | Açıklama                                                                                                                                      |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | İnsülin askıya alma sonu  | Seçtiğiniz askıya alma süresi bitti. İnsülin iletimini yeniden başlatmak için bildirimdeki **Pompayı devam ettir** düğmesine basın.           |
-| Düşük rezervuar           | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                                            |
+| Düşük rezervuar           | Patch'te kalan insülin, **Düşük Rezervuar Uyarıları** ayarında belirlenen miktarın altındadır.                                                |
 | Patch çalışma ömrü doldu  | Patch'in kullanım süresi doldu.                                                                                                               |
 | Patch yakında sona erecek | Patch 1 saat içinde çıkarılmalıdır.                                                                                                           |
 | Eksik Patch Etkinleştirme | Patch etkinleştirmesi, eşleştirmeden sonra 3 dakikadan uzun süre yarıda kaldı. Pompa ekranını açın ve Patch'i etkinleştirme işlemini bitirin. |
