@@ -3,7 +3,7 @@
 ```{admonition} This is NOT a medical advice
 :class: warning
 Werk samen met je zorgteam voor hulp en advies bij je diabetesbehandeling.</br>
-Gebruik deze handleiding pas als je [je **Profiel** goed hebt ingesteld](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md) en alle doelen van **AAPS** hebt gevolgd.
+Gebruik deze handleiding pas als je [je **Profiel** goed hebt ingesteld](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md) en alle leerdoelen van **AAPS** hebt gevolgd.
 ```
 
 Deze handleiding legt de logica uit van de resultaten van het OpenAPS-algoritme met een bepaald __Profiel__. Ook staat erin welke waarden in **AAPS** je kunt aanpassen als je bepaalde situaties of patronen ziet. De tips over basaal testen hieronder kunnen afwijken van het advies van je zorgteam.
