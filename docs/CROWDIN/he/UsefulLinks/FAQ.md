@@ -4,9 +4,9 @@
 
 ## General
 
-### Can I just download the AAPS installation file?
+### האם ניתן פשוט להוריד את קובץ ההתקנה של AAPS?
 
-לא. אין קובץ apk להורדה עבור AAPS. You have to [build](../SettingUpAaps/BuildingAaps.md) it yourself. להלן הסיבה לכך:
+לא. אין קובץ apk להורדה עבור AAPS. עליכם [לבנות](../SettingUpAaps/BuildingAaps.md) אותו בעצמכם. להלן הסיבה לכך:
 
 AAPS שולט במשאבה ונותן אינסולין. בהתאם לרגולציה הקיימת באירופה, כל מערכת שמסווגת IIa או IIb היא מערכת רפואית שדורשת אישור של הרגולטור (סימון CE) ומחייבת שורה של מחקרים ואישורים. הפצה של מערכת שאינה מאושרת ע"י הרגולטור אינה חוקית. רגולציה דומה קיימת גם באיזורים אחרים בעולם.
 
@@ -16,39 +16,39 @@ AAPS שולט במשאבה ונותן אינסולין. בהתאם לרגולצ�
 
 (FAQ-how-to-begin)=
 
-### How to begin?
+### כיצד מתחילים?
 
 כדאי להתחיל בדף [מתכוננים להתחיל עם AAPS](../Getting-Started/PreparingForAaps.md): הוא מסביר בפירוט רב יותר את כל מה שמופיע למטה.
 
 ראשית כל, יש להצטייד ב**ציוד המתאים ללופ**:
 
-* A [supported insulin pump](../Getting-Started/CompatiblePumps.md), 
-* an [Android smartphone](../Getting-Started/Phones.md) (Apple iOS is not supported by AAPS - you can check [iOS Loop](https://loopkit.github.io/loopdocs/)) and
-* a [continuous glucose monitoring system](../Getting-Started/CompatiblesCgms.md). 
+* [משאבת אינסולין נתמכת](../Getting-Started/CompatiblePumps.md), 
+* [טלפון חכם עם Android](../Getting-Started/Phones.md) (Apple iOS אינו נתמך ב־AAPS - ניתן לבדוק את [iOS Loop](https://loopkit.github.io/loopdocs/)) וגם
+* [מערכת לניטור סוכר רציף](../Getting-Started/CompatiblesCgms.md). 
 
-Secondly, you have to **setup your software components**: [AAPS](../SettingUpAaps/BuildingAaps.md), [CGM/FGM source](../Getting-Started/CompatiblesCgms.md) and a [reporting server](../SettingUpAaps/SettingUpTheReportingServer.md).
+שנית, עליכם **להגדיר את רכיבי התוכנה**: [AAPS](../SettingUpAaps/BuildingAaps.md), [מקור CGM/FGM](../Getting-Started/CompatiblesCgms.md) ו[שרת דיווח](../SettingUpAaps/SettingUpTheReportingServer.md).
 
-Thirdly, you have to learn and **understand the OpenAPS reference design to check your treatment factors**. העיקרון הבסיסי של לולאה סגורה הוא ש[הקצב הבזאלי ויחס הפחמימות](../SettingUpAaps/YourAapsProfile.md) שלכם מדויקים. כל ההמלצות הטיפוליות מניחות שהתוכנית הבזאלית נכונה ושינויים ברמת הסוכר הם תוצאה של גורמים אחרים, שמחייבים תיקון והתאמה (פעילות גופנית, לחץ וכיו"ב.). ההתאמות שהלולאה הסגורה יכולה לבצע מוגבלות מטעמי בטיחות (ראו את הקצב הבזאלי הזמני המרבי המותר ב-[OpenAPS Reference Design](https://openaps.org/reference-design/)). לכן לא כדאי לבזבז את המינון המותר על תיקון של קצב בזאלי בסיסי שגוי. אם לדוגמה, המערכת קובעת בזאלי זמני נמוך מהתוכנית לקראת ארוחה באופן תדיר, יתכן שיש צורך לשנותה ולהתאים את התוכנית הבזאלית. ניתן להשתמש ב-[Autotune](#autotune-how-autotune-calculates-adjustments) כדי לבחון כמות גדולה של נתונים ולקבל הצעה אם וכיצד יש לשנות את הבזאלי ו/או את ה-ISF, וגם אם יש לשנות את יחס הפחמימות. או שניתן לבדוק ולהגדיר את הקצב הבזאלי [בדרך המסורתית](https://integrateddiabetes.com/basal-testing/).
+שלישית, עליכם ללמוד ו**להבין את תכנון הייחוס של OpenAPS כדי לבדוק את גורמי הטיפול שלכם**. העיקרון הבסיסי של לולאה סגורה הוא ש[הקצב הבזאלי ויחס הפחמימות](../SettingUpAaps/YourAapsProfile.md) שלכם מדויקים. כל ההמלצות הטיפוליות מניחות שהתוכנית הבזאלית נכונה ושינויים ברמת הסוכר הם תוצאה של גורמים אחרים, שמחייבים תיקון והתאמה (פעילות גופנית, לחץ וכיו"ב.). ההתאמות שהלולאה הסגורה יכולה לבצע מוגבלות מטעמי בטיחות (ראו את הקצב הבזאלי הזמני המרבי המותר ב-[OpenAPS Reference Design](https://openaps.org/reference-design/)). לכן לא כדאי לבזבז את המינון המותר על תיקון של קצב בזאלי בסיסי שגוי. אם לדוגמה, המערכת קובעת בזאלי זמני נמוך מהתוכנית לקראת ארוחה באופן תדיר, יתכן שיש צורך לשנותה ולהתאים את התוכנית הבזאלית. ניתן להשתמש ב-[Autotune](#autotune-how-autotune-calculates-adjustments) כדי לבחון כמות גדולה של נתונים ולקבל הצעה אם וכיצד יש לשנות את הבזאלי ו/או את ה-ISF, וגם אם יש לשנות את יחס הפחמימות. או שניתן לבדוק ולהגדיר את הקצב הבזאלי [בדרך המסורתית](https://integrateddiabetes.com/basal-testing/).
 
-### What practicalities of looping do I have?
+### אילו היבטים מעשיים יש לשימוש בלולאה?
 
 #### Password protection
 
 אם אינכם רוצים שיהיה קל לשנות את ההגדרות שלכם, ניתן להגן עליהן באמצעות סיסמה, קוד PIN או זיהוי ביומטרי של הטלפון (טביעת אצבע, פנים). יש לפתוח את **הגדרות** > **הגנה בסיסמאות** > **הגנה על הגדרות** ולבחור את סוג ההגנה. באותו מקום ניתן גם להגן על כל האפליקציה, או רק על בולוסים. לפרטים, ראו [הגנה על הגדרות](#Preferences-settings-protection).
 
-#### Android Wear Smartwatches
+#### שעוני Android Wear חכמים
 
 אם משתמשים באפליקציית השעון של AAPS כדי לתת בולוס או לשנות הגדרות, יש לאשר כל בקשה בשעון: אחרי השליחה, השעון מציג סיכום עם כפתור **אישור**. ראו [תפעול AAPS בעזרת שעון Wear OS](../RemoteFeatures/RemoteControlWearOS.md).
 
 (FAQ-disconnect-pump)=
 
-#### Disconnect pump
+#### ניתוק המשאבה
 
 אם מסירים את המשאבה לצורך מקלחת, רחצה, שחייה, ספורט או פעילויות אחרות, יש להודיע ל-AAPS שלא ניתן אינסולין, כדי שה-IOB יישאר נכון.
 
 ניתן לנתק את המשאבה בעזרת [סמל הלולאה](#AapsScreens-loop-status) במסך הראשי של AAPS: יש ללחוץ עליו ולבחור **ניתוק המשאבה** עם משך הזמן הדרוש. אם הפעילות נמשכת יותר מהמתוכנן, יש ללחוץ שוב על הסמל ולבחור משך זמן חדש: אין צורך לחבר מחדש קודם. ראו [ניתוק המשאבה למקלחת או לפעילות](#pumps-cannulas-disconnecting) כדי ללמוד איך להימנע מחוסר באינסולין בזמן ניתוקים ארוכים.
 
-#### Recommendations not only based on one single CGM reading
+#### המלצות המבוססות על יותר מקריאת CGM יחידה
 
 לצורך שמירה על בטיחותכם, ההמלצות לטיפול אינן מבוססות על קריאת חיישן בודדת אלא על ממוצע שינויים של מספר מדידות. לכן, אם חסרות כמה קריאות, ייתכן שיעבור זמן מה אחרי שהנתונים חוזרים עד ש-AAPS יחזור לפעול בלולאה.
 
@@ -64,7 +64,7 @@ Thirdly, you have to learn and **understand the OpenAPS reference design to chec
 
 (what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
 
-### What emergency equipment is recommended to take with me?
+### איזה ציוד חירום מומלץ לקחת איתי?
 
 ראשית, עליכם להצטייד בציוד החירום הרגיל, שכל סוכרתי שעושה שימוש במשאבת אינסולין ו-CGM נוהג לקחת איתו. בשימוש בלולאה עם AAPS מומלץ מאוד שהציוד הנוסף הבא יהיה איתכם או בקרבתכם:
 
@@ -74,7 +74,7 @@ Thirdly, you have to learn and **understand the OpenAPS reference design to chec
   * קובץ ה-[apk](../SettingUpAaps/BuildingAaps.md) הנוכחי של AAPS ושל כל אפליקציה אחרת שבה אתם משתמשים (למשל xDrip, Juggluco, BYODA).
   * קובץ ה-keystore שלכם (מבניית ה-apk) והסיסמה שלו,
   * קובצי ייצוא ההגדרות האחרונים שלכם מ-AAPS ומהאפליקציות האחרות שלכם,
-  * הסיסמה הראשית שלכם ל-**AAPS**: בלעדיה לא ניתן לייבא את קובץ ההגדרות. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * הסיסמה הראשית שלכם ל-**AAPS**: בלעדיה לא ניתן לייבא את קובץ ההגדרות. אם שכחתם אותה, ראו [איך לאפס את הסיסמה הראשית?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -84,13 +84,13 @@ Thirdly, you have to learn and **understand the OpenAPS reference design to chec
 
 **AAPS** יכול לעשות זאת בשבילכם: הוא יכול לייצא את ההגדרות באופן אוטומטי (למשל בעזרת [אוטומציה](#ExportImportSettings-Automating-Settings-Export) אחרי כל החלפת פוד) ולשמור את הקובץ ישירות בתיקייה בענן (Google Drive). ראו [יצירה ושחזור של גיבויים](../Maintenance/ExportImportSettings.md).
 
-### How can I safely and securely attach the CGM/FGM?
+### כיצד ניתן להצמיד את ה־CGM/FGM בצורה בטוחה ויציבה?
 
 ניתן להדביק את החיישן עם תוספת של סרט הדבקה. ישנן מספר מדבקות עם חירורים המיועדות לחיישנים נפוצים הניתנות לרכישה באינטרנט (חפשו בגוגל, אמזון ו-Ebay). חלק מהלופרים משתמשים בטייפ קינזיולוגי (kinesiology tape) רגיל וזול יותר, או ב-rocktape.
 
 ניתן לקבע את החיישן. ישנם גם צמידי זרוע שמחזיקים את החיישן על העור (חפשו בגוגל, אמזון ו-Ebay).
 
-## APS algorithm
+## אלגוריתם APS
 
 ### למה OpenAPS AMA מציג "dia: 3" למרות שבפרופיל שלי מוגדר DIA אחר?
 
@@ -116,7 +116,7 @@ Thirdly, you have to learn and **understand the OpenAPS reference design to chec
 
 יש לבדוק את [הגדרות החיבור של NSClient](#Preferences-nsclient): **שימוש בנתונים סלולריים**, **שימוש בנדידה**, **שימוש ב־Wi‑Fi**, **WiFi SSID**, **סנכרון בזמן שימוש בסוללה** ו-**סנכרון בזמן טעינה**.
 
-### CGM settings
+### הגדרות CGM
 
 (FAQ-advanced-filtering)=
 
@@ -137,17 +137,17 @@ Thirdly, you have to learn and **understand the OpenAPS reference design to chec
 * בטלפונים מסוימים, אפליקציית AAPS עלולה להיסגר לעתים קרובות כדי לחסוך בסוללה או לפנות זיכרון RAM. כש-AAPS מופעל מחדש, בכל הפעלה הוא יוצר חיבור Bluetooth למשאבה וקורא שוב את הקצב הבזאלי הנוכחי ואת היסטוריית הבולוסים. פעולה זו צורכת סוללה. כדי לבדוק אם זה קורה, יש להפעיל את **רישום אירוע הפעלת האפליקציה** ב**הגדרות מתקדמות** של NSClient: Nightscout יקבל אירוע בכל הפעלה מחדש של AAPS, וכך קל לעקוב אחרי הבעיה. כדי לצמצם את זה, יש לכבות את אופטימיזציית הסוללה עבור AAPS כדי שהטלפון יפסיק לסגור אותו: ראו [חיסכון בסוללה](#FAQ-battery-savings) למטה.
 * נקו את מגעי הסוללה עם מטלית עם אלכוהול כדי לוודא שלא נשארו שאריות שומן וכו'.
 * במשאבות [Dana R/RS](../CompatiblePumps/DanaRS-Insulin-Pump.md), תהליך ההפעלה מעביר זרם גבוה דרך הסוללה כדי לשבור בכוונה את שכבת הפסיבציה (שמונעת איבוד אנרגיה בזמן אחסון), אבל זה לא תמיד מצליח לשבור אותה ב-100%. הוציאו והחזירו את הסוללה 2-3 פעמים עד להופעת 100% על המסך, או, לפני הכנסתה, געו בשני מסופי הסוללה בעזרת מפתח לזמן קצר מאוד, כדי לגרום לקצר רגעי.
-* see also more tips for [particular types of battery](#Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)
+* ראו גם טיפים נוספים עבור [סוגי סוללות מסוימים](#Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)
 
 #### Changing reservoirs and cannulas
 
 את המכל יש להחליף ישירות במשאבה, ואז לרשום את ההחלפה ב-**AAPS**. יש לפעול לפי [המדריך להחלפת המכל והצינורית של המשאבה](#pumps-cannulas-changing-reservoir-and-cannula), צעד אחר צעד.
 
-### Wallpaper
+### תמונת רקע
 
-You can find the AAPS wallpaper for your phone on the [phones page](#Phones-phone-wallpaper).
+ניתן למצוא תמונת רקע של AAPS לטלפון ב[דף הטלפונים](#Phones-phone-wallpaper).
 
-### Daily usage
+### שימוש יום־יומי
 
 את רוב המצבים שלמטה ניתן להכין פעם אחת בתור [תרחיש](#scenes): הגדרה מוכנה שמחליפה פרופיל, יעד זמני והגדרות נוספות בהקשה אחת. **AAPS** מציע תבניות מוכנות, למשל *פעילות גופנית*, *שינה*, *אלכוהול* או *רחצה*.
 
@@ -155,13 +155,13 @@ You can find the AAPS wallpaper for your phone on the [phones page](#Phones-phon
 
 (what-to-do-when-taking-a-shower-or-bath)=
 
-##### What to do when taking a shower or bath?
+##### מה לעשות כשמתקלחים או מתרחצים באמבטיה?
 
-ניתן להסיר את המשאבה בזמן מקלחת או רחצה באמבטיה. במשך פרק הזמן הקצר הזה אולי לא תזדקקו לכך, אך עליכם להודיע ל-AAPS שהתנתקתם כדי שחישובי IOB יהיו נכונים. See [description above](#FAQ-disconnect-pump). תבנית ה[תרחיש](#scenes) *רחצה* עושה זאת בשבילכם.
+ניתן להסיר את המשאבה בזמן מקלחת או רחצה באמבטיה. במשך פרק הזמן הקצר הזה אולי לא תזדקקו לכך, אך עליכם להודיע ל-AAPS שהתנתקתם כדי שחישובי IOB יהיו נכונים. ראו [את התיאור לעיל](#FAQ-disconnect-pump). תבנית ה[תרחיש](#scenes) *רחצה* עושה זאת בשבילכם.
 
-#### Work
+#### עבודה
 
-בהתאם לסוג עבודתכם, ייתכן שתשתמשו בהגדרות טיפול שונות בימי עבודה לעומת ימי חופש. As a looper you should consider a [profile switch](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) for your typical working day. לדוגמה, ניתן לעבור לפרופיל גבוה מ-100% אם יש עבודה פחות תובענית (למשל ישיבה ליד שולחן), או פחות מ-100% אם אתם פעילים ועומדים על הרגליים כל היום. ניתן גם לשקול יעד זמני גבוה או נמוך, או [היסט זמן של הפרופיל](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile), כשעובדים הרבה יותר מוקדם או מאוחר מהרגיל, או כשעובדים במשמרות שונות. ניתן גם ליצור פרופיל שני (למשל 'בית' ו'יום עבודה') ולבצע כל יום החלפת פרופיל לפרופיל שבאמת צריך, או לשמור את הגדרות יום העבודה בתור [תרחיש](#scenes).
+בהתאם לסוג עבודתכם, ייתכן שתשתמשו בהגדרות טיפול שונות בימי עבודה לעומת ימי חופש. כמשתמשי לולאה, כדאי לשקול [החלפת פרופיל](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) ליום עבודה טיפוסי. לדוגמה, ניתן לעבור לפרופיל גבוה מ-100% אם יש עבודה פחות תובענית (למשל ישיבה ליד שולחן), או פחות מ-100% אם אתם פעילים ועומדים על הרגליים כל היום. ניתן גם לשקול יעד זמני גבוה או נמוך, או [היסט זמן של הפרופיל](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile), כשעובדים הרבה יותר מוקדם או מאוחר מהרגיל, או כשעובדים במשמרות שונות. ניתן גם ליצור פרופיל שני (למשל 'בית' ו'יום עבודה') ולבצע כל יום החלפת פרופיל לפרופיל שבאמת צריך, או לשמור את הגדרות יום העבודה בתור [תרחיש](#scenes).
 
 ### Leisure activities
 
@@ -187,9 +187,9 @@ You can find the AAPS wallpaper for your phone on the [phones page](#Phones-phon
 
 #### Sex
 
-ניתן להסיר את המשאבה כדי להרגיש יותר חופשיים אך עליכם להודיע ל-AAPS על כך "כניתוק" כדי שלא יחולו טעויות בחישובי האינסולין הפעיל. See [description above](#FAQ-disconnect-pump).
+ניתן להסיר את המשאבה כדי להרגיש יותר חופשיים אך עליכם להודיע ל-AAPS על כך "כניתוק" כדי שלא יחולו טעויות בחישובי האינסולין הפעיל. ראו [את התיאור לעיל](#FAQ-disconnect-pump).
 
-#### Drinking alcohol
+#### שתיית אלכוהול
 
 שתיית אלכוהול עשויה להיות מסוכנת בשימוש בלולאה סגורה כיוון שהאלגוריתם לא יכול לחזות נכונה את השפעת האלכוהול על הסוכר בדם. עליכם למצוא שיטה משלכם לטיפול במצב זה, בעזרת הפונקציות הבאות ב-AAPS:
 
@@ -201,7 +201,7 @@ You can find the AAPS wallpaper for your phone on the [phones page](#Phones-phon
 
 כששותים אלכוהול, יש לעקוב תמיד אחרי ה-CGM כדי למנוע היפוגליקמיה באופן ידני, על ידי אכילת פחמימות.
 
-#### Sleeping
+#### שינה
 
 ##### איך להשתמש בלולאה בלילה בלי קרינה סלולרית ו-Wi-Fi?
 
@@ -221,25 +221,25 @@ You can find the AAPS wallpaper for your phone on the [phones page](#Phones-phon
 
 #### נסיעות
 
-##### How to deal with time zone changes?
+##### כיצד להתמודד עם שינויי אזור זמן?
 
 אם אתם משתמשים במשאבות Dana R או Dana R מהשוק הקוריאני, אתם לא צריכים לעשות דבר. למשאבות אחרות, ראו את הדף [נסיעות בין אזורי זמן](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) לפרטים נוספים.
 
 ### Medical topics
 
-#### Hospitalization
+#### אשפוז
 
-If you want to share some information about AAPS and DIY looping with your clinicians, you can print out the [guide to AAPS for clinicians](../UsefulLinks/ClinicianGuideToAaps.md).
+אם ברצונכם לשתף מידע על AAPS ועל לולאות בבנייה עצמית עם הצוות המטפל, ניתן להדפיס את [מדריך AAPS לצוותים רפואיים](../UsefulLinks/ClinicianGuideToAaps.md).
 
-#### Medical appointment with your endocrinologist
+#### פגישה רפואית עם האנדוקרינולוג שלכם
 
 ##### Reporting
 
 ניתן להציג לרופא את הדוחות של Nightscout בכתובת https://YOUR-NS-SITE.com/report או להשתמש ב-[Nightscout Reporter](https://nightscout-reporter.zreptil.de/).
 
-## Frequent questions on Discord and their answers...
+## שאלות נפוצות ב־Discord והתשובות עליהן...
 
-### My problem is not listed here.
+### הבעיה שלי אינה מופיעה כאן.
 
 ראו [איפה אפשר לקבל עזרה](../GettingHelp/WhereCanIGetHelp.md). אם מצאתם את הפתרון בעצמכם, **הזכירו לנו להוסיף אותו לרשימה הזו!**
 
@@ -247,7 +247,7 @@ If you want to share some information about AAPS and DIY looping with your clini
 
 (FAQ-build-errors)=
 
-#### I have problems, errors building the app.
+#### יש לי בעיות ושגיאות בבניית היישום.
 
 יש לבדוק את דף פתרון התקלות של השיטה שבה אתם בונים את **AAPS** (ראו [בניית AAPS](../SettingUpAaps/BuildingAaps.md)):
 
@@ -256,7 +256,7 @@ If you want to share some information about AAPS and DIY looping with your clini
 
 (FAQ-build-error-file-name-too-long)=
 
-#### Build error: file name too long
+#### שגיאת בנייה: שם קובץ ארוך מדי
 
 שגיאה זו יכולה לקרות בבנייה ב-Android Studio: הבנייה נעצרת עם שגיאה שאומרת ששם הקובץ ארוך מדי. פתרונות אפשריים: להעביר את קובצי המקור לתיקייה קרובה יותר לתיקיית השורש של הכונן (למשל "C:\src\AndroidAPS").
 
@@ -264,7 +264,7 @@ If you want to share some information about AAPS and DIY looping with your clini
 
 (FAQ-running-dev-version)=
 
-#### התראה: זוהי גרסת פיתוח. Closed loop is disabled
+#### התראה: זוהי גרסת פיתוח. הלולאה הסגורה מושבתת
 
 **AAPS** מציג את ההודעה הזו כשמריצים גרסת פיתוח (dev) בלי מצב הנדסה: בגרסת פיתוח, לולאה סגורה פועלת רק במצב הנדסה.
 
@@ -277,7 +277,7 @@ If you want to share some information about AAPS and DIY looping with your clini
 
 רמז: צרו עותק של קובץ יומן קיים ושנו את שמו ל-"engineering_mode" (שימו לב: ללא סיומת קובץ!).
 
-### Objectives
+### משימות
 
 #### נתקעתי במשימה ואני צריך/ה עזרה.
 
@@ -294,7 +294,7 @@ If you want to share some information about AAPS and DIY looping with your clini
 1. יש ליצור קובץ ריק בשם `PasswordReset` (ללא סיומת קובץ) בתת-התיקייה `extra` של תיקיית AAPS שלכם (בדרך כלל `AAPS/extra`).
 2. יש להפעיל מחדש את **AAPS**. המשאבה חייבת להיות מחוברת: **AAPS** מציג "ממתין למשאבה…" וצריך לקרוא את המספר הסידורי של המשאבה תוך 30 שניות.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  כדי להפעיל מחדש, יש לצאת מ-**AAPS** דרך **התפריט** (☰) > **יציאה**, ואז לפתוח אותו שוב. **AAPS** מחפש את הקובץ רק כשהוא מתחיל לפעול מההתחלה. לא מספיק לסגור את המסך או להחליק את האפליקציה הצידה, כי **AAPS** ממשיך לפעול ברקע. אם "ממתין למשאבה…" לא מופיע, יש להשתמש ב-**Force stop** (עצירה בכפייה) במסך **App info** (פרטי האפליקציה) של Android עבור **AAPS**, או להפעיל מחדש את הטלפון. אפשר גם להתקין שוב את ה-apk הנוכחי של **AAPS** מעל האפליקציה המותקנת: ההגדרות שלכם נשמרות.
 
 3. **AAPS** מציג "הסיסמה הוגדרה!": הסיסמה הראשית שלכם היא עכשיו **המספר הסידורי של המשאבה**. הקובץ `PasswordReset` נמחק באופן אוטומטי.
 
@@ -310,7 +310,7 @@ If you want to share some information about AAPS and DIY looping with your clini
 
 (FAQ-where-are-settings-files)=
 
-#### Where can I find settings files?
+#### היכן ניתן למצוא קובצי הגדרות?
 
 קובצי ההגדרות נשמרים בתת-התיקייה `preferences` של תיקיית AAPS שבחרתם ב[אשף ההתקנה](#SetupWizard-StoragePermission) (למשל `/internal storage/AAPS/preferences`). אם הגדרתם תיקייה בענן (Google Drive), ניתן לשמור שם גם את קובצי הייצוא. ראו [יצירה ושחזור של גיבויים](../Maintenance/ExportImportSettings.md).
 
@@ -336,7 +336,7 @@ If you want to share some information about AAPS and DIY looping with your clini
 
 (FAQ-aaps-stops)=
 
-#### AAPS stops everyday around the same time.
+#### AAPS מפסיק לפעול בכל יום בערך באותה שעה.
 
 * בחלק מהטלפונים, Google Play Protect עלול לסגור את **AAPS** כל בוקר. אם זה קורה, יש לעבור לאפשרויות של Google Play ולהשבית את **Google Play Protect**.
 * בדקו אם יש אפליקציות "ניקיון" (לדוגמה CCleaner וכו') והסירו אותן.
@@ -357,7 +357,7 @@ If you want to share some information about AAPS and DIY looping with your clini
 
 (FAQ-pump-unreachable-alerts)=
 
-#### Pump unreachable alerts several times a day or at night.
+#### התראות על משאבה לא זמינה כמה פעמים ביום או בלילה.
 
 ייתכן שהטלפון משהה את **AAPS** או אפילו את Bluetooth, וכך החיבור למשאבה או ל-RileyLink אובד (ראו [חיסכון בסוללה](#FAQ-battery-savings) למעלה).
 
@@ -365,7 +365,7 @@ If you want to share some information about AAPS and DIY looping with your clini
 
 (FAQ-link-unresponsive)=
 
-#### My link/pump/pod is unresponsive (RL/OL/EmaLink…)
+#### מכשיר הקישור/המשאבה/הפוד שלי אינו מגיב (RL/OL/EmaLink…)
 
 בטלפונים מסוימים יש ניתוקי Bluetooth ממכשירי ה-Link (RL/OL/EmaLink).
 
