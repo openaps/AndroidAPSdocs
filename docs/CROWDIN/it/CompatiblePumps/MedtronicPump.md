@@ -7,11 +7,11 @@ Queste combinazioni di modello e firmware sono compatibili:
 - 512/712 (qualsiasi versione del firmware)
 - 515/715 (qualsiasi versione del firmware)
 - 522/722 (qualsiasi versione del firmware)
-- 523/723 (firmware 2.4A or lower)
-- 554/754 EU release (firmware 2.6A or lower)
-- 554/754 Canada release (firmware 2.7A or lower)
+- 523/723 (firmware 2.4A o precedente)
+- 554/754 versione EU (firmware 2.6A o precedente)
+- 554/754 versione Canada (firmware 2.7A o precedente)
 
-You can find out how to check the firmware on the pumps at [OpenAPS docs](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) or [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
+Per sapere come controllare il firmware dei micro, consulta la [documentazione di OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) o [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
     {contents} Indice
     :depth: 1
@@ -20,44 +20,44 @@ You can find out how to check the firmware on the pumps at [OpenAPS docs](https:
 ## Funzioni del micro con AAPS
 
 * Richiede un dispositivo compatibile con RileyLink per comunicare con **AAPS**.
-* Automatic DST and timezone handling.
+* Gestione automatica di ora legale e fuso orario.
 
 ## Requisiti hardware e software
 
-- **Phone:** The Medtronic driver should work with any android phone that supports Bluetooth connections. **IMPORTANT: Phone manufacturers Bluetooth implementations can vary so how each phone model behaves can vary. Per esempio, alcuni telefoni gestiscono in modo diverso l'attivazione e la disattivazione del Bluetooth. This can impact the user experience when AAPS needs to reconnect to your Rileylink type device.**
-- **RileyLink Compatible Device:** Android phones cannot communicate to Medtronic pumps without a separate device to handle communications. Questo dispositivo si collega al tuo telefono via Bluetooth e al tuo micro con una connessione radio compatibile. The first such device was called a Rileylink but a number of other options are now available which can offer additional functionality.
+- **Telefono:** il driver Medtronic dovrebbe funzionare con qualsiasi telefono Android che supporti le connessioni Bluetooth. **IMPORTANTE: le implementazioni del Bluetooth variano da un produttore di telefoni all'altro, quindi il comportamento può cambiare da modello a modello. Per esempio, alcuni telefoni gestiscono in modo diverso l'attivazione e la disattivazione del Bluetooth. Questo può peggiorare l'esperienza d'uso quando AAPS deve riconnettersi al tuo dispositivo di tipo Rileylink.**
+- **Dispositivo compatibile con RileyLink:** i telefoni Android non possono comunicare con i micro Medtronic senza un dispositivo separato che gestisca la comunicazione. Questo dispositivo si collega al tuo telefono via Bluetooth e al tuo micro con una connessione radio compatibile. Il primo dispositivo di questo tipo si chiamava Rileylink, ma ora sono disponibili diverse altre opzioni, che possono offrire funzioni in più.
     
     - Rileylink disponibile su [getrileylink.org](https://getrileylink.org/product/rileylink916)
     - Orangelink disponibile su [getrileylink.org](https://getrileylink.org/product/orangelink)
-    - Emalink (multiple model options) available at [github.com](https://github.com/sks01/EmaLink)
-    - Gnarl (some additional DIY required) details available at [github.com](https://github.com/ecc1/gnarl)
+    - Emalink (disponibile in più modelli) disponibile su [github.com](https://github.com/sks01/EmaLink)
+    - Gnarl (richiede un po' di bricolage in più): i dettagli sono su [github.com](https://github.com/ecc1/gnarl)
 
-A comparison chart for the various Rileylink compatible devices can be found at [getrileylink.org](https://getrileylink.org/rileylink-compatible-hardware-comparison-chart)
+Una tabella di confronto dei vari dispositivi compatibili con Rileylink è su [getrileylink.org](https://getrileylink.org/rileylink-compatible-hardware-comparison-chart)
 
 (MedtronicPump-configuration-of-the-pump)=
 
 ## Configurazione del micro
 
-The following settings should be configured on the pump in order for AAPS to remotely send commands. The steps necessary to make each change on a Medtronic 715 are shown in brackets for each setting. The exact steps may vary based on pump type and/or firmware version.
+Sul micro vanno fatte queste impostazioni, perché AAPS possa inviare i comandi da remoto. Per ogni impostazione, tra parentesi sono indicati i passaggi da fare su un Medtronic 715. I passaggi esatti possono cambiare in base al tipo di micro e/o alla versione del firmware.
 
-- **Enable remote mode on Pump** (On the pump press Act and go to Utilities -> Remote Options, Select On, and on next screen do Add ID and add any random id such as 111111). At least one ID must be on the Remote ID list in order for the pump to expect remote communication.
-- **Set Max Basal** (On the pump press Act and go to Basal and then select Max Basal Rate) As an example setting this value to four times your maximum standard basal rate would allow a 400% Temporary Basal Rate. The maximum value permitted by the pump is 34.9 units per hour.
-- **Set Max Bolus** (On the pump press Act and go to Bolus and then select Max Bolus) This is the largest bolus that the pump will accept. The maximum value permitted by the pump is 25.
-- **Imposta il profilo su Standard**. (On the pump press Act and go to Basal and then Select Patterns) The pump will only need one profile as AAPS will manage different profiles on your phone. No other patterns are required.
-- **Set Temporary Basal Rate type** (On the pump press Act and go to Basal and then Temp Basal Type). Select Absolute (not Percent).
+- **Attiva la modalità remota sul micro** (sul micro premi Act e vai a Utilities -> Remote Options, seleziona On e, nella schermata successiva, scegli Add ID e aggiungi un ID qualsiasi, per esempio 111111). Nell'elenco dei Remote ID deve esserci almeno un ID, altrimenti il micro non accetta la comunicazione remota.
+- **Imposta la basale massima** (sul micro premi Act e vai a Basal e poi seleziona Max Basal Rate). Per esempio, se imposti questo valore a quattro volte la tua velocità basale standard massima, è consentita una velocità basale temporanea del 400%. Il valore massimo consentito dal micro è 34,9 unità all'ora.
+- **Imposta il bolo massimo** (sul micro premi Act e vai a Bolus e poi seleziona Max Bolus). È il bolo più grande che il micro accetta. Il valore massimo consentito dal micro è 25.
+- **Imposta il profilo su Standard**. (Sul micro premi Act e vai a Basal e poi a Select Patterns) Il micro ha bisogno di un solo profilo, perché AAPS gestisce i diversi profili sul tuo telefono. Non servono altri schemi.
+- **Imposta il tipo di velocità basale temporanea** (sul micro premi Act e vai a Basal e poi a Temp Basal Type). Seleziona Assoluto (non Percento).
 
-## Medtronic Configuration of Phone/AAPS
+## Configurazione Medtronic di telefono/AAPS
 
-- **Do not pair RileyLink compatible device with the Bluetooth menu on your phone.** Pairing via the Bluetooth menu on your phone will stop AAPS from seeing your Rileylink Compatible device when you follow the instructions below.
-- Disable automatic screen rotation on your phone. On certain devices automatic screen rotation causes Bluetooth sessions to restart which would cause issues for your Medtronic pump. 
+- **Non accoppiare il dispositivo compatibile con RileyLink dal menu Bluetooth del telefono.** Se lo accoppi dal menu Bluetooth del telefono, AAPS non vedrà più il tuo dispositivo compatibile con Rileylink quando segui le istruzioni qui sotto.
+- Disattiva la rotazione automatica dello schermo sul telefono. Su alcuni dispositivi la rotazione automatica dello schermo fa ripartire le sessioni Bluetooth, e questo causerebbe problemi al tuo micro Medtronic. 
 - Ci sono due modi per configurare il tuo micro Medtronic in AAPS:
 
-1. Using the setup wizard as part of a fresh install
+1. Usare la configurazione guidata in un'installazione nuova
 2. In **Configurazione** > **Micro**, selezionando **Medtronic**
     
     ![Configurazione > Micro con il plugin Medtronic](../images/v4/Configuration/configuration_pump_list_3.png)
     
-    Once it is selected, the **Medtronic** card shows two buttons, **Settings** and **Open plugin**:
+    Dopo averlo selezionato, la scheda **Medtronic** mostra due pulsanti, **Impostazioni** e **Apri plugin**:
     
     ![Il plugin Medtronic selezionato in Configurazione > Micro](../images/v4/Pumps/medtronic_enabled.png)
     
@@ -65,78 +65,78 @@ The following settings should be configured on the pump in order for AAPS to rem
     
     ![Impostazioni del driver Medtronic](../images/v4/Pumps/medtronic_settings.png)
     
-    **Open plugin** (or **Manage** > **Pump**) opens the Medtronic pump screen. Before a pump is paired it looks like this:
+    **Apri plugin** (oppure **Gestisci** > **Micro**) apre la schermata del micro Medtronic. Prima dell'accoppiamento del micro, si presenta così:
     
-    ![Medtronic pump screen before pairing](../images/v4/Pumps/medtronic_pump_screen.png)
+    ![Schermata del micro Medtronic prima dell'accoppiamento](../images/v4/Pumps/medtronic_pump_screen.png)
 
-When configuring your Medtronic pump with the setup wizard it is possible that you will be prevented from completing setup because of Bluetooth issues (e.g. you cannot successfully connect to the pump). Should this happen you should select the virtual pump option in order to complete the configuration and allow for further troubleshooting by using option 2.
+Quando configuri il micro Medtronic con la configurazione guidata, può succedere che problemi di Bluetooth ti impediscano di completare la configurazione (per esempio non riesci a connetterti al micro). Se succede, scegli il micro virtuale per completare la configurazione e poter risolvere il problema con l'opzione 2.
 
-While setting up AAPS to work with your medtronic pump you need to set the following items in **Settings** (see the settings picture above):
+Quando configuri AAPS per funzionare con il tuo micro Medtronic, devi impostare queste voci in **Impostazioni** (vedi l'immagine delle impostazioni sopra):
 
-- **Pump Serial Number**: Displayed on the back of your pump and starts with SN. You should only enter the 6 numbers shown without any alphabetic characters (e.g. 123456).
-- **Pump Type**: The model pump you are using (e.g. 522). 
-- **Pump Frequency**: There are two options based on where your pump was originally distributed. Se non sai quale opzione scegliere, controlla le [FAQ](#MedtronicPump-faq): 
-    - for US & Canada, frequency used is 916 MHz
-    - for Worldwide, frequency used is 868 MHz
-- **Max Basal on Pump (U/h)**: This needs to match the setting set on your pump (see Configuration of the pump above). Again this setting must be carefully selected as it will determine how much AAPS can deliver via your basal rate. In pratica questo imposta la velocità basale temporanea massima. As an example, setting this value to four times your maximum standard basal rate would allow a 400% Temporary Basal Rate. The maximum value permitted by the pump is 34.9 units per hour.
-- **Max Bolus on Pump (U)** (in an hour): This needs to match the setting set on your pump (see Configuration of the pump above). This setting should be carefully considered as it determines how large a bolus AAPS can ever set.
-- **Delay before Bolus is started (s)**: The number of seconds after a bolus is issued before the command is actually sent to the pump. This period of time allows the user to cancel the bolus in the event a bolus command is sent in error. It is not possible to cancel a bolus that has started via AAPS. The only way to cancel a bolus that has already started is to suspend the pump manually followed by resuming it.
-- **Codifica Medtronic**: decide dove viene fatta la codifica Medtronic (hardware o software). Selecting Hardware encoding (i.e. carried out by the Rileylink compatible device) is preferred as this results in less data being sent. Selecting Software encoding (i.e. carried out by AAPS) can help in the event frequent disconnects are seen. This setting will be ignored if you have firmware version 0.x on Rileylink devices.
-- **Battery Type (Power View)**: In order to correctly determine the remaining battery power level you should select the type of AAA battery in use. When a value other than simple view is selected AAPS will display the remaining calculated battery percentage level and volts. Sono disponibili queste opzioni:
+- **Numero seriale micro**: è indicato sul retro del micro e inizia con SN. Inserisci solo le 6 cifre mostrate, senza lettere (per esempio 123456).
+- **Tipo micro**: il modello di micro che usi (per esempio 522). 
+- **Frequenza micro**: ci sono due opzioni, in base al Paese in cui il micro è stato distribuito. Se non sai quale opzione scegliere, controlla le [FAQ](#MedtronicPump-faq): 
+    - per US & Canada, la frequenza usata è 916 MHz
+    - per il resto del mondo (Worldwide), la frequenza usata è 868 MHz
+- **Max basale su micro (U/h)**: deve corrispondere all'impostazione fatta sul micro (vedi Configurazione del micro sopra). Anche questa impostazione va scelta con cura, perché stabilisce quanta insulina basale AAPS può erogare. In pratica questo imposta la velocità basale temporanea massima. Per esempio, se imposti questo valore a quattro volte la tua velocità basale standard massima, è consentita una velocità basale temporanea del 400%. Il valore massimo consentito dal micro è 34,9 unità all'ora.
+- **Max bolo su micro (U)** (in un'ora): deve corrispondere all'impostazione fatta sul micro (vedi Configurazione del micro sopra). Questa impostazione va valutata con attenzione, perché stabilisce quanto grande può essere un bolo impostato da AAPS.
+- **Ritardo prima che il bolo sia avviato (s)**: il numero di secondi che passano, dopo che un bolo è stato richiesto, prima che il comando sia davvero inviato al micro. Questo intervallo ti permette di annullare il bolo se il comando è stato inviato per errore. Un bolo avviato da AAPS non si può annullare. L'unico modo per annullare un bolo già iniziato è sospendere il micro a mano e poi riprenderlo.
+- **Codifica Medtronic**: decide dove viene fatta la codifica Medtronic (hardware o software). È preferibile scegliere la codifica hardware (cioè eseguita dal dispositivo compatibile con Rileylink), perché così vengono inviati meno dati. Scegliere la codifica software (cioè eseguita da AAPS) può aiutare se vedi disconnessioni frequenti. Questa impostazione viene ignorata se sui dispositivi Rileylink hai la versione firmware 0.x.
+- **Tipo batteria (Power view)**: per calcolare bene il livello residuo della batteria, devi selezionare il tipo di batteria AAA che usi. Se scegli un valore diverso da Simple view, AAPS mostra la percentuale di batteria residua calcolata e i volt. Sono disponibili queste opzioni:
     
     - Non selezionato (Simple view)
     - Alcalina (Extended view)
     - Litio (Extended view)
     - NiZn (Extended view)
     - NiMH (Extended view)
-- **Use Scanning**: Activates Bluetooth scanning before connecting with your Rileylink Compatible devices. This should improve the reliability of your connection to the device.
+- **Usa scansione**: attiva la scansione Bluetooth prima di connettersi ai tuoi dispositivi compatibili con Rileylink. Questo dovrebbe rendere più affidabile la connessione al dispositivo.
 
-- **Show battery level reported by OrangeLink/EmaLink/DiaLink**: This feature is only supported on newer link devices such as the EmaLink or OrangeLink. The value is shown as **RileyLink Battery** on the Medtronic pump screen.
-- **Set neutral temp basals**: By default Medtronic pumps beep on the hour when a temporary basal rate is active. Enabling this option can help reduce the number of beeps heard by interrupting a temporary basal at the hour change in order to suppress the beep.
+- **Mostra livello batteria riportato da OrangeLink/EmaLink/DiaLink**: questa funzione è supportata solo dai dispositivi link più recenti, come EmaLink o OrangeLink. Il valore è mostrato come **Batteria RileyLink** nella schermata del micro Medtronic.
+- **Imposta basali temporanee neutre**: di solito i micro Medtronic emettono un bip ogni ora quando è attiva una velocità basale temporanea. Attivare questa opzione può ridurre il numero di bip: interrompe una basale temporanea al cambio d'ora, così il bip viene soppresso.
 
 (pairing-your-rileylink-compatible-device)=
 
-### Pairing your RileyLink compatible device
+### Accoppiare il tuo dispositivo compatibile con RileyLink
 
-Your RileyLink compatible device is paired from the Medtronic pump screen, not from the Bluetooth menu of your phone:
+Il tuo dispositivo compatibile con RileyLink si accoppia dalla schermata del micro Medtronic, non dal menu Bluetooth del telefono:
 
 - Apri la schermata del micro (**Gestisci** > **Micro**, oppure **Apri plugin** sulla scheda Medtronic in **Configurazione** > **Micro**).
 - Tocca **Associa RileyLink**. **AAPS** cerca i dispositivi compatibili con RileyLink nelle vicinanze.
-- Tap your device in the list. When **RileyLink paired successfully** is shown, tap **OK**.
+- Tocca il tuo dispositivo nell'elenco. Quando compare **RileyLink accoppiato con successo**, tocca **OK**.
 
 ## Schermata del micro Medtronic
 
-Per aprire la schermata del micro Medtronic, vai a **Gestisci** > **Micro**. The pump screen displays the current pump status information along with some Medtronic specific actions (see the pump screen picture above).
+Per aprire la schermata del micro Medtronic, vai a **Gestisci** > **Micro**. La schermata del micro mostra lo stato attuale del micro e alcune azioni specifiche di Medtronic (vedi l'immagine della schermata del micro sopra).
 
-- **RileyLink Status**: The current status of the connection between your phone and Rileylink compatible device. This should show as Connected at all times. Any other status may require user intervention. 
-- **RileyLink Battery**: The current battery level of your EmaLink or OrangeLink device. Only shown if **Show battery level reported by OrangeLink/EmaLink/DiaLink** is enabled in the Medtronic settings.
-- **Pump Status**: The current status of the pump connection. As the pump will not be constantly connected this will primarily show the sleep icon. There are a number of possible other status including "Waking Up" when AAPS is trying to issue a command or other possible pump commands such as "Get Time", "Set TBR", etc.
-- **Battery**: Shows battery status based on the value chosen for **Battery Type (Power View)** in the Medtronic settings.
-- **Last connection**: How long ago the last successful pump connection happened.
-- **Last Bolus**: How long ago the last successful bolus was delivered.
-- **Base Basal Rate**: This is the base basal rate that runs on pump at this hour in your active Profile.
-- **Temp basal**: Temp basal currently being delivered which can be 0 units per hour.
-- **Reservoir**: How much insulin is in reservoir (updated at least every hour).
-- **Errors**: Error string if there is problem (mostly shows if there is error in configuration).
+- **Stato RileyLink**: lo stato attuale della connessione tra il tuo telefono e il dispositivo compatibile con Rileylink. Dovrebbe essere sempre Connesso. Qualsiasi altro stato può richiedere un tuo intervento. 
+- **Batteria RileyLink**: il livello attuale della batteria del tuo dispositivo EmaLink o OrangeLink. Viene mostrato solo se in Impostazioni Medtronic è attivo **Mostra livello batteria riportato da OrangeLink/EmaLink/DiaLink**.
+- **Stato micro**: lo stato attuale della connessione con il micro. Poiché il micro non è connesso di continuo, di solito mostra l'icona di sospensione. Ci sono diversi altri stati possibili, per esempio "Waking Up" quando AAPS prova a inviare un comando, oppure altri comandi del micro come "Ottieni ora", "Imposta TBR", ecc.
+- **Batteria**: mostra lo stato della batteria in base al valore scelto in **Tipo batteria (Power view)** nelle impostazioni Medtronic.
+- **Ultima connessione**: quanto tempo fa è avvenuta l'ultima connessione riuscita con il micro.
+- **Ultimo bolo**: quanto tempo fa è stato erogato l'ultimo bolo riuscito.
+- **Velocità basale originale**: è la velocità basale di base che il micro eroga a quest'ora, secondo il Profilo attivo.
+- **Basale temporanea**: la basale temporanea in corso di erogazione, che può essere anche 0 unità all'ora.
+- **Serbatoio**: quanta insulina c'è nel serbatoio (aggiornato almeno ogni ora).
+- **Errori**: la stringa di errore, se c'è un problema (di solito compare se c'è un errore di configurazione).
 
 In fondo alla schermata ci sono questi pulsanti:
 
-- **Aggiorna** serve ad aggiornare lo stato attuale del micro. This should only be used if the connection was lost for a sustained period as this will require a full data refresh (retrieve history, get/set time, get profile, get battery status, etc).
-- **Pair RileyLink**: Finds and pairs your RileyLink compatible device (see [above](#pairing-your-rileylink-compatible-device)).
-- **Pump history**: Shows pump history (see [below](#MedtronicPump-pump-history)).
-- **RL Stats**: Shows RL Stats (see [below](#MedtronicPump-rl-status-rileylink-status)).
-- **Wake and Tune Up** and **Reset RileyLink**: See [Actions](#medtronic-actions) below.
-- **Clear Bolus Block**: Only shown for a short time after a bolus, while **AAPS** waits for the pump to finish delivering it. Tapping it ends this wait.
+- **Aggiorna** serve ad aggiornare lo stato attuale del micro. Usalo solo se la connessione è stata persa per un periodo prolungato, perché richiede un aggiornamento completo dei dati (recupero dello storico, lettura/impostazione dell'ora, lettura del profilo, stato della batteria, ecc.).
+- **Accoppia RileyLink**: trova e accoppia il tuo dispositivo compatibile con RileyLink (vedi [sopra](#pairing-your-rileylink-compatible-device)).
+- **Storico micro**: mostra lo storico del micro (vedi [sotto](#MedtronicPump-pump-history)).
+- **Statistiche RL**: mostra le statistiche RL (vedi [sotto](#MedtronicPump-rl-status-rileylink-status)).
+- **Risveglio e Sintonizzazione** e **Reset RileyLink**: vedi [Azioni](#medtronic-actions) sotto.
+- **Cancella blocco bolo**: compare solo per poco tempo dopo un bolo, mentre **AAPS** aspetta che il micro finisca di erogarlo. Toccandolo, questa attesa termina.
 
 (MedtronicPump-pump-history)=
 
-## Pump History
+## Storico del micro
 
-![Pump history screen with its filter buttons](../images/Medtronic03.png)
+![Schermata dello storico del micro con i pulsanti dei filtri](../images/Medtronic03.png)
 
-Pump history is retrieved every 5 minutes and stored locally. Only the previous 24 hours worth of history is stored. This allows for a convenient way to see pump behavior should that be required. The only items stored are those relevant to AAPS and will not include a configuration function that has no relevance.
+Lo storico del micro viene recuperato ogni 5 minuti e salvato sul telefono. Viene salvato solo lo storico delle ultime 24 ore. Così puoi vedere comodamente il comportamento del micro, se ti serve. Vengono salvate solo le voci rilevanti per AAPS, non le funzioni di configurazione che non servono.
 
-Tocca **Storico micro** nella schermata del micro per aprirlo. By default **All** is selected. Tap one of the filter buttons at the top (for example **Boluses**, **Basals** or **Alarms**) to show only one type of entry.
+Tocca **Storico micro** nella schermata del micro per aprirlo. Per impostazione predefinita è selezionato **All**. Tocca uno dei pulsanti filtro in alto (per esempio **Boli**, **Basali** o **Allarmi**) per vedere solo un tipo di voce.
 
 (MedtronicPump-rl-status-rileylink-status)=
 
@@ -146,31 +146,31 @@ Tocca **Storico micro** nella schermata del micro per aprirlo. By default **All*
 
 La finestra Stato RL ha due schede:
 
-- **Settings**: Shows settings about the RileyLink compatible device: Configured Address, Connected Device, Connection Status, Connection Error and RileyLink Firmware versions. Device Type is always Medtronic Pump, Model would be your model, Serial number is configured serial number, Pump Frequency shows which frequency you use, Last Frequency is last frequency used.
-- **History**: Shows communication history, items with RileyLink shows state changes for RileyLink and Medtronic shows which commands were sent to pump.
+- **Impostazioni**: mostra le impostazioni del dispositivo compatibile con RileyLink: Configured Address, Connected Device, Connection Status, Connection Error e le versioni del firmware RileyLink. Device Type è sempre Medtronic Pump, Model è il tuo modello, Serial number è il numero seriale configurato, Pump Frequency indica la frequenza che usi, Last Frequency è l'ultima frequenza usata.
+- **Storico**: mostra lo storico delle comunicazioni. Le voci con RileyLink mostrano i cambi di stato di RileyLink, quelle con Medtronic mostrano i comandi inviati al micro.
 
 (medtronic-actions)=
 
-## Actions
+## Azioni
 
-When the Medtronic driver is used, two additional actions are available on the pump screen (**Manage** > **Pump**):
+Quando usi il driver Medtronic, nella schermata del micro (**Gestisci** > **Micro**) sono disponibili due azioni in più:
 
-- **Wake and Tune Up** - In the event that AAPS hasn't connected to your pump for a sustained period (it should connect every 5 minutes), you can force a Tune Up. This will try to contact your pump, by searching all of the possible radio frequencies used by your pump. In the event a successful connection is made the successful frequency will be set as the default. While the tune-up runs, the RileyLink status on the pump screen shows it. If a tune-up fails (for example because the pump was out of range), **AAPS** tries again by itself about every 10 minutes.
-- **Reset RileyLink** - If you reset your RileyLink compatible device you may need to use this action so that device can be reconfigured (frequency set, frequency type set, encoding configured).
+- **Risveglio e Sintonizzazione** - Se AAPS non si connette al tuo micro da molto tempo (dovrebbe connettersi ogni 5 minuti), puoi forzare una Sintonizzazione. Questo prova a contattare il tuo micro cercando in tutte le frequenze radio che il micro può usare. Se una connessione riesce, la frequenza che ha funzionato viene impostata come predefinita. Mentre la sintonizzazione è in corso, lo stato RileyLink nella schermata del micro lo indica. Se la sintonizzazione fallisce (per esempio perché il micro era fuori portata), **AAPS** riprova da solo circa ogni 10 minuti.
+- **Reset RileyLink** - Se reimposti il tuo dispositivo compatibile con RileyLink, potresti dover usare questa azione per riconfigurarlo (frequenza, tipo di frequenza, codifica).
 
 ## Note importanti
 
-### Special attention in NS configuration needed
+### Serve particolare attenzione nella configurazione di NS
 
-AAPS is using serial number for synchronization and serial number is exposed to NS. Because knowledge of serial number of old Medtronic pump can be used to control the pump remotely take special care to hardening NS site preventing leakage of SN of your pump. Vedi https://nightscout.github.io/nightscout/security/
+AAPS usa il numero seriale per la sincronizzazione, e il numero seriale viene esposto a NS. Chi conosce il numero seriale di un vecchio micro Medtronic può usarlo per controllare il micro a distanza. Perciò proteggi con cura il tuo sito NS, per evitare che il numero seriale del tuo micro venga divulgato. Vedi https://nightscout.github.io/nightscout/security/
 
-### OpenAPS users
+### Utenti di OpenAPS
 
-OpenAPS users should note that AAPS with Medtronic uses a completely different approach than OpenAPS. Using AAPS the primary method of interacting with the pump is via your phone. In normal use cases it is likely that the only time it is required to use the pump menu is when changing reservoirs. This is very different when using OpenAPS where at least some of a bolus is usually delivered via the quick bolus buttons. In the event the pump is used to manually deliver a bolus there can be issues if AAPS attempts to deliver one at the same time. There are checks to try and prevent issues in such cases but this should still be avoided where possible.
+Chi usa OpenAPS deve sapere che AAPS con Medtronic funziona in modo completamente diverso da OpenAPS. Con AAPS il modo principale di interagire con il micro è tramite il telefono. Nell'uso normale, probabilmente userai il menu del micro solo per cambiare il serbatoio. È molto diverso da OpenAPS, dove di solito almeno una parte del bolo viene erogata con i pulsanti del bolo rapido. Se il micro viene usato per erogare un bolo a mano, possono esserci problemi nel caso in cui AAPS provi a erogarne uno nello stesso momento. Ci sono controlli che cercano di evitare problemi in questi casi, ma è meglio evitare la situazione quando possibile.
 
-### Logging
+### Registrazione (log)
 
-In the event you need to troubleshoot your Medtronic pump function select the menu icon in the upper left corner of the screen, select Maintenance and Log Settings. Per risolvere qualsiasi problema con Medtronic, controlla Pump, PumpComm e PumpBTComm.
+Per risolvere problemi di funzionamento del micro Medtronic, tocca l'icona del menu in alto a sinistra, poi seleziona Manutenzione e Impostazioni log. Per risolvere qualsiasi problema con Medtronic, controlla Pump, PumpComm e PumpBTComm.
 
 ### CGM Medtronic
 
@@ -178,21 +178,21 @@ Il CGM Medtronic al momento NON è supportato.
 
 ### Uso manuale del micro
 
-You should avoid manually bolusing or setting TBRs on your pump. All such commands should be sent via AAPS. Se usi comandi manuali, tra un comando e l'altro devono passare almeno 3 minuti, per ridurre il rischio di problemi.
+Evita di fare boli o TBR a mano sul micro. Tutti questi comandi vanno inviati da AAPS. Se usi comandi manuali, tra un comando e l'altro devono passare almeno 3 minuti, per ridurre il rischio di problemi.
 
-### Timezone changes and DST (Daylight Saving Time) or Traveling with Medtronic Pump and AAPS
+### Cambi di fuso orario e ora legale (DST) o viaggi con il micro Medtronic e AAPS
 
-AAPS will automatically detect Timezone changes and will update the Pump's time when your phone switches to the new time.
+AAPS rileva da solo i cambi di fuso orario e aggiorna l'ora del micro quando il tuo telefono passa al nuovo orario.
 
-Traveling east means you are going to be adding hours to the current time (ex. from GMT+0 to GMT+2), which will not result in any issues as there will be no overlap (e.g. it won't be possible to have the same hour twice). Traveling west, however, can result in issues as you are effectively going back in time, which can result in incorrect IOB data.
+Viaggiando verso est aggiungi ore all'ora attuale (per es. da GMT+0 a GMT+2); questo non causa problemi perché non c'è sovrapposizione (per es. non si può avere due volte la stessa ora). Viaggiando verso ovest, invece, possono esserci problemi, perché di fatto torni indietro nel tempo, e questo può causare dati IOB errati.
 
-The issues seen when traveling west are known to the developers and work on a possible solution is ongoing. Vedi https://github.com/andyrozman/RileyLinkAAPS/issues/145 per maggiori dettagli. For now, please be aware that this issue may occur and carefully monitor when changing time zones.
+Gli sviluppatori conoscono i problemi che si verificano viaggiando verso ovest e stanno lavorando a una possibile soluzione. Vedi https://github.com/andyrozman/RileyLinkAAPS/issues/145 per maggiori dettagli. Per ora tieni presente che questo problema può verificarsi, e controlla con attenzione quando cambi fuso orario.
 
-### Is a GNARL a fully compatible Rileylink compatible device?
+### GNARL è un dispositivo pienamente compatibile con Rileylink?
 
-The GNARL code fully supports all of the functions used by the Medtronic driver in AAPS which means it is fully compatible. It is important to note that this will require additional work as you will have to source compatible hardware and then load the GNARL code on to the device.
+Il codice GNARL supporta completamente tutte le funzioni usate dal driver Medtronic in AAPS, quindi è pienamente compatibile. Ricorda che richiede un lavoro in più: devi procurarti l'hardware compatibile e poi caricare il codice GNARL sul dispositivo.
 
-**Note from author:** Please note that the GNARL software is still experimental and lightly tested, and should not be considered as safe to use as a RileyLink.
+**Nota dell'autore:** il software GNARL è ancora sperimentale e poco testato, quindi non va considerato sicuro come un RileyLink.
 
 (MedtronicPump-faq)=
 
@@ -200,14 +200,14 @@ The GNARL code fully supports all of the functions used by the Medtronic driver 
 
 (MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump)=
 
-### What to do if I lose connection to RileyLink and/or pump?
+### Cosa fare se perdo la connessione con RileyLink e/o con il micro?
 
-There are a number of options to try and resolve connectivity issues.
+Ci sono diverse opzioni da provare per risolvere i problemi di connessione.
 
 - Tocca **Risveglio e Sintonizzazione** nella schermata del micro (**Gestisci** > **Micro**) come descritto sopra.
-- Disable Bluetooth on your phone, wait 10 seconds and then enable it again. This will force the Rileylink device to reconnect to the phone.
-- Reset the Rileylink device. Poi devi toccare **Reset RileyLink** nella schermata del micro (**Gestisci** > **Micro**).
-- Other users have found the following steps to be effective in restoring connectivity when other methods have not: 
+- Disattiva il Bluetooth sul telefono, aspetta 10 secondi e poi riattivalo. Questo costringe il dispositivo Rileylink a riconnettersi al telefono.
+- Reimposta il dispositivo Rileylink. Poi devi toccare **Reset RileyLink** nella schermata del micro (**Gestisci** > **Micro**).
+- Altri utenti hanno scoperto che questi passaggi ripristinano la connessione quando gli altri metodi non funzionano: 
     1. Riavvia il telefono
     2. *Mentre* il telefono si riavvia, riavvia il dispositivo Rileylink
     3. Apri AAPS e lascia che la connessione si ripristini
@@ -216,27 +216,27 @@ There are a number of options to try and resolve connectivity issues.
 
 ![Modello del micro](../images/Medtronic06.png)
 
-Sul retro del micro trovi una riga con il numero del modello e un codice speciale di 3 lettere. The first two letters determine the frequency type and the last one determines color. Questi sono i valori possibili per la frequenza:
+Sul retro del micro trovi una riga con il numero del modello e un codice speciale di 3 lettere. Le prime due lettere indicano il tipo di frequenza, l'ultima indica il colore. Questi sono i valori possibili per la frequenza:
 
-- NA - North America (in frequency selection you need to select "US & Canada (916 MHz)")
-- CA - Canada (in frequency selection you need to select "US & Canada (916 MHz)")
-- WW - Worldwide (in frequency selection you need to select "Worldwide (868 MHz)")
+- NA - Nord America (nella selezione della frequenza devi scegliere "US & Canada (916 MHz)")
+- CA - Canada (nella selezione della frequenza devi scegliere "US & Canada (916 MHz)")
+- WW - Worldwide (nella selezione della frequenza devi scegliere "Worldwide (868 MHz)")
 
 (MedtronicPump-pump-unreachable)=
 
-### How to fix the "pump unreachable" error
+### Come risolvere l'errore "pump unreachable"
 
-Some Medtronic pumps report a "pump unreachable" error after an **AAPS** update. Per risolverlo, cambia il tipo di codifica:
+Alcuni micro Medtronic segnalano l'errore "pump unreachable" dopo un aggiornamento di **AAPS**. Per risolverlo, cambia il tipo di codifica:
 
 1. Vai a **Configurazione** > **Micro** e tocca **Impostazioni** sulla scheda **Medtronic**.
-2. Set **Medtronic Encoding** to **Hardware 4b6b Encoding**.
+2. Imposta **Codifica Medtronic** su **Hardware 4b6b Encoding**.
 
 ## Dove trovare aiuto
 
-Development of the Medtronic driver is done by the community on a **volunteer** basis. Prima di chiedere aiuto, per favore:
+Il driver Medtronic è sviluppato dalla comunità su base **volontaria**. Prima di chiedere aiuto, per favore:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **Leggi** la sezione pertinente di questa documentazione per capire come dovrebbe funzionare la funzione.
+2. **Chiedi** nel canale *#AAPS* su [Discord](https://discord.gg/4fQUWHZ4Mw), o in uno degli altri [canali della community](../GettingHelp/WhereCanIGetHelp.md).
+3. **Segnala un bug** cercando tra le [segnalazioni esistenti](https://github.com/nightscout/AndroidAPS/issues); se la tua non c'è, apri una [nuova segnalazione](https://github.com/nightscout/AndroidAPS/issues) e allega i tuoi [file di log](../GettingHelp/AccessingLogFiles.md).
 
 Quando chiedi aiuto, indica marca e modello del telefono, versione di Android, versione di **AAPS** e una descrizione semplice del problema (cosa è cambiato, quando ha funzionato l'ultima volta).
