@@ -1,45 +1,45 @@
-# How to help with AAPS
+# Miten voin auttaa AAPS:ää
 
-## AAPS operates entirely on volunteer efforts and has no paid staff.
+## AAPS toimii kokonaan vapaaehtoisvoimin, eikä sillä ole palkattua henkilökuntaa.
 
-Developers are parents, caregivers, loved ones and people with diabetes working together to develop and improve a solution to a very common want. Developers donate their spare time for free, but it's a bit unfair to expect them to face additional costs to make something so amazing open source and free for all.
+Kehittäjät ovat vanhempia, omaisia, läheisiä ja diabetesta sairastavia ihmisiä, jotka kehittävät ja parantavat yhdessä ratkaisua hyvin yleiseen tarpeeseen. Kehittäjät lahjoittavat vapaa-aikaansa ilmaiseksi, mutta on hieman epäreilua odottaa heidän maksavan lisäkuluja siitä, että jotain näin hienoa julkaistaan avoimena lähdekoodina ja ilmaiseksi kaikille.
 
-*To fully test a new rig developers need to have a spare phone and a spare pump as it cannot be used on a human until it is stable. Newer models need testing as they become available. Some of the money donated is needed also for the logistical costs of shipping these supplies across countries to the developers. Sometimes it's also nice to contribute towards the developers costs to leave their darkened rooms and meet each other at conferences and events to let their creative and analytical brains bounce off each other.*
+*Jotta kehittäjät voivat testata uuden rigin kunnolla, he tarvitsevat varapuhelimen ja varapumpun, koska sitä ei voi käyttää ihmisellä ennen kuin se on vakaa. Uusia malleja on testattava sitä mukaa kuin niitä tulee saataville. Osa lahjoitetuista rahoista tarvitaan myös kuljetuskuluihin, kun näitä tarvikkeita lähetetään maasta toiseen kehittäjille. Joskus on myös mukavaa osallistua kehittäjien kuluihin, jotta he pääsevät pimeistä huoneistaan tapaamaan toisiaan konferensseissa ja tapahtumissa ja voivat jakaa luovia ja analyyttisia ideoitaan keskenään.*
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Miten voin lahjoittaa?
 
-You can support **AAPS** in several ways:
+Voit tukea **AAPS**:ää usealla tavalla:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** lahjoita osoitteessa [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** tue AAPS:n sertifiointia lääkinnälliseksi laitteeksi osoitteessa [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** lähetä tähän osoitteeseen **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
-## I can write code! How do I participate?
+## Osaan ohjelmoida! Miten pääsen mukaan?
 
-Yay! Look at the issues, ask in the discord channel, there is always a lot to do! Pick a small task at first and do your first pull request! :)
+Jee! Katso avoimet issuet tai kysy Discord-kanavalla – tehtävää on aina paljon! Valitse aluksi pieni tehtävä ja tee ensimmäinen pull requestisi! :)
 
-## I know the system and can write documentation!
+## Tunnen järjestelmän ja osaan kirjoittaa dokumentaatiota!
 
-Great, this is a highly appreciated thing and a good way to pay it forward!
+Hienoa, sitä arvostetaan suuresti, ja se on hyvä tapa antaa apua eteenpäin!
 
-* The discord channel regarding the wiki can be found here: [AndroidAPS](https://discord.gg/4fQUWHZ4Mw). 
-* A guide how to do commits on English wiki can be found here: [How to make a PR](../SupportingAaps/HowToEditTheDocs.md). Other languages are only translated from English and can't be edited for consistency reasons.
+* Wikiä käsittelevä Discord-kanava löytyy täältä: [AndroidAPS](https://discord.gg/4fQUWHZ4Mw). 
+* Ohje englanninkielisen wikin muutosten (commit) tekemiseen löytyy täältä: [Dokumentaation muokkaaminen](../SupportingAaps/HowToEditTheDocs.md). Muut kielet käännetään vain englannista, eikä niitä voi muokata johdonmukaisuuden vuoksi.
 
-## I do speak multiple languages and want to translate the app or the documentation
+## Osaan useita kieliä ja haluan kääntää sovelluksen tai dokumentaation
 
-If you are translating something for the first time, please start with translating the strings for the app, as this is easier and you will get results faster.
+Jos käännät jotain ensimmäistä kertaa, aloita sovelluksen merkkijonojen kääntämisestä, koska se on helpompaa ja saat tuloksia nopeammin.
 
-You are welcome to start as a translator for the documentation in parallel or later.
+Voit aloittaa dokumentaation kääntäjänä samaan aikaan tai myöhemmin.
 
-You can check the state of translations for the languages app and documentation [here](StateOfTranslations.md).
+Voit tarkistaa sovelluksen ja dokumentaation käännösten tilan eri kielillä [täältä](StateOfTranslations.md).
 
-* If you want to translate **the app** to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidaps).
-* If you want to translate **the docs** to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidapsdocs). 
+* Jos haluat kääntää **sovelluksen** muille kielille (kiitos), käytä [Crowdinia](https://crowdin.com/project/androidaps).
+* Jos haluat kääntää **dokumentaation** muille kielille (kiitos), käytä [Crowdinia](https://crowdin.com/project/androidapsdocs). 
 
-Just sign up to CROWDIN, click your language, wait for admin authorization and go ahead!
+Rekisteröidy CROWDINiin, valitse kielesi, odota ylläpitäjän hyväksyntää ja aloita!
 
-## Are there other ways to help?
+## Voinko auttaa muilla tavoin?
 
-Skills needed include graphic design, UX design, translators, wiki editors or simply paying it forward by answering the simple questions in discord & Facebook to allow developers the time and space to focus on the harder stuff.
+Tarvitaan esimerkiksi graafisen suunnittelun ja käyttökokemuksen (UX) suunnittelun osaajia, kääntäjiä ja wikin muokkaajia. Voit myös yksinkertaisesti antaa apua eteenpäin vastaamalla yksinkertaisiin kysymyksiin Discordissa & Facebookissa, jotta kehittäjillä on aikaa ja tilaa keskittyä vaikeampiin asioihin.
