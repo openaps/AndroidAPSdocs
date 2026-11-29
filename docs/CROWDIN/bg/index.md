@@ -70,12 +70,12 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ## Индекс на документацията на AAPS
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Използване на тази документация
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Смяна на езика и версията <./NavigateDoc/ChangeLanguageVersion.md>
+Търсене в документацията <./NavigateDoc/SearchDoc.md>
+Актуализации и промени в документацията <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
 :caption: 1) Първи стъпки
