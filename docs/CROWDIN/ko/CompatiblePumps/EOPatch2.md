@@ -37,11 +37,11 @@ EOPatch2 설정은 두 가지 방법 중 하나로 엽니다:
 
 ![EOPatch2 설정](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### 레저버 부족 경고
 
 패치에 남은 인슐린이 이 양 이하로 줄면 경고가 나타납니다. 10 ~ 50 U 범위에서 5 U 단위로 설정할 수 있습니다. 기본값은 10 U입니다.
 
-### Patch Expiration Reminder
+### 패치 만료 알림
 
 현재 패치가 만료되기 전에 남은 시간을 알려 줍니다. 1 ~ 24시간 범위에서 1시간 단위로 설정할 수 있습니다. 기본값은 4시간입니다.
 
