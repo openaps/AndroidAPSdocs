@@ -1,35 +1,35 @@
-# Remote monitoring
+# Etäseuranta
 
-![Monitoring children](../images/remote_control_and_following/KidsMonitoring.png)
+![Lasten seuranta](../images/remote_control_and_following/KidsMonitoring.png)
 
-__AAPS__ offers several features for remote monitoring of type 1 diabetic children, and also facilitates remote commands which send instructions to __AAPS__ remotely. Similarly, __AAPSClient__ can also be used for remote monitoring to follow your partner's or friend's __AAPS__.
+__AAPS__ tarjoaa useita toimintoja tyypin 1 diabetesta sairastavien lasten etäseurantaan, ja sillä voi myös lähettää etäkomentoja, jotka antavat ohjeita __AAPS__:lle etänä. Samalla tavalla __AAPSClient__-sovellusta voi käyttää myös etäseurantaan, kun haluat seurata kumppanisi tai ystäväsi __AAPS__:ää.
 
-## Functions
+## Toiminnot
 
-- Kid's pump is controlled by kid's phone using __AAPS__.
-- Caregivers can remotely follow viewing all relevant data such as glucose levels, carbs on board, insulin on board etc. using **AAPSClient apk** on their Android phone (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). Settings amended in __AAPS__ will synchronize with __AAPSClient__ and vice versa.
-- Caregivers can be alarmed by using **xDrip app in follower mode** on their Android phone if xDrip companion mode is set up.
-- Remote control of __AAPS__ using [SMS Commands](../RemoteFeatures/SMSCommands.md) is secured by two-factor authentication.
-- Remote control through __AAPSClient__ uses the signed command channel introduced in **AAPS** 4: the client must first be **paired** with the master (with a QR code or a PIN), and every command is confirmed and executed by the master. Each caregiver's phone can get its own [role](#client-master-control-roles), from read-only to full control — see [Master ↔ Client control](#client-master-control).
+- Lapsen pumppua ohjaa lapsen puhelin __AAPS__:n avulla.
+- Omaiset voivat seurata etänä kaikkia tärkeitä tietoja, kuten glukoosiarvoja, aktiivisia hiilihydraatteja ja aktiivista insuliinia, Android-puhelimensa **AAPSClient apk** -sovelluksella (**AAPSClient**-sovelluksen iPhone-versio on kehitteillä, katso [AAPSClient](AapsClient.md)). __AAPS__:ssä muutetut asetukset synkronoituvat __AAPSClient__-sovellukseen ja päinvastoin.
+- Omaiset voivat saada hälytyksiä Android-puhelimeensa **xDrip-sovelluksella seuraajatilassa (follower mode)**, jos xDripin companion-tila on otettu käyttöön.
+- __AAPS__:n etäohjaus [SMS-komennoilla](../RemoteFeatures/SMSCommands.md) on suojattu kaksivaiheisella tunnistautumisella.
+- Etäohjaus __AAPSClient__-sovelluksella käyttää **AAPS** 4:ssä esiteltyä allekirjoitettua komentokanavaa: client on ensin **yhdistettävä pariksi** masterin kanssa (QR-koodilla tai PIN-koodilla), ja master vahvistaa ja suorittaa jokaisen komennon. Jokainen omaisen puhelin voi saada oman [roolinsa](#client-master-control-roles) pelkästä lukuoikeudesta täyteen ohjaukseen – katso [Master ↔ Client -ohjaus](#client-master-control).
 
-## Tools and apps for remote monitoring
+## Työkalut ja sovellukset etäseurantaan
 
-- [Nightscout](https://nightscout.github.io/) in web browser (mainly data display).
-- [__AAPSClient__](AapsClient.md) is a stripped down version of __AAPS__ capable of following the master __AAPS__ and, once **paired**, sending remote commands: carbs, __Temp Targets__, __Profile Switches__ and even boluses (see [Master ↔ Client control](#client-master-control)). There are 3 apps: [AAPSClient, AAPSClient2 & AAPSClient3 to download](https://github.com/nightscout/AndroidAPS/releases/), so a caregiver can follow up to three different persons from the same phone (e.g. two children with type 1, each with their own Nightscout account and master __AAPS__).
-- Dexcom follow if you are using original Dexcom app (BG values only).
-- [xDrip](../CompatibleCgms/xDrip.md) in follower mode (mainly BG values and **alarms**).
-- [Sugarmate](https://sugarmate.io/) or [Spike](https://spike-app.com/) on iOS (mainly BG values and **alarms**).
-- Some users find a full remote access tool like [TeamViewer](https://www.teamviewer.com/) to be helpful for advanced remote troubleshooting.
+- [Nightscout](https://nightscout.github.io/) verkkoselaimessa (lähinnä tietojen näyttämiseen).
+- [__AAPSClient__](AapsClient.md) on riisuttu versio __AAPS__:stä. Sillä voi seurata master-__AAPS__:ää ja, kun se on **yhdistetty pariksi**, lähettää etäkomentoja: hiilihydraatit, __tilapäiset tavoitteet__, __profiilin vaihdot__ ja jopa bolukset (katso [Master ↔ Client -ohjaus](#client-master-control)). Sovelluksia on 3: [AAPSClient, AAPSClient2 & AAPSClient3 ladattavaksi](https://github.com/nightscout/AndroidAPS/releases/), joten omainen voi seurata samalla puhelimella jopa kolmea eri henkilöä (esim. kahta tyypin 1 diabetesta sairastavaa lasta, joilla kummallakin on oma Nightscout-tili ja oma master-__AAPS__).
+- Dexcom Follow, jos käytät alkuperäistä Dexcom-sovellusta (vain verensokeriarvot).
+- [xDrip](../CompatibleCgms/xDrip.md) seuraajatilassa (follower mode) (lähinnä verensokeriarvot ja **hälytykset**).
+- [Sugarmate](https://sugarmate.io/) tai [Spike](https://spike-app.com/) iOS:llä (lähinnä verensokeriarvot ja **hälytykset**).
+- Jotkut käyttäjät pitävät täyttä etäkäyttötyökalua, kuten [TeamVieweria](https://www.teamviewer.com/), hyödyllisenä vaativammassa etävianmäärityksessä.
 
-## Smartwatch options
+## Älykellovaihtoehdot
 
-A smartwatch can be a very useful tool in helping manage __AAPS__ with T1D kids. A couple of different options are possible:
+Älykello voi olla erittäin hyödyllinen apuväline, kun hoidat tyypin 1 diabetesta sairastavan lapsen diabetesta __AAPS__:llä. Vaihtoehtoja on muutama:
 
-- Option 1 - If __AAPSClient__ is installed on the caregiver's phone, the [AAPSClient WearOS app](https://github.com/nightscout/AndroidAPS/releases/) can be installed on a compatible smartwatch connected to the caregiver's phone. This will show current __BG__, loop status and bolus history, and allow carb entry, __Temp Targets__ and __Profile__ changes. If the client is **paired** with the master, the watch can also start a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
-- Option 2 - The [AAPS WearOS app](../WearOS/WearOsSmartwatch.md) can also be built and installed on a compatible smartwatch, connected to the kid's phone but worn by the caregiver. This includes all the functions listed above as well as the ability to bolus insulin directly, without the need to remove the kid's phone from their person.
-- Vaihtoehto 3 – vain näyttö: kello, jota **AAPS** ei tue suoraan (Xiaomi, Amazfit tai komplikaatiota näyttävä Wear OS -kello), voi näyttää glukoosin, IOB:n, COB:n ja loopin tilan kumppanisovelluksen, kuten WatchDrip+:n tai GlucoDataHandlerin, kautta. Tiedot sille lähettää sen **AAPS**- tai **AAPSClient**-puhelimen lisäosa **Ulkoiset kumppanisovellukset**, johon kello on yhdistetty. See [External Companion Apps](#watches-external-companion-apps).
+- Vaihtoehto 1 – Jos __AAPSClient__ on asennettu omaisen puhelimeen, [AAPSClient WearOS -sovelluksen](https://github.com/nightscout/AndroidAPS/releases/) voi asentaa yhteensopivaan älykelloon, joka on yhdistetty omaisen puhelimeen. Kellossa näkyvät nykyinen __verensokeri__, loopin tila ja bolushistoria, ja sillä voi syöttää hiilihydraatteja sekä muuttaa __tilapäisiä tavoitteita__ ja __profiilia__. Jos client on **yhdistetty pariksi** masterin kanssa, kellolla voi myös aloittaa **boluksen**: komento välitetään clientin kautta masterille, joka vahvistaa ja annostelee sen (katso [Master ↔ Client -ohjaus](#client-master-control)).
+- Vaihtoehto 2 – Myös [AAPS WearOS -sovelluksen](../WearOS/WearOsSmartwatch.md) voi rakentaa ja asentaa yhteensopivaan älykelloon, joka on yhdistetty lapsen puhelimeen mutta jota omainen pitää ranteessaan. Tähän kuuluvat kaikki yllä luetellut toiminnot sekä mahdollisuus antaa insuliinibolus suoraan ilman, että lapsen puhelinta tarvitsee ottaa lapselta pois.
+- Vaihtoehto 3 – vain näyttö: kello, jota **AAPS** ei tue suoraan (Xiaomi, Amazfit tai komplikaatiota näyttävä Wear OS -kello), voi näyttää glukoosin, IOB:n, COB:n ja loopin tilan kumppanisovelluksen, kuten WatchDrip+:n tai GlucoDataHandlerin, kautta. Tiedot sille lähettää sen **AAPS**- tai **AAPSClient**-puhelimen lisäosa **Ulkoiset kumppanisovellukset**, johon kello on yhdistetty. Katso [Ulkoiset kumppanisovellukset](#watches-external-companion-apps).
 
-## Things to consider
+## Huomioitavaa
 
-- Consider time gap between master and follower due to time for up and download as well as the fact that __AAPS__ master phone will only upload after loop run.
-- What is your emergency plan for when remote control does not work (_e.g._ network problems or lost Bluetooth connection)? Always consider what will happen with **AAPS** if you suddenly can’t send a new command. **AAPS** overwrites the pump basal, ISF and ICR with the current profile values. Only use temporary profile switches (_i.e._ with a set time duration) if switching to a stronger insulin profile, in case your remote connection is disrupted. Then the pump will revert to the original profile when the time expires.
+- Ota huomioon masterin ja seuraajan välinen viive, joka johtuu tietojen lähettämiseen ja lataamiseen kuluvasta ajasta sekä siitä, että master-__AAPS__-puhelin lähettää tiedot vasta loopin ajon jälkeen.
+- Mikä on varasuunnitelmasi, jos etäohjaus ei toimi (_esim._ verkko-ongelmat tai katkennut Bluetooth-yhteys)? Mieti aina, mitä **AAPS**:lle tapahtuu, jos et yhtäkkiä pysty lähettämään uutta komentoa. **AAPS** korvaa pumpun basaalin, ISF:n ja ICR:n nykyisen profiilin arvoilla. Jos vaihdat vahvempaan insuliiniprofiiliin, käytä vain tilapäisiä profiilin vaihtoja (_eli_ vaihtoja, joilla on asetettu kesto) siltä varalta, että etäyhteys katkeaa. Silloin pumppu palaa alkuperäiseen profiiliin, kun aika päättyy.
