@@ -83,7 +83,7 @@ AAPS naudoja tą patį pagrindinį algoritmą ir tas pačias funkcijas kaip Open
 
 ## Nustatymų optimizavimas ir pakeitimai
 
-Gydytojui, neturinčiam patirties su AAPS ar „pasidaryk pats“ uždaru ciklu, gali būti sunku padėti pacientui optimizuoti nustatymus ar atlikti pakeitimus, kad pagerėtų gydymo rezultatai. We have multiple tools and [guides](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/optimize-your-settings.html) in the community that help patients make small, tested adjustments to improve their settings.
+Gydytojui, neturinčiam patirties su AAPS ar „pasidaryk pats“ uždaru ciklu, gali būti sunku padėti pacientui optimizuoti nustatymus ar atlikti pakeitimus, kad pagerėtų gydymo rezultatai. Turime keletą įrankių ir [vadovų](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/optimize-your-settings.html), kurie padeda pacientams atlikti mažus, patikrintus pakeitimus, kad pagerėtų jų nustatymai.
 
 Svarbiausia užduotis pacientui yra padaryti tik vieną pakeitimą vienu metu ir stebėti jo poveikį 2–3 dienas prieš nusprendžiant pakeisti kitą parametrą. Žinoma, tai netaikoma, jei akivaizdžiai „blogas pritaikymas“ pablogina situaciją. Tokiu atveju jis turėtų nedelsdamas grįžti prie ankstesnio nustatymo. Mes, žmonės, linkę viską pakeisti iškart. Bet jei tai padarysite, tai gali sukelti neoptimalų pakeitimą, kurį sunku sugrąžinti į gerą būklę.
 
@@ -103,5 +103,5 @@ Papildomai rekomenduojama literatūra:
 
 * [Visa AAPS dokumentacija](../index.md)
 * [OpenAPS Reference Design](https://OpenAPS.org/reference-design/) (OpenAPS etaloninis projektas) paaiškina, kaip OpenAPS sukurta užtikrinti saugumą: https://openaps.org/reference-design/
-* The [full OpenAPS documentation](https://openaps.readthedocs.io/en/latest/index.html) 
+* Visa [OpenAPS dokumentacija](https://openaps.readthedocs.io/en/latest/index.html) 
   * Žr. [kaip AAPS paverčia prognozes dozavimo sprendimu](#aaps-screens-how-predictions-become-a-dosing-decision) šioje dokumentacijoje arba [OpenAPS determine-basal dokumentaciją](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html#understanding-the-determine-basal-logic), kur pagrindinis algoritmas aprašytas su visomis techninėmis detalėmis
