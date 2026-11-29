@@ -14,13 +14,13 @@
 :::{tab-item} ויקי
 ### הרצת ה-workflow לבניית APK חתום
 
-1. In your GitHub copy of AndroidAPS, select Actions.
-2. Expand All Workflows.
+1. בעותק GitHub שלכם של AndroidAPS, בחרו Actions.
+2. הרחיבו את All Workflows.
 3. יש לבחור ב-AAPS-CI
 
 ![Actions AAPS-CI](../images/update/CI/GitHubActions1.png)
 
-4. Scroll down and tap Run Workflow.
+4. גללו למטה ולחצו על Run Workflow.
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
@@ -30,14 +30,14 @@
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. You will see the message Workflow run was successfully requested. Refresh your browser page and you will be able to monitor the build progress. When the action completes, the AAPS CI action will show a green tick mark. You have successfully built the updated version of Android APS.
+6. תופיע ההודעה Workflow run was successfully requested. רעננו את הדף בדפדפן ותוכלו לעקוב אחר התקדמות הבנייה. כאשר הפעולה תושלם, פעולת AAPS CI תציג סימן אישור ירוק. בניתם בהצלחה את הגרסה המעודכנת של Android APS.
 
 ![מעקב אחרי ה-workflow](../images/update/CI/GitHubActions4.png)
 
 ### התקנת ה-APK של AAPS
 
 1. יש לפתוח את Google Drive שלכם
-2. Browse into AAPS, select the new version folder and you will find both the phone and Android Wear versions.
+2. היכנסו לתיקיית AAPS ובחרו את תיקיית הגרסה החדשה. תמצאו בה גם את גרסת הטלפון וגם את גרסת Android Wear.
 
 ![המיקום ב-Google Drive](../images/update/CI/GitHubActions5.png)
 :::  
