@@ -108,7 +108,7 @@ Daug žmonių klausė, ar šį būdą galima naudoti su jau aktyviu jutikliu, ir
 
 - *Use service* **on**
 
-- *Use foreground service* **on**
+- *Use foreground service* **įjungta**
 
 - *Timer Duration* **5 minutes**
 
@@ -130,9 +130,9 @@ Daug žmonių klausė, ar šį būdą galima naudoti su jau aktyviu jutikliu, ir
 
 **NFC Scan features**: *laikoma, kad nepaminėti nustatymai yra išjungti.*
 
-- *Use NFC feature*: **on**
+- *Use NFC feature*: **įjungta**
 - *Sensor Age or Expiry*: **on**
-- *Scan when not in xDrip*: **on**
+- *Scan when not in xDrip*: **įjungta**
 - *Use Any-tag optimized reading method*: **off**, bet jei sunku nuskenuoti, išbandykite **on**
 
 ![xDrip NFC nustatymai](../images/minimal00per/xdripNFC.png)
@@ -149,8 +149,8 @@ Daug žmonių klausė, ar šį būdą galima naudoti su jau aktyviu jutikliu, ir
 
 - *Turn Bluetooth on*: **on**
 - *Trust Auto-Connect*: **on**
-- *Use Background Scans*: **on**
-- *Always discover services*: **on**
+- *Use Background Scans*: **įjungta**
+- *Always discover services*: **įjungta**
 
 xDrip galite nustatyti naudodami toliau esantį QR kodą. Jį reikia nuskenuoti (arba įkelti paveikslėlį) xDrip -> Auto Configure.
 
@@ -167,7 +167,7 @@ xDrip galite nustatyti naudodami toliau esantį QR kodą. Jį reikia nuskenuoti 
 Nuskenavę aukščiau esantį QR kodą, jei turite Samsung telefoną (tai naudinga ir daugeliui kinų gamintojų telefonų), nuskenuokite toliau esantį kitą QR kodą, kad pakeistumėte nustatymus ir ryšys būtų patikimesnis:
 
 - *Trust Auto-Connect*: **off**
-- *Use Background Scans*: **off**
+- *Use Background Scans*: **išjungta**
 
 ```{admonition} QR Code
 :class: dropdown
@@ -179,9 +179,9 @@ Nuskenavę aukščiau esantį QR kodą, jei turite Samsung telefoną (tai naudin
 
 **Advanced settings for FSL2** (*neprivaloma, bet naudinga*)
 
-- *show Raw values in Graph*: **on**
+- *show Raw values in Graph*: **įjungta**
 
-- *show Sensor info in Status*: **on**
+- *show Sensor info in Status*: **įjungta**
 
 ![xDrip BT nustatymai](../images/minimal00per/xdripAS.png)
 
@@ -199,7 +199,7 @@ Nuskenavę aukščiau esantį QR kodą, jei turite Samsung telefoną (tai naudin
 
 > **OOP2 konfigūracijos nustatymai**
 
-- *Out of process Libre algorithm*: **OFF**
+- *Out of process Libre algorithm*: **IŠJUNGTA**
 
 (*OOP2 ATVEJU ĮSITIKINKITE, KAD ŠIS NUSTATYMAS **OFF**, KITAIP NEGAUSITE REIKŠMIŲ!*)
 
@@ -282,7 +282,7 @@ Jei naudojate Samsung (ar daugelio kinų gamintojų) telefoną ir kyla problemų
 Jis pakeis xDrip Bluetooth nustatymus į:
 
 - *Trust Auto-Connect*: **off**
-- *Use Background Scans*: **off**
+- *Use Background Scans*: **išjungta**
 
 (minimallooper-step9)=
 
@@ -347,7 +347,7 @@ Ekrane **BT Device** (perbraukite į kairę) galite patikrinti daugiau jutiklio 
 
 &nbsp;
 
-- **3rd party NFC scanning device no longer required** 3rd party NFC scanning devices such as (Miaomiao or Blucon) are no longer needed *(but can still be used)* to collect readings as the sensor alone can deliver them now via Bluetooth. Mažiau įrangos – mažiau gedimų, mažiau įkraunamų įrenginių ir paprastesnė sąranka.
+- **Trečiųjų šalių NFC skenavimo įrenginių nebereikia** Trečiųjų šalių NFC skenavimo įrenginių (pvz., Miaomiao ar Blucon) reikšmėms gauti nebereikia *(bet juos vis dar galima naudoti)*, nes dabar jutiklis pats gali jas siųsti per Bluetooth. Mažiau įrangos – mažiau gedimų, mažiau įkraunamų įrenginių ir paprastesnė sąranka.
 
 &nbsp;
 
@@ -379,7 +379,7 @@ Ekrane **BT Device** (perbraukite į kairę) galite patikrinti daugiau jutiklio 
 
 &nbsp;
 
-- **Trečiųjų šalių NFC skenavimo įrenginius vis dar galima naudoti**. Taip, tai įrašiau prie trūkumų, bet norėjau pabrėžti, kad jei su jutikliu kas nors nepavyksta ir LL perima jo valdymą, visada galite uždėti ant jutiklio NFC skenavimo įrenginį ir gauti reikšmes xDrip. You can also use this device instead of a direct Bluetooth connection if you are more comfortable with a setup consisting of a 3rd party NFC scanning device (Miaomiao, Blucon). Kartais kai kurie telefonai prastai veikia su tiesioginiu jutiklio Bluetooth susiejimu ir duomenų gavimu. Šiuos įrenginius galite naudoti kaip atsarginį variantą arba nuolat – bet kuriuo atveju ši galimybė jums lieka.
+- **Trečiųjų šalių NFC skenavimo įrenginius vis dar galima naudoti**. Taip, tai įrašiau prie trūkumų, bet norėjau pabrėžti, kad jei su jutikliu kas nors nepavyksta ir LL perima jo valdymą, visada galite uždėti ant jutiklio NFC skenavimo įrenginį ir gauti reikšmes xDrip. Jei jums patogiau naudoti sistemą su trečiosios šalies NFC skenavimo įrenginiu (Miaomiao, Blucon), šį įrenginį galite naudoti ir vietoj tiesioginio Bluetooth ryšio. Kartais kai kurie telefonai prastai veikia su tiesioginiu jutiklio Bluetooth susiejimu ir duomenų gavimu. Šiuos įrenginius galite naudoti kaip atsarginį variantą arba nuolat – bet kuriuo atveju ši galimybė jums lieka.
 - Jei **FSL Reader** ketinate naudoti kaip NFC skenavimo įrenginį reikšmėms gauti, FSL2 jutiklį PRIVALOTE paleisti **PAČIU PIRMUOJU NFC skenavimu**, kad jutiklis būtų įšildytas **PIRMIAUSIA SKAITYTUVU**.
 
 &nbsp;
