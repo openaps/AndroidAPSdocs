@@ -40,9 +40,9 @@ Oficiálna aplikácia Dexcom zostáva pripojená k senzoru. xDrip číta hodnoty
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** nepovažuje xDrip v režime Companion App za [dôveryhodný zdroj údajov glykémie](#GettingStarted-TrustedBGSource): SMB nie sú povolené vždy.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+Ak chcete čítať notifikácie aplikácie Dexcom bez xDrip ako dôveryhodný zdroj údajov, použite [Čítačku notifikácií](#DexcomG7-notification-reader).
 ```
 
 ### Čítanie notifikácií aplikácie Dexcom
@@ -106,49 +106,49 @@ Vyžaduje sa verzia 9.0+
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. Čítačka notifikácií (G7, ONE+ a Stelo)
 
-Oficiálna aplikácia Dexcom zostáva pripojená k senzoru. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+Oficiálna aplikácia Dexcom zostáva pripojená k senzoru. **AAPS** číta hodnotu glykémie priamo z notifikácie aplikácie Dexcom, bez akejkoľvek inej aplikácie medzi nimi.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Hodnoty z aplikácií Dexcom G7, ONE+ a Stelo sú [dôveryhodný zdroj údajov glykémie](#GettingStarted-TrustedBGSource): SMB môžu byť povolené vždy.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+V porovnaní s ostatnými spôsobmi na tejto stránke má Čítačka notifikácií obmedzenia:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **Žiadna šípka trendu** a **žiadne dopĺňanie chýbajúcich dát (backfill)**: hodnoty, ktoré prišli, keď bol telefón vypnutý alebo mimo dosahu, sa stratia.
+- Každá hodnota dostane čas, keď sa objavila notifikácia, nie presný čas merania senzora.
+- Čítajú sa iba hodnoty medzi 40 a 405 mg/dl (2,2 a 22,5 mmol/l). „LOW“ a „HIGH“ sa nečítajú.
+- Stelo poskytuje hodnotu každých 15 minút.
 
-### Set up the Dexcom app
+### Nastavenie aplikácie Dexcom
 
 - Aplikáciu Dexcom nechajte nainštalovanú a pripojenú k senzoru.
-- Make sure the Dexcom app shows the current glucose value in its notification. Jej notifikácie musia zostať viditeľné: nestíšte ich ani ich neskrývajte.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- Uistite sa, že aplikácia Dexcom zobrazuje vo svojej notifikácii aktuálnu hodnotu glykémie. Jej notifikácie musia zostať viditeľné: nestíšte ich ani ich neskrývajte.
+- V aplikácii Dexcom používajte rovnaké jednotky glykémie (mg/dl alebo mmol/l) ako v **AAPS**. Inak **AAPS** nedokáže hodnotu prečítať.
 
 ### Konfigurácia v AAPS
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- Vyberte **Čítačka notifikácií** v [**Konfigurácia → Zdroj glykémie**](#Config-Builder-bg-source) a potvrďte prepnutie.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![Zdroj glykémie: vybraná Čítačka notifikácií](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- Po návrate na hlavnú obrazovku **AAPS** zobrazí **Požadované povolenia**. Vedľa **Prístup k notifikáciám** ťuknite na **Povoliť**.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![Požadované povolenia: Prístup k notifikáciám](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android otvorí svoj zoznam prístupu k upozorneniam (jeho názov závisí od verzie Androidu, napríklad *Notification read, reply & control*). Vyberte **AAPS**, zapnite **Povoliť prístup k upozorneniam** (Allow notification access) a potvrďte tlačidlom **Povoliť** (Allow).
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android žiada o povolenie prístupu k upozorneniam pre AAPS](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android upozorní, že **AAPS** by mohol čítať všetky vaše notifikácie. **AAPS** číta iba notifikácie podporovaných aplikácií CGM a všetky ostatné ignoruje.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![Prístup k upozorneniam povolený pre AAPS](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Potom sa vráťte na obrazovku prístupu k upozorneniam a povoľte ho.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- Ak je **Povoliť prístup k upozorneniam** sivé (*Ovládané obmedzeným nastavením* – Controlled by Restricted Setting), Android ho blokuje, pretože **AAPS** nebol nainštalovaný z Obchodu Play. Otvorte informácie o aplikácii **AAPS** (dlho podržte ikonu **AAPS** > **Informácie o aplikácii**), ťuknite na ponuku s tromi bodkami vpravo hore a vyberte **Povoliť obmedzené nastavenia** (Allow restricted settings). Potom sa vráťte na obrazovku prístupu k upozorneniam a povoľte ho.
+- Hodnoty sa v **AAPS** objavia, keď aplikácia Dexcom zobrazí novú hodnotu.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Ak notifikácia aplikácie Dexcom zobrazuje viac ako jedno číslo glykémie alebo žiadne, **AAPS** túto notifikáciu preskočí.
 ```
