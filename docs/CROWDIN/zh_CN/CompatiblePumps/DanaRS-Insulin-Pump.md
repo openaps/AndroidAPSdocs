@@ -1,76 +1,76 @@
-# DanaRS, Dana-i and Dana-i2
+# DanaRS、Dana-i 和 Dana-i2
 
-*These instructions are for configuring the app and your pump if you have a DanaRS from 2017 onwards, a Dana-i or a Dana-i2. 若使用初代DanaR泵体，请参阅[DanaR胰岛素泵](./DanaR-Insulin-Pump.md)章节。*
+*如果您使用的是 2017 年以后的 DanaRS、Dana-i 或 Dana-i2，本说明介绍如何设置 App 和您的泵。若使用初代DanaR泵体，请参阅[DanaR胰岛素泵](./DanaR-Insulin-Pump.md)章节。*
 
-**Dana-i2 can be used from AAPS version 4.0 onwards.** It uses the same **Dana-i/RS** driver as the Dana-i.
+**Dana-i2 从 AAPS 4.0 版本开始可以使用。**它使用与 Dana-i 相同的 **Dana-i/RS** 驱动程序。
 
-* In DanaRS/i/i2 pump "BASAL A" is used by the app. Existing data gets overwritten.
+* 在 DanaRS/i/i2 泵中，App 使用 "BASAL A"。已有的数据会被覆盖。
 
-    {contents} Table of contents
+    {contents} 目录
     :depth: 1
     :local: true
 
 ## AAPS支持的胰岛素泵功能
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* DST and timezone changes must be handled manually (see [Timezone traveling](#timezone-traveling-danarv2-danars)).
+* 通过手机自带的蓝牙与 **AAPS** 通讯，不需要额外的通讯设备。
+* 夏令时和时区变化必须手动处理（请参阅[时区旅行](#timezone-traveling-danarv2-danars)）。
 
 (DanaRS-Insulin-Pump-pairing-pump)=
 
 ## 配对泵
 
-* Open the **menu** (☰) in the top-left corner of the **AAPS** main screen and select **Configuration**.
-* Tap **Pump** and select **Dana-i/RS**.
+* 打开 **AAPS** 主界面左上角的**菜单**（☰），然后选择**配置**。
+* 点击**胰岛素泵**，然后选择 **Dana-i/RS**。
     
-    ![Configuration > Pump with the Dana-i/RS plugin](../images/v4/Configuration/configuration_pump_list_2.png)
+    ![配置 > 胰岛素泵，带 Dana-i/RS 插件](../images/v4/Configuration/configuration_pump_list_2.png)
     
-    Once it is selected, the **Dana-i/RS** card shows two buttons, **Settings** and **Open plugin**:
+    选择后，**Dana-i/RS** 卡片显示两个按钮：**设置**和**打开插件**：
     
-    ![The Dana-i/RS plugin selected in Configuration > Pump](../images/v4/Pumps/dana_i_rs_enabled.png)
+    ![在配置 > 胰岛素泵中选择的 Dana-i/RS 插件](../images/v4/Pumps/dana_i_rs_enabled.png)
     
-    **Settings** opens the settings of the Dana-i/RS driver:
+    **设置**打开 Dana-i/RS 驱动程序的设置：
     
-    ![Dana-i/RS driver settings](../images/v4/Pumps/dana_i_rs_settings.png)
+    ![Dana-i/RS 驱动程序设置](../images/v4/Pumps/dana_i_rs_settings.png)
     
-    **Open plugin** (or **Manage** > **Pump**) opens the Dana-i/RS pump screen. Before a pump is paired it looks like this:
+    **打开插件**（或**管理** > **胰岛素泵**）打开 Dana-i/RS 泵界面。配对泵之前，它看起来是这样的：
     
-    ![Dana-i/RS pump screen before pairing](../images/v4/Pumps/dana_i_rs_pump_screen.png)
+    ![配对前的 Dana-i/RS 泵界面](../images/v4/Pumps/dana_i_rs_pump_screen.png)
 
-* On the pump screen, tap **Pairing**. **AAPS** scans for nearby pumps.
+* 在泵界面上，点击**配对**。 **AAPS** 会扫描附近的泵。
 
-* Tap the entry for your pump in the list. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* 在列表中点击您的泵对应的条目。如果您的手机中仍有与这个泵的旧蓝牙配对（例如泵在泵本身上被取消配对之后，或与另一部手机配对过），**AAPS** 会先删除它，然后开始新的配对。您不需要在 Android 蓝牙设置中删除该泵。
     
-    ![The Pairing screen listing a Dana pump found by the scan](../images/DanaRS_i_Pairing.png)
+    ![配对界面，列出扫描找到的 Dana 泵](../images/DanaRS_i_Pairing.png)
 
-* **You have to confirm the pairing on the pump!** This works the same way as other Bluetooth pairings you may know (for example, smartphone and car audio).
+* **您必须在泵上确认配对！**这与您可能熟悉的其他蓝牙配对方式相同（例如智能手机和汽车音响）。
     
     ![Dana RS confirmation pairing](../images/DanaRS_Pairing.png)
 
 * 根据泵体型号及固件版本执行配对流程：
     
-    * For DanaRS v1, **AAPS** asks for the **Pump password (v1 only)**. Enter your pump password (see [Default password](#DanaRS-Insulin-Pump-default-password)).
-    * For DanaRS v3, **AAPS** asks you to press OK on the pump and type the 2 sequences of numbers and letters shown on the pump. Keep the pump display on by pressing the minus button until you have finished. Then tap **Done**.
-    * For Dana-i and Dana-i2, the standard Android pairing dialog appears. Enter the 6-digit number shown on the pump.
+    * 对于 DanaRS v1，**AAPS** 会要求输入**泵密码 (仅v1)**。请输入您的泵密码（请参阅[默认密码](#DanaRS-Insulin-Pump-default-password)）。
+    * 对于 DanaRS v3，**AAPS** 会要求您在泵上按 OK，并输入泵上显示的 2 组数字和字母。在完成之前，请按减号键使泵的屏幕保持亮着。然后点击**完成**。
+    * 对于 Dana-i 和 Dana-i2，会出现标准的 Android 配对对话框。请输入泵上显示的 6 位数字。
 
-* When **Pairing successful!** is shown, tap **Done**.
+* 显示**配对成功！**后，点击**完成**。
     
-    ![Pairing successful!](../images/v4/Pumps/dana_i_rs_pairing_success.png)
+    ![配对成功！](../images/v4/Pumps/dana_i_rs_pairing_success.png)
     
-    You are back on the pump screen, which now shows your pump's status.
+    您会回到泵界面，现在它显示您的泵的状态。
     
-    ![Dana-i/RS pump screen after pairing](../images/v4/Pumps/dana_i_rs_pump_screen_paired.png)
+    ![配对后的 Dana-i/RS 泵界面](../images/v4/Pumps/dana_i_rs_pump_screen_paired.png)
 
-* In **Settings**, select **Bolus speed** to change the default bolus speed (12 s/U, 30 s/U or 60 s/U).
+* 在**设置**中，选择**大剂量输注速度**可以更改默认的大剂量输注速度（12 s/U、30 s/U 或 60 s/U）。
 
 * 通过医生菜单将泵体基础率步进值设为0.01单位/小时（详见泵体使用手册）。
-* Set bolus step on pump to 0.05 U using Doctors menu (see pump user guide). **AAPS** reads the basal and bolus steps from the pump and uses them for every bolus, so a bolus always matches the step set on the pump. The pump screen shows them in the **Basal/Bolus step** row.
+* 通过医生菜单（Doctors menu）将泵上的大剂量步进设为 0.05 U（请参阅泵的用户手册）。 **AAPS** 从泵中读取基础率和大剂量步进，并在每次输注大剂量时使用它们，所以大剂量总是与泵上设置的步进一致。泵界面在**基础率/大剂量步进**一行中显示它们。
 * 在泵上启用扩展大剂量
 
-### Options shown only for some models
+### 只在部分型号上显示的选项
 
-* **Auto lock**: on a Dana-i2, the **User options** screen (on the pump screen, **Manage** > **Pump**) has an **Auto lock** switch for the pump's auto lock setting. Press **Save options to pump** after changing it.
-* **Easy mode**: on pump models that have an easy menu mode, the pump screen shows an **Easy mode** row with **On** or **Off**.
-* If a Dana-i2 refuses a bolus, **AAPS** shows the reason, for example *Pump is not primed*, *Not enough insulin in the reservoir* or *Easy sleep mode is on in the pump*.
+* **自动锁定**：在 Dana-i2 上，**用户选项**界面（在泵界面上，**管理** > **胰岛素泵**）有一个用于泵自动锁定设置的**自动锁定**开关。更改后请按**保存选项到泵上**。
+* **简单模式**：在有简易菜单模式的泵型号上，泵界面会显示一行**简单模式**，值为**开启**或**关闭**。
+* 如果 Dana-i2 拒绝大剂量，**AAPS** 会显示原因，例如*泵未预充*、*储药器中胰岛素不足*或*泵上的简易睡眠模式已开启*。
 
 (DanaRS-Insulin-Pump-default-password)=
 
@@ -80,7 +80,7 @@
 * DanaRS固件v3及Dana-i的默认密码采用生产日期MMDD格式（例如'0124'表示1月24日生产）。
     
     * 从主菜单选择查看功能，然后打开子菜单中的运输信息
-    * Number 3 is manufacturing date. 
+    * 第 3 项是生产日期。 
     * v3/i版本中该密码仅用于锁定泵体菜单。该密码不用于通讯交互，也无需在AAPS中输入。
 
 (DanaRS-Insulin-Pump-change-password-on-pump)=
@@ -133,9 +133,9 @@
 ![Alarm insulin delivery](../images/DanaRS_Error_bolus.png)
 
 * 多数情况下仅为通讯故障，实际胰岛素输注剂量仍准确。
-* Check in the pump history that the correct bolus was given. You can do this on the pump itself, or in **AAPS** on the pump screen (**Manage** > **Pump**) > **Pump history** > **Boluses**.
-* Delete the error entry in [treatments](#screens-bolus-carbs) if you wish.
-* The real amount is read and recorded at the next connection. To force this, tap **Refresh** on the pump screen, or just wait for the next connection.
+* 请在泵历史记录中检查是否输注了正确的大剂量。您可以在泵上检查，也可以在 **AAPS** 的泵界面上（**管理** > **胰岛素泵**）> **泵历史记录** > **大剂量**中检查。
+* 如果您愿意，可以在[治疗](#screens-bolus-carbs)中删除错误条目。
+* 实际的量会在下次连接时读取并记录。要强制执行，请在泵界面上点击**刷新**，或者等待下次连接。
 
 ## 手机更换特别注意事项
 
@@ -147,25 +147,25 @@
 ### DanaRS v1
 
 * **手动配对**Dana RS与新手机
-* If you tick **Also replace pump settings** when importing, the pump connection settings are imported too and AAPS on your new phone will already "know" the pump and therefore not start a Bluetooth scan. 因此必须手动完成新手机与泵体的配对。
+* 如果您在导入时勾选**同时替换泵设置**，泵连接设置也会被导入，新手机上的 AAPS 就已经“认识”这个泵，因此不会开始蓝牙扫描。因此必须手动完成新手机与泵体的配对。
 * 在新手机上安装AAPS。
 * 在新手机上[导入设置](../Maintenance/ExportImportSettings.md)
 
-### DanaRS v3, Dana-i, Dana-i2
+### DanaRS v3、Dana-i、Dana-i2
 
 * Start pairing procedure as described [above](#DanaRS-Insulin-Pump-pairing-pump).
-* Sometimes you may need to clear the pairing information in **AAPS** first. On the pump screen (**Manage** > **Pump**), tap **Unpair** and confirm **Reset pairing information?**. Then tap **Pairing** again.
+* 有时您可能需要先在 **AAPS** 中清除配对信息。在泵界面上（**管理** > **胰岛素泵**），点击**取消配对**并确认**重置配对信息？**。然后再次点击**配对**。
 
-## Timezone traveling with DanaRS, Dana-i and Dana-i2 pumps
+## 使用 DanaRS、Dana-i 和 Dana-i2 泵时的时区旅行
 
 跨时区操作说明请参阅[泵体时区切换](#timezone-traveling-danarv2-danars)章节。
 
 ## 获取帮助途径
 
-Development of the DanaRS/Dana-i/Dana-i2 driver is done by the community on a **volunteer** basis. Before requesting help, please:
+DanaRS/Dana-i/Dana-i2 驱动程序由社区**志愿**开发。在寻求帮助之前，请：
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **阅读**本文档的相关章节，确认该功能应该如何工作。
+2. 在 [Discord](https://discord.gg/4fQUWHZ4Mw) 的 *#AAPS* 频道或其他[社区频道](../GettingHelp/WhereCanIGetHelp.md)中**提问**。
+3. **报告问题**：先搜索[现有问题](https://github.com/nightscout/AndroidAPS/issues)；如果您的问题不在其中，请创建一个[新问题](https://github.com/nightscout/AndroidAPS/issues)，并附上您的[日志文件](../GettingHelp/AccessingLogFiles.md)。
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+寻求帮助时，请提供您的手机品牌和型号、Android 版本、**AAPS** 版本，以及用简单英文写的问题描述（有什么变化，上次正常工作是什么时候）。
