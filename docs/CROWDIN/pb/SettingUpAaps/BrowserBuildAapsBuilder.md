@@ -153,7 +153,7 @@ Este passo cria a sua própria cópia privada do AAPS Builder na sua conta GitHu
 ```
 
 ```{tip}
-O GitHub diz **my-aaps already exists in this account**? Você já tem o seu repositório: feche a aba do GitHub e continue com a página de configuração. Se a sua chave já estiver nele, continue com o [passo 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+O GitHub diz **my-aaps already exists in this account**? Você já tem o seu repositório: feche a aba do GitHub e continue com a página de configuração. Se a sua chave já estiver nele, continue com o [passo 4](#aaps-builder-step4). Veja a [resolução de problemas](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
@@ -372,7 +372,7 @@ A primeira linha do arquivo mostra a versão dele.
 
 ## Resolução de problemas
 
-Something went wrong? Veja [Resolução de problemas do AAPS Builder](#aaps-builder-troubleshooting).
+Algo deu errado? Veja [Resolução de problemas do AAPS Builder](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:
