@@ -1,222 +1,222 @@
-# How to edit the docs
+# כיצד לערוך את התיעוד
 
-**This description is just for editing the English documentation. All new information must be added in English first. If you want to translate to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidapsdocs).**
+**תיאור זה מיועד רק לעריכת התיעוד באנגלית. יש להוסיף כל מידע חדש תחילה באנגלית. אם ברצונכם לתרגם לשפות אחרות (תודה), השתמשו ב-[crowdin](https://crowdin.com/project/androidapsdocs).**
 
 לקבלת עצות והכוונות כיצד לעצב טקסט (כותרת, מודגש...) ולהגדיר קישורים, עיינו ב-["תחביר קוד"](#edit-the-docs-code-syntax) בדף זה.
 
 ## General
 
-For any questions, feedback or new ideas you can contact the documentation team via [discord](https://discord.gg/4fQUWHZ4Mw).
+לשאלות, משוב או רעיונות חדשים, תוכלו לפנות לצוות התיעוד דרך [Discord](https://discord.gg/4fQUWHZ4Mw).
 
-At some point it will be suggested that you make a pull request (PR), which is how your changes in the documentation are actually put onto the AAPS webpages, which are stored in GitHub. It's actually not too hard to do a PR and it is a great way to contribute. You are reading this documentation right now because people like you made PRs. Don't worry about making a mistake or somehow editing the wrong documents. Your changes are reviewed before they are merged into the "formal" AAPS documentation repository. You can't mess up the originals through any accidents in the process. The general process is:
+בשלב מסוים יציעו לכם ליצור בקשת משיכה (PR). כך השינויים שלכם בתיעוד מועלים בפועל לדפי האתר של AAPS, המאוחסנים ב-GitHub. יצירת PR אינה קשה כל כך, וזו דרך מצוינת לתרום. אתם קוראים את התיעוד הזה כעת מפני שאנשים כמוכם יצרו PR. אל תחששו לטעות או לערוך בטעות את המסמכים הלא נכונים. השינויים שלכם נבדקים לפני מיזוגם למאגר התיעוד ״הרשמי״ של AAPS. אינכם יכולים לפגוע במקור עקב טעות במהלך התהליך. The general process is:
 
-- Make edits and improvements to code or documentation by editing the existing content.
-- Double-check that your edits look good to you.
-- Make a few notes of what's changed so people may understand the edits.
-- Create a pull request, which asks the administrators to use your changes.
-- They will do a review and either (1)merge your changes, (2)comment back to you about your changes, or (3)start a new document with your changes.
+- ערכו ושפרו קוד או תיעוד באמצעות עריכת התוכן הקיים.
+- בדקו שוב שהעריכות נראות כפי שרציתם.
+- כתבו כמה הערות על השינויים כדי שאחרים יוכלו להבין אותם.
+- צרו בקשת משיכה המבקשת מהמנהלים להשתמש בשינויים שלכם.
+- הם יבדקו אותם ואז (1) ימזגו את השינויים, (2) יגיבו לכם על השינויים או (3) ייצרו מסמך חדש עם השינויים שלכם.
 
-(Side note: If you are a visual learner, there is a YouTube video [here](https://youtu.be/4b6tsL0_kzg) showing the PR workflow.)
+(הערת צד: אם אתם לומדים באופן חזותי, יש [כאן](https://youtu.be/4b6tsL0_kzg) סרטון YouTube המציג את תהליך העבודה עם PR.)
 
-For our example we are going to make an edit to AndroidAPSdocs. This can be done on any Windows PC, Mac, etc. (any computer with Internet access).
+בדוגמה שלנו נערוך שינוי ב-AndroidAPSdocs. ניתן לעשות זאת בכל מחשב Windows,‏ Mac וכדומה. (any computer with Internet access).
 
-1. Go to <https://github.com/openaps/AndroidAPSdocs> and hit Fork in the upper right to make your own copy of the repository.
+1. עברו אל <https://github.com/openaps/AndroidAPSdocs> ולחצו על Fork בפינה הימנית העליונה כדי ליצור עותק משלכם של המאגר.
 
-![Fork repo](../images/docs_pr_fork_repository.png)
+![יצירת Fork למאגר](../images/docs_pr_fork_repository.png)
 
-2. Go to any page and navigate to the page you want to edit. You can click on the "Edit in GitHub" link in the upper right corner. This is only possible for English pages. 
+2. עברו לדף כלשהו ונווטו לדף שברצונכם לערוך. ניתן ללחוץ על הקישור "Edit in GitHub" בפינה הימנית העליונה. אפשרות זו זמינה רק לדפים באנגלית. 
 
-![edit doc](../images/docs_pr_edit_on_github.png)
+![עריכת מסמך](../images/docs_pr_edit_on_github.png)
 
-Or click the pencil icon that appears in the top bar of the page contents to be edited. You will need to be already logged into your Github account to do this (if you don't have one, they are straightforward to set up).
+או לחצו על סמל העיפרון שמופיע בסרגל העליון של תוכן הדף שברצונכם לערוך. כדי לעשות זאת, עליכם להיות מחוברים לחשבון GitHub שלכם (אם אין לכם חשבון, קל ליצור אותו).
 
 ![RTD io](../images/docs_pr_pencil_icon.png)
 
-3. One or the other of the options in Step 2 will create a new branch in YOUR repository where your edits will be saved. Make your edits to the file.
+3. כל אחת מהאפשרויות בשלב 2 תיצור ענף חדש במאגר שלכם, שבו יישמרו העריכות. ערכו את הקובץ.
 
-We are using markdown for the docs pages. לקבצים יש הסיומת ".md". מפרט Markdown אינו קבוע, וכרגע אנו משתמשים ב-myst_parser עבור קובצי ה-Markdown שלנו. הקפידו להשתמש בתחביר הנכון, כפי ש[מתואר להלן](#edit-the-docs-code-syntax).
+אנו משתמשים ב-Markdown לדפי התיעוד. לקבצים יש הסיומת ".md". מפרט Markdown אינו קבוע, וכרגע אנו משתמשים ב-myst_parser עבור קובצי ה-Markdown שלנו. הקפידו להשתמש בתחביר הנכון, כפי ש[מתואר להלן](#edit-the-docs-code-syntax).
 
-![Edit branch](../images/docs_pr_edit_file.png)
+![עריכת ענף](../images/docs_pr_edit_file.png)
 
-4. You have been working in the "<>Edit file" tab. בחרו בלשונית "Preview changes" כדי להביט שוב ולוודא שכל מה ששיניתם נראה כפי שהתכוונתם (בדקו שאין שגיאות הקלדה). If you see a needed improvement, go back to the edit tab to make more improvements. 
+4. עד כה עבדתם בלשונית "<>Edit file". בחרו בלשונית "Preview changes" כדי להביט שוב ולוודא שכל מה ששיניתם נראה כפי שהתכוונתם (בדקו שאין שגיאות הקלדה). אם אתם רואים צורך בשיפור, חזרו ללשונית העריכה ובצעו שיפורים נוספים. 
 
-![preview mode](../images/docs_pr_preview_changes.png)
+![מצב תצוגה מקדימה](../images/docs_pr_preview_changes.png)
 
-5. When you have finished your edits, scroll to the bottom of the page. In the box at the bottom, provide your comments in the text field that reads, "Add an optional extended description...". The default title has the file name. Try to include a sentence explaining the **reason** for the change. Relating the reason helps reviewers understand what you are attempting to do with the PR.
+5. לאחר שסיימתם לערוך, גללו לתחתית הדף. בתיבה שבתחתית, כתבו את ההערות שלכם בשדה הטקסט שמציג "Add an optional extended description...". כותרת ברירת המחדל מכילה את שם הקובץ. נסו לכלול משפט שמסביר את **הסיבה** לשינוי. הסבר הסיבה עוזר לסוקרים להבין מה אתם מנסים לעשות באמצעות ה-PR.
 
-![commit comments](../images/docs_pr_commit_description.png)
+![הערות commit](../images/docs_pr_commit_description.png)
 
-6. Click the green "Propose file changes" or "Commit changes" button. In the page that appears click "Create Pull Request" and again in the next page click "Create Pull Request".
+6. לחצו על הלחצן הירוק "Propose file changes" או "Commit changes". בדף שמופיע, לחצו על "Create Pull Request", וגם בדף הבא לחצו על "Create Pull Request".
 
-![create pull request](../images/docs_pr_create_pull_request.png)
+![יצירת בקשת משיכה](../images/docs_pr_create_pull_request.png)
 
-7. That completes the opening of a pull request, PR. GitHub assigns the PR a number, located after the title and a hash mark. Return to this page to check for feedback (or, if you have GitHub notifications emailed to you, you will get emails notifying you of any activity on the PR). The edit will now be in a list of PR's that the team will review and potentially give feedback on before committing to the main documentation for AAPS! If you want to check on the progress of the PR, you can click on the bell logo in the upper right corner of your GitHub account and see all your PRs.
+7. כך הושלמה פתיחת בקשת משיכה, PR. GitHub מקצה ל-PR מספר, המופיע לאחר הכותרת וסימן סולמית. חזרו לדף זה כדי לבדוק משוב (או, אם אתם מקבלים התראות GitHub בדוא״ל, תקבלו הודעות על כל פעילות ב-PR). העריכה תופיע כעת ברשימת בקשות PR שהצוות יבדוק ואולי ייתן עליהן משוב לפני הוספתן לתיעוד הראשי של AAPS! אם ברצונכם לבדוק את התקדמות ה-PR, תוכלו ללחוץ על סמל הפעמון בפינה הימנית העליונה של חשבון GitHub ולראות את כל בקשות ה-PR שלכם.
 
-![PR tracking](../images/docs_pr_tracking.png)
+![מעקב PR](../images/docs_pr_tracking.png)
 
-PS: Your fork and branch will still be sitting on your own personal GitHub account. לאחר שתקבלו הודעה שה-PR מוזג, תוכלו למחוק את הענף אם סיימתם לעבוד בו (אזור ההתראות של שלב 7 יספק קישור למחיקת הענף לאחר הסגירה או המיזוג). For future edits, if you follow this procedure the edits will always start with an updated version of the AndroidAPSdocs repositories. אם תבחרו בשיטה אחרת לפתיחת PR (למשל, עריכה שמתחילה מענף master במאגר ה-Fork שלכם), תצטרכו לוודא שהמאגר מעודכן באמצעות ביצוע "compare" תחילה ומיזוג כל העדכונים שנעשו מאז העדכון האחרון של ה-Fork. Since people tend to forget to update their repos, we recommend using the PR process outlined above until you get familiar with performing "compares".
+נ״ב: ה-Fork והענף שלכם יישארו בחשבון GitHub האישי שלכם. לאחר שתקבלו הודעה שה-PR מוזג, תוכלו למחוק את הענף אם סיימתם לעבוד בו (אזור ההתראות של שלב 7 יספק קישור למחיקת הענף לאחר הסגירה או המיזוג). בעריכות עתידיות, אם תפעלו לפי נוהל זה, העריכות יתחילו תמיד מגרסה מעודכנת של מאגרי AndroidAPSdocs. אם תבחרו בשיטה אחרת לפתיחת PR (למשל, עריכה שמתחילה מענף master במאגר ה-Fork שלכם), תצטרכו לוודא שהמאגר מעודכן באמצעות ביצוע "compare" תחילה ומיזוג כל העדכונים שנעשו מאז העדכון האחרון של ה-Fork. מכיוון שאנשים נוטים לשכוח לעדכן את המאגרים שלהם, אנו ממליצים להשתמש בתהליך ה-PR המתואר לעיל עד שתכירו את ביצוע ההשוואות ("compares").
 
 (edit-the-docs-code-syntax)=
 
-## Code syntax
+## תחביר קוד
 
-We are using markdown for the documentation pages. The files have got the suffix ".md".
+אנו משתמשים ב-Markdown לדפי התיעוד. לקבצים יש סיומת ".md".
 
-Markdown is a very simple text formatting language which separates text content from text formatting.
+Markdown היא שפה פשוטה מאוד לעיצוב טקסט, המפרידה בין תוכן הטקסט לעיצובו.
 
-The writer only e.g. marks a headline as level 1 headline and the markdown processor generates the necessary HTML code during processing to render the heading in HTML.
+הכותבים רק מסמנים, למשל, כותרת ככותרת ברמה 1, ומעבד ה-Markdown יוצר במהלך העיבוד את קוד ה-HTML הנדרש להצגת הכותרת ב-HTML.
 
-The idea behind this is that
+הרעיון מאחורי זה הוא ש
 
-- the writer should think about the text and not the formatting first,
+- הכותבים צריכים לחשוב תחילה על הטקסט ולא על העיצוב,
 - טקסט Markdown ניתן להעברה בין כלי Markdown שונים, במקום כלים קנייניים כגון Microsoft Word, וכן
-- you can generate several output formats from one markdown file.
+- ניתן ליצור כמה פורמטי פלט מקובץ Markdown אחד.
 
-Markdown is not a 100% fixed standard and we try to stay as near as possible to the standard, to
+Markdown אינו תקן קבוע ב-100%, ואנו מנסים להישאר קרובים ככל האפשר לתקן כדי
 
-- stay flexible to change markdown tools as needed or forced in the further innovation of markdown tools and markdown SaaS services and
-- enable us to use translation services to translate the English language in a target language like French or German. They can work on markdown but not complex formatting codes, because they can't separate content from layout, which might be fatal.
+- לשמור על גמישות להחלפת כלי Markdown לפי הצורך או עקב התפתחויות עתידיות בכלי Markdown ובשירותי Markdown SaaS, וכן
+- לאפשר לנו להשתמש בשירותי תרגום לתרגום האנגלית לשפת יעד כגון צרפתית או גרמנית. הם יכולים לעבוד עם Markdown אך לא עם קודי עיצוב מורכבים, מכיוון שאינם יכולים להפריד בין התוכן לפריסה, דבר שעלול להיות הרסני.
 
-### Headlines
+### כותרות
 
-- Headline 1: `# headline`
-- Headline 2: `## headline`
-- Headline 3: `### headline`
-- Headline 4: `#### headline`
+- כותרת 1: `# headline`
+- כותרת 2: `## headline`
+- כותרת 3: `### headline`
+- כותרת 4: `#### headline`
 
-We try to avoid further levels of headlines.
+אנו מנסים להימנע מרמות כותרת נוספות.
 
 ### Text format
 
-- **bold**: `**text**`
-- *italic*: `*text*`
-- ***bold italic***: `***text***`
+- **מודגש**: `**text**`
+- *נטוי*: `*text*`
+- ***מודגש ונטוי***: `***text***`
 
-### Ordered list
+### רשימה ממוספרת
 
-    1. first
-    1. second
-    1. third
+    1. ראשון
+    1. שני
+    1. שלישי
     
 
-1. first
-2. second
-3. third
+1. ראשון
+2. שני
+3. שלישי
 
-### Unordered list
+### רשימה לא ממוספרת
 
-    - one element
-    - another element
-    - and another element
+    - פריט אחד
+    - פריט נוסף
+    - ועוד פריט
     
 
-- one element
-- another element
-- and another element
+- פריט אחד
+- פריט נוסף
+- ועוד פריט
 
-### Multi level list
+### רשימה מרובת רמות
 
-You can insert lists in lists by indenting the next level with 4 more spaces to the right than the one before.
+ניתן לשלב רשימות בתוך רשימות באמצעות הזחת הרמה הבאה 4 רווחים נוספים ימינה ביחס לרמה הקודמת.
 
-    1. first
-    1. second
-    1. third
-      1. one element
-      1. another element
-      1. and another element
-    1. four
-    1. five
-    1. six
+    1. ראשון
+    1. שני
+    1. שלישי
+      1. פריט אחד
+      1. פריט נוסף
+      1. ועוד פריט
+    1. רביעי
+    1. חמישי
+    1. שישי
     
 
-1. first
-2. second
-3. third 
-    1. one element
-    2. another element
-    3. and another element
-4. four
-5. five
-6. six
+1. ראשון
+2. שני
+3. שלישי 
+    1. פריט אחד
+    2. פריט נוסף
+    3. ועוד פריט
+4. רביעי
+5. חמישי
+6. שישי
 
-### Images
+### תמונות
 
-To include images you use this markdown syntax.
+להוספת תמונות, השתמשו בתחביר Markdown הזה.
 
-- images: `![alt text](../images/file.png)`
+- תמונות: `![alt text](../images/file.png)`
 
-The type of image should be PNG or JPEG.
+סוג התמונה צריך להיות PNG או JPEG.
 
-שמות התמונות צריכים לעמוד באחד מכללי השמות הבאים. בדוגמה משתמשים בסיומת png. In case you use JPEG please use jpeg as a suffix instead.
+שמות התמונות צריכים לעמוד באחד מכללי השמות הבאים. בדוגמה משתמשים בסיומת png. אם אתם משתמשים ב-JPEG, השתמשו במקום זאת ב-jpeg כסיומת.
 
-- `filename-image-xx.png` where xx is a unique double digit number for the images in this file.
+- `filename-image-xx.png` כאשר xx הוא מספר ייחודי בן שתי ספרות לתמונות בקובץ זה.
 - `filename-image-xx.png` כאשר xx הוא שם בעל משמעות, שבוחרים כותבי קובץ ה-md.
 
-Images are located in the images folder for the english language and propagated to the other languages automatically by Crowdin. You have nothing to do for this!
+התמונות נמצאות בתיקיית התמונות של האנגלית, ומועברות לשפות האחרות אוטומטית על ידי Crowdin. אינכם צריכים לעשות דבר לשם כך!
 
-We are not translating images at the moment: images should contain the **minimum possible text** to allow accessibility to non-English readers.
+כרגע איננו מתרגמים תמונות: תמונות צריכות להכיל **כמה שפחות טקסט** כדי להיות נגישות לקוראים שאינם דוברי אנגלית.
 
-(make-a-PR-image-size)= Use a reasonable size for the images which must be readable on PC, tablet and mobiles.
+(make-a-PR-image-size)= השתמשו בגודל סביר לתמונות, כך שיהיו קריאות במחשב, בטאבלט ובטלפונים ניידים.
 
-- Screenshots from web pages images should be up to **1050 pixels wide**.
-- Diagrams of process flows should be up to **1050 pixels wide**.
-- Screenshots from the app should be up to **500 pixels wide**. Do not place them side to side if not necessary.
+- רוחב צילומי מסך של דפי אינטרנט צריך להיות עד **1050 פיקסלים**.
+- רוחב תרשימי זרימת תהליכים צריך להיות עד **1050 פיקסלים**.
+- רוחב צילומי מסך מהאפליקציה צריך להיות עד **500 פיקסלים**. אל תמקמו אותם זה לצד זה אם אין בכך צורך.
 - צילומי מסך מהשעון (**Wear OS**) צריכים להיות ברוחב של עד **360 פיקסלים**. אין להגדיל צילום מסך קטן יותר.
 
-### Links
+### קישורים
 
-#### External links
+#### קישורים חיצוניים
 
-External links are links to external web sites.
+קישורים חיצוניים הם קישורים לאתרי אינטרנט חיצוניים.
 
-- external link: `[alt text](www.url.tld)`
+- קישור חיצוני: `[alt text](www.url.tld)`
 
-#### Internal links to the start of a md file
+#### קישורים פנימיים לתחילת קובץ md
 
-Internal links to pages are links to the start of a md file which is hosted on our own server.
+קישורים פנימיים לדפים הם קישורים לתחילת קובץ md המאוחסן בשרת שלנו.
 
-- internal link to .md page: `[alt text](../folder/file.md)`
+- קישור פנימי לדף .md: `[alt text](../folder/file.md)`
 
-#### Internal links to named inline references
+#### קישורים פנימיים להפניות בעלות שם בתוך הטקסט
 
-Internal links to named inline references are links to any point in a md file which is hosted on our own server and where a reference was set to link to.
+קישורים פנימיים להפניות בעלות שם בתוך הטקסט הם קישורים לכל נקודה בקובץ md המאוחסן בשרת שלנו ושבה הוגדרה הפניה לקישור.
 
-Add a named reference at the location in the target md file you want to jump to.
+הוסיפו הפניה בעלת שם במיקום בקובץ ה-md של היעד שאליו ברצונכם לעבור.
 
 `(name-of-my-md-file-this-is-my-fancy-named-reference)=`
 
-The named reference must be unique in the whole AndroidAPSDocs md files and not only the own md file it resides in!
+שם ההפניה חייב להיות ייחודי בכל קובצי ה-md של AndroidAPSDocs, ולא רק בקובץ שבו היא נמצאת!
 
-Therefore it is a good practice to start with the filename and then the reference name you select.
+לכן כדאי להתחיל בשם הקובץ ולאחר מכן בשם ההפניה שתבחרו.
 
-Use only lowercase letters and hyphenate words.
+השתמשו רק באותיות קטנות וחברו מילים במקפים.
 
-Then link this reference in the text you are writing with the following kind of link.
+לאחר מכן קשרו להפניה הזו בטקסט שאתם כותבים באמצעות סוג הקישור הבא.
 
-- Internal links to named inline references: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
+- קישורים פנימיים להפניות בעלות שם בתוך הטקסט: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
 
-### Notes, Warnings, Collapsing Notes
+### הערות, אזהרות והערות מתקפלות
 
-You can add notes and warning boxes to documentation.
+ניתן להוסיף לתיעוד תיבות הערה ואזהרה.
 
-בנוסף, ניתן להוסיף הערות מתקפלות למידע מפורט, כך שמשתמשים שלא מתעניינים בפרטים לא יירתעו מקריאת הטקסט. Please use these carefully as the documentation should be as easy to read as possible.
+בנוסף, ניתן להוסיף הערות מתקפלות למידע מפורט, כך שמשתמשים שלא מתעניינים בפרטים לא יירתעו מקריאת הטקסט. השתמשו בהן בזהירות, מכיוון שהתיעוד צריך להיות קל לקריאה ככל האפשר.
 
 #### Notes
 
-    ```{admonition} Note headline
+    ```{admonition} כותרת הערה
     :class: note
-    This is a note.
+    זוהי הערה.
     ```
     
 
-```{admonition} Note headline :class: note This is a note.
+```{admonition} כותרת הערה :class: note זוהי הערה.
 
-    <br />#### Warnings
+    <br />#### אזהרות
     
     ````
-    ```{admonition} Warning
+    ```{admonition} אזהרה
     :class: warning
-    This is a warning.
+    זוהי אזהרה.
     
 
     ```{admonition} כותרת אזהרה 
@@ -224,350 +224,350 @@ You can add notes and warning boxes to documentation.
     זוהי אזהרה.
     ```
     
-    #### Collapsing Notes
+    #### הערות מתקפלות
     
     
 
-    {admonition} further detailed readings for interested readers
+    {admonition} קריאה מפורטת נוספת לקוראים המעוניינים
     :class: dropdown
     
-    This admonition has been collapsed,
-    meaning you can add longer form content here,
-    without it taking up too much space on the page.
+    תיבה זו מקופלת,
+    כלומר ניתן להוסיף כאן תוכן ארוך יותר,
+    בלי שיתפוס מקום רב מדי בדף.
     
 
 ````
 
-```{admonition} further detailed readings for interested readers :class: dropdown This admonition has been collapsed, meaning you can add longer form content here, without it taking up too much space on the page.
+```{admonition} קריאה מפורטת נוספת לקוראים המעוניינים :class: dropdown תיבה זו מקופלת, כלומר ניתן להוסיף כאן תוכן ארוך יותר, בלי שיתפוס מקום רב מדי בדף.
 
 ```
 
-## Tables
+## טבלאות
 
 הימנעו מטבלאות עם טקסטים ארוכים: קשה לסדר את התוכן ב-Markdown, הן בדרך כלל אינן מתאימות לרוחב מסך של טלפון נייד, וכנראה לא יוצגו באותו אופן לאחר התרגום.
 
-## Style Guide
+## מדריך סגנון
 
 ### Contents
 
-1. English language writing tips
+1. טיפים לכתיבה באנגלית
 
-2. AAPS-specific writing notes
+2. הערות כתיבה ייחודיות ל-AAPS
 
-3. Useful references
+3. מקורות שימושיים
 
-### ![Image](../images/styleguide01.png) 1\. English language writing tips
+### ![תמונה](../images/styleguide01.png) 1\. טיפים לכתיבה באנגלית
 
-#### Use language that is appropriate for the reader
+#### השתמשו בשפה המתאימה לקוראים
 
-Use plain English wherever possible. This helps non-native readers and also aids translation of AAPS documents into other languages. Write in a conversational way with the user, imagine you are sitting across the desk from the person you are writing for. Remember - most AAPS users do not have programming backgrounds. Diabetes itself also has a lot of jargon and abbreviations. Bear in mind that some people may be recently diagnosed, may not be as experienced as you with diabetes, or may have been given different diabetes training. If you use shorthand or an abbreviation, write it out in full the first time you use it, giving the abbreviation directly after it in brackets, like “super micro bolus (SMB)”. Also, link to the glossary. Technical terms which might not be familiar to the reader can be also be added in brackets.
+השתמשו באנגלית פשוטה ככל האפשר. כך תעזרו לקוראים שאנגלית אינה שפת האם שלהם וגם תסייעו בתרגום מסמכי AAPS לשפות אחרות. כתבו כאילו אתם משוחחים עם המשתמשים; דמיינו שאתם יושבים מעבר לשולחן מול האדם שעבורו אתם כותבים. זכרו - לרוב משתמשי AAPS אין רקע בתכנות. גם בתחום הסוכרת יש מונחים מקצועיים וקיצורים רבים. זכרו שחלק מהאנשים אולי אובחנו לאחרונה, פחות מנוסים מכם בסוכרת או קיבלו הדרכה שונה בנושא. אם אתם משתמשים בקיצור, כתבו את המונח המלא בהופעתו הראשונה, ומיד אחריו את הקיצור בסוגריים, למשל ״בולוס זעיר במיוחד (SMB)״. הוסיפו גם קישור למילון המונחים. ניתן להוסיף בסוגריים גם מונחים מקצועיים שאולי אינם מוכרים לקוראים.
 
 במקום: *״מה גורם לשיאי BG פוסטפרנדיאליים גבוהים בלולאה סגורה?״*
 
 כתבו: *״מה גורם לשיא BG גבוה **לאחר ארוחת הצהריים** (פוסטפרנדיאלי) בלולאה סגורה?״*
 
-##### Use plain words that everyone can understand
+##### השתמשו במילים פשוטות שכולם יכולים להבין
 
-Find an A-Z of alternative words to make your writing easier to understand here:
+כאן תמצאו רשימה לפי A-Z של מילים חלופיות שיקלו על הבנת הכתיבה שלכם:
 
 <https://www.plainenglish.co.uk/the-a-z-of-alternative-words.html>
 
-#### Privacy/licensing concerns:
+#### שיקולי פרטיות ורישוי:
 
-Particularly if you record video or screenshots, make sure not to disclose your private details (API key, passwords). Make sure YouTube content is not openly listed, and needs a link from the documentation to view. Avoid drawing attention to infringed copyrighted materials (BYODA etc).
+במיוחד בהקלטת סרטונים או בצילומי מסך, ודאו שאינכם חושפים פרטים פרטיים (מפתח API, סיסמאות). ודאו שתוכן YouTube אינו מופיע ברשימות ציבוריות, ושנדרש קישור מהתיעוד כדי לצפות בו. הימנעו מהפניית תשומת לב לחומרים המפרים זכויות יוצרים (BYODA וכדומה).
 
-#### Keep sentences short, get to the point
+#### כתבו משפטים קצרים והגיעו לנקודה
 
-- Clear writing should have an average sentence length of 15 to 20 words.
+- בכתיבה ברורה, אורך המשפט הממוצע צריך להיות 15 עד 20 מילים.
 
-- This does not mean making every sentence the same length. Be punchy. Vary your writing by mixing short sentences (like the last one) with longer ones (like this one).
+- אין פירוש הדבר שכל המשפטים צריכים להיות באותו אורך. כתבו בתמציתיות ובעוצמה. גוונו את הכתיבה בשילוב משפטים קצרים (כמו הקודם) עם משפטים ארוכים יותר (כמו זה).
 
-- Stick to one main idea in a sentence, plus perhaps one other related point.
+- התמקדו ברעיון עיקרי אחד בכל משפט, ואולי בנקודה נוספת הקשורה אליו.
 
-- You may still find yourself writing the odd long sentence, especially when trying to explain a complicated point. But most long sentences can be broken up in some way.
+- ייתכן שעדיין תכתבו מדי פעם משפט ארוך, במיוחד כשמנסים להסביר עניין מורכב. אך את רוב המשפטים הארוכים ניתן לפצל בדרך כלשהי.
 
-- Remove weak words: “you can”, “there is/are/were”, “in order to”.
+- הסירו מילים חלשות: ״אתם יכולים״, ״יש/היה/היו״, ״על מנת״.
 
-- Place keywords near the beginning of titles, sentences and paragraphs.
+- מקמו מילות מפתח סמוך לתחילת כותרות, משפטים ופסקאות.
 
-- Be visual! Wherever possible provide a brief diagram, screenshot or video.
+- המחישו באופן חזותי! ככל האפשר, הוסיפו תרשים קצר, צילום מסך או סרטון.
 
-#### Don't be afraid to give instructions
+#### אל תחששו לתת הוראות
 
-Commands are the fastest way to give instructions, but writers sometimes fear giving commands, writing “you should do this” instead of just “do this”. Perhaps people worry that commands sound too harsh. You can often solve this by putting the word 'please' in front. However, if something must be done, it is best not to say ‘please’ as it gives the reader the option to refuse.
+פקודות הן הדרך המהירה ביותר לתת הוראות, אך כותבים לפעמים חוששים לתת פקודות וכותבים ״עליכם לעשות זאת״ במקום פשוט ״עשו זאת״. אולי אנשים חוששים שפקודות נשמעות נוקשות מדי. לעיתים קרובות ניתן לפתור זאת בהוספת המילה ״בבקשה״ בתחילת ההוראה. עם זאת, אם חובה לבצע משהו, עדיף לא לכתוב ״בבקשה״, מכיוון שהמילה נותנת לקוראים אפשרות לסרב.
 
 במקום: *״עליכם פשוט לחשוב על כך כעל אמירה שלמה.״*
 
-Use: *“Think of it as a complete statement.”*
+כתבו: *״חשבו על כך כעל אמירה שלמה.״*
 
-#### Mostly use active verbs, rather than passive verbs
+#### השתמשו בעיקר בפעלים פעילים ולא בסבילים
 
-Example of an **active verb**:
+דוגמה ל**פועל פעיל**:
 
-- *“The pump (subject) delivers (verb) the insulin (object).”*
+- *״המשאבה (נושא) נותנת (פועל) את האינסולין (מושא).״*
 
-“delivers” is an active verb here. The sentence says what is doing the delivering before it says what is being delivered.
+״נותנת״ הוא כאן פועל פעיל. המשפט מציין מי מבצע את המתן לפני שהוא מציין מה ניתן.
 
-Example of a **passive verb**:
+דוגמה ל**פועל סביל**:
 
 - *״האינסולין (נושא) ניתן (פועל) על ידי המשאבה (מושא).״*
 
-*״ניתן״* הוא כאן פועל סביל. The subject and object are switched around, compared to the active verb sentence. We have had to make the sentence longer by introducing “is” and “by the”. Also consider starting with the active verb.
+*״ניתן״* הוא כאן פועל סביל. הנושא והמושא מחליפים מקומות בהשוואה למשפט עם הפועל הפעיל. נאלצנו להאריך את המשפט באמצעות הוספת ״is״ ו-״by the״. שקלו גם להתחיל בפועל הפעיל.
 
-Instead of: *“You can connect your pump with the phone through the AAPS pump menu, and there are a number of pumps available for you to connect with.”*
+במקום: *״ניתן לחבר את המשאבה לטלפון דרך תפריט המשאבה של AAPS, ויש כמה משאבות זמינות שאפשר לחבר.״*
 
-Use: *“Connect your desired pump to the phone through the AAPS pump menu.”*
+כתבו: *״חברו את המשאבה הרצויה לטלפון דרך תפריט המשאבה של AAPS.״*
 
-Passive verbs can cause problems:
+פעלים סבילים עלולים ליצור בעיות:
 
-- They can be confusing.
+- הם עלולים לבלבל.
 
-- They often make writing more long-winded.
+- הם לעיתים קרובות מאריכים את הכתיבה יתר על המידה.
 
-- They make writing less lively.
+- הם הופכים את הכתיבה לפחות חיה.
 
-##### Good uses of passives
+##### שימושים טובים בסביל
 
-There are times when it might be appropriate to use a passive.
+יש מקרים שבהם שימוש בסביל עשוי להתאים.
 
-- To make something less hostile - 'this bill has not been paid' (passive) is softer than 'you have not paid this bill' (active).
+- כדי לרכך אמירה - ״החשבון הזה לא שולם״ (סביל) רך יותר מ-״לא שילמתם את החשבון הזה״ (פעיל).
 
-- To avoid taking the blame - 'a mistake was made' (passive) rather than 'You made a mistake' (active).
+- כדי להימנע מקבלת אשמה - ״נעשתה טעות״ (סביל) במקום ״עשיתם טעות״ (פעיל).
 
-- When you don't know who or what the doer is - 'the England team has been picked'.
+- כשאינכם יודעים מי או מה מבצע את הפעולה - ״נבחרה נבחרת אנגליה״.
 
-- If it simply sounds better.
+- אם זה פשוט נשמע טוב יותר.
 
-#### Avoid nominalisations
+#### הימנעו מהפיכת פעלים לשמות עצם
 
-שם עצם שנוצר מפועל (nominalisation) הוא שם של דבר שאינו חפץ פיזי, כגון תהליך, טכניקה או רגש. Nominalizations are formed from verbs.
+שם עצם שנוצר מפועל (nominalisation) הוא שם של דבר שאינו חפץ פיזי, כגון תהליך, טכניקה או רגש. שמות עצם אלה נוצרים מפעלים.
 
-For example:
+לדוגמה:
 
-| Verb      | Nominalization |
-| --------- | -------------- |
-| complete  | completion     |
-| introduce | introduction   |
-| provide   | provision      |
-| fail      | failure        |
+| פועל   | שם עצם שנוצר מפועל |
+| ------ | ------------------ |
+| להשלים | השלמה              |
+| להציג  | הצגה               |
+| לספק   | אספקה              |
+| להיכשל | כישלון             |
 
-They are often used **instead** of the verbs they come from, but they can sound as if nothing is actually happening. Too many of them can make writing very dull and heavy-going.
+לעיתים קרובות משתמשים בהם **במקום** הפעלים שמהם נוצרו, אך הם עלולים להישמע כאילו דבר אינו מתרחש בפועל. ריבוי שלהם עלול להפוך את הכתיבה למשעממת וכבדה מאוד.
 
-Instead of: *“The implementation of the method has been done by a team.”*
+במקום: *״מימוש השיטה בוצע על ידי צוות.״*
 
-Use: *“A team has implemented the method.”*
+כתבו: *״צוות מימש את השיטה.״*
 
-#### Use lists where appropriate
+#### השתמשו ברשימות כשמתאים
 
-Lists are excellent for splitting information up. There are two main types of list:
+רשימות מצוינות לחלוקת מידע. יש שני סוגים עיקריים של רשימות:
 
-- A continuous sentence with several listed points picked out at the beginning, middle or end.
+- משפט רציף עם כמה נקודות המפורטות בתחילתו, באמצעו או בסופו.
 
-- Separate bullet points with an introductory statement.
+- נקודות נפרדות עם משפט פתיחה.
 
-In the bulleted list above, each point is a complete sentence so they each start with a capital letter and end with a full stop. Use bullet points rather than numbers or letters, as they draw your attention to each point without giving you extra information to take in.
+ברשימת הנקודות לעיל, כל נקודה היא משפט שלם, ולכן באנגלית כל אחת מתחילה באות גדולה ומסתיימת בנקודה. השתמשו בנקודות במקום במספרים או באותיות, מכיוון שהן מפנות את תשומת הלב לכל נקודה בלי להוסיף מידע שצריך לעבד.
 
-#### Mythbusting
+#### ניפוץ מיתוסים
 
-- You can start a sentence with **and, but, because, so or however**.
+- אפשר להתחיל משפט במילים **וגם, אבל, כי, לכן או עם זאת**.
 
-- You can split infinitives. So you can say **“to boldly go”**.
+- אפשר לפצל צורת מקור באנגלית. לכן אפשר לומר **״to boldly go״**.
 
-- You can end a sentence with a preposition. In fact, it is something **we should stand up for**.
+- אפשר לסיים משפט במילת יחס. למעשה, זה דבר **שעלינו לעמוד מאחוריו (we should stand up for)**.
 
-- And **you** can use the same **word** twice in a sentence if **you** can't find a better **word**.
+- ו**אתם** יכולים להשתמש באותה **מילה** פעמיים במשפט אם **אתם** לא מוצאים **מילה** טובה יותר.
 
-#### Optimizing writing style by purpose
+#### התאמת סגנון הכתיבה למטרה
 
-To keep the documentation clear and short, we write different sections of the documentation in different styles.
+כדי לשמור על תיעוד ברור וקצר, אנו כותבים סעיפים שונים בתיעוד בסגנונות שונים.
 
-An “explanation” style is used for the introduction, background and knowledge development sections.
+סגנון ״הסבר״ משמש לסעיפי המבוא, הרקע והרחבת הידע.
 
 סגנון ״מדריך לביצוע״ (עם הסבר מזערי) משמש לבנייה, להגדרת AAPS ולחלק מסעיפי פתרון התקלות.
 
-A tutorial helps the pupil acquire basic competence. The user will **learn by doing**.
+מדריך לימודי מסייע ללומדים לרכוש מיומנות בסיסית. המשתמשים **ילמדו באמצעות עשייה**.
 
-![Image](../images/styleguide02.png)
+![תמונה](../images/styleguide02.png)
 
-##### ![Image](../images/styleguide03.png) Tutorials (e.g. teaching a kid to beat egg whites)
+##### ![תמונה](../images/styleguide03.png) מדריכים לימודיים (למשל, ללמד ילד להקציף חלבוני ביצה)
 
-- narrator directly talks to the reader: In this tutorial **you** will (we) could be used to convey “we are in this together” frame-of-thought in some rare cases
+- המספר פונה ישירות לקוראים: במדריך זה **אתם** תבצעו אפשר להשתמש ב״אנחנו״ במקרים נדירים כדי להעביר תחושה של ״אנחנו יחד בזה״
 
-- Future Tense -> to show the final target
+- זמן עתיד -> להצגת היעד הסופי
 
-- Imperative Tense -> to do the tasks -> Concrete steps - avoid abstract concepts
+- ציווי -> לביצוע המשימות -> צעדים מוחשיים - הימנעו ממושגים מופשטים
 
-- Past Tense -> to show accomplished tasks -> Quick and immediate visible results
+- זמן עבר -> להצגת משימות שהושלמו -> תוצאות נראות לעין במהירות ובאופן מיידי
 
-- Minimum Explanations -> strict necessary to complete the task - **what and why**
+- הסברים מזעריים -> רק מה שנחוץ להשלמת המשימה - **מה ולמה**
 
-- Ignore options/alternatives/…. No ambiguity
+- התעלמו מאפשרויות/חלופות/…. ללא עמימות
 
-- Step Transitions: finish a step with a sentence leading to the next step as a logical progression flow. Example: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- מעברים בין שלבים: סיימו שלב במשפט המוביל לשלב הבא כהתקדמות הגיונית. דוגמה: *כעת התקנתם את לקוח Let’s Encrypt, אך לפני קבלת אישורים עליכם לוודא שכל היציאות הנדרשות פתוחות. לשם כך, תעדכנו את הגדרות חומת האש בשלב הבא.*
 
-- **Tutorial** Title (Level 1 heading)
+- כותרת **המדריך הלימודי** (כותרת ברמה 1)
 
-- Introduction (no heading)
+- מבוא (ללא כותרת)
 
-- Prerequisites (Level 2 heading)
+- דרישות מוקדמות (כותרת ברמה 2)
 
-- Steps:
+- שלבים:
 
-- Step 1 — Doing the First Thing (Level 2 heading)
+- שלב 1 — ביצוע הדבר הראשון (כותרת ברמה 2)
 
-- Step 2 — Doing the Next Thing (Level 2 heading)
+- שלב 2 — ביצוע הדבר הבא (כותרת ברמה 2)
 
-- Step n — Doing the Last Thing (Level 2 heading)
+- שלב n — ביצוע הדבר האחרון (כותרת ברמה 2)
 
-- Conclusion (Level 2 heading)
+- סיכום (כותרת ברמה 2)
     
-    - **The Language of Tutorials**
+    - **שפת המדריכים הלימודיים**
         
-        *In this tutorial, you will…*
+        *במדריך זה תבצעו…*
         
-        Describe what the learner will accomplish (note - not: “you will learn…”).
+        תארו מה הלומדים ישיגו (שימו לב - לא: ״תלמדו…״).
         
-        *First, do x. Now, do y. Now that you have done y, do z.*
+        *תחילה, בצעו x. כעת, בצעו y. כעת, לאחר שביצעתם y, בצעו z.*
         
-        No room for ambiguity or doubt.
+        אין מקום לעמימות או לספק.
         
-        *We must always do x before we do y because… (see Explanation for more details).*
+        *תמיד יש לבצע x לפני y, מכיוון ש… (ראו הסבר לפרטים נוספים).*
         
-        Provide minimal explanation of actions in the most basic language possible. Link to more detailed explanation.
+        ספקו הסבר מזערי לפעולות בשפה הפשוטה ביותר האפשרית. קשרו להסבר מפורט יותר.
         
-        *The output should look something like this…*
+        *הפלט אמור להיראות בערך כך…*
         
-        Give your learner clear expectations.
+        תנו ללומדים ציפיות ברורות.
         
-        *Notice that… Remember that…*
+        *שימו לב ש… זכרו ש…*
         
-        Give your learner plenty of clues to help confirm they are on the right track and orient themselves.
+        תנו ללומדים רמזים רבים שיעזרו להם לוודא שהם בדרך הנכונה ולהתמצא.
         
-        *You have built a secure, three-layer hylomorphic stasis engine…*
+        *בניתם מנוע קיפאון הילומורפי מאובטח בעל שלוש שכבות…*
         
-        Describe (and admire, in a mild way) what your learner has accomplished (note - not: “you have learned…”)
+        תארו (והביעו הערכה מתונה) את מה שהלומדים השיגו (שימו לב - לא: ״למדתם…״)
 
-##### ![Image](../images/styleguide05.png) How-To Guides (e.g. a recipe)
+##### ![תמונה](../images/styleguide05.png) מדריכים לביצוע (למשל מתכון)
 
-A how-to guide’s purpose is to help the already-competent user perform a particular task correctly.
+מטרת מדריך לביצוע היא לעזור למשתמשים שכבר מיומנים לבצע משימה מסוימת כראוי.
 
-- HOW-to
+- כיצד לבצע
 
 - המספר פונה ישירות לקוראים: במדריך זה **אתם** תבצעו
 
-- Future Tense -> to show the final target
+- זמן עתיד -> להצגת היעד הסופי
 
-- Conditional Imperative Tense -> to get X do y -> Concrete steps - avoid abstract concepts
+- ציווי מותנה -> כדי להשיג X, בצעו y -> צעדים מוחשיים - הימנעו ממושגים מופשטים
 
-- Minimum Explanations -> strict necessary to complete the task -> **what and why**
+- הסברים מזעריים -> רק מה שנחוץ להשלמת המשימה -> **מה ולמה**
 
-- Ignore options/alternatives/…. No ambiguity, but you can link to the reference entry or explanation entry
+- התעלמו מאפשרויות/חלופות/…. ללא עמימות, אך ניתן לקשר לערך עיון או לערך הסבר
 
-- **How-to**: Title (Level 1 heading)
+- **מדריך לביצוע**: כותרת (כותרת ברמה 1)
 
-- Introduction paragraph
+- פסקת מבוא
 
-- Optional Prerequisites (paragraph or Level 2 heading if more than 1)
+- דרישות מוקדמות לפי הצורך (פסקה או כותרת ברמה 2 אם יש יותר מ-1)
 
-- Steps:
+- שלבים:
 
-- Step 1 — Doing the First Thing (Level 2 heading)
+- שלב 1 — ביצוע הדבר הראשון (כותרת ברמה 2)
 
-- Step 2 — Doing the Next Thing (Level 2 heading)
+- שלב 2 — ביצוע הדבר הבא (כותרת ברמה 2)
 
-- Step n — Doing the Last Thing (Level 2 heading)
+- שלב n — ביצוע הדבר האחרון (כותרת ברמה 2)
 
-- Conclusion paragraph
+- פסקת סיכום
     
-    - **The Language of How-To Guides**
+    - **שפת המדריכים לביצוע**
         
-        *This guide shows you how to…*
+        *מדריך זה מראה לכם כיצד…*
         
-        Describe clearly the problem or task that the guide shows the user how to solve.
+        תארו בבירור את הבעיה או המשימה שהמדריך מראה למשתמשים כיצד לפתור.
         
-        *If you want x, do y. To achieve w, do z.*
+        *אם ברצונכם להשיג x, בצעו y. כדי להשיג w, בצעו z.*
         
-        Use conditional imperatives.
+        השתמשו בציווי מותנה.
         
-        *Refer to the x reference guide for a full list of options.*
+        *עיינו במדריך העיון של x לרשימת האפשרויות המלאה.*
         
-        Don’t pollute your practical how-to guide with every possible thing the user might do related to x.
+        אל תעמיסו על המדריך המעשי שלכם כל דבר אפשרי שהמשתמשים עשויים לעשות בקשר ל-x.
 
-##### ![Image](../images/styleguide07.png) Explanation (e.g. Science behind why egg whites stiffen when you beat them)
+##### ![תמונה](../images/styleguide07.png) הסבר (למשל, ההסבר המדעי לכך שחלבוני ביצה מתקשים בהקצפה)
 
-An explanation clarifies, deepens and broadens the reader’s understanding of a subject.
+הסבר מבהיר, מעמיק ומרחיב את הבנת הקוראים בנושא.
 
-- WHY
+- למה
 
-- Start with **About**
+- התחילו ב**אודות**
 
-- Provide context, link ALL relevant references
+- ספקו הקשר וקשרו לכל המקורות הרלוונטיים
 
-- Discuss options/alternatives
+- דונו באפשרויות ובחלופות
 
-- Don’t instruct or provide reference (link to them)
+- אל תיתנו הוראות או חומר עיון (קשרו אליהם)
 
-- State the unknown/moving targets etc…
+- ציינו את מה שאינו ידוע, יעדים משתנים וכדומה…
 
-- **About** Title (Level 1 heading)
+- כותרת **אודות** (כותרת ברמה 1)
 
-- Introduction (no heading)
+- מבוא (ללא כותרת)
 
-- Optional Prerequisites (Level 2 heading)
+- דרישות מוקדמות לפי הצורך (כותרת ברמה 2)
 
-- Subtopic 1 (level 2 heading)
+- תת-נושא 1 (כותרת ברמה 2)
 
-- Conclusion (Level 2 heading)
+- סיכום (כותרת ברמה 2)
     
-    - **The Language of Explanation**
+    - **שפת ההסברים**
     
-    *The reason for x is because historically, y…*
+    *הסיבה ל-x היא שמבחינה היסטורית, y…*
     
-    Explain.
+    הסבירו.
     
-    *W is better than z, because…*
+    *W עדיף על z, מכיוון ש…*
     
     הביעו שיקול דעת ואפילו דעה אישית, כשזה מתאים.
     
-    *An x in system y is analogous to a w in system z. However…*
+    *x במערכת y דומה ל-w במערכת z. עם זאת…*
     
-    Provide context that helps the reader.
+    ספקו הקשר שעוזר לקוראים.
     
-    *Some users prefer w (because z). This can be a good approach, but…*
+    *חלק מהמשתמשים מעדיפים w (בגלל z). זו יכולה להיות גישה טובה, אבל…*
     
-    Weigh up alternatives.
+    שקלו חלופות.
     
-    *An x interacts with a y as follows:…*
+    *x משפיע על y באופן הבא:…*
     
-    Unfold the machinery’s internal secrets, to help understand why something does what it does.
+    חשפו את הסודות הפנימיים של המנגנון כדי לעזור להבין מדוע משהו פועל כפי שהוא פועל.
 
-### 2\. AAPS-specific writing/updating notes
+### 2\. הערות כתיבה ועדכון ייחודיות ל-AAPS
 
-#### Author & Editor
+#### מחבר & עורך
 
-For writing/updating the AAPS documentation, consider the process as consisting of two stages. These can be carried out by the same person at different points, or more than one person.
+בכתיבה או בעדכון של תיעוד AAPS, התייחסו לתהליך כמורכב משני שלבים. אותו אדם יכול לבצע אותם בזמנים שונים, או שאפשר לחלקם בין כמה אנשים.
 
-An **author (e.g. you!)** writes/edits a section of the documentation in a concise conversational tone, then passes it to the editor.
+**המחבר (למשל אתם!)** כותב או עורך סעיף בתיעוד בסגנון שיחה תמציתי, ולאחר מכן מעביר אותו לעורך.
 
-The **editor (e.g. a fellow AAPS user, or the person who receives the pull request)** reviews adherence to the style guide, edits the section for clarity and accessibility, removing as many words as possible (especially for tutorial/how-to sections). Reading the text out loud may help.
+**העורך (למשל משתמש AAPS אחר, או מי שמקבל את בקשת המשיכה)** בודק את ההתאמה למדריך הסגנון ועורך את הסעיף לשיפור הבהירות והנגישות, תוך הסרת מילים רבות ככל האפשר (במיוחד בסעיפי מדריכים לימודיים או מדריכים לביצוע). קריאת הטקסט בקול עשויה לעזור.
 
-#### General AAPS points
+#### נקודות כלליות על AAPS
 
 - בערכי סוכר יש לציין גם mg/dL וגם mmol/L בכל מקום (כדאי לעשות זאת גם בצילומי מסך, אם אפשר).
 
-- For consistency, use “AAPS” rather than “Android APS”.
+- לשם עקביות, השתמשו ב-״AAPS״ במקום ״Android APS״.
 
-- Clearly state the version of Android Studio/AAPS you are writing for, or that the screenshots are taken from.
+- ציינו בבירור לאיזו גרסת Android Studio/AAPS אתם כותבים, או מאיזו גרסה נלקחו צילומי המסך.
 
-### 3\. Useful References
+### 3\. מקורות שימושיים
 
 <https://dev.readthedocs.io/en/latest/style-guide.html>
 
 [Diátaxis (diataxis.fr)](https://diataxis.fr/)
 
-[Technical Writer Style Guide Examples | Technical Writer HQ](https://technicalwriterhq.com/writing/technical-writing/technical-writer-style-guide/)
+[דוגמאות למדריכי סגנון לכתיבה טכנית | Technical Writer HQ](https://technicalwriterhq.com/writing/technical-writing/technical-writer-style-guide/)
 
-[DigitalOcean's Technical Writing Guidelines | DigitalOcean](https://www.digitalocean.com/community/tutorials/digitalocean-s-technical-writing-guidelines)
+[הנחיות הכתיבה הטכנית של DigitalOcean | DigitalOcean](https://www.digitalocean.com/community/tutorials/digitalocean-s-technical-writing-guidelines)
 
 [10 הטיפים המובילים לסגנון ולטון של Microsoft - מדריך הסגנון של Microsoft | Microsoft Learn](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice?source=recommendations)
 
