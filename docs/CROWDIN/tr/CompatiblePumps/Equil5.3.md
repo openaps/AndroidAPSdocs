@@ -10,8 +10,8 @@ Bu talimatlar Equil insülin pompasının yapılandırılması içindir.
 ## AAPS ile pompa özellikleri
 
 * Telefonunuzun yerleşik Bluetooth'u üzerinden, ek bir iletişim cihazı olmadan **AAPS** ile iletişim kuran hortumsuz Patch pompa.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS**, Equil'i 200 Ü rezervuarlı bir Patch pompa olarak ele alır: ana ekranda Patch pompa durum ışıkları gösterilir. Rezervuarın doldurulması, hazırlama (prime) ve pil değişimi pompa sihirbazlarında yapılır; bu yüzden **Pompa Pil Değişimi** sunulmaz.
+* **Hazırla/doldur** sunulur: **Yönet** panelinde, Hızlı Başlatma'da ve ana ekrandaki genişletilmiş durum panelinde. Bunu yalnızca pompa **tabanından çıkarılmışken** kullanın, böylece insülin havaya gider: her hazırlama gibi bu da AİNS'te sayılmaz; bu yüzden pompa takılıyken yapılan hazırlama, döngünün bilmediği insülin verir.
 * Pompa askıya alınmışken veya durmuşken **AAPS** 0 Ü/sa'lik bir geçici bazal kaydeder; böylece AİNS'te hiç bazal insülin sayılmaz.
 * Yaz saati (DST) ve saat dilimi değişiklikleri elle yapılmalıdır.
 
@@ -43,7 +43,7 @@ Equil ayarlarını **Equil** kartındaki **Ayarlar** düğmesiyle veya pompa ekr
 ![Equil sürücü ayarları](../images/v4/Pumps/equil_settings.png)
 
 * **Düşük pil uyarısı**: pompa pili zayıf olduğunda sizi uyarır.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Düşük rezervuar uyarısı**: rezervuardaki insülin azaldığında sizi uyarır.
 * **Uyarı tonu**: pompanın sizi nasıl uyaracağı: **Sessiz**, **Sadece titreşim**, **Sadece ses** veya **Titreşim ve ses**.
 * **Bolus hızı**: bolusun ne kadar hızlı verileceği: **1,5 Ü/dk (standart)**, **3 Ü/dk**, **6 Ü/dk** veya **12 Ü/dk**. Hızlı bolus iletimi, daha fazla tıkanıklık alarmına yol açabilir.
 
