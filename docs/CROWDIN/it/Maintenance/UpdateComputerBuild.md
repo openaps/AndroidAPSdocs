@@ -1,11 +1,11 @@
-# Update with Android Studio
+# Aggiornamento con Android Studio
 
-## Build yourself instead of download
+## Crea l'app tu stesso invece di scaricarla
 
-**AAPS** is not available to download, due to regulations concerning medical devices. It is legal to build the app for your own use, but you must not give a copy to others! See [FAQ page](../UsefulLinks/FAQ.md) for details.
+**AAPS** non è disponibile per il download, a causa delle norme sui dispositivi medici. È legale creare l'app per uso personale, ma non devi dare una copia ad altri! Per i dettagli vedi la [pagina delle Domande frequenti (FAQ)](../UsefulLinks/FAQ.md).
 
 ```{note}
-Se vuoi fare la build di **AAPS** su un nuovo computer: copia il file di backup del tuo keystore sul nuovo computer. Then follow the [Initial build **AAPS** procedure](../SettingUpAaps/BuildingAaps.md) instead of this guide. L'unica differenza è che, invece di creare un nuovo keystore, puoi selezionare quello che hai copiato sul nuovo computer.
+Se vuoi fare la build di **AAPS** su un nuovo computer: copia il file di backup del tuo keystore sul nuovo computer. Poi segui la [procedura iniziale per creare **AAPS**](../SettingUpAaps/BuildingAaps.md) al posto di questa guida. L'unica differenza è che, invece di creare un nuovo keystore, puoi selezionare quello che hai copiato sul nuovo computer.
 ```
 
 ## Panoramica dell'aggiornamento a una nuova versione di AAPS con Android Studio
@@ -15,26 +15,26 @@ Se vuoi fare la build di **AAPS** su un nuovo computer: copia il file di backup 
 :local: true
 ```
 
-In case you experience problems, see separate page for [troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
+Se hai problemi, consulta la pagina separata di [risoluzione problemi di Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
 
-### Export your settings
+### Esporta le tue impostazioni
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+Esporta le impostazioni dalla versione di **AAPS** che hai sul telefono. Forse non ti servirà, ma meglio essere prudenti.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+Se non ricordi come fare, vedi la pagina [Creare e ripristinare i backup](ExportImportSettings.md).
 
-### Check your Android Studio version
+### Controlla la versione di Android Studio
 
-The minimal version required is described in the [Building Instructions](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Se la tua versione è più vecchia, [aggiorna prima Android Studio](#Building-APK-install-android-studio)!
+La versione minima richiesta è descritta nelle [istruzioni per la creazione](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Se la tua versione è più vecchia, [aggiorna prima Android Studio](#Building-APK-install-android-studio)!
 
 (Update-to-new-version-update-your-local-copy)=
 ### Aggiorna la tua copia locale
 
-* Apri il tuo progetto AAPS esistente con Android Studio. You might need to select your project. (Double) click on the AAPS project.
+* Apri il tuo progetto AAPS esistente con Android Studio. Forse devi selezionare il tuo progetto. Fai clic (doppio clic) sul progetto AAPS.
 
-  ![Android Studio - Select Project](../images/update/01_ProjectSelection.png)
+  ![Android Studio - Seleziona progetto](../images/update/01_ProjectSelection.png)
 
-* In the menu bar of Android Studio, select Git -> Fetch
+* Nella barra dei menu di Android Studio, seleziona Git -> Fetch
 
    ![Menu di Android Studio - Git - Fetch](../images/update/02_GitFetch.png)
 
@@ -42,15 +42,15 @@ The minimal version required is described in the [Building Instructions](#Buildi
 
    ![Menu di Android Studio - Git - Fetch riuscito](../images/update/03_GitFetchSuccessful.png)
 
-* In the menu bar, now select Git -> Pull
+* Nella barra dei menu, seleziona ora Git -> Pull
 
    ![Menu di Android Studio - Git - Pull](../images/update/04_GitPull.png)
 
 * Lascia tutte le opzioni come sono (origin/master) e seleziona Pull
 
-   ![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
+   ![Android Studio - Finestra di Git - Pull](../images/update/05_GitPullOptions.png)
 
-* Wait while download is in progress, you will see this as info in the bottom bar. Quando ha finito, vedrai un messaggio di successo.
+* Aspetta che il download finisca: vedrai le informazioni nella barra in basso. Quando ha finito, vedrai un messaggio di successo.
 
   ```{note}
   I file aggiornati possono essere diversi! Questo non indica un problema.
@@ -58,43 +58,43 @@ The minimal version required is described in the [Building Instructions](#Buildi
 
    ![Android Studio - Pull riuscito](../images/update/06_GitPullSuccess.png)
 
-* Gradle Sync will be running to download some dependencies. Aspetta che finisca.
+* Gradle Sync scaricherà alcune dipendenze. Aspetta che finisca.
 
   ![Android Studio - Gradle Sync](../images/studioSetup/40_BackgroundTasks.png)
 
-### Check JVM version
+### Controlla la versione di JVM
 
-This check is particularly indicated if you have already built a previous version of **AAPS** on the same computer.
+Questo controllo è particolarmente utile se hai già creato una versione precedente di **AAPS** sullo stesso computer.
 
-Check in the [Building Instructions](#Building-APK-recommended-specification-of-computer-for-building-apk-file) the required version for JVM, matching the **AAPS** version you are now building. Then follow the steps described at [Incompatible Gradle JVM](#incompatible-gradle-jvm) to make sure you currently use the correct version.
+Nelle [istruzioni per la creazione](#Building-APK-recommended-specification-of-computer-for-building-apk-file) trova la versione di JVM richiesta, che corrisponde alla versione di **AAPS** che stai creando ora. Poi segui i passaggi descritti in [JVM di Gradle incompatibile](#incompatible-gradle-jvm) per assicurarti di usare la versione corretta.
 
 (Update-to-new-version-build-the-signed-apk)=
-### Build the Signed APK
+### Crea l'APK firmato
 
-Your sourcecode is now the current released version, and all prerequisites have been checked. It's time to build the signed apk as described in the [build signed apk section](#Building-APK-generate-signed-apk).
+Il tuo codice sorgente ora è l'ultima versione rilasciata e hai controllato tutti i prerequisiti. È ora di creare l'apk firmato, come descritto nella [sezione sulla creazione dell'apk firmato](#Building-APK-generate-signed-apk).
 
 (Update-to-new-version-transfer-and-install)=
 
-### Transfer and install the apk
+### Trasferisci e installa l'APK
 Devi trasferire l'apk sul telefono per poterlo installare.
 
 ```{note}
-If you completed the build with the same existing key store in Android Studio, then you do not need to remove the existing app on your phone. When you install the apk, follow the prompts to install updates.
-For other scenarios such as establishing a new key store in Android Studio for your signed apk, you will need to delete the old app before installing the apk. **Make sure to export your settings!**
+Se hai completato la build con lo stesso keystore già usato in Android Studio, non devi rimuovere l'app esistente dal telefono. Quando installi l'apk, segui le indicazioni per installare gli aggiornamenti.
+In altri casi, per esempio se hai creato un nuovo keystore in Android Studio per l'apk firmato, devi eliminare la vecchia app prima di installare l'apk. **Esporta le tue impostazioni!**
 ```
 
-See the instructions for [transferring and installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md). Where Google's [Android developer verification](#android-developer-verification) is enforced (from September 2026, depending on your country), install with [ADB](#android-developer-verification-adb) instead of tapping the APK file.
+Segui le istruzioni per [trasferire e installare AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md). Dove è in vigore la [verifica degli sviluppatori Android](#android-developer-verification) di Google (da settembre 2026, a seconda del tuo paese), installa con [ADB](#android-developer-verification-adb) invece di toccare il file APK.
 
 Continua [qui](#Update-to-new-version-check-aaps-version-on-phone).
 
 (update-computer-build-troubleshooting)=
 
-## Troubleshooting
+## Risoluzione problemi
 
 Se qualcosa va storto, niente panico.
 
-Take a breath!
+Respira!
 
-Then check if your problem is already documented on the separate page [troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
+Poi controlla se il tuo problema è già descritto nella pagina separata [Risoluzione problemi di Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
 
-If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
+Se hai bisogno di altro aiuto, chiedi agli altri utenti di **AAPS** su [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) o su [Discord](https://discord.gg/4fQUWHZ4Mw).
