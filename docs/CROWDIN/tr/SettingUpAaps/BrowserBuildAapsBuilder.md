@@ -102,7 +102,7 @@ Kurulum sayfası bu dokümantasyonun bir parçasıdır ve sizin dilinizdedir. Bu
 
 Kurulum sayfası her GitHub sayfasını yeni bir Chrome sekmesinde açar. Kurulum sayfasına dönmek için Chrome'un adres çubuğunun yanındaki sekme düğmesine (içinde sayı olan kare) dokunun ve AAPS Builder kurulum sayfasını seçin.
 
-![Tab switcher](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
+![Sekme değiştirici](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
 Kurulum sayfası tamamen tarayıcınızda çalışır: anahtarınız ve parolalarınız hiçbir yere gönderilmez; yalnızca kendiniz yapıştırdığınız GitHub secret'ına girer. GitHub'a yalnızca GitHub kullanıcı adınız gönderilir; bu, kullanıcı adının var olup olmadığını kontrol etmek içindir. GitHub kullanıcı adınızı ve depo adınızı hatırlar. Böylece secrets sayfanızı veya oluşturmalarınızı yeniden açmak için istediğiniz zaman ona dönebilirsiniz.
 
@@ -146,14 +146,14 @@ Bu adım, GitHub hesabınızda oluşturma iş akışı zaten içinde olan, AAPS 
 
    GitHub yeni deponuzu gösterir: içinde bir `.github` klasörü (oluşturma iş akışıyla) ve bir `README.md` dosyası vardır. 2. adım için **kurulum sayfası sekmesine geri dönün**: Chrome'un adres çubuğunun yanındaki sekme düğmesine dokunun ve kurulum sayfasını seçin.
 
-   ![New repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
+   ![Yeni depo](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
 **Yeni deponuz boş mu**, hiç dosya yok mu? Şablondan oluşturulmamıştır ve oluşturma yapamaz. Onu silin (**Settings** → sayfanın en altı → **Delete this repository** (bu depoyu sil)), ardından kurulum sayfasında yeniden **Create my private repository** (özel depomu oluştur) düğmesine dokunun.
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). Bkz. [sorun giderme](#aaps-builder-ts-repo-exists).
+GitHub **my-aaps already exists in this account** (my-aaps bu hesapta zaten var) mı diyor? Deponuz zaten var: GitHub sekmesini kapatın ve kurulum sayfasıyla devam edin. Anahtarınız zaten depodaysa [4. adımla](#aaps-builder-step4) devam edin. Bkz. [sorun giderme](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
@@ -261,7 +261,7 @@ GitHub **Page not found** (sayfa bulunamadı, 404) mu gösteriyor? Önce bu tara
 **Build AAPS** veya **Run workflow** düğmesi yoksa:
 
 - Deponuzu açın ve içinde `workflows/build.yml` dosyasını içeren bir `.github` klasörü olup olmadığını kontrol edin. Depo boşsa şablondan oluşturulmamıştır: onu silin (**Settings** → sayfanın en altı → **Delete this repository**) ve [1. adımı](#aaps-builder-step1) düğmeyle yeniden yapın.
-- The file is there, but GitHub shows **This workflow does not exist**: see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+- Dosya orada ama GitHub **This workflow does not exist** (bu iş akışı yok) gösteriyor: [sorun giderme](#aaps-builder-ts-workflow-not-found) bölümüne bakın.
 - **Actions** sekmesini açın. İş akışlarının devre dışı olduğunu söylüyorsa, etkinleştirmek için yeşil düğmeye dokunun, ardından listede **Build AAPS** öğesine dokunun.
 
 (aaps-builder-step5)=
@@ -323,25 +323,25 @@ Bunun için bir secret daha gerekir: `GDRIVE_OAUTH2`. Kurulum sayfasının 6. ad
 
 2. Google hesabınızı seçin ve erişime izin verin. Google uygulamanın doğrulanmadığını söylerse **Advanced** (gelişmiş), ardından **Go to …** (… sitesine git) seçeneğine dokunun.
 
-   ![Choose an account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
+   ![Hesap seçimi](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
-   ![Continue](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
+   ![Devam](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. Yeni sekme bu durumda **This site can't be reached** (bu siteye ulaşılamıyor) veya **127.0.0.1 refused to connect** (127.0.0.1 bağlanmayı reddetti) gibi bir hata gösterir. **Bu beklenen bir durumdur:** Google'ın yanıtı o sekmenin adresindedir. Tap the address bar, then the copy icon next to the address (on a computer: select the whole address and copy it). Adres `http://127.0.0.1:47913/` ile başlar.
+3. Yeni sekme bu durumda **This site can't be reached** (bu siteye ulaşılamıyor) veya **127.0.0.1 refused to connect** (127.0.0.1 bağlanmayı reddetti) gibi bir hata gösterir. **Bu beklenen bir durumdur:** Google'ın yanıtı o sekmenin adresindedir. Adres çubuğuna, ardından adresin yanındaki kopyalama simgesine dokunun (bilgisayarda: adresin tamamını seçip kopyalayın). Adres `http://127.0.0.1:47913/` ile başlar.
 
-   ![This site can't be reached](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
+   ![Bu siteye ulaşılamıyor](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
-   ![Copy icon](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
+   ![Kopyalama simgesi](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
 4. Birkaç dakika içinde kurulum sayfası sekmesine geri dönün: Google'ın yanıtı yalnızca kısa bir süre ve yalnızca bir kez geçerlidir. Adresi **Paste the copied address here** (kopyalanan adresi buraya yapıştırın) alanına yapıştırın ve **Get GDRIVE_OAUTH2** (GDRIVE_OAUTH2'yi al) düğmesine dokunun. Sayfa **GDRIVE_OAUTH2 is ready** (GDRIVE_OAUTH2 hazır) gösterir.
 
-   ![Address pasted](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
+   ![Yapıştırılan adres](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
    ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. **Open the secrets page** (secrets sayfasını aç) düğmesine dokunun. **Copy name** (adı kopyala) düğmesine dokunun, ardından küçük **Name** alanına yapıştırın (ad `GDRIVE_OAUTH2`'dir). **Copy secret** (secret'ı kopyala) düğmesine dokunun, büyük **Secret** kutusuna yapıştırın ve **Add secret** düğmesine dokunun.
 
-   ![Add the secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
+   ![Secret'ı ekleme](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
 Bir sonraki oluşturmadan itibaren APK'lar Google Drive'a da kaydedilir.
 
@@ -364,7 +364,7 @@ Deponuz kendi kendine hiçbir şey oluşturmaz: ne zaman, hangi sürümü ve han
 **İş akışı dosyanızın güncellemeleri** nadirdir: yalnızca **Run workflow** formu değiştiğinde (örneğin yeni bir oluşturma varyantı için) veya deponuz kurulum sayfasının daha eski bir sürümüyle (kısa bir iş akışı dosyası olan boş bir depo) ya da eski şablondan yapıldıysa bir kez. [Doküman güncellemeleri & değişiklikleri](../Maintenance/DocumentationUpdate.md) sayfası bunu bildirir. `KEYSTORE_SET` secret'ınız olduğu gibi kalır. Kurulum sayfasında, 1. adımın sonundaki **Updating your copy** (kopyanızı güncelleme) bölümünü açın:
 
 1. **Open the newest workflow** (en yeni iş akışını aç) düğmesine dokunun. Bilgisayarda dosyanın sağ üstündeki **kopyalama simgesine** ("Copy raw file") tıklayın. Telefonda bunun yerine **düz metin sürümünü** açın, metne basılı tutun, ardından **Select all** (tümünü seç) ve **Copy** (kopyala) seçin.
-2. Tap **Open my workflow file**, then the **⋯** menu at the top right of the file and **Edit file… In place** (on a computer, click the pencil).
+2. **Open my workflow file** (iş akışı dosyamı aç) düğmesine, ardından dosyanın sağ üstündeki **⋯** menüsüne ve **Edit file… In place** seçeneğine dokunun (bilgisayarda kaleme tıklayın).
 3. Metnin tamamını kopyaladığınız iş akışıyla değiştirin (telefonda uzun basın: **Select all**, ardından **Paste** (yapıştır)).
 4. **Commit changes…** düğmesine, ardından **Commit changes** (değişiklikleri kaydet) düğmesine dokunun.
 
@@ -372,7 +372,7 @@ Dosyanın ilk satırı sürümünü gösterir.
 
 ## Troubleshooting
 
-Bir şeyler ters gitti? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+Bir şeyler ters gitti? [AAPS Builder sorun giderme](#aaps-builder-troubleshooting) bölümüne bakın.
 
 ```{toctree}
 :hidden:
