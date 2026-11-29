@@ -13,7 +13,7 @@
 
 ## 2. פתיחת קובץ ההכנה ויצירת ה-keystore
 
-Compatible with iOS (using iPad as an example)
+תואם ל-iOS (בדוגמה נעשה שימוש ב-iPad)
 <!--crowdin: exclude-->
 
 <div align="center" style="max-width: 360px; margin: auto; margin-bottom: 2em;">
