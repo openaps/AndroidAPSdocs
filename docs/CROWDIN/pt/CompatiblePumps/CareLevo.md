@@ -121,7 +121,7 @@ Prima **Descartar patch** no ecrã da bomba e confirme. A administração de ins
 
 Quando um alarme crítico parou o patch, o alarme oferece **Desativar patch** em vez disso. Premir este botão descarta o patch da mesma forma.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Se não for possível contactar o patch, pode mesmo assim descartá-lo. O **AAPS** remove-o e deixa de contar a sua basal temporária e o seu bólus prolongado, mas o próprio patch não recebeu ordem para parar. O **AAPS** avisa: *Não foi possível contactar o patch. Foi removido do AAPS, mas não foi parado, e pode continuar a administrar insulina. Retire-o do corpo.* Retire o patch do corpo imediatamente.
 
 (carelevo-alarms-and-notifications)=
 
