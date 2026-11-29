@@ -70,12 +70,12 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ## Índice da documentação do AAPS
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Como usar esta documentação
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Alterar idioma e versão <./NavigateDoc/ChangeLanguageVersion.md>
+Pesquisar na documentação <./NavigateDoc/SearchDoc.md>
+Atualizações e mudanças na documentação <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
 :caption: 1) Primeiros passos
