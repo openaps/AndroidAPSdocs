@@ -108,7 +108,7 @@ O Git é um programa que permite acompanhar as alterações no código e colabor
 (BuildingAaps-steps-for-installing-git)=
 #### Passos para instalar o Git
 
-1.  Confirme que ainda não tem o **Git** instalado. You can do this by typing “git” in the Windows search bar – if you see **“Git bash”** or some other form of Git, it is already installed and you can go straight to [installing Android Studio](#Building-APK-install-android-studio):
+1.  Confirme que ainda não tem o **Git** instalado. Para isso, escreva «git» na barra de pesquisa do Windows – se vir **«Git bash»** ou outra forma do Git, já está instalado e pode passar diretamente para a [instalação do Android Studio](#Building-APK-install-android-studio):
 
 
 ![Git_installed](../images/Building-the-App/001_check_git_installed.png)
