@@ -1,10 +1,10 @@
 # Tidepool
 
-Tidepool הוא כלי של צד שלישי שאוסף נתונים על רמת הסוכר בדם, אינסולין ופחמימות (וגם את ההערות שמוסיפים לטיפולים). ניתן להשתמש בו כדי לנתח את הנתונים האלה ולשתף אותם עם הצוות הרפואי. החל מגרסה 3.2 של AAPS ניתן להשתמש ב-Tidepool כחלופה ל-Nightscout כדי לעמוד בחלק מהדרישות של משימה 1. It can also be used in combination with Nightscout as an alternative reporting platform that integrates well with clinical settings. This may be the desired option for children using AAPS who want to have the remote monitoring and control capabilities of Nightscout, but want a reporting platform that their clinical team are more comfortable with.
+Tidepool הוא כלי של צד שלישי שאוסף נתונים על רמת הסוכר בדם, אינסולין ופחמימות (וגם את ההערות שמוסיפים לטיפולים). ניתן להשתמש בו כדי לנתח את הנתונים האלה ולשתף אותם עם הצוות הרפואי. החל מגרסה 3.2 של AAPS ניתן להשתמש ב-Tidepool כחלופה ל-Nightscout כדי לעמוד בחלק מהדרישות של משימה 1. ניתן גם להשתמש בו בשילוב עם Nightscout, כפלטפורמת דיווח חלופית שמתאימה היטב לשימוש עם הצוות המטפל. אפשרות זו עשויה להתאים לילדים המשתמשים ב־AAPS ורוצים את יכולות המעקב והשליטה מרחוק של Nightscout, אך מעדיפים פלטפורמת דיווח שהצוות המטפל מכיר טוב יותר.
 
-חשוב להבין ש-Tidepool משמש לדיווח בלבד. It is NOT a real-time follow app. אם יש צורך בעוקבים מלבד הטלפון הראשי של AAPS, יש להגדיר גם Nightscout.
+חשוב להבין ש-Tidepool משמש לדיווח בלבד. זו אינה אפליקציית מעקב בזמן אמת. אם יש צורך בעוקבים מלבד הטלפון הראשי של AAPS, יש להגדיר גם Nightscout.
 
-Note: the Tidepool organization has brought the iOS Loop product to market with FDA approval. This effort has nothing to do with their data reporting platform or AAPS.
+הערה: ארגון Tidepool השיק את מוצר Loop ל-iOS עם אישור FDA. מאמץ זה אינו קשור לפלטפורמת הדיווח שלהם או ל־AAPS.
 
 
 ## שלב 1 - יצירת חשבון Tidepool
@@ -44,7 +44,7 @@ Note: the Tidepool organization has brought the iOS Loop product to market with 
 
 ![הגדרות חיבור כאשר "שימוש בהגדרות החיבור של Nightscout" מופעל](../images/v4/Tidepool/tidepool_connection_settings.png) ![הגדרות חיבור נפרדות עבור Tidepool](../images/v4/Tidepool/tidepool_connection_settings_separate.png)
 
-For more assistance on how to use your data once it is uploaded to Tidepool please visit: [https://www.tidepool.org/viewing-your-data](https://www.tidepool.org/viewing-your-data)
+לעזרה נוספת בשימוש בנתונים לאחר העלאתם ל-Tidepool, בקרו ב-[https://www.tidepool.org/viewing-your-data](https://www.tidepool.org/viewing-your-data)
 
 (tidepool-menu)=
 ## הלחצנים של Tidepool
