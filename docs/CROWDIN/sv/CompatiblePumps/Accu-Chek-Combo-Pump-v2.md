@@ -190,7 +190,7 @@ Längst ned finns dessa knappar:
 - **Ta bort parkoppling**: Tar bort parkopplingen mellan Combo och **AAPS** och Android, efter att du bekräftat **Vill du verkligen ta bort parkopplingen med pumpen?**. När ingen pump är parkopplad ersätts knappen av **Parkoppling**.
 
 (combov2-preferences)=
-## Settings
+## Inställningar
 
 Dessa inställningar finns för Combo-drivrutinen (**Konfiguration** > **Pump** > **Accu-Chek Combo** > **Inställningar**, eller ikonen för inställningar (kugghjulet) på pumpskärmen). Uppifrån och ned:
 
