@@ -74,7 +74,7 @@ AAPS 메인 화면의 [루프 아이콘](#AapsScreens-loop-status)으로 펌프 
   * AAPS와 사용하는 다른 앱(예: xDrip, Juggluco, BYODA)의 현재 [apk](../SettingUpAaps/BuildingAaps.md),
   * 키 저장소 파일(apk를 빌드할 때 만든 파일)과 그 비밀번호,
   * AAPS와 다른 앱의 최신 설정 내보내기 파일,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * **AAPS** 마스터 비밀번호: 이것이 없으면 설정 파일을 가져올 수 없습니다. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
