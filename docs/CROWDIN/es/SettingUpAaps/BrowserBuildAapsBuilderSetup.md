@@ -57,9 +57,9 @@ Ya tienes tu repositorio: cierra la pestaña de GitHub y continúa con esta pág
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Actualizar tu copia (repositorio de AAPS Builder existente)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Tu secreto `KEYSTORE_SET` se queda como está.
+Los pasos de compilación se actualizan solos: en cada compilación, tu repositorio usa la versión publicada por los desarrolladores de AAPS en nightscout/aaps-builder, y no cambia nada en tu repositorio. Solo tienes que sustituir tu archivo de workflow cuando lo anuncie [Actualizaciones y cambios de la documentación](../Maintenance/DocumentationUpdate.md) (por ejemplo, para una nueva variante de compilación), o una vez si tu repositorio se creó con una versión anterior de esta página o a partir de la plantilla antigua. Tu secreto `KEYSTORE_SET` se queda como está.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 
