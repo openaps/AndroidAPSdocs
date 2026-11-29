@@ -25,7 +25,7 @@ Belangrijkste kenmerken van de **Omnipod DASH** ('DASH'):
 - Zomertijd en wijzigingen van tijdzone worden niet automatisch toegepast. Na een wijziging van de klok moet je de Pod zelf bijwerken: druk op **Vernieuwen** op het DASH-pompscherm en druk dan op **Tijd instellen** (zichtbaar als de tijdzones van Pod en telefoon verschillen) of doe een **Profielwissel** (zie [Tijdzonewijziging voor Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash ondersteunt alleen basaalstanden in stappen van 0,05 E/u. Als je in je **AAPS-profiel** een basaal instelt met stappen van 0,01, geeft AAPS geen waarschuwing, ook al rondt de Pod de stand naar boven af op stappen van 0,05. Als je **Pod-geschiedenis** opent op het DASH-pompscherm, zie je dat er 0,05 basaal is ingesteld. Dit betekent ook dat de laagste basaalstand die de DASH in **AAPS** toestaat 0,05 E/u is.
 - Het instellingenbestand bevat de actieve Podsessie. Exporteer je instellingen na elke Podactivering, en lees [Instellingen exporteren en importeren](#omnipod-dash-export-import) voordat je instellingen importeert.
-- Bij het instellen van een nieuw basaalprofiel onderbreekt DASH de toediening voordat het nieuwe basale **Profiel** wordt ingesteld. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Zie het deel [Insulinetoediening hervatten](#omnipod-dash-resuming-insulin-delivery) voor details.
+- Bij het instellen van een nieuw basaalprofiel onderbreekt DASH de toediening voordat het nieuwe basale **Profiel** wordt ingesteld. Bij een onderbreking van de communicatie of een fout kan de toediening onderbroken blijven tot **AAPS** het basaalprofiel opnieuw instelt (elke 15 minuten) of tot je de toediening zelf hervat. Zie het deel [Insulinetoediening hervatten](#omnipod-dash-resuming-insulin-delivery) voor details.
 - Als waarschuwingen zijn ingesteld en de Pod bijna verloopt, blijft de Pod piepen tot de waarschuwingen zijn gedempt. Zie [Pod-alarmen dempen](#omnipod-dash-silencing-pod-alerts) voor details.
 - Er zijn een aantal bekende problemen met Bluetooth die problemen bij het activeren van een Pod kunnen geven. Zie [Bluetooth-probleemoplossing](../GettingHelp/BluetoothTroubleshooting.md) voor de bekende problemen en oplossingen.
 
@@ -150,7 +150,7 @@ Het pictogram **Instellingen** (tandwiel) rechtsboven opent de [Dash-instellinge
 
 - **Harde einddatum Pod:** Het einde van de extra tijd van de Pod (8 uur na **Pod verloopt**, voor een maximale levensduur van de Pod van 80 uur). De tekst wordt geel als de extra tijd begint (bij **Pod verloopt**) en rood in de laatste 4 uur voor het harde einde. Tijdens de extra tijd toont het veld ook de resterende tijd, bijvoorbeeld *(17m resterend)*. Bij het harde einde stopt de Pod met insuline toedienen en moet hij vervangen worden.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![Pod verloopt in geel en Harde einddatum Pod in rood, minder dan een uur voor de harde einddatum](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Pod-status:** De status van de Pod: **Geen actieve Pod**, **Setup wordt uitgevoerd**, **Actief**, **Onderbroken** of, na een Pod-fout, **ALARM**.
 
@@ -189,7 +189,7 @@ De knoppen onderaan het pompscherm veranderen met de status van de Pod. Alleen d
 - **Alarmen dempen:** Stopt de piepjes van Pod-waarschuwingen (bijvoorbeeld Pod verloopt of laag reservoir). Alleen getoond als de Pod een actieve waarschuwing heeft. Zie [Pod-alarmen dempen](#omnipod-dash-silencing-pod-alerts).
 
 - **Toediening hervatten:** Hervat de insulinetoediening op een onderbroken Pod. Alleen getoond als de toediening onderbroken is. Zie [Insulinetoediening hervatten](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Er is geen knop **Onderbreken**. Om de insulinetoediening een tijdje te stoppen, gebruik je **Verbreek verbinding met de pomp** via het [loop-pictogram](#AapsScreens-loop-status) op het hoofdscherm: zie [De pomp afkoppelen om te douchen of te sporten](#pumps-cannulas-disconnecting).*
 
 - **Tijd instellen:** Zet de Pod op de tijdzone van je telefoon door je basale **Profiel** opnieuw te sturen. Alleen getoond als de tijdzone van de Pod anders is dan de tijdzone van je telefoon.
 
@@ -533,7 +533,7 @@ Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/Pods, 
 
 ### Toediening onderbroken
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** zet een **TBR** van nul op de Pod en houdt je **IOB** juist. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - Het DASH-pompscherm heeft geen knop **Onderbreken**. Om de insulinetoediening een tijdje te stoppen, druk je op het [loop-pictogram](#AapsScreens-loop-status) op het hoofdscherm en kies je **Verbreek verbinding met de pomp** met de tijdsduur die je nodig hebt. **AAPS** zet een **TBR** van nul op de Pod en houdt je **IOB** juist. Zie [De pomp afkoppelen om te douchen of te sporten](#pumps-cannulas-disconnecting).
   - Bij **Profielwisselingen** moet DASH de toediening onderbreken voordat het nieuwe basale **Profiel** wordt ingesteld. Als de communicatie tussen de twee opdrachten mislukt, kan de toediening onderbroken blijven. Als dit gebeurt:
      - Er wordt geen insuline toegediend, ook geen basaal, SMB, handmatige bolus enz.
      - Je kunt een melding krijgen dat een van de opdrachten niet bevestigd is: dit hangt af van het moment waarop de fout gebeurde.
