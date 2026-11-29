@@ -64,7 +64,7 @@ Denk daran, „Audio importieren“ auszuschalten, damit xDrip nicht jedes Mal e
 ## AAPS zum Kalibrieren in xDrip nutzen
 
 - Wenn Du AAPS zum Kalibrieren nutzen möchtest, gehe in xDrip zu Einstellungen → Inter-App Einstellungen → Akzeptiere Kalibrierungen und wähle AN. 
-- You may also want to review the options in Settings → Less Common Settings → Advanced Calibration Settings. Du solltest auch die Optionen in Einstellungen → Erweiterte Einstellungen → Erweiterte Kalibrierung kontrollieren.
+- Du solltest auch die Optionen in Einstellungen → Erweiterte Einstellungen → Erweiterte Kalibrierung kontrollieren.
 
 ## Dexcom-Sensoren
 
@@ -145,7 +145,7 @@ Folge den Anweisungen:
 
 ### Batteriestand Libre Smart Reader
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- Der Akkustand von Bridges wie MiaoMiao kann in AAPS angezeigt werden (nicht bei Blucon).
 - Details findest Du auf der [Screenshots-Seite](#screens-sensor-level-battery).
 
 ### Libre Transmitter verbinden und Sensor starten
