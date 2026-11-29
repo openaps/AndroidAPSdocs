@@ -422,9 +422,9 @@ Nowy wykres jest dodawany pod pozostałymi – tu drugi dodatkowy wykres z **SEN
 
 Większości użytkowników wystarcza taki układ dodatkowych wykresów:
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* Wykres 1 z IOB, BAS
+* Wykres 2 z COB i zmianą wrażliwości
+* Wykres 3 z odchyleniami i BGI.
 
 #### Całkowita insulina (ABS)
 
