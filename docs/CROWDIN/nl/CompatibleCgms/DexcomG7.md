@@ -30,7 +30,7 @@ Dexcom BYODA is nu een zeer oude versie van de app en kan niet bijgewerkt worden
 -   Verwijder de originele Dexcom-app
 -   Installeer de gedownloade apk
 -   Voer de sensorcode in de aangepaste (patched) app in
--   After a short time BYODA should pick up the sensor signal.
+-   Na korte tijd moet BYODA het signaal van de sensor oppikken.
 
 (DexcomG7-xdrip-companion-app)=
 
@@ -40,9 +40,9 @@ De officiële Dexcom-app blijft met de sensor verbonden. xDrip leest de glucosew
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** ziet xDrip in de Companion App-modus niet als een [vertrouwde bron van BG-gegevens](#GettingStarted-TrustedBGSource): SMB's zijn niet altijd toegestaan.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+Wil je de notificaties van de Dexcom-app zonder xDrip lezen, als vertrouwde gegevensbron, gebruik dan de [Notificatielezer](#DexcomG7-notification-reader).
 ```
 
 ### De notificaties van de Dexcom-app lezen
@@ -106,49 +106,49 @@ Versie 9.0+ nodig
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. Notificatielezer (G7, ONE+ en Stelo)
 
-De officiële Dexcom-app blijft met de sensor verbonden. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+De officiële Dexcom-app blijft met de sensor verbonden. **AAPS** leest de glucosewaarde direct uit de notificatie van de Dexcom-app, zonder een andere app ertussen.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Metingen van de Dexcom G7-, ONE+- en Stelo-apps zijn een [vertrouwde bron van BG-gegevens](#GettingStarted-TrustedBGSource): SMB's kunnen altijd toegestaan worden.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+Vergeleken met de andere methodes op deze pagina heeft de Notificatielezer beperkingen:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **Geen trendpijl** en **geen backfill**: metingen die gemist worden terwijl de telefoon uit stond of buiten bereik was, gaan verloren.
+- Elke meting krijgt de tijd waarop de notificatie verscheen, niet de exacte tijd van de sensormeting.
+- Alleen waarden tussen 40 en 405 mg/dl (2,2 en 22,5 mmol/l) worden gelezen. "LOW" en "HIGH" worden niet gelezen.
+- Stelo geeft elke 15 minuten een meting.
 
-### Set up the Dexcom app
+### De Dexcom-app instellen
 
 - Houd de Dexcom-app geïnstalleerd en verbonden met de sensor.
-- Make sure the Dexcom app shows the current glucose value in its notification. De notificaties moeten zichtbaar blijven: zet ze niet op stil en verberg ze niet.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- Zorg dat de Dexcom-app de actuele glucosewaarde in de notificatie toont. De notificaties moeten zichtbaar blijven: zet ze niet op stil en verberg ze niet.
+- Gebruik in de Dexcom-app dezelfde glucose-eenheden (mg/dl of mmol/l) als in **AAPS**. Anders kan **AAPS** de waarde niet lezen.
 
 ### Configuratie in AAPS
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- Selecteer **Notificatielezer** in [**Configuratie → BG bron**](#Config-Builder-bg-source) en bevestig de wijziging.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![BG bron: Notificatielezer geselecteerd](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- Terug op het hoofdscherm toont **AAPS** **Vereiste machtigingen**. Tik naast **Toegang tot notificaties** op **Toestaan**.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![Vereiste machtigingen: Toegang tot notificaties](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android opent de lijst voor toegang tot meldingen (de naam hangt af van je Android-versie, bijvoorbeeld *Meldingen lezen, beantwoorden en beheren*). Selecteer **AAPS**, zet **Toegang tot meldingen toestaan** aan en bevestig met **Toestaan**.
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android vraagt om toegang tot meldingen toe te staan voor AAPS](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android waarschuwt dat **AAPS** al je meldingen zou kunnen lezen. **AAPS** leest alleen de notificaties van ondersteunde CGM-apps en negeert alle andere.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![Toegang tot meldingen toegestaan voor AAPS](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Ga dan terug naar het scherm voor toegang tot meldingen en sta de toegang toe.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- Als **Toegang tot meldingen toestaan** grijs is (*Beheerd door beperkte instelling*), blokkeert Android dit omdat **AAPS** niet uit de Play Store is geïnstalleerd. Open de app-info van **AAPS** (druk lang op het **AAPS**-pictogram > **App-info**), tik rechtsboven op het menu met de drie puntjes en selecteer **Beperkte instellingen toestaan**. Ga dan terug naar het scherm voor toegang tot meldingen en sta de toegang toe.
+- Metingen verschijnen in **AAPS** als de Dexcom-app een nieuwe waarde toont.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Als de notificatie van de Dexcom-app meer dan één glucosegetal toont, of geen, slaat **AAPS** die notificatie over.
 ```
