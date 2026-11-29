@@ -2,19 +2,19 @@
 
 ## AAPS完全依靠志愿者运营，无任何付费员工。​
 
-Developers are parents, caregivers, loved ones and people with diabetes working together to develop and improve a solution to a very common want. 开发者无偿贡献个人时间，但若要求他们额外承担成本来维护这一开源免费的技术成果，实有失公允。​
+开发者包括父母、照护者、亲人和糖尿病患者，他们一起合作，开发并改进一个满足普遍需求的解决方案。开发者无偿贡献个人时间，但若要求他们额外承担成本来维护这一开源免费的技术成果，实有失公允。​
 
 *开发者需配备备用手机和备用胰岛素泵以完整测试新系统——因其稳定性未经验证前严禁用于人体。​ 新型设备上市后需及时进行兼容性测试。​ 部分捐赠资金需用于国际物流费用，以向开发者递送测试设备。​ 有时，资助开发者走出封闭的工作环境，在会议和活动中交流碰撞创意与专业见解，也是一种值得支持的方式。​*
 
 (donate-to-aaps)=
 
-### How can I donate?
+### 我可以如何捐款？
 
-You can support **AAPS** in several ways:
+您可以通过以下几种方式支持 **AAPS**：
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout 基金会（Nightscout Foundation）：**在 [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/) 捐款。
+* **Ko-fi：**在 [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone) 资助让 AAPS 获得医疗器械认证的工作。
+* **比特币（Bitcoin）：**发送到此地址 **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## 我具备编程能力！​ 如何参与？​
 
@@ -33,7 +33,7 @@ You can support **AAPS** in several ways:
 
 您也可以同时或后续参与文档翻译工作，我们非常欢迎！​
 
-You can check the state of translations for the languages app and documentation [here](StateOfTranslations.md).
+您可以在[这里](StateOfTranslations.md)查看应用和文档各语言的翻译进度。
 
 * 如需将**应用程序**翻译为其他语言（感谢您的贡献），请使用[Crowdin](https://crowdin.com/project/androidaps)平台。​
 * 如需将**文档**翻译为其他语言（感谢您的贡献），请使用[Crowdin](https://crowdin.com/project/androidapsdocs)平台。​ 
