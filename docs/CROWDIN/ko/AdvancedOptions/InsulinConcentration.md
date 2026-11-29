@@ -185,11 +185,11 @@ U100 인슐린에서 시작하는 경우, 모든 프로파일, 이력 데이터,
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+새 농도의 프로파일이 펌프에 쓰이기 전에 새 인슐린이 이미 펌프 안에 들어 있습니다. 프로파일이 쓰일 때까지 펌프는 잘못된 양의 인슐린을 주입합니다.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- 프로파일이 아직 쓰이지 않은 동안 **AAPS**는 볼러스, SMB, 임시 기저(TBR), 확장 볼러스를 거부합니다: *새 인슐린의 프로파일이 아직 펌프에 쓰이지 않았습니다. 프로파일이 쓰일 때까지 인슐린을 주입할 수 없습니다.* 프라임과 취소는 계속 작동합니다.
+- 프로파일 쓰기에 실패하면 **AAPS**는 **인슐린 교체 실패** 알람을 울리고, 프로파일이 쓰일 때까지 다시 시도할 때마다 알람을 다시 울립니다. **펌프를 분리하거나 몸에서 떼어 내고**, 혈당을 확인하고, 필요하면 다른 방법으로 인슐린을 주입하십시오. 프로파일이 쓰인 뒤에만 펌프를 다시 연결하십시오.
+- 프라임 자체가 실패하면 인슐린도 전환되지 않습니다. 새 인슐린이 이미 펌프에 들어 있다면 펌프를 연결하지 말고 인슐린 교체를 다시 실행하십시오.
 ```
 
 인슐린을 바꿀 때 임시 **프로파일 전환**(기간이 있는 전환)이 실행 중이면, 임시 전환이 끝난 후 돌아오는 프로파일에도 새 인슐린이 적용됩니다. 이전 인슐린은 돌아오지 않습니다.
