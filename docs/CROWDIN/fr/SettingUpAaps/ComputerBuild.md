@@ -29,7 +29,7 @@ Consultez la [Foire Aux Questions (FAQ)](../UsefulLinks/FAQ.md) pour plus de dé
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                  | testé jusqu'à Quail 4                                  | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                  | testé jusqu'à Quail 4                                  | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                  | testé jusqu'à Quail 4                                  | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                 | Latest                                                 | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                 | Dernière version                                       | 9.8    | 21  |
 
 La « version préférée » est fournie avec la bonne version de JVM. La version préférée est aussi la version minimale que vous pouvez utiliser pour compiler **AAPS**. Vous ne pourrez **PAS** compiler avec une version plus ancienne que la version « préférée ». Si vous utilisez une autre version, vous pouvez rencontrer des problèmes liés à la version de JVM. Voir la page [Dépannage d'Android Studio](#troubleshooting_androidstudio-uncommitted-changes) pour vous aider à résoudre ces problèmes. Si votre version actuelle d'Android Studio n'est pas dans le tableau, vous devez d'abord la mettre à jour.
 
@@ -41,27 +41,27 @@ La version de Gradle est liée au code source. Vous aurez toujours la bonne vers
 <tbody>
   <tr>
     <th class="tg-baqh">OS (seulement 64 bits)</th>
-    <td class="tg-baqh">Windows 10 or higher</td>
-    <td class="tg-baqh">macOS 12 or higher</td>
-    <td class="tg-baqh">Any Linux distribution that supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 or later</td>
+    <td class="tg-baqh">Windows 10 ou plus récent</td>
+    <td class="tg-baqh">macOS 12 ou plus récent</td>
+    <td class="tg-baqh">Toute distribution Linux compatible avec Gnome, KDE ou Unity DE ;&nbsp;&nbsp;GNU C Library (glibc) 2.31 ou plus récente</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">CPU (seulement 64 bits)</th>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">virtualization support</a> (Intel VT-x or AMD-V) enabled in the BIOS</td>
-    <td class="tg-baqh">Apple Silicon (M1 or newer), or 6th generation Intel Core or newer (support for Intel Macs is being phased out)</td>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with virtualization support (Intel VT-x or AMD-V) enabled in the BIOS</td>
+    <td class="tg-baqh">Processeur x86_64 de 2017 ou plus récent (Intel Core i5 de 8e génération, AMD Ryzen ou plus récent) avec la <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">prise en charge de la virtualisation</a> (Intel VT-x ou AMD-V) activée dans le BIOS</td>
+    <td class="tg-baqh">Apple Silicon (M1 ou plus récent), ou Intel Core de 6e génération ou plus récent (la prise en charge des Mac Intel est en cours d'abandon)</td>
+    <td class="tg-baqh">Processeur x86_64 de 2017 ou plus récent (Intel Core i5 de 8e génération, AMD Ryzen ou plus récent) avec la prise en charge de la virtualisation (Intel VT-x ou AMD-V) activée dans le BIOS</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">RAM</th>
-    <td class="tg-baqh" colspan="3"><p align="center">16GB or more (8GB is the strict minimum for Android Studio alone, 32GB is recommended)</td>
+    <td class="tg-baqh" colspan="3"><p align="center">16 Go ou plus (8 Go est le strict minimum pour Android Studio seul, 32 Go sont recommandés)</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Disque</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 32GB free space. Un SSD est recommandé.</td>
+    <td class="tg-baqh" colspan="3"><p align="center">Au moins 32 Go d'espace libre. Un SSD est recommandé.</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Résolution</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 minimum (1920 x 1080 recommended)<br></td>
+    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 minimum (1920 x 1080 recommandé)<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
@@ -113,7 +113,7 @@ Git est un programme qui permet de suivre les changements dans le code et de col
 
 ![Git_installed](../images/Building-the-App/001_check_git_installed.png)
 
-2. If you don’t have Git installed, download and install the latest version for your system from the "Download" section [**here**](https://git-scm.com/downloads). N'importe quelle version récente de Git devrait fonctionner, sélectionnez la version correspondant à votre système d'exploitation : Mac, Windows ou Linux.
+2. Si Git n'est pas installé, téléchargez et installez la dernière version pour votre système depuis la section « Download » [**ici**](https://git-scm.com/downloads). N'importe quelle version récente de Git devrait fonctionner, sélectionnez la version correspondant à votre système d'exploitation : Mac, Windows ou Linux.
 
 **Note pour les utilisateurs de Mac :** la page Web de Git vous proposera également d'installer un programme supplémentaire appelé "homebrew" pour faciliter l'installation. Si vous installez Git via homebrew, vous n'avez pas besoin de modifier la configuration.
 
@@ -170,7 +170,7 @@ Une fois terminé, appuyez sur « Next »
 
 ![Installation_Complete](../images/Building-the-App/015_InstallLadybug.png)
 
-In the last step, click on "Finish" to start Android Studio for the first time.
+À la dernière étape, cliquez sur « Finish » pour démarrer Android Studio pour la première fois.
 
 ![Completing_Android_Studio_Setup](../images/Building-the-App/016_InstallLadybug.png)
 
@@ -302,7 +302,7 @@ En haut à gauche d'**Android Studio**, ouvrez le menu hamburger et allez dans *
 
 ![Version_control_Git](../images/Building-the-App/038_SettingsGit.png)
 
-Check if **Android Studio** can automatically locate the correct **Path to Git executable** by clicking the button "Test" (1):
+Vérifiez si **Android Studio** trouve automatiquement le bon **Path to Git executable** (chemin de l'exécutable Git) en cliquant sur le bouton « Test » (1) :
 
 ![Git Executable (exécutable Git)](../images/Building-the-App/039_GitTest.png)
 
@@ -369,7 +369,7 @@ Si vous avez déjà compilé AAPS, NE créez PAS de nouveau keystore : sélecti
 
 ```{admonition} WARNING!
 :class: warning
-Notez bien pour vous-même l'endroit où votre keystore est enregistré. You will need it when you build the next AAPS update!
+Notez bien pour vous-même l'endroit où votre keystore est enregistré. Vous en aurez besoin pour compiler la prochaine mise à jour d'AAPS !
 ```
 
 * Choisissez maintenant un mot de passe simple (et notez-le), saisissez-le dans le champ du mot de passe (2) et confirmez-le (2).
