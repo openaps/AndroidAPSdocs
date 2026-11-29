@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# AP550 insulino pompa
 
-_Insulin Pump uAP 550S_
+_Insulino pompa uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_Šios instrukcijos skirtos AAPS ir pompos nustatymui, jei naudojate uAP 550S. Tvarkyklė su pompa jungiasi per Bluetooth LE._
 
-The pump runs on standard **AAA batteries**.
+Pompa veikia su įprastomis **AAA baterijomis**.
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## Pompos susiejimas
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* AAPS pagrindiniame ekrane viršutiniame kairiajame kampe paspauskite meniu mygtuką (trys brūkšniai) ir atidarykite **Konfigūratorius**.
+* Pompų skiltyje pasirinkite **AP550**. ![AAPS AP550 konfigūratoriuje](../images/AP550/configureBuilder.jpg)
+* Atsidaro AP550 apžvalgos ekranas. Palieskite ryšio kortelę su užrašu **„Insulino pompa nesusieta“**. Taip pat galite paspausti apačioje esantį mygtuką **„Susieti“**
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![AAPS AP550 apžvalga, pompa nesusieta](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* Paleidžiamas susiejimo vediklis. Pompą galite rasti dviem būdais:
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **Skenuoti** — vediklis 15 sekundžių ieško netoliese esančių pompų ir rodo jų pavadinimą bei serijos numerį (serijos numeris yra ant pompos galinės etiketės). Sąraše palieskite savo pompą.
+  2. **QR kodas** — palieskite „Nuskaityti QR kodą“ ir nukreipkite kamerą į QR kodą **pompos galinėje pusėje**. QR kode yra modelis ir serijos numeris. Tada AAPS ieško tol, kol randa pompą su šiuo serijos numeriu.
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![AP550 susiejimo vediklis, paieška](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* AAPS jungiasi prie pompos („Jungiamasi per Bluetooth...“).
+* **Įveskite 6 skaitmenų susiejimo kodą, kurį rodo pompa.** Kodą taip pat turite patvirtinti pompoje. Tai veikia kaip įprastas Bluetooth susiejimas, pavyzdžiui, telefono ir automobilio garso sistemos. ![AP550 susiejimo kodo įvedimas](../images/AP550/Enter_pairing_code.jpg)
+* Jei kodas neteisingas, galite bandyti dar kartą. Po antro neteisingo kodo ryšys nutrūksta ir pradedate iš naujo nuo paieškos žingsnio.
+* Kai susiejimas pavyksta, matote „Pompa sėkmingai susieta“. Paspauskite OK ir grįžkite į apžvalgą.
 
-## Operating the pump
+## Pompos valdymas
 
-The default password to enter the menu on the pump is **211**.
+Numatytasis slaptažodis pompos meniu atidaryti yra **211**.
 
 
-### Unlocking the pump
+### Pompos atrakinimas
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **Dukart palieskite apskritimą ekrane**, kad ekranas įsijungtų.
+2. Palieskite **atrakinimo mygtuką**.
+3. **Braukite aukštyn**, kad atrakintumėte. ![AP550 pompos atrakinimas](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### Pompos mygtukai
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+Žemiau esančioje lentelėje pateikti pagrindiniai AP550 pompos mygtukai ir ką kiekvienas iš jų daro. Vienoje ekrano nuotraukoje gali būti keli mygtukai; tada nuotrauka užima kelias eilutes, o kiekvienas mygtukas turi savo aprašymo eilutę.
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>Mygtukas</th>
     <th>Description</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="mygtukai"></td>
+    <td>1: Stop pump Injection (sustabdyti insulino tiekimą)</td>
   </tr>
-  <tr><td>2: bolus</td></tr>
-  <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>2: bolus (bolusas)</td></tr>
+  <tr><td>3: basal (valandinė bazė)</td></tr>
+  <tr><td>4: Change the infusion set (keisti infuzijos sistemą)</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="mygtukai"></td>
+    <td>1: Settings (nustatymai)</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2: History (istorija)</td></tr>
+  <tr><td>3: Device Info (informacija apie įrenginį)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="bazės meniu"></td>
+    <td>1: Normal Basal Rate (įprasta valandinė bazė)</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2: Temporary Basal Rate (laikina bazė)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="mygtukai"></td>
+    <td>1: Nustatyti laikiną bazę procentais.</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2: Nustatyti laikiną bazę kaip dydį (V/val)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="mygtukai"></td>
+    <td>1: Manual Bolus (rankinis bolusas)</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2: Preset Bolus (iš anksto nustatytas bolusas)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
-    <td>1: Alarm</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="mygtukai"></td>
+    <td>1: Alarm (signalai)</td>
   </tr>
-  <tr><td>2: Time</td></tr>
-  <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>2: Time (laikas)</td></tr>
+  <tr><td>3: Infusion (insulino tiekimas)</td></tr>
+  <tr><td>4: Wireless (belaidis ryšys)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="mygtukai"></td>
+    <td>1: Bolus Settings (boluso nustatymai)</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2: Low Reservoir Threshold (senkančio rezervuaro riba)</td></tr>
+  <tr><td>3: Max basal (maksimali bazė)</td></tr>
+  <tr><td>4: Max bolus (maksimalus bolusas)</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### Rezervuaro ir infuzijos sistemos keitimas
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+Pagrindinio meniu mygtukas **Change the infusion set** naudojamas visada, kai reikia atidaryti insulino tiekimo liniją. Yra dvi situacijos:
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* rezervuare baigėsi insulinas ir rezervuarą reikia pakeisti nauju:
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550 rezervuaro keitimas, 1–3 žingsniai](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550 rezervuaro keitimas, 4–6 žingsniai](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550 rezervuaro keitimas, 7–9 žingsniai](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550 rezervuaro keitimas, 10–12 žingsniai](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550 rezervuaro keitimas, 13 ir 14 žingsniai](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* reikia pakeisti infuzijos sistemą (vamzdelį ir kaniulę):
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550 tik užpildymas, 1–3 žingsniai](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550 tik užpildymas, 4–6 žingsniai](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550 tik užpildymas, 7–9 žingsniai](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550 tik užpildymas, 10–12 žingsniai](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### Pompos signalai
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+Kai reikia jūsų dėmesio, pompa rodo signalo ekraną. Žemiau esančiame paveikslėlyje matyti signalai taip, kaip juos rodo pompa, kartu su mygtukais, kuriuos galite paspausti. Kiekvienas signalas paaiškintas lentelėje.
 
 
 <table>
   <tr>
     <th>Alarm</th>
-    <th>Meaning / what to do</th>
+    <th>Reikšmė / ką daryti</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pompos signalai"></td>
+    <td><strong>H1 Pump battery empty</strong> (pompos baterijos tuščios) — AAA baterijos išsikrovė. Nedelsdami jas pakeiskite.</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 Abnormal pump motor</strong> (pompos variklio gedimas) — pompa aptiko variklio gedimą. Nebenaudokite pompos ir kreipkitės į tiekėją.</td></tr>
+  <tr><td><strong>H3 Insulin depleted</strong> (insulinas baigėsi) — insulinas baigėsi. Suleidimo užbaigti neįmanoma.</td></tr>
+  <tr><td><strong>H4 Occlusion</strong> (užsikimšimas) — vamzdelis arba kaniulė užsikimšo. Patikrinkite infuzijos sistemą ir, jei reikia, ją pakeiskite.</td></tr>
+  <tr><td><strong>L1 Reservoir empty</strong> (nėra rezervuaro) — rezervuaras neaptiktas.</td></tr>
+  <tr><td><strong>L2 Pipeline detachment</strong> (atsijungė vamzdelis) — vamzdelis atsijungė. Vėl prijunkite arba pakeiskite infuzijos sistemą.</td></tr>
+  <tr><td><strong>L3 Low battery</strong> (senka baterija) — baterijos beveik išsikrovusios. Netrukus jas pakeiskite.</td></tr>
+  <tr><td><strong>L4 Insufficient insulin</strong> (nepakanka insulino) — likęs insulino kiekis yra mažesnis už signalo ribą.</td></tr>
 </table>
 
-### Pump prompts
+### Pompos raginimai
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+Be signalų, pompa taip pat rodo **raginimus**: trumpus ekranus, kuriuose prašoma patvirtinti veiksmą arba pranešama apie pompos būseną. Žemiau esančioje lentelėje parodytas kiekvienas raginimo ekranas ir paaiškinta, ką jis reiškia.
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>Raginimas</th><th>Reikšmė</th>
+    <th>Raginimas</th><th>Reikšmė</th>
+    <th>Raginimas</th><th>Reikšmė</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="raginimas 1"></td>
+    <td>Įrenginys per ilgai buvo išjungtas. Iš naujo nustatykite laiką.</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="raginimas 2"></td>
+    <td>Vertė viršija maksimalią. Įveskite iš naujo.</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="raginimas 3"></td>
+    <td>Prieš ** min. suleista ** V.</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="raginimas 4"></td>
+    <td>Šiam bolusui galima suleisti daugiausia ** V.</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="raginimas 5"></td>
+    <td>Pasiekta 4 valandų boluso riba: ** V.</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="raginimas 6"></td>
+    <td>Pasiekta paros boluso riba: ** V.</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="raginimas 7"></td>
+    <td>Bolusas nutrauktas. Patikrinkite įrašą.</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="raginimas 8"></td>
+    <td>Esant dabartiniam signalui, insulino tiekimo atnaujinti negalima.</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="raginimas 9"></td>
+    <td>Vyksta bolusas. Infuzijos sistemos keisti negalima.</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="raginimas 10"></td>
+    <td>Vyksta laikina bazė. Infuzijos sistemos keisti negalima.</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="raginimas 11"></td>
+    <td>Vyksta bolusas. Redaguoti negalima.</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="raginimas 12"></td>
+    <td>Vyksta laikina bazė. Redaguoti negalima.</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="raginimas 13"></td>
+    <td>Dozė lygi 0. Nustatyti negalima.</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="raginimas 14"></td>
+    <td>Insulino tiekimas pristabdytas. Norėdami atnaujinti insulino tiekimą, eikite į pagrindinį ekraną.</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="raginimas 15"></td>
+    <td>Visas insulino tiekimas pristabdytas. Redaguoti negalima.</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="raginimas 16"></td>
+    <td>Baterija nėra nauja.</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="raginimas 17"></td>
+    <td>Pakeiskite bateriją.</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="raginimas 18"></td>
+    <td>Iš naujo nustatykite laiką.</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="raginimas 19"></td>
+    <td>Iš naujo nustatykite insulino pompos parametrus.</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="raginimas 20"></td>
+    <td>Yra nebaigtas veiksmas.</td>
   </tr>
 </table>
 
-## Overview screen
+## Apžvalgos ekranas
 
-The AP550 overview screen shows the state of the pump:
+AP550 apžvalgos ekranas rodo pompos būseną:
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* Ryšio kortelė viršuje: palieskite ją, kad **prisijungtumėte** arba **atsijungtumėte**.
+* Informacijos eilutės: serijos numeris, baterija, paskutinis prisijungimas, paros insulinas, rezervuaras, pagrindinis bazės dydis, bazės žingsnis, boluso žingsnis, programinė įranga, maks. bolusas, maks. bazė.
+* **Pompos istorija** — bolusai, laikinos bazės, signalai, užpildymai ir kita. Ši istorija gaunama iš pačios pompos ir lieka telefone.
+* **Sustabdyti pompos tiekimą / Atnaujinti pompos tiekimą** — sustabdyti arba atnaujinti pompos veikimą. AAPS pirmiausia paprašo patvirtinti.
+* **Ryšio būsena** — ankstesnių prisijungimų ir atsijungimų sąrašas.
+* **Įjungti / išjungti pompos garsą** — nutildyti pompą arba vėl įjungti jos garsą. AAPS pirmiausia paprašo patvirtinti.
 
 ## Parametrai
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+Pompos nustatymus atidarykite per Konfigūratorių (krumpliaratis šalia AP550):
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
-* **Unpair** — forgets the pump.
+* **Rodyti bazę procentais** — pompa naudoja laikinas bazes procentais (10 % – 300 %). Kai ši parinktis įjungta, AAPS siunčia ir rodo laikinas bazes procentais, o ne V/val.
+* **Hipoglikemijos rizikos įspėjimas** — pompa perspėja, kai artimiausiu metu tikėtina žema glikemija. AAPS riziką tikrina kartą per dieną ir po kiekvieno boluso.
+* **Atsieti** — pompa pamirštama.
 
-## Bolus limits
+## Boluso ribos
 
-The pump and the driver limit how much insulin can be given:
+Pompa ir tvarkyklė riboja, kiek insulino galima suleisti:
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* Maksimalus vienkartinis bolusas — nustatomas pompoje.
+* **4 valandų bendro boluso riba** — 2 kartus didesnė už pompos maksimalų bolusą.
+* **Paros bendro boluso riba** — 4 kartus didesnė už pompos maksimalų bolusą.
 
-AAPS blocks a bolus which would go over one of these limits.
+AAPS blokuoja bolusą, kuris viršytų bet kurią iš šių ribų.
 
-## Errors and alarms
+## Klaidos ir signalai
 
-### Errors during insulin delivery
+### Klaidos tiekiant insuliną
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+Jei boluso metu nutrūksta ryšys (pavyzdžiui, nueinate toliau nuo telefono), AAPS parodo pranešimą, kad nutrūko ryšys su pompa, ir paprašo **pompoje patikrinti, kiek boluso iš tikrųjų suleista**. Tikrasis kiekis nuskaitomas iš pompos kito prisijungimo metu.
 
-### Delivery error codes
+### Tiekimo klaidų kodai
 
-When a delivery fails, the pump reports a code. The most important ones:
+Kai tiekimas nepavyksta, pompa praneša kodą. Svarbiausi kodai:
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| Kodas | Reikšmė                                                         |
+| ----- | --------------------------------------------------------------- |
+| 01    | Tiekimas pristabdytas rankiniu būdu                             |
+| 03    | Pompos variklio gedimas                                         |
+| 04    | Pompos baterija tuščia                                          |
+| 05    | Pasiekta paros dozės riba                                       |
+| 06    | Užsikimšimas (užsikimšo pompos vamzdelis)                       |
+| 07    | Rezervuaras tuščias                                             |
+| 08    | Atsijungė vamzdelis                                             |
+| 09    | Bolusas viršija pompos maksimumą                                |
+| 10    | Senka baterija — arba pompoje jau vyksta bolusas / laikina bazė |
+| 12    | Ryšio klaida, vėl prijunkite pompą                              |
 
 ### Ryšio problemos
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+Kol AAPS bando prisijungti prie pompos, jis kas kelias minutes primena:
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. Įsitikinkite, kad pompa yra ryšio zonoje.
+2. Įsitikinkite, kad pompos ir telefono Bluetooth įjungtas.
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+Jei AAPS daugiau nei 10 minučių negauna glikemijos duomenų, jis parodo pranešimą („AAPS glikemijos duomenys prarasti“), kad galėtumėte patikrinti ryšį.
 
-### Basal profile mismatch
+### Bazinio profilio neatitikimas
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+Jei bazinis profilis pompoje neatitinka profilio AAPS, pompa praneša savo dydį (pavyzdžiui, „pompos valandinė bazė: 0,80 V/val, iš naujo nustatykite profilį“). Iš naujo išsiųskite profilį iš AAPS.
 
-## Unpair and switching phone
+## Atsiejimas ir telefono keitimas
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **Atsieti** — pompos nustatymuose paspauskite „Atsieti“ ir patvirtinkite. Tvarkyklė pamiršta pompos adresą ir serijos numerį. Pompa lieka susieta Android Bluetooth nustatymuose; jei norite, ją galite pašalinti ir ten.
+* **Susieti kitą pompą** — tiesiog vėl paleiskite susiejimo vediklį. Susiejus naują pompą, sena registracija pakeičiama, o senos pompos istorija nesujungiama.
+* **Telefono keitimas** — senajame telefone atsiekite pompą (arba tiesiog susiekite iš naujo), tada senajame telefone [eksportuokite nustatymus](../Maintenance/ExportImportSettings.md), įdiekite AAPS naujajame telefone ir [importuokite nustatymus](../Maintenance/ExportImportSettings.md). Jei ryšys neatsikuria, vėl susiekite pompą, kaip aprašyta [aukščiau](#AP550-Insulin-Pump-pairing-pump).
 
-## Timezone traveling with AP550
+## Kelionės per laiko juostas su AP550
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+AP550 nepalaiko laiko pakeitimų, didesnių nei 24 valandos. Jei keliaujate per laiko juostas, AAPS atnaujina pompos laiką kito prisijungimo metu, kai pasikeičia telefono laikas. Jei skirtumas didesnis nei 24 valandos, AAPS pirmiausia paprašo patikrinti laiką telefone ir pompoje.
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+Atminkite, kad laiko pakeitimai pompoje gali sukelti neteisingus bazės įrašus pompos istorijoje. Taip pat žr. [Kelionės per laiko juostas su pompomis](#timezone-traveling-with-pumps).
