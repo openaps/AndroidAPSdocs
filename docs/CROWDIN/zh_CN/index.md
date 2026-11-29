@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class:注意：
 
-4.0.0版本已于2026年十月31日发布。 Check the [Release Notes](#latestrelease) to see what's new and follow the instructions in the [update manual](./Maintenance/UpdateToNewVersion.md) to update.
+4.0.0版本已于2026年十月31日发布。请查看[发布说明](#latestrelease)了解新内容，并按照[更新手册](./Maintenance/UpdateToNewVersion.md)中的说明进行更新。
 
 ```
 
