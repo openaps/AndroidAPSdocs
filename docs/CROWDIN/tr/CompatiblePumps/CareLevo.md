@@ -121,7 +121,7 @@ Pompa ekranında **Patch'i Çıkar** düğmesine basın ve onaylayın. İnsülin
 
 Kritik bir alarm Patch'i durdurduğunda, alarm bunun yerine **Patch'i Devre Dışı Bırak** seçeneğini sunar. Buna basmak Patch'i aynı şekilde çıkarır.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Patch'a ulaşılamıyorsa da Patch'i çıkarabilirsiniz. **AAPS** Patch'i kaldırır ve onun geçici bazalını ve yayma bolusunu artık hesaba katmaz, ancak Patch'in kendisine durması bildirilmemiştir. **AAPS** sizi uyarır: *Patch'a ulaşılamıyor. Patch AAPS sisteminden kaldırılmış ancak durdurulmamış. Halen insülin veriyor olabilir. Patch'i vücudunuzdan çıkarın.* Patch'i hemen vücudunuzdan çıkarın.
 
 (carelevo-alarms-and-notifications)=
 
