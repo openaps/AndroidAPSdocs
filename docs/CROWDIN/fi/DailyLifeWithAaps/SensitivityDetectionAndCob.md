@@ -1,10 +1,10 @@
 (Sensitivity-detection-and-COB-sensitivity-detection)=
 
-# Sensitivity detection
+# Herkkyyden tunnistus
 
-## Sensitivity algorithm
+## Herkkyysalgoritmi
 
-**AAPS** currently offers 3 sensitivity detection models:
+**AAPS** tarjoaa tällä hetkellä 3 herkkyyden tunnistusmallia:
 
 * Sensitivity AAPS
 * Sensitivity WeightedAverage
@@ -12,23 +12,23 @@
 
 ### Sensitivity AAPS
 
-Sensitivity is calculated the same way as in Oref1, but you can specify the time range to look back on. The minimal carbs absorption is calculated from the max carbs absorption time set in the preferences.
+Herkkyys lasketaan samalla tavalla kuin Oref1:ssä, mutta voit määrittää, kuinka pitkältä ajalta taaksepäin tarkastellaan. Hiilihydraattien vähimmäisimeytyminen lasketaan asetuksissa määritetystä hiilihydraattien enimmäisimeytymisajasta.
 
 ### Sensitivity WeightedAverage
 
-Sensitivity is calculated as a weighted average of the deviations. You can specify the time range to look back on. Newer deviations have a higher weight. The minimal carbs absorption is calculated from the max carbs absorption time set in the preferences. This algorithm is the fastest in following sensitivity changes.
+Herkkyys lasketaan poikkeamien painotettuna keskiarvona. Voit määrittää, kuinka pitkältä ajalta taaksepäin tarkastellaan. Uudemmilla poikkeamilla on suurempi painoarvo. Hiilihydraattien vähimmäisimeytyminen lasketaan asetuksissa määritetystä hiilihydraattien enimmäisimeytymisajasta. Tämä algoritmi seuraa herkkyyden muutoksia nopeimmin.
 
 (SensitivityDetectionAndCob-sensitivity-oref1)=
 
 ### Sensitivity Oref1
 
-Sensitivity is calculated from the last 8 hours of data, or from the last site change if it is less than 8 hours ago. Carbs (if not absorbed) are cut after the time specified in the preferences. Only the Oref1 algorithm supports un-announced meals (UAM). This means that times with detected UAM are excluded from the sensitivity calculation. So if you are using SMB with UAM, you have to choose the Oref1 algorithm for it to work properly. For more information about UAM, see the [Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb) section.
+Herkkyys lasketaan viimeisten 8 tunnin tiedoista tai viimeisimmästä kanyylin vaihdosta alkaen, jos se on tehty alle 8 tuntia sitten. Hiilihydraatit (jos ne eivät ole imeytyneet) poistetaan laskennasta asetuksissa määritetyn ajan jälkeen. Vain Oref1-algoritmi tukee ilmoittamattomia aterioita (UAM). Tämä tarkoittaa, että ajat, joina on havaittu UAM, jätetään herkkyyslaskennan ulkopuolelle. Jos siis käytät SMB:tä UAM:n kanssa, sinun on valittava Oref1-algoritmi, jotta se toimii oikein. Lisätietoja UAM:sta on [Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb) -osiossa.
 
-Oref1 is the recommended option: it is the only one that can detect UAM and work with [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb), the more recent algorithm.
+Oref1 on suositeltu vaihtoehto: se on ainoa, joka pystyy tunnistamaan UAM:n ja toimimaan uudemman algoritmin, [OpenAPS SMB:n](#Open-APS-features-super-micro-bolus-smb), kanssa.
 
-## Simultaneous carbs
+## Samanaikaiset hiilihydraatit
 
-There is a significant difference between the Sensitivity AAPS and WeightedAverage algorithms on one side, and Oref1 on the other, when several meals overlap.
+Sensitivity AAPS- ja WeightedAverage-algoritmien ja toisaalta Oref1:n välillä on merkittävä ero, kun useat ateriat menevät päällekkäin.
 
-* Oref1 expects only one meal decaying at a time: the second meal starts decaying after the first meal is completely decayed.
-* Sensitivity AAPS and WeightedAverage start decaying immediately when you enter the carbs. If there is more than one meal on board, the minimum carb decay will adjust according to the meal size and the max absorption time. The minimum absorption will accordingly be higher in comparison to Oref1.
+* Oref1 olettaa, että vain yksi ateria imeytyy kerrallaan: toinen ateria alkaa imeytyä vasta, kun ensimmäinen on imeytynyt kokonaan.
+* Sensitivity AAPS ja WeightedAverage alkavat laskea imeytymistä heti, kun syötät hiilihydraatit. Jos aktiivisia aterioita on useampi kuin yksi, hiilihydraattien vähimmäisimeytyminen mukautuu aterian koon ja enimmäisimeytymisajan mukaan. Vähimmäisimeytyminen on näin ollen suurempi kuin Oref1:ssä.
