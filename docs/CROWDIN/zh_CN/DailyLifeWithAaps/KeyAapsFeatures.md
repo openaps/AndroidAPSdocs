@@ -1,6 +1,6 @@
 # AAPS核心功能
 
-## Loop mode
+## 闭环模式
 
 闭环状态会在主界面上以下列图标之一显示。
 
@@ -14,7 +14,7 @@
 
 ### Open Loop
 
-**AAPS** continuously evaluates all available data (IOB, COB, BG...) and makes treatment suggestions (temporary basal rates) on how to adjust your therapy if necessary.
+**AAPS**会持续评估所有可用数据（IOB、COB、BG 等），并在必要时给出治疗调整建议（临时基础率），帮助你调整治疗方案。
 
 建议不会像闭环模式中那样自动执行。如果使用虚拟泵，用户必须手动在泵上执行这些建议；如果 **AAPS** 连接到真实的泵，则可以通过按钮执行。
 
@@ -24,7 +24,7 @@
 
 建议只在几分钟内有效。如果建议已超过约 9 分钟，或者在此期间闭环已被暂停或泵已断开连接，**AAPS** 会拒绝它，不会向泵发送任何指令（*“此建议已过时。未向泵发送任何指令。请等待下一条建议。”*）。请等待下一条建议。
 
-This option is for getting to know how **AAPS** works or if you are using an unsupported pump. 在完成**[目标 5](#objectives-objective5)**之前，无论您在这里如何选择，您都将处于开环模式。
+此选项适合用于了解**AAPS**的工作方式，或在你使用不受支持的泵时使用。在完成**[目标 5](#objectives-objective5)**之前，无论您在这里如何选择，您都将处于开环模式。
 
 (KeyAapsFeatures-LGS)=
 
@@ -32,7 +32,7 @@ This option is for getting to know how **AAPS** works or if you are using an uns
 
 在此模式下，[maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)设置为零。
 
-This means that if blood glucose is dropping, **AAPS** can reduce the basal for you. 但如果血糖正在上升，则不会自动进行校正。 Your basal rates will remain the same as defined in your current **Profile**. Only if IOB is negative (from a previous Low Glucose Suspend) additional insulin will be given to lower **BG**.
+This means that if blood glucose is dropping, **AAPS** can reduce the basal for you. 但如果血糖正在上升，则不会自动进行校正。你的基础率会保持为当前**配置文件**中定义的值。只有当 IOB 为负值时（来自之前的低血糖暂停），才会额外给胰岛素以降低**血糖**。
 
 此模式从**[目标 6](#objectives-objective6)**开始可用。
 
@@ -46,7 +46,7 @@ This means that if blood glucose is dropping, **AAPS** can reduce the basal for 
 
 闭环在多个安全限制内工作，这些限制可以单独设置。
 
-Closed Loop is only possible if you are in **[Objective 7](#objectives-objective7)** or higher and use a supported pump.
+只有当你处于**[目标 7](#objectives-objective7)**或更高阶段，并且使用受支持的泵时，才可以使用闭环。
 
 (autosens)= (Open-APS-features-autosens)=
 
@@ -69,7 +69,7 @@ Closed Loop is only possible if you are in **[Objective 7](#objectives-objective
 
 ## Super Micro Bolus (SMB)
 
-**SMB**是**Super Micro Bolus（超级微型大剂量）**的简称，是自2018年起在Oref1算法中引入的OpenAPS功能。与**AMA**相比，**SMB**不使用临时基础率来控制血糖水平，而主要使用**微小剂量输注**。在**AMA**会使用临时基础率增加1.0 IU胰岛素的情况下，**SMB**则以小步骤在**5分钟间隔**内分几次进行超微量输注，例如0.4 IU、0.3 IU、0.2 IU和0.1 IU。同时（出于安全原因），实际基础率会在一定时间内被设置为0 IU/h，以防止过量注射（**“零临时基础率”**）。 This allows the system to adjust the blood glucose faster than with the temporary basal rate increase in **AMA**.
+**SMB**是**Super Micro Bolus（超级微型大剂量）**的简称，是自2018年起在Oref1算法中引入的OpenAPS功能。与**AMA**相比，**SMB**不使用临时基础率来控制血糖水平，而主要使用**微小剂量输注**。在**AMA**会使用临时基础率增加1.0 IU胰岛素的情况下，**SMB**则以小步骤在**5分钟间隔**内分几次进行超微量输注，例如0.4 IU、0.3 IU、0.2 IU和0.1 IU。同时（出于安全原因），实际基础率会在一定时间内被设置为0 IU/h，以防止过量注射（**“零临时基础率”**）。这使系统能够比**AMA**中提高临时基础率更快地调整血糖。
 
 得益于SMB，对于仅含有“慢速”碳水化合物的餐食，可能只需告知系统计划摄入的碳水化合物量，其余部分交给**AAPS**处理即可。然而，这可能会导致餐后（用餐后）血糖峰值更高，因为无法进行餐前输注。或者，如果必要的话，你可以进行餐前输注，给予一个**起始输注量**，这个输注量**仅部分**覆盖碳水化合物（例如，估计量的2/3），并让**SMB**输注剩余的胰岛素。
 
@@ -121,7 +121,7 @@ For example, if the highest basal rate in your profile was 0.5 U/h you could mul
 - 胰岛素抵抗成人：12
 - 孕妇：25
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*另请参阅[硬编码限制概述](#Open-APS-features-overview-of-hard-coded-limits)。*
 
 (Open-APS-features-maximum-total-iob-openaps-cant-go-over)=
 
@@ -136,7 +136,7 @@ A good start for setting this parameter is:
       maxIOB = average mealbolus + 3x max daily basal
     
 
-Be careful and patient when adjusting your **max-IOB**. It is different for everyone and can also depend on the average total daily dose (TDD).
+调整**max-IOB**时请谨慎并保持耐心。 It is different for everyone and can also depend on the average total daily dose (TDD).
 
 **AAPS** 会根据[设置 > 安全性 > 病人年龄](#preferences-patient-type)将此值限制在一个“硬限制”内。 The hard limits are as follows:
 
@@ -146,9 +146,9 @@ Be careful and patient when adjusting your **max-IOB**. It is different for ever
 - 胰岛素抵抗成人：30
 - 孕妇：70
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*另请参阅[硬编码限制概述](#Open-APS-features-overview-of-hard-coded-limits)。*
 
-Note : When using **SMB**, the **max-IOB** is calculated differently than in AMA. In **AMA**, maxIOB is a safety-parameter for basal **IOB**, while in SMB-mode, it also includes bolus IOB.
+注意：使用**SMB**时，**max-IOB**的计算方式与 AMA 不同。在**AMA** 中，maxIOB 是针对基础**IOB**的安全参数；而在 SMB 模式中，它也包括大剂量 IOB。
 
 ### 启用动态灵敏度
 
@@ -156,7 +156,7 @@ This is the [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) feature. 启用后�
 
 ### 启用 Autosens
 
-This is the [Autosens](#Open-APS-features-autosens) feature. 使用 DynamicISF 时不能使用 Autosens，因为它们是两种不同的算法，会修改同一个变量（灵敏度）。
+这是[Autosens](#Open-APS-features-autosens)功能。使用 DynamicISF 时不能使用 Autosens，因为它们是两种不同的算法，会修改同一个变量（灵敏度）。
 
 Autosens looks at blood glucose deviations (positive/negative/neutral). It will try and figure out how sensitive/resistant you are based on these deviations and adjust basal rate and ISF based on these deviations.
 
@@ -337,7 +337,7 @@ You cannot choose any value: For safety reason, there is a 'hard limit', which d
 - 胰岛素抵抗成人：12
 - 孕妇：25
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*另请参阅[硬编码限制概述](#Open-APS-features-overview-of-hard-coded-limits)。*
 
 ### AMA 最大 IOB 上限
 
@@ -351,7 +351,7 @@ You cannot choose any value: For safety reason, there is a 'hard limit', which d
 - 胰岛素抵抗成人：12
 - 孕妇：25
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*另请参阅[硬编码限制概述](#Open-APS-features-overview-of-hard-coded-limits)。*
 
 ### 启用 Autosens（AMA）
 
