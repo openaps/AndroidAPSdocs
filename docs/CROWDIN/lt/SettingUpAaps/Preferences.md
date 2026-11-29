@@ -379,7 +379,7 @@ Naudojant NSClientV3, visi duomenų įkėlėjai turi naudoti Nightscout API v3. 
 - Nightscout sukurkite *[administratoriaus prieigos raktą](https://nightscout.github.io/nightscout/security/#create-a-token)* (V3 API reikia [Nightscout 15](https://nightscout.github.io/update/update/)) ir įveskite jį lauke **Nightscout prieigos raktas** (ne savo API slaptažodį!). **AAPSClient** programėlėje vietoj to galite nuskaityti pagrindinio telefono QR kodą, kuris nustato kliento nuosavą prieigos raktą. Klientas, susietas PIN kodu, po susiejimo gauna savo prieigos raktą iš pagrindinio telefono. Žr. [Kliento nuosavas Nightscout prieigos raktas](#client-master-control-own-token).
 - Tai leidžia skaityti ir rašyti duomenis tarp Nightscout svetainės ir **AAPS**.
 - Jei įstrigote 1 mokymo etape, dar kartą patikrinkite, ar čia nėra rašybos klaidų.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Palikite įjungtą „Naudoti WebSocket“ (rekomenduojama). Nuotoliniam valdymui iš **AAPSClient** WebSocket yra **privalomi** abiejuose telefonuose.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronization
@@ -479,19 +479,19 @@ Nustatymai turėtų būti aiškūs be paaiškinimų.
 
 **Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
+Kai skamba signalas, signalo ekrane galima pasirinkti **Nutildyti 5 min**, **Nutildyti** (ekranas lieka atidarytas, kad galėtumėte perskaityti pranešimą) ir **Nutildyti ir uždaryti**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Signalo garsas, garsumas ir vibracija
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Garsas**: **AAPS** signalų garsai yra įdiegti programėlėje, jų pakeisti negalima.
+- **Garsumas**: **AAPS** neturi savo garsumo nustatymo. Kai įjungta **Nepaisyti netrukdymo režimo**, signalai skamba telefono žadintuvo garsumu. Kai išjungta, jie skamba pranešimų garsumu.
+- **Palaipsniui didinti pranešimų garsumą** (pagal numatytuosius nustatymus įjungta): signalas pradeda skambėti tyliai ir palaipsniui garsėja. Išjunkite, jei norite, kad signalas iš karto skambėtų visu garsumu.
+- **Vibracija**: telefono nustatymuose eikite į **Apps** (programos) > **AAPS** > **Notifications** (pranešimai). Ten po pirmojo signalo atsiranda sąrašas **AAPS įspėjimai**. Bakstelėkite signalą ir įjunkite arba išjunkite jo **Vibration** (vibracija). Šiuos signalus palikite įjungtus.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![AAPS įspėjimai telefono pranešimų nustatymuose](../images/preferences/settings_alarm_channels.png) ![Vieno AAPS signalo vibracijos nustatymas](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Gliukozės signalai (aukšta gliukozė, žema gliukozė, nėra duomenų) ateina iš jūsų NGJ programėlės arba Nightscout: jų garsą ir vibraciją nustatykite ten.
 
 (preferences-maintenance-settings)=
 ## Serviso nustatymai
