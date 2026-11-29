@@ -22,7 +22,7 @@ Você precisa ter pelo menos um **Perfil** salvo. Uma **Porcentagem do perfil** 
 
     <br />1. Na tela principal, **toque no nome do perfil** (ao lado do ícone de estrela). A [tela Perfil](#ProfileSwitch-manage-v4) abre no cartão do **Perfil** em uso, marcado como **ATIVO**.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![Toque no nome do perfil na tela principal para abrir a tela Perfil](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. Para manter o mesmo **Perfil**, deixe o cartão **ATIVO** selecionado. Para trocar de **Perfil** ao mesmo tempo, deslize para outro cartão.
     3. Toque no botão redondo **▶** (**Ativar**) no canto inferior direito. A tela **Ativar** abre.
@@ -60,7 +60,7 @@ Quando uma troca temporária está ativa, o cartão **ATIVO** mostra a porcentag
 
 ![A tela Perfil: carrossel de perfis, detalhes e barra de ações](../images/v4/Profiles/profile_manage.png)
 
-The buttons at the bottom act on the **selected** profile: **➕ Add**, **✏️ Edit**, **⧉ Clone** and **Delete**, and the round **▶ Activate** button on the right. Para saber como preencher os quatro horários no editor (IC / ISF / BAS / ALV), veja [Criar e editar perfis](#your-aaps-profile-create-and-edit-profiles).
+Os botões na parte de baixo agem sobre o perfil **selecionado**: **➕ Adicionar**, **✏️ Editar**, **⧉ Clonar** e **Excluir**, e o botão redondo **▶ Ativar** à direita. Para saber como preencher os quatro horários no editor (IC / ISF / BAS / ALV), veja [Criar e editar perfis](#your-aaps-profile-create-and-edit-profiles).
 
 **⧉ Clonar** usa o ícone de dois quadrados, muitas vezes usado para *copiar*, mas não há nada para colar: ele cria a cópia em um passo. Confirme *Clonar perfil "Normal"?* e um novo perfil chamado *Cópia de Normal* é adicionado no fim do carrossel e selecionado, pronto para **✏️ Editar** (onde você também pode mudar o nome). Isto não é o mesmo que clonar uma **Troca de Perfil** antiga no Histórico de tratamentos, que cria um novo perfil *com a porcentagem e o deslocamento de tempo aplicados*. Veja [Guardar uma troca de perfil para usar depois](#ProfileSwitch-keep-for-later).
 
@@ -78,7 +78,7 @@ Selecione um perfil e toque em **▶ Ativar**. A tela **Ativar** permite ajustar
 
 ![A tela Ativar: porcentagem, duração, deslocamento de tempo, hora](../images/v4/Profiles/profile_activate.png)
 
-- **Porcentagem** (30–250%, começa sempre em 100%): muda a escala de todo o perfil. 100% usa o perfil sem mudanças; por exemplo, 70% reduz em 30% a basal e a dose de insulina calculada (bólus de refeição e correções). Não muda os seus alvos de glicose nem a absorção de carboidratos. See [Profile Percentage](#ProfileSwitch-profile-percentage) for the full effect.
+- **Porcentagem** (30–250%, começa sempre em 100%): muda a escala de todo o perfil. 100% usa o perfil sem mudanças; por exemplo, 70% reduz em 30% a basal e a dose de insulina calculada (bólus de refeição e correções). Não muda os seus alvos de glicose nem a absorção de carboidratos. Veja [Porcentagem do perfil](#ProfileSwitch-profile-percentage) para o efeito completo.
 - **Duração** (0–10080 minutos, ou seja, até 7 dias): quanto tempo a troca dura. **0 = sem limite** (até você trocar de novo); um valor diferente de zero volta ao perfil anterior quando termina.
 - **Alvo Temporário / Atividades**: aparece só quando você define uma **Duração** e uma **Porcentagem** abaixo de 100%. Ative para iniciar também um [alvo temporário de atividade](#TempTargets-activity-temp-target) com a mesma duração, como você faria antes de exercícios.
 - **Deslocamento de tempo**: mostra *0h*; toque em **Alterar** para mover os horários para frente ou para trás em até 23 horas (útil para trabalho em turnos ou viagens). Veja [Deslocamento de tempo](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile).
