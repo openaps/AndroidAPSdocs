@@ -1,4 +1,4 @@
-# Updating to AAPS 3.0
+# Päivitys AAPS 3.0 -versioon
 
 (update30-failure-message-data-from-different-pump)=
 
