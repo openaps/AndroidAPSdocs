@@ -1,43 +1,43 @@
 # Modificare la configurazione di AAPS
 
-After you have completed the **[Setup Wizard](../SettingUpAaps/SetupWizard.md)**, you don't need to run the entire Wizard again if you want to only change parts of your **AAPS**' configuration.
+Dopo aver completato la **[Configurazione guidata](../SettingUpAaps/SetupWizard.md)**, non serve rifare tutta la procedura se vuoi cambiare solo una parte della configurazione di **AAPS**.
 
-Ci sono tre strade per cambiare la configurazione di **AAPS**. As to which route you take, it is simply a matter of convenience or personal preference, as each route leads to the same settings.
+Ci sono tre strade per cambiare la configurazione di **AAPS**. Quale scegliere è solo una questione di comodità o di gusto personale: ogni strada porta alle stesse impostazioni.
 
 Sono queste:
 
 1. La schermata **Configurazione**,
 2. La schermata **Impostazioni** oppure
-3. A plugin's **Settings**, opened from its category in **Configuration**.
+3. Le **Impostazioni** di un plugin, che apri dalla sua categoria in **Configurazione**.
 
 Qui spieghiamo quale opzione è più comoda in ogni situazione:
 
 ## Configurazione
 
-Open the **menu** (☰) in the top-left corner of the main screen and choose **Configuration**:
+Apri il **menu** (☰) in alto a sinistra nella schermata principale e scegli **Configurazione**:
 
-![Open Configuration from the top-left menu](../images/v4/Configuration/configuration_menu.png)
+![Apri Configurazione dal menu in alto a sinistra](../images/v4/Configuration/configuration_menu.png)
 
-**Configuration** is used to **choose which plugins are active** — your CGM, pump, APS algorithm, sensitivity detection, synchronization and more, grouped by category. It is the same screen the Setup Wizard configured for you.
+**Configurazione** serve a **scegliere quali plugin sono attivi**: il tuo CGM, il micro, l'algoritmo APS, il rilevamento della sensibilità, la sincronizzazione e altro, divisi per categoria. È la stessa schermata che la Configurazione guidata ha compilato per te.
 
-The documentation of the Configuration screen is available [here](../SettingUpAaps/ConfigBuilder.md).
+La documentazione della schermata Configurazione è disponibile [qui](../SettingUpAaps/ConfigBuilder.md).
 
-## Settings
+## Impostazioni
 
-Tap the **Settings** (gear) icon in the top-right corner of the main screen. This opens the settings of **all enabled plugins in a single place**, grouped into expandable sections:
+Tocca l'icona **Impostazioni** (ingranaggio) in alto a destra nella schermata principale. Si aprono le impostazioni di **tutti i plugin attivi in un unico posto**, divise in sezioni espandibili:
 
 ![La schermata Impostazioni con le sue sezioni espandibili](../images/v4/Configuration/settings_overview.png)
 
-This is a good route if you are not really sure where to look for a configuration option, but it can be a bit tedious if you know you want to change the configuration for just one specific plugin.
+È una buona strada se non sai bene dove cercare un'opzione, ma può essere un po' lunga se vuoi cambiare solo un plugin specifico.
 
-The documentation of the settings is available [here](../SettingUpAaps/Preferences.md).
+La documentazione delle impostazioni è disponibile [qui](../SettingUpAaps/Preferences.md).
 
 ## Le Impostazioni di un plugin
 
-Inside **Configuration**, open a category and tap "**Settings**" underneath the active plugin. You are taken directly to the settings of **that plugin only**:
+In **Configurazione** apri una categoria e tocca "**Impostazioni**" sotto il plugin attivo. Vai direttamente alle impostazioni di **quel solo plugin**:
 
 ![Impostazioni e Apri plugin sotto il plugin attivo](../images/v4/Configuration/configuration_open_plugin.png)
 
-For example, this is a good route if you know that you want to change the configuration for your pump: open **Configuration → Pump**, then tap "**Settings**" under the selected pump.
+Per esempio, è una buona strada se vuoi cambiare la configurazione del micro: apri **Configurazione → Micro**, poi tocca "**Impostazioni**" sotto il micro selezionato.
 
-This is a "shortcut" to the same settings shown on the general **Settings** screen.
+È una "scorciatoia" verso le stesse impostazioni che trovi nella schermata generale **Impostazioni**.
