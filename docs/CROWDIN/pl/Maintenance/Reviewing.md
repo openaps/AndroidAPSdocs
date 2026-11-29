@@ -73,7 +73,7 @@ HbA1c: szacowana wartość hemoglobiny glikowanej, obliczona ze średniej z pomi
 
 - **Wykres**: jeden dzień od północy do północy. Linia to **Mediana** (połowa Twoich odczytów o tej godzinie była niższa, połowa wyższa). Wokół niej jedno pasmo obejmuje środkową połowę odczytów (**25–75%**), a szersze pasmo większość z nich (**10–90%**). Wąskie pasmo oznacza, że o tej godzinie glukoza jest podobna każdego dnia. Linie przerywane pokazują Twój **Znacznik NISKI**, 140 mg/dl (7,8 mmol/l) i Twój **Znacznik WYSOKI**.
 - **Przegląd glikemii**: czas w Twoim zakresie, w wąskim zakresie (70–140 mg/dl lub 3,9–7,8 mmol/l), powyżej i poniżej Twojego zakresu, a potem Twoja **Średnia** i **Mediana** glukozy. Twój zakres to **Znacznik NISKI** i **Znacznik WYSOKI** ustawione w [Zakres do wizualizacji (na wykresie)](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Tak jak HbA1c powyżej, mogą się różnić od wyników HbA1c z badania krwi.
+- **eA1c** i **GMI**: dwa szacunki HbA1c obliczone na podstawie odczytów z CGM, pokazane w %, z tą samą wartością w mmol/mol poniżej. Tak jak HbA1c powyżej, mogą się różnić od wyników HbA1c z badania krwi.
 - **SD** (odchylenie standardowe) i **CV** (współczynnik zmienności): jak bardzo zmienia się Twoja glukoza. Niższa wartość oznacza bardziej stabilną glukozę.
 - **Dni**: z ilu dni danych CGM skorzystano.
 
