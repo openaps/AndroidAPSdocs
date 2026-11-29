@@ -57,13 +57,13 @@ Jos haluat lukea Dexcom-sovelluksen ilmoitukset ilman xDripiä luotettuna tietol
 
   ![Ilmoitusten käyttöoikeusluettelo](../images/xDrip_Companion_NotificationAccess1.png)
 
-- Jos **Allow notification access** on harmaana (*Controlled by Restricted Setting*), Android estää sen, koska xDripiä ei ole asennettu Play Kaupasta:
+- Jos **Salli ilmoitusten käyttöoikeus** on harmaana (*Rajoitetun asetuksen hallitsema*), Android estää sen, koska xDripiä ei ole asennettu Play Kaupasta:
 
   ![Ilmoitusten käyttöoikeutta hallitsee rajoitettu asetus](../images/xDrip_Companion_Restricted.png)
 
-  Avaa xDripin sovellustiedot (paina pitkään xDrip-kuvaketta > **App info**), napauta oikean yläkulman kolmen pisteen valikkoa ja valitse **Allow restricted settings**. Palaa sitten ilmoitusten käyttöoikeusnäyttöön ja salli käyttöoikeus.
+  Avaa xDripin sovelluksen tiedot (paina pitkään xDrip-kuvaketta > **Sovelluksen tiedot**), napauta oikean yläkulman kolmen pisteen valikkoa ja valitse **Salli rajoitetut asetukset**. Palaa sitten ilmoitusten käyttöoikeusnäyttöön ja salli käyttöoikeus.
 
-  ![App info: Allow restricted settings](../images/xDrip_Companion_AllowRestricted.png)
+  ![Sovelluksen tiedot: Salli rajoitetut asetukset](../images/xDrip_Companion_AllowRestricted.png)
 
   ![Ilmoitusten käyttöoikeus sallittu xDripille](../images/xDrip_Companion_NotificationAccess2.png)
 
@@ -94,7 +94,7 @@ Vaatii version 9.0 tai uudemman
 
 - Poista käytöstä sovellus, joka oli aiemmin yhteydessä sensoriin: poista sovellus tai käytä toimintoa ”Force Stop”. Poista sovelluksen asetuksista käyttöoikeus ”Nearby Devices”. Rajoita sovelluksen akun käyttöä.
 
-- Unohda sensori Bluetooth-asetuksissa: etsi Androidin asetuksista sensori pariksi yhdistettyjen laitteiden (bonded devices) joukosta ja valitse ”Forget”. Dexcom G7 -sensoreiden nimet alkavat kirjaimilla DXCM.
+- Unohda sensori Bluetooth-asetuksissa: etsi Androidin asetuksista sensori pariksi yhdistettyjen laitteiden (bonded devices) joukosta ja valitse ”Unohda”. Dexcom G7 -sensoreiden nimet alkavat kirjaimilla DXCM.
 
 - Vältä muiden sensoreiden aiheuttamia häiriöitä: pidä vanhat Dexcom-sensorit Bluetooth-kantaman ulkopuolella.
 
@@ -146,7 +146,7 @@ Muihin tällä sivulla kuvattuihin tapoihin verrattuna Ilmoitusten lukijalla on 
 
   ![Ilmoitusten käyttöoikeus sallittu AAPS:lle](../images/NotificationReader_AccessOn.png)
 
-- Jos **Allow notification access** on harmaana (*Controlled by Restricted Setting*), Android estää sen, koska **AAPS**:ää ei ole asennettu Play Kaupasta. Avaa **AAPS**:n sovellustiedot (paina pitkään **AAPS**-kuvaketta > **App info**), napauta oikean yläkulman kolmen pisteen valikkoa ja valitse **Allow restricted settings**. Palaa sitten ilmoitusten käyttöoikeusnäyttöön ja salli käyttöoikeus.
+- Jos **Salli ilmoitusten käyttöoikeus** on harmaana (*Rajoitetun asetuksen hallitsema*), Android estää sen, koska **AAPS**:ää ei ole asennettu Play Kaupasta. Avaa **AAPS**:n sovelluksen tiedot (paina pitkään **AAPS**-kuvaketta > **Sovelluksen tiedot**), napauta oikean yläkulman kolmen pisteen valikkoa ja valitse **Salli rajoitetut asetukset**. Palaa sitten ilmoitusten käyttöoikeusnäyttöön ja salli käyttöoikeus.
 - Lukemat näkyvät **AAPS**:ssä, kun Dexcom-sovellus näyttää uuden arvon.
 
 ```{warning}
