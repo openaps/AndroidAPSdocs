@@ -145,7 +145,7 @@ Talimatları izleyin:
 
 ### Libre akıllı okuyucu pil seviyesi
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- MiaoMiao gibi köprülerin pil seviyesi AAPS'te gösterilebilir (Blucon'da gösterilmez).
 - Ayrıntıları [ekran görüntüleri sayfasında](#screens-sensor-level-battery) bulabilirsiniz.
 
 ### Libre Vericiyi Bağla & sensörü başlat
