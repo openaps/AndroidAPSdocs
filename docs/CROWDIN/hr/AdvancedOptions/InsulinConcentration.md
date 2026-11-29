@@ -185,11 +185,11 @@ To je sve!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Novi inzulin već je u pumpi prije nego što se profil s novom koncentracijom zapiše u nju. Dok se profil ne zapiše, pumpa daje pogrešnu količinu inzulina.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Dok profil još nije zapisan, **AAPS** odbija boluse, SMB-ove, TBR-ove i produžene boluse: *Profil s novim inzulinom još nije zapisan u pumpu. Inzulin se ne može dati dok se ne zapiše.* Punjenje i otkazivanje i dalje rade.
+- Ako zapisivanje profila ne uspije, **AAPS** pokreće alarm **Promjena inzulina nije uspjela** i ponovno ga pokreće pri svakom novom pokušaju, sve dok se profil ne zapiše. **Odspojite ili skinite pumpu**, provjerite GUK i po potrebi dajte inzulin na drugi način. Pumpu ponovno spojite tek kada je profil zapisan.
+- Ako samo punjenje ne uspije, ni inzulin se ne mijenja. Ako je novi inzulin već u pumpi, nemojte spajati pumpu i ponovno pokrenite promjenu inzulina.
 ```
 
 Ako je pri promjeni inzulina aktivna privremena **zamjena profila** (ona s trajanjem), novi inzulin dobiva i profil koji se vraća kada privremena zamjena završi. Stari se inzulin ne vraća.
