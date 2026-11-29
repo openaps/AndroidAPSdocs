@@ -12,9 +12,9 @@ Nightscout הוא שרת הדיווח והניטור של **AAPS**: **AAPS** מ�
 
 ### Nightscout settings
 
-You can deny public access to your Nightscout site by using [authentication roles](https://nightscout.github.io/nightscout/security): make sure you only share your URL with a `readable` token, never with an `admin` token.
+ניתן למנוע גישה ציבורית לאתר Nightscout שלכם באמצעות [תפקידי אימות](https://nightscout.github.io/nightscout/security): ודאו שאתם משתפים את ה־URL רק עם אסימון `readable`, ולעולם לא עם אסימון `admin`.
 
-Nightscout `API_SECRET` is your site main password: don't share it publicly.
+`API_SECRET` של Nightscout הוא הסיסמה הראשית של האתר שלכם: אל תשתפו אותה בפומבי.
 
 (Nightscout-aaps-settings)=
 
@@ -27,13 +27,13 @@ Nightscout `API_SECRET` is your site main password: don't share it publicly.
 * "העלאת נתוני סוכר ל־Nightscout" נמצא בהגדרות של מקור ערכי הסוכר שלכם (**הגדרות תצורה ← מקור ערכי הסוכר ← הגדרות**). יש להפעיל אותו, אלא אם Nightscout הוא מקור ערכי הסוכר של AAPS: במקרה כזה **אין** להפעיל אותו.
 * אין להפעיל את "קבלת נתוני CGM מ־Nightscout" אלא אם Nightscout הוא מקור ערכי הסוכר שלכם.
 
-#### Do not sync from Nightscout
+#### אין לסנכרן מ־Nightscout
 
 השארת כל האפשרויות "קבלת … מ-Nightscout" כבויות מבטיחה ש-AAPS לא ישתמש באף שינוי שמגיע מ-Nightscout:
 
-![Nightscout upload only](../images/preferences/settings_nsclient_sync.png)
+![העלאה ל־Nightscout בלבד](../images/preferences/settings_nsclient_sync.png)
 
-#### Accept changes from Nightscout
+#### קבלת שינויים מ־Nightscout
 
 הפעלת האפשרויות האלה מאפשרת לשנות הגדרות של AAPS דרך Nightscout, למשל שינויים בפרופילים והחלפת פרופיל, יעדים זמניים והוספת פחמימות, ש-AAPS יביא בחשבון. הן מוצגות רק כאשר השליטה ממכשיר לקוח והמצב הפשוט כבויים.  
 שימו לב שטיפולי אינסולין ישמשו רק לחישובים, כמו "לא לתת בולוס, רק לרשום".
@@ -42,7 +42,7 @@ Nightscout `API_SECRET` is your site main password: don't share it publicly.
 
 ### הגדרות אבטחה נוספות
 
-Keep your phone up to date as described in [safety first](#preparing-safety-first).
+שמרו על הטלפון שלכם מעודכן, כפי שמתואר ב[בטיחות מעל הכול](#preparing-safety-first).
 
 (Nightscout-manual-nightscout-setup)=
 
@@ -50,7 +50,7 @@ Keep your phone up to date as described in [safety first](#preparing-safety-firs
 
 ההנחה היא שכבר יש לכם אתר Nightscout. אם אין, בקרו בדף [Nightscout](http://nightscout.github.io/nightscout/new_user/) לקבלת הוראות התקנה מלאות. ההוראות שלמטה הן הגדרות שתצטרכו להוסיף גם לאתר Nightscout שלכם. אתר Nightscout שלכם צריך להיות לפחות בגרסה 15, לכן יש לוודא שאתם מריצים את [הגרסה האחרונה](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), אחרת תקבלו הודעת שגיאה באפליקציית AAPS.
 
-* [Edit your variables](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
+* [ערכו את המשתנים שלכם](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
 * הוסיפו או ערכו את המשתנים באופן הבא:
   
@@ -62,12 +62,12 @@ Keep your phone up to date as described in [safety first](#preparing-safety-firs
     * `PUMP_WARN_BATT_P` = `51`
     * `PUMP_URGENT_BATT_P` = `26` 
 
-* Save the modifications. Your Nightscout site should now allow you to display the pills. You can force default display adding them in `SHOW_PLUGINS`.
+* שמרו את השינויים. אתר Nightscout שלכם אמור כעת לאפשר הצגת תגיות המידע. ניתן לכפות הצגה כברירת מחדל באמצעות הוספתן ל־`SHOW_PLUGINS`.
   
   * `SHOW_PLUGINS` = `careportal boluscalc food bwp cage sage iage iob cob basal dbsize pushover pump openaps`
   
-  ![Nightscout Pills](../images/nightscout1.png)
+  ![תגיות מידע ב־Nightscout](../images/nightscout1.png)
 
-## Nightscout as a paid SaaS (Software as a Service)
+## Nightscout כשירות SaaS בתשלום (תוכנה כשירות)
 
-Use the vendor web interface to set the variables. Contact the vendor support service if necessary.
+השתמשו בממשק האינטרנט של הספק להגדרת המשתנים. פנו לשירות התמיכה של הספק במידת הצורך.
