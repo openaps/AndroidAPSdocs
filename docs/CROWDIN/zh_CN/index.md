@@ -72,9 +72,8 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 :caption: 文档使用手册
 :titlesonly:
 
-更改语言和版本 <./NavigateDoc/ChangeLanguageVersion.md>
-检索文档内容
- <./NavigateDoc/SearchDoc.md>
+切换语言与版本 <./NavigateDoc/ChangeLanguageVersion.md>
+文档搜索 <./NavigateDoc/SearchDoc.md>
 文档更新 <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
@@ -110,8 +109,8 @@ AAPS简介 <./Getting-Started/Introduction.md>
 :caption: 4) 配置AAPS
 
 设置向导 <./SettingUpAaps/SetupWizard.md>
-AAPS个人资料 <./SettingUpAaps/YourAapsProfile.md>
-更改 AAPS 配置 <./SettingUpAaps/ChangeAapsConfiguration.md>
+您的 AAPS 配置文件 <./SettingUpAaps/YourAapsProfile.md>
+修改 AAPS 配置 <./SettingUpAaps/ChangeAapsConfiguration.md>
 - 配置（配置构建器） <./SettingUpAaps/ConfigBuilder.md>
 - 设置 <./SettingUpAaps/Preferences.md>
 完成目标 <./SettingUpAaps/CompletingTheObjectives.md>
@@ -168,13 +167,13 @@ AAPS Wear OS 版本 <./WearOS/BuildingAapsWearOS.md>
 ```{toctree}
 :caption: 8) AAPS 维护
 
-配置 导入 / 导出<./Maintenance/ExportImportSettings.md>
-AAPS 版本更新日志<./Maintenance/ReleaseNotes.md>
-AAPS v4 更新内容 <./Maintenance/V4Changes.md>
+导出/导入设置<./Maintenance/ExportImportSettings.md>
+AAPS 发布说明<./Maintenance/ReleaseNotes.md>
+AAPS v4 中的变化 <./Maintenance/V4Changes.md>
 AAPS 版本升级 <./Maintenance/UpdateToNewVersion.md>
 - 浏览器更新 (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
 - Android Studio更新 <./Maintenance/UpdateComputerBuild.md>
-End of life <./Maintenance/EndOfLife.md>
+版本终止日期 <./Maintenance/EndOfLife.md>
 
 ```
 
