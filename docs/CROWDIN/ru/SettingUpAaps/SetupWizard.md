@@ -156,7 +156,7 @@ Android требует специального разрешения для ув
 
 Мастер показывает «**Пароль не задан**». Нажмите «**Задать**»:
 
-![Master password not set](../images/setup-wizard/Wizard-MasterPassword-NotSet.png)
+![Главный пароль не задан](../images/setup-wizard/Wizard-MasterPassword-NotSet.png)
 
 Откроется экран «**Защита**». Нажмите «**Главный пароль**» (под ним написано «Пароль не задан»):
 
@@ -182,7 +182,7 @@ Android требует специального разрешения для ув
 
 Этот экран показывается, только если **AAPS** находит ранее экспортированные настройки в папке **AAPS** («Найдены сохраненные параметры»), например, когда вы переустанавливаете приложение или переходите на новый телефон.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Чтобы восстановить прежнюю конфигурацию, нажмите «**Импортировать настройки**» — см. [Создание и восстановление резервных копий](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - Чтобы начать с новой конфигурации, нажмите «**Далее**» и продолжайте работу с Мастером.
 
 ![Выполните импорт настроек](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -193,7 +193,7 @@ Android требует специального разрешения для ув
 
 ![Единицы](../images/setup-wizard/Wizard-Units.png)
 
-## Display Settings
+## Параметры экрана
 
 Здесь вы задаете «**отметка НИЗКИЙ**» и «**Отметка ВЫСОКИЙ**» для отображения глюкозы сенсора. Значения глюкозы между этими двумя отметками показываются как «в диапазоне». Пока можно оставить значения по умолчанию (72 и 180 мг/дл) и изменить их позже.
 
@@ -205,7 +205,7 @@ Android требует специального разрешения для ув
 
 При необходимости измените отметки кнопками «−» / «+», затем нажмите кнопку «**Далее**»:
 
-![Display Settings](../images/setup-wizard/Wizard-Display.png)
+![Параметры экрана](../images/setup-wizard/Wizard-Display.png)
 
 (SetupWizard-synchronization-with-the-reporting-server-and-more)=
 ## Связь
@@ -396,7 +396,7 @@ If a robot has an incorrect input it will fail - consistently. **AAPS** can only
 
 Нажмите «**БАЗА**» и введите [значения базала](#your-aaps-profile-basal-rates):
 
-![BAS](../images/setup-wizard/Wizard-Profile-BAS.png)
+![БАЗА](../images/setup-wizard/Wizard-Profile-BAS.png)
 
 Нажмите «**ЦЕЛЬ**» и введите целевые значения ГК.
 
@@ -404,7 +404,7 @@ If a robot has an incorrect input it will fail - consistently. **AAPS** can only
 
 Позднее для замкнутого цикла у вас обычно будет одно значение для верхней и нижней границы. Так **AAPS** легче попадать в цель, и в целом вы лучше контролируете диабет.
 
-![TARG](../images/setup-wizard/Wizard-Profile-TARG.png)
+![ЦЕЛЬ](../images/setup-wizard/Wizard-Profile-TARG.png)
 
 Когда все четыре вкладки заполнены правильно, **значок сохранения** (вверху справа) становится активным. Нажмите его, чтобы сохранить профиль:
 
@@ -425,7 +425,7 @@ If a robot has an incorrect input it will fail - consistently. **AAPS** can only
 
 Нажмите «**Укажите инсулин**» и выберите инсулин, который вы настроили раньше. Оставьте процент 100% и нажмите «**Активировать**»:
 
-![Activate](../images/setup-wizard/Wizard-Profile-Activate.png)
+![Активировать](../images/setup-wizard/Wizard-Profile-Activate.png)
 
 Появится окно переключения профиля. В этом случае оставьте всё как есть и подтвердите кнопкой «**OK**»:
 
@@ -515,7 +515,7 @@ OpenAPS AMA — самый простой алгоритм, он не подде
 
 Вернитесь назад, затем нажмите «**ГОТОВО**», чтобы завершить Мастер установки:
 
-![Finish](../images/setup-wizard/Wizard-Objectives-Finish.png)
+![Готово](../images/setup-wizard/Wizard-Objectives-Finish.png)
 
 После нажатия «**ГОТОВО**» вы попадете на главный экран **AAPS**. Может открыться панель «**Уведомление**» с информационными сообщениями, например о только что выполненном переключении профиля, — нажмите «**Скрыть**» под каждым сообщением, чтобы убрать его.
 
