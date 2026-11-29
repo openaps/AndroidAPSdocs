@@ -54,7 +54,7 @@ AAPS используется для управления помпой и под
 
 #### Further readings
 
-There are several blogs with good tips to help you understand the practicalities of looping. Некоторых из них уже нет в сети: ссылки ниже с пометкой «archived copy» (архивная копия) открывают сохраненную копию в Internet Archive.
+Вот несколько блогов с полезными советами, которые помогут понять практику работы ИПЖ. Некоторых из них уже нет в сети: ссылки ниже с пометкой «archived copy» (архивная копия) открывают сохраненную копию в Internet Archive.
 
     * [Fine-tuning Settings](https://web.archive.org/web/20171029031305/http://seemycgm.com/2017/10/29/fine-tuning-settings/) See my CGM (archived copy)
     * [Why DIA matters](https://web.archive.org/web/20231130035027/http://seemycgm.com/2017/08/09/why-dia-matters/) See my CGM (archived copy)
