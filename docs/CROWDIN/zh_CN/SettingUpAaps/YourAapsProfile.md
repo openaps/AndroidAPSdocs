@@ -21,7 +21,7 @@
 :class: note
 每个人的 **配置文件** 差别很大。
 
-对于基础率（BR）、胰岛素敏感因子（ISF）和碳水系数（IC或ICR），胰岛素需求的绝对值和趋势因个人的生物学特征、性别、年龄、健康状况等因素而异，还受到短期因素如疾病和近期运动的影响。 For more guidance on this, the book [“Bright Spots and Landmines”](https://diatribe.org/bright-spots-and-landmines/) by Adam Brown is an excellent book to read.
+对于基础率（BR）、胰岛素敏感因子（ISF）和碳水系数（IC或ICR），胰岛素需求的绝对值和趋势因个人的生物学特征、性别、年龄、健康状况等因素而异，还受到短期因素如疾病和近期运动的影响。关于这方面的更多指导，Adam Brown 的书 [“Bright Spots and Landmines”](https://diatribe.org/bright-spots-and-landmines/) 非常值得一读。
 
 ```
 
@@ -91,7 +91,7 @@
 
 ![基础率](../images/v4/Profiles/Profile_BasalRates.png)
 
-Setting your basal rates right is done by trial and error, and should be done in consultation with your diabetes team.
+基础率需要通过反复尝试来调整正确，并且应与您的糖尿病医疗团队一起商量。
 
 有一些测试基础率的方法，通常是在 24 小时内<u>间歇性</u>禁食，观察您的基础率和胰岛素需求。虽然你需要测试一整天的基础率，但不建议连续24小时禁食。这是因为身体会触发激素等机制进行补偿。推荐的方法是在 3 个不同的日子里，每次禁食 8 小时。
 
@@ -131,17 +131,17 @@ Setting your basal rates right is done by trial and error, and should be done in
 
 **使用 mmol/L 单位时：** 如果您的 **ISF** 为 1.5，每单位胰岛素会使血糖降低约 1.5 mmol/L（例如，从 8 mmol/L 降到 6.5 mmol/L）。
 
-从这些例子可以看出，**ISF** 值_越小_，您对胰岛素越不敏感。因此，如果您把 ISF 从 40 降到 35（mg/dL）或从 1.5 降到 1.3（mmol/L），这通常称为加强您的 **ISF**。 Conversely, increasing the **ISF** value from 40 to 45 (mg/dL) or 1.5 to 1.8 (mmol/L) is weakening your **ISF**.
+从这些例子可以看出，**ISF** 值_越小_，您对胰岛素越不敏感。因此，如果您把 ISF 从 40 降到 35（mg/dL）或从 1.5 降到 1.3（mmol/L），这通常称为加强您的 **ISF**。相反，把 **ISF** 值从 40 提高到 45（mg/dL）或从 1.5 提高到 1.8（mmol/L），就是减弱您的 **ISF**。
 
 ### 影响
 
-A **lower / stronger ISF** (e.g. 40 instead of 50) means insulin drops your **BG** less per unit. 这会导致循环进行更激进/更强的纠正，**输注更多胰岛素**。如果您的 **ISF** 过强（值较小），可能导致 **血糖** 过低。
+**较低/较强的 ISF**（例如 40 而不是 50）表示每单位胰岛素使 **血糖** 下降得更少。这会导致循环进行更激进/更强的纠正，**输注更多胰岛素**。如果您的 **ISF** 过强（值较小），可能导致 **血糖** 过低。
 
-A **higher / weaker ISF** (e.g. 45 instead of 35) means insulin drops your **BG** more per unit. 这会导致循环进行不那么激进/较弱的纠正，**输注较少胰岛素**。如果您的 **ISF** 过弱（值较大），可能导致 **血糖** 过高。
+**较高/较弱的 ISF**（例如 45 而不是 35）表示每单位胰岛素使 **血糖** 下降得更多。这会导致循环进行不那么激进/较弱的纠正，**输注较少胰岛素**。如果您的 **ISF** 过弱（值较大），可能导致 **血糖** 过高。
 
-**Example:**
-* **BG** is 190 mg/dL (10.5 mmol/L) and target is 100 mg/dL (5.6 mmol/L).
-* So, you want a correction of `190 - 100 = 90 mg/dL` or `10.5 - 5.6 = 4.9 mmol/L`
+**示例：**
+* **血糖** 为 190 mg/dL（10.5 mmol/L），目标为 100 mg/dL（5.6 mmol/L）。
+* 所以您需要校正 `190 - 100 = 90 mg/dL` 或 `10.5 - 5.6 = 4.9 mmol/L`
 * 如果`ISF = 30` -> `90 / 30 = 3`或`ISF = 1.63` -> `4.9 / 1.63 = 3`：3单位胰岛素
 * 如果`ISF = 45` -> `90 / 45 = 2`或`ISF = 2.45` -> `4.9 / 2.45 = 2`：2单位胰岛素
 
@@ -193,7 +193,7 @@ A **higher / weaker ISF** (e.g. 45 instead of 35) means insulin drops your **BG*
 > 
 > 在使用**ICR（Insulin to Carb Ratio，胰岛素与碳水比例）**时，胰岛素的量是固定的，而碳水化合物的量是变化的。（“一单位胰岛素可以覆盖多少克碳水化合物？”）
 > 
-> Example:
+> 示例：
 > 
 > 面包单位系数（BU = 12 g 碳水化合物）：2.4 U/BU -> 您吃一个面包单位时需要 2.4 单位胰岛素。
 > 
@@ -201,7 +201,7 @@ A **higher / weaker ISF** (e.g. 45 instead of 35) means insulin drops your **BG*
 > 
 > BU因子 2.4 U / 12g ===> IC = 12g / 2.4 U = 5.0 g/U
 > 
-> Conversion tables are available online, e.g. [here](https://www.mylife-diabetescare.com/files/media/03_Documents/11_Software/FAS/SOF_FAS_App_KI-Verha%CC%88ltnis_MSTR-DE-AT-CH.pdf).
+> 网上有换算表，例如[这里](https://www.mylife-diabetescare.com/files/media/03_Documents/11_Software/FAS/SOF_FAS_App_KI-Verha%CC%88ltnis_MSTR-DE-AT-CH.pdf)。
 
 ### 影响
 
@@ -300,7 +300,7 @@ A **higher / weaker ISF** (e.g. 45 instead of 35) means insulin drops your **BG*
 4. 切换到 **配置文件 2** 标签页。
 5. 点击 **配置文件类型**，选择“DPV默认个人配置”。
 6. 输入孩子的年龄、TDD 总量和基础率百分比，调整 DPV 默认配置文件（基于另一家医院的数据集）。请注意，DPV 数据集只提供 **基础率**，所以这个配置文件的 IC 和 ISF 显示为零。
-7. Open the **Comparison** tab. 将显示两个调整后的配置文件的比较（见下方截图）。
+7. 打开 **比较** 标签页。将显示两个调整后的配置文件的比较（见下方截图）。
 8. 如果您想根据其中一个建议开始调整配置文件，请使用比较结果底部的 **克隆** 按钮。
 
 ![Profile Helper Kids 2](../images/v4/Profiles/ProfileHelperKids2.png)
@@ -350,6 +350,6 @@ A **higher / weaker ISF** (e.g. 45 instead of 35) means insulin drops your **BG*
 4. 切换到 **配置文件 2** 标签页。
 5. 在 **配置文件类型** 中，选择“配置文件切换”，从您所有 **配置文件切换** 的历史中选择。
 6. 选择您想要与之比较的**配置文件切换**。
-7. Open the **Comparison** tab. 将显示两个配置文件的比较（见下方截图）。
+7. 打开 **比较** 标签页。将显示两个配置文件的比较（见下方截图）。
 
 ![Profile Helper 2](../images/v4/Profiles/ProfileHelper2.png)
