@@ -1,28 +1,28 @@
 (github-cherry-pick)=
 
-# Browser build: cherry-pick a commit
+# Selainrakennus: commitin poiminta (cherry-pick)
 
 ```{note}
-This is an optional, advanced operation. It only works if you build with a **fork** ([Browser build steps 1–4](../SettingUpAaps/BrowserBuild.md)). **AAPS Builder** repositories do not include this workflow.
+Tämä on valinnainen, edistyneille käyttäjille tarkoitettu toiminto. Se toimii vain, jos rakennat **forkilla** ([selainrakennuksen vaiheet 1–4](../SettingUpAaps/BrowserBuild.md)). **AAPS Builder** -repositorioissa tätä työnkulkua ei ole.
 ```
 
-Use this only when a developer asks you to test a specific change (they give you one or more commit hashes) before it is in a released version.
+Käytä tätä vain, kun kehittäjä pyytää sinua testaamaan tietyn muutoksen (hän antaa sinulle yhden tai useamman commit-tiivisteen eli hashin) ennen kuin se on julkaistussa versiossa.
 
-## Before you start
+## Ennen kuin aloitat
 
-- [Sync your fork](#Update-to-new-version-update-your-repo): this workflow builds the current state of your branch, not a version you pick from a list.
-- Google Drive must be authorized ([Step 3](../SettingUpAaps/BrowserBuildGoogleDrive.md)): the built app is saved there, like a normal build.
+- [Synkronoi forkkisi](#Update-to-new-version-update-your-repo): tämä työnkulku rakentaa haarasi nykyisen tilan, ei listasta valitsemaasi versiota.
+- Google Driven on oltava valtuutettu ([vaihe 3](../SettingUpAaps/BrowserBuildGoogleDrive.md)): rakennettu sovellus tallennetaan sinne, kuten tavallisessa build-ajossa.
 
-## Run the workflow
+## Työnkulun suorittaminen
 
-1. In your GitHub fork of AndroidAPS, open **Actions**.
-2. Expand **All workflows** and select **Cherry Pick CI (Pre-release Feature Backport)**.
-3. Tap **Run workflow** and fill in:
+1. Avaa AndroidAPS:n GitHub-forkissasi **Actions**.
+2. Laajenna **All workflows** ja valitse **Cherry Pick CI (Pre-release Feature Backport)**.
+3. Napauta **Run workflow** ja täytä:
 
    ![aaps_cherry-pick_ci](../images/Building-the-App/CI/aaps_cherry_pick_ci.png)
 
-   - **Use workflow from**: the branch to add the commits to, normally `master`.
-   - **Upstream repository**: where the commits come from. Keep `nightscout/AndroidAPS` unless the developer told you otherwise.
-   - **Commit hash(es) to cherry-pick**: the hash(es) you were given, separated by spaces.
-   - **Select Build Variant**: see [variants](#browserbuild-variant) (normally `fullRelease`).
-4. Tap **Run workflow**. When it completes, the app is in your Google Drive, as after a [normal build](../SettingUpAaps/BrowserBuildAPK.md).
+   - **Use workflow from**: haara, johon commitit lisätään, yleensä `master`.
+   - **Upstream repository**: repositorio, josta commitit tulevat. Pidä `nightscout/AndroidAPS`, ellei kehittäjä ole neuvonut toisin.
+   - **Commit hash(es) to cherry-pick**: saamasi hashit välilyönnein erotettuina.
+   - **Select Build Variant**: katso [variantit](#browserbuild-variant) (yleensä `fullRelease`).
+4. Napauta **Run workflow**. Kun työnkulku on valmis, sovellus on Google Drivessasi, kuten [tavallisen build-ajon](../SettingUpAaps/BrowserBuildAPK.md) jälkeen.
