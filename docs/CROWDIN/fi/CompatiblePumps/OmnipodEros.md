@@ -1,75 +1,75 @@
 # Omnipod Eros
 
-These instructions are for configuring the Omnipod Eros generation pump (**NOT Omnipod Dash**).
+Nämä ohjeet koskevat Omnipod Eros -sukupolven pumpun määrittämistä (**EI Omnipod Dash**).
 
 ```{admonition} Omnipod Eros is being phased out
 :class: note
 
-The [Omnipod System](https://www.omnipod.com/current-podders/resources/omnipod-system) (the original Omnipod, comprising both the Personal Diabetes Manager (PDM) and the Pod) is being discontinued, and the end date varies by country. For example, it will no longer be available in Canada after 30 June 2026. If you rely on the Eros pump, plan ahead for a transition to a supported pump.
+Alkuperäinen [Omnipod System](https://www.omnipod.com/current-podders/resources/omnipod-system) -järjestelmä (johon kuuluvat sekä PDM-laite (Personal Diabetes Manager) että podi) poistuu käytöstä, ja päättymispäivä vaihtelee maittain. Esimerkiksi Kanadassa se ei ole enää saatavilla 30.6.2026 jälkeen. Jos käytät Eros-pumppua, suunnittele ajoissa siirtyminen tuettuun pumppuun.
 ```
 
-**This software is part of a DIY artificial pancreas solution and is not a product but requires YOU to read, learn, and understand the system, including how to use it. You alone are responsible for what you do with it.**
+**Tämä ohjelmisto on osa tee-se-itse (DIY) -keinohaimaratkaisua. Se ei ole valmis tuote, vaan SINUN on luettava, opittava ja ymmärrettävä järjestelmä ja sen käyttö. Olet itse yksin vastuussa siitä, mitä teet sillä.**
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-## Hardware and software requirements
+## Laitteisto- ja ohjelmistovaatimukset
 
-- **Pod Communication Device**
+- **Podin viestintälaite**
 
-> Component that bridges communication from your AAPS enabled phone to Eros generation pods.
+> Osa, joka välittää viestinnän AAPS-puhelimestasi Eros-sukupolven podeihin.
 > 
-> > - ![OrangeLink](../images/omnipod/OrangeLink.png)  [OrangeLink Website](https://getrileylink.org/product/orangelink)
+> > - ![OrangeLink](../images/omnipod/OrangeLink.png)  [OrangeLink-verkkosivusto](https://getrileylink.org/product/orangelink)
 > > - ![RileyLink](../images/omnipod/RileyLink.png) [433MHz RileyLink](https://getrileylink.org/product/rileylink433)
-> > - ![EmaLink](../images/omnipod/EmaLink.png)  [Emalink Website](https://github.com/sks01/EmaLink) - [Contact Info](mailto:getemalink@gmail.com)
-> > - ![DiaLink](../images/omnipod/DiaLink.png)  DiaLink - [Contact Info](mailto:Boshetyn@ukr.net)
-> > - ![LoopLink](../images/omnipod/LoopLink.png)  [LoopLink Website](https://www.getlooplink.org/) - [Contact Info](https://jameswedding.substack.com/) - Untested
+> > - ![EmaLink](../images/omnipod/EmaLink.png)  [Emalink-verkkosivusto](https://github.com/sks01/EmaLink) - [Yhteystiedot](mailto:getemalink@gmail.com)
+> > - ![DiaLink](../images/omnipod/DiaLink.png)  DiaLink - [Yhteystiedot](mailto:Boshetyn@ukr.net)
+> > - ![LoopLink](../images/omnipod/LoopLink.png)  [LoopLink-verkkosivusto](https://www.getlooplink.org/) - [Yhteystiedot](https://jameswedding.substack.com/) - Testaamaton
 
-- ![Android_phone](../images/omnipod/Android_phone.png)  **Mobile Phone Device**
+- ![Android_phone](../images/omnipod/Android_phone.png)  **Matkapuhelin**
 
-> Component that will operate AAPS and send control commands to the Pod communication device.
+> Osa, jossa AAPS toimii ja joka lähettää ohjauskomennot podin viestintälaitteelle.
 > 
-> > - Supported [Android phone](#Phones-list-of-tested-phones) with **AAPS** and related components set up.
+> > - Tuettu [Android-puhelin](#Phones-list-of-tested-phones), johon **AAPS** ja siihen liittyvät osat on määritetty.
 
-- ![Omnipod_Pod](../images/omnipod/Omnipod_Pod.png)  **Insulin Delivery Device**
+- ![Omnipod_Pod](../images/omnipod/Omnipod_Pod.png)  **Insuliinin annostelulaite**
 
-> Component that will interpret commands received from the Pod communication device originating from your AAPS enabled phone.
+> Osa, joka tulkitsee podin viestintälaitteelta vastaanotetut komennot, jotka ovat lähtöisin AAPS-puhelimestasi.
 > 
-> > - A new Omnipod pod (Eros generation - **NOT DASH**)
+> > - Uusi Omnipod-podi (Eros-sukupolvi – **EI DASH**)
 
-These instructions assume that you are starting a new pod session. If this is not the case, please be patient and start this process at your next pod change.
+Nämä ohjeet olettavat, että aloitat uuden podin käyttöjakson. Jos näin ei ole, ole kärsivällinen ja aloita tämä prosessi seuraavan podin vaihdon yhteydessä.
 
-In this page, **RileyLink** means any of the pod communication devices listed above.
+Tällä sivulla **RileyLink** tarkoittaa mitä tahansa yllä luetelluista podin viestintälaitteista.
 
-## Before you begin
+## Ennen kuin aloitat
 
-**SAFETY FIRST** - do not attempt this process in an environment where you cannot recover from an error (extra pods, insulin, charged RileyLink, and phone devices are must-haves).
+**TURVALLISUUS ENSIN** – älä tee tätä tilanteessa, jossa et pysty toipumaan virheestä (varapodit, insuliini, ladattu RileyLink ja puhelin ovat välttämättömiä).
 
-**Your Omnipod PDM will no longer work after the AAPS Omnipod driver activates your pod**. Previously you used your Omnipod PDM to send commands to your Omnipod Eros pod. An Omnipod Eros pod only allows a single device to send communication to it. The device that successfully activates the pod is the only device allowed to communicate with it from that point forward. This means that once you activate an Omnipod Eros pod with your RileyLink through the AAPS Omnipod driver, **you will no longer be able to use your PDM with your pod**. The AAPS Omnipod driver with the RileyLink is now your acting PDM. *This does NOT mean you should throw away your PDM, it is recommended to keep it around as a backup, and for emergencies when AAPS is not working correctly.*
+**Omnipod PDM -laitteesi ei enää toimi, kun AAPS:n Omnipod-ajuri on aktivoinut podisi**. Aiemmin lähetit komennot Omnipod Eros -podiisi Omnipod PDM -laitteella. Omnipod Eros -podi sallii viestinnän vain yhdeltä laitteelta. Laite, joka aktivoi podin onnistuneesti, on siitä lähtien ainoa laite, joka saa viestiä podin kanssa. Tämä tarkoittaa, että kun aktivoit Omnipod Eros -podin RileyLinkillä AAPS:n Omnipod-ajurin kautta, **et voi enää käyttää PDM-laitettasi kyseisen podin kanssa**. AAPS:n Omnipod-ajuri ja RileyLink toimivat nyt PDM-laitteenasi. *Tämä EI tarkoita, että sinun pitäisi heittää PDM-laitteesi pois. Sitä kannattaa säilyttää varalaitteena ja hätätilanteita varten, jos AAPS ei toimi oikein.*
 
-**Only one RileyLink at a time can communicate with a pod.** **AAPS** remembers one paired RileyLink. If you pair a different one, it replaces the previous one.
+**Vain yksi RileyLink kerrallaan voi viestiä podin kanssa.** **AAPS** muistaa yhden pariksi yhdistetyn RileyLinkin. Jos yhdistät pariksi toisen, se korvaa aiemman.
 
-**Your pod will not shut off when the RileyLink is out of range.** When your RileyLink is out of range or the signal is blocked from communicating with the active pod, your pod will continue to deliver basal insulin. Upon activating a pod, the basal profile defined in AAPS will be programmed into the new pod. Should you lose contact with the pod, it will revert to this basal profile. You will not be able to issue new commands until the RileyLink comes back in range and re-establishes the connection.
+**Podisi ei sammu, kun RileyLink on kantaman ulkopuolella.** Kun RileyLink on kantaman ulkopuolella tai signaali ei pääse aktiiviseen podiin, podi jatkaa basaali-insuliinin annostelua. Kun podi aktivoidaan, AAPS:ssä määritetty basaaliprofiili ohjelmoidaan uuteen podiin. Jos yhteys podiin katkeaa, podi palaa tähän basaaliprofiiliin. Et voi antaa uusia komentoja ennen kuin RileyLink on taas kantaman sisällä ja yhteys on palautunut.
 
-**30 min Basal Rate Profiles are NOT supported in AAPS.** If you are new to AAPS and are setting up your basal rate profile for the first time please be aware that basal rates starting on a half hour are not supported and you will need to adjust your basal rate profile to start on the hour. For example, if you have a basal rate of say 1.1 units which starts at 09:30 and has a duration of 2 hours ending at 11:30, this will not work.  You will need to update this 1.1 unit basal rate to a time range of either 9:00-11:00 or 10:00-12:00.  Even though the 30 min basal rate profile increments are supported by the Omnipod hardware itself, AAPS is not able to take them into account with its algorithms currently.
+**30 minuutin basaalitasoprofiileja EI tueta AAPS:ssä.** Jos olet uusi AAPS:n käyttäjä ja määrität basaalitasoprofiiliasi ensimmäistä kertaa, huomaa, että puolelta tunnilta alkavia basaalitasoja ei tueta. Sinun on muutettava basaalitasoprofiilisi niin, että tasot alkavat tasatunnein. Jos sinulla on esimerkiksi basaalitaso 1,1 yksikköä, joka alkaa klo 9.30 ja kestää 2 tuntia päättyen klo 11.30, se ei toimi.  Sinun on muutettava tämä 1,1 yksikön basaalitaso joko aikavälille 9.00–11.00 tai 10.00–12.00.  Vaikka Omnipod-laitteisto itsessään tukee basaalitasoprofiilin 30 minuutin jaksoja, AAPS:n algoritmit eivät tällä hetkellä pysty ottamaan niitä huomioon.
 
-## Enabling the Omnipod Driver in AAPS
+## Omnipod-ajurin käyttöönotto AAPS:ssä
 
-You can enable the Omnipod driver in AAPS in **two ways**:
+Voit ottaa Omnipod-ajurin käyttöön AAPS:ssä **kahdella tavalla**:
 
 ### Vaihtoehto 1: Ohjattu käyttöönotto
 
-Kun olet asentanut AAPS:n uuden version, **Ohjattu käyttöönotto** käynnistyy automaattisesti. If you have already exported your settings from a previous installation, you can import them in the wizard. For new installations, continue below.
+Kun olet asentanut AAPS:n uuden version, **Ohjattu käyttöönotto** käynnistyy automaattisesti. Jos olet jo vienyt asetuksesi aiemmasta asennuksesta, voit tuoda ne ohjatussa käyttöönotossa. Jos kyseessä on uusi asennus, jatka alla olevien ohjeiden mukaan.
 
 Etene [ohjatussa käyttöönotossa](../SettingUpAaps/SetupWizard.md), kunnes pääset **Pumppu**-vaiheeseen, ja valitse sitten **Omnipod Eros** (kuvauksessa lukee ”Pumppuintegraatio Omnipod Eros -pumpulle”).
 
 ![Ohjatun käyttöönoton Pumppu-vaihe, jossa Omnipod Eros](../images/setup-wizard/Wizard-Pump-Omnipod.png)
 
-Ohjattu käyttöönotto ei yhdistä RileyLinkiäsi. After finishing the wizard, open the Omnipod pump screen and pair it as described in the [RileyLink Setup section](#OmnipodEros-rileylink-setup).
+Ohjattu käyttöönotto ei yhdistä RileyLinkiäsi. Kun olet käynyt ohjatun käyttöönoton loppuun, avaa Omnipod-pumppunäkymä ja yhdistä RileyLink pariksi osion [RileyLinkin käyttöönotto](#OmnipodEros-rileylink-setup) ohjeiden mukaisesti.
 
-**OR**
+**TAI**
 
 ### Vaihtoehto 2: Kokoonpano-näkymä
 
@@ -81,44 +81,44 @@ Kun se on valittu, **Omnipod Eros** -kortissa näkyy kaksi painiketta, **Asetuks
 
 **Asetukset** avaa Omnipod-ajurin asetukset (katso [Omnipodin asetukset](#OmnipodEros-omnipod-settings)):
 
-![Omnipod driver settings](../images/v4/Pumps/omnipod_settings.png)
+![Omnipod-ajurin asetukset](../images/v4/Pumps/omnipod_settings.png)
 
-**Avaa lisäosa** avaa Omnipod-pumppunäkymän. Voit avata sen myös milloin tahansa päänäkymästä valitsemalla **Hallinta** > **Pumppu**. This page calls it the **Omnipod pump screen**. Before a RileyLink is paired and a pod is activated, it looks like this:
+**Avaa lisäosa** avaa Omnipod-pumppunäkymän. Voit avata sen myös milloin tahansa päänäkymästä valitsemalla **Hallinta** > **Pumppu**. Tällä sivulla siitä käytetään nimeä **Omnipod-pumppunäkymä**. Ennen kuin RileyLink on yhdistetty pariksi ja podi aktivoitu, näkymä näyttää tältä:
 
-![Omnipod pump screen before pairing](../images/v4/Pumps/omnipod_pump_screen.png)
+![Omnipod-pumppunäkymä ennen pariksi yhdistämistä](../images/v4/Pumps/omnipod_pump_screen.png)
 
-### Verification of Omnipod Driver Selection
+### Omnipod-ajurin valinnan tarkistaminen
 
-Voit varmistaa, että Omnipod-ajuri on käytössä, avaamalla päänäkymästä **Hallinta** > **Pumppu**. You should see the **Omnipod Eros** pump screen shown above. Jos et ole vielä yhdistänyt RileyLinkiä, **RileyLinkin tila** -kentässä lukee **Ei käynnistetty** ja **Podin tila** -kentässä **Ei aktiivista podia**.
+Voit varmistaa, että Omnipod-ajuri on käytössä, avaamalla päänäkymästä **Hallinta** > **Pumppu**. Sinun pitäisi nähdä yllä näytetty **Omnipod Eros** -pumppunäkymä. Jos et ole vielä yhdistänyt RileyLinkiä, **RileyLinkin tila** -kentässä lukee **Ei käynnistetty** ja **Podin tila** -kentässä **Ei aktiivista podia**.
 
-## Omnipod Configuration
+## Omnipodin määritys
 
-Kaikki podin ja RileyLinkin toiminnot ovat painikkeita [Omnipod-pumppunäkymässä](#OmnipodEros-omnipod-pod-tab) (**Hallinta** > **Pumppu**). Some buttons only appear in certain situations, for example when a pod is active.
+Kaikki podin ja RileyLinkin toiminnot ovat painikkeita [Omnipod-pumppunäkymässä](#OmnipodEros-omnipod-pod-tab) (**Hallinta** > **Pumppu**). Osa painikkeista näkyy vain tietyissä tilanteissa, esimerkiksi kun podi on aktiivinen.
 
-> ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png) Refresh Pod connectivity and status
+> ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png) Päivitä podin yhteys ja tila
 > 
 > ![pod_management](../images/omnipod/ICONS/omnipod_overview_pod_management.png) Pod Management (podin hallinta: Aktivoi podi, Deaktivoi podi, Soita testiääni, RileyLink-tilastot ja Podin historia)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä ei ole **POD MGMT** -painiketta eikä Pod Management -valikkoa: **Päivitä** ja kaikki podin hallintatoiminnot ovat painikkeita Omnipod-pumppunäkymässä.
+Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä ei ole **POD MGMT** -painiketta eikä Pod Management -valikkoa: **Päivitä** ja kaikki podin hallintatoiminnot ovat painikkeita Omnipod-pumppunäkymässä.
 ```
 
 (OmnipodEros-rileylink-setup)=
 
-### RileyLink Setup
+### RileyLinkin käyttöönotto
 
-If you have already paired your RileyLink, continue to the [Activating a Pod section](#OmnipodEros-activating-a-pod) below.
+Jos olet jo yhdistänyt RileyLinkin pariksi, jatka alla olevaan osioon [Podin aktivointi](#OmnipodEros-activating-a-pod).
 
-*Huomautus: Hyvä visuaalinen merkki siitä, että RileyLink ei ole yhdistettynä, on se, että päänäkymän hoitopainikkeet (pikatoimintopalkki) puuttuvat. This will also occur for about the first 30 seconds after AAPS starts, as it is actively connecting to the RileyLink.*
+*Huomautus: Hyvä visuaalinen merkki siitä, että RileyLink ei ole yhdistettynä, on se, että päänäkymän hoitopainikkeet (pikatoimintopalkki) puuttuvat. Näin käy myös noin 30 sekunnin ajan AAPS:n käynnistymisen jälkeen, kun se muodostaa yhteyttä RileyLinkiin.*
 
-1. Make sure that your RileyLink is fully charged and powered on.
+1. Varmista, että RileyLink on täyteen ladattu ja päällä.
 
-2. Place the RileyLink [close to your phone](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) (~30 cm away or less).
+2. Aseta RileyLink [lähelle puhelintasi](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) (noin 30 cm tai lähemmäs).
 
 3. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Yhdistä RileyLink pariksi**.
 
-4. **Yhdistä RileyLink pariksi** -näyttö alkaa heti etsiä Bluetooth-laitteita. Tap your RileyLink in the list of found devices.
+4. **Yhdistä RileyLink pariksi** -näyttö alkaa heti etsiä Bluetooth-laitteita. Napauta RileyLinkiäsi löydettyjen laitteiden luettelossa.
 
    ![Yhdistä RileyLink pariksi -näyttö etsimässä laitteita](../images/omnipod/eros_pair_rileylink_scanning.png)
 
@@ -136,39 +136,39 @@ If you have already paired your RileyLink, continue to the [Activating a Pod sec
 
 ```{admonition} Older screenshot
 :class: note
-The six screenshots above (after step 6) are from an earlier **AAPS** version. **AAPS** 4:ssä RileyLink yhdistetään Omnipod-pumppunäkymän **Yhdistä RileyLink pariksi** -painikkeella eikä Omnipodin asetusten kohdassa **RileyLink Configuration**, ja laitteiden etsintä alkaa automaattisesti.
+Yllä olevat kuusi kuvakaappausta (vaiheen 6 jälkeen) ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä RileyLink yhdistetään Omnipod-pumppunäkymän **Yhdistä RileyLink pariksi** -painikkeella eikä Omnipodin asetusten kohdassa **RileyLink Configuration**, ja laitteiden etsintä alkaa automaattisesti.
 ```
 
 ```{note}
-Jos haluat vaihtaa toiseen RileyLinkiin (esimerkiksi varalaitteeseen), paina uudelleen **Yhdistä RileyLink pariksi** ja valitse uusi laite. It replaces the one paired before. You do not need to remove the old device first.
+Jos haluat vaihtaa toiseen RileyLinkiin (esimerkiksi varalaitteeseen), paina uudelleen **Yhdistä RileyLink pariksi** ja valitse uusi laite. Se korvaa aiemmin pariksi yhdistetyn laitteen. Vanhaa laitetta ei tarvitse poistaa ensin.
 ```
 
 (OmnipodEros-activating-a-pod)=
 
-### Activating a Pod
+### Podin aktivointi
 
 Ennen kuin voit aktivoida podin, varmista, että RileyLink on yhdistetty ja **RileyLinkin tila** -kentässä lukee **Yhdistetty**. **Aktivoi podi** -painike pysyy pois käytöstä, kunnes RileyLink on valmis.
 
-*REMINDER: Pod communication occurs at limited ranges for pod activation pairing due to security safety measures. Before pairing the Pod's radio signal is weaker, however after it has been paired it will operate at full signal power. During these procedures, make sure that your pod is* [within close proximity](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) *(~30 cm away or less) but not on top of or right next to the RileyLink.*
+*MUISTUTUS: Podin viestinnän kantama on podin aktivoinnin pariksi yhdistämisen aikana turvallisuussyistä rajallinen. Ennen pariksi yhdistämistä podin radiosignaali on heikompi, mutta pariksi yhdistämisen jälkeen se toimii täydellä signaaliteholla. Varmista näiden toimenpiteiden aikana, että podi on* [lähellä](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) *(noin 30 cm tai lähempänä) mutta ei RileyLinkin päällä tai aivan sen vieressä.*
 
 01. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Aktivoi podi**.
 
-    Jos et ole koskaan aktivoinut profiilia, ensin tulee näkyviin **Profiili vaaditaan** -vaihe. Select the profile to apply on activation.
+    Jos et ole koskaan aktivoinut profiilia, ensin tulee näkyviin **Profiili vaaditaan** -vaihe. Valitse profiili, jota käytetään aktivoinnissa.
 
     > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
     > 
     > ```{admonition} Older screenshot
     >     :class: note
-    >     The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä **Aktivoi podi** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+    >     Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Aktivoi podi** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
     > ```
 
-02. Näkyviin tulee **Täytä podi** -näyttö. Fill a new pod with enough insulin for 3 days and listen for two beeps. They mean that the minimum amount of 80 units has been filled. Empty the fill syringe completely, even after hearing the two beeps. When calculating the total amount of insulin you need for 3 days, please take into account that priming the pod will use 12 to 15 units. Do not remove the pod's needle cap yet.
+02. Näkyviin tulee **Täytä podi** -näyttö. Täytä uusi podi 3 päivän tarvetta vastaavalla insuliinimäärällä ja kuuntele kahta piippausta. Ne tarkoittavat, että vähimmäismäärä 80 yksikköä on täytetty. Tyhjennä täyttöruisku kokonaan, vaikka olisit jo kuullut kaksi piippausta. Kun lasket 3 päivän insuliinin kokonaistarvetta, huomioi, että podin esitäyttö kuluttaa 12–15 yksikköä. Älä vielä poista podin neulansuojusta.
 
     > ![Activate_Pod_3](../images/omnipod/Activate_Pod_3.png)
     > 
     > Varmista, että uusi podi ja RileyLink ovat lähellä toisiaan (noin 30 cm tai lähempänä), ja paina **Seuraava**.
 
-03. **Valitse insuliini** (näkyy vain, jos olet määrittänyt useamman kuin yhden insuliinin): valitse insuliini, jolla täytät podin, ja paina **Seuraava**. A profile switch with this insulin is applied after activation.
+03. **Valitse insuliini** (näkyy vain, jos olet määrittänyt useamman kuin yhden insuliinin): valitse insuliini, jolla täytät podin, ja paina **Seuraava**. Aktivoinnin jälkeen tehdään profiilin vaihto tällä insuliinilla.
 
 04. **Alusta podi** -näytössä podi aloittaa täytön (kuulet napsahduksen ja sen jälkeen sarjan tikittäviä ääniä, kun podi täyttää itsensä). Jos RileyLink on aktivoitavan podin kantaman ulkopuolella, saat virheilmoituksen **Ei vastausta podilta**. Jos näin käy, [siirrä RileyLink lähemmäs](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) podia (noin 30 cm tai lähemmäs), mutta ei podin päälle tai aivan sen viereen, ja paina **Yritä uudelleen**.
 
@@ -180,7 +180,7 @@ Ennen kuin voit aktivoida podin, varmista, että RileyLink on yhdistetty ja **Ri
 
 06. **Pistokohdan sijainti** (näkyy vain, jos **Hallitse pumpun pistokohtien kiertoa** on käytössä kohdassa [Site Rotation](#Aapsscreens-site-rotation)): valitse, mihin kohtaan kehoa kiinnität podin, ja paina **Seuraava**.
 
-07. Näkyviin tulee **Kiinnitä podi** -näyttö. Valmistele uuden podin pistokohta. Remove the pod's plastic needle cap and white paper backing from the adhesive and apply the pod to your chosen site on your body. Jos kanyyli työntyy ulos, paina **Peruuta** ja hävitä podi. Kun olet valmis, paina **Seuraava**.
+07. Näkyviin tulee **Kiinnitä podi** -näyttö. Valmistele uuden podin pistokohta. Irrota podin muovinen neulansuojus ja kiinnitystarran valkoinen taustapaperi ja kiinnitä podi valitsemaasi kohtaan kehossasi. Jos kanyyli työntyy ulos, paina **Peruuta** ja hävitä podi. Kun olet valmis, paina **Seuraava**.
 
     > ![Activate_Pod_7](../images/omnipod/Activate_Pod_7.png)
 
@@ -204,35 +204,35 @@ Ennen kuin voit aktivoida podin, varmista, että RileyLink on yhdistetty ja **Ri
 
     > ![Activate_Pod_12](../images/omnipod/Activate_Pod_12.png)
 
-11. Näkyviin tulee **Podi aktivoitu** -näyttö. Tarkista, että kanyyli on asettunut oikein, ja vaihda podi, jos epäilet, ettei se ole. Paina **Valmis**. Congratulations! You have now started a new active pod session.
+11. Näkyviin tulee **Podi aktivoitu** -näyttö. Tarkista, että kanyyli on asettunut oikein, ja vaihda podi, jos epäilet, ettei se ole. Paina **Valmis**. Onnittelut! Olet nyt aloittanut uuden aktiivisen podin käyttöjakson.
 
     > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
     > 
     > ```{admonition} Older screenshot
     >     :class: note
-    >     The screenshots in steps 2 to 11 are from an earlier **AAPS** version and may look different in **AAPS** 4. Vaiheet **Valitse insuliini** ja **Pistokohdan sijainti** eivät näy kuvissa.
+    >     Vaiheiden 2–11 kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta, ja ne voivat näyttää erilaisilta **AAPS** 4:ssä. Vaiheet **Valitse insuliini** ja **Pistokohdan sijainti** eivät näy kuvissa.
     > ```
 
-12. You are returned to the Omnipod pump screen. **Aktivoi podi** -painikkeen tilalle tulee **Deaktivoi podi**, koska et voi aktivoida toista podia deaktivoimatta ensin aktiivista podia.
+12. Palaat Omnipod-pumppunäkymään. **Aktivoi podi** -painikkeen tilalle tulee **Deaktivoi podi**, koska et voi aktivoida toista podia deaktivoimatta ensin aktiivista podia.
 
-    The pump screen now shows information about your active pod, including the current basal rate, reservoir level, insulin delivered, pod errors and alerts. For more details, see the [Omnipod pump screen](#OmnipodEros-omnipod-pod-tab) section.
+    Pumppunäkymässä näkyy nyt tietoja aktiivisesta podistasi, kuten nykyinen basaalitaso, säiliön taso, annosteltu insuliini, podin virheet ja hälytykset. Lisätietoja on osiossa [Omnipod-pumppunäkymä](#OmnipodEros-omnipod-pod-tab).
 
     ![Activate_Pod_14](../images/omnipod/Activate_Pod_14.png) ![Activate_Pod_15](../images/omnipod/Activate_Pod_15.png)
 
     ```{admonition} Older screenshot
     :class: note
-    The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä ei ole Pod Management -valikkoa: palaat suoraan Omnipod-pumppunäkymään, jossa **Deaktivoi podi** korvaa **Aktivoi podi** -painikkeen.
+    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä ei ole Pod Management -valikkoa: palaat suoraan Omnipod-pumppunäkymään, jossa **Deaktivoi podi** korvaa **Aktivoi podi** -painikkeen.
     ```
 
 ```{note}
 Jos aktivointi keskeytyi täytön jälkeen (esimerkiksi sovellus suljettiin), paina uudelleen **Aktivoi podi**. Ohjattu toiminto jatkuu kanyylin asettamisen vaiheista.
 ```
 
-### Deactivating a Pod
+### Podin deaktivointi
 
-Under normal circumstances, the life of a pod should run for three days (72 hours) and an additional 8 hours after the pod expiration warning for a total of 80 hours of pod usage.
+Normaalisti podin käyttöikä on kolme päivää (72 tuntia) ja lisäksi 8 tuntia podin vanhenemisvaroituksen jälkeen, eli podia voi käyttää yhteensä 80 tuntia.
 
-To deactivate a pod (either from expiration or from a pod failure):
+Podin deaktivointi (joko vanhenemisen tai podin vian vuoksi):
 
 1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Deaktivoi podi**.
 
@@ -240,10 +240,10 @@ To deactivate a pod (either from expiration or from a pod failure):
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä **Deaktivoi podi** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Deaktivoi podi** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
    > ```
 
-2. Varmista **Deaktivoi podi** -näytössä ensin, että RileyLink on lähellä podia mutta ei podin päällä tai aivan sen vieressä. Paina sitten **Seuraava**. Ikkunassa kysytään *Deaktivoitua podia ei voi käyttää uudelleen. Deaktivoidaanko tämä podi nyt?* Paina **OK** aloittaaksesi podin deaktivoinnin tai **Peruuta** säilyttääksesi sen. Deactivation suspends all insulin delivery and cannot be undone.
+2. Varmista **Deaktivoi podi** -näytössä ensin, että RileyLink on lähellä podia mutta ei podin päällä tai aivan sen vieressä. Paina sitten **Seuraava**. Ikkunassa kysytään *Deaktivoitua podia ei voi käyttää uudelleen. Deaktivoidaanko tämä podi nyt?* Paina **OK** aloittaaksesi podin deaktivoinnin tai **Peruuta** säilyttääksesi sen. Deaktivointi keskeyttää kaiken insuliinin annostelun, eikä sitä voi perua.
 
    > ![Deactivate_Pod_3](../images/omnipod/Deactivate_Pod_3.png)
 
@@ -251,11 +251,11 @@ To deactivate a pod (either from expiration or from a pod failure):
 
    > ![Deactivate_Pod_4](../images/omnipod/Deactivate_Pod_4.png)
    > 
-   > **JOS deaktivointi epäonnistuu** etkä kuule vahvistuspiippausta, saatat saada viestin **Ei vastausta RileyLinkiltä** tai **Ei vastausta podilta**. Yritä deaktivointia uudelleen painamalla **Yritä uudelleen**. Jos deaktivointi epäonnistuu toistuvasti, paina **Hävitä podi** ja vahvista. **AAPS** then forgets the pod. Insulin delivery has **not** been suspended, so remove the pod from your body. Jos podisi hälyttää jatkuvasti (”screaming”), saatat joutua vaientamaan sen käsin (neulalla tai paperiliittimellä), koska **Hävitä podi** ei vaienna sitä.
+   > **JOS deaktivointi epäonnistuu** etkä kuule vahvistuspiippausta, saatat saada viestin **Ei vastausta RileyLinkiltä** tai **Ei vastausta podilta**. Yritä deaktivointia uudelleen painamalla **Yritä uudelleen**. Jos deaktivointi epäonnistuu toistuvasti, paina **Hävitä podi** ja vahvista. **AAPS** unohtaa sen jälkeen podin. Insuliinin annostelua **ei** ole keskeytetty, joten irrota podi kehostasi. Jos podisi hälyttää jatkuvasti (”screaming”), saatat joutua vaientamaan sen käsin (neulalla tai paperiliittimellä), koska **Hävitä podi** ei vaienna sitä.
    > 
    > > ![Deactivate_Pod_5](../images/omnipod/Deactivate_Pod_5.png)  ![Deactivate_Pod_6](../images/omnipod/Deactivate_Pod_6.png)
 
-4. A green checkmark appears when deactivation is successful. Paina **Seuraava**, niin näkyviin tulee **Podi deaktivoitu** -näyttö. You may now remove your pod as the active session has been deactivated.
+4. Vihreä valintamerkki tulee näkyviin, kun deaktivointi onnistuu. Paina **Seuraava**, niin näkyviin tulee **Podi deaktivoitu** -näyttö. Voit nyt irrottaa podin, koska aktiivinen käyttöjakso on deaktivoitu.
 
    > ![Deactivate_Pod_7](../images/omnipod/Deactivate_Pod_7.png)
 
@@ -265,7 +265,7 @@ To deactivate a pod (either from expiration or from a pod failure):
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots in steps 2 to 5 are from an earlier **AAPS** version and may look different in **AAPS** 4.
+   >    Vaiheiden 2–5 kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta, ja ne voivat näyttää erilaisilta **AAPS** 4:ssä.
    > ```
 
 6. Tarkista Omnipod-pumppunäkymässä, että **RileyLinkin tila** -kentässä lukee **Yhdistetty** ja **Podin tila** -kentässä **Ei aktiivista podia**.
@@ -274,20 +274,20 @@ To deactivate a pod (either from expiration or from a pod failure):
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä **Valmis** palauttaa sinut suoraan Omnipod-pumppunäkymään; Pod Management -valikkoa tai **Omnipod (POD)** -välilehteä ei ole.
+   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Valmis** palauttaa sinut suoraan Omnipod-pumppunäkymään; Pod Management -valikkoa tai **Omnipod (POD)** -välilehteä ei ole.
    > ```
 
-### Suspending and Resuming Insulin Delivery
+### Insuliinin annostelun keskeyttäminen ja jatkaminen
 
-The process below shows you how to suspend and resume insulin delivery.
+Alla kuvataan, miten insuliinin annostelu keskeytetään ja miten sitä jatketaan.
 
 *HUOMAUTUS – jos et näe **Keskeytä**-painiketta*, se on oletuksena piilotettu. Ota käyttöön **Näytä Keskeytä annostelu -painike pumppunäkymässä** [Omnipodin asetusten](#OmnipodEros-omnipod-settings) kohdassa **Muut**.
 
-#### Suspending Insulin Delivery
+#### Insuliinin annostelun keskeyttäminen
 
-Use this command to put the active pod into a suspended state. In this suspended state, the pod will no longer deliver any insulin. This command mimics the suspend function that the original Omnipod PDM issues to an active pod.
+Tällä komennolla asetat aktiivisen podin keskeytettyyn tilaan. Keskeytetyssä tilassa podi ei annostele lainkaan insuliinia. Tämä komento jäljittelee keskeytystoimintoa, jonka alkuperäinen Omnipod PDM -laite lähettää aktiiviselle podille.
 
-1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Keskeytä**. The suspend command is sent through the RileyLink to the active pod.
+1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Keskeytä**. Keskeytyskomento lähetetään RileyLinkin kautta aktiiviselle podille.
 
 2. Kun podi on keskeyttänyt kaiken insuliinin annostelun, **Podin tila** -kentässä lukee **Keskeytetty** ja **Keskeytä**-painikkeen tilalle tulee **Jatka annostelua**.
 
@@ -299,14 +299,14 @@ Use this command to put the active pod into a suspended state. In this suspended
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä nämä vaiheet tehdään Omnipod-pumppunäkymässä eikä **Omnipod (POD)** -välilehdellä, ja tulos näkyy **Podin tila** -kentässä.
+   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä nämä vaiheet tehdään Omnipod-pumppunäkymässä eikä **Omnipod (POD)** -välilehdellä, ja tulos näkyy **Podin tila** -kentässä.
    > ```
 
-Jos komento epäonnistuu, **Varoitus**-ikkunassa näkyy ”Annostelun keskeyttäminen epäonnistui” ja syy. Check the RileyLink connection and try again.
+Jos komento epäonnistuu, **Varoitus**-ikkunassa näkyy ”Annostelun keskeyttäminen epäonnistui” ja syy. Tarkista RileyLinkin yhteys ja yritä uudelleen.
 
-#### Resuming Insulin Delivery
+#### Insuliinin annostelun jatkaminen
 
-Use this command to instruct the active, currently suspended pod to resume insulin delivery. After the command is successfully processed, insulin will resume normal delivery using the current basal rate based on the current time from the active basal profile. The pod will again accept commands for bolus, TBR, and SMB.
+Tällä komennolla käsket aktiivista, tällä hetkellä keskeytettyä podia jatkamaan insuliinin annostelua. Kun komento on käsitelty onnistuneesti, insuliinin annostelu jatkuu normaalisti nykyisellä basaalitasolla, joka määräytyy aktiivisen basaaliprofiilin ja kellonajan mukaan. Podi hyväksyy taas bolus-, TBR- ja SMB-komennot.
 
 1. Avaa Omnipod-pumppunäkymä ja tarkista, että **Podin tila** -kentässä lukee **Keskeytetty**. Paina **Jatka annostelua**.
 
@@ -320,64 +320,64 @@ Use this command to instruct the active, currently suspended pod to resume insul
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä nämä vaiheet tehdään Omnipod-pumppunäkymässä eikä **Omnipod (POD)** -välilehdellä, ja tulos näkyy **Podin tila** -kentässä.
+   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä nämä vaiheet tehdään Omnipod-pumppunäkymässä eikä **Omnipod (POD)** -välilehdellä, ja tulos näkyy **Podin tila** -kentässä.
    > ```
 
-Jos komento epäonnistuu, **Varoitus**-ikkunassa näkyy ”Annostelun jatkaminen epäonnistui” ja syy. Check the RileyLink connection and try again.
+Jos komento epäonnistuu, **Varoitus**-ikkunassa näkyy ”Annostelun jatkaminen epäonnistui” ja syy. Tarkista RileyLinkin yhteys ja yritä uudelleen.
 
-### Silencing Pod Alerts
+### Podin hälytysten hiljentäminen
 
 *HUOMAUTUS – **Hiljennä hälytykset** -painike näkyy Omnipod-pumppunäkymässä vain, kun podilla on aktiivinen hälytys (esimerkiksi podin vanheneminen tai säiliö lähes tyhjä), ja vain jos **Hiljennä podin hälytykset automaattisesti** ei ole käytössä.*
 
-The process below shows you how to silence pod beeps that start when the pod reaches the warning time before it expires. Tämä varoitusaika asetetaan Omnipodin **Hälytykset**-asetusten kohdassa **Hälytys tuntia ennen sammumista (80 tuntia)**. The maximum life of a pod is 80 hours (3 days 8 hours), however Insulet recommends not exceeding the 72 hour (3 days) limit.
+Alla kuvataan, miten vaiennat podin piippaukset, jotka alkavat, kun podi saavuttaa varoitusajan ennen vanhenemistaan. Tämä varoitusaika asetetaan Omnipodin **Hälytykset**-asetusten kohdassa **Hälytys tuntia ennen sammumista (80 tuntia)**. Podin enimmäiskäyttöikä on 80 tuntia (3 päivää 8 tuntia), mutta Insulet suosittelee, ettei 72 tunnin (3 päivän) rajaa ylitetä.
 
 *HUOMAUTUS – Jos olet ottanut käyttöön Omnipodin **Hälytykset**-asetusten kohdan **Hiljennä podin hälytykset automaattisesti**, **AAPS** vaientaa hälytyksen automaattisesti seuraavan podin kanssa tapahtuvan viestinnän yhteydessä, eikä sinun tarvitse tehdä sitä käsin.*
 
-1. When the warning time is reached, the pod beeps to tell you that it will soon expire and needs to be changed. Omnipod-pumppunäkymän **Podi vanhenee** -kenttä näyttää podin tarkan vanhenemisajan (72 tuntia aktivoinnin jälkeen); se muuttuu **keltaiseksi** 4 tuntia ennen sitä. **Podin ehdoton päättymisaika** näyttää, milloin podi lopettaa insuliinin annostelun. **Podin aktiiviset hälytykset** -kentässä lukee **Podi vanhenee pian**, ja **Hiljennä hälytykset** -painike tulee näkyviin. **AAPS** also shows a notification about the upcoming pod expiration.
+1. Kun varoitusaika saavutetaan, podi piippaa kertoakseen, että se vanhenee pian ja on vaihdettava. Omnipod-pumppunäkymän **Podi vanhenee** -kenttä näyttää podin tarkan vanhenemisajan (72 tuntia aktivoinnin jälkeen); se muuttuu **keltaiseksi** 4 tuntia ennen sitä. **Podin ehdoton päättymisaika** näyttää, milloin podi lopettaa insuliinin annostelun. **Podin aktiiviset hälytykset** -kentässä lukee **Podi vanhenee pian**, ja **Hiljennä hälytykset** -painike tulee näkyviin. **AAPS** näyttää myös ilmoituksen podin lähestyvästä vanhenemisesta.
 
    > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä **ACK ALERTS** -painikkeen nimi on **Hiljennä hälytykset**, ja se on Omnipod-pumppunäkymässä.
+   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **ACK ALERTS** -painikkeen nimi on **Hiljennä hälytykset**, ja se on Omnipod-pumppunäkymässä.
    > ```
 
-2. Paina **Hiljennä hälytykset**. The RileyLink sends the command to the pod to stop the expiration warning beeps.
+2. Paina **Hiljennä hälytykset**. RileyLink lähettää podille komennon lopettaa vanhenemisvaroituksen piippaukset.
 
    > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä painikkeen nimi on **Hiljennä hälytykset**.
+   >    Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä painikkeen nimi on **Hiljennä hälytykset**.
    > ```
 
-3. When the alerts are silenced, the pod beeps twice. **Podin aktiiviset hälytykset** -kentässä ei enää näy varoitusta, **Hiljennä hälytykset** -painike katoaa ja podi lopettaa vanhenemisvaroituksen piippaukset.
+3. Kun hälytykset on vaiennettu, podi piippaa kahdesti. **Podin aktiiviset hälytykset** -kentässä ei enää näy varoitusta, **Hiljennä hälytykset** -painike katoaa ja podi lopettaa vanhenemisvaroituksen piippaukset.
 
    > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä tulos näkyy Omnipod-pumppunäkymässä: varoitus katoaa **Podin aktiiviset hälytykset** -kentästä.
+   >    Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä tulos näkyy Omnipod-pumppunäkymässä: varoitus katoaa **Podin aktiiviset hälytykset** -kentästä.
    > ```
 
-Jos komento epäonnistuu (esimerkiksi RileyLink on podin kantaman ulkopuolella), **Varoitus**-ikkunassa näkyy ”Hälytysten hiljentäminen epäonnistui” ja syy. Move the RileyLink closer to the pod and try again.
+Jos komento epäonnistuu (esimerkiksi RileyLink on podin kantaman ulkopuolella), **Varoitus**-ikkunassa näkyy ”Hälytysten hiljentäminen epäonnistui” ja syy. Siirrä RileyLink lähemmäs podia ja yritä uudelleen.
 
 ![Acknowledge_Alerts_5](../images/omnipod/Acknowledge_Alerts_5.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä **Varoitus**-ikkunassa näkyy ”Hälytysten hiljentäminen epäonnistui” ja syy.
+Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä **Varoitus**-ikkunassa näkyy ”Hälytysten hiljentäminen epäonnistui” ja syy.
 ```
 
 (OmnipodEros-view-pod-history)=
 
-### View Pod History
+### Podin historiatietojen tarkastelu
 
-This section shows you how to review your active pod history and filter by different action categories. The pod history tool allows you to view the actions and results committed to your currently active pod during its three day (72 - 80 hours) life.
+Tässä osiossa näytetään, miten voit tarkastella aktiivisen podisi historiaa ja suodattaa sitä eri toimintoluokkien mukaan. Podin historiatyökalulla näet toiminnot ja tulokset, jotka on lähetetty tällä hetkellä aktiiviselle podillesi sen kolmen päivän (72–80 tunnin) käyttöiän aikana.
 
-This feature is useful for verifying boluses, TBRs, basal changes that were given but you may be unsure if they completed. The remaining categories are useful in general for troubleshooting issues and determining the order of events that occurred leading up to a failure.
+Tämä toiminto on hyödyllinen, kun haluat tarkistaa annetut bolukset, TBR:t ja basaalimuutokset, joiden onnistumisesta et ole varma. Muut luokat ovat yleisesti hyödyllisiä ongelmien vianmäärityksessä ja vikaan johtaneiden tapahtumien järjestyksen selvittämisessä.
 
-*NOTE:* **Uncertain** commands will appear in the pod history, however due to their nature you cannot ensure their accuracy.
+*HUOMAUTUS:* **Epävarmat komennot** näkyvät podin historiassa, mutta niiden luonteen vuoksi et voi varmistaa niiden paikkansapitävyyttä.
 
 1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Podin historia**.
 
@@ -385,10 +385,10 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä **Podin historia** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Podin historia** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
    > ```
 
-2. **Podin historia** -näytössä luetellaan kaikki podin toiminnot ja niiden tulokset uusimmasta alkaen päivittäin ryhmiteltyinä. Oletuksena on valittuna **Kaikki**. Tap one of the filter buttons at the top to show only one category. Use the back arrow at the top left to return to the Omnipod pump screen.
+2. **Podin historia** -näytössä luetellaan kaikki podin toiminnot ja niiden tulokset uusimmasta alkaen päivittäin ryhmiteltyinä. Oletuksena on valittuna **Kaikki**. Napauta jotakin yläreunan suodatinpainikkeista, jos haluat näyttää vain yhden luokan. Palaa Omnipod-pumppunäkymään vasemman yläkulman takaisin-nuolella.
 
    > ![Podin historia -näyttö ja suodatinpainikkeet](../images/omnipod/Pod_History_3.png)
 
@@ -396,28 +396,28 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The second screenshot is from an earlier **AAPS** version and may look different in **AAPS** 4.
+   >    Toinen kuvakaappaus on **AAPS**:n aiemmasta versiosta, ja se voi näyttää erilaiselta **AAPS** 4:ssä.
    > ```
 
-### View RileyLink Settings and History
+### RileyLinkin asetusten ja historian tarkastelu
 
 **RileyLink-tilastot** -näyttö näyttää RileyLinkisi ja aktiivisen podin asetukset sekä molempien viestintähistorian. Siinä on kaksi välilehteä: **Asetukset** ja **Historia**.
 
 **RileyLink-tilastot** -painike on oletuksena piilotettu. Jos haluat sen näkyviin Omnipod-pumppunäkymään, ota käyttöön **Näytä RileyLink-tilastot-painike Podin hallinta -valikossa** [Omnipodin asetusten](#OmnipodEros-omnipod-settings) kohdassa **Muut**.
 
-#### Manually Re-establish Pod Communication Device Bluetooth Communication
+#### Podin viestintälaitteen Bluetooth-yhteyden palauttaminen käsin
 
-Jos podin viestintälaitteesi on ollut jonkin aikaa puhelimesi Bluetooth-kantaman ulkopuolella, Omnipod-pumppunäkymän **RileyLinkin tila** -kentässä voi lukea **RileyLinkiin ei saada yhteyttä**. **AAPS** normally reconnects by itself when the device is back in range. If it does not:
+Jos podin viestintälaitteesi on ollut jonkin aikaa puhelimesi Bluetooth-kantaman ulkopuolella, Omnipod-pumppunäkymän **RileyLinkin tila** -kentässä voi lukea **RileyLinkiin ei saada yhteyttä**. **AAPS** yhdistää yleensä uudelleen itsestään, kun laite on taas kantaman sisällä. Jos näin ei käy:
 
-1. Make sure the RileyLink is powered on, charged and close to your phone.
+1. Varmista, että RileyLink on päällä, ladattu ja lähellä puhelintasi.
 
 2. Paina Omnipod-pumppunäkymässä **Nollaa RileyLink**. Viesti **RileyLinkin asetukset nollattu** vahvistaa toiminnon. Katso alempana [Nollaa RileyLink -huomautukset](#OmnipodEros-reset-rileylink-config-notes).
 
-3. If the **Bluetooth connection** does not re-establish, try manually turning **off** and then back **on** the Bluetooth function on your phone.
+3. Jos **Bluetooth-yhteys** ei palaudu, kokeile kytkeä puhelimesi Bluetooth-toiminto käsin **pois** ja takaisin **päälle**.
 
 4. Jos yhteys ei vieläkään palaa, paina **Yhdistä RileyLink pariksi** ja valitse RileyLinkisi uudelleen.
 
-5. Kun yhteys on palautunut, **RileyLinkin tila** -kentässä lukee **Yhdistetty**. Voit tarkistaa myös **Yhteyden tila** -kentän **RileyLink-tilastot** -näytön **Asetukset**-välilehdeltä. Congratulations, you have now reconnected your configured pod communication device to AAPS!
+5. Kun yhteys on palautunut, **RileyLinkin tila** -kentässä lukee **Yhdistetty**. Voit tarkistaa myös **Yhteyden tila** -kentän **RileyLink-tilastot** -näytön **Asetukset**-välilehdeltä. Onnittelut, olet nyt yhdistänyt määrittämäsi podin viestintälaitteen uudelleen AAPS:ään!
 
 ![RileyLink_Bluetooth_Reset_1](../images/omnipod/RileyLink_Bluetooth_Reset_1.png) ![RileyLink_Bluetooth_Reset_2](../images/omnipod/RileyLink_Bluetooth_Reset_2.png)
 
@@ -429,12 +429,12 @@ Jos podin viestintälaitteesi on ollut jonkin aikaa puhelimesi Bluetooth-kantama
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä yhteys palautetaan Omnipod-pumppunäkymän painikkeilla **Nollaa RileyLink** tai **Yhdistä RileyLink pariksi** eikä RileyLink Settings -näytön päivityspainikkeella.
+Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä yhteys palautetaan Omnipod-pumppunäkymän painikkeilla **Nollaa RileyLink** tai **Yhdistä RileyLink pariksi** eikä RileyLink Settings -näytön päivityspainikkeella.
 ```
 
-#### Pod Communication Device and Active Pod Settings
+#### Podin viestintälaitteen ja aktiivisen podin asetukset
 
-This screen shows information and status for both the currently paired pod communication device and the currently active Omnipod Eros pod. The information refreshes automatically.
+Tämä näkymä näyttää tiedot ja tilan sekä tällä hetkellä pariksi yhdistetystä podin viestintälaitteesta että tällä hetkellä aktiivisesta Omnipod Eros -podista. Tiedot päivittyvät automaattisesti.
 
 1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **RileyLink-tilastot**. **Asetukset**-välilehdellä näkyvät tällä hetkellä yhdistetty **RileyLink** ja aktiivinen podi (**Laite**).
 
@@ -442,12 +442,12 @@ This screen shows information and status for both the currently paired pod commu
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
    > ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
-##### RileyLink fields
+##### RileyLinkin kentät
 
 > - **Osoite:** Yhdistetyn podin viestintälaitteen MAC-osoite.
 > - **Nimi:** Yhdistetyn podin viestintälaitteen Bluetooth-nimi.
@@ -456,7 +456,7 @@ This screen shows information and status for both the currently paired pod commu
 > - **Yhteysvirhe:** Jos podin viestintälaitteen Bluetooth-yhteydessä on virhe, sen tiedot näkyvät tässä.
 > - **Laiteohjelmiston versio:** Tällä hetkellä yhdistetyn podin viestintälaitteen laiteohjelmistoversio.
 
-##### Device fields - With an Active Pod
+##### Laitteen kentät – kun podi on aktiivinen
 
 > - **Laitteen tyyppi:** Podin viestintälaitteen kanssa viestivän laitteen tyyppi (Omnipod (Eros)).
 > - **Asetettu laitemalli:** Sen laitteen malli, joka on määritetty viestimään podin viestintälaitteen kanssa.
@@ -467,9 +467,9 @@ This screen shows information and status for both the currently paired pod commu
 > - **Viimeisin yhteys laitteeseen:** Päivämäärä ja kellonaika, jolloin podi oli viimeksi yhteydessä podin viestintälaitteeseen.
 
 (omnipod-eros-rileylink-and-active-pod-history)=
-#### RileyLink and Active Pod History
+#### RileyLinkin ja aktiivisen podin historia
 
-This tab lists, newest first, each state or action of the RileyLink or the currently connected pod. The history is only available for the currently active pod. After a pod change, this history is erased and only events from the newly activated pod are recorded and shown.
+Tällä välilehdellä luetellaan uusimmasta alkaen RileyLinkin tai tällä hetkellä yhdistetyn podin jokainen tila tai toiminto. Historia on käytettävissä vain tällä hetkellä aktiiviselle podille. Podin vaihdon jälkeen tämä historia poistetaan, ja vain uuden aktivoidun podin tapahtumat tallennetaan ja näytetään.
 
 1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**), paina **RileyLink-tilastot** ja napauta sitten **Historia**-välilehteä.
 
@@ -477,41 +477,41 @@ This tab lists, newest first, each state or action of the RileyLink or the curre
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
    > ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
-##### Fields
+##### Kentät
 
-Each entry shows:
+Jokaisessa merkinnässä näkyy:
 
 > - **Laite:** Laite, jota toiminto tai tila koskee.
 > - **Aika:** Tapahtuman kellonaika.
-> - **State or Action:** The state of the device or the action it performed.
+> - **Tila tai toiminto:** Laitteen tila tai sen suorittama toiminto.
 
 (OmnipodEros-omnipod-pod-tab)=
 
-## Omnipod pump screen
+## Omnipod-pumppunäkymä
 
 Alla selitetään **Omnipod-pumppunäkymän** tilakentät ja painikkeet (**Hallinta** > **Pumppu** tai **Kokoonpano** > **Pumppu** > **Avaa lisäosa**).
 
-The gear icon at the top right opens the [Omnipod settings](#OmnipodEros-omnipod-settings).
+Oikean yläkulman rataskuvake avaa [Omnipodin asetukset](#OmnipodEros-omnipod-settings).
 
 *HUOMAUTUS: Jos jossakin tilakentässä lukee (epävarma), päivitä podin tila ja poista merkintä painamalla **Päivitä**.*
 
-![Omnipod pump screen](../images/v4/Pumps/omnipod_pump_screen.png)
+![Omnipod-pumppunäkymä](../images/v4/Pumps/omnipod_pump_screen.png)
 
 ![Omnipod_Tab](../images/omnipod/Omnipod_Tab.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version, where this screen was the **Omnipod (POD)** tab. In **AAPS** 4 it is the Omnipod pump screen, and some field names and buttons differ.
+Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta, jossa tämä näkymä oli **Omnipod (POD)** -välilehti. **AAPS** 4:ssä se on Omnipod-pumppunäkymä, ja osa kenttien nimistä ja painikkeista on erilaisia.
 ```
 
-### Fields
+### Kentät
 
-- **RileyLinkin tila:** Näyttää RileyLinkin nykyisen yhteystilan. Errors are shown in red.
+- **RileyLinkin tila:** Näyttää RileyLinkin nykyisen yhteystilan. Virheet näytetään punaisella.
 
 - *Ei käynnistetty* – RileyLinkiä ei ole vielä yhdistetty tai yhteys ei ole alkanut.
 - *RileyLinkiin ei saada yhteyttä* – podin viestintälaite ei ole puhelimen Bluetooth-kantaman sisällä, se on sammutettu tai siinä on vika, joka estää Bluetooth-viestinnän.
@@ -526,11 +526,11 @@ The screenshot above is from an earlier **AAPS** version, where this screen was 
 
 - **Laiteohjelmiston versio:** Näyttää aktiivisen podin laiteohjelmistoversion.
 
-- **Podin aika:** Näyttää aktiivisen podin nykyisen kellonajan. It is highlighted when it differs from the phone time by more than 5 minutes.
+- **Podin aika:** Näyttää aktiivisen podin nykyisen kellonajan. Se korostetaan, kun se poikkeaa puhelimen kellonajasta yli 5 minuuttia.
 
-- **Podi vanhenee:** Näyttää päivämäärän ja kellonajan, jolloin aktiivinen podi vanhenee. The text turns yellow in the last 4 hours before this time. It never turns red, because the pod keeps delivering insulin after it.
+- **Podi vanhenee:** Näyttää päivämäärän ja kellonajan, jolloin aktiivinen podi vanhenee. Teksti muuttuu keltaiseksi viimeisten 4 tunnin aikana ennen tätä hetkeä. Se ei koskaan muutu punaiseksi, koska podi jatkaa insuliinin annostelua tämän jälkeenkin.
 
-- **Podin ehdoton päättymisaika:** Näyttää podin lisäajan päättymisen (8 tuntia **Podi vanhenee** -ajan jälkeen, jolloin podin enimmäiskäyttöikä on 80 tuntia). Teksti muuttuu keltaiseksi, kun lisäaika alkaa (**Podi vanhenee** -hetkellä), ja punaiseksi viimeisten 4 tunnin aikana ennen lopullista päättymistä. During the grace period it also shows the time left, for example *(17m remaining)*. The pod stops delivering insulin at the hard end and must be changed.
+- **Podin ehdoton päättymisaika:** Näyttää podin lisäajan päättymisen (8 tuntia **Podi vanhenee** -ajan jälkeen, jolloin podin enimmäiskäyttöikä on 80 tuntia). Teksti muuttuu keltaiseksi, kun lisäaika alkaa (**Podi vanhenee** -hetkellä), ja punaiseksi viimeisten 4 tunnin aikana ennen lopullista päättymistä. Lisäajan aikana kentässä näkyy myös jäljellä oleva aika, esimerkiksi *(17 min jäljellä)*. Podi lopettaa insuliinin annostelun lopullisessa päättymishetkessä, ja se on vaihdettava.
 
 - **Podin tila:** Näyttää aktiivisen podin tilan (esimerkiksi **Ei aktiivista podia**, **Käynnissä** tai **Keskeytetty**).
 
@@ -538,57 +538,57 @@ The screenshot above is from an earlier **AAPS** version, where this screen was 
 
 - *Hetki sitten* – alle 20 sekuntia sitten.
 - *Alle minuutti sitten* – yli 20 mutta alle 60 sekuntia sitten.
-- *1 minute ago* - more than 60 seconds but less than 120 seconds (2 min)
-- *XX minutes ago* - more than 2 minutes ago as defined by the value of XX
+- *1 minuutti sitten* – yli 60 mutta alle 120 sekuntia (2 min) sitten
+- *XX minuuttia sitten* – yli 2 minuuttia sitten; XX on minuuttien määrä
 
 - **Viimeisin bolus:** Näyttää aktiiviselle podille lähetetyn viimeisimmän boluksen annoksen ja suluissa, kuinka kauan sitten se annettiin.
 
 - **Perusbasaalitaso:** Näyttää basaalitasoprofiilin nykyiselle kellonajalle ohjelmoidun basaalitason.
 
-- **Tilapäinen basaalitaso:** Näkyy vain, kun tilapäinen basaali on käynnissä. Displays it in the following format:
+- **Tilapäinen basaalitaso:** Näkyy vain, kun tilapäinen basaali on käynnissä. Näyttää sen seuraavassa muodossa:
 
-- Units / hour @ time TBR was issued (minutes run / total minutes TBR will be run)
-- *Example:* 0.00U/h @18:25 ( 90/120 minutes)
+- Yksikköä / tunti @ TBR:n antamisen kellonaika (kulunut aika minuutteina / TBR:n kokonaiskesto minuutteina)
+- *Esimerkki:* 0.00U/h @18:25 ( 90/120 minutes)
 
-- **Säiliö:** Näyttää **Yli 50 U jäljellä**, kun säiliössä on yli 50 yksikköä jäljellä. Below this value the approximate number of units is displayed. Teksti muuttuu punaiseksi, kun määrä laskee alle [Hälytykset-asetuksissa](#OmnipodEros-omnipod-settings) määritetyn säiliön alarajan.
+- **Säiliö:** Näyttää **Yli 50 U jäljellä**, kun säiliössä on yli 50 yksikköä jäljellä. Tätä pienemmillä arvoilla näytetään yksiköiden likimääräinen määrä. Teksti muuttuu punaiseksi, kun määrä laskee alle [Hälytykset-asetuksissa](#OmnipodEros-omnipod-settings) määritetyn säiliön alarajan.
 
-- **Annosteltu yhteensä:** Näyttää säiliöstä annostellun insuliinin kokonaismäärän yksikköinä. *Note this is an approximation as priming and filling the pod is not an exact process.*
+- **Annosteltu yhteensä:** Näyttää säiliöstä annostellun insuliinin kokonaismäärän yksikköinä. *Huomaa, että tämä on likiarvo, koska podin esitäyttö ja täyttö eivät ole tarkkoja toimenpiteitä.*
 
-- **Podin aktiiviset hälytykset:** Varattu aktiivisen podin parhaillaan käynnissä oleville hälytyksille. Normally used when pod expiration is past 72 hours and native pod beep alerts are running.
+- **Podin aktiiviset hälytykset:** Varattu aktiivisen podin parhaillaan käynnissä oleville hälytyksille. Käytetään yleensä, kun podin vanheneminen on ylittänyt 72 tuntia ja podin omat piippaushälytykset ovat käynnissä.
 
-- **Virheet:** Näyttää viimeisimmän virheen (punaisella). Review the [Pod history](#OmnipodEros-view-pod-history), [RileyLink history](#omnipod-eros-rileylink-and-active-pod-history) and log files for past errors and more detailed information.
+- **Virheet:** Näyttää viimeisimmän virheen (punaisella). Tarkista [podin historia](#OmnipodEros-view-pod-history), [RileyLinkin historia](#omnipod-eros-rileylink-and-active-pod-history) ja lokitiedostot aiempien virheiden ja tarkempien tietojen löytämiseksi.
 
-### Buttons
+### Painikkeet
 
-The buttons at the bottom of the pump screen change depending on the situation. Buttons that cannot be used right now are greyed out, for example while the RileyLink is not connected.
+Pumppunäkymän alareunan painikkeet vaihtuvat tilanteen mukaan. Painikkeet, joita ei voi juuri nyt käyttää, näkyvät harmaina, esimerkiksi silloin, kun RileyLink ei ole yhdistettynä.
 
-**Pod status buttons** (shown when a pod is active):
+**Podin tilapainikkeet** (näkyvät, kun podi on aktiivinen):
 
-- **Päivitä:** Lähettää aktiiviselle podille päivityskomennon, joka päivittää podin tilan. Use it to refresh the pod status and clear status fields that contain the text (uncertain). See the [Troubleshooting section](#OmnipodEros-troubleshooting) below for additional information.
+- **Päivitä:** Lähettää aktiiviselle podille päivityskomennon, joka päivittää podin tilan. Käytä sitä podin tilan päivittämiseen ja niiden tilakenttien tyhjentämiseen, joissa lukee (epävarma). Katso lisätietoja alempana olevasta [vianmääritysosiosta](#OmnipodEros-troubleshooting).
 
   ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä tämä on Omnipod-pumppunäkymän tekstipainike **Päivitä**.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä tämä on Omnipod-pumppunäkymän tekstipainike **Päivitä**.
   ```
 
-- **Hiljennä hälytykset:** Vaientaa podin vanhenemisen ja säiliön lähes tyhjän tilan piippaukset ja ilmoitukset. Näkyy vain, kun podilla on aktiivinen hälytys ja **Hiljennä podin hälytykset automaattisesti** ei ole käytössä. After the alerts are silenced, the button disappears.
+- **Hiljennä hälytykset:** Vaientaa podin vanhenemisen ja säiliön lähes tyhjän tilan piippaukset ja ilmoitukset. Näkyy vain, kun podilla on aktiivinen hälytys ja **Hiljennä podin hälytykset automaattisesti** ei ole käytössä. Kun hälytykset on vaiennettu, painike katoaa.
 
   ![ack_alerts](../images/omnipod/ICONS/omnipod_overview_ack_alerts.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä tämän painikkeen nimi on **Hiljennä hälytykset**.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä tämän painikkeen nimi on **Hiljennä hälytykset**.
   ```
 
-- **Aseta aika:** Päivittää podin kellonajan puhelimesi nykyiseen kellonaikaan. Only shown when the time on the pod differs from the phone time by more than 5 minutes.
+- **Aseta aika:** Päivittää podin kellonajan puhelimesi nykyiseen kellonaikaan. Näkyy vain, kun podin kellonaika poikkeaa puhelimen kellonajasta yli 5 minuuttia.
 
   ![set_time](../images/omnipod/ICONS/omnipod_overview_set_time.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä tämä on Omnipod-pumppunäkymän tekstipainike **Aseta aika**.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä tämä on Omnipod-pumppunäkymän tekstipainike **Aseta aika**.
   ```
 
 - **Keskeytä:** Keskeyttää insuliinin annostelun aktiivisessa podissa. Näkyy vain, jos se on otettu käyttöön asetuksissa (**Näytä Keskeytä annostelu -painike pumppunäkymässä**).
@@ -597,67 +597,67 @@ The buttons at the bottom of the pump screen change depending on the situation. 
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä tämä on Omnipod-pumppunäkymän tekstipainike **Keskeytä**.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä tämä on Omnipod-pumppunäkymän tekstipainike **Keskeytä**.
   ```
 
-- **Jatka annostelua:** Jatkaa insuliinin annostelua tällä hetkellä keskeytetyssä aktiivisessa podissa. Only shown while the pod is suspended.
+- **Jatka annostelua:** Jatkaa insuliinin annostelua tällä hetkellä keskeytetyssä aktiivisessa podissa. Näkyy vain, kun podi on keskeytetty.
 
   ![resume](../images/omnipod/ICONS/omnipod_overview_resume.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä tämä on Omnipod-pumppunäkymän tekstipainike **Jatka annostelua**.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä tämä on Omnipod-pumppunäkymän tekstipainike **Jatka annostelua**.
   ```
 
-**Pod and RileyLink management buttons:**
+**Podin ja RileyLinkin hallintapainikkeet:**
 
 ![Omnipod_Tab_Pod_Management](../images/omnipod/Omnipod_Tab_Pod_Management.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is no Pod Management menu: these actions are buttons directly on the Omnipod pump screen.
+Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä ei ole Pod Management -valikkoa: nämä toiminnot ovat painikkeita suoraan Omnipod-pumppunäkymässä.
 ```
 
-- **Aktivoi podi:** Täyttää ja aktivoi uuden podin. Shown when no pod is active. It is enabled only when the RileyLink is connected.
+- **Aktivoi podi:** Täyttää ja aktivoi uuden podin. Näkyy, kun yksikään podi ei ole aktiivinen. Se on käytettävissä vain, kun RileyLink on yhdistetty.
 
   ![activate_pod](../images/omnipod/ICONS/omnipod_overview_pod_management_activate_pod.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä **Aktivoi podi** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Aktivoi podi** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
   ```
 
-- **Deaktivoi podi:** Deaktivoi tällä hetkellä aktiivisen podin. Shown as soon as a pod is paired, also when an activation stopped part-way (for example because the pod failed during activation). It is enabled only when the RileyLink is connected. **AAPS** asks you to confirm before it deactivates the pod.
+- **Deaktivoi podi:** Deaktivoi tällä hetkellä aktiivisen podin. Näkyy heti, kun podi on yhdistetty pariksi, myös silloin, kun aktivointi pysähtyi kesken (esimerkiksi koska podi vikaantui aktivoinnin aikana). Se on käytettävissä vain, kun RileyLink on yhdistetty. **AAPS** pyytää sinua vahvistamaan ennen kuin se deaktivoi podin.
 
-- Use this command to deactivate a screaming pod (error 49).
+- Tällä komennolla deaktivoit hälyttävän (”screaming”) podin (virhe 49).
 - Jos deaktivointi epäonnistuu, ohjattu deaktivointi tarjoaa **Hävitä podi** -vaihtoehdon.
 
   ![deactivate_pod](../images/omnipod/ICONS/omnipod_overview_pod_management_deactivate_pod.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä **Deaktivoi podi** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Deaktivoi podi** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
   ```
 
-- **Soita testiääni:** Soittaa painettaessa podista yhden testipiippauksen. Shown when a pod is paired.
+- **Soita testiääni:** Soittaa painettaessa podista yhden testipiippauksen. Näkyy, kun podi on yhdistetty pariksi.
 
   ![play_test_beep](../images/omnipod/ICONS/omnipod_overview_pod_management_play_test_beep.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä **Soita testiääni** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Soita testiääni** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
   ```
 
-- **Podin historia:** Näyttää aktiivisen podin toimintahistorian. See [View Pod History](#OmnipodEros-view-pod-history).
+- **Podin historia:** Näyttää aktiivisen podin toimintahistorian. Katso [Podin historian tarkastelu](#OmnipodEros-view-pod-history).
 
   ![pod_history](../images/omnipod/ICONS/omnipod_overview_pod_management_pod_history.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä **Podin historia** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Podin historia** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
   ```
 
-- **Yhdistä RileyLink pariksi:** Etsii podin viestintälaitteesi ja yhdistää sen. See [RileyLink Setup](#OmnipodEros-rileylink-setup).
+- **Yhdistä RileyLink pariksi:** Etsii podin viestintälaitteesi ja yhdistää sen. Katso [RileyLinkin käyttöönotto](#OmnipodEros-rileylink-setup).
 
 - **RileyLink-tilastot:** Avaa RileyLink-tilastot -näytön, jossa on kaksi välilehteä. Näkyy vain, jos se on otettu käyttöön asetuksissa (**Näytä RileyLink-tilastot-painike Podin hallinta -valikossa**).
 
@@ -668,53 +668,53 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
   ```
 
-- **Nollaa RileyLink:** Nollaa tällä hetkellä yhdistetyn podin viestintälaitteen määritykset. When communication is started, specific data is sent to and set in the RileyLink:
+- **Nollaa RileyLink:** Nollaa tällä hetkellä yhdistetyn podin viestintälaitteen määritykset. Kun viestintä aloitetaan, RileyLinkiin lähetetään ja asetetaan tiettyjä tietoja:
 
-- Memory Registers are set
-- Communication Protocols are set
-- Tuned Radio Frequency is set
+- Muistirekisterit asetetaan
+- Viestintäprotokollat asetetaan
+- Viritetty radiotaajuus asetetaan
   > 
-  > See [additional notes](#OmnipodEros-reset-rileylink-config-notes) below.
+  > Katso alempana [lisähuomautukset](#OmnipodEros-reset-rileylink-config-notes).
 
   ![reset_rileylink_config](../images/omnipod/ICONS/omnipod_overview_pod_management_reset_rileylink_config.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä tämän painikkeen nimi on **Nollaa RileyLink**, ja se on Omnipod-pumppunäkymässä.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä tämän painikkeen nimi on **Nollaa RileyLink**, ja se on Omnipod-pumppunäkymässä.
   ```
 
-- **Hävitä podi:** Hävittää vahvistuksen jälkeen vastaamattoman podin tilatiedot. Only shown when a pod has been started but not fully paired, as proper deactivation is no longer possible:
+- **Hävitä podi:** Hävittää vahvistuksen jälkeen vastaamattoman podin tilatiedot. Näkyy vain, kun podi on käynnistetty mutta sitä ei ole yhdistetty pariksi kokonaan, jolloin asianmukainen deaktivointi ei ole enää mahdollista:
 
-- A **pod is not fully paired** and thus ignores deactivate commands.
-- A **pod is stuck** during the pairing process between steps.
-- A **pod simply does not pair at all.**
+- **Podia ei ole yhdistetty pariksi kokonaan**, joten se ei reagoi deaktivointikomentoihin.
+- **Podi on jumissa** pariksi yhdistämisen aikana vaiheiden välissä.
+- **Podi ei yhdisty pariksi lainkaan.**
   > 
-  > After you discard a pod, **AAPS** can no longer communicate with it. Remove the pod from your body.
+  > Kun olet hävittänyt podin, **AAPS** ei voi enää viestiä sen kanssa. Irrota podi kehostasi.
 
   ![discard_pod](../images/omnipod/ICONS/omnipod_overview_pod_management_discard_pod.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä **Hävitä podi** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
+  Yllä oleva kuvakaappaus on **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Hävitä podi** on painike Omnipod-pumppunäkymässä eikä Pod Management -valikossa.
   ```
 
 (OmnipodEros-reset-rileylink-config-notes)=
 
 #### *Nollaa RileyLink -huomautukset*
 
-- The primary usage of this feature is when the currently active pod communication device is not responding and communication is in a stuck state.
+- Tätä toimintoa käytetään pääasiassa silloin, kun aktiivinen podin viestintälaite ei vastaa ja viestintä on jumissa.
 - Jos podin viestintälaite sammutetaan ja käynnistetään uudelleen, paina **Nollaa RileyLink**, jotta nämä viestintäparametrit asetetaan uudelleen podin viestintälaitteeseen.
-- If this is NOT done then AAPS will need to be restarted after the pod communication device is power cycled.
-- This button **DOES NOT** need to be pressed when switching between different pod communication devices.
+- Jos tätä EI tehdä, AAPS on käynnistettävä uudelleen, kun podin viestintälaite on sammutettu ja käynnistetty uudelleen.
+- Tätä painiketta **EI TARVITSE** painaa, kun vaihdat podin viestintälaitteesta toiseen.
 
 (OmnipodEros-omnipod-settings)=
 
-## Omnipod Settings
+## Omnipodin asetukset
 
-To open the Omnipod driver settings, either:
+Avaa Omnipod-ajurin asetukset jommallakummalla tavalla:
 
 - paina Omnipod-pumppunäkymän (**Hallinta** > **Pumppu**) oikean yläkulman rataskuvaketta, tai
 - avaa vasemman yläkulman **valikko** (☰) > **Kokoonpano** > **Pumppu** ja paina **Omnipod Eros** -kortin **Asetukset**-painiketta.
@@ -723,44 +723,44 @@ To open the Omnipod driver settings, either:
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä asetukset avataan **Omnipod Eros** -kortin **Asetukset**-painikkeella tai Omnipod-pumppunäkymän rataskuvakkeella eikä **Kokoonpano**-näkymän asetusrattaalla tai kolmen pisteen valikosta.
+Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä asetukset avataan **Omnipod Eros** -kortin **Asetukset**-painikkeella tai Omnipod-pumppunäkymän rataskuvakkeella eikä **Kokoonpano**-näkymän asetusrattaalla tai kolmen pisteen valikosta.
 ```
 
-The settings are grouped as listed below. Tap a group to expand it. Most entries are switches you can enable or disable:
+Asetukset on ryhmitelty alla luetellulla tavalla. Laajenna ryhmä napauttamalla sitä. Useimmat kohdat ovat kytkimiä, jotka voit ottaa käyttöön tai poistaa käytöstä:
 
-![Omnipod driver settings](../images/v4/Pumps/omnipod_settings.png)
+![Omnipod-ajurin asetukset](../images/v4/Pumps/omnipod_settings.png)
 
-*NOTE: An asterisk (\*) denotes the default for a setting is enabled.*
+*HUOMAUTUS: Tähti (\*) tarkoittaa, että asetus on oletuksena käytössä.*
 
 ### RileyLink
 
-Settings for the pod communication device. Itse laite yhdistetään pumppunäkymän **Yhdistä RileyLink pariksi** -painikkeella (katso [RileyLinkin käyttöönotto](#OmnipodEros-rileylink-setup)).
+Podin viestintälaitteen asetukset. Itse laite yhdistetään pumppunäkymän **Yhdistä RileyLink pariksi** -painikkeella (katso [RileyLinkin käyttöönotto](#OmnipodEros-rileylink-setup)).
 
-- **Käytä hakua:** Etsii laitteita ennen yhdistämistä OrangeLinkiin. This can improve connections. It can also be used with other RileyLink clones if needed.
+- **Käytä hakua:** Etsii laitteita ennen yhdistämistä OrangeLinkiin. Tämä voi parantaa yhteyksiä. Sitä voi tarvittaessa käyttää myös muiden RileyLink-kloonien kanssa.
 
-- **Näytä OrangeLinkin/EmaLinkin/DiaLinkin ilmoittama akun varaus:** Ilmoittaa OrangeLinkin/EmaLinkin/DiaLinkin todellisen akun varaustason. It is **strongly recommended** that all OrangeLink/EmaLink/DiaLink users enable this setting.
+- **Näytä OrangeLinkin/EmaLinkin/DiaLinkin ilmoittama akun varaus:** Ilmoittaa OrangeLinkin/EmaLinkin/DiaLinkin todellisen akun varaustason. Kaikkien OrangeLinkin/EmaLinkin/DiaLinkin käyttäjien on **erittäin suositeltavaa** ottaa tämä asetus käyttöön.
 
-- DOES NOT work with the original RileyLink.
-- May not work with RileyLink alternatives.
-- Enabled - Reports the current battery level for supported pod communication devices.
-- Disabled - Reports a value of n/a.
+- EI toimi alkuperäisen RileyLinkin kanssa.
+- Ei välttämättä toimi RileyLinkin vaihtoehtojen kanssa.
+- Käytössä – ilmoittaa tuettujen podin viestintälaitteiden nykyisen akun varaustason.
+- Ei käytössä – ilmoittaa arvon n/a.
 
-- **Ota pariston vaihdon kirjaus käyttöön Toiminnoissa:** Käytettävissä vain, kun yllä oleva akun varaustason ilmoitusasetus on käytössä. Some pod communication devices can use regular batteries that you can change. Kun tämä asetus on käytössä, voit tallentaa [Careportal-merkinnän](#aaps-screens-careportal) **Pumpun pariston vaihto**, joka kirjaa vaihdon ja nollaa pariston iän.
+- **Ota pariston vaihdon kirjaus käyttöön Toiminnoissa:** Käytettävissä vain, kun yllä oleva akun varaustason ilmoitusasetus on käytössä. Joissakin podin viestintälaitteissa voi käyttää tavallisia vaihdettavia paristoja. Kun tämä asetus on käytössä, voit tallentaa [Careportal-merkinnän](#aaps-screens-careportal) **Pumpun pariston vaihto**, joka kirjaa vaihdon ja nollaa pariston iän.
 
 ### Vahvistusäänimerkit
 
-Provides confirmation beeps from the pod for bolus, basal, SMB, and TBR delivery and changes.
+Antaa podista vahvistuspiippaukset bolusten, basaalin, SMB:n ja TBR:n annostelusta ja muutoksista.
 
 - **\*Bolusäänimerkit käytössä:** Ota käyttöön tai poista käytöstä vahvistuspiippaukset, kun bolus annostellaan.
 - **Basaaliäänimerkit käytössä:** Ota käyttöön tai poista käytöstä vahvistuspiippaukset, kun uusi basaalitaso asetetaan, aktiivinen basaalitaso perutaan tai nykyistä basaalitasoa muutetaan.
 - **\*SMB-äänimerkit käytössä:** Ota käyttöön tai poista käytöstä vahvistuspiippaukset, kun SMB annostellaan.
 - **TBR-äänimerkit käytössä:** Ota käyttöön tai poista käytöstä vahvistuspiippaukset, kun TBR asetetaan tai perutaan.
 
-### Alerts
+### Hälytykset
 
-Provides AAPS alerts and Nightscout announcements for pod expiration, shutdown, low reservoir based on the defined threshold units.
+Antaa AAPS-hälytykset ja Nightscout-ilmoitukset (announcements) podin vanhenemisesta, sammumisesta ja säiliön lähes tyhjästä tilasta määritetyn yksikkörajan perusteella.
 
-*Note an AAPS notification will ALWAYS be issued for any alert after the initial communication with the pod since the alert was triggered. Ilmoituksen ohittaminen EI vaienna hälytystä, PAITSI jos **Hiljennä podin hälytykset automaattisesti** on käytössä. Jos haluat vaientaa hälytyksen KÄSIN, avaa Omnipod-pumppunäkymä ja paina **Hiljennä hälytykset**.*
+*Huomaa, että AAPS antaa AINA ilmoituksen mistä tahansa hälytyksestä, kun podiin on saatu yhteys ensimmäisen kerran hälytyksen laukeamisen jälkeen. Ilmoituksen ohittaminen EI vaienna hälytystä, PAITSI jos **Hiljennä podin hälytykset automaattisesti** on käytössä. Jos haluat vaientaa hälytyksen KÄSIN, avaa Omnipod-pumppunäkymä ja paina **Hiljennä hälytykset**.*
 
 - **\*Vanhenemismuistutus käytössä:** Kun tämä on käytössä, podi piippaa, kun alla asetettu aika saavutetaan.
 - **Hälytys tuntia ennen sammumista (80 tuntia):** Kuinka monta tuntia ennen podin sammumista (80 tuntia aktivoinnin jälkeen) vanhenemismuistutus laukeaa (1–8 tuntia, oletus 8).
@@ -768,19 +768,19 @@ Provides AAPS alerts and Nightscout announcements for pod expiration, shutdown, 
 - **Yksiköiden määrä:** Yksikkömäärä, jolla podin säiliö lähes tyhjä -hälytys laukeaa (5–50, oletus 20).
 - **Hiljennä podin hälytykset automaattisesti:** Kun tämä on käytössä, ilmoitus annetaan edelleen, mutta hälytys vaiennetaan automaattisesti, kun podiin saadaan seuraavan kerran yhteys hälytyksen alkamisen jälkeen.
 
-### Notifications
+### Ilmoitukset
 
-Provides AAPS notifications and audible phone alerts when it is uncertain if TBR, SMB, or bolus events were successful.
+Antaa AAPS-ilmoitukset ja puhelimen äänihälytykset, kun on epävarmaa, onnistuiko TBR, SMB tai bolus.
 
-*NOTE: These are notifications only, no audible beep alerts are made.*
+*HUOMAUTUS: Nämä ovat vain ilmoituksia, piippaushälytyksiä ei anneta.*
 
 - **\*Ääni epävarmoille TBR-ilmoituksille käytössä:** Ota tämä asetus käyttöön tai poista se käytöstä. Se antaa äänihälytyksen ja näkyvän ilmoituksen, kun AAPS ei ole varma, asetettiinko TBR onnistuneesti.
 - **\*Ääni epävarmoille SMB-ilmoituksille käytössä:** Ota tämä asetus käyttöön tai poista se käytöstä. Se antaa äänihälytyksen ja näkyvän ilmoituksen, kun AAPS ei ole varma, annosteltiinko SMB onnistuneesti.
 - **\*Ääni epävarmoille bolusilmoituksille käytössä:** Ota tämä asetus käyttöön tai poista se käytöstä. Se antaa äänihälytyksen ja näkyvän ilmoituksen, kun AAPS ei ole varma, annosteltiinko bolus onnistuneesti.
 
-### Other
+### Muut
 
-Provides advanced settings to assist debugging.
+Sisältää lisäasetuksia vianetsinnän tueksi.
 
 - **Näytä Keskeytä annostelu -painike pumppunäkymässä:** Piilottaa tai näyttää **Keskeytä**-painikkeen Omnipod-pumppunäkymässä.
 - **Näytä Pulssiloki-painike Podin hallinta -valikossa:** Tämä asetus on yhä luettelossa, mutta pumppunäkymän nykyisessä versiossa ei ole **Pulssiloki** -painiketta.
@@ -788,11 +788,11 @@ Provides advanced settings to assist debugging.
 - **Näytä RileyLink-tilastot-painike Podin hallinta -valikossa:** Piilottaa tai näyttää **RileyLink-tilastot** -painikkeen Omnipod-pumppunäkymässä.
 - **\*Kesäajan/aikavyöhykkeen tunnistus käytössä:** Mahdollistaa aikavyöhykkeen muutosten automaattisen tunnistamisen, jos puhelinta käytetään alueella, jossa on käytössä kesäaika (DST).
 
-### Switching or Removing an Active Pod Communication Device (RileyLink)
+### Aktiivisen podin viestintälaitteen (RileyLink) vaihtaminen tai poistaminen
 
-With many alternative models to the original RileyLink available (such as OrangeLink or EmaLink), or the need to have multiple or backup versions of the same pod communication device, you may need to switch to another device.
+Koska alkuperäiselle RileyLinkille on saatavilla monia vaihtoehtoisia malleja (kuten OrangeLink tai EmaLink) tai koska saatat tarvita useita tai varalla olevia kappaleita samasta podin viestintälaitteesta, voit joutua vaihtamaan toiseen laitteeseen.
 
-Vaihda laite avaamalla Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**), painamalla **Yhdistä RileyLink pariksi** ja valitsemalla uusi laite osion [RileyLinkin käyttöönotto](#OmnipodEros-rileylink-setup) ohjeiden mukaisesti. The new device replaces the previously paired one.
+Vaihda laite avaamalla Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**), painamalla **Yhdistä RileyLink pariksi** ja valitsemalla uusi laite osion [RileyLinkin käyttöönotto](#OmnipodEros-rileylink-setup) ohjeiden mukaisesti. Uusi laite korvaa aiemmin pariksi yhdistetyn laitteen.
 
 ![Omnipod_Settings_2](../images/omnipod/Omnipod_Settings_2.png) ![RileyLink_Setup_2](../images/omnipod/RileyLink_Setup_2.png)
 
@@ -804,10 +804,10 @@ Vaihda laite avaamalla Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**), paina
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä laite lisätään Omnipod-pumppunäkymän **Yhdistä RileyLink pariksi** -painikkeella eikä Omnipodin asetusten kohdassa **RileyLink Configuration**, ja laitteiden etsintä alkaa automaattisesti.
+Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä laite lisätään Omnipod-pumppunäkymän **Yhdistä RileyLink pariksi** -painikkeella eikä Omnipodin asetusten kohdassa **RileyLink Configuration**, ja laitteiden etsintä alkaa automaattisesti.
 ```
 
-There is no separate button to remove a paired device. If you stop using a RileyLink, simply pair the new one when you need it.
+Pariksi yhdistetyn laitteen poistamiseen ei ole erillistä painiketta. Jos lopetat RileyLinkin käytön, yhdistä vain uusi laite pariksi, kun tarvitset sitä.
 
 ![RileyLink_Setup_Remove_1](../images/omnipod/RileyLink_Setup_Remove_1.png)
 
@@ -819,126 +819,126 @@ There is no separate button to remove a paired device. If you stop using a Riley
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above are from an earlier **AAPS** version. **AAPS** 4:ssä ei ole **Poista**-painiketta: uuden RileyLinkin yhdistäminen korvaa aiemman.
+Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä ei ole **Poista**-painiketta: uuden RileyLinkin yhdistäminen korvaa aiemman.
 ```
 
-## Status row and careportal
+## Tilarivi ja Careportal
 
-There are a few items that are specific to how the Omnipod pod differs from tube based pumps, especially after applying a new pod.
+Muutama asia on erityinen sille, miten Omnipod-podi eroaa letkupumpuista, erityisesti uuden podin kiinnittämisen jälkeen.
 
-The **insulin** and **cannula** ages in the [status row](#screens-sensor-level-battery) of the main screen are **reset** to 0 days and 0 hours **after each pod change**. This is done because of how the Omnipod pump is built and operates. The **pump battery** and **insulin reservoir** are self contained inside of each pod. Koska podi asettaa kanyylin suoraan ihoon podin kiinnityskohdassa, Omnipod-pumpuissa ei käytetä perinteistä letkua. *Therefore after a pod change the age of each of these values will automatically reset to zero.* **Pump battery age** is not reported as the battery in the pod will always be more than the life of the pod (maximum 80 hours).
+Päänäkymän [tilarivillä](#screens-sensor-level-battery) näkyvät **insuliinin** ja **kanyylin** iät **nollautuvat** 0 päivään ja 0 tuntiin **jokaisen podin vaihdon jälkeen**. Tämä johtuu siitä, miten Omnipod-pumppu on rakennettu ja miten se toimii. **Pumpun paristo** ja **insuliinisäiliö** ovat jokaisen podin sisällä. Koska podi asettaa kanyylin suoraan ihoon podin kiinnityskohdassa, Omnipod-pumpuissa ei käytetä perinteistä letkua. *Siksi näiden arvojen ikä nollautuu automaattisesti podin vaihdon jälkeen.* **Pumpun pariston ikää** ei ilmoiteta, koska podin paristo kestää aina pidempään kuin podi (enintään 80 tuntia).
 
-![Expanded status panel of a patch pump: cannula and insulin ages at 0h after a pod change, no pump battery row](../images/omnipod/Actions_Tab.png)
+![Patch-pumpun laajennettu tilapaneeli: kanyylin ja insuliinin iät 0 h podin vaihdon jälkeen, ei pumpun pariston riviä](../images/omnipod/Actions_Tab.png)
 
-### Levels
+### Tasot
 
-**Insulin Level**
+**Insuliinin määrä**
 
-Reporting of the amount of insulin in the Omnipod Eros Pod is not exact. This is because it is not known exactly how much insulin was put in the pod, only that when the 2 beeps are triggered while filling the pod at least 80 units have been filled. A Pod can hold a maximum of 200 units. Priming can also introduce variance as it is not an exact process. With both of these factors, the Omnipod driver has been written to give the best approximation of insulin remaining in the reservoir.
+Omnipod Eros -podissa olevan insuliinin määrän ilmoittaminen ei ole tarkkaa. Tämä johtuu siitä, että ei tiedetä tarkasti, kuinka paljon insuliinia podiin laitettiin, vaan ainoastaan, että kun podin täytön aikana kuuluu 2 piippausta, podiin on täytetty vähintään 80 yksikköä. Podiin mahtuu enintään 200 yksikköä. Myös täyttö (priming) voi aiheuttaa vaihtelua, koska se ei ole tarkka prosessi. Näiden molempien tekijöiden vuoksi Omnipod-ajuri on kirjoitettu antamaan paras mahdollinen arvio säiliössä jäljellä olevasta insuliinista.
 
-> - **Above 50 Units** - Reports a value of 50+U when more than 50 units are currently in the reservoir.
-> - **Below 50 Units** - Reports an approximate calculated value of insulin remaining in the reservoir.
-> - **SMS** - Returns value or 50+U for SMS responses
-> - **Nightscout** - Uploads value of 50 when over 50 units to Nightscout (version 14.07 and older).  Newer versions will report a value of 50+ when over 50 units.
+> - **Yli 50 yksikköä** – ilmoittaa arvon 50+U, kun säiliössä on tällä hetkellä yli 50 yksikköä.
+> - **Alle 50 yksikköä** – ilmoittaa lasketun likiarvon säiliössä jäljellä olevasta insuliinista.
+> - **SMS** – palauttaa SMS-vastauksissa arvon tai 50+U
+> - **Nightscout** – lähettää Nightscoutiin arvon 50, kun yksiköitä on yli 50 (versio 14.07 ja vanhemmat).  Uudemmat versiot ilmoittavat arvon 50+, kun yksiköitä on yli 50.
 
-**Battery Level**
+**Akun varaustaso**
 
-Battery level reporting is a setting that can be enabled to return the current battery level of pod communication devices, such as the OrangeLink, EmaLink or DiaLink.  The RileyLink hardware is not capable of reporting its battery level.  The battery level is reported after each communication with the pod, so when charging a linear increase may not be observed.  A manual refresh will update the current battery level.  When a supported Pod communication device is disconnected a value of 0% will be reported.
+Akun varaustason ilmoittaminen on asetus, jonka voit ottaa käyttöön, jotta podin viestintälaitteet, kuten OrangeLink, EmaLink tai DiaLink, ilmoittavat akkunsa nykyisen varaustason.  RileyLink-laitteisto ei pysty ilmoittamaan akkunsa varaustasoa.  Akun varaustaso ilmoitetaan jokaisen podin kanssa tapahtuneen viestinnän jälkeen, joten latauksen aikana tason tasaista nousua ei välttämättä näy.  Käsin tehty päivitys päivittää akun nykyisen varaustason.  Kun tuettu podin viestintälaite ei ole yhdistettynä, ilmoitetaan arvo 0 %.
 
-> - **RileyLink hardware is NOT capable of reporting battery level**
+> - **RileyLink-laitteisto EI pysty ilmoittamaan akun varaustasoa**
 > - **Omnipodin asetuksissa on OLTAVA käytössä asetus ”Näytä OrangeLinkin/EmaLinkin/DiaLinkin ilmoittama akun varaus”, jotta akun varaustason arvot ilmoitetaan**
-> - **Battery level reporting ONLY works for OrangeLink, EmaLink and DiaLink Devices**
-> - **Battery Level reporting MAY work for other devices (excluding RileyLink)**
-> - **SMS** - Returns current battery level as a response when an actual level exists, a value of n/a will not be returned
-> - **Nightscout** - Battery level is reported when an actual level exists, a value of n/a will not be reported
+> - **Akun varaustason ilmoittaminen toimii VAIN OrangeLink-, EmaLink- ja DiaLink-laitteilla**
+> - **Akun varaustason ilmoittaminen SAATTAA toimia muilla laitteilla (paitsi RileyLinkillä)**
+> - **SMS** – palauttaa vastauksena akun nykyisen varaustason, kun todellinen taso on tiedossa; arvoa n/a ei palauteta
+> - **Nightscout** – akun varaustaso ilmoitetaan, kun todellinen taso on tiedossa; arvoa n/a ei ilmoiteta
 
 (OmnipodEros-troubleshooting)=
 
-## Troubleshooting
+## Vianmääritys
 
-### Pod Failures
+### Podin viat
 
-Pods fail occasionally due to a variety of issues, including hardware issues with the Pod itself. It is best practice not to call these into Insulet, since AAPS is not an approved use case. A list of fault codes can be found [here](https://github.com/openaps/openomni/wiki/Fault-event-codes) to help determine the cause.
+Podit vikaantuvat toisinaan monista eri syistä, myös itse podin laitteistovikojen vuoksi. Näistä vioista ei kannata ilmoittaa Insuletille, koska AAPS ei ole hyväksytty käyttötapa. Luettelo vikakoodeista löytyy [täältä](https://github.com/openaps/openomni/wiki/Fault-event-codes), ja se auttaa selvittämään syyn.
 
-### Preventing error 49 pod failures
+### Virheen 49 aiheuttamien podivikojen ehkäiseminen
 
-This failure is related to an incorrect pod state for a command or an error during an insulin delivery command. We recommend that you set Nightscout synchronization to *upload only*: keep all the "Receive ... from NS" options disabled in the synchronization settings of the Nightscout client (see [Nightscout](../SettingUpAaps/Nightscout.md)) to prevent possible failures.
+Tämä vika liittyy podin virheelliseen tilaan komentoa varten tai virheeseen insuliinin annostelukomennon aikana. Suosittelemme, että asetat Nightscout-synkronoinnin tilaan *vain lähetys*: pidä kaikki ”Vastaanota ... NS:stä” -asetukset pois käytöstä Nightscout-asiakkaan synkronointiasetuksissa (katso [Nightscout](../SettingUpAaps/Nightscout.md)), jotta mahdolliset viat vältetään.
 
 ### Pumppu ei ole tavoitettavissa -hälytykset
 
-We recommend setting pump unreachable alerts to **120 minutes**. Paina päänäkymän oikean yläkulman **Asetukset**-kuvaketta (ratas), valitse **Paikalliset hälytykset** > **Pumpun yhteyskatkon raja** ja aseta arvoksi **120**.
+Suosittelemme asettamaan pumpun yhteyskatkon hälytysrajaksi **120 minuuttia**. Paina päänäkymän oikean yläkulman **Asetukset**-kuvaketta (ratas), valitse **Paikalliset hälytykset** > **Pumpun yhteyskatkon raja** ja aseta arvoksi **120**.
 
 (OmnipodEros-import-settings-from-previous-aaps)=
-### Import Settings from previous AAPS
+### Asetusten tuonti aiemmasta AAPS:stä
 
 ```{admonition} Importing settings can end your active Pod
 :class: warning
-Puhelimessa, joka jo ohjaa podia, jätä **Korvaa myös pumpun asetukset** valitsematta: podin käyttöjakso säilyy, ja vain muut asetukset tuodaan. Tick it only with a file exported during the Pod you are wearing now. See [Tubeless pumps](#ExportImportSettings-tubeless-pumps).
+Puhelimessa, joka jo ohjaa podia, jätä **Korvaa myös pumpun asetukset** valitsematta: podin käyttöjakso säilyy, ja vain muut asetukset tuodaan. Rastita se vain, jos tiedosto on viety sen podin aikana, jota käytät nyt. Katso [Letkuttomat pumput](#ExportImportSettings-tubeless-pumps).
 ```
 
-The safest way to reinstall **AAPS** is between two Pods:
+Turvallisin tapa asentaa **AAPS** uudelleen on kahden podin välissä:
 
-1. Deactivate your pod session. Verify that you do not have an active pod session.
-2. Export your settings and store a copy in a safe place.
-3. Uninstall the previous version of AAPS and restart your phone.
-4. Install the new version of AAPS and verify that you do not have an active pod session.
-5. Import your settings and activate your new pod.
+1. Deaktivoi podisi käyttöjakso. Varmista, ettei sinulla ole aktiivista podin käyttöjaksoa.
+2. Vie asetuksesi ja säilytä kopio turvallisessa paikassa.
+3. Poista AAPS:n aiempi versio ja käynnistä puhelin uudelleen.
+4. Asenna AAPS:n uusi versio ja varmista, ettei sinulla ole aktiivista podin käyttöjaksoa.
+5. Tuo asetuksesi ja aktivoi uusi podi.
 
-### Omnipod driver alerts
+### Omnipod-ajurin hälytykset
 
-Please note that the Omnipod driver presents a variety of unique alerts on the **main screen**, most of them are informational and can be dismissed while some provide the user with an action to take to resolve the cause of the triggered alert. A summary of the main alerts that you may encounter is listed below:
+Huomaa, että Omnipod-ajuri näyttää **päänäkymässä** useita omia hälytyksiään. Useimmat niistä ovat tiedottavia ja ne voi ohittaa, kun taas osa kertoo käyttäjälle, mitä tämän on tehtävä hälytyksen syyn poistamiseksi. Alla on yhteenveto tärkeimmistä hälytyksistä, joita saatat kohdata:
 
 #### Ei aktiivista podia
 
-No active Pod session detected. (aktiivista podin käyttöjaksoa ei havaittu) Voit ohittaa tämän hälytyksen tilapäisesti painamalla **Torkuta** (SNOOZE), mutta se laukeaa uudelleen niin kauan kuin uutta podia ei ole aktivoitu. Once activated this alert is automatically silenced.
+No active Pod session detected. (aktiivista podin käyttöjaksoa ei havaittu) Voit ohittaa tämän hälytyksen tilapäisesti painamalla **Torkuta** (SNOOZE), mutta se laukeaa uudelleen niin kauan kuin uutta podia ei ole aktivoitu. Kun podi on aktivoitu, hälytys vaiennetaan automaattisesti.
 
 #### Podi keskeytetty
 
-Informational alert that Pod has been suspended.
+Tiedottava hälytys siitä, että podi on keskeytetty.
 
 #### Basaaliprofiilin asettaminen epäonnistui. Annostelu voi olla keskeytetty! Päivitä podin tila käsin pumppunäkymässä ja jatka annostelua tarvittaessa.
 
-Informational alert that the Pod basal profile setting has failed. Avaa Omnipod-pumppunäkymä ja paina **Päivitä** ja tarvittaessa sitten **Jatka annostelua**.
+Tiedottava hälytys siitä, että podin basaaliprofiilin asettaminen epäonnistui. Avaa Omnipod-pumppunäkymä ja paina **Päivitä** ja tarvittaessa sitten **Jatka annostelua**.
 
 #### SMB-boluksen onnistumista ei voitu varmistaa. Jos olet varma, että bolus ei onnistunut, poista SMB-merkintä itse Hoidoista.
 
-Alert that the SMB bolus success could not be verified. Tarkista Omnipod-pumppunäkymän **Viimeisin bolus** -kentästä, onnistuiko SMB. If it did not, remove the entry from the treatments.
+Hälytys siitä, että SMB-boluksen onnistumista ei voitu varmistaa. Tarkista Omnipod-pumppunäkymän **Viimeisin bolus** -kentästä, onnistuiko SMB. Jos se ei onnistunut, poista merkintä hoidoista.
 
 #### Uncertain if "task bolus/TBR/SMB" completed, please manually verify if it was successful. (on epävarmaa, onnistuiko bolus/TBR/SMB; tarkista käsin, onnistuiko se)
 
-Due to the way that the RileyLink and Omnipod communicate, situations can occur where it is *uncertain* if a command was successfully processed. The need to inform the user of this uncertainty was necessary.
+RileyLinkin ja Omnipodin välisen viestintätavan vuoksi voi syntyä tilanteita, joissa on *epävarmaa*, käsiteltiinkö komento onnistuneesti. Käyttäjälle oli tarpeen ilmoittaa tästä epävarmuudesta.
 
-Below are a few examples of when an uncertain notification can occur.
+Alla on muutama esimerkki tilanteista, joissa epävarmuusilmoitus voi tulla.
 
-- **Boluses** - Uncertain boluses cannot be automatically verified. The notification will remain until the next bolus but a manual pod refresh will clear the message. *By default alerts beeps are enabled for this notification type as the user will manually need to verify them.*
-- **TBRs, Pod Statuses, Profile Switches, Time Changes** - a manual pod refresh will clear the message.
-- **Pod Time Deviation -** When the time on the pod and the time on your phone differ too much, it is difficult for the AAPS loop to function and make accurate predictions and dosage recommendations. Jos podin ja puhelimen välinen aikaero on yli 5 minuuttia, Omnipod-pumppunäkymään tulee **Aseta aika** -painike. Synkronoi podin kellonaika puhelimen kellonaikaan painamalla **Aseta aika**. Jos **Podin tila** -kentässä lukee sen jälkeen **Keskeytetty**, jatka podin normaalia toimintaa painamalla **Jatka annostelua**.
+- **Bolukset** – epävarmoja boluksia ei voi varmistaa automaattisesti. Ilmoitus pysyy näkyvissä seuraavaan bolukseen asti, mutta podin tilan päivittäminen käsin poistaa viestin. *Tämän ilmoitustyypin piippaushälytykset ovat oletuksena käytössä, koska käyttäjän on varmistettava nämä tapahtumat käsin.*
+- **TBR:t, podin tilat, profiilin vaihdot, kellonajan muutokset** – podin tilan päivittäminen käsin poistaa viestin.
+- **Pod Time Deviation -** Kun podin ja puhelimen kellonajat eroavat liikaa, AAPS:n loopin on vaikea toimia ja tehdä tarkkoja ennusteita ja annossuosituksia. Jos podin ja puhelimen välinen aikaero on yli 5 minuuttia, Omnipod-pumppunäkymään tulee **Aseta aika** -painike. Synkronoi podin kellonaika puhelimen kellonaikaan painamalla **Aseta aika**. Jos **Podin tila** -kentässä lukee sen jälkeen **Keskeytetty**, jatka podin normaalia toimintaa painamalla **Jatka annostelua**.
 
-## Best Practices
+## Hyvät käytännöt
 
 (OmnipodEros-optimal-omnipod-and-rileylink-positioning)=
 
-### Optimal Omnipod and RileyLink Positioning
+### Omnipodin ja RileyLinkin paras sijoittelu
 
-The antenna used on the RileyLink to communicate with an Omnipod pod is a 433 MHz helical spiral antenna. Due to its construction properties it radiates an omni directional signal like a three dimensional doughnut with the z-axis representing the vertical standing antenna. This means that there are optimal positions for the RileyLink to be placed, especially during pod activation and deactivation routines.
+RileyLinkissä Omnipod-podin kanssa viestimiseen käytetty antenni on 433 MHz:n kierukka-antenni. Rakenteensa vuoksi se säteilee signaalia kaikkiin suuntiin kuin kolmiulotteinen donitsi, jonka z-akseli kuvaa pystyssä seisovaa antennia. Tämä tarkoittaa, että RileyLinkille on parhaita sijainteja erityisesti podin aktivoinnin ja deaktivoinnin aikana.
 
 ![Toroid_w_CS](../images/omnipod/Toroid_w_CS.png)
 
-> *(Fig 1. Graphical plot of helical spiral antenna in an omnidirectional pattern*)
+> *(Kuva 1. Kaavio kierukka-antennin kaikkiin suuntiin säteilevästä kuviosta*)
 
-Because of both safety and security concerns, pod *activation* has to be done at a range *closer (~30 cm away or less)* than other operations such as giving a bolus, setting a TBR or simply refreshing the pod status. Due to the nature of the signal transmission from the RileyLink antenna it is NOT recommended to place the pod directly on top of or right next to the RileyLink.
+Sekä turvallisuus- että tietoturvasyistä podin *aktivointi* on tehtävä *lähempänä (noin 30 cm tai lähempänä)* kuin muut toiminnot, kuten boluksen antaminen, TBR:n asettaminen tai pelkkä podin tilan päivittäminen. RileyLinkin antennin signaalin lähetystavan vuoksi podia EI suositella sijoitettavaksi suoraan RileyLinkin päälle tai aivan sen viereen.
 
-The image below shows the optimal way to position the RileyLink during pod activation and deactivation procedures. The pod may activate in other positions but you will have the most success using the position in the image below.
+Alla oleva kuva näyttää parhaan tavan sijoittaa RileyLink podin aktivoinnin ja deaktivoinnin aikana. Podi voi aktivoitua myös muissa asennoissa, mutta onnistut todennäköisimmin alla olevan kuvan mukaisella asennolla.
 
-*Huom.: Jos yhteys RileyLinkiin ei toimi, vaikka podi on parhaassa mahdollisessa asennossa, syynä voi olla heikko akku, joka lyhentää RileyLinkin antennin kantamaa. To avoid this issue make sure the RileyLink is properly charged or connected directly to a charging cable during this process.*
+*Huom.: Jos yhteys RileyLinkiin ei toimi, vaikka podi on parhaassa mahdollisessa asennossa, syynä voi olla heikko akku, joka lyhentää RileyLinkin antennin kantamaa. Välttääksesi tämän ongelman varmista, että RileyLink on kunnolla ladattu tai kytketty suoraan latauskaapeliin tämän toimenpiteen aikana.*
 
 ![Omnipod_pod_and_RileyLink_Position](../images/omnipod/Omnipod_pod_and_RileyLink_Position.png)
 
-## Where to get help
+## Mistä saat apua
 
-All of the development work for the Omnipod driver is done by the community on a volunteer basis; we ask that you please be considerate and use the following guidelines when requesting assistance:
+Kaiken Omnipod-ajurin kehitystyön tekee yhteisö vapaaehtoisesti. Pyydämme sinua olemaan huomaavainen ja noudattamaan seuraavia ohjeita, kun pyydät apua:
 
-- **Level 0:** Read the relevant section of this documentation to ensure you understand how the functionality with which you are experiencing difficulty is supposed to work.
-- **Level 1:** If you are still encountering problems that you are not able to resolve by using this document, then please go to the *#androidaps* channel on **Discord** by using [this invite link](https://discord.gg/4fQUWHZ4Mw).
-- **Level 2:** Search existing issues to see if your issue has already been reported; if not, please create a new [issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
-- **Be patient - most of the members of our community consist of good-natured volunteers, and solving issues often requires time and patience from both users and developers.**
+- **Taso 0:** Lue tämän dokumentaation asiaa koskeva osio, jotta ymmärrät, miten ongelmia aiheuttavan toiminnon pitäisi toimia.
+- **Taso 1:** Jos sinulla on edelleen ongelmia, joita et pysty ratkaisemaan tämän dokumentin avulla, siirry **Discordin** kanavalle *#androidaps* [tämän kutsulinkin](https://discord.gg/4fQUWHZ4Mw) kautta.
+- **Taso 2:** Etsi olemassa olevista issueista (ongelmailmoituksista), onko ongelmastasi jo ilmoitettu. Jos ei, luo uusi [issue](https://github.com/nightscout/AndroidAPS/issues) ja liitä mukaan [lokitiedostosi](../GettingHelp/AccessingLogFiles.md).
+- **Ole kärsivällinen – useimmat yhteisömme jäsenet ovat hyväntahtoisia vapaaehtoisia, ja ongelmien ratkaiseminen vaatii usein aikaa ja kärsivällisyyttä sekä käyttäjiltä että kehittäjiltä.**
