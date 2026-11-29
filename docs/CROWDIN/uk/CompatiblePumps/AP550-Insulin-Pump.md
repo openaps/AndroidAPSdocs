@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# Інсулінова помпа AP550
 
-_Insulin Pump uAP 550S_
+_Інсулінова помпа uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_Ці інструкції описують, як налаштувати AAPS і помпу, якщо ви використовуєте uAP 550S. Драйвер звʼязується з помпою через Bluetooth LE._
 
-The pump runs on standard **AAA batteries**.
+Помпа працює від звичайних **батарейок AAA**.
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## Спарювання помпи
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* На головному екрані AAPS натисніть меню-гамбургер у верхньому лівому куті та відкрийте **Конфігуратор**.
+* У розділі помпи виберіть **AP550**. ![AAPS AP550, Конфігуратор](../images/AP550/configureBuilder.jpg)
+* Відкриється екран огляду AP550. Натисніть на картку зʼєднання з написом **«Інсулінову помпу не спарено»**. Також можна натиснути кнопку внизу **«Спарувати»**
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![Огляд AAPS AP550, помпу не спарено](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* Запуститься майстер спарювання. Знайти помпу можна двома способами:
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **Сканування** — майстер 15 секунд шукає помпи поруч і показує їх список з назвою та серійним номером (серійний номер помпи вказано на наклейці ззаду). Натисніть на свою помпу в списку.
+  2. **QR-код** — натисніть «Сканувати QR-код» і наведіть камеру на QR-код на **задній стороні помпи**. QR-код містить модель і серійний номер. Потім AAPS шукає, доки не знайде помпу з цим серійним номером.
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![Майстер спарювання AP550, сканування](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* AAPS підключається до помпи («Підключення Bluetooth...»).
+* **Введіть 6-значний код спарювання, показаний на помпі.** Також потрібно підтвердити код на помпі. Це працює як звичайне спарювання Bluetooth, наприклад телефону з аудіосистемою автомобіля. ![AP550, введення коду спарювання](../images/AP550/Enter_pairing_code.jpg)
+* Якщо код неправильний, можна спробувати ще раз. Після другого неправильного коду зʼєднання розривається, і потрібно почати знову з кроку сканування.
+* Коли спарювання успішне, ви побачите «Помпу успішно спарено». Натисніть OK, щоб повернутися до огляду.
 
-## Operating the pump
+## Керування помпою
 
-The default password to enter the menu on the pump is **211**.
+Пароль за замовчуванням для входу в меню помпи — **211**.
 
 
-### Unlocking the pump
+### Розблокування помпи
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **Двічі торкніться кола на екрані**, щоб увімкнути екран.
+2. Натисніть **кнопку розблокування**.
+3. **Проведіть пальцем вгору**, щоб розблокувати. ![AP550, розблокування помпи](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### Кнопки помпи
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+У таблиці нижче наведено основні кнопки помпи AP550 і що робить кожна з них. На одному знімку екрана може бути кілька кнопок; тоді зображення займає кілька рядків, і кожна кнопка має свій рядок з описом.
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>Кнопка</th>
     <th>Опис</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="кнопки"></td>
+    <td>1: Stop pump Injection (зупинити введення інсуліну)</td>
   </tr>
-  <tr><td>2: bolus</td></tr>
-  <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>2: bolus (болюс)</td></tr>
+  <tr><td>3: basal (базал)</td></tr>
+  <tr><td>4: Change the infusion set (заміна інфузійного набору)</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="кнопки"></td>
+    <td>1: Settings (налаштування)</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2: History (історія)</td></tr>
+  <tr><td>3: Device Info (інформація про пристрій)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="меню базалу"></td>
+    <td>1: Normal Basal Rate (звичайна базальна швидкість)</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2: Temporary Basal Rate (тимчасова базальна швидкість)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="кнопки"></td>
+    <td>1: Встановити тимчасову базальну швидкість у відсотках.</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2: Встановити тимчасову базальну швидкість як швидкість (Од/год)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="кнопки"></td>
+    <td>1: Manual Bolus (болюс вручну)</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2: Preset Bolus (заданий болюс)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
-    <td>1: Alarm</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="кнопки"></td>
+    <td>1: Alarm (тривоги)</td>
   </tr>
-  <tr><td>2: Time</td></tr>
-  <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>2: Time (час)</td></tr>
+  <tr><td>3: Infusion (введення)</td></tr>
+  <tr><td>4: Wireless (бездротовий звʼязок)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="кнопки"></td>
+    <td>1: Bolus Settings (налаштування болюсу)</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2: Low Reservoir Threshold (поріг низького рівня резервуара)</td></tr>
+  <tr><td>3: Max basal (максимальний базал)</td></tr>
+  <tr><td>4: Max bolus (максимальний болюс)</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### Заміна резервуара та інфузійного набору
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+Кнопку **Change the infusion set** (заміна інфузійного набору) в головному меню використовують щоразу, коли потрібно відкрити лінію введення. Є дві ситуації:
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* інсулін у резервуарі закінчився, і резервуар потрібно замінити новим:
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550, заміна резервуара, кроки 1–3](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550, заміна резервуара, кроки 4–6](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550, заміна резервуара, кроки 7–9](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550, заміна резервуара, кроки 10–12](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550, заміна резервуара, кроки 13 і 14](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* потрібно замінити інфузійний набір (трубку та канюлю):
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550, лише заповнення, кроки 1–3](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550, лише заповнення, кроки 4–6](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550, лише заповнення, кроки 7–9](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550, лише заповнення, кроки 10–12](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### Тривоги помпи
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+Коли щось потребує вашої уваги, помпа показує екран тривоги. На зображенні нижче показано тривоги так, як вони виглядають на помпі, разом із кнопками, які можна натиснути. Кожну тривогу пояснено в таблиці.
 
 
 <table>
   <tr>
     <th>Сигнал тривоги</th>
-    <th>Meaning / what to do</th>
+    <th>Значення / що робити</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="тривоги помпи"></td>
+    <td><strong>H1 Pump battery empty</strong> (батарейки помпи розряджені) — батарейки AAA розряджені. Негайно замініть їх.</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 Abnormal pump motor</strong> (несправність двигуна помпи) — помпа виявила несправність двигуна. Припиніть користуватися помпою та звʼяжіться з постачальником.</td></tr>
+  <tr><td><strong>H3 Insulin depleted</strong> (інсулін закінчився) — інсулін закінчився. Неможливо завершити введення.</td></tr>
+  <tr><td><strong>H4 Occlusion</strong> (оклюзія) — трубка або канюля заблоковані. Перевірте інфузійний набір і за потреби замініть його.</td></tr>
+  <tr><td><strong>L1 Reservoir empty</strong> (резервуар порожній) — резервуар не виявлено.</td></tr>
+  <tr><td><strong>L2 Pipeline detachment</strong> (відʼєднання трубки) — трубка відʼєдналася. Підʼєднайте знову або замініть інфузійний набір.</td></tr>
+  <tr><td><strong>L3 Low battery</strong> (низький заряд батареї) — батарейки майже розряджені. Незабаром замініть їх.</td></tr>
+  <tr><td><strong>L4 Insufficient insulin</strong> (недостатньо інсуліну) — залишок інсуліну нижчий за поріг тривоги.</td></tr>
 </table>
 
-### Pump prompts
+### Підказки помпи
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+Крім тривог, помпа також показує **підказки**: короткі екрани, які просять підтвердити дію або повідомляють про стан помпи. У таблиці нижче показано кожен екран підказки і пояснено, що він означає.
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>Підказка</th><th>Значення</th>
+    <th>Підказка</th><th>Значення</th>
+    <th>Підказка</th><th>Значення</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="підказка 1"></td>
+    <td>Пристрій був вимкнений надто довго. Встановіть час знову.</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="підказка 2"></td>
+    <td>Значення перевищує максимум. Введіть знову.</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="підказка 3"></td>
+    <td>Введено ** Од ** хвилин тому.</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="підказка 4"></td>
+    <td>Для цього болюсу можна ввести не більше ** Од.</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="підказка 5"></td>
+    <td>Досягнуто ліміт болюсу за 4 години: ** Од.</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="підказка 6"></td>
+    <td>Досягнуто добовий ліміт болюсу: ** Од.</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="підказка 7"></td>
+    <td>Болюс перервано. Перевірте запис.</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="підказка 8"></td>
+    <td>За поточної тривоги введення не можна відновити.</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="підказка 9"></td>
+    <td>Триває болюс. Заміна інфузійного набору не дозволена.</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="підказка 10"></td>
+    <td>Триває тимчасовий базал. Заміна інфузійного набору не дозволена.</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="підказка 11"></td>
+    <td>Триває болюс. Редагування не дозволене.</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="підказка 12"></td>
+    <td>Триває тимчасовий базал. Редагування не дозволене.</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="підказка 13"></td>
+    <td>Доза дорівнює 0. Неможливо встановити.</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="підказка 14"></td>
+    <td>Введення призупинено. Перейдіть на головний екран, щоб відновити введення.</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="підказка 15"></td>
+    <td>Усі введення призупинено. Редагування не дозволене.</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="підказка 16"></td>
+    <td>Це не нова батарейка.</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="підказка 17"></td>
+    <td>Замініть батарейку.</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="підказка 18"></td>
+    <td>Встановіть час знову.</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="підказка 19"></td>
+    <td>Встановіть параметри інсулінової помпи знову.</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="підказка 20"></td>
+    <td>Є незавершена операція.</td>
   </tr>
 </table>
 
-## Overview screen
+## Екран огляду
 
-The AP550 overview screen shows the state of the pump:
+Екран огляду AP550 показує стан помпи:
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* Картка зʼєднання вгорі: натисніть на неї, щоб **підключити** або **відключити**.
+* Рядки інформації: серійний номер, батарея, останнє підключення, щоденні одиниці, резервуар, базова базальна швидкість, крок базалу, крок болюсу, прошивка, максимальний болюс, максимальний базал.
+* **Історія помпи** — болюси, тимчасові базали, тривоги, заповнення та інше. Ця історія надходить із самої помпи і зберігається на телефоні.
+* **Зупинити введення / Відновити введення** — призупинити або відновити роботу помпи. Спочатку AAPS просить підтвердження.
+* **Статус зʼєднання** — список минулих підключень і відключень.
+* **Увімкнути/вимкнути звук помпи** — вимкнути або увімкнути звук помпи. Спочатку AAPS просить підтвердження.
 
 ## Налаштування
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+Відкрийте налаштування помпи через Конфігуратор (значок шестірні поруч з AP550):
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
-* **Unpair** — forgets the pump.
+* **Показувати базал у відсотках** — помпа використовує тимчасові базали у відсотках (10 % – 300 %). Коли це ввімкнено, AAPS надсилає і показує тимчасові базали у відсотках замість Од/год.
+* **Попередження про ризик гіпоглікемії** — помпа попереджає, коли найближчим часом ймовірна низька глюкоза. AAPS перевіряє ризик раз на день і після кожного болюсу.
+* **Розпарувати** — драйвер забуває помпу.
 
-## Bolus limits
+## Ліміти болюсу
 
-The pump and the driver limit how much insulin can be given:
+Помпа і драйвер обмежують, скільки інсуліну можна ввести:
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* Максимальний разовий болюс — встановлюється на помпі.
+* **Ліміт болюсів за 4 години** — 2× максимальний болюс помпи.
+* **Добовий ліміт болюсів** — 4× максимальний болюс помпи.
 
-AAPS blocks a bolus which would go over one of these limits.
+AAPS блокує болюс, який перевищив би один із цих лімітів.
 
-## Errors and alarms
+## Помилки та тривоги
 
-### Errors during insulin delivery
+### Помилки під час введення інсуліну
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+Якщо зʼєднання зникає під час введення болюсу (наприклад, ви відійшли від телефону), AAPS показує повідомлення, що втрачено звʼязок з помпою, і просить вас **перевірити на помпі, скільки болюсу було введено насправді**. Справжню кількість AAPS прочитає з помпи під час наступного підключення.
 
-### Delivery error codes
+### Коди помилок введення
 
-When a delivery fails, the pump reports a code. The most important ones:
+Коли введення не вдається, помпа повідомляє код. Найважливіші з них:
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| Код | Значення                                                                 |
+| --- | ------------------------------------------------------------------------ |
+| 01  | Введення призупинено вручну                                              |
+| 03  | Несправність двигуна помпи                                               |
+| 04  | Батарейки помпи розряджені                                               |
+| 05  | Досягнуто добовий ліміт дози                                             |
+| 06  | Оклюзія (закупорка трубки помпи)                                         |
+| 07  | Резервуар порожній                                                       |
+| 08  | Відʼєднання трубки                                                       |
+| 09  | Болюс більший за максимум помпи                                          |
+| 10  | Низький заряд батареї — або на помпі вже триває болюс / тимчасовий базал |
+| 12  | Помилка звʼязку, підключіть помпу знову                                  |
 
 ### Проблеми з підключенням
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+Поки AAPS намагається звʼязатися з помпою, він кожні кілька хвилин нагадує:
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. Переконайтеся, що помпа в зоні досяжності.
+2. Переконайтеся, що Bluetooth на помпі й телефоні увімкнено.
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+Якщо AAPS не отримує даних глюкози крові понад 10 хвилин, він показує сповіщення («AAPS: втрачено дані глюкози крові»), щоб ви могли перевірити зʼєднання.
 
-### Basal profile mismatch
+### Базальний профіль не збігається
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+Якщо базальний профіль на помпі не збігається з профілем в AAPS, помпа повідомляє свою швидкість (наприклад, «базальна швидкість помпи: 0,80 Од/год, встановіть профіль знову»). Надішліть профіль з AAPS ще раз.
 
-## Unpair and switching phone
+## Розпарювання та зміна телефону
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **Розпарувати** — у налаштуваннях помпи натисніть «Розпарувати» і підтвердіть. Драйвер забуває адресу і серійний номер помпи. Помпа залишається спареною в налаштуваннях Bluetooth Android; за бажання її можна видалити і там.
+* **Спарувати іншу помпу** — просто запустіть майстер спарювання ще раз. Спарювання нової помпи замінює стару реєстрацію, а історія старої помпи не обʼєднується з новою.
+* **Зміна телефону** — розпаруйте помпу на старому телефоні (або просто спаруйте знову), потім [експортуйте налаштування](../Maintenance/ExportImportSettings.md) на старому телефоні, встановіть AAPS на новий телефон і [імпортуйте налаштування](../Maintenance/ExportImportSettings.md). Якщо зʼєднання не відновлюється, спаруйте помпу знову, як описано [вище](#AP550-Insulin-Pump-pairing-pump).
 
-## Timezone traveling with AP550
+## Зміна часового поясу з AP550
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+AP550 не підтримує зміну часу більш ніж на 24 години. Якщо ви подорожуєте через часові пояси, AAPS оновлює час помпи під час наступного підключення після зміни часу на телефоні. Якщо різниця більша за 24 години, AAPS спочатку просить вас перевірити час на телефоні та на помпі.
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+Памʼятайте, що зміна часу на помпі може спричинити неправильні записи базалу в історії помпи. Див. також [Зміна часового поясу з помпами](#timezone-traveling-with-pumps).
