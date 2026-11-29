@@ -16,7 +16,7 @@ Toqueu el camp **🔍 Cercar** a la part de dalt del **Resum** (al costat del me
 
 ![Resultats de la cerca global, agrupats per categories](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Mentre el quadre està buit, **AAPS** mostra les vostres **Cerques recents**, de la més nova a la més antiga (fins a deu). Toqueu-ne una per tornar a fer aquella cerca, o toqueu la **✕** al final d'una fila per treure només aquella cerca de la llista. Una cerca s'afegeix a la llista quan obriu un dels seus resultats, així no es guarden paraules escrites a mitges. La llista només es guarda en aquest telèfon: no s'inclou en una exportació de la configuració i no s'envia a **AAPSClient**.
 
 Esborreu el quadre amb la **✕**, o tanqueu la cerca amb el botó **Enrere** del dispositiu.
 
