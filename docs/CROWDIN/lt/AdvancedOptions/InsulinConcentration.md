@@ -185,11 +185,11 @@ Tai viskas!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Naujas insulinas jau yra pompoje, kai profilis su nauja koncentracija į ją dar neįrašytas. Kol profilis neįrašytas, pompa leidžia neteisingą insulino kiekį.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Kol profilis dar neįrašytas, **AAPS** atmeta bolusus, SMB, laikinas bazes (TBR) ir ištęstus bolusus: *Profilis su nauju insulinu dar neįrašytas į pompą. Kol jis neįrašytas, insulino suleisti negalima.* Užpildymas ir atšaukimas veikia toliau.
+- Jei profilio įrašyti nepavyksta, **AAPS** įjungia aliarmą **Nepavyko pakeisti insulino** ir jį kartoja po kiekvieno pakartotinio bandymo, kol profilis bus įrašytas. **Atjunkite arba nuimkite pompą**, pasitikrinkite gliukozės kiekį kraujyje ir, jei reikia, suleiskite insuliną kitu būdu. Pompą vėl prijunkite tik tada, kai profilis bus įrašytas.
+- Jei nepavyksta pats užpildymas, insulinas taip pat nepakeičiamas. Jei naujas insulinas jau yra pompoje, pompos neprijunkite ir dar kartą atlikite insulino keitimą.
 ```
 
 Jei keičiant insuliną veikia laikinas **profilio keitimas** (su trukme), naujas insulinas priskiriamas ir profiliui, kuris grįš pasibaigus laikinam keitimui. Senas insulinas nebegrįžta.
