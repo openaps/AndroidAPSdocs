@@ -15,7 +15,7 @@ Alla olevat kuvakaappaukset ovat vanhemmasta EMUI-versiosta. Asetukset ovat sama
 ## Akun optimoinnin ohitus
 
 1. Avaa **Asetukset > Sovellukset > Sovellukset**.
-2. Napauta oikean yläkulman valikkoa **⋮** ja valitse **Special access > Battery optimization**.
+2. Napauta oikean yläkulman valikkoa **⋮** ja valitse **Erikoiskäyttö > Akun optimointi**.
 3. Napauta luettelon yläreunan nuolta ja valitse **All apps**.
 4. Valitse **AAPS** ja sitten **Don't allow**. Huawei ei enää optimoi tämän luettelon sovelluksia.
 5. Toista sama CGM-sovelluksellesi.
