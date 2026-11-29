@@ -160,7 +160,7 @@ Vedlys rodo „**Slaptažodis nenustatytas**“. Spauskite „**Nustatyti**“:
 
 Atsidaro ekranas „**Apsauga**“. Spauskite „**Pagrindinis slaptažodis**“ (rodoma „Slaptažodis nenustatytas“):
 
-![Protection](../images/setup-wizard/Wizard-Protection.png)
+![Apsauga](../images/setup-wizard/Wizard-Protection.png)
 
 Abiejuose laukuose įveskite tą patį slaptažodį ir spauskite „**OK**“:
 
@@ -172,7 +172,7 @@ Grįžkite atgal rodykle viršutiniame kairiajame kampe. Dabar vedlys rodo „**
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**NEPAMESKITE SAVO PAGRINDINIO SLAPTAŽODŽIO**. Užsirašykite jį, _pvz._, Google Drive. Tai gera vieta, nes Google už jus daro atsargines kopijas. Jūsų telefonas ar kompiuteris gali sugesti, ir galite likti be jokios kopijos. Jei pamiršite pagrindinį slaptažodį, vėliau gali būti sunku atkurti profilio konfigūraciją ir **mokymo etapų** pažangą. See [How to reset the master password?](#FAQ-reset-master-password)
+**NEPAMESKITE SAVO PAGRINDINIO SLAPTAŽODŽIO**. Užsirašykite jį, _pvz._, Google Drive. Tai gera vieta, nes Google už jus daro atsargines kopijas. Jūsų telefonas ar kompiuteris gali sugesti, ir galite likti be jokios kopijos. Jei pamiršite pagrindinį slaptažodį, vėliau gali būti sunku atkurti profilio konfigūraciją ir **mokymo etapų** pažangą. Žr. [Kaip iš naujo nustatyti pagrindinį slaptažodį?](#FAQ-reset-master-password)
 ```
 
 Kai baigsite, spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
@@ -182,7 +182,7 @@ Kai baigsite, spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
 
 Šis ekranas rodomas tik tada, kai **AAPS** randa anksčiau eksportuotus nustatymus **AAPS** aplanke („Rasti išsaugoti nustatymai“), pavyzdžiui, kai iš naujo įdiegiate programėlę ar pereinate prie naujo telefono.
 
-- Kad atkurtumėte ankstesnę konfigūraciją, spauskite „**Importuoti nustatymus**“ – žr. [Nustatymų eksportavimas ir importavimas](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Kad atkurtumėte ankstesnę konfigūraciją, spauskite „**Importuoti nustatymus**“ – žr. [Nustatymų eksportavimas ir importavimas](../Maintenance/ExportImportSettings.md). Sėkmingai importavus nustatymus, sąrankos vedlys užsidaro: importuoti nustatymai pakeičia likusius žingsnius.
 - Kad pradėtumėte nuo naujos konfigūracijos, spauskite „**TOLIAU**“ ir tęskite vedlį.
 
 ![Importuokite nustatymus](../images/setup-wizard/Wizard-ImportSettings.png)
