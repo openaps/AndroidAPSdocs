@@ -37,11 +37,11 @@ Postoje tri postavke:
 
 ![Postavke EOPatch2](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Upozorenja o niskoj razini spremnika
 
 Upozorenje se pojavi kad količina inzulina preostala u Patch-u padne na ovu vrijednost ili manje. Možete je postaviti od 10 do 50 J, u koracima od 5 J. Zadana vrijednost je 10 J.
 
-### Patch Expiration Reminder
+### Podsjetnik o isteku Patch-a
 
 Podsjeća vas koliko je vremena ostalo do isteka trenutnog Patch-a. Možete ga postaviti od 1 do 24 sata, u koracima od 1 sata. Zadana vrijednost je 4 sata.
 
