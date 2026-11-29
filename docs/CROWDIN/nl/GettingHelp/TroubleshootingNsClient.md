@@ -32,9 +32,9 @@ Als je site op Azure draait: veel mensen merkten dat de verbindingsproblemen min
 
 Een oplossing voor verbindingsproblemen in Azure: zet in de Application settings het HTTP-protocol op 2.0 en Websockets op ON
 
-    {admonition} Remote control needs websockets
+    {admonition} Bediening op afstand heeft websockets nodig
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons. Als de websocket-verbinding steeds wegvalt, werkt bediening op afstand niet. Het synchroniseren van gegevens werkt dan nog wel, maar langzamer. Je Nightscout-host moet websockets ondersteunen.
 
 * Geen BG-waarden van Nightscout
 
@@ -42,6 +42,6 @@ Als **AAPS** goed verbinding maakt met Nightscout, maar BG als N/A wordt getoond
 
 * Als je nog steeds een foutmelding krijgt...
 
-Controleer de grootte van je database in MongoDB (of via de database size plugin in Nightscout). Als je de gratis versie (free tier) van MongoDB gebruikt, betekent 496MB dat de database vol is en opgeschoond moet worden. [Follow these Nightscout instructions for checking the size of your database and clearing out data](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
+Controleer de grootte van je database in MongoDB (of via de database size plugin in Nightscout). Als je de gratis versie (free tier) van MongoDB gebruikt, betekent 496MB dat de database vol is en opgeschoond moet worden. [Volg deze Nightscout-instructies om de grootte van je database te controleren en gegevens te verwijderen](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
 
 Heb je dit nog niet ingesteld? Overweeg dan om je AAPS-gegevens aan het Open Humans-project te doneren (voor onderzoek), voordat je gegevens uit je database verwijdert. De instructies staan op de pagina [Open Humans Uploader](../SupportingAaps/OpenHumans.md).
