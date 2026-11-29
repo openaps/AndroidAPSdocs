@@ -1,4 +1,4 @@
-# Tweaking the AAPS' Profile
+# AAPS-profiilin hienosäätö
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -6,137 +6,137 @@ Tee diabeteksesi hoitoon liittyvää yhteistyötä hoitotiimisi kanssa ja pyydä
 Käytä tätä opasta vasta, kun olet [määrittänyt **profiilisi** oikein](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md) ja suorittanut kaikki **AAPS**:n tehtävät.
 ```
 
-This guide explains the logic of the OpenAPS algorithm results with a given __Profile__, and provides information about which values in **AAPS** may be adjusted when certain situations or patterns are observed. The suggestions about basal testing below may diverge from what your care team advises.
+Tämä opas selittää OpenAPS-algoritmin tulosten logiikan tietyllä __profiililla__ ja kertoo, mitä arvoja **AAPS**:ssä voi säätää, kun havaitaan tiettyjä tilanteita tai kaavoja. Alla olevat basaalin testausta koskevat ehdotukset voivat poiketa hoitotiimisi neuvoista.
 
-Using **closed loop** may make basal testing easier and may significantly reduce the hypo risk if your __Profile__ basal is too strong.
+**Closed loopin** käyttö voi helpottaa basaalin testausta ja vähentää merkittävästi hypoglykemian riskiä, jos __profiilisi__ basaali on liian vahva.
 
-## Changing profile's settings, how to proceed
+## Profiilin asetusten muuttaminen: näin etenet
 
-1. Ensure you have read and understand __AAPS’__ recommended settings and advice below. Not following this advice may make the adjusting process problematic and less likely to get a well tuned __Profile__
-2. Carefully observe and compare, **over several days**, what is happening with your __BG__ and __IOB__.
-3. Keep an eye out for patterns with **AAPS** that happen around the same time (almost) everyday.
-4. It's important to do this over several days. Poor results tend to be yielded from using data observed on a single day to make __Profile’s__ adjustment decisions.
+1. Varmista, että olet lukenut ja ymmärtänyt __AAPS:n__ alla olevat suositellut asetukset ja neuvot. Jos et noudata näitä neuvoja, säätäminen voi vaikeutua eikä hyvin hienosäädettyä __profiilia__ ole yhtä todennäköistä saada
+2. Tarkkaile ja vertaa huolellisesti **usean päivän ajan**, mitä __verensokerillesi__ ja __IOB__:lle tapahtuu.
+3. Pidä silmällä **AAPS**:n kanssa esiintyviä kaavoja, jotka toistuvat (lähes) joka päivä samoihin aikoihin.
+4. On tärkeää tehdä tämä usean päivän ajan. Jos __profiilin__ säätöpäätökset tehdään yhden päivän tietojen perusteella, tulokset ovat yleensä huonoja.
 5. Vasta kun olet havainnut toistuvan kaavan, esim. verensokerisi (__VS__) nousee piikkiin klo 13 tai __IOB__-arvo on negatiivinen, aloita pienet muutokset __profiiliisi__.
-6. It's important to limit the changes you make to one thing at a time. E.g. increase your basal by 10% around 1PM.
-7. After every change, it's important to monitor the impact on your __BG__ and __IOB__ for the next few days.
-8. Repeat this pattern, observe, decide, tweak again if needed
+6. On tärkeää muuttaa vain yhtä asiaa kerrallaan. Esim. nosta basaalia 10 % noin klo 13.
+7. Jokaisen muutoksen jälkeen on tärkeää seurata sen vaikutusta __verensokeriisi__ ja __IOB__:hen muutaman seuraavan päivän ajan.
+8. Toista tätä kaavaa: tarkkaile, päätä, säädä tarvittaessa uudelleen
 
-Don't rush, go slow!
+Älä kiirehdi, etene hitaasti!
 
-## Recommended settings and advice while tweaking basal
+## Suositellut asetukset ja neuvot basaalia säädettäessä
 
-- Do all testing with [closed loop enabled](#AapsScreens-loop-status).
-- **Turn <u>OFF</u> all [automations](../DailyLifeWithAaps/Automations.md)**
-- **Turn <u>OFF</u> [DynISF](#Open-APS-features-DynamicISF), [AutoISF](#Open-APS-features-auto-isf), [AutoSens](#Open-APS-features-autosens)** so that they will not try to adapt your profile.
-- Do not make manual user actions (manual bolus, temp targets etc…) while testing: let the system use the **Profile** settings only.
-- [Lisäkuvaajia](#AapsScreens-section-g-additional-graphs) varten: käytä kuvaajassa 1 kohtia ”Aktiivinen insuliini” ja ”Basaali”. Käytä kuvaajassa 2 kohtaa ”Aktiiviset hiilihydraatit” (ja ”Herkkyyden muutos”). Käytä kuvaajassa 3 kohtia ”Poikkeamat” ja ”Vaikutus verensokeriin”. When asking for advice, always include those on your screenshots.
+- Tee kaikki testaus niin, että [closed loop on käytössä](#AapsScreens-loop-status).
+- **Kytke <u>POIS</u> kaikki [automaatiot](../DailyLifeWithAaps/Automations.md)**
+- **Kytke <u>POIS</u> [DynISF](#Open-APS-features-DynamicISF), [AutoISF](#Open-APS-features-auto-isf), [AutoSens](#Open-APS-features-autosens)**, jotta ne eivät yritä mukauttaa profiiliasi.
+- Älä tee testauksen aikana manuaalisia toimia (manuaalinen bolus, tilapäiset tavoitteet jne.): anna järjestelmän käyttää vain **profiilin** asetuksia.
+- [Lisäkuvaajia](#AapsScreens-section-g-additional-graphs) varten: käytä kuvaajassa 1 kohtia ”Aktiivinen insuliini” ja ”Basaali”. Käytä kuvaajassa 2 kohtaa ”Aktiiviset hiilihydraatit” (ja ”Herkkyyden muutos”). Käytä kuvaajassa 3 kohtia ”Poikkeamat” ja ”Vaikutus verensokeriin”. Kun pyydät neuvoja, ota nämä aina mukaan kuvakaappauksiisi.
 - COB=0[*](#profiletuning-cob-zero)
 
-Other considerations that should ideally be avoided, as they influence the data and can lead to poor conclusions:
-- No physical activities.
-- No stress.
-- No illness.
-- No extreme weather like high or low temperatures.
-- No failed pump or CGM sessions.
-- No unannounced carbs.
+Muita asioita, joita olisi hyvä välttää, koska ne vaikuttavat tietoihin ja voivat johtaa vääriin päätelmiin:
+- Ei liikuntaa.
+- Ei stressiä.
+- Ei sairautta.
+- Ei äärimmäisiä sääolosuhteita, kuten kovaa kuumuutta tai pakkasta.
+- Ei epäonnistuneita pumpun tai CGM:n käyttöjaksoja.
+- Ei ilmoittamattomia hiilihydraatteja.
 
-Also note:
-- If your [basal rate profile](#your-aaps-profile-basal-rates) is correct, when you are on target with COB=0[*](#profiletuning-cob-zero) and IOB=0, you will remain constantly on target whatever your **ISF** (**ISF** is only used when you are higher than your **BG** target).
-- You need to check the actual **IOB** but also the **IOB** chart, to observe how the **IOB** evolved during the past few hours.
+Huomaa myös:
+- Jos [basaaliprofiilisi](#your-aaps-profile-basal-rates) on oikea, pysyt jatkuvasti tavoitteessa **ISF**:stäsi riippumatta, kun olet tavoitteessa ja COB=0[*](#profiletuning-cob-zero) ja IOB=0 (**ISF**:ää käytetään vain, kun olet **verensokeri**tavoitteesi yläpuolella).
+- Sinun on tarkistettava nykyinen **IOB**, mutta myös **IOB**-kuvaaja, jotta näet, miten **IOB** on kehittynyt muutaman viime tunnin aikana.
 
 (profiletuning-cob-zero)=
 
 ***COB = 0**
 
-Meaning that the meal is digested, and there are no more carbs in your body.
+Tarkoittaa, että ateria on sulanut eikä elimistössäsi ole enää hiilihydraatteja.
 
-**AAPS** might indicate [COB=0 while you still have carbs on board](../DailyLifeWithAaps/CobCalculation.md).
+**AAPS** voi näyttää [COB=0, vaikka elimistössäsi on vielä aktiivisia hiilihydraatteja](../DailyLifeWithAaps/CobCalculation.md).
 
-## [Profile](../SettingUpAaps/YourAapsProfile.md) definitions
+## [Profiilin](../SettingUpAaps/YourAapsProfile.md) määritelmät
 
-A too **strong Profile** indicates some combination of the following:
+Liian **vahva profiili** viittaa johonkin seuraavien yhdistelmään:
 
-- [ISF](#your-aaps-profile-insulin-sensitivity-factor) number is too small.
-- The [basal](#your-aaps-profile-basal-rates) number is too big.
-- [I:C](#your-aaps-profile-insulin-to-carbs-ratio) number is too small.
+- [ISF](#your-aaps-profile-insulin-sensitivity-factor)-luku on liian pieni.
+- [Basaali](#your-aaps-profile-basal-rates)luku on liian suuri.
+- [I:C](#your-aaps-profile-insulin-to-carbs-ratio)-luku on liian pieni.
 
-## IOB Observations
+## IOB-havainnot
 
-*Note: you can also use Loopalyzer IOB graph in Nightscout reports to view IOB on several days.*
+*Huomautus: voit myös käyttää Nightscoutin raporttien Loopalyzer-IOB-kuvaajaa nähdäksesi IOB:n usean päivän ajalta.*
 
-If you observe the following patterns after a few days, consider the following changes:
+Jos havaitset muutaman päivän jälkeen seuraavia kaavoja, harkitse seuraavia muutoksia:
 
-### IOB positive
+### IOB positiivinen
 
-- **Profile** basal might not be strong enough (this could also be because of things like unannounced food, illness, bad site absorption, etc.)
+- **Profiilin** basaali ei ehkä ole tarpeeksi vahva (syynä voi olla myös esim. ilmoittamaton ruoka, sairaus, huono imeytyminen pistokohdasta jne.)
 
-![Positive IOB](../images/troubleshooting/profiletuning/PositiveInsulin.png)
+![Positiivinen IOB](../images/troubleshooting/profiletuning/PositiveInsulin.png)
 
-### IOB negative
+### IOB negatiivinen
 
-- Default basal too strong.
-- May be the effect from past exercise/physical activity.
+- Perusbasaali liian vahva.
+- Voi olla aiemman liikunnan tai fyysisen rasituksen vaikutusta.
 
-![Negative IOB](../images/troubleshooting/profiletuning/NegativeInsulin.png)
+![Negatiivinen IOB](../images/troubleshooting/profiletuning/NegativeInsulin.png)
 
-- Previous meal: too much bolus (which resulted in a very long zero temp basal)
+- Edellinen ateria: liikaa bolusta (mistä seurasi hyvin pitkä nollabasaali)
 
-![Negative IOB](../images/troubleshooting/profiletuning/NegativeInsulin2.png)
+![Negatiivinen IOB](../images/troubleshooting/profiletuning/NegativeInsulin2.png)
 
-## BG Target Observations
+## Havainnot verensokeritavoitteesta
 
-### Stuck High
+### Jumissa korkealla
 
-- __ISF's__ number is high and not strong enough (calculated insulin is too weak)
+- __ISF__-luku on suuri eikä tarpeeksi vahva (laskettu insuliini on liian heikko)
 
-![Stuck High](../images/troubleshooting/profiletuning/StuckHigh.png)
+![Jumissa korkealla](../images/troubleshooting/profiletuning/StuckHigh.png)
 
-- __Profile__ basal might not be strong enough (**SMBs** do not have enough "basal stock" to use)
-- A security ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) might have kicked in and is limiting insulin injection. Tarkista asia **APS**-lisäosan näkymästä (**Kokoonpano → APS → Avaa lisäosa**); katso [SMB](#Open-APS-features-super-micro-bolus-smb).
-- Technical issue: site absorption, infusion set, ...
+- __Profiilin__ basaali ei ehkä ole tarpeeksi vahva (**SMB**:illä ei ole tarpeeksi ”basaalivarantoa” käytettäväksi)
+- Jokin turvarajoitus ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) on ehkä tullut voimaan ja rajoittaa insuliinin annostelua. Tarkista asia **APS**-lisäosan näkymästä (**Kokoonpano → APS → Avaa lisäosa**); katso [SMB](#Open-APS-features-super-micro-bolus-smb).
+- Tekninen ongelma: imeytyminen pistokohdasta, infuusiosetti, ...
 
-### Stuck Low
+### Jumissa matalalla
 
-- __ISF__ too strong and the number needs to be raised higher
-- __Profile__ basal too strong (if also negative IOB)
+- __ISF__ liian vahva, ja lukua on nostettava suuremmaksi
+- __Profiilin__ basaali liian vahva (jos myös IOB on negatiivinen)
 
-### Rollercoaster (ups and downs)
+### Vuoristorata (nousuja ja laskuja)
 
-- **ISF** too strong? See your [AAPS Profile](#your-aaps-profile-insulin-sensitivity-factor)
+- **ISF** liian vahva? Katso [AAPS-profiilisi](#your-aaps-profile-insulin-sensitivity-factor)
 
-![Rollercoaster](../images/troubleshooting/profiletuning/StrongISF.png)
+![Vuoristorata](../images/troubleshooting/profiletuning/StrongISF.png)
 
-## BG After Meals Observations
+## Havainnot verensokerista aterioiden jälkeen
 
-### Fast rise and BG going high
+### Nopea nousu ja verensokeri nousee korkealle
 
-- Food contains fast carbs (like fruit juice).
-- Consider doing a pre-bolus or a slightly earlier pre-bolus.
-- Bolus (IC or injected %) not strong enough.
+- Ruoassa on nopeita hiilihydraatteja (kuten hedelmämehua).
+- Harkitse ennakkobolusta tai hieman aikaisempaa ennakkobolusta.
+- Bolus (IC tai pistetty %) ei ole tarpeeksi vahva.
 
-![Rise High](../images/troubleshooting/profiletuning/FastRise.png)
+![Nousu korkealle](../images/troubleshooting/profiletuning/FastRise.png)
 
-### Fast rise and then BG going low
+### Nopea nousu ja sen jälkeen verensokeri laskee matalaksi
 
-- Consider doing a pre-bolus, your **Profile** might be too aggressive (over correction of the raise)
-- Bolus too strong.
+- Harkitse ennakkobolusta; **profiilisi** voi olla liian aggressiivinen (nousun ylikorjaus)
+- Bolus liian vahva.
 
 
 
-## [How to calculate your I:C](#your-aaps-profile-insulin-to-carbs-ratio)
+## [Näin lasket hiilihydraattisuhteesi (I:C)](#your-aaps-profile-insulin-to-carbs-ratio)
 
-1. First, you need the correct default basal settings in your **Profile**.
-2. Start on target, better without negative IOB.
-3. Kirjaa annetun insuliinin kokonaismäärä kohdasta **Hallinta → Pumppu** (tai pumpun historiasta) ja kutsu sitä aloitusinsuliiniksi (Start insulin). Very accurately measure a known portion of carbs, and record the start time and Start IOB. Then enter carbs and bolus information into **AAPS** using the wizard (with the current configured I:C). Don't forget to eat the carbs ;)
-4. After some hours, when COB=0[*](#profiletuning-cob-zero) and you're back on target, record end time, and note down the End IOB, check the total insulin given as before and call it End insulin. *NOTE: The time frame is NOT important, as long as it is longer than your digestion*
-5. From the difference between Start and End insulin amount, subtract/add the difference end IOB - start IOB. Then subtract the basal insulin calculated from your **Profile's** settings.
-6. If __BG__ is in target, you'll have the total insulin used to “digest” your carbs. Calculate your **I:C**.
+1. Ensin tarvitset **profiiliisi** oikeat perusbasaaliasetukset.
+2. Aloita tavoitteessa, mieluiten ilman negatiivista IOB:tä.
+3. Kirjaa annetun insuliinin kokonaismäärä kohdasta **Hallinta → Pumppu** (tai pumpun historiasta) ja kutsu sitä aloitusinsuliiniksi (Start insulin). Mittaa hyvin tarkasti tunnettu hiilihydraattiannos ja kirjaa aloitusaika ja aloitus-IOB (Start IOB). Syötä sitten hiilihydraatit ja bolustiedot **AAPS**:ään boluslaskurilla (nykyisellä määritetyllä I:C-suhteella). Älä unohda syödä hiilihydraatteja ;)
+4. Muutaman tunnin kuluttua, kun COB=0[*](#profiletuning-cob-zero) ja olet taas tavoitteessa, kirjaa lopetusaika ja lopetus-IOB (End IOB), tarkista annetun insuliinin kokonaismäärä samalla tavalla kuin aiemmin ja kutsu sitä lopetusinsuliiniksi (End insulin). *HUOMAUTUS: Ajanjakson pituudella EI ole merkitystä, kunhan se on pidempi kuin ruoansulatuksesi kesto*
+5. Vähennä aloitus- ja lopetusinsuliinin erotuksesta erotus lopetus-IOB - aloitus-IOB tai lisää se siihen. Vähennä sitten basaali-insuliini, joka on laskettu **profiilisi** asetusten perusteella.
+6. Jos __verensokeri__ on tavoitteessa, saat insuliinin kokonaismäärän, joka kului hiilihydraattiesi ”sulattamiseen”. Laske **I:C**-suhteesi.
 
-### Explanations for the I:C calculations
+### Selitykset I:C-laskelmiin
 
-- With a **Profile** that has the correct default basal rate, during any time frame, you should stay on target and have an IOB near 0. You get your **Profile** basal only.
-- You add carbs and bolus to this mix. Wait till your body digests all the carbs and be back on **BG** target. Your insulin usage will be the sum of your basal + the insulin needed for the carbs. You calculate the insulin used for your basal (by using your **Profile**) and the surplus will be the insulin used to digest the carbs.
-- If the time frame is too short, there will be carbs undigested, thus your "insulin needed for the carbs" will be wrong.
-- If the time frame is too long, nothing bad will happen. You'll use all your carbs and you'll get more basal. At the end, you'll subtract the basal from the total insulin used, the extended time frame (with more basal use) will not affect the result.
+- Kun **profiilissa** on oikea perusbasaalitaso, sinun pitäisi pysyä tavoitteessa millä tahansa ajanjaksolla ja IOB:n pitäisi olla lähellä 0:aa. Saat vain **profiilisi** basaalin.
+- Lisäät tähän hiilihydraatit ja boluksen. Odota, kunnes elimistösi on sulattanut kaikki hiilihydraatit ja olet taas **verensokeri**tavoitteessa. Käyttämäsi insuliini on basaalin ja hiilihydraatteihin tarvittavan insuliinin summa. Lasket basaaliin käytetyn insuliinin (**profiilisi** avulla), ja ylijäämä on hiilihydraattien sulattamiseen käytetty insuliini.
+- Jos ajanjakso on liian lyhyt, osa hiilihydraateista on vielä sulamatta, joten ”hiilihydraatteihin tarvittava insuliini” on väärin.
+- Jos ajanjakso on liian pitkä, mitään pahaa ei tapahdu. Kaikki hiilihydraattisi käytetään, ja saat enemmän basaalia. Lopuksi vähennät basaalin käytetyn insuliinin kokonaismäärästä, joten pidennetty ajanjakso (jossa basaalia kuluu enemmän) ei vaikuta tulokseen.
 
-Originally written up by @Robby (Discord) on tips and tricks to help tune your **AAPS Profile**, reviewed and edited by the community (thank you!).
+Alun perin kirjoittanut @Robby (Discord) vinkkeinä **AAPS-profiilin** hienosäätöön; yhteisö on tarkistanut ja muokannut tekstiä (kiitos!).

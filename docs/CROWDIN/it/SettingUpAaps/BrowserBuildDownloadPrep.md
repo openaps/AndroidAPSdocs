@@ -5,7 +5,7 @@ Entrambe le opzioni per il keystore (Opzione 1 e Opzione 2) usano lo stesso file
 ````{admonition} Note
 :class: note
 
-1. If you open this page from within an app (via a web view), the HTML file may not download. Copia invece l'URL e aprilo nel tuo browser:
+1. Se apri questa pagina da dentro un'app (tramite una web view), il file HTML potrebbe non scaricarsi. Copia invece l'URL e aprilo nel tuo browser:
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/download/release-v1.1.2/aaps-ci-preparation.html
 ```

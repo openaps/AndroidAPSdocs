@@ -144,7 +144,7 @@ CGM의 알려진 문제와 해결 방법에 대한 유용한 링크입니다.
 
 (generaltroubleshooting-pumps)=
 
-## Pumps
+## 펌프
 
 펌프의 알려진 문제와 해결 방법에 대한 유용한 링크입니다
 

@@ -31,7 +31,7 @@
 - По подразбиране **AAPS** използва езика на телефона (препоръчително).
 
 - Ако искате **AAPS** да е на език, различен от този на телефона, изберете го тук. На Android 13 и по-нови версии **AAPS** записва избрания език като собствен език на приложението в Android, така че всички негови екрани, главният екран, уиджетите и начинът на изписване на числата го следват.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Настройката винаги се казва **Language** (Език) и всеки език е показан със собственото си име (например *Deutsch*, *Français* или *Polski*). Така можете отново да намерите своя език, дори когато **AAPS** е настроен на език, който не можете да четете.
 
 - Когато смените езика, текстовете на **AAPS** веднага преминават на новия език. Ако някои текстове все още са на стария език, рестартирайте **AAPS**.
 - На Android 12 тази настройка не се показва: **AAPS** винаги използва езика на телефона.
@@ -87,16 +87,16 @@
 
 ![Настройки > Защита](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Каквато и защита да изберете (друга парола, PIN или биометрия), прозорецът приема и вашата **главна парола**. Ако забравите другата парола или PIN кода, въведете вместо тях главната парола.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Друга парола или PIN, които никога не сте въвели, се смятат за липса на защита: **AAPS** не ги изисква.
 
 (Preferences-master-password)=
 ### Главна парола
 
 Задължително е, за да можете да [експортирате настройките](../Maintenance/ExportImportSettings.md), тъй като от версия 2.7 те се шифроват.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Ако сте забравили главната си парола, вижте [Как да нулирам главната парола?](#FAQ-reset-master-password)
 
 **Биометричната защита може да не работи на телефони OnePlus. Това е известен проблем на OnePlus при някои телефони.**
 
@@ -115,9 +115,9 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 
 ### Защита на приложението
 
-Ако приложението е защитено, трябва да въведете паролата или да използвате биометричното удостоверяване на телефона, за да отворите **AAPS**, и отново, когато се върнете в него след изтичане на [таймаута за защита](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Ако приложението е защитено, трябва да въведете паролата или да използвате биометричното удостоверяване на телефона, за да отворите **AAPS**, и отново, когато се върнете в него след изтичане на [таймаута за защита](#Preferences-password-and-pin-retention). Докато не го направите, екранът остава закрит: вашите КЗ, IOB и графики не могат да се видят зад прозореца.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Ако откажете прозореца или удостоверяването е неуспешно, **AAPS** показва *Грешка при оторизация* и затваря своя екран. Приложението продължава да работи във фонов режим, ако преди това е било отворено успешно.
 
 ### Защита от болус
 

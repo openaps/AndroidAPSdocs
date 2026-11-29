@@ -1,7 +1,7 @@
 (medtrum-nano-300u)=
 # Medtrum Nano 200U / 300U
 
-These instructions are for configuring the Medtrum insulin pump.
+Queste istruzioni servono a configurare il micro per insulina Medtrum.
 
 ```{contents} Table of contents
 :depth: 1
@@ -9,49 +9,49 @@ These instructions are for configuring the Medtrum insulin pump.
 ```
 
 ## Funzioni del micro con AAPS
-* All loop functionality supported (SMB, TBR etc)
-* Automatic DST and timezone handling
+* Sono supportate tutte le funzioni del loop (SMB, TBR ecc.)
+* Gestione automatica di ora legale e fuso orario
 * Il bolo esteso non è supportato dal driver di AAPS
 
 ## Requisiti hardware e software
-* **Compatible Medtrum pumpbase and reservoir patches**
-    - Currently supported:
+* **Basi del micro e patch con serbatoio Medtrum compatibili**
+    - Attualmente supportati:
         - Medtrum TouchCare Nano 200U con basi del micro rif.: **MD0201** e **MD8201**.
         - Medtrum TouchCare 300U con base del micro rif.: **MD8301**.
-        - If you have an unsupported model and are willing to donate hardware or assist with testing, please contact us via discord [here](https://discordapp.com/channels/629952586895851530/1076120802476441641).
-* **AAPS built and installed** using the [Build APK](../SettingUpAaps/BuildingAaps.md) instructions.
+        - Se hai un modello non supportato e vuoi donare hardware o aiutarci con i test, contattaci su discord [qui](https://discordapp.com/channels/629952586895851530/1076120802476441641).
+* **AAPS creato e installato** seguendo le istruzioni di [Creare AAPS](../SettingUpAaps/BuildingAaps.md).
 * **Telefono Android compatibile** con connessione Bluetooth BLE
     - Vedi le [Note di rilascio](../Maintenance/ReleaseNotes.md) di AAPS
 
 ## Prima di iniziare
 
-**SAFETY FIRST** Do not attempt this process in an environment where you cannot recover from an error (extra patches, insulin, and pump control devices are must-haves).
+**PRIMA DI TUTTO LA SICUREZZA** Non provare questa procedura in un ambiente in cui non puoi rimediare a un errore (patch di scorta, insulina e dispositivi per controllare il micro sono indispensabili).
 
-**The PDM and Medtrum App will not work with a patch that is activated by AAPS.** Previously you may have used your PDM or Medtrum app to send commands to your pump. For security reasons you can only use the activated patch with the device or app that was used to activate it.
+**Il PDM e l'app Medtrum non funzionano con un patch attivato da AAPS.** Prima potevi usare il PDM o l'app Medtrum per inviare comandi al micro. Per motivi di sicurezza, puoi usare il patch attivato solo con il dispositivo o l'app con cui è stato attivato.
 
-*This does NOT mean that you should throw away your PDM. It is recommended to keep it somewhere safe as a backup in case of emergencies, for instance if your phone gets lost or AAPS is not working correctly.*
+*Questo NON significa che devi buttare il PDM. Ti consigliamo di tenerlo in un posto sicuro come riserva per le emergenze, per esempio se perdi il telefono o AAPS non funziona bene.*
 
-**Your pump will not stop delivering insulin when it is not connected to AAPS** Default basal rates are programmed on the pump as defined in the current active profile. As long as AAPS is operational, it will send temporary basal rate commands that run for a maximum of 120 minutes. If for some reason the pump does not receive any new commands (for instance because communication was lost due to pump - phone distance) the pump will fall back to the default basal rate programmed on the pump once the Temporary Basal Rate ends.
+**Il tuo micro non smette di erogare insulina quando non è connesso ad AAPS** Le velocità basali predefinite sono programmate sul micro come definito nel profilo attivo. Finché AAPS è operativo, invia comandi di velocità basale temporanea che durano al massimo 120 minuti. Se per qualche motivo il micro non riceve nuovi comandi (per esempio perché la comunicazione si è interrotta per la distanza tra micro e telefono), quando la velocità basale temporanea finisce il micro torna alla velocità basale predefinita programmata su di esso.
 
-**The AAPS Profile does not support a 30 minute basal rate time frame** If you are new to AAPS and are setting up your basal rate profile for the first time, please be aware that basal rates starting on a half-hour basis are not supported, and you will need to adjust your basal rate profile to start on the hour. For example, if you have a basal rate of 1.1 units which starts at 09:30 and has a duration of 2 hours ending at 11:30, this will not work. You will need to change this 1.1 unit basal rate to a time range of either 9:00-11:00 or 10:00-12:00. Even though the Medtrum pump hardware itself supports the 30 min basal rate profile increments, AAPS is not able to take them into account with its algorithms currently.
+**Il Profilo di AAPS non supporta fasce orarie basali di 30 minuti** Se sei nuovo in AAPS e stai impostando per la prima volta il profilo basale, tieni presente che le velocità basali che iniziano a metà ora non sono supportate: devi adattare il profilo basale in modo che inizi all'ora esatta. Per esempio, se hai una velocità basale di 1,1 unità che inizia alle 09:30 e dura 2 ore fino alle 11:30, non funzionerà. Dovrai cambiare questa basale di 1,1 unità in una fascia oraria dalle 9:00 alle 11:00 oppure dalle 10:00 alle 12:00. Anche se l'hardware del micro Medtrum supporta incrementi di 30 minuti nel profilo basale, al momento AAPS non è in grado di considerarli nei suoi algoritmi.
 
-**0U/h profile basal rates are NOT supported in AAPS** While the Medtrum pump does support a zero basal rate, AAPS uses multiples of the profile basal rate to determine automated treatment and therefore cannot function with a zero basal rate. La velocità basale minima del profilo è 0,05 U/h.
+**Le velocità basali del profilo di 0 U/h NON sono supportate in AAPS** Il micro Medtrum supporta una velocità basale pari a zero, ma AAPS usa multipli della velocità basale del profilo per decidere i trattamenti automatici, quindi non può funzionare con una basale a zero. La velocità basale minima del profilo è 0,05 U/h.
 
-A temporary zero basal rate can be achieved through the "Disconnect pump" function or through a combination of Disable Loop/Temp Basal Rate or Suspend Loop/Temp Basal Rate.
+Puoi ottenere una basale temporanea a zero con la funzione "Disconnetti micro", oppure combinando Disabilita loop/Velocità basale temporanea o Sospendi loop/Velocità basale temporanea.
 
 ## Configurazione
 
 ```{caution}
-When you activate a patch with **AAPS**, you **MUST** turn off every other device that can talk to the Medtrum pump base, for example an active PDM or the Medtrum app.
+Quando attivi un patch con **AAPS**, **DEVI** spegnere tutti gli altri dispositivi che possono comunicare con la base del micro Medtrum, per esempio un PDM attivo o l'app Medtrum.
 ```
 
-### Step 1: Select Medtrum pump
+### Passo 1: Seleziona il micro Medtrum
 
 #### Opzione 1: nuove installazioni
 
-If you are installing **AAPS** for the first time, the **Setup Wizard** guides you through the setup. Select **Medtrum** when you reach the **Pump** step.
+Se installi **AAPS** per la prima volta, la **Configurazione guidata** ti accompagna nella configurazione. Quando arrivi al passo **Micro**, seleziona **Medtrum**.
 
-If in doubt, you can also select **Virtual Pump** and select **Medtrum** later, after setting up **AAPS** (see option 2).
+Se hai dubbi, puoi anche selezionare **Micro virtuale** e scegliere **Medtrum** più tardi, dopo aver configurato **AAPS** (vedi opzione 2).
 
 ![Passo Micro della Configurazione guidata](../images/setup-wizard/Wizard-Pump.png)
 
@@ -63,89 +63,89 @@ Apri il **menu** (☰) in alto a sinistra, tocca **Configurazione** > **Micro** 
 
 ![Configurazione > Micro con il plugin Medtrum](../images/v4/Configuration/configuration_pump_list_4.png)
 
-Once it is selected, the **Medtrum** card shows two buttons, **Settings** and **Open plugin**:
+Dopo averla selezionata, la scheda **Medtrum** mostra due pulsanti, **Impostazioni** e **Apri plugin**:
 
 ![Il plugin Medtrum selezionato in Configurazione > Micro](../images/v4/Pumps/medtrum_enabled.png)
 
-**Apri plugin** (oppure **Gestisci → Micro**) apre la schermata del micro Medtrum. You use it to change patches and to see the pump status. Before a patch is activated it looks like this:
+**Apri plugin** (oppure **Gestisci → Micro**) apre la schermata del micro Medtrum. La usi per cambiare i patch e per vedere lo stato del micro. Prima che un patch sia attivato appare così:
 
-![Medtrum pump screen before pairing](../images/v4/Pumps/medtrum_pump_screen.png)
+![Schermata del micro Medtrum prima dell'accoppiamento](../images/v4/Pumps/medtrum_pump_screen.png)
 
 (medtrum-step-2)=
-### Step 2: Change Medtrum settings
+### Passo 2: Cambia le impostazioni di Medtrum
 
-Tocca **Impostazioni** sulla scheda **Medtrum** in **Configurazione** > **Micro**. You can also tap the gear icon in the top-right corner of the Medtrum pump screen. Si aprono le **Impostazioni micro Medtrum**:
+Tocca **Impostazioni** sulla scheda **Medtrum** in **Configurazione** > **Micro**. Puoi anche toccare l'icona a forma di ingranaggio in alto a destra nella schermata del micro Medtrum. Si aprono le **Impostazioni micro Medtrum**:
 
 ![Impostazioni del driver Medtrum](../images/v4/Pumps/medtrum_settings.png)
 
 ```{note}
-Non c'è più l'impostazione **Numero seriale**. **AAPS** finds your pump base with a Bluetooth scan the first time you activate a patch (see [Step 3](#medtrum-activate-patch)), and remembers its serial number. To use a different pump base, see [Unpair](#medtrum-unpair).
+Non c'è più l'impostazione **Numero seriale**. **AAPS** trova la base del tuo micro con una scansione Bluetooth la prima volta che attivi un patch (vedi [Passo 3](#medtrum-activate-patch)) e ne ricorda il numero seriale. Per usare una base del micro diversa, vedi [Disaccoppia](#medtrum-unpair).
 ```
 
 #### Impostazioni allarmi
 
 ***Predefinito: Suono.***
 
-This setting changes the way that the pump alerts you when there is a warning or error.
+Questa impostazione cambia il modo in cui il micro ti avvisa quando c'è un avvertimento o un errore.
 
-- **Beep**: the patch beeps on alarms and warnings.
-- **Silent**: the patch does not alert you on alarms and warnings.
+- **Suono**: il patch emette un suono per gli allarmi e gli avvertimenti.
+- **Silenzioso**: il patch non ti avvisa per gli allarmi e gli avvertimenti.
 
-Note: In silent mode **AAPS** still sounds the alarm, depending on your phone's volume settings. If you do not respond to the alarm, the patch eventually beeps.
+Nota: in modalità silenziosa **AAPS** fa comunque suonare l'allarme, in base alle impostazioni del volume del telefono. Se non rispondi all'allarme, alla fine il patch emette un suono.
 
 #### Notifica di avviso del micro
 
-***Default: Enabled.***
+***Predefinito: Abilitato.***
 
-This setting changes the way **AAPS** shows notifications for non-critical pump warnings. When enabled, a notification is shown on the phone when a pump warning occurs, including:
-- Low battery
-- Low reservoir (20 units)
-- Patch expires soon
+Questa impostazione cambia il modo in cui **AAPS** mostra le notifiche per gli avvertimenti non critici del micro. Se abilitata, sul telefono compare una notifica quando c'è un avvertimento del micro, tra cui:
+- Batteria scarica
+- Serbatoio quasi vuoto (20 unità)
+- Il patch sta per scadere
 
-Ti consigliamo di lasciarla abilitata quando gli allarmi del micro sono impostati su **Silenzioso**. In either case these warnings are also shown on the Medtrum pump screen under [Active alarms](#medtrum-active-alarms).
+Ti consigliamo di lasciarla abilitata quando gli allarmi del micro sono impostati su **Silenzioso**. In entrambi i casi questi avvertimenti sono mostrati anche nella schermata del micro Medtrum, in [Allarmi attivi](#medtrum-active-alarms).
 
 (medtrum-patch-expiration)=
 #### Scadenza patch
 
-***Default: Enabled.***
+***Predefinito: Abilitato.***
 
-This setting changes the behavior of the patch. When enabled, the patch expires after 3 days and gives an audible warning if you have sound enabled. After 3 days and 8 hours the patch stops working.
+Questa impostazione cambia il comportamento del patch. Se abilitata, il patch scade dopo 3 giorni e dà un avviso sonoro se hai il suono attivo. Dopo 3 giorni e 8 ore il patch smette di funzionare.
 
-If this setting is disabled, the patch does not warn you before it stops. With recent pump base firmware, a patch runs for 5 days at most.
+Se questa impostazione è disabilitata, il patch non ti avvisa prima di fermarsi. Con il firmware recente della base del micro, un patch dura al massimo 5 giorni.
 
 #### Avviso di scadenza micro [ore]
 
 ***Predefinito: 72 ore.***
 
-This setting changes the time of the expiration warning. When [Patch Expiration](#medtrum-patch-expiration) is enabled, **AAPS** shows a notification this many hours after activation.
+Questa impostazione cambia l'orario dell'avviso di scadenza. Quando [Scadenza patch](#medtrum-patch-expiration) è abilitata, **AAPS** mostra una notifica dopo questo numero di ore dall'attivazione.
 
 #### Insulina massima oraria [Unità]
 
-***Default: 25U.***
+***Predefinito: 25 U.***
 
-Questa impostazione cambia la quantità massima di insulina che può essere erogata in un'ora. If this limit is exceeded, the patch suspends and gives an alarm. Puoi resettare l'allarme con il pulsante **Reset allarmi** nella schermata del micro, vedi [Reset allarmi](#nano-reset-alarms).
+Questa impostazione cambia la quantità massima di insulina che può essere erogata in un'ora. Se questo limite viene superato, il patch si sospende e dà un allarme. Puoi resettare l'allarme con il pulsante **Reset allarmi** nella schermata del micro, vedi [Reset allarmi](#nano-reset-alarms).
 
-Set this to a sensible value for your insulin requirements.
+Impostala su un valore adatto al tuo fabbisogno di insulina.
 
 #### Insulina massima giornaliera [Unità]
 
-***Default: 80U.***
+***Predefinito: 80 U.***
 
-Questa impostazione cambia la quantità massima di insulina che può essere erogata in un giorno. If this limit is exceeded, the patch suspends and gives an alarm. Puoi resettare l'allarme con il pulsante **Reset allarmi** nella schermata del micro, vedi [Reset allarmi](#nano-reset-alarms).
+Questa impostazione cambia la quantità massima di insulina che può essere erogata in un giorno. Se questo limite viene superato, il patch si sospende e dà un allarme. Puoi resettare l'allarme con il pulsante **Reset allarmi** nella schermata del micro, vedi [Reset allarmi](#nano-reset-alarms).
 
-Set this to a sensible value for your insulin requirements.
+Impostala su un valore adatto al tuo fabbisogno di insulina.
 
 #### Scansione in caso di errore di connessione
 
-***Default: Off.***
+***Predefinito: Disattivato.***
 
 Si trova in **Impostazioni avanzate**.
 
-Abilitala solo se hai problemi di connessione. When enabled, the driver scans for the pump again before trying to reconnect to it. Make sure the Location permission for **AAPS** is set to "Allow all the time".
+Abilitala solo se hai problemi di connessione. Se abilitata, il driver cerca di nuovo il micro prima di provare a riconnettersi. Controlla che il permesso Posizione per **AAPS** sia impostato su "Consenti sempre".
 
-### Step 2b: AAPS alert settings
+### Passo 2b: Impostazioni degli avvisi di AAPS
 
-Queste impostazioni non fanno parte del driver Medtrum. Open them from the **Settings** (gear) icon in the top-right corner of the main screen. See [Settings](../SettingUpAaps/Preferences.md) for more.
+Queste impostazioni non fanno parte del driver Medtrum. Aprili dall'icona **Impostazioni** (ingranaggio) in alto a destra nella schermata principale. Per saperne di più vedi [Impostazioni](../SettingUpAaps/Preferences.md).
 
 #### BT Watchdog
 
@@ -153,9 +153,9 @@ Apri **Impostazioni** > **Micro**:
 
 ![Impostazioni > Micro](../images/preferences/settings_pump.png)
 
-**BT Watchdog** spegne il Bluetooth del telefono per un secondo se **AAPS** non riesce a connettersi al micro. This may help on some phones where Bluetooth freezes.
+**BT Watchdog** spegne il Bluetooth del telefono per un secondo se **AAPS** non riesce a connettersi al micro. Può essere utile su alcuni telefoni in cui il Bluetooth si blocca.
 
-Enable this setting if you often have connection problems with your pump.
+Abilita questa impostazione se hai spesso problemi di connessione con il micro.
 
 #### Avvisi locali
 
@@ -165,9 +165,9 @@ Apri **Impostazioni** > **Avvisi locali**:
 
 ##### Avviso se il micro è irraggiungibile
 
-***Default: Enabled.***
+***Predefinito: Abilitato.***
 
-This setting is forced on when the Medtrum driver is enabled. Ti avvisa quando il micro è irraggiungibile. This can happen when the pump is out of range, or when it is not responding because of a faulty patch or pump base, for example when water leaks between the pump base and the patch.
+Questa impostazione è forzata quando il driver Medtrum è abilitato. Ti avvisa quando il micro è irraggiungibile. Può succedere quando il micro è fuori portata, o quando non risponde per un patch o una base del micro difettosi, per esempio se c'è una perdita d'acqua tra la base del micro e il patch.
 
 Per motivi di sicurezza questa impostazione non può essere disattivata.
 
@@ -175,84 +175,84 @@ Per motivi di sicurezza questa impostazione non può essere disattivata.
 
 ***Predefinito: 30 min.***
 
-This setting changes how long **AAPS** waits before alerting you that the pump is unreachable.
+Questa impostazione cambia per quanto tempo **AAPS** aspetta prima di avvisarti che il micro è irraggiungibile.
 
-You can change this setting when using the Medtrum pump, but we recommend keeping it at 30 minutes for safety reasons.
+Puoi cambiare questa impostazione quando usi il micro Medtrum, ma per sicurezza ti consigliamo di lasciarla a 30 minuti.
 
 (medtrum-activate-patch)=
-### Step 3: Activate patch
+### Passo 3: Attiva il patch
 
 **Prima di continuare:**
-- Have your Medtrum pump base and a new reservoir patch ready.
+- Tieni pronte la base del micro Medtrum e un nuovo patch con serbatoio.
 - Spegni gli altri dispositivi che possono comunicare con il micro Medtrum (PDM e app Medtrum).
-- Ideally, make sure **AAPS** is set up and a [profile is activated](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). If no profile is active, the activation starts with a **Profile required** step where you choose the profile to activate.
+- Idealmente, controlla che **AAPS** sia configurato e che sia [attivato un profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Se non c'è nessun profilo attivo, l'attivazione inizia con un passo **Profilo richiesto**, in cui scegli il profilo da attivare.
 
-#### Start the activation
+#### Avvia l'attivazione
 
-Apri la [schermata del micro Medtrum](#nano-overview) (**Gestisci → Micro**) e tocca **Cambia patch**. If you have set up [settings protection](#Preferences-protection), you must enter your password or PIN first.
+Apri la [schermata del micro Medtrum](#nano-overview) (**Gestisci → Micro**) e tocca **Cambia patch**. Se hai impostato la [protezione delle impostazioni](#Preferences-protection), devi prima inserire la password o il PIN.
 
-If a patch is already active, you are asked to deactivate it first, see [Deactivate patch](#nano-deactivate-patch).
+Se un patch è già attivo, ti viene chiesto di disattivarlo prima, vedi [Disattiva patch](#nano-deactivate-patch).
 
-L'attivazione è una procedura guidata passo per passo. Follow the prompts to fill and activate a new patch. Tap **Cancel** at any step to stop.
+L'attivazione è una procedura guidata passo per passo. Segui le istruzioni per caricare e attivare un nuovo patch. Tocca **Annulla** in qualsiasi passo per interromperla.
 
 ```{important}
-Only put the patch on your body and insert the cannula when the wizard tells you to (after priming is complete).
+Applica il patch al corpo e inserisci la cannula solo quando la procedura guidata te lo dice (dopo che il riempimento è completato).
 ```
 
 I primi passi che vedi dipendono dalla tua configurazione:
 
-1. **Profile required**: only if no profile is active. Seleziona il profilo da applicare, poi continua.
-2. **Find Pump**: only the first time, or after you used [Unpair](#medtrum-unpair). Connect the pump base to a fresh patch to power it on. **AAPS** scans for nearby Medtrum pump bases (their names start with `MT`). Tap yours in the list. **AAPS** saves its serial number, then goes straight to filling the patch.
+1. **Profilo richiesto**: solo se non c'è nessun profilo attivo. Seleziona il profilo da applicare, poi continua.
+2. **Trova Micro**: solo la prima volta, oppure dopo aver usato [Disaccoppia](#medtrum-unpair). Collega la base del micro a un patch nuovo per accenderla. **AAPS** cerca le basi dei micro Medtrum nelle vicinanze (i loro nomi iniziano con `MT`). Tocca la tua nell'elenco. **AAPS** salva il suo numero seriale, poi passa subito al caricamento del patch.
 
-   ![Find Pump step scanning for a Medtrum pump base](../images/medtrum/activation/FindPump.png)
+   ![Passo Trova Micro durante la scansione di una base del micro Medtrum](../images/medtrum/activation/FindPump.png)
 
-3. **Attiva patch**: solo quando **AAPS** conosce già la base del tuo micro. The screen says "No active patch. Premi **Avanti** per iniziare il processo di attivazione." Make sure the pump base is **not** connected to the patch yet, then tap **Next**.
+3. **Attiva patch**: solo quando **AAPS** conosce già la base del tuo micro. La schermata dice "Nessun patch attivo. Premi **Avanti** per iniziare il processo di attivazione." Controlla che la base del micro **non** sia ancora collegata al patch, poi tocca **Avanti**.
 
-![Start Activation](../images/medtrum/activation/StartActivation.png)
+![Avvia attivazione](../images/medtrum/activation/StartActivation.png)
 
-#### Connect and fill the patch
+#### Collega e carica il patch
 
-![Fill the patch](../images/medtrum/activation/FillPatch.png)
+![Carica il patch](../images/medtrum/activation/FillPatch.png)
 
-Connect the pump base to the patch, remove the residual air and fill the patch with insulin. Per l'attivazione servono almeno 70 unità. The screen shows the reservoir level. Do not attach the patch to your body yet.
+Collega la base del micro al patch, elimina l'aria residua e riempi il patch di insulina. Per l'attivazione servono almeno 70 unità. La schermata mostra il livello del serbatoio. Non applicare ancora il patch al corpo.
 
-When the patch is detected and filled, the **Next** button appears. Toccalo.
+Quando il patch viene rilevato e caricato, compare il pulsante **Avanti**. Toccalo.
 
-#### Select insulin
+#### Seleziona l'insulina
 
-This step only appears if you have more than one insulin set up in **AAPS**. Select the insulin you are filling the patch with. Dopo l'attivazione **AAPS** applica un cambio profilo con questa insulina.
+Questo passo compare solo se in **AAPS** hai impostato più di un'insulina. Seleziona l'insulina con cui stai caricando il patch. Dopo l'attivazione **AAPS** applica un cambio profilo con questa insulina.
 
-#### Prime the patch
+#### Riempimento del patch
 
-![Half press](../images/medtrum/activation/HalfPress.png)
+![Mezza pressione](../images/medtrum/activation/HalfPress.png)
 
-**Non** togliere il blocco di sicurezza. Half-press the needle button on the patch, then tap **Next** to start priming.
+**Non** togliere il blocco di sicurezza. Premi a metà il pulsante dell'ago sul patch, poi tocca **Avanti** per avviare il riempimento.
 
-![Prime progress](../images/medtrum/activation/PrimeProgress.png)
+![Avanzamento del riempimento](../images/medtrum/activation/PrimeProgress.png)
 
-Wait for priming to complete.
+Aspetta che il riempimento sia completato.
 
-![Prime complete](../images/medtrum/activation/PrimeComplete.png)
+![Riempimento completato](../images/medtrum/activation/PrimeComplete.png)
 
-When priming is complete, tap **Next** to continue.
+Quando il riempimento è completato, tocca **Avanti** per continuare.
 
 #### Rotazione del Sito
 
-This step only appears if you manage pump sites with [Site Rotation](#Aapsscreens-site-rotation) (setting **Manage pump site rotation**). Choose where you place the patch on your body, or skip this step.
+Questo passo compare solo se gestisci i siti del micro con la [Rotazione del Sito](#Aapsscreens-site-rotation) (impostazione **Gestisci la rotazione del sito del micro**). Scegli dove applichi il patch sul corpo, oppure salta questo passo.
 
-#### Attach patch
+#### Applica il patch
 
-![Attach patch](../images/medtrum/activation/AttachPatch.png)
+![Applica il patch](../images/medtrum/activation/AttachPatch.png)
 
-Clean the skin and remove the stickers. Remove the safety lock, attach the patch to your body, and press the needle button to insert the cannula.
+Pulisci la pelle e togli gli adesivi di protezione. Togli il blocco di sicurezza, applica il patch al corpo e premi il pulsante dell'ago per inserire la cannula.
 
-Tap **Next** to activate the patch.
+Tocca **Avanti** per attivare il patch.
 
-#### Activate patch
+#### Attiva il patch
 
-![Activate patch](../images/medtrum/activation/ActivatePatch.png)
+![Attiva il patch](../images/medtrum/activation/ActivatePatch.png)
 
-**AAPS** attiva il micro e imposta la velocità basale iniziale. Attendi. When activation is complete, the following screen appears:
+**AAPS** attiva il micro e imposta la velocità basale iniziale. Attendi. Quando l'attivazione è completata, compare questa schermata:
 
 ![Attivazione completata](../images/medtrum/activation/ActivationComplete.png)
 
@@ -261,45 +261,45 @@ Tap **Next** to activate the patch.
 A parte **Trova Micro**, gli screenshot dell'attivazione qui sopra sono di una versione precedente di **AAPS** e in **AAPS** 4 possono avere un aspetto diverso.
 ```
 
-It shows how many units are left in the patch. Tocca **OK** per tornare alla schermata del micro.
+Mostra quante unità restano nel patch. Tocca **OK** per tornare alla schermata del micro.
 
 ```{tip}
-Dopo una nuova attivazione, [esporta le tue impostazioni](../Maintenance/ExportImportSettings.md). This lets you recover this patch session later, for example on a new phone.
+Dopo una nuova attivazione, [esporta le tue impostazioni](../Maintenance/ExportImportSettings.md). Così potrai recuperare in seguito questa sessione del patch, per esempio su un telefono nuovo.
 ```
 
 (nano-deactivate-patch)=
 
-### Deactivate patch
+### Disattiva patch
 
-To deactivate the active patch, open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**.
+Per disattivare il patch attivo, apri la [schermata del micro Medtrum](#nano-overview) (**Gestisci → Micro**) e tocca **Cambia patch**.
 
-![Deactivate patch](../images/medtrum/activation/DeactivatePatch.png)
+![Disattiva patch](../images/medtrum/activation/DeactivatePatch.png)
 
-You are asked to confirm that you want to deactivate the current patch. **This cannot be undone.** Tap **Next** to deactivate, or **Cancel** to return to the pump screen.
+Ti viene chiesto di confermare che vuoi disattivare il patch attuale. **Questa azione non si può annullare.** Tocca **Avanti** per disattivare, oppure **Annulla** per tornare alla schermata del micro.
 
 ![Avanzamento della disattivazione](../images/medtrum/activation/DeactivateProgress.png)
 
-If **AAPS** cannot deactivate the patch (for example because the pump base has already been removed from the patch), tap **Discard** to forget the current patch session. You can then activate a new patch.
+Se **AAPS** non riesce a disattivare il patch (per esempio perché la base del micro è già stata tolta dal patch), tocca **Scarta** per dimenticare la sessione del patch attuale. Poi potrai attivare un nuovo patch.
 
 ![Disattivazione completata](../images/medtrum/activation/DeactivateComplete.png)
 
-When deactivation is complete, retract the needle and remove the patch from your body. Remove the pump base and dispose of the used patch. Tap **OK** to return to the pump screen, or **Next** to start activating a new patch.
+Quando la disattivazione è completata, ritira l'ago e togli il patch dal corpo. Stacca la base del micro e butta il patch usato. Tocca **OK** per tornare alla schermata del micro, oppure **Avanti** per iniziare ad attivare un nuovo patch.
 
 (nano-resume-interrupted-activation)=
 
-### Resume interrupted activation
+### Riprendi un'attivazione interrotta
 
-If a patch activation is interrupted, for example because the phone battery runs out, you can resume it. Apri la [schermata del micro Medtrum](#nano-overview) (**Gestisci → Micro**) e tocca **Cambia patch**.
+Se l'attivazione di un patch viene interrotta, per esempio perché si scarica la batteria del telefono, puoi riprenderla. Apri la [schermata del micro Medtrum](#nano-overview) (**Gestisci → Micro**) e tocca **Cambia patch**.
 
-![Resume interrupted activation](../images/medtrum/activation/ActivationInProgress.png)
+![Riprendi un'attivazione interrotta](../images/medtrum/activation/ActivationInProgress.png)
 
-Tocca **Avanti** per riprendere l'attivazione. Tap **Discard** to reset the activation status, so you can activate a new patch.
+Tocca **Avanti** per riprendere l'attivazione. Tocca **Scarta** per resettare lo stato di attivazione, così potrai attivare un nuovo patch.
 
 ![Lettura dello stato di attivazione](../images/medtrum/activation/ReadingActivationStatus.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots in **Deactivate patch** and **Resume interrupted activation** are from an earlier **AAPS** version and may look different in **AAPS** 4.
+Gli screenshot di **Disattiva patch** e **Riprendi un'attivazione interrotta** sono di una versione precedente di **AAPS** e in **AAPS** 4 possono avere un aspetto diverso.
 ```
 
 Il driver legge lo stato di attivazione dal micro. Se funziona, la procedura guidata continua dal passo in cui si era fermata.
@@ -308,99 +308,99 @@ Il driver legge lo stato di attivazione dal micro. Se funziona, la procedura gui
 
 ## Schermata del micro
 
-The Medtrum pump screen (**Manage → Pump**) shows the current status of the Medtrum patch. It also has buttons to change the patch, reset alarms and refresh the status. Un banner in alto mostra gli stati importanti, per esempio **Patch non attivata** o **Il micro è sospeso**.
+La schermata del micro Medtrum (**Gestisci → Micro**) mostra lo stato attuale del patch Medtrum. Ha anche i pulsanti per cambiare il patch, resettare gli allarmi e aggiornare lo stato. Un banner in alto mostra gli stati importanti, per esempio **Patch non attivata** o **Il micro è sospeso**.
 
-![Medtrum pump screen with an active patch](../images/v4/Pumps/medtrum_pump_screen_active.png)
+![Schermata del micro Medtrum con un patch attivo](../images/v4/Pumps/medtrum_pump_screen_active.png)
 
-La schermata può mostrare queste righe. Some rows only appear when they have a value.
+La schermata può mostrare queste righe. Alcune righe compaiono solo quando hanno un valore.
 
-- **Last connection**: how long ago **AAPS** last connected to the pump.
+- **Ultima connessione**: quanto tempo fa **AAPS** si è connesso per l'ultima volta al micro.
 - **Ultimo bolo**: l'ultimo bolo erogato.
-- **Battery**: the current battery voltage of the patch.
+- **Batteria**: la tensione attuale della batteria del patch.
 - **Serbatoio**: il livello attuale del serbatoio.
-- **Serial number**: the serial number of your pump base.
-- **Stato micro**: lo stato attuale del micro. For example **Active** (the patch is activated and running normally) or **Stopped** (the patch is not activated).
-- **Base basal rate**: the basal rate from your profile that is running now.
+- **Numero seriale**: il numero seriale della base del tuo micro.
+- **Stato micro**: lo stato attuale del micro. Per esempio **Attivo** (il patch è attivato e funziona normalmente) o **Fermato** (il patch non è attivato).
+- **Velocità basale originale**: la velocità basale del tuo profilo che è in corso adesso.
 - **Basale temporanea**: la velocità basale temporanea, se ce n'è una in corso.
-- **Active bolus**: the bolus that is being delivered right now.
+- **Bolo attivo**: il bolo che è in corso di erogazione in questo momento.
 - **Allarmi attivi**: vedi [sotto](#medtrum-active-alarms).
 - **Tipo micro**: il modello della base del tuo micro.
-- **FW version**: the firmware version of the pump base.
-- **Patch no**: the sequence number of the activated patch. It goes up by one every time you activate a new patch.
-- **Activation**: the date and time the patch was activated, and how long ago that was.
-- **Patch expires**: the date and time when the patch expires. Mostra **Non abilitato** se [Scadenza patch](#medtrum-patch-expiration) è disattivata.
+- **Versione FW**: la versione del firmware della base del micro.
+- **Patch n.**: il numero progressivo del patch attivato. Aumenta di uno ogni volta che attivi un nuovo patch.
+- **Attivazione**: la data e l'ora in cui il patch è stato attivato, e quanto tempo fa.
+- **Scadenza patch**: la data e l'ora in cui il patch scade. Mostra **Non abilitato** se [Scadenza patch](#medtrum-patch-expiration) è disattivata.
 
 (medtrum-active-alarms)=
 ### Allarmi attivi
 
-This row shows any alarms that are active right now, for example a low reservoir or an expiring patch.
+Questa riga mostra gli allarmi attivi in questo momento, per esempio serbatoio quasi vuoto o patch in scadenza.
 
 ### Aggiorna
 
-This button refreshes the status of the patch. It is only available when a patch is active and **AAPS** is not connected to the pump at that moment.
+Questo pulsante aggiorna lo stato del patch. È disponibile solo quando un patch è attivo e **AAPS** in quel momento non è connesso al micro.
 
 ### Cambia patch
 
-This button starts the wizard to change the patch. See [Activate patch](#medtrum-activate-patch) for more information.
+Questo pulsante avvia la procedura guidata per cambiare il patch. Per maggiori informazioni vedi [Attiva patch](#medtrum-activate-patch).
 
 (medtrum-unpair)=
 ### Disaccoppia
 
-This button only appears when **AAPS** knows a pump base. It clears the stored pump base serial number and disconnects. The next time you activate a patch, **AAPS** scans for a pump base again (the **Find Pump** step). Usalo se passi a un'altra base del micro. Only do this when no patch is active.
+Questo pulsante compare solo quando **AAPS** conosce una base del micro. Cancella il numero seriale salvato della base del micro e disconnette. La prossima volta che attivi un patch, **AAPS** cerca di nuovo una base del micro (il passo **Trova Micro**). Usalo se passi a un'altra base del micro. Fallo solo quando non c'è nessun patch attivo.
 
 (nano-reset-alarms)=
 
 ### Reset allarmi
 
-The **Reset alarms** button only appears on the pump screen when the patch has suspended itself, for example after a maximum daily insulin alarm. Toccalo per resettare gli allarmi e riprendere l'erogazione di insulina.
+Il pulsante **Reset allarmi** compare nella schermata del micro solo quando il patch si è sospeso da solo, per esempio dopo un allarme di insulina massima giornaliera. Toccalo per resettare gli allarmi e riprendere l'erogazione di insulina.
 
 ![Reset allarmi](../images/medtrum/ResetAlarms.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 la schermata del micro ha un aspetto diverso, ma il pulsante **Reset allarmi** funziona allo stesso modo.
+La schermata qui sopra è di una versione precedente di **AAPS**. In **AAPS** 4 la schermata del micro ha un aspetto diverso, ma il pulsante **Reset allarmi** funziona allo stesso modo.
 ```
 
-## Switching phone, export/import settings
+## Cambio telefono, esportazione/importazione delle impostazioni
 
-When you switch to a new phone, do the following:
-* [Export settings](../Maintenance/ExportImportSettings.md) on your old phone.
-* Transfer the settings file from the old phone to the new phone, and import it into **AAPS**. Tick **Also replace pump settings** on the import screen, otherwise the patch session is not transferred to the new phone.
+Quando passi a un telefono nuovo, fai così:
+* [Esporta le impostazioni](../Maintenance/ExportImportSettings.md) sul telefono vecchio.
+* Trasferisci il file delle impostazioni dal telefono vecchio a quello nuovo e importalo in **AAPS**. Spunta **Sostituisci anche le impostazioni del micro** nella schermata di importazione, altrimenti la sessione del patch non viene trasferita sul telefono nuovo.
 
-The imported settings file must be from the patch session you are using now, otherwise the patch will not connect (see [Tubeless pumps](#ExportImportSettings-tubeless-pumps)).
+Il file delle impostazioni importato deve essere quello della sessione del patch che stai usando adesso, altrimenti il patch non si connette (vedi [Micro tubeless](#ExportImportSettings-tubeless-pumps)).
 
-After a settings import, the driver syncs the history with the pump. This can take a while, depending on the age of the settings file. The progress ("Syncing records, ... left") is shown on the main screen:
+Dopo l'importazione delle impostazioni, il driver sincronizza lo storico con il micro. Può richiedere un po' di tempo, in base all'età del file delle impostazioni. L'avanzamento ("Syncing records, ... left") è mostrato nella schermata principale:
 
 ![Avanzamento della sincronizzazione](../images/medtrum/SyncProgress.png)
 
 (medtrum-nano-troubleshooting)=
 
-## Troubleshooting
+## Risoluzione problemi
 
 ### Problemi di connessione
 
-If you have connection timeouts or other connection problems:
-- In the Android app settings for **AAPS**, set the Location permission to "Allow all the time".
-- Try enabling **Scan on connection error** (Medtrum settings > **Advanced Settings**) and **BT Watchdog** (**Settings** > **Pump**), see [Step 2](#medtrum-step-2).
+Se hai timeout o altri problemi di connessione:
+- Nelle impostazioni app di Android per **AAPS**, imposta il permesso Posizione su "Consenti sempre".
+- Prova ad abilitare **Scansione in caso di errore di connessione** (impostazioni Medtrum > **Impostazioni avanzate**) e **BT Watchdog** (**Impostazioni** > **Micro**), vedi il [Passo 2](#medtrum-step-2).
 
-### Bluetooth issues
-For known issues with Bluetooth connections, dropouts of pump/pods, or activation and connection issues [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md)
+### Problemi di Bluetooth
+Per i problemi noti con le connessioni Bluetooth, le cadute di connessione di micro/pod, o i problemi di attivazione e connessione, vedi [Risoluzione problemi Bluetooth](../GettingHelp/BluetoothTroubleshooting.md)
 
 ### Attivazione interrotta
 
-If the activation is interrupted, for example by an empty phone battery or a phone crash, you can resume it. Tap **Change Patch** on the pump screen and follow the steps in [Resume interrupted activation](#nano-resume-interrupted-activation).
+Se l'attivazione viene interrotta, per esempio da una batteria del telefono scarica o da un blocco del telefono, puoi riprenderla. Tocca **Cambia patch** nella schermata del micro e segui i passi di [Riprendi un'attivazione interrotta](#nano-resume-interrupted-activation).
 
-### Preventing patch faults
+### Come evitare i guasti del patch
 
-The patch can give a variety of errors. Per evitare errori frequenti:
-- Make sure the pumpbase is properly seated in the patch and no gaps are visible.
-- When filling the patch do not apply excessive force to the plunger. Do not try to fill the patch beyond the maximum that applies to your model.
+Il patch può dare vari errori. Per evitare errori frequenti:
+- Controlla che la base del micro sia inserita bene nel patch e che non ci siano fessure visibili.
+- Quando carichi il patch, non fare troppa forza sullo stantuffo. Non provare a caricare il patch oltre il massimo previsto per il tuo modello.
 
 ## Dove trovare aiuto
 
-All of the development work for the Medtrum driver is done by the community on a **volunteer** basis; we ask that you to remember that fact and use the following guidelines before requesting assistance:
+Tutto il lavoro di sviluppo del driver Medtrum è svolto dalla comunità su base **volontaria**. Ti chiediamo di ricordarlo e di seguire queste indicazioni prima di chiedere assistenza:
 
--  **Level 0:** Read the relevant section of this documentation to ensure you understand how the functionality with which you are experiencing difficulty is supposed to work.
--  **Level 1:** If you are still encountering problems that you are not able to resolve by using this document, then please go to the *#Medtrum* channel on **Discord** by using [this invite link](https://discord.gg/4fQUWHZ4Mw).
--  **Livello 2:** Cerca tra le segnalazioni esistenti per vedere se il tuo problema è già stato segnalato in [Issues](https://github.com/nightscout/AAPS/issues). Se esiste, conferma/commenta/aggiungi informazioni sul tuo problema. If not, please create a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach [your log files](../GettingHelp/AccessingLogFiles.md).
--  **Be patient - most of the members of our community consist of good-natured volunteers, and solving issues often requires time and patience from both users and developers.**
+-  **Livello 0:** leggi la sezione pertinente di questa documentazione, per essere sicuro di aver capito come dovrebbe funzionare la funzione con cui hai difficoltà.
+-  **Livello 1:** se hai ancora problemi che non riesci a risolvere con questo documento, vai sul canale *#Medtrum* di **Discord** con [questo link di invito](https://discord.gg/4fQUWHZ4Mw).
+-  **Livello 2:** Cerca tra le segnalazioni esistenti per vedere se il tuo problema è già stato segnalato in [Issues](https://github.com/nightscout/AAPS/issues). Se esiste, conferma/commenta/aggiungi informazioni sul tuo problema. Se non è così, crea una [nuova segnalazione (issue)](https://github.com/nightscout/AndroidAPS/issues) e allega [i tuoi file di log](../GettingHelp/AccessingLogFiles.md).
+-  **Sii paziente: la maggior parte dei membri della nostra comunità sono volontari di buon cuore, e risolvere i problemi richiede spesso tempo e pazienza sia da parte degli utenti sia degli sviluppatori.**

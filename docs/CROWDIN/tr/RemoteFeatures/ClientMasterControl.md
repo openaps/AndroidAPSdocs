@@ -57,7 +57,7 @@ Bir istemciden başlatılabilecek eylemler: **bolus**, **karbonhidrat / yKarb**,
 - **Ana birim**, normal `full` **AAPS** sürümünü çalıştırır ve pompanıza bağlıdır.
 - **Ana birim**, Nightscout'unuzla **NSClientV3** kullanır ve *bağlı* durumunu gösterir. Ana birime Nightscout'unuzun bir **yönetici (admin) belirtecini** verin: bununla ana birim her istemci için ayrı bir belirteç oluşturabilir ve bunu istemciye QR kodu olarak gösterebilir.
 - **İstemci**, **[AAPSClient](AapsClient.md)** çalıştırır (veya başka hastalar için **AAPSClient2** / **AAPSClient3**. Bkz. [AAPSClient, AAPSClient2 ve AAPSClient3 hakkında](#remotecontrol-aapsclient-versions)). **Aynı** Nightscout'u kullanmalıdır. İstemciyi ana birimin QR kodu ile kurarsanız, istemci Nightscout adresini ve belirtecini ana birimden alır. Aksi halde önce istemcide **NSClientV3**'ü kendiniz kurun.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Bir komut yalnızca birkaç saniye geçerlidir: websocket'ler olmadan geç ulaşmak yerine başarısız olur. İstemci kontrolü açıkken **AAPS**, ana birimde ve eşleştirilmiş istemcilerde websocket'leri açık tutar. Your Nightscout host must support websockets.
+- **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. Bir komut yalnızca birkaç saniye geçerlidir: websocket'ler olmadan geç ulaşmak yerine başarısız olur. İstemci kontrolü açıkken **AAPS**, ana birimde ve eşleştirilmiş istemcilerde websocket'leri açık tutar. Nightscout sunucunuz websockets desteklemelidir.
 ```
 
 Eşleştirme ve senkronizasyon iki farklı şeydir:
@@ -134,7 +134,7 @@ Kamerayı koda doğrultun. İstemci, kodun ne yaptığını gösterir (Nightscou
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+Kamerası olmayan bir bilgisayar: orada PIN kullanın.
 ```
 
 #### PIN'i girme
@@ -387,7 +387,7 @@ Ana birimde **İstemci kontrolüne izin ver** seçeneğinin AÇIK olduğundan ve
 - iki telefon da **NSClientV3** içinde aynı Nightscout sitesine bağlı,
 - iki telefonda da **websocket**'ler açık.
 
-**AAPSClient** ile uzaktan kumanda için websocket'ler **zorunludur**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+**AAPSClient** ile uzaktan kumanda için websocket'ler **zorunludur**. Websocket bağlantısı sürekli koparsa uzaktan kontrol çalışmaz. [NSClient'te Sorun Giderme](../GettingHelp/TroubleshootingNsClient.md) sayfasına bakın.
 
 **Ana birim bir komutu reddediyor**
 

@@ -1,6 +1,6 @@
 # Il tuo profilo AAPS
 
-Your **AAPS Profile** is a set of four key parameters which define how **AAPS** should deliver insulin in response to your sensor glucose levels. Questi sono i parametri principali su cui si basa **AAPS**. As you progress through the **Objectives**, you will unlock additional modifiable parameters (like SMB settings), but the performance of these features rely on your underlying **Profile** being correct. Il **Profilo** comprende:
+Il tuo **Profilo AAPS** è un insieme di quattro parametri chiave che definiscono come **AAPS** deve erogare l'insulina in base alla glicemia del sensore. Questi sono i parametri principali su cui si basa **AAPS**. Man mano che completi gli **Obiettivi**, sblocchi altri parametri modificabili (come le impostazioni SMB), ma il funzionamento di queste funzioni dipende dal fatto che il tuo **Profilo** di base sia corretto. Il **Profilo** comprende:
 * [target glicemici](#profile-glucose-targets),
 * [velocità basali](#your-aaps-profile-basal-rates) (BR),
 * [fattori di sensibilità insulinica](#your-aaps-profile-insulin-sensitivity-factor) (ISF) e
@@ -8,28 +8,28 @@ Your **AAPS Profile** is a set of four key parameters which define how **AAPS** 
 
 ```{admonition} Where did DIA go?
 :class: note
-La **durata d'azione dell'insulina (DIA)** non fa più parte del tuo **Profilo**. It is set per insulin instead — see [Manage → Insulin settings](#Config-Builder-insulin-dia).
+La **durata d'azione dell'insulina (DIA)** non fa più parte del tuo **Profilo**. Ora si imposta per ogni insulina: vedi [Gestisci → Impostazioni insulina](#Config-Builder-insulin-dia).
 ```
 
-As part of **AAPS**’ management, users should continually assess and scrutinize the accuracy of their **Profile** settings. It is recommended to take the settings in the order they are presented here. Aim to get one setting right before changing another. Work in small steps rather than making large changes at once. Non dimenticare di attivare il nuovo profilo dopo ogni modifica. Regularly [back up your **Profile**](#YourAapsProfile_Profile-backup) settings by exporting your settings.
+Come parte della gestione di **AAPS**, controlla e verifica sempre con attenzione che le impostazioni del tuo **Profilo** siano corrette. Ti consigliamo di impostare i parametri nell'ordine in cui sono presentati qui. Cerca di impostare bene un parametro prima di cambiarne un altro. Procedi a piccoli passi, invece di fare grandi cambiamenti tutti insieme. Non dimenticare di attivare il nuovo profilo dopo ogni modifica. Fai regolarmente il [backup delle impostazioni del tuo **Profilo**](#YourAapsProfile_Profile-backup), esportando le impostazioni.
 
-Your **Profile** settings interact with one another - you can have 'wrong' settings that work well together in certain circumstances but do not in others. For instance, if a too-high basal happens to be at the same time as a too-high **CR**. This means that you need to consider the settings individually and check they work harmoniously together in a variety of circumstances.
+Le impostazioni del tuo **Profilo** influiscono l'una sull'altra: puoi avere impostazioni "sbagliate" che in certe situazioni funzionano bene insieme, ma in altre no. Per esempio, se una basale troppo alta coincide con un **CR** troppo alto. Questo significa che devi considerare le impostazioni una per una e controllare che funzionino bene insieme in situazioni diverse.
 
-You can use [Autotune](https://autotuneweb.azurewebsites.net/) to guide your thinking, although it should not be followed blindly: it may not work well for you or in all circumstances.
+Puoi usare [Autotune](https://autotuneweb.azurewebsites.net/) come guida per ragionare, ma non va seguito alla cieca: potrebbe non funzionare bene per te o non in tutte le situazioni.
 
 ```{admonition} Your diabetes may vary
 :class: note
-**Profiles** vary significantly from person-to-person.
+I **Profili** variano molto da persona a persona.
 
-For basal rates (BR), insulin sensitivity factors (ISF) and insulin-to-carb ratios (IC or ICR), the absolute values and trends in insulin requirements vary significantly from person to person, depending on your biology, gender, age, fitness level etc. as well as shorter term factors like illness and recent exercise. For more guidance on this, the book [“Bright Spots and Landmines”](https://diatribe.org/bright-spots-and-landmines/) by Adam Brown is an excellent book to read.
+Per le velocità basali (BR), i fattori di sensibilità insulinica (ISF) e i rapporti insulina-carboidrati (IC o ICR), i valori assoluti e l'andamento del fabbisogno di insulina cambiano molto da persona a persona, a seconda della biologia, del sesso, dell'età, della forma fisica ecc., oltre che di fattori a breve termine come una malattia o l'attività fisica recente. Per approfondire, il libro [“Bright Spots and Landmines”](https://diatribe.org/bright-spots-and-landmines/) di Adam Brown è un'ottima lettura.
 
 ```
 
-The four last parameters (glucose targets, basal rates, insulin sensitivity factors and insulin-to-carb ratios) can be set to different values, changing hourly if required, over a 24-hour period.
+Gli ultimi quattro parametri (target glicemici, velocità basali, fattori di sensibilità insulinica e rapporti insulina-carboidrati) possono avere valori diversi, anche ogni ora se serve, nell'arco delle 24 ore.
 
 ![Cambio orario della basale](../images/MaxDailyBasal2.png)
 
-Screenshots from **AAPS** of an _example_ profile are shown below. Please note, this sample profile below shows a large number of timepoints. Quando inizi con **AAPS**, il tuo profilo sarà probabilmente molto più semplice.
+Qui sotto trovi gli screenshot di **AAPS** con un profilo _di esempio_. Nota: il profilo di esempio qui sotto mostra un gran numero di fasce orarie. Quando inizi con **AAPS**, il tuo profilo sarà probabilmente molto più semplice.
 
 ![Esempio di profilo attivo](../images/v4/Profiles/Profile-Example-Active.png)
 
@@ -38,7 +38,7 @@ Screenshots from **AAPS** of an _example_ profile are shown below. Please note, 
 
 ### Descrizione
 
-Il tuo **target glicemico** è un valore fondamentale e tutti i calcoli di **AAPS** si basano su di esso. It is different from the target range which you usually aim to keep your blood glucose values in. The target is used in **AAPS** calculations: if **AAPS** predicts that your **BG** will land outside the target range, then it will take action to take you back in said range.
+Il tuo **target glicemico** è un valore fondamentale e tutti i calcoli di **AAPS** si basano su di esso. È diverso dall'intervallo target in cui di solito vuoi mantenere i valori di glicemia. Il target viene usato nei calcoli di **AAPS**: se **AAPS** prevede che la tua **glicemia** finirà fuori dall'intervallo target, interviene per riportarla in quell'intervallo.
 
 I target possono essere impostati entro questi limiti:
 
@@ -49,17 +49,17 @@ I target possono essere impostati entro questi limiti:
 
 ### Impatto
 
-If the target in your **Profile** is very wide (say, 3 or more mmol/L [50 mg/dL or more] wide), you will often find little **AAPS** action. This is because **BG** level is predicted to be somewhere in that wide range, and thus temporary basal rate are unlikely to be actioned by **AAPS**.
+Se il target nel tuo **Profilo** è molto ampio (diciamo 3 mmol/L o più [50 mg/dL o più]), vedrai spesso poca azione di **AAPS**. Questo perché si prevede che la **glicemia** si trovi da qualche parte in quell'ampio intervallo, quindi è poco probabile che **AAPS** applichi una basale temporanea.
 
 ### Come impostarlo
 
-The **figure below** shows an example of how the target can be set in an **AAPS** profile.
+La **figura qui sotto** mostra un esempio di come impostare il target in un profilo **AAPS**.
 
 ![Target](../images/v4/Profiles/Profile_Target.png)
 
-**BG** targets are set according to your personal preferences and requirements. For example, if you are concerned about hypos at night, you may set your target slightly higher at 117 mg/dL (6.5 mmol/L) from 9 pm - 7am. Se vuoi essere sicuro di avere abbastanza insulina attiva (IOB) la mattina prima del bolo per la colazione, puoi impostare un target più basso di 81 mg/dL (4,5 mmol/L) dalle 7 alle 8.
+I target della **glicemia** si impostano in base alle tue preferenze e alle tue esigenze. Per esempio, se temi le ipoglicemie di notte, puoi impostare il target un po' più alto, a 117 mg/dL (6,5 mmol/L), dalle 21 alle 7. Se vuoi essere sicuro di avere abbastanza insulina attiva (IOB) la mattina prima del bolo per la colazione, puoi impostare un target più basso di 81 mg/dL (4,5 mmol/L) dalle 7 alle 8.
 
-When In [Open Loop](#KeyAapsFeatures-OpenLoop), especially when progressing through [the first objectives](../SettingUpAaps/CompletingTheObjectives.md), using a wide range target can be a good option while you are learning how **AAPS** behaves and adjusting your **Profile**.<br/> When In [Closed Loop](#KeyAapsFeatures-ClosedLoop) (starting at **[Objective 6](#objectives-objective6)**), it is recommended to reduce the range until you have a single target for each time of the day (_Low_ target = _High_ target), to make sure that **AAPS** reacts promptly to **BG** fluctuations.
+Con il [Loop aperto](#KeyAapsFeatures-OpenLoop), soprattutto mentre completi [i primi obiettivi](../SettingUpAaps/CompletingTheObjectives.md), un target con un intervallo ampio può essere una buona scelta mentre impari come si comporta **AAPS** e regoli il tuo **Profilo**.<br/> Con il [Loop chiuso](#KeyAapsFeatures-ClosedLoop) (a partire dall'**[Obiettivo 6](#objectives-objective6)**), ti consigliamo di ridurre l'intervallo fino ad avere un solo target per ogni ora del giorno (target _basso_ = target _alto_), per essere sicuro che **AAPS** reagisca subito alle variazioni della **glicemia**.
 
 (your-aaps-profile-basal-rates)=
 
@@ -69,55 +69,55 @@ When In [Open Loop](#KeyAapsFeatures-OpenLoop), especially when progressing thro
 
 La tua velocità basale di insulina (unità/ora) fornisce l'insulina di fondo, che mantiene stabile la glicemia quando non mangi e non fai attività fisica.
 
-The insulin pump delivers small amounts of rapid acting insulin every few minutes, to keep the liver from releasing too much glucose, and to move glucose into body cells. L'insulina basale di solito è tra il 40 e il 50% della dose totale giornaliera (TDD), a seconda della dieta, e di solito segue un ritmo circadiano, con un picco e una valle del fabbisogno di insulina nelle 24 ore. For more information, chapter 6 of [“Think like a Pancreas”](https://amzn.eu/d/iVU0RGe) by Gary Scheiner is very useful.
+Il micro eroga ogni pochi minuti piccole quantità di insulina rapida, per evitare che il fegato rilasci troppo glucosio e per far entrare il glucosio nelle cellule del corpo. L'insulina basale di solito è tra il 40 e il 50% della dose totale giornaliera (TDD), a seconda della dieta, e di solito segue un ritmo circadiano, con un picco e una valle del fabbisogno di insulina nelle 24 ore. Per saperne di più, è molto utile il capitolo 6 di [“Think like a Pancreas”](https://amzn.eu/d/iVU0RGe) di Gary Scheiner.
 
-Most type 1 diabetes educators (and people with type 1 diabetes!) agree that you should work on getting your basal rates correct, before attempting to optimize your ISF and ICR.
+La maggior parte degli educatori sul diabete di tipo 1 (e delle persone con diabete di tipo 1!) concorda che prima bisogna sistemare le basali, e solo dopo cercare di ottimizzare ISF e ICR.
 
 ### Impatto
 
 Velocità basali corrette ti permettono di svegliarti nell'intervallo target e di saltare i pasti, o di mangiare prima o più tardi nella giornata, senza andare alto o basso.
 
-Too high basal rate can lead to low BGs. E viceversa.
+Una basale troppo alta può causare glicemie basse. E viceversa.
 
-**AAPS** ‘baselines’ against the default basal rate. If basal rate is too high, a ‘zero temp’ will count as a bigger negative IOB than it should. This will lead to **AAPS** giving more subsequent corrections than it should to bring IOB ultimately to zero.
+**AAPS** usa come riferimento la basale predefinita. Se la basale è troppo alta, una "temp zero" conta come un IOB negativo più grande di quello reale. Questo porta **AAPS** a dare in seguito più correzioni del necessario, per riportare alla fine l'IOB a zero.
 
-So, a basal rate too high will create low **BGs** both with the default rate, but also some hours hence as **AAPS** corrects to target.
+Quindi una basale troppo alta crea **glicemie** basse sia con la basale predefinita, sia dopo alcune ore, quando **AAPS** corregge verso il target.
 
-Conversely, a basal rate too low can lead to high BGs, and a failure to bring levels down to target.
+Al contrario, una basale troppo bassa può portare a glicemie alte e all'incapacità di riportare i valori al target.
 
 ### Come impostarlo
 
-The **figure below** shows an example of how the basal rates can be set in an **AAPS** profile.
+La **figura qui sotto** mostra un esempio di come impostare le velocità basali in un profilo **AAPS**.
 
 ![Velocità basali](../images/v4/Profiles/Profile_BasalRates.png)
 
-Setting your basal rates right is done by trial and error, and should be done in consultation with your diabetes team.
+Impostare bene le basali si fa per tentativi ed errori, e va fatto insieme al tuo team diabetologico.
 
-There are basal testing methods which usually entails observing your basal rates and insulin needs during an <u>intermittent</u> fasting over a 24-hour period. Although you need to test your basal rates for the whole day, it is not recommended to fast during 24h straight. Questo perché il corpo attiva dei meccanismi, come gli ormoni, per compensare. A recommended way is to fast over 3 different days for a period of 8 hours.
+Esistono metodi per testare le basali, che di solito prevedono di osservare le basali e il fabbisogno di insulina durante un digiuno <u>intermittente</u> di 24 ore. Anche se devi testare le basali per tutta la giornata, non è consigliato digiunare per 24 ore di fila. Questo perché il corpo attiva dei meccanismi, come gli ormoni, per compensare. Un metodo consigliato è digiunare per 8 ore in 3 giorni diversi.
 
-The recommended method is to suspend the loop (for safety you can set AAPS to [**LGS**](#KeyAapsFeatures-LGS) to avoid lows, as done for achieving [objective 6](#objectives-objective6)), which will revert to your default background basal rate. Observe how your **BG** changes: if it is dropping, basal rate is too high. And vice versa.<br/> An alternative method (may be more tricky) is to keep the loop running, and seeing how **IOB** changes. If **IOB** is negative, your basal rate is too high. E viceversa. Beware that this method relies on **ISF** to correct **BG**, and thus depends on other variables to be set reasonably well for it to be successful.<br/> Another way of adjusting your basal rates is to watch the loop action during the night, when all COB have decayed. This method is particularly useful for children, when fasting is difficult or insulin needs change often. [Dr Saleh Adi from Tidepool](https://www.youtube.com/watch?v=-fpWnGRhLSo) provides useful ways on how to analyze overnight BG lines in order to optimize your basal rates.
+Il metodo consigliato è sospendere il loop (per sicurezza puoi impostare AAPS su [**LGS**](#KeyAapsFeatures-LGS) per evitare le ipoglicemie, come per raggiungere l'[obiettivo 6](#objectives-objective6)); così si torna alla tua basale di fondo predefinita. Osserva come cambia la tua **glicemia**: se scende, la basale è troppo alta. E viceversa.<br/> Un metodo alternativo (forse più difficile) è lasciare attivo il loop e vedere come cambia l'**IOB**. Se l'**IOB** è negativo, la basale è troppo alta. E viceversa. Attenzione: questo metodo si basa sull'**ISF** per correggere la **glicemia**, quindi funziona solo se anche gli altri valori sono impostati abbastanza bene.<br/> Un altro modo per regolare le basali è osservare l'azione del loop durante la notte, quando tutti i CHO attivi sono esauriti. Questo metodo è particolarmente utile per i bambini, quando è difficile digiunare o il fabbisogno di insulina cambia spesso. [Il dott. Saleh Adi di Tidepool](https://www.youtube.com/watch?v=-fpWnGRhLSo) spiega come analizzare le curve notturne della glicemia per ottimizzare le basali.
 
-See [here](../GettingHelp/ProfileTuning.md) how to tweak your basal profile, analyzing patterns in closed loop.
+[Qui](../GettingHelp/ProfileTuning.md) trovi come modificare il profilo basale, analizzando gli andamenti con il loop chiuso.
 
-When taking action on the result of your basal testing, changes in the **Profile** should be done 1 to 2 hours (depends on your insulin type) before the rise/drop. Repeat the test as necessary until you are comfortable with your **basal rates** settings.
+Quando agisci in base al risultato del test delle basali, le modifiche al **Profilo** vanno fatte 1 o 2 ore (a seconda del tipo di insulina) prima dell'aumento o del calo. Ripeti il test quanto serve, finché non sei sicuro delle tue impostazioni delle **velocità basali**.
 
 (your-aaps-profile-basal-not-compatible)=
-#### Message: "Basal rate is not compatible with the current pump"
+#### Messaggio: "La basale non è compatibile con il micro attuale"
 
-Each pump has limits: a lowest and a highest basal rate it can deliver and, for some pumps (for example Dana, Accu-Chek Combo, Medtronic and Diaconn G8), basal rates that can only change on the full hour. **AAPS** controlla il tuo profilo rispetto al micro che usi, **dopo** aver applicato la percentuale che scegli.
+Ogni micro ha dei limiti: una basale minima e una massima che può erogare e, per alcuni micro (per esempio Dana, Accu-Chek Combo, Medtronic e Diaconn G8), basali che possono cambiare solo a ora piena. **AAPS** controlla il tuo profilo rispetto al micro che usi, **dopo** aver applicato la percentuale che scegli.
 
-If a basal rate is outside these limits, the **Activate** screen shows this message and the **Activate** button stays grey:
+Se una basale è fuori da questi limiti, la schermata **Attiva** mostra questo messaggio e il pulsante **Attiva** resta grigio:
 
-![Activate screen with the message "Basal rate is not compatible with the current pump"](../images/v4/Profiles/profile_activate_pump_incompatible.png)
+![Schermata Attiva con il messaggio "La basale non è compatibile con il micro attuale"](../images/v4/Profiles/profile_activate_pump_incompatible.png)
 
-For example, with a basal rate of 0.10 U/h in the night and a profile percentage of 35 %, **AAPS** would have to deliver 0.035 U/h. Questo è meno di quanto può erogare un micro Dana (0,04 U/h).
+Per esempio, con una basale di 0,10 U/h di notte e una percentuale del profilo del 35 %, **AAPS** dovrebbe erogare 0,035 U/h. Questo è meno di quanto può erogare un micro Dana (0,04 U/h).
 
 Per risolvere, puoi:
 
-* choose another percentage: a **higher** one if a basal rate becomes too low, a **lower** one if a basal rate becomes too high, or
-* [edit the profile](#your-aaps-profile-create-and-edit-profiles) and change the basal rate.
+* scegliere un'altra percentuale: una **più alta** se una basale diventa troppo bassa, una **più bassa** se una basale diventa troppo alta, oppure
+* [modificare il profilo](#your-aaps-profile-create-and-edit-profiles) e cambiare la basale.
 
-The profile editor only lets you start basal rates on a full hour. A basal rate starting at e.g. 06:30 can only come from an older profile, for example after you change to a pump that does not support it.
+L'editor del profilo ti permette di far iniziare le basali solo a ora piena. Una basale che inizia, per esempio, alle 06:30 può venire solo da un profilo più vecchio, per esempio dopo il passaggio a un micro che non la supporta.
 
 (your-aaps-profile-insulin-sensitivity-factor)=
 
@@ -127,33 +127,33 @@ The profile editor only lets you start basal rates on a full hour. A basal rate 
 
 Il fattore di sensibilità insulinica (a volte chiamato fattore di correzione) indica di quanto scende la glicemia con 1 unità di insulina.
 
-**In mg/dL units:** If you have an **ISF** of 40, each unit of insulin will reduce your blood glucose by approx. 40 mg/dL (for example, your blood glucose will fall from 140 mg/dL to 100 mg/dL).
+**In mg/dL:** Se hai un **ISF** di 40, ogni unità di insulina abbassa la glicemia di circa 40 mg/dL (per esempio, la glicemia scende da 140 mg/dL a 100 mg/dL).
 
-**In mmol/L units:** If you have an **ISF** of 1.5, each unit of insulin will reduce your blood glucose by approx. 1.5 mmol/L (for example from 8 mmol/L to 6.5 mmol/L).
+**In mmol/L:** Se hai un **ISF** di 1,5, ogni unità di insulina abbassa la glicemia di circa 1,5 mmol/L (per esempio da 8 mmol/L a 6,5 mmol/L).
 
-From these examples you can see that the _smaller_ the **ISF** value, the less sensitive you are to insulin. So if you reduce your ISF from 40 to 35 (mg/dL) or 1.5 to 1.3 (mmol/L), this is often called strengthening your **ISF**. Conversely, increasing the **ISF** value from 40 to 45 (mg/dL) or 1.5 to 1.8 (mmol/L) is weakening your **ISF**.
+Da questi esempi vedi che più l'**ISF** è _piccolo_, meno sei sensibile all'insulina. Quindi se riduci l'ISF da 40 a 35 (mg/dL) o da 1,5 a 1,3 (mmol/L), si dice spesso che rafforzi il tuo **ISF**. Al contrario, aumentare il valore dell'**ISF** da 40 a 45 (mg/dL) o da 1,5 a 1,8 (mmol/L) significa indebolire il tuo **ISF**.
 
 ### Impatto
 
-Un **ISF più basso / più forte** (ad es. 40 invece di 50) significa che l'insulina abbassa la tua **glicemia** di meno per unità. Questo porta a una correzione più aggressiva / più forte da parte del loop, con **più insulina**. If your **ISF** is too strong (small value), this can lead to low **BG**.
+Un **ISF più basso / più forte** (ad es. 40 invece di 50) significa che l'insulina abbassa la tua **glicemia** di meno per unità. Questo porta a una correzione più aggressiva / più forte da parte del loop, con **più insulina**. Se il tuo **ISF** è troppo forte (valore piccolo), può causare una **glicemia** bassa.
 
-Un **ISF più alto / più debole** (ad es. 45 invece di 35) significa che l'insulina abbassa la tua **glicemia** di più per unità. Questo porta a una correzione meno aggressiva / più debole da parte del loop, con **meno insulina**. If your **ISF** is too weak (large value), this can lead to high **BG**.
+Un **ISF più alto / più debole** (ad es. 45 invece di 35) significa che l'insulina abbassa la tua **glicemia** di più per unità. Questo porta a una correzione meno aggressiva / più debole da parte del loop, con **meno insulina**. Se il tuo **ISF** è troppo debole (valore grande), può causare una **glicemia** alta.
 
 **Esempio:**
 * La **glicemia** è 190 mg/dL (10,5 mmol/L) e il target è 100 mg/dL (5,6 mmol/L).
-* So, you want a correction of `190 - 100 = 90 mg/dL` or `10.5 - 5.6 = 4.9 mmol/L`
+* Quindi vuoi una correzione di `190 - 100 = 90 mg/dL` oppure `10.5 - 5.6 = 4.9 mmol/L`
 * Se `ISF = 30` -> `90 / 30 = 3` oppure `ISF = 1.63` -> `4.9 / 1.63 = 3`: 3 unità di insulina
 * Se `ISF = 45` -> `90 / 45 = 2` oppure `ISF = 2.45` -> `4.9 / 2.45 = 2`: 2 unità di insulina
 
-An **ISF** that is too low (and therefore more aggressive, not uncommon) can result in ‘over corrections’, because **AAPS** calculates that the user needs more insulin to correct a high **BG** than actually required. This can lead to ‘roller coaster’ BG levels (esp. when fasting), as shown on the image below. In this circumstance, the **ISF** value should be increased in order to make **AAPS** less aggressive. This will ensure **AAPS** delivers smaller correction doses, and avoid over-correcting a high **BG** resulting in a low **BG**.
+Un **ISF** troppo basso (e quindi più aggressivo, non è raro) può causare "correzioni eccessive", perché **AAPS** calcola che serva più insulina del necessario per correggere una **glicemia** alta. Questo può portare a glicemie "sulle montagne russe" (soprattutto a digiuno), come mostra l'immagine qui sotto. In questo caso devi aumentare il valore dell'**ISF**, per rendere **AAPS** meno aggressivo. Così **AAPS** eroga correzioni più piccole ed evita di correggere troppo una **glicemia** alta, finendo con una **glicemia** bassa.
 
 ![ISF troppo basso](../images/v4/Profiles/isf.jpg)
 
-Conversely, an **ISF** set too high can result in under-corrections, meaning your **BG** remains above target – particularly noticeable overnight.
+Al contrario, un **ISF** troppo alto può causare correzioni insufficienti: la **glicemia** resta sopra il target, soprattutto di notte.
 
 ### Come impostarlo
 
-See the **figure below** for an example of how ISF values could be set in an **AAPS** profile.
+Guarda la **figura qui sotto** per un esempio di come impostare i valori di ISF in un profilo **AAPS**.
 
 ![ISF del profilo](../images/v4/Profiles/Profile_ISF.png)
 
@@ -163,11 +163,11 @@ Un punto di partenza semplice per stabilire l'ISF di giorno è calcolarlo dalla 
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |                                                                                                                                                                                                                      |
 
-Assuming your basal levels are correct, you can test this by suspending the loop, checking **IOB** is zero, and taking a few glucose tablets to get to a stable ‘high’ level.
+Se le tue basali sono corrette, puoi fare questa prova sospendendo il loop, controllando che l'**IOB** sia zero e prendendo qualche zolletta di zucchero per arrivare a un livello "alto" stabile.
 
-Then take an estimated amount of insulin (as per current 1/ISF) to get to your target BG.
+Poi prendi una quantità stimata di insulina (secondo l'attuale 1/ISF) per arrivare alla glicemia target.
 
-Be careful as this is quite often set too low. Too low means 1 U will drop BG faster than expected.
+Fai attenzione, perché spesso viene impostato troppo basso. Troppo basso significa che 1 U farà scendere la glicemia più in fretta del previsto.
 
 (your-aaps-profile-insulin-to-carbs-ratio)=
 
@@ -175,49 +175,49 @@ Be careful as this is quite often set too low. Too low means 1 U will drop BG fa
 
 ### Descrizione
 
-The **ICR** is a measure of how many grams of carbohydrate are covered by one unit of insulin.
+L'**ICR** indica quanti grammi di carboidrati copre una unità di insulina.
 
-Some people also use **I:C** as an abbreviation instead of **ICR**, or talk about carb ratio : **CR**.
+Alcune persone usano anche **I:C** al posto di **ICR**, oppure parlano di rapporto carboidrati: **CR**.
 
 Per esempio, un rapporto insulina-carboidrati di 1 a 10 (1:10) significa che prendi 1 U di insulina ogni 10 grammi di carboidrati mangiati. Un pasto di 25 g di carboidrati richiederebbe 2,5 U di insulina.
 
 Se il tuo **ICR** è più debole (valore più alto), per esempio 1:20, ti servirebbero solo 0,5 U di insulina per coprire 10 g di carboidrati. Un pasto di 25 g di carboidrati richiederebbe 25/20 = 1,25 U di insulina.
 
-It is common to have different **ICR** at different times of day due to hormone levels and physical activity. Many people find they have their lowest/strongest **ICR** around breakfast time because they tend to be more insulin resistant. So, for example, one adult user's **ICR** could be 1:8 for breakfast, 1:10 for lunch and 1:10 for dinner, but these patterns are not universal, and some people are more insulin resistant at dinner time, and require a stronger/smaller **ICR** then.
+È normale avere **ICR** diversi in momenti diversi della giornata, a causa degli ormoni e dell'attività fisica. Molte persone hanno l'**ICR** più basso/forte intorno alla colazione, perché tendono a essere più insulino-resistenti. Quindi, per esempio, l'**ICR** di un adulto potrebbe essere 1:8 a colazione, 1:10 a pranzo e 1:10 a cena, ma questi andamenti non valgono per tutti: alcune persone sono più insulino-resistenti all'ora di cena e allora hanno bisogno di un **ICR** più forte/piccolo.
 
 > **NOTA:**
 > 
-> In some European countries bread units were used for determination of how much insulin is needed for food. At the beginning 1 bread unit equal to 12g of carbs, later some changed to 10g of carbs.
+> In alcuni paesi europei si usavano le unità di pane per stabilire quanta insulina serve per il cibo. All'inizio 1 unità di pane equivaleva a 12 g di carboidrati, poi alcuni sono passati a 10 g di carboidrati.
 > 
-> In questo modello la quantità di carboidrati era fissa e la quantità di insulina era variabile. ("How much insulin is needed to cover one bread unit?")
+> In questo modello la quantità di carboidrati era fissa e la quantità di insulina era variabile. ("Quanta insulina serve per coprire una unità di pane?")
 > 
-> Con l'**ICR** la quantità di insulina è fissa e la quantità di carboidrati è variabile. ("How many g of carbs can be covered by one unit of insulin?")
+> Con l'**ICR** la quantità di insulina è fissa e la quantità di carboidrati è variabile. ("Quanti g di carboidrati copre una unità di insulina?")
 > 
 > Esempio:
 > 
-> Bread unit factor (BU = 12g carbs): 2,4 U/BU -> You need 2,4 units of insulin when you eat one bread unit.
+> Fattore unità di pane (UP = 12 g di carboidrati): 2,4 U/UP -> Ti servono 2,4 unità di insulina quando mangi una unità di pane.
 > 
-> Corresponding **ICR**: 12g / 2,4 U = 5,0 g/U -> 5,0g carbs can be covered with one unit of insulin.
+> **ICR** corrispondente: 12 g / 2,4 U = 5,0 g/U -> 5,0 g di carboidrati possono essere coperti con una unità di insulina.
 > 
-> BU factor 2,4 U / 12g   ===>   IC = 12g / 2,4 U = 5,0 g/U
+> Fattore UP 2,4 U / 12 g   ===>   IC = 12 g / 2,4 U = 5,0 g/U
 > 
 > Le tabelle di conversione si trovano online, ad es. [qui](https://www.mylife-diabetescare.com/files/media/03_Documents/11_Software/FAS/SOF_FAS_App_KI-Verha%CC%88ltnis_MSTR-DE-AT-CH.pdf).
 
 ### Impatto
 
-Un **ICR più basso / più forte** significa meno cibo per unità, cioè ricevi più insulina per una quantità fissa di carboidrati. Can also be called ‘more aggressive’. If your IC is too strong, you are getting too much insulin, this can lead to low **BGs**.
+Un **ICR più basso / più forte** significa meno cibo per unità, cioè ricevi più insulina per una quantità fissa di carboidrati. Si può dire anche "più aggressivo". Se il tuo IC è troppo forte, ricevi troppa insulina e questo può causare **glicemie** basse.
 
-Un **ICR più alto / più debole** = più cibo per unità, cioè ricevi meno insulina per una quantità fissa di carboidrati. Can also be called ‘less aggressive’. If your IC is too weak, you are getting less insulin than you need, this can lead to high **BGs**.
+Un **ICR più alto / più debole** = più cibo per unità, cioè ricevi meno insulina per una quantità fissa di carboidrati. Si può dire anche "meno aggressivo". Se il tuo IC è troppo debole, ricevi meno insulina di quella che ti serve e questo può causare **glicemie** alte.
 
 ### Come impostarlo
 
-The **figure below** shows an example of a user's **ICR** and how it can be set in an **AAPS Profile**. When entering these values, we enter the final part of the ratio, so an insulin-to-carb ratio of 1:3.5 is entered simply as “3.5”.
+La **figura qui sotto** mostra un esempio di **ICR** di un utente e di come impostarlo in un **Profilo AAPS**. Quando inserisci questi valori, inserisci solo la seconda parte del rapporto: un rapporto insulina-carboidrati di 1:3,5 si inserisce semplicemente come "3,5".
 
 ![ICR del profilo](../images/v4/Profiles/Profile_ICR.png)
 
-If after a meal has been digested and the **IOB** has returned to zero, your **BG** remains higher than before food, chances are your **ICR** is too weak (_i.e._ the number is too high and should be gradually lowered). Conversely, if your **BG** is lower than before food, **ICR** is too strong (_i.e._ the number is too small and should be gradually increased).
+Se, dopo che il pasto è stato digerito e l'**IOB** è tornato a zero, la tua **glicemia** resta più alta di prima del pasto, probabilmente il tuo **ICR** è troppo debole (_cioè_ il numero è troppo alto e va abbassato gradualmente). Al contrario, se la tua **glicemia** è più bassa di prima del pasto, l'**ICR** è troppo forte (_cioè_ il numero è troppo piccolo e va alzato gradualmente).
 
-Assuming your basal rates are correct, you can test by checking if **IOB** is zero and that you are in-range, eating exactly known carbs, and take an estimated amount of insulin based on current insulin to carb ratio. Best is to eat food you normally eat at that time of day and count its carbs precisely.
+Se le tue basali sono corrette, puoi fare una prova: controlla che l'**IOB** sia zero e che tu sia nell'intervallo target, mangia carboidrati esattamente noti e prendi una quantità stimata di insulina in base al rapporto insulina-carboidrati attuale. La cosa migliore è mangiare il cibo che mangi di solito a quell'ora del giorno e contare con precisione i suoi carboidrati.
 
 ## Domande frequenti sul profilo
 
@@ -228,34 +228,34 @@ Assuming your basal rates are correct, you can test by checking if **IOB** is ze
 
 ### Perché è importante avere il profilo giusto
 
-**Why should I try to get my profile settings right? Can’t the loop just take care of it?**
+**Perché dovrei cercare di impostare bene il mio profilo? Non può pensarci il loop da solo?**
 
-A hybrid closed loop _can_ attempt to make insulin delivery adjustments to minimize poor glycemic control that results from having incorrect **Profile** values. Può farlo, per esempio, sospendendo l'erogazione di insulina se stai per andare in ipoglicemia. However, you can achieve much better glycemic control if your **Profile** settings are already as close as possible to what your body needs. This is one of the reasons that **AAPS** uses staged objectives to move from open loop pumping towards hybrid closed loop. In addition, there will be times when you need to open the loop (sensor warmups, sensor failure _etc._), sometimes in the middle of the night, and you will want to have your settings right for these situations.
+Un loop chiuso ibrido _può_ provare a correggere l'erogazione di insulina per ridurre il cattivo controllo glicemico causato da valori sbagliati nel **Profilo**. Può farlo, per esempio, sospendendo l'erogazione di insulina se stai per andare in ipoglicemia. Tuttavia puoi ottenere un controllo glicemico molto migliore se le impostazioni del tuo **Profilo** sono già il più vicino possibile a ciò che serve al tuo corpo. Questo è uno dei motivi per cui **AAPS** usa obiettivi a tappe per passare dal loop aperto al loop chiuso ibrido. Inoltre ci saranno momenti in cui dovrai aprire il loop (avvio del sensore, guasto del sensore _ecc._), a volte nel mezzo della notte, e vorrai avere le impostazioni giuste anche per queste situazioni.
 
-If you are starting with **AAPS** after using a different open or closed-loop pumping system, you will already have a reasonable idea of what values to use for basal rates (**BR**), insulin sensitivity factors (**ISF**) and insulin-to-carb ratios (**ICR**).
+Se inizi con **AAPS** dopo aver usato un altro sistema di micro, aperto o a loop chiuso, hai già un'idea ragionevole dei valori da usare per le basali (**BR**), i fattori di sensibilità insulinica (**ISF**) e i rapporti insulina-carboidrati (**ICR**).
 
-If you are moving from injections (MDI) to **AAPS**, then it is a good idea to read up on how to make the transfer from MDI to pump first, and plan and make the move carefully in consultation with your diabetes team. ["Pumping insulin"](https://amzn.eu/d/iaCsFa2) di John Walsh e Ruth Roberts e [“Think like a Pancreas”](https://amzn.eu/d/iVU0RGe) di Gary Scheiner sono molto utili.
+Se passi dalle iniezioni (MDI) ad **AAPS**, è una buona idea informarti prima su come passare dalle iniezioni al micro, e pianificare e fare il passaggio con attenzione, d'accordo con il tuo team diabetologico. ["Pumping insulin"](https://amzn.eu/d/iaCsFa2) di John Walsh e Ruth Roberts e [“Think like a Pancreas”](https://amzn.eu/d/iVU0RGe) di Gary Scheiner sono molto utili.
 
-### What causes high postprandial peaks in closed loop?
-First of all, check your basal rate and make a no-carb basal rate test. If it is correct and your **BG** is falling to reach your target after carbs are fully absorbed, try to set an 'eating soon' temp target in **AAPS** some time before the meal or think about an appropriate pre-bolus time with your endocrinologist. <br/> If your **BG** is too high after the meal and still too high after carbs are fully absorbed, consider decreasing your **ICR** with your endocrinologist. If your **BG** is too high while **COB** and too low after carbs are fully absorbed, think about increasing your **ICR** and an appropriate pre-bolus time with your endocrinologist.
+### Cosa causa i picchi alti dopo i pasti con il loop chiuso?
+Prima di tutto controlla la tua basale e fai un test della basale senza carboidrati. Se è corretto e la tua **glicemia** scende sotto il target dopo che i carboidrati sono stati assorbiti del tutto, prova a impostare in **AAPS** un Target Temporaneo "pasto in arrivo" un po' prima del pasto, oppure pensa a un tempo di pre-bolo adatto insieme al tuo diabetologo. <br/> Se la tua **glicemia** è troppo alta dopo il pasto ed è ancora troppo alta quando i carboidrati sono stati assorbiti del tutto, valuta con il tuo diabetologo di abbassare l'**ICR**. Se la tua **glicemia** è troppo alta con **CHO attivi** e troppo bassa quando i carboidrati sono stati assorbiti del tutto, pensa con il tuo diabetologo ad alzare l'**ICR** e a un tempo di pre-bolo adatto.
 
-### I'm stuck high and the loop does not bring me down
+### Sono bloccato in alto e il loop non mi fa scendere
 I possibili motivi per cui **AAPS** non dà abbastanza insulina sono:
-* **ISF** is not strong enough
-* Basal rate might not be strong enough
-* A security setting might kick in, such as **maxIOB**. Or **SMB** is disabled at this time, depending on your settings.
-* Automation has been set up and has overridden **AAPS**.
+* l'**ISF** non è abbastanza forte
+* La basale potrebbe non essere abbastanza forte
+* Potrebbe intervenire un'impostazione di sicurezza, come **maxIOB**. Oppure **SMB** è disattivato in questo momento, a seconda delle tue impostazioni.
+* È stata creata un'Automazione che ha preso il posto di **AAPS**.
 
-See also [Tweaking the AAPS Profile](../GettingHelp/ProfileTuning.md).
+Vedi anche [Mettere a punto il Profilo di AAPS](../GettingHelp/ProfileTuning.md).
 
-### I have negative IOB, is this an issue ?
-Negative **IOB** means the amount of absolute insulin (basal + bolus) in your body is less than the basal. It will cause **AAPS** to send more insulin as soon as the **BG** starts to rise, because it considers that insulin is missing, which can result in low **BG** later.
+### Ho un IOB negativo: è un problema?
+**IOB** negativo significa che la quantità di insulina assoluta (basale + bolo) nel tuo corpo è inferiore alla basale. Fa sì che **AAPS** invii più insulina appena la **glicemia** inizia a salire, perché considera che manchi insulina; questo può causare una **glicemia** bassa più tardi.
 
-Here are some reasons why you may have negative IOB, and what action to take:
-* a too strong basal: tweak your **Profile**
-* too much bolus at the previous meal: tweak your **Profile** or check if you are bolusing at the right time.
-* DIA set too short on your insulin type, resulting in insulin stacking: tweak it in [Manage → Insulin settings](#Config-Builder-insulin-dia)
-* physical activity: next time, consider using a lower [Profile percentage](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) during activity to account for increased sensitivity.
+Ecco alcuni motivi per cui potresti avere un IOB negativo e cosa fare:
+* una basale troppo forte: modifica il tuo **Profilo**
+* troppo bolo al pasto precedente: modifica il tuo **Profilo** o controlla se fai il bolo al momento giusto.
+* DIA troppo breve per il tuo tipo di insulina, con accumulo di insulina: modificalo in [Gestisci → Impostazioni insulina](#Config-Builder-insulin-dia)
+* attività fisica: la prossima volta pensa di usare una [Percentuale del profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) più bassa durante l'attività, per tenere conto dell'aumento di sensibilità.
 
 ## Gestire i tuoi profili
 
@@ -266,9 +266,9 @@ Here are some reasons why you may have negative IOB, and what action to take:
 (your-aaps-profile-create-and-edit-profiles)=
 ### Creare e modificare i profili
 
-In **AAPS** v4 your profiles live on the **Manage** screen (bottom navigation) → **Profile**, shown as a swipeable card carousel with an action bar (**➕ Add**, **✏️ Edit**, **⧉ Clone**, **🗑️ Delete**, **▶ Activate**). Per gestire e attivare un profilo, vedi [Gestire e attivare i profili](#ProfileSwitch-manage-v4). Coming from **AAPS** v3, where profiles had their own tab? Vedi [Cosa è cambiato in AAPS v4](#v4changes-manage).
+In **AAPS** v4 i tuoi profili si trovano nella schermata **Gestisci** (navigazione in basso) → **Profilo**, mostrati come un carosello di schede da scorrere con una barra delle azioni (**➕ Aggiungi**, **✏️ Modifica**, **⧉ Clona**, **🗑️ Cancella**, **▶ Attiva**). Per gestire e attivare un profilo, vedi [Gestire e attivare i profili](#ProfileSwitch-manage-v4). Vieni da **AAPS** v3, dove i profili avevano una loro scheda? Vedi [Cosa è cambiato in AAPS v4](#v4changes-manage).
 
-Toccando **✏️ Modifica** si apre l'editor. Set the profile **name** and **units**, then fill in the four schedules using the tabs:
+Toccando **✏️ Modifica** si apre l'editor. Imposta il **nome** e le **unità** del profilo, poi compila i quattro programmi usando le schede:
 
 - **IC** — rapporto insulina-carboidrati (g/U)
 - **ISF** — fattore di sensibilità insulinica
@@ -277,9 +277,9 @@ Toccando **✏️ Modifica** si apre l'editor. Set the profile **name** and **un
 
 ![L'editor del profilo — schede IC / ISF / BAS / TARG](../images/setup-wizard/Wizard-Profile-IC.png)
 
-Each schedule is a list of **time blocks**: add a block, set its start time and value, then **Save**.
+Ogni programma è un elenco di **fasce orarie**: aggiungi una fascia, imposta l'ora di inizio e il valore, poi tocca **Salva**.
 
-If you make any changes to your **Profile**, make sure you are editing the correct **Profile**: the card of the profile in use is marked **ACTIVE**, but the card selected on screen may be another one.
+Se modifichi il tuo **Profilo**, assicurati di modificare il **Profilo** giusto: la scheda del profilo in uso è contrassegnata **ATTIVO**, ma la scheda selezionata sullo schermo potrebbe essere un'altra.
 
 (your-aaps-profile-profile-from-scratch-for-a-kid)=
 ### Creare da zero un profilo per un bambino
@@ -288,68 +288,68 @@ L'[Assistente profilo](#aaps-screens-profile-helper) (menu ☰ → **Assistente 
 
 **Nota importante:**
 
-**L'Assistente profilo serve ad aiutarti a trovare il profilo iniziale per tuo figlio. Even though it is based on data sets of two different hospitals always discuss with your medical team before using a new profile!**
+**L'Assistente profilo serve ad aiutarti a trovare il profilo iniziale per tuo figlio. Anche se si basa su set di dati di due ospedali diversi, parla sempre con il tuo team medico prima di usare un nuovo profilo!**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years.
+L'Assistente profilo offre set di dati di due ospedali diversi per bambini, per trovare il profilo iniziale per tuo figlio fino a 18 anni.
 
 ![Assistente profilo bambini 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
 1. Assicurati di essere nella scheda **Profilo 1**.
-2. In **Profile type**, make sure you have "Default profile" selected.
-3. Adjust Default profile (based on hospital data set) by entering kids age and either TDD Total **or** weight.
+2. In **Tipo profilo** assicurati di aver selezionato "Profilo predefinito".
+3. Regola il Profilo predefinito (basato sul set di dati di un ospedale) inserendo l'età del bambino e il TDD totale **oppure** il peso.
 4. Passa alla scheda **Profilo 2**.
 5. Premi **Tipo profilo** e seleziona "Profilo DPV predefinito".
-6. Adjust DPV Default profile (based on another hospital data set) by entering kids age, TDD Total and percentage of basal. Note that the DPV data set provides **basal rates** only, so IC and ISF are shown as zero for this profile.
-7. Apri la scheda **Confronto**. Comparison of the two adjusted profiles will be displayed (see screenshot below).
-8. If you want to start tweaking your profile based on one of these suggestions, use the **Clone** button at the bottom of the comparison.
+6. Regola il Profilo DPV predefinito (basato sul set di dati di un altro ospedale) inserendo l'età del bambino, il TDD totale e la percentuale di basale. Nota: il set di dati DPV fornisce solo le **velocità basali**, quindi IC e ISF risultano zero per questo profilo.
+7. Apri la scheda **Confronto**. Viene mostrato il confronto dei due profili regolati (vedi lo screenshot qui sotto).
+8. Se vuoi iniziare a modificare il tuo profilo partendo da uno di questi suggerimenti, usa il pulsante **Clona** in fondo al confronto.
 
 ![Assistente profilo bambini 2](../images/v4/Profiles/ProfileHelperKids2.png)
 
 ### Cambiare profilo
 
-See [Profile switch & Profile Percentage](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+Vedi [Cambio profilo e Percentuale del profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
 
 (your-aaps-profile-clone-profile-switch)=
-### Clone a Profile switch to a new Profile
+### Clonare un Cambio profilo in un nuovo Profilo
 
 ![Cambio profilo](../images/Maintenance/TreatmentsView4.png)
 
-La [Cronologia trattamenti](#aaps-screens-treatments) mostra tutti i **Cambi profilo** passati. Nella scheda **Cambio profilo** puoi usare un **Cambio profilo** passato come base per creare un nuovo **Profilo**. In this case, timeshift and percentage will be applied to the new local profile. Use the **Clone** button shown on line **2**.
+La [Cronologia trattamenti](#aaps-screens-treatments) mostra tutti i **Cambi profilo** passati. Nella scheda **Cambio profilo** puoi usare un **Cambio profilo** passato come base per creare un nuovo **Profilo**. In questo caso, lo spostamento orario e la percentuale vengono applicati al nuovo profilo locale. Usa il pulsante **Clona** che si trova sulla riga **2**.
 
-You can now go to the [Profile screen](#your-aaps-profile-create-and-edit-profiles) (**Manage → Profile**) to edit the newly created Profile.
+Ora puoi andare alla [schermata Profilo](#your-aaps-profile-create-and-edit-profiles) (**Gestisci → Profilo**) per modificare il Profilo appena creato.
 
 (YourAapsProfile_Profile-backup)=
 ### Backup del profilo
 
-Being a core setting of your looping system, your **Profiles** are highly sensitive and something you really don't want to lose.
+Essendo un'impostazione fondamentale del tuo sistema di loop, i tuoi **Profili** sono molto sensibili e non vuoi assolutamente perderli.
 
 * I tuoi **Profili** sono salvati nel database di **AAPS**.
-* When **NSClientV3** is set up (see [Synchronization](#SetupWizard-synchronization-with-the-reporting-server-and-more)), your **Profiles** are also uploaded to Nightscout automatically.
+* Quando **NSClientV3** è configurato (vedi [Sincronizzazione](#SetupWizard-synchronization-with-the-reporting-server-and-more)), anche i tuoi **Profili** vengono caricati automaticamente su Nightscout.
 * Fanno anche parte delle [impostazioni esportate](../Maintenance/ExportImportSettings.md). Quindi assicurati di avere un backup in un posto sicuro.
 
 ### Modificare i profili da Nightscout
 
-If enabled, **Profile** changes made directly in Nightscout can be received in **AAPS**. The setting is called "**Receive profile store from NS**" and is part of the **Nightscout data acceptance** options (accepting data from Nightscout is turned off by default, see the [Client control step of the Setup Wizard](../SettingUpAaps/SetupWizard.md)); you can find it quickly with the **search bar** on the main screen. While client control is on, the setting is hidden and **AAPS** takes no profile changes from Nightscout ([hardened mode](#client-master-control-hardened-mode)); edit the profile on a paired client instead, or load it once with **Full sync**.
+Se è attivo, le modifiche al **Profilo** fatte direttamente in Nightscout possono essere ricevute in **AAPS**. L'impostazione si chiama "**Ricevi il profilo da NS**" e fa parte delle opzioni di **Accettazione dati Nightscout** (l'accettazione dei dati da Nightscout è disattivata per impostazione predefinita, vedi il [passo Controllo client della Configurazione guidata](../SettingUpAaps/SetupWizard.md)); la trovi subito con la **barra di ricerca** nella schermata principale. Se il controllo client è attivo, l'impostazione è nascosta e **AAPS** non prende nessuna modifica al profilo da Nightscout ([modalità protetta](#client-master-control-hardened-mode)); modifica invece il profilo su un client accoppiato, oppure caricalo una volta con **Sincronizzazione completa**.
 
-This can be helpful when about to make major changes to a more extensive **Profile**. They can be entered more easily via the web interface, _e.g._ to manually copy data from a spreadsheet.
+Può essere utile prima di fare grandi modifiche a un **Profilo** più esteso. Possono essere inseriti più facilmente tramite l'interfaccia web, _ad es._ per copiare a mano i dati da un foglio di calcolo.
 
-Per farlo, però, è importante clonare l'intero **record del database**, che contiene diversi profili, nell'editor di Nightscout (freccia blu nello screenshot qui sotto). The new database records then carries the current date. Dopo il salvataggio, il **Profilo** modificato/nuovo può essere attivato in **AAPS** con un normale [Cambio profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+Per farlo, però, è importante clonare l'intero **record del database**, che contiene diversi profili, nell'editor di Nightscout (freccia blu nello screenshot qui sotto). Il nuovo record del database avrà quindi la data attuale. Dopo il salvataggio, il **Profilo** modificato/nuovo può essere attivato in **AAPS** con un normale [Cambio profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
 
 ![Clonare i record del database](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
 
 (your-aaps-profile-compare-profiles)=
 ### Confrontare due profili
 
-You can also use the [Profile Helper](#aaps-screens-profile-helper) (menu ☰ → **Profile helper**) to compare two different profiles or profile switches (percentage of one of your profiles used in a [profile switch](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) before).
+Puoi anche usare l'[Assistente profilo](#aaps-screens-profile-helper) (menu ☰ → **Assistente profilo**) per confrontare due profili o due cambi profilo diversi (la percentuale di uno dei tuoi profili usata in precedenza in un [cambio profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)).
 
 ![Assistente profilo 1](../images/v4/Profiles/ProfileHelper1.png)
 
 1. Assicurati di essere nella scheda **Profilo 1**.
-2. In **Profile type**, select "Available profile" to choose between all stored **Profiles**.
+2. In **Tipo profilo** seleziona "Profilo disponibile" per scegliere tra tutti i **Profili** salvati.
 3. Scegli il **Profilo** da cui vuoi partire per il confronto.
 4. Passa alla scheda **Profilo 2**.
-5. In **Profile type**, select "Profile switch" to choose in the history of all your **Profile Switches**.
+5. In **Tipo profilo** seleziona "Cambio profilo" per scegliere nella cronologia di tutti i tuoi **Cambi profilo**.
 6. Scegli il **Cambio profilo** con cui vuoi confrontarlo.
-7. Apri la scheda **Confronto**. Comparison of the two profiles will be displayed (see screenshot below).
+7. Apri la scheda **Confronto**. Viene mostrato il confronto dei due profili (vedi lo screenshot qui sotto).
 
 ![Assistente profilo 2](../images/v4/Profiles/ProfileHelper2.png)

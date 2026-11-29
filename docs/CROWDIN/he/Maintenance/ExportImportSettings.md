@@ -1,46 +1,46 @@
 # יצירה ושחזור של גיבויים
 
-When installing AAPS on your phone it becomes a "medical device" you rely on daily. It is highly recommended to have an emergency backup plan for when your phone gets defective, stolen or lost. לכן חשוב להתכונן ולשאול את עצמכם: "מה אם?"
+כשאתם מתקינים AAPS בטלפון, הוא הופך ל"התקן רפואי" שאתם מסתמכים עליו מדי יום. מומלץ מאוד להכין תוכנית גיבוי לשעת חירום למקרה שהטלפון יתקלקל, ייגנב או יאבד. לכן חשוב להתכונן ולשאול את עצמכם: "מה אם?"
 
-To restore your AAPS setup to an existing or new phone, it's important to keep following items in a secure location (read: not on your phone). Best practice is to keep at least two separate backups: on a local hard drive, USB stick and (preferred) on Cloud storage like Google Drive or Microsoft 365 OneDrive. By storing your backups in the cloud you'll always have everything needed accessible from your phone to restore your setup anywhere and anytime.
+כדי לשחזר את הגדרת AAPS בטלפון קיים או חדש, חשוב לשמור את הפריטים הבאים במקום בטוח (כלומר: לא בטלפון שלכם). מומלץ לשמור לפחות שני גיבויים נפרדים: בכונן קשיח מקומי, בהתקן USB, ובאחסון בענן (מועדף) כגון Google Drive או Microsoft 365 OneDrive. שמירת הגיבויים בענן תאפשר לכם לגשת מהטלפון לכל מה שדרוש לשחזור ההגדרה, בכל מקום ובכל זמן.
 
-Consider acquiring a secondary backup phone and practicing restoring AAPS to ensure the backup phone works as expected. This step will give you confidence that your emergency plan is effective and that you can seamlessly continue using AAPS if your primary phone becomes unavailable.
+שקלו לרכוש טלפון גיבוי נוסף ולתרגל שחזור של AAPS כדי לוודא שטלפון הגיבוי פועל כמצופה. שלב זה ייתן לכם ביטחון שתוכנית החירום יעילה ושניתן להמשיך להשתמש ב-AAPS ללא הפרעה אם הטלפון הראשי אינו זמין.
 
 ```{admonition} Android backups and phone-transfer tools do not carry your AAPS settings
 :class: warning
 מאז **AAPS** 4.0 ההגדרות נשמרות באחסון מוצפן בטלפון, והן לא נכללות בגיבוי של Google ובהעברה מטלפון לטלפון חדש. ייצוא הגדרות, כפי שמתואר בדף זה, הוא הדרך היחידה להעביר אותן.
 ```
 
-To be able to restore, having the following items at hand is important:
+כדי שתוכלו לשחזר, חשוב שהפריטים הבאים יהיו זמינים:
 
-- Your **Android Studio keystore file** and associated **password**: Needed for (re)building the AAPS .APK installer file.
-- A recent copy of the **AAPS installer .APK**
-- A recent **settings export** file: For restoring important settings (which includes your objectives!).
-- Your **AAPS master password**
+- **קובץ keystore של Android Studio** שלכם ו**הסיסמה** שלו: דרושים לבנייה או לבנייה מחדש של קובץ ההתקנה .APK של AAPS.
+- עותק עדכני של **קובץ ההתקנה .APK של AAPS**
+- קובץ עדכני של **ייצוא ההגדרות**: לשחזור הגדרות חשובות (כולל המשימות שלכם!).
+- **הסיסמה הראשית של AAPS** שלכם
 - גיבויים של כלים נוספים: למשל BYODA ו/או xDrip.
-- Personal notes on your setup.
+- הערות אישיות על ההגדרה שלכם.
 
-Below are the items that are recommended for keeping back-ups.
+להלן הפריטים שמומלץ לשמור להם גיבויים.
 
-## Creating back-ups
+## יצירת גיבויים
 
-### Keystore file from the computer you used to build the APK
-When building your .APK installer file from Android Studio, it uses the **keystore file and password to sign the .APK installer file**. To update your current AAPS installation, it is required to sign the update .APK installer file with the same keystore used for the initial installation. When updating, all settings and the AAPS database will be kept. שימו לב: בלי זה, יש קודם להסיר את האפליקציה הנוכחית, ואז [להתקין מחדש](#reinstall-aaps) ולהגדיר מחדש את AAPS.
+### קובץ keystore מהמחשב שבו השתמשתם לבניית ה-APK
+בעת בניית קובץ ההתקנה .APK ב-Android Studio, הוא משתמש ב**קובץ keystore ובסיסמה כדי לחתום על קובץ ההתקנה .APK**. כדי לעדכן את התקנת AAPS הנוכחית, יש לחתום על קובץ ההתקנה .APK של העדכון באמצעות אותו keystore שבו השתמשתם להתקנה הראשונית. בעת עדכון, כל ההגדרות ומסד הנתונים של AAPS יישמרו. שימו לב: בלי זה, יש קודם להסיר את האפליקציה הנוכחית, ואז [להתקין מחדש](#reinstall-aaps) ולהגדיר מחדש את AAPS.
 
-שמירת ה-keystore והסיסמה שלו תפשט מאוד את עדכון ה-APK בעתיד, במיוחד אם תצטרכו לבנות את האפליקציה במחשב חדש. See the [Updating AAPS](../Maintenance/UpdateToNewVersion.md) section for details on using the keystore when building a new APK.
+שמירת ה-keystore והסיסמה שלו תפשט מאוד את עדכון ה-APK בעתיד, במיוחד אם תצטרכו לבנות את האפליקציה במחשב חדש. ראו את הסעיף [עדכון AAPS](../Maintenance/UpdateToNewVersion.md) לפרטים על שימוש ב-keystore בעת בניית APK חדש.
 
-**When to back-up:** The keystore should be backed up after you first build the **AAPS** .APK installer file.
+**מתי לגבות:** יש לגבות את ה-keystore לאחר הבנייה הראשונה של קובץ ההתקנה .APK של **AAPS**.
 
-**How to back-up:** Locate your keystore path. If you don’t remember it you can find it in Android Studio by selecting **Build > APK > Next**. The path will be listed in “Key store path”. Using your file explorer, navigate to this path and make a copy of your keystore file (ending in file extension `.jks`). Save it to a safe cloud location should your computer become unavailable. Make sure to also record your key store password, key alias and key password.
+**כיצד לגבות:** אתרו את הנתיב של ה-keystore שלכם. אם אינכם זוכרים אותו, תוכלו למצוא אותו ב-Android Studio באמצעות בחירת **Build > APK > Next**. הנתיב יופיע בשדה “Key store path”. בסייר הקבצים, עברו לנתיב זה וצרו עותק של קובץ ה-keystore שלכם (שסיומתו `.jks`). שמרו אותו במקום בטוח בענן למקרה שהמחשב לא יהיה זמין. הקפידו לתעד גם את סיסמת ה-keystore, את כינוי המפתח (key alias) ואת סיסמת המפתח.
 
-### Copies of the most recent APK
-In case your main **AAPS** phone is lost or damaged, having a copy of the APK available will allow you to quickly resume using **AAPS** with a new phone. Note: you will also need your preferences backed up as noted below.
+### עותקים של ה-APK העדכני ביותר
+אם טלפון **AAPS** הראשי שלכם יאבד או יינזק, עותק זמין של ה-APK יאפשר לכם לחדש במהירות את השימוש ב-**AAPS** בטלפון חדש. הערה: תצטרכו גם גיבוי של ההעדפות שלכם, כפי שמתואר להלן.
 
-**When to back-up:** You should maintain a back-up of the most recent APK that you installed on your main **AAPS** phone. You may want to also maintain one earlier version in case you need to roll back to that for any reason.
+**מתי לגבות:** עליכם לשמור גיבוי של ה-APK העדכני ביותר שהתקנתם בטלפון **AAPS** הראשי שלכם. ייתכן שתרצו לשמור גם גרסה קודמת אחת, למקרה שתצטרכו לחזור אליה מסיבה כלשהי.
 
-**How to back-up:** Maintain a copy on the computer used to build the APK with Android Studio. Additionally, it is recommended to use a cloud platform to store a copy of the installer APK. Make sure you know how to locate both backups when needed. Consider setting up dedicated folders to store these backups.
+**כיצד לגבות:** שמרו עותק במחשב שבו השתמשתם לבניית ה-APK באמצעות Android Studio. בנוסף, מומלץ לשמור עותק של APK ההתקנה בשירות ענן. ודאו שאתם יודעים כיצד לאתר את שני הגיבויים בעת הצורך. שקלו להגדיר תיקיות ייעודיות לשמירת גיבויים אלה.
 
-### AAPS settings file (also referred to as 'Preferences')
+### קובץ הגדרות AAPS (נקרא גם 'העדפות')
 
 ```{admonition} Where are preferences stored on my phone?
 :class: tip
@@ -48,22 +48,22 @@ In case your main **AAPS** phone is lost or damaged, having a copy of the APK av
 ניתן גם לשנות את **תיקיית AAPS** במסך **תחזוקה** (**תפריט** (☰) > **תחזוקה**), ראו [הגדרת תיקיית AAPS המקומית](#preferences-maintenance-logdirectory).
 ```
 
-With a copy of the APK installer file (see above) and your **Settings** file, you can quickly get up and running on an existing or new phone.
+עם עותק של קובץ התקנת ה-APK (ראו לעיל) וקובץ **ההגדרות** שלכם, תוכלו להתחיל לפעול במהירות בטלפון קיים או חדש.
 
 קובץ **ההגדרות** משמש להתאמת אפליקציית AAPS לתצורה המסוימת שלכם. הם כוללים פרטים כמו ההגדרות ב**הגדרות תצורה**, מצב המשימות, הגדרות תקשורת עם שירותים חיצוניים (למשל Nightscout, Tidepool), אוטומציות ופרופילים.
 
-Exporting the AAPS settings to file enables you to restore its configuration to a specific point in time. As mentioned, in addition to all configuration settings, the export file also contains the status of your objectives, which you need to restore when **(re)installing** AAPS. Without this you will be required to redo all objectives from start to enable closed loop. Settings files also enable you to restore "last known good" settings for undoing any configuration changes.
+ייצוא הגדרות AAPS לקובץ מאפשר לשחזר את התצורה לנקודת זמן מסוימת. כפי שצוין, בנוסף לכל הגדרות התצורה, קובץ הייצוא מכיל גם את מצב המשימות, שאותו עליכם לשחזר בעת **התקנה או התקנה מחדש** של AAPS. בלעדיו תצטרכו לבצע מחדש את כל המשימות מההתחלה כדי להפעיל לולאה סגורה. קובצי ההגדרות מאפשרים גם לשחזר את ההגדרות האחרונות שידוע שהיו תקינות, כדי לבטל שינויי תצורה.
 
-**When to back-up AAPS settings:**
-* Each time you complete an objective to prevent losing your progress. _Without a copy of your **Settings** you will have to complete all objectives again in the event you need to re-install AAPS or replace your phone._
+**מתי לגבות את הגדרות AAPS:**
+* בכל פעם שאתם משלימים משימה, כדי למנוע אובדן התקדמות. _ללא עותק של **ההגדרות** שלכם, תצטרכו להשלים שוב את כל המשימות אם תצטרכו להתקין מחדש את AAPS או להחליף את הטלפון._
 
-* Any time you plan to make significant changes to your configuration (change SMB settings, change insulin types, change pump, make changes to automations) you should back up your **Settings** before and after making the changes. This way you have your most recent settings as well as a copy of what they were before the changes in case you need to revert back to them.
+* בכל פעם שאתם מתכננים שינויים משמעותיים בתצורה (שינוי הגדרות SMB, שינוי סוגי אינסולין, החלפת משאבה, שינוי אוטומציות), עליכם לגבות את **ההגדרות** לפני השינויים ואחריהם. כך יהיו בידיכם ההגדרות העדכניות ביותר, וכן עותק של ההגדרות שלפני השינויים למקרה שתצטרכו לחזור אליהן.
 
-* למשתמשי משאבות ללא צינורית (כגון Omnipod ו-Medtrum) בלבד: קובץ **ההגדרות** מכיל את פרטי החיבור לפוד הנוכחי, וניתן להשתמש בו כדי לשחזר את החיבור לפוד זה בטלפון חדש. If you do not have a copy of your preferences exported after you started your current pod you will need to start a new pod in the event you need to replace your current phone.
+* למשתמשי משאבות ללא צינורית (כגון Omnipod ו-Medtrum) בלבד: קובץ **ההגדרות** מכיל את פרטי החיבור לפוד הנוכחי, וניתן להשתמש בו כדי לשחזר את החיבור לפוד זה בטלפון חדש. אם אין לכם עותק של ההעדפות שיוצא לאחר הפעלת הפוד הנוכחי, תצטרכו להפעיל פוד חדש אם יהיה צורך להחליף את הטלפון הנוכחי.
 
-**How to back-up manually:**
+**כיצד לגבות ידנית:**
 
-1. אם זו הפעם הראשונה שאתם מייבאים או מייצאים **הגדרות**, יש להגדיר סיסמה ראשית ב[הגדרות > הגנה בסיסמאות](#Preferences-master-password). Set a password and record this in a safe place. _You will be unable to access your **Settings** back-ups without this password._
+1. אם זו הפעם הראשונה שאתם מייבאים או מייצאים **הגדרות**, יש להגדיר סיסמה ראשית ב[הגדרות > הגנה בסיסמאות](#Preferences-master-password). הגדירו סיסמה ותעדו אותה במקום בטוח. _לא תוכלו לגשת לגיבויי **ההגדרות** שלכם ללא סיסמה זו._
 
 2. במסך הראשי של **AAPS**, יש לפתוח את **התפריט** (☰) > **תחזוקה**. יש לבחור היכן לשמור את הקובץ בעזרת השבבים **מקומי** ו-**ענן** ליד **ייצוא הגדרות** (ראו **ייצוא או ייבוא הגדרות** בהמשך), ואז ללחוץ על **ייצוא הגדרות**. **AAPS** מציג לאן הקובץ יישמר: את שם הקובץ עבור **מקומי**, ואת **Google Drive** עבור **ענן**. יש ללחוץ על **אישור**.
 
@@ -81,7 +81,7 @@ Exporting the AAPS settings to file enables you to restore its configuration to 
 
    ![ההודעה "הייצוא לענן הצליח"](../images/Maintenance/export_settings_done_cloud.png)
 
-3. Using the file explorer on your phone (commonly called “Files” or “My Files”) navigate to Internal Storage > AAPS > preferences. Here you will see a copy of all exported preferences files. The file name should be `YYYY-MM-DD_Time_appname.json`. Upload this file to the cloud platform of your choice. Then from the cloud platform, also download a copy to your local computer.
+3. בסייר הקבצים בטלפון (נקרא בדרך כלל “Files” או “My Files”), עברו ל-Internal Storage > AAPS > preferences. כאן תראו עותק של כל קובצי ההעדפות שיוצאו. שם הקובץ אמור להיות `YYYY-MM-DD_Time_appname.json`. העלו קובץ זה לשירות הענן שבחרתם. לאחר מכן הורידו גם עותק משירות הענן למחשב המקומי שלכם.
 
 (ExportImportSettings-Settings-Export)=
 
@@ -93,13 +93,13 @@ Exporting the AAPS settings to file enables you to restore its configuration to 
 ניתן גם לשנות את **תיקיית AAPS** במסך **תחזוקה** (**תפריט** (☰) > **תחזוקה**), ראו [הגדרת תיקיית AAPS המקומית](#preferences-maintenance-logdirectory).
 ```
 
-It is recommended to do regular settings exports, especially before and after making configuration changes. You can choose to do exports **manually or (preferred) through automation**. Make sure to take a note of your AAPS master password and to backup your settings files by copying them off your phone to for instance a cloud storage location.
+מומלץ לייצא הגדרות באופן קבוע, במיוחד לפני שינויי תצורה ואחריהם. ניתן לבחור לייצא **ידנית או באמצעות אוטומציה (מועדף)**. הקפידו לתעד את הסיסמה הראשית של AAPS ולגבות את קובצי ההגדרות באמצעות העתקתם אל מחוץ לטלפון, למשל למקום אחסון בענן.
 
-**Note**: _The exported settings will be encrypted with your AAPS master password: without the master password used for exporting you will be unable to import the settings file!_
+**הערה**: _ההגדרות המיוצאות יוצפנו באמצעות הסיסמה הראשית של AAPS: ללא הסיסמה הראשית ששימשה לייצוא לא תוכלו לייבא את קובץ ההגדרות!_
 
-If you forgot your master password, you can [reset it](#FAQ-reset-master-password), but settings files exported with the old password still need the old one.
+אם שכחתם את הסיסמה הראשית, ניתן [לאפס אותה](#FAQ-reset-master-password), אבל קובצי הגדרות שיוצאו עם הסיסמה הישנה עדיין דורשים את הסיסמה הישנה.
 
-### Exporting or Importing Settings
+### ייצוא או ייבוא הגדרות
 כדי לייצא או לייבא הגדרות, יש לפתוח את **התפריט** (☰) ולבחור **תחזוקה**. בחלק **ניהול קבצים**, השבבים **מקומי** ו-**ענן** ליד **ייצוא הגדרות** ו-**ייבוא הגדרות** קובעים לאן קובץ ההגדרות נשמר או מאיפה הוא נקרא: **מקומי** פירושו תיקיית AAPS בטלפון, ו-**ענן** זמין אחרי שמגדירים [תיקיית ענן](#preferences-maintenance-cloud). לחיצה על שבב מפעילה או מכבה אותו; תמיד נשאר לפחות שבב אחד מסומן, ושתי השורות משתמשות באותה בחירה. אחר כך יש ללחוץ על **ייצוא הגדרות** או על **ייבוא הגדרות** עצמם כדי להתחיל.
 
 ![תפריט התחזוקה עם השורות "ייצוא הגדרות" ו"ייבוא הגדרות"](../images/Maintenance/maintenance_export_import.png)
@@ -109,14 +109,14 @@ If you forgot your master password, you can [reset it](#FAQ-reset-master-passwor
 
 כדי לייצא הגדרות באופן אוטומטי [(**ראו אוטומציה**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), יש לפתוח את [**הגדרות** > **תחזוקה**](#preferences-maintenance-settings), לפתוח את **ייצוא הגדרות ללא השגחה** ולהפעיל את **הפעלת ייצוא אוטומטי של הגדרות**.
 
-You can now configure [Automation](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) to export settings, either on a regular basis (_i.e._ each week), or after a pod change.
+כעת תוכלו להגדיר [אוטומציה](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) לייצוא הגדרות, באופן קבוע (_למשל_ מדי שבוע) או לאחר החלפת פוד.
 
 _**הערה:** בייבוא הגדרות תמיד צריך להזין את הסיסמה הראשית של AAPS!_
 
 ![הגדרות ← תחזוקה ← ייצוא הגדרות ללא השגחה, עם המתג "הפעלת ייצוא אוטומטי של הגדרות"](../images/Maintenance/settings_unattended_export.png)
 
 (ExportImportSettings-restoring-from-your-backups-on-a-new-phone-or-fresh-installation-of-aaps)=
-## Restoring from your backups on a new phone or fresh installation of AAPS
+## שחזור מגיבויים בטלפון חדש או בהתקנה חדשה של AAPS
 
 ```{admonition} Where are preferences stored on my phone?
 :class: tip
@@ -127,11 +127,11 @@ _**הערה:** בייבוא הגדרות תמיד צריך להזין את הס�
 
 יש להשתמש בהוראות אלה אם יש לכם גיבוי של ה-APK ושל **ההגדרות** שאתם רוצים לטעון בטלפון חדש, או אם הייתם צריכים מסיבה כלשהי למחוק את ה-APK ולהתקין אותו מחדש בטלפון הקיים.
 
-_If you are updating **AAPS** using an APK built with the same keystore you should not need to follow this process. However, it is still advised to create a back-up before you apply the update._
+_אם אתם מעדכנים את **AAPS** באמצעות APK שנבנה עם אותו keystore, לא אמור להיות צורך לבצע תהליך זה. עם זאת, עדיין מומלץ ליצור גיבוי לפני ביצוע העדכון._
 
-If you are updating **AAPS** after you lost or replaced your original keystore (i.e. using a new build computer without transferring the keystore), ensure that you back up all settings per the above and then uninstall the existing version of **AAPS** on your phone. ראו [התקנה מחדש של AAPS עם keystore חדש](#reinstall-aaps) לתהליך המלא.
+אם אתם מעדכנים את **AAPS** לאחר שאיבדתם או החלפתם את ה-keystore המקורי (למשל, שימוש במחשב בנייה חדש ללא העברת ה-keystore), הקפידו לגבות את כל ההגדרות כמפורט לעיל, ואז הסירו את גרסת **AAPS** הקיימת מהטלפון. ראו [התקנה מחדש של AAPS עם keystore חדש](#reinstall-aaps) לתהליך המלא.
 
-If needed, [set up your CGM/BG source receiver](../Getting-Started/CompatiblesCgms.md) prior to the steps listed below
+במידת הצורך, [הגדירו את המקלט של מקור נתוני ה-CGM/סוכר](../Getting-Started/CompatiblesCgms.md) לפני השלבים שלהלן
 
 (ExportImportSettings-tubeless-pumps)=
 ```{admonition} Tubeless pumps (Omnipod and Medtrum) users
@@ -148,9 +148,9 @@ If needed, [set up your CGM/BG source receiver](../Getting-Started/CompatiblesCg
 כברירת מחדל, ייבוא לא משנה את הגדרות המשאבה: המשאבה שנבחרה ב**הגדרות תצורה**, הצימוד שלה וכל שאר ההגדרות שלה נשארים כמו שהם בטלפון הזה. יש לסמן את **גם החלף את הגדרות המשאבה** במסך הייבוא רק כשמשחזרים לטלפון חדש שצריך לקבל את אותה משאבה. ייבוא אף פעם לא מוחק הגדרות שאינן נמצאות בקובץ.
 ```
 
-1. Using the back-up copy of your APK from above, follow the instructions for a [new installation](../SettingUpAaps/TransferringAndInstallingAaps.md)
+1. באמצעות עותק הגיבוי של ה-APK שתואר לעיל, פעלו לפי הוראות [התקנה חדשה](../SettingUpAaps/TransferringAndInstallingAaps.md)
 
-2. Launch **AAPS** and allow any requested permissions
+2. הפעילו את **AAPS** ואשרו את כל ההרשאות המבוקשות
 
 3. צאו מאשף ההתקנה. נייבא את כל ההגדרות הנחוצות מעותק הגיבוי של **ההגדרות**
 
@@ -160,9 +160,9 @@ If needed, [set up your CGM/BG source receiver](../Getting-Started/CompatiblesCg
 
 6. אם עדיין לא עשיתם זאת, [יש להגדיר את **תיקיית AAPS**](#preferences-maintenance-logdirectory): במסך הראשי של **AAPS**, יש לפתוח את **התפריט** (☰) > **תחזוקה** > **תיקיית AAPS**.
 
-7. במסך הראשי של **AAPS**, יש לפתוח את **התפריט** (☰) > **תחזוקה** > **ייצוא הגדרות** > להקליד את הסיסמה הראשית שהוגדרה למעלה > **אישור**. This will create the preferences folder if it does not already exist on your phone.
+7. במסך הראשי של **AAPS**, יש לפתוח את **התפריט** (☰) > **תחזוקה** > **ייצוא הגדרות** > להקליד את הסיסמה הראשית שהוגדרה למעלה > **אישור**. פעולה זו תיצור את תיקיית ההעדפות אם היא עדיין אינה קיימת בטלפון.
 
-8. Download the back-up of your **Preferences** file from your cloud platform.
+8. הורידו את גיבוי קובץ **ההעדפות** משירות הענן שלכם.
 
 9. השתמשו בסייר הקבצים (נקרא בדרך כלל “Files” או “My Files”) כדי להעביר את הקובץ מתיקיית ההורדות אל `/internal storage/AAPS/preferences`, אם **תיקיית AAPS** הוגדרה ל-`/internal storage/AAPS`
 

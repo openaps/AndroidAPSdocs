@@ -1,16 +1,16 @@
 (browser-build)=
 
-# Browser build
+# בנייה בדפדפן
 
-Building AAPS with GitHub Actions.
+בניית AAPS באמצעות GitHub Actions.
 
-**Minimum AAPS version supported is 3.3.2.1.**
+**גרסת AAPS המינימלית הנתמכת היא 3.3.2.1.**
 
 ## בנייה עצמית במקום הורדה
 
-**The AAPS app (an apk file) is not available for download, due to regulations around medical devices. בנייה עצמית של האפליקציה לשימוש אישי הינה חוקית אך אסור לתת את האפליקציה לאחרים!**
+**אפליקציית AAPS (קובץ apk) אינה זמינה להורדה עקב תקנות הנוגעות למכשירים רפואיים. בנייה עצמית של האפליקציה לשימוש אישי הינה חוקית אך אסור לתת את האפליקציה לאחרים!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+לפרטים, ראו את [דף השאלות הנפוצות](../UsefulLinks/FAQ.md).
 
 (Building-APK-without-a-computer)=
 
@@ -34,12 +34,12 @@ See [FAQ page](../UsefulLinks/FAQ.md) for details.
 **כבר בונים עם fork?** אפשר להמשיך לעדכן אותו כמו שמתואר ב-[עדכון בדפדפן (fork)](../Maintenance/UpdateBrowserBuild.md), או לעבור ל-AAPS Builder. כדי לעבור, קודם יש לקבל עותק של ה-keystore מה-fork שלכם: ראו [מעבר מהבנייה הקודמת בדפדפן](#aaps-builder-from-fork).
 ```
 
-You will need to use multiple tabs in your browser, and switch from one to the other. Example Chrome:
+עליכם להשתמש בכמה לשוניות בדפדפן ולעבור ביניהן. דוגמה ב-Chrome:
 
 ![fork_aaps](../images/Building-the-App/CI/BrowserBuildTabs.png)
 
 ```{note}
-You will need to jump from tab to tab: start with all tabs closed to avoid losing yourself when switching from one to another.
+עליכם לעבור בין לשוניות: התחילו כשכל הלשוניות סגורות כדי לא לאבד את הדרך בעת המעבר ביניהן.
 ```
 
 #### מה צריך

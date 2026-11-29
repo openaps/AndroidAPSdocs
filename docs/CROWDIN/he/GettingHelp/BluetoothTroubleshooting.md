@@ -1,16 +1,16 @@
 (bluetoothtroubleshooting-bluetooth-related-issues)=
 
-# Bluetooth related issues
+# בעיות הקשורות ל־Bluetooth
 
-Some users have been running into issues with Omnipod DASH activation failures, Medtrum Nano connectivity problems, and other pod errors related to Bluetooth. Many of these issues can be traced to one of the following issues.
+חלק מהמשתמשים נתקלו בכשלים בהפעלת Omnipod DASH, בבעיות חיבור של Medtrum Nano ובשגיאות פוד אחרות הקשורות ל־Bluetooth. ניתן לייחס רבות מבעיות אלה לאחת הבעיות הבאות.
 
-Some of these issues likely apply to other Bluetooth Insulin pumps too, the Medtrum Nano has known issues with nearby device permission as well as the Omnipod DASH.
+סביר שחלק מהבעיות חלות גם על משאבות אינסולין אחרות עם Bluetooth. ל־Medtrum Nano, כמו ל־Omnipod DASH, יש בעיות מוכרות עם הרשאת מכשירים בקרבת מקום.
 
 ---
 
 (bluetoothtroubleshooting-cannot-start-omnipod-with-android-16)=
 
-## Cannot start Omnipod with Android 16
+## לא ניתן להפעיל Omnipod עם Android 16
 - Android 16 דורש לפחות את גרסה 3.3.2.1 של **AAPS** כדי ש־Omnipod DASH תפעל כראוי, כי בגרסה זו נוספו תיקונים במיוחד לבעיות מוכרות של Omnipod שנוצרו ב־Android 16.
 
 ---
@@ -29,11 +29,11 @@ Some of these issues likely apply to other Bluetooth Insulin pumps too, the Medt
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission)=
 
-## אפליקציות שמשתמשות בהרשאת Android בשם "Nearby devices" (מכשירים בקרבת מקום) עלולות לגרום לניתוקים ולבעיות בהפעלת פוד
+## אפליקציות שמשתמשות בהרשאת Android בשם "מכשירים בקרבת מקום" עלולות לגרום לניתוקים ולבעיות בהפעלת פוד
 
 Android מאפשר לשלוט במה שכל אפליקציה יכולה לעשות או במה שהיא יכולה לגשת אליו בטלפון, באמצעות מודל הרשאות. לכל אפליקציה מותקנת אפשר לבחור לאפשר או לחסום הרשאות מסוימות, למשל גישה לקבצים במכשיר, גישה ל-Bluetooth, סריקה של מכשירים בקרבת מקום וכו'.
 
-**AAPS** צריך כמה הרשאות מסוימות כדי לפעול. אחת מהן, שנדרשת כדי שהפודים יעבדו, היא ההרשאה "Nearby devices". אפליקציות רבות אחרות דורשות גם הן הרשאה זו. הקהילה מגלה שמתן הרשאה זו לחלק מהאפליקציות עלול לגרום לבעיות בהפעלת פודים חדשים במכשירים מסוימים.
+**AAPS** צריך כמה הרשאות מסוימות כדי לפעול. אחת מהן, שנדרשת כדי שהפודים יעבדו, היא ההרשאה "מכשירים בקרבת מקום". אפליקציות רבות אחרות דורשות גם הן הרשאה זו. הקהילה מגלה שמתן הרשאה זו לחלק מהאפליקציות עלול לגרום לבעיות בהפעלת פודים חדשים במכשירים מסוימים.
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission-known-apps)=
 
@@ -46,9 +46,9 @@ Android מאפשר לשלוט במה שכל אפליקציה יכולה לעשו
 אפשר לתייג את @XiTatiON בערוץ #omnipod-dash ב־Discord כדי לדון באפליקציות שיש להוסיף לרשימה זו.
 ```
 
-- **myBMW** MyBMW interrupted Medtrum Nano and Omnipod DASH. אפליקציית MyBMW מבקשת הרשאה ל־"find nearby devices" רק פעם אחת. אם לא נותנים אותה, האפליקציה עדיין עובדת כרגיל לגמרי
+- **myBMW** MyBMW שיבש את Medtrum Nano ואת Omnipod DASH. אפליקציית MyBMW מבקשת הרשאה ל־"find nearby devices" רק פעם אחת. אם לא נותנים אותה, האפליקציה עדיין עובדת כרגיל לגמרי
 
-- **Amazon Alexa**  הסרת הרשאת "Nearby devices" מאפליקציית Alexa פתרה את הבעיה אצל חלק מהאנשים, אבל היא תמנע את האפשרות לצמד מכשירי Matter IoT
+- **Amazon Alexa**  הסרת הרשאת "מכשירים בקרבת מקום" מאפליקציית Alexa פתרה את הבעיה אצל חלק מהאנשים, אבל היא תמנע את האפשרות לצמד מכשירי Matter IoT
 
 - **MINI app**  נראה שהאפליקציה מבוססת על אפליקציית myBMW, ולכן ייתכן שהיא מתנהגת באותו אופן
 
@@ -63,7 +63,7 @@ Android מאפשר לשלוט במה שכל אפליקציה יכולה לעשו
 
 ```{admonition} Menus and settings
 :class: note
-The screenshots and instructions in this guide are from a Vanilla Android 16 install on Google Pixel 8 Pro. סביר שהתפריטים ותיאורי ההגדרות לא יהיו זהים בדיוק אצל יצרנים ובמכשירים אחרים. יש להתאים את השלבים למכשיר שלכם. אם אינכם מצליחים להתקדם, ראו בסעיף [איפה לקבל עזרה עבור DASH](#omnipod-dash-where-to-get-help-for-dash) כיצד לפנות לקהילה לתמיכה.
+צילומי המסך וההוראות במדריך זה הם מהתקנת Android 16 ללא התאמות יצרן על Google Pixel 8 Pro. סביר שהתפריטים ותיאורי ההגדרות לא יהיו זהים בדיוק אצל יצרנים ובמכשירים אחרים. יש להתאים את השלבים למכשיר שלכם. אם אינכם מצליחים להתקדם, ראו בסעיף [איפה לקבל עזרה עבור DASH](#omnipod-dash-where-to-get-help-for-dash) כיצד לפנות לקהילה לתמיכה.
 ```
 
 1. יש לפתוח את הגדרות Android בטלפון, לגלול למטה וללחוץ על **Security and privacy (1)** (אבטחה ופרטיות).
@@ -78,11 +78,11 @@ The screenshots and instructions in this guide are from a Vanilla Android 16 ins
 
    ![android_priv_control](../images/android_16/android_priv_control.png)
 
-3. יש לגלול למטה וללחוץ על **Nearby devices (1)** (מכשירים בקרבת מקום).
+3. יש לגלול למטה וללחוץ על **מכשירים בקרבת מקום (1)**.
 
    ![android_perm_man_nearby_dev](../images/android_16/android_perm_man_nearby_dev.png)
 
-4. יש לעבור על רשימת האפליקציות וללחוץ על האפליקציה שעבורה רוצים לבטל את הרשאות **Nearby devices**.
+4. יש לעבור על רשימת האפליקציות וללחוץ על האפליקציה שעבורה רוצים לבטל את הרשאות **מכשירים בקרבת מקום**.
 
    במדריך זה, **Android Auto (1)** היא האפליקציה שעבורה נבטל את ההרשאה.
 
@@ -105,7 +105,7 @@ The screenshots and instructions in this guide are from a Vanilla Android 16 ins
 
 1. במידת הצורך, ראו בסעיף **"כיצד לבטל הרשאות Nearby device לאפליקציות אחרות"** כיצד להגיע להגדרות הפרטיות של האפליקציה. אחרי שמגיעים להגדרת **Nearby device**, יש להמשיך לשלב 2.
 
-2. יש לעבור על רשימת האפליקציות וללחוץ על האפליקציה שעבורה רוצים לאפשר הרשאות **Nearby devices**.
+2. יש לעבור על רשימת האפליקציות וללחוץ על האפליקציה שעבורה רוצים לאפשר הרשאות **מכשירים בקרבת מקום**.
 
    במדריך זה, **Android Auto (1)** היא האפליקציה שעבורה נאפשר את ההרשאה.
 
@@ -128,9 +128,9 @@ The screenshots and instructions in this guide are from a Vanilla Android 16 ins
 
 (bluetoothtroubleshooting-android-15-bluetooth-connection-problems)=
 
-## Android 15 Frequent Bluetooth connection problems
+## בעיות חיבור Bluetooth תכופות ב־Android 15
 
-After upgrading Android or moving to a recent phone, **AAPS** frequently loses Bluetooth connection to the pump. The problem disappears temporarily when restarting the phone. אם אתם משתמשים ב-**Omnipod DASH** והטלפון שלכם פועל עם Android 15, הפעלת ההגדרה **צימוד בלוטות'** עשויה לעזור לשפר את היציבות של חיבור ה-Bluetooth. כדי להפעיל אותה:
+לאחר שדרוג Android או מעבר לטלפון חדש יחסית, **AAPS** מאבד לעיתים קרובות את חיבור Bluetooth למשאבה. הבעיה נעלמת זמנית לאחר הפעלה מחדש של הטלפון. אם אתם משתמשים ב-**Omnipod DASH** והטלפון שלכם פועל עם Android 15, הפעלת ההגדרה **צימוד בלוטות'** עשויה לעזור לשפר את היציבות של חיבור ה-Bluetooth. כדי להפעיל אותה:
 
 ```{admonition} Android 16
 :class: warning

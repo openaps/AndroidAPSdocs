@@ -1,15 +1,15 @@
 (Accessing-logfiles-accessing-logfiles)=
 
-# Accessing logfiles
+# Lokitiedostojen hakeminen
 
-* Connect phone to a computer in file transfer mode
-* Locate the log files in the AAPS data directory, in `Android\data\info.nightscout.androidaps\files`.  
-    The naming of the root storage folder may vary a little depending on the phone.
-* The location is `Android\data\info.nightscout.aapsclient\files` for [AAPSClient](#RemoteControl_aapsclient).
-* Note: log location has changed in **AAPS 3.3**. See the previous versions' documentation if needed.
+* Yhdistä puhelin tietokoneeseen tiedostonsiirtotilassa
+* Etsi lokitiedostot AAPS:n datakansiosta: `Android\data\info.nightscout.androidaps\files`.  
+    Tallennustilan juurikansion nimi voi vaihdella hieman puhelimen mukaan.
+* [AAPSClient](#RemoteControl_aapsclient)-sovelluksessa sijainti on `Android\data\info.nightscout.aapsclient\files`.
+* Huomautus: lokien sijainti muuttui **AAPS 3.3**:ssa. Katso tarvittaessa aiempien versioiden dokumentaatiota.
 
-![logs](../images/aapslog.png)
+![lokit](../images/aapslog.png)
 
-* The current log is a .log file which can be viewed in a number of ways such as [LogCat](https://developer.android.com/studio/debug/am-logcat.html) within Android Studio, any log viewer Android app, or simply as plain text. 
-* Previous log files are zipped and stored in folders in date/time order. 
-* If you are sharing your log file in [discord](https://discord.gg/4fQUWHZ4Mw) to talk about a potential bug, please unzip and upload the file dated before the error occurred.
+* Nykyinen loki on .log-tiedosto, jota voi tarkastella monella tavalla, esimerkiksi Android Studion [LogCatilla](https://developer.android.com/studio/debug/am-logcat.html), millä tahansa Androidin lokinkatselusovelluksella tai yksinkertaisesti tavallisena tekstinä. 
+* Aiemmat lokitiedostot pakataan zip-tiedostoiksi ja tallennetaan kansioihin päivämäärän ja kellonajan mukaan. 
+* Jos jaat lokitiedostosi [Discordissa](https://discord.gg/4fQUWHZ4Mw) mahdollisen virheen selvittämiseksi, pura pakkaus ja lähetä tiedosto, joka on päivätty ennen virheen ilmenemistä.

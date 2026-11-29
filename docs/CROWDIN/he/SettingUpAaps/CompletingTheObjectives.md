@@ -1,43 +1,43 @@
 # השלמת המשימות
 
-**AAPS** has a series of **Objectives** required to be completed to help the user progress from basic open looping to hybrid closed looping and full **AAPS** functionality. Completing the **Objectives** aims to ensure you have:
+ב-**AAPS** יש סדרת **משימות** שיש להשלים כדי לעזור למשתמש להתקדם מלולאה פתוחה בסיסית ללולאה סגורה היברידית ולמלוא התכונות של **AAPS**. השלמת ה**משימות** נועדה לוודא:
 
-* Configured everything correctly in your **AAPS** setup;
-* Learned about the essential features of **AAPS**; and
-* A basic understanding of what your system can do, in order to help instill confidence when using **AAPS**.
+* שהגדרתם הכול כראוי בתצורת **AAPS** שלכם;
+* שלמדתם על התכונות החיוניות של **AAPS**; וכן
+* שיש לכם הבנה בסיסית של יכולות המערכת שלכם, כדי לסייע בבניית ביטחון בשימוש ב-**AAPS**.
 
-When **AAPS** is installed for the first time, each objective must be completed before moving on to the next one. New features will gradually be unlocked as progress is made through each **Objective**.
+כאשר **AAPS** מותקן בפעם הראשונה, יש להשלים כל משימה לפני המעבר לבאה. תכונות חדשות ייפתחו בהדרגה עם ההתקדמות בכל **משימה**.
 
-**Objectives 1 to 8** will guide you from configuring **AAPS** on your smartphone to “basic” hybrid closed looping. This will take about 6 weeks to complete. You can proceed up to **Objective 5** using a virtual pump (and using some other method of insulin delivery in the meantime). **משימות 9 ו-10** נועדו לבחון תכונות מתקדמות יותר של **AAPS**, במטרה לשפר את איזון הסוכרת. השלמתן תיקח עד 3 חודשים, ואולי יותר. Further details on an estimated breakdown of time can be obtained here: [How long will it take?](#preparing-how-long-will-it-take)
+**משימות 1 עד 8** ינחו אתכם מהגדרת **AAPS** בטלפון החכם ועד להפעלת לולאה סגורה היברידית בסיסית. השלמתן תימשך כ-6 שבועות. ניתן להתקדם עד **משימה 5** עם משאבה וירטואלית (ולהשתמש בינתיים בשיטה אחרת למתן אינסולין). **משימות 9 ו-10** נועדו לבחון תכונות מתקדמות יותר של **AAPS**, במטרה לשפר את איזון הסוכרת. השלמתן תיקח עד 3 חודשים, ואולי יותר. פרטים נוספים על חלוקת הזמן המשוערת ניתן למצוא כאן: [כמה זמן זה ייקח?](#preparing-how-long-will-it-take)
 
 בנוסף להתקדמות ב**משימות**, במידת הצורך ניתן גם להסיר את ההתקדמות שלכם ו[לחזור למשימה קודמת](#CompletingTheObjectives-go-back-in-objectives).
 
-## Backup your settings
+## גיבוי ההגדרות שלכם
 
 ```{admonition} Note
 :class: note
 
-Exporting your **AAPS** settings is recommended after completing each **Objective**!
+מומלץ לייצא את הגדרות **AAPS** שלכם לאחר השלמת כל **משימה**!
 ```
 
-It is strongly recommended that you [export your settings](../Maintenance/ExportImportSettings.md) after completing each objective to avoid losing any progress made in **AAPS**. This exporting process creates a **settings file** (.json) which should be backed-up in one or more safe places (e.g. Google Drive, hard disk, email attachment _etc._). This ensures that any progress made in **AAPS** is saved. If your phone is lost or if you accidentally delete your progress, the json file can be re-loaded to **AAPS** by importing a recent settings file. Having a backup **settings file** is also required if a new **AAPS** smartphone is required for any reason (upgrading/lost/broken phone _etc._)
+מומלץ מאוד [לייצא את ההגדרות שלכם](../Maintenance/ExportImportSettings.md) לאחר השלמת כל משימה כדי למנוע אובדן ההתקדמות ב-**AAPS**. תהליך הייצוא יוצר **קובץ הגדרות** (.json), שיש לגבות במקום בטוח אחד או יותר (למשל Google Drive, דיסק קשיח או קובץ מצורף לדוא"ל _וכדומה_). כך מובטח שההתקדמות ב-**AAPS** נשמרת. אם הטלפון אבד או שמחקתם בטעות את ההתקדמות, ניתן לטעון שוב את קובץ json ל-**AAPS** באמצעות ייבוא קובץ הגדרות עדכני. גיבוי של **קובץ ההגדרות** נדרש גם אם יש צורך בטלפון חכם חדש עבור **AAPS** מכל סיבה (שדרוג, טלפון שאבד או נשבר _וכדומה_).
 
-The **settings** file will save not only your progress through the **Objectives**, but also all your **AAPS** settings such as **max bolus** _etc._
+קובץ ה**הגדרות** ישמור לא רק את ההתקדמות ב**משימות**, אלא גם את כל הגדרות **AAPS**, כגון **בולוס מרבי** _וכדומה_.
 
-The **Objectives** will need to be restarted from the beginning should you fail to have a backup of your settings and anything happens to your **AAPS** smartphone. Progressing through the **Objectives** takes time, and having to re-complete them again because for example you lost your smartphone, is a situation to be best avoided.
+אם אין לכם גיבוי של ההגדרות ומשהו קורה לטלפון החכם של **AAPS**, תצטרכו להתחיל את ה**משימות** מחדש מההתחלה. ההתקדמות ב**משימות** אורכת זמן, ורצוי להימנע מהצורך להשלים אותן שוב, למשל בגלל אובדן הטלפון החכם.
 
 (objectives-objective1)=
-## Objective 1: Setting up visualization and monitoring, analyzing basals and ratios
+## משימה 1: הגדרת תצוגה וניטור, ניתוח מינונים בזאליים ויחסים
 
-**Objective 1** requires the user to set up their basic technical setup in **AAPS**. No progress can be made until this step has been completed.
+**משימה 1** דורשת מהמשתמש להגדיר את התצורה הטכנית הבסיסית ב-**AAPS**. לא ניתן להתקדם עד להשלמת שלב זה.
 
 - בחרו את ה-CGM/FGM הנכון ב[הגדרות תצורה ← מקור ערכי הסוכר](#Config-Builder-bg-source). למידע נוסף, ראו [מקור ערכי הסוכר](../Getting-Started/CompatiblesCgms.md).
-- בחרו את המשאבה הנכונה ב[הגדרות תצורה ← משאבה](#Config-Builder-pump), כדי שהמשאבה תוכל לתקשר עם **AAPS**. Select **virtual pump** if you are using a pump model with no **AAPS** driver for looping, or if you want to work through the early **Objectives** while using another system for insulin delivery. See [insulin pump](../Getting-Started/CompatiblePumps.md) for more information.
-- If using Nightscout:
-  - Follow instructions in [Nightscout](../SettingUpAaps/Nightscout.md) page to ensure **Nightscout** can receive and display **AAPS** data.
+- בחרו את המשאבה הנכונה ב[הגדרות תצורה ← משאבה](#Config-Builder-pump), כדי שהמשאבה תוכל לתקשר עם **AAPS**. בחרו **משאבה וירטואלית** אם אתם משתמשים בדגם משאבה שאין לו מנהל התקן של **AAPS** להפעלת לולאה, או אם ברצונכם להשלים את ה**משימות** הראשונות בזמן שאתם משתמשים במערכת אחרת למתן אינסולין. למידע נוסף, ראו [משאבת אינסולין](../Getting-Started/CompatiblePumps.md).
+- אם משתמשים ב-Nightscout:
+  - פעלו לפי ההוראות בדף [Nightscout](../SettingUpAaps/Nightscout.md) כדי להבטיח ש-**Nightscout** יוכל לקבל ולהציג נתוני **AAPS**.
   - שימו לב: כתובת ה-URL ב-**NSClientV3** חייבת להיות **_בלי_ "/api/v1/"** בסוף - ראו [הגדרות ← NSClientV3](#Preferences-nsclient).
-- If using Tidepool:
-  - Follow instructions in [Tidepool](../SettingUpAaps/Tidepool.md) page to ensure **Tidepool** can receive and display **AAPS** data.
+- אם משתמשים ב-Tidepool:
+  - פעלו לפי ההוראות בדף [Tidepool](../SettingUpAaps/Tidepool.md) כדי להבטיח ש-**Tidepool** יוכל לקבל ולהציג נתוני **AAPS**.
 
 הערה: *ייתכן שיהיה צורך לחכות לקריאת הסוכר הבאה מהחיישן לפני ש-**AAPS** יזהה אותה.*
 
@@ -46,19 +46,19 @@ The **Objectives** will need to be restarted from the beginning should you fail 
 
 **משימה 2** דורשת לבצע כמה ‘מטלות’, כפי שמוצג בצילום המסך שלהלן. כל מטלה מציגה את המצב שלה (**1**): הטקסט הכתום "**עוד לא הושלם**" הופך ל-"**הושלם, כל הכבוד!**" ברגע ש-**AAPS** רושם את הפעולה. אם פעולה מסוימת עוד לא מוכרת לכם, הקישו על **רמז** (**2**) מתחת למטלה כדי לפתוח את התיעוד הקשור.
 
-![Screenshot objective 2](../images/objectives/Objective2_V2_5.png)
+![צילום מסך של משימה 2](../images/objectives/Objective2_V2_5.png)
 
-Tasks to complete **Objective 2** are:
-- Set your **Profile** to 90% for a duration of 10 min.
+המטלות להשלמת **משימה 2** הן:
+- הגדירו את ה**פרופיל** שלכם ל-90% למשך 10 דקות.
   - _רמז_: הקישו על שם הפרופיל במסך הראשי כדי לפתוח את המסך **פרופיל**, ואז השתמשו בלחצן **הפעלה** (▶) והגדירו אחוז ומשך. מידע נוסף ב[החלפת פרופיל ואחוז הפרופיל](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-  - _הערה_: **AAPS** אינו מקבל קצבים בזאליים מתחת ל-0.05U/hr. אם ה**פרופיל** שלכם כולל קצבים של 0.05U/hr ומטה, עליכם ליצור **פרופיל** זמני עם קצבים בזאליים גבוהים יותר לפני השלמת מטלה זו. Switch back to your normal **Profile** after completing this task.
+  - _הערה_: **AAPS** אינו מקבל קצבים בזאליים מתחת ל-0.05U/hr. אם ה**פרופיל** שלכם כולל קצבים של 0.05U/hr ומטה, עליכם ליצור **פרופיל** זמני עם קצבים בזאליים גבוהים יותר לפני השלמת מטלה זו. חזרו ל**פרופיל** הרגיל לאחר השלמת מטלה זו.
 - דמו "מקלחת" על ידי [ניתוק המשאבה](#AapsScreens-loop-status) ב-**AAPS** למשך שעה אחת.
   - _רמז_: לחצו על סמל הלולאה במסך הראשי כדי לפתוח את חלון הלולאה, ואז בחרו משך תחת **ניתוק המשאבה**.
-- End "taking a shower" by reconnecting your pump.
+- סיימו את ה"מקלחת" באמצעות חיבור מחדש של המשאבה.
   - _רמז_: לחצו על הסמל "מנותק" כדי לפתוח שוב את חלון הלולאה, ובחרו **חיבור משאבה מחדש**.
 - הגדירו [**יעד זמני**](../DailyLifeWithAaps/TempTargets.md) מותאם אישית למשך 10 דקות.
   - _רמז_: לחצו על טווח היעד במסך הראשי כדי לפתוח את מסך היעד הזמני.
-- Display the **Loop** plugin's content.
+- הציגו את תוכן תוסף ה**לולאה**.
   - _רמז_: פתחו את **הגדרות תצורה ← לולאה** והקישו על "**פתיחת תוסף**".
 - השתמשו בגלילה או בהגדלה בגרף הסוכר כדי לראות טווחי זמן גדולים או קטנים יותר.
 
@@ -66,37 +66,37 @@ Tasks to complete **Objective 2** are:
 (objectives-objective3)=
 ## משימה 3: הוכיחו את הידע שלכם
 
-**Objective 3** requires the user to pass a multiple-choice exam which is designed to test your **AAPS** knowledge.
+**משימה 3** דורשת מהמשתמש לעבור מבחן רב-ברירה שנועד לבדוק את הידע שלו ב-**AAPS**.
 
-Some users find **Objective 3** to be the most difficult objective to complete. Please read the **AAPS** documents in conjunction with the questions. If you are genuinely stuck after researching the **AAPS** documents, please search the [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw) group for "Objective 3" (because it is likely that your question has been asked before - and answered by the group). These groups can provide friendly hints, or redirect you to the relevant part of the **AAPS** documents.
+חלק מהמשתמשים מוצאים ש**משימה 3** היא המשימה הקשה ביותר להשלמה. קראו את מסמכי **AAPS** לצד השאלות. אם נתקעתם לאחר חיפוש במסמכי **AAPS**, חפשו "Objective 3" בקבוצת [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) או [Discord](https://discord.gg/4fQUWHZ4Mw) (מכיוון שסביר שהשאלה שלכם כבר נשאלה ונענתה בקבוצה). קבוצות אלה יכולות לתת רמזים ידידותיים או להפנות אתכם לחלק הרלוונטי במסמכי **AAPS**.
 
-In the meantime :
+בינתיים:
 - כדי להפחית את מספר ההודעות וההחלטות שתתבקשו לקבל (בזאלי זמני) בזמן לולאה פתוחה, הגדירו טווח יעד רחב ב**פרופיל**, _למשל_ 90 - 150 mg/dL או 5.0 - 8.5 mmol/L.
 - תוכלו גם להגדיר ערך מטרה עליון גבוה עוד יותר ואף לכבות את הלופ בלילה.
 
 כדי להתקדם ב**משימה 3**, הקישו על שורת שאלה כדי לפתוח אותה. יש לקרוא את השאלות ולבחור את תשובותיכם.
 
-לכל שאלה עשויה להיות יותר מתשובה אחת נכונה! If an incorrect answer is selected, the question will be time-locked for 1 hour before you can go back and answer the question again. שימו לב שייתכן שסדר התשובות ישתנה כאשר תנסו לענות שוב, זאת כדי לוודא שאתם קוראים אותן בעיון ובאמת מבינים תוכנו כל משפט.
+לכל שאלה עשויה להיות יותר מתשובה אחת נכונה! אם נבחרת תשובה שגויה, השאלה תינעל למשך 1 שעה לפני שתוכלו לחזור ולענות עליה שוב. שימו לב שייתכן שסדר התשובות ישתנה כאשר תנסו לענות שוב, זאת כדי לוודא שאתם קוראים אותן בעיון ובאמת מבינים תוכנו כל משפט.
 
 ```{admonition} __What happens if new question(s) are added to an Objective when I update to a newer version of AAPS?__
 :class: note
-מדי פעם נוספות ל-**AAPS** תכונות חדשות, שעשויות לדרוש להוסיף שאלה חדשה ל**משימות**, בעיקר ל**משימה 3**. As a result, any new question added to **Objective 3** will be marked as “incomplete” because **AAPS** will require you to action this. Do not worry, as each **Objective** is independent, you will **not lose the existing functionality of AAPS**, providing the other **Objectives** remain completed.
+מדי פעם נוספות ל-**AAPS** תכונות חדשות, שעשויות לדרוש להוסיף שאלה חדשה ל**משימות**, בעיקר ל**משימה 3**. כתוצאה מכך, כל שאלה חדשה שתתווסף ל**משימה 3** תסומן כלא הושלמה, מכיוון ש-**AAPS** ידרוש מכם לענות עליה. אין צורך לדאוג: מכיוון שכל **משימה** עצמאית, **לא תאבדו את התכונות הקיימות של AAPS**, כל עוד ה**משימות** האחרות נשארות מושלמות.
 ```
 
 ## משימה 4: התחלה עם לולאה פתוחה
 
-המטרה של **משימה 4** היא להבין באיזו תדירות **AAPS** בודק את הקצב הבזאלי של המשתמש מול רמות הסוכר, וממליץ על התאמות בבזאלי זמני. As part of this **Objective**, you will activate open looping for the first time, and will accept 20 proposed temporary basal rate changes, and if required, apply these manually on your pump. תבחנו גם את ההשפעה של [**יעדים זמניים**](../DailyLifeWithAaps/TempTargets.md). אם עוד לא מוכרת לכם הגדרה של שינוי בזאלי זמני ב-**AAPS**, ראו את פעולות המשאבה בחלון **ניהול** ([לאן נעלמה הלשונית Actions?](#screens-action-tab)).
+המטרה של **משימה 4** היא להבין באיזו תדירות **AAPS** בודק את הקצב הבזאלי של המשתמש מול רמות הסוכר, וממליץ על התאמות בבזאלי זמני. במסגרת **משימה** זו, תפעילו לולאה פתוחה לראשונה ותאשרו 20 שינויים מוצעים בבזאלי הזמני. במידת הצורך, תחילו אותם ידנית במשאבה שלכם. תבחנו גם את ההשפעה של [**יעדים זמניים**](../DailyLifeWithAaps/TempTargets.md). אם עוד לא מוכרת לכם הגדרה של שינוי בזאלי זמני ב-**AAPS**, ראו את פעולות המשאבה בחלון **ניהול** ([לאן נעלמה הלשונית Actions?](#screens-action-tab)).
 
-The minimal time to complete this objective: **7 days**. חובה להמתין את זמן זה. לא ניתן להתקדם ל**משימה** הבאה גם אם כל השינויים בקצב הבזאלי כבר בוצעו.
+הזמן המזערי להשלמת משימה זו: **7 ימים**. חובה להמתין את זמן זה. לא ניתן להתקדם ל**משימה** הבאה גם אם כל השינויים בקצב הבזאלי כבר בוצעו.
 
 - בחרו לולאה פתוחה: לחצו על [סמל הלולאה](#AapsScreens-loop-status) במסך הראשי ובחרו **לולאה פתוחה** כמצב הפעלה.
 - אשרו באופן ידני לפחות 20 הצעות לשינוי במינון הבזאלי הזמני על פני תקופה של 7 ימים. בשימוש במשאבה וירטואלית הזינו את השינויים המוצעים במשאבה ואשרו ב-AAPS שביצעתם אותן. ודאו שהתאמות הקצב הבזאלי מופיעות ב־**AAPS** וב־**Nightscout**.
-- השתמשו ב[**יעדים זמניים**](../DailyLifeWithAaps/TempTargets.md) במידת הצורך. After treating a hypo, use the predefined "hypo temp target" to prevent the system from overcorrecting upon the bounce back.
-- If you are still in [Simple Mode](#preferences-simple-mode) at this point, now is probably a good time to switch it off.
+- השתמשו ב[**יעדים זמניים**](../DailyLifeWithAaps/TempTargets.md) במידת הצורך. לאחר טיפול בהיפוגליקמיה, השתמשו ביעד הזמני להיפוגליקמיה המוגדר מראש כדי למנוע מהמערכת לבצע תיקון יתר כאשר הסוכר עולה בחזרה.
+- אם אתם עדיין ב[מצב פשוט](#preferences-simple-mode) בשלב זה, זה כנראה זמן טוב לכבות אותו.
 
-כדי להפחית את מספר השינויים המוצעים בקצב הבזאלי בזמן לולאה פתוחה, עדיין ניתן להשתמש בטיפים המתוארים ב[**משימה 3**](#objectives-objective3). בנוסף, ניתן לשנות את האחוז המזערי לשינויים מומלצים בבזאלי בעזרת ההגדרה "**שינוי מינימלי במצב לולאה פתוחה**" ב**הגדרות ← לולאה**. The higher the value, the fewer change notifications you will receive.
+כדי להפחית את מספר השינויים המוצעים בקצב הבזאלי בזמן לולאה פתוחה, עדיין ניתן להשתמש בטיפים המתוארים ב[**משימה 3**](#objectives-objective3). בנוסף, ניתן לשנות את האחוז המזערי לשינויים מומלצים בבזאלי בעזרת ההגדרה "**שינוי מינימלי במצב לולאה פתוחה**" ב**הגדרות ← לולאה**. ככל שהערך גבוה יותר, תקבלו פחות התראות על שינוי.
 
-![Open Loop minimal request change](../images/objectives/OpenLoop_MinimalRequestChange2.png)
+![שינוי מזערי לבקשה בלולאה פתוחה](../images/objectives/OpenLoop_MinimalRequestChange2.png)
 
 ```{admonition} Note
 :class: note
@@ -106,52 +106,52 @@ The minimal time to complete this objective: **7 days**. חובה להמתין �
 (objectives-objective5)=
 ## משימה 5: העמקת הבנת הלולאה הפתוחה, לרבות המינונים הבזאליים הזמניים וההמלצות
 
-As part of **Objective 5** you will start to understand how temporary basal recommendations are derived. זה כולל את [הלוגיקה של קביעת הבזאלי](#aaps-screens-how-predictions-become-a-dosing-decision), ניתוח ההשפעה דרך [קווי התחזית ב**מסך הסקירה של AAPS**](#aaps-screens-prediction-lines) (או ב-Nightscout), ועיון בחישובים המפורטים שמוצגים במסך התוסף **OpenAPS SMB** (**הגדרות תצורה ← APS ← פתיחת תוסף**).
+במסגרת **משימה 5**, תתחילו להבין כיצד נגזרות ההמלצות לבזאלי זמני. זה כולל את [הלוגיקה של קביעת הבזאלי](#aaps-screens-how-predictions-become-a-dosing-decision), ניתוח ההשפעה דרך [קווי התחזית ב**מסך הסקירה של AAPS**](#aaps-screens-prediction-lines) (או ב-Nightscout), ועיון בחישובים המפורטים שמוצגים במסך התוסף **OpenAPS SMB** (**הגדרות תצורה ← APS ← פתיחת תוסף**).
 
-Estimated time to complete this objective: **7 days**.
+הזמן המשוער להשלמת משימה זו: **7 ימים**.
 
-**משימה** זו דורשת לקבוע ולהגדיר את הערך “קצב בזאלי מרבי” (max-basal), כפי שמתואר ב[תכונות OpenAPS](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to). ניתן להגדיר ערך זה ב[הגדרות ← OpenAPS SMB](#Preferences-openaps-smb-settings). ב[מצב פשוט](#preferences-simple-mode), **AAPS** מגדיר ערך זה אוטומטית ואין צורך לשנות אותו. If you are still using a virtual pump, make sure this safety setting is set in both **AAPS** and your insulin pump.
+**משימה** זו דורשת לקבוע ולהגדיר את הערך “קצב בזאלי מרבי” (max-basal), כפי שמתואר ב[תכונות OpenAPS](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to). ניתן להגדיר ערך זה ב[הגדרות ← OpenAPS SMB](#Preferences-openaps-smb-settings). ב[מצב פשוט](#preferences-simple-mode), **AAPS** מגדיר ערך זה אוטומטית ואין צורך לשנות אותו. אם אתם עדיין משתמשים במשאבה וירטואלית, ודאו שהגדרת בטיחות זו מוגדרת גם ב־**AAPS** וגם במשאבת האינסולין שלכם.
 
 ייתכן שתרצו להגדיר את [יעד הסוכר ב**פרופיל**](#profile-glucose-targets) גבוה מהרגיל עד שתרגישו בנוח עם החישובים וההגדרות של **AAPS**. ניתן לנסות להגדיר את **יעד הסוכר** ב**פרופיל** בטווח צר יותר (למשל, ברוחב של 1 mmol/L או פחות [20 mg/dL או פחות]) ולבחון את ההתנהגות שמתקבלת.
 
-![Stop sign](../images/sign_stop.png)
+![תמרור עצור](../images/sign_stop.png)
 
 ```{admonition} If you have been using a virtual pump, change to a real insulin pump now!
 :class: note
 
-If you are open looping with a virtual pump **stop here**. יש ללחוץ על **אימות** בסוף **משימה** זו רק לאחר שעברתם לשימוש במשאבה "אמיתית" שמזריקה אינסולין.
+אם אתם מפעילים לולאה פתוחה עם משאבה וירטואלית, **עצרו כאן**. יש ללחוץ על **אימות** בסוף **משימה** זו רק לאחר שעברתם לשימוש במשאבה "אמיתית" שמזריקה אינסולין.
 
 ```
 
-![blank](../images/blank.png)
+![ריק](../images/blank.png)
 
 (objectives-objective6)=
 ## משימה 6: מתחילים לסגור לולאה עם השהיה עקב ערך סוכר נמוך
 
-![Warning sign](../images/sign_warning.png)
+![סמל אזהרה](../images/sign_warning.png)
 ```{admonition} Closed loop will not correct high **BG** values in **Objective 6** as it is limited to **Low Glucose Suspend** only!
 :class: note
 עדיין יהיה צורך לתקן בעצמכם ערכי סוכר גבוהים (ידנית, בתיקונים עם המשאבה או עם עט)!
 ```
 
-במסגרת **משימה 6**, תסגרו את הלולאה ותפעילו את מצב **השהיה עקב ערך סוכר נמוך** (LGS), כאשר [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) מוגדר לאפס. You have to remain in LGS mode for 5 days to complete this **objective**. You should use this time to check if your **Profile** settings are accurate and LGS events are not triggered too often.
+במסגרת **משימה 6**, תסגרו את הלולאה ותפעילו את מצב **השהיה עקב ערך סוכר נמוך** (LGS), כאשר [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) מוגדר לאפס. עליכם להישאר במצב LGS במשך 5 ימים כדי להשלים **משימה** זו. יש לנצל זמן זה כדי לבדוק שהגדרות ה**פרופיל** מדויקות ושאירועי LGS אינם מופעלים לעיתים קרובות מדי.
 
-Minimal time to complete this objective: **5 days**. חובה להמתין את זמן זה. You cannot proceed to the next **Objective** before this time is up.
+הזמן המזערי להשלמת משימה זו: **5 ימים**. חובה להמתין את זמן זה. לא ניתן להתקדם ל**משימה** הבאה לפני שזמן זה יחלוף.
 
-It is crucial that your current **Profile** (basal, ISF, IC) have been well tested before you close your loop in **LGS** mode. Incorrect **Profile** settings might force you into hypo situations which have to be treated manually. An accurate **Profile** will help reduce the need for low glucose treatments during the 5 days period.
+חיוני שה**פרופיל** הנוכחי שלכם (בזאלי, ISF, IC) ייבדק היטב לפני סגירת הלולאה במצב **LGS**. הגדרות **פרופיל** שגויות עלולות לגרום למצבי היפוגליקמיה שיש לטפל בהם ידנית. **פרופיל** מדויק יסייע להפחית את הצורך בטיפול בסוכר נמוך במהלך תקופת 5 הימים.
 
 **אם עדיין יש אירועים תכופים או חמורים של סוכר נמוך, שקלו לכוונן את [ה-DIA של סוג האינסולין](#Config-Builder-insulin-dia), את הבזאלי, את ה-ISF ואת יחסי הפחמימות.** פנו לקבוצת [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) או [Discord](https://discord.gg/4fQUWHZ4Mw), שבהן יש דיונים רבים בנושא.
 
 
-During **Objective 6**, **AAPS** will override the maxIOB setting to zero. **This override will end when moving to Objective 7.**
+במהלך **משימה 6**, **AAPS** יעקוף את הגדרת maxIOB ויקבע אותה לאפס. **עקיפה זו תסתיים במעבר למשימה 7.**
 
-This means that when you are on **Objective 6**, if sensor glucose levels are dropping, **AAPS** will reduce your basal insulin delivery for you. אבל אם רמות הסוכר בחיישן עולות, **AAPS** יעלה את הקצב הבזאלי מעל ערך ה**פרופיל** רק אם **ה-IOB הבזאלי** שלילי כתוצאה מ-**LGS** קודם. אחרת, **AAPS** לא יעלה את הקצב הבזאלי מעל ערך הפרופיל הנוכחי שלכם, גם אם רמות הגלוקוז עולות. This caution is to avoid hypos as you are learning to use **AAPS**.
+המשמעות היא שב**משימה 6**, אם רמות הגלוקוז בחיישן יורדות, **AAPS** יפחית עבורכם את מתן האינסולין הבזאלי. אבל אם רמות הסוכר בחיישן עולות, **AAPS** יעלה את הקצב הבזאלי מעל ערך ה**פרופיל** רק אם **ה-IOB הבזאלי** שלילי כתוצאה מ-**LGS** קודם. אחרת, **AAPS** לא יעלה את הקצב הבזאלי מעל ערך הפרופיל הנוכחי שלכם, גם אם רמות הגלוקוז עולות. זהירות זו נועדה למנוע היפוגליקמיה בזמן שאתם לומדים להשתמש ב־**AAPS**.
 
-**As a consequence, you have to handle high glucose values with manual insulin bolus corrections.**
+**כתוצאה מכך, עליכם לטפל בערכי גלוקוז גבוהים באמצעות בולוסי תיקון ידניים של אינסולין.**
 
-- If your IOB is negative (see screenshot below) a temporary basal rate (TBR) > 100% can be triggered in **Objective 6**.
+- אם ה-IOB שלכם שלילי (ראו צילום מסך להלן), בזאלי זמני (TBR) > 100% עשוי להיות מופעל ב**משימה 6**.
 
-![Example negative IOB](../images/objectives/Objective6_negIOB.png)
+![דוגמה ל-IOB שלילי](../images/objectives/Objective6_negIOB.png)
 
 - הגדירו את טווח המטרה שלכם מעט גבוה יותר ממה שאליו אתם בדרך כלל מכוונים אליו, רק ליתר ביטחון.
 - הפעילו את מצב 'השהיה עקב ערך סוכר נמוך': לחצו על סמל הלולאה במסך הראשי ובחרו **השהיה עקב ערך סוכר נמוך** כמצב הפעלה.
@@ -161,58 +161,58 @@ This means that when you are on **Objective 6**, if sensor glucose levels are dr
 (objectives-objective7)=
 ## משימה 7: כוונון לולאה סגורה, העלאת האינסולין הפעיל המרבי מ-0 והורדה מדורגת של ערכי המטרה
 
-To complete **Objective 7** you have to close your loop and raise your [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over). **maxIOB** אופס אוטומטית ב**משימה 6**, בשל מצב השהיה עקב ערך סוכר נמוך. This is no longer the case. **AAPS** will start to use your defined maxIOB value to correct high glucose values. ב[מצב פשוט](#preferences-simple-mode), **AAPS** מגדיר את maxIOB אוטומטית ואין צורך לשנות אותו.
+להשלמת **משימה 7**, עליכם לסגור את הלולאה ולהעלות את [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over). **maxIOB** אופס אוטומטית ב**משימה 6**, בשל מצב השהיה עקב ערך סוכר נמוך. כעת זה כבר אינו המצב. **AAPS** יתחיל להשתמש בערך maxIOB שהגדרתם כדי לתקן ערכי גלוקוז גבוהים. ב[מצב פשוט](#preferences-simple-mode), **AAPS** מגדיר את maxIOB אוטומטית ואין צורך לשנות אותו.
 
-Minimal time to complete this objective: **1 day**. חובה להמתין את זמן זה. It is not possible to proceed to the next **Objective** until this period of time has expired.
+הזמן המזערי להשלמת משימה זו: **1 יום**. חובה להמתין את זמן זה. לא ניתן להתקדם ל**משימה** הבאה עד שפרק זמן זה יחלוף.
 
-- בחרו **לולאה סגורה**: לחצו על [סמל הלולאה](#AapsScreens-loop-status) במסך הראשי ובחרו **לולאה סגורה** כמצב הפעלה. Stay in **Closed Loop** over a period of 1 day.
+- בחרו **לולאה סגורה**: לחצו על [סמל הלולאה](#AapsScreens-loop-status) במסך הראשי ובחרו **לולאה סגורה** כמצב הפעלה. הישארו ב**לולאה סגורה** במשך 1 יום.
 
 - העלו בהדרגה את 'IOB מרבי עבור SMB' (ב-OpenAPS נקרא 'max-iob') מעל 0, עד שתמצאו את ההגדרות שמתאימות לכם ביותר.
 
-The default recommendation for this setting is “**average meal bolus + 3x max daily basal**”, where “max daily basal” is the maximum hourly value in any time segment of the day.
+ההמלצה הרגילה להגדרה זו היא “**בולוס ארוחה ממוצע + 3x המינון הבזאלי היומי המרבי**”, כאשר “המינון הבזאלי היומי המרבי” הוא הערך השעתי המרבי בכל מקטע זמן במהלך היום.
 
-![max daily basal](../images/MaxDailyBasal2.png)
+![המינון הבזאלי היומי המרבי](../images/MaxDailyBasal2.png)
 
-המלצה זו היא נקודת התחלה. If you use this rule but are experiencing AAPS delivering too much insulin as glucose levels rise, you may need to :
+המלצה זו היא נקודת התחלה. אם אתם משתמשים בכלל זה אך AAPS נותן יותר מדי אינסולין כאשר רמות הגלוקוז עולות, ייתכן שתצטרכו:
 * להוריד את הערך "IOB מרבי עבור SMB";
-* review your **Profile** settings, only making one adjustment at a time.
+* בדקו את הגדרות ה**פרופיל** שלכם ובצעו רק התאמה אחת בכל פעם.
 
-Alternatively, if you are very insulin resistant, raise the **maxIOB** value very cautiously.
+לחלופין, אם יש לכם תנגודת גבוהה מאוד לאינסולין, העלו את ערך **maxIOB** בזהירות רבה.
 
 לאחר שתהיו בטוחים מהו ערך **maxIOB** המתאים לדפוסי הלולאה שלכם, הורידו את **יעדי הסוכר** לרמה הרצויה.
 
 (objectives-objective8)=
-## Objective 8: Adjust basals and ratios if needed, and then enable Autosens
+## משימה 8: התאמת מינונים בזאליים ויחסים במידת הצורך, ולאחר מכן הפעלת Autosens
 
-As part of this **objective**, you will revisit your **Profile**'s performance and will use [Autosens](#Open-APS-features-autosens) functionality as an indicator for wrong settings.
+במסגרת **משימה** זו, תבחנו מחדש את ביצועי ה**פרופיל** שלכם ותשתמשו בתכונת [Autosens](#Open-APS-features-autosens) כסימן להגדרות שגויות.
 
-Minimal time to complete this objective: **7 days**. חובה להמתין את זמן זה. It is not possible to proceed to the next **Objective** until this period of time has expired.
+הזמן המזערי להשלמת משימה זו: **7 ימים**. חובה להמתין את זמן זה. לא ניתן להתקדם ל**משימה** הבאה עד שפרק זמן זה יחלוף.
 
 הפעילו [Autosens](../DailyLifeWithAaps/KeyAapsFeatures.md) למשך 7 ימים (ב[מצב פשוט](#preferences-simple-mode) הוא מופעל כברירת מחדל), ועקבו אחרי [הקו הלבן בגרף של **מסך הסקירה**](#AapsScreens-section-g-additional-graphs), שמראה עלייה או ירידה ברגישות לאינסולין בגלל פעילות גופנית, הורמונים וכו'. עקבו אחרי מסך התוסף **OpenAPS SMB** (**הגדרות תצורה ← APS ← פתיחת תוסף**), שמראה איך **AAPS** מתאים בהתאם את הרגישות, הבזאלי והיעדים.
 
-This is a good time to review your settings for [Sensitivity Detection](#Config-Builder-sensitivity-detection). ניתן לראות את הרגישות במסך הראשי ב[גרף נוסף](#AapsScreens-section-g-additional-graphs).
+זהו זמן טוב לבחון את ההגדרות שלכם ל[זיהוי רגישות](#Config-Builder-sensitivity-detection). ניתן לראות את הרגישות במסך הראשי ב[גרף נוסף](#AapsScreens-section-g-additional-graphs).
 
 בנוסף, ניתן להשתמש ב-[Autotune](#autotune-how-autotune-calculates-adjustments) באופן חד-פעמי כדי לבדוק שהבזאלי עדיין מדויק, או לבצע בדיקת בזאלי רגילה.
 
 (objectives-objective9)=
 ## משימה 9: אפשרו פונקציות oref1 כגון סופר מיקרובולוס (SMB), בשעות היום
 
-In **Objective 9**, you will tackle and use **"Super Micro Bolus (SMB)"** as one core functionality. After working through the mandatory readings you will have a good understanding of what SMBs are, how these work, and why basal is set to zero temporarily after SMBs are given (zero-temping).
+ב**משימה 9**, תלמדו ותשתמשו ב־**"Super Micro Bolus (SMB)"** כאחת מתכונות הליבה. לאחר שתעברו על חומר הקריאה המחייב, תבינו היטב מהם בולוסי SMB, כיצד הם פועלים ומדוע הבזאלי מוגדר זמנית לאפס לאחר מתן בולוסי SMB (zero-temping).
 
-Minimal time to complete this objective: **28 days**. חובה להמתין את זמן זה. You can’t proceed to the next Objective before this time is up.
+הזמן המזערי להשלמת משימה זו: **28 ימים**. חובה להמתין את זמן זה. לא ניתן להתקדם למשימה הבאה לפני שזמן זה חלף.
 
-- The [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb) and [oref1 coverage in the openAPS docs](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html) are must-reads to understand **SMB** and the concept of **zero-temping**.
-- Once done, you can [raise maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) to get **SMBs** working more effectively. maxIOB now includes all **IOB**, not just accumulated basal. This threshold pauses **SMBs** until IOB drops below this value (_e.g._ **maxIOB** is set to 7U and a bolus of 8U is given to cover a meal: SMBs will be paused and not given unless **IOB** drops below 7U). A good start is setting **maxIOB** = **average meal bolus + 3x max daily basal** where "max daily basal" is the maximum hourly value in any time segment of the day. ראו [משימה 7](#objectives-objective7) לעיון.
+- [סעיף SMB בתיעוד זה](#Open-APS-features-super-micro-bolus-smb) ו[תיעוד oref1 ב־openAPS](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html) הם קריאת חובה להבנת **SMB** והמושג **בזאלי זמני אפס**.
+- לאחר מכן ניתן [להעלות את maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) כדי ש־**SMB** יפעלו ביעילות רבה יותר. maxIOB כולל כעת את כל **ה-IOB**, ולא רק אינסולין בזאלי שהצטבר. סף זה משהה **SMB** עד שה-IOB יורד מתחת לערך זה (_למשל_, **maxIOB** מוגדר ל־7U וניתן בולוס של 8U לכיסוי ארוחה: SMB יושהו ולא יינתנו אלא אם **ה-IOB** יורד מתחת ל־7U). נקודת התחלה טובה היא הגדרת **maxIOB** = **בולוס ארוחה ממוצע + 3x המינון הבזאלי היומי המרבי**, כאשר "המינון הבזאלי היומי המרבי" הוא הערך השעתי המרבי בכל מקטע זמן במהלך היום. ראו [משימה 7](#objectives-objective7) לעיון.
 - העריכו את קצב ספיגת הפחמימות, ושקלו לשנות את הפרמטר “min_5m_carbimpact” ב[הגדרות ← הגדרות ספיגה ← min_5m_carbimpact](#Preferences-min_5m_carbimpact) אם הוא נראה לכם איטי מדי או מהיר מדי.
 
 (objectives-objective10)=
 ## משימה 10: אוטומציות
 
-**Automations** become available when **Objective 10** is started.
+**אוטומציות** נעשות זמינות עם תחילת **משימה 10**.
 
-Minimal time to complete this objective: **28 days**. חובה להמתין את זמן זה. You can’t proceed to the next Objective before this time is up.
+הזמן המזערי להשלמת משימה זו: **28 ימים**. חובה להמתין את זמן זה. לא ניתן להתקדם למשימה הבאה לפני שזמן זה חלף.
 
-Read the documentation page [Automation](../DailyLifeWithAaps/Automations.md) first.
+קראו תחילה את דף התיעוד [אוטומציה](../DailyLifeWithAaps/Automations.md).
 
 הגדירו את כלל האוטומציה הבסיסי ביותר; למשל, הפעלת הודעת Android בעוד כמה דקות:
 - פתחו את **ניהול ← אוטומציה** והקישו על הלחצן **+** (**הוספת כלל**).
@@ -224,11 +224,11 @@ Read the documentation page [Automation](../DailyLifeWithAaps/Automations.md) fi
 - תחת **פעולה**, הקישו על "**הוספה**" ובחרו "**הודעה**".
   - הזינו הודעה בכרטיס הפעולה, למשל "האוטומציה הראשונה שלי".
 - הקישו על סמל **שמירה** (למעלה מימין) וודאו שהכלל **מופעל**.
-- Wait until the time triggers the notification (note that depending on your phone, it can be a few minutes late)
+- המתינו עד שהזמן שנקבע יפעיל את ההתראה (שימו לב שבהתאם לטלפון שלכם, ייתכן איחור של כמה דקות)
 
-You can then experiment with setting up a more useful **Automation**. The documentation page gives a few examples, and you can search for "Automation" screenshots on the [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) group. There is also a dedicated channel in the [Discord](https://discord.gg/4fQUWHZ4Mw) community.
+לאחר מכן תוכלו להתנסות בהגדרת **אוטומציה** שימושית יותר. דף התיעוד מספק כמה דוגמאות, וניתן לחפש צילומי מסך של "Automation" בקבוצת [Facebook](https://www.facebook.com/groups/AndroidAPSUsers). יש גם ערוץ ייעודי בקהילת [Discord](https://discord.gg/4fQUWHZ4Mw).
 
-למשל, אם אתם אוכלים אותה ארוחת בוקר באותה שעה בכל בוקר לפני הלימודים/העבודה, ניתן ליצור **אוטומציה** כגון "before-breakfast-target" כדי להגדיר **יעד זמני** נמוך מעט יותר 30 דקות לפני ארוחת הבוקר. במקרה כזה, סביר להניח שהתנאי שלכם יכלול "זמן חוזרני" המורכב מבחירת ימים ספציפיים בשבוע (לדוגמה: ראשון, שני, שלישי, רביעי, חמישי) ושעה מסוימת (06:30 בבוקר). The action will consist of "Start temp target" with a lower than usual target value and a 30 minutes duration.
+למשל, אם אתם אוכלים אותה ארוחת בוקר באותה שעה בכל בוקר לפני הלימודים/העבודה, ניתן ליצור **אוטומציה** כגון "before-breakfast-target" כדי להגדיר **יעד זמני** נמוך מעט יותר 30 דקות לפני ארוחת הבוקר. במקרה כזה, סביר להניח שהתנאי שלכם יכלול "זמן חוזרני" המורכב מבחירת ימים ספציפיים בשבוע (לדוגמה: ראשון, שני, שלישי, רביעי, חמישי) ושעה מסוימת (06:30 בבוקר). הפעולה תהיה "Start temp target", עם ערך מטרה נמוך מהרגיל ומשך של 30 דקות.
 
 ## כאשר כל המשימות הושלמו
 

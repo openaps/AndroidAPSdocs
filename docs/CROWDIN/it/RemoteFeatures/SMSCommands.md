@@ -4,34 +4,34 @@
 :depth: 2
 ```
 
-Most remote adjustments (temp targets, carbs, profile switches and, once the client is paired, boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). SMS commands remain an alternative that works without internet, and the only remote option if you use an iPhone as a follower and do not have **AAPSClient** yet.
+La maggior parte delle modifiche da remoto (target temporanei, carboidrati, cambi profilo e, quando il client è accoppiato, boli) si può fare con l'[app **AAPSClient**](../RemoteFeatures/RemoteMonitoring.md) su un telefono Android con connessione internet, vedi [Controllo Master ↔ Client](#client-master-control) (è in sviluppo una versione di **AAPSClient** per iPhone, vedi [AAPSClient](AapsClient.md)). I comandi SMS restano un'alternativa che funziona senza internet, e sono l'unica opzione remota se usi un iPhone come follower e non hai ancora **AAPSClient**.
 
 **I comandi SMS sono molto utili:**
-1. For routine remote control
+1. Per il controllo remoto di routine
 
-2. If you want to remotely bolus insulin without a paired **AAPSClient**
+2. Se vuoi erogare un bolo da remoto senza un **AAPSClient** accoppiato
 
-3. In a region of poor internet reception, where text messages are able to get through, but data/internet phone reception is limited. È molto utile quando vai in zone isolate (per esempio in campeggio o a sciare).
+3. In una zona con poca copertura internet, dove gli SMS passano ma la rete dati è limitata. È molto utile quando vai in zone isolate (per esempio in campeggio o a sciare).
 
-4. If your other method of remote control (**AAPSClient**) is temporarily not working
+4. Se il tuo altro metodo di controllo remoto (**AAPSClient**) non funziona temporaneamente
 
-## Safety First
+## Prima di tutto la sicurezza
 
-If you enable **SMS Communicator** in **AAPS**, consider that the phone which is set up to give remote commands could be stolen, and/or used by someone else. Always lock your phone handset with at least a PIN. A strong password and/ or biometric lock are highly recommended, and ensure this is different from your APK Master password (the password which is required to export **AAPS** settings).
+Se abiliti **Comunicazioni SMS** in **AAPS**, tieni presente che il telefono impostato per dare i comandi remoti potrebbe essere rubato e/o usato da un'altra persona. Blocca sempre il telefono almeno con un PIN. Sono molto consigliati una password robusta e/o il blocco biometrico. Assicurati che sia diversa dalla password master dell'APK (la password richiesta per esportare le impostazioni di **AAPS**).
 
-Inoltre, è consigliato consentire un [secondo numero di telefono](#SMSCommands-authorized-phone-numbers) per i comandi SMS. This way, you can use the second number to [disable](#SMSCommands-other) SMS communicator in case your main remote phone gets compromised.
+Inoltre, è consigliato consentire un [secondo numero di telefono](#SMSCommands-authorized-phone-numbers) per i comandi SMS. In questo modo puoi usare il secondo numero per [disattivare](#SMSCommands-other) Comunicazioni SMS nel caso il tuo telefono remoto principale venga compromesso.
 
-Il tempo minimo predefinito tra due comandi di bolo è di 15 minuti, contati dal momento in cui il micro accetta un bolo. For safety reasons, you have to add at least two authorised phone numbers to change this to a shorter time delay. If you try to remotely bolus again within 15 minutes of the previous bolus, you will receive the response “Remote bolus not available. Riprova più tardi”
+Il tempo minimo predefinito tra due comandi di bolo è di 15 minuti, contati dal momento in cui il micro accetta un bolo. Per motivi di sicurezza devi aggiungere almeno due numeri di telefono autorizzati per ridurre questo tempo di attesa. Se provi a erogare di nuovo un bolo da remoto entro 15 minuti dal bolo precedente, ricevi la risposta “Bolo remoto non disponibile. Riprova più tardi”
 
-AAPS will also inform you by text message if your remote commands, such as a bolus or a profile change, have been carried out. It is advisable to set this up so that confirmation texts are sent to at least two different phone numbers in case one of the receiving phones is stolen.
+AAPS ti avvisa con un SMS anche quando i tuoi comandi remoti, come un bolo o un cambio profilo, sono stati eseguiti. È consigliabile configurare l'invio dei messaggi di conferma ad almeno due numeri di telefono diversi, nel caso uno dei telefoni riceventi venga rubato.
 
-**If you bolus through SMS Commands, you must enter carbs separately (second SMS, AAPSClient...)!** If you fail to do so, the IOB would be correct with too low COB, potentially leading to not performed correction bolus as **AAPS** assumes that you have too much active insulin.
+**Se eroghi un bolo con i comandi SMS, devi inserire i carboidrati separatamente (secondo SMS, AAPSClient...)!** Se non lo fai, l'insulina attiva (IOB) sarà corretta ma i CHO attivi (COB) troppo bassi, e questo può impedire un bolo di correzione, perché **AAPS** pensa che tu abbia troppa insulina attiva.
 
-For the sensitive commands, an authenticator app with a time-based one-time password must be used to increase safety.
+Per i comandi sensibili devi usare un'app di autenticazione con password monouso a tempo, per aumentare la sicurezza.
 
-If you want to remove the ability of a caregiver phone to send SMS commands, use the emergency button “[Reset Authenticators](#sms-commands-authenticator-setup)” in **AAPS** or send the SMS command “[SMS stop](#SMSCommands-other)”. By resetting authenticators you make ALL the caregivers' phones invalid. Dovrai configurarli di nuovo.
+Se vuoi togliere a un telefono di un caregiver la possibilità di inviare comandi SMS, usa il pulsante di emergenza “[Resetta autenticatori](#sms-commands-authenticator-setup)” in **AAPS** oppure invia il comando SMS “[SMS stop](#SMSCommands-other)”. Se resetti gli autenticatori, TUTTI i telefoni dei caregiver diventano non validi. Dovrai configurarli di nuovo.
 
-## Setup SMS commands
+## Configura i comandi SMS
 
 ```{contents} The overall process is as follows
 :depth: 1
@@ -43,36 +43,36 @@ If you want to remove the ability of a caregiver phone to send SMS commands, use
 
 L'autenticazione a due fattori serve a migliorare la sicurezza.
 
-On the caregiver phone, download (from the App store or Google play) and install an Authenticator app. Popular free apps are:
+Sul telefono del caregiver scarica (dall'App Store o da Google Play) e installa un'app di autenticazione. Alcune app gratuite molto usate sono:
   - [Authy](https://authy.com/download/)
   - Google Authenticator - [Android](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2) / [iOS](https://apps.apple.com/de/app/google-authenticator/id388497605)
   - [LastPass Authenticator](https://lastpass.com/auth/)
   - [FreeOTP Authenticator](https://freeotp.github.io/)
 
-These Authenticator apps produce a time-limited, one-time 6-digit password, similar to mobile banking or shopping. You can use an alternative Authenticator app, as long as it supports RFC 6238 TOTP tokens. Microsoft Authenticator non funziona.
+Queste app producono una password monouso di 6 cifre, valida per poco tempo, come quelle di home banking o degli acquisti online. Puoi usare un'altra app di autenticazione, purché supporti i token TOTP RFC 6238. Microsoft Authenticator non funziona.
 
-### Check phone settings
+### Controlla le impostazioni del telefono
 
-On your phone, go to **Apps > AAPS > Permissions**. Assicurati che **SMS** e **Telefono** siano consentiti.
+Sul telefono vai in **App > AAPS > Permessi**. Assicurati che **SMS** e **Telefono** siano consentiti.
 
 ![immagine](../images/remote_control_and_following/remote-control-08.png)
 
 ```{admonition} "App was denied access to SMS"
 :class: tip
-Android può bloccare l'autorizzazione **SMS** per le app che non sono state installate da uno store, come **AAPS**. If you see this message when you grant the **SMS** permission, open the phone's **Settings > Apps > AAPS**, tap the **⋮** menu (top right) and select **Allow restricted settings**. Poi concedi di nuovo l'autorizzazione **SMS**.
+Android può bloccare l'autorizzazione **SMS** per le app che non sono state installate da uno store, come **AAPS**. Se vedi questo messaggio quando concedi l'autorizzazione **SMS**, apri **Impostazioni > App > AAPS** sul telefono, tocca il menu **⋮** (in alto a destra) e seleziona **Consenti impostazioni con restrizioni**. Poi concedi di nuovo l'autorizzazione **SMS**.
 ```
 
 ![All'app è stato negato l'accesso agli SMS](../images/remote_control_and_following/sms_permission_restricted.png)
 
-### Date and time syncing
+### Sincronizzazione di data e ora
 
-The time on both phones must be synchronized. Best practice is set automatically from network. Time differences might lead to authentication problems.
+L'ora dei due telefoni deve essere sincronizzata. La soluzione migliore è impostarla automaticamente dalla rete. Differenze di orario possono causare problemi di autenticazione.
 
-On both the **AAPS** phone and the caregiver phone, check the date and time are synched. Exactly how you do this depends on your specific device, you may need to try out different settings.
+Sia sul telefono con **AAPS** sia su quello del caregiver, controlla che data e ora siano sincronizzate. Come farlo dipende dal tuo dispositivo: potresti dover provare impostazioni diverse.
 
 Esempio (per Samsung S23): **Impostazioni > Gestione generale > Data e ora**: assicurati che **Data e ora automatiche** sia attivo.
 
-Some options may be greyed out, due to needing admin via a family account if the phone has been set up as a child account. This date and time setting is called “set automatically” on a caregiver/parent iPhone. If you are not sure if you have synched the handsets, don’t worry, you can set up the SMS commands and troubleshoot afterward if it seems to be causing problems (ask for help if needed).
+Alcune opzioni potrebbero essere disattivate (in grigio), perché serve l'amministratore di un account famiglia se il telefono è configurato come account di un minore. Su un iPhone del caregiver o del genitore, questa impostazione si chiama “Imposta automaticamente”. Se non sei sicuro che i telefoni siano sincronizzati, non preoccuparti: puoi configurare i comandi SMS e risolvere i problemi dopo, se ne compaiono (chiedi aiuto se serve).
 
 ### Impostazioni di AAPS
 
@@ -80,97 +80,97 @@ Ora che hai controllato le impostazioni del telefono, nell'app **AAPS** vai in [
 
 Apri le impostazioni di **Comunicazioni SMS**.
 
-Abilita **Consenti comandi remoti tramite SMS**. The **Additional mandatory PIN at token end** and **Authenticator setup** options only appear once this is enabled:
+Abilita **Consenti comandi remoti tramite SMS**. Le opzioni **PIN obbligatorio aggiuntivo a fine token** e **Configurazione autenticatore** compaiono solo dopo averlo abilitato:
 
 ![Impostazioni di Comunicazioni SMS](../images/remote_control_and_following/sms_communicator_settings.png)
 
 (SMSCommands-authorized-phone-numbers)=
 #### Numeri di telefono consentiti
 
-Enter the caregiver phone number(s). Include the country code and exclude the first “0” of the phone number, as shown in these examples:
-* UK phone number: +447976304596
-* US phone number: +11234567890
-* FR phone number:  +33612344567
+Inserisci il numero di telefono dei caregiver. Includi il prefisso internazionale ed escludi lo “0” iniziale del numero, come in questi esempi:
+* Numero del Regno Unito: +447976304596
+* Numero degli Stati Uniti: +11234567890
+* Numero della Francia: +33612344567
 * _ecc._
 
-Note that the “+” in front of the number may or may not be required based on your location. To determine this, send a sample text which will show the received format on the **SMS Communicator** plugin screen (**Configuration** → **Communication** → **SMS Communicator** → **Open plugin**).
+Nota che il “+” davanti al numero può essere richiesto o no, a seconda del tuo paese. Per scoprirlo, invia un SMS di prova: il formato ricevuto compare nella schermata del plugin **Comunicazioni SMS** (**Configurazione** → **Comunicazione** → **Comunicazioni SMS** → **Apri plugin**).
 
-If you have more than one phone number to add, separate them by semicolons, with **NO space between numbers** (this is critical!). Seleziona **OK**:
+Se devi aggiungere più di un numero, separali con un punto e virgola, **SENZA spazi tra i numeri** (è fondamentale!). Seleziona **OK**:
 
 ![Numeri di telefono consentiti](../images/remote_control_and_following/sms_allowed_numbers.png)
 
 #### Distanza min bolo remoto
 
-- You can define the minimum delay (in minutes) between two boluses issued via SMS.
-- For safety reasons you have to add at least two authorized phone numbers to edit this value.
+- Puoi definire il ritardo minimo (in minuti) tra due boli inviati tramite SMS.
+- Per motivi di sicurezza devi aggiungere almeno due numeri di telefono autorizzati per modificare questo valore.
 
 #### PIN obbligatorio aggiuntivo a fine token
 
-For safety reasons, the reply code must be followed by a PIN. Choose a PIN which you (and any other caregivers) are going to use at the end of the authenticator code when the SMS command is sent.
+Per motivi di sicurezza, dopo il codice di risposta deve esserci un PIN. Scegli un PIN che tu (e gli altri caregiver) userete alla fine del codice dell'autenticatore quando invii un comando SMS.
 
 Requisiti del PIN:
 
 * almeno 6 cifre
 * solo cifre
 
-For a safer PIN, do not use the same digit many times (_e.g._ 111111) or a sequence (_e.g._ 123456).
+Per un PIN più sicuro, non ripetere troppe volte la stessa cifra (_ad es._ 111111) e non usare una sequenza (_ad es._ 123456).
 
 ![PIN obbligatorio aggiuntivo a fine token](../images/remote_control_and_following/sms_pin.png)
 
 #### Configurazione autenticatore
 
 * Tocca **Configurazione autenticatore** e segui le istruzioni passo passo sullo schermo.
-* Open your installed authenticator app on the _caregiver’s phone_, set up a new connection and
-* Use the caregiver phone to scan the QR code shown under **Scan code to setup AAPS OTP codes**.
+* Apri l'app di autenticazione installata sul _telefono del caregiver_, configura una nuova connessione e
+* Con il telefono del caregiver scansiona il codice QR mostrato sotto **2. Scansiona il codice per configurare i codici OTP di AAPS**.
 
 ![Configurazione dell'autenticatore con il codice QR](../images/remote_control_and_following/sms_authenticator_setup.png)
 
-* Under **Test One-Time-Password**, enter the one-time passcode from the authenticator app on the caregiver phone followed by your PIN in **Code to check**:
+* Sotto **3. Prova One-Time-Password** inserisci la password monouso dell'app di autenticazione sul telefono del caregiver, seguita dal tuo PIN, in **Codice controllo**:
 
 Esempio:
-* The token from the authenticator app is 457051
+* Il token dell'app di autenticazione è 457051
 * Il tuo PIN obbligatorio è 2401
-* Code to check: 4570512401
+* Codice controllo: 4570512401
 
-If the entry is correct, the red text “WRONG PIN” will change automatically to a green “OK”. **There is no button you can press!** The process is now complete, there is no “OK” button you need to press after entering the code:
+Se l'inserimento è corretto, il testo rosso “WRONG PIN” (PIN ERRATO) diventa automaticamente un “OK” verde. **Non c'è nessun pulsante da premere!** La procedura è ormai completa: dopo aver inserito il codice non devi premere nessun pulsante “OK”:
 
 ![Prova One-Time-Password e Resetta autenticatori](../images/remote_control_and_following/sms_authenticator_test.png)
 
 Ora i comandi SMS dovrebbero essere configurati.
 
-Usa il pulsante **Resetta autenticatori** in fondo alla schermata **Configurazione autenticatore** se vuoi rimuovere gli autenticatori configurati. (By resetting authenticator you make ALL already provisioned authenticators invalid. Dovrai configurarli di nuovo.)
+Usa il pulsante **Resetta autenticatori** in fondo alla schermata **Configurazione autenticatore** se vuoi rimuovere gli autenticatori configurati. (Se resetti gli autenticatori, tutti quelli già configurati diventano non validi. Dovrai configurarli di nuovo.)
 
-## SMS commands usage
+## Uso dei comandi SMS
 
 ### Primi passi con i comandi SMS
 
-1)  To check you have set everything up correctly, test the connection by typing “bg” as an SMS message from the caregiver phone to the **AAPS** phone. Dovresti ricevere una risposta simile a questa:
+1)  Per controllare di aver configurato tutto correttamente, prova la connessione scrivendo “bg” in un SMS dal telefono del caregiver al telefono con **AAPS**. Dovresti ricevere una risposta simile a questa:
 
 ![immagine](../images/remote_control_and_following/remote-control-06.png)
 
-If you don't receive any response, check the [Troubleshooting](#SMSCommands-troubleshooting) section below.
+Se non ricevi nessuna risposta, controlla la sezione [Risoluzione problemi](#SMSCommands-troubleshooting) qui sotto.
 
-2)  Now try an SMS command that requires the authenticator, _e.g._ “target hypo”. The caregiver’s phone will receive a text back, prompting you to enter the **six-digit authenticator password** from the authenticator app, followed by the additional secret **PIN** known only by caregivers/followers (a string of twelve digits in total, assuming your PIN has 6 digits).
+2)  Ora prova un comando SMS che richiede l'autenticatore, _ad es._ “target hypo”. Il telefono del caregiver riceverà un messaggio che ti chiede di inserire la **password di sei cifre dell'autenticatore** dall'app di autenticazione, seguita dal **PIN** segreto aggiuntivo che conoscono solo i caregiver/follower (in totale una stringa di dodici cifre, se il tuo PIN ha 6 cifre).
 
-When you try sending an SMS command for the first time, try it in the presence of the **AAPS** phone, to see how it works:
+La prima volta che invii un comando SMS, provalo con il telefono con **AAPS** a portata di mano, per vedere come funziona:
 
 ![immagine](../images/remote_control_and_following/remote-control-16.png)
 
-The caregiver’s phone will receive an SMS in reply from **AAPS** to confirm if the remote SMS command has been carried out successfully.
+Il telefono del caregiver riceverà da **AAPS** un SMS di risposta che conferma se il comando SMS remoto è stato eseguito con successo.
 
-Se il comando riesce, ricevi una risposta che lo conferma. Se c'è un problema, ricevi un messaggio di errore. See [Troubleshooting](#SMSCommands-troubleshooting) below for common errors.
+Se il comando riesce, ricevi una risposta che lo conferma. Se c'è un problema, ricevi un messaggio di errore. Vedi [Risoluzione problemi](#SMSCommands-troubleshooting) qui sotto per gli errori più comuni.
 
-**Hint**: It can be useful to have unlimited SMS on your phone plan (for each phone used) if a lot of SMS will be sent.
+**Suggerimento**: se invii molti SMS, può essere utile avere SMS illimitati nel piano telefonico (per ogni telefono usato).
 
-### Delivering mealtime boluses through SMS commands
+### Erogare i boli del pasto con i comandi SMS
 
-Remote bolusing of insulin can be done via **SMS Commands** or through a paired **AAPSClient** (see [Master ↔ Client control](#client-master-control)); it cannot be done through the Nightscout website. Carbs can be announced through SMS or **AAPSClient** as well. With SMS, it is not possible to send both carbs and insulin commands in one single SMS message. These commands must be sent separately as follows:
+Puoi erogare un bolo da remoto con i **comandi SMS** o con un **AAPSClient** accoppiato (vedi [Controllo Master ↔ Client](#client-master-control)); non si può fare dal sito Nightscout. Anche i carboidrati si possono dichiarare con gli SMS o con **AAPSClient**. Con gli SMS non puoi inviare insieme i comandi dei carboidrati e dell'insulina in un unico messaggio. Devi inviarli separatamente, così:
 
-1)  Send the insulin bolus (_e.g._“bolus 2” will command a bolus of 2 units) through SMS commands is equivalent to **Treatments** → **Insulin** in **AAPS**. 2)  Send the carbs (_e.g._ “carbs 20” will announce 20g of carbs). This is equivalent to **Treatments** → **Carbs** in **AAPS**.
+1)  Invia il bolo di insulina (_ad es._ “bolus 2” comanda un bolo di 2 unità) con i comandi SMS: equivale a **Trattamenti** → **Insulina** in **AAPS**. 2)  Invia i carboidrati (_ad es._ “carbs 20” dichiara 20 g di carboidrati). Equivale a **Trattamenti** → **Carboidrati** in **AAPS**.
 
-To avoid hypos, it is a good idea to start conservatively, by bolusing **less insulin** than would be needed according to your carb ratio, because you are not taking into account the current glucose level or glucose trend.
+Per evitare le ipoglicemie conviene partire con prudenza, erogando **meno insulina** di quella necessaria secondo il tuo rapporto insulina/carboidrati, perché non tieni conto della glicemia attuale né del suo andamento.
 
-**L'ordine in cui invii questi comandi è importante**. If you announce a large amount of carbs by any route, and have SMBs enabled, **AAPS** may immediately respond by giving a partial bolus of insulin. So, if you then try to send an insulin bolus _after_ announcing the carbs, you may have a frustrating delay and a “bolus in progress” message, and you then need to check what has been given as an SMB. Or, if you do not realise an SMB is being delivered, and your own subsequent bolus is also successful, too much insulin may be delivered for the meal overall. Therefore, if bolusing for meals remotely, always send the insulin bolus _before_ the carb announcement. If you prefer, you can combine **AAPSClient** with SMS commands: carbs entered on a paired **AAPSClient** need no authentication code and are therefore quicker than SMS commands. Carbs or other treatments entered on the Nightscout website are **not** applied while client control is on; **AAPS** is then in [hardened mode](#client-master-control-hardened-mode).
+**L'ordine in cui invii questi comandi è importante**. Se dichiari una grande quantità di carboidrati in qualsiasi modo e gli SMB sono abilitati, **AAPS** può rispondere subito erogando un bolo parziale di insulina. Quindi, se provi a inviare un bolo di insulina _dopo_ aver dichiarato i carboidrati, puoi avere un ritardo fastidioso e il messaggio “bolo in corso”, e poi devi controllare cosa è stato erogato come SMB. Oppure, se non ti accorgi che un SMB è in erogazione e anche il tuo bolo va a buon fine, per quel pasto può essere erogata troppa insulina. Perciò, se eroghi i boli del pasto da remoto, invia sempre il bolo di insulina _prima_ di dichiarare i carboidrati. Se preferisci, puoi combinare **AAPSClient** con i comandi SMS: i carboidrati inseriti su un **AAPSClient** accoppiato non richiedono un codice di autenticazione e quindi sono più rapidi dei comandi SMS. I carboidrati o gli altri trattamenti inseriti sul sito Nightscout **non** vengono applicati mentre il controllo client è attivo; **AAPS** è allora in [modalità protetta](#client-master-control-hardened-mode).
 
 (SMSCommands-commands)=
 ## Comandi
@@ -180,35 +180,35 @@ To avoid hypos, it is a good idea to start conservatively, by bolusing **less in
 :local: true
 ```
 
-Commands must be sent in English, the response will be in your local language if the response string is already [translated](#translations-translate-strings-for-AAPS-app). The commands are not case-sensitive, you can use lower or upper case.
+I comandi vanno inviati in inglese; la risposta sarà nella tua lingua se la stringa di risposta è già [tradotta](#translations-translate-strings-for-AAPS-app). I comandi non fanno differenza tra maiuscole e minuscole: puoi usare il minuscolo o il maiuscolo.
 
 ![Esempio di comandi SMS](../images/remote_control_and_following/SMSCommands.png)
 
-The **SMS Commands Tables** below show all the possible SMS commands. _Example values_ are given, to aid understanding. The commands have the same range of possible values (targets, percent profile etc.) which are allowable in the **AAPS** app itself.
+Le **tabelle dei comandi SMS** qui sotto mostrano tutti i comandi SMS possibili. Per capire meglio, sono dati dei _valori di esempio_. I comandi accettano gli stessi intervalli di valori (target, percentuale del profilo ecc.) consentiti nell'app **AAPS**.
 
 (authentication-or-not)=
 ### Autenticazione o no?
 
-Some SMS commands give an immediate response, and some SMS commands require strong **authentication** through the Authenticator app. A simple enquiry like “**BG**” (which requests an update on current glucose) is quick to type, doesn't need authenticating, and returns the **AAPS** status information shown below:
+Alcuni comandi SMS danno una risposta immediata, altri richiedono una **autenticazione** forte con l'app di autenticazione. Una semplice richiesta come “**BG**” (che chiede l'aggiornamento della glicemia attuale) è veloce da scrivere, non richiede autenticazione e restituisce le informazioni di stato di **AAPS** mostrate qui sotto:
 
 ![immagine](../images/remote_control_and_following/remote-control-06.png)
 
-Commands which need more security require a code to be entered, for example:
+I comandi che richiedono più sicurezza chiedono di inserire un codice, per esempio:
 
 ![SMS autenticato](../images/remote_control_and_following/remote-control-07.png)
 
-The *Auth* column in the tables below, indicates whether such a strong authentication is required for each command.
+La colonna *Auth* nelle tabelle qui sotto indica se per ogni comando serve questa autenticazione forte.
 
 ### Dati CGM
 
-| Comando    | Auth | Function & *Response*                                                                                                                                                                                                                                |
+| Comando    | Auth | Funzione e *risposta*                                                                                                                                                                                                                                |
 | ---------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BG         | No   | Returns: last BG, delta, IOB (bolus and basal), COB<br/>*Last BG: 5.6 4min ago, Delta: -0,2 mmol, IOB: 0.20U (Bolus: 0.10U Basal: 0.10U)*                                                                                                      |
+| BG         | No   | Restituisce: ultimo BG, delta, insulina attiva (IOB, bolo e basale), CHO attivi (COB)<br/>*Ultimo BG: 5.6 4min fa, Delta: -0,2 mmol, IOB: 0.20U (Bolo: 0.10U Basale: 0.10U)*                                                                   |
 | CAL 5.6/90 | Sì   | Calibra il CGM con un valore di 5,6/90<br/>(usa il valore adatto alle tue unità di glicemia)<br/>Funziona solo se configurato correttamente in **AAPS**.<br/>*Calibrazione inviata. La ricezione deve essere abilitata in xDrip+.* |
 
 ### Micro
 
-| Comando              | Auth | Function & *Response*                                                                                  |
+| Comando              | Auth | Funzione e *risposta*                                                                                  |
 | -------------------- | ---- | ------------------------------------------------------------------------------------------------------ |
 | PUMP                 | No   | Ultima conn: 1 min fa<br/>Temp: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batt: 100 |
 | PUMP DISCONNECT *30* | Sì   | Per disconnettere il micro per *30* minuti                                                             |
@@ -216,23 +216,23 @@ The *Auth* column in the tables below, indicates whether such a strong authentic
 
 ### Basale
 
-| Comando           | Auth | Function & *Response*            |
-| ----------------- | ---- | -------------------------------- |
-| BASAL 0.3         | Sì   | To start basal 0.3U/h for 30 min |
-| BASAL 0.3 20      | Sì   | To start basal 0.3U/h for 20 min |
-| BASAL 30%         | Sì   | To start basal 30% for 30 min    |
-| BASAL 30% 50      | Sì   | To start basal 30% for 50 min    |
-| BASAL STOP/CANCEL | Sì   | Per fermare la basale temporanea |
+| Comando           | Auth | Funzione e *risposta*                        |
+| ----------------- | ---- | -------------------------------------------- |
+| BASAL 0.3         | Sì   | Per avviare una basale di 0,3 U/h per 30 min |
+| BASAL 0.3 20      | Sì   | Per avviare una basale di 0,3 U/h per 20 min |
+| BASAL 30%         | Sì   | Per avviare una basale al 30% per 30 min     |
+| BASAL 30% 50      | Sì   | Per avviare una basale al 30% per 50 min     |
+| BASAL STOP/CANCEL | Sì   | Per fermare la basale temporanea             |
 
-Alcuni micro accettano una basale temporanea solo in percentuale, altri solo in U/h. If you use the other form, **AAPS** answers *"This pump takes a temp basal only in percent, not in U/h."* (or the reverse) and sets nothing. La durata deve essere un multiplo del passo di durata della basale temporanea del tuo micro.
+Alcuni micro accettano una basale temporanea solo in percentuale, altri solo in U/h. Se usi l'altra forma, **AAPS** risponde *"This pump takes a temp basal only in percent, not in U/h."* (o il contrario) e non imposta nulla. La durata deve essere un multiplo del passo di durata della basale temporanea del tuo micro.
 
 
 ### Loop
 
-| Comando           | Auth | Function & *Response*                                                                                                                                                                                                                                                                          |
+| Comando           | Auth | Funzione e *risposta*                                                                                                                                                                                                                                                                          |
 | ----------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | LOOP STATUS       | No   | La risposta dipende dallo stato attuale:<br/> - *Il loop è disabilitato* se il loop è disabilitato<br/> - *Il loop è abilitato* se il loop è chiuso, aperto o in LGS<br/> - *Micro disconnesso* se il micro è disconnesso<br/> - *Sospeso (10 m)* se il loop è sospeso |
-| LOOP STOP/DISABLE | Sì   | The pump will revert to the pre-programmed basal rate.<br/>*Loop has been disabled*                                                                                                                                                                                                      |
+| LOOP STOP/DISABLE | Sì   | Il micro tornerà alla basale preprogrammata.<br/>*Il loop è stato disabilitato*                                                                                                                                                                                                          |
 | LOOP SUSPEND 20   | Sì   | *Loop sospeso*                                                                                                                                                                                                                                                                                 |
 | LOOP RESUME       | Sì   | *Loop ripreso*                                                                                                                                                                                                                                                                                 |
 | LOOP CLOSED       | Sì   | *Modalità di esecuzione corrente: Loop chiuso*                                                                                                                                                                                                                                                 |
@@ -240,114 +240,114 @@ Alcuni micro accettano una basale temporanea solo in percentuale, altri solo in 
 
 ### Bolo
 
-Remote bolus is not allowed within 15 min (this value is editable only if 2 phone numbers added) after last bolus command or remote commands! In questo caso la risposta sarà *Bolo remoto non disponibile. Try again later.* This response is also sent when the pump is currently delivering a bolus.
+Il bolo remoto non è consentito entro 15 min (questo valore si può modificare solo se hai aggiunto 2 numeri di telefono) dopo l'ultimo comando di bolo o altri comandi remoti! In questo caso la risposta sarà *Bolo remoto non disponibile. Riprova più tardi.* Questa risposta arriva anche quando il micro sta erogando un bolo.
 
-| Comando              | Auth | Function & *Response*                                                                                                                                             |
-| -------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BOLUS 1.2            | Sì   |                                                                                                                                                                   |
-| BOLUS 0.60 MEAL      | Sì   | Delivers the specified 0.60U bolus<br/>**and** sets the [Eating Soon TempTarget](#TempTargets-eating-soon-temp-target)                                      |
-| CARBS 5              | Sì   | Per inserire 5 g, senza bolo                                                                                                                                      |
-| CARBS 5 17:35/5:35PM | Sì   | Per inserire 5 g alle 17:35.<br/>Il formato dell'ora accettato dipende<br/> dall'impostazione dell'ora (12h/24h) del telefono.                        |
-| EXTENDED 2 120       | Sì   | To start extended bolus 2U for 120 min.<br/>Only for [compatible pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
-| EXTENDED STOP/CANCEL | Sì   | Per fermare il bolo esteso                                                                                                                                        |
+| Comando              | Auth | Funzione e *risposta*                                                                                                                                                     |
+| -------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BOLUS 1.2            | Sì   |                                                                                                                                                                           |
+| BOLUS 0.60 MEAL      | Sì   | Eroga il bolo specificato di 0,60 U<br/>**e** imposta il [Target Temporaneo Pasto a breve](#TempTargets-eating-soon-temp-target)                                    |
+| CARBS 5              | Sì   | Per inserire 5 g, senza bolo                                                                                                                                              |
+| CARBS 5 17:35/5:35PM | Sì   | Per inserire 5 g alle 17:35.<br/>Il formato dell'ora accettato dipende<br/> dall'impostazione dell'ora (12h/24h) del telefono.                                |
+| EXTENDED 2 120       | Sì   | Per avviare un bolo esteso di 2 U per 120 min.<br/>Solo per [micro compatibili](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
+| EXTENDED STOP/CANCEL | Sì   | Per fermare il bolo esteso                                                                                                                                                |
 
 ### Profilo
 
-| Comando        | Auth | Function & *Response*                                                                                                                             |
+| Comando        | Auth | Funzione e *risposta*                                                                                                                             |
 | -------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PROFILE STATUS | No   | Current profile and percentage                                                                                                                    |
-| PROFILE LIST   | No   | The current list of profiles in **AAPS**, e.g.:<br/>1. Profile1<br/> 2. Profile2                                                      |
+| PROFILE STATUS | No   | Profilo corrente e percentuale                                                                                                                    |
+| PROFILE LIST   | No   | L'elenco attuale dei profili in **AAPS**, ad es.:<br/>1. Profile1<br/> 2. Profile2                                                    |
 | PROFILE 1      | Sì   | Per passare al profilo 1 dell'elenco.<br/>Usa i numeri restituiti da **PROFILE LIST**,<br/>non i nomi dei profili come li hai salvati |
-| PROFILE 2 30   | Sì   | To switch profile to Profile2 30%                                                                                                                 |
+| PROFILE 2 30   | Sì   | Per passare a Profile2 al 30%                                                                                                                     |
 
 La percentuale deve essere tra 30 e 250 %, come nell'app. Un valore fuori da questo intervallo viene rifiutato prima che ti venga chiesto il codice di autenticazione.
 
-### Temporary Targets
+### Target Temporanei
 
-| Comando                   | Auth | Function & *Response*                     |
-| ------------------------- | ---- | ----------------------------------------- |
-| TARGET MEAL/ACTIVITY/HYPO | Sì   | To set the Temp Target MEAL/ACTIVITY/HYPO |
-| TARGET STOP/CANCEL        | Sì   | To cancel Temp Target                     |
+| Comando                   | Auth | Funzione e *risposta*                                 |
+| ------------------------- | ---- | ----------------------------------------------------- |
+| TARGET MEAL/ACTIVITY/HYPO | Sì   | Per impostare il Target Temporaneo MEAL/ACTIVITY/HYPO |
+| TARGET STOP/CANCEL        | Sì   | Per annullare il Target Temporaneo                    |
 
 
 (SMSCommands-other)=
-### Other
+### Altro
 
-| Comando          | Auth | Function & *Response*                                                                                                                                                                                                                                                  |
-| ---------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RESTART          | Sì   | Riavvia AAPS. Utile se hai problemi che di solito si risolvono con un riavvio.                                                                                                                                                                                         |
-| SMS DISABLE/STOP | Sì   | To disable the SMS Remote Service, reply with the code.<br/>Keep in mind that you'll be able to reactivate it directly<br/>from the **AAPS** master smartphone only.                                                                                       |
-| HELP             | No   | Returns all functions available for interrogation:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>Send further ***HELP ***FUNCTION****** command to list<br/>all options available in this section. |
-| HELP BOLUS       |      | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                                                                                                   |
+| Comando          | Auth | Funzione e *risposta*                                                                                                                                                                                                                                                                         |
+| ---------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RESTART          | Sì   | Riavvia AAPS. Utile se hai problemi che di solito si risolvono con un riavvio.                                                                                                                                                                                                                |
+| SMS DISABLE/STOP | Sì   | Per disattivare il servizio SMS remoto, rispondi con il codice.<br/>Ricorda che potrai riattivarlo<br/>solo direttamente dallo smartphone master con **AAPS**.                                                                                                                    |
+| HELP             | No   | Restituisce tutte le funzioni disponibili per le richieste:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>Invia poi il comando ***HELP ***FUNCTION****** per elencare<br/>tutte le opzioni disponibili in questa sezione. |
+| HELP BOLUS       |      | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                                                                                                                          |
 
 (SMSCommands-troubleshooting)=
-## Troubleshooting and FAQ
+## Risoluzione problemi e domande frequenti
 
 ```{contents} List of questions and issues
 :depth: 1
 :local: true
 ```
 
-### What _can’t_ we do with SMS commands?
+### Cosa _non_ si può fare con i comandi SMS?
 
-1)  **You cannot set a _temporary_ profile switch** (so for example, setting "profile exercise" for 60 minutes), although you can permanently switch to “profile exercise”. I cambi profilo temporanei si possono invece impostare con **AAPSClient**.
+1)  **Non puoi impostare un cambio profilo _temporaneo_** (per esempio “profile exercise” per 60 minuti), anche se puoi passare in modo permanente a “profile exercise”. I cambi profilo temporanei si possono invece impostare con **AAPSClient**.
 
-2)  **You cannot cancel automations** or **set user-defined targets** but there are approximate solutions: As an example, imagine the normal profile target is 5.5. You have set an automation in AAPS, to always set a high target of 7.0 between 2.30pm and 3.30pm because of a sports class in school, and a condition of the automation is that “no temp target exists”. This week, you have been told at short notice that the sports class is cancelled, and is being replaced by a pizza-eating session, but your kid is already at school with the **AAPS** phone. If the high temporary target of 7.0 is started by the automation, and you cancel it (on the **AAPS** phone, or remotely) the conditions for the automation are still met and **AAPS** will simply set the high target again, a minute later.
+2)  **Non puoi annullare le automazioni** né **impostare target personalizzati**, ma ci sono soluzioni approssimative: Per esempio, immagina che il target normale del profilo sia 5,5. Hai impostato in AAPS un'automazione che imposta sempre un target alto di 7,0 tra le 14:30 e le 15:30, per via di un'ora di sport a scuola, e una condizione dell'automazione è che “non esista un target temporaneo”. Questa settimana ti dicono all'ultimo momento che l'ora di sport è annullata e sostituita da una pizzata, ma tuo figlio è già a scuola con il telefono con **AAPS**. Se il target temporaneo alto di 7,0 è avviato dall'automazione e tu lo annulli (sul telefono con **AAPS** o da remoto), le condizioni dell'automazione sono ancora valide e **AAPS** reimposterà semplicemente il target alto un minuto dopo.
 
-**If you did have access to the AAPS phone**, you could uncheck/modify the automation, or, if you don’t want to do that, you could simply set a new temp target of 5.6 for 60 min by pressing on the target on the main screen, or via **Manage** → **Temp Target**. This would prevent the automation from setting the high target of 7.0.
+**Se hai accesso al telefono con AAPS**, puoi disattivare/modificare l'automazione oppure, se non vuoi farlo, impostare un nuovo target temporaneo di 5,6 per 60 min toccando il target nella schermata principale, o da **Gestisci** → **Target Temporaneo**. Così l'automazione non potrà impostare il target alto di 7,0.
 
-**If you don’t have access to the AAPS phone** SMS commands can be used for an approximate fix: for example, by using the command “target meal” to set a target of 5.0 for 45 mins (other default targets are 8.0 for activity or hypo, see Table). Però con i comandi SMS non puoi indicare un valore di target _specifico_ (per esempio 5,6 per 60 minuti): per farlo devi usare **AAPSClient**.
+**Se non hai accesso al telefono con AAPS**, puoi usare i comandi SMS per una soluzione approssimativa: per esempio il comando “target meal” imposta un target di 5,0 per 45 min (gli altri target predefiniti sono 8,0 per activity o hypo, vedi la tabella). Però con i comandi SMS non puoi indicare un valore di target _specifico_ (per esempio 5,6 per 60 minuti): per farlo devi usare **AAPSClient**.
 
 ### Cosa succede se cambio idea su un comando che ho appena inviato?
 
-**AAPS** will only deliver on the most recent command. Quindi, se scrivi “bolus 1.5” e poi, senza autenticarti, invii un nuovo comando “bolus 1”, il comando precedente da 1,5 viene ignorato. **AAPS** will always send the caregiver's phone a response to confirm what the SMS command is before you are prompted to enter the authentication code, as well as a response following the action.
+**AAPS** eroga solo l'ultimo comando ricevuto. Quindi, se scrivi “bolus 1.5” e poi, senza autenticarti, invii un nuovo comando “bolus 1”, il comando precedente da 1,5 viene ignorato. **AAPS** invia sempre al telefono del caregiver una risposta che conferma il comando SMS prima di chiederti il codice di autenticazione, e un'altra risposta dopo l'azione.
 
-### Why didn't I get a response to an SMS command?
+### Perché non ho ricevuto risposta a un comando SMS?
 
-It could be for one of these reasons:
+Può dipendere da uno di questi motivi:
 
-1)  Il messaggio non è arrivato al telefono (problemi di rete). 2)  **AAPS** is still in the process of processing the request (_e.g._ a bolus, which can take some time to deliver depending on your bolus rate). 3)  The **AAPS** phone does not have a good Bluetooth connection to the pump when the command is received, and the command has failed (this usually creates an alarm on the **AAPS** phone).
+1)  Il messaggio non è arrivato al telefono (problemi di rete). 2)  **AAPS** sta ancora elaborando la richiesta (_ad es._ un bolo, che può richiedere un po' di tempo a seconda della velocità di erogazione). 3)  Il telefono con **AAPS** non ha una buona connessione Bluetooth con il micro quando riceve il comando, e il comando non è riuscito (di solito questo fa suonare un allarme sul telefono con **AAPS**).
 
 ### Nessuna risposta ai comandi SMS
 
-On the caregiver phone and/or **AAPS** phone, try disabling the following options :
-* **Send as chat message** ![Disable SMS as chat message](../images/remote_control_and_following/SMSdisableChat.png)
-* If using Android Messages App or Google Messages App, disable RCS messaging:
-  - open the specific SMS conversation in Messages
-  - Select the options ellipsis in the top right corner
+Sul telefono del caregiver e/o su quello con **AAPS**, prova a disattivare queste opzioni:
+* **Invia come messaggio chat** ![Disattiva SMS come messaggio chat](../images/remote_control_and_following/SMSdisableChat.png)
+* Se usi l'app Messaggi di Android o di Google, disattiva gli RCS:
+  - apri la conversazione SMS specifica in Messaggi
+  - Tocca i tre puntini in alto a destra
   - seleziona "Dettagli"
-  - Activate "Only send SMS and MMS messages" ![Disable RCS as chat message](../images/remote_control_and_following/SMSdisableRCS.png)
+  - Attiva "Invia solo SMS e MMS" ![Disattiva RCS come messaggio chat](../images/remote_control_and_following/SMSdisableRCS.png)
 
-### Errors carrying out commands
+### Errori durante l'esecuzione dei comandi
 
-There are several possible reasons the command may not be successful:
+Ci sono diversi motivi per cui il comando può non riuscire:
 
-* SMS commands setup isn’t complete/correct
+* La configurazione dei comandi SMS non è completa o non è corretta
 * Hai inviato un comando con un formato sbagliato (per esempio “disconnect pump 45” invece di “pump disconnect 45”)
-* You used an incorrect, or expired authenticator code (it is usually good to wait a few seconds for a fresh code, if the current one is about to expire)
-* The code+PIN was OK, but there was a delay in the SMS leaving/arriving, which led **AAPS** to calculate that the authenticator code had expired
-* The **AAPS** phone is out of range/contact with the pump
+* Hai usato un codice dell'autenticatore sbagliato o scaduto (di solito conviene aspettare qualche secondo un codice nuovo, se quello attuale sta per scadere)
+* Il codice+PIN era corretto, ma l'SMS è partito o arrivato in ritardo, e per questo **AAPS** ha calcolato che il codice dell'autenticatore era scaduto
+* Il telefono con **AAPS** è fuori portata o senza contatto con il micro
 * Il sistema sta già erogando un bolo
 
-Common errors are shown in the examples below:
+Gli errori più comuni sono mostrati negli esempi qui sotto:
 
 ![immagine](../images/remote_control_and_following/remote-control-17.png)
 
-### How can I stop a command once it has been authenticated?
+### Come posso fermare un comando già autenticato?
 
-Non puoi. However, you can cancel a bolus sent by SMS on the **AAPS** phone itself, by simply cancelling it on the bolusing popup, if you are quick. Many SMS commands (apart from bolusing and carb announcements) can be easily reversed, or actions taken to mitigate unintended effects if a mistake is made.
+Non puoi. Però puoi annullare un bolo inviato con un SMS direttamente sul telefono con **AAPS**, annullandolo nel popup di erogazione, se sei abbastanza veloce. Molti comandi SMS (a parte i boli e la dichiarazione dei carboidrati) si possono annullare facilmente, oppure si può intervenire per ridurne gli effetti non voluti se si sbaglia.
 
-For errors in bolusing and carb announcements, you can still take action. For example, if you have announced 20g carbs but your child only eats 10g and you (or an onhand caregiver) is unable to delete the treatment in the **AAPS** phone directly, you could set a high temporary target, or set a reduced profile, to encourage **AAPS** to be less aggressive.
+Anche per gli errori nei boli e nei carboidrati puoi comunque intervenire. Per esempio, se hai dichiarato 20 g di carboidrati ma tuo figlio ne mangia solo 10, e tu (o un caregiver presente) non puoi eliminare il trattamento direttamente sul telefono con **AAPS**, puoi impostare un target temporaneo alto o un profilo ridotto, per spingere **AAPS** a essere meno aggressivo.
 
 ### SMS multipli
 
-If you receive the same message repeatedly (_e.g._ a profile switch) you may have accidentally set up a looping condition with other apps. Per esempio potrebbe essere xDrip. If so, please ensure that xDrip (or any other app) does not upload treatments to NightScout.
+Se ricevi più volte lo stesso messaggio (_ad es._ un cambio profilo), forse hai creato per sbaglio un ciclo con altre app. Per esempio potrebbe essere xDrip. In tal caso assicurati che xDrip (o qualsiasi altra app) non carichi i trattamenti su NightScout.
 
-If the other app is installed on multiple phones make sure to deactivate upload on all of them.
+Se l'altra app è installata su più telefoni, disattiva il caricamento su tutti.
 
 (sms-commands-too-many-messages)=
-### I am getting far too many text messages from SMS Commands. Can I reduce the frequency, or make them stop?
+### Ricevo troppi messaggi dai comandi SMS. Posso ridurne la frequenza o farli smettere?
 
-Using SMS commands may generate a lot of automated messages from the **AAPS** phone to the caregiver’s phone. You will also receive messages, for example “basal profile in pump updated” if you have automations set up in **AAPS**. It can be useful to have unlimited SMS allowance on your **AAPS** phone plan (and for each caregiver phone used) if a lot of SMS will be sent, and to deactivate SMS notifications, alarms or vibrations on all phones. Non è possibile usare i comandi SMS senza ricevere questi aggiornamenti. Because of this, you may want an alternative way to communicate directly with your child (if they are old enough), instead of SMS. Le app di comunicazione alternative più usate dai caregiver di **AAPS** sono WhatsApp, LINE, Telegram e Facebook Messenger.
+Usare i comandi SMS può generare molti messaggi automatici dal telefono con **AAPS** al telefono del caregiver. Riceverai anche messaggi come “Profilo basale aggiornato nel micro” se in **AAPS** hai delle automazioni. Se invii molti SMS, può essere utile avere SMS illimitati nel piano telefonico del telefono con **AAPS** (e di ogni telefono dei caregiver), e disattivare notifiche, allarmi o vibrazioni degli SMS su tutti i telefoni. Non è possibile usare i comandi SMS senza ricevere questi aggiornamenti. Per questo, se tuo figlio è abbastanza grande, potresti preferire un altro modo per comunicare direttamente con lui, al posto degli SMS. Le app di comunicazione alternative più usate dai caregiver di **AAPS** sono WhatsApp, LINE, Telegram e Facebook Messenger.
 
 È possibile disattivare l'SMS "Profilo basale aggiornato nel micro", quando il cambio profilo arriva da Nightscout. Per farlo, crea un file che si chiama **esattamente** `do_not_send_sms_on_profile_change` nella cartella `extra` della tua cartella AAPS.

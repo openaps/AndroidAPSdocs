@@ -7,8 +7,8 @@
 
 **AAPS**'i uzaktan yönetmek için dört çok etkili araç vardır:
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), mainly for following: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [SMS komutları](#RemoteControl_SMS-Commands) (takipçi telefon Android veya iOS olabilir), 2) [AAPSClient](#RemoteControl_aapsclient) (takipçi cihaz bir Android telefon veya tablet ya da bir Windows, Mac veya Linux bilgisayardır; iPhone'da [uygulamayı kendiniz oluşturursunuz](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS veya başka bir bilgisayar/cihaz), çoğunlukla takip için: o bölümdeki [istemci denetimi](#client-master-control) notuna bakın.  
+4) [Akıllı saatler](#RemoteControl_smartwatches) (Android)
 
 İlk üçü çoğunlukla bakım verenler/ebeveynler için uygundur. Akıllı saatler ise hem bakım verenler/ebeveynler **hem de** diyabetli yetişkinlerin kendileri için çok faydalıdır.
 
@@ -74,9 +74,9 @@ Kullanıcı, her birinde NSClientV3'ü kurarak AAPS ve AAPSClient telefonların�
 
 - Aynı ayarlarda **Nightscout erişim belirteci** alanına belirtecinizi girin. Lütfen [buradaki](https://nightscout.github.io/nightscout/security/#create-a-token) notları izleyin. **AAPS** telefonunda bir **yönetici belirteci** (admin token) kullanın: **AAPS** bununla her takipçi telefon için ayrı bir belirteç oluşturur.
 
-- **Her iki** telefonda da **Websocket'leri kullan** seçeneğini etkinleştirin. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. Her iki telefonda da senkronizasyonu hızlandırırlar, ancak pil kullanımı biraz artar.
+- **Her iki** telefonda da **Websocket'leri kullan** seçeneğini etkinleştirin. **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. Websockets olmadan **AAPSClient**, **AAPS**'i takip edebilir ama kontrol edemez. Her iki telefonda da senkronizasyonu hızlandırırlar, ancak pil kullanımı biraz artar.
 
-  Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+  Nightscout sunucunuz websockets desteklemelidir. Websocket bağlantısı sürekli koparsa uzaktan kontrol çalışmaz. [NSClient'te Sorun Giderme](../GettingHelp/TroubleshootingNsClient.md) sayfasına bakın.
 
 ![Nightscout URL, Nightscout erişim belirteci ve Websocket'leri kullan ile Ayarlar > NSClientV3](../images/preferences/settings_nsclient.png)
 

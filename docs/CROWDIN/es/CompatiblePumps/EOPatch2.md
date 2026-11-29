@@ -261,7 +261,7 @@ Las distintas advertencias se explican a continuación.
 | Advertencia                           | Explicación                                                                                                                                               |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fin de la suspensión de insulina      | El tiempo de suspensión que elegiste ha terminado. Pulsa **Reanudar bomba** en la notificación para reanudar la administración de insulina.               |
-| Reservorio bajo                       | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                                                        |
+| Reservorio bajo                       | La insulina que queda en el parche es menor que la cantidad ajustada en **Alertas de reservorio bajo**.                                                   |
 | Expiración de la vida útil del parche | El periodo de uso del parche ha terminado.                                                                                                                |
 | El parche caducará pronto             | El parche debe descartarse en 1 hora.                                                                                                                     |
 | Activación incompleta del parche      | La activación del parche se interrumpió durante más de 3 minutos después del emparejamiento. Abre la pantalla de la bomba y termina de activar el parche. |

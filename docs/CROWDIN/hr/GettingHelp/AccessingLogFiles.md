@@ -2,14 +2,14 @@
 
 # Pristup datotekama dnevnika
 
-* Connect phone to a computer in file transfer mode
-* Locate the log files in the AAPS data directory, in `Android\data\info.nightscout.androidaps\files`.  
-    The naming of the root storage folder may vary a little depending on the phone.
-* The location is `Android\data\info.nightscout.aapsclient\files` for [AAPSClient](#RemoteControl_aapsclient).
-* Note: log location has changed in **AAPS 3.3**. See the previous versions' documentation if needed.
+* Povežite telefon s računalom u načinu prijenosa datoteka
+* Log datoteke potražite u AAPS-ovoj podatkovnoj mapi, u `Android\data\info.nightscout.androidaps\files`.  
+    Naziv korijenske mape za pohranu može se malo razlikovati ovisno o telefonu.
+* Za [AAPSClient](#RemoteControl_aapsclient) lokacija je `Android\data\info.nightscout.aapsclient\files`.
+* Napomena: lokacija log datoteka promijenjena je u **AAPS-u 3.3**. Po potrebi pogledajte dokumentaciju prethodnih verzija.
 
-![logs](../images/aapslog.png)
+![log datoteke](../images/aapslog.png)
 
-* The current log is a .log file which can be viewed in a number of ways such as [LogCat](https://developer.android.com/studio/debug/am-logcat.html) within Android Studio, any log viewer Android app, or simply as plain text. 
-* Previous log files are zipped and stored in folders in date/time order. 
-* If you are sharing your log file in [discord](https://discord.gg/4fQUWHZ4Mw) to talk about a potential bug, please unzip and upload the file dated before the error occurred.
+* Trenutačni log je .log datoteka koju možete otvoriti na više načina, primjerice u alatu [LogCat](https://developer.android.com/studio/debug/am-logcat.html) unutar Android Studija, u bilo kojoj Android aplikaciji za pregled logova ili jednostavno kao običan tekst. 
+* Prethodne log datoteke komprimirane su u zip i pohranjene u mapama prema datumu i vremenu. 
+* Ako svoju log datoteku dijelite na [Discordu](https://discord.gg/4fQUWHZ4Mw) kako biste razgovarali o mogućoj pogrešci, raspakirajte i učitajte datoteku s datumom prije nastanka pogreške.

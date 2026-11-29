@@ -31,7 +31,7 @@ In **AAPS** v4 vind je de voorkeuren op het scherm **Instellingen**. Er zijn dri
 - Standaard volgt **AAPS** de taal van de telefoon (aanbevolen).
 
 - Wil je **AAPS** in een andere taal dan de telefoon, kies die dan hier. Op Android 13 en nieuwer registreert **AAPS** deze taal in Android als eigen app-taal. Daardoor volgen alle schermen, het hoofdscherm, de widgets en de manier waarop getallen worden geschreven deze taal.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- De instelling heet altijd **Language** (Taal), en elke taal staat in de lijst in haar eigen naam (bijvoorbeeld *Deutsch*, *Français* of *Polski*). Zo kun je je taal altijd terugvinden, ook als **AAPS** op een taal staat die je niet kunt lezen.
 
 - Als je de taal verandert, worden de teksten van **AAPS** meteen in de nieuwe taal getoond. Zie je nog teksten in de oude taal? Start **AAPS** dan opnieuw.
 - Op Android 12 wordt deze instelling niet getoond: **AAPS** gebruikt altijd de taal van de telefoon.
@@ -87,9 +87,9 @@ Kies tussen het lichte thema, het donkere thema of de systeeminstelling van je t
 
 ![Instellingen > Beveiliging](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Welke beveiliging je ook kiest (aangepast wachtwoord, pincode of biometrisch), het venster accepteert ook je **hoofdwachtwoord**. Als je een aangepast wachtwoord of een pincode vergeet, voer dan het hoofdwachtwoord in.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Een aangepast wachtwoord of een pincode die je nooit hebt ingevoerd, telt als geen beveiliging: **AAPS** vraagt er dan niet om.
 
 (Preferences-master-password)=
 ### Hoofdwachtwoord
@@ -115,9 +115,9 @@ Ben je je hoofdwachtwoord vergeten, zie dan [Hoe reset ik het hoofdwachtwoord?](
 
 ### App beveiliging
 
-Als de app beveiligd is, moet je het wachtwoord invoeren of de biometrische verificatie van je telefoon gebruiken om **AAPS** te openen. Dat moet opnieuw als je terugkomt na de [time-out van de beveiliging](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Als de app beveiligd is, moet je het wachtwoord invoeren of de biometrische verificatie van je telefoon gebruiken om **AAPS** te openen. Dat moet opnieuw als je terugkomt na de [time-out van de beveiliging](#Preferences-password-and-pin-retention). Tot je dat doet, blijft het scherm afgedekt: je BG, IOB en grafieken zijn achter het venster niet te lezen.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Als je het venster annuleert of de verificatie mislukt, toont **AAPS** *Autorisatie mislukt* en sluit het zijn scherm. Op de achtergrond blijft het werken als het eerder met succes is geopend.
 
 ### Bolus beveiliging
 
@@ -293,7 +293,7 @@ Alle instellingen voor OpenAPS AMA staan beschreven in het eigen gedeelte in [Be
 
 Alle instellingen voor OpenAPS SMB staan beschreven in het eigen gedeelte in [Belangrijkste functies van AAPS > Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb).
 
-Welke instellingen je ziet, hangt af van je voortgang in de [Doelen](../SettingUpAaps/CompletingTheObjectives.md) en van de [Eenvoudige modus](#preferences-simple-mode). Bij een nieuwe installatie wordt alleen **Gebruik dynamische gevoeligheid** getoond. Als de doelen zijn afgerond, ziet de sectie er zo uit:
+Welke instellingen je ziet, hangt af van je voortgang in de [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md) en van de [Eenvoudige modus](#preferences-simple-mode). Bij een nieuwe installatie wordt alleen **Gebruik dynamische gevoeligheid** getoond. Als de leerdoelen zijn afgerond, ziet de sectie er zo uit:
 
 ![Instellingen > OpenAPS SMB, eerste deel](../images/preferences/settings_openaps_smb_1.png)
 
@@ -378,7 +378,7 @@ Bij gebruik van NSClientV3 moeten alle uploaders de Nightscout API v3 gebruiken.
 - **Zorg ervoor dat de URL is ingevuld ZONDER /api/v1/ aan het eind.**
 - Maak in Nightscout een *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* aan (hiervoor heb je [Nightscout 15](https://nightscout.github.io/update/update/) nodig om de V3 API te gebruiken) en vul het in bij **Nightscout toegangstoken** (niet je API Secret!). Op **AAPSClient** kun je in plaats daarvan de QR-code van de AAPS-telefoon scannen. Daarmee krijgt de client een eigen token. Een client die met de pincode is gekoppeld, krijgt na het koppelen een eigen token van de AAPS-telefoon. Zie [Het eigen Nightscout-token van de client](#client-master-control-own-token).
 - Hiermee kunnen gegevens worden gelezen en geschreven tussen de Nightscout-website en **AAPS**.
-- Als je vastzit in Doel 1, controleer dan goed of je hier geen typfouten hebt gemaakt.
+- Als je vastzit in Leerdoel 1, controleer dan goed of je hier geen typfouten hebt gemaakt.
 - Laat "Websockets gebruiken" aan staan (aanbevolen). Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons.
 
 (Preferences-nsclient-synchronization)=

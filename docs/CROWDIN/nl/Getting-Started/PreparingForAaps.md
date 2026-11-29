@@ -16,9 +16,9 @@ Veel details in de documentatie van **AAPS** die over ervaring gaan, worden pas 
 “Grote kracht brengt grote verantwoordelijkheid met zich mee…”
 
 ### Technische veiligheid
-**AAPS** heeft veel veiligheidsfuncties. Deze leggen beperkingen op, die stap voor stap worden opgeheven als je een reeks [Doelen](../SettingUpAaps/CompletingTheObjectives.md) afrondt. Daarbij test je bepaalde instellingen en beantwoord je meerkeuzevragen. Functies van **AAPS** worden vrijgegeven zodra je de Doelen met succes afrondt. Zo kan de gebruiker veilig en stap voor stap overgaan van Open loop naar Closed loop, en ondertussen de verschillende functies van **AAPS** leren kennen.
+**AAPS** heeft veel veiligheidsfuncties. Deze leggen beperkingen op, die stap voor stap worden opgeheven als je een reeks [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md) afrondt. Daarbij test je bepaalde instellingen en beantwoord je meerkeuzevragen. Functies van **AAPS** worden vrijgegeven zodra je de leerdoelen met succes afrondt. Zo kan de gebruiker veilig en stap voor stap overgaan van Open loop naar Closed loop, en ondertussen de verschillende functies van **AAPS** leren kennen.
 
-De [Doelen](../SettingUpAaps/CompletingTheObjectives.md) zijn gemaakt om je zo goed mogelijk kennis te laten maken met **AAPS**. Daarbij is rekening gehouden met de typische fouten en algemene trends die de ontwikkelaars van **AAPS** bij nieuwe gebruikers hebben gezien. Er kunnen fouten gebeuren, omdat de beginner nog geen ervaring heeft en te snel wil starten met **AAPS**, of omdat hij belangrijke punten over het hoofd heeft gezien. De [Doelen](../SettingUpAaps/CompletingTheObjectives.md) zijn bedoeld om deze problemen zo klein mogelijk te houden.
+De [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md) zijn gemaakt om je zo goed mogelijk kennis te laten maken met **AAPS**. Daarbij is rekening gehouden met de typische fouten en algemene trends die de ontwikkelaars van **AAPS** bij nieuwe gebruikers hebben gezien. Er kunnen fouten gebeuren, omdat de beginner nog geen ervaring heeft en te snel wil starten met **AAPS**, of omdat hij belangrijke punten over het hoofd heeft gezien. De [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md) zijn bedoeld om deze problemen zo klein mogelijk te houden.
 
 ### Medische veiligheid
 ```{admonition} Avoid permanent and painful damage to your eyes and nerves
@@ -64,9 +64,9 @@ Bekende merknamen van SGLT-2-remmers zijn onder andere: Invokana, Farxiga, Jardi
 
 ### Belangrijkste principes van loopen met AAPS
 
-Je moet de belangrijkste principes en begrippen van loopen begrijpen voordat je **AAPS** gebruikt. Dat doe je door tijd te nemen om de documentatie van **AAPS** te lezen, en door de Doelen af te ronden. De Doelen geven je een stevige basis om **AAPS** veilig en goed te gebruiken. De hoeveelheid documentatie over **AAPS** lijkt in het begin misschien overweldigend. Heb geduld en vertrouw op het proces - met de juiste aanpak lukt het je!
+Je moet de belangrijkste principes en begrippen van loopen begrijpen voordat je **AAPS** gebruikt. Dat doe je door tijd te nemen om de documentatie van **AAPS** te lezen, en door de leerdoelen af te ronden. De leerdoelen geven je een stevige basis om **AAPS** veilig en goed te gebruiken. De hoeveelheid documentatie over **AAPS** lijkt in het begin misschien overweldigend. Heb geduld en vertrouw op het proces - met de juiste aanpak lukt het je!
 
-Hoe snel je vooruitgaat, verschilt per persoon. Houd er rekening mee dat het afronden van alle doelen meestal 6 - 9 weken duurt. Veel mensen beginnen al ruim voordat ze **AAPS** gaan gebruiken met het bouwen, installeren en instellen ervan. Om je hierbij te helpen, heeft het systeem een "virtuele pomp". Die kun je gebruiken bij de eerste doelen. Zo leer je **AAPS** kennen zonder dat je er echt insuline mee toedient. Hieronder staat een uitgebreide planning. Let op: bij doel 7 van **AAPS** loop je al gesloten. De latere doelen voegen extra functies toe, zoals **SMB** en **automatiseringen**. Die zijn handig voor sommige gebruikers, maar niet nodig voor de basisfunctie van **AAPS**.
+Hoe snel je vooruitgaat, verschilt per persoon. Houd er rekening mee dat het afronden van alle leerdoelen meestal 6 - 9 weken duurt. Veel mensen beginnen al ruim voordat ze **AAPS** gaan gebruiken met het bouwen, installeren en instellen ervan. Om je hierbij te helpen, heeft het systeem een "virtuele pomp". Die kun je gebruiken bij de eerste leerdoelen. Zo leer je **AAPS** kennen zonder dat je er echt insuline mee toedient. Hieronder staat een uitgebreide planning. Let op: bij Leerdoel 7 van **AAPS** loop je al gesloten. De latere leerdoelen voegen extra functies toe, zoals **SMB** en **automatiseringen**. Die zijn handig voor sommige gebruikers, maar niet nodig voor de basisfunctie van **AAPS**.
 
 Succes met **AAPS** vraagt een actieve houding: je moet bereid zijn om over je BG-gegevens na te denken, en flexibel genoeg zijn om **AAPS** aan te passen om je resultaten te verbeteren. Je kunt een sport bijna niet leren door alleen de regels te lezen. Hetzelfde geldt voor **AAPS**.
 
@@ -161,32 +161,32 @@ Zowel **Nightscout** als **AAPS** moeten ongeveer één keer per jaar worden bij
 (preparing-how-long-will-it-take)=
 ## Hoe lang duurt het om alles in te stellen?
 
-Zoals eerder gezegd is het gebruik van **AAPS** meer een “reis” waar je persoonlijk tijd in moet steken. Het is geen eenmalige installatie. Volgens de huidige schattingen duurt het in totaal ongeveer 4 tot 6 maanden om **AAPS** te bouwen, **AAPS** en de **CGM**-software te installeren en in te stellen, en van een open loop naar een hybride gesloten loop met **AAPS** te gaan. Daarom raden we aan om zo snel mogelijk de **AAPS**-app te bouwen en met de eerste doelen te beginnen, ook als je nog een ander systeem voor insulinetoediening gebruikt (je kunt tot doel 5 een virtuele pomp gebruiken).
+Zoals eerder gezegd is het gebruik van **AAPS** meer een “reis” waar je persoonlijk tijd in moet steken. Het is geen eenmalige installatie. Volgens de huidige schattingen duurt het in totaal ongeveer 4 tot 6 maanden om **AAPS** te bouwen, **AAPS** en de **CGM**-software te installeren en in te stellen, en van een open loop naar een hybride gesloten loop met **AAPS** te gaan. Daarom raden we aan om zo snel mogelijk de **AAPS**-app te bouwen en met de eerste leerdoelen te beginnen, ook als je nog een ander systeem voor insulinetoediening gebruikt (je kunt tot Leerdoel 5 een virtuele pomp gebruiken).
 
-Bij sommige doelen moet een bepaald aantal dagen voorbijgaan, zodat je zeker weet dat je de nieuwe functies begrijpt. Je kunt deze wachttijd niet overslaan. Deze minimale wachttijden zijn er voor je eigen veiligheid.
+Bij sommige leerdoelen moet een bepaald aantal dagen voorbijgaan, zodat je zeker weet dat je de nieuwe functies begrijpt. Je kunt deze wachttijd niet overslaan. Deze minimale wachttijden zijn er voor je eigen veiligheid.
 
 Hier is een globale planning:
 
-| Taken                                                       |         Ongeveer tijd          |
-| ----------------------------------------------------------- |:------------------------------:|
-| De documentatie voor het eerst lezen                        |           1-2 dagen            |
-| GitHub instellen voor de browser build                      |            1-4 uur             |
-| Een rapportageserver opzetten                               |             1 uur              |
-| Een CGM-app installeren (xDrip, BYODA, …)                   |             1 uur              |
-| CGM → xDrip → AAPS voor het eerst instellen                 |             1 uur              |
-| AAPS → pomp voor het eerst instellen                        |             1 uur              |
-| AAPS → Nightscout/Tidepool instellen (alleen rapportage)    |             1 uur              |
-| Optioneel: Nightscout ↔ **AAPS** & NSFollowers instellen    |             1 uur              |
-| Doel 1: Opzetten van visualisatie en monitoring             |             1 uur              |
-| Doel 2: Leer hoe AAPS te gebruiken                          |             2 uur              |
-| Doel 3: Bewijs je kennis                                    |          Tot 14 dagen          |
-| Doel 4: Starten met de Open Loop modus                      |        Minimaal 7 dagen        |
-| Doel 5: De Open Loop begrijpen                              |            7 dagen             |
-| Doel 6: Starten met de Closed Loop (Stop bij laag)          |    Minimaal 5, tot 14 dagen    |
-| Doel 7: Inregelen van de closed loop                        |  Minimaal 1 dag, tot 7 dagen   |
-| Doel 8: Pas het basaal en de ratio's aan, activeer Autosens | Minimaal 7 dagen, tot 14 dagen |
-| Doel 9: Super Micro Bolus (SMB) activeren                   |       Minimaal 28 dagen        |
-| Doel 10: Automatisering                                     |       Minimaal 28 dagen        |
+| Taken                                                           |         Ongeveer tijd          |
+| --------------------------------------------------------------- |:------------------------------:|
+| De documentatie voor het eerst lezen                            |           1-2 dagen            |
+| GitHub instellen voor de browser build                          |            1-4 uur             |
+| Een rapportageserver opzetten                                   |             1 uur              |
+| Een CGM-app installeren (xDrip, BYODA, …)                       |             1 uur              |
+| CGM → xDrip → AAPS voor het eerst instellen                     |             1 uur              |
+| AAPS → pomp voor het eerst instellen                            |             1 uur              |
+| AAPS → Nightscout/Tidepool instellen (alleen rapportage)        |             1 uur              |
+| Optioneel: Nightscout ↔ **AAPS** & NSFollowers instellen        |             1 uur              |
+| Leerdoel 1: Opzetten van visualisatie en monitoring             |             1 uur              |
+| Leerdoel 2: Leer hoe AAPS te gebruiken                          |             2 uur              |
+| Leerdoel 3: Bewijs je kennis                                    |          Tot 14 dagen          |
+| Leerdoel 4: Starten met de Open Loop modus                      |        Minimaal 7 dagen        |
+| Leerdoel 5: De Open Loop begrijpen                              |            7 dagen             |
+| Leerdoel 6: Starten met de Closed Loop (Stop bij laag)          |    Minimaal 5, tot 14 dagen    |
+| Leerdoel 7: Inregelen van de closed loop                        |  Minimaal 1 dag, tot 7 dagen   |
+| Leerdoel 8: Pas het basaal en de ratio's aan, activeer Autosens | Minimaal 7 dagen, tot 14 dagen |
+| Leerdoel 9: Super Micro Bolus (SMB) activeren                   |       Minimaal 28 dagen        |
+| Leerdoel 10: Automatisering                                     |       Minimaal 28 dagen        |
 
 Ook als **AAPS** volledig werkt, moet je je instellingen regelmatig fijn afstellen om je diabetesbehandeling te verbeteren.
 

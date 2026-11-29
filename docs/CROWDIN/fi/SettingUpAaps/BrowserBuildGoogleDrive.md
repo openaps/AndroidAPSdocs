@@ -1,77 +1,77 @@
 (aaps-ci-google-drive-auth)=
 
-# Browser build – Step 3: Authorize Google Drive
+# Selainrakennus – vaihe 3: Valtuuta Google Drive
 
 ```{note}
-This is **Step 3** of the [Browser build](BrowserBuild.md). First complete [Step 2 – Create your signing keystore](BrowserBuildKeystore.md).
+Tämä on [selainrakennuksen](BrowserBuild.md) **vaihe 3**. Tee ensin [vaihe 2 – Luo allekirjoitus-keystore](BrowserBuildKeystore.md).
 ```
 
 ```{warning}
-No matter which of the prior sets of instructions you followed (Option 1 or Option 2), you MUST add the Google Drive authorization to successfully use the Browser Build.
+Riippumatta siitä, kumpaa aiempaa ohjetta noudatit (vaihtoehto 1 tai vaihtoehto 2), sinun ON lisättävä Google Driven valtuutus, jotta selainrakennus onnistuu.
 ```
 
-Note: If you already followed this part in the video, you can now skip to [Step 4 – Build the APK](BrowserBuildAPK.md).
+Huomaa: jos teit tämän osan jo videon mukana, voit siirtyä suoraan kohtaan [Vaihe 4 – Rakenna APK](BrowserBuildAPK.md).
 
 ```{warning}
-If the Google authorization does not start or the preparation page fails, close the preparation page, open `aaps-ci-preparation.html` again the same way as in Step 2, and start this step again. See [troubleshooting](#aaps-ci-preparation-web).
+Jos Googlen valtuutus ei käynnisty tai valmistelusivu ei toimi, sulje valmistelusivu, avaa `aaps-ci-preparation.html` uudelleen samalla tavalla kuin vaiheessa 2 ja aloita tämä vaihe alusta. Katso [vianmääritys](#aaps-ci-preparation-web).
 ```
 
-Return to the preparation page tab.
+Palaa valmistelusivun välilehteen.
 
-Scroll down to the Google Drive Auth section and tap Start Auth.
+Vieritä alas Google Drive Auth -osioon ja napauta Start Auth.
 
 ![](../images/Building-the-App/CI/BrowserBuildStep44.png)
 
-Select your Google account.
+Valitse Google-tilisi.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH1.png)
 
-Scroll down and accept the access. The web page needs it to obtain the Google Drive authentication key.
+Vieritä alas ja hyväksy käyttöoikeus. Verkkosivu tarvitsee sen saadakseen Google Driven todennusavaimen.
 
-Tap Continue.
+Napauta Continue.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH2.png)
 
-The `GDRIVE_OAUTH2` field will populate, tap the top Copy button.
+`GDRIVE_OAUTH2`-kenttä täyttyy. Napauta ylintä Copy-painiketta.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH3.png)
 
-Switch back to the GitHub tab.
+Vaihda takaisin GitHub-välilehteen.
 
-Scroll down to Repository secrets and tap New repository secret.
+Vieritä alas kohtaan Repository secrets ja napauta New repository secret.
 
-If you followed Option 1 you should see this:
+Jos noudatit vaihtoehtoa 1, näet tämän:
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH4.png)
 
-If you followed Option 2 there will be more keys:
+Jos noudatit vaihtoehtoa 2, avaimia on enemmän:
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH4b.png)
 
-In the Name field, paste the text you just copied. Use a long touch on the text box to show the paste menu.
+Liitä juuri kopioimasi teksti Name-kenttään. Saat liittämisvalikon näkyviin painamalla tekstikenttää pitkään.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH5.png)
 
-Switch to the preparation page tab.
+Vaihda valmistelusivun välilehteen.
 
-Tap the second Copy button.
+Napauta toista Copy-painiketta.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH6.png)
 
-Switch back to the GitHub tab.
+Vaihda takaisin GitHub-välilehteen.
 
-1. In the Secret field, paste the text you just copied. Use a long touch on the text box to show the paste menu.
+1. Liitä juuri kopioimasi teksti Secret-kenttään. Saat liittämisvalikon näkyviin painamalla tekstikenttää pitkään.
 
-2. Tap Add secret.
+2. Napauta Add secret.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH7.png)
 
-You should have either two (option 1) or five (option 2) secrets entries now.
+Sinulla pitäisi nyt olla joko kaksi (vaihtoehto 1) tai viisi (vaihtoehto 2) secret-merkintää.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH8.png)
 
-GitHub will now be able to store the AAPS apk file in your Google Drive, once built.
+Kun APK-tiedosto on rakennettu, GitHub voi nyt tallentaa sen Google Driveesi.
 
 ----
 
-**Next: [Step 4 – Build the APK](BrowserBuildAPK.md) →**
+**Seuraavaksi: [Vaihe 4 – Rakenna APK](BrowserBuildAPK.md) →**

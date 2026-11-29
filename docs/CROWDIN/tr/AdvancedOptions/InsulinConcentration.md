@@ -185,11 +185,11 @@ Hepsi bu kadar!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Yeni konsantrasyonlu profil pompaya yüklenmeden önce yeni insülin zaten pompanın içindedir. Profil yüklenene kadar pompa yanlış miktarda insülin verir.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Profil henüz yüklenmemişken **AAPS** bolusları, SMB'leri, geçici bazalları (TBR) ve yayma bolusları reddeder: *Yeni insülin içeren profil henüz pompaya yüklenmemiştir. Profil yüklenene kadar insülin verilemez.* Hazırlama (prime) ve iptal etme çalışmaya devam eder.
+- Profil yüklenemezse **AAPS** bir **İnsülin değişikliği başarısız oldu** alarmı verir ve profil yüklenene kadar her yeniden denemede bu alarmı tekrar verir. **Pompanın bağlantısını kesin veya pompayı çıkarın**, KŞ'nizi kontrol edin ve gerekirse insülini başka bir yolla verin. Pompayı ancak profil yüklendikten sonra yeniden bağlayın.
+- Hazırlamanın (prime) kendisi başarısız olursa insülin de değiştirilmez. Yeni insülin zaten pompadaysa pompayı bağlamayın ve insülin değişimini yeniden yapın.
 ```
 
 İnsülini değiştirdiğinizde geçici bir **Profil değişimi** (süresi olan) çalışıyorsa, yeni insülin, geçici değişim bittiğinde geri gelen profile de verilir. Eski insülin geri gelmez.

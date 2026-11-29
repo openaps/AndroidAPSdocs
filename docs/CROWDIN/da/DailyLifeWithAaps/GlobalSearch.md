@@ -16,7 +16,7 @@ Tryk på feltet **🔍 Søg** øverst i **Oversigt** (ved siden af menuen ☰). 
 
 ![Resultater af global søgning, grupperet efter kategori](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Mens feltet er tomt, viser **AAPS** dine **Seneste søgninger**, nyeste først (op til ti). Tryk på en af dem for at køre søgningen igen, eller tryk på **✕** i slutningen af en række for kun at fjerne den søgning fra listen. En søgning bliver føjet til listen, når du åbner et af dens resultater, så halvskrevne ord bliver ikke gemt. Listen gemmes kun på denne telefon: den er ikke med i en eksport af indstillinger og sendes ikke til **AAPSClient**.
 
 Ryd feltet med **✕**, eller luk søgningen med enhedens knap **Tilbage**.
 

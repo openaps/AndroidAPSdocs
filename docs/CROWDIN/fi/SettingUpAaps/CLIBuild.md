@@ -1,24 +1,24 @@
-# Build instructions for the command-line
+# Rakentaminen komentorivillä (CLI)
 
 ```{admonition} For users familiar with the command-line and git
 :class: note
 
-The simplest option to build AAPS is the [Browser build](./BrowserBuild.md) alternative.
+Helpoin tapa rakentaa AAPS on [selainrakennus](./BrowserBuild.md).
 ```
 
-Tested with Fedora and Debian Linux, other systems should work with minimal adjustments.
+Testattu Fedora- ja Debian-Linuxilla; muiden järjestelmien pitäisi toimia pienin muutoksin.
 
-## Requirements
+## Vaatimukset
 
-Consult the minimum required Java version from [this table](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Install the appropriate OpenJDK package using the system package manager. For example in Debian, the packages are named like `openjdk-21-jdk`. It should include `javac` and `keytool` binaries.
+Tarkista vaadittu Java-vähimmäisversio [tästä taulukosta](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Asenna sopiva OpenJDK-paketti järjestelmän paketinhallinnalla. Esimerkiksi Debianissa paketin nimi on muotoa `openjdk-21-jdk`. Siinä pitäisi olla mukana ohjelmat `javac` ja `keytool`.
 
-Download the *Android Command line tools* package from the [Android Studio page](https://developer.android.com/studio#command-line-tools-only). Android Studio itself is not required. More information about installing this package is found in [sdkmanager docs](https://developer.android.com/tools/sdkmanager). After the package is installed, you should manually set two [environment variables](https://developer.android.com/tools/variables): `ANDROID_HOME` and `PATH`. Finally, run `sdkmanager --licenses` to finish the installation.
+Lataa *Android Command line tools* -paketti [Android Studion sivulta](https://developer.android.com/studio#command-line-tools-only). Itse Android Studiota ei tarvita. Lisätietoja paketin asentamisesta löytyy [sdkmanager-ohjeista](https://developer.android.com/tools/sdkmanager). Kun paketti on asennettu, aseta käsin kaksi [ympäristömuuttujaa](https://developer.android.com/tools/variables): `ANDROID_HOME` ja `PATH`. Viimeistele asennus lopuksi komennolla `sdkmanager --licenses`.
 
-## Building AAPS with Gradle wrapper
+## AAPS:n rakentaminen Gradle wrapperilla
 
-### 1. Generate a Java keystore file for signing AAPS
+### 1. Luo Java-keystore-tiedosto AAPS:n allekirjoittamista varten
 
-If you already have a keystore file for signing AAPS, reuse that.
+Jos sinulla on jo keystore-tiedosto AAPS:n allekirjoittamiseen, käytä sitä uudelleen.
 
 ```sh
 keytool -genkeypair -v \
@@ -29,19 +29,19 @@ keytool -genkeypair -v \
   -validity 20000
 ```
 
-You will need the keystore file and passphrase every time you update AAPS.
+Tarvitset keystore-tiedoston ja sen tunnuslauseen aina, kun päivität AAPS:n.
 
-### 2. Compile the AAPS APK file
+### 2. AAPS:n APK-tiedoston kääntäminen
 
-Clone the [git repo](https://github.com/nightscout/AndroidAPS) if not already cloned. AAPS uses the master branch for the latest stable version; ensure you are on the branch/tag you want to build.
+Kloonaa [git-repositorio](https://github.com/nightscout/AndroidAPS), jos et ole vielä kloonannut sitä. AAPS käyttää master-haaraa uusimmalle vakaalle versiolle; varmista, että olet haarassa tai tagissa, jonka haluat rakentaa.
 
-Run `./gradlew :app:assembleFullRelease` in the repo. It automatically downloads Gradle, dependencies, and then compiles the code. When the build succeeds, you should have an unsigned APK at `app/build/outputs/apk/full/release/app-full-release-unsigned.apk`. It should have also installed an `apksigner` binary to `$ANDROID_HOME`. Update your `PATH` again.
+Suorita repositoriossa komento `./gradlew :app:assembleFullRelease`. Se lataa automaattisesti Gradlen ja riippuvuudet ja kääntää sitten koodin. Kun build-ajo onnistuu, sinulla pitäisi olla allekirjoittamaton APK polussa `app/build/outputs/apk/full/release/app-full-release-unsigned.apk`. Sen pitäisi myös olla asentanut `apksigner`-ohjelman hakemistoon `$ANDROID_HOME`. Päivitä `PATH` uudelleen.
 
-### 3. Create a signed APK file from the unsigned one
+### 3. Allekirjoitetun APK-tiedoston luominen allekirjoittamattomasta
 
 <!-- Suggest building outside the git repo, to minimize risk of accidental APK commits -->
 
-Change to your home directory and create a signed APK file:
+Siirry kotihakemistoosi ja luo allekirjoitettu APK-tiedosto:
 
 ```sh
 apksigner sign \
@@ -51,4 +51,4 @@ apksigner sign \
   ./AndroidAPS/app/build/outputs/apk/full/release/app-full-release-unsigned.apk
 ```
 
-Now you have `app-full-release-signed.apk` ready for installation or upgrade.
+Nyt sinulla on `app-full-release-signed.apk` valmiina asennettavaksi tai päivitykseksi.

@@ -1,12 +1,12 @@
 (aapsclient-app)=
 # L'app AAPSClient
 
-**AAPSClient** is the accessory app of **AAPS**: a companion app for a second phone — typically a caregiver's — that **follows** the person using **AAPS**. From **AAPS** version 4, the caregiver can also **control** the loop remotely through signed commands. Both phones communicate through your **Nightscout** site; no direct connection between the phones is needed.
+**AAPSClient** è l'app accessoria di **AAPS**: un'app companion per un secondo telefono, di solito quello di chi si prende cura di qualcuno, che **segue** la persona che usa **AAPS**. Dalla versione 4 di **AAPS**, chi segue può anche **controllare** il loop da remoto con comandi firmati. I due telefoni comunicano attraverso il tuo sito **Nightscout**; non serve nessuna connessione diretta tra i telefoni.
 
 ```{admonition} Wording used on this page
 :class: note
 - **Client** = un telefono con **AAPSClient**.
-- **Master** = the main **AAPS** phone that owns the pump and runs the loop.
+- **Master** = il telefono principale con **AAPS**, quello che ha il micro e fa girare il loop.
 ```
 
 ```{admonition} Which devices can run AAPSClient?
@@ -21,20 +21,20 @@ Da **AAPS** versione 4, **AAPSClient** funziona su telefoni e tablet Android, su
 
 ## Cos'è AAPSClient (e cosa non è)
 
-**AAPSClient** looks and feels like **AAPS**, but it has **no loop of its own**:
+**AAPSClient** è simile a **AAPS** nell'aspetto e nell'uso, ma **non ha un loop proprio**:
 
-- It contains **no APS algorithm**, no **Objectives**, and **no pump drivers** — it never doses on its own.
-- The plugins used only by the main app (**SMS Communicator**, **Tidepool**, **Open Humans**) are not included either.
-- What it *does* contain: **NSClientV3** synchronization, the BG-source plugins, **xDrip+** broadcasting, and the **Wear OS** / **Garmin** connectors — everything needed to follow and to relay commands. A **Garmin** watch connected to a client can show the data, but carbs it sends are not entered and it cannot connect or disconnect the pump: the client shows a message, and you enter them in **AAPS** instead.
+- Non contiene **nessun algoritmo APS**, nessun **Obiettivo** e **nessun driver per i micro**: non eroga mai insulina da solo.
+- Non include nemmeno i plugin usati solo dall'app principale (**Comunicazioni SMS**, **Tidepool**, **Open Humans**).
+- Cosa *contiene* invece: la sincronizzazione **NSClientV3**, i plugin per la sorgente glicemia, la trasmissione verso **xDrip+** e i connettori per **Wear OS** e **Garmin**: tutto quello che serve per seguire e per inoltrare i comandi. Un orologio **Garmin** collegato a un client può mostrare i dati, ma i carboidrati che invia non vengono inseriti e non può collegare né scollegare il micro: il client mostra un messaggio e tu li inserisci in **AAPS**.
 
-Everything you trigger from **AAPSClient** is checked, capped, confirmed and **executed by the master** (the phone with the pump). The dedicated [Master ↔ Client control](ClientMasterControl.md) page explains how this works: how to pair the two phones, how the master writes the confirmation text you see, how a bolus started on the client is delivered, and what happens when the master is offline.
+Tutto quello che avvii da **AAPSClient** viene controllato, limitato, confermato ed **eseguito dal master** (il telefono con il micro). La pagina dedicata [Controllo Master ↔ Client](ClientMasterControl.md) spiega come funziona: come accoppiare i due telefoni, come il master scrive il testo di conferma che vedi, come viene erogato un bolo avviato dal client e cosa succede quando il master è offline.
 
 ## Versioni: AAPSClient, AAPSClient2 e AAPSClient3
 
-Up to three client apps can be installed side by side on the same follower phone, each following a **different** person: **AAPSClient** (yellow owl icon), **AAPSClient2** (blue owl) and — new in **AAPS** version 4 — **AAPSClient3** (green owl). They are functionally identical. Only the name and the color differ (app icon, widget background and the status section on the home screen), so you can tell them apart. Each app is paired with its own master. See [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions) for details.
+Sullo stesso telefono di chi segue puoi installare fino a tre app client, una accanto all'altra, ognuna per seguire una **persona diversa**: **AAPSClient** (icona con gufo giallo), **AAPSClient2** (gufo blu) e, novità della versione 4 di **AAPS**, **AAPSClient3** (gufo verde). Funzionano allo stesso modo. Cambiano solo il nome e il colore (icona dell'app, sfondo del widget e sezione di stato nella schermata principale), così le distingui. Ogni app è accoppiata con il suo master. Per i dettagli vedi [Informazioni su AAPSClient, AAPSClient2 e AAPSClient3](#remotecontrol-aapsclient-versions).
 
 (aapsclient-platforms)=
-## Getting the app
+## Come ottenere l'app
 
 Tutti i file pronti sono nell'elenco *Assets* dell'ultima release su [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (clicca su *Assets* in fondo alla release per aprire l'elenco). Nella tabella, *x.y.z* indica il numero di versione. Scegli il file adatto al tuo dispositivo:
 
@@ -69,82 +69,82 @@ Non c'è **AAPSClient** nell'App Store e non c'è un file pronto da scaricare, q
 
 La versione per iPhone si accoppia con il master come le altre. A differenza delle versioni per computer, l'iPhone può scansionare con la fotocamera il codice QR del master.
 
-## First start: a shorter Setup Wizard
+## Primo avvio: una configurazione guidata più breve
 
-On first start **AAPSClient** runs the same **Setup Wizard** you know from **AAPS**, but with far fewer steps — there is no profile, insulin, pump, APS or objectives configuration on a follower:
+Al primo avvio **AAPSClient** mostra la stessa **Configurazione guidata** che conosci da **AAPS**, ma con molti meno passaggi: su un telefono che segue non servono profilo, insulina, micro, APS né obiettivi:
 
-1. **Welcome**, **license agreement**, **permissions** and **master password** — identical to the main app, see the [AAPS Setup Wizard](../SettingUpAaps/SetupWizard.md).
-2. The client does **not** ask for **units** or the **low/high marks**: it takes them from the main phone as soon as it is connected to Nightscout. You can see them later in **Settings**, where a small **phone icon** shows that they are [synchronized with the main phone](#client-master-config-prefs). They can only be edited while the master is reachable.
-3. **Set up from the master** — on the master, open **Manage → Authorized clients**, add this phone with a **QR code** and tap **Scan the QR code** here. One scan sets up Nightscout with a token of this phone's own and, with a code that pairs, also pairs the phone. The phone also takes the name it was added with on the master as its instance name (letters with accents become plain letters, "Miloš" becomes "Milos"). **After the scan, the setup is finished**: the wizard closes, because the next steps would only show what the code did. Without a QR code, skip this step. (Non su un computer: non ha una fotocamera, vedi [Come ottenere l'app](#aapsclient-platforms).)
+1. **Benvenuto**, **accordo di licenza**, **autorizzazioni** e **password master**: identici all'app principale, vedi [Configurazione guidata di AAPS](../SettingUpAaps/SetupWizard.md).
+2. Il client **non** chiede le **unità di misura** né i **limiti bassi e alti**: li prende dal telefono principale appena è connesso a Nightscout. Puoi vederli più tardi in **Impostazioni**, dove una piccola **icona del telefono** indica che sono [sincronizzati con il telefono principale](#client-master-config-prefs). Puoi modificarli solo quando il master è raggiungibile.
+3. **Configura dal master**: sul master apri **Gestisci → Client autorizzati**, aggiungi questo telefono con un **codice QR** e qui tocca **Scansiona il codice QR**. Una sola scansione configura Nightscout con un token proprio di questo telefono e, se il codice prevede l'accoppiamento, accoppia anche il telefono. Il telefono prende anche come nome di istanza il nome con cui è stato aggiunto sul master (le lettere con gli accenti diventano lettere semplici, "Miloš" diventa "Milos"). **Dopo la scansione la configurazione è finita**: la procedura guidata si chiude, perché i passaggi successivi mostrerebbero soltanto quello che ha già fatto il codice. Se non hai un codice QR, salta questo passaggio. (Non su un computer: non ha una fotocamera, vedi [Come ottenere l'app](#aapsclient-platforms).)
 
-   ![The Set up from the master step with the Scan the QR code button](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
+   ![Il passaggio Configura dal master con il pulsante Scansiona il codice QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Communication** — the plugin list only offers what a follower needs (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token, with **websockets** enabled — exactly as described in [Synchronization](#RemoteControl_aapsclient). I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni.
+4. **Comunicazione**: l'elenco dei plugin offre solo quello che serve a chi segue (NSClientV3, xDrip+, Smartwatch, App companion esterne, Garmin). Se non hai scansionato un codice QR, attiva **NSClientV3** e inserisci lo **stesso URL di Nightscout** del telefono principale e un token di accesso, con i **websocket** attivi, esattamente come descritto in [Sincronizzazione](#RemoteControl_aapsclient). I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni.
 
-   ![Communication step on the client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
+   ![Passaggio Comunicazione sul client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
-5. **Pair with master** — this step exists **only** on the client. Collega questo dispositivo al master tramite il canale sicuro dei comandi, con il PIN, e prende il nome con cui il telefono è stato aggiunto sul master, come con il codice QR. **After the pairing, the setup is finished.** You can also skip it and pair at any time later from **Manage → Pair with master**.
+5. **Accoppia con master**: questo passaggio esiste **solo** sul client. Collega questo dispositivo al master tramite il canale sicuro dei comandi, con il PIN, e prende il nome con cui il telefono è stato aggiunto sul master, come con il codice QR. **Dopo l'accoppiamento la configurazione è finita.** Puoi anche saltarlo e accoppiare in qualsiasi momento più tardi da **Gestisci → Accoppia con master**.
 
-   ![Pair with master step in the client wizard](../images/v4/AapsClient/aapsclient_wizard_pair_step.png)
+   ![Passaggio Accoppia con master nella procedura guidata del client](../images/v4/AapsClient/aapsclient_wizard_pair_step.png)
 
-6. **Who is using this phone?** — only when you did not pair in the wizard: the name of the person using this phone. Serve a distinguere questa istanza nei report e nella sincronizzazione.
+6. **Chi sta usando questo telefono?**: compare solo se non hai fatto l'accoppiamento nella procedura guidata. Serve il nome della persona che usa questo telefono. Serve a distinguere questa istanza nei report e nella sincronizzazione.
 
 (aapsclient-pairing-with-the-master)=
 
-## Pairing with the master
+## Accoppiamento con il master
 
-On the **master**, open **Manage → Authorized clients** and add a client. There are two ways to pair:
+Sul **master** apri **Gestisci → Client autorizzati** e aggiungi un client. Ci sono due modi per accoppiare:
 
-- **With a QR code** (the quickest, if the phone has a camera): scan the code in the wizard step "**Set up from the master**" or from **Manage → Pair with master → Scan QR code**, and confirm with "**Use**". Configura anche Nightscout.
-- **With the PIN**: on the **client**, open the wizard step above (or **Manage → Pair with master**), type the one-time PIN shown on the master and press "**Pair**". The client then shows who it is about to trust — confirm with "**Pair**":
+- **Con un codice QR** (il più veloce, se il telefono ha una fotocamera): scansiona il codice nel passaggio "**Configura dal master**" della procedura guidata oppure da **Gestisci → Accoppia con master → Scansiona il codice QR**, e conferma con "**Usa**". Configura anche Nightscout.
+- **Con il PIN**: sul **client** apri il passaggio della procedura guidata indicato sopra (oppure **Gestisci → Accoppia con master**), digita il PIN monouso mostrato sul master e premi "**Accoppia**". Il client mostra poi di chi sta per fidarsi: conferma con "**Accoppia**":
 
-![Confirmation on the client before completing the pairing](../images/v4/AapsClient/aapsclient_pair_confirm.png)
+![Conferma sul client prima di completare l'accoppiamento](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-From the wizard, a successful pairing finishes the setup and opens the home screen. On the master the client appears as **Active** in the [Authorized clients](#client_master_master_setup) list. Afterwards, **Manage → Pair with master** shows "*Already paired*", the phone's role and whether hardened mode is on:
+Se parti dalla procedura guidata, un accoppiamento riuscito termina la configurazione e apre la schermata principale. Sul master il client compare come **Attivo** nell'elenco [Client autorizzati](#client_master_master_setup). Da quel momento **Gestisci → Accoppia con master** mostra "*Già accoppiato*", il ruolo del telefono e se la modalità protetta è attiva:
 
-![Manage → Pair with master on a paired client: Already paired, Role: Caregiver, Hardened mode on](../images/v4/ClientMaster/pair_with_master_client.png) The full pairing procedure, security details and troubleshooting are on [Master ↔ Client control](#client_master_client_setup).
+![Gestisci → Accoppia con master su un client accoppiato: Già accoppiato, Ruolo: Caregiver, Modalità protetta attiva](../images/v4/ClientMaster/pair_with_master_client.png) La procedura completa di accoppiamento, i dettagli sulla sicurezza e la risoluzione dei problemi sono in [Controllo Master ↔ Client](#client_master_client_setup).
 
-After pairing, the client gets a Nightscout token of its own from the master (if the master has an admin token), with only the rights a client needs, and stops using the token you may have entered. **AAPSClient** never writes treatments or BG to Nightscout itself: everything it does is sent to the master, which writes it. See [The client's own Nightscout token](#client-master-control-own-token).
+Dopo l'accoppiamento il client riceve dal master un token Nightscout proprio (se il master ha un token amministratore), con i soli diritti che servono a un client, e smette di usare il token che potresti aver inserito. **AAPSClient** non scrive mai trattamenti o glicemia su Nightscout da solo: tutto quello che fa viene inviato al master, che lo scrive. Vedi [Il token Nightscout del client](#client-master-control-own-token).
 
-The master decides what this phone may do with its **[role](#client-master-control-roles)** (Read-only, Meals, Caregiver or Admin). **Manage → Pair with master** shows the phone's role.
+Il master decide cosa può fare questo telefono tramite il suo **[ruolo](#client-master-control-roles)** (Sola lettura, Pasti, Caregiver o Amministratore). **Gestisci → Accoppia con master** mostra il ruolo del telefono.
 
 ## La schermata principale
 
-The client's home screen mirrors the followed loop:
+La schermata principale del client rispecchia il loop che segui:
 
 ![Schermata principale di AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
-- **BG, graphs, IOB/COB and profile** come from Nightscout, just as the master uploaded them.
-- Lo **stato del loop** mostrato è quello del **master** (un client non ha un loop proprio). Until the client has received the master's running mode from Nightscout, the running mode chip shows a **question mark** (unknown).
-- The **status card** shows the **followed pump's** reservoir and battery and the uploader battery, taken from the Nightscout device status — a client has no pump, so there is no local pump status and no pump management anywhere in the app.
-- The bottom bar offers **Treatments**, **Scenes** and **Manage** once the client is paired (only **Manage** before pairing) — there are no pump or objectives tabs.
+- **Glicemia, grafici, IOB/CHO attivi e profilo** arrivano da Nightscout, così come li ha caricati il master.
+- Lo **stato del loop** mostrato è quello del **master** (un client non ha un loop proprio). Finché il client non ha ricevuto da Nightscout la modalità di esecuzione del master, il chip della modalità di esecuzione mostra un **punto interrogativo** (sconosciuta).
+- La **scheda di stato** mostra il serbatoio e la batteria del **micro seguito** e la batteria dell'uploader, presi dallo stato del dispositivo su Nightscout: un client non ha un micro, quindi non c'è uno stato locale del micro e nell'app non c'è nessuna gestione del micro.
+- La barra in basso offre **Trattamenti**, **Scene** e **Gestisci** quando il client è accoppiato (prima dell'accoppiamento c'è solo **Gestisci**): non ci sono schede per il micro o per gli obiettivi.
 
 ## Trattamenti e azioni
 
-Everything under **Manage** works like on the main app, with one important difference: on a client, actions that would change therapy (bolus, carbs, temp targets, scenes…) are **hidden until the device is paired**, and once paired they are **relayed to the master** for confirmation and execution — see [Using remote control](#client-master-control).
+Tutto quello che c'è in **Gestisci** funziona come nell'app principale, con una differenza importante: su un client le azioni che cambierebbero la terapia (bolo, carboidrati, target temporanei, scene…) sono **nascoste finché il dispositivo non è accoppiato**; dopo l'accoppiamento vengono **inoltrate al master** per la conferma e l'esecuzione. Vedi [Usare il controllo remoto](#client-master-control).
 
-The **Profile** entry is the exception: it is shown even on an **unpaired** client, but opens **view-only** — the client shows the profiles it receives through Nightscout (it needs them for its own calculations), without edit or activate buttons. Once the client is **paired**, the profile list is synchronized with the master and you can edit and activate profiles from the client like any other remote action.
+La voce **Profilo** fa eccezione: si vede anche su un client **non accoppiato**, ma si apre in **sola visualizzazione**. Il client mostra i profili che riceve tramite Nightscout (gli servono per i suoi calcoli), senza pulsanti per modificare o attivare. Quando il client è **accoppiato**, l'elenco dei profili è sincronizzato con il master e puoi modificare e attivare i profili dal client come qualsiasi altra azione remota.
 
-On an **unpaired** client, **Manage** only offers **Profile** and **Pair with master**:
+Su un client **non accoppiato**, **Gestisci** offre solo **Profilo** e **Accoppia con master**:
 
-![The Manage screen on an unpaired client: only Profile and Pair with master](../images/v4/AapsClient/aapsclient_manage_unpaired.png)
+![La schermata Gestisci su un client non accoppiato: solo Profilo e Accoppia con master](../images/v4/AapsClient/aapsclient_manage_unpaired.png)
 
-The red banner "*Master device unreachable. Editing is disabled until the connection is restored.*" also appears on an unpaired client. È normale: non c'è ancora nessun master da raggiungere. The banner disappears once the client is paired and the master is online.
+Il banner rosso "*Master device unreachable. Editing is disabled until the connection is restored.*" compare anche su un client non accoppiato. È normale: non c'è ancora nessun master da raggiungere. Il banner sparisce quando il client è accoppiato e il master è online.
 
-Once the client is paired, the therapy actions appear:
+Quando il client è accoppiato, compaiono le azioni di terapia:
 
-![The Manage screen on a paired client, including the Pair with master entry](../images/v4/AapsClient/aapsclient_manage.png)
+![La schermata Gestisci su un client accoppiato, con la voce Accoppia con master](../images/v4/AapsClient/aapsclient_manage.png)
 
-There is **no Pump entry** — a client has no pump.
+**Non c'è la voce Micro**: un client non ha un micro.
 
-If the master is not reachable, the same banner appears on a paired client: the therapy actions are greyed out, and anything you try is blocked before it is sent. The client notices that the master is offline when you try an action, and re-enables the actions once the master is back online.
+Se il master non è raggiungibile, lo stesso banner compare su un client accoppiato: le azioni di terapia sono in grigio e tutto quello che provi a fare viene bloccato prima dell'invio. Il client si accorge che il master è offline quando provi a fare un'azione, e riattiva le azioni quando il master torna online.
 
-![The Manage screen on a paired client while the master is offline: actions greyed out under the banner](../images/v4/AapsClient/aapsclient_manage_master_offline.png)
+![La schermata Gestisci su un client accoppiato mentre il master è offline: azioni in grigio sotto il banner](../images/v4/AapsClient/aapsclient_manage_master_offline.png)
 
 ## Impostazioni sincronizzate con il master
 
-The active plugin **configuration** and many **preferences** are kept in sync between the master and its paired clients; synced items are marked with a small **phone icon** and are disabled (with a "*Master device unreachable*" banner) while the master cannot be reached. This is described in [Changing configuration and preferences](#client-master-config-prefs).
+La **configurazione** dei plugin attivi e molte **preferenze** vengono tenute sincronizzate tra il master e i suoi client accoppiati. Le voci sincronizzate hanno una piccola **icona del telefono** e sono disattivate (con un banner "*Master device unreachable*") quando il master non è raggiungibile. Se ne parla in [Cambiare configurazione e preferenze](#client-master-config-prefs).
 
 ## AAPSClient su uno smartwatch
 
-A Wear OS watch can be paired with the **client** phone; its actions are relayed through the client to the master. See [Wear OS](../WearOS/WearOsSmartwatch.md) and the [smartwatch options in Remote control](#RemoteControl_smartwatches).
+Un orologio Wear OS può essere accoppiato con il telefono **client**: le sue azioni passano dal client al master. Vedi [Wear OS](../WearOS/WearOsSmartwatch.md) e le [opzioni per lo smartwatch nel controllo remoto](#RemoteControl_smartwatches).

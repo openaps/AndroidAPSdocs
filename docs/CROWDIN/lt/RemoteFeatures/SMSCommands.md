@@ -21,7 +21,7 @@ Jei **AAPS** įjungiate **SMS komandos**, atminkite, kad telefonas, iš kurio si
 
 Be to, SMS komandoms rekomenduojama leisti [antrą telefono numerį](#SMSCommands-authorized-phone-numbers). Tada antruoju numeriu galėsite [išjungti](#SMSCommands-other) SMS komandas, jei jūsų pagrindinis nuotolinio valdymo telefonas būtų pažeistas.
 
-The default minimum time delay between bolus commands is 15 minutes, counted from the moment the pump accepts a bolus. Dėl saugumo turite pridėti bent du autorizuotus telefono numerius, jei norite šį laiko tarpą sutrumpinti. Jei bandysite nuotoliniu būdu vėl suleisti bolusą per 15 minučių po ankstesnio boluso, gausite atsakymą „Nuotolinis bolusas negalimas. Bandykite vėliau.“
+Numatytasis mažiausias laiko tarpas tarp boluso komandų yra 15 minučių, skaičiuojant nuo momento, kai pompa priima bolusą. Dėl saugumo turite pridėti bent du autorizuotus telefono numerius, jei norite šį laiko tarpą sutrumpinti. Jei bandysite nuotoliniu būdu vėl suleisti bolusą per 15 minučių po ankstesnio boluso, gausite atsakymą „Nuotolinis bolusas negalimas. Bandykite vėliau.“
 
 AAPS taip pat SMS žinute praneš, ar jūsų nuotolinės komandos, pvz., bolusas ar profilio keitimas, buvo įvykdytos. Patartina tai nustatyti taip, kad patvirtinimo tekstai būtų siunčiami bent dviem skirtingais telefono numeriais, jei pavogtas vienas iš priimančių telefonų.
 
@@ -53,7 +53,7 @@ Prižiūrinčio asmens telefone atsisiųskite (iš App Store arba Google Play) i
 
 ### Patikrinkite telefono nustatymus
 
-Telefone eikite į **Apps > AAPS > Permissions** (programėlės, leidimai). Įsitikinkite, kad **SMS** ir **Phone** (telefonas) leidžiami.
+Telefone eikite į **Programos > AAPS > Leidimai** (Apps, Permissions). Įsitikinkite, kad **SMS** ir **Phone** (telefonas) leidžiami.
 
 ![image](../images/remote_control_and_following/remote-control-08.png)
 

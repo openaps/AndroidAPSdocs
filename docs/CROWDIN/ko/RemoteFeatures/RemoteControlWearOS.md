@@ -74,7 +74,7 @@ Wear OS 5 이하에서는 여러 기존 워치 페이스가 **AAPS** 워치 앱�
 
 **AAPS** 메인 메뉴, [동작 타일](#WearOsSmartwatch-wear-os-tiles), 또는 마법사를 열도록 설정된 컴플리케이션에서 **계산기**를 여십시오. 몇 개의 페이지를 차례로 거칩니다. 다음으로 가려면 오른쪽에서 왼쪽으로 미십시오:
 
-| Carbs                                                         | KEEP                                                          | KEEP                                                         | 계산                                                                     | KEEP                                                          |
+| 탄수화물                                                          | KEEP                                                          | KEEP                                                         | 계산                                                                     | KEEP                                                          |
 | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------- |
 | ![탄수화물 페이지](../images/wearos/calculator/calculator_carbs.png) | ![요청 페이지](../images/wearos/calculator/calculator_request.png) | ![결과 페이지](../images/wearos/calculator/calculator_result.png) | ![계산 세부 정보](../images/wearos/calculator/calculator_result_details.png) | ![확인 페이지](../images/wearos/calculator/calculator_confirm.png) |
 

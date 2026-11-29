@@ -1,24 +1,24 @@
-# Development branch
+# Branch di sviluppo (dev)
 
 ```{warning}
-Dev branch is for the further development of AAPS only. It should be used on a separate phone for testing <font color="#FF0000">**not for actual looping!**</font>
+Il branch dev serve solo per lo sviluppo futuro di AAPS. Usalo su un telefono separato per fare test, <font color="#FF0000">**non per usare davvero il loop!**</font>
 ```
 
-The most stable version of AAPS to use is that in the [Master branch](https://github.com/nightscout/AndroidAPS/tree/master). It is advised to stay on the Master branch for actual looping.
+La versione di AAPS più stabile è quella nel [branch Master](https://github.com/nightscout/AndroidAPS/tree/master). Per usare davvero il loop è consigliato restare sul branch Master.
 
-The dev version of AAPS is only for developers and testers comfortable dealing with stacktraces, looking through log files and maybe firing up the debugger to produce bug reports that are helpful to the developers (in short: people that know what they are doing without being assisted!). Per questo molte funzioni non finite sono disattivate. Per attivare queste funzioni entra in **Engineering Mode** creando un file chiamato `engineering_mode` nella cartella /AAPS/extra. Enabling the engineering mode might break the loop entirely.
+La versione dev di AAPS è solo per sviluppatori e tester abituati a gestire gli stacktrace, a cercare nei file di log e magari ad avviare il debugger, per produrre segnalazioni di errore utili agli sviluppatori (in breve: persone che sanno cosa fanno senza bisogno di aiuto!). Per questo molte funzioni non finite sono disattivate. Per attivare queste funzioni entra in **Engineering Mode** creando un file chiamato `engineering_mode` nella cartella /AAPS/extra. Attivare l'Engineering Mode può bloccare del tutto il loop.
 
-However, the Dev branch is a good place to see what features are being tested and to help iron out the bugs and give feedback on how the new features work in practice. Often people will test the Dev branch on an old phone and pump until they are confident it is stable - any use of it is at your own risk. When testing any new features, remember that you are choosing to test a still-in-development feature. Do so at your own risk & with due diligence to keep yourself safe.
+Però il branch dev è un buon posto per vedere quali funzioni sono in fase di test, per aiutare a eliminare gli errori e per dare un parere su come funzionano le novità nell'uso reale. Spesso le persone provano il branch dev su un vecchio telefono e un vecchio micro finché non sono sicure che sia stabile. Ogni uso è a tuo rischio. Quando provi una funzione nuova, ricorda che hai scelto di provare una funzione ancora in sviluppo. Fallo a tuo rischio e con la dovuta attenzione per restare al sicuro.
 
-If you find a bug or think something wrong has happened when using the Dev branch, then view the [issues tab](https://github.com/nightscout/AndroidAPS/issues) to check whether anyone else has found it, or add it yourself if not. The more information you can share here the better (don't forget you may need to share your [log files](../GettingHelp/AccessingLogFiles.md)). The new features can also be discussed on [discord](https://discord.gg/4fQUWHZ4Mw).
+Se trovi un errore, o pensi che sia successo qualcosa di sbagliato con il branch dev, guarda la [scheda issues](https://github.com/nightscout/AndroidAPS/issues) per vedere se l'ha già trovato qualcun altro. Se no, aggiungilo tu. Più informazioni condividi qui, meglio è (ricorda che potresti dover condividere i tuoi [file di log](../GettingHelp/AccessingLogFiles.md)). Puoi anche parlare delle novità su [Discord](https://discord.gg/4fQUWHZ4Mw).
 
-Una versione dev ha una data di scadenza. This seems inconvenient when using it satisfactorily, but serves a purpose. When a single dev version is doing the rounds, it is easier to keep track of bugs that people are reporting. The developers do not want to be in a position where there are three versions of dev in the wild where bugs are fixed in some and not others, and people continue to report the fixed ones.
+Una versione dev ha una data di scadenza. Sembra scomodo quando la usi senza problemi, ma ha uno scopo. Quando in giro c'è una sola versione dev, è più facile tenere traccia degli errori segnalati. Gli sviluppatori non vogliono ritrovarsi con tre versioni dev in giro, dove alcuni errori sono corretti in una versione e non nelle altre, e le persone continuano a segnalare quelli già corretti.
 
 (branch-ci-test)=
 
-## Test a specific branch (branch-ci)
+## Prova un branch specifico (branch-ci)
 
-To build a test branch, select branch-ci, which allows you to choose a specific branch for APK creation. Puoi usare questo metodo quando devi provare il branch dev.
+Per compilare un branch di test, seleziona branch-ci: ti permette di scegliere un branch specifico per creare l'APK. Puoi usare questo metodo quando devi provare il branch dev.
 
 ![aaps_ci_branch_ci1](../images/Building-the-App/CI/aaps_ci_branch_ci1.png)
 
@@ -26,11 +26,11 @@ To build a test branch, select branch-ci, which allows you to choose a specific 
 
 (github-pr-test)=
 
-## Test items in a pull request (GitHub CI actions deploy)
+## Prova le modifiche di una pull request (deploy con le GitHub CI actions)
 
 Disponibile da 3.3.2.1.dev
 
-- Suitable for testers or those helping with testing.
+- Adatto a tester e a chi aiuta nei test.
 
 ```{eval-rst}
 .. raw:: html
@@ -51,22 +51,22 @@ Disponibile da 3.3.2.1.dev
 
 ![aaps_ci_pr_ci](../images/Building-the-App/CI/aaps_ci_pr_ci.png)
 
-- Target repository: il repository che contiene la PR, nel formato owner/repo. Leave the default **nightscout/AndroidAPS** unless you were told to use another repository (only developers should do this).
+- Target repository: il repository che contiene la PR, nel formato owner/repo. Lascia quello predefinito **nightscout/AndroidAPS**, a meno che ti sia stato detto di usare un altro repository (solo gli sviluppatori dovrebbero farlo).
 
 - PR number: inserisci il numero della PR che vuoi provare.
 
 - PR reference types: ci sono due opzioni:
     
     - head:
-    - Fetches the actual content from the PR author’s branch (i.e., the original commit history without any merge operations).
-    - This is equivalent to the original state of the PR branch, as if it were fetched directly from a fork or feature branch.
+    - Prende il contenuto reale dal branch dell'autore della PR (cioè la cronologia originale dei commit, senza operazioni di merge).
+    - È equivalente allo stato originale del branch della PR, come se fosse scaricato direttamente da un fork o da un branch di sviluppo.
     
     - merge:
     
-    - Fetches the result of GitHub’s pre-simulated merge of the PR into the target branch (e.g., dev).
+    - Prende il risultato del merge simulato in anticipo da GitHub, cioè la PR unita al branch di destinazione (per esempio dev).
     - È un commit di merge virtuale creato in automatico da GitHub.
-    - This commit only exists when the PR has no conflicts and is mergeable.
+    - Questo commit esiste solo se la PR non ha conflitti e può essere unita.
     
     - variant:
     
-    - Please refer to [variant](#browserbuild-variant)
+    - Vedi le [varianti](#browserbuild-variant)

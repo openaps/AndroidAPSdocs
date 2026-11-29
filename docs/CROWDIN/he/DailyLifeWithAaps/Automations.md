@@ -5,36 +5,36 @@
 :depth: 2
 ```
 
-## What is an Automation?
+## מהי אוטומציה?
 
 "**אוטומציה**" היא תכונה שיכולה לבצע משימות באופן אוטומטי ב-AAPS.
 
-האוטומציה מבצעת פעולות מסוימות בהתאם לתנאי אחד או יותר, או לטריגרים. טריגרים יכולים לכלול אירועים לא סדירים, כמו רמות סוכר נמוכות או גבוהות בדם (BG), או כמות מוגדרת של אינסולין פעיל (IOB) שלילי. אוטומציות יכולות לטפל גם באירועים חוזרים, כמו ארוחות או פעילות גופנית בשעות מסוימות ביום, או כאשר המשתמש נמצא במרחק מסוים ממיקום GPS או באזור של רשת Wi-Fi (SSID). Automation can execute AAPS settings backups based on a schedule or on every Pod change.
+האוטומציה מבצעת פעולות מסוימות בהתאם לתנאי אחד או יותר, או לטריגרים. טריגרים יכולים לכלול אירועים לא סדירים, כמו רמות סוכר נמוכות או גבוהות בדם (BG), או כמות מוגדרת של אינסולין פעיל (IOB) שלילי. אוטומציות יכולות לטפל גם באירועים חוזרים, כמו ארוחות או פעילות גופנית בשעות מסוימות ביום, או כאשר המשתמש נמצא במרחק מסוים ממיקום GPS או באזור של רשת Wi-Fi (SSID). אוטומציה יכולה לבצע גיבויים של הגדרות AAPS לפי לוח זמנים או בכל החלפת פוד.
 
-כללי אוטומציה נוצרים ונערכים במסך **אוטומציה** (**ניהול ← אוטומציה**). Each rule is defined by two properties:
+כללי אוטומציה נוצרים ונערכים במסך **אוטומציה** (**ניהול ← אוטומציה**). כל כלל מוגדר באמצעות שני מאפיינים:
 
 - תנאי אחד או יותר, או ‘טריגרים’, שמפעילים פעולה.
 
-    Think of a certain time schedule, an event or properties value in AAPS
+    חשבו על לוח זמנים מסוים, אירוע או ערך של מאפיין ב-AAPS.
 
-- One or more actions to perform.
+- פעולה אחת או יותר לביצוע.
 
     כגון התראה, הגדרת אחוז פרופיל או ייצוא הגדרות AAPS בעת החלפת פוד.
 
 
-There are a wide range of Automation options, and users are encouraged to study these within the AAPS app, in the Automation section. You can also search the AAPS user groups on [**Facebook**](https://www.facebook.com/groups/AndroidAPSUsers) and [**Discord**](https://discord.gg/4fQUWHZ4Mw) for Automation examples from other users.
+קיים מגוון רחב של אפשרויות אוטומציה, ומומלץ למשתמשים ללמוד אותן באפליקציית AAPS, בסעיף האוטומציות. ניתן גם לחפש דוגמאות לאוטומציות של משתמשים אחרים בקבוצות משתמשי AAPS ב-[**Facebook**](https://www.facebook.com/groups/AndroidAPSUsers) וב-[**Discord**](https://discord.gg/4fQUWHZ4Mw).
 
-## How Automation can help
+## כיצד אוטומציה יכולה לעזור
 
 1. **ביצוע אוטומטי של משימות חוזרות:** פעולות מתוכנתות מתבצעות אוטומטית, בלי התערבות של המשתמש.
 
-1. **Decreasing decision fatigue:** The primary benefit of **Automations** is to relieve the user from the burden of having to make manual interventions in **AAPS**. [Research](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6286423/#ref4) estimates that an average of 180 additional daily decisions have to be made by those living with Type 1 diabetes. **Automations** can lessen the mental load, freeing up the user’s mental energy for other aspects of life.
+1. **הפחתת עייפות מקבלת החלטות:** היתרון העיקרי של **אוטומציות** הוא הקלה על המשתמש מהצורך לבצע התערבויות ידניות ב-**AAPS**. [מחקר](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6286423/#ref4) מעריך שאנשים החיים עם סוכרת מסוג 1 נדרשים לקבל בממוצע 180 החלטות נוספות ביום. **אוטומציות** יכולות להפחית את העומס המנטלי ולפנות את האנרגיה המנטלית של המשתמש להיבטים אחרים בחיים.
 
 1. **אפשרות לשיפור איזון הסוכר:** למשל, **אוטומציות** יכולות לעזור להבטיח ש**יעדים זמניים** יוגדרו תמיד כשצריך, גם בתקופות עמוסות או בתקופות של שכחה. למשל, אם לילד עם סוכרת יש שיעור ספורט בבית הספר בימי שלישי בשעה 10:00 ובימי חמישי בשעה 14:00, והוא זקוק ליעד זמני גבוה ('TT') שיופעל 30 דקות לפני הפעילות, ניתן להפעיל את **היעד הזמני** באמצעות **אוטומציה**.
 
-1. **התאמה אישית רבה של AAPS**, כך שיהיה אגרסיבי יותר או פחות במצבים מסוימים, לפי העדפת המשתמש. For example, triggering a temporary reduced **Profile** % for a set period of time if negative **IOB** develops in the middle of the night, indicating that the existing **Profile** may be too strong.
+1. **התאמה אישית רבה של AAPS**, כך שיהיה אגרסיבי יותר או פחות במצבים מסוימים, לפי העדפת המשתמש. למשל, הפעלת אחוז **פרופיל** מופחת זמנית למשך זמן מוגדר אם נוצר **אינסולין פעיל (IOB)** שלילי באמצע הלילה, המעיד שה**פרופיל** הקיים עשוי להיות חזק מדי.
 
-The example below illustrates how an **Automation** can enable steps to be eliminated.
+הדוגמה הבאה ממחישה כיצד **אוטומציה** יכולה לחסוך שלבים.
 
 משתמש מתאמן בכל בוקר בשעה 6:00: עליו לזכור להגדיר ידנית ב-AAPS "יעד זמני - פעילות" בשעה 5:00, לפני האימון.
 
@@ -44,38 +44,38 @@ The example below illustrates how an **Automation** can enable steps to be elimi
 
 ![פעולות שבוצעו על ידי אוטומציה](../images/Automations/automation_concept_automated.png)
 
-## Key considerations before starting with Automations
+## שיקולים מרכזיים לפני תחילת השימוש באוטומציות
 
-1. Before setting up certain Automations, you should have reasonable **BG** control with **AAPS**. Automations should not be used to compensate for sub-optimal basal, **ISF** or **CR** settings (discussed further below). Avoid setting an automated **Profile switch** to compensate for **BG** rises due to _e.g._ food, these are better dealt with via other strategies (SMBs etc).
+1. לפני הגדרת אוטומציות מסוימות, כדאי להגיע לאיזון סביר של **הסוכר בדם (BG)** באמצעות **AAPS**. אין להשתמש באוטומציות כדי לפצות על הגדרות בזאלי, **ISF** או **CR** שאינן מיטביות (נידון בהמשך). הימנעו מהגדרת **החלפת פרופיל** אוטומטית כדי לפצות על עליות ב**סוכר בדם (BG)** עקב מזון, _למשל_. עדיף לטפל בהן באמצעות אסטרטגיות אחרות (SMB וכדומה).
 
-1. As with any technology, **CGMs**, **Pumps** and phones can malfunction: Technical issues or sensor errors can disrupt the **Automation** actions, and manual intervention may be needed.
+1. כמו בכל טכנולוגיה, **מערכות CGM**, **משאבות** וטלפונים עלולים להתקלקל: בעיות טכניות או שגיאות חיישן יכולות לשבש את פעולות ה**אוטומציה**, וייתכן שתידרש התערבות ידנית.
 
-1. **הדרישות מאוטומציות צפויות להשתנות כאשר שגרת היום משתנה**. When changing between work/school/holiday periods, set a reminder in your calendar to review which **Automations** are currently active (they are easy to activate and de-activate). למשל, אם יוצאים לחופשה ואין עוד צורך באוטומציה לשיעורי ספורט בבית הספר או לאימון יומי, או אם צריך לשנות את השעות.
+1. **הדרישות מאוטומציות צפויות להשתנות כאשר שגרת היום משתנה**. במעבר בין תקופות עבודה, לימודים וחופשה, הגדירו תזכורת ביומן לבדוק אילו **אוטומציות** פעילות כרגע (קל להפעיל ולהשבית אותן). למשל, אם יוצאים לחופשה ואין עוד צורך באוטומציה לשיעורי ספורט בבית הספר או לאימון יומי, או אם צריך לשנות את השעות.
 
-1. **Automations** may conflict with each other, and it is good to review any new **Automation(s)** setting carefully in a safe environment, and understand why an **Automation** may or may not have triggered in the way you expect.
+1. **אוטומציות** עלולות להתנגש זו בזו. כדאי לבדוק בקפידה כל הגדרה חדשה של **אוטומציה או אוטומציות** בסביבה בטוחה, ולהבין מדוע **אוטומציה** הופעלה או לא הופעלה כפי שציפיתם.
 
-1. אם אתם משתמשים ב-Autosens, נסו להשתמש ב**יעדים זמניים** במקום ב**החלפות פרופיל**. **יעדים זמניים** אינם מאפסים את Autosens בחזרה ל-0. **Profile Switches** reset Autosens.
+1. אם אתם משתמשים ב-Autosens, נסו להשתמש ב**יעדים זמניים** במקום ב**החלפות פרופיל**. **יעדים זמניים** אינם מאפסים את Autosens בחזרה ל-0. **החלפות פרופיל** מאפסות את Autosens.
 
-1. Most **Automations** should only be set for a **limited time duration**, after which **AAPS** can re-evaluate and repeat the **Automation**, if necessary, and if the condition is still met. למשל, "הפעלת יעד זמני של 7.0 mmol/L למשך 30 דקות" או "הפעלת **פרופיל** 110% למשך 10 דקות" _וגם_ "הפעלת יעד זמני של 5.0 mmol/L למשך 10 דקות". Using **Automations** to create permanent changes (e.g. to stronger %profile) risks hypoglycemia.
+1. את רוב ה**אוטומציות** יש להגדיר רק ל**משך זמן מוגבל**, שלאחריו **AAPS** יוכל להעריך מחדש ולחזור על ה**אוטומציה**, במידת הצורך ואם התנאי עדיין מתקיים. למשל, "הפעלת יעד זמני של 7.0 mmol/L למשך 30 דקות" או "הפעלת **פרופיל** 110% למשך 10 דקות" _וגם_ "הפעלת יעד זמני של 5.0 mmol/L למשך 10 דקות". שימוש ב**אוטומציות** ליצירת שינויים קבועים (למשל לאחוז פרופיל חזק יותר) כרוך בסיכון להיפוגליקמיה.
 
-## When can I start using Automation?
+## מתי ניתן להתחיל להשתמש באוטומציה?
 
-**Automations** can be started in **objective 10**.
+ניתן להתחיל להשתמש ב**אוטומציות** ב**משימה 10**.
 
-## Where are Automations located in AAPS?
+## היכן נמצאות האוטומציות ב-AAPS?
 
 יש לפתוח את **ניהול** בסרגל הניווט התחתון של המסך הראשי ולבחור **אוטומציה**.
 
-## How can I set up an Automation?
+## כיצד להגדיר אוטומציה?
 
 כדי להגדיר **אוטומציה**, יש ללחוץ על הלחצן **+** במסך האוטומציה וליצור ‘כלל’:
 
-![Automation create](../images/Automations/automation_create.png)
+![יצירת אוטומציה](../images/Automations/automation_create.png)
 
 * לתת ל‘כלל’ כותרת (שם משימה);
 * ללחוץ על "**עריכה**" תחת **תנאי**. במסך **תנאי**, לבחור כיצד הטריגרים משולבים (**וגם**, **או**, **או בררני (XOR)**) וללחוץ על "**הוספת טריגר**":
 
-![Automation condition](../images/Automations/automation_trigger_editor.png)
+![תנאי אוטומציה](../images/Automations/automation_trigger_editor.png)
 
 * להוסיף לפחות טריגר אחד:
 
@@ -101,7 +101,7 @@ The example below illustrates how an **Automation** can enable steps to be elimi
 ```{admonition} Important note
 :class: note
 
-**Automations** are still active when the Loop is disabled!
+**אוטומציות** נשארות פעילות גם כאשר הלולאה מושבתת!
 ```
 
 
@@ -109,35 +109,35 @@ The example below illustrates how an **Automation** can enable steps to be elimi
 
 **AAPS** בודק את כל כללי ה**אוטומציה** בכל פעם שמתקבל ומעובד ערך סוכר חדש, כך שהכללים נבדקים בקצב של ה-CGM שלכם, גם כשמסך הטלפון כבוי. הכללים נבדקים גם כשהטלפון מתחיל להיטען, כשהרשת או המיקום משתנים, וכשמתחבר מכשיר Bluetooth. רק בדיקה אחת רצה בכל פעם, ולכן כלל שהפעולות שלו לוקחות זמן (למשל פקודה למשאבה) לא יכול להתבצע פעמיים.
 
-## Safety limits
+## מגבלות בטיחות
 
-There are safety limits set for **Automations**:
+ל**אוטומציות** מוגדרות מגבלות בטיחות:
 
 * **יעד זמני** שמוגדר על ידי **אוטומציה** חייב להיות בין 72 ל-180 mg/dL (או בין 4 ל-10 mmol/L).
 * **אחוז הפרופיל** חייב להיות בין 50% ל-130%.
 * קיימת מגבלת זמן של 5 דקות בין ביצועי **אוטומציה** (וגם לפני הביצוע הראשון).
 
-## Correct use of negative values
+## שימוש נכון בערכים שליליים
 
 ```{admonition} Warning
 :class: warning
 
-Please be careful when selecting a negative value in **Automation**
+היזהרו בעת בחירת ערך שלילי ב**אוטומציה**
 ```
 
-יש להיזהר בבחירת ‘ערך שלילי’ בתוך ‘תנאי’, כגון "פחות מ-", ב**אוטומציות**. For example:
+יש להיזהר בבחירת ‘ערך שלילי’ בתוך ‘תנאי’, כגון "פחות מ-", ב**אוטומציות**. לדוגמה:
 
 ![אופרטורים של השוואה](../images/Automations/automation_comparison_operators.png)
 
-**Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
+**דוגמה 1:** יצירת תנאי **"פחות מ-"** "-0.1mmol/L" (או "-2mg/dL") פירושה:
 
-Trigger an **Automation** for any number which is **strictly less than** -0.1 (-2). This includes numbers like -0.2, -0.3, -0.4 (-4, -6, -8) and so on. יש לזכור שהערך -0.1 (-2) עצמו **אינו** נכלל בתנאי זה. (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
+הפעלת **אוטומציה** עבור כל מספר ש**קטן ממש מ-** -0.1 (-2). הדבר כולל מספרים כגון -0.2, -0.3, -0.4 (-4, -6, -8) וכן הלאה. יש לזכור שהערך -0.1 (-2) עצמו **אינו** נכלל בתנאי זה. (התנאי "שווה או פחות מ- -0.1mmol/L (-2 mg/dL)" _היה_ כולל גם את -0.1 mmol/L או -2 mg/dL).
 
 **דוגמה 2:** יצירת תנאי "גדול מ-" -0.1mmol/L (-2mg/dL) פירושה:
 
 הפעלת **אוטומציה** עבור כל מספר ש**גדול מ-** -0.1mmol/L (-2mg/dL). הדבר כולל מספרים כגון 0, 0.2, 0.4mmol/L, (0, 4, 8mg/dL) וכל מספר חיובי אחר.
 
-It is important to carefully consider the exact intention of your **Automation** when choosing these conditions and values.
+בעת בחירת תנאים וערכים אלה, חשוב לשקול בקפידה את המטרה המדויקת של ה**אוטומציה** שלכם.
 
 (automations-automation-triggers)=
 ## טריגרים של אוטומציה
@@ -148,37 +148,37 @@ It is important to carefully consider the exact intention of your **Automation**
 
 ![טריגרים של אוטומציה, המשך](../images/Automations/automation_trigger_picker_2.png)
 
-המשתמש יכול לבחור ‘טריגרים’ שונים. טריגרים הם התנאים שחייבים להתקיים כדי שהאוטומציה תתבצע. The list below is non-exhaustive:
+המשתמש יכול לבחור ‘טריגרים’ שונים. טריגרים הם התנאים שחייבים להתקיים כדי שהאוטומציה תתבצע. הרשימה הבאה אינה מקיפה את כל האפשרויות:
 
 **טריגר:** חיבור תנאים
 
-**Options:**
+**אפשרויות:**
 
-Several conditions can be linked with
+ניתן לחבר מספר תנאים באמצעות
 * “And”
 * “או”
 * “או בררני (XOR)” (כלומר, אם תנאי אחד בלבד מתקיים, הפעולה או הפעולות יבוצעו)
 
 **טריגר:** זמן לעומת זמן חוזרני
 
-**Options:**
+**אפשרויות:**
 
-* time = single time event
+* זמן = אירוע חד-פעמי
 * זמן חוזרני = משהו שקורה באופן קבוע (למשל פעם בשבוע, בכל יום עבודה וכדומה)
 
 **טריגר:** מיקום
 
-**Options:**
+**אפשרויות:**
 
 * ב[הגדרות > אוטומציה](#preferences-maintenance-settings), המשתמש יכול לבחור את שירות המיקום הרצוי.
 
 **טריגר:** שירות מיקום
 
-**Options:**
+**אפשרויות:**
 
-* Use passive location: **AAPS** only takes locations when other apps are requesting it.
+* שימוש במיקום פסיבי: **AAPS** מקבל מיקומים רק כאשר אפליקציות אחרות מבקשות אותם.
 * שימוש במיקום מבוסס רשת: מיקום ה-Wi-Fi שלכם.
-* Use GPS location (Attention! This can cause excessive battery drain!)
+* שימוש במיקום GPS (שימו לב! הדבר עלול לגרום להתרוקנות מוגברת של הסוללה!)
 
 **טריגרים**: נתוני משאבה וחיישן
 
@@ -196,7 +196,7 @@ Several conditions can be linked with
 (automations-automation-action)=
 ## פעולות
 
-![Automation Actions](../images/Automations/automation_actions.png)
+![פעולות אוטומציה](../images/Automations/automation_actions.png)
 
 יש לגלול למטה כדי לראות את שאר הרשימה:
 
@@ -204,27 +204,27 @@ Several conditions can be linked with
 
 **פעולות:** הפעלת **יעד זמני**
 
-**Options:**
+**אפשרויות:**
 
 * ערך ה-**BG** חייב להיות בין 72 mg/dL ל-180 mg/dL (בין 4 mmol/L ל-10 mmol/L)
 * **TT** פועל רק אם אין יעד זמני קודם. **AAPS** מוסיף זאת לכלל אוטומטית כשורה "**תנאים מוקדמים: יעד זמני לא קיים**"
 
 **פעולות:** הפסקת **יעד זמני**
 
-**Options:**
+**אפשרויות:**
 
-none
+ללא
 
 **פעולות:** **אחוז הפרופיל**
 
-**Options:**
+**אפשרויות:**
 
 * **פרופיל** חייב להיות בין 50% ל-130%
-* works only if the previous Percentage is 100%
+* פועל רק אם האחוז הקודם הוא 100%
 
 **פעולות:** **שינוי החלקה** (בקבוצה **לולאה & אינסולין**)
 
-**Options:**
+**אפשרויות:**
 
 * לבחור את [שיטת ההחלקה](../CompatibleCgms/SmoothingBloodGlucoseData.md) שאליה רוצים לעבור. הרשימה זהה לרשימה תחת **הגדרות תצורה** > **החלקה**, והפעולה עושה בדיוק מה ששינוי שם עושה: השיטה החדשה נשמרת, מסונכרנת למכשירי הלקוח המצומדים, ונתוני הסוכר מוחלקים מחדש מיד.
 * פועל רק אם שיטת ההחלקה הזו עדיין לא פעילה. **AAPS** מוסיף זאת לכלל אוטומטית כשורה "**תנאים מוקדמים: החלקה … אינה פעילה**". כשההחלקה שנבחרה כבר פעילה, הכלל לא מתבצע, בלי הודעה.
@@ -234,7 +234,7 @@ none
 
 **פעולות:** **הערה** (בקבוצה **התראות** ברשימה)
 
-**Options:**
+**אפשרויות:**
 
 * לבחור את האירוע לתיעוד: **הערה**, **פעילות גופנית**, **שאלה**, **הכרזה** או **החלפת צינורית משאבה**, ואפשר להוסיף הערה. שם הפעולה משתנה לפי האירוע שנבחר.
 * **משך**: משמש עבור **הערה**, **פעילות גופנית** ו**החלפת צינורית משאבה**. ל**שאלה** ול**הכרזה** אין משך: במקום זאת הן מתעדות את ערך הסוכר הנוכחי.
@@ -244,47 +244,47 @@ none
 
 **פעולות:** **שליחת מסרונים לכל המספרים** (בקבוצה **התראות**)
 
-**Options:**
+**אפשרויות:**
 
 * להזין את טקסט ההודעה. היא נשלחת לכל מספרי הטלפון המורשים בהגדרות [תקשורת SMS](../RemoteFeatures/SMSCommands.md). התוסף ‘תקשורת SMS’ חייב להיות מופעל.
 
 **פעולות:** **החלפת פרופיל ל-** (בקבוצה **פרופיל**)
 
-**Options:**
+**אפשרויות:**
 
 * לבחור את ה**פרופיל** שיופעל. הוא מופעל ב-100%, ללא הזזת זמן (timeshift). אם פרופיל זה כבר פעיל, הפעולה לא עושה דבר.
 
 **פעולות:** **הפעלה/השבתה של SMB** (בקבוצה **לולאה & אינסולין**)
 
-**Options:**
+**אפשרויות:**
 
 * לבחור **מופעל** או **כבוי**. פעולה זו משנה את ההגדרה **הפעלת SMB** של OpenAPS SMB, בדיוק כאילו שיניתם אותה ב**הגדרות**, והשינוי נשאר עד שאתם או כלל אחר משנים אותה בחזרה.
 
 **פעולות:** **הפעלת כוונון אוטומטי** (בקבוצה **לולאה & אינסולין**)
 
-**Options:**
+**אפשרויות:**
 
 * לבחור את הפרופיל לכוונון ואת מספר הימים: ראו [הרצת Autotune באמצעות כלל אוטומציה](#autotune-run-autotune-with-an-automation-rule).
 
 **פעולות:** **הפסקת עיבוד** (בקבוצה **לולאה & אינסולין**)
 
-**Options:**
+**אפשרויות:**
 
 * ללא. כל עוד התנאים של כלל עם פעולה זו מתקיימים, **AAPS** לא בודק את הכללים שמתחתיו ברשימה. ברגע שהתנאים שלו כבר לא מתקיימים, הכללים שמתחתיו נבדקים כרגיל. יש להוסיף אותה לכלל שצריך לקבל עדיפות על פני הכללים שמתחתיו (ראו [סדר האוטומציות](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
 **פעולות:** **הרצת תרחיש**, **הפעלת תרחיש**, **השבתת תרחיש** (בקבוצה **תרחישים**)
 
-**Options:**
+**אפשרויות:**
 
 * לבחור את ה[תרחיש](Scenes.md) להרצה, להפעלה או להשבתה.
 
-Once the ‘Action’ is added,  the default values must be changed to the desired number by clicking and adjusting the default values.
+לאחר הוספת ה'פעולה', יש לשנות את ערכי ברירת המחדל למספר הרצוי באמצעות לחיצה עליהם והתאמתם.
 
 ![ערכים של פעולת יעד זמני](../images/Automations/automation_action_temp_target_values.png)
 
 (Automations-the-order-of-the-automations-in-the-list-matters)=
-## The order of the **Automations** in the list matters
- **AAPS** will automate the rules created in the order of preference, starting from the top of the **Automation** list. למשל, אם ה**אוטומציה** ‘Low’ היא ה**אוטומציה** החשובה ביותר, מעל כל הכללים האחרים, אז **אוטומציה** זו צריכה להופיע בראש רשימת ה**אוטומציות** של המשתמש, כפי שמודגם להלן:
+## לסדר ה**אוטומציות** ברשימה יש חשיבות
+ **AAPS** יבצע אוטומטית את הכללים שנוצרו לפי סדר העדיפות, החל מראש רשימת ה**אוטומציות**. למשל, אם ה**אוטומציה** ‘Low’ היא ה**אוטומציה** החשובה ביותר, מעל כל הכללים האחרים, אז **אוטומציה** זו צריכה להופיע בראש רשימת ה**אוטומציות** של המשתמש, כפי שמודגם להלן:
 
 
 ![רשימת כללי אוטומציה](../images/Automations/automation_rule_list.png)
@@ -293,20 +293,20 @@ Once the ‘Action’ is added,  the default values must be changed to the desir
 
 ![שינוי הסדר של כללי אוטומציה](../images/Automations/automation_rule_reorder.png)
 
-## How to delete Automation rules
+## כיצד למחוק כללי אוטומציה
 
-To delete an **Automation** rule click on the trash icon.
+למחיקת כלל **אוטומציה**, לחצו על סמל פח האשפה.
 
 ![מחיקת כללי אוטומציה](../images/Automations/automation_rule_delete.png)
 
-## Examples of Automations
+## דוגמאות לאוטומציות
 
-Below are examples of **Automations**. דיונים נוספים על **אוטומציות** ועל האופן שבו משתמשים התאימו אישית את ה**אוטומציה** שלהם ניתן למצוא בקבוצות דיון ב-Facebook או ב-Discord. The examples below should not be replicated without the user having a good understanding of how the **Automation** will work.
+להלן דוגמאות ל**אוטומציות**. דיונים נוספים על **אוטומציות** ועל האופן שבו משתמשים התאימו אישית את ה**אוטומציה** שלהם ניתן למצוא בקבוצות דיון ב-Facebook או ב-Discord. אין להעתיק את הדוגמאות הבאות ללא הבנה טובה של אופן פעולת ה**אוטומציה**.
 
 (automations-low-glucose-temp-target)=
 ### יעד זמני בתגובה לרמת סוכר נמוכה
 
-This **Automation** triggers an automatic **Temp Target** when **BG** falls below a certain threshold — here, when glucose is less than 70 mg/dL, a target of 110 mg/dL is started for 30 minutes:
+**אוטומציה** זו מפעילה **יעד זמני** אוטומטי כאשר רמת הסוכר בדם (**BG**) יורדת מתחת לסף מסוים — כאן, כשרמת הסוכר נמוכה מ-70 mg/dL, מופעל יעד של 110 mg/dL למשך 30 דקות:
 
 ![דוגמה: כלל לרמת סוכר נמוכה](../images/Automations/automation_example_low_glucose_rule.png)
 
@@ -314,7 +314,7 @@ This **Automation** triggers an automatic **Temp Target** when **BG** falls belo
 
 ![דוגמה: כלל לארוחת צהריים](../images/Automations/automation_example_lunch_rule.png)
 
-This **Automation** has been created for a user who eats their lunch at work around the same time every weekday but triggered only if the user is situated within a set ‘location’.  לכן, אם המשתמש לא נמצא בעבודה ביום מסוים, **אוטומציה** זו לא תופעל.
+**אוטומציה** זו נוצרה עבור משתמש שאוכל ארוחת צהריים בעבודה בערך באותה שעה בכל יום חול, אך היא מופעלת רק אם המשתמש נמצא ב'מיקום' מוגדר.  לכן, אם המשתמש לא נמצא בעבודה ביום מסוים, **אוטומציה** זו לא תופעל.
 
 **אוטומציה** זו תגדיר **יעד זמני** נמוך (אכילה בקרוב) בשעה 13:00, כדי להוריד את ה-BG ל-90 mg/dL (או 5 mmol/L) לקראת ארוחת הצהריים.
 
@@ -354,7 +354,7 @@ This **Automation** has been created for a user who eats their lunch at work aro
 
 (automating-preference-settings-export)=
 
-## Automating Preference Settings Export
+## ייצוא אוטומטי של הגדרות ההעדפות
 
 ### ייצוא ללא השגחה: מתוזמן (יומי)
 
@@ -362,7 +362,7 @@ This **Automation** has been created for a user who eats their lunch at work aro
 
 1) תנאי: זמן חוזרני = ימים שני עד שישי (M,T,W,T,F) בשעה 8:00 1) פעולה: יצוא הגדרות (בשדה "טקסט בטיפול" יש להזין "יומי")
 
-![Scheduled exports](../images/Automations/automation_settings_export_daily.png)
+![ייצוא מתוזמן](../images/Automations/automation_settings_export_daily.png)
 
 הערה: ביצוע הייצוא יתועד בפורטל הטיפולים (Careportal)
 
@@ -374,10 +374,10 @@ This **Automation** has been created for a user who eats their lunch at work aro
 
 ![ייצוא בעת הפעלת הפוד](../images/Automations/automation_settings_export_pod_activation.png)
 
-הערה: ביצוע הייצוא יתועד בפורטל הטיפולים (Careportal). Note : Automation will not trigger **at all** if you have not done a manual settings export before. ראו [הגדרות ← תחזוקה](#preferences-maintenance-settings) להפעלה נכונה של ייצוא הגדרות ללא השגחה.
+הערה: ביצוע הייצוא יתועד בפורטל הטיפולים (Careportal). הערה: האוטומציה לא תופעל **כלל** אם לא ביצעתם קודם ייצוא ידני של ההגדרות. ראו [הגדרות ← תחזוקה](#preferences-maintenance-settings) להפעלה נכונה של ייצוא הגדרות ללא השגחה.
 
 
-## Automation Logs
+## יומני אוטומציה
 
 **AAPS** מציג יומן של אירועי ה**אוטומציה** האחרונים בתחתית מסך ה**אוטומציה**, מתחת לכללים. ניתן להשתמש בו כדי לוודא שהכללים הופעלו כפי שציפיתם.
 
@@ -391,13 +391,13 @@ This **Automation** has been created for a user who eats their lunch at work aro
 
 ## פתרון תקלות
 
-* Problem: __My automations are not being triggered by AAPS?__
+* בעיה: __האוטומציות שלי אינן מופעלות על ידי AAPS?__
 
 יש לוודא שהתיבה שליד שם ה**אוטומציה** ‘מסומנת’, כדי שהכלל יהיה מופעל:
 
 ![הפעלה וכיבוי של כללי אוטומציה](../images/Automations/automation_rule_activated_deactivated.png)
 
-* Problem: __My automations are being triggered in the wrong order.__
+* בעיה: __האוטומציות שלי מופעלות בסדר שגוי.__
 
 יש לבדוק את סדר העדיפויות של הכללים, כפי שהוסבר לעיל.
 
@@ -405,6 +405,6 @@ This **Automation** has been created for a user who eats their lunch at work aro
 
 הכלל מכיל טריגר שגרסה זו של **AAPS** לא יכולה לקרוא, למשל לאחר חזרה לגרסה ישנה יותר או לאחר ייבוא הגדרות מגרסה חדשה יותר. טריגר כזה אף פעם לא מתקיים, ולכן הכלל לא מתבצע. הוא נשמר ללא שינוי, כך שגרסה חדשה יותר עדיין יכולה להשתמש בו. יש לערוך את הכלל ולהחליף את הטריגר, או לעדכן את **AAPS**.
 
-## Alternatives to Automations
+## חלופות לאוטומציות
 
-For advanced users, there are other possibilities to automate tasks using IFTTT or a third party Android app called Automate. 
+למשתמשים מתקדמים קיימות אפשרויות נוספות לביצוע משימות אוטומטיות באמצעות IFTTT או אפליקציית Android של צד שלישי בשם Automate. 

@@ -1,10 +1,10 @@
 # Trasferire e installare AAPS sullo smartphone
 
-In the previous section, [building **AAPS**](../SettingUpAaps/BuildingAaps.md), you built the **AAPS** app (which is an .apk file) on a computer.
+Nella sezione precedente, [Creare **AAPS**](../SettingUpAaps/BuildingAaps.md), hai creato su un computer l'app **AAPS** (un file .apk).
 
-The next steps are to **transfer** the **AAPS** APK file (as well as other apps you may need, like BYODA, xDrip or another CGM receiver app) to your Android smartphone, and then **install** the app(s). Following installation of **AAPS** on the smartphone, you will then be able to move onto [**configuring the AAPS loop**](../SettingUpAaps/SetupWizard.md).
+I prossimi passi sono **trasferire** il file APK di **AAPS** (e le altre app che possono servirti, come BYODA, xDrip o un'altra app ricevitore CGM) sul tuo smartphone Android, e poi **installare** le app. Dopo aver installato **AAPS** sullo smartphone, potrai passare alla [**configurazione del loop di AAPS**](../SettingUpAaps/SetupWizard.md).
 
-This page also explains [Android developer verification](#android-developer-verification), a change Google is rolling out from September 2026 that affects installing self-built apps, and the [free installation methods](#android-developer-verification-free-methods) that keep working after the change.
+Questa pagina spiega anche la [verifica degli sviluppatori Android](#android-developer-verification), una novità che Google introduce da settembre 2026 e che riguarda l'installazione di app create da te, e i [metodi di installazione gratuiti](#android-developer-verification-free-methods) che continuano a funzionare dopo la novità.
 
 ```{contents} Table of contents
 :depth: 1
@@ -13,7 +13,7 @@ This page also explains [Android developer verification](#android-developer-veri
 
 ## Installare AAPS toccando il file APK
 
-Today, you install **AAPS** by transferring the APK file to your phone and opening ("tapping") it. Ci sono diversi modi per trasferire il file APK di **AAPS** dal computer allo smartphone. Qui spieghiamo due modi diversi:
+Oggi installi **AAPS** trasferendo il file APK sul telefono e aprendolo ("toccandolo"). Ci sono diversi modi per trasferire il file APK di **AAPS** dal computer allo smartphone. Qui spieghiamo due modi diversi:
 
 * Opzione 1 -  Usare il tuo Google Drive (Gdrive)
 * Opzione 2 -  Usare un cavo USB
@@ -22,7 +22,7 @@ Nota che il trasferimento via email può dare problemi ed è sconsigliato.
 
 ```{admonition} Android developer verification
 :class: warning
-Google is rolling out [Android developer verification](#android-developer-verification) from September 2026 (starting in Brazil, Indonesia, Singapore and Thailand; worldwide in 2027). Where it is enforced, installing an APK by tapping the file — as described in both options below — is blocked. In that case, use one of the [free installation methods](#android-developer-verification-free-methods) further down this page.
+Google introduce la [verifica degli sviluppatori Android](#android-developer-verification) da settembre 2026 (a partire da Brasile, Indonesia, Singapore e Thailandia; in tutto il mondo nel 2027). Dove la verifica è obbligatoria, l'installazione di un APK toccando il file — come descritto in entrambe le opzioni qui sotto — viene bloccata. In quel caso usa uno dei [metodi di installazione gratuiti](#android-developer-verification-free-methods) più avanti in questa pagina.
 ```
 
 ### Opzione 1. Usare Google Drive per trasferire i file
@@ -33,7 +33,7 @@ In alto a destra seleziona l'app Drive nel menu Google.
 
 ![Avvia l'app Drive](../images/install/GoogleDriveInWebbrowser.png)
 
-Click **New** at the top left (or right-click an empty area below your files and folders) and select **File upload**.
+Fai clic su **Nuovo** in alto a sinistra (oppure clic destro su un'area vuota sotto i tuoi file e cartelle) e seleziona **Caricamento file**.
 
 ![Carica il file apk con l'app Google Drive](../images/install/GoogleDriveUploadFile.png)
 
@@ -49,22 +49,22 @@ Avvia l'installazione dell'apk toccando il nome del file nell'app Google Drive s
 
 ![avvia l'installazione dell'apk](../images/install/GoogleDriveMobileUploadedAPK.png)
 
-In case you get a security notice that you are not allowed to install apps from Google Drive at the moment, tap "Settings" and allow it for that short moment, then disallow it afterwards, as it is a security risk to leave it enabled all the time.
+Se compare un avviso di sicurezza che dice che al momento non puoi installare app da Google Drive, tocca "Impostazioni" e consentilo solo per quel breve momento. Poi vietalo di nuovo, perché lasciarlo sempre attivo è un rischio per la sicurezza.
 
 ![Avviso di sicurezza di Google Drive](../images/install/GoogleDriveMobileMissingSecuritySetting.png)
 
 ![Avviso di sicurezza di Google Drive](../images/install/GoogleDriveMobileSettingSecuritySetting.png)
 
-After the installation finishes, you are done with this step.
+Quando l'installazione è finita, hai concluso questo passo.
 
 Dovresti vedere l'icona di **AAPS** e poter aprire l'app.
 
 ```{warning}
-**IMPORTANT SAFETY NOTICE**
-Did you remember to disallow the installation from Google Drive?
+**AVVERTENZA IMPORTANTE DI SICUREZZA**
+Ti sei ricordato di vietare di nuovo l'installazione da Google Drive?
 ```
 
-Please go on with [configuring the AAPS loop](../SettingUpAaps/SetupWizard.md).
+Continua con la [configurazione del loop di AAPS](../SettingUpAaps/SetupWizard.md).
 
 ### Opzione 2. Usare un cavo USB per trasferire i file
 
@@ -72,13 +72,13 @@ Il secondo modo per trasferire il file apk di AAPS è con un [cavo USB](https://
 
 Trasferisci il file dalla sua posizione sul computer alla cartella "Download" del telefono.
 
-Sul telefono dovrai consentire l'installazione da origini sconosciute. Explanations of how to do this can be found on the internet (_e.g._ [here](https://www.expressvpn.com/de/support/vpn-setup/enable-apk-installs-android/) or [here](https://www.androidcentral.com/unknown-sources)).
+Sul telefono dovrai consentire l'installazione da origini sconosciute. Trovi online le spiegazioni su come farlo (_ad es._ [qui](https://www.expressvpn.com/de/support/vpn-setup/enable-apk-installs-android/) o [qui](https://www.androidcentral.com/unknown-sources)).
 
 Dopo aver trasferito il file trascinandolo, apri la cartella "Download" sul telefono e premi il file apk di AAPS:
 
 ![Il file apk nella cartella Download](../images/install/install_01_downloads_apk.png)
 
-The first time, Android tells you that the phone is not allowed to install unknown apps from this source. Premi "**Impostazioni**":
+La prima volta, Android ti dice che il telefono non può installare app sconosciute da questa fonte. Premi "**Impostazioni**":
 
 ![Avviso di sicurezza per le app sconosciute](../images/install/install_02_unknown_apps_notice.png)
 
@@ -90,68 +90,68 @@ Premi di nuovo il file apk e seleziona "**Installa**":
 
 ![Richiesta di installazione](../images/install/install_05_install_prompt.png)
 
-When the installation is finished, press "**Open**" to start **AAPS**, or "**Done**" to open it later:
+Quando l'installazione è finita, premi "**Apri**" per avviare **AAPS**, oppure "**Fatto**" per aprirla più tardi:
 
 ![App installata](../images/install/install_07_app_installed.png)
 
 ```{warning}
-**IMPORTANT SAFETY NOTICE**
-Remember to disable "Allow from this source" again after the installation, as it is a security risk to leave it enabled all the time.
+**AVVERTENZA IMPORTANTE DI SICUREZZA**
+Ricordati di disattivare di nuovo "Consenti da questa fonte" dopo l'installazione, perché lasciarlo sempre attivo è un rischio per la sicurezza.
 ```
 
-Please go on with [configuring the AAPS loop](../SettingUpAaps/SetupWizard.md).
+Continua con la [configurazione del loop di AAPS](../SettingUpAaps/SetupWizard.md).
 
 (transferring-installing-play-protect-warning)=
 ## Avviso di Google Play Protect
 
-When you install **AAPS**, Google Play Protect may warn you that the app is unsafe, was built for an older version of Android and doesn't include the latest privacy protections.
+Quando installi **AAPS**, Google Play Protect può avvisarti che l'app non è sicura, che è stata creata per una versione precedente di Android e non include le ultime protezioni della privacy.
 
 ![Avviso di Google Play Protect](../images/troubleshooting/InstallGPP.png)
 
-This is expected for an app you built yourself. Tocca **Altri dettagli**, poi **Installa comunque**.
+È normale per un'app che hai creato tu. Tocca **Altri dettagli**, poi **Installa comunque**.
 
-If the installation is **blocked** with a message about an unverified developer (not just a warning), see [Android developer verification](#android-developer-verification) below.
+Se l'installazione è **bloccata** con un messaggio su uno sviluppatore non verificato (e non solo un avviso), vedi qui sotto [Verifica degli sviluppatori Android](#android-developer-verification).
 
 (android-developer-verification)=
 
 ## Verifica degli sviluppatori Android
 
-Google is introducing **Android developer verification**: on most Android phones, apps will only install if they were registered with Google by a verified developer. This also applies to apps installed from an APK file ("sideloading") — which is how you install the **AAPS** app you built yourself.
+Google introduce la **verifica degli sviluppatori Android**: sulla maggior parte dei telefoni Android, le app si installeranno solo se sono state registrate presso Google da uno sviluppatore verificato. Questo vale anche per le app installate da un file APK ("sideloading"), ed è così che installi l'app **AAPS** creata da te.
 
 ### Cosa cambia
 
-When you install **AAPS** on a phone with Google services (a "certified" Android device — virtually every phone sold with the Play Store), Android will check whether the app comes from a developer registered with Google. If not, the normal installation by tapping the APK file is blocked.
+Quando installi **AAPS** su un telefono con i servizi Google (un dispositivo Android "certificato": praticamente ogni telefono venduto con il Play Store), Android controlla se l'app arriva da uno sviluppatore registrato presso Google. Se non è così, la normale installazione toccando il file APK viene bloccata.
 
 **Il controllo avviene quando un'app viene installata o aggiornata.** Non rimuove le app già installate e in funzione.
 
-Google is rolling this out gradually:
+Google lo introduce gradualmente:
 
 | Quando            | Cosa succede                                                                                                                                      |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Agosto 2026       | Gli account sviluppatore gratuiti a "distribuzione limitata" sono aperti in tutto il mondo e il "flusso avanzato" inizia ad arrivare sui telefoni |
-| 30 settembre 2026 | Verification is enforced in **Brazil, Indonesia, Singapore and Thailand**, for apps installed from Google Play and a few other app stores         |
+| 30 settembre 2026 | La verifica è obbligatoria in **Brasile, Indonesia, Singapore e Thailandia**, per le app installate da Google Play e da alcuni altri app store    |
 | 2027              | L'obbligo si estende al **resto del mondo** e a **tutte le installazioni**, compresi i file APK                                                   |
 
-Details are published by Google on the [Android developer verification](https://developer.android.com/developer-verification) pages, including a [FAQ](https://developer.android.com/developer-verification/guides/faq). Google may still adjust dates and details; this page will be updated as the rollout progresses.
+Google pubblica i dettagli nelle pagine sulla [verifica degli sviluppatori Android](https://developer.android.com/developer-verification), comprese le [domande frequenti](https://developer.android.com/developer-verification/guides/faq). Google può ancora cambiare date e dettagli; questa pagina sarà aggiornata man mano che l'introduzione procede.
 
-### Does this affect me?
+### Mi riguarda?
 
-- **Building AAPS is not affected at all.** The [browser build](#browser-build), the [Android Studio build](ComputerBuild.md) and the [CLI build](CLIBuild.md) work exactly as before, and your keystore does not change.
+- **Creare AAPS non è interessato per niente.** La [build da browser](#browser-build), la [build con Android Studio](ComputerBuild.md) e la [build da riga di comando](CLIBuild.md) funzionano esattamente come prima e il tuo keystore non cambia.
 - **Il tuo AAPS attuale continua a funzionare.** La verifica viene controllata solo quando installi o aggiorni un'app.
-- **Se vivi in Brasile, Indonesia, Singapore o Thailandia:** dal 30 settembre 2026 la verifica è obbligatoria per le app installate da Google Play e da alcuni altri app store. Google states that installing an APK file directly is not covered by this first step, so **AAPS** should still install as usual. Nevertheless, prepare one of the [free installation methods](#android-developer-verification-free-methods) below now, so that you are not caught out if this changes.
-- **If you live anywhere else:** nothing changes for you before 2027, and doing nothing for now is a legitimate choice. Ma configura uno dei [metodi di installazione gratuiti](#android-developer-verification-free-methods) qui sotto finché tutto funziona: scoprire il blocco il giorno in cui un aggiornamento viene rifiutato, con davanti l'attesa di 24 ore del [flusso avanzato](#android-developer-verification-advanced-flow), è il momento sbagliato.
-- **Old phones:** verification applies to phones running Android 7 or higher, which means every phone able to run **AAPS**.
+- **Se vivi in Brasile, Indonesia, Singapore o Thailandia:** dal 30 settembre 2026 la verifica è obbligatoria per le app installate da Google Play e da alcuni altri app store. Google dichiara che l'installazione diretta di un file APK non è coperta da questo primo passo, quindi **AAPS** dovrebbe installarsi come al solito. Comunque, prepara fin da ora uno dei [metodi di installazione gratuiti](#android-developer-verification-free-methods) qui sotto, così non sarai colto di sorpresa se qualcosa cambia.
+- **Se vivi altrove:** prima del 2027 per te non cambia nulla, e non fare niente per ora è una scelta legittima. Ma configura uno dei [metodi di installazione gratuiti](#android-developer-verification-free-methods) qui sotto finché tutto funziona: scoprire il blocco il giorno in cui un aggiornamento viene rifiutato, con davanti l'attesa di 24 ore del [flusso avanzato](#android-developer-verification-advanced-flow), è il momento sbagliato.
+- **Vecchi telefoni:** la verifica vale per i telefoni con Android 7 o successivo, cioè ogni telefono in grado di far girare **AAPS**.
 
 (android-developer-verification-free-methods)=
 
 ## Modi gratuiti per installare AAPS
 
-You do **not** need to pay Google anything to keep using **AAPS**. There are several free methods; pick the one that matches your situation.
+**Non** devi pagare nulla a Google per continuare a usare **AAPS**. Ci sono diversi metodi gratuiti: scegli quello adatto alla tua situazione.
 
 ```{admonition} Which method should I use?
 :class: tip
-- You have a **computer** (whichever way you built **AAPS**): use [ADB](#android-developer-verification-adb) or, if you prefer to avoid the command line, the [web installer](#android-developer-verification-web). Both are exempt from verification, have no limits, and need no Google account.
-- You have **no computer at all**: use the [advanced flow](#android-developer-verification-advanced-flow) on your phone.
+- Hai un **computer** (in qualunque modo tu abbia creato **AAPS**): usa [ADB](#android-developer-verification-adb) oppure, se preferisci evitare la riga di comando, il [web installer](#android-developer-verification-web). Entrambi sono esenti dalla verifica, non hanno limiti e non richiedono un account Google.
+- Non hai **nessun computer**: usa il [flusso avanzato](#android-developer-verification-advanced-flow) sul telefono.
 - Preferisci registrarti presso Google, così la normale installazione "tocca l'APK" continua a funzionare: esiste un [account gratuito a distribuzione limitata](#android-developer-verification-limited-account), ma non è stato provato con **AAPS**.
 ```
 
@@ -161,80 +161,80 @@ You do **not** need to pay Google anything to keep using **AAPS**. There are sev
 
 ADB (Android Debug Bridge) è lo strumento ufficiale di Google per installare app da un computer su un telefono con un cavo USB. Google ha confermato che **le app installate con ADB non richiedono la verifica**: nessun periodo di attesa, nessun limite di dispositivi e nessuna registrazione.
 
-One-time preparation:
+Preparazione una tantum:
 
-1. On your phone, enable the hidden developer options: go to **Settings** > **About phone** (on some phones **Software information**) and tap **Build number** seven times, until the phone confirms you are a developer.
-1. Go back to the main **Settings**, open the new **Developer options** entry and enable **USB debugging**.
-1. On your computer, make sure ADB is available:
-   - If you use **Android Studio**, ADB is already installed with it.
-   - Otherwise, download Google's free [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) and unzip the folder. No installation is needed; ADB is the `adb` program inside that folder.
+1. Sul telefono, attiva le opzioni sviluppatore nascoste: vai su **Impostazioni** > **Info sul telefono** (su alcuni telefoni **Informazioni sul software**) e tocca sette volte **Numero build**, finché il telefono conferma che sei uno sviluppatore.
+1. Torna alle **Impostazioni** principali, apri la nuova voce **Opzioni sviluppatore** e attiva **Debug USB**.
+1. Sul computer, assicurati che ADB sia disponibile:
+   - Se usi **Android Studio**, ADB è già installato con esso.
+   - Altrimenti scarica gli [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) gratuiti di Google e decomprimi la cartella. Non serve installare nulla; ADB è il programma `adb` dentro quella cartella.
 
 Installare (e poi aggiornare) **AAPS**:
 
 1. Collega il telefono al computer con un cavo USB. Non serve trasferire prima il file APK sul telefono: ADB lo invia direttamente dal computer.
-1. On the phone, accept the **Allow USB debugging?** prompt (the first time only).
-1. On the computer, open a terminal (command prompt) in the folder containing ADB and the **AAPS** APK file, and run:
+1. Sul telefono, accetta la richiesta **Consentire il debug USB?** (solo la prima volta).
+1. Sul computer, apri un terminale (prompt dei comandi) nella cartella che contiene ADB e il file APK di **AAPS**, ed esegui:
 
    ```
    adb install -r app-full-release.apk
    ```
 
-   Sostituisci `app-full-release.apk` con il nome reale del tuo file APK. The `-r` option updates an already installed **AAPS** while keeping all its data and settings.
+   Sostituisci `app-full-release.apk` con il nome reale del tuo file APK. L'opzione `-r` aggiorna un **AAPS** già installato mantenendo tutti i suoi dati e le sue impostazioni.
 
-1. Wait for `Success` to be displayed. **AAPS** is now installed on your phone.
+1. Aspetta che venga mostrato `Success`. Ora **AAPS** è installata sul tuo telefono.
 
-Lo stesso comando si usa per ogni aggiornamento futuro. The [Wear OS pages](../WearOS/WearOsSmartwatch.md) already use ADB in the same way to install the watch app.
+Lo stesso comando si usa per ogni aggiornamento futuro. Le [pagine su Wear OS](../WearOS/WearOsSmartwatch.md) usano già ADB allo stesso modo per installare l'app per l'orologio.
 
-If you would rather not use a cable: on Android 11 and later, **wireless debugging** (also under **Developer options**) can do the same over Wi-Fi, after a one-time pairing with a code shown on the phone.
+Se preferisci non usare il cavo: su Android 11 e successivi, il **debug wireless** (anche questo in **Opzioni sviluppatore**) fa lo stesso via Wi-Fi, dopo un accoppiamento una tantum con un codice mostrato sul telefono.
 
 (android-developer-verification-web)=
 
 ### Opzione 2: installare da una pagina web (computer, senza riga di comando)
 
-Se la riga di comando non fa per te, una pagina web può fare esattamente quello che fa ADB, direttamente dal browser. Because it talks to the phone through the same mechanism as ADB, it carries the **same exemption from verification** — but there is nothing to download, no folder to unzip and no command to type.
+Se la riga di comando non fa per te, una pagina web può fare esattamente quello che fa ADB, direttamente dal browser. Poiché parla con il telefono con lo stesso meccanismo di ADB, ha la **stessa esenzione dalla verifica**, ma non c'è nulla da scaricare, nessuna cartella da decomprimere e nessun comando da digitare.
 
-This is the easiest route if you used the [browser build](#browser-build) and have never opened a command line.
+È la strada più facile se hai usato la [build da browser](#browser-build) e non hai mai aperto una riga di comando.
 
-1. Enable **USB debugging** on the phone (steps 1 and 2 of the [ADB method](#android-developer-verification-adb) above — one-time setup).
-1. Open the **[AAPS web installer](#web-installer)** in your browser.
-1. Connect the phone with a USB cable and follow the instructions on the page: connect, choose your APK file, and install.
+1. Attiva il **Debug USB** sul telefono (passi 1 e 2 del [metodo ADB](#android-developer-verification-adb) qui sopra — si fa una volta sola).
+1. Apri nel browser il **[web installer di AAPS](#web-installer)**.
+1. Collega il telefono con un cavo USB e segui le istruzioni nella pagina: connetti, scegli il tuo file APK e installa.
 
 Tre cose da sapere:
 
-- It only works in **Chrome, Edge or Opera**. Firefox e Safari non possono comunicare con i dispositivi USB.
-- Only one program can use the phone's ADB connection at a time, so **close Android Studio** (or anything else that uses ADB) before connecting.
-- A web page connected this way gets full control of your phone. **Use only the address above**, from the **AAPS** documentation — never an installer page found through a search engine. The **AAPS** web installer runs entirely in your browser: your APK file is not uploaded anywhere.
+- Funziona solo con **Chrome, Edge o Opera**. Firefox e Safari non possono comunicare con i dispositivi USB.
+- Solo un programma alla volta può usare la connessione ADB del telefono, quindi **chiudi Android Studio** (o qualsiasi altra cosa che usa ADB) prima di collegare.
+- Una pagina web collegata in questo modo ottiene il pieno controllo del tuo telefono. **Usa solo l'indirizzo indicato sopra**, preso dalla documentazione di **AAPS** — mai una pagina di installazione trovata con un motore di ricerca. Il web installer di **AAPS** gira interamente nel tuo browser: il tuo file APK non viene caricato da nessuna parte.
 
 ```{admonition} No computer? A second phone works too
 :class: tip
-The web installer also works from **Chrome on another Android phone** with a USB-C to USB-C cable — so a parent can install **AAPS** onto a child's phone with no computer in the house.
+Il web installer funziona anche da **Chrome su un altro telefono Android** con un cavo da USB-C a USB-C: così un genitore può installare **AAPS** sul telefono di un figlio senza avere un computer in casa.
 ```
 
 (android-developer-verification-advanced-flow)=
 
-### Option 3: The "advanced flow" on your phone (no computer needed)
+### Opzione 3: il "flusso avanzato" sul telefono (non serve un computer)
 
-Google provides an escape hatch for experienced users who understand the risks of installing unverified apps, called the **advanced flow**. Google started rolling it out to phones in August 2026, ahead of enforcement, so you can set it up now. It is a one-time setup on the phone itself, which **takes 24 hours** to complete:
+Google offre una via d'uscita per gli utenti esperti che capiscono i rischi di installare app non verificate, chiamata **flusso avanzato**. Google ha iniziato a distribuirla sui telefoni ad agosto 2026, prima dell'obbligo, quindi puoi configurarla già adesso. È una configurazione una tantum sul telefono stesso, che **richiede 24 ore** per essere completata:
 
-1. Enable the hidden developer options (see step 1 of the ADB method above), then open **Settings** > **Developer options** > **Apps from unverified developers**.
-1. Attiva **Consenti app di sviluppatori non verificati**. The phone asks for your screen lock to confirm it is you.
-1. The phone asks whether someone is asking you to turn on this setting, and explains that banks, government agencies or police would never ask you to do so. Read the warning and confirm that nobody is pressuring or guiding you (this is a protection against scammers).
-1. **Restart your phone.** This starts a one-time **24-hour waiting period**.
-1. After 24 hours, go back to **Settings** > **Developer options** > **Apps from unverified developers** to finish the setup.
-1. Scegli se consentire le app non verificate per **7 giorni** o **a tempo indeterminato**. For **AAPS**, choose **indefinitely**, otherwise your next update will be blocked once the 7 days have passed.
+1. Attiva le opzioni sviluppatore nascoste (vedi il passo 1 del metodo ADB qui sopra), poi apri **Impostazioni** > **Opzioni sviluppatore** > **App di sviluppatori non verificati**.
+1. Attiva **Consenti app di sviluppatori non verificati**. Il telefono chiede il blocco schermo per confermare che sei tu.
+1. Il telefono chiede se qualcuno ti sta chiedendo di attivare questa impostazione e spiega che banche, enti pubblici o polizia non te lo chiederebbero mai. Leggi l'avviso e conferma che nessuno ti sta facendo pressione o guidando (è una protezione contro i truffatori).
+1. **Riavvia il telefono.** Inizia così un **periodo di attesa di 24 ore**, una tantum.
+1. Dopo 24 ore, torna in **Impostazioni** > **Opzioni sviluppatore** > **App di sviluppatori non verificati** per finire la configurazione.
+1. Scegli se consentire le app non verificate per **7 giorni** o **a tempo indeterminato**. Per **AAPS** scegli **a tempo indeterminato**, altrimenti il tuo prossimo aggiornamento sarà bloccato dopo i 7 giorni.
 
-After this setup, installing or updating the **AAPS** APK works as it does today, with one extra warning that the app is from an unverified developer — tap **Install anyway**.
+Dopo questa configurazione, installare o aggiornare l'APK di **AAPS** funziona come oggi, con un avviso in più che dice che l'app è di uno sviluppatore non verificato: tocca **Installa comunque**.
 
-Good to know:
+Da sapere:
 
-- Dopo puoi disattivare di nuovo le **Opzioni sviluppatore**: il flusso avanzato resta attivo. Google also does not give apps (such as banking apps) any way to detect that the advanced flow is enabled.
-- If you turn the advanced flow off, installing **or updating** **AAPS** is blocked again (your installed **AAPS** keeps running). You have a 10-minute window to turn it back on; after that, the 24-hour waiting period starts again.
-- Changing the phone's clock does not shorten the waiting period, and ADB cannot skip it.
-- Google states that your choice follows your Google account to your other devices, so a new phone should not mean another 24-hour wait.
-- If you cannot find **Apps from unverified developers** in the developer options, your phone has not received the feature yet. It is delivered by a system component called **Android Developer Verifier**, which Google is rolling out gradually through the Play Store. You can help it along by opening **Android Developer Verifier** in the Play Store.
+- Dopo puoi disattivare di nuovo le **Opzioni sviluppatore**: il flusso avanzato resta attivo. Inoltre Google non dà alle app (come quelle delle banche) alcun modo per rilevare che il flusso avanzato è attivo.
+- Se disattivi il flusso avanzato, installare **o aggiornare** **AAPS** viene bloccato di nuovo (la tua **AAPS** installata continua a funzionare). Hai una finestra di 10 minuti per riattivarlo; dopo, il periodo di attesa di 24 ore ricomincia.
+- Cambiare l'orologio del telefono non accorcia il periodo di attesa, e ADB non può saltarlo.
+- Google dichiara che la tua scelta segue il tuo account Google sugli altri dispositivi, quindi con un telefono nuovo non dovresti dover aspettare altre 24 ore.
+- Se nelle opzioni sviluppatore non trovi **App di sviluppatori non verificati**, il tuo telefono non ha ancora ricevuto la funzione. La fornisce un componente di sistema chiamato **Android Developer Verifier**, che Google distribuisce gradualmente tramite il Play Store. Puoi accelerare aprendo **Android Developer Verifier** nel Play Store.
 
 ```{note}
-Google describes this as a first version and may still change the screens and steps; this section will be updated with screenshots once the final version is available.
+Google la descrive come una prima versione e può ancora cambiare schermate e passaggi; questa sezione sarà aggiornata con gli screenshot quando sarà disponibile la versione finale.
 ```
 
 (android-developer-verification-limited-account)=
@@ -243,32 +243,32 @@ Google describes this as a first version and may still change the screens and st
 
 Google offre un tipo di account sviluppatore **gratuito** per hobbisti e uso personale, chiamato **account a distribuzione limitata**, aperto a tutti da agosto 2026:
 
-- **Nessun documento d'identità** e **nessun costo** (a differenza dell'account sviluppatore a pagamento, che non serve per l'uso personale di **AAPS**). You do need a Google account with 2-step verification, a Google payments profile holding your legal name and address, and a contact email address.
-- You register your app's package name in Google's Android Developer Console, and authorize the phones it may be installed on, up to **20 devices**, through a handshake with a QR code or link between the phone and the console.
+- **Nessun documento d'identità** e **nessun costo** (a differenza dell'account sviluppatore a pagamento, che non serve per l'uso personale di **AAPS**). Ti servono però un account Google con la verifica in due passaggi, un profilo pagamenti Google con il tuo nome e indirizzo legali e un indirizzo email di contatto.
+- Registri il nome del pacchetto della tua app nella Android Developer Console di Google e autorizzi i telefoni su cui può essere installata, fino a **20 dispositivi**, con uno scambio tramite un codice QR o un link tra il telefono e la console.
 - Dopo la registrazione, la normale installazione (toccando il file APK) funziona di nuovo sui telefoni autorizzati, senza ADB e senza il flusso avanzato.
-- A limited distribution account can later be upgraded to a full account, but not the other way round.
+- Un account a distribuzione limitata può essere promosso in seguito ad account completo, ma non il contrario.
 
 ```{warning}
-Google has not explained how registration works when many people build the same open-source app: every self-built **AAPS** uses the same package name (`info.nightscout.androidaps`) with a different signing key, and Google's FAQ states that a package name already in use by others cannot be claimed outright and requires an additional review. The outcome of such a review is unknown, and the paid developer account ($25 and a government ID) does not help here: paying only removes the 20-device cap, not the package name review.
+Google non ha spiegato come funziona la registrazione quando molte persone creano la stessa app open source: ogni **AAPS** creata da te usa lo stesso nome di pacchetto (`info.nightscout.androidaps`) con una chiave di firma diversa, e le FAQ di Google dicono che un nome di pacchetto già usato da altri non può essere rivendicato subito e richiede un'ulteriore verifica. L'esito di questa verifica non si conosce e l'account sviluppatore a pagamento (25 $ e un documento d'identità) qui non aiuta: pagare toglie solo il limite di 20 dispositivi, non la verifica del nome del pacchetto.
 
-For this reason, step-by-step instructions cannot be written yet. Questa sezione sarà completata quando la registrazione sarà stata provata con **AAPS**. In the meantime, ADB, the web installer and the advanced flow above are reliable alternatives.
+Per questo motivo, non si possono ancora scrivere istruzioni passo passo. Questa sezione sarà completata quando la registrazione sarà stata provata con **AAPS**. Nel frattempo, ADB, il web installer e il flusso avanzato descritti sopra sono alternative affidabili.
 ```
 
 ## Cosa non cambia
 
-- Building **AAPS** yourself, with any of the three [build methods](BuildingAaps.md).
+- Creare **AAPS** da solo, con uno qualsiasi dei tre [metodi di build](BuildingAaps.md).
 - Il tuo account GitHub, il tuo repository di build (AAPS Builder) o fork, e il tuo keystore.
 - La tua app **AAPS** installata, le tue impostazioni e i tuoi [obiettivi](CompletingTheObjectives.md).
-- Phones without Google services, and [ADB installations](#android-developer-verification-adb) in general.
+- I telefoni senza servizi Google e, in generale, le [installazioni con ADB](#android-developer-verification-adb).
 
 ## Dove trovare aiuto
 
-1. **Read** Google's [developer verification FAQ](https://developer.android.com/developer-verification/guides/faq) for questions about the verification itself.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md), if an installation is blocked.
-3. When asking for help, include your phone make and model, Android version, your country, and the exact message displayed when the installation fails.
+1. **Leggi** le [FAQ di Google sulla verifica degli sviluppatori](https://developer.android.com/developer-verification/guides/faq) per le domande sulla verifica in sé.
+2. **Chiedi** sul canale *#AAPS* di [Discord](https://discord.gg/4fQUWHZ4Mw), o in uno degli altri [canali della community](../GettingHelp/WhereCanIGetHelp.md), se un'installazione è bloccata.
+3. Quando chiedi aiuto, indica marca e modello del telefono, la versione di Android, il tuo paese e il messaggio esatto mostrato quando l'installazione fallisce.
 
 ```{toctree}
 :hidden:
 
-AAPS web installer <WebInstaller.md>
+Web installer di AAPS <WebInstaller.md>
 ```

@@ -2,7 +2,7 @@
 
 (Watchfaces-aaps-watchfaces)=
 
-## AAPS Watchfaces
+## פני שעון של AAPS
 
 ```{warning}
 פני השעון הקלאסיים של **AAPS** פועלים רק ב-Wear OS 5 ומטה, וכבר Wear OS 5 מגבילה אותם. ב-**Wear OS 6 ומעלה** אפליקציית השעון מתקינה במקומם רק עיצוב אחד של פני שעון, בפורמט Watch Face Format של Google: פני השעון המותאמים אישית שלכם כתמונה, או **פני שעון עם רכיבים (Complications)**. ראו [שינויים בפני השעון ב-Wear OS](#wearos-watchface-changes) כדי לדעת מה מפסיק לעבוד בכל גרסה של Wear OS, ואת [פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface) עבור Wear OS 6.
@@ -15,7 +15,7 @@
 
 בכל הגרסאות של Wear OS, [רכיבי ה-complications](#Watchfaces-complications) ו[האריחים](#WearOsSmartwatch-wear-os-tiles) המתוארים בדף זה עובדים עם כל פני שעון שיש בהם מקום עבורם.
 
-## Configuration
+## תצורה
 
 יש להפעיל את **Wear** ב[**הגדרות תצורה** > **תקשורת**](#Config-Builder-wear).
 
@@ -27,12 +27,12 @@
 
 השורה העליונה מציגה את שם השעון המחובר, או **(השעון מנותק)**. ממסך זה ניתן
 
-* Resend all data. Might be helpful if watch was not connected for some time, and you want to push the information to the watch.
-* Open settings on your watch directly from your phone.
+* Resend all data. עשוי להיות שימושי אם השעון לא היה מחובר במשך זמן מה וברצונכם לשלוח אליו את המידע.
+* לפתוח הגדרות בשעון ישירות מהטלפון שלכם.
 * לבחור אילו פני שעון **AAPS** מתקין בשעון (**פני השעון שמותקנים בשעון**: פני השעון המותאמים אישית שלכם, או פני השעון עם הרכיבים). כרטיס זה מוצג רק כאשר מחובר שעון עם **Wear OS 6** ומעלה. ראו [פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface).
 * לנהל את **פני שעון מותאמים אישית** (הכרטיס מוצג כאשר שעון מחובר): **טעינת פני שעון** שולח פני שעון מותאמים אישית לשעון, **מידע על פני השעון** מציג את הפרטים של פני השעון שנטענו ואת השדות שהם מכילים, **עוד פני שעון** פותח את [אתר השיתוף](../ExchangeSiteCustomWatchfaces/index.md) בדפדפן, ו**ייצוא תבנית** שומר תבנית שאפשר לערוך. תצוגה מקדימה של פני השעון שנטענו מוצגת מתחת ללחצנים. ראו [מעבר לפני שעון של AAPS](#WearOS_changing-to-AAPS-watchface).
 
-Ensure notifications from AAPS are not blocked on the watch. אישור של פעולה (למשל בולוס או יעד זמני) מגיע כהודעה, שיש להחליק ולסמן.
+ודאו שהתראות מ-AAPS אינן חסומות בשעון. אישור של פעולה (למשל בולוס או יעד זמני) מגיע כהודעה, שיש להחליק ולסמן.
 
 ## Accessing main menu of AAPS
 
@@ -163,9 +163,9 @@ Ensure notifications from AAPS are not blocked on the watch. אישור של פ�
     
     אפליקציית AAPS ל-Wear OS מספקת רק נתונים גולמיים, לפי תבניות מוגדרות מראש. פני השעון של צד שלישי קובעים היכן וכיצד להציג את רכיבי ה-complications, כולל הפריסה, המסגרת, הצבע והגופן. מבין סוגי ה-complications הרבים שיש ב-Wear OS, AAPS משתמש בסוגים הבאים:
     
-    * `SHORT TEXT` - מכיל שתי שורות טקסט, 7 תווים בכל אחת, שלפעמים נקראות ערך ותווית. Usually rendered inside a circle or small pill - one below another, or side by side. זהו complication עם מקום מוגבל מאוד. AAPS tries to remove unnecessary characters to fit-in: by rounding values, removing leading and trailing zeroes from values, etc.
-    * `LONG TEXT` - מכיל שתי שורות טקסט, כ-20 תווים בכל אחת. Usually rendered inside a rectangle or long pill - one below another. It is used for more details and textual status.
-    * `RANGED VALUE` - משמש לערכים מטווח מוגדר מראש, כמו אחוזים. It contains icon, label and is usually rendered as circle progress dial.
+    * `SHORT TEXT` - מכיל שתי שורות טקסט, 7 תווים בכל אחת, שלפעמים נקראות ערך ותווית. מוצג בדרך כלל בתוך עיגול או צורת גלולה קטנה, זה מתחת לזה או זה לצד זה. זהו complication עם מקום מוגבל מאוד. AAPS מנסה להסיר תווים מיותרים כדי להתאים לשטח: עיגול ערכים, הסרת אפסים מובילים ואפסים בסוף הערכים וכדומה.
+    * `LONG TEXT` - מכיל שתי שורות טקסט, כ-20 תווים בכל אחת. מוצג בדרך כלל בתוך מלבן או צורת גלולה ארוכה, זה מתחת לזה. משמש לפרטים נוספים ולתיאור מצב בטקסט.
+    * `RANGED VALUE` - משמש לערכים מטווח מוגדר מראש, כמו אחוזים. מכיל סמל ותווית ומוצג בדרך כלל כמחוון התקדמות מעגלי.
     * `LARGE IMAGE` - תמונת רקע מותאמת אישית שאפשר להשתמש בה כרקע (כאשר פני השעון תומכים בכך).
     * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - סמל קטן. במשבצת `SMALL IMAGE`, AAPS מצייר אותו בצבע שלו; במשבצת `MONOCHROMATIC IMAGE`, פני השעון צובעים אותו.
     
@@ -345,21 +345,21 @@ Ensure notifications from AAPS are not blocked on the watch. אישור של פ�
     
     החלק הזה והחלק הבא חלים על פני השעון הקלאסיים של **AAPS** ב-Wear OS 5 ומטה. ב-Wear OS 6, ל**פני שעון עם רכיבים (Complications)** יש תצוגה פעילה תמיד משלה, ראו [פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface).
     
-    Long battery life for Android Wear OS smartwatches is a challenge. Some smartwatches get as much as 30 hours before recharging. The display should be switched off for optimal power saving when not in use. Most watches support the “Always on” display.
+    זמן סוללה ארוך בשעונים חכמים עם Android Wear OS הוא אתגר. חלק מהשעונים החכמים פועלים עד 30 שעות לפני שנדרשת טעינה. לחיסכון מיטבי באנרגיה, יש לכבות את התצוגה כשהיא אינה בשימוש. רוב השעונים תומכים בתצוגה פעילה תמיד, "Always on".
     
-    החל מגרסה 3 של AAPS, ניתן להשתמש ב"פישוט הממשק" (Simplify UI) במצב תצוגה פעילה תמיד. This UI only contains the blood glucose, direction, and time. This UI is power-optimized with less frequent updates, showing less information and lighting up fewer pixels to save power on OLED displays.
+    החל מגרסה 3 של AAPS, ניתן להשתמש ב"פישוט הממשק" (Simplify UI) במצב תצוגה פעילה תמיד. ממשק זה כולל רק את הסוכר בדם, כיוון המגמה והשעה. ממשק זה מותאם לחיסכון באנרגיה באמצעות עדכונים בתדירות נמוכה יותר, הצגת פחות מידע והדלקת פחות פיקסלים, כדי לחסוך באנרגיה במסכי OLED.
     
     מצב הממשק המפושט זמין בפני השעון AAPS (דיגיטלי) ו-AAPS (בהתאמה אישית). הממשק המפושט הוא אופציונלי ומוגדר דרך ההגדרות של פני השעון (לחיצה ארוכה על פני השעון ולחיצה על "edit" (עריכה) או על סמל גלגל השיניים). יש לבחור בהגדרה "פישוט הממשק" ולהגדיר אותה ל-"מצב דלוק תמיד" או ל-"דלוק תמיד וטוען".
     
     ### מצב לילה
     
-    בזמן טעינה, יהיה שימושי אם התצוגה תוכל להישאר "פעילה תמיד" ולהציג את רמת הסוכר שלכם במהלך הלילה. However, the standard watch-faces are too bright and have too much information, and the details are hard to read with sleepy eyes. Therefore, we added an option for the watch-face to simplify the UI only during charging when set in the configuration.
+    בזמן טעינה, יהיה שימושי אם התצוגה תוכל להישאר "פעילה תמיד" ולהציג את רמת הסוכר שלכם במהלך הלילה. עם זאת, פני השעון הרגילים בהירים מדי ומציגים מידע רב מדי, וקשה לקרוא את הפרטים בעיניים ישנוניות. לכן הוספנו אפשרות לפשט את ממשק פני השעון רק במהלך טעינה, כאשר היא נבחרת בהגדרות.
     
     מצב הממשק המפושט זמין בפני השעון AAPS (דיגיטלי) ו-AAPS (בהתאמה אישית). הממשק המפושט הוא אופציונלי ומוגדר דרך ההגדרות של פני השעון (לחיצה ארוכה על פני השעון ולחיצה על "edit" (עריכה) או על סמל גלגל השיניים). יש לבחור בהגדרה "פישוט הממשק" ולהגדיר אותה ל-"בזמן טעינה" או ל-"דלוק תמיד וטוען".
     
-    The Android developer options enable your watch to stay awake during charging. כדי להפעיל את אפשרויות המפתחים, ראו את [התיעוד הרשמי](https://developer.android.com/training/wearables/get-started/debugging). הגדירו "Stay awake when charging" ל-"on" באפשרויות המפתחים.
+    אפשרויות המפתחים של Android מאפשרות לשעון להישאר ער במהלך טעינה. כדי להפעיל את אפשרויות המפתחים, ראו את [התיעוד הרשמי](https://developer.android.com/training/wearables/get-started/debugging). הגדירו "Stay awake when charging" ל-"on" באפשרויות המפתחים.
     
-    Note: not all displays can handle always-on very well. It can cause screen burn-in, especially on the older OLED displays. The watches will generally dim the display to prevent burn-in; please check your owner’s manual, the manufacturing, or the internet for advice.
+    הערה: לא כל המסכים מתמודדים היטב עם תצוגה פעילה תמיד. הדבר עלול לגרום לצריבת מסך, במיוחד במסכי OLED ישנים יותר. בדרך כלל השעונים יעמעמו את המסך כדי למנוע צריבה; עיינו במדריך המשתמש, פנו ליצרן או חפשו עצות באינטרנט.
     
     ![פני שעון ליד המיטה](../images/wearos/Watchface_nightstand.jpg)
     
@@ -385,7 +385,7 @@ Ensure notifications from AAPS are not blocked on the watch. אישור של פ�
     
     ## קיצור דרך להשתקת התראה (Snooze Alert)
     
-    השעון [מציג את ההתראה](#WearOsSmartwatch-phone-alarms) בעצמו; קיצור הדרך הוא דרך נוספת להשתיק אותה, בלחיצה אחת. ניתן ליצור קיצור דרך להשתקה זמנית (נודניק) של ההתראות/האזעקות של AAPS. Muting the sound via your watch is convenient and faster without reaching for your phone. הערה: עדיין עליכם לבדוק את הודעת ההתראה בטלפון ולטפל בה בהתאם, אך ניתן לבדוק אותה מאוחר יותר. כאשר לשעון יש שני לחצנים, ניתן להקצות לחצן לתוכנית `AAPS Snooze Alert`.
+    השעון [מציג את ההתראה](#WearOsSmartwatch-phone-alarms) בעצמו; קיצור הדרך הוא דרך נוספת להשתיק אותה, בלחיצה אחת. ניתן ליצור קיצור דרך להשתקה זמנית (נודניק) של ההתראות/האזעקות של AAPS. השתקת הצליל באמצעות השעון נוחה ומהירה יותר, ללא צורך להגיע לטלפון. הערה: עדיין עליכם לבדוק את הודעת ההתראה בטלפון ולטפל בה בהתאם, אך ניתן לבדוק אותה מאוחר יותר. כאשר לשעון יש שני לחצנים, ניתן להקצות לחצן לתוכנית `AAPS Snooze Alert`.
     
     כדי לקשר את הלחצן ב-Samsung Watch 4, יש לעבור אל `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
     
@@ -398,7 +398,7 @@ Ensure notifications from AAPS are not blocked on the watch. אישור של פ�
     
     ## טיפים לביצועים ולזמן הסוללה
     
-    שעוני Wear OS הם מכשירים עם הגבלות חשמל גדולות מאוד. The size of the watch case limits the capacity of the included battery. Even with recent advancements both on hardware and software side, Wear OS watches still require daily charging.
+    שעוני Wear OS הם מכשירים עם הגבלות חשמל גדולות מאוד. גודל גוף השעון מגביל את קיבולת הסוללה שבו. גם עם ההתקדמות האחרונה בחומרה ובתוכנה, שעוני Wear OS עדיין דורשים טעינה יומית.
     
     אם זמן הסוללה בפועל קצר מיום אחד (מהבוקר עד הערב), הנה כמה טיפים לפתרון הבעיה.
     
@@ -416,10 +416,10 @@ Ensure notifications from AAPS are not blocked on the watch. אישור של פ�
     * כדאי להתחיל עם פני שעון פשוטים יותר. יש להוסיף complication אחד בכל פעם ולבדוק איך הוא משפיע על זמן הסוללה.
     * כדאי להשתמש בערכת נושא כהה בפני השעון. במסכי OLED, פחות פיקסלים מוארים פירושם פחות צריכת חשמל ופחות צריבת מסך.
     * כדאי לבדוק מה עובד טוב יותר בשעון שלכם: פני השעון המקוריים של AAPS או פני שעון אחרים עם complications של AAPS.
-    * כדאי לעקוב במשך כמה ימים, עם פרופילי פעילות שונים. Most watches activate the display on glancing, movement and other usage-related triggers.
+    * כדאי לעקוב במשך כמה ימים, עם פרופילי פעילות שונים. רוב השעונים מפעילים את התצוגה בעת מבט בשעון, תנועה וטריגרים אחרים הקשורים לשימוש.
     * כדאי לבדוק את הגדרות המערכת הכלליות שמשפיעות על הביצועים: הודעות, זמן קצוב לתאורה האחורית / לתצוגה הפעילה, ומתי ה-GPS מופעל.
     * כדאי לבדוק את [רשימת הטלפונים והשעונים שנבדקו](#Phones-list-of-tested-phones) ו[לשאול את הקהילה](../GettingHelp/WhereCanIGetHelp.md) על החוויות של משתמשים אחרים ועל זמני הסוללה שהם דיווחו עליהם.
-    * **איננו יכולים להבטיח שהנתונים המוצגים בפני השעון או ברכיב complication עדכניים**. In the end, it is up to Wear OS to decide when to update a watchface or a complication. Even when the AAPS app requests update, the System may decide to postpone or ignore updates to conserve battery. When in doubt and low on battery on watch - always double-check with main AAPS app on phone.
+    * **איננו יכולים להבטיח שהנתונים המוצגים בפני השעון או ברכיב complication עדכניים**. בסופו של דבר, Wear OS מחליטה מתי לעדכן פני שעון או רכיב מידע. גם כאשר אפליקציית AAPS מבקשת עדכון, המערכת עשויה להחליט לדחות עדכונים או להתעלם מהם כדי לחסוך בסוללה. כאשר יש ספק והסוללה בשעון חלשה, בדקו תמיד גם באפליקציית AAPS הראשית בטלפון.
     
     (Watchfaces-troubleshooting-the-wear-app)=
     
@@ -435,7 +435,7 @@ Ensure notifications from AAPS are not blocked on the watch. אישור של פ�
     
     אם אתם רוצים לבנות פני שעון משלכם, עקבו אחר [המדריך כאן](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
     
-    אחרי שבניתם פני שעון מותאמים אישית, תוכלו לשתף אותם עם אחרים: ניתן להעלות את קובץ ה-zip של פני השעון המותאמים אישית של **AAPS** לתיקייה "ExchangeSiteCustomWatchfaces" דרך Pull Request ב-GitHub. During merge of the pull request, the documentation team will extract the CustomWatchface.png file and prefix it with the filename of the Zip-file.
+    אחרי שבניתם פני שעון מותאמים אישית, תוכלו לשתף אותם עם אחרים: ניתן להעלות את קובץ ה-zip של פני השעון המותאמים אישית של **AAPS** לתיקייה "ExchangeSiteCustomWatchfaces" דרך Pull Request ב-GitHub. במהלך מיזוג בקשת המשיכה, צוות התיעוד יחלץ את הקובץ CustomWatchface.png ויוסיף לתחילת שמו את שם קובץ Zip.
     
     (WearOsSmartwatch-complications-watchface-download)=
     

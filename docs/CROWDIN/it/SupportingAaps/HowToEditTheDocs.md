@@ -1,6 +1,6 @@
 # Come modificare la documentazione
 
-**This description is just for editing the English documentation. All new information must be added in English first. If you want to translate to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidapsdocs).**
+**Questa descrizione vale solo per la modifica della documentazione in inglese. Tutte le nuove informazioni vanno prima aggiunte in inglese. Se vuoi tradurre in altre lingue (grazie), usa [Crowdin](https://crowdin.com/project/androidapsdocs).**
 
 Per suggerimenti su come formattare il testo (titoli, grassetto...) e inserire link, vedi la sezione ["Sintassi del codice"](#edit-the-docs-code-syntax) di questa pagina.
 
@@ -8,74 +8,74 @@ Per suggerimenti su come formattare il testo (titoli, grassetto...) e inserire l
 
 Per domande, commenti o nuove idee puoi contattare il team della documentazione su [Discord](https://discord.gg/4fQUWHZ4Mw).
 
-At some point it will be suggested that you make a pull request (PR), which is how your changes in the documentation are actually put onto the AAPS webpages, which are stored in GitHub. It's actually not too hard to do a PR and it is a great way to contribute. Stai leggendo questa documentazione proprio perché persone come te hanno fatto delle PR. Non preoccuparti di fare un errore o di modificare per sbaglio i documenti sbagliati. Your changes are reviewed before they are merged into the "formal" AAPS documentation repository. You can't mess up the originals through any accidents in the process. La procedura generale è:
+A un certo punto ti verrà suggerito di creare una pull request (PR): è il modo in cui le tue modifiche alla documentazione finiscono sulle pagine web di AAPS, che sono salvate su GitHub. In realtà fare una PR non è così difficile ed è un ottimo modo per contribuire. Stai leggendo questa documentazione proprio perché persone come te hanno fatto delle PR. Non preoccuparti di fare un errore o di modificare per sbaglio i documenti sbagliati. Le tue modifiche vengono riviste prima di essere unite (merge) al repository "ufficiale" della documentazione di AAPS. Non puoi rovinare gli originali con un incidente durante la procedura. La procedura generale è:
 
-- Make edits and improvements to code or documentation by editing the existing content.
+- Modifica il codice o la documentazione esistenti, per apportare correzioni e miglioramenti.
 - Ricontrolla che le tue modifiche ti sembrino corrette.
-- Make a few notes of what's changed so people may understand the edits.
-- Create a pull request, which asks the administrators to use your changes.
-- They will do a review and either (1)merge your changes, (2)comment back to you about your changes, or (3)start a new document with your changes.
+- Annota in breve cosa è cambiato, così gli altri possono capire le modifiche.
+- Crea una pull request, che chiede agli amministratori di usare le tue modifiche.
+- Gli amministratori faranno una revisione e (1) uniranno (merge) le tue modifiche, (2) ti risponderanno con dei commenti sulle modifiche, oppure (3) creeranno un nuovo documento con le tue modifiche.
 
-(Side note: If you are a visual learner, there is a YouTube video [here](https://youtu.be/4b6tsL0_kzg) showing the PR workflow.)
+(Nota a margine: se impari meglio guardando, qui c'è un [video su YouTube](https://youtu.be/4b6tsL0_kzg) che mostra il flusso di lavoro di una PR.)
 
-For our example we are going to make an edit to AndroidAPSdocs. This can be done on any Windows PC, Mac, etc. (qualsiasi computer con accesso a Internet).
+Nel nostro esempio modificheremo AndroidAPSdocs. Si può fare da qualsiasi PC Windows, Mac ecc. (qualsiasi computer con accesso a Internet).
 
-1. Go to <https://github.com/openaps/AndroidAPSdocs> and hit Fork in the upper right to make your own copy of the repository.
+1. Vai su <https://github.com/openaps/AndroidAPSdocs> e clicca su Fork in alto a destra per fare la tua copia del repository.
 
-![Fork repo](../images/docs_pr_fork_repository.png)
+![Fai il fork del repository](../images/docs_pr_fork_repository.png)
 
-2. Go to any page and navigate to the page you want to edit. You can click on the "Edit in GitHub" link in the upper right corner. Questo è possibile solo per le pagine in inglese. 
+2. Vai a una pagina qualsiasi e raggiungi la pagina che vuoi modificare. Puoi cliccare sul link "Edit in GitHub" in alto a destra. Questo è possibile solo per le pagine in inglese. 
 
-![edit doc](../images/docs_pr_edit_on_github.png)
+![modifica documento](../images/docs_pr_edit_on_github.png)
 
-Oppure clicca sull'icona della matita che compare nella barra in alto del contenuto della pagina da modificare. You will need to be already logged into your Github account to do this (if you don't have one, they are straightforward to set up).
+Oppure clicca sull'icona della matita che compare nella barra in alto del contenuto della pagina da modificare. Devi aver già fatto l'accesso al tuo account GitHub (se non ne hai uno, è facile crearlo).
 
 ![RTD io](../images/docs_pr_pencil_icon.png)
 
-3. One or the other of the options in Step 2 will create a new branch in YOUR repository where your edits will be saved. Fai le tue modifiche al file.
+3. Una o l'altra delle opzioni del passo 2 creerà un nuovo branch nel TUO repository, dove saranno salvate le tue modifiche. Fai le tue modifiche al file.
 
-We are using markdown for the docs pages. The files have the suffix ".md". The Markdown specification is not fixed and we use at the moment the myst_parser for our markdown files. Fai attenzione a usare la sintassi corretta, come [descritto sotto](#edit-the-docs-code-syntax).
+Per le pagine della documentazione usiamo markdown. I file hanno il suffisso ".md". La specifica Markdown non è fissa e per i nostri file markdown usiamo al momento myst_parser. Fai attenzione a usare la sintassi corretta, come [descritto sotto](#edit-the-docs-code-syntax).
 
-![Edit branch](../images/docs_pr_edit_file.png)
+![Modifica il branch](../images/docs_pr_edit_file.png)
 
-4. You have been working in the "<>Edit file" tab. Seleziona la scheda "Preview changes" (anteprima delle modifiche) per guardare il testo con occhi nuovi e controllare che tutto quello che hai cambiato sia come volevi (controlla i refusi). If you see a needed improvement, go back to the edit tab to make more improvements. 
+4. Finora hai lavorato nella scheda "<>Edit file". Seleziona la scheda "Preview changes" (anteprima delle modifiche) per guardare il testo con occhi nuovi e controllare che tutto quello che hai cambiato sia come volevi (controlla i refusi). Se noti un altro miglioramento da fare, torna alla scheda di modifica e continua. 
 
 ![modalità anteprima](../images/docs_pr_preview_changes.png)
 
-5. Quando hai finito le modifiche, scorri fino in fondo alla pagina. In the box at the bottom, provide your comments in the text field that reads, "Add an optional extended description...". Il titolo predefinito contiene il nome del file. Try to include a sentence explaining the **reason** for the change. Relating the reason helps reviewers understand what you are attempting to do with the PR.
+5. Quando hai finito le modifiche, scorri fino in fondo alla pagina. Nel riquadro in fondo scrivi i tuoi commenti nel campo di testo che dice "Add an optional extended description...". Il titolo predefinito contiene il nome del file. Cerca di aggiungere una frase che spieghi il **motivo** della modifica. Indicare il motivo aiuta chi fa la revisione a capire cosa stai cercando di fare con la PR.
 
 ![commenti del commit](../images/docs_pr_commit_description.png)
 
-6. Click the green "Propose file changes" or "Commit changes" button. In the page that appears click "Create Pull Request" and again in the next page click "Create Pull Request".
+6. Clicca sul pulsante verde "Propose file changes" o "Commit changes". Nella pagina che compare clicca su "Create Pull Request" e, nella pagina successiva, clicca di nuovo su "Create Pull Request".
 
-![create pull request](../images/docs_pr_create_pull_request.png)
+![crea la pull request](../images/docs_pr_create_pull_request.png)
 
-7. That completes the opening of a pull request, PR. GitHub assigns the PR a number, located after the title and a hash mark. Return to this page to check for feedback (or, if you have GitHub notifications emailed to you, you will get emails notifying you of any activity on the PR). The edit will now be in a list of PR's that the team will review and potentially give feedback on before committing to the main documentation for AAPS! If you want to check on the progress of the PR, you can click on the bell logo in the upper right corner of your GitHub account and see all your PRs.
+7. Con questo hai aperto la pull request, la PR. GitHub assegna alla PR un numero, che si trova dopo il titolo e un simbolo cancelletto. Torna a questa pagina per vedere i commenti (oppure, se hai attivato le notifiche GitHub via email, riceverai una email per ogni attività sulla PR). La modifica sarà ora in un elenco di PR che il team esaminerà, dando eventualmente dei commenti, prima di inserirla nella documentazione principale di AAPS! Per controllare lo stato della PR, clicca sull'icona della campanella in alto a destra nel tuo account GitHub e vedi tutte le tue PR.
 
-![PR tracking](../images/docs_pr_tracking.png)
+![Tracciamento della PR](../images/docs_pr_tracking.png)
 
-PS: Your fork and branch will still be sitting on your own personal GitHub account. Quando ricevi la notifica che la tua PR è stata unita (merge), puoi eliminare il tuo branch se non ti serve più (l'area delle notifiche del passo 7 ti darà un link per eliminare il branch quando sarà chiuso o unito). For future edits, if you follow this procedure the edits will always start with an updated version of the AndroidAPSdocs repositories. Se scegli un altro metodo per iniziare una PR (per esempio partendo dal branch master del tuo repository forkato), devi prima assicurarti che il tuo repository sia aggiornato: esegui un "compare" (confronto) e unisci tutti gli aggiornamenti arrivati dall'ultima volta che hai aggiornato il tuo fork. Since people tend to forget to update their repos, we recommend using the PR process outlined above until you get familiar with performing "compares".
+PS: il tuo fork e il tuo branch restano sul tuo account GitHub personale. Quando ricevi la notifica che la tua PR è stata unita (merge), puoi eliminare il tuo branch se non ti serve più (l'area delle notifiche del passo 7 ti darà un link per eliminare il branch quando sarà chiuso o unito). Per le modifiche future, se segui questa procedura, partirai sempre da una versione aggiornata dei repository AndroidAPSdocs. Se scegli un altro metodo per iniziare una PR (per esempio partendo dal branch master del tuo repository forkato), devi prima assicurarti che il tuo repository sia aggiornato: esegui un "compare" (confronto) e unisci tutti gli aggiornamenti arrivati dall'ultima volta che hai aggiornato il tuo fork. Siccome è facile dimenticare di aggiornare i propri repository, consigliamo di usare la procedura per le PR descritta sopra, finché non ti sei abituato a fare i "compare" (confronti).
 
 (edit-the-docs-code-syntax)=
 
 ## Code syntax
 
-We are using markdown for the documentation pages. The files have got the suffix ".md".
+Per le pagine della documentazione usiamo markdown. I file hanno il suffisso ".md".
 
-Markdown is a very simple text formatting language which separates text content from text formatting.
+Markdown è un linguaggio di formattazione del testo molto semplice, che separa il contenuto del testo dalla sua formattazione.
 
-The writer only e.g. marks a headline as level 1 headline and the markdown processor generates the necessary HTML code during processing to render the heading in HTML.
+Chi scrive segna, per esempio, solo un titolo come titolo di livello 1, e il processore markdown genera il codice HTML necessario per mostrare il titolo in HTML.
 
 L'idea alla base è che
 
 - chi scrive deve pensare prima al testo e non alla formattazione,
 - il testo markdown si può scambiare tra diversi strumenti markdown, invece di usare per esempio strumenti proprietari come Microsoft Word e
-- you can generate several output formats from one markdown file.
+- da un solo file markdown puoi generare più formati di output.
 
-Markdown is not a 100% fixed standard and we try to stay as near as possible to the standard, to
+Markdown non è uno standard fisso al 100% e cerchiamo di restare il più vicino possibile allo standard, per
 
-- stay flexible to change markdown tools as needed or forced in the further innovation of markdown tools and markdown SaaS services and
-- enable us to use translation services to translate the English language in a target language like French or German. They can work on markdown but not complex formatting codes, because they can't separate content from layout, which might be fatal.
+- restiamo flessibili nel cambiare strumenti markdown, quando serve o quando lo impone l'evoluzione degli strumenti markdown e dei servizi SaaS per markdown, e
+- poter usare servizi di traduzione per tradurre l'inglese in una lingua di destinazione, come il francese o il tedesco. Questi servizi lavorano su markdown ma non su codici di formattazione complessi, perché non riescono a separare il contenuto dall'aspetto, e questo può essere fatale.
 
 ### Titoli
 
@@ -84,7 +84,7 @@ Markdown is not a 100% fixed standard and we try to stay as near as possible to 
 - Titolo 3: `### headline`
 - Titolo 4: `#### headline`
 
-We try to avoid further levels of headlines.
+Cerchiamo di evitare altri livelli di titoli.
 
 ### Formato del testo
 
@@ -103,27 +103,27 @@ We try to avoid further levels of headlines.
 2. secondo
 3. terzo
 
-### Unordered list
+### Elenco puntato
 
-    - one element
-    - another element
-    - and another element
+    - un elemento
+    - un altro elemento
+    - e un altro elemento
     
 
 - un elemento
 - un altro elemento
-- and another element
+- e un altro elemento
 
 ### Elenco a più livelli
 
-You can insert lists in lists by indenting the next level with 4 more spaces to the right than the one before.
+Puoi inserire elenchi dentro altri elenchi, spostando il livello successivo di 4 spazi a destra rispetto al precedente.
 
     1. primo
     1. secondo
     1. terzo
       1. un elemento
       1. un altro elemento
-      1. and another element
+      1. e un altro elemento
     1. quarto
     1. quinto
     1. sesto
@@ -134,34 +134,34 @@ You can insert lists in lists by indenting the next level with 4 more spaces to 
 3. terzo 
     1. un elemento
     2. un altro elemento
-    3. and another element
+    3. e un altro elemento
 4. quarto
 5. quinto
 6. sesto
 
 ### Immagini
 
-To include images you use this markdown syntax.
+Per inserire immagini usi questa sintassi markdown.
 
 - immagini: `![alt text](../images/file.png)`
 
 Il tipo di immagine deve essere PNG o JPEG.
 
-Image names should conform to one of the following naming rules. In the example I use png as suffix. In case you use JPEG please use jpeg as a suffix instead.
+I nomi delle immagini devono seguire una di queste regole. Nell'esempio uso png come suffisso. Se usi JPEG, usa jpeg come suffisso.
 
-- `filename-image-xx.png` where xx is a unique double digit number for the images in this file.
-- `filename-image-xx.png` where xx is a meaningful name chosen by the author of the md file.
+- `filename-image-xx.png` dove xx è un numero di due cifre, unico per le immagini di questo file.
+- `filename-image-xx.png` dove xx è un nome significativo scelto dall'autore del file md.
 
-Images are located in the images folder for the english language and propagated to the other languages automatically by Crowdin. You have nothing to do for this!
+Le immagini sono nella cartella images per la lingua inglese e Crowdin le propaga automaticamente alle altre lingue. Non devi fare nulla!
 
-We are not translating images at the moment: images should contain the **minimum possible text** to allow accessibility to non-English readers.
+Al momento non traduciamo le immagini: le immagini devono contenere il **minor testo possibile**, per essere accessibili a chi non legge l'inglese.
 
 (make-a-PR-image-size)= Usa una dimensione ragionevole per le immagini, che devono essere leggibili su PC, tablet e telefoni.
 
 - Gli screenshot di pagine web devono essere larghi al massimo **1050 pixel**.
 - I diagrammi dei flussi di processo devono essere larghi al massimo **1050 pixel**.
-- Gli screenshot dell'app devono essere larghi al massimo **500 pixel**. Do not place them side to side if not necessary.
-- Screenshots from the watch (**Wear OS**) should be up to **360 pixels wide**. Non ingrandire mai uno screenshot più piccolo.
+- Gli screenshot dell'app devono essere larghi al massimo **500 pixel**. Non metterli affiancati se non è necessario.
+- Gli screenshot dell'orologio (**Wear OS**) devono essere larghi al massimo **360 pixel**. Non ingrandire mai uno screenshot più piccolo.
 
 ### Link
 
@@ -173,33 +173,33 @@ I link esterni sono link a siti web esterni.
 
 #### Link interni all'inizio di un file md
 
-Internal links to pages are links to the start of a md file which is hosted on our own server.
+I link interni alle pagine sono link all'inizio di un file md ospitato sul nostro server.
 
 - link interno a una pagina .md: `[alt text](../folder/file.md)`
 
 #### Link interni a riferimenti con nome nel testo
 
-Internal links to named inline references are links to any point in a md file which is hosted on our own server and where a reference was set to link to.
+I link interni a riferimenti con nome nel testo sono link a un punto qualsiasi di un file md ospitato sul nostro server, dove è stato impostato un riferimento a cui collegarsi.
 
 Aggiungi un riferimento con nome nel punto del file md di destinazione a cui vuoi saltare.
 
 `(name-of-my-md-file-this-is-my-fancy-named-reference)=`
 
-The named reference must be unique in the whole AndroidAPSDocs md files and not only the own md file it resides in!
+Il riferimento con nome deve essere unico in tutti i file md di AndroidAPSDocs, e non solo nel file md in cui si trova!
 
-Therefore it is a good practice to start with the filename and then the reference name you select.
+Quindi è buona pratica iniziare con il nome del file e poi aggiungere il nome del riferimento che scegli.
 
-Use only lowercase letters and hyphenate words.
+Usa solo lettere minuscole e unisci le parole con il trattino.
 
 Poi collega questo riferimento nel testo che stai scrivendo con questo tipo di link.
 
 - Link interni a riferimenti con nome nel testo: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
 
-### Notes, Warnings, Collapsing Notes
+### Note, avvisi, note comprimibili
 
-You can add notes and warning boxes to documentation.
+Puoi aggiungere alla documentazione riquadri di note e di avvisi.
 
-Furthermore you can add collapsing notes for detailed information, so that users who are not interested in the details are not put off reading the text. Usali con attenzione, perché la documentazione deve essere il più facile possibile da leggere.
+Inoltre puoi aggiungere note comprimibili per le informazioni di dettaglio, così chi non è interessato ai dettagli non viene scoraggiato dalla lettura del testo. Usali con attenzione, perché la documentazione deve essere il più facile possibile da leggere.
 
 #### Note
 
@@ -224,21 +224,21 @@ Furthermore you can add collapsing notes for detailed information, so that users
     Questo è un avviso.
     ```
     
-    #### Collapsing Notes
+    #### Note comprimibili
     
     
 
-    {admonition} further detailed readings for interested readers
+    {admonition} approfondimenti per i lettori interessati
     :class: dropdown
     
-    This admonition has been collapsed,
-    meaning you can add longer form content here,
-    without it taking up too much space on the page.
+    Questo riquadro è stato compresso,
+    quindi puoi aggiungere qui contenuti più lunghi,
+    senza che occupino troppo spazio nella pagina.
     
 
 ````
 
-```{admonition} further detailed readings for interested readers :class: dropdown This admonition has been collapsed, meaning you can add longer form content here, without it taking up too much space on the page.
+```{admonition} approfondimenti per i lettori interessati :class: dropdown Questo riquadro è stato compresso, quindi puoi aggiungere qui contenuti più lunghi, senza che occupino troppo spazio nella pagina.
 
 ```
 
@@ -260,87 +260,87 @@ Evita le tabelle con testi lunghi: il contenuto è difficile da impostare in Mar
 
 #### Usa un linguaggio adatto a chi legge
 
-Use plain English wherever possible. This helps non-native readers and also aids translation of AAPS documents into other languages. Write in a conversational way with the user, imagine you are sitting across the desk from the person you are writing for. Remember - most AAPS users do not have programming backgrounds. Diabetes itself also has a lot of jargon and abbreviations. Bear in mind that some people may be recently diagnosed, may not be as experienced as you with diabetes, or may have been given different diabetes training. If you use shorthand or an abbreviation, write it out in full the first time you use it, giving the abbreviation directly after it in brackets, like “super micro bolus (SMB)”. Also, link to the glossary. Technical terms which might not be familiar to the reader can be also be added in brackets.
+Usa un inglese semplice ovunque sia possibile. Questo aiuta chi non è madrelingua e facilita anche la traduzione dei documenti di AAPS in altre lingue. Scrivi in modo colloquiale, come se fossi seduto di fronte alla persona a cui scrivi. Ricorda: la maggior parte di chi usa AAPS non ha una formazione in programmazione. Anche il diabete ha molto gergo e molte abbreviazioni. Tieni presente che alcune persone possono avere avuto la diagnosi da poco, possono avere meno esperienza di te con il diabete, o possono aver ricevuto una formazione diversa sul diabete. Se usi una sigla o un'abbreviazione, la prima volta scrivila per esteso e metti la sigla subito dopo tra parentesi, come "super micro bolus (SMB)". Inserisci anche un link al glossario. Anche i termini tecnici che il lettore potrebbe non conoscere si possono aggiungere tra parentesi.
 
 Invece di: *“What causes high postprandial BG peaks in closed loop?”* (Cosa causa picchi glicemici postprandiali alti nel loop chiuso?)
 
 Usa: *“What causes a high BG peak **after lunch** (postprandial) in closed loop?”* (Cosa causa un picco glicemico alto dopo pranzo (postprandiale) nel loop chiuso?)
 
-##### Use plain words that everyone can understand
+##### Usa parole semplici che tutti capiscono
 
-Find an A-Z of alternative words to make your writing easier to understand here:
+Qui trovi un elenco A-Z di parole alternative per rendere più comprensibile ciò che scrivi:
 
 <https://www.plainenglish.co.uk/the-a-z-of-alternative-words.html>
 
 #### Privacy e licenze:
 
-Particularly if you record video or screenshots, make sure not to disclose your private details (API key, passwords). Make sure YouTube content is not openly listed, and needs a link from the documentation to view. Avoid drawing attention to infringed copyrighted materials (BYODA etc).
+Soprattutto se registri video o screenshot, fai attenzione a non mostrare i tuoi dati privati (chiave API, password). Assicurati che i contenuti di YouTube non siano elencati pubblicamente e che servano un link dalla documentazione per essere visti. Evita di attirare l'attenzione su materiali che violano il copyright (BYODA ecc.).
 
-#### Keep sentences short, get to the point
+#### Frasi brevi, vai al punto
 
-- Clear writing should have an average sentence length of 15 to 20 words.
+- Uno scritto chiaro ha frasi lunghe in media da 15 a 20 parole.
 
-- This does not mean making every sentence the same length. Sii incisivo. Vary your writing by mixing short sentences (like the last one) with longer ones (like this one).
+- Questo non significa fare tutte le frasi della stessa lunghezza. Sii incisivo. Varia il ritmo alternando frasi brevi (come l'ultima) a frasi più lunghe (come questa).
 
-- Stick to one main idea in a sentence, plus perhaps one other related point.
+- In una frase usa un'idea principale, più al massimo un altro punto collegato.
 
-- You may still find yourself writing the odd long sentence, especially when trying to explain a complicated point. But most long sentences can be broken up in some way.
+- Ti capiterà comunque di scrivere ogni tanto una frase lunga, soprattutto per spiegare un punto complicato. Ma la maggior parte delle frasi lunghe si può spezzare in qualche modo.
 
-- Remove weak words: “you can”, “there is/are/were”, “in order to”.
+- Elimina le parole deboli: “you can”, “there is/are/were”, “in order to” (“puoi”, “c'è/ci sono/c'erano”, “per”).
 
-- Place keywords near the beginning of titles, sentences and paragraphs.
+- Metti le parole chiave all'inizio di titoli, frasi e paragrafi.
 
-- Be visual! Wherever possible provide a brief diagram, screenshot or video.
+- Sii visivo! Quando è possibile, aggiungi un breve diagramma, uno screenshot o un video.
 
-#### Don't be afraid to give instructions
+#### Non aver paura di dare istruzioni
 
-Commands are the fastest way to give instructions, but writers sometimes fear giving commands, writing “you should do this” instead of just “do this”. Forse si teme che i comandi suonino troppo duri. You can often solve this by putting the word 'please' in front. However, if something must be done, it is best not to say ‘please’ as it gives the reader the option to refuse.
+I comandi sono il modo più veloce per dare istruzioni, ma chi scrive a volte teme di dare comandi e scrive “you should do this” (dovresti fare questo) invece di “do this” (fai questo). Forse si teme che i comandi suonino troppo duri. Spesso si risolve aggiungendo la parola "per favore" davanti. Però, se una cosa va fatta per forza, è meglio non dire "per favore", perché dà al lettore la possibilità di rifiutare.
 
 Invece di: *“You should just think of it as a complete statement.”* (Dovresti semplicemente considerarla un'affermazione completa.)
 
 Usa: *“Think of it as a complete statement.”* (Considerala un'affermazione completa.)
 
-#### Mostly use active verbs, rather than passive verbs
+#### Usa soprattutto verbi attivi, invece di verbi passivi
 
-Example of an **active verb**:
+Esempio di **verbo attivo**:
 
 - *“The pump (subject) delivers (verb) the insulin (object).” (Il micro (soggetto) eroga (verbo) l'insulina (oggetto).)*
 
-“delivers” is an active verb here. The sentence says what is doing the delivering before it says what is being delivered.
+“delivers” è un verbo attivo in questo caso. La frase dice prima chi sta erogando, e poi cosa viene erogato.
 
-Example of a **passive verb**:
+Esempio di **verbo passivo**:
 
-- *“The insulin (subject) is delivered (verb) by the pump (object).”*
+- *“The insulin (subject) is delivered (verb) by the pump (object).” (L'insulina (soggetto) è erogata (verbo) dal micro (oggetto).)*
 
-*“delivered”* is a passive verb here. The subject and object are switched around, compared to the active verb sentence. Abbiamo dovuto allungare la frase aggiungendo “is” e “by the”. Also consider starting with the active verb.
+*“delivered”* è un verbo passivo in questo caso. Soggetto e oggetto sono scambiati rispetto alla frase con il verbo attivo. Abbiamo dovuto allungare la frase aggiungendo “is” e “by the”. Considera anche di iniziare con il verbo attivo.
 
-Instead of: *“You can connect your pump with the phone through the AAPS pump menu, and there are a number of pumps available for you to connect with.”*
+Invece di: *“You can connect your pump with the phone through the AAPS pump menu, and there are a number of pumps available for you to connect with.”* (Puoi collegare il tuo micro al telefono tramite il menu dei micro di AAPS, e ci sono diversi micro disponibili a cui puoi collegarti.)
 
-Use: *“Connect your desired pump to the phone through the AAPS pump menu.”*
+Usa: *“Connect your desired pump to the phone through the AAPS pump menu.”* (Collega il micro che vuoi al telefono tramite il menu dei micro di AAPS.)
 
-Passive verbs can cause problems:
+I verbi passivi possono creare problemi:
 
-- They can be confusing.
+- Possono creare confusione.
 
-- They often make writing more long-winded.
+- Spesso rendono lo scritto più prolisso.
 
-- They make writing less lively.
+- Rendono lo scritto meno vivace.
 
-##### Good uses of passives
+##### Buoni usi del passivo
 
-There are times when it might be appropriate to use a passive.
+A volte può essere giusto usare il passivo.
 
-- To make something less hostile - 'this bill has not been paid' (passive) is softer than 'you have not paid this bill' (active).
+- Per essere meno ostili: 'this bill has not been paid' (passivo) è più morbido di 'you have not paid this bill' (attivo). (La fattura non è stata pagata / Non hai pagato la fattura.)
 
-- To avoid taking the blame - 'a mistake was made' (passive) rather than 'You made a mistake' (active).
+- Per evitare di prendersi la colpa: 'a mistake was made' (passivo) invece di 'You made a mistake' (attivo). (È stato fatto un errore / Hai fatto un errore.)
 
-- When you don't know who or what the doer is - 'the England team has been picked'.
+- Quando non sai chi o cosa sia l'autore dell'azione: 'the England team has been picked' (la squadra dell'Inghilterra è stata scelta).
 
 - Se semplicemente suona meglio.
 
 #### Evita le nominalizzazioni
 
-Una nominalizzazione è il nome di qualcosa che non è un oggetto fisico, come un processo, una tecnica o un'emozione. Nominalizations are formed from verbs.
+Una nominalizzazione è il nome di qualcosa che non è un oggetto fisico, come un processo, una tecnica o un'emozione. Le nominalizzazioni sono formate dai verbi.
 
 Per esempio:
 
@@ -351,7 +351,7 @@ Per esempio:
 | provide (fornire)      | provision (fornitura)       |
 | fail (fallire)         | failure (fallimento)        |
 
-They are often used **instead** of the verbs they come from, but they can sound as if nothing is actually happening. Too many of them can make writing very dull and heavy-going.
+Spesso vengono usate **al posto** dei verbi da cui derivano, ma possono dare l'impressione che non succeda davvero nulla. Troppe nominalizzazioni rendono lo scritto molto noioso e pesante.
 
 Invece di: *“The implementation of the method has been done by a team.”* (L'implementazione del metodo è stata fatta da un team.)
 
@@ -359,205 +359,205 @@ Usa: *“A team has implemented the method.”* (Un team ha implementato il meto
 
 #### Usa gli elenchi quando serve
 
-Lists are excellent for splitting information up. Ci sono due tipi principali di elenco:
+Gli elenchi sono ottimi per suddividere le informazioni. Ci sono due tipi principali di elenco:
 
-- A continuous sentence with several listed points picked out at the beginning, middle or end.
+- Una frase continua con diversi punti elencati all'inizio, in mezzo o alla fine.
 
-- Separate bullet points with an introductory statement.
+- Elenchi puntati separati con una frase introduttiva.
 
-In the bulleted list above, each point is a complete sentence so they each start with a capital letter and end with a full stop. Use bullet points rather than numbers or letters, as they draw your attention to each point without giving you extra information to take in.
+Nell'elenco puntato qui sopra ogni punto è una frase completa, quindi inizia con la maiuscola e finisce con il punto. Usa i punti elenco invece di numeri o lettere, perché attirano l'attenzione su ogni punto senza dare informazioni in più da ricordare.
 
-#### Mythbusting
+#### Miti da sfatare
 
-- You can start a sentence with **and, but, because, so or however**.
+- In inglese puoi iniziare una frase con **and, but, because, so o however**.
 
-- You can split infinitives. So you can say **“to boldly go”**.
+- In inglese puoi separare l'infinito (split infinitive). Quindi puoi dire **“to boldly go”**.
 
-- You can end a sentence with a preposition. In fact, it is something **we should stand up for**.
+- In inglese puoi finire una frase con una preposizione. Anzi, è qualcosa che **dovremmo difendere**.
 
-- And **you** can use the same **word** twice in a sentence if **you** can't find a better **word**.
+- E **tu** puoi usare due volte la stessa **parola** in una frase, se **tu** non trovi una **parola** migliore.
 
 #### Ottimizzare lo stile di scrittura in base allo scopo
 
-To keep the documentation clear and short, we write different sections of the documentation in different styles.
+Per mantenere la documentazione chiara e breve, scriviamo le diverse sezioni in stili diversi.
 
-An “explanation” style is used for the introduction, background and knowledge development sections.
+Lo stile "spiegazione" si usa per l'introduzione, il contesto e le sezioni per approfondire le conoscenze.
 
-A “How-to-guide” style (with minimal explanation) is used for building, configuring AAPS, and some of the troubleshooting sections.
+Lo stile "guida pratica" (con spiegazioni minime) si usa per la costruzione e la configurazione di AAPS e per alcune sezioni di risoluzione dei problemi.
 
-A tutorial helps the pupil acquire basic competence. L'utente **impara facendo**.
+Un tutorial aiuta l'allievo ad acquisire le competenze di base. L'utente **impara facendo**.
 
 ![Immagine](../images/styleguide02.png)
 
-##### ![Immagine](../images/styleguide03.png) Tutorials (e.g. teaching a kid to beat egg whites)
+##### ![Immagine](../images/styleguide03.png) Tutorial (per es. insegnare a un bambino a montare gli albumi a neve)
 
-- narrator directly talks to the reader: In this tutorial **you** will (we) could be used to convey “we are in this together” frame-of-thought in some rare cases
+- chi scrive parla direttamente a chi legge: In questo tutorial **tu** ... (noi) si può usare in rari casi per dare l'idea che "siamo insieme in questo"
 
 - Tempo futuro -> per mostrare l'obiettivo finale
 
-- Imperative Tense -> to do the tasks -> Concrete steps - avoid abstract concepts
+- Imperativo -> per eseguire le attività -> Passi concreti, evita i concetti astratti
 
-- Past Tense -> to show accomplished tasks -> Quick and immediate visible results
+- Tempo passato -> per mostrare le attività completate -> Risultati rapidi e subito visibili
 
-- Minimum Explanations -> strict necessary to complete the task - **what and why**
+- Spiegazioni minime -> solo lo stretto necessario per completare l'attività - **cosa e perché**
 
 - Ignora opzioni/alternative/…. Nessuna ambiguità
 
-- Step Transitions: finish a step with a sentence leading to the next step as a logical progression flow. Example: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- Transizioni tra i passi: concludi un passo con una frase che porta al passo successivo, in una progressione logica. Esempio: *Hai installato il client Let’s Encrypt, ma prima di ottenere i certificati devi assicurarti che tutte le porte necessarie siano aperte. Per farlo, nel passo successivo aggiornerai le impostazioni del firewall.*
 
-- **Tutorial** Title (Level 1 heading)
+- Titolo del **tutorial** (intestazione di livello 1)
 
-- Introduction (no heading)
+- Introduzione (senza intestazione)
 
-- Prerequisites (Level 2 heading)
+- Prerequisiti (intestazione di livello 2)
 
 - Passi:
 
-- Step 1 — Doing the First Thing (Level 2 heading)
+- Passo 1 — Fare la prima cosa (intestazione di livello 2)
 
-- Step 2 — Doing the Next Thing (Level 2 heading)
+- Passo 2 — Fare la cosa successiva (intestazione di livello 2)
 
-- Step n — Doing the Last Thing (Level 2 heading)
+- Passo n — Fare l'ultima cosa (intestazione di livello 2)
 
-- Conclusion (Level 2 heading)
+- Conclusione (intestazione di livello 2)
     
     - **Il linguaggio dei tutorial**
         
-        *In this tutorial, you will…*
+        *In questo tutorial…*
         
-        Describe what the learner will accomplish (note - not: “you will learn…”).
+        Descrivi cosa riuscirà a fare chi impara (nota: non “imparerai…”).
         
-        *First, do x. Now, do y. Now that you have done y, do z.*
+        *Prima fai x. Ora fai y. Ora che hai fatto y, fai z.*
         
         Nessuno spazio per ambiguità o dubbi.
         
-        *We must always do x before we do y because… (see Explanation for more details).*
+        *Dobbiamo sempre fare x prima di y perché… (vedi la Spiegazione per maggiori dettagli).*
         
-        Provide minimal explanation of actions in the most basic language possible. Link to more detailed explanation.
+        Spiega le azioni il meno possibile, con il linguaggio più semplice possibile. Inserisci un link a una spiegazione più dettagliata.
         
-        *The output should look something like this…*
+        *Il risultato dovrebbe essere simile a questo…*
         
         Dai a chi impara aspettative chiare.
         
-        *Notice that… Remember that…*
+        *Nota che… Ricorda che…*
         
         Dai a chi impara molti indizi per confermare che è sulla strada giusta e per orientarsi.
         
-        *You have built a secure, three-layer hylomorphic stasis engine…*
+        *Hai costruito un motore di stasi ilomorfico sicuro a tre livelli…*
         
-        Describe (and admire, in a mild way) what your learner has accomplished (note - not: “you have learned…”)
+        Descrivi (e ammira, in modo discreto) ciò che chi impara ha realizzato (nota: non “hai imparato…”)
 
-##### ![Immagine](../images/styleguide05.png) How-To Guides (e.g. a recipe)
+##### ![Immagine](../images/styleguide05.png) Guide pratiche (per es. una ricetta)
 
-A how-to guide’s purpose is to help the already-competent user perform a particular task correctly.
+Lo scopo di una guida pratica è aiutare l'utente già competente a eseguire correttamente un'attività specifica.
 
-- HOW-to
+- COME fare
 
 - chi scrive parla direttamente a chi legge: In this guide **you** will (in questa guida tu…)
 
 - Tempo futuro -> per mostrare l'obiettivo finale
 
-- Conditional Imperative Tense -> to get X do y -> Concrete steps - avoid abstract concepts
+- Imperativo condizionale -> per ottenere X fai y -> Passi concreti, evita i concetti astratti
 
-- Minimum Explanations -> strict necessary to complete the task -> **what and why**
+- Spiegazioni minime -> solo lo stretto necessario per completare l'attività -> **cosa e perché**
 
-- Ignora opzioni/alternative/…. No ambiguity, but you can link to the reference entry or explanation entry
+- Ignora opzioni/alternative/…. Nessuna ambiguità, ma puoi aggiungere un link alla voce di riferimento o alla voce di spiegazione
 
-- **How-to**: Title (Level 1 heading)
+- **Come fare**: Titolo (intestazione di livello 1)
 
-- Introduction paragraph
+- Paragrafo introduttivo
 
-- Optional Prerequisites (paragraph or Level 2 heading if more than 1)
+- Prerequisiti facoltativi (paragrafo, oppure intestazione di livello 2 se più di uno)
 
 - Passi:
 
-- Step 1 — Doing the First Thing (Level 2 heading)
+- Passo 1 — Fare la prima cosa (intestazione di livello 2)
 
-- Step 2 — Doing the Next Thing (Level 2 heading)
+- Passo 2 — Fare la cosa successiva (intestazione di livello 2)
 
-- Step n — Doing the Last Thing (Level 2 heading)
+- Passo n — Fare l'ultima cosa (intestazione di livello 2)
 
-- Conclusion paragraph
+- Paragrafo conclusivo
     
     - **Il linguaggio delle guide pratiche**
         
-        *This guide shows you how to…*
+        *Questa guida ti mostra come…*
         
-        Describe clearly the problem or task that the guide shows the user how to solve.
+        Descrivi con chiarezza il problema o l'attività che la guida mostra come risolvere.
         
-        *If you want x, do y. To achieve w, do z.*
+        *Se vuoi x, fai y. Per ottenere w, fai z.*
         
-        Use conditional imperatives.
+        Usa gli imperativi condizionali.
         
-        *Refer to the x reference guide for a full list of options.*
+        *Per l'elenco completo delle opzioni, consulta la guida di riferimento su x.*
         
-        Don’t pollute your practical how-to guide with every possible thing the user might do related to x.
+        Non appesantire la tua guida pratica con ogni possibile cosa che l'utente potrebbe fare riguardo a x.
 
-##### ![Immagine](../images/styleguide07.png) Explanation (e.g. Science behind why egg whites stiffen when you beat them)
+##### ![Immagine](../images/styleguide07.png) Spiegazione (per es. la scienza che spiega perché gli albumi si montano a neve)
 
-An explanation clarifies, deepens and broadens the reader’s understanding of a subject.
+Una spiegazione chiarisce, approfondisce e allarga la comprensione di un argomento da parte del lettore.
 
-- WHY
+- PERCHÉ
 
-- Start with **About**
+- Inizia con **Informazioni su**
 
-- Provide context, link ALL relevant references
+- Dai il contesto, inserisci i link a TUTTI i riferimenti utili
 
 - Discuti opzioni/alternative
 
-- Don’t instruct or provide reference (link to them)
+- Non dare istruzioni e non fornire riferimenti (inserisci i link)
 
-- State the unknown/moving targets etc…
+- Indica ciò che è sconosciuto o in evoluzione ecc…
 
-- **About** Title (Level 1 heading)
+- Titolo **Informazioni su** (intestazione di livello 1)
 
-- Introduction (no heading)
+- Introduzione (senza intestazione)
 
-- Optional Prerequisites (Level 2 heading)
+- Prerequisiti facoltativi (intestazione di livello 2)
 
-- Subtopic 1 (level 2 heading)
+- Argomento secondario 1 (intestazione di livello 2)
 
-- Conclusion (Level 2 heading)
+- Conclusione (intestazione di livello 2)
     
-    - **The Language of Explanation**
+    - **Il linguaggio della spiegazione**
     
-    *The reason for x is because historically, y…*
+    *Il motivo di x è che storicamente, y…*
     
     Spiega.
     
-    *W is better than z, because…*
+    *W è meglio di z, perché…*
     
-    Offer judgements and even opinions where appropriate.
+    Esprimi giudizi e perfino opinioni, quando serve.
     
-    *An x in system y is analogous to a w in system z. However…*
+    *Una x nel sistema y è analoga a una w nel sistema z. Tuttavia…*
     
-    Provide context that helps the reader.
+    Dai un contesto che aiuti il lettore.
     
-    *Some users prefer w (because z). This can be a good approach, but…*
+    *Alcuni utenti preferiscono w (perché z). Può essere un buon approccio, ma…*
     
     Valuta le alternative.
     
-    *An x interacts with a y as follows:…*
+    *Una x interagisce con una y così:…*
     
-    Unfold the machinery’s internal secrets, to help understand why something does what it does.
+    Svela i meccanismi interni, per aiutare a capire perché qualcosa fa quello che fa.
 
-### 2\. AAPS-specific writing/updating notes
+### 2\. Note di scrittura/aggiornamento specifiche per AAPS
 
-#### Author & Editor
+#### Autore ed editor
 
-For writing/updating the AAPS documentation, consider the process as consisting of two stages. These can be carried out by the same person at different points, or more than one person.
+Per scrivere/aggiornare la documentazione di AAPS, considera il processo come composto da due fasi. Possono essere svolte dalla stessa persona in momenti diversi, oppure da più persone.
 
-An **author (e.g. you!)** writes/edits a section of the documentation in a concise conversational tone, then passes it to the editor.
+Un **autore (per es. tu!)** scrive/modifica una sezione della documentazione con un tono conciso e colloquiale, poi la passa all'editor.
 
-The **editor (e.g. a fellow AAPS user, or the person who receives the pull request)** reviews adherence to the style guide, edits the section for clarity and accessibility, removing as many words as possible (especially for tutorial/how-to sections). Reading the text out loud may help.
+L'**editor (per es. un altro utente di AAPS, o la persona che riceve la pull request)** controlla che sia rispettata la guida di stile, rivede la sezione per renderla chiara e accessibile, eliminando più parole possibile (soprattutto nelle sezioni tutorial/guida pratica). Può aiutare leggere il testo ad alta voce.
 
 #### Punti generali su AAPS
 
-- For glucose values, state both mg/dL and mmol/L in each occurrence (also consider this for screenshots, if possible).
+- Per i valori di glicemia, indica sia mg/dL sia mmol/L ogni volta (valuta di farlo anche negli screenshot, se possibile).
 
-- For consistency, use “AAPS” rather than “Android APS”.
+- Per coerenza, usa "AAPS" e non "Android APS".
 
-- Clearly state the version of Android Studio/AAPS you are writing for, or that the screenshots are taken from.
+- Indica chiaramente per quale versione di Android Studio/AAPS stai scrivendo, o da quale versione sono presi gli screenshot.
 
 ### 3\. Riferimenti utili
 

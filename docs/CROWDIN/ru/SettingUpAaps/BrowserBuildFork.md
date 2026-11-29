@@ -17,7 +17,7 @@
 
 После того, как вы создадите учетную запись, [авторизуйтесь в GitHub](https://github.com/login).
 
-## Fork AndroidAPS
+## Создайте fork AndroidAPS
 
 Откройте официальный репозиторий AndroidAPS с помощью [этой ссылки](https://github.com/nightscout/AndroidAPS).
 

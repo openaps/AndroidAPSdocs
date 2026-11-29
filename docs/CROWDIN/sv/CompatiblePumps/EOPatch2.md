@@ -26,7 +26,7 @@ När den är vald visar kortet **EOPatch2** två knappar, **Inställningar** och
 
 ![Pluginet EOPatch2 valt i Konfiguration > Pump](../images/v4/Pumps/eopatch2_enabled.png)
 
-## Settings
+## Inställningar
 
 Du kan öppna inställningarna för EOPatch2 på två sätt:
 
@@ -261,7 +261,7 @@ De olika varningarna förklaras nedan.
 | Varning                       | Förklaring                                                                                                            |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Insulinpausen är slut         | Paustiden som du valde är slut. Tryck på **Återuppta pump** i aviseringen för att starta insulinleveransen igen.      |
-| Låg reservoar                 | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                    |
+| Låg reservoar                 | Insulinet som finns kvar i pumpen är under den mängd som är inställd i **Varningar för låg reservoar**.               |
 | Poddens livslängd har löpt ut | Poddens användningsperiod är slut.                                                                                    |
 | Podden löper ut snart         | Podden måste kasseras inom 1 timme.                                                                                   |
 | Ofullständig pod-aktivering   | Aktiveringen av podden avbröts i mer än 3 minuter efter parkopplingen. Öppna pumpskärmen och aktivera podden färdigt. |

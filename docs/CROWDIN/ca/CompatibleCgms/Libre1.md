@@ -10,12 +10,12 @@ Comproveu que el pont i l'aplicació que voleu fer servir són compatibles amb e
 Encara hi ha alguns ponts al mercat:
 
 -   [MiaoMiao Reader](https://www.miaomiao.cool/) (versió 1, 2 o 3), també disponible a AliExpress.
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). També disponible a AliExpress.
+-   Bubble / Mini / Nano de proveïdors europeus ([BubbleShop](https://bubbleshop.eu/)) o, per a usuaris de Rússia, [aquí](https://vk.com/saharmonitor/). També disponible a AliExpress.
 -   Atom per a usuaris de Rússia.
 
 ## 1. Ús de xDrip
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
+-   xDrip és compatible amb Miaomiao, Blucon, Atom i LibreAlarm.
 -   Podeu descarregar sense problemes l'[últim APK (estable)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk), tret que necessiteu funcions recents; en aquest cas, feu servir l'últim [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases).
 -   Seguiu les instruccions de configuració de la pàgina [Configuració de xDrip](../CompatibleCgms/xDrip.md).
 -    També necessiteu OOP2 per al Libre 1 dels EUA (i per al Libre 2 europeu).

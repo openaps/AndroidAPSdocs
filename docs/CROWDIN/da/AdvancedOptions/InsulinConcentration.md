@@ -185,11 +185,11 @@ Det var det hele!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Den nye insulin er allerede i pumpen, før profilen med den nye koncentration bliver skrevet til den. Indtil den er skrevet, giver pumpen en forkert mængde insulin.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Mens profilen endnu ikke er skrevet, afviser **AAPS** boluser, SMB'er, TBR'er og forlængede boluser: *Profilen med den nye insulin er endnu ikke skrevet til pumpen. Der kan ikke gives insulin, før den er skrevet.* Klargøring og annullering virker stadig.
+- Hvis skrivningen af profilen mislykkes, giver **AAPS** alarmen **Insulinskift mislykkedes**, og giver den igen ved hvert nyt forsøg, indtil profilen er skrevet. **Afbryd eller fjern pumpen**, tjek dit BS, og giv insulin på en anden måde, hvis du har brug for det. Forbind først pumpen igen, når profilen er skrevet.
+- Hvis selve klargøringen mislykkes, bliver insulinen heller ikke skiftet. Hvis den nye insulin allerede er i pumpen, skal du ikke forbinde pumpen, men køre insulinskiftet igen.
 ```
 
 Hvis et midlertidigt **Profilskift** (et med en varighed) kører, når du skifter insulin, får den profil, der kommer tilbage, når det midlertidige skift slutter, også den nye insulin. Den gamle insulin kommer ikke tilbage.

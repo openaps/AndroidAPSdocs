@@ -26,7 +26,7 @@ AAPS는 여러 인슐린 펌프와 함께 작동합니다. 아래 목록은 현�
 
 - [Accu-Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) (블루투스; [기본 사용 팁](#combov2-tips-for-basic-usage)도 참조하십시오)
 - [Accu-Chek Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md) (블루투스)
-- [AP550](../CompatiblePumps/AP550-Insulin-Pump.md) (Bluetooth)
+- [AP550](../CompatiblePumps/AP550-Insulin-Pump.md) (블루투스)
 - [CareLevo](../CompatiblePumps/CareLevo.md) (블루투스)
 - [DanaR](../CompatiblePumps/DanaR-Insulin-Pump.md) (블루투스)
 - [DanaRS](../CompatiblePumps/DanaRS-Insulin-Pump.md) (블루투스)
@@ -39,7 +39,7 @@ AAPS는 여러 인슐린 펌프와 함께 작동합니다. 아래 목록은 현�
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (블루투스)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (블루투스)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (블루투스)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (블루투스, 드라이버 개발 중, 테스트 빌드 전용)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) ([추가 통신 장치](#CompatiblePumps-additional-communication-device) 필요)
 
 ## 내 펌프가 목록에 없습니다

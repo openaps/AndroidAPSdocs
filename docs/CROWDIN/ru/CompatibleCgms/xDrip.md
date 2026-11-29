@@ -145,7 +145,7 @@
 
 ### Уровень батареи Libre smart reader
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- Уровень заряда батареи адаптеров, таких как MiaoMiao, может показываться в AAPS (кроме Blucon).
 - Подробности можно найти на странице [снимков экрана](#screens-sensor-level-battery).
 
 ### Подключите трансмиттер Libre и запустите сенсор

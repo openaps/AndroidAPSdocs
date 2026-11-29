@@ -1,25 +1,25 @@
-# Search the documentation
+# Dokumentaation hakeminen
 
-The documentation contains a lot of information. If you are looking for a specific topic, term or setting, using the search feature is often faster than browsing through the menu.
+Dokumentaatiossa on paljon tietoa. Jos etsit tiettyä aihetta, termiä tai asetusta, hakutoiminto on usein nopeampi kuin valikon selaaminen.
 
-## How to search
+## Näin haet
 
-The search box is located at the top of the navigation panel on the left side of the screen.
+Hakukenttä on näytön vasemmassa reunassa olevan navigointipaneelin yläosassa.
 
 ```{note}
-On smaller screens (such as a phone) the navigation panel is hidden. Tap the menu (☰) icon in the top left corner to open it and reveal the search box.
+Pienillä näytöillä (kuten puhelimessa) navigointipaneeli on piilotettu. Avaa se napauttamalla vasemmassa yläkulmassa olevaa valikkokuvaketta (☰), niin hakukenttä tulee näkyviin.
 ```
 
-1. Type one or more keywords into the search box.
-2. Press `Enter` or tap the search icon.
-3. A results page opens, listing every page where your keywords appear. Click a result to jump to the matching page.
+1. Kirjoita hakukenttään yksi tai useampi hakusana.
+2. Paina `Enter` tai napauta hakukuvaketta.
+3. Tulossivu avautuu, ja siinä luetellaan kaikki sivut, joilla hakusanasi esiintyvät. Siirry vastaavalle sivulle napsauttamalla tulosta.
 
-## Tips for better results
+## Vinkkejä parempiin tuloksiin
 
-- Use specific terms (for example `temp target` or `autosens`) rather than full sentences.
-- Searching with several keywords returns the pages containing those words. Start broad and add keywords to narrow the results.
-- The search only covers the language and version of the documentation you are currently reading. If you cannot find something, try switching to the English version, which is the most complete (see [Change language and version](./ChangeLanguageVersion.md)).
+- Käytä tarkkoja termejä (esimerkiksi `temp target` tai `autosens`) kokonaisten lauseiden sijaan.
+- Kun haet useilla hakusanoilla, saat sivut, joilla nämä sanat esiintyvät. Aloita laajasti ja lisää hakusanoja tulosten rajaamiseksi.
+- Haku kattaa vain sen kielen ja version dokumentaatiosta, jota parhaillaan luet. Jos et löydä jotain, kokeile vaihtaa englanninkieliseen versioon, joka on kattavin (katso [Kielen ja version vaihtaminen](./ChangeLanguageVersion.md)).
 
 ```{note}
-The search index is built automatically. Very recently added content may take some time to become searchable.
+Hakuhakemisto rakennetaan automaattisesti. Aivan äskettäin lisätty sisältö voi tulla haettavaksi vasta jonkin ajan kuluttua.
 ```

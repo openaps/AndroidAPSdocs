@@ -179,7 +179,7 @@ Här är en ungefärlig tidsplan:
 | Valfritt: Konfigurera Nightscout ↔ **AAPS** och NSFollowers  |             1 timme              |
 | Mål 1: Ställa in visning och övervakning                     |             1 timme              |
 | Mål 2: Lär dig hur du styr AAPS                              |             2 timmar             |
-| Objective 3: Prove your knowledge                            |        Upp till 14 dagar         |
+| Mål 3: Bevisa dina kunskaper                                 |        Upp till 14 dagar         |
 | Mål 4: Starta med öppen loop                                 |          Minst 7 dagar           |
 | Mål 5: Förstå din öppna loop                                 |             7 dagar              |
 | Mål 6: Börja stänga loopen (Paus vid lågt blodsocker)        |    Minst 5, upp till 14 dagar    |

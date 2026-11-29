@@ -1,16 +1,16 @@
 # Fine del supporto
 
-Even if your current AAPS system works exactly the way you like, upgrading is still worth it because newer releases bring safety fixes and bug corrections you may never notice until they matter, keep compatibility with new phone OS versions, CGM apps, pump firmware and Nightscout changes, add algorithm improvements and features that have been tested by the wider community, and ensure you stay on a version that is still supported and that others can actually help you troubleshoot. Some previous AAPS versions deliberately have no expiration date so they can keep working on older Android versions, so the lack of an expiration warning is not a sign that your version is still up to date or supported.
+Anche se il tuo sistema AAPS attuale funziona esattamente come vuoi, aggiornare conviene comunque: le versioni più recenti portano correzioni di sicurezza e di errori che magari non noti finché non contano, mantengono la compatibilità con i nuovi sistemi operativi dei telefoni, le app CGM, il firmware dei micro e le modifiche di Nightscout, aggiungono miglioramenti all'algoritmo e funzioni già testate dalla comunità, e ti garantiscono di usare una versione ancora supportata, con cui gli altri possono davvero aiutarti a risolvere i problemi. Alcune versioni precedenti di AAPS non hanno volutamente una data di scadenza, per poter continuare a funzionare con le versioni più vecchie di Android. Quindi l'assenza di un avviso di scadenza non significa che la tua versione sia ancora aggiornata o supportata.
 
-Ogni versione di AAPS può avere una data di fine. After this date, AAPS may [limit the loop](#version-enforcement). AAPS ti avvisa prima che una versione scada. Pianifica l'aggiornamento prima della data di fine e segui la [guida all'aggiornamento](UpdateToNewVersion.md).
+Ogni versione di AAPS può avere una data di fine. Dopo questa data, AAPS può [limitare il loop](#version-enforcement). AAPS ti avvisa prima che una versione scada. Pianifica l'aggiornamento prima della data di fine e segui la [guida all'aggiornamento](UpdateToNewVersion.md).
 
 ## Come usare questa pagina
 
-1. In AAPS apri il **menu** (☰) in alto a sinistra e scegli **Informazioni**. You will see your AAPS version there.
-2. Find the same version in the first table below. Read the end date next to it. Dates are written as **year-month-day**. Per esempio, `2026-10-30` significa 30 ottobre 2026.
-3. Check the [Release Notes](ReleaseNotes.md) and the [update guide](UpdateToNewVersion.md) before you update. The version you can use also depends on your phone's Android version.
+1. In AAPS apri il **menu** (☰) in alto a sinistra e scegli **Informazioni**. Lì vedrai la versione di AAPS che stai usando.
+2. Cerca la stessa versione nella prima tabella qui sotto. Leggi la data di fine accanto ad essa. Le date sono scritte nel formato **anno-mese-giorno**. Per esempio, `2026-10-30` significa 30 ottobre 2026.
+3. Prima di aggiornare, consulta le [Note di rilascio](ReleaseNotes.md) e la [guida all'aggiornamento](UpdateToNewVersion.md). La versione che puoi usare dipende anche dalla versione di Android del tuo telefono.
 
-La tabella non mostra una data di fine per ogni versione di AAPS. If your version is missing, its end date may not have been set yet. Questo non significa che sarà supportata per sempre.
+La tabella non mostra una data di fine per ogni versione di AAPS. Se la tua versione manca, forse la sua data di fine non è ancora stata stabilita. Questo non significa che sarà supportata per sempre.
 
 ## Date di fine delle versioni di AAPS
 
@@ -28,7 +28,7 @@ La tabella non mostra una data di fine per ogni versione di AAPS. If your versio
 
 ## Livelli API di Android
 
-Android assegna a ogni versione del sistema un **livello API**, cioè un numero usato dalle app. Per esempio, il livello API 30 corrisponde ad Android 11. La tabella qui sotto usa i livelli API presi dai dati delle versioni di AAPS. La versione di AAPS in ogni riga è il valore indicato per il livello API mostrato. This is not a full list of versions you can install.
+Android assegna a ogni versione del sistema un **livello API**, cioè un numero usato dalle app. Per esempio, il livello API 30 corrisponde ad Android 11. La tabella qui sotto usa i livelli API presi dai dati delle versioni di AAPS. La versione di AAPS in ogni riga è il valore indicato per il livello API mostrato. Non è un elenco completo delle versioni che puoi installare.
 
 Per scegliere la versione di AAPS adatta al tuo telefono, usa le [indicazioni sulle versioni di Android nelle Note di rilascio](#maintenance-android-version-aaps-version).
 

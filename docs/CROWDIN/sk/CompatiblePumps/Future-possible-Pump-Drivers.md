@@ -14,7 +14,7 @@ Omnipod 5 ([domovská stránka](https://www.omnipod.com/))
 
 ![Ovládač Omnipod 5 sa vyvíja](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Ako funguje ovládač, ktorý je vo vývoji, nájdete na stránke [Omnipod 5](../CompatiblePumps/Omnipod5.md).
 
 Tandem: t:Mobi ([domovská stránka](https://www.tandemdiabetes.com/))
 

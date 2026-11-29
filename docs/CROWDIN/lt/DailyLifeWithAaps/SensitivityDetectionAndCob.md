@@ -2,7 +2,7 @@
 
 # Jautrumo nustatymas
 
-## Sensitivity algorithm
+## Jautrumo nustatymo algoritmas
 
 **AAPS** šiuo metu siūlo 3 jautrumo nustatymo modelius:
 

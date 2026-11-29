@@ -70,12 +70,12 @@ Använd inte **AAPS** om du tar SGLT-2-hämmare (glifloziner), eftersom de sänk
 ## Innehållsförteckning för dokumentationen för AAPS
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Använda denna dokumentation
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Byt språk och version <./NavigateDoc/ChangeLanguageVersion.md>
+Sök i dokumentationen <./NavigateDoc/SearchDoc.md>
+Uppdateringar av dokumentationen <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
 :caption: 1) Komma igång

@@ -129,9 +129,9 @@ Būkite atsargūs, kai **automatizacijos** sąlygoje pasirenkate neigiamą reik�
 
 ![Palyginimo operatoriai](../images/Automations/automation_comparison_operators.png)
 
-**Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
+**1 pavyzdys:** sukūrus sąlygą **„mažiau nei“** „-0,1 mmol/l“ (arba „-2 mg/dL“):
 
-**Automatizacija** suveikia esant bet kuriam skaičiui, kuris yra **griežtai mažesnis nei** -0,1 (-2). Tai apima skaičius, pvz., -0,2, -0,3, -0,4 (-4, -6, -8) ir t. t. Atminkite, kad pats skaičius -0,1 (-2) į šią sąlygą **neįeina**. (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
+**Automatizacija** suveikia esant bet kuriam skaičiui, kuris yra **griežtai mažesnis nei** -0,1 (-2). Tai apima skaičius, pvz., -0,2, -0,3, -0,4 (-4, -6, -8) ir t. t. Atminkite, kad pats skaičius -0,1 (-2) į šią sąlygą **neįeina**. (Sąlyga „lygu arba mažiau nei -0,1 mmol/l (-2 mg/dL)“ _apimtų_ ir -0,1 mmol/l arba -2 mg/dL).
 
 **2 pavyzdys:** sukūrus sąlygą „daugiau nei“ -0,1 mmol/l (-2 mg/dL):
 
@@ -222,15 +222,15 @@ none
 * **Profilis** turi būti nuo 50 % iki 130 %
 * veikia tik tada, jei ankstesnis procentas yra 100 %
 
-**Actions:** **Change smoothing** (in the **Loop & insulin** group)
+**Veiksmai:** **Keisti glodinimą** (grupėje **Ciklas & insulinas**)
 
 **Parinktys:**
 
-* select the [smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) to switch to. The list is the same as under **Configuration** > **Smoothing**, and the action does exactly what a change there does: the new method is saved, synced to paired clients, and the BG data is smoothed again right away.
+* pasirinkite [glodinimo metodą](../CompatibleCgms/SmoothingBloodGlucoseData.md), į kurį perjungti. Sąrašas toks pat kaip **Konfigūracija** > **Glodinimas**, ir veiksmas atlieka lygiai tą patį, ką ir pakeitimas ten: naujas metodas išsaugomas, sinchronizuojamas su susietais klientais, o KG duomenys iškart glodinami iš naujo.
 * vykdomas tik tada, jei tas glodinimo metodas dar neaktyvus. **AAPS** automatiškai prideda prie taisyklės eilutę „**Išankstinės sąlygos: Glodinimas … neaktyvus**“. Kai pasirinktas glodinimas jau aktyvus, taisyklė tyliai praleidžiama.
-* Example: a new sensor is often noisy during its first day. Two rules with the **Sensor age** trigger give stronger filtering while the sensor settles, and lag-free smoothing after that:
-  * **Sensor age** less than 24 h: **Change smoothing** to **Unscented Kalman Filter**
-  * **Sensor age** more than 24 h: **Change smoothing** to **Average smoothing**
+* Pavyzdys: naujas jutiklis per pirmą parą dažnai būna triukšmingas. Dvi taisyklės su sąlyga **Jutiklio amžius** užtikrina stipresnį filtravimą, kol jutiklis nusistovi, o vėliau – glodinimą be vėlavimo:
+  * **Jutiklio amžius** mažiau nei 24 h: **Keisti glodinimą** į **Unscented Kalman Filter**
+  * **Jutiklio amžius** daugiau nei 24 h: **Keisti glodinimą** į **Vidutinis glodinimas**
 
 **Veiksmai:** **Pastaba** (sąrašo grupėje **Perspėjimai**)
 
@@ -270,7 +270,7 @@ none
 
 **Parinktys:**
 
-* nėra. While the conditions of a rule with this action are true, **AAPS** does not check the rules below it in the list. As soon as its conditions are false again, the rules below are checked as usual. Pridėkite jį prie taisyklės, kuri turi turėti pirmenybę prieš žemiau esančias taisykles (žr. [automatizacijų tvarka](#Automations-the-order-of-the-automations-in-the-list-matters)).
+* nėra. Kol taisyklės su šiuo veiksmu sąlygos tenkinamos, **AAPS** netikrina žemiau sąraše esančių taisyklių. Kai tik jos sąlygos vėl nebetenkinamos, žemiau esančios taisyklės tikrinamos kaip įprasta. Pridėkite jį prie taisyklės, kuri turi turėti pirmenybę prieš žemiau esančias taisykles (žr. [automatizacijų tvarka](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
 **Veiksmai:** **Paleisti scenarijų**, **Įjungti scenarijų**, **Išjungti scenarijų** (grupėje **Scenarijai**)
 
@@ -306,7 +306,7 @@ Toliau pateikiami **automatizacijų** pavyzdžiai. Daugiau diskusijų apie **aut
 (automations-low-glucose-temp-target)=
 ### Žemos glikemijos laikinas tikslas
 
-This **Automation** triggers an automatic **Temp Target** when **BG** falls below a certain threshold — here, when glucose is less than 70 mg/dL, a target of 110 mg/dL is started for 30 minutes:
+Ši **automatizacija** automatiškai paleidžia **laikiną tikslą**, kai **KG** nukrenta žemiau tam tikros ribos – šiuo atveju, kai glikemija mažesnė nei 70 mg/dL, 30 minučių paleidžiamas 110 mg/dL tikslas:
 
 ![Pavyzdys: žemos gliukozės taisyklė](../images/Automations/automation_example_low_glucose_rule.png)
 

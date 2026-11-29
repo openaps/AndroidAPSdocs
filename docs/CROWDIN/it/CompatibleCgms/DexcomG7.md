@@ -1,30 +1,30 @@
 # Dexcom G7, ONE+ e Stelo
 
 
-## Fundamental in advance
+## Cose fondamentali prima di iniziare
 
-Noteworthy is the fact that the G7, ONE+ and Stelo systems, compared to the G6, do not smooth the values, neither in the app, nor in the reader. More details about this [here](https://www.dexcom.com/en-us/faqs/why-does-past-cgm-data-look-different-from-past-data-on-receiver-and-follow-app).
+Da notare che i sistemi G7, ONE+ e Stelo, a differenza del G6, non applicano alcuno smoothing ai valori, né nell'app né nel lettore. Trovi più dettagli [qui](https://www.dexcom.com/en-us/faqs/why-does-past-cgm-data-look-different-from-past-data-on-receiver-and-follow-app).
 
 ```{admonition} Smoothing method 
-Read [Smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) suggestions to use for Dexcom G7/ONE+/Stelo
+Leggi i consigli sul [metodo di smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md) da usare per Dexcom G7/ONE+/Stelo
 ```
 
-## 1. xDrip (direct connection to G7, ONE+ or Stelo)
+## 1. xDrip (connessione diretta a G7, ONE+ o Stelo)
 
-- xDrip connects to the sensor itself: uninstall the Dexcom app, as only one app can connect to the sensor. To keep the Dexcom app, use [xDrip Companion App](#DexcomG7-xdrip-companion-app) instead.
-- Segui le istruzioni qui: [xDrip G7, ONE+ e Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html). A recent xDrip release is required — see the linked page for the minimum version.
+- xDrip si collega direttamente al sensore: disinstalla l'app Dexcom, perché al sensore può collegarsi una sola app. Se vuoi tenere l'app Dexcom, usa invece [xDrip Companion App](#DexcomG7-xdrip-companion-app).
+- Segui le istruzioni qui: [xDrip G7, ONE+ e Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html). Serve una versione recente di xDrip: nella pagina collegata trovi la versione minima.
 - Seleziona xDrip in [**Configurazione → Sorgente Glicemia**](#Config-Builder-bg-source).
 
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- Regola le impostazioni di xDrip come spiegato nella pagina [impostazioni di xDrip](../CompatibleCgms/xDrip.md).
 
 ## 2. Build Your Own Dexcom App (solo G7)
 
 ```{admonition} Old app version
 :class: warning
-Dexcom BYODA is now a very old version of the app and cannot be updated. Non disponibile per ONE+ o Stelo.
+Dexcom BYODA è ormai una versione molto vecchia dell'app e non può essere aggiornata. Non disponibile per ONE+ o Stelo.
 ```
 
--   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) supports local broadcast to AAPS
+-   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) supporta il broadcast locale verso AAPS
 
 -   Questa app ti permette di usare il tuo Dexcom G7 con qualsiasi smartphone Android.
 -   Disinstalla l'app Dexcom originale
@@ -36,7 +36,7 @@ Dexcom BYODA is now a very old version of the app and cannot be updated. Non dis
 
 ## 3. xDrip Companion App (G7, ONE+ e Stelo)
 
-The official Dexcom app stays connected to the sensor. xDrip reads the glucose values from the notifications of the Dexcom app and sends them to **AAPS**.
+L'app Dexcom ufficiale resta collegata al sensore. xDrip legge i valori di glicemia dalle notifiche dell'app Dexcom e li invia ad **AAPS**.
 
 ```{admonition} Not a trusted data source
 :class: note
@@ -48,22 +48,22 @@ Per leggere le notifiche dell'app Dexcom senza xDrip, come origine dati affidabi
 ### Leggere le notifiche dell'app Dexcom
 
 - Tieni l'app Dexcom installata e collegata al sensore. Le sue notifiche devono restare visibili: non silenziarle e non nasconderle.
-- Scarica e installa [xDrip](https://github.com/NightscoutFoundation/xDrip). Use the same glucose units in xDrip as in the Dexcom app.
+- Scarica e installa [xDrip](https://github.com/NightscoutFoundation/xDrip). Usa in xDrip la stessa unità di misura della glicemia dell'app Dexcom.
 - In xDrip vai su **Settings** > **Hardware Data Source** e seleziona **Companion App**.
 
   ![xDrip Hardware Data Source: Companion App](../images/xDrip_Companion_DataSource.png)
 
-- xDrip chiede l'autorizzazione a leggere le notifiche. Tap **OK**, then select **xDrip** in the list and turn on **Allow notification access**.
+- xDrip chiede l'autorizzazione a leggere le notifiche. Tocca **OK**, poi seleziona **xDrip** nell'elenco e attiva **Allow notification access**.
 
   ![Elenco dell'accesso alle notifiche](../images/xDrip_Companion_NotificationAccess1.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because xDrip was not installed from the Play Store:
+- Se **Allow notification access** è grigio (*Controlled by Restricted Setting*), Android lo blocca perché xDrip non è stato installato dal Play Store:
 
   ![Accesso alle notifiche controllato da un'impostazione con restrizioni](../images/xDrip_Companion_Restricted.png)
 
-  Open the xDrip app info (long press the xDrip icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Poi torna alla schermata dell'accesso alle notifiche e consentilo.
+  Apri le info dell'app xDrip (tieni premuta l'icona di xDrip > **App info**), tocca il menu con i tre puntini in alto a destra e seleziona **Allow restricted settings**. Poi torna alla schermata dell'accesso alle notifiche e consentilo.
 
-  ![App info: Allow restricted settings](../images/xDrip_Companion_AllowRestricted.png)
+  ![Info app: Allow restricted settings](../images/xDrip_Companion_AllowRestricted.png)
 
   ![Accesso alle notifiche consentito per xDrip](../images/xDrip_Companion_NotificationAccess2.png)
 
@@ -71,44 +71,44 @@ Per leggere le notifiche dell'app Dexcom senza xDrip, come origine dati affidabi
 
 ### Companion Bluetooth (G7)
 
-When the Dexcom app is connected to a G7 sensor, xDrip can also listen to the readings the sensor sends to the Dexcom app over Bluetooth. xDrip does not pair with the sensor and you do not need to enter the sensor code: the Dexcom app stays in control.
+Quando l'app Dexcom è collegata a un sensore G7, xDrip può anche ascoltare le letture che il sensore invia all'app Dexcom via Bluetooth. xDrip non si accoppia con il sensore e non devi inserire il codice del sensore: il controllo resta all'app Dexcom.
 
-With **Companion Bluetooth**, xDrip gets the exact time and trend of each reading from the sensor, instead of the time the notification appeared, and fills gaps when the phone was out of range (backfill).
+Con **Companion Bluetooth**, xDrip riceve dal sensore l'ora esatta e la tendenza di ogni lettura, invece dell'ora in cui è comparsa la notifica, e riempie i buchi quando il telefono era fuori portata (backfill).
 
 - In xDrip vai su **Settings** > **Less common settings** > **Bluetooth Settings** e attiva **Companion Bluetooth**.
 
   ![xDrip Bluetooth Settings: Companion Bluetooth](../images/xDrip_Companion_Bluetooth.png)
 
-- This does not work on all phones and Android versions. Disable it if you see problems.
-- If an old Dexcom sensor is still in the phone's Bluetooth list, xDrip might listen to the wrong one: in Android **Settings** > **Connected devices**, forget sensors you no longer use.
-- Companion Bluetooth is made for the G7. With ONE+ and Stelo, rely on notifications.
+- Non funziona su tutti i telefoni e su tutte le versioni di Android. Disattivalo se noti problemi.
+- Se nell'elenco Bluetooth del telefono c'è ancora un vecchio sensore Dexcom, xDrip potrebbe ascoltare quello sbagliato: in Android **Settings** > **Connected devices** dimentica i sensori che non usi più.
+- Companion Bluetooth è pensato per il G7. Con ONE+ e Stelo affidati alle notifiche.
 
 ### Configurazione in AAPS
 
 - Seleziona xDrip in [**Configurazione → Sorgente Glicemia**](#Config-Builder-bg-source).
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- Regola le impostazioni di xDrip come spiegato nella pagina [impostazioni di xDrip](../CompatibleCgms/xDrip.md).
 
 ## 4. Juggluco (G7 e ONE+)
 
-Version 9.0+ required
+Serve la versione 9.0 o successiva
 
-- Disable the app previously connected to the sensor: Uninstall the app or use "Force Stop." Disattiva l'autorizzazione "Dispositivi nelle vicinanze" nelle impostazioni dell'app. Restrict the app's battery usage.
+- Disattiva l'app che era collegata al sensore: disinstalla l'app oppure usa "Forza arresto". Disattiva l'autorizzazione "Dispositivi nelle vicinanze" nelle impostazioni dell'app. Limita l'uso della batteria da parte dell'app.
 
-- Forget the sensor in Bluetooth settings: In Android settings, find the sensor in bonded devices and select "Forget." I nomi dei sensori Dexcom G7 iniziano con DXCM.
+- Dimentica il sensore nelle impostazioni Bluetooth: nelle impostazioni di Android trova il sensore tra i dispositivi associati e seleziona "Dimentica". I nomi dei sensori Dexcom G7 iniziano con DXCM.
 
-- Avoid interference from other sensors: Keep old Dexcom sensors out of Bluetooth range.
+- Evita interferenze da altri sensori: tieni i vecchi sensori Dexcom fuori dalla portata del Bluetooth.
 
-- Collega il sensore G7 a Juggluco: apri Juggluco → menu a sinistra → Photo. Scan the data matrix on the G7 sensor's applicator. Wait up to 5 minutes for Juggluco to find the sensor.
+- Collega il sensore G7 a Juggluco: apri Juggluco → menu a sinistra → Photo. Scansiona la data matrix sull'applicatore del sensore G7. Aspetta fino a 5 minuti perché Juggluco trovi il sensore.
 
-- Pairing requirements: Agree to pair the sensor with Juggluco. Ensure the screen isn’t locked during pairing. If pairing fails, wait 5 minutes before trying again.
+- Requisiti per l'accoppiamento: accetta di accoppiare il sensore con Juggluco. Assicurati che lo schermo non sia bloccato durante l'accoppiamento. Se l'accoppiamento non riesce, aspetta 5 minuti prima di riprovare.
 
-- Exception: Wear OS watches can bond without pressing an agree button.
+- Eccezione: gli orologi Wear OS possono collegarsi senza premere il pulsante di consenso.
 
 (DexcomG7-notification-reader)=
 
 ## 5. Lettore Notifiche (G7, ONE+ e Stelo)
 
-The official Dexcom app stays connected to the sensor. **AAPS** legge il valore della glicemia direttamente dalla notifica dell'app Dexcom, senza nessun'altra app in mezzo.
+L'app Dexcom ufficiale resta collegata al sensore. **AAPS** legge il valore della glicemia direttamente dalla notifica dell'app Dexcom, senza nessun'altra app in mezzo.
 
 ```{admonition} Trusted data source
 :class: note

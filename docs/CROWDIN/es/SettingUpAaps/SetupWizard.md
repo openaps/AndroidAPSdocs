@@ -182,7 +182,7 @@ Cuando termines, pulsa «**SIGUIENTE**» para ir a la siguiente pantalla.
 
 Esta pantalla solo se muestra cuando **AAPS** encuentra ajustes exportados antes en el directorio de **AAPS** («Configuración guardada encontrada»), por ejemplo cuando reinstalas la app o cambias a un teléfono nuevo.
 
-- Para restaurar tu configuración anterior, pulsa «**Importar ajustes**»; consulta [Exportar e importar ajustes](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Para restaurar tu configuración anterior, pulsa «**Importar ajustes**»; consulta [Exportar e importar ajustes](../Maintenance/ExportImportSettings.md). Después de una importación correcta, el Asistente de configuración se cierra: los ajustes importados sustituyen a los pasos que faltan.
 - Para empezar con una configuración nueva, pulsa «**SIGUIENTE**» y continúa con el asistente.
 
 ![Importar ajustes](../images/setup-wizard/Wizard-ImportSettings.png)

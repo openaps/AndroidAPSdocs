@@ -518,7 +518,7 @@ SMB는 이 그래프에 파란색 삼각형으로 표시되며, 그날의 가장
 
 ![펌프가 연결 해제된 상태의 인슐린 대화 상자](../images/main/insulin_dialog_pump_disconnected.png)
 
-#### Carbs
+#### 탄수화물
 
 ![탄수화물 대화 상자](../images/v4/Screens/carbs_dialog.png)
 
@@ -548,7 +548,7 @@ SMB는 이 그래프에 파란색 삼각형으로 표시되며, 그날의 가장
     
     ![처치 시트](../images/v4/Screens/treatments_sheet.png)
 
-* **장면** — [장면](../DailyLifeWithAaps/Scenes.md)이 하나 이상 있거나 **사용자 동작**으로 표시된 **자동화** 규칙이 있을 때만 표시됩니다. It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. 시트 위쪽의 **연필**을 누르면 **관리 → 장면**이 열립니다.
+* **장면** — [장면](../DailyLifeWithAaps/Scenes.md)이 하나 이상 있거나 **사용자 동작**으로 표시된 **자동화** 규칙이 있을 때만 표시됩니다. 이를 누르면 장면을 시작할 수 있는 시트가 열립니다. 지금 시작할 수 없는 항목은 흐리게 표시되고 그 이유가 함께 표시됩니다. 시트 위쪽의 **연필**을 누르면 **관리 → 장면**이 열립니다.
 
 * **관리** — **AAPS**에서 관리하는 모든 것을 모은 곳입니다: 프로파일, 인슐린 설정, 임시 목표, 빠른 마법사, 장면, 자동화, 음식, 위치 순환, 펌프, 허가된 클라이언트. 그 아래에는 센서 삽입, 임시 기저와 같은 기기 및 기저 동작이 있습니다. 일부 항목은 설정에 해당할 때만 나타납니다. 예를 들어 프라임/채우기와 배터리 교체는 펌프에 따라 다르고, 임시 기저, 확장 볼러스, 케어포털 항목은 [간단 모드](#preferences-simple-mode)에서 숨겨집니다:
     
@@ -620,7 +620,7 @@ SMB는 이 그래프에 파란색 삼각형으로 표시되며, 그날의 가장
 
 ![미래 탄수화물에 대한 알람 설정](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-알림은 볼러스 주입이 끝났을 때 시작합니다. 알림이 진행되는 동안 메인 화면의 **식사할 시간** 바가 남은 시간을 세며, **정지**와 **+5분**이 함께 표시됩니다. **+5분**은 대기 종료 시간을 5분 뒤로 미루며, 바에는 전체 대기 시간이 표시됩니다. 시간이 되면 알림이 부드러운 주방 타이머 같은 전용 소리로 울립니다. 알람 화면에는 **알람 음소거**(화면은 열린 채로 있음)와 **음소거 후 닫기** 외에 **+5분**도 있으며, 이것은 새로 5분 대기를 시작합니다. 알림이 울린 후 바에는 *시간이 되었습니다*와 함께 **+5분**과 **닫기**가 표시됩니다. **음소거 후 닫기**를 누르면 바도 사라집니다. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. 바와 알람은 **AAPSClient**와 [시계](#WearOsSmartwatch-wizard-carb-time)에도 표시됩니다. 알림은 휴대폰 시계 앱에 타이머를 만들지 않습니다. Android가 **AAPS**의 알람 설정을 허용하지 않으면, 마법사가 Android 설정에서 **AAPS**에 대해 *알람 및 리마인더*를 허용하도록 요청합니다. 과거의 탄수화물 시간에는 종 아이콘이 제공되지 않습니다.
+알림은 볼러스 주입이 끝났을 때 시작합니다. 알림이 진행되는 동안 메인 화면의 **식사할 시간** 바가 남은 시간을 세며, **정지**와 **+5분**이 함께 표시됩니다. **+5분**은 대기 종료 시간을 5분 뒤로 미루며, 바에는 전체 대기 시간이 표시됩니다. 시간이 되면 알림이 부드러운 주방 타이머 같은 전용 소리로 울립니다. 알람 화면에는 **알람 음소거**(화면은 열린 채로 있음)와 **음소거 후 닫기** 외에 **+5분**도 있으며, 이것은 새로 5분 대기를 시작합니다. 알림이 울린 후 바에는 *시간이 되었습니다*와 함께 **+5분**과 **닫기**가 표시됩니다. **음소거 후 닫기**를 누르면 바도 사라집니다. 알림이 실행되는 동안 휴대폰의 알림에 울리는 시각(예: *19:25에 울림*)이 표시되고, 알림 헤더에 남은 시간이 표시됩니다. 시계에는 이 알림이 다시 표시되지 않습니다. 바와 알람은 **AAPSClient**와 [시계](#WearOsSmartwatch-wizard-carb-time)에도 표시됩니다. 알림은 휴대폰 시계 앱에 타이머를 만들지 않습니다. Android가 **AAPS**의 알람 설정을 허용하지 않으면, 마법사가 Android 설정에서 **AAPS**에 대해 *알람 및 리마인더*를 허용하도록 요청합니다. 과거의 탄수화물 시간에는 종 아이콘이 제공되지 않습니다.
 
 ![메인 화면의 식사할 시간 바, +5분과 정지](../images/main/main_eat_reminder_bar.png)
 
@@ -698,7 +698,7 @@ SMB는 이 그래프에 파란색 삼각형으로 표시되며, 그날의 가장
 
 인슐린 작용 시간이 무엇이고 어떻게 설정하는지는 [인슐린 작용 시간](#Config-Builder-insulin-dia)을 참조하십시오.
 
-## Pump Status
+## 펌프 상태
 
 ![가상 펌프 상태 화면](../images/v4/Pumps/virtual_pump_screen.png)
 
@@ -725,9 +725,9 @@ SMB는 이 그래프에 파란색 삼각형으로 표시되며, 그날의 가장
 
 프로파일에는 개인 당뇨병 설정 정보가 들어 있습니다. 자세한 내용은 **[프로파일](../SettingUpAaps/YourAapsProfile.md)** 페이지를 참조하십시오.
 
-## Automation
+## 자동화
 
-![Automation](../images/v4/Screens/automation_overview.png)
+![자동화](../images/v4/Screens/automation_overview.png)
 
 **관리 → 자동화**에는 자동화 규칙이 나열됩니다. [여기](../DailyLifeWithAaps/Automations.md)의 전용 페이지를 참조하십시오.
 

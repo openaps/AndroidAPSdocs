@@ -5,15 +5,15 @@
 :depth: 2
 ```
 
-The main attraction of Full Closed Looping **FCL** is that it has the potential to mimic an artificial pancreas and make daily management easier without having the need to bolus for meals.
+Il vantaggio principale del Full Closed Loop **FCL** è che può imitare un pancreas artificiale e rendere più semplice la gestione quotidiana senza dover fare il bolo per i pasti.
 
-Whilst **hybrid closed loop** ('HCL') is algorithm based, it still requires the user to manually deliver boluses prior to meals. As a result, the loop may go into a temporary shut-off (temporary zero basal) to prevent over delivery of insulin.
+Il **loop ibrido** ('HCL') si basa su un algoritmo, ma richiede comunque che l'utente eroghi manualmente i boli prima dei pasti. Di conseguenza, il loop può andare in una sospensione temporanea (basale zero temporanea) per evitare di erogare troppa insulina.
 
-In **FCL** mealsize-related bolus are no longer required: leave it to the algorithm!  **AAPS** can handle meals without the user giving any bolus, and without making carb inputs, in a mode called ‘un-announced meals’ **(‘UAM’)**. **UAM** allows **AAPS** to better tolerate incorrect carb inputs by being more aggressive.
+Nel **FCL** non servono più boli legati alla dimensione del pasto: lascia fare all'algoritmo!  **AAPS** può gestire i pasti senza che l'utente dia alcun bolo e senza inserire carboidrati, in una modalità chiamata "pasti non dichiarati" **('UAM')**. **UAM** permette ad **AAPS** di tollerare meglio i carboidrati inseriti in modo errato, perché è più aggressivo.
 
 ## Cosa aspettarsi?
 
-There are many published studies on the favourable results **FCL** can achieve. For further reading refer to the following:
+Esistono molti studi pubblicati sui risultati favorevoli che il **FCL** può ottenere. Per approfondire, consulta quanto segue:
 
 1) ![NationalLibraryOfMedicine](../images/Logo_of_U.S._National_Library_of_Medicine.png) ![PubMed](../images/US-NLM-PubMed-Logo.png) National Library of Medicine, PubMed [First Use of Open-Source Automated Insulin Delivery AndroidAPS in Full Closed-Loop Scenario: Pancreas4ALL Randomized Pilot Study](https://pubmed.ncbi.nlm.nih.gov/36826996/);
 
@@ -21,34 +21,34 @@ There are many published studies on the favourable results **FCL** can achieve. 
 
 Per avere successo con il **FCL** l'utente deve:
 
-- check whether they met the **FCL** requisites;
+- verificare di soddisfare i **requisiti del FCL**;
 - creare **Automazioni** adatte alle esigenze della propria gestione quotidiana; e
-- fine tune and adjust the **AAPS** settings (notably **Automations**).
+- mettere a punto e regolare le impostazioni di **AAPS** (soprattutto le **Automazioni**).
 
 
 ## Considerazioni generali sul perché passare (o non passare) da HCL a FCL
 
 Il **FCL** non è per tutti:
 
-- Some **FCL** users achieve TIR (70-180) around 90% and HbA1c under 6%, however other users prefer tighter control. Notably, minimizing values over 140 mg/dL at diets with rapid carbs probably requires pre-bolusing.
-- **AAPS** tuning can be challenging. It is not for those users who feel overwhelmed by AAPS.  You will need to dedicate a few weeks in order to adjust and fine tune your **FCL**. Investing such time can yield better results and **BG** control.
-- Meal management may become easier, however exercise can still be challenging in **FCL**. Most of us like to limit sports snacks in an attempt to control body weight.
-- Difficulties still remain to establish a **FCL** for kids (discussed below).
+- Alcuni utenti **FCL** raggiungono un TIR (70-180) intorno al 90% e una HbA1c sotto il 6%, ma altri utenti preferiscono un controllo più stretto. In particolare, ridurre i valori sopra i 140 mg/dL con diete a base di carboidrati rapidi richiede probabilmente un pre-bolo.
+- La messa a punto di **AAPS** può essere impegnativa. Non è per chi si sente sopraffatto da AAPS.  Dovrai dedicare alcune settimane per regolare e mettere a punto il tuo **FCL**. Investire questo tempo può dare risultati migliori e un miglior controllo della **glicemia**.
+- La gestione dei pasti può diventare più facile, ma l'attività fisica può restare difficile nel **FCL**. La maggior parte di noi preferisce limitare gli spuntini sportivi per controllare il peso.
+- Restano difficoltà nel creare un **FCL** per i bambini (ne parliamo sotto).
 
 
-## Well-tuned hybrid closed loop
+## Loop ibrido ben tarato
 
-It is advisable to first establish a well-tuned **HCL** before considering the transition to **FCL**.  Success with **FCL** requires a highly personalised individualised tuning of the user’s setting so that **AAPS** can give insulin to closely mimic YOUR successful hybrid closed loop mode.
+È consigliabile creare prima un **HCL** ben tarato, prima di pensare al passaggio al **FCL**.  Il successo con il **FCL** richiede una messa a punto molto personale delle tue impostazioni, in modo che **AAPS** possa dare l'insulina imitando da vicino il TUO loop ibrido che funziona bene.
 
-**FCL** requires the user to set up and tune their **Automations**. However the user must have a confident understanding of their insulin management needs before embarking on **FCL**. Errors can be masked with counter-errors. This can create an unstable **FCL** system, and make it hard to later correct. You should expect to reach a comparable %TIR with your FCL as you see today in your **HCL**.
+Il **FCL** richiede che l'utente crei e metta a punto le sue **Automazioni**. Prima di iniziare con il **FCL**, però, l'utente deve conoscere bene le proprie esigenze di insulina. Gli errori possono essere nascosti da altri errori contrari. Questo può rendere instabile il sistema **FCL** e difficile da correggere in seguito. Con il tuo FCL puoi aspettarti un %TIR paragonabile a quello che vedi oggi con il tuo **HCL**.
 
-**FCL is a DIY set up of Automations determined by the user by analyzing their data from both their successful HCL and  initial FCL experience when tuning your settings.**
+**Il FCL è una configurazione fai-da-te di Automazioni stabilite dall'utente, analizzando i propri dati sia del loop ibrido che funziona bene sia delle prime esperienze con il FCL, mentre metti a punto le tue impostazioni.**
 
 ## Insulina rapida (Lyumjev, Fiasp)
 
-Il **FCL** richiede un'insulina rapida.  This is so that at the start of meal-related **BG** rise, **FCL** is able to keep **BG** in range (by common definition, under 180 mg/dL (10 mmol/L)).
+Il **FCL** richiede un'insulina rapida.  Così, all'inizio del rialzo della **glicemia** legato al pasto, il **FCL** riesce a tenere la **glicemia** nel range (secondo la definizione comune, sotto 180 mg/dL (10 mmol/L)).
 
-A modelling study (details see LINK FullLoop V2/March2023; there section 2.2) can show in quantitative terms that *faster insulins*
+Uno studio basato su un modello (dettagli: vedi LINK FullLoop V2/March2023, sezione 2.2) può mostrare in termini quantitativi che le *insuline più rapide*
 
 Fonte:
 
@@ -58,192 +58,192 @@ Fonte:
 
 IEEE Control Systems Magazine, ResearchGate [The Artificial Pancreas and Meal Control: An Overview of Postprandial Glucose Regulation in Type 1 Diabetes](https://www.researchgate.net/publication/322866519_The_Artificial_Pancreas_and_Meal_Control_An_Overview_of_Postprandial_Glucose_Regulation_in_Type_1_Diabetes);
 
-- will result in significantly lower **BG** peaks than slower insulins;
-- tolerate a couple of minutes delayed first meal bolus while not incurring unacceptable height of peaks; and
-- minimize the effect on **BG** peak from different carb loads (meal sizes).
+- porterà a picchi di **glicemia** molto più bassi rispetto alle insuline più lente;
+- tollerare un primo bolo del pasto ritardato di un paio di minuti senza picchi troppo alti; e
+- ridurre al minimo l'effetto sul picco della **glicemia** dovuto a carichi di carboidrati diversi (pasti di dimensioni diverse).
 
-**FCL** is unlikely to be effective with insulin other than Lyumjev or Fiasp, unless the user is on a very moderate to low carb diet.
+È improbabile che il **FCL** funzioni bene con insuline diverse da Lyumjev o Fiasp, a meno che l'utente segua una dieta con carboidrati da moderati a bassi.
 
-However, Fiasp or Lyumjev can result in frequent pump occlusions, even after optimizing things like needle length. It is important to have an eye on the cannula or pod time. Many users find 48 hours to be the efficacy insulin limit before resulting in cannula/pod failure.
+Tuttavia, Fiasp o Lyumjev possono causare frequenti occlusioni del micro, anche dopo aver ottimizzato aspetti come la lunghezza dell'ago. È importante tenere d'occhio da quanto tempo hai la cannula o il pod. Molti utenti trovano che 48 ore sia il limite di efficacia dell'insulina, oltre il quale la cannula o il pod smettono di funzionare.
 
-## Prerequisites
+## Prerequisiti
 
-**BG** values and stable Bluetooth connectivity are required to ensure **AAPS** can optimally perform without losing valuable time. Il **FCL** richiede un sistema tecnicamente stabile 24 ore su 24, 7 giorni su 7:
+Servono valori di **glicemia** e una connessione Bluetooth stabile, perché **AAPS** possa funzionare al meglio senza perdere tempo prezioso. Il **FCL** richiede un sistema tecnicamente stabile 24 ore su 24, 7 giorni su 7:
 
-- le **prestazioni del tuo CGM**. Your CGM should not produce jumpy **BG** values that could be misinterpreted by **FCL** as a sign of a starting meal. Similarly, **CGM** calibrations can produce jumpy results.
-- how and where any **CGM** smoothing is done, and what this might imply for your tuning. Notably how delta is defined, and AAPS recognizing this as being sign of a starting meal.
-- Bluetooth stability for the pump and CGM;
-- avoiding (or at least early recognition of) pump occlusion;
-- data flow and your phone's apps used and difference between days of sensor usage;
-- keeping all **AAPS** components well charged and in spare parts close proximity; and
-- actioning cannula (or pod) changes always early enough to lower the risk of occlusion;
+- le **prestazioni del tuo CGM**. Il tuo CGM non deve produrre valori di **glicemia** instabili, che il **FCL** potrebbe interpretare male come segno dell'inizio di un pasto. Allo stesso modo, le calibrazioni del **CGM** possono produrre risultati instabili.
+- come e dove viene fatto lo smoothing del **CGM** e cosa può significare per la tua messa a punto. In particolare come viene definito il delta e il fatto che AAPS lo riconosca come segno dell'inizio di un pasto.
+- Stabilità del Bluetooth per il micro e il CGM;
+- evitare (o almeno riconoscere presto) le occlusioni del micro;
+- il flusso dei dati, le app usate sul tuo telefono e le differenze tra i giorni di utilizzo del sensore;
+- tenere tutti i componenti di **AAPS** ben carichi e avere a portata di mano i materiali di ricambio; e
+- cambiare la cannula (o il pod) sempre abbastanza presto da ridurre il rischio di occlusione;
 
-The above will vary depending on your **AAPS** component system and your lifestyle.
+Quanto sopra varia in base ai componenti del tuo sistema **AAPS** e al tuo stile di vita.
 
 ## Limiti legati ai pasti
 
-- Setting up a **FCL** may be easier for people whose diets do not consist of food components with a rapid high effect on **BG**, and meal patterns that do not wildly vary day-to-day. This does not necessarily mean low carb.
+- Impostare un **FCL** può essere più facile per chi ha una dieta senza alimenti che agiscono molto in fretta sulla **glicemia** e schemi di pasti che non cambiano molto da un giorno all'altro. Questo non significa necessariamente pochi carboidrati.
 
-- Fat or protein rich diets, or slow digestion/gastroparesis, make things easier rather than harder for **FCL**  because late carbs nicely cover for inevitable “tails” of late action from bolus needed around peak time.
+- Una dieta ricca di grassi o proteine, o una digestione lenta/gastroparesi, rende le cose più facili e non più difficili per il **FCL**, perché i carboidrati tardivi coprono bene le inevitabili "code" di azione tardiva del bolo necessario intorno al picco.
 
 ### Indice glicemico ed effetto sulla glicemia
 
 La difficoltà per la modalità **UAM** cresce con l'aumentare dell'effetto sulla glicemia ('Effect on Blood Glucose', 'EBG')
 
-- Start moderate/low, and tune your **Profile's** settings. Only then, "test" meals with high **EBG**.
-- Consider a < 50% initial bolus if consuming very high **EBG**.
+- Parti con moderazione/pochi carboidrati e metti a punto le impostazioni del tuo **Profilo**. Solo dopo "prova" i pasti con **EBG** alto.
+- Valuta un bolo iniziale < 50% se mangi alimenti con **EBG** molto alto.
 
-1) **Nessun EBG**: ad es. carne fresca, pesce, uova, pancetta, oli, formaggio. 2) **Low EBG**: e.g. fresh vegetables and berries, mushrooms, nuts, milk, yoghurt, cottage cheese. 3) **Moderate EBG**: e.g. whole grain bread/noodles, potatoes, wild rice, oats, dried fruits. 4) **EBG alto**: ad es. pane di frumento, baguette, pane tostato, waffle, biscotti, purè di patate, pasta, riso. 5) **Very High EBG**: e.g. sugar, sweet drinks, fruit juices, cornflakes, candy, sweets, potato chips, salty pretzel sticks.
+1) **Nessun EBG**: ad es. carne fresca, pesce, uova, pancetta, oli, formaggio. 2) **EBG basso**: ad es. verdura fresca e frutti di bosco, funghi, noci e frutta secca, latte, yogurt, ricotta. 3) **EBG moderato**: ad es. pane/pasta integrali, patate, riso selvatico, avena, frutta secca essiccata. 4) **EBG alto**: ad es. pane di frumento, baguette, pane tostato, waffle, biscotti, purè di patate, pasta, riso. 5) **EBG molto alto**: ad es. zucchero, bevande dolci, succhi di frutta, cornflakes, caramelle, dolciumi, patatine, bastoncini di pretzel salati.
 
 ![Indice glicemico ed effetto sulla glicemia](../images/fullClosedLoop01.png)
 
-The most difficult meals for **FCL** are those foods exclusively very high and high **EBG** components (see red in the picture): Not only does **BG** shoot up rapidly, but also there is little fat/protein/fibre component to balance the inevitable “tail” of insulin activity that would come with attempts to control the high glucose earlier on.
+I pasti più difficili per il **FCL** sono quelli fatti solo di alimenti con **EBG** molto alto e alto (vedi il rosso nell'immagine): non solo la **glicemia** sale in fretta, ma c'è anche poca componente di grassi/proteine/fibre che bilanci l'inevitabile "coda" di azione dell'insulina, che arriverebbe cercando di controllare prima la glicemia alta.
 
-Erratic consumption of snacks and sweet drinks that are loaded with fast absorbing carbs is problematic for **FCL**.
+Il consumo irregolare di spuntini e bevande dolci ricchi di carboidrati a rapido assorbimento è un problema per il **FCL**.
 
 
-## Preparing for activity/sports
+## Prepararsi all'attività fisica/sport
 
-When exercising or being active, with a pump or hybrid closed loop it is recommended that the user reduces **IOB** prior to exercise.
+Quando fai attività fisica o sei attivo, con un micro o un loop ibrido si consiglia di ridurre la **IOB** prima dell'attività.
 
-With **FCL**, the algorithm is tuned to detect **UAM** and automatically deliver insulin to counter **BG** rises.  A high **Temp Target** and lower **Profile Percentage** (effective already around meal start) should be set well in advance of any activity.
+Con il **FCL**, l'algoritmo è tarato per riconoscere **UAM** e dare automaticamente insulina contro i rialzi della **glicemia**.  Un **Target Temporaneo** alto e una **Percentuale profilo** più bassa (già attivi all'incirca all'inizio del pasto) vanno impostati con largo anticipo prima di ogni attività.
 
-Unusual or erratic exercise activity levels present difficulties for **FCL**. Planning ahead is required for exercise (especially if you want to reduce the need for rescue carbs/snacks during sports low). Dopo una giornata attiva si consiglia di impostare per la notte una **Percentuale profilo** più bassa, dopo che la cena è stata digerita del tutto: imposta nelle **Automazioni** un target di **BG** elevato (>100 mg/dL), con **Abilita SMB con target temporanei "alti"** disattivato nelle **Impostazioni** di **AAPS**.
+Livelli di attività insoliti o irregolari creano difficoltà al **FCL**. Per l'attività fisica serve pianificare in anticipo (soprattutto se vuoi ridurre il bisogno di carboidrati o spuntini di soccorso durante un'ipoglicemia da sport). Dopo una giornata attiva si consiglia di impostare per la notte una **Percentuale profilo** più bassa, dopo che la cena è stata digerita del tutto: imposta nelle **Automazioni** un target di **BG** elevato (>100 mg/dL), con **Abilita SMB con target temporanei "alti"** disattivato nelle **Impostazioni** di **AAPS**.
 
 ## Ostacoli per i bambini
 
-**FCL** can present extra challenges for children and these include:
+Il **FCL** può presentare difficoltà in più per i bambini, tra cui:
 
-- Lyumjev or Fiasp may not be available or well tolerated.
-- Hourly basal rate may be very low, providing a poor basis for big **SMBs**.
-- Diet may be rich in sweet components. With the typical low blood volume of a small body, strong tendency towards very high **BG** spikes.
-- Growth hormones and going through marked changes of insulin sensitivity makes it difficult to keep the **FCL** accurately tuned.
+- Lyumjev o Fiasp potrebbero non essere disponibili o ben tollerate.
+- La basale oraria può essere molto bassa e dare una base scarsa per **SMB** grandi.
+- L'alimentazione può essere ricca di componenti dolci. Con il tipico basso volume di sangue di un corpo piccolo, c'è una forte tendenza a picchi molto alti di **glicemia**.
+- Gli ormoni della crescita e i marcati cambiamenti di sensibilità all'insulina rendono difficile mantenere il **FCL** tarato con precisione.
 
 
-## Enabling boosted SMBs: safety
+## Abilitare gli SMB potenziati: sicurezza
 
-In **HCL** safety restrictions are implemented regarding bolus sizes that can be automatically given by the loop.
+Nel **HCL** sono previste restrizioni di sicurezza sulle dimensioni dei boli che il loop può dare automaticamente.
 
-**FCL** loopers no longer need to give a sizable bolus around meal start. The impact of this means that restrictions in size limits for **SMBs** must be widened to make the loop capable of delivering large enough **SMBs**.
+Chi usa il **FCL** non deve più dare un bolo consistente all'inizio del pasto. Questo significa che i limiti di dimensione degli **SMB** devono essere ampliati, per rendere il loop capace di erogare **SMB** abbastanza grandi.
 
-If you are operating with **AAPS** in the Master release, it is suggested **AAPS**' **Settings** are set up with the maximum allowed **SMB** size so that **FCL** can give (maxUAMSMBBasalMinutes=120, i.e. 2 hours worth of basal at that daytime).
+Se usi **AAPS** nella versione Master, si consiglia di impostare le **Impostazioni** di **AAPS** con la dimensione massima consentita degli **SMB**, così che il **FCL** possa dare (maxUAMSMBBasalMinutes=120, cioè 2 ore di basale a quell'ora del giorno).
 
-If your basal rate is very low, the resulting **SMB** limits might be too low to allow sufficient control to tackle postprandial **BG** rises. One possible solution is to avoid diets that cause strong **BG** spikes. The [Auto ISF](#Open-APS-features-auto-isf) algorithm (only available in a dev build with engineering mode) has a **SMB max range extension** setting that expands the standard maximum of 2 hours worth of basal by a factor of >1, and lets you raise the default 50% **SMB delivery ratio**.
+Se la tua basale è molto bassa, i limiti **SMB** che ne risultano potrebbero essere troppo bassi per permettere un controllo sufficiente dei rialzi postprandiali della **glicemia**. Una possibile soluzione è evitare le diete che causano forti picchi di **glicemia**. L'algoritmo [Auto ISF](#Open-APS-features-auto-isf) (disponibile solo in una build dev con modalità engineering) ha un'impostazione **Estensione range SMB massima** che amplia di un fattore >1 il massimo standard di 2 ore di basale e ti permette di alzare il **Ratio di erogazione SMB** predefinito del 50%.
 
-**Follow the instructions to enable AAPS to mimic your bolussing via a couple of SMBs**.
+**Segui le istruzioni per far sì che AAPS imiti il tuo bolo con un paio di SMB**.
 
-Check the **APS** plugin screen (**Configuration → APS → Open plugin**) periodically to see whether your **SMBs** are allowed to be sufficient enough to deliver the required insulin needed for the loop around meal starts.
+Controlla ogni tanto la schermata del plugin **APS** (**Configurazione → APS → Apri plugin**) per vedere se i tuoi **SMB** possono essere abbastanza grandi da erogare l'insulina che serve al loop intorno all'inizio dei pasti.
 
-If not, your tuning efforts will sometimes come to nothing!
+Altrimenti, i tuoi sforzi di messa a punto a volte non porteranno a nulla!
 
 
 ```{admonition} Boosting **ISF** can become dangerous
 :class: danger
 
-Osserva e analizza con attenzione le dimensioni degli **SMB** subito dopo l'inizio del pasto. Tune in steps, and do not vary more than 1 or 2 parameters at a time.
+Osserva e analizza con attenzione le dimensioni degli **SMB** subito dopo l'inizio del pasto. Procedi per passi e non modificare più di 1 o 2 parametri alla volta.
 
-Your **AAPS'** setting must be sufficiently set up to cope with your (!) variety of meals.
+Le impostazioni di **AAPS** devono essere configurate abbastanza bene da gestire la TUA (!) varietà di pasti.
 ```
 
-## Meal detection/your Automations for boosting
+## Riconoscimento del pasto/le tue Automazioni per la spinta
 
-For successful **FCL**, **ISF** is the key tuning parameter. When utilising **AAPS** Master + **Automations**, a **> 100% profile change must automatically be triggered upon meal recognition** (via glucose deltas), and provide the sharpened **ISF**.
+Per un **FCL** efficace, l'**ISF** è il parametro di messa a punto fondamentale. Se usi **AAPS** Master + **Automazioni**, al riconoscimento del pasto (tramite i delta della glicemia) deve essere attivato automaticamente un **cambio di profilo > 100%**, che fornisce l'**ISF** più incisivo.
 
-**AAPS** Master allows up to 130% temporary **Profile** in **HCL** mode. Boosting the **ISF** is done in 3 steps:
+**AAPS** Master permette fino al 130% di **Profilo** temporaneo in modalità **HCL**. Rafforzare l'**ISF** si fa in 3 passi:
 
 - Passo 1 - controlla l'**ISF** valido per l'ora di questo pasto nel **Profilo**, e guarda se ad esempio Autosens suggerisce una modifica che tiene conto dello stato attuale (ultime ore) della sensibilità all'insulina del corpo.
-- Step 2 - apply a factor (1/Profile%, as set in **Automation**) to boost **ISF**.
-- Step 3 - check that the suggested **ISF** falls within set safety limits.
+- Passo 2 - applica un fattore (1/Profilo%, come impostato nell'**Automazione**) per rafforzare l'**ISF**.
+- Passo 3 - verifica che l'**ISF** suggerito rientri nei limiti di sicurezza impostati.
 
 ### Modelli di Automazione per il FCL
 
-Caselle da spuntare in alto. You have the option:
+Caselle da spuntare in alto. Hai questa opzione:
 
-- In your **Automation** list, you can tick the check-mark (to the left of each field) OFF => This de-activates that **Automation**. For instance you can do this for all breakfast related **FCL** **Automations** to go to **HCL** for breakfast(s).
+- Nell'elenco delle **Automazioni** puoi togliere la spunta (a sinistra di ogni campo): OFF => questo disattiva quell'**Automazione**. Ad esempio puoi farlo per tutte le **Automazioni** **FCL** legate alla colazione, per passare all'**HCL** a colazione.
 
-- For each **Automation** rule you can tick the box for User action => then the defined Actions will not automatically be executed when Conditions apply. Rather, the **AAPS** main screen will alert you whenever your **FCL** would automatically give a **SMB**. You have the opportunity then to say ‘yes’ or ‘no’. This is extremely useful in your tuning phase.
+- Per ogni regola di **Automazione** puoi spuntare la casella Azione utente => allora le Azioni definite non vengono eseguite automaticamente quando le Condizioni sono vere. Invece, la schermata principale di **AAPS** ti avvisa ogni volta che il tuo **FCL** darebbe automaticamente un **SMB**. Hai quindi la possibilità di dire "sì" o "no". Questo è utilissimo nella fase di messa a punto.
 
-This feature can be useful for certain situations like “foot to floor” syndrome where there is a sudden rise in **BG** when getting up in the morning, but the user wants to prevent a fully automatic “breakfast started” response.
+Questa funzione può essere utile in situazioni come la sindrome "piede a terra", con un rialzo improvviso della **glicemia** quando ci si alza al mattino, quando però l'utente vuole evitare una risposta completamente automatica di tipo "colazione iniziata".
 
-The section below provides guidance how to bundle **Automation’s** Conditions and how to tackle situations in which the **AAPS** should increase (or decrease) insulin delivery. As **ISF** cannot directly be tuned, raising **Profile Percentage** over 100% will do the same for our purposes.
+La sezione seguente spiega come combinare le Condizioni delle **Automazioni** e come affrontare le situazioni in cui **AAPS** deve aumentare (o diminuire) l'erogazione di insulina. Poiché l'**ISF** non si può regolare direttamente, per i nostri scopi aumentare la **Percentuale profilo** oltre il 100% ha lo stesso effetto.
 
-### Automated big SMBs at bg rise
+### SMB grandi automatici al rialzo della glicemia
 
 La chiave per un **FCL** di successo: **all'inizio delle salite della BG dovute ai pasti, il loop deve dare SMB automatici molto grandi il più presto possibile**, “per recuperare” lo **IOB** necessario (confronta con il bolo che dai di solito per un pasto simile in **HCL**!)
 
 Per farlo, analizza i dati del tuo **HCL** per capire quali **delta** probabilmente non sono legati ai pasti e quali invece possono esserlo.
 
-- As you can define the **Automation** within a pre-defined time-window, you need only to analyze there.
-- If you do very different kinds of meals (e.g. a rather high carb breakfast, but low carb lunch) you can choose to do two different (sets of) **Automations** for each of the time slots.
+- Poiché puoi definire l'**Automazione** in una finestra di tempo predefinita, devi analizzare solo quella.
+- Se fai pasti molto diversi (ad es. una colazione piuttosto ricca di carboidrati ma un pranzo povero di carboidrati) puoi scegliere di creare due (serie di) **Automazioni** diverse per ciascuna fascia oraria.
 - Escludi le notti se vedi salti occasionali dovuti a ipoglicemie da compressione
 - Di solito basta usare il delta degli ultimi 5 minuti.
-- But you can also make use one of the average deltas. By comparing the deltas in the conditions of your **Automations** you could even define actions of different aggressiveness depending on whether the **BG** rises in an accelerated way or not.
+- Ma puoi anche usare una delle medie dei delta. Confrontando i delta nelle condizioni delle tue **Automazioni** puoi anche definire azioni più o meno aggressive, a seconda che la **glicemia** salga in modo accelerato o no.
 
-> ( delta – short avg delta )>n   is a term that could be used for acceleration detection , to trigger first **SMB** at earliest sign of rising **BG**. -                                                                             
-> Caution: not possible to use with poor or highly smoothened **CGM** values!
+> ( delta – delta medio breve )>n   è un termine che si può usare per riconoscere l'accelerazione, per attivare il primo **SMB** al primo segno di rialzo della **glicemia**. -                                                                             
+> Attenzione: non è possibile usarlo con valori **CGM** scarsi o molto smussati!
 
-A **CGM** with patchy data puts the user in a bad spot because, to be on the safe side,  you need to „sandbag“ your definition which delta is surely a sign of a started meal. Questo significa:
+Un **CGM** con dati lacunosi mette l'utente in una brutta posizione perché, per stare dalla parte della sicurezza, devi "alzare l'asticella" nella definizione di quale delta sia sicuramente il segno di un pasto iniziato. Questo significa:
 
-- **FCL** loses additional time, resulting in higher **BG** peaks and lower %**TIR**;
-- you cannot use an earlier or smaller delta which could trigger, also without a meal, the **SMBs** that are supposed to make up for a user bolus in **FCL**.
+- il **FCL** perde altro tempo, con picchi di **glicemia** più alti e un %**TIR** più basso;
+- non puoi usare un delta più precoce o più piccolo, che potrebbe attivare, anche senza un pasto, gli **SMB** che dovrebbero sostituire il bolo dell'utente nel **FCL**.
 
-Furthermore, first rises after a meal are characterized by **low iob** present. With that in mind, an Automation(#1) for a dinner might look like this:
+Inoltre, i primi rialzi dopo un pasto sono caratterizzati da una **IOB bassa**. Con questo in mente, un'Automazione (#1) per una cena può essere fatta così:
 
-![Automation #1: delta of 8 or more and IOB below 4 in the evening starts profile 130% for 12 min](../images/fullClosedLoop02.png)
+![Automazione #1: delta di 8 o più e IOB sotto 4 alla sera avvia il profilo al 130% per 12 min](../images/fullClosedLoop02.png)
 
 Automazione #1
 
-If Conditions apply, **AAPS** would give 1 or 2 **SMBs** in the next 12 minutes, using a boosted **ISF** according to the set elevated **Profile Percentage** (in the example, a 30% boost of insulinReq). As long as these Conditions apply, the **Automation**  rule extends by another 12 minutes. A low carb meal might have slower **BG** rise characteristics. It would benefit from another Automation (#2) that kicks in at lower delta, and gives a weaker insulin boost.
+Se le Condizioni sono vere, **AAPS** darebbe 1 o 2 **SMB** nei successivi 12 minuti, usando un **ISF** rafforzato in base alla **Percentuale profilo** aumentata impostata (nell'esempio, un aumento del 30% di insulinReq). Finché queste Condizioni restano vere, la regola di **Automazione** si estende di altri 12 minuti. Un pasto povero di carboidrati può avere un rialzo della **glicemia** più lento. Sarebbe utile un'altra Automazione (#2) che si attivi con un delta più basso e dia una spinta di insulina più debole.
 
-![Automation #2: delta of 5 or more and IOB below 5.5 starts profile 115% for 12 min](../images/fullClosedLoop03.png)
+![Automazione #2: delta di 5 o più e IOB sotto 5,5 avvia il profilo al 115% per 12 min](../images/fullClosedLoop03.png)
 
-The same **Automation** probably will kick in also in higher carb meals, once the steep rise as defined in Automation#1 is over.
+La stessa **Automazione** probabilmente si attiverà anche nei pasti più ricchi di carboidrati, quando il rialzo ripido definito nell'Automazione#1 è finito.
 
-You need to “stage” these two (+ maybe a third) **Automations** to fit with what you see in your meal (variety) => Setting appropriate jump sizes, **iob** criteria, and amplifications will be an iterative tuning process.  Also, if you include appropriate time slots in the Conditions, you can easy do different Automations for your different daily meals times (breakfast, lunch, dinner).
+Devi "organizzare in fasi" queste due (+ magari una terza) **Automazioni** in modo che si adattino a quello che vedi nei tuoi pasti (varietà) => scegliere le dimensioni dei salti, i criteri **IOB** e le amplificazioni adatte sarà un processo di messa a punto per tentativi.  Inoltre, se inserisci fasce orarie adatte nelle Condizioni, puoi creare facilmente Automazioni diverse per i vari pasti della giornata (colazione, pranzo, cena).
 
-Note that, still in the rise phase (!), the "overflow" of **iob** must be blocked so that the late effects of the **insulin** (the "**tail**" after 3-5 hours) will not exceed the braking capacity of the loop through zero-temping (“taking away” basal, to reduce hypo risk).
+Nota che, ancora nella fase di rialzo (!), l'"eccesso" di **IOB** deve essere bloccato, perché gli effetti tardivi dell'**insulina** (la "**coda**" dopo 3-5 ore) non superino la capacità di frenata del loop tramite zero-temping ("togliere" basale per ridurre il rischio di ipoglicemia).
 
-With large meals there is **sometimes a second increase**. By then, usually also the iob has dropped a bit, and the more aggressive Automations take effect again. (Check that your iob condition in Automation #2 is not set too low for this to happen).
+Con i pasti abbondanti c'è **a volte un secondo rialzo**. A quel punto di solito anche la IOB è scesa un po' e le Automazioni più aggressive tornano ad attivarsi. (Controlla che la tua condizione IOB nell'Automazione #2 non sia impostata troppo bassa perché questo avvenga).
 
-Soon after a few initial **SMBs** are given comes a **balanced phase** where moderate delivery of insulin should cover the additional carbs absorbed. (Except in low carb meals, where the loop might see too weak of a **BG** rise, and go into zero-temping right away already now).
+Poco dopo i primi **SMB** arriva una **fase di equilibrio** in cui un'erogazione moderata di insulina dovrebbe coprire i carboidrati ancora in assorbimento. (Tranne che nei pasti poveri di carboidrati, dove il loop potrebbe vedere un rialzo della **glicemia** troppo debole e andare subito in zero-temping).
 
-The **AAPS** main screen (where you see cob=0 in **UAM** full loop) might in this phase ask for more carbs required. In **UAM** mode that simply means, you could make a very rough plausibility check: Is that amount of carbs likely in your body, un-absorbed from your meal just about an hour ago (about which you gave your loop no info)?
+In questa fase la schermata principale di **AAPS** (dove vedi CHO attivi=0 nel full loop **UAM**) potrebbe chiedere altri carboidrati. In modalità **UAM** questo significa semplicemente che puoi fare un controllo di plausibilità molto approssimativo: è probabile che nel tuo corpo ci sia ancora quella quantità di carboidrati non assorbiti del pasto di circa un'ora fa (di cui non hai dato alcuna informazione al loop)?
 
 
-### iob threshold
+### Soglia di IOB
 
-Often, **Automations** #1 and/or #2 make iob rise to heights that typically are enough for **your** meals. For personalised tuning, look in your **HCL** data at the max iob values that occur with well-managed meals (often: your meal bolus), and above which magnitude a hypo (or requirement for extra carbs) occurred at the end.
+Spesso le **Automazioni** #1 e/o #2 fanno salire la IOB a valori che di solito bastano per **i tuoi** pasti. Per una messa a punto personale, guarda nei dati del tuo **HCL** i valori massimi di IOB che si presentano con i pasti gestiti bene (spesso: il tuo bolo del pasto) e oltre quale valore alla fine si è verificata un'ipoglicemia (o è servito altro carboidrato).
 
-Sensible **iob thresholds** at which you should reduce aggressiveness of your loop, might not be the same for every meal. But especially in the first hour after the start of a meal, which is very crucial in the **UAM** mode. Sarà diverso per ogni utente. For some users just about 30g/hour get absorbed, and to define a meaningful **iob** independent of the exact meal can be possible.
+Le **soglie di IOB** sensate, oltre le quali ridurre l'aggressività del loop, possono non essere uguali per ogni pasto. Soprattutto però nella prima ora dopo l'inizio del pasto, che è molto importante in modalità **UAM**. Sarà diverso per ogni utente. Per alcuni utenti vengono assorbiti solo circa 30 g/ora, e può essere possibile definire una **IOB** sensata indipendente dal pasto esatto.
 
-For exceptional meals, or to lower it if sports follow, the **iob** threshold can rapidly be set differently in your **Automation**.
+Per pasti eccezionali, o per abbassarla se segue dello sport, la soglia di **IOB** si può cambiare rapidamente nella tua **Automazione**.
 
 L'Automazione (#3), "iobTH reached => **SMBs** off”, serve a terminare (o mettere in pausa, finché non arriva un'altra salita dovuta ai carboidrati) il rinforzo aggressivo degli **SMB**.
 
-![Automation #3: IOB of 5.5 or more with no temp target running starts a temp target of 111 mg/dL](../images/fullClosedLoop04.png)
+![Automazione #3: IOB di 5,5 o più, senza Target Temporaneo attivo, avvia un Target Temporaneo di 111 mg/dL](../images/fullClosedLoop04.png)
 
 Automazione #3
 
-It tells the loop that above your set **iob threshold** it's better not to use any more **SMBs**
+Dice al loop che sopra la tua **soglia di IOB** è meglio non usare altri **SMB**
 
-- The given example does that by setting TT=111 (which is kind of arbitrary; pick a number>100 that you easy recognize as your automated **SMB** shut-off)
-- In **AAPS**' [Settings → OpenAPS SMB](#Preferences-openaps-smb-settings), generally do not allow **SMB** at elevated target.                                                                                                                   
-  The insulin required will then have to be delivered with much more caution through the bottleneck of **TBRs**
+- L'esempio lo fa impostando TT=111 (un valore un po' arbitrario: scegli un numero>100 che riconosci facilmente come lo stop automatico degli **SMB**)
+- In [Impostazioni → OpenAPS SMB](#Preferences-openaps-smb-settings) di **AAPS**, in generale non permettere gli **SMB** con target elevato.                                                                                                                   
+  L'insulina necessaria dovrà allora essere erogata con molta più cautela attraverso il "collo di bottiglia" delle **TBR**
 
-**Caution: Automation #3 only works when there is no active TT.** So, in case you worked with EatingSoonTT, it must be ended by that time, which usually should be 30-40 minutes after meal start.
+**Attenzione: l'Automazione #3 funziona solo quando non c'è un TT attivo.** Quindi, se hai usato un EatingSoonTT, deve essere terminato a quel punto, cioè di solito 30-40 minuti dopo l'inizio del pasto.
 
-One way to do this is to set up an **Automation** Condition that ends an eventually running EatingSoonTT under the Condition **iob**>65% * iobTH.
-> Ways to work with EatingSoonTT Some loopers set (by pressing the TT button, or automated via a lowered **Profile** **BG** target if eating time slots are fairly fixed) an EatingSoonTT roughly an hour or more before meal start, just to guarantee a low starting **BG** and slightly increased  **iob**. Ma se il **FCL** è sempre in cammino verso il target, questo può servire a poco, e puoi preferire definire un'**Automazione** che imposta un EatingSoonTT quando riconosce l'inizio del pasto (delta della glicemia, o accelerazione = delta > delta medio). A low **TT** is important in this stage because any **SMB** is calculated by your loop using (predicted glucose minus TT)/sens, so a small TT makes the resulting insulinReq bigger.
+Un modo per farlo è creare una Condizione di **Automazione** che termini un eventuale EatingSoonTT in corso quando **IOB**>65% * iobTH.
+> Come lavorare con EatingSoonTT Alcuni looper impostano un EatingSoonTT circa un'ora o più prima dell'inizio del pasto (premendo il pulsante TT, oppure in automatico con un target di **glicemia** più basso nel **Profilo** se le fasce orarie dei pasti sono abbastanza fisse), solo per garantire una **glicemia** iniziale bassa e una **IOB** leggermente aumentata. Ma se il **FCL** è sempre in cammino verso il target, questo può servire a poco, e puoi preferire definire un'**Automazione** che imposta un EatingSoonTT quando riconosce l'inizio del pasto (delta della glicemia, o accelerazione = delta > delta medio). In questa fase un **TT** basso è importante, perché ogni **SMB** viene calcolato dal tuo loop con (glicemia prevista meno TT)/sens, quindi un TT piccolo rende maggiore l'insulinReq risultante.
 
-After the first boosted **SMB**s were given, your set iobTH and **Automation** #3 should strike a good balance of limiting the glucose peak, but also not leading to a hypo after the meal.
+Dopo che sono stati dati i primi **SMB** potenziati, la iobTH impostata e l'**Automazione** #3 dovrebbero trovare un buon equilibrio: limitare il picco della glicemia, ma anche non portare a un'ipoglicemia dopo il pasto.
 
-If your breakfast substantially deviates in carb content from your average dinner, you may benefit from defining **Automations** that apply in the respective times of day, and have different **iobTH** (possibly also different deltas, and different **Percentage Profile** set). Both, you with defining your meal spectrum and settings (notably, **iobTH**), and the loop managing the unfolding **BG** curve, must accept certain peak heights for reducing hypo danger towards the end of the **DIAs** from **SMBs**.
+Se la tua colazione ha un contenuto di carboidrati molto diverso dalla tua cena media, può esserti utile definire **Automazioni** valide nelle rispettive fasce orarie, con **iobTH** diverse (e magari anche delta diversi e una diversa **Percentuale profilo**). Sia tu, nel definire il tuo spettro di pasti e le impostazioni (soprattutto **iobTH**), sia il loop, nel gestire l'andamento della curva della **glicemia**, dovete accettare certi picchi per ridurre il pericolo di ipoglicemia verso la fine dei **DIA** degli **SMB**.
 
-### Stagnation at high bg values
+### Stagnazione con glicemia alta
 
-In case, after a “rich” meal, a long-lasting stagnation with **high BG** value is seen, **Automation** #4 (below), “post-meal High”, helps deal with fatty acid resistance: After multi-course meals, large greasy pizza, raclette evening, the glucose curve can form two humps or, very often, an elongated high plateau.
+Se dopo un pasto "ricco" vedi una lunga stagnazione con **glicemia alta**, l'**Automazione** #4 (sotto), "post-meal High", aiuta contro la resistenza da acidi grassi: dopo pasti a più portate, una grande pizza unta o una serata a base di raclette, la curva della glicemia può formare due gobbe o, molto spesso, un lungo altopiano alto.
 
-![Automation #4: glucose above 160 mg/dL and Autosens below 120% starts profile 120% for 15 min](../images/fullClosedLoop05.png)
+![Automazione #4: glicemia sopra 160 mg/dL e Autosens sotto 120% avvia il profilo al 120% per 15 min](../images/fullClosedLoop05.png)
 
 Automazione #4
 
@@ -251,97 +251,97 @@ Automazione #4
 
 Automazione #5
 
-Automation #4, “post-meal High”, is also suitable in hybrid closed loop.
+L'Automazione #4, "post-meal High", è adatta anche nel loop ibrido.
 
-In addition, a termination-Automation #5, “Stop pmH”, is needed, so that the aggressiveness of the insulin administration is reduced, as soon as the glucose value is falling. (However, often the loop will limit more insulin anyways for hypo prevention because predicted glucose runs low already).
+In più serve un'Automazione di chiusura #5, "Stop pmH", che riduce l'aggressività dell'erogazione di insulina non appena la glicemia scende. (Spesso però il loop limita comunque l'insulina per prevenire l'ipoglicemia, perché la glicemia prevista è già bassa).
 
 ## Prevenzione dell'ipoglicemia
 
-The core problem is that the **UAM** **FCL** (without carb inputs) can have **no idea how many g of carbs are still available** for absorption, and might use up that “tail” insulin, without you going into a hypo from it.
+Il problema di fondo è che il **FCL** **UAM** (senza inserimento di carboidrati) **non può sapere quanti g di carboidrati sono ancora da assorbire** e potrebbe consumare quell'insulina della "coda" senza che tu vada in ipoglicemia.
 
-Using boosted **SMBs**, the **FCL** “caught up” with what we formerly did with a meal bolus. But, **at the “tail” end of insulin activity, hypo prevention can become a serious topic**.
+Con **SMB** potenziati, il **FCL** "recupera" quello che prima facevamo con un bolo del pasto. Ma, **verso la "coda" dell'azione dell'insulina, la prevenzione dell'ipoglicemia può diventare un tema serio**.
 
-In preparation for **FCL**, the user must take a closer look at the **time course of iob** for typical meals, and judge **when it becomes too much, and how you can catch that by tuning your Automations**. That is possible because we have several adjusting screws. It can be a challenge to get this right
+Per prepararti al **FCL**, devi guardare più da vicino l'**andamento nel tempo della IOB** con i pasti tipici e valutare **quando diventa eccessiva e come puoi intercettarlo mettendo a punto le tue Automazioni**. Questo è possibile perché abbiamo diverse "viti" di regolazione. Può essere difficile farlo bene
 
-In generale non ha senso continuare a ottimizzare le impostazioni per un solo tipo di pasto. Once you have a good-enough setting e.g. for one kind of lunch you frequently have, test how this works with other kinds, and how you would “compromise”.
+In generale non ha senso continuare a ottimizzare le impostazioni per un solo tipo di pasto. Quando hai una buona impostazione, ad esempio per un tipo di pranzo che fai spesso, prova come funziona con altri tipi di pasto e come puoi trovare un "compromesso".
 
-In order to prevent hypo in post-meal hours 3 – 5, reduce the aggressiveness before too much iob comes together. Approcci specifici:
+Per evitare l'ipoglicemia nelle ore 3 – 5 dopo il pasto, riduci l'aggressività prima che si accumuli troppa IOB. Approcci specifici:
 
-- Become milder and milder with the **ISF** already during the glucose rise, as in Automation examples #1 and #2 given.
-- Define the iob threshold, from which **AAPS** is made significantly more cautious (Automation #3, above). Note this **iob** can be exceeded, by the last **SMB** before it went into effect; and then further by TBRs if the loop sees insulinReq. Carbs getting absorbed will provide a counter-movement towards lower iob.
-- The iob threshold could be differentiated according to meals: By cloning the automations, you could easily differentiate for breakfast, lunch, and dinner time slots (or even for geo-locations, like company cafeteria, or at mother-in-law etc)
-> You could differentiate within these time slots even further by setting different TTs for low carb vs. fast carb, etc., and thus be able to “code for” different meal classes that may occur at this time of day, and call them up with **Automations** specially tuned for them. This is probably not necessary, unless your diet habits do vary a lot.
+- Diventa sempre più moderato con l'**ISF** già durante il rialzo della glicemia, come negli esempi di Automazione #1 e #2.
+- Definisci la soglia di IOB oltre la quale **AAPS** diventa molto più prudente (Automazione #3, sopra). Nota che questa **IOB** può essere superata dall'ultimo **SMB** prima che faccia effetto, e poi ancora dalle TBR se il loop vede un insulinReq. I carboidrati che vengono assorbiti daranno un movimento contrario verso una IOB più bassa.
+- La soglia di IOB si può differenziare in base ai pasti: clonando le automazioni, puoi differenziare facilmente le fasce orarie di colazione, pranzo e cena (o anche per luogo, come la mensa dell'azienda o la casa dei suoceri)
+> Puoi differenziare ancora di più all'interno di queste fasce orarie impostando TT diversi per pasti con pochi carboidrati e pasti con carboidrati rapidi, ecc. Così puoi "codificare" le diverse classi di pasto che possono capitare a quell'ora del giorno e richiamarle con **Automazioni** messe a punto apposta per loro. Probabilmente non è necessario, a meno che le tue abitudini alimentari non cambino molto.
 
-Before a special meal challenge, you can raise your **iob** threshold, or make another change in any of your Automations within under 5 seconds, right on your AAPS phone (**Manage → Automation**).
+Prima di una sfida alimentare particolare puoi alzare la soglia di **IOB** o cambiare un'altra cosa in una qualsiasi delle tue Automazioni in meno di 5 secondi, direttamente sul telefono con AAPS (**Gestisci → Automazione**).
 
-The hypo danger some hours after the meal is essentially a question of whether your meal composition was such, that the **insulin tails from fighting the bulk of carbs** will be **consumed by “extended carbs”** (excessive/delayed carb absorption/protein/fat/fibre).
+Il rischio di ipoglicemia alcune ore dopo il pasto dipende in sostanza da questo: la composizione del pasto era tale che le **code di insulina usate contro la maggior parte dei carboidrati** verranno **consumate dai "carboidrati estesi"** (assorbimento eccessivo o ritardato dei carboidrati, proteine, grassi, fibre)?
 
-Over time you will learn patterns, tune your Automations – maybe even adjust your eating habits a bit, e.g. just enjoy the occasional late little(!) snack that may help maintain a good **balance of insulin activity and carb absorption** for the **entire** meal (digestion, absorption) time, and thus make life for your loop (and for yourself) easier.
+Con il tempo imparerai gli schemi e metterai a punto le tue Automazioni. Magari cambierai anche un po' le tue abitudini alimentari, ad esempio concedendoti ogni tanto un piccolo(!) spuntino tardivo, che può aiutare a mantenere un buon **equilibrio tra azione dell'insulina e assorbimento dei carboidrati** per **tutto** il tempo del pasto (digestione, assorbimento). Così rendi la vita più facile al loop (e a te stesso).
 
 ### Ordine delle Automazioni programmate
 
-Problems can arise with overlapping definitions in **Automations**. Example: The problem is that delta >8 is also delta >5, i.e. there may be two competing **Automations** What does the loop do then? It always decides according to the sequence in which your **Automations** appear in **Manage → Automation**.  Example: The delta > +8 rule must come first (and launch the strongest boost if all conditions apply); then comes the check for delta >5 (and a milder response). If done the other way round, the delta>8 rule would never come into effect because the delta>5 already applies, case closed.
+Possono nascere problemi da definizioni sovrapposte nelle **Automazioni**. Esempio: il problema è che delta >8 è anche delta >5, cioè possono esserci due **Automazioni** in conflitto. Cosa fa allora il loop? Decide sempre in base alla sequenza in cui le tue **Automazioni** compaiono in **Gestisci → Automazione**.  Esempio: la regola delta > +8 deve venire per prima (e avviare la spinta più forte se tutte le condizioni sono vere); poi viene il controllo di delta >5 (e una risposta più leggera). Se fai il contrario, la regola delta>8 non entrerebbe mai in funzione, perché delta>5 è già vera e la questione è chiusa.
 > Consiglio per le Automazioni: cambiare l'ordine è molto facile. In **Gestisci → Automazione**, tieni premuta la maniglia **=** a destra di una regola e trascinala in un'altra posizione.
 
-Also it is very easy and quick to adjust any conditions or actions at any time, within seconds, just on your AAPS smartphone; for instance if you head into a very special eating event. (But don’t forget to set it back to normal on/for the next day).
+Inoltre è molto facile e veloce cambiare qualsiasi condizione o azione in qualsiasi momento, in pochi secondi, direttamente sul telefono con AAPS; ad esempio se ti aspetta un pasto fuori dall'ordinario. (Ma non dimenticare di rimetterlo normale per/il giorno dopo).
 
 (full-closed-loop-troubleshooting)=
 
-## Troubleshooting
+## Risoluzione problemi
 
-### How to get back into Hybrid Closed Loop
+### Come tornare al loop ibrido
 
-You can untick the checkboxes of the **Automations** related to your **FCL**, and go back to bolusing for meals and make carb inputs again. If you had removed the **Insulin** or **Calculator** buttons from your main screen, add them back in the [QuickLaunch toolbar](#quicklaunch) configuration (they always remain available under **Treatments** in the bottom navigation). Be aware that now it is again up to you to bolus for meals.
+Puoi togliere la spunta alle caselle delle **Automazioni** legate al tuo **FCL**, tornare a fare il bolo per i pasti e inserire di nuovo i carboidrati. Se avevi rimosso i pulsanti **Insulina** o **Calcolatore** dalla schermata principale, rimettili nella configurazione della [barra QuickLaunch](#quicklaunch) (restano sempre disponibili sotto **Trattamenti** nella navigazione in basso). Ricorda che ora sei di nuovo tu a dover fare il bolo per i pasti.
 
-It may be wise to do **FCL** only for meals (time slots) where **Automations** are fully defined and clicked on, and un-click only those for the other meal times when you like to do **HCL** (or have none defined yet, in your transition period).
+Può essere saggio usare il **FCL** solo per i pasti (fasce orarie) in cui le **Automazioni** sono definite del tutto e attivate, e togliere la spunta solo a quelle degli altri pasti in cui preferisci fare **HCL** (o per cui non ne hai ancora definite, nel tuo periodo di transizione).
 
-For instance, it is perfectly possible, without any extra steps after **Automations** for dinner time slots are defined, to do **FCL** only for dinners, while breakfast and lunch are done in a **HCL** as you are used to.
+Ad esempio, una volta definite le **Automazioni** per le fasce orarie della cena, è perfettamente possibile, senza altri passaggi, usare il **FCL** solo per la cena, mentre colazione e pranzo restano in **HCL** come sei abituato.
 
 
 
-### Are the pre-conditions for FCL still given?
+### Le precondizioni per il FCL ci sono ancora?
 
 - Il **Profilo** di base è ancora corretto?
 - La qualità del **CGM** è peggiorata?
-- Refer to pre-requisites (above).
+- Rivedi i prerequisiti (sopra).
 
 ### La glicemia sale troppo
 
-- Meals are not recognized asap
-    - Check regarding Bluetooth (in)stability
+- I pasti non vengono riconosciuti in fretta
+    - Controlla la (in)stabilità del Bluetooth
     - Controlla se puoi impostare delta più piccoli per attivare il primo **SMB**
-    - Experiment with an aperitif, soup a couple of minutes before meal start
+    - Prova con un aperitivo o una zuppa un paio di minuti prima dell'inizio del pasto
 - Gli SMB sono troppo deboli
     - Controlla l'ordine delle **Automazioni** (ad es.: delta grande prima del delta piccolo)
-    - Check (real-time) in the **APS** plugin screen whether hourly profile basal and set minutes (max 120) limit allowed SMB size
-    - Check (real-time) in the **APS** plugin screen whether %profile must  be set bigger
-- If all your settings are at the limit, you may have to live with the temporary high, or adjust your diet.
-> If you are ready to test a dev build, [Auto ISF](#Open-APS-features-auto-isf) also allows further expanded SMB sizes. Some users also resort to using a small pre-bolus in their “FCL”. However, this interferes with how glucose curve and hence detection of rises and triggered **SMBs** behave, and is therefore not easy to implement with convincing overall benefit.
-- An important observation by pilot users was, that how your glucose and iob curves approach meal start matters a lot regarding how you peak from carbs: Going down (e.g. towards a set EatingSoonTT), building some iob, and curving already towards strong positive acceleration seems very helpful to keep peaks low.
+    - Controlla (in tempo reale) nella schermata del plugin **APS** se la basale oraria del profilo e il limite di minuti impostato (max 120) limitano la dimensione consentita degli SMB
+    - Controlla (in tempo reale) nella schermata del plugin **APS** se il %profilo deve essere impostato più alto
+- Se tutte le tue impostazioni sono al limite, forse dovrai accettare l'iperglicemia temporanea oppure cambiare l'alimentazione.
+> Se sei pronto a provare una build dev, [Auto ISF](#Open-APS-features-auto-isf) permette anche dimensioni degli SMB ancora più ampie. Alcuni utenti usano anche un piccolo pre-bolo nel loro "FCL". Questo però interferisce con l'andamento della curva della glicemia e quindi con il riconoscimento dei rialzi e degli **SMB** attivati, e perciò non è facile da applicare con un vantaggio complessivo convincente.
+- Un'osservazione importante degli utenti pilota è che il modo in cui le curve di glicemia e IOB arrivano all'inizio del pasto conta molto per il picco dei carboidrati: Scendere (ad es. verso un EatingSoonTT impostato), accumulare un po' di IOB e curvare già verso una forte accelerazione positiva sembra molto utile per tenere bassi i picchi.
 
 ### La glicemia scende troppo
 
 - I pasti vengono riconosciuti per errore
     - Controlla se puoi impostare delta più grandi per attivare il primo **SMB**
-    - Click “User action” in the related Automation, so in the future you can ad hoc decide to block execution of the Automation if not meal-related
-    - To prevent snacks from triggering **SMBs** as for a meal, set a TT>100 when snacking (as you would do in sports and for anti-hypo snacks, anyways)
-- SMBs deliver overall too much insulin
-    - Check (real-time) in the **APS** plugin screen whether **SMB max range extension** must be set smaller
-    - Check (real-time) in the **APS** plugin screen whether **Percentage Profile** must  be set smaller
-    - SMB delivery ratio probably can be set smaller. Note in this case, it works across the board for all **SMBs** (all time slots),
-- Problems with insulin “tail” after meals
-    - You may need to take a snack (seeing hypo prediction) or glucose tablets (if already in hypo zone). But note that the carbs required the loop might tell you at some point are very likely exaggerated as the loop has absolutely zero info on your carb intake (while you may be able to guess how much more, incl. from fats and proteins) is still waiting to be absorbed.
-    - A valuable information would be whether the problem originates mostly in the bg rise phase already. Then setting a lower iobTH might be an easy remedy.
-    - If the need for additional carbs happens frequently, note down how many grams were needed (not counting what you eventually took too much and required extra insulin again).  Then use your profile IC value to estimate how much insulin less the **SMB** should have delivered, and go with this info into your tuning (regarding the **Percentage Profile** in **Automations**, or maybe also your set iobTH). Questo può riguardare gli **SMB** dati quando la glicemia era alta, o anche gli **SMB** dati durante la salita della **BG**.
-    - It could well be that you simply have to accept higher **BG** peaks for not going low. Oppure cambia dieta, con meno carboidrati e più proteine e grassi.
+    - Spunta "Azione utente" nell'Automazione relativa, così in futuro potrai decidere al momento di bloccare l'esecuzione dell'Automazione se non è legata a un pasto
+    - Per evitare che gli spuntini attivino gli **SMB** come per un pasto, imposta un TT>100 quando fai uno spuntino (come faresti comunque per lo sport e per gli spuntini anti-ipoglicemia)
+- Gli SMB erogano troppa insulina in totale
+    - Controlla (in tempo reale) nella schermata del plugin **APS** se l'**Estensione range SMB massima** deve essere impostata più piccola
+    - Controlla (in tempo reale) nella schermata del plugin **APS** se la **Percentuale profilo** deve essere impostata più piccola
+    - Probabilmente puoi impostare più basso il rapporto di erogazione SMB. Nota che in questo caso funziona su tutti gli **SMB** (tutte le fasce orarie),
+- Problemi con la "coda" di insulina dopo i pasti
+    - Potresti dover mangiare uno spuntino (se vedi una previsione di ipoglicemia) o prendere zucchero in compresse (se sei già in ipoglicemia). Ma tieni presente che i carboidrati richiesti che il loop ti può indicare a un certo punto sono molto probabilmente esagerati, perché il loop non sa assolutamente nulla dei carboidrati che hai mangiato (mentre tu puoi stimare quanti ne restano ancora da assorbire, anche da grassi e proteine).
+    - Sarebbe un'informazione preziosa sapere se il problema nasce già soprattutto nella fase di rialzo della glicemia. Allora impostare una iobTH più bassa può essere un rimedio facile.
+    - Se il bisogno di carboidrati extra si presenta spesso, annota quanti grammi sono serviti (senza contare quelli presi in eccesso, che hanno richiesto di nuovo altra insulina).  Poi usa il valore IC del tuo profilo per stimare quanta insulina in meno avrebbe dovuto erogare l'**SMB** e porta questa informazione nella tua messa a punto (riguardo alla **Percentuale profilo** nelle **Automazioni**, o magari anche alla iobTH impostata). Questo può riguardare gli **SMB** dati quando la glicemia era alta, o anche gli **SMB** dati durante la salita della **BG**.
+    - Può darsi benissimo che tu debba semplicemente accettare picchi di **glicemia** più alti per non andare in ipoglicemia. Oppure cambia dieta, con meno carboidrati e più proteine e grassi.
 
 
 ### Altre informazioni
 
-Make sure you stay in touch with other **FCL** users.
+Resta in contatto con gli altri utenti **FCL**.
 
-Discussion Full Closed Loop using Automations:
+Discussione sul Full Closed Loop con le Automazioni:
 
 - Inglese:   [Canale Discord](https://discord.gg/ChXj8BaKwA)
 
-- German:  [German Looper Community](https://de.loopercommunity.org/t/ueber-die-kategorie-full-loop/10107)
+- Tedesco:  [Comunità tedesca dei looper](https://de.loopercommunity.org/t/ueber-die-kategorie-full-loop/10107)

@@ -6,7 +6,7 @@ Så lägger du till frågor i FAQ: Följ de här [instruktionerna](../Supporting
 
 ### Kan jag bara ladda ned installationsfilen för AAPS?
 
-No. Det finns ingen apk-fil för AAPS att ladda ned. Du måste [bygga](../SettingUpAaps/BuildingAaps.md) den själv. Här är skälet:
+Nej. Det finns ingen apk-fil för AAPS att ladda ned. Du måste [bygga](../SettingUpAaps/BuildingAaps.md) den själv. Här är skälet:
 
 AAPS används för att styra din pump och ge insulin. Enligt nuvarande regler i Europa är alla system i klass IIa eller IIb medicintekniska produkter som kräver godkännande (en CE-märkning), och det kräver olika studier och godkännanden. Det är olagligt att distribuera en medicinteknisk produkt som inte är godkänd. Liknande regler finns i andra delar av världen.
 
@@ -74,7 +74,7 @@ Du måste ha samma nödutrustning med dig som alla andra med typ 1-diabetes som 
   * den aktuella [apk-filen](../SettingUpAaps/BuildingAaps.md) för AAPS och för andra appar som du använder (t.ex. xDrip, Juggluco, BYODA).
   * din keystore-fil (från när du byggde apk-filen) och dess lösenord,
   * dina senaste exporterade inställningsfiler från AAPS och dina andra appar,
-  * ditt huvudlösenord för **AAPS**: utan det kan du inte importera inställningsfilen. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * ditt huvudlösenord för **AAPS**: utan det kan du inte importera inställningsfilen. Om du har glömt det, se [Hur återställer jag huvudlösenordet?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -294,7 +294,7 @@ Om du har glömt ditt huvudlösenord kan du återställa det till pumpens serien
 1. Skapa en tom fil med namnet `PasswordReset` (ingen filändelse) i undermappen `extra` i din AAPS-katalog (oftast `AAPS/extra`).
 2. Starta om **AAPS**. Pumpen måste vara ansluten: **AAPS** visar ”Väntar på pump…” och måste läsa pumpens serienummer inom 30 sekunder.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  För att starta om, avsluta **AAPS** via **menyn** (☰) > **Avsluta** och öppna appen igen. **AAPS** letar bara efter filen när appen startar från början. Det räcker inte att stänga skärmen eller svepa bort appen, eftersom **AAPS** fortsätter att köra i bakgrunden. Om ”Väntar på pump…” inte visas, använd **Force stop** (tvinga avslutning) i Androids **App info** (appinformation) för **AAPS**, eller starta om telefonen. Det fungerar också att installera din nuvarande apk för **AAPS** igen ovanpå den installerade appen: dina inställningar behålls.
 
 3. **AAPS** visar ”Lösenord sparat!”: ditt huvudlösenord är nu **pumpens serienummer**. Filen `PasswordReset` raderas automatiskt.
 

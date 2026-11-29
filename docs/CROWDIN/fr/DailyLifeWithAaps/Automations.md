@@ -19,7 +19,7 @@ Les règles d'Automatisation se créent et se modifient dans l'écran **Automati
 
 - Une ou plusieurs actions à exécuter.
 
-    Such as an alarm or setting a profile percentage or exporting the AAPS settings on Pod change.
+    Par exemple une alarme, le réglage d'un pourcentage de profil ou l'export des paramètres d'AAPS lors d'un changement de pod.
 
 
 Il existe beaucoup d'options d'Automatisation. Nous conseillons aux utilisateurs de les étudier dans l'application AAPS, dans la section Automatisation. Vous pouvez aussi chercher des exemples d'Automatisations d'autres utilisateurs dans les groupes d'utilisateurs AAPS sur [**Facebook**](https://www.facebook.com/groups/AndroidAPSUsers) et [**Discord**](https://discord.gg/4fQUWHZ4Mw).
@@ -38,11 +38,11 @@ L'exemple ci-dessous montre comment une **Automatisation** peut diminuer le nomb
 
 Un utilisateur fait du sport chaque matin à 6 h : il doit penser à régler manuellement une « Cible Temp Activité » dans AAPS à 5 h, avant le sport.
 
-![Manual actions without automation](../images/Automations/automation_concept_manual.png)
+![Actions manuelles sans automatisation](../images/Automations/automation_concept_manual.png)
 
 L'utilisateur a créé une **Automatisation** qui déclenche à 5 h une « Cible Temp Activité », pour que sa **glycémie** et son **IA** soient optimales avant son sport de 6 h :
 
-![Actions done by an automation](../images/Automations/automation_concept_automated.png)
+![Actions faites par une automatisation](../images/Automations/automation_concept_automated.png)
 
 ## Considérations importantes avant de commencer avec les Automatisations
 
@@ -91,12 +91,12 @@ Pour créer une **Automatisation**, appuyez sur le bouton **+** de l'écran Auto
 
 Pour désactiver une règle d'**Automatisation**, décochez la case à gauche du nom de l'**Automatisation**. L'exemple ci-dessous montre une **Automatisation** activée (« cochée ») ou désactivée (« décochée ») :
 
-![Automation rules switched on and off](../images/Automations/automation_rule_activated_deactivated.png)
+![Règles d'automatisation activées et désactivées](../images/Automations/automation_rule_activated_deactivated.png)
 
 
 Quand vous créez une **Automatisation**, vous pouvez d'abord la tester en choisissant l'option « notification » dans « Actions ». Ainsi, **AAPS** affiche d'abord une notification au lieu d'exécuter vraiment une action. Quand vous êtes sûr que la notification se déclenche au bon moment et dans les bonnes conditions, vous pouvez modifier la règle d'**Automatisation** et remplacer la « Notification » par une « Action ».
 
-![Alert actions](../images/Automations/automation_alert_actions.png)
+![Actions d'alerte](../images/Automations/automation_alert_actions.png)
 
 ```{admonition} Important note
 :class: note
@@ -115,7 +115,7 @@ Les **Automatisations** ont des limites de sécurité :
 
 * Une **Cible Temp** réglée par une **Automatisation** doit être entre 72 et 180 mg/dl (ou 4 et 10 mmol/l).
 * Le **Pourcentage du profil** doit être entre 50 % et 130 %.
-* There is a 5 minute time limit between executions of **Automation** (and first execution).
+* Il y a un délai minimum de 5 minutes entre deux exécutions d'une **Automatisation** (et avant la première exécution).
 
 ## Bonne utilisation des valeurs négatives
 
@@ -127,11 +127,11 @@ Soyez prudent quand vous choisissez une valeur négative dans une **Automatisati
 
 Soyez prudent quand vous choisissez une « valeur négative » dans une « Condition » comme « inférieur à » dans les **Automatisations**. Par exemple :
 
-![Comparison operators](../images/Automations/automation_comparison_operators.png)
+![Opérateurs de comparaison](../images/Automations/automation_comparison_operators.png)
 
-**Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
+**Exemple 1 :** créer une condition **« est inférieur à »** « -0,1 mmol/l » (ou « -2 mg/dl ») va :
 
-Déclenche une **Automatisation** pour tout nombre **strictement inférieur** à -0,1 (-2). Cela comprend des nombres comme -0,2, -0,3, -0,4 (-4, -6, -8), etc. Attention : -0,1 (-2) lui-même **n'est pas** compris dans cette condition. (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
+Déclenche une **Automatisation** pour tout nombre **strictement inférieur** à -0,1 (-2). Cela comprend des nombres comme -0,2, -0,3, -0,4 (-4, -6, -8), etc. Attention : -0,1 (-2) lui-même **n'est pas** compris dans cette condition. (La condition « est inférieur ou égal à -0,1 mmol/l (-2 mg/dl) » _inclurait_ -0,1 mmol/l ou -2 mg/dl).
 
 **Exemple 2 :** créer une condition « est supérieur à » -0,1 mmol/l (-2 mg/dl) va :
 
@@ -222,15 +222,15 @@ aucun
 * Le **Profil** doit être entre 50 % et 130 %
 * fonctionne seulement si le pourcentage précédent est de 100 %
 
-**Actions:** **Change smoothing** (in the **Loop & insulin** group)
+**Actions :** **Changer le lissage** (dans le groupe **Boucle & insuline**)
 
 **Options :**
 
-* choisissez la [méthode de lissage](../CompatibleCgms/SmoothingBloodGlucoseData.md) à activer. The list is the same as under **Configuration** > **Smoothing**, and the action does exactly what a change there does: the new method is saved, synced to paired clients, and the BG data is smoothed again right away.
+* choisissez la [méthode de lissage](../CompatibleCgms/SmoothingBloodGlucoseData.md) à activer. La liste est la même que dans **Configuration** > **Lissage**, et l'action fait exactement la même chose qu'un changement à cet endroit : la nouvelle méthode est enregistrée, synchronisée avec les clients associés, et les données de glycémie sont lissées de nouveau tout de suite.
 * s'exécute seulement si cette méthode de lissage n'est pas déjà active. **AAPS** ajoute automatiquement à la règle la ligne « **Conditions préalables : Lissage … n'est pas actif** ». Une fois le lissage choisi actif, la règle est ignorée sans message.
-* Example: a new sensor is often noisy during its first day. Two rules with the **Sensor age** trigger give stronger filtering while the sensor settles, and lag-free smoothing after that:
-  * **Sensor age** less than 24 h: **Change smoothing** to **Unscented Kalman Filter**
-  * **Sensor age** more than 24 h: **Change smoothing** to **Average smoothing**
+* Exemple : un nouveau capteur est souvent instable (bruité) pendant son premier jour. Deux règles avec le déclencheur **Âge capteur** donnent un filtrage plus fort pendant que le capteur se stabilise, puis un lissage sans retard ensuite :
+  * **Âge capteur** inférieur à 24 h : **Changer le lissage** en **Filtre de Kalman Unscented**
+  * **Âge capteur** supérieur à 24 h : **Changer le lissage** en **Lissage moyen**
 
 **Actions :** **Remarque** (dans le groupe **Alertes** de la liste)
 
@@ -242,7 +242,7 @@ aucun
 
 ![Les événements de l'action Remarque](../images/Automations/automation_action_careportal_events.png) ![L'action Remarque réglée sur Changement de site](../images/Automations/automation_action_careportal_site_change.png)
 
-**Actions:** **Send SMS to all numbers** (in the **Alerts** group)
+**Actions :** **Envoyer SMS à tous les numéros** (dans le groupe **Alertes**)
 
 **Options :**
 
@@ -260,7 +260,7 @@ aucun
 
 * choisissez **ACTIVÉ** ou **DÉSACTIVÉ**. Cela change le paramètre **Activer SMB** d'OpenAPS SMB, exactement comme si vous l'aviez changé dans les **Paramètres**, et le changement reste jusqu'à ce que vous ou une autre règle le changiez à nouveau.
 
-**Actions:** **Run Autotune** (in the **Loop & insulin** group)
+**Actions :** **Lancer Autotune** (dans le groupe **Boucle & insuline**)
 
 **Options :**
 
@@ -270,7 +270,7 @@ aucun
 
 **Options :**
 
-* aucun. While the conditions of a rule with this action are true, **AAPS** does not check the rules below it in the list. As soon as its conditions are false again, the rules below are checked as usual. Ajoutez-la à une règle qui doit être prioritaire sur les règles situées en dessous (voir [l'ordre des Automatisations](#Automations-the-order-of-the-automations-in-the-list-matters)).
+* aucun. Tant que les conditions d'une règle avec cette action sont vraies, **AAPS** ne vérifie pas les règles situées en dessous dans la liste. Dès que ses conditions sont de nouveau fausses, les règles en dessous sont vérifiées comme d'habitude. Ajoutez-la à une règle qui doit être prioritaire sur les règles situées en dessous (voir [l'ordre des Automatisations](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
 **Actions :** **Exécuter le scénario**, **Activer le scénario**, **Désactiver le scénario** (dans le groupe **Scénarii**)
 
@@ -280,18 +280,18 @@ aucun
 
 Une fois l'« Action » ajoutée, vous devez remplacer les valeurs par défaut par les valeurs voulues : touchez les valeurs par défaut et ajustez-les.
 
-![Temp target action values](../images/Automations/automation_action_temp_target_values.png)
+![Valeurs de l'action cible temporaire](../images/Automations/automation_action_temp_target_values.png)
 
 (Automations-the-order-of-the-automations-in-the-list-matters)=
 ## L'ordre des **Automatisations** dans la liste est important
- **AAPS** exécute les règles dans leur ordre de priorité, en commençant par le haut de la liste des **Automatisations**. For example, if the ‘Low’ **Automation** is the most important **Automation**, above all other rules, then this **Automation** should appear at the top of the user’s **Automation** list as demonstrated below:
+ **AAPS** exécute les règles dans leur ordre de priorité, en commençant par le haut de la liste des **Automatisations**. Par exemple, si l'**Automatisation** « Basse » est l'**Automatisation** la plus importante, avant toutes les autres règles, cette **Automatisation** doit apparaître en haut de la liste des **Automatisations** de l'utilisateur, comme ci-dessous :
 
 
-![List of automation rules](../images/Automations/automation_rule_list.png)
+![Liste des règles d'automatisation](../images/Automations/automation_rule_list.png)
 
-Pour changer la priorité des règles d'**Automatisation**, maintenez le doigt sur la poignée **=** à droite de la règle. Reorder the **Automations** by moving the rules up or down.
+Pour changer la priorité des règles d'**Automatisation**, maintenez le doigt sur la poignée **=** à droite de la règle. Réordonnez les **Automatisations** en déplaçant les règles vers le haut ou vers le bas.
 
-![Reorder automation rules](../images/Automations/automation_rule_reorder.png)
+![Réordonner les règles d'automatisation](../images/Automations/automation_rule_reorder.png)
 
 ## Comment supprimer des règles d'Automatisation
 
@@ -301,18 +301,18 @@ Pour supprimer une règle d'**Automatisation**, touchez l'icône de la corbeille
 
 ## Exemples d'Automatisations
 
-Voici des exemples d'**Automatisations**. Further discussion on **Automations** and how users have individualised their **Automation** can be found in Facebook discussions groups or on Discord. Ne copiez pas les exemples ci-dessous sans bien comprendre comment l'**Automatisation** va fonctionner.
+Voici des exemples d'**Automatisations**. Vous trouverez d'autres discussions sur les **Automatisations** et sur la façon dont les utilisateurs ont personnalisé leurs **Automatisations** dans les groupes de discussion Facebook ou sur Discord. Ne copiez pas les exemples ci-dessous sans bien comprendre comment l'**Automatisation** va fonctionner.
 
 (automations-low-glucose-temp-target)=
 ### Cible temp. Glycémie basse
 
-This **Automation** triggers an automatic **Temp Target** when **BG** falls below a certain threshold — here, when glucose is less than 70 mg/dL, a target of 110 mg/dL is started for 30 minutes:
+Cette **Automatisation** démarre automatiquement une **Cible Temp** quand la **glycémie** descend sous un certain seuil : ici, quand la glycémie est inférieure à 70 mg/dl, une cible de 110 mg/dl est démarrée pour 30 minutes :
 
-![Example: low glucose rule](../images/Automations/automation_example_low_glucose_rule.png)
+![Exemple : règle glycémie basse](../images/Automations/automation_example_low_glucose_rule.png)
 
 ### Cible Temp à l'heure du déjeuner (avec « Localisation »)
 
-![Example: lunch rule](../images/Automations/automation_example_lunch_rule.png)
+![Exemple : règle déjeuner](../images/Automations/automation_example_lunch_rule.png)
 
 Cette **Automatisation** a été créée pour un utilisateur qui déjeune au travail à peu près à la même heure chaque jour de semaine. Elle se déclenche seulement si l'utilisateur se trouve dans une « localisation » définie.  Donc, si l'utilisateur n'est pas au travail un jour, cette **Automatisation** ne s'active pas.
 
@@ -320,7 +320,7 @@ Cette **Automatisation** règle une **Cible Temp** basse (Repas imminent) à 13:
 
 Le « Déclencheur » localisation a un nom, une position (appuyez sur **Choisir depuis la carte** ou utilisez votre position actuelle) et un rayon en mètres. Il se déclenche quand vous êtes dans la zone (ou en dehors) :
 
-![Example: lunch rule with location condition](../images/Automations/automation_example_lunch_location_condition.png)
+![Exemple : règle déjeuner avec une condition de localisation](../images/Automations/automation_example_lunch_location_condition.png)
 
 Grâce à la liaison « Et », l'**Automatisation** s'exécute seulement pendant l'« heure choisie » et si l'utilisateur est à la localisation choisie.
 
@@ -330,11 +330,11 @@ L'**Automatisation** ne se déclenche pas à un autre moment à cet endroit, ni 
 
 Un SSID WiFi est une bonne option pour déclencher une **Automatisation** quand vous êtes à portée d'un réseau WiFi précis (comparé au GPS) : il est assez précis, utilise moins de batterie et fonctionne dans les lieux fermés où le GPS et les autres services de localisation ne sont pas toujours disponibles.
 
-Here is another example of setting up a **Temp Target** for work days only before breakfast (1).
+Voici un autre exemple de réglage d'une **Cible Temp** seulement les jours de travail, avant le petit-déjeuner (1).
 
 
-The **Automation** will trigger at 05:30am only on Monday-Friday (2)  
-and while being connected to a home Wi-Fi network (3).
+L'**Automatisation** se déclenchera à 05h30 seulement du lundi au vendredi (2)  
+et quand le téléphone est connecté à un réseau Wi-Fi à la maison (3).
 
 
 Elle règle alors une **Cible Temp** de 75 mg/dl pendant 30 minutes (4). Un des avantages d'ajouter la localisation est que la règle ne se déclenche pas, par exemple, si l'utilisateur est en vacances.
@@ -350,7 +350,7 @@ Voici la capture d'écran qui détaille les déclencheurs de l'**Automatisation*
 1) Sous le « ET » principal (les deux conditions doivent être remplies pour déclencher) 1) Période répétitive = L,M,M,J,V à 5:30  
 1) SSID WiFi = My_Home_WiFi_Name
 
-![Example: WiFi condition](../images/Automations/automation_example_wifi_condition.png)
+![Exemple : condition Wi-Fi](../images/Automations/automation_example_wifi_condition.png)
 
 (automating-preference-settings-export)=
 
@@ -395,7 +395,7 @@ Dans l'exemple ci-dessous, la règle **Cible temp. Glycémie basse** (1) (voir [
 
 Vérifiez que la case à gauche du nom de l'**Automatisation** est « cochée » pour que la règle soit active :
 
-![Automation rules switched on and off](../images/Automations/automation_rule_activated_deactivated.png)
+![Règles d'automatisation activées et désactivées](../images/Automations/automation_rule_activated_deactivated.png)
 
 * Problème : __Mes automatisations sont déclenchées dans le mauvais ordre.__
 

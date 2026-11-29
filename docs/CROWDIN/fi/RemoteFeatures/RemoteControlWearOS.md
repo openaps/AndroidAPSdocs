@@ -1,21 +1,21 @@
-# Operation of AAPS via your Wear OS smartwatch
+# AAPS:n käyttö Wear OS -älykellolla
 
 (Watchfaces-aaps-watchfaces)=
 
-## AAPS Watchfaces
+## AAPS-kellotaulut
 
 ```{warning}
-The classic **AAPS** watchfaces run on Wear OS 5 and older only, and Wear OS 5 already limits them. **Wear OS 6:ssa ja uudemmissa** kellosovellus asentaa niiden sijaan yhden kellotaulun Googlen Watch Face Format -muodossa: mukautetun kellotaulusi kuvana tai **Komplikaatiokellotaulu** -kellotaulun. See [Wear OS watch face changes](#wearos-watchface-changes) for what breaks on each Wear OS version, and [the watchface AAPS installs](#wearos-aaps-v4-watchface) for Wear OS 6.
+Perinteiset **AAPS**-kellotaulut toimivat vain Wear OS 5:ssä ja sitä vanhemmissa, ja Wear OS 5 rajoittaa niitä jo. **Wear OS 6:ssa ja uudemmissa** kellosovellus asentaa niiden sijaan yhden kellotaulun Googlen Watch Face Format -muodossa: mukautetun kellotaulusi kuvana tai **Komplikaatiokellotaulu** -kellotaulun. Katso kohdasta [Wear OS -kellotaulujen muutokset](#wearos-watchface-changes), mikä lakkaa toimimasta missäkin Wear OS -versiossa, ja Wear OS 6:n osalta kohta [AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface).
 ```
 
-On Wear OS 5 and older, several classic watchfaces are built into the **AAPS** watch app. They show the glucose value with delta, IOB, the active basal rate and a graph of the readings. Two taps work on them:
+Wear OS 5:ssä ja sitä vanhemmissa **AAPS**-kellosovellukseen on sisäänrakennettu useita perinteisiä kellotauluja. Niissä näkyvät glukoosiarvo ja muutos (delta), IOB, voimassa oleva basaalitaso ja lukemien kuvaaja. Niissä toimii kaksi napautusta:
 
-* Double-tap the glucose value to open the **AAPS** main menu
-* Double-tap the graph to change its time range
+* Kaksoisnapauta glukoosiarvoa avataksesi **AAPS**-päävalikon
+* Kaksoisnapauta kuvaajaa vaihtaaksesi sen aikavälin
 
 Kaikissa Wear OS -versioissa tällä sivulla kuvatut [komplikaatiot](#Watchfaces-complications) ja [ruudut](#WearOsSmartwatch-wear-os-tiles) toimivat minkä tahansa kellotaulun kanssa, jossa niille on tilaa.
 
-## Configuration
+## Määritykset
 
 Ota **Wear** käyttöön kohdassa [**Kokoonpano** > **Viestintä**](#Config-Builder-wear).
 
@@ -23,27 +23,27 @@ Jos haluat antaa boluksen tai tehdä muita toimintoja kellosta, ota käyttöön 
 
 Kun valitset **Wear**-kortilta **Avaa lisäosa**, avautuu Wear-näkymä:
 
-![Wear plugin screen](../images/screens/wear_plugin.png)
+![Wear-lisäosan näkymä](../images/screens/wear_plugin.png)
 
-Ylimmällä rivillä näkyy yhdistetyn kellon nimi tai **(Kelloa ei ole yhdistetty)**. From this screen you can
+Ylimmällä rivillä näkyy yhdistetyn kellon nimi tai **(Kelloa ei ole yhdistetty)**. Tässä näkymässä voit
 
-* Resend all data. Might be helpful if watch was not connected for some time, and you want to push the information to the watch.
-* Open settings on your watch directly from your phone.
-* valita, minkä kellotaulun **AAPS** asentaa kelloon (**Kelloon asennettu kellotaulu**: mukautettu kellotaulusi tai komplikaatiokellotaulu). This card is only shown while a **Wear OS 6** or newer watch is connected. See [the watchface AAPS installs](#wearos-aaps-v4-watchface).
-* hallita kohtaa **Mukautettu kellotaulu** (kortti näkyy, kun kello on yhdistetty): **Lataa kellotaulu** lähettää mukautetun kellotaulun kelloon, **Kellotaulun tiedot** näyttää ladatun kellotaulun tiedot ja sen sisältämät kentät, **Lisää kellotauluja** avaa selaimessa [vaihtosivuston](../ExchangeSiteCustomWatchfaces/index.md), ja **Vie pohja** tallentaa mallin, jota voit muokata. A preview of the loaded watchface is shown below the buttons. See [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface).
+* Lähetä kaikki tiedot uudelleen. Voi olla hyödyllinen, jos kello ei ole ollut yhteydessä vähään aikaan ja haluat lähettää tiedot kelloon.
+* Avaa kellon asetukset suoraan puhelimesta.
+* valita, minkä kellotaulun **AAPS** asentaa kelloon (**Kelloon asennettu kellotaulu**: mukautettu kellotaulusi tai komplikaatiokellotaulu). Tämä kortti näkyy vain, kun yhdistettynä on **Wear OS 6** -kello tai uudempi. Katso [AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface).
+* hallita kohtaa **Mukautettu kellotaulu** (kortti näkyy, kun kello on yhdistetty): **Lataa kellotaulu** lähettää mukautetun kellotaulun kelloon, **Kellotaulun tiedot** näyttää ladatun kellotaulun tiedot ja sen sisältämät kentät, **Lisää kellotauluja** avaa selaimessa [vaihtosivuston](../ExchangeSiteCustomWatchfaces/index.md), ja **Vie pohja** tallentaa mallin, jota voit muokata. Ladatun kellotaulun esikatselu näkyy painikkeiden alla. Katso [AAPS-kellotauluun vaihtaminen](#WearOS_changing-to-AAPS-watchface).
 
-Ensure notifications from AAPS are not blocked on the watch. Confirmation of an action (e.g. bolus, tempt target) comes via a notification which you will need to swipe and tick.
+Varmista, että AAPS:n ilmoituksia ei ole estetty kellossa. Toiminnon (esim. bolus, tilapäinen tavoite) vahvistus tulee ilmoituksena, jota sinun on pyyhkäistävä ja jonka valintamerkkiä sinun on napautettava.
 
-## Accessing main menu of AAPS
+## AAPS:n päävalikon avaaminen
 
-![AAPS main menu on the watch](../images/wearos/main_menu.png)
+![AAPS-päävalikko kellossa](../images/wearos/main_menu.png)
 
-To open the main menu of **AAPS**, use one of these:
+Avaa **AAPS**:n päävalikko jollakin näistä tavoista:
 
-* open **AAPS** from the watch's app list
+* avaa **AAPS** kellon sovellusluettelosta
 * napauta **AAPS**-komplikaatiota, joka avaa valikon, katso [Komplikaatioihin liittyvät asetukset](#WearOsSmartwatch-complication-settings)
 * napauta **VS-kuvaaja** -ruutua, jonka **Napautustoiminto** -asetuksena on **Päävalikko**, katso [Ruutujen asetukset](#WearOsSmartwatch-wear-os-tiles)
-* on a classic **AAPS** watchface, double-tap the glucose value
+* kaksoisnapauta glukoosiarvoa perinteisessä **AAPS**-kellotaulussa
 
 (WearOsSmartwatch-loop-status)=
 
@@ -55,7 +55,7 @@ To open the main menu of **AAPS**, use one of these:
 
 ![Loopin tila -näkymä](../images/wearos/loop_status.png)
 
-The screen is a list of cards. Scroll down to see them all:
+Näkymä on luettelo kortteja. Vieritä alas nähdäksesi ne kaikki:
 
 * **Käyttötila** – nykyinen tila (closed loop, open loop, LGS, keskeytetty, irrotettu…) ja tilapäisen tilan osalta, kuinka kauan se on vielä voimassa.
 * **Loopin tulos** – milloin loop viimeksi ajettiin ja sen pyytämä tilapäinen basaali tai SMB.
@@ -70,70 +70,70 @@ Pieni tilanne-kuvake käynnissä olevan tilan, tilapäisen tavoitteen tai profii
 
 (WearOsSmartwatch-bolus-calculator)=
 
-## The bolus calculator on the watch
+## Kellon boluslaskuri
 
-Avaa **Laskuri** **AAPS**:n päävalikosta, [Toiminnot-ruudusta](#WearOsSmartwatch-wear-os-tiles) tai komplikaatiosta, joka on asetettu avaamaan laskuri. It walks through a few pages, swipe from right to left to go on:
+Avaa **Laskuri** **AAPS**:n päävalikosta, [Toiminnot-ruudusta](#WearOsSmartwatch-wear-os-tiles) tai komplikaatiosta, joka on asetettu avaamaan laskuri. Se etenee muutaman sivun läpi; pyyhkäise oikealta vasemmalle jatkaaksesi:
 
-| Carbs                                                           | Request                                                             | Result                                                            | Calculation                                                                       | Confirm                                                             |
-| --------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| ![Carbs page](../images/wearos/calculator/calculator_carbs.png) | ![Request page](../images/wearos/calculator/calculator_request.png) | ![Result page](../images/wearos/calculator/calculator_result.png) | ![Calculation details](../images/wearos/calculator/calculator_result_details.png) | ![Confirm page](../images/wearos/calculator/calculator_confirm.png) |
+| Hiilihydraatit                                                          | Pyyntö                                                            | Tulos                                                           | Laskelma                                                                       | Vahvistus                                                            |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| ![Hiilihydraattisivu](../images/wearos/calculator/calculator_carbs.png) | ![Pyyntösivu](../images/wearos/calculator/calculator_request.png) | ![Tulossivu](../images/wearos/calculator/calculator_result.png) | ![Laskelman tiedot](../images/wearos/calculator/calculator_result_details.png) | ![Vahvistussivu](../images/wearos/calculator/calculator_confirm.png) |
 
 1. **Hiilihydraatit**: syötä hiilihydraatit painikkeilla **+10**, **+5**, **−** ja **+**.
-2. **Pyyntö**: viimeinen sivu ennen kuin puhelin ottaa ohjat. It shows what you entered: the carbs, and the meal type, carb time and percentage when you use them, see [Optional pages](#WearOsSmartwatch-calculator-optional-pages). Tap the check mark to send it to the phone, which runs the calculation.
-3. **Tulos**: **AAPS**:n ehdottama bolus ja sen alla hiilihydraatit: hiilihydraatit nyt ja eCarbs myöhemmin, syöntiaika ja syömismuistutuksen kellosymboli. Adjust the dose with **−** and **+**, see below. Vieritä alas **Laskelma**-korttiin: napauta sitä nähdäksesi laskelman jokaisen rivin, samoin kuin puhelimessa.
-4. **Vahvista**: pyyhkäise toiselle sivulle ja napauta valintamerkkiä. The phone delivers the bolus and records the carbs.
+2. **Pyyntö**: viimeinen sivu ennen kuin puhelin ottaa ohjat. Siinä näkyy, mitä syötit: hiilihydraatit sekä ateriatyyppi, syöntiaika ja prosenttiosuus, jos käytät niitä, katso [Valinnaiset sivut](#WearOsSmartwatch-calculator-optional-pages). Napauta valintamerkkiä lähettääksesi sen puhelimeen, joka tekee laskennan.
+3. **Tulos**: **AAPS**:n ehdottama bolus ja sen alla hiilihydraatit: hiilihydraatit nyt ja eCarbs myöhemmin, syöntiaika ja syömismuistutuksen kellosymboli. Säädä annosta painikkeilla **−** ja **+**, katso alla. Vieritä alas **Laskelma**-korttiin: napauta sitä nähdäksesi laskelman jokaisen rivin, samoin kuin puhelimessa.
+4. **Vahvista**: pyyhkäise toiselle sivulle ja napauta valintamerkkiä. Puhelin annostelee boluksen ja tallentaa hiilihydraatit.
 
 (WearOsSmartwatch-calculator-optional-pages)=
 
-### Optional pages
+### Valinnaiset sivut
 
-Kolme kellon asetusta lisäävät kukin yhden sivun **Hiilihydraatit**-sivun jälkeen. They are off by default. Avaa **AAPS**:n päävalikko, sitten **Asetukset** > **Käyttöliittymä**, ja ota käyttöön haluamasi; jos useampi on päällä, sivut tulevat järjestyksessä **Ateriatyyppi**, **Hiilihydraattien aika**, **Prosenttiosuus**. The dots at the bottom of the calculator show how many pages it has.
+Kolme kellon asetusta lisäävät kukin yhden sivun **Hiilihydraatit**-sivun jälkeen. Ne ovat oletuksena pois päältä. Avaa **AAPS**:n päävalikko, sitten **Asetukset** > **Käyttöliittymä**, ja ota käyttöön haluamasi; jos useampi on päällä, sivut tulevat järjestyksessä **Ateriatyyppi**, **Hiilihydraattien aika**, **Prosenttiosuus**. Laskurin alareunan pisteet näyttävät, montako sivua siinä on.
 
-| Settings                                                                                 | Meal type                                                               | Hiilihydraattien aika                                                                | Percentage                                                                |
-| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| ![Calculator settings on the watch](../images/wearos/calculator/calculator_settings.png) | ![Meal type page](../images/wearos/calculator/calculator_meal_type.png) | ![Hiilihydraattien aika -sivu](../images/wearos/calculator/calculator_carb_time.png) | ![Percentage page](../images/wearos/calculator/calculator_percentage.png) |
+| Asetukset                                                                           | Ateriatyyppi                                                              | Hiilihydraattien aika                                                                | Prosenttiosuus                                                          |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| ![Laskurin asetukset kellossa](../images/wearos/calculator/calculator_settings.png) | ![Ateriatyyppisivu](../images/wearos/calculator/calculator_meal_type.png) | ![Hiilihydraattien aika -sivu](../images/wearos/calculator/calculator_carb_time.png) | ![Prosenttisivu](../images/wearos/calculator/calculator_percentage.png) |
 
 * **Laskurin ateriatyyppi**: **Leipä**, **Kakku** tai **Pizza**, joka jakaa hitaan aterian hiilihydraatit nyt syötäviin hiilihydraatteihin ja myöhempiin eCarbs-hiilihydraatteihin, katso [Ateriatyypin valinta](#WearOsSmartwatch-wizard-meal-type).
 * **Laskurin hiilihydraattien aika**: minuutit syömiseen, ja syömismuistutusta varten **Aseta hälytys** -kellosymboli, katso [Syöntiaika ja syömismuistutus](#WearOsSmartwatch-wizard-carb-time).
-* **Laskurin prosenttiosuus**: prosenttiosuus lasketusta boluksesta, esimerkiksi 70 %, kun haluat pienemmän annoksen. Se alkaa puhelimen [Bolus wizard settings](#Preferences-deliver-this-part-of-bolus-wizard-result) -asetusten **Boluksen prosenttiosuus** -arvosta, joka on 100 %, ellet ole muuttanut sitä. See also the note under [Adjusting the bolus on the result page](#WearOsSmartwatch-wizard-result).
+* **Laskurin prosenttiosuus**: prosenttiosuus lasketusta boluksesta, esimerkiksi 70 %, kun haluat pienemmän annoksen. Se alkaa puhelimen [Bolus wizard settings](#Preferences-deliver-this-part-of-bolus-wizard-result) -asetusten **Boluksen prosenttiosuus** -arvosta, joka on 100 %, ellet ole muuttanut sitä. Katso myös huomautus kohdassa [Boluksen säätäminen tulossivulla](#WearOsSmartwatch-wizard-result).
 
 (WearOsSmartwatch-wizard-result)=
 
-### Adjusting the bolus on the result page
+### Boluksen säätäminen tulossivulla
 
-The result page shows the bolus **AAPS** proposes, together with a **−** and a **+** button. Use them to adjust the dose before you confirm it, without going back to the phone.
+Tulossivulla näkyy **AAPS**:n ehdottama bolus sekä painikkeet **−** ja **+**. Niillä voit säätää annosta ennen vahvistamista palaamatta puhelimeen.
 
-| Proposed                                                                          | More                                                                                | Less                                                                                   |
-| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| ![The proposed bolus](../images/wearos/calculator/calculator_result_proposed.png) | ![The bolus raised by 0.20 U](../images/wearos/calculator/calculator_result_up.png) | ![The bolus lowered by 0.10 U](../images/wearos/calculator/calculator_result_down.png) |
+| Ehdotettu                                                                      | Enemmän                                                                             | Vähemmän                                                                              |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| ![Ehdotettu bolus](../images/wearos/calculator/calculator_result_proposed.png) | ![Bolusta suurennettu 0,20 U](../images/wearos/calculator/calculator_result_up.png) | ![Bolusta pienennetty 0,10 U](../images/wearos/calculator/calculator_result_down.png) |
 
-* Each press changes the bolus by **one step of your pump**, so the amounts offered always match what your pump can actually deliver.
-* **Press and hold** a button to keep changing the value. The longer you hold, the faster it goes.
+* Jokainen painallus muuttaa bolusta **pumppusi yhden askeleen** verran, joten tarjotut määrät vastaavat aina sitä, mitä pumppusi pystyy todella annostelemaan.
+* **Paina pitkään** painiketta, niin arvo muuttuu jatkuvasti. Mitä pidempään pidät painettuna, sitä nopeammin arvo muuttuu.
 * Et voi mennä alle **0 U**:n etkä yli **Suurin sallittu bolus** -asetuksesi.
 
-The running total is shown on the result page, so you always see the amount you are about to confirm. The change is shown after the carbs, for example *(+0.20 U)*, and the button you used turns green for more or red for less.
+Kokonaismäärä näkyy tulossivulla, joten näet aina määrän, jonka olet vahvistamassa. Muutos näkyy hiilihydraattien jälkeen, esimerkiksi *(+0.20 U)*, ja käyttämäsi painike muuttuu vihreäksi, kun lisäät, tai punaiseksi, kun vähennät.
 
-Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus ylittää **Suurin sallittu bolus** -asetuksesi, kokonaismäärän alla oleva meripihkanvärinen varoitusrivi kertoo siitä (esimerkiksi *"Boluksen rajoitusta sovellettu"*). The same applies to a limited carbs amount.
+Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus ylittää **Suurin sallittu bolus** -asetuksesi, kokonaismäärän alla oleva meripihkanvärinen varoitusrivi kertoo siitä (esimerkiksi *"Boluksen rajoitusta sovellettu"*). Sama koskee rajoitettua hiilihydraattimäärää.
 
-```{admonition} Tämä ei ole sama kuin Laskurin prosenttiosuus :class: note **Laskurin prosenttiosuus** -asetuksella syötät lasketusta boluksesta *prosenttiosuuden* **ennen** kuin tulossivu tulee näkyviin. The **−** and **+** buttons adjust the *final amount* **on** the result page. You can use both.
+```{admonition} Tämä ei ole sama kuin Laskurin prosenttiosuus :class: note **Laskurin prosenttiosuus** -asetuksella syötät lasketusta boluksesta *prosenttiosuuden* **ennen** kuin tulossivu tulee näkyviin. Painikkeet **−** ja **+** säätävät *lopullista määrää* **itse** tulossivulla. Voit käyttää molempia.
 
     <br />(WearOsSmartwatch-wizard-meal-type)=
     
-    ### Choosing the meal type
+    ### Ateriatyypin valinta
     
-    The watch calculator can split the carbs of a slow meal into carbs now and eCarbs later, like the [carbs type](#AapsScreens-carbs-type) of the phone wizard. Ota **Laskurin ateriatyyppi** käyttöön kellon kohdassa **Asetukset** > **Käyttöliittymä**. Asetus on oletuksena pois päältä, ja silloin **Ateriatyyppi** -sivu ohitetaan.
+    Kellon laskuri voi jakaa hitaan aterian hiilihydraatit nyt syötäviin hiilihydraatteihin ja myöhempiin eCarbs-hiilihydraatteihin, samoin kuin puhelimen boluslaskurin [hiilihydraattityyppi](#AapsScreens-carbs-type). Ota **Laskurin ateriatyyppi** käyttöön kellon kohdassa **Asetukset** > **Käyttöliittymä**. Asetus on oletuksena pois päältä, ja silloin **Ateriatyyppi** -sivu ohitetaan.
     
     * Kun olet syöttänyt hiilihydraatit, **Ateriatyyppi** -sivulla näkyy kolme kuvaketta: **Leipä**, **Kakku** ja **Pizza**. Napauta kuvaketta: sen nimi ja sen antamat hiilihydraatit näkyvät kuvakkeiden alla, esimerkiksi *65 g* (Leipä) tai *52+22 g* (Pizza: 52 g nyt ja 22 g eCarbs-hiilihydraatteja myöhemmin). **Leipä** on oletus, ja silloin kaikki hiilihydraatit lasketaan syödyiksi nyt.
-    * The request and confirm pages show the carbs in the same way (*52+22 g*). The result page also shows when the eCarbs start and how long they last.
-    * The bolus is calculated only for the carbs eaten now. The split uses the same numbers as the phone wizard.
+    * Pyyntö- ja vahvistussivuilla hiilihydraatit näkyvät samalla tavalla (*52+22 g*). Tulossivulla näkyy myös, milloin eCarbs alkavat ja kuinka kauan ne kestävät.
+    * Bolus lasketaan vain nyt syötäville hiilihydraateille. Jako käyttää samoja lukuja kuin puhelimen boluslaskuri.
     
     (WearOsSmartwatch-wizard-carb-time)=
     
     ### Syöntiaika ja syömismuistutus
     
-    Kun **Laskurin hiilihydraattien aika** on otettu käyttöön kellon kohdassa **Asetukset** > **Käyttöliittymä**, hiilihydraattien jälkeen tulee **Hiilihydraattien aika** -sivu: minuutit syömiseen, samoin kuin puhelimen boluslaskurin [syöntiaika](#aaps-screens-bolus-wizard). **Nyt** on oletus. **−** and **+** move it in steps of 5 minutes, up to an hour before or after now. A time in the past is for carbs you have eaten already.
+    Kun **Laskurin hiilihydraattien aika** on otettu käyttöön kellon kohdassa **Asetukset** > **Käyttöliittymä**, hiilihydraattien jälkeen tulee **Hiilihydraattien aika** -sivu: minuutit syömiseen, samoin kuin puhelimen boluslaskurin [syöntiaika](#aaps-screens-bolus-wizard). **Nyt** on oletus. **−** ja **+** siirtävät sitä 5 minuutin askelin, enintään tunnin verran nykyhetkeä aiemmaksi tai myöhemmäksi. Mennyt aika on hiilihydraateille, jotka olet jo syönyt.
     
-    Kun aika on tulevaisuudessa, arvon alle ilmestyy **Aseta hälytys** -kellosymboli. It is on by default, tap it to turn it off. The request and result pages show the carb time, for example *+30 min*, and the bell. Puhelin tallentaa hiilihydraatit kyseiseen aikaan, siirtää ateriatyypin eCarbs-hiilihydraatit sen mukana ja käynnistää **Aika syödä** -muistutuksensa.
+    Kun aika on tulevaisuudessa, arvon alle ilmestyy **Aseta hälytys** -kellosymboli. Se on oletuksena päällä; napauta sitä kytkeäksesi sen pois. Pyyntö- ja tulossivuilla näkyvät syöntiaika, esimerkiksi *+30 min*, ja kellosymboli. Puhelin tallentaa hiilihydraatit kyseiseen aikaan, siirtää ateriatyypin eCarbs-hiilihydraatit sen mukana ja käynnistää **Aika syödä** -muistutuksensa.
     
     | Tulos | VS-kuvaaja | Käynnissä | Aika syödä |
     | --- | --- | --- | --- |
@@ -142,8 +142,8 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     Muistutus on myös kellossa, joten se soi silloinkin, kun puhelin ei ole lähettyvillä:
     
     * **VS-kuvaaja** -näkymä, **VS-kuvaaja** -ruutu ja **Komplikaatiokellotaulu** -kellotaulun kuvaaja piirtävät oranssin katkoviivan kohtaan, jossa muistutus soi, ja sen viereen jäljellä olevat minuutit.
-    * Kun muistutus on käynnissä, ilmoitusvirrassa on äänetön **Aika syödä** -ilmoitus, jossa on painikkeet **Lopeta** ja **+5 min**. It comes back when you swipe it away, until the reminder is over.
-    * When the time has come, the watch vibrates, and again every half minute for five minutes until you answer. Ilmoituksessa on vaihtoehdot **Hiljennä** ja **+5 min**, ja myös sen pois pyyhkäiseminen hiljentää sen.
+    * Kun muistutus on käynnissä, ilmoitusvirrassa on äänetön **Aika syödä** -ilmoitus, jossa on painikkeet **Lopeta** ja **+5 min**. Jos pyyhkäiset sen pois, se palaa, kunnes muistutus on ohi.
+    * Kun aika koittaa, kello värisee, ja uudelleen puolen minuutin välein viiden minuutin ajan, kunnes vastaat. Ilmoituksessa on vaihtoehdot **Hiljennä** ja **+5 min**, ja myös sen pois pyyhkäiseminen hiljentää sen.
     
     **Lopeta**, **Hiljennä** ja **+5 min** toimivat samoin kellossa, puhelimessa ja **AAPSClient**-sovelluksessa, ja kaikissa näkyy sama muistutus.
     
@@ -163,11 +163,11 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     
     AAPS:n Wear OS -sovellus antaa vain raakatietoja ennalta määritetyissä muodoissa. Kolmannen osapuolen kellotaulu päättää, missä ja miten komplikaatiot näytetään, myös niiden asettelun, reunuksen, värin ja fontin. Wear OS:n monista komplikaatiotyypeistä AAPS käyttää näitä:
     
-    * `SHORT TEXT` - Sisältää kaksi tekstiriviä, kummassakin 7 merkkiä; niitä kutsutaan joskus arvoksi ja nimikkeeksi. Näytetään yleensä ympyrän tai pienen kapselin sisällä – allekkain tai vierekkäin. Tämä komplikaatio on hyvin pieni. AAPS tries to remove unnecessary characters to fit-in: by rounding values, removing leading and trailing zeroes from values, etc.
-    * `LONG TEXT` - Contains two lines of text, about 20 characters each. Näytetään yleensä suorakulmion tai pitkän kapselin sisällä – allekkain. It is used for more details and textual status.
-    * `RANGED VALUE` - Used for values from predefined range, like a percentage. It contains icon, label and is usually rendered as circle progress dial.
-    * `LARGE IMAGE` - Custom background image that can be used (when supported by watchface) as background.
-    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - A small icon. In a `SMALL IMAGE` slot AAPS draws it in its own colour; in a `MONOCHROMATIC IMAGE` slot the watchface tints it.
+    * `SHORT TEXT` - Sisältää kaksi tekstiriviä, kummassakin 7 merkkiä; niitä kutsutaan joskus arvoksi ja nimikkeeksi. Näytetään yleensä ympyrän tai pienen kapselin sisällä – allekkain tai vierekkäin. Tämä komplikaatio on hyvin pieni. AAPS yrittää poistaa tarpeettomat merkit, jotta tiedot mahtuvat: se pyöristää arvoja, poistaa arvojen alku- ja loppunollat jne.
+    * `LONG TEXT` - Sisältää kaksi tekstiriviä, kummassakin noin 20 merkkiä. Näytetään yleensä suorakulmion tai pitkän kapselin sisällä – allekkain. Sitä käytetään tarkempiin tietoihin ja tekstimuotoiseen tilaan.
+    * `RANGED VALUE` - Käytetään ennalta määritetyn alueen arvoille, kuten prosenttiosuudelle. Siinä on kuvake ja nimike, ja se näytetään yleensä pyöreänä edistymismittarina.
+    * `LARGE IMAGE` - Mukautettu taustakuva, jota voidaan käyttää taustana (jos kellotaulu tukee sitä).
+    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - Pieni kuvake. `SMALL IMAGE` -paikassa AAPS piirtää sen omalla värillään; `MONOCHROMATIC IMAGE` -paikassa kellotaulu sävyttää sen.
     
     ### Komplikaation määrittäminen
     
@@ -182,7 +182,7 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     **Glukoosi**
     
     * **Verensokeri** (`SHORT TEXT`, avaa _Loopin tila_): glukoosiarvo ja trendinuoli ensimmäisellä rivillä, lukeman ikä ja muutos (delta) toisella.
-    * **Verensokeri (suuri)** (`SHORT TEXT`, avaa _VS-kuvaaja_): pelkkä glukoosiarvo ensimmäisellä rivillä, jotta kellotaulu voi piirtää sen suurena. The age and the trend arrow are on the second line.
+    * **Verensokeri (suuri)** (`SHORT TEXT`, avaa _VS-kuvaaja_): pelkkä glukoosiarvo ensimmäisellä rivillä, jotta kellotaulu voi piirtää sen suurena. Ikä ja trendinuoli ovat toisella rivillä.
     * **VS-kuvaaja** (`SMALL IMAGE` / `LARGE IMAGE`, avaa _VS-kuvaaja_): VS-kuvaaja kuvana kellotauluille, joissa on kuvapaikka. Tämä on **Komplikaatiokellotaulu** -kellotaulun kuvaaja.
     * **Täysi tila** (`LONG TEXT`, avaa _Valikko_): suurin osa tiedoista yhdellä rivillä: glukoosiarvo ja trendinuoli, muutos ja lukeman ikä, sitten aktiiviset hiilihydraatit, aktiivinen insuliini ja basaalitaso.
     * **Täysi tila (käännetty)** (`LONG TEXT`, avaa _Valikko_): sama, mutta rivit vaihdettu keskenään, kellotauluille, jotka näyttävät `LONG TEXT` -paikan kahdesta rivistä vain toisen.
@@ -206,7 +206,7 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     **Loop ja puhelin**
     
     * **Käyttötila** (`SMALL IMAGE` / `ICON`, avaa _käyttötilan valitsin_): nykyinen loop-tila kuvakkeena: closed loop, open loop, low glucose suspend, keskeytetty, irrotettu tai poistettu käytöstä. Napautus avaa valitsimen, jossa ovat juuri nyt sallitut tilan muutokset, esimerkiksi **Keskeytä loop**, **Irrota pumppu**, **Jatka loopia** tai **Yhdistä pumppu uudelleen**. Sama valitsin on **AAPS**-päävalikossa kohdassa **Käyttötila**.
-    * **Lähettävän laitteen/puhelimen akku** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, avaa _Tila_): **AAPS**-puhelimen akku mittarina akkukuvakkeen kanssa, lukuna tai pelkkänä kuvakkeena. It updates together with the other **AAPS** data, usually every 5 minutes with a new reading.
+    * **Lähettävän laitteen/puhelimen akku** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, avaa _Tila_): **AAPS**-puhelimen akku mittarina akkukuvakkeen kanssa, lukuna tai pelkkänä kuvakkeena. Se päivittyy yhdessä muiden **AAPS**-tietojen kanssa, yleensä 5 minuutin välein uuden lukeman myötä.
     
     **Käyttötila**-valitsin, kun se avataan komplikaatiosta, päävalikosta tai Käyttötila-ruudusta:
     
@@ -230,13 +230,13 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
       * _Käyttötila_: käyttötilan valitsin. Vaatii, että **Wear-ohjaus** on otettu käyttöön puhelimen Wear-asetuksissa; muuten avautuu sen sijaan päävalikko.
       * _Ei mitään_: napautus ei tee mitään
     * **VS-kuvaajan aikaväli** (oletus `3 tuntia`): kuinka monta tuntia **VS-kuvaaja**-komplikaatio näyttää, 1, 3 tai 6. VS-kuvaaja -ruudulla on oma asetuksensa.
-    * **Unicode komplikaatioissa** (oletus `Päällä`): komplikaatiot käyttävät Unicode-symboleja, kuten `Δ` deltalle, `⁞` erottimena ja `⎍` basaalitasolle. How they look depends on the font of the watchface. Valitse tähän `Pois`, jos kellotaulu piirtää ne laatikkoina tai tyhjinä.
+    * **Unicode komplikaatioissa** (oletus `Päällä`): komplikaatiot käyttävät Unicode-symboleja, kuten `Δ` deltalle, `⁞` erottimena ja `⎍` basaalitasolle. Niiden ulkoasu riippuu kellotaulun fontista. Valitse tähän `Pois`, jos kellotaulu piirtää ne laatikkoina tai tyhjinä.
     
     (WearOsSmartwatch-wear-os-tiles)=
     
     ## Wear OS -ruudut
     
-    Ruudut ovat sivuja, joihin pääset pyyhkäisemällä kellotaulusta. **AAPS** brings seven of them, each a set of up to four buttons. A tap on a button opens the matching dialog on the watch, or asks you to confirm, and the phone then does the work. Ruutu on pikakuvake, ei tilanäyttö: se ei säilytä puhelinsovelluksen tilaa.
+    Ruudut ovat sivuja, joihin pääset pyyhkäisemällä kellotaulusta. **AAPS** tuo niitä seitsemän, ja jokaisessa on enintään neljä painiketta. Painikkeen napautus avaa kellossa vastaavan ikkunan tai pyytää sinua vahvistamaan, ja sen jälkeen puhelin tekee työn. Ruutu on pikakuvake, ei tilanäyttö: se ei säilytä puhelinsovelluksen tilaa.
     
     Ennen kuin käytät ruutuja, ota käyttöön **Wear-ohjaus** kohdassa [Asetukset > Wear](#preferences-wear).
     
@@ -274,7 +274,7 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     * **Laskuri**: boluslaskuri, jossa on hiilihydraattisyöte, valinnainen prosenttiosuus [1] ja valinnainen ateriatyyppi [2]
     * **Hoito**: insuliini ja hiilihydraatit kerralla
     * **Insuliini**: bolus yksiköinä
-    * **Hiilihydraatit**: hiilihydraatit, myös jatketut hiilihydraatit. A **negative** amount is accepted, down to your current COB, to correct carbs you entered earlier. Carb removals are shown on the watch's BG graph.
+    * **Hiilihydraatit**: hiilihydraatit, myös jatketut hiilihydraatit. **Negatiivinen** määrä hyväksytään nykyiseen COB-arvoon asti, jotta voit korjata aiemmin syöttämiäsi hiilihydraatteja. Hiilihydraattien poistot näkyvät kellon VS-kuvaajassa.
     * **eCarbs**: jatketut hiilihydraatit
     * **TT**: tilapäinen tavoite omalla tavoitteella ja kestolla
     * **Profiilin vaihto**: profiilin vaihto prosenttiosuudella, ajansiirrolla ja kestolla
@@ -289,7 +289,7 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     
     [1] Ota kellon kohdassa **Asetukset** > **Käyttöliittymä** käyttöön **Laskurin prosenttiosuus**, niin prosenttisyöte näkyy boluslaskurissa. Oletusprosentti tulee puhelimen [”Boluksen prosenttiosuus”](#Preferences-deliver-this-part-of-bolus-wizard-result) -asetuksesta. Muut laskurin asetukset ovat puhelimen asetuksia kohdassa **Asetukset** > **Bolus wizard settings**.
     
-    [2] Ota kellon kohdassa **Asetukset** > **Käyttöliittymä** käyttöön **Laskurin ateriatyyppi**, niin näkyviin tulee **Ateriatyyppi** -sivu, jolla valitset **Leipä**, **Kakku** tai **Pizza** jakaaksesi hitaan aterian hiilihydraatit nyt syötäviin hiilihydraatteihin ja myöhempiin eCarbs-hiilihydraatteihin. See [Choosing the meal type](#WearOsSmartwatch-wizard-meal-type).
+    [2] Ota kellon kohdassa **Asetukset** > **Käyttöliittymä** käyttöön **Laskurin ateriatyyppi**, niin näkyviin tulee **Ateriatyyppi** -sivu, jolla valitset **Leipä**, **Kakku** tai **Pizza** jakaaksesi hitaan aterian hiilihydraatit nyt syötäviin hiilihydraatteihin ja myöhempiin eCarbs-hiilihydraatteihin. Katso [Ateriatyypin valinta](#WearOsSmartwatch-wizard-meal-type).
     
     ### Tilapäinen tavoite -ruutu
     
@@ -301,13 +301,13 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     * **Ateria pian**: pian syömässä; matalampi tavoite, jotta aterian aikaan aktiivista insuliinia on enemmän
     * **Hypo**: korkeampi tavoite hypoglykemian hoidon aikana
     * **Manuaalinen**: oma tavoite ja kesto
-    * **Peruuta**: lopettaa käynnissä olevan tilapäisen tavoitteen. The button is shown only while a temporary target is running.
+    * **Peruuta**: lopettaa käynnissä olevan tilapäisen tavoitteen. Painike näkyy vain, kun tilapäinen tavoite on käynnissä.
     
     ### Pikalaskuri-ruutu
     
     ![Pikalaskuri-ruutu](../images/wearos/tiles/tile_quick_wizard.png)
     
-    Puhelimen [Pikalaskuri](#quickwizards)-kohdat, joissa **Näytä kellossa** on päällä, niiden voimassaoloaikoina. A carbs entry shows its carbs in g, an insulin entry its fixed dose in U. A tap runs the entry after a confirmation on the watch. Kellossa ei ole mitään asetettavaa: muokkaa kohtia puhelimessa ja ota **Näytä kellossa** käyttöön kohdassa **Laitteen valinta** jokaiselle kohdalle, jonka haluat ruutuun. Kaikkien kohtiesi voimassaoloaikojen ulkopuolella ruudussa näkyy **Asetuksia ei ole saatavilla**.
+    Puhelimen [Pikalaskuri](#quickwizards)-kohdat, joissa **Näytä kellossa** on päällä, niiden voimassaoloaikoina. Hiilihydraattikohta näyttää hiilihydraattinsa grammoina (g), insuliinikohta kiinteän annoksensa yksikköinä (U). Napautus suorittaa kohdan, kun se on vahvistettu kellossa. Kellossa ei ole mitään asetettavaa: muokkaa kohtia puhelimessa ja ota **Näytä kellossa** käyttöön kohdassa **Laitteen valinta** jokaiselle kohdalle, jonka haluat ruutuun. Kaikkien kohtiesi voimassaoloaikojen ulkopuolella ruudussa näkyy **Asetuksia ei ole saatavilla**.
     
     ![Pikalaskuri-kohta, jossa Näytä kellossa on päällä, ja ruutu, jossa se näkyy](../images/wearos/quickwizard_watch_phone.png)
     
@@ -329,7 +329,7 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     
     ![Käyttäjän toiminto -ruutu](../images/wearos/tiles/tile_user_action.png)
     
-    Yksi painike jokaiselle puhelimen [automaatiolle](#automations-automation-triggers), jonka laukaisin on **Käyttäjän toiminto**. A tap asks you to confirm, then the phone runs the automation's actions. The buttons are named after the automations, so give them short names. There is nothing to set on the watch.
+    Yksi painike jokaiselle puhelimen [automaatiolle](#automations-automation-triggers), jonka laukaisin on **Käyttäjän toiminto**. Napautus pyytää vahvistusta, ja sitten puhelin suorittaa automaation toiminnot. Painikkeet nimetään automaatioiden mukaan, joten anna niille lyhyet nimet. Kellossa ei ole mitään asetettavaa.
     
     ### VS-kuvaaja -ruutu
     
@@ -345,33 +345,33 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     
     Tämä ja seuraava osio koskevat perinteisiä **AAPS**-kellotauluja Wear OS 5:ssä ja sitä vanhemmissa. Wear OS 6:ssa **Komplikaatiokellotaulu** -kellotaululla on oma always-on-näyttönsä, katso [AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface).
     
-    Long battery life for Android Wear OS smartwatches is a challenge. Some smartwatches get as much as 30 hours before recharging. The display should be switched off for optimal power saving when not in use. Most watches support the “Always on” display.
+    Pitkä akunkesto on haaste Android Wear OS -älykelloille. Jotkin älykellot kestävät jopa 30 tuntia ennen latausta. Sammuta näyttö, kun et käytä sitä, niin virtaa säästyy mahdollisimman paljon. Useimmat kellot tukevat ”Always on” -näyttöä (aina päällä).
     
-    AAPS-versiosta 3 alkaen voit käyttää always-on-tilan aikana ”Yksinkertaista käyttöliittymä” -asetusta. This UI only contains the blood glucose, direction, and time. This UI is power-optimized with less frequent updates, showing less information and lighting up fewer pixels to save power on OLED displays.
+    AAPS-versiosta 3 alkaen voit käyttää always-on-tilan aikana ”Yksinkertaista käyttöliittymä” -asetusta. Tässä käyttöliittymässä näkyvät vain verensokeri, suunta ja kellonaika. Tämä käyttöliittymä on optimoitu virrankulutukseltaan: se päivittyy harvemmin, näyttää vähemmän tietoa ja valaisee vähemmän pikseleitä, mikä säästää virtaa OLED-näytöissä.
     
-    The simplified UI mode is available for the Digital Style and Custom watchfaces. Yksinkertaistettu käyttöliittymä on valinnainen, ja se määritetään kellotaulun asetuksista (paina kellotaulua pitkään ja napauta ”Muokkaa” tai rataskuvaketta). Valitse asetus ”Yksinkertaista käyttöliittymä” ja aseta sen arvoksi ”Aina päällä -tila” tai ”Aina päällä ja latauksessa”.
+    Yksinkertaistettu käyttöliittymä on käytettävissä Digital Style- ja Custom-kellotauluissa. Yksinkertaistettu käyttöliittymä on valinnainen, ja se määritetään kellotaulun asetuksista (paina kellotaulua pitkään ja napauta ”Muokkaa” tai rataskuvaketta). Valitse asetus ”Yksinkertaista käyttöliittymä” ja aseta sen arvoksi ”Aina päällä -tila” tai ”Aina päällä ja latauksessa”.
     
-    ### Night-time mode
+    ### Yötila
     
-    While charging, it would be helpful if the display could stay “always-on” and show your blood glucose during the night. However, the standard watch-faces are too bright and have too much information, and the details are hard to read with sleepy eyes. Therefore, we added an option for the watch-face to simplify the UI only during charging when set in the configuration.
+    Latauksen aikana olisi hyödyllistä, jos näyttö voisi pysyä ”always-on”-tilassa ja näyttää verensokerisi yön aikana. Tavalliset kellotaulut ovat kuitenkin liian kirkkaita, niissä on liikaa tietoa, ja yksityiskohtia on vaikea lukea unisin silmin. Siksi lisäsimme kellotauluun asetuksen, joka yksinkertaistaa käyttöliittymän vain latauksen aikana, kun se on valittu asetuksista.
     
-    The simplified UI mode is available for the Digital Style and Custom watchfaces. Yksinkertaistettu käyttöliittymä on valinnainen, ja se määritetään kellotaulun asetuksista (paina kellotaulua pitkään ja napauta ”Muokkaa” tai rataskuvaketta). Valitse asetus ”Yksinkertaista käyttöliittymä” ja aseta sen arvoksi ”Latauksen aikana” tai ”Aina päällä ja latauksessa”.
+    Yksinkertaistettu käyttöliittymä on käytettävissä Digital Style- ja Custom-kellotauluissa. Yksinkertaistettu käyttöliittymä on valinnainen, ja se määritetään kellotaulun asetuksista (paina kellotaulua pitkään ja napauta ”Muokkaa” tai rataskuvaketta). Valitse asetus ”Yksinkertaista käyttöliittymä” ja aseta sen arvoksi ”Latauksen aikana” tai ”Aina päällä ja latauksessa”.
     
-    The Android developer options enable your watch to stay awake during charging. To make the developer options available, see the [official documentation](https://developer.android.com/training/wearables/get-started/debugging). Ota kehittäjäasetuksissa käyttöön asetus ”Pysy hereillä latauksen aikana” (Stay awake when charging).
+    Androidin kehittäjäasetuksilla kello voi pysyä hereillä latauksen aikana. Kehittäjäasetukset saat käyttöön [virallisen dokumentaation](https://developer.android.com/training/wearables/get-started/debugging) ohjeilla. Ota kehittäjäasetuksissa käyttöön asetus ”Pysy hereillä latauksen aikana” (Stay awake when charging).
     
-    Note: not all displays can handle always-on very well. It can cause screen burn-in, especially on the older OLED displays. The watches will generally dim the display to prevent burn-in; please check your owner’s manual, the manufacturing, or the internet for advice.
+    Huomautus: kaikki näytöt eivät kestä always-on-tilaa kovin hyvin. Se voi aiheuttaa näytön kiinnipalamista (burn-in), erityisesti vanhemmissa OLED-näytöissä. Kellot yleensä himmentävät näyttöä kiinnipalamisen estämiseksi; katso ohjeita kellon käyttöoppaasta, valmistajalta tai internetistä.
     
-    ![Watchface Nightstand](../images/wearos/Watchface_nightstand.jpg)
+    ![Kellotaulu Nightstand](../images/wearos/Watchface_nightstand.jpg)
     
-    ![Simplified UI](../images/wearos/Watchface_simplified_ui.png)
+    ![Yksinkertaistettu käyttöliittymä](../images/wearos/Watchface_simplified_ui.png)
     
     (WearOsSmartwatch-phone-alarms)=
     
-    ## Phone alarms on the watch
+    ## Puhelimen hälytykset kellossa
     
-    ![A phone alarm on the watch](../images/wearos/alarm/phone_alarm_ringing.png)
+    ![Puhelimen hälytys kellossa](../images/wearos/alarm/phone_alarm_ringing.png)
     
-    The watch shows the alarms of the phone, so you see why the phone makes a sound and can answer from the wrist. The watch vibrates, and again every half minute for five minutes until you answer. Ilmoituksessa näkyvät hälytyksen otsikko ja teksti, ja siinä on samat vastausvaihtoehdot kuin [Aika syödä](#WearOsSmartwatch-wizard-carb-time) -muistutuksessa:
+    Kello näyttää puhelimen hälytykset, joten näet, miksi puhelin päästää äänen, ja voit vastata ranteesta. Kello värisee, ja uudelleen puolen minuutin välein viiden minuutin ajan, kunnes vastaat. Ilmoituksessa näkyvät hälytyksen otsikko ja teksti, ja siinä on samat vastausvaihtoehdot kuin [Aika syödä](#WearOsSmartwatch-wizard-carb-time) -muistutuksessa:
     
     * **Hiljennä** tai pyyhkäisy: hälytys loppuu, ja puhelimen hälytysnäkymä sulkeutuu.
     * **Mykistä 5 min**: hälytys loppuu ja soi uudelleen viiden minuutin kuluttua, puhelimessa ja kellossa.
@@ -385,7 +385,7 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     
     ## Hälytyksen torkku -pikakuvake
     
-    Kello [näyttää hälytyksen](#WearOsSmartwatch-phone-alarms) itse; pikakuvake on toinen tapa hiljentää se, yhdellä painalluksella. Voit luoda pikakuvakkeen, jolla AAPS:n varoitukset/hälytykset voi torkuttaa. Muting the sound via your watch is convenient and faster without reaching for your phone. Note: you still have to check your alarm message on your phone and handle it accordingly, but you can check that later. Jos kellossasi on kaksi painiketta, voit määrittää painikkeen `AAPS Snooze Alert` -ohjelmalle (suomenkielisessä kellossa AAPS: hälytyksen torkku).
+    Kello [näyttää hälytyksen](#WearOsSmartwatch-phone-alarms) itse; pikakuvake on toinen tapa hiljentää se, yhdellä painalluksella. Voit luoda pikakuvakkeen, jolla AAPS:n varoitukset/hälytykset voi torkuttaa. Äänen mykistäminen kellosta on kätevää ja nopeampaa, kun puhelinta ei tarvitse ottaa esiin. Huomautus: sinun on silti tarkistettava hälytysviesti puhelimesta ja toimittava sen mukaan, mutta voit tehdä sen myöhemmin. Jos kellossasi on kaksi painiketta, voit määrittää painikkeen `AAPS Snooze Alert` -ohjelmalle (suomenkielisessä kellossa AAPS: hälytyksen torkku).
     
     Samsung Watch 4 -kellossa painikkeen voi liittää kohdassa `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
     
@@ -396,62 +396,62 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     Kun käytät xDripiä ja xDrip on asennettu kelloon, 'AAPS: hälytyksen torkku' -pikakuvake torkuttaa myös kaikki xDripin hälytykset. 
     
     
-    ## Performance and battery life tips
+    ## Suorituskyky- ja akunkestovinkkejä
     
-    Wear OS watches are very power-constrained devices. The size of the watch case limits the capacity of the included battery. Even with recent advancements both on hardware and software side, Wear OS watches still require daily charging.
+    Wear OS -kelloissa on käytettävissä hyvin vähän virtaa. Kellon kotelon koko rajoittaa sen sisällä olevan akun kapasiteettia. Laitteiston ja ohjelmiston viimeaikaisesta kehityksestä huolimatta Wear OS -kellot on edelleen ladattava päivittäin.
     
-    If an experienced battery span is shorter than a day (from dawn to dusk), here are some tips to troubleshoot the issues.
+    Jos akku kestää käytössä alle päivän (aamusta iltaan), tässä on vinkkejä ongelmien selvittämiseen.
     
-    Main battery-demanding areas are:
+    Eniten akkua kuluttavat:
     
-    * Active display with a backlight on (for LED) or in full intensity mode (for OLED)
-    * Rendering on screen
-    * Radio communication over Bluetooth
+    * Aktiivinen näyttö, jossa taustavalo on päällä (LED) tai täysi kirkkaus (OLED)
+    * Piirtäminen näytölle
+    * Radioliikenne Bluetoothin kautta
     
-    Since we cannot compromise on communication (we need up-to-date data) and want to have the most recent data rendered, most of the optimizations can be done in _display time_ area:
+    Koska tiedonsiirrosta ei voi tinkiä (tarvitsemme ajantasaiset tiedot) ja haluamme uusimpien tietojen näkyvän, useimmat optimoinnit voi tehdä _näyttöajan_ alueella:
     
-    * Stock watchfaces are usually better optimized than custom one, downloaded from the store.
-    * It is better to use watchfaces that limit the amount of rendered data in inactive / dimmed mode.
+    * Valmiit (stock) kellotaulut ovat yleensä paremmin optimoituja kuin kaupasta ladatut mukautetut kellotaulut.
+    * On parempi käyttää kellotauluja, jotka rajoittavat näytettävien tietojen määrää passiivisessa / himmennetyssä tilassa.
     * Ole varovainen, kun käytät muita komplikaatioita, kuten kolmannen osapuolen säävidgettejä tai muita ulkoisten lähteiden tietoja käyttäviä komplikaatioita.
-    * Start with simpler watchfaces. Lisää yksi komplikaatio kerrallaan ja seuraa, miten ne vaikuttavat akunkestoon.
-    * Use a dark theme on the watchface. On OLED displays fewer lit pixels mean less power and less burn-in.
+    * Aloita yksinkertaisemmilla kellotauluilla. Lisää yksi komplikaatio kerrallaan ja seuraa, miten ne vaikuttavat akunkestoon.
+    * Käytä kellotaulussa tummaa teemaa. OLED-näytöissä vähemmän valaistuja pikseleitä tarkoittaa pienempää virrankulutusta ja vähemmän kiinnipalamista.
     * Tarkista, kumpi toimii kellossasi paremmin: AAPS:n omat kellotaulut vai muut kellotaulut AAPS-komplikaatioiden kanssa.
-    * Observe over a few days, with different activity profiles. Most watches activate the display on glancing, movement and other usage-related triggers.
-    * Check your global system settings that affect performance: notifications, backlight/active display timeout, when GPS is activated.
-    * Check [list of tested phones and watches](#Phones-list-of-tested-phones) and [ask community](../GettingHelp/WhereCanIGetHelp.md) for other users experiences and reported battery lifetime.
-    * **Emme voi taata, että kellotaulussa tai komplikaatiossa näkyvät tiedot ovat ajan tasalla**. Viime kädessä Wear OS päättää, milloin kellotaulu tai komplikaatio päivitetään. Even when the AAPS app requests update, the System may decide to postpone or ignore updates to conserve battery. When in doubt and low on battery on watch - always double-check with main AAPS app on phone.
+    * Seuraa muutaman päivän ajan erilaisilla aktiivisuusprofiileilla. Useimmat kellot aktivoivat näytön, kun vilkaiset kelloa, liikutat sitä tai käytät sitä muuten.
+    * Tarkista järjestelmän yleiset asetukset, jotka vaikuttavat suorituskykyyn: ilmoitukset, taustavalon / aktiivisen näytön aikakatkaisu, milloin GPS on käytössä.
+    * Katso [testattujen puhelinten ja kellojen luettelo](#Phones-list-of-tested-phones) ja [kysy yhteisöltä](../GettingHelp/WhereCanIGetHelp.md) muiden käyttäjien kokemuksia ja raportoituja akunkestoja.
+    * **Emme voi taata, että kellotaulussa tai komplikaatiossa näkyvät tiedot ovat ajan tasalla**. Viime kädessä Wear OS päättää, milloin kellotaulu tai komplikaatio päivitetään. Vaikka AAPS-sovellus pyytää päivitystä, järjestelmä voi päättää lykätä tai ohittaa päivitykset akun säästämiseksi. Jos olet epävarma ja kellon akku on vähissä, tarkista tiedot aina puhelimen AAPS-pääsovelluksesta.
     
     (Watchfaces-troubleshooting-the-wear-app)=
     
-    ## Troubleshooting the wear app
+    ## Wear-sovelluksen vianmääritys
     
-    If the watch shows no data or old data, first check the connection between the watch and the phone, see [Troubleshooting the AAPS watch - AAPS phone communication](#wear-os-watch-phone-communication). For a watch on Wear OS 5, see also the [general troubleshooting recommendations for Wear OS 5](#wear-os-5-troubleshooting). Komplikaatiolla, joka ei päivity, on samat syyt kuin ruudulla tai kellotaululla, joka ei päivity, joten tarkista ne ensin.
+    Jos kellossa ei näy tietoja tai tiedot ovat vanhoja, tarkista ensin kellon ja puhelimen välinen yhteys, katso [AAPS-kellon ja AAPS-puhelimen välisen yhteyden vianmääritys](#wear-os-watch-phone-communication). Jos kellossasi on Wear OS 5, katso myös [yleiset vianmääritysohjeet Wear OS 5:lle](#wear-os-5-troubleshooting). Komplikaatiolla, joka ei päivity, on samat syyt kuin ruudulla tai kellotaululla, joka ei päivity, joten tarkista ne ensin.
     
-    ## Additional AAPS custom watchfaces are also available
+    ## Saatavilla on myös muita mukautettuja AAPS-kellotauluja
     
-    [Here](../ExchangeSiteCustomWatchfaces/index.md) you can download Zip-Files with custom watchfaces made by other users.
+    [Täältä](../ExchangeSiteCustomWatchfaces/index.md) voit ladata muiden käyttäjien tekemiä mukautettuja kellotauluja Zip-tiedostoina.
     
-    ## Build your own watchface
+    ## Tee oma kellotaulusi
     
-    If you want to build your own watchface, follow the [guide here](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
+    Jos haluat tehdä oman kellotaulun, noudata [tätä ohjetta](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
     
-    Once you have built a custom watchface, you can share your own **AAPS** custom watchface with others, the zip-file can be uploaded in the folder "ExchangeSiteCustomWatchfaces" via a Pull Request into GitHub. During merge of the pull request, the documentation team will extract the CustomWatchface.png file and prefix it with the filename of the Zip-file.
+    Kun olet tehnyt mukautetun kellotaulun, voit jakaa oman **AAPS**-kellotaulusi muiden kanssa: zip-tiedoston voi lähettää GitHubissa kansioon "ExchangeSiteCustomWatchfaces" Pull Requestin kautta. Kun pull request yhdistetään (merge), dokumentaatiotiimi purkaa CustomWatchface.png-tiedoston ja lisää sen nimen alkuun Zip-tiedoston nimen.
     
     (WearOsSmartwatch-complications-watchface-download)=
     
     ## Tee oma versiosi komplikaatiokellotaulusta
     
-    **Komplikaatiokellotaulu**, jonka **AAPS** asentaa Wear OS 6:een (katso [AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface)), on tehty Samsungin **Watch Face Studio** -työkalulla. Its project file is free to download, so you can change it to your taste, or use it on a watch with Wear OS 5 or older where **AAPS** does not install it:
+    **Komplikaatiokellotaulu**, jonka **AAPS** asentaa Wear OS 6:een (katso [AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface)), on tehty Samsungin **Watch Face Studio** -työkalulla. Sen projektitiedoston voi ladata ilmaiseksi, joten voit muokata sitä mieleiseksesi tai käyttää sitä kellossa, jossa on Wear OS 5 tai vanhempi ja johon **AAPS** ei sitä asenna:
     
     [Complications watchface (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
     
-    The zip holds four files:
+    Zip-tiedostossa on neljä tiedostoa:
     
-    * `AAPS V4_0_2.wfs`: the project. Open it in [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), change what you like, and install it on the watch from there.
+    * `AAPS V4_0_2.wfs`: projekti. Avaa se [Watch Face Studiossa](https://developer.samsung.com/watch-face-studio/download.html), muuta haluamasi ja asenna se sieltä kelloon.
     * `com.watchfacestudio.aapsv4.apk`: kellotaulu sellaisenaan, valmiina asennettavaksi [adb-työkalulla](https://developer.android.com/tools/releases/platform-tools): `adb install com.watchfacestudio.aapsv4.apk`, kun kello on yhdistetty ADB-virheenkorjauksella.
     * `README.txt`: kaksi suositeltua komplikaatioiden asetusta, samat kuin [Wear OS -sivulla](#wearos-complications-watchface-setup).
-    * `AAPS V4.png`: a preview.
+    * `AAPS V4.png`: esikatselukuva.
     
     ```{admonition} Tämä ei ole mukautettu kellotaulu
     :class: note
-    Zip-tiedosto ei ole **Wear**-lisäosan **Lataa kellotaulu** -toiminnolla ladattava mukautettu kellotaulu, eikä puhelin voi asentaa sitä. It must be unzipped and installed on the watch with Watch Face Studio or adb, as above.
+    Zip-tiedosto ei ole **Wear**-lisäosan **Lataa kellotaulu** -toiminnolla ladattava mukautettu kellotaulu, eikä puhelin voi asentaa sitä. Se on purettava ja asennettava kelloon Watch Face Studiolla tai adb:llä, kuten yllä.

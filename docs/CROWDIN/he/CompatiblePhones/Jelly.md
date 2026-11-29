@@ -2,20 +2,20 @@
 
 ## Jelly Star Mini
 
-**Features**
+**תכונות**
 
 * Android 13
 * 8 GB RAM
 
-**Advantages**
+**יתרונות**
 
-* It's really small.
+* הוא קטן מאוד.
 * גם אם מספרים לאנשים, ייתכן שהם לא יראו בו טלפון חכם רגיל, ויקבלו אותו ביתר קלות כחריג במקומות שבהם בדרך כלל אסור להשתמש בטלפונים.
 
-**Disadvantages**
+**חסרונות**
 
 * מומלץ רק למשתמשי לולאה מנוסים. חלק מההגדרות קשות לזיהוי: צריך לדעת מניסיון עם טלפון Android גדול שמריץ AAPS איך ואיפה נמצא כל דבר. חלק מהלחצנים של AAPS קטנים וקשה ללחוץ עליהם: צריך מגע מדויק, וזה לא מתאים לאצבעות עבות.
-* Can only be used as LooperPhone. It's better to have a normal smartphone in your pocket. 
+* ניתן להשתמש בו רק כטלפון לולאה. עדיף להחזיק טלפון חכם רגיל בכיס. 
 
 ### אופטימיזציה של חיי הסוללה
 
@@ -27,7 +27,7 @@
 
 ![](../images/Jelly_Settings2.png)
 
-You can enable NFC for Libre sensors.
+ניתן להפעיל NFC עבור חיישני Libre.
 
 ![](../images/Jelly_Settings3.png)
 
@@ -39,7 +39,7 @@ You can enable NFC for Libre sensors.
 
 ### Google Play Protect
 
-Remember to disable Google Play Protect.
+זכרו להשבית את Google Play Protect.
 
 ### Remote Connection עבור Wear apk
 

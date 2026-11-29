@@ -10,12 +10,12 @@ Kontrollera att bryggan och appen du vill använda fungerar med din sensor.
 Några bryggor finns fortfarande att köpa:
 
 -   [MiaoMiao Reader](https://www.miaomiao.cool/) (version 1, 2 eller 3) finns också på AliExpress.
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). Finns också på AliExpress.
+-   Bubble / Mini / Nano från europeiska återförsäljare ([BubbleShop](https://bubbleshop.eu/)) eller för ryska användare [här](https://vk.com/saharmonitor/). Finns också på AliExpress.
 -   Atom för ryska användare.
 
 ## 1. Använda xDrip
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
+-   xDrip stöder Miaomiao, Blucon, Atom och LibreAlarm.
 -   Du kan tryggt ladda ned [senaste APK (stable)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk). Om du behöver nya funktioner ska du i stället använda senaste [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases).
 -   Följ instruktionerna på [sidan om xDrip-inställningar](../CompatibleCgms/xDrip.md).
 -    Du behöver också OOP2 för Libre 1 US (och Libre 2 EU).

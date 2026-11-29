@@ -14,7 +14,7 @@ Omnipod 5 ([svetainė](https://www.omnipod.com/))
 
 ![Kuriama Omnipod 5 tvarkyklė](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Kaip veikia kuriama tvarkyklė, žr. [Omnipod 5](../CompatiblePumps/Omnipod5.md).
 
 Tandem: t:Mobi ([svetainė](https://www.tandemdiabetes.com/))
 
@@ -99,11 +99,11 @@ Tandem: t:Mobi ([svetainė](https://www.tandemdiabetes.com/))
 
 **oref1 (SMB) arba bolusams:**
 
-- Set Bolus
+- Nustatyti bolusą
 
 **Pageidautina**
 
-- Cancel Bolus
+- Atšaukti bolusą
 - Gauti valandinės bazės profilį (beveik būtina)
 - Nustatyti valandinės bazės profilį (pageidautina)
 - Nuskaityti istoriją 
@@ -111,7 +111,7 @@ Tandem: t:Mobi ([svetainė](https://www.tandemdiabetes.com/))
 **Kita (nebūtina, bet pageidautina)**
 
 - Nustatyti ištęstą bolusą
-- Cancel Extended Bolus
+- Atšaukti ištęstą bolusą
 - Nuskaityti istoriją
 - Nuskaityti BPD
 

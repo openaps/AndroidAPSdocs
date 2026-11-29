@@ -31,7 +31,7 @@
 图片展示的是从 **AAPS** 3.4（第 1 至 3 步）迁移到 **AAPS** 4（第 6 至 8 步）。其他版本的界面会稍有不同。
 
 (reinstall-aaps-export)=
-### 1. Export your settings
+### 1. 导出您的设置
 
 使用手机上当前安装的 **AAPS** 导出您的设置。详情请参见[设置导出](#ExportImportSettings-Settings-Export)。
 

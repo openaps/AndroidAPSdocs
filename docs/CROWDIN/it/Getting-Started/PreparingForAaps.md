@@ -1,119 +1,119 @@
 # Prepararsi a iniziare con AAPS
 
-Benvenuto. This documentation aims to guide users who are preparing to set up and start using the Android Artificial Pancreas System (**AAPS**).
+Benvenuto. Questa documentazione vuole guidare chi si prepara a configurare e iniziare a usare l'Android Artificial Pancreas System (**AAPS**).
 
 ## Orientarsi nella documentazione
 
-An **index** and explanation of the documentation structure can be found [here](../index.md), you can also reach it by clicking on the **AAPS** symbol at the top left of the documentation. There you will find an overview of the purpose of the different documentation sections. You can also use the headings to the left of this page to navigate through the documentation. Finally, there is a handy search function, directly below the **AAPS** symbol.
+Un **indice** con la spiegazione della struttura della documentazione si trova [qui](../index.md). Puoi arrivarci anche cliccando sul simbolo di **AAPS** in alto a sinistra nella documentazione. Lì trovi una panoramica dello scopo delle varie sezioni della documentazione. Puoi anche usare i titoli a sinistra di questa pagina per muoverti nella documentazione. Infine c'è una comoda funzione di ricerca, subito sotto il simbolo di **AAPS**.
 
-We aim to make it easy to determine both the capabilities and limitations of **AAPS**. It can be disappointing to discover after investing time in reading the documentation that you might not have a compatible insulin pump or CGM, or that **AAPS** offers different functionality than hoped for.
+Il nostro obiettivo è rendere facile capire sia le possibilità sia i limiti di **AAPS**. Può essere deludente scoprire, dopo aver speso tempo a leggere la documentazione, che non hai un micro o un CGM compatibile, oppure che **AAPS** offre funzioni diverse da quelle che speravi.
 
-Many experience-related details in the **AAPS** documentation make more sense when you are actually using **AAPS** in real-time. Just as it is difficult to learn a sport only by reading the rules, it takes a combination of learning the foundations of the rules for safely operating **AAPS** and then learning how best to apply those rules as you start to use **AAPS**.
+Molti dettagli legati all'esperienza nella documentazione di **AAPS** si capiscono meglio quando usi **AAPS** in tempo reale. Come è difficile imparare uno sport solo leggendo le regole, servono due cose: imparare le basi delle regole per usare **AAPS** in sicurezza e poi imparare come applicarle al meglio quando inizi a usare **AAPS**.
 
 (preparing-safety-first)=
 
-## Safety First
+## Prima di tutto la sicurezza
 “Da un grande potere derivano grandi responsabilità…”
 
 ### Sicurezza tecnica
-**AAPS** has an extensive set of safety features. These impose constraints which are gradually removed through staged completion of a series of [Objectives](../SettingUpAaps/CompletingTheObjectives.md) which involve testing specific parameters and answering multiple choice questions. **AAPS** features are unlocked as the Objectives are successfully completed. This process allows the user to migrate safely in stages from Open Loop to Closed Loop, while learning about the different features of **AAPS**.
+**AAPS** ha molte funzioni di sicurezza. Impongono dei limiti che vengono tolti gradualmente completando una serie di [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md), in cui provi parametri specifici e rispondi a domande a risposta multipla. Le funzioni di **AAPS** si sbloccano man mano che completi gli Obiettivi. Questo percorso permette all'utente di passare in sicurezza, per gradi, dal Loop aperto al Loop chiuso, imparando intanto le varie funzioni di **AAPS**.
 
-The [Objectives](../SettingUpAaps/CompletingTheObjectives.md) have been designed to achieve the best possible introduction to **AAPS**, taking into consideration the typical errors and general trends **AAPS** developers have observed with new users. Mistakes can happen because the beginner is inexperienced and too eager to get started with **AAPS**, or has overlooked key points. The [Objectives](../SettingUpAaps/CompletingTheObjectives.md) aim to minimize these issues.
+Gli [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md) sono pensati per offrire la migliore introduzione possibile ad **AAPS**, tenendo conto degli errori tipici e delle tendenze generali che gli sviluppatori di **AAPS** hanno osservato nei nuovi utenti. Possono capitare errori perché il principiante è inesperto e ha troppa fretta di iniziare con **AAPS**, oppure ha trascurato punti importanti. Gli [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md) servono a ridurre questi problemi.
 
 ### Sicurezza medica
 ```{admonition} Avoid permanent and painful damage to your eyes and nerves
 :class: danger
-Caution is advised concerning rapid improvements in blood glucose control and lowering of HbA1c 
+Attenzione ai miglioramenti rapidi del controllo della glicemia e alla riduzione rapida della HbA1c 
 ```
 
-An important safety consideration is that a **rapid reduction in HbA1c and improved blood glucose control in those who have had elevated glucose levels for some time can cause permanent damage**. Many people with diabetes are unaware of this, and not all clinicians make their patients aware of this issue.
+Un aspetto importante per la sicurezza è che **una riduzione rapida della HbA1c e un miglior controllo della glicemia, in chi ha avuto glicemie alte per un certo tempo, può causare danni permanenti**. Molte persone con diabete non lo sanno, e non tutti i medici informano i loro pazienti su questo rischio.
 
-This damage can include **sight loss, and permanent neuropathy (pain)**. It is possible to avoid this damage occurring, by reducing average glucose levels more slowly. If you currently have an elevated HbA1c and are moving to **AAPS** (or any other closed loop system), _please_ discuss this potential risk with your clinical team before starting, and agree a timescale with gradually decreasing safe glucose targets with them. You can easily set higher glucose targets in **AAPS** initially (currently, the highest target you can select is 11.1 mmol/L but you can also maintain a purposefully weak profile if needed), and then reduce the target as the months pass.
+Questi danni possono comprendere **perdita della vista e neuropatia permanente (dolore)**. Si può evitare questo danno riducendo più lentamente i livelli medi di glicemia. Se al momento hai la HbA1c alta e passi ad **AAPS** (o a un altro sistema a loop chiuso), _ti prego_: parla di questo possibile rischio con il tuo team clinico prima di iniziare e concorda con loro tempi e target di glicemia sicuri, da abbassare gradualmente. All'inizio puoi impostare in **AAPS** target di glicemia più alti (al momento il target più alto che puoi scegliere è 11,1 mmol/L, ma se serve puoi anche tenere di proposito un profilo debole) e poi abbassare il target con il passare dei mesi.
 
 #### Quanto velocemente posso ridurre la mia HbA1c senza rischiare danni permanenti?
 
-One retrospective [study](https://pubmed.ncbi.nlm.nih.gov/1464975/) of 76 patients reported that the risk of progression of retinopathy increased by 1.6 times, 2.4 times and 3.8 times if the HbA1c dropped 1%, 2% or 3% respectively over a 6 month period. They suggested that the **"decrease in HbA1c value during any 6-month period should be limited to less than 2% in order to prevent the progression of retinopathy....Too rapid a decrease at the initiation of glycemic control could cause severe or transient exacerbation of the progression of retinopathy."**
+Uno [studio](https://pubmed.ncbi.nlm.nih.gov/1464975/) retrospettivo su 76 pazienti ha riportato che il rischio di progressione della retinopatia aumentava di 1,6, 2,4 e 3,8 volte se la HbA1c scendeva rispettivamente dell'1%, del 2% o del 3% in un periodo di 6 mesi. Hanno suggerito che **"la riduzione del valore di HbA1c in un periodo di 6 mesi dovrebbe essere limitata a meno del 2% per evitare la progressione della retinopatia... Una riduzione troppo rapida all'inizio del controllo glicemico potrebbe causare un peggioramento grave o transitorio della progressione della retinopatia."**
 
-N.B. If you use different HbA1c units (mmol/mol rather than %), click [here](https://www.diabetes.co.uk/hba1c-units-converter.html) for an HbA1c calculator tool.
+N.B. Se usi altre unità per la HbA1c (mmol/mol invece di %), clicca [qui](https://www.diabetes.co.uk/hba1c-units-converter.html) per uno strumento di conversione della HbA1c.
 
-In another retrospective [evaluation](https://academic.oup.com/brain/article/138/1/43/337923) of 954 patients, researchers noted that:
+In un'altra [valutazione](https://academic.oup.com/brain/article/138/1/43/337923) retrospettiva su 954 pazienti, i ricercatori hanno rilevato che:
 
-**"With a decrease in HbA1c of 2–3% points over 3 months there was a 20% absolute risk of developing treatment-induced neuropathy in diabetes, with a decrease in HbA1c of >4% points over 3 months the absolute risk of developing treatment-induced neuropathy in diabetes exceeded 80%."**
+**"Con una riduzione della HbA1c di 2-3 punti percentuali in 3 mesi, il rischio assoluto di sviluppare una neuropatia diabetica indotta dal trattamento era del 20%; con una riduzione della HbA1c di >4 punti percentuali in 3 mesi, il rischio assoluto di sviluppare una neuropatia diabetica indotta dal trattamento superava l'80%."**
 
-A [commentary](https://academic.oup.com/brain/article/138/1/2/340563) on this work agreed that to avoid complications **the goal should be to reduce A1c by <2% over 3 months.** You can read other reviews on the topic [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6587545/pdf/DOM-21-454.pdf) and [here](https://www.mdpi.com/1999-4923/15/7/1791).
+Un [commento](https://academic.oup.com/brain/article/138/1/2/340563) a questo lavoro concorda che, per evitare complicanze, **l'obiettivo dovrebbe essere ridurre la HbA1c di meno del 2% (<2%) in 3 mesi.** Altre revisioni sull'argomento si trovano [qui](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6587545/pdf/DOM-21-454.pdf) e [qui](https://www.mdpi.com/1999-4923/15/7/1791).
 
-It is generally recognized that _newly_ diagnosed type 1 diabetics (who often have very high HbA1c at diagnosis, before starting insulin therapy) appear to be able to rapidly reduce their HbA1c immediately after diagnosis without encountering these risks to the same extent, because they have not had elevated blood glucose levels for such a sustained period. However, it is still a consideration which you should discuss with your clinician.
+In genere si ritiene che chi ha una diagnosi _recente_ di diabete di tipo 1 (che spesso alla diagnosi, prima di iniziare la terapia insulinica, ha una HbA1c molto alta) riesca a ridurre rapidamente la HbA1c subito dopo la diagnosi senza correre questi rischi nella stessa misura, perché non ha avuto glicemie alte per un periodo così lungo. È comunque un aspetto da valutare, e ne devi parlare con il tuo medico.
 
 (PreparingForAaps-no-sglt-2-inhibitors)=
-### No SGLT-2 inhibitors
+### Niente inibitori di SGLT-2
 
 ```{admonition} NO SGLT-2 inhibitors
 :class: danger
-SGLT-2 inhibitors, also called gliflozins, inhibit reabsorption of glucose in the kidney. Gliflozins incalculably lower blood sugar levels, and so you MUST NOT take them while using a closed loop system like AAPS! There would be a significant risk of ketoacidosis and/or hypoglycemia! The combination of this medication with a system that lowers basal rates in order to increase BG is especially dangerous. 
+Gli inibitori di SGLT-2, detti anche gliflozine, inibiscono il riassorbimento del glucosio nel rene. Le gliflozine abbassano la glicemia in modo imprevedibile, quindi NON devi assumerle mentre usi un sistema a loop chiuso come AAPS! Ci sarebbe un rischio importante di chetoacidosi e/o di ipoglicemia! La combinazione di questo farmaco con un sistema che riduce le basali per far salire la glicemia è particolarmente pericolosa. 
 
 In breve:
 - **Esempio 1: rischio di ipoglicemia**
->A pranzo usi **AAPS** per fare un bolo per 45 g di carboidrati che mangi. The problem is that, unbeknownst to AAPS, the inhibitors cause the body to eliminate some of the carbs. This leaves your body with too much insulin compared to the absorbed carbs, resulting in hypoglycemia.
+>A pranzo usi **AAPS** per fare un bolo per 45 g di carboidrati che mangi. Il problema è che, senza che AAPS lo sappia, gli inibitori fanno eliminare al corpo una parte dei carboidrati. Così il tuo corpo ha troppa insulina rispetto ai carboidrati assorbiti, e ne risulta un'ipoglicemia.
 
-- **Example 2: risk of Ketoacidosis**
->The inhibitors eliminate some of the carbs in the background, causing a reduction in your BG. **AAPS** will automatically instruct the pump to decrease insulin intake, including basal. Over time this can result in your BG remaining below target value, to the point where the body does not have enough background insulin to absorb any carbs, resulting in ketoacidosis. Ordinarily, ketoacidosis develops in T1D patients because their pump fails, which would trigger alerts on their phone and be noticeable due to a high BG value. However, the danger with gliflozins is that there would be no AAPS alerts, as the pump remains operational and the BG potentially remains within target.
+- **Esempio 2: rischio di chetoacidosi**
+>Gli inibitori eliminano in sottofondo una parte dei carboidrati, e la tua glicemia scende. **AAPS** dirà automaticamente al micro di ridurre l'insulina, compresa la basale. Col tempo la tua glicemia può restare sotto il target, fino al punto in cui il corpo non ha abbastanza insulina di fondo per assorbire i carboidrati, e ne risulta una chetoacidosi. Di solito la chetoacidosi nei pazienti con diabete di tipo 1 si sviluppa perché il micro si guasta: questo fa scattare avvisi sul telefono e si nota per la glicemia alta. Con le gliflozine, invece, il pericolo è che AAPS non dia nessun avviso, perché il micro continua a funzionare e la glicemia può restare nel target.
 
-Common brand names of SGLT-2 inhibitors include: Invokana, Farxiga, Jardiance, Glyxambi, Synjardy, Steglatro, and Xigduo XR, others.
+Tra i nomi commerciali più comuni degli inibitori di SGLT-2 ci sono: Invokana, Farxiga, Jardiance, Glyxambi, Synjardy, Steglatro e Xigduo XR, e altri.
 ```
 
 
-### Key principles of looping with AAPS
+### Principi fondamentali del loop con AAPS
 
-The key principles and concepts of looping must be understood before using **AAPS**. This is achieved by investing your personal time into reading the **AAPS** documentation, and completing the Objectives which aim to provide you with a solid platform for safe and effective use of **AAPS**. The volume of **AAPS** documentation may seem overwhelming at first but be patient and trust the process - with the proper approach, you'll get there!
+Prima di usare **AAPS** devi capire i principi e i concetti fondamentali del loop. Per farlo devi dedicare del tuo tempo a leggere la documentazione di **AAPS** e a completare gli Obiettivi, che ti danno una base solida per usare **AAPS** in modo sicuro ed efficace. All'inizio la documentazione di **AAPS** può sembrare enorme, ma abbi pazienza e fidati del percorso: con l'approccio giusto ci arriverai!
 
-The speed of progression will depend upon the individual, but be aware that completion of all the objectives typically takes 6 - 9 weeks. Many people start to build, install and set up **AAPS** well in advance of starting to use it. To aid with this, the system has a "virtual pump" which can be used during completion of the early objectives, so that you can become familiar with **AAPS** without actually using it to deliver insulin. A detailed breakdown of the timeline is given below, be aware that by objective 7 of **AAPS** you are closed looping, the later objectives add in additional features like **SMB** and **automations** which are useful to some users, but not essential to the core function of **AAPS**.
+La velocità dipende da ogni persona, ma tieni presente che per completare tutti gli obiettivi di solito servono da 6 a 9 settimane. Molte persone iniziano a creare, installare e configurare **AAPS** con largo anticipo rispetto a quando lo useranno. Per aiutarti, il sistema ha un "micro virtuale" che puoi usare mentre completi i primi obiettivi. Così impari a conoscere **AAPS** senza usarlo davvero per erogare insulina. Qui sotto trovi una tempistica dettagliata. Tieni presente che con l'obiettivo 7 di **AAPS** sei già in loop chiuso. Gli obiettivi successivi aggiungono funzioni come **SMB** e le **automazioni**, utili ad alcuni utenti ma non essenziali per la funzione principale di **AAPS**.
 
-Success with **AAPS** requires a proactive approach, a willingness to reflect on the BG data and flexibility to make the necessary adjustments to **AAPS** in order to improve your outcomes. Just as it is nearly impossible to learn to play a sport by reading about the rules alone, the same can be said of **AAPS**.
+Per riuscire con **AAPS** serve un approccio attivo, la voglia di riflettere sui dati della glicemia e la flessibilità di fare le modifiche necessarie ad **AAPS** per migliorare i tuoi risultati. Come è quasi impossibile imparare uno sport leggendo solo le regole, lo stesso vale per **AAPS**.
 
 #### Metti in conto ritardi e piccoli problemi per configurare tutto e farlo funzionare
 
-In the preliminary stages of getting started with **AAPS**, you may experience difficulties getting all the components of the loop communicating effectively with each other (and potential followers), and when fine-tuning your settings. Some glitches cannot be resolved until **AAPS** is used in everyday life, but plenty of help is available on the Facebook group and Discord. Please plan accordingly and choose "good" times, like a quiet morning of a weekend (i.e. not late at night or when you are tired, or before a big meeting or travel) to troubleshoot and resolve issues.
+Nelle prime fasi con **AAPS** puoi avere difficoltà a far comunicare bene tra loro tutti i componenti del loop (ed eventuali follower) e a mettere a punto le impostazioni. Alcuni problemi si risolvono solo quando usi **AAPS** nella vita di tutti i giorni, ma nel gruppo Facebook e su Discord trovi molto aiuto. Organizzati di conseguenza e scegli momenti "buoni", come una mattina tranquilla del fine settimana (cioè non a tarda sera, non quando sei stanco, non prima di una riunione importante o di un viaggio) per risolvere i problemi.
 
 #### Compatibilità della tecnologia
 
-**AAPS** is only compatible with certain types of insulin pumps, CGMs and phones, and some technology may not be available for use in various countries. In order to avoid any disappointment or frustrations, please read the [CGM](../Getting-Started/CompatiblesCgms.md), [pump](../Getting-Started/CompatiblePumps.md) and [phone](../Getting-Started/Phones.md) sections.
+**AAPS** è compatibile solo con certi tipi di micro per insulina, CGM e telefoni, e alcune tecnologie potrebbero non essere disponibili in certi paesi. Per evitare delusioni e frustrazioni, leggi le sezioni sui [CGM](../Getting-Started/CompatiblesCgms.md), sui [micro](../Getting-Started/CompatiblePumps.md) e sui [telefoni](../Getting-Started/Phones.md).
 
-#### App build time and progressing to full looping
+#### Tempo per creare l'app e passaggio al loop completo
 
-Il tempo per fare la build dell'app **AAPS** dipende dalla tua esperienza e dalle tue capacità tecniche. Typically for inexperienced users, it can take up to half a day or a full day (with help from the community) in order to build **AAPS**. The process will significantly speed up for newer **AAPS** versions, as you become more experienced.
+Il tempo per fare la build dell'app **AAPS** dipende dalla tua esperienza e dalle tue capacità tecniche. Di solito, per un utente senza esperienza servono da mezza giornata a una giornata intera (con l'aiuto della community) per creare **AAPS**. Il processo diventa molto più veloce con le versioni più recenti di **AAPS** e man mano che acquisti esperienza.
 
-Several parts of this documentation are dedicated to helping you through the build process:
+Diverse parti di questa documentazione ti aiutano durante la creazione:
 
-- [Building AAPS](../SettingUpAaps/BuildingAaps.md) takes you step-by-step through building the app and installing it on your phone;
+- [Creare AAPS](../SettingUpAaps/BuildingAaps.md) ti guida passo per passo nella creazione dell'app e nella sua installazione sul telefono;
 
-- the [FAQ](../UsefulLinks/FAQ.md) answers common questions and explains the errors most likely to occur; and
+- le [Domande frequenti (FAQ)](../UsefulLinks/FAQ.md) rispondono alle domande più comuni e spiegano gli errori più probabili;
 
-- the [Troubleshooting](../GettingHelp/GeneralTroubleshooting.md) hub collects solutions to the most frequent problems, organised by topic.
+- la pagina [Risoluzione problemi](../GettingHelp/GeneralTroubleshooting.md) raccoglie le soluzioni ai problemi più frequenti, organizzate per argomento.
 
-How long it takes to get to closed looping depends on the individual; an approximate timeline for reaching full looping with **AAPS** is given [below](#preparing-how-long-will-it-take).
+Il tempo per arrivare al loop chiuso dipende da ogni persona. Una tempistica indicativa per arrivare al loop completo con **AAPS** si trova [qui sotto](#preparing-how-long-will-it-take).
 
 
-#### Keystore & configuration settings export file
+#### Keystore e file di esportazione delle impostazioni
 
-A “keystore” (.jks file) is a password encrypted file unique to your own copy of **AAPS**. Your Android phone uses it to ensure that nobody else can upgrade your own copy without the keystore. In short, as part of the **AAPS** build, you should:
+Il “keystore” (file .jks) è un file protetto da password, unico per la tua copia di **AAPS**. Il tuo telefono Android lo usa per assicurarsi che nessun altro possa aggiornare la tua copia senza il keystore. In breve, quando crei **AAPS** devi:
 
-1.  Save your keystore file (.jks file used to sign your app) in a safe place;
+1.  Salva il tuo file keystore (il file .jks usato per firmare l'app) in un posto sicuro;
 
 2.  Annotare la password del tuo file keystore.
 
-How you save the keystore depends on your build method:
+Come salvare il keystore dipende dal metodo di build:
 
-- **Android Studio (computer) build**: the keystore is created during the build — see [Generate signed APK](#Building-APK-generate-signed-apk) for instructions on where to save it.
-- **AAPS Builder**: conserva il file di backup `aaps-keystore.jks` che la pagina di configurazione ti ha offerto quando hai creato la chiave, insieme alla sua password e al suo alias. If you uploaded your own keystore, keep that file.
-- **Browser build with a fork**: use the dedicated [Export keystore](#ci-keystore-export) workflow to download a copy to your Google Drive.
+- **Build con Android Studio (computer)**: il keystore viene creato durante la build. Vedi [Generare l'APK firmato](#Building-APK-generate-signed-apk) per sapere dove salvarlo.
+- **AAPS Builder**: conserva il file di backup `aaps-keystore.jks` che la pagina di configurazione ti ha offerto quando hai creato la chiave, insieme alla sua password e al suo alias. Se hai caricato un tuo keystore, conserva quel file.
+- **Build dal browser con un fork**: usa il workflow dedicato [Export keystore](#ci-keystore-export) per scaricare una copia nel tuo Google Drive.
 
-This will ensure that you can use that exact same keystore file each time an updated version of **AAPS** is created. In media servono 2 aggiornamenti di **AAPS** all'anno.
+Così potrai usare esattamente lo stesso file keystore ogni volta che viene creata una nuova versione di **AAPS**. In media servono 2 aggiornamenti di **AAPS** all'anno.
 
-In addition, **AAPS** provides the ability to [export all your configuration settings](../Maintenance/ExportImportSettings.md). This ensures that you can safely recover your system while changing phones, upgrading/reinstalling the application with minimum disruption. 
+Inoltre **AAPS** permette di [esportare tutte le impostazioni di configurazione](../Maintenance/ExportImportSettings.md). Così puoi recuperare il sistema in sicurezza quando cambi telefono o aggiorni/reinstalli l'app, con il minimo disagio. 
 
-#### Troubleshooting
+#### Risoluzione problemi
 
-Please feel free to reach out to the AAPS community if there is anything you feel unsure about - there is no such thing as a silly question! Tutti gli utenti, con qualsiasi livello di esperienza, sono invitati a fare domande. Response times to questions are usually quick due to the number of **AAPS** users.
+Se hai dubbi, rivolgiti pure alla community di AAPS: non esistono domande stupide! Tutti gli utenti, con qualsiasi livello di esperienza, sono invitati a fare domande. I tempi di risposta di solito sono rapidi, grazie al numero di utenti di **AAPS**.
 
 ##### [chiedi nel gruppo Facebook di AAPS](https://www.facebook.com/groups/AndroidAPSUsers/)
 
@@ -123,127 +123,127 @@ Please feel free to reach out to the AAPS community if there is anything you fee
 
 
 
-#### [Where to go for help](../GettingHelp/WhereCanIGetHelp.md)?
+#### [Dove posso trovare aiuto](../GettingHelp/WhereCanIGetHelp.md)?
 
-This section is aimed to provide new users with links on resources in order to get help including accessing community support made up of both new and experienced users who can clarify questions, and resolve the usual pitfalls that come with AAPS.
+Questa sezione offre ai nuovi utenti link a risorse per trovare aiuto, compreso il supporto della community, fatta di utenti nuovi ed esperti che possono chiarire i dubbi e risolvere i problemi più comuni di AAPS.
 
 #### [Sezione per i medici](../UsefulLinks/ClinicianGuideToAaps.md)
 
-This is a [section specifically for clinicians](../UsefulLinks/ClinicianGuideToAaps.md) who want to know more about AAPS and open source artificial pancreas technology. There is also guidance on [how to talk to your clinical team](#introduction-how-can-i-approach-discussing-aaps-with-my-clinical-team) in the Introduction.
+Questa è una [sezione dedicata ai medici](../UsefulLinks/ClinicianGuideToAaps.md) che vogliono saperne di più su AAPS e sulla tecnologia open source del pancreas artificiale. Nell'Introduzione trovi anche una guida su [come parlarne con il tuo team clinico](#introduction-how-can-i-approach-discussing-aaps-with-my-clinical-team).
 
-## What are we going to build and install?
+## Cosa creeremo e installeremo?
 
-This diagram provides an overview of the key components (both hardware and software) of the **AAPS** system:
+Questo schema offre una panoramica dei componenti principali (hardware e software) del sistema **AAPS**:
 
 ![preparing_overview](../images/preparing_images/AAPS_preparing_overview_01.png)
 
 
-In addition to the three basic hardware components (phone, pump, glucose sensor), we also need: 1) The **AAPS** app 2) A reporting server and 3) A continuous glucose monitor (CGM) app
+Oltre ai tre componenti hardware di base (telefono, micro, sensore della glicemia), servono anche: 1) L'app **AAPS** 2) Un server per i report e 3) Un'app per il monitoraggio continuo della glicemia (CGM)
 
-### 1) An Android Phone Application: **AAPS**
+### 1) Un'app per telefono Android: **AAPS**
 
-**AAPS** è un'app che funziona su smartphone e dispositivi Android. You are going to build the **AAPS** app (an apk file) yourself, using a step-by-step guide, by downloading the **AAPS** source code from GitHub, installing the necessary programs (Android Studio, GitHub desktop) on your computer and building your own copy of **AAPS** app. You will then transfer the **AAPS** app across to your smartphone (by email, USB cable _etc._) and install it.
+**AAPS** è un'app che funziona su smartphone e dispositivi Android. Creerai da solo l'app **AAPS** (un file apk), seguendo una guida passo per passo: scaricherai il codice sorgente di **AAPS** da GitHub, installerai sul computer i programmi necessari (Android Studio, GitHub Desktop) e creerai la tua copia dell'app **AAPS**. Poi trasferirai l'app **AAPS** sul tuo smartphone (per e-mail, con un cavo USB _ecc._) e la installerai.
 
-### 2) A reporting server: Nightscout (Tidepool*)
+### 2) Un server per i report: Nightscout (Tidepool*)
 
-In order to fully take advantage of **AAPS**, you need to set up a Nightscout server. You can [do this yourself](https://nightscout.github.io/nightscout/new_user/#free-diy) or alternatively, pay a small fee for a [managed Nightscout service](https://nightscout.github.io/#nightscout-as-a-service) to be set up for you. Nightscout is used to collect data from **AAPS** over time and can generate detailed reports correlating CGM and insulin patterns. It is also possible for caregivers to use Nightscout to remotely communicate with the **AAPS** application, to oversee their child’s diabetic management. Such remote communication features include real-time monitoring of glucose and insulin levels, remote bolusing of insulin (by texting) and meal announcements. Attempting to analyze your diabetes performance by looking at CGM data separately from the pump data is like driving a car where the driver is blind and the passenger describes the scene. Tidepool is also available as an alternative to Nightscout.
+Per sfruttare **AAPS** al massimo devi configurare un server Nightscout. Puoi [farlo da solo](https://nightscout.github.io/nightscout/new_user/#free-diy) oppure pagare una piccola somma per un [servizio Nightscout gestito](https://nightscout.github.io/#nightscout-as-a-service) che lo configura per te. Nightscout serve a raccogliere i dati di **AAPS** nel tempo e può creare report dettagliati che mettono in relazione i dati del CGM e l'andamento dell'insulina. I caregiver possono anche usare Nightscout per comunicare da remoto con l'app **AAPS** e seguire la gestione del diabete del loro bambino. Queste funzioni di comunicazione remota comprendono il monitoraggio in tempo reale di glicemia e insulina, i boli da remoto (con un SMS) e gli annunci dei pasti. Cercare di analizzare l'andamento del tuo diabete guardando i dati del CGM separati da quelli del micro è come guidare un'auto con il conducente cieco e il passeggero che descrive il paesaggio. Tidepool è disponibile come alternativa a Nightscout.
 
-### 3) CGM sensor app
+### 3) L'app per il sensore CGM
 
-Depending on your glucose sensor/CGM, you will need a compatible app for receiving glucose readings and sending them to **AAPS**. The different options are shown below and more information is given in the [compatible CGMs section](../Getting-Started/CompatiblesCgms.md):
+In base al tuo sensore della glicemia/CGM, ti serve un'app compatibile per ricevere i valori della glicemia e inviarli ad **AAPS**. Le diverse opzioni sono mostrate qui sotto, e altre informazioni si trovano nella [sezione sui CGM compatibili](../Getting-Started/CompatiblesCgms.md):
 
 ![dexcom_options](../images/preparing_images/AAPS_connectivity_Dex_02.png) ![libre_options](../images/preparing_images/AAPSconnectivity_libre.png) ![eversense_options](../images/preparing_images/AAPS_connectivity_eversense.png)
 
 ### Manutenzione del sistema **AAPS**
 
-Both **Nightscout** and **AAPS** must be updated approximately once a year, as improved versions are released. In some cases, the update can be delayed, in others it is strongly recommended or considered essential for safety. Notification of these updates will be given on the Facebook groups and Discord servers. The release notes will make it clear what the scenario is. There are likely to be many people asking similar questions to you at update time, and you will have support for performing the updates.
+Sia **Nightscout** sia **AAPS** vanno aggiornati circa una volta all'anno, quando escono versioni migliorate. In alcuni casi l'aggiornamento si può rimandare, in altri è fortemente consigliato o ritenuto essenziale per la sicurezza. Gli aggiornamenti vengono annunciati nei gruppi Facebook e sui server Discord. Le note di rilascio spiegano chiaramente di quale caso si tratta. Al momento degli aggiornamenti molte persone faranno domande simili alle tue e avrai supporto per eseguirli.
 
 (preparing-how-long-will-it-take)=
 ## Quanto tempo serve per configurare tutto?
 
-As mentioned earlier, using **AAPS** is more of a “journey” that requires investment of your personal time. It is not a one-time setup. Current estimates for building **AAPS**, installing and configuring **AAPS** and **CGM** software and getting from open loop to hybrid closed looping with **AAPS** are about 4 to 6 months overall. It is therefore suggested that you prioritize building the **AAPS** app and working through the early objectives as soon as possible, even if you are still using a different insulin delivery system (you can use a virtual pump up to objective 5).
+Come detto prima, usare **AAPS** è più un “viaggio” che richiede tempo personale. Non è una configurazione che si fa una volta sola. Le stime attuali per creare **AAPS**, installare e configurare **AAPS** e il software **CGM** e passare dal loop aperto al loop chiuso ibrido con **AAPS** sono di circa 4-6 mesi in tutto. Ti consigliamo quindi di dare la priorità alla creazione dell'app **AAPS** e ai primi obiettivi il prima possibile, anche se usi ancora un altro sistema di erogazione dell'insulina (fino all'obiettivo 5 puoi usare un micro virtuale).
 
-Some of the objectives require a given amount of days to pass to make sure you understand the new functionality. It is not possible to bypass this waiting time; these minimum waiting times have been set for your own safety.
+Alcuni obiettivi richiedono che passi un certo numero di giorni, per assicurarsi che tu abbia capito la nuova funzione. Non si può saltare questa attesa: questi tempi minimi sono stati fissati per la tua sicurezza.
 
-Here is an approximate timeframe:
+Ecco una tempistica indicativa:
 
-| Attività                                                      |            Approx time            |
-| ------------------------------------------------------------- |:---------------------------------:|
-| Initial reading of the documentation                          |            1-2 giorni             |
-| Configuring GitHub to allow the browser build                 |              1-4 ore              |
-| Setting up a reporting server                                 |               1 ora               |
-| Installare un'app CGM (xDrip, BYODA, …)                       |               1 ora               |
-| Configuring CGM → xDrip → AAPS initially                      |               1 ora               |
-| Configuring AAPS → pump initially                             |               1 ora               |
-| Configuring AAPS → Nightscout/Tidepool (reporting only)       |               1 ora               |
-| Optional: Configuring Nightscout ↔ **AAPS** & NSFollowers     |               1 ora               |
-| Objective 1: Setting up visualization and monitoring          |               1 ora               |
-| Obiettivo 2: Impara a controllare AAPS                        |               2 ore               |
-| Objective 3: Prove your knowledge                             |         Fino a 14 giorni          |
-| Obiettivo 4: Avvio in un loop aperto                          |          Minimo 7 giorni          |
-| Objective 5: Understanding your open loop                     |             7 giorni              |
-| Objective 6: Starting to close the loop (Low Glucose Suspend) |    Minimo 5, fino a 14 giorni     |
-| Objective 7: Tuning the closed loop                           | Minimo 1 giorno, fino a 7 giorni  |
-| Objective 8: Adjust basals and ratios, enable Autosens        | Minimo 7 giorni, fino a 14 giorni |
-| Objective 9: Enabling Super Micro Bolus (SMB)                 |         Minimo 28 giorni          |
-| Obiettivo 10: Automazione                                     |         Minimo 28 giorni          |
+| Attività                                                                |         Tempo indicativo          |
+| ----------------------------------------------------------------------- |:---------------------------------:|
+| Lettura iniziale della documentazione                                   |            1-2 giorni             |
+| Configurare GitHub per permettere la build dal browser                  |              1-4 ore              |
+| Configurare un server per i report                                      |               1 ora               |
+| Installare un'app CGM (xDrip, BYODA, …)                                 |               1 ora               |
+| Prima configurazione CGM → xDrip → AAPS                                 |               1 ora               |
+| Prima configurazione di AAPS → micro                                    |               1 ora               |
+| Configurare AAPS → Nightscout/Tidepool (solo per i report)              |               1 ora               |
+| Facoltativo: configurare Nightscout ↔ **AAPS** e i follower NSFollowers |               1 ora               |
+| Obiettivo 1: Configurare visualizzazione e monitoraggio                 |               1 ora               |
+| Obiettivo 2: Impara a controllare AAPS                                  |               2 ore               |
+| Objective 3: Prove your knowledge                                       |         Fino a 14 giorni          |
+| Obiettivo 4: Avvio in un loop aperto                                    |          Minimo 7 giorni          |
+| Obiettivo 5: Capire il tuo loop aperto                                  |             7 giorni              |
+| Obiettivo 6: Iniziare a chiudere il loop (Sospensione a glicemia bassa) |    Minimo 5, fino a 14 giorni     |
+| Obiettivo 7: Mettere a punto il loop chiuso                             | Minimo 1 giorno, fino a 7 giorni  |
+| Obiettivo 8: Regolare basali e rapporti, attivare Autosens              | Minimo 7 giorni, fino a 14 giorni |
+| Obiettivo 9: Attivare Super Micro Bolus (SMB)                           |         Minimo 28 giorni          |
+| Obiettivo 10: Automazione                                               |         Minimo 28 giorni          |
 
-Once you are fully operational on **AAPS**, you will still need to regularly fine tune your settings in order to improve your overall diabetic management.
+Quando usi **AAPS** a pieno regime, dovrai comunque mettere a punto le impostazioni con regolarità per migliorare la gestione complessiva del diabete.
 
 ## Requisiti
 
 ### Aspetti medici
 
-In addition to the medical warnings in the [safety section](#preparing-safety-first) there are also different parameters, depending on which insulin you are using in the pump.
+Oltre alle avvertenze mediche nella [sezione sulla sicurezza](#preparing-safety-first), ci sono anche parametri diversi in base all'insulina che usi nel micro.
 
 #### Scelta dell'insulina
 
-**AAPS** calculations are based on insulin concentrations of 100U/ml (same as pump’s standard). You configure your insulin in **Manage → Insulin settings**: set its **Peak** and **DIA**, or use **Load peak from** to fill in the standard peak time of one of the presets:
+I calcoli di **AAPS** si basano su insulina con concentrazione di 100 U/ml (lo standard dei micro). Configuri la tua insulina in **Gestisci → Impostazioni insulina**: imposta **Picco** e **DIA**, oppure usa **Carica picco da** per inserire il tempo di picco standard di uno dei preset:
 
 - **NovoRapid** (anche per Humalog e NovoLog)
 - **Fiasp**
 - **Lyumjev**
 
-Advanced users can enter any peak time (35 to 120 minutes) directly, for example for a mixture of insulins. Vedi [Impostazioni insulina](#Config-Builder-insulin).
+Gli utenti esperti possono inserire direttamente un tempo di picco qualsiasi (da 35 a 120 minuti), per esempio per una miscela di insuline. Vedi [Impostazioni insulina](#Config-Builder-insulin).
 
 
 ### Aspetti tecnici
 
-This documentation aims to reduce the technical expertise required to an absolute minimum. To build the **AAPS** app, you have several options — see [Building AAPS](../SettingUpAaps/BuildingAaps.md) for an overview:
+Questa documentazione cerca di ridurre al minimo le competenze tecniche necessarie. Per creare l'app **AAPS** hai diverse opzioni. Per una panoramica vedi [Creare AAPS](../SettingUpAaps/BuildingAaps.md):
 
-- **Browser build** (recommended): build the app directly from your smartphone using GitHub Actions, with no computer or Android Studio required. Con [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) ti serve solo un account GitHub: scarichi l'app direttamente da GitHub. The fork method also needs a Google account to store the app in your Google Drive.
-- **Android Studio build**: build the app on your computer using Android Studio. La usano soprattutto gli sviluppatori che vogliono modificare il codice.
-- **Command-line build**: for users who prefer to build locally without installing Android Studio.
+- **Build dal browser** (consigliata): crei l'app direttamente dal tuo smartphone con GitHub Actions, senza computer né Android Studio. Con [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) ti serve solo un account GitHub: scarichi l'app direttamente da GitHub. Il metodo con il fork richiede anche un account Google, per salvare l'app nel tuo Google Drive.
+- **Build con Android Studio**: crei l'app sul tuo computer con Android Studio. La usano soprattutto gli sviluppatori che vogliono modificare il codice.
+- **Build da riga di comando**: per chi preferisce creare l'app in locale senza installare Android Studio.
 
-Beyond building the app, you also need to set up a reporting server, configure several Android phone apps and develop expertise in diabetes management. This can be achieved by moving step-by-step, being patient, and with help from the **AAPS** community. If you are already able to navigate the internet and manage your own Gmail emails, building **AAPS** is a feasible task. Just take your time.
+Oltre a creare l'app, devi configurare un server per i report, impostare diverse app del telefono Android e sviluppare competenze nella gestione del diabete. Ci riesci procedendo passo per passo, con pazienza e con l'aiuto della community di **AAPS**. Se sai già navigare in internet e gestire le tue e-mail Gmail, creare **AAPS** è un compito fattibile. Prenditi tutto il tempo che serve.
 
 ### Smartphone
 
 #### AAPS e versioni di Android
 
-The current version of **AAPS** (4.0) requires an Android smartphone with Google **Android 12.0 or above**. If you are considering buying a new phone, (as of January 2026), Android 16 is preferred.<br/> Users are strongly encouraged to keep their build of **AAPS** up to date for safety reasons. However, for users unable to use a device with Android 12.0 or newer, earlier versions of **AAPS** compatible for older Android versions, remain available, see: [Release notes](#maintenance-android-version-aaps-version).
+La versione attuale di **AAPS** (4.0) richiede uno smartphone Android con **Android 12.0 o successivo**. Se stai pensando di comprare un nuovo telefono (a gennaio 2026), è preferibile Android 16.<br/> Per motivi di sicurezza, gli utenti sono invitati con forza a tenere aggiornata la loro versione di **AAPS**. Se però non puoi usare un dispositivo con Android 12.0 o più recente, restano disponibili versioni precedenti di **AAPS** compatibili con le vecchie versioni di Android, vedi: [Note di rilascio](#maintenance-android-version-aaps-version).
 
 #### Scelta del modello di smartphone
-The exact model you buy depends on the desired function(s). You can find on the [Phones page](../Getting-Started/Phones.md) recommendations and user feedback about working setups.
+Il modello da acquistare dipende dalle funzioni che vuoi. Nella [pagina Telefoni](../Getting-Started/Phones.md) trovi consigli ed esperienze degli utenti su configurazioni che funzionano.
 
-Users are encouraged to keep their phone Android version up-to-date, including with security parameters. However, if you are new with **AAPS** or are not a technical expert you might want to delay updating your phone until others have done so and confirmed it is safe to do so, on our various forums.
+Gli utenti sono invitati a tenere aggiornata la versione di Android del telefono, anche per quanto riguarda la sicurezza. Se però sei nuovo con **AAPS** o non sei un esperto di tecnologia, potresti aspettare ad aggiornare il telefono finché altri non lo hanno fatto e non hanno confermato nei vari forum che è sicuro.
 
 ```{admonition} Delaying Samsung phone updates
 :class: warning
-Samsung has an unfortunate track record of forcing updates on their phones, which can cause Bluetooth connectivity issues. To disable these forced updates, you need to switch the phone to "developer mode":
+Samsung ha la brutta abitudine di imporre aggiornamenti ai suoi telefoni, e questo può causare problemi di connessione Bluetooth. Per disattivare questi aggiornamenti forzati devi mettere il telefono in "modalità sviluppatore":
 
-1. Go to **Settings** > **About phone** > **Software information**, then tap **Build number** until it confirms you have unlocked developer mode.
-2. Go back to the main **Settings** menu, where you should see a new **Developer options** menu item.
-3. Open **Developer options**, scroll to find **Auto system update**, and turn it off.
+1. Vai in **Impostazioni** > **Informazioni sul telefono** > **Informazioni sul software**, poi tocca **Numero build** finché non ti conferma che hai sbloccato la modalità sviluppatore.
+2. Torna al menu principale **Impostazioni**, dove dovresti vedere una nuova voce **Opzioni sviluppatore**.
+3. Apri **Opzioni sviluppatore**, scorri fino a **Aggiornamento automatico del sistema** e disattivalo.
 ```
 
 ```{admonition} Google Play Protect potential issue
 :class: warning
-There have been several reports of **AAPS** being shut down arbitrarily by Google Play Protect every morning. If this happens, you will have to go to the Google Play options and disable **Google Play Protect**. Not all phone models or all Android versions are affected.
+Sono state segnalate più volte chiusure arbitrarie di **AAPS** da parte di Google Play Protect ogni mattina. In questo caso devi andare nelle opzioni di Google Play e disattivare **Google Play Protect**. Non tutti i modelli di telefono né tutte le versioni di Android sono interessati.
 ```
 
 ```{admonition} Android developer verification
 :class: note
-From September 2026, Google is gradually introducing [Android developer verification](#android-developer-verification), which changes how a self-built app is installed on the phone. Building **AAPS** is not affected, and free installation methods remain available — see the linked page for details.
+Da settembre 2026 Google introduce gradualmente la [verifica degli sviluppatori Android](#android-developer-verification), che cambia il modo di installare sul telefono un'app creata da te. La creazione di **AAPS** non è interessata e restano disponibili metodi di installazione gratuiti. Per i dettagli vedi la pagina collegata.
 ```
 

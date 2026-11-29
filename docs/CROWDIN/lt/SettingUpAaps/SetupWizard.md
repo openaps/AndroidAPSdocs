@@ -108,7 +108,7 @@ Atlikite šiuos veiksmus Android 16. Kitose versijose ekranai gali šiek tiek sk
 
    ![settings_apps](../images/setup-wizard/settings_apps.png)
 
-2. Matysite programų nustatymus, bet reikia išskleisti sąrašą, kad matytumėte visas programas. Spauskite **See all apps** (rodyti visas programas).
+2. Matysite programų nustatymus, bet reikia išskleisti sąrašą, kad matytumėte visas programas. Spauskite **Žr. visas programas** (See all apps).
 
    ![settings_apps](../images/setup-wizard/apps_not_expanded.png)
 
@@ -126,11 +126,11 @@ Atlikite šiuos veiksmus Android 16. Kitose versijose ekranai gali šiek tiek sk
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
-5. Android 12+ pasirinkite `Unrestricted` (neribojama). Android 15+ reikia išskleisti nustatymą `Allow background usage`: spauskite raudonai pažymėtą sritį, tada atlikite 6 žingsnį.
+5. Android 12+ pasirinkite `Neribojama` (Unrestricted). Android 15+ reikia išskleisti nustatymą `Leisti naudoti fone`: spauskite raudonai pažymėtą sritį, tada atlikite 6 žingsnį.
 
    ![bluetooth_settings_apps_12](../images/setup-wizard/app_bluetooth_unrestricted_12-14.png)    ![bluetooth_settings_apps_15](../images/setup-wizard/app_bluetooth_allow_background.png)
 
-6. Android 16 pasirinkite `Unrestricted`
+6. Android 16 pasirinkite `Neribojama`
 
    ![settings_apps](../images/setup-wizard/app_bluetooth_allow_background_unrestrict.png)
 
@@ -160,7 +160,7 @@ Vedlys rodo „**Slaptažodis nenustatytas**“. Spauskite „**Nustatyti**“:
 
 Atsidaro ekranas „**Apsauga**“. Spauskite „**Pagrindinis slaptažodis**“ (rodoma „Slaptažodis nenustatytas“):
 
-![Protection](../images/setup-wizard/Wizard-Protection.png)
+![Apsauga](../images/setup-wizard/Wizard-Protection.png)
 
 Abiejuose laukuose įveskite tą patį slaptažodį ir spauskite „**OK**“:
 
@@ -172,7 +172,7 @@ Grįžkite atgal rodykle viršutiniame kairiajame kampe. Dabar vedlys rodo „**
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**NEPAMESKITE SAVO PAGRINDINIO SLAPTAŽODŽIO**. Užsirašykite jį, _pvz._, Google Drive. Tai gera vieta, nes Google už jus daro atsargines kopijas. Jūsų telefonas ar kompiuteris gali sugesti, ir galite likti be jokios kopijos. Jei pamiršite pagrindinį slaptažodį, vėliau gali būti sunku atkurti profilio konfigūraciją ir **mokymo etapų** pažangą. See [How to reset the master password?](#FAQ-reset-master-password)
+**NEPAMESKITE SAVO PAGRINDINIO SLAPTAŽODŽIO**. Užsirašykite jį, _pvz._, Google Drive. Tai gera vieta, nes Google už jus daro atsargines kopijas. Jūsų telefonas ar kompiuteris gali sugesti, ir galite likti be jokios kopijos. Jei pamiršite pagrindinį slaptažodį, vėliau gali būti sunku atkurti profilio konfigūraciją ir **mokymo etapų** pažangą. Žr. [Kaip iš naujo nustatyti pagrindinį slaptažodį?](#FAQ-reset-master-password)
 ```
 
 Kai baigsite, spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
@@ -182,7 +182,7 @@ Kai baigsite, spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
 
 Šis ekranas rodomas tik tada, kai **AAPS** randa anksčiau eksportuotus nustatymus **AAPS** aplanke („Rasti išsaugoti nustatymai“), pavyzdžiui, kai iš naujo įdiegiate programėlę ar pereinate prie naujo telefono.
 
-- Kad atkurtumėte ankstesnę konfigūraciją, spauskite „**Importuoti nustatymus**“ – žr. [Nustatymų eksportavimas ir importavimas](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Kad atkurtumėte ankstesnę konfigūraciją, spauskite „**Importuoti nustatymus**“ – žr. [Nustatymų eksportavimas ir importavimas](../Maintenance/ExportImportSettings.md). Sėkmingai importavus nustatymus, sąrankos vedlys užsidaro: importuoti nustatymai pakeičia likusius žingsnius.
 - Kad pradėtumėte nuo naujos konfigūracijos, spauskite „**TOLIAU**“ ir tęskite vedlį.
 
 ![Importuokite nustatymus](../images/setup-wizard/Wizard-ImportSettings.png)

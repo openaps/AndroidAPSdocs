@@ -1,47 +1,47 @@
 (Troubleshooting-NSClient-troubleshooting-nsclient)=
 
-# Troubleshooting NSClient
+# NSClientin vianmääritys
 
-NSClient relies on stable communication with Nightscout. An unstable connection leads to synchronization errors and high data usage.
+NSClient tarvitsee vakaan yhteyden Nightscoutiin. Epävakaa yhteys aiheuttaa synkronointivirheitä ja suurta datankulutusta.
 
-If nobody is following you on Nightscout you can choose to pause NSClient to save battery life or you can choose to setup NSClient so that it only connects when on Wi-Fi and/or during charging.
+Jos kukaan ei seuraa sinua Nightscoutissa, voit keskeyttää NSClientin akun säästämiseksi tai määrittää NSClientin muodostamaan yhteyden vain Wi-Fi-verkossa ja/tai latauksen aikana.
 
-* How to detect an unstable connection?
+* Miten tunnistat epävakaan yhteyden?
 
-Avaa NSClient-näkymä (**Kokoonpano** > **Viestintä** > **NSClientV3** > **Avaa lisäosa**) ja seuraa kohtaa **Tila** ja lokia. With websockets enabled, the status should stay "connected", with almost no reconnection messages in the log. If you see many reconnections, then there is a problem.
+Avaa NSClient-näkymä (**Kokoonpano** > **Viestintä** > **NSClientV3** > **Avaa lisäosa**) ja seuraa kohtaa **Tila** ja lokia. Kun websocketit ovat käytössä, tilan pitäisi pysyä ”connected”, ja lokissa pitäisi olla tuskin lainkaan uudelleenyhdistämisilmoituksia. Jos näet paljon uudelleenyhdistämisiä, jokin on vialla.
 
-* Restart
+* Uudelleenkäynnistys
 
-As a first step, restart Nightscout and then your phone to see if the issue is permanent.
+Käynnistä ensin Nightscout ja sitten puhelimesi uudelleen nähdäksesi, onko ongelma pysyvä.
 
-If your Nightscout is hosted on Heroku, you can restart Nightscout by: Logging into Heroku, click on your nightscout app name, click on the 'More' menu, then 'Restart all dynos'.
+Jos Nightscoutisi on Herokussa, voit käynnistää Nightscoutin uudelleen näin: kirjaudu Herokuun, napsauta Nightscout-sovelluksesi nimeä, napsauta valikkoa ”More” ja sitten ”Restart all dynos”.
 
-For other hosts, please follow your hosts guidance documentation.
+Muiden palveluntarjoajien kohdalla noudata palveluntarjoajasi ohjeita.
 
-* Phone issues
+* Puhelimeen liittyvät ongelmat
 
-Android may put your phone into a sleep mode. Check if you have an exception for AAPS in your phones power options to allow it to run in the background all the time.
+Android voi asettaa puhelimesi lepotilaan. Tarkista, onko puhelimesi virta-asetuksissa AAPS:lle poikkeus, joka sallii sen toimia taustalla koko ajan.
 
-Check the NSClient again when in strong network signal location.
+Tarkista NSClient uudelleen paikassa, jossa verkon signaali on vahva.
 
-Try another phone.
+Kokeile toista puhelinta.
 
 * Nightscout
 
-If your site is hosted on Azure, many people have found that connection issues have improved since moving to Heroku.
+Jos sivustosi on Azuressa, monet ovat huomanneet yhteysongelmien vähentyneen siirryttyään Herokuun.
 
-A workaround to connection issues in Azure is to set in Application settings HTTP protocol to 2.0 and Websockets to ON
+Azuren yhteysongelmia voi kiertää asettamalla kohdassa Application settings HTTP-protokollaksi 2.0 ja Websockets-asetukseksi ON
 
-    {admonition} Remote control needs websockets
+    {admonition} Etäohjaus vaatii websocketit
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    Websocketit ovat **pakollisia** **AAPSClientin** etäohjauksessa, molemmissa puhelimissa. Jos websocket-yhteys katkeilee jatkuvasti, etäohjaus ei toimi. Tietojen synkronointi toimii silti, mutta hitaammin. Nightscout-palveluntarjoajasi on tuettava websocketeja.
 
-* No BG reading from Nightscout
+* Nightscoutista ei tule verensokerilukemia
 
 Jos **AAPS** muodostaa yhteyden Nightscoutiin oikein, mutta verensokerin kohdalla näkyy N/A: avaa [NSClientV3:n asetuksissa](#Preferences-nsclient) **Synkronointi** ja kytke päälle **Vastaanota CGM-tiedot NS:stä**. Tämä vaihtoehto on piilossa, kun client control on käytössä ([hardened mode](#client-master-control-hardened-mode)); tarkista siinä tapauksessa, että kohdassa **Kokoonpano** → **Verensokerilähde** on valittuna **NSClient BG**.
 
-* If you still get an error...
+* Jos saat edelleen virheen...
 
-Check the size of your database in MongoDB (or via the database size plugin in nightscout). If you are using the free tier in MongoDB, 496MB means it is full and needs to be cleaned up. [Follow these Nightscout instructions for checking the size of your database and clearing out data](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
+Tarkista tietokantasi koko MongoDB:ssä (tai Nightscoutin database size -lisäosalla). Jos käytät MongoDB:n ilmaista tasoa (free tier), 496 Mt tarkoittaa, että tietokanta on täynnä ja se on siivottava. [Noudata näitä Nightscoutin ohjeita tietokannan koon tarkistamiseen ja tietojen poistamiseen](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
 
-Before clearing data from your database and if you haven't already set it up, you should consider donating your AAPS data to the Open Humans project (for research). The instructions are on the [OpenHumans configuration page](../SupportingAaps/OpenHumans.md).
+Ennen kuin poistat tietoja tietokannastasi, harkitse AAPS-tietojesi lahjoittamista Open Humans -projektille (tutkimuskäyttöön), jos et ole jo ottanut sitä käyttöön. Ohjeet ovat [Open Humansin määrityssivulla](../SupportingAaps/OpenHumans.md).

@@ -1,193 +1,193 @@
-# xDrip settings
+# xDrip-asetukset
 
-If not already set up, download and install the latest xDrip release from the [xDrip releases page](https://github.com/NightscoutFoundation/xDrip/releases).
+Jos et ole vielä ottanut sitä käyttöön, lataa ja asenna uusin xDrip-versio [xDripin julkaisusivulta](https://github.com/NightscoutFoundation/xDrip/releases).
 
-Disable battery optimization and allow background activity for the xDrip app.
+Poista akun optimointi käytöstä ja salli taustatoiminta xDrip-sovellukselle.
 
-## Basic settings for all CGM & FGM systems
+## Perusasetukset kaikille CGM- & FGM-järjestelmille
 
-### Disable Nightscout upload
+### Poista Nightscout-lähetys käytöstä
 
-You shouldn't let any other app upload data (blood glucose and treatments) to Nightscout.
+Älä anna minkään muun sovelluksen lähettää tietoja (verensokeriarvoja ja hoitotapahtumia) Nightscoutiin.
 
-→ Hamburger Menu (1) → Settings (2) → Cloud Upload (3) → Nightscout Sync (REST-API) (4) → Switch **OFF** `Enabled` (5)
+→ Hamburger Menu (1) → Settings (2) → Cloud Upload (3) → Nightscout Sync (REST-API) (4) → kytke `Enabled` **OFF**-tilaan (5)
 
-![xDrip Basic Settings 1](../images/xDrip_Basic1.png)
+![xDripin perusasetukset 1](../images/xDrip_Basic1.png)
 
-#### Disable automatic calibration and treatments
+#### Poista automaattinen kalibrointi ja hoitotietojen käsittely käytöstä
 
-Make sure `Automatic Calibration` (7) is deactivated. If the checkbox for `Automatic Calibration` is checked, activate `Download treatments` (6) once, then remove the checkbox for `Automatic Calibration` and deactivate `Download treatments` again.
+Varmista, että `Automatic Calibration` (7) on poistettu käytöstä. Jos `Automatic Calibration` -valintaruutu on valittuna, ota `Download treatments` (6) kerran käyttöön, poista sitten `Automatic Calibration` -valintaruudun valinta ja poista `Download treatments` taas käytöstä.
 
-![xDrip Basic Settings 2](../images/xDrip_Basic2.png)
+![xDripin perusasetukset 2](../images/xDrip_Basic2.png)
 
-Tap `Extra Options`(8)
+Napauta `Extra Options`(8)
 
-    {admonition} Safety warning
+    {admonition} Turvallisuusvaroitus
     :class: warning
-    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in AAPS leading to false COB and IOB.
+    Sinun on poistettava xDripistä käytöstä ”Upload treatments”, muuten hoitotiedot voivat kahdentua AAPS:ssä, mikä johtaa vääriin COB- ja IOB-arvoihin.
 
-Deactivate `Upload treatments`(9) and make sure you will **NOT** use `Back-fill data` (11).
+Poista `Upload treatments`(9) käytöstä ja varmista, että **ET** käytä asetusta `Back-fill data` (11).
 
-Option `Alert on failures` should also be deactivated (10). Otherwise you will get an alarm every 5 minutes in case Wi-Fi/mobile network issues or if the server is not available.
+Myös asetus `Alert on failures` kannattaa poistaa käytöstä (10). Muuten saat hälytyksen 5 minuutin välein, jos Wi-Fi- tai matkapuhelinverkossa on ongelmia tai palvelin ei ole käytettävissä.
 
-![xDrip Basic Settings 3](../images/xDrip_Basic3.png)
+![xDripin perusasetukset 3](../images/xDrip_Basic3.png)
 
-### **Inter-app Settings** (Broadcast)
+### **Inter-app Settings** (broadcast, lähetys sovellusten välillä)
 
-If you use AAPS, you must activate broadcasting in xDrip's Inter-App settings so the data is forwarded to AAPS.
+Jos käytät AAPS:ää, sinun on otettava lähetys (broadcast) käyttöön xDripin Inter-App settings -asetuksissa, jotta tiedot välitetään AAPS:lle.
 
 → Hamburger Menu (1) → Settings (2) → Inter-app settings (3) → Broadcast locally **ON** (4)
 
-In order for the values to be identical in AAPS with respect to xDrip, you should activate `Send the displayed glucose value` (5).
+Jotta arvot ovat AAPS:ssä samat kuin xDripissä, ota käyttöön `Send the displayed glucose value` (5).
 
-Enable Compatible Broadcast (6).
+Ota käyttöön Compatible Broadcast (6).
 
-![xDrip Basic Settings 4](../images/xDrip_Basic4.png)
+![xDripin perusasetukset 4](../images/xDrip_Basic4.png)
 
-If you have also activated `Accept treatments` in xDrip and `Enable broadcasts to xDrip` in AAPS xDrip plugin, then xDrip will receive insulin, carbs and basal rate information from AAPS.
+Jos olet lisäksi ottanut käyttöön xDripissä asetuksen `Accept treatments` ja AAPS:n xDrip-lisäosassa asetuksen `Enable broadcasts to xDrip`, xDrip saa AAPS:ltä tiedot insuliinista, hiilihydraateista ja basaalitasosta.
 
-If you enable `Accept Calibrations`, xDrip will use the calibrations from AAPS. Be careful when you use this feature with Dexcom sensors: read [this](https://navid200.github.io/xDrip/docs/Calibrate-G6.html) first.
+Jos otat käyttöön asetuksen `Accept Calibrations`, xDrip käyttää AAPS:n kalibrointeja. Ole varovainen, kun käytät tätä toimintoa Dexcom-sensoreiden kanssa: lue ensin [tämä](https://navid200.github.io/xDrip/docs/Calibrate-G6.html).
 
-Remember to disable Import Sounds to avoid xDrip making a ringtone every time AAPS sends a basal/profile change.
+Muista poistaa Import Sounds käytöstä, jotta xDrip ei soita äänimerkkiä aina, kun AAPS lähettää basaalin tai profiilin muutoksen.
 
-![xDrip Basic Settings 5](../images/xDrip_Basic5.png)
+![xDripin perusasetukset 5](../images/xDrip_Basic5.png)
 
 (xdrip-identify-receiver)=
 
-#### Identify receiver
+#### Identify receiver (vastaanottajan tunnistus)
 
-- If you discover problems with local broadcast (AAPS not receiving BG values from xDrip) go to → Hamburger Menu (1) Settings (2) → Inter-app settings (3) → Identify receiver (7) and enter `info.nightscout.androidaps` for AAPS build (if you are using PumpControl build, please enter `info.nightscout.aapspumpcontrol` instead!!).
-- Pay attention: Auto-correction sometimes tend to change i to capital letter. You **must use only lowercase letters** when typing `info.nightscout.androidaps` (or `info.nightscout.aapspumpcontrol` for PumpControl). Capital I would prevent the App from receiving BG values from xDrip.
+- Jos paikallisessa lähetyksessä (local broadcast) on ongelmia (AAPS ei saa verensokeriarvoja xDripistä), siirry kohtaan → Hamburger Menu (1) Settings (2) → Inter-app settings (3) → Identify receiver (7) ja kirjoita AAPS:lle `info.nightscout.androidaps` (jos käytät PumpControl-varianttia, kirjoita sen sijaan `info.nightscout.aapspumpcontrol`!!).
+- Huomio: automaattinen korjaus muuttaa joskus i-kirjaimen isoksi kirjaimeksi. Sinun **on käytettävä vain pieniä kirjaimia**, kun kirjoitat `info.nightscout.androidaps` (tai `info.nightscout.aapspumpcontrol` PumpControlille). Iso I estäisi sovellusta saamasta verensokeriarvoja xDripistä.
     
     ![xDrip Basic Inter-app Settings Identify receiver](../images/xDrip_InterApp_NS.png)
 
-## Use AAPS to calibrate in xDrip
+## AAPS:n käyttö kalibrointiin xDripissä
 
-- If you want to be able to use AAPS to calibrate then in xDrip go to Settings → Interapp Compatibility → Accept Calibrations and select ON. 
-- You may also want to review the options in Settings → Less Common Settings → Advanced Calibration Settings.
+- Jos haluat kalibroida AAPS:n kautta, siirry xDripissä kohtaan Settings → Interapp Compatibility → Accept Calibrations ja valitse ON. 
+- Voit myös tarkistaa asetukset kohdassa Settings → Less Common Settings → Advanced Calibration Settings.
 
-## Dexcom sensors
+## Dexcom-sensorit
 
-Everything related to the Dexcom sensor and transmitter themselves (starting, stopping, replacing, calibrating, troubleshooting) is documented and kept up to date in the [xDrip Dexcom documentation](https://navid200.github.io/xDrip/docs/Dexcom_page.html). Follow those instructions for the sensor; the settings connecting xDrip to **AAPS** (described above on this page) are the only AAPS-specific part.
+Kaikki itse Dexcom-sensoriin ja -lähettimeen liittyvä (käynnistys, pysäytys, vaihto, kalibrointi, vianmääritys) on kuvattu ja pidetään ajan tasalla [xDripin Dexcom-dokumentaatiossa](https://navid200.github.io/xDrip/docs/Dexcom_page.html). Noudata niitä ohjeita sensorin osalta; xDripin ja **AAPS**:n yhdistävät asetukset (kuvattu yllä tällä sivulla) ovat ainoa AAPS:ään liittyvä osa.
 
-### Dexcom G6 and ONE
+### Dexcom G6 ja ONE
 
-- Set up xDrip following the [recommended settings](https://navid200.github.io/xDrip/docs/G6-Recommended-Settings.html).
-- The Dexcom G6 and ONE transmitters can simultaneously be connected to the Dexcom receiver (or alternatively the t:slim pump) and one app on your phone.
-- When using xDrip as receiver uninstall the Dexcom app first. **You cannot connect xDrip and the Dexcom app with the transmitter at the same time!**
-- If you need Clarity and want to profit from xDrip features, use the [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) with local broadcast to xDrip, or use xDrip as a Companion app receiving notifications from the official Dexcom app (with possible delays in BG readings).
+- Määritä xDrip [suositeltujen asetusten](https://navid200.github.io/xDrip/docs/G6-Recommended-Settings.html) mukaan.
+- Dexcom G6- ja ONE-lähettimet voivat olla yhtä aikaa yhteydessä Dexcomin näyttölaitteeseen (tai vaihtoehtoisesti t:slim-pumppuun) ja yhteen puhelimesi sovellukseen.
+- Kun xDrip vastaanottaa tiedot lähettimeltä, poista ensin Dexcom-sovellus. **xDripiä ja Dexcom-sovellusta ei voi yhdistää lähettimeen samanaikaisesti!**
+- Jos tarvitset Clarityä ja haluat hyödyntää xDripin toimintoja, käytä [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) -sovellusta paikallisella lähetyksellä (local broadcast) xDripiin, tai käytä xDripiä rinnakkaissovelluksena (Companion app), joka vastaanottaa ilmoitukset virallisesta Dexcom-sovelluksesta (verensokerilukemat voivat viivästyä).
 
-#### Sensor restarts
+#### Sensorin uudelleenkäynnistykset
 
-- xDrip always uses the transmitter's [native algorithm](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) with current transmitters; there is no reason to disable it.
-- [Preemptive restarts](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) only function on old transmitters (firmware 1.6.5.25 or earlier), where they are needed to prevent the sensor stopping after 10 days. Recent (Firefly) transmitters ignore them.
-- Restarting a sensor on a Firefly transmitter requires [removing the transmitter](https://navid200.github.io/xDrip/docs/Remove-transmitter.html) and readings can be significantly in error after the restart, which is dangerous when looping: read [Restart a sensor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) in full and [calibrate carefully](https://navid200.github.io/xDrip/docs/Calibrate-after-G6Restart.html).
+- Nykyisten lähettimien kanssa xDrip käyttää aina lähettimen [omaa algoritmia (native algorithm)](https://navid200.github.io/xDrip/docs/Native-Algorithm.html); sitä ei ole syytä poistaa käytöstä.
+- [Ennakoivat uudelleenkäynnistykset (preemptive restarts)](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) toimivat vain vanhoissa lähettimissä (laiteohjelmisto 1.6.5.25 tai vanhempi), joissa niitä tarvitaan estämään sensorin pysähtyminen 10 päivän jälkeen. Uudet (Firefly) lähettimet jättävät ne huomiotta.
+- Sensorin uudelleenkäynnistys Firefly-lähettimellä vaatii [lähettimen irrottamisen](https://navid200.github.io/xDrip/docs/Remove-transmitter.html), ja lukemat voivat olla uudelleenkäynnistyksen jälkeen huomattavan virheellisiä, mikä on vaarallista loopin käytössä: lue [Restart a sensor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) kokonaan ja [kalibroi huolellisesti](https://navid200.github.io/xDrip/docs/Calibrate-after-G6Restart.html).
 
 (xdrip-connect-g6-transmitter-for-the-first-time)=
 
-#### Start, stop and replace sensors
+#### Sensoreiden käynnistys, pysäytys ja vaihto
 
-Follow the instructions:
+Noudata ohjeita:
 
 - [Start a G6 or ONE transmitter](https://navid200.github.io/xDrip/docs/Starting-G6.html)
 - [Stop and start a G6 or ONE sensor](https://navid200.github.io/xDrip/docs/Dexcom/StartG6Sensor.html)
 - [Remove the transmitter from a sensor](https://navid200.github.io/xDrip/docs/Remove-transmitter.html)
-- [Transmitter lifetime](https://navid200.github.io/xDrip/docs/Transmitter-lifetime.html) can only be extended ([hard reset](https://navid200.github.io/xDrip/docs/Hard-Reset.html)) on rebatteried or modified transmitters, not on Firefly.
+- [Lähettimen käyttöikää](https://navid200.github.io/xDrip/docs/Transmitter-lifetime.html) voi pidentää ([hard reset](https://navid200.github.io/xDrip/docs/Hard-Reset.html)) vain lähettimissä, joihin on vaihdettu paristo tai joita on muokattu, ei Firefly-lähettimissä.
 
 (xdrip-replace-transmitter)=
 
-#### Replace a transmitter
+#### Lähettimen vaihto
 
-- Turn the original Dexcom receiver off (if used) and do not turn it back on before xDrip shows readings.
-- Forget the device in xDrip (System Status → Forget Device) AND in the smartphone's Bluetooth settings (shown as DexcomXX where XX are the last two digits of the transmitter serial number).
-- Keep the old transmitter out of Bluetooth range to prevent reconnection.
-- Then follow [Start a G6 or ONE transmitter](https://navid200.github.io/xDrip/docs/Starting-G6.html).
+- Sammuta alkuperäinen Dexcomin näyttölaite (jos käytössä) äläkä käynnistä sitä uudelleen ennen kuin xDrip näyttää lukemia.
+- Unohda laite xDripissä (System Status → Forget Device) JA älypuhelimen Bluetooth-asetuksissa (näkyy nimellä DexcomXX, jossa XX on lähettimen sarjanumeron kaksi viimeistä numeroa).
+- Pidä vanha lähetin Bluetooth-kantaman ulkopuolella, jotta se ei yhdisty uudelleen.
+- Noudata sitten ohjetta [Start a G6 or ONE transmitter](https://navid200.github.io/xDrip/docs/Starting-G6.html).
 
-### Dexcom G7, ONE+ and Stelo
+### Dexcom G7, ONE+ ja Stelo
 
-- Follow the [G7, ONE+ and Stelo instructions](https://navid200.github.io/xDrip/docs/Dexcom/G7.html) (a recent xDrip release is required — see the linked page).
-- See also the [Dexcom G7, ONE+ and Stelo page](../CompatibleCgms/DexcomG7.md) for the available setups with **AAPS**.
+- Noudata [G7-, ONE+- ja Stelo-ohjeita](https://navid200.github.io/xDrip/docs/Dexcom/G7.html) (tarvitset tuoreen xDrip-version – katso linkitetty sivu).
+- Katso myös [Dexcom G7, ONE+ ja Stelo -sivulta](../CompatibleCgms/DexcomG7.md) käytettävissä olevat kokoonpanot **AAPS**:n kanssa.
 
 (xdrip-troubleshooting-dexcom-g5-g6-and-xdrip)=
 
-### Troubleshooting Dexcom and xDrip
+### Dexcomin ja xDripin vianmääritys
 
 - [G6/ONE connectivity troubleshooting](https://navid200.github.io/xDrip/docs/Connectivity-troubleshoot.html)
 - [G7/ONE+/Stelo troubleshooting](https://navid200.github.io/xDrip/docs/Dexcom/G7_Troubleshooting.html)
 - [Problem when starting a new sensor](https://navid200.github.io/xDrip/docs/Dexcom/SensorFailedStart.html)
-- Full list: see **Troubleshooting** on the [xDrip Dexcom page](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
+- Koko luettelo: katso **Troubleshooting** [xDripin Dexcom-sivulla](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
 
 ## Libre 1
 
-- Setup your NFC to Bluetooth bridge in xDrip
+- Määritä NFC–Bluetooth-siltasi (bridge) xDripissä
     
     → Hamburger Menu (1) → Settings (2) → Less common settings (3) → Bluetooth Settings (4)
 
-- In Bluetooth Settings set the checkboxes exactly as in the screenshots below (5)
+- Valitse Bluetooth Settings -kohdan valintaruudut täsmälleen kuten alla olevissa kuvakaappauksissa (5)
     
-    - Disable watchdogs as they will reset the phone Bluetooth and interrupt your pump connection.
+    - Poista watchdog-toiminnot käytöstä, koska ne nollaavat puhelimen Bluetoothin ja katkaisevat pumppuyhteytesi.
     
-    ![xDrip Libre Bluetooth Settings 1](../images/xDrip_Libre_BTSettings1.png)
+    ![xDripin Libre-Bluetooth-asetukset 1](../images/xDrip_Libre_BTSettings1.png)
 
-- You can try to enable the following settings (7)
+- Voit kokeilla ottaa käyttöön seuraavat asetukset (7)
     
     - Use scanning
     - Trust Auto-Connect
     - Use Background Scans
 
-- If you easily lose connection to the bridge or have difficulties recovering connection, **DISABLE THEM** (8).
+- Jos yhteys siltaan (bridge) katkeaa helposti tai sen palauttamisessa on vaikeuksia, **POISTA NE KÄYTÖSTÄ** (8).
     
-    ![xDrip Libre Bluetooth Settings 2](../images/xDrip_Libre_BTSettings2.png)
+    ![xDripin Libre-Bluetooth-asetukset 2](../images/xDrip_Libre_BTSettings2.png)
 
-- Leave all other options disabled unless you know why you want to enable them.
+- Jätä kaikki muut vaihtoehdot pois käytöstä, ellet tiedä, miksi haluat ottaa ne käyttöön.
     
-    ![xDrip Libre Bluetooth Settings 3](../images/xDrip_Libre_BTSettings3.png)
+    ![xDripin Libre-Bluetooth-asetukset 3](../images/xDrip_Libre_BTSettings3.png)
 
-### Libre smart reader battery level
+### Libre-älylukijan (smart reader) akun varaustaso
 
 - Siltalaitteiden, kuten MiaoMiaon, akun varaustaso voidaan näyttää AAPS:ssä (ei Bluconin).
-- Details can be found on [screenshots page](#screens-sensor-level-battery).
+- Lisätietoja on [näkymien kuvaussivulla](#screens-sensor-level-battery).
 
-### Connect Libre Transmitter & start sensor
+### Libre-lähettimen yhdistäminen & sensorin käynnistys
 
-- If your sensor requires it (Libre 2 EU and Libre 1 US) install the latest out of process algorithm.
+- Jos sensorisi vaatii sitä (Libre 2 EU ja Libre 1 US), asenna uusin OOP-algoritmi (out of process algorithm).
 
-- Your sensor must be already started using the vendor app or the reader (xDrip cannot start or stop Libre sensors).
+- Sensorisi on oltava jo käynnistetty valmistajan sovelluksella tai lukulaitteella (xDrip ei voi käynnistää eikä pysäyttää Libre-sensoreita).
 
-- Set the data source to Libre Bluetooth.
+- Aseta tietolähteeksi Libre Bluetooth.
     
-    → Hamburger Menu (1) → Settings (2) → Select Libre Bluetooth in Hardware Data source (3)
+    → Hamburger Menu (1) → Settings (2) → valitse Libre Bluetooth kohdassa Hardware Data source (3)
     
     ![xDrip Start Libre Transmitter & Sensor 1](../images/xDrip_Libre_Transmitter01.png)
 
-- Scan Bluetooth and connect the bridge.
+- Hae Bluetooth-laitteita ja yhdistä silta (bridge).
     
     → Hamburger Menu (1) → Scan Bluetooth (2) → Scan (3)
     
-    - If xDrip can't find the bridge, make sure it's not connected to the vendor app. Put it in charge and reset it.
+    - Jos xDrip ei löydä siltaa (bridge), varmista, ettei se ole yhteydessä valmistajan sovellukseen. Laita se lataukseen ja nollaa se.
     
     ![xDrip Start Libre Transmitter & Sensor 2](../images/xDrip_Libre_Transmitter02.png)
 
-- Start the sensor in xDrip.
+- Käynnistä sensori xDripissä.
     
-        {admonition} Safety warning
+        {admonition} Turvallisuusvaroitus
         :class: warning
-        Do not use sensor data before the one hour warm-up is over: the values can be extremely high and cause wrong decisions in AAPS.
+        Älä käytä sensorin tietoja ennen kuin yhden tunnin lämpenemisvaihe on ohi: arvot voivat olla erittäin korkeita ja johtaa vääriin päätöksiin AAPS:ssä.
     
-    → Hamburger Menu (1) → Start sensor (2) → Start sensor (3) → Set the exact time you started it with the reader or the vendor app. If you didn't start it today, answer "Not Today" (4).
+    → Hamburger Menu (1) → Start sensor (2) → Start sensor (3) → Aseta tarkka aika, jolloin käynnistit sensorin lukulaitteella tai valmistajan sovelluksella. Jos et käynnistänyt sitä tänään, vastaa ”Not Today” (4).
 
 ![xDrip Start Libre Transmitter & Sensor 3](../images/xDrip_Libre_Transmitter03.png)
 
 (xdrip-libre2-patched-app)=
 
-## Libre 2 patched app
+## Muokattu (patched) Libre 2 -sovellus
 
-- Set the data source to Libre patched app.
+- Aseta tietolähteeksi Libre patched app.
     
-    → Hamburger Menu (1) → Settings (2) → Select Libre (patched App) in Hardware Data source (3)
+    → Hamburger Menu (1) → Settings (2) → valitse Libre (patched App) kohdassa Hardware Data source (3)
     
     ![xDrip Libre Patched app 1](../images/xDrip_Libre_Patched01.png)
 
-- You can add `BgReading:d,xdrip libre_receiver:v` under Less Common Settings->Extra Logging Settings->Extra tags for logging. This will log additional error messages for trouble shooting.
+- Voit lisätä `BgReading:d,xdrip libre_receiver:v` kohtaan Less Common Settings->Extra Logging Settings->Extra tags for logging. Tämä kirjaa lokiin lisää virheilmoituksia vianmääritystä varten.
 
-![xDrip LibreLink logging](../images/Libre2_Tags.png)
+![xDrip LibreLink -lokitus](../images/Libre2_Tags.png)

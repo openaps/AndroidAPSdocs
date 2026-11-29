@@ -47,7 +47,7 @@
 | Linux（Debian、Ubuntu） | `aapsclient_x.y.z_amd64.deb`        | 使用您的软件包管理器安装。                                                                                                             |
 | iPhone               | 无                                   | 没有 App Store 版本，也没有下载文件。您需要自己构建应用，请参阅[iPhone 上的 AAPSClient](#aapsclient-iphone)。                                          |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. 它是第二个客户端应用，可以安装在第一个应用旁边，这样一台设备就可以关注两个人（请参阅[关于 AAPSClient、AAPSClient2 和 AAPSClient3](#remotecontrol-aapsclient-versions)）。 **AAPSClient3** 不在发布文件（Assets）中：请自己构建（[构建变体](#browserbuild-variant)）。
+**要关注两个人？**上面的每个文件也都有 *aapsclient2* / *AAPSClient2* 版本。它是第二个客户端应用，可以安装在第一个应用旁边，这样一台设备就可以关注两个人（请参阅[关于 AAPSClient、AAPSClient2 和 AAPSClient3](#remotecontrol-aapsclient-versions)）。 **AAPSClient3** 不在发布文件（Assets）中：请自己构建（[构建变体](#browserbuild-variant)）。
 
 **要忽略的文件：***pumpcontrol* 文件（`app-pumpcontrol-release_…`、`wear-pumpcontrol-release_…`）不是客户端。请不要使用它们。
 

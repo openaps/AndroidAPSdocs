@@ -121,7 +121,7 @@
 
 Όταν ένας κρίσιμος συναγερμός έχει σταματήσει το Patch, ο συναγερμός προσφέρει αντί γι' αυτό το κουμπί **Απενεργοποίηση Patch**. Αν το πατήσετε, το Patch απορρίπτεται με τον ίδιο τρόπο.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Αν δεν υπάρχει επικοινωνία με το Patch, μπορείτε και πάλι να το απορρίψετε. Το **AAPS** το αφαιρεί και σταματά να μετρά τον προσωρινό βασικό ρυθμό και το εκτεταμένο bolus του, αλλά το ίδιο το Patch δεν έλαβε εντολή να σταματήσει. Το **AAPS** σας προειδοποιεί: *Δεν ήταν δυνατή η επικοινωνία με το patch. Αφαιρέθηκε από το AAPS αλλά δεν σταμάτησε, και μπορεί ακόμα να χορηγεί ινσουλίνη. Αφαιρέστε το από το σώμα σας.* Βγάλτε αμέσως το Patch από το σώμα σας.
 
 (carelevo-alarms-and-notifications)=
 

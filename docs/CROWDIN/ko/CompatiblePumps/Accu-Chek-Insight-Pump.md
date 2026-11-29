@@ -174,7 +174,7 @@ The Insight pump has a small internal battery to keep essential functions like t
 
 여러 확장 볼러스를 동시에 사용하면 오류가 생길 수 있으므로, 한 번에 하나의 확장 볼러스만 사용하십시오.
 
-### Time out
+### 시간 초과
 
 **AAPS**가 연결을 설정하는 동안 Insight 펌프가 응답하지 않을 때가 있습니다. 그러면 **AAPS**에 "핸드셰이크 중 시간 초과 - 블루투스 재설정" 알림이 표시됩니다.
 

@@ -337,7 +337,7 @@ xDrip+에도 자체 보정 기능이 있습니다. 센서 값이 두 번 보정�
 
 메인 화면의 [추가 그래프](#AapsScreens-section-g-additional-graphs)에서 SENS%를 선택하고 흰색 선을 보면 민감도를 확인할 수 있습니다. 민감도 감지/[Autosens](#Open-APS-features-autosens)가 주입되는 인슐린 양을 자동으로 조정하게 하려면 [목표 8](#objectives-objective8)에 있어야 합니다. 그 목표에 도달하기 전에는 Autosens 퍼센트 / 그래프의 선은 정보로만 표시됩니다.
 
-### Absorption settings
+### 흡수 설정
 **SMB**와 함께 Oref1을 사용하는 경우 **min_5m_carbimpact**를 8로 바꿔야 합니다. 이 값은 **CGM** 값이 끊긴 동안이나, 신체 활동이 원래라면 **AAPS**가 COB를 줄이게 했을 혈당 상승을 모두 "써 버릴" 때만 사용됩니다. 혈당 반응을 바탕으로 [탄수화물 흡수](../DailyLifeWithAaps/CobCalculation.md)를 동적으로 계산할 수 없을 때, 탄수화물에 기본 감소율을 적용합니다. 기본적으로 이것은 안전 장치입니다.
 
 (Config-Builder-aps)=
@@ -438,7 +438,7 @@ Garmin 기기(Fenix, Edge...)와 연결
 
 **AAPS** 3.x의 동작 탭은 더 이상 없습니다. 그 버튼들은 이제 **관리** 시트에 있습니다. [동작 탭은 어디로 갔습니까?](#screens-action-tab)를 참조하십시오.
 
-### Automation
+### 자동화
 
 **관리 → 자동화**에서 [자동화](../DailyLifeWithAaps/Automations.md)를 관리할 수 있습니다. [목표 10](#objectives-objective10)부터 사용할 수 있습니다.
 

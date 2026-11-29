@@ -261,7 +261,7 @@ Različita upozorenja objašnjena su u nastavku.
 | Upozorenje                     | Objašnjenje                                                                                                                           |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Kraj obustave inzulina         | Vrijeme obustave koje ste odabrali je isteklo. Pritisnite **Nastavi rad pumpe** na obavijesti da ponovno pokrenete isporuku inzulina. |
-| Niska razina u spremniku       | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                                    |
+| Niska razina u spremniku       | Količina inzulina preostala u Patch-u manja je od količine postavljene u postavci **Upozorenja o niskoj razini spremnika**.           |
 | Radni vijek Patch-a je istekao | Razdoblje upotrebe Patch-a je isteklo.                                                                                                |
 | Patch uskoro istječe           | Patch se mora odbaciti za 1 sat.                                                                                                      |
 | Nedovršena aktivacija Patch-a  | Aktivacija Patch-a prekinuta je na više od 3 minute nakon uparivanja. Otvorite zaslon pumpe i dovršite aktivaciju Patch-a.            |

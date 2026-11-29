@@ -1,19 +1,19 @@
 # Ottai M8
 
 
-## Using M8 with Ottai app
+## M8 naudojimas su Ottai programėle
 
--   Download and Install the apk from <https://play.google.com/store/apps/details?id=com.ottai.seas>. For the Chinese version of Ottai use <https://ottai.com.cn/70ICjxAI4i>
+-   Atsisiųskite ir įdiekite apk iš <https://play.google.com/store/apps/details?id=com.ottai.seas>. Kiniškajai Ottai versijai naudokite <https://ottai.com.cn/70ICjxAI4i>
 
 -   Paleiskite jutiklį
 
 - Skiltyje [**Konfigūracija → Glikemijos šaltinis**](#Config-Builder-bg-source) pasirinkite **Syai/Ottai**.
 
-Enable broadcast in the Ottai app:
+Įjunkite duomenų perdavimą Ottai programėlėje:
 
-1. Select Profile
+1. Pasirinkite „Profile“
 2. Ottai hub
-3. Tap Share with AAPS, accept the third party data transfer agreement
-4. Enable Share glucose data with AAPS
+3. Paspauskite „Share with AAPS“ ir sutikite su duomenų perdavimo trečiajai šaliai sutartimi
+4. Įjunkite „Share glucose data with AAPS“
 
 ![Ottai](../images/Ottai.png)

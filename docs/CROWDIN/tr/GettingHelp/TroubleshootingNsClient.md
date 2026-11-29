@@ -32,9 +32,9 @@ Siteniz Azure'da barındırılıyorsa, birçok kişi Heroku'ya taşındıktan so
 
 Azure'daki bağlantı sorunlarına geçici bir çözüm: Uygulama ayarlarında (Application settings) HTTP protokolünü 2.0, Websockets'i de ON olarak ayarlayın
 
-    {admonition} Remote control needs websockets
+    {admonition} Uzaktan kontrol için websockets gerekir
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. Websocket bağlantısı sürekli koparsa uzaktan kontrol çalışmaz. Veri senkronizasyonu yine çalışır, ancak daha yavaş. Nightscout sunucunuz websockets desteklemelidir.
 
 * Nightscout'tan KŞ okunamıyor
 

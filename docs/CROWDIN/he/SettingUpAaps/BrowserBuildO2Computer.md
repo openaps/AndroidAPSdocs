@@ -13,7 +13,7 @@
 
 ## 2. הפעלת שרת מקומי והעלאת ה-keystore
 
-Use a computer (supports Windows/Mac/Linux)
+שימוש במחשב (תומך ב-Windows/Mac/Linux)
 
 <!--crowdin: exclude-->
 <div align="center" style="max-width: 360px; margin: auto; margin-bottom: 2em;">
@@ -30,7 +30,7 @@ Use a computer (supports Windows/Mac/Linux)
 
 התקינו את Simple Web Server<br/><br/> משתמשי Windows או Mac יכולים להתקין אותו מ-Microsoft Store או מ-Mac App Store. אם הדפדפן שואל אם לפתוח את אפליקציית החנות, אשרו זאת.<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server_store.png)<br/><br/>
 
-Example on Mac:
+דוגמה ב-Mac:
 
 - get → install → open<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server.png)<br/><br/>
 

@@ -34,7 +34,7 @@ Om ingen av länkarna löser ditt problem, se [Var kan jag få hjälp?](WhereCan
 * [Varning från Google Play Protect](#transferring-installing-play-protect-warning): appen rapporteras som osäker.
 * Installationen **blockeras** med ett meddelande om en overifierad utvecklare: se [verifiering av Android-utvecklare](#android-developer-verification) för de kostnadsfria sätten att installera.
 
-### Settings
+### Inställningar
 
 * [Profil: "Basaldosen är inte kompatibel med den aktiva pumpen"](#your-aaps-profile-basal-not-compatible)
 * [Pump: "Data kommer från en annan pump"](#config-builder-wrong-pump-data)
@@ -163,7 +163,7 @@ Användbara länkar om kända problem för pumpar och hur du löser dem
 
 (generaltroubleshooting-phones)=
 
-## Phones
+## Telefoner
 
 Användbara länkar om kända problem för telefoner och hur du löser dem
 

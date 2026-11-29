@@ -247,7 +247,7 @@ Jei viršijama įspėjimo riba, reikšmės rodomos geltonai.
 
 Jei viršijama kritinė riba, reikšmės rodomos raudonai.
 
-The age is always shown in its short form, whatever the screen size: *4h* on the first day, *3d4h* later.
+Amžius visada rodomas sutrumpintai, nepriklausomai nuo ekrano dydžio: *4h* pirmą dieną, *3d4h* vėliau.
 
 Ribas galima keisti per mažą **Nustatymų** piktogramą, kuri rodoma **išskleidus** būsenos eilutę (rodyklė dešinėje) – žr. [Būklės indikatoriai](#Preferences-status-lights).
 
@@ -308,11 +308,11 @@ Taip pat veikia ir [papildomi grafikai](#aaps-screens-additional-graphs) po KG g
 
 (aaps-screens-graph-clock-change)=
 
-#### Clock changes
+#### Laikrodžio pakeitimai
 
-When the clock of the phone jumped, at a daylight saving change or in a new time zone, a dashed vertical line marks that moment in the BG graph, with a small clock icon at its foot. The same dashed line runs through the [additional graphs](#aaps-screens-additional-graphs) below.
+Kai telefono laikrodis peršoka (pereinant prie vasaros ar žiemos laiko arba atsidūrus kitoje laiko juostoje), tą akimirką KG grafike pažymi punktyrinė vertikali linija su maža laikrodžio piktograma apačioje. Ta pati punktyrinė linija eina ir per toliau esančius [papildomus grafikus](#aaps-screens-additional-graphs).
 
-![The clock-change marker: a dashed line with a clock icon, next to the now line](../images/main/graph_clock_change.png)
+![Laikrodžio pakeitimo žymė: punktyrinė linija su laikrodžio piktograma, šalia dabartinio laiko linijos](../images/main/graph_clock_change.png)
 
 (AapsScreens-activate-optional-information)=
 
@@ -470,7 +470,7 @@ Rodo jautrumą, apskaičiuotą funkcijos [DynamicISF](../DailyLifeWithAaps/Dynam
 
 Šie duomenys gali būti prieinami, kai naudojate [Wear išmanųjį laikrodį](../WearOS/WearOsSmartwatch.md). Įjunkite juos **AAPS** Wear programėlėje ir suteikite leidimą naudoti sveikatos duomenis.
 
-Steps are drawn as columns, and the heart rate as a curved line that breaks where the watch sent no data.
+Žingsniai vaizduojami stulpeliais, o pulsas – kreive, kuri nutrūksta ten, kur laikrodis nesiuntė duomenų.
 
 #### Nuokrypiai (NUOKR)
 
@@ -548,7 +548,7 @@ Apatinė navigacijos juosta suteikia prieigą prie:
     
     ![Meniu Terapija](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenarijai** – rodoma tik tada, kai turite bent vieną [scenarijų](../DailyLifeWithAaps/Scenes.md) arba **Automatizacijos** taisyklę, pažymėtą kaip **Naudotojo veiksmas**. It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. **Pieštukas** meniu viršuje atidaro **Valdymas → Scenarijai**.
+* **Scenarijai** – rodoma tik tada, kai turite bent vieną [scenarijų](../DailyLifeWithAaps/Scenes.md) arba **Automatizacijos** taisyklę, pažymėtą kaip **Naudotojo veiksmas**. Atidaromas meniu, iš kurio galite juos paleisti; elementai, kurių dabar paleisti negalima, rodomi blankiai ir nurodoma priežastis. **Pieštukas** meniu viršuje atidaro **Valdymas → Scenarijai**.
 
 * **Valdymas** – vieta viskam, ką valdote **AAPS**: Profilis, Insulino nustatymai, Laikinas tikslas, Greitasis vedlys, Scenarijai, Automatizacija, Maistas, Vietų rotacija, Pompa ir Autorizuoti klientai. Po jais yra įrenginių ir valandinės bazės veiksmai, pavyzdžiui, Jutiklio įvedimas ir Laikina bazė. Kai kurie punktai rodomi tik tada, kai jie tinka jūsų sistemai – pavyzdžiui, Užpildymas ir baterijos keitimas priklauso nuo jūsų pompos, o Laikina bazė, Ištęstas bolusas ir terapijos įrašai [Paprastajame režime](#preferences-simple-mode) paslėpti:
     
@@ -620,15 +620,15 @@ Laukas **Angliavandenių laikas** skirtas išankstiniam bolusui: juo sistemai nu
 
 ![Įspėjimo nustatymas būsimiems angliavandeniams](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-The reminder starts when the bolus has been delivered. While it runs, a **Time to eat** bar on the main screen counts down, with **Stop** and **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Besides **Silence alarm** (the screen stays open) and **Silence and close**, the alarm screen offers **+5 min**, which starts a new five-minute wait. Once it has rung, the bar reads *The time is up* with **+5 min** and **Dismiss**; **Silence and close** removes the bar too. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
+Priminimas pradedamas, kai bolusas suleistas. Kol jis veikia, pagrindiniame ekrane juosta **Laikas valgyti** rodo atgalinį laiko skaičiavimą ir mygtukus **Sustabdyti** bei **+5 min**. **+5 min** nukelia laukimo pabaigą penkiomis minutėmis vėliau, o juosta rodo bendrą laukimo trukmę. Atėjus laikui, priminimas suskamba savo garsu – švelniu virtuvės laikmačio skambesiu. Be mygtukų **Nutildyti signalą** (ekranas lieka atidarytas) ir **Nutildyti ir uždaryti**, signalo ekrane yra mygtukas **+5 min**, kuris pradeda naują penkių minučių laukimą. Kai priminimas suskamba, juostoje rodoma *Laikas baigėsi* ir mygtukai **+5 min** bei **Atmesti**; **Nutildyti ir uždaryti** taip pat pašalina juostą. Kol priminimas veikia, telefono pranešime rodoma, kada jis suskambės, pvz., *Skambės 19:25*, o jo antraštėje – likęs laikas; laikrodis šio pranešimo antrą kartą nerodo. Juosta ir signalas taip pat rodomi **AAPSClient** ir [laikrodyje](#WearOsSmartwatch-wizard-carb-time). Priminimas nesukuria laikmačio jūsų telefono laikrodžio programėlėje. Jei Android neleidžia **AAPS** nustatyti signalų, vedlys paprašys Android nustatymuose leisti **AAPS** *Signalai ir priminimai*. Varpelis nesiūlomas, jei angliavandenių laikas yra praeityje.
 
-![The Time to eat bar on the main screen, with +5 min and Stop](../images/main/main_eat_reminder_bar.png)
+![Juosta „Laikas valgyti“ pagrindiniame ekrane su mygtukais +5 min ir Sustabdyti](../images/main/main_eat_reminder_bar.png)
 
-![The Time to eat alarm screen: +5 min, Silence alarm, Silence and close](../images/main/eat_reminder_alarm.png)
+![Signalo „Laikas valgyti“ ekranas: +5 min, Nutildyti signalą, Nutildyti ir uždaryti](../images/main/eat_reminder_alarm.png)
 
-Laukas **KG** paprastai jau užpildytas paskutiniu NGJ rodmeniu. Jei neturite veikiančio NGJ, šis laukas bus tuščias. Kai rodmuo naujas, eilutė **KG** lieka suskleista. The field follows new readings while the wizard is open, until you change it yourself.
+Laukas **KG** paprastai jau užpildytas paskutiniu NGJ rodmeniu. Jei neturite veikiančio NGJ, šis laukas bus tuščias. Kai rodmuo naujas, eilutė **KG** lieka suskleista. Kol vedlys atidarytas, laukas atnaujinamas pagal naujus rodmenis, kol patys jo nepakeičiate.
 
-Rezultato mygtukas apačioje rodo siūlomą bolusą; jį paspaudus, prieš suleidžiant insuliną prašoma patvirtinimo. While the confirmation is waiting, the loop gives no SMB, so the bolus you confirm is still right. If an SMB is being delivered at that moment, **OK** waits until it has finished.
+Rezultato mygtukas apačioje rodo siūlomą bolusą; jį paspaudus, prieš suleidžiant insuliną prašoma patvirtinimo. Kol laukiama patvirtinimo, ciklas neleidžia SMB, todėl jūsų tvirtinamas bolusas išlieka teisingas. Jei tuo metu leidžiamas SMB, **OK** palaukia, kol jis bus baigtas.
 
 Naudinga žinoti:
 
@@ -707,7 +707,7 @@ Visuose šiuose languose (**Užpildymas**, **Jutiklio įvedimas**, **Baterijos k
 * Displayed information depends on your pump model.
 * Daugiau informacijos rasite [pompų puslapyje](../Getting-Started/CompatiblePumps.md).
 
-## Loop, AMA / SMB
+## Ciklas, AMA / SMB
 
 **Konfigūracija → Ciklas → Atidaryti įskiepį** (ir **Konfigūracija → DKS → Atidaryti įskiepį**) rodo algoritmo skaičiavimų duomenis ir paaiškina, kodėl **AAPS** elgiasi taip, kaip elgiasi: paskutinį vykdymą, gautą užklausą ir apribojimus. **Ciklo** ekrane pateikiami tik tie apribojimai, kurie iš tikrųjų apribojo suleistą laikiną bazę ar SMB (ir kodėl uždaras ciklas neleidžiamas, jei taip yra); **DKS** ekrane pateikiami visi į skaičiavimą įtraukti apribojimai.
 

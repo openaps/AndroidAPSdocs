@@ -10,7 +10,7 @@ Om ingen följer dig på Nightscout kan du pausa NSClient för att spara batteri
 
 Öppna skärmen för NSClient (**Konfiguration** > **Kommunikation** > **NSClientV3** > **Öppna plugin**) och titta på **Status** och loggen. När websockets är aktiverade ska statusen hela tiden vara "connected", med nästan inga meddelanden om återanslutning i loggen. Om du ser många återanslutningar finns det ett problem.
 
-* Restart
+* Starta om
 
 Som ett första steg: starta om Nightscout och sedan telefonen för att se om problemet finns kvar.
 

@@ -1,4 +1,4 @@
-# Smartwatches and AAPS
+# Išmanieji laikrodžiai ir AAPS
 
 Įvairius išmaniuosius laikrodžius galima naudoti kai kuriai **AAPS** informacijai rodyti arba nuotoliniams veiksmams atlikti.
 
@@ -6,18 +6,18 @@ Kad išmanusis laikrodis tiesiogiai valdytų **AAPS** (pompą ir jutiklį), reik
 
 Kai kuriais išmaniaisiais laikrodžiais galima įvesti terapiją ir daugiau, tačiau **AAPS** vis tiek valdo pats telefonas.
 
-Smartwatches are becoming increasingly used with **AAPS** _both_ for adults with diabetes and carers/parents of children with diabetes.
+Išmaniuosius laikrodžius su **AAPS** vis dažniau naudoja _ir_ diabetu sergantys suaugusieji, ir diabetu sergančių vaikų tėvai bei globėjai.
 
-## General advantages of using smartwatches with **AAPS**
+## Bendri išmaniųjų laikrodžių naudojimo su **AAPS** privalumai
 
 
-Smartwatches - depending on the model - can be used in many different ways with **AAPS**. Juos galima naudoti visiškai ar iš dalies valdyti **AAPS** arba tiesiog nuotoliniu būdu tikrinti gliukozės kiekį, aktyvų insuliną organizme ir kitus parametrus.
+Priklausomai nuo modelio, išmaniuosius laikrodžius su **AAPS** galima naudoti įvairiai. Juos galima naudoti visiškai ar iš dalies valdyti **AAPS** arba tiesiog nuotoliniu būdu tikrinti gliukozės kiekį, aktyvų insuliną organizme ir kitus parametrus.
 
-Išmanusis laikrodis, sujungtas su **AAPS**, gali būti naudingas daugelyje situacijų, pavyzdžiui, vairuojant automobilį, važiuojant dviračiu ar motociklu ar sportuojant. Some people feel that looking at a watch (in a meeting, party, dinner table etc.) is more discreet than looking at a phone. Saugumo požiūriu išmanusis laikrodis gali būti naudingas ir keliaujant: **AAPS** telefoną galima laikyti paslėptą (pvz., krepšyje) ir vis tiek valdyti nuotoliniu būdu išmaniuoju laikrodžiu.
+Išmanusis laikrodis, sujungtas su **AAPS**, gali būti naudingas daugelyje situacijų, pavyzdžiui, vairuojant automobilį, važiuojant dviračiu ar motociklu ar sportuojant. Kai kuriems žmonėms per susitikimą, vakarėlį ar vakarienę pažvelgti į laikrodį atrodo diskretiškiau nei į telefoną. Saugumo požiūriu išmanusis laikrodis gali būti naudingas ir keliaujant: **AAPS** telefoną galima laikyti paslėptą (pvz., krepšyje) ir vis tiek valdyti nuotoliniu būdu išmaniuoju laikrodžiu.
 
 ## Konkretūs privalumai tėvams ir globėjams, naudojantiems **AAPS**
 
-Jei vaiko **AAPS**  telefonas yra netoliese, globėjas gali išmaniuoju laikrodžiu stebėti ar keisti nustatymus, nenaudodamas **AAPS**  telefono. This can be useful, for example, if the **AAPS** phone is hidden away in a pump belt.
+Jei vaiko **AAPS**  telefonas yra netoliese, globėjas gali išmaniuoju laikrodžiu stebėti ar keisti nustatymus, nenaudodamas **AAPS**  telefono. Tai gali būti naudinga, pavyzdžiui, jei **AAPS** telefonas paslėptas dirže pompai nešioti.
 
 Išmanųjį laikrodį galima naudoti _kartu_ su TELEFONU paremtais nuotolinio valdymo ar [tik sekimo](../RemoteFeatures/FollowingOnly.md) būdais arba _vietoj_ jų.
 
@@ -27,7 +27,7 @@ Be to, skirtingai nei tėvų ar globėjų sekėjų telefonai (kuriems reikia mob
 
 Šiuo metu yra penki pagrindiniai būdai, kaip išmanieji laikrodžiai naudojami kartu su **AAPS**. Jie parodyti toliau esančioje lentelėje: 
 
-| Laikrodžio sąranka           | Features                                               | Reikalavimai                                                                                                                                                                                                                                                                                                                                                  |
+| Laikrodžio sąranka           | Funkcijos                                              | Reikalavimai                                                                                                                                                                                                                                                                                                                                                  |
 | ---------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Savarankiškas                | AAPS be telefono                                       | Pilnavertis Android išmanusis laikrodis (patikrinkite min. Android versiją)</br> Veikia **app-fullRelease**                                                                                                                                                                                                                                                   |
 | Visiškas nuotolinis valdymas | Dauguma AAPS funkcijų                                  | Android **Wear OS** laikrodis (patikrinkite Android/API)</br>Veikia **wear-fullRelease**                                                                                                                                                                                                                                                                      |
@@ -35,29 +35,29 @@ Be to, skirtingai nei tėvų ar globėjų sekėjų telefonai (kuriems reikia mob
 | Nuotolinis valdymas          | Kai kurios AAPSClient funkcijos                        | Garmin laikrodžiai</br>(tik senesnės Samsung Tizen ir Fitbit sąrankos, nerekomenduojama)</br>Žr. toliau.                                                                                                                                                                                                                                                      |
 | Rodymas                      | Gliukozė, tendencija, AIO, AAO, ciklo ir pompos būsena | Daug išmaniųjų laikrodžių, naudojant **AAPS** telefone įdiegtą susietą programėlę, kuri gauna [išorinėms susietoms programėlėms](#watches-external-companion-apps) transliuojamus duomenis: [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi, Amazfit), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS), G-Watch</br>Žr. toliau. |
 
-## Before you buy a smartwatch…
+## Prieš įsigydami išmanųjį laikrodį…
 
-The exact model of smartwatch you buy depends on the desired function(s). Naudingos informacijos galite rasti [puslapyje Telefonai](#Phones-list-of-tested-phones), įskaitant išbandytų telefonų sąrašą, kuriame yra ir keli išmanieji laikrodžiai.
+Tikslus išmaniojo laikrodžio modelis priklauso nuo norimų funkcijų. Naudingos informacijos galite rasti [puslapyje Telefonai](#Phones-list-of-tested-phones), įskaitant išbandytų telefonų sąrašą, kuriame yra ir keli išmanieji laikrodžiai.
 
-Popular watch brands include Samsung Galaxy, Garmin, Fossil and Mi band. Lentelėje apibendrinti variantai toliau paaiškinti išsamiau, kad galėtumėte nuspręsti, kuris išmanusis laikrodis tinka jūsų situacijai.
+Populiarūs laikrodžių prekių ženklai yra Samsung Galaxy, Garmin, Fossil ir Mi band. Lentelėje apibendrinti variantai toliau paaiškinti išsamiau, kad galėtumėte nuspręsti, kuris išmanusis laikrodis tinka jūsų situacijai.
 
 Jei jungiate išmanųjį laikrodį su **AAPS** telefone ir norite nuotoliniu būdu valdyti **AAPS**, taip pat turite įvertinti, ar abu įrenginiai suderinami tarpusavyje, ypač jei jūsų telefonas senesnis ar neįprastas.
 
 Paprastai, jei norite tik sekti gliukozės reikšmes ir nevaldyti **AAPS**, galite rinktis iš daug platesnio pigesnių ir paprastesnių laikrodžių pasirinkimo.
 
-Geriausias būdas išsirinkti išmanųjį laikrodį – ieškoti įrašų apie „watch“ **AAPS** grupėse Discord arba Facebook. Have a read of others' experiences, and post any specific questions if your query isn't answered by older posts.
+Geriausias būdas išsirinkti išmanųjį laikrodį – ieškoti įrašų apie „watch“ **AAPS** grupėse Discord arba Facebook. Paskaitykite apie kitų patirtį. Jei ankstesniuose įrašuose nerandate atsakymo, užduokite konkretų klausimą.
 
 ## Pilnavertis Android
 
-It sounds like an attractive option, right? Tačiau šiuo metu tik keli entuziastai bando naudoti **AAPS**  savarankiškame laikrodyje. Yra nedaug išmaniųjų laikrodžių su tinkama sąsaja, kurie taip pat gerai veikia savarankiškai su **AAPS** ir jūsų NGJ programėle. Popular models include the LEMFO LEM 15 Pro and 16. Į laikrodį turėsite įdiegti **AAPS** „full“ apk (tą apk, kuris paprastai diegiamas į išmanųjį telefoną), o ne **AAPS** „wear“ apk.
+Skamba patraukliai, tiesa? Tačiau šiuo metu tik keli entuziastai bando naudoti **AAPS**  savarankiškame laikrodyje. Yra nedaug išmaniųjų laikrodžių su tinkama sąsaja, kurie taip pat gerai veikia savarankiškai su **AAPS** ir jūsų NGJ programėle. Populiarūs modeliai – LEMFO LEM 15 Pro ir 16. Į laikrodį turėsite įdiegti **AAPS** „full“ apk (tą apk, kuris paprastai diegiamas į išmanųjį telefoną), o ne **AAPS** „wear“ apk.
 
 Nors nėra aiškių reikalavimų, pagal kuriuos būtų galima žinoti, ar laikrodis gerai tiks savarankiškam **AAPS** naudojimui, padės šie parametrai:
 
-1)  Android 12 arba naujesnė. 2)  Galimybė išjungti ciferblato „kvadratinį“ režimą, kad tekstas būtų didesnis ir lengviau įskaitomas. 3)  Very good battery life. 4)  Geras Bluetooth ryšio nuotolis.
+1)  Android 12 arba naujesnė. 2)  Galimybė išjungti ciferblato „kvadratinį“ režimą, kad tekstas būtų didesnis ir lengviau įskaitomas. 3) Labai ilgas baterijos veikimo laikas. 4)  Geras Bluetooth ryšio nuotolis.
 
 Daugiausia nusivylimų savarankiškais **AAPS** laikrodžiais kyla dėl mažyčio ekrano ir dėl to, kad dabartinė pilnos AAPS programėlės sąsaja nėra sukurta laikrodžiui. Dėl mažo ekrano **AAPS**  nustatymus laikrodyje gali būti patogiau keisti rašikliu, be to, kai kurie AAPS mygtukai laikrodžio ekrane gali būti nematomi.
 
-Additional challenges are that it is hard to get sufficient battery life, and watches with sufficient battery are often bulky and thick. Naudotojai praneša apie kovą su operacine sistema ir energijos taupymo nustatymais, sunkumus paleidžiant jutiklius laikrodyje, prastą Bluetooth ryšio nuotolį (norint išlaikyti ryšį ir su jutikliu, ir su pompa) ir abejotiną atsparumą vandeniui. Pavyzdžiai parodyti toliau esančiose nuotraukose.
+Be to, sunku pasiekti pakankamą baterijos veikimo laiką, o laikrodžiai su ilgiau veikiančia baterija dažnai būna dideli ir stori. Naudotojai praneša apie kovą su operacine sistema ir energijos taupymo nustatymais, sunkumus paleidžiant jutiklius laikrodyje, prastą Bluetooth ryšio nuotolį (norint išlaikyti ryšį ir su jutikliu, ir su pompa) ir abejotiną atsparumą vandeniui. Pavyzdžiai parodyti toliau esančiose nuotraukose.
 
 ![image](../images/watches/watch_standalone_aaps_and_xdrip.png)
 
@@ -84,7 +84,7 @@ Naujausi **Wear OS** pakeitimai palaipsniui gadina pasirinktinius **AAPS** cifer
 ```
 
 
-### What could my smartwatch look like?
+### Kaip galėtų atrodyti mano išmanusis laikrodis?
 
 [Įdiegę **AAPS** į savo laikrodį](../WearOS/WearOsSmartwatch.md), iš šių **AAPS** ciferblatų automatiškai galėsite pasirinkti norimą. Daugumoje laikrodžių tiesiog ilgai spauskite pagrindinį ekraną, kol ekranas sumažės, ir braukite į dešinę, kad pasirinktumėte kitą ekraną:
 
@@ -92,7 +92,7 @@ Naujausi **Wear OS** pakeitimai palaipsniui gadina pasirinktinius **AAPS** cifer
 
 Tai yra pagrindiniai į **AAPS** įtraukti ekranai. Yra ir [daugiau ciferblatų](#WearOS_changing-to-AAPS-watchface), taip pat galite naudoti [ekrano elementus](#Watchfaces-complications).
 
-### How would I operate a Wear OS watch from day-to-day?
+### Kaip kasdien naudoti Wear OS laikrodį?
 
 Daugiau informacijos apie ciferblatus ir kasdienį naudojimą, taip pat kaip susikurti (ir bendrinti) savo ciferblatą, rasite skyriuje [Wear AAPS naudojimas išmaniajame laikrodyje](../WearOS/WearOsSmartwatch.md).
 
@@ -166,7 +166,7 @@ Nuo 0.5 versijos **WatchDrip+** skaito duomenis tiesiai iš **AAPS**, be xDrip+ 
 WatchDrip+ atnaujinimo mygtukas su **AAPS** neveikia: duomenys ateina su kiekviena nauja reikšme.
 
 
-Daugiau apie juos, taip pat kaip juos nustatyti, galite perskaityti [WatchDrip+ svetainėje](https://bigdigital.home.blog/). The advantage of these watches is that they are small and relatively affordable. They are a popular option especially for kids and those with smaller wrists to wear.
+Daugiau apie juos, taip pat kaip juos nustatyti, galite perskaityti [WatchDrip+ svetainėje](https://bigdigital.home.blog/). Šių laikrodžių privalumas – jie maži ir palyginti nebrangūs. Juos ypač dažnai renkasi vaikai ir žmonės su mažesniais riešais.
 
 ### Pebble laikrodis
 
@@ -175,7 +175,7 @@ Daugiau apie juos, taip pat kaip juos nustatyti, galite perskaityti [WatchDrip+ 
 ![image](../images/watches/watch_pebble_watchface.png)
 
 
-Pebble laikrodžiai ([jau nebegaminami](https://en.wikipedia.org/wiki/Pebble_(watch))) buvo parduodami 2013–2016 m. ir dar gali būti įsigyjami naudoti. Fitbit took over Pebble’s assets. Pebble naudotojai gali peržiūrėti Nightscout duomenis naudodami Urchin ciferblatą. Galima rodyti AIO, šiuo metu aktyvią laikiną valandinę bazę ir prognozes. Jei naudojate atvirą ciklą, galite naudoti IFTTT ir sukurti programėlę (applet), kuri, gavus pranešimą iš **AAPS**, išsiųstų SMS arba pushover pranešimą.
+Pebble laikrodžiai ([jau nebegaminami](https://en.wikipedia.org/wiki/Pebble_(watch))) buvo parduodami 2013–2016 m. ir dar gali būti įsigyjami naudoti. Fitbit įsigijo Pebble turtą. Pebble naudotojai gali peržiūrėti Nightscout duomenis naudodami Urchin ciferblatą. Galima rodyti AIO, šiuo metu aktyvią laikiną valandinę bazę ir prognozes. Jei naudojate atvirą ciklą, galite naudoti IFTTT ir sukurti programėlę (applet), kuri, gavus pranešimą iš **AAPS**, išsiųstų SMS arba pushover pranešimą.
 
 ### [Bluejay laikrodžiai](https://bluejay.website/)
 

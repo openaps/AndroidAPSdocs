@@ -1,4 +1,4 @@
-# Future (possible) Pump Drivers
+# Futuri (possibili) driver per micro
 
 Questa è una lista di alcuni micro in commercio, con lo stato del loro supporto in altri sistemi di loop e il loro stato in AAPS. Alla fine ci sono alcune informazioni su cosa serve perché un micro sia "utilizzabile con il loop".
 
@@ -8,57 +8,57 @@ Questa è una lista di alcuni micro in commercio, con lo stato del loro supporto
 
 ## Micro in fase di integrazione in AAPS
 
-**Coming soon:** drivers for these pumps are in development and already running in test builds.
+**In arrivo:** i driver per questi micro sono in sviluppo e già funzionano nelle build di test.
 
-Omnipod 5 ([Homepage](https://www.omnipod.com/))
+Omnipod 5 ([sito web](https://www.omnipod.com/))
 
-![Omnipod 5 driver in development](../images/future-pumps/omnipod5-driver.png)
+![Driver per Omnipod 5 in sviluppo](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Vedi [Omnipod 5](../CompatiblePumps/Omnipod5.md) per sapere come funziona il driver in sviluppo.
 
-Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
+Tandem: t:Mobi ([sito web](https://www.tandemdiabetes.com/))
 
-![Tandem t:Mobi driver in development](../images/future-pumps/tandem-mobi-driver.png)
+![Driver per Tandem t:Mobi in sviluppo](../images/future-pumps/tandem-mobi-driver.png)
 
-## Pumps that are Loopable
+## Micro compatibili con il loop
 
-### Kaleido ([Homepage](https://www.hellokaleido.com/))
+### Kaleido ([sito web](https://www.hellokaleido.com/))
 
-**Loop status:** Pump is a Loop candidate, but protocol is unknown at the time. No interest in open source from the vendor.
+**Stato per il loop:** il micro è un candidato al loop, ma al momento il protocollo non è noto. Il produttore non è interessato all'open source.
 
-**Hardware requirement for AAPS:** None. It seems to be BT enabled.
+**Requisito hardware per AAPS:** nessuno. Sembra che abbia il Bluetooth.
 
-### Tandem: t:slim X3 ([Homepage](https://www.tandemdiabetes.com/about-us/pipeline))
+### Tandem: t:slim X3 ([sito web](https://www.tandemdiabetes.com/about-us/pipeline))
 
-**Loop status:** Possible future Loop candidate. The hope is that t:slim X3 will allow full control from a phone, which would enable AAPS support, but the timeline and features are still unknown.
+**Stato per il loop:** possibile futuro candidato al loop. La speranza è che il t:slim X3 permetta il controllo completo da un telefono, rendendo possibile il supporto in AAPS, ma tempi e funzioni non sono ancora noti.
 
-**Hardware requirement for AAPS:** None. Dovrebbe avere il Bluetooth.
+**Requisito hardware per AAPS:** nessuno. Dovrebbe avere il Bluetooth.
 
-**Commenti:** non ancora in commercio. t:slim X3 appears to be repeatedly deprioritized on Tandem's roadmap in favour of t:Mobi (including a tubeless version) and Sigi (their patch pump).
+**Commenti:** non ancora in commercio. Il t:slim X3 sembra essere più volte messo in secondo piano nella roadmap di Tandem a favore del t:Mobi (anche in versione senza tubo) e di Sigi (il loro micro patch).
 
-### Twiist ([Homepage](https://www.twiist.com/))
+### Twiist ([sito web](https://www.twiist.com/))
 
-**Loop status:** Loop candidate.
+**Stato per il loop:** candidato al loop.
 
-**Hardware requirement for AAPS:** None. Ha il Bluetooth.
+**Requisito hardware per AAPS:** nessuno. Ha il Bluetooth.
 
-### Willcare Insulin pump ([Homepage](http://shinmyungmedi.com/en/))
+### Micro Willcare ([sito web](http://shinmyungmedi.com/en/))
 
 **Stato per il loop:** al momento non è un candidato per il loop, ma il loro personale ci ha contattato ed è interessato a rendere il micro utilizzabile con il loop (sembra che manchino solo i comandi per leggere/impostare il profilo).
 
-**Hardware requirement for AAPS:** None. It seems to be BT enabled.
+**Requisito hardware per AAPS:** nessuno. Sembra che abbia il Bluetooth.
 
-**Comments:** Since company is interested in integration with AAPS, they might do implementation themselves.
+**Commenti:** poiché l'azienda è interessata all'integrazione con AAPS, potrebbe realizzarla da sola.
 
-### Ypsopump ([Homepage](https://www.ypsomed.com/))
+### Ypsopump ([sito web](https://www.ypsomed.com/))
 
-**Loop status:** Loop candidate. The pump's Bluetooth protocol has been reverse-engineered by the community, so communicating with it is possible in principle.
+**Stato per il loop:** candidato al loop. Il protocollo Bluetooth del micro è stato decodificato dalla community, quindi comunicare con il micro è possibile in linea di principio.
 
-**Hardware requirement for AAPS:** None. Ha il Bluetooth.
+**Requisito hardware per AAPS:** nessuno. Ha il Bluetooth.
 
-**Comments:** The Ypsopump protects its Bluetooth communication with heavy third-party encryption. Working with it is technically demanding, which makes building and maintaining a reliable driver hard. There is no production-ready AAPS driver yet.
+**Commenti:** l'Ypsopump protegge la sua comunicazione Bluetooth con una pesante crittografia di terze parti. Lavorarci è tecnicamente impegnativo, e questo rende difficile creare e mantenere un driver affidabile. Per ora non esiste un driver AAPS pronto per l'uso.
 
-## Pumps no longer sold (companies no longer operating)
+## Micro non più in vendita (le aziende non sono più attive)
 
 ### Animas Vibe
 
@@ -70,51 +70,51 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 **Commenti:** fine del supporto a marzo 2025.
 
-## Pumps that aren't Loopable
+## Micro non compatibili con il loop
 
 ### Medtronic Bluetooth
 
 **Commenti:** Medtronic si è [ritirata](https://www.tidepool.org/blog/tidepool-loop-partner-update-ace-pumps).
 
-### Tandem: t:slim X2 ([Homepage](https://www.tandemdiabetes.com/))
+### Tandem: t:slim X2 ([sito web](https://www.tandemdiabetes.com/))
 
-**Comments:** The Tandem Bluetooth protocol has been reverse-engineered, but on the t:slim X2 only boluses can be delivered — basal delivery cannot be controlled — so it cannot be used safely for looping. This is unlikely to change unless Tandem allows full control of the X2 from a phone, which would more probably arrive with the t:slim X3 instead.
+**Commenti:** il protocollo Bluetooth di Tandem è stato decodificato, ma sul t:slim X2 si possono erogare solo boli: l'erogazione basale non si può controllare. Per questo non si può usare in sicurezza per il loop. È improbabile che cambi, a meno che Tandem permetta il controllo completo dell'X2 da un telefono, cosa che più probabilmente arriverà con il t:slim X3.
 
 ### Accu-Chek Solo
 
-**Comments:** No community success in communicating with the Solo pump.
+**Commenti:** la community non è riuscita a comunicare con il micro Solo.
 
-## Requirements for pumps being loopable
+## Requisiti perché un micro sia compatibile con il loop
 
-**Prerequisite**
+**Prerequisito**
 
-- Pump has to support some kind of remote control. (BT, Radio frequency, etc)
-- Protocol is hacked/documented/etc.
+- Il micro deve supportare una qualche forma di controllo remoto. (Bluetooth, radiofrequenza, ecc.)
+- Il protocollo è stato decodificato o è documentato, ecc.
 
 **Requisito minimo**
 
-- Set Temporary Basal Rate
-- Get Status
-- Cancel Temporary Basal Rate
+- Imposta basale temporanea
+- Ottieni stato
+- Annulla basale temporanea
 
-**For oref1(SMB) or Bolusing:**
+**Per oref1 (SMB) o per l'erogazione di boli:**
 
-- Set Bolus
+- Imposta bolo
 
-**Good to have**
+**Utile da avere**
 
-- Cancel Bolus
-- Get Basal Profile (almost requirement)
-- Set Basal Profile (nice to have)
-- Read History 
+- Annulla bolo
+- Ottieni profilo basale (quasi un requisito)
+- Imposta profilo basale (utile ma non indispensabile)
+- Leggi storico 
 
-**Other (not required but good to have)**
+**Altro (non necessario ma utile)**
 
-- Set Extended Bolus
-- Cancel Extended Bolus
-- Read History
-- Read TDD
+- Imposta bolo esteso
+- Annulla bolo esteso
+- Leggi storico
+- Leggi TDD
 
-### Other pumps support
+### Supporto per altri micro
 
-If you have any other pumps you would like to see status on, please contact us on discord.
+Se hai altri micro di cui vorresti conoscere lo stato, contattaci su Discord.

@@ -31,7 +31,7 @@
 - **AAPS** varsayılan olarak telefonun dilini kullanır (önerilir).
 
 - **AAPS**'i telefondan farklı bir dilde kullanmak istiyorsanız, dili burada seçin. Android 13 ve sonrasında **AAPS** bu dili Android'de kendi uygulama dili olarak kaydeder. Böylece tüm ekranları, ana ekran, widget'lar ve sayıların yazılış biçimi bu dili izler.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Bu ayarın adı her zaman İngilizce **Language** olarak görünür ve her dil kendi adıyla listelenir (örneğin *Deutsch*, *Français* veya *Polski*). Böylece **AAPS** okuyamadığınız bir dile ayarlanmış olsa bile kendi dilinizi yeniden bulabilirsiniz.
 
 - Dili değiştirdiğinizde **AAPS** metinleri hemen yeni dile geçer. Bazı metinler hâlâ eski dilde görünüyorsa **AAPS**'i yeniden başlatın.
 - Android 12'de bu ayar gösterilmez: **AAPS** her zaman telefonun dilini kullanır.
@@ -87,16 +87,16 @@ Açık tema, koyu tema veya telefonun sistem ayarını izleme arasında seçim y
 
 ![Ayarlar > Koruma](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Hangi korumayı seçerseniz seçin (özel parola, PIN veya biyometrik), istem ekranı **ana parolanızı** da kabul eder. Özel parolanızı veya PIN'inizi unutursanız, bunun yerine ana parolayı girin.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Hiç girmediğiniz bir özel parola veya PIN, koruma olmadığı anlamına gelir: **AAPS** bunu sormaz.
 
 (Preferences-master-password)=
 ### Master password
 
 2.7 sürümünden beri ayarlar şifrelendiği için [ayarları dışa aktarabilmek](../Maintenance/ExportImportSettings.md) için zorunludur.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Ana parolanızı unuttuysanız [Ana parola nasıl sıfırlanır?](#FAQ-reset-master-password) bölümüne bakın.
 
 **Biometric protection may not work on OnePlus phones. Bu, bazı OnePlus telefonlarında bilinen bir sorundur.**
 
@@ -115,9 +115,9 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 
 ### Uygulama koruması
 
-Uygulama korunuyorsa, **AAPS**'i açmak için ve [koruma zaman aşımından](#Preferences-password-and-pin-retention) sonra uygulamaya geri döndüğünüzde yeniden parolayı girmeniz veya telefonun biyometrik kimlik doğrulamasını kullanmanız gerekir. Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Uygulama korunuyorsa, **AAPS**'i açmak için ve [koruma zaman aşımından](#Preferences-password-and-pin-retention) sonra uygulamaya geri döndüğünüzde yeniden parolayı girmeniz veya telefonun biyometrik kimlik doğrulamasını kullanmanız gerekir. Bunu yapana kadar ekran örtülü kalır: istem ekranının arkasındaki KŞ, AİNS ve grafikleriniz okunamaz.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+İstemi iptal ederseniz veya kimlik doğrulama başarısız olursa **AAPS** *Yetkilendirme başarısız oldu* mesajını gösterir ve ekranını kapatır. Daha önce başarıyla açıldıysa arka planda çalışmaya devam eder.
 
 ### Bolus protection
 
@@ -379,7 +379,7 @@ NSClientV3 kullanırken tüm yükleyiciler Nightscout API v3'ü kullanmalıdır.
 - Nightscout'ta bir *[Admin belirteci](https://nightscout.github.io/nightscout/security/#create-a-token)* oluşturun (V3 API'yi kullanmak için [Nightscout 15](https://nightscout.github.io/update/update/) gerekir) ve bunu **Nightscout erişim belirteci** alanına girin (API Secret'ınızı değil!). **AAPSClient**'ta bunun yerine ana telefonun QR kodunu tarayabilirsiniz. Bu, istemcinin kendi belirtecini ayarlar. PIN ile eşleştirilen bir istemci, eşleştirmeden sonra kendi belirtecini ana telefondan alır. Bkz. [İstemcinin kendi Nightscout belirteci](#client-master-control-own-token).
 - Bu, verilerin hem Nightscout web sitesi hem de **AAPS** arasında okunmasını ve yazılmasını sağlar.
 - 1. Görevde takılıp kalırsanız, burada yazım hatası olup olmadığını iki kez kontrol edin.
-- "Websocket'leri kullan" seçeneğini etkin bırakın (önerilir). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- "Websocket'leri kullan" seçeneğini etkin bırakın (önerilir). **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**.
 
 (Preferences-nsclient-synchronization)=
 ### Senkronizasyon

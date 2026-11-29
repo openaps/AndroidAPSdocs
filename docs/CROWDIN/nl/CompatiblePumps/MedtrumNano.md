@@ -49,11 +49,11 @@ Als je een patch met **AAPS** activeert, **MOET** je elk ander apparaat uitzette
 
 #### Optie 1: Nieuwe installaties
 
-Installeer je **AAPS** voor de eerste keer? Dan leidt de **Setup Wizard** je door de installatie. Kies **Medtrum** als je bij de stap **Pomp** komt.
+Installeer je **AAPS** voor de eerste keer? Dan leidt de **Installatiewizard** je door de installatie. Kies **Medtrum** als je bij de stap **Pomp** komt.
 
 Twijfel je? Dan kun je ook **Virtuele Pomp** kiezen en later **Medtrum** selecteren, nadat je **AAPS** hebt ingesteld (zie optie 2).
 
-![Pompstap in de Setup Wizard](../images/setup-wizard/Wizard-Pump.png)
+![Pompstap in de Installatiewizard](../images/setup-wizard/Wizard-Pump.png)
 
 #### Optie 2: Het scherm Configuratie
 

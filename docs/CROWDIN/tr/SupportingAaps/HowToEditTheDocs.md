@@ -122,10 +122,10 @@ Bir sonraki düzeyi bir öncekinden 4 boşluk daha sağda girintileyerek listele
     1. second
     1. üçüncü
       1. bir öğe
-      1. another element
+      1. başka bir öğe
       1. ve başka bir öğe
-    1. four
-    1. five
+    1. dört
+    1. beş
     1. altı
     
 
@@ -403,7 +403,7 @@ Bir eğitim (tutorial), öğrencinin temel beceri kazanmasına yardımcı olur. 
 
 - Seçenekleri/alternatifleri/… dikkate almayın. Belirsizlik olmasın
 
-- Adım geçişleri: Bir adımı, mantıklı bir akış içinde sonraki adıma geçiren bir cümleyle bitirin. Örnek: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- Adım geçişleri: Bir adımı, mantıklı bir akış içinde sonraki adıma geçiren bir cümleyle bitirin. Örnek: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. Bunu yapmak için bir sonraki adımda güvenlik duvarı ayarlarınızı güncelleyeceksiniz.*
 
 - **Eğitim** başlığı (1. düzey başlık)
 

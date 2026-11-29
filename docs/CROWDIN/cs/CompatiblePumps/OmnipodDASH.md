@@ -150,7 +150,7 @@ Ikona **Nastavení** (ozubené kolo) v pravém horním rohu otevře [nastavení 
 
 - **Definitivní konec podu:** Konec doby tolerance podu (8 hodin po **Expirace Podu**, maximální životnost podu je tedy 80 hodin). Text se zbarví žlutě, když začne doba tolerance (v čase **Expirace Podu**), a červeně během posledních 4 hodin před definitivním koncem. Během doby tolerance ukazuje také zbývající čas, například *(zbývá 17 min)*. Při definitivním konci pod přestane vydávat inzulín a musí se vyměnit.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![„Expirace Podu“ žlutě a „Definitivní konec podu“ červeně, méně než hodinu před definitivním koncem](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Stav Podu:** Stav podu: **Žádný aktivní Pod**, **Probíhá nastavování**, **Běží**, **Pozastaveno** nebo po chybě podu **ALARM**.
 
@@ -189,7 +189,7 @@ Tlačítka ve spodní části obrazovky pumpy se mění podle stavu podu. Zobraz
 - **Ztišit výstrahy:** Zastaví pípání výstrah podu (například při konci životnosti podu nebo nízkém stavu zásobníku). Zobrazuje se jen tehdy, když má pod aktivní výstrahu. Viz [Ztišení výstrah podu](#omnipod-dash-silencing-pod-alerts).
 
 - **Obnovit dodávání inzulínu:** Obnoví výdej inzulínu na pozastaveném podu. Zobrazuje se jen tehdy, když je výdej pozastavený. Viz [Obnovení výdeje inzulínu](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. Chcete-li na chvíli zastavit výdej inzulínu, použijte **Odpojit pumpu** z [ikony smyčky](#AapsScreens-loop-status) na hlavní obrazovce: viz [Odpojení pumpy](#pumps-cannulas-disconnecting).*
+  - *Tlačítko **Pozastavit** zde není. Chcete-li na chvíli zastavit výdej inzulínu, použijte **Odpojit pumpu** z [ikony smyčky](#AapsScreens-loop-status) na hlavní obrazovce: viz [Odpojení pumpy](#pumps-cannulas-disconnecting).*
 
 - **Nastavit čas:** Nastaví pod na časové pásmo vašeho telefonu tak, že znovu odešle váš bazální **profil**. Zobrazuje se jen tehdy, když se časové pásmo podu liší od časového pásma vašeho telefonu.
 
@@ -301,7 +301,7 @@ Deaktivace podu (protože vypršel nebo protože selhal):
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![Potvrzení před deaktivací podu](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. Během deaktivace podu v **AAPS** se zobrazí krok **Deaktivace Podu**. Pod pípne na potvrzení, že deaktivace proběhla úspěšně.
 
@@ -533,7 +533,7 @@ Známé problémy s připojením Bluetooth, výpadky pump nebo podů a problémy
 
 ### Výdej pozastaven
 
-  - The DASH pump screen has no **Suspend** button. Chcete-li na chvíli zastavit výdej inzulínu, stiskněte na hlavní obrazovce [ikonu smyčky](#AapsScreens-loop-status) a vyberte **Odpojit pumpu** s potřebnou dobou. **AAPS** nastaví v podu nulový **TBR** a vaše **IOB** zůstane správné. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - Obrazovka pumpy DASH nemá tlačítko **Pozastavit**. Chcete-li na chvíli zastavit výdej inzulínu, stiskněte na hlavní obrazovce [ikonu smyčky](#AapsScreens-loop-status) a vyberte **Odpojit pumpu** s potřebnou dobou. **AAPS** nastaví v podu nulový **TBR** a vaše **IOB** zůstane správné. Viz [Odpojení pumpy](#pumps-cannulas-disconnecting).
   - Během **přepnutí profilu** musí DASH pozastavit výdej, než nastaví nový bazální **profil**. Pokud komunikace mezi oběma příkazy selže, výdej může zůstat pozastavený. Když se to stane:
      - Nebude se vydávat žádný inzulín, to zahrnuje bazál, SMB, ruční bolusy atd.
      - Může se zobrazit oznámení, že jeden z příkazů není potvrzený: záleží na tom, kdy k selhání došlo.

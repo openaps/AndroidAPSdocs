@@ -16,7 +16,7 @@
 
 ![Αποτελέσματα καθολικής αναζήτησης, ομαδοποιημένα ανά κατηγορία](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Όσο το πλαίσιο είναι κενό, το **AAPS** δείχνει τις **Πρόσφατες αναζητήσεις** σας, με την πιο νέα πρώτη (έως δέκα). Πατήστε μία για να κάνετε ξανά αυτή την αναζήτηση ή πατήστε το **✕** στο τέλος μιας γραμμής για να αφαιρέσετε μόνο αυτή την αναζήτηση από τη λίστα. Μια αναζήτηση μπαίνει στη λίστα όταν ανοίξετε ένα από τα αποτελέσματά της, έτσι οι μισογραμμένες λέξεις δεν κρατιούνται. Η λίστα αποθηκεύεται μόνο σε αυτό το τηλέφωνο: δεν περιλαμβάνεται στην εξαγωγή ρυθμίσεων και δεν στέλνεται στο **AAPSClient**.
 
 Καθαρίστε το πεδίο με το **✕** ή κλείστε την αναζήτηση με το κουμπί **Πίσω** της συσκευής.
 

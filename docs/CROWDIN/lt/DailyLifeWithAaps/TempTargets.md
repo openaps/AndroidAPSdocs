@@ -2,24 +2,24 @@
 
 ## Kokie yra laikini tikslai ir kaip juos naudoti bei nustatyti?
 
-**Laikinas tikslas** (trumpiau **LT**) yra **AAPS** funkcija, leidžianti pakeisti [**KG** tikslinį intervalą](#profile-glucose-targets) planuojamai veiklai. This is achieved by **AAPS** manipulating the user’s insulin usage.
+**Laikinas tikslas** (trumpiau **LT**) yra **AAPS** funkcija, leidžianti pakeisti [**KG** tikslinį intervalą](#profile-glucose-targets) planuojamai veiklai. Tai pasiekiama **AAPS** keičiant naudotojui tiekiamą insulino kiekį.
 
-A glucose target, particularly if it is only short-term (less than 4 hours in duration), does not need to be the *actual value* you expect or want your glucose level to get to, rather, it is a good way to tell **AAPS** to be more or less aggressive, while still keeping your glucose levels in range.
+Gliukozės tikslas, ypač trumpalaikis (trunkantis mažiau nei 4 valandas), nebūtinai turi būti *tikroji reikšmė*, kurią tikitės ar norite pasiekti. Jis gali padėti nurodyti **AAPS** veikti daugiau ar mažiau agresyviai, kartu išlaikant gliukozės kiekį tiksliniame intervale.
 
-Temporary targets can be defined within those boundaries :
+Laikinuosius tikslus galima nustatyti šiame intervale:
 
 |                    | Temporary target         |
 | ------------------ | ------------------------ |
 | Mažiausia reikšmė  | 4 mmol/l arba 72 mg/dL   |
 | Didžiausia reikšmė | 10 mmol/l arba 180 mg/dL |
 
-**AAPS** provides three built-in **Temp-Target** presets suitable for exercise (**Activity**), meals (**Eating Soon**) and predicted hypoglycemia (**Hypo**). Juos rasite ekrane **Laikinas tikslas** (**Valdymas** → **Laikinas tikslas**), kurį taip pat galite atidaryti tiesiog bakstelėję **tikslo ženklelį** pagrindiniame ekrane.
+**AAPS** turi tris įtaisytuosius **laikino tikslo** ruošinius: sportui (**Sportas**), valgymui (**Netrukus valgysiu**) ir numatomai hipoglikemijai (**Hipo**). Juos rasite ekrane **Laikinas tikslas** (**Valdymas** → **Laikinas tikslas**), kurį taip pat galite atidaryti tiesiog bakstelėję **tikslo ženklelį** pagrindiniame ekrane.
 
-Users should have realistic expectations on the results that can be achieved when selecting a **Temp-Target** in **AAPS**. Ar pavyks pasiekti norimą **KG** tikslą, priklauso nuo daugelio veiksnių: naudotojo **AAPS** nustatymų patikimumo, bendros **KG** kontrolės, **AIO**, jautrumo ir atsparumo insulinui, fizinio krūvio intensyvumo ir kitų veiksnių.
+Pasirinkdami **laikiną tikslą** **AAPS**, naudotojai turėtų realistiškai vertinti galimus rezultatus. Ar pavyks pasiekti norimą **KG** tikslą, priklauso nuo daugelio veiksnių: naudotojo **AAPS** nustatymų patikimumo, bendros **KG** kontrolės, **AIO**, jautrumo ir atsparumo insulinui, fizinio krūvio intensyvumo ir kitų veiksnių.
 
 Norimam **KG** tikslui pasiekti naudojant **laikiną tikslą** gali prireikti maždaug 30 minučių ar ilgiau. **AAPS** negali pasiekti **KG** tikslo iš karto. Rinkdamiesi **laikiną tikslą**, naudotojai turėtų tai prisiminti.
 
-Toliau trumpai aprašomos **laikino tikslo „Sportas“**, **laikino tikslo „Netrukus valgysiu“** ir **laikino tikslo „Hipo“** ypatybės. The values shown are the shipped defaults — you can [adjust each preset](#TempTargets-change-preset-defaults) to your own needs.
+Toliau trumpai aprašomos **laikino tikslo „Sportas“**, **laikino tikslo „Netrukus valgysiu“** ir **laikino tikslo „Hipo“** ypatybės. Pateiktos reikšmės yra numatytosios – kiekvieną ruošinį galite [pritaikyti](#TempTargets-change-preset-defaults) savo poreikiams.
 
 ### LT – Sportas
 
@@ -36,7 +36,7 @@ Priklausomai nuo **KG** lygio, **AAPS** „sumažins“ insulino tiekimą, kad p
 Uždaro ciklo režimu **SMB**:
 
 - *gali būti* išjungti (plačiau aptariama toliau); ir (arba)
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- valandinė bazė gali būti įjungta, jei **AAPS** rodo neigiamą **AIO**, arba < 0.
 
 Naudotojai taip pat gali apsvarstyti:
 
@@ -74,71 +74,71 @@ AAPS 1 valandą sieks 160 mg/dL arba 8,9 mmol/l tikslo
 Uždaro ciklo režimu **SMB**:
 
 - *gali būti* išjungti (plačiau aptariama toliau); ir (arba)
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- valandinė bazė gali būti įjungta, jei **AAPS** rodo neigiamą **AIO**, arba < 0.
 
 (TempTargets-manage-v4)=
 
-## Setting and managing temporary targets (Manage → Temp Target)
+## Laikinų tikslų nustatymas ir tvarkymas (Valdymas → Laikinas tikslas)
 
 **AAPS** v4 laikino tikslo **ruošinius** tvarkote ir laikiną tikslą pradedate ekrane **Valdymas** (apatinė navigacija) → **Laikinas tikslas** (*„Tvarkyti ir nustatyti laikinus tikslus“*).
 
-![The Temp Target screen — preset carousel, editor and action bar](../images/v4/TempTarget/tt_management.png)
+![Laikino tikslo ekranas – ruošinių karuselė, redaktorius ir veiksmų juosta](../images/v4/TempTarget/tt_management.png)
 
-The screen has three parts:
+Ekraną sudaro trys dalys:
 
-1. **Preset carousel** (top) — swipe through your TT presets. Each card shows the preset's **name**, **target** and **duration**; the currently running TT is highlighted.
-2. **Editor** (middle) — the **Temporary target** and **Duration** that will actually be applied, plus an **Activation** date/time.
-3. **Action bar** (bottom) — **➕ add**, **delete** and the **▶ activate** button.
+1. **Ruošinių karuselė** (viršuje) – braukite per laikino tikslo ruošinius. Kiekvienoje kortelėje rodomas ruošinio **pavadinimas**, **tikslas** ir **trukmė**; dabar vykdomas laikinas tikslas paryškintas.
+2. **Redaktorius** (viduryje) – **Laikinas tikslas** ir **Trukmė**, kurie bus iš tikrųjų taikomi, taip pat **Aktyvavimas** (data ir laikas).
+3. **Veiksmų juosta** (apačioje) – mygtukai **➕ Pridėti**, **Ištrinti** ir **▶ Aktyvuoti**.
 
-Selecting a preset card loads its **target** and **duration** into the editor.
+Pasirinkus ruošinio kortelę, jos **tikslas** ir **trukmė** įkeliami į redaktorių.
 
-```{admonition} Built-in vs custom presets :class: note The built-in presets — **Eating Soon**, **Activity** and **Hypo** — always exist and **cannot be deleted** (you can change their values and save, though). Any presets you create yourself are **custom** and can be edited or deleted freely.
+```{admonition} Įtaisytieji ir individualūs ruošiniai :class: note Įtaisytieji ruošiniai – **Netrukus valgysiu**, **Sportas** ir **Hipo** – visada yra ir jų **negalima ištrinti** (tačiau jų reikšmes galima pakeisti ir išsaugoti). Savo sukurtus **individualius** ruošinius galite laisvai redaguoti arba ištrinti.
 
-    <br />### Activating a temporary target
+    <br />### Laikino tikslo aktyvavimas
     
-    Swipe to the preset you want (its values load into the editor), optionally adjust the **target**/**duration** in the editor, then tap **▶ Activate**. Prieš pradedant parodomas patvirtinimas su tiksliu tikslu, trukme ir priežastimi:
+    Perbraukite iki norimo ruošinio (jo reikšmės įkeliamos į redaktorių), jei reikia, redaktoriuje pakoreguokite **tikslą** / **trukmę**, tada bakstelėkite **▶ Aktyvuoti**. Prieš pradedant parodomas patvirtinimas su tiksliu tikslu, trukme ir priežastimi:
     
     ![Aktyvavimo patvirtinimas](../images/v4/TempTarget/TempTarget8.png)
     
     Patvirtinus laikinas tikslas prasideda iškart (arba lauke **Aktyvavimas** pasirinktu laiku) ir galioja nustatytą **trukmę**.
     
-    ```{admonition} Editing the numbers is a one-off — it does not change the preset
+    ```{admonition} Skaičių pakeitimas galioja vieną kartą – ruošinio nekeičia
     :class: important
-    The **target** and **duration** in the editor are the values **Activate** will use *right now*. If you change them, that change is **temporary**: it applies only to this activation and **does not modify the saved preset**. This lets you "tweak and activate" a one-off TT (for example activate *Activity* at a slightly different target today) without permanently altering the preset.
+    Redaktoriuje pateiktas **tikslas** ir **trukmė** yra reikšmės, kurias **Aktyvuoti** naudos *dabar*. Juos pakeitus, pakeitimas yra **laikinas**: jis galioja tik šiam aktyvavimui ir **nepakeičia išsaugoto ruošinio**. Taip galite vienam kartui pakoreguoti ir aktyvuoti laikiną tikslą (pavyzdžiui, šiandien aktyvuoti *Sportas* su šiek tiek kitokiu tikslu), visam laikui nepakeisdami ruošinio.
     
 
-### Saving changes to a preset
+### Ruošinio pakeitimų išsaugojimas
 
-If you *do* want to keep an edited value, **Save** it: when the editor differs from the selected preset, a **Save** icon appears in the top toolbar. Tapping it stores the current **target** and **duration** (and name, for custom presets) back into the selected preset. For the built-in presets, a **Revert to defaults** button (↺) also appears in the action bar: it brings back the preset's default values.
+Jei *norite* išsaugoti pakeistą reikšmę, bakstelėkite **Išsaugoti**: kai redaktoriaus reikšmės skiriasi nuo pasirinkto ruošinio, viršutinėje įrankių juostoje pasirodo **Išsaugoti** piktograma. Bakstelėjus ją, dabartinės **tikslo** ir **trukmės** reikšmės (o individualių ruošinių atveju – ir pavadinimas) išsaugomos pasirinktame ruošinyje. Įtaisytųjų ruošinių veiksmų juostoje taip pat pasirodo mygtukas **Grąžinti pradines reikšmes** (↺): jis grąžina numatytąsias ruošinio reikšmes.
 
-![Temp Target screen with the Save icon and the Revert to defaults button](../images/v4/TempTarget/tt_preset_save_revert.png)
+![Laikino tikslo ekranas su Išsaugoti piktograma ir mygtuku Grąžinti pradines reikšmes](../images/v4/TempTarget/tt_preset_save_revert.png)
 
-So the rule of thumb is:
+Trumpai:
 
-- **Activate** → use the numbers **once** (preset unchanged).
-- **Save** → make the numbers the preset's **new defaults**.
+- **Aktyvuoti** → naudoti reikšmes **vieną kartą** (ruošinys nepakinta).
+- **Išsaugoti** → nustatyti reikšmes kaip **naująsias numatytąsias** ruošinio reikšmes.
 
-To put a built-in preset back the way it shipped, select it and tap the **↺ Revert** button — it appears in the action bar only for a **built-in** preset whose values currently differ from its factory defaults, and it restores that preset's original **target** and **duration**.
+Norėdami grąžinti įtaisytojo ruošinio pradines reikšmes, pasirinkite jį ir bakstelėkite **↺ Grąžinti pradines reikšmes**. Šis mygtukas veiksmų juostoje rodomas tik tada, kai **įtaisytojo** ruošinio reikšmės skiriasi nuo gamyklinių. Jis grąžina pradines ruošinio **tikslo** ir **trukmės** reikšmes.
 
-### Adding and removing presets
+### Ruošinių pridėjimas ir šalinimas
 
-- **➕ Add** — create a **new custom preset** from the current editor values. The new card appears in the carousel.
-- **Delete** — remove the selected **custom** preset. Built-in presets (*Eating Soon*, *Activity*, *Hypo*) cannot be deleted.
+- **➕ Pridėti** – iš dabartinių redaktoriaus reikšmių sukurkite **naują individualų ruošinį**. Karuselėje pasirodo nauja kortelė.
+- **Ištrinti** – pašalinkite pasirinktą **individualų** ruošinį. Įtaisytųjų ruošinių (*Netrukus valgysiu*, *Sportas*, *Hipo*) ištrinti negalima.
 
-Once you have at least two **custom** presets, you can also change their order in the carousel: tap the **Reorder** icon (⇅) in the top bar, step the centred card with the **◀ / ▶ move buttons**, then confirm with **✓**. The built-in presets keep their places — only custom presets can be moved. (The controls look the same as [reordering profiles](ProfileSwitch-ProfilePercentage.md).)
+Kai turite bent du **individualius** ruošinius, galite pakeisti jų tvarką karuselėje: viršutinėje juostoje bakstelėkite **Keisti tvarką** piktogramą (⇅), perkelkite vidurinę kortelę **◀ / ▶ perkėlimo mygtukais** ir patvirtinkite paspausdami **✓**. Įtaisytieji ruošiniai lieka savo vietose – perkelti galima tik individualius ruošinius. (Valdikliai atrodo taip pat, kaip [keičiant profilių tvarką](ProfileSwitch-ProfilePercentage.md).)
 
-Your presets are part of the synced configuration, so they are shared across your master and paired clients.
+Jūsų ruošiniai yra sinchronizuojamos konfigūracijos dalis, todėl jie bendrinami jūsų pagrindiniame įrenginyje ir su juo susietuose klientuose.
 
-### Other ways to set a temporary target
+### Kiti būdai nustatyti laikiną tikslą
 
-A temporary target can also be set without opening this screen:
+Laikiną tikslą galima nustatyti ir neatidarius šio ekrano:
 
 - naudojant **LT jungiklius lange Angliavandeniai** – žr. [toliau](#TempTargets-carbs-dialog),
-- with a **preset button on the [QuickLaunch toolbar](QuickLaunch.md)** — the *Temp Target Presets* category in *Configure QuickLaunch* offers a one-tap button for each of your presets,
-- from a **Wear OS watch** (the **Temp Target** menu item / tile),
-- from a paired **client** — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md),
+- naudojant **ruošinio mygtuką [QuickLaunch įrankių juostoje](QuickLaunch.md)** – parinkties *Konfigūruoti QuickLaunch* kategorijoje *Laikino tikslo ruošiniai* kiekvienam jūsų ruošiniui yra mygtukas, kuriuo jį paleisite vienu bakstelėjimu,
+- naudojant **Wear OS laikrodį** (meniu elementą arba plytelę **Laikinas tikslas**),
+- iš susieto **kliento** – žr. [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md),
 - kaip **[scenarijaus](Scenes.md)** dalį (veiksmas *Laikinas tikslas*) arba
-- from an **Automation** rule (*Start temp target* / *Stop temp target*).
+- naudojant taisyklę skiltyje **Automatizacija** (veiksmai *Pradėti laikiną tikslą* / *Sustabdyti laikiną tikslą*).
 
 * * *
 
@@ -150,9 +150,9 @@ Greičiausias būdas – bakstelėti **tikslo ženklelį** pagrindiniame ekrane 
 
 ![Tikslo ženklelis pagrindiniame ekrane](../images/v4/TempTarget/TempTarget6.png)
 
-This opens the **Temp Target** screen described above — swipe to a preset and tap **▶ Activate**. The same screen is also reachable via **Manage** → **Temp Target**.
+Taip atidaromas pirmiau aprašytas ekranas **Laikinas tikslas** – perbraukite iki norimo ruošinio ir bakstelėkite **▶ Aktyvuoti**. Tą patį ekraną taip pat galite atidaryti pasirinkę **Valdymas** → **Laikinas tikslas**.
 
-(TempTargets-carbs-dialog)= Įvesdami angliavandenius, ekrano **Laikinas tikslas** galite visai neatidaryti: lango **Angliavandeniai** (**Terapija** → **Angliavandeniai**) viršuje yra jungikliai **Pradėti Hipo LT**, **Pradėti Netrukus valgysiu LT** ir **Pradėti Sporto LT**. Switch one on and the corresponding preset is activated together with the carb entry:
+(TempTargets-carbs-dialog)= Įvesdami angliavandenius, ekrano **Laikinas tikslas** galite visai neatidaryti: lango **Angliavandeniai** (**Terapija** → **Angliavandeniai**) viršuje yra jungikliai **Pradėti Hipo LT**, **Pradėti Netrukus valgysiu LT** ir **Pradėti Sporto LT**. Įjunkite vieną iš jų – atitinkamas ruošinys bus aktyvuotas kartu su angliavandenių įrašu:
 
 ![LT jungikliai lange Angliavandeniai](../images/v4/TempTarget/TempTarget5.png)
 
@@ -164,34 +164,34 @@ This opens the **Temp Target** screen described above — swipe to a preset and 
 
 ## Kur galiu pakeisti numatytąjį laikiną tikslą ir pritaikyti jį savo poreikiams?
 
-Each preset's **target** and **duration** are edited directly on the **Temp Target** screen — there is no separate preferences entry for this anymore:
+Kiekvieno ruošinio **tikslą** ir **trukmę** galima redaguoti tiesiogiai ekrane **Laikinas tikslas** – atskiro nustatymų įrašo tam nebėra:
 
 1. Atidarykite ekraną **Laikinas tikslas** (bakstelėkite tikslo ženklelį arba pasirinkite **Valdymas** → **Laikinas tikslas**).
-2. Swipe to the preset you want to change.
-3. Adjust **Temporary target** and/or **Duration** in the editor.
-4. Tap the **Save** icon that appears in the top toolbar.
+2. Perbraukite iki ruošinio, kurį norite pakeisti.
+3. Redaktoriuje pakeiskite lauko **Laikinas tikslas** ir (arba) lauko **Trukmė** reikšmes.
+4. Bakstelėkite viršutinėje įrankių juostoje pasirodžiusią **Išsaugoti** piktogramą.
 
-![Editing a preset — Save icon in the toolbar, Revert in the action bar](../images/v4/TempTarget/TempTarget7.png)
+![Ruošinio redagavimas – piktograma „Išsaugoti“ įrankių juostoje ir mygtukas „Grąžinti pradines reikšmes“ veiksmų juostoje](../images/v4/TempTarget/TempTarget7.png)
 
-While the editor differs from a built-in preset's factory values, a **↺ Revert** button also appears in the action bar — tap it to restore the preset's original target and duration.
+Kai redaktoriaus reikšmės skiriasi nuo įtaisytojo ruošinio gamyklinių reikšmių, veiksmų juostoje taip pat rodomas mygtukas **↺ Grąžinti pradines reikšmes**. Bakstelėkite jį, kad atkurtumėte pradinį ruošinio tikslą ir trukmę.
 
 ## Kaip atšaukti laikiną tikslą?
 
-Kol laikinas tikslas aktyvus, pagrindinio ekrano tikslo ženklelyje rodomas tikslas ir likęs laikas. Bakstelėkite jį – ekrane **Laikinas tikslas** aktyvus ruošinys pažymėtas **AKTYVUS**, o apačioje esančios įrankių juostos gale, iškart į kairę nuo mygtuko **▶ Aktyvuoti**, rodomas raudonas mygtukas **✗ Atšaukti**. Tap it and confirm:
+Kol laikinas tikslas aktyvus, pagrindinio ekrano tikslo ženklelyje rodomas tikslas ir likęs laikas. Bakstelėkite jį – ekrane **Laikinas tikslas** aktyvus ruošinys pažymėtas **AKTYVUS**, o apačioje esančios įrankių juostos gale, iškart į kairę nuo mygtuko **▶ Aktyvuoti**, rodomas raudonas mygtukas **✗ Atšaukti**. Bakstelėkite jį ir patvirtinkite:
 
-![Cancelling a running temp target](../images/v4/TempTarget/TempTarget9.png)
+![Aktyvaus laikino tikslo atšaukimas](../images/v4/TempTarget/TempTarget9.png)
 
-A running temporary target can also be stopped from a **Wear OS watch**, from a paired **client**, or by an **Automation** rule (*Stop temp target*).
+Aktyvų laikiną tikslą taip pat galima sustabdyti iš **Wear OS laikrodžio**, susieto **kliento** arba naudojant taisyklę skiltyje **Automatizacija** (*Sustabdyti laikiną tikslą*).
 
 (TempTargets-hypo-temp-target)=
 
 ## Laikinas tikslas „Hipo“
 
-**Temp-Target Hypo** enables **AAPS** to prevent the user from experiencing low blood sugar by reducing insulin intake. Jei naudotojas numato, kad jo **KG** sumažės, paprastai **AAPS** turėtų tai suvaldyti, tačiau daug kas priklauso nuo naudotojo **AAPS** nustatymų stabilumo. A **Temp-Target Hypo** enables the user to get ahead of the predicted low and update **AAPS** to reduce insulin.
+**Laikinas tikslas „Hipo“** leidžia **AAPS** mažinti insulino tiekimą, kad naudotojas išvengtų mažo gliukozės kiekio kraujyje. Jei naudotojas numato, kad jo **KG** sumažės, paprastai **AAPS** turėtų tai suvaldyti, tačiau daug kas priklauso nuo naudotojo **AAPS** nustatymų stabilumo. **Laikinas tikslas „Hipo“** leidžia iš anksto sureaguoti į numatomą gliukozės sumažėjimą ir nurodyti **AAPS** tiekti mažiau insulino.
 
 Kartais suvalgius angliavandenių hipoglikemijai gydyti naudotojo **KG** gali greitai padidėti, o **AAPS** į šį greitą **KG** kilimą reaguos skirdama **SMB**.
 
-Some users wish to avoid **SMBs** being given during **Temp-Target Hypo**. Tai daroma išjungiant *„Naudoti SMB esant aukštesniam laikinam gliukozės tikslui“* skiltyje **Nustatymai** → **OpenAPS SMB** (žr. toliau):
+Kai kurie naudotojai nenori, kad naudojant **laikiną tikslą „Hipo“** būtų skiriami **SMB**. Tai daroma išjungiant *„Naudoti SMB esant aukštesniam laikinam gliukozės tikslui“* skiltyje **Nustatymai** → **OpenAPS SMB** (žr. toliau):
 
 - Pažengusiems, 9 mokymo etapas: naudotojas gali įjungti *„Aukštas laikinas tikslas padidina JIF“* **laikiniems tikslams**, kurie yra 100 mg/dL (5,6 mmol/l) ar aukštesni, naudojant OpenAPS SMB – tada **AAPS** bus jautresnė.
 
@@ -203,11 +203,11 @@ Pastaba: jei atidarote **langą Angliavandeniai**, kai jūsų gliukozė kraujyje
 
 ## Laikinas tikslas „Sportas“
 
-Before and during exercise, the user may require a higher target to prevent hypoglycemia during the activity.
+Prieš fizinį krūvį ir jo metu naudotojui gali reikėti aukštesnio tikslo, kad būtų išvengta hipoglikemijos.
 
 Kad naudoti **laikiną tikslą „Sportas“** būtų paprasčiau, naudotojas gali nustatyti numatytąjį **laikiną tikslą „Sportas“**, kuris mažina insulino tiekimą, kad **KG** padidėtų, sulėtėtų **KG** mažėjimas ir būtų išvengta hipoglikemijos.
 
-Naujiems **AAPS** naudotojams gali tekti eksperimentuoti ir individualiai pritaikyti numatytuosius **laikino tikslo „Sportas“** nustatymus, kad ši funkcija jiems veiktų geriausiai. Everyone is different when it comes to attaining stable BG control during exercise. Taip pat žr. [DUK skyrių apie sportą](#FAQ-sports).
+Naujiems **AAPS** naudotojams gali tekti eksperimentuoti ir individualiai pritaikyti numatytuosius **laikino tikslo „Sportas“** nustatymus, kad ši funkcija jiems veiktų geriausiai. Fizinio krūvio metu stabilios glikemijos kontrolė kiekvienam žmogui skiriasi. Taip pat žr. [DUK skyrių apie sportą](#FAQ-sports).
 
 Kai kurie naudotojai taip pat mieliau aktyvuoja **profilio keitimą** (sumažintą profilį < 100 %, kad **AAPS** tiektų mažiau insulino) prieš įjungdami **laikiną tikslą „Sportas“** ir kol jis aktyvus. Abu galite pradėti vienu žingsniu: pagrindiniame ekrane bakstelėkite profilio pavadinimą, bakstelėkite apvalų mygtuką **▶**, nustatykite **Procentais** mažiau nei 100 % ir **Trukmę**, tada įjunkite **Laikinas tikslas / Sportas**. Žr. [Profilio procento keitimas](#ProfileSwitch-change-percentage).
 

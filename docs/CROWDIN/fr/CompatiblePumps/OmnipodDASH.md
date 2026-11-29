@@ -25,7 +25,7 @@ Caractéristiques principales de l'**Omnipod DASH** (« DASH ») :
 - Les changements d'heure d'été et de fuseau horaire ne sont pas appliqués automatiquement. Après un changement d'heure, vous devez mettre à jour le pod à la main : appuyez sur **Actualiser** sur l'écran de la pompe DASH, puis appuyez sur **Définir l'heure** (affiché quand les fuseaux horaires du pod et du téléphone sont différents) ou faites un **Changement de profil** (voir [Changement de fuseau horaire pour l'Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash ne prend en charge le débit basal que par pas de 0,05 U/h. Si vous essayez de définir le basal par pas de 0,01 dans votre **profil AAPS**, AAPS ne donnera pas d'avertissement, même si le pod arrondira le débit au pas de 0,05 supérieur. Si vous ouvrez l'**Historique Pod** sur l'écran de la pompe DASH, il affichera qu'un basal de 0,05 a été défini. Cela veut aussi dire que le débit basal le plus bas permis par le DASH dans **AAPS** est de 0,05 U/h.
 - Le fichier de paramètres contient la session de Pod active. Exportez vos paramètres après chaque activation de Pod, et lisez [Exporter et importer les paramètres](#omnipod-dash-export-import) avant d'importer des paramètres.
-- Quand un nouveau profil basal est défini, DASH suspend l'injection avant de définir le nouveau **Profil** basal. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Voir la section [Reprendre l'injection d'insuline](#omnipod-dash-resuming-insulin-delivery) pour plus de détails.
+- Quand un nouveau profil basal est défini, DASH suspend l'injection avant de définir le nouveau **Profil** basal. En cas d'interruption ou d'erreur de communication, l'injection peut rester suspendue jusqu'à ce qu'**AAPS** définisse à nouveau le profil basal (toutes les 15 minutes) ou que vous la repreniez manuellement. Voir la section [Reprendre l'injection d'insuline](#omnipod-dash-resuming-insulin-delivery) pour plus de détails.
 - Si les alertes sont configurées et que le pod va bientôt expirer, le pod continuera à biper jusqu'à ce que les alertes soient mises en silence, voir [Mettre en silence les alertes du Pod](#omnipod-dash-silencing-pod-alerts) pour plus de détails.
 - Il existe plusieurs problèmes connus avec le Bluetooth qui peuvent causer des problèmes d'activation du pod. Voir [Dépannage Bluetooth](../GettingHelp/BluetoothTroubleshooting.md) pour les problèmes connus et leurs solutions.
 
@@ -38,7 +38,7 @@ Caractéristiques principales de l'**Omnipod DASH** (« DASH ») :
 
 ![Omnipod Pod](../images/DASH_images/Omnipod_Pod.png)
 
-- **A Compatible Android phone** with Bluetooth Low Energy (BLE) (see [Phones](../Getting-Started/Phones.md) for more info). In addition, the following information will help guide you on other key considerations around successfully activating and using the DASH on a compatible phone:
+- **Un téléphone Android compatible** avec le Bluetooth Low Energy (BLE) (voir [Téléphones](../Getting-Started/Phones.md) pour plus d'informations). Les informations suivantes vous aideront aussi sur d'autres points importants pour bien activer et utiliser le DASH sur un téléphone compatible :
     -  Le pilote Omnipod Dash d'**AAPS** se connecte au Pod DASH par Bluetooth.  
       **AAPS** établit automatiquement une nouvelle connexion Bluetooth avec le Pod à chaque fois qu'il doit envoyer une commande (par ex. un Bolus). Après l'envoi de la commande, la connexion Bluetooth est tout de suite coupée.
        - **REMARQUE :**
@@ -47,7 +47,7 @@ Caractéristiques principales de l'**Omnipod DASH** (« DASH ») :
     - Le téléphone doit avoir **Android 12 ou plus récent**, avec **AAPS** compilé et installé selon les instructions [**Compilation d'AAPS**](../SettingUpAaps/BuildingAaps.md). Utilisez toujours la dernière version publiée.
 - Un [**système de mesure du glucose en continu (MGC)**](../Getting-Started/CompatiblesCgms.md) compatible
 
-Les instructions ci-dessous expliquent comment activer une nouvelle session de pod avec **AAPS**. You should wait for your current Pod to be close to expiry, as you will need to activate a new Pod with **AAPS**. Une fois qu'un pod est désactivé, il ne peut pas être réutilisé ni réactivé : la désactivation est définitive.
+Les instructions ci-dessous expliquent comment activer une nouvelle session de pod avec **AAPS**. Attendez que votre Pod actuel soit proche de son expiration, car vous devrez activer un nouveau Pod avec **AAPS**. Une fois qu'un pod est désactivé, il ne peut pas être réutilisé ni réactivé : la désactivation est définitive.
 
 ## Avant de commencer
 
@@ -150,7 +150,7 @@ L'icône **Paramètres** (roue dentée) en haut à droite ouvre les [paramètres
 
 - **Fin matériel du Pod :** La fin de la période de grâce du pod (8 heures après **Pod expire le**, pour une durée de vie maximale du pod de 80 heures). Le texte devient jaune au début de la période de grâce (à **Pod expire le**) et rouge pendant les 4 dernières heures avant la fin matériel. Pendant la période de grâce, il affiche aussi le temps restant, par exemple *(17m restantes)*. Le pod arrête d'injecter de l'insuline à la fin matériel et doit être changé.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![Pod expire le en jaune et Fin matériel du Pod en rouge, moins d'une heure avant la fin matériel](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **État du Pod :** L'état du pod : **Pas de Pod actif**, **Configuration en cours**, **En cours d'exécution**, **Suspendu** ou, après un défaut du pod, **ALARM**.
 
@@ -189,7 +189,7 @@ Les boutons en bas de l'écran de la pompe changent selon l'état du pod. Seuls 
 - **Alertes silencieuses :** Arrête les bips d'alerte du pod (par exemple expiration du pod ou réservoir bas). Affiché seulement quand le pod a une alerte active. Voir [Mettre en silence les alertes du Pod](#omnipod-dash-silencing-pod-alerts).
 
 - **Reprendre l'injection :** Reprend l'injection d'insuline sur un pod suspendu. Affiché seulement quand l'injection est suspendue. Voir [Reprendre l'injection d'insuline](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Il n'y a pas de bouton **Arrêter**. Pour arrêter l'injection d'insuline pendant un moment, utilisez **Déconnecter la pompe** depuis l'[icône de la boucle](#AapsScreens-loop-status) sur l'écran principal : voir [Déconnexion de la pompe](#pumps-cannulas-disconnecting).*
 
 - **Définir l'heure :** Met le pod au fuseau horaire de votre téléphone en renvoyant votre **Profil** basal. Affiché seulement quand le fuseau horaire du pod est différent de celui de votre téléphone.
 
@@ -301,7 +301,7 @@ Pour désactiver un pod (parce qu'il a expiré ou parce qu'il est en panne) :
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![La confirmation avant la désactivation du pod](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. L'étape **Désactivation du Pod** s'affiche pendant qu'**AAPS** désactive le pod. Le pod bipe pour confirmer que la désactivation a réussi.
 
@@ -533,7 +533,7 @@ Pour les problèmes connus de connexion Bluetooth, de pertes de connexion avec l
 
 ### Injection suspendue
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - L'écran de la pompe DASH n'a pas de bouton **Arrêter**. Pour arrêter l'injection d'insuline pendant un moment, appuyez sur l'[icône de la boucle](#AapsScreens-loop-status) sur l'écran principal et choisissez **Déconnecter la pompe** avec la durée voulue. **AAPS** règle un **DBT** à zéro sur le pod et garde votre **IA** correcte. Voir [Déconnexion de la pompe](#pumps-cannulas-disconnecting).
   - Lors des **Changements de profil**, DASH doit suspendre l'injection avant de définir le nouveau **Profil** basal. Si la communication échoue entre les deux commandes, l'injection peut rester suspendue. Dans ce cas :
      - Il n'y aura aucune injection d'insuline, y compris le basal, les SMB, les bolus manuels, etc.
      - Une notification peut indiquer qu'une des commandes n'est pas confirmée : cela dépend du moment où l'échec s'est produit.
@@ -583,7 +583,7 @@ Un pod en panne ne peut pas être réutilisé. Vérifiez votre glycémie, puis [
 ---
 ### Éviter les pannes de pod avec l'erreur 49
 
-Cet échec est lié à un état du pod incorrect pour une commande ou à une erreur lors d'une commande d'injection d'insuline. Cela arrive quand le pilote et le Pod ne sont pas d'accord sur l'état réel. Le Pod (par mesure de sécurité intégrée) réagit alors avec un code d'erreur irrécupérable 49 (0x31) et devient ce que l'on appelle un « screamer » : le long bip agaçant qui ne peut être arrêté qu'en perçant un trou à l'endroit prévu au dos du Pod. L'origine exacte d'une « panne de pod 49 » est souvent difficile à trouver. It can happen, for example, after application crashes, when running a development version or after a re-installation.
+Cet échec est lié à un état du pod incorrect pour une commande ou à une erreur lors d'une commande d'injection d'insuline. Cela arrive quand le pilote et le Pod ne sont pas d'accord sur l'état réel. Le Pod (par mesure de sécurité intégrée) réagit alors avec un code d'erreur irrécupérable 49 (0x31) et devient ce que l'on appelle un « screamer » : le long bip agaçant qui ne peut être arrêté qu'en perçant un trou à l'endroit prévu au dos du Pod. L'origine exacte d'une « panne de pod 49 » est souvent difficile à trouver. Cela peut arriver, par exemple, après un plantage de l'application, avec une version de développement ou après une réinstallation.
 
 ---
 
@@ -662,7 +662,7 @@ Voici un résumé des principales alertes que vous pouvez rencontrer :
 - *Défaut du Pod : XXX NOM*, suivi de *Ref : ...* : le pod est en panne et a arrêté d'injecter de l'insuline. Changez le pod. Voir [Pannes du Pod](#omnipod-dash-pod-failures).
 - *Pas de Pod actif* : aucune session de pod n'a été trouvée. Cette notification revient tant que vous n'avez pas activé un nouveau pod. Une fois un pod activé, elle disparaît automatiquement.
 - *Injection d'insuline suspendue* : le pod a suspendu l'injection d'insuline. Voir [Reprendre l'injection d'insuline](#omnipod-dash-resuming-insulin-delivery).
-- *Le paramétrage du profil de basal a peut-être échoué. L'injection peut être suspendue ! Please manually refresh the Pod status on the pump screen and resume delivery if needed.* Setting the basal **Profile** on the pod may have failed. Press **Refresh** on the DASH pump screen, and press **Resume Delivery** if it is shown.
+- *Le paramétrage du profil de basal a peut-être échoué. L'injection peut être suspendue ! Veuillez actualiser manuellement l'état du Pod sur l'écran de la pompe et reprendre l'injection si nécessaire.* La définition du **Profil** basal sur le pod a peut-être échoué. Appuyez sur **Actualiser** sur l'écran de la pompe DASH, puis sur **Reprendre l'injection** si ce bouton est affiché.
 - *Impossible de vérifier si le SMB (X U) a réussi. Actualisez l'état du pod pour confirmer ou refuser cette commande.* **AAPS** n'a pas pu confirmer que le **SMB** a été injecté. Appuyez sur **Actualiser** sur l'écran de la pompe DASH et vérifiez le champ **Dernier bolus**.
 - *Statut de l'injection du bolus incertain. Rafraîchir le statut du pod pour confirmer ou refuser.* C'est la même chose pour un bolus normal : appuyez sur **Actualiser** sur l'écran de la pompe DASH.
 - *L'heure du pod est différente de l'heure du téléphone. Changez de profil pour corriger le débit de basal.* Voir la remarque sur l'heure d'été et les fuseaux horaires dans [Omnipod DASH : restrictions et problèmes connus dans AAPS](#omnipod-dash-constraints).
@@ -675,7 +675,7 @@ Tout le développement pour le DASH est fait par la communauté de manière **b�
 
 -  **Niveau 0 :** Lisez la section correspondante de cette documentation pour vous assurer que vous comprenez comment la fonctionnalité avec laquelle vous avez des difficultés est censée fonctionner.
 -  **Niveau 1 :** Si vous rencontrez encore des problèmes que vous ne pouvez pas résoudre avec ce document, allez sur le canal *#AAPS* de **Discord** avec [ce lien d'invitation](https://discord.gg/4fQUWHZ4Mw). Il existe aussi de nombreux groupes Facebook et autres où vous pouvez poser vos questions (voir [**Où puis-je obtenir de l'aide ?**](../GettingHelp/WhereCanIGetHelp.md))
--  **Level 2:** Search existing issues to see if your issue has already been reported at [Issues](https://github.com/nightscout/AndroidAPS/issues). If it exists, please confirm/comment/add information on your problem. Sinon, créez un [nouveau problème (issue)](https://github.com/nightscout/AndroidAPS/issues) et joignez [vos fichiers log](../GettingHelp/AccessingLogFiles.md).
+-  **Niveau 2 :** cherchez dans les tickets existants si votre problème a déjà été signalé, sur [Issues](https://github.com/nightscout/AndroidAPS/issues). S'il existe, merci de confirmer, de commenter ou d'ajouter des informations sur votre problème. Sinon, créez un [nouveau problème (issue)](https://github.com/nightscout/AndroidAPS/issues) et joignez [vos fichiers log](../GettingHelp/AccessingLogFiles.md).
 -  **Soyez patient - la plupart des membres de notre communauté sont des bénévoles de bonne nature, et résoudre les problèmes nécessite souvent du temps et de la patience de la part des utilisateurs et des développeurs.**
 
 Quand vous demandez de l'aide, préparez les informations suivantes pour aider la communauté avec vos questions et problèmes précis :

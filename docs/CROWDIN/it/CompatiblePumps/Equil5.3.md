@@ -9,10 +9,10 @@ Queste istruzioni servono per configurare il micro Equil.
 
 ## Funzioni del micro con AAPS
 
-* Tubeless patch pump that communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
-* While the pump is suspended or stopped, **AAPS** records a 0 U/h temporary basal, so no basal insulin is counted in IOB.
+* Micro patch senza tubo che comunica con **AAPS** tramite il Bluetooth nativo del telefono, senza bisogno di un dispositivo di comunicazione aggiuntivo.
+* **AAPS** tratta l'Equil come un micro patch con un serbatoio da 200 U: la schermata principale mostra gli indicatori di stato del micro patch. Il caricamento del serbatoio, il riempimento e il cambio della batteria si fanno nelle procedure guidate del micro, quindi **Cambio batteria micro** non è disponibile.
+* **Carica/Riempi** è disponibile nel foglio **Gestisci**, in QuickLaunch e nel pannello di stato espanso della schermata principale. Usalo solo quando il micro è **staccato dalla sua base**, così l'insulina va nell'aria: come ogni riempimento, non viene contato nell'IOB, quindi un riempimento con il micro collegato eroga insulina che il loop non conosce.
+* Mentre il micro è sospeso o fermo, **AAPS** registra una basale temporanea di 0 U/h, così nessuna insulina basale viene contata nell'IOB.
 * I cambi di ora legale e di fuso orario vanno gestiti a mano.
 
 ## Requisiti hardware e software
@@ -20,113 +20,113 @@ Queste istruzioni servono per configurare il micro Equil.
 
   Al momento sono supportati Equil 5.3 e 5.4.
 
-* **AAPS** built and installed using the [Build APK](../SettingUpAaps/BuildingAaps.md) instructions
+* **AAPS** creato e installato seguendo le istruzioni della pagina [Creare AAPS](../SettingUpAaps/BuildingAaps.md)
 
 ## Configurazione
 
-### Select Equil pump
+### Seleziona il micro Equil
 
 Apri il **menu** (☰) in alto a sinistra, scegli **[Configurazione](#Config-Builder-pump)** e sotto **Micro** seleziona **Equil**.
 
-Once it is selected, the **Equil** card shows two buttons, **Settings** and **Open plugin**:
+Dopo averlo selezionato, la scheda **Equil** mostra due pulsanti, **Impostazioni** e **Apri plugin**:
 
 ![Il plugin Equil selezionato in Configurazione > Micro](../images/v4/Pumps/equil_enabled.png)
 
-**Apri plugin** (oppure **Gestisci** → **Micro**) apre la schermata del micro Equil. Before a pump is paired it looks like this:
+**Apri plugin** (oppure **Gestisci** → **Micro**) apre la schermata del micro Equil. Prima dell'accoppiamento del micro, si presenta così:
 
-![Equil pump screen before pairing](../images/v4/Pumps/equil_pump_screen.png)
+![Schermata del micro Equil prima dell'accoppiamento](../images/v4/Pumps/equil_pump_screen.png)
 
-### Settings
+### Impostazioni
 
-Open the Equil settings with **Settings** on the **Equil** card, or with the gear icon in the top-right corner of the pump screen.
+Apri le impostazioni di Equil con **Impostazioni** sulla scheda **Equil**, oppure con l'icona a forma di ingranaggio in alto a destra nella schermata del micro.
 
 ![Impostazioni del driver Equil](../images/v4/Pumps/equil_settings.png)
 
-* **Low battery alarm**: warns you when the pump battery is low.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
-* **Alert tone**: how the pump alerts you: **Mute**, **Vibrate only**, **Tone only** or **Vibrate and tone**.
-* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)**, **3 U/min**, **6 U/min** or **12 U/min**. A faster bolus may give more occlusion alarms.
+* **Allarme batteria bassa**: ti avvisa quando la batteria del micro è bassa.
+* **Allarme livello basso insulina**: ti avvisa quando l'insulina nel serbatoio è bassa.
+* **Tono di allerta**: come ti avvisa il micro: **Muto**, **Solo vibrazione**, **Solo suoneria** o **Vibrazione e suoneria**.
+* **Velocità bolo**: quanto velocemente viene erogato un bolo: **1,5 U/min (standard)**, **3 U/min**, **6 U/min** o **12 U/min**. Un bolo più veloce può causare più allarmi di occlusione.
 
-![The Bolus speed choices in the Equil settings](../images/v4/Pumps/equil_bolus_speed.png)
+![Le opzioni di Velocità bolo nelle impostazioni Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
 ```{admonition} Max basal and max bolus on the patch
 :class: note
-The patch itself refuses any basal rate above a maximum that **AAPS** programs into it. **AAPS** takes the higher of your **max basal** [setting](../SettingUpAaps/Preferences.md) and the highest hourly basal rate in your **Profile**, so the patch always accepts your profile and the temp basals the loop asks for. **AAPS** also sends your maximum allowed bolus to the patch.
+Il micro patch rifiuta qualsiasi velocità basale superiore a un massimo che **AAPS** gli programma. **AAPS** prende il valore più alto tra la tua [impostazione](../SettingUpAaps/Preferences.md) **basale massima** e la velocità basale oraria più alta nel tuo **Profilo**, così il micro patch accetta sempre il tuo profilo e le basali temporanee richieste dal loop. **AAPS** invia al micro patch anche il bolo massimo consentito.
 
-When you change your **max basal** or **max bolus**, **AAPS** sends the new values to the patch automatically. Vengono inviati anche a ogni cambio profilo. There is nothing to set on the patch itself.
+Quando cambi la **basale massima** o il **bolo massimo**, **AAPS** invia automaticamente i nuovi valori al micro patch. Vengono inviati anche a ogni cambio profilo. Non c'è nulla da impostare sul micro patch stesso.
 ```
 
-### Pair the pump
+### Accoppia il micro
 
-On the pump screen, press **Pair**. Una procedura guidata ti accompagna in ogni passo. The row of dots at the top shows how far along you are.
+Nella schermata del micro, premi **Accoppia**. Una procedura guidata ti accompagna in ogni passo. La riga di puntini in alto mostra a che punto sei.
 
-If Android asks whether **AAPS** may find and connect to nearby devices, press **Allow**. **AAPS** ne ha bisogno per trovare il micro.
+Se Android chiede se **AAPS** può trovare e connettersi ai dispositivi nelle vicinanze, premi **Consenti**. **AAPS** ne ha bisogno per trovare il micro.
 
-![Android asking for permission to find nearby devices](../images/Equil/activate1.png)
+![Android che chiede il permesso di trovare i dispositivi nelle vicinanze](../images/Equil/activate1.png)
 
-La procedura guidata ha questi passi. Press **Next** to move on, or **Cancel** to leave the wizard.
+La procedura guidata ha questi passi. Premi **Avanti** per andare avanti, oppure **Annulla** per uscire dalla procedura.
 
 1. **Profilo richiesto**: compare solo se non hai mai attivato un **Profilo** in **AAPS**. Seleziona il profilo da usare e premi **Attiva profilo**.
-1. **Assemble pump**: put together the pump, the filled reservoir and the charged battery.
+1. **Assembla micro**: assembla il micro, il serbatoio pieno e la batteria carica.
 
    ![Passo Assembla micro](../images/Equil/activate2.png)
 
-1. **Find Pump**: **AAPS** scans for nearby Equil pumps. Select your pump from the list.
+1. **Trova Micro**: **AAPS** cerca i micro Equil nelle vicinanze. Seleziona il tuo micro dall'elenco.
 
-   ![Find Pump step with an Equil pump in the list](../images/Equil/find_pump.png)
-1. **Pair device**: you can enter a pairing password in **Set pair password**. Deve essere lunga 4 caratteri, scelti tra `ABCDEF0123456789`. Premi **Associa**.
+   ![Passo Trova Micro con un micro Equil nell'elenco](../images/Equil/find_pump.png)
+1. **Accoppia dispositivo**: puoi inserire una password di accoppiamento in **Imposta password di accoppiamento**. Deve essere lunga 4 caratteri, scelti tra `ABCDEF0123456789`. Premi **Associa**.
 
-   ![Pair device step with the pairing password](../images/Equil/activate3.png)
+   ![Passo Accoppia dispositivo con la password di accoppiamento](../images/Equil/activate3.png)
 
-1. **Select Insulin**: only shown if you have more than one insulin set up. Select the insulin in the reservoir.
-1. **Carica/Riempi**: il micro **non** deve essere sulla sua base. Press **Prime/Fill** and prime the reservoir until there is a drop of insulin on the needle tip. Premi **Avanti**.
+1. **Seleziona Insulina**: compare solo se hai più di un'insulina configurata. Seleziona l'insulina nel serbatoio.
+1. **Carica/Riempi**: il micro **non** deve essere sulla sua base. Premi **Carica/Riempi** e riempi il serbatoio finché non compare una goccia di insulina sulla punta dell'ago. Premi **Avanti**.
 
    ![Passo Carica/Riempi](../images/Equil/prime_fill.png)
-1. **Rotazione del Sito**: compare solo se **Gestisci la rotazione del sito del micro** è attivo nelle impostazioni della rotazione del sito. Tap where you will attach the pump, or press **Skip**.
-1. **Attach pump**: attach the pump to its base plate.
+1. **Rotazione del Sito**: compare solo se **Gestisci la rotazione del sito del micro** è attivo nelle impostazioni della rotazione del sito. Tocca il punto in cui applicherai il micro, oppure premi **Salta**.
+1. **Collega micro**: collega il micro alla sua base.
 
    ![Passo Collega micro](../images/Equil/attach_pump.png)
 1. **Riempi la cannula**: quando il micro è sulla base, premi **Spurga l'aria** per togliere l'aria dalla cannula. Premi **Avanti**.
 
    ![Passo Riempi la cannula con il pulsante Spurga l'aria](../images/Equil/prime_cannula.png)
 
-1. **Confirm**: put the pump on your body and press **Finish**.
+1. **Conferma**: applica il micro sul corpo e premi **Termina**.
 
    ![Passo Conferma con il pulsante Termina](../images/Equil/confirm.png)
 
 ```{warning}
-If you set your own pairing password (recommended for your safety), store it somewhere safe. La password viene salvata nel micro. The pump asks for it at every new pairing until you unpair it properly in **AAPS**. Until then, the pump also cannot be used with the original handheld controller (PDA).
+Se imposti una tua password di accoppiamento (consigliato per la tua sicurezza), conservala in un posto sicuro. La password viene salvata nel micro. Il micro la chiede a ogni nuovo accoppiamento, finché non lo disaccoppi correttamente in **AAPS**. Fino ad allora, il micro non può essere usato nemmeno con il controller palmare originale (PDA).
 ```
 
-### Pump screen after pairing
+### Schermata del micro dopo l'accoppiamento
 
-Once the pump is paired, the pump screen shows these buttons:
+Dopo l'accoppiamento, la schermata del micro mostra questi pulsanti:
 
 * **Aggiorna**: legge subito lo stato e lo storico del micro.
 * **Sospendi** / **Riprendi erogazione**: ferma o riavvia l'erogazione di insulina.
-* **Change reservoir**: guides you through detaching the pump, fitting a new reservoir (and, if needed, a new battery), priming and attaching it again. The first step asks *Will you also put on a new infusion set (base plate and cannula)?*
+* **Cambia Serbatoio**: ti guida a staccare il micro, montare un nuovo serbatoio (e, se serve, una nuova batteria), riempirlo e riattaccare il micro. Il primo passo chiede *Metterai anche un nuovo set di infusione (base e cannula)?*
   * **Sì, nuovo set di infusione**: scegli il sito, la cannula viene riempita e **AAPS** registra un cambio insulina e un cambio cannula.
   * **No, solo serbatoio o batteria**: la cannula non viene riempita e **AAPS** registra solo un cambio insulina.
 
-  After a reservoir change the battery level shows **-** until **AAPS** reads it again from the pump.
+  Dopo un cambio serbatoio il livello della batteria mostra **-** finché **AAPS** non lo rilegge dal micro.
 
-  ![The first step of Change reservoir asks about a new infusion set](../images/Equil/change_reservoir_question.png)
+  ![Il primo passo di Cambia Serbatoio chiede se c'è un nuovo set di infusione](../images/Equil/change_reservoir_question.png)
 
 * **Storico**: mostra gli eventi registrati dal micro.
-* **Unpair device**: guides you through detaching the pump and unpairing it from **AAPS**. This stops insulin delivery, moves the pump plunger back to the bottom, and deletes the pairing.
+* **Disaccoppia dispositivo**: ti guida a staccare il micro e a disaccoppiarlo da **AAPS**. Questo ferma l'erogazione di insulina, riporta lo stantuffo del micro in fondo e cancella l'accoppiamento.
 
 ### Allarmi
 
-* L'allarme di insulina bassa suona una volta a ogni livello (10 U, 5 U e 2 U) e quando il serbatoio è vuoto. L'allarme di batteria bassa suona una volta al 10% e una volta al 5%. Each level alarms only once until the next reservoir change.
-* Pump alarms and stops are also recorded as announcements in the treatments, at the time the pump logged them, so you can see later when and why the pump stopped.
+* L'allarme di insulina bassa suona una volta a ogni livello (10 U, 5 U e 2 U) e quando il serbatoio è vuoto. L'allarme di batteria bassa suona una volta al 10% e una volta al 5%. Ogni livello suona solo una volta fino al successivo cambio serbatoio.
+* Gli allarmi e gli arresti del micro vengono registrati anche come annunci nei trattamenti, all'ora in cui il micro li ha registrati, così puoi vedere in seguito quando e perché il micro si è fermato.
 * Se il serbatoio si svuota durante un bolo, **AAPS** registra solo l'insulina erogata fino a quel momento e ti indica entrambe le quantità.
 
 ## Dove trovare aiuto
 
-Development of the Equil driver is done by the community on a **volunteer** basis. Prima di chiedere aiuto, per favore:
+Il driver Equil è sviluppato dalla community su base **volontaria**. Prima di chiedere aiuto, per favore:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **Leggi** la sezione corrispondente di questa documentazione per capire come dovrebbe funzionare la funzione.
+2. **Chiedi** sul canale *#AAPS* di [Discord](https://discord.gg/4fQUWHZ4Mw), o in uno degli altri [canali della community](../GettingHelp/WhereCanIGetHelp.md).
+3. **Segnala un bug** cercando tra i [problemi già aperti](https://github.com/nightscout/AndroidAPS/issues); se il tuo non c'è, apri una [nuova segnalazione](https://github.com/nightscout/AndroidAPS/issues) e allega i tuoi [file di log](../GettingHelp/AccessingLogFiles.md).
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+Quando chiedi aiuto, indica marca e modello del telefono, versione di Android, versione di **AAPS**, e una descrizione semplice del problema (cosa è cambiato, quando ha funzionato l'ultima volta).

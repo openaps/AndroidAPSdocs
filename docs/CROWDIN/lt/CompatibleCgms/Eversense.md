@@ -9,7 +9,7 @@ Eversense rodmenis galima gauti keturiais būdais:
 
 ## ESEL
 
-Get and install the [ESEL app](https://github.com/BernhardRo/Esel/tree/master/apk), following these [instructions](https://github.com/BernhardRo/Esel?tab=readme-ov-file#esel).
+Atsisiųskite ir įdiekite [ESEL programėlę](https://github.com/BernhardRo/Esel/tree/master/apk) pagal šias [instrukcijas](https://github.com/BernhardRo/Esel?tab=readme-ov-file#esel).
 
 - ESEL programėlėje viršuje dešinėje atverkite trijų taškų meniu (⋮) ir pasirinkite **Settings** (taip pat galima per ☰ meniu). Nustatymuose:
   - Įjunkite „Send to AAPS and xDrip“
@@ -20,12 +20,12 @@ Get and install the [ESEL app](https://github.com/BernhardRo/Esel/tree/master/ap
 
 ### Companion režimas
 
-Reads the data from the Eversense app notifications (works with the standard Eversense App, available since ESEL version 3.0.1).
+Nuskaito duomenis iš Eversense programėlės pranešimų (veikia su įprasta Eversense programėle; šis duomenų nuskaitymo būdas prieinamas nuo ESEL 3.0.1 versijos).
 
 1. Naudokite oficialią Eversense programėlę iš Google Play Store
    - Nebūtina, bet reikia trūkstamiems duomenims užpildyti (backfill): prisijunkite prie savo Eversense paskyros
    - Skiltyje „Sync“ įjunkite „Auto synchronization“
-2. Configuration of ESEL:
+2. ESEL konfigūravimas:
    - Išjunkite nustatymą „Get data from patched Eversense App“
    - Trūkstamiems duomenims užpildyti (backfill): įjunkite „Fill missing data from eversensedms.com“
    - Kaip el. pašto adresą ir slaptažodį įveskite savo Eversense paskyros prisijungimo duomenis
@@ -41,7 +41,7 @@ Reads the data from the Eversense app notifications (works with the standard Eve
 
    - Paleiskite Eversense programėlę, prisijunkite prie paskyros, prijunkite savo siųstuvą ir naudokite ją kaip įprastą programėlę.
 
-3. Configuration of ESEL:
+3. ESEL konfigūravimas:
 
    - Įjunkite nustatymą „Get data from patched Eversense App“
 
@@ -67,7 +67,7 @@ xDrip gali skaityti gamintojo programėlės pranešimus, kaip tai daro ESEL. Tr�
 
 **AAPS** gali nuskaityti gliukozės reikšmes tiesiai iš oficialios Eversense programėlės pranešimų, be jokios kitos programėlės tarp jų. Trūkstamų duomenų užpildymas negalimas.
 
-This works with the **Eversense 365** app, both the US version and the version for other countries.
+Tai veikia su programėle **Eversense 365**: tiek su JAV versija, tiek su versija kitoms šalims.
 
 - Skiltyje [**Konfigūracija → Glikemijos šaltinis**](#Config-Builder-bg-source) pasirinkite **Pranešimų skaitytuvas** ir, kai paprašys, suteikite **AAPS** prieigą prie pranešimų.
 - Įsitikinkite, kad Eversense programėlė savo pranešime rodo dabartinę gliukozės reikšmę.

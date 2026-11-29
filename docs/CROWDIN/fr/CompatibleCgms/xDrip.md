@@ -10,7 +10,7 @@ Désactivez l'optimisation de la batterie et autorisez l'activité en arrière-p
 
 Ne laissez aucune autre application envoyer des données (glycémie et traitements) vers Nightscout.
 
-→ Hamburger Menu (1) → Settings (2) → Cloud Upload (3) → Nightscout Sync (REST-API) (4) → Switch **OFF** `Enabled` (5)
+→ Menu hamburger (1) → Settings (2) → Cloud Upload (3) → Nightscout Sync (REST-API) (4) → Mettez `Enabled` sur **OFF** (5)
 
 ![Paramètres de base xDrip 1](../images/xDrip_Basic1.png)
 
@@ -34,7 +34,7 @@ L'option `Alert on failures` doit aussi être désactivée (10). Sinon, vous aur
 
 ### **Inter-app Settings** (diffusion)
 
-If you use AAPS, you must activate broadcasting in xDrip's Inter-App settings so the data is forwarded to AAPS.
+Si vous utilisez AAPS, vous devez activer la diffusion dans les Inter-app settings de xDrip pour que les données soient transmises à AAPS.
 
 → Menu hamburger (1) → Settings (2) → Inter-app settings (3) → Broadcast locally sur **ON** (4)
 
@@ -145,7 +145,7 @@ Suivez les instructions :
 
 ### Niveau de batterie du transmetteur Freestyle Libre
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- Le niveau de batterie des ponts comme MiaoMiao peut être affiché dans AAPS (pas pour Blucon).
 - Les détails se trouvent sur la [page des captures d'écran](#screens-sensor-level-battery).
 
 ### Connecter le transmetteur Libre & démarrer le capteur

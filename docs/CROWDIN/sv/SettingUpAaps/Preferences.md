@@ -1,4 +1,4 @@
-# Settings
+# Inställningar
 
 I **AAPS** v4 finns inställningarna på skärmen **Inställningar**. Det finns tre vägar dit – se [Ändra konfigurationen i AAPS](../SettingUpAaps/ChangeAapsConfiguration.md) för mer information:
 
@@ -31,7 +31,7 @@ I **AAPS** v4 finns inställningarna på skärmen **Inställningar**. Det finns 
 - Som standard följer **AAPS** telefonens språk (rekommenderas).
 
 - Om du vill ha **AAPS** på ett annat språk än telefonen väljer du det här. På Android 13 och nyare registrerar **AAPS** det som sitt eget appspråk i Android, så att alla dess skärmar, huvudskärmen, widgetarna och sättet att skriva tal följer det.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Inställningen heter alltid **Språk**, och varje språk visas med sitt eget namn (till exempel *Deutsch*, *Français* eller *Polski*). Så kan du hitta ditt språk igen, även när **AAPS** är inställd på ett språk som du inte kan läsa.
 
 - När du byter språk visas texterna i **AAPS** direkt på det nya språket. Om vissa texter fortfarande visas på det gamla språket startar du om **AAPS**.
 - På Android 12 visas inte den här inställningen: **AAPS** använder alltid telefonens språk.
@@ -87,16 +87,16 @@ Välj mellan ljust tema, mörkt tema eller att följa telefonens systeminställn
 
 ![Inställningar > Skydd](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Vilket skydd du än väljer (eget lösenord, PIN-kod eller biometri) godkänner rutan också ditt **huvudlösenord**. Om du glömmer ett eget lösenord eller en PIN-kod anger du huvudlösenordet i stället.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Ett eget lösenord eller en PIN-kod som du aldrig har angett räknas som inget skydd: **AAPS** frågar inte efter det.
 
 (Preferences-master-password)=
 ### Huvudlösenord
 
 Krävs för att du ska kunna [exportera inställningar](../Maintenance/ExportImportSettings.md), eftersom de krypteras från och med version 2.7.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Om du har glömt ditt huvudlösenord, se [Hur återställer jag huvudlösenordet?](#FAQ-reset-master-password)
 
 **Biometriskt skydd kanske inte fungerar på OnePlus-telefoner. Detta är ett känt problem hos OnePlus på vissa telefoner.**
 
@@ -115,9 +115,9 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 
 ### Skydd för app
 
-Om appen är skyddad måste du ange lösenordet eller använda telefonens biometriska autentisering för att öppna **AAPS**, och igen när du går tillbaka till appen efter att [tidsgränsen för skydd](#Preferences-password-and-pin-retention) har gått ut. Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Om appen är skyddad måste du ange lösenordet eller använda telefonens biometriska autentisering för att öppna **AAPS**, och igen när du går tillbaka till appen efter att [tidsgränsen för skydd](#Preferences-password-and-pin-retention) har gått ut. Tills du gör det förblir skärmen täckt: ditt BG, din IOB och dina grafer kan inte läsas bakom rutan.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Om du avbryter rutan eller om autentiseringen misslyckas visar **AAPS** *Behörighetskontroll misslyckades* och stänger sin skärm. Appen fortsätter att köras i bakgrunden om den har öppnats korrekt tidigare.
 
 ### Bolusskydd
 

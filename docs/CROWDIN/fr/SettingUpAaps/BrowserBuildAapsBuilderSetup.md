@@ -12,7 +12,7 @@ Les boutons ci-dessous ouvrent GitHub dans un nouvel onglet Chrome. Pour revenir
 
 ## Étape 1 – Créer votre dépôt de compilation privé
 
-This creates your own private copy of AAPS Builder in your GitHub account: a repository with the build workflow already in it. Vous seul pouvez le voir, ainsi que les applications qu'il compile. Vous n'avez **pas** besoin de faire un fork d'AndroidAPS : le code source d'AAPS est téléchargé depuis le dépôt officiel AndroidAPS à chaque compilation.
+Cette étape crée votre propre copie privée d'AAPS Builder dans votre compte GitHub : un dépôt qui contient déjà le workflow de compilation. Vous seul pouvez le voir, ainsi que les applications qu'il compile. Vous n'avez **pas** besoin de faire un fork d'AndroidAPS : le code source d'AAPS est téléchargé depuis le dépôt officiel AndroidAPS à chaque compilation.
 
 <label class="aapsb-label" for="aapsb-user">Your GitHub username</label>
 <input class="aapsb-input" type="text" id="aapsb-user" autocomplete="username" spellcheck="false" placeholder="my-github-name" />
@@ -26,54 +26,54 @@ Connectez-vous d'abord à github.com dans ce navigateur (pas de compte ? créez
 Gardez le nom proposé. Vous avez déjà créé votre dépôt avec un autre nom ? Tapez ce nom exact ici.
 
 ```{note}
-**Already have an AAPS Builder repository** (made with an earlier version of this page)? Do not create a new one: type its exact name here, skip the button below, and update its workflow once: see **Updating your copy** at the end of this step. Your secrets stay as they are.
+**Vous avez déjà un dépôt AAPS Builder** (créé avec une version plus ancienne de cette page) ? N'en créez pas un nouveau : tapez ici son nom exact, n'utilisez pas le bouton ci-dessous, et mettez à jour son workflow une fois : voir **Updating your copy** (mise à jour de votre copie) à la fin de cette étape. Vos secrets restent tels quels.
 
-If you want a new repository anyway, choose a name you don't have yet, for example `my-aaps-2`, and use the same keystore in step 2.
+Si vous voulez quand même un nouveau dépôt, choisissez un nom que vous n'avez pas encore, par exemple `my-aaps-2`, et utilisez le même keystore à l'étape 2.
 
-Do not type the name of your fork of AndroidAPS: a fork is public, and it already builds with its own **AAPS CI** workflow.
+Ne tapez pas le nom de votre fork d'AndroidAPS : un fork est public, et il compile déjà avec son propre workflow **AAPS CI**.
 ```
 
 Your repository :<code class="aapsb-repoUrl"></code>
 
-Check this name before you use the buttons below: the page remembers the name from your last visit.
+Vérifiez ce nom avant d'utiliser les boutons ci-dessous : la page retient le nom de votre dernière visite.
 
 <a class="aapsb-btn" id="aapsb-createRepo" target="_blank" rel="noopener">Create my private repository</a>
 
-On the GitHub page that opens, everything is already filled in: the template `nightscout/aaps-builder`, your account as owner, the name of your repository, and **Private**. Do not change anything, and leave **Include all branches** unticked.
+Sur la page GitHub qui s'ouvre, tout est déjà rempli : le modèle `nightscout/aaps-builder`, votre compte comme propriétaire, le nom de votre dépôt, et **Private**. Ne changez rien, et laissez **Include all branches** décoché.
 
 1. Cliquez sur le bouton vert **Create repository**.
-2. GitHub shows your new repository with a folder `.github` and a file `README.md`: the build workflow is in it. Revenez à cette page pour l'étape 2.
+2. GitHub affiche votre nouveau dépôt avec un dossier `.github` et un fichier `README.md` : le workflow de compilation s'y trouve. Revenez à cette page pour l'étape 2.
 
 ```{admonition} Your new repository is empty (no files)?
 :class: warning
 
-It was not created from the template. Delete it (**Settings** → bottom of the page → **Delete this repository**), then tap **Create my private repository** again.
+Il n'a pas été créé à partir du modèle. Supprimez-le (**Settings** → bas de la page → **Delete this repository**), puis appuyez de nouveau sur **Create my private repository**.
 ```
 
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-You already have your repository: close the GitHub tab and go on with this page. If your key is already in it, continue with [step 4](#aaps-builder-setup-step4). Voir le [dépannage](#aaps-builder-ts-repo-exists).
+Vous avez déjà votre dépôt : fermez l'onglet GitHub et continuez avec cette page. Si votre clé y est déjà, continuez avec l'[étape 4](#aaps-builder-setup-step4). Voir le [dépannage](#aaps-builder-ts-repo-exists).
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Mettre à jour votre copie (dépôt AAPS Builder existant)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Your `KEYSTORE_SET` secret stays as it is.
+Les étapes de compilation sont mises à jour pour vous : à chaque compilation, votre dépôt utilise la version publiée par les développeurs AAPS dans nightscout/aaps-builder, et rien ne change dans votre dépôt. Vous ne remplacez votre fichier de workflow que quand [Mises à jour et modifications de la documentation](../Maintenance/DocumentationUpdate.md) l'annonce (par exemple pour une nouvelle variante de compilation), ou une seule fois si votre dépôt a été créé avec une version précédente de cette page ou à partir de l'ancien modèle. Votre secret `KEYSTORE_SET` reste tel quel.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 
    Sur un ordinateur, cliquez sur l'**icône de copie** (« Copy raw file ») en haut à droite du fichier. Sur un téléphone, ouvrez plutôt la <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">version texte brut</a>, faites un appui long sur le texte → **Tout sélectionner** → **Copier**.
 2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
 
-   Ouvre `.github/workflows/build.yml` dans <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
-3. Replace the whole text with the copied workflow (on a phone: press and hold → **Select all** → **Paste**), then click **Commit changes…** twice. The first line of the file shows its version.
+   Ouvre `.github/workflows/build.yml` dans <code class="aapsb-repoUrl"></code>. Appuyez sur le menu **⋯** en haut à droite du fichier, puis sur **Edit file… In place** (sur un ordinateur, cliquez sur le crayon).
+3. Remplacez tout le texte par le workflow copié (sur un téléphone : appui long → **Tout sélectionner** → **Coller**), puis cliquez deux fois sur **Commit changes…**. La première ligne du fichier indique sa version.
 
 </div>
 
 (aaps-builder-setup-step2)=
 
-## Step 2 – Your signing key
+## Étape 2 – Votre clé de signature
 
 L'application doit être signée avec votre propre clé. Utilisez toujours la même clé, sinon vous devez désinstaller AAPS (et perdre ses paramètres) pour faire une mise à jour. Choisissez l'un des deux onglets.
 
@@ -134,22 +134,22 @@ Vous aurez besoin des trois si un jour vous compilez AAPS d'une autre façon, pa
 
 `````
 (aaps-builder-setup-step3)=
-## Step 3 – Give the key to your repository
-<span id="aapsb-s3wait">Finish step 2 first.</span>
+## Étape 3 – Donner la clé à votre dépôt
+<span id="aapsb-s3wait">Terminez d'abord l'étape 2.</span>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Ouvre : <code class="aapsb-repoUrl"></code> Vous obtenez « Page not found » (404) ? Vérifiez d'abord que vous êtes connecté à github.com dans ce navigateur : GitHub affiche 404 pour les dépôts privés quand vous n'êtes pas connecté. Sinon, votre nom d'utilisateur ou le nom du dépôt de l'étape 1 ne correspond pas à votre dépôt : vérifiez-les sur github.com et tapez-les à l'étape 1. 2. Appuyez sur « Copy name », puis collez-le dans le petit champ « Name » : `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Appuyez sur « Copy secret », puis collez le long code dans la grande zone « Secret » : <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Le secret est un code très long (des milliers de caractères), PAS le mot KEYSTORE_SET. Copiez et collez d'abord le nom, puis le long code. 4. Appuyez sur « Add secret ». C'est fait, vous n'aurez plus jamais à le refaire.
 </div>
 (aaps-builder-setup-step4)=
-## Step 4 – Build the app
+## Étape 4 – Compiler l'application
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
 
    Ouvre : <code class="aapsb-repoUrl"></code>
 
    Vous obtenez « Page not found » (404) ? Vérifiez d'abord que vous êtes connecté à github.com dans ce navigateur : GitHub affiche 404 pour les dépôts privés quand vous n'êtes pas connecté. Sinon, votre nom d'utilisateur ou le nom du dépôt de l'étape 1 ne correspond pas à votre dépôt : vérifiez-les sur github.com et tapez-les à l'étape 1. C'est l'application GitHub qui s'est ouverte ? Appuyez sur « RUN WORKFLOW », vérifiez la version et la variante, puis appuyez de nouveau sur « RUN WORKFLOW ». Si l'application affiche toujours « Nothing to see here », tirez la liste vers le bas pour voir votre compilation.
-2. If asked, click the green button to enable workflows.
-The list of workflows shows two entries: use "Build AAPS". Ignore "AAPS Builder": it holds the build steps and has no "Run workflow" button.
+2. Si c'est demandé, cliquez sur le bouton vert pour activer les workflows.
+La liste des workflows affiche deux entrées : utilisez « Build AAPS ». Ignorez « AAPS Builder » : il contient les étapes de compilation et n'a pas de bouton « Run workflow ».
 3. Cliquez sur « Run workflow », puis sur le bouton vert « Run workflow ». « latest » compile la version la plus récente d'AAPS. ***astuce :*** *vous pouvez compiler une autre version en tapant le nom de son [tag](https://github.com/nightscout/AndroidAPS/tags) à la place de « latest »*
 4. Attendez environ 15–30 minutes. Une coche verte veut dire que c'est terminé.
 Vous voulez un e-mail quand la compilation est terminée ? GitHub vous envoie un e-mail seulement quand une compilation échoue. Pour en recevoir un aussi en cas de réussite : sur github.com, ouvrez votre photo de profil → Settings → Notifications → System → Actions, et décochez « Only notify for failed workflows ».
@@ -157,14 +157,14 @@ Vous voulez un e-mail quand la compilation est terminée ? GitHub vous envoie u
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
 
-1. Open your repository and check that it has a folder `.github` with the file `workflows/build.yml`. If the repository is empty, it was not created from the template: delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-setup-step1) again with the button.
-2. The file is there, but GitHub shows "This workflow does not exist": see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+1. Ouvrez votre dépôt et vérifiez qu'il contient un dossier `.github` avec le fichier `workflows/build.yml`. Si le dépôt est vide, il n'a pas été créé à partir du modèle : supprimez-le (**Settings** → bas de la page → **Delete this repository**) et refaites l'[étape 1](#aaps-builder-setup-step1) avec le bouton.
+2. Le fichier est bien là, mais GitHub affiche « This workflow does not exist » : voir le [dépannage](#aaps-builder-ts-workflow-not-found).
 3. Ouvrez l'onglet Actions. S'il est indiqué que les workflows sont désactivés, cliquez sur le bouton vert pour les activer. Cliquez ensuite sur « Build AAPS » dans la liste.
 ```
 
 (aaps-builder-setup-step5)=
 
-## Step 5 – Install on your phone
+## Étape 5 – Installer sur votre téléphone
 
 ```{admonition} Before every update: back up your settings!
 :class: warning
@@ -191,31 +191,31 @@ Vous voulez un e-mail quand la compilation est terminée ? GitHub vous envoie u
 
 L'APK n'apparaît pas sous « Code » dans votre dépôt, seulement sur la page de la compilation. Il est gardé 14 jours.
 
-Nouvelle version d'AAPS ? Back up your settings, then build it with [step 4](#aaps-builder-setup-step4). Votre dépôt ne compile jamais rien tout seul.
+Nouvelle version d'AAPS ? Sauvegardez vos paramètres, puis compilez-la avec l'[étape 4](#aaps-builder-setup-step4). Votre dépôt ne compile jamais rien tout seul.
 
 (aaps-builder-setup-step6)=
 
-## Step 6 – Optional: get the app in Google Drive
+## Étape 6 – Facultatif : obtenir l'application dans Google Drive
 
-Vous voulez que l'APK apparaisse dans votre Google Drive (gardé pour toujours) ? Add one more secret, GDRIVE_OAUTH2. This page gets it from Google for you. AAPS can then only see and change the files it creates in your Google Drive, nothing else.
+Vous voulez que l'APK apparaisse dans votre Google Drive (gardé pour toujours) ? Ajoutez un secret de plus, GDRIVE_OAUTH2. Cette page l'obtient de Google pour vous. AAPS peut alors seulement voir et modifier les fichiers qu'il crée dans votre Google Drive, rien d'autre.
 
 1. <a class="aapsb-btn" id="aapsb-googleAuth" target="_blank" rel="noopener">Connect Google Drive</a>
 
-   Google opens in a new tab. Choose your Google account and allow AAPS to see and change its own files. If Google says the app is not verified, tap "Advanced", then "Go to …".
-2. Then the new tab shows an error like **"This site can't be reached"** or **"127.0.0.1 refused to connect"**. **This is expected.** Google's answer is in the address of that tab.
+   Google s'ouvre dans un nouvel onglet. Choisissez votre compte Google et autorisez AAPS à voir et modifier ses propres fichiers. Si Google indique que l'application n'est pas validée, appuyez sur « Paramètres avancés », puis sur « Accéder à … ».
+2. Le nouvel onglet affiche alors une erreur comme **« Ce site est inaccessible »** ou **« 127.0.0.1 n'autorise pas la connexion »**. **C'est normal.** La réponse de Google se trouve dans l'adresse de cet onglet.
 
-   Tap the address bar of that tab, then the copy icon next to the address (on a computer: select the whole address and copy it). It starts with `http://127.0.0.1:47913/`. Come back to this page within a few minutes: the answer is only valid for a short time.
+   Appuyez sur la barre d'adresse de cet onglet, puis sur l'icône de copie à côté de l'adresse (sur un ordinateur : sélectionnez toute l'adresse et copiez-la). Elle commence par `http://127.0.0.1:47913/`. Revenez à cette page dans les minutes qui suivent : la réponse n'est valable que peu de temps.
 3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>
 
 4. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets2" target="_blank" rel="noopener">Open the secrets page</a>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+   Ouvre : <code class="aapsb-repoUrl"></code>
 
-   Getting "Page not found" (404)? Vérifiez d'abord que vous êtes connecté à github.com dans ce navigateur : GitHub affiche 404 pour les dépôts privés quand vous n'êtes pas connecté. Sinon, votre nom d'utilisateur ou le nom du dépôt de l'étape 1 ne correspond pas à votre dépôt : vérifiez-les sur github.com et tapez-les à l'étape 1.
-5. Tap "Copy name", then paste it into the small "Name" field: `GDRIVE_OAUTH2` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="gdrive">Copy name</button>
-6. Tap "Copy secret", then paste the code into the big "Secret" box: <code id="aapsb-gdrivePreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="gdriveValue">Copy secret</button> <span class="aapsb-msg" id="aapsb-gdriveCopyMsg"></span>
+   Vous obtenez « Page not found » (404) ? Vérifiez d'abord que vous êtes connecté à github.com dans ce navigateur : GitHub affiche 404 pour les dépôts privés quand vous n'êtes pas connecté. Sinon, votre nom d'utilisateur ou le nom du dépôt de l'étape 1 ne correspond pas à votre dépôt : vérifiez-les sur github.com et tapez-les à l'étape 1.
+5. Appuyez sur « Copy name », puis collez-le dans le petit champ « Name » : `GDRIVE_OAUTH2` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="gdrive">Copy name</button>
+6. Appuyez sur « Copy secret », puis collez le code dans la grande zone « Secret » : <code id="aapsb-gdrivePreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="gdriveValue">Copy secret</button> <span class="aapsb-msg" id="aapsb-gdriveCopyMsg"></span>
 7. Appuyez sur « Add secret ».
 
 </div>
@@ -223,7 +223,7 @@ Vous voulez que l'APK apparaisse dans votre Google Drive (gardé pour toujours)�
 ```{admonition} Already have a GDRIVE_OAUTH2 value?
 :class: dropdown
 
-A value from the AAPS preparation page of the other browser build works too: open the secrets page, add the name `GDRIVE_OAUTH2` and paste your value. See [Save the builds in Google Drive](#aaps-builder-google-drive).
+Une valeur obtenue avec la page de préparation AAPS de l'autre compilation dans le navigateur fonctionne aussi : ouvrez la page des secrets, ajoutez le nom `GDRIVE_OAUTH2` et collez votre valeur. Voir [Enregistrer les compilations dans Google Drive](#aaps-builder-google-drive).
 ```
 
 À la prochaine compilation, les APK sont aussi enregistrés dans Google Drive, dans le dossier AAPS/&lt;version&gt;.
@@ -232,39 +232,39 @@ Si vous ne compilez pas pendant 6 mois, ou si vous changez votre mot de passe Go
 
 ----
 
-Tout ce qui se trouve sur cette page fonctionne dans votre navigateur. Votre clé et vos mots de passe ne sont jamais envoyés nulle part, sauf là où vous les collez vous-même. Seul votre nom d'utilisateur GitHub est envoyé à GitHub, pour vérifier qu'il existe. In step 6, the Google answer is sent only to Google, to get GDRIVE_OAUTH2. The build workflow is maintained by the AAPS developers in [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder), based on AAPS Builder (AGPL-3.0).
+Tout ce qui se trouve sur cette page fonctionne dans votre navigateur. Votre clé et vos mots de passe ne sont jamais envoyés nulle part, sauf là où vous les collez vous-même. Seul votre nom d'utilisateur GitHub est envoyé à GitHub, pour vérifier qu'il existe. À l'étape 6, la réponse de Google est envoyée seulement à Google, pour obtenir GDRIVE_OAUTH2. Le workflow de compilation est maintenu par les développeurs d'AAPS dans [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder), à partir d'AAPS Builder (AGPL-3.0).
 
 <div id="aapsb-msgs" hidden>
 
 - <span data-aapsb-msg="copied">Code long copié : collez-le dans la grande case « Secret », puis appuyez sur « Add secret ».</span>
 - <span data-aapsb-msg="copiedName">Nom copié : collez-le dans le petit champ « Name ».</span>
 - <span data-aapsb-msg="userOk">✓ Utilisateur GitHub trouvé.</span>
-- <span data-aapsb-msg="userBad">✗ Aucun utilisateur GitHub avec ce nom. Use your username (shown in your GitHub profile), not your e-mail.</span>
-- <span data-aapsb-msg="copiedShort">Copied ✓</span>
-- <span data-aapsb-msg="needUser">Enter your GitHub username in step 1 first.</span>
-- <span data-aapsb-msg="errPipe">Passwords and alias cannot contain the character |</span>
-- <span data-aapsb-msg="errNoFile">Choose your keystore file.</span>
-- <span data-aapsb-msg="errEmpty">Fill in password and alias.</span>
-- <span data-aapsb-msg="errPass">Wrong keystore password.</span>
-- <span data-aapsb-msg="errKeyPass">Wrong key password.</span>
-- <span data-aapsb-msg="errAlias">Alias not found in the keystore. Disponibles : {aliases}</span>
+- <span data-aapsb-msg="userBad">✗ Aucun utilisateur GitHub avec ce nom. Utilisez votre nom d'utilisateur (affiché dans votre profil GitHub), pas votre e-mail.</span>
+- <span data-aapsb-msg="copiedShort">Copié ✓</span>
+- <span data-aapsb-msg="needUser">Saisissez d'abord votre nom d'utilisateur GitHub à l'étape 1.</span>
+- <span data-aapsb-msg="errPipe">Les mots de passe et l'alias ne peuvent pas contenir le caractère |</span>
+- <span data-aapsb-msg="errNoFile">Choisissez votre fichier keystore.</span>
+- <span data-aapsb-msg="errEmpty">Remplissez le mot de passe et l'alias.</span>
+- <span data-aapsb-msg="errPass">Mot de passe du keystore incorrect.</span>
+- <span data-aapsb-msg="errKeyPass">Mot de passe de la clé incorrect.</span>
+- <span data-aapsb-msg="errAlias">Alias introuvable dans le keystore. Disponibles : {aliases}</span>
 - <span data-aapsb-msg="errFormat">Ce fichier ne ressemble pas à un keystore.</span>
-- <span data-aapsb-msg="okHave">Keystore OK ! Continue with step 3.</span>
-- <span data-aapsb-msg="okHaveUnchecked">Keystore read. Le mot de passe sera vérifié lors de la compilation. Continue with step 3.</span>
-- <span data-aapsb-msg="errShort">The password must be at least 8 characters.</span>
-- <span data-aapsb-msg="errAscii">Use only a–z, A–Z, 0–9 and symbols such as ! ? # – pas d'espaces, pas de lettres accentuées et pas de |</span>
+- <span data-aapsb-msg="okHave">Keystore OK ! Continuez avec l'étape 3.</span>
+- <span data-aapsb-msg="okHaveUnchecked">Keystore lu. Le mot de passe sera vérifié lors de la compilation. Continuez avec l'étape 3.</span>
+- <span data-aapsb-msg="errShort">Le mot de passe doit contenir au moins 8 caractères.</span>
+- <span data-aapsb-msg="errAscii">Utilisez seulement a–z, A–Z, 0–9 et des symboles comme ! ? # – pas d'espaces, pas de lettres accentuées et pas de |</span>
 - <span data-aapsb-msg="errMatch">Les mots de passe ne correspondent pas.</span>
 - <span data-aapsb-msg="working">Création de la clé…</span>
-- <span data-aapsb-msg="okNew">Clé créée. Download the backup below, then continue with step 3.</span>
-- <span data-aapsb-msg="gNoUrl">Paste the whole address of the Google tab first.</span>
-- <span data-aapsb-msg="gNoCode">This address has no answer from Google. Copy the whole address of the tab that shows the error, starting with http://127.0.0.1:47913/</span>
-- <span data-aapsb-msg="gDenied">Google access was not allowed. Tap "Connect Google Drive" again and allow access.</span>
-- <span data-aapsb-msg="gOldUrl">This address belongs to an older attempt. Tap "Connect Google Drive" again and use the new address.</span>
-- <span data-aapsb-msg="gWorking">Asking Google…</span>
-- <span data-aapsb-msg="gFailed">Google did not accept it ({error}). The answer is valid only for a few minutes and only once: tap "Connect Google Drive" again.</span>
-- <span data-aapsb-msg="gNoRefresh">Google sent no long-term access. Tap "Connect Google Drive" again.</span>
-- <span data-aapsb-msg="gOk">GDRIVE_OAUTH2 is ready. Add it as a secret below.</span>
-- <span data-aapsb-msg="gCopied">Code copied: paste it in the big "Secret" box, then tap "Add secret".</span>
+- <span data-aapsb-msg="okNew">Clé créée. Téléchargez la sauvegarde ci-dessous, puis continuez avec l'étape 3.</span>
+- <span data-aapsb-msg="gNoUrl">Collez d'abord l'adresse complète de l'onglet Google.</span>
+- <span data-aapsb-msg="gNoCode">Cette adresse ne contient pas de réponse de Google. Copiez l'adresse complète de l'onglet qui affiche l'erreur, qui commence par http://127.0.0.1:47913/</span>
+- <span data-aapsb-msg="gDenied">L'accès Google n'a pas été autorisé. Appuyez de nouveau sur « Connect Google Drive » et autorisez l'accès.</span>
+- <span data-aapsb-msg="gOldUrl">Cette adresse correspond à une tentative plus ancienne. Appuyez de nouveau sur « Connect Google Drive » et utilisez la nouvelle adresse.</span>
+- <span data-aapsb-msg="gWorking">Demande à Google…</span>
+- <span data-aapsb-msg="gFailed">Google ne l'a pas accepté ({error}). La réponse n'est valable que quelques minutes et une seule fois : appuyez de nouveau sur « Connect Google Drive ».</span>
+- <span data-aapsb-msg="gNoRefresh">Google n'a pas envoyé d'accès de longue durée. Appuyez de nouveau sur « Connect Google Drive ».</span>
+- <span data-aapsb-msg="gOk">GDRIVE_OAUTH2 est prêt. Ajoutez-le comme secret ci-dessous.</span>
+- <span data-aapsb-msg="gCopied">Code copié : collez-le dans la grande zone « Secret », puis appuyez sur « Add secret ».</span>
 
 </div>
 

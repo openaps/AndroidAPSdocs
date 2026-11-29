@@ -185,11 +185,11 @@ Klart!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Det nya insulinet finns redan i pumpen innan profilen med den nya koncentrationen har skrivits till den. Tills profilen har skrivits ger pumpen fel mängd insulin.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Så länge profilen inte har skrivits nekar **AAPS** bolusar, SMB, TBR och förlängda bolusar: *Profilen med det nya insulinet har inte skrivits till pumpen än. Insulin kan inte ges innan detta är genomfört.* Förfyllning och avbrytande fungerar fortfarande.
+- Om det inte går att skriva profilen ger **AAPS** larmet **Insulinbyte misslyckades**, och ger det igen vid varje nytt försök tills profilen har skrivits. **Koppla från eller ta av pumpen**, kontrollera ditt BG och ge insulin på annat sätt om du behöver. Koppla in pumpen igen först när profilen har skrivits.
+- Om själva förfyllningen misslyckas byts insulinet inte heller. Om det nya insulinet redan finns i pumpen ska du inte koppla in pumpen, utan göra insulinbytet igen.
 ```
 
 Om ett tillfälligt **Profilbyte** (ett med varaktighet) är igång när du byter insulin, får även den profil som kommer tillbaka när det tillfälliga bytet slutar det nya insulinet. Det gamla insulinet kommer inte tillbaka.

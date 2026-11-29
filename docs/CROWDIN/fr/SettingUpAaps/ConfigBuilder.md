@@ -73,8 +73,8 @@ Dans **AAPS** 4, l'insuline n'est plus un plugin à sélectionner dans **Configu
 
 L'éditeur d'insuline vous permet de :
 
-- give the insulin an **Insulin nickname** so it is easy to recognise,
-- set the **Peak** (time to maximum insulin activity, in minutes) and the **DIA** (Duration of Insulin Action, in hours), either by typing the value or using the **–** / **+** buttons,
+- donner à l'insuline un **Nom de l'insuline** pour la reconnaître facilement,
+- régler le **Pic** (délai jusqu'à l'activité maximale de l'insuline, en minutes) et la **DAI** (Durée d'Action de l'Insuline, en heures), soit en tapant la valeur, soit avec les boutons **–** / **+**,
 - toucher un bouton prédéfini **Charger le pic depuis** (**Novorapid** (75 min), **Fiasp** (55 min) ou **Lyumjev** (45 min)) pour remplir en une seule étape le délai du pic standard de cette insuline.
 
 Les plages autorisées sont les mêmes quelle que soit l'insuline utilisée :
@@ -217,7 +217,7 @@ Faites défiler vers le bas pour voir les autres sources :
 - Intelligo : application Intelligo
 - Syai/Ottai : pour les applications Syai et Ottai (voir [Syai Tag](../CompatibleCgms/SyaiTagX1.md) et [Ottai](../CompatibleCgms/OttaiM8.md))
 - Application SI : application SI modifiée (patchée) ou application Sibionics pour le capteur Sibionics
-- Sino App - patched app for Sinocare CGM
+- Application Sino : application modifiée (patchée) pour le capteur Sinocare
 - Lecteur de notifications : lit les valeurs de glycémie dans les notifications des applications MGC officielles (Dexcom, Medtronic, Eversense, etc.)
 - Instara : application Instara
 - Gly Aléatoire : génère des données de glycémie aléatoires pour les tests. Elle ne peut être activée que dans une version de développement (engineering) avec la **Pompe virtuelle**. Dans une installation normale d'**AAPS**, elle ne peut donc pas être utilisée.
@@ -235,51 +235,51 @@ Choisissez comment **AAPS** traite les valeurs qu'il reçoit de votre capteur :
 - **Absence d'étalonnage** : les valeurs du capteur sont utilisées telles quelles. Utilisez cette option quand le capteur est déjà étalonné en usine et précis. C'est le réglage par défaut.
 - **Étalonnage linéaire** : **AAPS** corrige les valeurs du capteur avec une pente et un décalage qu'il calcule à partir de vos mesures au doigt.
 
-How to use **Linear calibration**:
+Comment utiliser l'**Étalonnage linéaire** :
 
 1. Sélectionnez **Étalonnage linéaire** dans la catégorie **Calibration**.
 2. Quand vous posez un nouveau capteur, enregistrez le changement de capteur : utilisez **Enregistrer le changement de capteur** sur l'écran d'étalonnage, ou saisissez une insertion de capteur MGC dans le Careportal. Cela indique à **AAPS** quand la session du capteur a commencé. Si **AAPS** remarque un trou de plus de 30 minutes dans les valeurs, il peut vous demander d'enregistrer un changement de capteur ; cette demande apparaît uniquement sur le maître, pas sur un client.
 3. Ouvrez le plugin et appuyez sur **Ajouter une calibration**. Saisissez votre mesure au doigt. **AAPS** l'associe à la valeur du capteur des 10 dernières minutes.
 
-A calibration is accepted only when:
+Un étalonnage n'est accepté que si :
 
-- a sensor change is logged and at least **2 hours** have passed since then (warm-up),
-- your glucose is stable. If it changes too fast, the dialog tells you and shows the limit,
-- there is a CGM reading from the last 10 minutes,
-- it is for the current moment. Vous ne pouvez pas saisir d'anciennes mesures au doigt.
+- un changement de capteur est enregistré et au moins **2 heures** se sont écoulées depuis (préchauffage),
+- votre glycémie est stable. Si elle change trop vite, la fenêtre vous le signale et affiche la limite,
+- il y a une mesure du MGC datant de moins de 10 minutes,
+- il concerne le moment présent. Vous ne pouvez pas saisir d'anciennes mesures au doigt.
 
-How the correction works:
+Comment fonctionne la correction :
 
-- **AAPS** draws a straight line through the pairs of the current sensor: `corrected value = slope × sensor value + offset`.
-- Newer pairs count more than older ones: a pair that is 2 days old counts about 37 %, a 4-day-old pair about 14 %. La droite suit donc votre capteur quand il dérive.
-- At least **2 pairs** are needed.
-- If the pairs are close together (less than 54 mg/dL / 3 mmol/L apart), only the values are shifted (offset, no slope).
-- The slope is kept between 0.55 and 1.6. A slope outside this range is limited to the nearest value.
-- Safety limit: if the correction at 100 mg/dL (5.5 mmol/L) would be more than ±30 mg/dL (1.7 mmol/L), no correction is applied. Cela vous protège d'une saisie erronée.
+- **AAPS** trace une droite à travers les paires (mesure au doigt et valeur du capteur) du capteur actuel : `corrected value = slope × sensor value + offset`.
+- Les paires récentes comptent plus que les anciennes : une paire de 2 jours compte pour environ 37 %, une paire de 4 jours pour environ 14 %. La droite suit donc votre capteur quand il dérive.
+- Il faut au moins **2 paires**.
+- Si les paires sont proches (moins de 54 mg/dl / 3 mmol/l d'écart), les valeurs sont seulement décalées (décalage, sans pente).
+- La pente est maintenue entre 0,55 et 1,6. Une pente en dehors de cette plage est ramenée à la valeur la plus proche.
+- Limite de sécurité : si la correction à 100 mg/dl (5,5 mmol/l) dépasse ±30 mg/dl (1,7 mmol/l), aucune correction n'est appliquée. Cela vous protège d'une saisie erronée.
 
-What it changes:
+Ce que cela change :
 
-- The corrected value is used everywhere: the BG on the main screen, the graph and the loop. Les valeurs du capteur elles-mêmes ne sont pas modifiées. La correction est appliquée par-dessus, aussi aux valeurs précédentes du capteur actuel.
-- A new sensor change starts from zero. Les paires des capteurs précédents ne comptent plus.
-- On the graph, a calibration is shown as a marker at the fingerstick value.
-- Calibrations are synchronized through Nightscout, so your clients show the same corrected values.
+- La valeur corrigée est utilisée partout : la glycémie sur l'écran principal, le graphique et la boucle. Les valeurs du capteur elles-mêmes ne sont pas modifiées. La correction est appliquée par-dessus, aussi aux valeurs précédentes du capteur actuel.
+- Un nouveau changement de capteur repart de zéro. Les paires des capteurs précédents ne comptent plus.
+- Sur le graphique, un étalonnage est affiché comme un repère à la valeur de la mesure au doigt.
+- Les étalonnages sont synchronisés par Nightscout, donc vos clients affichent les mêmes valeurs corrigées.
 
-Check and remove entries:
+Vérifier et supprimer des entrées :
 
-- **Open plugin** shows the status (for example _Slope 0.85, mid-range correction -0.4_), a chart of your pairs with the line, and the list of entries.
-- If an entry is wrong (for example, you had sugar on your finger), tap the bin icon next to it. La droite est recalculée immédiatement.
+- **Ouvrir le plugin** affiche l'état (par exemple _Pente 0,85, correction moyenne -0,4_), un graphique de vos paires avec la droite, et la liste des entrées.
+- Si une entrée est fausse (par exemple, vous aviez du sucre sur le doigt), appuyez sur l'icône de corbeille à côté. La droite est recalculée immédiatement.
 
 ```{admonition} Using xDrip+ as BG source?
 :class: note
-xDrip+ has its own calibration. Calibrate in one place only, so that the sensor values are not corrected twice.
+xDrip+ a son propre étalonnage. N'étalonnez qu'à un seul endroit, pour que les valeurs du capteur ne soient pas corrigées deux fois.
 ```
 
 ```{admonition} Calibrate with care
 :class: warning
-A wrong fingerstick value leads to wrong glucose values and therefore to wrong insulin dosing. Wash your hands before measuring, and do not calibrate while your glucose is changing fast.
+Une mesure au doigt erronée donne des valeurs de glycémie erronées, et donc un mauvais dosage de l'insuline. Lavez-vous les mains avant la mesure, et n'étalonnez pas quand votre glycémie change vite.
 ```
 
-![Configuration > Calibration](../images/v4/Configuration/configuration_calibration.png)
+![Configuration > Étalonnage](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
 ## Pompe
@@ -315,7 +315,7 @@ Quand vous sélectionnez une autre pompe, **AAPS** vous demande de confirmer le 
 - [Carelevo](../CompatiblePumps/CareLevo.md)
 - [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)
 - Pompe virtuelle : boucle ouverte - suggestions d'**AAPS** uniquement
-  - as you make your first steps with **AAPS**, during the first [objectives](../SettingUpAaps/CompletingTheObjectives.md)
+  - quand vous faites vos premiers pas avec **AAPS**, pendant les premiers [objectifs](../SettingUpAaps/CompletingTheObjectives.md)
   - pour une pompe qui n'a pas encore de pilote
 
 (config-builder-wrong-pump-data)=
@@ -335,7 +335,7 @@ Pour utiliser la nouvelle pompe, changez de pilote de pompe : sélectionnez **P
 
 Sélectionnez le type de calcul de sensibilité. Pour plus de détails sur les différentes méthodes, [lisez cette page](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Cette fonction analyse les données historiques en continu et fait des ajustements si elle détecte que vous êtes plus sensible (ou au contraire plus résistant) à l'insuline que d'habitude. Vous trouverez plus de détails sur le calcul du ratio de sensibilité lui-même dans [Fonctionnalités clés d'AAPS > Autosens](#Open-APS-features-autosens).
 
-You can view your sensitivity on the main screen in an [additional graph](#AapsScreens-section-g-additional-graphs), by selecting SENS% and watching the white line. Remarque : vous devez être à l'[Objectif 8](#objectives-objective8) pour que le calcul de sensibilité/[Autosens](#Open-APS-features-autosens) puisse ajuster automatiquement la quantité d'insuline délivrée. Avant d'atteindre cet objectif, le pourcentage Autosens et la ligne dans votre graphique sont affichés uniquement pour information.
+Vous pouvez voir votre sensibilité sur l'écran principal dans un [graphique supplémentaire](#AapsScreens-section-g-additional-graphs), en sélectionnant SENS% et en regardant la ligne blanche. Remarque : vous devez être à l'[Objectif 8](#objectives-objective8) pour que le calcul de sensibilité/[Autosens](#Open-APS-features-autosens) puisse ajuster automatiquement la quantité d'insuline délivrée. Avant d'atteindre cet objectif, le pourcentage Autosens et la ligne dans votre graphique sont affichés uniquement pour information.
 
 ### Paramètres d’absorption
 Si vous utilisez Oref1 avec **SMB**, vous devez régler **min_5m_carbimpact** sur 8. Cette valeur est utilisée seulement pendant les interruptions des données du **MGC**, ou quand l'activité physique « consomme » toute la hausse de glycémie qui, sinon, permettrait à **AAPS** de faire baisser les GA. Quand l'[absorption des glucides](../DailyLifeWithAaps/CobCalculation.md) ne peut pas être calculée de façon dynamique à partir des réactions de votre glycémie, une absorption par défaut est appliquée à vos glucides. En résumé, c'est une sécurité.

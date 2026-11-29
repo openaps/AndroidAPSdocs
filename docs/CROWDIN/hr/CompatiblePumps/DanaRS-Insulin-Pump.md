@@ -38,7 +38,7 @@
 
 * Na zaslonu pumpe dodirnite **Uparivanje**. **AAPS** traži pumpe u blizini.
 
-* Dodirnite svoju pumpu na popisu. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* Dodirnite svoju pumpu na popisu. Ako vaš telefon još ima staro Bluetooth uparivanje s ovom pumpom (na primjer nakon što je pumpa rasparena na samoj pumpi ili uparena s drugim telefonom), **AAPS** ga najprije uklanja i pokreće novo uparivanje. Pumpu ne morate uklanjati u Android postavkama Bluetootha.
     
     ![Zaslon Uparivanje s pumpom Dana koju je pronašlo skeniranje](../images/DanaRS_i_Pairing.png)
 

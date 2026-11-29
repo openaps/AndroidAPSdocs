@@ -1,11 +1,11 @@
 # Accu-Chek Combo
 
-**This software is part of a DIY solution and is not a product, but requires YOU to read, learn and understand the system including how to use it. It is not something that does all your diabetes management for you, but allows you to improve your diabetes and your quality of life if you're willing to put in the time required. Don't rush into it, but allow yourself time to learn. You alone are responsible for what you do with it.**
+**Tämä ohjelmisto on osa tee-se-itse-ratkaisua eikä se ole valmis tuote, vaan SINUN on luettava, opeteltava ja ymmärrettävä järjestelmä ja sen käyttö. Se ei hoida diabetestasi puolestasi, mutta sen avulla voit parantaa diabeteksesi hoitoa ja elämänlaatuasi, jos olet valmis käyttämään siihen tarvittavan ajan. Älä kiirehdi, vaan anna itsellesi aikaa oppia. Olet itse yksin vastuussa siitä, mitä teet sillä.**
 
 ```{admonition} Accu-Chek Combo is being phased out
 :class: note
 
-Roche is withdrawing from the insulin pump market to refocus its diabetes portfolio on the Accu-Chek SmartGuide CGM. It has communicated the end of sales of both the Accu-Chek Combo and Accu-Chek Insight pumps; its remaining Accu-Chek Solo micropump is also being wound down (last deliveries in Germany at the end of 2025). The change is being rolled out by region, starting in Germany, with other European markets expected to follow. If you rely on this pump, plan ahead for a transition to a supported pump.
+Roche vetäytyy insuliinipumppumarkkinoilta ja keskittää diabetestuotteensa Accu-Chek SmartGuide -CGM-järjestelmään. Se on ilmoittanut sekä Accu-Chek Combo- että Accu-Chek Insight -pumppujen myynnin päättymisestä; myös sen jäljellä olevan Accu-Chek Solo -mikropumpun myynti ajetaan alas (viimeiset toimitukset Saksassa vuoden 2025 lopussa). Muutos toteutetaan alueittain Saksasta alkaen, ja muiden Euroopan markkinoiden odotetaan seuraavan. Jos olet riippuvainen tästä pumpusta, suunnittele ajoissa siirtyminen tuettuun pumppuun.
 ```
 
 ```{contents} Table of contents
@@ -13,98 +13,98 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
 :local: true
 ```
 
-## Pump capabilities with AAPS
+## Pumpun ominaisuudet AAPS:n kanssa
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* Automatic DST and timezone handling.
+* Viestii **AAPS**:n kanssa puhelimen oman Bluetoothin kautta, ilman erillistä viestintälaitetta.
+* Kesäajan ja aikavyöhykkeiden automaattinen käsittely.
 
-## Hardware and software requirements
+## Laitteisto- ja ohjelmistovaatimukset
 
-* A Roche Accu-Chek Combo (any firmware, they all work).
-* A Smartpix or Realtyme device together with the 360 Configuration Software to configure the pump. (Roche sends out Smartpix devices and the configuration software free of charge to their customers upon request.)
-* A compatible phone running Android 12 or newer. See [release notes](#maintenance-android-version-aaps-version) for details.
-* The **AAPS** app installed on your phone.
+* Roche Accu-Chek Combo -pumppu (mikä tahansa laiteohjelmisto, kaikki toimivat).
+* Smartpix- tai Realtyme-laite sekä 360 Configuration Software -ohjelmisto pumpun asetusten määrittämiseen. (Roche lähettää Smartpix-laitteita ja asetusohjelmiston asiakkailleen pyynnöstä maksutta.)
+* Yhteensopiva puhelin, jossa on Android 12 tai uudempi. Lisätietoja on [julkaisutiedoissa](#maintenance-android-version-aaps-version).
+* **AAPS**-sovellus asennettuna puhelimeesi.
 
-Some phones may work better than others, depending on their quality of Bluetooth support and whether or not they have additional, very aggressive power saving logic. A list of phones can be found in the [AAPS Phones](#Phones-list-of-tested-phones) document. Please be aware that this is not complete list and reflects personal user experience. You are encouraged to also enter your experience and thereby help others (these projects are all about paying it forward).
+Jotkin puhelimet voivat toimia paremmin kuin toiset, riippuen niiden Bluetooth-tuen laadusta ja siitä, onko niissä lisäksi hyvin aggressiivisia virransäästötoimintoja. Luettelo puhelimista on sivulla [Yhteensopivat puhelimet](#Phones-list-of-tested-phones). Huomaa, että luettelo ei ole kattava, vaan se perustuu käyttäjien omiin kokemuksiin. Kirjaa mielellään myös omat kokemuksesi ja auta näin muita (näissä projekteissa autetaan aina eteenpäin).
 
 (combov2-before-you-begin)=
-## Before you begin
+## Ennen kuin aloitat
 
-**SAFETY FIRST** - do not attempt this process in an environment where you cannot recover from an error. Keep your Smartpix / Realtyme device handy, along with the 360 Configuration Software. Plan on spending about an hour for setting everything up and checking that everything is working properly.
+**TURVALLISUUS ENSIN** – älä tee tätä tilanteessa, jossa et pysty korjaamaan mahdollista virhettä. Pidä Smartpix- tai Realtyme-laite ja 360 Configuration Software -ohjelmisto käden ulottuvilla. Varaa noin tunti kaiken määrittämiseen ja sen tarkistamiseen, että kaikki toimii oikein.
 
-Be aware of the following limitations:
+Huomaa seuraavat rajoitukset:
 
-* Extended bolus and multiwave bolus are currently not supported (you can use [Extended Carbs](../DailyLifeWithAaps/ExtendedCarbs.md) instead).
-* Only one basal profile (the first one) is supported.
-* **Profiilisi** pienin basaalitaso on 0,05 U/h. **AAPS** hylkää **profiilin**, jossa on pienempi taso. The Combo rounds basal rates to its own steps (0.01 U/h below 1 U/h, 0.05 U/h up to 10 U/h, 0.1 U/h above). **AAPS** uses the rates the pump really gives.
-* Temporary basal rates are limited to 500% of the current basal rate. **AAPS** takes this limit into account.
-* The loop is disabled if the currently active profile on the pump isn't profile no. 1. Tämä jatkuu, kunnes profiili nro 1 on otettu aktiiviseksi. Kun se on tehty, AAPS huomaa seuraavalla yhteyskerralla (joko itsestään jonkin ajan kuluttua tai kun napautat **Päivitä** Accu-Chek Combon pumppunäkymässä), että profiili nro 1 on nykyinen profiili, ja ottaa loopin taas käyttöön.
-* If the loop requests a running TBR to be cancelled, the Combo will set a TBR of 90% or 110% for 15 minutes instead. This is because actually cancelling a TBR causes an alert on the pump which causes a lot of vibrations, and these vibrations cannot be disabled.
+* Jatkettua bolusta ja yhdistelmäbolusta ei tällä hetkellä tueta (voit käyttää sen sijaan [jatkettuja hiilihydraatteja (eCarbs)](../DailyLifeWithAaps/ExtendedCarbs.md)).
+* Vain yhtä basaaliprofiilia (ensimmäistä) tuetaan.
+* **Profiilisi** pienin basaalitaso on 0,05 U/h. **AAPS** hylkää **profiilin**, jossa on pienempi taso. Combo pyöristää basaalitasot omiin askeliinsa (0,01 U/h alle 1 U/h:n tasoilla, 0,05 U/h 10 U/h:iin asti, 0,1 U/h sen yli). **AAPS** käyttää tasoja, jotka pumppu todella antaa.
+* Tilapäiset basaalit on rajoitettu 500 %:iin nykyisestä basaalitasosta. **AAPS** ottaa tämän rajan huomioon.
+* Loop ei ole käytössä, jos pumpun aktiivinen profiili ei ole profiili nro 1. Tämä jatkuu, kunnes profiili nro 1 on otettu aktiiviseksi. Kun se on tehty, AAPS huomaa seuraavalla yhteyskerralla (joko itsestään jonkin ajan kuluttua tai kun napautat **Päivitä** Accu-Chek Combon pumppunäkymässä), että profiili nro 1 on nykyinen profiili, ja ottaa loopin taas käyttöön.
+* Jos loop pyytää peruuttamaan käynnissä olevan tilapäisen basaalin (TBR), Combo asettaa sen sijaan 15 minuutin TBR:n, jonka taso on 90 % tai 110 %. Tämä johtuu siitä, että TBR:n todellinen peruuttaminen aiheuttaa pumpussa hälytyksen, joka saa aikaan runsaasti värinää, eikä tätä värinää voi poistaa käytöstä.
 * Bluetooth-yhteyden vakaus vaihtelee puhelimesta toiseen, mikä aiheuttaa ”Pumppu ei ole tavoitettavissa” -varoituksia, jolloin pumppuun ei enää saada yhteyttä. Jos tämä virhe ilmenee, varmista, että Bluetooth on käytössä, ja napauta pumppunäkymässä (**Hallinta** > **Pumppu**) **Päivitä** nähdäksesi, johtuiko virhe tilapäisestä ongelmasta. Jos yhteyttä ei vieläkään muodostu, käynnistä puhelin uudelleen, mikä yleensä korjaa tilanteen.
-* There is another issue where a restart doesn't help but a button on the pump must be pressed (which resets the pump's Bluetooth stack), before the pump accepts connections from the phone again.
-* Setting a TBR on the pump is to be avoided since the loop assumes control of TBRs. Detecting a new TBR on the pump might take up to 20 minutes and the TBR's effect will only be accounted from the moment it is detected, so in the worst case there might be 20 minutes of a TBR that is not reflected in IOB.
+* On myös toinen ongelma, jossa uudelleenkäynnistys ei auta, vaan pumpun painiketta on painettava (mikä nollaa pumpun Bluetooth-pinon), ennen kuin pumppu hyväksyy taas yhteydet puhelimesta.
+* Älä aseta TBR:ää pumpulla, koska loop ohjaa tilapäisiä basaaleja. Pumpulla asetetun uuden TBR:n havaitseminen voi kestää jopa 20 minuuttia, ja TBR:n vaikutus otetaan huomioon vasta havaitsemishetkestä alkaen. Pahimmassa tapauksessa 20 minuutin TBR ei siis näy IOB:ssä.
 
-The driver is currently written to support the following languages on the Combo. (This is unrelated to the language in AAPS - it is the language shown on the Combo's LCD itself.)
+Ajuri tukee tällä hetkellä seuraavia Combon kieliä. (Tämä ei liity AAPS:n kieleen – kyse on Combon oman LCD-näytön kielestä.)
 
-* English
-* Spanish
-* French
-* Italian
-* Russian
-* Turkish
-* Polish
-* Czech
-* Hungarian
-* Slovak
-* Romanian
-* Croatian
-* Dutch
-* Greek
-* Finnish
-* Norwegian
-* Portuguese
-* Swedish
-* Danish
-* German
-* Slovenian
-* Lithuanian
+* englanti
+* espanja
+* ranska
+* italia
+* venäjä
+* turkki
+* puola
+* tšekki
+* unkari
+* slovakki
+* romania
+* kroatia
+* hollanti
+* kreikka
+* suomi
+* norja
+* portugali
+* ruotsi
+* tanska
+* saksa
+* sloveeni
+* liettua
 
-**Important**: If your pump is set to a language that is not part of this list, please contact the developers, and set the pump's language to one in this list. Otherwise, the driver won't work properly.
+**Tärkeää**: Jos pumppusi kieli ei ole tässä luettelossa, ota yhteyttä kehittäjiin ja vaihda pumpun kieleksi jokin luettelon kielistä. Muuten ajuri ei toimi oikein.
 
-## Phone setup
+## Puhelimen asetukset
 
-It is very important to make sure that battery optimizations are turned off. AAPS already auto-detects when it is subject to these optimizations, and requests in its UI that these be turned off. But, on modern Android phones, Bluetooth _itself_ is an app (a system app). And, usually, that "Bluetooth app" is run _with battery optimizations on by default_. As a result, Bluetooth can refuse to respond when the phone aims to save power because it kills off the Bluetooth app. This means that in that Bluetooth system app's settings, battery optimizations must be turned off as well. Unfortunately, how one can find that Bluetooth system app differs between phones. In stock Android, go to Settings -> Apps -> See all N apps (N = the number of apps on your phone). Then, open the menu to the top right corner, tap on "Show system" or "Show system apps" or "All apps". Now, in the newly expanded list of apps, look for a "Bluetooth" app. Valitse se ja napauta sen ”Sovellustiedot” (App info) -näkymässä ”Akku” (Battery). There, disable battery optimizations (sometimes called "battery usage").
+On erittäin tärkeää varmistaa, että akun optimointi on poistettu käytöstä. AAPS tunnistaa jo itse, jos akun optimointi koskee sitä, ja pyytää käyttöliittymässään poistamaan sen käytöstä. Uusissa Android-puhelimissa Bluetooth on _itsekin_ sovellus (järjestelmäsovellus). Ja tavallisesti tämä ”Bluetooth-sovellus” toimii _oletuksena akun optimointi päällä_. Tämän vuoksi Bluetooth voi lakata vastaamasta, kun puhelin yrittää säästää virtaa ja sulkee Bluetooth-sovelluksen. Siksi akun optimointi on poistettava käytöstä myös Bluetooth-järjestelmäsovelluksen asetuksista. Valitettavasti Bluetooth-järjestelmäsovelluksen löytäminen vaihtelee puhelimesta toiseen. Perus-Androidissa siirry kohtaan Settings -> Apps -> See all N apps (N = puhelimesi sovellusten määrä). Avaa sitten oikean yläkulman valikko ja napauta ”Show system”, ”Show system apps” tai ”All apps”. Etsi nyt laajentuneesta sovellusluettelosta ”Bluetooth”-sovellus. Valitse se ja napauta sen ”Sovelluksen tiedot” -näkymässä ”Akku”. Poista siellä akun optimointi käytöstä (kohdan nimi on joskus ”battery usage”).
 
-## Combo setup
+## Combon asetukset
 
-* Configure the pump using the Accu-Chek 360 Configuration Software. If you do not have the software, please contact your Accu-Chek hotline. They usually send registered users a CD with the "360° Pump Configuration Software" and a SmartPix USB-infrared connection device (the Realtyme device also works if you have that).
+* Määritä pumpun asetukset Accu-Chek 360 Configuration Software -ohjelmistolla. Jos sinulla ei ole ohjelmistoa, ota yhteyttä Accu-Chekin asiakaspalveluun. Rekisteröityneille käyttäjille lähetetään yleensä CD-levy, jolla on ”360° Pump Configuration Software”, sekä SmartPix-laite (USB–infrapuna-yhteys). Myös Realtyme-laite toimii, jos sinulla on sellainen.
 
-  - **Required settings** (marked green in screenshots):
+  - **Pakolliset asetukset** (merkitty kuvakaappauksiin vihreällä):
 
-     * Set/leave the menu configuration as "Standard", this will show only the supported menus/actions on the pump and hide those which are unsupported (extended/multiwave bolus, multiple basal rates), which cause the loop functionality to be restricted when used because it's not possible to run the loop in a safe manner when used.
-     * Verify the _Quick Info Text_ is set to "QUICK INFO" (without the quotes, found under _Insulin Pump Options_).
-     * Set TBR _Maximum Adjustment_ to 500%
-     * Disable _Signal End of Temporary Basal Rate_
-     * Set TBR _Duration increment_ to 15 min
-     * Enable Bluetooth
+     * Aseta tai jätä valikkoasetukseksi ”Standard”. Tällöin pumppu näyttää vain tuetut valikot ja toiminnot ja piilottaa tukemattomat (jatkettu bolus / yhdistelmäbolus, useat basaaliprofiilit). Niiden käyttö rajoittaa loopin toimintaa, koska loopia ei voi silloin käyttää turvallisesti.
+     * Tarkista, että _Quick Info Text_ -asetuksena on ”QUICK INFO” (ilman lainausmerkkejä; löytyy kohdasta _Insulin Pump Options_).
+     * Aseta TBR:n _Maximum Adjustment_ -arvoksi 500 %
+     * Poista käytöstä _Signal End of Temporary Basal Rate_
+     * Aseta TBR:n _Duration increment_ -arvoksi 15 min
+     * Ota Bluetooth käyttöön
 
-  - **Recommended settings** (marked blue in screenshots)
+  - **Suositellut asetukset** (merkitty kuvakaappauksiin sinisellä)
 
-     * Set low cartridge alarm to your liking
-     * Configure a max bolus suited for your therapy to protect against bugs in the software
-     * Similarly, configure maximum TBR duration as a safeguard. Allow at least 3 hours, since the option to disconnect the pump for 3 hours sets a 0% for 3 hours.
-     * Enable key lock on the pump to prevent bolusing from the pump, esp. when the pump was used before and quick bolusing was a habit.
-     * Set display timeout and menu timeout to the minimum of 5.5 and 5 respectively. This allows the AAPS to recover more quickly from error situations and reduces the amount of vibrations that can occur during such errors
+     * Aseta ampulli lähes tyhjä -hälytys mieleiseksesi
+     * Määritä hoitoosi sopiva maksimibolus suojaksi ohjelmistovirheiltä
+     * Määritä samoin TBR:n enimmäiskesto turvarajaksi. Salli vähintään 3 tuntia, koska pumpun irrottaminen 3 tunniksi asettaa 0 %:n tason 3 tunniksi.
+     * Ota pumpun näppäinlukko käyttöön, jotta pumpulla ei voi antaa bolusta. Tämä on tärkeää erityisesti, jos pumppua on käytetty aiemmin ja pikaboluksen antaminen on ollut tapana.
+     * Aseta näytön aikakatkaisuksi ja valikon aikakatkaisuksi pienimmät arvot, 5,5 ja 5. Näin AAPS toipuu virhetilanteista nopeammin, ja virhetilanteissa syntyvän värinän määrä vähenee
 
-  ![Screenshot of user menu settings](../images/combo/combo-menu-settings.png)
+  ![Kuvakaappaus käyttäjävalikon asetuksista](../images/combo/combo-menu-settings.png)
 
-  ![Screenshot of TBR settings](../images/combo/combo-tbr-settings.png)
+  ![Kuvakaappaus TBR-asetuksista](../images/combo/combo-tbr-settings.png)
 
-  ![Screenshot of bolus settings](../images/combo/combo-bolus-settings.png)
+  ![Kuvakaappaus bolusasetuksista](../images/combo/combo-bolus-settings.png)
 
-  ![Screenshot of insulin cartridge settings](../images/combo/combo-insulin-settings.png)
+  ![Kuvakaappaus insuliiniampullin asetuksista](../images/combo/combo-insulin-settings.png)
 
-## Activating the driver and pairing it with the Combo
+## Ajurin aktivointi ja pariksi yhdistäminen Combon kanssa
 
 * Avaa vasemman yläkulman **valikko** (☰), siirry kohtaan [**Kokoonpano** > **Pumppu**](../SettingUpAaps/ConfigBuilder.md) ja valitse **Accu-Chek Combo**.
 
@@ -116,54 +116,54 @@ It is very important to make sure that battery optimizations are turned off. AAP
 
   **Asetukset** avaa Accu-Chek Combo -ajurin asetukset (katso [Asetukset](#combov2-preferences) alempana):
 
-  ![Accu-Chek Combo driver settings](../images/v4/Pumps/accu_chek_combo_settings.png)
+  ![Accu-Chek Combo -ajurin asetukset](../images/v4/Pumps/accu_chek_combo_settings.png)
 
   **Avaa lisäosa** (tai **Hallinta** > **Pumppu**) avaa Accu-Chek Combon pumppunäkymän. Ennen kuin pumppu on yhdistetty, näkymässä lukee **Pumppua ei ole yhdistetty pariksi**:
 
-  ![Accu-Chek Combo pump screen before pairing](../images/v4/Pumps/accu_chek_combo_pump_screen.png)
+  ![Accu-Chek Combon pumppunäkymä ennen pariksi yhdistämistä](../images/v4/Pumps/accu_chek_combo_pump_screen.png)
 
-* Napauta pumppunäkymässä **Pariksi yhdistäminen**. **Yhdistä pariksi pumpun kanssa** -näkymä avautuu. Noudata näytön ohjeita ja napauta sitten **Aloita pariksi yhdistäminen**. When Android asks for permission to make the phone visible to other Bluetooth devices, tap **Allow**. Eventually, the Combo shows a 10-digit pairing PIN on its screen, and **AAPS** asks for it. Syötä PIN-koodi kenttään **10-numeroinen PIN**.
+* Napauta pumppunäkymässä **Pariksi yhdistäminen**. **Yhdistä pariksi pumpun kanssa** -näkymä avautuu. Noudata näytön ohjeita ja napauta sitten **Aloita pariksi yhdistäminen**. Kun Android pyytää lupaa näyttää puhelin muille Bluetooth-laitteille, napauta **Allow**. Lopulta Combo näyttää näytöllään 10-numeroisen pariksi yhdistämisen PIN-koodin, ja **AAPS** kysyy sitä. Syötä PIN-koodi kenttään **10-numeroinen PIN**.
 
   ![Yhdistä pariksi pumpun kanssa -näkymä ja Aloita pariksi yhdistäminen -painike](../images/combo/combov2-pairing-screen-1.png)
 
-  ![Android asking to make the phone visible to other Bluetooth devices](../images/combo/combov2-pairing-bt-visible-prompt.png)
+  ![Android pyytää lupaa näyttää puhelin muille Bluetooth-laitteille](../images/combo/combov2-pairing-bt-visible-prompt.png)
 
-  ![Combo pairing in progress, scanning for the pump](../images/combo/combov2-pairing-screen-2.png)
+  ![Comboa yhdistetään pariksi, pumppua haetaan](../images/combo/combov2-pairing-screen-2.png)
 
-  The next pictures are from an older **AAPS** version. The steps and texts are the same, but the screens look slightly different.
+  Seuraavat kuvat ovat **AAPS**:n vanhemmasta versiosta. Vaiheet ja tekstit ovat samat, mutta näkymät näyttävät hieman erilaisilta.
 
-  ![Screenshot of Combo Pairing UI 3](../images/combo/combov2-pairing-screen-3.png)
+  ![Kuvakaappaus Combon pariksi yhdistämisen näkymästä 3](../images/combo/combov2-pairing-screen-3.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-4.png)
+  ![Kuvakaappaus Combon pariksi yhdistämisen näkymästä 4](../images/combo/combov2-pairing-screen-4.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-5.png)
+  ![Kuvakaappaus Combon pariksi yhdistämisen näkymästä 4](../images/combo/combov2-pairing-screen-5.png)
 
-* If the PIN is entered incorrectly, **AAPS** shows **PIN did not work. Check if there was a typo. If this keeps happening, cancel and retry pairing.**
+* Jos PIN-koodi syötetään väärin, **AAPS** näyttää ilmoituksen **PIN ei toiminut. Tarkista, onko siinä kirjoitusvirhe. Jos tämä toistuu, peru pariksi yhdistäminen ja yritä uudelleen.**
 
-  ![Screenshot of Combo Pairing UI 3](../images/combo/combov2-pairing-screen-incorrect-pin.png)
+  ![Kuvakaappaus Combon pariksi yhdistämisen näkymästä 3](../images/combo/combov2-pairing-screen-incorrect-pin.png)
 
-* Kun näkyviin tulee **Yhdistetty pariksi Combon kanssa**, napauta **OK**. You return to the pump screen, which now shows the pump status (see [Accu-Chek Combo pump screen contents](#combov2-tab-contents) below). **Pariksi yhdistäminen** -painikkeen tilalle tulee **Pura pariliitos**.
+* Kun näkyviin tulee **Yhdistetty pariksi Combon kanssa**, napauta **OK**. Palaat pumppunäkymään, jossa näkyy nyt pumpun tila (katso [Accu-Chek Combon pumppunäkymän sisältö](#combov2-tab-contents) alempana). **Pariksi yhdistäminen** -painikkeen tilalle tulee **Pura pariliitos**.
 
-* To verify your setup (with the pump **disconnected** from any cannula to be safe!) use AAPS to set a TBR of 500% for 15 min and issue a bolus. The pump should now have a TBR running and the bolus in the history. AAPS should also show the active TBR and delivered bolus.
+* Tarkista asetukset (pumppu turvallisuuden vuoksi **irrotettuna** kaikista kanyyleista!) asettamalla AAPS:llä 15 minuutin TBR, jonka taso on 500 %, ja antamalla bolus. Pumpussa pitäisi nyt olla TBR käynnissä ja bolus historiatiedoissa. Myös AAPS:n pitäisi näyttää aktiivinen TBR ja annettu bolus.
 
-* On the Combo, it is recommended to enable the key lock to prevent bolusing from the pump, esp. when the pump was used before and using the "quick bolus" feature was a habit.
+* Combossa on suositeltavaa ottaa näppäinlukko käyttöön, jotta pumpulla ei voi antaa bolusta. Tämä on tärkeää erityisesti, jos pumppua on käytetty aiemmin ja ”quick bolus” -toiminnon (pikabolus) käyttö on ollut tapana.
 
-## Notes about pairing
+## Huomioita pariksi yhdistämisestä
 
-The Accu-Chek Combo was developed before Bluetooth 4.0 was released, and just one year after the very first Android version was released. This is why its way of pairing with other devices is not 100% compatible with how it is done in Android today. To fully overcome this, AAPS would need system level permissions, which are only available for system apps. These are installed by the phone makers into the phone - users cannot install system apps.
+Accu-Chek Combo kehitettiin ennen Bluetooth 4.0:n julkaisua ja vain vuosi ensimmäisen Android-version julkaisun jälkeen. Siksi sen tapa muodostaa pari muiden laitteiden kanssa ei ole täysin yhteensopiva sen kanssa, miten Android sen nykyään tekee. Tämän ongelman täydellinen ratkaiseminen vaatisi AAPS:ltä järjestelmätason käyttöoikeuksia, jotka ovat käytettävissä vain järjestelmäsovelluksille. Puhelinvalmistajat asentavat ne puhelimeen – käyttäjät eivät voi asentaa järjestelmäsovelluksia.
 
-The consequence of this is that pairing will never be 100% without problems. In particular, during pairing, Android's Bluetooth PIN dialog can briefly show up and automatically go away. But sometimes, it stays on screen, and asks for a 4-digit PIN. (This is not to be confused with the 10-digit Combo pairing PIN.) Do not enter anything, just press cancel. If pairing does not continue, follow the instructions on screen to retry the pairing attempt.
+Tämän vuoksi pariksi yhdistäminen ei koskaan onnistu täysin ongelmitta. Erityisesti pariksi yhdistämisen aikana Androidin Bluetooth-PIN-ikkuna voi näkyä hetken ja kadota itsestään. Joskus se kuitenkin jää näytölle ja pyytää 4-numeroista PIN-koodia. (Tätä ei pidä sekoittaa Combon 10-numeroiseen pariksi yhdistämisen PIN-koodiin.) Älä syötä mitään, vaan paina Peruuta (cancel). Jos pariksi yhdistäminen ei jatku, yritä sitä uudelleen näytön ohjeiden mukaan.
 
 (combov2-tab-contents)=
-## Accu-Chek Combo pump screen contents
+## Accu-Chek Combon pumppunäkymän sisältö
 
-Avaa pumppunäkymä kohdasta **Hallinta** > **Pumppu**. Once a pump is paired, it shows the following information (items are listed from top to bottom):
+Avaa pumppunäkymä kohdasta **Hallinta** > **Pumppu**. Kun pumppu on yhdistetty pariksi, näkymässä näkyvät seuraavat tiedot (ylhäältä alas):
 
-![Screenshot of the Accu-Chek Combo pump screen with pairing (older AAPS version)](../images/combo/combov2-tab-with-pairing.png)
+![Kuvakaappaus Accu-Chek Combon pumppunäkymästä pariksi yhdistämisen jälkeen (AAPS:n vanhempi versio)](../images/combo/combov2-tab-with-pairing.png)
 
 1. **Ajurin tila**: Ajuri voi olla jossakin seuraavista tiloista:
    - **Ei yhteyttä**: Bluetooth-yhteyttä ei ole; ajuri on tässä tilassa suurimman osan ajasta ja muodostaa yhteyden pumppuun vain tarvittaessa – tämä säästää virtaa
-   - **Connecting**
+   - **Yhdistetään**
    - **Tarkistetaan pumppua**: pumppu on yhdistetty, mutta ajuri tekee parhaillaan turvatarkistuksia varmistaakseen, että kaikki on kunnossa ja ajan tasalla
    - **Valmis**: ajuri on valmis vastaanottamaan komentoja AAPS:ltä
    - **Keskeytetty**: pumppu on pysäytetty (Combossa näkyy ”stopped”)
@@ -178,162 +178,162 @@ Avaa pumppunäkymä kohdasta **Hallinta** > **Pumppu**. Once a pump is paired, i
 8. **Sarjanumero**: pumpun ilmoittama Combon sarjanumero (sama kuin Combon takapuolella näkyvä sarjanumero)
 9. **Bluetooth-osoite**: Combon 6-tavuinen Bluetooth-osoite muodossa `XX:XX:XX:XX:XX:XX`
 
-While the driver is doing something (for example, setting a basal profile), a box below the list describes the current activity, with a thin progress bar showing the progress.
+Kun ajuri tekee jotakin (esimerkiksi asettaa basaaliprofiilia), luettelon alla oleva laatikko kuvaa nykyistä toimintoa, ja ohut edistymispalkki näyttää edistymisen.
 
-The Combo can be operated through Bluetooth in the _remote-terminal_ mode or in the _command_ mode. The remote-terminal mode corresponds to the "remote control mode" on the Combo's meter, which mimics the pump's LCD and four buttons. Some commands have to be performed in this mode by the driver, since they have no counterpart in the command mode. That latter mode is much faster, but, as said, limited in scope. When the remote-terminal mode is active, the current remote-terminal screen is shown in the field that is located just above the Combo drawing. When the driver switches to the command mode however, that field is left blank.
+Comboa voi käyttää Bluetoothin kautta _remote-terminal_-tilassa tai _command_-tilassa. Remote-terminal-tila vastaa Combon mittarin ”kauko-ohjaustilaa”, joka jäljittelee pumpun LCD-näyttöä ja neljää painiketta. Ajurin on suoritettava jotkin komennot tässä tilassa, koska command-tilassa ei ole niille vastinetta. Command-tila on paljon nopeampi, mutta kuten sanottu, sen toiminnot ovat rajalliset. Kun remote-terminal-tila on käytössä, nykyinen remote-terminal-näyttö näkyy kentässä, joka on heti Combo-piirroksen yläpuolella. Kun ajuri siirtyy command-tilaan, kenttä jää kuitenkin tyhjäksi.
 
-(You do not influence this; the driver fully decides on its own what mode to use. This is merely a note for you to know why sometimes you can see Combo frames in that field.)
+(Et voi vaikuttaa tähän; ajuri päättää täysin itse, mitä tilaa se käyttää. Tämä on vain tiedoksi, jotta tiedät, miksi kentässä näkyy joskus Combon näyttökuvia.)
 
-At the bottom, there are these buttons:
+Alareunassa ovat seuraavat painikkeet:
 
-- **Päivitä**: päivittää pumpun tilan heti. It is also used to let AAPS know that a previously discovered error is now fixed and that AAPS can check again that everything is OK (more on that below in [the section about alerts](#combov2-alerts)). You can only tap it when the driver is disconnected, suspended or in the error state.
+- **Päivitä**: päivittää pumpun tilan heti. Sillä myös kerrotaan AAPS:lle, että aiemmin havaittu virhe on nyt korjattu ja AAPS voi tarkistaa uudelleen, että kaikki on kunnossa (lisää tästä alempana [hälytyksiä käsittelevässä kohdassa](#combov2-alerts)). Sitä voi napauttaa vain, kun ajurilla ei ole yhteyttä, se on keskeytetty tai se on virhetilassa.
 - **Pura pariliitos**: purkaa yhdistetyn Combon yhdistämisen **AAPS**:stä ja Androidista, kun olet vahvistanut kysymyksen **Haluatko varmasti purkaa pumpun pariliitoksen?**. Kun pumppua ei ole yhdistetty, tämän painikkeen tilalla on **Pariksi yhdistäminen**.
 
 (combov2-preferences)=
-## Settings
+## Asetukset
 
-Combo-ajurille ovat käytettävissä seuraavat asetukset (**Kokoonpano** > **Pumppu** > **Accu-Chek Combo** > **Asetukset** tai pumppunäkymän asetuskuvake (hammasratas)). Items are listed from top to bottom:
+Combo-ajurille ovat käytettävissä seuraavat asetukset (**Kokoonpano** > **Pumppu** > **Accu-Chek Combo** > **Asetukset** tai pumppunäkymän asetuskuvake (hammasratas)). Kohdat on lueteltu ylhäältä alas:
 
-1. **Haun kesto (sekunteina)**: Yhdistämisen aikana ajuri tekee puhelimesta pumpulle näkyvän. This controls how long that discoverability lasts. By default, the maximum (300 seconds = 5 minutes) is selected. Android does not allow for discoverability to last indefinitely, so a duration has to be chosen.
-2. **Tunnista insuliinisäiliön vaihto ja kirjaa se automaattisesti**: Jos tämä on käytössä, ajuri kirjaa ”säiliön vaihdon”, jonka tavallisesti kirjaisit itse kohdassa **Hallinta** > **Esitäyttö/täyttö**. This is explained [in further detail below](#combov2-autodetections).
-3. **Tunnista pariston vaihto ja kirjaa se automaattisesti**: Jos tämä on käytössä, ajuri kirjaa ”pariston vaihdon”, jonka tavallisesti kirjaisit itse kohdassa **Hallinta** > **Pumpun pariston vaihto**. This is explained [in further detail below](#combov2-autodetections).
-4. **Ota käyttöön Combon yksityiskohtainen lokitus**: Tämä lisää huomattavasti ajurin kirjaamien lokitietojen määrää. **CAUTION**: Do not enable this unless asked to by a developer. Otherwise, this can add a lot of noise to **AAPS** logs and lessen their usefulness.
+1. **Haun kesto (sekunteina)**: Yhdistämisen aikana ajuri tekee puhelimesta pumpulle näkyvän. Tämä määrittää, kuinka kauan näkyvyys kestää. Oletuksena on valittu enimmäisaika (300 sekuntia = 5 minuuttia). Android ei salli näkyvyyden kestää loputtomiin, joten kesto on valittava.
+2. **Tunnista insuliinisäiliön vaihto ja kirjaa se automaattisesti**: Jos tämä on käytössä, ajuri kirjaa ”säiliön vaihdon”, jonka tavallisesti kirjaisit itse kohdassa **Hallinta** > **Esitäyttö/täyttö**. Tätä selitetään [tarkemmin alempana](#combov2-autodetections).
+3. **Tunnista pariston vaihto ja kirjaa se automaattisesti**: Jos tämä on käytössä, ajuri kirjaa ”pariston vaihdon”, jonka tavallisesti kirjaisit itse kohdassa **Hallinta** > **Pumpun pariston vaihto**. Tätä selitetään [tarkemmin alempana](#combov2-autodetections).
+4. **Ota käyttöön Combon yksityiskohtainen lokitus**: Tämä lisää huomattavasti ajurin kirjaamien lokitietojen määrää. **HUOMIO**: Älä ota tätä käyttöön, ellei kehittäjä pyydä sitä. Muuten se voi lisätä **AAPS**:n lokeihin paljon turhaa tietoa ja heikentää niiden hyödyllisyyttä.
 
-Pairing and unpairing are done on the pump screen, not in the settings (see above).
+Pariksi yhdistäminen ja pariliitoksen purkaminen tehdään pumppunäkymässä, ei asetuksissa (katso yllä).
 
 (combov2-autodetections)=
-## Autodetecting and automatically entering battery and reservoir changes
+## Pariston ja säiliön vaihdon automaattinen tunnistus ja kirjaus
 
-The driver is capable of detecting battery and reservoir changes by keeping track of the battery and reservoir levels. If the battery level was reported by the Combo as low the last time the pump status was updated, and now, during the new pump status update, the battery level shows up as normal, then the driver concludes that the user must have replaced the battery. The same logic is used for the reservoir level: If it now is higher than before, this is interpreted as a reservoir change.
+Ajuri pystyy tunnistamaan pariston ja säiliön vaihdon seuraamalla pariston varausta ja säiliön insuliinimäärää. Jos Combo ilmoitti paristotason matalaksi edellisellä pumpun tilan päivityskerralla ja nyt uudessa päivityksessä paristotaso näkyy normaalina, ajuri päättelee, että käyttäjä on vaihtanut pariston. Samaa logiikkaa käytetään säiliön insuliinimäärään: jos se on nyt suurempi kuin aiemmin, se tulkitaan säiliön vaihdoksi.
 
-This only works if the battery and reservoir are replaced when these levels are reported as low _and_ the battery and reservoir are sufficiently filled.
+Tämä toimii vain, jos paristo ja säiliö vaihdetaan silloin, kun niiden taso ilmoitetaan matalaksi, _ja_ uusi paristo ja säiliö ovat riittävän täynnä.
 
-These autodetections can be turned off in the driver [settings](#combov2-preferences).
+Nämä automaattiset tunnistukset voi poistaa käytöstä ajurin [asetuksista](#combov2-preferences).
 
 (combov2-alerts)=
-## Alerts (warnings and errors) and how they are handled
+## Hälytykset (varoitukset ja virheet) ja niiden käsittely
 
-The Combo shows alerts as remote-terminal screens. Warnings are shown with a "Wx" code (x is a digit), along with a short description. One example is "W7", "TBR OVER". Errors are similar, but show up with an "Ex" code instead.
+Combo näyttää hälytykset remote-terminal-näyttöinä. Varoitukset näytetään ”Wx”-koodilla (x on numero) ja lyhyellä kuvauksella. Yksi esimerkki on ”W7”, ”TBR OVER”. Virheet näkyvät samalla tavalla, mutta niissä on sen sijaan ”Ex”-koodi.
 
-Certain warnings are automatically dismissed by the driver. These are:
+Ajuri kuittaa tietyt varoitukset automaattisesti. Nämä ovat:
 
-- W1 "reservoir low" : the driver turns this into a "low reservoir" warning that is shown on the AAPS main screen
-- W2 "battery low" : the driver turns this into a "low battery" warning that is shown on the AAPS main screen
-- W3, W6, W7, W8 : these are all purely informational for the user, so it is safe for the driver to auto-dismiss them
+- W1 ”reservoir low” : ajuri muuttaa tämän varoitukseksi ”Pumpun säiliön insuliini on vähissä”, joka näkyy AAPS:n päänäkymässä
+- W2 ”battery low” : ajuri muuttaa tämän varoitukseksi ”Pumpun paristo on vähissä”, joka näkyy AAPS:n päänäkymässä
+- W3, W6, W7, W8 : nämä ovat kaikki käyttäjälle vain tiedoksi, joten ajuri voi turvallisesti kuitata ne automaattisesti
 
-Other warnings are _not_ automatically dismissed. Also, errors are _never_ automatically dismissed. Both of these are handled the same way: They cause the driver to produce an alert dialog on top of the AAPS UI, and also cause it to abort any ongoing command execution. The driver then switches to the "error" state (see [the Accu-Chek Combo pump screen contents above](#combov2-tab-contents)). This state does not allow for any command execution. The user has to handle the error on the pump; for example, an occlusion error may require replacing the cannula. Kun käyttäjä on hoitanut virheen, normaali toiminta jatkuu napauttamalla **Päivitä** Accu-Chek Combon pumppunäkymässä. The driver then connects to the Combo and updates its status, checking for whether an error is still shown on screen etc. Also, the driver auto-refreshes the pump status after a while, so manually pressing that button is not mandatory.
+Muita varoituksia _ei_ kuitata automaattisesti. Myöskään virheitä ei _koskaan_ kuitata automaattisesti. Molemmat käsitellään samalla tavalla: ajuri näyttää hälytysikkunan AAPS:n käyttöliittymän päällä ja keskeyttää kaikki käynnissä olevat komennot. Ajuri siirtyy sitten virhetilaan (katso [Accu-Chek Combon pumppunäkymän sisältö yllä](#combov2-tab-contents)). Tässä tilassa komentoja ei voi suorittaa. Käyttäjän on käsiteltävä virhe pumpulla; esimerkiksi tukosvirhe voi vaatia kanyylin vaihtamista. Kun käyttäjä on hoitanut virheen, normaali toiminta jatkuu napauttamalla **Päivitä** Accu-Chek Combon pumppunäkymässä. Ajuri muodostaa sitten yhteyden Comboon ja päivittää sen tilan sekä tarkistaa muun muassa, näkyykö näytöllä yhä virhe. Ajuri päivittää pumpun tilan myös automaattisesti jonkin ajan kuluttua, joten painikkeen painaminen käsin ei ole pakollista.
 
-Bolusing is a special case. It is done in the Combo's command mode, which does not report mid-bolus that an alert appeared. As a consequence, the driver cannot automatically dismiss warnings _during_ a bolus. This means that unfortunately, the pump will be beeping until the bolus is finished. The most common mid-bolus alert typically is W1 "reservoir low". **Don't** dismiss Combo warnings on the pump itself manually during a bolus. You risk interrupting the bolus. The driver will take care of the warning once the bolus is over.
+Bolus on erikoistapaus. Se annetaan Combon command-tilassa, joka ei ilmoita kesken boluksen ilmenneestä hälytyksestä. Tämän vuoksi ajuri ei voi kuitata varoituksia automaattisesti boluksen _aikana_. Valitettavasti pumppu siis piippaa, kunnes bolus on annettu loppuun. Yleisin kesken boluksen ilmenevä hälytys on tavallisesti W1 ”reservoir low” (säiliö lähes tyhjä). **Älä** kuittaa Combon varoituksia käsin pumpulla boluksen aikana. Saatat keskeyttää boluksen. Ajuri käsittelee varoituksen, kun bolus on annettu.
 
-Alerts that happen while the driver is not connected to the Combo will not be noticed by the driver. The Combo has no way of automatically pushing that alert to the phone; it is always the phone that has to initiate the connection. As a consequence, the alert will persist until the driver connects to the pump. Voit napauttaa pumppunäkymässä **Päivitä**, jolloin yhteys muodostetaan ja ajuri käsittelee varoituksen saman tien (sen sijaan, että odotettaisiin, kunnes AAPS itse päättää muodostaa yhteyden).
+Ajuri ei huomaa hälytyksiä, jotka ilmenevät, kun ajurilla ei ole yhteyttä Comboon. Combo ei pysty lähettämään hälytystä puhelimeen itse; yhteyden muodostaa aina puhelin. Tämän vuoksi hälytys pysyy voimassa, kunnes ajuri muodostaa yhteyden pumppuun. Voit napauttaa pumppunäkymässä **Päivitä**, jolloin yhteys muodostetaan ja ajuri käsittelee varoituksen saman tien (sen sijaan, että odotettaisiin, kunnes AAPS itse päättää muodostaa yhteyden).
 
-**IMPORTANT**: If an error occurs, or a warning shows up that isn't one of those that are automatically dismissed, the driver enters the error state. In that state, the loop **WILL BE BLOCKED** until the pump status is refreshed! Esto poistuu, kun pumpun tila on päivitetty (joko napauttamalla **Päivitä** tai ajurin automaattisella päivityksellä) eikä virhettä enää näy.
+**TÄRKEÄÄ**: Jos ilmenee virhe tai varoitus, jota ei kuitata automaattisesti, ajuri siirtyy virhetilaan. Tässä tilassa loop **ON ESTETTY**, kunnes pumpun tila päivitetään! Esto poistuu, kun pumpun tila on päivitetty (joko napauttamalla **Päivitä** tai ajurin automaattisella päivityksellä) eikä virhettä enää näy.
 
-## Things to be careful about when using the Combo
+## Huomioitavaa Combon käytössä
 
-* Keep in mind that this is not a product, esp. in the beginning the user needs to monitor and understand the system, its limitations and how it can fail. It is strongly advised NOT to use this system when the person using it is not able to fully understand the system.
-* Due to the way the Combo's remote control functionality works, several operations (especially setting a basal profile) are slow compared to other pumps. This is an unfortunate limitation of the Combo that cannot be overcome.
-* Don't set or cancel a TBR on the pump. The loop assumes control of TBRs and cannot work reliably otherwise, since it's not possible to determine the start time of a TBR that was set by the user on the pump.
-* Don't press any buttons on the pump while AAPS communicates with the pump (the Bluetooth logo is shown on the pump while it is connected to AAPS). Doing that will interrupt the Bluetooth connection. Only do that if there are problems with establishing a connection (see [the "Before you begin" section above](#combov2-before-you-begin)).
-* Don't press any buttons while the pump is bolusing. In particular, don't try to dismiss alerts by pressing buttons. See [the section about alerts](#combov2-alerts) for a more detailed explanation why.
+* Muista, että tämä ei ole valmis tuote. Erityisesti alussa käyttäjän on seurattava ja ymmärrettävä järjestelmä, sen rajoitukset ja se, miten se voi pettää. Järjestelmää EI suositella käytettäväksi, jos sen käyttäjä ei pysty ymmärtämään järjestelmää täysin.
+* Combon kauko-ohjaustoiminnon toimintatavan vuoksi monet toiminnot (erityisesti basaaliprofiilin asettaminen) ovat hitaita muihin pumppuihin verrattuna. Tämä on Combon valitettava rajoitus, jota ei voi kiertää.
+* Älä aseta tai peruuta TBR:ää pumpulla. Loop ohjaa tilapäisiä basaaleja eikä voi muuten toimia luotettavasti, koska pumpulla käyttäjän asettaman TBR:n alkamisaikaa ei voi selvittää.
+* Älä paina pumpun painikkeita, kun AAPS on yhteydessä pumppuun (pumpussa näkyy Bluetooth-logo, kun se on yhteydessä AAPS:ään). Se katkaisee Bluetooth-yhteyden. Tee tämä vain, jos yhteyden muodostamisessa on ongelmia (katso [yllä oleva kohta ”Ennen kuin aloitat”](#combov2-before-you-begin)).
+* Älä paina mitään painikkeita, kun pumppu antaa bolusta. Älä varsinkaan yritä kuitata hälytyksiä painikkeita painamalla. Katso tarkempi selitys syystä [hälytyksiä käsittelevästä kohdasta](#combov2-alerts).
 
-## Checklist for when no connection can be established with the Combo
+## Tarkistuslista, kun Comboon ei saada yhteyttä
 
-The driver does its best to connect to the Combo, and uses a couple of tricks to maximize reliability. Still, sometimes, connections aren't established. Here are some steps to take for trying to remedy this situation.
+Ajuri tekee parhaansa yhteyden muodostamiseksi Comboon ja käyttää muutamaa keinoa luotettavuuden parantamiseksi. Joskus yhteys ei silti muodostu. Tässä on joitakin toimia, joilla voit yrittää korjata tilanteen.
 
-1. Press a button on the Combo. Sometimes, the Combo's Bluetooth stack becomes non-responsive, and does not accept connections anymore. By pressing a button on the Combo and making the LCD show something, the Bluetooth stack is reset. Most of the time, this is the only step that's needed to fix the connection issues.
-2. Restart the phone. This may be needed if there is an issue with the phone's Bluetooth stack itself.
-3. If the Combo's battery cap is old, consider replacing it. Old battery caps can cause issues with the Combo's power supply, which affect Bluetooth.
-4. If connection attempts still keep failing, consider unpairing and then re-pairing the pump.
+1. Paina jotakin Combon painiketta. Joskus Combon Bluetooth-pino lakkaa vastaamasta eikä enää hyväksy yhteyksiä. Kun painat Combon painiketta ja LCD-näytölle tulee jotakin näkyviin, Bluetooth-pino nollautuu. Useimmiten tämä on ainoa toimi, jota yhteysongelmien korjaaminen vaatii.
+2. Käynnistä puhelin uudelleen. Tämä voi olla tarpeen, jos ongelma on puhelimen omassa Bluetooth-pinossa.
+3. Jos Combon paristokansi on vanha, harkitse sen vaihtamista. Vanhat paristokannet voivat aiheuttaa ongelmia Combon virransyötössä, mikä vaikuttaa Bluetoothiin.
+4. Jos yhteyden muodostaminen epäonnistuu edelleen, harkitse pumpun pariliitoksen purkamista ja pumpun yhdistämistä pariksi uudelleen.
 
 (combov2-tips-for-basic-usage)=
-## Tips for basic usage
+## Vinkkejä peruskäyttöön
 
-### How to ensure smooth operations
+### Näin varmistat sujuvan toiminnan
 
-* Always **carry the smartphone with you**, leave it next to your bed at night. As your pump may lay behind or under your body while you sleep, a higher position (on a shelf or board) works best.
-* Always make sure that the pump battery is as full as possible. See the battery section for tips regarding the battery.
-* Whenever possible, only operate the pump via the AAPS app. To facilitate this, activate the key lock on the pump under **PUMP SETTINGS / KEY LOCK / ON**. Only when changing the battery or the cartridge, it is necessary to use the pump's keys.
+* **Pidä älypuhelin aina mukanasi**, ja jätä se yöksi sängyn viereen. Koska pumppu voi olla nukkuessasi kehosi takana tai alla, korkeampi paikka (hylly tai taso) toimii parhaiten.
+* Varmista aina, että pumpun paristo on mahdollisimman täynnä. Paristoa koskevia vinkkejä löydät paristoa käsittelevästä kohdasta.
+* Käytä pumppua aina kun mahdollista vain AAPS-sovelluksen kautta. Tämän helpottamiseksi ota pumpun näppäinlukko käyttöön kohdassa **PUMP SETTINGS / KEY LOCK / ON**. Pumpun painikkeita tarvitsee käyttää vain pariston tai ampullin vaihdossa.
 
-![Keylock](../images/combo/combo-tips-keylock.png)
+![Näppäinlukko](../images/combo/combo-tips-keylock.png)
 
-### Pump not reachable. What to do?
+### Pumppua ei tavoiteta. Mitä tehdä?
 
-#### Activate pump unreachable alarm
+#### Ota käyttöön hälytys, kun pumppua ei tavoiteta
 * Napauta **AAPS**:ssä päänäkymän oikeassa yläkulmassa olevaa **Asetukset**-kuvaketta (hammasratas), siirry kohtaan **Paikalliset hälytykset**, ota käyttöön **Hälytä, jos pumppuun ei saada yhteyttä** ja aseta **Pumpun yhteyskatkon raja** -arvoksi **31** minuuttia.
-* This will give you enough time to not trigger the alarm when leaving the room while your phone is left on the desk, but informs you if the pump cannot be reached for a time that exceeds the duration of a temporary basal rate.
+* Näin hälytys ei laukea, kun poistut huoneesta ja puhelin jää pöydälle, mutta saat tiedon, jos pumppua ei tavoiteta pidempään kuin tilapäisen basaalin kesto.
 
-#### Restore reachability of the pump
+#### Pumpun tavoitettavuuden palauttaminen
 
-* Kun AAPS ilmoittaa **Pumppu ei ole tavoitettavissa** -hälytyksestä, avaa ensin näppäinlukko ja **paina mitä tahansa pumpun painiketta** (esim. ”alas”-painiketta). Heti kun pumpun näyttö on sammunut, napauta **Päivitä** Accu-Chek Combon pumppunäkymässä (**Hallinta** > **Pumppu**). Mostly then the communication works again.
-* If that does not help, reboot your smartphone. After the restart, AAPS will be reactivated and a new connection will be established with the pump.
+* Kun AAPS ilmoittaa **Pumppu ei ole tavoitettavissa** -hälytyksestä, avaa ensin näppäinlukko ja **paina mitä tahansa pumpun painiketta** (esim. ”alas”-painiketta). Heti kun pumpun näyttö on sammunut, napauta **Päivitä** Accu-Chek Combon pumppunäkymässä (**Hallinta** > **Pumppu**). Yleensä yhteys toimii silloin taas.
+* Jos se ei auta, käynnistä älypuhelin uudelleen. Uudelleenkäynnistyksen jälkeen AAPS aktivoituu uudelleen ja muodostaa uuden yhteyden pumppuun.
 
-* Eri älypuhelimilla tehdyt testit ovat osoittaneet, että tietyt älypuhelimet aiheuttavat ”Pumppu ei ole tavoitettavissa” -virheen useammin kuin toiset. See [AAPS Phones](#Phones-list-of-tested-phones) for successfully tested smartphones.
+* Eri älypuhelimilla tehdyt testit ovat osoittaneet, että tietyt älypuhelimet aiheuttavat ”Pumppu ei ole tavoitettavissa” -virheen useammin kuin toiset. Onnistuneesti testatut älypuhelimet löydät sivulta [Yhteensopivat puhelimet](#Phones-list-of-tested-phones).
 
-#### Root causes and consequences of frequent communication errors
-* On phones with **low memory** (or **aggressive power-saving** settings), AAPS is often shut down. Tämän huomaa siitä, että päänäkymän hoitopainikkeet (pikatoimintopalkki) eivät näy AAPS:ää avattaessa, koska järjestelmä on vasta käynnistymässä. Tämä voi laukaista käynnistyksen yhteydessä ”Pumppu ei ole tavoitettavissa” -hälytyksiä. Pumppunäkymän (**Hallinta** > **Pumppu**) **Viimeisin yhteys** -kentästä näet, milloin AAPS viimeksi oli yhteydessä pumppuun.
+#### Toistuvien yhteysvirheiden syyt ja seuraukset
+* Puhelimissa, joissa on **vähän muistia** (tai **aggressiiviset virransäästöasetukset**), AAPS suljetaan usein. Tämän huomaa siitä, että päänäkymän hoitopainikkeet (pikatoimintopalkki) eivät näy AAPS:ää avattaessa, koska järjestelmä on vasta käynnistymässä. Tämä voi laukaista käynnistyksen yhteydessä ”Pumppu ei ole tavoitettavissa” -hälytyksiä. Pumppunäkymän (**Hallinta** > **Pumppu**) **Viimeisin yhteys** -kentästä näet, milloin AAPS viimeksi oli yhteydessä pumppuun.
 
-![No connection to pump](../images/combo/combov2-tips-no-connection-to-pump.png)
+![Ei yhteyttä pumppuun](../images/combo/combov2-tips-no-connection-to-pump.png)
 
-* This error can drain the pump's battery faster because the basal profile is read from the pump when the app is restarted.
-* It also increases the likelihood of causing the error that causes the pump to reject all incoming connections until a button on the pump is pressed.
+* Tämä virhe voi kuluttaa pumpun paristoa nopeammin, koska basaaliprofiili luetaan pumpusta, kun sovellus käynnistetään uudelleen.
+* Se myös lisää todennäköisyyttä virheelle, jonka vuoksi pumppu hylkää kaikki saapuvat yhteydet, kunnes pumpun painiketta painetaan.
 
-### Cancellation of temporary basal rate fails
-* Occasionally, AAPS cannot automatically cancel a **TBR CANCELED** alert. Silloin sinun on joko napautettava **Päivitä** Accu-Chek Combon pumppunäkymässä tai kuitattava hälytys pumpulla.
+### Tilapäisen basaalin peruuttaminen epäonnistuu
+* Joskus AAPS ei pysty kuittaamaan **TBR CANCELED** -varoitusta automaattisesti. Silloin sinun on joko napautettava **Päivitä** Accu-Chek Combon pumppunäkymässä tai kuitattava hälytys pumpulla.
 
-### Pump battery considerations
+### Huomioita pumpun paristosta
 
-#### Changing the battery
-* After a **low battery** alarm, the battery should be changed as soon as possible to always have enough energy for a reliable Bluetooth communication with the smartphone, even if the phone is within a wider distance of the pump.
-* Even after a **low battery** alarm, the battery might be used for a significant amount of time. However, it is recommended to always have a fresh battery with you after a "low battery" alarm rang.
+#### Pariston vaihtaminen
+* **Low battery** -hälytyksen jälkeen paristo kannattaa vaihtaa mahdollisimman pian, jotta virtaa riittää aina luotettavaan Bluetooth-yhteyteen älypuhelimen kanssa, vaikka puhelin olisi kauempana pumpusta.
+* Paristoa voi käyttää vielä pitkäänkin **low battery** -hälytyksen jälkeen. On kuitenkin suositeltavaa pitää aina uusi paristo mukana, kun ”low battery” -hälytys on soinut.
 * Ennen pariston vaihtamista paina päänäkymän **Loop**-symbolia ja valitse **Keskeytä loop** 1 tunniksi.
-* Wait for the phone to communicate with the pump and for the Bluetooth logo on the pump to fade.
+* Odota, että puhelin on yhteydessä pumppuun ja pumpun Bluetooth-logo häviää.
 
-![Bluetooth enabled](../images/combo/combo-tips-compo.png)
+![Bluetooth käytössä](../images/combo/combo-tips-compo.png)
 
-* Release the key lock on the pump, put the pump into stop mode, confirm a possibly canceled temporary basal rate, and change the battery quickly.
-* You don't need to re-set the pump's clock after the battery change: AAPS automatically updates the pump's date and time.
+* Avaa pumpun näppäinlukko, aseta pumppu stop-tilaan, kuittaa mahdollinen tilapäisen basaalin peruutus ja vaihda paristo nopeasti.
+* Pumpun kelloa ei tarvitse asettaa uudelleen pariston vaihdon jälkeen: AAPS päivittää pumpun päivämäärän ja kellonajan automaattisesti.
 * Aseta sitten pumppu takaisin käyntitilaan ja valitse **Jatka** painamalla päänäkymän **Loop keskeytetty** -kuvaketta.
-* AAPS will re-set a necessary temporary basal rate with the arrival of the next blood sugar value.
+* AAPS asettaa tarvittavan tilapäisen basaalin uudelleen, kun seuraava verensokeriarvo saapuu.
 
 (Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)=
-#### Battery type and causes of short battery life
-* As intensive Bluetooth communication consumes a lot of energy, only use **high-quality batteries** like Energizer Ultimate Lithium, the "power one"s from the "large" Accu-Chek service pack, or if you are going for a rechargeable battery, use Eneloop batteries.
+#### Paristotyyppi ja lyhyen paristokeston syyt
+* Koska tiivis Bluetooth-viestintä kuluttaa paljon energiaa, käytä vain **laadukkaita paristoja**, kuten Energizer Ultimate Lithium -paristoja tai ”suuren” Accu-Chek-huoltopakkauksen ”power one” -paristoja. Jos haluat käyttää ladattavaa paristoa, käytä Eneloop-paristoja.
 
 ![Energizer](../images/combo/combo-tips-energizer.jpg) ![OnePower](../images/combo/combo-tips-power-one.png)
 
-Ranges for typical life time of the different battery types are as follows:
-* **Energizer Ultimate Lithium**: 4 to 7 weeks
-* **Power One Alkaline** (Varta) from the service pack: 2 to 4 weeks
-* **Eneloop rechargeable** batteries (BK-3MCCE): 1 to 3 weeks
+Eri paristotyyppien tyypilliset käyttöajat ovat seuraavat:
+* **Energizer Ultimate Lithium**: 4–7 viikkoa
+* **Power One Alkaline** (Varta) huoltopakkauksesta: 2–4 viikkoa
+* **Eneloop rechargeable** -ladattavat paristot (BK-3MCCE): 1–3 viikkoa
 
-If your battery life is significantly shorter than the ranges given above, please check the following possible causes:
-* There are some variants of the screw-on battery cap of the Combo pump, which partially short circuit the batteries and drain them quickly. The caps without this problem can be recognized by the golden metal contacts.
-* If the pump clock does not "survive" a short battery change, it is likely that the capacitor is broken which keeps the clock running during a brief power outage. In this case, a replacement of the pump by Roche might help, which is not a problem during the warranty period.
-* The smart phone hardware and software (Android operating system and Bluetooth stack) also impact the battery lifetime of the pump, even though the exact factors are not completely known yet. If you have the opportunity, try another smartphone and compare battery lifetimes.
+Jos paristosi kestää huomattavasti lyhyemmän ajan kuin yllä mainitaan, tarkista seuraavat mahdolliset syyt:
+* Combo-pumpun kierrettävästä paristokannesta on joitakin versioita, jotka aiheuttavat paristoon osittaisen oikosulun ja tyhjentävät sen nopeasti. Kannet, joissa tätä ongelmaa ei ole, tunnistaa kullanvärisistä metallikoskettimista.
+* Jos pumpun kello ei ”selviä” lyhyestä pariston vaihdosta, todennäköisesti kondensaattori, joka pitää kellon käynnissä lyhyen virtakatkon ajan, on rikki. Tällöin Rochen tekemä pumpun vaihto voi auttaa, mikä ei ole ongelma takuuaikana.
+* Älypuhelimen laitteisto ja ohjelmisto (Android-käyttöjärjestelmä ja Bluetooth-pino) vaikuttavat myös pumpun pariston kestoon, vaikka tarkkoja tekijöitä ei vielä täysin tunneta. Jos sinulla on mahdollisuus, kokeile toista älypuhelinta ja vertaa paristojen kestoa.
 
-### Extended bolus, multiwave bolus
-The OpenAPS algorithm does not support a parallel extended bolus or multiwave bolus. But a similar treatment can be achieved by the following alternatives:
-* Use **e-Carbs** when entering carbs or using the Bolus wizard by entering the carbs of the full meal and the duration you expect the carbs to arrive as glucose in your blood. The system will then calculate small carbs equally distributed over the whole duration which will cause the algorithm to provide equivalent insulin dosing while still permanently checking the overall rise/decrease of the blood glucose level. For a multiwave bolus approach, you can also combine a smaller immediate bolus with e-carbs.
-* Aseta ennen syömistä useiksi tunneiksi **Ateria pian** -tilapäinen tavoite 80 mg/dL (4,4 mmol/L) (paina päänäkymän tavoitetta tai valitse **Hallinta** > **Tilapäinen tavoite**). The duration should be based on the interval you would choose for an extended bolus. This will keep your target lower than usual and therefore increase the amount of insulin delivered.
-* Syötä sitten aterian kaikki hiilihydraatit **Boluslaskuri**-toiminnolla, mutta älä hyväksy sen ehdottamia arvoja suoraan. If a multiwave-like bolus is to be delivered, correct the insulin dosage down. Depending on the meal, the algorithm now has to deliver additional SMBs or higher temporary basal rates to counteract the increase in blood sugar. Here, the safety limitation of the basal rate (Max U/h, Maximum basal IOB) should be very carefully experimented with and, if necessary, temporarily changed.
+### Jatkettu bolus, yhdistelmäbolus
+OpenAPS-algoritmi ei tue rinnakkaista jatkettua bolusta tai yhdistelmäbolusta. Samankaltaisen hoidon voi kuitenkin toteuttaa seuraavilla vaihtoehdoilla:
+* Käytä **e-Carbs**-toimintoa, kun syötät hiilihydraatteja tai käytät boluslaskuria: syötä koko aterian hiilihydraatit ja aika, jonka kuluessa odotat hiilihydraattien siirtyvän glukoosina vereesi. Järjestelmä laskee sitten pieniä hiilihydraattimääriä tasaisesti jaettuna koko ajalle, jolloin algoritmi annostelee vastaavan määrän insuliinia ja seuraa samalla jatkuvasti verensokerin kokonaisnousua tai -laskua. Yhdistelmäbolusta vastaavaan tapaan voit myös yhdistää pienemmän välittömän boluksen ja e-carbsit.
+* Aseta ennen syömistä useiksi tunneiksi **Ateria pian** -tilapäinen tavoite 80 mg/dL (4,4 mmol/L) (paina päänäkymän tavoitetta tai valitse **Hallinta** > **Tilapäinen tavoite**). Keston tulisi perustua aikaväliin, jonka valitsisit jatketulle bolukselle. Näin tavoitteesi pysyy tavallista matalampana, ja annosteltavan insuliinin määrä kasvaa.
+* Syötä sitten aterian kaikki hiilihydraatit **Boluslaskuri**-toiminnolla, mutta älä hyväksy sen ehdottamia arvoja suoraan. Jos tarkoitus on antaa yhdistelmäbolusta muistuttava bolus, pienennä insuliiniannosta. Aterian mukaan algoritmin on nyt annettava lisää SMB:itä tai korkeampia tilapäisiä basaaleja verensokerin nousun torjumiseksi. Tässä basaalin turvarajoja (Max U/h, Maximum basal IOB) kannattaa kokeilla hyvin varovasti ja tarvittaessa muuttaa tilapäisesti.
 
-* Don't use the extended or multiwave bolus directly on the pump. The driver does not support them (see [Before you begin](#combov2-before-you-begin)); if a multiwave bolus is given on the pump anyway, **AAPS** records it from the pump history as a normal bolus plus an extended bolus, so it is counted in IOB. An extended bolus does not work in a closed loop environment (see [this page](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) for details).
+* Älä käytä jatkettua bolusta tai yhdistelmäbolusta suoraan pumpulla. Ajuri ei tue niitä (katso [Ennen kuin aloitat](#combov2-before-you-begin)); jos pumpulla kuitenkin annetaan yhdistelmäbolus, **AAPS** kirjaa sen pumpun historiasta tavalliseksi bolukseksi ja jatketuksi bolukseksi, joten se lasketaan IOB:hen. Jatkettu bolus ei toimi closed loop -käytössä (lisätietoja on [tällä sivulla](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment)).
 
-### Alarms at bolus delivery
-* After each bolus, the driver reads the pump's bolus history. This is a safety mechanism to correctly calculate insulin on board (IOB), even when a bolus is delivered directly from the pump.
-* Before a bolus, if the pump history has a bolus that **AAPS** did not know about (for example, a bolus given directly on the pump), the requested bolus is **not given**, because it was calculated without that insulin. **AAPS** shows **The pump history has a bolus that AAPS did not know about. The requested bolus was not given...** Check the bolus history on the pump and your IOB. If a bolus is still needed, calculate it again. This also applies when the unknown bolus is found on a new connection.
-* If the bolus was given but the pump history also had other boluses that **AAPS** did not know about, they are recorded now and **AAPS** asks you to check IOB before the next bolus.
-* If the connection to the pump is lost **during** a bolus, **AAPS** does not record 0 U: it shows how much the pump had given by then and warns that the pump may still give the rest. **Do not bolus again.** **AAPS** reads the real amount from the pump history at the next connection.
-* If the connection is lost while **AAPS** sends the bolus, it is not known whether the pump got it. Check the bolus history on the pump before the next bolus.
-* If **AAPS** cannot confirm that a bolus was delivered, it shows **Bolus delivery failed. It appears no bolus was delivered. To be sure, please check the pump to avoid a double bolus and then bolus again.** Boluses are never retried automatically.
+### Hälytykset boluksen annon yhteydessä
+* Jokaisen boluksen jälkeen ajuri lukee pumpun bolushistorian. Tämä on turvamekanismi, jolla aktiivinen insuliini (IOB) lasketaan oikein silloinkin, kun bolus annetaan suoraan pumpulla.
+* Jos pumpun historiassa on ennen bolusta bolus, josta **AAPS** ei tiennyt (esimerkiksi suoraan pumpulla annettu bolus), pyydettyä bolusta **ei anneta**, koska se laskettiin ilman tätä insuliinia. **AAPS** näyttää ilmoituksen **Pumpun historiassa on bolus, josta AAPS ei tiennyt. Pyydettyä bolusta ei annettu...** Tarkista pumpun bolushistoria ja IOB:si. Jos bolusta tarvitaan yhä, laske se uudelleen. Tämä koskee myös tilannetta, jossa tuntematon bolus löytyy uuden yhteyden yhteydessä.
+* Jos bolus annettiin, mutta pumpun historiassa oli myös muita boluksia, joista **AAPS** ei tiennyt, ne kirjataan nyt ja **AAPS** pyytää sinua tarkistamaan IOB:n ennen seuraavaa bolusta.
+* Jos yhteys pumppuun katkeaa boluksen **aikana**, **AAPS** ei kirjaa 0 U: se näyttää, kuinka paljon pumppu oli siihen mennessä antanut, ja varoittaa, että pumppu saattaa vielä antaa loput. **Älä anna bolusta uudelleen.** **AAPS** lukee todellisen määrän pumpun historiasta seuraavalla yhteyskerralla.
+* Jos yhteys katkeaa, kun **AAPS** lähettää bolusta, ei tiedetä, saiko pumppu sen. Tarkista pumpun bolushistoria ennen seuraavaa bolusta.
+* Jos **AAPS** ei pysty vahvistamaan, että bolus annettiin, se näyttää ilmoituksen **Boluksen annostelu epäonnistui. Näyttää siltä, että bolusta ei annosteltu. Tarkista varmuuden vuoksi pumppu, jotta vältät kaksinkertaisen boluksen, ja anna sitten bolus uudelleen.** Bolusta ei koskaan yritetä uudelleen automaattisesti.
 
-## Where to get help
+## Mistä saat apua
 
-Development of the Combo driver is done by the community on a **volunteer** basis. Before requesting help, please:
+Combo-ajurin kehittää yhteisö **vapaaehtoisvoimin**. Ennen kuin pyydät apua:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **Lue** tämän dokumentaation asiaa koskeva kohta ja varmista, miten ominaisuuden on tarkoitus toimia.
+2. **Kysy** [Discordin](https://discord.gg/4fQUWHZ4Mw) *#AAPS*-kanavalla tai jollakin muulla [yhteisön kanavalla](../GettingHelp/WhereCanIGetHelp.md).
+3. **Ilmoita viasta**: hae ensin [olemassa olevista ilmoituksista (issues)](https://github.com/nightscout/AndroidAPS/issues); jos ongelmaasi ei ole listattu, avaa [uusi ilmoitus](https://github.com/nightscout/AndroidAPS/issues) ja liitä mukaan [lokitiedostosi](../GettingHelp/AccessingLogFiles.md).
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+Kun pyydät apua, kerro puhelimesi merkki ja malli, Android-versio, **AAPS**-versio sekä selkeä kuvaus ongelmasta (mikä muuttui ja milloin se viimeksi toimi).

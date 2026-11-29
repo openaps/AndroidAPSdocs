@@ -25,7 +25,7 @@
 - 일광 절약 시간(DST)과 시간대 변경은 자동으로 적용되지 않습니다. 시계가 바뀐 후에는 Pod를 직접 업데이트해야 합니다: DASH 펌프 화면에서 **새로고침**을 누른 다음, **시간 설정** (Pod와 휴대폰의 시간대가 다를 때 표시됨)을 누르거나 **프로파일 전환**을 하십시오 ([Omnipod Dash의 시간대 변경](#timezone-traveling-with-pumps) 참조).
 - Dash는 기저 주입량을 0.05 U/h 단위로만 지원합니다. **AAPS 프로파일**에서 기저를 0.01 단위로 설정하면, Pod가 주입량을 0.05 단위로 올림하는데도 AAPS는 경고를 표시하지 않습니다. DASH 펌프 화면에서 **Pod 이력**을 열면 0.05 기저가 설정되었다고 표시됩니다. 그래서 **AAPS**에서 DASH가 허용하는 가장 낮은 기저 주입량도 0.05U/h입니다.
 - 설정 파일에는 활성 Pod 세션이 들어 있습니다. Pod를 활성화할 때마다 설정을 내보내고, 설정을 가져오기 전에 [설정 내보내기와 가져오기](#omnipod-dash-export-import)를 읽으십시오.
-- 새 기저 프로파일을 설정할 때 DASH는 새 기저 **프로파일**을 설정하기 전에 주입을 중지합니다. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. 자세한 내용은 [인슐린 주입 재개](#omnipod-dash-resuming-insulin-delivery) 부분을 참조하십시오.
+- 새 기저 프로파일을 설정할 때 DASH는 새 기저 **프로파일**을 설정하기 전에 주입을 중지합니다. 통신이 중단되거나 오류가 발생하면, **AAPS**가 기저 프로파일을 다시 설정할 때까지(15분마다) 또는 직접 재개할 때까지 주입이 중지된 상태로 남을 수 있습니다. 자세한 내용은 [인슐린 주입 재개](#omnipod-dash-resuming-insulin-delivery) 부분을 참조하십시오.
 - 경고가 설정되어 있고 Pod가 곧 만료되면, 경고를 음소거할 때까지 Pod가 계속 신호음을 냅니다. 자세한 내용은 [Pod 경고 음소거](#omnipod-dash-silencing-pod-alerts)를 참조하십시오.
 - Pod 활성화 문제를 일으킬 수 있는 블루투스 관련 알려진 문제가 여러 가지 있습니다. 이런 문제의 알려진 원인과 해결 방법은 [블루투스 문제 해결](../GettingHelp/BluetoothTroubleshooting.md)을 참조하십시오.
 
@@ -150,7 +150,7 @@ DASH 펌프 화면에서 Pod를 관리합니다: Pod 활성화와 비활성화, 
 
 - **Pod 최종 종료:** Pod 유예 기간이 끝나는 시간입니다 (**Pod 만료** 8시간 후, Pod 최대 사용 시간은 80시간). 유예 기간이 시작되면 (**Pod 만료** 시점) 글자가 노란색으로 바뀌고, 최종 종료 전 마지막 4시간 동안 빨간색으로 바뀝니다. 유예 기간 동안에는 남은 시간도 표시됩니다. 예: *(17분 남음)*. Pod는 최종 종료 시점에 인슐린 주입을 멈추므로 반드시 교체해야 합니다.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![최종 종료 1시간 전부터 노란색으로 표시되는 Pod 만료와 빨간색으로 표시되는 Pod 최종 종료](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Pod 상태:** Pod의 상태입니다: **활성화된 Pod 없음**, **설정 진행 중**, **실행 중**, **중지됨** 또는 Pod 결함 후에는 **ALARM**.
 
@@ -189,7 +189,7 @@ DASH 펌프 화면에서 Pod를 관리합니다: Pod 활성화와 비활성화, 
 - **경고 음소거:** Pod 경고 신호음 (예: Pod 만료 또는 레저버 부족)을 멈춥니다. Pod에 활성 경고가 있을 때만 표시됩니다. [Pod 경고 음소거](#omnipod-dash-silencing-pod-alerts)를 참조하십시오.
 
 - **주입 재개:** 중지된 Pod의 인슐린 주입을 재개합니다. 주입이 중지되었을 때만 표시됩니다. [인슐린 주입 재개](#omnipod-dash-resuming-insulin-delivery)를 참조하십시오.
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - ***주입 중지** 버튼이 없습니다. 인슐린 주입을 잠시 멈추려면 메인 화면의 [루프 아이콘](#AapsScreens-loop-status)에서 **펌프 연결 해제**를 사용하십시오: [펌프 연결 해제하기](#pumps-cannulas-disconnecting)를 참조하십시오.*
 
 - **시간 설정:** 기저 **프로파일**을 다시 보내서 Pod를 휴대폰의 시간대로 업데이트합니다. Pod의 시간대가 휴대폰의 시간대와 다를 때만 표시됩니다.
 
@@ -301,7 +301,7 @@ Pod를 비활성화하려면 (만료되었거나 고장 났을 때):
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![Pod 비활성화 전 확인 화면](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. **AAPS**가 Pod를 비활성화하는 동안 **Pod 비활성화 중** 단계가 표시됩니다. 비활성화가 성공하면 Pod가 신호음을 내어 알려 줍니다.
 
@@ -533,7 +533,7 @@ DASH 펌프 화면은 잔량을 다음과 같이 표시합니다:
 
 ### 주입 중지됨
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - DASH 펌프 화면에는 **주입 중지** 버튼이 없습니다. 인슐린 주입을 잠시 멈추려면 메인 화면의 [루프 아이콘](#AapsScreens-loop-status)을 누르고 필요한 기간으로 **펌프 연결 해제**를 선택하십시오. **AAPS**가 Pod에 0인 **TBR**을 설정하고 **IOB**를 정확하게 유지합니다. [펌프 연결 해제하기](#pumps-cannulas-disconnecting)를 참조하십시오.
   - **프로파일 전환** 중에 DASH는 새 기저 **프로파일**을 설정하기 전에 주입을 중지해야 합니다. 두 명령 사이에 통신이 실패하면 주입이 중지된 상태로 남을 수 있습니다. 이런 일이 생기면:
      - 인슐린이 전혀 주입되지 않습니다. 기저, SMB, 수동 볼러스 등이 모두 포함됩니다.
      - 명령 중 하나가 확인되지 않았다는 알림이 나타날 수 있습니다. 이는 실패가 언제 일어났는지에 따라 다릅니다.

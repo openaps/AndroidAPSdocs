@@ -14,6 +14,6 @@ Attiva la trasmissione (broadcast) nell'app Syai:
 1. Seleziona Profile
 2. Syai Health Ecosystem
 3. Tocca Connect Now with AAPS e accetta l'accordo sul trasferimento dei dati a terze parti
-4. Enable share data with AAPS
+4. Attiva Share data with AAPS
 
 ![Syai](../images/Syai.png)

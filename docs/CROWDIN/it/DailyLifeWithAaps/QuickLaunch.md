@@ -1,27 +1,27 @@
 (quicklaunch)=
-# QuickLaunch (overview quick-action toolbar)
+# QuickLaunch (barra delle azioni rapide nella panoramica)
 
-**QuickLaunch** is the small **quick-action toolbar** that floats at the bottom of the **AAPS** overview, just above the bottom navigation. It is a customizable row of one-tap buttons: you decide which actions live there, in which order, so the things you do most often are always one tap away on the main screen.
+**QuickLaunch** è la piccola **barra delle azioni rapide** che appare in basso nella panoramica di **AAPS**, appena sopra la navigazione in basso. È una riga di pulsanti personalizzabile: scegli tu quali azioni mettere e in quale ordine, così le cose che fai più spesso sono sempre a un tocco di distanza nella schermata principale.
 
 ```{contents} Table of contents
 :depth: 2
 :local: true
 ```
 
-![The QuickLaunch toolbar on the overview](../images/v4/QuickLaunch/quicklaunch_toolbar.png)
+![La barra QuickLaunch nella panoramica](../images/v4/QuickLaunch/quicklaunch_toolbar.png)
 
 ---
 
 ## Usare la barra
 
-The toolbar sits on the **overview**, between the graphs and the bottom navigation:
+La barra si trova nella **panoramica**, tra i grafici e la navigazione in basso:
 
-![The QuickLaunch toolbar in place on the overview](../images/v4/QuickLaunch/quicklaunch_overview.png)
+![La barra QuickLaunch al suo posto nella panoramica](../images/v4/QuickLaunch/quicklaunch_overview.png)
 
-- **Tap** an icon to run its action — exactly as if you had opened it from its normal screen (a bolus or treatment still shows its usual confirmation first).
+- **Tocca** un'icona per eseguire la sua azione, esattamente come se l'avessi aperta dalla sua schermata normale (un bolo o un trattamento mostrano comunque prima la solita conferma).
 - **Tieni premuta** un'icona per vedere un **suggerimento** con il nome dell'azione e una breve descrizione.
-- If you add **more buttons than fit** on screen, the extra ones move into an **overflow menu** (the **⋮** button at the end of the toolbar).
-- Each icon keeps its action's **color** (e.g. insulin, carbs, temp target), so it is recognizable at a glance.
+- Se aggiungi **più pulsanti di quanti ne entrano** nello schermo, quelli in più vanno in un **menu extra** (il pulsante **⋮** alla fine della barra).
+- Ogni icona mantiene il **colore** della sua azione (ad es. insulina, carboidrati, target temporaneo), così la riconosci a colpo d'occhio.
 
 ```{admonition} The toolbar is always there
 :class: note
@@ -30,125 +30,125 @@ L'ultimo pulsante è sempre **Configura Avvio Rapido** (l'ingranaggio **⚙️**
 
 ---
 
-## Configuring QuickLaunch
+## Configurare QuickLaunch
 
 Tocca l'ingranaggio **⚙️** sulla barra (oppure apri **[Configurazione](../SettingUpAaps/ConfigBuilder.md) → … → Configura Avvio Rapido**) per aprire la schermata **Configura Avvio Rapido** (*“Personalizza i pulsanti di azione rapida nella panoramica”*).
 
-![Configure QuickLaunch — Selected actions, then the catalog of actions to add](../images/v4/QuickLaunch/quicklaunch_config.png)
+![Configura Avvio Rapido: prima le Azioni selezionate, poi il catalogo delle azioni da aggiungere](../images/v4/QuickLaunch/quicklaunch_config.png)
 
 La schermata ha due parti:
 
-- **Selected actions** (at the top) — the buttons currently on your toolbar, in toolbar order.
-- A **catalog** below it — every action you can add, grouped by category. Ogni voce del catalogo ha un pulsante **➕** per aggiungerla.
+- **Azioni selezionate** (in alto): i pulsanti che ci sono ora nella tua barra, nell'ordine della barra.
+- Sotto c'è un **catalogo**: tutte le azioni che puoi aggiungere, raggruppate per categoria. Ogni voce del catalogo ha un pulsante **➕** per aggiungerla.
 
 ### Azioni selezionate: riordinare, modificare, rimuovere
 
 Ogni azione selezionata ha:
 
-- a **⠿ drag handle** — press and drag to **reorder** the buttons (the order here is the order on the toolbar),
-- a **−** button — **remove** it from the toolbar,
-- and, for a **Profile** shortcut only, a **✏️** button to edit its percentage/duration (see [Profile shortcuts](#profile-shortcuts)).
+- una **⠿ maniglia di trascinamento**: tieni premuto e trascina per **riordinare** i pulsanti (l'ordine qui è l'ordine nella barra),
+- un pulsante **−** per **rimuoverla** dalla barra,
+- e, solo per una scorciatoia **Profilo**, un pulsante **✏️** per modificare percentuale e durata (vedi [Scorciatoie dei profili](#profile-shortcuts)).
 
-Changes take effect **immediately** — there is no separate *Save*. Adding an action drops it at the end of the toolbar; reorder it from there.
+Le modifiche valgono **subito**: non c'è un *Salva* separato. Un'azione aggiunta va in fondo alla barra: da lì puoi riordinarla.
 
 ---
 
 ## Le categorie di azioni
 
-The catalog groups everything you can add into the following categories, in this order. Categories that have nothing to offer (e.g. you have no scenes) are simply not shown.
+Il catalogo raggruppa tutto quello che puoi aggiungere nelle categorie seguenti, in quest'ordine. Le categorie senza nulla da offrire (ad es. non hai scene) semplicemente non vengono mostrate.
 
 ### Trattamento
 
-The everyday treatment and CGM dialogs:
+Le finestre di uso quotidiano per i trattamenti e il CGM:
 
-- **Insulin** — deliver a bolus manually.
-- **Carbs** — record carbs without insulin.
-- **Bolus wizard** — open the bolus calculator.
-- **Treatment** — record insulin and carbs together.
-- **CGM** — open your CGM app (e.g. xDrip).
-- **Calibration** — calibrate the CGM sensor.
+- **Insulina**: eroga un bolo a mano.
+- **CHO**: registra carboidrati senza insulina.
+- **Calcolatore**: apre il calcolatore del bolo.
+- **Trattamento**: registra insieme insulina e carboidrati.
+- **CGM**: apre la tua app del CGM (ad es. xDrip).
+- **Calibrazione**: calibra il sensore del CGM.
 
-### Care Portal
+### Careportal
 
-The care-portal events and device-maintenance records:
+Gli eventi del Careportal e le registrazioni di manutenzione dei dispositivi:
 
 - **Controllo BG**, **Nota**, **Esercizio fisico**, **Domanda**, **Avviso**,
 - **Inserimento sensore**, **Cambio batteria micro**, **Cambio posizione cannula**, **Carica/Riempi**, **Rotazione del Sito**.
 
-**Prime/Fill** and **Pump Battery Change** are only offered when your pump uses them. Patch pumps, for example, fill and change the battery in their own activation steps, so these entries are not shown for them (as in the **Manage** sheet).
+**Carica/Riempi** e **Cambio batteria micro** compaiono solo se il tuo micro li usa. I micro patch, per esempio, si riempiono e cambiano la batteria nei loro passaggi di attivazione, quindi queste voci non vengono mostrate per loro (come nel pannello **Gestisci**).
 
-![The Care Portal category in the catalog](../images/v4/QuickLaunch/quicklaunch_categories_2.png)
+![La categoria Careportal nel catalogo](../images/v4/QuickLaunch/quicklaunch_categories_2.png)
 
-These are the same entries you would otherwise reach through the **[Treatments](#v4changes-treatments)** and **[Manage](#v4changes-manage)** sheets — QuickLaunch just puts the ones you use on the overview.
+Sono le stesse voci che raggiungeresti altrimenti dai pannelli **[Trattamenti](#v4changes-treatments)** e **[Gestisci](#v4changes-manage)**: QuickLaunch mette solo quelle che usi nella panoramica.
 
 ### Gestisci
 
 Le schermate del pannello **[Gestisci](#v4changes-manage)**, nello stesso ordine, così puoi aprire dalla barra quella che usi di più:
 
-- **Profile**, **Insulin settings** (manage and activate insulin configurations — named differently from **Insulin** on purpose, because that button delivers a bolus), **Temp Target**, **QuickWizard**, **Scenes**, **Automation**, **Food**,
-- **Running mode** — close or open the loop, suspend it, or disconnect the pump,
-- **Authorized clients** — only on a master or a paired client.
+- **Profilo**, **Impostazioni insulina** (gestisci e attiva le configurazioni dell'insulina; ha un nome diverso da **Insulina** di proposito, perché quel pulsante eroga un bolo), **Target Temporaneo**, **Assistente Rapido**, **Scene**, **Automazione**, **Cibo**,
+- **Modalità esecuzione**: chiudi o apri il loop, sospendilo o disconnetti il micro,
+- **Client autorizzati**: solo su un master o su un client accoppiato.
 
-These buttons open the screen; they do not start anything by themselves. To start a scene or a QuickWizard in one tap, add it from the **Scenes** or **Quick Wizard** category below.
+Questi pulsanti aprono la schermata: non avviano nulla da soli. Per avviare una scena o un Assistente Rapido con un solo tocco, aggiungili dalla categoria **Scene** o **Assistente Rapido** qui sotto.
 
 ![La categoria Gestisci nel catalogo](../images/v4/QuickLaunch/quicklaunch_categories_manage.png) ![La categoria Gestisci, continua](../images/v4/QuickLaunch/quicklaunch_categories_manage_2.png)
 
 ### Assistente Rapido
 
-Each of your **[QuickWizard](QuickWizards.md)** presets can be added as a button, so a recurring meal is one tap from the overview. The button carries the preset's name and shows the carbs/insulin amount; tapping it runs the QuickWizard with its usual confirmation.
+Ognuno dei tuoi preset di **[Assistente Rapido](QuickWizards.md)** può essere aggiunto come pulsante, così un pasto ricorrente è a un tocco dalla panoramica. Il pulsante porta il nome del preset e mostra la quantità di carboidrati e insulina; toccandolo si esegue l'Assistente Rapido con la solita conferma.
 
-QuickWizards set to show on the watch only are not offered. A QuickWizard button on the toolbar follows the same rules as in the **Treatments** sheet: it is hidden outside its [valid time range](#quickwizard_validity) and for a short time after use. It stays in your toolbar configuration and comes back when the QuickWizard can be used again.
+Gli Assistenti Rapidi impostati per comparire solo sull'orologio non vengono offerti. Un pulsante Assistente Rapido nella barra segue le stesse regole del pannello **Trattamenti**: è nascosto fuori dal suo [intervallo di orario valido](#quickwizard_validity) e per poco tempo dopo l'uso. Resta nella configurazione della tua barra e ricompare quando l'Assistente Rapido si può usare di nuovo.
 
 ### Scene
 
-Ogni **[scena](Scenes.md)** abilitata può essere aggiunta come pulsante. Tapping it asks for confirmation, then activates the scene (the same bundle of actions you would get from the Scenes screen). Questa categoria compare solo se hai almeno una scena.
+Ogni **[scena](Scenes.md)** abilitata può essere aggiunta come pulsante. Toccandolo ti viene chiesta una conferma, poi la scena si attiva (è lo stesso insieme di azioni che avresti dalla schermata Scene). Questa categoria compare solo se hai almeno una scena.
 
 Il suggerimento e il catalogo mostrano lo stesso riepilogo di **Gestisci → Scene**, per esempio *"3 azioni, 2 h → Cooldown"*, dove il nome dopo la freccia è la scena successiva.
 
-### Automation
+### Automazione
 
-Your **user-action** automation rules (the ones you trigger by hand) can be added as buttons. Tapping one asks for confirmation, then runs that rule's actions.
+Le tue regole di automazione con **azione dell'utente** (quelle che avvii a mano) possono essere aggiunte come pulsanti. Toccandone uno ti viene chiesta una conferma, poi vengono eseguite le azioni di quella regola.
 
 ```{admonition} Automation buttons run on the master
 :class: note
-L'automazione viene eseguita sul **master**, quindi le scorciatoie di automazione sono offerte ed eseguite solo sul master. They are not available on a paired **[client](../RemoteFeatures/ClientMasterControl.md)**.
+L'automazione viene eseguita sul **master**, quindi le scorciatoie di automazione sono offerte ed eseguite solo sul master. Non sono disponibili su un **[client](../RemoteFeatures/ClientMasterControl.md)** accoppiato.
 ```
 
 ### Preimpostazioni target temporaneo
 
-Each of your **[Temp Target](TempTargets.md)** presets can be added as a button (its name, its target and its duration are shown, for example *"Eating soon — 5.0 mmol/L, 45 min"*). Tapping it asks for confirmation, then starts that temp target.
+Ognuna delle tue preimpostazioni di **[Target Temporaneo](TempTargets.md)** può essere aggiunta come pulsante (ne vengono mostrati il nome, il target e la durata, per esempio *"Pasto a breve — 5,0 mmol/l, 45 min"*). Toccandola ti viene chiesta una conferma, poi parte quel target temporaneo.
 
-![The dynamic categories — Quick Wizard and Temp Target Presets (Scenes and Automation appear when you have some)](../images/v4/QuickLaunch/quicklaunch_dynamic.png)
+![Le categorie dinamiche: Assistente Rapido e Preimpostazioni target temporaneo (Scene e Automazione compaiono se ne hai)](../images/v4/QuickLaunch/quicklaunch_dynamic.png)
 
 (profile-shortcuts)=
 ### Profilo
 
-Every **[profile](ProfileSwitch-ProfilePercentage.md)** can be added as a **shortcut** that performs a **profile switch** in one tap. Unlike most shortcuts, a Profile shortcut carries its own **percentage** and **duration**, which you set after adding it with the **✏️** button:
+Ogni **[profilo](ProfileSwitch-ProfilePercentage.md)** può essere aggiunto come **scorciatoia** che fa un **cambio profilo** con un solo tocco. A differenza della maggior parte delle scorciatoie, una scorciatoia Profilo ha la sua **percentuale** e la sua **durata**, che imposti dopo averla aggiunta con il pulsante **✏️**:
 
-- **Percentage** (30–250 %, in steps of 5 %) — scale the profile when it is applied. 100 % uses it as-is.
-- **Duration** (0–10080 min, that is up to 7 days, in steps of 10 min) — how long the switch lasts. **0 = Permanent** (until you switch again).
+- **Percentuale** (30–250 %, a passi di 5 %): scala il profilo quando viene applicato. Con 100 % il profilo è usato così com'è.
+- **Durata** (0–10080 min, cioè fino a 7 giorni, a passi di 10 min): per quanto tempo dura il cambio. **0 = Permanente** (finché non fai un altro cambio).
 
-![Profile shortcuts and plugin categories in the catalog](../images/v4/QuickLaunch/quicklaunch_categories.png)
+![Scorciatoie dei profili e categorie dei plugin nel catalogo](../images/v4/QuickLaunch/quicklaunch_categories.png)
 
-This lets you keep several buttons for the **same** profile at different strengths — for example *“Profile 100 %”* and *“Profile 70 % for 2 h”* — and apply either with a single tap. (You can add the same profile more than once with different settings.)
+Così puoi tenere più pulsanti per lo **stesso** profilo con intensità diverse, per esempio *“Profilo 100 %”* e *“Profilo 70 % per 2 h”*, e applicare l'uno o l'altro con un solo tocco. (Puoi aggiungere lo stesso profilo più volte con impostazioni diverse.)
 
 ### Plugin
 
 ![Scorciatoie dei plugin nel catalogo](../images/v4/QuickLaunch/quicklaunch_categories_6.png)
 
-Finally, any **enabled plugin** that has its own screen can be added as a shortcut to open it directly. These are grouped by plugin type — **Pump**, **BG Source**, **APS**, **Loop**, **Sensitivity detection**, **Smoothing**, **Calibration**, **Constraints**, **Communication** and **General** — so you can, for instance, jump straight to your pump or loop screen from the overview.
+Infine, ogni **plugin abilitato** che ha una schermata propria può essere aggiunto come scorciatoia per aprirla direttamente. Sono raggruppati per tipo di plugin: **Micro**, **Sorgente Glicemia**, **APS**, **Loop**, **Rilevamento sensibilità**, **Smoothing**, **Calibrazione**, **Vincoli**, **Comunicazione** e **Generale**. Così puoi, per esempio, andare direttamente dalla panoramica alla schermata del tuo micro o del loop.
 
 ---
 
-## QuickLaunch and Master/Client
+## QuickLaunch e Master/Client
 
-Unlike most of your settings, the **QuickLaunch toolbar is configured per device** — it is stored **locally and is not synced** between your master and paired clients, so each device keeps its own set of buttons. (It *is* included in a settings **backup/export**, so a restore brings it back on the same device.)
+A differenza della maggior parte delle impostazioni, la **barra QuickLaunch si configura per ogni dispositivo**: è salvata **in locale e non viene sincronizzata** tra il master e i client accoppiati, quindi ogni dispositivo ha i suoi pulsanti. (*È* invece inclusa nel **backup o nell'esportazione** delle impostazioni, quindi un ripristino la riporta sullo stesso dispositivo.)
 
-What each device can put on its toolbar still depends on what it has: QuickWizards, scenes, temp-target presets and profiles all sync, so a client's catalog offers the same items — you simply choose them per device. Alcuni dettagli da sapere:
+Quello che ogni dispositivo può mettere nella sua barra dipende comunque da ciò che ha: Assistenti Rapidi, scene, preimpostazioni dei target temporanei e profili si sincronizzano tutti, quindi il catalogo di un client offre gli stessi elementi, e tu li scegli per ogni dispositivo. Alcuni dettagli da sapere:
 
-- Buttons whose target no longer exists (a deleted QuickWizard, scene or preset, a disabled rule) are **skipped automatically**.
-- **Automation** shortcuts are offered and run only on the **master** (automation executes on the master). Scene, QuickWizard, temp-target and profile buttons are available on a client.
-- When you tap a button on a client that must run on the master (a bolus, temp target, profile switch or scene), the **master** carries it out and authors the confirmation. Vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md).
+- I pulsanti il cui elemento non esiste più (un Assistente Rapido, una scena o una preimpostazione eliminati, una regola disabilitata) vengono **saltati automaticamente**.
+- Le scorciatoie **Automazione** sono offerte ed eseguite solo sul **master** (l'automazione viene eseguita sul master). I pulsanti di scene, Assistenti Rapidi, target temporanei e profili sono disponibili su un client.
+- Quando tocchi su un client un pulsante che deve essere eseguito sul master (un bolo, un target temporaneo, un cambio profilo o una scena), il **master** lo esegue e prepara la conferma. Vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md).
 
 ---
 

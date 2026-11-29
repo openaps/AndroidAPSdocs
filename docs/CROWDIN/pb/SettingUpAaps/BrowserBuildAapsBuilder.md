@@ -377,5 +377,5 @@ Algo deu errado? Veja [Resolução de problemas do AAPS Builder](#aaps-builder-t
 ```{toctree}
 :hidden:
 
-AAPS Builder setup page <BrowserBuildAapsBuilderSetup.md>
+Página de configuração do AAPS Builder <BrowserBuildAapsBuilderSetup.md>
 ```

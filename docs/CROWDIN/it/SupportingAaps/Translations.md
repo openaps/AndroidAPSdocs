@@ -3,80 +3,80 @@
 * Per le stringhe usate nell'app vai su <https://crowdin.com/project/androidaps> e accedi con il tuo account GitHub
 * Per la documentazione vai su <https://crowdin.com/project/androidapsdocs> e accedi con il tuo account GitHub
 
-* Invia una richiesta di adesione al team della documentazione. To do so click on the flag of the desired language and then the button "Join" on the top right corner of the next page. Please specify language, give some information about you and your AAPS experience and if you want to be a translator or proofreader (only people skilled in translating + advanced AAPS users).
+* Invia una richiesta di adesione al team della documentazione. Per farlo, fai clic sulla bandiera della lingua che vuoi e poi sul pulsante "Join" in alto a destra nella pagina successiva. Indica la lingua, dai alcune informazioni su di te e sulla tua esperienza con AAPS e dì se vuoi essere traduttore o revisore (solo persone esperte di traduzione e utenti avanzati di AAPS).
 
 ```{admonition} Tempo per l'approvazione :class: note
 
-The approval is a manual step. As non profit organization we don't provide SLAs but in general the approval will be done in < 1 day. Se non arriva, contatta il team della documentazione su Facebook o Discord.
+L'approvazione è un passaggio manuale. Essendo un'organizzazione senza scopo di lucro, non offriamo SLA, ma in genere l'approvazione arriva in meno di 1 giorno. Se non arriva, contatta il team della documentazione su Facebook o Discord.
 
-    <br />* When we approve you, click the flag
-       ![When we approve you, click the flag](../images/translation_flags.png)
+    <br />* Quando ti approviamo, fai clic sulla bandiera
+       ![Quando ti approviamo, fai clic sulla bandiera](../images/translation_flags.png)
     
-    ## Translation of the app
+    ## Traduzione dell'app
     
     (translations-translate-strings-for-AAPS-app)=
-    ### Translate strings for AAPS app
+    ### Tradurre le stringhe dell'app AAPS
     
-    * If you have no preference for strings you translate just select the "Translate All" button to start. It will show you the strings which need translation.
+    * Se non hai preferenze sulle stringhe da tradurre, seleziona il pulsante "Translate All" per iniziare. Ti mostrerà le stringhe che devono essere tradotte.
     
-       ![Click translate all](../images/translations-click-translate-all.png)
+       ![Fai clic su Translate All](../images/translations-click-translate-all.png)
     
-    * If you want to translate an individual file please search for the file via search dialog or tree structure and click on the filename to start the translation work on strings in that file.
+    * Se vuoi tradurre un singolo file, cerca il file con la finestra di ricerca o con la struttura ad albero e fai clic sul nome del file per iniziare a tradurre le stringhe di quel file.
     
-       ![Click strings.xml](../images/translations-click-strings.png)
+       ![Fai clic su strings.xml](../images/translations-click-strings.png)
     
-    * Translate sentences on left side by adding new translated text or use & edit suggestion 
+    * Traduci le frasi sul lato sinistro aggiungendo un nuovo testo tradotto oppure usa e modifica un suggerimento
     
-       ![Translation app](../images/translations-translate.png)
-    
-    
-    ### Proofread strings for AAPS app
-    
-    * Proofreaders start by selecting "Proofread" when starting from the language home screen.
-    
-       ![Proofreading mode app](../images/translations-proofreading-mode.png) 
+       ![Traduzione dell'app](../images/translations-translate.png)
     
     
-      and approve translated texts 
+    ### Rivedere le stringhe dell'app AAPS
     
-       ![approve text](../images/translations-proofreading.png)
+    * I revisori iniziano selezionando "Proofread" quando partono dalla schermata iniziale della lingua.
     
-    When a proofreader approves a translation it will be added to the next version of AAPS.
+       ![Modalità Revisione dell'app](../images/translations-proofreading-mode.png)
+    
+    
+      e approvano i testi tradotti
+    
+       ![approva il testo](../images/translations-proofreading.png)
+    
+    Quando un revisore approva una traduzione, questa viene aggiunta alla prossima versione di AAPS.
     
     (translations-translation-of-the-documentation)=
-    ## Translation of the documentation
+    ## Traduzione della documentazione
     
-    * Click the name of the docs page you want to translate
+    * Fai clic sul nome della pagina della documentazione che vuoi tradurre
     
-    ![Click docs page](../images/translation_WikiPage.png)
+    ![Fai clic sulla pagina della documentazione](../images/translation_WikiPage.png)
     
     
-    * Translate sentences by sentence
+    * Traduci frase per frase
     
-        1. The yellow text is the text you are working at the moment.
+        1. Il testo giallo è quello su cui stai lavorando in questo momento.
     
-        1. Il testo verde è già tradotto. You don't need to do this again.
+        1. Il testo verde è già tradotto. Non devi rifarlo.
     
-        1. The red text is the remaining text which have to be translated.
+        1. Il testo rosso è il testo rimanente da tradurre.
     
-        1. This is the source text you are working on at the moment
+        1. Questo è il testo originale su cui stai lavorando in questo momento
     
         1. Questa è la traduzione che stai preparando. Puoi copiare il testo da sopra oppure scegliere uno dei suggerimenti qui sotto.
     
-        1. Questi sono i suggerimenti per una traduzione. Especially you can see how much Crowdin rates this as a fit, or whether it was already translated in the past and only came back because the text was moved, not changed.
-        1. Press the "save" button to save a proposal for the translation. It will then be passed to a proofreader for final check.
+        1. Questi sono i suggerimenti per una traduzione. In particolare puoi vedere quanto Crowdin li ritiene adatti, oppure se il testo era già stato tradotto in passato e torna solo perché è stato spostato, non modificato.
+        1. Premi il pulsante "save" per salvare una proposta di traduzione. Verrà poi passata a un revisore per il controllo finale.
     
-    ![Translation docs](../images/translation_WikiTranslate.png)
+    ![Traduzione della documentazione](../images/translation_WikiTranslate.png)
     
-    * A translated page will not be published in docs before 
+    * Una pagina tradotta non verrà pubblicata nella documentazione prima che
     
-        1. the translation is proofread
+        1. la traduzione viene revisionata
     
         1. la sincronizzazione tra Crowdin e GitHub è terminata (una volta all'ora) e ha creato una PR su GitHub.
     
         1. la PR su GitHub è stata approvata.
     
-    In general this needs 1 - 3 days but might during holiday take a little bit longer.
+    In genere servono da 1 a 3 giorni, ma durante le vacanze può volerci un po' di più.
     
     ### Tradurre i link
     
@@ -87,18 +87,18 @@ The approval is a manual step. As non profit organization we don't provide SLAs 
     
     
 
-You are translating the text which represents the link. Fai attenzione a **non** rimuovere il link, che è rappresentato da una coppia di tag `<0></0>` (o con altri numeri, se in un paragrafo ci sono più link).
+Devi tradurre il testo che rappresenta il link. Fai attenzione a **non** rimuovere il link, che è rappresentato da una coppia di tag `<0></0>` (o con altri numeri, se in un paragrafo ci sono più link).
 
-It's the proofreaders job to have a special look on this!
+Spetta ai revisori controllare con particolare attenzione questo punto!
 
 ### Revisione
 
-* Proofreaders have to switch to Proofreading mode
+* I revisori devono passare alla modalità Revisione (Proofreading)
     
-    ![Proofreading mode docs](../images/translation_WikiProofreadingmode.png)
+    ![Modalità Revisione della documentazione](../images/translation_WikiProofreadingmode.png)
     
     e approvare i testi tradotti
     
-    ![approve text](../images/translations-proofreading.png)
+    ![approva il testo](../images/translations-proofreading.png)
 
-* When a proofreader approves a translation it will be added to the next docs build which happens in no fixed schedule on demand but around once a week except during holidays. To speed up the process you can inform docs team about new translations.
+* Quando un revisore approva una traduzione, questa viene aggiunta alla prossima build della documentazione, che non ha una cadenza fissa ma avviene su richiesta, circa una volta a settimana tranne durante le vacanze. Per velocizzare il processo puoi informare il team della documentazione sulle nuove traduzioni.

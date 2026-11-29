@@ -74,7 +74,7 @@ Je potřeba, abyste u sebe měli stejné nouzové vybavení, jako všichni ostat
   * aktuální [apk](../SettingUpAaps/BuildingAaps.md) AAPS a všech dalších aplikací, které používáte (např. xDrip, Juggluco, BYODA).
   * soubor úložiště klíčů (ze sestavení apk) a jeho heslo,
   * poslední soubory s exportem nastavení z AAPS a z dalších aplikací,
-  * hlavní heslo **AAPS**: bez něj soubor s nastavením nenaimportujete. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * hlavní heslo **AAPS**: bez něj soubor s nastavením nenaimportujete. Pokud jste ho zapomněli, viz [Jak resetovat hlavní heslo?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -294,7 +294,7 @@ Pokud jste zapomněli hlavní heslo, můžete ho resetovat na sériové číslo 
 1. Vytvořte prázdný soubor s názvem `PasswordReset` (bez přípony) v podsložce `extra` vašeho adresáře AAPS (obvykle `AAPS/extra`).
 2. Restartujte **AAPS**. Pumpa musí být připojená: **AAPS** zobrazí „Čekání na pumpu…“ a musí přečíst sériové číslo pumpy do 30 sekund.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  Pro restart ukončete **AAPS** přes **nabídku** (☰) > **Konec** a pak ho znovu otevřete. **AAPS** hledá soubor jen tehdy, když se spouští úplně od začátku. Zavřít obrazovku nebo odsunout aplikaci z přehledu nestačí, protože **AAPS** dál běží na pozadí. Pokud se „Čekání na pumpu…“ nezobrazí, otevřete v Androidu **Informace o aplikaci** pro **AAPS** a použijte **Vynutit ukončení**, nebo restartujte telefon. Funguje i opětovná instalace vašeho současného apk **AAPS** přes nainstalovanou aplikaci: nastavení zůstane zachováno.
 
 3. **AAPS** zobrazí „Heslo nastaveno!“: vaše hlavní heslo je teď **sériové číslo pumpy**. Soubor `PasswordReset` se automaticky smaže.
 

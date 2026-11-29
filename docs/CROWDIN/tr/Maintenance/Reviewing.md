@@ -73,7 +73,7 @@ HbA1c: CGM ölçümlerinin ortalamasına göre tahmin edilen glike hemoglobin de
 
 - **Grafik**: gece yarısından gece yarısına bir gün. Çizgi **Medyan** değeridir (o saatteki ölçümlerinizin yarısı daha düşük, yarısı daha yüksekti). Çevresinde bir bant ölçümlerinizin ortadaki yarısını (**%25–75**), daha geniş bir bant ise çoğunu (**%10–90**) gösterir. Dar bir bant, o saatte glikozunuzun günden güne benzer olduğu anlamına gelir. Kesikli çizgiler **DÜŞÜK işareti**, 140 mg/dL (7,8 mmol/L) ve **YÜKSEK işareti** değerlerinizi gösterir.
 - **Glisemik genel bakış**: aralığınızda, dar aralıkta (70–140 mg/dL veya 3,9–7,8 mmol/L), aralığınızın üstünde ve altında geçen süre, ardından **Ortalama** ve **Medyan** glikoz değeriniz. Aralığınız, [Görselleştirme Aralığı](#Preferences-range-for-visualization) içinde ayarlanan **DÜŞÜK işareti** ve **YÜKSEK işareti** değerleridir.
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Yukarıdaki HbA1c gibi, bunlar da kan HbA1c testlerinizle aynı olmayabilir.
+- **eA1c** ve **GMI**: CGM ölçümlerinizden hesaplanan iki HbA1c tahmini; % olarak gösterilir, altında aynı değer mmol/mol olarak yer alır. Yukarıdaki HbA1c gibi, bunlar da kan HbA1c testlerinizle aynı olmayabilir.
 - **SD** (standart sapma) ve **CV** (varyasyon katsayısı): glikozunuzun ne kadar değiştiği. Daha düşük bir değer, daha dengeli glikoz demektir.
 - **Gün**: kaç günlük CGM verisinin kullanıldığı.
 

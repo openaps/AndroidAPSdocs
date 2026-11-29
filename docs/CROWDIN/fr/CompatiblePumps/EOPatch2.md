@@ -261,7 +261,7 @@ Les différents avertissements sont expliqués ci-dessous.
 | Attention                       | Explication                                                                                                                                                |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fin de la suspension d'insuline | La durée de suspension que vous avez choisie est terminée. Appuyez sur **Reprendre la pompe** dans la notification pour redémarrer l'injection d'insuline. |
-| Réservoir bas                   | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                                                         |
+| Réservoir bas                   | L'insuline restante dans le patch est en dessous de la quantité définie dans **Alertes réservoir bas**.                                                    |
 | Le Patch a expiré               | La période d'utilisation du patch est terminée.                                                                                                            |
 | Le Patch va bientôt expirer     | Le patch doit être retiré dans 1 heure.                                                                                                                    |
 | Activation du Patch incomplète  | L'activation du patch a été interrompue pendant plus de 3 minutes après l'appairage. Ouvrez l'écran de la pompe et terminez l'activation du patch.         |

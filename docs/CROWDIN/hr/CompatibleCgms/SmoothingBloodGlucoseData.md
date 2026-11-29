@@ -37,8 +37,8 @@ Metodu zaglađivanja možete mijenjati i automatski, na primjer ovisno o starost
 
 Libre senzori imaju šum i mogu trebati zaglađivanje. Kad koristite izravnu vezu xDripa ili izvor podataka zakrpane aplikacije (primanje iz druge aplikacije, uključujući Juggluco), [zaglađivanje se već radi u aplikaciji](#libre2-value-smoothing-raw-values).
 
-| Senzor / izvor podataka | Juggluco  | xDrip izravno | xDrip bridge | xDrip zakrpana aplikacija |
-| ----------------------- |:---------:|:-------------:|:------------:|:-------------------------:|
-| Libre 1/14 dana/Pro     |    N/P    |      N/P      |  Prosječno   |            N/P            |
-| Libre 2/2+ (EU)         | Prosječno |      Bez      |  Prosječno   |            Bez            |
-| Libre 2/2+/3/3+         | Prosječno |      N/P      |     N/P      |            Bez            |
+| Senzor / izvor podataka | Juggluco  | xDrip izravno | xDrip most | xDrip zakrpana aplikacija |
+| ----------------------- |:---------:|:-------------:|:----------:|:-------------------------:|
+| Libre 1/14 dana/Pro     |    N/P    |      N/P      | Prosječno  |            N/P            |
+| Libre 2/2+ (EU)         | Prosječno |      Bez      | Prosječno  |            Bez            |
+| Libre 2/2+/3/3+         | Prosječno |      N/P      |    N/P     |            Bez            |

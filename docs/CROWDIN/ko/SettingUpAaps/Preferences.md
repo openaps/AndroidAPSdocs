@@ -31,7 +31,7 @@
 - 기본적으로 **AAPS**는 휴대폰의 언어를 따릅니다(권장).
 
 - **AAPS**를 휴대폰과 다른 언어로 사용하려면 여기에서 선택하십시오. Android 13 이상에서는 **AAPS**가 이 언어를 Android에 자체 앱 언어로 등록하므로, 모든 화면, 메인 화면, 위젯과 숫자 표기 방식이 이 언어를 따릅니다.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- 이 설정의 이름은 항상 영어로 **Language**이며, 각 언어는 그 언어 자체의 이름으로 표시됩니다(예: *Deutsch*, *Français*, *Polski*). 따라서 **AAPS**가 읽을 수 없는 언어로 설정되어 있어도 자신의 언어를 다시 찾을 수 있습니다.
 
 - 언어를 바꾸면 **AAPS**의 텍스트가 바로 새 언어로 바뀝니다. 일부 텍스트가 여전히 이전 언어로 보이면 **AAPS**를 다시 시작하십시오.
 - Android 12에서는 이 설정이 표시되지 않습니다: **AAPS**는 항상 휴대폰의 언어를 사용합니다.
@@ -83,20 +83,20 @@
 밝은 테마, 어두운 테마, 또는 휴대폰의 시스템 설정 따르기 중에서 선택하십시오.
 
 (Preferences-protection)=
-## Protection
+## 보안
 
 ![설정 > 보안](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+어떤 보안 방식(사용자 지정 비밀번호, PIN, 생체 인식)을 선택하든, 입력 창에서는 **마스터 비밀번호**도 받습니다. 사용자 지정 비밀번호나 PIN을 잊었다면 대신 마스터 비밀번호를 입력하십시오.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+한 번도 입력하지 않은 사용자 지정 비밀번호나 PIN은 보안이 없는 것으로 간주됩니다: **AAPS**는 이를 묻지 않습니다.
 
 (Preferences-master-password)=
 ### Master password
 
 버전 2.7부터 설정이 암호화되므로, [설정 내보내기](../Maintenance/ExportImportSettings.md)를 하려면 반드시 필요합니다.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+마스터 비밀번호를 잊어버렸다면 [마스터 비밀번호는 어떻게 초기화합니까?](#FAQ-reset-master-password)를 참조하십시오.
 
 **OnePlus 휴대폰에서는 생체 인식 보안이 작동하지 않을 수 있습니다. 이것은 일부 OnePlus 휴대폰에서 알려진 문제입니다.**
 
@@ -115,9 +115,9 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 
 ### 애플리케이션 보안
 
-앱이 보호되어 있으면 **AAPS**를 열 때 비밀번호를 입력하거나 휴대폰의 생체 인증을 사용해야 하며, [보안 시간 제한](#Preferences-password-and-pin-retention)이 지난 후 다시 돌아올 때도 마찬가지입니다. Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+앱이 보호되어 있으면 **AAPS**를 열 때 비밀번호를 입력하거나 휴대폰의 생체 인증을 사용해야 하며, [보안 시간 제한](#Preferences-password-and-pin-retention)이 지난 후 다시 돌아올 때도 마찬가지입니다. 인증할 때까지 화면은 가려진 채로 있습니다: 입력 창 뒤의 혈당, IOB, 그래프를 읽을 수 없습니다.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+입력 창을 취소하거나 인증에 실패하면 **AAPS**는 *인증 실패*를 표시하고 화면을 닫습니다. 이전에 정상적으로 열었다면 AAPS는 백그라운드에서 계속 실행됩니다.
 
 ### 볼러스 보안
 
@@ -307,7 +307,7 @@ OpenAPS SMB의 모든 설정은 [AAPS 주요 기능 > 슈퍼 마이크로 볼러
 
 ![설정 > OpenAPS SMB > 고급 설정, 계속](../images/preferences/settings_openaps_smb_advanced_2.png)
 
-## Absorption settings
+## 흡수 설정
 
 ![설정 > 흡수 설정](../images/preferences/settings_absorption.png)
 
@@ -461,7 +461,7 @@ NSClientV3를 사용할 때는 모든 업로더가 Nightscout API v3를 사용�
 
 ![설정 > Autotune](../images/preferences/settings_autotune.png)
 
-## Automation
+## 자동화
 
 ![설정 > 자동화](../images/preferences/settings_automation.png)
 

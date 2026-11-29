@@ -1,101 +1,101 @@
-# Pumps and cannulas
+# Pompos ir kaniulės
 
-## Changing infusion sets: insulin reservoirs and cannulas
+## Infuzijos sistemų keitimas: insulino rezervuarai ir kaniulės
 
-The procedure described below is for tubed pumps only and does not apply to patch pumps like Omnipod, Medtrum Nano, Accu-Chek Solo etc. This procedure is sometimes referred to as a "set change", with a "full" set change including the insulin reservoir and cannula, and a "partial" set change referring to a change of cannula only.
+Toliau aprašyta procedūra skirta tik pompoms su vamzdeliu. Ji netinka patch pompoms, tokioms kaip Omnipod, Medtrum Nano, Accu-Chek Solo ir kt. Ši procedūra kartais vadinama „infuzijos sistemos keitimu“. Keičiant visą sistemą, keičiamas insulino rezervuaras ir kaniulė, o keičiant tik dalį sistemos – tik kaniulė.
 
-Pompos be vamzdelio (patch) užsipildo ir paruošiamos savo aktyvavimo vedlyje, o jų kaniulė jau yra kūne. **AAPS** joms užpildymo nesiūlo: **Užpildymas** nerodomas nei meniu **Valdymas**, nei QuickLaunch. The exception is the [Equil](../CompatiblePumps/Equil5.3.md), which can be taken off its base plate and primed into the air. See the page of your pump in [Compatible pumps](../Getting-Started/CompatiblePumps.md).
+Pompos be vamzdelio (patch) užsipildo ir paruošiamos savo aktyvavimo vedlyje, o jų kaniulė jau yra kūne. **AAPS** joms užpildymo nesiūlo: **Užpildymas** nerodomas nei meniu **Valdymas**, nei QuickLaunch. Išimtis yra [Equil](../CompatiblePumps/Equil5.3.md): jį galima nuimti nuo pagrindo ir užpildyti į orą. Žr. savo pompos puslapį skyriuje [Suderinamos pompos](../Getting-Started/CompatiblePumps.md).
 
-Physical cartridge/reservoir changes cannot be done via **AAPS** and have to be carried out via the pump directly. These need to be logged in **AAPS** manually, once completed.
+Fiziškai pakeisti kasetės ar rezervuaro per **AAPS** negalima — tai reikia atlikti tiesiogiai pompoje. Baigus keitimą, jį reikia rankiniu būdu užregistruoti **AAPS**.
 
 (pumps-cannulas-changing-reservoir-and-cannula)=
-### Guide for changing both the pump reservoir and cannula
+### Kaip pakeisti pompos rezervuarą ir kaniulę
 
-1. In **AAPS**, disconnect the pump: press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** for 1 hour. The icon changes to a grey plug icon, indicating that the pump is disconnected.
+1. **AAPS** atjunkite pompą: pagrindiniame ekrane paspauskite [ciklo piktogramą](#AapsScreens-loop-status) ir pasirinkite **Atjungti pompą** 1 valandai. Piktograma pasikeičia į pilką kištuką – tai reiškia, kad pompa atjungta.
 
-2. Physically change the insulin reservoir: physically disconnect your pump from the body, and change the reservoir/cartridge and cannula as per manufacturer's instructions.
+2. Fiziškai pakeiskite insulino rezervuarą: atjunkite pompą nuo kūno ir pagal gamintojo instrukcijas pakeiskite rezervuarą ar kasetę bei kaniulę.
 
-3. Prime/fill the tubing and cannula: this can be done directly on the pump. Be sure to eliminate any bubbles in the tubing.
+3. Užpildykite vamzdelį ir kaniulę insulinu: tai galima atlikti tiesiogiai pompoje. Būtinai pašalinkite visus oro burbuliukus iš vamzdelio.
 
-4. Attach the new cannula to the body. Once the cannula is inserted and the needle is removed, the attached cannula now has a small air gap which also needs to be primed. Norėdami tai užregistruoti **AAPS** ir užpildyti infuzijos vietą, atidarykite **Užpildymas** (išskleistame būsenos skydelyje pagrindiniame ekrane, meniu **Valdymas** arba [QuickLaunch](QuickLaunch.md) mygtuku) ir, atsižvelgdami į atliktą keitimą, pažymėkite **Įrašas apie infuzijos rinkinio keitimą** ir (arba) **Įrašas apie rezervuaro keitimą**. Dabar paspauskite mygtuką su numatytuoju insulino kiekiu kaniulei užpildyti (paprastai apie 0,3 V, tačiau patikrinkite, ar ši reikšmė tinka jūsų kaniulei) ir pasirinkite **OK**. Read the summary message, and confirm to execute the priming by tapping **OK**.
+4. Prijunkite naują kaniulę prie kūno. Įvedus kaniulę ir ištraukus adatą, kaniulėje lieka nedidelis oro tarpas, kurį taip pat reikia užpildyti insulinu. Norėdami tai užregistruoti **AAPS** ir užpildyti infuzijos vietą, atidarykite **Užpildymas** (išskleistame būsenos skydelyje pagrindiniame ekrane, meniu **Valdymas** arba [QuickLaunch](QuickLaunch.md) mygtuku) ir, atsižvelgdami į atliktą keitimą, pažymėkite **Įrašas apie infuzijos rinkinio keitimą** ir (arba) **Įrašas apie rezervuaro keitimą**. Dabar paspauskite mygtuką su numatytuoju insulino kiekiu kaniulei užpildyti (paprastai apie 0,3 V, tačiau patikrinkite, ar ši reikšmė tinka jūsų kaniulei) ir pasirinkite **OK**. Perskaitykite santraukos pranešimą ir patvirtinkite užpildymą bakstelėdami **OK**.
 
    ![Užpildymas meniu Valdymas, kai naudojama pompa su vamzdeliu](../images/v4/Screens/manage_sheet_tube_pump.png)
 
 
 5. Vėl prijunkite pompą **AAPS**: paspauskite pilko kištuko piktogramą ir pasirinkite **Prijungti pompą**, kad ciklas tęstųsi.
 
-### Useful information concerning insulin/cannula changes
+### Naudinga informacija apie insulino ir kaniulės keitimą
 
-* Užregistravus infuzijos vietos keitimą, Autosens reikšmė grąžinama į 100 %. It also resets the corresponding cannula/insulin status lights and ages on the **AAPS** main screen.
+* Užregistravus infuzijos vietos keitimą, Autosens reikšmė grąžinama į 100 %. Taip pat iš naujo nustatomi atitinkami kaniulės ir insulino būsenos indikatoriai bei jų naudojimo trukmės pagrindiniame **AAPS** ekrane.
 
-* You can set/adjust the default prime amounts in the **Prime/Fill** settings — type "prime" in the main screen search bar to open them (see [Preferences](../SettingUpAaps/Preferences.md)). See your instruction booklet in your cannula box for how many units (depending on needle length and tubing length) should be primed for your cannula.
+* Numatytuosius užpildymo kiekius galite nustatyti arba pakeisti **Užpildymas** nustatymuose. Kad juos atidarytumėte, pagrindinio ekrano paieškos juostoje įveskite „prime“ (žr. [Nustatymai](../SettingUpAaps/Preferences.md)). Kaniulės dėžutėje esančioje instrukcijoje patikrinkite, kiek vienetų reikia jūsų kaniulei užpildyti (tai priklauso nuo adatos ir vamzdelio ilgio).
 
-* Insulin delivered using the prime function is not taken into account by **AAPS** when calculating insulin on board (IOB), and is marked in the [Treatments history](#aaps-screens-treatments) as "Prime".
-* **Prime/Fill** also works while the pump is [disconnected](#pumps-cannulas-disconnecting) in **AAPS**, so you do not need to reconnect the pump before priming a new set. It is refused only while the pump itself reports that it is suspended.
+* Skaičiuodama aktyvų insuliną organizme (AIO), **AAPS** neatsižvelgia į insuliną, suleistą naudojant užpildymo funkciją. [Terapijos istorijoje](#aaps-screens-treatments) jis pažymimas kaip „Užpildyti sistemą“.
+* **Užpildymas** veikia ir tada, kai pompa **AAPS** yra [atjungta](#pumps-cannulas-disconnecting), todėl prieš užpildydami naują infuzijos sistemą pompos iš naujo prijungti nereikia. Jis atmetamas tik tada, kai pati pompa praneša, kad yra sustabdyta.
 
-* **AAPS** taip pat neįtraukia jokio boluso, suleisto tiesiogiai pompa, kol ji atjungta. If you happen to bolus directly from the pump while **AAPS** is disconnected, once you reconnect the pump you can announce this insulin (without bolusing it) in the **Insulin** dialog (see [To announce delivered insulin without actually bolusing](#pumps-cannulas-announce-insulin) below).
+* **AAPS** taip pat neįtraukia jokio boluso, suleisto tiesiogiai pompa, kol ji atjungta. Jei, **AAPS** esant atjungtai, bolusą suleidžiate tiesiogiai pompa, ją vėl prijungę galite užregistruoti šį insuliną (jo pakartotinai neleisdami) dialoge **Insulinas** (žr. toliau [Kaip užregistruoti jau suleistą insuliną jo neleidžiant pakartotinai](#pumps-cannulas-announce-insulin)).
 
-### Cannula, infusion site, tubing and/or pump issues
+### Kaniulės, infuzijos vietos, vamzdelio ir (arba) pompos problemos
 
-If you are confident that you haven't received any insulin for a period of time, despite **AAPS** recording that you have, and you know exactly when the issue started (_e.g._ you remove the cannula and see that the cannula was kinked during the insertion process) you can correct this in **AAPS**, while being aware that the insulin may in fact have been delivered but may be slow to act for some reason.
+Jei esate tikri, kad tam tikrą laiką insulino negavote, nors **AAPS** užregistravo jį kaip suleistą, ir tiksliai žinote, kada kilo problema (_pavyzdžiui_, išėmę kaniulę pamatėte, kad ją įvedant ji užsilenkė), galite tai ištaisyti **AAPS**. Tačiau atminkite, kad insulinas iš tiesų galėjo būti suleistas, tik dėl kokios nors priežasties veikti lėčiau.
 
 ```{admonition} Caution - Risk of Hypoglycemia
 :class: danger
-Only delete insulin delivery from **AAPS** with EXTREME caution, in case insulin _has_ actually been delivered, and monitor BG closely for the next 24 h.
+Insulino suleidimo įrašus iš **AAPS** trinkite tik YPAČ ATSARGIAI, nes insulinas iš tiesų _galėjo_ būti suleistas. Kitas 24 h atidžiai stebėkite gliukozės kiekį kraujyje.
 ```
 
-Norėdami pašalinti bolusus ir SMB, kurie, kaip žinote, nebuvo suleisti, atidarykite **meniu** (☰), pasirinkite [Terapijos istorija](#aaps-screens-treatments) ir skirtuke **AV ir bolusai** atsargiai ištrinkite užregistruotus bolusus nuo to momento, kai įvyko problema. This will correct the "insulin on board" (IOB) value which is key for **AAPS**' calculations; if you now return to the main screen you will see that the IOB has reduced. Be aware that you cannot delete basal insulin which **AAPS** calculates to have been delivered, so that will still be taken into account by **AAPS**.
+Norėdami pašalinti bolusus ir SMB, kurie, kaip žinote, nebuvo suleisti, atidarykite **meniu** (☰), pasirinkite [Terapijos istorija](#aaps-screens-treatments) ir skirtuke **AV ir bolusai** atsargiai ištrinkite užregistruotus bolusus nuo to momento, kai įvyko problema. Taip pataisysite „aktyvaus insulino organizme“ (AIO) reikšmę, kuri svarbi **AAPS** skaičiavimams. Grįžę į pagrindinį ekraną matysite, kad AIO sumažėjo. Atminkite: negalite ištrinti bazinio insulino, kurį **AAPS** laiko suleista doze, todėl **AAPS** ir toliau į jį atsižvelgs.
 
-In less obvious cases of insulin delivery problems _e.g._ leakages, occlusions or tunneling where either you are not sure when the issue started, or think some of the insulin was delivered, you need to be careful. Šias problemas galite pastebėti užuodę insuliną, pamatę sudrėkusį pleistrą, matydami aukštas gliukozės reikšmes arba gavę aliarmą. As you will never know how much insulin you got into your skin (which might be starting to work after a while) it will be hard to determine the correct amount of insulin which needs to be deducted from the current "insulin on board" (IOB) value. One strategy is to pause looping for 5 hours (or your specific duration of insulin action) after you resolved the insulin delivery problem, and resume looping afterwards. This will ensure that IOB is correct once you restart looping.
+Esant ne tokioms aiškioms insulino tiekimo problemoms, _pavyzdžiui_, nuotėkiui, užsikimšimui ar insulino tekėjimui atgal palei kaniulę, būkite atsargūs, jei nežinote, kada problema prasidėjo, arba manote, kad dalis insulino buvo suleista. Šias problemas galite pastebėti užuodę insuliną, pamatę sudrėkusį pleistrą, matydami aukštas gliukozės reikšmes arba gavę aliarmą. Kadangi niekada tiksliai nežinosite, kiek insulino pateko po oda (jis gali pradėti veikti vėliau), bus sunku nustatyti, kiek insulino reikia atimti iš dabartinės „aktyvaus insulino organizme“ (AIO) reikšmės. Vienas būdas — pašalinus insulino tiekimo problemą sustabdyti ciklą 5 valandoms (arba laikotarpiui, atitinkančiam jūsų insulino veikimo trukmę), o po to jį vėl paleisti. Taip užtikrinsite, kad vėl paleidus ciklą AIO reikšmė būtų teisinga.
 
 (pumps-cannulas-disconnecting)=
-## Disconnecting the pump for showering or activity
+## Pompos atjungimas prausiantis duše arba užsiimant kita veikla
 
-If you take your pump off for showering, bathing, swimming, contact sports or other activities you must let **AAPS** know that no insulin is being delivered, to keep the IOB correct. The pump can be disconnected using the [loop icon](#AapsScreens-loop-status) on the main screen: press it and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, open the same dialog again and pick a new duration under **Disconnect pump**: the disconnection is extended and the new duration starts from now. You do not need to reconnect first.
+Jei nusiimate pompą prausdamiesi duše, maudydamiesi vonioje, plaukiodami, užsiimdami kontaktiniu sportu ar kita veikla, privalote pranešti **AAPS**, kad insulinas netiekiamas. Taip AIO reikšmė išliks teisinga. Pompą galima atjungti pagrindinio ekrano [ciklo piktograma](#AapsScreens-loop-status): paspauskite ją ir pasirinkite **Atjungti pompą** norimai trukmei. Jei veikla trunka ilgiau nei planuota, vėl atidarykite tą patį dialogą ir parinkite naują **Atjungti pompą** trukmę: atjungimo laikas pratęsiamas, o naujoji trukmė pradedama skaičiuoti nuo dabar. Pirmiau iš naujo prijungti pompos nereikia.
 
-As you are not getting any insulin while the pump is disconnected, you should reconnect every two hours to catch up for the missing basal. You can do this by connecting, bolusing the missing basal amounts (_e.g._ of the last two hours) before disconnecting again. This should help to avoid a severe lack of insulin which could result in diabetic ketoacidosis (DKA). If it is inconvenient to reconnect the pump during activity (cannula site is covered by wearing a wetsuit _etc._), consider a pen injection instead. This manual injection can be logged in **AAPS**, and doesn't have to be logged at the time of injection (just make a note of the time of injection) since you can announce the insulin and backdate the time the insulin was actually given when you reconnect the pump.
+Kol pompa atjungta, negaunate jokio insulino, todėl turėtumėte ją prijungti kas dvi valandas ir kompensuoti trūkstamą bazinį insuliną. Tai galite padaryti prijungę pompą ir prieš vėl ją atjungdami bolusu suleidę trūkstamą bazinio insulino kiekį (_pavyzdžiui_, už pastarąsias dvi valandas). Tai turėtų padėti išvengti didelio insulino trūkumo, dėl kurio gali išsivystyti diabetinė ketoacidozė (DKA). Jei užsiimant veikla nepatogu vėl prijungti pompą (kaniulės vietą dengia hidrokostiumas ar _pan._), apsvarstykite galimybę vietoj to suleisti insuliną švirkštikliu. Šią rankiniu būdu atliktą injekciją galima užregistruoti **AAPS** ir vėliau, ne būtinai injekcijos metu. Tik pasižymėkite jos laiką: vėl prijungę pompą galėsite užregistruoti insuliną ir nurodyti tikrąjį ankstesnį suleidimo laiką.
 
 (pumps-cannulas-announce-insulin)=
-## To announce delivered insulin without actually bolusing
+## Kaip užregistruoti jau suleistą insuliną jo neleidžiant pakartotinai
 
-Norėdami užregistruoti insuliną, suleistą pompa, kai **AAPS** buvo atjungta, arba švirkštikliu, atidarykite [Insulino dialogą](#aaps-screens-buttons-insulin) (**Terapija** apatinėje naršymo juostoje arba QuickLaunch mygtuku), įveskite kiekį vienetais ir įjunkite **Bolusas bus tik įrašytas (nebus suleistas)**. A **Time** row (set to **Now**) then lets you record the actual time of the injection: you can ignore it if the injection was given recently. If the bolus was given some time ago, use **-** to move the time back (_e.g._ -30 min), or open the row with the chevron to pick the exact date and time. **AAPS** will then take into account the duration of insulin action and calculate the remaining insulin still in the system accordingly.
+Norėdami užregistruoti insuliną, suleistą pompa, kai **AAPS** buvo atjungta, arba švirkštikliu, atidarykite [Insulino dialogą](#aaps-screens-buttons-insulin) (**Terapija** apatinėje naršymo juostoje arba QuickLaunch mygtuku), įveskite kiekį vienetais ir įjunkite **Bolusas bus tik įrašytas (nebus suleistas)**. Eilutėje **Laikas** (iš pradžių nustatyta **Dabar**) galite nurodyti tikrąjį injekcijos laiką; jei injekcija atlikta neseniai, šios eilutės galite nekeisti. Jei bolusas suleistas prieš kurį laiką, paspauskite **-**, kad laiką perkeltumėte atgal (_pavyzdžiui_, -30 min), arba atidarykite eilutę rodykle ir pasirinkite tikslią datą bei laiką. Tada **AAPS** atsižvelgs į insulino veikimo trukmę ir atitinkamai apskaičiuos organizme likusį aktyvų insuliną.
 
-If you are using **AAPS** as a caregiver, you can remotely disconnect (and reconnect) the pump very easily by [SMS command](../RemoteFeatures/SMSCommands.md) using commands such as "pump disconnect 120" and "pump connect 120". The range of duration for remote disconnect is from 1 - 120 min, (in this example it is 120 minutes). This is very useful if the **AAPS** handset is inconvenient for you to access, buried in a pump belt on a kid who is running off towards the swimming complex, or being closely guarded (or in use) by a teenager.
+Jei **AAPS** naudojate kaip globėjas, pompą galite lengvai nuotoliniu būdu atjungti (ir vėl prijungti) [SMS komanda](../RemoteFeatures/SMSCommands.md), pavyzdžiui, „pump disconnect 120“ arba „pump connect 120“. Nuotoliniu būdu pompą galima atjungti laikotarpiui nuo 1 iki 120 min (šiame pavyzdyje — 120 minučių). Tai labai naudinga, jei sunku pasiekti telefoną su **AAPS**, pavyzdžiui, jis paslėptas pompos dirže ant vaiko, bėgančio link baseinų komplekso, arba paauglys jį atidžiai saugo ar juo naudojasi.
 
-## Reconnecting the pump after activity
+## Pompos prijungimas po veiklos
 
-After a long disconnection (1 - 2 hours) it is fairly common for **AAPS** to calculate that you now have negative IOB. When you reconnect the pump, depending on preference/current glucose level/planned food or subsequent activity, you can either:
+Po ilgesnio atjungimo (1 - 2 valandų) **AAPS** gana dažnai apskaičiuoja neigiamą AIO reikšmę. Kai vėl prijungiate pompą, priklausomai nuo jūsų pasirinkimo, dabartinio gliukozės kiekio, planuojamo maisto ar tolesnės veiklos, galite:
 
-a) Just reconnect the pump in **AAPS** (grey-to-green, for closed loop) and leave it up to **AAPS** to start to deliver insulin again
+a) Tiesiog prijungti pompą **AAPS** (pilka piktograma taps žalia, jei naudojate uždarą ciklą) ir leisti **AAPS** vėl pradėti tiekti insuliną
 
 _or_
 
-b) If you want to be more aggressive (for example, you are heading for hyperglycemia), you can open the [Bolus wizard](#aaps-screens-bolus-wizard) and bolus for zero carbs, to immediately deliver the calculated missing insulin as a bolus.
+b) Jei norite veikti ryžtingiau (pavyzdžiui, artėja hiperglikemija), galite atidaryti [Boluso patarėją](#aaps-screens-bolus-wizard) ir nurodyti nulį angliavandenių, kad trūkstamas apskaičiuotas insulinas būtų iškart suleistas bolusu.
 
-Which strategy you prefer is highly personal, and is best determined by trial and error.
+Kurią strategiją pasirinksite, labai priklauso nuo jūsų. Geriausia tai išsiaiškinti bandymų ir klaidų būdu.
 
 
 (Aapsscreens-site-rotation)=
 ## Vietų rotacija
 
-**Manage → Site Rotation** opens the Site Rotation Dialog in View mode:
+**Valdymas → Vietų rotacija** atidaro vietų rotacijos dialogą peržiūros režimu:
 
-- With the two buttons at the top (cannula icon and sensor icon), you can show Cannula sites only, Sensor sites only, or both
-- All Cannula change and Sensor change events from the past 45 days are available.
-- Click on a Site area, or in one entry in the list below to filter the list with only entries in selected area. The selected area will be highlighted in light green color.
-- Tap the **pencil** icon next to an entry to open the Edit view and update its Site location, Arrow or Note
+- Dviem viršuje esančiais mygtukais (kaniulės ir jutiklio piktogramomis) galite rodyti tik kaniulių vietas, tik jutiklių vietas arba abi.
+- Galima peržiūrėti visus per pastarąsias 45 dienas užregistruotus kaniulės ir jutiklio keitimo įvykius.
+- Bakstelėkite kūno sritį arba įrašą apačioje esančiame sąraše, kad sąraše liktų tik pasirinktos srities įrašai. Pasirinkta sritis bus paryškinta šviesiai žalia spalva.
+- Bakstelėkite šalia įrašo esančią **pieštuko** piktogramą, kad atidarytumėte redagavimo rodinį ir pakeistumėte infuzijos vietą, rodyklę arba pastabą.
 
-![View Mode](../images/SiteRotation/ViewMode.png)
+![Peržiūros režimas](../images/SiteRotation/ViewMode.png)
 
-- The **cog** icon (upper right) opens the settings: **User profile for site rotation** opens a dialog where you choose **Man**, **Woman** or **Child**, and the **Manage pump site rotation** and **Manage CGM site rotation** switches select which sites you manage.
+- Viršuje dešinėje esanti **krumpliaračio** piktograma atidaro nustatymus: **Naudotojo profilis infuzijos vietų rotacijai** atidaro dialogą, kuriame pasirenkate **Vyras**, **Moteris** arba **Vaikas**. Jungikliais **Valdyti infuzijos vietų rotaciją** ir **Valdyti CGM vietų rotaciją** pasirenkate, kurias vietas tvarkyti.
 
 ![Parametrai](../images/SiteRotation/Settings.png)
 
-![User profile for site rotation dialog](../images/SiteRotation/Type.png)
+![Dialogas „Naudotojo profilis infuzijos vietų rotacijai“](../images/SiteRotation/Type.png)
 
 *Pastaba: šis nustatymas lemia, ar vietų rotacijos dialogas (redagavimo režimu) bus atidaromas automatiškai, kai naujas įrašas sukuriamas mygtuku „Užpildymas“ arba „Jutiklio įvedimas“.*
 
-- For Site change done directly from Pump, you have to open the View Mode and Edit the new entry to select Location and Arrow
+- Jei infuzijos vietos keitimas užregistruojamas tiesiogiai pompoje, atidarykite peržiūros režimą ir redaguokite naują įrašą, kad parinktumėte vietą ir rodyklę.
 
 Redagavimo režimu galite pasirinkti su pasirinktu įrašu susietą vietą, rodyklę ir pastabą:
 

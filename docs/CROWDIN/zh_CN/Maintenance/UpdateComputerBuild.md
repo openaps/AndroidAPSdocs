@@ -17,7 +17,7 @@
 
 如果遇到问题，请参阅单独的 [Android Studio 故障排除](../GettingHelp/TroubleshootingAndroidStudio.md)页面。
 
-### Export your settings
+### 导出您的设置
 
 从手机现有**AAPS**版本导出设置。您可能用不到它，但以防万一最好保存。
 

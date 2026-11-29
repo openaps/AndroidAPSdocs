@@ -39,7 +39,7 @@ AAPS funciona con varias bombas de insulina. La siguiente lista muestra los disp
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver en desarrollo, solo versiones de prueba)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) (se necesita un [dispositivo de comunicación adicional](#CompatiblePumps-additional-communication-device))
 
 ## Mi bomba no está en la lista

@@ -131,7 +131,7 @@ Une confirmation est demandée après chaque choix.
 
 Vous devez savoir pourquoi vous avez des Gly dupliquées :
 
-* Est-ce que la connexion avec Dexcom (Dexcom Bridge) est activée sur votre instance Nightscout ? Désactivez cette connexion en allant dans l'interface d'administration de votre instance Nightscout, éditez la variable "ENABLED" et retirez la partie "bridge" à cet endroit. (For Heroku [details can be found here](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
+* Est-ce que la connexion avec Dexcom (Dexcom Bridge) est activée sur votre instance Nightscout ? Désactivez cette connexion en allant dans l'interface d'administration de votre instance Nightscout, éditez la variable "ENABLED" et retirez la partie "bridge" à cet endroit. (Pour Heroku, [vous trouverez les détails ici](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
 * Y a-t-il plusieurs sources qui envoient votre glycémie vers Nightscout ? Si vous utilisez l'application BYODA, activez l'envoi dans **AAPS**, mais ne l'activez pas dans xDrip, si vous l'utilisez.
 * Avez-vous des suiveurs qui pourraient recevoir votre glycémie mais aussi la renvoyer vers votre site Nightscout ?
 * En dernier recours : dans les [paramètres NSClient](#Preferences-nsclient), choisissez les paramètres de synchronisation et désactivez l'option « Recevoir les données MGC depuis NS ».
@@ -247,7 +247,7 @@ Si le seuil d'alerte est dépassé, les valeurs seront affichées en jaune.
 
 Si le seuil critique est dépassé, les valeurs seront affichées en rouge.
 
-The age is always shown in its short form, whatever the screen size: *4h* on the first day, *3d4h* later.
+L'âge est toujours affiché sous sa forme courte, quelle que soit la taille de l'écran : *4h* le premier jour, *3d4h* ensuite.
 
 Les seuils peuvent être changés avec la petite icône **Paramètres**, visible quand la ligne d'état est **étendue** (chevron à droite). Voir [Voyants d'état](#Preferences-status-lights).
 
@@ -308,11 +308,11 @@ Cela fonctionne de la même façon sur les [graphiques supplémentaires](#aaps-s
 
 (aaps-screens-graph-clock-change)=
 
-#### Clock changes
+#### Changements d'heure
 
-When the clock of the phone jumped, at a daylight saving change or in a new time zone, a dashed vertical line marks that moment in the BG graph, with a small clock icon at its foot. The same dashed line runs through the [additional graphs](#aaps-screens-additional-graphs) below.
+Quand l'horloge du téléphone a sauté, lors d'un changement d'heure (heure d'été / heure d'hiver) ou dans un nouveau fuseau horaire, une ligne verticale en pointillés marque ce moment dans le graphique de glycémie, avec une petite icône d'horloge en bas. La même ligne en pointillés traverse les [graphiques supplémentaires](#aaps-screens-additional-graphs) en dessous.
 
-![The clock-change marker: a dashed line with a clock icon, next to the now line](../images/main/graph_clock_change.png)
+![Le repère de changement d'heure : une ligne en pointillés avec une icône d'horloge, à côté de la ligne de l'heure actuelle](../images/main/graph_clock_change.png)
 
 (AapsScreens-activate-optional-information)=
 
@@ -364,7 +364,7 @@ Quand deux prédictions donnent les mêmes valeurs, leurs points se superposent 
 
 * Ligne **aCOB** (orange pâle et transparent) : absorption accélérée des glucides
     
-    Similar to COB, but assuming a static 10 mg/dL/5m (0.555 mmol/L/5m) carb absorption rate. Obsolète et d'une utilité limitée.
+    Semblable aux GA, mais avec une vitesse d'absorption des glucides fixe de 10 mg/dl/5 min (0,555 mmol/l/5 min). Obsolète et d'une utilité limitée.
     
     *Cette ligne n'apparaît que lorsque l'ancien algorithme [AMA](#Config-Builder-aps) est utilisé.*
 
@@ -422,8 +422,8 @@ Le nouveau graphique est ajouté sous les autres. Ici, un deuxième graphique su
 
 La plupart des utilisateurs apprécient la configuration suivante pour les graphiques supplémentaires :
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
+* Graphique 1 avec IA, BAS
+* Graphique 2 avec GA, Changement de la sensibilité
 * Graphique 3 avec Déviations et Impact glycémique.
 
 #### Insuline absolue (ABS)
@@ -470,7 +470,7 @@ Affiche la sensibilité calculée par [DynamicISF](../DailyLifeWithAaps/DynamicI
 
 Ces données peuvent être disponibles si vous utilisez une [montre connectée Wear OS](../WearOS/WearOsSmartwatch.md). Activez-les dans l'application **AAPS** Wear et donnez l'autorisation d'accès aux données de santé.
 
-Steps are drawn as columns, and the heart rate as a curved line that breaks where the watch sent no data.
+Les pas sont dessinés sous forme de colonnes, et la fréquence cardiaque sous forme de ligne courbe qui s'interrompt là où la montre n'a pas envoyé de données.
 
 #### Déviations (DEV)
 
@@ -486,7 +486,7 @@ Cette ligne montre à quel point la glycémie devrait augmenter ou diminuer en p
 
 ![Déviations et impact glycémique](../images/main/graph_dev_bgi.png)
 
-Cette ligne forme une bonne combinaison à afficher avec les barres de déviation. They share the same scale, but it is a different one than the other optional data, so it is a good idea to display them on a separate graph, as shown above. Comparer la ligne d'IG et les barres de déviation est une autre façon de comprendre comment la **glycémie** fluctue. Ici, au moment marqué **1**, les barres de déviation sont bien au-dessus de la ligne d'impact glycémique : la glycémie monte plus que ce que l'activité de l'insuline seule explique (par exemple après des glucides). Au moment marqué **2**, les barres de déviation sont sous zéro (rouges) : la glycémie est plus basse que ce qu'attendait l'algorithme.
+Cette ligne forme une bonne combinaison à afficher avec les barres de déviation. Elles partagent la même échelle, mais elle est différente de celle des autres données optionnelles, il est donc conseillé de les afficher sur un graphique séparé, comme ci-dessus. Comparer la ligne d'IG et les barres de déviation est une autre façon de comprendre comment la **glycémie** fluctue. Ici, au moment marqué **1**, les barres de déviation sont bien au-dessus de la ligne d'impact glycémique : la glycémie monte plus que ce que l'activité de l'insuline seule explique (par exemple après des glucides). Au moment marqué **2**, les barres de déviation sont sous zéro (rouges) : la glycémie est plus basse que ce qu'attendait l'algorithme.
 
 ### Section F - Barre QuickLaunch
 
@@ -508,13 +508,13 @@ Pour injecter une quantité d'insuline donnée sans utiliser l'[assistant bolus]
 
 En activant **Début Repas Imminent**, vous pouvez démarrer automatiquement votre [cible temporaire Repas imminent](#TempTargets-eating-soon-temp-target).
 
-If you do not want to bolus through the pump but record an insulin amount (i.e. insulin given by pen) enable "**Bolus will be recorded only (not delivered by pump)**". Une ligne **Heure** en plus, réglée sur **Maintenant**, vous permet d'enregistrer une injection d'insuline faite dans le passé : utilisez **-** / **+** pour la changer, ou appuyez sur le chevron pour taper les minutes ou choisir une date et une heure.
+Si vous ne voulez pas faire de bolus avec la pompe mais enregistrer une quantité d'insuline (par ex. de l'insuline injectée au stylo), activez « **Les bolus seront seulement enregistrés (pas délivrés par la pompe)** ». Une ligne **Heure** en plus, réglée sur **Maintenant**, vous permet d'enregistrer une injection d'insuline faite dans le passé : utilisez **-** / **+** pour la changer, ou appuyez sur le chevron pour taper les minutes ou choisir une date et une heure.
 
 ![La ligne Heure, repliée](../images/v4/Screens/insulin_dialog_record_only_time.png) ![La ligne Heure, ouverte avec le chevron](../images/v4/Screens/insulin_dialog_time_open.png)
 
 Vous pouvez utiliser les boutons **+0.5 / +1.0 / +2.0** pour augmenter rapidement la quantité d'insuline. Les valeurs d'incrément peuvent être changées dans les [paramètres de l'assistant bolus](#Preferences-deliver-this-part-of-bolus-wizard-result).
 
-La boîte de dialogue Insuline peut aussi être utilisée quand la pompe est suspendue ou déconnectée, par exemple pour enregistrer de l'insuline injectée avec un stylo. In this case, "**Bolus will be recorded only (not delivered by pump)**" is forced on (shown in red) and additional fields appear to select the insulin type and a **Time** offset for an injection made in the past:
+La boîte de dialogue Insuline peut aussi être utilisée quand la pompe est suspendue ou déconnectée, par exemple pour enregistrer de l'insuline injectée avec un stylo. Dans ce cas, « **Les bolus seront seulement enregistrés (pas délivrés par la pompe)** » est forcé (affiché en rouge) et des champs supplémentaires apparaissent pour choisir le type d'insuline et un décalage d'**Heure** pour une injection faite dans le passé :
 
 ![Boîte de dialogue Insuline avec la pompe déconnectée](../images/main/insulin_dialog_pump_disconnected.png)
 
@@ -548,7 +548,7 @@ La barre de navigation du bas donne accès à :
     
     ![Feuille Traitements](../images/v4/Screens/treatments_sheet.png)
 
-* **Scénarii** : affiché seulement si vous avez au moins un [scénario](../DailyLifeWithAaps/Scenes.md) ou une règle d'**Automatisation** marquée comme **Actions utilisateur**. It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. Le **crayon** en haut de la feuille ouvre **Gestion → Scénarii**.
+* **Scénarii** : affiché seulement si vous avez au moins un [scénario](../DailyLifeWithAaps/Scenes.md) ou une règle d'**Automatisation** marquée comme **Actions utilisateur**. Il ouvre une feuille depuis laquelle vous pouvez les démarrer ; les éléments qui ne peuvent pas démarrer maintenant sont grisés, avec la raison. Le **crayon** en haut de la feuille ouvre **Gestion → Scénarii**.
 
 * **Gestion** : le centre de tout ce que vous gérez dans **AAPS** : Profil, Paramètres Insuline, Cible Temp, Assistant Rapide, Scénarii, Automatisation, Aliments, Rotation du site, Pompe et Clients autorisés. En dessous se trouvent les actions sur les appareils et la basale, comme Insertion Capteur et Basal Temp. Certains éléments apparaissent seulement s'ils concernent votre configuration. Par exemple, Amorcer/Remplir et le changement de pile dépendent de votre pompe, et Basal Temp, Bolus Étendu et les saisies Careportal sont masqués en [Mode simple](#preferences-simple-mode) :
     
@@ -620,20 +620,20 @@ Le champ **Heure des glucides** sert au pré-bolus : vous indiquez au système 
 
 ![Régler l'alarme pour des glucides futurs](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-The reminder starts when the bolus has been delivered. While it runs, a **Time to eat** bar on the main screen counts down, with **Stop** and **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Besides **Silence alarm** (the screen stays open) and **Silence and close**, the alarm screen offers **+5 min**, which starts a new five-minute wait. Once it has rung, the bar reads *The time is up* with **+5 min** and **Dismiss**; **Silence and close** removes the bar too. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
+Le rappel démarre quand le bolus a été délivré. Pendant qu'il tourne, une barre **Il est temps de manger** sur l'écran principal affiche un compte à rebours, avec **Arrêt** et **+5 min**. **+5 min** repousse la fin de l'attente de cinq minutes, et la barre affiche l'attente totale. Quand le moment est venu, le rappel sonne avec son propre son, une minuterie de cuisine douce. En plus de **Arrêter l'alarme** (l'écran reste ouvert) et **Arrêter et fermer**, l'écran d'alarme propose **+5 min**, qui lance une nouvelle attente de cinq minutes. Une fois qu'il a sonné, la barre affiche *Le temps est écoulé* avec **+5 min** et **Fermer** ; **Arrêter et fermer** retire aussi la barre. Pendant que le rappel est en cours, une notification sur le téléphone indique quand il sonne, par exemple *Sonne à 19:25*, et affiche le temps restant dans son en-tête ; la montre n'affiche pas cette notification une deuxième fois. La barre et l'alarme s'affichent aussi sur **AAPSClient** et sur la [montre](#WearOsSmartwatch-wizard-carb-time). Le rappel ne crée pas de minuteur dans l'application Horloge de votre téléphone. Si Android ne permet pas à **AAPS** de régler des alarmes, l'assistant vous demande d'autoriser *Alarmes et rappels* pour **AAPS** dans les paramètres Android. La cloche n'est pas proposée pour une heure des glucides dans le passé.
 
-![The Time to eat bar on the main screen, with +5 min and Stop](../images/main/main_eat_reminder_bar.png)
+![La barre Il est temps de manger sur l'écran principal, avec +5 min et Arrêt](../images/main/main_eat_reminder_bar.png)
 
-![The Time to eat alarm screen: +5 min, Silence alarm, Silence and close](../images/main/eat_reminder_alarm.png)
+![L'écran d'alarme Il est temps de manger : +5 min, Arrêter l'alarme, Arrêter et fermer](../images/main/eat_reminder_alarm.png)
 
-Le champ **Gly** est normalement déjà rempli avec la dernière valeur de votre MGC. Si vous n'avez pas de MGC en cours, il sera vide. Quand la valeur est récente, la ligne **Gly** reste repliée. The field follows new readings while the wizard is open, until you change it yourself.
+Le champ **Gly** est normalement déjà rempli avec la dernière valeur de votre MGC. Si vous n'avez pas de MGC en cours, il sera vide. Quand la valeur est récente, la ligne **Gly** reste repliée. Le champ suit les nouvelles mesures tant que l'assistant est ouvert, jusqu'à ce que vous le modifiiez vous-même.
 
-Le bouton de résultat en bas affiche le bolus proposé ; quand vous appuyez dessus, une confirmation est demandée avant toute injection d'insuline. While the confirmation is waiting, the loop gives no SMB, so the bolus you confirm is still right. If an SMB is being delivered at that moment, **OK** waits until it has finished.
+Le bouton de résultat en bas affiche le bolus proposé ; quand vous appuyez dessus, une confirmation est demandée avant toute injection d'insuline. Pendant que la confirmation est en attente, la boucle ne donne pas de SMB, donc le bolus que vous confirmez reste correct. Si un SMB est en cours d'injection à ce moment-là, **OK** attend qu'il soit terminé.
 
 Bon à savoir :
 
 * Si le bolus calculé est plus élevé que votre **[Bolus maximum](#Preferences-maximum-bolus)**, il est réduit au bolus maximum, et la confirmation affiche l'avertissement « Contrainte de Bolus appliquée ». Un [Assistant Rapide](../DailyLifeWithAaps/QuickWizards.md) est refusé à la place.
-* When the bolus is only recorded (for example while the pump is disconnected), the "**Bolus will be recorded only (not delivered by pump)**" warning stays at the top of the dialog, also when you scroll.
+* Quand le bolus est seulement enregistré (par exemple pendant que la pompe est déconnectée), l'avertissement « **Les bolus seront seulement enregistrés (pas délivrés par la pompe)** » reste en haut de la fenêtre, même quand vous faites défiler.
 * Un bolus que vous donnez vous-même est prioritaire sur un [SMB](#Open-APS-features-super-micro-bolus-smb) qui attend d'être injecté : le SMB est annulé et la boucle refait le calcul. Si un SMB est en cours d'injection à ce moment, votre bolus est refusé avec le message « Un SMB est actuellement en cours d'injection. Réessayez quand il sera terminé. » Aucune insuline n'est injectée, et les glucides saisis avec ce bolus ne sont pas enregistrés : attendez un moment et saisissez-les à nouveau.
 
 (AapsScreens-wrong-cob-detection)=

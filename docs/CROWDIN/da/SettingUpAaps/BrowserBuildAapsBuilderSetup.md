@@ -57,9 +57,9 @@ Du har allerede dit repository: luk GitHub-fanen, og fortsæt med denne side. Hv
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Opdatering af din kopi (eksisterende AAPS Builder-repository)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Din secret `KEYSTORE_SET` forbliver, som den er.
+Byggetrinnene bliver opdateret for dig: ved hvert build kører dit repository den version, som AAPS-udviklerne har udgivet i nightscout/aaps-builder, og intet i dit repository ændres. Du skal kun udskifte din workflow-fil, når [Opdateringer og ændringer i dokumentationen](../Maintenance/DocumentationUpdate.md) meddeler det (f.eks. for en ny build-variant), eller én gang, hvis dit repository blev lavet med en tidligere version af denne side eller ud fra den gamle skabelon. Din secret `KEYSTORE_SET` forbliver, som den er.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Åbn det nyeste workflow</a>
 

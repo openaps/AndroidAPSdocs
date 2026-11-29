@@ -28,13 +28,13 @@
 
 **Language**
 
-- By default **AAPS** follows the language of the phone (recommended).
+- Pagal numatytuosius nustatymus **AAPS** naudoja telefono kalbą (rekomenduojama).
 
-- If you want **AAPS** in another language than the phone, choose it here. On Android 13 and newer, **AAPS** registers it as its own app language in Android, so all its screens, the main screen, the widgets and the way numbers are written follow it.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Jei norite, kad **AAPS** būtų kita kalba nei telefonas, pasirinkite ją čia. Android 13 ir naujesnėse versijose **AAPS** užregistruoja ją Android sistemoje kaip savo programėlės kalbą, todėl visi jos ekranai, pagrindinis ekranas, valdikliai ir skaičių rašymo būdas atitinka šią kalbą.
+- Šis nustatymas visada vadinasi **Language** (angliškai), o kiekviena kalba nurodyta savo pačios pavadinimu (pavyzdžiui, *Deutsch*, *Français* arba *Polski*). Taip savo kalbą vėl rasite net tada, kai **AAPS** nustatyta kalba, kurios nemokate skaityti.
 
 - Pakeitus kalbą, **AAPS** tekstai iš karto rodomi nauja kalba. Jei kai kurie tekstai vis dar rodomi sena kalba, paleiskite **AAPS** iš naujo.
-- On Android 12 this setting is not shown: **AAPS** always uses the language of the phone.
+- Android 12 šis nustatymas nerodomas: **AAPS** visada naudoja telefono kalbą.
 - Nustatymas paslėptas [paprastajame režime](#preferences-simple-mode).
 
 (preferences-simple-mode)= **Paprastasis režimas**
@@ -83,20 +83,20 @@ Nustatymas paslėptas [paprastajame režime](#preferences-simple-mode).
 Pasirinkite šviesią temą, tamsią temą arba telefono sistemos nustatymą.
 
 (Preferences-protection)=
-## Protection
+## Apsauga
 
 ![Nustatymai > Apsauga](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Kad ir kokią apsaugą pasirinktumėte (pasirinktinį slaptažodį, PIN ar biometriką), užklausos lange galima įvesti ir jūsų **pagrindinį slaptažodį**. Jei pamiršote pasirinktinį slaptažodį ar PIN, vietoj jo įveskite pagrindinį slaptažodį.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Pasirinktinis slaptažodis ar PIN, kurio niekada neįvedėte, reiškia, kad apsaugos nėra: **AAPS** jo neprašo.
 
 (Preferences-master-password)=
 ### Master password
 
 Būtinas norint [eksportuoti nustatymus](../Maintenance/ExportImportSettings.md), nes nuo 2.7 versijos jie yra užšifruoti.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Jei pamiršote pagrindinį slaptažodį, žr. [Kaip iš naujo nustatyti pagrindinį slaptažodį?](#FAQ-reset-master-password)
 
 **Biometrinė apsauga gali neveikti OnePlus telefonuose. Tai žinoma OnePlus problema kai kuriuose telefonuose.**
 
@@ -115,9 +115,9 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 
 ### Application protection
 
-Jei programa apsaugota, norėdami atidaryti **AAPS**, turite įvesti slaptažodį arba naudoti telefono biometrinę autentifikaciją; tą patį reikės padaryti grįžus į ją praėjus [laikui iki pakartotinio užrakinimo](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Jei programa apsaugota, norėdami atidaryti **AAPS**, turite įvesti slaptažodį arba naudoti telefono biometrinę autentifikaciją; tą patį reikės padaryti grįžus į ją praėjus [laikui iki pakartotinio užrakinimo](#Preferences-password-and-pin-retention). Kol to nepadarysite, ekranas lieka uždengtas: už užklausos lango jūsų KG, AIO ir grafikų matyti negalima.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Jei atšauksite užklausą arba autentifikacija nepavyks, **AAPS** parodys *Autorizacija nepavyko* ir uždarys savo ekraną. Jei programa anksčiau buvo sėkmingai atidaryta, ji toliau veikia fone.
 
 ### Bolus protection
 
@@ -349,7 +349,7 @@ Laikas, po kurio bet koks maistas laikomas įsisavintu; likę angliavandeniai at
 
 Jei reikia, įjunkite BT Watchdog (pvz., Dana pompoms). Jei prisijungti prie pompos nepavyksta, jis vienai sekundei išjungia Bluetooth. Tai gali padėti kai kuriuose telefonuose, kuriuose užstringa Bluetooth dalis.
 
-## Pump settings
+## Pompos nustatymai
 
 Parinktys čia skiriasi priklausomai nuo to, kurią pompos tvarkyklę pasirinkote skiltyje [Konfigūracija > Pompa](#Config-Builder-pump). Susiekite ir nustatykite pompą pagal [jūsų pompos instrukcijas](../Getting-Started/CompatiblePumps.md).
 
@@ -418,7 +418,7 @@ Jungiklio „**Leisti valdyti iš kliento**“ šiuose nustatymuose nebėra: jis
 - To delete all SSIDs enter a blank space in the field.
 
 (Preferences-advanced-settings-nsclient)=
-### Advanced settings (NSClientV3)
+### Papildomi nustatymai (NSClientV3)
 
 ![NSClient papildomi nustatymai](../images/preferences/settings_nsclient_advanced.png)
 
@@ -477,9 +477,9 @@ Pasirinkite, kurią vietos nustatymo paslaugą naudoti:
 
 Nustatymai turėtų būti aiškūs be paaiškinimų.
 
-**Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
+**Nepaisyti netrukdymo režimo** (pagal numatytuosius nustatymus įjungta): **AAPS** signalai skamba net tada, kai telefonas nutildytas arba įjungtas netrukdymo režimas. Išjunkite, jei **AAPS** turi paisyti šių režimų: tada signalai neskamba, o netrukdymo režimu jie tik vibruoja – telefone ir laikrodyje. Ciklo pasiūlymai, gauti netrukdymo režimu, rodomi be garso.
 
-Kai skamba signalas, signalo ekrane galima pasirinkti **Nutildyti 5 min**, **Nutildyti** (ekranas lieka atidarytas, kad galėtumėte perskaityti pranešimą) ir **Nutildyti ir uždaryti**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
+Kai skamba signalas, signalo ekrane galima pasirinkti **Nutildyti 5 min**, **Nutildyti** (ekranas lieka atidarytas, kad galėtumėte perskaityti pranešimą) ir **Nutildyti ir uždaryti**. Nubraukus signalo pranešimą pranešimų skydelyje, signalas nutildomas. Kai vėliau atidarote **AAPS**, signalas, į kurį nereagavote, parodomas dar kartą.
 
 (preferences-alarm-sound-volume-vibration)=
 ### Signalo garsas, garsumas ir vibracija
@@ -487,7 +487,7 @@ Kai skamba signalas, signalo ekrane galima pasirinkti **Nutildyti 5 min**, **Nut
 - **Garsas**: **AAPS** signalų garsai yra įdiegti programėlėje, jų pakeisti negalima.
 - **Garsumas**: **AAPS** neturi savo garsumo nustatymo. Kai įjungta **Nepaisyti netrukdymo režimo**, signalai skamba telefono žadintuvo garsumu. Kai išjungta, jie skamba pranešimų garsumu.
 - **Palaipsniui didinti pranešimų garsumą** (pagal numatytuosius nustatymus įjungta): signalas pradeda skambėti tyliai ir palaipsniui garsėja. Išjunkite, jei norite, kad signalas iš karto skambėtų visu garsumu.
-- **Vibracija**: telefono nustatymuose eikite į **Apps** (programos) > **AAPS** > **Notifications** (pranešimai). Ten po pirmojo signalo atsiranda sąrašas **AAPS įspėjimai**. Bakstelėkite signalą ir įjunkite arba išjunkite jo **Vibration** (vibracija). Šiuos signalus palikite įjungtus.
+- **Vibracija**: telefono nustatymuose eikite į **Programos** (Apps) > **AAPS** > **Pranešimai** (Notifications). Ten po pirmojo signalo atsiranda sąrašas **AAPS įspėjimai**. Bakstelėkite signalą ir įjunkite arba išjunkite jo **Vibration** (vibracija). Šiuos signalus palikite įjungtus.
 
 ![AAPS įspėjimai telefono pranešimų nustatymuose](../images/preferences/settings_alarm_channels.png) ![Vieno AAPS signalo vibracijos nustatymas](../images/preferences/settings_alarm_channel.png)
 

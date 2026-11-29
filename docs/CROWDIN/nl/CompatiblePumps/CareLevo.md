@@ -121,7 +121,7 @@ Druk op **Patch weggooien** op het pompscherm en bevestig. De insulinetoediening
 
 Als een kritiek alarm de patch heeft gestopt, biedt het alarm in plaats daarvan **Patch deactiveren** aan. Als je daarop drukt, wordt de patch op dezelfde manier weggegooid.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Als de patch niet bereikbaar is, kun je hem toch verwijderen. **AAPS** verwijdert hem en telt zijn tijdelijke basaalstand en verlengde bolus niet meer mee, maar de patch zelf heeft geen opdracht gekregen om te stoppen. **AAPS** waarschuwt je: *De patch was onbereikbaar. Deze is uit AAPS verwijderd, maar niet gestopt en kan nog steeds insuline toedienen. Verwijder de patch van het lichaam.* Haal de patch meteen van je lichaam.
 
 (carelevo-alarms-and-notifications)=
 

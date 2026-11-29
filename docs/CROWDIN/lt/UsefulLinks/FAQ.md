@@ -4,7 +4,7 @@ Kaip pridėti klausimų į DUK: vadovaukitės šiomis [instrukcijomis](../Suppor
 
 ## Bendra informacija
 
-### Can I just download the AAPS installation file?
+### Ar galiu tiesiog atsisiųsti AAPS diegimo failą?
 
 Ne. AAPS neturi atsisiunčiamo apk failo. Ją turite [susikurti](../SettingUpAaps/BuildingAaps.md) patys. Štai priežastis, kodėl:
 
@@ -74,13 +74,13 @@ Su savimi turite turėti tas pačias pagalbos priemones kaip ir kiekvienas 1 tip
   * dabartinis AAPS ir kitų jūsų naudojamų programėlių (pvz., xDrip, Juggluco, BYODA) [apk](../SettingUpAaps/BuildingAaps.md),
   * jūsų raktų saugyklos failas (sukurtas kuriant apk) ir jo slaptažodis,
   * naujausi AAPS ir kitų programėlių nustatymų eksporto failai,
-  * jūsų **AAPS** pagrindinis slaptažodis: be jo negalėsite importuoti nustatymų failo. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * jūsų **AAPS** pagrindinis slaptažodis: be jo negalėsite importuoti nustatymų failo. Jei jį pamiršote, žr. [Kaip iš naujo nustatyti pagrindinį slaptažodį?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
-#### How to organize my backups?
+#### Kaip tvarkyti atsargines kopijas?
 
-Eksportuokite nustatymus labai reguliariai: po kiekvieno Pod ar rezervuaro keitimo, pakeitę profilį, atlikę mokymo etapą, pakeitę pompą… Net jei niekas nesikeičia, eksportuokite kartą per mėnesį. Keep several old export files.
+Eksportuokite nustatymus labai reguliariai: po kiekvieno Pod ar rezervuaro keitimo, pakeitę profilį, atlikę mokymo etapą, pakeitę pompą… Net jei niekas nesikeičia, eksportuokite kartą per mėnesį. Saugokite kelis senesnius eksportuotus failus.
 
 **AAPS** gali tai padaryti už jus: ji gali automatiškai eksportuoti nustatymus (pvz., [automatizacija](#ExportImportSettings-Automating-Settings-Export) po kiekvieno Pod keitimo) ir išsaugoti eksporto failą tiesiai debesies aplanke (Google Drive). Žr. [Atsarginių kopijų kūrimas ir atkūrimas](../Maintenance/ExportImportSettings.md).
 
@@ -219,7 +219,7 @@ Kai kurie žmonės pastebėjo problemų su vietiniu transliavimu (AAPS negauna K
 
 Jei naktį norite kitokių nustatymų (pvz., aukštesnio tikslo), gera pradžia – [scenarijaus](#scenes) ruošinys *Miegas*.
 
-#### Traveling
+#### Kelionės
 
 ##### How to deal with time zone changes?
 
@@ -235,19 +235,19 @@ Jei norite pasidalyti informacija apie AAPS ir DIY ciklą su gydytojais, galite 
 
 ##### Reporting
 
-You can either show your Nightscout reports (https://YOUR-NS-SITE.com/report) or check [Nightscout Reporter](https://nightscout-reporter.zreptil.de/).
+Galite parodyti savo Nightscout ataskaitas (https://YOUR-NS-SITE.com/report) arba naudoti [Nightscout Reporter](https://nightscout-reporter.zreptil.de/).
 
-## Frequent questions on Discord and their answers...
+## Dažnai Discord užduodami klausimai ir atsakymai...
 
-### My problem is not listed here.
+### Mano problemos čia nėra.
 
-Žr. puslapį [Kur gauti pagalbos?](../GettingHelp/WhereCanIGetHelp.md) If you found the solution yourself, **remind us to add it to this list!**
+Žr. puslapį [Kur gauti pagalbos?](../GettingHelp/WhereCanIGetHelp.md) Jei sprendimą radote patys, **priminkite mums papildyti šį sąrašą!**
 
-### Building and installing
+### Kūrimas ir diegimas
 
 (FAQ-build-errors)=
 
-#### I have problems, errors building the app.
+#### Kyla problemų ir klaidų kuriant programėlę.
 
 Peržiūrėkite trikčių šalinimo puslapį pagal tai, kaip kuriate **AAPS** (žr. [AAPS kūrimas](../SettingUpAaps/BuildingAaps.md)):
 
@@ -256,7 +256,7 @@ Peržiūrėkite trikčių šalinimo puslapį pagal tai, kaip kuriate **AAPS** (�
 
 (FAQ-build-error-file-name-too-long)=
 
-#### Build error: file name too long
+#### Kūrimo klaida: per ilgas failo pavadinimas
 
 Ši klaida gali atsirasti kuriant su Android Studio: kūrimas sustoja su klaida, kad failo pavadinimas per ilgas. Galimi sprendimai: Perkelkite šaltinio failus į aplanką, kuris yra arčiau disko šakninio aplanko (pvz., "C:\src\AndroidAPS").
 
@@ -272,7 +272,7 @@ Dev versija skirta testuoti, o ne tikram ciklo naudojimui: prieš tęsdami persk
 
 Kaip įjungti inžinerinį režimą:
 
-1. Įdėkite failą, pavadintą `engineering_mode`, į AAPS aplanko poaplankį `extra` (tai aplankas, kurį pasirinkote sąrankos vedlyje, dažniausiai `AAPS/extra`). Any file will do as long as it is properly named.
+1. Įdėkite failą, pavadintą `engineering_mode`, į AAPS aplanko poaplankį `extra` (tai aplankas, kurį pasirinkote sąrankos vedlyje, dažniausiai `AAPS/extra`). Tiks bet kuris failas, jei jis tinkamai pavadintas.
 2. Paleiskite **AAPS** iš naujo, kad ji rastų failą.
 
 Patarimas: padarykite esamo žurnalo failo kopiją ir pervadinkite ją į "engineering_mode" (pastaba: be failo plėtinio!).
@@ -281,7 +281,7 @@ Patarimas: padarykite esamo žurnalo failo kopiją ir pervadinkite ją į "engin
 
 #### Įstrigau ties mokymo etapu ir man reikia pagalbos.
 
-Pirmiausia perskaitykite [Mokymo etapų atlikimas](../SettingUpAaps/CompletingTheObjectives.md). Jei vis tiek nepavyksta, padarykite klausimo ir atsakymų ekrano kopiją ir paskelbkite ją AAPS kanale Discord. Don't forget to tell which options you choose (or not) and why. You'll get hints and help but you'll need to find the answers.
+Pirmiausia perskaitykite [Mokymo etapų atlikimas](../SettingUpAaps/CompletingTheObjectives.md). Jei vis tiek nepavyksta, padarykite klausimo ir atsakymų ekrano kopiją ir paskelbkite ją AAPS kanale Discord. Nepamirškite nurodyti, kurias parinktis pasirinkote arba nepasirinkote ir kodėl. Gausite patarimų ir pagalbos, tačiau atsakymus turėsite rasti patys.
 
 ### Nustatymai, slaptažodžiai ir atsarginės kopijos
 
@@ -294,7 +294,7 @@ Jei pamiršote pagrindinį slaptažodį, galite jį pakeisti į pompos serijos n
 1. Sukurkite tuščią failą, pavadintą `PasswordReset` (be plėtinio), AAPS aplanko poaplankyje `extra` (dažniausiai `AAPS/extra`).
 2. Paleiskite **AAPS** iš naujo. Pompa turi būti prijungta: **AAPS** rodo "Laukiama pompos…" ir per 30 sekundžių turi nuskaityti pompos serijos numerį.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  Norėdami paleisti iš naujo, uždarykite **AAPS** per **meniu** (☰) > **Išeiti**, tada vėl jį atidarykite. **AAPS** ieško failo tik tada, kai paleidžiama visiškai iš naujo. Neužtenka išjungti ekrano ar nubraukti programėlės, nes **AAPS** toliau veikia fone. Jei "Laukiama pompos…" nepasirodo, **AAPS** Android lange **Programos informacija** (App info) naudokite **Priverstinai sustabdyti** (Force stop) arba paleiskite telefoną iš naujo. Taip pat galite dar kartą įdiegti dabartinį **AAPS** apk ant įdiegtos programėlės: nustatymai išliks.
 
 3. **AAPS** rodo "Slaptažodis nustatytas!": jūsų pagrindinis slaptažodis dabar yra **pompos serijos numeris**. Failas `PasswordReset` ištrinamas automatiškai.
 
@@ -310,7 +310,7 @@ Taip iš naujo nustatomas tik pagrindinis slaptažodis. Nustatymų, programėlė
 
 (FAQ-where-are-settings-files)=
 
-#### Where can I find settings files?
+#### Kur rasti nustatymų failus?
 
 Nustatymų failai saugomi AAPS aplanko, kurį pasirinkote [sąrankos vedlyje](#SetupWizard-StoragePermission), poaplankyje `preferences` (pvz., `/internal storage/AAPS/preferences`). Jei nustatėte debesies aplanką (Google Drive), eksportuoti failai gali būti išsaugoti ir ten. Žr. [Atsarginių kopijų kūrimas ir atkūrimas](../Maintenance/ExportImportSettings.md).
 
@@ -332,11 +332,11 @@ Buvo pridėta naujų mokymo etapų. Turėsite juos atlikti.
 
 Atidarykite **meniu** (☰) ir pasirinkite **Terapijos istorija**. Ilgai palaikykite įrašą, kad jį pažymėtumėte, jei reikia, bakstelėkite daugiau įrašų, tada bakstelėkite **šiukšliadėžės** piktogramą ir patvirtinkite. Žr. [Terapijos istorija](#aaps-screens-treatments).
 
-### Phone and connection problems
+### Telefono ir ryšio problemos
 
 (FAQ-aaps-stops)=
 
-#### AAPS stops everyday around the same time.
+#### AAPS kasdien sustoja maždaug tuo pačiu metu.
 
 * Kai kuriuose telefonuose Google Play Protect gali kiekvieną rytą išjungti **AAPS**. Jei taip nutinka, eikite į Google Play parinktis ir išjunkite **Google Play Protect**.
 * Patikrinkite, ar nėra „valymo“ programėlių (pvz., CCleaner ir pan.), ir jas pašalinkite.
@@ -344,7 +344,7 @@ Atidarykite **meniu** (☰) ir pasirinkite **Terapijos istorija**. Ilgai palaiky
 
 (FAQ-battery-savings)=
 
-#### How to configure battery savings?
+#### Kaip nustatyti baterijos taupymą?
 
 Kai telefono nenaudojate, jis gali sustabdyti **AAPS** ir susijusias programėles (NGJ programėlę, Bluetooth). Tada **AAPS** negali atlikti savo darbo, o Bluetooth ryšys su jutikliu ir pompa (arba RileyLink) gali būti nutrauktas – dėl to atsiranda perspėjimai "Pompa nepasiekiama" ir ryšio klaidos.
 
@@ -375,7 +375,7 @@ Pirmiausia pompos ekrane pabandykite mygtuką **Nustatyti RileyLink iš naujo** 
 
 1. Išjunkite Link įrenginį.
 2. Uždarykite **AAPS** (**meniu** (☰) > **Išeiti**).
-3. Ilgai palaikykite **AAPS** piktogramą, atidarykite Android **App info** (programos informacija), bakstelėkite **Force stop** (priverstinai sustabdyti), tada **Storage** > **Clear cache** (išvalyti talpyklą) (NEVALYKITE saugyklos / duomenų!).
+3. Ilgai palaikykite **AAPS** piktogramą, atidarykite Android langą **Programos informacija** (App info), bakstelėkite **Priverstinai sustabdyti** (Force stop), tada **Saugykla** > **Išvalyti talpyklą** (Storage > Clear cache; NEVALYKITE saugyklos / duomenų!).
 4. Retkarčiais kai kuriuos telefonus šiame žingsnyje reikia perkrauti. Galite pabandyti be perkrovimo.
 5. Įjunkite Link įrenginį.
 6. Paleiskite **AAPS**.
@@ -385,7 +385,7 @@ Pirmiausia pompos ekrane pabandykite mygtuką **Nustatyti RileyLink iš naujo** 
 
 (FAQ-aapsclient)=
 
-#### Configuring and Using the AAPSClient remote app
+#### AAPSClient nuotolinės programėlės nustatymas ir naudojimas
 
 **AAPSClient** – atskira programėlė, kuria prižiūrintis asmuo gali nuotoliniu būdu sekti ir valdyti **AAPS**. Nuo **AAPS** v4, norint valdyti **AAPS** iš AAPSClient, abi programėles reikia vieną kartą susieti. Žr.:
 
@@ -421,7 +421,7 @@ Senesnių versijų geltonas trikampis reiškė nestabilų laiko tarpą tarp KG r
 
 Pod būsena įtraukta į eksportuojamus nustatymus, todėl aktyvų Pod galima perkelti į kitą telefoną: prieš pat perkėlimą eksportuokite nustatymus ir importuokite juos kitame telefone. Tai oficialiai nepalaikoma, ir yra rizika prarasti Pod: jei įmanoma, bandykite tada, kai Pod naudojimo laikas tuoj baigsis.
 
-Read these sections first:
+Pirmiausia perskaitykite šiuos skyrius:
 
 * [Nustatymų eksportavimas ir importavimas](#omnipod-dash-export-import) Omnipod DASH puslapyje ir [Pompos be vamzdelio](#ExportImportSettings-tubeless-pumps): naujame telefone pažymėkite **Taip pat pakeisti pompos nustatymus** ir naudokite failą, eksportuotą tuo metu, kai dėvėjote dabartinį Pod,
 * [Pod pašalinimas](#omnipod-dash-discard-pod) – kad vėliau pašalintumėte Pod iš senojo telefono. Laikykite senąjį telefoną lėktuvo režimu, kol Pod bus pašalintas, kad abu telefonai niekada vienu metu nebendrautų su Pod.

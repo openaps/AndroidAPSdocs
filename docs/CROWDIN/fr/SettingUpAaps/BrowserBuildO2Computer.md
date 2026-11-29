@@ -44,7 +44,7 @@ Exemple sur Mac :
 
 - Ne fermez pas Simple Web Server. Passez à votre navigateur et ouvrez<br/><br/> [http://127.0.0.1:8080/aaps-ci-preparation.html](http://127.0.0.1:8080/aaps-ci-preparation.html)<br/><br/>
 
-- For the subsequent steps, please refer to the video below, starting from 2 minutes 18 seconds.<br/><br/>
+- Pour les étapes suivantes, suivez la vidéo ci-dessous à partir de 2 minutes 18 secondes.<br/><br/>
   <!--crowdin: exclude-->
   <div align="center" style="max-width: 360px; margin: auto; margin-bottom: 2em;">
     <div style="position: relative; width: 100%; aspect-ratio: 9/16;">

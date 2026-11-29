@@ -57,9 +57,9 @@ Masz już swoje repozytorium: zamknij kartę GitHub i kontynuuj na tej stronie. 
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Aktualizacja Twojej kopii (istniejące repozytorium AAPS Builder)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Twój sekret `KEYSTORE_SET` zostaje bez zmian.
+Kroki budowania są aktualizowane za Ciebie: przy każdym budowaniu Twoje repozytorium uruchamia wersję wydaną przez deweloperów AAPS w nightscout/aaps-builder i w Twoim repozytorium nic się nie zmienia. Plik workflow wymieniasz tylko wtedy, gdy ogłosi to strona [Aktualizacje i zmiany w dokumentacji](../Maintenance/DocumentationUpdate.md) (na przykład dla nowego wariantu budowania), albo jednorazowo, jeśli Twoje repozytorium zostało utworzone według wcześniejszej wersji tej strony lub ze starego szablonu. Twój sekret `KEYSTORE_SET` zostaje bez zmian.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 

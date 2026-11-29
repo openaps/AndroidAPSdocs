@@ -90,7 +90,7 @@ Savo duomenis į Open Humans galite perkelti vienu iš trijų būdų:
 
 Kai susikursite paskyrą ir jūsų duomenys pradės keliauti į Open Humans, jei norite, prisijunkite ir prie OpenAPS Data Commons, kad paaukotumėte savo duomenis moksliniams tyrimams.
 
-## Terms of Use
+## Naudojimosi sąlygos
 
 Tai atvirojo kodo įrankis, kuris kopijuos jūsų duomenis į [Open Humans](https://www.openhumans.org). Mes neturime teisės dalytis jūsų duomenimis su trečiosiomis šalimis be jūsų aiškaus leidimo. Projekto ir programėlės gaunami duomenys identifikuojami atsitiktiniu naudotojo ID ir saugiai perduodami tik į Open Humans paskyrą, jei jūs tam leidžiate. Įkėlimą galite sustabdyti ir įkeltus duomenis ištrinti bet kada per [www.openhumans.org](https://www.openhumans.org). Atkreipkite dėmesį, kad kai kurie duomenis gaunantys projektai to gali nepalaikyti.
 

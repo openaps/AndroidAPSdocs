@@ -1,40 +1,40 @@
-# Operation of AAPS via your Wear OS smartwatch
+# Controllo di AAPS con il tuo smartwatch Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
-## AAPS Watchfaces
+## Quadranti di AAPS
 
 ```{warning}
-The classic **AAPS** watchfaces run on Wear OS 5 and older only, and Wear OS 5 already limits them. On **Wear OS 6 and newer** the watch app installs one watchface in Google's Watch Face Format instead: your custom watchface as a picture, or the **Complications watchface**. See [Wear OS watch face changes](#wearos-watchface-changes) for what breaks on each Wear OS version, and [the watchface AAPS installs](#wearos-aaps-v4-watchface) for Wear OS 6.
+I quadranti classici di **AAPS** funzionano solo con Wear OS 5 e precedenti, e Wear OS 5 li limita già. Con **Wear OS 6 e successivi** l'app dell'orologio installa un solo quadrante nel Watch Face Format di Google: il tuo quadrante personalizzato come immagine, oppure il **Watchface con complicazioni**. Vedi [Modifiche ai quadranti di Wear OS](#wearos-watchface-changes) per sapere cosa smette di funzionare in ogni versione di Wear OS, e [il quadrante che AAPS installa](#wearos-aaps-v4-watchface) per Wear OS 6.
 ```
 
-On Wear OS 5 and older, several classic watchfaces are built into the **AAPS** watch app. They show the glucose value with delta, IOB, the active basal rate and a graph of the readings. Two taps work on them:
+Con Wear OS 5 e precedenti, nell'app per l'orologio di **AAPS** sono integrati diversi quadranti classici. Mostrano il valore di glicemia con la variazione, l'IOB, la velocità basale attiva e un grafico delle letture. Funzionano due tocchi:
 
-* Double-tap the glucose value to open the **AAPS** main menu
-* Double-tap the graph to change its time range
+* Tocca due volte il valore di glicemia per aprire il menu principale di **AAPS**
+* Tocca due volte il grafico per cambiare il suo intervallo di tempo
 
-On every Wear OS version, the [complications](#Watchfaces-complications) and the [tiles](#WearOsSmartwatch-wear-os-tiles) described on this page work with any watchface that has room for them.
+Con qualsiasi versione di Wear OS, le [complicazioni](#Watchfaces-complications) e i [tile](#WearOsSmartwatch-wear-os-tiles) descritti in questa pagina funzionano con ogni quadrante che ha spazio per mostrarli.
 
 ## Configurazione
 
 Attiva **Smartwatch** in [**Configurazione** > **Comunicazione**](#Config-Builder-wear).
 
-To bolus or take other actions from the watch, turn on **Wear control**. The bolus wizard options for the watch are set in the same place: see [Settings > Wear](#preferences-wear). While **Wear control** is off, the phone refuses every treatment or mode change sent from the watch, and the watch shows *"Wear control is turned off in the Wear settings on the phone."*
+Per erogare un bolo o fare altre azioni dall'orologio, attiva **Controllo dello smartwatch**. Le opzioni del calcolatore per l'orologio si impostano nello stesso posto: vedi [Impostazioni > Smartwatch](#preferences-wear). Se **Controllo dello smartwatch** è disattivato, il telefono rifiuta ogni trattamento o cambio di modalità inviato dall'orologio, e l'orologio mostra *"Il controllo da smartwatch è disattivato nelle impostazioni Wear sul telefono."*
 
-With **Open plugin** on the **Wear** card you open the Wear screen:
+Con **Apri plugin** sulla scheda **Smartwatch** apri la schermata Wear:
 
-![Wear plugin screen](../images/screens/wear_plugin.png)
+![Schermata del plugin Wear](../images/screens/wear_plugin.png)
 
 La riga in alto mostra il nome dell'orologio connesso, oppure **(Nessuno smartwatch connesso)**. Da questa schermata puoi
 
-* Resend all data. Might be helpful if watch was not connected for some time, and you want to push the information to the watch.
+* Reinvia tutti i dati. Può essere utile se l'orologio non è stato connesso per un po' e vuoi inviargli le informazioni.
 * Apri le impostazioni dell'orologio direttamente dal telefono.
-* Choose which watchface **AAPS** installs on the watch (**Watchface installed on watch**: your custom watchface, or the complications watchface). Questa scheda è mostrata solo mentre è connesso un orologio con **Wear OS 6** o successivo. See [the watchface AAPS installs](#wearos-aaps-v4-watchface).
-* Manage the **Custom Watchface** (the card is shown while a watch is connected): **Load Watchface** sends a custom watchface to the watch, **Infos Watchface** lists the details of the loaded watchface and the fields it contains, **More watchfaces** opens the [exchange site](../ExchangeSiteCustomWatchfaces/index.md) in your browser, and **Export template** saves a template you can edit. A preview of the loaded watchface is shown below the buttons. See [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface).
+* Scegliere quale quadrante installa **AAPS** sull'orologio (**Watchface installata sull'orologio**: il tuo quadrante personalizzato, oppure il quadrante con complicazioni). Questa scheda è mostrata solo mentre è connesso un orologio con **Wear OS 6** o successivo. Vedi [il quadrante che AAPS installa](#wearos-aaps-v4-watchface).
+* Gestire la **Watchface personalizzata** (la scheda è mostrata mentre un orologio è connesso): **Carica watchface** invia un quadrante personalizzato all'orologio, **Informazioni watchface** elenca i dettagli del quadrante caricato e i campi che contiene, **Più quadranti** apre nel browser il [sito di scambio](../ExchangeSiteCustomWatchfaces/index.md) e **Esporta template** salva un template che puoi modificare. Sotto i pulsanti è mostrata un'anteprima del quadrante caricato. Vedi [Passare a un quadrante di AAPS](#WearOS_changing-to-AAPS-watchface).
 
-Ensure notifications from AAPS are not blocked on the watch. Confirmation of an action (e.g. bolus, tempt target) comes via a notification which you will need to swipe and tick.
+Assicurati che le notifiche di AAPS non siano bloccate sull'orologio. La conferma di un'azione (per esempio un bolo o un target temporaneo) arriva con una notifica che devi far scorrere e spuntare.
 
-## Accessing main menu of AAPS
+## Accedere al menu principale di AAPS
 
 ![Menu principale di AAPS sull'orologio](../images/wearos/main_menu.png)
 
@@ -43,59 +43,59 @@ Per aprire il menu principale di **AAPS**, usa uno di questi modi:
 * apri **AAPS** dall'elenco delle app dell'orologio
 * tocca una complicazione di **AAPS** che apre il menu, vedi [Impostazioni delle complicazioni](#WearOsSmartwatch-complication-settings)
 * tocca il tile **Grafico BG** con **Azione al tocco** impostata su **Menu principale**, vedi [Impostazioni dei tile](#WearOsSmartwatch-wear-os-tiles)
-* on a classic **AAPS** watchface, double-tap the glucose value
+* su un quadrante classico di **AAPS**, tocca due volte il valore di glicemia
 
 (WearOsSmartwatch-loop-status)=
 
 ## Schermata Stato loop
 
-The **Loop Status** screen gives a summary of what the loop is doing, without taking out your phone. Aprila dal menu principale di AAPS (**Stato loop**, oppure **Stato → Loop**), oppure toccando la complicazione **Glicemia**. Il menu **Stato** ha anche una pagina **Micro** e una pagina **TDD** con le dosi totali giornaliere.
+La schermata **Stato loop** riassume cosa sta facendo il loop, senza dover prendere il telefono. Aprila dal menu principale di AAPS (**Stato loop**, oppure **Stato → Loop**), oppure toccando la complicazione **Glicemia**. Il menu **Stato** ha anche una pagina **Micro** e una pagina **TDD** con le dosi totali giornaliere.
 
 ![Menu Stato: Micro, Loop e TDD](../images/wearos/status_menu.png)
 
 ![Schermata Stato loop](../images/wearos/loop_status.png)
 
-La schermata è un elenco di schede. Scroll down to see them all:
+La schermata è un elenco di schede. Scorri in basso per vederle tutte:
 
-* **Running mode** — the current mode (closed loop, open loop, LGS, suspended, disconnected…) and, for a temporary mode, how long it still runs.
-* **Loop result** — when the loop last ran, and the temporary basal or SMB it requested.
-* **Scene** — only while a [scene](#scenes-from-watch) is active: its name, the time left (or **Until ended** for a scene without end time) and the **Follow-up** scene that starts when it ends.
-* **Targets** — your target, and the temporary target if one is running.
-* **Profile** — the name of the active profile, with its **Percentage** and **Timeshift** when they are not the default values. A temporary profile switch is highlighted and shows how long it still runs and the profile it **Returns to** when it ends.
-* **Sensitivity** — the same lines as the sensitivity chip on the phone's main screen: the autosens value and the profile, variable and effective ISF.
+* **Modalità esecuzione** — la modalità attuale (loop chiuso, loop aperto, LGS, sospeso, disconnesso…) e, per una modalità temporanea, per quanto tempo ancora resta attiva.
+* **Risultato del loop** — quando il loop è stato eseguito l'ultima volta, e la basale temporanea o l'SMB che ha richiesto.
+* **Scena** — solo mentre è attiva una [scena](#scenes-from-watch): il suo nome, il tempo rimasto (oppure **Fino alla fine** per una scena senza ora di fine) e la scena **Follow-up** che parte quando finisce.
+* **Target** — il tuo target, e il target temporaneo se ce n'è uno attivo.
+* **Profilo** — il nome del profilo attivo, con la sua **Percentuale** e il suo **Timeshift** quando non hanno i valori predefiniti. Un cambio profilo temporaneo è evidenziato e mostra per quanto tempo ancora resta attivo e il profilo a cui **Ritorna a** quando finisce.
+* **Sensibilità** — le stesse righe del chip della sensibilità nella schermata principale del telefono: il valore di Autosens e l'ISF del profilo, variabile ed effettivo.
 
-A small scene icon next to a running mode, a temporary target or a profile switch means it was **set by the active scene**. La stessa icona è mostrata nel selettore della **Modalità esecuzione**.
+Una piccola icona di scena accanto a una modalità di esecuzione, a un target temporaneo o a un cambio profilo significa che è stato **impostato dalla scena attiva**. La stessa icona è mostrata nel selettore della **Modalità esecuzione**.
 
 ![Scheda Profilo con un cambio profilo temporaneo impostato da una scena](../images/wearos/loop_status_profile_scene.png)
 
 (WearOsSmartwatch-bolus-calculator)=
 
-## The bolus calculator on the watch
+## Il calcolatore del bolo sull'orologio
 
-Open **Calculator** from the **AAPS** main menu, from the [Actions tile](#WearOsSmartwatch-wear-os-tiles) or from a complication set to open the wizard. It walks through a few pages, swipe from right to left to go on:
+Apri **Calcolatore** dal menu principale di **AAPS**, dal [tile Azioni](#WearOsSmartwatch-wear-os-tiles) o da una complicazione impostata per aprire il calcolatore. Passa per alcune pagine; scorri da destra a sinistra per andare avanti:
 
-| Carbs                                                           | Richiesta                                                               | Risultato                                                              | Calcolo                                                                            | Conferma                                                               |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| ![Carbs page](../images/wearos/calculator/calculator_carbs.png) | ![Pagina Richiesta](../images/wearos/calculator/calculator_request.png) | ![Pagina Risultato](../images/wearos/calculator/calculator_result.png) | ![Dettagli del calcolo](../images/wearos/calculator/calculator_result_details.png) | ![Pagina Conferma](../images/wearos/calculator/calculator_confirm.png) |
+| CHO                                                                     | Richiesta                                                               | Risultato                                                              | Calcolo                                                                            | Conferma                                                               |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| ![Pagina Carboidrati](../images/wearos/calculator/calculator_carbs.png) | ![Pagina Richiesta](../images/wearos/calculator/calculator_request.png) | ![Pagina Risultato](../images/wearos/calculator/calculator_result.png) | ![Dettagli del calcolo](../images/wearos/calculator/calculator_result_details.png) | ![Pagina Conferma](../images/wearos/calculator/calculator_confirm.png) |
 
-1. **Carbs**: enter the carbs with the **+10**, **+5**, **−** and **+** buttons.
-2. **Request**: the last page before the phone takes over. It shows what you entered: the carbs, and the meal type, carb time and percentage when you use them, see [Optional pages](#WearOsSmartwatch-calculator-optional-pages). Tap the check mark to send it to the phone, which runs the calculation.
-3. **Result**: the bolus **AAPS** proposes, with the carbs under it: the carbs now and the eCarbs later, the carb time and the bell of the eat reminder. Regola la dose con **−** e **+**, vedi sotto. Scroll down for the **Calculation** card: tap it to see every line of the calculation, the same as on the phone.
-4. **Confirm**: swipe to the second page and tap the check mark. Il telefono eroga il bolo e registra i carboidrati.
+1. **Carboidrati**: inserisci i carboidrati con i pulsanti **+10**, **+5**, **−** e **+**.
+2. **Richiesta**: l'ultima pagina prima che subentri il telefono. Mostra quello che hai inserito: i carboidrati e, se li usi, il tipo di pasto, il tempo dei carboidrati e la percentuale, vedi [Pagine opzionali](#WearOsSmartwatch-calculator-optional-pages). Tocca la spunta per inviare la richiesta al telefono, che esegue il calcolo.
+3. **Risultato**: il bolo che **AAPS** propone, con sotto i carboidrati: i carboidrati subito e gli eCarbs più tardi, il tempo dei carboidrati e la campanella del promemoria per mangiare. Regola la dose con **−** e **+**, vedi sotto. Scorri in basso fino alla scheda **Calcolo**: toccala per vedere ogni riga del calcolo, come sul telefono.
+4. **Conferma**: scorri alla seconda pagina e tocca la spunta. Il telefono eroga il bolo e registra i carboidrati.
 
 (WearOsSmartwatch-calculator-optional-pages)=
 
 ### Pagine opzionali
 
-Three watch settings each add a page after **Carbs**. They are off by default. Open the **AAPS** main menu, then **Settings** > **Interface**, and turn on the ones you want; when more than one is on, the pages come in the order **Meal type**, **Carb time**, **Percentage**. The dots at the bottom of the calculator show how many pages it has.
+Tre impostazioni dell'orologio aggiungono ciascuna una pagina dopo **Carboidrati**. Sono disattivate in modo predefinito. Apri il menu principale di **AAPS**, poi **Impostazioni** > **Interfaccia**, e attiva quelle che vuoi; se ne attivi più di una, le pagine seguono questo ordine: **Tipo di pasto**, **Tempo Carbo**, **Percentuale**. I puntini in basso nel calcolatore mostrano quante pagine ha.
 
-| Settings                                                                                           | Tipo di pasto                                                                 | Carb time                                                               | Percentuale                                                                  |
-| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| ![Impostazioni del calcolatore sull'orologio](../images/wearos/calculator/calculator_settings.png) | ![Pagina Tipo di pasto](../images/wearos/calculator/calculator_meal_type.png) | ![Carb time page](../images/wearos/calculator/calculator_carb_time.png) | ![Pagina Percentuale](../images/wearos/calculator/calculator_percentage.png) |
+| Impostazioni                                                                                       | Tipo di pasto                                                                 | Tempo Carbo                                                                 | Percentuale                                                                  |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| ![Impostazioni del calcolatore sull'orologio](../images/wearos/calculator/calculator_settings.png) | ![Pagina Tipo di pasto](../images/wearos/calculator/calculator_meal_type.png) | ![Pagina Tempo Carbo](../images/wearos/calculator/calculator_carb_time.png) | ![Pagina Percentuale](../images/wearos/calculator/calculator_percentage.png) |
 
-* **Calculator Meal Type**: **Bread**, **Cake** or **Pizza**, which splits the carbs of a slow meal into carbs now and eCarbs later, see [Choosing the meal type](#WearOsSmartwatch-wizard-meal-type).
-* **Calculator Carb Time**: the minutes until you eat, with a **Set alarm** bell for the eat reminder, see [Carb time and the eat reminder](#WearOsSmartwatch-wizard-carb-time).
-* **Calculator Percentage**: a percentage of the calculated bolus, for example 70 % when you want a smaller dose. It starts at the **Bolus percentage** of the phone's [Bolus wizard settings](#Preferences-deliver-this-part-of-bolus-wizard-result), 100 % unless you changed it. Vedi anche la nota in [Regolare il bolo nella pagina del risultato](#WearOsSmartwatch-wizard-result).
+* **Calcolatore Tipo Di Pasto**: **Pane**, **Dolce** o **Pizza**, che divide i carboidrati di un pasto lento in carboidrati subito ed eCarbs più tardi, vedi [Scegliere il tipo di pasto](#WearOsSmartwatch-wizard-meal-type).
+* **Calcolatore Tempo Del Pasto**: i minuti che mancano al pasto, con una campanella **Imposta allarme** per il promemoria per mangiare, vedi [Tempo dei carboidrati e promemoria per mangiare](#WearOsSmartwatch-wizard-carb-time).
+* **Calcolatore percentuale**: una percentuale del bolo calcolato, per esempio il 70 % se vuoi una dose più piccola. Parte dalla **Percentuale bolo** delle [impostazioni del Calcolatore](#Preferences-deliver-this-part-of-bolus-wizard-result) del telefono, cioè il 100 % se non l'hai cambiata. Vedi anche la nota in [Regolare il bolo nella pagina del risultato](#WearOsSmartwatch-wizard-result).
 
 (WearOsSmartwatch-wizard-result)=
 
@@ -103,211 +103,211 @@ Three watch settings each add a page after **Carbs**. They are off by default. O
 
 La pagina del risultato mostra il bolo che **AAPS** propone, insieme a un pulsante **−** e a un pulsante **+**. Usali per regolare la dose prima di confermarla, senza tornare al telefono.
 
-| Proposto                                                                        | More                                                                                 | Less                                                                                   |
+| Proposto                                                                        | Di Più                                                                               | Meno                                                                                   |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | ![Il bolo proposto](../images/wearos/calculator/calculator_result_proposed.png) | ![Il bolo aumentato di 0,20 U](../images/wearos/calculator/calculator_result_up.png) | ![Il bolo diminuito di 0,10 U](../images/wearos/calculator/calculator_result_down.png) |
 
-* Each press changes the bolus by **one step of your pump**, so the amounts offered always match what your pump can actually deliver.
-* **Tieni premuto** un pulsante per continuare a cambiare il valore. The longer you hold, the faster it goes.
-* You cannot go below **0 U**, nor above your **max bolus** setting.
+* Ogni pressione cambia il bolo di **un passo del tuo micro**, così le quantità proposte corrispondono sempre a quelle che il micro può davvero erogare.
+* **Tieni premuto** un pulsante per continuare a cambiare il valore. Più a lungo tieni premuto, più va veloce.
+* Non puoi scendere sotto **0 U**, né salire sopra l'impostazione di **bolo massimo**.
 
-Il totale aggiornato è mostrato nella pagina del risultato, così vedi sempre la quantità che stai per confermare. The change is shown after the carbs, for example *(+0.20 U)*, and the button you used turns green for more or red for less.
+Il totale aggiornato è mostrato nella pagina del risultato, così vedi sempre la quantità che stai per confermare. La variazione è mostrata dopo i carboidrati, per esempio *(+0,20 U)*, e il pulsante che hai usato diventa verde per aumentare o rosso per diminuire.
 
-If **AAPS** had to limit the dose, for example because the calculated bolus is above your **max bolus** setting, a warning line in amber below the total says so (for example *"Bolus constraint applied"*). Lo stesso vale per una quantità di carboidrati limitata.
+Se **AAPS** ha dovuto limitare la dose, per esempio perché il bolo calcolato supera l'impostazione di **bolo massimo**, lo dice una riga di avviso color ambra sotto il totale (per esempio *"Bolus constraint applied"*). Lo stesso vale per una quantità di carboidrati limitata.
 
-```{admonition} This is not the same as Calculator Percentage :class: note The **Calculator Percentage** setting lets you enter a *percentage* of the calculated bolus **before** the result page appears. I pulsanti **−** e **+** regolano la *quantità finale* **nella** pagina del risultato. Puoi usare entrambi.
+```{admonition} Non è la stessa cosa di Calcolatore percentuale :class: note L'impostazione **Calcolatore percentuale** ti permette di inserire una *percentuale* del bolo calcolato **prima** che appaia la pagina del risultato. I pulsanti **−** e **+** regolano la *quantità finale* **nella** pagina del risultato. Puoi usare entrambi.
 
     <br />(WearOsSmartwatch-wizard-meal-type)=
     
-    ### Choosing the meal type
+    ### Scegliere il tipo di pasto
     
-    The watch calculator can split the carbs of a slow meal into carbs now and eCarbs later, like the [carbs type](#AapsScreens-carbs-type) of the phone wizard. Turn on **Calculator Meal Type** in the watch's **Settings** > **Interface**. The setting is off by default, and then the **Meal type** page is skipped.
+    Il calcolatore dell'orologio può dividere i carboidrati di un pasto lento in carboidrati subito ed eCarbs più tardi, come il [tipo di carboidrati](#AapsScreens-carbs-type) del calcolatore sul telefono. Attiva **Calcolatore Tipo Di Pasto** in **Impostazioni** > **Interfaccia** dell'orologio. L'impostazione è disattivata in modo predefinito, e in quel caso la pagina **Tipo di pasto** viene saltata.
     
-    * After you enter the carbs, a **Meal type** page shows three icons: **Bread**, **Cake** and **Pizza**. Tap an icon: its name and the carbs it gives show below the icons, for example *65 g* for bread, or *52+22 g* for pizza (52 g now and 22 g of eCarbs later). **Bread** is the default and keeps all the carbs now.
+    * Dopo aver inserito i carboidrati, una pagina **Tipo di pasto** mostra tre icone: **Pane**, **Dolce** e **Pizza**. Tocca un'icona: sotto le icone compaiono il suo nome e i carboidrati che ne risultano, per esempio *65 g* per il pane, oppure *52+22 g* per la pizza (52 g subito e 22 g di eCarbs più tardi). **Pane** è il valore predefinito e tiene tutti i carboidrati subito.
     * Le pagine di richiesta e di conferma mostrano i carboidrati nello stesso modo (*52+22 g*). La pagina del risultato mostra anche quando iniziano gli eCarbs e quanto durano.
-    * The bolus is calculated only for the carbs eaten now. The split uses the same numbers as the phone wizard.
+    * Il bolo è calcolato solo per i carboidrati mangiati subito. La divisione usa gli stessi numeri del calcolatore sul telefono.
     
     (WearOsSmartwatch-wizard-carb-time)=
     
-    ### Carb time and the eat reminder
+    ### Tempo dei carboidrati e promemoria per mangiare
     
-    With **Calculator Carb Time** turned on in the watch's **Settings** > **Interface**, a **Carb time** page follows the carbs: the minutes until you eat, like the [carb time](#aaps-screens-bolus-wizard) of the phone wizard. **Now** is the default. **−** e **+** lo spostano a passi di 5 minuti, fino a un'ora prima o dopo adesso. A time in the past is for carbs you have eaten already.
+    Se **Calcolatore Tempo Del Pasto** è attivo in **Impostazioni** > **Interfaccia** dell'orologio, dopo i carboidrati arriva una pagina **Tempo Carbo**: i minuti che mancano al pasto, come il [tempo dei carboidrati](#aaps-screens-bolus-wizard) del calcolatore sul telefono. **Ora** è il valore predefinito. **−** e **+** lo spostano a passi di 5 minuti, fino a un'ora prima o dopo adesso. Un orario nel passato è per carboidrati che hai già mangiato.
     
-    With a time in the future, a **Set alarm** bell appears under the value. It is on by default, tap it to turn it off. The request and result pages show the carb time, for example *+30 min*, and the bell. The phone records the carbs at that time, moves the eCarbs of the meal type with it, and starts its **time to eat** reminder.
+    Con un orario nel futuro, sotto il valore compare una campanella **Imposta allarme**. È attiva in modo predefinito; toccala per disattivarla. Le pagine di richiesta e di risultato mostrano il tempo dei carboidrati, per esempio *+30 min*, e la campanella. Il telefono registra i carboidrati a quell'ora, sposta con sé gli eCarbs del tipo di pasto e avvia il suo promemoria **È ora di mangiare**.
     
-    | Result | BG graph | Running | Time to eat |
+    | Risultato | Grafico BG | In esecuzione | È ora di mangiare |
     | --- | --- | --- | --- |
-    | ![Result page with a carb time](../images/wearos/calculator/calculator_result_carb_time.png) | ![The reminder in the BG graph](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![The running reminder](../images/wearos/eat_reminder/eat_reminder_running.png) | ![The reminder rings](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
+    | ![Pagina del risultato con un tempo dei carboidrati](../images/wearos/calculator/calculator_result_carb_time.png) | ![Il promemoria nel grafico BG](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![Il promemoria in esecuzione](../images/wearos/eat_reminder/eat_reminder_running.png) | ![Il promemoria suona](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
     
-    The reminder also lives on the watch, so it rings when the phone is out of reach too:
+    Il promemoria vive anche sull'orologio, quindi suona anche quando il telefono non è a portata di mano:
     
-    * The **BG Graph** screen, the **BG Graph** tile and the graph of the **Complications watchface** draw a dashed orange line where the reminder rings, with the minutes left next to it.
-    * While it runs, a silent **Time to eat** notification with **Stop** and **+5 min** sits in the notification stream. It comes back when you swipe it away, until the reminder is over.
-    * When the time has come, the watch vibrates, and again every half minute for five minutes until you answer. The notification offers **Silence** and **+5 min**, and swiping it away silences it too.
+    * La schermata **Grafico BG**, il tile **Grafico BG** e il grafico del **Watchface con complicazioni** disegnano una linea arancione tratteggiata dove suona il promemoria, con accanto i minuti rimasti.
+    * Mentre è attivo, nel flusso delle notifiche c'è una notifica silenziosa **È ora di mangiare** con **Stop** e **+5 min**. Torna a comparire se la fai scorrere via, finché il promemoria non è finito.
+    * Quando arriva il momento, l'orologio vibra, e di nuovo ogni mezzo minuto per cinque minuti finché non rispondi. La notifica offre **Silenzia** e **+5 min**, e anche farla scorrere via la silenzia.
     
     **Stop**, **Silenzia** e **+5 min** fanno la stessa cosa sull'orologio, sul telefono e su un **AAPSClient**, e tutti mostrano lo stesso promemoria.
     
     (Watchfaces-complications)=
     
-    ## Complications
+    ## Complicazioni
     
-    _Complication_ is a term from traditional watchmaking, where it describes addition to the main watchface - as another small window or sub-dial (with date, day of the week, moon phase, etc.). Wear OS 2.0 brings that metaphor to allow custom data providers, like weather, notifications, fitness counters and more - to be added to any watchfaces that support complications.
+    La _complicazione_ è un termine dell'orologeria tradizionale, dove indica un'aggiunta al quadrante principale, come un'altra piccola finestra o un sotto-quadrante (con la data, il giorno della settimana, la fase lunare, ecc.). Wear OS 2.0 introduce questo concetto per permettere fornitori di dati personalizzati, come meteo, notifiche, contatori di attività fisica e altro, da aggiungere a qualsiasi quadrante che supporti le complicazioni.
     
-    AAPS Wear OS app supports complications since build `2.6`, and allow any third party watchface that supports complications to be configured to display AAPS related data (BG with the trend, IOB, COB, etc.).
+    L'app AAPS per Wear OS supporta le complicazioni dalla build `2.6` e permette di configurare qualsiasi quadrante di terze parti che le supporta per mostrare i dati di AAPS (glicemia con la tendenza, IOB, COB, ecc.).
     
-    Complications also serve as **shortcut** to AAPS functions. By tapping them you can open AAPS related menus and dialogs (depending on complication type and configuration).
+    Le complicazioni servono anche come **scorciatoia** per le funzioni di AAPS. Toccandole puoi aprire menu e finestre di AAPS (a seconda del tipo e della configurazione della complicazione).
     
-    ![The Complications watchface, every slot filled with an AAPS complication](../images/wearos/complications_on_watchface.png)
+    ![Il Watchface con complicazioni, con ogni posto occupato da una complicazione di AAPS](../images/wearos/complications_on_watchface.png)
     
-    ### Complication Types
+    ### Tipi di complicazione
     
-    AAPS Wear OS app provides only raw data, according to predefined formats. It is up to third-party watchface to decide where and how to render complications, including its layout, border, color, and font. From many Wear OS complication types available, AAPS uses:
+    L'app AAPS per Wear OS fornisce solo dati grezzi, in formati predefiniti. Spetta al quadrante di terze parti decidere dove e come mostrare le complicazioni: layout, bordo, colore e carattere. Tra i molti tipi di complicazione di Wear OS, AAPS usa:
     
-    * `SHORT TEXT` - Contains two lines of text, 7 characters each, sometimes referred to as value and label. Usually rendered inside a circle or small pill - one below another, or side by side. È una complicazione con pochissimo spazio. AAPS tries to remove unnecessary characters to fit-in: by rounding values, removing leading and trailing zeroes from values, etc.
-    * `LONG TEXT` - Contiene due righe di testo, di circa 20 caratteri ciascuna. Usually rendered inside a rectangle or long pill - one below another. It is used for more details and textual status.
-    * `RANGED VALUE` - Usato per valori in un intervallo predefinito, come una percentuale. It contains icon, label and is usually rendered as circle progress dial.
-    * `LARGE IMAGE` - Custom background image that can be used (when supported by watchface) as background.
-    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - Una piccola icona. In a `SMALL IMAGE` slot AAPS draws it in its own colour; in a `MONOCHROMATIC IMAGE` slot the watchface tints it.
+    * `SHORT TEXT` - Contiene due righe di testo, di 7 caratteri ciascuna, a volte chiamate valore ed etichetta. Di solito sono mostrate dentro un cerchio o una piccola pillola, una sotto l'altra o affiancate. È una complicazione con pochissimo spazio. AAPS cerca di togliere i caratteri superflui per farla stare: arrotonda i valori, toglie gli zeri iniziali e finali, ecc.
+    * `LONG TEXT` - Contiene due righe di testo, di circa 20 caratteri ciascuna. Di solito sono mostrate dentro un rettangolo o una pillola lunga, una sotto l'altra. Si usa per più dettagli e per lo stato in forma di testo.
+    * `RANGED VALUE` - Usato per valori in un intervallo predefinito, come una percentuale. Contiene un'icona e un'etichetta, e di solito è mostrata come un quadrante circolare di avanzamento.
+    * `LARGE IMAGE` - Immagine di sfondo personalizzata che si può usare come sfondo (se il quadrante lo supporta).
+    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - Una piccola icona. In un posto `SMALL IMAGE` AAPS la disegna con i suoi colori; in un posto `MONOCHROMATIC IMAGE` è il quadrante a colorarla.
     
-    ### Complication Setup
+    ### Configurare una complicazione
     
-    To add complication to watchface, configure it by long press and clicking the gear icon below. Depending on how specific watchface configures them - either click on placeholders or enter the watchface setup menu for complications. Le complicazioni di AAPS sono raggruppate sotto la voce di menu AAPS.
+    Per aggiungere una complicazione al quadrante, configuralo con una pressione lunga e tocca l'icona a forma di ingranaggio sotto. A seconda di come il quadrante le configura: tocca i segnaposto oppure entra nel menu di configurazione delle complicazioni del quadrante. Le complicazioni di AAPS sono raggruppate sotto la voce di menu AAPS.
     
-    When configuring complications on watchface, Wear OS will present and filter the list of complications that can be fit into selected complication place on watchface. If specific complications cannot be found on the list, it is probably due to its type that cannot be used for the given place.
+    Quando configuri le complicazioni sul quadrante, Wear OS mostra e filtra l'elenco delle complicazioni che stanno nel posto scelto sul quadrante. Se non trovi una complicazione nell'elenco, probabilmente il suo tipo non può essere usato in quel posto.
     
     ### Complicazioni fornite da AAPS
     
-    AAPS fornisce le complicazioni qui sotto. "Opens" is what a tap does with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings).
+    AAPS fornisce le complicazioni qui sotto. "Apre" è ciò che fa un tocco con **Azione al tocco della complicazione** lasciata su **Default**, vedi [Impostazioni delle complicazioni](#WearOsSmartwatch-complication-settings).
     
-    **Glucose**
+    **Glicemia**
     
-    * **Blood Glucose** (`SHORT TEXT`, opens _Loop Status_): the glucose value with the trend arrow on the first line, the age of the reading and the delta on the second.
-    * **Blood Glucose (large)** (`SHORT TEXT`, opens _BG Graph_): the glucose value alone on the first line, so the watchface can draw it big. L'età e la freccia di tendenza sono nella seconda riga.
-    * **BG Graph** (`SMALL IMAGE` / `LARGE IMAGE`, opens _BG Graph_): the BG graph as a picture, for watchfaces with an image slot. This is the graph on the **Complications watchface**.
-    * **Full Status** (`LONG TEXT`, opens _Menu_): most of the data in one line: the glucose value with the trend arrow, the delta and the age of the reading, then carbs on board, insulin on board and the basal rate.
-    * **Full Status (flipped)** (`LONG TEXT`, opens _Menu_): the same, with the two lines swapped, for watchfaces that show only one of the two lines of a `LONG TEXT` slot.
+    * **Glicemia** (`SHORT TEXT`, apre _Stato loop_): il valore di glicemia con la freccia di tendenza nella prima riga, l'età della lettura e la variazione nella seconda.
+    * **Glicemia (grande)** (`SHORT TEXT`, apre _Grafico BG_): il valore di glicemia da solo nella prima riga, così il quadrante può disegnarlo grande. L'età e la freccia di tendenza sono nella seconda riga.
+    * **Grafico BG** (`SMALL IMAGE` / `LARGE IMAGE`, apre _Grafico BG_): il grafico della glicemia come immagine, per i quadranti con un posto per le immagini. È il grafico del **Watchface con complicazioni**.
+    * **Stato Completo** (`LONG TEXT`, apre _Menu_): quasi tutti i dati in una riga: il valore di glicemia con la freccia di tendenza, la variazione e l'età della lettura, poi i CHO attivi, l'insulina attiva e la velocità basale.
+    * **Stato completo (capovolto)** (`LONG TEXT`, apre _Menu_): lo stesso, con le due righe scambiate, per i quadranti che mostrano solo una delle due righe di un posto `LONG TEXT`.
     
-    **Insulin and carbs**
+    **Insulina e carboidrati**
     
-    * **IoB Icon** (`SHORT TEXT`, opens _Bolus_): insulin on board with a syringe icon.
-    * **IoB Detailed** (`SHORT TEXT`, opens _Bolus_): total insulin on board on the first line, the bolus and basal parts on the second.
-    * **CoB Icon** (`SHORT TEXT`, opens _Wizard_): carbs on board with a carbs icon.
-    * **CoB Detailed** (`SHORT TEXT`, opens _Wizard_): the carbs on board now on the first line, the carbs still to come (eCarbs) on the second.
-    * **CoB & IoB** (`SHORT TEXT`, opens _Wizard_): insulin on board on the first line, carbs on board on the second.
+    * **Icona IoB** (`SHORT TEXT`, apre _Bolo_): l'insulina attiva con l'icona di una siringa.
+    * **IoB Dettagliato** (`SHORT TEXT`, apre _Bolo_): l'insulina attiva totale nella prima riga, la parte di bolo e quella di basale nella seconda.
+    * **Icona CoB** (`SHORT TEXT`, apre _Calcolatore_): i CHO attivi con l'icona dei carboidrati.
+    * **CoB dettagliato** (`SHORT TEXT`, apre _Calcolatore_): i CHO attivi adesso nella prima riga, i carboidrati ancora in arrivo (eCarbs) nella seconda.
+    * **CoB & IoB** (`SHORT TEXT`, apre _Calcolatore_): l'insulina attiva nella prima riga, i CHO attivi nella seconda.
     
     **Basale e target**
     
     * **Velocità basale** (`SHORT TEXT`, apre _Menu_): la velocità basale attuale.
     * **BR & IoB** (`SHORT TEXT`, apre _Menu_): l'insulina attiva nella prima riga, la velocità basale nella seconda.
-    * **BR & Target** (`SHORT TEXT`, opens _Temp Target_): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-    * **Target** (`SHORT TEXT`, opens _Temp Target_): the target on the first line and, while a temporary target runs, its time left on the second.
-    * **BR, CoB & IoB** (`SHORT TEXT`, opens _Menu_): the basal rate on the first line, carbs on board and insulin on board on the second.
+    * **BR & Target** (`SHORT TEXT`, apre _Target Temporaneo_): il target nella prima riga, con il tempo rimasto quando è attivo un target temporaneo, e la velocità basale nella seconda.
+    * **Target** (`SHORT TEXT`, apre _Target Temporaneo_): il target nella prima riga e, mentre è attivo un target temporaneo, il tempo rimasto nella seconda.
+    * **BR, CoB & IoB** (`SHORT TEXT`, apre _Menu_): la velocità basale nella prima riga, i CHO attivi e l'insulina attiva nella seconda.
     
-    **Loop and phone**
+    **Loop e telefono**
     
-    * **Running mode** (`SMALL IMAGE` / `ICON`, opens _Running mode picker_): the current loop mode as an icon: closed loop, open loop, low glucose suspend, suspended, disconnected or disabled. A tap opens a picker with the mode changes allowed right now, for example **Suspend loop**, **Disconnect pump**, **Resume loop** or **Reconnect pump**. The same picker is in the **AAPS** main menu under **Running mode**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Status_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Si aggiorna insieme agli altri dati di **AAPS**, di solito ogni 5 minuti con una nuova lettura.
+    * **Modalità esecuzione** (`SMALL IMAGE` / `ICON`, apre _Selettore della modalità esecuzione_): la modalità attuale del loop come icona: loop chiuso, loop aperto, sospensione per glicemia bassa, sospeso, disconnesso o disabilitato. Un tocco apre un selettore con i cambi di modalità consentiti in quel momento, per esempio **Sospendi loop**, **Disconnetti micro**, **Riprendi loop** o **Riconnetti micro**. Lo stesso selettore è nel menu principale di **AAPS**, sotto **Modalità esecuzione**.
+    * **Batteria uploader/telefono** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, apre _Stato_): la batteria del telefono con **AAPS**, come indicatore con un'icona di batteria, come numero, oppure solo come icona. Si aggiorna insieme agli altri dati di **AAPS**, di solito ogni 5 minuti con una nuova lettura.
     
-    The **Running mode** picker, as opened from the complication, the main menu or the Running mode tile:
+    Il selettore della **Modalità esecuzione**, aperto dalla complicazione, dal menu principale o dal tile Modalità esecuzione:
     
-    ![Running mode picker with the modes you can switch to](../images/wearos/running_mode_picker.png)
+    ![Selettore della modalità di esecuzione con le modalità a cui puoi passare](../images/wearos/running_mode_picker.png)
     
     (WearOsSmartwatch-complication-settings)=
     
-    ### Complication related settings
+    ### Impostazioni delle complicazioni
     
-    In the **AAPS** main menu on the watch, open **Settings** > **Complication**:
+    Nel menu principale di **AAPS** sull'orologio, apri **Impostazioni** > **Complicazione**:
     
-    ![Settings > Complication on the watch](../images/wearos/settings_complication.png)
+    ![Impostazioni > Complicazione sull'orologio](../images/wearos/settings_complication.png)
     
-    * **Complication Tap Action** (default `Default`): what a tap on an **AAPS** complication opens, for all complications at once:
-      * _Default_: what the complication itself opens, see the list above
-      * _Menu_: the **AAPS** main menu
-      * _Calculator_: the bolus calculator
-      * _Treatment_: the treatment dialog, insulin and carbs
-      * _eCarbs_: the eCarbs dialog
-      * _Status_: the status menu
-      * _Running mode_: the running mode picker. Needs **Wear control** turned on in the phone's Wear settings, otherwise the main menu opens instead.
-      * _None_: a tap does nothing
-    * **BG graph time range** (default `3 hours`): how many hours the **BG Graph** complication shows, 1, 3 or 6. The BG Graph tile has its own setting.
-    * **Unicode in Complications** (default `On`): the complications use Unicode symbols like `Δ` for the delta, `⁞` as separator and `⎍` for the basal rate. How they look depends on the font of the watchface. Turn this `Off` when a watchface draws them as boxes or blanks.
+    * **Azione al tocco della complicazione** (predefinita `Default`): cosa apre un tocco su una complicazione di **AAPS**, per tutte le complicazioni insieme:
+      * _Default_: ciò che apre la complicazione stessa, vedi l'elenco sopra
+      * _Menu_: il menu principale di **AAPS**
+      * _Calcolatore_: il calcolatore del bolo
+      * _Trattamento_: la finestra del trattamento, insulina e carboidrati
+      * _eCarbs_: la finestra degli eCarbs
+      * _Stato_: il menu Stato
+      * _Modalità esecuzione_: il selettore della modalità di esecuzione. Richiede che **Controllo dello smartwatch** sia attivo nelle impostazioni Smartwatch del telefono, altrimenti si apre il menu principale.
+      * _Nessuno_: un tocco non fa nulla
+    * **Intervallo orario grafico glicemia** (predefinito `3 ore`): quante ore mostra la complicazione **Grafico BG**, 1, 3 o 6. Il tile Grafico BG ha un'impostazione propria.
+    * **Unicode nelle complicazioni** (predefinito `On`): le complicazioni usano simboli Unicode come `Δ` per la variazione, `⁞` come separatore e `⎍` per la velocità basale. Come appaiono dipende dal carattere del quadrante. Mettilo su `Off` quando un quadrante li disegna come riquadri o spazi vuoti.
     
     (WearOsSmartwatch-wear-os-tiles)=
     
-    ## Wear OS Tiles
+    ## Tile di Wear OS
     
-    Tiles are the pages you reach by swiping from the watchface. **AAPS** brings seven of them, each a set of up to four buttons. A tap on a button opens the matching dialog on the watch, or asks you to confirm, and the phone then does the work. A tile is a shortcut, not a status display: it does not hold the state of the phone app.
+    I tile sono le pagine che raggiungi scorrendo dal quadrante. **AAPS** ne offre sette, ciascuno con un massimo di quattro pulsanti. Un tocco su un pulsante apre la finestra corrispondente sull'orologio, oppure ti chiede di confermare, e poi il telefono esegue il lavoro. Un tile è una scorciatoia, non uno schermo di stato: non conserva lo stato dell'app sul telefono.
     
-    Before using the tiles, turn on **Wear control** in [Settings > Wear](#preferences-wear).
+    Prima di usare i tile, attiva **Controllo dello smartwatch** in [Impostazioni > Smartwatch](#preferences-wear).
     
-    ### Adding a tile
+    ### Aggiungere un tile
     
-    There are two ways, depending on your watch and phone:
+    Ci sono due modi, a seconda del tuo orologio e del tuo telefono:
     
-    1. On the watch: swipe from the watchface past the last tile to **Add tile** and pick an **AAPS** tile. On most watches a long-press on a tile also opens the add and remove view.
-    2. On the phone, in the companion app for your watch (**Galaxy Wearable** for Samsung, **Wear OS** for other brands): open **Tiles**, tap **Add** and pick the **AAPS** tiles you want. Puoi cambiare l'ordine dei tile trascinandoli.
+    1. Sull'orologio: scorri dal quadrante oltre l'ultimo tile fino a **Aggiungi tile** e scegli un tile di **AAPS**. Sulla maggior parte degli orologi, anche una pressione lunga su un tile apre la vista per aggiungere e rimuovere.
+    2. Sul telefono, nell'app companion del tuo orologio (**Galaxy Wearable** per Samsung, **Wear OS** per le altre marche): apri **Tile**, tocca **Aggiungi** e scegli i tile di **AAPS** che vuoi. Puoi cambiare l'ordine dei tile trascinandoli.
     
     ![I sette tile di AAPS nell'app companion](../images/wearos/tiles/tiles_list_companion_app.png)
     
     ### Impostazioni dei tile
     
-    I tile **Azioni**, **Target Temporaneo**, **Grafico BG** e **Scena** hanno impostazioni sull'orologio. Apri il menu principale di **AAPS**, poi **Impostazioni** > **Tile**, e scegli il tile. A long-press on the tile also opens its settings, except on Pixel watches. The other three tiles are filled from the phone and have nothing to set on the watch.
+    I tile **Azioni**, **Target Temporaneo**, **Grafico BG** e **Scena** hanno impostazioni sull'orologio. Apri il menu principale di **AAPS**, poi **Impostazioni** > **Tile**, e scegli il tile. Anche una pressione lunga sul tile apre le sue impostazioni, tranne che sugli orologi Pixel. Gli altri tre tile sono riempiti dal telefono e non hanno nulla da impostare sull'orologio.
     
-    | Main menu | Settings | Tiles |
+    | Menu principale | Impostazioni | Tile |
     | --- | --- | --- |
-    | ![AAPS main menu, Settings](../images/wearos/tiles/tile_settings_menu.png) | ![Settings, Tiles](../images/wearos/tiles/tile_settings_settings.png) | ![Tiles, pick the tile](../images/wearos/tiles/tile_settings_tiles.png) |
+    | ![Menu principale di AAPS, Impostazioni](../images/wearos/tiles/tile_settings_menu.png) | ![Impostazioni, Tile](../images/wearos/tiles/tile_settings_settings.png) | ![Tile, scegli il tile](../images/wearos/tiles/tile_settings_tiles.png) |
     
-    The settings of a tile are a list of its four places. Tap a place to pick what it shows, or **None** to leave it empty.
+    Le impostazioni di un tile sono un elenco dei suoi quattro posti. Tocca un posto per scegliere cosa mostra, oppure **Nessuno** per lasciarlo vuoto.
     
-    | Long-press on the tile | Settings of the Temp Target tile |
+    | Pressione lunga sul tile | Impostazioni del tile Target Temporaneo |
     | --- | --- |
-    | ![Long-press on a tile, tap the pencil](../images/wearos/tiles/tile_settings_long_press.png) | ![Temp Target tile settings, one entry per place](../images/wearos/tiles/tile_settings_temp_target.png) |
+    | ![Pressione lunga su un tile, tocca la matita](../images/wearos/tiles/tile_settings_long_press.png) | ![Impostazioni del tile Target Temporaneo, una voce per posto](../images/wearos/tiles/tile_settings_temp_target.png) |
     
-    Every tile has four places. Un tile con più voci mostra le prime quattro.
+    Ogni tile ha quattro posti. Un tile con più voci mostra le prime quattro.
     
-    ### Actions tile
+    ### Tile Azioni
     
-    ![Actions tile](../images/wearos/tiles/tile_actions.png)
+    ![Tile Azioni](../images/wearos/tiles/tile_actions.png)
     
-    Shortcuts to the dialogs of the **AAPS** watch app. Pick up to four of these in the tile settings:
+    Scorciatoie verso le finestre dell'app **AAPS** per l'orologio. Scegli fino a quattro di queste nelle impostazioni del tile:
     
-    * **Calc**: the bolus calculator, with a carbs input, an optional percentage [1] and an optional meal type [2]
-    * **Treat**: insulin and carbs in one go
-    * **Insulin**: a bolus, entered in units
-    * **Carbs**: carbs, also extended carbs. A **negative** amount is accepted, down to your current COB, to correct carbs you entered earlier. Carb removals are shown on the watch's BG graph.
-    * **eCarbs**: extended carbs
-    * **TempT**: a temporary target with a custom target and duration
-    * **Profile switch**: a profile switch with percentage, time shift and duration
+    * **Calc**: il calcolatore del bolo, con l'inserimento dei carboidrati, una percentuale opzionale [1] e un tipo di pasto opzionale [2]
+    * **Tratt**: insulina e carboidrati in un colpo solo
+    * **Insulina**: un bolo, inserito in unità
+    * **CHO**: carboidrati, anche estesi. Si accetta anche una quantità **negativa**, fino ai CHO attivi attuali, per correggere carboidrati inseriti prima. Le rimozioni di carboidrati sono mostrate nel grafico BG dell'orologio.
+    * **CHO estesi**: carboidrati estesi
+    * **TempT**: un target temporaneo con target e durata a scelta
+    * **Cambio profilo**: un cambio profilo con percentuale, spostamento orario e durata
     
-    ![Actions tile settings: one entry per place](../images/wearos/tiles/tile_settings_actions.png)
+    ![Impostazioni del tile Azioni: una voce per posto](../images/wearos/tiles/tile_settings_actions.png)
     
-    The dialogs the buttons open. Swipe from right to left to reach the next page of a dialog, and tap the check mark on the last page to send the request to the phone:
+    Le finestre che i pulsanti aprono. Scorri da destra a sinistra per raggiungere la pagina successiva di una finestra, e tocca la spunta nell'ultima pagina per inviare la richiesta al telefono:
     
-    | Treat | Insulin | Carbs | eCarbs | TempT | Profile switch |
+    | Tratt | Insulina | CHO | CHO estesi | TempT | Cambio profilo |
     | --- | --- | --- | --- | --- | --- |
-    | ![Treatment dialog, insulin page](../images/wearos/dialogs/dialog_treatment.png) | ![Insulin dialog](../images/wearos/dialogs/dialog_insulin.png) | ![Carbs dialog](../images/wearos/dialogs/dialog_carbs.png) | ![eCarbs dialog](../images/wearos/dialogs/dialog_ecarbs.png) | ![Temp Target dialog, duration page](../images/wearos/dialogs/dialog_temp_target.png) | ![Profile switch dialog](../images/wearos/dialogs/dialog_profile_switch.png) |
+    | ![Finestra del trattamento, pagina dell'insulina](../images/wearos/dialogs/dialog_treatment.png) | ![Finestra dell'insulina](../images/wearos/dialogs/dialog_insulin.png) | ![Finestra dei carboidrati](../images/wearos/dialogs/dialog_carbs.png) | ![Finestra degli eCarbs](../images/wearos/dialogs/dialog_ecarbs.png) | ![Finestra del Target Temporaneo, pagina della durata](../images/wearos/dialogs/dialog_temp_target.png) | ![Finestra del cambio profilo](../images/wearos/dialogs/dialog_profile_switch.png) |
     
-    [1] In the watch's **Settings** > **Interface**, turn on **Calculator Percentage** to show the percentage input in the bolus calculator. La percentuale predefinita viene da ["Percentuale bolo"](#Preferences-deliver-this-part-of-bolus-wizard-result) del telefono. The other calculator settings are those of the phone under **Settings** > **Bolus wizard settings**.
+    [1] In **Impostazioni** > **Interfaccia** dell'orologio, attiva **Calcolatore percentuale** per mostrare l'inserimento della percentuale nel calcolatore del bolo. La percentuale predefinita viene da ["Percentuale bolo"](#Preferences-deliver-this-part-of-bolus-wizard-result) del telefono. Le altre impostazioni del calcolatore sono quelle del telefono, in **Impostazioni** > **Impostazioni del Calcolatore**.
     
-    [2] In the watch's **Settings** > **Interface**, turn on **Calculator Meal Type** to show the **Meal type** page, where you pick **Bread**, **Cake** or **Pizza** to split the carbs of a slow meal into carbs now and eCarbs later. Vedi [Scegliere il tipo di pasto](#WearOsSmartwatch-wizard-meal-type).
+    [2] In **Impostazioni** > **Interfaccia** dell'orologio, attiva **Calcolatore Tipo Di Pasto** per mostrare la pagina **Tipo di pasto**, dove scegli **Pane**, **Dolce** o **Pizza** per dividere i carboidrati di un pasto lento in carboidrati subito ed eCarbs più tardi. Vedi [Scegliere il tipo di pasto](#WearOsSmartwatch-wizard-meal-type).
     
-    ### Temp Target tile
+    ### Tile Target Temporaneo
     
-    ![Temp Target tile](../images/wearos/tiles/tile_temp_target.png)
+    ![Tile Target Temporaneo](../images/wearos/tiles/tile_temp_target.png)
     
-    Temporary targets from the phone's presets. Set the duration and the target of each preset on the phone under **Settings** > [Default temp targets](#Preferences-default-temp-targets). Pick up to four of these in the tile settings:
+    Target temporanei dai preset del telefono. Imposta durata e target di ogni preset sul telefono, in **Impostazioni** > [Target temporanei predefiniti](#Preferences-default-temp-targets). Scegli fino a quattro di questi nelle impostazioni del tile:
     
-    * **Activity**: for sport
-    * **Eating**: eating soon, a lower target so there is more insulin on board at the meal
-    * **Hypo**: a higher target during a hypo treatment
-    * **Manual**: a custom target and duration
-    * **Cancel**: stops the running temporary target. The button is shown only while a temporary target is running.
+    * **Attività fisica**: per lo sport
+    * **Pasto**: pasto in arrivo, un target più basso per avere più insulina attiva al momento del pasto
+    * **Ipoglicemia**: un target più alto durante il trattamento di un'ipoglicemia
+    * **Manuale**: un target e una durata a scelta
+    * **Annulla**: ferma il target temporaneo in corso. Il pulsante è mostrato solo mentre è attivo un target temporaneo.
     
-    ### Quick Wizard tile
+    ### Tile Assistente Rapido
     
-    ![Quick Wizard tile](../images/wearos/tiles/tile_quick_wizard.png)
+    ![Tile Assistente Rapido](../images/wearos/tiles/tile_quick_wizard.png)
     
-    The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. Una voce di carboidrati mostra i suoi carboidrati in g, una voce di insulina la sua dose fissa in U. Un tocco esegue la voce dopo una conferma sull'orologio. There is nothing to set on the watch: edit the entries on the phone, and turn on **Show on Watch** under **Device Selection** for each entry you want on the tile. Outside the valid hours of all your entries, the tile shows **No config available**.
+    Le voci dell'[Assistente Rapido](#quickwizards) del telefono che hanno **Mostra sull'orologio** attivo, entro il loro orario di validità. Una voce di carboidrati mostra i suoi carboidrati in g, una voce di insulina la sua dose fissa in U. Un tocco esegue la voce dopo una conferma sull'orologio. Non c'è nulla da impostare sull'orologio: modifica le voci sul telefono e attiva **Mostra sull'orologio** sotto **Selezione dispositivo** per ogni voce che vuoi sul tile. Fuori dall'orario di validità di tutte le tue voci, il tile mostra **Nessuna configurazione disponibile**.
     
     ![Una voce di Assistente Rapido con Mostra sull'orologio attivo, e il tile in cui appare](../images/wearos/quickwizard_watch_phone.png)
     
@@ -315,51 +315,51 @@ If **AAPS** had to limit the dose, for example because the calculated bolus is a
     
     ![Tile Scena](../images/wearos/tiles/tile_scene.png)
     
-    Le [Scene](#scenes-from-watch) del telefono. Each of the four places is set to **Automatic**, **None** or one scene in the tile settings. An **Automatic** place takes the next scene from the phone's list that no other place has claimed. A place set to a scene that no longer exists on the phone shows **Unavailable**.
+    Le [Scene](#scenes-from-watch) del telefono. Nelle impostazioni del tile, ognuno dei quattro posti è impostato su **Automatico**, **Nessuno** o una scena. Un posto **Automatico** prende la scena successiva dall'elenco del telefono che nessun altro posto ha già preso. Un posto impostato su una scena che non esiste più sul telefono mostra **Non disponibile**.
     
-    ![Scene tile settings, four places set to Automatic](../images/wearos/tiles/tile_settings_scene.png)
+    ![Impostazioni del tile Scena, quattro posti impostati su Automatico](../images/wearos/tiles/tile_settings_scene.png)
     
-    ### Running mode tile
+    ### Tile Modalità esecuzione
     
-    ![Running mode tile](../images/wearos/tiles/tile_running_mode.png)
+    ![Tile Modalità esecuzione](../images/wearos/tiles/tile_running_mode.png)
     
-    The [running modes](#aaps-screens-running-mode) you can switch to from the current one, with the same icons as on the phone: closed loop, low glucose suspend, open loop, disable loop, suspend loop and disconnect pump, or resume and reconnect while one of those runs. **Sospendi loop** e **Disconnetti micro** chiedono prima una durata. The phone decides which modes are offered, the watch shows the first four and leaves out **Disable loop** when **Suspend loop** is on the list.
+    Le [modalità di esecuzione](#aaps-screens-running-mode) a cui puoi passare da quella attuale, con le stesse icone del telefono: loop chiuso, sospensione per glicemia bassa, loop aperto, disabilita loop, sospendi loop e disconnetti micro, oppure riprendi e riconnetti mentre una di queste è attiva. **Sospendi loop** e **Disconnetti micro** chiedono prima una durata. Il telefono decide quali modalità sono offerte; l'orologio mostra le prime quattro e omette **Disabilita loop** quando nell'elenco c'è **Sospendi loop**.
     
-    ### User Action tile
+    ### Tile Azione utente
     
-    ![User Action tile](../images/wearos/tiles/tile_user_action.png)
+    ![Tile Azione utente](../images/wearos/tiles/tile_user_action.png)
     
-    One button for each [automation](#automations-automation-triggers) on the phone whose trigger is **User action**. Un tocco ti chiede di confermare, poi il telefono esegue le azioni dell'automazione. The buttons are named after the automations, so give them short names. There is nothing to set on the watch.
+    Un pulsante per ogni [automazione](#automations-automation-triggers) del telefono il cui trigger è **Azione utente**. Un tocco ti chiede di confermare, poi il telefono esegue le azioni dell'automazione. I pulsanti prendono il nome dalle automazioni, quindi dai loro nomi brevi. Non c'è nulla da impostare sull'orologio.
     
-    ### BG Graph tile
+    ### Tile Grafico BG
     
-    ![BG Graph tile](../images/wearos/tiles/tile_bg_graph.png)
+    ![Tile Grafico BG](../images/wearos/tiles/tile_bg_graph.png)
     
-    The glucose value with arrow, delta and age, below it IOB, COB, basal rate and target, and the BG graph with predictions, boluses, carbs and SMBs. Due impostazioni sull'orologio: **Intervallo di tempo** (1, 3 o 6 ore) e **Azione al tocco**, che apre il **Grafico BG** completo, il **Menu principale** o la schermata **Stato loop**.
+    Il valore di glicemia con freccia, variazione ed età; sotto, IOB, COB, velocità basale e target; poi il grafico BG con le previsioni, i boli, i carboidrati e gli SMB. Due impostazioni sull'orologio: **Intervallo di tempo** (1, 3 o 6 ore) e **Azione al tocco**, che apre il **Grafico BG** completo, il **Menu principale** o la schermata **Stato loop**.
     
-    ![The BG Graph screen](../images/wearos/bg_graph.png)
+    ![La schermata Grafico BG](../images/wearos/bg_graph.png)
     
-    ![BG Graph tile settings: Time range and Tap action](../images/wearos/tiles/tile_settings_bg_graph.png)
+    ![Impostazioni del tile Grafico BG: Intervallo di tempo e Azione al tocco](../images/wearos/tiles/tile_settings_bg_graph.png)
     
     ## Always on
     
-    This section and the next apply to the classic **AAPS** watchfaces on Wear OS 5 and older. On Wear OS 6 the **Complications watchface** has an always-on display of its own, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+    Questa sezione e la successiva valgono per i quadranti classici di **AAPS** su Wear OS 5 e precedenti. Su Wear OS 6 il **Watchface con complicazioni** ha un proprio display always-on, vedi [il quadrante che AAPS installa](#wearos-aaps-v4-watchface).
     
-    Una lunga durata della batteria è una sfida per gli smartwatch Android Wear OS. Some smartwatches get as much as 30 hours before recharging. Per risparmiare al massimo la batteria, il display dovrebbe essere spento quando non lo usi. Most watches support the “Always on” display.
+    Una lunga durata della batteria è una sfida per gli smartwatch Android Wear OS. Alcuni smartwatch arrivano fino a 30 ore prima di dover essere ricaricati. Per risparmiare al massimo la batteria, il display dovrebbe essere spento quando non lo usi. La maggior parte degli orologi supporta il display "Always on" (sempre acceso).
     
-    Since AAPS version 3, we can use a “Simplify UI” during always-on-mode. This UI only contains the blood glucose, direction, and time. This UI is power-optimized with less frequent updates, showing less information and lighting up fewer pixels to save power on OLED displays.
+    Dalla versione 3 di AAPS possiamo usare "Semplifica UI" in modalità always-on. Questa interfaccia contiene solo la glicemia, la direzione e l'ora. Questa interfaccia è ottimizzata per il risparmio energetico: si aggiorna meno spesso, mostra meno informazioni e accende meno pixel per risparmiare batteria sui display OLED.
     
-    The simplified UI mode is available for the Digital Style and Custom watchfaces. The simplified UI is optional and is configured through the watch face settings (long press the watch face and click “edit” or the gear icon). Select the configuration “Simplify UI" and set it to “Always On Mode” or “Always On and Charging”.
+    La modalità con interfaccia semplificata è disponibile per i quadranti Digital Style e Personalizzato. L'interfaccia semplificata è opzionale e si configura nelle impostazioni del quadrante (tieni premuto il quadrante e tocca "modifica" o l'icona a forma di ingranaggio). Seleziona la configurazione "Semplifica UI" e impostala su "Modalità Always On" o "Always On e Ricarica".
     
-    ### Night-time mode
+    ### Modalità notturna
     
-    While charging, it would be helpful if the display could stay “always-on” and show your blood glucose during the night. However, the standard watch-faces are too bright and have too much information, and the details are hard to read with sleepy eyes. Therefore, we added an option for the watch-face to simplify the UI only during charging when set in the configuration.
+    Durante la ricarica sarebbe utile che il display restasse "always-on" e mostrasse la tua glicemia durante la notte. Però i quadranti standard sono troppo luminosi e hanno troppe informazioni, e con gli occhi assonnati i dettagli sono difficili da leggere. Per questo abbiamo aggiunto un'opzione che semplifica l'interfaccia del quadrante solo durante la ricarica, se è impostata nella configurazione.
     
-    The simplified UI mode is available for the Digital Style and Custom watchfaces. The simplified UI is optional and is configured through the watch face settings (long press the watch face and click “edit” or the gear icon). Select the configuration “Simplify UI" and set it to “During Charging” or “Always On and Charging”.
+    La modalità con interfaccia semplificata è disponibile per i quadranti Digital Style e Personalizzato. L'interfaccia semplificata è opzionale e si configura nelle impostazioni del quadrante (tieni premuto il quadrante e tocca "modifica" o l'icona a forma di ingranaggio). Seleziona la configurazione "Semplifica UI" e impostala su "Durante la ricarica" o "Always On e Ricarica".
     
-    The Android developer options enable your watch to stay awake during charging. Per rendere disponibili le opzioni sviluppatore, vedi la [documentazione ufficiale](https://developer.android.com/training/wearables/get-started/debugging). Imposta “Rimani attivo durante la ricarica” su “on” nelle opzioni sviluppatore.
+    Le opzioni sviluppatore di Android permettono all'orologio di restare attivo durante la ricarica. Per rendere disponibili le opzioni sviluppatore, vedi la [documentazione ufficiale](https://developer.android.com/training/wearables/get-started/debugging). Imposta “Rimani attivo durante la ricarica” su “on” nelle opzioni sviluppatore.
     
-    Note: not all displays can handle always-on very well. It can cause screen burn-in, especially on the older OLED displays. The watches will generally dim the display to prevent burn-in; please check your owner’s manual, the manufacturing, or the internet for advice.
+    Nota: non tutti i display gestiscono bene la modalità always-on. Può causare il burn-in dello schermo, soprattutto sui vecchi display OLED. In genere gli orologi abbassano la luminosità del display per evitare il burn-in; controlla il manuale del tuo orologio, il sito del produttore o internet per dei consigli.
     
     ![Quadrante da comodino](../images/wearos/Watchface_nightstand.jpg)
     
@@ -371,87 +371,87 @@ If **AAPS** had to limit the dose, for example because the calculated bolus is a
     
     ![Un allarme del telefono sull'orologio](../images/wearos/alarm/phone_alarm_ringing.png)
     
-    L'orologio mostra gli allarmi del telefono, così vedi perché il telefono suona e puoi rispondere dal polso. L'orologio vibra, e di nuovo ogni mezzo minuto per cinque minuti finché non rispondi. A notification shows the title and the text of the alarm, with the same answers as the [time to eat](#WearOsSmartwatch-wizard-carb-time) reminder:
+    L'orologio mostra gli allarmi del telefono, così vedi perché il telefono suona e puoi rispondere dal polso. L'orologio vibra, e di nuovo ogni mezzo minuto per cinque minuti finché non rispondi. Una notifica mostra il titolo e il testo dell'allarme, con le stesse risposte del promemoria [è ora di mangiare](#WearOsSmartwatch-wizard-carb-time):
     
-    * **Silence**, or a swipe: the alarm stops, and the alarm screen on the phone closes.
-    * **Mute 5 min**: the alarm stops and rings again after five minutes, on the phone and on the watch.
+    * **Silenzia**, oppure scorri via la notifica: l'allarme si ferma e la schermata dell'allarme sul telefono si chiude.
+    * **Muto 5 min**: l'allarme si ferma e suona di nuovo dopo cinque minuti, sul telefono e sull'orologio.
     
-    Two kinds of alarm reach the watch:
+    Sull'orologio arrivano due tipi di allarme:
     
-    * The alarm screen of the phone (pump errors, automation alarms, BG alarms): **Silence** and **Mute 5 min**.
+    * La schermata dell'allarme del telefono (errori del micro, allarmi delle automazioni, allarmi della glicemia): **Silenzia** e **Muto 5 min**.
     * Notifiche urgenti con un suono, come *Micro irraggiungibile* o un allarme di Nightscout: solo **Silenzia**. Il telefono ha solo **Ignora** per queste, e tornano da sole finché dura la loro causa.
     
-    The *time to eat* reminder is not sent this way: the watch rings that one by itself.
+    Il promemoria *è ora di mangiare* non viene inviato in questo modo: lo fa suonare l'orologio da solo.
     
-    ## Snooze Alert shortcut
+    ## Scorciatoia Posticipa avviso
     
-    The watch [shows the alarm](#WearOsSmartwatch-phone-alarms) itself; the shortcut is a second way to silence it, with one press. Puoi creare una scorciatoia per posticipare gli avvisi/allarmi di AAPS. Muting the sound via your watch is convenient and faster without reaching for your phone. Nota: devi comunque controllare il messaggio di allarme sul telefono e gestirlo di conseguenza, ma puoi farlo più tardi. When your watch has two buttons, you can assign a key to the `AAPS Snooze Alert` program.
+    L'orologio [mostra l'allarme](#WearOsSmartwatch-phone-alarms) da solo; la scorciatoia è un secondo modo per silenziarlo, con una sola pressione. Puoi creare una scorciatoia per posticipare gli avvisi/allarmi di AAPS. Silenziare il suono dall'orologio è comodo e più rapido, senza dover prendere il telefono. Nota: devi comunque controllare il messaggio di allarme sul telefono e gestirlo di conseguenza, ma puoi farlo più tardi. Se il tuo orologio ha due pulsanti, puoi assegnare un tasto al programma `Posticipa avviso AAPS`.
     
-    To link the button on the Samsung Watch 4 go to `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
+    Per collegare il pulsante sul Samsung Watch 4 vai in `Settings > Advanced Features > Customize Buttons > Double press > Posticipa avviso AAPS`
     
-    On a watchface with complications, an **App shortcut** complication set to **AAPS Snooze Alert** does the same with a tap. The [alternative setup of the Complications watchface](#wearos-complications-watchface-setup) uses its top-right slot for it.
+    Su un quadrante con complicazioni, una complicazione **App shortcut** impostata su **Posticipa avviso AAPS** fa la stessa cosa con un tocco. L'[impostazione alternativa del Watchface con complicazioni](#wearos-complications-watchface-setup) usa per questo il suo posto in alto a destra.
     
-    ### Snooze xDrip
+    ### Posticipare xDrip
     
-    When you use xDrip and have xDrip installed on the watch, the 'AAPS Snooze Alert' shortcut will also Snooze any xDrip alarm. 
+    Se usi xDrip e hai xDrip installato sull'orologio, la scorciatoia 'Posticipa avviso AAPS' posticipa anche qualsiasi allarme di xDrip. 
     
     
-    ## Performance and battery life tips
+    ## Consigli su prestazioni e durata della batteria
     
-    Wear OS watches are very power-constrained devices. The size of the watch case limits the capacity of the included battery. Even with recent advancements both on hardware and software side, Wear OS watches still require daily charging.
+    Gli orologi Wear OS sono dispositivi con pochissima energia a disposizione. Le dimensioni della cassa dell'orologio limitano la capacità della batteria inclusa. Anche con i recenti progressi di hardware e software, gli orologi Wear OS hanno ancora bisogno di essere ricaricati ogni giorno.
     
-    If an experienced battery span is shorter than a day (from dawn to dusk), here are some tips to troubleshoot the issues.
+    Se la durata della batteria che osservi è più corta di un giorno (dall'alba al tramonto), ecco alcuni consigli per risolvere i problemi.
     
-    Main battery-demanding areas are:
+    Le parti che consumano di più la batteria sono:
     
-    * Active display with a backlight on (for LED) or in full intensity mode (for OLED)
-    * Rendering on screen
-    * Radio communication over Bluetooth
+    * Display attivo con la retroilluminazione accesa (LED) o alla massima intensità (OLED)
+    * Disegno sullo schermo
+    * Comunicazione radio via Bluetooth
     
-    Since we cannot compromise on communication (we need up-to-date data) and want to have the most recent data rendered, most of the optimizations can be done in _display time_ area:
+    Non possiamo fare compromessi sulla comunicazione (servono dati aggiornati) e vogliamo mostrare i dati più recenti, quindi la maggior parte delle ottimizzazioni si può fare sul _tempo di accensione del display_:
     
-    * Stock watchfaces are usually better optimized than custom one, downloaded from the store.
-    * It is better to use watchfaces that limit the amount of rendered data in inactive / dimmed mode.
-    * Be aware when mixing other Complications, like third party weather widgets, or other - utilizing data from external sources.
-    * Start with simpler watchfaces. Aggiungi una complicazione alla volta e osserva come influisce sulla durata della batteria.
-    * Use a dark theme on the watchface. On OLED displays fewer lit pixels mean less power and less burn-in.
-    * Check what performs better on your watch: AAPS stock watchfaces or other watchfaces with AAPS Complications.
-    * Observe over a few days, with different activity profiles. Most watches activate the display on glancing, movement and other usage-related triggers.
-    * Check your global system settings that affect performance: notifications, backlight/active display timeout, when GPS is activated.
-    * Check [list of tested phones and watches](#Phones-list-of-tested-phones) and [ask community](../GettingHelp/WhereCanIGetHelp.md) for other users experiences and reported battery lifetime.
-    * **We cannot guarantee that data displayed on watchface or complication is up-to-date**. In the end, it is up to Wear OS to decide when to update a watchface or a complication. Even when the AAPS app requests update, the System may decide to postpone or ignore updates to conserve battery. When in doubt and low on battery on watch - always double-check with main AAPS app on phone.
+    * I quadranti di serie di solito sono ottimizzati meglio di quelli personalizzati scaricati dallo store.
+    * È meglio usare quadranti che limitano la quantità di dati mostrati in modalità inattiva / attenuata.
+    * Fai attenzione se mischi altre complicazioni, come i widget meteo di terze parti o altri che usano dati da fonti esterne.
+    * Parti da quadranti più semplici. Aggiungi una complicazione alla volta e osserva come influisce sulla durata della batteria.
+    * Usa un tema scuro sul quadrante. Sui display OLED meno pixel accesi significano meno consumo e meno burn-in.
+    * Verifica cosa funziona meglio sul tuo orologio: i quadranti di serie di AAPS o altri quadranti con le complicazioni di AAPS.
+    * Osserva per alcuni giorni, con diversi livelli di attività. La maggior parte degli orologi accende il display quando lo guardi, quando lo muovi e con altri comportamenti legati all'uso.
+    * Controlla le impostazioni globali del sistema che influenzano le prestazioni: notifiche, retroilluminazione/timeout del display attivo, quando si attiva il GPS.
+    * Guarda l'[elenco di telefoni e orologi testati](#Phones-list-of-tested-phones) e [chiedi alla community](../GettingHelp/WhereCanIGetHelp.md) le esperienze degli altri utenti e la durata della batteria che hanno riscontrato.
+    * **Non possiamo garantire che i dati mostrati sul quadrante o nella complicazione siano aggiornati**. Alla fine, spetta a Wear OS decidere quando aggiornare un quadrante o una complicazione. Anche quando l'app AAPS richiede un aggiornamento, il sistema può decidere di rimandarlo o ignorarlo per risparmiare batteria. Nel dubbio, e con la batteria dell'orologio scarica, controlla sempre l'app AAPS principale sul telefono.
     
     (Watchfaces-troubleshooting-the-wear-app)=
     
-    ## Troubleshooting the wear app
+    ## Risoluzione problemi dell'app Wear
     
-    If the watch shows no data or old data, first check the connection between the watch and the phone, see [Troubleshooting the AAPS watch - AAPS phone communication](#wear-os-watch-phone-communication). For a watch on Wear OS 5, see also the [general troubleshooting recommendations for Wear OS 5](#wear-os-5-troubleshooting). A complication that does not update has the same causes as a tile or watchface that does not update, so check those first.
+    Se l'orologio non mostra dati o mostra dati vecchi, controlla prima la connessione tra l'orologio e il telefono, vedi [Risoluzione problemi della comunicazione tra orologio AAPS e telefono AAPS](#wear-os-watch-phone-communication). Per un orologio con Wear OS 5, vedi anche le [raccomandazioni generali per la risoluzione dei problemi con Wear OS 5](#wear-os-5-troubleshooting). Una complicazione che non si aggiorna ha le stesse cause di un tile o di un quadrante che non si aggiorna, quindi controlla prima quelli.
     
-    ## Additional AAPS custom watchfaces are also available
+    ## Sono disponibili anche altri quadranti personalizzati di AAPS
     
-    [Here](../ExchangeSiteCustomWatchfaces/index.md) you can download Zip-Files with custom watchfaces made by other users.
+    [Qui](../ExchangeSiteCustomWatchfaces/index.md) puoi scaricare file Zip con quadranti personalizzati creati da altri utenti.
     
-    ## Build your own watchface
+    ## Crea il tuo quadrante
     
-    If you want to build your own watchface, follow the [guide here](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
+    Se vuoi creare un tuo quadrante, segui la [guida qui](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
     
-    Quando hai creato una watchface personalizzata, puoi condividere la tua watchface personalizzata di **AAPS** con gli altri: il file zip si può caricare nella cartella "ExchangeSiteCustomWatchfaces" con una Pull Request su GitHub. During merge of the pull request, the documentation team will extract the CustomWatchface.png file and prefix it with the filename of the Zip-file.
+    Quando hai creato una watchface personalizzata, puoi condividere la tua watchface personalizzata di **AAPS** con gli altri: il file zip si può caricare nella cartella "ExchangeSiteCustomWatchfaces" con una Pull Request su GitHub. Quando la pull request viene unita (merge), il team della documentazione estrae il file CustomWatchface.png e ne fa precedere il nome da quello del file Zip.
     
     (WearOsSmartwatch-complications-watchface-download)=
     
-    ## Make your own version of the Complications watchface
+    ## Crea la tua versione del Watchface con complicazioni
     
-    The **Complications watchface** that **AAPS** installs on Wear OS 6 (see [the watchface AAPS installs](#wearos-aaps-v4-watchface)) is made with Samsung's **Watch Face Studio**. Its project file is free to download, so you can change it to your taste, or use it on a watch with Wear OS 5 or older where **AAPS** does not install it:
+    Il **Watchface con complicazioni** che **AAPS** installa su Wear OS 6 (vedi [il quadrante che AAPS installa](#wearos-aaps-v4-watchface)) è creato con **Watch Face Studio** di Samsung. Il file del progetto si scarica gratis, quindi puoi modificarlo a tuo gusto, oppure usarlo su un orologio con Wear OS 5 o precedente dove **AAPS** non lo installa:
     
-    [Complications watchface (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
+    [Watchface con complicazioni (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
     
-    The zip holds four files:
+    Lo zip contiene quattro file:
     
-    * `AAPS V4_0_2.wfs`: the project. Open it in [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), change what you like, and install it on the watch from there.
-    * `com.watchfacestudio.aapsv4.apk`: the watchface as it is, ready to install with [adb](https://developer.android.com/tools/releases/platform-tools): `adb install com.watchfacestudio.aapsv4.apk` with the watch connected over ADB debugging.
-    * `README.txt`: the two recommended complication setups, the same as on the [Wear OS page](#wearos-complications-watchface-setup).
+    * `AAPS V4_0_2.wfs`: il progetto. Aprilo in [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), cambia quello che vuoi e installalo da lì sull'orologio.
+    * `com.watchfacestudio.aapsv4.apk`: il quadrante così com'è, pronto da installare con [adb](https://developer.android.com/tools/releases/platform-tools): `adb install com.watchfacestudio.aapsv4.apk` con l'orologio connesso tramite debug ADB.
+    * `README.txt`: le due impostazioni consigliate per le complicazioni, le stesse della [pagina Wear OS](#wearos-complications-watchface-setup).
     * `AAPS V4.png`: un'anteprima.
     
-    ```{admonition} This is not a custom watchface
+    ```{admonition} Non è un quadrante personalizzato
     :class: note
-    The zip is not a custom watchface for **Load Watchface** in the **Wear** plugin, and the phone cannot install it. It must be unzipped and installed on the watch with Watch Face Studio or adb, as above.
+    Lo zip non è un quadrante personalizzato da usare con **Carica watchface** nel plugin **Smartwatch**, e il telefono non può installarlo. Va decompresso e installato sull'orologio con Watch Face Studio o con adb, come sopra.

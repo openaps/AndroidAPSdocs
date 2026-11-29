@@ -1,104 +1,104 @@
-# Tweaking the AAPS' Profile
+# Mettere a punto il Profilo di AAPS
 
 ```{admonition} This is NOT a medical advice
 :class: warning
-Please work with your care team for support and advice on your diabetes management.</br>
-Use this guide only once you have [set up your **Profile** correctly](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md), following all **AAPS** objectives.
+Per supporto e consigli sulla gestione del tuo diabete, rivolgiti al tuo team di cura.</br>
+Usa questa guida solo dopo aver [configurato correttamente il tuo **Profilo**](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md) e aver completato tutti gli obiettivi di **AAPS**.
 ```
 
-This guide explains the logic of the OpenAPS algorithm results with a given __Profile__, and provides information about which values in **AAPS** may be adjusted when certain situations or patterns are observed. The suggestions about basal testing below may diverge from what your care team advises.
+Questa guida spiega la logica dei risultati dell'algoritmo OpenAPS con un dato __Profilo__. Indica anche quali valori di **AAPS** si possono modificare quando si osservano certe situazioni o andamenti. I suggerimenti qui sotto sul test della basale possono essere diversi da quelli del tuo team di cura.
 
-Using **closed loop** may make basal testing easier and may significantly reduce the hypo risk if your __Profile__ basal is too strong.
+Usare il **closed loop** può rendere più facile il test della basale e può ridurre molto il rischio di ipoglicemia se la basale del tuo __Profilo__ è troppo forte.
 
-## Changing profile's settings, how to proceed
+## Modificare le impostazioni del profilo: come procedere
 
-1. Ensure you have read and understand __AAPS’__ recommended settings and advice below. Not following this advice may make the adjusting process problematic and less likely to get a well tuned __Profile__
-2. Carefully observe and compare, **over several days**, what is happening with your __BG__ and __IOB__.
-3. Keep an eye out for patterns with **AAPS** that happen around the same time (almost) everyday.
-4. È importante farlo per diversi giorni. Poor results tend to be yielded from using data observed on a single day to make __Profile’s__ adjustment decisions.
-5. After you have observed a repeatable pattern of behavior, e.g. at 1PM you see a spike in __BG__ or a negative __IOB__ value, only then start to make small changes to your __Profile__.
-6. It's important to limit the changes you make to one thing at a time. E.g. increase your basal by 10% around 1PM.
-7. After every change, it's important to monitor the impact on your __BG__ and __IOB__ for the next few days.
-8. Repeat this pattern, observe, decide, tweak again if needed
+1. Assicurati di aver letto e capito le impostazioni e i consigli di __AAPS__ riportati qui sotto. Se non segui questi consigli, la regolazione può diventare problematica ed è meno probabile ottenere un __Profilo__ ben calibrato
+2. Osserva e confronta con attenzione, **per diversi giorni**, cosa succede alla tua __glicemia__ e al tuo __IOB__.
+3. Cerca gli andamenti di **AAPS** che si ripetono (quasi) ogni giorno alla stessa ora.
+4. È importante farlo per diversi giorni. Usare i dati osservati in un solo giorno per decidere come modificare il __Profilo__ di solito dà risultati scarsi.
+5. Solo dopo aver osservato un andamento che si ripete, per esempio alle 13 vedi un picco di __glicemia__ o un valore di __IOB__ negativo, comincia a fare piccole modifiche al tuo __Profilo__.
+6. È importante fare una sola modifica alla volta. Per es.: aumenta la basale del 10% intorno alle 13.
+7. Dopo ogni modifica, è importante controllare l'effetto su __glicemia__ e __IOB__ nei giorni successivi.
+8. Ripeti questo ciclo: osserva, decidi, correggi di nuovo se serve
 
 Non avere fretta, vai piano!
 
-## Recommended settings and advice while tweaking basal
+## Impostazioni e consigli durante la messa a punto della basale
 
-- Do all testing with [closed loop enabled](#AapsScreens-loop-status).
-- **Turn <u>OFF</u> all [automations](../DailyLifeWithAaps/Automations.md)**
-- **Turn <u>OFF</u> [DynISF](#Open-APS-features-DynamicISF), [AutoISF](#Open-APS-features-auto-isf), [AutoSens](#Open-APS-features-autosens)** so that they will not try to adapt your profile.
-- Do not make manual user actions (manual bolus, temp targets etc…) while testing: let the system use the **Profile** settings only.
-- Per i [grafici aggiuntivi](#AapsScreens-section-g-additional-graphs): nel grafico 1 usa Insulina attiva e Basale. Nel grafico 2 usa CHO attivi (e Variazione di sensibilità). Nel grafico 3 usa Deviazioni e Impatto sulla glicemia. When asking for advice, always include those on your screenshots.
+- Fai tutte le prove con il [closed loop attivo](#AapsScreens-loop-status).
+- **Disattiva (<u>OFF</u>) tutte le [automazioni](../DailyLifeWithAaps/Automations.md)**
+- **Disattiva (<u>OFF</u>) [DynISF](#Open-APS-features-DynamicISF), [AutoISF](#Open-APS-features-auto-isf) e [AutoSens](#Open-APS-features-autosens)**, così non cercheranno di adattare il tuo profilo.
+- Non fare azioni manuali (bolo manuale, Target Temporanei ecc.) durante le prove: lascia che il sistema usi solo le impostazioni del **Profilo**.
+- Per i [grafici aggiuntivi](#AapsScreens-section-g-additional-graphs): nel grafico 1 usa Insulina attiva e Basale. Nel grafico 2 usa CHO attivi (e Variazione di sensibilità). Nel grafico 3 usa Deviazioni e Impatto sulla glicemia. Quando chiedi consiglio, includi sempre questi grafici negli screenshot.
 - COB=0[*](#profiletuning-cob-zero)
 
 Altre situazioni da evitare se possibile, perché influenzano i dati e possono portare a conclusioni sbagliate:
 - Nessuna attività fisica.
 - Nessuno stress.
 - Nessuna malattia.
-- No extreme weather like high or low temperatures.
-- No failed pump or CGM sessions.
-- No unannounced carbs.
+- Nessun clima estremo, con temperature molto alte o molto basse.
+- Nessuna sessione del micro o del CGM andata male.
+- Nessun carboidrato non dichiarato.
 
-Also note:
-- If your [basal rate profile](#your-aaps-profile-basal-rates) is correct, when you are on target with COB=0[*](#profiletuning-cob-zero) and IOB=0, you will remain constantly on target whatever your **ISF** (**ISF** is only used when you are higher than your **BG** target).
-- You need to check the actual **IOB** but also the **IOB** chart, to observe how the **IOB** evolved during the past few hours.
+Tieni presente anche che:
+- Se il tuo [profilo basale](#your-aaps-profile-basal-rates) è corretto, quando sei in target con COB=0[*](#profiletuning-cob-zero) e IOB=0, resti sempre in target qualunque sia il tuo **ISF** (l'**ISF** si usa solo quando sei sopra il tuo target di **glicemia**).
+- Devi controllare l'**IOB** attuale e anche il grafico dell'**IOB**, per vedere come l'**IOB** è cambiato nelle ultime ore.
 
 (profiletuning-cob-zero)=
 
 ***COB = 0**
 
-Meaning that the meal is digested, and there are no more carbs in your body.
+Significa che il pasto è stato digerito e nel tuo corpo non ci sono più carboidrati.
 
-**AAPS** might indicate [COB=0 while you still have carbs on board](../DailyLifeWithAaps/CobCalculation.md).
+**AAPS** potrebbe indicare [COB=0 anche se hai ancora carboidrati attivi](../DailyLifeWithAaps/CobCalculation.md).
 
 ## Definizioni del [Profilo](../SettingUpAaps/YourAapsProfile.md)
 
 Un **Profilo troppo forte** indica una combinazione di questi fattori:
 
-- [ISF](#your-aaps-profile-insulin-sensitivity-factor) number is too small.
-- The [basal](#your-aaps-profile-basal-rates) number is too big.
-- [I:C](#your-aaps-profile-insulin-to-carbs-ratio) number is too small.
+- Il valore dell'[ISF](#your-aaps-profile-insulin-sensitivity-factor) è troppo piccolo.
+- Il valore della [basale](#your-aaps-profile-basal-rates) è troppo grande.
+- Il valore dell'[I:C](#your-aaps-profile-insulin-to-carbs-ratio) è troppo piccolo.
 
 ## Osservazioni sull'IOB
 
-*Note: you can also use Loopalyzer IOB graph in Nightscout reports to view IOB on several days.*
+*Nota: nei report di Nightscout puoi usare anche il grafico IOB di Loopalyzer per vedere l'IOB su più giorni.*
 
-If you observe the following patterns after a few days, consider the following changes:
+Se dopo qualche giorno osservi questi andamenti, valuta le modifiche seguenti:
 
 ### IOB positivo
 
-- **Profile** basal might not be strong enough (this could also be because of things like unannounced food, illness, bad site absorption, etc.)
+- La basale del **Profilo** potrebbe non essere abbastanza forte (anche per cose come cibo non dichiarato, malattia, cattivo assorbimento nel sito ecc.)
 
 ![IOB positivo](../images/troubleshooting/profiletuning/PositiveInsulin.png)
 
 ### IOB negativo
 
-- Default basal too strong.
-- May be the effect from past exercise/physical activity.
+- Basale predefinita troppo forte.
+- Può essere l'effetto di un esercizio o di un'attività fisica precedente.
 
 ![IOB negativo](../images/troubleshooting/profiletuning/NegativeInsulin.png)
 
-- Previous meal: too much bolus (which resulted in a very long zero temp basal)
+- Pasto precedente: troppo bolo (che ha causato una basale temporanea a zero molto lunga)
 
 ![IOB negativo](../images/troubleshooting/profiletuning/NegativeInsulin2.png)
 
 ## Osservazioni sul target glicemico
 
-### Stuck High
+### Glicemia sempre alta
 
-- __ISF's__ number is high and not strong enough (calculated insulin is too weak)
+- Il valore dell'__ISF__ è alto e non abbastanza forte (l'insulina calcolata è troppo debole)
 
-![Stuck High](../images/troubleshooting/profiletuning/StuckHigh.png)
+![Glicemia sempre alta](../images/troubleshooting/profiletuning/StuckHigh.png)
 
 - La basale del __Profilo__ potrebbe non essere abbastanza forte (gli **SMB** non hanno abbastanza "scorta di basale" da usare)
-- A security ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) might have kicked in and is limiting insulin injection. Controlla nella schermata del plugin **APS** (**Configurazione → APS → Apri plugin**); vedi [SMB](#Open-APS-features-super-micro-bolus-smb).
+- Potrebbe essere intervenuto un limite di sicurezza ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) che limita l'insulina erogata. Controlla nella schermata del plugin **APS** (**Configurazione → APS → Apri plugin**); vedi [SMB](#Open-APS-features-super-micro-bolus-smb).
 - Problema tecnico: assorbimento nel sito, set di infusione, ...
 
-### Stuck Low
+### Glicemia sempre bassa
 
-- __ISF__ too strong and the number needs to be raised higher
-- __Profile__ basal too strong (if also negative IOB)
+- __ISF__ troppo forte: il valore va aumentato
+- Basale del __Profilo__ troppo forte (soprattutto se anche l'IOB è negativo)
 
 ### Montagne russe (alti e bassi)
 
@@ -110,33 +110,33 @@ If you observe the following patterns after a few days, consider the following c
 
 ### Salita rapida e glicemia che va alta
 
-- Food contains fast carbs (like fruit juice).
-- Consider doing a pre-bolus or a slightly earlier pre-bolus.
-- Bolus (IC or injected %) not strong enough.
+- Il cibo contiene carboidrati veloci (come il succo di frutta).
+- Valuta di fare un pre-bolo, o un pre-bolo un po' più anticipato.
+- Bolo (IC o % erogata) non abbastanza forte.
 
 ![Salita alta](../images/troubleshooting/profiletuning/FastRise.png)
 
 ### Salita rapida e poi glicemia che va bassa
 
-- Consider doing a pre-bolus, your **Profile** might be too aggressive (over correction of the raise)
+- Valuta di fare un pre-bolo: il tuo **Profilo** potrebbe essere troppo aggressivo (sovra-correzione della salita)
 - Bolo troppo forte.
 
 
 
 ## [Come calcolare il tuo I:C](#your-aaps-profile-insulin-to-carbs-ratio)
 
-1. First, you need the correct default basal settings in your **Profile**.
-2. Start on target, better without negative IOB.
-3. Record the total insulin given in **Manage → Pump** (or pump history) and call it Start insulin. Very accurately measure a known portion of carbs, and record the start time and Start IOB. Then enter carbs and bolus information into **AAPS** using the wizard (with the current configured I:C). Non dimenticare di mangiare i carboidrati ;)
-4. After some hours, when COB=0[*](#profiletuning-cob-zero) and you're back on target, record end time, and note down the End IOB, check the total insulin given as before and call it End insulin. *NOTE: The time frame is NOT important, as long as it is longer than your digestion*
-5. From the difference between Start and End insulin amount, subtract/add the difference end IOB - start IOB. Poi sottrai l'insulina basale calcolata dalle impostazioni del tuo **Profilo**.
-6. If __BG__ is in target, you'll have the total insulin used to “digest” your carbs. Calcola il tuo **I:C**.
+1. Prima di tutto, nel tuo **Profilo** servono le impostazioni di basale predefinite corrette.
+2. Parti con la glicemia in target, meglio senza IOB negativo.
+3. Annota l'insulina totale erogata in **Gestisci → Micro** (o nella cronologia del micro) e chiamala insulina iniziale. Misura con grande precisione una porzione nota di carboidrati e annota l'ora di inizio e l'IOB iniziale. Poi inserisci in **AAPS** i carboidrati e il bolo con il calcolatore (usando l'I:C attualmente configurato). Non dimenticare di mangiare i carboidrati ;)
+4. Dopo alcune ore, quando COB=0[*](#profiletuning-cob-zero) e la glicemia è tornata in target, annota l'ora di fine e l'IOB finale. Controlla il totale dell'insulina erogata come prima e chiamalo insulina finale. *NOTA: l'intervallo di tempo NON è importante, purché sia più lungo della tua digestione*
+5. Dalla differenza tra l'insulina iniziale e quella finale, sottrai o aggiungi la differenza IOB finale - IOB iniziale. Poi sottrai l'insulina basale calcolata dalle impostazioni del tuo **Profilo**.
+6. Se la __glicemia__ è in target, ottieni l'insulina totale usata per "digerire" i tuoi carboidrati. Calcola il tuo **I:C**.
 
-### Explanations for the I:C calculations
+### Spiegazione dei calcoli dell'I:C
 
-- With a **Profile** that has the correct default basal rate, during any time frame, you should stay on target and have an IOB near 0. Ricevi solo la basale del tuo **Profilo**.
-- You add carbs and bolus to this mix. Wait till your body digests all the carbs and be back on **BG** target. Your insulin usage will be the sum of your basal + the insulin needed for the carbs. You calculate the insulin used for your basal (by using your **Profile**) and the surplus will be the insulin used to digest the carbs.
-- If the time frame is too short, there will be carbs undigested, thus your "insulin needed for the carbs" will be wrong.
-- If the time frame is too long, nothing bad will happen. Userai tutti i carboidrati e riceverai più basale. At the end, you'll subtract the basal from the total insulin used, the extended time frame (with more basal use) will not affect the result.
+- Con un **Profilo** che ha la basale predefinita corretta, in qualsiasi intervallo di tempo dovresti restare in target e avere un IOB vicino a 0. Ricevi solo la basale del tuo **Profilo**.
+- A questa aggiungi carboidrati e bolo. Aspetta che il corpo digerisca tutti i carboidrati e che la **glicemia** torni in target. L'insulina usata sarà la somma della basale e dell'insulina necessaria per i carboidrati. Calcola l'insulina usata per la basale (con il tuo **Profilo**): l'insulina in più è quella usata per digerire i carboidrati.
+- Se l'intervallo di tempo è troppo breve, resteranno carboidrati non digeriti, quindi l'"insulina necessaria per i carboidrati" sarà sbagliata.
+- Se l'intervallo di tempo è troppo lungo, non succede nulla di male. Userai tutti i carboidrati e riceverai più basale. Alla fine sottrarrai la basale dall'insulina totale usata, quindi un intervallo più lungo (con più basale) non influisce sul risultato.
 
-Originally written up by @Robby (Discord) on tips and tricks to help tune your **AAPS Profile**, reviewed and edited by the community (thank you!).
+Scritta in origine da @Robby (Discord) con consigli e trucchi per mettere a punto il **Profilo AAPS**, poi rivista e modificata dalla community (grazie!).

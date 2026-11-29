@@ -1,26 +1,26 @@
-# Updating to AAPS 3.2.0.4
+# Aggiornamento ad AAPS 3.2.0.4
 
 (update-aaps-3204)=
 
-## Build yourself instead of download
+## Crea l'app tu stesso invece di scaricarla
 
-**The AAPS app (an apk file) is not available for download, due to regulations around medical devices. It is legal to build the app for your own use, but you must not give a copy to others!**
+**L'app AAPS (un file apk) non è disponibile per il download, a causa delle norme sui dispositivi medici. È legale creare l'app per uso personale, ma non devi dare una copia ad altri!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+Per i dettagli vedi la [pagina delle Domande frequenti (FAQ)](../UsefulLinks/FAQ.md).
 
-## Computer and software specifications for building AAPS 3.2.0.4
+## Specifiche del computer e del software per creare AAPS 3.2.0.4
 
-* A specific **[Android Studio](https://developer.android.com/studio/)** version may be required to build the apk.
+* Per creare l'apk può servire una versione specifica di **[Android Studio](https://developer.android.com/studio/)**.
 
-| AAPS Version            | Preferred<br/>Android Studio<br/>Version | Alternative<br/>Android Studio<br/>Version | Gradle | JVM |
-| ----------------------- | ---------------------------------------------------- | ------------------------------------------------------ | ------ |:--- |
-| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                  | fino a Meerkat                                         | 8.2    | 17  |
+| Versione AAPS           | Versione di<br/>Android Studio<br/>consigliata | Versione di<br/>Android Studio<br/>alternativa | Gradle | JVM |
+| ----------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ------ |:--- |
+| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                        | fino a Meerkat                                             | 8.2    | 17  |
 
-The "preferred version" is packaged with the appropriate JVM version. The preferred version is also the minimal version you can use to build **AAPS**. You will **NOT** be able to build on a version older than the "preferred" one. If using a different version, you may encounter issues related to JVM version. See the [Troubleshooting Android Studio](#incompatible-gradle-jvm) page to help solve these issues. If your current Android Studio version is not listed in the table, you must update it first.
+La "versione consigliata" include già la versione corretta di JVM. La versione consigliata è anche la versione minima che puoi usare per creare **AAPS**. **NON** potrai creare AAPS con una versione più vecchia di quella "consigliata". Se usi una versione diversa, potresti avere problemi legati alla versione di JVM. Per risolvere questi problemi, vedi la pagina [Risoluzione problemi di Android Studio](#incompatible-gradle-jvm). Se la tua versione di Android Studio non è nella tabella, devi prima aggiornarla.
 
-The Gradle version is linked to the source code, you will always get the correct Gradle version when downloading / updating the source code. It is mentioned here for reference only, you don't have to take action on it.
+La versione di Gradle è legata al codice sorgente: scaricando o aggiornando il codice sorgente ottieni sempre la versione corretta di Gradle. È indicata qui solo come riferimento, non devi fare nulla.
 
-* I [sistemi Windows a 32 bit](#troubleshooting_androidstudio-unable-to-start-daemon-process) non sono supportati da Android Studio. Please keep in mind that both **64 bit CPU and 64 bit OS are mandatory condition.** If your system DOES NOT meet this condition, you have to change affected hardware or software or the whole system.
+* I [sistemi Windows a 32 bit](#troubleshooting_androidstudio-unable-to-start-daemon-process) non sono supportati da Android Studio. Ricorda che sono obbligatori sia una **CPU a 64 bit sia un sistema operativo a 64 bit.** Se il tuo sistema NON soddisfa questa condizione, devi cambiare l'hardware o il software interessato, oppure tutto il sistema.
 
 <table class="tg">
 <tbody>
@@ -46,7 +46,7 @@ The Gradle version is linked to the source code, you will always get the correct
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Risoluzione</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 Minimum <br></td>
+    <td class="tg-baqh" colspan="3"><p align="center">Minimo 1280 x 800<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
@@ -55,42 +55,42 @@ The Gradle version is linked to the source code, you will always get the correct
 </tbody>
 </table>
 
-**It is strongly recommended (not mandatory) to use SSD (Solid State Disk) instead of HDD (Hard Disk Drive) because it will take less time when you are building the AAPS apk file.**  You can still use a HDD when you are building the **AAPS** apk file. Se lo fai, la build può richiedere molto tempo, ma una volta avviata puoi lasciarla andare senza controllarla.
+**Ti consigliamo caldamente (ma non è obbligatorio) di usare un SSD (Solid State Disk) invece di un HDD (Hard Disk Drive), perché la creazione dell'apk di AAPS richiede meno tempo.** Puoi comunque usare un HDD per creare l'apk di **AAPS**. Se lo fai, la build può richiedere molto tempo, ma una volta avviata puoi lasciarla andare senza controllarla.
 
-## Help and support during 3.2.0.4 building process
+## Aiuto e supporto durante la creazione della 3.2.0.4
 
-If you run into difficulties in the process of building the **AAPS** app, there is a dedicated [**troubleshooting Android Studio**](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html) section, please consult that first.
+Se hai difficoltà durante la creazione dell'app **AAPS**, c'è una sezione dedicata alla [**risoluzione dei problemi di Android Studio**](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html): consultala per prima.
 
-If you think something in the building instructions is wrong, missing or confusing, or you are still struggling, please reach out to other **AAPS** users group on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw). Se vuoi cambiare qualcosa tu stesso (aggiornare gli screenshot _ecc._), invia una [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
+Se pensi che qualcosa nelle istruzioni di creazione sia sbagliato, mancante o poco chiaro, o se hai ancora difficoltà, chiedi agli altri utenti di **AAPS** nel gruppo [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) o su [Discord](https://discord.gg/4fQUWHZ4Mw). Se vuoi cambiare qualcosa tu stesso (aggiornare gli screenshot _ecc._), invia una [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
 
 ```{note}
-This page provides both example pictures for the **New** and old (**Classic**) Android Studio user interfaces.
+Questa pagina mostra immagini di esempio sia per la **nuova** interfaccia di Android Studio sia per quella vecchia (**Classic**).
 ```
 
-## Overview for updating 3.2.0.x to 3.2.0.4
+## Panoramica dell'aggiornamento da 3.2.0.x a 3.2.0.4
 
 ```{contents} Steps for updating to 3.2.0.4
 :depth: 1
 :local: true
 ```
 
-### Export your current settings
+### Esporta le tue impostazioni attuali
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+Esporta le impostazioni dalla versione di **AAPS** che hai sul telefono. Forse non ti servirà, ma meglio essere prudenti.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+Se non ricordi come fare, vedi la pagina [Creare e ripristinare i backup](ExportImportSettings.md).
 
 ### Aggiorna la tua copia locale di AAPS
 
-* Apri il tuo progetto AAPS esistente con Android Studio. You might need to select your project. (Double) click on the AAPS project.
+* Apri il tuo progetto AAPS esistente con Android Studio. Forse devi selezionare il tuo progetto. Fai clic (doppio clic) sul progetto AAPS.
 
-![Android Studio - Select Project](../images/update/01_ProjectSelection.png)
+![Android Studio - Seleziona progetto](../images/update/01_ProjectSelection.png)
 
 <br>
 
-![Android Studio - Select Project](https://androidaps.readthedocs.io/en/3.1/_images/01_ProjectSelection.png)
+![Android Studio - Seleziona progetto](https://androidaps.readthedocs.io/en/3.1/_images/01_ProjectSelection.png)
 
-* In the menu bar of Android Studio, select Git -> Fetch
+* Nella barra dei menu di Android Studio, seleziona Git -> Fetch
 
 ![Menu di Android Studio - Git - Fetch](../images/update/02_GitFetch.png)
 
@@ -106,7 +106,7 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Menu di Android Studio - Git - Fetch riuscito](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
 
-* In the menu bar, now select Git -> Pull
+* Nella barra dei menu, seleziona ora Git -> Pull
 
 ![Menu di Android Studio - Git - Pull](../images/update/04_GitPull.png)
 
@@ -116,13 +116,13 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 * Lascia tutte le opzioni come sono (origin/master) e seleziona Pull
 
-![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
+![Android Studio - Finestra di Git - Pull](../images/update/05_GitPullOptions.png)
 
 <br>
 
-![Android Studio - Git - Pull dialog](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
+![Android Studio - Finestra di Git - Pull](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
 
-* Wait while download is in progress, you will see this as info in the bottom bar. Quando ha finito, vedrai un messaggio di successo.
+* Aspetta che il download finisca: vedrai le informazioni nella barra in basso. Quando ha finito, vedrai un messaggio di successo.
 
   ```{note}
   I file aggiornati possono essere diversi! Questo non indica un problema.
@@ -135,7 +135,7 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio - Pull riuscito](https://androidaps.readthedocs.io/en/3.1/_images/06_GitPullSuccess.png)
 
-* Gradle Sync will be running to download some dependencies. Aspetta che finisca.
+* Gradle Sync scaricherà alcune dipendenze. Aspetta che finisca.
 
 ![Android Studio - Gradle Sync](../images/studioSetup/40_BackgroundTasks.png)
 
@@ -143,25 +143,25 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio - Gradle Sync](https://androidaps.readthedocs.io/en/3.1/_images/40_BackgroundTasks.png)
 
-### Select JVM version 17
+### Seleziona la versione 17 di JVM
 
-- Open the Gradle view by clicking on the elephant (1) on the right side of Android Studio and open the settings (2) and select **Gradle Settings** (3):
+- Apri la vista Gradle cliccando sull'elefante (1) sul lato destro di Android Studio, apri le impostazioni (2) e seleziona **Gradle Settings** (3):
 
-![Open Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
+![Apri le impostazioni di Gradle (Gradle Settings)](../images/studioTroubleshooting/161_GradleSettings.png)
 
 <br>
 
-![Open Gradle Settings](../images/studioTroubleshooting/09_GradleSettings.png)
+![Apri le impostazioni di Gradle (Gradle Settings)](../images/studioTroubleshooting/09_GradleSettings.png)
 
-- In **Gradle JDK** field (1), check if the appropriate version: **jbr-17** is selected. If not, click on the field, and see if it is already available in the list. If it is not in the list (the screenshot below shows a computer where only **jbr-21** is available), select **Download JDK...** (2).
+- Nel campo **Gradle JDK** (1) controlla che sia selezionata la versione giusta: **jbr-17**. Se non lo è, fai clic sul campo e controlla se è già nell'elenco. Se non è nell'elenco (lo screenshot qui sotto mostra un computer dove è disponibile solo **jbr-21**), seleziona **Download JDK...** (2).
 
-![Select Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
+![Seleziona Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
 
 
 
-- In Version (1) seleziona **17**. In Vendor (2) select JetBrains Runtime or any Vendor. Location (3): non cambiarla.
+- In Version (1) seleziona **17**. In Vendor (2) seleziona JetBrains Runtime o un altro Vendor qualsiasi. Location (3): non cambiarla.
 
-![Select JDK 17](https://androidaps.readthedocs.io/en/3.2/_images/163_JDKSelection.png)
+![Seleziona JDK 17](https://androidaps.readthedocs.io/en/3.2/_images/163_JDKSelection.png)
 
 - Chiudi la finestra **Settings** con **OK**.
 
@@ -169,11 +169,11 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 - In basso a sinistra seleziona il simbolo di Git, fai clic con il tasto destro su 3.2.0.4 e scegli Checkout.
 
-![Select Download JDK](../images/studioTroubleshooting/17_Checkout.png)
+![Seleziona Download JDK](../images/studioTroubleshooting/17_Checkout.png)
 
 <br>
 
-![Select Download JDK](../images/studioTroubleshooting/17_CheckoutOld.png)
+![Seleziona Download JDK](../images/studioTroubleshooting/17_CheckoutOld.png)
 
 ### Sincronizza il progetto con Gradle
 
@@ -182,30 +182,30 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 **Non aggiornare mai Gradle.** Sincronizzalo sempre con il progetto.
 ```
 
-Use the elephant icon and Sync Project with Gradle Files (or follow [this](#gradle-resync)) for the new UI.
+Con la nuova interfaccia, usa l'icona dell'elefante e Sync Project with Gradle Files (oppure segui [questa procedura](#gradle-resync)).
 
 ![Sync Project with Gradle Files](../images/studioTroubleshooting/06_GradleResyncElephant.png)
 
-Or ([this](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html#gradle-resync)) for the classic UI.
+Per l'interfaccia Classic, usa invece [questa procedura](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html#gradle-resync).
 
 ![Sync Project with Gradle Files](../images/studioTroubleshooting/06_GradleResyncElephantOld.png)
 
-### Build the Signed 3.2.0.4 APK
+### Crea l'APK firmato della 3.2.0.4
 
-Your sourcecode is now the current released version, and all prerequisites have been checked. It's time to build the signed apk as described in the [build signed apk section](#Building-APK-generate-signed-apk).
+Il tuo codice sorgente ora è l'ultima versione rilasciata e hai controllato tutti i prerequisiti. È ora di creare l'apk firmato, come descritto nella [sezione sulla creazione dell'apk firmato](#Building-APK-generate-signed-apk).
 
-### Transfer and install the 3.2.0.4 APK
+### Trasferisci e installa l'APK della 3.2.0.4
 
 Devi trasferire l'apk sul telefono per poterlo installare.
 
 ```{note}
-If you completed the build with the same existing key store in Android Studio, then you do not need to remove the existing app on your phone. When you install the apk, follow the prompts to install updates.
-For other scenarios such as establishing a new key store in Android Studio for your signed apk, you will need to delete the old app before installing the apk. **Make sure to export your settings!**
+Se hai completato la build con lo stesso keystore già usato in Android Studio, non devi rimuovere l'app esistente dal telefono. Quando installi l'apk, segui le indicazioni per installare gli aggiornamenti.
+In altri casi, per esempio se hai creato un nuovo keystore in Android Studio per l'apk firmato, devi eliminare la vecchia app prima di installare l'apk. **Esporta le tue impostazioni!**
 ```
 
 Vedi le istruzioni per [trasferire e installare AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md)
 
 ### Controlla la versione 3.2.0.4 di AAPS sul telefono
 
-After you installed the new apk, you can check the AAPS version on your phone by clicking the three dots menu on the top right and then About. Dovresti vedere la versione attuale.
+Dopo aver installato il nuovo apk, puoi controllare la versione di AAPS sul telefono: tocca il menu dei tre puntini in alto a destra e poi Informazioni su. Dovresti vedere la versione attuale.
 

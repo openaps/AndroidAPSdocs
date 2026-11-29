@@ -36,7 +36,7 @@ Afhankelijk van de **BG** zal **AAPS** "minder" insuline geven om het **BG**-str
 In gesloten loop wordt **SMB**:
 
 - *mogelijk* uitgeschakeld (zie verder hieronder); en/of
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- kan basaal worden geactiveerd als **AAPS** een negatieve **IOB** heeft of < 0.
 
 Gebruikers kunnen ook overwegen:
 
@@ -74,7 +74,7 @@ AAPS probeert 1 uur lang 160 mg/dl of 8,9 mmol/l te bereiken
 In gesloten loop wordt **SMB**:
 
 - *mogelijk* uitgeschakeld (zie verder hieronder); en/of
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- kan basaal worden geactiveerd als **AAPS** een negatieve **IOB** heeft of < 0.
 
 (TempTargets-manage-v4)=
 
@@ -88,7 +88,7 @@ Het scherm heeft drie delen:
 
 1. **Carrousel met voorinstellingen** (boven) — veeg door je TT-voorinstellingen. Elke kaart toont de **naam**, het **streefdoel** en de **tijdsduur** van de voorinstelling; het TT dat nu loopt, is gemarkeerd.
 2. **Editor** (midden) — het **Tijdelijk streefdoel** en de **Tijdsduur** die echt worden gebruikt, plus een datum/tijd voor **Activatie**.
-3. **Action bar** (bottom) — **➕ add**, **delete** and the **▶ activate** button.
+3. **Actiebalk** (onder) — **➕ toevoegen**, **verwijderen** en de knop **▶ activeer**.
 
 Als je een kaart met een voorinstelling kiest, worden het **streefdoel** en de **tijdsduur** ervan in de editor geladen.
 
@@ -123,7 +123,7 @@ Om een ingebouwde voorinstelling terug te zetten zoals hij bij installatie was, 
 ### Voorinstellingen toevoegen en verwijderen
 
 - **➕ Toevoegen** — maak een **nieuwe eigen voorinstelling** met de huidige waarden uit de editor. De nieuwe kaart verschijnt in de carrousel.
-- **Delete** — remove the selected **custom** preset. Ingebouwde voorinstellingen (*Eet Binnenkort*, *Activiteit*, *Hypo*) kunnen niet worden verwijderd.
+- **Verwijderen** — verwijder de gekozen **eigen** voorinstelling. Ingebouwde voorinstellingen (*Eet Binnenkort*, *Activiteit*, *Hypo*) kunnen niet worden verwijderd.
 
 Als je minstens twee **eigen** voorinstellingen hebt, kun je ook hun volgorde in de carrousel veranderen: tik op het pictogram **Herschikken** (⇅) in de bovenste balk, verplaats de middelste kaart met de **◀ / ▶ verplaatsknoppen** en bevestig met **✓**. De ingebouwde voorinstellingen houden hun plaats — alleen eigen voorinstellingen kunnen worden verplaatst. (De knoppen zien er hetzelfde uit als bij [het herschikken van profielen](ProfileSwitch-ProfilePercentage.md).)
 
@@ -193,9 +193,9 @@ Soms stijgt de **BG** van de gebruiker snel na het eten van koolhydraten tegen e
 
 Sommige gebruikers willen geen **SMB's** krijgen tijdens een **Tijdelijk streefdoel Hypo**. Dit doe je door *'SMB toestaan bij hoog tijdelijk streefdoel'* uit te zetten in **Instellingen** → **OpenAPS SMB** (zie verder hieronder):
 
-- Gevorderd, doel 9: de gebruiker kan *“Hoog tijdelijk streefdoel verhoogt gevoeligheid”* aanzetten voor **tijdelijke streefdoelen** van 100 mg/dl (5,6 mmol/l) of hoger in OpenAPS SMB. **AAPS** is dan gevoeliger.
+- Gevorderd, Leerdoel 9: de gebruiker kan *“Hoog tijdelijk streefdoel verhoogt gevoeligheid”* aanzetten voor **tijdelijke streefdoelen** van 100 mg/dl (5,6 mmol/l) of hoger in OpenAPS SMB. **AAPS** is dan gevoeliger.
 
-- Gevorderd, doel 9: de gebruiker kan *“SMB toestaan bij hoog tijdelijk streefdoel”* uitzetten. Dan geeft **AAPS** geen SMB's zolang een hoog tijdelijk streefdoel actief is, ook als **AAPS** COB > 0 heeft, “SMB toestaan bij laag tijdelijk streefdoel” of “SMB altijd toestaan” aan staat en OpenAPS SMB actief is.
+- Gevorderd, Leerdoel 9: de gebruiker kan *“SMB toestaan bij hoog tijdelijk streefdoel”* uitzetten. Dan geeft **AAPS** geen SMB's zolang een hoog tijdelijk streefdoel actief is, ook als **AAPS** COB > 0 heeft, “SMB toestaan bij laag tijdelijk streefdoel” of “SMB altijd toestaan” aan staat en OpenAPS SMB actief is.
 
 Let op: als je het **venster Koolhydraten** opent terwijl je bloedglucose lager is dan 72 mg/dl of 4 mmol/l, kiest **AAPS** de schakelaar **Start Hypo TT** automatisch.
 
@@ -211,7 +211,7 @@ Nieuwe gebruikers van **AAPS** moeten misschien wat uitproberen en hun standaard
 
 Sommige gebruikers zetten ook liever een **Profiel wissel** aan (een profielverlaging < 100 %, zodat **AAPS** minder insuline geeft) voor en tijdens **Tijdelijk streefdoel Activiteit**. Je kunt beide in één stap starten: tik op de profielnaam op het hoofdscherm, tik op de ronde knop **▶**, stel een **Percentage** lager dan 100 % en een **Tijdsduur** in, en zet daarna **Tijdelijk streefdoel / Activiteit** aan. Zie [Het Profiel percentage wijzigen](#ProfileSwitch-change-percentage).
 
-Gevorderd, doel 9: gebruikers kunnen *'Hoog tijdelijk streefdoel verhoogt gevoeligheid'* aanzetten voor **tijdelijke streefdoelen** van 100 mg/dl (5,6 mmol/l) of hoger in OpenAPS **SMB**. Een streefdoel van 99 mg/dl (5,5 mmol/l) is een normaal streefdoel, niet hoog en niet laag. Dan is **AAPS** gevoeliger.
+Gevorderd, Leerdoel 9: gebruikers kunnen *'Hoog tijdelijk streefdoel verhoogt gevoeligheid'* aanzetten voor **tijdelijke streefdoelen** van 100 mg/dl (5,6 mmol/l) of hoger in OpenAPS **SMB**. Een streefdoel van 99 mg/dl (5,5 mmol/l) is een normaal streefdoel, niet hoog en niet laag. Dan is **AAPS** gevoeliger.
 
 Als *'SMB toestaan bij hoog tijdelijk streefdoel'* uit staat, geeft **AAPS** bovendien geen **SMB's**, ook niet als COB > 0 is, *'SMB toestaan bij laag tijdelijk streefdoel'* of *'SMB altijd toestaan'* aan staat en OpenAPS **SMB** actief is.
 
@@ -225,7 +225,7 @@ Dit kan een belangrijk hulpmiddel zijn voor gebruikers die geen pre-bolus geven.
 
 Je kunt meer lezen over de “Eet binnenkort-modus” in het artikel ['How to do “eating soon” mode'](https://diyps.org/2015/03/26/how-to-do-eating-soon-mode-diyps-lessons-learned/) (Engels) of [hier](https://diyps.org/tag/eating-soon-mode/).
 
-Gevorderd, [doel 9](#objectives-objective9): als je OpenAPS SMB gebruikt en *'Laag tijdelijk streefdoel verlaagt gevoeligheid'* aan staat, werkt **AAPS** iets agressiever. Voor deze optie moet het **tijdelijk streefdoel** 98 mg/dl (5,4 mmol/l) of lager zijn.
+Gevorderd, [Leerdoel 9](#objectives-objective9): als je OpenAPS SMB gebruikt en *'Laag tijdelijk streefdoel verlaagt gevoeligheid'* aan staat, werkt **AAPS** iets agressiever. Voor deze optie moet het **tijdelijk streefdoel** 98 mg/dl (5,4 mmol/l) of lager zijn.
 
 ## Hoe zet ik SMB uit tijdens een tijdelijk streefdoel?
 

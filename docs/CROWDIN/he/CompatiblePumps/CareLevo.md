@@ -14,7 +14,7 @@ CareLevo היא משאבת פאץ' ללא צינורית מתוצרת CareMedi. 
 :local: true
 ```
 
-## Pump capabilities with AAPS
+## יכולות המשאבה עם AAPS
 
 * מתקשרת עם **AAPS** דרך ה-Bluetooth המובנה של הטלפון, ללא מכשיר תקשורת נוסף.
 * בולוס בצעדים של 0.05 U.
@@ -121,7 +121,7 @@ CareLevo היא משאבת פאץ' ללא צינורית מתוצרת CareMedi. 
 
 כאשר התראה קריטית עצרה את הפאץ', ההתראה מציעה במקום זאת את **השבתת פאץ'**. לחיצה עליו משליכה את הפאץ' באותו אופן.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+אם אין תקשורת עם הפאץ', עדיין אפשר להשליך אותו. **AAPS** מסיר אותו ומפסיק לספור את הבזאלי הזמני ואת הבולוס הממושך שלו, אבל הפאץ' עצמו לא קיבל הוראה להפסיק. **AAPS** מזהיר: *לא ניתן היה ליצור קשר עם הפאץ'. הוא הוסר מ-AAPS אבל לא נעצר, וייתכן שהוא עדיין נותן אינסולין. יש להסיר אותו.* יש להסיר את הפאץ' מהגוף מיד.
 
 (carelevo-alarms-and-notifications)=
 
@@ -159,6 +159,6 @@ If the patch cannot be reached, you can still discard it. **AAPS** removes it an
 
 הפאץ' מדווח גם כאשר פונקציית ההשהיה שלו בסוכר נמוך (**LGS**) מתחילה או מסתיימת. **AAPS** אינו משתמש בפונקציה זו; הלולאה מטפלת בעצמה בסוכר נמוך.
 
-## Where to get help
+## היכן לקבל עזרה
 
 יש לדווח על בעיות במנהל ההתקן של CareLevo ב[דף ה-issues של AAPS ב-GitHub](https://github.com/nightscout/AndroidAPS/issues) או בערוצי הקהילה של AAPS, ראו [איפה אפשר לקבל עזרה?](../GettingHelp/WhereCanIGetHelp.md).

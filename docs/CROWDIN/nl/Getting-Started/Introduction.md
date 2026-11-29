@@ -255,7 +255,7 @@ a) Het **AAPS**-systeem is ontworpen DOOR patiënten en hun verzorgers. Het is i
 
 b) Recente, door vakgenoten beoordeelde richtlijnen in het internationaal toonaangevende medische tijdschrift [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)(_1_) bevestigen dat OS-AID-loops **veilig** en **effectief zijn om de diabetesregeling te verbeteren**, ook voor de tijd binnen bereik. In toonaangevende tijdschriften zoals [Nature](https://doi.org/10.1038/d41586-023-02648-9)(_3_) verschijnen regelmatig artikelen over de vooruitgang van de OS-AID-loopgemeenschap.
 
-c) Beginnen met **AAPS** betekent een _geleidelijke_ overgang van pompen met een “open” loop, via stoppen bij lage glucose, naar een hybride “gesloten” loop, door een aantal doelen te voltooien. Er is dus een gestructureerd programma: de gebruiker moet in elke fase laten zien dat hij het systeem goed beheerst en zijn basisinstellingen (basaal, ISF en ICR) verfijnen, voordat hij de loop kan sluiten.
+c) Beginnen met **AAPS** betekent een _geleidelijke_ overgang van pompen met een “open” loop, via stoppen bij lage glucose, naar een hybride “gesloten” loop, door een aantal leerdoelen te voltooien. Er is dus een gestructureerd programma: de gebruiker moet in elke fase laten zien dat hij het systeem goed beheerst en zijn basisinstellingen (basaal, ISF en ICR) verfijnen, voordat hij de loop kan sluiten.
 
 d) Technische ondersteuning krijg je van de OS-AID-gemeenschap via GitHub, Discord en besloten Facebookgroepen.
 
@@ -312,7 +312,7 @@ Het opzetten van het systeem vereist geduld, vastberadenheid en de geleidelijke 
 
 De ontwikkelaars van **AAPS** nemen veiligheid uiterst serieus en willen dat anderen een goede ervaring hebben met het gebruik van **AAPS**. Daarom is het essentieel dat elke gebruiker (of verzorger, als de gebruiker een kind is):
 
-- het AAPS-systeem zelf bouwt en de **Doelen** doorloopt, zodat hij redelijk goede persoonlijke instellingen heeft en de basis van de werking van **AAPS** begrijpt tegen de tijd dat hij “de loop sluit”;
+- het AAPS-systeem zelf bouwt en de **leerdoelen** doorloopt, zodat hij redelijk goede persoonlijke instellingen heeft en de basis van de werking van **AAPS** begrijpt tegen de tijd dat hij “de loop sluit”;
 
 - een back-up van zijn systeem maakt door belangrijke bestanden (zoals de keystore en het .json-bestand met instellingen) te exporteren en op een veilige plek te bewaren, zodat je zo nodig snel alles opnieuw kunt instellen;
 

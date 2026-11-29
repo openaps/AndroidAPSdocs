@@ -1,25 +1,25 @@
 # Cercare nella documentazione
 
-La documentazione contiene molte informazioni. If you are looking for a specific topic, term or setting, using the search feature is often faster than browsing through the menu.
+La documentazione contiene molte informazioni. Se cerchi un argomento, un termine o un'impostazione specifica, usare la ricerca è spesso più veloce che sfogliare il menu.
 
 ## Come cercare
 
-The search box is located at the top of the navigation panel on the left side of the screen.
+La casella di ricerca si trova in alto, nel pannello di navigazione a sinistra dello schermo.
 
 ```{note}
-On smaller screens (such as a phone) the navigation panel is hidden. Tap the menu (☰) icon in the top left corner to open it and reveal the search box.
+Sugli schermi piccoli (come quello di un telefono) il pannello di navigazione è nascosto. Tocca l'icona del menu (☰) in alto a sinistra per aprirlo e far comparire la casella di ricerca.
 ```
 
 1. Scrivi una o più parole chiave nella casella di ricerca.
-2. Press `Enter` or tap the search icon.
-3. A results page opens, listing every page where your keywords appear. Fai clic su un risultato per andare alla pagina corrispondente.
+2. Premi `Invio` o tocca l'icona di ricerca.
+3. Si apre una pagina dei risultati con tutte le pagine in cui compaiono le tue parole chiave. Fai clic su un risultato per andare alla pagina corrispondente.
 
-## Tips for better results
+## Consigli per ottenere risultati migliori
 
 - Usa termini precisi (per esempio `temp target` o `autosens`) invece di frasi intere.
-- Searching with several keywords returns the pages containing those words. Start broad and add keywords to narrow the results.
+- Cercando con più parole chiave ottieni le pagine che contengono quelle parole. Parti da una ricerca ampia e aggiungi parole chiave per restringere i risultati.
 - La ricerca copre solo la lingua e la versione della documentazione che stai leggendo. Se non trovi qualcosa, prova a passare alla versione inglese, che è la più completa (vedi [Cambiare lingua e versione](./ChangeLanguageVersion.md)).
 
 ```{note}
-The search index is built automatically. Very recently added content may take some time to become searchable.
+L'indice di ricerca viene creato in automatico. I contenuti aggiunti da pochissimo possono richiedere un po' di tempo prima di poter essere cercati.
 ```

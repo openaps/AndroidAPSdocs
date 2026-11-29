@@ -2,7 +2,7 @@
 
 **AAPS**, güncel durumunuzu doğrudan arabanızdaki Android Auto'ya bir mesaj olarak gönderebilir.
 
-## Requirements
+## Gereksinimler
 
 **AAPS**, Android Auto'nun bir özelliğini kullanır. Bu özellik, telefondaki uygulamaların mesajlarını arabanın ses sisteminin ekranına iletir.
 

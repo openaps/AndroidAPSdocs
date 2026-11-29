@@ -18,7 +18,7 @@ Voir [Écrans AAPS > L'écran principal > État de la boucle](#AapsScreens-loop-
 
 Les suggestions ne sont pas exécutées automatiquement (comme en boucle fermée). L'utilisateur doit appliquer les suggestions à la main dans la pompe (avec une pompe virtuelle) ou avec un bouton si **AAPS** est connecté à une vraie pompe.
 
-When **AAPS** has a suggestion, a **Loop** entry with a green dot appears in the bottom navigation of the main screen. Appuyez dessus pour lire la suggestion (« Accepter nouveau Basal Temp ») avec son débit, sa durée et sa raison, puis appuyez sur **Effectuer** pour l'appliquer :
+Quand **AAPS** a une suggestion, une entrée **Boucle** avec un point vert apparaît dans la barre de navigation du bas de l'écran principal. Appuyez dessus pour lire la suggestion (« Accepter nouveau Basal Temp ») avec son débit, sa durée et sa raison, puis appuyez sur **Effectuer** pour l'appliquer :
 
 ![Suggestion en boucle ouverte avec le bouton Effectuer](../images/screens/loop_tab.png)
 
@@ -73,7 +73,7 @@ Les **SMB** (abréviation de **Super Micro Bolus**) sont une fonctionnalité d'O
 
 Grâce aux SMB, pour les repas qui ne contiennent que des glucides « lents », il peut suffire d'indiquer au système la quantité de glucides prévue et de laisser faire **AAPS** pour le reste. Cependant, cela peut conduire à des pics postprandiaux (après le repas) plus élevés, car un pré-bolus n'est pas possible. Ou vous pouvez donner, si nécessaire avec un pré-bolus, un **bolus de départ** qui ne couvre **qu'une partie** des glucides (par ex. 2/3 de la quantité estimée), et laisser les **SMB** délivrer le reste de l'insuline.
 
-![SMBs on the IOB graph](../images/SMBs.png)
+![SMB sur le graphique IA](../images/SMBs.png)
 
 Les SMB sont affichés sur le [graphique IA](#aaps-screens-iob) avec des triangles bleus. Faites un [appui long](#aaps-screens-graph-press-and-hold) sur un triangle du graphique pour voir la quantité d'insuline délivrée, ou utilisez l'[Historique Traitements](#aaps-screens-treatments).
 
@@ -229,7 +229,7 @@ Ce paramètre n'est pas visible si « Activer en permanence les SMB » est act
 
 #### Intervalle SMB
 
-Ce paramètre limite la fréquence des SMB. Cette valeur détermine le temps minimum entre chaque SMB. Notez que la boucle s'exécute à chaque fois qu'une valeur de glycémie arrive (généralement toutes les 5 minutes). Subtract 2 minutes to give loop additional time to complete. Par ex., si vous voulez qu'un SMB puisse être donné à chaque exécution de la boucle, réglez cette valeur sur 3 minutes.
+Ce paramètre limite la fréquence des SMB. Cette valeur détermine le temps minimum entre chaque SMB. Notez que la boucle s'exécute à chaque fois qu'une valeur de glycémie arrive (généralement toutes les 5 minutes). Retirez 2 minutes pour laisser à la boucle le temps de terminer. Par ex., si vous voulez qu'un SMB puisse être donné à chaque exécution de la boucle, réglez cette valeur sur 3 minutes.
 
 Valeur par défaut : 3 min.
 
@@ -251,7 +251,7 @@ Ce paramètre permet de régler la force des SMB pendant les RNS, quand il n'y a
 
 Valeur par défaut : la même que **Max. minutes de basal pour limiter le SMB**.
 
-This setting is only visible if "Enable SMB" and "Enable UAM" are switched on.
+Ce paramètre n'est visible que si « Activer SMB » et « Activer RNS » sont activés.
 
 (enable-uam)=
 
@@ -277,7 +277,7 @@ Dans tous les cas, les glucides requis sont affichés dans la partie GA de votre
 
 Pour la liste complète des paramètres (y compris ceux qui ne sont pas décrits ici), voir la [documentation d'OpenAPS sur les préférences et les paramètres de sécurité](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html).
 
-**Always use short average delta instead of simple delta** If you enable this feature, **AAPS** uses the short average delta/blood glucose from the last 15 minutes, which is usually the average of the last three values. Cela aide **AAPS** à être plus stable avec des sources de données bruitées comme xDrip et Libre.
+**Toujours utiliser le delta moyen court** : si vous activez cette fonction, **AAPS** utilise le delta moyen court de la glycémie sur les 15 dernières minutes, qui est en général la moyenne des trois dernières valeurs. Cela aide **AAPS** à être plus stable avec des sources de données bruitées comme xDrip et Libre.
 
 **Multiplicateur max quotidien de sécurité** C'est une limite de sécurité importante. Le paramètre par défaut (qui n'a normalement pas besoin d'être ajusté) est 3. Cela signifie qu'**AAPS** ne pourra jamais régler un débit basal temporaire supérieur à 3 fois le débit basal horaire le plus élevé programmé dans la pompe et/ou le profil de l'utilisateur. Exemple : si votre débit basal le plus élevé est de 1,0 U/h et que le multiplicateur max quotidien de sécurité est de 3, **AAPS** peut régler un débit basal temporaire maximal de 3,0 U/h (= 3 x 1,0 U/h).
 
@@ -308,7 +308,7 @@ Une fois sélectionné, ses **Paramètres** contiennent les paramètres d'OpenAP
   - quand la glycémie est **au-dessus de la cible**, la SI est renforcée ;
   - un poids **postprandial** et un poids de **durée** agissent après les repas et quand la glycémie reste haute longtemps.
 - **Ratio d'injection SMB** (avec un minimum, un maximum et une plage de glycémie) : quelle part de l'insuline requise peut être délivrée en SMB.
-- **SMB max range extension**: by what factor the usual SMB size limit ([max minutes of basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minutes by default) may be exceeded. La valeur par défaut 1 ne change rien ; on peut aller jusqu'à 5. Augmentez cette valeur expérimentale lentement et avec prudence.
+- **Extension de plage SMB maxi** : de quel facteur la limite habituelle de taille des SMB ([max. minutes de basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minutes par défaut) peut être dépassée. La valeur par défaut 1 ne change rien ; on peut aller jusqu'à 5. Augmentez cette valeur expérimentale lentement et avec prudence.
 - **Seuil IA en pourcentage** : le pourcentage de maxIOB au-dessus duquel les SMB sont désactivés.
 
     {admonition} Réservé aux utilisateurs expérimentés
@@ -341,9 +341,9 @@ Les paramètres codés en dur dans **AAPS** sont :
 
 ### IA max pour AMA
 
-This parameter limits the maximum of basal IOB where **AAPS** still works. Si l'IA est plus élevée, AAPS arrête de délivrer de l'insuline basale additionnelle jusqu'à ce que l'IA de basale repasse sous la limite.
+Ce paramètre limite l'IA basale maximale jusqu'à laquelle **AAPS** continue de fonctionner. Si l'IA est plus élevée, AAPS arrête de délivrer de l'insuline basale additionnelle jusqu'à ce que l'IA de basale repasse sous la limite.
 
-The default value is 2, but you should raise this parameter slowly to see how much it affects you and which value fits best. It is different for everyone and also depends on the average total daily dose (TDD). For safety reason, there is a limit, which depends on the patient age. La « limite fixe » de maxIOB est plus basse avec l'AMA qu'avec les SMB.
+La valeur par défaut est 2, mais augmentez ce paramètre lentement pour voir son effet sur vous et quelle valeur vous convient le mieux. Elle est différente pour chacun et dépend aussi de la dose totale quotidienne (DTQ) moyenne. Pour des raisons de sécurité, il existe une limite, qui dépend de l'âge du patient. La « limite fixe » de maxIOB est plus basse avec l'AMA qu'avec les SMB.
 
 - Enfant : 3
 - Adolescent : 5
@@ -366,7 +366,7 @@ Si cette option est activée, Autosens peut aussi ajuster les cibles (en plus du
 - Normalement, vous n'avez pas besoin de modifier les paramètres de cette boîte de dialogue !
 - Si vous voulez quand même les modifier, assurez-vous de bien comprendre ce que vous faites : voir la liste complète des paramètres dans la [documentation d'OpenAPS sur les préférences et les paramètres de sécurité](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html).
 
-**Always use short average delta instead of simple delta** If you enable this feature, **AAPS** uses the short average delta/blood glucose from the last 15 minutes, which is usually the average of the last three values. Cela aide **AAPS** à fonctionner de façon plus stable avec des sources de données bruitées comme xDrip et Libre.
+**Toujours utiliser le delta moyen court** : si vous activez cette fonction, **AAPS** utilise le delta moyen court de la glycémie sur les 15 dernières minutes, qui est en général la moyenne des trois dernières valeurs. Cela aide **AAPS** à fonctionner de façon plus stable avec des sources de données bruitées comme xDrip et Libre.
 
 **Multiplicateur max quotidien de sécurité** C'est une limite de sécurité importante. Le paramètre par défaut (qui n'a normalement pas besoin d'être ajusté) est 3. Cela signifie qu'**AAPS** ne pourra jamais régler un débit basal temporaire supérieur à 3 fois le débit basal horaire le plus élevé programmé dans la pompe de l'utilisateur. Exemple : si votre débit basal le plus élevé est de 1,0 U/h et que le multiplicateur max quotidien de sécurité est de 3, **AAPS** peut régler un débit basal temporaire maximal de 3,0 U/h (= 3 x 1,0 U/h).
 

@@ -261,7 +261,7 @@ Toliau paaiškinti įvairūs įspėjimai.
 | Įspėjimas                                | Paaiškinimas                                                                                                                          |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Insulino tiekimo sustabdymo pabaiga      | Jūsų pasirinktas sustabdymo laikas baigėsi. Pranešime spauskite **Atnaujinti pompos veikimą**, kad vėl paleistumėte insulino tiekimą. |
-| Mažai insulino                           | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                                    |
+| Mažai insulino                           | Pompoje likęs insulino kiekis yra mažesnis nei nustatytas skiltyje **Senkančio rezervuaro perspėjimai**.                              |
 | Pompos naudojimo laikas baigėsi          | Pompos naudojimo laikotarpis baigėsi.                                                                                                 |
 | Pompos naudojimo laikas netrukus baigsis | Pompą reikia pašalinti per 1 valandą.                                                                                                 |
 | Pompa nepilnai aktyvuota                 | Pompos aktyvavimas po susiejimo buvo nutrauktas ilgiau nei 3 minutėms. Atidarykite pompos ekraną ir užbaikite pompos aktyvavimą.      |

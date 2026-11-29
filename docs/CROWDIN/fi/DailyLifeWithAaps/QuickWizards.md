@@ -1,7 +1,7 @@
 (quickwizards)=
 # Pikalaskurit (yhden napautuksen bolukset)
 
-**Pikalaskuri** on tallennettu yhden napautuksen painike toistuvaa ateriaa tai tilannetta varten. It carries a fixed amount of **carbs** (and how to dose for them), so you can deliver a bolus — or just log carbs — with a single tap and a confirmation, instead of opening the full bolus calculator every time.
+**Pikalaskuri** on tallennettu yhden napautuksen painike toistuvaa ateriaa tai tilannetta varten. Siihen on tallennettu kiinteä määrä **hiilihydraatteja** (ja tapa annostella niille), joten voit annostella boluksen — tai pelkästään kirjata hiilihydraatit — yhdellä napautuksella ja vahvistuksella sen sijaan, että avaisit koko boluslaskurin joka kerta.
 
 ```{contents} Table of contents
 :depth: 2
@@ -22,7 +22,7 @@ Pikalaskurisi näytetään **pyyhkäistävänä korttikarusellina** (jokaisessa 
 
 ![Pikalaskurieditori — tila, hiilihydraatit, syöntiaika ja voimassaoloaika](../images/v4/QuickWizard/quickwizard_editor.png)
 
-The editor's main fields are:
+Editorin tärkeimmät kentät ovat:
 
 - **Painikkeen teksti** — painikkeessa näkyvä teksti.
 - **Hiilihydraatit** ja **Hiilihydraattien aika** — hiilihydraattimäärä ja sen aikasiirtymä.
@@ -31,17 +31,17 @@ The editor's main fields are:
 
 ---
 
-## The three modes
+## Kolme tilaa
 
 Editorin yläreunan valitsin — **Laskuri / Insuliini / Hiilihydraatit** — määrää, **mitä painike tekee**, kun sitä napautetaan:
 
-- **Laskuri** — suorittaa koko **boluslaskurin** määritetyille hiilihydraateille käyttäen nykyistä **verensokeria, IOB:tä, COB:tä ja trendiä** (alla olevien *Laskurin asetukset* -asetusten mukaan). It delivers the *calculated* bolus and records the carbs. Tämä on perinteinen pikalaskuri.
+- **Laskuri** — suorittaa koko **boluslaskurin** määritetyille hiilihydraateille käyttäen nykyistä **verensokeria, IOB:tä, COB:tä ja trendiä** (alla olevien *Laskurin asetukset* -asetusten mukaan). Se annostelee *lasketun* boluksen ja kirjaa hiilihydraatit. Tämä on perinteinen pikalaskuri.
 - **Insuliini** — annostelee **kiinteän, ennalta asettamasi insuliinimäärän** — ilman laskentaa.
 - **Hiilihydraatit** — kirjaa määritetyt **hiilihydraatit ainoastaan**, **ilman bolusta**.
 
 ---
 
-## Calculator Options (Wizard mode)
+## Laskurin asetukset (Laskuri-tila)
 
 **Laskuri**-tilan painikkeelle valitset, mitä tietoja laskenta käyttää:
 
@@ -49,19 +49,19 @@ Editorin yläreunan valitsin — **Laskuri / Insuliini / Hiilihydraatit** — m�
 - **Boluksen prosenttiosuus** — skaalaa laskettua bolusta.
 - **Lisää eCarbs** — ajastaa lisäksi jatketut hiilihydraatit.
 
-![Calculator Options, Bolus percentage and Device Selection](../images/v4/QuickWizard/quickwizard_options.png)
+![Laskurin asetukset, Boluksen prosenttiosuus ja Laitteen valinta](../images/v4/QuickWizard/quickwizard_options.png)
 
 ---
 
-## Validity — when the button appears
+## Voimassaolo — milloin painike näkyy
 
-(quickwizard_validity)= **Voimassaoloaika** (*Alkaen / Asti*) määrää, **milloin** pikalaskuri näytetään ja on käytettävissä. Esimerkiksi aikavälille **06:00–10:00** asetettu painike näkyy vain aamulla — joten *Breakfast*-pikalaskuri ei sotke näyttöäsi (eikä tule napautetuksi vahingossa) päivällisellä. Aikavälin ulkopuolella painike on piilotettu **Hoidot**-valikosta ja [pikatoimintopalkista](QuickLaunch.md). A toolbar button is not deleted: it comes back when the window opens again.
+(quickwizard_validity)= **Voimassaoloaika** (*Alkaen / Asti*) määrää, **milloin** pikalaskuri näytetään ja on käytettävissä. Esimerkiksi aikavälille **06:00–10:00** asetettu painike näkyy vain aamulla — joten *Breakfast*-pikalaskuri ei sotke näyttöäsi (eikä tule napautetuksi vahingossa) päivällisellä. Aikavälin ulkopuolella painike on piilotettu **Hoidot**-valikosta ja [pikatoimintopalkista](QuickLaunch.md). Työkalupalkin painiketta ei poisteta: se palaa, kun aikaväli alkaa uudelleen.
 
-When the valid time range is shorter than 4 hours, the button is also hidden for 30 minutes after you use it, so that the same meal is not entered twice by mistake.
+Kun voimassaoloaika on alle 4 tuntia, painike piilotetaan myös 30 minuutiksi käytön jälkeen, jotta samaa ateriaa ei syötetä vahingossa kahdesti.
 
 ---
 
-## Invocation points — where you use it
+## Käyttökohdat — missä sitä käytetään
 
 **Laitteen valinta** -kytkimet määräävät, missä kukin pikalaskuri näkyy:
 
@@ -77,7 +77,7 @@ Puhelimessa pikalaskurit näkyvät alhaalta nousevan **Hoidot**-paneelin yläosa
 
 ![Pikalaskurit (ylhäällä) avoimessa Hoidot-paneelissa](../images/v4/QuickWizard/quickwizard_in_treatments.png)
 
-…and as a quick-action button on the overview:
+…ja pikatoimintopainikkeena yleisnäkymässä:
 
 ![Pikalaskurin pikatoimintopainike yleisnäkymässä](../images/v4/QuickWizard/quickwizard_overview.png)
 
@@ -91,13 +91,13 @@ Pikalaskuri hylätään, jos sen annos on suurempi kuin maksimibolus tai jos sen
 
 ---
 
-## Adding and removing
+## Lisääminen ja poistaminen
 
 - **➕ Add** — luo uusi pikalaskuri.
-- **⧉ Clone** — duplicate one as a starting point.
+- **⧉ Kloonaa** — kopioi olemassa oleva pohjaksi.
 - **🗑️ Delete** — poista pikalaskuri.
 
-Kun pikalaskureita on kaksi tai enemmän, voit myös muuttaa niiden järjestystä karusellissa: napauta yläpalkin **Järjestä uudelleen**-kuvaketta (⇅), siirrä keskellä olevaa korttia **◀ / ▶ -siirtopainikkeilla** ja vahvista sitten **✓**-painikkeella. (The controls look the same as [reordering profiles](ProfileSwitch-ProfilePercentage.md).)
+Kun pikalaskureita on kaksi tai enemmän, voit myös muuttaa niiden järjestystä karusellissa: napauta yläpalkin **Järjestä uudelleen**-kuvaketta (⇅), siirrä keskellä olevaa korttia **◀ / ▶ -siirtopainikkeilla** ja vahvista sitten **✓**-painikkeella. (Painikkeet näyttävät samalta kuin [profiilien järjestyksen muuttamisessa](ProfileSwitch-ProfilePercentage.md).)
 
 Pikalaskurit kuuluvat synkronoituihin asetuksiin, joten ne jaetaan master-laitteen ja yhdistettyjen client-laitteiden kesken.
 

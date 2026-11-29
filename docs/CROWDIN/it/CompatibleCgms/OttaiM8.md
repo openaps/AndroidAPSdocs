@@ -13,7 +13,7 @@ Attiva la trasmissione (broadcast) nell'app Ottai:
 
 1. Seleziona Profile
 2. Ottai hub
-3. Tap Share with AAPS, accept the third party data transfer agreement
+3. Tocca Share with AAPS e accetta l'accordo sul trasferimento dei dati a terze parti
 4. Attiva Share glucose data with AAPS
 
 ![Ottai](../images/Ottai.png)

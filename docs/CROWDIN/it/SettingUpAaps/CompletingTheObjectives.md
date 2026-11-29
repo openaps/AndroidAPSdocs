@@ -1,14 +1,14 @@
-# Completing the Objectives
+# Obiettivi
 
-**AAPS** has a series of **Objectives** required to be completed to help the user progress from basic open looping to hybrid closed looping and full **AAPS** functionality. Completing the **Objectives** aims to ensure you have:
+**AAPS** ha una serie di **Obiettivi** da completare. Ti aiutano a passare dal semplice loop aperto al loop chiuso ibrido e a tutte le funzioni di **AAPS**. Completare gli **Obiettivi** serve a far sì che tu abbia:
 
-* Configured everything correctly in your **AAPS** setup;
-* Learned about the essential features of **AAPS**; and
-* A basic understanding of what your system can do, in order to help instill confidence when using **AAPS**.
+* configurato correttamente tutto il tuo sistema **AAPS**;
+* imparato le funzioni essenziali di **AAPS**;
+* una conoscenza di base di ciò che il tuo sistema può fare, per sentirti sicuro quando usi **AAPS**.
 
-Quando installi **AAPS** per la prima volta, devi completare ogni obiettivo prima di passare al successivo. New features will gradually be unlocked as progress is made through each **Objective**.
+Quando installi **AAPS** per la prima volta, devi completare ogni obiettivo prima di passare al successivo. Le nuove funzioni si sbloccano a poco a poco, man mano che avanzi negli **Obiettivi**.
 
-**Objectives 1 to 8** will guide you from configuring **AAPS** on your smartphone to “basic” hybrid closed looping. Ci vorranno circa 6 settimane per completarlo. You can proceed up to **Objective 5** using a virtual pump (and using some other method of insulin delivery in the meantime). **Objectives 9 and 10** are designed to test more advanced **AAPS** features with the aim of better control of your diabetes, and will take up to 3 months to complete, possibly longer. Further details on an estimated breakdown of time can be obtained here: [How long will it take?](#preparing-how-long-will-it-take)
+Gli **Obiettivi da 1 a 8** ti guidano dalla configurazione di **AAPS** sul tuo smartphone fino al loop chiuso ibrido "di base". Ci vorranno circa 6 settimane per completarlo. Puoi arrivare fino all'**Obiettivo 5** con un micro virtuale (e, nel frattempo, con un altro metodo per erogare l'insulina). Gli **Obiettivi 9 e 10** servono a mettere alla prova le funzioni più avanzate di **AAPS**, per controllare meglio il tuo diabete. Richiedono fino a 3 mesi, forse di più. Per maggiori dettagli sulla suddivisione stimata dei tempi vedi: [Quanto tempo ci vorrà?](#preparing-how-long-will-it-take)
 
 Oltre ad avanzare negli **Obiettivi**, se necessario puoi anche annullare i tuoi progressi e [tornare a un obiettivo precedente](#CompletingTheObjectives-go-back-in-objectives).
 
@@ -20,43 +20,43 @@ Oltre ad avanzare negli **Obiettivi**, se necessario puoi anche annullare i tuoi
 Dopo aver completato ogni **Obiettivo** è consigliato esportare le impostazioni di **AAPS**!
 ```
 
-It is strongly recommended that you [export your settings](../Maintenance/ExportImportSettings.md) after completing each objective to avoid losing any progress made in **AAPS**. This exporting process creates a **settings file** (.json) which should be backed-up in one or more safe places (e.g. Google Drive, hard disk, email attachment _etc._). This ensures that any progress made in **AAPS** is saved. Se perdi il telefono o cancelli per errore i tuoi progressi, puoi ricaricare il file json in **AAPS** importando un file delle impostazioni recente. Having a backup **settings file** is also required if a new **AAPS** smartphone is required for any reason (upgrading/lost/broken phone _etc._)
+Ti consigliamo vivamente di [esportare le impostazioni](../Maintenance/ExportImportSettings.md) dopo ogni obiettivo completato, per non perdere i progressi fatti in **AAPS**. L'esportazione crea un **file delle impostazioni** (.json) che va salvato in uno o più posti sicuri (per esempio Google Drive, disco fisso, allegato e-mail _ecc._). Così i progressi fatti in **AAPS** sono al sicuro. Se perdi il telefono o cancelli per errore i tuoi progressi, puoi ricaricare il file json in **AAPS** importando un file delle impostazioni recente. Un **file delle impostazioni** di backup serve anche quando hai bisogno di un nuovo smartphone per **AAPS**, per qualsiasi motivo (aggiornamento, telefono perso o rotto _ecc._).
 
 Il file delle **impostazioni** salva non solo i tuoi progressi negli **Obiettivi**, ma anche tutte le impostazioni di **AAPS**, come il **bolo massimo** _ecc._
 
-Se non hai un backup delle impostazioni e succede qualcosa al tuo smartphone con **AAPS**, dovrai ricominciare gli **Obiettivi** dall'inizio. Progressing through the **Objectives** takes time, and having to re-complete them again because for example you lost your smartphone, is a situation to be best avoided.
+Se non hai un backup delle impostazioni e succede qualcosa al tuo smartphone con **AAPS**, dovrai ricominciare gli **Obiettivi** dall'inizio. Avanzare negli **Obiettivi** richiede tempo. Dover rifare tutto, per esempio perché hai perso lo smartphone, è una situazione da evitare.
 
 (objectives-objective1)=
 ## Obiettivo 1: Impostazione della visualizzazione e del monitoraggio, analisi di basali e rapporti
 
-**Objective 1** requires the user to set up their basic technical setup in **AAPS**. Non puoi andare avanti finché questo passo non è completato.
+L'**Obiettivo 1** richiede di impostare la tua configurazione tecnica di base in **AAPS**. Non puoi andare avanti finché questo passo non è completato.
 
-- Select the correct CGM/FGM in [Configuration → BG Source](#Config-Builder-bg-source). See [BG Source](../Getting-Started/CompatiblesCgms.md) for more information.
-- Select the correct Pump in [Configuration → Pump](#Config-Builder-pump) to ensure your pump can communicate with **AAPS**. Select **virtual pump** if you are using a pump model with no **AAPS** driver for looping, or if you want to work through the early **Objectives** while using another system for insulin delivery. See [insulin pump](../Getting-Started/CompatiblePumps.md) for more information.
+- Seleziona il CGM/FGM giusto in [Configurazione → Sorgente Glicemia](#Config-Builder-bg-source). Per maggiori informazioni vedi [CGM compatibili](../Getting-Started/CompatiblesCgms.md) (Sorgente Glicemia).
+- Seleziona il micro giusto in [Configurazione → Micro](#Config-Builder-pump), così il tuo micro può comunicare con **AAPS**. Seleziona il **micro virtuale** se usi un modello di micro senza un driver **AAPS** per il loop, oppure se vuoi svolgere i primi **Obiettivi** usando un altro sistema per erogare l'insulina. Per maggiori informazioni vedi [Micro compatibili](../Getting-Started/CompatiblePumps.md).
 - Se usi Nightscout:
-  - Follow instructions in [Nightscout](../SettingUpAaps/Nightscout.md) page to ensure **Nightscout** can receive and display **AAPS** data.
-  - Note that the URL in **NSClientV3** must be **_without_ "/api/v1/"** at the end - see [Settings → NSClientV3](#Preferences-nsclient).
+  - Segui le istruzioni nella pagina [Nightscout](../SettingUpAaps/Nightscout.md) per assicurarti che **Nightscout** possa ricevere e mostrare i dati di **AAPS**.
+  - Nota: l'URL in **NSClientV3** deve essere **_senza_ "/api/v1/"** alla fine - vedi [Impostazioni → NSClientV3](#Preferences-nsclient).
 - Se usi Tidepool:
-  - Follow instructions in [Tidepool](../SettingUpAaps/Tidepool.md) page to ensure **Tidepool** can receive and display **AAPS** data.
+  - Segui le istruzioni nella pagina [Tidepool](../SettingUpAaps/Tidepool.md) per assicurarti che **Tidepool** possa ricevere e mostrare i dati di **AAPS**.
 
 Nota: *Può essere necessario aspettare la prossima lettura della glicemia del sensore prima che **AAPS** la riconosca.*
 
 (objectives-objective2)=
 ## Obiettivo 2: Impara a controllare AAPS
 
-**Objective 2** requires several ‘tasks’ to be actioned as shown in the screenshot below. Each task shows its status (**1**): the orange "**Not completed yet**" turns into "**Completed, well done!**" as soon as **AAPS** has registered the action. Tap **Hint** (**2**) underneath a task to open the related documentation, in case you are not familiar with a specific action yet.
+L'**Obiettivo 2** richiede di svolgere vari "compiti", come mostra lo screenshot qui sotto. Ogni compito mostra il suo stato (**1**): la scritta arancione "**Non ancora completato**" diventa "**Completato, ben fatto!**" appena **AAPS** registra l'azione. Tocca **Suggerimento** (**2**) sotto un compito per aprire la documentazione relativa, se non conosci ancora quell'azione.
 
 ![Screenshot dell'obiettivo 2](../images/objectives/Objective2_V2_5.png)
 
-Tasks to complete **Objective 2** are:
-- Set your **Profile** to 90% for a duration of 10 min.
-  - _Hint_: Tap your Profile name on the main screen to open the **Profile** screen, then use the **Activate** (▶) button and set percentage and duration. More information in [Profile switch & Profile Percentage](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-  - _Note_: **AAPS** does not accept basal rates below 0.05U/hr. Se il tuo **Profilo** contiene velocità di 0,05 U/h o meno, prima di svolgere questo compito devi creare un **Profilo** temporaneo con velocità basali più alte. Switch back to your normal **Profile** after completing this task.
-- Simulate "taking a shower" by [disconnecting your pump](#AapsScreens-loop-status) in **AAPS** for a duration of 1h.
+I compiti per completare l'**Obiettivo 2** sono:
+- Imposta il tuo **Profilo** al 90% per una durata di 10 minuti.
+  - _Suggerimento_: tocca il nome del tuo Profilo nella schermata principale per aprire la schermata del **Profilo**, poi usa il pulsante **Attiva** (▶) e imposta percentuale e durata. Maggiori informazioni in [Cambio profilo e Percentuale del profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+  - _Nota_: **AAPS** non accetta velocità basali inferiori a 0,05 U/h. Se il tuo **Profilo** contiene velocità di 0,05 U/h o meno, prima di svolgere questo compito devi creare un **Profilo** temporaneo con velocità basali più alte. Dopo aver completato questo compito, torna al tuo **Profilo** normale.
+- Simula la "doccia" [disconnettendo il micro](#AapsScreens-loop-status) in **AAPS** per 1 ora.
   - _Suggerimento_: premi l'icona del loop nella schermata principale per aprire la finestra del Loop, poi scegli una durata sotto **Disconnetti micro**.
 - Termina la "doccia" riconnettendo il micro.
-  - _Hint_: press the "disconnected"-icon to open the loop dialog again and choose **Reconnect Pump**.
-- Set a custom [**Temporary Target**](../DailyLifeWithAaps/TempTargets.md) with a duration of 10 min.
+  - _Suggerimento_: premi l'icona "disconnesso" per riaprire la finestra del loop e scegli **Riconnetti micro**.
+- Imposta un [**Target Temporaneo**](../DailyLifeWithAaps/TempTargets.md) personalizzato con una durata di 10 minuti.
   - _Suggerimento_: premi l'intervallo target nella schermata principale per aprire la schermata del target temporaneo.
 - Mostra il contenuto del plugin **Loop**.
   - _Suggerimento_: apri **Configurazione → Loop** e tocca "**Apri plugin**".
@@ -66,35 +66,35 @@ Tasks to complete **Objective 2** are:
 (objectives-objective3)=
 ## Objective 3: Prove your knowledge
 
-**Objective 3** requires the user to pass a multiple-choice exam which is designed to test your **AAPS** knowledge.
+L'**Obiettivo 3** richiede di superare un esame a risposta multipla, pensato per verificare la tua conoscenza di **AAPS**.
 
-Per alcuni utenti l'**Obiettivo 3** è il più difficile da completare. Leggi la documentazione di **AAPS** insieme alle domande. If you are genuinely stuck after researching the **AAPS** documents, please search the [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw) group for "Objective 3" (because it is likely that your question has been asked before - and answered by the group). These groups can provide friendly hints, or redirect you to the relevant part of the **AAPS** documents.
+Per alcuni utenti l'**Obiettivo 3** è il più difficile da completare. Leggi la documentazione di **AAPS** insieme alle domande. Se sei davvero bloccato dopo aver cercato nella documentazione di **AAPS**, cerca "Objective 3" nel gruppo [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) o [Discord](https://discord.gg/4fQUWHZ4Mw) (è probabile che la tua domanda sia già stata fatta, e che il gruppo abbia già risposto). Questi gruppi possono darti suggerimenti cordiali oppure indicarti la parte giusta della documentazione di **AAPS**.
 
 Nel frattempo:
-- To reduce the number of notifications / decisions you are asked to make (temporary basal rates) while in Open Loop, set a wide target range in your **Profile** _e.g._ 90 - 150 mg/dL or 5.0 - 8.5 mmol/L.
+- Per ridurre il numero di notifiche e di decisioni (velocità basali temporanee) che ti vengono chieste in loop aperto, imposta un intervallo target ampio nel tuo **Profilo**, _ad es._ 90 - 150 mg/dl oppure 5,0 - 8,5 mmol/l.
 - Di notte potresti impostare un limite superiore più largo, o anche disattivare il loop aperto.
 
-To proceed with **Objective 3**, tap a question row to open it. Leggi con attenzione ogni domanda e seleziona la tua risposta (o le tue risposte).
+Per andare avanti con l'**Obiettivo 3**, tocca una riga di domanda per aprirla. Leggi con attenzione ogni domanda e seleziona la tua risposta (o le tue risposte).
 
 Per ogni domanda, le risposte corrette possono essere più di una! Se scegli una risposta sbagliata, la domanda viene bloccata per 1 ora prima che tu possa tornare a rispondere di nuovo. Fai attenzione: la volta successiva l'ordine delle risposte può essere cambiato. Serve a farti leggere con attenzione e capire davvero se ogni risposta è giusta o no.
 
 ```{admonition} __What happens if new question(s) are added to an Objective when I update to a newer version of AAPS?__
 :class: note
-From time to time, new features are added to **AAPS** which may require a new question to be added to the **Objectives**, particularly **Objective 3**. As a result, any new question added to **Objective 3** will be marked as “incomplete” because **AAPS** will require you to action this. Do not worry, as each **Objective** is independent, you will **not lose the existing functionality of AAPS**, providing the other **Objectives** remain completed.
+Ogni tanto vengono aggiunte a **AAPS** nuove funzioni che possono richiedere una nuova domanda negli **Obiettivi**, in particolare nell'**Obiettivo 3**. Per questo motivo ogni nuova domanda aggiunta all'**Obiettivo 3** viene segnata come "incompleta", perché **AAPS** ti chiede di rispondere. Non preoccuparti: ogni **Obiettivo** è indipendente, quindi **non perdi le funzioni già attive di AAPS**, a patto che gli altri **Obiettivi** restino completati.
 ```
 
 ## Obiettivo 4: Avvio in un loop aperto
 
-The purpose of **Objective 4** is to recognize how often **AAPS** will evaluate the user's basal rate against glucose levels, and recommend temporary basal rate adjustments. As part of this **Objective**, you will activate open looping for the first time, and will accept 20 proposed temporary basal rate changes, and if required, apply these manually on your pump. You will also observe the impact of [**Temporary Targets**](../DailyLifeWithAaps/TempTargets.md). If you are not familiar with setting a temporary basal rate change in **AAPS** yet, see the pump actions in the **Manage** sheet ([Where did the Actions tab go?](#screens-action-tab)).
+Lo scopo dell'**Obiettivo 4** è capire ogni quanto **AAPS** confronta la velocità basale con i valori di glicemia e raccomanda modifiche della basale temporanea. In questo **Obiettivo** attiverai per la prima volta il loop aperto e accetterai 20 modifiche proposte della velocità basale temporanea. Se serve, le applicherai a mano sul tuo micro. Osserverai anche l'effetto dei [**Target Temporanei**](../DailyLifeWithAaps/TempTargets.md). Se non sai ancora come impostare una basale temporanea in **AAPS**, guarda le azioni del micro nel foglio **Gestisci** ([Dov'è finita la scheda Azioni?](#screens-action-tab)).
 
-The minimal time to complete this objective: **7 days**. È un tempo di attesa obbligatorio. It is not possible to proceed to the next **Objective**, even if all basal rate changes were enacted already.
+Il tempo minimo per completare questo obiettivo: **7 giorni**. È un tempo di attesa obbligatorio. Non puoi passare al prossimo **Obiettivo** prima, anche se hai già applicato tutte le modifiche della basale.
 
-- Select Open Loop by pressing the [Loop icon](#AapsScreens-loop-status) on the main screen and choosing **Open Loop** as running mode.
+- Seleziona il Loop aperto premendo l'[icona del Loop](#AapsScreens-loop-status) nella schermata principale e scegliendo **Loop aperto** come modalità di esecuzione.
 - Esegui manualmente almeno 20 suggerimenti di basale temporanea nell'arco di 7 giorni: inseriscili nel tuo micro (fisico) e conferma in AAPS di averli accettati. Controlla che queste modifiche della basale compaiano in **AAPS** e in **Nightscout**.
-- Use [**Temp Targets**](../DailyLifeWithAaps/TempTargets.md) when necessary. Dopo aver trattato un'ipoglicemia, usa il target temporaneo predefinito "Ipoglicemia" per evitare che il sistema corregga troppo durante la risalita.
-- If you are still in [Simple Mode](#preferences-simple-mode) at this point, now is probably a good time to switch it off.
+- Usa i [**Target Temporanei**](../DailyLifeWithAaps/TempTargets.md) quando serve. Dopo aver trattato un'ipoglicemia, usa il target temporaneo predefinito "Ipoglicemia" per evitare che il sistema corregga troppo durante la risalita.
+- Se a questo punto sei ancora in [Modalità semplice](#preferences-simple-mode), è probabilmente il momento giusto per disattivarla.
 
-Per ridurre il numero di modifiche della basale proposte in loop aperto, puoi sempre usare i consigli descritti nell'[**Obiettivo 3**](#objectives-objective3). Additionally, you can change the minimum percentage for recommended basal rate changes with the "**Open mode minimum change**" setting in **Settings → Loop**. Più alto è il valore, meno notifiche di cambio riceverai.
+Per ridurre il numero di modifiche della basale proposte in loop aperto, puoi sempre usare i consigli descritti nell'[**Obiettivo 3**](#objectives-objective3). Inoltre puoi cambiare la percentuale minima per le modifiche raccomandate della basale con l'impostazione "**Cambio minimo modalità aperta**" in **Impostazioni → Loop**. Più alto è il valore, meno notifiche di cambio riceverai.
 
 ![Cambio minimo richiesto in loop aperto](../images/objectives/OpenLoop_MinimalRequestChange2.png)
 
@@ -106,24 +106,24 @@ Non devi eseguire ogni singola raccomandazione del sistema!
 (objectives-objective5)=
 ## Obiettivo 5: Comprensione del tuo loop aperto, incluse le relative raccomandazioni sulle basali temporanee
 
-As part of **Objective 5** you will start to understand how temporary basal recommendations are derived. This includes the [determination of basal logic](#aaps-screens-how-predictions-become-a-dosing-decision), analyzing the impact by observing [prediction lines in **AAPS Overview**](#aaps-screens-prediction-lines) (or Nightscout) and looking at the detailed calculations shown on the **OpenAPS SMB** plugin screen (**Configuration → APS → Open plugin**).
+Con l'**Obiettivo 5** inizierai a capire come vengono ricavate le raccomandazioni sulla basale temporanea. Questo include la [determinazione della logica della basale](#aaps-screens-how-predictions-become-a-dosing-decision), l'analisi dell'effetto osservando le [linee di previsione nella **Panoramica di AAPS**](#aaps-screens-prediction-lines) (o in Nightscout) e la lettura dei calcoli dettagliati nella schermata del plugin **OpenAPS SMB** (**Configurazione → APS → Apri plugin**).
 
 Tempo stimato per completare questo obiettivo: **7 giorni**.
 
-This **Objective** requires you to determine and set your “Maximum basal rate” (max-basal) value as described in [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to). Puoi impostare questo valore in [Impostazioni → OpenAPS SMB](#Preferences-openaps-smb-settings). In [simple mode](#preferences-simple-mode), **AAPS** sets this value automatically and you don't need to change it. If you are still using a virtual pump, make sure this safety setting is set in both **AAPS** and your insulin pump.
+Questo **Obiettivo** richiede di determinare e impostare il valore della "Velocità basale massima" (max-basal), come descritto in [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to). Puoi impostare questo valore in [Impostazioni → OpenAPS SMB](#Preferences-openaps-smb-settings). In [modalità semplice](#preferences-simple-mode), **AAPS** imposta questo valore da solo e non devi cambiarlo. Se usi ancora un micro virtuale, assicurati che questa impostazione di sicurezza sia attiva sia in **AAPS** sia nel tuo micro.
 
-You might wish to set your [**Profile** BG target](#profile-glucose-targets) higher than usual until you are comfortable with **AAPS**' calculations and settings. You may wish to experiment with adjusting your **BG target** in your **Profile** being in a tighter range (say, 1 or less mmol/L [20 mg/dL or less] wide) and observe the resulting behavior.
+Finché non ti senti sicuro dei calcoli e delle impostazioni di **AAPS**, potresti impostare il [target glicemico del **Profilo**](#profile-glucose-targets) più alto del solito. Puoi provare a regolare il **target glicemico** del tuo **Profilo** con un intervallo più stretto (diciamo 1 mmol/l o meno [20 mg/dl o meno] di ampiezza) e osservare il comportamento che ne risulta.
 
 ![Segnale di stop](../images/sign_stop.png)
 
 ```{admonition} If you have been using a virtual pump, change to a real insulin pump now!
 :class: note
 
-Se sei in loop aperto con un micro virtuale, **fermati qui**. Only tap **Verify** at the end of this **Objective** once you have changed to using a "real" pump which delivers insulin.
+Se sei in loop aperto con un micro virtuale, **fermati qui**. Premi **Verifica** alla fine di questo **Obiettivo** solo dopo essere passato a un micro "vero" che eroga insulina.
 
 ```
 
-![blank](../images/blank.png)
+![vuoto](../images/blank.png)
 
 (objectives-objective6)=
 ## Obiettivo 6: Avvio della chiusura del loop con sospensione a glicemia bassa
@@ -131,79 +131,79 @@ Se sei in loop aperto con un micro virtuale, **fermati qui**. Only tap **Verify*
 ![Segnale di avvertimento](../images/sign_warning.png)
 ```{admonition} Closed loop will not correct high **BG** values in **Objective 6** as it is limited to **Low Glucose Suspend** only!
 :class: note
-You will still need to correct high BG values by yourself (manually with corrections by pump or pen)!
+Dovrai comunque correggere da solo i valori di glicemia alta (a mano, con correzioni dal micro o dalla penna)!
 ```
 
-As part of **Objective 6** you will close the loop and activate its **Low Glucose Suspend** (LGS) mode while [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) is set to zero. You have to remain in LGS mode for 5 days to complete this **objective**. You should use this time to check if your **Profile** settings are accurate and LGS events are not triggered too often.
+Con l'**Obiettivo 6** chiuderai il loop e attiverai la modalità **Sospensione a glicemia bassa (LGS)**, mentre il [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) è impostato a zero. Per completare questo **obiettivo** devi restare 5 giorni in modalità LGS. Usa questo tempo per controllare che le impostazioni del tuo **Profilo** siano precise e che gli eventi LGS non scattino troppo spesso.
 
-Tempo minimo per completare questo obiettivo: **5 giorni**. È un tempo di attesa obbligatorio. You cannot proceed to the next **Objective** before this time is up.
+Tempo minimo per completare questo obiettivo: **5 giorni**. È un tempo di attesa obbligatorio. Non puoi passare al prossimo **Obiettivo** prima che questo tempo sia trascorso.
 
-It is crucial that your current **Profile** (basal, ISF, IC) have been well tested before you close your loop in **LGS** mode. Incorrect **Profile** settings might force you into hypo situations which have to be treated manually. An accurate **Profile** will help reduce the need for low glucose treatments during the 5 days period.
+È fondamentale che il tuo **Profilo** attuale (basale, ISF, IC) sia stato ben collaudato prima di chiudere il loop in modalità **LGS**. Impostazioni del **Profilo** sbagliate possono portarti in ipoglicemia, e dovrai trattarla a mano. Un **Profilo** preciso aiuta a ridurre i trattamenti per glicemia bassa durante i 5 giorni.
 
-**If you still observe frequent or severe low glucose episodes consider refining your [insulin type's DIA](#Config-Builder-insulin-dia), basal, ISF and carb ratios.** Please refer to the [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw) group which has much discussion on this.
+**Se hai ancora ipoglicemie frequenti o gravi, valuta di rivedere il [DIA del tuo tipo di insulina](#Config-Builder-insulin-dia), la basale, l'ISF e i rapporti dei carboidrati.** Nel gruppo [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) o [Discord](https://discord.gg/4fQUWHZ4Mw) se ne discute molto.
 
 
-During **Objective 6**, **AAPS** will override the maxIOB setting to zero. **This override will end when moving to Objective 7.**
+Durante l'**Obiettivo 6**, **AAPS** porta a zero l'impostazione maxIOB. **Questa modifica termina quando passi all'Obiettivo 7.**
 
-This means that when you are on **Objective 6**, if sensor glucose levels are dropping, **AAPS** will reduce your basal insulin delivery for you. But, if sensor glucose levels are rising, **AAPS** will increase the basal rate above your **Profile** value only if **basal IOB** is negative as a result of a previous **LGS**. Otherwise, **AAPS** will not increase basal above your current profile value, even if glucose levels are rising. This caution is to avoid hypos as you are learning to use **AAPS**.
+Quindi, nell'**Obiettivo 6**, se la glicemia del sensore scende, **AAPS** riduce per te l'erogazione di insulina basale. Ma se la glicemia del sensore sale, **AAPS** aumenta la velocità basale sopra il valore del tuo **Profilo** solo se la **basale IOB** è negativa a causa di un **LGS** precedente. Altrimenti **AAPS** non aumenta la basale oltre il valore del tuo profilo attuale, anche se la glicemia sale. Questa cautela serve a evitare le ipoglicemie mentre impari a usare **AAPS**.
 
-**As a consequence, you have to handle high glucose values with manual insulin bolus corrections.**
+**Di conseguenza, devi gestire i valori di glicemia alta con boli di correzione manuali.**
 
-- If your IOB is negative (see screenshot below) a temporary basal rate (TBR) > 100% can be triggered in **Objective 6**.
+- Se il tuo IOB è negativo (vedi lo screenshot qui sotto), nell'**Obiettivo 6** può partire una velocità basale temporanea (TBR) > 100%.
 
 ![Esempio di IOB negativo](../images/objectives/Objective6_negIOB.png)
 
 - Imposta l'intervallo target un po' più alto di quello che useresti di solito, per sicurezza e per avere un margine.
-- Enable 'Low Glucose Suspend' mode by pressing the Loop icon on the main screen and choosing **Low Glucose Suspend** as running mode.
+- Attiva la modalità "Sospensione a glicemia bassa" premendo l'icona del Loop nella schermata principale e scegliendo **Sospensione a glicemia bassa (LGS)** come modalità di esecuzione.
 - Osserva le basali temporanee attive guardando il testo turchese della basale nella schermata principale (OVERVIEW) o la basale turchese disegnata nel grafico della schermata principale.
 - Per un certo periodo potresti avere picchi dopo aver trattato un'ipoglicemia, senza che il sistema possa aumentare la basale durante la risalita.
 
 (objectives-objective7)=
 ## Obiettivo 7: Regolazione del loop chiuso, aumento di maxIOB sopra 0 e abbassamento graduale dei target glicemici
 
-To complete **Objective 7** you have to close your loop and raise your [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over). **maxIOB** was zeroed out automatically in **Objective 6**, due to the Low Glucose Suspend mode. Ora non è più così. **AAPS** will start to use your defined maxIOB value to correct high glucose values. In [simple mode](#preferences-simple-mode), **AAPS** sets maxIOB automatically and you don't need to change it.
+Per completare l'**Obiettivo 7** devi chiudere il loop e alzare il [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over). **maxIOB** è stato azzerato automaticamente nell'**Obiettivo 6**, a causa della modalità Sospensione a glicemia bassa. Ora non è più così. **AAPS** inizia a usare il valore maxIOB che hai definito per correggere i valori di glicemia alta. In [modalità semplice](#preferences-simple-mode), **AAPS** imposta maxIOB da solo e non devi cambiarlo.
 
-Tempo minimo per completare questo obiettivo: **1 giorno**. È un tempo di attesa obbligatorio. It is not possible to proceed to the next **Objective** until this period of time has expired.
+Tempo minimo per completare questo obiettivo: **1 giorno**. È un tempo di attesa obbligatorio. Non puoi passare al prossimo **Obiettivo** finché questo periodo non è trascorso.
 
-- Seleziona **Loop chiuso** premendo l'[icona del Loop](#AapsScreens-loop-status) nella schermata principale e scegliendo **Loop chiuso** come modalità di esecuzione. Stay in **Closed Loop** over a period of 1 day.
+- Seleziona **Loop chiuso** premendo l'[icona del Loop](#AapsScreens-loop-status) nella schermata principale e scegliendo **Loop chiuso** come modalità di esecuzione. Resta in **Loop chiuso** per 1 giorno.
 
 - Alza piano il tuo 'IOB massimo per SMB' (in OpenAPS si chiama 'max-iob') sopra 0, finché trovi le impostazioni più adatte a te.
 
-The default recommendation for this setting is “**average meal bolus + 3x max daily basal**”, where “max daily basal” is the maximum hourly value in any time segment of the day.
+La raccomandazione predefinita per questa impostazione è "**bolo medio del pasto + 3 volte la basale massima giornaliera**", dove "basale massima giornaliera" è il valore orario più alto in qualsiasi fascia oraria della giornata.
 
 ![basale massima giornaliera](../images/MaxDailyBasal2.png)
 
 Questa raccomandazione va vista come un punto di partenza. Se usi questa regola ma vedi che AAPS eroga troppa insulina quando la glicemia sale, potresti dover:
 * abbassa il valore "IOB massimo per SMB";
-* review your **Profile** settings, only making one adjustment at a time.
+* controlla le impostazioni del tuo **Profilo**, cambiando una sola cosa alla volta.
 
-Alternatively, if you are very insulin resistant, raise the **maxIOB** value very cautiously.
+In alternativa, se sei molto insulino-resistente, alza il valore **maxIOB** con molta cautela.
 
-Once confident on how much **maxIOB** suits your looping patterns, lower your **BG targets** to your desired level.
+Quando hai capito quanto **maxIOB** è adatto al tuo modo di usare il loop, abbassa i tuoi **target glicemici** al livello che desideri.
 
 (objectives-objective8)=
 ## Obiettivo 8: Adatta basali e rapporti se necessario, quindi attiva Autosens
 
-As part of this **objective**, you will revisit your **Profile**'s performance and will use [Autosens](#Open-APS-features-autosens) functionality as an indicator for wrong settings.
+In questo **obiettivo** riesaminerai le prestazioni del tuo **Profilo** e userai la funzione [Autosens](#Open-APS-features-autosens) come indicatore di impostazioni sbagliate.
 
-Tempo minimo per completare questo obiettivo: **7 giorni**. È un tempo di attesa obbligatorio. It is not possible to proceed to the next **Objective** until this period of time has expired.
+Tempo minimo per completare questo obiettivo: **7 giorni**. È un tempo di attesa obbligatorio. Non puoi passare al prossimo **Obiettivo** finché questo periodo non è trascorso.
 
-Enable [Autosens](../DailyLifeWithAaps/KeyAapsFeatures.md) over a period of 7 days (in [simple mode](#preferences-simple-mode) it is enabled by default) and watch [**Overview**'s graph white line](#AapsScreens-section-g-additional-graphs) showing your insulin sensitivity rising or falling due to exercise or hormones etc. Keep an eye on the **OpenAPS SMB** plugin screen (**Configuration → APS → Open plugin**) which shows **AAPS** adjusting the sensitivity, basals and targets accordingly.
+Attiva [Autosens](../DailyLifeWithAaps/KeyAapsFeatures.md) per 7 giorni (in [modalità semplice](#preferences-simple-mode) è attivo di default) e osserva la [linea bianca nel grafico della **Panoramica**](#AapsScreens-section-g-additional-graphs): mostra la tua sensibilità all'insulina che sale o scende per sport, ormoni ecc. Tieni d'occhio la schermata del plugin **OpenAPS SMB** (**Configurazione → APS → Apri plugin**), dove **AAPS** adatta di conseguenza sensibilità, basali e target.
 
-This is a good time to review your settings for [Sensitivity Detection](#Config-Builder-sensitivity-detection). You can view your sensitivity on the main screen in an [additional graph](#AapsScreens-section-g-additional-graphs).
+È un buon momento per rivedere le tue impostazioni di [Rilevamento sensibilità](#Config-Builder-sensitivity-detection). Puoi vedere la tua sensibilità nella schermata principale, in un [grafico aggiuntivo](#AapsScreens-section-g-additional-graphs).
 
-Additionally, you can use [Autotune](#autotune-how-autotune-calculates-adjustments) as a one off to check your basals remain accurate or do a traditional basal test.
+Inoltre puoi usare [Autotune](#autotune-how-autotune-calculates-adjustments) una tantum per controllare che le tue basali siano ancora precise, oppure fare un test tradizionale della basale.
 
 (objectives-objective9)=
 ## Obiettivo 9: Abilitazione di funzioni oref1 aggiuntive per l'uso diurno, come il super micro bolo (SMB)
 
-In **Objective 9**, you will tackle and use **"Super Micro Bolus (SMB)"** as one core functionality. Dopo le letture obbligatorie avrai capito bene cosa sono gli SMB, come funzionano e perché, dopo un SMB, la basale viene messa temporaneamente a zero (zero-temping).
+Nell'**Obiettivo 9** affronterai e userai il **"Super Micro Bolo (SMB)"**, una funzione centrale. Dopo le letture obbligatorie avrai capito bene cosa sono gli SMB, come funzionano e perché, dopo un SMB, la basale viene messa temporaneamente a zero (zero-temping).
 
 Tempo minimo per completare questo obiettivo: **28 giorni**. È un tempo di attesa obbligatorio. Non puoi passare all'Obiettivo successivo prima che sia passato questo tempo.
 
-- The [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb) and [oref1 coverage in the openAPS docs](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html) are must-reads to understand **SMB** and the concept of **zero-temping**.
-- Once done, you can [raise maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) to get **SMBs** working more effectively. maxIOB now includes all **IOB**, not just accumulated basal. This threshold pauses **SMBs** until IOB drops below this value (_e.g._ **maxIOB** is set to 7U and a bolus of 8U is given to cover a meal: SMBs will be paused and not given unless **IOB** drops below 7U). A good start is setting **maxIOB** = **average meal bolus + 3x max daily basal** where "max daily basal" is the maximum hourly value in any time segment of the day. Vedi l'[obiettivo 7](#objectives-objective7) come riferimento.
-- Evaluate your carb absorption rate and consider changing the “min_5m_carbimpact”-parameter in [Settings → Absorption settings → min_5m_carbimpact](#Preferences-min_5m_carbimpact) if you find it too slow or too fast.
+- La [sezione SMB di questa documentazione](#Open-APS-features-super-micro-bolus-smb) e la [parte su oref1 nella documentazione di openAPS](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html) sono letture obbligatorie per capire gli **SMB** e il concetto di **zero-temping**.
+- Poi puoi [alzare il maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) per far funzionare meglio gli **SMB**. Ora maxIOB include tutto l'**IOB**, non solo la basale accumulata. Questa soglia sospende gli **SMB** finché l'IOB non scende sotto questo valore (_ad es._ se **maxIOB** è 7 U e fai un bolo di 8 U per coprire un pasto: gli SMB restano in pausa e non vengono erogati finché l'**IOB** non scende sotto 7 U). Un buon punto di partenza è impostare **maxIOB** = **bolo medio del pasto + 3 volte la basale massima giornaliera**, dove "basale massima giornaliera" è il valore orario più alto in qualsiasi fascia oraria della giornata. Vedi l'[obiettivo 7](#objectives-objective7) come riferimento.
+- Valuta la velocità di assorbimento dei carboidrati e pensa di cambiare il parametro "min_5m_carbimpact" in [Impostazioni → Impostazioni assorbimento → min_5m_carbimpact](#Preferences-min_5m_carbimpact) se ti sembra troppo lento o troppo veloce.
 
 (objectives-objective10)=
 ## Obiettivo 10: Automazione
@@ -212,39 +212,39 @@ Le **Automazioni** diventano disponibili quando inizi l'**Obiettivo 10**.
 
 Tempo minimo per completare questo obiettivo: **28 giorni**. È un tempo di attesa obbligatorio. Non puoi passare all'Obiettivo successivo prima che sia passato questo tempo.
 
-Read the documentation page [Automation](../DailyLifeWithAaps/Automations.md) first.
+Leggi prima la pagina di documentazione [Automazioni](../DailyLifeWithAaps/Automations.md).
 
-Set up the most basic automation rule; for example trigger an Android notification in a few minutes:
+Crea la regola di automazione più semplice; per esempio, fai partire una notifica Android tra pochi minuti:
 - Apri **Gestisci → Automazione** e tocca il pulsante **+** (**Aggiungi regola**).
 - Inserisci un **Nome task**, per esempio "La mia prima notifica di automazione".
 - Sotto **Condizione**, tocca "**MODIFICA**".
   - Tocca "**Aggiungi trigger**" e seleziona "**Ora**". **AAPS** crea una voce per oggi all'ora attuale.
-  - Change the time so that it triggers in a few minutes.
+  - Cambia l'ora in modo che scatti tra pochi minuti.
   - Tocca l'icona **Salva** (in alto a destra) per tornare alla regola.
 - Sotto **Azione**, tocca "**AGGIUNGI**" e seleziona "**Notifica**".
-  - Enter a message in the action card, for example "My first automation".
-- Tap the **Save** icon (top right) and make sure the rule is **Enabled**.
+  - Scrivi un messaggio nella scheda dell'azione, per esempio "La mia prima automazione".
+- Tocca l'icona **Salva** (in alto a destra) e controlla che la regola sia **Abilitato**.
 - Aspetta che l'orario faccia partire la notifica (a seconda del telefono può arrivare con qualche minuto di ritardo)
 
-Poi puoi provare a creare un'**Automazione** più utile. The documentation page gives a few examples, and you can search for "Automation" screenshots on the [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) group. There is also a dedicated channel in the [Discord](https://discord.gg/4fQUWHZ4Mw) community.
+Poi puoi provare a creare un'**Automazione** più utile. La pagina di documentazione offre alcuni esempi, e nel gruppo [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) puoi cercare screenshot di "Automation". Nella community [Discord](https://discord.gg/4fQUWHZ4Mw) c'è anche un canale dedicato.
 
-For example, if you eat the same thing for breakfast at the same time every morning before school/work, you can create an **Automation** such as "before-breakfast-target" to set a slightly lower **Temporary Target** 30 minutes before having breakfast. In questo caso la tua condizione conterrà probabilmente un "Tempo ricorrente", cioè la scelta di alcuni giorni della settimana (lunedì, martedì, mercoledì, giovedì, venerdì) e di un orario preciso (06:30). L'azione sarà "Avvia target temporaneo" con un valore target più basso del solito e una durata di 30 minuti.
+Per esempio, se ogni mattina fai la stessa colazione alla stessa ora prima di scuola o lavoro, puoi creare un'**Automazione** come "target-prima-colazione" che imposta un **Target Temporaneo** un po' più basso 30 minuti prima di fare colazione. In questo caso la tua condizione conterrà probabilmente un "Tempo ricorrente", cioè la scelta di alcuni giorni della settimana (lunedì, martedì, mercoledì, giovedì, venerdì) e di un orario preciso (06:30). L'azione sarà "Avvia target temporaneo" con un valore target più basso del solito e una durata di 30 minuti.
 
 ## Quando tutti gli obiettivi sono completati
 
-Once you have accomplished all the **Objectives**, the list shows each of them with a tick and the date it was accomplished. The **Objectives** item disappears from the bottom navigation; you can still open the list with **Configuration → Constraints → Objectives → Open plugin**.
+Quando hai raggiunto tutti gli **Obiettivi**, l'elenco mostra ognuno con una spunta e la data in cui l'hai raggiunto. La voce **Obiettivi** scompare dalla navigazione in basso; puoi comunque aprire l'elenco con **Configurazione → Vincoli → Obiettivi → Apri plugin**.
 
-![All objectives accomplished](../images/objectives/objectives_completed.png)
+![Tutti gli obiettivi raggiunti](../images/objectives/objectives_completed.png)
 
-Press "**More**" under an objective to see its tasks again:
+Premi "**Di Più**" sotto un obiettivo per rivederne i compiti:
 
-![Details of an accomplished objective](../images/objectives/objective_1_details.png)
+![Dettagli di un obiettivo raggiunto](../images/objectives/objective_1_details.png)
 
 (CompletingTheObjectives-go-back-in-objectives)=
 ## Tornare indietro negli obiettivi
 
-If you wish to go back in the **Objectives** for whatever reason, open the finished **Objective** with "**More**" and tap "**Reset finished state**":
+Se per qualche motivo vuoi tornare indietro negli **Obiettivi**, apri l'**Obiettivo** finito con "**Di Più**" e tocca "**Reset stato completato**":
 
 ![Tornare indietro negli obiettivi](../images/objectives/Objective_ClearFinished.png)
 
-In the same way, the **Objective** you are currently working on can be restarted with "**Reset started state**".
+Allo stesso modo, puoi riavviare l'**Obiettivo** su cui stai lavorando con "**Reset stato avviato**".

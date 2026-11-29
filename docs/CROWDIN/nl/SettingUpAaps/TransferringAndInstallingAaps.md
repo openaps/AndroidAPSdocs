@@ -258,7 +258,7 @@ Daarom kunnen we nog geen stapsgewijze instructies schrijven. Dit deel wordt aan
 
 - **AAPS** zelf bouwen, met elk van de drie [bouwmethoden](BuildingAaps.md).
 - Je GitHub-account, je build-repository (AAPS Builder) of fork, en je keystore.
-- Je geïnstalleerde **AAPS** app, je instellingen en je [Doelen](CompletingTheObjectives.md).
+- Je geïnstalleerde **AAPS** app, je instellingen en je [leerdoelen](CompletingTheObjectives.md).
 - Telefoons zonder Google-diensten, en [installaties met ADB](#android-developer-verification-adb) in het algemeen.
 
 ## Waar je hulp kunt krijgen

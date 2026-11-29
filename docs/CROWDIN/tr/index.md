@@ -70,12 +70,12 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ## AAPS dokümantasyon dizini
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Bu dokümantasyonu kullanma
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Dili ve sürümü değiştirme <./NavigateDoc/ChangeLanguageVersion.md>
+Dokümantasyonda arama <./NavigateDoc/SearchDoc.md>
+Doküman güncellemeleri <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
 :caption: 1) Başlarken

@@ -41,7 +41,7 @@ Wear APK atitinka kūrimui pasirinktą [variantą](#browserbuild-variant): `full
 
 Kur rasti Wear APK:
 
-- **AAPS Builder**: on the build page, scroll down to **Artifacts** and download `aaps-wear-….apk` next to the phone app, as shown in [Step 5 – Install the app on your phone](#aaps-builder-step5). Atsisiųskite jį į telefoną, kuriame veikia **AAPS**, jei laikrodžio programėlę diegiate iš telefono (Wear Installer 2 arba Easy Fire Tools), arba į kompiuterį, jei naudojate ADB.
+- **AAPS Builder**: kūrimo puslapyje slinkite žemyn iki **Artifacts** ir atsisiųskite `aaps-wear-….apk`, esantį šalia telefono programėlės, kaip parodyta skyriuje [5 žingsnis – programėlės įdiegimas telefone](#aaps-builder-step5). Atsisiųskite jį į telefoną, kuriame veikia **AAPS**, jei laikrodžio programėlę diegiate iš telefono (Wear Installer 2 arba Easy Fire Tools), arba į kompiuterį, jei naudojate ADB.
 
   ![Artefaktai (Artifacts) su telefono ir laikrodžio programėlėmis](../images/Building-the-App/CI/AapsBuilder52_Artifacts.png)
 

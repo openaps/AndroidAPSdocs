@@ -1,226 +1,226 @@
 (Insulin-Concentration)=
-# Insulin Concentration
+# Insuliinin pitoisuus
 
 ```{warning}
-All commercial pumps are designed to be used with Insulin U100 **ONLY**. Using another insulin concentration in a pump can be dangerous. Although more and more users run AAPS with other concentrations, the conversion must always be managed and often leads to errors (even for very skilled users!).
+Kaikki kaupalliset pumput on suunniteltu käytettäviksi **VAIN** U100-insuliinin kanssa. Muun insuliinipitoisuuden käyttäminen pumpussa voi olla vaarallista. Vaikka yhä useampi käyttäjä käyttää AAPS:ää muiden pitoisuuksien kanssa, muunnos on aina hallittava ja se johtaa usein virheisiin (jopa hyvin kokeneilla käyttäjillä!).
 ```
 
-## Reminder of the basics of insulin
+## Insuliinin perusasioiden kertaus
 
-This chapter covers the essential concepts of insulin measurement and delivery.
+Tässä luvussa käydään läpi insuliinin mittaamisen ja annostelun keskeiset käsitteet.
 
-### The insulin unit: a measure of action
+### Insuliiniyksikkö: vaikutuksen mitta
 
-Insulin is measured in **International Units (IU)**, which quantify its biological activity (power to lower blood sugar), not just its physical mass.
+Insuliinia mitataan **kansainvälisinä yksikköinä (IU)**, jotka kuvaavat sen biologista aktiivisuutta (kykyä laskea verensokeria), eivät pelkkää fyysistä massaa.
 
-- **Definition:** 1 IU corresponds to the activity of a specific amount of insulin, standardized to **approximately 0.04167 mg**.
-- **Key Point:** A "unit" means the same biological effect across all insulin types, ensuring consistent dosing.
+- **Määritelmä:** 1 IU vastaa tietyn insuliinimäärän aktiivisuutta, joka on standardoitu **noin 0,04167 mg:aan**.
+- **Tärkeää:** ”Yksikkö” tarkoittaa samaa biologista vaikutusta kaikissa insuliinityypeissä, mikä takaa yhdenmukaisen annostelun.
 
-### Insulin concentrations
+### Insuliinipitoisuudet
 
-Insulin comes in different strengths, defined by the number of units per millilitre (ml).
+Insuliinia on eri vahvuisena, ja vahvuus määritellään yksikköinä millilitraa (ml) kohden.
 
-- **U100:** The global standard, containing **100 IU/ml**.
-- **U200-U500:** More concentrated insulins (e.g. U200 has 200 IU/ml) for smaller injection volumes.
-- **U40/U50:** Less common, historical concentrations (40 IU/ml and 50 IU/ml). **U40 requires U40-specific syringes.**
-- **Manual Dilution:** A clinical practice to create highly diluted insulin (e.g. U50, U10) for rare cases like neonatal use or extreme sensitivity. This requires meticulous pharmacy preparation.
+- **U100:** Maailmanlaajuinen standardi, sisältää **100 IU/ml**.
+- **U200–U500:** Väkevämmät insuliinit (esim. U200 sisältää 200 IU/ml) pienempiä pistosmääriä varten.
+- **U40/U50:** Harvinaisempia, historiallisia pitoisuuksia (40 IU/ml ja 50 IU/ml). **U40 vaatii U40-insuliinille tarkoitetut ruiskut.**
+- **Laimentaminen käsin:** Kliininen käytäntö, jolla valmistetaan hyvin laimeaa insuliinia (esim. U50, U10) harvinaisiin tilanteisiin, kuten vastasyntyneiden hoitoon tai äärimmäiseen insuliiniherkkyyteen. Tämä vaatii huolellista apteekkivalmistusta.
 
 ```{admonition} Critical Warning
 :class: danger
-Using a concentration with a non-matching device is extremely dangerous and can cause a severe overdose or underdose. **Always triple-check that the insulin concentration matches the syringe, pen, or pump specifications.**
+Pitoisuuden käyttäminen laitteella, jolle se ei sovi, on erittäin vaarallista ja voi aiheuttaa vakavan yli- tai aliannostuksen. **Tarkista aina kolmesti, että insuliinin pitoisuus vastaa ruiskun, kynän tai pumpun määrityksiä.**
 ```
 
-## When is a non-standard concentration used?
+## Milloin käytetään muuta kuin standardipitoisuutta?
 
-While insulin pumps are designed for U100 insulin, certain specific medical situations require non-standard concentrations. These scenarios require extreme caution and meticulous management.
+Vaikka insuliinipumput on suunniteltu U100-insuliinille, tietyt lääketieteelliset tilanteet vaativat muita kuin standardipitoisuuksia. Nämä tilanteet vaativat äärimmäistä varovaisuutta ja huolellista hallintaa.
 
-### Use Case 1: diluted insulin for very low doses
+### Käyttötapaus 1: laimennettu insuliini hyvin pieniin annoksiin
 
-- **Scenario:** Managing type 1 diabetes in very young babies and toddlers.
-- **Problem:** Their insulin needs are so low that the pump's minimum deliverable dose (e.g. 0.05 U) may still be too large, leading to difficulty in achieving precise glycemic control and a high risk of hypoglycemia.
-- **Solution:** Use highly diluted insulin (e.g. U10, which is 10 IU/ml).
-- **Effect:** This increases the volume of fluid delivered per unit of insulin. By making the "packages" of insulin larger in volume but weaker in concentration, it allows much finer adjustments and greater dosing accuracy with the pump's existing settings.
+- **Tilanne:** Tyypin 1 diabeteksen hoito hyvin pienillä vauvoilla ja taaperoilla.
+- **Ongelma:** Heidän insuliinintarpeensa on niin pieni, että pumpun pienin annosteltava annos (esim. 0,05 U) voi silti olla liian suuri. Tarkka glukoositasapaino on silloin vaikea saavuttaa, ja hypoglykemian riski on suuri.
+- **Ratkaisu:** Käytä hyvin laimeaa insuliinia (esim. U10, eli 10 IU/ml).
+- **Vaikutus:** Tämä suurentaa nestemäärää, joka annostellaan insuliiniyksikköä kohden. Kun insuliinin ”paketeista” tehdään tilavuudeltaan suurempia mutta pitoisuudeltaan heikompia, annosta voi säätää paljon hienojakoisemmin ja annostelu on tarkempaa pumpun nykyisillä asetuksilla.
 
 ```{admonition} Critical Safety Note on Dilution
 :class: danger
-Insulin dilution is a high-risk procedure that must never be attempted at home without specific training and medical supervision. It must be performed by a healthcare professional or a trained caregiver using sterile diluent specifically designed for that insulin type. **Never use tap water, saline, or any other fluid**, as this can deactivate the insulin, alter its action, and introduce dangerous contaminants.
+Insuliinin laimentaminen on suuren riskin toimenpide, jota ei saa koskaan yrittää kotona ilman erityistä koulutusta ja lääkärin valvontaa. Sen saa tehdä vain terveydenhuollon ammattilainen tai koulutettu omainen käyttäen steriiliä laimennusnestettä, joka on tarkoitettu juuri kyseiselle insuliinityypille. **Älä koskaan käytä vesijohtovettä, keittosuolaliuosta tai mitään muuta nestettä**, sillä ne voivat tehdä insuliinista tehottoman, muuttaa sen vaikutusta ja tuoda mukanaan vaarallisia epäpuhtauksia.
 ```
 
-### Use Case 2: concentrated insulin for high insulin needs or significant insulin resistance
+### Käyttötapaus 2: väkevämpi insuliini suureen insuliinintarpeeseen tai merkittävään insuliiniresistenssiin
 
-- **Scenario:** Managing adults or adolescents with significant insulin resistance, or individuals who experience localized pain from the additives in standard insulin.
-- **Problem:**
-  1. **High Needs:** Very high daily insulin requirements can exceed the pump's maximum bolus or daily delivery limits.
-  1. **Pain:** The preservatives in insulin can cause stinging or irritation upon infusion.
-- **Solution:** Use a more concentrated insulin, such as U200 (200 IU/ml).
-- **Effect:** This delivers the required insulin dose in half the volume. For the user, the pump's internal settings must be adjusted (e.g. basal rates and boluses halved) to account for the doubled concentration, ensuring the correct number of units are delivered. This also reduces the volume of potentially irritating fluid delivered subcutaneously.
+- **Tilanne:** Aikuisten tai nuorten hoito, joilla on merkittävä insuliiniresistenssi, tai henkilöt, joille tavallisen insuliinin lisäaineet aiheuttavat paikallista kipua.
+- **Ongelma:**
+  1. **Suuri tarve:** Hyvin suuri päivittäinen insuliinintarve voi ylittää pumpun maksimiboluksen tai päivittäisen annostelun rajat.
+  1. **Kipu:** Insuliinin säilöntäaineet voivat aiheuttaa kirvelyä tai ärsytystä infuusion aikana.
+- **Ratkaisu:** Käytä väkevämpää insuliinia, kuten U200 (200 IU/ml).
+- **Vaikutus:** Tarvittava insuliiniannos annostellaan puolta pienempänä nestemääränä. Käyttäjän on säädettävä pumpun sisäisiä asetuksia (esim. basaalitasot ja bolukset puolitetaan) kaksinkertaisen pitoisuuden vuoksi, jotta annosteltu yksikkömäärä on oikea. Tämä myös pienentää ihon alle annosteltavan, mahdollisesti ärsyttävän nesteen määrää.
 
-## How to manage insulin concentration with AAPS (AAPS 3 and earlier)?
+## Miten insuliinin pitoisuutta hallitaan AAPS:ssä (AAPS 3 ja aiemmat)?
 
-Using non-U100 insulin in an AAPS loop requires meticulous configuration to align the software's calculations with the actual insulin being delivered. One common method is "Using a Modified Profile".
+Muun kuin U100-insuliinin käyttö AAPS-loopissa vaatii huolellista määritystä, jotta ohjelmiston laskelmat vastaavat todellisuudessa annosteltavaa insuliinia. Yksi yleinen tapa on ”muokatun profiilin käyttö”.
 
-### Using a modified profile
+### Muokatun profiilin käyttö
 
-This method involves tricking AAPS into thinking the patient's insulin needs are lower than they are, to compensate for the pump delivering more concentrated insulin than it is designed for. The use case below is for U200 concentration put into the pump, designed for U100.
+Tässä menetelmässä AAPS saadaan uskomaan, että potilaan insuliinintarve on todellista pienempi. Näin kompensoidaan se, että pumppu annostelee väkevämpää insuliinia kuin mille se on suunniteltu. Alla oleva esimerkki koskee U200-insuliinia U100-insuliinille suunnitellussa pumpussa.
 
-- **The Core Problem:** A pump designed for U100 is calibrated to deliver **10 µL** for **1 unit**. If you fill it with U200 (1 unit of U200 corresponds to **5 µL** of insulin), when you select **1 unit** on the pump it delivers **10 µL** of insulin, but that volume now contains **2 units of U200 insulin**. This leads to a 100% overdose.
+- **Perusongelma:** U100-insuliinille suunniteltu pumppu on kalibroitu annostelemaan **10 µl** **1 yksikköä** kohden. Jos täytät sen U200-insuliinilla (1 yksikkö U200-insuliinia vastaa **5 µl** insuliinia), pumppu annostelee **10 µl** insuliinia, kun valitset pumpussa **1 yksikön**, mutta tämä tilavuus sisältää nyt **2 yksikköä U200-insuliinia**. Tämä johtaa 100 %:n yliannostukseen.
 - **Ratkaisu ”profiilin vaihto 50 %”:** Tämän korjaamiseksi potilaan koko hoitoprofiili skaalataan AAPS:ssä ”kaksi kertaa heikommaksi”.
   1. Käyttäjä luo tavallisen U100-profiilinsa pohjalta uuden profiilin käyttämällä toimintoa ”profiilin vaihto **50 %**”.
-  1. This creates a new profile where:
-     - **Basal rates** are halved.
-     - **Insulin-to-Carb Ratio (IC)** is doubled (e.g. 1:10g becomes 1:20g).
-     - **Insulin Sensitivity Factor (ISF)** is doubled (e.g. 1 unit lowers BG by 50 mg/dL (2.8 mmol/L) becomes 1 unit lowers it by 100 mg/dL (5.6 mmol/L)).
-- **The Corrected Result:** AAPS now believes the patient only needs half the insulin. When it calculates and commands a **1-unit** bolus, the pump (designed for U100 but filled with U200) delivers the **10 µL**, which contains **2 real units of U200 insulin**. Because AAPS calculated this dose based on a "half-strength" profile, this **2 real-unit** delivery is the correct, intended dose. The loop's "half-strength" math aligns with the pump's "double-strength" delivery.
+  1. Näin syntyy uusi profiili, jossa:
+     - **Basaalitasot** puolitetaan.
+     - **Hiilihydraattisuhde (IC)** kaksinkertaistetaan (esim. 1:10 g muuttuu 1:20 g:ksi).
+     - **Insuliiniherkkyys (ISF)** kaksinkertaistetaan (esim. ”1 yksikkö laskee verensokeria 50 mg/dL (2,8 mmol/L)” muuttuu muotoon ”1 yksikkö laskee sitä 100 mg/dL (5,6 mmol/L)”).
+- **Korjattu tulos:** AAPS uskoo nyt, että potilas tarvitsee vain puolet insuliinista. Kun AAPS laskee ja käskee **1 yksikön** boluksen, pumppu (suunniteltu U100-insuliinille mutta täytetty U200-insuliinilla) annostelee **10 µl**, joka sisältää **2 todellista yksikköä U200-insuliinia**. Koska AAPS laski annoksen ”puolivahvan” profiilin perusteella, tämä **2 todellisen yksikön** annos on oikea, tarkoitettu annos. Loopin ”puolivahva” laskenta vastaa pumpun ”kaksinkertaista” annostelua.
 
 ```{admonition} Critical Risks and Common Errors
 :class: caution
 
-This method introduces significant risks by creating a persistent disconnect between the app's data and physical reality.
+Tämä menetelmä tuo merkittäviä riskejä, koska sovelluksen tiedot ja fyysinen todellisuus ovat jatkuvasti ristiriidassa.
 
-**The Primary Error: The "External Bolus" Mismatch**
+**Päävirhe: ”ulkoisen boluksen” ristiriita**
 
-The most common mistake occurs when delivering and logging insulin **outside** of the AAPS-pump system.
+Yleisin virhe tapahtuu, kun insuliinia annostellaan ja kirjataan AAPS–pumppu-järjestelmän **ulkopuolella**.
 
-- **The Scenario:** AAPS, using the modified profile, calculates a **5-unit** bolus for a meal. The user injects this with a U200 pen.
-- **The Dual Error:**
-  1. **Wrong Dose Selection:** The user thinks "AAPS calculates 5 units" and, because of the U200 pen, expects to deliver **5 real units of U200** without any conversion. However, because the profile is halved, the body actually needs **10 real units**. This is a **50% underdose**, which can lead to hyperglycemia.
-  1. **Wrong Insulin-on-Board (IOB) Calculation (Overestimated IOB):** When the user records this external bolus in AAPS, they log **5 units**. This is incorrect. Since the AAPS profile is for U200, **1 unit in AAPS equals 2 real units**. Therefore, the 5 real units delivered by the pen should be logged as **2.5 units** in the app. By logging 5 units, the user overestimates the IOB by 100%. AAPS now thinks there are 5 "concentrated units" on board (equivalent to 10 real units) when only 5 real units are active. This can cause the loop to suppress basal insulin or reduce future boluses, worsening the hyperglycemia risk from the initial underdose.
+- **Tilanne:** AAPS laskee muokatulla profiililla aterialle **5 yksikön** boluksen. Käyttäjä pistää sen U200-kynällä.
+- **Kaksoisvirhe:**
+  1. **Väärä annoksen valinta:** Käyttäjä ajattelee ”AAPS laskee 5 yksikköä” ja odottaa U200-kynän vuoksi annostelevansa **5 todellista yksikköä U200-insuliinia** ilman mitään muunnosta. Koska profiili on kuitenkin puolitettu, keho tarvitsee todellisuudessa **10 todellista yksikköä**. Tämä on **50 %:n aliannostus**, joka voi johtaa hyperglykemiaan.
+  1. **Väärä aktiivisen insuliinin (IOB) laskenta (yliarvioitu IOB):** Kun käyttäjä kirjaa tämän ulkoisen boluksen AAPS:ään, hän kirjaa **5 yksikköä**. Tämä on väärin. Koska AAPS-profiili on U200-insuliinille, **1 yksikkö AAPS:ssä vastaa 2 todellista yksikköä**. Siksi kynällä annostellut 5 todellista yksikköä pitäisi kirjata sovellukseen **2,5 yksikkönä**. Kirjaamalla 5 yksikköä käyttäjä yliarvioi IOB:n 100 %. AAPS luulee nyt, että aktiivisena on 5 ”väkevöityä yksikköä” (vastaa 10 todellista yksikköä), vaikka aktiivisena on vain 5 todellista yksikköä. Tämän vuoksi loop voi vähentää basaali-insuliinia tai pienentää tulevia boluksia, mikä lisää alkuperäisen aliannostuksen aiheuttamaa hyperglykemian riskiä.
 
-**Other Risks:**
+**Muut riskit:**
 
-- **Misleading Data and Reports:** All data within AAPS or Nightscout - including IOB, total daily dose (TDD), and historical reports - is in "concentrated units". This gives a distorted picture to the user and their medical team. A doctor reviewing a report might see a TDD of 30 units and not realize the patient actually received 60 real units, leading to incorrect therapy assessments.
-- **Altered Mental Model:** After prolonged use, the user begins to "think" in the app's halved values. They internalize that their ISF is 100 mg/dL (5.6 mmol/L) or their basal is 0.5 U/hr, forgetting these are "concentrated". This creates a dangerous dependency on the system and a loss of touch with their actual insulin requirements, which is critical for safety during pump failures or app issues.
+- **Harhaanjohtavat tiedot ja raportit:** Kaikki AAPS:n tai Nightscoutin tiedot – myös IOB, päivän kokonaisinsuliiniannos (TDD) ja historiaraportit – ovat ”väkevöityinä yksikköinä”. Tämä antaa vääristyneen kuvan käyttäjälle ja hänen hoitotiimilleen. Raporttia tarkasteleva lääkäri voi nähdä 30 yksikön TDD:n tietämättä, että potilas sai todellisuudessa 60 todellista yksikköä, mikä johtaa vääriin hoitoarvioihin.
+- **Muuttunut ajattelumalli:** Pitkän käytön jälkeen käyttäjä alkaa ”ajatella” sovelluksen puolitetuilla arvoilla. Hän sisäistää, että hänen ISF:nsä on 100 mg/dL (5,6 mmol/L) tai basaalinsa 0,5 U/h, ja unohtaa, että nämä ovat ”väkevöityjä” arvoja. Tämä luo vaarallisen riippuvuuden järjestelmästä, ja käyttäjä menettää otteen todellisesta insuliinintarpeestaan. Se on turvallisuuden kannalta kriittistä pumpun vikaantuessa tai sovelluksen ongelmatilanteissa.
 
-**Conclusion:** This method requires absolute vigilance, forcing the user to constantly convert between a "concentrated world" in the app and the physical world. Any external insulin delivery or data review breaks this mental model and poses a severe risk. It fundamentally changes the meaning of every number in the system.
+**Johtopäätös:** Tämä menetelmä vaatii ehdotonta valppautta, ja käyttäjän on jatkuvasti muunnettava arvoja sovelluksen ”väkevöidyn maailman” ja fyysisen maailman välillä. Mikä tahansa ulkoinen insuliinin annostelu tai tietojen tarkastelu rikkoo tämän ajattelumallin ja aiheuttaa vakavan riskin. Se muuttaa perusteellisesti jokaisen järjestelmän luvun merkityksen.
 ```
 
-## Using the concentration parameter (new feature in AAPS 4.0)
+## Pitoisuusparametrin käyttö (uusi ominaisuus AAPS 4.0:ssa)
 
-To mitigate the risks of using a modified profile, a new feature manages insulin concentration directly within AAPS. This feature handles the conversions automatically, allowing the main application to always work in **Real International Units (IU)**.
+Muokatun profiilin riskien vähentämiseksi uusi ominaisuus hallitsee insuliinin pitoisuutta suoraan AAPS:ssä. Tämä ominaisuus tekee muunnokset automaattisesti, joten itse sovellus toimii aina **todellisina kansainvälisinä yksikköinä (IU)**.
 
-### How it works: automatic conversion
+### Toimintaperiaate: automaattinen muunnos
 
-The core principle is a clear separation between the app's logic and the pump's communication:
+Perusperiaate on sovelluksen logiikan ja pumppuyhteyden selkeä erottaminen:
 
-- **AAPS Uses International Units:** The main AAPS database, algorithms, reports, and logs **always use Real IU**. This means your IOB, TDD, and therapy settings (basal, ISF, IC) reflect the actual biological insulin units.
-- **Pump Driver Uses Concentrated Units:** All values sent to or received from the pump driver are automatically converted to manage "Concentrated Units" within the pump driver, based on the selected concentration.
-  - **Example with U200:** When the user requests a **1 unit bolus**, the pump driver receives **0.5 CU (Concentrated Units)** before sending it to the pump. The pump (set for U100) then delivers **5 µL**, which contains **1 IU of U200 insulin**.
+- **AAPS käyttää kansainvälisiä yksiköitä:** AAPS:n päätietokanta, algoritmit, raportit ja lokit **käyttävät aina todellisia IU-yksiköitä**. Tämä tarkoittaa, että IOB, TDD ja hoitoasetukset (basaali, ISF, IC) vastaavat todellisia biologisia insuliiniyksiköitä.
+- **Pumppuajuri käyttää väkevöityjä yksiköitä:** Kaikki pumppuajurille lähetetyt tai siltä saadut arvot muunnetaan automaattisesti valitun pitoisuuden perusteella ”väkevöidyiksi yksiköiksi”, joita pumppuajuri käsittelee.
+  - **Esimerkki U200-insuliinilla:** Kun käyttäjä pyytää **1 yksikön bolusta**, pumppuajuri saa **0,5 CU (väkevöityä yksikköä)** ennen kuin se lähettää sen pumpulle. Pumppu (asetettu U100-insuliinille) annostelee silloin **5 µl**, joka sisältää **1 IU U200-insuliinia**.
 
-### Benefits and remaining risks
+### Hyödyt ja jäljelle jäävät riskit
 
-**Benefits:**
+**Hyödyt:**
 
-- Eliminates the need for a modified profile and its associated mental conversion errors.
-- Users can always "think" in Real IU.
-- For an external bolus with a pen, just select the expected amount of insulin on the pen (whatever the pen and insulin concentration used). No conversion is needed, as pens U100 and U200 always use IU for unit selection.
-- All AAPS reports and data (TDD, IOB) are in Real IU, providing clarity for the user and their medical team.
-- Removes the risk of miscalculating external boluses, as they are logged in Real IU.
+- Muokattua profiilia ja siihen liittyviä päässälaskuvirheitä ei enää tarvita.
+- Käyttäjät voivat aina ”ajatella” todellisina IU-yksiköinä.
+- Kun annat ulkoisen boluksen kynällä, valitse kynästä vain odotettu insuliinimäärä (riippumatta käytetystä kynästä ja insuliinin pitoisuudesta). Muunnosta ei tarvita, koska U100- ja U200-kynissä yksiköt valitaan aina IU-yksikköinä.
+- Kaikki AAPS:n raportit ja tiedot (TDD, IOB) ovat todellisina IU-yksiköinä, mikä selkeyttää tilannetta käyttäjälle ja hänen hoitotiimilleen.
+- Ulkoisten bolusten väärin laskemisen riski poistuu, koska ne kirjataan todellisina IU-yksiköinä.
 
-**Remaining Risks:**
+**Jäljelle jäävät riskit:**
 
-- **Mental Model Transition:** Users switching from the "modified profile" method must switch their profile back to the correct real profile (i.e. twice as strong if they come from U200), and need time to adjust their **mental model**. After being accustomed to "Concentrated" values in the app, they must re-learn to trust the **real, unhidden IU values** displayed everywhere. This period of adjustment carries a risk of misinterpretation.
-- **Manual Pump Bolus:** Using the pump's own bolus function (bypassing AAPS) results in a 100% overdose, as the pump delivers U200 insulin using U100 volume calculations.
-- **General Warning:** Using non-standard concentrations remains an advanced procedure with risks and is not officially recommended.
+- **Ajattelumallin muutos:** Käyttäjien, jotka siirtyvät pois ”muokatun profiilin” menetelmästä, on vaihdettava profiilinsa takaisin oikeaan todelliseen profiiliin (eli kaksi kertaa vahvempaan, jos he tulevat U200-insuliinista), ja he tarvitsevat aikaa **ajattelumallinsa** muuttamiseen. Kun he ovat tottuneet sovelluksen ”väkevöityihin” arvoihin, heidän on opittava uudelleen luottamaan kaikkialla näytettäviin **todellisiin, piilottamattomiin IU-arvoihin**. Tähän sopeutumisjaksoon liittyy väärintulkinnan riski.
+- **Bolus suoraan pumpusta:** Pumpun oman bolustoiminnon käyttö (AAPS:n ohi) johtaa 100 %:n yliannostukseen, koska pumppu annostelee U200-insuliinia U100-tilavuuslaskelmilla.
+- **Yleinen varoitus:** Muiden kuin standardipitoisuuksien käyttö on edelleen riskejä sisältävä edistynyt menetelmä, eikä sitä suositella virallisesti.
 
 ```{admonition} Never use the pump's own interface (tube pump users) to deliver a bolus manually
 :class: danger
-Stick a permanent note on your pump **"U200 Insulin"** as a reminder, to never forget it!
+Kiinnitä pumppuusi pysyvä muistilappu **”U200-insuliini”**, jotta et koskaan unohda sitä!
 ```
 
-### User interface display
+### Käyttöliittymän näkymät
 
-To provide clarity, the user interface shows both real and concentrated units where relevant. Note that the user interface remains unchanged if the current insulin is U100.
+Selkeyden vuoksi käyttöliittymä näyttää tarvittaessa sekä todelliset että väkevöidyt yksiköt. Huomaa, että käyttöliittymä ei muutu, jos nykyinen insuliini on U100.
 
-**Display Examples:**
+**Esimerkkejä näkymistä:**
 
-- **Bolus Progress Dialog:**
-  - The Bolus Progress dialog is within the core AAPS application, so only the information in IU is shown (consistent with the user selection): **`2.50 U / 10.00 U delivered`**
-- **Pump Driver Interface (Current Status):**
-  - Within the Pump overview, the delivered amount is shown in both units; for example, if `U200` is selected: **`Last Bolus: 10 U (5 CU) (10')`**
+- **Boluksen eteneminen -valintaikkuna:**
+  - Boluksen eteneminen -valintaikkuna on osa AAPS:n pääsovellusta, joten siinä näytetään vain IU-tiedot (käyttäjän valinnan mukaisesti): **`2.50 U / 10.00 U delivered`**
+- **Pumppuajurin näkymä (nykyinen tila):**
+  - Pumpun yleisnäkymässä annosteltu määrä näytetään molempina yksikköinä; esimerkiksi jos `U200` on valittu: **`Last Bolus: 10 U (5 CU) (10')`**
 
-**Please Note:** Both units (U and CU) are only visible in the main Pump overview. Depending on your specific pump, you can have other screens where only the Concentrated Units are shown. Historical data within pump drivers will typically remain in "Concentrated Units".
+**Huomaa:** Molemmat yksiköt (U ja CU) näkyvät vain pumpun pääyleisnäkymässä. Pumpustasi riippuen joissakin muissa näkymissä voidaan näyttää vain väkevöidyt yksiköt. Pumppuajurien historiatiedot ovat yleensä edelleen ”väkevöityinä yksikköinä”.
 
-### Enabling the feature
+### Ominaisuuden käyttöönotto
 
-Due to the inherent safety risks, this parameter is not enabled by default. Ota se käyttöön suorittamalla tehtävä 3 ja ottamalla käyttöön **Insuliinin pitoisuuden tuki** kohdassa Yleiset asetukset.
+Luontaisten turvallisuusriskien vuoksi tämä parametri ei ole oletuksena käytössä. Ota se käyttöön suorittamalla tehtävä 3 ja ottamalla käyttöön **Insuliinin pitoisuuden tuki** kohdassa Yleiset asetukset.
 
-### Create a new insulin with another concentration
+### Uuden insuliinin luominen eri pitoisuudella
 
 Jos haluat luoda insuliinin eri pitoisuudella, avaa ensin **Hallinta → Insuliiniasetukset**.
 
-- Click the "+" icon at the bottom of the screen.
-- Select the new expected concentration from the dropdown menu (U10, U20, U50, U100, U200 are available).
-  - Diluted concentrations like U10, U20 or U50 are for children with very low basal rates.
-  - U200 is more for adults with high insulin needs.
+- Napauta näytön alareunan ”+”-kuvaketta.
+- Valitse uusi haluttu pitoisuus pudotusvalikosta (saatavilla ovat U10, U20, U50, U100 ja U200).
+  - Laimennetut pitoisuudet, kuten U10, U20 tai U50, ovat lapsille, joiden basaalitasot ovat hyvin pieniä.
+  - U200 on lähinnä aikuisille, joiden insuliinintarve on suuri.
 
-  ![The concentration dropdown in Insulin settings](../images/v4/Insulin/insulin_concentration_dropdown.png)
+  ![Pitoisuuden pudotusvalikko Insuliiniasetukset-näkymässä](../images/v4/Insulin/insulin_concentration_dropdown.png)
 
-- Adjust peak time, Duration of Insulin Action (DIA), and customize the Insulin Nickname (optional).
-- Use the save button at the top right of the screen.
+- Säädä huippuaika ja insuliinin vaikutusaika (DIA) ja muokkaa halutessasi insuliinin lempinimeä.
+- Napauta näytön oikeassa yläkulmassa olevaa tallennuspainiketta.
 
 Tässä vaiheessa insuliini on luotu, mutta sitä ei voi valita suoraan **Insuliiniasetukset** -näkymästä.
 
-### Switch concentration from U100 to Uxxx (AAPS 4)
+### Pitoisuuden vaihtaminen U100:sta Uxxx:ään (AAPS 4)
 
 ```{admonition} Switching concentration is only allowed during a reservoir or patch/pod change
 :class: warning
-For safety reasons, AAPS only records a concentration switch during a Reservoir Change or Patch/Pod Change.
+Turvallisuussyistä AAPS kirjaa pitoisuuden vaihdon vain säiliön vaihdon tai patch-pumpun / podin vaihdon yhteydessä.
 ```
 
-When you start from U100 insulin, all your profile, historical data and reports are consistent with the International Units standard, so the switch is very "easy":
+Kun aloitat U100-insuliinista, koko profiilisi, historiatietosi ja raporttisi ovat kansainvälisten yksiköiden standardin mukaisia, joten vaihto on hyvin ”helppo”:
 
-- For a Patch/Pod pump, you have a dedicated step when you change the pump, to select the insulin you put into it.
+- Patch-pumpussa tai podissa pumpun vaihtoon kuuluu oma vaihe, jossa valitset siihen laitetun insuliinin.
 - Letkupumpussa napauta Esitäyttö/täyttö-painiketta (insuliinin vaihtoa varten) päänäkymässä (laajennettu tilapalkki) ja napauta sitten ”Vaihda”-painiketta.
 
-1. Select the target concentration in the dropdown menu (e.g. `U200`).
-1. Then select the right insulin below. Kunnes vahvistat, insuliinin nimen yläpuolella lukee **Otetaan käyttöön** (eikä **Nyt käytössä**).
+1. Valitse haluttu pitoisuus pudotusvalikosta (esim. `U200`).
+1. Valitse sitten oikea insuliini alta. Kunnes vahvistat, insuliinin nimen yläpuolella lukee **Otetaan käyttöön** (eikä **Nyt käytössä**).
 
    ![Valittu mutta vielä vahvistamaton insuliini: Otetaan käyttöön](../images/v4/Insulin/insulin_will_be_activated.png)
 
 1. **Tärkeää:** pitoisuuden vaihto kirjataan AAPS:ään vasta, kun profiilin vaihto on viety pumppuun.
-   - This step is mandatory for all Patch/Pod pumps.
+   - Tämä vaihe on pakollinen kaikissa patch-pumpuissa ja podeissa.
    - Letkupumpuissa odota, että profiilin vaihto viedään pumppuun, tai tee se kohdassa **Hallinta → Profiili** tai **Insuliiniasetukset**.
 
-That's all!
+Siinä kaikki!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Uusi insuliini on jo pumpussa ennen kuin uuden pitoisuuden profiili kirjoitetaan siihen. Ennen kuin profiili on kirjoitettu, pumppu annostelee väärän määrän insuliinia.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- Jos profiilin kirjoittaminen epäonnistuu, **AAPS** antaa **Insuliinin vaihto epäonnistui** -hälytyksen ja toistaa sen jokaisella uudella yrityksellä, kunnes profiili on kirjoitettu. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Kun profiilia ei ole vielä kirjoitettu, **AAPS** hylkää bolukset, SMB:t, TBR:t ja jatketut bolukset: *Uuden insuliinin profiilia ei ole vielä kirjoitettu pumppuun. Insuliinia ei voi antaa ennen kuin se on kirjoitettu.* Esitäyttö ja peruminen toimivat edelleen.
+- Jos profiilin kirjoittaminen epäonnistuu, **AAPS** antaa **Insuliinin vaihto epäonnistui** -hälytyksen ja toistaa sen jokaisella uudella yrityksellä, kunnes profiili on kirjoitettu. **Irrota tai poista pumppu**, tarkista verensokerisi ja anna tarvittaessa insuliinia muulla tavalla. Yhdistä pumppu uudelleen vasta, kun profiili on kirjoitettu.
+- Jos itse esitäyttö epäonnistuu, insuliinia ei myöskään vaihdeta. Jos uusi insuliini on jo pumpussa, älä yhdistä pumppua, ja tee insuliinin vaihto uudelleen.
 ```
 
-Jos tilapäinen **profiilin vaihto** (vaihto, jolla on kesto) on käynnissä, kun vaihdat insuliinin, uusi insuliini annetaan myös profiilille, joka palaa käyttöön tilapäisen vaihdon päättyessä. The old insulin does not come back.
+Jos tilapäinen **profiilin vaihto** (vaihto, jolla on kesto) on käynnissä, kun vaihdat insuliinin, uusi insuliini annetaan myös profiilille, joka palaa käyttöön tilapäisen vaihdon päättyessä. Vanha insuliini ei palaa käyttöön.
 
-### Switch concentration for users with U200 insulin associated with a 50% profile (AAPS 4)
+### Pitoisuuden vaihtaminen, kun käytät U200-insuliinia 50 %:n profiilin kanssa (AAPS 4)
 
-When you start from U200 already used in your pump, but associated with a 50% profile, you have to do additional steps compared to the standard switch from U100 insulin.
+Kun pumpussasi on jo U200-insuliinia 50 %:n profiilin kanssa, sinun on tehtävä lisävaiheita verrattuna tavalliseen vaihtoon U100-insuliinista.
 
-Keep in mind that the most difficult part will probably not be how to manage the switch correctly within AAPS, but rather to train your brain again to think "IU" instead of "CU". All standard values for boluses (breakfast, lunch, dinner...) will be twice as high, the same for your TDDs, basal rates, etc. You have to be very cautious not to make errors during the first several weeks, until you "think again" in International Units.
+Muista, että vaikeinta ei luultavasti ole vaihdon oikea hallinta AAPS:ssä vaan aivojen uudelleenkouluttaminen ajattelemaan ”IU”-yksikköinä ”CU”-yksiköiden sijaan. Kaikki tavalliset bolusarvot (aamiainen, lounas, päivällinen...) ovat kaksi kertaa suurempia, samoin TDD:t, basaalitasot jne. Sinun on oltava hyvin varovainen, ettet tee virheitä ensimmäisten viikkojen aikana, kunnes ”ajattelet taas” kansainvälisinä yksikköinä.
 
-- First, prepare a new profile with all values consistent with International Units:
+- Valmistele ensin uusi profiili, jonka kaikki arvot ovat kansainvälisten yksiköiden mukaisia:
   - Tee tilapäinen 200 %:n profiilin vaihto tavallisesta käytössä olevasta profiilistasi.
   - Avaa valikko (☰) → **Hoidot**, siirry **Profiilin vaihto** -välilehdelle ja kloonaa uusi 200 %:n profiili (katso [Profiilin vaihdon kloonaus](#your-aaps-profile-clone-profile-switch)).
-  - Switch back to your standard profile until the next Reservoir or Patch change.
+  - Vaihda takaisin tavalliseen profiiliisi seuraavaan säiliön tai patch-pumpun vaihtoon asti.
   - Siirry kohtaan **Hallinta → Profiili** ja nimeä tämä uusi profiili selkeällä nimellä (siitä tulee tuleva profiilisi, joka liittyy AAPS 4:ssä asetettuun U200-insuliiniin).
-- If you use the Dynamic ISF (DynISF) feature, you have to disable it for at least one week:
-  - All your history recorded within AAPS or Nightscout is in the wrong units (CU), half the real value in International Units. Wait at least one week with the U200 insulin running before re-enabling it.
+- Jos käytät Dynamic ISF (DynISF) -ominaisuutta, sinun on poistettava se käytöstä vähintään viikoksi:
+  - Kaikki AAPS:ään tai Nightscoutiin tallennettu historiasi on väärissä yksiköissä (CU), eli puolet todellisesta arvosta kansainvälisinä yksikköinä. Odota vähintään viikko U200-insuliinin käytön jälkeen, ennen kuin otat sen uudelleen käyttöön.
 - Nyt olet valmis vaihtamaan insuliinin (uudella **Insuliiniasetukset** -näkymässä määritetyllä U200-insuliinilla) seuraavan insuliinin vaihdon tai podin vaihdon yhteydessä.
-- Once the new U200 insulin is correctly applied, don't forget to apply the new standard profile defined in the first step.
+- Kun uusi U200-insuliini on otettu oikein käyttöön, muista ottaa käyttöön ensimmäisessä vaiheessa määritetty uusi tavallinen profiili.
 
-## How to manage external boluses with different pens?
+## Miten ulkoisia boluksia hallitaan eri kynillä?
 
-### With U200 insulin associated with a 50% profile (AAPS 3)
+### U200-insuliini 50 %:n profiilin kanssa (AAPS 3)
 
-Keep in mind that all pen graduations are in International Units, so whatever the pen used (U100, U200), if you use a pen for an external bolus you have to manage conversion in both directions:
+Muista, että kaikkien kynien asteikot ovat kansainvälisinä yksikköinä. Käytitpä mitä kynää tahansa (U100, U200), jos annat ulkoisen boluksen kynällä, sinun on tehtävä muunnos molempiin suuntiin:
 
-- From AAPS to the pen: if the Calculator proposes a bolus, or if you have a specific quantity in mind, multiply by 2 when you select the amount on the pen, compared to the same bolus applied from AAPS.
-- From the pen to AAPS: if you selected an amount on the pen to give an external bolus, divide this amount by 2 to record the right quantity within AAPS (Insulin button, external bolus), to get the correct IOB calculation in CU (Concentrated Units).
+- AAPS:stä kynään: jos laskuri ehdottaa bolusta tai sinulla on mielessä tietty määrä, kerro se kahdella, kun valitset määrän kynästä, verrattuna samaan AAPS:stä annettuun bolukseen.
+- Kynästä AAPS:ään: jos valitsit kynästä määrän ulkoista bolusta varten, jaa tämä määrä kahdella, kun kirjaat oikean määrän AAPS:ään (Insuliini-painike, ulkoinen bolus), jotta IOB lasketaan oikein CU-yksikköinä (väkevöityinä yksikköinä).
 
-### With U200 insulin using the concentration management included in AAPS 4
+### U200-insuliini AAPS 4:n sisäänrakennetulla pitoisuuden hallinnalla
 
-Things are much simpler with the internal management of concentration within AAPS: just select the expected amount on the pen (whatever the pen and corresponding insulin used), and record it within AAPS.
+Asiat ovat paljon yksinkertaisempia, kun AAPS hallitsee pitoisuuden itse: valitse vain odotettu määrä kynästä (riippumatta käytetystä kynästä ja insuliinista) ja kirjaa se AAPS:ään.
 
-- Kun valitset Insuliini-painikkeen kautta ulkoisen boluksen, voit valita minkä tahansa **Insuliiniasetukset** -näkymässä määritetyn insuliinityypin (kynille lähinnä U100, U200). That way you get a very precise calculated IOB, even if the peak/DIA of the insulin used with the pen is very different from the peak/DIA used in the pump.
+- Kun valitset Insuliini-painikkeen kautta ulkoisen boluksen, voit valita minkä tahansa **Insuliiniasetukset** -näkymässä määritetyn insuliinityypin (kynille lähinnä U100, U200). Näin lasketusta IOB:stä tulee hyvin tarkka, vaikka kynällä käytetyn insuliinin huippu ja DIA poikkeaisivat paljon pumpussa käytetyn insuliinin huipusta ja DIA:sta.

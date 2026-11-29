@@ -1,4 +1,4 @@
-# How to help with AAPS
+# Kaip prisidėti prie AAPS
 
 ## AAPS veikia tik savanorių dėka; jame nėra apmokamų darbuotojų.
 
@@ -22,16 +22,16 @@ Yay! Peržiūrėkite problemas (issues), paklauskite Discord kanale – darbų v
 
 ## Aš žinau sistemą ir galiu rašyti dokumentaciją!
 
-Great, this is a highly appreciated thing and a good way to pay it forward!
+Puiku! Tai labai vertinama ir yra geras būdas padėti kitiems.
 
 * Discord kanalą apie wiki rasite čia: [AndroidAPS](https://discord.gg/4fQUWHZ4Mw). 
 * Instrukciją, kaip daryti pakeitimus (commits) angliškoje wiki, rasite čia: [Kaip sukurti PR](../SupportingAaps/HowToEditTheDocs.md). Kitos kalbos tik verčiamos iš anglų kalbos, ir dėl nuoseklumo jų negalima redaguoti tiesiogiai.
 
-## I do speak multiple languages and want to translate the app or the documentation
+## Moku kelias kalbas ir noriu versti programėlę arba dokumentaciją
 
-If you are translating something for the first time, please start with translating the strings for the app, as this is easier and you will get results faster.
+Jei ką nors verčiate pirmą kartą, pradėkite nuo programėlės tekstų: tai paprasčiau ir rezultatus pamatysite greičiau.
 
-You are welcome to start as a translator for the documentation in parallel or later.
+Dokumentaciją galite pradėti versti tuo pačiu metu arba vėliau.
 
 Programėlės ir dokumentacijos vertimų būklę pagal kalbas galite peržiūrėti [čia](StateOfTranslations.md).
 

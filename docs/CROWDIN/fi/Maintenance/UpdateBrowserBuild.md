@@ -1,115 +1,115 @@
-# Update with a browser (fork)
+# Päivitys selaimessa (fork)
 
 ```{tip}
-You built AAPS with **AAPS Builder**? You don't need this page: see [Updating AAPS with AAPS Builder](#aaps-builder-updates).
+Rakensitko AAPS:n **AAPS Builderilla**? Et tarvitse tätä sivua: katso [AAPS:n päivittäminen AAPS Builderilla](#aaps-builder-updates).
 ```
 
-## Build yourself instead of download
+## Rakenna itse lataamisen sijaan
 
-**AAPS** is not available to download, due to regulations concerning medical devices. It is legal to build the app for your own use, but you must not give a copy to others! See [FAQ page](../UsefulLinks/FAQ.md) for details.
+**AAPS**:ää ei voi ladata valmiina lääkinnällisiä laitteita koskevien säädösten vuoksi. Sovelluksen rakentaminen omaan käyttöön on laillista, mutta et saa antaa kopiota muille! Lisätietoja on [UKK-sivulla](../UsefulLinks/FAQ.md).
 
 ```{note}
-In case you want to upgrade **AAPS** with a browser for the first time: copy your back-up keystore file to your Google Drive. Then follow the [Browser Build **AAPS** procedure](../SettingUpAaps/BrowserBuild.md) instead of this guide. Instead of creating a new keystore, you must select the one you have copied from your computer.
-This operation will be mandatory only the first time, then for successive upgrades you will be able to follow this guide.
+Jos haluat päivittää **AAPS**:n selaimessa ensimmäistä kertaa: kopioi keystore-varmuuskopiotiedostosi Google Driveesi. Seuraa silloin tämän oppaan sijaan [**AAPS**:n selainrakennuksen ohjetta](../SettingUpAaps/BrowserBuild.md). Älä luo uutta keystorea, vaan valitse se, jonka kopioit tietokoneeltasi.
+Tämä on pakollista vain ensimmäisellä kerralla; myöhemmissä päivityksissä voit seurata tätä opasta.
 ```
 
 ```{tip}
-**Switching to AAPS Builder?** [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) is the simpler browser build: no fork to sync, and you download the app directly from GitHub. You don't have to switch: this guide keeps working. If you switch, first get a copy of your keystore from your fork, as explained in [Coming from the previous browser build](#aaps-builder-from-fork). Otherwise the new build cannot update the AAPS on your phone.
+**Vaihdatko AAPS Builderiin?** [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) on yksinkertaisempi selainrakennus: forkia ei tarvitse synkronoida, ja lataat sovelluksen suoraan GitHubista. Sinun ei ole pakko vaihtaa: tämä ohje toimii edelleen. Jos vaihdat, hae ensin kopio keystorestasi forkistasi, kuten kohdassa [Siirtyminen aiemmasta selainrakennuksesta](#aaps-builder-from-fork) neuvotaan. Muuten uusi build-ajo ei pysty päivittämään puhelimesi AAPS:ää.
 ```
 
-## Overview for updating to a new version of AAPS with a browser
+## Yleiskuva: AAPS:n päivittäminen uuteen versioon selaimessa
 
 ```{contents} Steps for updating to a new version of AAPS
 :depth: 1
 :local: true
 ```
 
-In case you experience problems, see separate page for [browser build troubleshooting](../GettingHelp/BrowserBuildTroubleshooting.md).
+Jos sinulla on ongelmia, katso erillinen sivu [Selainrakennuksen vianmääritys](../GettingHelp/BrowserBuildTroubleshooting.md).
 
-### Export your settings
+### Vie asetuksesi
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+Vie asetuksesi puhelimesi nykyisestä **AAPS**-versiosta. Et ehkä tarvitse niitä, mutta varminta on varautua.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+Katso sivu [Asetusten vienti ja tuonti](ExportImportSettings.md), jos et muista, miten tämä tehdään.
 
 (Update-to-new-version-update-your-repo)=
-### Update your GitHub repository
+### Päivitä GitHub-repositoriosi
 
-[Log into GitHub](https://github.com/login).
+[Kirjaudu GitHubiin](https://github.com/login).
 
-1. Select Repositories.
-2. Scroll down and select your own AndroidAPS repository.
+1. Valitse Repositories.
+2. Vieritä alas ja valitse oma AndroidAPS-repositoriosi.
 
-![Select AndroidAPS repo](../images/update/CI/GitHubUpdate1.png)
+![Valitse AndroidAPS-repositorio](../images/update/CI/GitHubUpdate1.png)
 
-3. Verify you are using your own copy of AndroidAPS (Forked from nightscout/AndroidAPS)
-4. Tap Sync Fork to update it (the number of commits behind might differ from the picture)
+3. Tarkista, että käytät omaa AndroidAPS-kopiotasi (Forked from nightscout/AndroidAPS).
+4. Päivitä se napauttamalla Sync Fork (jäljessä olevien committien määrä voi poiketa kuvasta)
 
 
 
-![Sync AndroidAPS repo](../images/update/CI/GitHubUpdate2.png)
+![AndroidAPS-repositorion synkronointi](../images/update/CI/GitHubUpdate2.png)
 
-5. Tap Update Branch
+5. Napauta Update Branch
 
-![Update AndroidAPS repo](../images/update/CI/GitHubUpdate3.png)
+![AndroidAPS-repositorion päivitys](../images/update/CI/GitHubUpdate3.png)
 
-Note: if you have modified your copy of AndroidAPS by mistake, you will see this screen. Discard all changes (commits) to return to the released version.
+Huomautus: jos olet vahingossa muuttanut AndroidAPS-kopiotasi, näet tämän näytön. Hylkää kaikki muutokset (commitit) palataksesi julkaistuun versioon.
 
-![Discard rogue modifications](../images/update/CI/GitHubUpdate4.png)
+![Ylimääräisten muutosten hylkääminen](../images/update/CI/GitHubUpdate4.png)
 
-You have now synchronized (updated) your own copy with the latest release of **AAPS**. Good job.
+Olet nyt synkronoinut (päivittänyt) oman kopiosi **AAPS**:n uusimpaan julkaisuun. Hyvää työtä.
 
-![Repo sync'ed](../images/update/CI/GitHubUpdate5.png)
+![Repositorio synkronoitu](../images/update/CI/GitHubUpdate5.png)
 
-### Run the Workflow to Build the Signed APK
+### Suorita työnkulku allekirjoitetun APK:n rakentamiseksi
 
-1. In your GitHub copy of AndroidAPS, select Actions.
-2. Expand All Workflows.
-3. Select AAPS-CI
+1. Valitse AndroidAPS:n GitHub-kopiossasi Actions.
+2. Laajenna All Workflows.
+3. Valitse AAPS-CI
 
-![Actions AAPS-CI](../images/update/CI/GitHubActions1.png)
+![Actions ja AAPS-CI](../images/update/CI/GitHubActions1.png)
 
-4. Scroll down and tap Run Workflow.
+4. Vieritä alas ja napauta Run Workflow.
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Keep the branch set to master. In **Select AAPS Version**, check that **4.0.0**, the newest version at the top of the list, is selected. If your fork is not up to date, the preselected version is an older one: if you run the workflow with the form as it opens, you rebuild that older version and your app is not updated. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
+5. Pidä haaraksi valittuna master. Tarkista kohdassa **Select AAPS Version**, että **4.0.0**, luettelon ylimpänä oleva uusin versio, on valittuna. Jos forkisi ei ole ajan tasalla, valmiiksi valittu versio on vanhempi: jos suoritat työnkulun lomakkeella sellaisenaan, rakennat uudelleen sen vanhemman version, eikä sovelluksesi päivity. Valitse [variantti](#browserbuild-variant) (fullRelease) ja napauta sitten Run workflow.
 
    ```{note}
-   The list of versions is part of the workflow in your fork. If **4.0.0** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   Versioluettelo on osa forkisi työnkulkua. Jos **4.0.0** puuttuu, forkiasi ei ole vielä synkronoitu: palaa kohtaan [Päivitä GitHub-repositoriosi](#Update-to-new-version-update-your-repo).
    ```
 
 
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. You will see the message Workflow run was successfully requested. Refresh your browser page and you will be able to monitor the build progress. When the action completes, the AAPS CI action will show a green tick mark. You have successfully built the updated version of **AAPS**. This means that the Master and Wear apk is now directly saved into your Google Drive (as per below). AAPSClient apk can be downloaded from Github > nightscout > AndroidAPS [here](https://github.com/nightscout/AndroidAPS/releases)
+6. Näet viestin Workflow run was successfully requested. Päivitä selainsivu, niin voit seurata build-ajon etenemistä. Kun ajo on valmis, AAPS CI -toiminnon kohdalla näkyy vihreä valintamerkki. Olet onnistuneesti rakentanut **AAPS**:n päivitetyn version. Tämä tarkoittaa, että Master- ja Wear-APK tallennetaan nyt suoraan Google Driveesi (kuten alla). AAPSClient-APK:n voi ladata kohdasta Github > nightscout > AndroidAPS [täältä](https://github.com/nightscout/AndroidAPS/releases)
 
 
-![Monitor Workflow](../images/update/CI/GitHubActions4.png)
+![Työnkulun seuraaminen](../images/update/CI/GitHubActions4.png)
 
 
-### Install the AAPS APK
+### Asenna AAPS:n APK
 
-1. Open your Google Drive
-2. Browse into AAPS, select the new version folder and you will find both the phone and Android Wear versions.
+1. Avaa Google Drivesi
+2. Avaa kansio AAPS ja valitse uuden version kansio: sieltä löydät sekä puhelinversion että Android Wear -version.
 
-![Google Drive Location](../images/update/CI/GitHubActions5.png)
+![Sijainti Google Drivessa](../images/update/CI/GitHubActions5.png)
 
 ```{note}
-From September 2026, Google's [Android developer verification](#android-developer-verification) may block installing the APK by tapping the file, depending on your country. Free workarounds are explained on that page.
+Syyskuusta 2026 alkaen Googlen [Android-kehittäjien vahvistus](#android-developer-verification) voi maastasi riippuen estää APK:n asentamisen tiedostoa napauttamalla. Maksuttomat kiertotavat selitetään sillä sivulla.
 ```
 
-Continue [here](#Update-to-new-version-check-aaps-version-on-phone)
+Jatka [tästä](#Update-to-new-version-check-aaps-version-on-phone)
 
 (update-browser-build-troubleshooting)=
 
-## Troubleshooting
+## Vianmääritys
 
-If anything goes wrong, don't panic.
+Jos jokin menee pieleen, älä panikoi.
 
-Take a breath!
+Hengitä syvään!
 
-Then check if your problem is already documented: see [AAPS Builder troubleshooting](#aaps-builder-troubleshooting) if you build with **AAPS Builder**, or [Browser build troubleshooting](#aaps-ci-troubleshooting) otherwise.
+Tarkista sitten, onko ongelmasi jo kuvattu: katso [AAPS Builderin vianmääritys](#aaps-builder-troubleshooting), jos rakennat **AAPS Builderilla**, tai muuten [Selainrakennuksen vianmääritys](#aaps-ci-troubleshooting).
 
-If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
+Jos tarvitset lisää apua, ota yhteyttä muihin **AAPS**-käyttäjiin [Facebookissa](https://www.facebook.com/groups/AndroidAPSUsers) tai [Discordissa](https://discord.gg/4fQUWHZ4Mw).

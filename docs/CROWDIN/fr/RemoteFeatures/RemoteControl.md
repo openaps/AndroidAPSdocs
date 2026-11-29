@@ -7,8 +7,8 @@
 
 Il existe quatre outils très efficaces pour gérer **AAPS** à distance :
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), mainly for following: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [Commandes SMS](#RemoteControl_SMS-Commands) (le téléphone suiveur peut être Android ou iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (l'appareil suiveur est un téléphone ou une tablette Android, ou un ordinateur Windows, Mac ou Linux ; sur un iPhone, vous [compilez l'application vous-même](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS ou autre ordinateur/appareil), surtout pour suivre : voir la remarque sur le [contrôle par le client](#client-master-control) dans cette section.  
+4) [Montres connectées](#RemoteControl_smartwatches) (Android)
 
 Les trois premiers conviennent surtout aux aidants/parents, mais les montres connectées sont très utiles pour les aidants/parents **et** pour les adultes diabétiques eux-mêmes.
 
@@ -42,7 +42,7 @@ Pour distinguer les applications, certains éléments ont une couleur différent
 
 **AAPSClient** peut être installé sur un seul téléphone ou sur plusieurs téléphones suiveurs (par ex. le téléphone suiveur du parent 1 et celui du parent 2), pour que les deux aidants aient accès au téléphone **AAPS** du patient et puissent le contrôler à distance.
 
-To download **AAPSClient**, navigate to the [GitHub repository](https://github.com/nightscout/AndroidAPS/releases/) and click on the asset **“app-AAPSClient-release_x.x.x.x”** (it may be a newer version to that shown in the screenshot below):
+Pour télécharger **AAPSClient**, allez dans le [dépôt GitHub](https://github.com/nightscout/AndroidAPS/releases/) et cliquez sur le fichier **“app-AAPSClient-release_x.x.x.x”** (il peut s'agir d'une version plus récente que celle de la capture d'écran ci-dessous) :
 
 ![image](../images/remote_control_and_following/AAPSClient_download_02.png)
 
@@ -56,7 +56,7 @@ L'apk **AAPSClient** peut maintenant être :
 
 Transféré par un câble USB sur le téléphone suiveur ; ou Déplacé dans un dossier Google Drive, puis installé sur le téléphone suiveur en touchant le fichier « app-AAPSClient-release ».
 
-Should you be needing **AAPS** for yourself, and **AAPSClient** for monitoring someone else, you will need to build **AAPSClient** yourself instead of downloading it from the GitHub repository as described above. En effet, vous ne pouvez pas installer **AAPS** et **AAPSClient** sur le même téléphone s'ils sont signés avec des clés différentes. <br/> Pour compiler **AAPSClient** vous-même, suivez la même procédure que pour la [compilation normale d'AAPS](../SettingUpAaps/BuildingAaps.md). Sur la page **Generate signed App Bundle or APK**, choisissez **aapsclientRelease** au lieu de **fullRelease**.
+Si vous avez besoin d'**AAPS** pour vous-même et d'**AAPSClient** pour suivre quelqu'un d'autre, vous devez compiler **AAPSClient** vous-même au lieu de le télécharger depuis le dépôt GitHub comme décrit ci-dessus. En effet, vous ne pouvez pas installer **AAPS** et **AAPSClient** sur le même téléphone s'ils sont signés avec des clés différentes. <br/> Pour compiler **AAPSClient** vous-même, suivez la même procédure que pour la [compilation normale d'AAPS](../SettingUpAaps/BuildingAaps.md). Sur la page **Generate signed App Bundle or APK**, choisissez **aapsclientRelease** au lieu de **fullRelease**.
 
 La même règle s'applique si vous installez plusieurs applications client (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) sur un même téléphone suiveur : elles doivent toutes être signées avec la **même clé**. Sinon, Android refuse d'installer la deuxième (erreur `INSTALL_FAILED_DUPLICATE_PERMISSION`).
 
@@ -74,9 +74,9 @@ L'utilisateur doit s'assurer que les téléphones AAPS et AAPS Client sont __tou
 
 - Saisissez votre **Jeton d'accès Nightscout** dans les mêmes paramètres. Suivez les notes [ici](https://nightscout.github.io/nightscout/security/#create-a-token). Sur le téléphone **AAPS**, utilisez un **jeton admin** : avec lui, **AAPS** crée son propre jeton pour chaque téléphone suiveur.
 
-- Activez **Utiliser les websockets** sur les **deux** téléphones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. Sur les deux téléphones, ils rendent aussi la synchronisation plus rapide, mais consomment un peu plus de batterie.
+- Activez **Utiliser les websockets** sur les **deux** téléphones. Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. Sans les websockets, **AAPSClient** peut suivre **AAPS** mais ne peut pas le contrôler. Sur les deux téléphones, ils rendent aussi la synchronisation plus rapide, mais consomment un peu plus de batterie.
 
-  Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+  Votre hébergeur Nightscout doit prendre en charge les websockets. Si la connexion websocket se coupe sans arrêt, le contrôle à distance ne fonctionne pas. Voir [Dépannage NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 ![Paramètres > NSClientV3 avec URL Nightscout, Jeton d'accès Nightscout et Utiliser les websockets](../images/preferences/settings_nsclient.png)
 
@@ -179,7 +179,7 @@ Regardons plus en détail le menu en haut à gauche de l'application Nightscout�
 3. Hamburger - pour régler les préférences
 4. Careportal - Enregistrer un traitement (voir [ci-dessous](#RemoteControl_nightscout-treatments) pour savoir quand **AAPS** les applique)
 
-![Nightscout top bar](../images/remote_control_and_following/remote-control-29.png)
+![Barre supérieure de Nightscout](../images/remote_control_and_following/remote-control-29.png)
 
 Les onglets gris de cet écran donnent beaucoup d'informations sur l'état du système **AAPS** (et encore plus si vous touchez l'onglet) :
 
@@ -204,7 +204,7 @@ Touchez « refresh » (actualiser) en bas de la page pour fermer la fenêtre.
 (RemoteControl_nightscout-treatments)=
 ### Envoyer des traitements à AAPS avec l'application Nightscout
 
-In **AAPS** 4 the supported way to control **AAPS** remotely is a **paired AAPSClient**, see [Master ↔ Client control](#client-master-control): each client has a [role](#client-master-control-roles) that limits what it may do, and every command is signed by the client, then checked and confirmed by the **AAPS** phone. Quand le contrôle client est activé, le téléphone **AAPS** est en [mode renforcé](#client-master-control-hardened-mode) : les traitements, cibles temporaires et changements de profil saisis sur le site web Nightscout ou dans l'application Nightscout ne sont **pas** appliqués. L'application Nightscout sert alors uniquement à suivre.
+Dans **AAPS** 4, la méthode prise en charge pour contrôler **AAPS** à distance est un **AAPSClient associé**, voir [Contrôle maître ↔ client](#client-master-control) : chaque client a un [rôle](#client-master-control-roles) qui limite ce qu'il peut faire, et chaque commande est signée par le client, puis vérifiée et confirmée par le téléphone **AAPS**. Quand le contrôle client est activé, le téléphone **AAPS** est en [mode renforcé](#client-master-control-hardened-mode) : les traitements, cibles temporaires et changements de profil saisis sur le site web Nightscout ou dans l'application Nightscout ne sont **pas** appliqués. L'application Nightscout sert alors uniquement à suivre.
 
 ```{admonition} Only when client control is off
 :class: warning
@@ -279,7 +279,7 @@ a)  les commandes **AAPSClient** ou **SMS** ne peuvent pas fonctionner ; ou
 
 b)  l'utilisateur veut éviter de saisir un code d'authentification (nécessaire pour les commandes SMS).
 
-Une montre connectée doit avoir **Wear OS 3 ou plus récent** pour pouvoir contrôler **AAPS**. Vérifiez les caractéristiques techniques de la montre et consultez la page [Montres connectées et AAPS](../Getting-Started/Watches.md). Search, or ask in the **AAPS** Facebook/Discord groups if unsure.
+Une montre connectée doit avoir **Wear OS 3 ou plus récent** pour pouvoir contrôler **AAPS**. Vérifiez les caractéristiques techniques de la montre et consultez la page [Montres connectées et AAPS](../Getting-Started/Watches.md). Faites une recherche ou demandez dans les groupes Facebook/Discord d'**AAPS** en cas de doute.
 
 Des guides pratiques pour configurer **AAPS** sur la Samsung Galaxy Watch 4 (40 mm), une montre populaire, sont donnés ci-dessous. La montre [Garmin](https://apps.garmin.com/en-US/apps/a2eebcac-d18a-4227-a143-cd333cf89b55?fbclid=IwAR0k3w3oes-OHgFdPO-cGCuTSIpqFJejHG-klBTm_rmyEJo6gdArw8Nl4Zc#0) est aussi un choix populaire. Si vous avez déjà configuré une autre montre connectée et pensez que cela peut être utile à d'autres, ajoutez-la dans ces pages ([modifier la documentation](../SupportingAaps/HowToEditTheDocs.md)) pour partager votre expérience avec toute la communauté **AAPS**.
 
@@ -287,7 +287,7 @@ Des guides pratiques pour configurer **AAPS** sur la Samsung Galaxy Watch 4 (40 
 
 ![Wear Remote 2](../images/remote_control_and_following/Wear_Remote2.png)
 
-The software for the watch, **AAPSClient** Wear apk, can be downloaded directly from [GitHub](https://github.com/nightscout/AndroidAPS/releases/).
+Le logiciel pour la montre, l'apk Wear d'**AAPSClient**, peut être téléchargé directement depuis [GitHub](https://github.com/nightscout/AndroidAPS/releases/).
 
 Pour télécharger le logiciel, cliquez sur l'application de montre qui correspond à l'application client du téléphone : **wear-aapsclient-release_**_version_ va avec **AAPSClient**, **wear-aapsclient2-release_**_version_ va avec **AAPSClient2** (voir [À propos d'AAPSClient, AAPSClient2 et AAPSClient3](#remotecontrol-aapsclient-versions)) :
 

@@ -11,5 +11,5 @@
 ![logs](../images/aapslog.png)
 
 * 현재 로그는 .log 파일입니다. Android Studio의 [LogCat](https://developer.android.com/studio/debug/am-logcat.html), 아무 Android 로그 뷰어 앱, 또는 일반 텍스트 등 여러 방법으로 볼 수 있습니다. 
-* Previous log files are zipped and stored in folders in date/time order. 
+* 이전 로그파일은 압축되어 날짜/시간순으로 폴더에 저장됩니다. 
 * 발생 가능한 버그에 대해 이야기하려고 [discord](https://discord.gg/4fQUWHZ4Mw)에서 로그 파일을 공유하는 경우, 압축을 풀고 오류가 발생하기 전 날짜의 파일을 올리십시오.

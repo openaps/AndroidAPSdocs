@@ -1,8 +1,8 @@
-# COB calculation
+# Calcolo COB
 
 ## Come calcola AAPS il valore COB?
 
-When carbs are entered by the user as part of a meal entry or carb correction, **AAPS** will add this calculation to the current carbs on board (**COB**). **AAPS** then calculates the user’s carbs’ absorption based on observed deviations to the user’s **BG** values. La velocità di assorbimento dipende dal fattore di sensibilità ai carboidrati (**CSF**). This is not a feature within the user’s **Profile** but is calculated by **AAPS** according to **ISF/I:C** setup, and is determined by how many mg/dL 1 g of carbs will raise the user’s **BG**.
+Quando inserisci dei carboidrati, con un pasto o con una correzione, **AAPS** li aggiunge ai CHO attivi (**COB**) del momento. **AAPS** calcola poi l'assorbimento dei carboidrati in base alle differenze osservate nei valori di **glicemia**. La velocità di assorbimento dipende dal fattore di sensibilità ai carboidrati (**CSF**). Non è una funzione del tuo **Profilo**: **AAPS** la calcola dalle impostazioni **ISF/I:C** e dipende da quanti mg/dL alza la tua **glicemia** 1 g di carboidrati.
 
 ## Fattore di sensibilità ai carboidrati
 
@@ -10,89 +10,89 @@ La formula usata da **AAPS** è:
 
 - absorbed_carbs = deviation * ic / isf.
 
-The effect on the user’s **Profile** will:
+Effetto sul tuo **Profilo**:
 
 - _aumentare_ l'**IC** - aumenta i carboidrati assorbiti ogni 5 minuti e quindi accorcia il tempo totale di assorbimento;
 
-- _increase_ **ISF** - by decreasing the carbs absorbed every 5 minutes thus prolong total time of absorption; and
+- _aumentare_ **ISF**: riduce i carboidrati assorbiti ogni 5 minuti, quindi allunga il tempo totale di assorbimento;
 
 - _cambiare_ la **Percentuale profilo** - aumenta/diminuisce entrambi i valori e quindi non ha effetto sul tempo di assorbimento dei carboidrati.
 
-Per esempio, se nel tuo **Profilo** l'**ISF** è 100 e l'**I:C** è 5, il tuo fattore di sensibilità ai carboidrati sarà 20. For every 20 mg/dL the user’s **BG** goes up, 1 g of carbs will be calculated as absorbed by **AAPS**. Positive **IOB** also affects the **COB** calculation. So, if **AAPS** predicts the user’s **BG** to go down by 20 mg/dL because of **IOB** and it instead stayed flat, **AAPS** would also calculate 1 g of carbs as absorbed.
+Per esempio, se nel tuo **Profilo** l'**ISF** è 100 e l'**I:C** è 5, il tuo fattore di sensibilità ai carboidrati sarà 20. Ogni volta che la tua **glicemia** sale di 20 mg/dL, **AAPS** calcola come assorbito 1 g di carboidrati. Anche l'**IOB** positivo influisce sul calcolo dei **COB**. Quindi, se **AAPS** prevede che la tua **glicemia** scenda di 20 mg/dL a causa dell'**IOB** e invece resta stabile, **AAPS** calcola comunque come assorbito 1 g di carboidrati.
 
-Carbs will also be absorbed via the methods described below based on which sensitivity algorithm has been selected within the user's **AAPS**.
+I carboidrati vengono assorbiti anche con i metodi descritti qui sotto, a seconda dell'algoritmo di sensibilità scelto in **AAPS**.
 
 ## Sensibilità ai carboidrati - Oref1
 
-Unabsorbed carbs are cut off after specified time:
+I carboidrati non assorbiti vengono tagliati dopo il tempo indicato:
 
 ![Oref1](../images/cob_oref0_orange_II.png)
 
-![COB graph with Oref1 cut-off](../images/cob_oref0_orange_I.png)
+![Grafico dei COB con taglio Oref1](../images/cob_oref0_orange_I.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version — in **AAPS** 4 the graphs look slightly different, but the **COB** graph carries the same information.
+Lo screenshot qui sopra è di una versione precedente di **AAPS**: in **AAPS** 4 i grafici sono leggermente diversi, ma il grafico dei **COB** mostra le stesse informazioni.
 ```
 
 
 ## Sensibilità ai carboidrati - WeightedAverage
 
-Absorption is calculated to have COB = 0 after specified time:
+L'assorbimento viene calcolato in modo da avere COB = 0 dopo il tempo indicato:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-If minimal carbs absorption (min_5m_carbimpact) is used instead of value calculated from **BG** deviations, an orange dot appears on the **COB** graph.
+Se si usa l'assorbimento minimo dei carboidrati (min_5m_carbimpact) al posto del valore calcolato dalle differenze di **glicemia**, nel grafico dei **COB** compare un punto arancione.
 
 (CobCalculation-detection-of-wrong-cob-values)=
 ## Rilevamento di valori COB errati
 
-**AAPS** ti avvisa se stai per fare un bolo con **COB** di un pasto precedente e l'algoritmo ritiene errato il calcolo attuale dei **COB**. In this case it will give the user an additional hint on the confirmation screen after usage of bolus wizard.
+**AAPS** ti avvisa se stai per fare un bolo con **COB** di un pasto precedente e l'algoritmo ritiene errato il calcolo attuale dei **COB**. In questo caso, dopo aver usato il Calcolatore, ti mostra un suggerimento in più nella schermata di conferma.
 
 ### Come rileva AAPS i valori COB errati?
 
-Ordinarily __AAPS__ detects carb absorption through **BG** deviations. In case the user has entered carbs but **AAPS** cannot detect their estimated absorption through **BG** deviations, it will use the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) method to calculate the absorption instead (so called ‘fallback’). As this method calculates only the minimal carb absorption without considering **BG** deviations, it might lead to incorrect COB values.
+Di solito __AAPS__ rileva l'assorbimento dei carboidrati dalle differenze di **glicemia**. Se hai inserito dei carboidrati ma **AAPS** non riesce a rilevarne l'assorbimento stimato dalle differenze di **glicemia**, calcola l'assorbimento con il metodo [min_5m_carbimpact](#Preferences-min_5m_carbimpact) (il cosiddetto "fallback"). Questo metodo calcola solo l'assorbimento minimo dei carboidrati, senza considerare le differenze di **glicemia**, e può quindi dare valori COB sbagliati.
 
-![Hint on wrong COB value](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
+![Suggerimento su un valore COB errato](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
 
-In the screenshot above, 66% of time the carb absorption was calculated by the min_5m_carbimpact instead of the value detected from deviations. This indicates that the user may have had less **COB** than calculated by the algorithm.
+Nello screenshot qui sopra, per il 66% del tempo l'assorbimento dei carboidrati è stato calcolato con min_5m_carbimpact invece che con il valore rilevato dalle differenze. Significa che i tuoi **COB** potrebbero essere meno di quelli calcolati dall'algoritmo.
 
-### How to deal with this warning?
+### Come comportarsi con questo avviso?
 
-- Consider cancelling the treatment - press ‘Cancel’ instead of OK.
-- Calculate your upcoming meal again with bolus wizard leaving **COB** unticked.
+- Valuta di annullare il trattamento: premi 'Annulla' invece di OK.
+- Calcola di nuovo il pasto in arrivo con il Calcolatore, lasciando i **COB** senza spunta.
 - Se ti serve un bolo di correzione, inseriscilo a mano.
 - Attenzione a non fare un sovradosaggio e a non accumulare insulina!
 
 
 ### Perché l'algoritmo non rileva correttamente i COB?
 
-This could be because:
+Può succedere perché:
 - Forse hai sovrastimato i carboidrati quando li hai inseriti.
-- Activity / exercise after your previous meal.
-- I:C needs adjustment.
-- Value for min_5m_carbimpact is wrong (recommended is 8 with SMB, 3 with AMA).
+- Attività fisica dopo il pasto precedente.
+- Il rapporto I:C va regolato.
+- Il valore di min_5m_carbimpact è sbagliato (si consiglia 8 con SMB, 3 con AMA).
 
 
 ## Correzione manuale dei carboidrati inseriti
 
-If carbs are over or underestimated this can be corrected through the **Treatments history** screen as described [here](#screens-bolus-carbs).
+Se i carboidrati sono sovrastimati o sottostimati, puoi correggerli dalla schermata **Cronologia trattamenti**, come descritto [qui](#screens-bolus-carbs).
 
 
-## Carb correction - how to delete a Carb entry from Treatments
+## Correzione dei carboidrati: come cancellare un inserimento di carboidrati da Trattamenti
 
 
-The **Treatments history** screen can be used to correct a faulty carb entry by deleting it. This may be because the user over or underestimated the carb entry:
+Nella schermata **Cronologia trattamenti** puoi correggere un inserimento errato di carboidrati cancellandolo. Può succedere perché hai sovrastimato o sottostimato i carboidrati inseriti:
 
 ![Cancellare un inserimento di carboidrati dalla Cronologia trattamenti](../images/treatments_history_delete_carbs.png)
 
-1. Check and remember actual **COB** and **IOB** on the **AAPS** main screen.
-2. Open **Treatments history** (drawer menu → *Treatments history*), tab **Carbs and bolus**. Depending on the pump, the carbs might show together with insulin in one line or as a separate entry (e.g. with Dana RS).
-3. **Long-press** the faulty carb entry — the list switches to **selection mode** with a checkbox on every line, and the entry is ticked (marked **1** above). Seleziona anche gli altri inserimenti che vuoi rimuovere.
-4. Tap the **🗑 Delete** icon in the top bar (marked **2**) and confirm — the confirmation dialog lists exactly what will be removed.
+1. Controlla e annota i **COB** e l'**IOB** attuali nella schermata principale di **AAPS**.
+2. Apri la **Cronologia trattamenti** (menu laterale → *Cronologia trattamenti*), scheda **CHO e boli**. A seconda del micro, i carboidrati possono comparire insieme all'insulina in una riga o come inserimento separato (per esempio con Dana RS).
+3. Premi a lungo **l'inserimento errato**: l'elenco passa alla **modalità di selezione**, con una casella su ogni riga, e l'inserimento è selezionato (indicato con **1** sopra). Seleziona anche gli altri inserimenti che vuoi rimuovere.
+4. Premi l'icona **🗑 Cancella** nella barra in alto (indicata con **2**) e conferma: la finestra di conferma elenca esattamente cosa verrà rimosso.
 5. Controlla di nuovo i **COB** nella schermata principale di **AAPS** per essere sicuro che i carboidrati siano stati rimossi.
-6. Do the same for **IOB** if there is just one line including carbs and insulin.
-7. If carbs are not removed as intended and additional carbs are added as explained in this section, the **COB** entry will be too high and this could lead to **AAPS** delivering too much insulin.
-8. Enter the correct carbs amount through the **Carbs** dialog (**Treatments** → **Carbs**) and set the correct event time.
-9. If there was just one line including carbs and insulin the user should also re-add the amount of insulin. Imposta l'ora corretta dell'evento e, dopo aver confermato il nuovo inserimento, controlla l'**IOB** nella schermata principale.
+6. Fai lo stesso con l'**IOB** se c'è una sola riga con carboidrati e insulina.
+7. Se i carboidrati non vengono rimossi come previsto e ne aggiungi altri come spiegato in questa sezione, il valore dei **COB** sarà troppo alto e **AAPS** potrebbe erogare troppa insulina.
+8. Inserisci i carboidrati corretti con la finestra **Carboidrati** (**Trattamenti** → **Carboidrati**) e imposta l'ora corretta dell'evento.
+9. Se c'era una sola riga con carboidrati e insulina, inserisci di nuovo anche la quantità di insulina. Imposta l'ora corretta dell'evento e, dopo aver confermato il nuovo inserimento, controlla l'**IOB** nella schermata principale.
 

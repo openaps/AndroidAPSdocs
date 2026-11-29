@@ -194,7 +194,7 @@ Observera att när DIA och topp ändras på det här sättet flyttas varje punkt
 - [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) och andra artiklar på Bionic Wookie, som rekommenderar en DIA på 9 h för Lyumjev, Fiasp, NovoRapid och Humalog.
 
 (Config-Builder-bg-source)=
-## BG Source
+## BG-källa
 Välj den blodsockerkälla du använder. Se sidan [Kompatibla CGM-system](../Getting-Started/CompatiblesCgms.md) för mer information om inställningen.
 
 ![Konfiguration > BG-källa](../images/v4/Configuration/configuration_bg_source.png)
@@ -420,7 +420,7 @@ I tidigare versioner hette det här pluginet **Samsung Tizen**, efter [appen G-W
 ### Garmin
 
 Anslutning till en Garmin-enhet (Fenix, Edge...)
-## Treatments
+## Behandlingar
 Öppna **menyn** (☰) och välj [Behandlingshistorik](#aaps-screens-treatments) för att se de behandlingar som har loggats. Om du vill ändra eller radera en post (t.ex. om du åt mindre kolhydrater än du trodde) väljer du 'Ta bort' och anger det nya värdet (ändra tiden om det behövs) via **Behandlingar → Kolhydrater** i den nedre navigeringen (se [Kolhydrater](#screens-bolus-carbs)).
 
 ## Allmänt
@@ -429,12 +429,12 @@ I **AAPS** 4 listar kategorin **Generellt** i **Konfiguration** bara **Autotune*
 
 ![Konfiguration > Generellt](../images/v4/Configuration/configuration_general.png)
 
-### Overview
+### Översikt
 
 [Huvudskärmen](#AapsScreens-the-homescreen) i **AAPS** är inte längre ett plugin och har inga egna inställningar i **Konfiguration**. Alternativen som tidigare fanns här finns nu i **Inställningar** (kugghjulsikonen): [Visa anteckningar i dialogrutor](#Preferences-show-notes-field-in-treatments-dialogs), [Statuslampor](#Preferences-status-lights) och [Bolusprocent](#Preferences-deliver-this-part-of-bolus-wizard-result) som används av kalkylatorn. Superbolus-alternativet i **AAPS** 3.x är [inte tillgängligt som inställning](#Preferences-advanced-settings-overview) i **AAPS** 4.
 
 (Config-Builder-actions)=
-### Actions
+### Åtgärder
 
 Fliken Åtgärder i **AAPS** 3.x finns inte längre. Dess knappar finns nu i panelen **Hantera** – se [Vart tog fliken Åtgärder vägen?](#screens-action-tab).
 

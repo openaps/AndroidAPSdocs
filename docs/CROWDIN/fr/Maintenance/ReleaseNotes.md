@@ -52,7 +52,7 @@ Trouvez votre version d'Android dans le tableau ci-dessous et utilisez la versio
 WearOS 5, niveau d'API 34 (Android 14) a des [limites](#BuildingAapsWearOs-WearOS5).
 ```
 
-Versions with a heading are the latest release for each Android version (see the table above). The other releases follow in between, with their notes or a link to them on GitHub.
+Les versions avec un titre sont la dernière version publiée pour chaque version d'Android (voir le tableau ci-dessus). Les autres versions se trouvent entre les deux, avec leurs notes ou un lien vers ces notes sur GitHub.
 
 (latestrelease)=
 
@@ -77,7 +77,7 @@ Date de sortie : 31-10-2026
 - Gestion de l'insuline : catalogue d'insulines, surnoms, choix dans le profil et l'assistant @Philoul
 - Plugin Étalonnage @MilosKozak
 - [Lissage](../CompatibleCgms/SmoothingBloodGlucoseData.md) : Filtre de Kalman Unscented (UKF) @piecycle
-- New [automation actions](#automations-automation-action): **Change smoothing** @olorinmaia, and **Run**, **Enable** or **Disable scene** @MilosKozak
+- Nouvelles [actions d'automatisation](#automations-automation-action) : **Changer le lissage** @olorinmaia, et **Exécuter le scénario**, **Activer le scénario** ou **Désactiver le scénario** @MilosKozak
 - [Rotation du site](#Aapsscreens-site-rotation) : suivre et alterner les sites de perfusion @Philoul @MilosKozak
 - Refonte d'[Autotune](../AdvancedOptions/Autotune.md) @Philoul
 - Nouveaux [widgets](../DailyLifeWithAaps/Widgets.md) @MilosKozak @t1dude
@@ -97,7 +97,7 @@ Date de sortie : 31-10-2026
 **Améliorations des pilotes de pompe**
 
 - Écrans de pompe reconstruits pour Insight, Medtronic, Medtrum, Omnipod, Dana, Diaconn et Equil @MilosKozak
-- **Omnipod DASH**: PDM style Ref codes and readable fault descriptions, drift compensation always on, better bolus type reporting @nl-ruud
+- **Omnipod DASH** : codes Ref comme sur le PDM et descriptions des erreurs lisibles, compensation de la dérive toujours active, meilleur enregistrement du type de bolus @nl-ruud
 - **Omnipod** : date de fin ferme pour Dash et Eros @mcnelson
 - **DanaR, RS** : émulateur de pompe pour les tests @MilosKozak
 - **Equil** : émulateur de pompe pour les tests @MilosKozak
@@ -212,8 +212,8 @@ Date de sortie : 08-03-2026
 
 **Améliorations des pilotes de pompe**
 
-- **Omnipod DASH**: refactor BLE driver code to omnipod/common module @jwoglom
-- **Omnipod DASH**: try to fix connection state @MilosKozak
+- **Omnipod DASH** : réorganisation du code du pilote BLE dans le module omnipod/common @jwoglom
+- **Omnipod DASH** : tentative de correction de l'état de connexion @MilosKozak
 - **Omnipod** : validation du profil avant l'activation du pod pour ne pas gaspiller de pods (#4534) @brianV
 - **Medtronic** : correction du même type d'encodage affiché dans le dialogue des paramètres @mifi100
 - **Medtronic** : préparation de classes communes pour les pompes (préparation Tandem) @andy-rozman
@@ -350,7 +350,7 @@ Date de sortie : 27-03-2025
 
 (version-enforcement)=
 
-**Starting this version, notification and version enforcement has been simplified and softened and works the following way:**
+**À partir de cette version, les notifications et l'obligation de mise à jour ont été simplifiées et assouplies, et fonctionnent ainsi :**
 
 *  Pas d'expiration quand l'appareil est hors ligne (sans connexion à internet). Cela signifie qu'il n'y a plus de périodes de grâce de 60 et 90 jours.
 *  Après l'expiration, le mode AGB est imposé
@@ -502,7 +502,7 @@ Date de sortie : 29-12-2024
 
 * [Mode simple](#preferences-simple-mode) activé par défaut sur une nouvelle installation @MilosKozak
 * Nouvelles options de l'[Assistant Rapide](#Preferences-quick-wizard) @radicalb
-  * L'Assistant Rapide utilise maintenant la même logique de calcul et d'affichage du bolus que la calculatrice. You can now use the “carb time” field in QuickWizard to pre-bolus.
+  * L'Assistant Rapide utilise maintenant la même logique de calcul et d'affichage du bolus que la calculatrice. Vous pouvez maintenant utiliser le champ « Heure des glucides » de l'Assistant Rapide pour faire un pré-bolus.
 * Nouveau [menu d'échelle du graphique](#aaps-screens-main-graph) ; améliorations de l'interface du [menu des graphiques supplémentaires](#AapsScreens-activate-optional-information) @Philoul
 * [Amélioration de la mise en page de Configuration](../SettingUpAaps/ConfigBuilder.md) @MilosKozak
   * Les sections sont maintenant repliées par défaut. Utilisez la flèche pour les déplier.
@@ -614,11 +614,11 @@ Date de sortie : 23-10-2023
 - nettoyage des tests @ryanhaining @MilosKozak
 - plus de 110 000 nouvelles lignes de code, 240 000 lignes modifiées, 6884 fichiers modifiés
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Important comments on using v3 versus v1 API for Nightscout with AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Remarques importantes sur l'utilisation de l'API v3 ou v1 pour Nightscout avec AAPS**
 
 v1 est l'ancien protocole utilisé pour échanger des données entre le site web NS et le serveur NS. Il a beaucoup de limites
 - v1 n'envoie que 2 jours de données
-- v1 sends all 2 days of data on every reconnection
+- v1 envoie la totalité des 2 jours de données à chaque reconnexion
 - l'utilisation des websockets est obligatoire = connexion permanente, plus de consommation de batterie
 - lors de déconnexions fréquentes, la connexion à NS est mise en pause pendant 15 minutes pour éviter une grande consommation de données
 
@@ -639,7 +639,7 @@ RÉGLAGE RECOMMANDÉ
 - à cause de tout ce qui précède, vous devez choisir une seule méthode et l'utiliser sur tous les appareils (rappelez-vous qu'au moment de la rédaction, tous les autres outils d'envoi utilisent v1). Si vous décidez de passer à v3, choisissez v3 dans AAPS et dans tous les AAPSClient
 - v3 est préféré pour son efficacité
 - utiliser ou non les websockets avec v3 dépend de votre préférence
-- it is HIGHLY recommended to let AAPS gather all data and then upload it to NS as a single uploader. Tous les autres appareils/applications doivent seulement lire depuis NS. Ainsi, vous éviterez les conflits et les erreurs de synchronisation. Cela vaut aussi pour l'envoi des données de glycémie vers NS avec Dexcom Share connector, etc.
+- il est TRÈS recommandé de laisser AAPS rassembler toutes les données, puis de les envoyer à NS comme seul outil d'envoi. Tous les autres appareils/applications doivent seulement lire depuis NS. Ainsi, vous éviterez les conflits et les erreurs de synchronisation. Cela vaut aussi pour l'envoi des données de glycémie vers NS avec Dexcom Share connector, etc.
 
 ---
 
@@ -667,7 +667,7 @@ Date de sortie : 31-01-2022
 
 Date de sortie : 05-10-2021
 
-Cette version est la dernière qui prend en charge Android 8. [Release notes](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2.1)
+Cette version est la dernière qui prend en charge Android 8. [Notes de version](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2.1)
 
 ---
 

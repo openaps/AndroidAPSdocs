@@ -39,7 +39,7 @@ AAPS fungerar med ett antal insulinpumpar. Listan nedan visar de enheter som st�
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; drivrutinen är under utveckling, bara testversioner)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) ([extra kommunikationsenhet](#CompatiblePumps-additional-communication-device) behövs)
 
 ## Min pump finns inte med i listan

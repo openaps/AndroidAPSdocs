@@ -1,6 +1,6 @@
-# A dedicated Google account for AAPS (optional)
+# Atskira „Google“ paskyra AAPS reikmėms (neprivaloma)
 
-Some **AAPS** users prefer to use their main email account for **AAPS** as well. Kiti **AAPS** naudotojai (arba juos prižiūrintys asmenys) susikuria atskirą **AAPS** el. pašto paskyrą. Tai nebūtina, o žemiau pateikiame pavyzdį, kaip tai padaryti.
+Kai kurie **AAPS** naudotojai ir **AAPS** reikmėms renkasi savo pagrindinę el. pašto paskyrą. Kiti **AAPS** naudotojai (arba juos prižiūrintys asmenys) susikuria atskirą **AAPS** el. pašto paskyrą. Tai nebūtina, o žemiau pateikiame pavyzdį, kaip tai padaryti.
 
 Jei nenorite kurti atskiros **AAPS** Gmail paskyros, galite iš karto pereiti į kitą skyrių [AAPS kūrimas](../SettingUpAaps/BuildingAaps.md).
 
@@ -8,32 +8,32 @@ Jei nenorite kurti atskiros **AAPS** Gmail paskyros, galite iš karto pereiti į
 :class: dropdown
 
 - Su atskira Google Drive vieta nerizikuojate, kad funkcija **Eksportuoti nustatymus** užpildys jūsų asmeninės Google Drive vietos limitą.
-- Kiekviena **AAPS** versija (ir pagalbinės programėlės, pvz., xDrip, BYODA ir kt.) bus saugoma vienoje vietoje, nepriklausomai nuo jūsų kompiuterio. If your PC or phone is stolen/lost/broken you will still have access.
+- Kiekviena **AAPS** versija (ir pagalbinės programėlės, pvz., xDrip, BYODA ir kt.) bus saugoma vienoje vietoje, nepriklausomai nuo jūsų kompiuterio. Jei jūsų kompiuteris ar telefonas būtų pavogtas, prarastas arba sugestų, vis tiek turėsite prieigą.
 - Kai sąranka vienoda, pagalba internetu paprastesnė, nes naudotojų aplankų struktūra panaši.
 - Priklausomai nuo sąrankos (žr. žemiau), bendruomenėje galėsite bendrauti kitu vardu (slapyvardžiu), o tai gali apsaugoti jūsų privatumą. 
 - Vaikai, sergantys 1 tipo diabetu, gali toliau naudoti savo „kasdienę“ nepilnamečio el. pašto paskyrą, o **AAPS** ir susijusioms funkcijoms, kurioms reikia suaugusiojo paskyros, naudoti atskirą paskyrą.
 - Gmail leidžia vienu telefono numeriu užregistruoti iki 4 paskyrų.
 ```
 
-## How to set up a dedicated Google account for AAPS
+## Kaip susikurti atskirą „Google“ paskyrą AAPS reikmėms
 
-(⌛About 10 minutes)
+(⌛ Apie 10 minučių)
 
 ![](../images/Building-the-App/building_0001.png)
 
-Requirements:
+Reikalavimai:
 
 * Turite kompiuterį su Windows (Windows 10 arba naujesne) ir Android telefoną (Android 12 arba naujesnį), kuriame veiks **AAPS** programėlė. Abiejuose įrenginiuose turi būti įdiegti visi naujausi saugos naujinimai, interneto ryšys ir administratoriaus teisės, nes kai kuriems žingsniams reikia atsisiųsti ir įdiegti programas.
 * Android telefone jau nustatytas jūsų asmeninis „kasdienis“ el. pašto adresas, pvz., Gmail paskyra.
 
 ```{admonition} Things to consider when setting up your new account
 :class: dropdown
-- Dėl privatumo galite naudoti ne savo vardą, o su paskyra susijusį pavadinimą (pvz., t1dsuperstar). You can then use it in **AAPS** public forums while keeping your own identity private. Since Google requires a recovery email and phone number, it is still traceable.
+- Dėl privatumo galite naudoti ne savo vardą, o su paskyra susijusį pavadinimą (pvz., t1dsuperstar). Tada galėsite jį naudoti viešuose **AAPS** forumuose neatskleisdami savo tapatybės. Kadangi Google reikalauja atkūrimo el. pašto adreso ir telefono numerio, paskyrą vis tiek galima atsekti.
 - Naujoji **AAPS** paskyra tapatybei patvirtinti naudos tą patį telefono numerį kaip ir jūsų „_kasdienė_“ paskyra. Tapatybei patvirtinti ji naudos „kasdienį“ el. pašto adresą;
 - Nustatysime el. laiškų peradresavimą, kad visi laiškai, siunčiami į naująją AAPS paskyrą, būtų peradresuojami į pagrindinę paskyrą (taip nereikės tikrinti dviejų pašto dėžučių);
 - Savo _kasdienei_ Gmail paskyrai ir AAPS Gmail paskyrai naudokite skirtingus slaptažodžius
 - Jei vienai Gmail paskyrai naudojate Google „2-step verification“ (dviejų veiksmų patvirtinimą, dar vadinamą kelių veiksnių autentifikavimu), verta jį įjungti abiem Gmail paskyroms.
-- Jei planuojate naudoti Google „Passkeys“ (prieigos raktus), užregistruokite kelis įrenginius. This is so you don’t lock yourself out. Tai darykite tik įrenginiuose, prie kurių niekas kitas negali prieiti (_t. y._ ne kompiuteryje su bendra paskyra, kurią gali atrakinti kiti žmonės).
+- Jei planuojate naudoti Google „Passkeys“ (prieigos raktus), užregistruokite kelis įrenginius. Taip neprarasite prieigos prie savo paskyros. Tai darykite tik įrenginiuose, prie kurių niekas kitas negali prieiti (_t. y._ ne kompiuteryje su bendra paskyra, kurią gali atrakinti kiti žmonės).
 ```
 
 
@@ -42,9 +42,9 @@ Requirements:
 Spustelėkite [čia](<https://drive.google.com/file/d/1dMZTIolO-kd2eB0soP7boEVtHeCDEQBF/view?usp=drive_link>), kad pamatytumėte vaizdo įrašą, kaip sukurti atskirą Google paskyrą.
 ```
 
- These are the steps outlined in the video:
+ Vaizdo įraše parodyti šie veiksmai:
 
-In this example: 
+Šiame pavyzdyje: 
 - Jūsų esama „_kasdienė_“ Google paskyra yra <donald.muck42@gmail.com>; ![](../images/Building-the-App/building_0002.png)
 - Jūsų nauja „_AAPS_“ Gmail paskyra bus: <donald.muck42.aaps@gmail.com>; ![](../images/Building-the-App/building_0003.png)
 
@@ -144,4 +144,4 @@ Teks kelis kartus perjunginėti langus, bet taip, tikrindami „kasdienės“ pa
 
 ![](../images/Building-the-App/building_0014.png)
 
-Sveikiname! Now you have created an AAPS-dedicated Google account. Kitas žingsnis – [sukurti AAPS programėlę](../SettingUpAaps/BuildingAaps.md).
+Sveikiname! Dabar sukūrėte atskirą „Google“ paskyrą AAPS reikmėms. Kitas žingsnis – [sukurti AAPS programėlę](../SettingUpAaps/BuildingAaps.md).

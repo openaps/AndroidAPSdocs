@@ -235,9 +235,9 @@ GitHub rodo **Page not found** (404)? Pirmiausia patikrinkite, ar šioje naršyk
 
    Jei vietoj to atsidaro **GitHub programėlė**: spauskite **RUN WORKFLOW**, patikrinkite versiją ir variantą ir dar kartą spauskite **RUN WORKFLOW**. Programėlė vis dar gali rodyti **Nothing to see here**: patraukite sąrašą žemyn, kad jį atnaujintumėte ir pamatytumėte savo kūrimą. Tada tęskite nuo toliau aprašyto 4 žingsnio.
 
-2. If GitHub asks, tap the green button to enable workflows.
+2. Jei GitHub paprašys, spauskite žalią mygtuką, kad įjungtumėte darbo eigas (workflows).
 
-   The list of workflows shows two entries: use **Build AAPS**. Ignore **AAPS Builder**: it holds the build steps and has no **Run workflow** button.
+   Darbo eigų sąraše yra du įrašai: naudokite **Build AAPS**. **AAPS Builder** nekreipkite dėmesio: jame yra kūrimo žingsniai ir nėra mygtuko **Run workflow**.
 
 3. Spauskite **Run workflow**. Atsidaro nedidelė forma:
    - **Version**: palikite `latest`, kad būtų sukurta naujausia AAPS versija, arba įveskite versijos numerį, pavyzdžiui, `4.0.0`.

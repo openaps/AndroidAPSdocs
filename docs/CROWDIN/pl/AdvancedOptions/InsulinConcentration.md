@@ -185,11 +185,11 @@ To wszystko!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Nowa insulina jest już w pompie, zanim profil z nowym stężeniem zostanie do niej zapisany. Dopóki profil nie zostanie zapisany, pompa podaje niewłaściwą ilość insuliny.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Dopóki profil nie jest zapisany, **AAPS** odrzuca bolusy, SMB, TBR i bolusy przedłużone: *Profil z nową insuliną nie został jeszcze zapisany w pompie. Insulina nie może być podawana, dopóki profil nie zostanie zapisany.* Napełnianie i anulowanie nadal działają.
+- Jeśli zapisanie profilu się nie powiedzie, **AAPS** wywołuje alarm **Błąd zmiany insuliny** i wywołuje go ponownie przy każdej kolejnej próbie, aż profil zostanie zapisany. **Odłącz lub zdejmij pompę**, sprawdź glikemię i w razie potrzeby podaj insulinę w inny sposób. Podłącz pompę ponownie dopiero po zapisaniu profilu.
+- Jeśli samo napełnianie się nie powiedzie, insulina również nie zostanie zmieniona. Jeśli nowa insulina jest już w pompie, nie podłączaj pompy i wykonaj zmianę insuliny ponownie.
 ```
 
 Jeśli podczas zmiany insuliny działa tymczasowa **Zmiana profilu** (z czasem trwania), nowa insulina zostanie też przypisana do profilu, który wróci po końcu tymczasowej zmiany. Stara insulina nie wraca.

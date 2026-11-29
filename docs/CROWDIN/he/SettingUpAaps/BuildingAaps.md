@@ -1,36 +1,36 @@
-# Building AAPS
+# בניית AAPS
 
 ## בנייה עצמית במקום הורדה
 
-**The AAPS app (an apk file) is not available for download, due to regulations around medical devices. בנייה עצמית של האפליקציה לשימוש אישי הינה חוקית אך אסור לתת את האפליקציה לאחרים!**
+**אפליקציית AAPS (קובץ apk) אינה זמינה להורדה עקב תקנות הנוגעות למכשירים רפואיים. בנייה עצמית של האפליקציה לשימוש אישי הינה חוקית אך אסור לתת את האפליקציה לאחרים!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+לפרטים, ראו את [דף השאלות הנפוצות](../UsefulLinks/FAQ.md).
 
 ---
 
-Three methods are available to build the AAPS app:
+יש שלוש שיטות לבניית אפליקציית AAPS:
 
 ### בנייה בדפדפן (מומלץ)
 
 ניתן לבנות את האפליקציה בדפדפן אינטרנט בעזרת GitHub Actions. מטלפון Android, דף ההגדרה של [AAPS Builder](#aaps-builder) מוביל אתכם שלב אחרי שלב, ואתם מתחילים כל בנייה בעצמכם. ממחשב או מ-iPhone אפשר גם לבנות עם fork ולשמור את האפליקציה ב-Google Drive שלכם.
 
-**[Follow these instructions.](./BrowserBuild.md)**
+**[פעלו לפי הוראות אלה.](./BrowserBuild.md)**
 
 ----
 
 ### בנייה ב-Android Studio
 
-You can build the app with your computer using Android Studio. This used to be the only build option, nowadays Android Studio is mostly used by developers who consider making code changes.
+ניתן לבנות את האפליקציה במחשב באמצעות Android Studio. בעבר זו הייתה אפשרות הבנייה היחידה. כיום Android Studio משמש בעיקר מפתחים השוקלים לבצע שינויים בקוד.
 
-**[Follow these instructions.](./ComputerBuild.md)**
+**[פעלו לפי הוראות אלה.](./ComputerBuild.md)**
 
 ----
 
 ### בנייה משורת הפקודה
 
-This option is intended for those who prefer to build AAPS in local command-line, without installing Android Studio.
+אפשרות זו מיועדת למי שמעדיפים לבנות את AAPS בשורת פקודה מקומית, בלי להתקין Android Studio.
 
-**[Follow these instructions.](./CLIBuild.md)**
+**[פעלו לפי הוראות אלה.](./CLIBuild.md)**
 
 ----
 

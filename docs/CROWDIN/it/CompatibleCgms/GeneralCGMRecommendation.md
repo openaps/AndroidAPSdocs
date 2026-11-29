@@ -1,41 +1,41 @@
-# General CGM recommendations
+# Raccomandazioni generali sul CGM
 
 ## Igiene del CGM
 
-Whichever CGM system you are using, if you are going to use blood based calibration, then there are some very clear rules you should apply, whether or not you are using DIY CGM software or the official apps.
+Qualunque sistema CGM tu usi, se calibri con la glicemia capillare ci sono alcune regole molto chiare da seguire, sia con il software CGM fai da te (DIY) sia con le app ufficiali.
 
 -   Assicurati che le mani e il kit siano puliti.
--   Try to calibrate when you have a series of dots with a flat arrow (15-30 minutes is usually enough)
+-   Prova a calibrare quando hai una serie di punti con la freccia piatta (di solito bastano 15-30 minuti)
 -   Evita di calibrare quando la glicemia sta salendo o scendendo.
--   Do “enough” calibrations – on official apps, you will be prompted for once or twice per day checks. On DIY systems you may not be, and should be careful about continuing without calibrations.
--   For sensors not requiring or not allowing calibration, check at least daily real blood sugar. AAPS will be as safe as your sensor readings are reliable.
+-   Fai "abbastanza" calibrazioni: nelle app ufficiali ti viene chiesto un controllo una o due volte al giorno. Nei sistemi DIY potrebbe non succedere: fai attenzione se vai avanti senza calibrazioni.
+-   Per i sensori che non richiedono o non permettono la calibrazione, controlla almeno una volta al giorno la glicemia reale. AAPS è sicuro quanto sono affidabili le letture del tuo sensore.
 -   Se possibile, calibra con alcune letture in un intervallo più basso (4-5 mmol/l o 72-90 mg/dl) e alcune a un livello un po' più alto (7-9 mmol/l o 126-160 mg/dl), perché questo dà un intervallo migliore per la calibrazione punto/pendenza.
 
-## Setting sensor (G6)
+## Posizionare il sensore (G6)
 
-When setting sensor, it is recommended not to press the inserter too firmly in order to avoid bleeding. The sensor contacts should not come into contact with blood.
+Quando posizioni il sensore, è meglio non premere l'inseritore con troppa forza, per evitare sanguinamenti. I contatti del sensore non devono toccare il sangue.
 
-After setting the sensor, the transmitter can be clicked into the sensor holder. Attenzione! First click in the square side and then press down the round side.
+Dopo aver posizionato il sensore, puoi agganciare il trasmettitore al supporto del sensore. Attenzione! Prima aggancia il lato quadrato, poi premi sul lato rotondo.
 
 (general-cgm-troubleshooting)=
-## Troubleshooting
+## Risoluzione problemi
 
 ### Problemi di connessione
 
-Bluetooth connection may be disturbed by other nearby Bluetooth devices such as blood glucose meters, headsets, tablets or kitchen devices such as microwave ovens or ceramic hobs. In this case xDrip does not display any BG values. When Bluetooth connection is re-established the data is backfilled.
+La connessione Bluetooth può essere disturbata da altri dispositivi Bluetooth vicini, come misuratori di glicemia, cuffie, tablet o apparecchi da cucina come forni a microonde o piani cottura in ceramica. In questo caso xDrip non mostra nessun valore di glicemia. Quando la connessione Bluetooth si ristabilisce, i dati mancanti vengono recuperati (backfill).
 
 ### Errori del sensore
 
-If recurring sensor errors occur try selecting a different body site to set your sensor. The sensor contacts should not come into contact with blood.
+Se gli errori del sensore si ripetono, prova a scegliere un'altra zona del corpo per posizionare il sensore. I contatti del sensore non devono toccare il sangue.
 
-Often a "Sensor Error" can be corrected by immediate drinking and massage around the sensor!
+Spesso un "Sensor Error" si risolve bevendo subito e massaggiando la zona intorno al sensore!
 
 ### Valori instabili
 
-You might try to change settings for noise blocking in xDrip (Settings - Inter-App Settings - Noise Blocking) i.e. "Block Very High noise and worse". See also [Smoothing BG data](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+Puoi provare a cambiare le impostazioni per il blocco del rumore in xDrip (Settings - Inter-App Settings - Noise Blocking), ad esempio "Block Very High noise and worse". Vedi anche [Smoothing dei dati di glicemia](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ### Età del sensore negativa
 
 ![Età del sensore nella riga Sensore del pannello di stato espanso](../images/main/main_status_row_expanded.png)
 
-The sensor age is shown on the **Sensor** row of the status panel on the main screen (tap the chevron to expand it). A negative age occurs if there is either a double "Sensor Insert" [careportal entry](#aaps-screens-careportal) or a sensor insert with wrong date. Open **Treatments history** (menu ☰), select the **Careportal** tab and delete the wrong entry.
+L'età del sensore è mostrata nella riga **Sensore** del pannello di stato nella schermata principale (tocca la freccia per espanderlo). Un'età negativa compare se c'è una doppia [voce del Careportal](#aaps-screens-careportal) "Inserimento sensore" o un inserimento del sensore con una data sbagliata. Apri **Cronologia trattamenti** (menu ☰), seleziona la scheda **Careportal** ed elimina la voce sbagliata.

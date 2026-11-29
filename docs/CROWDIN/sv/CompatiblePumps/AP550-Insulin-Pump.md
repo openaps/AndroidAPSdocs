@@ -243,7 +243,7 @@ Utöver larm visar pumpen också **meddelanden**: korta skärmar som ber dig bek
 * **Anslutningsstatus** – en lista över tidigare anslutningar och frånkopplingar.
 * **Slå på/av pumpljud** – stäng av eller slå på ljudet på pumpen. AAPS ber dig bekräfta först.
 
-## Settings
+## Inställningar
 
 Öppna pumpinställningarna via Konfiguration (kugghjulet bredvid AP550):
 

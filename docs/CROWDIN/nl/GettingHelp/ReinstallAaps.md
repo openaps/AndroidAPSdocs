@@ -19,7 +19,7 @@ Heb je je keystore nog, dan heb je deze pagina niet nodig: gebruik de keystore o
 (reinstall-aaps-before)=
 ## Voordat je begint
 
-- Als je **AAPS** verwijdert, worden alle instellingen, je [doelen](../SettingUpAaps/CompletingTheObjectives.md) en de huidige verbinding met de pomp gewist. Je krijgt ze terug door je **instellingenbestand** te importeren. Zorg dus dat je een recent bestand hebt.
+- Als je **AAPS** verwijdert, worden alle instellingen, je [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md) en de huidige verbinding met de pomp gewist. Je krijgt ze terug door je **instellingenbestand** te importeren. Zorg dus dat je een recent bestand hebt.
 - Het instellingenbestand bevat niet je geschiedenis van behandelingen en glucose. Als je naar [Nightscout](../SettingUpAaps/SettingUpTheReportingServer.md) uploadt, kun je deze na het opnieuw installeren terugladen (stap 8).
 - Je hebt je [**Hoofdwachtwoord**](#Preferences-master-password) nodig: het instellingenbestand is daarmee versleuteld. Een vergeten hoofdwachtwoord resetten helpt hier niet: een instellingenbestand kun je alleen importeren met het wachtwoord waarmee het is geëxporteerd (zie [Hoe reset ik het hoofdwachtwoord?](#FAQ-reset-master-password)).
 - **Gebruikers van Omnipod en Medtrum:** lees eerst [Pompen zonder slang](#ExportImportSettings-tubeless-pumps). Je instellingenbestand moet geëxporteerd zijn tijdens de pod of patch die je nu draagt.
@@ -92,15 +92,15 @@ Tik in je telefoon bij **Instellingen** > **Apps** > **AAPS** op **Verwijderen**
 (reinstall-aaps-install)=
 ### 6. De nieuwe AAPS installeren en starten
 
-[Installeer](../SettingUpAaps/TransferringAndInstallingAaps.md) de nieuwe apk en start **AAPS**. De [Setup Wizard](../SettingUpAaps/SetupWizard.md) vraagt om de machtigingen die **AAPS** nodig heeft: tik voor elke machtiging op **Toestaan**. Hiermee wordt ook de [batterij optimalisatie](#setup-wizard-bluetooth-battery-optimisation) weer uitgezet.
+[Installeer](../SettingUpAaps/TransferringAndInstallingAaps.md) de nieuwe apk en start **AAPS**. De [Installatiewizard](../SettingUpAaps/SetupWizard.md) vraagt om de machtigingen die **AAPS** nodig heeft: tik voor elke machtiging op **Toestaan**. Hiermee wordt ook de [batterij optimalisatie](#setup-wizard-bluetooth-battery-optimisation) weer uitgezet.
 
-![Lijst Vereiste machtigingen van de Setup Wizard](../images/ReinstallAaps/reinstall_permissions.png)
+![Lijst Vereiste machtigingen van de Installatiewizard](../images/ReinstallAaps/reinstall_permissions.png)
 
 Kies bij **AAPS map** dezelfde **AAPS**-map als eerst (de map waar de map **preferences** in staat), tik op **Deze map gebruiken** en op **Toestaan**.
 
 ![De bestaande AAPS-map kiezen](../images/ReinstallAaps/reinstall_aaps_directory.png)
 
-Als **AAPS** je geëxporteerde instellingen vindt, toont de Setup Wizard het scherm [Opgeslagen instellingen gevonden](#setup-wizard-import-settings), waar je ze kunt importeren. Je kunt de wizard ook sluiten en importeren vanuit **Onderhoud**, zoals hieronder beschreven.
+Als **AAPS** je geëxporteerde instellingen vindt, toont de Installatiewizard het scherm [Opgeslagen instellingen gevonden](#setup-wizard-import-settings), waar je ze kunt importeren. Je kunt de wizard ook sluiten en importeren vanuit **Onderhoud**, zoals hieronder beschreven.
 
 (reinstall-aaps-import)=
 ### 7. Je instellingen importeren

@@ -1,10 +1,10 @@
 (Sensitivity-detection-and-COB-sensitivity-detection)=
 
-# Sensitivity detection
+# Rilevamento sensibilità
 
 ## Algoritmo di sensibilità
 
-**AAPS** currently offers 3 sensitivity detection models:
+**AAPS** offre al momento 3 modelli di rilevamento della sensibilità:
 
 * Sensibilità AAPS
 * Sensibilità WeightedAverage
@@ -12,7 +12,7 @@
 
 ### Sensibilità AAPS
 
-Sensitivity is calculated the same way as in Oref1, but you can specify the time range to look back on. L'assorbimento minimo dei carboidrati è calcolato dal tempo massimo di assorbimento dei carboidrati impostato nelle preferenze.
+La sensibilità è calcolata come in Oref1, ma puoi indicare per quanto tempo guardare indietro. L'assorbimento minimo dei carboidrati è calcolato dal tempo massimo di assorbimento dei carboidrati impostato nelle preferenze.
 
 ### Sensibilità WeightedAverage
 
@@ -22,13 +22,13 @@ La sensibilità è calcolata come media pesata delle deviazioni. Puoi indicare p
 
 ### Sensibilità Oref1
 
-Sensitivity is calculated from the last 8 hours of data, or from the last site change if it is less than 8 hours ago. I carboidrati (se non assorbiti) vengono tagliati dopo il tempo indicato nelle preferenze. Only the Oref1 algorithm supports un-announced meals (UAM). This means that times with detected UAM are excluded from the sensitivity calculation. Quindi, se usi SMB con UAM, devi scegliere l'algoritmo Oref1 perché funzioni bene. For more information about UAM, see the [Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb) section.
+La sensibilità è calcolata sui dati delle ultime 8 ore, oppure dall'ultimo cambio di sito se è avvenuto meno di 8 ore fa. I carboidrati (se non assorbiti) vengono tagliati dopo il tempo indicato nelle preferenze. Solo l'algoritmo Oref1 supporta i pasti non dichiarati (UAM). Significa che i periodi in cui viene rilevato UAM sono esclusi dal calcolo della sensibilità. Quindi, se usi SMB con UAM, devi scegliere l'algoritmo Oref1 perché funzioni bene. Per saperne di più su UAM, vedi la sezione [Super Micro Bolo (SMB)](#Open-APS-features-super-micro-bolus-smb).
 
-Oref1 is the recommended option: it is the only one that can detect UAM and work with [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb), the more recent algorithm.
+Oref1 è l'opzione consigliata: è l'unica che può rilevare UAM e lavorare con [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb), l'algoritmo più recente.
 
-## Simultaneous carbs
+## Carboidrati simultanei
 
-There is a significant difference between the Sensitivity AAPS and WeightedAverage algorithms on one side, and Oref1 on the other, when several meals overlap.
+C'è una differenza importante tra gli algoritmi Sensibilità AAPS e WeightedAverage da un lato, e Oref1 dall'altro, quando più pasti si sovrappongono.
 
-* Oref1 expects only one meal decaying at a time: the second meal starts decaying after the first meal is completely decayed.
-* Sensitivity AAPS and WeightedAverage start decaying immediately when you enter the carbs. If there is more than one meal on board, the minimum carb decay will adjust according to the meal size and the max absorption time. The minimum absorption will accordingly be higher in comparison to Oref1.
+* Oref1 si aspetta un solo pasto alla volta in assorbimento: il secondo pasto inizia a decadere solo dopo che il primo è completamente decaduto.
+* Sensibilità AAPS e WeightedAverage iniziano a far decadere i carboidrati subito, appena li inserisci. Se ci sono più pasti attivi, il decadimento minimo dei carboidrati si adatta alla dimensione del pasto e al tempo massimo di assorbimento. L'assorbimento minimo sarà quindi più alto rispetto a Oref1.

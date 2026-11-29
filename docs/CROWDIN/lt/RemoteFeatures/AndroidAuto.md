@@ -19,7 +19,7 @@ Tai reiškia, kad:
 
 **AAPS** visada rodo būsenos pranešimą su jūsų dabartine glikemija, AIO ir AAO. Šį pranešimą Android Auto rodo automobilyje. **AAPS** nieko įjungti nereikia, bet Android turi leisti **AAPS** rodyti pranešimus.
 
-Telefone atidarykite **Settings** > **Apps** > **AAPS** > **Notifications** (Nustatymai > Programėlės > AAPS > Pranešimai) ir patikrinkite, ar įjungta **All AAPS notifications** (visi AAPS pranešimai).
+Telefone atidarykite **Nustatymai** > **Programos** > **AAPS** > **Pranešimai** (Settings > Apps > AAPS > Notifications) ir patikrinkite, ar įjungta **Visi AAPS pranešimai** (All AAPS notifications).
 
 ![Įjungta „All AAPS notifications“ (visi AAPS pranešimai)](../images/android_auto_notifications_all.png)
 

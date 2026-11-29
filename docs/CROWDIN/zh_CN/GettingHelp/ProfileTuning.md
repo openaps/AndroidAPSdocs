@@ -15,13 +15,13 @@
 1. 请确保您已阅读并理解下面 __AAPS__ 推荐的设置和建议。如果不遵循这些建议，调整过程可能会出现问题，也更难得到调整良好的__配置文件__
 2. 请**在几天内**仔细观察和比较您的__血糖__和 __IOB__ 的变化。
 3. 请留意 **AAPS** 中（几乎）每天在同一时间出现的规律。
-4. It's important to do this over several days. 只用一天观察到的数据来决定如何调整__配置文件__，结果往往不好。
+4. 在数天内进行观察非常重要。只用一天观察到的数据来决定如何调整__配置文件__，结果往往不好。
 5. 当您观察到一个会重复出现的规律后，例如在下午 1 点看到__血糖__突然升高或 __IOB__ 为负值，才开始对您的__配置文件__做小的更改。
-6. It's important to limit the changes you make to one thing at a time. 例如在下午 1 点左右将您的基础率提高 10%。
+6. 每次只更改一项内容，这一点很重要。例如在下午 1 点左右将您的基础率提高 10%。
 7. 每次更改后，都要在接下来的几天里观察它对您的__血糖__和 __IOB__ 的影响，这一点很重要。
-8. Repeat this pattern, observe, decide, tweak again if needed
+8. 重复这个模式：观察、判断、如有需要再次微调。
 
-Don't rush, go slow!
+别着急，慢慢来！
 
 ## 调整基础率时的推荐设置与建议
 
@@ -33,10 +33,10 @@ Don't rush, go slow!
 - COB=0[*](#profiletuning-cob-zero)
 
 其他最好避免的情况，因为它们会影响数据，并可能导致错误的结论：
-- No physical activities.
-- No stress.
-- No illness.
-- No extreme weather like high or low temperatures.
+- 无身体活动。
+- 无压力。
+- 无疾病。
+- 无极端天气，如高温或低温。
 - 没有泵或 CGM 故障。
 - 没有未报备的碳水化合物。
 
@@ -48,7 +48,7 @@ Don't rush, go slow!
 
 ***COB = 0**
 
-Meaning that the meal is digested, and there are no more carbs in your body.
+意味着餐食已消化完毕，体内不再有碳水化合物。
 
 **AAPS** 可能会显示 [COB=0，而您体内仍有碳水化合物](../DailyLifeWithAaps/CobCalculation.md)。
 
@@ -62,17 +62,17 @@ Meaning that the meal is digested, and there are no more carbs in your body.
 
 ## IOB 观察
 
-*Note: you can also use Loopalyzer IOB graph in Nightscout reports to view IOB on several days.*
+*注意：您也可以在 Nightscout 报告中使用 Loopalyzer 的 IOB 图表来查看多日的 IOB。*
 
 如果几天后您观察到以下规律，请考虑进行以下更改：
 
-### IOB positive
+### IOB 为正
 
 - **配置文件**中的基础率可能不够强（也可能是因为未报备的进食、生病、输注部位吸收不好等原因）
 
 ![IOB 为正](../images/troubleshooting/profiletuning/PositiveInsulin.png)
 
-### IOB negative
+### IOB 为负
 
 - 默认基础率过强。
 - 可能是之前运动或身体活动的影响。
@@ -85,22 +85,22 @@ Meaning that the meal is digested, and there are no more carbs in your body.
 
 ## 血糖目标观察
 
-### Stuck High
+### 持续处于高位
 
 - __ISF__ 数值太高，不够强（计算出的胰岛素太弱）
 
-![Stuck High](../images/troubleshooting/profiletuning/StuckHigh.png)
+![持续处于高位](../images/troubleshooting/profiletuning/StuckHigh.png)
 
 - __配置文件__中的基础率可能不够强（**SMB** 没有足够的“基础率储备”可以使用）
 - 某个安全限制（[MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)？）可能已经生效，正在限制胰岛素输注。请在 **APS** 插件界面中查看（**配置 → APS → 打开插件**）；请参阅 [SMB](#Open-APS-features-super-micro-bolus-smb)。
 - 技术问题：输注部位吸收、输注管路等……
 
-### Stuck Low
+### 持续处于低位
 
-- __ISF__ too strong and the number needs to be raised higher
+- __ISF__ 过强，需要将数值调高
 - __配置文件__中的基础率过强（如果 IOB 同时为负）
 
-### Rollercoaster (ups and downs)
+### 过山车式波动（忽高忽低）
 
 - **ISF** 过强？请查看 [您的 AAPS 配置文件](#your-aaps-profile-insulin-sensitivity-factor)
 
@@ -123,20 +123,20 @@ Meaning that the meal is digested, and there are no more carbs in your body.
 
 
 
-## [How to calculate your I:C](#your-aaps-profile-insulin-to-carbs-ratio)
+## [如何计算您的 I:C](#your-aaps-profile-insulin-to-carbs-ratio)
 
 1. 首先，您的**配置文件**中需要有正确的默认基础率设置。
 2. 从目标血糖开始，最好没有负的 IOB。
 3. 在**管理 → 胰岛素泵**（或泵历史）中记录已输注的胰岛素总量，记为开始胰岛素（Start insulin）。非常准确地称量一份已知碳水化合物含量的食物，并记录开始时间和开始时的 IOB（Start IOB）。然后使用向导（使用当前配置的 I:C）在 **AAPS** 中输入碳水化合物和大剂量信息。别忘了吃掉这些碳水化合物 ;)
-4. 几个小时后，当 COB=0[*](#profiletuning-cob-zero) 并且您回到目标血糖时，记录结束时间，记下结束时的 IOB（End IOB），并像之前一样查看已输注的胰岛素总量，记为结束胰岛素（End insulin）。 *NOTE: The time frame is NOT important, as long as it is longer than your digestion*
+4. 几个小时后，当 COB=0[*](#profiletuning-cob-zero) 并且您回到目标血糖时，记录结束时间，记下结束时的 IOB（End IOB），并像之前一样查看已输注的胰岛素总量，记为结束胰岛素（End insulin）。*注意：时间段长短并非关键，只要长于您的消化时间即可*
 5. 用开始和结束时的胰岛素总量之差，减去或加上 End IOB - Start IOB 的差值。然后减去根据您的**配置文件**设置计算出的基础胰岛素。
 6. 如果__血糖__在目标范围内，您就得到了“消化”这些碳水化合物所用的胰岛素总量。计算您的 **I:C**。
 
-### Explanations for the I:C calculations
+### I:C 计算的解释
 
 - 如果**配置文件**的默认基础率正确，在任何时间段内，您都应该保持在目标血糖，IOB 接近 0。这时您只得到**配置文件**中的基础率。
-- You add carbs and bolus to this mix. 等待您的身体消化完所有碳水化合物，并回到**血糖**目标。 Your insulin usage will be the sum of your basal + the insulin needed for the carbs. 您计算出用于基础率的胰岛素（使用您的**配置文件**），多出来的部分就是用于消化碳水化合物的胰岛素。
-- If the time frame is too short, there will be carbs undigested, thus your "insulin needed for the carbs" will be wrong.
-- If the time frame is too long, nothing bad will happen. 您会消化完所有碳水化合物，并得到更多的基础率胰岛素。最后，您会从胰岛素总量中减去基础率胰岛素，所以延长的时间段（用了更多基础率）不会影响结果。
+- 您在此基础上加入了碳水化合物和大剂量。等待您的身体消化完所有碳水化合物，并回到**血糖**目标。您的胰岛素用量将是基础率与处理碳水化合物所需胰岛素的总和。您计算出用于基础率的胰岛素（使用您的**配置文件**），多出来的部分就是用于消化碳水化合物的胰岛素。
+- 如果时间段过短，会有未消化的碳水化合物，因此“处理碳水化合物所需的胰岛素”将不准确。
+- 如果时间段过长，没有任何坏处。您会消化完所有碳水化合物，并得到更多的基础率胰岛素。最后，您会从胰岛素总量中减去基础率胰岛素，所以延长的时间段（用了更多基础率）不会影响结果。
 
 最初由 @Robby（Discord）写成，介绍帮助调整您的 **AAPS 配置文件**的技巧，并由社区审阅和编辑（谢谢！）。

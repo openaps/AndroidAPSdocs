@@ -121,7 +121,7 @@ Premeu **Descartar patch** a la pantalla de la bomba i confirmeu. El lliurament 
 
 Quan una alarma crítica ha aturat el patch, l'alarma ofereix **Desactivar patch**. Si el premeu, el patch es descarta de la mateixa manera.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Si no es pot contactar amb el patch, el podeu descartar igualment. **AAPS** el treu i deixa de comptar la seva basal temporal i el seu bolus estès, però al patch no se li ha dit que s'aturi. **AAPS** us avisa: *No s'ha pogut contactar amb el patch. S'ha tret d'AAPS però no s'ha aturat, i pot ser que encara administri insulina. Traieu-vos-el.* Traieu-vos el patch del cos immediatament.
 
 (carelevo-alarms-and-notifications)=
 

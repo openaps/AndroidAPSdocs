@@ -1,31 +1,31 @@
-# Timezone Change and Daylight Saving
+# שינוי אזור זמן ושעון קיץ
 
 כאשר אזור הזמן בטלפון משתנה, **AAPS** מחשב מחדש מההתחלה את **האינסולין הפעיל**, הבזאלי והרגישות עבור העבר, כ-10 שניות לאחר השינוי. בזמן שהחישוב רץ, ייתכן שיעבור רגע עד שהגרפים והערכים במסך הראשי יתעדכנו.
 
 (timezone-traveling-with-pumps)=
 
-## Timezone change for Omnipod Dash
+## שינוי אזור זמן ב-Omnipod Dash
 
 * יש לרענן את מצב המשאבה ב-**ניהול ← משאבה**
-* Temporarily select a different **Profile** and then switch back to your original or desired **Profile**
+* בחרו זמנית **פרופיל** אחר, ואז חזרו ל**פרופיל** המקורי או הרצוי שלכם
 
-## Timezone change for DanaR, Korean DanaR
+## שינוי אזור זמן ב-DanaR וב-DanaR הקוריאנית
 
-There is no issue with changing timezone in phone because pump doesn't use history
+אין בעיה בשינוי אזור הזמן בטלפון מכיוון שהמשאבה אינה משתמשת בהיסטוריה
 
 (timezone-traveling-danarv2-danars)=
 
 ## שינוי אזור זמן ב-DanaRv2, DanaRS ו-Dana-i
 
-These pumps require special care because **AAPS** uses history from the pump but the records in pump do not have timezone stamp. **This means that if you change time zone in your phone, records will be read with different time zone and will be doubled.**
+משאבות אלה דורשות תשומת לב מיוחדת, מכיוון ש-**AAPS** משתמש בהיסטוריה מהמשאבה, אך לרשומות במשאבה אין חותמת של אזור זמן. **משמעות הדבר היא שאם תשנו את אזור הזמן בטלפון שלכם, הרשומות ייקראו עם אזור זמן שונה ויוכפלו.**
 
-To avoid this there are two possibilities:
+כדי להימנע מכך יש שתי אפשרויות:
 
-### Option 1: Keep home time and timeshift profile
+### אפשרות 1: שמירה על השעה בבית והיסט זמן בפרופיל
 
-* Turn off 'Automatic date and time' in your phone's settings (manual time zone change).
+* כבו 'Automatic date and time' בהגדרות הטלפון (שינוי ידני של אזור הזמן).
 
-* Your phone must keep your standard time as at home for the whole travel period.
+* הטלפון חייב לשמור על השעה הרגילה שלכם בבית במשך כל הנסיעה.
 
 * הגדירו היסט זמן ב**פרופיל** בהתאם להפרש בין השעה בבית לשעה במקום היעד.
    
@@ -33,96 +33,96 @@ To avoid this there are two possibilities:
    * יש לבחור את ה**פרופיל** ולהקיש על **▶ הפעלה**
    * יש להגדיר '**היסט זמן**' בהתאם למקום היעד ולהקיש על **הפעלה**.
    
-   ![Profile switch with time shift](../images/v4/Profiles/ProfileSwitchTimeShift2.png)
+   ![החלפת פרופיל עם היסט זמן](../images/v4/Profiles/ProfileSwitchTimeShift2.png)
    
    * למשל וינה ← ניו יורק: **החלפת פרופיל** +6 שעות
    * למשל וינה ← סידני: **החלפת פרופיל** -8 שעות
 
-### Option 2: Delete pump history
+### אפשרות 2: מחיקת היסטוריית המשאבה
 
-* Turn off 'Automatic date and time' in your phone settings (manual time zone change)
+* כבו 'Automatic date and time' בהגדרות הטלפון (שינוי ידני של אזור הזמן)
 
 כשיורדים מהמטוס:
 
-* turn off pump
-* change timezone on phone
-* turn off phone, turn on pump
-* clear history in pump
-* change time in pump
-* turn on phone
-* let phone connect to the pump and fine-tune time
+* כבו את המשאבה
+* שנו את אזור הזמן בטלפון
+* כבו את הטלפון והפעילו את המשאבה
+* מחקו את ההיסטוריה במשאבה
+* שנו את השעה במשאבה
+* הפעילו את הטלפון
+* אפשרו לטלפון להתחבר למשאבה ולכוונן את השעה במדויק
 
 (timezone-traveling-insight)=
 
-## Timezone Change for Insight
+## שינוי אזור זמן ב-Insight
 
-The driver automatically adjusts the time of the pump to the time of the phone.
+מנהל ההתקן מתאים אוטומטית את שעת המשאבה לשעת הטלפון.
 
-The Insight also records the history entries in which moment time was changed and from which (old) time to which (new) time. So the correct time can be determined in **AAPS** despite the time change.
+Insight גם מתעדת בהיסטוריה מתי שונתה השעה ומאיזו שעה (ישנה) לאיזו שעה (חדשה). לכן ניתן לקבוע את הזמן הנכון ב-**AAPS** למרות שינוי השעה.
 
-הדבר עשוי לגרום לאי-דיוקים ב-**TDD**. But it shouldn't be a problem.
+הדבר עשוי לגרום לאי-דיוקים ב-**TDD**. אך זה לא אמור להוות בעיה.
 
-So the Insight user doesn't have to worry about timezone changes and time changes. יש חריג אחד לכלל זה: למשאבת Insight יש סוללה פנימית קטנה ששומרת על השעה וכדומה. בזמן שמחליפים את הסוללה ה"אמיתית". אם החלפת הסוללה נמשכת זמן רב מדי, הסוללה הפנימית מתרוקנת, השעון מתאפס, ולאחר הכנסת סוללה חדשה המשאבה מבקשת להזין שעה ותאריך. In this case all entries prior to the battery change are skipped in calculation in AAPS as the correct time cannot be identified properly.
+לכן משתמשי Insight אינם צריכים לחשוש משינויי אזור זמן ושעה. יש חריג אחד לכלל זה: למשאבת Insight יש סוללה פנימית קטנה ששומרת על השעה וכדומה. בזמן שמחליפים את הסוללה ה"אמיתית". אם החלפת הסוללה נמשכת זמן רב מדי, הסוללה הפנימית מתרוקנת, השעון מתאפס, ולאחר הכנסת סוללה חדשה המשאבה מבקשת להזין שעה ותאריך. במקרה זה, AAPS מדלג בחישוב על כל הרשומות שקדמו להחלפת הסוללה, מכיוון שלא ניתן לזהות כראוי את הזמן הנכון.
 
-## Timezone Change for Accu-Chek Combo
+## שינוי אזור זמן ב-Accu-Chek Combo
 
-[מנהל ההתקן של Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) מתאים אוטומטית את שעת המשאבה לשעת הטלפון. ה-Combo אינה יכולה לשמור אזורי זמן, אלא רק שעה מקומית, וזה בדיוק מה שמנהל ההתקן מתכנת במשאבה. In addition, it stores the timezone in the local AAPS preferences to be able to convert the pump's localtime to a full timestamp that has a timezone offset. אין צורך לעשות דבר; אם השעה ב-Combo שונה מדי מהשעה הנוכחית בטלפון, שעת המשאבה מותאמת אוטומטית.
+[מנהל ההתקן של Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) מתאים אוטומטית את שעת המשאבה לשעת הטלפון. ה-Combo אינה יכולה לשמור אזורי זמן, אלא רק שעה מקומית, וזה בדיוק מה שמנהל ההתקן מתכנת במשאבה. בנוסף, הוא שומר את אזור הזמן בהעדפות המקומיות של AAPS כדי להמיר את השעה המקומית של המשאבה לחותמת זמן מלאה הכוללת היסט אזור זמן. אין צורך לעשות דבר; אם השעה ב-Combo שונה מדי מהשעה הנוכחית בטלפון, שעת המשאבה מותאמת אוטומטית.
 
-עם זאת, שימו לב שהפעולה נמשכת זמן מה, מכיוון שניתן לבצע אותה רק במצב remote-terminal (מסוף מרוחק), שהוא בדרך כלל איטי. This is a Combo limitation that cannot be overcome.
+עם זאת, שימו לב שהפעולה נמשכת זמן מה, מכיוון שניתן לבצע אותה רק במצב remote-terminal (מסוף מרוחק), שהוא בדרך כלל איטי. זו מגבלה של Combo שלא ניתן להתגבר עליה.
 
-## Timezone Change for Medtrum
+## שינוי אזור זמן ב-Medtrum
 
-The driver automatically adjusts the time of the pump to the time of the phone.
+מנהל ההתקן מתאים אוטומטית את שעת המשאבה לשעת הטלפון.
 
-Time zone changes keep the history intact, only TDD may be affected. Manually changing the time on the phone can cause problems with the history and **IOB**. If you change time manually double check the **IOB**.
+שינויי אזור זמן משאירים את ההיסטוריה תקינה; רק TDD עשוי להיות מושפע. שינוי ידני של השעה בטלפון עלול לגרום לבעיות בהיסטוריה וב**אינסולין הפעיל**. אם אתם משנים את השעה ידנית, בדקו היטב את **האינסולין הפעיל**.
 
 כאשר אזור הזמן או השעה משתנים, **בזאלים זמניים** פעילים נעצרים.
 
 (time-adjustment-daylight-savings-time-dst)=
 
-## DAYLIGHT SAVING (DST)
+## שעון קיץ (DST)
 
 התאמת השעה לשעון קיץ.
 
 בהתאם למשאבה ולמערך ה-CGM, קפיצות בשעה עלולות לפגוע בפעולה התקינה של **AAPS**. בחלק מהמשאבות עדיף לבצע את התאמות אזור הזמן בשעות הערות, לפני המעבר לשעון קיץ, ולא במהלך הלילה.
 
-### DST automatic adjustment for most pumps
+### התאמה אוטומטית לשעון קיץ ברוב המשאבות
 
-* עם זאת, ה**לולאה** תושבת למשך 3 שעות אחרי המעבר לשעון קיץ (בדרך כלל מ-1 בלילה ואילך), ו-**AAPS** יחזור לבזאלי הרקע שנבחר ב**פרופיל**. This is done for safety reasons - **IOB** may be too high due to duplicated bolus prior to DST change.
+* עם זאת, ה**לולאה** תושבת למשך 3 שעות אחרי המעבר לשעון קיץ (בדרך כלל מ-1 בלילה ואילך), ו-**AAPS** יחזור לבזאלי הרקע שנבחר ב**פרופיל**. הדבר נעשה מטעמי בטיחות: **האינסולין הפעיל** עלול להיות גבוה מדי עקב בולוס כפול לפני שינוי שעון הקיץ.
 * לאחר המעבר לשעון קיץ, יש לבצע **החלפת פרופיל** ל**פרופיל** הרצוי כדי להפעיל את ה**לולאה**: להקיש על שם הפרופיל במסך הראשי, ואז על הלחצן העגול **▶** (ראו [הפעלת פרופיל](#ProfileSwitch-manage-v4)).
 * בנוסף, לפני המעבר לשעון קיץ תופיע הודעה במסך הראשי של **AAPS** שה**לולאה** הושבתה זמנית. הודעה זו תופיע ללא צפצוף, רטט או צליל דומה.
 
-If you bolus with **AAPS'** calculator please do not use **COB** and **IOB** data unless you are sure this data is absolutely correct. Take caution and do not use this feature for a couple of hours after DST switch has taken place.
+אם אתם נותנים בולוס באמצעות המחשבון של **AAPS**, אל תשתמשו בנתוני **הפחמימות הפעילות** ו**האינסולין הפעיל** אלא אם אתם בטוחים שהם נכונים לחלוטין. נקטו זהירות ואל תשתמשו בתכונה זו במשך כמה שעות לאחר המעבר לשעון קיץ.
 
-### DST for Accu-Chek Insight
+### שעון קיץ ב-Accu-Chek Insight
 
-* Change to DST is done automatically. No action required.
+* המעבר לשעון קיץ מתבצע אוטומטית. לא נדרשת פעולה.
 
-### DST for Accu-Chek Combo
+### שעון קיץ ב-Accu-Chek Combo
 
-* Change to DST is done automatically. No action required.
+* המעבר לשעון קיץ מתבצע אוטומטית. לא נדרשת פעולה.
 
 ### שעון קיץ ב-Medtrum
 
-* Change to DST is done automatically. No action required.
+* המעבר לשעון קיץ מתבצע אוטומטית. לא נדרשת פעולה.
 
 ### שעון קיץ ב-Omnipod Dash
 
 * אפשרות אחת: לאפשר ל-**AAPS** לחזור זמנית לבזאלי הרקע לאחר המעבר לשעון קיץ, כפי שהוסבר למעלה.
 * אחרת, אם לא רוצים ש-**AAPS** יחזור זמנית לבזאלי הרקע במהלך הלילה, אפשר לשנות את אזור הזמן ביום שלפני המעבר לשעון קיץ, כדי להימנע מהפרעה בלילה. שימו לב: אפשרות זו עלולה לגרום לתפוגה מוקדמת של הפוד. אם בוחרים באפשרות שלהלן, יש לקחת ציוד חלופי.
 
-#### Actions to take before the clock change
+#### פעולות לפני שינוי השעון
 
-1. יש לכבות כל הגדרה בטלפון שקובעת את אזור הזמן באופן אוטומטי, כדי שאפשר יהיה לעבור לאזור זמן רצוי שאינו משתמש בשעון קיץ. How to enable this will depend on your smartphone and Android version.
+1. יש לכבות כל הגדרה בטלפון שקובעת את אזור הזמן באופן אוטומטי, כדי שאפשר יהיה לעבור לאזור זמן רצוי שאינו משתמש בשעון קיץ. אופן ביצוע הפעולה תלוי בטלפון החכם שלכם ובגרסת Android.
    
    * בחלק מהטלפונים יש שתי הגדרות: אחת להגדרה אוטומטית של השעה (רצוי להשאיר אותה מופעלת) ואחת להגדרה אוטומטית של אזור הזמן (אותה יש לכבות: **Set automatically** תחת **Time zone** בצילום המסך שלהלן).
-   * Unfortunately, some Android versions have a single switch to enable automatic setting of both the time and the timezone. You’ll have to turn this off for now.
+   * למרבה הצער, בחלק מגרסאות Android יש מתג יחיד להפעלת הגדרה אוטומטית של השעה ושל אזור הזמן יחד. עליכם לכבות אותו לעת עתה.
 
 ![Screenshot_20260329-110315 (1)](../images/android_date_time_automatic.png)
 
-2. Find a timezone that has the same time as your current location but doesn't use DST.
+2. מצאו אזור זמן שבו השעה זהה למיקומכם הנוכחי, אך אינו משתמש בשעון קיץ.
    
-   * A list of these countries is available [https://greenwichmeantime.com/countries](https://greenwichmeantime.com/countries/)
+   * רשימת מדינות אלה זמינה ב-[https://greenwichmeantime.com/countries](https://greenwichmeantime.com/countries/)
    * עבור שעון מרכז אירופה (CET) זה יכול להיות "Brazzaville" (קונגו). יש לשנות את אזור הזמן בטלפון לקונגו.
 
 ![Screenshot_20260329-111830](../images/android_date_time_manual.png)
@@ -131,4 +131,4 @@ If you bolus with **AAPS'** calculator please do not use **COB** and **IOB** dat
 
 4. יש לבדוק ב-**AAPS** את **האינסולין הפעיל** ואת **הפחמימות הפעילות**. אם הם אינם מדויקים, יש להשבית את ה**לולאה** לפחות למשך DIA אחד או למשך זמן ספיגת הפחמימות המרבי (**זמן ספיגה מרבי**) - הארוך מביניהם.
 
-5. Actions to take after the clock change. A good time to make revert to local time zone is with low **IOB**. E.g. an hour before a meal such as breakfast. Ideally your **COB** and **IOB** should both be close to zero.
+5. פעולות לאחר שינוי השעון. זמן טוב לחזור לאזור הזמן המקומי הוא כאשר **האינסולין הפעיל** נמוך. למשל שעה לפני ארוחה, כגון ארוחת בוקר. רצוי שגם **הפחמימות הפעילות** וגם **האינסולין הפעיל** יהיו קרובים לאפס.

@@ -1,6 +1,6 @@
 # DanaRS, Dana-i și Dana-i2
 
-*These instructions are for configuring the app and your pump if you have a DanaRS from 2017 onwards, a Dana-i or a Dana-i2. Vizitați <0>Pompa de insulină DanaR</0> dacă aveți în schimb DanaR original.*
+*These instructions are for configuring the app and your pump if you have a DanaRS from 2017 onwards, a Dana-i or a Dana-i2. Vizitați [Pompa de insulină DanaR](./DanaR-Insulin-Pump.md) dacă aveți în schimb DanaR original.*
 
 **Dana-i2 poate fi folosită începând cu versiunea AAPS 4.0.** Folosește același driver **Dana-i/RS** ca Dana-i.
 

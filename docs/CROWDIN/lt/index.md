@@ -70,12 +70,12 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ## AAPS dokumentacijos turinys
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Kaip naudotis šia dokumentacija
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Kalbos ir versijos keitimas <./NavigateDoc/ChangeLanguageVersion.md>
+Paieška dokumentacijoje <./NavigateDoc/SearchDoc.md>
+Dokumentacijos atnaujinimai <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
 :caption: 1) Pradžia
@@ -107,14 +107,14 @@ Ataskaitų serverio nustatymas <./SettingUpAaps/SettingUpTheReportingServer.md>
 - Tidepool <./SettingUpAaps/Tidepool.md>
 ```
 ```{toctree}
-:caption: 4) Configure AAPS
+:caption: 4) AAPS konfigūravimas
 
-Setup Wizard <./SettingUpAaps/SetupWizard.md>
-Your AAPS Profile <./SettingUpAaps/YourAapsProfile.md>
-Change AAPS configuration <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Configuration (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Settings <./SettingUpAaps/Preferences.md>
-Completing the objectives <./SettingUpAaps/CompletingTheObjectives.md>
+Sąrankos vedlys <./SettingUpAaps/SetupWizard.md>
+Jūsų AAPS profilis <./SettingUpAaps/YourAapsProfile.md>
+AAPS konfigūracijos keitimas <./SettingUpAaps/ChangeAapsConfiguration.md>
+- Konfigūracija (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
+- Nustatymai <./SettingUpAaps/Preferences.md>
+Mokymo etapų atlikimas <./SettingUpAaps/CompletingTheObjectives.md>
 ```
 
 ```{toctree}
@@ -166,15 +166,15 @@ Pasirinktinių ciferblatų mainų svetainė <./ExchangeSiteCustomWatchfaces/inde
 ```
 
 ```{toctree}
-:caption: 8) Maintenance of AAPS
+:caption: 8) AAPS priežiūra
 
-Export/Import Settings <./Maintenance/ExportImportSettings.md>
-AAPS Release Notes <./Maintenance/ReleaseNotes.md>
-What changed in AAPS v4 <./Maintenance/V4Changes.md>
-Updating to a new version of AAPS <./Maintenance/UpdateToNewVersion.md>
-- Browser Update (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
-- Android Studio Update <./Maintenance/UpdateComputerBuild.md>
-End of life <./Maintenance/EndOfLife.md>
+Nustatymų eksportavimas / importavimas <./Maintenance/ExportImportSettings.md>
+AAPS versijų pastabos <./Maintenance/ReleaseNotes.md>
+Kas pasikeitė AAPS v4 <./Maintenance/V4Changes.md>
+Atnaujinimas į naują AAPS versiją <./Maintenance/UpdateToNewVersion.md>
+- Atnaujinimas naršyklėje (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
+- Atnaujinimas su Android Studio <./Maintenance/UpdateComputerBuild.md>
+Versijų galiojimo pabaiga <./Maintenance/EndOfLife.md>
 
 ```
 

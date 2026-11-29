@@ -31,9 +31,9 @@
 
 ## Приложения, использующие разрешение "Устройства поблизости", могут вызывать потерю соединения или проблемы активации подов
 
-Android allows you to control what each app is able to do or access on your phone via a permission model. Для каждого установленного приложения можно разрешить или запретить определенные действия, например доступ к файлам на устройстве, доступ к Bluetooth, поиск устройств поблизости и т. д.
+Android позволяет контролировать доступы и действия приложений, установленных на смартфон, с помощью разрешений. Для каждого установленного приложения можно разрешить или запретить определенные действия, например доступ к файлам на устройстве, доступ к Bluetooth, поиск устройств поблизости и т. д.
 
-Для работы **AAPS** нужен ряд определенных разрешений; одно из них, необходимое для работы подов, — разрешение "Устройства поблизости". There are many other applications which also require this permission, the community is finding that a number of applications when they are granted this permission can cause issues with activating new Pods on some devices.
+Для работы **AAPS** нужен ряд определенных разрешений; одно из них, необходимое для работы подов, — разрешение "Устройства поблизости". Существует множество других приложений, требующих этого же разрешения. Сообщество выяснило, что существует ряд приложений, выдача такого разрешения которым может вызвать проблемы с активацией подов на некоторых устройствах.
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission-known-apps)=
 
@@ -46,7 +46,7 @@ Android allows you to control what each app is able to do or access on your phon
 Обратитесь к @XiTatiON на канале #omnipod-dash в Discord, чтобы обсудить добавление новых приложений в этот список.
 ```
 
-- **myBMW** MyBMW interrupted Medtrum Nano and Omnipod DASH. Приложение MyBMW запрашивает разрешение «Поиск устройств поблизости» только один раз; если вы его не дадите, приложение все равно работает без проблем
+- **myBMW** MyBMW прерывает работу Medtrum Nano и Omnipod DASH. Приложение MyBMW запрашивает разрешение «Поиск устройств поблизости» только один раз; если вы его не дадите, приложение все равно работает без проблем
 
 - **Amazon Alexa**  У некоторых людей отзыв разрешения "Устройства поблизости" у приложения Alexa решил проблему, но после этого нельзя выполнить сопряжение с устройствами умного дома Matter
 
@@ -128,9 +128,9 @@ Android allows you to control what each app is able to do or access on your phon
 
 (bluetoothtroubleshooting-android-15-bluetooth-connection-problems)=
 
-## Android 15 Frequent Bluetooth connection problems
+## Частые проблемы с подключением по Bluetooth на Android 15
 
-After upgrading Android or moving to a recent phone, **AAPS** frequently loses Bluetooth connection to the pump. Проблема временно исчезает после перезагрузки телефона. Если вы используете **Omnipod DASH** и на вашем телефоне Android 15, включение настройки **Привязка Bluetooth** может сделать соединение Bluetooth стабильнее. Чтобы включить ее:
+После обновления Android или перехода на другой телефон, **AAPS** часто теряет Bluetooth-соединение с помпой. Проблема временно исчезает после перезагрузки телефона. Если вы используете **Omnipod DASH** и на вашем телефоне Android 15, включение настройки **Привязка Bluetooth** может сделать соединение Bluetooth стабильнее. Чтобы включить ее:
 
 ```{admonition} Android 16
 :class: warning

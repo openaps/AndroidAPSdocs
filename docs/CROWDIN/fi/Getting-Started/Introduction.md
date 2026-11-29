@@ -1,374 +1,374 @@
-# Introduction to APS and AAPS
+# Johdanto APS- ja AAPS-järjestelmiin
 
 ```{contents} In this page
 :backlinks: entry
 :depth: 2
 ```
 
-## What is an “Artificial Pancreas System”?
+## Mikä on ”keinohaimajärjestelmä” (Artificial Pancreas System)?
 
-A human pancreas does a lot of things besides regulating blood sugar. However, the term **“Artificial Pancreas System” (APS)** usually refers to a system which works to automatically keep blood sugar levels within healthy limits.
+Ihmisen haima tekee paljon muutakin kuin säätelee verensokeria. Termillä **”keinohaimajärjestelmä” (Artificial Pancreas System, APS)** tarkoitetaan kuitenkin yleensä järjestelmää, joka pyrkii automaattisesti pitämään verensokerin terveellisissä rajoissa.
 
-The most basic way to do this is by detecting **glucose levels**, using these values to do **calculations**, and then delivering the (predicted) right amount of **insulin** to the body. It repeats the calculation, every few minutes, 24/7. It uses **alarms** and **alerts** to inform the user if intervention or attention is needed. This system is typically made up of a **glucose sensor**, an **insulin pump** and a **controller** which runs the calculations. In **AAPS** and other open-source systems the controller is an app on a phone. In most commercial systems it is software built into the pump itself, with a phone app used mainly for display and control.
+Yksinkertaisimmillaan tämä tehdään mittaamalla **glukoosiarvoja**, tekemällä niiden perusteella **laskelmia** ja annostelemalla sitten elimistöön (ennustetusti) oikea määrä **insuliinia**. Järjestelmä toistaa laskennan muutaman minuutin välein, ympäri vuorokauden. Se käyttää **hälytyksiä** ja **varoituksia** kertoakseen käyttäjälle, jos tilanne vaatii toimenpiteitä tai huomiota. Järjestelmä koostuu tyypillisesti **glukoosisensorista**, **insuliinipumpusta** ja **ohjaimesta**, joka tekee laskelmat. **AAPS**:ssä ja muissa avoimen lähdekoodin järjestelmissä ohjain on puhelimen sovellus. Useimmissa kaupallisissa järjestelmissä se on pumppuun sisäänrakennettu ohjelmisto, ja puhelinsovellusta käytetään lähinnä tietojen näyttämiseen ja ohjaukseen.
 
-For background on how closed-loop systems developed and how they work, this 2022 review article is a good starting point. Bear in mind it predates most of the systems available today, so it is not a guide to what is currently on the market:
+Taustatietoa closed loop -järjestelmien kehityksestä ja toiminnasta saat tästä vuoden 2022 katsausartikkelista, joka on hyvä lähtökohta. Huomaa, että artikkeli on vanhempi kuin useimmat nykyään saatavilla olevat järjestelmät, joten se ei ole opas siihen, mitä markkinoilla on tällä hetkellä:
 
 ![Frontiers](../images/FRONTIERS_Logo_Grey_RGB.png) [Closed-Loop Insulin Delivery Systems: Past, Present, and Future Directions](https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2022.919942/full) (Templer, _Frontiers in Endocrinology_, 2022).
 
-So-called “dual-hormone” systems infuse glucagon alongside insulin, with the aim of preventing severe hypos and allowing even tighter blood glucose control. A first system of this kind has been approved in Europe, but it is supplied only through studies and projects, and others are still in development. None is on general sale yet.
+Niin sanotut ”kaksihormonijärjestelmät” annostelevat insuliinin lisäksi glukagonia. Tavoitteena on estää vaikeita hypoja ja mahdollistaa vieläkin tiukempi verensokerin hallinta. Ensimmäinen tällainen järjestelmä on hyväksytty Euroopassa, mutta sitä toimitetaan vain tutkimusten ja hankkeiden kautta, ja muita on vielä kehitteillä. Yhtäkään ei ole vielä yleisesti myynnissä.
 
-An artificial pancreas can be thought of as an [“autopilot for your diabetes”](https://www.artificialpancreasbook.com/). What does that mean?
+Keinohaimaa voi ajatella [”diabeteksesi autopilottina”](https://www.artificialpancreasbook.com/). Mitä se tarkoittaa?
 
-In an aircraft, an autopilot does not do the complete job of the human pilot, the pilot cannot sleep through the entire flight. The autopilot aids the work of the pilot. It relieves them of the burden of constantly having to manage the aircraft, allowing the pilot to concentrate on wider monitoring. The autopilot receives signals from various sensors, a computer evaluates the data together with the pilot’s specifications and then makes the necessary adjustments, alerting the pilot to any concerns. The pilot no longer has to worry about continually making decisions and this analogy can be applied to **AAPS**.
+Lentokoneessa autopilotti ei tee ihmislentäjän koko työtä, eikä lentäjä voi nukkua koko lentoa. Autopilotti helpottaa lentäjän työtä. Se vapauttaa lentäjän jatkuvasta koneen ohjaamisen taakasta, jolloin lentäjä voi keskittyä laajempaan valvontaan. Autopilotti saa signaaleja eri antureista, tietokone arvioi tiedot yhdessä lentäjän määritysten kanssa ja tekee sitten tarvittavat säädöt sekä varoittaa lentäjää mahdollisista ongelmista. Lentäjän ei enää tarvitse huolehtia jatkuvasta päätöksenteosta, ja tätä vertausta voi soveltaa **AAPS**:ään.
 
-![image](../images/autopilot.png)
+![kuva](../images/autopilot.png)
 
 (Introduction-what-does-hybrid-closed-loop-mean)=
-## What does hybrid closed loop mean?
+## Mitä hybrid closed loop tarkoittaa?
 
-The best solution for type 1 diabetes would be a “functional cure” (probably an implant of pancreatic cells which are protected from the immune system). While the type 1 diabetic (T1D) community waits for that, a “full closed loop” artificial pancreas is probably the next best thing. This is a tech system that doesn’t need any user input (like bolusing insulin for meals, or announcing exercise), with good regulation of blood glucose levels. Nearly every system in everyday use is a “hybrid” closed loop, because it uses a combination of automated technology and user input. The first full closed loop systems were approved in Europe in 2026, but none is widely available yet.
+Paras ratkaisu tyypin 1 diabetekseen olisi ”toiminnallinen parannuskeino” (todennäköisesti haiman solujen siirre, joka on suojattu immuunijärjestelmältä). Sillä välin kun tyypin 1 diabeetikoiden (T1D) yhteisö odottaa sitä, ”full closed loop” -keinohaima (täysin itsesäätelevä järjestelmä) on luultavasti seuraavaksi paras vaihtoehto. Kyseessä on tekninen järjestelmä, joka ei tarvitse käyttäjältä mitään toimia (kuten insuliinibolusten antamista aterioille tai liikunnasta ilmoittamista) ja joka silti säätelee verensokeria hyvin. Lähes kaikki arkikäytössä olevat järjestelmät ovat ”hybridi” closed loop -järjestelmiä, koska niissä yhdistyvät automatisoitu teknologia ja käyttäjän omat toimet. Ensimmäiset full closed loop -järjestelmät hyväksyttiin Euroopassa vuonna 2026, mutta yksikään ei ole vielä laajasti saatavilla.
 
-## How and why did looping start?
+## Miten ja miksi loopin käyttö alkoi?
 
-The development of commercial technology for people with type 1 diabetes (T1D) is very slow. In 2013 the T1D community founded the #WeAreNotWaiting movement. They developed systems themselves using existing approved technology (insulin pumps and sensors) to improve blood glucose control, safety, and quality of life. These are known as OS-AID (Open-Source Automated Insulin Delivery) systems (formerly DIY systems), because they are not formally approved by health bodies (FDA, NHS etc). There are four main OS-AID systems available: [OpenAPS](https://openaps.org/what-is-openaps/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) and [Trio](https://triodocs.org).
+Kaupallisen teknologian kehitys tyypin 1 diabetesta (T1D) sairastaville on hyvin hidasta. Vuonna 2013 T1D-yhteisö perusti #WeAreNotWaiting-liikkeen. He kehittivät itse järjestelmiä olemassa olevan hyväksytyn teknologian (insuliinipumppujen ja sensorien) avulla parantaakseen verensokerin hallintaa, turvallisuutta ja elämänlaatua. Näitä kutsutaan OS-AID-järjestelmiksi (Open-Source Automated Insulin Delivery, avoimen lähdekoodin automatisoitu insuliinin annostelu; aiemmin DIY-järjestelmät), koska terveysviranomaiset (FDA, NHS jne.) eivät ole virallisesti hyväksyneet niitä. Saatavilla on neljä pääasiallista OS-AID-järjestelmää: [OpenAPS](https://openaps.org/what-is-openaps/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) ja [Trio](https://triodocs.org).
 
-A great way to understand the fundamentals of OS-AID looping is to read Dana Lewis’s book “Automated Insulin Delivery”. You can access it [here](https://www.artificialpancreasbook.com/) for free (or buy a hardcopy of the book). If you want to understand more about [OpenAPS](https://openaps.org/what-is-openaps/), which **AAPS** has developed from, the [OpenAPS website](https://openaps.org/what-is-openaps/) is a great resource.
+Hyvä tapa ymmärtää OS-AID-loopin perusteet on lukea Dana Lewisin kirja ”Automated Insulin Delivery”. Voit lukea kirjan maksutta [täällä](https://www.artificialpancreasbook.com/) (tai ostaa painetun version). Jos haluat tietää enemmän [OpenAPS](https://openaps.org/what-is-openaps/)-järjestelmästä, josta **AAPS** on kehitetty, [OpenAPS-verkkosivusto](https://openaps.org/what-is-openaps/) on erinomainen tietolähde.
 
-Several commercial hybrid closed loop systems have also been launched. These are very different to OS-AID systems, mainly because many of them include a “learning algorithm” which adjusts how much insulin is delivered according to your insulin needs from previous days. Many people in the OS-AID community have already tried out commercial systems and compared them with their OS-AID system. You can find out more about how the different systems compare by asking on the dedicated Facebook groups for those systems, on the [AAPS Facebook group](https://www.facebook.com/groups/AndroidAPSUsers/) or on [Discord](https://discord.com/invite/4fQUWHZ4Mw).
+Markkinoille on tullut myös useita kaupallisia hybridi closed loop -järjestelmiä. Ne eroavat paljon OS-AID-järjestelmistä, lähinnä koska monissa niistä on ”oppiva algoritmi”, joka säätää annosteltavan insuliinin määrää aiempien päivien insuliinintarpeesi perusteella. Monet OS-AID-yhteisön jäsenet ovat jo kokeilleet kaupallisia järjestelmiä ja verranneet niitä omaan OS-AID-järjestelmäänsä. Saat lisätietoa eri järjestelmien eroista kysymällä niille omistetuissa Facebook-ryhmissä, [AAPS:n Facebook-ryhmässä](https://www.facebook.com/groups/AndroidAPSUsers/) tai [Discordissa](https://discord.com/invite/4fQUWHZ4Mw).
 
-## What is Android APS (AAPS)?
+## Mikä on Android APS (AAPS)?
 
-![image](../images/basic-outline-of-AAPS.png)
+![kuva](../images/basic-outline-of-AAPS.png)
 
-**Figure 1**. Basic outline of the Android APS (Artificial Pancreas System), AAPS.
+**Kuva 1**. Android APS (Artificial Pancreas System) -järjestelmän eli AAPS:n perusrakenne.
 
-Android APS (**AAPS**) is a hybrid closed loop system, or Artificial Pancreas System (APS). It makes its insulin dosing calculations using established [OpenAPS](https://openaps.org/) algorithms (a set of rules) developed by the #WeAreNotWaiting T1D community.
+Android APS (**AAPS**) on hybridi closed loop -järjestelmä (osittain itsesäätelevä insuliinipumppujärjestelmä) eli keinohaimajärjestelmä (Artificial Pancreas System, APS). Se laskee insuliiniannokset vakiintuneilla [OpenAPS](https://openaps.org/)-algoritmeilla (sääntöjen joukko), jotka #WeAreNotWaiting-T1D-yhteisö on kehittänyt.
 
-Since OpenAPS is only compatible with certain older insulin pumps, **AAPS** (which can be used with a wider range of insulin pumps) was first developed in 2016 for a family member with type 1 diabetes. Since those early days, **AAPS** has been continually developed and refined by a team of volunteer computer developers and other enthusiasts who have a connection to the type 1 diabetes world. Today, **AAPS** is used by many thousands of people worldwide. It is a highly customisable and versatile system, and because it is open-source, it is also readily compatible with many other open-source diabetes software and platforms. The fundamental components of the current **AAPS** system are outlined in **Figure 1** above.
-
-
-
-## What are the basic components of AAPS?
-
-The “brain” of AAPS is an **app** which you build yourself. There are detailed step-by-step instructions for this. You then install the **AAPS  app** on a [compatible](../Getting-Started/Phones.md) **Android smartphone** (**1**). A number of users prefer their loop on a separate phone to their main phone. So, you don’t necessarily have to be using an Android phone for everything else in your life, just for running your AAPS loop.
-
-The **Android smartphone** will also need to have another app installed on it as well as **AAPS**. This [additional app](../Getting-Started/CompatiblesCgms.md) receives glucose data from a sensor (**2**) by Bluetooth, and then sends the data internally on the phone to the **AAPS app**.
-
-The **AAPS app** uses a decision making process (**algorithm**) from OpenAPS. Beginners start out using the basic **oref0** algorithm, but it is possible to switch to using the newer **oref1** algorithm as you progress with AAPS. Which algorithm you use (oref0 or oref1), depends on which suits your specific situation best.  In both cases, the algorithm takes into account multiple factors, and performs rapid calculations every time a new reading comes in from the sensor. The algorithm then sends instructions to the insulin pump (**3**) on how much insulin to deliver by Bluetooth. All the information can be sent by mobile data or Wi-Fi to the internet (**4**). This data can also be shared with followers if desired, and/or collected for analysis. Optionally, you can also pair a [smartwatch](../Getting-Started/Watches.md) (**5**) with the phone to see your data at a glance and, with some watches, send basic commands to **AAPS**.
-
-## What are the advantages of the AAPS system?
-
-The OpenAPS algorithm used by **AAPS** controls blood sugar levels in the absence of user input, according to the users’ defined parameters (important ones being basal rates, insulin sensitivity factors, insulin-to-carb ratios, duration of insulin activity etc.), reacting every 5 minutes to the new sensor data.
-
-Some of the reported advantages of using **AAPS** are extensive fine-tunable options, **Automations** and increased transparency of the system for the patient/caregiver. This can result in better control over your diabetes (or that of someone you are caring for), which in turn may give improved quality of life and increased peace of mind.
-
-With investment of your time, **AAPS** can potentially lead to:
-
-- alleviating the stress and burden of managing type 1 diabetes;
-
-- reducing the multitude of mundane decisions that arise from type 1 diabetes;
-
-- the provision of personalised and dynamic insulin dosing based on real-time data which can cut down the need for hypo treatments and reduce hyperglycemia episodes;
-
-- an increased knowledge of insulin management and confidence to better fine tune your settings;
-
-- the ability to create automatic settings (**automations**) that are tailored to fit in with your lifestyle;
-
-- improved sleep quality and overall reduction in the frequency of nighttime interventions;
-
-- remote monitoring and administration of insulin delivery for caregivers of type 1 diabetics; and
-
-- streamlining of all your portable diabetic equipment (continuous glucose monitor receiver and insulin controlling devices) by using an Android phone controlled by **AAPS**.
+Koska OpenAPS on yhteensopiva vain tiettyjen vanhempien insuliinipumppujen kanssa, **AAPS** (jota voi käyttää useampien insuliinipumppujen kanssa) kehitettiin alun perin vuonna 2016 perheenjäsenelle, jolla on tyypin 1 diabetes. Noista alkuajoista lähtien **AAPS**:ää on jatkuvasti kehittänyt ja hionut joukko vapaaehtoisia ohjelmistokehittäjiä ja muita harrastajia, joilla on yhteys tyypin 1 diabeteksen maailmaan. Nykyään **AAPS**:ää käyttävät tuhannet ihmiset ympäri maailmaa. Se on erittäin muokattava ja monipuolinen järjestelmä, ja koska se on avointa lähdekoodia, se on myös helposti yhteensopiva monien muiden avoimen lähdekoodin diabetesohjelmistojen ja -alustojen kanssa. Nykyisen **AAPS**-järjestelmän perusosat näkyvät yllä olevassa **kuvassa 1**.
 
 
-Ultimately, **AAPS** can empower individuals to better manage their diabetes, resulting in stable blood sugars and improved long term health outcomes.
 
-### Specific advantages include:
+## Mitkä ovat AAPS:n perusosat?
 
-#### 1) Safety built-in
-To read about the safety features of the algorithms, known as oref0 and oref1, [click here](https://openaps.org/reference-design/). The user is in control of their own safety constraints.
+AAPS:n ”aivot” on **sovellus**, jonka rakennat itse. Tähän on olemassa yksityiskohtaiset vaiheittaiset ohjeet. Sen jälkeen asennat **AAPS-sovelluksen** [yhteensopivaan](../Getting-Started/Phones.md) **Android-älypuhelimeen** (**1**). Monet käyttäjät pitävät loopin mieluummin erillisessä puhelimessa kuin pääpuhelimessaan. Sinun ei siis välttämättä tarvitse käyttää Android-puhelinta kaikkeen muuhun elämässäsi, vain AAPS-loopin pyörittämiseen.
 
-#### 2) Hardware flexibility
+**Android-älypuhelimeen** on asennettava **AAPS**:n lisäksi myös toinen sovellus. Tämä [lisäsovellus](../Getting-Started/CompatiblesCgms.md) vastaanottaa glukoositiedot sensorilta (**2**) Bluetoothin kautta ja lähettää ne sitten puhelimen sisällä **AAPS-sovellukselle**.
 
-**AAPS** works with a wide range of insulin pumps and sensors and offers flexibility as life changes. So for example, if you develop an allergy to Dexcom sensor patch glue, you could switch to using a Libre sensor instead. Käyttäjien ei tarvitse rakentaa (build) tai asentaa **AAPS**-sovellusta uudelleen. Laitteiston vaihtamiseksi riittää, että valitset toisen pumpun tai verensokerin lähteen kohdassa **Kokoonpano**. **AAPS** is independent of particular pump drivers and also contains a "virtual pump" so users can safely experiment before using it on themselves.
+**AAPS-sovellus** käyttää OpenAPS:n päätöksentekoprosessia (**algoritmia**). Aloittelijat käyttävät aluksi perusalgoritmia **oref0**, mutta AAPS:n käytössä edetessäsi voit vaihtaa uudempaan **oref1**-algoritmiin. Se, kumpaa algoritmia käytät (oref0 vai oref1), riippuu siitä, kumpi sopii parhaiten juuri sinun tilanteeseesi.  Molemmissa tapauksissa algoritmi ottaa huomioon useita tekijöitä ja tekee nopeat laskelmat aina, kun sensorilta tulee uusi lukema. Algoritmi lähettää sitten insuliinipumpulle (**3**) Bluetoothin kautta ohjeet siitä, kuinka paljon insuliinia annostellaan. Kaikki tiedot voidaan lähettää mobiilidatan tai Wi-Fin kautta internetiin (**4**). Nämä tiedot voidaan haluttaessa myös jakaa seuraajille ja/tai kerätä analysointia varten. Voit myös halutessasi yhdistää puhelimeen [älykellon](../Getting-Started/Watches.md) (**5**), jolloin näet tietosi yhdellä silmäyksellä ja voit joillakin kelloilla lähettää peruskomentoja **AAPS**:ään.
 
-#### 3) Highly customisable, with wide parameters
+## Mitä etuja AAPS-järjestelmällä on?
 
-Users can easily add or remove modules or functionality, and **AAPS** can be used in both open and closed loop mode. Here are some examples of the possibilities with the **AAPS** system:
+**AAPS**:n käyttämä OpenAPS-algoritmi säätelee verensokeria ilman käyttäjän toimia käyttäjän määrittämien asetusten mukaan (tärkeimpiä ovat basaalitasot, insuliiniherkkyydet, hiilihydraattisuhteet, insuliinin vaikutusaika jne.) ja reagoi uusiin sensoritietoihin 5 minuutin välein.
 
- a) The ability to set a lower **BG** target 30 min before eating; you can set the target as low as 72 mg/dL (4.0 mmol/L).
+Käyttäjien kertomia **AAPS**:n etuja ovat muun muassa laajat hienosäätömahdollisuudet, **Automaatio** ja järjestelmän parempi läpinäkyvyys potilaalle/omaiselle. Tämä voi johtaa diabeteksesi (tai hoitamasi läheisen diabeteksen) parempaan hallintaan, mikä puolestaan voi parantaa elämänlaatua ja lisätä mielenrauhaa.
 
- b) If you are insulin-resistant resulting in high blood sugars, **AAPS** allows you to set an **automation** rule to activate when BG rises above 8 mmol/L (144 mg/dL), switching to (for example) a 120% profile (resulting in a 20% increase in basal and strengthening of other factors too, compared to your normal **profile** setting). The automation will last according to the scheduled time you set. Such an automation could be set to only be active on certain days of the week, at certain times of day, and even at certain locations.
+Kun käytät siihen aikaa, **AAPS** voi mahdollisesti:
 
- c) If your child is on a trampoline with no advance notice, **AAPS** allows insulin suspension for a set time period, directly via the phone.
+- keventää tyypin 1 diabeteksen hoitoon liittyvää stressiä ja kuormitusta;
 
- d) After reconnecting a tubed pump which has been disconnected for swimming, **AAPS** will calculate the basal insulin you have missed while disconnected and deliver it carefully, according to your current BG. Any insulin not required can be overridden by just “cancelling” the missed basal.
+- vähentää tyypin 1 diabeteksen aiheuttamien arkisten päätösten suurta määrää;
 
- e) **AAPS** has the facility for you to set different profiles for different situations and easily switch between them. For example, features which make the algorithm quicker to bring down elevated BG (like supermicro boluses (“**SMB**”) and unannounced meals (“**UAM**”)) can be set to only work during the daytime, if you are worried about night-time hypos.
+- mahdollistaa henkilökohtaisen ja dynaamisen insuliinin annostelun reaaliaikaisten tietojen perusteella, mikä voi vähentää hypojen hoidon tarvetta ja hyperglykemiajaksoja;
 
-These are all examples, the full range of features gives huge flexibility for daily life including sport, illness, hormone cycles _etc_. Ultimately, it is for the user to decide how to use this flexibility, and there is no one-size-fits-all automation for this.
+- lisätä tietoa insuliinihoidosta ja itsevarmuutta asetusten hienosäätöön;
 
-#### 4) Remote monitoring
-There are multiple possible monitoring channels (Sugarmate, Dexcom Follow, xDrip, Android Auto _etc._) which are useful for parents/carers and adults in certain scenarios (sleeping/driving) who need customisable alerts. In some apps (xDrip) you can also turn alarms off totally, which is great if you have a new sensor “soaking” or settling down that you don’t want to loop with yet.
+- antaa mahdollisuuden luoda automaattisia asetuksia (**automaatiot**), jotka on räätälöity elämäntapaasi sopiviksi;
 
-#### 5) Remote control
-A significant advantage of **AAPS** over commercial systems is that it is possible for followers, using authenticated text (SMS) commands or a paired **AAPSClient** app to send a wide range of commands back to the **AAPS** system. This feature is used extensively by parents of kids with type 1 diabetes who use **AAPS**.
+- parantaa unen laatua ja vähentää yöllisten toimenpiteiden tarvetta;
 
-The remote control features can be very useful: for example, in the playground, if you want to pre-bolus for a snack from your own phone, and your child is busy playing. It is also possible to monitor the system from a smartwatch (_e.g._ Garmin) or send basic commands from it (_e.g._ a Wear OS watch such as the Samsung Galaxy Watch).
+- mahdollistaa insuliinin annostelun etäseurannan ja -hallinnan tyypin 1 diabeetikoiden omaisille; ja
 
-#### 6) No commercial constraints, due to open application interfaces
-Beyond the use of an open-source approach, which allows the source code of **AAPS** to be viewed at any time, the general principle of providing open programming interfaces gives other developers the opportunity to contribute new ideas too. **AAPS** is closely integrated with Nightscout. This accelerates development and allows users to add on features to make life with diabetes even more convenient. Good examples for such integrations are [Nightscout](https://nightscout.github.io/), [Nightscout Reporter](https://nightscout-reporter.zreptil.de/), xDrip, [M5 stack](https://github.com/mlukasek/M5_NightscoutMon/wiki) etc. There is ongoing dialogue between open-source developers and those developing commercial systems. Many of the OS-AID innovations are gradually adopted by commercial systems, where developments are understandably slower, partly because interfaces between systems from different companies (pumps, apps, sensors _etc_) need to be carefully negotiated and licenced. This can also slow innovations which are convenient for the patient (or a small sub-population of patients, who have a very specific requirement) but do not generate any sizable profit.
+- kaikkien kannettavien diabeteslaitteidesi (jatkuvan glukoosinseurannan näyttölaitteen ja insuliinia annostelevien laitteiden) yhdistäminen yhteen **AAPS**:n ohjaamaan Android-puhelimeen.
 
-#### 7) Detailed app interface
-With **AAPS** it is easy to keep track of things like: pump insulin levels, cannula age, sensor age, pump battery age, insulin-on-board _etc_. Many actions can be done through the **AAPS** app (priming the pump, disconnecting the pump _etc_.), instead of on the pump itself, which means the pump can stay in your pocket or belt (or that of someone you are caring for).
 
-#### 8) Accessibility and affordability
-**AAPS** gives people who currently can’t afford to self-fund, or don’t have funding/insurance, access to a hybrid closed looping system which is conceptually years ahead, in terms of development, of the commercial systems. You currently need a reporting server (Nightscout or Tidepool) to set up **AAPS**, although it is not required for day-to-day running of the **AAPS** loop. Many people continue to use Nightscout for collecting their data, and for remote monitoring. Although **AAPS** itself is free, setting up Nightscout through one of the various platforms may incur a fee (€0 - €12), depending on what level of support you want (see comparison table) and whether you want to keep using Nightscout after setup or not. **AAPS** works with a wide range of affordable (starting from approx €150) [Android phones](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true). Different versions are available for specific locations and languages, and AAPS can also be used by people who are [blind](#accessibility-for-users-aaps-who-are-partially-or-completely-blind).
+Viime kädessä **AAPS** voi auttaa ihmisiä hoitamaan diabetestaan paremmin, mikä johtaa tasaisempiin verensokereihin ja parempaan pitkän aikavälin terveyteen.
 
-#### 9) Support
-No automated insulin delivery system is perfect. Commercial and open-source systems share many common glitches in both communications and temporary hardware failure. There is support available from community of AAPS users on Facebook, Discord and GitHub who designed, developed and are currently using **AAPS**, all over the world. There are also Facebook support groups and help from clinic/commercial companies for the commercial APS systems -  it is worth speaking to the users, or former users of these systems to get feedback on the common glitches, the quality of the education programme and the level of ongoing support provided.
+### Erityisiä etuja ovat:
 
-#### 10) Predictability, transparency and safety
-**AAPS** is transparent, logical and predictable, which may make it easier to know when a setting is wrong, and to adjust it accordingly. You can see exactly what the system is doing, why it is doing it, and set its operational limits, which puts the control (and responsibility) in your hands. This can provide the user with confidence, and a sounder sleep.
+#### 1) Sisäänrakennettu turvallisuus
+Voit lukea oref0- ja oref1-algoritmien turvallisuusominaisuuksista [täältä](https://openaps.org/reference-design/). Käyttäjä hallitsee itse omia turvallisuusrajojaan.
 
-#### 11) Access to advanced features through development (dev) modes including full closed loop
-This **AAPS** documentation focuses on the mainstream **“master”** branch of **AAPS**. However, research and development is going on all the time. More experienced users may wish to explore the experimental features in the **development** branch. The development innovations focus on strategies for full closed looping (not having to bolus for meals _etc._), and generally trying to make life with type 1 diabetes as convenient as possible.
+#### 2) Laitteiden joustavuus
 
-#### 12) Ability to contribute yourself to further improvements
-Type 1 diabetes can be highly frustrating and isolating. Having control over your own diabetes tech, with the possibility to “pay it forward” as soon as you are making progress by helping others on their journey can be really rewarding. You can educate yourself, discover the roadblocks and look for, and even contribute, to new developments and the documentation. There will be others in the community with the same quest that you can bounce ideas off and work with. This is the essence of #WeAreNotWaiting.
+**AAPS** toimii monien insuliinipumppujen ja sensorien kanssa ja tarjoaa joustavuutta elämän muuttuessa. Jos esimerkiksi tulet allergiseksi Dexcom-sensorin kiinnitystarran liimalle, voit vaihtaa sen sijaan Libre-sensoriin. Käyttäjien ei tarvitse rakentaa (build) tai asentaa **AAPS**-sovellusta uudelleen. Laitteiston vaihtamiseksi riittää, että valitset toisen pumpun tai verensokerin lähteen kohdassa **Kokoonpano**. **AAPS** ei ole riippuvainen tietyistä pumppuajureista, ja siinä on myös ”virtuaalipumppu”, jolla käyttäjät voivat kokeilla turvallisesti ennen kuin käyttävät sitä itsellään.
 
-## How does AAPS compare to MDI and open looping?
+#### 3) Erittäin muokattava, laajat asetusmahdollisuudet
 
-Multiple daily injections (MDI, (a) in **Figure 2** below) usually involve giving an injection of a long-lasting insulin (_e.g._ Tresiba) once a day, with injections of faster-acting insulin (_e.g._ Novorapid, Fiasp) at mealtimes, or for corrections. Open pumping (b) involves using a pump to deliver basal at pre-programmed rates of rapid-acting insulin, and then boluses through the pump at mealtimes or for corrections. The basics of a looping system are that the looping app uses the sensor glucose data to instruct the pump to stop insulin delivery when it predicts you are heading for a low, and to give you extra insulin if your glucose levels are rising and predicted to go too high (c). Although this figure is oversimplified compared to real-life, it aims to demonstrate the key differences of the approaches. It is possible to achieve exceptionally good glucose control with any of these three approaches.
+Käyttäjät voivat helposti lisätä tai poistaa moduuleja tai toimintoja, ja **AAPS**:ää voi käyttää sekä open loop- että closed loop -tilassa. Tässä on joitakin esimerkkejä **AAPS**-järjestelmän mahdollisuuksista:
+
+ a) Voit asettaa matalamman **verensokeritavoitteen** 30 minuuttia ennen syömistä; tavoitteen voi asettaa jopa 72 mg/dL:iin (4,0 mmol/L).
+
+ b) Jos olet insuliiniresistentti ja verensokerisi on siksi korkea, voit asettaa **AAPS**:ssä **automaatio**säännön, joka käynnistyy, kun verensokeri nousee yli 8 mmol/L:n (144 mg/dL), ja vaihtaa (esimerkiksi) 120 %:n profiiliin (jolloin basaali kasvaa 20 % ja myös muut tekijät vahvistuvat verrattuna tavalliseen **profiiliisi**). Automaatio on voimassa asettamasi ajan. Tällaisen automaation voi asettaa toimimaan vain tiettyinä viikonpäivinä, tiettyinä kellonaikoina ja jopa tietyissä paikoissa.
+
+ c) Jos lapsesi hyppää trampoliinilla ilman ennakkovaroitusta, **AAPS**:llä voi keskeyttää insuliinin annostelun määräajaksi suoraan puhelimesta.
+
+ d) Kun letkullinen pumppu yhdistetään uudelleen uinnin ajaksi tehdyn irrotuksen jälkeen, **AAPS** laskee irrotuksen aikana väliin jääneen basaali-insuliinin ja annostelee sen varovasti nykyisen verensokerisi mukaan. Insuliini, jota ei tarvita, voidaan ohittaa yksinkertaisesti ”perumalla” väliin jäänyt basaali.
+
+ e) **AAPS**:ssä voit asettaa eri tilanteisiin eri profiileja ja vaihtaa niiden välillä helposti. Esimerkiksi ominaisuudet, jotka nopeuttavat koholla olevan verensokerin laskemista (kuten super micro bolukset (”**SMB**”) ja ilmoittamattomat ateriat (”**UAM**”)), voidaan asettaa toimimaan vain päiväsaikaan, jos olet huolissasi yöllisistä hypoista.
+
+Nämä ovat vain esimerkkejä. Ominaisuuksien koko kirjo antaa valtavasti joustavuutta arkeen, myös urheiluun, sairastumisiin, hormonikiertoon _jne_. Lopulta käyttäjä päättää itse, miten tätä joustavuutta käyttää, eikä kaikille sopivaa valmista automaatiota ole olemassa.
+
+#### 4) Etäseuranta
+Etäseurantaan on monia mahdollisia kanavia (Sugarmate, Dexcom Follow, xDrip, Android Auto _jne._), joista on hyötyä vanhemmille/omaisille ja aikuisille tietyissä tilanteissa (nukkuessa/ajaessa), kun tarvitaan muokattavia hälytyksiä. Joissakin sovelluksissa (xDrip) voit myös kytkeä hälytykset kokonaan pois, mikä on kätevää, jos uusi sensori on vasta ”asettumassa” (soaking) eikä sitä haluta vielä käyttää loopin kanssa.
+
+#### 5) Etäohjaus
+**AAPS**:n merkittävä etu kaupallisiin järjestelmiin verrattuna on, että seuraajat voivat lähettää **AAPS**-järjestelmään monenlaisia komentoja todennetuilla tekstiviestikomennoilla (SMS) tai pariksi yhdistetyllä **AAPSClient**-sovelluksella. Tätä ominaisuutta käyttävät paljon sellaisten lasten vanhemmat, joilla on tyypin 1 diabetes ja jotka käyttävät **AAPS**:ää.
+
+Etäohjausominaisuudet voivat olla hyvin hyödyllisiä: esimerkiksi leikkipuistossa, jos haluat antaa omasta puhelimestasi bolusta etukäteen välipalaa varten, kun lapsesi on leikin keskellä. Järjestelmää voi myös seurata älykellosta (_esim._ Garmin) tai lähettää siitä peruskomentoja (_esim._ Wear OS -kellosta, kuten Samsung Galaxy Watchista).
+
+#### 6) Ei kaupallisia rajoitteita avointen sovellusrajapintojen ansiosta
+Avoimen lähdekoodin lisäksi, jonka ansiosta **AAPS**:n lähdekoodia voi tarkastella milloin tahansa, avointen ohjelmointirajapintojen periaate antaa myös muille kehittäjille mahdollisuuden tuoda mukaan uusia ideoita. **AAPS** on tiiviisti integroitu Nightscoutiin. Tämä nopeuttaa kehitystä ja antaa käyttäjille mahdollisuuden lisätä ominaisuuksia, jotka tekevät elämästä diabeteksen kanssa vielä helpompaa. Hyviä esimerkkejä tällaisista integraatioista ovat [Nightscout](https://nightscout.github.io/), [Nightscout Reporter](https://nightscout-reporter.zreptil.de/), xDrip, [M5 stack](https://github.com/mlukasek/M5_NightscoutMon/wiki) jne. Avoimen lähdekoodin kehittäjien ja kaupallisten järjestelmien kehittäjien välillä käydään jatkuvaa vuoropuhelua. Kaupalliset järjestelmät omaksuvat monia OS-AID-innovaatioita vähitellen. Niissä kehitys on ymmärrettävästi hitaampaa, osittain koska eri yritysten järjestelmien (pumppujen, sovellusten, sensorien _jne_.) väliset rajapinnat on neuvoteltava ja lisensoitava huolellisesti. Tämä voi myös hidastaa innovaatioita, jotka ovat potilaalle käteviä (tai pienelle potilasryhmälle, jolla on hyvin erityinen tarve), mutta jotka eivät tuota merkittävää voittoa.
+
+#### 7) Yksityiskohtainen sovelluskäyttöliittymä
+**AAPS**:n avulla on helppo seurata esimerkiksi pumpun insuliinimäärää, kanyylin ikää, sensorin ikää, pumpun pariston ikää, aktiivista insuliinia _jne_. Monet toiminnot voi tehdä **AAPS**-sovelluksella (pumpun esitäyttö, pumpun irrottaminen _jne_.) pumpun sijaan, joten pumppu voi pysyä taskussa tai vyöllä (sinun tai hoitamasi läheisen).
+
+#### 8) Saavutettavuus ja edullisuus
+**AAPS** antaa niille, joilla ei ole varaa maksaa itse tai joilla ei ole rahoitusta/vakuutusta, pääsyn hybridi closed loop -järjestelmään, joka on kehityksen osalta käsitteellisesti vuosia kaupallisia järjestelmiä edellä. Tällä hetkellä tarvitset **AAPS**:n käyttöönottoon raportointipalvelimen (Nightscout tai Tidepool), vaikka sitä ei tarvita **AAPS**-loopin päivittäiseen käyttöön. Monet jatkavat Nightscoutin käyttöä tietojensa keräämiseen ja etäseurantaan. Vaikka **AAPS** itse on maksuton, Nightscoutin käyttöönotto jonkin palvelualustan kautta voi maksaa (0–12 €) sen mukaan, kuinka paljon tukea haluat (katso vertailutaulukko) ja haluatko jatkaa Nightscoutin käyttöä käyttöönoton jälkeen. **AAPS** toimii monien edullisten (alkaen noin 150 €) [Android-puhelinten](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) kanssa. Saatavilla on eri versioita eri alueille ja kielille, ja myös [sokeat](#accessibility-for-users-aaps-who-are-partially-or-completely-blind) voivat käyttää AAPS:ää.
+
+#### 9) Tuki
+Mikään automatisoitu insuliinin annostelujärjestelmä ei ole täydellinen. Kaupallisissa ja avoimen lähdekoodin järjestelmissä on monia samoja häiriöitä sekä tiedonsiirrossa että tilapäisissä laitevioissa. Tukea on saatavilla AAPS-käyttäjien yhteisöltä Facebookissa, Discordissa ja GitHubissa. He ovat suunnitelleet ja kehittäneet **AAPS**:n ja käyttävät sitä eri puolilla maailmaa. Kaupallisille APS-järjestelmille on myös Facebook-tukiryhmiä sekä klinikoiden ja valmistajien tukea. Kannattaa jutella näiden järjestelmien käyttäjien tai entisten käyttäjien kanssa ja kysyä heidän kokemuksiaan yleisistä häiriöistä, koulutusohjelman laadusta ja jatkuvan tuen tasosta.
+
+#### 10) Ennustettavuus, läpinäkyvyys ja turvallisuus
+**AAPS** on läpinäkyvä, looginen ja ennustettava, minkä vuoksi voi olla helpompi huomata, milloin jokin asetus on väärin, ja korjata se. Näet tarkalleen, mitä järjestelmä tekee ja miksi, ja voit asettaa sen toimintarajat. Näin hallinta (ja vastuu) on sinun käsissäsi. Tämä voi antaa käyttäjälle luottamusta ja paremmat yöunet.
+
+#### 11) Pääsy edistyneisiin ominaisuuksiin kehitysversioiden (dev) kautta, mukaan lukien full closed loop
+Tämä **AAPS**-dokumentaatio keskittyy **AAPS**:n yleisesti käytettyyn **”master”**-haaraan. Tutkimus- ja kehitystyötä tehdään kuitenkin jatkuvasti. Kokeneemmat käyttäjät voivat halutessaan tutustua **development**-haaran kokeellisiin ominaisuuksiin. Kehitystyö keskittyy keinoihin, joilla päästään täyteen closed loop -toimintaan (ateriabolusta _ym._ ei tarvitse antaa), ja yleisesti siihen, että elämä tyypin 1 diabeteksen kanssa olisi mahdollisimman helppoa.
+
+#### 12) Mahdollisuus osallistua itse jatkokehitykseen
+Tyypin 1 diabetes voi olla hyvin turhauttava ja eristävä sairaus. Voi olla todella palkitsevaa hallita omaa diabetesteknologiaansa ja voida ”antaa eteenpäin” auttamalla muita heidän matkallaan heti, kun itse edistyy. Voit kouluttaa itseäsi, löytää esteet ja etsiä uusia kehitysaskeleita sekä jopa osallistua niiden ja dokumentaation tekemiseen. Yhteisössä on muita, joilla on sama tavoite ja joiden kanssa voit vaihtaa ideoita ja tehdä yhteistyötä. Tämä on #WeAreNotWaiting-liikkeen ydin.
+
+## Miten AAPS eroaa pistoshoidosta (MDI) ja open loop -käytöstä?
+
+Monipistoshoidossa (MDI, (a) alla olevassa **kuvassa 2**) pistetään yleensä kerran päivässä pitkävaikutteista insuliinia (_esim._ Tresiba) ja aterioilla tai korjauksiin nopeammin vaikuttavaa insuliinia (_esim._ Novorapid, Fiasp). Pumppuhoidossa ilman looppia (b) pumppu annostelee nopeavaikutteista insuliinia basaalina ennalta ohjelmoiduilla tasoilla, ja aterioille tai korjauksiin annetaan boluksia pumpun kautta. Loopin perusajatus on, että loop-sovellus käyttää sensorin glukoositietoja ja käskee pumpun lopettaa insuliinin annostelun, kun se ennustaa verensokerisi olevan laskemassa liian matalaksi, ja antamaan lisäinsuliinia, jos glukoosiarvosi nousevat ja niiden ennustetaan nousevan liian korkeiksi (c). Vaikka kuva on todellisuuteen verrattuna yksinkertaistettu, sen tarkoitus on näyttää eri tapojen keskeiset erot. Erittäin hyvä glukoositasapaino on mahdollista saavuttaa millä tahansa näistä kolmesta tavasta.
 
 ![21-06-23 AAPS glucose MDI etc](../images/basic-overview-mdi-open-and-closed-loop.png)
 
 
-**Figure 2**. Basic overview of (a) MDI, (b) open-loop pumping and (c) hybrid closed loop pumping.
+**Kuva 2**. Perusyleiskuva: (a) monipistoshoito (MDI), (b) open loop -pumppuhoito ja (c) hybrid closed loop -pumppuhoito.
 
-## How does AAPS compare to other looping systems?
+## Miten AAPS eroaa muista loop-järjestelmistä?
 
-As of June 25 2023, there are four major open source closed loop systems available: [OpenAPS](https://openaps.readthedocs.io/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) and [Trio](https://triodocs.org), (formerly FreeAPS X). The features of the different systems are shown in the table below:
-
-
-| Device type | Name                                                                | [AAPS](https://wiki.aaps.app)             | [Loop](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)              |
-| ----------- | ------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | ----------------------------------------- |
-| Phone       | Android                                                             | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| Phone       | iPhone                                                              | ![unavailable](../images/unavailable.png) | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| Rig         | tiny computer (1)                                                   | ![unavailable](../images/unavailable.png) | ![unavailable](../images/unavailable.png)   | ![available](../images/available.png)                 | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Dana I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                 | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Dana RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)                | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)                  | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Omnipod (Dash)](../CompatiblePumps/OmnipodDASH.md)                 | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Omnipod (Eros)](../CompatiblePumps/OmnipodEros.md)                 | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Diaconn G8](../CompatiblePumps/DiaconnG8.md)                       | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [EOPatch 2](../CompatiblePumps/EOPatch2.md)                         | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Medtrum TouchCare Nano 200U](../CompatiblePumps/MedtrumNano.md)    | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Medtrum TouchCare 300U](../CompatiblePumps/MedtrumNano.md)         | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| PUMP        | [Roche Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)        | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Roche Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)       | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [Older Medtronic](../CompatiblePumps/MedtronicPump.md)              | ![available](../images/available.png)     | ![available](../images/available.png)       | ![available](../images/available.png)                 | ![available](../images/available.png)     |
-| PUMP        | [Equil 5.3](../CompatiblePumps/Equil5.3.md)                         | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [CareLevo](../CompatiblePumps/CareLevo.md)                          | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| PUMP        | [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)                   | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| CGM         | [Dexcom G7/One+/Stelo](../CompatibleCgms/DexcomG7.md)               | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| CGM         | [Dexcom One](../CompatibleCgms/DexcomG6.md)                         | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| CGM         | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                          | ![available](../images/available.png)     | ![available](../images/available.png)       | ![available](../images/available.png)                 | ![available](../images/available.png)     |
-| CGM         | [Libre 3/3+](../CompatibleCgms/Libre3.md)                           | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| CGM         | [Libre 2/2+](../CompatibleCgms/Libre2.md)                           | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| CGM         | [Libre 1](../CompatibleCgms/Libre1.md)                              | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| CGM         | [Eversense](../CompatibleCgms/Eversense.md)                         | ![available](../images/available.png)     | ![available](../images/available.png)       | ![unavailable](../images/unavailable.png)             | ![available](../images/available.png)     |
-| CGM         | [MM640g/MM630g](../CompatibleCgms/MM640g.md)                        | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| CGM         | [PocTech](../CompatibleCgms/PocTech.md)                             | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| CGM         | [Ottai](../CompatibleCgms/OttaiM8.md)                               | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| CGM         | [Syai Tag](../CompatibleCgms/SyaiTagX1.md)                          | ![available](../images/available.png)     | ![unavailable](../images/unavailable.png)   | ![unavailable](../images/unavailable.png)             | ![unavailable](../images/unavailable.png) |
-| CGM         | [Nightscout as BG Source](../CompatibleCgms/CgmNightscoutUpload.md) | ![available](../images/available.png)     | ![available](../images/available.png)       | ![available](../images/available.png)                 | ![available](../images/available.png)     |
-
-_Table notes:_
-1. A **rig** is a small computer which you carry around with you, without a monitor. One supported device type is Intel Edison + Explorer Board and the other Raspberry Pi + Explorer HAT or Adafruit RFM69HCW Bonnet. The first APS systems were based on this setup, as mobile phones were not capable of running the required algorithms. Use of these systems has declined, as the setup on mobile phones has become easier, and phones have a display included. Intel has also stopped selling the Intel Edison. The excellent OpenAPS algorithms **oref0** and **oref1** are now incorporated in AAPS and Trio.
+25. kesäkuuta 2023 alkaen saatavilla on neljä merkittävää avoimen lähdekoodin closed loop -järjestelmää: [OpenAPS](https://openaps.readthedocs.io/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) ja [Trio](https://triodocs.org) (aiemmin FreeAPS X). Eri järjestelmien ominaisuudet näkyvät alla olevassa taulukossa:
 
 
-An international peer-reviewed consensus statement containing practical guidance on open source looping was written by and for health-care professionals, and published in a leading medical journal in 2022: [_Lancet Diabetes Endocrinol_, 2022; 10: 58–74](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_). It is well worth a read (including for your diabetes clinic) and summarizes the main technical differences between the different open-source hybrid closed loop systems.
+| Laitetyyppi | Nimi                                                                       | [AAPS](https://wiki.aaps.app)               | [Loop](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)                |
+| ----------- | -------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | ------------------------------------------- |
+| Puhelin     | Android                                                                    | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| Puhelin     | iPhone                                                                     | ![ei saatavilla](../images/unavailable.png) | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| Rig         | pieni tietokone (1)                                                        | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png) | ![saatavilla](../images/available.png)                | ![ei saatavilla](../images/unavailable.png) |
+| PUMPPU      | [Dana I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                        | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| PUMPPU      | [Dana RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)                       | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| PUMPPU      | [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)                         | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| PUMPPU      | [Omnipod (Dash)](../CompatiblePumps/OmnipodDASH.md)                        | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| PUMPPU      | [Omnipod (Eros)](../CompatiblePumps/OmnipodEros.md)                        | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| PUMPPU      | [Diaconn G8](../CompatiblePumps/DiaconnG8.md)                              | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| PUMPPU      | [EOPatch 2](../CompatiblePumps/EOPatch2.md)                                | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| PUMPPU      | [Medtrum TouchCare Nano 200U](../CompatiblePumps/MedtrumNano.md)           | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| PUMPPU      | [Medtrum TouchCare 300U](../CompatiblePumps/MedtrumNano.md)                | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| PUMPPU      | [Roche Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)               | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| PUMPPU      | [Roche Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)              | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| PUMPPU      | [Vanhemmat Medtronic-pumput](../CompatiblePumps/MedtronicPump.md)          | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)                | ![saatavilla](../images/available.png)      |
+| PUMPPU      | [Equil 5.3](../CompatiblePumps/Equil5.3.md)                                | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| PUMPPU      | [CareLevo](../CompatiblePumps/CareLevo.md)                                 | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| PUMPPU      | [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)                          | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| CGM         | [Dexcom G7/One+/Stelo](../CompatibleCgms/DexcomG7.md)                      | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| CGM         | [Dexcom One](../CompatibleCgms/DexcomG6.md)                                | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| CGM         | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                 | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)                | ![saatavilla](../images/available.png)      |
+| CGM         | [Libre 3/3+](../CompatibleCgms/Libre3.md)                                  | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| CGM         | [Libre 2/2+](../CompatibleCgms/Libre2.md)                                  | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| CGM         | [Libre 1](../CompatibleCgms/Libre1.md)                                     | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| CGM         | [Eversense](../CompatibleCgms/Eversense.md)                                | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png)           | ![saatavilla](../images/available.png)      |
+| CGM         | [MM640g/MM630g](../CompatibleCgms/MM640g.md)                               | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| CGM         | [PocTech](../CompatibleCgms/PocTech.md)                                    | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| CGM         | [Ottai](../CompatibleCgms/OttaiM8.md)                                      | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| CGM         | [Syai Tag](../CompatibleCgms/SyaiTagX1.md)                                 | ![saatavilla](../images/available.png)      | ![ei saatavilla](../images/unavailable.png) | ![ei saatavilla](../images/unavailable.png)           | ![ei saatavilla](../images/unavailable.png) |
+| CGM         | [Nightscout verensokerilähteenä](../CompatibleCgms/CgmNightscoutUpload.md) | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)      | ![saatavilla](../images/available.png)                | ![saatavilla](../images/available.png)      |
 
-It is hard to get a “feel” for any system without using it, or talking to others who are using it, so do reach out to others on Facebook/Discord and ask. Most people find that **AAPS** is incredibly sophisticated in comparison to other hybrid closed loop systems (particularly the commercial systems), with a huge number of potentially customizable settings and features, discussed above. Some people can find this a little overwhelming at the beginning, but there is no rush to investigate all the possibilities at once. You can progress as slowly or as fast as you would like, and there is help available at every step of the way.
+_Taulukon huomautukset:_
+1. **Rig** on pieni tietokone ilman näyttöä, jota kuljetat mukanasi. Yksi tuettu laitetyyppi on Intel Edison + Explorer Board ja toinen Raspberry Pi + Explorer HAT tai Adafruit RFM69HCW Bonnet. Ensimmäiset APS-järjestelmät perustuivat tähän ratkaisuun, koska matkapuhelimilla ei voitu ajaa tarvittavia algoritmeja. Näiden järjestelmien käyttö on vähentynyt, koska käyttöönotto matkapuhelimissa on helpottunut ja puhelimissa on valmiina näyttö. Intel on myös lopettanut Intel Edisonin myynnin. Erinomaiset OpenAPS-algoritmit **oref0** ja **oref1** ovat nyt osa AAPS:ää ja Triota.
 
 
-## Does AAPS use artificial intelligence or any learning algorithm?
+Terveydenhuollon ammattilaiset kirjoittivat terveydenhuollon ammattilaisille kansainvälisen, vertaisarvioidun konsensuslausuman, joka sisältää käytännön ohjeita avoimen lähdekoodin loopin käytöstä. Se julkaistiin johtavassa lääketieteellisessä lehdessä vuonna 2022: [_Lancet Diabetes Endocrinol_, 2022; 10: 58–74](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_). Se kannattaa lukea (myös diabetesklinikkasi kannattaa), ja siinä tiivistetään eri avoimen lähdekoodin hybridi closed loop -järjestelmien tärkeimmät tekniset erot.
 
-The current version of **AAPS** (4.0) does not have any machine learning algorithms, multiple-parameter insulin response models, or artificial intelligence. As such, the system is open and transparent in how it works, and has the ability to be understood not just by experts, but also by clinicians and patients. It also means that if you have a sharply varying schedule (maybe switching from a stressful week at work to a relaxing holiday) and are likely to need a significantly different amount of insulin, you can immediately switch **AAPS** to run a weaker/stronger customized profile. A ‘learning system’ will do this adjustment for you automatically, but is likely to take longer to adjust the insulin delivery.
+Järjestelmästä on vaikea saada ”tuntumaa” käyttämättä sitä tai juttelematta sen käyttäjien kanssa, joten ota rohkeasti yhteyttä muihin Facebookissa tai Discordissa ja kysy. Useimpien mielestä **AAPS** on uskomattoman kehittynyt verrattuna muihin hybridi closed loop -järjestelmiin (erityisesti kaupallisiin järjestelmiin), ja siinä on valtava määrä yllä käsiteltyjä muokattavia asetuksia ja ominaisuuksia. Joidenkin mielestä tämä voi tuntua aluksi hieman ylivoimaiselta, mutta kaikkia mahdollisuuksia ei tarvitse tutkia kerralla. Voit edetä niin hitaasti tai nopeasti kuin haluat, ja apua on saatavilla joka vaiheessa.
+
+
+## Käyttääkö AAPS tekoälyä tai jotain oppivaa algoritmia?
+
+**AAPS**:n nykyisessä versiossa (4.0) ei ole koneoppimisalgoritmeja, monimuuttujaisia insuliinivastemalleja eikä tekoälyä. Järjestelmän toiminta on siis avointa ja läpinäkyvää, ja sen voivat ymmärtää paitsi asiantuntijat myös lääkärit ja potilaat. Se tarkoittaa myös, että jos aikataulusi vaihtelee voimakkaasti (esimerkiksi stressaavasta työviikosta rentouttavaan lomaan) ja tarvitset todennäköisesti selvästi eri määrän insuliinia, voit heti vaihtaa **AAPS**:n käyttämään heikompaa/vahvempaa mukautettua profiilia. ”Oppiva järjestelmä” tekee tämän säädön puolestasi automaattisesti, mutta insuliinin annostelun mukautuminen kestää todennäköisesti kauemmin.
 
 (which-system-is-right-for-me-or-my-dependent)=
-## Which system is right for me or someone I am caring for?
+## Mikä järjestelmä sopii minulle tai läheiselle, jonka hoidosta vastaan?
 
-Practically, your choice of system is often restricted by which pump you already have, or can obtain from your medical provider, and your choice of phone (Apple or Android). If you don’t yet have a pump you have the biggest choice of systems. Technology is continually evolving, pumps are being discontinued and new pumps and sensors are being released. Most open-source systems work with the main sensors (Libre and Dexcom) or are quickly adapted to work with new sensors a year or so after they are released (with a bit of time delay for safety and stability testing).
+Käytännössä järjestelmän valintaa rajoittaa usein se, mikä pumppu sinulla jo on tai minkä voit saada hoitopaikastasi, sekä puhelinvalintasi (Apple vai Android). Jos sinulla ei vielä ole pumppua, sinulla on eniten järjestelmävaihtoehtoja. Teknologia kehittyy jatkuvasti: pumppujen valmistus lopetetaan ja uusia pumppuja ja sensoreita tulee markkinoille. Useimmat avoimen lähdekoodin järjestelmät toimivat yleisimpien sensorien (Libre ja Dexcom) kanssa, tai ne mukautetaan nopeasti toimimaan uusien sensorien kanssa noin vuoden kuluessa niiden julkaisusta (pienellä viiveellä turvallisuus- ja vakaustestauksen vuoksi).
 
-Most **AAPS** users report more time in range, HbA1c reductions, as well as quality of life improvements from having a system that can auto-adjust basal rates overnight during sleep, and this is true for most hybrid closed loop systems. Some people have a preference for a very simple system which is not very customizable (which means you may prefer a commercial system), and others find this lack of control very frustrating (you may prefer an open-source system). If you (or someone you are caring for) are newly diagnosed, a common route is to get used to using MDI plus a glucose sensor first, then progress to a pump which has the potential for looping, then progress to **AAPS**, but some people (especially small kids) may go straight to a pump.
+Useimmat **AAPS**-käyttäjät kertovat, että aika tavoitealueella on pidentynyt, HbA1c laskenut ja elämänlaatu parantunut, kun järjestelmä voi säätää basaalitasoja automaattisesti yöllä unen aikana. Tämä pätee useimpiin hybrid closed loop -järjestelmiin. Jotkut pitävät hyvin yksinkertaisesta järjestelmästä, jota ei voi juuri muokata (jolloin saatat suosia kaupallista järjestelmää), ja toiset pitävät tällaista hallinnan puutetta hyvin turhauttavana (jolloin saatat suosia avoimen lähdekoodin järjestelmää). Jos sinulla (tai hoitamallasi läheisellä) on vasta todettu diabetes, yleinen polku on totutella ensin monipistoshoitoon (MDI) ja glukoosisensoriin, siirtyä sitten pumppuun, jota voi käyttää loopin kanssa, ja siirtyä sen jälkeen **AAPS**:ään. Jotkut (etenkin pienet lapset) voivat kuitenkin siirtyä suoraan pumppuun.
 
-It is important to note that the **AAPS** user needs to be proactive to troubleshoot and fix problems themselves, with help from the community. This is a very different mindset to that when using a commercial system. With **AAPS** a user has more control, but also the responsibility, and needs to be comfortable with that.
+On tärkeää huomata, että **AAPS**-käyttäjän on oltava aktiivinen ja selvitettävä ja korjattava ongelmat itse yhteisön avulla. Tämä on hyvin erilainen ajattelutapa kuin kaupallista järjestelmää käytettäessä. **AAPS**:n kanssa käyttäjällä on enemmän hallintaa mutta myös vastuuta, ja hänen on oltava sinut sen kanssa.
 
-## Is it safe to use open-source systems like AAPS?
+## Onko AAPS:n kaltaisten avoimen lähdekoodin järjestelmien käyttö turvallista?
 
-### Safety of the AAPS system
-A more accurate question is probably “is it safe **compared** with my current insulin delivery system?” since no method of insulin delivery is without risk. There are many checks and balances in place with **AAPS**. A recent [paper](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375) looked at the use of **AAPS** in a computer-simulated setup, which was an effective way to objectively trial how safe and effective the system is. More generally, many thousands of individuals worldwide are using open-source automated-insulin delivery systems, and uptake continues to increase globally.
+### AAPS-järjestelmän turvallisuus
+Tarkempi kysymys on luultavasti ”onko se turvallista **verrattuna** nykyiseen insuliinin annostelutapaani?”, koska mikään insuliinin annostelutapa ei ole riskitön. **AAPS**:ssä on monia tarkistuksia ja varmistuksia. Tuoreessa [artikkelissa](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375) tutkittiin **AAPS**:n käyttöä tietokonesimulaatiossa, mikä oli tehokas tapa testata objektiivisesti järjestelmän turvallisuutta ja tehoa. Yleisemmin tuhannet ihmiset ympäri maailmaa käyttävät avoimen lähdekoodin automatisoituja insuliinin annostelujärjestelmiä, ja käyttö yleistyy maailmanlaajuisesti.
 
-Any device that uses radio communications could be hacked, and this is true for a non-looping insulin pump as well. Currently, we are not aware of anyone attempting to harm individuals by hacking their diabetes-related medical equipment. However, there are multiple ways to protect against such risks:
+Mikä tahansa radioyhteyttä käyttävä laite voidaan hakkeroida, ja tämä pätee myös insuliinipumppuun, jota ei käytetä loopin kanssa. Tällä hetkellä emme tiedä kenenkään yrittäneen vahingoittaa ketään hakkeroimalla hänen diabetekseen liittyviä lääkinnällisiä laitteitaan. Tällaisilta riskeiltä voi kuitenkin suojautua monella tavalla:
 
-1.  In the pump settings, limit both the max bolus allowed and max temporary basal settings to amounts that you believe are safest. These are hard limits that we do not believe any malicious hacker could circumvent.
+1.  Rajoita pumpun asetuksissa sekä sallittu maksimibolus että tilapäisen basaalin maksimiasetukset määriin, joita pidät turvallisimpina. Nämä ovat ehdottomia rajoja, joita emme usko kenenkään vihamielisen hakkerin pystyvän kiertämään.
 
-2.  Set your CGM alarms enabled for both highs and lows.
+2.  Ota CGM-hälytykset käyttöön sekä korkeille että matalille arvoille.
 
-3.  Monitor your insulin delivery online. Nightscout users can set additional alarms to alert for a wide variety of conditions, including conditions that are much more likely to occur than a malicious attack. In addition to highs and lows, Nightscout can display diagnostic data useful for verifying that the pump is operating as desired, including current IOB, pump temporary basal history, pump bolus history. It can also be configured to proactively alert users to undesirable conditions, such as predicted highs and lows, low insulin reservoir, and low pump battery.
+3.  Seuraa insuliinin annostelua verkossa. Nightscoutin käyttäjät voivat asettaa lisähälytyksiä monenlaisiin tilanteisiin, myös sellaisiin, jotka ovat paljon todennäköisempiä kuin vihamielinen hyökkäys. Korkeiden ja matalien arvojen lisäksi Nightscout voi näyttää diagnostisia tietoja, joilla voi varmistaa, että pumppu toimii halutulla tavalla, kuten nykyisen aktiivisen insuliinin (IOB), pumpun tilapäisten basaalien historian ja pumpun bolushistorian. Sen voi myös asettaa varoittamaan käyttäjiä ennakolta ei-toivotuista tilanteista, kuten ennustetuista korkeista ja matalista arvoista, vähäisestä insuliinimäärästä säiliössä ja pumpun pariston tyhjenemisestä.
 
-If a malicious attack was made on your insulin pump, these strategies would significantly mitigate the risk. Every potential **AAPS** user needs to weigh the risks associated with using **AAPS**, versus the risks of using a different system.
+Jos insuliinipumppuusi kohdistettaisiin vihamielinen hyökkäys, nämä keinot pienentäisivät riskiä merkittävästi. Jokaisen mahdollisen **AAPS**-käyttäjän on punnittava **AAPS**:n käyttöön liittyviä riskejä verrattuna jonkin muun järjestelmän käytön riskeihin.
 
-#### Safety considerations around improving blood glucose control too fast
+#### Verensokerin hallinnan liian nopeaan parantamiseen liittyvät turvallisuusnäkökohdat
 
-A rapid reduction in HbA1c and improved blood glucose control sounds appealing. However, reducing average blood glucose levels _too fast_ by starting any closed loop system can cause permanent damage, including to the eyes, and painful neuropathy that never goes away. This damage can be avoided simply by reducing levels more slowly. If you currently have an elevated HbA1c and are moving to AAPS (or any other closed loop system), please discuss this potential risk with your clinical team before starting, and agree a time plan with them. More general information on how to reduce your glucose levels safely, including links to medical literature is given in the safety section [here](#preparing-safety-first).
+HbA1c:n nopea lasku ja parempi verensokerin hallinta kuulostavat houkuttelevilta. Keskimääräisen verensokerin laskeminen _liian nopeasti_ minkä tahansa closed loop -järjestelmän käyttöönoton yhteydessä voi kuitenkin aiheuttaa pysyviä vaurioita, myös silmiin, sekä kivuliaan neuropatian (hermovaurion), joka ei koskaan parane. Nämä vauriot voi välttää yksinkertaisesti laskemalla arvoja hitaammin. Jos HbA1c-arvosi on tällä hetkellä koholla ja olet siirtymässä AAPS:ään (tai mihin tahansa muuhun closed loop -järjestelmään), keskustele tästä mahdollisesta riskistä hoitotiimisi kanssa ennen aloittamista ja sopikaa yhdessä aikataulusta. Yleisempää tietoa glukoosiarvojen turvallisesta laskemisesta sekä linkkejä lääketieteelliseen kirjallisuuteen on turvallisuusosiossa [täällä](#preparing-safety-first).
 
-#### Medical safety around devices, consumable supplies and other medications
+#### Laitteisiin, tarvikkeisiin ja muihin lääkkeisiin liittyvä lääketieteellinen turvallisuus
 
-Use a tested, fully functioning FDA or CE approved insulin pump and CGM for an artificial pancreas loop. Hardware or software modifications to these components can cause unexpected insulin dosing, causing significant risk to the user. If you find or get offered broken, modified or self-made insulin pumps or CGM receivers, do not use these for creating an AAPS system.
+Käytä keinohaimaloopissa testattua, täysin toimivaa FDA- tai CE-hyväksyttyä insuliinipumppua ja CGM:ää. Näihin osiin tehdyt laitteisto- tai ohjelmistomuutokset voivat aiheuttaa odottamatonta insuliinin annostelua, mikä on käyttäjälle merkittävä riski. Jos löydät tai sinulle tarjotaan rikkinäisiä, muunneltuja tai itse tehtyjä insuliinipumppuja tai CGM-näyttölaitteita, älä käytä niitä AAPS-järjestelmän rakentamiseen.
 
-Käytä alkuperäisiä tarvikkeita, kuten asettimia, kanyyleja ja insuliinisäiliöitä, jotka pumppusi ja CGM:si valmistaja on hyväksynyt. Using untested or modified supplies can cause CGM inaccuracy and insulin dosing errors. Insulin is highly dangerous when misdosed - please do not play with your life by hacking your supplies.
+Käytä alkuperäisiä tarvikkeita, kuten asettimia, kanyyleja ja insuliinisäiliöitä, jotka pumppusi ja CGM:si valmistaja on hyväksynyt. Testaamattomat tai muokatut tarvikkeet voivat tehdä CGM-arvoista epätarkkoja ja aiheuttaa virheitä insuliinin annostelussa. Väärin annosteltu insuliini on erittäin vaarallista – älä leiki hengelläsi muokkaamalla tarvikkeitasi.
 
-Do not take SGLT-2 inhibitors (gliflozins) when using **AAPS** as they incalculably lower blood sugar levels. Combining this effect with a system that lowers basal rates in order to increase BG is dangerous, there is more detail about this in the main [safety section](#preparing-safety-first).
+Älä käytä SGLT2:n estäjiä (gliflotsiineja) **AAPS**:ää käyttäessäsi, koska ne laskevat verensokeria arvaamattomasti. Tämän vaikutuksen yhdistäminen järjestelmään, joka pienentää basaalitasoja nostaakseen verensokeria, on vaarallista. Lisätietoja on pääasiallisessa [turvallisuusosiossa](#preparing-safety-first).
 
 (introduction-how-can-i-approach-discussing-aaps-with-my-clinical-team)=
-## How can I approach discussing AAPS with my clinical team?
+## Miten voin ottaa AAPS:n puheeksi hoitotiimini kanssa?
 
-Users are encouraged to speak with their clinicians about their intention to use **AAPS**. Please do not be afraid to have an honest conversation with your diabetes team if you intend to use **AAPS** (or any other OS-AID loop, for that matter). Transparency and trust between patient and doctor is paramount.
+Käyttäjiä kannustetaan kertomaan lääkärilleen aikomuksestaan käyttää **AAPS**:ää. Älä pelkää keskustella avoimesti diabetestiimisi kanssa, jos aiot käyttää **AAPS**:ää (tai mitä tahansa muuta OS-AID-looppia). Avoimuus ja luottamus potilaan ja lääkärin välillä on ensiarvoisen tärkeää.
 
-### Suggested approach:
-Start a conversation with your clinician to determine their familiarity and attitude towards diabetic technology such as CGMs,  pumps, hybrid loops and commercial looping. Your clinician/endocrinologist should be aware of the basic technology and be willing to discuss with you recent advancements with commercial loop products available within their regions.
+### Ehdotettu toimintatapa:
+Aloita keskustelu lääkärisi kanssa ja selvitä, kuinka hyvin hän tuntee diabetesteknologian, kuten CGM:t, pumput, hybridiloopit ja kaupalliset loop-järjestelmät, ja millainen asenne hänellä on niihin. Lääkärisi/endokrinologisi pitäisi tuntea perusteknologia ja olla valmis keskustelemaan kanssasi alueellaan saatavilla olevien kaupallisten loop-tuotteiden viimeaikaisesta kehityksestä.
 
-#### Local precedent
+#### Paikallinen ennakkotapaus
 
-Obtain your clinicians/endocrinologists’ views on OS-AID loop _vs_ commercial looping, and gauge their knowledge in this area. Are they familiar with **AAPS** and can they share with you any helpful experience of working with patients with OS-AID looping?
+Kysy lääkäriesi/endokrinologiesi näkemyksiä OS-AID-loopista _vs._ kaupallisista loop-järjestelmistä ja arvioi heidän tietämystään tällä alueella. Tuntevatko he **AAPS**:n, ja voivatko he kertoa sinulle hyödyllisiä kokemuksia työskentelystä OS-AID-looppia käyttävien potilaiden kanssa?
 
-Ask if your team has any patients under their care who already use OS-AID looping. Due to patient confidentiality, doctors cannot pass other patient’s details to you without obtaining the individual’s consent. However, if you want to, you **can** ask them to pass **your** contact details to an existing OS-AID looping patient if there is one the clinician feels you might "click” with, suggesting that you would be happy for the patient to contact you to discuss OS-AID looping. Clinicians are not obliged to do this, but some are happy to, since they realise the importance of peer-to-peer support in type 1 diabetes management. You may also find it useful to meet local friendly OS-AID loopers. This is of course up to you, and not entirely necessary.
+Kysy, onko hoitotiimilläsi potilaita, jotka jo käyttävät OS-AID-looppia. Potilaan tietosuojan vuoksi lääkärit eivät voi antaa sinulle muiden potilaiden tietoja ilman heidän suostumustaan. Jos kuitenkin haluat, **voit** pyytää heitä antamaan **sinun** yhteystietosi OS-AID-looppia jo käyttävälle potilaalle, jos lääkäri arvelee, että tulisitte hyvin juttuun, ja kertoa, että potilas saa mielelläsi ottaa sinuun yhteyttä ja keskustella OS-AID-loopista. Lääkärien ei ole pakko tehdä tätä, mutta jotkut tekevät sen mielellään, koska he ymmärtävät vertaistuen merkityksen tyypin 1 diabeteksen hoidossa. Voi myös olla hyödyllistä tavata paikallisia ystävällisiä OS-AID-loopin käyttäjiä. Tämä on tietysti sinun päätöksesi, eikä se ole välttämätöntä.
 
-#### National and International Precedent
+#### Kansallinen ja kansainvälinen ennakkotapaus
 
-If you feel unsupported by your team to loop with **AAPS**, the following discussion points may help:
+Jos sinusta tuntuu, ettei hoitotiimisi tue loopin käyttöä **AAPS**:n kanssa, seuraavista keskustelun aiheista voi olla apua:
 
-a) The **AAPS** system has been designed BY patients and their caregivers. It has been designed ultimately for safety, but also drawing on in-depth patient experience. There are many thousands of **AAPS** users worldwide. There is therefore likely to be other patients using OS-AID looping in your clinic's patient population (whether they know about it or not).
+a) **AAPS**-järjestelmän ovat suunnitelleet potilaat ja heidän omaisensa. Se on suunniteltu ennen kaikkea turvalliseksi, mutta se perustuu myös potilaiden syvälliseen kokemukseen. **AAPS**-käyttäjiä on tuhansia ympäri maailmaa. Siksi klinikkasi potilaiden joukossa on todennäköisesti muitakin, jotka käyttävät OS-AID-looppia (tiesivätpä he siitä tai eivät).
 
-b) Recent peer-reviewed published guidance in the internationally leading medical journal [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)(_1_) has confirmed that OS-AID loops are **safe** and **effective at improving diabetic control**, including time in range. There are regular articles in leading journals like [Nature](https://doi.org/10.1038/d41586-023-02648-9)(_3_) which highlight the progress of the OS-AID looping community.
+b) Tuore vertaisarvioitu ohjeistus, joka julkaistiin kansainvälisesti johtavassa lääketieteellisessä lehdessä [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)(_1_), on vahvistanut, että OS-AID-loopit ovat **turvallisia** ja **tehokkaita parantamaan diabeteksen hoitotasapainoa**, mukaan lukien aikaa tavoitealueella. Johtavissa lehdissä, kuten [Nature](https://doi.org/10.1038/d41586-023-02648-9)(_3_), julkaistaan säännöllisesti artikkeleita, jotka tuovat esiin OS-AID-loop-yhteisön edistysaskeleita.
 
-c) Starting with **AAPS** involves a _gradual_ migration from “open” loop pumping, through low-glucose suspend, through to hybrid “closed” looping, by completing a number of objectives. There is therefore a structured programme, requiring the user to demonstrate a level of competence at each stage and fine-tuning their basic settings (basal, ISF and ICR) before they can close the loop.
+c) **AAPS**:n käyttöönotto tarkoittaa _asteittaista_ siirtymistä ”open” loop -pumppuhoidosta low-glucose suspend -vaiheen kautta hybrid ”closed” loop -käyttöön suorittamalla joukon tehtäviä. Kyseessä on siis jäsennelty ohjelma, jossa käyttäjän on osoitettava osaamisensa jokaisessa vaiheessa ja hienosäädettävä perusasetuksensa (basaali, ISF ja ICR) ennen kuin hän voi sulkea loopin.
 
-d) Technical support is available to you from the OS-AID community through GitHub, Discord and Facebook closed groups.
+d) OS-AID-yhteisö tarjoaa sinulle teknistä tukea GitHubissa, Discordissa ja suljetuissa Facebook-ryhmissä.
 
-e) You will be able to provide **both CGM and insulin looping/pumping information** as combined reports at clinic meetings (through Nightscout or Tidepool), either printed out or on-screen (if you bring a laptop/tablet). The streamlining of both CGM and insulin data will allow more effective use of your clinician’s time to review your reports and aid their discussions in assessing your progress.
+e) Voit tuoda vastaanotolle **sekä CGM- että insuliinin loop-/pumppuhoitotiedot** yhdistettyinä raportteina (Nightscoutin tai Tidepoolin kautta) joko tulostettuina tai näytöltä (jos otat mukaan kannettavan tietokoneen tai tabletin). Kun CGM- ja insuliinitiedot ovat yhdessä, lääkärisi voi käyttää aikansa tehokkaammin raporttiesi läpikäyntiin, ja se helpottaa edistymisesi arviointia.
 
 f) Jos hoitotiimisi vastustaa edelleen voimakkaasti, anna lääkärillesi tulosteet tässä tekstissä linkitetyistä viiteartikkeleista ja anna hänelle linkki **AAPS**:n lääkäreille tarkoitettuun osioon: [Terveydenhuollon ammattilaisille – yleinen johdanto ja opas **AAPS**:ään](../UsefulLinks/ClinicianGuideToAaps.md)
 
-#### Support for OS-AID looping by other clinicians
+#### Muiden lääkärien tuki OS-AID-loopille
 
-The paper published in the [Lancet Diabetes Endocrinology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_) (co-led by King’s and Guy’s and St Thomas’ NHS Foundation Trust, and co-led by Dr Sufyan Hussain, a consultant diabetologist and honorary senior lecturer from King’s in London) provides:
+Lehdessä [Lancet Diabetes Endocrinology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_) julkaistu artikkeli (jonka yhteisvetäjinä toimivat King’s ja Guy’s and St Thomas’ NHS Foundation Trust sekä tohtori Sufyan Hussain, diabetologian erikoislääkäri (consultant diabetologist) ja King’sin honorary senior lecturer Lontoosta) tarjoaa:
 
-a) **Assurance** for professionals that OS-AID artificial pancreas systems/ open source as a “safe and effective treatment” option for type 1 diabetes and provides guidance on recommendations, discussions, supports, documentation;
+a) **Vakuutus** ammattilaisille siitä, että OS-AID-keinohaimajärjestelmät / avoin lähdekoodi ovat ”turvallinen ja tehokas hoitovaihtoehto” tyypin 1 diabetekseen, sekä ohjeita suosituksiin, keskusteluihin, tukeen ja dokumentointiin;
 
-b) **Recognition** that open-source automated insulin delivery (“AID”) systems can increase time in range (TIR) while reducing variability in blood glucose concentrations and the amount of hypo and hyperglycaemic episodes in various age groups, genders and communities;
+b) **Tunnustus** siitä, että avoimen lähdekoodin automatisoidut insuliinin annostelujärjestelmät (”AID”) voivat pidentää aikaa tavoitealueella (TIR) ja samalla vähentää verensokerin vaihtelua sekä hypo- ja hyperglykemiajaksojen määrää eri ikäryhmissä, sukupuolissa ja yhteisöissä;
 
-c) **Recommendation** that healthcare workers should **support** type 1 patients or their caregivers who choose to manage their diabetes with an open source AID system;
+c) **Suositus**, että terveydenhuollon ammattilaisten tulee **tukea** tyypin 1 diabetesta sairastavia potilaita tai heidän omaisiaan, jotka päättävät hoitaa diabetestaan avoimen lähdekoodin AID-järjestelmällä;
 
-d) Recommendation that healthcare workers should attempt to learn about all treatment options that might benefit patients including available open-source AID systems.  If health care professionals do not have resources to educate themselves, or have legal or regulatory concerns, they should consider **cooperating, or teaming up with other healthcare professionals** who do;
+d) Suositus, että terveydenhuollon ammattilaisten tulee pyrkiä perehtymään kaikkiin hoitovaihtoehtoihin, joista voi olla hyötyä potilaille, myös saatavilla oleviin avoimen lähdekoodin AID-järjestelmiin.  Jos terveydenhuollon ammattilaisilla ei ole resursseja perehtyä asiaan tai heillä on juridisia tai viranomaismääräyksiin liittyviä huolia, heidän tulee harkita **yhteistyötä muiden terveydenhuollon ammattilaisten kanssa**, joilla resursseja on;
 
-e) Emphasis that all users of CGMs should have real-time and open-access to **their own health data** at all times
+e) Korostus siitä, että kaikilla CGM:n käyttäjillä tulee olla aina reaaliaikainen ja avoin pääsy **omiin terveystietoihinsa**
 
-f) Emphasis that these open source systems have not undergone the same regulatory evaluations as commercially available medical technologies, and there is no commercial technical support. However, **extensive community support is available**; and
+f) Korostus siitä, että näille avoimen lähdekoodin järjestelmille ei ole tehty samoja viranomaisarviointeja kuin kaupallisesti saatavilla oleville lääketieteellisille teknologioille, eikä niille ole kaupallista teknistä tukea. **Laajaa yhteisön tukea on kuitenkin saatavilla**; ja
 
-g) A recommendation that **regulation and legal frameworks** should be updated to ensure clarity on permitting ethical and effective treatment of such open source systems.
+g) Suositus, että **sääntelyä ja lainsäädäntöä** tulee päivittää, jotta on selvää, että tällaisten avoimen lähdekoodin järjestelmien eettinen ja tehokas käyttö hoidossa sallitaan.
 
-Another paper in [Medical Law International, 2021](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)(_4_) also highlights the UK General Medical Council’s ‘consent guidance’ places a strong emphasis on doctor and patients making decisions together. The doctor should explain the potential benefits, risks, burdens and side-effects on OS-AID APS and may recommend a particular option without pressuring the patient.
+Toinen artikkeli lehdessä [Medical Law International, 2021](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)(_4_) korostaa myös, että Yhdistyneen kuningaskunnan General Medical Councilin ”consent guidance” -ohjeistus painottaa vahvasti lääkärin ja potilaan yhteistä päätöksentekoa. Lääkärin tulee selittää OS-AID APS:n mahdolliset hyödyt, riskit, rasitteet ja haittavaikutukset, ja hän voi suositella tiettyä vaihtoehtoa painostamatta potilasta.
 
-Ultimately it is up to the patient to weigh up these factors, along with any non-clinical issues relevant to them and decide which treatment option, if any, to accept.
+Viime kädessä potilas punnitsee näitä tekijöitä sekä mahdollisia muita kuin kliinisiä asioita, jotka koskevat häntä, ja päättää, minkä hoitovaihtoehdon hän hyväksyy, jos minkään.
 
-If a doctor discovers in a clinic that their patient is looping with an OS-AID system, they are not exempted from their obligations to monitor the patient, simply because they did not prescribe the particular piece of technology the patient is using; clinicians must continue to monitor patients.
+Jos lääkäri huomaa vastaanotolla, että hänen potilaansa käyttää OS-AID-järjestelmää, häntä ei vapauteta velvollisuudesta seurata potilasta pelkästään siksi, ettei hän määrännyt potilaan käyttämää teknologiaa; lääkärien on jatkettava potilaiden seurantaa.
 
-Doctors (at least in the UK) are not prohibited from prescribing unlicensed medicines and can use their clinical discretion. They should therefore use their clinical judgement to decide if an OS-AID APS is suitable for a specific patient, and discuss what they consider to be the pros and cons with the patient.
+Lääkäreitä ei (ainakaan Yhdistyneessä kuningaskunnassa) ole kielletty määräämästä lääkkeitä, joilla ei ole myyntilupaa, ja he voivat käyttää kliinistä harkintaansa. Heidän tulee siksi käyttää kliinistä harkintaansa päättäessään, sopiiko OS-AID APS tietylle potilaalle, ja keskustella potilaan kanssa siitä, mitä he pitävät sen hyvinä ja huonoina puolina.
 
-#### The articles referenced above, and other useful links and position statements are listed below:
+#### Yllä mainitut artikkelit sekä muita hyödyllisiä linkkejä ja kannanottoja on lueteltu alla:
 
 1. Open-source automated insulin delivery: international consensus statement and practical guidance for health-care professionals [_Lancet Diabetes Endocrinol_, (2022) _10_, 58–74](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)
 2. [In Silico Trials of an Open-Source Android-Based Artificial Pancreas: A New Paradigm to Test Safety and Efficacy of Do-It-Yourself Systems, 2020](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375)
 3. A DIY ‘bionic pancreas’ is changing diabetes care — what's next? [_Nature_ (2023), _620_, 940-941](https://doi.org/10.1038/d41586-023-02648-9)
 4. Prescribing unapproved medical devices? The case of DIY artificial pancreas systems [_Medical law international_, (2021), _21_, 42-68](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)
 5. [Berlin Institute of Health position statement, 2022](https://www.bihealth.org/en/notices/do-it-yourself-solutions-for-people-with-diabetes-are-safe-and-recommended)
-6. Do-It-Yourself Automated Insulin Delivery: A Health-care Practitioner User’s Guide (Diabetes Canada position and guide) [_Canadian Journal of Diabetes_ (2023), _47_, E8, 389-397](https://www.canadianjournalofdiabetes.com/article/S1499-2671(23)00138-7/fulltext)
-7.  Netherlands (EN/NL) - for clinicians - [how to help people on open source automated insulin delivery systems](https://www.diabetotech.com/blog/how-to-help-people-on-open-source-automated-insulin-delivery-systems)
+6. Do-It-Yourself Automated Insulin Delivery: A Health-care Practitioner User’s Guide (Diabetes Canadan kannanotto ja opas) [_Canadian Journal of Diabetes_ (2023), _47_, E8, 389-397](https://www.canadianjournalofdiabetes.com/article/S1499-2671(23)00138-7/fulltext)
+7.  Alankomaat (EN/NL) – lääkäreille – [how to help people on open source automated insulin delivery systems](https://www.diabetotech.com/blog/how-to-help-people-on-open-source-automated-insulin-delivery-systems)
 8. First Use of Open-Source Automated Insulin Delivery AndroidAPS in Full Closed-Loop Scenario: Pancreas4ALL Randomized Pilot Study [_Diabetes Technol. Ther._, 25, _5_, 2023](https://www.liebertpub.com/doi/pdf/10.1089/dia.2022.0562?casa_token=D13eFx5vCwwAAAAA:MYvO8hChbViXVJFgov1T11RXBPx2N_wOMThLHwl3TVUxbCuANegPrIFRC5R5VXx_S71FoQYW-qg)
 9. Pre-school and school-aged children benefit from the switch from a sensor-augmented pump to an AndroidAPS hybrid closed loop: A retrospective analysis [_Pediatr. Diabetes_ 2021, _22_, 594-604. 2021](https://onlinelibrary.wiley.com/doi/epdf/10.1111/pedi.13190)
-10. Outcomes of the OPEN project, an EU-funded project into the Outcomes of Patient’s Evidence with Novel, Do-it-Yourself Artificial Pancreas Technology (https://www.open-diabetes.eu/publications)
+10. OPEN-hankkeen tulokset; EU-rahoitteinen hanke ”Outcomes of Patient’s Evidence with Novel, Do-it-Yourself Artificial Pancreas Technology” (https://www.open-diabetes.eu/publications)
 
 
 
-## Why can’t I just download AAPS and use it straight away?
+## Miksi en voi vain ladata AAPS:ää ja ottaa sitä heti käyttöön?
 
-The **AAPS** app is not provided in Google Play - you have to build it from source code by yourself for legal reasons. **AAPS** is unlicensed, meaning that it does not have approval by any regulatory body authority in any country. **AAPS** is deemed to be carrying out a medical experiment on yourself, and is carried out at the user’s own risk.
+**AAPS**-sovellusta ei ole saatavilla Google Playsta – sinun on juridisista syistä rakennettava se itse lähdekoodista. **AAPS**:llä ei ole myyntilupaa, eli minkään maan viranomainen ei ole hyväksynyt sitä. **AAPS**:n käyttö katsotaan lääketieteelliseksi kokeeksi, jonka teet itsellesi, ja se tapahtuu käyttäjän omalla vastuulla.
 
-Setting up the system requires patience, determination and the gradual development of technical knowledge. All the information and support can be found in these documents, elsewhere online, or from others who have already done it. Many thousands of people have successfully built and are currently using **AAPS** worldwide.
+Järjestelmän käyttöönotto vaatii kärsivällisyyttä, päättäväisyyttä ja teknisen osaamisen asteittaista kartuttamista. Kaikki tiedot ja tuki löytyvät tästä dokumentaatiosta, muualta verkosta tai muilta, jotka ovat jo tehneet sen. Tuhannet ihmiset ympäri maailmaa ovat onnistuneesti rakentaneet **AAPS**:n ja käyttävät sitä nyt.
 
-The developers of **AAPS** take safety incredibly seriously, and want others to have a good experience of using **AAPS**. That is why it is essential that every user (or carer, if the user is a child):
+**AAPS**:n kehittäjät suhtautuvat turvallisuuteen erittäin vakavasti ja haluavat, että muilla on hyvä kokemus **AAPS**:n käytöstä. Siksi on välttämätöntä, että jokainen käyttäjä (tai omainen, jos käyttäjä on lapsi):
 
 - tekee (build) AAPS-järjestelmän itse ja käy läpi **Tehtävät**, jotta hänellä on kohtuullisen hyvät henkilökohtaiset asetukset ja hän ymmärtää **AAPS**:n toiminnan perusteet siihen mennessä, kun hän ”sulkee loopin”;
 
-- backs up their system by exporting and saving important files (like keystore and settings .json file) somewhere safe, so you can set up again quickly if needed;
+- varmuuskopioi järjestelmänsä viemällä ja tallentamalla tärkeät tiedostot (kuten keystore- ja asetusten .json-tiedoston) turvalliseen paikkaan, jotta järjestelmän voi tarvittaessa ottaa nopeasti uudelleen käyttöön;
 
-- updates to newer master versions as and when they become available; and
+- päivittää uudempiin master-versioihin sitä mukaa kuin niitä julkaistaan; ja
 
-- maintains and monitors the system to ensure it is working properly.
+- ylläpitää ja valvoo järjestelmää varmistaakseen, että se toimii oikein.
 
-## What is the connectivity of the AAPS system?
+## Miten AAPS-järjestelmä on yhteydessä muihin laitteisiin ja palveluihin?
 
-**Figure 3 (below)** shows one example of the **AAPS** system for a user who does not require any followers interacting with the system. Additional open-source software and platforms which are not shown can also be integrated.
+**Kuvassa 3 (alla)** on yksi esimerkki **AAPS**-järjestelmästä käyttäjälle, joka ei tarvitse seuraajia, jotka olisivat vuorovaikutuksessa järjestelmän kanssa. Myös muita avoimen lähdekoodin ohjelmistoja ja alustoja, joita kuvassa ei näytetä, voidaan liittää järjestelmään.
 
 ![21-06-23 AAPS connectivity no followers](../images/AAPS-connectivity-no-followers.png)
 
 
-**Figure 4 (below)** shows the full potential of the **AAPS** system for a user who has followers and needs to monitor and adjust the system remotely (like a child with type 1 diabetes). Additional open-source software and platforms which are not shown can also be integrated.
+**Kuva 4 (alla)** näyttää **AAPS**-järjestelmän kaikki mahdollisuudet käyttäjälle, jolla on seuraajia ja jonka järjestelmää on seurattava ja säädettävä etänä (kuten tyypin 1 diabetesta sairastavalla lapsella). Myös muita avoimen lähdekoodin ohjelmistoja ja alustoja, joita kuvassa ei näytetä, voidaan liittää järjestelmään.
 
 ![21-06-23 AAPS overview with followers](../images/AAPS-overview-with-followers.png)
 
-## How does AAPS get continually developed and improved?
+## Miten AAPS:ää kehitetään ja parannetaan jatkuvasti?
 
-Most **AAPS** users use the fully tested **master** version of AAPS, which has been tested for bugs and problems, before being released to the community. Behind the scenes, the developers try out new improvements, and test these out in “developer” (**dev**) versions of **AAPS** with a user community who are happy to do bug updates at short notice. If the improvements work well, they are then released as a new “master” version of **AAPS**. Any new master release is announced on the Facebook group, so that the mainstream **AAPS** users can read about and update to the new master version.
+Useimmat **AAPS**-käyttäjät käyttävät AAPS:n täysin testattua **master**-versiota, joka on testattu virheiden ja ongelmien varalta ennen sen julkaisemista yhteisölle. Kulisseissa kehittäjät kokeilevat uusia parannuksia ja testaavat niitä **AAPS**:n kehittäjäversioissa (**dev**) yhdessä käyttäjäyhteisön kanssa, joka on valmis päivittämään virheenkorjauksia lyhyelläkin varoitusajalla. Jos parannukset toimivat hyvin, ne julkaistaan uutena **AAPS**:n ”master”-versiona. Jokaisesta uudesta master-julkaisusta ilmoitetaan Facebook-ryhmässä, jotta tavalliset **AAPS**-käyttäjät voivat lukea siitä ja päivittää uuteen master-versioon.
 
-Some experienced and confident **AAPS** users conduct experiments with emerging technologies and with dev versions of the **AAPS** app, which can be interesting for the less adventurous users to read about, without having to do it themselves! People tend to share these experiments on the Facebook group too.
+Jotkut kokeneet ja itsevarmat **AAPS**-käyttäjät tekevät kokeiluja uusilla teknologioilla ja **AAPS**-sovelluksen dev-versioilla. Niistä voi olla kiinnostavaa lukea vähemmän seikkailunhaluisille käyttäjille, joiden ei tarvitse tehdä kokeiluja itse! Näistä kokeiluista kerrotaan yleensä myös Facebook-ryhmässä.
 
-You can read more about some of these experiments and discussion on emerging tech here:
+Voit lukea lisää joistakin näistä kokeiluista ja keskusteluista uusista teknologioista täältä:
 
 Tim Street [https://www.diabettech.com/](https://www.diabettech.com/)
 
 David Burren [https://bionicwookie.com/](https://bionicwookie.com/)
 
-## Who can benefit from AAPS?
+## Kuka voi hyötyä AAPS:stä?
 
-| User Type                                   |
-| ------------------------------------------- |
-| ✔️ type 1 diabetic                          |
-| ✔️ caregiver or parent of a type 1 diabetic |
-| ✔️ blind users type 1 diabetic              |
-| ✔️ *clinicians and healthcare professionals |
+| Käyttäjätyyppi                                 |
+| ---------------------------------------------- |
+| ✔️ tyypin 1 diabeetikko                        |
+| ✔️ tyypin 1 diabeetikon omainen tai vanhempi   |
+| ✔️ sokeat tyypin 1 diabeetikot                 |
+| ✔️ *lääkärit ja terveydenhuollon ammattilaiset |
 
-The above table assumes that the user has access to both a continuous glucose monitor and an insulin pump.
+Yllä olevassa taulukossa oletetaan, että käyttäjällä on sekä jatkuvan glukoosinseurannan laite (CGM) että insuliinipumppu.
 
-*All data from **AAPS** can be made available to healthcare professionals via data sharing platforms, including Nightscout that provides logging and real time monitoring of CGM data, insulin delivery, carbohydrate entries, predictions and settings. Nightscout records include daily and weekly reports which can aid healthcare professionals' discussions with type 1 patients with more accurate data on glycemic control and any behavioral considerations.
+*Kaikki **AAPS**:n tiedot voidaan antaa terveydenhuollon ammattilaisten käyttöön tiedonjakoalustojen kautta. Näihin kuuluu Nightscout, joka tallentaa ja näyttää reaaliaikaisesti CGM-tiedot, insuliinin annostelun, hiilihydraattimerkinnät, ennusteet ja asetukset. Nightscoutin tietoihin kuuluu päivä- ja viikkoraportteja, jotka voivat tukea terveydenhuollon ammattilaisten ja tyypin 1 diabetesta sairastavien potilaiden keskusteluja tarkemmilla tiedoilla glukoositasapainosta ja mahdollisista käyttäytymiseen liittyvistä seikoista.
 
 (accessibility-for-users-aaps-who-are-partially-or-completely-blind)=
 
-### Accessibility for AAPS users who are partially or completely blind
+### Saavutettavuus AAPS-käyttäjille, jotka ovat heikkonäköisiä tai sokeita
 
-#### Day to day AAPS use:
-AAPS can be used by blind people. On Android devices, the operating system has a program called TalkBack. This allows screen orientation via voice output as part of the operating system. By using TalkBack you can operate both your smartphone and AAPS without needing to be able to see.
+#### AAPS:n päivittäinen käyttö:
+Sokeat voivat käyttää AAPS:ää. Android-laitteiden käyttöjärjestelmässä on TalkBack-niminen ohjelma. Sen avulla näyttöä voi käyttää puhepalautteen avulla osana käyttöjärjestelmää. TalkBackin avulla voit käyttää sekä älypuhelintasi että AAPS:ää näkemättä näyttöä.
 
-#### Building the AAPS app:
-As a user you will build the AAPS app in Android Studio. Many people use Microsoft Windows for this purpose, where there is the screen reader analogous to TalkBack. Since Android Studio is a Java application, the “Java Access Bridge” component must be enabled in the Control Panel. Otherwise, the screen reader of the PC will not speak in Android Studio.
+#### AAPS-sovelluksen rakentaminen:
+Käyttäjänä rakennat AAPS-sovelluksen Android Studiossa. Monet käyttävät tähän Microsoft Windowsia, jossa on TalkBackia vastaava näytönlukuohjelma. Koska Android Studio on Java-sovellus, ”Java Access Bridge” -komponentti on otettava käyttöön Ohjauspaneelissa (Control Panel). Muuten tietokoneen näytönlukuohjelma ei puhu Android Studiossa.
 
-How you do this depends on your operating system, two methods are outlined below:
+Tapa riippuu käyttöjärjestelmästäsi. Alla on kuvattu kaksi tapaa:
 
-1) In the Windows Start menu, enter “Control Panel” in the search field, open with Enter. Avautuu ”Kaikki ohjauspaneelin kohteet” (All Control Panel Items).
+1) Kirjoita Windowsin Käynnistä-valikon hakukenttään ”Ohjauspaneeli” (Control Panel) ja avaa se Enter-näppäimellä. Avautuu ”Kaikki ohjauspaneelin kohteet” (All Control Panel Items).
 
 Avaa ”Helppokäyttökeskus” (Ease of Access Centre).
 
@@ -376,9 +376,9 @@ Avaa sitten ”Käytä tietokonetta ilman näyttöä” (Use computer without a 
 
 Valitse kohdassa **Kuule teksti ääneen luettuna** (Hear text read aloud) **Ota Lukija käyttöön** (turn on narrator) ja **Ota äänikuvaus käyttöön** (turn on audio display) ja napsauta sitten **Käytä** (apply).
 
-or:
+tai:
 
-2) Press Windows key and enter “Control Panel” in the search field, open with Enter. Avautuu ”Kaikki ohjauspaneelin kohteet” (All Control Panel Items).
+2) Paina Windows-näppäintä, kirjoita hakukenttään ”Ohjauspaneeli” (Control Panel) ja avaa se Enter-näppäimellä. Avautuu ”Kaikki ohjauspaneelin kohteet” (All Control Panel Items).
 
 Paina E-kirjainta päästäksesi kohtaan ”Helppokäyttökeskus” (Ease of Access Centre) ja avaa se Enter-näppäimellä.
 
@@ -386,8 +386,8 @@ Avaa sitten ”Käytä tietokonetta ilman näyttöä” (Use computer without a 
 
 Sieltä löydät alareunasta valintaruudun ”Enable Java Access Bridge”; valitse se.
 
-Done, just close the window! The screen reader should work now.
+Valmis, sulje vain ikkuna! Näytönlukuohjelman pitäisi nyt toimia.
 
 
 
-Interested in how to get started with setting up AAPS? Take a look at the [preparing](../Getting-Started/PreparingForAaps.md) section.
+Kiinnostaako sinua, miten AAPS:n käyttöönotto aloitetaan? Tutustu [valmistautumista](../Getting-Started/PreparingForAaps.md) käsittelevään osioon.

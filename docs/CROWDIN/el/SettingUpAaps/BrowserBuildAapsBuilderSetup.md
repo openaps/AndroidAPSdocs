@@ -57,9 +57,9 @@ Your repository:<code class="aapsb-repoUrl"></code>
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Ενημέρωση του αντιγράφου σας (υπάρχον αποθετήριο AAPS Builder)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Το secret σας `KEYSTORE_SET` μένει όπως είναι.
+Τα βήματα του build ενημερώνονται για εσάς: σε κάθε build, το αποθετήριό σας τρέχει την έκδοση που κυκλοφορούν οι προγραμματιστές του AAPS στο nightscout/aaps-builder, και τίποτα δεν αλλάζει στο αποθετήριό σας. Αντικαθιστάτε το αρχείο workflow μόνο όταν το ανακοινώνουν οι [Ενημερώσεις και αλλαγές της τεκμηρίωσης](../Maintenance/DocumentationUpdate.md) (για παράδειγμα για μια νέα παραλλαγή build), ή μία φορά αν το αποθετήριό σας δημιουργήθηκε με παλαιότερη έκδοση αυτής της σελίδας ή από το παλιό πρότυπο. Το secret σας `KEYSTORE_SET` μένει όπως είναι.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 

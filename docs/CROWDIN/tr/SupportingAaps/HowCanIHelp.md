@@ -8,13 +8,13 @@ Geliştiriciler; çok yaygın bir ihtiyaca yönelik bir çözüm geliştirmek ve
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Nasıl bağış yapabilirim?
 
-You can support **AAPS** in several ways:
+**AAPS**'i birkaç şekilde destekleyebilirsiniz:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/) adresinden bağış yapın.
+* **Ko-fi:** AAPS'in tıbbi cihaz olarak sertifika alması çalışmasının finansmanına [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone) adresinden yardım edin.
+* **Bitcoin:** şu adrese gönderin: **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## Kod yazabilirim! Nasıl katılırım?
 

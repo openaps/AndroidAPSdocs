@@ -11,62 +11,62 @@
 
 המאפיינים העיקריים של **Omnipod DASH** ('DASH'):
 
-- פודי DASH מזוהים לפי **מכסה מחט כחול** (לפוד EROS הישן יש מכסה מחט שקוף). The pods are otherwise identical in terms of physical dimensions.
+- פודי DASH מזוהים לפי **מכסה מחט כחול** (לפוד EROS הישן יש מכסה מחט שקוף). מלבד זאת, הפודים זהים במידותיהם הפיזיות.
 - DASH אינה דורשת מכשיר קישור/גשר BLE (אין צורך ב־RileyLink, OrangeLink או EmaLink).
-- The DASH's Bluetooth connection is used only when sending a command (e.g a Bolus), and disconnects right after issuing the command.
-- **AAPS** will wait for pod's accessibility to send commands.
-- On pod activation, **AAPS** will find and connect to a new DASH pod.
-- Expected range from phone: 5-10 meters (YMMV).
+- חיבור Bluetooth של DASH משמש רק בעת שליחת פקודה (למשל בולוס), ומתנתק מיד לאחר שליחתה.
+- **AAPS** ימתין עד שהפוד יהיה נגיש כדי לשלוח פקודות.
+- בעת הפעלת פוד, **AAPS** יאתר פוד DASH חדש ויתחבר אליו.
+- טווח צפוי מהטלפון: 5-10 מטרים (YMMV, הטווח עשוי להשתנות).
 
 (omnipod-dash-constraints)=
 
-## Omnipod DASH known AAPS constraints/issues
+## מגבלות/בעיות מוכרות של Omnipod DASH ב־AAPS
 - ההמלצה הכללית היא להפעיל את **AAPS** ב-Android 14 או 16. חברי הקהילה דיווחו על [בעיות](https://github.com/nightscout/AndroidAPS/issues/3471) רבות ב-Android 15. עם זאת, אם אתם משתמשים ב-Android 15, כנראה שתצטרכו להפעיל את **צימוד בלוטות'** (בסעיף **הגדרות מתקדמות** של [הגדרות Dash](#omnipod-dash-advanced-settings)) כדי להפעיל פודים ולהשתמש בהם בהצלחה. למידע נוסף על הגדרות הצימוד ראו [פתרון תקלות כללי](../GettingHelp/GeneralTroubleshooting.md).
 - המעבר לשעון קיץ/חורף ושינויי אזור הזמן אינם מוחלים אוטומטית. לאחר שינוי שעון יש לעדכן את הפוד ידנית: ללחוץ על **רענן** במסך המשאבה DASH, ואז ללחוץ על **הגדרת שעה** (מוצג כאשר אזורי הזמן בפוד ובטלפון שונים) או לבצע **החלפת פרופיל** (ראו [שינוי אזור זמן עבור Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash תומכת בקצב בזאלי במדרגות של 0.05 U/h בלבד. אם תנסו להגדיר קצב בזאלי במדרגות של 0.01 ב**פרופיל AAPS** שלכם, AAPS לא יציג אזהרה, אף שהפוד יעגל את המינון כלפי מעלה למדרגות של 0.05. אם תפתחו את **היסטוריית הפוד** במסך המשאבה DASH, יוצג שם שהוגדר קצב בזאלי של 0.05. משמעות הדבר היא גם שהקצב הבזאלי הנמוך ביותר ש־DASH מאפשרת ב־**AAPS** הוא 0.05U/h.
 - קובץ ההגדרות מכיל את הפוד הפעיל. ייצאו את ההגדרות לאחר כל הפעלת פוד, וקראו את [ייצוא וייבוא הגדרות](#omnipod-dash-export-import) לפני ייבוא הגדרות.
-- בעת הגדרת פרופיל בזאלי חדש, DASH תשהה את מתן האינסולין לפני הגדרת ה**פרופיל** הבזאלי החדש. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. See section [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) for details.
-- If alerts are configured, and the pod is about to expire, the pod will keep beeping until alerts are silenced, see [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for details.
-- There are a number of known issues with Bluetooth which can cause pod activation problems. לבעיות המוכרות ולפתרונותיהן, ראו [פתרון תקלות Bluetooth](../GettingHelp/BluetoothTroubleshooting.md).
+- בעת הגדרת פרופיל בזאלי חדש, DASH תשהה את מתן האינסולין לפני הגדרת ה**פרופיל** הבזאלי החדש. אם יש הפרעה בתקשורת או שגיאה, ההזרקה עלולה להישאר מושהית עד ש-**AAPS** מגדיר שוב את הפרופיל הבזאלי (כל 15 דקות), או עד שמחדשים אותה ידנית. לפרטים ראו את הסעיף [חידוש מתן אינסולין](#omnipod-dash-resuming-insulin-delivery).
+- אם מוגדרות התראות ותוקף הפוד עומד להסתיים, הפוד ימשיך לצפצף עד להשתקת ההתראות. לפרטים ראו [השתקת התראות הפוד](#omnipod-dash-silencing-pod-alerts).
+- יש כמה בעיות מוכרות ב־Bluetooth שעלולות לגרום לבעיות בהפעלת פוד. לבעיות המוכרות ולפתרונותיהן, ראו [פתרון תקלות Bluetooth](../GettingHelp/BluetoothTroubleshooting.md).
 
 (hardware-software-requirements)=
 
 (omnipod-dash-hardware-software-requirements)=
-## Hardware and software requirements
+## דרישות חומרה ותוכנה
 
-- Omnipod DASH is identified by the blue needle cap.
+- Omnipod DASH מזוהה באמצעות מכסה המחט הכחול.
 
-![Omnipod Pod](../images/DASH_images/Omnipod_Pod.png)
+![פוד Omnipod](../images/DASH_images/Omnipod_Pod.png)
 
 - **טלפון Android תואם** עם Bluetooth Low Energy (BLE) (למידע נוסף ראו [טלפונים](../Getting-Started/Phones.md)). בנוסף, המידע הבא יסייע לכם לשקול היבטים חשובים נוספים של הפעלה ושימוש מוצלחים ב־DASH בטלפון תואם:
-    -  The **AAPS** Omnipod Dash driver connects with the DASH Pod using Bluetooth.  
-      **AAPS** will automatically establish a new Bluetooth connection to the Pod every time it needs to send a command (e.g a Bolus), after sending the command the Bluetooth connection is immediately disconnected.
+    -  מנהל ההתקן של Omnipod Dash ב־**AAPS** מתחבר לפוד DASH באמצעות Bluetooth.  
+      **AAPS** ייצור אוטומטית חיבור Bluetooth חדש לפוד בכל פעם שיצטרך לשלוח פקודה (למשל בולוס). לאחר שליחת הפקודה, חיבור Bluetooth מנותק מיד.
        - **הערות:**
-         - The Bluetooth connection can be interrupted/disturbed by other Bluetooth devices linked to the phone that is running **AAPS**, like earbuds etc... Devices like this can cause connection errors or pod activation issues on some models of phones. כדאי לעיין ברשימת [תצורות החומרה שנבדקו](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) כדי למצוא תצורות שידוע שהן עובדות, כאשר בוחרים טלפון לשימוש עם Omnipod DASH.
+         - חיבור Bluetooth עלול להיקטע או להשתבש בגלל מכשירי Bluetooth אחרים המקושרים לטלפון שעליו פועל **AAPS**, כגון אוזניות וכו'... מכשירים כאלה עלולים לגרום לשגיאות חיבור או לבעיות בהפעלת פוד בדגמי טלפון מסוימים. כדאי לעיין ברשימת [תצורות החומרה שנבדקו](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) כדי למצוא תצורות שידוע שהן עובדות, כאשר בוחרים טלפון לשימוש עם Omnipod DASH.
          - יש כמה בעיות מוכרות ב־Bluetooth שעלולות לגרום לבעיות בהפעלת פוד (ראו [פתרון תקלות](#omnipod-dash-troubleshooting) להנחיות לגבי בעיות Bluetooth אחרות), ובפרט בסעיף [בעיות הקשורות ל־Bluetooth](#omnipod-dash-bluetooth-related-issues).
     - הטלפון חייב לפעול עם **Android 12 ומעלה**, ועליו **AAPS** שנבנה והותקן לפי ההוראות ב[**בניית ה-APK**](../SettingUpAaps/BuildingAaps.md). יש להשתמש תמיד בגרסה האחרונה שפורסמה.
-- A supported [**Continuous Glucose Monitor (CGM)**](../Getting-Started/CompatiblesCgms.md)
+- [**מערכת ניטור סוכר רציף (CGM)**](../Getting-Started/CompatiblesCgms.md) נתמכת
 
-The instructions below explain how to activate a new pod session using **AAPS**. מומלץ להמתין עד שתוקף הפוד הנוכחי יהיה קרוב לסיום, מכיוון שתצטרכו להפעיל פוד חדש באמצעות **AAPS**. Once a pod is de-activated it cannot be reused/re-activated, the de-activation is final.
+ההוראות להלן מסבירות כיצד להתחיל שימוש בפוד חדש באמצעות **AAPS**. מומלץ להמתין עד שתוקף הפוד הנוכחי יהיה קרוב לסיום, מכיוון שתצטרכו להפעיל פוד חדש באמצעות **AAPS**. לאחר השבתת פוד לא ניתן להשתמש בו שוב או להפעילו מחדש; ההשבתה סופית.
 
-## Before you begin
+## לפני שמתחילים
 
-Ensure you have read and understand this whole guide, have read and understand the **Before You Begin** section, as well as  **[Omnipod and AAPS Constraints and Issues](#omnipod-dash-constraints)** to avoid running into a known problem.
+ודאו שקראתם והבנתם את המדריך כולו, את הסעיף **לפני שמתחילים** ואת **[המגבלות והבעיות של Omnipod ו־AAPS](#omnipod-dash-constraints)**, כדי להימנע מבעיה מוכרת.
 
-### **SAFETY FIRST** - You **SHOULD NOT** try to connect **AAPS** to a pod for the first time without having access to all of the following:
-1. Extra pods (3 or more spare)
-2. Spare Insulin and MDI equipment
-3. A working Omnipod PDM (In case **AAPS** fails)
-4. Supported Phones are a must! (See [Hardware/Software Requirements](#hardware-software-requirements))
-5. Correct version of AAPS built and installed
+### **בטיחות קודמת לכל** - **אין** לנסות לחבר את **AAPS** לפוד בפעם הראשונה בלי שכל הפריטים הבאים זמינים לכם:
+1. פודים נוספים (3 חלופיים או יותר)
+2. אינסולין נוסף וציוד להזרקות מרובות (MDI)
+3. Omnipod PDM תקין (למקרה ש־**AAPS** ייכשל)
+4. חובה להשתמש בטלפונים נתמכים! (ראו [דרישות חומרה/תוכנה](#hardware-software-requirements))
+5. גרסה מתאימה של AAPS שנבנתה והותקנה
 
-### Your Omnipod Dash PDM will become redundant after the AAPS Dash driver activates your pod.
+### ה־Omnipod Dash PDM שלכם לא יהיה נחוץ לאחר שמנהל ההתקן של Dash ב־AAPS יפעיל את הפוד.
 - לפני השימוש ב־**AAPS**, אתם או המטפלים שלכם נדרשתם לנהל את הפוד באמצעות Omnipod PDM (או, באזורים מסוימים, אפליקציה בטלפון) כדי לשלוח פקודות ל־DASH (למשל בולוס).
 - DASH יכולה לאפשר חיבור של מכשיר Bluetooth אחד בלבד (למשל PDM או טלפון) לניהול ולשליחת פקודות.
-- The device that successfully activates the pod is the only device allowed to communicate with that Pod from that point forward. This means that once you activate a DASH with your Android phone using **AAPS**, **you will no longer be able to use your PDM with that pod!** For the time that Pod is active the **AAPS** Dash driver running on your Android phone is now the new PDM for your pod.
-- **DO NOT Throw away your PDM!** It is recommended to keep it around as a backup and for emergencies, for instance when your phone gets lost or **AAPS** is not working correctly.
+- המכשיר שמפעיל את הפוד בהצלחה הוא המכשיר היחיד שמורשה לתקשר עם אותו פוד מאותו רגע ואילך. כלומר, לאחר שתפעילו DASH בטלפון Android באמצעות **AAPS**, **לא תוכלו עוד להשתמש ב־PDM עם אותו פוד!** כל עוד הפוד פעיל, מנהל ההתקן של Dash ב־**AAPS**, הפועל בטלפון Android שלכם, הוא ה־PDM החדש של הפוד.
+- **אל תזרקו את ה־PDM!** מומלץ לשמור אותו כגיבוי ולמקרי חירום, למשל אם הטלפון אבד או **AAPS** אינו פועל כראוי.
 
-### Your pod **WILL NOT** stop delivering insulin when it is not connected to AAPS.
+### הפוד **לא** יפסיק לתת אינסולין כאשר אינו מחובר ל־AAPS.
 מינוני ברירת המחדל הבזאליים מתוכנתים בפוד בעת הפעלתו, כפי שהם מוגדרים ב[**פרופיל**](../SettingUpAaps/YourAapsProfile.md) הפעיל הנוכחי.  
 כל עוד **AAPS** פועל, הוא ישלח פקודות התאמה של הקצב הבזאלי שיימשכו לכל היותר 120 דקות.  
 כאשר מסיבה כלשהי הפוד אינו מקבל פקודות חדשות (למשל, כי התקשורת אבדה עקב המרחק בין הפוד ➜ לטלפון), הפוד יחזור אוטומטית למינוני ברירת המחדל הבזאליים המוגדרים ב[**פרופיל**](../SettingUpAaps/YourAapsProfile.md) שלכם.
@@ -80,7 +80,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 במקום זאת, ניתן להשיג קצב בזאלי זמני אפס באמצעות הפונקציה "ניתוק המשאבה", או בשילוב של השבתת לולאה/בזאלי זמני או השהיית הלולאה/בזאלי זמני.  
 **הערה:** הקצב הבזאלי הנמוך ביותר ש־DASH מאפשרת ב־**AAPS** הוא 0.05U/h.
 
-## Selecting Dash in AAPS
+## בחירת Dash ב־AAPS
 
 יש **שתי** דרכים לבחור את מנהל ההתקן של Omnipod DASH ב-**AAPS**:
 
@@ -106,7 +106,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
    ![התוסף Omnipod Dash מופעל בהגדרות תצורה > משאבה](../images/v4/Pumps/dash_enabled.png)
 
-### Verification of Omnipod Driver Selection
+### אימות בחירת מנהל ההתקן של Omnipod
 
 כדי לבדוק ש-**Omnipod Dash** נבחרה, יש לפתוח את **ניהול** (סרגל הניווט התחתון של המסך הראשי) ולהקיש על **משאבה**. נפתח מסך המשאבה DASH, כפי שמוצג בסעיף הבא.
 
@@ -150,7 +150,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 - **מועד הסיום הסופי של הפוד:** סוף תקופת החסד של הפוד (8 שעות אחרי **תפוגת הפוד**, כלומר חיי פוד של 80 שעות לכל היותר). הטקסט הופך לצהוב כשתקופת החסד מתחילה (ב**תפוגת הפוד**) ולאדום ב-4 השעות האחרונות לפני הסיום הסופי. במהלך תקופת החסד מוצג גם הזמן שנותר, למשל *(17m remaining)*. בסיום הסופי הפוד מפסיק לתת אינסולין, ויש להחליף אותו.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![תפוגת הפוד בצהוב ומועד הסיום הסופי של הפוד באדום, פחות משעה לפני הסיום הסופי](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **סטטוס הפוד:** מצב הפוד: **אין פוד פעיל**, **התקנה בביצוע**, **פועל**, **מושהה** או, לאחר תקלה בפוד, **ALARM**.
 
@@ -178,7 +178,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 - **התראת PDM:** מוצגת רק לאחר תקלה בפוד. היא מציגה את התקלה כפי שה-Omnipod PDM היה מציג אותה: כותרת (למשל *זוהתה חסימה*, *מכל ריק* או *תוקף הפוד פג*), מה קרה (למשל *מתן האינסולין הופסק. החליפו פוד עכשיו.*) ו*קוד ייחוס:*.
 
-### Buttons
+### לחצנים
 
 הלחצנים בתחתית מסך המשאבה משתנים לפי מצב הפוד. מוצגים רק הלחצנים שרלוונטיים באותו רגע.
 
@@ -189,7 +189,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 - **השתקת התראות:** מפסיק את צפצופי ההתראה של הפוד (למשל תפוגת הפוד או מכל נמוך). מוצג רק כאשר יש לפוד התראה פעילה. ראו [השתקת התראות הפוד](#omnipod-dash-silencing-pod-alerts).
 
 - **חידוש הזרקה:** מחדש את מתן האינסולין בפוד מושהה. מוצג רק כאשר מתן האינסולין מושהה. ראו [חידוש מתן אינסולין](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *אין כפתור **השהיה**. כדי לעצור את הזרקת האינסולין לזמן מה, יש להשתמש ב**ניתוק המשאבה** דרך [סמל הלולאה](#AapsScreens-loop-status) במסך הראשי: ראו [ניתוק המשאבה](#pumps-cannulas-disconnecting).*
 
 - **הגדרת שעה:** מעדכן את הפוד לאזור הזמן של הטלפון, על ידי שליחה חוזרת של **פרופיל** הבזאלי שלכם. מוצג רק כאשר אזור הזמן של הפוד שונה מאזור הזמן של הטלפון.
 
@@ -205,7 +205,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 (omnipod-dash-activate-pod)=
 
-## Activate Pod
+## הפעלת פוד
 
 1. יש לפתוח את מסך המשאבה DASH (**ניהול** > **משאבה**) וללחוץ על **הפעלת פוד**. אשף ההפעלה נפתח.
 
@@ -257,7 +257,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
    ![Activate_Pod_9](../images/DASH_images/Activate_Pod/Activate_Pod_9.jpg)
 
-8. בשלב **הכנסת צינורית**, **AAPS** מגדיר את הלו"ז הבזאלי שלכם והפוד מכניס את הצינורית. זה יכול לקחת זמן מה (לכל היותר 1-2 דקות). **Be patient!**
+8. בשלב **הכנסת צינורית**, **AAPS** מגדיר את הלו"ז הבזאלי שלכם והפוד מכניס את הצינורית. זה יכול לקחת זמן מה (לכל היותר 1-2 דקות). **המתינו בסבלנות!**
 
    ***הערה:** מומלץ לצבוט את העור ליד נקודת הכנסת הצינורית לפני שהצינורית מוכנסת. זה עוזר למחט להיכנס בקלות ומקטין את הסיכוי לחסימות.*
 
@@ -287,7 +287,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 (omnipod-dash-deactivate-pod)=
 
-## Deactivate Pod
+## השבתת פוד
 
 בתנאים רגילים פוד מחזיק שלושה ימים (72 שעות), ועוד תקופת חסד של 8 שעות לאחר אזהרת תפוגת הפוד: 80 שעות בסך הכול.
 
@@ -301,7 +301,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![האישור לפני השבתת הפוד](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. השלב **בתהליך השבתת הפוד** מוצג בזמן ש-**AAPS** משבית את הפוד. הפוד מצפצף כדי לאשר שההשבתה הצליחה.
 
@@ -339,7 +339,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 (omnipod-dash-silencing-pod-alerts)=
 
-## Silencing Pod Alerts
+## השתקת התראות הפוד
 
 סעיף זה מסביר כיצד לעצור את צפצופי הפוד כאשר הפוד מתקרב לסוף חייו. מתי מתחילים הצפצופים האלה תלוי בהגדרות **התראות** (ראו [הגדרות Dash](#omnipod-dash-settings)):
 
@@ -380,7 +380,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 (omnipod-dash-view-pod-history)=
 
-## View Pod History
+## צפייה בהיסטוריית הפוד
 
 סעיף זה מסביר כיצד לצפות בהיסטוריה של הפוד הפעיל ולסנן אותה לפי סוג הפעולה. היסטוריית הפוד מציגה את הפקודות שנשלחו לפוד הפעיל ואת התוצאות שלהן במשך שלושת ימי חייו (72 - 80 שעות).
 
@@ -464,7 +464,7 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 **מספר יחידות:**    מספר היחידות שבו מופעלת התראת המכל הנמוך (5 עד 50 יחידות; ברירת מחדל 20).
 
-### Notifications
+### הודעות התראה
 
 ![Dash_settings_6](../images/DASH_images/Dash_settings/Dash_settings_6.jpg)
 
@@ -498,9 +498,9 @@ Ensure you have read and understand this whole guide, have read and understand t
 
 ![לוח מצב מורחב עם Omnipod DASH: הגיל של משאבה ללא צינורית ושל אינסולין, ללא שורת סוללת המשאבה](../images/v4/Pumps/dash_status_panel.png)
 
-### Level
+### מפלס
 
-**Insulin Level**
+**מפלס האינסולין**
 
 מפלס האינסולין המוצג הוא הכמות שהפוד מדווח. עם זאת, הפוד מדווח את המפלס האמיתי במכל רק כשהוא מתחת ל-50 יחידות. עד אז מוצג *נותרו יותר מ-50 U*. הכמות המדווחת אינה מדויקת: כשהפוד מדווח 'ריק', ברוב המקרים נותרו במכל עוד כמה יחידות אינסולין.
 
@@ -509,7 +509,7 @@ Ensure you have read and understand this whole guide, have read and understand t
   * **נותרו יותר מ-50 U** - הפוד מדווח שיש במכל יותר מ-50 יחידות.
   * **מתחת ל-50 יחידות** - הכמות המדויקת של האינסולין שנותרה במכל, כפי שהפוד מדווח.
 
-Additional note:
+הערה נוספת:
   * **SMS** - בתשובות SMS מוחזר הערך, או 50+U כשיש יותר מ-50 יחידות.
   * **Nightscout** - מעלה ל-Nightscout ערך של 50 כשיש יותר מ-50 יחידות (גרסה 14.07 וישנות יותר). גרסאות חדשות יותר מדווחות ערך של 50+ כשיש יותר מ-50 יחידות.
 
@@ -517,13 +517,13 @@ Additional note:
 
 ## פתרון תקלות
 
-This section covers common known issues and solutions for Omnipod DASH use with AAPS. בתיעוד יש גם סעיף [פתרון תקלות כללי](../GettingHelp/GeneralTroubleshooting.md) שכדאי לעיין בו, מכיוון שהוא עוסק בנושאים הרלוונטיים גם לחלק מבעיות הפוד.
+סעיף זה עוסק בבעיות מוכרות נפוצות ובפתרונות לשימוש ב־Omnipod DASH עם AAPS. בתיעוד יש גם סעיף [פתרון תקלות כללי](../GettingHelp/GeneralTroubleshooting.md) שכדאי לעיין בו, מכיוון שהוא עוסק בנושאים הרלוונטיים גם לחלק מבעיות הפוד.
 
 ---
 
 (omnipod-dash-bluetooth-related-issues)=
 
-## Bluetooth related issues
+## בעיות הקשורות ל־Bluetooth
 
 לבעיות מוכרות בחיבורי Bluetooth, לניתוקים של משאבות/פודים או לבעיות בהפעלה ובחיבור, ראו [פתרון תקלות Bluetooth](../GettingHelp/BluetoothTroubleshooting.md)
 
@@ -531,23 +531,23 @@ This section covers common known issues and solutions for Omnipod DASH use with 
 
 (omnipod-dash-delivery-suspended)=
 
-### Delivery suspended
+### מתן האינסולין מושהה
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - במסך המשאבה DASH אין כפתור **השהיה**. כדי לעצור את הזרקת האינסולין לזמן מה, יש ללחוץ על [סמל הלולאה](#AapsScreens-loop-status) במסך הראשי ולבחור **ניתוק המשאבה** עם משך הזמן הדרוש. **AAPS** מגדיר בפוד **TBR** (בזאלי זמני) בערך אפס, ושומר על ערך ה-**IOB** נכון. ראו [ניתוק המשאבה](#pumps-cannulas-disconnecting).
   - בעת **החלפת פרופיל**, DASH חייבת להשהות את מתן האינסולין לפני הגדרת ה**פרופיל** הבזאלי החדש. אם התקשורת נכשלת בין שתי הפקודות, מתן האינסולין עלול להישאר מושהה. כשזה קורה:
      - לא יהיה מתן אינסולין, כולל בזאלי, SMB, בולוס ידני וכו'.
      - ייתכן שתהיה הודעה על כך שאחת הפקודות אינה מאושרת: זה תלוי במועד התרחשות הכשל.
-     - **AAPS** will try to set the new basal profile every 15 minutes.
-     - **AAPS** will show a notification informing that the delivery is suspended every 15 minutes, if the delivery is still suspended (resume delivery failed).
+     - **AAPS** ינסה להגדיר את הפרופיל הבזאלי החדש בכל 15 דקות.
+     - **AAPS** יציג בכל 15 דקות הודעה שמתן האינסולין מושהה, אם הוא עדיין מושהה (חידוש מתן האינסולין נכשל).
      - הלחצן [**חידוש הזרקה**](#omnipod-dash-resuming-insulin-delivery) מוצג במסך המשאבה DASH אם רוצים לחדש את מתן האינסולין ידנית.
-     - If **AAPS** fails to resume delivery on its own (this happens if the pod is unreachable, sound is muted, etc), the pod will start beeping 4 times every minute for 3 minutes, then repeated every 15 minutes if delivery is still suspended for more than 20 minutes.
+     - אם **AAPS** אינו מצליח לחדש את מתן האינסולין בעצמו (זה קורה אם הפוד אינו זמין, הצליל מושתק וכו'), הפוד יתחיל לצפצף 4 פעמים בכל דקה למשך 3 דקות, ואז יחזור על כך בכל 15 דקות אם מתן האינסולין עדיין מושהה במשך יותר מ־20 דקות.
   - עבור פקודות שלא אושרו, יש ללחוץ על **רענן** במסך המשאבה DASH כדי לאשר או לשלול אותן.
 
-*****NOTE:** When you hear beeps from the pod, do not assume that delivery will continue without checking the phone, delivery might stay suspended, ***so you need to check !******
+*****הערה:** כאשר אתם שומעים צפצופים מהפוד, אל תניחו שמתן האינסולין יימשך בלי לבדוק את הטלפון. מתן האינסולין עלול להישאר מושהה, ***לכן חובה לבדוק!******
 
 (omnipod-dash-resuming-insulin-delivery)=
 
-#### Resuming Insulin Delivery
+#### חידוש מתן אינסולין
 
 כאשר מתן האינסולין מושהה, יש להורות לפוד לחדש את מתן האינסולין. כשהפקודה מעובדת בהצלחה, הפוד נותן שוב אינסולין לפי הקצב הבזאלי לשעה הנוכחית ב**פרופיל** הבזאלי הפעיל שלכם. הפוד מקבל שוב פקודות לבולוס, **TBR** ו-**SMB**.
 
@@ -564,11 +564,11 @@ This section covers common known issues and solutions for Omnipod DASH use with 
 ---
 (omnipod-dash-pod-failures)=
 
-### Pod Failures
+### תקלות בפוד
 
-- Pods fail occasionally due to a variety of issues, including hardware issues with the Pod itself.
-- It is best practice not to raise support / replacement cases with Insulet, since AAPS is not an approved method of using the Pods.
-- A list of fault codes can be [**found here**](https://github.com/openaps/openomni/wiki/Fault-event-codes) to help determine the cause.
+- פודים מתקלקלים מדי פעם עקב מגוון בעיות, לרבות בעיות חומרה בפוד עצמו.
+- מומלץ לא לפתוח פניות תמיכה / החלפה אצל Insulet, מכיוון ש־AAPS אינו דרך מאושרת לשימוש בפודים.
+- ניתן [**למצוא כאן**](https://github.com/openaps/openomni/wiki/Fault-event-codes) רשימת קודי תקלה שתסייע לקבוע את הסיבה.
 
 כשפוד נכשל, הוא מפסיק לתת אינסולין ומצפצף ללא הפסקה. **AAPS** מציג הודעה במסך הראשי עם קוד התקלה ושמה, ועם *קוד ייחוס:*, למשל *תקלת פוד: 020 ALARM_OCCLUDED*. יש ללחוץ על **סגירה** כדי לסגור את ההודעה. זה לא עוצר את צפצופי הפוד.
 
@@ -581,15 +581,15 @@ This section covers common known issues and solutions for Omnipod DASH use with 
 לא ניתן להשתמש שוב בפוד שנכשל. יש לבדוק את רמת הסוכר בדם, ואז [להשבית את הפוד](#omnipod-dash-deactivate-pod) ולהפעיל פוד חדש.
 
 ---
-### Preventing error 49 pod failures
+### מניעת תקלות פוד עם שגיאה 49
 
-This failure is related to an incorrect pod state for a command or an error during an insulin delivery command. This is when the driver and Pod disagree on the actual state. The Pod (out of a built-in safety measure) then reacts with an unrecoverable error code 49 (0x31) ending up with what is know as a “screamer”: the long irritating beep that can only be stopped by punching a hole at the appropriate location at the back of the Pod. The exact origin of a “49 pod failure” often is hard to trace. זה יכול לקרות, למשל, אחרי קריסה של האפליקציה, בזמן שימוש בגרסת פיתוח או אחרי התקנה מחדש.
+תקלה זו קשורה למצב פוד שאינו מתאים לפקודה, או לשגיאה במהלך פקודת מתן אינסולין. This is when the driver and Pod disagree on the actual state. הפוד מגיב אז, כחלק מאמצעי בטיחות מובנה, בקוד שגיאה 49 (0x31) שאינו ניתן לתיקון. התוצאה היא מה שמכונה “screamer”: צפצוף ארוך ומטריד שניתן להפסיק רק באמצעות ניקוב חור במקום המתאים בגב הפוד. לעיתים קרובות קשה לאתר את המקור המדויק של “תקלה 49 בפוד”. זה יכול לקרות, למשל, אחרי קריסה של האפליקציה, בזמן שימוש בגרסת פיתוח או אחרי התקנה מחדש.
 
 ---
 
-### Pump Unreachable Alerts
+### התראות על משאבה לא זמינה
 
-כאשר לא ניתן ליצור תקשורת עם הפוד במשך זמן שהוגדר מראש, תופעל התראת “המשאבה אינה זמינה”. ניתן להגדיר התראות על משאבה לא זמינה בלחיצה על הסמל **הגדרות** (גלגל שיניים) בפינה העליונה של המסך הראשי, ואז בחירה ב-**התראות מקומיות** ➜ **סף למשאבה לא זמינה**. Recommended value is alerting after **120** minutes.
+כאשר לא ניתן ליצור תקשורת עם הפוד במשך זמן שהוגדר מראש, תופעל התראת “המשאבה אינה זמינה”. ניתן להגדיר התראות על משאבה לא זמינה בלחיצה על הסמל **הגדרות** (גלגל שיניים) בפינה העליונה של המסך הראשי, ואז בחירה ב-**התראות מקומיות** ➜ **סף למשאבה לא זמינה**. הערך המומלץ הוא התראה לאחר **120** דקות.
 
 ---
 (omnipod-dash-export-import)=
@@ -605,9 +605,9 @@ This failure is related to an incorrect pod state for a command or an error duri
 אם ההגדרות המיובאות מכילות פוד שכבר אינו פעיל, ראו את הסעיף הבא.
 
 ---
-### Importing settings that contain Pod state from an inactive Pod
+### ייבוא הגדרות המכילות מצב של פוד שאינו פעיל
 
-When importing settings containing data for a Pod that is no longer active, AAPS will try to connect with it, which will obviously fail. במצב זה לא ניתן להפעיל פוד חדש.
+בעת ייבוא הגדרות המכילות נתונים של פוד שכבר אינו פעיל, AAPS ינסה להתחבר אליו, וניסיון זה כמובן ייכשל. במצב זה לא ניתן להפעיל פוד חדש.
 
 כדי להסיר את נתוני הפוד הישן:
 1. במסך המשאבה DASH, יש ללחוץ על **השבתת פוד**. סביר מאוד שההשבתה תיכשל.
@@ -616,77 +616,77 @@ When importing settings containing data for a Pod that is no longer active, AAPS
 
 ### שגיאה גנרית: java.lang.IllegalStateException: Trying to set a Bluetooth Address to ***, but it is already set to ***.
 
-If you receive this error when attempting to Initialize a new pod **AAPS** fails as it still has settings for an old pod stored in configuration.
+אם מתקבלת שגיאה זו בניסיון לאתחל פוד חדש, **AAPS** נכשל משום שהגדרות של פוד ישן עדיין שמורות בתצורה.
 
 ![omnipod_address_in_use](../images/DASH_images/Errors/omnipod_address_in_use.png)
 
-This can happen if you restore from a backup, or a pod deactivation fails.
+זה עלול לקרות אם משחזרים מגיבוי או אם השבתת פוד נכשלת.
 
 כדי לפתור זאת, יש ללחוץ על **ביטול** כדי לצאת מההפעלה. במסך המשאבה DASH, יש ללחוץ על **השלכת הפוד** אם הוא מוצג. אחרת יש ללחוץ על **השבתת פוד**, וכשההשבתה נכשלת, ללחוץ על **השלכת הפוד** (ראו [השלכת פוד](#omnipod-dash-discard-pod)).
 
-You should now be able to Activate a new pod.
+כעת אמורה להיות אפשרות להפעיל פוד חדש.
 
 ---
-### Reinstalling AAPS
+### התקנת AAPS מחדש
 
-בעת הסרת **AAPS**, תאבדו את כל ההגדרות, המשימות ואת נתוני הפוד הנוכחי. **To restore them make sure you have a recent exported settings file available!**
+בעת הסרת **AAPS**, תאבדו את כל ההגדרות, המשימות ואת נתוני הפוד הנוכחי. **כדי לשחזר אותם, ודאו שיש לכם קובץ הגדרות שיוצא לאחרונה!**
 
 כשיש פוד פעיל, יש להשתמש בקובץ ייצוא שנוצר בזמן הפוד הנוכחי (ראו [ייצוא וייבוא הגדרות](#omnipod-dash-export-import)).
 
-1. Export your settings and store a copy in a safe place (e.g Google Drive).
-2. Uninstall **AAPS** and restart your phone.
-3. Install the new version of **AAPS**.
+1. ייצאו את ההגדרות ושמרו עותק במקום בטוח (למשל Google Drive).
+2. הסירו את **AAPS** והפעילו מחדש את הטלפון.
+3. התקינו את הגרסה החדשה של **AAPS**.
 4. ייבאו את ההגדרות.
-5. Verify all preferences (optionally import settings again).
-6. Activate a new pod.
+5. בדקו את כל ההעדפות (ניתן לייבא שוב את ההגדרות).
+6. הפעילו פוד חדש.
 7. לבסוף: ייצאו קובץ הגדרות.
 
 ---
-### Updating AAPS to a newer version
+### עדכון AAPS לגרסה חדשה יותר
 
-ברוב המקרים אין צורך להסיר את האפליקציה. You can do an “in-place” install by starting the installation for the new version. ניתן לעשות זאת גם כאשר יש פוד פעיל.
+ברוב המקרים אין צורך להסיר את האפליקציה. ניתן להתקין “על גבי ההתקנה הקיימת” באמצעות התחלת ההתקנה של הגרסה החדשה. ניתן לעשות זאת גם כאשר יש פוד פעיל.
 
 1. ייצאו את ההגדרות.
-2. Install the new **AAPS** version.
+2. התקינו את גרסת **AAPS** החדשה.
 3. ודאו שההתקנה הצליחה
-4. RESUME the Pod or activate a new pod.
+4. חדשו את פעולת הפוד או הפעילו פוד חדש.
 5. לבסוף: ייצאו קובץ הגדרות.
 
 ---
-### Omnipod driver alerts
+### התראות מנהל ההתקן של Omnipod
 
 מנהל ההתקן של Omnipod Dash מציג מגוון התראות ייחודיות ב**מסך הראשי**. רובן למידע בלבד וניתן לסגור אותן, וחלקן דורשות מהמשתמש פעולה כדי לפתור את הסיבה להתראה.
 
-A summary of the main alerts that you may encounter is listed below:
+להלן סיכום ההתראות העיקריות שבהן אתם עשויים להיתקל:
 
 - *תקלת פוד: XXX NAME*, ואחריה *קוד ייחוס: ...*: הפוד נכשל והפסיק לתת אינסולין. יש להחליף את הפוד. ראו [תקלות בפוד](#omnipod-dash-pod-failures).
 - *אין פוד פעיל*: לא נמצא פוד פעיל. הודעה זו חוזרת שוב ושוב עד שמפעילים פוד חדש. לאחר הפעלת פוד היא נעלמת אוטומטית.
 - *הזרקת האינסולין מופסקת*: הפוד השהה את מתן האינסולין. ראו [חידוש מתן אינסולין](#omnipod-dash-resuming-insulin-delivery).
-- *ייתכן שהגדרת הפרופיל הבזאלי נכשלה. Delivery might be suspended! נא לרענן ידנית את סטטוס הפוד במסך המשאבה ולחדש את מתן האינסולין במידת הצורך.* ייתכן שהגדרת ה**פרופיל** הבזאלי בפוד נכשלה. יש ללחוץ על **רענון** במסך המשאבה DASH, וללחוץ על **חידוש הזרקה** אם הוא מוצג.
+- *ייתכן שהגדרת הפרופיל הבזאלי נכשלה. ייתכן שמתן האינסולין מושהה! נא לרענן ידנית את סטטוס הפוד במסך המשאבה ולחדש את מתן האינסולין במידת הצורך.* ייתכן שהגדרת ה**פרופיל** הבזאלי בפוד נכשלה. יש ללחוץ על **רענון** במסך המשאבה DASH, וללחוץ על **חידוש הזרקה** אם הוא מוצג.
 - *לא ניתן לוודא אם ה-SMB (X U) הצליח. יש לרענן את סטטוס הפוד כדי לאשר או לשלול את הפקודה הזו.* **AAPS** לא הצליח לאשר שה-**SMB** ניתן. יש ללחוץ על **רענן** במסך המשאבה DASH ולבדוק את השדה **בולוס אחרון**.
 - *מצב הזרקת בולוס אינו וודאי. רענן את סטטוס הפוד כדי לוודא זאת.* אותו דבר עבור בולוס רגיל: יש ללחוץ על **רענן** במסך המשאבה DASH.
 - *אזור הזמן בפוד שונה מאזור הזמן בטלפון. ערכי הבזאלי אינם נכונים. החליפו פרופיל כדי לתקן* ראו את ההערה על שעון קיץ/חורף ואזורי זמן ב[מגבלות/בעיות מוכרות של Omnipod DASH ב־AAPS](#omnipod-dash-constraints).
 
 (omnipod-dash-where-to-get-help-for-dash)=
 
-## Where to get help
+## היכן לקבל עזרה
 
-All of the development work for the DASH is done by the community on a **volunteer** basis; please keep this in mind and use the following guidelines before requesting assistance:
+כל עבודת הפיתוח של DASH נעשית בידי הקהילה **בהתנדבות**; זכרו זאת ופעלו לפי ההנחיות הבאות לפני בקשת עזרה:
 
 -  **רמה 0:** קראו את הסעיף הרלוונטי בתיעוד זה כדי להבין כיצד אמור לפעול הדבר שבו אתם מתקשים.
--  **רמה 1:** אם אתם עדיין נתקלים בבעיות שאתם לא מצליחים לפתור באמצעות מסמך זה, עברו לערוץ *#AAPS* ב-**Discord** באמצעות [קישור ההזמנה](https://discord.gg/4fQUWHZ4Mw). There are also numerous Facebook and other groups you can ask in too (see [**Getting Help**](../GettingHelp/WhereCanIGetHelp.md))
--  **רמה 2:** חפשו בדיווחים הקיימים כדי לבדוק אם הבעיה שלכם כבר דווחה ב-[Issues](https://github.com/nightscout/AndroidAPS/issues). אם קיים דיווח, אשרו שגם אצלכם קיימת הבעיה, הגיבו או הוסיפו מידע על הבעיה שלכם. If not, please create a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach [your log files](../GettingHelp/AccessingLogFiles.md).
+-  **רמה 1:** אם אתם עדיין נתקלים בבעיות שאתם לא מצליחים לפתור באמצעות מסמך זה, עברו לערוץ *#AAPS* ב-**Discord** באמצעות [קישור ההזמנה](https://discord.gg/4fQUWHZ4Mw). יש גם קבוצות רבות בפייסבוק ובמקומות אחרים שבהן תוכלו לשאול (ראו [**קבלת עזרה**](../GettingHelp/WhereCanIGetHelp.md))
+-  **רמה 2:** חפשו בדיווחים הקיימים כדי לבדוק אם הבעיה שלכם כבר דווחה ב-[Issues](https://github.com/nightscout/AndroidAPS/issues). אם קיים דיווח, אשרו שגם אצלכם קיימת הבעיה, הגיבו או הוסיפו מידע על הבעיה שלכם. אם לא, פתחו [דיווח תקלה חדש](https://github.com/nightscout/AndroidAPS/issues) וצרפו את [קובצי היומן שלכם](../GettingHelp/AccessingLogFiles.md).
 -  **היו סבלניים - רוב חברי הקהילה שלנו מורכבים ממתנדבים בעלי אופי טוב, ופתרון בעיות דורש לעתים קרובות זמן וסבלנות מצד המשתמשים והמפתחים כאחד.**
 
-When requesting help come prepared with the following information to help those in the community with your specific questions and problems:
-- Android phone make and model
-- Android OS version (e.g 15 or 16)
-  - Did you recently upgrade your Android OS version?
-- The version of **AAPS** you are running
-- Plain english description of the problem you are facing considering some of the following things
-   - Was it working before now?
-   - When did it work or not work?
-   - Did you make any changes to configuration or profile settings?
+כשאתם מבקשים עזרה, הכינו את המידע הבא כדי לסייע לחברי הקהילה לענות על השאלות והבעיות המסוימות שלכם:
+- יצרן ודגם טלפון ה-Android
+- גרסת מערכת ההפעלה Android (למשל 15 או 16)
+  - האם שדרגתם לאחרונה את גרסת מערכת ההפעלה Android?
+- גרסת **AAPS** שבה אתם משתמשים
+- תיאור הבעיה באנגלית פשוטה, תוך התייחסות לחלק מהנקודות הבאות
+   - האם זה עבד קודם?
+   - מתי זה עבד או לא עבד?
+   - האם שיניתם את הגדרות התצורה או הפרופיל?
    - האם צימדתם מכשיר Bluetooth חדש?
    - האם שדרגתם או התקנתם אפליקציה חדשה?
-   - How long was it working before it stopped working?
+   - כמה זמן זה עבד לפני שהפסיק לעבוד?

@@ -17,7 +17,7 @@ Sen sijaan, että muuttaisit useita asioita käsin aina toistuvan tilanteen tull
 - **Profiilin vaihto** — vaihda profiilia ja/tai skaalaa sitä prosentilla (esim. 70 %).
 - **Tilapäinen tavoite** — aseta tilapäinen tavoite (esim. *Aktiivisuus*, *Ateria pian* tai oma arvo).
 - **SMB on/off** — ota SMB (super micro bolus) käyttöön tai pois käytöstä, kun tilanne on aktiivinen.
-- **Loop mode** — change the running mode (e.g. to a more conservative mode).
+- **Käyttötila** — vaihda käyttötilaa, esim. varovaisempaan tilaan.
 - **Careportal-merkintä** — kirjaa tapahtuma (esim. *Liikunta*, *Sairaus*), jotta se näkyy kuvaajassa ja Nightscoutissa.
 
 Tilanteella on myös **kesto** — kiinteä aika (minuutteja/tunteja/päiviä) tai *Toistaiseksi (lopetus käsin)* — ja **lopetustoiminto**, joka suoritetaan, kun tilanne päättyy: joko **ilmoitus**, tai tilanne voi **ketjuttua** toiseen tilanteeseen (esimerkiksi *Sairaspäivä → Liikunta*).
@@ -33,9 +33,9 @@ Avaa **Hallinta → Tilanteet** nähdäksesi, luodaksesi, muokataksesi, ottaakse
 Jokaisessa tilannekortissa näkyy:
 
 - **valintaruutu** tilanteen ottamiseksi käyttöön tai pois käytöstä,
-- an **icon** and **name**,
+- **kuvake** ja **nimi**,
 - yhteenveto — *“N actions, duration”* — ja **→ ketjutettu tilanne**, jos tilanne ketjuttuu toiseen,
-- and three buttons: **▶ activate**, **✏️ edit**, **🗑️ delete**.
+- ja kolme painiketta: **▶ Aktivoi**, **✏️ Muokkaa**, **🗑️ Poista**.
 
 Luo uusi tilanne napauttamalla **+**-painiketta.
 
@@ -43,45 +43,45 @@ Luo uusi tilanne napauttamalla **+**-painiketta.
 
 ## Tilanteen luominen tai muokkaaminen
 
-### Start from a template
+### Aloita pohjasta
 
-**Luo** tilanne napauttamalla Tilanteet-näkymän **+**-painiketta. Ensimmäinen vaihe on **Aloita pohjasta**: valitse valmis tilanne yleiseen tarpeeseen — *Liikunta*, *Sairaspäivä*, *Sairaspäivä — oksentelu*, *Uni*, *Liikunnan jälkeinen yö*, *Ennen ateriaa*, *Alkoholi*, *Ajaminen*, *Kylpeminen*, *Luteaalivaihe*, *Kuuma sää*, *Lääketieteellinen toimenpide* — tai aloita tyhjästä tilanteesta (*Tyhjä*). Each template **pre-fills the recommended actions** and you can adjust everything in the following steps. Esimerkiksi *Uni*-malli kestää 8 tuntia ja asettaa tilapäisen tavoitteen: se valitsee *Mukautettu*-esiasetuksesi, jos sinulla on sellainen, muuten valitset esiasetuksen *Tilapäinen tavoite* -vaiheessa.
+**Luo** tilanne napauttamalla Tilanteet-näkymän **+**-painiketta. Ensimmäinen vaihe on **Aloita pohjasta**: valitse valmis tilanne yleiseen tarpeeseen — *Liikunta*, *Sairaspäivä*, *Sairaspäivä — oksentelu*, *Uni*, *Liikunnan jälkeinen yö*, *Ennen ateriaa*, *Alkoholi*, *Ajaminen*, *Kylpeminen*, *Luteaalivaihe*, *Kuuma sää*, *Lääketieteellinen toimenpide* — tai aloita tyhjästä tilanteesta (*Tyhjä*). Jokainen pohja **täyttää valmiiksi suositellut toiminnot**, ja voit muuttaa kaikkea seuraavissa vaiheissa. Esimerkiksi *Uni*-malli kestää 8 tuntia ja asettaa tilapäisen tavoitteen: se valitsee *Mukautettu*-esiasetuksesi, jos sinulla on sellainen, muuten valitset esiasetuksen *Tilapäinen tavoite* -vaiheessa.
 
 ![”Aloita pohjasta” — valitse lähtökohta](../images/v4/Scenes/templates_picker.png)
 
-After you pick a template, its purpose is explained — *when* and *why* to use it — before you continue:
+Kun olet valinnut pohjan, sen tarkoitus selitetään — *milloin* ja *miksi* sitä käytetään — ennen kuin jatkat:
 
-![A template's explanation](../images/v4/Scenes/template_explanation.png)
+![Pohjan selitys](../images/v4/Scenes/template_explanation.png)
 
-### Step through the actions
+### Käy toiminnot läpi vaihe vaiheelta
 
-The rest of the editor is a short **step-by-step** wizard. Jokainen vaihe on yksi toimintotyyppi, jossa on *”Sisällytä … tilanteeseen”* -kytkin — kytke se päälle vain niille toiminnoille, jotka haluat tämän tilanteen tekevän, ja jätä muut pois päältä.
+Editorin loppuosa on lyhyt **vaiheittainen** ohjattu toiminto. Jokainen vaihe on yksi toimintotyyppi, jossa on *”Sisällytä … tilanteeseen”* -kytkin — kytke se päälle vain niille toiminnoille, jotka haluat tämän tilanteen tekevän, ja jätä muut pois päältä.
 
 ![Tilanne-editori — Profiilin vaihto -vaihe](../images/v4/Scenes/scene_editor.png)
 
-Käy vaiheet läpi **Seuraava**/**Takaisin**-painikkeilla: *Profiilin vaihto*, *Tilapäinen tavoite*, *SMB*, *Käyttötila*, *Careportal-merkintä*, sitten **kesto**, **lopetustoiminto** (ilmoitus tai ketjutus toiseen tilanteeseen) ja lopuksi tilanteen **nimi ja kuvake**. Save when you are done. (Kun haluat **muokata** olemassa olevaa tilannetta, napauta sen **✏️**-painiketta — pääset suoraan näihin vaiheisiin.)
+Käy vaiheet läpi **Seuraava**/**Takaisin**-painikkeilla: *Profiilin vaihto*, *Tilapäinen tavoite*, *SMB*, *Käyttötila*, *Careportal-merkintä*, sitten **kesto**, **lopetustoiminto** (ilmoitus tai ketjutus toiseen tilanteeseen) ja lopuksi tilanteen **nimi ja kuvake**. Tallenna, kun olet valmis. (Kun haluat **muokata** olemassa olevaa tilannetta, napauta sen **✏️**-painiketta — pääset suoraan näihin vaiheisiin.)
 
-Each step starts with a short explanation of what the action does. Vaiheet näyttävät tältä, tässä *Liikunta*-mallilla:
+Jokainen vaihe alkaa lyhyellä selityksellä siitä, mitä toiminto tekee. Vaiheet näyttävät tältä, tässä *Liikunta*-mallilla:
 
 **Tilapäinen tavoite** — valitse yksi tilapäisten tavoitteiden esiasetuksistasi:
 
-![The Temporary target step](../images/v4/Scenes/scene_editor_step3.png)
+![Tilapäinen tavoite -vaihe](../images/v4/Scenes/scene_editor_step3.png)
 
 **SMB** — ota SMB käyttöön tai pois käytöstä, kun tilanne on aktiivinen:
 
-![The SMB step](../images/v4/Scenes/scene_editor_step4.png)
+![SMB-vaihe](../images/v4/Scenes/scene_editor_step4.png)
 
 **Käyttötila** — vaihda halutessasi loopin käyttötilaa:
 
-![The Running mode step](../images/v4/Scenes/scene_editor_step5.png)
+![Käyttötila-vaihe](../images/v4/Scenes/scene_editor_step5.png)
 
-**Careportal** — the event type and note to log:
+**Careportal** — kirjattava tapahtumatyyppi ja huomautus:
 
-![The Careportal step](../images/v4/Scenes/scene_editor_step6.png)
+![Careportal-vaihe](../images/v4/Scenes/scene_editor_step6.png)
 
 **Kesto** — kuinka kauan tilanne pysyy aktiivisena; 0 tarkoittaa, kunnes lopetat sen itse:
 
-![The Duration step](../images/v4/Scenes/scene_editor_step7.png)
+![Kesto-vaihe](../images/v4/Scenes/scene_editor_step7.png)
 
 **Jatkotilanne** — halutessasi tilanne, joka alkaa, kun tämä päättyy:
 
@@ -89,7 +89,7 @@ Each step starts with a short explanation of what the action does. Vaiheet näyt
 
 **Tilanne** — nimi ja kuvake. Tallenna painamalla **Valmis**:
 
-![The name and icon step](../images/v4/Scenes/scene_editor_step9.png)
+![Nimen ja kuvakkeen vaihe](../images/v4/Scenes/scene_editor_step9.png)
 
 ---
 
@@ -107,7 +107,7 @@ Ennen kuin mitään otetaan käyttöön, saat **vahvistuksen**, jossa luetellaan
 
 Jos tilanne ketjuttuu toiseen, vahvistuksen lopussa on **→** ja jatkotilanteen nimi samalla tavalla kuin Tilanteet-luettelossa.
 
-Kun käynnistät tilanteen alanavigoinnin **Tilanteet**-kohdasta, vahvistus on yksinkertaisempi valintaikkuna, jossa on sama toimintoluettelo. Press **OK** to activate:
+Kun käynnistät tilanteen alanavigoinnin **Tilanteet**-kohdasta, vahvistus on yksinkertaisempi valintaikkuna, jossa on sama toimintoluettelo. Ota käyttöön painamalla **OK**:
 
 ![Tilanteen vahvistus alanavigoinnista käynnistettäessä](../images/v4/Scenes/scene_confirmation_from_sheet.png)
 
@@ -151,18 +151,18 @@ Automaatio voi myös **reagoida** tilanteeseen: laukaisinluettelossa on **Tilann
 
 **Parhaillaan aktiivinen tilanne synkronoidaan** kaikkiin yhdistettyihin laitteisiisi — käynnistä se yhdessä puhelimessa, niin muutkin näyttävät sen.
 
-Yhdistetty **client**-laite (**AAPSClient**) voi myös käynnistää tai lopettaa tilanteen: pyyntö lähetetään **master**-laitteelle, joka laatii vahvistuksen ja ottaa tilanteen käyttöön omassa tilassaan. See [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for how that works.
+Yhdistetty **client**-laite (**AAPSClient**) voi myös käynnistää tai lopettaa tilanteen: pyyntö lähetetään **master**-laitteelle, joka laatii vahvistuksen ja ottaa tilanteen käyttöön omassa tilassaan. Katso, miten se toimii: [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
-### From a Wear OS watch
+### Wear OS -kellosta
 
 Tilanteet ovat käytettävissä **Wear OS -kellossa** **Tilanne-ruutuna**. Pyyhkäise kellon ruutukarusellissa **Tilanne**-ruutuun (lisää se ensin karusellin ruutuluettelosta, jos sitä ei vielä ole) ja napauta tilannetta, jonka haluat käynnistää:
 
 ![Tilanne-ruutu Wear OS -kellossa](../images/v4/Scenes/scene_watch_tile.png)
 
-The tile has four slots. Oletuksena jokainen paikka täyttyy **automaattisesti** seuraavalla käytössä olevalla tilanteellasi siinä järjestyksessä, jossa ne ovat puhelimessa. Jos haluat valita itse, **paina ruutua pitkään** ja avaa sen asetukset: jokaiselle neljälle paikalle voit pitää **Automaattinen**-valinnan, kiinnittää **tietyn tilanteen** tai valita **Ei mitään**, jolloin paikka jää tyhjäksi. Paikka, johon on kiinnitetty sittemmin poistettu tai käytöstä poistettu tilanne, näyttää **Ei saatavilla** — valitse sille toinen tilanne.
+Ruudussa on neljä paikkaa. Oletuksena jokainen paikka täyttyy **automaattisesti** seuraavalla käytössä olevalla tilanteellasi siinä järjestyksessä, jossa ne ovat puhelimessa. Jos haluat valita itse, **paina ruutua pitkään** ja avaa sen asetukset: jokaiselle neljälle paikalle voit pitää **Automaattinen**-valinnan, kiinnittää **tietyn tilanteen** tai valita **Ei mitään**, jolloin paikka jää tyhjäksi. Paikka, johon on kiinnitetty sittemmin poistettu tai käytöstä poistettu tilanne, näyttää **Ei saatavilla** — valitse sille toinen tilanne.
 
-The watch then shows a confirmation — tap **✓** to activate, or swipe back to cancel:
+Kello näyttää sitten vahvistuksen — ota käyttöön napauttamalla **✓** tai peru pyyhkäisemällä takaisin:
 
 ![Tilanteen vahvistaminen kellossa](../images/v4/Scenes/scene_watch_confirm.png)
 
@@ -170,7 +170,7 @@ Aivan kuten client-laitteessa, **master laatii vahvistuksen ja suorittaa tilante
 
 Kun tilanne on käynnissä — tai sen **Tilanne päättyi** -ilmoituspalkki näkyy vielä puhelimessa — ruudussa näkyy **Lopeta**-painike, jonka alla on tilanteen nimi. Napauta sitä lopettaaksesi aktiivisen tilanteen tai poistaaksesi jäljelle jääneen ilmoituspalkin suoraan ranteestasi.
 
-Jos käynnissä oleva tilanne ketjuttuu toiseen, ruudussa näkyy myös **Ohita**-painike, jonka alla on jatkotilanteen nimi. These are the same two choices as on the phone:
+Jos käynnissä oleva tilanne ketjuttuu toiseen, ruudussa näkyy myös **Ohita**-painike, jonka alla on jatkotilanteen nimi. Nämä ovat samat kaksi vaihtoehtoa kuin puhelimessa:
 
 - **Lopeta** — aktiivinen tilanne päättyy. Vahvistus kertoo, että jatkotilanne ei ala.
 - **Ohita** — aktiivinen tilanne päättyy ja jatkotilanne alkaa heti. Vahvistuksessa mainitaan molemmat tilanteet.

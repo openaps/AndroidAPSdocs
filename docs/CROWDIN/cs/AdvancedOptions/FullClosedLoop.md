@@ -31,7 +31,7 @@ Existuje mnoho publikovaných studií o dobrých výsledcích, kterých **FCL** 
 **FCL** není pro každého:
 
 - Někteří uživatelé **FCL** dosahují TIR (70–180) kolem 90 % a HbA1c pod 6 %, jiní uživatelé však dávají přednost těsnější kontrole. Zejména minimalizace hodnot nad 140 mg/dl při stravě s rychlými sacharidy pravděpodobně vyžaduje předstihový bolus.
-- Ladění **AAPS** může být náročné. It is not for those users who feel overwhelmed by AAPS.  Budete muset věnovat několik týdnů úpravám a jemnému ladění své **FCL**. Investovaný čas může přinést lepší výsledky a lepší kontrolu **glykémie**.
+- Ladění **AAPS** může být náročné. Není to vhodné pro uživatele, kteří mají pocit, že je AAPS zahlcuje.  Budete muset věnovat několik týdnů úpravám a jemnému ladění své **FCL**. Investovaný čas může přinést lepší výsledky a lepší kontrolu **glykémie**.
 - Zvládání jídel může být snazší, ale sport může být ve **FCL** stále náročný. Většina z nás ráda omezuje sportovní svačinky ve snaze kontrolovat tělesnou hmotnost.
 - Nasadit **FCL** u dětí je stále obtížné (viz níže).
 
@@ -72,7 +72,7 @@ Hodnoty **glykémie** a stabilní připojení Bluetooth jsou nutné, aby **AAPS*
 
 - **výkon vašeho CGM**. Váš CGM by neměl dávat skákající hodnoty **glykémie**, které by si **FCL** mohla chybně vyložit jako známku začínajícího jídla. Podobně mohou skákající hodnoty způsobit i kalibrace **CGM**.
 - jak a kde probíhá vyhlazování dat **CGM** a co to může znamenat pro vaše ladění. Zejména jak je definována delta a že ji AAPS rozpozná jako známku začínajícího jídla.
-- Bluetooth stability for the pump and CGM;
+- Stabilní Bluetooth pro pumpu a CGM;
 - zamezení (nebo alespoň včasné rozpoznání) okluze pumpy;
 - tok dat, aplikace použité ve vašem telefonu a rozdíly mezi dny nošení senzoru;
 - udržování všech komponent **AAPS** dobře nabitých a náhradních dílů po ruce; a
@@ -114,8 +114,8 @@ Neobvyklá nebo nepravidelná míra pohybové aktivity představuje pro **FCL** 
 
 **FCL** může u dětí přinášet další obtíže, mezi které patří:
 
-- Lyumjev or Fiasp may not be available or well tolerated.
-- Hourly basal rate may be very low, providing a poor basis for big **SMBs**.
+- Lyumjev nebo Fiasp nemusí být dostupné nebo dobře snášené.
+- Hodinová bazální dávka může být velmi nízká, což je špatný základ pro velké **SMB**.
 - Strava může být bohatá na sladké složky. Kvůli typicky malému objemu krve v malém těle je silný sklon k velmi vysokým špičkám **glykémie**.
 - Růstové hormony a výrazné změny citlivosti na inzulín ztěžují udržet **FCL** přesně vyladěnou.
 

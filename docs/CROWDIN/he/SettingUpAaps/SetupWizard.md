@@ -5,11 +5,11 @@
 :depth: 2
 ```
 
-בהפעלה הראשונה של **AAPS**, "**אשף ההתקנה**" מנחה אתכם כדי להגדיר במהירות ובבת אחת את כל ההגדרות הבסיסיות של האפליקציה. **אשף ההתקנה** מנחה אתכם כדי שלא תשכחו דבר חשוב. For example, the **permission settings** are fundamental for setting up **AAPS** correctly.
+בהפעלה הראשונה של **AAPS**, "**אשף ההתקנה**" מנחה אתכם כדי להגדיר במהירות ובבת אחת את כל ההגדרות הבסיסיות של האפליקציה. **אשף ההתקנה** מנחה אתכם כדי שלא תשכחו דבר חשוב. למשל, **הגדרות ההרשאות** חיוניות להגדרה נכונה של **AAPS**.
 
-עם זאת, אין חובה להשלים את כל ההגדרות בהפעלה הראשונה של **אשף ההתקנה**, וניתן לצאת בקלות מהאשף ולחזור אליו בהמשך. אחרי **אשף ההתקנה** יש שלוש דרכים לשפר או לשנות את התצורה. These will be explained in the next section. So, it's okay if you skip some points in the Setup Wizard, you can easily configure them later.
+עם זאת, אין חובה להשלים את כל ההגדרות בהפעלה הראשונה של **אשף ההתקנה**, וניתן לצאת בקלות מהאשף ולחזור אליו בהמשך. אחרי **אשף ההתקנה** יש שלוש דרכים לשפר או לשנות את התצורה. הן יוסברו בסעיף הבא. לכן אין בעיה לדלג על חלק מהשלבים באשף ההגדרה; ניתן להגדיר אותם בקלות בהמשך.
 
-במהלך השימוש ב**אשף ההתקנה** ומיד לאחריו, ייתכן שלא תבחינו בשינויים משמעותיים ב־**AAPS**. To enable your **AAPS** loop, you have to follow the **Objectives** to enable feature after feature. תתחילו את **משימה 1** בסיום אשף ההתקנה. You are the master of **AAPS**, not the other way around.
+במהלך השימוש ב**אשף ההתקנה** ומיד לאחריו, ייתכן שלא תבחינו בשינויים משמעותיים ב־**AAPS**. כדי להפעיל את הלולאה של **AAPS**, עליכם להשלים את ה**משימות** כדי להפעיל תכונה אחר תכונה. תתחילו את **משימה 1** בסיום אשף ההתקנה. אתם שולטים ב־**AAPS**, ולא להפך.
 
 ```{admonition} Preview Objectives
 :class: note
@@ -17,15 +17,15 @@
 
 ```
 
-From previous experience, we are aware that new starters often put themselves under pressure to setup **AAPS** as fast as possible, which can lead to frustration as it is a big learning curve.
+מניסיון קודם, אנו יודעים שמתחילים נוטים להפעיל על עצמם לחץ להגדיר את **AAPS** מהר ככל האפשר, והדבר עלול לגרום לתסכול בשל תהליך הלמידה המשמעותי.
 
-So, please take your time in configuring your loop, the benefits of a well-running **AAPS** loop are huge.
+לכן הקדישו את הזמן הדרוש להגדרת הלולאה שלכם. היתרונות של לולאת **AAPS** שפועלת היטב עצומים.
 
 ```{admonition} Ask for Help
 :class: note
-If there is an error in the documentation or you have a better idea for how something can be explained, you can ask for help from the community as explained at [Connect with other users](../GettingHelp/WhereCanIGetHelp.md).
+אם יש שגיאה בתיעוד או שיש לכם רעיון טוב יותר להסבר, ניתן לבקש עזרה מהקהילה כמתואר ב-[יצירת קשר עם משתמשים אחרים](../GettingHelp/WhereCanIGetHelp.md).
 ```
-## Welcome message
+## הודעת פתיחה
 
 כאשר אשף ההתקנה נפתח, הוא מציג הודעת פתיחה קצרה, ומיד מופיע בתחתית המסך החלון "**נדרשות הרשאות**" (ראו בסעיף הבא).
 
@@ -33,46 +33,46 @@ If there is an error in the documentation or you have a better idea for how some
 
 ![Welcome](../images/setup-wizard/Wizard-Welcome.png)
 
-## Required permissions
+## הרשאות נדרשות
 
 **AAPS** צריך כמה הרשאות כדי לפעול כראוי. האשף מרכז אותן בחלון אחד, "**נדרשות הרשאות**", ולכל אחת יש לחצן "**מתן הרשאה**" משלה. יש לתת אותן אחת אחרי השנייה — הסמל ליד כל פריט הופך לסימן וי כשהפעולה הושלמה.
 
-![Permissions](../images/setup-wizard/Wizard-Permissions.png)
+![הרשאות](../images/setup-wizard/Wizard-Permissions.png)
 
 ### אופטימיזציית סוללה
 
-Battery consumption on smartphones is a consideration, as the performance of batteries is still quite limited. לכן מערכת ההפעלה Android בטלפון החכם מגבילה את האפשרות של אפליקציות לפעול ולצרוך זמן מעבד, וכך גם חשמל מהסוללה.
+צריכת הסוללה בטלפונים חכמים היא שיקול, מכיוון שביצועי הסוללות עדיין מוגבלים למדי. לכן מערכת ההפעלה Android בטלפון החכם מגבילה את האפשרות של אפליקציות לפעול ולצרוך זמן מעבד, וכך גם חשמל מהסוללה.
 
-However, **AAPS** needs to run regularly, _e.g._ to receive the glucose readings every few minutes and then apply the algorithm to decide how to deal with your glucose levels, based on your specifications. לכן יש להחריג אותו מאופטימיזציית הסוללה.
+עם זאת, **AAPS** צריך לפעול בקביעות, _למשל_ כדי לקבל קריאות גלוקוז מדי כמה דקות, ואז להפעיל את האלגוריתם כדי להחליט כיצד לטפל ברמות הגלוקוז שלכם לפי ההגדרות שלכם. לכן יש להחריג אותו מאופטימיזציית הסוללה.
 
 יש ללחוץ על "**מתן הרשאה**" ליד "**אופטימיזציית סוללה**", ואז לבחור "**Allow**" (אישור) בחלון "Let app always run in background?" (לאפשר לאפליקציה לפעול תמיד ברקע?):
 
-![Allow Background](../images/setup-wizard/Wizard-Permissions-Battery.png)
+![מתן הרשאה לפעילות ברקע](../images/setup-wizard/Wizard-Permissions-Battery.png)
 
 (SetupWizard-StoragePermission)=
 
-### AAPS Directory
+### תיקיית AAPS
 
-**AAPS** צריך לשמור את ההגדרות ואת נתוני היומן שלו בזיכרון הקבוע של הטלפון. Permanent storage means that it will be available even after rebooting your smartphone. Other information is just lost, as it is not saved to permanent storage.
+**AAPS** צריך לשמור את ההגדרות ואת נתוני היומן שלו בזיכרון הקבוע של הטלפון. אחסון קבוע פירושו שהמידע יהיה זמין גם לאחר הפעלה מחדש של הטלפון החכם. מידע אחר פשוט אובד, מכיוון שאינו נשמר באחסון קבוע.
 
 יש ללחוץ על "**מתן הרשאה**" ליד "**תיקיית AAPS**". כך נפתחת מערכת הקבצים של הטלפון, וניתן לבחור היכן **AAPS** ישמור את המידע שלו.
 
 ```{tip}
-Choosing the default AAPS directory is recommended.</br>
-Do **not** select a subdirectory of AAPS.
+מומלץ לבחור בתיקיית AAPS המוגדרת כברירת מחדל.</br>
+**אל** תבחרו תיקיית משנה של AAPS.
 ```
 
-The default directory is **AAPS**, but you can use any dedicated directory of your liking. אם צריך, יש ליצור את התיקייה, להיכנס אליה ולבחור "**USE THIS FOLDER**" (שימוש בתיקייה זו):
+תיקיית ברירת המחדל היא **AAPS**, אך ניתן להשתמש בכל תיקייה ייעודית שתרצו. אם צריך, יש ליצור את התיקייה, להיכנס אליה ולבחור "**USE THIS FOLDER**" (שימוש בתיקייה זו):
 
-![Select folder](../images/setup-wizard/Wizard-Permissions-Directory.png)
+![בחירת תיקייה](../images/setup-wizard/Wizard-Permissions-Directory.png)
 
 יש לאשר עם "**ALLOW**" (אישור) שברצונכם לתת ל-**AAPS** גישה לתיקייה שנבחרה:
 
 ![מתן גישה לתיקייה](../images/setup-wizard/Wizard-Permissions-Directory-Allow.png)
 
-### Notifications
+### הודעות התראה
 
-Android requires special permission for apps if they want to send you notifications.
+Android דורש הרשאה מיוחדת מאפליקציות המבקשות לשלוח לכם התראות.
 
 טוב לכבות הודעות, _למשל_ מאפליקציות של רשתות חברתיות, אבל חובה לאפשר ל-**AAPS** לשלוח לכם הודעות.
 
@@ -98,9 +98,9 @@ Android requires special permission for apps if they want to send you notificati
 
 בגרסאות חדשות של Android נוספה אופטימיזציית סוללה גם לאפליקציית המערכת Bluetooth.
 
-בנוסף להשבתת אופטימיזציית הסוללה עבור **AAPS**, סביר שיהיה צורך להשבית אותה גם עבור אפליקציית המערכת Bluetooth. Failure to do this may lead to pump connection dropouts and issues.
+בנוסף להשבתת אופטימיזציית הסוללה עבור **AAPS**, סביר שיהיה צורך להשבית אותה גם עבור אפליקציית המערכת Bluetooth. אי־ביצוע פעולה זו עלול לגרום לניתוקים ולבעיות בחיבור המשאבה.
 
-***NOTE: The xDrip documentation covers how to do this here: [xDrip documentation](https://navid200.github.io/xDrip/docs/BluetoothBatteryOpt.html)***
+***הערה: תיעוד xDrip מסביר כיצד לעשות זאת כאן: [תיעוד xDrip](https://navid200.github.io/xDrip/docs/BluetoothBatteryOpt.html)***
 
 יש לבצע את השלבים הבאים ב-Android 16; בגרסאות אחרות המסכים יהיו מעט שונים מצילומי המסך:
 
@@ -108,7 +108,7 @@ Android requires special permission for apps if they want to send you notificati
 
    ![settings_apps](../images/setup-wizard/settings_apps.png)
 
-2. יוצגו הגדרות האפליקציות, אבל יש להרחיב את הרשימה כדי לראות את כל האפליקציות. לחצו על **See all apps** (הצגת כל האפליקציות) כדי להרחיב.
+2. יוצגו הגדרות האפליקציות, אבל יש להרחיב את הרשימה כדי לראות את כל האפליקציות. לחצו על **הצגת כל האפליקציות** כדי להרחיב.
 
    ![settings_apps](../images/setup-wizard/apps_not_expanded.png)
 
@@ -118,7 +118,7 @@ Android requires special permission for apps if they want to send you notificati
 
 4. חפשו את האפליקציה `Bluetooth` ולחצו על `Bluetooth` ו/או `Legacy Bluetooth`. אם שתיהן קיימות, יש לבצע את התהליך עבור שתיהן.
 
-   ***NOTE: It's safe to ignore the `Bluetooth MIDI Service` this is not used by AAPS***
+   ***הערה: ניתן להתעלם בבטחה מ־`Bluetooth MIDI Service`, הוא אינו משמש את AAPS***
 
    ![settings_apps_1](../images/setup-wizard/apps_search_blue_13-14.png)    ![settings_apps_2](../images/setup-wizard/apps_search_blue_12.png)    ![settings_apps_3](../images/setup-wizard/apps_search_blue_15.png)
 
@@ -126,19 +126,19 @@ Android requires special permission for apps if they want to send you notificati
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
-5. On Android 12+ select the `Unrestricted` option, on Android 15+ you need to expand the `Allow background usage` setting, click on the section highlighted in red to do this then follow step 6 to complete.
+5. ב־Android 12+ בחרו באפשרות `ללא הגבלה`. ב־Android 15+ יש להרחיב את ההגדרה `הרשאה לשימוש ברקע`: לחצו על הסעיף המודגש באדום כדי לעשות זאת, ואז בצעו את שלב 6 להשלמה.
 
    ![bluetooth_settings_apps_12](../images/setup-wizard/app_bluetooth_unrestricted_12-14.png)    ![bluetooth_settings_apps_15](../images/setup-wizard/app_bluetooth_allow_background.png)
 
-6. On Android 16 Select `Unrestricted`
+6. ב־Android 16 בחרו `ללא הגבלה`
 
    ![settings_apps](../images/setup-wizard/app_bluetooth_allow_background_unrestrict.png)
 
-## License agreement
+## הסכם רישיון
 
-In the end user license agreement there is important information about the legal aspects of using **AAPS**. Please read it carefully.
+בהסכם הרישיון למשתמש הקצה יש מידע חשוב על ההיבטים המשפטיים של השימוש ב־**AAPS**. קראו אותו בעיון.
 
-If you don't understand, or can't agree to the end user license agreement please don't use **AAPS** at all!
+אם אינכם מבינים את הסכם הרישיון למשתמש הקצה, או שאינכם יכולים להסכים לו, אל תשתמשו ב־**AAPS** כלל!
 
 אם אתם מבינים ומסכימים, יש ללחוץ על הלחצן "**אני מבין/ה ומסכים/ה**" ולהמשיך לפי אשף ההתקנה:
 
@@ -164,7 +164,7 @@ If you don't understand, or can't agree to the end user license agreement please
 
 יש להזין את אותה הסיסמה בשני השדות וללחוץ על "**אישור**":
 
-![Password](../images/setup-wizard/Wizard-Password.png)
+![סיסמה](../images/setup-wizard/Wizard-Password.png)
 
 יש לחזור אחורה עם החץ בפינה העליונה של המסך. עכשיו האשף מציג "**הסיסמה הוגדרה!**":
 
@@ -172,7 +172,7 @@ If you don't understand, or can't agree to the end user license agreement please
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**אסור לאבד את הסיסמה הראשית**. כדאי לרשום אותה, _למשל_ ב-Google Drive. זה מקום טוב, כי Google מגבה אותו עבורכם. Your smartphone or PC can crash and you may have no actual copy. If you forget your Master Password, it can be difficult to recover your profile configuration and progress through the **Objectives** at a later date. See [How to reset the master password?](#FAQ-reset-master-password)
+**אסור לאבד את הסיסמה הראשית**. כדאי לרשום אותה, _למשל_ ב-Google Drive. זה מקום טוב, כי Google מגבה אותו עבורכם. הטלפון החכם או המחשב שלכם עלולים לקרוס, וייתכן שלא יהיה לכם עותק זמין. אם תשכחו את הסיסמה הראשית, ייתכן שיהיה קשה לשחזר בהמשך את תצורת הפרופיל ואת ההתקדמות ב-**משימות**. ראו [איך לאפס את הסיסמה הראשית?](#FAQ-reset-master-password)
 ```
 
 בסיום, יש ללחוץ על "**הבא**" כדי לעבור למסך הבא.
@@ -182,12 +182,12 @@ If you don't understand, or can't agree to the end user license agreement please
 
 המסך הזה מוצג רק כאשר **AAPS** מוצא בתיקיית **AAPS** הגדרות שיוצאו קודם ("נמצאו הגדרות שמורות"), למשל כאשר מתקינים מחדש את האפליקציה או עוברים לטלפון חדש.
 
-- כדי לשחזר את התצורה הקודמת, יש ללחוץ על "**ייבוא הגדרות**" — ראו [ייצוא וייבוא הגדרות](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- כדי לשחזר את התצורה הקודמת, יש ללחוץ על "**ייבוא הגדרות**" — ראו [ייצוא וייבוא הגדרות](../Maintenance/ExportImportSettings.md). אחרי ייבוא מוצלח, אשף ההתקנה נסגר: ההגדרות המיובאות מחליפות את השלבים שנותרו.
 - כדי להתחיל עם תצורה חדשה, יש ללחוץ על "**הבא**" ולהמשיך באשף.
 
 ![ייבוא הגדרות](../images/setup-wizard/Wizard-ImportSettings.png)
 
-## Units (mg/dL <-> mmol/L)
+## יחידות (mg/dL <-> mmol/L)
 
 יש לבחור אם ערכי הסוכר שלכם הם ב-mg/dL או ב-mmol/L, ואז ללחוץ על הלחצן "**הבא**":
 
@@ -197,11 +197,11 @@ If you don't understand, or can't agree to the end user license agreement please
 
 כאן מגדירים את "**סימון נמוך**" ואת "**סימון גבוה**" לתצוגת ערכי הסוכר מהחיישן. ערכי סוכר שבין שני הסימונים האלה מוצגים כ"בטווח". אפשר להשאיר בינתיים את ערכי ברירת המחדל (72 ו-180 mg/dL) ולשנות אותם מאוחר יותר.
 
-The values you choose only affect the graphical presentation of the diagram, and nothing else.
+הערכים שתבחרו משפיעים רק על התצוגה הגרפית של התרשים, ולא על שום דבר אחר.
 
 יעד הסוכר שלכם, _למשל_, מוגדר בנפרד בפרופיל.
 
-Your range to analyze TIR (time in range) is configured separately in your reporting server.
+הטווח לניתוח TIR (זמן בטווח) מוגדר בנפרד בשרת הדיווח שלכם.
 
 אם צריך, יש לשנות את הסימונים בעזרת הלחצנים "−" / "+", ואז ללחוץ על הלחצן "**הבא**":
 
@@ -229,7 +229,7 @@ Your range to analyze TIR (time in range) is configured separately in your repor
 
 אפשר להגדיר עכשיו כמה מהם, אבל בהפעלה הראשונה נתמקד רק בשרת הדיווח. אם אי אפשר להגדיר אותו כרגע, אפשר לדלג עליו בינתיים — ניתן להגדיר אותו מאוחר יותר.
 
-בדוגמה הזו משתמשים ב-Nightscout כשרת דיווח. יש לסמן את התיבה ליד "**NSClientV3**" כדי להפעיל אותו. For Tidepool it is even simpler, as you only need your personal login information.
+בדוגמה הזו משתמשים ב-Nightscout כשרת דיווח. יש לסמן את התיבה ליד "**NSClientV3**" כדי להפעיל אותו. עבור Tidepool זה פשוט עוד יותר, מכיוון שנדרשים רק פרטי הכניסה האישיים שלכם.
 
 אחרי ההפעלה, יש ללחוץ על "**הגדרות**" מתחת ל-NSClientV3 כדי להגדיר אותו:
 
@@ -241,7 +241,7 @@ Your range to analyze TIR (time in range) is configured separately in your repor
 
 יש ללחוץ על "**כתובת Nightscout**" ולהזין את הכתובת של שרת ה-Nightscout האישי שלכם (הכתובת שהגדרתם בעצמכם, או שקיבלתם מספק השירות). יש לאשר עם "**אישור**".
 
-יש ללחוץ על "**אסימון גישה של Nightscout**" ולהזין את אסימון הגישה של שרת ה-Nightscout שלכם. Without this token, access will not work. אם עדיין אין לכם אסימון, יש לעיין בתיעוד על הגדרת שרת הדיווח.
+יש ללחוץ על "**אסימון גישה של Nightscout**" ולהזין את אסימון הגישה של שרת ה-Nightscout שלכם. ללא אסימון זה, הגישה לא תפעל. אם עדיין אין לכם אסימון, יש לעיין בתיעוד על הגדרת שרת הדיווח.
 
 יש להשאיר את "**שימוש ב־WebSockets**" מופעל, לתקשורת בזמן אמת עם Nightscout. Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים.
 
@@ -283,23 +283,23 @@ Your range to analyze TIR (time in range) is configured separately in your repor
 
 כאן מזינים את השם של מי שמשתמש בטלפון הזה. השם מבדיל בין מופע **AAPS** זה לבין מופעים אחרים בדוחות ובזמן סנכרון, למשל אם שני ילדים במשפחה משתמשים ב-**AAPS**. השם משמש גם בשמות של קובצי ההגדרות המיוצאים, ומוצג בשעון.
 
-It can be anything. אפשר לשנות אותו מאוחר יותר ב-**הגדרות ← כללי ← שם המופע**.
+זה יכול להיות כל שם. אפשר לשנות אותו מאוחר יותר ב-**הגדרות ← כללי ← שם המופע**.
 
 יש ללחוץ על "**הבא**" כדי לעבור למסך הבא.
 
 ![Name](../images/setup-wizard/Wizard-Name.png)
 
-## Patient type
+## סוג מטופל
 
-כאן בוחרים את "סוג המטופל/ת". זו בחירה חשובה, מכיוון שבתוכנת **AAPS** יש מגבלות שונות בהתאם לגיל המטופל. This is important for security and safety reasons.
+כאן בוחרים את "סוג המטופל/ת". זו בחירה חשובה, מכיוון שבתוכנת **AAPS** יש מגבלות שונות בהתאם לגיל המטופל. הדבר חשוב מטעמי אבטחה ובטיחות.
 
-Here is where you also configure the **maximum allowed bolus** for a meal. That is, the largest bolus you need to give to cover your typical meals. זו תכונת בטיחות שעוזרת למנוע מינון יתר בטעות כשנותנים בולוס לארוחה.
+כאן מגדירים גם את **הבולוס המרבי המותר** לארוחה. כלומר, הבולוס הגדול ביותר שאתם צריכים לתת לכיסוי הארוחות הרגילות שלכם. זו תכונת בטיחות שעוזרת למנוע מינון יתר בטעות כשנותנים בולוס לארוחה.
 
-The second limit is similar in concept, but relates to the max carbohydrate intake you expect.
+המגבלה השנייה דומה בעיקרון, אך מתייחסת לכמות הפחמימות המרבית שאתם צפויים לצרוך.
 
 אחרי הגדרת הערכים האלה, יש ללחוץ על "**הבא**" כדי לעבור למסך הבא:
 
-![Patient](../images/setup-wizard/Wizard-PatientType.png)
+![מטופל](../images/setup-wizard/Wizard-PatientType.png)
 
 ## אינסולין
 
@@ -333,9 +333,9 @@ The second limit is similar in concept, but relates to the max carbohydrate inta
 
 יש ללחוץ על סמל השמירה (בחלק העליון של המסך), ואז ללחוץ על "**הבא**" כדי לעבור למסך הבא.
 
-## Blood sugar source
+## מקור הסוכר בדם
 
-כאן בוחרים מאיפה **AAPS** מקבל את נתוני הסוכר. Please read the documentation for your [BG source](../Getting-Started/CompatiblesCgms.md).
+כאן בוחרים מאיפה **AAPS** מקבל את נתוני הסוכר. קראו את התיעוד של [מקור ערכי הסוכר](../Getting-Started/CompatiblesCgms.md) שלכם.
 
 יש מקורות רבים — יש לגלול ברשימה ולבחור את המקור שבו אתם משתמשים:
 
@@ -350,17 +350,17 @@ The second limit is similar in concept, but relates to the max carbohydrate inta
 (setup-wizard-profile)=
 ## Profile
 
-Now we are entering a very important part of the Setup Wizard.
+כעת אנו מגיעים לחלק חשוב מאוד באשף ההגדרה.
 
-Please read the documentation about [profiles](../SettingUpAaps/YourAapsProfile.md) before you try to enter your profile details on the following screen.
+קראו את התיעוד על [פרופילים](../SettingUpAaps/YourAapsProfile.md) לפני שתנסו להזין את פרטי הפרופיל במסך הבא.
 
 ```{admonition} Working profile required - no exceptions here !
 :class: danger
-An accurate profile is necessary to control the safe action of **AAPS**.
+פרופיל מדויק נחוץ לשליטה בפעולה הבטוחה של **AAPS**.
 
 נדרש שתקבעו את הפרופיל ותדונו בו עם הרופא, ושהוכח שהוא עובד באמצעות בדיקות מוצלחות של הקצב הבזאלי, ISF ו-IC!
 
-If a robot has an incorrect input it will fail - consistently. **AAPS** יכול לפעול רק על בסיס המידע שניתן לו. If your profile is too strong, you risk hypoglycemia, and if it is too weak, you risk hyperglycemia. 
+אם רובוט מקבל קלט שגוי, הוא ייכשל - באופן עקבי. **AAPS** יכול לפעול רק על בסיס המידע שניתן לו. אם הפרופיל שלכם חזק מדי, אתם מסתכנים בהיפוגליקמיה, ואם הוא חלש מדי, אתם מסתכנים בהיפרגליקמיה. 
 ```
 
 יש ללחוץ על הלחצן "**פרופיל**" כדי לפתוח את עורך הפרופילים:
@@ -371,7 +371,7 @@ If a robot has an incorrect input it will fail - consistently. **AAPS** יכול
 
 ![פרופיל ריק](../images/setup-wizard/Wizard-Profile-Empty.png)
 
-You can have several profiles in the long-term if needed. We only create one here.
+בהמשך ניתן להחזיק במספר פרופילים במידת הצורך. כאן ניצור רק פרופיל אחד.
 
 ```{admonition} Profile only for tutorial - not for your usage
 :class: note
@@ -379,7 +379,7 @@ You can have several profiles in the long-term if needed. We only create one her
 
 הוא לא אמור להיות פרופיל מדויק או מותאם היטב, כי הצרכים של כל אדם שונים מאוד.
 
-Don't use it for actually looping!
+אל תשתמשו בו להפעלת לולאה בפועל!
 ```
 
 לפרופיל החדש (למשל "**LocalProfile1**") יש ארבע לשוניות: **IC**, **ISF**, **בזאלי** ו-**יעד**. יש ללחוץ על העיפרון ליד שם הפרופיל כדי לשנות את השם. יש למלא כל לשונית — לשונית נשארת אדומה ומציגה הודעת שגיאה עד שיש בה ערכים תקינים:
@@ -402,7 +402,7 @@ Don't use it for actually looping!
 
 בלולאה פתוחה היעד יכול להיות טווח רחב יותר, אחרת **AAPS** יודיע לכם כל הזמן לשנות את הבזאלי הזמני או הגדרה אחרת, ודבר זה עלול להיות מתיש.
 
-Later, for closed looping, you will generally have only one value for top and bottom. כך קל יותר ל-**AAPS** להגיע ליעד ולתת לכם איזון סוכרת כללי טוב יותר.
+בהמשך, בשימוש בלולאה סגורה, בדרך כלל תגדירו אותו ערך לגבול העליון ולגבול התחתון. כך קל יותר ל-**AAPS** להגיע ליעד ולתת לכם איזון סוכרת כללי טוב יותר.
 
 ![יעד](../images/setup-wizard/Wizard-Profile-TARG.png)
 
@@ -434,13 +434,13 @@ Later, for closed looping, you will generally have only one value for top and bo
 בהמשך תלמדו איך להשתמש בחלון הכללי הזה במצבים כמו מחלה או ספורט, שבהם צריך לשנות את הפרופיל כדי להתאים אותו לנסיבות.
 ```
 
-![Switch](../images/setup-wizard/Wizard-Profile-Switch.png)
+![החלפה](../images/setup-wizard/Wizard-Profile-Switch.png)
 
 הפרופיל שלכם פעיל עכשיו. יש ללחוץ על "**הבא**" כדי לעבור למסך הבא.
 
 ## Insulin pump
 
-עכשיו בוחרים את משאבת האינסולין. Please read the documentation for your [insulin pump](../Getting-Started/CompatiblePumps.md).
+עכשיו בוחרים את משאבת האינסולין. קראו את התיעוד של [משאבת האינסולין](../Getting-Started/CompatiblePumps.md) שלכם.
 
 יש לגלול ברשימה ולבחור את המשאבה שלכם. בדוגמה הזו משתמשים ב"**משאבה וירטואלית**". היא שימושית כל עוד אתם לומדים ועדיין לא חיברתם משאבה אמיתית:
 
@@ -460,15 +460,15 @@ Later, for closed looping, you will generally have only one value for top and bo
 
 יש ללחוץ על "**הבא**" כדי לעבור למסך הבא.
 
-## APS algorithm
+## אלגוריתם APS
 
-Use the OpenAPS SMB algorithm as your APS algorithm. למרות השם, תכונת ה-SMB של האלגוריתם מושבתת עד שתכירו את AAPS ותשלימו את המשימות הראשונות. בכל מקרה, OpenAPS SMB חדש יותר ובדרך כלל טוב יותר מ-OpenAPS AMA.
+השתמשו באלגוריתם OpenAPS SMB כאלגוריתם ה־APS שלכם. למרות השם, תכונת ה-SMB של האלגוריתם מושבתת עד שתכירו את AAPS ותשלימו את המשימות הראשונות. בכל מקרה, OpenAPS SMB חדש יותר ובדרך כלל טוב יותר מ-OpenAPS AMA.
 
 SMB מושבת בהתחלה, כי תכונת ה-SMB מגיבה מהר יותר לעלייה ברמת הסוכר, בעזרת Super Micro Bolus (מיקרו-בולוס) במקום להעלות את אחוז הקצב הבזאלי. מכיוון שבהתחלה הפרופיל בדרך כלל פחות טוב מאשר אחרי שצוברים ניסיון, התכונה מושבתת בהתחלה.
 
 ```{admonition} Only use the older algorithm **OpenAPS AMA** if you know what you are doing
 :class: note
-OpenAPS AMA הוא האלגוריתם הבסיסי ביותר, והוא לא תומך במיקרו-בולוסים לתיקון ערכים גבוהים. There might be circumstances where it is better to use this algorithm but it is not the recommendation.
+OpenAPS AMA הוא האלגוריתם הבסיסי ביותר, והוא לא תומך במיקרו-בולוסים לתיקון ערכים גבוהים. ייתכנו נסיבות שבהן עדיף להשתמש באלגוריתם זה, אך זו אינה ההמלצה.
 ```
 
 יש לבחור "**OpenAPS SMB**", ואז ללחוץ על "**הגדרות**" כדי לראות את הפרטים:
@@ -477,7 +477,7 @@ OpenAPS AMA הוא האלגוריתם הבסיסי ביותר, והוא לא ת�
 
 האפשרות היחידה כאן היא "**שימוש ברגישות דינמית**". יש להשאיר אותה כבויה ולא לשנות דבר בינתיים — רק לקרוא את הטקסט.
 
-Due to the limitations which are imposed by the **Objectives** you can't use either "closed loop" or "SMB features" at the moment anyway.
+בגלל המגבלות שמטילות ה**משימות**, כרגע ממילא אינכם יכולים להשתמש ב״לולאה סגורה״ או ב״תכונות SMB״.
 
 יש לחזור אחורה וללחוץ על "**הבא**" כדי לעבור למסך הבא:
 
@@ -495,15 +495,15 @@ Due to the limitations which are imposed by the **Objectives** you can't use eit
 
 יש ללחוץ על "**הבא**" כדי לעבור למסך הבא.
 
-## Start Objective 1
+## התחלת משימה 1
 
 עכשיו אתם נכנסים למשימות — התנאי לקבלת גישה לתכונות נוספות של **AAPS**.
 
 יש ללחוץ על "**פתיחת משימות**":
 
-![Objectives](../images/setup-wizard/Wizard-Objectives.png)
+![משימות](../images/setup-wizard/Wizard-Objectives.png)
 
-Here we start Objective 1, even if at the moment our setup is not completely ready to successfully complete this Objective. But this is the start.
+כאן נתחיל את משימה 1, גם אם בשלב זה ההגדרה עדיין אינה מוכנה לחלוטין להשלמתה בהצלחה. אך זו תחילת הדרך.
 
 יש ללחוץ על הלחצן "**התחלה**" של **משימה 1**:
 
@@ -536,4 +536,4 @@ Here we start Objective 1, even if at the moment our setup is not completely rea
 
 ![אישור Bluetooth](../images/setup-wizard/Wizard-Bluetooth-Allow.png)
 
-If your **AAPS** loop is now fully setup, please move on to the next section ["Completing the objectives"](../SettingUpAaps/CompletingTheObjectives.md).
+אם לולאת **AAPS** שלכם מוגדרת כעת במלואה, עברו לסעיף הבא, [״השלמת המשימות״](../SettingUpAaps/CompletingTheObjectives.md).

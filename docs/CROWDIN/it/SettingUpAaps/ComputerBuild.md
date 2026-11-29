@@ -2,66 +2,66 @@
 
 # Build con Android Studio
 
-This is the traditional method to build your AAPS app.
+Questo è il metodo tradizionale per fare la build dell'app AAPS.
 
-You can build the app without a computer using the [Browser Build](./BrowserBuild.md) method.
+Puoi creare l'app senza computer con il metodo [Build da browser](./BrowserBuild.md).
 
-## Build yourself instead of download
+## Crea l'app tu stesso invece di scaricarla
 
-**The AAPS app (an apk file) is not available for download, due to regulations around medical devices. It is legal to build the app for your own use, but you must not give a copy to others!**
+**L'app AAPS (un file apk) non è disponibile per il download, a causa delle norme sui dispositivi medici. È legale creare l'app per uso personale, ma non devi dare una copia ad altri!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+Per i dettagli vedi la [pagina delle Domande frequenti (FAQ)](../UsefulLinks/FAQ.md).
 
 ---
 
 (Building-APK-recommended-specification-of-computer-for-building-apk-file)=
 ## Requisiti del computer e del software per fare la build di AAPS
 
-* A specific **[Android Studio](https://developer.android.com/studio/)** version may be required to build the apk. Vedi la tabella qui sotto:
+* Per creare l'apk può servire una versione specifica di **[Android Studio](https://developer.android.com/studio/)**. Vedi la tabella qui sotto:
 
-| AAPS Version            | Preferred<br/>Android Studio<br/>Version | Alternative<br/>Android Studio<br/>Version | Gradle | JVM |
-| ----------------------- | ---------------------------------------------------- | ------------------------------------------------------ | ------ |:--- |
-| 2.6.2                   | 3.6.1                                                |                                                        | 5.6.4  | 11  |
-| 2.8.2.1                 | 4.1.1                                                |                                                        | 6.1.1  | 13  |
-| [3.1.0.3](#version3100) | 2020.3.1                                             | testato fino a Quail 4                                 | 7.3.3  | 17  |
-| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                  | testato fino a Quail 4                                 | 8.2    | 17  |
-| [3.3.1.3](#version3300) | Ladybug Feature Drop (2024.2.2)                      | testato fino a Quail 4                                 | 8.10   | 21  |
-| [3.3.2](#version3300)   | Meerkat (2024.3.1)                                   | testato fino a Quail 4                                 | 8.11.1 | 21  |
-| [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                   | testato fino a Quail 4                                 | 8.13   | 21  |
-| [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                   | testato fino a Quail 4                                 | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                  | Latest                                                 | 9.8    | 21  |
+| Versione AAPS           | Versione di<br/>Android Studio<br/>consigliata | Versione di<br/>Android Studio<br/>alternativa | Gradle | JVM |
+| ----------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ------ |:--- |
+| 2.6.2                   | 3.6.1                                                      |                                                            | 5.6.4  | 11  |
+| 2.8.2.1                 | 4.1.1                                                      |                                                            | 6.1.1  | 13  |
+| [3.1.0.3](#version3100) | 2020.3.1                                                   | testato fino a Quail 4                                     | 7.3.3  | 17  |
+| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                        | testato fino a Quail 4                                     | 8.2    | 17  |
+| [3.3.1.3](#version3300) | Ladybug Feature Drop (2024.2.2)                            | testato fino a Quail 4                                     | 8.10   | 21  |
+| [3.3.2](#version3300)   | Meerkat (2024.3.1)                                         | testato fino a Quail 4                                     | 8.11.1 | 21  |
+| [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                         | testato fino a Quail 4                                     | 8.13   | 21  |
+| [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                         | testato fino a Quail 4                                     | 9      | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                        | Ultima                                                     | 9.8    | 21  |
 
-The "preferred version" is packaged with the appropriate JVM version. The preferred version is also the minimal version you can use to build **AAPS**. You will **NOT** be able to build on a version older than the "preferred" one. If using a different version, you may encounter issues related to JVM version. See the [Troubleshooting Android Studio](#troubleshooting_androidstudio-uncommitted-changes) page to help solve these issues. If your current Android Studio version is not listed in the table, you must update it first.
+La "versione consigliata" include già la versione corretta di JVM. La versione consigliata è anche la versione minima che puoi usare per creare **AAPS**. **NON** potrai creare AAPS con una versione più vecchia di quella "consigliata". Se usi una versione diversa, potresti avere problemi legati alla versione di JVM. Per aiuto con questi problemi, vedi la pagina [Risoluzione problemi di Android Studio](#troubleshooting_androidstudio-uncommitted-changes). Se la tua versione di Android Studio non è nella tabella, devi prima aggiornarla.
 
-The Gradle version is linked to the source code, you will always get the correct Gradle version when downloading / updating the source code. It is mentioned here for reference only, you don't have to take action on it.
+La versione di Gradle è legata al codice sorgente: scaricando o aggiornando il codice sorgente ottieni sempre la versione corretta di Gradle. È indicata qui solo come riferimento, non devi fare nulla.
 
-* I [sistemi Windows a 32 bit](#troubleshooting_androidstudio-unable-to-start-daemon-process) non sono supportati da Android Studio. Please keep in mind that both **64 bit CPU and 64 bit OS are mandatory condition.** If your system DOES NOT meet this condition, you have to change affected hardware or software or the whole system.
+* I [sistemi Windows a 32 bit](#troubleshooting_androidstudio-unable-to-start-daemon-process) non sono supportati da Android Studio. Ricorda che sono obbligatori sia una **CPU a 64 bit sia un sistema operativo a 64 bit.** Se il tuo sistema NON soddisfa questa condizione, devi cambiare l'hardware o il software interessato, oppure tutto il sistema.
 
 <table class="tg">
 <tbody>
   <tr>
     <th class="tg-baqh">Sistema operativo (solo 64 bit)</th>
-    <td class="tg-baqh">Windows 10 or higher</td>
-    <td class="tg-baqh">macOS 12 or higher</td>
-    <td class="tg-baqh">Any Linux distribution that supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 or later</td>
+    <td class="tg-baqh">Windows 10 o successivo</td>
+    <td class="tg-baqh">macOS 12 o successivo</td>
+    <td class="tg-baqh">Qualsiasi distribuzione Linux che supporti Gnome, KDE o Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 o successiva</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">CPU (solo 64 bit)</th>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">virtualization support</a> (Intel VT-x or AMD-V) enabled in the BIOS</td>
-    <td class="tg-baqh">Apple Silicon (M1 or newer), or 6th generation Intel Core or newer (support for Intel Macs is being phased out)</td>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with virtualization support (Intel VT-x or AMD-V) enabled in the BIOS</td>
+    <td class="tg-baqh">CPU x86_64 del 2017 o più recente (Intel Core i5 di 8ª generazione, AMD Ryzen o più recenti) con <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">supporto alla virtualizzazione</a> (Intel VT-x o AMD-V) attivato nel BIOS</td>
+    <td class="tg-baqh">Apple Silicon (M1 o più recente), oppure Intel Core di 6ª generazione o più recente (il supporto ai Mac Intel sta finendo)</td>
+    <td class="tg-baqh">CPU x86_64 del 2017 o più recente (Intel Core i5 di 8ª generazione, AMD Ryzen o più recenti) con supporto alla virtualizzazione (Intel VT-x o AMD-V) attivato nel BIOS</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">RAM</th>
-    <td class="tg-baqh" colspan="3"><p align="center">16GB or more (8GB is the strict minimum for Android Studio alone, 32GB is recommended)</td>
+    <td class="tg-baqh" colspan="3"><p align="center">16GB o più (8GB è il minimo assoluto per il solo Android Studio, si consigliano 32GB)</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Disco</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 32GB free space. È consigliato un SSD.</td>
+    <td class="tg-baqh" colspan="3"><p align="center">Almeno 32GB di spazio libero. È consigliato un SSD.</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Risoluzione</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 minimum (1920 x 1080 recommended)<br></td>
+    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 minimo (consigliato 1920 x 1080)<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
@@ -70,19 +70,19 @@ The Gradle version is linked to the source code, you will always get the correct
 </tbody>
 </table>
 
-**It is strongly recommended (not mandatory) to use SSD (Solid State Disk) instead of HDD (Hard Disk Drive) because it will take less time when you are building the AAPS apk file.**  You can still use a HDD when you are building the **AAPS** apk file. Se lo fai, la build può richiedere molto tempo, ma una volta avviata puoi lasciarla andare senza controllarla.
+**Ti consigliamo caldamente (ma non è obbligatorio) di usare un SSD (Solid State Disk) invece di un HDD (Hard Disk Drive), perché la creazione dell'apk di AAPS richiede meno tempo.** Puoi comunque usare un HDD per creare l'apk di **AAPS**. Se lo fai, la build può richiedere molto tempo, ma una volta avviata puoi lasciarla andare senza controllarla.
 
 ## Aiuto e supporto durante la build
 
-If you run into difficulties in the process of building the **AAPS** app, there is a dedicated [**troubleshooting Android Studio**](../GettingHelp/TroubleshootingAndroidStudio.md) section, please consult that first.
+Se hai difficoltà durante la build dell'app **AAPS**, c'è una sezione dedicata, [**Risoluzione problemi di Android Studio**](../GettingHelp/TroubleshootingAndroidStudio.md): consultala prima di tutto.
 
-If you think something in the building instructions is wrong, missing or confusing, or you are still struggling, please reach out to other **AAPS** users group on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw). Se vuoi cambiare qualcosa tu stesso (aggiornare gli screenshot _ecc._), invia una [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
+Se pensi che qualcosa nelle istruzioni di creazione sia sbagliato, mancante o poco chiaro, o se hai ancora difficoltà, chiedi agli altri utenti di **AAPS** nel gruppo [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) o su [Discord](https://discord.gg/4fQUWHZ4Mw). Se vuoi cambiare qualcosa tu stesso (aggiornare gli screenshot _ecc._), invia una [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
 
 ## Guida passo passo per fare la build dell'app AAPS
 
 ```{admonition} WARNING
 :class: warning
-If you have built AAPS before, you don't need to take all the following steps again.
+Se hai già fatto la build di AAPS in passato, non devi rifare tutti i passi che seguono.
 Vai direttamente alla [guida all'aggiornamento](../Maintenance/UpdateToNewVersion.md)!
 ```
 
@@ -91,18 +91,18 @@ Vai direttamente alla [guida all'aggiornamento](../Maintenance/UpdateToNewVersio
 :local: true
 ```
 
-In this guide you will find _example_ screenshots of building of **AAPS** apk file. Because  **Android Studio** - the software which we use to build the **AAPS** apk - is regularly updated, these screenshots may not be identical to your installation, but they should still be possible to follow.
+In questa guida trovi schermate _di esempio_ della build del file apk di **AAPS**. **Android Studio**, il programma che usiamo per fare la build dell'apk di **AAPS**, viene aggiornato spesso. Perciò queste schermate possono essere diverse dalla tua installazione, ma dovresti riuscire a seguirle lo stesso.
 
-Since **Android Studio** runs on Windows, Mac OS X and Linux platforms, there might also be minor differences in the steps for the different  platforms.
+Poiché **Android Studio** gira su Windows, Mac OS X e Linux, i passi possono avere piccole differenze tra le varie piattaforme.
 
 (install-git-if-you-dont-have-it)=
-### Install Git
+### Installare Git
 
 ```{admonition} Why Git? 
 :class: dropdown
 
-Git is known as a “_Versioning Control System_” (VCS).\
-Git is a program that allows you to track changes in code and to collaborate with others. Userai Git per copiare il codice sorgente di **AAPS** dal sito GitHub al tuo computer. Then, you will use Android Studio on your computer to build the **AAPS** application (apk). 
+Git è noto come "_sistema di controllo di versione_" (VCS).\
+Git è un programma che ti permette di tenere traccia delle modifiche al codice e di collaborare con altre persone. Userai Git per copiare il codice sorgente di **AAPS** dal sito GitHub al tuo computer. Poi userai Android Studio sul tuo computer per fare la build dell'applicazione (apk) **AAPS**. 
 ```
 
 (BuildingAaps-steps-for-installing-git)=
@@ -115,11 +115,11 @@ Git is a program that allows you to track changes in code and to collaborate wit
 
 2. Se Git non è installato, scarica e installa l'ultima versione per il tuo sistema dalla sezione "Download" [**qui**](https://git-scm.com/downloads). Va bene qualsiasi versione recente di Git: scegli la versione giusta per il tuo sistema, Mac, Windows o Linux.
 
-**Note for Mac users:** the Git webpage will also guide you to install an additional program called "homebrew" to aid the installation. Se installi Git con homebrew, non serve cambiare nessuna preferenza.
+**Nota per gli utenti Mac:** la pagina web di Git ti guida anche a installare un programma in più, chiamato "homebrew", che aiuta l'installazione. Se installi Git con homebrew, non serve cambiare nessuna preferenza.
 
 (Make_a_note_of_Git_path)=
 
-* During the installation, when you are asked to "select destination location" make a note of _where_ Git is being installed (the "**installation path**") you will need to check it in the next step. Sarà qualcosa di simile a "C:\Program Files\Git\cmd\git.exe"
+* Durante l'installazione, quando ti viene chiesto di "selezionare la cartella di destinazione", annota _dove_ viene installato Git (il "**percorso di installazione**"): ti servirà controllarlo nel passo successivo. Sarà qualcosa di simile a "C:\Program Files\Git\cmd\git.exe"
 
 *  Durante i vari passi dell'installazione di Git, accetta semplicemente tutte le opzioni predefinite.
 
@@ -130,23 +130,23 @@ Git is a program that allows you to track changes in code and to collaborate wit
 (Building-APK-install-android-studio)=
 ### Installare Android Studio
 
-- **You have to be online all of the time during the following steps, as Android Studio downloads several updates**
+- **Per tutti i passi seguenti devi restare sempre online, perché Android Studio scarica vari aggiornamenti**
 
 ```{admonition} What is Android Studio?
 :class: dropdown
-Android Studio è un programma che gira sul tuo computer. It allows you to download source code from the internet (using Git) and build smartphone (and smartwatch) apps. You cannot "break" a current, looping version of **AAPS** which you might have running on a smartphone by building a new or updated app on your PC with Android Studio, these are totally separate processes. 
+Android Studio è un programma che gira sul tuo computer. Ti permette di scaricare il codice sorgente da internet (usando Git) e di fare la build di app per smartphone (e smartwatch). Se fai la build di un'app nuova o aggiornata sul PC con Android Studio, non puoi "rovinare" una versione di **AAPS** già in funzione su uno smartphone: sono due processi completamente separati. 
 ```
 
-One of the most important things when installing Android Studio is **be patient!** During installation and setup, Android Studio is downloading a lot of stuff which will take time.
+Una delle cose più importanti quando installi Android Studio è **avere pazienza!** Durante l'installazione e la configurazione, Android Studio scarica molti file e ci vuole tempo.
 
 ```{admonition} Different UI
 :class: warning
-Important note: Android Studio changed its UI during the last releases. Questa guida mostra i passi con la *nuova interfaccia*. The screenshots were taken with "Ladybug", so newer versions may look slightly different. If you still use the older UI, you might want to change Android Studio to the new UI first following [these instructions](#computerbuild-NewUI).
+Nota importante: Android Studio ha cambiato la sua interfaccia nelle ultime versioni. Questa guida mostra i passi con la *nuova interfaccia*. Le schermate sono state fatte con "Ladybug", quindi le versioni più recenti possono avere un aspetto leggermente diverso. Se usi ancora la vecchia interfaccia, cambia prima Android Studio e passa alla nuova interfaccia seguendo [queste istruzioni](#computerbuild-NewUI).
 ```
 
 La versione di Android Studio è molto importante. Vedi le [istruzioni qui sopra](#Building-APK-recommended-specification-of-computer-for-building-apk-file) per scegliere la versione giusta di Android Studio.
 
-Download the [current version of Android Studio](https://developer.android.com/studio) or an older version from the [**Archives**](https://developer.android.com/studio/archive) and accept the download agreements.
+Scarica la [versione attuale di Android Studio](https://developer.android.com/studio) oppure una versione precedente dagli [**Archives**](https://developer.android.com/studio/archive) (archivio) e accetta i contratti di download.
 
 ![DownloadAndroidStudio](../images/Building-the-App/010_DownloadLadybug.png)
 
@@ -156,7 +156,7 @@ Installa Android Studio facendo clic su "Next" (avanti), come mostrato nelle sch
 
 ![Welcome_to_Android_Studio_Setup](../images/Building-the-App/011_InstallLadybug.png)
 
-If you want to save hard disk space, you can uncheck Android Virtual Device: it is not used for building **AAPS**.
+Se vuoi risparmiare spazio sul disco, puoi togliere la spunta ad Android Virtual Device: non serve per fare la build di **AAPS**.
 
 ![Choose_components](../images/Building-the-App/012_InstallLadybug.png)
 
@@ -213,14 +213,14 @@ Ora vedrai la schermata di benvenuto di Android Studio.
 ```{admonition} Why can it take a long time to download the AAPS code?
 :class: dropdown
 
-The first time **AAPS** is downloaded, Android Studio will connect over the internet to the Github website to download the source code for **AAPS**. This should take about 1 minute. 
+La prima volta che scarichi **AAPS**, Android Studio si collega tramite internet al sito GitHub per scaricare il codice sorgente di **AAPS**. Ci vuole circa 1 minuto. 
 
-Android Studio will then use **Gradle** (a development tool for Android apps) to identify other components needed to build these items on your computer. 
+Poi Android Studio usa **Gradle** (uno strumento di sviluppo per app Android) per individuare gli altri componenti necessari per la build sul tuo computer. 
 ```
 
-On the Android Studio Welcome screen, check that "**Projects**" (1) is highlighted on the left.
+Nella schermata di benvenuto di Android Studio, controlla che a sinistra sia evidenziato "**Projects**" (1).
 
-Then click "**Clone Repository**" (2) on the right:
+Poi fai clic su "**Clone Repository**" (2) a destra:
 
 ![Get_from_VCS](../images/Building-the-App/032_GetVCS.png)
 
@@ -236,12 +236,12 @@ Ora diciamo ad Android Studio da dove prendere il codice:
     ```
     e incollalo nella casella di testo URL (3).
 
-* Check the (default) directory for saving the cloned code does not already exist on your computer (4). Puoi cambiarla con un'altra cartella, ma ricordati dove l'hai salvato!
+* Controlla che la cartella (predefinita) dove salvare il codice clonato non esista già sul tuo computer (4). Puoi cambiarla con un'altra cartella, ma ricordati dove l'hai salvato!
 * Ora fai clic sul pulsante "Clone" (clona) (5).
 
 ```{admonition} INFORMATION
 :class: note
-Annota la cartella. It is where your sourcecode is stored!
+Annota la cartella. È qui che viene salvato il tuo codice sorgente!
 ```
 
 Ora vedrai una schermata che ti dice che il repository viene clonato:
@@ -262,17 +262,17 @@ Quando il repository è stato clonato, Android Studio apre il progetto clonato.
 (computerbuild-NewUI)=
 ```{admonition} New UI
 :class: note
-Android Studio ha cambiato da poco la sua interfaccia. New installations of Android Studio use the new UI by default!
+Android Studio ha cambiato da poco la sua interfaccia. Le nuove installazioni di Android Studio usano di default la nuova interfaccia (new UI)!
 
-Only if your Android Studio looks different, you might need to switch to the new UI:
-Click on the hamburger menu on the top left, then select **Settings** (or **Preferences** on Apple computers).
-In **Appearance & Behavior**, go to **New UI** and tick **Enable new UI**. Poi riavvia Android Studio per iniziare a usarla.
+Solo se il tuo Android Studio ha un aspetto diverso, potresti dover passare alla nuova interfaccia:
+Fai clic sul menu hamburger in alto a sinistra, poi seleziona **Settings** (o **Preferences** sui computer Apple).
+In **Appearance & Behavior**, vai su **New UI** e spunta **Enable new UI**. Poi riavvia Android Studio per iniziare a usarla.
 
 Se non trovi l'opzione **New UI**, non preoccuparti: la stai già usando!
 ```
 
 
-When Android Studio opened, wait patiently (this may take a few minutes), and particularly, **do not** update the project as suggested in the pop-up.
+Quando Android Studio si è aperto, aspetta con pazienza (può volerci qualche minuto) e, soprattutto, **non** aggiornare il progetto come suggerito nel pop-up.
 
 Android Studio avvia da solo una "Gradle project sync" (sincronizzazione del progetto Gradle), che richiede un paio di minuti. Puoi vederla (ancora) in corso:
 
@@ -281,10 +281,10 @@ Android Studio avvia da solo una "Gradle project sync" (sincronizzazione del pro
 ```{admonition} NEVER UPDATE GRADLE!
 :class: warning
 
-Android Studio potrebbe consigliarti di aggiornare il sistema gradle. **Never update gradle!** This will lead to difficulties.
+Android Studio potrebbe consigliarti di aggiornare il sistema gradle. **Non aggiornare mai gradle!** Ti causerebbe difficoltà.
 ```
 
-Only on windows computers: You might get a notification about windows defender running: Click on **Automatically** and confirm, it will make the build run faster!
+Solo sui computer Windows: potresti ricevere una notifica su Windows Defender in esecuzione. Fai clic su **Automatically** (automaticamente) e conferma: la build sarà più veloce!
 
 ![Windows Defender](../images/Building-the-App/037_WindowsDefender.png)
 
@@ -294,11 +294,11 @@ Puoi lasciare la sincronizzazione Gradle in corso e seguire già i passi success
 (Building-APK-set-git-path-in-preferences)=
 ### Impostare il percorso di Git nelle preferenze di Android Studio
 
-Now we will tell Android studio where to find Git, which you installed [earlier](#install-git-if-you-dont-have-it).
+Ora diciamo ad Android Studio dove trovare Git, che hai installato [prima](#install-git-if-you-dont-have-it).
 
-* Windows users only: Make sure you have restarted your computer after [installing Git](#install-git-if-you-dont-have-it). Se non l'hai fatto, riavvia ora e apri di nuovo Android Studio
+* Solo per gli utenti Windows: assicurati di aver riavviato il computer dopo aver [installato Git](#install-git-if-you-dont-have-it). Se non l'hai fatto, riavvia ora e apri di nuovo Android Studio
 
-In the top left corner of **Android Studio**, open the hamburger menu and navigate to **File** > **Settings** (on Windows) or **Android Studio** > **Preferences** (on Mac). This opens the following window, click to expand the dropdown called **Version Control** (1) and select **Git** (2)
+In alto a sinistra in **Android Studio**, apri il menu hamburger e vai su **File** > **Settings** (su Windows) oppure **Android Studio** > **Preferences** (su Mac). Si apre la finestra seguente: fai clic per espandere il menu a tendina **Version Control** (1) e seleziona **Git** (2)
 
 ![Version_control_Git](../images/Building-the-App/038_SettingsGit.png)
 
@@ -307,15 +307,15 @@ Controlla se **Android Studio** riesce a trovare da solo il **Path to Git execut
 ![Git Executable](../images/Building-the-App/039_GitTest.png)
 
 
-If the automatic setting is successful, your current version of **Git** will be displayed next to the path.
+Se l'impostazione automatica riesce, accanto al percorso viene mostrata la versione attuale di **Git**.
 
    ![Git_version_displayed](../images/Building-the-App/039_GitTestSuccess.png)
 
 
-If you find that **git.exe** is not found automatically, or that clicking "Test" results in an error, you can either
-* manually enter the path which you saved [earlier](#BuildingAaps-steps-for-installing-git), or
-* click on the folder icon (1) and manually navigate to the directory where **git.exe** was installed [earlier](#BuildingAaps-steps-for-installing-git)
-* Verify your settings with the **Test** button!
+Se **git.exe** non viene trovato in automatico, o se facendo clic su "Test" compare un errore, puoi
+* inserisci a mano il percorso che hai annotato [prima](#BuildingAaps-steps-for-installing-git), oppure
+* fai clic sull'icona della cartella (1) e vai a mano nella cartella dove **git.exe** è stato installato [prima](#BuildingAaps-steps-for-installing-git)
+* Controlla le tue impostazioni con il pulsante **Test**!
 
   ![Git not found](../images/Building-the-App/039_GitTestError.png)
 
@@ -325,24 +325,24 @@ If you find that **git.exe** is not found automatically, or that clicking "Test"
 ```{admonition} Why does the AAPS app need to be "signed"?
 :class: dropdown
 
-Android requires each app to be _signed_, to ensure that it can only be updated later from the same trusted source that released the original app. Per maggiori informazioni su questo argomento, segui [questo link](https://developer.android.com/studio/publish/app-signing.html#generate-key). 
+Android richiede che ogni app sia _firmata_, per garantire che in seguito possa essere aggiornata solo dalla stessa fonte fidata che ha rilasciato l'app originale. Per maggiori informazioni su questo argomento, segui [questo link](https://developer.android.com/studio/publish/app-signing.html#generate-key). 
 
-For our purposes, this just means that we generate a signing or "keystore" file and use it when we build the **AAPS** app.
+Per i nostri scopi, significa solo che generiamo un file di firma, o "keystore", e lo usiamo quando facciamo la build dell'app **AAPS**.
 ```
 
 
-**Important: Make sure the gradle sync is finished successfully before proceeding!**
+**Importante: prima di continuare, assicurati che la sincronizzazione di gradle sia finita con successo!**
 
 
-Fai clic sul menu ad hamburger in alto a sinistra per aprire la barra dei menu. Select **Build** (1), then select **Generate Signed App Bundle / APK** (2)
+Fai clic sul menu ad hamburger in alto a sinistra per aprire la barra dei menu. Seleziona **Build** (1), poi seleziona **Generate Signed App Bundle / APK** (2)
 
 ![Build apk](../images/Building-the-App/040_GenerateSignedAPK.png)
 
-Select "APK" (1) instead of "Android App Bundle" and click "Next" (2):
+Seleziona "APK" (1) invece di "Android App Bundle" e fai clic su "Next" (avanti) (2):
 
 ![APK instead of bundle](../images/Building-the-App/041_APK.png)
 
-In the next screen, make sure that "Module" is set to "AndroidAPS.app" (1). La parte prima di ".app" è il nome della cartella in cui hai clonato il codice.
+Nella schermata successiva, controlla che "Module" sia impostato su "AndroidAPS.app" (1). La parte prima di ".app" è il nome della cartella in cui hai clonato il codice.
 
 (Building-APK-wearapk)=
 ```{admonition} INFORMATION!
@@ -356,7 +356,7 @@ Fai clic su "Create new..." (crea nuovo) (2) per iniziare a creare il tuo keysto
 ```{admonition} INFORMATION!
 :class: note
 Devi creare il keystore una sola volta.
-If you have built AAPS before, do NOT create a new keystore but select your existing one and enter its passwords!
+Se hai già fatto la build di AAPS in passato, NON creare un nuovo keystore: seleziona quello che hai già e inserisci le sue password!
 ```
 
 **_Nota:_** il keystore è un file in cui sono salvate le informazioni per firmare l'app. È cifrato e le informazioni sono protette da password.
@@ -365,11 +365,11 @@ If you have built AAPS before, do NOT create a new keystore but select your exis
 
 * Fai clic sul simbolo della "cartella" (1) per scegliere sul computer un percorso per il tuo keystore.
 
-  Do **not** use the directory where you stored your sourcecode but some directory that you would also transfer to a new computer.
+  **Non** usare la cartella dove hai salvato il codice sorgente, ma una cartella che trasferiresti anche su un nuovo computer.
 
 ```{admonition} WARNING!
 :class: warning
-Make sure to note down for yourself where your keystore is stored. Ti servirà quando farai la build del prossimo aggiornamento di AAPS!
+Annota per te dove è salvato il tuo keystore. Ti servirà quando farai la build del prossimo aggiornamento di AAPS!
 ```
 
 * Ora scegli una password semplice (e annotala), inseriscila nel campo della password (2) e confermala (2).
@@ -377,7 +377,7 @@ Make sure to note down for yourself where your keystore is stored. Ti servirà q
   Le password del keystore e della chiave non devono essere complicate. Se in futuro perdi la password, vedi [Reinstallare AAPS con un nuovo keystore](#reinstall-aaps).
 
 ```{warning}
-**Avoid special characters in your passwords.** Use only letters and digits for the keystore and key passwords. In particular, do not use `$`, a backtick, `"` or `\`. If you later switch to the [Browser build](#aaps-ci-option2) and reuse this keystore, these characters can make the signing step fail, see [Browser build troubleshooting](#aaps-ci-password-special-characters).
+**Evita i caratteri speciali nelle password.** Per le password del keystore e della chiave usa solo lettere e cifre. In particolare, non usare `$`, un apice inverso (backtick), `"` o `\`. Se in seguito passi alla [Build da browser](#aaps-ci-option2) e riusi questo keystore, questi caratteri possono far fallire il passo della firma: vedi [Build da browser: risoluzione problemi](#aaps-ci-password-special-characters).
 ```
 
 * L'alias predefinito (3) della chiave è "key0": lascialo così.
@@ -401,11 +401,11 @@ Nella pagina **Generate signed App Bundle or APK** ora viene mostrato il percors
 ![Remember passwords](../images/Building-the-App/044_RememberPwd.png)
 
 
-On the next screen, select build variant "fullRelease" (1) and click "Create" (3). You should remember the destination folder displayed at (2), as later you will find your built apk file there!
+Nella schermata successiva, seleziona la build variant "fullRelease" (1) e fai clic su "Create" (3). Ricorda la cartella di destinazione mostrata in (2): più tardi troverai lì il tuo file apk!
 
    ![Select build variant](../images/Building-the-App/045_BuildPath.png)
 
-Ora Android Studio fa la build dell'apk di **AAPS**. In basso a destra comparirà "Gradle Build running" (2). The process takes some time, depending on your computer and internet connection, so **be patient!** If you want to watch the progress of the build, click on the small hammer "build" (1) at the bottom of Android Studio:
+Ora Android Studio fa la build dell'apk di **AAPS**. In basso a destra comparirà "Gradle Build running" (2). Il processo richiede un po' di tempo, in base al tuo computer e alla tua connessione internet: **abbi pazienza!** Se vuoi seguire l'avanzamento della build, fai clic sul piccolo martello "build" (1) in basso in Android Studio:
 
 ![Gradle Running](../images/Building-the-App/046_BuildRunning.png)
 
@@ -413,25 +413,25 @@ Ora puoi seguire l'avanzamento della build:
 
 ![Android_Studio_building](../images/Building-the-App/047_BuildDetails.png)
 
-Quando la build è finita, Android Studio mostra il messaggio "BUILD SUCCESSFUL". Potresti vedere una notifica a comparsa: puoi fare clic su di essa e selezionare "locate" (trova). If you miss this, click on the notification icon (1) to bring up the Notifications, and then on **locate** (2):
+Quando la build è finita, Android Studio mostra il messaggio "BUILD SUCCESSFUL". Potresti vedere una notifica a comparsa: puoi fare clic su di essa e selezionare "locate" (trova). Se non l'hai notata, fai clic sull'icona delle notifiche (1) per aprire le Notifications, poi su **locate** (2):
 
 ![Build finished](../images/Building-the-App/049_ReopenNotification.png)
 
-**_If the build was not successful, refer to the [Android Studio Troubleshooting section](../GettingHelp/TroubleshootingAndroidStudio.md)._**
+**_Se la build non è riuscita, vai alla [sezione Risoluzione problemi di Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)._**
 
 Nel riquadro Notifications (notifiche) fai clic sul link blu "locate" (trova):
 
-![Locate build](../images/Building-the-App/048_BuildFinished.png) Your file manager will open and show you the build apk file that you have just built.
+![Locate build](../images/Building-the-App/048_BuildFinished.png) Si apre il tuo file manager e ti mostra il file apk che hai appena creato.
 
    ![File location apk](../images/Building-the-App/050_LocateAPK.png)
 
-Congratulazioni! Now you have built the **AAPS** apk file, you will be transferring this file to your smartphone in the next section of the docs.
+Congratulazioni! Ora che hai creato il file apk di **AAPS**, nella prossima sezione della documentazione lo trasferirai sul tuo smartphone.
 
 ```{tip}
-If you think you might want to use an Android Wear smartwatch in the future, this is the best time to build the AAPS Wear apk to be sure it will be synchronized with your AAPS apk.
+Se pensi di voler usare in futuro uno smartwatch Android Wear, questo è il momento migliore per fare la build dell'app AAPS Wear, così sarà sicuramente sincronizzata con il tuo apk di AAPS.
 ```
 
-Move to the next stage of [Transferring and Installing **AAPS**](../SettingUpAaps/TransferringAndInstallingAaps.md).
+Passa alla fase successiva: [Trasferire e installare **AAPS** sul telefono](../SettingUpAaps/TransferringAndInstallingAaps.md).
 
 
 

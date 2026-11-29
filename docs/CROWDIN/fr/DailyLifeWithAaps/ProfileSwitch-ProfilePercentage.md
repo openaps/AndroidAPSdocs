@@ -10,7 +10,7 @@ Au début de votre parcours avec **AAPS**, vous devrez créer un **Profil**, com
 
 - le travail de nuit ou en horaires décalés – un décalage horaire du **Profil** peut être configuré pour les personnes en horaires décalés : on règle dans le **Profil** le nombre d'heures dont l'utilisateur se couchera ou se lèvera plus tard ou plus tôt.
 
-Why use a **Profile Percentage** rather than a temporary basal adjustment? To be more effective in its application a **Profile Percentage** applies a proportionate reduction or increase across: basal, ISF and I:C. Ainsi, **AAPS** calcule de façon équilibrée l'insuline délivrée à l'utilisateur. Baisser seulement le basal dans le **Profil** d'**AAPS** apporte peu si l'algorithme continue d'utiliser les mêmes valeurs de SI et de G/I.
+Pourquoi utiliser un **Pourcentage de profil** plutôt qu'un ajustement temporaire du basal ? Pour être plus efficace, un **Pourcentage de profil** applique une baisse ou une hausse proportionnelle à la fois au basal, à la SI et au G/I. Ainsi, **AAPS** calcule de façon équilibrée l'insuline délivrée à l'utilisateur. Baisser seulement le basal dans le **Profil** d'**AAPS** apporte peu si l'algorithme continue d'utiliser les mêmes valeurs de SI et de G/I.
 
 (ProfileSwitch-change-percentage)=
 
@@ -54,13 +54,13 @@ Vous avez besoin d'au moins un **Profil** enregistré. Un **Pourcentage de profi
 
 Dans **AAPS** v4, les profils sont gérés et activés depuis l'écran **Gestion** (barre de navigation du bas) → **Profil** (*« Gérer et activer les profils »*).
 
-L'écran Profil affiche vos profils sous forme de **carrousel de cartes à faire glisser**. La carte du profil en cours est marquée **ACTIF** et affiche son basal total par jour (par ex. *∑ 30,15 U*). Below the selected card you see that profile's details — the **Insulin** type, and the **IC**, **ISF**, **basal** and **target** schedules with graphs.
+L'écran Profil affiche vos profils sous forme de **carrousel de cartes à faire glisser**. La carte du profil en cours est marquée **ACTIF** et affiche son basal total par jour (par ex. *∑ 30,15 U*). Sous la carte sélectionnée, vous voyez les détails de ce profil : le type d'**Insuline**, et les programmes **G/I**, **SI**, **basal** et **cible**, avec des graphiques.
 
-When a temporary switch is running, the **ACTIVE** card shows its percentage and time shift with the time left, for example *110% +2 h · 2 h 40 min*, above a progress bar. Both are refreshed every 30 seconds. The details below then have two columns: the values of the profile in blue, and the values in use with the percentage in red.
+Quand un changement temporaire est en cours, la carte **ACTIF** affiche son pourcentage et son décalage horaire avec le temps restant, par exemple *110% +2 h · 2 h 40 min*, au-dessus d'une barre de progression. Les deux sont actualisés toutes les 30 secondes. Les détails en dessous ont alors deux colonnes : les valeurs du profil en bleu, et les valeurs utilisées avec le pourcentage en rouge.
 
 ![L'écran Profil — carrousel de profils, détails et barre d'actions](../images/v4/Profiles/profile_manage.png)
 
-The buttons at the bottom act on the **selected** profile: **➕ Add**, **✏️ Edit**, **⧉ Clone** and **Delete**, and the round **▶ Activate** button on the right. Pour remplir les quatre programmes dans l'éditeur (G/I / SI / BAS / CIBLE), voir [Créer et modifier des profils](#your-aaps-profile-create-and-edit-profiles).
+Les boutons du bas agissent sur le profil **sélectionné** : **➕ Ajouter**, **✏️ Éditer**, **⧉ Dupliquer** et **Supprimer**, ainsi que le bouton rond **▶ Activer** à droite. Pour remplir les quatre programmes dans l'éditeur (G/I / SI / BAS / CIBLE), voir [Créer et modifier des profils](#your-aaps-profile-create-and-edit-profiles).
 
 **⧉ Dupliquer** utilise l'icône à deux carrés, souvent utilisée pour *copier*, mais il n'y a rien à coller : le double est créé en une seule étape. Confirmez *Cloner le profil "Normal" ?* et un nouveau profil nommé *Normal copy* est ajouté à la fin du carrousel et sélectionné, prêt pour **✏️ Éditer** (où vous pouvez aussi le renommer). Ce n'est pas la même chose que dupliquer un ancien **Changement de profil** depuis l'historique des traitements, qui crée un nouveau profil *avec le pourcentage et le décalage horaire appliqués*. Voir [Garder un changement de profil pour plus tard](#ProfileSwitch-keep-for-later).
 
@@ -127,7 +127,7 @@ L'effet d'un pourcentage de **Profil** est résumé dans le tableau ci-dessous 
 
 | Pourcentage du  
 changement de profil |    Effet     |     G/I  
-g/U     | Example  
+g/U     | Exemple  
 15 g |          SI  
 mmol/l/U  
 mg/dl/U           | U pour baisser de  
@@ -155,7 +155,7 @@ mg/dl/U           | U pour baisser de
 
 Un « décalage horaire » du **Profil** déplace les paramètres du **Profil** sur l'horloge de la journée (« circadienne ») du nombre d'heures saisi. Cela peut être utile pour :
 
-- **night shift or pattern workers**: work night shifts by altering the number of hours to how much later/earlier in the **Profile** the user will go to bed or wake up; 
+- **le travail de nuit ou en horaires décalés** : on règle dans le **Profil** le nombre d'heures dont l'utilisateur se couchera ou se lèvera plus tard ou plus tôt ; 
 - **les personnes qui changent de fuseau horaire en voyage** ; ou
 - **les enfants avec un diabète de type 1** : qui ont une routine fixe au coucher et une résistance à l'insuline prise en compte dans leur **Profil**. Si, pour une raison quelconque, l'enfant doit se coucher plus tard, l'aidant peut appliquer un « décalage horaire » au **Profil** de l'enfant, pour qu'**AAPS** réagisse à la résistance à l'insuline au moment voulu.
 
@@ -171,7 +171,7 @@ La question est toujours : les paramètres de quelle heure du **Profil** doiven
 
 ![Sens du décalage horaire dans un changement de profil](../images/v4/Profiles/ProfileSwitch_PlusMinus2.png)
 
-This mechanism of taking snapshots of the **Profile** allows a much more precise calculation of the past and the possibility to track **Profile** changes.
+Ce mécanisme, qui prend des instantanés du **Profil**, permet de calculer le passé de façon beaucoup plus précise et de suivre les changements de **Profil**.
 
 (ProfileSwitch-keep-for-later)=
 

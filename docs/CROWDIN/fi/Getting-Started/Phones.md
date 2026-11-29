@@ -1,4 +1,4 @@
-# Phones
+# Puhelimet
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -9,41 +9,41 @@
 ../CompatiblePhones/Huawei.md
 ```
 
-The current version of **AAPS** (4.0) requires an Android smartphone with Google **Android 12.0 or above**. If you are considering buying a new phone, (as of January 2026), **Android 16 is preferred**, Android 15 is not recommended.
+**AAPS**:n nykyinen versio (4.0) vaatii Android-älypuhelimen, jossa on Googlen **Android 12.0 tai uudempi**. Jos harkitset uuden puhelimen ostamista, (tammikuussa 2026) **Android 16 on suositeltavin**, Android 15:tä ei suositella.
 
-Check [Facebook or Discord](../GettingHelp/WhereCanIGetHelp.md) for latest updates on this subject.
+Tämän aiheen uusimmat tiedot löydät [Facebookista tai Discordista](../GettingHelp/WhereCanIGetHelp.md).
 
-Users are strongly encouraged to keep their build of **AAPS** up to date for safety reasons. However, for users unable to use a device with Android 12.0 or newer, earlier versions of **AAPS** compatible for older Android versions, remain available, see: [Release notes](#maintenance-android-version-aaps-version).
+Käyttäjiä kehotetaan painokkaasti pitämään **AAPS**-versionsa ajan tasalla turvallisuussyistä. Käyttäjille, jotka eivät voi käyttää laitetta, jossa on Android 12.0 tai uudempi, on kuitenkin edelleen saatavilla vanhempia, vanhemmille Android-versioille sopivia **AAPS**-versioita, katso: [Julkaisutiedot](#maintenance-android-version-aaps-version).
 
-- [Jelly Pro Settings](../CompatiblePhones/Jelly.md)
-- [Huawei Settings](../CompatiblePhones/Huawei.md)
+- [Jelly Pro -asetukset](../CompatiblePhones/Jelly.md)
+- [Huawei-asetukset](../CompatiblePhones/Huawei.md)
 
 (Phones-list-of-tested-phones)=
 
-## List of tested phones
+## Testattujen puhelinten luettelo
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). Contribute by filling out the [Google form](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) and adding your setup!
+Ylläpidämme luetteloa [testatuista laitteistoyhdistelmistä](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), jota voit [selata helppokäyttöisellä käyttöliittymällä](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). Osallistu täyttämällä [Google-lomake](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) ja lisäämällä oma laitteistoyhdistelmäsi!
 
-This list provides user feedback on the usage of a phone along with **AAPS** and a given pump and CGM. It can help you check if your phone / pump / CGM has been used successfully by other users.
+Tähän luetteloon on koottu käyttäjien kokemuksia puhelimen käytöstä **AAPS**:n sekä tietyn pumpun ja CGM-järjestelmän kanssa. Sen avulla voit tarkistaa, ovatko muut käyttäjät käyttäneet puhelintasi / pumppuasi / CGM-järjestelmääsi onnistuneesti.
 
-The document is read-only. With CTRL-F, you can search in the text of the Google sheet.
+Asiakirja on vain luettavissa. Voit hakea Google-taulukon tekstistä näppäinyhdistelmällä CTRL-F.
 
-To record your test of a hardware setup, please fill in this [form](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform). After you fill in the form data, the sheet is updated automatically every 5 minutes.
+Jos haluat kirjata testaamasi laitteistoyhdistelmän, täytä tämä [lomake](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform). Kun olet täyttänyt lomakkeen, taulukko päivittyy automaattisesti 5 minuutin välein.
 
-Any problems with the spreadsheet, please contact its maintainer, *@theodoor5137*, on Discord, or see the page on [how to get help](../GettingHelp/WhereCanIGetHelp.md).
+Jos taulukossa on ongelmia, ota yhteyttä sen ylläpitäjään, *@theodoor5137*, Discordissa tai katso sivu [avun saamisesta](../GettingHelp/WhereCanIGetHelp.md).
 
-## I didn't find my phone
+## En löytänyt puhelintani
 
-If you have questions regarding a specific phone model, please search or ask in our [Facebook or Discord community](../GettingHelp/WhereCanIGetHelp.md).
+Jos sinulla on kysyttävää tietystä puhelinmallista, hae tietoa tai kysy [Facebook- tai Discord-yhteisössämme](../GettingHelp/WhereCanIGetHelp.md).
 
-To make a donation of smartphone or smartwatch models that still need testing, please email <donations@androidaps.org>.
+Jos haluat lahjoittaa älypuhelin- tai älykellomalleja, joita pitää vielä testata, lähetä sähköpostia osoitteeseen <donations@androidaps.org>.
 
 (Phones-phone-wallpaper)=
 
-## Phone wallpaper
+## Puhelimen taustakuva
 
-If you want to decorate your phone with more **AAPS**, you can download your background image [here](../images/bg_phone.jpg)!
+Jos haluat koristella puhelintasi lisää **AAPS**-aiheella, voit ladata taustakuvan [täältä](../images/bg_phone.jpg)!
 
-![phone background](../images/bg_phone_thump.jpg)
+![puhelimen taustakuva](../images/bg_phone_thump.jpg)
 
-Design: Thiago :)
+Suunnittelu: Thiago :)

@@ -142,7 +142,7 @@ Voor de duidelijkheid toont de gebruikersinterface waar nodig zowel echte als ge
 
 ### De functie inschakelen
 
-Vanwege de veiligheidsrisico's staat deze parameter standaard niet aan. Om hem aan te zetten: rond Doel 3 af en schakel **Insuline concentratie ondersteuning** in bij Algemene instellingen.
+Vanwege de veiligheidsrisico's staat deze parameter standaard niet aan. Om hem aan te zetten: rond Leerdoel 3 af en schakel **Insuline concentratie ondersteuning** in bij Algemene instellingen.
 
 ### Een nieuwe insuline met een andere concentratie maken
 
@@ -185,11 +185,11 @@ Dat is alles!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+De nieuwe insuline zit al in de pomp voordat het profiel met de nieuwe concentratie naar de pomp is geschreven. Zolang het niet is geschreven, geeft de pomp de verkeerde hoeveelheid insuline.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Zolang het profiel nog niet is geschreven, weigert **AAPS** bolussen, SMB's, TBR's en verlengde bolussen: *Het profiel met de nieuwe insuline is nog niet naar de pomp geschreven. Insuline kan pas worden gegeven als het is geschreven.* Vullen (prime) en annuleren werken wel.
+- Als het schrijven van het profiel mislukt, geeft **AAPS** een alarm **Insulinewissel mislukt**, en geeft het opnieuw bij elke nieuwe poging, tot het profiel is geschreven. **Koppel de pomp los of haal hem eraf**, controleer je BG en geef zo nodig op een andere manier insuline. Sluit de pomp pas weer aan als het profiel is geschreven.
+- Als het vullen (prime) zelf mislukt, wordt de insuline ook niet gewisseld. Als de nieuwe insuline al in de pomp zit, sluit de pomp dan niet aan en voer de insulinewissel opnieuw uit.
 ```
 
 Als er een tijdelijke **Profiel wissel** (een met een tijdsduur) loopt wanneer je de insuline wisselt, krijgt ook het profiel dat terugkomt na het einde van die tijdelijke wissel de nieuwe insuline. De oude insuline komt niet terug.

@@ -1,100 +1,100 @@
-# Update with Android Studio
+# Päivitys Android Studiolla
 
-## Build yourself instead of download
+## Rakenna itse lataamisen sijaan
 
-**AAPS** is not available to download, due to regulations concerning medical devices. It is legal to build the app for your own use, but you must not give a copy to others! See [FAQ page](../UsefulLinks/FAQ.md) for details.
+**AAPS**:ää ei voi ladata valmiina lääkinnällisiä laitteita koskevien säädösten vuoksi. Sovelluksen rakentaminen omaan käyttöön on laillista, mutta et saa antaa kopiota muille! Lisätietoja on [UKK-sivulla](../UsefulLinks/FAQ.md).
 
 ```{note}
-In case you want to build **AAPS** on a new computer: copy your back-up keystore file to the new computer. Then follow the [Initial build **AAPS** procedure](../SettingUpAaps/BuildingAaps.md) instead of this guide. With the only difference that instead of creating a new keystore, you can select the one you have copied on the new computer.
+Jos haluat rakentaa **AAPS**:n uudella tietokoneella: kopioi keystore-varmuuskopiotiedostosi uudelle tietokoneelle. Seuraa silloin tämän oppaan sijaan [**AAPS**:n ensimmäisen rakentamisen ohjetta](../SettingUpAaps/BuildingAaps.md). Ainoa ero on, että uuden keystoren luomisen sijaan voit valita sen, jonka kopioit uudelle tietokoneelle.
 ```
 
-## Overview for updating to a new version of AAPS with Android Studio
+## Yleiskuva: AAPS:n päivittäminen uuteen versioon Android Studiolla
 
 ```{contents} Steps for updating to a new version of AAPS
 :depth: 1
 :local: true
 ```
 
-In case you experience problems, see separate page for [troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
+Jos sinulla on ongelmia, katso erillinen sivu [Android Studion vianmääritys](../GettingHelp/TroubleshootingAndroidStudio.md).
 
-### Export your settings
+### Vie asetuksesi
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+Vie asetuksesi puhelimesi nykyisestä **AAPS**-versiosta. Et ehkä tarvitse niitä, mutta varminta on varautua.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+Katso sivu [Asetusten vienti ja tuonti](ExportImportSettings.md), jos et muista, miten tämä tehdään.
 
-### Check your Android Studio version
+### Tarkista Android Studion versio
 
-The minimal version required is described in the [Building Instructions](#Building-APK-recommended-specification-of-computer-for-building-apk-file). If your version is older, please [update Android Studio first](#Building-APK-install-android-studio)!
+Vähimmäisversio kerrotaan [rakennusohjeissa](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Jos versiosi on vanhempi, [päivitä ensin Android Studio](#Building-APK-install-android-studio)!
 
 (Update-to-new-version-update-your-local-copy)=
-### Update your local copy
+### Päivitä paikallinen kopiosi
 
-* Open your existing AAPS project with Android Studio. You might need to select your project. (Double) click on the AAPS project.
+* Avaa nykyinen AAPS-projektisi Android Studiossa. Sinun on ehkä valittava projektisi. Napsauta (kaksoisnapsauta) AAPS-projektia.
 
   ![Android Studio - Select Project](../images/update/01_ProjectSelection.png)
 
-* In the menu bar of Android Studio, select Git -> Fetch
+* Valitse Android Studion valikkorivillä Git -> Fetch
 
-   ![Android Studio Menu - Git - Fetch](../images/update/02_GitFetch.png)
+   ![Android Studio -valikko - Git - Fetch](../images/update/02_GitFetch.png)
 
-* You will see a message in the lower right corner that Fetch was successful.
+* Oikeaan alakulmaan tulee viesti, että Fetch onnistui.
 
-   ![Android Studio Menu - Git - Fetch successful](../images/update/03_GitFetchSuccessful.png)
+   ![Android Studio -valikko - Git - Fetch onnistui](../images/update/03_GitFetchSuccessful.png)
 
-* In the menu bar, now select Git -> Pull
+* Valitse nyt valikkoriviltä Git -> Pull
 
-   ![Android Studio Menu - Git - Pull](../images/update/04_GitPull.png)
+   ![Android Studio -valikko - Git - Pull](../images/update/04_GitPull.png)
 
-* Leave all options as they are (origin/master) and select Pull
+* Jätä kaikki valinnat ennalleen (origin/master) ja valitse Pull
 
-   ![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
+   ![Android Studio - Git - Pull -valintaikkuna](../images/update/05_GitPullOptions.png)
 
-* Wait while download is in progress, you will see this as info in the bottom bar. When it's done, you will see a success message.
+* Odota latauksen ajan, näet sen tietona alapalkissa. Kun lataus on valmis, näet onnistumisviestin.
 
   ```{note}
-  The files that were updated may vary! This is not an indication of a problem.
+  Päivitetyt tiedostot voivat vaihdella! Tämä ei tarkoita ongelmaa.
   ```
 
-   ![Android Studio - Pull successful](../images/update/06_GitPullSuccess.png)
+   ![Android Studio - Pull onnistui](../images/update/06_GitPullSuccess.png)
 
-* Gradle Sync will be running to download some dependencies. Wait until it is finished.
+* Gradle Sync käynnistyy ja lataa joitakin riippuvuuksia. Odota, kunnes se on valmis.
 
   ![Android Studio - Gradle Sync](../images/studioSetup/40_BackgroundTasks.png)
 
-### Check JVM version
+### Tarkista JVM-versio
 
-This check is particularly indicated if you have already built a previous version of **AAPS** on the same computer.
+Tämä tarkistus on erityisen tärkeä, jos olet jo rakentanut aiemman **AAPS**-version samalla tietokoneella.
 
-Check in the [Building Instructions](#Building-APK-recommended-specification-of-computer-for-building-apk-file) the required version for JVM, matching the **AAPS** version you are now building. Then follow the steps described at [Incompatible Gradle JVM](#incompatible-gradle-jvm) to make sure you currently use the correct version.
+Tarkista [rakennusohjeista](#Building-APK-recommended-specification-of-computer-for-building-apk-file) JVM:n vaadittu versio, joka vastaa nyt rakentamaasi **AAPS**-versiota. Varmista sitten kohdan [Incompatible Gradle JVM](#incompatible-gradle-jvm) ohjeiden avulla, että käytät oikeaa versiota.
 
 (Update-to-new-version-build-the-signed-apk)=
-### Build the Signed APK
+### Rakenna allekirjoitettu APK
 
-Your sourcecode is now the current released version, and all prerequisites have been checked. It's time to build the signed apk as described in the [build signed apk section](#Building-APK-generate-signed-apk).
+Lähdekoodisi on nyt nykyinen julkaistu versio, ja kaikki edellytykset on tarkistettu. Nyt on aika rakentaa allekirjoitettu APK osion [Allekirjoitetun APK:n rakentaminen](#Building-APK-generate-signed-apk) mukaisesti.
 
 (Update-to-new-version-transfer-and-install)=
 
-### Transfer and install the apk
-You need to transfer the apk to your phone so you can install it.
+### Siirrä ja asenna APK
+Sinun on siirrettävä APK puhelimeesi, jotta voit asentaa sen.
 
 ```{note}
-If you completed the build with the same existing key store in Android Studio, then you do not need to remove the existing app on your phone. When you install the apk, follow the prompts to install updates.
-For other scenarios such as establishing a new key store in Android Studio for your signed apk, you will need to delete the old app before installing the apk. **Make sure to export your settings!**
+Jos rakensit APK:n Android Studiossa samalla olemassa olevalla keystorella, sinun ei tarvitse poistaa puhelimessa olevaa sovellusta. Kun asennat APK:n, asenna päivitykset kehotteiden mukaan.
+Muissa tilanteissa, esimerkiksi jos luot Android Studiossa uuden keystoren allekirjoitettua APK:ta varten, sinun on poistettava vanha sovellus ennen APK:n asentamista. **Muista viedä asetuksesi!**
 ```
 
-See the instructions for [transferring and installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md). Where Google's [Android developer verification](#android-developer-verification) is enforced (from September 2026, depending on your country), install with [ADB](#android-developer-verification-adb) instead of tapping the APK file.
+Katso ohjeet sivulta [AAPS:n siirtäminen ja asentaminen älypuhelimeen](../SettingUpAaps/TransferringAndInstallingAaps.md). Kun Googlen [Androidin kehittäjävahvistus](#android-developer-verification) on voimassa (syyskuusta 2026 alkaen, maasta riippuen), asenna sovellus [ADB:llä](#android-developer-verification-adb) APK-tiedoston napauttamisen sijaan.
 
-Continue [here](#Update-to-new-version-check-aaps-version-on-phone).
+Jatka [tästä](#Update-to-new-version-check-aaps-version-on-phone).
 
 (update-computer-build-troubleshooting)=
 
-## Troubleshooting
+## Vianmääritys
 
-If anything goes wrong, don't panic.
+Jos jokin menee pieleen, älä panikoi.
 
-Take a breath!
+Hengitä syvään!
 
-Then check if your problem is already documented on the separate page [troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
+Tarkista sitten, onko ongelmasi jo kuvattu erillisellä sivulla [Android Studion vianmääritys](../GettingHelp/TroubleshootingAndroidStudio.md).
 
-If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
+Jos tarvitset lisää apua, ota yhteyttä muihin **AAPS**-käyttäjiin [Facebookissa](https://www.facebook.com/groups/AndroidAPSUsers) tai [Discordissa](https://discord.gg/4fQUWHZ4Mw).

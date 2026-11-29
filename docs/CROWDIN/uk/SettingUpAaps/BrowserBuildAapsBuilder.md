@@ -337,7 +337,7 @@ GitHub показує **Page not found** (404)? Спочатку перевір�
 
    ![Адресу вставлено](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
-   ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
+   ![GDRIVE_OAUTH2 готовий](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. Натисніть **Відкрити сторінку секретів**. Натисніть **Копіювати назву**, потім вставте назву в маленьке поле **Name** (назва – `GDRIVE_OAUTH2`). Натисніть **Копіювати секрет**, вставте секрет у велике поле **Secret** і натисніть **Add secret**.
 
@@ -377,5 +377,5 @@ Google зупиняє доступ, якщо ви не збираєте 6 міс
 ```{toctree}
 :hidden:
 
-AAPS Builder setup page <BrowserBuildAapsBuilderSetup.md>
+Сторінка налаштування AAPS Builder <BrowserBuildAapsBuilderSetup.md>
 ```

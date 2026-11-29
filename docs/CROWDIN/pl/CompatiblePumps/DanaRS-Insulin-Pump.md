@@ -38,7 +38,7 @@
 
 * Na ekranie pompy dotknij **Parowanie**. **AAPS** wyszukuje pompy w pobliżu.
 
-* Dotknij swojej pompy na liście. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* Dotknij swojej pompy na liście. Jeśli twój telefon nadal ma stare parowanie Bluetooth z tą pompą (np. po rozparowaniu na samej pompie albo po sparowaniu z innym telefonem), **AAPS** najpierw je usuwa i rozpoczyna nowe parowanie. Nie musisz usuwać pompy w ustawieniach Bluetooth Androida.
     
     ![Ekran Parowanie z pompą Dana znalezioną podczas wyszukiwania](../images/DanaRS_i_Pairing.png)
 

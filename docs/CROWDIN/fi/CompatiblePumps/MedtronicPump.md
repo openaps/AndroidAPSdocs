@@ -1,56 +1,56 @@
-# Medtronic Pumps
+# Medtronic-pumput
 
-The driver does not work with any newer models, including all models ending in G (530G, 600-series [630G, 640G, 670G], 700-series [770G, 780G], etc.).
+Ajuri ei toimi minkään uudemman mallin kanssa, mukaan lukien kaikki G-kirjaimeen päättyvät mallit (530G, 600-sarja [630G, 640G, 670G], 700-sarja [770G, 780G] jne.).
 
-The following model and firmware combinations are compatible:
+Seuraavat mallin ja laiteohjelmiston yhdistelmät ovat yhteensopivia:
 
-- 512/712 (any firmware version)
-- 515/715 (any firmware version)
-- 522/722 (any firmware version)
-- 523/723 (firmware 2.4A or lower)
-- 554/754 EU release (firmware 2.6A or lower)
-- 554/754 Canada release (firmware 2.7A or lower)
+- 512/712 (mikä tahansa laiteohjelmistoversio)
+- 515/715 (mikä tahansa laiteohjelmistoversio)
+- 522/722 (mikä tahansa laiteohjelmistoversio)
+- 523/723 (laiteohjelmisto 2.4A tai vanhempi)
+- 554/754, EU-versio (laiteohjelmisto 2.6A tai vanhempi)
+- 554/754, Kanadan versio (laiteohjelmisto 2.7A tai vanhempi)
 
-You can find out how to check the firmware on the pumps at [OpenAPS docs](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) or [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
+Pumppujen laiteohjelmistoversion tarkistamisesta kerrotaan [OpenAPS-dokumentaatiossa](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) ja [LoopDocsissa](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} Table of contents
+    {contents} Sisällysluettelo
     :depth: 1
     :local: true
 
-## Pump capabilities with AAPS
+## Pumpun ominaisuudet AAPS:n kanssa
 
-* Requires a RileyLink-compatible device to communicate with **AAPS**.
-* Automatic DST and timezone handling.
+* Vaatii RileyLink-yhteensopivan laitteen viestimään **AAPS**:n kanssa.
+* Kesäajan ja aikavyöhykkeiden automaattinen käsittely.
 
-## Hardware and software requirements
+## Laitteisto- ja ohjelmistovaatimukset
 
-- **Phone:** The Medtronic driver should work with any android phone that supports Bluetooth connections. **IMPORTANT: Phone manufacturers Bluetooth implementations can vary so how each phone model behaves can vary. For example, some phones will handle enabling/disabling Bluetooth differently. This can impact the user experience when AAPS needs to reconnect to your Rileylink type device.**
-- **RileyLink Compatible Device:** Android phones cannot communicate to Medtronic pumps without a separate device to handle communications. This device will link with your phone via Bluetooth and with your pump via a compatible radio connection. The first such device was called a Rileylink but a number of other options are now available which can offer additional functionality.
+- **Puhelin:** Medtronic-ajurin pitäisi toimia minkä tahansa Bluetooth-yhteyksiä tukevan Android-puhelimen kanssa. **TÄRKEÄÄ: Puhelinvalmistajien Bluetooth-toteutukset vaihtelevat, joten eri puhelinmallit voivat käyttäytyä eri tavoin. Esimerkiksi jotkin puhelimet käsittelevät Bluetoothin käyttöönottoa ja poistamista käytöstä eri tavalla. Tämä voi vaikuttaa käyttökokemukseen, kun AAPS:n on muodostettava yhteys Rileylink-tyyppiseen laitteeseesi uudelleen.**
+- **RileyLink-yhteensopiva laite:** Android-puhelimet eivät voi viestiä Medtronic-pumppujen kanssa ilman erillistä laitetta, joka hoitaa viestinnän. Tämä laite on yhteydessä puhelimeesi Bluetoothin kautta ja pumppuusi yhteensopivan radioyhteyden kautta. Ensimmäinen tällainen laite oli nimeltään Rileylink, mutta nyt saatavilla on useita muitakin vaihtoehtoja, joissa voi olla lisätoimintoja.
     
-    - Rileylink available at [getrileylink.org](https://getrileylink.org/product/rileylink916)
-    - Orangelink available at [getrileylink.org](https://getrileylink.org/product/orangelink)
-    - Emalink (multiple model options) available at [github.com](https://github.com/sks01/EmaLink)
-    - Gnarl (some additional DIY required) details available at [github.com](https://github.com/ecc1/gnarl)
+    - Rileylink on saatavilla osoitteesta [getrileylink.org](https://getrileylink.org/product/rileylink916)
+    - Orangelink on saatavilla osoitteesta [getrileylink.org](https://getrileylink.org/product/orangelink)
+    - Emalink (useita malleja) on saatavilla osoitteesta [github.com](https://github.com/sks01/EmaLink)
+    - Gnarl (vaatii hieman lisää omaa rakentelua) – tiedot osoitteessa [github.com](https://github.com/ecc1/gnarl)
 
-A comparison chart for the various Rileylink compatible devices can be found at [getrileylink.org](https://getrileylink.org/rileylink-compatible-hardware-comparison-chart)
+Eri Rileylink-yhteensopivien laitteiden vertailutaulukko löytyy osoitteesta [getrileylink.org](https://getrileylink.org/rileylink-compatible-hardware-comparison-chart)
 
 (MedtronicPump-configuration-of-the-pump)=
 
-## Configuration of the pump
+## Pumpun määrittäminen
 
-The following settings should be configured on the pump in order for AAPS to remotely send commands. The steps necessary to make each change on a Medtronic 715 are shown in brackets for each setting. The exact steps may vary based on pump type and/or firmware version.
+Seuraavat asetukset on tehtävä pumppuun, jotta AAPS voi lähettää komentoja etänä. Kunkin asetuksen kohdalla suluissa ovat vaiheet, joilla muutos tehdään Medtronic 715 -pumpussa. Tarkat vaiheet voivat vaihdella pumpun tyypin ja/tai laiteohjelmistoversion mukaan.
 
-- **Enable remote mode on Pump** (On the pump press Act and go to Utilities -> Remote Options, Select On, and on next screen do Add ID and add any random id such as 111111). At least one ID must be on the Remote ID list in order for the pump to expect remote communication.
-- **Set Max Basal** (On the pump press Act and go to Basal and then select Max Basal Rate) As an example setting this value to four times your maximum standard basal rate would allow a 400% Temporary Basal Rate. The maximum value permitted by the pump is 34.9 units per hour.
-- **Set Max Bolus** (On the pump press Act and go to Bolus and then select Max Bolus) This is the largest bolus that the pump will accept. The maximum value permitted by the pump is 25.
-- **Set profile to Standard**. (On the pump press Act and go to Basal and then Select Patterns) The pump will only need one profile as AAPS will manage different profiles on your phone. No other patterns are required.
-- **Set Temporary Basal Rate type** (On the pump press Act and go to Basal and then Temp Basal Type). Select Absolute (not Percent).
+- **Ota etätila käyttöön pumpussa** (paina pumpussa Act ja siirry kohtaan Utilities -> Remote Options, valitse On ja valitse seuraavassa näytössä Add ID ja lisää mikä tahansa satunnainen tunnus, esimerkiksi 111111). Remote ID -luettelossa on oltava vähintään yksi tunnus, jotta pumppu odottaa etäyhteyttä.
+- **Aseta maksimibasaalitaso** (paina pumpussa Act ja siirry kohtaan Basal ja valitse sitten Max Basal Rate). Jos esimerkiksi asetat tämän arvon neljä kertaa suurimman tavallisen basaalitasosi suuruiseksi, 400 %:n tilapäinen basaalitaso on mahdollinen. Pumpun sallima enimmäisarvo on 34,9 yksikköä tunnissa.
+- **Aseta maksimibolus** (paina pumpussa Act ja siirry kohtaan Bolus ja valitse sitten Max Bolus). Tämä on suurin bolus, jonka pumppu hyväksyy. Pumpun sallima enimmäisarvo on 25.
+- **Aseta profiiliksi Standard**. (Paina pumpussa Act ja siirry kohtaan Basal ja sitten Select Patterns.) Pumppu tarvitsee vain yhden profiilin, koska AAPS hallitsee eri profiileja puhelimessasi. Muita basaaliohjelmia (patterns) ei tarvita.
+- **Aseta tilapäisen basaalin tyyppi** (paina pumpussa Act ja siirry kohtaan Basal ja sitten Temp Basal Type). Valitse Absolute (ei Percent).
 
-## Medtronic Configuration of Phone/AAPS
+## Puhelimen/AAPS:n määrittäminen Medtronicia varten
 
-- **Do not pair RileyLink compatible device with the Bluetooth menu on your phone.** Pairing via the Bluetooth menu on your phone will stop AAPS from seeing your Rileylink Compatible device when you follow the instructions below.
-- Disable automatic screen rotation on your phone. On certain devices automatic screen rotation causes Bluetooth sessions to restart which would cause issues for your Medtronic pump. 
-- There are two ways to configure your Medtronic pump in AAPS:
+- **Älä yhdistä RileyLink-yhteensopivaa laitetta pariksi puhelimesi Bluetooth-valikossa.** Jos yhdistät sen pariksi puhelimen Bluetooth-valikossa, AAPS ei näe Rileylink-yhteensopivaa laitettasi, kun noudatat alla olevia ohjeita.
+- Poista puhelimesi automaattinen näytön kierto käytöstä. Joissakin laitteissa automaattinen näytön kierto käynnistää Bluetooth-istunnot uudelleen, mikä aiheuttaa ongelmia Medtronic-pumpullesi. 
+- Medtronic-pumpun voi määrittää AAPS:ssä kahdella tavalla:
 
 1. Ohjatun käyttöönoton käyttäminen uuden asennuksen yhteydessä
 2. Kohdassa **Kokoonpano** > **Pumppu** valitsemalla **Medtronic**
@@ -63,54 +63,54 @@ The following settings should be configured on the pump in order for AAPS to rem
     
     **Asetukset** avaa Medtronic-ajurin asetukset:
     
-    ![Medtronic driver settings](../images/v4/Pumps/medtronic_settings.png)
+    ![Medtronic-ajurin asetukset](../images/v4/Pumps/medtronic_settings.png)
     
-    **Avaa lisäosa** (tai **Hallinta** > **Pumppu**) avaa Medtronic-pumppunäkymän. Before a pump is paired it looks like this:
+    **Avaa lisäosa** (tai **Hallinta** > **Pumppu**) avaa Medtronic-pumppunäkymän. Ennen kuin pumppu on yhdistetty pariksi, näkymä näyttää tältä:
     
-    ![Medtronic pump screen before pairing](../images/v4/Pumps/medtronic_pump_screen.png)
+    ![Medtronic-pumppunäkymä ennen pariksi yhdistämistä](../images/v4/Pumps/medtronic_pump_screen.png)
 
-Kun määrität Medtronic-pumppua ohjatulla käyttöönotolla, voi käydä niin, ettet pysty viemään määritystä loppuun Bluetooth-ongelmien vuoksi (esim. et saa yhteyttä pumppuun). Should this happen you should select the virtual pump option in order to complete the configuration and allow for further troubleshooting by using option 2.
+Kun määrität Medtronic-pumppua ohjatulla käyttöönotolla, voi käydä niin, ettet pysty viemään määritystä loppuun Bluetooth-ongelmien vuoksi (esim. et saa yhteyttä pumppuun). Jos näin käy, valitse virtuaalipumppu, jotta saat määrityksen valmiiksi ja voit jatkaa vianmääritystä vaihtoehdolla 2.
 
 Kun määrität AAPS:ää toimimaan Medtronic-pumppusi kanssa, sinun on asetettava seuraavat kohdat **Asetukset**-näkymässä (katso yllä oleva asetuskuva):
 
-- **Pumpun sarjanumero**: näkyy pumpun takapuolella ja alkaa kirjaimilla SN. You should only enter the 6 numbers shown without any alphabetic characters (e.g. 123456).
+- **Pumpun sarjanumero**: näkyy pumpun takapuolella ja alkaa kirjaimilla SN. Syötä vain näkyvät 6 numeroa ilman kirjaimia (esim. 123456).
 - **Pumpun tyyppi**: käyttämäsi pumpun malli (esim. 522). 
-- **Pumpun taajuus**: vaihtoehtoja on kaksi sen mukaan, missä pumppusi alun perin myytiin. Please check the [FAQ](#MedtronicPump-faq) if you are unsure which option to select: 
-    - for US & Canada, frequency used is 916 MHz
-    - for Worldwide, frequency used is 868 MHz
-- **Pumpun maksimibasaalitaso (U/h)**: tämän on vastattava pumppuusi tehtyä asetusta (katso yllä kohta Pumpun määrittäminen). Again this setting must be carefully selected as it will determine how much AAPS can deliver via your basal rate. This will effectively set the maximum temporary basal rate. As an example, setting this value to four times your maximum standard basal rate would allow a 400% Temporary Basal Rate. The maximum value permitted by the pump is 34.9 units per hour.
-- **Pumpun maksimibolus (U)** (tunnissa): tämän on vastattava pumppuusi tehtyä asetusta (katso yllä kohta Pumpun määrittäminen). This setting should be carefully considered as it determines how large a bolus AAPS can ever set.
-- **Viive ennen boluksen aloitusta (s)**: kuinka monta sekuntia boluksen antamisen jälkeen kuluu, ennen kuin komento todella lähetetään pumppuun. This period of time allows the user to cancel the bolus in the event a bolus command is sent in error. It is not possible to cancel a bolus that has started via AAPS. The only way to cancel a bolus that has already started is to suspend the pump manually followed by resuming it.
-- **Medtronic-koodaus**: määrää, missä Medtronic-koodaus tehdään (laitteistossa vai ohjelmistossa). Selecting Hardware encoding (i.e. carried out by the Rileylink compatible device) is preferred as this results in less data being sent. Selecting Software encoding (i.e. carried out by AAPS) can help in the event frequent disconnects are seen. This setting will be ignored if you have firmware version 0.x on Rileylink devices.
-- **Paristotyyppi (Power View)**: jotta jäljellä oleva paristovaraus voidaan määrittää oikein, valitse käytössä olevan AAA-pariston tyyppi. When a value other than simple view is selected AAPS will display the remaining calculated battery percentage level and volts. The following options are available:
+- **Pumpun taajuus**: vaihtoehtoja on kaksi sen mukaan, missä pumppusi alun perin myytiin. Katso [UKK](#MedtronicPump-faq), jos et ole varma, kumman vaihtoehdon valitset: 
+    - Yhdysvalloissa ja Kanadassa käytetty taajuus on 916 MHz
+    - muualla maailmassa (Worldwide) käytetty taajuus on 868 MHz
+- **Pumpun maksimibasaalitaso (U/h)**: tämän on vastattava pumppuusi tehtyä asetusta (katso yllä kohta Pumpun määrittäminen). Tämäkin asetus on valittava huolellisesti, koska se määrää, kuinka paljon AAPS voi annostella basaalitason kautta. Tämä asettaa käytännössä suurimman tilapäisen basaalitason. Jos esimerkiksi asetat tämän arvon neljä kertaa suurimman tavallisen basaalitasosi suuruiseksi, 400 %:n tilapäinen basaalitaso on mahdollinen. Pumpun sallima enimmäisarvo on 34,9 yksikköä tunnissa.
+- **Pumpun maksimibolus (U)** (tunnissa): tämän on vastattava pumppuusi tehtyä asetusta (katso yllä kohta Pumpun määrittäminen). Tätä asetusta on harkittava huolellisesti, koska se määrää, kuinka suuren boluksen AAPS voi koskaan asettaa.
+- **Viive ennen boluksen aloitusta (s)**: kuinka monta sekuntia boluksen antamisen jälkeen kuluu, ennen kuin komento todella lähetetään pumppuun. Tämän ajan kuluessa käyttäjä voi perua boluksen, jos boluskomento lähetettiin vahingossa. AAPS:n kautta aloitettua bolusta ei voi perua. Jo alkaneen boluksen voi perua vain keskeyttämällä pumpun käsin ja jatkamalla sen jälkeen annostelua.
+- **Medtronic-koodaus**: määrää, missä Medtronic-koodaus tehdään (laitteistossa vai ohjelmistossa). Hardware-koodauksen valitseminen (eli koodaus tehdään Rileylink-yhteensopivassa laitteessa) on suositeltavaa, koska silloin dataa lähetetään vähemmän. Software-koodauksen valitseminen (eli koodaus tehdään AAPS:ssä) voi auttaa, jos yhteys katkeilee usein. Tämä asetus ohitetaan, jos Rileylink-laitteissasi on laiteohjelmistoversio 0.x.
+- **Paristotyyppi (Power View)**: jotta jäljellä oleva paristovaraus voidaan määrittää oikein, valitse käytössä olevan AAA-pariston tyyppi. Kun valittuna on jokin muu kuin yksinkertainen näkymä, AAPS näyttää lasketun jäljellä olevan paristovarauksen prosentteina ja voltteina. Seuraavat vaihtoehdot ovat käytettävissä:
     
     - Ei valittu (yksinkertainen näkymä)
     - Alkaliini (laajennettu näkymä)
     - Litium (laajennettu näkymä)
     - NiZn (laajennettu näkymä)
     - NiMH (laajennettu näkymä)
-- **Käytä hakua**: ottaa käyttöön Bluetooth-haun ennen yhteyden muodostamista Rileylink-yhteensopiviin laitteisiisi. This should improve the reliability of your connection to the device.
+- **Käytä hakua**: ottaa käyttöön Bluetooth-haun ennen yhteyden muodostamista Rileylink-yhteensopiviin laitteisiisi. Tämän pitäisi parantaa laitteeseen muodostetun yhteyden luotettavuutta.
 
 - **Näytä OrangeLinkin/EmaLinkin/DiaLinkin ilmoittama akun varaus**: tätä ominaisuutta tukevat vain uudemmat link-laitteet, kuten EmaLink tai OrangeLink. Arvo näkyy Medtronic-pumppunäkymässä kohdassa **RileyLinkin akku**.
-- **Aseta neutraalit tilapäiset basaalit**: oletuksena Medtronic-pumput piippaavat tasatunnein, kun tilapäinen basaalitaso on käytössä. Enabling this option can help reduce the number of beeps heard by interrupting a temporary basal at the hour change in order to suppress the beep.
+- **Aseta neutraalit tilapäiset basaalit**: oletuksena Medtronic-pumput piippaavat tasatunnein, kun tilapäinen basaalitaso on käytössä. Tämän asetuksen ottaminen käyttöön voi vähentää piippauksia: tilapäinen basaali keskeytetään tasatunnin vaihteessa piippauksen estämiseksi.
 
 (pairing-your-rileylink-compatible-device)=
 
-### Pairing your RileyLink compatible device
+### RileyLink-yhteensopivan laitteen pariksi yhdistäminen
 
-Your RileyLink compatible device is paired from the Medtronic pump screen, not from the Bluetooth menu of your phone:
+RileyLink-yhteensopiva laitteesi yhdistetään pariksi Medtronic-pumppunäkymästä, ei puhelimesi Bluetooth-valikosta:
 
 - Avaa pumppunäkymä (**Hallinta** > **Pumppu** tai **Avaa lisäosa** Medtronic-kortissa kohdassa **Kokoonpano** > **Pumppu**).
-- Napauta **Yhdistä RileyLink pariksi**. **AAPS** scans for nearby RileyLink compatible devices.
-- Tap your device in the list. Kun näkyviin tulee **RileyLink yhdistetty pariksi**, napauta **OK**.
+- Napauta **Yhdistä RileyLink pariksi**. **AAPS** etsii lähellä olevia RileyLink-yhteensopivia laitteita.
+- Napauta laitettasi luettelossa. Kun näkyviin tulee **RileyLink yhdistetty pariksi**, napauta **OK**.
 
-## Medtronic pump screen
+## Medtronic-pumppunäkymä
 
-Avaa Medtronic-pumppunäkymä valitsemalla **Hallinta** > **Pumppu**. The pump screen displays the current pump status information along with some Medtronic specific actions (see the pump screen picture above).
+Avaa Medtronic-pumppunäkymä valitsemalla **Hallinta** > **Pumppu**. Pumppunäkymässä näkyvät pumpun nykyiset tilatiedot sekä joitakin Medtronic-kohtaisia toimintoja (katso yllä oleva pumppunäkymän kuva).
 
-- **RileyLinkin tila**: puhelimesi ja Rileylink-yhteensopivan laitteen välisen yhteyden nykyinen tila. This should show as Connected at all times. Any other status may require user intervention. 
+- **RileyLinkin tila**: puhelimesi ja Rileylink-yhteensopivan laitteen välisen yhteyden nykyinen tila. Tilana pitäisi näkyä aina Yhdistetty. Mikä tahansa muu tila voi vaatia käyttäjän toimia. 
 - **RileyLinkin akku**: EmaLink- tai OrangeLink-laitteesi nykyinen akun varaustaso. Näkyy vain, jos **Näytä OrangeLinkin/EmaLinkin/DiaLinkin ilmoittama akun varaus** on otettu käyttöön Medtronic-asetuksissa.
-- **Pumpun tila**: pumppuyhteyden nykyinen tila. As the pump will not be constantly connected this will primarily show the sleep icon. Muita mahdollisia tiloja on useita, esimerkiksi ”Herätetään”, kun AAPS yrittää antaa komentoa, tai muut mahdolliset pumppukomennot, kuten ”Hae aika”, ”Aseta TBR” jne.
+- **Pumpun tila**: pumppuyhteyden nykyinen tila. Koska pumppu ei ole jatkuvasti yhteydessä, tässä näkyy enimmäkseen unikuvake. Muita mahdollisia tiloja on useita, esimerkiksi ”Herätetään”, kun AAPS yrittää antaa komentoa, tai muut mahdolliset pumppukomennot, kuten ”Hae aika”, ”Aseta TBR” jne.
 - **Paristo**: näyttää pariston tilan Medtronic-asetusten **Paristotyyppi (Power View)** -kohdassa valitun arvon perusteella.
 - **Viimeisin yhteys**: kuinka kauan sitten viimeisin onnistunut pumppuyhteys muodostettiin.
 - **Viimeisin bolus**: kuinka kauan sitten viimeisin onnistunut bolus annettiin.
@@ -119,104 +119,104 @@ Avaa Medtronic-pumppunäkymä valitsemalla **Hallinta** > **Pumppu**. The pump s
 - **Säiliö**: kuinka paljon insuliinia säiliössä on (päivitetään vähintään kerran tunnissa).
 - **Virheet**: virheteksti, jos on ongelma (näkyy useimmiten, jos asetuksissa on virhe).
 
-At the bottom of the screen there are these buttons:
+Näytön alareunassa ovat nämä painikkeet:
 
-- **Päivitä** päivittää pumpun nykyisen tilan. This should only be used if the connection was lost for a sustained period as this will require a full data refresh (retrieve history, get/set time, get profile, get battery status, etc).
+- **Päivitä** päivittää pumpun nykyisen tilan. Käytä tätä vain, jos yhteys on ollut poikki pitkään, koska tämä vaatii kaikkien tietojen täydellisen päivityksen (historian haku, ajan haku/asetus, profiilin haku, pariston tilan haku jne.).
 - **Yhdistä RileyLink pariksi**: etsii RileyLink-yhteensopivan laitteesi ja yhdistää sen (katso [yllä](#pairing-your-rileylink-compatible-device)).
 - **Pumpun historia**: näyttää pumpun historian (katso [alla](#MedtronicPump-pump-history)).
 - **RL-tilastot**: näyttää RL Stats -tiedot (katso [alla](#MedtronicPump-rl-status-rileylink-status)).
 - **Herätä ja viritä** ja **Nollaa RileyLink**: katso alla [Actions](#medtronic-actions).
-- **Poista bolusesto**: näkyy vain hetken boluksen jälkeen, kun **AAPS** odottaa pumpun saavan boluksen annettua. Tapping it ends this wait.
+- **Poista bolusesto**: näkyy vain hetken boluksen jälkeen, kun **AAPS** odottaa pumpun saavan boluksen annettua. Sen napauttaminen lopettaa odotuksen.
 
 (MedtronicPump-pump-history)=
 
-## Pump History
+## Pumpun historia
 
-![Pump history screen with its filter buttons](../images/Medtronic03.png)
+![Pumpun historianäkymä suodatinpainikkeineen](../images/Medtronic03.png)
 
-Pump history is retrieved every 5 minutes and stored locally. Only the previous 24 hours worth of history is stored. This allows for a convenient way to see pump behavior should that be required. The only items stored are those relevant to AAPS and will not include a configuration function that has no relevance.
+Pumpun historia haetaan 5 minuutin välein ja tallennetaan paikallisesti. Vain viimeisten 24 tunnin historia tallennetaan. Näin pumpun toimintaa on helppo tarkastella, jos sitä tarvitaan. Tallennetaan vain AAPS:n kannalta olennaiset kohteet, eikä mukana ole merkityksettömiä asetustoimintoja.
 
 Avaa se napauttamalla pumppunäkymässä **Pumpun historia**. Oletuksena valittuna on **Kaikki**. Napauta jotakin yläreunan suodatinpainikkeista (esimerkiksi **Bolukset**, **Basaalit** tai **Hälytykset**), jos haluat näyttää vain yhden merkintätyypin.
 
 (MedtronicPump-rl-status-rileylink-status)=
 
-## RL Status (RileyLink Status)
+## RL Status (RileyLinkin tila)
 
-![RileyLinkin tila – Asetukset](../images/Medtronic04.png) ![RileyLink Status - History](../images/Medtronic05.png)
+![RileyLinkin tila – Asetukset](../images/Medtronic04.png) ![RileyLinkin tila – Historia](../images/Medtronic05.png)
 
-The RL Status dialog has two tabs:
+RileyLinkin tila -ikkunassa on kaksi välilehteä:
 
-- **Asetukset**: näyttää RileyLink-yhteensopivan laitteen asetukset: Configured Address, Connected Device, Connection Status, Connection Error ja RileyLink Firmware -versiot. Device Type is always Medtronic Pump, Model would be your model, Serial number is configured serial number, Pump Frequency shows which frequency you use, Last Frequency is last frequency used.
+- **Asetukset**: näyttää RileyLink-yhteensopivan laitteen asetukset: Configured Address, Connected Device, Connection Status, Connection Error ja RileyLink Firmware -versiot. ”Laitteen tyyppi” on aina ”Medtronic-pumppu”, malli on pumppusi malli, ”Sarjanumero” on määritetty sarjanumero, ”Pumpun taajuus” näyttää käyttämäsi taajuuden ja ”Viimeksi käytetty taajuus” on viimeksi käytetty taajuus.
 - **Historia**: näyttää viestintähistorian; RileyLink-merkinnät näyttävät RileyLinkin tilamuutokset ja Medtronic-merkinnät näyttävät, mitä komentoja pumppuun lähetettiin.
 
 (medtronic-actions)=
 
-## Actions
+## Toiminnot
 
 Kun Medtronic-ajuri on käytössä, pumppunäkymässä (**Hallinta** > **Pumppu**) on käytettävissä kaksi lisätoimintoa:
 
-- **Herätä ja viritä** – Jos AAPS ei ole saanut yhteyttä pumppuusi pitkään aikaan (yhteys pitäisi muodostua 5 minuutin välein), voit pakottaa virityksen (Tune Up). This will try to contact your pump, by searching all of the possible radio frequencies used by your pump. In the event a successful connection is made the successful frequency will be set as the default. While the tune-up runs, the RileyLink status on the pump screen shows it. If a tune-up fails (for example because the pump was out of range), **AAPS** tries again by itself about every 10 minutes.
+- **Herätä ja viritä** – Jos AAPS ei ole saanut yhteyttä pumppuusi pitkään aikaan (yhteys pitäisi muodostua 5 minuutin välein), voit pakottaa virityksen (Tune Up). Tämä yrittää saada yhteyden pumppuusi käymällä läpi kaikki pumppusi mahdollisesti käyttämät radiotaajuudet. Jos yhteys onnistuu, onnistunut taajuus asetetaan oletukseksi. Virityksen (tune-up) ollessa käynnissä se näkyy pumppunäkymän RileyLink-tilassa. Jos viritys epäonnistuu (esimerkiksi koska pumppu oli kantaman ulkopuolella), **AAPS** yrittää uudelleen itsestään noin 10 minuutin välein.
 - **Nollaa RileyLink** – Jos nollaat RileyLink-yhteensopivan laitteesi, sinun on ehkä käytettävä tätä toimintoa, jotta laite voidaan määrittää uudelleen (taajuus, taajuustyyppi ja koodaus asetetaan).
 
-## Important notes
+## Tärkeitä huomautuksia
 
-### Special attention in NS configuration needed
+### Nightscoutin asetuksiin on kiinnitettävä erityistä huomiota
 
-AAPS is using serial number for synchronization and serial number is exposed to NS. Because knowledge of serial number of old Medtronic pump can be used to control the pump remotely take special care to hardening NS site preventing leakage of SN of your pump. See https://nightscout.github.io/nightscout/security/
+AAPS käyttää synkronointiin sarjanumeroa, ja sarjanumero näkyy Nightscoutissa. Koska vanhan Medtronic-pumpun sarjanumeron tuntemisella voi ohjata pumppua etänä, huolehdi erityisesti Nightscout-sivustosi suojaamisesta, jotta pumppusi sarjanumero ei vuoda. Katso https://nightscout.github.io/nightscout/security/
 
-### OpenAPS users
+### OpenAPS-käyttäjät
 
-OpenAPS users should note that AAPS with Medtronic uses a completely different approach than OpenAPS. Using AAPS the primary method of interacting with the pump is via your phone. In normal use cases it is likely that the only time it is required to use the pump menu is when changing reservoirs. This is very different when using OpenAPS where at least some of a bolus is usually delivered via the quick bolus buttons. In the event the pump is used to manually deliver a bolus there can be issues if AAPS attempts to deliver one at the same time. There are checks to try and prevent issues in such cases but this should still be avoided where possible.
+OpenAPS-käyttäjien kannattaa huomata, että AAPS käyttää Medtronicin kanssa täysin eri lähestymistapaa kuin OpenAPS. AAPS:ää käytettäessä pumppua käytetään ensisijaisesti puhelimen kautta. Tavallisessa käytössä pumpun valikkoa tarvitaan todennäköisesti vain säiliötä vaihdettaessa. Tämä eroaa paljon OpenAPS:stä, jossa ainakin osa boluksesta annetaan yleensä pikabolus-painikkeilla. Jos pumpulla annetaan bolus käsin, voi syntyä ongelmia, jos AAPS yrittää antaa boluksen samaan aikaan. Tällaisten ongelmien estämiseksi on tarkistuksia, mutta tätä tulisi silti välttää aina kun mahdollista.
 
-### Logging
+### Lokitiedot
 
-Jos sinun on tehtävä Medtronic-pumpun toiminnan vianmääritystä, valitse näytön vasemmasta yläkulmasta valikkokuvake ja valitse Ylläpito ja Lokiasetukset. For troubleshooting any Medtronic issues Pump, PumpComm, PumpBTComm should be checked.
+Jos sinun on tehtävä Medtronic-pumpun toiminnan vianmääritystä, valitse näytön vasemmasta yläkulmasta valikkokuvake ja valitse Ylläpito ja Lokiasetukset. Medtronic-ongelmien vianmääritystä varten on tarkistettava Pump, PumpComm ja PumpBTComm.
 
 ### Medtronic CGM
 
-Medtronic CGM is currently NOT supported.
+Medtronic CGM ei ole tällä hetkellä tuettu.
 
-### Manual use of pump
+### Pumpun käyttö käsin
 
-You should avoid manually bolusing or setting TBRs on your pump. All such commands should be sent via AAPS. In the event manual commands are used there must be a delay of at least 3 minutes between them in order to reduce the risk of any issues.
+Vältä boluksien antamista tai tilapäisten basaalien (TBR) asettamista käsin pumpusta. Kaikki tällaiset komennot tulisi lähettää AAPS:n kautta. Jos käytät komentoja käsin, niiden välillä on oltava vähintään 3 minuuttia, jotta ongelmien riski pienenee.
 
-### Timezone changes and DST (Daylight Saving Time) or Traveling with Medtronic Pump and AAPS
+### Aikavyöhykkeen muutokset ja kesäaika (DST) eli matkustaminen Medtronic-pumpun ja AAPS:n kanssa
 
-AAPS will automatically detect Timezone changes and will update the Pump's time when your phone switches to the new time.
+AAPS tunnistaa aikavyöhykkeen muutokset automaattisesti ja päivittää pumpun ajan, kun puhelimesi siirtyy uuteen aikaan.
 
-Traveling east means you are going to be adding hours to the current time (ex. from GMT+0 to GMT+2), which will not result in any issues as there will be no overlap (e.g. it won't be possible to have the same hour twice). Traveling west, however, can result in issues as you are effectively going back in time, which can result in incorrect IOB data.
+Itään matkustaminen tarkoittaa, että nykyiseen aikaan lisätään tunteja (esim. GMT+0:sta GMT+2:een), mikä ei aiheuta ongelmia, koska päällekkäisyyttä ei synny (eli sama tunti ei voi esiintyä kahdesti). Länteen matkustaminen voi kuitenkin aiheuttaa ongelmia, koska käytännössä palaat ajassa taaksepäin, mikä voi johtaa virheellisiin IOB-tietoihin.
 
-The issues seen when traveling west are known to the developers and work on a possible solution is ongoing. See https://github.com/andyrozman/RileyLinkAAPS/issues/145 for more detail. For now, please be aware that this issue may occur and carefully monitor when changing time zones.
+Kehittäjät tietävät länteen matkustamisen ongelmat, ja mahdollista ratkaisua työstetään. Lisätietoja löydät osoitteesta https://github.com/andyrozman/RileyLinkAAPS/issues/145 Toistaiseksi ole tietoinen siitä, että tämä ongelma voi ilmetä, ja seuraa tilannetta tarkasti, kun vaihdat aikavyöhykettä.
 
-### Is a GNARL a fully compatible Rileylink compatible device?
+### Onko GNARL täysin yhteensopiva Rileylink-yhteensopiva laite?
 
-The GNARL code fully supports all of the functions used by the Medtronic driver in AAPS which means it is fully compatible. It is important to note that this will require additional work as you will have to source compatible hardware and then load the GNARL code on to the device.
+GNARL-koodi tukee täysin kaikkia AAPS:n Medtronic-ajurin käyttämiä toimintoja, joten se on täysin yhteensopiva. On tärkeää huomata, että tämä vaatii lisätyötä, koska sinun on hankittava yhteensopiva laitteisto ja ladattava GNARL-koodi laitteeseen.
 
-**Note from author:** Please note that the GNARL software is still experimental and lightly tested, and should not be considered as safe to use as a RileyLink.
+**Tekijän huomautus:** GNARL-ohjelmisto on yhä kokeellinen ja vain vähän testattu, eikä sitä pidä pitää yhtä turvallisena käyttää kuin RileyLinkiä.
 
 (MedtronicPump-faq)=
 
-## FAQ
+## UKK
 
 (MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump)=
 
-### What to do if I lose connection to RileyLink and/or pump?
+### Mitä teen, jos yhteys RileyLinkiin ja/tai pumppuun katkeaa?
 
-There are a number of options to try and resolve connectivity issues.
+Yhteysongelmien ratkaisemiseksi voit kokeilla useita keinoja.
 
 - Napauta pumppunäkymässä (**Hallinta** > **Pumppu**) **Herätä ja viritä**, kuten yllä on kuvattu.
-- Disable Bluetooth on your phone, wait 10 seconds and then enable it again. This will force the Rileylink device to reconnect to the phone.
-- Reset the Rileylink device. Sen jälkeen sinun on napautettava pumppunäkymässä (**Hallinta** > **Pumppu**) **Nollaa RileyLink**.
-- Other users have found the following steps to be effective in restoring connectivity when other methods have not: 
-    1. Restart the phone
-    2. *While* the phone is restarting restart the Rileylink device
-    3. Open AAPS and allow the connection to restore
+- Poista Bluetooth käytöstä puhelimessasi, odota 10 sekuntia ja ota se sitten uudelleen käyttöön. Tämä pakottaa Rileylink-laitteen muodostamaan yhteyden puhelimeen uudelleen.
+- Nollaa Rileylink-laite. Sen jälkeen sinun on napautettava pumppunäkymässä (**Hallinta** > **Pumppu**) **Nollaa RileyLink**.
+- Muut käyttäjät ovat todenneet seuraavien vaiheiden palauttavan yhteyden, kun muut keinot eivät ole auttaneet: 
+    1. Käynnistä puhelin uudelleen
+    2. Käynnistä Rileylink-laite uudelleen *samalla, kun* puhelin käynnistyy uudelleen
+    3. Avaa AAPS ja anna yhteyden palautua
 
-### How to determine what Frequency my pump uses
+### Miten selvitän, mitä taajuutta pumppuni käyttää
 
-![Pump Model](../images/Medtronic06.png)
+![Pumpun malli](../images/Medtronic06.png)
 
-On the back of the pump you will find a line detailing your model number along with a special 3 letter code. The first two letters determine the frequency type and the last one determines color. Here are possible values for Frequency:
+Pumpun takapuolelta löydät rivin, jossa on mallinumerosi sekä erityinen 3 kirjaimen koodi. Kaksi ensimmäistä kirjainta määräävät taajuustyypin ja viimeinen värin. Taajuuden mahdolliset arvot ovat:
 
 - NA – Pohjois-Amerikka (taajuuden valinnassa sinun on valittava ”Yhdysvallat ja Kanada (916 MHz)”)
 - CA – Kanada (taajuuden valinnassa sinun on valittava ”Yhdysvallat ja Kanada (916 MHz)”)
@@ -226,17 +226,17 @@ On the back of the pump you will find a line detailing your model number along w
 
 ### Näin korjaat ”Pumppu ei ole tavoitettavissa” -virheen
 
-Jotkin Medtronic-pumput ilmoittavat ”Pumppu ei ole tavoitettavissa” -virheestä **AAPS**-päivityksen jälkeen. To fix it, change the encoding type:
+Jotkin Medtronic-pumput ilmoittavat ”Pumppu ei ole tavoitettavissa” -virheestä **AAPS**-päivityksen jälkeen. Korjaa se vaihtamalla koodaustyyppiä:
 
 1. Siirry kohtaan **Kokoonpano** > **Pumppu** ja napauta **Medtronic**-kortissa **Asetukset**.
 2. Aseta **Medtronic-koodaus** -asetukseksi **Laitteistopohjainen 4b6b-koodaus**.
 
-## Where to get help
+## Mistä saat apua
 
-Development of the Medtronic driver is done by the community on a **volunteer** basis. Before requesting help, please:
+Medtronic-ajurin kehittää yhteisö **vapaaehtoisvoimin**. Ennen kuin pyydät apua:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **Lue** tämän dokumentaation asiaa koskeva kohta ja varmista, miten ominaisuuden on tarkoitus toimia.
+2. **Kysy** [Discordin](https://discord.gg/4fQUWHZ4Mw) *#AAPS*-kanavalla tai jollakin muulla [yhteisön kanavalla](../GettingHelp/WhereCanIGetHelp.md).
+3. **Ilmoita viasta**: hae ensin [olemassa olevista ilmoituksista (issues)](https://github.com/nightscout/AndroidAPS/issues); jos ongelmaasi ei ole listattu, avaa [uusi ilmoitus](https://github.com/nightscout/AndroidAPS/issues) ja liitä mukaan [lokitiedostosi](../GettingHelp/AccessingLogFiles.md).
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+Kun pyydät apua, kerro puhelimesi merkki ja malli, Android-versio, **AAPS**-versio sekä selkeä kuvaus ongelmasta (mikä muuttui ja milloin se viimeksi toimi).

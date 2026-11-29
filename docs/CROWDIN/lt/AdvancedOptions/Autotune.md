@@ -2,7 +2,7 @@
 
 Autotune įskiepis yra OpenAPS autotune algoritmo įgyvendinimas AAPS programėlėje. Jis analizuoja jūsų naujausią AAPS istoriją ir siūlo, kaip pakoreguoti valandinę bazę, JIF ir IA.
 
-Autotune Plugin is available in AAPS releases since [3.4](#version3400) but is hidden by default.
+Autotune įskiepis pasiekiamas AAPS versijose nuo [3.4](#version3400), tačiau pagal numatytuosius nustatymus yra paslėptas.
 
 (autotune-how-autotune-calculates-adjustments)=
 ## Kaip Autotune apskaičiuoja pakeitimus

@@ -27,7 +27,7 @@ Omnipod 5 sürücüsü, [Omnipod DASH sürücüsü](../CompatiblePumps/OmnipodDA
 DASH'ten temel farkı **kişisel sertifikadır**. **AAPS**, bir Omnipod 5 Pod'u ile eşleşmek için bu sertifikaya ihtiyaç duyar. Sertifikayı ilk Pod'unuzu etkinleştirmeden önce bir kez, GitHub hesabınızla oturum açarak alırsınız (bkz. [Omnipod 5 sertifikanızı alın](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
-## Requirements
+## Gereksinimler
 
 - Omnipod 5 Pod'ları.
 - Bluetooth Low Energy destekli uyumlu bir Android telefon (bkz. [Telefonlar](../Getting-Started/Phones.md)).

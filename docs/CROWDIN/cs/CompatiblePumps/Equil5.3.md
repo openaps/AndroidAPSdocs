@@ -10,8 +10,8 @@ Tento návod popisuje nastavení inzulínové pumpy Equil.
 ## Možnosti pumpy s AAPS
 
 * Patch pumpa bez hadičky, která komunikuje s **AAPS** přes vestavěný Bluetooth vašeho telefonu, bez dalšího komunikačního zařízení.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** považuje Equil za patch pumpu se zásobníkem 200 U: hlavní obrazovka zobrazuje kontrolky stavu patch pumpy. Naplnění zásobníku, plnění (prime) a výměna baterie se provádějí v průvodcích pumpy, proto se **Výměna baterie pumpy** nenabízí.
+* **Plnění/doplňování** se nabízí v panelu **Spravovat**, v Rychlém spuštění a v rozbaleném stavovém panelu na hlavní obrazovce. Používejte ho jen tehdy, když je pumpa **sejmutá ze základny**, aby inzulín šel do vzduchu: jako každé plnění se nezapočítává do IOB, takže plnění, když je pumpa připojená, podá inzulín, o kterém smyčka neví.
 * Když je pumpa pozastavená nebo zastavená, **AAPS** zaznamená dočasný bazál 0 U/h, takže se do IOB nezapočítává žádný bazální inzulín.
 * Letní čas a změny časového pásma musíte řešit ručně.
 
@@ -43,7 +43,7 @@ Nastavení Equil otevřete tlačítkem **Nastavení** na kartě **Equil** nebo i
 ![Nastavení ovladače Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Upozornění na nízký stav baterie**: upozorní vás, když je baterie pumpy slabá.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Alarm nízkého stavu zásobníku**: upozorní vás, když v zásobníku dochází inzulín.
 * **Typ výstrahy**: jak vás pumpa upozorňuje: **Ztlumit**, **Pouze vibrovat**, **Pouze zvuky** nebo **Vibrace a zvuky**.
 * **Rychlost bolusu**: jak rychle se bolus podá: **1,5 U/min (standardní)**, **3 U/min**, **6 U/min** nebo **12 U/min**. Rychlejší bolus může způsobit více alarmů okluze.
 

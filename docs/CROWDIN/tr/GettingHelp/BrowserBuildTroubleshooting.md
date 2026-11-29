@@ -10,89 +10,89 @@ Bu sayfa, [Tarayıcı ile oluşturma](../SettingUpAaps/BrowserBuild.md) için so
 
 ## AAPS Builder
 
-### Step 1: the repository
+### Adım 1: depo
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### "my-aaps already exists in this account" (my-aaps bu hesapta zaten var)
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Depo zaten var](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Bu depo zaten sizde var, örneğin daha önceki bir denemeden. GitHub sekmesini kapatın, kurulum sayfasının 1. adımında bu adı koruyun ve devam edin. Bu depo için 2. ve 3. adımları zaten yaptıysanız, anahtarınız hâlâ içindedir: [4. adımla](#aaps-builder-step4) devam edin. Depo kurulum sayfasının daha eski bir sürümüyle oluşturulduysa, iş akışını [AAPS'i güncelleme](#aaps-builder-updates) bölümünde anlatıldığı gibi bir kez güncelleyin. Temiz bir başlangıç mı istiyorsunuz? Başka bir ad yazın, örneğin `my-aaps-2`, ve 2. adımda aynı anahtar deposunu kullanın.
 
 (aaps-builder-ts-user-not-found)=
 
-#### "No GitHub user with this name"
+#### "No GitHub user with this name" (bu adla bir GitHub kullanıcısı yok)
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![GitHub kullanıcısı yok](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - 1. adımda **"No GitHub user with this name"** (bu adla bir GitHub kullanıcısı yok): e-posta adresinizi değil, GitHub profilinizde gösterildiği şekliyle GitHub kullanıcı adınızı yazın.
 - **"Build AAPS" veya "Run workflow" düğmesi yok ya da depo boş**: depo şablondan oluşturulmamıştır. Onu silin (**Settings** → sayfanın en altı → **Delete this repository**) ve **Create my private repository** (özel depomu oluştur) düğmesiyle [1. adımı](#aaps-builder-step1) yeniden yapın.
 
-### Step 3: the secret
+### Adım 3: secret
 
 (aaps-builder-ts-404)=
 
-#### "Page not found" (404)
+#### "Page not found" (404) (sayfa bulunamadı)
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
 - **Kurulum sayfası GitHub'ı açtığında "Page not found" (404)**: aynı tarayıcıda github.com'a giriş yapın (giriş yapmadığınızda GitHub özel depolar için 404 gösterir). Giriş yaptıysanız, kurulum sayfasının 1. adımındaki kullanıcı adı veya depo adı deponuzla eşleşmiyordur. Adları tam olarak yazın.
 
-### Step 4: the build
+### Adım 4: oluşturma
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### "This workflow does not exist" (bu iş akışı yok)
 
-![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
+!["This workflow does not exist" mesajı](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Depo oluşturulduktan hemen sonra GitHub iş akışı dosyasını henüz okumamış olabilir: **Actions** sekmesinde **Build AAPS** yoktur ve **Run workflow** düğmesi görünmez. Dosyadaki küçük bir değişiklik, GitHub'ın dosyayı okumasını sağlar:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. Deponuzda **Code** sekmesini, ardından `.github` klasörünü, ardından `workflows` klasörünü, ardından `build.yml` dosyasını açın.
+2. Dosyanın sağ üstündeki **⋯** menüsüne, ardından **Edit file… In place** seçeneğine dokunun (bilgisayarda kaleme tıklayın).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Dosya menüsü](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Metnin en sonuna dokunun ve boş bir satır ekleyin (Enter). Üstteki **Commit changes…** düğmesine dokunun.
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![Düzenleyici](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. **Commit changes** düğmesine yeniden dokunun.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. **Actions** sekmesini yeniden açın: **Build AAPS** artık iş akışları listesindedir (telefonda liste, **All workflows** yazısının solundaki simgeyle açılır). Ona, ardından **Run workflow** düğmesine dokunun.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![İş akışları listesi](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### Oluşturma başarısız oldu (kırmızı çarpı)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. Kurulum sayfasında **Open my builds** (oluşturmalarımı aç) düğmesine dokunun ve kırmızı çarpılı oluşturmaya dokunun.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Başarısız oluşturma](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. Oluşturmanın sayfası **Failure** (başarısız) durumunu ve hangi bölümün başarısız olduğunu gösterir: **AAPS / Check** (depo, secret, sürüm veya varyant: hiçbir şey oluşturulmadı) ya da **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Oluşturma sayfası: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Parmağınız diyagramda değil metnin üzerindeyken **Annotations** (açıklamalar) bölümüne kaydırın. Kırmızı satırlar sorunu açıklar: mesajın tamamını okumak için **Show more** (daha fazla göster) seçeneğine dokunun, sonra mesajı aşağıda bulun.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **"Secret KEYSTORE_SET is missing"** (KEYSTORE_SET secret'ı eksik): kurulum sayfasının 3. adımını yapın.
 - **Oluşturma "This repository is PUBLIC" (bu depo herkese açık) mesajıyla duruyor**: deponuzda **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private** yolunu açın (görünürlüğü özel yapın), ardından yeniden oluşturun.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
+- **"Version … does not exist"** (sürüm … yok): yalnızca **AAPS**'in yayımlanmış sürümleri oluşturulabilir; bunlar nightscout/AndroidAPS'in [etiketler sayfasındaki](https://github.com/nightscout/AndroidAPS/tags) sürümlerdir, örneğin `3.3.2.0`. `dev` gibi bir dal adı çalışmaz. `latest` kullanın veya bir etiketi tam olarak listelendiği gibi yazın.
 - **"Variant … is not supported"** (varyant … desteklenmiyor): iş akışı dosyanız daha eski bir sürümdür. Onu [AAPS'i güncelleme](#aaps-builder-updates) bölümünde açıklandığı gibi değiştirin.
 - **"The secret is too short"** (secret çok kısa), **"The secret is not a valid code"** (secret geçerli bir kod değil) veya **"The secret does not contain a keystore"** (secret bir anahtar deposu içermiyor): secret'a yanlış metin yapıştırılmıştır; çoğu zaman `KEYSTORE_SET` kelimesinin kendisi veya kodun yalnızca bir kısmı. Deponuzda **Settings** → **Secrets and variables** → **Actions** yolunu açın, `KEYSTORE_SET` öğesini düzenleyin ve **Copy secret** (secret'ı kopyala) ile aldığınız uzun kodu yeniden yapıştırın (kurulum sayfasını kapattıysanız önce 2. adımı yeniden yapın).
 - **"Keystore, password or alias is wrong"** (anahtar deposu, parola veya takma ad yanlış): anahtar deponuzun parolasını ve takma adını kontrol edin, ardından kurulum sayfasının 2. ve 3. adımlarını yeniden yapın.
 - **"Google Drive access has expired or was revoked"** (Google Drive erişiminin süresi doldu veya erişim geri alındı): [6. adımı](#aaps-builder-google-drive) yeniden yapın ve `GDRIVE_OAUTH2` secret'ını güncelleyin.
-- **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Secret'larınızın içeriğini asla paylaşmayın.
+- **"Process completed with exit code 1" (işlem 1 çıkış koduyla tamamlandı) ve yalnızca `services.gradle.org` bağlantısını içeren kırmızı bir satır**, bir dakikadan kısa sürede: oluşturma, uygulamayı oluşturmak için gereken bir araç olan Gradle'ı indiremedi. Gradle web sitesi yanıt vermiyordu. Deponuz ve ayarlarınız sorunsuzdur. Yarım saat bekleyin, ardından [oluşturmayı yeniden çalıştırın](#aaps-ci-rerun).
+- **Başka bir hata**: [oluşturma günlüğünü okuyun](#aaps-ci-read-the-logs), ardından [oluşturmayı yeniden çalıştırın](#aaps-ci-rerun). Yine aynı şekilde başarısız olursa, başarısız adımın adı ve hata satırlarıyla birlikte yardım isteyin. Secret'larınızın içeriğini asla paylaşmayın.
 
-### Step 5: the app
+### Adım 5: uygulama
 
 - **Download bağlantısı yok veya GitHub uygulaması açıldı**: GitHub uygulaması oluşturmaları indiremez. Oluşturmayı [5. adımda](#aaps-builder-step5) açıklandığı gibi Chrome'da açın. GitHub bağlantılarının uygulamada açılmasını durdurmak için: Android **Settings** (Ayarlar) → **Apps** (Uygulamalar) → **GitHub** → **Open by default** (Varsayılan olarak aç) → **Open supported links** (Desteklenen bağlantıları aç) seçeneğini kapatın.
 

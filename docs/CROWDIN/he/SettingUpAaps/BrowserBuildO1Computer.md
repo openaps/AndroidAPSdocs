@@ -13,13 +13,13 @@
 
 ## 2. הפעלת שרת מקומי ויצירת ה-keystore
 
-Use a computer (supports Windows/Mac/Linux)
+שימוש במחשב (תומך ב-Windows/Mac/Linux)
 
-Open the webpage [https://simplewebserver.org/download.html](https://simplewebserver.org/download.html)
+פתחו את דף האינטרנט [https://simplewebserver.org/download.html](https://simplewebserver.org/download.html)
 
 התקינו את Simple Web Server<br/> משתמשי Windows או Mac יכולים להתקין אותו מ-Microsoft Store או מ-Mac App Store.<br/> אם הדפדפן שואל אם לפתוח את אפליקציית החנות, אשרו זאת.<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server_store.png)<br/>
 
-Example on Mac:
+דוגמה ב-Mac:
 
 - get → install → open<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server.png)<br/><br/>
 

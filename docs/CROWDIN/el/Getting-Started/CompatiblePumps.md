@@ -39,7 +39,7 @@
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth· ο οδηγός είναι υπό ανάπτυξη, μόνο δοκιμαστικές εκδόσεις)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) (χρειάζεται [πρόσθετη συσκευή επικοινωνίας](#CompatiblePumps-additional-communication-device))
 
 ## Η αντλία μου δεν είναι στη λίστα

@@ -3,7 +3,7 @@
 # Opzione 1 · iPhone / iPad – Genera un nuovo keystore
 
 ```{note}
-[Option 1](BrowserBuildO1.md) (generate a new keystore) on **iPhone / iPad** (iPad shown as an example).
+[Opzione 1](BrowserBuildO1.md) (genera un nuovo keystore) su **iPhone / iPad** (come esempio si usa un iPad).
 ```
 
 ## 1. Scarica il file di preparazione
@@ -13,7 +13,7 @@
 
 ## 2. Apri il file di preparazione e genera il keystore
 
-Compatible with iOS (using iPad as an example)
+Compatibile con iOS (come esempio si usa un iPad)
 <!--crowdin: exclude-->
 
 <div align="center" style="max-width: 360px; margin: auto; margin-bottom: 2em;">

@@ -4,7 +4,7 @@
 
 La procédure décrite ci-dessous concerne seulement les pompes à tubulure. Elle ne s'applique pas aux pompes patch comme Omnipod, Medtrum Nano, Accu-Chek Solo, etc. Cette procédure est parfois appelée « changement de set » : un changement de set « complet » comprend le réservoir d'insuline et la canule, un changement de set « partiel » ne concerne que la canule.
 
-Les pompes patch se remplissent et s'amorcent elles-mêmes dans leur propre assistant d'activation, et leur canule est déjà dans le corps. **AAPS** ne propose pas d'amorçage pour elles : **Amorcer/Remplir** n'apparaît ni dans le panneau **Gestion** ni dans QuickLaunch. The exception is the [Equil](../CompatiblePumps/Equil5.3.md), which can be taken off its base plate and primed into the air. Voir la page de votre pompe dans [Pompes compatibles](../Getting-Started/CompatiblePumps.md).
+Les pompes patch se remplissent et s'amorcent elles-mêmes dans leur propre assistant d'activation, et leur canule est déjà dans le corps. **AAPS** ne propose pas d'amorçage pour elles : **Amorcer/Remplir** n'apparaît ni dans le panneau **Gestion** ni dans QuickLaunch. L'exception est l'[Equil](../CompatiblePumps/Equil5.3.md), qui peut être retirée de sa plaque de base et amorcée dans l'air. Voir la page de votre pompe dans [Pompes compatibles](../Getting-Started/CompatiblePumps.md).
 
 Le changement physique de la cartouche ou du réservoir ne peut pas se faire depuis **AAPS** : il doit être fait directement sur la pompe. Une fois le changement fait, il doit être enregistré manuellement dans **AAPS**.
 
@@ -31,7 +31,7 @@ Le changement physique de la cartouche ou du réservoir ne peut pas se faire dep
 * Vous pouvez régler les quantités d'amorçage par défaut dans les paramètres **Amorcer/Remplir** — tapez « amorcer » dans la barre de recherche de l'écran principal pour les ouvrir (voir [Préférences](../SettingUpAaps/Preferences.md)). Consultez la notice dans votre boîte de canules pour savoir combien d'unités il faut amorcer pour votre canule (cela dépend de la longueur de l'aiguille et de la tubulure).
 
 * L'insuline délivrée avec la fonction d'amorçage n'est pas prise en compte par **AAPS** pour calculer l'insuline active (IA), et elle est marquée « Amorcer » dans l'[Historique Traitements](#aaps-screens-treatments).
-* **Prime/Fill** also works while the pump is [disconnected](#pumps-cannulas-disconnecting) in **AAPS**, so you do not need to reconnect the pump before priming a new set. It is refused only while the pump itself reports that it is suspended.
+* **Amorcer/Remplir** fonctionne aussi quand la pompe est [déconnectée](#pumps-cannulas-disconnecting) dans **AAPS**, vous n'avez donc pas besoin de reconnecter la pompe avant d'amorcer un nouveau set de perfusion. Il est refusé uniquement quand la pompe elle-même indique qu'elle est suspendue.
 
 * Toute insuline donnée en bolus depuis la pompe pendant une déconnexion de la pompe n'est pas non plus prise en compte par **AAPS**. Si vous faites un bolus directement depuis la pompe pendant qu'**AAPS** est déconnecté, vous pouvez, une fois la pompe reconnectée, déclarer cette insuline (sans la délivrer) dans la boîte de dialogue **Insuline** (voir [Déclarer de l'insuline délivrée sans faire de bolus](#pumps-cannulas-announce-insulin) ci-dessous).
 
@@ -58,7 +58,7 @@ Comme vous ne recevez pas d'insuline pendant que la pompe est déconnectée, vou
 (pumps-cannulas-announce-insulin)=
 ## Déclarer de l'insuline délivrée sans faire de bolus
 
-To announce insulin delivered from the pump either while **AAPS** was disconnected, or from pen injections: open the [Insulin dialog](#aaps-screens-buttons-insulin) (**Treatments** in the bottom navigation, or a QuickLaunch button), enter the amount in units and enable **Bolus will be recorded only (not delivered by pump)**. Une ligne **Heure** (réglée sur **Maintenant**) vous permet alors d'enregistrer l'heure réelle de l'injection : vous pouvez l'ignorer si l'injection est récente. Si le bolus a été donné il y a un certain temps, utilisez **-** pour reculer l'heure (_par ex._ -30 min), ou ouvrez la ligne avec le chevron pour choisir la date et l'heure exactes. **AAPS** tiendra alors compte de la durée d'action de l'insuline et calculera en conséquence l'insuline restante dans le corps.
+Pour signaler de l'insuline délivrée par la pompe pendant qu'**AAPS** était déconnecté, ou injectée au stylo : ouvrez la [boîte de dialogue Insuline](#aaps-screens-buttons-insulin) (**Traitements** dans la barre de navigation en bas, ou un bouton QuickLaunch), saisissez la quantité en unités et activez **Les bolus seront seulement enregistrés (pas délivrés par la pompe)**. Une ligne **Heure** (réglée sur **Maintenant**) vous permet alors d'enregistrer l'heure réelle de l'injection : vous pouvez l'ignorer si l'injection est récente. Si le bolus a été donné il y a un certain temps, utilisez **-** pour reculer l'heure (_par ex._ -30 min), ou ouvrez la ligne avec le chevron pour choisir la date et l'heure exactes. **AAPS** tiendra alors compte de la durée d'action de l'insuline et calculera en conséquence l'insuline restante dans le corps.
 
 Si vous utilisez **AAPS** en tant qu'aidant, vous pouvez très facilement déconnecter (et reconnecter) la pompe à distance par [commande SMS](../RemoteFeatures/SMSCommands.md), avec des commandes comme "pump disconnect 120" et "pump connect 120". La durée de la déconnexion à distance va de 1 à 120 min (dans cet exemple, elle est de 120 minutes). C'est très utile si le téléphone **AAPS** est difficile d'accès pour vous : rangé dans la ceinture de pompe d'un enfant qui court vers la piscine, ou bien gardé de près (ou utilisé) par un adolescent.
 
@@ -93,7 +93,7 @@ Le choix de la stratégie est très personnel : le mieux est d'essayer pour tro
 
 ![Boîte de dialogue Profil utilisateur pour la rotation du site](../images/SiteRotation/Type.png)
 
-*Note: this setting decides whether the Site Rotation dialog (Edit mode) opens automatically when a new entry is made with the "Prime/Fill" button or the "Sensor Insert" button.*
+*Remarque : ce paramètre détermine si la boîte de dialogue Rotation du site (mode Modifier) s'ouvre automatiquement quand une nouvelle entrée est créée avec le bouton « Amorcer/Remplir » ou le bouton « Insertion Capteur ».*
 
 - Pour un changement de site fait directement sur la pompe, vous devez ouvrir le mode Affichage et éditer la nouvelle entrée pour choisir la localisation et la flèche
 
@@ -101,7 +101,7 @@ Le mode Édition vous permet de choisir la localisation, la flèche et la remarq
 
 - L'entrée en cours d'édition est affichée sous les images du corps, avec l'icône de son type (canule ou capteur)
 - Les vues de face et de dos sont affichées côte à côte : appuyez sur la zone où vous l'avez posé
-- Once a site is selected (highlighted in green), the list below shows all entries made in this site in the past 45 days.
+- Une fois un site choisi (surligné en vert), la liste en dessous affiche toutes les entrées faites sur ce site au cours des 45 derniers jours.
 
 ![Mode Édition](../images/SiteRotation/EditMode.png)
 

@@ -1,45 +1,45 @@
-# Custom Watchface Reference Document
+# מסמך עזר לפני שעון מותאמים אישית
 
-This page is for designers of new Watchfaces. It will list all the keywords and features available when you want to create or animate a new watchface.
+דף זה מיועד למעצבי פני שעון חדשים. הוא מפרט את כל מילות המפתח והתכונות הזמינות ליצירה או להנפשה של פני שעון חדשים.
 
-- New features and keys available in Custom Watchface V2 (Wear apk 3.3.0 or above) are available [here](#cwf-reference-new-v2-features)
+- תכונות ומפתחות חדשים הזמינים ב-Custom Watchface V2 (Wear apk ‏3.3.0 ומעלה) מופיעים [כאן](#cwf-reference-new-v2-features)
 
-## Custom Watchface Format
+## פורמט פני שעון מותאמים אישית
 
-Custom Watchface is an open format designed for AAPS and associated to the new "AAPS (Custom)" watchface available on Watch.
+Custom Watchface הוא פורמט פתוח שתוכנן עבור AAPS ומשויך לפני השעון החדשים "AAPS (Custom)" הזמינים בשעון.
 
-The Watchface file is a simple zip file, but to be recognized as a Watchface file, the zip file must contain the following files:
+קובץ פני השעון הוא קובץ zip פשוט, אך כדי שיזוהה כקובץ פני שעון, הוא חייב לכלול את הקבצים הבאים:
 
-- One image file named CustomWatchface (can be bitmap files `CustomWatchface.jpg`, `CustomWatchface.png` or a vector `CustomWatchface.svg`). קובץ זה הוא הסמל הקטן המשמש לבחירת פני השעון כאשר לוחצים על "טעינת פני שעון", וגם התמונה המוצגת בתוסף Wear של AAPS.
-- One file named `CustomWatchface.json` (see [JSON structure](#cwf-reference-json-structure) below). This second file is the core file that will include all information required to design the watchface. This json file must be valid (it's probably the most tricky point when you edit manually this file within a text editor, because a missing or additional comma is enough to break the json format). This JSON file must also include a `"metadata"` block with a `"name"` key with not empty value. This will be the name of your custom watchface (see [Metadata settings](#cwf-reference-metadata-settings) below)
-- the size of this zip should be as small as possible (less than about 500kb). If this file is too big, it will just be blocked and not transmitted to the watch.
+- קובץ תמונה אחד בשם CustomWatchface (יכול להיות קובץ מפת סיביות `CustomWatchface.jpg`, `CustomWatchface.png` או קובץ וקטורי `CustomWatchface.svg`). קובץ זה הוא הסמל הקטן המשמש לבחירת פני השעון כאשר לוחצים על "טעינת פני שעון", וגם התמונה המוצגת בתוסף Wear של AAPS.
+- קובץ אחד בשם `CustomWatchface.json` (ראו [מבנה JSON](#cwf-reference-json-structure) להלן). הקובץ השני הוא הקובץ המרכזי שיכלול את כל המידע הנדרש לעיצוב פני השעון. קובץ json זה חייב להיות תקין (זו כנראה הנקודה המאתגרת ביותר כשעורכים אותו ידנית בעורך טקסט, מכיוון שדי בפסיק חסר או נוסף כדי לשבור את פורמט json). קובץ JSON זה חייב לכלול גם בלוק `"metadata"` ובו מפתח `"name"` עם ערך שאינו ריק. זה יהיה שם פני השעון המותאמים אישית שלכם (ראו [הגדרות מטא-נתונים](#cwf-reference-metadata-settings) להלן).
+- גודל קובץ zip זה צריך להיות קטן ככל האפשר (פחות מכ-500kb). אם הקובץ גדול מדי, הוא פשוט ייחסם ולא יועבר לשעון.
 
-The zip file can also contain some additional resource files:
+קובץ zip יכול לכלול גם קובצי משאבים נוספים:
 
-- Hardcoded file names for images that will be used used in standard views included in the watchface (like `Background`, `CoverChart`... see [List of hardcoded resource files](#cwf-reference-list-of-hardcoded-resource-files) below). All these files can be either `jpg`, `png` or `svg` format. but for most of them, you will have to use `png` or `svg` that manage transparency (jpg are smaller in size compared to png, but with no transparency). Note that the best quality associated to the smallest size will generally be with svg files (vector format).
-- Additional resource files with free names. These additional files can be either image files, or font files (`ttf` and `otf` format are accepted for fonts). Note that for these additional files, the `filename` (without extension) will be used as the keyValue, within JSON file, to specify where or when these files should be used.
-  - image files are often used as background of text views or for dynamic animation (like battery level from 0% to 100%)
-  - font files allow you to use dedicated fonts within your watchface
+- שמות קבצים קבועים בקוד עבור תמונות שישמשו בתצוגות הרגילות הכלולות בפני השעון (כגון `Background`, `CoverChart`... ראו [רשימת קובצי משאבים הקבועים בקוד](#cwf-reference-list-of-hardcoded-resource-files) להלן). כל הקבצים האלה יכולים להיות בפורמט `jpg`, `png` או `svg`. אך עבור רובם תצטרכו להשתמש ב-`png` או `svg`, התומכים בשקיפות (קובצי jpg קטנים יותר מ-png, אך אינם תומכים בשקיפות). שימו לב שבדרך כלל קובצי svg (פורמט וקטורי) נותנים את האיכות הטובה ביותר עם הגודל הקטן ביותר.
+- קובצי משאבים נוספים עם שמות לבחירתכם. קבצים נוספים אלה יכולים להיות קובצי תמונות או קובצי גופנים (הפורמטים `ttf` ו-`otf` נתמכים עבור גופנים). שימו לב שעבור קבצים נוספים אלה, `filename` (ללא סיומת) ישמש כ-keyValue בקובץ JSON כדי לציין היכן או מתי יש להשתמש בקבצים אלה.
+  - קובצי תמונות משמשים לעיתים קרובות כרקע לתצוגות טקסט או להנפשה דינמית (כגון רמת סוללה מ-0% עד 100%).
+  - קובצי גופנים מאפשרים להשתמש בגופנים ייעודיים בפני השעון שלכם.
 
 (cwf-reference-json-structure)=
 
-## JSON Structure
+## מבנה JSON
 
-JSON files can be edited in Notepad (or notepad++) text editor (prefer notepad++ that recognize JSON and use color formatting)
+ניתן לערוך קובצי JSON בעורך הטקסט Notepad (או notepad++; עדיף notepad++, שמזהה JSON ומשתמש בעיצוב צבעוני).
 
-- it contains string keys `"string_key":` and key values that can be strings like `"key value"`, integer, boolean like `true`or `false` or block of data.
-- each value is separated by a comma `,`
-- A block of data starts by `{`  and ends by `}`
-- the json file is a whole block so it starts by  `{`  and ends by `}`, and inside this file all embedded blocks are associated to a `"key"` that should be unique within the block
-- To improve readability of json file, it's generally indented (each new key is on a new line, each new block is shifted on the right by 4 spaces characters)
+- הקובץ כולל מפתחות מחרוזת `"string_key":` וערכי מפתחות, שיכולים להיות מחרוזות כגון `"key value"`, מספרים שלמים, ערכים בוליאניים כגון `true` או `false`, או בלוק נתונים.
+- כל ערך מופרד בפסיק `,`
+- בלוק נתונים מתחיל ב-`{` ומסתיים ב-`}`
+- קובץ json הוא בלוק שלם, ולכן הוא מתחיל ב-`{` ומסתיים ב-`}`. בתוך הקובץ, כל הבלוקים המקוננים משויכים ל-`"key"` שצריך להיות ייחודי בתוך הבלוק.
+- כדי לשפר את הקריאות של קובץ json, בדרך כלל משתמשים בהזחה (כל מפתח חדש בשורה חדשה, וכל בלוק חדש מוזח ימינה ב-4 תווי רווח).
 
 (cwf-reference-metadata-settings)=
 
-### Metadata Settings
+### הגדרות מטא-נתונים
 
-This block is the first block included into the json file and is mandatory. It contains all the information associated to this watchface, like the name, the author, the date of creation or update, the author version or the plugin version.
+זהו הבלוק הראשון בקובץ json, והוא חובה. הוא כולל את כל המידע המשויך לפני שעון אלה, כגון השם, היוצר, תאריך היצירה או העדכון, גרסת היוצר או גרסת התוסף.
 
-See below an example of metadata block:
+להלן דוגמה לבלוק מטא-נתונים:
 
 ```text
 "metadata": {
@@ -52,17 +52,17 @@ See below an example of metadata block:
 },
 ```
 
-Note that `/` used for the date is a special character, so to be recognize correctly within json file, you have to put before an "escape" character `\`
+שימו לב ש-`/` המשמש בתאריך הוא תו מיוחד, ולכן כדי שיזוהה כראוי בקובץ json, עליכם להציב לפניו תו מילוט `\`.
 
-You can see in some json file an additional key `"filename"`, this key will be automatically created or updated when the custom watchface will be loaded within AAPS (it will be used to show to the user the zip filename within exports folder), so you can remove this key within metadata block.
+בחלק מקובצי json ניתן לראות מפתח נוסף `"filename"`. מפתח זה ייווצר או יעודכן אוטומטית כאשר פני השעון המותאמים אישית ייטענו ב-AAPS (הוא משמש להצגת שם קובץ zip בתיקיית exports למשתמש), ולכן ניתן להסיר מפתח זה מבלוק המטא-נתונים.
 
 (cwf-reference-general-parameter-settings)=
 
-### General parameter settings
+### הגדרות פרמטרים כלליים
 
-After the first block with metadata, you will set some general parameters (see [List of general parameters](#cwf-reference-list-of-general-parameters) below), this allow you to set Graph colors (Carbs, Bolus, BG values...), and also default colors for value in range, hyper or hypo (default colors of BG value and arrows)
+לאחר הבלוק הראשון הכולל מטא-נתונים, הגדירו כמה פרמטרים כלליים (ראו [רשימת פרמטרים כלליים](#cwf-reference-list-of-general-parameters) להלן). הם מאפשרים להגדיר את צבעי הגרף (פחמימות, בולוס, ערכי סוכר...) וגם את צבעי ברירת המחדל לערך בטווח, להיפרגליקמיה או להיפוגליקמיה (צבעי ברירת המחדל של ערך הסוכר והחצים).
 
-See below an example of general parameters
+להלן דוגמה לפרמטרים כלליים
 
 ```text
 "highColor": "#FFFF00",
@@ -78,11 +78,11 @@ See below an example of general parameters
 ```
 (cwf-reference-imageview-settings)=
 
-### ImageView settings
+### הגדרות ImageView
 
-Custom image can be tuned using correct filename associated to each ImageView included into custom watchface Layout, then the json block is only here to define the position, the size, if the view is visible or not, and optionally tune the color:
+ניתן להתאים תמונה מותאמת אישית באמצעות שם הקובץ הנכון המשויך לכל ImageView בפריסת פני השעון. בלוק json משמש רק להגדרת המיקום, הגודל, האם התצוגה גלויה או לא, ולהתאמה אופציונלית של הצבע:
 
-See below an example of an Image block for second_hand, (in this case there are no image included into zip file so default second hand image will be used, but tuned with a custom color.
+להלן דוגמה לבלוק תמונה עבור second_hand (במקרה זה אין תמונה בקובץ zip, ולכן תשתמש המערכת בתמונת מחוג השניות המוגדרת כברירת מחדל, אך עם צבע מותאם אישית).
 
 ```text
 "second_hand": {
@@ -94,7 +94,7 @@ See below an example of an Image block for second_hand, (in this case there are 
     "color": "#BC906A"
 }
 ```
-To have second_hand colored with default BG color (lowRange, midRange or highRange), you just have to modify the latest line with the keyValue `bgColor`
+כדי לצבוע את second_hand בצבע ברירת המחדל של הסוכר (lowRange, midRange או highRange), שנו את השורה האחרונה לערך המפתח `bgColor`.
 
 ```json
     "color": "bgColor"
@@ -102,7 +102,7 @@ To have second_hand colored with default BG color (lowRange, midRange or highRan
 
 (cwf-reference-textview-settings)=
 
-### TextView settings
+### הגדרות TextView
 
 ל-TextView יש יותר פרמטרים זמינים מאשר ל-ImageView: ניתן להתאים rotation (ערך שלם במעלות), textsize (ערך שלם בפיקסלים), gravity (להגדרת מרכוז הטקסט, שהוא ברירת המחדל, או יישור שמאלה או ימינה), להגדיר את font, fontStyle ו-fontColor, וגם את צבע הרקע של TextView
 
@@ -121,7 +121,7 @@ To have second_hand colored with default BG color (lowRange, midRange or highRan
     "fontColor": "#BDBDBD"
 },
 ```
-Note that if you don't want to manage one view within your watchface, then put the `"visibility"` key to `"gone"` but also set size and position outside visible area like that:
+שימו לב שאם אינכם רוצים להשתמש בתצוגה מסוימת בפני השעון שלכם, הגדירו את המפתח `"visibility"` ל-`"gone"`, אך הגדירו גם את הגודל והמיקום מחוץ לאזור הגלוי, כך:
 
 ```text
 "second": {
@@ -138,23 +138,23 @@ Note that if you don't want to manage one view within your watchface, then put t
     "fontColor": "#BDBDBD"
 },
 ```
-If size and position are within visible area, you can get some "flash" of the hidden value during the refresh of the watchface.
+אם הגודל והמיקום נמצאים בתוך האזור הגלוי, הערך המוסתר עשוי להבהב בזמן רענון פני השעון.
 
-If you want to customize background image of a text view, then you can use the key `"background":` and put the filename of image included into zip file as keyValue, you can also just change the background color using `"color:"` key.
+כדי להתאים אישית את תמונת הרקע של תצוגת טקסט, ניתן להשתמש במפתח `"background":` ולהגדיר כ-keyValue את שם קובץ התמונה הכלול בקובץ zip. ניתן גם לשנות רק את צבע הרקע באמצעות המפתח `"color:"`.
 
 ```json
 "background": "fileName"
 ```
 
-You also have 4 specific textViews (named freetext1 to freetext4) that have a specific parameter `"textvalue":` that can be used to set for example a label
+יש גם 4 תצוגות טקסט מיוחדות (בשם freetext1 עד freetext4) עם פרמטר ייעודי `"textvalue":`, שניתן להשתמש בו למשל להגדרת תווית.
 
 (cwf-reference-chartview-settings)=
 
-### ChartView settings
+### הגדרות ChartView
 
-Chart view is a very specific view that can share some parameters with ImageView or with TextView...
+תצוגת הגרף היא תצוגה מיוחדת מאוד, שעשויה לחלוק פרמטרים מסוימים עם ImageView או עם TextView...
 
-Standard settings for this view is very simple:
+ההגדרות הרגילות לתצוגה זו פשוטות מאוד:
 
 ```text
 "chart": {
@@ -165,160 +165,160 @@ Standard settings for this view is very simple:
     "visibility": "visible"
 },
 ```
-The 2 additional parameters you can include for Chart view is a background color (default is transparent), using `"color"` key or a background image using `"background"` key.
+2 הפרמטרים הנוספים שניתן לכלול בתצוגת הגרף הם צבע רקע (ברירת המחדל היא שקוף), באמצעות המפתח `"color"`, או תמונת רקע באמצעות המפתח `"background"`.
 
 (cwf-reference-how-to-build-watchface)=
 
-## How to build/design your first Watchface
+## כיצד לבנות ולעצב את פני השעון הראשונים שלכם
 
-### Tools required
+### כלים נדרשים
 
-- עורך טקסט: ההמלצה שלי היא NotePad++ (או כלי דומה). זהו עורך טקסט פשוט, אבל היתרון שלו הוא הצגת טקסט מעוצב עם קוד צבעים, כך שקל יותר לזהות שגיאות. any simple text editor will do the job. Since the purpose is to tune json information.
-- Image editor (bitmap and/or vector)
-  - If you use Bitmap
-    - Image editor should be able to manage transparency (required for all image above background), and png format (if you used bitmap image)
-    - Background image can  be in jpg format (smaller that png)
-    - Image editor should allow you to measure in pixel graphical objects (can be a simple square) (top, left, width, height)
+- עורך טקסט: ההמלצה שלי היא NotePad++ (או כלי דומה). זהו עורך טקסט פשוט, אבל היתרון שלו הוא הצגת טקסט מעוצב עם קוד צבעים, כך שקל יותר לזהות שגיאות. כל עורך טקסט פשוט יתאים. זאת מכיוון שהמטרה היא להתאים את המידע ב-json.
+- עורך תמונות (מפת סיביות ו/או וקטור)
+  - אם אתם משתמשים במפת סיביות
+    - עורך התמונות צריך לתמוך בשקיפות (נדרשת לכל תמונה מעל הרקע) ובפורמט png (אם השתמשתם בתמונת מפת סיביות).
+    - תמונת הרקע יכולה להיות בפורמט jpg (קטן יותר מ-png).
+    - עורך התמונות צריך לאפשר למדוד אובייקטים גרפיים בפיקסלים (גם ריבוע פשוט) לפי מיקום עליון, מיקום שמאלי, רוחב וגובה.
     - עורך התמונות צריך להציג צבעים בקוד RRGGBB בפורמט הקסדצימלי
-    - Image editor should be able to resize image to 400px x 400px (very important to work with this resolution)
-  - If you use Vector
-    - Vector image should be exported in svg format
+    - עורך התמונות צריך לאפשר שינוי גודל התמונה ל-400px x 400px (חשוב מאוד לעבוד ברזולוציה זו).
+  - אם אתם משתמשים בווקטור
+    - יש לייצא את התמונה הווקטורית בפורמט svg.
 
-### Get template to not start from scratch
+### השגת תבנית כדי לא להתחיל מאפס
 
-When you want to design your first watchface, the best is to start by the default watchface (this will ensure you to have latest version with all available views correctly sorted)
+כשאתם מעצבים את פני השעון הראשונים שלכם, עדיף להתחיל מפני השעון המוגדרים כברירת מחדל (כך תבטיחו שיש לכם את הגרסה האחרונה עם כל התצוגות הזמינות מסודרות כראוי).
 
 - ניתן לקבל קובץ zip בלחיצה על הלחצן "ייצוא תבנית" בתוסף Wear, ולמצוא אותו בתיקיית AAPS/exports.
-- Note that you will need to have a watch connected to AAPS to see Custom Watchface buttons (but watch is also required to check, test and tune your custom watchface)
+- שימו לב שכדי לראות את לחצני Custom Watchface, נדרש שעון המחובר ל-AAPS (השעון נדרש גם לבדיקת פני השעון המותאמים אישית ולכוונונם).
 
-Default watchface is very simple and zip file will contains only the 2 files:
+פני השעון המוגדרים כברירת מחדל פשוטים מאוד, וקובץ zip יכלול רק את 2 הקבצים:
 
-- CustomWatchface.png (image of default watchface for WF selection)
+- CustomWatchface.png (תמונה של פני השעון המוגדרים כברירת מחדל לבחירת WF)
 - CustomWatchface.json
 
-### Organize your files within your computer
+### ארגון הקבצים במחשב
 
 הדרך הקלה ביותר לעבוד היא לחבר את הטלפון למחשב ולעבוד עם שתי תיקיות ייעודיות:
 
-- one explorer opened on a specific folder that will have all files (json, bitmap images, vector images, fonts), and the CustomWatchface.zip file within it
-- another explorer (or navigation tree tuned) opened to have Phone/AAPS/exports folder available
+- חלון סייר אחד פתוח בתיקייה ייעודית עם כל הקבצים (json, תמונות מפת סיביות, תמונות וקטוריות, גופנים) ועם הקובץ CustomWatchface.zip.
+- חלון סייר נוסף (או עץ ניווט מותאם) פתוח כך שתיקיית Phone/AAPS/exports תהיה זמינה.
 
-That way working is very easy: each time you tune json file with a text editor, image with image editor (bitmap or vector) you have to just:
+כך העבודה קלה מאוד: בכל פעם שאתם מתאימים קובץ json בעורך טקסט או תמונה בעורך תמונות (מפת סיביות או וקטור), עליכם רק:
 
-1. save your modifications in each app
-2. drag and drop all files within CustomWatchface.zip file
-3. drag and drop CustomWatchface.zip into AAPS/exports folder of the phone
-4. send CustomWatchface to the watch to check the results
+1. לשמור את השינויים בכל אפליקציה
+2. לגרור ולשחרר את כל הקבצים לתוך CustomWatchface.zip
+3. לגרור ולשחרר את CustomWatchface.zip לתיקיית AAPS/exports בטלפון
+4. לשלוח את CustomWatchface לשעון כדי לבדוק את התוצאות
 
-### Initialize Watchface customization
+### תחילת ההתאמה האישית של פני השעון
 
-First step you will have to define a watchface Name (necessary to select it easily for testing), and start to tune metadata keys at the beginning of json file
+בשלב הראשון עליכם להגדיר שם לפני השעון (כדי שיהיה קל לבחור בהם לצורך בדיקה), ולהתחיל להתאים את מפתחות המטא-נתונים בתחילת קובץ json.
 
-Then you will have to define which information you want to show so which view should be visible or hidden.
+לאחר מכן עליכם להגדיר איזה מידע ברצונכם להציג, ובהתאם לכך אילו תצוגות יהיו גלויות או מוסתרות.
 
-- will you manage second or not?
-- do you want to design an analog watch or a digital watch (or both...)
+- האם תציגו שניות או לא?
+- האם ברצונכם לעצב שעון אנלוגי או דיגיטלי (או את שניהם...)?
 
-Now you can start to modify json file with the `"visibility":` key of each view set to `"visible"` or `"gone"` (if you want to keep or not the view)
+כעת ניתן להתחיל לשנות את קובץ json, ולהגדיר את המפתח `"visibility":` של כל תצוגה ל-`"visible"` או ל-`"gone"` (בהתאם לשאלה אם ברצונכם להשאיר את התצוגה או לא).
 
 ניתן להתחיל גם בהתאמה משוערת של ערכי השוליים העליונים והשמאליים, הרוחב והגובה, כדי להתחיל לארגן את פני השעון (ערכים אלה יכווננו בהמשך באמצעות עורך תמונות)
 
-Note: everything is design within a **400px x 400px rectangle**. So everything will be position in absolute coordinates within this size.
+הערה: כל העיצוב נעשה בתוך **מלבן של 400px x 400px**. לכן הכול ימוקם בקואורדינטות מוחלטות בתוך גודל זה.
 
-When you design your first watchface, you have to know that everything is organized by layer from the Back to the Top, so each view (ImageView or TextView) can hide something that is behind...
-
-
-
-![CustomWatchface layers](../images/CustomWatchface_1.jpg)
+כשאתם מעצבים את פני השעון הראשונים שלכם, עליכם לדעת שהכול מסודר בשכבות מהאחורית לעליונה, ולכן כל תצוגה (ImageView או TextView) יכולה להסתיר משהו שנמצא מאחוריה...
 
 
 
-Then within json file all views are sorted from the Back to the Top (this will help you to remember what is behind what...)
+![שכבות CustomWatchface](../images/CustomWatchface_1.jpg)
 
-If you design or tune your first custom watchface, start by simple things: change visibility of some views, include a dedicated background image without changing json file...
 
-### Manage colors
 
-Within json file, you will have several keys to specify colors: `"color"`, `"fontColor"`for views, but also `"highColor"`, `"midColor"`, `"lowColor"`, ... (see [List of General Parameters](#cwf-reference-list-of-general-parameters))
+בהתאם לכך, בקובץ json כל התצוגות מסודרות מהאחורית לעליונה (כך יהיה קל לזכור מה נמצא מאחורי מה...).
 
-Colors are specified with a text field that starts by `#` followed by RRGGBB (Red, Green, Blue) values in hexadecimal format:
+אם אתם מעצבים או מתאימים את פני השעון המותאמים אישית הראשונים שלכם, התחילו בדברים פשוטים: שנו את הנראות של כמה תצוגות, כללו תמונת רקע ייעודית בלי לשנות את קובץ json...
 
-- `"#FFFFFF"` is white, and `"#000000"` is black, `"#FF0000"` is red...
+### ניהול צבעים
 
-You can also include 2 additional values for alpha layer and specify a transparency level (AARRGGBB):
+בקובץ json יהיו כמה מפתחות לציון צבעים: `"color"` ו-`"fontColor"` לתצוגות, וגם `"highColor"`, `"midColor"`, `"lowColor"` ועוד (ראו [רשימת פרמטרים כלליים](#cwf-reference-list-of-general-parameters)).
 
-- `"#00000000"`is completely transparent, and `"#FF000000"` is completely opaque ( so  `"#FF000000"` is equivalent to  `"#000000"`)
+צבעים מוגדרים בשדה טקסט שמתחיל ב-`#` ואחריו ערכי RRGGBB (אדום, ירוק, כחול) בפורמט הקסדצימלי:
 
-You can also use the specific keyvalue `"bgColor"` to automatically use `"highColor"`, `"midColor"`, `"lowColor"` specified in general parameters according to BG Value:
+- `"#FFFFFF"` הוא לבן, `"#000000"` הוא שחור ו-`"#FF0000"` הוא אדום...
 
-- `"fontColor": "bgColor",` will automatically set the font color of the view according to BG Value
-- Note that `sgv` (for BG Value) and `direction` (for trend arrow) views automatically apply BG colors set into general parameters (for these 2 views, if you want to have different colors, you will have to use advanced [dynData](#cwf-reference-dyndata-feature) feature with one step color...)
+ניתן לכלול גם 2 ערכים נוספים לשכבת alpha ולציין רמת שקיפות (AARRGGBB):
 
-For more information concerning ImageViews and `"color":` key, see dedicated chapter [Tune image color](#cwf-reference-tune-image-color) below.
+- `"#00000000"` שקוף לחלוטין, ו-`"#FF000000"` אטום לחלוטין (כך ש-`"#FF000000"` שקול ל-`"#000000"`).
 
-### Include Hardcoded images
+ניתן להשתמש גם בערך המפתח הייעודי `"bgColor"` כדי להשתמש אוטומטית ב-`"highColor"`, `"midColor"` או `"lowColor"` שהוגדרו בפרמטרים הכלליים, בהתאם לערך הסוכר:
 
-the easiest way to start tuning your watchface is to include within zip file some images with a specific names (see [List of Hardcoded resource files](#cwf-reference-list-of-hardcoded-resource-files))
+- `"fontColor": "bgColor",` יגדיר אוטומטית את צבע הגופן של התצוגה בהתאם לערך הסוכר.
+- שימו לב שהתצוגות `sgv` (לערך הסוכר) ו-`direction` (לחץ המגמה) מחילות אוטומטית את צבעי הסוכר שבפרמטרים הכלליים. עבור 2 תצוגות אלה, אם תרצו צבעים אחרים, עליכם להשתמש בתכונה המתקדמת [dynData](#cwf-reference-dyndata-feature) עם צבע במדרגה אחת...
 
-- Image should be in `.jpg`, `.png` or `.svg` format. but be careful, jpg doesn't manage transparency, so should be only used for background layer. For all intermediate layers (cover_chart, cover_plate, hands) use either `.png`or `.svg` image
+למידע נוסף על ImageViews ועל המפתח `"color":`, ראו את הפרק הייעודי [התאמת צבע תמונה](#cwf-reference-tune-image-color) להלן.
 
-- If you have a vector image editor (like for example Illustrator), prefer this format that will produce small text files with `.svg` extension the best quality.
-- You should take care to use exact filename (including High/lower case)
+### הכללת תמונות ששמותיהן קבועים בקוד
+
+הדרך הקלה ביותר להתחיל להתאים את פני השעון היא לכלול בקובץ zip תמונות עם שמות מסוימים (ראו [רשימת קובצי משאבים הקבועים בקוד](#cwf-reference-list-of-hardcoded-resource-files)).
+
+- התמונה צריכה להיות בפורמט `.jpg`, `.png` או `.svg`. אך היזהרו: jpg אינו תומך בשקיפות, ולכן יש להשתמש בו רק לשכבת הרקע. לכל שכבות הביניים (cover_chart, cover_plate, מחוגים), השתמשו בתמונת `.png` או `.svg`.
+
+- אם יש לכם עורך תמונות וקטוריות (כגון Illustrator), העדיפו פורמט זה, שיוצר קובצי טקסט קטנים עם סיומת `.svg` ובאיכות הטובה ביותר.
+- הקפידו להשתמש בשם הקובץ המדויק (כולל אותיות גדולות וקטנות).
 
 כעת, כדי להשתמש בתמונת רקע ייעודית, מספיק לכלול בקובץ ה־zip קובץ בשם `Background.jpg` (בלי לשנות שום דבר אחר). שלחו את קובץ ה־zip לשעון ובדקו את התוצאה!
 
-If you want to customize hour_hand, minute_hand or second_hand for an analog watch, simply include `HourHand.png` (or `HourHand.svg`), `MinuteHand.png` and `SecondHand.png`.
+כדי להתאים אישית את hour_hand, minute_hand או second_hand בשעון אנלוגי, כללו פשוט `HourHand.png` (או `HourHand.svg`), `MinuteHand.png` ו-`SecondHand.png`.
 
-- these images will automatically rotate around the center of the image, so the images should be set to 00:00:00 (and for a "full frame" analog watch, use a size of 400 x 400 px positioned at top 0 left 0)
+- תמונות אלה יסתובבו אוטומטית סביב מרכז התמונה, ולכן יש לכוון אותן ל-00:00:00 (ולשעון אנלוגי על כל המסך, השתמשו בגודל 400 x 400 px במיקום עליון 0 ושמאלי 0).
 
-You can also noticed within [List of Hardcoded resource files](#cwf-reference-list-of-hardcoded-resource-files) that for each image view, you have two additional hardcoded filenames `High` and `Low` (for example you can include other images named `BackgroundHigh.jpg` and `BackgroundLow.jpg` within zip file). then image will automatically change according to you BG level (within Range, Hyper or Hypo). See AIMICO watchface as example.
+ב[רשימת קובצי המשאבים הקבועים בקוד](#cwf-reference-list-of-hardcoded-resource-files) ניתן לראות שלכל תצוגת תמונה יש שני שמות קבצים קבועים נוספים, `High` ו-`Low` (למשל, ניתן לכלול בקובץ zip תמונות אחרות בשם `BackgroundHigh.jpg` ו-`BackgroundLow.jpg`). אז התמונה תשתנה אוטומטית בהתאם לרמת הסוכר שלכם (בטווח, היפרגליקמיה או היפוגליקמיה). ראו את פני השעון AIMICO כדוגמה.
 
 (cwf-reference-tune-image-color)=
 
-### Tune image color
+### התאמת צבע תמונה
 
-`"color"` key can  be used to tune default image color:
+ניתן להשתמש במפתח `"color"` להתאמת צבע תמונת ברירת המחדל:
 
-- applied on background view, it will set the background color (default black)
-- applied on cover_plate (simple dial) or hands, it will change the default image (white) by the color specified (including `"bgColor"`)
+- כאשר מחילים אותו על תצוגת הרקע, הוא מגדיר את צבע הרקע (ברירת המחדל היא שחור).
+- כאשר מחילים אותו על cover_plate (לוח שעון פשוט) או על המחוגים, הוא משנה את תמונת ברירת המחדל (הלבנה) לצבע שצוין (כולל `"bgColor"`).
 
-When you apply `"color"` key on a bitmap image (`.jpg` or `.png`), color will apply an interesting effect on color saturation. So you will still recognize your bitmap.
+כאשר מחילים את המפתח `"color"` על תמונת מפת סיביות (`.jpg` או `.png`), הצבע ייצור השפעה מעניינת על רוויית הצבע. לכן עדיין תוכלו לזהות את תמונת מפת הסיביות שלכם.
 
-Finally on `.svg` image file, `"color"`key will have no effect, consider color of vector files as hardcoded within the image. If you want to change colors, you will have to include several `svg` files, and use advanced [dynData](#cwf-reference-dyndata-feature) feature to change it
+לבסוף, על קובץ תמונה `.svg` למפתח `"color"` לא תהיה השפעה. התייחסו לצבע בקבצים וקטוריים כקבוע בתוך התמונה. אם ברצונכם לשנות צבעים, עליכם לכלול כמה קובצי `svg` ולהשתמש בתכונה המתקדמת [dynData](#cwf-reference-dyndata-feature) כדי להחליף ביניהם.
 
-### Use additional fonts for TextViews
+### שימוש בגופנים נוספים עבור TextViews
 
-Several defaults font are already available within wear apk (see font keys included into [key values](#cwf-reference-key-values) chapter). But if you want to use additional fonts not available as default, you can include additional fonts within zip file:
+כמה גופני ברירת מחדל כבר זמינים ב-wear apk (ראו את מפתחות הגופנים בפרק [ערכי מפתחות](#cwf-reference-key-values)). אך אם ברצונכם להשתמש בגופנים נוספים שאינם זמינים כברירת מחדל, ניתן לכלול אותם בקובץ zip:
 
-- the 2 accepted font format are `.ttf` and `.otf` files
-- if you include a custom font within zip file, for example with a file named `myCustomFont.ttf`, then you will have to use the filename to use it within json file for a TextView:
+- 2 פורמטי הגופנים הנתמכים הם קובצי `.ttf` ו-`.otf`.
+- אם תכללו גופן מותאם אישית בקובץ zip, למשל קובץ בשם `myCustomFont.ttf`, עליכם להשתמש בשם הקובץ בקובץ json כדי להשתמש בו ב-TextView:
 
 ```
 "font": "myCustomFont",
 ```
 
-Keep in mind that some fonts can be included into big files (and you are limited to a maximum size for zip file). So if you only use very few characters (numbers, `.`, `,`), you can use free tools to remove unused characters (for example [here](https://products.aspose.app/font/generator/ttf-to-ttf)) and then reduce font size.
+זכרו שקובצי גופנים מסוימים עשויים להיות גדולים (וגודל קובץ zip מוגבל). לכן, אם אתם משתמשים במספר קטן מאוד של תווים בלבד (מספרים, `.`, `,`), ניתן להשתמש בכלים חינמיים להסרת תווים שאינם בשימוש (למשל [כאן](https://products.aspose.app/font/generator/ttf-to-ttf)), וכך להקטין את קובץ הגופן.
 
 (cwf-reference-advanced-features)=
 
-## Advanced features
+## תכונות מתקדמות
 
 (cwf-reference-preference-feature)=
 
-### Preferences Feature
+### תכונת ההעדפות
 
-CustomWatchface can automatically tune some watch preferences to have the correct visualization of the watchface (if authorization is given within Wear preferencesby the user).
+CustomWatchface יכול להתאים אוטומטית חלק מהעדפות השעון כדי להציג כראוי את פני השעון (אם המשתמש נתן הרשאה בהעדפות Wear).
 
-But this feature should be used with care. Preferences are common with all other watchfaces. So several rules to respect with this feature:
+אך יש להשתמש בתכונה זו בזהירות. ההעדפות משותפות לכל שאר פני השעון. לכן יש להקפיד על כמה כללים בעת השימוש בתכונה זו:
 
-- never set preferences concerning hidden views
-- try to maximize the visible views
+- לעולם אל תגדירו העדפות הנוגעות לתצוגות מוסתרות
+- נסו למקסם את התצוגות הגלויות
 - ניתן להגדיר לתצוגות מסוימות רוחב גדול מהנדרש:
-  - TBR can be shown as percentage (small width, but also as absolute values much wider)
-  - delta or avg delta with detailed information can be wide
-  - same for iob2: this view can have total iob, but if detailed iob is selected, then text size can be very long
+  - בזאלי זמני יכול להיות מוצג באחוזים (רוחב קטן), אך גם בערכים מוחלטים, רחבים בהרבה.
+  - delta או avg delta עם מידע מפורט יכולים להיות רחבים.
+  - כך גם iob2: תצוגה זו יכולה לכלול אינסולין פעיל כולל, אך אם נבחר פירוט האינסולין הפעיל, הטקסט עשוי להיות ארוך מאוד.
 
-If you still need some very specific settings to have a correct display (in example below, if there is not enough space for detailed iob, you can "force" this parameter to `false` of your watch, you can include within metadata block some settings constraint like that
+אם עדיין נדרשות הגדרות מסוימות מאוד לתצוגה תקינה (בדוגמה להלן, אם אין מספיק מקום לפירוט האינסולין הפעיל, ניתן לכפות פרמטר זה כ-`false` בשעון), ניתן לכלול בבלוק המטא-נתונים מגבלות הגדרות כך:
 
 ```text
 "metadata": {
@@ -336,29 +336,29 @@ If you still need some very specific settings to have a correct display (in exam
 
 - שימו לב שבזמן בחירת פני השעון ניתן לראות את מספר "הפרמטרים הנדרשים".
 
-In example below Gota watchface has one required parameter. If authorization is not given it will be shown in white color, but authorization is given, then this parameter will be set and locked on the watch (in this case the number is in orange color)
+בדוגמה להלן, לפני השעון Gota יש פרמטר נדרש אחד. אם לא ניתנה הרשאה, המספר יוצג בלבן. אם ניתנה הרשאה, הפרמטר יוגדר ויינעל בשעון (במקרה זה המספר כתום).
 
-![Required parameters](../images/CustomWatchface_2.jpg)
+![פרמטרים נדרשים](../images/CustomWatchface_2.jpg)
 
 
 
 (cwf-reference-twinview-feature)=
 
-### TwinView Feature
+### תכונת TwinView
 
-Twin views provide an easy way to adjust the view position based on the visible views. This does not have the power of a layout entirely made up of LinearLayout, but can handle many common cases.
+תצוגות תאומות מספקות דרך קלה להתאים את מיקום התצוגה לפי התצוגות הגלויות. הן אינן חזקות כמו פריסה הבנויה כולה מ-LinearLayout, אך יכולות להתמודד עם מקרים נפוצים רבים.
 
 בדוגמה להלן מוצגים פני השעון AAPS (Cockpit) כאשר כל התצוגות גלויות בהגדרות, ואותם פני שעון כאשר "הצג סוללת ריג" ו־"הצג דלתא ממוצעת" מושבתים.
 
-![Twin Views](../images/CustomWatchface_3.jpg)
+![תצוגות תאומות](../images/CustomWatchface_3.jpg)
 
-You can see that when one of the twin views is hidden, the other is shifted to be centered
+ניתן לראות שכאשר אחת מהתצוגות התאומות מוסתרת, האחרת זזה כדי להיות ממורכזת.
 
-in this example, you can see that within `"uploader_battery"` block, we have `"twinView":` key is added to define `"rig_battery"` view, and in `"rig_battery"` block  `"twinView":` key define `"uploader_battery"` as twin. Then then additional key `"leftOffsetTwinHidden":` define the number of pixel to shift the view when twin is hidden.
+בדוגמה זו, לבלוק `"uploader_battery"` נוסף המפתח `"twinView":` להגדרת התצוגה `"rig_battery"`. בבלוק `"rig_battery"`, המפתח `"twinView":` מגדיר את `"uploader_battery"` כתאומה. המפתח הנוסף `"leftOffsetTwinHidden":` מגדיר את מספר הפיקסלים להזזת התצוגה כאשר התאומה מוסתרת.
 
-To calculate this number, you can see that the difference between the leftMargin of each of the twin views is 50 pixels, so the offset to stay centered is half in one direction or the other.
+כדי לחשב מספר זה, ניתן לראות שההפרש בין leftMargin של כל אחת מהתצוגות התאומות הוא 50 פיקסלים, ולכן ההיסט לשמירה על מרכוז הוא חצי ממנו לכיוון זה או אחר.
 
-If the twin views are positioned vertically, in this case you must use the key `"topOffsetTwinHidden":`
+אם התצוגות התאומות ממוקמות אנכית, עליכם להשתמש במפתח `"topOffsetTwinHidden":`.
 
 ```text
 "uploader_battery": {
@@ -394,33 +394,33 @@ If the twin views are positioned vertically, in this case you must use the key `
 ```
 (cwf-reference-dyndata-feature)=
 
-### DynData Feature
+### תכונת DynData
 
-DynData is the most powerful feature if you want to include some animation within you watchface, according to some internal values (like BG value, BG level, delta, % of battery... see list of available data [here](#cwf-reference-dyndata-key-values))
+DynData היא התכונה החזקה ביותר להכללת הנפשה בפני השעון בהתאם לערכים פנימיים (כגון ערך הסוכר, רמת הסוכר, delta, אחוז הסוללה... ראו את רשימת הנתונים הזמינים [כאן](#cwf-reference-dyndata-key-values)).
 
-To illustrate this feature, I will take the example of AAPS (SteamPunk) watchface:
+כדי להמחיש תכונה זו, אשתמש בדוגמה של פני השעון AAPS (SteamPunk):
 
 ![CustomWatchface_4](../images/CustomWatchface_4.png)
 
-In this watchface, we will have to manage the [rotation of BG value](#cwf-reference-background-management) (from 30 degrees to 330 degrees) on the right, the [dynamic range of avg_delta](#cwf-reference-avg-delta-management) (scale up to 5mgdl, 10mgdl or 20mgdl according to value), the [rotation of pointer](#cwf-reference-dynamic-rotation-management) that should be synchronized to the scale, and also the different layer of the views...
+בפני שעון אלה עלינו לנהל את [סיבוב ערך הסוכר](#cwf-reference-background-management) (מ-30 מעלות עד 330 מעלות) מימין, את [הטווח הדינמי של avg_delta](#cwf-reference-avg-delta-management) (סולם עד 5mgdl, ‏10mgdl או 20mgdl בהתאם לערך), את [סיבוב המצביע](#cwf-reference-dynamic-rotation-management) שצריך להיות מסונכרן עם הסולם, וגם את השכבות השונות של התצוגות...
 
-To be able to manage this Watchface, see below all the images included into the zip file:
+כדי לנהל פני שעון אלה, ראו להלן את כל התמונות הכלולות בקובץ zip:
 
-Note: to be able to see the transparency, all these images are on a yellow background and surrounded by a red square
+הערה: כדי שאפשר יהיה לראות את השקיפות, כל התמונות מוצגות על רקע צהוב ומוקפות בריבוע אדום.
 
-![Steampunk images](../images/CustomWatchface_5.jpg)
+![תמונות Steampunk](../images/CustomWatchface_5.jpg)
 
-- On the first row, Background.jpg and CoverPlate.png will be automatically mapped with associated view (default views filename), and steampunk_pointer.png will be managed by dynData
-- On the second row you see the 3 scales of dynamic range for avg_delta that will also be managed by dynData
-- On the third row, chartBackground.jpg will be linked manually within chart view, HourHand.png and finally MinuteHand.png files will be automatically mapped with associated views
+- בשורה הראשונה, Background.jpg ו-CoverPlate.png ימופו אוטומטית לתצוגות המתאימות (שמות קבצי ברירת המחדל של התצוגות), ו-steampunk_pointer.png ינוהל על ידי dynData.
+- בשורה השנייה מוצגים 3 סולמות הטווח הדינמי של avg_delta, שגם הם ינוהלו על ידי dynData.
+- בשורה השלישית, chartBackground.jpg יקושר ידנית בתוך תצוגת הגרף, והקבצים HourHand.png ולבסוף MinuteHand.png ימופו אוטומטית לתצוגות המתאימות.
 
 (cwf-reference-background-management)=
 
 #### ניהול הרקע
 
-First, concerning BG value image, no choice here, it can only be in the background layer (otherwise it will be in front of the chart view and chart will not be visible!). So we will have to map BG value to the background, and then rotate background image according to BG value.
+ראשית, לגבי תמונת ערך הסוכר, אין כאן בחירה: היא יכולה להיות רק בשכבת הרקע (אחרת תהיה לפני תצוגת הגרף והגרף לא יהיה גלוי!). לכן עלינו למפות את ערך הסוכר לרקע, ולאחר מכן לסובב את תמונת הרקע בהתאם לערך הסוכר.
 
-Within `"background"` block, we will include 2 dedicated keys to make this rotation:
+בבלוק `"background"` נכלול 2 מפתחות ייעודיים לביצוע הסיבוב:
 
 ```text
 "background": {
@@ -433,11 +433,11 @@ Within `"background"` block, we will include 2 dedicated keys to make this rotat
     "visibility": "visible"
 },
 ```
-`"dynData":` key will define which block should be used to define the animation (value, range, conversion...) here this block was named "rotateSgv" (choose an explicit name when you use this feature),
+המפתח `"dynData":` מגדיר באיזה בלוק להשתמש להגדרת ההנפשה (ערך, טווח, המרה...). כאן הבלוק נקרא "rotateSgv" (בחרו שם ברור בעת השימוש בתכונה זו),
 
-`"rotationOffset": true,` will define that the expected animation according to value should be a rotation. (others available keys are `"leftOffset"` and `"topOffset"` if you want to create a slider)
+`"rotationOffset": true,` מגדיר שההנפשה הצפויה בהתאם לערך תהיה סיבוב. (מפתחות זמינים נוספים הם `"leftOffset"` ו-`"topOffset"`, אם ברצונכם ליצור מחוון הזזה).
 
-Now we will go at the end of the file, after the last view:
+כעת נעבור לסוף הקובץ, אחרי התצוגה האחרונה:
 
 ```text
 "second_hand": {
@@ -454,21 +454,21 @@ Now we will go at the end of the file, after the last view:
         "maxData": 330
     },
 ```
-You can see that after the latest view (`"second_hand"`), we added a new `"dynData": { ... }` block that  will contains all the animations:
+ניתן לראות שאחרי התצוגה האחרונה (`"second_hand"`), הוספנו בלוק חדש `"dynData": { ... }` שיכלול את כל ההנפשות:
 
-The block defined within `"background"`view was named `"rotateSgv"`, it's the first block you will find into `"dynData"`!
+הבלוק שהוגדר בתצוגת `"background"` נקרא `"rotateSgv"`; זה הבלוק הראשון שתמצאו ב-`"dynData"`!
 
-This block is simple: you have a first key named `"valueKey":` that will be used to define which value should be used. in this case `"sgv"` is a "keyValue" that defines BG value (note that in most cases the keyValue has the same name that the view that shows this information).
+בלוק זה פשוט: המפתח הראשון נקרא `"valueKey":` ומשמש להגדרת הערך שבו יש להשתמש. במקרה זה, `"sgv"` הוא keyValue המגדיר את ערך הסוכר (שימו לב שברוב המקרים, ל-keyValue יש אותו שם כמו התצוגה המציגה מידע זה).
 
-Concerning BG value, default min data is set to 39mgdl and max  data is set to 400mgdl (see [DynData reference key values](#cwf-reference-dyndata-key-values) below all available keyValues and associated min/max data values).
+עבור ערך הסוכר, נתון המינימום המוגדר כברירת מחדל הוא 39mgdl והמקסימום הוא 400mgdl (ראו [ערכי מפתחות DynData](#cwf-reference-dyndata-key-values) להלן, עם כל ערכי המפתחות הזמינים ונתוני המינימום/מקסימום המשויכים להם).
 
-Within `"rotateSgv"` block the two additional keys (`"minData":` and `"maxData":`) will be used to tune min and max data to 30 and 330. With these min and max values, we will be able to directly use data value (without any conversion) to rotate background in degrees. In this situation all BG values above 330mgdl will be limited to 330, upper limit of the image.
+בבלוק `"rotateSgv"`, שני המפתחות הנוספים (`"minData":` ו-`"maxData":`) משמשים להתאמת נתוני המינימום והמקסימום ל-30 ול-330. עם ערכי מינימום ומקסימום אלה נוכל להשתמש ישירות בערך הנתון (ללא המרה) כדי לסובב את הרקע במעלות. במצב זה, כל ערכי הסוכר מעל 330mgdl יוגבלו ל-330, הגבול העליון של התמונה.
 
 #### ניהול הגרף
 
-Default background of chart is transparent, so to hide BG scale included into background image, we will need to include a dedicated background image (this image will include the overall shadows of Steampunk watchface). הקישור לקובץ chartBackground.jpg נעשה באמצעות המפתח `"background":`
+רקע ברירת המחדל של הגרף שקוף, ולכן כדי להסתיר את סולם הסוכר שבתמונת הרקע, עלינו לכלול תמונת רקע ייעודית (תמונה זו תכלול את כל הצללים של פני השעון Steampunk). הקישור לקובץ chartBackground.jpg נעשה באמצעות המפתח `"background":`
 
-Of course, the sizing and positioning of the view must be done to the pixel!
+כמובן, יש להגדיר את הגודל והמיקום של התצוגה בדיוק של פיקסל!
 
 ```text
 "chart": {
@@ -484,13 +484,13 @@ Of course, the sizing and positioning of the view must be done to the pixel!
 
 #### ניהול avg delta
 
-To be able to manage dynamic range of avg delta, we will use the four freetext views. freetext1 will be used to manage the image scale, and freetext2 to freetext4 will be used to manage pointer rotation according to scale.
+כדי לנהל את הטווח הדינמי של avg delta, נשתמש בארבע תצוגות freetext. freetext1 ישמש לניהול סולם התמונה, ו-freetext2 עד freetext4 ישמשו לניהול סיבוב המצביע בהתאם לסולם.
 
 **freetext1**
 
-As explain before, freetext views are in front of chart and in front of background, that's why we included transparent area to see these images (right side and bottom side of the image)
+כפי שהוסבר קודם, תצוגות freetext נמצאות לפני הגרף ולפני הרקע. לכן כללנו אזור שקוף כדי לראות תמונות אלה (בצד הימני ובצד התחתון של התמונה).
 
-Note that the removed bottom part of these images has been used as background of chart to have a perfect integration.
+שימו לב שהחלק התחתון שהוסר מתמונות אלה שימש כרקע הגרף כדי ליצור שילוב מושלם.
 
 ```text
 "freetext1": {
@@ -503,7 +503,7 @@ Note that the removed bottom part of these images has been used as background of
     "dynData": "avgDeltaBackground"
 },
 ```
-For this view we include the link to another `"dynData"`block named `avgDeltaBackground`. This block will manage avgDelta scale according to avgDelta value.
+בתצוגה זו נכלול קישור לבלוק `"dynData"` אחר בשם `avgDeltaBackground`. בלוק זה ינהל את סולם avgDelta בהתאם לערך avgDelta.
 
 ```text
 "avgDeltaBackground": {
@@ -521,22 +521,22 @@ For this view we include the link to another `"dynData"`block named `avgDeltaBac
     "image8": "steampunk_gauge_mgdl_20"
 },
 ```
-- `"valueKey":` will make the link with `"avg_delta"` value
-- נתוני המינימום והמקסימום יגבילו גם את הטווח לערך המרבי הזמין בפני שעון אלה (מ־-20mgdl עד 20mgdl). For mmol users, keep in mind that all internal values are always in mgdl within AAPS.
+- `"valueKey":` יקשר לערך `"avg_delta"`.
+- נתוני המינימום והמקסימום יגבילו גם את הטווח לערך המרבי הזמין בפני שעון אלה (מ־-20mgdl עד 20mgdl). משתמשי mmol, זכרו שכל הערכים הפנימיים ב-AAPS הם תמיד ב-mgdl.
 
-Then we will see here how to manage dynamic background image according to value.
+כעת נראה כאן כיצד לנהל תמונת רקע דינמית בהתאם לערך.
 
-`"invalidImage":` is the key to manage image to show when we have an invalid data (or missing data). Here we make the link to additional resource image including into zip file with 5 mgdl scale
+`"invalidImage":` הוא המפתח לניהול התמונה שתוצג כאשר הנתון אינו תקף (או חסר). כאן אנו מקשרים לתמונת משאב נוספת הכלולה בקובץ zip, עם סולם של 5 mgdl.
 
-Then we will use a series of images, starting from `"image1":` to `"image8":`. The number of provided images will define the number of steps between `minData` and `maxData`.
+לאחר מכן נשתמש בסדרת תמונות, מ-`"image1":` ועד `"image8":`. מספר התמונות שיסופקו יקבע את מספר המדרגות בין `minData` ל-`maxData`.
 
-- `image1` will define image to show when avg_delta is equal or close to `minData` and the image with the highest number (here `image8`) will be used to define the image that should be shown when avg_delta is equal or close to `maxData`
-- between -20mgdl and 20mgdl, the overall range is 40mgdl, divided by 8 (number of images provided), we will have 8 steps of 5mgdl
-- Now we can map background images according to avg_delta value, starting from the lowest values: between -20 and -15, and also between -15 and -10 we will use  `steampunk_gauge_mgdl_20` for the scale, then between -10 and -5 `steampunk_gauge_mgdl_10`, and so on until +15 and +20 where we will again use `steampunk_gauge_mgdl_20` background image
+- `image1` יגדיר את התמונה שתוצג כאשר avg_delta שווה או קרוב ל־`minData`, והתמונה בעלת המספר הגבוה ביותר (כאן `image8`) תשמש להגדרת התמונה שתוצג כאשר avg_delta שווה או קרוב ל־`maxData`
+- בין -20mgdl ל־20mgdl, הטווח הכולל הוא 40mgdl. בחלוקה ל־8 (מספר התמונות שסופקו), נקבל 8 מדרגות של 5mgdl
+- כעת ניתן למפות תמונות רקע לפי ערך avg_delta, החל מהערכים הנמוכים ביותר: בין -20 ל־-15, וגם בין -15 ל־-10, נשתמש ב־`steampunk_gauge_mgdl_20` עבור הסולם, ואז בין -10 ל־-5 ב־`steampunk_gauge_mgdl_10`, וכן הלאה עד +15 ו־+20, שם נשתמש שוב בתמונת הרקע `steampunk_gauge_mgdl_20`
 
 (cwf-reference-dynamic-rotation-management)=
 
-**freetext2 to freetext4**
+**freetext2 עד freetext4**
 
 בתצוגות אלה נשלב תמונות דינמיות ואת תכונת הסיבוב שהוסברה קודם:
 
@@ -572,7 +572,7 @@ Then we will use a series of images, starting from `"image1":` to `"image8":`. T
     "rotationOffset": true
 },
 ```
-Here each view is dedicated to a specific scale (so is linked to a dedicated dynData block), you can also notice that `"rotationOffset":` key is enabled for these 3 views.Now take a look on the first dynData block:
+כאן כל תצוגה מיועדת לסולם מסוים (ולכן מקושרת לבלוק dynData ייעודי). ניתן גם לראות שהמפתח `"rotationOffset":` מופעל עבור 3 התצוגות האלה. כעת עיינו בבלוק dynData הראשון:
 
 ```text
 "avgDelta5": {
@@ -594,19 +594,19 @@ Here each view is dedicated to a specific scale (so is linked to a dedicated dyn
     "image8": "null"
 },
 ```
-Here, even if dynamic range will be used only between -5 and +5 avg_delta data, it's important to keep the overall range of -20, +20mgdl to ensure that the pointer will be synchronize with the background during scale switches. That's why we keep the same overall range than for `avgDeltaBackground`  and the same number of steps (8 images).
+כאן, אף שהטווח הדינמי ישמש רק לנתוני avg_delta שבין -5 ל־+5, חשוב לשמור על הטווח הכולל של -20, +20mgdl כדי להבטיח שהמחוג יהיה מסונכרן עם הרקע בעת החלפת סולמות. לכן אנו שומרים על אותו טווח כולל כמו ב־`avgDeltaBackground` ועל אותו מספר מדרגות (8 תמונות).
 
-You can note that either `"invalidImage"` or several `"imagexx"` are with `"null"` key value (it could be any string not existing as a filename within zip file). When a filename is not found, then view background image will be transparent. So the setting ensure that pointer will only be visible for step 4 and step 5 (avg delta between -5mgdl and +5 mgdl), and will not be visible outside this range.
+ניתן לראות שגם `"invalidImage"` וגם כמה מפתחות `"imagexx"` מכילים את הערך `"null"` (זו יכולה להיות כל מחרוזת שאינה קיימת כשם קובץ בתוך קובץ ה־zip). כאשר שם קובץ אינו נמצא, תמונת הרקע של התצוגה תהיה שקופה. כך ההגדרה מבטיחה שהמחוג יהיה גלוי רק במדרגה 4 ובמדרגה 5 (avg delta בין -5mgdl ל־+5 mgdl), ולא יהיה גלוי מחוץ לטווח זה.
 
-Now we can see a new block `"rotationOffset":` that will have inside two keys `"minValue":` and `"maxValue":`. These values are used to make the conversion between internal data (in mgdl), and the angle rotation we want to have.
+כעת ניתן לראות בלוק חדש `"rotationOffset":` שבתוכו יהיו שני מפתחות, `"minValue":` ו־`"maxValue":`. ערכים אלה משמשים להמרה בין הנתונים הפנימיים (ב־mgdl) לבין זווית הסיבוב הרצויה.
 
-- Steampunk watchface is designed to have maximum from -30 degrees to 30 degrees rotation for the pointer. So according to the scale (here from -5mgdl to 5mgdl), we will want to have 30 degrees for these values. Because `minData` and `maxData`are 4 times greater, then the corresponding minValues and maxValues are 4 * 30 degrees so -120 and +120 degrees. But for all rotation above or below +-30 degrees the pointer will be hidden (no image visible), and the pointer will only be visible for values between -5 and +5mgdl... So it's exactly what is expected here.
+- פני השעון Steampunk מתוכננים לסיבוב המחוג בטווח מרבי של -30 מעלות עד 30 מעלות. לכן, בהתאם לסולם (כאן מ־-5mgdl עד 5mgdl), נרצה סיבוב של 30 מעלות עבור ערכים אלה. מכיוון ש־`minData` ו־`maxData` גדולים פי 4, ערכי minValues ו־maxValues המתאימים הם 4 * 30 מעלות, כלומר -120 ו־+120 מעלות. אך בכל סיבוב מעל או מתחת ל־+-30 מעלות, המחוג יהיה מוסתר (לא תיראה תמונה), והוא יהיה גלוי רק בערכים שבין -5 ל־+5mgdl... כך מתקבל בדיוק מה שמצופה כאן.
 
 בלוקי dynData האחרים מוגדרים באותו אופן כדי להתאים את `"avgDelta10"` ואת `"avgDelta20"`
 
-#### loop view
+#### תצוגת loop
 
-in Steampunk watchface loop green and red arrows (for status) are disabled, this is also managed with a dedicated dynData block associated to loop view.
+בפני השעון Steampunk, החצים הירוקים והאדומים של הלולאה (לציון מצב) מושבתים. גם הדבר הזה מנוהל באמצעות בלוק dynData ייעודי המשויך לתצוגת loop.
 
 ```text
     "loopArrows": {
@@ -615,15 +615,15 @@ in Steampunk watchface loop green and red arrows (for status) are disabled, this
         "image2": "redArrows"
     }
 ```
-Because this block is only called by loop View, and default data managed by this view is loop information, then `"valueKey":` key is optional.
+מכיוון שבלוק זה נקרא רק על ידי תצוגת loop, ונתוני ברירת המחדל שמנוהלים בתצוגה זו הם מידע על הלולאה, המפתח `"valueKey":` הוא אופציונלי.
 
-Default `minData` and `maxData` for loop are defined to 0min and 28min, so with two images, all data values below 14 min will be shown with background `image1` and all data values above 14 min will be shown with `image2`. 14 min is exactly the threshold to switch from green arrow to red arrow.
+ערכי ברירת המחדל של `minData` ו־`maxData` עבור loop מוגדרים ל־0min ול־28min. לכן, עם שתי תמונות, כל ערכי הנתונים שמתחת ל־14 דקות יוצגו עם הרקע `image1`, וכל ערכי הנתונים שמעל 14 דקות יוצגו עם `image2`. 14 דקות הן בדיוק הסף למעבר מחץ ירוק לחץ אדום.
 
-In this example, `greyArrows`, `greenArrows` and `redArrows` files are not included into zip file, so these arrows are just removed (invisible), but you can use this block "as is" if you want to tune status arrows with custom background images.
+בדוגמה זו, הקבצים `greyArrows`, `greenArrows` ו־`redArrows` אינם כלולים בקובץ ה־zip, ולכן החצים האלה פשוט מוסרים (אינם נראים). אך ניתן להשתמש בבלוק זה כפי שהוא אם ברצונכם להתאים את חצי המצב באמצעות תמונות רקע מותאמות אישית.
 
-#### rig_battery and uploader_battery views
+#### תצוגות rig_battery ו־uploader_battery
 
-To finish the overview of dynData feature, we will take a look on battery management. The idea here is to customize text color according to battery level (from 0 to 100%)
+לסיום סקירת תכונת dynData, נבחן את ניהול הסוללה. הרעיון כאן הוא להתאים את צבע הטקסט לרמת הסוללה (מ־0 עד 100%)
 
 ```text
 "uploader_battery": {
@@ -659,11 +659,11 @@ To finish the overview of dynData feature, we will take a look on battery manage
     "topOffsetTwinHidden": 13
 },
 ```
-You can see here that these both views share the same `dynData` block named `batteryIcons`. It's possible because by default attached data is the one of the view (to without specifying a  `"valueKey":` key within  `batteryIcons` block, it will be applied with `uploader_battery` data or `rig_battery` data according to the view).
+ניתן לראות כאן ששתי התצוגות האלה חולקות את אותו בלוק `dynData` בשם `batteryIcons`. הדבר אפשרי מכיוון שכברירת מחדל הנתונים המשויכים הם נתוני התצוגה (לכן, ללא ציון המפתח `"valueKey":` בבלוק `batteryIcons`, הוא יוחל על נתוני `uploader_battery` או `rig_battery`, בהתאם לתצוגה).
 
-Note these two views also use TwinView feature explain [here](#cwf-reference-twinview-feature).
+שימו לב ששתי התצוגות האלה משתמשות גם בתכונת TwinView המוסברת [כאן](#cwf-reference-twinview-feature).
 
-Now lets take a look on dynData block:
+כעת נבחן את בלוק dynData:
 
 ```text
 "batteryIcons": {
@@ -675,27 +675,27 @@ Now lets take a look on dynData block:
     "fontColor5": "#000000"        
 },
 ```
-Here we use exactly the same logic that for dynamic background image, but with dedicated keys (`"invalidFontColor"` and  `"fontColor1"` to `"fontColor5"` to specify 5 steps of 20% each one).
+כאן אנו משתמשים בדיוק באותו היגיון כמו בתמונת רקע דינמית, אך עם מפתחות ייעודיים (`"invalidFontColor"` ו־`"fontColor1"` עד `"fontColor5"`, כדי לציין 5 מדרגות של 20% כל אחת).
 
-- `"fontColor1"` (dark red) will be used for all values below 20%, and white will be used for all values above this threshold.
-- If you want to lower the threshold to "below 10%", you just have to add 5 additional keys from `"fontColor6"` to `"fontColor10"` , but you can also adjust each color if you want progressive variation from green to yellow, orange and red...
+- `"fontColor1"` (אדום כהה) ישמש לכל הערכים שמתחת ל־20%, ולבן ישמש לכל הערכים שמעל לסף זה.
+- אם ברצונכם להוריד את הסף ל־"מתחת ל־10%", עליכם רק להוסיף 5 מפתחות נוספים, מ־`"fontColor6"` עד `"fontColor10"`. ניתן גם להתאים כל צבע אם ברצונכם בשינוי הדרגתי מירוק לצהוב, כתום ואדום...
 
 (cwf-reference-dynpref-feature)=
 
-### DynPref Feature
+### תכונת DynPref
 
-Before reading this chapter, you have to understand how [dynData](#cwf-reference-dyndata-feature) works, because DynPref is an advanced usage of DynData: You will now be able to adjust each DynData block according to preferences set by the user:
+לפני קריאת פרק זה, עליכם להבין כיצד [dynData](#cwf-reference-dyndata-feature) פועל, מכיוון ש־DynPref הוא שימוש מתקדם ב־DynData: כעת תוכלו להתאים כל בלוק DynData להעדפות שהמשתמש הגדיר:
 
-To illustrate DynPref feature, we will use two example:
+להמחשת תכונת DynPref, נשתמש בשתי דוגמאות:
 
-- Steampunk watchface (simple use to include into the same watchface mgdl and mmol version, watchface will automatically switch according to unit selected into aaps).
-- AAPS V2 watchface will combine different preferences to be able to manage text color and background according to dark and match divider preferences.
+- פני השעון Steampunk (שימוש פשוט לשילוב גרסאות mgdl ו־mmol באותם פני שעון; פני השעון יעברו אוטומטית בהתאם ליחידה שנבחרה ב־aaps).
+- פני השעון AAPS V2 ישלבו העדפות שונות כדי לנהל את צבע הטקסט והרקע בהתאם להעדפות dark ו־match divider.
 
-#### Simple usage of dynPref within Steampunk watchface
+#### שימוש פשוט ב־dynPref בתוך פני השעון Steampunk
 
-בתוך Steampunk, יש לנו שתי קבוצות תמונות בהתאם ליחידות: תמונת `background` שתכיל סולם סוכר ותסתובב בהתאם לערך הסוכר. and `freeText1` that contains dynamic scale according to avgDelta value.To be able to have one watchface that will automatically show correct units, we should select image according to unit selected.
+בתוך Steampunk, יש לנו שתי קבוצות תמונות בהתאם ליחידות: תמונת `background` שתכיל סולם סוכר ותסתובב בהתאם לערך הסוכר. וגם `freeText1` שמכיל סולם דינמי בהתאם לערך avgDelta. כדי שיהיו פני שעון יחידים שיציגו אוטומטית את היחידות הנכונות, יש לבחור תמונה בהתאם ליחידה שנבחרה.
 
-To do that we will replace `dynData` key by a `dynPref`key within view block:
+לשם כך נחליף את המפתח `dynData` במפתח `dynPref` בתוך בלוק התצוגה:
 
 ```text
  "background": {
@@ -708,9 +708,9 @@ To do that we will replace `dynData` key by a `dynPref`key within view block:
     "visibility": "visible"
 },
 ```
-Usage of `dynPref`keys will be very close to `dynData`keys explained in previous chapter
+השימוש במפתחות `dynPref` יהיה דומה מאוד לשימוש במפתחות `dynData` שהוסבר בפרק הקודם
 
-Now we will take a look at the end of the json file, after `dynData` block:
+כעת נבחן את סוף קובץ ה־json, לאחר בלוק `dynData`:
 
 ```text
 "dynData": {
@@ -737,22 +737,22 @@ Now we will take a look at the end of the json file, after `dynData` block:
     ...
 }
 ```
-You can see that the dynpref key defined within `background` view block (`"dynPref": "rotateSgv"`) exists into the `dynPref` json block included at the end of json file:
+ניתן לראות שמפתח dynpref שהוגדר בבלוק תצוגת `background` (`"dynPref": "rotateSgv"`) קיים בבלוק json של `dynPref` שנכלל בסוף קובץ ה־json:
 
-This block should contains a `"prefKey"`key that will define which preference should be used. In this example the key `"key_units"` is linked to units selected within AAPS on phone, and value is `"true"`if selected unit is mgdl, `"false"`if selected unit is mmol.
+בלוק זה אמור להכיל מפתח `"prefKey"` שיגדיר באיזו העדפה יש להשתמש. בדוגמה זו, המפתח `"key_units"` מקושר ליחידות שנבחרו ב־AAPS בטלפון, והערך הוא `"true"` אם היחידה שנבחרה היא mgdl, ו־`"false"` אם היחידה שנבחרה היא mmol.
 
-Then you will find two json blocks that will use "dynData" format, and that will be used according to selected preference
+לאחר מכן תמצאו שני בלוקי json שישתמשו בתבנית "dynData", וייעשה בהם שימוש בהתאם להעדפה שנבחרה
 
 שימו לב ששם הקובץ הקבוע בקוד ("HardCoded") של תמונת הרקע מוחלף כעת בתמונה דינמית, שתהיה זהה לכל ערך סוכר (הקובץ `Background_mgdl.png` אם key_units הוא "true", והקובץ `Background_mmol.png` אם key_units הוא false). כמו כן כללנו מפתח `"invalidImage"` כדי שתמיד תהיה תמונת רקע, גם אם לא התקבלו נתונים מהטלפון.
 
-#### Combine different preferences within dynPref with AAPS V2
+#### שילוב העדפות שונות בתוך dynPref עם AAPS V2
 
 ברוב המקרים, כשמגדירים העדפה, המטרה אינה לקבל "התנהגות דינמית" אלא רק את התוצאה לפי מה שנבחר. אך בתוך dynPref הדבר נחשב לתכונה דינמית...
 
-- when in `dynData`you specify one full block of parameters (with images, fontColor, Color, ...), with `dynPref`, you will be able to combine each parameter according to one specific preference.
-- Here we will see how match divider preference will be associated to dark preference to show when it's enabled (true) white text on black background on dark watchface (dark parameter true) or black text on white background on light watchface (dark false)...
+- כאשר ב־`dynData` מציינים בלוק פרמטרים מלא אחד (עם תמונות, fontColor, Color, ...), ב־`dynPref` תוכלו לשלב כל פרמטר בהתאם להעדפה מסוימת.
+- כאן נראה כיצד העדפת match divider תשויך להעדפת dark כדי להציג, כשהיא מופעלת (true), טקסט לבן על רקע שחור בפני שעון כהים (פרמטר dark הוא true), או טקסט שחור על רקע לבן בפני שעון בהירים (dark הוא false)...
 
-First lets see the beginning of json file:
+תחילה נבחן את תחילת קובץ ה־json:
 
 ```text
 "dynPrefColor": "prefColorDark",
@@ -767,9 +767,9 @@ First lets see the beginning of json file:
     "dynPref": "dark"
 },
 ```
-`"dynPrefColor": "prefColorDark"` will specify the dynPref block of all default colors outside views. These colors will be tuned according to dark parameter within `"prefColorDark"`:
+`"dynPrefColor": "prefColorDark"` יציין את בלוק dynPref של כל צבעי ברירת המחדל מחוץ לתצוגות. צבעים אלה יותאמו לפי פרמטר dark בתוך `"prefColorDark"`:
 
-And at the end, within the `dynPref` block, you will have a specific dynPref block for default colors:
+ובסוף, בתוך בלוק `dynPref`, יהיה בלוק dynPref ייעודי לצבעי ברירת המחדל:
 
 ```text
 "prefColorDark": {
@@ -796,7 +796,7 @@ And at the end, within the `dynPref` block, you will have a specific dynPref blo
     }
 }
 ```
-The difference between this dynPref block and the other standard dynPref blocks used for views is that here you don't have a dynData block for each value of `"key_dark"` parameter, but only the list of main colors (`highColor`, `midColor` , ...)
+ההבדל בין בלוק dynPref זה לבין בלוקי dynPref הרגילים האחרים המשמשים לתצוגות הוא שכאן אין בלוק dynData לכל ערך של הפרמטר `"key_dark"`, אלא רק רשימת הצבעים העיקריים (`highColor`, `midColor`, ...)
 
 כעת נבחן את הפריטים הכלולים ב"פס המפריד" (divider banner) (בדוגמה להלן, התצוגה `"basalRate"` המקושרת לתצוגת dynPref בשם `"matchDivider"`):
 
@@ -812,7 +812,7 @@ The difference between this dynPref block and the other standard dynPref blocks 
     "dynPref": "matchDivider"
 },
 ```
-Then within dynPref block, you can see that Match divider parameter (`key_match_divider` key), include the 2 blocks "true" and "false", but these two blocks are only used to define that view will use either "dark" dynBlock (so exactly the same background and text color than the otherviews outside the banner), or "white" dynBLock that will set opposite colors for background and text...
+לאחר מכן, בבלוק dynPref, ניתן לראות שפרמטר Match divider (המפתח `key_match_divider`) כולל את 2 הבלוקים "true" ו־"false", אך שני הבלוקים האלה משמשים רק להגדרת השימוש של התצוגה ב־dynBlock בשם "dark" (כלומר, בדיוק אותם צבעי רקע וטקסט כמו בתצוגות האחרות מחוץ לפס), או ב־dynBlock בשם "white", שיגדיר צבעים הפוכים לרקע ולטקסט...
 
 ```text
 "matchDivider": {
@@ -836,13 +836,13 @@ Then within dynPref block, you can see that Match divider parameter (`key_match_
     }
 },
 ```
-Note that here you are within a "dynData" block, then to define a color or a fontColor, you will use a dynData (not specified here), and a single step (`"color1"` and `'fontColor1'` are used)
+שימו לב שכאן אתם בתוך בלוק "dynData", ולכן כדי להגדיר color או fontColor, תשתמשו ב־dynData (שאינו מצוין כאן) ובמדרגה יחידה (נעשה שימוש ב־`"color1"` וב־`'fontColor1'`)
 
-- for all parameter other than `image` default "invalid value (if not set specifically by `"invalidColor"` key or `"invalidFontColor"` keys) will be `"color1"` and `"fontColor1"`.
+- עבור כל הפרמטרים פרט ל־`image`, ברירת המחדל ל"ערך לא תקין" (אם לא הוגדרה במפורש באמצעות המפתח `"invalidColor"` או מפתחות `"invalidFontColor"`) תהיה `"color1"` ו־`"fontColor1"`.
 
 
 
-Then we will see a third example with iob views (`iob1` and `iob2`), where we will use smaller text for detailed iob and bigger text for total iob:
+לאחר מכן נראה דוגמה שלישית עם תצוגות iob (`iob1` ו־`iob2`), שבה נשתמש בטקסט קטן יותר עבור אינסולין פעיל מפורט ובטקסט גדול יותר עבור סך האינסולין הפעיל:
 
 ```text
 "iob1": {
@@ -869,7 +869,7 @@ Then we will see a third example with iob views (`iob1` and `iob2`), where we wi
     "dynPref": "prefIob2"
 },
 ```
-You will see within default view settings the text size (19 on `iob1` and 24 on `iob2`) and the two different `dynPref` block that should tune textsize (according to detailed iob parameter), and colors (according to dark parameter)
+בהגדרות ברירת המחדל של התצוגה תראו את גודל הטקסט (19 ב־`iob1` ו־24 ב־`iob2`) ואת שני בלוקי `dynPref` השונים שאמורים להתאים את textsize (בהתאם לפרמטר האינסולין הפעיל המפורט) ואת הצבעים (בהתאם לפרמטר dark)
 
 ```text
 "prefIob1": {
@@ -893,11 +893,11 @@ You will see within default view settings the text size (19 on `iob1` and 24 on 
     }
 },
 ```
-You can see here that according to detailed iob parameter (`"key_show_detailed_iob"` key), when it's "true" then textsize is defined to a fix value bigger than default (24 instead of 19): this is done using textsize "step" feature, within only one value so one step... (note that for all parameter others than images,if invalidTextSize is not set, then textsize1 will be used for invalid data)
+ניתן לראות כאן שבהתאם לפרמטר האינסולין הפעיל המפורט (המפתח `"key_show_detailed_iob"`), כשהוא "true", textsize מוגדר לערך קבוע הגדול מברירת המחדל (24 במקום 19). הדבר נעשה באמצעות תכונת ה"מדרגה" של textsize, עם ערך יחיד ולכן מדרגה יחידה... (שימו לב שלכל הפרמטרים פרט לתמונות, אם invalidTextSize לא מוגדר, textsize1 ישמש לנתונים לא תקינים)
 
 לאחר מכן בלוק dynPref בשם "dark" ישמש להגדרת color ו־fontColor
 
-In this example the dynData block that will be used for iob1 view will be if detailed IOB is enabled and dark enabled:
+בדוגמה זו, בלוק dynData שישמש לתצוגת iob1 כאשר אינסולין פעיל מפורט מופעל ו־dark מופעל יהיה:
 
 ```text
 {
@@ -909,7 +909,7 @@ In this example the dynData block that will be used for iob1 view will be if det
 
 לכן הטקסט יהיה לבן על רקע שחור, והגודל 24 יחליף את גודל ברירת המחדל 19 שהוגדר בתצוגה
 
-The dynData block that will be used for the same view iob1 if detailed IOB is disabled and dark disabled will be:
+בלוק dynData שישמש לאותה תצוגת iob1 כאשר אינסולין פעיל מפורט מושבת ו־dark מושבת יהיה:
 
 ```text
 {
@@ -918,118 +918,118 @@ The dynData block that will be used for the same view iob1 if detailed IOB is di
 },
 ```
 
-Now the text will be in black on white background with a size of 19
+כעת הטקסט יהיה שחור על רקע לבן בגודל 19
 
-#### Tips and tricks for dynPref
+#### טיפים לשימוש ב־dynPref
 
-- You can combine as many pref than you want, but be careful, the number of blocks to describe can increase very fast (it's exponential): if you chain 3 parameters and you want to define all situations, you will have 8 blocks to describe, if each parameter has only 2 values...
-- Be careful to not build "infinite loop" (for example if dynpref1 block should be completed by dynpref2 block that should be completed by dynpref1 block...). In this case the dynpref blocks will be considered as invalid...
+- ניתן לשלב כמה העדפות שתרצו, אך היזהרו: מספר הבלוקים שיש לתאר יכול לגדול מהר מאוד (באופן מעריכי). אם תשרשרו 3 פרמטרים ותרצו להגדיר את כל המצבים, תצטרכו לתאר 8 בלוקים, אם לכל פרמטר יש רק 2 ערכים...
+- היזהרו שלא ליצור "לולאה אינסופית" (למשל, אם בלוק dynpref1 אמור להיות מושלם באמצעות בלוק dynpref2, שאמור להיות מושלם באמצעות בלוק dynpref1...). במקרה זה, בלוקי dynpref ייחשבו ללא תקינים...
 - אל תשכחו לכלול את האינדקס המספרי לאחר המפתח (למשל, כשמשתמשים במפתח `"textsize"` בתצוגה, יהיה עליכם להשתמש ב־`"textsize1"` בבלוק הערך של dynPref, מכיוון שזו תבנית "dynData", ולכן היא מקושרת לערך עם מדרגה יחידה במקרה זה)
-- Only one key `"valueKey"` should be set for one view, so if the final `dynData` block is built from several `dynPref`blocks, do not include several `"valueKey"`  (and associated `"minData"`, `"maxData"`, ...)
+- יש להגדיר רק מפתח `"valueKey"` אחד לכל תצוגה. לכן, אם בלוק `dynData` הסופי מורכב מכמה בלוקי `dynPref`, אל תכללו כמה מפתחות `"valueKey"` (וגם `"minData"`, `"maxData"` המשויכים אליהם, ...)
 
 (cwf-reference-new-v2-features)=
 
-### New Features in CustomWatchface V2 (AAPS V3.3.0 or above)
+### תכונות חדשות ב־CustomWatchface V2 (AAPS V3.3.0 ומעלה)
 
-Note that the watchfaces using these new features or views will require the latest wear apk built from 3.3.0 version of AAPS.
+שימו לב שפני שעון המשתמשים בתכונות או בתצוגות החדשות האלה ידרשו את wear apk העדכני ביותר שנבנה מגרסת AAPS 3.3.0.
 
 אם תשתמשו בקובץ zip מסוג "v2" עם שעון הכולל CustomWatchface V1, יופיעו מידע חסר או תוכן שגוי בפני השעון.
 
-CustomWatchface V2 includes these new features:
+CustomWatchface V2 כולל את התכונות החדשות הבאות:
 
-- [New Status view](#cwf-reference-new-status-feature)
-- [New TempTarget view](#cwf-reference-new-temp-target-feature)
-- [New Reservoir Level view](#cwf-reference-new-reservoir-level-feature)
-- [New Formatting Feature](#cwf-reference-new-formating-feature)
-- [Show External data for Follower](#cwf-reference-show-external-datas) (up to 3 set of data within one single Watchface, for AAPS, AAPSCLIENT and AAPSCLIENT2)
+- [תצוגת Status חדשה](#cwf-reference-new-status-feature)
+- [תצוגת TempTarget חדשה](#cwf-reference-new-temp-target-feature)
+- [תצוגת רמת מכל חדשה](#cwf-reference-new-reservoir-level-feature)
+- [תכונת עיצוב חדשה](#cwf-reference-new-formating-feature)
+- [הצגת נתונים חיצוניים עבור עוקבים](#cwf-reference-show-external-datas) (עד 3 קבוצות נתונים בפני שעון יחידים, עבור AAPS, AAPSCLIENT ו־AAPSCLIENT2)
 
 (cwf-reference-new-status-feature)=
 
-#### New Status view
+#### תצוגת Status חדשה
 
-The key of this view is `"status"` and associated block is automatically included into the template exported from wear apk "Custom Watchface V2" (built from AAPS 3.3.0 version or above)
+המפתח של תצוגה זו הוא `"status"`, והבלוק המשויך נכלל אוטומטית בתבנית המיוצאת מ־wear apk בשם "Custom Watchface V2" (שנבנה מגרסת AAPS 3.3.0 ומעלה)
 
-This view was included into previous AAPS (NoChart), AAPS (BigChart) and AAPS (Large) previous existing watchfaces available and include a string value (built within wear apk).
+תצוגה זו נכללה בפני השעון הקודמים AAPS (NoChart), AAPS (BigChart) ו־AAPS (Large), וכוללת ערך מחרוזת (שנבנה בתוך wear apk).
 
 פני השעון הקודמים האלה הוסרו והוחלפו ב־3 פני שעון מותאמים אישית חדשים ב־AAPS 3.3.0.
 
-- the minimum information is IOB value (always visible whatever IOB parameter into watch)
-- then you have detailed IOB values (BolusIOB|BasalIOB) if enabled within preferences
-- and BGI value (again if enabled within preferences)
+- המידע המינימלי הוא ערך האינסולין הפעיל (IOB), שתמיד גלוי ללא קשר לפרמטר IOB בשעון
+- לאחר מכן מופיעים ערכי אינסולין פעיל מפורטים (BolusIOB|BasalIOB), אם הופעלו בהעדפות
+- וערך BGI (שוב, אם הופעל בהעדפות)
 
-This `"status"` view is associated with `"key_show_loop_status"` key (within dynPref) to manage visibility.
+תצוגת `"status"` זו משויכת למפתח `"key_show_loop_status"` (בתוך dynPref) לניהול הנראות.
 
-This view could be managed in V1 using `"iob1"`, `"iob2"` and `"bgi"`  existing views, but with the need of complex dynPref settings to manage spacing within each information according to different settings selected within Watch.
+ניתן היה לנהל תצוגה זו ב־V1 באמצעות התצוגות הקיימות `"iob1"`, `"iob2"` ו־`"bgi"`, אך נדרשו הגדרות dynPref מורכבות לניהול הרווחים בין פרטי המידע בהתאם להגדרות השונות שנבחרו בשעון.
 
 (cwf-reference-new-temp-target-feature)=
 
-#### New TempTarget view
+#### תצוגת TempTarget חדשה
 
-The key of this view is `"tempTarget"` and associated block is automatically included into the template exported from wear apk "Custom Watchface V2" (built from AAPS 3.3.0 version or above).
+המפתח של תצוגה זו הוא `"tempTarget"`, והבלוק המשויך נכלל אוטומטית בתבנית המיוצאת מ־wear apk בשם "Custom Watchface V2" (שנבנה מגרסת AAPS 3.3.0 ומעלה).
 
-It shows within watchface:
+היא מציגה בפני השעון:
 
 - יעד הפרופיל (ערך יחיד או ערכי יעד מזערי ומרבי) (צבע ברירת המחדל הוא לבן)
 - היעד שהלולאה התאימה (צבע ברירת המחדל הוא ירוק)
 - יעד זמני שהמשתמש הגדיר (צבע ברירת המחדל הוא צהוב)
 
-This `"tempTarget"` view is associated with `"key_show_temp_target"` key (within dynPref) to manage visibility.
+תצוגת `"tempTarget"` זו משויכת למפתח `"key_show_temp_target"` (בתוך dynPref) לניהול הנראות.
 
-The DynData Key (associated with color information) is `"tempTarget"` (default DynData key associated with TempTarget View)
+מפתח DynData (המשויך למידע על הצבע) הוא `"tempTarget"` (מפתח DynData המוגדר כברירת מחדל עבור תצוגת TempTarget)
 
-DynData value equals:
+ערך DynData שווה ל־:
 
 - 0 (יעד הפרופיל),
 - 1 (יעד הלולאה) או
 - 2 (יעד זמני של המשתמש)
 
-Note that this view is also available for external data (see [below](#cwf-reference-show-external-datas)) with `"tempTarget_Ext1"` and  `"tempTarget_Ext2"` keys (View and DynData)
+שימו לב שתצוגה זו זמינה גם לנתונים חיצוניים (ראו [להלן](#cwf-reference-show-external-datas)) עם המפתחות `"tempTarget_Ext1"` ו־`"tempTarget_Ext2"` (תצוגה ו־DynData)
 
 (cwf-reference-new-reservoir-level-feature)=
 
-#### New Reservoir Level view
+#### תצוגת רמת מכל חדשה
 
-The key of this view is `"reservoir"` and associated block is automatically included into the template exported from wear apk "Custom Watchface V2" (built from AAPS 3.3.0 version or above).
+המפתח של תצוגה זו הוא `"reservoir"`, והבלוק המשויך נכלל אוטומטית בתבנית המיוצאת מ־wear apk בשם "Custom Watchface V2" (שנבנה מגרסת AAPS 3.3.0 ומעלה).
 
-This view show Reservoir level (in `U`) with a White default color, Yellow if Warning Level, Red if Urgent Level
+תצוגה זו מציגה את כמות האינסולין במכל (ב־`U`), בצבע לבן כברירת מחדל, צהוב ברמת אזהרה ואדום ברמה דחופה
 
-This `"reservoir"` view is associated with `"key_show_reservoir_level"` key (within dynPref) to manage visibility.
+תצוגת `"reservoir"` זו משויכת למפתח `"key_show_reservoir_level"` (בתוך dynPref) לניהול הנראות.
 
-The DynData Keys associated with Reservoir Level are:
+מפתחות DynData המשויכים לכמות האינסולין במכל הם:
 
--  `"reservoir"`  (Default DynData Key associated with Reservoir Level view) associated with level in insulin `U`
-  - Min Value is 0.0 U
-  - Max Value is 500.0 U
+-  `"reservoir"` (מפתח DynData המוגדר כברירת מחדל עבור תצוגת כמות האינסולין במכל), המשויך לכמות האינסולין ב־`U`
+  - הערך המזערי הוא 0.0 U
+  - הערך המרבי הוא 500.0 U
 -  `"reservoirLevel"`
-  - 0 (Standard Level, White Color by default)
-  - 1 (Warning Level, Yellow color by default)
-  - 2 (Urgent Level, Red color by default)
+  - 0 (רמה רגילה, צבע לבן כברירת מחדל)
+  - 1 (רמת אזהרה, צבע צהוב כברירת מחדל)
+  - 2 (רמה דחופה, צבע אדום כברירת מחדל)
 
-Note that this view is also available for external data (see [below](#cwf-reference-show-external-datas)) with `"reservoir_Ext1"`, `"reservoir_Ext2"`, `"reservoirLevel_Ext1"` and  `"reservoirLevel_Ext2"` keys (View and DynData).
+שימו לב שתצוגה זו זמינה גם לנתונים חיצוניים (ראו [להלן](#cwf-reference-show-external-datas)) עם המפתחות `"reservoir_Ext1"`, `"reservoir_Ext2"`, `"reservoirLevel_Ext1"` ו־`"reservoirLevel_Ext2"` (תצוגה ו־DynData).
 
 (cwf-reference-new-formating-feature)=
 
-#### New Formatting feature for DynData or DynPref
+#### תכונת עיצוב חדשה עבור DynData או DynPref
 
-You can now manage a custom formatting of raw values received by the watch and included in [dyndata key value table](#cwf-reference-dyndata-key-values) below.
+כעת ניתן לנהל עיצוב מותאם אישית לערכים הגולמיים המתקבלים בשעון ומופיעים ב[טבלת ערכי מפתחות dyndata](#cwf-reference-dyndata-key-values) להלן.
 
-To illustrate how this feature works, lets take as an example AAPS (Large) watchface and look at the results according to "time ago value" and the new "status" view visible or not:
+כדי להמחיש כיצד תכונה זו פועלת, ניקח כדוגמה את פני השעון AAPS (Large) ונבחן את התוצאות בהתאם ל"ערך הזמן שחלף" ולהצגה או הסתרה של תצוגת "status" החדשה:
 
 ![AAPS (Large)](../images/CustomWatchface_6.jpg)
 
-- In first screenshot in the left, status view is visible (with IOB, detailed IOB and BGI), so only 1/3 of the line is available to show timestamp (very compact information with `1'`, and for uploader battery information `U: 55%`)
-- In second screenshot, now `status`view has been hidden in watch parameter, so you have a lot of place available to show full label for timestamp information and uploader battery (`1 minute ago` and `Uploader : 55%`)
-- In the third screenshot in the right, you have exactly the same setting within watch, but now timestamp has changed and is above "1". now the custom watchface is able to show the label updated with plural management (`2 minutes ago`)
+- בצילום המסך הראשון משמאל, תצוגת status גלויה (עם IOB, אינסולין פעיל מפורט ו־BGI), ולכן רק 1/3 מהשורה זמינה להצגת חותמת הזמן (מידע קומפקטי מאוד עם `1'`, ולמידע על סוללת רכיב ההעלאה `U: 55%`)
+- בצילום המסך השני, תצוגת `status` הוסתרה כעת בפרמטר השעון, ולכן יש מקום רב להצגת תווית מלאה למידע על חותמת הזמן וסוללת רכיב ההעלאה (`1 minute ago` ו־`Uploader : 55%`)
+- בצילום המסך השלישי מימין, ההגדרה בשעון זהה בדיוק, אך כעת חותמת הזמן השתנתה והיא מעל "1". כעת פני השעון המותאמים אישית יכולים להציג את התווית המעודכנת עם תמיכה בלשון רבים (`2 minutes ago`)
 
-I will not explain below how the whole views are managed within zip file (positioning of each view according to different settings), but I will only focus on the way we manage formatting feature and associated dynamic value within AAPS (Large) watchface.
+לא אסביר להלן כיצד כל התצוגות מנוהלות בקובץ ה־zip (מיקום כל תצוגה בהתאם להגדרות השונות), אלא אתמקד בדרך שבה אנו מנהלים את תכונת העיצוב ואת הערך הדינמי המשויך בפני השעון AAPS (Large).
 
 
 
-**This feature requires "dynamic block"** (it can be either a `dynData` block or a `dynPref` block)
+**תכונה זו דורשת "בלוק דינמי"** (הוא יכול להיות בלוק `dynData` או בלוק `dynPref`)
 
-- For AAPS (Large) Watchface, we wanted to have the format tuned according to parameters (short or long format according to `status` view visibility) so we used a `dynPref` block for that.
+- בפני השעון AAPS (Large), רצינו להתאים את העיצוב לפרמטרים (עיצוב קצר או ארוך בהתאם לנראות תצוגת `status`), ולכן השתמשנו בבלוק `dynPref` לשם כך.
 
-First lets start by the views:
+תחילה נתחיל בתצוגות:
 
 ```text
 "uploader_battery": {
@@ -1064,16 +1064,16 @@ First lets start by the views:
     "fontColor": "#FFFFFF"
 },
 ```
-here the most important key is `"dynValue"`: Having this key information will enable dynamic management of raw value. the boolean behind (true or false) will define if value should be "converted or not"
+כאן המפתח החשוב ביותר הוא `"dynValue"`: קיום מפתח זה יאפשר ניהול דינמי של הערך הגולמי. הערך הבוליאני שאחריו (true או false) יגדיר אם יש "להמיר את הערך או לא"
 
-- `false`: raw value will be use as it is without any limitation or conversion
-- `true`: raw value will be converted (using `minData` and `maxData` keys in dynData block and using `minValue` and `maxValue` defined in dynData)
+- `false`: הערך הגולמי ישמש כפי שהוא, ללא הגבלה או המרה
+- `true`: הערך הגולמי יומר (באמצעות המפתחות `minData` ו־`maxData` בבלוק dynData, ובאמצעות `minValue` ו־`maxValue` שהוגדרו ב־dynData)
 
-For this watchface, raw values are used without any conversion, so for both views, `"dynValue"` key as been set to `false`.
+בפני שעון אלה, הערכים הגולמיים משמשים ללא המרה, ולכן המפתח `"dynValue"` הוגדר ל־`false` בשתי התצוגות.
 
 
 
-Now we will take a look on `"uploader"` block defined within `"dynPref"`:
+כעת נבחן את בלוק `"uploader"` שהוגדר בתוך `"dynPref"`:
 
 ```text
 "uploader": {
@@ -1090,30 +1090,30 @@ Now we will take a look on `"uploader"` block defined within `"dynPref"`:
     }
 },
 ```
-By default  `"uploader_battery"` view is linked to `"uploader_battery"` , so no need to add an explicit line with
+כברירת מחדל, תצוגת `"uploader_battery"` מקושרת ל־`"uploader_battery"`, ולכן אין צורך להוסיף שורה מפורשת עם
 
-`"valueKey": "uploader_battery"` (min value 0, max value 100, and raw value is percentage of phone battery)
+`"valueKey": "uploader_battery"` (ערך מזערי 0, ערך מרבי 100, והערך הגולמי הוא אחוז סוללת הטלפון)
 
-The formatting string is included into `"textvalue1"` key (`"textvalue1"`, `"textvalue2"`, etc keys are linked to `"textvalue"` key that could be included into `view` block)
+מחרוזת העיצוב נכללת במפתח `"textvalue1"` (המפתחות `"textvalue1"`, `"textvalue2"` וכו' מקושרים למפתח `"textvalue"`, שניתן לכלול בבלוק `view`)
 
-- `"textvalue"`  key can be used with formatting information within the view block (in this situation format will be static, whatever the value or the settings)
+- ניתן להשתמש במפתח `"textvalue"` עם מידע עיצוב בתוך בלוק התצוגה (במצב זה העיצוב יהיה קבוע, ללא קשר לערך או להגדרות)
 - אם ברצונכם לשנות את מידע העיצוב בהתאם להגדרות או לערכים, ניתן להחיל את כל תכונות dynData. המפתחות הייעודיים הם `"invalidTextValue"` (ללא "מידע עיצוב", מכיוון שהערך אינו תקין), וכן `"textvalue1"`, `"textvalue2"`... (וכמה ערכים שתרצו לניהול מדרגות בין minData ל־maxData)
-- the additional `"dynPref"` keys are used to define other blocks for positioning variation and color variation depending on visible views, dark and matchDivider settings
+- מפתחות `"dynPref"` הנוספים משמשים להגדרת בלוקים אחרים לשינוי מיקום וצבע, בהתאם לתצוגות הגלויות ולהגדרות dark ו־matchDivider
 
-Concerning now the formatting string, syntax is the following: `%[flags][width][.precision]f`
+באשר למחרוזת העיצוב, התחביר הוא: `%[flags][width][.precision]f`
 
-- `%` is the beginning of a formatting, `f` is the end and should be used for Double value conversion.
-  - Note that if you want to use `%` character within your string, you will have to use `%%` to specify that it's not a formatting string but percentage character.
-- `[flag]` is optional, mainly can be `+` if you always want a sign before the number, or `(` if you want negative values in parentheses
-- `[width]`  is optional, define the minimum number of characters to be written to the output
-- `[.precision]` used to define number of digits after radix point.
-  - Note that values are Double so it's wise to always set a precision (to avoid a lot of characters after radix point due to kotlin precision)
+- `%` הוא תחילת העיצוב, `f` הוא סופו ויש להשתמש בו להמרת ערך Double.
+  - שימו לב שאם ברצונכם להשתמש בתו `%` במחרוזת שלכם, עליכם להשתמש ב־`%%` כדי לציין שזהו תו אחוז ולא מחרוזת עיצוב.
+- `[flag]` הוא אופציונלי. בדרך כלל ניתן להשתמש ב־`+` אם אתם רוצים תמיד סימן לפני המספר, או ב־`(` אם אתם רוצים ערכים שליליים בסוגריים
+- `[width]` הוא אופציונלי ומגדיר את מספר התווים המזערי שייכתבו לפלט
+- `[.precision]` משמש להגדרת מספר הספרות לאחר הנקודה העשרונית.
+  - שימו לב שהערכים הם מסוג Double, ולכן רצוי תמיד להגדיר דיוק (כדי למנוע תווים רבים לאחר הנקודה העשרונית עקב הדיוק של kotlin)
 
-So in the above example `%.0f` will show Double value as an integer
+לכן, בדוגמה שלעיל, `%.0f` יציג ערך Double כמספר שלם
 
 
 
-Let's now take a look on timestamp dynPref block to manage plural:
+כעת נבחן את בלוק dynPref של timestamp לניהול לשון רבים:
 
 ```text
 "timestamp": {
@@ -1134,34 +1134,34 @@ Let's now take a look on timestamp dynPref block to manage plural:
 },
 ```
 - כאן, אם התצוגה `status` גלויה (כלומר המפתח `"key_show_loop_status"` הוא `true`), נעשה שימוש בעיצוב יחיד (`"textvalue1"`), עם `'` בתור "יחידה"
-- if  `status` view is hidden, you have 2 different format used one for 0 or 1 with singular, and another format for values above 2 with plural
-  - `"minData"` and `"maxData"` are used to define the range and be sure the switch from singular to plural will be done between 1 and 2 values
-  - Note that `"maxData"` (integer) has been set to 3 and not 2, just because Double data managed into the system is not integer, so a value a bit above or a bit lower 1 may have singular or plural format even if after rounding to integer, the value equals 1.
+- אם תצוגת `status` מוסתרת, נעשה שימוש ב־2 עיצובים שונים: אחד עבור 0 או 1 בלשון יחיד, ואחר עבור ערכים מעל 2 בלשון רבים
+  - `"minData"` ו־`"maxData"` משמשים להגדרת הטווח ולהבטחה שהמעבר מלשון יחיד לרבים יתבצע בין הערכים 1 ו־2
+  - שימו לב ש־`"maxData"` (מספר שלם) הוגדר ל־3 ולא ל־2, משום שנתוני Double המנוהלים במערכת אינם מספרים שלמים. לכן ערך מעט מעל או מעט מתחת ל־1 עשוי לקבל עיצוב יחיד או רבים, גם אם לאחר עיגול למספר שלם הערך שווה ל־1.
 
-- For `timestamp` view, it's important to set `"dynValue"` key to `false`,  otherwise because of formatting (singular/plural), all values above 3 will be limited to `3 minutes ago` with conversion using `maxData`...
+- בתצוגת `timestamp`, חשוב להגדיר את המפתח `"dynValue"` ל־`false`. אחרת, בגלל העיצוב (יחיד/רבים), כל הערכים מעל 3 יוגבלו ל־`3 minutes ago` באמצעות המרה לפי `maxData`...
 
 
 
-**Additional comment concerning formatting feature**
+**הערה נוספת על תכונת העיצוב**
 
-- keep in mind that the only dynamic values available are the one listed [here](#cwf-reference-dyndata-key-values)
-- All `BG` values are in mgdl unit, if you want to use formatting feature to show values in mmol units, you will have to manage mgdl to mmol conversion. Within a `dynData` or `dynPref` block, the key that should be used to name the block that will include `"minValue"`and `"maxValue"` for value conversion should be named `"dynValue": { ...  }`. (see [Dyn Data Keys](#cwf-reference-dyndata-keys))
-- If within a view you want to use a static formatting string, with `"textvalue"` key to define format, and `"dynValue"` key to define usage of dynamic value, then you will have to also use a `"dynData"` or a `"dynPref"`block (even if empty), to be able to use formatting feature.
-- `"textvalue1"`, `"textvalue2"` to textvalue*n* can be used without formatting feature to replace double value step by a dedicated text label (for example with `"day_name"` key value and  seven steps to define custom name of the dayx of the week, ... )
+- זכרו שהערכים הדינמיים הזמינים היחידים הם אלה שמופיעים [כאן](#cwf-reference-dyndata-key-values)
+- כל ערכי `BG` הם ביחידות mgdl. אם ברצונכם להשתמש בתכונת העיצוב להצגת ערכים ביחידות mmol, עליכם לנהל את ההמרה מ־mgdl ל־mmol. בתוך בלוק `dynData` או `dynPref`, המפתח שצריך לשמש כשם הבלוק שיכלול `"minValue"` ו־`"maxValue"` להמרת ערכים צריך להיקרא `"dynValue": { ...  }`. (ראו [מפתחות Dyn Data](#cwf-reference-dyndata-keys))
+- אם ברצונכם להשתמש במחרוזת עיצוב קבועה בתוך תצוגה, עם המפתח `"textvalue"` להגדרת העיצוב והמפתח `"dynValue"` להגדרת השימוש בערך הדינמי, עליכם להשתמש גם בבלוק `"dynData"` או `"dynPref"` (גם אם הוא ריק) כדי להשתמש בתכונת העיצוב.
+- ניתן להשתמש ב־`"textvalue1"`, `"textvalue2"` עד textvalue*n* ללא תכונת העיצוב, כדי להחליף מדרגת ערך double בתווית טקסט ייעודית (למשל, עם ערך המפתח `"day_name"` ושבע מדרגות להגדרת שמות מותאמים אישית לימי השבוע, ...)
 
-- For full documentation you can see [Class Formatter](https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html)
+- לתיעוד המלא, ראו [Class Formatter](https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html)
 
 (cwf-reference-show-external-datas)=
 
-#### Show External data for Follower
+#### הצגת נתונים חיצוניים עבור עוקבים
 
-Custom Watchface is now able to display on the same watchface up to 3 set of data: AAPS, AAPSCLIENT and AAPSCLIENT2
+Custom Watchface יכול כעת להציג באותם פני שעון עד 3 קבוצות נתונים: AAPS, AAPSCLIENT ו־AAPSCLIENT2
 
-To use this feature, you need to:
+כדי להשתמש בתכונה זו, עליכם:
 
 - להתקין בטלפון לפחות 2 מתוך 3 האפליקציות הבאות (AAPS, AAPSCLIENT, AAPSCLIENT2)
 - להפעיל Broadcast data ב־AAPSCLIENT ו/או ב־AAPSCLIENT2 כדי לשדר נתונים לאפליקציה הראשית המשמשת לסנכרון עם CustomWatchface (AAPS או AAPSCLIENT)
-- Use a CustomWatchface that implement Views with Key including `_Ext1` or `_Ext2` (see [Key and KeyValue reference](#cwf-reference-key-and-keyvalue-reference) below)
+- להשתמש ב־CustomWatchface שמממש תצוגות עם מפתח הכולל `_Ext1` או `_Ext2` (ראו [מדריך Key ו־KeyValue](#cwf-reference-key-and-keyvalue-reference) להלן)
 
 שימו לב שאם האפליקציה הראשית בטלפון היא AAPSCLIENT והאפליקציה המשנית המשדרת נתונים היא AAPSCLIENT2, עליכם להפעיל את הפרמטר `Switch external data in watchface` ("החלף נתונים חיצוניים בפני השעון") בפרמטרים הייעודיים של Custom Watchface, אם אתם משתמשים בפני שעון עם תצוגות רגילות ותצוגות Ext1 נוספות (Ext1 מקושר ל־AAPSCLIENT ו־Ext2 מקושר ל־AAPSCLIENT2)
 
@@ -1171,327 +1171,327 @@ To use this feature, you need to:
 
 (cwf-reference-key-and-keyvalue-reference)=
 
-## Key and KeyValue reference
+## מדריך Key ו־KeyValue
 
 (cwf-reference-list-of-metadata-keys)=
 
-### List of Metadata keys
+### רשימת מפתחות מטא־נתונים
 
 (cwf-reference-list-of-standard-metadata-keys)=
 
-#### List of Standard information metadata keys
+#### רשימת מפתחות מטא־נתונים למידע רגיל
 
-| Key                | Comment                                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `"name"`           | Name of custom watchface                                                                                       |
-| `"author"`         | Name or pseudo of the author(s)                                                                                |
-| `"created_at"`     | Creation (or update) date, be careful `/` is a special character, so if you use it for the date put `\`before |
-| `"cwf_version"`    | Watchface plugin compatible with the design of your watchface                                                  |
-| `"author_version"` | כאן ניתן לציין את גרסת פני השעון של המחבר                                                                      |
-| `"comment"`        | Free text that can be used to give some information or limitation of current watchface                         |
+| מפתח               | הערה                                                                                               |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| `"name"`           | שם פני השעון המותאמים אישית                                                                        |
+| `"author"`         | שם או כינוי המחבר(ים)                                                                              |
+| `"created_at"`     | תאריך יצירה (או עדכון). היזהרו: `/` הוא תו מיוחד, ולכן אם אתם משתמשים בו בתאריך, הוסיפו לפניו `\` |
+| `"cwf_version"`    | תוסף פני שעון התואם לעיצוב פני השעון שלכם                                                          |
+| `"author_version"` | כאן ניתן לציין את גרסת פני השעון של המחבר                                                          |
+| `"comment"`        | טקסט חופשי שניתן להשתמש בו למתן מידע או לציון מגבלות של פני השעון הנוכחיים                         |
 
 (cwf-reference-preference-keys)=
 
-#### Preference keys
+#### מפתחות העדפות
 
-| Key                           | Default value and Comment                                                                                                                                                                                                                                    |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"key_show_detailed_iob"`     | true will lock detailed IOB data on view `iob2`, then `iob1` (if visible and not replaced by an icon) will show iob total.<br />false will lock total iob on `iob2`view. can be used if the width of `iob2`is too small to show correctly detailed iob |
-| `"key_show_detailed_delta"`   | false (only if design is not compatible with the width of detailed delta for `delta`and `avg_delta` views)                                                                                                                                                   |
-| `"key_show_bgi"`              | true if your design requires `bgi` information                                                                                                                                                                                                               |
-| `"key_show_iob"`              | true if your design requires `iob1` or `iob2`views                                                                                                                                                                                                           |
-| `"key_show_cob"`              | true if your design requires `cob1` or `cob2`views                                                                                                                                                                                                           |
-| `"key_show_delta"`            | true if your design requires `delta` information                                                                                                                                                                                                             |
-| `"key_show_avg_delta"`        | true if your design requires `avg_delta` information                                                                                                                                                                                                         |
-| `"key_show_temp_target"`      | true if your design requires `tempTarget` information                                                                                                                                                                                                        |
-| `"key_show_reservoir_level"`  | true if your design requires `reservoir` information                                                                                                                                                                                                         |
-| `"key_show_uploader_battery"` | true if your design requires `uploader_battery` (phone battery) information                                                                                                                                                                                  |
-| `"key_show_rig_battery"`      | true if your design requires `rig_battery` information                                                                                                                                                                                                       |
-| `"key_show_temp_basal"`       | true if your design requires `basalRate` information                                                                                                                                                                                                         |
-| `"key_show_direction"`        | true if your design requires `direction` information (BG variation arrows)                                                                                                                                                                                   |
-| `"key_show_ago"`              | true if your design requires `timestamp` information (minutes ago for last received BG)                                                                                                                                                                      |
-| `"key_show_bg"`               | true if your design requires `sgv` information (BG value)                                                                                                                                                                                                    |
-| `"key_show_loop_status"`      | true if your design requires `loop` information (loop status and ago)                                                                                                                                                                                        |
-| `"key_show_week_number"`      | true אם העיצוב שלכם דורש מידע `week_number`                                                                                                                                                                                                                  |
-| `"key_show_date"`             | true if your design requires `Date`, `Month` or `Day of the week` information                                                                                                                                                                                |
+| מפתח                          | ערך ברירת מחדל והערה                                                                                                                                                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"key_show_detailed_iob"`     | true יקבע את נתוני האינסולין הפעיל המפורטים בתצוגת `iob2`, ואז `iob1` (אם גלוי ולא הוחלף בסמל) יציג את סך האינסולין הפעיל.<br />false יקבע את סך האינסולין הפעיל בתצוגת `iob2`. ניתן להשתמש בו אם רוחב `iob2` קטן מדי להצגה תקינה של אינסולין פעיל מפורט |
+| `"key_show_detailed_delta"`   | false (רק אם העיצוב אינו תואם לרוחב delta מפורט בתצוגות `delta` ו־`avg_delta`)                                                                                                                                                                                 |
+| `"key_show_bgi"`              | true אם העיצוב שלכם דורש מידע `bgi`                                                                                                                                                                                                                            |
+| `"key_show_iob"`              | true אם העיצוב שלכם דורש תצוגות `iob1` או `iob2`                                                                                                                                                                                                               |
+| `"key_show_cob"`              | true אם העיצוב שלכם דורש תצוגות `cob1` או `cob2`                                                                                                                                                                                                               |
+| `"key_show_delta"`            | true אם העיצוב שלכם דורש מידע `delta`                                                                                                                                                                                                                          |
+| `"key_show_avg_delta"`        | true אם העיצוב שלכם דורש מידע `avg_delta`                                                                                                                                                                                                                      |
+| `"key_show_temp_target"`      | true אם העיצוב שלכם דורש מידע `tempTarget`                                                                                                                                                                                                                     |
+| `"key_show_reservoir_level"`  | true אם העיצוב שלכם דורש מידע `reservoir`                                                                                                                                                                                                                      |
+| `"key_show_uploader_battery"` | true אם העיצוב שלכם דורש מידע `uploader_battery` (סוללת הטלפון)                                                                                                                                                                                                |
+| `"key_show_rig_battery"`      | true אם העיצוב שלכם דורש מידע `rig_battery`                                                                                                                                                                                                                    |
+| `"key_show_temp_basal"`       | true אם העיצוב שלכם דורש מידע `basalRate`                                                                                                                                                                                                                      |
+| `"key_show_direction"`        | true אם העיצוב שלכם דורש מידע `direction` (חצי שינוי הסוכר)                                                                                                                                                                                                    |
+| `"key_show_ago"`              | true אם העיצוב שלכם דורש מידע `timestamp` (כמה דקות חלפו מאז ערך הסוכר האחרון שהתקבל)                                                                                                                                                                          |
+| `"key_show_bg"`               | true אם העיצוב שלכם דורש מידע `sgv` (ערך הסוכר)                                                                                                                                                                                                                |
+| `"key_show_loop_status"`      | true אם העיצוב שלכם דורש מידע `loop` (מצב הלולאה והזמן שחלף)                                                                                                                                                                                                   |
+| `"key_show_week_number"`      | true אם העיצוב שלכם דורש מידע `week_number`                                                                                                                                                                                                                    |
+| `"key_show_date"`             | true אם העיצוב שלכם דורש מידע `Date`, `Month` או `Day of the week`                                                                                                                                                                                             |
 
-#### Internal keys
+#### מפתחות פנימיים
 
-| Key                   | Comment                                                                                                                                                                                       |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"filename"`          | This key will be created (or updated) automatically when the watchface is loaded and will contains local zip filename within exports folder                                                   |
-| `"cwf_authorization"` | this key will be created (when the watchface is loaded) and updated each time authorization preference is changed in Wear settings, and it will be used to synchronize authorization to watch |
+| מפתח                  | הערה                                                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `"filename"`          | מפתח זה ייווצר (או יעודכן) אוטומטית בעת טעינת פני השעון, ויכיל את שם קובץ ה־zip המקומי בתיקיית exports            |
+| `"cwf_authorization"` | מפתח זה ייווצר בעת טעינת פני השעון ויעודכן בכל שינוי בהעדפת ההרשאה בהגדרות Wear. הוא ישמש לסנכרון ההרשאה עם השעון |
 
 (cwf-reference-list-of-general-parameters)=
 
-### List of General parameters
+### רשימת פרמטרים כלליים
 
-| Key                      | Comment                                                                                                                                                                                                                                                   |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"highColor"`            | `"#FFFF00"`(default Yellow): Color of BG value, trend arrows and bg value in graph if bg is above upper limit (Hyper)                                                                                                                                     |
-| `"midColor"`             | `"#00FF00"`(default Green): Color of BG value, trend arrows and bg value in graph if bg is within range                                                                                                                                                   |
-| `"lowColor"`             | `"#FF0000"`(default Red): Color of BG value, trend arrows and bg value in graph if bg is below lower limit (Hypo)                                                                                                                                         |
-| `"lowBatColor"`          | `"#E53935"` (אדום כהה כברירת מחדל): צבע `uploader_battery` כאשר הערך נמוך (מתחת ל־30%)                                                                                                                                                                    |
-| `"carbColor"`            | `"#FB8C00"`(default Orange): Color of Carbs points within graph                                                                                                                                                                                           |
-| `"basalBackgroundColor"` | `"#0000FF"`(default Dark blue): Color of TBR curve within graph                                                                                                                                                                                           |
-| `"basalCenterColor"`     | `"#64B5F6"`(default Light blue): Color of Bolus or SMB points within graph                                                                                                                                                                                |
-| `"gridColor"`            | `"#FFFFFF"`(default White): Color of lines and text scale within graph                                                                                                                                                                                    |
-| `"pointSize"`            | 2 (default): size of points in graph (1 for small point, 2 for big points)                                                                                                                                                                                |
-| `"enableSecond"`         | false (default): specify if watchface will manage seconds or not within `time`, `second` or `second_hand` views. it's important to be consistent between view visibility and this overall setting that will allow update every second of time information |
-| `"dayNameFormat"`        | "E" (ברירת מחדל): מ־"E" עד "EEEE" מציין את תבנית שם היום (מספר, שם קצר, שם מלא)                                                                                                                                                                           |
-| `"monthFormat"`          | "MMM" (default): from "M" to "MMMM" specify month format (number, short name, full name)                                                                                                                                                                  |
+| מפתח                     | הערה                                                                                                                                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"highColor"`            | `"#FFFF00"` (צהוב כברירת מחדל): צבע ערך הסוכר, חצי המגמה וערך הסוכר בגרף כאשר הסוכר מעל הגבול העליון (היפר)                                                                                  |
+| `"midColor"`             | `"#00FF00"` (ירוק כברירת מחדל): צבע ערך הסוכר, חצי המגמה וערך הסוכר בגרף כאשר הסוכר בטווח                                                                                                    |
+| `"lowColor"`             | `"#FF0000"` (אדום כברירת מחדל): צבע ערך הסוכר, חצי המגמה וערך הסוכר בגרף כאשר הסוכר מתחת לגבול התחתון (היפו)                                                                                 |
+| `"lowBatColor"`          | `"#E53935"` (אדום כהה כברירת מחדל): צבע `uploader_battery` כאשר הערך נמוך (מתחת ל־30%)                                                                                                       |
+| `"carbColor"`            | `"#FB8C00"` (כתום כברירת מחדל): צבע נקודות הפחמימות בגרף                                                                                                                                     |
+| `"basalBackgroundColor"` | `"#0000FF"` (כחול כהה כברירת מחדל): צבע עקומת הבזאלי הזמני בגרף                                                                                                                              |
+| `"basalCenterColor"`     | `"#64B5F6"` (כחול בהיר כברירת מחדל): צבע נקודות בולוס או SMB בגרף                                                                                                                            |
+| `"gridColor"`            | `"#FFFFFF"` (לבן כברירת מחדל): צבע הקווים וטקסט הסולם בגרף                                                                                                                                   |
+| `"pointSize"`            | 2 (ברירת מחדל): גודל הנקודות בגרף (1 לנקודה קטנה, 2 לנקודות גדולות)                                                                                                                          |
+| `"enableSecond"`         | false (ברירת מחדל): מציין אם פני השעון ינהלו שניות בתצוגות `time`, `second` או `second_hand`. חשוב לשמור על התאמה בין נראות התצוגה לבין הגדרה כללית זו, שמאפשרת עדכון של מידע הזמן מדי שנייה |
+| `"dayNameFormat"`        | "E" (ברירת מחדל): מ־"E" עד "EEEE" מציין את תבנית שם היום (מספר, שם קצר, שם מלא)                                                                                                              |
+| `"monthFormat"`          | "MMM" (ברירת מחדל): מ־"M" עד "MMMM" מציין את תבנית החודש (מספר, שם קצר, שם מלא)                                                                                                              |
 
 (cwf-reference-list-of-hardcoded-resource-files)=
 
-### List of HardCoded resource files
+### רשימת קובצי משאבים קבועים בקוד
 
-For most images, High and Low suffix allow tuning of image according to BG level (in Range, Hyper or Hypo)
+ברוב התמונות, הסיומות High ו־Low מאפשרות להתאים את התמונה לרמת הסוכר (בטווח, היפר או היפו)
 
-| Filenames                                                       | Comment                                                                                                                                                                  |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CustomWatchface                                                 | Image shown for watchface selection and within Wear plugin                                                                                                               |
-| Background,<br />BackgroundHigh,<br />BackgroundLow | none (default black): Background image. background is always visible and default color is black if no image provided. Color can be modified to fit watchface design      |
-| CoverChart,<br />CoverChartHigh,<br />CoverChartLow | none (default): Image in front of Chart (transparency should be available to see Chart behind) Can be used to limit boundaries of graph                                  |
-| CoverPlate,<br />CoverPlateHigh,<br />CoverPlateLow | simple dial (default): image in front of all text values. transparency mandatory to see all values that are behind                                                       |
-| HourHand,<br />HourHandHigh,<br />HourHandLow       | hour_hand (default): image of hour hand. a default image is provided and can be colored to fit analog design. Note axis for rotation will be the center of the image     |
-| MinuteHand,<br />MinuteHandHigh,<br />MinuteHandLow | minute_hand (default): image of minute hand. a default image is provided and can be colored to fit analog design. Note axis for rotation will be the center of the image |
-| SecondHand,<br />SecondHandHigh,<br />SecondHandLow | second_hand (default): image of second hand. a default image is provided and can be colored to fit analog design. Note axis for rotation will be the center of the image |
-| ArrowNone                                                       | ?? (default): image shown when no valid arrow is available.                                                                                                              |
-| ArrowDoubleUp                                                   | ↑↑ (default): image of double arrow up                                                                                                                                   |
-| ArrowSingleUp                                                   | ↑ (default): image of single arrow up                                                                                                                                    |
-| Arrow45Up                                                       | ↗ (default): image of fortyfive arrow up                                                                                                                                 |
-| ArrowFlat                                                       | → (default): image of flat arrow                                                                                                                                         |
-| Arrow45Down                                                     | ↘ (default): image of fortyfive arrow down                                                                                                                               |
-| ArrowSingleDown                                                 | ↓ (default): image of single arrow down                                                                                                                                  |
-| ArrowDoubleDown                                                 | ↓↓ (default): image of double arrow down                                                                                                                                 |
+| שמות קבצים                                                      | הערה                                                                                                                                             |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CustomWatchface                                                 | תמונה המוצגת לבחירת פני שעון ובתוסף Wear                                                                                                         |
+| Background,<br />BackgroundHigh,<br />BackgroundLow | ללא (שחור כברירת מחדל): תמונת רקע. הרקע תמיד גלוי, וצבע ברירת המחדל הוא שחור אם לא סופקה תמונה. ניתן לשנות את הצבע כדי שיתאים לעיצוב פני השעון   |
+| CoverChart,<br />CoverChartHigh,<br />CoverChartLow | ללא (ברירת מחדל): תמונה לפני הגרף (צריכה להיות שקיפות כדי לראות את הגרף שמאחור). ניתן להשתמש בה להגבלת גבולות הגרף                               |
+| CoverPlate,<br />CoverPlateHigh,<br />CoverPlateLow | לוח שעון פשוט (ברירת מחדל): תמונה לפני כל ערכי הטקסט. שקיפות נדרשת כדי לראות את כל הערכים שמאחור                                                 |
+| HourHand,<br />HourHandHigh,<br />HourHandLow       | hour_hand (ברירת מחדל): תמונת מחוג השעות. מסופקת תמונת ברירת מחדל שניתן לצבוע כדי שתתאים לעיצוב האנלוגי. שימו לב שציר הסיבוב יהיה מרכז התמונה    |
+| MinuteHand,<br />MinuteHandHigh,<br />MinuteHandLow | minute_hand (ברירת מחדל): תמונת מחוג הדקות. מסופקת תמונת ברירת מחדל שניתן לצבוע כדי שתתאים לעיצוב האנלוגי. שימו לב שציר הסיבוב יהיה מרכז התמונה  |
+| SecondHand,<br />SecondHandHigh,<br />SecondHandLow | second_hand (ברירת מחדל): תמונת מחוג השניות. מסופקת תמונת ברירת מחדל שניתן לצבוע כדי שתתאים לעיצוב האנלוגי. שימו לב שציר הסיבוב יהיה מרכז התמונה |
+| ArrowNone                                                       | ?? (ברירת מחדל): תמונה המוצגת כשאין חץ תקין זמין.                                                                                                |
+| ArrowDoubleUp                                                   | ↑↑ (ברירת מחדל): תמונת חץ כפול למעלה                                                                                                             |
+| ArrowSingleUp                                                   | ↑ (ברירת מחדל): תמונת חץ יחיד למעלה                                                                                                              |
+| Arrow45Up                                                       | ↗ (ברירת מחדל): תמונת חץ למעלה בזווית ארבעים וחמש מעלות                                                                                          |
+| ArrowFlat                                                       | → (ברירת מחדל): תמונת חץ אופקי                                                                                                                   |
+| Arrow45Down                                                     | ↘ (ברירת מחדל): תמונת חץ למטה בזווית ארבעים וחמש מעלות                                                                                           |
+| ArrowSingleDown                                                 | ↓ (ברירת מחדל): תמונת חץ יחיד למטה                                                                                                               |
+| ArrowDoubleDown                                                 | ↓↓ (ברירת מחדל): תמונת חץ כפול למטה                                                                                                              |
 
-For each above filenames, extension can be either `.jpg`, `.png` or `.svg`. But be careful, `.jpg`doesn't manage transparency (so most of the files should be with .png or .svg to not hide view that are behind...)
+עבור כל אחד משמות הקבצים שלעיל, הסיומת יכולה להיות `.jpg`, `.png` או `.svg`. אך היזהרו: `.jpg` אינו תומך בשקיפות (לכן רוב הקבצים צריכים להיות מסוג .png או .svg כדי לא להסתיר תצוגות שמאחור...)
 
 (cwf-reference-list-of-view-keys)=
 
-### List of View keys
+### רשימת מפתחות תצוגות
 
-This list is sorted from background to foreground this is very important when you organize your watchface to know this order because some image or text can be hidden by other images.
+רשימה זו ממוינת מהרקע לחזית. חשוב מאוד להכיר סדר זה בעת ארגון פני השעון, מכיוון שתמונות או טקסט מסוימים עלולים להיות מוסתרים על ידי תמונות אחרות.
 
-Note: all keys including `_Ext1` or `_Ext2` at the end are new and dedicated for multi users Watchfaces.
+הערה: כל המפתחות שמסתיימים ב־`_Ext1` או `_Ext2` הם חדשים ומיועדים לפני שעון למספר משתמשים.
 
-| Key                                                                                    | Type of view        | Data attached                                                                                                                         | DynData Key                                                                                                                                      |
-| -------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"background"`                                                                         | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"chart"`                                                                              | Specific Chart View | Graphical curves                                                                                                                      |                                                                                                                                                  |
-| `"cover_chart"`                                                                        | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext1"`                                                                          | Text View           |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext2"`                                                                          | Text View           |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext3"`                                                                          | Text View           |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext4"`                                                                          | Text View           |                                                                                                                                       |                                                                                                                                                  |
-| `"patient_name"` *<br/>`"patient_name_Ext1"` *<br/>`"patient_name_Ext2"` * | Text View           | Patient Name                                                                                                                          |                                                                                                                                                  |
-| `"iob1"`<br/>`"iob1_Ext1"` *<br/>`"iob1_Ext2"` *                           | Text View           | IOB label or IOB Total                                                                                                                |                                                                                                                                                  |
-| `"iob2"`<br/>`"iob2_Ext1"` *<br/>`"iob2_Ext2"` *                           | Text View           | IOB Total or IOB Detailed                                                                                                             |                                                                                                                                                  |
-| `"cob1"`<br/>`"cob1_Ext1"` *<br/>`"cob1_Ext2"` *                           | Text View           | Carb label                                                                                                                            |                                                                                                                                                  |
-| `"cob2"`<br/>`"cob2_Ext1"` *<br/>`"cob2_Ext2"` *                           | Text View           | COB Value                                                                                                                             |                                                                                                                                                  |
-| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                        | Text View           | Short delta (5 min)                                                                                                                   | delta<br/>delta_Ext1<br/>delta_Ext2                                                                                                  |
-| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *            | Text View           | Avg Delta (15 min)                                                                                                                    | avg_delta<br/>avg_delta_Ext1<br/>avg_delta_Ext2                                                                                  |
-| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *        | Text View           | יעד הסוכר (ערך יחיד או ערכי יעד מזערי ומרבי)                                                                                          | tempTarget<br/>tempTarget_Ext1<br/>tempTarget_Ext2                                                                                   |
-| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *           | Text View           | Reservoir level                                                                                                                       | reservoir<br/>reservoirLevel<br/>reservoir_Ext1<br/>reservoirLevel_Ext1<br/>reservoir_Ext2<br/>reservoirLevel_Ext2 |
-| `"uploader_battery"`                                                                   | Text View           | phone battery level (%)                                                                                                               | uploader_battery                                                                                                                                 |
-| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *      | Text View           | rig battery level (%)                                                                                                                 | rig_battery<br/>rig_battery_Ext1<br/>rig_battery_Ext2                                                                            |
-| `"basalRate"`<br/>`"basalRate_Ext1"` *<br/>`"basalRate_Ext2"` *            | Text View           | % or absolute value                                                                                                                   |                                                                                                                                                  |
-| `"bgi"`<br/>`"bgi_Ext1"` *<br/>`"bgi_Ext2"` *                              | Text View           | mgdl/(5 min) or mmol/(5 min)                                                                                                          |                                                                                                                                                  |
-| `"status"` *<br/>`"status_Ext1"` *<br/>`"status_Ext2"` *                   | Text View           | Synthesis of IOB (whatever IOB setting in watch), Detailed IOB (according to setting in watch and BGI (according to setting in watch) |                                                                                                                                                  |
-| `"time"`                                                                               | Text View           | HH:MM or HH:MM:SS                                                                                                                     |                                                                                                                                                  |
-| `"hour"`                                                                               | Text View           | HH                                                                                                                                    |                                                                                                                                                  |
-| `"minute"`                                                                             | Text View           | MM                                                                                                                                    |                                                                                                                                                  |
-| `"second"`                                                                             | Text View           | SS                                                                                                                                    |                                                                                                                                                  |
-| `"timePeriod"`                                                                         | Text View           | AM or PM                                                                                                                              |                                                                                                                                                  |
-| `"day_name"`                                                                           | Text View           | name of the day (cf. dayNameFormat)                                                                                                   | day_name                                                                                                                                         |
-| `"day"`                                                                                | Text View           | DD date                                                                                                                               | day                                                                                                                                              |
-| `"week_number"`                                                                        | Text View           | (WW) week number                                                                                                                      | week_number                                                                                                                                      |
-| `"month"`                                                                              | Text View           | month name (cf. monthFormat)                                                                                                          |                                                                                                                                                  |
-| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                           | Text View           | min ago since last run and status (color arrows in background), color arrows can be tuned with DynData                                | loop                                                                                                                                             |
-| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *            | Image View          | TrendArrows                                                                                                                           | direction                                                                                                                                        |
-| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *            | Text View           | integer (min ago)                                                                                                                     | timestamp                                                                                                                                        |
-| `"sgv"`<br/>`"sgv_Ext1"` *<br/>`"sgv_Ext2"` *                              | Text View           | sgv value (mgdl or mmol)                                                                                                              | sgv<br />sgvLevel<br/>sgv_Ext1<br />sgvLevel_Ext1<br/>sgv_Ext2<br />sgvLevel_Ext2                                  |
-| `"cover_plate"`                                                                        | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"hour_hand"`                                                                          | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"minute_hand"`                                                                        | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"second_hand"`                                                                        | Image View          |                                                                                                                                       |                                                                                                                                                  |
+| מפתח                                                                                   | סוג התצוגה        | נתונים משויכים                                                                                                        | מפתח DynData                                                                                                                                     |
+| -------------------------------------------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"background"`                                                                         | תצוגת תמונה       |                                                                                                                       |                                                                                                                                                  |
+| `"chart"`                                                                              | תצוגת גרף ייעודית | עקומות גרפיות                                                                                                         |                                                                                                                                                  |
+| `"cover_chart"`                                                                        | תצוגת תמונה       |                                                                                                                       |                                                                                                                                                  |
+| `"freetext1"`                                                                          | תצוגת טקסט        |                                                                                                                       |                                                                                                                                                  |
+| `"freetext2"`                                                                          | תצוגת טקסט        |                                                                                                                       |                                                                                                                                                  |
+| `"freetext3"`                                                                          | תצוגת טקסט        |                                                                                                                       |                                                                                                                                                  |
+| `"freetext4"`                                                                          | תצוגת טקסט        |                                                                                                                       |                                                                                                                                                  |
+| `"patient_name"` *<br/>`"patient_name_Ext1"` *<br/>`"patient_name_Ext2"` * | תצוגת טקסט        | שם המטופל/ת                                                                                                           |                                                                                                                                                  |
+| `"iob1"`<br/>`"iob1_Ext1"` *<br/>`"iob1_Ext2"` *                           | תצוגת טקסט        | תווית IOB או סך האינסולין הפעיל                                                                                       |                                                                                                                                                  |
+| `"iob2"`<br/>`"iob2_Ext1"` *<br/>`"iob2_Ext2"` *                           | תצוגת טקסט        | סך האינסולין הפעיל או אינסולין פעיל מפורט                                                                             |                                                                                                                                                  |
+| `"cob1"`<br/>`"cob1_Ext1"` *<br/>`"cob1_Ext2"` *                           | תצוגת טקסט        | תווית פחמימות                                                                                                         |                                                                                                                                                  |
+| `"cob2"`<br/>`"cob2_Ext1"` *<br/>`"cob2_Ext2"` *                           | תצוגת טקסט        | ערך הפחמימות הפעילות                                                                                                  |                                                                                                                                                  |
+| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                        | תצוגת טקסט        | delta קצר (5 דקות)                                                                                                    | delta<br/>delta_Ext1<br/>delta_Ext2                                                                                                  |
+| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *            | תצוגת טקסט        | delta ממוצע (15 דקות)                                                                                                 | avg_delta<br/>avg_delta_Ext1<br/>avg_delta_Ext2                                                                                  |
+| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *        | תצוגת טקסט        | יעד הסוכר (ערך יחיד או ערכי יעד מזערי ומרבי)                                                                          | tempTarget<br/>tempTarget_Ext1<br/>tempTarget_Ext2                                                                                   |
+| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *           | תצוגת טקסט        | כמות האינסולין במכל                                                                                                   | reservoir<br/>reservoirLevel<br/>reservoir_Ext1<br/>reservoirLevel_Ext1<br/>reservoir_Ext2<br/>reservoirLevel_Ext2 |
+| `"uploader_battery"`                                                                   | תצוגת טקסט        | רמת סוללת הטלפון (%)                                                                                                  | uploader_battery                                                                                                                                 |
+| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *      | תצוגת טקסט        | רמת סוללת rig (%)                                                                                                     | rig_battery<br/>rig_battery_Ext1<br/>rig_battery_Ext2                                                                            |
+| `"basalRate"`<br/>`"basalRate_Ext1"` *<br/>`"basalRate_Ext2"` *            | תצוגת טקסט        | % או ערך מוחלט                                                                                                        |                                                                                                                                                  |
+| `"bgi"`<br/>`"bgi_Ext1"` *<br/>`"bgi_Ext2"` *                              | תצוגת טקסט        | mgdl/(5 דקות) או mmol/(5 דקות)                                                                                        |                                                                                                                                                  |
+| `"status"` *<br/>`"status_Ext1"` *<br/>`"status_Ext2"` *                   | תצוגת טקסט        | סיכום האינסולין הפעיל (ללא קשר להגדרת IOB בשעון), אינסולין פעיל מפורט (בהתאם להגדרה בשעון) ו־BGI (בהתאם להגדרה בשעון) |                                                                                                                                                  |
+| `"time"`                                                                               | תצוגת טקסט        | HH:MM או HH:MM:SS                                                                                                     |                                                                                                                                                  |
+| `"hour"`                                                                               | תצוגת טקסט        | HH                                                                                                                    |                                                                                                                                                  |
+| `"minute"`                                                                             | תצוגת טקסט        | MM                                                                                                                    |                                                                                                                                                  |
+| `"second"`                                                                             | תצוגת טקסט        | SS                                                                                                                    |                                                                                                                                                  |
+| `"timePeriod"`                                                                         | תצוגת טקסט        | AM or PM                                                                                                              |                                                                                                                                                  |
+| `"day_name"`                                                                           | תצוגת טקסט        | שם היום (ראו dayNameFormat)                                                                                           | day_name                                                                                                                                         |
+| `"day"`                                                                                | תצוגת טקסט        | תאריך DD                                                                                                              | day                                                                                                                                              |
+| `"week_number"`                                                                        | תצוגת טקסט        | (WW) מספר השבוע                                                                                                       | week_number                                                                                                                                      |
+| `"month"`                                                                              | תצוגת טקסט        | שם החודש (ראו monthFormat)                                                                                            |                                                                                                                                                  |
+| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                           | תצוגת טקסט        | מספר הדקות שחלפו מאז ההפעלה האחרונה והמצב (חצים צבעוניים ברקע). ניתן להתאים את החצים הצבעוניים באמצעות DynData        | loop                                                                                                                                             |
+| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *            | תצוגת תמונה       | חצי מגמה                                                                                                              | direction                                                                                                                                        |
+| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *            | תצוגת טקסט        | מספר שלם (דקות שחלפו)                                                                                                 | timestamp                                                                                                                                        |
+| `"sgv"`<br/>`"sgv_Ext1"` *<br/>`"sgv_Ext2"` *                              | תצוגת טקסט        | ערך sgv (mgdl או mmol)                                                                                                | sgv<br />sgvLevel<br/>sgv_Ext1<br />sgvLevel_Ext1<br/>sgv_Ext2<br />sgvLevel_Ext2                                  |
+| `"cover_plate"`                                                                        | תצוגת תמונה       |                                                                                                                       |                                                                                                                                                  |
+| `"hour_hand"`                                                                          | תצוגת תמונה       |                                                                                                                       |                                                                                                                                                  |
+| `"minute_hand"`                                                                        | תצוגת תמונה       |                                                                                                                       |                                                                                                                                                  |
+| `"second_hand"`                                                                        | תצוגת תמונה       |                                                                                                                       |                                                                                                                                                  |
 
-**View added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**תצוגה שנוספה ב־Custom Watchface V2.0 ומעלה (זמינה ב־AAPS 3.3.0 wear apk ומעלה)*
 
 (cwf-reference-list-of-json-keys)=
 
-### List of Json keys
+### רשימת מפתחות Json
 
 (cwf-reference-common-keys)=
 
-#### Common keys
+#### מפתחות משותפים
 
- that can be used on all view types (Text View, image View, graph view)
+ שניתן להשתמש בהם בכל סוגי התצוגות (תצוגת טקסט, תצוגת תמונה, תצוגת גרף)
 
-| Key                      | type    | comment / value                                                                                                                                                                        |
-| ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"width"`                | int     | width of view in pixel                                                                                                                                                                 |
-| `"height"`               | int     | height of view in pixel                                                                                                                                                                |
-| `"topmargin"`            | int     | top margin in pixel                                                                                                                                                                    |
-| `"leftmargin"`           | int     | left margin in pixel                                                                                                                                                                   |
-| `"rotation"`             | int     | rotation angle in degrees                                                                                                                                                              |
-| `"visibility"`           | string  | see key value table                                                                                                                                                                    |
-| `"dynData"`              | string  | key block name that will specify dynamic data to link and associated animation (colors, image, shift, rotation)<br />`"dynData": "customName",` (see below )                     |
-| `"leftOffset"`           | boolean | include this key with key value true to enable horizontal shift (positive or negative value) due to dynData value                                                                      |
-| `"topOffset"`            | boolean | include this key with key value true to enable vertical shift (positive or negative value) due to dynData value                                                                        |
-| `"rotationOffset"`       | boolean | include this key with key value true to enable rotation (positive or negative value) due to dynData value                                                                              |
-| `"twinView"`             | string  | key of the other view (generally the other view also include the twinView parameter with the key of this view in it)                                                                   |
-| `"topOffsetTwinHidden"`  | int     | number of pixel to shift view position vertically if twin view is hidden (positive or negative value)<br />topOffsetTwinHidden = (topOffset twinView - topOffset thisView)/2     |
-| `"leftOffsetTwinHidden"` | int     | number of pixel to shift view position horizontally if twin view is hidden (positive or negative value)<br />leftOffsetTwinHidden= (leftOffset twinView - leftOffset thisView)/2 |
-| `"dynPref"`              | string  | key block name that will specify dynamic pref to link and associated animation (colors, image, shift, rotation)<br />`"dynPref": "customName",` (see below )                     |
+| מפתח                     | type    | הערה / ערך                                                                                                                                                          |
+| ------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"width"`                | int     | רוחב התצוגה בפיקסלים                                                                                                                                                |
+| `"height"`               | int     | גובה התצוגה בפיקסלים                                                                                                                                                |
+| `"topmargin"`            | int     | שוליים עליונים בפיקסלים                                                                                                                                             |
+| `"leftmargin"`           | int     | שוליים שמאליים בפיקסלים                                                                                                                                             |
+| `"rotation"`             | int     | זווית סיבוב במעלות                                                                                                                                                  |
+| `"visibility"`           | string  | ראו טבלת ערכי מפתחות                                                                                                                                                |
+| `"dynData"`              | string  | שם בלוק המפתח שיציין את הנתונים הדינמיים לקישור ואת ההנפשה המשויכת (צבעים, תמונה, הסטה, סיבוב)<br />`"dynData": "customName",` (ראו להלן)                     |
+| `"leftOffset"`           | boolean | כללו מפתח זה עם הערך true כדי לאפשר הסטה אופקית (ערך חיובי או שלילי) בהתאם לערך dynData                                                                             |
+| `"topOffset"`            | boolean | כללו מפתח זה עם הערך true כדי לאפשר הסטה אנכית (ערך חיובי או שלילי) בהתאם לערך dynData                                                                              |
+| `"rotationOffset"`       | boolean | כללו מפתח זה עם הערך true כדי לאפשר סיבוב (ערך חיובי או שלילי) בהתאם לערך dynData                                                                                   |
+| `"twinView"`             | string  | מפתח התצוגה האחרת (בדרך כלל גם התצוגה האחרת כוללת את הפרמטר twinView עם המפתח של תצוגה זו)                                                                          |
+| `"topOffsetTwinHidden"`  | int     | מספר הפיקסלים להסטת מיקום התצוגה אנכית אם התצוגה התאומה מוסתרת (ערך חיובי או שלילי)<br />topOffsetTwinHidden = (topOffset twinView - topOffset thisView)/2    |
+| `"leftOffsetTwinHidden"` | int     | מספר הפיקסלים להסטת מיקום התצוגה אופקית אם התצוגה התאומה מוסתרת (ערך חיובי או שלילי)<br />leftOffsetTwinHidden= (leftOffset twinView - leftOffset thisView)/2 |
+| `"dynPref"`              | string  | שם בלוק המפתח שיציין את ההעדפה הדינמית לקישור ואת ההנפשה המשויכת (צבעים, תמונה, הסטה, סיבוב)<br />`"dynPref": "customName",` (ראו להלן)                       |
 
 (cwf-reference-textview-keys)=
 
-#### TextView keys
+#### מפתחות TextView
 
-| Key            | type    | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| מפתח           | type    | הערה                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | -------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"textsize"`   | int     | size of font in pixel (keep in mind that font can include top and bottom margin so the real text size will generally be smaller than the number of pixel set). Note that size should be smaller than view height to not be truncated                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `"gravity"`    | string  | see key value table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `"font"`       | string  | see key value table for available fonts.<br />Can also be font filename (without extension) for fonts included into zip file                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `"fontStyle"`  | string  | see key value table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `"textsize"`   | int     | גודל הגופן בפיקסלים (זכרו שגופן עשוי לכלול שוליים עליונים ותחתונים, ולכן גודל הטקסט בפועל יהיה בדרך כלל קטן ממספר הפיקסלים שהוגדר). שימו לב שהגודל צריך להיות קטן מגובה התצוגה כדי שהטקסט לא ייחתך                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `"gravity"`    | string  | ראו טבלת ערכי מפתחות                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `"font"`       | string  | ראו טבלת ערכי מפתחות לגופנים הזמינים.<br />ניתן להשתמש גם בשם קובץ גופן (ללא סיומת) עבור גופנים הכלולים בקובץ ה־zip                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `"fontStyle"`  | string  | ראו טבלת ערכי מפתחות                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `"fontColor"`  | string  | ניהול צבע הגופן<br />`"#RRGGBB"`: קוד צבע בפורמט RGB בערכים הקסדצימליים, #FF0000 הוא אדום<br />`"#AARRGGBB"`: AA כולל את מידע ה־Alpha (שקיפות), 00 הוא שקוף, FF הוא אטום<br />`"bgColor"`: ערך המפתח bgColor הוא דרך קלה להשתמש ב־highColor, midColor או lowColor בהתאם לערך הסוכר                                                                                                                                                                                                                                                                                                                                                                                            |
-| `"allCaps"`    | boolean | true if you want text in uppercase (mainly day name or month name)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `"background"` | string  | `resource_filename` you can include a resource image as background of the text view (resource file will be resized to fit height and width of text view, but keeping image ratio). text value will be in front of background image.<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image                                                                                                                                                                                                                                                                                                                     |
+| `"allCaps"`    | boolean | true אם ברצונכם בטקסט באותיות רישיות (בעיקר שם יום או שם חודש)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `"background"` | string  | `resource_filename` ניתן לכלול תמונת משאב כרקע לתצוגת הטקסט (קובץ המשאב יותאם לגובה ולרוחב של תצוגת הטקסט תוך שמירה על יחס הממדים של התמונה). ערך הטקסט יהיה לפני תמונת הרקע.<br />- שימו לב שניתן להשתמש במפתח זה גם בתצוגת `chart` כדי להגדיר רקע מותאם אישית לגרף, לפני תמונת הרקע                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `"color"`      | string  | ניהול צבע הרקע של התצוגה או התאמת צבע התמונה (רק במפת סיביות)<br />`"#RRGGBB"`: קוד צבע בפורמט RGB בערכים הקסדצימליים, #FF0000 הוא אדום<br />`"#AARRGGBB"`: AA כולל את מידע ה־Alpha (שקיפות), 00 הוא שקוף, FF הוא אטום<br />`"bgColor"`: ערך המפתח bgColor הוא דרך קלה להשתמש ב־highColor, midColor או lowColor בהתאם לערך הסוכר<br />- בתמונות ברירת המחדל המובנות (מחוגים, לוח שעון) הצבע יוחל ישירות. בתמונת מפת סיביות (jpg או png) יוחל על התמונה מסנן של מדרג רוויה<br />- ב־svg לפרמטר זה לא תהיה השפעה (לא ניתן לשנות את הצבע של קובצי svg)<br />- שימו לב שניתן להשתמש במפתח זה גם בתצוגת `chart` כדי להגדיר רקע מותאם אישית לגרף, לפני תמונת הרקע |
-| `"textvalue"`  | string  | Key specific to the 4 free text views included into the layout (from freetext1 to freetext4), this allow you to set the text that should be included (can be a label, or just `:` if you want to add a separator between hour view and minute view...)  
-From Custom Watchface plugin v2 (AAPS 3.3), textvalue can be used to include a format string for the other textViews (to use with `dynValue` key and `dynData` or `dynPref`). for example                                                                                                                                                                                                                                              |
-| `"dynValue"`*  | boolean | true if you want to include raw value in (double). שימושי עם המפתח `textvalue` אם רוצים עיצוב ייעודי להצגת הערך                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `"textvalue"`  | string  | מפתח ייחודי ל־4 תצוגות הטקסט החופשי הכלולות בפריסה (מ־freetext1 עד freetext4). הוא מאפשר להגדיר את הטקסט שייכלל (זו יכולה להיות תווית, או רק `:` אם ברצונכם להוסיף מפריד בין תצוגת השעה לתצוגת הדקות...)  
+החל מתוסף Custom Watchface v2 (AAPS 3.3), ניתן להשתמש ב־textvalue להכללת מחרוזת עיצוב עבור תצוגות הטקסט האחרות (לשימוש עם המפתח `dynValue` ועם `dynData` או `dynPref`). למשל                                                                                                                                                                                                                                                                                                         |
+| `"dynValue"`*  | boolean | true אם ברצונכם לכלול ערך גולמי (מסוג double). שימושי עם המפתח `textvalue` אם רוצים עיצוב ייעודי להצגת הערך                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
-**Key added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**מפתח שנוסף ב־Custom Watchface V2.0 ומעלה (זמין ב־AAPS 3.3.0 wear apk ומעלה)*
 
 (cwf-reference-imageview-keys)=
 
-#### ImageView keys
+#### מפתחות ImageView
 
-| Key       | type   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| מפתח      | type   | הערה                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | --------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `"color"` | string | ניהול צבע הרקע של התצוגה או התאמת צבע התמונה (רק במפת סיביות)<br />`"#RRGGBB"`: קוד צבע בפורמט RGB בערכים הקסדצימליים, #FF0000 הוא אדום<br />`"#AARRGGBB"`: AA כולל את מידע ה־Alpha (שקיפות), 00 הוא שקוף, FF הוא אטום<br />`"bgColor"`: ערך המפתח bgColor הוא דרך קלה להשתמש ב־highColor, midColor או lowColor בהתאם לערך הסוכר<br />- בתמונות ברירת המחדל המובנות (מחוגים, לוח שעון) הצבע יוחל ישירות. בתמונת מפת סיביות (jpg או png) יוחל על התמונה מסנן של מדרג רוויה<br />- ב־svg לפרמטר זה לא תהיה השפעה (לא ניתן לשנות את הצבע של קובצי svg)<br />- שימו לב שניתן להשתמש במפתח זה גם בתצוגת `chart` כדי להגדיר רקע מותאם אישית לגרף, לפני תמונת הרקע |
 
 (cwf-reference-chartview-keys)=
 
-#### ChartView keys
+#### מפתחות ChartView
 
-| Key            | type   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| מפתח           | type   | הערה                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | -------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `"color"`      | string | ניהול צבע הרקע של התצוגה או התאמת צבע התמונה (רק במפת סיביות)<br />`"#RRGGBB"`: קוד צבע בפורמט RGB בערכים הקסדצימליים, #FF0000 הוא אדום<br />`"#AARRGGBB"`: AA כולל את מידע ה־Alpha (שקיפות), 00 הוא שקוף, FF הוא אטום<br />`"bgColor"`: ערך המפתח bgColor הוא דרך קלה להשתמש ב־highColor, midColor או lowColor בהתאם לערך הסוכר<br />- בתמונות ברירת המחדל המובנות (מחוגים, לוח שעון) הצבע יוחל ישירות. בתמונת מפת סיביות (jpg או png) יוחל על התמונה מסנן של מדרג רוויה<br />- ב־svg לפרמטר זה לא תהיה השפעה (לא ניתן לשנות את הצבע של קובצי svg)<br />- שימו לב שניתן להשתמש במפתח זה גם בתצוגת `chart` כדי להגדיר רקע מותאם אישית לגרף, לפני תמונת הרקע |
-| `"background"` | string | `resource_filename` you can include a resource image as background of the text view (resource file will be resized to fit height and width of text view, but keeping image ratio). text value will be in front of background image.<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image                                                                                                                                                                                                                                                                                                                     |
+| `"background"` | string | `resource_filename` ניתן לכלול תמונת משאב כרקע לתצוגת הטקסט (קובץ המשאב יותאם לגובה ולרוחב של תצוגת הטקסט תוך שמירה על יחס הממדים של התמונה). ערך הטקסט יהיה לפני תמונת הרקע.<br />- שימו לב שניתן להשתמש במפתח זה גם בתצוגת `chart` כדי להגדיר רקע מותאם אישית לגרף, לפני תמונת הרקע                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 (cwf-reference-key-values)=
 
-### Key values
+### ערכי מפתחות
 
-| Key value                    | key        | comment                                                                           |
-| ---------------------------- | ---------- | --------------------------------------------------------------------------------- |
-| `"gone"`                     | visibility | view hidden                                                                       |
-| `"visible"`                  | visibility | view visible in watchface (but visibility can be enable or disable in parameters) |
-| `"center"`                   | gravity    | text is vertical and horizontal centered into the view                            |
-| `"left"`                     | gravity    | text is vertical centered but left aligned into the view                          |
-| `"right"`                    | gravity    | text is vertical centered but right aligned into the view                         |
-| `"sans_serif"`               | font       |                                                                                   |
-| `"default"`                  | font       |                                                                                   |
-| `"default_bold"`             | font       |                                                                                   |
-| `"monospace"`                | font       |                                                                                   |
-| `"serif"`                    | font       |                                                                                   |
-| `"roboto_condensed_bold"`    | font       |                                                                                   |
-| `"roboto_condensed_light"`   | font       |                                                                                   |
-| `"roboto_condensed_regular"` | font       |                                                                                   |
-| `"roboto_slab_light"`        | font       |                                                                                   |
-| `"normal"`                   | fontStyle  |                                                                                   |
-| `"bold"`                     | fontStyle  |                                                                                   |
-| `"bold_italic"`              | fontStyle  |                                                                                   |
-| `"italic"`                   | fontStyle  |                                                                                   |
+| ערך מפתח                     | מפתח       | הערה                                                                  |
+| ---------------------------- | ---------- | --------------------------------------------------------------------- |
+| `"gone"`                     | visibility | התצוגה מוסתרת                                                         |
+| `"visible"`                  | visibility | התצוגה גלויה בפני השעון (אך ניתן להפעיל או להשבית את הנראות בפרמטרים) |
+| `"center"`                   | gravity    | הטקסט ממורכז אנכית ואופקית בתצוגה                                     |
+| `"left"`                     | gravity    | הטקסט ממורכז אנכית אך מיושר לשמאל בתצוגה                              |
+| `"right"`                    | gravity    | הטקסט ממורכז אנכית אך מיושר לימין בתצוגה                              |
+| `"sans_serif"`               | font       |                                                                       |
+| `"default"`                  | font       |                                                                       |
+| `"default_bold"`             | font       |                                                                       |
+| `"monospace"`                | font       |                                                                       |
+| `"serif"`                    | font       |                                                                       |
+| `"roboto_condensed_bold"`    | font       |                                                                       |
+| `"roboto_condensed_light"`   | font       |                                                                       |
+| `"roboto_condensed_regular"` | font       |                                                                       |
+| `"roboto_slab_light"`        | font       |                                                                       |
+| `"normal"`                   | fontStyle  |                                                                       |
+| `"bold"`                     | fontStyle  |                                                                       |
+| `"bold_italic"`              | fontStyle  |                                                                       |
+| `"italic"`                   | fontStyle  |                                                                       |
 
 (cwf-reference-dyndata-keys)=
 
-### DynData keys
+### מפתחות DynData
 
-| Key                       | type   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| מפתח                      | type   | הערה                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"dynData"`               | block  | define the block of all dynamic data blocks that will be used for the views. generally after the last view.<br />All the keys defined within this block will be used as key Value within view block:<br />`"dynData": { dynData blocks }`<br />and each block is defined by a custom name and several keys inside:<br />`"customName": { one dynData block }`                                                                     |
-| `"valueKey"`              | string | name of dynamic data to use (generally same that associated view key).<br />If not existing, the default will be the values used for the view that uses this block. <br />for example you can define one block to customize battery level percentage without specifying valueKey, and then use the same block to customize uploader_battery and rig_battery                                                                                 |
-| `"minData"`               | int    | specify the minimum value to take into account for AAPS data : for example if value is sgv (unit mgdl internally), if minData is set to 50, all bg values below 50mgdl will be set to 50.<br />- Note that minData and maxData will be used to calculate dynamic values (in pixel or in degrees).                                                                                                                                                   |
-| `"maxData"`               | int    | specify the maximum value to take into account for AAPS data : for example if value is sgv (unit mgdl internally), if maxData is set to 330, all bg values above 330mgdl will be set to 330.                                                                                                                                                                                                                                                              |
+| `"dynData"`               | block  | מגדיר את הבלוק של כל בלוקי הנתונים הדינמיים שישמשו לתצוגות. בדרך כלל לאחר התצוגה האחרונה.<br />כל המפתחות המוגדרים בבלוק זה ישמשו כערך מפתח בתוך בלוק התצוגה:<br />`"dynData": { dynData blocks }`<br />וכל בלוק מוגדר בשם מותאם אישית וכמה מפתחות בתוכו:<br />`"customName": { one dynData block }`                                                                                                                              |
+| `"valueKey"`              | string | שם הנתונים הדינמיים לשימוש (בדרך כלל זהה למפתח התצוגה המשויכת).<br />אם אינו קיים, ברירת המחדל תהיה הערכים המשמשים לתצוגה שמשתמשת בבלוק זה. <br />למשל, ניתן להגדיר בלוק אחד להתאמת אחוז רמת הסוללה בלי לציין valueKey, ואז להשתמש באותו בלוק להתאמת uploader_battery ו־rig_battery                                                                                                                                                         |
+| `"minData"`               | int    | מציין את הערך המזערי שיש להביא בחשבון עבור נתוני AAPS: למשל, אם הערך הוא sgv (היחידה הפנימית היא mgdl) ו־minData מוגדר ל־50, כל ערכי הסוכר שמתחת ל־50mgdl יוגדרו ל־50.<br />- שימו לב ש־minData ו־maxData ישמשו לחישוב ערכים דינמיים (בפיקסלים או במעלות).                                                                                                                                                                                          |
+| `"maxData"`               | int    | מציין את הערך המרבי שיש להביא בחשבון עבור נתוני AAPS: למשל, אם הערך הוא sgv (היחידה הפנימית היא mgdl) ו־maxData מוגדר ל־330, כל ערכי הסוכר שמעל 330mgdl יוגדרו ל־330.                                                                                                                                                                                                                                                                                     |
 | `"leftOffset"`            | block  | מציין את ההסטה האופקית של התצוגה בהתאם לערכים המזערי והמרבי בפיקסלים.<br />- כולל את המפתח `minValue`, את המפתח `maxValue` ואת המפתח `invalidValue` (אופציונלי)<br />- אם הנתונים נמוכים מ־minData או שווים לו, התצוגה תוסט ל־minValue פיקסלים. אם הנתונים גבוהים מ־maxData או שווים לו, התצוגה תוסט ל־maxValue פיקסלים<br />שימו לב שכדי להחיל הסטה זו, יש להגדיר `leftOffset` ל־true בתוך התצוגה                                      |
 | `"topOffset"`             | block  | מציין את ההסטה האנכית של התצוגה בהתאם לערכים המזערי והמרבי בפיקסלים.<br />- כולל את המפתח `minValue`, את המפתח `maxValue` ואת המפתח `invalidValue` (אופציונלי)<br />- אם הנתונים נמוכים מ־minData או שווים לו, התצוגה תוסט ל־minValue פיקסלים. אם הנתונים גבוהים מ־maxData או שווים לו, התצוגה תוסט ל־maxValue פיקסלים<br />שימו לב שכדי להחיל הסטה זו, יש להגדיר topOffset ל־true בתוך התצוגה                                          |
 | `"rotationOffset"`        | block  | מציין את זווית הסיבוב של התצוגה במעלות בהתאם לערכים המזערי והמרבי.<br />- כולל את המפתח `minValue`, את המפתח `maxValue` ואת המפתח `invalidValue` (אופציונלי)<br />- אם הנתונים נמוכים מ־`minData` או שווים לו, התצוגה תסתובב ב־`minValue` מעלות. אם הנתונים גבוהים מ־`maxData` או שווים לו, התצוגה תסתובב ב־`maxValue` מעלות<br />שימו לב שכדי להחיל סיבוב זה, יש להגדיר `rotationOffset` ל־true בתוך התצוגה                            |
 | `"dynValue"`*             | block  | מציין את המרת dynValue מהטווח המזערי והמרבי לערכים המזערי והמרבי.<br />- כולל את המפתח `minValue`, את המפתח `maxValue` ואת המפתח `invalidValue` (אופציונלי)<br />- אם הנתונים נמוכים מ־`minData` או שווים לו, dynValue שיישלח יהיה minValue (מומר ל־double). אם הנתונים גבוהים מ־`maxData` או שווים לו, dynValue שיחושב יהיה maxValue (מומר ל־double)<br />שימו לב שכדי להחיל המרה זו, יש להגדיר את המפתח `dynValue` ל־true בתוך התצוגה |
-| `"minValue"`              | int    | result value to apply to the view (key only applicable within a leftOffset, topOffset or rotationOffset block)                                                                                                                                                                                                                                                                                                                                            |
-| `"maxValue"`              | int    | result value to apply to the view (key only applicable within a leftOffset, topOffset or rotationOffset block)                                                                                                                                                                                                                                                                                                                                            |
-| `"invalidValue"`          | int    | result value to apply to the view if data is invalid (key only applicable within a leftOffset, topOffset or rotationOffset block)                                                                                                                                                                                                                                                                                                                         |
-| `"invalidImage"`          | string | `resource_filename` to use for the ImageView or background TextView if the data is invalid                                                                                                                                                                                                                                                                                                                                                                |
-| image*1_to_n*           | string | `resource_filename` image to use for each step between minData (or close to minData) with `"image1"` and maxData (or close to maxData) with image*n*<br />If for example your put 5 images (from image1 to image5), the range between minData and maxData will be divided in 5 steps and according to data value, the corresponding image will be shown                                                                                             |
+| `"minValue"`              | int    | ערך התוצאה להחלה על התצוגה (המפתח תקף רק בתוך בלוק leftOffset, topOffset או rotationOffset)                                                                                                                                                                                                                                                                                                                                                               |
+| `"maxValue"`              | int    | ערך התוצאה להחלה על התצוגה (המפתח תקף רק בתוך בלוק leftOffset, topOffset או rotationOffset)                                                                                                                                                                                                                                                                                                                                                               |
+| `"invalidValue"`          | int    | ערך התוצאה להחלה על התצוגה אם הנתונים אינם תקינים (המפתח תקף רק בתוך בלוק leftOffset, topOffset או rotationOffset)                                                                                                                                                                                                                                                                                                                                        |
+| `"invalidImage"`          | string | `resource_filename` לשימוש עבור ImageView או רקע TextView אם הנתונים אינם תקינים                                                                                                                                                                                                                                                                                                                                                                          |
+| image*1_to_n*           | string | תמונת `resource_filename` לשימוש בכל מדרגה בין minData (או קרוב ל־minData) עם `"image1"`, לבין maxData (או קרוב ל־maxData) עם image*n*<br />אם למשל תגדירו 5 תמונות (מ־image1 עד image5), הטווח שבין minData ל־maxData יחולק ל־5 מדרגות, ובהתאם לערך הנתונים תוצג התמונה המתאימה                                                                                                                                                                    |
 | `"invalidFontColor"`      | string | ניהול מדרגות fontColor אם הנתונים אינם תקינים<br />`"#RRGGBB"` או `"#AARRGGBB"`: הצבע לשימוש כאשר מתקבלים נתונים לא תקינים (יכול להיות שקוף אם AA=00)                                                                                                                                                                                                                                                                                               |
 | fontColor*1_to_n*       | string | ניהול מדרגות fontColor<br />`"#RRGGBB"` או `"#AARRGGBB"`: הצבע לשימוש בכל מדרגה בין minData (או קרוב ל־minData) עם `"fontColor1"`, לבין maxData (או קרוב ל־maxData) עם fontColor*n*                                                                                                                                                                                                                                                                 |
 | `"invalidColor"`          | string | ניהול מדרגות צבע הרקע או צבע התמונה אם הנתונים אינם תקינים<br />`"#RRGGBB"` או `"#AARRGGBB"`: הצבע לשימוש כאשר מתקבלים נתונים לא תקינים (יכול להיות שקוף אם AA=00)                                                                                                                                                                                                                                                                                  |
 | color*1_to_n*           | string | ניהול מדרגות צבע הרקע או צבע התמונה<br />`"#RRGGBB"` או `"#AARRGGBB"`: הצבע לשימוש בכל מדרגה בין minData (או קרוב ל־minData) עם `"color1"`, לבין maxData (או קרוב ל־maxData) עם color*n*                                                                                                                                                                                                                                                            |
-| `"invalidTextSize"`       | int    | Manage text size steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                             |
-| textsize*1_to_n*        | int    | Manage text size to use for each step between minData (or close to minData) with `"textsize1"` and maxData (or close to maxData) with textsize*n*                                                                                                                                                                                                                                                                                                         |
-| `"invalidLeftOffset"`     | int    | Manage leftOffset steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                            |
-| leftOffset*1_to_n*      | int    | Manage leftOffset to use for each step between minData (or close to minData) with `"leftOffset1"` and maxData (or close to maxData) with leftOffset*n*<br />Note, can be used with dynPref to shift a view when another is hidden...                                                                                                                                                                                                                |
-| `"invalidTopOffset"`      | int    | Manage topOffset steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                             |
-| topOffset*1_to_n*       | int    | Manage topOffset to use for each step between minData (or close to minData) with topOffset1 and maxData (or close to maxData) with topOffset*n*<br />Note, can be used with dynPref to shift a view when another is hidden...                                                                                                                                                                                                                       |
-| `"invalidRotationOffset"` | int    | Manage rotationOffset steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                        |
-| rotationOffset*1_to_n*  | int    | Manage rotationOffset to use for each step between minData (or close to minData) with rotationOffset1 and maxData (or close to maxData) with rotationOffset*n*                                                                                                                                                                                                                                                                                            |
-| `"invalidTextvalue"`*     | string | Manage textvalue if the data in invalid                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `"invalidTextSize"`       | int    | ניהול מדרגות גודל הטקסט אם הנתונים אינם תקינים                                                                                                                                                                                                                                                                                                                                                                                                            |
+| textsize*1_to_n*        | int    | ניהול גודל הטקסט לשימוש בכל מדרגה בין minData (או קרוב ל־minData) עם `"textsize1"`, לבין maxData (או קרוב ל־maxData) עם textsize*n*                                                                                                                                                                                                                                                                                                                       |
+| `"invalidLeftOffset"`     | int    | ניהול מדרגות leftOffset אם הנתונים אינם תקינים                                                                                                                                                                                                                                                                                                                                                                                                            |
+| leftOffset*1_to_n*      | int    | ניהול leftOffset לשימוש בכל מדרגה בין minData (או קרוב ל־minData) עם `"leftOffset1"`, לבין maxData (או קרוב ל־maxData) עם leftOffset*n*<br />שימו לב שניתן להשתמש בו עם dynPref להסטת תצוגה כאשר תצוגה אחרת מוסתרת...                                                                                                                                                                                                                               |
+| `"invalidTopOffset"`      | int    | ניהול מדרגות topOffset אם הנתונים אינם תקינים                                                                                                                                                                                                                                                                                                                                                                                                             |
+| topOffset*1_to_n*       | int    | ניהול topOffset לשימוש בכל מדרגה בין minData (או קרוב ל־minData) עם topOffset1, לבין maxData (או קרוב ל־maxData) עם topOffset*n*<br />שימו לב שניתן להשתמש בו עם dynPref להסטת תצוגה כאשר תצוגה אחרת מוסתרת...                                                                                                                                                                                                                                      |
+| `"invalidRotationOffset"` | int    | ניהול מדרגות rotationOffset אם הנתונים אינם תקינים                                                                                                                                                                                                                                                                                                                                                                                                        |
+| rotationOffset*1_to_n*  | int    | ניהול rotationOffset לשימוש בכל מדרגה בין minData (או קרוב ל־minData) עם rotationOffset1, לבין maxData (או קרוב ל־maxData) עם rotationOffset*n*                                                                                                                                                                                                                                                                                                           |
+| `"invalidTextvalue"`*     | string | ניהול textvalue אם הנתונים אינם תקינים                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | textvalue*1_to_n* *     | string | ניהול textvalue לשימוש בכל מדרגה בין minData (או קרוב ל־minData) עם textvalue1, לבין maxData (או קרוב ל־maxData) עם textvalue*n*<br />שימו לב: יכול לכלול מחרוזת עיצוב אם `"dynValue"` מוגדר ל־true בתוך התצוגה                                                                                                                                                                                                                                     |
 
-**Key added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**מפתח שנוסף ב־Custom Watchface V2.0 ומעלה (זמין ב־AAPS 3.3.0 wear apk ומעלה)*
 
 (cwf-reference-dyndata-key-values)=
 
-### DynData key values
+### ערכי מפתחות DynData
 
-| Key value                                                                                   | key      | comment                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"sgv"`<br/>`"sgv_Ext1"` *<br>`"sgv_Ext2"` *                                    | valueKey | default minData = 39 mgdl<br />default maxData = 400 mgdl<br />- Note that real maxData is linked to your sensor and units are always in mgdl for internal values                                                                                     |
-| `"sgvLevel"`<br/>`"sgvLevel_Ext1"` *<br/>`"sgvLevel_Ext2"` *                    | valueKey | default minData = -1 (Hypo)<br />default maxData = 1 (Hyper)<br />if BG is within Range = 0                                                                                                                                                           |
-| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *                 | valueKey | ברירת מחדל minData = 1 (חץ כפול למטה)<br />ברירת מחדל maxData = 7 (חץ כפול למעלה)<br />נתוני חץ אופקי = 4<br />שגיאה או נתונים חסרים = 0                                                                                                        |
-| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                             | valueKey | default minData = -25 mgdl<br />default maxData = 25 mgdl<br />- Note that real min and maxData can be above, and units are always mgdl for internal values                                                                                           |
-| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *                 | valueKey | default minData = -25 mgdl<br />default maxData = 25 mgdl<br />- Note that real min and maxData can be above, and units are always mgdl for internal values                                                                                           |
-| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *             | valueKey | ברירת מחדל minData = 0 (יעד הפרופיל)<br />ברירת מחדל maxData = 2 (יעד זמני)<br />היעד מותאם על ידי הלולאה = 1<br/>ברירת מחדל או מידע חסר = 0                                                                                                    |
-| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *                | valueKey | default minData = 0 U<br />default maxData = 500 U                                                                                                                                                                                                          |
-| `"reservoirLevel"`*<br/>`"reservoirLevel_Ext1"` *<br/>`"reservoirLevel_Ext2"` * | valueKey | default minData = 0 (Standard Color)<br/>default maxData = 2 (Urgent Color)<br/>Warning Color = 1                                                                                                                                                     |
-| `"uploader_battery"`                                                                        | valueKey | default minData = 0 %<br />default maxData = 100%                                                                                                                                                                                                           |
-| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *           | valueKey | default minData = 0 %<br />default maxData = 100%                                                                                                                                                                                                           |
-| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *                 | valueKey | default minData = 0 min<br />default maxData = 60 min                                                                                                                                                                                                       |
-| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                                | valueKey | default minData = 0 min<br />default maxData = 28 min<br />- Note that status arrows are in green below 14 min and in red above 14 min so if you put 2 images, you can replace status background with your custom images with default min and maxData |
-| `"day"`                                                                                     | valueKey | default minData = 1<br />default maxData = 31                                                                                                                                                                                                               |
-| `"day_name"`                                                                                | valueKey | default minData = 1<br />default maxData = 7                                                                                                                                                                                                                |
-| `"month"`                                                                                   | valueKey | default minData = 1<br />default maxData = 12                                                                                                                                                                                                               |
-| `"week_number"`                                                                             | valueKey | default minData = 1<br />default maxData = 53                                                                                                                                                                                                               |
+| ערך מפתח                                                                                    | מפתח     | הערה                                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"sgv"`<br/>`"sgv_Ext1"` *<br>`"sgv_Ext2"` *                                    | valueKey | ברירת מחדל minData = 39 mgdl<br />ברירת מחדל maxData = 400 mgdl<br />- שימו לב ש־maxData בפועל מקושר לחיישן שלכם, ויחידות הערכים הפנימיים הן תמיד mgdl                                                                                               |
+| `"sgvLevel"`<br/>`"sgvLevel_Ext1"` *<br/>`"sgvLevel_Ext2"` *                    | valueKey | ברירת מחדל minData = -1 (היפו)<br />ברירת מחדל maxData = 1 (היפר)<br />אם הסוכר בטווח = 0                                                                                                                                                            |
+| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *                 | valueKey | ברירת מחדל minData = 1 (חץ כפול למטה)<br />ברירת מחדל maxData = 7 (חץ כפול למעלה)<br />נתוני חץ אופקי = 4<br />שגיאה או נתונים חסרים = 0                                                                                                       |
+| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                             | valueKey | ברירת מחדל minData = -25 mgdl<br />ברירת מחדל maxData = 25 mgdl<br />- שימו לב ש־min ו־maxData בפועל יכולים להיות גבוהים יותר, ויחידות הערכים הפנימיים הן תמיד mgdl                                                                                  |
+| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *                 | valueKey | ברירת מחדל minData = -25 mgdl<br />ברירת מחדל maxData = 25 mgdl<br />- שימו לב ש־min ו־maxData בפועל יכולים להיות גבוהים יותר, ויחידות הערכים הפנימיים הן תמיד mgdl                                                                                  |
+| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *             | valueKey | ברירת מחדל minData = 0 (יעד הפרופיל)<br />ברירת מחדל maxData = 2 (יעד זמני)<br />היעד מותאם על ידי הלולאה = 1<br/>ברירת מחדל או מידע חסר = 0                                                                                                   |
+| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *                | valueKey | ברירת מחדל minData = 0 U<br />ברירת מחדל maxData = 500 U                                                                                                                                                                                                   |
+| `"reservoirLevel"`*<br/>`"reservoirLevel_Ext1"` *<br/>`"reservoirLevel_Ext2"` * | valueKey | ברירת מחדל minData = 0 (צבע רגיל)<br/>ברירת מחדל maxData = 2 (צבע דחוף)<br/>צבע אזהרה = 1                                                                                                                                                            |
+| `"uploader_battery"`                                                                        | valueKey | ברירת מחדל minData = 0 %<br />ברירת מחדל maxData = 100%                                                                                                                                                                                                    |
+| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *           | valueKey | ברירת מחדל minData = 0 %<br />ברירת מחדל maxData = 100%                                                                                                                                                                                                    |
+| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *                 | valueKey | ברירת מחדל minData = 0 דקות<br />ברירת מחדל maxData = 60 דקות                                                                                                                                                                                              |
+| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                                | valueKey | ברירת מחדל minData = 0 דקות<br />ברירת מחדל maxData = 28 דקות<br />- שימו לב שחצי המצב ירוקים מתחת ל־14 דקות ואדומים מעל 14 דקות. לכן, אם תגדירו 2 תמונות, תוכלו להחליף את רקע המצב בתמונות מותאמות אישית עם ערכי min ו־maxData המוגדרים כברירת מחדל |
+| `"day"`                                                                                     | valueKey | ברירת מחדל minData = 1<br />ברירת מחדל maxData = 31                                                                                                                                                                                                        |
+| `"day_name"`                                                                                | valueKey | ברירת מחדל minData = 1<br />ברירת מחדל maxData = 7                                                                                                                                                                                                         |
+| `"month"`                                                                                   | valueKey | ברירת מחדל minData = 1<br />ברירת מחדל maxData = 12                                                                                                                                                                                                        |
+| `"week_number"`                                                                             | valueKey | ברירת מחדל minData = 1<br />ברירת מחדל maxData = 53                                                                                                                                                                                                        |
 
-**Key added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**מפתח שנוסף ב־Custom Watchface V2.0 ומעלה (זמין ב־AAPS 3.3.0 wear apk ומעלה)*
 
 (cwf-reference-dynpref-keys)=
 
-### DynPref keys
+### מפתחות DynPref
 
-| Key              | type   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"dynPref"`      | block  | define the block of all dynamic preference blocks that will be used for the views. Generally after the last view or after the dynData block.<br />All the keys defined within this block will be used as key Value within view block:<br />`"dynPref": { dynPref blocks }`<br />and each block is defined by a custom name and several keys inside:<br />`"customName": { one dynPref block }`                                                                                                                 |
-| `"dynPref"`      | string | *Within a view Block*<br />name of dynamic dynPref block to use (generally same that associated view key or associated preference).                                                                                                                                                                                                                                                                                                                                                                                              |
-| `"dynPref"`      | string | *Within a partial dynData Block included into a dynPref Block*<br />name of dynamic dynPref block to use to complete the dynData block. This allow you to tune a dynData block according to several preferences                                                                                                                                                                                                                                                                                                                  |
-| `"dynPrefColor"` | string | this key is specific to the main block with all main colors (highColor, midColor, lowColor, graph colors...). you will use it if you want to tune main colors according to preferences                                                                                                                                                                                                                                                                                                                                                 |
-| `"prefKey"`      | string | specify the preference key Value that will be used to get user preferences (see [PrefKey values](#cwf-reference-prefkey-values) below). This key should be used within a `dynPref` block.<br />Then according to preference key, the `dynPref`block should contains as many keys than prefKey has values.<br />Note that most of the time preferences are "Boolean" so you should find within the dynPref block these two dynData blocks: <br />`"true": { dynData Block },`<br />`"false": { dynData Block }` |
-| `"true"`         | block  | most preferences will set a boolean `"true"` or `"false"`. You will specify the dynData block to use if preference selected by user is true.<br />Note that if the block also contains a `"dynPref":`key, the dynData block will be merged with other block. This allow you to tune for example color according to one preference, and textsize according to another preference                                                                                                                                                  |
-| `"false"`        | block  | most preferences will set a boolean `"true"` or `"false"`. You will specify the dynData block to use if preference selected by user is false.<br />Note that if the block also contains a `"dynPref":`key, the dynData block will be merged with other block. This allow you to tune for example color according to one preference, and textsize according to another preference                                                                                                                                                 |
+| מפתח             | type   | הערה                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"dynPref"`      | block  | מגדיר את הבלוק של כל בלוקי ההעדפות הדינמיות שישמשו לתצוגות. בדרך כלל לאחר התצוגה האחרונה או לאחר בלוק dynData.<br />כל המפתחות המוגדרים בבלוק זה ישמשו כערך מפתח בתוך בלוק התצוגה:<br />`"dynPref": { dynPref blocks }`<br />וכל בלוק מוגדר בשם מותאם אישית וכמה מפתחות בתוכו:<br />`"customName": { one dynPref block }`                                                                                                               |
+| `"dynPref"`      | string | *בתוך בלוק תצוגה*<br />שם בלוק dynPref הדינמי לשימוש (בדרך כלל זהה למפתח התצוגה המשויכת או להעדפה המשויכת).                                                                                                                                                                                                                                                                                                                                               |
+| `"dynPref"`      | string | *בתוך בלוק dynData חלקי הכלול בבלוק dynPref*<br />שם בלוק dynPref הדינמי לשימוש להשלמת בלוק dynData. כך ניתן להתאים בלוק dynData לכמה העדפות                                                                                                                                                                                                                                                                                                              |
+| `"dynPrefColor"` | string | מפתח זה ייחודי לבלוק הראשי עם כל הצבעים העיקריים (highColor, midColor, lowColor, צבעי הגרף...). השתמשו בו אם ברצונכם להתאים את הצבעים העיקריים להעדפות                                                                                                                                                                                                                                                                                                          |
+| `"prefKey"`      | string | מציין את ערך מפתח ההעדפה שישמש לקבלת העדפות המשתמש (ראו [ערכי PrefKey](#cwf-reference-prefkey-values) להלן). יש להשתמש במפתח זה בתוך בלוק `dynPref`.<br />לאחר מכן, בהתאם למפתח ההעדפה, בלוק `dynPref` אמור להכיל מספר מפתחות כמספר הערכים של prefKey.<br />שימו לב שלרוב ההעדפות הן "Boolean", ולכן אתם אמורים למצוא בתוך בלוק dynPref את שני בלוקי dynData האלה: <br />`"true": { dynData Block },`<br />`"false": { dynData Block }` |
+| `"true"`         | block  | רוב ההעדפות יגדירו ערך בוליאני `"true"` או `"false"`. ציינו את בלוק dynData לשימוש אם ההעדפה שהמשתמש בחר היא true.<br />שימו לב שאם הבלוק מכיל גם מפתח `"dynPref":`, בלוק dynData ימוזג עם בלוק אחר. כך ניתן למשל להתאים את הצבע להעדפה אחת ואת textsize להעדפה אחרת                                                                                                                                                                                      |
+| `"false"`        | block  | רוב ההעדפות יגדירו ערך בוליאני `"true"` או `"false"`. ציינו את בלוק dynData לשימוש אם ההעדפה שהמשתמש בחר היא false.<br />שימו לב שאם הבלוק מכיל גם מפתח `"dynPref":`, בלוק dynData ימוזג עם בלוק אחר. כך ניתן למשל להתאים את הצבע להעדפה אחת ואת textsize להעדפה אחרת                                                                                                                                                                                     |
 
 (cwf-reference-prefkey-values)=
 
-### PrefKey values
+### ערכי PrefKey
 
-All keys included into [Preference keys](#cwf-reference-preference-keys) chapter above can be used to tune view parameters
+ניתן להשתמש בכל המפתחות הכלולים בפרק [מפתחות העדפות](#cwf-reference-preference-keys) לעיל כדי להתאים את פרמטרי התצוגה
 
 ניתן להשתמש גם במפתחות הנוספים שלהלן, הכלולים בפרמטרים הייעודיים של AAPS (Custom):
 
-| Key                   | type    | comment                                                                                                                                                                                                                                                                                                                                                             |
-| --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"key_units"`         | boolean | *true*: if units selected on AAPS is mgdl<br />*false*: if units selected on AAPS is mmol                                                                                                                                                                                                                                                                     |
-| `"key_dark"`          | boolean | *true*: לשימוש ברקע כהה<br />*false*: לשימוש ברקע בהיר<br />הערה: פרמטר זה משמש לעיתים קרובות בפני השעון הקודמים של AAPS (AAPS, AAPS V2...)                                                                                                                                                                                                             |
-| `"key_match_divider"` | boolean | *true*: divider included into AAPS, AAPS v2 watchfaces will not be visible<br />*false*: divider included into AAPS, AAPS v2 watchfaces will be visible<br />Note: this setting is often combine with dark preference (using `dynPref` key into `dynData`block) to set text color (and background) on the same or opposite color than dark parameter... |
+| מפתח                  | type    | הערה                                                                                                                                                                                                                                                                                                 |
+| --------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"key_units"`         | boolean | *true*: אם היחידות שנבחרו ב־AAPS הן mgdl<br />*false*: אם היחידות שנבחרו ב־AAPS הן mmol                                                                                                                                                                                                        |
+| `"key_dark"`          | boolean | *true*: לשימוש ברקע כהה<br />*false*: לשימוש ברקע בהיר<br />הערה: פרמטר זה משמש לעיתים קרובות בפני השעון הקודמים של AAPS (AAPS, AAPS V2...)                                                                                                                                              |
+| `"key_match_divider"` | boolean | *true*: המפריד הכלול בפני השעון AAPS, AAPS v2 לא יהיה גלוי<br />*false*: המפריד הכלול בפני השעון AAPS, AAPS v2 יהיה גלוי<br />הערה: הגדרה זו משולבת לעיתים קרובות עם העדפת dark (באמצעות מפתח `dynPref` בבלוק `dynData`) כדי להגדיר את צבע הטקסט (והרקע) לצבע זהה או הפוך לפרמטר dark... |

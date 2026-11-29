@@ -1,197 +1,197 @@
-# Smartwatches and AAPS
+# Älykellot ja AAPS
 
-Various smartwatches can be used to display some of the information available in **AAPS** or perform remote actions.
+Erilaisilla älykelloilla voi näyttää osan **AAPS**:n tiedoista tai tehdä etätoimintoja.
 
-Having a smartwatch directly control **AAPS** (pump and sensor) is achieved using full Android watches (that are considered like small [smartphones](./Phones.md)).
+Älykellolla voi ohjata **AAPS**:ää (pumppua ja sensoria) suoraan, kun käytössä on täysi Android-kello (jota pidetään ikään kuin pienenä [älypuhelimena](./Phones.md)).
 
-Some smartwatches can allow you to enter treatments, or more, but with the phone itself still managing **AAPS**.
+Joillakin älykelloilla voi syöttää hoitoja tai tehdä muutakin, mutta itse puhelin hallitsee edelleen **AAPS**:ää.
 
-Smartwatches are becoming increasingly used with **AAPS** _both_ for adults with diabetes and carers/parents of children with diabetes.
+Yhä useampi käyttää älykelloa **AAPS**:n kanssa: _sekä_ diabetesta sairastavat aikuiset että diabetesta sairastavien lasten vanhemmat ja omaiset.
 
-## General advantages of using smartwatches with **AAPS**
+## Älykellojen yleiset edut **AAPS**:n kanssa
 
 
-Smartwatches - depending on the model - can be used in many different ways with **AAPS**. They can be used to fully or partly control **AAPS**, or simply to remotely check glucose levels, insulin-on-board, and other parameters.
+Älykelloja voi mallista riippuen käyttää **AAPS**:n kanssa monella eri tavalla. Niillä voi ohjata **AAPS**:ää kokonaan tai osittain tai vain tarkistaa etänä glukoosiarvot, aktiivisen insuliinin (IOB) ja muita arvoja.
 
-Integrating a smartwatch with **AAPS** can be useful in many situations, including driving a car or (motor) bike and during exercise. Some people feel that looking at a watch (in a meeting, party, dinner table etc.) is more discreet than looking at a phone. From a security perspective, a smartwatch can also be beneficial while on the move, enabling the user to keep their **AAPS** phone stored out of sight (like inside a bag), while still using the smartwatch for remote control.
+Älykellon yhdistäminen **AAPS**:ään voi olla hyödyllistä monissa tilanteissa, esimerkiksi autolla tai (moottori)pyörällä ajaessa ja liikunnan aikana. Joidenkin mielestä kellon vilkaiseminen (kokouksessa, juhlissa, ruokapöydässä jne.) on huomaamattomampaa kuin puhelimen katsominen. Turvallisuuden kannalta älykello voi olla hyödyllinen myös liikkeellä ollessa: käyttäjä voi pitää **AAPS**-puhelimensa piilossa (esimerkiksi laukussa) ja käyttää silti älykelloa etäohjaukseen.
 
-## Specific advantages for parents/carers using **AAPS**
+## Erityiset edut **AAPS**:ää käyttäville vanhemmille/omaisille
 
-For a child - if their **AAPS** phone is nearby - a caregiver can use a smartwatch to monitor or make modifications without needing to use the **AAPS** phone. This can be useful, for example, if the **AAPS** phone is hidden away in a pump belt.
+Lapsen kohdalla - jos lapsen **AAPS**-puhelin on lähellä - omainen voi älykellolla seurata tai tehdä muutoksia ilman, että hänen tarvitsee käyttää **AAPS**-puhelinta. Tästä voi olla hyötyä esimerkiksi, jos **AAPS**-puhelin on piilossa pumppuvyössä.
 
-A smartwatch can be used either _in addition_ to, or as an _alternative_ to the PHONE-based options for remote control or [following only](../RemoteFeatures/FollowingOnly.md).
+Älykelloa voi käyttää joko PUHELINPOHJAISTEN etäohjaus- tai [pelkän seurannan](../RemoteFeatures/FollowingOnly.md) vaihtoehtojen _lisänä_ tai _vaihtoehtona_ niille.
 
-Additionally, unlike parent/caregiver follower phones (which rely on the mobile network or Wi-Fi connection), Bluetooth connected smartwatches can be useful in remote locations, like a cave, in a boat, or half-way up a mountain. If both devices (**AAPS** phone and smartwatch) are on the same Wi-Fi network, they can also use Wi-Fi.
+Lisäksi toisin kuin vanhempien/omaisten seuraajapuhelimet (jotka tarvitsevat matkapuhelinverkon tai Wi-Fi-yhteyden), Bluetoothilla yhdistetyt älykellot voivat olla hyödyllisiä syrjäisissä paikoissa, kuten luolassa, veneessä tai vuoren rinteellä. Jos molemmat laitteet (**AAPS**-puhelin ja älykello) ovat samassa Wi-Fi-verkossa, ne voivat käyttää myös Wi-Fi-yhteyttä.
 
-## Different types of Smartwatch-AAPS interactions
+## Älykellon ja AAPS:n yhteistoiminnan eri tyypit
 
-There are currently five main ways in which smartwatches are used in conjunction with **AAPS**. These are shown in the table below: 
+Älykelloja käytetään tällä hetkellä **AAPS**:n kanssa viidellä päätavalla. Ne on esitetty alla olevassa taulukossa: 
 
-| Watch Setup         | Features                                       | Requirements                                                                                                                                                                                                                                                                                                        |
-| ------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Standalone          | AAPS without a phone                           | Full Android smartwatch (check min Android)</br> Running **app-fullRelease**                                                                                                                                                                                                                                        |
-| Full remote control | Most AAPS functions                            | Android **Wear OS** watch (check Android/API)</br>Running **wear-fullRelease**                                                                                                                                                                                                                                      |
-| Remote control      | AAPSClient functions                           | Android **Wear OS** watch (check Android/API)</br>Running **[wear-aapsclientRelease](https://github.com/nightscout/AndroidAPS/releases)**                                                                                                                                                                           |
-| Remote control      | Some AAPSClient functions                      | Garmin watches</br>(older Samsung Tizen and Fitbit setups only, not recommended)</br>See below.                                                                                                                                                                                                                     |
-| Display             | Glucose, trend, IOB, COB, loop and pump status | Many smartwatches, through a companion app on the **AAPS** phone fed by the [External Companion Apps](#watches-external-companion-apps) broadcast: [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi, Amazfit), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS), G-Watch</br>See below. |
+| Kellon kokoonpano       | Ominaisuudet                                      | Vaatimukset                                                                                                                                                                                                                                                                                                                            |
+| ----------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Itsenäinen (standalone) | AAPS ilman puhelinta                              | Täysi Android-älykello (tarkista Androidin vähimmäisversio)</br> Asennettuna **app-fullRelease**                                                                                                                                                                                                                                       |
+| Täysi etäohjaus         | Useimmat AAPS:n toiminnot                         | Android **Wear OS** -kello (tarkista Android/API)</br>Asennettuna **wear-fullRelease**                                                                                                                                                                                                                                                 |
+| Etäohjaus               | AAPSClientin toiminnot                            | Android **Wear OS** -kello (tarkista Android/API)</br>Asennettuna **[wear-aapsclientRelease](https://github.com/nightscout/AndroidAPS/releases)**                                                                                                                                                                                      |
+| Etäohjaus               | Osa AAPSClientin toiminnoista                     | Garmin-kellot</br>(vain vanhemmat Samsung Tizen- ja Fitbit-kokoonpanot, ei suositella)</br>Katso alla.                                                                                                                                                                                                                                 |
+| Näyttö                  | Glukoosi, trendi, IOB, COB, loopin ja pumpun tila | Monet älykellot **AAPS**-puhelimessa olevan oheissovelluksen kautta, joka saa tiedot [Ulkoiset kumppanisovellukset](#watches-external-companion-apps) -lähetyksestä: [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi, Amazfit), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS), G-Watch</br>Katso alla. |
 
-## Before you buy a smartwatch…
+## Ennen kuin ostat älykellon…
 
-The exact model of smartwatch you buy depends on the desired function(s). You may find useful information on the [Phones page](#Phones-list-of-tested-phones), including a list of tested phones that also contains some smartwatches.
+Ostamasi älykellomalli riippuu toiminnoista, joita haluat. [Puhelimet-sivulla](#Phones-list-of-tested-phones) voi olla hyödyllistä tietoa, mukaan lukien testattujen puhelinten luettelo, jossa on myös joitakin älykelloja.
 
-Popular watch brands include Samsung Galaxy, Garmin, Fossil and Mi band. The different options summarized in the Table above are explained in more detail below, to help you decide which smartwatch is right for your situation.
+Suosittuja kellomerkkejä ovat Samsung Galaxy, Garmin, Fossil ja Mi band. Yllä olevassa taulukossa esitetyt vaihtoehdot selitetään tarkemmin alla, jotta voit päättää, mikä älykello sopii tilanteeseesi.
 
-If you are integrating a smartwatch with **AAPS** on a phone with the intention to remotely interact with **AAPS**, you also need to consider if the two devices are compatible with each other, particularly if you have an older, or an unusual phone.
+Jos yhdistät älykellon puhelimessa olevaan **AAPS**:ään tarkoituksena käyttää **AAPS**:ää etänä, sinun on myös selvitettävä, ovatko laitteet yhteensopivia keskenään, erityisesti jos puhelimesi on vanhempi tai harvinainen.
 
-In general, if you only want to follow glucose numbers and not interact with **AAPS**, there are a wider range of affordable and simpler watches you can use.
+Jos haluat yleensä vain seurata glukoosiarvoja etkä käyttää **AAPS**:ää, voit valita laajemmasta joukosta edullisia ja yksinkertaisempia kelloja.
 
-The best way to choose a smartwatch is to search for "watch" posts on either Discord or Facebook **AAPS** groups. Have a read of others' experiences, and post any specific questions if your query isn't answered by older posts.
+Paras tapa valita älykello on hakea ”watch”-julkaisuja **AAPS**:n Discord- tai Facebook-ryhmistä. Lue muiden kokemuksia ja kysy tarkempia kysymyksiä, jos vanhemmista julkaisuista ei löydy vastausta.
 
-## Full Android
+## Täysi Android
 
-It sounds like an attractive option, right? However, at present, only a few enthusiasts are experimenting with **AAPS** on a stand-alone watch. There are a limited number of smartwatches with a reasonable interface which also work well with standalone use of **AAPS** and your CGM app. Popular models include the LEMFO LEM 15 Pro and 16. You will need to load the watch with the **AAPS** "full" apk (the apk which is usually installed on a smartphone) rather than the **AAPS** "wear" apk.
+Kuulostaa houkuttelevalta vaihtoehdolta, eikö? Tällä hetkellä kuitenkin vain muutama innokas kokeilee **AAPS**:ää itsenäisellä kellolla. Älykelloja, joissa on järkevä käyttöliittymä ja jotka toimivat hyvin myös itsenäisessä **AAPS**-käytössä CGM-sovelluksesi kanssa, on rajallisesti. Suosittuja malleja ovat LEMFO LEM 15 Pro ja 16. Kelloon on asennettava **AAPS**:n ”full”-apk (apk, joka yleensä asennetaan älypuhelimeen) eikä **AAPS**:n ”wear”-apk.
 
-While there is no clear specification which helps you to know if a watch will work well for standalone **AAPS** use, the following parameters will help:
+Vaikka ei ole selkeää määritelmää, josta tietäisi, toimiiko kello hyvin itsenäisessä **AAPS**-käytössä, seuraavat ominaisuudet auttavat:
 
-1)  Android 12 or newer. 2)  Being able to take the watchface off “square” mode to make text larger and easier to read. 3)  Very good battery life. 4)  Good Bluetooth range.
+1)  Android 12 tai uudempi. 2)  Kellotaulun saa pois ”neliö”-tilasta, jolloin teksti on suurempaa ja helpompi lukea. 3)  Erittäin hyvä akunkesto. 4)  Hyvä Bluetooth-kantama.
 
-Most of the frustrations of standalone **AAPS** watches come from interacting with a tiny screen, and the fact that the current AAPS full app interface has not been designed for a watch. You may prefer to use a stylus to edit **AAPS** settings on the watch, due to the restricted screen size, and some AAPS buttons may not be visible on the watch screen.
+Suurin osa itsenäisten **AAPS**-kellojen turhautumisista johtuu pienen näytön käyttämisestä ja siitä, että AAPS:n full-sovelluksen nykyistä käyttöliittymää ei ole suunniteltu kellolle. Pienen näytön vuoksi saatat haluta käyttää kosketuskynää **AAPS**-asetusten muokkaamiseen kellossa, eivätkä kaikki AAPS:n painikkeet välttämättä näy kellon näytöllä.
 
-Additional challenges are that it is hard to get sufficient battery life, and watches with sufficient battery are often bulky and thick. Users report fighting with the OS and power-saving settings, difficulty in starting sensors on the watch, poor Bluetooth range (for maintaining connection with both the sensor and pump) and questionable water resistance. Examples are shown in the photos below.
+Lisähaasteena on, että riittävää akunkestoa on vaikea saada, ja kellot, joissa on riittävä akku, ovat usein kookkaita ja paksuja. Käyttäjät raportoivat ongelmia: kamppailu käyttöjärjestelmän ja virransäästöasetusten kanssa, vaikeudet käynnistää sensoreita kellossa, heikko Bluetooth-kantama (yhteyden ylläpitoon sekä sensoriin että pumppuun) ja kyseenalainen vesitiiviys. Esimerkkejä on alla olevissa kuvissa.
 
-![image](../images/watches/watch_standalone_aaps_and_xdrip.png)
+![kuva](../images/watches/watch_standalone_aaps_and_xdrip.png)
 
-If you are interested in setting up a standalone watch, read the posts and comments on the **AAPS** Facebook group (good search options are “standalone” and “Lemfo”) and Discord for more information.
+Jos olet kiinnostunut itsenäisen kellon käyttöönotosta, lue lisätietoja julkaisuista ja kommenteista **AAPS**:n Facebook-ryhmässä (hyviä hakusanoja ovat ”standalone” ja ”Lemfo”) ja Discordissa.
 
 ## Wear OS
 
-**AAPS** code contains an app extension that can be installed on [**Wear OS** smartwatches](https://wearos.google.com/#oem-carousel).
+**AAPS**:n koodissa on sovelluslaajennus, jonka voi asentaa [**Wear OS** -älykelloihin](https://wearos.google.com/#oem-carousel).
 
 ![Kokoonpano > Viestintä, Wear käytössä](../images/v4/Configuration/configuration_communication_wear.png)
 
-Verify your smartwatch satisfies **AAPS** [prerequisites](#maintenance-android-version-aaps-version).
+Varmista, että älykellosi täyttää **AAPS**:n [vaatimukset](#maintenance-android-version-aaps-version).
 
-### What _is_ Wear OS?
+### Mikä _on_ Wear OS?
 
-The first three smartwatch options require the smartwatch to have **Wear OS** installed.
+Kolme ensimmäistä älykellovaihtoehtoa edellyttävät, että älykellossa on **Wear OS**.
 
-**Wear OS** is the operating system which runs on some modern Android smartwatches. If the description of the smartwatch indicates only _compatibility_ with Android and iOS - it does not mean it is running Wear OS. It may be some other sort of Vendor specific operating system which is not compatible with **AAPS**. To support installation and use of any version of **AAPS** or **AAPSClient**, a smartwatch must be running **Wear OS 3.0, 3.2 or 3.5** (Android 11, API level 30) **or newer**. Each Wear OS release follows the Android version it is based on: **Wear OS 3** is Android 11 (API level 30), **Wear OS 4** is Android 13 (API level 33), **Wear OS 5** is Android 14 (API level 34) and **Wear OS 6** is Android 16 (API level 36). Watches on Wear OS 2 cannot run **AAPS**.
+**Wear OS** on käyttöjärjestelmä, joka toimii joissakin nykyaikaisissa Android-älykelloissa. Jos älykellon kuvauksessa mainitaan vain _yhteensopivuus_ Androidin ja iOS:n kanssa, se ei tarkoita, että kellossa on Wear OS. Siinä voi olla jokin muu valmistajakohtainen käyttöjärjestelmä, joka ei ole yhteensopiva **AAPS**:n kanssa. Jotta älykellolla voi asentaa ja käyttää mitä tahansa **AAPS**- tai **AAPSClient**-versiota, kellossa on oltava **Wear OS 3.0, 3.2 tai 3.5** (Android 11, API-taso 30) **tai uudempi**. Jokainen Wear OS -versio perustuu tiettyyn Android-versioon: **Wear OS 3** on Android 11 (API-taso 30), **Wear OS 4** on Android 13 (API-taso 33), **Wear OS 5** on Android 14 (API-taso 34) ja **Wear OS 6** on Android 16 (API-taso 36). Wear OS 2 -kelloissa **AAPS** ei toimi.
 
-If you install **AAPS** wear.apk on a **Wear OS** watch, there are a range of different custom **AAPS** watchfaces which can be selected. Voit myös käyttää älykellon tavallista kellotaulua, jossa **AAPS**:n tiedot näkyvät kellotaulun pienissä ruuduissa, joita kutsutaan ”komplikaatioiksi”. Komplikaatio on mikä tahansa ominaisuus, joka näkyy kellotaulussa kellonajan lisäksi.
+Jos asennat **AAPS**:n wear.apk-tiedoston **Wear OS** -kelloon, voit valita useista erilaisista mukautetuista **AAPS**-kellotauluista. Voit myös käyttää älykellon tavallista kellotaulua, jossa **AAPS**:n tiedot näkyvät kellotaulun pienissä ruuduissa, joita kutsutaan ”komplikaatioiksi”. Komplikaatio on mikä tahansa ominaisuus, joka näkyy kellotaulussa kellonajan lisäksi.
 
 ```{note}
-Viimeaikaiset **Wear OS** -muutokset rikkovat vähitellen mukautettuja **AAPS**-kellotauluja (mitä uudempi Wear OS -versio, sitä vakavammin), mutta **komplikaatiot** toimivat edelleen. Before buying or updating a watch, read [Wear OS watch face changes](#wearos-watchface-changes).
+Viimeaikaiset **Wear OS** -muutokset rikkovat vähitellen mukautettuja **AAPS**-kellotauluja (mitä uudempi Wear OS -versio, sitä vakavammin), mutta **komplikaatiot** toimivat edelleen. Lue ennen kellon ostamista tai päivittämistä [Wear OS -kellotaulujen muutokset](#wearos-watchface-changes).
 ```
 
 
-### What could my smartwatch look like?
+### Miltä älykelloni voisi näyttää?
 
-After [installing **AAPS** onto your watch](../WearOS/WearOsSmartwatch.md), you will automatically be able to select your preferred watchface from these **AAPS**-dedicated watchfaces. On most watches, you simply long-press on the home screen until the screen shrinks and swipe right to select an alternative screen:
+Kun olet [asentanut **AAPS**:n kelloosi](../WearOS/WearOsSmartwatch.md), voit suoraan valita haluamasi kellotaulun näistä **AAPS**-kellotauluista. Useimmissa kelloissa painat vain aloitusnäyttöä pitkään, kunnes näyttö pienenee, ja pyyhkäiset oikealle valitaksesi toisen näkymän:
 
-![image](../images/watches/watchfaces_aaps_selection.png)
+![kuva](../images/watches/watchfaces_aaps_selection.png)
 
 Nämä ovat **AAPS**:n sisäänrakennetut perusnäkymät. [Kellotauluja on enemmänkin](#WearOS_changing-to-AAPS-watchface), ja voit käyttää myös [komplikaatioita](#Watchfaces-complications).
 
-### How would I operate a Wear OS watch from day-to-day?
+### Miten käytän Wear OS -kelloa arjessa?
 
-Further details about the watchfaces, and day-to-day use, including how to make (and share) your own customized watchface, can be found in the section [Operation of Wear AAPS on a Smartwatch](../WearOS/WearOsSmartwatch.md).
+Lisätietoja kellotauluista ja päivittäisestä käytöstä, mukaan lukien oman kellotaulun tekeminen (ja jakaminen), on osiossa [Wear AAPS -sovelluksen käyttö älykellossa](../WearOS/WearOsSmartwatch.md).
 
 (Watchfaces-tizen)= (watches-external-companion-apps)=
 
 ## Ulkoiset kumppanisovellukset
 
-**AAPS** can broadcast its status to other apps installed on the same phone: glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Several watch companion apps read this broadcast and display the data on watches that **AAPS** does not support directly. Jos haluat lähettää tiedot, ota **Ulkoiset kumppanisovellukset** käyttöön kohdassa **Kokoonpano** > **Viestintä** (katso [Ulkoiset kumppanisovellukset](#external-companion-apps) Kokoonpano-sivulla). The broadcast is sent with each new reading and cannot be requested: a refresh button in the companion app has no effect on **AAPS**.
+**AAPS** voi lähettää tilansa muille samaan puhelimeen asennetuille sovelluksille: glukoosiarvon ja trendin, IOB:n, COB:n, basaalin ja tilapäisen basaalin, profiilin nimen, loopin tilan, puhelimen akun ja pumpun pariston varaustason, säiliön täyttötason ja boluksen etenemisen. Useat kellojen oheissovellukset lukevat tämän lähetyksen ja näyttävät tiedot kelloissa, joita **AAPS** ei tue suoraan. Jos haluat lähettää tiedot, ota **Ulkoiset kumppanisovellukset** käyttöön kohdassa **Kokoonpano** > **Viestintä** (katso [Ulkoiset kumppanisovellukset](#external-companion-apps) Kokoonpano-sivulla). Tiedot lähetetään jokaisen uuden lukeman yhteydessä, eikä lähetystä voi pyytää erikseen: oheissovelluksen päivityspainike ei vaikuta **AAPS**:ään.
 
 ![Kokoonpano > Viestintä: Ulkoiset kumppanisovellukset -kortti](../images/v4/Configuration/configuration_external_companion_apps.png)
 
-Companion apps known to use this broadcast:
+Tätä lähetystä käyttäviä tunnettuja oheissovelluksia:
 
-- [WatchDrip+](https://bigdigital.home.blog/) for Xiaomi and Amazfit watches, see [Xiaomi and Amazfit watches](#watches-xiaomi-amazfit) below.
-- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) Wear OS -kelloille, komplikaationa tai widgetinä. It is a useful fallback on Wear OS versions where the **AAPS** watchfaces are unreliable, see [Set up AAPS on your Wear OS watch](../WearOS/WearOsSmartwatch.md). Its companion app GlucoDataAuto shows the same data in a car with Android Auto.
-- [G-Watch app](https://play.google.com/store/apps/details?id=sk.trupici.g_watch) for Samsung Tizen watches, and its later Wear OS port. In earlier **AAPS** versions the plugin was named **Samsung Tizen** after this app.
+- [WatchDrip+](https://bigdigital.home.blog/) Xiaomi- ja Amazfit-kelloille, katso [Xiaomi- ja Amazfit-kellot](#watches-xiaomi-amazfit) alla.
+- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) Wear OS -kelloille, komplikaationa tai widgetinä. Se on hyödyllinen varavaihtoehto Wear OS -versioissa, joissa **AAPS**-kellotaulut eivät toimi luotettavasti, katso [AAPS:n määrittäminen Wear OS -kelloon](../WearOS/WearOsSmartwatch.md). Sen oheissovellus GlucoDataAuto näyttää samat tiedot autossa Android Auton kautta.
+- [G-Watch-sovellus](https://play.google.com/store/apps/details?id=sk.trupici.g_watch) Samsung Tizen -kelloille ja sen myöhempi Wear OS -versio. Aiemmissa **AAPS**-versioissa lisäosan nimi oli tämän sovelluksen mukaan **Samsung Tizen**.
 
 ```{warning}
-The **G-Watch app** and its **Wear OS** port are no longer maintained, and Samsung has moved its smartwatches from Tizen to Wear OS. G-Watch is only relevant for existing, older setups and is not recommended for a new installation. Check the dedicated [Facebook group](https://www.facebook.com/groups/gwatchapp) for the latest news.
+**G-Watch-sovellusta** ja sen **Wear OS** -versiota ei enää ylläpidetä, ja Samsung on siirtänyt älykellonsa Tizenistä Wear OS:ään. G-Watch on merkityksellinen vain olemassa oleville, vanhemmille kokoonpanoille, eikä sitä suositella uusiin asennuksiin. Tuoreimmat uutiset löydät erillisestä [Facebook-ryhmästä](https://www.facebook.com/groups/gwatchapp).
 ```
 
 (Watchfaces-garmin)=
 
 ## Garmin
 
-There are some watch faces for Garmin that integrate with [AAPS](https://apps.garmin.com/search?keywords=androidaps), on the Garmin ConnectIQ store.
+Garmin ConnectIQ -kaupassa on joitakin Garmin-kellotauluja, jotka integroituvat [AAPS](https://apps.garmin.com/search?keywords=androidaps):ään.
 
 ![Kokoonpano > Viestintä: Garmin-kortti](../images/v4/Configuration/configuration_garmin.png)
 
-[AAPS Glucose Watch](https://apps.garmin.com/apps/3d163641-8b13-456e-84c3-470ecd781fb1) integrates directly with **AAPS**. It shows loop status data (insulin on board, temporary basal) in addition to glucose readings and sends heart rate readings to **AAPS**. Se on saatavilla ConnectIQ-kaupassa; ota **Garmin**-lisäosa käyttöön kohdassa **Kokoonpano → Viestintä**. ![AAPS Glucose Watch watchface with numbered fields](../images/watches/Garmin_WF-annotated.png)
+[AAPS Glucose Watch](https://apps.garmin.com/apps/3d163641-8b13-456e-84c3-470ecd781fb1) integroituu suoraan **AAPS**:ään. Se näyttää glukoosilukemien lisäksi loopin tilatietoja (aktiivinen insuliini, tilapäinen basaali) ja lähettää sykelukemat **AAPS**:ään. Se on saatavilla ConnectIQ-kaupassa; ota **Garmin**-lisäosa käyttöön kohdassa **Kokoonpano → Viestintä**. ![AAPS Glucose Watch -kellotaulu ja numeroidut kentät](../images/watches/Garmin_WF-annotated.png)
 
 1. Kuvaajan korkein ja matalin glukoosiarvo
-2. Glucose change per minute
-3. Insulin on board (IOB)
-4. Time since the last glucose reading (minutes:seconds)
-5. Temporary basal rate, as a percentage of the profile basal rate
+2. Glukoosin muutos minuutissa
+3. Aktiivinen insuliini (IOB)
+4. Aika viimeisimmästä glukoosilukemasta (minuutit:sekunnit)
+5. Tilapäinen basaali prosentteina profiilin basaalitasosta
 6. Viimeisten 2 tunnin glukoosikuvaaja
-7. Current glucose value
+7. Nykyinen glukoosiarvo
 
 
 
 ## Fitbit
 
 ```{warning}
-Google is moving Fitbit into Google Health and is removing third-party apps and watch faces from Fitbit watches in the EU. Fitbit watchfaces are therefore **no longer a recommended option**, and buying a Fitbit for use with **AAPS** is not recommended.
+Google siirtää Fitbitin Google Healthiin ja poistaa kolmansien osapuolten sovellukset ja kellotaulut Fitbit-kelloista EU:ssa. Siksi Fitbit-kellotaulut **eivät ole enää suositeltava vaihtoehto**, eikä Fitbitin ostamista **AAPS**:n kanssa käytettäväksi suositella.
 ```
 
-For existing Fitbit watches, the [Nightscout webpages](https://nightscout.github.io/nightscout/wearable/#fitbit) list some monitoring-only options, such as [Glance](https://glancewatchface.com/). These are third-party watchfaces too, so the same EU restriction applies.
+Olemassa oleville Fitbit-kelloille [Nightscoutin verkkosivuilla](https://nightscout.github.io/nightscout/wearable/#fitbit) on lueteltu joitakin pelkän seurannan vaihtoehtoja, kuten [Glance](https://glancewatchface.com/). Nekin ovat kolmansien osapuolten kellotauluja, joten sama EU-rajoitus koskee niitä.
 
-## Following only
+## Vain seuranta
 
-These smartwatches will reflect some **AAPS** information, some will require other apps.
+Nämä älykellot näyttävät osan **AAPS**:n tiedoista; osa niistä vaatii muita sovelluksia.
 
-There are a wide range of affordable smartwatches which can provide display only. If you are using Nightscout, then a good overview of all the options is [here](https://nightscout.github.io/nightscout/wearable/#)
+Saatavilla on laaja valikoima edullisia älykelloja, joita voi käyttää pelkkään tietojen näyttämiseen. Jos käytät Nightscoutia, hyvä yleiskatsaus kaikista vaihtoehdoista on [täällä](https://nightscout.github.io/nightscout/wearable/#)
 
-Here below some of the follow-only watch options popular with **AAPS** users:
+Alla on joitakin **AAPS**-käyttäjien suosimia pelkän seurannan kellovaihtoehtoja:
 
 (watches-xiaomi-amazfit)=
-### Xiaomi and Amazfit watches
+### Xiaomi- ja Amazfit-kellot
 
-**WatchDrip+** is a community-developed companion app that displays glucose and loop data on various smartwatch models, mostly Xiaomi (_e.g._ Mi Band) and Amazfit brands:
+**WatchDrip+** on yhteisön kehittämä oheissovellus, joka näyttää glukoosi- ja looptietoja useissa älykellomalleissa, lähinnä Xiaomi- (_esim._ Mi Band) ja Amazfit-merkkien kelloissa:
 
-![image](../images/watches/watch_watchdrip_plus.png)
+![kuva](../images/watches/watch_watchdrip_plus.png)
 
-Since version 0.5, **WatchDrip+** reads its data directly from **AAPS**, without xDrip+ as a relay. On the **AAPS** phone:
+Versiosta 0.5 alkaen **WatchDrip+** lukee tietonsa suoraan **AAPS**:stä ilman xDrip+:aa välittäjänä. **AAPS**-puhelimessa:
 
-1. Ota **Ulkoiset kumppanisovellukset** käyttöön kohdassa **Kokoonpano** > **Viestintä**, katso [yllä](#watches-external-companion-apps). It provides the current glucose, delta, trend arrow, IOB and pump status.
+1. Ota **Ulkoiset kumppanisovellukset** käyttöön kohdassa **Kokoonpano** > **Viestintä**, katso [yllä](#watches-external-companion-apps). Se antaa nykyisen glukoosiarvon, muutoksen (delta), trendinuolen, IOB:n ja pumpun tilan.
 2. Ota **xDrip**-lisäosa käyttöön kohdassa **Kokoonpano** > **Viestintä** ja kytke sen asetuksista päälle **Lähetä tila xDrip+:aan**. Se antaa IOB/COB-tilarivin, ja kellon glukoosikuvaaja täyttyy muutaman lukeman jälkeen.
-3. If xDrip+ is installed on the phone, disable its **Broadcast Service API** (xDrip+ > Settings > Inter-app settings) so that the watch does not receive the data twice. If xDrip+ was only relaying data to the watch, you can uninstall it.
+3. Jos xDrip+ on asennettu puhelimeen, poista sen **Broadcast Service API** käytöstä (xDrip+ > Settings > Inter-app settings), jotta kello ei saa tietoja kahteen kertaan. Jos xDrip+ vain välitti tietoja kelloon, voit poistaa sen asennuksen.
 
-The refresh button of WatchDrip+ has no effect with **AAPS**: the data arrives with each new reading.
-
-
-You can read more about them, including how to set them up, on the [WatchDrip+ website](https://bigdigital.home.blog/). The advantage of these watches is that they are small and relatively affordable. They are a popular option especially for kids and those with smaller wrists to wear.
-
-### Pebble watch
-
-![image](../images/watches/watch_pebble.png)
-
-![image](../images/watches/watch_pebble_watchface.png)
+WatchDrip+:n päivityspainike ei toimi **AAPS**:n kanssa: tiedot saapuvat jokaisen uuden lukeman yhteydessä.
 
 
-Pebble watches ([now discontinued](https://en.wikipedia.org/wiki/Pebble_(watch))) were on general sale from 2013 to 2016, and may still be available second-hand. Fitbit took over Pebble’s assets. Pebble users can use the Urchin watchface to view Nightscout data. Displayed data options include IOB, currently active temp basal rate and predictions. If open looping you can use IFTTT to create an applet that says if a Notification has been received from **AAPS** then send either an SMS or pushover notification.
+Voit lukea niistä lisää, myös niiden käyttöönotosta, [WatchDrip+-verkkosivustolla](https://bigdigital.home.blog/). Näiden kellojen etu on, että ne ovat pieniä ja melko edullisia. Ne ovat suosittu vaihtoehto erityisesti lapsille ja niille, joilla on pienet ranteet.
 
-### [Bluejay watches](https://bluejay.website/)
+### Pebble-kello
+
+![kuva](../images/watches/watch_pebble.png)
+
+![kuva](../images/watches/watch_pebble_watchface.png)
 
 
-![BlueJay U3 watch](../images/watches/bluejay_u3.png)
+Pebble-kelloja ([valmistus lopetettu](https://en.wikipedia.org/wiki/Pebble_(watch))) myytiin yleisesti vuosina 2013–2016, ja niitä voi yhä saada käytettyinä. Fitbit osti Pebblen omaisuuden. Pebblen käyttäjät voivat katsoa Nightscout-tietoja Urchin-kellotaululla. Näytettäviä tietoja ovat esimerkiksi IOB, voimassa oleva tilapäinen basaali ja ennusteet. Jos käytät open loopia, voit luoda IFTTT:llä appletin, joka lähettää joko tekstiviestin tai pushover-ilmoituksen, kun **AAPS**:ltä on saapunut ilmoitus (Notification).
+
+### [Bluejay-kellot](https://bluejay.website/)
 
 
-These are unique pieces of technology which can receive glucose data **directly** from the Dexcom transmitter. It is not widely known that Dexcom G6/G7 transmitters actually broadcast the current glucose data on _two_ separate channels, a phone channel and a medical channel. The Bluejay watches can be set to receive glucose data on either channel, so if **AAPS** is using the phone channel, then the Bluejay watches can use the medical channel.
+![BlueJay U3 -kello](../images/watches/bluejay_u3.png)
 
-The key advantage is that the watch is independent of both the phone and the looping system. So, for example, if you disconnect the pump and the **AAPS** phone at the beach or theme park, and are out of range of the **AAPS** phone, you can still get readings from your Dexcom directly to the Bluejay watch.
 
-The original **Bluejay GTS** is discontinued and cannot read the Dexcom G7. The later models (U1, then the current **U3**, sold as early access at the time of writing) are full Android watches running xDrip, which collect from the Dexcom G6 and G7 directly. The vendor describes the watch as a research tool, not for medical use. Reported disadvantages are that it does not always pick up a reading every 5 minutes and that the battery needs frequent charging. Check the [Bluejay website](https://bluejay.website/) for the current model and availability.
+Nämä ovat ainutlaatuisia laitteita, jotka voivat vastaanottaa glukoositietoja **suoraan** Dexcom-lähettimestä. Harva tietää, että Dexcom G6/G7 -lähettimet lähettävät nykyisen glukoositiedon _kahdella_ erillisellä kanavalla: puhelinkanavalla ja lääkinnällisellä kanavalla. Bluejay-kellot voi asettaa vastaanottamaan glukoositietoja kummalta tahansa kanavalta, joten jos **AAPS** käyttää puhelinkanavaa, Bluejay-kellot voivat käyttää lääkinnällistä kanavaa.
+
+Tärkein etu on, että kello on riippumaton sekä puhelimesta että loop-järjestelmästä. Jos esimerkiksi irrottaudut pumpusta ja **AAPS**-puhelimesta rannalla tai huvipuistossa ja olet **AAPS**-puhelimen kantaman ulkopuolella, saat silti lukemat Dexcomilta suoraan Bluejay-kelloon.
+
+Alkuperäisen **Bluejay GTS** -kellon valmistus on lopetettu, eikä se pysty lukemaan Dexcom G7:ää. Myöhemmät mallit (U1 ja sitten nykyinen **U3**, jota myydään kirjoitushetkellä ennakkokäyttöversiona) ovat täysiä Android-kelloja, joissa on xDrip ja jotka keräävät tiedot suoraan Dexcom G6:sta ja G7:stä. Valmistaja kuvaa kelloa tutkimustyökaluksi, joka ei ole tarkoitettu lääkinnälliseen käyttöön. Raportoituja haittoja ovat, että kello ei aina saa lukemaa 5 minuutin välein ja että akku on ladattava usein. Tarkista nykyinen malli ja saatavuus [Bluejayn verkkosivustolta](https://bluejay.website/).
 
 ### Apple watch
 
-Check [Nightscout on your watch](https://nightscout.github.io/nightscout/wearable/#).
+Katso [Nightscout kellossasi](https://nightscout.github.io/nightscout/wearable/#).
 
-The Apple watch now supports G7 direct connection and can be used simultaneously with **AAPS**.
+Apple watch tukee nyt suoraa yhteyttä G7-sensoriin, ja sitä voi käyttää samanaikaisesti **AAPS**:n kanssa.
 

@@ -16,7 +16,7 @@ Naciśnij pole **🔍 Szukaj** na górze **ekranu głównego** (obok menu ☰). 
 
 ![Wyniki wyszukiwania globalnego pogrupowane według kategorii](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Gdy pole jest puste, **AAPS** pokazuje twoje **Ostatnie wyszukiwania**, od najnowszych (maksymalnie dziesięć). Dotknij jednego z nich, aby ponownie uruchomić to wyszukiwanie, albo dotknij **✕** na końcu wiersza, aby usunąć z listy tylko to wyszukiwanie. Wyszukiwanie trafia na listę, gdy otworzysz jeden z jego wyników, więc niedokończone słowa nie są zapisywane. Lista jest zapisywana tylko w tym telefonie: nie trafia do eksportu ustawień i nie jest wysyłana do **AAPSClient**.
 
 Wyczyść pole przyciskiem **✕** albo zamknij wyszukiwanie przyciskiem **Wstecz** urządzenia.
 

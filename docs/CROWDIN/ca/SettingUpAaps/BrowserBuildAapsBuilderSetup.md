@@ -57,9 +57,9 @@ Ja teniu el vostre repositori: tanqueu la pestanya de GitHub i continueu amb aqu
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Actualitzar la vostra còpia (repositori d'AAPS Builder existent)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. El vostre secret `KEYSTORE_SET` es queda tal com és.
+Els passos de compilació s'actualitzen sols: a cada compilació, el vostre repositori fa servir la versió publicada pels desenvolupadors d'AAPS a nightscout/aaps-builder, i no canvia res al vostre repositori. Només heu de substituir el fitxer del workflow quan ho anunciï [Actualitzacions i canvis de la documentació](../Maintenance/DocumentationUpdate.md) (per exemple, per a una variant de compilació nova), o una vegada si el vostre repositori es va fer amb una versió anterior d'aquesta pàgina o amb la plantilla antiga. El vostre secret `KEYSTORE_SET` es queda tal com és.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Obrir el workflow més recent</a>
 

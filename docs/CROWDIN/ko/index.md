@@ -70,12 +70,12 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ## AAPS 문서 목차
 
 ```{toctree}
-:caption: Using this documentation
+:caption: 이 문서 사용하기
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+언어와 버전 변경 <./NavigateDoc/ChangeLanguageVersion.md>
+문서 검색 <./NavigateDoc/SearchDoc.md>
+문서 업데이트 <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
 :caption: 1) 시작하기

@@ -129,9 +129,9 @@ Ten cuidado al elegir un «valor negativo» en la «Condición», por ejemplo co
 
 ![Operadores de comparación](../images/Automations/automation_comparison_operators.png)
 
-**Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
+**Ejemplo 1:** Crear una condición **«es menor que»** «-0,1 mmol/l» (o «-2 mg/dl») hará que:
 
-Activa una **Automatización** para cualquier número **estrictamente menor que** -0,1 (-2). Esto incluye números como -0,2, -0,3, -0,4 (-4, -6, -8), etc. Recuerda que -0,1 (-2) **no está** incluido en esta condición. (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
+Activa una **Automatización** para cualquier número **estrictamente menor que** -0,1 (-2). Esto incluye números como -0,2, -0,3, -0,4 (-4, -6, -8), etc. Recuerda que -0,1 (-2) **no está** incluido en esta condición. (La condición «es igual o menor que -0,1 mmol/l (-2 mg/dl)» _sí_ incluiría -0,1 mmol/l o -2 mg/dl).
 
 **Ejemplo 2:** crear una condición «es mayor que» -0,1 mmol/l (-2 mg/dl) hará lo siguiente:
 
@@ -306,7 +306,7 @@ Abajo hay ejemplos de **automatizaciones**. En los grupos de Facebook y en Disco
 (automations-low-glucose-temp-target)=
 ### Objetivo temporal de glucosa baja
 
-This **Automation** triggers an automatic **Temp Target** when **BG** falls below a certain threshold — here, when glucose is less than 70 mg/dL, a target of 110 mg/dL is started for 30 minutes:
+Esta **Automatización** inicia automáticamente un **Objetivo temporal** cuando la **glucosa** baja de un umbral: aquí, cuando la glucosa es menor que 70 mg/dl, se inicia un objetivo de 110 mg/dl durante 30 minutos:
 
 ![Ejemplo: regla de glucosa baja](../images/Automations/automation_example_low_glucose_rule.png)
 

@@ -62,7 +62,7 @@ Valgono gli stessi limiti di DASH:
 (omnipod5-select)=
 ## Selezionare Omnipod 5 in AAPS
 
-1. Open the **menu** (☰) in the top-left corner of the main screen and select **Configuration**.
+1. Apri il **menu** (☰) nell'angolo in alto a sinistra della schermata principale e seleziona **Configurazione**.
 2. Tocca **Micro** e seleziona **Omnipod 5** (*"Integrazione del micro Omnipod 5."*).
 3. La scheda **Omnipod 5** ora mostra due pulsanti:
    - **Impostazioni** apre le [impostazioni di Omnipod 5](#omnipod5-settings).
@@ -147,15 +147,15 @@ Il certificato viene salvato criptato sul telefono. Non fa parte delle impostazi
 ```
 
 (omnipod5-activate-pod)=
-## Activate Pod
+## Attiva pod
 
 1. Apri la schermata del micro Omnipod 5 (**Gestisci** > **Micro**) e premi **Attiva pod**.
 
    La prima volta, **AAPS** ti chiede prima di [ottenere il certificato](#omnipod5-certificate).
 
-   If you have never activated a **Profile** in **AAPS** before, the wizard first shows the **Profile required** step: select the profile to apply on activation and continue.
+   Se non hai mai attivato un **Profilo** in **AAPS**, la procedura mostra prima il passo **Profilo richiesto**: seleziona il profilo da applicare all'attivazione e continua.
 
-2. Al passaggio **Riempi pod**, riempi un nuovo pod con insulina sufficiente per 3 giorni, **almeno 80 unità**. Ascolta i due bip del pod: significano che è stato riempito il minimo di 80 unità. Svuota completamente la siringa di riempimento, anche dopo i due bip. Do not remove the pod's needle cap yet.
+2. Al passaggio **Riempi pod**, riempi un nuovo pod con insulina sufficiente per 3 giorni, **almeno 80 unità**. Ascolta i due bip del pod: significano che è stato riempito il minimo di 80 unità. Svuota completamente la siringa di riempimento, anche dopo i due bip. Non togliere ancora il cappuccio dell'ago del pod.
 
    ***NOTA:** il caricamento (priming) del pod usa circa 3-10 unità. Tienilo presente quando calcoli l'insulina che ti serve per 3 giorni.*
 
@@ -163,19 +163,19 @@ Il certificato viene salvato criptato sul telefono. Non fa parte delle impostazi
 
    ![Il passaggio Riempi pod](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. If you use more than one insulin in **AAPS**, the **Select Insulin** step is shown. **Sarà attivato** mostra l'insulina che **AAPS** userà. If you filled the pod with a different insulin, press **Change** and select it. **AAPS** applies a **Profile Switch** with this insulin when the activation is finished. Premi **Avanti**.
+3. Se in **AAPS** usi più di un'insulina, viene mostrato il passo **Seleziona Insulina**. **Sarà attivato** mostra l'insulina che **AAPS** userà. Se hai riempito il pod con un'insulina diversa, premi **Cambia** e selezionala. Quando l'attivazione è finita, **AAPS** applica un **Cambio profilo** con questa insulina. Premi **Avanti**.
 
-   ![The Select Insulin step](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
+   ![Il passo Seleziona Insulina](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. On the **Initialize Pod** step, **AAPS** pairs with the new pod and primes it. Senti un clic e poi una serie di tic mentre il pod esegue il caricamento. Quando ha finito, compare il pulsante **Avanti**. Premi **Avanti**.
+4. Nel passo **Inizializza pod**, **AAPS** si accoppia con il nuovo pod e lo riempie. Senti un clic e poi una serie di tic mentre il pod esegue il caricamento. Quando ha finito, compare il pulsante **Avanti**. Premi **Avanti**.
 
    ![Il passaggio Inizializza pod durante l'accoppiamento](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![Il passaggio Inizializza pod quando è finito](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
    Se compare un errore come *Scansione fallita* o *Trovati troppi pod*, premi **Riprova**. Con *Trovati troppi pod*, allontanati prima dagli altri pod che aspettano di essere attivati.
 
-5. If you manage pump site rotation in **AAPS** (**Manage pump site rotation** in the [Site Rotation](#Aapsscreens-site-rotation) settings), the **Site location** step is shown. Tocca sul disegno del corpo il punto dove metterai il pod e premi **Avanti**, oppure premi **Salta**.
+5. Se gestisci la rotazione dei siti del micro in **AAPS** (**Gestisci la rotazione del sito del micro** nelle impostazioni di [Rotazione del Sito](#Aapsscreens-site-rotation)), viene mostrato il passo **Posizione del sito**. Tocca sul disegno del corpo il punto dove metterai il pod e premi **Avanti**, oppure premi **Salta**.
 
-   ![The Site location step](../images/v4/Pumps/omnipod5_wizard_site_location.png)
+   ![Il passo Posizione del sito](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
 6. Prepara il sito di infusione: lavati le mani, pulisci la pelle con acqua e sapone o con una salvietta imbevuta di alcol, e lasciala asciugare completamente.
 
@@ -187,13 +187,13 @@ Il certificato viene salvato criptato sul telefono. Non fa parte delle impostazi
 
    ![La conferma prima dell'inserimento della cannula](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. On the **Insert Cannula** step, **AAPS** sets your basal schedule and the pod inserts the cannula. Può durare 1-2 minuti. Quando la cannula è stata inserita, compare il pulsante **Avanti**. Premi **Avanti**.
+8. Nel passo **Inserisci cannula**, **AAPS** imposta la tua programmazione basale e il pod inserisce la cannula. Può durare 1-2 minuti. Quando la cannula è stata inserita, compare il pulsante **Avanti**. Premi **Avanti**.
 
    ***NOTA:** pizzicare la pelle vicino al pod prima dell'inserimento della cannula aiuta la cannula a entrare bene.*
 
    ![Il passaggio Inserisci cannula in corso](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![Il passaggio Inserisci cannula quando è finito](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. The **Pod Activated** step is shown. Controlla che la cannula sia stata inserita correttamente. Cambia il pod se pensi che non lo sia. Premi **Termina**.
+9. Viene mostrato il passo **Pod attivato**. Controlla che la cannula sia stata inserita correttamente. Cambia il pod se pensi che non lo sia. Premi **Termina**.
 
    ![Il passaggio Pod attivato](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
@@ -229,7 +229,7 @@ Le impostazioni sono le stesse di DASH, in tre sezioni:
 Non c'è una sezione **Impostazioni avanzate**: il Bonding Bluetooth non è disponibile per Omnipod 5.
 
 (omnipod5-troubleshooting)=
-## Troubleshooting
+## Risoluzione problemi
 
 La maggior parte dei problemi è la stessa di DASH: vedi [Risoluzione problemi](#omnipod-dash-troubleshooting) e [Risoluzione problemi Bluetooth](../GettingHelp/BluetoothTroubleshooting.md). I problemi seguenti sono specifici di Omnipod 5.
 
@@ -250,7 +250,7 @@ Premi **Aggiorna** nella schermata del micro Omnipod 5 quando il pod è a portat
 
 Quando un pod si guasta, smette di erogare insulina ed emette bip. **AAPS** mostra una notifica con il codice del guasto. Il campo **Notifica PDM** nella schermata del micro ti dice cosa è successo, come farebbe l'app Omnipod 5, per esempio *Occlusione rilevata. Insulin delivery stopped. Change Pod now. Controlla la glicemia.*
 
-Controlla la tua glicemia, poi [disattiva il pod](#omnipod-dash-deactivate-pod) e attivane uno nuovo. A failed pod cannot be used again.
+Controlla la tua glicemia, poi [disattiva il pod](#omnipod-dash-deactivate-pod) e attivane uno nuovo. Un pod guasto non può essere riutilizzato.
 
 (omnipod5-help)=
 ## Dove trovare aiuto

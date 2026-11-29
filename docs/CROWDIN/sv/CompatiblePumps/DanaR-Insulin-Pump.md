@@ -12,7 +12,7 @@
 * Gå till Main Menu > Setting > User Option i pumpen
 * Slå på "8. Extended Bolus"
 
-![DanaR pump](../images/danar1.png)
+![DanaR-pump](../images/danar1.png)
 
 * Gå till Main Menu > Setting > Discovery
 * Gå till Bluetooth i telefonens inställningar, sök efter enheter i närheten, välj serienumret för din DanaR och ange lösenordet (lösenordet för parkoppling är 0000). Om DanaR inte visas i sökningen: starta om telefonen, ta ut batteriet ur DanaR, sätt tillbaka det och gör om de här två stegen.

@@ -16,7 +16,7 @@
 
 ![Výsledky globálneho vyhľadávania zoskupené podľa kategórií](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Keď je pole prázdne, **AAPS** zobrazí vaše **Nedávne vyhľadávania**, od najnovšieho (najviac desať). Ťuknutím na niektoré z nich spustíte toto vyhľadávanie znova; ťuknutím na **✕** na konci riadka odstránite zo zoznamu iba toto vyhľadávanie. Vyhľadávanie sa pridá do zoznamu, keď otvoríte niektorý z jeho výsledkov, takže sa neukladajú neúplne napísané slová. Zoznam sa ukladá iba v tomto telefóne: nie je súčasťou exportu nastavení a neposiela sa do **AAPSClient**.
 
 Pole vymažete pomocou **✕**, vyhľadávanie zavriete tlačidlom **Späť** na zariadení.
 

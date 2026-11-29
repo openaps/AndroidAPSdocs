@@ -16,7 +16,7 @@ Appuyez sur le champ **🔍 Recherche** en haut de la **Vue d'ensemble** (à cô
 
 ![Résultats de la recherche globale, groupés par catégorie](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Tant que le champ est vide, **AAPS** affiche vos **Recherches récentes**, les plus récentes en premier (jusqu'à dix). Touchez-en une pour relancer cette recherche, ou touchez le **✕** au bout d'une ligne pour retirer uniquement cette recherche de la liste. Une recherche est ajoutée à la liste quand vous ouvrez un de ses résultats : les mots à moitié tapés ne sont donc pas gardés. La liste est enregistrée uniquement sur ce téléphone : elle n'est pas incluse dans un export des paramètres et n'est pas envoyée à **AAPSClient**.
 
 Effacez le champ avec le **✕**, ou fermez la recherche avec le bouton **Retour** de l'appareil.
 

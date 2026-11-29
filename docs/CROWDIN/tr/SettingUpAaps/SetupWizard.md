@@ -172,7 +172,7 @@ Sol üst köşedeki okla geri dönün. Sihirbaz artık "**Parola belirlendi!**" 
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-Lütfen **ANA PAROLANIZI KAYBETMEYİN**. Parolanızı bir yere not edin, _örneğin_ Google Drive'a. Google Drive iyi bir yerdir, çünkü Google onu sizin için yedekler. Akıllı telefonunuz veya bilgisayarınız çökebilir ve elinizde güncel bir kopya olmayabilir. Ana parolanızı unutursanız, profil yapılandırmanızı ve **Görevler**'deki ilerlemenizi daha sonra geri yüklemek zor olabilir. See [How to reset the master password?](#FAQ-reset-master-password)
+Lütfen **ANA PAROLANIZI KAYBETMEYİN**. Parolanızı bir yere not edin, _örneğin_ Google Drive'a. Google Drive iyi bir yerdir, çünkü Google onu sizin için yedekler. Akıllı telefonunuz veya bilgisayarınız çökebilir ve elinizde güncel bir kopya olmayabilir. Ana parolanızı unutursanız, profil yapılandırmanızı ve **Görevler**'deki ilerlemenizi daha sonra geri yüklemek zor olabilir. Bkz. [Ana parola nasıl sıfırlanır?](#FAQ-reset-master-password)
 ```
 
 İşiniz bittiğinde bir sonraki ekrana geçmek için "**İLERİ**" düğmesine basın.
@@ -182,7 +182,7 @@ Lütfen **ANA PAROLANIZI KAYBETMEYİN**. Parolanızı bir yere not edin, _örne�
 
 Bu ekran yalnızca **AAPS**, **AAPS** dizininde daha önce dışa aktarılmış ayarlar bulduğunda gösterilir ("Saklanan ayarlar bulundu"). Örneğin uygulamayı yeniden yüklediğinizde veya yeni bir telefona geçtiğinizde.
 
-- Önceki yapılandırmanızı geri yüklemek için "**Ayarları içe aktar**" düğmesine basın — bkz. [Ayarları dışa ve içe aktarma](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Önceki yapılandırmanızı geri yüklemek için "**Ayarları içe aktar**" düğmesine basın — bkz. [Ayarları dışa ve içe aktarma](../Maintenance/ExportImportSettings.md). Başarılı bir içe aktarmadan sonra Kurulum Sihirbazı kapanır: içe aktarılan ayarlar kalan adımların yerini alır.
 - Yeni bir yapılandırma ile başlamak için "**İLERİ**" düğmesine basın ve sihirbaza devam edin.
 
 ![Ayarları içe aktarın](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Burada Nightscout raporlama sunucusunu ayarlarsınız. NSClientV3 ayarları kayd
 
 "**Nightscout erişim belirteci**" seçeneğine basın ve Nightscout sunucunuzun erişim belirtecini girin. Bu belirteç olmadan erişim çalışmaz. Henüz yoksa lütfen raporlama sunucusunun kurulumuyla ilgili dokümantasyona bakın.
 
-Nightscout ile gerçek zamanlı iletişim için "**Websocket'leri kullan**" seçeneğini açık bırakın. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Nightscout ile gerçek zamanlı iletişim için "**Websocket'leri kullan**" seçeneğini açık bırakın. **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**.
 
 Diğer bölümleri şimdilik varsayılan değerlerinde bırakabilirsiniz. Daha sonra nerede bulacağınızı bilmeniz için burada açıklanmıştır:
 

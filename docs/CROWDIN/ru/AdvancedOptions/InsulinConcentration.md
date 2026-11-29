@@ -185,11 +185,11 @@
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Новый инсулин уже находится в помпе до того, как в нее записан профиль с новой концентрацией. Пока профиль не записан, помпа вводит неправильное количество инсулина.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Пока профиль еще не записан, **AAPS** отклоняет болюсы, SMB, временные базалы (TBR) и пролонгированные болюсы: *Профиль с новым инсулином еще не записан в помпу. Инсулин нельзя ввести, пока профиль не записан.* Прайм (заполнение) и отмена по-прежнему работают.
+- Если записать профиль не удается, **AAPS** выдает сигнал **Ошибка замены инсулина** и повторяет его при каждой новой попытке, пока профиль не будет записан. **Отсоедините или снимите помпу**, проверьте ГК и при необходимости введите инсулин другим способом. Подсоединяйте помпу снова только после того, как профиль будет записан.
+- Если не удается сам прайм (заполнение), инсулин тоже не меняется. Если новый инсулин уже в помпе, не подсоединяйте помпу и выполните смену инсулина еще раз.
 ```
 
 Если при замене инсулина действует временное **переключение профиля** (с длительностью), новый инсулин также назначается профилю, который вернется после окончания временного переключения. Старый инсулин не возвращается.

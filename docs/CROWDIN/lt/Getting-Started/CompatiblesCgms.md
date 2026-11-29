@@ -29,7 +29,7 @@
 ```
 
 * [Bendrosios rekomendacijos](../CompatibleCgms/GeneralCGMRecommendation.md)
-* [Data Smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md)
+* [Duomenų glodinimas](../CompatibleCgms/SmoothingBloodGlucoseData.md)
 * [xDrip nustatymai](../CompatibleCgms/xDrip.md)
 * [Nightscout kaip glikemijos šaltinis](../CompatibleCgms/CgmNightscoutUpload.md): Nightscout galima naudoti kaip glikemijos šaltinį insulinui tiekti uždaru ciklu, tačiau **šis būdas nerekomenduojamas**, nes jam reikia stabilaus mobiliojo interneto arba Wi-Fi ryšio. Tai reiškia, kad **AAPS** gautų **NGJ** duomenis tik tada, kai turite interneto ryšį su savo Nightscout svetaine. Patikimesnis sprendimas – naudoti NGJ, kurio imtuvas duomenis į **AAPS** perduoda vietiniu transliavimu (žr. sąrašą toliau). Tai daug geresnis pasirinkimas.
 
@@ -42,12 +42,12 @@
 | [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                                                                 | [xDrip](../CompatibleCgms/xDrip.md) arba [Pranešimų skaitytuvas](#DexcomG6-notification-reader)                                                   |
 | [Libre 3/3+](../CompatibleCgms/Libre3.md)                                                                   | [Juggluco](../CompatibleCgms/Juggluco.md) (su xDrip arba be jo)                                                                                   |
 | [Libre 2/2+](../CompatibleCgms/Libre2.md)                                                                   | [xDrip](../CompatibleCgms/xDrip.md) (tik ES) arba [Juggluco](../CompatibleCgms/Juggluco.md) (su xDrip arba be jo)                                 |
-| [Libre 1](../CompatibleCgms/Libre1.md)                                                                      | [xDrip](../CompatibleCgms/xDrip.md) (Diabox savo rodmenis siunčia per xDrip šaltinį), Glimp arba Tomato (MiaoMiao). Need a transmitter            |
+| [Libre 1](../CompatibleCgms/Libre1.md)                                                                      | [xDrip](../CompatibleCgms/xDrip.md) (Diabox savo rodmenis siunčia per xDrip šaltinį), Glimp arba Tomato (MiaoMiao). Reikia siųstuvo               |
 | [Eversense](../CompatibleCgms/Eversense.md)                                                                 | [xDrip](../CompatibleCgms/xDrip.md), ESEL / Eversense pataisyta programėlė arba Pranešimų skaitytuvas                                             |
 | [Enlite (MM640G/MM630G)](../CompatibleCgms/MM640g.md)                                                       | [xDrip](../CompatibleCgms/xDrip.md) arba MM640g + programėlė 600SeriesAndroidUploader                                                             |
-| [PocTech](../CompatibleCgms/PocTech.md)                                                                     | PocTech app                                                                                                                                       |
-| Glunovo                                                                                                     | Glunovo App                                                                                                                                       |
-| Intelligo                                                                                                   | Intelligo App                                                                                                                                     |
+| [PocTech](../CompatibleCgms/PocTech.md)                                                                     | PocTech programėlė                                                                                                                                |
+| Glunovo                                                                                                     | Glunovo programėlė                                                                                                                                |
+| Intelligo                                                                                                   | Intelligo programėlė                                                                                                                              |
 | [Ottai](../CompatibleCgms/OttaiM8.md), [Syai](../CompatibleCgms/SyaiTagX1.md)                               | Syai/Ottai (su programėle Ottai arba Syai Tag)                                                                                                    |
 | Sibionics NGJ                                                                                               | [Juggluco](../CompatibleCgms/Juggluco.md) arba SI App (su pataisyta SI App arba Sibionics programėle)                                             |
 | Sinocare                                                                                                    | Sino App (su pataisyta Sino App)                                                                                                                  |
@@ -64,7 +64,7 @@ Patikimais **KG** duomenų šaltiniais laikomi tie **NGJ**, kuriuos reguliavimo 
 
 Kad **AAPS** galėtų juos teisingai atpažinti, **KG** rodmenis siunčianti programėlė turi galėti pateikti informaciją apie jutiklį.
 
-Trusted data sources allow **SMB** delivery, all the time.
+Patikimi duomenų šaltiniai leidžia visada tiekti **SMB**.
 
 **AAPS** tikrina jutiklį, nurodytą paskutiniame gautame **KG** rodmenyje, nesvarbu, kuris **KG** šaltinis jį pateikė. Pakeitus **KG** šaltinį, **SMB** „visada“ nustatymai atsiranda tik tada, kai gaunamas pirmasis rodmuo iš naujojo šaltinio.
 

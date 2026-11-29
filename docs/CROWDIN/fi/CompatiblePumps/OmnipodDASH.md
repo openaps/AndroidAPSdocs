@@ -1,90 +1,90 @@
 # Omnipod DASH
 
-These instructions are for configuring the **Omnipod DASH** generation pump **(NOT Omnipod Eros)**. The DASH driver is a well-established way to loop with Omnipod.
+Nämä ohjeet koskevat **Omnipod DASH** -sukupolven pumpun määrittämistä **(EI Omnipod Erosia)**. DASH-ajuri on vakiintunut tapa käyttää looppia Omnipodin kanssa.
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-## Omnipod DASH specifications
+## Omnipod DASH -järjestelmän tekniset tiedot
 
-Key characteristics of the **Omnipod DASH** ('DASH'):
+**Omnipod DASH** -järjestelmän (”DASH”) tärkeimmät ominaisuudet:
 
-- The DASH pods are identified by a **blue needle cap** (the older EROS pod has a clear needle cap). The pods are otherwise identical in terms of physical dimensions.
-- DASH does not require a BLE link/bridge device (NO RileyLink, OrangeLink, or EmaLink needed).
-- The DASH's Bluetooth connection is used only when sending a command (e.g a Bolus), and disconnects right after issuing the command.
-- **AAPS** will wait for pod's accessibility to send commands.
-- On pod activation, **AAPS** will find and connect to a new DASH pod.
-- Expected range from phone: 5-10 meters (YMMV).
+- DASH-podit tunnistaa **sinisestä neulansuojuksesta** (vanhemmassa EROS-podissa on läpinäkyvä neulansuojus). Muuten podit ovat fyysisiltä mitoiltaan samanlaisia.
+- DASH ei tarvitse BLE-linkkiä tai siltalaitetta (RileyLink-, OrangeLink- tai EmaLink-laitetta EI tarvita).
+- DASHin Bluetooth-yhteyttä käytetään vain komentoa lähetettäessä (esim. bolus), ja yhteys katkaistaan heti komennon lähettämisen jälkeen.
+- **AAPS** odottaa, että podi on tavoitettavissa, ennen kuin se lähettää komentoja.
+- Podin aktivoinnissa **AAPS** etsii uuden DASH-podin ja yhdistää siihen.
+- Odotettu kantama puhelimesta: 5–10 metriä (vaihtelee).
 
 (omnipod-dash-constraints)=
 
-## Omnipod DASH known AAPS constraints/issues
-- General advice is to run **AAPS** on Android 14 or 16. Android 15 has many reported [issues](https://github.com/nightscout/AndroidAPS/issues/3471) from the community. Jos kuitenkin käytät Android 15:tä, sinun on todennäköisesti otettava käyttöön **Bluetooth-sidonta** [DASH-asetusten](#omnipod-dash-advanced-settings) osiossa **Lisäasetukset**, jotta podien aktivointi ja käyttö onnistuu. Lisätietoja sidonta-asetuksista on sivulla [Vianmääritys (aloita tästä)](../GettingHelp/GeneralTroubleshooting.md).
-- DST and timezone changes are not applied automatically. Kellonajan muutoksen jälkeen sinun on päivitettävä podi käsin: paina DASH-pumppunäkymässä **Päivitä** ja sitten **Aseta aika** (näkyy, kun podin ja puhelimen aikavyöhykkeet eroavat) tai tee **Profiilin vaihto** (katso [Omnipod Dash -aikavyöhykkeen vaihto](#timezone-traveling-with-pumps)).
-- Dash only supports basal rate in 0.05 U/h steps. If you try to set Basal with 0.01 steps in your **AAPS profile**, AAPS will not give a warning even though the pod will round up the rate into 0.05 steps. Jos avaat DASH-pumppunäkymässä **Podin historia** -näkymän, siinä näkyy, että basaaliksi asetettiin 0,05. This also means the lowest basal rate allowed by the DASH in **AAPS** is 0.05U/h.
-- The settings file contains the active Pod session. Export your settings after each Pod activation, and see [Export and import settings](#omnipod-dash-export-import) before importing settings.
-- When setting a new basal profile, DASH will suspend delivery before setting the new basal **Profile**. Jos yhteys katkeaa tai tulee virhe, annostelu voi jäädä keskeytetyksi, kunnes **AAPS** asettaa basaaliprofiilin uudelleen (15 minuutin välein) tai jatkat annostelua käsin. See section [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) for details.
-- If alerts are configured, and the pod is about to expire, the pod will keep beeping until alerts are silenced, see [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for details.
-- There are a number of known issues with Bluetooth which can cause pod activation problems. See [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md) for the known issue and solutions to these problems.
+## Omnipod DASH -järjestelmän tunnetut AAPS-rajoitukset ja -ongelmat
+- Yleinen suositus on käyttää **AAPS**:ää Android 14:ssä tai 16:ssa. Yhteisö on raportoinut Android 15:ssä monia [ongelmia](https://github.com/nightscout/AndroidAPS/issues/3471). Jos kuitenkin käytät Android 15:tä, sinun on todennäköisesti otettava käyttöön **Bluetooth-sidonta** [DASH-asetusten](#omnipod-dash-advanced-settings) osiossa **Lisäasetukset**, jotta podien aktivointi ja käyttö onnistuu. Lisätietoja sidonta-asetuksista on sivulla [Vianmääritys (aloita tästä)](../GettingHelp/GeneralTroubleshooting.md).
+- Kesäajan ja aikavyöhykkeen muutoksia ei oteta käyttöön automaattisesti. Kellonajan muutoksen jälkeen sinun on päivitettävä podi käsin: paina DASH-pumppunäkymässä **Päivitä** ja sitten **Aseta aika** (näkyy, kun podin ja puhelimen aikavyöhykkeet eroavat) tai tee **Profiilin vaihto** (katso [Omnipod Dash -aikavyöhykkeen vaihto](#timezone-traveling-with-pumps)).
+- DASH tukee basaalitasoja vain 0,05 U/h:n askelin. Jos yrität asettaa **AAPS-profiilissasi** basaalin 0,01:n askelin, AAPS ei anna varoitusta, vaikka podi pyöristää tason ylöspäin 0,05:n askeliin. Jos avaat DASH-pumppunäkymässä **Podin historia** -näkymän, siinä näkyy, että basaaliksi asetettiin 0,05. Tämä tarkoittaa myös, että pienin DASHin sallima basaalitaso **AAPS**:ssä on 0,05 U/h.
+- Asetustiedosto sisältää aktiivisen podin käyttöjakson. Vie asetuksesi jokaisen podin aktivoinnin jälkeen, ja lue [Asetusten vienti ja tuonti](#omnipod-dash-export-import) ennen kuin tuot asetuksia.
+- Kun uusi basaaliprofiili asetetaan, DASH keskeyttää annostelun ennen uuden basaali**profiilin** asettamista. Jos yhteys katkeaa tai tulee virhe, annostelu voi jäädä keskeytetyksi, kunnes **AAPS** asettaa basaaliprofiilin uudelleen (15 minuutin välein) tai jatkat annostelua käsin. Katso lisätietoja osiosta [Insuliinin annostelun jatkaminen](#omnipod-dash-resuming-insulin-delivery).
+- Jos hälytykset on määritetty ja podi on vanhenemassa, podi piippaa, kunnes hälytykset hiljennetään. Katso lisätietoja osiosta [Podin hälytysten hiljentäminen](#omnipod-dash-silencing-pod-alerts).
+- Bluetoothiin liittyy useita tunnettuja ongelmia, jotka voivat aiheuttaa ongelmia podin aktivoinnissa. Tunnetut ongelmat ja niiden ratkaisut löydät sivulta [Bluetooth-vianmääritys](../GettingHelp/BluetoothTroubleshooting.md).
 
 (hardware-software-requirements)=
 
 (omnipod-dash-hardware-software-requirements)=
-## Hardware and software requirements
+## Laitteisto- ja ohjelmistovaatimukset
 
-- Omnipod DASH is identified by the blue needle cap.
+- Omnipod DASH -podin tunnistaa sinisestä neulansuojuksesta.
 
-![Omnipod Pod](../images/DASH_images/Omnipod_Pod.png)
+![Omnipod-podi](../images/DASH_images/Omnipod_Pod.png)
 
-- **A Compatible Android phone** with Bluetooth Low Energy (BLE) (see [Phones](../Getting-Started/Phones.md) for more info). In addition, the following information will help guide you on other key considerations around successfully activating and using the DASH on a compatible phone:
-    -  The **AAPS** Omnipod Dash driver connects with the DASH Pod using Bluetooth.  
-      **AAPS** will automatically establish a new Bluetooth connection to the Pod every time it needs to send a command (e.g a Bolus), after sending the command the Bluetooth connection is immediately disconnected.
-       - **NOTE:**
-         - The Bluetooth connection can be interrupted/disturbed by other Bluetooth devices linked to the phone that is running **AAPS**, like earbuds etc... Devices like this can cause connection errors or pod activation issues on some models of phones. It's a good idea to review the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) list for known working configurations when choosing the phone for an Omnipod DASH setup.
-         - There are a number of known issues with Bluetooth which can cause pod activation problems (See [Troubleshooting](#omnipod-dash-troubleshooting) for advice on other Bluetooth issues) specifically the [Bluetooth related issues](#omnipod-dash-bluetooth-related-issues) section.
-    - The phone must run **Android 12 or newer**, with **AAPS** built and installed using the [**Build APK**](../SettingUpAaps/BuildingAaps.md) instructions. Always run the latest released version.
-- A supported [**Continuous Glucose Monitor (CGM)**](../Getting-Started/CompatiblesCgms.md)
+- **Yhteensopiva Android-puhelin**, jossa on Bluetooth Low Energy (BLE) (lisätietoja sivulla [Puhelimet](../Getting-Started/Phones.md)). Lisäksi seuraavat tiedot auttavat sinua huomioimaan muita tärkeitä asioita, jotta DASHin aktivointi ja käyttö yhteensopivalla puhelimella onnistuu:
+    -  **AAPS**:n Omnipod Dash -ajuri yhdistää DASH-podiin Bluetoothin kautta.  
+      **AAPS** muodostaa automaattisesti uuden Bluetooth-yhteyden podiin aina, kun sen täytyy lähettää komento (esim. bolus), ja katkaisee Bluetooth-yhteyden heti komennon lähettämisen jälkeen.
+       - **HUOMAUTUS:**
+         - Muut **AAPS**:ää käyttävään puhelimeen yhdistetyt Bluetooth-laitteet, kuten nappikuulokkeet, voivat katkaista tai häiritä Bluetooth-yhteyttä. Tällaiset laitteet voivat joissakin puhelinmalleissa aiheuttaa yhteysvirheitä tai ongelmia podin aktivoinnissa. Kun valitset puhelinta Omnipod DASH -kokoonpanoon, kannattaa tutustua [testattujen laitteistokokoonpanojen](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) luetteloon, jossa on toimiviksi todettuja kokoonpanoja.
+         - Bluetoothiin liittyy useita tunnettuja ongelmia, jotka voivat aiheuttaa ongelmia podin aktivoinnissa (katso muita Bluetooth-ongelmia koskevia neuvoja osiosta [Vianmääritys](#omnipod-dash-troubleshooting)), erityisesti osio [Bluetoothiin liittyvät ongelmat](#omnipod-dash-bluetooth-related-issues).
+    - Puhelimessa on oltava **Android 12 tai uudempi**, ja **AAPS** on rakennettava ja asennettava [**AAPS:n rakentaminen**](../SettingUpAaps/BuildingAaps.md) -ohjeiden mukaisesti. Käytä aina uusinta julkaistua versiota.
+- Tuettu [**jatkuvan glukoosinseurannan järjestelmä (CGM)**](../Getting-Started/CompatiblesCgms.md)
 
-The instructions below explain how to activate a new pod session using **AAPS**. You should wait for your current Pod to be close to expiry, as you will need to activate a new Pod with **AAPS**. Once a pod is de-activated it cannot be reused/re-activated, the de-activation is final.
+Alla olevat ohjeet kertovat, miten aloitat uuden podin käyttöjakson **AAPS**:llä. Odota, kunnes nykyinen podisi on vanhenemassa, sillä sinun on aktivoitava uusi podi **AAPS**:llä. Kun podi on deaktivoitu, sitä ei voi käyttää tai aktivoida uudelleen: deaktivointi on lopullinen.
 
-## Before you begin
+## Ennen kuin aloitat
 
-Ensure you have read and understand this whole guide, have read and understand the **Before You Begin** section, as well as  **[Omnipod and AAPS Constraints and Issues](#omnipod-dash-constraints)** to avoid running into a known problem.
+Varmista, että olet lukenut ja ymmärtänyt koko tämän oppaan, osion **Ennen kuin aloitat** sekä osion **[Omnipodin ja AAPS:n rajoitukset ja ongelmat](#omnipod-dash-constraints)**, jotta vältät tunnetut ongelmat.
 
-### **SAFETY FIRST** - You **SHOULD NOT** try to connect **AAPS** to a pod for the first time without having access to all of the following:
-1. Extra pods (3 or more spare)
-2. Spare Insulin and MDI equipment
-3. A working Omnipod PDM (In case **AAPS** fails)
-4. Supported Phones are a must! (See [Hardware/Software Requirements](#hardware-software-requirements))
-5. Correct version of AAPS built and installed
+### **TURVALLISUUS ENSIN** – Sinun **EI PIDÄ** yrittää yhdistää **AAPS**:ää podiin ensimmäistä kertaa, ellei sinulla ole käytettävissäsi kaikkia seuraavia:
+1. Ylimääräisiä podeja (vähintään 3 varalla)
+2. Varainsuliinia ja monipistoshoidon (MDI) välineet
+3. Toimiva Omnipod PDM -laite (siltä varalta, että **AAPS** ei toimi)
+4. Tuettu puhelin on välttämätön! (Katso [Laitteisto- ja ohjelmistovaatimukset](#hardware-software-requirements))
+5. Oikea AAPS-versio rakennettuna ja asennettuna
 
-### Your Omnipod Dash PDM will become redundant after the AAPS Dash driver activates your pod.
-- Before using **AAPS** you or your care giver would have had to manage the Pod using the Omnipod PDM (or in some regions a Phone app) to send commands to your DASH (e.g a Bolus).
-- The DASH can only facilitate a single Bluetooth device (e.g PDM or Phone) connection to manage and send commands.
-- The device that successfully activates the pod is the only device allowed to communicate with that Pod from that point forward. This means that once you activate a DASH with your Android phone using **AAPS**, **you will no longer be able to use your PDM with that pod!** For the time that Pod is active the **AAPS** Dash driver running on your Android phone is now the new PDM for your pod.
-- **DO NOT Throw away your PDM!** It is recommended to keep it around as a backup and for emergencies, for instance when your phone gets lost or **AAPS** is not working correctly.
+### Omnipod Dash PDM -laitteesi muuttuu tarpeettomaksi, kun AAPS:n Dash-ajuri aktivoi podisi.
+- Ennen **AAPS**:n käyttöä sinä tai omaisesi olette ohjanneet podia Omnipod PDM -laitteella (tai joillakin alueilla puhelinsovelluksella) ja lähettäneet sillä komentoja DASHille (esim. bolus).
+- DASH voi olla yhteydessä vain yhteen Bluetooth-laitteeseen (esim. PDM-laite tai puhelin), jolla sitä ohjataan ja jolla sille lähetetään komentoja.
+- Laite, joka aktivoi podin onnistuneesti, on siitä eteenpäin ainoa laite, joka saa olla yhteydessä kyseiseen podiin. Tämä tarkoittaa, että kun aktivoit DASHin Android-puhelimellasi **AAPS**:n avulla, **et voi enää käyttää PDM-laitettasi kyseisen podin kanssa!** Niin kauan kuin podi on aktiivinen, Android-puhelimessasi toimiva **AAPS**:n Dash-ajuri on podisi uusi PDM.
+- **ÄLÄ heitä PDM-laitettasi pois!** Sitä suositellaan säilytettäväksi varalaitteena ja hätätilanteita varten, esimerkiksi jos puhelimesi katoaa tai **AAPS** ei toimi oikein.
 
-### Your pod **WILL NOT** stop delivering insulin when it is not connected to AAPS.
-Default basal rates are programmed on the pod on activation as defined in the current active [**Profile**](../SettingUpAaps/YourAapsProfile.md).  
-As long as **AAPS** is operational it will send basal rate adjustment commands that run for a maximum of 120 minutes.  
-When for some reason the pod does not receive any new commands (for instance because communication was lost due to Pod ➜ phone distance) the pod will automatically fall back to default basal rates as defined in your [**Profile**](../SettingUpAaps/YourAapsProfile.md).
+### Podisi **EI** lopeta insuliinin annostelua, kun se ei ole yhteydessä AAPS:ään.
+Oletusbasaalitasot ohjelmoidaan podiin aktivoinnin yhteydessä nykyisen aktiivisen [**profiilin**](../SettingUpAaps/YourAapsProfile.md) mukaisesti.  
+Niin kauan kuin **AAPS** toimii, se lähettää basaalitason säätökomentoja, jotka ovat voimassa enintään 120 minuuttia.  
+Jos podi jostain syystä ei saa uusia komentoja (esimerkiksi koska yhteys katkesi podin ja puhelimen välisen etäisyyden vuoksi), podi palaa automaattisesti [**profiilissasi**](../SettingUpAaps/YourAapsProfile.md) määritettyihin oletusbasaalitasoihin.
 
-### AAPS Profile(s) do not support 30 minute basal rate time frames
-If you are new to **AAPS** and are setting up your basal rate [**Profile**](../SettingUpAaps/YourAapsProfile.md) for the first time, please be aware that basal rates starting on a half-hour basis are not supported. For example, on your Omnipod PDM, if you have a basal rate of 1.1 units which starts at 09:30 and has a duration of 2 hours ending at 11:30, it is not possible replicate this exact Basal **Profile** in **AAPS**.  
-You will need to change this 1.1 unit basal rate to a time range of either 9:00-11:00 or 10:00-12:00. Even though the DASH hardware itself supports the 30 minute basal rate **Profile** increments, **AAPS** does NOT support this feature.
+### AAPS-profiilit eivät tue 30 minuutin basaalijaksoja
+Jos olet uusi **AAPS**:n käyttäjä ja määrität basaalitason [**profiilisi**](../SettingUpAaps/YourAapsProfile.md) ensimmäistä kertaa, huomaa, että puolelta tunnilta alkavia basaalitasoja ei tueta. Jos Omnipod PDM -laitteessasi on esimerkiksi 1,1 yksikön basaalitaso, joka alkaa klo 9.30 ja kestää 2 tuntia päättyen klo 11.30, tätä basaali**profiilia** ei voi toistaa täsmälleen samanlaisena **AAPS**:ssä.  
+Sinun on muutettava tämän 1,1 yksikön basaalitason aikaväliksi joko 9.00–11.00 tai 10.00–12.00. Vaikka DASH-laitteisto itse tukee 30 minuutin jaksoja basaali**profiilissa**, **AAPS** EI tue tätä ominaisuutta.
 
-### 0U/h Profile basal rates are NOT supported in AAPS
+### 0 U/h:n basaalitasoja profiilissa EI tueta AAPS:ssä
 Vaikka DASH tukee nollabasaalia, **AAPS** käyttää automaattisten hoitojen määrittämiseen käyttäjän **profiilin** basaalitason kerrannaisia, joten se ei voi toimia nollabasaalilla.  
 Tilapäisen nollabasaalin voi sen sijaan toteuttaa ”Irrota pumppu” -toiminnolla tai yhdistämällä toiminnot Poista loop käytöstä ja Tilapäinen basaali tai Keskeytä loop ja Tilapäinen basaali.  
 **HUOM:** Pienin DASHin sallima basaalitaso **AAPS**:ssä on 0,05 U/h.
 
-## Selecting Dash in AAPS
+## DASH-järjestelmän valitseminen AAPS:ssä
 
-There are **two** ways to select the Omnipod DASH driver in **AAPS**:
+Omnipod DASH -ajurin voi valita **AAPS**:ssä **kahdella** tavalla:
 
-### Option 1: New installations
+### Vaihtoehto 1: Uudet asennukset
 
 Kun asennat **AAPS**:n ensimmäistä kertaa, **Ohjattu käyttöönotto** opastaa sinut **AAPS**:n tärkeimpien ominaisuuksien ja asennusvaatimusten läpi. Kun pääset **Pumppu**-vaiheeseen, valitse **Omnipod Dash**.
 
@@ -100,41 +100,41 @@ Olemassa olevassa asennuksessa voit valita **Omnipod Dash** -pumpun **Kokoonpano
 1. Avaa päänäkymän vasemmasta yläkulmasta **valikko** (☰) ja valitse **Kokoonpano**.
 2. Napauta **Pumppu** ja valitse **Omnipod Dash** -valintanappi (*"Pumppuintegraatio Omnipod Dash -pumpulle (uusi Bluetooth-malli, jossa on sininen neulansuojus)"*).
 
-3. Once it is selected, the **Omnipod Dash** card shows two buttons:
+3. Kun se on valittu, **Omnipod Dash** -kortissa näkyy kaksi painiketta:
    - **Asetukset** avaa [DASH-asetukset](#omnipod-dash-settings).
    - **Avaa lisäosa** avaa [DASH-pumppunäkymän](#omnipod-dash-tab).
 
    ![Omnipod Dash -lisäosa käytössä kohdassa Kokoonpano > Pumppu](../images/v4/Pumps/dash_enabled.png)
 
-### Verification of Omnipod Driver Selection
+### Omnipod-ajurin valinnan tarkistaminen
 
-Tarkistaaksesi, että **Omnipod Dash** on valittu, avaa **Hallinta** (päänäkymän alareunan navigointi) ja napauta **Pumppu**. The DASH pump screen opens, as shown in the next section.
+Tarkistaaksesi, että **Omnipod Dash** on valittu, avaa **Hallinta** (päänäkymän alareunan navigointi) ja napauta **Pumppu**. DASH-pumppunäkymä avautuu seuraavassa osiossa kuvatulla tavalla.
 
 (omnipod-dash-tab)=
 
-## The DASH pump screen
+## DASH-pumppunäkymä
 
-The DASH pump screen is where you manage your pods: activate and deactivate them, refresh the pod status, silence alerts and look at the pod history. Avaa se valitsemalla **Hallinta** > **Pumppu** tai painamalla **Avaa lisäosa** **Omnipod Dash** -kortissa kohdassa **Kokoonpano** > **Pumppu**.
+DASH-pumppunäkymässä hallitset podejasi: aktivoit ja deaktivoit ne, päivität podin tilan, hiljennät hälytykset ja tarkastelet podin historiatietoja. Avaa se valitsemalla **Hallinta** > **Pumppu** tai painamalla **Avaa lisäosa** **Omnipod Dash** -kortissa kohdassa **Kokoonpano** > **Pumppu**.
 
-This is the screen without an active pod:
+Tältä näkymä näyttää ilman aktiivista podia:
 
-![The DASH pump screen without an active pod](../images/v4/Pumps/dash_pump_screen.png)
+![DASH-pumppunäkymä ilman aktiivista podia](../images/v4/Pumps/dash_pump_screen.png)
 
-And this is the screen with an active pod:
+Ja tältä näkymä näyttää, kun podi on aktiivinen:
 
-![The DASH pump screen with an active pod](../images/DASH_images/DASH_Tab/DASH_Tab_1.png)
+![DASH-pumppunäkymä, kun podi on aktiivinen](../images/DASH_images/DASH_Tab/DASH_Tab_1.png)
 
 Oikean yläkulman **Asetukset**-kuvake (ratas) avaa [DASH-asetukset](#omnipod-dash-settings).
 
 ***HUOM:** Jos pumppunäkymän kentässä näkyy (epävarma), päivitä podin tila painamalla **Päivitä**.*
 
-### Fields
+### Kentät
 
 - **Bluetooth-osoite:** Podin Bluetooth-osoite.
 
-- **Yhteyden laatu:** Kuinka luotettavasti **AAPS** saa yhteyden podiin, muodossa *onnistuneet yhteydet / kaikki yhteysyritykset :: onnistumisprosentti*, esimerkiksi `412/420 :: 98.10 %`. After more than 50 successful connections, the value turns yellow below 90 % and red below 70 %. A low value points to a Bluetooth problem (see [Bluetooth related issues](#omnipod-dash-bluetooth-related-issues)).
+- **Yhteyden laatu:** Kuinka luotettavasti **AAPS** saa yhteyden podiin, muodossa *onnistuneet yhteydet / kaikki yhteysyritykset :: onnistumisprosentti*, esimerkiksi `412/420 :: 98.10 %`. Yli 50 onnistuneen yhteyden jälkeen arvo muuttuu keltaiseksi alle 90 %:ssa ja punaiseksi alle 70 %:ssa. Matala arvo viittaa Bluetooth-ongelmaan (katso [Bluetoothiin liittyvät ongelmat](#omnipod-dash-bluetooth-related-issues)).
 
-- **Annostelun tila:** Podin ilmoittama annostelutila raakamuodossa. This field is shown only in engineering mode builds.
+- **Annostelun tila:** Podin ilmoittama annostelutila raakamuodossa. Tämä kenttä näkyy vain engineering mode -versioissa.
 
 - **Yksilöllinen tunnus:** Yksilöllinen tunnus, jonka **AAPS** antoi podille aktivoinnin aikana.
 
@@ -144,11 +144,11 @@ Oikean yläkulman **Asetukset**-kuvake (ratas) avaa [DASH-asetukset](#omnipod-da
 
 - **Laiteohjelmiston versio:** Podin laiteohjelmiston ja Bluetoothin versiot.
 
-- **Podin aika:** Podin nykyinen kellonaika ja aikavyöhyke. The text turns red when the time zone of the pod is different from the time zone of the phone, and yellow when the pod time is more than 10 minutes off.
+- **Podin aika:** Podin nykyinen kellonaika ja aikavyöhyke. Teksti muuttuu punaiseksi, kun podin aikavyöhyke eroaa puhelimen aikavyöhykkeestä, ja keltaiseksi, kun podin kellonaika poikkeaa yli 10 minuuttia.
 
-- **Podi vanhenee:** Päivämäärä ja kellonaika, jolloin podi vanhenee (72 tuntia aktivoinnin jälkeen). The text turns yellow in the last 4 hours before this time. It never turns red, because the pod keeps delivering insulin after it.
+- **Podi vanhenee:** Päivämäärä ja kellonaika, jolloin podi vanhenee (72 tuntia aktivoinnin jälkeen). Teksti muuttuu keltaiseksi viimeisten 4 tunnin aikana ennen tätä hetkeä. Se ei koskaan muutu punaiseksi, koska podi jatkaa insuliinin annostelua tämän jälkeenkin.
 
-- **Podin ehdoton päättymisaika:** Podin lisäajan loppu (8 tuntia **Podi vanhenee** -hetken jälkeen, jolloin podin enimmäiskäyttöaika on 80 tuntia). Teksti muuttuu keltaiseksi, kun lisäaika alkaa (**Podi vanhenee** -hetkellä), ja punaiseksi viimeisten 4 tunnin aikana ennen lopullista päättymistä. During the grace period it also shows the time left, for example *(17m remaining)*. The pod stops delivering insulin at the hard end and must be changed.
+- **Podin ehdoton päättymisaika:** Podin lisäajan loppu (8 tuntia **Podi vanhenee** -hetken jälkeen, jolloin podin enimmäiskäyttöaika on 80 tuntia). Teksti muuttuu keltaiseksi, kun lisäaika alkaa (**Podi vanhenee** -hetkellä), ja punaiseksi viimeisten 4 tunnin aikana ennen lopullista päättymistä. Lisäajan aikana kentässä näkyy myös jäljellä oleva aika, esimerkiksi *(17 min jäljellä)*. Podi lopettaa insuliinin annostelun lopullisessa päättymishetkessä, ja se on vaihdettava.
 
   ![Podi vanhenee näkyy keltaisena ja Podin ehdoton päättymisaika punaisena, kun ehdottomaan päättymiseen on alle tunti](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
@@ -160,62 +160,62 @@ Oikean yläkulman **Asetukset**-kuvake (ratas) avaa [DASH-asetukset](#omnipod-da
 
   - *Alle minuutti sitten* – 10–60 sekuntia sitten.
 
-  - *XX minutes ago* - more than 1 minute ago (and *X hours and XX minutes ago* after an hour).
+  - *XX minuuttia sitten* – yli 1 minuutti sitten (ja tunnin jälkeen *X tuntia ja XX minuuttia sitten*).
 
-- **Viimeisin bolus:** Viimeisimmän podille lähetetyn boluksen määrä ja kuinka kauan sitten se annettiin. An unconfirmed bolus is marked (uncertain).
+- **Viimeisin bolus:** Viimeisimmän podille lähetetyn boluksen määrä ja kuinka kauan sitten se annettiin. Vahvistamaton bolus on merkitty tekstillä (epävarma).
 
 - **Perusbasaalitaso:** Basaali**profiilisi** nykyiselle kellonajalle ohjelmoitu basaalitaso.
 
-- **Tilapäinen basaalitaso:** Parhaillaan käynnissä oleva tilapäinen basaali (TBR), sen alkamisaika ja kesto. This field is only shown while a TBR is running.
+- **Tilapäinen basaalitaso:** Parhaillaan käynnissä oleva tilapäinen basaali (TBR), sen alkamisaika ja kesto. Tämä kenttä näkyy vain, kun TBR on käynnissä.
 
-- **Säiliö:** Näyttää *Yli 50 U jäljellä*, kun säiliössä on jäljellä yli 50 yksikköä. Below 50 units, the exact amount is shown. The value turns red below 20 units.
+- **Säiliö:** Näyttää *Yli 50 U jäljellä*, kun säiliössä on jäljellä yli 50 yksikköä. Alle 50 yksikön kohdalla näytetään tarkka määrä. Arvo muuttuu punaiseksi alle 20 yksikön kohdalla.
 
-- **Annosteltu yhteensä:** Säiliöstä annosteltu insuliinin kokonaismäärä. This includes the insulin used for priming.
+- **Annosteltu yhteensä:** Säiliöstä annosteltu insuliinin kokonaismäärä. Tämä sisältää esitäyttöön käytetyn insuliinin.
 
 - **Podin aktiiviset hälytykset:** Podissa parhaillaan aktiiviset hälytykset, esimerkiksi *Podi vanhenee pian* tai *Säiliö vähissä*.
 
-- **Virheet:** Podin vika, jos podi on vikaantunut, punaisella muodossa *Podin vika:* ja sen perässä vikakoodi ja nimi, esimerkiksi *Podin vika: 020 ALARM_OCCLUDED*. Aiemmat virheet ja tarkemmat tiedot löydät [Podin historia](#omnipod-dash-view-pod-history) -näkymästä ja lokitiedostoista. See [Pod Failures](#omnipod-dash-pod-failures).
+- **Virheet:** Podin vika, jos podi on vikaantunut, punaisella muodossa *Podin vika:* ja sen perässä vikakoodi ja nimi, esimerkiksi *Podin vika: 020 ALARM_OCCLUDED*. Aiemmat virheet ja tarkemmat tiedot löydät [Podin historia](#omnipod-dash-view-pod-history) -näkymästä ja lokitiedostoista. Katso [Podin viat](#omnipod-dash-pod-failures).
 
 - **PDM-ilmoitus:** Näkyy vain podin vian jälkeen. Se näyttää vian samalla tavalla kuin Omnipod PDM -laite olisi sen näyttänyt: otsikon (esimerkiksi *Tukos havaittu*, *Tyhjä säiliö* tai *Podi vanhentunut*), mitä tapahtui (esimerkiksi *Insuliinin annostelu pysähtyi. Vaihda podi nyt.*) ja *Viite:*-koodin.
 
-### Buttons
+### Painikkeet
 
-The buttons at the bottom of the pump screen change with the state of the pod. Only the buttons that make sense at that moment are shown.
+Pumppunäkymän alareunan painikkeet muuttuvat podin tilan mukaan. Vain sillä hetkellä järkevät painikkeet näytetään.
 
 - **Päivitä:** Kysyy podilta sen nykyisen tilan.
-  - *Use it to update the pod status and to clear fields that show (uncertain).*
-  - *See the [Troubleshooting](#omnipod-dash-troubleshooting) section below for more information.*
+  - *Käytä sitä podin tilan päivittämiseen ja (epävarma)-merkintöjen poistamiseen kentistä.*
+  - *Lisätietoja on alla olevassa [Vianmääritys](#omnipod-dash-troubleshooting)-osiossa.*
 
-- **Hiljennä hälytykset:** Lopettaa podin hälytyspiippaukset (esimerkiksi podin vanhenemisesta tai säiliön vähäisestä insuliinista). Shown only while the pod has an active alert. See [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts).
+- **Hiljennä hälytykset:** Lopettaa podin hälytyspiippaukset (esimerkiksi podin vanhenemisesta tai säiliön vähäisestä insuliinista). Näkyy vain, kun podissa on aktiivinen hälytys. Katso [Podin hälytysten hiljentäminen](#omnipod-dash-silencing-pod-alerts).
 
-- **Jatka annostelua:** Jatkaa insuliinin annostelua keskeytetyssä podissa. Shown only when delivery is suspended. See [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery).
+- **Jatka annostelua:** Jatkaa insuliinin annostelua keskeytetyssä podissa. Näkyy vain, kun annostelu on keskeytetty. Katso [Insuliinin annostelun jatkaminen](#omnipod-dash-resuming-insulin-delivery).
   - ***Keskeytä**-painiketta ei ole. Jos haluat pysäyttää insuliinin annostelun hetkeksi, valitse **Irrota pumppu** päänäkymän [loop-kuvakkeesta](#AapsScreens-loop-status): katso [Pumpun irrottaminen](#pumps-cannulas-disconnecting).*
 
-- **Aseta aika:** Päivittää podin puhelimesi aikavyöhykkeeseen lähettämällä basaali**profiilisi** uudelleen. Shown only when the time zone of the pod differs from the time zone of your phone.
+- **Aseta aika:** Päivittää podin puhelimesi aikavyöhykkeeseen lähettämällä basaali**profiilisi** uudelleen. Näkyy vain, kun podin aikavyöhyke eroaa puhelimesi aikavyöhykkeestä.
 
-- [**Aktivoi podi**](#omnipod-dash-activate-pod): Täyttää ja aktivoi uuden podin. Shown when no pod is active.
+- [**Aktivoi podi**](#omnipod-dash-activate-pod): Täyttää ja aktivoi uuden podin. Näkyy, kun yksikään podi ei ole aktiivinen.
 
-- [**Deaktivoi podi**](#omnipod-dash-deactivate-pod): Deaktivoi aktiivisen podin. Shown as soon as a pod is paired with **AAPS**, also when an activation stopped part-way (for example because the pod failed during activation). **AAPS** asks you to confirm before it deactivates the pod.
+- [**Deaktivoi podi**](#omnipod-dash-deactivate-pod): Deaktivoi aktiivisen podin. Näkyy heti, kun podi on yhdistetty pariksi **AAPS**:n kanssa, myös silloin, kun aktivointi keskeytyi kesken (esimerkiksi koska podi vikaantui aktivoinnin aikana). **AAPS** pyytää sinua vahvistamaan ennen kuin se deaktivoi podin.
 
 - **Soita testiääni:** Saa podin soittamaan yhden testipiippauksen.
 
 - [**Podin historia**](#omnipod-dash-view-pod-history): Näyttää aktiivisen podin toimintahistorian.
 
-- **Hävitä podi:** Poistaa keskeneräisen podin **AAPS**:stä. Shown only when a pod activation stopped part-way. **AAPS** asks you to confirm. Hävittämisen jälkeen **AAPS** ei voi enää olla yhteydessä kyseiseen podiin: irrota se kehostasi.
+- **Hävitä podi:** Poistaa keskeneräisen podin **AAPS**:stä. Näkyy vain, kun podin aktivointi keskeytyi kesken. **AAPS** pyytää sinua vahvistamaan. Hävittämisen jälkeen **AAPS** ei voi enää olla yhteydessä kyseiseen podiin: irrota se kehostasi.
 
 (omnipod-dash-activate-pod)=
 
-## Activate Pod
+## Podin aktivointi
 
-1. Avaa DASH-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Aktivoi podi**. The activation wizard opens.
+1. Avaa DASH-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Aktivoi podi**. Ohjattu aktivointi avautuu.
 
    ![Activate_Pod_2](../images/DASH_images/Activate_Pod/Activate_Pod_2.png)
 
    Jos et ole koskaan aiemmin aktivoinut **profiilia** **AAPS**:ssä, ohjattu toiminto näyttää ensin **Profiili vaaditaan** -vaiheen: valitse profiili, joka otetaan käyttöön aktivoinnissa, ja jatka.
 
-2. Näkyviin tulee **Täytä podi** -vaihe. Fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum amount of 80 units has been filled. Empty the fill syringe completely, even after hearing the two beeps. Do not remove the pod's needle cap yet.
+2. Näkyviin tulee **Täytä podi** -vaihe. Täytä uusi podi insuliinilla, joka riittää 3 päiväksi, **vähintään 80 yksiköllä**. Kuuntele, piippaako podi kahdesti: piippaukset tarkoittavat, että vähimmäismäärä 80 yksikköä on täytetty. Tyhjennä täyttöruisku kokonaan, vaikka olisit jo kuullut kaksi piippausta. Älä vielä poista podin neulansuojusta.
 
-   ***NOTE:** When you calculate the amount of insulin you need for 3 days, remember that priming the pod uses about 3-10 units.*
+   ***HUOM:** Kun lasket 3 päivän insuliinitarvettasi, muista, että podin esitäyttöön kuluu noin 3–10 yksikköä.*
 
    ![Activate_Pod_3](../images/DASH_images/Activate_Pod/Activate_Pod_3.png)
 
@@ -227,27 +227,27 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
 
    ![Valitse insuliini -vaihe](../images/v4/Pumps/dash_wizard_select_insulin.png)
 
-4. **Alusta podi** -vaiheessa **AAPS** yhdistää uuden podin pariksi ja täyttää sen. You hear a click followed by a series of ticking sounds as the pod primes itself. Kun tämä on onnistunut, **Seuraava**-painike tulee näkyviin. Paina **Seuraava**.
+4. **Alusta podi** -vaiheessa **AAPS** yhdistää uuden podin pariksi ja täyttää sen. Kuulet napsahduksen ja sen jälkeen sarjan tikittäviä ääniä, kun podi tekee esitäytön. Kun tämä on onnistunut, **Seuraava**-painike tulee näkyviin. Paina **Seuraava**.
 
    ![Activate_Pod_5](../images/DASH_images/Activate_Pod/Activate_Pod_5.jpg)    ![Activate_Pod_6](../images/DASH_images/Activate_Pod/Activate_Pod_6.jpg)
 
-   ***HUOM**: Jos näkyviin tulee virheilmoitus, kuten _Haku epäonnistui_ tai _'Could not find an available pod for activation'_ (näin voi käydä), älä hätäile. Paina **Yritä uudelleen**. In most cases the activation then continues successfully.*
+   ***HUOM**: Jos näkyviin tulee virheilmoitus, kuten _Haku epäonnistui_ tai _'Could not find an available pod for activation'_ (näin voi käydä), älä hätäile. Paina **Yritä uudelleen**. Useimmiten aktivointi jatkuu sen jälkeen onnistuneesti.*
 
    ![Activate_Pod_3](../images/DASH_images/Activate_pod_error.png)
 
-   Jos podi on vikaantunut (esimerkiksi koska sen aktivointiaika ylittyi), **Yritä uudelleen**-painikkeen sijaan näkyy **Deaktivoi podi**. Use it and start again with a new pod.
+   Jos podi on vikaantunut (esimerkiksi koska sen aktivointiaika ylittyi), **Yritä uudelleen**-painikkeen sijaan näkyy **Deaktivoi podi**. Käytä sitä ja aloita alusta uudella podilla.
 
    Jos painat **Peruuta** ennen kuin aktivointi on valmis, **AAPS** pyytää sinua vahvistamaan, että haluat poistua. Paina **OK** poistuaksesi ohjatusta toiminnosta tai **Peruuta** jäädäksesi.
 
-   ![The Exit confirmation](../images/v4/Pumps/dash_wizard_exit_confirm.png)
+   ![Poistumisen vahvistus](../images/v4/Pumps/dash_wizard_exit_confirm.png)
 
 5. Jos hallitset pumpun pistokohtien kiertoa **AAPS**:ssä (**Hallitse pumpun pistokohtien kiertoa** [Site Rotation](#Aapsscreens-site-rotation) -asetuksissa), näkyviin tulee **Pistokohdan sijainti** -vaihe. Valitse kehokaaviosta kohta, johon aiot kiinnittää podin, ja paina **Seuraava** tai paina **Ohita**.
 
    ![Pistokohdan sijainti -vaihe](../images/v4/Pumps/dash_wizard_site_location.png)
 
-6. Valmistele seuraavaksi pistokohta uutta podia varten. Wash your hands to avoid any risk of infection. Puhdista pistokohta saippualla ja vedellä tai alkoholipyyhkeellä ja anna ihon kuivua kokonaan ilmassa ennen kuin jatkat. If the adhesive irritates your skin, consider using a barrier wipe or barrier spray.
+6. Valmistele seuraavaksi pistokohta uutta podia varten. Pese kätesi infektioriskin välttämiseksi. Puhdista pistokohta saippualla ja vedellä tai alkoholipyyhkeellä ja anna ihon kuivua kokonaan ilmassa ennen kuin jatkat. Jos kiinnitystarra ärsyttää ihoasi, harkitse ihoa suojaavan pyyhkeen tai suihkeen käyttöä.
 
-   Poista **Kiinnitä podi** -vaiheessa podin sininen muovinen neulansuojus. Jos kanyyli tai jokin muu osa työntyy ulos podista tai podi näyttää epätavalliselta, **LOPETA**: paina **Peruuta** ja aloita alusta uudella podilla. If everything looks **OK**, take off the white paper backing from the adhesive and stick the pod to the chosen site on your body.
+   Poista **Kiinnitä podi** -vaiheessa podin sininen muovinen neulansuojus. Jos kanyyli tai jokin muu osa työntyy ulos podista tai podi näyttää epätavalliselta, **LOPETA**: paina **Peruuta** ja aloita alusta uudella podilla. Jos kaikki näyttää olevan **kunnossa**, irrota kiinnitystarran valkoinen suojapaperi ja kiinnitä podi valitsemaasi kohtaan kehossasi.
 
    Kun olet valmis, paina **Seuraava**.
 
@@ -257,9 +257,9 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
 
    ![Activate_Pod_9](../images/DASH_images/Activate_Pod/Activate_Pod_9.jpg)
 
-8. **Aseta kanyyli** -vaiheessa **AAPS** asettaa basaaliaikataulusi ja podi asettaa kanyylin. This can take some time (1-2 minutes maximum). **Be patient!**
+8. **Aseta kanyyli** -vaiheessa **AAPS** asettaa basaaliaikataulusi ja podi asettaa kanyylin. Tämä voi kestää jonkin aikaa (enintään 1–2 minuuttia). **Ole kärsivällinen!**
 
-   ***NOTE:** It is good practice to pinch the skin near the cannula insertion point before the cannula is inserted. This helps the needle go in smoothly and lowers your chance of occlusions (blockages).*
+   ***HUOM:** Hyvä käytäntö on nipistää ihoa kanyylin asetuskohdan läheltä ennen kuin kanyyli asetetaan. Tämä auttaa neulaa menemään sisään tasaisesti ja pienentää tukosten riskiä.*
 
    ![Activate_Pod_10](../images/DASH_images/Activate_Pod/Activate_Pod_10.png)    ![Activate_Pod_11](../images/DASH_images/Activate_Pod/Activate_Pod_11.jpg)
 
@@ -267,49 +267,49 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
 
    ![Activate_Pod_12](../images/DASH_images/Activate_Pod/Activate_Pod_12.jpg)
 
-10. Näkyviin tulee **Podi aktivoitu** -vaihe. Check that the cannula has been inserted correctly, and change the pod if you think it has not.
+10. Näkyviin tulee **Podi aktivoitu** -vaihe. Tarkista, että kanyyli on asettunut oikein, ja vaihda podi, jos epäilet, ettei se ole.
 
     Paina **Valmis**.
 
-    Congratulations! You have now started a new pod session.
+    Onnittelut! Olet nyt aloittanut uuden podin käyttöjakson.
 
     ![Activate_Pod_13](../images/DASH_images/Activate_Pod/Activate_Pod_13.jpg)
 
-11. You are back on the DASH pump screen. It now shows the information of your active pod, including the current basal rate, reservoir level, insulin delivered, pod errors and alerts. **Aktivoi podi** korvautuu painikkeella **Deaktivoi podi**: et voi aktivoida toista podia deaktivoimatta ensin aktiivista podia.
+11. Olet taas DASH-pumppunäkymässä. Siinä näkyvät nyt aktiivisen podisi tiedot, kuten nykyinen basaalitaso, säiliön insuliinimäärä, annosteltu insuliini sekä podin virheet ja hälytykset. **Aktivoi podi** korvautuu painikkeella **Deaktivoi podi**: et voi aktivoida toista podia deaktivoimatta ensin aktiivista podia.
 
-    ***NOTE:** For more details on the information shown, see [The DASH pump screen](#omnipod-dash-tab).*
+    ***HUOM:** Lisätietoja näytetyistä tiedoista on osiossa [DASH-pumppunäkymä](#omnipod-dash-tab).*
 
     ![Activate_Pod_15](../images/DASH_images/Activate_Pod/Activate_Pod_15.jpg)
 
-    ***NOTE:** It is good practice to export your settings AFTER activating the pod. Export your settings after each pod change and once a month. Kopioi viety asetustiedosto pilvitallennukseen (esimerkiksi Google Driveen) tai muualle kuin puhelimeesi siltä varalta, että puhelin katoaa (katso [**Asetusten vienti**](../Maintenance/ExportImportSettings.md)).*
+    ***HUOM:** Hyvä käytäntö on viedä asetukset podin aktivoinnin JÄLKEEN. Vie asetuksesi jokaisen podin vaihdon jälkeen ja kerran kuukaudessa. Kopioi viety asetustiedosto pilvitallennukseen (esimerkiksi Google Driveen) tai muualle kuin puhelimeesi siltä varalta, että puhelin katoaa (katso [**Asetusten vienti**](../Maintenance/ExportImportSettings.md)).*
 
 Jos aiempi aktivointi keskeytyi podin täytön jälkeen, **Aktivoi podi** -painike jatkaa **Kiinnitä podi** -vaiheesta.
 
 (omnipod-dash-deactivate-pod)=
 
-## Deactivate Pod
+## Podin deaktivointi
 
-Under normal circumstances, a pod lasts three days (72 hours), plus a grace period of 8 hours after the pod expiry warning: 80 hours in total.
+Normaalisti podi kestää kolme päivää (72 tuntia) ja lisäksi 8 tunnin lisäajan podin vanhenemisvaroituksen jälkeen: yhteensä 80 tuntia.
 
-To deactivate a pod (either because it expired or because it failed):
+Podin deaktivointi (joko koska se vanheni tai koska se vikaantui):
 
 1. Avaa DASH-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Deaktivoi podi**.
 
    ![Deaktivoi podi -painike DASH-pumppunäkymässä](../images/DASH_images/DASH_Tab/DASH_Tab_1.png)
 
-2. Paina **Deaktivoi podi** -vaiheessa **Seuraava**. Ikkunassa kysytään *Deaktivoitua podia ei voi käyttää uudelleen. Deaktivoidaanko tämä podi nyt?* Paina **OK** aloittaaksesi podin deaktivoinnin tai **Peruuta** säilyttääksesi sen. Deactivation suspends all insulin delivery and cannot be undone.
+2. Paina **Deaktivoi podi** -vaiheessa **Seuraava**. Ikkunassa kysytään *Deaktivoitua podia ei voi käyttää uudelleen. Deaktivoidaanko tämä podi nyt?* Paina **OK** aloittaaksesi podin deaktivoinnin tai **Peruuta** säilyttääksesi sen. Deaktivointi keskeyttää kaiken insuliinin annostelun, eikä sitä voi perua.
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
    ![Vahvistus ennen podin deaktivointia](../images/v4/Pumps/dash_deactivate_confirm.png)
 
-3. **Deaktivoidaan podia** -vaihe näkyy, kun **AAPS** deaktivoi podia. The pod beeps to confirm that deactivation was successful.
+3. **Deaktivoidaan podia** -vaihe näkyy, kun **AAPS** deaktivoi podia. Podi piippaa vahvistukseksi, että deaktivointi onnistui.
 
    ![Deactivate_Pod_4](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_4.jpg)
 
    ```{admonition} Older screenshot
    :class: note
-   The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the wizard shows its progress as a row of dots at the top instead of a progress bar.
+   Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä ohjattu toiminto näyttää edistymisen yläreunassa pisterivinä edistymispalkin sijaan.
    ```
 
    Kun deaktivointi on onnistunut, **Seuraava**-painike tulee näkyviin. Paina **Seuraava**.
@@ -322,7 +322,7 @@ To deactivate a pod (either because it expired or because it failed):
 
    ![Deactivate_Pod_6](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_6.jpg)
 
-5. You are back on the DASH pump screen. Tarkista, että **Podin tila** -kentässä näkyy **Ei aktiivista podia** ja että **Aktivoi podi** -painike näkyy taas.
+5. Olet taas DASH-pumppunäkymässä. Tarkista, että **Podin tila** -kentässä näkyy **Ei aktiivista podia** ja että **Aktivoi podi** -painike näkyy taas.
 
    ![DASH-pumppunäkymä, jossa näkyy Ei aktiivista podia](../images/DASH_images/Enable_Dash/Enable_Dash_4.jpg)
 
@@ -333,34 +333,34 @@ To deactivate a pod (either because it expired or because it failed):
 Hävitä podi vain, jos kaikki yhteysyritykset siihen epäonnistuvat jatkuvasti. Jos **AAPS** saa vielä yhteyden podiin, käytä sen sijaan **Deaktivoi podi** -toimintoa.
 
 - **AAPS** pyytää sinua vahvistamaan ennen kuin se hävittää podin.
-- After that, **AAPS** can no longer communicate with that pod.
-- **Insulin delivery has NOT been suspended**, because the pod was not deactivated properly. **Remove the pod from your body!**
-- **Podi hävitetty** -vaihe vahvistaa, että podin tilatiedot on hävitetty. Paina **Valmis**. You can now activate a new pod.
+- Sen jälkeen **AAPS** ei voi enää olla yhteydessä kyseiseen podiin.
+- **Insuliinin annostelua EI ole keskeytetty**, koska podia ei deaktivoitu asianmukaisesti. **Irrota podi kehostasi!**
+- **Podi hävitetty** -vaihe vahvistaa, että podin tilatiedot on hävitetty. Paina **Valmis**. Voit nyt aktivoida uuden podin.
 
 (omnipod-dash-silencing-pod-alerts)=
 
-## Silencing Pod Alerts
+## Podin hälytysten hiljentäminen
 
-This section explains how to stop the pod beeps when the pod approaches the end of its life. Piippausten alkamisaika riippuu **Hälytykset**-asetuksista (katso [DASH-asetukset](#omnipod-dash-settings)):
+Tässä osiossa kerrotaan, miten lopetat podin piippaukset, kun podin käyttöikä lähestyy loppuaan. Piippausten alkamisaika riippuu **Hälytykset**-asetuksista (katso [DASH-asetukset](#omnipod-dash-settings)):
 
 - **Muistutus tuntia ennen vanhenemista (72 tuntia):** kuinka monta tuntia ennen 72 tunnin vanhenemista podi alkaa piipata.
 - **Hälytys tuntia ennen sammumista (80 tuntia):** kuinka monta tuntia ennen 80 tunnin sammumista podi piippaa uudelleen.
 
-The maximum life of a pod is 80 hours (3 days 8 hours). However, the pod manufacturer recommends not going beyond 72 hours (3 days).
+Podin enimmäiskäyttöaika on 80 tuntia (3 päivää 8 tuntia). Podin valmistaja suosittelee kuitenkin, ettei 72 tuntia (3 päivää) ylitetä.
 
 ***HUOM**: **Hiljennä hälytykset** -painike näkyy DASH-pumppunäkymässä vain, kun podissa on aktiivinen hälytys, esimerkiksi podin vanheneminen tai säiliö lähes tyhjä. Jos **Hiljennä hälytykset** -painike ei näy, mutta kuulet podin piippaavan, paina **Päivitä**.*
 
-1. When the reminder time is reached, the pod beeps to tell you that it will expire soon and that you need to change it. DASH-pumppunäkymän **Podi vanhenee (1)** -kentässä näkyy tarkka aika, jolloin podi vanhenee (72 tuntia aktivoinnin jälkeen). The text turns yellow 4 hours before this time. Sen jälkeen **Podin ehdoton päättymisaika** muuttuu keltaiseksi ja näyttää jäljellä olevan ajan siihen, kun podi lopettaa insuliinin annostelun. **Podin aktiiviset hälytykset (2)** -kentässä näkyy **Podi vanhenee pian**, ja **Hiljennä hälytykset (3)** -painike tulee näkyviin.
+1. Kun muistutusaika koittaa, podi piippaa kertoakseen, että se vanhenee pian ja että se on vaihdettava. DASH-pumppunäkymän **Podi vanhenee (1)** -kentässä näkyy tarkka aika, jolloin podi vanhenee (72 tuntia aktivoinnin jälkeen). Teksti muuttuu keltaiseksi 4 tuntia ennen tätä hetkeä. Sen jälkeen **Podin ehdoton päättymisaika** muuttuu keltaiseksi ja näyttää jäljellä olevan ajan siihen, kun podi lopettaa insuliinin annostelun. **Podin aktiiviset hälytykset (2)** -kentässä näkyy **Podi vanhenee pian**, ja **Hiljennä hälytykset (3)** -painike tulee näkyviin.
 
    ![ACK_alerts_1](../images/DASH_images/ACK_Alerts/ACK_ALERTS_1.png)
 
-2. Paina **Hiljennä hälytykset**. **AAPS** sends the command to the pod to stop the expiry beeps.
+2. Paina **Hiljennä hälytykset**. **AAPS** lähettää podille komennon lopettaa vanhenemispiippaukset.
 
    ![ACK_alerts_2](../images/DASH_images/ACK_Alerts/ACK_ALERTS_2.png)
 
    ```{admonition} Older screenshot
    :class: note
-   The screenshot above is from an earlier **AAPS** version, where this screen was the **DASH** tab. **AAPS** 4:ssä **Hiljennä hälytykset** -painike on DASH-pumppunäkymässä (**Hallinta** > **Pumppu**).
+   Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta, jossa tämä näkymä oli **DASH**-välilehti. **AAPS** 4:ssä **Hiljennä hälytykset** -painike on DASH-pumppunäkymässä (**Hallinta** > **Pumppu**).
    ```
 
 3. Kun hälytykset on vaiennettu, hälytys ei enää näy **Podin aktiiviset hälytykset** -kentässä, **Hiljennä hälytykset** -painike katoaa ja podi lopettaa vanhenemispiippaukset.
@@ -369,24 +369,24 @@ The maximum life of a pod is 80 hours (3 days 8 hours). However, the pod manufac
 
    ```{admonition} Older screenshot
    :class: note
-   The screenshot above is from an earlier **AAPS** version, which showed a confirmation dialog. **AAPS** 4:ssä tarkistat tuloksen DASH-pumppunäkymästä: hälytys on poistunut **Podin aktiiviset hälytykset** -kentästä.
+   Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta, jossa näytettiin vahvistusikkuna. **AAPS** 4:ssä tarkistat tuloksen DASH-pumppunäkymästä: hälytys on poistunut **Podin aktiiviset hälytykset** -kentästä.
    ```
 
    Jos komento epäonnistuu, **AAPS** näyttää varoitusikkunan, joka alkaa tekstillä *Hälytysten hiljentäminen epäonnistui*. Paina **Päivitä** ja yritä uudelleen.
 
-The low reservoir alert works the same way. Kun podissa jäljellä oleva insuliini laskee **Hälytykset**-asetuksissa määritettyyn **Yksiköiden määrä** -määrään, podi piippaa. **Säiliö**-kentässä näkyy jäljellä oleva määrä, **Podin aktiiviset hälytykset** -kentässä näkyy **Säiliö vähissä**, ja **Hiljennä hälytykset** -painike tulee näkyviin. Lopeta piippaukset painamalla **Hiljennä hälytykset** ja suunnittele seuraava podin vaihto.
+Säiliö lähes tyhjä -hälytys toimii samalla tavalla. Kun podissa jäljellä oleva insuliini laskee **Hälytykset**-asetuksissa määritettyyn **Yksiköiden määrä** -määrään, podi piippaa. **Säiliö**-kentässä näkyy jäljellä oleva määrä, **Podin aktiiviset hälytykset** -kentässä näkyy **Säiliö vähissä**, ja **Hiljennä hälytykset** -painike tulee näkyviin. Lopeta piippaukset painamalla **Hiljennä hälytykset** ja suunnittele seuraava podin vaihto.
 
 ![DASH-pumppunäkymä, jossa on Säiliö vähissä -hälytys](../images/v4/Pumps/dash_low_reservoir_alert.png)
 
 (omnipod-dash-view-pod-history)=
 
-## View Pod History
+## Podin historiatietojen tarkastelu
 
-This section explains how to look at the history of your active pod and filter it by type of action. The pod history shows the commands sent to your active pod and their results during its three-day (72 - 80 hours) life.
+Tässä osiossa kerrotaan, miten tarkastelet aktiivisen podisi historiatietoja ja suodatat niitä toiminnon tyypin mukaan. Podin historiatiedoissa näkyvät aktiiviselle podillesi lähetetyt komennot ja niiden tulokset podin kolmen päivän (72–80 tunnin) käyttöiän ajalta.
 
-It is useful to check the boluses, TBRs and basal commands that were sent to the pod. The other categories help with troubleshooting and show the order of events that led up to a failure.
+Niistä on hyödyllistä tarkistaa podille lähetetyt bolukset, TBR:t ja basaalikomennot. Muut luokat auttavat vianmäärityksessä ja näyttävät vikaan johtaneiden tapahtumien järjestyksen.
 
-**NOTE:** **Only the last command can be uncertain**. New commands *are not sent* until the **last 'uncertain' command becomes 'confirmed' or 'denied'**. ”Korjaa” epävarma komento painamalla DASH-pumppunäkymässä **Päivitä**.
+**HUOM:** **Vain viimeisin komento voi olla epävarma**. Uusia komentoja *ei lähetetä*, ennen kuin **viimeisin ”epävarma” komento on ”vahvistettu” tai ”hylätty”**. ”Korjaa” epävarma komento painamalla DASH-pumppunäkymässä **Päivitä**.
 
 1. Avaa DASH-pumppunäkymä ja paina **Podin historia**.
 
@@ -394,83 +394,83 @@ It is useful to check the boluses, TBRs and basal commands that were sent to the
 
    ```{admonition} Older screenshot
    :class: note
-   The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä **Podin historia** on painike suoraan DASH-pumppunäkymässä eikä **Pod Management** -valikossa.
+   Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä **Podin historia** on painike suoraan DASH-pumppunäkymässä eikä **Pod Management** -valikossa.
    ```
 
-2. **Podin historia** -näkymä avautuu, ja **Kaikki**-suodatin on valittuna. It lists every command with its time and result, newest first, grouped by day. Näytä vain yksi komentotyyppi yläreunan suodatinpainikkeilla (esimerkiksi **Bolukset** tai **Basaalit**). Press the back arrow to return to the DASH pump screen.
+2. **Podin historia** -näkymä avautuu, ja **Kaikki**-suodatin on valittuna. Siinä luetellaan jokainen komento aikoineen ja tuloksineen päivittäin ryhmiteltynä, uusin ensin. Näytä vain yksi komentotyyppi yläreunan suodatinpainikkeilla (esimerkiksi **Bolukset** tai **Basaalit**). Palaa DASH-pumppunäkymään painamalla takaisin-nuolta.
 
    ![Podin historian suodatinpainikkeet](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Podin historialuettelo, jossa on TBR:iä, SMB ja basaalikorjaus](../images/v4/Pumps/dash_pod_history_list.png)
 
-   Bolusten kohdalla määrän perässä näkyy bolustyyppi, jos kyseessä ei ole tavallinen bolus, esimerkiksi *0.05 U (SMB)* tai *0.05 U (Basaalikorjaus)*. A basal correction is a very small bolus (one pod pulse, 0.05 U) that the driver sends by itself; you did not request it.
+   Bolusten kohdalla määrän perässä näkyy bolustyyppi, jos kyseessä ei ole tavallinen bolus, esimerkiksi *0.05 U (SMB)* tai *0.05 U (Basaalikorjaus)*. Basaalikorjaus on hyvin pieni bolus (yksi podin pulssi, 0,05 U), jonka ajuri lähettää itsestään; et pyytänyt sitä.
 
    ```{admonition} Why basal corrections happen
    :class: note
-   The pod delivers basal insulin in pulses of 0.05 U, timed by an internal clock. Each time the basal rate changes (for example when the loop sets a new **TBR**), the pod restarts this clock, and the pulse it was counting towards is lost. Because the loop changes the basal rate often, especially overnight, the pod can end up delivering less basal insulin than expected.
+   Podi annostelee basaali-insuliinia 0,05 U:n pulsseina, jotka ajoitetaan sisäisellä kellolla. Aina kun basaalitaso muuttuu (esimerkiksi kun loop asettaa uuden **TBR**:n), podi käynnistää tämän kellon uudelleen, ja pulssi, jota kohti se oli laskemassa, menetetään. Koska loop muuttaa basaalitasoa usein, etenkin yöllä, podi voi lopulta annostella vähemmän basaali-insuliinia kuin odotettiin.
 
-   **AAPS** compares the basal insulin the pod reports as delivered with what it should have delivered. When the shortfall reaches half a pulse or more, the driver delivers one extra pulse as a basal correction, so you still get the basal insulin your profile and the loop asked for. No correction is sent while the pod is suspended, or while a zero **TBR** is running.
+   **AAPS** vertaa podin ilmoittamaa annosteltua basaali-insuliinia siihen, mitä sen olisi pitänyt annostella. Kun vaje on puoli pulssia tai enemmän, ajuri annostelee yhden ylimääräisen pulssin basaalikorjauksena, jotta saat silti profiilisi ja loopin pyytämän basaali-insuliinin. Korjausta ei lähetetä, kun podi on keskeytettynä tai kun nolla-**TBR** on käynnissä.
    ```
 
 (omnipod-dash-settings)=
 
-## Dash Settings
+## DASH-asetukset
 
-There are two ways to open the Dash driver settings:
+Dash-ajurin asetukset voi avata kahdella tavalla:
 
 - Paina [DASH-pumppunäkymän](#omnipod-dash-tab) oikean yläkulman **Asetukset**-kuvaketta (ratas).
 - Avaa päänäkymän vasemmasta yläkulmasta **valikko** (☰) ja valitse **Kokoonpano** > **Pumppu**. Paina **Omnipod Dash** -kortissa **Asetukset**.
 
-Asetukset on ryhmitelty neljään avattavaan osioon: **Vahvistusäänimerkit**, **Hälytykset**, **Ilmoitukset** ja **Lisäasetukset**. Tap a section to open it:
+Asetukset on ryhmitelty neljään avattavaan osioon: **Vahvistusäänimerkit**, **Hälytykset**, **Ilmoitukset** ja **Lisäasetukset**. Avaa osio napauttamalla sitä:
 
-![The Dash settings](../images/v4/Pumps/dash_settings.png)
+![DASH-asetukset](../images/v4/Pumps/dash_settings.png)
 
-Most settings are on/off switches.
+Useimmat asetukset ovat päälle/pois-kytkimiä.
 
 ### Vahvistusäänimerkit
 
 ![Dash_settings_4](../images/DASH_images/Dash_settings/Dash_settings_4.jpg)
 
-Confirmation beeps from the pod for bolus, basal, SMB and TBR delivery and changes.
+Podin vahvistuspiippaukset bolusten, basaalin, SMB:n ja TBR:n annostelusta ja muutoksista.
 
-**Bolusäänimerkit käytössä:** Podi piippaa, kun bolus annostellaan. On by default.
+**Bolusäänimerkit käytössä:** Podi piippaa, kun bolus annostellaan. Oletuksena päällä.
 
-**Basaaliäänimerkit käytössä:** Podi piippaa, kun uusi basaalitaso asetetaan tai kun aktiivinen basaalitaso perutaan tai sitä muutetaan. Off by default.
+**Basaaliäänimerkit käytössä:** Podi piippaa, kun uusi basaalitaso asetetaan tai kun aktiivinen basaalitaso perutaan tai sitä muutetaan. Oletuksena pois.
 
-**SMB-äänimerkit käytössä:** Podi piippaa, kun SMB annostellaan. On by default.
+**SMB-äänimerkit käytössä:** Podi piippaa, kun SMB annostellaan. Oletuksena päällä.
 
-**TBR-äänimerkit käytössä:** Podi piippaa, kun TBR asetetaan tai perutaan. Off by default.
+**TBR-äänimerkit käytössä:** Podi piippaa, kun TBR asetetaan tai perutaan. Oletuksena pois.
 
-### Alerts
+### Hälytykset
 
 ![Dash_settings_5](../images/DASH_images/Dash_settings/Dash_settings_5.jpg)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä nämä asetukset ovat avattavassa **Hälytykset**-osiossa.
+Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä nämä asetukset ovat avattavassa **Hälytykset**-osiossa.
 ```
 
-Pod alerts for pod expiry, shutdown and low reservoir. When you change these settings while a pod is active, **AAPS** sends the new alert settings to the pod.
+Podin hälytykset podin vanhenemisesta, sammumisesta ja säiliön vähäisestä insuliinista. Kun muutat näitä asetuksia podin ollessa aktiivinen, **AAPS** lähettää uudet hälytysasetukset podille.
 
-***NOTE:** An **AAPS** notification is ALWAYS shown for any alert once **AAPS** has communicated with the pod after the alert was triggered. Dismissing the notification does NOT stop the pod alert. Lopeta hälytys avaamalla DASH-pumppunäkymä ja painamalla **Hiljennä hälytykset**.*
+***HUOM:** **AAPS** näyttää AINA ilmoituksen jokaisesta hälytyksestä, kun **AAPS** on ollut yhteydessä podiin hälytyksen laukeamisen jälkeen. Ilmoituksen sulkeminen EI lopeta podin hälytystä. Lopeta hälytys avaamalla DASH-pumppunäkymä ja painamalla **Hiljennä hälytykset**.*
 
-**Vanhenemismuistutus käytössä:** Kun tämä on päällä, podi piippaa, kun muistutusaika koittaa. On by default.
+**Vanhenemismuistutus käytössä:** Kun tämä on päällä, podi piippaa, kun muistutusaika koittaa. Oletuksena päällä.
 
 **Muistutus tuntia ennen vanhenemista (72 tuntia):** Kuinka monta tuntia ennen podin 72 tunnin vanhenemista muistutus alkaa (1–24 tuntia; oletus 4).
 
-**Vanhenemishälytys käytössä:** Kun tämä on päällä, podi piippaa, kun hälytysaika koittaa, ja uudelleen 1 tunti ennen sammumista. On by default.
+**Vanhenemishälytys käytössä:** Kun tämä on päällä, podi piippaa, kun hälytysaika koittaa, ja uudelleen 1 tunti ennen sammumista. Oletuksena päällä.
 
 **Hälytys tuntia ennen sammumista (80 tuntia):** Kuinka monta tuntia ennen podin 80 tunnin sammumista hälytys alkaa (1–8 tuntia; oletus 8).
 
-**Säiliö vähissä -hälytys käytössä:** Podi hälyttää, kun säiliössä jäljellä oleva insuliini laskee **Yksiköiden määrä** -asetuksen arvoon. On by default.
+**Säiliö vähissä -hälytys käytössä:** Podi hälyttää, kun säiliössä jäljellä oleva insuliini laskee **Yksiköiden määrä** -asetuksen arvoon. Oletuksena päällä.
 
 **Yksiköiden määrä:** Yksikkömäärä, jossa säiliö lähes tyhjä -hälytys laukeaa (5–50 yksikköä; oletus 20).
 
-### Notifications
+### Ilmoitukset
 
 ![Dash_settings_6](../images/DASH_images/Dash_settings/Dash_settings_6.jpg)
 
-Choose whether **AAPS** plays a sound with its notifications when it is uncertain whether a TBR, SMB or bolus was delivered, and when delivery is suspended.
+Valitse, soittaako **AAPS** äänen ilmoitustensa yhteydessä, kun on epävarmaa, annosteltiinko TBR, SMB tai bolus, ja kun annostelu on keskeytetty.
 
-***NOTE:** These are phone notifications only; the pod itself does not beep.*
+***HUOM:** Nämä ovat vain puhelimen ilmoituksia; podi itse ei piippaa.*
 
 **Ääni epävarmoille TBR-ilmoituksille käytössä:** Soittaa äänen ilmoituksen yhteydessä, kun **AAPS** ei ole varma, asetettiinko TBR.
 
@@ -486,70 +486,70 @@ Choose whether **AAPS** plays a sound with its notifications when it is uncertai
 
 ![Lisäasetukset-osio](../images/v4/Pumps/dash_settings_advanced.png)
 
-**Bluetooth-sidonta:** Sitoo (bonding) podin puhelimeen Bluetoothin kautta. Try it only if the pod cannot keep a stable connection, for example on Android 15 (see [Omnipod DASH known AAPS constraints/issues](#omnipod-dash-constraints)). When it is on, the phone shows pairing requests that you must accept. Leave it off if the pod connects fine. It has no effect below Android 15. Off by default.
+**Bluetooth-sidonta:** Sitoo (bonding) podin puhelimeen Bluetoothin kautta. Kokeile sitä vain, jos podi ei pysty pitämään vakaata yhteyttä, esimerkiksi Android 15:ssä (katso [Omnipod DASH -järjestelmän tunnetut AAPS-rajoitukset ja -ongelmat](#omnipod-dash-constraints)). Kun se on päällä, puhelin näyttää pariliitospyyntöjä, jotka sinun on hyväksyttävä. Jätä se pois päältä, jos podi saa yhteyden ongelmitta. Sillä ei ole vaikutusta Android 15:tä vanhemmissa versioissa. Oletuksena pois.
 
-## Insulin and cannula age
+## Insuliinin ja kanyylin ikä
 
-The [status row](#screens-sensor-level-battery) on the main screen shows the age of your insulin and cannula. Omnipodissa nämä toimivat hieman eri tavalla kuin letkullisissa pumpuissa: kanyylin rivin nimi on **Patch-pumppu**.
+Päänäkymän [tilarivillä](#screens-sensor-level-battery) näkyy insuliinisi ja kanyylisi ikä. Omnipodissa nämä toimivat hieman eri tavalla kuin letkullisissa pumpuissa: kanyylin rivin nimi on **Patch-pumppu**.
 
-**AAPS** records a cannula change and an insulin change automatically each time you activate a pod. Tämä nollaa **Patch-pumppu**- ja **Insuliini**-iät jokaisen podin vaihdon jälkeen. Sinun ei tarvitse kirjata niitä itse **Esitäyttö/täyttö**-toiminnolla. This is because the pod inserts the cannula directly into the skin where it is attached: Omnipod does not use a tube.
+**AAPS** kirjaa kanyylin vaihdon ja insuliinin vaihdon automaattisesti aina, kun aktivoit podin. Tämä nollaa **Patch-pumppu**- ja **Insuliini**-iät jokaisen podin vaihdon jälkeen. Sinun ei tarvitse kirjata niitä itse **Esitäyttö/täyttö**-toiminnolla. Tämä johtuu siitä, että podi asettaa kanyylin suoraan ihoon kiinnityskohdassaan: Omnipodissa ei ole letkua.
 
 **Pumpun paristo** -ikää ei ilmoiteta: paristo ja insuliinisäiliö ovat sisäänrakennettuja jokaiseen podiin, ja paristo kestää aina pidempään kuin itse podi (enintään 80 tuntia).
 
 ![Laajennettu tilapaneeli Omnipod DASHin kanssa: Patch-pumppu- ja Insuliini-iät, ei Pumpun paristo -riviä](../images/v4/Pumps/dash_status_panel.png)
 
-### Level
+### Taso
 
-**Insulin Level**
+**Insuliinin määrä**
 
-The insulin level shown is the amount reported by the pod. However, the pod only reports the actual reservoir level when it is below 50 units. Siihen asti näytetään *Yli 50 U jäljellä*. The amount reported is not exact: when the pod reports 'empty', in most cases the reservoir still has a few units of insulin left.
+Näytetty insuliinimäärä on podin ilmoittama määrä. Podi ilmoittaa kuitenkin säiliön todellisen insuliinimäärän vasta, kun se on alle 50 yksikköä. Siihen asti näytetään *Yli 50 U jäljellä*. Ilmoitettu määrä ei ole tarkka: kun podi ilmoittaa säiliön olevan ”tyhjä”, säiliössä on useimmiten vielä muutama yksikkö insuliinia jäljellä.
 
-The DASH pump screen shows the level as follows:
+DASH-pumppunäkymä näyttää määrän seuraavasti:
 
-  * **Over 50 U left** - The pod reports more than 50 units in the reservoir.
-  * **Below 50 units** - The exact amount of insulin left in the reservoir, as reported by the pod.
+  * **Yli 50 U jäljellä** – Podi ilmoittaa säiliössä olevan yli 50 yksikköä.
+  * **Alle 50 yksikköä** – Säiliössä jäljellä olevan insuliinin tarkka määrä podin ilmoittamana.
 
-Additional note:
-  * **SMS** - Returns the value, or 50+U when over 50 units, in SMS responses.
-  * **Nightscout** - Uploads a value of 50 when over 50 units to Nightscout (version 14.07 and older). Newer versions report a value of 50+ when over 50 units.
+Lisähuomautus:
+  * **SMS** – Palauttaa SMS-vastauksissa arvon tai yli 50 yksikön kohdalla 50+U.
+  * **Nightscout** – Lähettää Nightscoutiin arvon 50, kun yksiköitä on yli 50 (versio 14.07 ja vanhemmat). Uudemmat versiot ilmoittavat arvon 50+, kun yksiköitä on yli 50.
 
 (omnipod-dash-troubleshooting)=
 
-## Troubleshooting
+## Vianmääritys
 
-This section covers common known issues and solutions for Omnipod DASH use with AAPS. There is also [General Troubleshooting](../GettingHelp/GeneralTroubleshooting.md) section in the documentation that should be reviewed as it covers relevant topics for some Pod issues too.
+Tässä osiossa käsitellään Omnipod DASHin ja AAPS:n yleisiä tunnettuja ongelmia ja niiden ratkaisuja. Dokumentaatiossa on myös osio [Vianmääritys (aloita tästä)](../GettingHelp/GeneralTroubleshooting.md), joka kannattaa lukea, sillä se käsittelee myös joitakin podin ongelmiin liittyviä aiheita.
 
 ---
 
 (omnipod-dash-bluetooth-related-issues)=
 
-## Bluetooth related issues
+## Bluetoothiin liittyvät ongelmat
 
-For known issues with Bluetooth connections, dropouts of pump/pods, or activation and connection issues [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md)
+Bluetooth-yhteyksien tunnetut ongelmat, pumppujen tai podien yhteyskatkokset sekä aktivointi- ja yhteysongelmat: katso [Bluetooth-vianmääritys](../GettingHelp/BluetoothTroubleshooting.md)
 
 ---
 
 (omnipod-dash-delivery-suspended)=
 
-### Delivery suspended
+### Annostelu keskeytetty
 
   - DASH-pumppunäkymässä ei ole **Keskeytä**-painiketta. Jos haluat pysäyttää insuliinin annostelun hetkeksi, paina päänäkymän [loop-kuvaketta](#AapsScreens-loop-status) ja valitse **Irrota pumppu** ja tarvitsemasi kesto. **AAPS** asettaa podiin nolla-**TBR**:n ja pitää **IOB**:n oikeana. Katso [Pumpun irrottaminen](#pumps-cannulas-disconnecting).
-  - **Profiilin vaihto** -toiminnon aikana DASHin täytyy keskeyttää annostelu ennen uuden basaali**profiilin** asettamista. If communication fails between the two commands, then delivery can stay suspended. When this happens:
-     - There will be no insulin delivery, that includes Basal, SMB, Manual bolusing etc.
-     - There might be notification that one of the commands is unconfirmed: this depends on when the failure happened.
-     - **AAPS** will try to set the new basal profile every 15 minutes.
-     - **AAPS** will show a notification informing that the delivery is suspended every 15 minutes, if the delivery is still suspended (resume delivery failed).
+  - **Profiilin vaihto** -toiminnon aikana DASHin täytyy keskeyttää annostelu ennen uuden basaali**profiilin** asettamista. Jos yhteys katkeaa näiden kahden komennon välillä, annostelu voi jäädä keskeytetyksi. Kun näin käy:
+     - Insuliinia ei annostella lainkaan: ei basaalia, SMB:tä, käsin annettuja boluksia jne.
+     - Saatat saada ilmoituksen, että toista komennoista ei ole vahvistettu: tämä riippuu siitä, missä vaiheessa virhe tapahtui.
+     - **AAPS** yrittää asettaa uuden basaaliprofiilin 15 minuutin välein.
+     - Jos annostelu on edelleen keskeytettynä (annostelun jatkaminen epäonnistui), **AAPS** näyttää 15 minuutin välein ilmoituksen, että annostelu on keskeytetty.
      - DASH-pumppunäkymässä näkyy [**Jatka annostelua**](#omnipod-dash-resuming-insulin-delivery) -painike, jos haluat jatkaa annostelua käsin.
-     - If **AAPS** fails to resume delivery on its own (this happens if the pod is unreachable, sound is muted, etc), the pod will start beeping 4 times every minute for 3 minutes, then repeated every 15 minutes if delivery is still suspended for more than 20 minutes.
+     - Jos **AAPS** ei pysty itse jatkamaan annostelua (näin käy, jos podi ei ole tavoitettavissa, ääni on mykistetty jne.), podi alkaa piipata 4 kertaa minuutissa 3 minuutin ajan, ja tämä toistuu 15 minuutin välein, jos annostelu on ollut keskeytettynä yli 20 minuuttia.
   - Jos komentoja ei ole vahvistettu, vahvista tai hylkää ne painamalla DASH-pumppunäkymässä **Päivitä**.
 
-*****NOTE:** When you hear beeps from the pod, do not assume that delivery will continue without checking the phone, delivery might stay suspended, ***so you need to check !******
+*****HUOM:** Kun kuulet podin piippaavan, älä oleta, että annostelu jatkuu, ennen kuin olet tarkistanut puhelimen. Annostelu voi jäädä keskeytetyksi, ***joten sinun on tarkistettava se!******
 
 (omnipod-dash-resuming-insulin-delivery)=
 
-#### Resuming Insulin Delivery
+#### Insuliinin annostelun jatkaminen
 
-When insulin delivery is suspended, you need to tell the pod to resume insulin delivery. When the command has been processed successfully, the pod delivers insulin again using the basal rate for the current time from your active basal **Profile**. The pod again accepts commands for bolus, **TBR** and **SMB**.
+Kun insuliinin annostelu on keskeytetty, sinun on käskettävä podia jatkamaan insuliinin annostelua. Kun komento on käsitelty onnistuneesti, podi annostelee taas insuliinia aktiivisen basaali**profiilisi** nykyisen kellonajan basaalitason mukaan. Podi hyväksyy taas bolus-, **TBR**- ja **SMB**-komennot.
 
 1. Avaa DASH-pumppunäkymä ja tarkista, että **Podin tila** -kentässä näkyy **Keskeytetty**. Paina **Jatka annostelua**, niin podi jatkaa normaalia insuliinin annostelua.
 
@@ -564,104 +564,104 @@ When insulin delivery is suspended, you need to tell the pod to resume insulin d
 ---
 (omnipod-dash-pod-failures)=
 
-### Pod Failures
+### Podin viat
 
-- Pods fail occasionally due to a variety of issues, including hardware issues with the Pod itself.
-- It is best practice not to raise support / replacement cases with Insulet, since AAPS is not an approved method of using the Pods.
-- A list of fault codes can be [**found here**](https://github.com/openaps/openomni/wiki/Fault-event-codes) to help determine the cause.
+- Podit vikaantuvat toisinaan monista eri syistä, myös itse podin laitteistovikojen vuoksi.
+- Hyvä käytäntö on olla tekemättä tuki- tai vaihtopyyntöjä Insuletille, koska AAPS ei ole hyväksytty tapa käyttää podeja.
+- Syyn selvittämistä helpottava luettelo vikakoodeista [**löytyy täältä**](https://github.com/openaps/openomni/wiki/Fault-event-codes).
 
-When a pod fails, it stops delivering insulin and beeps continuously. **AAPS** näyttää päänäkymässä ilmoituksen, jossa on vikakoodi ja nimi sekä *Viite:*-koodi, esimerkiksi *Podin vika: 020 ALARM_OCCLUDED*. Sulje ilmoitus painamalla **Hylkää**. This does not stop the pod beeping.
+Kun podi vikaantuu, se lopettaa insuliinin annostelun ja piippaa jatkuvasti. **AAPS** näyttää päänäkymässä ilmoituksen, jossa on vikakoodi ja nimi sekä *Viite:*-koodi, esimerkiksi *Podin vika: 020 ALARM_OCCLUDED*. Sulje ilmoitus painamalla **Hylkää**. Tämä ei lopeta podin piippausta.
 
-![A pod fault notification](../images/v4/Pumps/dash_pod_fault_notification.png)
+![Podin vikailmoitus](../images/v4/Pumps/dash_pod_fault_notification.png)
 
 DASH-pumppunäkymässä **Podin tila** -kentässä näkyy **ALARM**, **Virheet**-kentässä näkyy podin vika, ja **PDM-ilmoitus** -kenttä selittää sen, esimerkiksi *Tukos havaittu. Insuliinin annostelu pysähtyi. Vaihda podi nyt. Tarkista verensokerisi*.
 
-![The DASH pump screen after a pod fault](../images/v4/Pumps/dash_pump_screen_pod_fault.png)
+![DASH-pumppunäkymä podin vian jälkeen](../images/v4/Pumps/dash_pump_screen_pod_fault.png)
 
-A failed pod cannot be used again. Check your blood glucose, then [deactivate the pod](#omnipod-dash-deactivate-pod) and activate a new one.
+Vikaantunutta podia ei voi käyttää uudelleen. Tarkista verensokerisi, [deaktivoi podi](#omnipod-dash-deactivate-pod) ja aktivoi uusi.
 
 ---
-### Preventing error 49 pod failures
+### Virheen 49 aiheuttamien podivikojen ehkäiseminen
 
-This failure is related to an incorrect pod state for a command or an error during an insulin delivery command. This is when the driver and Pod disagree on the actual state. The Pod (out of a built-in safety measure) then reacts with an unrecoverable error code 49 (0x31) ending up with what is know as a “screamer”: the long irritating beep that can only be stopped by punching a hole at the appropriate location at the back of the Pod. The exact origin of a “49 pod failure” often is hard to trace. It can happen, for example, after application crashes, when running a development version or after a re-installation.
+Tämä vika liittyy podin virheelliseen tilaan komentoa varten tai virheeseen insuliinin annostelukomennon aikana. Tällöin ajuri ja podi ovat eri mieltä todellisesta tilasta. Podi reagoi tähän (sisäänrakennetun turvatoiminnon vuoksi) virhekoodilla 49 (0x31), josta se ei voi palautua. Tuloksena on niin sanottu ”screamer”: pitkä, ärsyttävä piippaus, jonka voi lopettaa vain lävistämällä reiän oikeaan kohtaan podin takapuolella. ”49 pod failure” -vian tarkkaa syytä on usein vaikea jäljittää. Näin voi käydä esimerkiksi sovelluksen kaatumisen jälkeen, kehitysversiota käytettäessä tai uudelleenasennuksen jälkeen.
 
 ---
 
 ### Pumppu ei ole tavoitettavissa -hälytykset
 
-Kun podiin ei saada yhteyttä ennalta määritetyn ajan kuluessa, näytetään ”Pumppu ei ole tavoitettavissa” -hälytys. ”Pumppu ei ole tavoitettavissa” -hälytykset voi määrittää painamalla päänäkymän oikean yläkulman **Asetukset**-kuvaketta (ratas) ja valitsemalla sitten **Paikalliset hälytykset** ➜ **Pumpun yhteyskatkon raja**. Recommended value is alerting after **120** minutes.
+Kun podiin ei saada yhteyttä ennalta määritetyn ajan kuluessa, näytetään ”Pumppu ei ole tavoitettavissa” -hälytys. ”Pumppu ei ole tavoitettavissa” -hälytykset voi määrittää painamalla päänäkymän oikean yläkulman **Asetukset**-kuvaketta (ratas) ja valitsemalla sitten **Paikalliset hälytykset** ➜ **Pumpun yhteyskatkon raja**. Suositeltu arvo on hälytys **120** minuutin jälkeen.
 
 ---
 (omnipod-dash-export-import)=
-### Export and import settings
+### Asetusten vienti ja tuonti
 
-Kun viet **AAPS**:n asetukset, voit palauttaa kaikki asetuksesi ja tehtäväsi esimerkiksi **AAPS**:n uudelleenasennuksen jälkeen tai uudessa puhelimessa. **Export your settings right after each Pod activation** and copy the file to a safe place off your phone (for example Google Drive), so the active Pod can be restored too. See [Creating and restoring back-ups](#ExportImportSettings-Settings-Export).
+Kun viet **AAPS**:n asetukset, voit palauttaa kaikki asetuksesi ja tehtäväsi esimerkiksi **AAPS**:n uudelleenasennuksen jälkeen tai uudessa puhelimessa. **Vie asetuksesi heti jokaisen podin aktivoinnin jälkeen** ja kopioi tiedosto turvalliseen paikkaan puhelimesi ulkopuolelle (esimerkiksi Google Driveen), jotta myös aktiivinen podi voidaan palauttaa. Katso [Varmuuskopioiden luominen ja palauttaminen](#ExportImportSettings-Settings-Export).
 
 ```{admonition} Importing settings can end your active Pod
 :class: warning
-Puhelimessa, joka jo ohjaa podia, jätä **Korvaa myös pumpun asetukset** valitsematta: podin käyttöjakso säilyy, ja vain muut asetukset tuodaan. Tick it only on a new phone, with a file exported during the Pod you are wearing now. See [Tubeless pumps](#ExportImportSettings-tubeless-pumps).
+Puhelimessa, joka jo ohjaa podia, jätä **Korvaa myös pumpun asetukset** valitsematta: podin käyttöjakso säilyy, ja vain muut asetukset tuodaan. Valitse se vain uudessa puhelimessa ja vain tiedostolla, joka on viety parhaillaan käyttämäsi podin aikana. Katso [Letkuttomat pumput](#ExportImportSettings-tubeless-pumps).
 ```
 
-If the imported settings contain a Pod that is no longer active, see the next section.
+Jos tuodut asetukset sisältävät podin, joka ei ole enää aktiivinen, katso seuraava osio.
 
 ---
-### Importing settings that contain Pod state from an inactive Pod
+### Passiivisen podin tilatietoja sisältävien asetusten tuominen
 
-When importing settings containing data for a Pod that is no longer active, AAPS will try to connect with it, which will obviously fail. You cannot activate a new Pod in this situation.
+Kun tuot asetuksia, jotka sisältävät tietoja podista, joka ei ole enää aktiivinen, AAPS yrittää yhdistää siihen, mikä luonnollisesti epäonnistuu. Tässä tilanteessa et voi aktivoida uutta podia.
 
-To remove the old pod session:
-1. Paina DASH-pumppunäkymässä **Deaktivoi podi**. The deactivation will most likely fail.
+Vanhan podin käyttöjakson poistaminen:
+1. Paina DASH-pumppunäkymässä **Deaktivoi podi**. Deaktivointi epäonnistuu todennäköisesti.
 2. Kun se epäonnistuu, paina **Hävitä podi** ja vahvista (katso [Podin hävittäminen](#omnipod-dash-discard-pod)).
-3. Once the old pod is removed, you can activate a new pod.
+3. Kun vanha podi on poistettu, voit aktivoida uuden podin.
 
 ### Generic error: java.lang.IllegalStateException: Trying to set a Bluetooth Address to ***, but it is already set to ***.
 
-If you receive this error when attempting to Initialize a new pod **AAPS** fails as it still has settings for an old pod stored in configuration.
+Jos saat tämän virheen yrittäessäsi ottaa uutta podia käyttöön, **AAPS** epäonnistuu, koska sen kokoonpanoon on yhä tallennettu vanhan podin asetukset.
 
 ![omnipod_address_in_use](../images/DASH_images/Errors/omnipod_address_in_use.png)
 
-This can happen if you restore from a backup, or a pod deactivation fails.
+Näin voi käydä, jos palautat tiedot varmuuskopiosta tai podin deaktivointi epäonnistuu.
 
 Ratkaise tilanne painamalla **Peruuta** ja poistumalla aktivoinnista. Paina DASH-pumppunäkymässä **Hävitä podi**, jos se näkyy. Muussa tapauksessa paina **Deaktivoi podi**, ja kun deaktivointi epäonnistuu, paina **Hävitä podi** (katso [Podin hävittäminen](#omnipod-dash-discard-pod)).
 
-You should now be able to Activate a new pod.
+Nyt sinun pitäisi pystyä aktivoimaan uusi podi.
 
 ---
-### Reinstalling AAPS
+### AAPS:n uudelleenasennus
 
-Kun poistat **AAPS**:n asennuksen, menetät kaikki asetuksesi, tehtäväsi ja nykyisen podin käyttöjakson. **To restore them make sure you have a recent exported settings file available!**
+Kun poistat **AAPS**:n asennuksen, menetät kaikki asetuksesi, tehtäväsi ja nykyisen podin käyttöjakson. **Jotta voit palauttaa ne, varmista, että sinulla on tuore asetusten vientitiedosto!**
 
-When on an active Pod, use an export made during the current Pod session (see [Export and import settings](#omnipod-dash-export-import)).
+Kun podi on aktiivinen, käytä nykyisen podin käyttöjakson aikana tehtyä vientiä (katso [Asetusten vienti ja tuonti](#omnipod-dash-export-import)).
 
-1. Export your settings and store a copy in a safe place (e.g Google Drive).
-2. Uninstall **AAPS** and restart your phone.
-3. Install the new version of **AAPS**.
-4. Import your settings.
-5. Verify all preferences (optionally import settings again).
-6. Activate a new pod.
-7. When done: Export current settings.
-
----
-### Updating AAPS to a newer version
-
-In most cases there is no need to uninstall. You can do an “in-place” install by starting the installation for the new version. This is also possible when on an active Pod session.
-
-1. Export your settings.
-2. Install the new **AAPS** version.
-3. Verify the installation was successful
-4. RESUME the Pod or activate a new pod.
-5. When done: Export current settings.
+1. Vie asetuksesi ja tallenna kopio turvalliseen paikkaan (esim. Google Driveen).
+2. Poista **AAPS**:n asennus ja käynnistä puhelin uudelleen.
+3. Asenna **AAPS**:n uusi versio.
+4. Tuo asetuksesi.
+5. Tarkista kaikki asetukset (voit myös tuoda asetukset uudelleen).
+6. Aktivoi uusi podi.
+7. Kun olet valmis: vie nykyiset asetukset.
 
 ---
-### Omnipod driver alerts
+### AAPS:n päivittäminen uudempaan versioon
+
+Useimmiten asennusta ei tarvitse poistaa. Voit tehdä ”päälle”-asennuksen (in-place) käynnistämällä uuden version asennuksen. Tämä onnistuu myös podin käyttöjakson ollessa käynnissä.
+
+1. Vie asetuksesi.
+2. Asenna **AAPS**:n uusi versio.
+3. Varmista, että asennus onnistui
+4. Jatka podin annostelua tai aktivoi uusi podi.
+5. Kun olet valmis: vie nykyiset asetukset.
+
+---
+### Omnipod-ajurin hälytykset
 
 Omnipod Dash -ajuri näyttää **päänäkymässä** erilaisia omia hälytyksiään. Useimmat niistä ovat tiedotteita, jotka voi sulkea, mutta osa vaatii käyttäjältä toimenpiteitä hälytyksen syyn ratkaisemiseksi.
 
-A summary of the main alerts that you may encounter is listed below:
+Alla on yhteenveto tärkeimmistä hälytyksistä, joita saatat kohdata:
 
-- *Podin vika: XXX NAME* ja sen perässä *Viite: ...*: podi on vikaantunut ja lopettanut insuliinin annostelun. Change the pod. See [Pod Failures](#omnipod-dash-pod-failures).
-- *Ei aktiivista podia*: podin käyttöjaksoa ei löytynyt. This notification keeps coming back until you activate a new pod. Once a pod is activated, it disappears automatically.
-- *Insuliinin annostelu keskeytetty*: podi on keskeyttänyt insuliinin annostelun. See [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery).
+- *Podin vika: XXX NAME* ja sen perässä *Viite: ...*: podi on vikaantunut ja lopettanut insuliinin annostelun. Vaihda podi. Katso [Podin viat](#omnipod-dash-pod-failures).
+- *Ei aktiivista podia*: podin käyttöjaksoa ei löytynyt. Tämä ilmoitus palaa jatkuvasti, kunnes aktivoit uuden podin. Kun podi on aktivoitu, ilmoitus katoaa automaattisesti.
+- *Insuliinin annostelu keskeytetty*: podi on keskeyttänyt insuliinin annostelun. Katso [Insuliinin annostelun jatkaminen](#omnipod-dash-resuming-insulin-delivery).
 - *Basaaliprofiilin asettaminen on ehkä epäonnistunut. Annostelu voi olla keskeytetty! Päivitä podin tila käsin pumppunäkymässä ja jatka annostelua tarvittaessa.* Basaali**profiilin** asettaminen podiin on ehkä epäonnistunut. Paina DASH-pumppunäkymässä **Päivitä** ja paina **Jatka annostelua**, jos se näkyy.
 - *SMB:n (X U) onnistumista ei voitu varmistaa. Päivitä podin tila, jotta komento vahvistetaan tai hylätään.* **AAPS** ei pystynyt vahvistamaan, että **SMB** annosteltiin. Paina DASH-pumppunäkymässä **Päivitä** ja tarkista **Viimeisin bolus** -kenttä.
 - *Boluksen annostelun tila on epävarma. Päivitä podin tila, niin näet, onnistuiko bolus.* Sama koskee tavallista bolusta: paina DASH-pumppunäkymässä **Päivitä**.
@@ -669,24 +669,24 @@ A summary of the main alerts that you may encounter is listed below:
 
 (omnipod-dash-where-to-get-help-for-dash)=
 
-## Where to get help
+## Mistä saat apua
 
-All of the development work for the DASH is done by the community on a **volunteer** basis; please keep this in mind and use the following guidelines before requesting assistance:
+Kaikki DASHin kehitystyö tehdään yhteisössä **vapaaehtoisvoimin**; muista tämä ja noudata seuraavia ohjeita ennen kuin pyydät apua:
 
--  **Level 0:** Read the relevant section of this documentation to ensure you understand how the functionality with which you are experiencing difficulty is supposed to work.
--  **Level 1:** If you are still encountering problems that you are not able to resolve by using this document, then please go to the *#AAPS* channel on **Discord** by using [this invite link](https://discord.gg/4fQUWHZ4Mw). There are also numerous Facebook and other groups you can ask in too (see [**Getting Help**](../GettingHelp/WhereCanIGetHelp.md))
--  **Level 2:** Search existing issues to see if your issue has already been reported at [Issues](https://github.com/nightscout/AndroidAPS/issues). If it exists, please confirm/comment/add information on your problem. If not, please create a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach [your log files](../GettingHelp/AccessingLogFiles.md).
--  **Be patient - most of the members of our community consist of good-natured volunteers, and solving issues often requires time and patience from both users and developers.**
+-  **Taso 0:** Lue tämän dokumentaation asiaa koskeva osio, jotta ymmärrät, miten ongelmia aiheuttavan toiminnon pitäisi toimia.
+-  **Taso 1:** Jos sinulla on edelleen ongelmia, joita et pysty ratkaisemaan tämän dokumentin avulla, siirry **Discordin** kanavalle *#AAPS* [tämän kutsulinkin](https://discord.gg/4fQUWHZ4Mw) kautta. Voit kysyä myös monissa Facebook- ja muissa ryhmissä (katso [**Mistä saan apua AAPS:n kanssa**](../GettingHelp/WhereCanIGetHelp.md))
+-  **Taso 2:** Etsi olemassa olevista ilmoituksista, onko ongelmasi jo raportoitu sivulla [Issues](https://github.com/nightscout/AndroidAPS/issues). Jos on, vahvista ongelma, kommentoi sitä tai lisää siihen tietoja. Jos ei, luo [uusi issue](https://github.com/nightscout/AndroidAPS/issues) ja liitä mukaan [lokitiedostosi](../GettingHelp/AccessingLogFiles.md).
+-  **Ole kärsivällinen – useimmat yhteisömme jäsenet ovat hyväntahtoisia vapaaehtoisia, ja ongelmien ratkaiseminen vaatii usein aikaa ja kärsivällisyyttä sekä käyttäjiltä että kehittäjiltä.**
 
-When requesting help come prepared with the following information to help those in the community with your specific questions and problems:
-- Android phone make and model
-- Android OS version (e.g 15 or 16)
-  - Did you recently upgrade your Android OS version?
-- The version of **AAPS** you are running
-- Plain english description of the problem you are facing considering some of the following things
-   - Was it working before now?
-   - When did it work or not work?
-   - Did you make any changes to configuration or profile settings?
-   - Did you pair a new Bluetooth device?
-   - Did you upgrade or install a new app?
-   - How long was it working before it stopped working?
+Kun pyydät apua, valmistaudu antamaan seuraavat tiedot, jotta yhteisö voi auttaa juuri sinun kysymyksissäsi ja ongelmissasi:
+- Android-puhelimen merkki ja malli
+- Android-käyttöjärjestelmän versio (esim. 15 tai 16)
+  - Oletko päivittänyt Android-käyttöjärjestelmän version äskettäin?
+- **AAPS**:n versio, jota käytät
+- Selkeä kuvaus kohtaamastasi ongelmasta, jossa otat huomioon esimerkiksi seuraavat asiat
+   - Toimiko se aiemmin?
+   - Milloin se toimi ja milloin ei?
+   - Teitkö muutoksia kokoonpanoon tai profiilin asetuksiin?
+   - Yhdistitkö pariksi uuden Bluetooth-laitteen?
+   - Päivititkö tai asensitko uuden sovelluksen?
+   - Kuinka kauan se toimi ennen kuin se lakkasi toimimasta?

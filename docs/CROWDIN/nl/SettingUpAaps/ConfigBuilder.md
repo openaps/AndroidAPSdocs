@@ -315,7 +315,7 @@ Als je een andere pomp selecteert, vraagt **AAPS** je om de wijziging te bevesti
 - [Carelevo](../CompatiblePumps/CareLevo.md)
 - [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)
 - Virtuele Pomp: open loop - alleen voorstellen van **AAPS**
-  - als je je eerste stappen zet met **AAPS**, tijdens de eerste [doelen](../SettingUpAaps/CompletingTheObjectives.md)
+  - als je je eerste stappen zet met **AAPS**, tijdens de eerste [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md)
   - voor een pomp die nog geen driver heeft
 
 (config-builder-wrong-pump-data)=
@@ -335,7 +335,7 @@ Om de nieuwe pomp te gebruiken, wijzig je de pompdriver: selecteer **Virtuele Po
 
 Selecteer het type gevoeligheidsdetectie. Lees [hier verder](../DailyLifeWithAaps/SensitivityDetectionAndCob.md) voor meer details over de verschillende varianten. Dit analyseert je eerdere gegevens doorlopend en past de instellingen aan als het merkt dat je gevoeliger (of juist resistenter) reageert op insuline dan normaal. Meer details over hoe de gevoeligheidsratio zelf wordt berekend, vind je in [Belangrijkste functies van AAPS > Autosens](#Open-APS-features-autosens).
 
-Je kunt je gevoeligheid op het hoofdscherm bekijken in een [extra grafiek](#AapsScreens-section-g-additional-graphs): selecteer SENS% en kijk naar de witte lijn. Let op: je moet in [Doel 8](#objectives-objective8) zijn voordat gevoeligheidsdetectie/[Autosens](#Open-APS-features-autosens) de hoeveelheid toegediende insuline automatisch mag aanpassen. Voordat je dat doel bereikt, wordt het Autosens-percentage / de lijn in je grafiek alleen ter informatie getoond.
+Je kunt je gevoeligheid op het hoofdscherm bekijken in een [extra grafiek](#AapsScreens-section-g-additional-graphs): selecteer SENS% en kijk naar de witte lijn. Let op: je moet in [Leerdoel 8](#objectives-objective8) zijn voordat gevoeligheidsdetectie/[Autosens](#Open-APS-features-autosens) de hoeveelheid toegediende insuline automatisch mag aanpassen. Voordat je dat leerdoel bereikt, wordt het Autosens-percentage / de lijn in je grafiek alleen ter informatie getoond.
 
 ### Opname instellingen
 Als je Oref1 met **SMB** gebruikt, moet je **min_5m_carbimpact** op 8 zetten. Deze waarde wordt alleen gebruikt bij gaten in de **CGM**-metingen, of als lichamelijke activiteit alle bloedglucosestijging "opgebruikt" die **AAPS** anders zou gebruiken om COB te laten afnemen. Op momenten waarop de [koolhydraatopname](../DailyLifeWithAaps/CobCalculation.md) niet dynamisch kan worden berekend uit de reactie van je bloed, gebruikt het een standaard afname voor je koolhydraten. Het is in feite een vangnet.
@@ -352,9 +352,9 @@ Selecteer het gewenste APS-algoritme voor aanpassingen van de therapie. Met **Pl
 - [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb)
   - Super Micro Bolus: nieuwste algoritme, aanbevolen voor alle gebruikers.
   - Anders dan AMA gebruikt SMB geen tijdelijke basaalstanden om de glucose te regelen, maar vooral kleine **Super Micro Bolussen**.
-  - Let op: we raden aan om dit algoritme vanaf het begin te gebruiken, ook al krijg je pas echt SMB's toegediend vanaf [Doel 9](#objectives-objective9).
+  - Let op: we raden aan om dit algoritme vanaf het begin te gebruiken, ook al krijg je pas echt SMB's toegediend vanaf [Leerdoel 9](#objectives-objective9).
 - [Auto ISF](#Open-APS-features-auto-isf)
-  - Experimenteel algoritme voor gevorderde gebruikers. Het staat pas in de lijst als de doelen zijn voltooid.
+  - Experimenteel algoritme voor gevorderde gebruikers. Het staat pas in de lijst als de leerdoelen zijn voltooid.
 
 Als je van het AMA- naar het SMB-algoritme overstapt, moet je _min_5m_carbimpact_ met de hand op **8** zetten (standaardwaarde voor SMB) in [Instellingen → Opname instellingen](#Preferences-min_5m_carbimpact).
 
@@ -368,11 +368,11 @@ Deze module kan niet worden uitgeschakeld, omdat ze een kernonderdeel van **AAPS
 
 ![Configuratie > Beperkingen](../images/v4/Configuration/configuration_constraints.png)
 
-### Doelen
+### Leerdoelen
 
-**AAPS** heeft een leerprogramma (een reeks doelen) dat je stap voor stap moet doorlopen. Dit leidt je veilig door het opzetten van een gesloten loop.
+**AAPS** heeft een leerprogramma (een reeks leerdoelen) dat je stap voor stap moet doorlopen. Dit leidt je veilig door het opzetten van een gesloten loop.
 
-Zie de pagina [Doelen](../SettingUpAaps/CompletingTheObjectives.md) voor meer informatie.
+Zie de pagina [Leerdoelen](../SettingUpAaps/CompletingTheObjectives.md) voor meer informatie.
 
 ## Communicatie
 
@@ -440,7 +440,7 @@ Het tabblad Acties van **AAPS** 3.x bestaat niet meer. De knoppen ervan staan nu
 
 ### Automatisering
 
-Met **Beheren → Automatisering** beheer je je [automatiseringen](../DailyLifeWithAaps/Automations.md), vanaf [Doel 10](#objectives-objective10).
+Met **Beheren → Automatisering** beheer je je [automatiseringen](../DailyLifeWithAaps/Automations.md), vanaf [Leerdoel 10](#objectives-objective10).
 
 (Config-Builder-sms-communicator)=
 ### SMS Commando's

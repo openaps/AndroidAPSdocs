@@ -31,7 +31,7 @@ I **AAPS** v4 finder du indstillingerne på skærmen **Indstillinger**. Der er t
 - Som standard følger **AAPS** telefonens sprog (anbefales).
 
 - Hvis du vil have **AAPS** på et andet sprog end telefonen, så vælg det her. På Android 13 og nyere registrerer **AAPS** det som sit eget appsprog i Android, så alle dens skærme, hovedskærmen, widgets og den måde, tal skrives på, følger det.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Indstillingen hedder altid **Language** (sprog), og hvert sprog står med sit eget navn (f.eks. *Deutsch*, *Français* eller *Polski*). Så kan du finde dit sprog igen, også når **AAPS** er sat til et sprog, du ikke kan læse.
 
 - Når du skifter sprog, skifter teksterne i **AAPS** straks til det nye sprog. Hvis nogle tekster stadig vises på det gamle sprog, så genstart **AAPS**.
 - På Android 12 vises denne indstilling ikke: **AAPS** bruger altid telefonens sprog.
@@ -87,9 +87,9 @@ Vælg mellem det lyse tema, det mørke tema eller at følge telefonens systemind
 
 ![Indstillinger > Beskyttelse](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Uanset hvilken beskyttelse du vælger (egen adgangskode, PIN eller biometri), accepterer prompten også din **hovedadgangskode**. Hvis du glemmer en egen adgangskode eller PIN, så indtast hovedadgangskoden i stedet.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+En egen adgangskode eller PIN, som du aldrig har indtastet, tæller som ingen beskyttelse: **AAPS** beder ikke om den.
 
 (Preferences-master-password)=
 ### Hovedadgangskode
@@ -115,9 +115,9 @@ Hvis du har glemt din hovedadgangskode, så se [Hvordan nulstiller jeg hovedadga
 
 ### Beskyttelse af appen
 
-Hvis appen er beskyttet, skal du indtaste adgangskoden eller bruge telefonens biometriske godkendelse for at åbne **AAPS**, og igen når du vender tilbage til den efter [timeout for beskyttelse](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Hvis appen er beskyttet, skal du indtaste adgangskoden eller bruge telefonens biometriske godkendelse for at åbne **AAPS**, og igen når du vender tilbage til den efter [timeout for beskyttelse](#Preferences-password-and-pin-retention). Indtil du gør det, forbliver skærmen dækket: dit BS, din IOB og graferne kan ikke læses bag prompten.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Hvis du annullerer prompten, eller godkendelsen mislykkes, viser **AAPS** *Godkendelse mislykkedes* og lukker sin skærm. Den kører stadig i baggrunden, hvis den tidligere blev åbnet uden problemer.
 
 ### Bolusbeskyttelse
 

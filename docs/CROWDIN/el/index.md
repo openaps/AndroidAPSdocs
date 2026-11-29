@@ -70,12 +70,12 @@
 ## Ευρετήριο της τεκμηρίωσης του AAPS
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Χρήση αυτής της τεκμηρίωσης
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Αλλαγή γλώσσας και έκδοσης <./NavigateDoc/ChangeLanguageVersion.md>
+Αναζήτηση στην τεκμηρίωση <./NavigateDoc/SearchDoc.md>
+Ενημερώσεις και αλλαγές της τεκμηρίωσης <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
 :caption: 1) Ξεκινώντας
@@ -107,14 +107,14 @@ Documentation updates <./Maintenance/DocumentationUpdate.md>
 - Tidepool <./SettingUpAaps/Tidepool.md>
 ```
 ```{toctree}
-:caption: 4) Configure AAPS
+:caption: 4) Διαμόρφωση του AAPS
 
-Setup Wizard <./SettingUpAaps/SetupWizard.md>
-Your AAPS Profile <./SettingUpAaps/YourAapsProfile.md>
-Change AAPS configuration <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Configuration (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Settings <./SettingUpAaps/Preferences.md>
-Completing the objectives <./SettingUpAaps/CompletingTheObjectives.md>
+Οδηγός εγκατάστασης του AAPS <./SettingUpAaps/SetupWizard.md>
+Το προφίλ σας στο AAPS <./SettingUpAaps/YourAapsProfile.md>
+Αλλαγές στη διαμόρφωση του AAPS <./SettingUpAaps/ChangeAapsConfiguration.md>
+- Διαμόρφωση (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
+- Ρυθμίσεις <./SettingUpAaps/Preferences.md>
+Βήματα <./SettingUpAaps/CompletingTheObjectives.md>
 ```
 
 ```{toctree}
@@ -166,15 +166,15 @@ Android Auto <./RemoteFeatures/AndroidAuto.md>
 ```
 
 ```{toctree}
-:caption: 8) Maintenance of AAPS
+:caption: 8) Συντήρηση του AAPS
 
-Export/Import Settings <./Maintenance/ExportImportSettings.md>
-AAPS Release Notes <./Maintenance/ReleaseNotes.md>
-What changed in AAPS v4 <./Maintenance/V4Changes.md>
-Updating to a new version of AAPS <./Maintenance/UpdateToNewVersion.md>
-- Browser Update (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
-- Android Studio Update <./Maintenance/UpdateComputerBuild.md>
-End of life <./Maintenance/EndOfLife.md>
+Δημιουργία και επαναφορά αντιγράφων ασφαλείας <./Maintenance/ExportImportSettings.md>
+Σημειώσεις έκδοσης <./Maintenance/ReleaseNotes.md>
+Τι άλλαξε στο AAPS v4 <./Maintenance/V4Changes.md>
+Ενημέρωση σε νέα έκδοση ή κλάδο <./Maintenance/UpdateToNewVersion.md>
+- Ενημέρωση μέσω browser (fork) <./Maintenance/UpdateBrowserBuild.md>
+- Ενημέρωση με το Android Studio <./Maintenance/UpdateComputerBuild.md>
+Τέλος υποστήριξης <./Maintenance/EndOfLife.md>
 
 ```
 

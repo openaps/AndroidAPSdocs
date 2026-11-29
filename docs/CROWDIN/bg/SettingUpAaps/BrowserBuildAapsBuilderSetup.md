@@ -57,9 +57,9 @@ Your repository:<code class="aapsb-repoUrl"></code>
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Актуализиране на вашето копие (съществуващо хранилище на AAPS Builder)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Вашият секрет `KEYSTORE_SET` остава както е.
+Стъпките за компилиране се актуализират вместо вас: при всяка компилация вашето хранилище изпълнява версията, издадена от разработчиците на AAPS в nightscout/aaps-builder, и нищо във вашето хранилище не се променя. Заменяте файла с работния процес само когато [Актуализации и промени в документацията](../Maintenance/DocumentationUpdate.md) обяви това (например за нов вариант на компилацията), или веднъж, ако хранилището ви е създадено с по-ранна версия на тази страница или от стария шаблон (template). Вашият секрет `KEYSTORE_SET` остава както е.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 

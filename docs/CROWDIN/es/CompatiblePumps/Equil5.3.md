@@ -10,8 +10,8 @@ Estas instrucciones sirven para configurar la bomba de insulina Equil.
 ## Funciones de la bomba con AAPS
 
 * Bomba parche sin tubo que se comunica con **AAPS** mediante el Bluetooth propio del teléfono, sin un dispositivo de comunicación adicional.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** trata la Equil como una bomba parche con un reservorio de 200 U: la pantalla principal muestra los indicadores de estado de bomba parche. El llenado del reservorio, el cebado y el cambio de batería se hacen en los asistentes de la bomba, por eso no se ofrece **Cambio de batería de la bomba**.
+* Se ofrece **Cebar/Llenar**, en el panel **Administrar**, en Lanzamiento rápido y en el panel de estado ampliado de la pantalla principal. Úsalo solo mientras la bomba está **fuera de su placa base**, para que la insulina salga al aire: como todo cebado, no se cuenta en la IOB, así que un cebado con la bomba puesta te administra insulina que el lazo no conoce.
 * Mientras la bomba está suspendida o parada, **AAPS** registra una basal temporal de 0 U/h, así que no se cuenta insulina basal en la IOB.
 * Los cambios de horario de verano (DST) y de zona horaria se deben hacer a mano.
 
@@ -43,7 +43,7 @@ Abre los ajustes de Equil con **Ajustes** en la tarjeta **Equil**, o con el icon
 ![Ajustes del driver de Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Alarma de batería baja**: te avisa cuando la batería de la bomba está baja.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Alarma de reservorio bajo**: te avisa cuando queda poca insulina en el reservorio.
 * **Tono de alerta**: cómo te avisa la bomba: **Silenciar**, **Sólo vibrar**, **Sólo sonido** o **Vibración y sonido**.
 * **Velocidad del bolo**: la velocidad a la que se da un bolo: **1,5 U/min (estándar)**, **3 U/min**, **6 U/min** o **12 U/min**. Un bolo más rápido puede dar más alarmas de oclusión.
 

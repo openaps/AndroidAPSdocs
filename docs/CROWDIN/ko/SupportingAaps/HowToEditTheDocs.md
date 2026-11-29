@@ -403,7 +403,7 @@ AAPS 빌드, 구성, 일부 문제 해결 부분에는 “방법 안내(How-to-g
 
 - 옵션/대안/…은 다루지 않습니다. 모호함이 없어야 합니다
 
-- 단계 연결: 한 단계를 끝낼 때는 다음 단계로 논리적으로 이어지는 문장으로 마무리합니다. Example: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- 단계 연결: 한 단계를 끝낼 때는 다음 단계로 논리적으로 이어지는 문장으로 마무리합니다. 예: *이제 Let’s Encrypt 클라이언트를 설치했지만, 인증서를 받기 전에 필요한 모든 포트가 열려 있는지 확인해야 합니다. 이를 위해 다음 단계에서 방화벽 설정을 변경합니다.*
 
 - **튜토리얼** 제목 (수준 1 제목)
 

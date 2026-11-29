@@ -2,7 +2,7 @@
 
 ## Jelly Star Mini
 
-**Features**
+**Funkcijos**
 
 * Android 13
 * 8 GB RAM

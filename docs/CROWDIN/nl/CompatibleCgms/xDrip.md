@@ -145,7 +145,7 @@ Volg de instructies:
 
 ### Batterijniveau van opzetapparaatje voor FSL
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- Het batterijniveau van bridges zoals de MiaoMiao kan in AAPS worden getoond (niet bij de Blucon).
 - Details staan op de [pagina met schermafbeeldingen](#screens-sensor-level-battery).
 
 ### Verbind Libre opzetapparaatje & start sensor

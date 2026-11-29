@@ -11,7 +11,7 @@
 
 ![המסך הראשי](../images/main/Home_Homescreen.png)
 
-This is the first screen you will come across when you open **AAPS**, and it contains most of the information that you will need day to day.
+זהו המסך הראשון שתראו כשתפתחו את **AAPS**, והוא מכיל את רוב המידע שתצטרכו ביום-יום.
 
 ### חלק A - הסרגל העליון
 
@@ -23,11 +23,11 @@ This is the first screen you will come across when you open **AAPS**, and it con
 
 ### חלק B - אזור המצב
 
-#### Current blood glucose
+#### ערך הסוכר הנוכחי בדם
 
 ערך הסוכר האחרון מה-CGM מוצג בעיגול הגדול, יחד עם ההפרש מהערך הקודם (דלתא) והזמן שעבר מאז הקריאה.
 
-The color of the BG value reflects the status to the defined [range](#Preferences-range-for-visualization).
+צבע ערך הסוכר משקף את מצבו ביחס ל[טווח](#Preferences-range-for-visualization) שהוגדר.
 
 * ירוק = בטווח
 * אדום = מתחת לטווח
@@ -37,15 +37,15 @@ The color of the BG value reflects the status to the defined [range](#Preference
 
 (loop-status)= (AapsScreens-loop-status)=
 
-#### Loop status
+#### מצב הלולאה
 
-![Loop status](../images/main/main_loop_status.png)
+![מצב הלולאה](../images/main/main_loop_status.png)
 
 ליד עיגול הסוכר, סמל מציג את מצב ההפעלה של הלולאה (מלמעלה למטה בתמונה):
 
-1. Green circle = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
+1. עיגול ירוק = [לולאה סגורה](#KeyAapsFeatures-ClosedLoop), הלולאה פועלת
 2. עיגול סגול עם קו מנוקד = [השהיה עקב ערך סוכר נמוך (LGS)](#KeyAapsFeatures-LGS)
-3. Blue circle with dotted line = [open loop](#KeyAapsFeatures-OpenLoop)
+3. עיגול כחול עם קו מנוקד = [לולאה פתוחה](#KeyAapsFeatures-OpenLoop)
 4. עיגול אדום עם איקס = הלולאה מושבתת (לא פועלת באופן קבוע)
 5. סמל השהיה אדום = הלולאה מושהית (עצירה זמנית, אבל אינסולין בזאלי ממשיך להינתן) - הזמן שנותר מוצג ליד הסמל
 6. עיגול אפור עם תקע = המשאבה מנותקת (באופן זמני אין מתן אינסולין בכלל) - הזמן שנותר מוצג ליד הסמל
@@ -131,9 +131,9 @@ The color of the BG value reflects the status to the defined [range](#Preference
 
 עליכם לברר מדוע יש כפילות:
 
-* Is Dexcom bridge enabled on your Nightscout site? Disable the bridge by going to the administration panel of your Nightscout instance, edit the "enable" variable and remove the "bridge" part there. (עבור Heroku [אפשר למצוא פרטים כאן](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Do multiple sources upload your BG to Nightscout? אם משתמשים באפליקציית BYODA, יש להפעיל את ההעלאה ב-**AAPS**, אבל לא להפעיל אותה ב-xDrip (אם משתמשים בו).
-* Do you have any followers that might receive your BG but do also upload it again to your Nightscout site?
+* האם Dexcom bridge מופעל באתר Nightscout שלכם? השביתו את הגשר: עברו ללוח הניהול של מופע Nightscout שלכם, ערכו את המשתנה "enable" והסירו ממנו את החלק "bridge". (עבור Heroku [אפשר למצוא פרטים כאן](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
+* האם כמה מקורות מעלים את ערכי הסוכר שלכם ל-Nightscout? אם משתמשים באפליקציית BYODA, יש להפעיל את ההעלאה ב-**AAPS**, אבל לא להפעיל אותה ב-xDrip (אם משתמשים בו).
+* האם יש לכם עוקבים שעשויים לקבל את ערכי הסוכר שלכם אך גם להעלות אותם שוב לאתר Nightscout שלכם?
 * פתרון אחרון: ב[הגדרות NSClient](#Preferences-nsclient), לבחור את הגדרות הסנכרון ולכבות את האפשרות "קבלת נתוני CGM מ־Nightscout".
 
 כדי להסיר את האזהרה מיד ולאפשר ללולאה לתקן שוב, יש למחוק את הרשומות הכפולות ממסך מקור ערכי הסוכר: להקיש על קיצור הדרך בסרגל התחתון. הקריאה הכפולה מסומנת באדום. לחיצה ארוכה על קריאה מתחילה את הבחירה. יש לסמן את הקריאות הכפולות ולהקיש על סמל הפח בחלק העליון של המסך.
@@ -158,7 +158,7 @@ The color of the BG value reflects the status to the defined [range](#Preference
 
 כאשר קריאות מגיעות במרווחים לא סדירים או שחלק מהן חסרות, **AAPS** מחשב מחדש ערכים כל 5 דקות מהקריאות שיש לו. זה קורה למשל אחרי החלפת חיישן, או עם חיישני Libre, שהתזמון שלהם זז בדקה או שתיים כל כמה שעות. הלולאה ממשיכה לפעול, ואין צורך לעשות דבר. **AAPS** 4 כבר לא מציג סימן אזהרה צהוב במקרה זה.
 
-#### Current Profile
+#### הפרופיל הנוכחי
 
 הפרופיל הנוכחי מוצג ליד סמל הכוכב.
 
@@ -168,7 +168,7 @@ The color of the BG value reflects the status to the defined [range](#Preference
 
 ![פרופיל עם החלפת פרופיל פעילה](../images/main/main_profile_switch.png)
 
-1. Regular display with a standard profile activation.
+1. תצוגה רגילה עם הפעלת פרופיל רגילה.
 2. החלפת פרופיל עם אחוז של 90% וזמן שנותר של 9 דקות - שם הפרופיל הופך לצהוב כל עוד החלפת פרופיל זמנית פועלת.
 3. החלפת פרופיל עם היסט זמן של שעה אחת וזמן שנותר של 9 דקות.
 
@@ -226,7 +226,7 @@ The color of the BG value reflects the status to the defined [range](#Preference
 
 בקשות לפחמימות ניתנות כאשר המערכת מזהה שנדרשות פחמימות.
 
-This is when the oref algorithm thinks it can't rescue you by zero-temping, and you will need carbs to fix.
+זה קורה כשאלגוריתם oref סבור שאינו יכול להציל את המצב באמצעות בזאלי זמני אפס, ותצטרכו פחמימות לתיקון.
 
 הבקשות לפחמימות מתוחכמות בהרבה מאלה שמופיעות במחשבון הבולוס. ייתכן שתופיע הצעה לפחמימות גם כאשר מחשבון הבולוס לא מציג פחמימות חסרות.
 
@@ -255,13 +255,13 @@ This is when the oref algorithm thinks it can't rescue you by zero-temping, and 
 
 ![לוח המצב המורחב עם תיחול/מילוי בשורות הצינורית והאינסולין, ועם הוספה בשורות החיישן וסוללת המשאבה](../images/main/main_status_row_expanded.png)
 
-Depending on the pump you use, you may not have all of these icons.
+בהתאם למשאבה שבה אתם משתמשים, ייתכן שלא יהיו לכם כל הסמלים האלה.
 
 (screens-sensor-level-battery)=
 
 #### רמת טעינת סוללת החיישן
 
-Works for CGM with an additional transmitter such as MiaoMiao 2. (מבחינה טכנית, החיישן צריך לשלוח את מידע רמת הסוללה ל-xDrip.)
+פועל עבור CGM עם משדר נוסף, כגון MiaoMiao 2. (מבחינה טכנית, החיישן צריך לשלוח את מידע רמת הסוללה ל-xDrip.)
 
 אפשר להגדיר את הספים ב[אורות חיווי](#Preferences-status-lights).
 
@@ -271,13 +271,13 @@ Works for CGM with an additional transmitter such as MiaoMiao 2. (מבחינה �
 
 ![הגרף הראשי](../images/main/main_graph.png)
 
-The graph shows your blood glucose (BG) as read from your glucose monitor (CGM).
+הגרף מציג את הסוכר בדם (BG) כפי שנקרא ממד הגלוקוז הרציף שלכם (CGM).
 
 אפשר לגלול ולצבוט לזום בגרף כדי לשנות את טווח הזמן המוצג.
 
 האזור הירוק משקף את טווח היעד.
 
-This information is also shown on this graph :
+גם המידע הבא מוצג בגרף זה:
 
 * בולוסים ידניים: משולש כחול ממש מעל עקומת הסוכר, שמצביע למטה אל הקריאה של אותו רגע, עם כמות האינסולין
 * רשומות פחמימות: משולש כתום ממש מתחת לעקומת הסוכר, שמצביע למעלה אל הקריאה, עם כמות הפחמימות. ארוחה שהוזנה יחד עם הבולוס שלה נראית כמו סימון אחד, שהקריאה מחלקת לשניים.
@@ -344,21 +344,21 @@ This information is also shown on this graph :
 
 * קו **COB** (כתום): [פחמימות פעילות](CobCalculation.md) (הצבע הכתום משמש בכל AAPS עבור COB ופחמימות)
     
-    This prediction line shows where your BG (not where COB itself!) will go based on the current **Profile** settings, assuming that the deviations due to carb absorption remain constant. עקום זה מופיע רק אם יש פחמימות פעילות ידועות.
+    קו תחזית זה מציג לאן יגיע הסוכר בדם שלכם (ולא ה-COB עצמו!) על סמך הגדרות **הפרופיל** הנוכחי, בהנחה שהסטיות עקב ספיגת פחמימות נשארות קבועות. עקום זה מופיע רק אם יש פחמימות פעילות ידועות.
 
 * קו **IOB** (כחול): אינסולין פעיל (הצבע הכחול משמש בכל AAPS עבור IOB ואינסולין)
     
-    This prediction line shows what would happen under the influence of insulin only. For example if you dialed in some insulin and then didn’t eat any carbs.
+    קו תחזית זה מציג מה יקרה בהשפעת אינסולין בלבד. לדוגמה, אם נתתם אינסולין ואז לא אכלתם פחמימות כלל.
 
 * קו **ZT** (טורקיז): בזאלי זמני אפס (ערך הסוכר החזוי אם יוגדר בזאלי זמני של 0%)
     
-    This prediction line shows how the BG trajectory line would change if the pump stopped all insulin delivery (0% TBR). הקו נעצר כשהוא עולה מעל היעד.
+    קו תחזית זה מציג כיצד תשתנה עקומת הסוכר אם המשאבה תפסיק לחלוטין את מתן האינסולין (0% TBR). הקו נעצר כשהוא עולה מעל היעד.
     
-    *This line appears only when the [SMB](#Config-Builder-aps) algorithm is used.*
+    *קו זה מופיע רק בעת שימוש באלגוריתם [SMB](#Config-Builder-aps).*
 
 * קו **UAM** (צהוב): [ארוחות לא מוכרזות](#SensitivityDetectionAndCob-sensitivity-oref1)
     
-    ארוחות לא מוכרזות מראש - זיהוי של עלייה משמעותית ברמות הסוכר עקב ארוחות, אדרנלין או השפעות אחרות. Prediction line is similar to the **orange COB line**, but it assumes that the deviations will taper down at a constant rate (by extending the current rate of reduction).
+    ארוחות לא מוכרזות מראש - זיהוי של עלייה משמעותית ברמות הסוכר עקב ארוחות, אדרנלין או השפעות אחרות. קו התחזית דומה ל**קו ה-COB הכתום**, אך מניח שהסטיות יפחתו בקצב קבוע (באמצעות המשך קצב הירידה הנוכחי).
     
     *קו זה מופיע רק כאשר משתמשים באלגוריתם [SMB](#Config-Builder-aps), האפשרות **הפעלת UAM** מופעלת בהגדרות OpenAPS SMB, והסוכר עולה יותר ממה שהאינסולין לבדו מסביר.*
 
@@ -366,7 +366,7 @@ This information is also shown on this graph :
     
     דומה ל-COB, אבל מניח קצב ספיגת פחמימות קבוע של 10 mg/dL/5m (0.555 mmol/L/5m). מיושן ובעל תועלת מוגבלת.
     
-    *This line appears only when the older [AMA](#Config-Builder-aps) algorithm is used.*
+    *קו זה מופיע רק בעת שימוש באלגוריתם [AMA](#Config-Builder-aps) הישן יותר.*
 
 בדרך כלל עקומת הסוכר האמיתית נמצאת באמצע בין העקומים הללו, או קרובה לזו שמניחה הנחות שהכי דומות למצבכם הנוכחי.
 
@@ -408,7 +408,7 @@ AAPS לא נותן אינסולין לפי ערך הסוכר הנוכחי בלב
 
 כדי להגדיר גרף נוסף, יש ללחוץ על סמל **העיפרון** בפינה העליונה שלו:
 
-![Additional graph settings](../images/main/main_additional_graph_settings.png)
+![הגדרות גרפים נוספים](../images/main/main_additional_graph_settings.png)
 
 יש לבחור את השבבים של הנתונים שרוצים לראות בגרף הזה; הלחצן **הסרה** מוחק את הגרף.
 
@@ -420,7 +420,7 @@ AAPS לא נותן אינסולין לפי ערך הסוכר הנוכחי בלב
 
 ![המסך הראשי עם גרף נוסף שני](../images/main/main_screen_additional_graph.png)
 
-Most users find the following configuration of additional graphs to be adequate :
+רוב המשתמשים מוצאים שתצורת הגרפים הנוספים הבאה מספקת:
 
 * גרף 1 עם IOB, BAS
 * גרף 2 עם COB, שינוי ברגישות
@@ -436,7 +436,7 @@ Most users find the following configuration of additional graphs to be adequate 
 
 מראה את האינסולין הפעיל. הוא כולל אינסולין מבולוס ובזאלי זמני (**אך אינו כולל קצבים בזאליים שנקבעו בפרופיל**).
 
-If there were no [SMBs](#Open-APS-features-super-micro-bolus-smb), no boluses and no TBR during DIA time this would be zero.
+אם לא היו [SMBs](#Open-APS-features-super-micro-bolus-smb), בולוסים או בזאלי זמני במהלך זמן ה-DIA, ערך זה יהיה אפס.
 
 SMB מוצגים בגרף הזה כמשולשים כחולים, בשלושה גדלים לפי הכמות ביחס ל-SMB הגדול ביותר של היום.
 
@@ -448,45 +448,45 @@ SMB מוצגים בגרף הזה כמשולשים כחולים, בשלושה ג�
 
 מראה את הפחמימות הפעילות (= פחמימות שכבר נאכלו ועדיין לא נספגו בגוף).
 
-Decaying depends on the [deviations the algorithm detects](../DailyLifeWithAaps/CobCalculation.md).
+הדעיכה תלויה ב[סטיות שהאלגוריתם מזהה](../DailyLifeWithAaps/CobCalculation.md).
 
 אם הוא מזהה ספיגת פחמימות גבוהה מהצפוי, ינתן אינסולין וזה יגדיל את IOB (פחות או יותר, תלוי בהגדרות הבטיחות שלכם).
 
 #### שינוי ברגישות (SENS%)
 
-Shows the sensitivity that [Autosens](#Open-APS-features-autosens) has detected.
+מציג את הרגישות שזיהה [Autosens](#Open-APS-features-autosens).
 
 חישוב רגישות לאינסולין כתוצאה מפעילות גופנית, תגובות הורמונליות וכו'.
 
-Note, you need to be in [Objective 8](#objectives-objective8) in order to let Sensitivity Detection/[Autosens](#Open-APS-features-autosens) automatically adjust the amount of insulin delivered. Before reaching that objective, the line in your graph is displayed for information only.
+שימו לב שעליכם להיות ב[משימה 8](#objectives-objective8) כדי לאפשר לזיהוי הרגישות/[Autosens](#Open-APS-features-autosens) להתאים אוטומטית את כמות האינסולין הניתנת. לפני הגעה למשימה זו, הקו בגרף מוצג לידיעה בלבד.
 
 ### רגישות משתנה (VSENS)
 
-Shows the sensitivity as calculated by [DynamicISF](../DailyLifeWithAaps/DynamicISF.md). Only populated if you use this feature.
+מציג את הרגישות כפי שחושבה על ידי [DynamicISF](../DailyLifeWithAaps/DynamicISF.md). מוצג רק אם אתם משתמשים בתכונה זו.
 
 (screen-heart-rate-steps)=
 
 #### דופק (HR) & צעדים
 
-This data may be available when using a [Wear smartwatch](../WearOS/WearOsSmartwatch.md). הפעילו אותם באפליקציית Wear של **AAPS** ותנו הרשאה לנתוני בריאות.
+נתונים אלה עשויים להיות זמינים בעת שימוש ב[שעון חכם Wear](../WearOS/WearOsSmartwatch.md). הפעילו אותם באפליקציית Wear של **AAPS** ותנו הרשאה לנתוני בריאות.
 
 הצעדים מוצגים כעמודות, והדופק כקו מעוגל שנקטע במקומות שבהם השעון לא שלח נתונים.
 
 #### סטיות (DEV)
 
-* **Grey** bars show a deviation due to carbs.
-* **Green** bars show that BG is higher than the algorithm expected it to be. Green bars are used to increase resistance in [Autosens](#Open-APS-features-autosens).
-* **Red** bars show that BG is lower than the algorithm expected. Red bars are used to increase sensitivity in [Autosens](#Open-APS-features-autosens).
-* **Yellow** bars show a deviation due to UAM.
-* **Black** bars show small deviations not taken into account for sensitivity
+* עמודות **אפורות** מציגות סטייה עקב פחמימות.
+* עמודות **ירוקות** מציגות שהסוכר גבוה מהצפוי לפי האלגוריתם. עמודות ירוקות משמשות להגברת התנגודת ב-[Autosens](#Open-APS-features-autosens).
+* עמודות **אדומות** מציגות שהסוכר נמוך מהצפוי לפי האלגוריתם. עמודות אדומות משמשות להגברת הרגישות ב-[Autosens](#Open-APS-features-autosens).
+* עמודות **צהובות** מציגות סטייה עקב UAM.
+* עמודות **שחורות** מציגות סטיות קטנות שאינן מובאות בחשבון לצורך הרגישות
 
 #### השפעת רמת הסוכר בדם (-BGI)
 
-This line shows the degree to which BG ‘should’ rise or fall based on insulin activity alone.
+קו זה מציג עד כמה הסוכר 'אמור' לעלות או לרדת על סמך פעילות האינסולין בלבד.
 
 ![סטיות ו-BGI](../images/main/graph_dev_bgi.png)
 
-It is a good combination to display this line along with the Deviation bars. הם חולקים אותו קנה מידה, אך הוא שונה מזה של הנתונים הנוספים האחרים, ולכן כדאי להציג אותם בגרף נפרד, כפי שמוצג לעיל. Comparing the BGI line and the Deviation bars is another way to understand how **BG** fluctuates. כאן, בזמן שמסומן **1**, עמודות הסטייה גבוהות בהרבה מקו ה-BGI: הסוכר עולה יותר ממה שפעילות האינסולין לבדה מסבירה (למשל אחרי פחמימות). בזמן שמסומן **2**, עמודות הסטייה מתחת לאפס (אדומות): הסוכר נמוך ממה שהאלגוריתם ציפה.
+מומלץ להציג קו זה יחד עם עמודות הסטייה. הם חולקים אותו קנה מידה, אך הוא שונה מזה של הנתונים הנוספים האחרים, ולכן כדאי להציג אותם בגרף נפרד, כפי שמוצג לעיל. השוואת קו BGI ועמודות הסטייה היא דרך נוספת להבין כיצד **הסוכר בדם** משתנה. כאן, בזמן שמסומן **1**, עמודות הסטייה גבוהות בהרבה מקו ה-BGI: הסוכר עולה יותר ממה שפעילות האינסולין לבדה מסבירה (למשל אחרי פחמימות). בזמן שמסומן **2**, עמודות הסטייה מתחת לאפס (אדומות): הסוכר נמוך ממה שהאלגוריתם ציפה.
 
 ### חלק F - סרגל ההפעלה המהירה
 
@@ -504,7 +504,7 @@ It is a good combination to display this line along with the Deviation bars. ה�
 
 ![חלון אינסולין](../images/v4/Screens/insulin_dialog.png)
 
-To give a certain amount of insulin without using the [bolus calculator](#aaps-screens-bolus-wizard).
+למתן כמות מסוימת של אינסולין ללא שימוש ב-[מחשבון הבולוס](#aaps-screens-bolus-wizard).
 
 הפעלת **התחלת יעד זמני לאכילה בקרוב** מתחילה באופן אוטומטי את [היעד הזמני לאכילה בקרוב](#TempTargets-eating-soon-temp-target).
 
@@ -548,7 +548,7 @@ To give a certain amount of insulin without using the [bolus calculator](#aaps-s
     
     ![חלון הטיפולים](../images/v4/Screens/treatments_sheet.png)
 
-* **תרחישים** - מוצג רק כאשר יש לפחות [תרחיש](../DailyLifeWithAaps/Scenes.md) אחד, או כלל **אוטומציה** שמסומן כ**פעולות משתמש**. It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. **העיפרון** בחלק העליון של החלון פותח את **ניהול ← תרחישים**.
+* **תרחישים** - מוצג רק כאשר יש לפחות [תרחיש](../DailyLifeWithAaps/Scenes.md) אחד, או כלל **אוטומציה** שמסומן כ**פעולות משתמש**. הפריט פותח חלונית שממנה ניתן להפעיל אותם; פריטים שלא ניתן להפעיל כרגע מוצגים באפור, יחד עם הסיבה. **העיפרון** בחלק העליון של החלון פותח את **ניהול ← תרחישים**.
 
 * **ניהול** - המרכז לכל מה שמנהלים ב-**AAPS**: פרופיל, הגדרות אינסולין, יעד זמני, אשף מהיר, תרחישים, אוטומציה, מזון, סבב אתרי עירוי, משאבה ולקוחות מורשים. מתחתם נמצאות פעולות של מכשירים ושל בזאלי, כמו הכנסת חיישן ובזאלי זמני. חלק מהפריטים מופיעים רק כאשר הם מתאימים למערכת שלכם - למשל תיחול/מילוי והחלפת סוללה תלויים במשאבה, ובזאלי זמני, בולוס ממושך ורשומות פורטל הטיפולים מוסתרים ב[מצב פשוט](#preferences-simple-mode):
     
@@ -558,7 +558,7 @@ To give a certain amount of insulin without using the [bolus calculator](#aaps-s
 
 (aaps-screens-notifications)=
 
-#### Notifications
+#### הודעות התראה
 
 **בועת הודעות** יכולה להופיע מעל הסרגל התחתון, בצד. היא אוספת את ההודעות הפעילות של **AAPS**; המספר הקטן מראה כמה הודעות יש. הצבע שלה נקבע לפי ההודעה החשובה ביותר: אדום להודעה דחופה, ירוק למידע פשוט.
 
@@ -576,7 +576,7 @@ To give a certain amount of insulin without using the [bolus calculator](#aaps-s
 
 ![Bolus wizard](../images/v4/Screens/bolus_wizard.png)
 
-When you want to make a meal bolus, this is where you will normally make it from.
+כאשר תרצו לתת בולוס לארוחה, בדרך כלל תעשו זאת מכאן.
 
 ### חלק I
 
@@ -620,7 +620,7 @@ When you want to make a meal bolus, this is where you will normally make it from
 
 ![הגדרת התראה לפחמימות עתידיות](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-התזכורת מתחילה כאשר הבולוס הוזרק. בזמן שהיא פועלת, פס **זמן לאכול** במסך הראשי סופר לאחור, עם **עצירה** ו-**+5 דק׳**. **+5 דק׳** מזיז את סוף ההמתנה בחמש דקות קדימה, והפס מציג את זמן ההמתנה הכולל. כשהזמן מגיע, התזכורת מצלצלת בצליל משלה, טיימר מטבח רך. מלבד **השתקת ההתראה** (המסך נשאר פתוח) ו**השתקה וסגירה**, מסך ההתראה מציע גם **+5 דק׳**, שמתחיל המתנה חדשה של חמש דקות. אחרי הצלצול, בפס כתוב *הזמן הגיע*, עם **+5 דק׳** ו**סגירה**; גם **השתקה וסגירה** מסירה את הפס. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. הפס וההתראה מוצגים גם ב-**AAPSClient**, וגם ב[שעון](#WearOsSmartwatch-wizard-carb-time). התזכורת לא יוצרת טיימר באפליקציית השעון של הטלפון. אם Android לא מאפשר ל-**AAPS** להגדיר התראות, האשף מבקש לאפשר *שעונים מעוררים ותזכורות* עבור **AAPS** בהגדרות Android. הפעמון לא מוצע כאשר זמן הפחמימות הוא בעבר.
+התזכורת מתחילה כאשר הבולוס הוזרק. בזמן שהיא פועלת, פס **זמן לאכול** במסך הראשי סופר לאחור, עם **עצירה** ו-**+5 דק׳**. **+5 דק׳** מזיז את סוף ההמתנה בחמש דקות קדימה, והפס מציג את זמן ההמתנה הכולל. כשהזמן מגיע, התזכורת מצלצלת בצליל משלה, טיימר מטבח רך. מלבד **השתקת ההתראה** (המסך נשאר פתוח) ו**השתקה וסגירה**, מסך ההתראה מציע גם **+5 דק׳**, שמתחיל המתנה חדשה של חמש דקות. אחרי הצלצול, בפס כתוב *הזמן הגיע*, עם **+5 דק׳** ו**סגירה**; גם **השתקה וסגירה** מסירה את הפס. בזמן שהתזכורת פועלת, הודעה בטלפון מציינת מתי התזכורת תצלצל, למשל *צלצול בשעה 19:25*, ומציגה בכותרת שלה את הזמן שנותר; השעון לא מציג את ההודעה הזו פעם שנייה. הפס וההתראה מוצגים גם ב-**AAPSClient**, וגם ב[שעון](#WearOsSmartwatch-wizard-carb-time). התזכורת לא יוצרת טיימר באפליקציית השעון של הטלפון. אם Android לא מאפשר ל-**AAPS** להגדיר התראות, האשף מבקש לאפשר *שעונים מעוררים ותזכורות* עבור **AAPS** בהגדרות Android. הפעמון לא מוצע כאשר זמן הפחמימות הוא בעבר.
 
 ![פס זמן לאכול במסך הראשי, עם +5 דק׳ ועצירה](../images/main/main_eat_reminder_bar.png)
 
@@ -640,9 +640,9 @@ When you want to make a meal bolus, this is where you will normally make it from
 
 #### זיהוי שגוי של פחמימות פעילות
 
-![Slow carb absorption](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
+![ספיגת פחמימות איטית](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
 
-If you see the warning above after using bolus wizard, **AAPS** has detected that the calculated COB value may be wrong. So, if you want to bolus again after a previous meal with COB, you should be aware of overdosing!
+אם האזהרה לעיל מופיעה לאחר השימוש באשף הבולוס, **AAPS** זיהה שערך COB המחושב עשוי להיות שגוי. לכן, אם ברצונכם לתת בולוס נוסף לאחר ארוחה קודמת עם פחמימות פעילות (COB), עליכם להיות מודעים לסיכון למינון יתר!
 
 לפרטים, ראו את ההנחיות בדף [חישוב פחמימות פעילות (COB)](#CobCalculation-detection-of-wrong-cob-values).
 
@@ -705,13 +705,13 @@ If you see the warning above after using bolus wizard, **AAPS** has detected tha
 **ניהול ← משאבה** (או **הגדרות תצורה ← משאבה ← פתיחת תוסף**) מציג את מצב המשאבה: חיבור אחרון, קצב בזאלי בסיסי, סוללה, מכל...
 
 * המידע המוצג תלוי בדגם המשאבה.
-* See [pumps page](../Getting-Started/CompatiblePumps.md) for details.
+* לפרטים, ראו את [דף המשאבות](../Getting-Started/CompatiblePumps.md).
 
 ## לולאה, AMA / SMB
 
 **הגדרות תצורה ← לולאה ← פתיחת תוסף** (וגם **הגדרות תצורה ← APS ← פתיחת תוסף**) מציגים פרטים על החישובים של האלגוריתם ועל הסיבה ש-**AAPS** פועל כפי שהוא פועל: ההפעלה האחרונה, הבקשה שנוצרה, והמגבלות. המסך **לולאה** מציג רק את המגבלות שבאמת הגבילו את הבזאלי הזמני או את ה-SMB שניתנו (ואת הסיבה שלולאה סגורה אסורה, אם זה המצב); המסך **APS** מציג את כל המגבלות שנכנסו לחישוב.
 
-Calculations are run each time the system gets a fresh reading from the CGM.
+החישובים מתבצעים בכל פעם שהמערכת מקבלת קריאה חדשה מה-CGM.
 
 לפרטים נוספים ראו את [החלק על APS בדף הגדרות התצורה](#Config-Builder-aps).
 
@@ -723,13 +723,13 @@ Calculations are run each time the system gets a fresh reading from the CGM.
 
 **ניהול ← פרופיל** (או הקשה על שם הפרופיל במסך הראשי) פותח את מסך הפרופיל: הפרופילים שלכם כקרוסלה של כרטיסים שאפשר להחליק ביניהם, עם לחצנים להוספה, עריכה, שכפול, מחיקה ו**הפעלה** של פרופיל.
 
-Profile contains information on your individual diabetes settings, see the detailed **[Profile](../SettingUpAaps/YourAapsProfile.md)** page for more information.
+הפרופיל מכיל מידע על הגדרות הסוכרת האישיות שלכם. למידע נוסף, ראו את דף ה-**[פרופיל](../SettingUpAaps/YourAapsProfile.md)** המפורט.
 
 ## אוטומציה
 
 ![אוטומציה](../images/v4/Screens/automation_overview.png)
 
-**ניהול ← אוטומציה** מציג את כללי האוטומציה שלכם. See the dedicated page [here](../DailyLifeWithAaps/Automations.md).
+**ניהול ← אוטומציה** מציג את כללי האוטומציה שלכם. ראו את הדף הייעודי [כאן](../DailyLifeWithAaps/Automations.md).
 
 ## NSClient
 
@@ -759,7 +759,7 @@ Profile contains information on your individual diabetes settings, see the detai
 
 יש לפתוח את **התפריט** (☰) ולבחור **דפדפן היסטוריה**.
 
-Allows you to ride back in **AAPS** history. See the dedicated page [Reviewing your data > History Browser](../Maintenance/Reviewing.md).
+מאפשר לעיין לאחור בהיסטוריה של **AAPS**. ראו את הדף הייעודי [סקירת הנתונים שלכם > דפדפן ההיסטוריה](../Maintenance/Reviewing.md).
 
 (aaps-screens-statistics)=
 
@@ -769,11 +769,11 @@ Allows you to ride back in **AAPS** history. See the dedicated page [Reviewing y
 
 יש לפתוח את **התפריט** (☰) ולבחור **סטטיסטיקה**.
 
-מציג סטטיסטיקה על המינון היומי הכולל (TDD), הזמן בטווח, פרופיל הגלוקוז לאורך היום (AGP) ודפוס מחזור האינסולין, בארבע לשוניות. See the dedicated page [Reviewing your data > Statistics](#reviewing-statistics).
+מציג סטטיסטיקה על המינון היומי הכולל (TDD), הזמן בטווח, פרופיל הגלוקוז לאורך היום (AGP) ודפוס מחזור האינסולין, בארבע לשוניות. ראו את הדף הייעודי [סקירת הנתונים שלכם > סטטיסטיקה](#reviewing-statistics).
 
 (aaps-screens-profile-helper)=
 
-## Profile Helper
+## עוזר הפרופילים
 
 יש לפתוח את **התפריט** (☰) ולבחור **עוזר הפרופילים**.
 

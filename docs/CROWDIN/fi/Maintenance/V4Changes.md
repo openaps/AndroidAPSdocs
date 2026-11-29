@@ -1,7 +1,7 @@
 (v4-changes)=
-# What changed in AAPS v4
+# Mitä AAPS v4:ssä muuttui
 
-This page collects the notable **changes in behavior** between **AAPS** v3 and v4 — things that work differently, have moved, or have been removed — so existing users know what to expect when they update. See also the [Release Notes](ReleaseNotes.md) and the [update manual](UpdateToNewVersion.md).
+Tälle sivulle on koottu **AAPS** v3:n ja v4:n väliset merkittävät **toiminnan muutokset** – asiat, jotka toimivat eri tavalla, ovat siirtyneet tai on poistettu – jotta nykyiset käyttäjät tietävät, mitä odottaa päivityksen jälkeen. Katso myös [julkaisutiedot](ReleaseNotes.md) ja [päivitysohje](UpdateToNewVersion.md).
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,35 +10,35 @@ This page collects the notable **changes in behavior** between **AAPS** v3 and v
 
 ---
 
-## NSClient v1 has been removed
+## NSClient v1 on poistettu
 
-**AAPS** v3 shipped **two** Nightscout synchronization plugins:
+**AAPS** v3:ssa oli **kaksi** Nightscout-synkronoinnin lisäosaa:
 
-- **NSClient** — the legacy client (the old Nightscout REST / socket.io API, also called *“v1”*), and
-- **NSClientV3** — the client for the newer Nightscout **API v3**.
+- **NSClient** – vanha asiakasohjelma (Nightscoutin vanha REST / socket.io -rajapinta, jota kutsutaan myös nimellä *”v1”*), ja
+- **NSClientV3** – asiakasohjelma Nightscoutin uudemmalle **API v3** -rajapinnalle.
 
-In **AAPS** v4 the legacy **NSClient (v1)** plugin has been **removed**. Only **NSClientV3** remains for synchronizing with Nightscout.
+**AAPS** v4:ssä vanha **NSClient (v1)** -lisäosa on **poistettu**. Nightscout-synkronointiin on jäljellä vain **NSClientV3**.
 
 ```{admonition} What you need to do
 :class: important
 Jos sinä (tai **AAPSClient**-seuraajasi) synkronoit vielä vanhalla **NSClient (v1)** -lisäosalla, vaihda **NSClientV3**:een ennen päivitystä tai sen jälkeen:
 
 - Avaa **[Kokoonpano](../SettingUpAaps/ConfigBuilder.md) → Viestintä → NSClientV3**.
-- Enter your **Nightscout URL** and an **access token** (NSClientV3 uses an access token, *not* the old API secret — see [creating a token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Your Nightscout site must support the **API v3** (Nightscout 15 or newer).
-- If you use **websockets**, enable or disable them on **both** the master and the follower — never on only one.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Syötä **Nightscout URL** ja **käyttötunniste (access token)** (NSClientV3 käyttää käyttötunnistetta, *ei* vanhaa API secretiä – katso [tunnisteen luominen](https://nightscout.github.io/nightscout/security/#create-a-token)).
+- Nightscout-sivustosi on tuettava **API v3** -rajapintaa (Nightscout 15 tai uudempi).
+- Jos käytät **websocketeja**, ota ne käyttöön tai poista ne käytöstä **sekä** masterissa että seuraajassa – ei koskaan vain toisessa.
+- Websocketit ovat **pakollisia** etäohjauksessa **AAPSClient**ista, molemmissa puhelimissa.
 ```
 
-This affects only how the app talks to Nightscout; your data on Nightscout is unchanged.
+Tämä vaikuttaa vain siihen, miten sovellus viestii Nightscoutin kanssa; Nightscoutissa olevat tietosi eivät muutu.
 
 ---
 
 ## Alanavigointi: Hoidot, Tilanteet ja Hallinta
 
-In **AAPS** v3 you moved around the app with a row of **tabs** (Overview, Actions, Treatments, …), and several features were **plugins** you enabled in the Config Builder (**Actions**, **Automation**, **Food**, …).
+**AAPS** v3:ssa liikuit sovelluksessa **välilehtirivin** avulla (Yleisnäkymä, Toiminnot, Hoidot, …), ja useat ominaisuudet olivat **lisäosia**, jotka otettiin käyttöön Kokoonpanossa (**Toiminnot**, **Automaatio**, **Ruoka**, …).
 
-In **AAPS** v4 the tabs are gone, and so is the eye checkbox in the Config Builder that showed a plugin as a tab. The main screen is the **Overview**, and a **bottom navigation** gives you three sheets. **Toiminnot, Automaatio ja Ruoka eivät ole enää lisäosia** – [Kokoonpano](../SettingUpAaps/ConfigBuilder.md)-näkymässä (uudelleen nimetty Config Builder) ei ole mitään otettavaa käyttöön; niiden toiminnot ovat nyt näissä paneeleissa.
+**AAPS** v4:ssä välilehdet on poistettu, samoin Kokoonpanon silmä-valintaruutu, joka näytti lisäosan välilehtenä. Päänäkymä on **Yleisnäkymä**, ja **alanavigoinnista** avautuu kolme paneelia. **Toiminnot, Automaatio ja Ruoka eivät ole enää lisäosia** – [Kokoonpano](../SettingUpAaps/ConfigBuilder.md)-näkymässä (uudelleen nimetty Config Builder) ei ole mitään otettavaa käyttöön; niiden toiminnot ovat nyt näissä paneeleissa.
 
 (v4changes-treatments)=
 ### Hoidot – syötä ja annostele
@@ -47,11 +47,11 @@ In **AAPS** v4 the tabs are gone, and so is the eye checkbox in the Config Build
 
 ![Alhaalta nouseva Hoidot-paneeli](../images/v4/BehavioralChanges/treatments_sheet.png)
 
-On a **Wear OS watch** the same treatments are entered from the watch's **AAPS menu** (Bolus wizard / Calculator, eCarbs, Treatment, …):
+**Wear OS -kellossa** samat hoidot syötetään kellon **AAPS-valikosta** (Boluslaskuri / Laskuri, eCarbs, Hoito, …):
 
-![The treatment actions in the watch's AAPS menu](../images/v4/BehavioralChanges/treatments_watch.png)
+![Hoitotoiminnot kellon AAPS-valikossa](../images/v4/BehavioralChanges/treatments_watch.png)
 
-### Scenes
+### Tilanteet
 
 Tilanteisiin sopivat esiasetuksesi – katso [Tilanteet](../DailyLifeWithAaps/Scenes.md).
 
@@ -62,40 +62,40 @@ Tilanteisiin sopivat esiasetuksesi – katso [Tilanteet](../DailyLifeWithAaps/Sc
 
 ![Alhaalta nouseva Hallinta-paneeli](../images/v4/BehavioralChanges/manage_sheet.png)
 
-All of your existing automation rules and food entries are kept; only the way you reach these features has changed.
+Kaikki nykyiset automaatiosääntösi ja ruokamerkintäsi säilyvät; vain tapa, jolla pääset näihin ominaisuuksiin, on muuttunut.
 
 (screens-action-tab)=
-#### Where did the Actions tab go?
+#### Minne Toiminnot-välilehti katosi?
 
-**AAPS** 3.x had an "Actions" tab. In **AAPS** 4 its functions live in other places:
+**AAPS** 3.x:ssä oli ”Toiminnot”-välilehti. **AAPS** 4:ssä sen toiminnot ovat muualla:
 
-* **Profiilin vaihto** ja **Profiilin prosenttiosuus**: napauta päänäkymässä [profiilin nimeä](#aaps-screens-profile--target) tai valitse **Hallinta → Profiili**. See [Change the Profile Percentage](#ProfileSwitch-change-percentage).
+* **Profiilin vaihto** ja **Profiilin prosenttiosuus**: napauta päänäkymässä [profiilin nimeä](#aaps-screens-profile--target) tai valitse **Hallinta → Profiili**. Katso [Profiilin prosenttiosuuden muuttaminen](#ProfileSwitch-change-percentage).
 * **Tilapäinen tavoite**: paina päänäkymässä [tavoitetta](#aaps-screens-profile--target) tai valitse **Hallinta → Tilapäinen tavoite**.
 * **Esitäyttö/täyttö**, **Sensorin asetus**, **Verensokerin mittaus** ja muut careportal-merkinnät: laajennetussa [tilapaneelissa](#aaps-screens-careportal), **Hallinta**-paneelissa tai [pikatoimintopalkin](../DailyLifeWithAaps/QuickLaunch.md) painikkeina.
 * **Historiaselain**, **Tilastot** (TDD): **valikossa** (☰).
 
 ```{admonition} Profile switch and profile percentage
 :class: note
-In **AAPS** v3, a long press on the profile name opened the profile switch dialog (percentage, duration, Activity temp target). **AAPS** v4:ssä **napauta** profiilin nimeä (tai valitse **Hallinta → Profiili**) ja napauta sitten oikeassa alakulmassa olevaa pyöreää **▶**-painiketta, niin samat asetukset avautuvat. See [Change the Profile Percentage](#ProfileSwitch-change-percentage).
+**AAPS** v3:ssa profiilin nimen pitkä painallus avasi profiilin vaihdon ikkunan (prosenttiosuus, kesto, tilapäinen tavoite Aktiivisuus). **AAPS** v4:ssä **napauta** profiilin nimeä (tai valitse **Hallinta → Profiili**) ja napauta sitten oikeassa alakulmassa olevaa pyöreää **▶**-painiketta, niin samat asetukset avautuvat. Katso [Profiilin prosenttiosuuden muuttaminen](#ProfileSwitch-change-percentage).
 ```
 
 ---
 
 (v4changes-read-only-management)=
-## Settings protection now also locks the management screens
+## Asetusten suojaus lukitsee nyt myös hallintanäkymät
 
-In **AAPS** v3, [Settings protection](#Preferences-settings-protection) asked for your password only when you opened the settings. You could still add or edit profiles in the **Local Profile** tab without it.
+**AAPS** v3:ssa [Asetusten suojaus](#Preferences-settings-protection) kysyi salasanaa vain, kun avasit asetukset. Pystyit silti lisäämään tai muokkaamaan profiileja **Paikallinen profiili** -välilehdellä ilman salasanaa.
 
-**AAPS** v4:ssä asetusten suojaus kattaa myös muokkaamisen hallintanäkymissä: **Profiili**, **Insuliiniasetukset**, **Tilapäinen tavoite** ja **Pikalaskuri**. If your settings are locked, these screens open **read-only**:
+**AAPS** v4:ssä asetusten suojaus kattaa myös muokkaamisen hallintanäkymissä: **Profiili**, **Insuliiniasetukset**, **Tilapäinen tavoite** ja **Pikalaskuri**. Jos asetuksesi on lukittu, nämä näkymät avautuvat **vain luku -tilassa**:
 
-- You can browse the entries and **▶ Activate** or use them.
-- **Lisää / Muokkaa / Kloonaa / Poista** -painikkeet ovat **piilossa**. Only the **✏️ pencil** in the top bar shows that you can unlock editing.
+- Voit selata merkintöjä ja aktivoida (**▶ Aktivoi**) tai käyttää niitä.
+- **Lisää / Muokkaa / Kloonaa / Poista** -painikkeet ovat **piilossa**. Vain yläpalkin **✏️-kynäkuvake** näyttää, että voit avata muokkauksen lukituksen.
 
-![The read-only Profile screen — only Activate at the bottom, pencil in the top bar](../images/v4/Profiles/profile_manage_readonly.png)
+![Profiili-näkymä vain luku -tilassa – alareunassa vain Aktivoi, yläpalkissa kynäkuvake](../images/v4/Profiles/profile_manage_readonly.png)
 
 ```{admonition} What you need to do
 :class: important
-To add, edit, clone or delete an entry, tap the **✏️ pencil** in the top bar and enter your settings password (or use biometrics). The buttons appear.
+Lisää, muokkaa, kloonaa tai poista merkintä napauttamalla yläpalkin **✏️-kynäkuvaketta** ja syöttämällä asetusten salasanasi (tai käytä biometriikkaa). Painikkeet tulevat näkyviin.
 
 Jos sinun ei tarvitse suojata asetuksiasi, voit poistaa asetusten suojauksen käytöstä kohdassa **Asetukset → Suojaus**.
 ```
@@ -103,70 +103,70 @@ Jos sinun ei tarvitse suojata asetuksiasi, voit poistaa asetusten suojauksen kä
 ---
 
 (v4changes-active-insulin)=
-## The insulin in use can't be edited
+## Käytössä olevaa insuliinia ei voi muokata
 
-In **AAPS** v3, you could change the DIA of the insulin you were using at any time.
+**AAPS** v3:ssa pystyit muuttamaan käyttämäsi insuliinin DIA-arvoa milloin tahansa.
 
 **AAPS** v4:ssä insuliini, jonka kohdalla on merkintä **AKTIIVINEN** näkymässä **Hallinta → Insuliiniasetukset**, näkyy harmaana: et voi muokata tai poistaa sitä.
 
-When you upgrade, **AAPS** keeps the insulin and DIA that your v3 profile switches already stored. If it finds older records whose insulin is known but whose DIA is not, it uses a default DIA for them and shows a message once, for example *Older records had no insulin duration, so 9.0 hours was used for Lyumjev. Check your insulin settings — already migrated records are not updated afterwards.* Check your insulin settings when you see it.
+Kun päivität, **AAPS** säilyttää insuliinin ja DIA:n, jotka v3:n profiilin vaihtoihin on jo tallennettu. Jos se löytää vanhempia merkintöjä, joiden insuliini on tiedossa mutta DIA ei, se käyttää niille oletus-DIA:ta ja näyttää kerran viestin, esimerkiksi *Vanhemmissa merkinnöissä ei ollut insuliinin vaikutusaikaa, joten insuliinille Lyumjev käytettiin 9,0 tunnin kestoa. Tarkista insuliiniasetuksesi — jo siirrettyjä merkintöjä ei päivitetä jälkikäteen.* Tarkista insuliiniasetuksesi, kun näet viestin.
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+Kun [tuot asetukset](../Maintenance/ExportImportSettings.md), jotka on viety **AAPS** 3.x:stä, **AAPS** lisää varmuuskopion insuliinin insuliiniluetteloosi ja kertoo, mikä se on, esimerkiksi *Lisätty varmuuskopiosta insuliiniluetteloosi: Free-Peak Oref 38m 6h U100.* Tätä insuliinia ei ole vielä otettu käyttöön: valitse oikea insuliini, kun aktivoit profiilisi, ja tee tämä ennen kuin Nightscout lataa vanhemmat hoitosi.
 
 ```{admonition} What you need to do
 :class: important
-To change the DIA or peak, add a new insulin with **+**, adjust it, save it and **▶ Activate** it. See [Changing the insulin in use](#Config-Builder-insulin-change-active).
+Jos haluat muuttaa DIA:ta tai huippua, lisää uusi insuliini **+**-painikkeella, säädä sitä, tallenna se ja aktivoi se (**▶ Aktivoi**). Katso [Käytössä olevan insuliinin vaihtaminen](#Config-Builder-insulin-change-active).
 ```
 
 ---
 
 (v4changes-remote-control)=
-## AAPSClient remote control needs pairing
+## AAPSClientin etäohjaus vaatii pariksi yhdistämisen
 
-In **AAPS** v3, **AAPSClient** controlled **AAPS** by writing care-portal treatments to Nightscout, and could not deliver a bolus.
+**AAPS** v3:ssa **AAPSClient** ohjasi **AAPS**:ää kirjoittamalla careportal-hoitoja Nightscoutiin, eikä se pystynyt annostelemaan bolusta.
 
-In **AAPS** v4, the client and the main phone are **paired** once, and every command is signed. The main phone checks and confirms each command, and a client can now also deliver a bolus.
+**AAPS** v4:ssä client ja pääpuhelin **yhdistetään pariksi** kerran, ja jokainen komento allekirjoitetaan. Pääpuhelin tarkistaa ja vahvistaa jokaisen komennon, ja client voi nyt myös annostella boluksen.
 
-- Each client has a **[role](#client-master-control-roles)** that limits what it may do.
-- While client control is on, the main phone is in **[hardened mode](#client-master-control-hardened-mode)**: treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied.
-- Each client gets a **[Nightscout token of its own](#client-master-control-own-token)** with only the rights it needs.
+- Jokaisella clientilla on **[rooli](#client-master-control-roles)**, joka rajoittaa, mitä se saa tehdä.
+- Kun client-ohjaus on päällä, pääpuhelin on **[kovennetussa tilassa](#client-master-control-hardened-mode)**: suoraan Nightscoutiin (verkkosivustolla, muissa sovelluksissa) kirjoitettuja hoitoja ja muutoksia ei enää oteta käyttöön.
+- Jokainen client saa **[oman Nightscout-käyttötunnisteen](#client-master-control-own-token)**, jossa on vain sen tarvitsemat oikeudet.
 
 ```{admonition} What you need to do
 :class: important
-Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). With an admin token on the main phone, the main phone shows a QR code that sets up and pairs the client in one scan. If you used to enter treatments on the Nightscout website, enter them on a paired client instead.
+Yhdistä jokainen **AAPSClient** pariksi pääpuhelimen kanssa: katso [Master ↔ Client -ohjaus](#client-master-control). Kun pääpuhelimessa on admin-käyttötunniste, pääpuhelin näyttää QR-koodin, joka määrittää clientin ja yhdistää sen pariksi yhdellä skannauksella. Jos syötit aiemmin hoitoja Nightscout-verkkosivustolla, syötä ne nyt sen sijaan pariksi yhdistetyllä clientilla.
 ```
 
 ---
 
-## Duplicate BG data now switches the loop to Low Glucose Suspend
+## Päällekkäiset verensokeritiedot vaihtavat nyt loopin Low Glucose Suspend -tilaan
 
-When **AAPS** receives the same BG reading twice (a red warning badge on the BG source shortcut in the bottom bar), it cannot calculate your trend reliably, so it stops giving correction insulin.
+Kun **AAPS** saa saman verensokerilukeman kahdesti (punainen varoitusmerkki alapalkin verensokerilähteen pikakuvakkeessa), se ei pysty laskemaan trendiäsi luotettavasti, joten se lopettaa korjausinsuliinin antamisen.
 
-In **AAPS** v3 this happened quietly in the background: your loop still showed as **Closed Loop**, even though it could no longer correct.
+**AAPS** v3:ssa tämä tapahtui huomaamatta taustalla: looppisi näkyi edelleen tilassa **Closed Loop**, vaikka se ei enää pystynyt korjaamaan.
 
-In **AAPS** v4 the change is visible. Closed loop vaihdetaan **Low Glucose Suspend** -tilaan, ja loop-ikkuna kertoo syyn: *"LGS-tila verensokerilähteen kaksoisarvojen vuoksi"*. **AAPS** can still reduce or suspend your basal to protect you against lows.
+**AAPS** v4:ssä muutos näkyy. Closed loop vaihdetaan **Low Glucose Suspend** -tilaan, ja loop-ikkuna kertoo syyn: *"LGS-tila verensokerilähteen kaksoisarvojen vuoksi"*. **AAPS** voi edelleen pienentää tai keskeyttää basaalisi suojatakseen sinua matalilta verensokereilta.
 
 ```{admonition} What you need to do
 :class: important
-Find and remove the duplicate readings — see [BG warning sign](#aaps-screens-bg-warning-sign).
+Etsi ja poista päällekkäiset lukemat – katso [Verensokerin varoitusmerkki](#aaps-screens-bg-warning-sign).
 
-Once they are gone, **AAPS** stays in **Low Glucose Suspend**. It does not go back to **Closed Loop** on its own: press and hold the loop icon and select **Closed Loop** again.
+Kun ne on poistettu, **AAPS** pysyy **Low Glucose Suspend** -tilassa. Se ei palaa itsestään **Closed Loop** -tilaan: paina loop-kuvaketta pitkään ja valitse uudelleen **Closed Loop**.
 ```
 
 ---
 
 (v4changes-tidepool)=
-## Tidepool: data now shows under the device name AAPS
+## Tidepool: tiedot näkyvät nyt laitenimellä AAPS
 
-In **AAPS** v3, the data uploaded to [Tidepool](../SettingUpAaps/Tidepool.md) was shown in Tidepool under another device name.
+**AAPS** v3:ssa [Tidepooliin](../SettingUpAaps/Tidepool.md) lähetetyt tiedot näkyivät Tidepoolissa toisella laitenimellä.
 
-In **AAPS** v4, the data is shown under the device name **AAPS**. After the update, **AAPS** starts a new data set in Tidepool. Your older data stays in Tidepool under the old device name.
+**AAPS** v4:ssä tiedot näkyvät laitenimellä **AAPS**. Päivityksen jälkeen **AAPS** aloittaa Tidepoolissa uuden tietojoukon. Vanhemmat tietosi jäävät Tidepooliin vanhalle laitenimelle.
 
 ```{admonition} What you need to do
 :class: important
-Usually nothing: new data simply appears under **AAPS**.
+Yleensä mitään ei tarvitse tehdä: uudet tiedot näkyvät yksinkertaisesti nimellä **AAPS**.
 
-**Älä** suorita toimintoa ”**Täysi synkronointi**”, kun vanhat tiedot ovat vielä Tidepoolissa: samat tiedot olisivat silloin siellä kahteen kertaan. Jos haluat kaikki tietosi uudelle nimelle, käytä ensin [Tidepool-näkymän](#tidepool-menu) ”**Poista kaikki tiedot**” -painiketta (se poistaa myös **AAPS**:n lataamat vanhat tiedot) ja suorita sitten ”**Täysi synkronointi**”. Only the data still stored in **AAPS** on your phone can be uploaded again.
+**Älä** suorita toimintoa ”**Täysi synkronointi**”, kun vanhat tiedot ovat vielä Tidepoolissa: samat tiedot olisivat silloin siellä kahteen kertaan. Jos haluat kaikki tietosi uudelle nimelle, käytä ensin [Tidepool-näkymän](#tidepool-menu) ”**Poista kaikki tiedot**” -painiketta (se poistaa myös **AAPS**:n lataamat vanhat tiedot) ja suorita sitten ”**Täysi synkronointi**”. Vain ne tiedot, jotka ovat vielä tallessa puhelimesi **AAPS**:ssä, voidaan lähettää uudelleen.
 ```
 
 ---

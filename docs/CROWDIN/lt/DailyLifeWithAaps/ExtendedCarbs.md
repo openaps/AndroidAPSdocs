@@ -3,7 +3,7 @@
 
 ## Kas yra i-AV ir kada jie naudingi?
 
-Vykdant įprastą pompos terapiją, ištęstos dozės yra tinkamas būdas susitvarkyti su riebiu ar kitokiu lėtai įsisavinamu maistu, kuris padidina gliukozės kiekį kraujyje ilgiau nei daro insulinas. Tačiau naudojant ciklą ištęsti bolusai nėra tokie prasmingi (ir sukelia techninių sunkumų), nes iš esmės tai yra fiksuota aukšta laikina valandinė bazė, o tai prieštarauja ciklo veikimui: ciklas valandinę bazę keičia dinamiškai. For details see [extended bolus](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) below.
+Vykdant įprastą pompos terapiją, ištęstos dozės yra tinkamas būdas susitvarkyti su riebiu ar kitokiu lėtai įsisavinamu maistu, kuris padidina gliukozės kiekį kraujyje ilgiau nei daro insulinas. Tačiau naudojant ciklą ištęsti bolusai nėra tokie prasmingi (ir sukelia techninių sunkumų), nes iš esmės tai yra fiksuota aukšta laikina valandinė bazė, o tai prieštarauja ciklo veikimui: ciklas valandinę bazę keičia dinamiškai. Daugiau informacijos pateikiama toliau, skyriuje apie [ištęstą bolusą](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment).
 
 Tačiau vis tiek reikia susitvarkyti su tokiais patiekalais. Todėl AAPS palaiko vadinamuosius ištęstus angliavandenius, arba i-AV.
 
@@ -15,7 +15,7 @@ i-AV yra angliavandeniai, kurie paskirstomi per kelias valandas. Įprastam maist
 
 Norėdami įvesti i-AV, atverkite langą **Angliavandeniai** (**Terapija** → **Angliavandeniai**), įveskite visą angliavandenių kiekį, lauke **Trukmė** nustatykite trukmę ir, jei reikia, lauke **Angliavandenių laikas** paslinkite pradžią (*toliau pateikti skaičiai yra tik pavyzdžiai; turėsite išbandyti savo reikšmes, kad gliukozė reaguotų taip, kaip jums reikia*):
 
-![Enter carbs](../images/eCarbs_Dialog.png)
+![Įvesti angliavandenius](../images/eCarbs_Dialog.png)
 
 i-AV pagrindiniame ekrane: skaičius skliaustuose lauke **AAO** rodo dar laukiamus angliavandenius, o grafike **AAO** kiekvienas būsimas i-AV įrašas rodomas oranžine žyme. Jei nematote grafiko **AAO**, pridėkite jį mygtuku **Pridėti grafiką** po grafikais (žr. [AAPS ekranai](../DailyLifeWithAaps/AapsScreens.md)).
 
@@ -45,19 +45,19 @@ Naudinga žinoti:
 
 ______________________________________________________________________
 
-A way to handle fat and protein with that feature is described here: [https://adriansloop.blogspot.com/2018/04/page-margin-0.html](https://adriansloop.blogspot.com/2018/04/page-margin-0.html)
+Vienas būdas, kaip naudojant šią funkciją atsižvelgti į riebalus ir baltymus, aprašytas čia: [https://adriansloop.blogspot.com/2018/04/page-margin-0.html](https://adriansloop.blogspot.com/2018/04/page-margin-0.html)
 
 ______________________________________________________________________
 
-## Recommended setup, example scenario, and important notes
+## Rekomenduojami nustatymai, pavyzdys ir svarbios pastabos
 
-The recommended setup is to use the OpenAPS SMB APS plugin, with SMBs enabled as well as the *Enable SMB with COB* preference being enabled.
+Rekomenduojama naudoti OpenAPS SMB APS įskiepį: turi būti įjungti SMB ir nustatymas *Naudoti SMB su AAO*.
 
 Pavyzdžiui, valgant picą, galima iš anksto suleisti (dalinį) bolusą per *Boluso patarėją*, o tada lange *Angliavandeniai* įvesti likusius angliavandenius 4–6 valandų trukmei, pradedant po 1 ar 2 valandų.
 
 Kad būtų greičiau, *Boluso patarėjas* gali pridėti i-AV už jus: po lauku **Angliavandeniai** pasirinkite [maisto tipą](#AapsScreens-carbs-type) **Pyragas** arba **Pica** (žr. aukščiau). Kiekiai ir laikas yra fiksuoti, todėl, jei norite kitų reikšmių, naudokite langą *Angliavandeniai*.
 
-**Important notes:** You'll need to try out and see which concrete values work for you of course. You might also carefully adjust the setting *max minutes of basal to limit SMB to* to make the algorithm more or less aggressive. Valgant maistą, kuriame mažai angliavandenių ir daug riebalų / baltymų, gali pakakti naudoti tik i-AV be rankinių bolusų (žr. tinklaraščio įrašą aukščiau). Kai sukuriami i-AV, taip pat sukuriamas terapijos įrašas (pastaba), kuriame užfiksuojami visi įvesti duomenys, kad būtų lengviau juos patikrinti ir patobulinti.
+**Svarbu:** turėsite išbandyti, kokios konkrečios reikšmės jums tinka. Taip pat galite atsargiai keisti nustatymą *Maksimalus bazės minučių skaičius SMB ribai*, kad algoritmas veiktų daugiau arba mažiau agresyviai. Valgant maistą, kuriame mažai angliavandenių ir daug riebalų / baltymų, gali pakakti naudoti tik i-AV be rankinių bolusų (žr. tinklaraščio įrašą aukščiau). Kai sukuriami i-AV, taip pat sukuriamas terapijos įrašas (pastaba), kuriame užfiksuojami visi įvesti duomenys, kad būtų lengviau juos patikrinti ir patobulinti.
 
 (extended-bolus-and-why-they-wont-work-in-closed-loop-environment)=
 ## Ištęsti bolusai ir kodėl jie neveikia uždarajame cikle
@@ -92,11 +92,11 @@ Meniu **Valdymas** rodomas mygtukas **Atšaukti** su greičiu ir praėjusiu / vi
 (why-extended-boluses-won-t-work-in-a-closed-loop-environment)=
 ### Kodėl ištęstas bolusas neveiks uždaro ciklo aplinkoje
 
-1. Ciklas nustato, kad dabar reikia leisti 1,55 V/val. Algoritmui nesvarbu, ar tai leidžiama kaip ištęstas bolusas, ar kaip laikina bazė. Tiesą sakant, kai kurios pompos naudoja ištęstus bolusus. Kas tada atsitinka? Most pump drivers then stop the extended bolus -> You didn't even need to start it.
+1. Ciklas nustato, kad dabar reikia leisti 1,55 V/val. Algoritmui nesvarbu, ar tai leidžiama kaip ištęstas bolusas, ar kaip laikina bazė. Tiesą sakant, kai kurios pompos naudoja ištęstus bolusus. Kas tada atsitinka? Dauguma pompų tvarkyklių tada sustabdo ištęstą bolusą -> jo net nereikėjo pradėti.
 
 2. Jeigu įvedėte ištęstą bolusą, kas turėtų atsitikti modelyje?
 
    1. Ar jis turėtų būti laikomas neutraliu dydžiu kartu su nustatyta valandine baze ir ciklas turėtų remtis juo kaip pagrindu? Tada ciklas taip pat turėtų galėti sumažinti bolusą, jei, pvz., glikemija tampa per žema ir visas „neutralus“ insulinas atimamas?
    2. Ar reikia tiesiog pridėti ištęstą bolusą? Taigi turėtų būti leidžiama toliau uždaram ciklui veikti? Net blogiausios hipoglikemijos atveju? Nemanau, kad tai geras dalykas: kai yra numatoma hipoglikemija, tačiau nėra imamasi jokių priemonių jos išvengti?
 
-3. Į aktyvaus insulino kiekį, kurį kaupia ištęstas bolusas, yra atsižvelgiama po 5 minučių atliekant kitą skaičiavimą. Atitinkamai ciklas sumažintų valandinę bazę. So not much changes... except that the possibility of hypo avoidance is taken.
+3. Į aktyvaus insulino kiekį, kurį kaupia ištęstas bolusas, yra atsižvelgiama po 5 minučių atliekant kitą skaičiavimą. Atitinkamai ciklas sumažintų valandinę bazę. Taigi nedaug kas pasikeičia... išskyrus tai, kad prarandama galimybė išvengti hipoglikemijos.

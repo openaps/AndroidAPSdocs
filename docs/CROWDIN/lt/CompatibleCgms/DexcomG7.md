@@ -57,11 +57,11 @@ Jei norite Dexcom programėlės pranešimus skaityti be xDrip ir kaip patikimą 
 
   ![Prieigos prie pranešimų sąrašas](../images/xDrip_Companion_NotificationAccess1.png)
 
-- Jei **Allow notification access** yra pilkas (*Controlled by Restricted Setting*), Android jį blokuoja, nes xDrip buvo įdiegtas ne iš Play Store:
+- Jei **Leisti pasiekti pranešimus** yra pilkas (*Valdoma apriboto nustatymo*), Android jį blokuoja, nes xDrip buvo įdiegtas ne iš Play Store:
 
   ![Prieiga prie pranešimų valdoma apribotu nustatymu](../images/xDrip_Companion_Restricted.png)
 
-  Atverkite xDrip programėlės informaciją (ilgai spauskite xDrip piktogramą > **App info**), viršuje dešinėje spauskite trijų taškų meniu ir pasirinkite **Allow restricted settings** (leisti apribotus nustatymus). Tada grįžkite į prieigos prie pranešimų ekraną ir leiskite prieigą.
+  Atverkite xDrip programėlės informaciją (ilgai spauskite xDrip piktogramą > **Programos informacija**), viršuje dešinėje spauskite trijų taškų meniu ir pasirinkite **Leisti apribotus nustatymus** (Allow restricted settings). Tada grįžkite į prieigos prie pranešimų ekraną ir leiskite prieigą.
 
   ![Programėlės informacija: Allow restricted settings](../images/xDrip_Companion_AllowRestricted.png)
 
@@ -80,7 +80,7 @@ Su **Companion Bluetooth** xDrip gauna tikslų kiekvieno rodmens laiką ir kitim
   ![xDrip Bluetooth Settings: Companion Bluetooth](../images/xDrip_Companion_Bluetooth.png)
 
 - Tai veikia ne visuose telefonuose ir ne visose Android versijose. Jei pastebite problemų, šią funkciją išjunkite.
-- Jei senas Dexcom jutiklis vis dar yra telefono Bluetooth sąraše, xDrip gali klausytis ne to jutiklio: Android **Settings** > **Connected devices** (Nustatymai, Prijungti įrenginiai) pamirškite jutiklius, kurių nebenaudojate.
+- Jei senas Dexcom jutiklis vis dar yra telefono Bluetooth sąraše, xDrip gali klausytis ne to jutiklio: Android skiltyje **Nustatymai** > **Prijungti įrenginiai** (Settings, Connected devices) pamirškite jutiklius, kurių nebenaudojate.
 - Companion Bluetooth sukurtas G7 jutikliui. Su ONE+ ir Stelo naudokite pranešimus.
 
 ### Konfigūravimas AAPS
@@ -94,7 +94,7 @@ Reikia 9.0 ar naujesnės versijos
 
 - Išjunkite programėlę, kuri anksčiau buvo prijungta prie jutiklio: pašalinkite programėlę arba naudokite „Force Stop“ (priverstinai sustabdyti). Programėlės nustatymuose išjunkite leidimą „Nearby Devices“ (netoliese esantys įrenginiai). Apribokite programėlės baterijos naudojimą.
 
-- Pamirškite jutiklį Bluetooth nustatymuose: Android nustatymuose susietų įrenginių sąraše raskite jutiklį ir pasirinkite „Forget“ (pamiršti). Dexcom G7 jutiklių pavadinimai prasideda DXCM.
+- Pamirškite jutiklį Bluetooth nustatymuose: Android nustatymuose susietų įrenginių sąraše raskite jutiklį ir pasirinkite „Pamiršti“ (Forget). Dexcom G7 jutiklių pavadinimai prasideda DXCM.
 
 - Venkite kitų jutiklių trikdžių: laikykite senus Dexcom jutiklius už Bluetooth ryšio ribų.
 
@@ -146,7 +146,7 @@ Palyginti su kitais šiame puslapyje aprašytais būdais, Pranešimų skaitytuva
 
   ![Prieiga prie pranešimų leista AAPS programėlei](../images/NotificationReader_AccessOn.png)
 
-- Jei **Allow notification access** yra pilkas (*Controlled by Restricted Setting*), Android jį blokuoja, nes **AAPS** įdiegta ne iš Play Store. Atverkite **AAPS** programėlės informaciją (ilgai spauskite **AAPS** piktogramą > **App info**), viršuje dešinėje spauskite trijų taškų meniu ir pasirinkite **Allow restricted settings**. Tada grįžkite į prieigos prie pranešimų ekraną ir leiskite prieigą.
+- Jei **Leisti pasiekti pranešimus** yra pilkas (*Valdoma apriboto nustatymo*), Android jį blokuoja, nes **AAPS** įdiegta ne iš Play Store. Atverkite **AAPS** programėlės informaciją (ilgai spauskite **AAPS** piktogramą > **Programos informacija**), viršuje dešinėje spauskite trijų taškų meniu ir pasirinkite **Leisti apribotus nustatymus**. Tada grįžkite į prieigos prie pranešimų ekraną ir leiskite prieigą.
 - Rodmenys **AAPS** atsiranda, kai Dexcom programėlė parodo naują reikšmę.
 
 ```{warning}

@@ -35,7 +35,7 @@ Le [système Omnipod](https://www.omnipod.com/current-podders/resources/omnipod-
 
 - ![Omnipod_Pod](../images/omnipod/Omnipod_Pod.png)  **Dispositif d'injection d'Insuline**
 
-> Component that will interpret commands received from the Pod communication device originating from your AAPS enabled phone.
+> Composant qui interprète les commandes reçues du périphérique de communication Pod, qui viennent de votre téléphone équipé d'AAPS.
 > 
 > > - Un nouveau pod Omnipod (génération Eros - **PAS DASH**)
 
@@ -47,7 +47,7 @@ Sur cette page, **RileyLink** désigne n'importe lequel des périphériques de c
 
 **SÉCURITÉ D'ABORD** - ne pas essayer ce processus dans un environnement où vous ne pouvez pas récupérer une erreur (pods supplémentaires, insuline, RileyLink chargé et les smartphones sont nécessaires).
 
-**Votre PDM Omnipod ne fonctionnera plus après l'activation de votre pod par le driver AAPS Omnipod**. Vous avez précédemment utilisé votre PDM Omnipod pour envoyer des commandes à votre pod Omnipod Eros. Un pod Omnipod Eros ne permet qu'à un seul appareil de communiquer avec lui. L'appareil qui active le pod avec succès est le seul appareil autorisé à communiquer avec lui à partir de ce moment. Cela signifie qu'une fois que vous activez un pod Omnipod Eros avec votre RileyLink via le pilote AAPS Omnipod, **vous ne pourrez plus utiliser votre PDM avec votre pod**. Le pilote AAPS Omnipod avec le RileyLink est maintenant votre PDM. *This does NOT mean you should throw away your PDM, it is recommended to keep it around as a backup, and for emergencies when AAPS is not working correctly.*
+**Votre PDM Omnipod ne fonctionnera plus après l'activation de votre pod par le driver AAPS Omnipod**. Vous avez précédemment utilisé votre PDM Omnipod pour envoyer des commandes à votre pod Omnipod Eros. Un pod Omnipod Eros ne permet qu'à un seul appareil de communiquer avec lui. L'appareil qui active le pod avec succès est le seul appareil autorisé à communiquer avec lui à partir de ce moment. Cela signifie qu'une fois que vous activez un pod Omnipod Eros avec votre RileyLink via le pilote AAPS Omnipod, **vous ne pourrez plus utiliser votre PDM avec votre pod**. Le pilote AAPS Omnipod avec le RileyLink est maintenant votre PDM. *Cela ne veut PAS dire que vous devez jeter votre PDM : il est conseillé de le garder comme solution de secours, et pour les urgences quand AAPS ne fonctionne pas correctement.*
 
 **Un seul RileyLink à la fois peut communiquer avec un pod.** **AAPS** se souvient d'un seul RileyLink appairé. Si vous en appairez un autre, il remplace le précédent.
 
@@ -828,7 +828,7 @@ Certains éléments sont propres à la façon dont le pod Omnipod diffère des p
 
 Les âges de l'**insuline** et de la **canule** dans la [ligne d'état](#screens-sensor-level-battery) de l'écran principal sont **remis** à 0 jour et 0 heure **après chaque changement de pod**. C'est dû à la façon dont la pompe Omnipod est construite et opérationnelle. La **pile de la pompe** et le **réservoir d'insuline** sont intégrés à l'intérieur de chaque pod. Puisque le pod insère la canule directement dans la peau au niveau du site d'application pod, il n'y a pas de tubulure traditionnelle dans les pompes Omnipod. *Par conséquent, après un changement de pod, l'âge de chacune de ces valeurs sera automatiquement réinitialisé à zéro.* **L'âge de la pile pompe** n'est pas indiqué car la durée de vie de la pile du pod sera toujours plus grande que celle du pod (maximum 80 heures).
 
-![Expanded status panel of a patch pump: cannula and insulin ages at 0h after a pod change, no pump battery row](../images/omnipod/Actions_Tab.png)
+![Panneau d'état développé d'une pompe patch : âges de la canule et de l'insuline à 0h après un changement de pod, pas de ligne pour la pile de la pompe](../images/omnipod/Actions_Tab.png)
 
 ### Niveaux
 
@@ -896,7 +896,7 @@ Aucune session de Pod actif détectée. Cette alerte peut être temporairement r
 
 Alerte informative que le Pod a été suspendu.
 
-#### Echec Paramétrage Profil Basal. L'injection peut être suspendue ! Please manually refresh the Pod status on the pump screen and resume delivery if needed.
+#### Echec Paramétrage Profil Basal. L'injection peut être suspendue ! Veuillez actualiser manuellement l'état du Pod sur l'écran de la pompe et reprendre l'injection si nécessaire.
 
 Alerte informative indiquant que le réglage du profil basal du Pod a échoué. Ouvrez l'écran de la pompe Omnipod et appuyez sur **Actualiser**, puis sur **Reprendre l'injection** si nécessaire.
 

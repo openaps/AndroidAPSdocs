@@ -1,30 +1,30 @@
 # Equil
 
-These instructions are for configuring the Equil insulin pump.
+Nämä ohjeet koskevat Equil-insuliinipumpun määrittämistä.
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-## Pump capabilities with AAPS
+## Pumpun ominaisuudet AAPS:n kanssa
 
-* Tubeless patch pump that communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Säiliön täyttäminen, esitäyttö (priming) ja akun vaihto tehdään pumpun ohjatuissa toiminnoissa, joten **Pumpun pariston vaihto** -toimintoa ei tarjota.
-* **Esitäyttö/täyttö** on tarjolla **Hallinta**-paneelissa, pikatoimintopalkissa ja päänäkymän laajennetussa tilapaneelissa. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
-* While the pump is suspended or stopped, **AAPS** records a 0 U/h temporary basal, so no basal insulin is counted in IOB.
-* DST and timezone changes must be handled manually.
+* Letkuton patch-pumppu, joka viestii **AAPS**:n kanssa puhelimesi oman Bluetoothin kautta ilman erillistä viestintälaitetta.
+* **AAPS** käsittelee Equilia patch-pumppuna, jossa on 200 U:n säiliö: päänäkymässä näkyvät patch-pumpun tilavalot. Säiliön täyttäminen, esitäyttö (priming) ja akun vaihto tehdään pumpun ohjatuissa toiminnoissa, joten **Pumpun pariston vaihto** -toimintoa ei tarjota.
+* **Esitäyttö/täyttö** on tarjolla **Hallinta**-paneelissa, pikatoimintopalkissa ja päänäkymän laajennetussa tilapaneelissa. Käytä sitä vain, kun pumppu on **irti pohjalevystään**, jolloin insuliini menee ilmaan: kuten mitään muutakaan esitäyttöä, sitä ei lasketa IOB:hen, joten esitäyttö pumpun ollessa kiinnitettynä antaa insuliinia, josta loop ei tiedä.
+* Kun pumppu on keskeytetty tai pysäytetty, **AAPS** kirjaa 0 U/h:n tilapäisen basaalin, joten basaali-insuliinia ei lasketa mukaan IOB:hen.
+* Kesäajan ja aikavyöhykkeen muutokset on hoidettava käsin.
 
-## Hardware and software requirements
-* **Compatible Equil hardware**
+## Laitteisto- ja ohjelmistovaatimukset
+* **Yhteensopivat Equil-laitteet**
 
-  Currently Equil 5.3 and 5.4 are supported.
+  Tällä hetkellä Equil 5.3 ja 5.4 ovat tuettuja.
 
-* **AAPS** built and installed using the [Build APK](../SettingUpAaps/BuildingAaps.md) instructions
+* **AAPS** rakennettuna ja asennettuna [AAPS:n rakentaminen](../SettingUpAaps/BuildingAaps.md) -ohjeiden mukaan
 
-## Setup
+## Käyttöönotto
 
-### Select Equil pump
+### Valitse Equil-pumppu
 
 Avaa vasemman yläkulman **valikko** (☰), valitse **[Kokoonpano](#Config-Builder-pump)** ja valitse kohdasta **Pumppu** vaihtoehto **Equil**.
 
@@ -32,75 +32,75 @@ Kun se on valittu, **Equil**-kortissa näkyy kaksi painiketta, **Asetukset** ja 
 
 ![Equil-lisäosa valittuna kohdassa Kokoonpano > Pumppu](../images/v4/Pumps/equil_enabled.png)
 
-**Avaa lisäosa** (tai **Hallinta** → **Pumppu**) avaa Equil-pumppunäkymän. Before a pump is paired it looks like this:
+**Avaa lisäosa** (tai **Hallinta** → **Pumppu**) avaa Equil-pumppunäkymän. Ennen kuin pumppu on yhdistetty pariksi, näkymä näyttää tältä:
 
-![Equil pump screen before pairing](../images/v4/Pumps/equil_pump_screen.png)
+![Equil-pumppunäkymä ennen pariksi yhdistämistä](../images/v4/Pumps/equil_pump_screen.png)
 
-### Settings
+### Asetukset
 
 Avaa Equil-asetukset **Equil**-kortin **Asetukset**-painikkeella tai pumppunäkymän oikean yläkulman rataskuvakkeella.
 
-![Equil driver settings](../images/v4/Pumps/equil_settings.png)
+![Equil-ajurin asetukset](../images/v4/Pumps/equil_settings.png)
 
 * **Paristo vähissä -hälytys**: varoittaa, kun pumpun akun varaus on vähissä.
 * **Säiliö vähissä -hälytys**: varoittaa, kun säiliössä on vähän insuliinia.
 * **Hälytysääni**: miten pumppu hälyttää: **Äänetön**, **Vain värinä**, **Vain ääni** tai **Värinä ja ääni**.
-* **Bolusnopeus**: kuinka nopeasti bolus annetaan: **1,5 U/min (vakio)**, **3 U/min**, **6 U/min** tai **12 U/min**. A faster bolus may give more occlusion alarms.
+* **Bolusnopeus**: kuinka nopeasti bolus annetaan: **1,5 U/min (vakio)**, **3 U/min**, **6 U/min** tai **12 U/min**. Nopeampi bolus voi aiheuttaa enemmän tukoshälytyksiä.
 
-![The Bolus speed choices in the Equil settings](../images/v4/Pumps/equil_bolus_speed.png)
+![Bolusnopeus-vaihtoehdot Equil-asetuksissa](../images/v4/Pumps/equil_bolus_speed.png)
 
 ```{admonition} Max basal and max bolus on the patch
 :class: note
-The patch itself refuses any basal rate above a maximum that **AAPS** programs into it. **AAPS** takes the higher of your **max basal** [setting](../SettingUpAaps/Preferences.md) and the highest hourly basal rate in your **Profile**, so the patch always accepts your profile and the temp basals the loop asks for. **AAPS** also sends your maximum allowed bolus to the patch.
+Patch-pumppu itse hylkää kaikki basaalitasot, jotka ylittävät **AAPS**:n siihen ohjelmoiman enimmäisarvon. **AAPS** käyttää suurempaa arvoista: **maksimibasaalitaso**-[asetuksesi](../SettingUpAaps/Preferences.md) tai **profiilisi** suurin tuntikohtainen basaalitaso, joten patch-pumppu hyväksyy aina profiilisi ja loopin pyytämät tilapäiset basaalit. **AAPS** lähettää patch-pumpulle myös suurimman sallitun boluksesi.
 
-When you change your **max basal** or **max bolus**, **AAPS** sends the new values to the patch automatically. They are also sent with every profile switch. There is nothing to set on the patch itself.
+Kun muutat **maksimibasaalitasoa** tai **maksimibolusta**, **AAPS** lähettää uudet arvot patch-pumpulle automaattisesti. Ne lähetetään myös jokaisen profiilin vaihdon yhteydessä. Patch-pumpussa itsessään ei ole mitään asetettavaa.
 ```
 
-### Pair the pump
+### Yhdistä pumppu pariksi
 
-Paina pumppunäkymässä **Yhdistä pariksi**. A wizard guides you through each step. The row of dots at the top shows how far along you are.
+Paina pumppunäkymässä **Yhdistä pariksi**. Ohjattu toiminto opastaa sinut jokaisen vaiheen läpi. Yläreunan pisterivi näyttää, kuinka pitkällä olet.
 
-If Android asks whether **AAPS** may find and connect to nearby devices, press **Allow**. **AAPS** needs this to find the pump.
+Jos Android kysyy, saako **AAPS** etsiä lähellä olevia laitteita ja muodostaa niihin yhteyden, paina **Salli**. **AAPS** tarvitsee tätä löytääkseen pumpun.
 
-![Android asking for permission to find nearby devices](../images/Equil/activate1.png)
+![Android pyytää lupaa lähellä olevien laitteiden etsimiseen](../images/Equil/activate1.png)
 
-The wizard has these steps. Paina **Seuraava** siirtyäksesi eteenpäin tai **Peruuta** poistuaksesi ohjatusta toiminnosta.
+Ohjatussa toiminnossa on nämä vaiheet. Paina **Seuraava** siirtyäksesi eteenpäin tai **Peruuta** poistuaksesi ohjatusta toiminnosta.
 
 1. **Profiili vaaditaan**: näytetään vain, jos et ole koskaan aktivoinut **profiilia** **AAPS**:ssä. Valitse käytettävä profiili ja paina **Aktivoi profiili**.
 1. **Kokoa pumppu**: kokoa pumppu, täytetty säiliö ja ladattu akku yhteen.
 
-   ![Assemble pump step](../images/Equil/activate2.png)
+   ![Kokoa pumppu -vaihe](../images/Equil/activate2.png)
 
-1. **Etsi pumppu**: **AAPS** etsii lähellä olevia Equil-pumppuja. Select your pump from the list.
+1. **Etsi pumppu**: **AAPS** etsii lähellä olevia Equil-pumppuja. Valitse pumppusi luettelosta.
 
-   ![Find Pump step with an Equil pump in the list](../images/Equil/find_pump.png)
-1. **Yhdistä laite pariksi**: voit syöttää yhdistämisen salasanan kohtaan **Aseta pariksi yhdistämisen salasana**. It must be 4 characters long, chosen from `ABCDEF0123456789`. Paina **Yhdistä pariksi**.
+   ![Etsi pumppu -vaihe, luettelossa Equil-pumppu](../images/Equil/find_pump.png)
+1. **Yhdistä laite pariksi**: voit syöttää yhdistämisen salasanan kohtaan **Aseta pariksi yhdistämisen salasana**. Sen on oltava 4 merkkiä pitkä, ja merkit valitaan joukosta `ABCDEF0123456789`. Paina **Yhdistä pariksi**.
 
-   ![Pair device step with the pairing password](../images/Equil/activate3.png)
+   ![Yhdistä laite pariksi -vaihe ja pariksi yhdistämisen salasana](../images/Equil/activate3.png)
 
-1. **Valitse insuliini**: näytetään vain, jos olet määrittänyt useamman kuin yhden insuliinin. Select the insulin in the reservoir.
+1. **Valitse insuliini**: näytetään vain, jos olet määrittänyt useamman kuin yhden insuliinin. Valitse säiliössä oleva insuliini.
 1. **Esitäyttö/täyttö**: pumppu **ei** saa olla pohjalevyllään. Paina **Esitäyttö/täyttö** ja täytä säiliötä, kunnes neulan kärjessä on insuliinipisara. Paina **Seuraava**.
 
    ![Esitäyttö / täyttö -vaihe](../images/Equil/prime_fill.png)
 1. **Pistokohtien kierto**: näytetään vain, jos **Hallitse pumpun pistokohtien kiertoa** on otettu käyttöön pistokohtien kierron asetuksissa. Napauta kohtaa, johon kiinnität pumpun, tai paina **Ohita**.
 1. **Kiinnitä pumppu**: kiinnitä pumppu pohjalevyynsä.
 
-   ![Attach pump step](../images/Equil/attach_pump.png)
+   ![Kiinnitä pumppu -vaihe](../images/Equil/attach_pump.png)
 1. **Kanyylin esitäyttö**: kun pumppu on pohjalevyllä, paina **Poista ilma** poistaaksesi ilman kanyylista. Paina **Seuraava**.
 
-   ![Prime cannula step with the Purge air button](../images/Equil/prime_cannula.png)
+   ![Kanyylin esitäyttö -vaihe ja Poista ilma -painike](../images/Equil/prime_cannula.png)
 
 1. **Vahvista**: kiinnitä pumppu kehoosi ja paina **Valmis**.
 
-   ![Confirm step with the Finish button](../images/Equil/confirm.png)
+   ![Vahvista-vaihe ja Valmis-painike](../images/Equil/confirm.png)
 
 ```{warning}
-If you set your own pairing password (recommended for your safety), store it somewhere safe. The password is saved in the pump. The pump asks for it at every new pairing until you unpair it properly in **AAPS**. Until then, the pump also cannot be used with the original handheld controller (PDA).
+Jos asetat oman pariksi yhdistämisen salasanan (suositeltavaa turvallisuutesi vuoksi), säilytä se turvallisessa paikassa. Salasana tallennetaan pumppuun. Pumppu kysyy sitä jokaisessa uudessa pariksi yhdistämisessä, kunnes purat pariliitoksen asianmukaisesti **AAPS**:ssä. Siihen asti pumppua ei voi käyttää myöskään alkuperäisen käsiohjaimen (PDA) kanssa.
 ```
 
-### Pump screen after pairing
+### Pumppunäkymä pariksi yhdistämisen jälkeen
 
-Once the pump is paired, the pump screen shows these buttons:
+Kun pumppu on yhdistetty pariksi, pumppunäkymässä näkyvät nämä painikkeet:
 
 * **Päivitä**: lukee pumpun tilan ja historiatiedot heti.
 * **Keskeytä** / **Jatka annostelua**: keskeyttää tai käynnistää uudelleen insuliinin annostelun.
@@ -108,25 +108,25 @@ Once the pump is paired, the pump screen shows these buttons:
   * **Kyllä, uusi infuusiosetti**: valitset pistokohdan, kanyyli täytetään ja **AAPS** kirjaa insuliinin vaihdon ja kanyylin vaihdon.
   * **Ei, vain säiliö tai paristo**: kanyylia ei täytetä, ja **AAPS** kirjaa vain insuliinin vaihdon.
 
-  After a reservoir change the battery level shows **-** until **AAPS** reads it again from the pump.
+  Säiliön vaihdon jälkeen akun varaustasona näkyy **-**, kunnes **AAPS** lukee sen uudelleen pumpusta.
 
-  ![The first step of Change reservoir asks about a new infusion set](../images/Equil/change_reservoir_question.png)
+  ![Vaihda säiliö -toiminnon ensimmäinen vaihe kysyy uudesta infuusiosetistä](../images/Equil/change_reservoir_question.png)
 
 * **Historia**: näyttää pumpun kirjaamat tapahtumat.
-* **Pura laitteen pariliitos**: opastaa sinut irrottamaan pumpun ja purkamaan sen yhdistämisen **AAPS**:stä. This stops insulin delivery, moves the pump plunger back to the bottom, and deletes the pairing.
+* **Pura laitteen pariliitos**: opastaa sinut irrottamaan pumpun ja purkamaan sen yhdistämisen **AAPS**:stä. Tämä pysäyttää insuliinin annostelun, siirtää pumpun männän takaisin pohjaan ja purkaa pariliitoksen.
 
-### Alarms
+### Hälytykset
 
-* The low insulin alarm sounds once at each level (10 U, 5 U and 2 U) and when the reservoir is empty. Paristo vähissä -hälytys kuuluu kerran 10 %:n ja kerran 5 %:n kohdalla. Each level alarms only once until the next reservoir change.
-* Pump alarms and stops are also recorded as announcements in the treatments, at the time the pump logged them, so you can see later when and why the pump stopped.
-* If the reservoir runs empty during a bolus, **AAPS** records only the insulin given until then and tells you both amounts.
+* Matalan insuliinimäärän hälytys kuuluu kerran kullakin tasolla (10 U, 5 U ja 2 U) sekä silloin, kun säiliö on tyhjä. Paristo vähissä -hälytys kuuluu kerran 10 %:n ja kerran 5 %:n kohdalla. Kukin taso hälyttää vain kerran seuraavaan säiliön vaihtoon asti.
+* Pumpun hälytykset ja pysähdykset kirjataan myös hoitoihin tiedotteina sillä hetkellä, jolloin pumppu ne kirjasi, joten näet myöhemmin, milloin ja miksi pumppu pysähtyi.
+* Jos säiliö tyhjenee boluksen aikana, **AAPS** kirjaa vain siihen mennessä annetun insuliinin ja kertoo sinulle molemmat määrät.
 
-## Where to get help
+## Mistä saat apua
 
-Development of the Equil driver is done by the community on a **volunteer** basis. Before requesting help, please:
+Equil-ajurin kehittää yhteisö **vapaaehtoisvoimin**. Ennen kuin pyydät apua:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **Lue** tämän dokumentaation asiaa koskeva kohta ja varmista, miten ominaisuuden on tarkoitus toimia.
+2. **Kysy** [Discordin](https://discord.gg/4fQUWHZ4Mw) *#AAPS*-kanavalla tai jollakin muulla [yhteisön kanavalla](../GettingHelp/WhereCanIGetHelp.md).
+3. **Ilmoita viasta**: hae ensin [olemassa olevista ilmoituksista (issues)](https://github.com/nightscout/AndroidAPS/issues); jos ongelmaasi ei ole listattu, avaa [uusi ilmoitus](https://github.com/nightscout/AndroidAPS/issues) ja liitä mukaan [lokitiedostosi](../GettingHelp/AccessingLogFiles.md).
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+Kun pyydät apua, kerro puhelimesi merkki ja malli, Android-versio, **AAPS**-versio sekä selkeä kuvaus ongelmasta (mikä muuttui ja milloin se viimeksi toimi).

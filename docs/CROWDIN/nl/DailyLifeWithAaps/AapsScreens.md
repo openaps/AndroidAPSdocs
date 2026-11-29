@@ -15,7 +15,7 @@ Dit is het eerste scherm dat je ziet als je **AAPS** opent. Het bevat de meeste 
 
 ### Sectie A - Bovenste balk
 
-* Het **menu** (☰) links opent het navigatiemenu met **Behandelingen geschiedenis**, **Historie bekijken**, **Statistieken**, **Profielhulp**, **Onderhoud**, **Setup Wizard**, **Configuratie** en meer.
+* Het **menu** (☰) links opent het navigatiemenu met **Behandelingen geschiedenis**, **Historie bekijken**, **Statistieken**, **Profielhulp**, **Onderhoud**, **Installatiewizard**, **Configuratie** en meer.
 * De **zoekbalk** vindt instellingen, dialoogvensters en documentatie. Begin gewoon te typen (zie [Overal zoeken](../DailyLifeWithAaps/GlobalSearch.md)).
 * Het pictogram **Instellingen** (tandwiel) rechts opent alle [instellingen](../SettingUpAaps/Preferences.md).
 
@@ -105,7 +105,7 @@ Na elke keuze is een bevestiging nodig.
 
 ```{admonition} Alarm: de pomp heeft de tijdelijke nul-basaalstand niet geaccepteerd :class: warning Als de pomp ontkoppeld is, houdt **AAPS** een tijdelijke basaalstand van nul op de pomp, en stelt die opnieuw in als hij ontbreekt. Als dit na 10 minuten nog steeds mislukt, geeft **AAPS** een urgent alarm: *"De pomp heeft de tijdelijke nul-basaalstand niet geaccepteerd. Mogelijk wordt er nog steeds basale insuline afgegeven. Controleer de pomp."* Het alarm wordt elke 15 minuten herhaald, totdat de tijdelijke basaalstand van nul is ingesteld of de ontkoppeling eindigt. Als je dit ziet, controleer dan je pomp: misschien geeft hij nog basale insuline, ook al toont **AAPS** hem als ontkoppeld.
 
-    <br />Let op: welke modi je kunt kiezen hangt af van je voortgang in de [Doelen](../SettingUpAaps/CompletingTheObjectives.md). Closed loop en LGS komen pas beschikbaar als je de doelen voltooit.
+    <br />Let op: welke modi je kunt kiezen hangt af van je voortgang in de [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md). Closed loop en LGS komen pas beschikbaar als je de leerdoelen voltooit.
     
     (aaps-screens-bg-warning-sign)=
     #### BG-waarschuwingsteken
@@ -458,7 +458,7 @@ Toont de gevoeligheid die [Autosens](#Open-APS-features-autosens) heeft gevonden
 
 Gevoeligheid is een berekening van je gevoeligheid voor insuline door sport, hormonen enz.
 
-Let op: je moet in [Doel 8](#objectives-objective8) zijn voordat gevoeligheidsdetectie/[Autosens](#Open-APS-features-autosens) de hoeveelheid toegediende insuline automatisch mag aanpassen. Voordat je dat doel hebt bereikt, wordt de lijn in je grafiek alleen ter informatie getoond.
+Let op: je moet in [Leerdoel 8](#objectives-objective8) zijn voordat gevoeligheidsdetectie/[Autosens](#Open-APS-features-autosens) de hoeveelheid toegediende insuline automatisch mag aanpassen. Voordat je dat leerdoel hebt bereikt, wordt de lijn in je grafiek alleen ter informatie getoond.
 
 ### Variabele gevoeligheid (VSENS)
 
@@ -548,13 +548,13 @@ De onderste navigatiebalk geeft toegang tot:
     
     ![Menu Behandelingen](../images/v4/Screens/treatments_sheet.png)
 
-* **Scènes** — alleen zichtbaar als je minstens één [scène](../DailyLifeWithAaps/Scenes.md) hebt, of een regel in **Automatisering** die is gemarkeerd als **Gebruikersactie**. It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. Het **potlood** bovenaan het menu opent **Beheren → Scènes**.
+* **Scènes** — alleen zichtbaar als je minstens één [scène](../DailyLifeWithAaps/Scenes.md) hebt, of een regel in **Automatisering** die is gemarkeerd als **Gebruikersactie**. Er opent een venster van waaruit je ze kunt starten; onderdelen die nu niet kunnen starten, zijn grijs, met de reden erbij. Het **potlood** bovenaan het menu opent **Beheren → Scènes**.
 
 * **Beheren** — de centrale plek voor alles wat je in **AAPS** beheert: Profiel, Insuline instellingen, Tijdelijk streefdoel, QuickWizard, Scènes, Automatisering, Voeding, Site rotatie, Pomp en Geautoriseerde clients. Daaronder staan acties voor apparaten en basaal, zoals Sensor ingebracht en Tijdelijk basaal. Sommige onderdelen verschijnen alleen als ze bij jouw opstelling horen. Zo hangen Prime/Vul en batterijwissel af van je pomp, en zijn Tijdelijk basaal, Vertraagde bolus en de Careportal-invoer verborgen in de [Eenvoudige modus](#preferences-simple-mode):
     
     ![Menu Beheren](../images/v4/Screens/manage_sheet.png)
 
-* **Doelen** — je voortgang in de [Doelen](../SettingUpAaps/CompletingTheObjectives.md); een badge toont hoeveel er zijn voltooid. Dit onderdeel verdwijnt zodra alle doelen zijn voltooid, en staat niet in **AAPSClient**.
+* **Leerdoelen** — je voortgang in de [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md); een badge toont hoeveel er zijn voltooid. Dit onderdeel verdwijnt zodra alle leerdoelen zijn voltooid, en staat niet in **AAPSClient**.
 
 (aaps-screens-notifications)=
 
@@ -620,7 +620,7 @@ Het veld **Koolhydraattijd** is voor een bolus vooraf: zo vertel je het systeem 
 
 ![Alarm instellen voor toekomstige koolhydraten](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-De herinnering start als de bolus is toegediend. Zolang hij loopt, telt een balk **Tijd om te eten** op het hoofdscherm af, met **Stop** en **+5 min**. **+5 min** zet het einde van het wachten vijf minuten later, en de balk toont de totale wachttijd. Als het zover is, gaat de herinnering af met een eigen geluid: een zachte kookwekker. Naast **Alarmen dempen** (het scherm blijft open) en **Dempen en sluiten** biedt het alarmscherm **+5 min**, dat opnieuw vijf minuten laat wachten. Als de herinnering is afgegaan, toont de balk *De tijd is om* met **+5 min** en **Negeren**; **Dempen en sluiten** haalt de balk ook weg. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. De balk en het alarm worden ook getoond in **AAPSClient** en op het [horloge](#WearOsSmartwatch-wizard-carb-time). De herinnering maakt geen timer in de klok-app van je telefoon. Laat Android **AAPS** geen alarmen instellen, dan vraagt de wizard je om in de Android-instellingen *Alarmen en herinneringen* toe te staan voor **AAPS**. Voor een koolhydraattijd in het verleden wordt de bel niet aangeboden.
+De herinnering start als de bolus is toegediend. Zolang hij loopt, telt een balk **Tijd om te eten** op het hoofdscherm af, met **Stop** en **+5 min**. **+5 min** zet het einde van het wachten vijf minuten later, en de balk toont de totale wachttijd. Als het zover is, gaat de herinnering af met een eigen geluid: een zachte kookwekker. Naast **Alarmen dempen** (het scherm blijft open) en **Dempen en sluiten** biedt het alarmscherm **+5 min**, dat opnieuw vijf minuten laat wachten. Als de herinnering is afgegaan, toont de balk *De tijd is om* met **+5 min** en **Negeren**; **Dempen en sluiten** haalt de balk ook weg. Zolang de herinnering loopt, laat een melding op de telefoon zien wanneer die afgaat, bijvoorbeeld *Gaat af om 19:25*, en toont de resterende tijd in de kop; het horloge toont deze melding niet nog een keer. De balk en het alarm worden ook getoond in **AAPSClient** en op het [horloge](#WearOsSmartwatch-wizard-carb-time). De herinnering maakt geen timer in de klok-app van je telefoon. Laat Android **AAPS** geen alarmen instellen, dan vraagt de wizard je om in de Android-instellingen *Alarmen en herinneringen* toe te staan voor **AAPS**. Voor een koolhydraattijd in het verleden wordt de bel niet aangeboden.
 
 ![De balk Tijd om te eten op het hoofdscherm, met +5 min en Stop](../images/main/main_eat_reminder_bar.png)
 

@@ -111,7 +111,7 @@
 
 При обновлении **AAPS** сохраняет инсулин и DIA, которые уже были записаны в ваших переключениях профиля в v3. Если находятся старые записи, где инсулин известен, а DIA нет, для них используется DIA по умолчанию, и один раз показывается сообщение, например *В старых записях не было длительности действия инсулина, поэтому для Lyumjev использовано 9,0 ч. Проверьте настройки инсулина — уже перенесенные записи потом не обновляются.* Увидев это сообщение, проверьте настройки инсулина.
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+Когда вы [импортируете настройки](../Maintenance/ExportImportSettings.md), экспортированные из **AAPS** 3.x, **AAPS** добавляет инсулин из этой резервной копии в ваш список инсулинов и сообщает, какой именно, например *Добавлено в ваш список инсулинов из резервной копии: Free-Peak Oref 38m 6h U100.* Этот инсулин еще не используется: выберите правильный инсулин при активации профиля и сделайте это до того, как Nightscout загрузит ваши старые записи терапии.
 
 ```{admonition} What you need to do
 :class: important

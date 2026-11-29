@@ -39,7 +39,7 @@ AAPS funguje s řadou inzulínových pump. Následující seznam ukazuje nyní p
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; ovladač ve vývoji, jen testovací sestavení)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) (je potřeba [další komunikační zařízení](#CompatiblePumps-additional-communication-device))
 
 ## Moje pumpa není v seznamu

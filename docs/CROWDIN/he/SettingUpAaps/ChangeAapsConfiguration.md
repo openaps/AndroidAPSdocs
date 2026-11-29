@@ -4,15 +4,15 @@
 
 יש שלוש דרכים לשנות את התצורה של **AAPS**. הבחירה בדרך היא רק עניין של נוחות או העדפה אישית, כי כל הדרכים מובילות לאותן הגדרות.
 
-These are as follows:
+הדרכים הן:
 
 1. המסך **הגדרות תצורה**,
 2. המסך **הגדרות**, או
 3. **הגדרות** של תוסף, שנפתחות מהקטגוריה שלו ב**הגדרות תצורה**.
 
-Here we explain which option is most convenient for each situation:
+כאן נסביר איזו אפשרות נוחה ביותר בכל מצב:
 
-## Configuration
+## תצורה
 
 יש לפתוח את ה**תפריט** (☰) בפינה השמאלית העליונה של המסך הראשי ולבחור **הגדרות תצורה**:
 
@@ -28,7 +28,7 @@ Here we explain which option is most convenient for each situation:
 
 ![המסך הגדרות עם הסעיפים שניתן להרחיב](../images/v4/Configuration/settings_overview.png)
 
-This is a good route if you are not really sure where to look for a configuration option, but it can be a bit tedious if you know you want to change the configuration for just one specific plugin.
+זו דרך טובה אם אינכם בטוחים היכן לחפש אפשרות תצורה, אך היא יכולה להיות מעט מסורבלת אם אתם יודעים שברצונכם לשנות את התצורה של תוסף מסוים אחד בלבד.
 
 התיעוד של ההגדרות נמצא [כאן](../SettingUpAaps/Preferences.md).
 

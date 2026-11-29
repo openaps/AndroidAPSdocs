@@ -1,20 +1,20 @@
-# Update with a browser (fork)
+# Aggiornare con un browser (fork)
 
 ```{tip}
-You built AAPS with **AAPS Builder**? You don't need this page: see [Updating AAPS with AAPS Builder](#aaps-builder-updates).
+Hai creato AAPS con **AAPS Builder**? Non ti serve questa pagina: vedi [Aggiornare AAPS con AAPS Builder](#aaps-builder-updates).
 ```
 
-## Build yourself instead of download
+## Crea l'app tu stesso invece di scaricarla
 
-**AAPS** is not available to download, due to regulations concerning medical devices. It is legal to build the app for your own use, but you must not give a copy to others! See [FAQ page](../UsefulLinks/FAQ.md) for details.
+**AAPS** non è disponibile per il download, a causa delle norme sui dispositivi medici. È legale creare l'app per uso personale, ma non devi dare una copia ad altri! Per i dettagli vedi la [pagina delle Domande frequenti (FAQ)](../UsefulLinks/FAQ.md).
 
 ```{note}
-Se vuoi aggiornare **AAPS** con il browser per la prima volta: copia il file di backup del tuo keystore sul tuo Google Drive. Then follow the [Browser Build **AAPS** procedure](../SettingUpAaps/BrowserBuild.md) instead of this guide. Invece di creare un nuovo keystore, devi selezionare quello che hai copiato dal tuo computer.
-This operation will be mandatory only the first time, then for successive upgrades you will be able to follow this guide.
+Se vuoi aggiornare **AAPS** con il browser per la prima volta: copia il file di backup del tuo keystore sul tuo Google Drive. Poi segui la [procedura della build da browser di **AAPS**](../SettingUpAaps/BrowserBuild.md) invece di questa guida. Invece di creare un nuovo keystore, devi selezionare quello che hai copiato dal tuo computer.
+Questa operazione è obbligatoria solo la prima volta. Per gli aggiornamenti successivi potrai seguire questa guida.
 ```
 
 ```{tip}
-**Switching to AAPS Builder?** [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) is the simpler browser build: no fork to sync, and you download the app directly from GitHub. You don't have to switch: this guide keeps working. If you switch, first get a copy of your keystore from your fork, as explained in [Coming from the previous browser build](#aaps-builder-from-fork). Otherwise the new build cannot update the AAPS on your phone.
+**Passi ad AAPS Builder?** [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) è la build da browser più semplice: non c'è nessun fork da sincronizzare e scarichi l'app direttamente da GitHub. Non sei obbligato a passare: questa guida continua a funzionare. Se passi, prima procurati una copia del tuo keystore dal tuo fork, come spiegato in [Se vieni dalla build da browser precedente](#aaps-builder-from-fork). Altrimenti la nuova build non potrà aggiornare l'AAPS sul tuo telefono.
 ```
 
 ## Panoramica dell'aggiornamento a una nuova versione di AAPS con il browser
@@ -24,13 +24,13 @@ This operation will be mandatory only the first time, then for successive upgrad
 :local: true
 ```
 
-In case you experience problems, see separate page for [browser build troubleshooting](../GettingHelp/BrowserBuildTroubleshooting.md).
+Se hai problemi, vedi la pagina separata sulla [risoluzione problemi della build da browser](../GettingHelp/BrowserBuildTroubleshooting.md).
 
-### Export your settings
+### Esporta le tue impostazioni
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+Esporta le impostazioni dalla versione di **AAPS** che hai sul telefono. Forse non ti servirà, ma meglio essere prudenti.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+Se non ricordi come fare, vedi la pagina [Creare e ripristinare i backup](ExportImportSettings.md).
 
 (Update-to-new-version-update-your-repo)=
 ### Aggiorna il tuo repository GitHub
@@ -38,78 +38,78 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 [Accedi a GitHub](https://github.com/login).
 
 1. Seleziona Repositories.
-2. Scroll down and select your own AndroidAPS repository.
+2. Scorri in basso e seleziona il tuo repository AndroidAPS.
 
-![Select AndroidAPS repo](../images/update/CI/GitHubUpdate1.png)
+![Seleziona il repository AndroidAPS](../images/update/CI/GitHubUpdate1.png)
 
 3. Controlla di usare la tua copia di AndroidAPS (Forked from nightscout/AndroidAPS)
-4. Tap Sync Fork to update it (the number of commits behind might differ from the picture)
+4. Tocca Sync Fork per aggiornarla (il numero di commit di ritardo può essere diverso da quello dell'immagine)
 
 
 
-![Sync AndroidAPS repo](../images/update/CI/GitHubUpdate2.png)
+![Sincronizza il repository AndroidAPS](../images/update/CI/GitHubUpdate2.png)
 
-5. Tap Update Branch
+5. Tocca Update Branch
 
-![Update AndroidAPS repo](../images/update/CI/GitHubUpdate3.png)
+![Aggiorna il repository AndroidAPS](../images/update/CI/GitHubUpdate3.png)
 
-Note: if you have modified your copy of AndroidAPS by mistake, you will see this screen. Discard all changes (commits) to return to the released version.
+Nota: se per errore hai modificato la tua copia di AndroidAPS, vedrai questa schermata. Scarta (Discard) tutte le modifiche (commit) per tornare alla versione rilasciata.
 
-![Discard rogue modifications](../images/update/CI/GitHubUpdate4.png)
+![Scarta le modifiche indesiderate](../images/update/CI/GitHubUpdate4.png)
 
 Ora hai sincronizzato (aggiornato) la tua copia con l'ultima release di **AAPS**. Ottimo lavoro.
 
 ![Repository sincronizzato](../images/update/CI/GitHubUpdate5.png)
 
-### Run the Workflow to Build the Signed APK
+### Avvia il workflow per creare l'APK firmato
 
-1. In your GitHub copy of AndroidAPS, select Actions.
+1. Nella tua copia di AndroidAPS su GitHub, seleziona Actions.
 2. Espandi All Workflows.
 3. Seleziona AAPS-CI
 
 ![Actions AAPS-CI](../images/update/CI/GitHubActions1.png)
 
-4. Scroll down and tap Run Workflow.
+4. Scorri in basso e tocca Run Workflow.
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Keep the branch set to master. In **Select AAPS Version**, check that **4.0.0**, the newest version at the top of the list, is selected. If your fork is not up to date, the preselected version is an older one: if you run the workflow with the form as it opens, you rebuild that older version and your app is not updated. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
+5. Lascia il branch impostato su master. In **Select AAPS Version** controlla che sia selezionata la **4.0.0**, la versione più recente in cima all'elenco. Se il tuo fork non è aggiornato, la versione preselezionata è più vecchia: se avvii il workflow con il modulo così com'è, ricrei quella versione più vecchia e la tua app non viene aggiornata. Scegli la [variante](#browserbuild-variant) (fullRelease), poi tocca Run workflow.
 
    ```{note}
-   The list of versions is part of the workflow in your fork. If **4.0.0** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   L'elenco delle versioni fa parte del workflow nel tuo fork. Se manca la **4.0.0**, il tuo fork non è ancora sincronizzato: torna a [Aggiorna il tuo repository GitHub](#Update-to-new-version-update-your-repo).
    ```
 
 
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. Vedrai il messaggio Workflow run was successfully requested. Aggiorna la pagina del browser e potrai seguire l'avanzamento della build. When the action completes, the AAPS CI action will show a green tick mark. Hai fatto con successo la build della versione aggiornata di **AAPS**. This means that the Master and Wear apk is now directly saved into your Google Drive (as per below). L'apk di AAPSClient si può scaricare da Github > nightscout > AndroidAPS [qui](https://github.com/nightscout/AndroidAPS/releases)
+6. Vedrai il messaggio Workflow run was successfully requested. Aggiorna la pagina del browser e potrai seguire l'avanzamento della build. Quando l'azione finisce, AAPS CI mostra un segno di spunta verde. Hai fatto con successo la build della versione aggiornata di **AAPS**. Questo significa che gli apk di Master e Wear vengono ora salvati direttamente sul tuo Google Drive (come qui sotto). L'apk di AAPSClient si può scaricare da Github > nightscout > AndroidAPS [qui](https://github.com/nightscout/AndroidAPS/releases)
 
 
-![Monitor Workflow](../images/update/CI/GitHubActions4.png)
+![Controlla il workflow](../images/update/CI/GitHubActions4.png)
 
 
 ### Installa l'APK di AAPS
 
 1. Apri il tuo Google Drive
-2. Browse into AAPS, select the new version folder and you will find both the phone and Android Wear versions.
+2. Entra nella cartella AAPS, seleziona la cartella della nuova versione e troverai sia la versione per il telefono sia quella per lo smartwatch (Wear).
 
 ![Posizione su Google Drive](../images/update/CI/GitHubActions5.png)
 
 ```{note}
-From September 2026, Google's [Android developer verification](#android-developer-verification) may block installing the APK by tapping the file, depending on your country. Le soluzioni gratuite sono spiegate in quella pagina.
+Da settembre 2026, la [verifica degli sviluppatori Android](#android-developer-verification) di Google può impedire di installare l'APK toccando il file, a seconda del tuo Paese. Le soluzioni gratuite sono spiegate in quella pagina.
 ```
 
 Continua [qui](#Update-to-new-version-check-aaps-version-on-phone)
 
 (update-browser-build-troubleshooting)=
 
-## Troubleshooting
+## Risoluzione problemi
 
 Se qualcosa va storto, niente panico.
 
-Take a breath!
+Respira!
 
-Then check if your problem is already documented: see [AAPS Builder troubleshooting](#aaps-builder-troubleshooting) if you build with **AAPS Builder**, or [Browser build troubleshooting](#aaps-ci-troubleshooting) otherwise.
+Poi controlla se il tuo problema è già documentato: vedi la [risoluzione problemi di AAPS Builder](#aaps-builder-troubleshooting) se usi **AAPS Builder**, oppure la [risoluzione problemi della build da browser](#aaps-ci-troubleshooting) negli altri casi.
 
-If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
+Se hai bisogno di altro aiuto, chiedi agli altri utenti di **AAPS** su [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) o su [Discord](https://discord.gg/4fQUWHZ4Mw).

@@ -1,15 +1,15 @@
 # Seguire AAPS (senza interazione con il sistema AAPS)
 
-In addition to the range of possibilities available for remotely controlling _and_ following **AAPS** which are described at [remote control](../RemoteFeatures/RemoteControl.md), there are several additional apps and devices which the community has developed, to simply follow numbers (glucose levels and other information), without interacting with **AAPS**.
+Oltre alle possibilità per controllare da remoto _e_ seguire **AAPS** descritte in [controllo remoto](../RemoteFeatures/RemoteControl.md), ci sono altre app e dispositivi sviluppati dalla comunità per seguire semplicemente i numeri (glicemia e altre informazioni), senza interagire con **AAPS**.
 
-A good overview of the extensive options available for following **AAPS** is at [Nightscout follower](https://nightscout.github.io/nightscout/downloaders/#) webpage.
+Una buona panoramica delle tante possibilità per seguire **AAPS** si trova nella pagina web [Nightscout follower](https://nightscout.github.io/nightscout/downloaders/#).
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-The most common strategies used in combination with **AAPS** are explained in more detail below.
+Le strategie più comuni da usare insieme ad **AAPS** sono spiegate meglio qui sotto.
 
 ## App per smartphone
 
@@ -22,25 +22,25 @@ The most common strategies used in combination with **AAPS** are explained in mo
 
 ![immagine](../images/remote_control_and_following/following_dexcom_follow.png)
 
-* Dexcom Follow is compatible with a wide range of handsets (both Android and iPhone). Dexcom Follow can be used even if you are not using the official Dexcom app to receive sensor data.
+* Dexcom Follow è compatibile con moltissimi telefoni (sia Android sia iPhone). Dexcom Follow si può usare anche se non usi l'app Dexcom ufficiale per ricevere i dati del sensore.
 
-* Many caregivers are familiar with Dexcom Follow, preferring its clear interface over something more complicated.
+* Molte persone che si prendono cura di qualcuno conoscono Dexcom Follow e ne preferiscono l'interfaccia chiara a qualcosa di più complicato.
 
-* Dexcom Follow is very good for teachers/grandparents and people who know very little about diabetes and sugar levels. It has customizable alerts (BG level, what sound to play etc.). Alarms can be completely switched off if needed, which is very useful if you have a sensor which is still settling down and creating multiple fake lows.
+* Dexcom Follow è molto adatta a insegnanti e nonni e a chi sa pochissimo di diabete e di livelli di glicemia. Ha avvisi personalizzabili (livello di glicemia, quale suono riprodurre ecc.). Gli allarmi si possono spegnere del tutto, se serve. È molto utile quando un sensore si sta ancora assestando e crea molte false ipoglicemie.
 
 #### Configurare Dexcom Follow: guida passo passo
 
-If you use the unofficial Dexcom app BYODA for receiving sensor data, you may be able to send invites to followers from within the BYODA app.
+Se usi l'app Dexcom non ufficiale BYODA per ricevere i dati del sensore, forse puoi inviare gli inviti ai follower direttamente dall'app BYODA.
 
 Non puoi più inviare email di invito ai follower Dexcom da app di terze parti. In xDrip la richiesta di invito darà solo il messaggio “invite not sent”.
 
-You must install the official Dexcom app, send the invite, and then uninstall the official app.
+Devi installare l'app Dexcom ufficiale, inviare l'invito e poi disinstallare l'app ufficiale.
 
-The steps to do this are as follows:
+I passaggi sono questi:
 
-1)  Install the official “Dexcom” app on _any_ smartphone (Android/iPhone), this can be the Follower phone, if it is more convenient. 2)  Log in with your Dexcom username and password, this is the same login details you would use for Dexcom Clarity, if you are already a current Dexcom/Clarity customer. Se non hai un account Dexcom, a questo punto puoi crearne uno nuovo.   
-3)  Scorri i menu di introduzione. 4)  Add “no code” for the sensor code. 5)  Under Transmitter SN select “enter manually” and enter any valid transmitter code (use one of your expired transmitter codes, if you know one, so it doesn’t interfere with the running of your current transmitter, they follow a specific format of certain numbers and letters: “NLNNNL” and only use certain combinations, so it’s easiest to use one you already know is valid). 6)  Quando l'app cerca il trasmettitore e il sensore, puoi invitare i follower: seleziona i tre puntini in alto a sinistra nell'app e aggiungi un nuovo follower. You can also use this if one of your followers has changed their handset and needs a fresh invite, here you can delete them from the follower list and resend a new invite email for them to use on their new handset. 7)  On the Follower phone, install Dexcom Follow by downloading it from the App Store (iPhone) or Play (Android). Set up the Dexcom Follow app, and you will be prompted to open your email to find the invite to be a Follower.    
-8)  You can now delete the official Dexcom G6 app.
+1)  Installa l'app “Dexcom” ufficiale su _uno qualsiasi_ degli smartphone (Android/iPhone). Può essere anche il telefono del follower, se è più comodo. 2)  Accedi con il tuo nome utente e la tua password Dexcom. Sono gli stessi dati di accesso che usi per Dexcom Clarity, se sei già un cliente Dexcom/Clarity. Se non hai un account Dexcom, a questo punto puoi crearne uno nuovo.   
+3)  Scorri i menu di introduzione. 4)  Come codice del sensore inserisci “no code”. 5)  In Transmitter SN seleziona “enter manually” e inserisci un codice valido di trasmettitore (se ne conosci uno, usa quello di un trasmettitore scaduto, così non interferisce con il funzionamento del trasmettitore attuale. I codici seguono un formato preciso di numeri e lettere, “NLNNNL”, e usano solo certe combinazioni: è più facile usarne uno che sai già essere valido). 6)  Quando l'app cerca il trasmettitore e il sensore, puoi invitare i follower: seleziona i tre puntini in alto a sinistra nell'app e aggiungi un nuovo follower. Puoi usarlo anche se uno dei tuoi follower ha cambiato telefono e ha bisogno di un nuovo invito: qui puoi toglierlo dall'elenco dei follower e inviargli di nuovo l'email di invito da usare sul nuovo telefono. 7)  Sul telefono del follower installa Dexcom Follow scaricandola dall'App Store (iPhone) o da Play (Android). Configura l'app Dexcom Follow: ti verrà chiesto di aprire la tua email per trovare l'invito a diventare follower.    
+8)  Ora puoi eliminare l'app ufficiale Dexcom G6.
 
 Per Dexcom Follow, i dati del sensore vengono poi esportati dal telefono con **AAPS**, direttamente da BYODA o da xDrip, a seconda dell'app che usi.
 
@@ -49,44 +49,44 @@ Per Dexcom Follow, i dati del sensore vengono poi esportati dal telefono con **A
 
 ![immagine](../images/remote_control_and_following/following_nightguard.png)
 
-Pros (as reported by users):
+Pro (secondo gli utenti):
 
-* Available in the [app store](https://apps.apple.com/us/app/nightguard/id1116430352), simple, user-friendly interface.
+* Disponibile nell'[app store](https://apps.apple.com/us/app/nightguard/id1116430352), con un'interfaccia semplice e facile da usare.
 
-* Swipe button or shake phone to snooze alarms at different intervals ranging from 5 min to 24 hours
+* Scorri il pulsante o scuoti il telefono per posticipare gli allarmi con intervalli diversi, da 5 minuti a 24 ore
 
-* Customize alarms (high, low alerts, missed readings when no data for 15-45 minutes).
+* Personalizza gli allarmi (avvisi di glicemia alta e bassa, letture mancanti quando non ci sono dati per 15-45 minuti).
 
-* Fast rise/drop over 2-5 consecutive readings (you choose). Can also choose the delta between two individual readings
+* Salita o discesa rapida su 2-5 letture consecutive (scegli tu). Si può scegliere anche il delta tra due singole letture
 
-* Smart snooze so doesn't alert if levels are moving in right direction
+* Posticipo intelligente: non avvisa se i valori si stanno muovendo nella direzione giusta
 
-* There is a Care tab which appears to enable you to set a new temp target for a certain duration, delete the temp target or enter carbs.
+* C'è una scheda Care che sembra permettere di impostare un nuovo Target Temporaneo per una certa durata, di eliminarlo o di inserire carboidrati.
 
-Cons (as reported by users)
+Contro (secondo gli utenti)
 
 * Disponibile solo per iOS
 
 * Il TT viene mostrato come 5 mmol, qualunque sia il livello di TT impostato
 
-* Never shows Temp Basal rate even though it shows TB
+* Non mostra mai la velocità basale temporanea, anche se mostra TB
 
 ### [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) (Android)
 
 ![immagine](../images/remote_control_and_following/following_nightwatch.png)
 
 
-* Nightwatch markets itself as a Nightscout client and monitors the user’s Nightscout glucose levels on either Android phone or tablet.
+* Nightwatch si presenta come un client Nightscout e controlla la glicemia dell'utente su Nightscout, su un telefono o un tablet Android.
 
 * L'app si può scaricare da [Google Play](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) e mostra i dati di glicemia in tempo reale.
 
-* The user can be alerted with customized noisy low and high alarms set.
+* L'utente può essere avvisato da allarmi sonori personalizzati per glicemia bassa e alta.
 
 * I dati di glicemia si possono vedere in mmol/L o in mg/dL.
 
-* It requires Android 5.0 and up.
+* Richiede Android 5.0 o successivo.
 
-* It has a dark UI, large readings and buttons, designed for usage at night.
+* Ha un'interfaccia scura, con valori e pulsanti grandi, pensata per l'uso di notte.
 
 ### xDrip (Android)
 
@@ -94,19 +94,19 @@ Puoi usare xDrip come follower.
 
 #### Con Nightscout
 
-Set xDrip as a Nightscout Follower. You will receive BG and treatments, not basal.
+Imposta xDrip come follower di Nightscout. Riceverai glicemia e trattamenti, non la basale.
 
 ![immagine](../images/remote_control_and_following/xDrip+_Nightscout_Follower.png)
 
-#### Without Nightscout - xDrip BG data source
+#### Senza Nightscout: xDrip come sorgente dei dati di glicemia
 
-If your **AAPS** data source is xDrip (or if xDrip can also receive BG from another app like BYODA, Juggluco, ...) you can use it from the master phone to share data with xDrip followers, displaying BG, treatments and basal rates.
+Se la sorgente dati di **AAPS** è xDrip (o se xDrip può ricevere la glicemia anche da un'altra app come BYODA, Juggluco, ...) puoi usarlo dal telefono master per condividere i dati con i follower di xDrip, mostrando glicemia, trattamenti e velocità basali.
 
 ![immagine](../images/remote_control_and_following/xDrip+_Master_Sync.png)
 
-#### Without Nightscout - xDrip BG companion app
+#### Senza Nightscout: xDrip con app companion per la glicemia
 
-If your **AAPS** data source is not xDrip but you can display BG data from the Companion App data source, you can use it from the master phone to share data with xDrip followers, displaying BG, treatments and basal rates.
+Se la sorgente dati di **AAPS** non è xDrip ma puoi mostrare i dati di glicemia dalla sorgente App companion, puoi usarla dal telefono master per condividere i dati con i follower di xDrip, mostrando glicemia, trattamenti e velocità basali.
 
 ![immagine](../images/remote_control_and_following/xDrip+_Companion_Sync.png)
 
@@ -118,23 +118,23 @@ xDripSwift è nato dal porting dell'app xDrip originale su iOS ed è diventato "
 
 ```{admonition} Further detail about how to attempt to obtain the original **xDrip4iOS** app
 :class: dropdown
-Il [gruppo Facebook di xDrip4iOS](https://www.facebook.com/groups/853994615056838/announcements) è il principale supporto della comunità per xDrip4iOS e Shuggah. **xDrip4iOS** can connect to many different CGM systems and transmitters and display blood glucose values, charts and statistics as well as provide alarms. It can also upload to Nightscout or act as a [follower app for Nightscout](https://xdrip4ios.readthedocs.io/en/latest/connect/follower/). 
+Il [gruppo Facebook di xDrip4iOS](https://www.facebook.com/groups/853994615056838/announcements) è il principale supporto della comunità per xDrip4iOS e Shuggah. **xDrip4iOS** può collegarsi a molti sistemi CGM e trasmettitori diversi e mostrare valori di glicemia, grafici e statistiche, oltre a dare gli allarmi. Può anche caricare i dati su Nightscout o fare da [app follower per Nightscout](https://xdrip4ios.readthedocs.io/en/latest/connect/follower/). 
 
 "Come posso avere **xDrip4iOS** sul mio iPhone?"
 Ci sono due opzioni:
 
-1. If you have a Mac and an Apple Developer account (99 EUR/USD per year) you can build your own xDrip4iOS by [following the instructions](https://xdrip4ios.readthedocs.io/en/latest/install/build/).
+1. Se hai un Mac e un account Apple Developer (99 EUR/USD all'anno) puoi creare da solo la tua versione di xDrip4iOS [seguendo le istruzioni](https://xdrip4ios.readthedocs.io/en/latest/install/build/).
 
-If you want, you can then become a "releaser" and [share a Personal Testflight xDrip4iOS](https://xdrip4ios.readthedocs.io/en/latest/install/personal_testflight/) with up to 100 other people to help them.
+Se vuoi, puoi poi diventare un "releaser" e [condividere un Personal Testflight di xDrip4iOS](https://xdrip4ios.readthedocs.io/en/latest/install/personal_testflight/) con altre 100 persone al massimo, per aiutarle.
 
-2. You join the [xDrip4iOS Facebook group](https://www.facebook.com/groups/853994615056838/announcements) and read the pinned posts for current methods to get the app. **You should not ask for an invitation to the app** (read the group rules).
+2. Entra nel [gruppo Facebook di xDrip4iOS](https://www.facebook.com/groups/853994615056838/announcements) e leggi i post fissati in alto per i metodi attuali per ottenere l'app. **Non devi chiedere un invito all'app** (leggi le regole del gruppo).
 ```
 
 
 
 ![immagine](../images/remote_control_and_following/following_xdrip4ios.png)
 
-"What is **Shuggah**?" Un gruppo di sviluppatori ucraini ha copiato il codice del progetto xDrip4iOS (condiviso pubblicamente su GitHub) e lo ha pubblicato sull'App Store con un account aziendale. The Shuggah release is in no way managed by the xDrip4iOS developers.
+"Cos'è **Shuggah**?" Un gruppo di sviluppatori ucraini ha copiato il codice del progetto xDrip4iOS (condiviso pubblicamente su GitHub) e lo ha pubblicato sull'App Store con un account aziendale. La versione Shuggah non è gestita in alcun modo dagli sviluppatori di xDrip4iOS.
 
 Il [gruppo Facebook di xDrip4iOS](https://www.facebook.com/groups/853994615056838/announcements) supporta xDrip4iOS e le relative app per Apple Watch.
 
@@ -150,18 +150,18 @@ Il [gruppo Facebook di xDrip4iOS](https://www.facebook.com/groups/85399461505683
 * Apple iPad (richiede la versione software 13.0 o successiva)
 * Google Android (salva la web app nella schermata Home)
 
-It has been reported by users of Sugarmate that it can be used with Apple CarPlay in the USA to display glucose readings when driving. It is not yet established if this is possible in countries outside the USA. Se ne sai di più, aggiungi i dettagli qui nella documentazione con una [pull request](../SupportingAaps/HowToEditTheDocs.md): è rapido e facile.
+Gli utenti di Sugarmate riferiscono che negli Stati Uniti si può usare con Apple CarPlay per mostrare le letture della glicemia mentre guidi. Non è ancora chiaro se sia possibile nei paesi fuori dagli Stati Uniti. Se ne sai di più, aggiungi i dettagli qui nella documentazione con una [pull request](../SupportingAaps/HowToEditTheDocs.md): è rapido e facile.
 
 
 ### [Spike](https://spike-app.com/) (iOS)
 
 ![immagine](../images/remote_control_and_following/following_spike.png)
 
-Spike can be used as a primary receiver or as a follower app, providing BG, alarms and IOB and more.
+Spike si può usare come ricevitore principale o come app follower, e mostra glicemia, allarmi, IOB e altro.
 
 Il sito web e l'app non sono più sviluppati. Puoi trovare supporto su [Facebook](https://www.facebook.com/groups/1973791946274873) e [Gitter](https://gitter.im/SpikeiOS/Lobby).
 
-## Smartwatches for **Monitoring of AAPS** (full profile data, or glucose-only) where **AAPS** is running on a phone.
+## Smartwatch per il **monitoraggio di AAPS** (dati completi del profilo o solo glicemia) quando **AAPS** gira su un telefono.
 
 Vedi [qui](../Getting-Started/Watches.md).
 
@@ -177,34 +177,34 @@ Vedi [qui](../Getting-Started/Watches.md).
 
 ![immagine](../images/remote_control_and_following/following_m5stack.png)
 
-The M5Stack is a small box which can be programmed for many applications, Martin's project [M5Stack NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon/wiki) is displaying sensor glucose values and trends, IOB and COB. It is in a plastic box, equipped with a colour display, micro SD card slot, 3 buttons, speaker and internal battery. It is a great blood sugar monitor and is relatively easy to set up if you have a Nightscout account. Users typically run it on their home Wi-Fi, but some users report using it as a display when motorbiking, by running it off a phone Wi-Fi hotspot.
+M5Stack è una piccola scatola che si può programmare per molti usi. Il progetto di Martin, [M5Stack NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon/wiki), mostra i valori e i trend del sensore, IOB e CHO attivi. È in una scatola di plastica, con un display a colori, uno slot per schede micro SD, 3 pulsanti, un altoparlante e una batteria interna. È un ottimo monitor della glicemia ed è relativamente facile da configurare se hai un account Nightscout. Di solito gli utenti lo usano con il Wi-Fi di casa, ma alcuni dicono di usarlo come display quando vanno in moto, alimentandolo con l'hotspot Wi-Fi del telefono.
 
 ### SugarPixel
 
-SugarPixel is a device for secondary glucose display alert system for continuous glucose monitoring that connects with Dexcom app or Nightscout app on the user’s smartphone. The device displays real time blood sugar readings. This CGM hardware monitor benefits from random tone generation audio alerts (which are incredibly loud), vibration alerts for hearing impaired, customizable display options and native multi-user following.
+SugarPixel è un dispositivo per mostrare la glicemia come sistema secondario di avvisi per il monitoraggio continuo del glucosio. Si collega all'app Dexcom o all'app Nightscout sullo smartphone dell'utente. Il dispositivo mostra le letture della glicemia in tempo reale. Questo monitor CGM hardware ha avvisi sonori con toni generati a caso (incredibilmente forti), avvisi a vibrazione per chi non sente bene, opzioni di visualizzazione personalizzabili e supporto nativo per più utenti da seguire.
 
 ![immagine](../images/remote_control_and_following/following_sugarpixel.png)
 
 ![immagine](../images/remote_control_and_following/following_sugarpixel_led_display.png)
 
-* SugarPixel has multiple display options in mg/dL and mmol/L to suit the user’s needs with color-coded glucose values.
-* Il quadrante standard mostra glicemia, freccia di tendenza e delta. Delta is the change + or - from the last reading.
-* SugarPixel can be customized for use in low brightness with the BG and Time face to see the user’s BG reading and current time on the user’s nightstand.
-* Il quadrante a colori di SugarPixel usa tutto il display per mostrare un solo colore che rappresenta il valore di glicemia. This enables the user to see BG readings at a distance through the window while outside playing in the backyard, patio, or pool.
+* SugarPixel ha diverse opzioni di visualizzazione in mg/dL e mmol/L per soddisfare le esigenze dell'utente, con valori di glicemia colorati.
+* Il quadrante standard mostra glicemia, freccia di tendenza e delta. Il delta è la variazione, + o -, rispetto all'ultima lettura.
+* SugarPixel si può personalizzare per l'uso con poca luce: il quadrante BG e Ora mostra la glicemia e l'ora attuale sul comodino dell'utente.
+* Il quadrante a colori di SugarPixel usa tutto il display per mostrare un solo colore che rappresenta il valore di glicemia. Così l'utente può vedere la glicemia a distanza attraverso la finestra mentre gioca fuori, in giardino, sul patio o in piscina.
 * Il quadrante Big BG è utile per chi lo tiene sul comodino e porta occhiali o lenti a contatto.
 
 ### Nightscout Clock su Ulanzi TC001
 
-**Nightscout Clock** is an open source software running on the **Ulanzi TC001** device. It connects with Dexcom servers or Nightscout and displays real time blood sugar readings.
+**Nightscout Clock** è un software open source che gira sul dispositivo **Ulanzi TC001**. Si connette ai server Dexcom o a Nightscout e mostra la glicemia in tempo reale.
 
 ![Seguire con Nightscout Clock](../images/remote_control_and_following/FollowingNightscoutClock.png)
 
 * L'orologio supporta sia mmol/L sia mg/dL e ha allarmi sonori.
-* Several displays are available, see [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file#more-information-for-people-who-needs-it) for an overview.
-* Setting up and configuring the device involves just a few simple steps. Once set up, it only requires power and Wi-Fi to function.
-* The Ulanzi TC001 device is significantly cheaper than the SugarPixel to buy.
+* Sono disponibili vari display: vedi [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file#more-information-for-people-who-needs-it) per una panoramica.
+* Configurare il dispositivo richiede pochi passaggi semplici. Una volta configurato, per funzionare servono solo l'alimentazione e il Wi-Fi.
+* Il dispositivo Ulanzi TC001 costa molto meno del SugarPixel.
 * Il software con le istruzioni di installazione si trova su [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file).
 * È sviluppato e mantenuto da Artiom Kenibasov, che offre supporto nel [gruppo Facebook AAPS Users](https://www.facebook.com/groups/cgminthecloud/posts/8776932509094594/).
 
 ### PC (TeamViewer)
-Some users find a full remote access tool like [TeamViewer](https://www.teamviewer.com/) to be helpful for advanced remote troubleshooting.
+Alcuni utenti trovano utile uno strumento di accesso remoto completo come [TeamViewer](https://www.teamviewer.com/) per la risoluzione di problemi avanzata a distanza.

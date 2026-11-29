@@ -1,71 +1,71 @@
-# Following AAPS (no interaction with the AAPS system)
+# מעקב אחר AAPS (ללא התערבות במערכת AAPS)
 
-In addition to the range of possibilities available for remotely controlling _and_ following **AAPS** which are described at [remote control](../RemoteFeatures/RemoteControl.md), there are several additional apps and devices which the community has developed, to simply follow numbers (glucose levels and other information), without interacting with **AAPS**.
+בנוסף למגוון האפשרויות הזמינות לשליטה מרחוק _ולמעקב_ אחר **AAPS**, המתוארות ב-[שליטה מרחוק](../RemoteFeatures/RemoteControl.md), הקהילה פיתחה מספר אפליקציות ומכשירים נוספים למעקב פשוט אחר הנתונים (רמות גלוקוז ומידע נוסף), ללא התערבות ב-**AAPS**.
 
-A good overview of the extensive options available for following **AAPS** is at [Nightscout follower](https://nightscout.github.io/nightscout/downloaders/#) webpage.
+סקירה טובה של האפשרויות הרבות הזמינות למעקב אחר **AAPS** נמצאת בדף [Nightscout follower](https://nightscout.github.io/nightscout/downloaders/#).
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-The most common strategies used in combination with **AAPS** are explained in more detail below.
+השיטות הנפוצות ביותר בשילוב עם **AAPS** מוסברות בפירוט להלן.
 
-## Smartphone apps
+## אפליקציות לטלפון חכם
 
 ```{contents} These are some of the main “follower” apps used by **AAPS** users. All of these apps are “free”: 
 :depth: 1
 :local: true
 ```
 
-### Dexcom Follow ([Android](https://play.google.com/store/apps/details?id=com.dexcom.follow.region2.mgdl) and [iOS](https://apps.apple.com/fr/app/dexcom-follow-mg-dl-dxcm2/id1032203080))
+### Dexcom Follow ([Android](https://play.google.com/store/apps/details?id=com.dexcom.follow.region2.mgdl) ו-[iOS](https://apps.apple.com/fr/app/dexcom-follow-mg-dl-dxcm2/id1032203080))
 
-![image](../images/remote_control_and_following/following_dexcom_follow.png)
+![תמונה](../images/remote_control_and_following/following_dexcom_follow.png)
 
-* Dexcom Follow is compatible with a wide range of handsets (both Android and iPhone). Dexcom Follow can be used even if you are not using the official Dexcom app to receive sensor data.
+* Dexcom Follow תואם למגוון רחב של טלפונים (Android ו-iPhone). ניתן להשתמש ב-Dexcom Follow גם אם אינכם משתמשים באפליקציית Dexcom הרשמית לקבלת נתוני החיישן.
 
-* Many caregivers are familiar with Dexcom Follow, preferring its clear interface over something more complicated.
+* מטפלים רבים מכירים את Dexcom Follow ומעדיפים את הממשק הברור שלו על פני ממשק מורכב יותר.
 
-* Dexcom Follow is very good for teachers/grandparents and people who know very little about diabetes and sugar levels. ניתן להתאים אישית את ההתראות (רמת הסוכר, הצליל שיושמע וכו'). Alarms can be completely switched off if needed, which is very useful if you have a sensor which is still settling down and creating multiple fake lows.
+* Dexcom Follow מתאים מאוד למורים, לסבים ולסבתות ולאנשים שיודעים מעט מאוד על סוכרת ורמות סוכר. ניתן להתאים אישית את ההתראות (רמת הסוכר, הצליל שיושמע וכו'). ניתן להשבית לחלוטין את ההתראות במידת הצורך. הדבר שימושי מאוד אם החיישן עדיין מתייצב ומפיק קריאות נמוכות שגויות רבות.
 
-#### Setting up Dexcom Follow: how-to-guide
+#### הגדרת Dexcom Follow: מדריך
 
-If you use the unofficial Dexcom app BYODA for receiving sensor data, you may be able to send invites to followers from within the BYODA app.
+אם אתם משתמשים באפליקציית Dexcom הלא רשמית BYODA לקבלת נתוני החיישן, ייתכן שתוכלו לשלוח הזמנות לעוקבים מתוך אפליקציית BYODA.
 
-You cannot send invite emails to Dexcom followers anymore from third-party apps. ב-xDrip בקשת ההזמנה תסתיים רק בהודעה “invite not sent”.
+לא ניתן עוד לשלוח הודעות הזמנה בדוא"ל לעוקבי Dexcom מאפליקציות של צד שלישי. ב-xDrip בקשת ההזמנה תסתיים רק בהודעה “invite not sent”.
 
-You must install the official Dexcom app, send the invite, and then uninstall the official app.
+יש להתקין את אפליקציית Dexcom הרשמית, לשלוח את ההזמנה ולאחר מכן להסיר את האפליקציה הרשמית.
 
-The steps to do this are as follows:
+השלבים לביצוע הם:
 
-1)  Install the official “Dexcom” app on _any_ smartphone (Android/iPhone), this can be the Follower phone, if it is more convenient. 2)  Log in with your Dexcom username and password, this is the same login details you would use for Dexcom Clarity, if you are already a current Dexcom/Clarity customer. If you don’t have a Dexcom login, there is the option to create a new login at this point.   
-3)  Swipe through the introduction menus. 4)  Add “no code” for the sensor code. 5)  Under Transmitter SN select “enter manually” and enter any valid transmitter code (use one of your expired transmitter codes, if you know one, so it doesn’t interfere with the running of your current transmitter, they follow a specific format of certain numbers and letters: “NLNNNL” and only use certain combinations, so it’s easiest to use one you already know is valid). 6) כאשר האפליקציה מנסה למצוא את המשדר והחיישן, ניתן להזמין עוקבים: בחרו את שלוש הנקודות הקטנות בחלק העליון של האפליקציה והוסיפו עוקב חדש. ניתן להשתמש בכך גם אם אחד העוקבים החליף טלפון וצריך הזמנה חדשה. כאן ניתן למחוק את העוקב מרשימת העוקבים ולשלוח הזמנה חדשה בדוא"ל לשימוש בטלפון החדש. 7)  On the Follower phone, install Dexcom Follow by downloading it from the App Store (iPhone) or Play (Android). Set up the Dexcom Follow app, and you will be prompted to open your email to find the invite to be a Follower.    
-8)  You can now delete the official Dexcom G6 app.
+1) התקינו את אפליקציית “Dexcom” הרשמית ב-_כל_ טלפון חכם (Android/iPhone). זה יכול להיות הטלפון של העוקב, אם הדבר נוח יותר. 2) היכנסו עם שם המשתמש והסיסמה שלכם ב-Dexcom. אלה אותם פרטי הכניסה שהייתם משתמשים בהם עבור Dexcom Clarity, אם אתם כבר לקוחות Dexcom/Clarity. אם אין לכם חשבון Dexcom, ניתן ליצור חשבון חדש בשלב זה.   
+3) עברו בהחלקה בין תפריטי המבוא. 4) הזינו “no code” עבור קוד החיישן. 5) תחת Transmitter SN בחרו “enter manually” והזינו קוד משדר תקין כלשהו (השתמשו בקוד של משדר ישן שפג תוקפו, אם אתם מכירים כזה, כדי שלא יפריע לפעולת המשדר הנוכחי שלכם. הקודים בנויים בתבנית מסוימת של ספרות ואותיות: “NLNNNL”, ומשתמשים רק בצירופים מסוימים, ולכן הכי קל להשתמש בקוד שאתם כבר יודעים שהוא תקין). 6) כאשר האפליקציה מנסה למצוא את המשדר והחיישן, ניתן להזמין עוקבים: בחרו את שלוש הנקודות הקטנות בחלק העליון של האפליקציה והוסיפו עוקב חדש. ניתן להשתמש בכך גם אם אחד העוקבים החליף טלפון וצריך הזמנה חדשה. כאן ניתן למחוק את העוקב מרשימת העוקבים ולשלוח הזמנה חדשה בדוא"ל לשימוש בטלפון החדש. 7) בטלפון של העוקב, התקינו Dexcom Follow באמצעות הורדה מ-App Store (ב-iPhone) או מ-Play (ב-Android). הגדירו את אפליקציית Dexcom Follow. תתבקשו לפתוח את הדוא"ל שלכם כדי למצוא את ההזמנה להיות עוקבים.    
+8) כעת ניתן למחוק את אפליקציית Dexcom G6 הרשמית.
 
 עבור Dexcom Follow, נתוני החיישן מיוצאים אז מטלפון ה-**AAPS** ישירות מ-BYODA או מ-xDrip, בהתאם לאפליקציה שבה אתם משתמשים.
 
 
 ### [Nightguard](https://apps.apple.com/fr/app/nightguard/id1116430352) (iOS)
 
-![image](../images/remote_control_and_following/following_nightguard.png)
+![תמונה](../images/remote_control_and_following/following_nightguard.png)
 
-Pros (as reported by users):
+יתרונות (כפי שדווחו על ידי משתמשים):
 
-* Available in the [app store](https://apps.apple.com/us/app/nightguard/id1116430352), simple, user-friendly interface.
+* זמין ב-[App Store](https://apps.apple.com/us/app/nightguard/id1116430352), עם ממשק פשוט וידידותי למשתמש.
 
-* Swipe button or shake phone to snooze alarms at different intervals ranging from 5 min to 24 hours
+* החליקו את הלחצן או נערו את הטלפון כדי לדחות התראות לפרקי זמן שונים, מ-5 דקות עד 24 שעות
 
-* Customize alarms (high, low alerts, missed readings when no data for 15-45 minutes).
+* התאימו אישית התראות (סוכר גבוה, סוכר נמוך וקריאות חסרות כשאין נתונים במשך 15-45 דקות).
 
-* Fast rise/drop over 2-5 consecutive readings (you choose). Can also choose the delta between two individual readings
+* עלייה או ירידה מהירה לאורך 2-5 קריאות רצופות (לבחירתכם). ניתן גם לבחור את הדלתא בין שתי קריאות בודדות
 
-* Smart snooze so doesn't alert if levels are moving in right direction
+* דחייה חכמה, כך שלא מתקבלת התראה אם הרמות מתקדמות בכיוון הנכון
 
 * קיימת לשונית Care שנראה כי מאפשרת להגדיר יעד זמני חדש למשך זמן מסוים, למחוק את היעד הזמני או להזין פחמימות.
 
-Cons (as reported by users)
+חסרונות (כפי שדווחו על ידי משתמשים)
 
-* Only available for iOS
+* זמין ל-iOS בלבד
 
 * היעד הזמני (TT) מוצג כ-5 mmol ללא קשר לערך ה-TT שהוגדר
 
@@ -73,18 +73,18 @@ Cons (as reported by users)
 
 ### [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) (Android)
 
-![image](../images/remote_control_and_following/following_nightwatch.png)
+![תמונה](../images/remote_control_and_following/following_nightwatch.png)
 
 
-* Nightwatch markets itself as a Nightscout client and monitors the user’s Nightscout glucose levels on either Android phone or tablet.
+* Nightwatch מציג את עצמו כלקוח Nightscout ומנטר את רמות הגלוקוז של המשתמש מ-Nightscout בטלפון או בטאבלט Android.
 
-* The app can be downloaded from [Google play](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) and displays BG data in real time.
+* ניתן להוריד את האפליקציה מ-[Google play](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch), והיא מציגה נתוני סוכר בזמן אמת.
 
 * ניתן לקבל התראות קוליות חזקות לסוכר נמוך ולסוכר גבוה, עם הגדרות מותאמות אישית.
 
-* BG data can be viewed in either mmol/L or mg/dL.
+* ניתן לצפות בנתוני הסוכר ב-mmol/L או ב-mg/dL.
 
-* It requires Android 5.0 and up.
+* נדרש Android 5.0 ומעלה.
 
 * הממשק כהה, עם ערכים ולחצנים גדולים, ומתאים לשימוש בלילה.
 
@@ -92,81 +92,81 @@ Cons (as reported by users)
 
 ניתן להשתמש ב-xDrip כאפליקציית מעקב.
 
-#### With Nightscout
+#### עם Nightscout
 
-הגדירו את xDrip כ-Nightscout Follower. You will receive BG and treatments, not basal.
+הגדירו את xDrip כ-Nightscout Follower. תקבלו נתוני סוכר וטיפולים, אך לא בזאלי.
 
-![image](../images/remote_control_and_following/xDrip+_Nightscout_Follower.png)
+![תמונה](../images/remote_control_and_following/xDrip+_Nightscout_Follower.png)
 
 #### ללא Nightscout - xDrip כמקור ערכי הסוכר
 
 אם מקור הנתונים של **AAPS** הוא xDrip (או אם xDrip יכול לקבל ערכי סוכר גם מאפליקציה אחרת כמו BYODA, Juggluco, ...), ניתן להשתמש בו בטלפון הראשי כדי לשתף נתונים עם עוקבי xDrip, ולהציג ערכי סוכר, טיפולים וקצבים בזאליים.
 
-![image](../images/remote_control_and_following/xDrip+_Master_Sync.png)
+![תמונה](../images/remote_control_and_following/xDrip+_Master_Sync.png)
 
 #### ללא Nightscout - xDrip כאפליקציה נלווית לערכי הסוכר
 
 אם מקור הנתונים של **AAPS** אינו xDrip, אבל ניתן להציג ב-xDrip ערכי סוכר ממקור הנתונים Companion App, ניתן להשתמש בו בטלפון הראשי כדי לשתף נתונים עם עוקבי xDrip, ולהציג ערכי סוכר, טיפולים וקצבים בזאליים.
 
-![image](../images/remote_control_and_following/xDrip+_Companion_Sync.png)
+![תמונה](../images/remote_control_and_following/xDrip+_Companion_Sync.png)
 
 ### xDrip4iOS (iOS)
 
-![image](../images/remote_control_and_following/xdrip4ios.jpg)
+![תמונה](../images/remote_control_and_following/xdrip4ios.jpg)
 
 xDripSwift נוצר מהתאמת אפליקציית xDrip המקורית ל-iOS והתפתח ל-"xDrip for iOS", הנכתב **xDrip4iOS**.
 
 ```{admonition} Further detail about how to attempt to obtain the original **xDrip4iOS** app
 :class: dropdown
-The [xDrip4iOS Facebook group](https://www.facebook.com/groups/853994615056838/announcements) is the main community support for xDrip4iOS and Shuggah. **xDrip4iOS** can connect to many different CGM systems and transmitters and display blood glucose values, charts and statistics as well as provide alarms. It can also upload to Nightscout or act as a [follower app for Nightscout](https://xdrip4ios.readthedocs.io/en/latest/connect/follower/). 
+[קבוצת xDrip4iOS ב-Facebook](https://www.facebook.com/groups/853994615056838/announcements) היא קהילת התמיכה הראשית עבור xDrip4iOS ו-Shuggah. **xDrip4iOS** יכול להתחבר למערכות CGM ומשדרים רבים ושונים, להציג ערכי סוכר בדם, גרפים וסטטיסטיקה, וכן לספק התראות. הוא יכול גם להעלות נתונים ל-Nightscout או לפעול כ-[אפליקציית מעקב עבור Nightscout](https://xdrip4ios.readthedocs.io/en/latest/connect/follower/). 
 
-"How can I get **xDrip4iOS** on my iPhone?"
-There are two options:
+"כיצד ניתן להשיג **xDrip4iOS** ל-iPhone שלי?"
+יש שתי אפשרויות:
 
-1. If you have a Mac and an Apple Developer account (99 EUR/USD per year) you can build your own xDrip4iOS by [following the instructions](https://xdrip4ios.readthedocs.io/en/latest/install/build/).
+1. אם יש לכם Mac וחשבון Apple Developer (בעלות 99 EUR/USD לשנה), ניתן לבנות xDrip4iOS משלכם באמצעות [ביצוע ההוראות](https://xdrip4ios.readthedocs.io/en/latest/install/build/).
 
-If you want, you can then become a "releaser" and [share a Personal Testflight xDrip4iOS](https://xdrip4ios.readthedocs.io/en/latest/install/personal_testflight/) with up to 100 other people to help them.
+אם תרצו, לאחר מכן תוכלו להיות "releaser" ו-[לשתף Personal Testflight xDrip4iOS](https://xdrip4ios.readthedocs.io/en/latest/install/personal_testflight/) עם עד 100 אנשים אחרים כדי לעזור להם.
 
-2. You join the [xDrip4iOS Facebook group](https://www.facebook.com/groups/853994615056838/announcements) and read the pinned posts for current methods to get the app. **You should not ask for an invitation to the app** (read the group rules).
+2. הצטרפו ל-[קבוצת xDrip4iOS ב-Facebook](https://www.facebook.com/groups/853994615056838/announcements) וקראו את הפוסטים הנעוצים על השיטות העדכניות להשגת האפליקציה. **אין לבקש הזמנה לאפליקציה** (קראו את כללי הקבוצה).
 ```
 
 
 
-![image](../images/remote_control_and_following/following_xdrip4ios.png)
+![תמונה](../images/remote_control_and_following/following_xdrip4ios.png)
 
-"What is **Shuggah**?" A group of Ukrainian developers copied the project code for xDrip4iOS (which is shared publicly on GitHub) and released it on the App Store under a business account. The Shuggah release is in no way managed by the xDrip4iOS developers.
+"מהו **Shuggah**?" קבוצת מפתחים אוקראינים העתיקה את קוד הפרויקט של xDrip4iOS (המשותף לציבור ב-GitHub) ופרסמה אותו ב-App Store תחת חשבון עסקי. גרסת Shuggah אינה מנוהלת בשום אופן על ידי מפתחי xDrip4iOS.
 
-The [xDrip4iOS Facebook group](https://www.facebook.com/groups/853994615056838/announcements) supports xDrip4iOS, and the matching Apple Watch apps.
+[קבוצת xDrip4iOS ב-Facebook](https://www.facebook.com/groups/853994615056838/announcements) תומכת ב-xDrip4iOS ובאפליקציות Apple Watch התואמות.
 
 ### [Sugarmate](https://apps.apple.com/fr/app/sugarmate/id1111093108) (iOS)
 
-![image](../images/remote_control_and_following/following_sugarmate.png)
+![תמונה](../images/remote_control_and_following/following_sugarmate.png)
 
-![image](../images/remote_control_and_following/following_sugarmate_graph.png)
+![תמונה](../images/remote_control_and_following/following_sugarmate_graph.png)
 
 
-[Sugarmate](https://sugarmate.io/) is available to download onto iPhones from the App store. Sugarmate is compatible with:
-* Apple iPhone (Requires software version 13.0 or later)
-* Apple iPad (Requires software version 13.0 or later)
-* Google Android (Save web app to your homescreen)
+[Sugarmate](https://sugarmate.io/) זמין להורדה ל-iPhone מ-App Store. Sugarmate תואם ל:
+* Apple iPhone (דורש גרסת תוכנה 13.0 ומעלה)
+* Apple iPad (דורש גרסת תוכנה 13.0 ומעלה)
+* Google Android (שמרו את אפליקציית הרשת במסך הבית שלכם)
 
-It has been reported by users of Sugarmate that it can be used with Apple CarPlay in the USA to display glucose readings when driving. It is not yet established if this is possible in countries outside the USA. אם יש לכם מידע נוסף על כך, הוסיפו כאן פרטים לתיעוד באמצעות [בקשת משיכה (pull request)](../SupportingAaps/HowToEditTheDocs.md), פעולה מהירה וקלה לביצוע.
+משתמשי Sugarmate דיווחו שניתן להשתמש בו עם Apple CarPlay בארה"ב כדי להציג קריאות גלוקוז בזמן נהיגה. טרם הוברר אם הדבר אפשרי במדינות מחוץ לארה"ב. אם יש לכם מידע נוסף על כך, הוסיפו כאן פרטים לתיעוד באמצעות [בקשת משיכה (pull request)](../SupportingAaps/HowToEditTheDocs.md), פעולה מהירה וקלה לביצוע.
 
 
 ### [Spike](https://spike-app.com/) (iOS)
 
-![image](../images/remote_control_and_following/following_spike.png)
+![תמונה](../images/remote_control_and_following/following_spike.png)
 
-Spike can be used as a primary receiver or as a follower app, providing BG, alarms and IOB and more.
+ניתן להשתמש ב-Spike כמקלט ראשי או כאפליקציית מעקב, המספקת נתוני סוכר, התראות, IOB ועוד.
 
-The website and app are no longer developed. Support can be found on [Facebook](https://www.facebook.com/groups/1973791946274873) and [Gitter](https://gitter.im/SpikeiOS/Lobby).
+האתר והאפליקציה אינם מפותחים עוד. ניתן למצוא תמיכה ב-[Facebook](https://www.facebook.com/groups/1973791946274873) וב-[Gitter](https://gitter.im/SpikeiOS/Lobby).
 
-## Smartwatches for **Monitoring of AAPS** (full profile data, or glucose-only) where **AAPS** is running on a phone.
+## שעונים חכמים ל-**ניטור AAPS** (נתוני פרופיל מלאים או גלוקוז בלבד), כאשר **AAPS** פועל בטלפון.
 
-See [here](../Getting-Started/Watches.md).
+ראו [כאן](../Getting-Started/Watches.md).
 
 
-## Devices for following AAPS
+## מכשירים למעקב אחר AAPS
 
 ```{contents} Devices include:
 :depth: 1
@@ -175,36 +175,36 @@ See [here](../Getting-Started/Watches.md).
 
 ### M5Stack
 
-![image](../images/remote_control_and_following/following_m5stack.png)
+![תמונה](../images/remote_control_and_following/following_m5stack.png)
 
-The M5Stack is a small box which can be programmed for many applications, Martin's project [M5Stack NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon/wiki) is displaying sensor glucose values and trends, IOB and COB. It is in a plastic box, equipped with a colour display, micro SD card slot, 3 buttons, speaker and internal battery. It is a great blood sugar monitor and is relatively easy to set up if you have a Nightscout account. Users typically run it on their home Wi-Fi, but some users report using it as a display when motorbiking, by running it off a phone Wi-Fi hotspot.
+M5Stack הוא קופסה קטנה שניתן לתכנת ליישומים רבים. הפרויקט של Martin, [M5Stack NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon/wiki), מציג ערכי גלוקוז מהחיישן ומגמות, IOB ו-COB. הוא נמצא בקופסת פלסטיק המצוידת בצג צבעוני, חריץ לכרטיס micro SD, 3 לחצנים, רמקול וסוללה פנימית. זהו צג סוכר מצוין, וקל יחסית להגדיר אותו אם יש לכם חשבון Nightscout. משתמשים מפעילים אותו בדרך כלל ב-Wi-Fi הביתי, אך חלקם מדווחים על שימוש בו כצג ברכיבה על אופנוע, באמצעות נקודת גישה של Wi-Fi בטלפון.
 
 ### SugarPixel
 
-SugarPixel is a device for secondary glucose display alert system for continuous glucose monitoring that connects with Dexcom app or Nightscout app on the user’s smartphone. The device displays real time blood sugar readings. לצג החומרה הזה ל-CGM יש התראות קוליות עם צלילים אקראיים (והן חזקות מאוד), התראות רטט לכבדי שמיעה, אפשרויות תצוגה הניתנות להתאמה אישית ומעקב מובנה של כמה משתמשים.
+SugarPixel הוא מכשיר לתצוגת גלוקוז משנית ולמערכת התראות לניטור גלוקוז רציף, המתחבר לאפליקציית Dexcom או Nightscout בטלפון החכם של המשתמש. המכשיר מציג קריאות סוכר בדם בזמן אמת. לצג החומרה הזה ל-CGM יש התראות קוליות עם צלילים אקראיים (והן חזקות מאוד), התראות רטט לכבדי שמיעה, אפשרויות תצוגה הניתנות להתאמה אישית ומעקב מובנה של כמה משתמשים.
 
-![image](../images/remote_control_and_following/following_sugarpixel.png)
+![תמונה](../images/remote_control_and_following/following_sugarpixel.png)
 
-![image](../images/remote_control_and_following/following_sugarpixel_led_display.png)
+![תמונה](../images/remote_control_and_following/following_sugarpixel_led_display.png)
 
 * ל-SugarPixel יש כמה אפשרויות תצוגה ב-mg/dL וב-mmol/L, לפי צורכי המשתמש, עם ערכי סוכר בצבעים שונים לפי הטווח.
-* The standard face displays BG, Trend Arrow, and Delta. Delta is the change + or - from the last reading.
+* התצוגה הרגילה מציגה סוכר בדם, חץ מגמה ודלתא. דלתא היא השינוי + או - מהקריאה האחרונה.
 * ניתן להתאים את SugarPixel לשימוש בבהירות נמוכה עם תצוגת BG and Time, כדי לראות את ערך הסוכר ואת השעה הנוכחית על השידה שליד המיטה.
-* תצוגת הצבע של SugarPixel משתמשת בכל הצג כדי להציג צבע אחד שמייצג את ערך הסוכר. This enables the user to see BG readings at a distance through the window while outside playing in the backyard, patio, or pool.
-* The Big BG face is useful for nightstand users who wear glasses or contact lenses.
+* תצוגת הצבע של SugarPixel משתמשת בכל הצג כדי להציג צבע אחד שמייצג את ערך הסוכר. כך המשתמש יכול לראות את קריאות הסוכר מרחוק דרך החלון, בזמן משחק בחצר, במרפסת או בבריכה.
+* תצוגת Big BG שימושית למשתמשים שמציבים את המכשיר ליד המיטה ומרכיבים משקפיים או עדשות מגע.
 
-### Nightscout Clock on Ulanzi TC001
+### Nightscout Clock על Ulanzi TC001
 
-**Nightscout Clock** is an open source software running on the **Ulanzi TC001** device. It connects with Dexcom servers or Nightscout and displays real time blood sugar readings.
+**Nightscout Clock** היא תוכנה בקוד פתוח הפועלת במכשיר **Ulanzi TC001**. היא מתחברת לשרתי Dexcom או ל-Nightscout ומציגה קריאות סוכר בדם בזמן אמת.
 
-![Following Nightscout Clock](../images/remote_control_and_following/FollowingNightscoutClock.png)
+![מעקב באמצעות Nightscout Clock](../images/remote_control_and_following/FollowingNightscoutClock.png)
 
-* The clock supports both mmol/L and mg/dL units, and includes audible alarms.
+* השעון תומך ביחידות mmol/L ו-mg/dL וכולל התראות קוליות.
 * יש כמה תצוגות זמינות. לסקירה שלהן, ראו [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file#more-information-for-people-who-needs-it).
-* Setting up and configuring the device involves just a few simple steps. Once set up, it only requires power and Wi-Fi to function.
-* The Ulanzi TC001 device is significantly cheaper than the SugarPixel to buy.
-* The software along with installation instructions can be found on [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file).
-* It is developed and maintained by Artiom Kenibasov, offering support on the [Facebook AAPS Users group](https://www.facebook.com/groups/cgminthecloud/posts/8776932509094594/).
+* התקנת המכשיר והגדרתו כרוכות בכמה שלבים פשוטים בלבד. לאחר ההגדרה, הוא זקוק רק לחשמל ול-Wi-Fi כדי לפעול.
+* מחיר הרכישה של Ulanzi TC001 נמוך משמעותית מזה של SugarPixel.
+* ניתן למצוא את התוכנה ואת הוראות ההתקנה ב-[Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file).
+* התוכנה מפותחת ומתוחזקת על ידי Artiom Kenibasov, המציע תמיכה ב-[קבוצת משתמשי AAPS ב-Facebook](https://www.facebook.com/groups/cgminthecloud/posts/8776932509094594/).
 
-### PC (TeamViewer)
+### מחשב (TeamViewer)
 חלק מהמשתמשים מוצאים שכלי גישה מרחוק מלא כגון [TeamViewer](https://www.teamviewer.com/) מועיל לפתרון תקלות מתקדם מרחוק.

@@ -64,7 +64,7 @@ Uppgifterna för att slutföra **Mål 2** är:
 
 
 (objectives-objective3)=
-## Objective 3: Prove your knowledge
+## Mål 3: Bevisa dina kunskaper
 
 I **Mål 3** ska du klara ett flervalsprov som testar dina kunskaper om **AAPS**.
 

@@ -6,21 +6,21 @@
 
 **AAPS**는 현재 3가지 민감도 감지 모델을 제공합니다:
 
-* Sensitivity AAPS
-* Sensitivity WeightedAverage
-* Sensitivity Oref1
+* 민감도 AAPS
+* 민감도 가중평균
+* 민감도 Oref1
 
-### Sensitivity AAPS
+### 민감도 AAPS
 
 민감도는 Oref1과 같은 방법으로 계산되지만, 과거 어느 시간까지 볼지 시간 범위를 지정할 수 있습니다. 최소 탄수화물 흡수는 설정의 최대 탄수화물 흡수 시간으로부터 계산됩니다.
 
-### Sensitivity WeightedAverage
+### 민감도 가중평균
 
 민감도는 편차의 가중 평균으로 계산됩니다. 과거 어느 시간까지 볼지 시간 범위를 지정할 수 있습니다. 최근 편차일수록 가중치가 높습니다. 최소 탄수화물 흡수는 설정의 최대 탄수화물 흡수 시간으로부터 계산됩니다. 이 알고리즘은 민감도 변화를 가장 빠르게 따라갑니다.
 
 (SensitivityDetectionAndCob-sensitivity-oref1)=
 
-### Sensitivity Oref1
+### 민감도 Oref1
 
 민감도는 최근 8시간의 데이터로 계산됩니다. 마지막 주입 부위 교체가 8시간 이내이면 그때부터의 데이터로 계산됩니다. 탄수화물은 (흡수되지 않았다면) 설정에 지정된 시간이 지나면 잘립니다. Oref1 알고리즘만 미입력 식사(UAM)를 지원합니다. 즉, UAM이 감지된 시간은 민감도 계산에서 제외됩니다. 따라서 SMB를 UAM과 함께 사용한다면, 제대로 작동하도록 Oref1 알고리즘을 선택해야 합니다. UAM에 대한 자세한 내용은 [Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb) 섹션을 참조하십시오.
 

@@ -111,7 +111,7 @@ V **AAPS** v4 je inzulín označený ako **AKTÍVNY** v **Spravovať → Nastave
 
 Pri aktualizácii **AAPS** ponechá inzulín a DIA, ktoré už boli uložené v prepnutiach profilu z v3. Ak nájde staršie záznamy, pri ktorých je inzulín známy, ale DIA nie, použije pre ne predvolenú DIA a raz zobrazí správu, napríklad *Staršie záznamy neobsahovali dobu účinku inzulínu, preto sa pre inzulín Lyumjev použila hodnota 9,0 hodín. Skontrolujte nastavenia inzulínu — už migrované záznamy sa dodatočne neaktualizujú.* Keď túto správu uvidíte, skontrolujte nastavenia inzulínu.
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+Keď [importujete nastavenia](../Maintenance/ExportImportSettings.md) exportované z **AAPS** 3.x, **AAPS** pridá inzulín z tejto zálohy do vášho zoznamu inzulínov a oznámi vám, o ktorý ide, napríklad *Do vášho zoznamu inzulínov bol zo zálohy pridaný: Free-Peak Oref 38m 6h U100.* Tento inzulín sa zatiaľ nepoužíva: pri aktivácii profilu vyberte správny inzulín, a to ešte predtým, ako Nightscout stiahne vaše staršie záznamy o liečbe.
 
 ```{admonition} What you need to do
 :class: important

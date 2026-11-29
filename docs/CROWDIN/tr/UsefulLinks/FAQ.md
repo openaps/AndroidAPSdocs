@@ -74,7 +74,7 @@ Döngünün pratik yönlerini anlamanıza yardımcı olacak iyi ipuçları içer
   * AAPS'in ve kullandığınız diğer uygulamaların (ör. xDrip, Juggluco, BYODA) güncel [apk](../SettingUpAaps/BuildingAaps.md) dosyası.
   * anahtar deposu (keystore) dosyanız (apk'yi oluştururken kullanılan) ve parolası,
   * AAPS'ten ve diğer uygulamalarınızdan en son dışa aktardığınız ayar dosyaları,
-  * **AAPS** ana parolanız: ayar dosyasını bu parola olmadan içe aktaramazsınız. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * **AAPS** ana parolanız: ayar dosyasını bu parola olmadan içe aktaramazsınız. Unuttuysanız [Ana parola nasıl sıfırlanır?](#FAQ-reset-master-password) bölümüne bakın.
 
 (FAQ-organize-backups)=
 
@@ -294,7 +294,7 @@ Ana parolanızı unuttuysanız, onu pompanızın seri numarasına sıfırlayabil
 1. AAPS dizininizin `extra` alt klasöründe (genellikle `AAPS/extra`) `PasswordReset` adlı boş bir dosya (dosya uzantısı olmadan) oluşturun.
 2. **AAPS**'i yeniden başlatın. Pompanız bağlı olmalıdır: **AAPS** "Pompa bekleniyor…" gösterir ve pompa seri numarasını 30 saniye içinde okuması gerekir.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  Yeniden başlatmak için **AAPS**'ten **menü** (☰) > **Çıkış** ile çıkın, sonra uygulamayı yeniden açın. **AAPS** dosyayı yalnızca sıfırdan başladığında arar. Ekranı kapatmak veya uygulamayı kaydırarak kapatmak yeterli değildir, çünkü **AAPS** arka planda çalışmaya devam eder. "Pompa bekleniyor..." görünmezse, **AAPS**'in Android **Uygulama bilgileri** ekranında **Durmaya zorla** seçeneğini kullanın veya telefonunuzu yeniden başlatın. Mevcut **AAPS** apk'nızı yüklü uygulamanın üzerine yeniden yüklemek de işe yarar: ayarlarınızı korur.
 
 3. **AAPS** "Parola belirlendi!" gösterir: ana parolanız artık **pompa seri numaranızdır**. `PasswordReset` dosyası otomatik olarak silinir.
 

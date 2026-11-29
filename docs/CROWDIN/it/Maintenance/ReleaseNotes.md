@@ -306,7 +306,7 @@ Data di rilascio: 31-12-2025
 
 * vari miglioramenti @MilosKozak @Philoul @olorinmaia
 
-**Automation**
+**Automazione**
 
 * Nuova azione di controllo SMB: abilita/disabilita SMB tramite automazione @MilosKozak
 

@@ -14,7 +14,7 @@ Omnipod 5 ([Pàgina web](https://www.omnipod.com/))
 
 ![Controlador d'Omnipod 5 en desenvolupament](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Vegeu [Omnipod 5](../CompatiblePumps/Omnipod5.md) per saber com funciona el controlador en desenvolupament.
 
 Tandem: t:Mobi ([Pàgina web](https://www.tandemdiabetes.com/))
 

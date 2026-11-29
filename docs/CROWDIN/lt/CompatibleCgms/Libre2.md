@@ -81,7 +81,7 @@ Libre2 galite kalibruoti **su poslinkiu nuo -40 mg/dL iki +20 mg/dL \[nuo -2,2 m
 
 ## 3. Diabox naudojimas
 
-- Install [Diabox](https://t.me/s/DiaboxApp). In Settings, Integration, enable Share data with other apps.
+- Įdiekite [Diabox](https://t.me/s/DiaboxApp). Skiltyje „Settings“, „Integration“ įjunkite „Share data with other apps“.
 
 ![Diabox](../images/Diabox.png)
 

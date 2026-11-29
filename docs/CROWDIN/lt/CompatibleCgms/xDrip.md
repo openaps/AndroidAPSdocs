@@ -145,7 +145,7 @@ Vadovaukitės šiomis instrukcijomis:
 
 ### Libre išmaniojo skaitytuvo baterijos lygis
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- Tokių tiltų (bridge) kaip MiaoMiao baterijos lygis gali būti rodomas AAPS (išskyrus Blucon).
 - Daugiau informacijos rasite puslapyje [AAPS ekranai](#screens-sensor-level-battery).
 
 ### Libre siųstuvo prijungimas ir jutiklio paleidimas

@@ -28,13 +28,13 @@ Dans **AAPS** v4, les préférences se trouvent sur l'écran **Paramètres**. Il
 
 **Langue**
 
-- By default **AAPS** follows the language of the phone (recommended).
+- Par défaut, **AAPS** suit la langue du téléphone (recommandé).
 
-- If you want **AAPS** in another language than the phone, choose it here. On Android 13 and newer, **AAPS** registers it as its own app language in Android, so all its screens, the main screen, the widgets and the way numbers are written follow it.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Si vous voulez **AAPS** dans une autre langue que celle du téléphone, choisissez-la ici. Sur Android 13 et plus récent, **AAPS** l'enregistre comme langue de l'application dans Android : tous ses écrans, l'écran principal, les widgets et la façon d'écrire les nombres la suivent.
+- Le paramètre s'appelle toujours **Language**, et chaque langue est écrite dans sa propre langue (par exemple *Deutsch*, *Français* ou *Polski*). Vous pouvez ainsi retrouver votre langue, même si **AAPS** est réglé sur une langue que vous ne savez pas lire.
 
 - Quand vous changez la langue, les textes d'**AAPS** passent tout de suite à la nouvelle langue. Si certains textes restent dans l'ancienne langue, redémarrez **AAPS**.
-- On Android 12 this setting is not shown: **AAPS** always uses the language of the phone.
+- Sur Android 12, ce paramètre n'est pas affiché : **AAPS** utilise toujours la langue du téléphone.
 - Paramètre masqué en [mode simple](#preferences-simple-mode).
 
 (preferences-simple-mode)= **Mode simple**
@@ -87,16 +87,16 @@ Choisissez entre le thème clair, le thème sombre, ou le réglage système du t
 
 ![Paramètres > Protection](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Quelle que soit la protection choisie (mot de passe personnalisé, code PIN ou biométrie), la demande accepte aussi votre **mot de passe principal**. Si vous oubliez un mot de passe personnalisé ou un code PIN, saisissez plutôt le mot de passe principal.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Un mot de passe personnalisé ou un code PIN que vous n'avez jamais défini compte comme une absence de protection : **AAPS** ne le demande pas.
 
 (Preferences-master-password)=
 ### Mot de passe principal
 
 Obligatoire pour pouvoir [exporter les paramètres](../Maintenance/ExportImportSettings.md), car ils sont chiffrés depuis la version 2.7.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Si vous avez oublié votre mot de passe principal, consultez [Comment réinitialiser le mot de passe principal ?](#FAQ-reset-master-password)
 
 **La protection biométrique peut ne pas fonctionner sur les téléphones OnePlus. Ceci est un problème connu de OnePlus sur certains téléphones.**
 
@@ -115,9 +115,9 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 
 ### Protection de l'Application
 
-Si l'application est protégée, vous devez saisir le mot de passe ou utiliser l'authentification biométrique du téléphone pour ouvrir **AAPS**, et de nouveau quand vous y revenez après le [délai d'attente de la protection](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Si l'application est protégée, vous devez saisir le mot de passe ou utiliser l'authentification biométrique du téléphone pour ouvrir **AAPS**, et de nouveau quand vous y revenez après le [délai d'attente de la protection](#Preferences-password-and-pin-retention). Tant que ce n'est pas fait, l'écran reste masqué : votre glycémie, votre IA et les graphiques ne sont pas visibles derrière la demande.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Si vous annulez la demande ou si l'authentification échoue, **AAPS** affiche *Echec de l'authentification* et ferme son écran. Il continue de fonctionner en arrière-plan s'il avait déjà été ouvert correctement auparavant.
 
 ### Protection des bolus
 
@@ -143,7 +143,7 @@ Le **Délai d'attente de la protection** définit combien de temps (en secondes)
 
 - Les limites de sécurité sont établies en fonction de l'âge sélectionné dans ce paramètre.
 - Si vous commencez à atteindre ces limites restrictives (comme le Maximum Bolus), il est temps de changer d’un cran.
-- It's a bad idea to select higher than real age because it can lead to overdosing by entering the wrong value in the insulin dialog (by skipping the decimal separator, for example).
+- Choisir un âge plus élevé que l'âge réel est une mauvaise idée, car cela peut conduire à un surdosage en cas d'erreur de saisie dans la fenêtre d'insuline (en oubliant le séparateur décimal, par exemple).
 - Si vous voulez connaître les valeurs exactes de ces limites de sécurité fixes, allez à la fonction de l'algorithme que vous utilisez sur [cette page](../DailyLifeWithAaps/KeyAapsFeatures.md).
 
 (Preferences-maximum-bolus)=
@@ -282,7 +282,7 @@ Selon vos paramètres dans [Configuration > APS](../SettingUpAaps/ConfigBuilder.
 - [Assistance Améliorée Repas (OpenAPS AMA)](#Open-APS-features-advanced-meal-assist-ama) - état de l'algorithme en 2017
 - [Super Micro Bolus (OpenAPS SMB)](#Open-APS-features-super-micro-bolus-smb) - algorithme le plus récent recommandé pour les débutants
 
-As of [**AAPS** version 3.3](#version3300), the [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) feature has been moved into OpenAPS SMB.
+Depuis la [version 3.3 d'**AAPS**](#version3300), la fonction [SI dynamique](../DailyLifeWithAaps/DynamicISF.md) a été intégrée à OpenAPS SMB.
 
 ### OpenAPS AMA
 
@@ -379,7 +379,7 @@ Avec NSClientV3, tous les outils qui envoient des données (uploaders) doivent u
 - Dans Nightscout, créez un *[jeton Admin](https://nightscout.github.io/nightscout/security/#create-a-token)* (il faut [Nightscout 15](https://nightscout.github.io/update/update/) pour utiliser l'API V3) et saisissez-le dans **Jeton d'accès Nightscout** (pas votre API Secret !). Sur **AAPSClient**, vous pouvez à la place scanner le QR code du téléphone principal, ce qui configure un jeton propre au client. Un client appairé avec le code PIN reçoit son propre jeton du téléphone principal après l'appairage. Voir [Le jeton Nightscout propre au client](#client-master-control-own-token).
 - Cela permet de lire et d'écrire des données entre le site web Nightscout et **AAPS**.
 - Vérifiez deux fois les fautes de frappe ici si vous êtes coincé dans l'objectif 1.
-- Laissez « Utiliser les websockets » activé (recommandé). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Laissez « Utiliser les websockets » activé (recommandé). Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronisation
@@ -418,7 +418,7 @@ L'interrupteur « **Autoriser le contrôle par un client** » n'est plus dans 
 - Pour supprimer tous les SSID, entrez un espace dans la zone.
 
 (Preferences-advanced-settings-nsclient)=
-### Advanced settings (NSClientV3)
+### Paramètres avancés (NSClientV3)
 
 ![Paramètres avancés NSClient](../images/preferences/settings_nsclient_advanced.png)
 
@@ -477,9 +477,9 @@ Sélectionnez le service de localisation à utiliser :
 
 Les paramètres sont faciles à comprendre.
 
-**Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
+**Outrepasser le mode Ne pas déranger** (activé par défaut) : les alarmes d'**AAPS** sonnent même quand le téléphone est en mode silencieux ou en mode Ne pas déranger. Désactivez-le si **AAPS** doit respecter ces modes : les alarmes ne sonnent alors pas, et en mode Ne pas déranger elles vibrent seulement, sur le téléphone et sur la montre. Les suggestions de la boucle qui arrivent pendant le mode Ne pas déranger sont affichées sans son.
 
-Quand une alarme sonne, l'écran d'alarme propose **Muet pendant 5 minutes**, **Arrêter l'alarme** (l'écran reste ouvert, vous pouvez donc lire le message) et **Arrêter et fermer**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
+Quand une alarme sonne, l'écran d'alarme propose **Muet pendant 5 minutes**, **Arrêter l'alarme** (l'écran reste ouvert, vous pouvez donc lire le message) et **Arrêter et fermer**. Balayer la notification d'alarme dans le volet des notifications coupe le son de l'alarme. Quand vous ouvrez **AAPS** plus tard, une alarme à laquelle vous n'avez pas répondu est de nouveau affichée.
 
 (preferences-alarm-sound-volume-vibration)=
 ### Son, volume et vibration des alarmes
@@ -508,7 +508,7 @@ Quand une alarme sonne, l'écran d'alarme propose **Muet pendant 5 minutes**, **
 
 Vous pouvez aider à améliorer **AAPS** en envoyant des rapports de plantage aux développeurs.
 
-**Export des paramètres sans surveillance**<br/> Si vous activez cette fonction, vous autorisez **AAPS** à exporter les paramètres sans action de l'utilisateur. For this the master password is securely stored on your phone (only) at the next manual export. Le mot de passe enregistré est utilisé pendant 4 semaines au maximum. Après 4 semaines, vous recevez une notification qui indique que le mot de passe va bientôt expirer. Pendant un délai de grâce d'1 semaine, vous pouvez alors renouveler le mot de passe en exportant manuellement les paramètres depuis le menu Maintenance.
+**Export des paramètres sans surveillance**<br/> Si vous activez cette fonction, vous autorisez **AAPS** à exporter les paramètres sans action de l'utilisateur. Pour cela, le mot de passe principal est enregistré de façon sécurisée sur votre téléphone (seulement) lors du prochain export manuel. Le mot de passe enregistré est utilisé pendant 4 semaines au maximum. Après 4 semaines, vous recevez une notification qui indique que le mot de passe va bientôt expirer. Pendant un délai de grâce d'1 semaine, vous pouvez alors renouveler le mot de passe en exportant manuellement les paramètres depuis le menu Maintenance.
 
 Après ce délai de grâce d'1 semaine, le mot de passe enregistré expire et tout export automatique des paramètres est annulé, avec une notification qui demande de saisir à nouveau le mot de passe. [(**Exports automatiques des paramètres**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) seront enregistrés dans les listes 'Careportal' et 'Entrées utilisateur' d'**AAPS**, sous Traitements.
 

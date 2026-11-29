@@ -6,18 +6,18 @@
 
 ## בנייה עצמית במקום הורדה
 
-**AAPS** is not available to download, due to regulations concerning medical devices. בנייה עצמית של האפליקציה לשימוש אישי הינה חוקית אך אסור לתת את האפליקציה לאחרים! See [FAQ page](../UsefulLinks/FAQ.md) for details.
+**AAPS** אינו זמין להורדה עקב תקנות הנוגעות למכשור רפואי. בנייה עצמית של האפליקציה לשימוש אישי הינה חוקית אך אסור לתת את האפליקציה לאחרים! לפרטים, ראו את [דף השאלות הנפוצות](../UsefulLinks/FAQ.md).
 
 ```{note}
-אם ברצונכם לשדרג את **AAPS** באמצעות דפדפן בפעם הראשונה: העתיקו את קובץ הגיבוי של ה-keystore שלכם ל-Google Drive. Then follow the [Browser Build **AAPS** procedure](../SettingUpAaps/BrowserBuild.md) instead of this guide. במקום ליצור keystore חדש, יש לבחור את ה-keystore שהעתקתם מהמחשב שלכם.
-This operation will be mandatory only the first time, then for successive upgrades you will be able to follow this guide.
+אם ברצונכם לשדרג את **AAPS** באמצעות דפדפן בפעם הראשונה: העתיקו את קובץ הגיבוי של ה-keystore שלכם ל-Google Drive. לאחר מכן פעלו לפי [תהליך בניית **AAPS** בדפדפן](../SettingUpAaps/BrowserBuild.md) במקום מדריך זה. במקום ליצור keystore חדש, יש לבחור את ה-keystore שהעתקתם מהמחשב שלכם.
+פעולה זו נדרשת רק בפעם הראשונה. בשדרוגים הבאים תוכלו לפעול לפי מדריך זה.
 ```
 
 ```{tip}
 **עוברים ל-AAPS Builder?** [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) היא דרך הבנייה הפשוטה יותר בדפדפן: אין fork לסנכרן, ואת האפליקציה מורידים ישירות מ-GitHub. אין חובה לעבור: המדריך הזה ממשיך לעבוד. אם עוברים, יש קודם לקבל עותק של ה-keystore מה-fork שלכם, כפי שמוסבר ב[מעבר מהבנייה הקודמת בדפדפן](#aaps-builder-from-fork). אחרת הבנייה החדשה לא תוכל לעדכן את AAPS שבטלפון שלכם.
 ```
 
-## Overview for updating to a new version of AAPS with a browser
+## סקירת עדכון לגרסה חדשה של AAPS באמצעות דפדפן
 
 ```{contents} Steps for updating to a new version of AAPS
 :depth: 1
@@ -26,50 +26,50 @@ This operation will be mandatory only the first time, then for successive upgrad
 
 אם נתקלים בבעיות, ראו את הדף הנפרד [בנייה בדפדפן: פתרון תקלות](../GettingHelp/BrowserBuildTroubleshooting.md).
 
-### Export your settings
+### ייצוא ההגדרות שלכם
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+ייצאו את ההגדרות שלכם מגרסת **AAPS** הקיימת בטלפון שלכם. ייתכן שלא תזדקקו להן, אך עדיף להיערך מראש.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+אם אינכם זוכרים כיצד לעשות זאת, ראו את דף [ייצוא & ייבוא הגדרות](ExportImportSettings.md).
 
 (Update-to-new-version-update-your-repo)=
-### Update your GitHub repository
+### עדכון מאגר GitHub שלכם
 
-[Log into GitHub](https://github.com/login).
+[היכנסו ל-GitHub](https://github.com/login).
 
-1. Select Repositories.
-2. Scroll down and select your own AndroidAPS repository.
+1. בחרו Repositories.
+2. גללו למטה ובחרו את מאגר AndroidAPS שלכם.
 
-![Select AndroidAPS repo](../images/update/CI/GitHubUpdate1.png)
+![בחירת מאגר AndroidAPS](../images/update/CI/GitHubUpdate1.png)
 
-3. Verify you are using your own copy of AndroidAPS (Forked from nightscout/AndroidAPS)
+3. ודאו שאתם משתמשים בעותק שלכם של AndroidAPS (Forked from nightscout/AndroidAPS)
 4. לחצו על Sync Fork כדי לעדכן אותו (מספר הקומיטים שבהם הוא מפגר עשוי להיות שונה מהתמונה)
 
 
 
-![Sync AndroidAPS repo](../images/update/CI/GitHubUpdate2.png)
+![סנכרון מאגר AndroidAPS](../images/update/CI/GitHubUpdate2.png)
 
-5. Tap Update Branch
+5. לחצו על Update Branch
 
-![Update AndroidAPS repo](../images/update/CI/GitHubUpdate3.png)
+![עדכון מאגר AndroidAPS](../images/update/CI/GitHubUpdate3.png)
 
-Note: if you have modified your copy of AndroidAPS by mistake, you will see this screen. השליכו את כל השינויים (הקומיטים) כדי לחזור לגרסה שפורסמה.
+הערה: אם שיניתם בטעות את העותק שלכם של AndroidAPS, תראו מסך זה. השליכו את כל השינויים (הקומיטים) כדי לחזור לגרסה שפורסמה.
 
 ![השלכת שינויים לא רצויים](../images/update/CI/GitHubUpdate4.png)
 
-כעת סנכרנתם (עדכנתם) את העותק שלכם עם הגרסה האחרונה שפורסמה של **AAPS**. Good job.
+כעת סנכרנתם (עדכנתם) את העותק שלכם עם הגרסה האחרונה שפורסמה של **AAPS**. כל הכבוד.
 
-![Repo sync'ed](../images/update/CI/GitHubUpdate5.png)
+![המאגר סונכרן](../images/update/CI/GitHubUpdate5.png)
 
 ### הרצת ה-workflow לבניית APK חתום
 
-1. In your GitHub copy of AndroidAPS, select Actions.
-2. Expand All Workflows.
-3. Select AAPS-CI
+1. בעותק GitHub שלכם של AndroidAPS, בחרו Actions.
+2. הרחיבו את All Workflows.
+3. בחרו AAPS-CI
 
 ![Actions AAPS-CI](../images/update/CI/GitHubActions1.png)
 
-4. Scroll down and tap Run Workflow.
+4. גללו למטה ולחצו על Run Workflow.
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
@@ -83,33 +83,33 @@ Note: if you have modified your copy of AndroidAPS by mistake, you will see this
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. You will see the message Workflow run was successfully requested. Refresh your browser page and you will be able to monitor the build progress. When the action completes, the AAPS CI action will show a green tick mark. בניתם בהצלחה את הגרסה המעודכנת של **AAPS**. This means that the Master and Wear apk is now directly saved into your Google Drive (as per below). AAPSClient apk can be downloaded from Github > nightscout > AndroidAPS [here](https://github.com/nightscout/AndroidAPS/releases)
+6. תופיע ההודעה Workflow run was successfully requested. רעננו את הדף בדפדפן ותוכלו לעקוב אחר התקדמות הבנייה. כאשר הפעולה תושלם, פעולת AAPS CI תציג סימן אישור ירוק. בניתם בהצלחה את הגרסה המעודכנת של **AAPS**. משמעות הדבר היא שקובצי ה-apk של Master ושל Wear נשמרים כעת ישירות ב-Google Drive שלכם (כמוצג להלן). ניתן להוריד את ה-apk של AAPSClient מ-Github > nightscout > AndroidAPS [כאן](https://github.com/nightscout/AndroidAPS/releases)
 
 
 ![מעקב אחר ה-workflow](../images/update/CI/GitHubActions4.png)
 
 
-### Install the AAPS APK
+### התקנת APK של AAPS
 
-1. Open your Google Drive
-2. Browse into AAPS, select the new version folder and you will find both the phone and Android Wear versions.
+1. פתחו את Google Drive שלכם
+2. היכנסו לתיקיית AAPS ובחרו את תיקיית הגרסה החדשה. תמצאו בה גם את גרסת הטלפון וגם את גרסת Android Wear.
 
-![Google Drive Location](../images/update/CI/GitHubActions5.png)
+![מיקום ב-Google Drive](../images/update/CI/GitHubActions5.png)
 
 ```{note}
 מספטמבר 2026, [אימות מפתחים ב-Android](#android-developer-verification) של Google עלול לחסום התקנה של ה-APK בהקשה על הקובץ, תלוי במדינה שלכם. פתרונות עקיפה בחינם מוסברים בדף ההוא.
 ```
 
-Continue [here](#Update-to-new-version-check-aaps-version-on-phone)
+המשיכו [כאן](#Update-to-new-version-check-aaps-version-on-phone)
 
 (update-browser-build-troubleshooting)=
 
 ## פתרון תקלות
 
-If anything goes wrong, don't panic.
+אם משהו משתבש, אל תיבהלו.
 
-Take a breath!
+קחו נשימה!
 
 לאחר מכן יש לבדוק אם הבעיה שלכם כבר מתועדת: ראו [פתרון תקלות ב-AAPS Builder](#aaps-builder-troubleshooting) אם אתם בונים עם **AAPS Builder**, או [בנייה בדפדפן: פתרון תקלות](#aaps-ci-troubleshooting) אחרת.
 
-If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
+אם אתם זקוקים לעזרה נוספת, פנו למשתמשי **AAPS** אחרים ב-[Facebook](https://www.facebook.com/groups/AndroidAPSUsers) או ב-[Discord](https://discord.gg/4fQUWHZ4Mw).

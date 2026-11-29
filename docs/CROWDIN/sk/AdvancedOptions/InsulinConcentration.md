@@ -185,11 +185,11 @@ To je všetko!
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Nový inzulín je v pumpe už skôr, než sa do nej zapíše profil s novou koncentráciou. Kým profil nie je zapísaný, pumpa podáva nesprávne množstvo inzulínu.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Kým profil ešte nie je zapísaný, **AAPS** odmieta bolusy, SMB, TBR a predĺžené bolusy: *Profil s novým inzulínom ešte nebol zapísaný do pumpy. Kým sa profil nezapíše, nie je možné podávať inzulín.* Plnenie a rušenie stále fungujú.
+- Ak sa zápis profilu nepodarí, **AAPS** spustí alarm **Zmena inzulínu zlyhala** a spustí ho znova pri každom ďalšom pokuse, kým profil nie je zapísaný. **Odpojte alebo zložte pumpu**, skontrolujte glykémiu a v prípade potreby si podajte inzulín iným spôsobom. Pumpu znova pripojte až po zapísaní profilu.
+- Ak zlyhá samotné plnenie, inzulín sa tiež neprepne. Ak je nový inzulín už v pumpe, pumpu nepripájajte a zmenu inzulínu vykonajte znova.
 ```
 
 Ak pri výmene inzulínu beží dočasné **Prepnutie profilu** (s nastaveným trvaním), nový inzulín dostane aj profil, ktorý sa vráti po skončení dočasného prepnutia. Starý inzulín sa nevráti.

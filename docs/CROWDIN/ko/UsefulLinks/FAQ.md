@@ -74,7 +74,7 @@ AAPS 메인 화면의 [루프 아이콘](#AapsScreens-loop-status)으로 펌프 
   * AAPS와 사용하는 다른 앱(예: xDrip, Juggluco, BYODA)의 현재 [apk](../SettingUpAaps/BuildingAaps.md),
   * 키 저장소 파일(apk를 빌드할 때 만든 파일)과 그 비밀번호,
   * AAPS와 다른 앱의 최신 설정 내보내기 파일,
-  * **AAPS** 마스터 비밀번호: 이것이 없으면 설정 파일을 가져올 수 없습니다. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * **AAPS** 마스터 비밀번호: 이것이 없으면 설정 파일을 가져올 수 없습니다. 잊어버렸다면 [마스터 비밀번호는 어떻게 초기화합니까?](#FAQ-reset-master-password)를 참조하십시오.
 
 (FAQ-organize-backups)=
 
@@ -294,7 +294,7 @@ dev 버전은 실제 루프용이 아니라 테스트용입니다: 계속하기 
 1. AAPS 디렉터리의 `extra` 하위 폴더(보통 `AAPS/extra`)에 `PasswordReset`이라는 빈 파일(파일 확장자 없음)을 만드십시오.
 2. **AAPS**를 다시 시작하십시오. 펌프가 연결되어 있어야 합니다: **AAPS**에 "펌프를 기다리는 중…"이 표시되고, 30초 안에 펌프 일련번호를 읽어야 합니다.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  다시 시작하려면 **메뉴**(☰) > **종료**로 **AAPS**를 종료한 다음 다시 여십시오. **AAPS**는 처음부터 새로 시작할 때만 이 파일을 찾습니다. **AAPS**는 백그라운드에서 계속 실행되므로 화면을 닫거나 앱을 밀어서 닫는 것만으로는 충분하지 않습니다. "펌프를 기다리는 중…"이 표시되지 않으면 **AAPS**의 Android **App info**(앱 정보)에서 **Force stop**(강제 중지)을 사용하거나 휴대폰을 다시 시작하십시오. 현재 사용 중인 **AAPS** apk를 설치된 앱 위에 다시 설치해도 됩니다: 설정은 그대로 유지됩니다.
 
 3. **AAPS**에 "비밀번호가 설정되었습니다!"가 표시됩니다: 이제 마스터 비밀번호는 **펌프 일련번호**입니다. `PasswordReset` 파일은 자동으로 삭제됩니다.
 

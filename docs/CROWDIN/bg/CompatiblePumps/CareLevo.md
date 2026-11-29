@@ -121,7 +121,7 @@ CareLevo е пач помпа без маркуч, произведена от C
 
 Когато критична аларма е спряла пача, алармата предлага вместо това **Деактивирай пача**. Натискането на този бутон изхвърля пача по същия начин.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Ако няма връзка с пача, пак можете да го изхвърлите. **AAPS** го премахва и спира да отчита неговия временен базал и удължен болус, но на самия пач не е подадена команда да спре. **AAPS** ви предупреждава: *Няма връзка с пача. Той е премахнат от AAPS, но не е спрян и може все още да доставя инсулин. Свалете го.* Веднага свалете пача от тялото си.
 
 (carelevo-alarms-and-notifications)=
 

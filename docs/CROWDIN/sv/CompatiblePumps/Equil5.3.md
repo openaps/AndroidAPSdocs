@@ -10,8 +10,8 @@ De här instruktionerna beskriver hur du ställer in insulinpumpen Equil.
 ## Pumpens funktioner med AAPS
 
 * Slanglös pod-pump som kommunicerar med **AAPS** via telefonens inbyggda Bluetooth, utan någon extra kommunikationsenhet.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** behandlar Equil som en slanglös pump med en reservoar på 200 U: huvudskärmen visar statuslamporna för slanglösa pumpar. Att fylla reservoaren, förfylla och byta batteri görs i pumpens guider, så **Byte av pumpbatteri** erbjuds inte.
+* **Förfyllning** erbjuds i panelen **Hantera**, i Snabbstart och i den utökade statuspanelen på huvudskärmen. Använd den bara när pumpen **inte sitter på bottenplattan**, så att insulinet går ut i luften: som all förfyllning räknas den inte in i IOB, så en förfyllning medan pumpen sitter fast ger insulin som loopen inte känner till.
 * Medan pumpen är pausad eller stoppad registrerar **AAPS** en tillfällig basal på 0 U/h. Därför räknas inget basalinsulin in i IOB.
 * Byte till/från sommartid och byte av tidszon måste du göra manuellt.
 
@@ -36,14 +36,14 @@ När den är vald visar kortet **Equil** två knappar, **Inställningar** och **
 
 ![Pumpskärmen för Equil före parkoppling](../images/v4/Pumps/equil_pump_screen.png)
 
-### Settings
+### Inställningar
 
 Öppna inställningarna för Equil med **Inställningar** på kortet **Equil**, eller med kugghjulsikonen uppe till höger på pumpskärmen.
 
 ![Inställningar för drivrutinen Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Larm för lågt batteri**: varnar dig när pumpens batteri är lågt.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Larm för låg reservoar**: varnar dig när det finns lite insulin kvar i reservoaren.
 * **Varningsljud**: hur pumpen varnar dig: **Stäng av ljudet**, **Vibrera endast**, **Endast tonen** eller **Vibration och pip**.
 * **Bolushastighet**: hur snabbt en bolus ges: **1,5 U/min (standard)**, **3 U/min**, **6 U/min** eller **12 U/min**. En snabbare bolus kan ge fler ocklusionslarm.
 

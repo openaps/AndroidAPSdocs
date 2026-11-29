@@ -16,7 +16,7 @@ Dodirnite polje **🔍 Traži** na vrhu zaslona **Pregled** (pokraj izbornika �
 
 ![Rezultati globalnog pretraživanja, grupirani po kategorijama](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Dok je polje prazno, **AAPS** prikazuje vaša **Nedavna pretraživanja**, od najnovijeg prema starijima (do deset). Dodirnite jedno da ponovno pokrenete to pretraživanje ili dodirnite **✕** na kraju retka da s popisa uklonite samo to pretraživanje. Pretraživanje se dodaje na popis kada otvorite jedan od njegovih rezultata, pa se napola upisane riječi ne spremaju. Popis se sprema samo na ovom telefonu: nije uključen u izvoz postavki i ne šalje se u **AAPSClient**.
 
 Polje obrišite tipkom **✕** ili zatvorite pretraživanje tipkom **Natrag** na uređaju.
 

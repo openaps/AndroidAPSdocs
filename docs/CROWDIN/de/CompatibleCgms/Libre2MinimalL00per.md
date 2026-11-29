@@ -347,14 +347,14 @@ Auf dem **BT Device** Tab (nach links wischen) kannst Du weitere Verbindungsdeta
 
 &nbsp;
 
-- **3rd party NFC scanning device no longer required** 3rd party NFC scanning devices such as (Miaomiao or Blucon) are no longer needed *(but can still be used)* to collect readings as the sensor alone can deliver them now via Bluetooth. Weniger Hardware bedeutet weniger Fehlerquellen, weniger Dinge, die geladen werden müssen und ein vereinfachtes Setup.
+- **NFC-Scan-Gerät eines Drittanbieters nicht mehr nötig** NFC-Scan-Geräte von Drittanbietern (wie Miaomiao oder Blucon) werden nicht mehr benötigt *(können aber weiterhin genutzt werden)*, um Messwerte zu erhalten, da der Sensor sie jetzt allein per Bluetooth senden kann. Weniger Hardware bedeutet weniger Fehlerquellen, weniger Dinge, die geladen werden müssen und ein vereinfachtes Setup.
 
 &nbsp;
 
 - **Du kannst weiterhin mit dem Libre 2-Lesegerät (erste Generation mit aktualisierter Firmware oder zweite Generation) per NFC Messwerte scannen, WENN der Libre 2-Sensor ZUERST mit dem Lesegerät gestartet wurde.** Das eigenständige Libre 2-Lesegerät kann auch dann noch zum Scannen des aktiven Sensors verwendet werden, wenn dieser per Bluetooth mit xDrip gekoppelt ist.
 
   - Du **MUSST** den Sensor mit dem allerersten NFC-Scan starten, um die Aufwärmphase einzuleiten, und zwar **ZUERST mit dem Lesegerät**. Danach können auch andere Softwareanwendungen NFC-Messungen vom nun aktivierten Sensor zu erhalten.
-- Nach meinem Verständnis signalisiert der Libre 2 Sensor exakt alle 2 Minuten seine Verfügbarkeit und Präsenz über BLE, solange noch keine Verbindung aufgebaut wurde oder ein Verbindungsaufbau erfolgt. Dies ist auf jedem Bluetooth-Gerät, das die Möglichkeit hat nach Bluetooth-Geräten zu scannen, zu erkennen. Das Gerät, das als Erstes auf dieses Signal reagiert, gewinnt das Rennen und ist das *einzige* Gerät, das sich mit dem Sensor verbinden und auslesen kann. Der private „Shared Key“ wird während des NFC-Verbindungsprozesses erzeugt und zur Entschlüsselung der FSL 2 Kommunikation verwendet. Der Sensor ist damit für andere Geräte, die diesen privaten „shared key“ nicht haben und dennoch versuchen sich zu verbinden, nicht verfügbar. Es scheint so zu sein, dass das FSL 2 Lesegerät immer, unabhängig davon wer der „Gegner“ ist, das Rennen macht.
+- Nach meinem Verständnis signalisiert der Libre 2 Sensor exakt alle 2 Minuten seine Verfügbarkeit und Präsenz über BLE, solange noch keine Verbindung aufgebaut wurde oder ein Verbindungsaufbau erfolgt. Dies ist auf jedem Bluetooth-Gerät, das die Möglichkeit hat, nach Bluetooth-Geräten zu scannen, zu erkennen. Das Gerät, das als Erstes auf dieses Signal reagiert, gewinnt das Rennen und ist das *einzige* Gerät, das sich mit dem Sensor verbinden und auslesen kann. Der private „Shared Key“ wird während des NFC-Verbindungsprozesses erzeugt und zur Entschlüsselung der FSL 2 Kommunikation verwendet. Der Sensor ist damit für andere Geräte, die diesen privaten „shared key“ nicht haben und dennoch versuchen sich zu verbinden, nicht verfügbar. Es scheint so zu sein, dass das FSL 2 Lesegerät immer, unabhängig davon wer der „Gegner“ ist, das Rennen macht.
 
 &nbsp;
 
@@ -379,7 +379,7 @@ Auf dem **BT Device** Tab (nach links wischen) kannst Du weitere Verbindungsdeta
 
 &nbsp;
 
-- **NFC-Scan-Geräte von Drittanbietern können weiterhin genutzt werden**. Ich habe das zwar als Nachteil aufgeführt, möchte aber auch darauf hinweisen: Wenn mit dem Sensor etwas schiefgeht und LL die Kontrolle darüber übernimmt, kannst Du jederzeit auf ein NFC-Scan-Gerät auf dem Sensor zurückgreifen, um Messwerte in xDrip zu erhalten. You can also use this device instead of a direct Bluetooth connection if you are more comfortable with a setup consisting of a 3rd party NFC scanning device (Miaomiao, Blucon). In einzelnen Fällen und für bestimme Smartphones funktioniert die native Bluetooth-Verbindung und -Datenabfrage zum Sensor nicht verlässlich. In dieser Situation können diese Geräte entweder als Backup oder regulär genutzt werden. Wie dem auch sei, Du hast die Möglichkeit.
+- **NFC-Scan-Geräte von Drittanbietern können weiterhin genutzt werden**. Ich habe das zwar als Nachteil aufgeführt, möchte aber auch darauf hinweisen: Wenn mit dem Sensor etwas schiefgeht und LL die Kontrolle darüber übernimmt, kannst Du jederzeit auf ein NFC-Scan-Gerät auf dem Sensor zurückgreifen, um Messwerte in xDrip zu erhalten. Du kannst dieses Gerät auch statt einer direkten Bluetooth-Verbindung nutzen, wenn Dir ein Aufbau mit einem NFC-Scan-Gerät eines Drittanbieters (Miaomiao, Blucon) lieber ist. In einzelnen Fällen und für bestimme Smartphones funktioniert die native Bluetooth-Verbindung und -Datenabfrage zum Sensor nicht verlässlich. In dieser Situation können diese Geräte entweder als Backup oder regulär genutzt werden. Wie dem auch sei, Du hast die Möglichkeit.
 - Wenn Du das **Lesegerät** als NFC-Scan-Gerät für Messwerte nutzen möchtest, MUSST Du den Libre 2-Sensor mit dem **ALLERERSTEN NFC-Scan** starten, um die Aufwärmphase **ZUERST MIT DEM LESEGERÄT** einzuleiten.
 
 &nbsp;

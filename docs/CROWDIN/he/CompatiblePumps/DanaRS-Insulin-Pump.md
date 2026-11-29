@@ -1,6 +1,6 @@
 # DanaRS, Dana-i ו-Dana-i2
 
-*הוראות אלה נועדו להגדרת האפליקציה והמשאבה אם יש לכם DanaRS משנת 2017 ואילך, Dana-i או Dana-i2. Visit [DanaR Insulin Pump](./DanaR-Insulin-Pump.md) if you have the original DanaR instead.*
+*הוראות אלה נועדו להגדרת האפליקציה והמשאבה אם יש לכם DanaRS משנת 2017 ואילך, Dana-i או Dana-i2. אם יש לכם במקום זאת DanaR המקורית, עברו אל [משאבת האינסולין DanaR](./DanaR-Insulin-Pump.md).*
 
 **ניתן להשתמש ב-Dana-i2 החל מגרסה 4.0 של AAPS.** היא משתמשת באותו מנהל התקן **Dana-i / RS** כמו Dana-i.
 
@@ -10,14 +10,14 @@
     :depth: 1
     :local: true
 
-## Pump capabilities with AAPS
+## יכולות המשאבה עם AAPS
 
 * מתקשרת עם **AAPS** דרך ה-Bluetooth המובנה של הטלפון, בלי התקן תקשורת נוסף.
 * יש לטפל ידנית בשינויים של שעון הקיץ ושל אזור הזמן (ראו [נסיעות בין אזורי זמן](#timezone-traveling-danarv2-danars)).
 
 (DanaRS-Insulin-Pump-pairing-pump)=
 
-## Pairing pump
+## צימוד המשאבה
 
 * יש לפתוח את **התפריט** (☰) בחלק העליון של המסך הראשי של **AAPS** ולבחור **הגדרות תצורה**.
 * יש ללחוץ על **משאבה** ולבחור **Dana-i / RS**.
@@ -38,15 +38,15 @@
 
 * במסך המשאבה, יש ללחוץ על **צימוד**. **AAPS** סורק ומחפש משאבות קרובות.
 
-* יש ללחוץ על השורה של המשאבה שלכם ברשימה. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* יש ללחוץ על השורה של המשאבה שלכם ברשימה. אם בטלפון עדיין קיים צימוד Bluetooth ישן עם המשאבה הזו (למשל אחרי שהצימוד בוטל במשאבה עצמה, או אחרי צימוד לטלפון אחר), **AAPS** מסיר אותו קודם ומתחיל צימוד חדש. אין צורך להסיר את המשאבה בהגדרות ה-Bluetooth של Android.
     
     ![מסך הצימוד מציג משאבת Dana שנמצאה בסריקה](../images/DanaRS_i_Pairing.png)
 
 * **יש לאשר את הצימוד במשאבה!** זה עובד כמו צימודי Bluetooth אחרים שאולי מוכרים לכם (למשל, טלפון חכם ומערכת השמע ברכב).
     
-    ![Dana RS confirmation pairing](../images/DanaRS_Pairing.png)
+    ![אישור צימוד Dana RS](../images/DanaRS_Pairing.png)
 
-* Follow the pairing process based on the type and firmware of your pump:
+* בצעו את תהליך הצימוד בהתאם לסוג המשאבה ולגרסת הקושחה שלה:
     
     * ב-DanaRS v1, **AAPS** מבקש את **סיסמת משאבה (v1 בלבד)**. יש להזין את סיסמת המשאבה (ראו [סיסמת ברירת מחדל](#DanaRS-Insulin-Pump-default-password)).
     * ב-DanaRS v3, **AAPS** מבקש ללחוץ על OK במשאבה ולהקליד את 2 רצפי המספרים והאותיות שמוצגים במשאבה. כדי שמסך המשאבה יישאר דולק עד הסוף, יש ללחוץ על לחצן המינוס. לאחר מכן יש ללחוץ על **בוצע**.
@@ -74,93 +74,93 @@
 
 (DanaRS-Insulin-Pump-default-password)=
 
-### Default password
+### סיסמת ברירת מחדל
 
-* For DanaRS with firmware v1 and v2 the default password is 1234.
-* For DanaRS with firmware v3 or Dana-i the default password is derived from the manufacturing date and calculates as MMDD where MM is the month and DD is the day, the pump was produced (i.e. '0124' representing month 01 and day 24).
+* ב-DanaRS עם קושחה v1 ו-v2, סיסמת ברירת המחדל היא 1234.
+* ב-DanaRS עם קושחה v3 או ב-Dana-i, סיסמת ברירת המחדל נגזרת מתאריך הייצור ומחושבת כ-MMDD, כאשר MM הוא החודש ו-DD הוא היום שבו יוצרה המשאבה (למשל, '0124' מייצג את חודש 01 ואת יום 24).
     
-    * From MAIN MENU select REVIEW then open SHIPPING INFORMATION from the sub menu
+    * ב-MAIN MENU בחרו REVIEW ולאחר מכן פתחו SHIPPING INFORMATION בתפריט המשנה
     * מספר 3 הוא תאריך הייצור. 
-    * For v3/i this password is used only for locking menu on pump. It's not used for communication and it's not necessary to enter it in AAPS.
+    * ב-v3/i סיסמה זו משמשת רק לנעילת התפריט במשאבה. היא אינה משמשת לתקשורת ואין צורך להזין אותה ב-AAPS.
 
 (DanaRS-Insulin-Pump-change-password-on-pump)=
 
-## Change password on pump
+## שינוי הסיסמה במשאבה
 
-* Press OK button on pump
-* In main menu select "OPTION" (move right by pressing arrow button several times)
+* לחצו על לחצן OK במשאבה
+* בתפריט הראשי, בחרו "OPTION" (עברו ימינה בלחיצה על לחצן החץ כמה פעמים)
     
-    ![DanaRS Main Menu](../images/DanaRSPW_01_MainMenu.png)
+    ![התפריט הראשי של DanaRS](../images/DanaRSPW_01_MainMenu.png)
 
-* In options menu select "USER OPTION"
+* בתפריט האפשרויות, בחרו "USER OPTION"
     
-    ![DanaRS Option Menu](../images/DanaRSPW_02_OptionMenu.png)
+    ![תפריט האפשרויות של DanaRS](../images/DanaRSPW_02_OptionMenu.png)
 
-* Use arrow button to scroll down to "11. password"
+* השתמשו בלחצן החץ כדי לגלול מטה אל "11. password"
     
-    ![DanaRS 11. Password](../images/DanaRSPW_03_11PW.png)
+    ![DanaRS 11. סיסמה](../images/DanaRSPW_03_11PW.png)
 
-* Press OK to enter old password.
+* לחצו על OK כדי להזין את הסיסמה הישנה.
 
-* Enter **old password** (Default password see [above](#DanaRS-Insulin-Pump-default-password)) and press OK
+* הזינו את **הסיסמה הישנה** (לסיסמת ברירת המחדל, ראו [לעיל](#DanaRS-Insulin-Pump-default-password)) ולחצו על OK
     
-    ![DanaRS Enter old password](../images/DanaRSPW_04_11PWenter.png)
+    ![הזנת הסיסמה הישנה ב-DanaRS](../images/DanaRSPW_04_11PWenter.png)
 
-* If wrong password is entered here there will be no message indicating failure!
+* אם תוזן כאן סיסמה שגויה, לא תופיע הודעה המציינת כישלון!
 
-* Set **new password** (Change numbers with + & - buttons / Move right with arrow button).
+* הגדירו **סיסמה חדשה** (שנו את המספרים באמצעות הלחצנים + & - / עברו ימינה באמצעות לחצן החץ).
     
-    ![DanaRS New password](../images/DanaRSPW_05_PWnew.png)
+    ![סיסמה חדשה ב-DanaRS](../images/DanaRSPW_05_PWnew.png)
 
-* Confirm with OK button.
+* אשרו באמצעות לחצן OK.
 
-* Press OK to save setting.
+* לחצו על OK כדי לשמור את ההגדרה.
     
-    ![DanaRS Save new password](../images/DanaRSPW_06_PWnewSave.png)
+    ![שמירת סיסמה חדשה ב-DanaRS](../images/DanaRSPW_06_PWnewSave.png)
 
-* Move down to "14. EXIT" and press OK to exit.
+* עברו מטה אל "14. EXIT" ולחצו על OK כדי לצאת.
     
-    ![DanaRS Exit](../images/DanaRSPW_07_Exit.png)
+    ![יציאה ב-DanaRS](../images/DanaRSPW_07_Exit.png)
 
 (DanaRS-Insulin-Pump-dana-rs-specific-errors)=
 
-## Dana RS specific errors
+## שגיאות ייחודיות ל-Dana RS
 
-### Error during insulin delivery
+### שגיאה במהלך מתן אינסולין
 
-In case the connection between AAPS and Dana RS is lost during bolus insulin delivery (i.e. you walk away from phone while Dana RS is pumping insulin) you will see the following message and hear an alarm sound.
+אם החיבור בין AAPS ל-Dana RS אובד במהלך מתן אינסולין בבולוס (למשל, אתם מתרחקים מהטלפון בזמן ש-Dana RS מזריקה אינסולין), תראו את ההודעה הבאה ותשמעו צליל התראה.
 
-![Alarm insulin delivery](../images/DanaRS_Error_bolus.png)
+![התראת מתן אינסולין](../images/DanaRS_Error_bolus.png)
 
-* In most cases this is just a communication issue and the correct amount of insulin is delivered.
+* ברוב המקרים זו רק בעיית תקשורת וכמות האינסולין הנכונה ניתנת.
 * יש לבדוק בהיסטוריית המשאבה שניתן הבולוס הנכון. ניתן לעשות זאת במשאבה עצמה, או ב-**AAPS** במסך המשאבה (**ניהול** > **משאבה**) > **היסטוריית המשאבה** > **בולוסים**.
 * אם רוצים, ניתן למחוק את רשומת השגיאה ב[טיפולים](#screens-bolus-carbs).
 * הכמות האמיתית נקראת ונרשמת בחיבור הבא. כדי לכפות זאת, יש ללחוץ על **רענן** במסך המשאבה, או פשוט לחכות לחיבור הבא.
 
-## Special note when switching phone
+## הערה מיוחדת בעת החלפת טלפון
 
-When switching to a new phone the following steps are necessary:
+בעת מעבר לטלפון חדש, נדרשים הצעדים הבאים:
 
-* [Export settings](../Maintenance/ExportImportSettings.md) on your old phone
-* Transfer settings from old to new phone
+* [ייצאו את ההגדרות](../Maintenance/ExportImportSettings.md) בטלפון הישן
+* העבירו את ההגדרות מהטלפון הישן לחדש
 
 ### DanaRS v1
 
-* **Manually pair** Dana RS with the new phone
-* אם מסמנים את **גם החלף את הגדרות המשאבה** בזמן הייבוא, גם הגדרות החיבור למשאבה מיובאות, ו-AAPS בטלפון החדש כבר "מכיר" את המשאבה ולכן אינו מתחיל סריקת Bluetooth. Therefore new phone and pump must be paired manually.
-* Install AAPS on the new phone.
-* [Import settings](../Maintenance/ExportImportSettings.md) on your new phone
+* **בצעו צימוד ידני** של Dana RS לטלפון החדש
+* אם מסמנים את **גם החלף את הגדרות המשאבה** בזמן הייבוא, גם הגדרות החיבור למשאבה מיובאות, ו-AAPS בטלפון החדש כבר "מכיר" את המשאבה ולכן אינו מתחיל סריקת Bluetooth. לכן יש לבצע צימוד ידני בין הטלפון החדש למשאבה.
+* התקינו את AAPS בטלפון החדש.
+* [ייבאו את ההגדרות](../Maintenance/ExportImportSettings.md) בטלפון החדש
 
 ### DanaRS v3, Dana-i, Dana-i2
 
-* Start pairing procedure as described [above](#DanaRS-Insulin-Pump-pairing-pump).
+* התחילו את תהליך הצימוד כפי שמתואר [לעיל](#DanaRS-Insulin-Pump-pairing-pump).
 * לפעמים צריך קודם למחוק את נתוני הצימוד ב-**AAPS**. במסך המשאבה (**ניהול** > **משאבה**), יש ללחוץ על **ביטול צימוד** ולאשר את **לאפס את נתוני הצימוד?**. לאחר מכן יש ללחוץ שוב על **צימוד**.
 
 ## נסיעות בין אזורי זמן עם משאבות DanaRS, Dana-i ו-Dana-i2
 
-For information on traveling across time zones see section [Timezone traveling with pumps](#timezone-traveling-danarv2-danars).
+למידע על נסיעות בין אזורי זמן, ראו את הסעיף [נסיעות בין אזורי זמן עם משאבות](#timezone-traveling-danarv2-danars).
 
-## Where to get help
+## היכן לקבל עזרה
 
 הפיתוח של מנהל ההתקן של DanaRS/Dana-i/Dana-i2 נעשה על ידי הקהילה על בסיס **התנדבותי**. לפני שמבקשים עזרה, יש:
 

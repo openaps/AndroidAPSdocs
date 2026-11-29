@@ -123,7 +123,7 @@ De PIN beschermt de geheime koppelingssleutel die via Nightscout wordt uitgewiss
 
 Je kunt de QR-code van de master op twee plekken scannen:
 
-- in de **Setup Wizard** van de client, bij de stap "**Instellen vanaf de master**", die vóór de Nightscout-stap komt. Eén scan stelt dan Nightscout in en, met een code die koppelt, ook de koppeling. Daarmee is het instellen klaar: de wizard sluit en het startscherm opent;
+- in de **Installatiewizard** van de client, bij de stap "**Instellen vanaf de master**", die vóór de Nightscout-stap komt. Eén scan stelt dan Nightscout in en, met een code die koppelt, ook de koppeling. Daarmee is het instellen klaar: de wizard sluit en het startscherm opent;
 - later op elk moment via **Beheren → Koppel met master → Scan de QR-code**.
 
 De eerste keer vraagt **AAPSClient** toestemming voor de **camera**. Als je dat weigert, zegt het scherm dat de camera nodig is. Je kunt de toestemming dan geven met **Probeer het opnieuw**, of in plaats daarvan koppelen met de PIN.
@@ -145,7 +145,7 @@ Open op de client **Beheren → Koppel met master** (of de wizardstap **Koppel m
 
 #### Na het koppelen
 
-Zodra een client gekoppeld is, stuurt hij een **Hello** (groet) naar de master. Hij verschijnt dan in de lijst **Geautoriseerde clients** van de master als **Actief**, met een tijd *“laatst gezien”*. De client kent zijn [rol](#client-master-control-roles) uit de koppeling, dus hij toont meteen de juiste knoppen. Een koppeling die in de Setup Wizard is gemaakt, rondt de wizard af. In dezelfde stap vervangen de twee telefoons de geheime koppelingssleutel door een nieuwe die nooit over het netwerk is gegaan (zie [Opmerkingen over beveiliging](#client-master-control-security)), en een client die met de PIN is ingesteld krijgt een eigen Nightscout-token (zie [Het eigen Nightscout-token van de client](#client-master-control-own-token)). Een client kan met **één** master tegelijk gekoppeld zijn; om met een andere master te koppelen, kies je eerst **Ontkoppelen**.
+Zodra een client gekoppeld is, stuurt hij een **Hello** (groet) naar de master. Hij verschijnt dan in de lijst **Geautoriseerde clients** van de master als **Actief**, met een tijd *“laatst gezien”*. De client kent zijn [rol](#client-master-control-roles) uit de koppeling, dus hij toont meteen de juiste knoppen. Een koppeling die in de Installatiewizard is gemaakt, rondt de wizard af. In dezelfde stap vervangen de twee telefoons de geheime koppelingssleutel door een nieuwe die nooit over het netwerk is gegaan (zie [Opmerkingen over beveiliging](#client-master-control-security)), en een client die met de PIN is ingesteld krijgt een eigen Nightscout-token (zie [Het eigen Nightscout-token van de client](#client-master-control-own-token)). Een client kan met **één** master tegelijk gekoppeld zijn; om met een andere master te koppelen, kies je eerst **Ontkoppelen**.
 
 ![Scherm Koppel met master op de client (al gekoppeld)](../images/v4/ClientMaster/pair_with_master_client.png)
 

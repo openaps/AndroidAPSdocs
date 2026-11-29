@@ -27,8 +27,8 @@ Jūsų APK failas ir telefono duomenys niekada nepalieka šio kompiuterio: pusla
 ## 1 žingsnis – Prieš pradedant
 
 - Telefone **įjunkite USB derinimą** (vienkartinis nustatymas):
-  - Eikite į **Settings** (Nustatymai) > **About phone** (Apie telefoną) ir septynis kartus paspauskite **Build number** (Versijos numeris), kol telefonas patvirtins, kad esate kūrėjas.
-  - Grįžę į pagrindinį **Settings** meniu, atidarykite **Developer options** (Kūrėjo parinktys) ir įjunkite **USB debugging** (USB derinimas).
+  - Eikite į **Nustatymai** (Settings) > **Apie telefoną** (About phone) ir septynis kartus paspauskite **Versijos numeris** (Build number), kol telefonas patvirtins, kad esate kūrėjas.
+  - Grįžę į pagrindinį meniu **Nustatymai**, atidarykite **Kūrėjo parinktys** (Developer options) ir įjunkite **USB derinimas** (USB debugging).
 - Prijunkite telefoną **USB kabeliu, kuriuo galima perduoti duomenis** (kai kuriais įkrovimo kabeliais duomenų perduoti negalima: jei telefonas niekada neaptinkamas, pabandykite kitą kabelį).
 - **Uždarykite Android Studio** ir bet kurią kitą ADB naudojančią programą: su telefonu vienu metu gali bendrauti tik viena programa.
 - Turėkite **AAPS APK failą** šiame kompiuteryje (jei kūrėte naršyklėje, pirmiausia atsisiųskite jį iš savo Google Drive).

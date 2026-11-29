@@ -1,6 +1,6 @@
 # Wijzigingen maken in de configuratie van AAPS
 
-Als je de **[Setup Wizard](../SettingUpAaps/SetupWizard.md)** hebt afgerond, hoef je niet de hele Wizard opnieuw te doorlopen als je alleen een deel van de configuratie van **AAPS** wilt wijzigen.
+Als je de **[Installatiewizard](../SettingUpAaps/SetupWizard.md)** hebt afgerond, hoef je niet de hele Wizard opnieuw te doorlopen als je alleen een deel van de configuratie van **AAPS** wilt wijzigen.
 
 Er zijn drie routes om de configuratie van **AAPS** te wijzigen. Welke route je kiest, is alleen een kwestie van gemak of persoonlijke voorkeur. Elke route leidt naar dezelfde instellingen.
 
@@ -18,7 +18,7 @@ Open het **menu** (☰) linksboven in het hoofdscherm en kies **Configuratie**:
 
 ![Configuratie openen vanuit het menu linksboven](../images/v4/Configuration/configuration_menu.png)
 
-**Configuratie** gebruik je om **te kiezen welke plugins actief zijn**: je CGM, pomp, APS-algoritme, gevoeligheidsdetectie, synchronisatie en meer, gegroepeerd per categorie. Het is hetzelfde scherm dat de Setup Wizard voor je heeft ingesteld.
+**Configuratie** gebruik je om **te kiezen welke plugins actief zijn**: je CGM, pomp, APS-algoritme, gevoeligheidsdetectie, synchronisatie en meer, gegroepeerd per categorie. Het is hetzelfde scherm dat de Installatiewizard voor je heeft ingesteld.
 
 De documentatie van het scherm Configuratie vind je [hier](../SettingUpAaps/ConfigBuilder.md).
 

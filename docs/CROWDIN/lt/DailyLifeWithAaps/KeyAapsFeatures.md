@@ -1,4 +1,4 @@
-# Key AAPS features
+# Pagrindinės AAPS funkcijos
 
 ## Ciklo režimas
 
@@ -18,7 +18,7 @@ Kaip pasirinkti ciklo režimą ir ką reiškia kitos paveikslėlio piktogramos (
 
 Rekomendacijos nevykdomos automatiškai (kaip uždaro ciklo režimu). Rekomendacijas naudotojas turi įvesti į pompą rankiniu būdu (jei naudojama virtuali pompa) arba patvirtinti mygtuku, jei **AAPS** prijungta prie tikros pompos.
 
-When **AAPS** has a suggestion, a **Loop** entry with a green dot appears in the bottom navigation of the main screen. Paspauskite jį, perskaitykite rekomendaciją („Priimti naują laikiną bazę“) su jos dydžiu, trukme ir priežastimi, tada paspauskite **Vykdyti**, kad ją įvykdytumėte:
+Kai **AAPS** turi rekomendaciją, pagrindinio ekrano apatinėje navigacijos juostoje atsiranda elementas **Ciklas** su žaliu tašku. Paspauskite jį, perskaitykite rekomendaciją („Priimti naują laikiną bazę“) su jos dydžiu, trukme ir priežastimi, tada paspauskite **Vykdyti**, kad ją įvykdytumėte:
 
 ![Atviro ciklo rekomendacija su mygtuku Vykdyti](../images/screens/loop_tab.png)
 
@@ -71,13 +71,13 @@ Uždaras ciklas galimas tik jei esate **[7 mokymo etape](#objectives-objective7)
 
 **SMB** yra **Super micro bolus** (supermikroboluso) santrumpa. Tai OpenAPS funkcija, įdiegta nuo 2018 m. Oref1 algoritme. Skirtingai nei **AMA**, **SMB** gliukozei reguliuoti naudoja ne laikinas valandines bazes, o daugiausia **mažus supermikrobolusus**. Kai **AMA** laikina valandine baze suleistų 1,0 V insulino, **SMB** mažais žingsniais **kas 5 minutes** suleidžia kelis supermikrobolusus, pvz., 0,4 V, 0,3 V, 0,2 V ir 0,1 V. Tuo pat metu (dėl saugumo) tikroji valandinė bazė tam tikram laikui nustatoma į 0 V/val., kad nebūtų perdozuota (**„nulinė laikina bazė“**). Taip sistema gliukozę gali koreguoti greičiau nei **AMA**, kuri didina laikiną valandinę bazę.
 
-Thanks to SMB, it may be sufficient for meals containing only "slow" carbs to inform the system of the planned amount of carbohydrate and leave the rest to **AAPS**. Tačiau tada gliukozė po valgio gali pakilti aukščiau, nes išankstinio boluso suleisti negalima. Or you can give, if necessary with pre-bolusing, a **start bolus**, which **only partly** covers the carbohydrates (e.g. 2/3 of the estimated amount) and let **SMB** deliver the rest of the insulin.
+Dėl SMB valgant maistą, kuriame yra tik „lėtai“ įsisavinamų angliavandenių, gali pakakti sistemai nurodyti planuojamą angliavandenių kiekį, o visa kita palikti **AAPS**. Tačiau tada gliukozė po valgio gali pakilti aukščiau, nes išankstinio boluso suleisti negalima. Arba galite suleisti **pradinį bolusą**, prireikus iš anksto. Jis padengtų **tik dalį** angliavandenių (pvz., 2/3 numatyto kiekio), o likusį insuliną suleistų **SMB**.
 
-![SMBs on the IOB graph](../images/SMBs.png)
+![SMB AIO grafike](../images/SMBs.png)
 
 SMB [AIO grafike](#aaps-screens-iob) rodomi mėlynais trikampiais. [Paspauskite ir palaikykite](#aaps-screens-graph-press-and-hold) grafiką ties trikampiu, kad pamatytumėte, kiek insulino suleista, arba naudokite [Terapijos istoriją](#aaps-screens-treatments).
 
-**SMB's** features contain some safety mechanisms:
+**SMB** turi kelias saugos priemones:
 
 1. **Didžiausia vienkartinė SMB dozė**  
   Didžiausia vienkartinė SMB dozė gali būti tik mažiausia iš šių reikšmių:
@@ -88,7 +88,7 @@ SMB [AIO grafike](#aaps-screens-iob) rodomi mėlynais trikampiais. [Paspauskite 
       
 
 2. **Mažos laikinos valandinės bazės**  
-  Naudojant **SMB**, mažos laikinos valandinės bazės (vadinamos „low temps“) arba 0 V/val. laikinos bazės (vadinamos „zero-temps“) įjungiamos dažniau. This is by design for safety reasons and has no negative effects if the **Profile** is set correctly. Pagrindiniame grafike AIO kreivė (plona geltona linija) yra informatyvesnė nei laikinų valandinių bazių eiga.
+  Naudojant **SMB**, mažos laikinos valandinės bazės (vadinamos „low temps“) arba 0 V/val. laikinos bazės (vadinamos „zero-temps“) įjungiamos dažniau. Tai numatyta dėl saugumo ir neturi neigiamo poveikio, jei **profilis** nustatytas tinkamai. Pagrindiniame grafike AIO kreivė (plona geltona linija) yra informatyvesnė nei laikinų valandinių bazių eiga.
 
 3. **Nedeklaruotas maistas**  
   Papildomi skaičiavimai gliukozės eigai prognozuoti, pvz., naudojant **NDM** (nedeklaruotą maistą). Net jei naudotojas rankiniu būdu neįveda angliavandenių, **NDM** gali automatiškai aptikti ženklų gliukozės padidėjimą dėl maisto, adrenalino ar kitų veiksnių ir bandyti jį koreguoti naudodamas **SMB**. Dėl saugumo tai veikia ir atvirkščiai: jei gliukozė netikėtai greitai krenta, SMB gali būti sustabdyti anksčiau. Todėl naudojant SMB funkcija NDM visada turėtų būti įjungta.
@@ -105,15 +105,15 @@ OpenAPS SMB nustatymai aprašyti toliau.
 
 ### Didžiausia valandinė bazė
 
-Šis saugos nustatymas nustato didžiausią laikiną valandinę bazę, kurią gali tiekti insulino pompa. It is also known as **max-basal**.
+Šis saugos nustatymas nustato didžiausią laikiną valandinę bazę, kurią gali tiekti insulino pompa. Šis parametras taip pat vadinamas **max-basal**.
 
-Reikšmė matuojama vienetais per valandą (V/val.). Rekomenduojama nustatyti protingą reikšmę. A good recommendation for setting this parameter is:
+Reikšmė matuojama vienetais per valandą (V/val.). Rekomenduojama nustatyti protingą reikšmę. Tinkama šio parametro nustatymo rekomendacija:
 
 **MAX-BASAL = DIDŽIAUSIA VALANDINĖ BAZĖ x 4**
 
 Pavyzdžiui, jei didžiausia valandinė bazė jūsų profilyje yra 0,5 V/val., ją padauginę iš 4 gausite 2 V/val.
 
-**AAPS** šiai reikšmei taiko griežtą ribą pagal [Nustatymai > Sauga > Naudotojo amžius](#preferences-patient-type). The hard limits are as follows:
+**AAPS** šiai reikšmei taiko griežtą ribą pagal [Nustatymai > Sauga > Naudotojo amžius](#preferences-patient-type). Griežtos ribos yra šios:
 
 - Vaikas: 2
 - Paauglys: 5
@@ -121,13 +121,13 @@ Pavyzdžiui, jei didžiausia valandinė bazė jūsų profilyje yra 0,5 V/val., j
 - Insulinui rezistentiškas suaugęs: 12
 - Nėščioji: 25
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*Taip pat žr. [kode nustatytų griežtų ribų apžvalgą](#Open-APS-features-overview-of-hard-coded-limits).*
 
 (Open-APS-features-maximum-total-iob-openaps-cant-go-over)=
 
 ### Didžiausias AIO naudojant SMB
 
-Ši reikšmė nustato didžiausią **aktyvaus insulino organizme** kiekį (bazės ir boluso AIO), kurio **AAPS** neviršys veikdama uždaro ciklo režimu. It is also known as **maxIOB**.
+Ši reikšmė nustato didžiausią **aktyvaus insulino organizme** kiekį (bazės ir boluso AIO), kurio **AAPS** neviršys veikdama uždaro ciklo režimu. Ji taip pat vadinama **maxIOB**.
 
 Jei dabartinis AIO (pvz., po boluso valgiui) viršija nustatytą reikšmę, ciklas nebeleidžia insulino, kol AIO nukrenta žemiau ribos.
 
@@ -136,9 +136,9 @@ Geras pradinis šio parametro nustatymas:
       maxIOB = vidutinis bolusas valgiui + 3x didžiausia paros valandinė bazė
     
 
-Be careful and patient when adjusting your **max-IOB**. Ši reikšmė kiekvienam žmogui skiriasi ir gali priklausyti nuo vidutinės bendros paros dozės (BPD).
+Būkite atsargūs ir kantrūs keisdami **max-IOB**. Ši reikšmė kiekvienam žmogui skiriasi ir gali priklausyti nuo vidutinės bendros paros dozės (BPD).
 
-**AAPS** šiai reikšmei taiko griežtą ribą pagal [Nustatymai > Sauga > Naudotojo amžius](#preferences-patient-type). The hard limits are as follows:
+**AAPS** šiai reikšmei taiko griežtą ribą pagal [Nustatymai > Sauga > Naudotojo amžius](#preferences-patient-type). Griežtos ribos yra šios:
 
 - Vaikas: 7
 - Paauglys: 13
@@ -146,13 +146,13 @@ Be careful and patient when adjusting your **max-IOB**. Ši reikšmė kiekvienam
 - Insulinui rezistentiškas suaugęs: 30
 - Nėščioji: 70
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*Taip pat žr. [kode nustatytų griežtų ribų apžvalgą](#Open-APS-features-overview-of-hard-coded-limits).*
 
-Note : When using **SMB**, the **max-IOB** is calculated differently than in AMA. Naudojant **AMA**, maxIOB yra bazės **AIO** saugos parametras, o SMB režimu jis apima ir boluso AIO.
+Pastaba: naudojant **SMB**, **max-IOB** apskaičiuojamas kitaip nei naudojant AMA. Naudojant **AMA**, maxIOB yra bazės **AIO** saugos parametras, o SMB režimu jis apima ir boluso AIO.
 
 ### Naudoti dinaminį jautrumą
 
-This is the [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) feature. When enabled, new settings become available. Settings are explained on the [DynamicISF](#dyn-isf-preferences) page.
+Tai funkcija [„Dinaminis JIF“](../DailyLifeWithAaps/DynamicISF.md). Ją įjungus atsiranda naujų nustatymų. Nustatymai paaiškinti puslapyje [„Dinaminis JIF“](#dyn-isf-preferences).
 
 ### Naudoti Autosens
 
@@ -160,11 +160,11 @@ Tai funkcija [Autosens](#Open-APS-features-autosens). Naudojant DynamicISF, Auto
 
 Autosens vertina gliukozės nuokrypius (teigiamus / neigiamus / neutralius). Pagal šiuos nuokrypius Autosens bando nustatyti, kiek esate jautrus ar rezistentiškas insulinui, ir atitinkamai koreguoja valandinę bazę bei JIF.
 
-When enabled, new settings become available.
+Ją įjungus atsiranda naujų nustatymų.
 
 #### Didesnis jautrumas padidina tikslą
 
-Įjungus šią parinktį, jautrumo nustatymas (Autosens) gali padidinti tikslą, kai nustatomas didesnis jautrumas (mažiau nei 100 %). In this case your target will be raised by the percentage of the detected sensitivity.
+Įjungus šią parinktį, jautrumo nustatymas (Autosens) gali padidinti tikslą, kai nustatomas didesnis jautrumas (mažiau nei 100 %). Tokiu atveju tikslas padidinamas nustatyto jautrumo procentine dalimi.
 
 Jei tikslas pakeistas dėl jautrumo nustatymo, pagrindiniame ekrane jis rodomas žaliame fone.
 
@@ -180,9 +180,9 @@ Jei tikslas pakeistas dėl jautrumo nustatymo, pagrindiniame ekrane jis rodomas 
 
 ### Naudoti SMB
 
-Enable this to use SMB functionality. If disabled, no **SMBs** will be given.
+Įjunkite šią parinktį, kad būtų naudojama SMB funkcija. Jei ji išjungta, **SMB** nebus suleidžiami.
 
-When enabled, new settings become available.
+Ją įjungus atsiranda naujų nustatymų.
 
 (Open-APS-features-enable-smb-with-high-temp-targets)=
 
@@ -200,9 +200,9 @@ Kai šis nustatymas išjungtas, aukštas **laikinas tikslas** išjungia **SMB**.
 
 Jei šis nustatymas įjungtas, SMB naudojami visada (nepriklausomai nuo AAO, laikinų tikslų ar bolusų). Jei šis nustatymas įjungtas, kiti toliau aprašyti įjungimo nustatymai neturi jokio poveikio. Tačiau jei **Naudoti SMB esant aukštesniam laikinam gliukozės tikslui** išjungtas ir nustatytas aukštas laikinas tikslas, SMB bus išjungti.
 
-This setting is only available if **AAPS** detects that you are using a [reliable BG source](#GettingStarted-TrustedBGSource), with advanced filtering. FreeStyle Libre 1 nelaikomas patikimu šaltiniu, nes sugedus jutikliui seni KG duomenys gali būti kartojami be galo.
+Šis nustatymas pasiekiamas tik jei **AAPS** nustato, kad naudojate patikimą [glikemijos duomenų šaltinį](#GettingStarted-TrustedBGSource) su pažangiu filtravimu. FreeStyle Libre 1 nelaikomas patikimu šaltiniu, nes sugedus jutikliui seni KG duomenys gali būti kartojami be galo.
 
-Noisy data could cause **AAPS** to believe BG is rising really fast, resulting in the administration of unnecessary SMBs. For more information about noise and data smoothing, see [here](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+Dėl triukšmingų duomenų **AAPS** gali manyti, kad gliukozės kiekis kraujyje kyla labai greitai, ir suleisti nereikalingų SMB. Daugiau informacijos apie triukšmą ir duomenų glodinimą rasite [čia](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 #### Naudoti SMB su AAO
 
@@ -222,14 +222,14 @@ Jei įjungta, SMB naudojami 6 val. po angliavandenių įvedimo, net jei AAO jau 
 
 Dėl saugumo šis nustatymas pasiekiamas tik jei **AAPS** nustato, kad naudojate patikimą glikemijos duomenų šaltinį. Jis nerodomas, jei įjungtas „Naudoti SMB visada“.
 
-This setting is only available if **AAPS** detects that you are using a [reliable BG source,](#GettingStarted-TrustedBGSource) with advanced filtering. FreeStyle Libre 1 nelaikomas patikimu šaltiniu, nes sugedus jutikliui seni KG duomenys gali būti kartojami be galo.
+Šis nustatymas pasiekiamas tik jei **AAPS** nustato, kad naudojate [patikimą glikemijos duomenų šaltinį,](#GettingStarted-TrustedBGSource) turintį pažangų filtravimą. FreeStyle Libre 1 nelaikomas patikimu šaltiniu, nes sugedus jutikliui seni KG duomenys gali būti kartojami be galo.
 
-Noisy data could cause **AAPS** to believe BG is rising really fast, resulting in the administration of unnecessary SMBs. Daugiau informacijos apie triukšmą ir duomenų glodinimą rasite [čia](../CompatibleCgms/SmoothingBloodGlucoseData.md).  
+Dėl triukšmingų duomenų **AAPS** gali manyti, kad gliukozės kiekis kraujyje kyla labai greitai, ir suleisti nereikalingų SMB. Daugiau informacijos apie triukšmą ir duomenų glodinimą rasite [čia](../CompatibleCgms/SmoothingBloodGlucoseData.md).  
 Šis nustatymas nerodomas, jei įjungtas „Naudoti SMB visada“.
 
 #### SMB intervalas
 
-This feature limits the frequency of SMBs. This value determines the minimum time between SMBs. Note that the loop runs every time a glucose value comes in (generally 5 minutes). Atimkite 2 minutes, kad ciklui liktų papildomo laiko užsibaigti. E.g. if you want SMB to be given every loop run, set this to 3 minutes.
+Ši funkcija riboja SMB skyrimo dažnį. Ši reikšmė nustato mažiausią laiko tarpą tarp SMB. Atkreipkite dėmesį, kad ciklas vykdomas kaskart gavus gliukozės reikšmę (paprastai kas 5 minutes). Atimkite 2 minutes, kad ciklui liktų papildomo laiko užsibaigti. Pavyzdžiui, jei norite, kad SMB būtų skiriamas per kiekvieną ciklą, nustatykite 3 minutes.
 
 Numatytoji reikšmė: 3 min.
 
@@ -239,11 +239,11 @@ Numatytoji reikšmė: 3 min.
 
 Tai svarbus saugos nustatymas. Ši reikšmė nustato, kiek SMB galima suleisti pagal valandinės bazės insulino kiekį per tam tikrą laiką, kai jį dengia AAO.
 
-Making this value larger allows the SMB to be more aggressive. You should start with the default value of 30 minutes. After some experience, increase the value in 15 minutes increments and observe the effects over multiple meals.
+Didinant šią reikšmę, SMB gali būti skiriami agresyviau. Pradėkite nuo numatytosios 30 minučių reikšmės. Įgiję patirties, didinkite reikšmę po 15 minučių ir stebėkite poveikį per kelis valgymus.
 
 Rekomenduojama nenustatyti didesnės nei 90 minučių reikšmės, nes tada algoritmas gali nebesugebėti kompensuoti krentančios gliukozės nustatydamas 0 V/val. bazę („zero-temp“). Taip pat nustatykite aliarmus, kurie gerokai iš anksto įspėtų apie artėjančią hipoglikemiją, ypač jei dar bandote naujus nustatymus.
 
-Default value: 30 min.
+Numatytoji reikšmė: 30 min.
 
 #### Maksimalus bazės minučių skaičius NDM SMB ribai
 
@@ -257,7 +257,7 @@ Numatytoji reikšmė: tokia pati kaip **Maksimalus bazės minučių skaičius SM
 
 ### Naudoti NDM
 
-Įjungus šią parinktį, SMB algoritmas gali atpažinti nedeklaruotą maistą. Tai naudinga, jei pamirštate pranešti **AAPS** apie angliavandenius, neteisingai įvertinate jų kiekį arba daug riebalų ir baltymų turintis maistas įsisavinamas ilgiau, nei tikėtasi. Neįvedus angliavandenių, NDM gali atpažinti greitą gliukozės padidėjimą dėl angliavandenių, adrenalino ir pan. ir bandyti jį koreguoti SMB. This also works the opposite way: if there is a fast glucose decrease, it can stop SMBs earlier.
+Įjungus šią parinktį, SMB algoritmas gali atpažinti nedeklaruotą maistą. Tai naudinga, jei pamirštate pranešti **AAPS** apie angliavandenius, neteisingai įvertinate jų kiekį arba daug riebalų ir baltymų turintis maistas įsisavinamas ilgiau, nei tikėtasi. Neįvedus angliavandenių, NDM gali atpažinti greitą gliukozės padidėjimą dėl angliavandenių, adrenalino ir pan. ir bandyti jį koreguoti SMB. Tai veikia ir atvirkščiai: jei gliukozės kiekis greitai mažėja, SMB gali būti sustabdyti anksčiau.
 
 **Todėl naudojant SMB funkcija NDM visada turėtų būti įjungta.**
 
@@ -265,7 +265,7 @@ Numatytoji reikšmė: tokia pati kaip **Maksimalus bazės minučių skaičius SM
 
 ### Angliavandenių poreikio riba
 
-Minimum grams of carbs to display a carbs suggestion alert. Papildomai suvalgyti angliavandenių bus pasiūlyta, kai algoritmas nustatys, kad jų reikia. Tokiu atveju gausite pranešimą, kurį galima atidėti 5, 15 arba 30 minučių.
+Mažiausias angliavandenių kiekis gramais, nuo kurio rodomas pranešimas, siūlantis suvartoti angliavandenių. Papildomai suvalgyti angliavandenių bus pasiūlyta, kai algoritmas nustatys, kad jų reikia. Tokiu atveju gausite pranešimą, kurį galima atidėti 5, 15 arba 30 minučių.
 
 Jei norite, pranešimus apie reikalingus angliavandenius galima siųsti į Nightscout. Tada bus parodytas ir išsiųstas skelbimas.
 
@@ -279,13 +279,13 @@ Visą parametrų aprašymą (įskaitant čia neaprašytus nustatymus) rasite [Op
 
 **Visada naudoti trumpalaikį vidutinį gliukozės pokytį, o ne paprastą pokytį** Jei įjungsite šią funkciją, **AAPS** naudos trumpalaikį vidutinį gliukozės pokytį per paskutines 15 minučių. Paprastai tai yra paskutinių trijų reikšmių vidurkis. Tai padeda **AAPS** veikti stabiliau su triukšmingais duomenų šaltiniais, tokiais kaip xDrip ir Libre.
 
-**Max daily safety multiplier** This is an important safety limit. The default setting (which is unlikely to need adjusting) is 3. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 3x the highest hourly basal rate programmed in a user’s pump and/or profile. Pavyzdys: jei didžiausia valandinė bazė yra 1,0 V/val., o didžiausias paros saugos daugiklis yra 3, **AAPS** gali nustatyti ne didesnę kaip 3,0 V/val. laikiną bazę (= 3 x 1,0 V/val.).
+**Didžiausias paros saugos daugiklis** yra svarbi saugos riba. Numatytoji reikšmė, kurios tikriausiai nereikės keisti, yra 3. Tai reiškia, kad **AAPS** niekada negalės nustatyti laikinos bazės, didesnės nei 3x didžiausios valandinės bazės, užprogramuotos naudotojo pompoje ir (arba) profilyje. Pavyzdys: jei didžiausia valandinė bazė yra 1,0 V/val., o didžiausias paros saugos daugiklis yra 3, **AAPS** gali nustatyti ne didesnę kaip 3,0 V/val. laikiną bazę (= 3 x 1,0 V/val.).
 
-Default value: 3 (shouldn’t be changed unless you really need to and know what you are doing)
+Numatytoji reikšmė: 3 (nekeiskite jos, nebent tai tikrai būtina ir suprantate, ką darote).
 
-**Current Basal safety multiplier** This is another important safety limit. The default setting (which is also unlikely to need adjusting) is 4. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 4x the current hourly basal rate programmed in a user’s pump and/or profile.
+**Dabartinės bazės saugos daugiklis** yra dar viena svarbi saugos riba. Numatytoji reikšmė, kurios taip pat tikriausiai nereikės keisti, yra 4. Tai reiškia, kad **AAPS** niekada negalės nustatyti laikinos bazės, didesnės nei 4x dabartinės valandinės bazės, užprogramuotos naudotojo pompoje ir (arba) profilyje.
 
-Default value: 4 (shouldn’t be changed unless you really need to and know what you are doing)
+Numatytoji reikšmė: 4 (nekeiskite jos, nebent tai tikrai būtina ir suprantate, ką darote).
 
 * * *
 
@@ -337,7 +337,7 @@ Pasirinkti bet kokios reikšmės negalima: dėl saugumo yra „griežta riba“,
 - Insulinui rezistentiškas suaugęs: 12
 - Nėščioji: 25
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*Taip pat žr. [kode nustatytų griežtų ribų apžvalgą](#Open-APS-features-overview-of-hard-coded-limits).*
 
 ### Didžiausias AIO naudojant AMA
 
@@ -351,7 +351,7 @@ Numatytoji reikšmė yra 2, tačiau šį parametrą didinkite pamažu, kad matyt
 - Insulinui rezistentiškas suaugęs: 12
 - Nėščioji: 25
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*Taip pat žr. [kode nustatytų griežtų ribų apžvalgą](#Open-APS-features-overview-of-hard-coded-limits).*
 
 ### Naudoti Autosens (AMA)
 
@@ -368,13 +368,13 @@ Jei ši parinktis įjungta, Autosens gali koreguoti ir tikslus (be valandinės b
 
 **Visada naudoti trumpalaikį vidutinį gliukozės pokytį, o ne paprastą pokytį** Jei įjungsite šią funkciją, **AAPS** naudos trumpalaikį vidutinį gliukozės pokytį per paskutines 15 minučių. Paprastai tai yra paskutinių trijų reikšmių vidurkis. Tai padeda **AAPS** veikti stabiliau su triukšmingais duomenų šaltiniais, tokiais kaip xDrip ir Libre.
 
-**Max daily safety multiplier** This is an important safety limit. The default setting (which is unlikely to need adjusting) is 3. Tai reiškia, kad **AAPS** niekada negalės nustatyti laikinos bazės, didesnės nei 3x didžiausios valandinės bazės, užprogramuotos naudotojo pompoje. Pavyzdys: jei didžiausia valandinė bazė yra 1,0 V/val., o didžiausias paros saugos daugiklis yra 3, **AAPS** gali nustatyti ne didesnę kaip 3,0 V/val. laikiną bazę (= 3 x 1,0 V/val.).
+**Didžiausias paros saugos daugiklis** yra svarbi saugos riba. Numatytoji reikšmė, kurios tikriausiai nereikės keisti, yra 3. Tai reiškia, kad **AAPS** niekada negalės nustatyti laikinos bazės, didesnės nei 3x didžiausios valandinės bazės, užprogramuotos naudotojo pompoje. Pavyzdys: jei didžiausia valandinė bazė yra 1,0 V/val., o didžiausias paros saugos daugiklis yra 3, **AAPS** gali nustatyti ne didesnę kaip 3,0 V/val. laikiną bazę (= 3 x 1,0 V/val.).
 
-Default value: 3 (shouldn’t be changed unless you really need to and know what you are doing)
+Numatytoji reikšmė: 3 (nekeiskite jos, nebent tai tikrai būtina ir suprantate, ką darote).
 
-**Current Basal safety multiplier** This is another important safety limit. The default setting (which is also unlikely to need adjusting) is 4. Tai reiškia, kad **AAPS** niekada negalės nustatyti laikinos bazės, didesnės nei 4x dabartinės valandinės bazės, užprogramuotos naudotojo pompoje.
+**Dabartinės bazės saugos daugiklis** yra dar viena svarbi saugos riba. Numatytoji reikšmė, kurios taip pat tikriausiai nereikės keisti, yra 4. Tai reiškia, kad **AAPS** niekada negalės nustatyti laikinos bazės, didesnės nei 4x dabartinės valandinės bazės, užprogramuotos naudotojo pompoje.
 
-Default value: 4 (shouldn’t be changed unless you really need to and know what you are doing)
+Numatytoji reikšmė: 4 (nekeiskite jos, nebent tai tikrai būtina ir suprantate, ką darote).
 
 **IVT daliklis laikotarpiui po boluso** Funkcija „bolus snooze“ (laikotarpis po boluso) veikia po boluso valgiui. Po valgio **AAPS** nenustato mažų laikinų bazių laikotarpiu, kuris lygus IVT, padalytai iš „bolus snooze“ parametro. Numatytoji reikšmė yra 2. Tai reiškia, kad kai IVT yra 5 val., „bolus snooze“ truktų 5 val. : 2 = 2,5 val.
 
@@ -386,13 +386,13 @@ Numatytoji reikšmė: 2
 
 ## Kode nustatytų griežtų ribų apžvalga
 
-|            | Child | Paauglys | Adult | Insulin resistant adult | Nėščioji |
-| ---------- | ----- | -------- | ----- | ----------------------- | -------- |
-| MAXBOLUS   | 5     | 10       | 17    | 25                      | 60       |
-| MINDIA     | 5     | 5        | 5     | 5                       | 5        |
-| MAXDIA     | 9     | 9        | 9     | 9                       | 10       |
-| MINIC      | 2     | 2        | 2     | 2                       | 0,3      |
-| MAXIC      | 100   | 100      | 100   | 100                     | 100      |
-| MAXIOB_AMA | 3     | 5        | 7     | 12                      | 25       |
-| MAXIOB_SMB | 7     | 13       | 22    | 30                      | 70       |
-| MAXBASAL   | 2     | 5        | 10    | 12                      | 25       |
+|            | Vaikas | Paauglys | Suaugęs | Insulinui rezistentiškas suaugęs | Nėščioji |
+| ---------- | ------ | -------- | ------- | -------------------------------- | -------- |
+| MAXBOLUS   | 5      | 10       | 17      | 25                               | 60       |
+| MINDIA     | 5      | 5        | 5       | 5                                | 5        |
+| MAXDIA     | 9      | 9        | 9       | 9                                | 10       |
+| MINIC      | 2      | 2        | 2       | 2                                | 0,3      |
+| MAXIC      | 100    | 100      | 100     | 100                              | 100      |
+| MAXIOB_AMA | 3      | 5        | 7       | 12                               | 25       |
+| MAXIOB_SMB | 7      | 13       | 22      | 30                               | 70       |
+| MAXBASAL   | 2      | 5        | 10      | 12                               | 25       |

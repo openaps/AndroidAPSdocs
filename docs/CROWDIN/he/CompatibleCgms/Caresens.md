@@ -1,18 +1,18 @@
 # CareSens
 
-There are different ways to use CareSens data with **AAPS**:
+יש דרכים שונות להשתמש בנתוני CareSens עם **AAPS**:
 
 - xDrip
 - Juggluco
 
-**Note:** You do not need the Sens365 follower app to connect to AAPS.
+**הערה:** אין צורך באפליקציית העוקבים Sens365 כדי להתחבר ל-AAPS.
 
 ## 1. xDrip
 
-1. Install and set up the official CareSens app.
-2. In CareSens app, go to settings -> Manage Data and Connections -> turn on xDrip switch. אם רוצים, אפשר לכבות את חיבורי הנתונים ל-CareLevo, DIA:CONN, CloudLoop וכו' תחת "others".
+1. התקינו והגדירו את אפליקציית CareSens הרשמית.
+2. באפליקציית CareSens, עברו אל settings -> Manage Data and Connections -> הפעילו את המתג xDrip. אם רוצים, אפשר לכבות את חיבורי הנתונים ל-CareLevo, DIA:CONN, CloudLoop וכו' תחת "others".
 
-![CareSens App Data Connections](../images/eversenseapp-dataconnections.png)
+![חיבורי נתונים באפליקציית CareSens](../images/eversenseapp-dataconnections.png)
 
 
 2. התקינו את xDrip: [xDrip](https://github.com/NightscoutFoundation/xDrip).
@@ -22,8 +22,8 @@ There are different ways to use CareSens data with **AAPS**:
 
 ## 2. Juggluco
 
-1. Install the Juggluco app.
-2. In Juggluco, open the left menu and select `Photo`
-3. Scan the QR code on the package of the sensor.
-4. In left menu -> settings -> exchange data make sure xDrip broadcast is turned on.
+1. התקינו את אפליקציית Juggluco.
+2. ב-Juggluco, פתחו את התפריט השמאלי ובחרו `Photo`
+3. סרקו את קוד ה-QR שעל אריזת החיישן.
+4. בתפריט השמאלי -> settings -> exchange data, ודאו ש-xDrip broadcast מופעל.
 5. ב-**AAPS**, בחרו xDrip ב-[**הגדרות תצורה → מקור ערכי הסוכר**](#Config-Builder-bg-source).

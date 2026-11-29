@@ -145,7 +145,7 @@
 
 ### Επίπεδο μπαταρίας του Libre smart reader
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- Η στάθμη μπαταρίας γεφυρών όπως το MiaoMiao μπορεί να εμφανίζεται στο AAPS (όχι για το Blucon).
 - Λεπτομέρειες θα βρείτε στη [σελίδα με τις οθόνες](#screens-sensor-level-battery).
 
 ### Συνδέστε τον πομπό Libre & ξεκινήστε τον αισθητήρα

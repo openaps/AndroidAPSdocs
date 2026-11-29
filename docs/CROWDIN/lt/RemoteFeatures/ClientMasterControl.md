@@ -107,7 +107,7 @@ Kiekvienas, pamatęs QR kodą, gali skaityti jūsų Nightscout, o kodas, kuris s
 
 #### Su PIN
 
-Paspauskite **OK**: pagrindinis įrenginys parodo 8 skaitmenų **susiejimo PIN**, padalytą į dvi grupes po keturis skaitmenis (pvz., `1234 5678`). Šis PIN yra **vienkartinis** ir **baigia galioti maždaug po dviejų minučių**. As with the QR code, the master refuses a client name that is already in its list: each client gets its own Nightscout token under its name.
+Paspauskite **OK**: pagrindinis įrenginys parodo 8 skaitmenų **susiejimo PIN**, padalytą į dvi grupes po keturis skaitmenis (pvz., `1234 5678`). Šis PIN yra **vienkartinis** ir **baigia galioti maždaug po dviejų minučių**. Kaip ir naudojant QR kodą, pagrindinis įrenginys atmeta kliento pavadinimą, kuris jau yra jo sąraše: kiekvienas klientas gauna savo Nightscout prieigos raktą savo pavadinimu.
 
 ![Pagrindinio įrenginio susiejimo ekranas su vienkartiniu PIN (čia rodomas PIN jau negalioja)](../images/v4/ClientMaster/pairing_pin_master.png)
 

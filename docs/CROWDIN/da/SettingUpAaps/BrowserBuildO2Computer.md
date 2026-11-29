@@ -32,7 +32,7 @@ Installer Simple Web Server<br/><br/> Hvis du bruger Windows eller Mac, kan du i
 
 Eksempel på Mac:
 
-- get → install → open<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server.png)<br/><br/>
+- hent → installer → åbn<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server.png)<br/><br/>
 
 - Klik på Get Started<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server_step1.png)<br/><br/>
 

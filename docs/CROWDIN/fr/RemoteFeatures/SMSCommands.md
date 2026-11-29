@@ -21,7 +21,7 @@ Si vous activez le **Communicateur SMS** dans **AAPS**, réfléchissez au fait q
 
 De plus, il est recommandé d'autoriser un [deuxième numéro de téléphone](#SMSCommands-authorized-phone-numbers) pour les commandes SMS. Ainsi, vous pouvez utiliser le deuxième numéro pour [désactiver](#SMSCommands-other) le communicateur SMS si votre téléphone principal de contrôle à distance n'est plus sûr.
 
-The default minimum time delay between bolus commands is 15 minutes, counted from the moment the pump accepts a bolus. Pour des raisons de sécurité, vous devez ajouter au moins deux numéros de téléphone autorisés pour raccourcir ce délai. Si vous essayez de refaire un bolus à distance moins de 15 minutes après le bolus précédent, vous recevrez la réponse « Bolus à distance non disponible. Réessayez plus tard. »
+Le délai minimum par défaut entre deux commandes de bolus est de 15 minutes, compté à partir du moment où la pompe accepte un bolus. Pour des raisons de sécurité, vous devez ajouter au moins deux numéros de téléphone autorisés pour raccourcir ce délai. Si vous essayez de refaire un bolus à distance moins de 15 minutes après le bolus précédent, vous recevrez la réponse « Bolus à distance non disponible. Réessayez plus tard. »
 
 AAPS vous informera également par SMS si vos commandes à distance, comme un bolus ou un changement de profil, ont été effectuées. Il est conseillé de le configurer de sorte que les SMS de confirmation soient envoyés à au moins deux numéros de téléphone différents au cas où l'un des téléphones destinataires serait volé.
 
@@ -201,18 +201,18 @@ La colonne *Auth* des tableaux ci-dessous indique si une telle authentification 
 
 ### Données MGC
 
-| Commande   | Auth | Fonction et *Réponse*                                                                                                                                                                                                                                   |
-| ---------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BG         | Non  | Renvoie : dernière glycémie, delta, IA (bolus et basal), GA<br/>*Dernière Gly : 5.6 il y a 4min, Delta : -0,2 mmol, IA : 0.20U (Bolus : 0.10U Basal : 0.10U)*                                                                                     |
-| CAL 5.6/90 | Oui  | Étalonne le MGC avec la valeur 5.6/90<br/>(utilisez la valeur qui correspond à votre unité de glycémie)<br/>Fonctionne seulement si c'est bien configuré dans **AAPS**.<br/>*Étalonnage envoyé. Receiving must be enabled in xDrip+.* |
+| Commande   | Auth | Fonction et *Réponse*                                                                                                                                                                                                                                          |
+| ---------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BG         | Non  | Renvoie : dernière glycémie, delta, IA (bolus et basal), GA<br/>*Dernière Gly : 5.6 il y a 4min, Delta : -0,2 mmol, IA : 0.20U (Bolus : 0.10U Basal : 0.10U)*                                                                                            |
+| CAL 5.6/90 | Oui  | Étalonne le MGC avec la valeur 5.6/90<br/>(utilisez la valeur qui correspond à votre unité de glycémie)<br/>Fonctionne seulement si c'est bien configuré dans **AAPS**.<br/>*Étalonnage envoyé. La réception doit être activée dans xDrip+.* |
 
 ### Pompe
 
-| Commande             | Auth | Fonction et *Réponse*                                                                                |
-| -------------------- | ---- | ---------------------------------------------------------------------------------------------------- |
-| PUMP                 | Non  | LastConn: 1 min ago<br/>Temp: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batt: 100 |
-| PUMP DISCONNECT *30* | Oui  | Pour déconnecter la pompe pendant *30* minutes                                                       |
-| PUMP CONNECT         | Oui  | Pompe reconnectée                                                                                    |
+| Commande             | Auth | Fonction et *Réponse*                                                                                            |
+| -------------------- | ---- | ---------------------------------------------------------------------------------------------------------------- |
+| PUMP                 | Non  | Der. connex. : il y a 1 min<br/>DBT : 0.00U/h @11:38 5/30min<br/>IA : 0.5U Réserv. : 34U Batt. : 100 |
+| PUMP DISCONNECT *30* | Oui  | Pour déconnecter la pompe pendant *30* minutes                                                                   |
+| PUMP CONNECT         | Oui  | Pompe reconnectée                                                                                                |
 
 ### Basal
 
@@ -229,14 +229,14 @@ Certaines pompes acceptent un débit basal temporaire seulement en pourcentage, 
 
 ### Boucle
 
-| Commande          | Auth | Fonction et *Réponse*                                                                                                                                                                                                                                                              |
-| ----------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LOOP STATUS       | Non  | Response depends on actual status:<br/> - *Loop is disabled* if the loop is disabled<br/> - *Loop is enabled* if the loop is closed, open or LGS<br/> - *Pump disconnected* if the pump is disconnected<br/> - *Suspended (10 m)* if the loop is suspended |
-| LOOP STOP/DISABLE | Oui  | La pompe revient au débit basal programmé.<br/>*La Boucle a été désactivée*                                                                                                                                                                                                  |
-| LOOP SUSPEND 20   | Oui  | *Boucle Suspendue*                                                                                                                                                                                                                                                                 |
-| LOOP RESUME       | Oui  | *Boucle relancée*                                                                                                                                                                                                                                                                  |
-| LOOP CLOSED       | Oui  | *Current running mode: Closed Loop*                                                                                                                                                                                                                                                |
-| LOOP LGS          | Oui  | *Current running mode: Low Glucose Suspend*                                                                                                                                                                                                                                        |
+| Commande          | Auth | Fonction et *Réponse*                                                                                                                                                                                                                                                                                           |
+| ----------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LOOP STATUS       | Non  | La réponse dépend de l'état actuel :<br/> - *La Boucle est désactivée* si la boucle est désactivée<br/> - *La Boucle est activée* si la boucle est fermée, ouverte ou en AGB<br/> - *Pompe déconnectée* si la pompe est déconnectée<br/> - *Suspendu (10 m)* si la boucle est suspendue |
+| LOOP STOP/DISABLE | Oui  | La pompe revient au débit basal programmé.<br/>*La Boucle a été désactivée*                                                                                                                                                                                                                               |
+| LOOP SUSPEND 20   | Oui  | *Boucle Suspendue*                                                                                                                                                                                                                                                                                              |
+| LOOP RESUME       | Oui  | *Boucle relancée*                                                                                                                                                                                                                                                                                               |
+| LOOP CLOSED       | Oui  | *Mode actif : Boucle Fermée*                                                                                                                                                                                                                                                                                    |
+| LOOP LGS          | Oui  | *Mode actif : Arrêt Glycémie Basse*                                                                                                                                                                                                                                                                             |
 
 ### Bolus
 
@@ -348,6 +348,6 @@ Si l'autre application est installée sur plusieurs téléphones, désactivez l'
 (sms-commands-too-many-messages)=
 ### Je reçois beaucoup trop de SMS des commandes SMS. Puis-je réduire leur fréquence, ou les arrêter ?
 
-Les commandes SMS peuvent créer beaucoup de messages automatiques du téléphone **AAPS** vers le téléphone de l'aidant. Vous recevrez aussi des messages, par exemple « basal profile in pump updated » (profil basal de la pompe mis à jour), si vous avez configuré des automatisations dans **AAPS**. Il peut être utile d'avoir des SMS illimités dans le forfait de votre téléphone **AAPS** (et de chaque téléphone d'aidant utilisé) si beaucoup de SMS sont envoyés, et de désactiver les notifications, alarmes ou vibrations des SMS sur tous les téléphones. Il n'est pas possible d'utiliser les commandes SMS sans recevoir ces messages. Pour cette raison, vous voudrez peut-être un autre moyen de communiquer directement avec votre enfant (s'il est assez grand), à la place des SMS. Common alternative communication apps used by **AAPS** caregivers include WhatsApp, LINE, Telegram, and Facebook Messenger.
+Les commandes SMS peuvent créer beaucoup de messages automatiques du téléphone **AAPS** vers le téléphone de l'aidant. Vous recevrez aussi des messages, par exemple « basal profile in pump updated » (profil basal de la pompe mis à jour), si vous avez configuré des automatisations dans **AAPS**. Il peut être utile d'avoir des SMS illimités dans le forfait de votre téléphone **AAPS** (et de chaque téléphone d'aidant utilisé) si beaucoup de SMS sont envoyés, et de désactiver les notifications, alarmes ou vibrations des SMS sur tous les téléphones. Il n'est pas possible d'utiliser les commandes SMS sans recevoir ces messages. Pour cette raison, vous voudrez peut-être un autre moyen de communiquer directement avec votre enfant (s'il est assez grand), à la place des SMS. Les applications de communication souvent utilisées par les aidants **AAPS** sont WhatsApp, LINE, Telegram et Facebook Messenger.
 
-It is possible to disable the "Basal profile in pump updated" SMS, when the Profile change originated from Nightscout. To do this, create a file named **exactly** `do_not_send_sms_on_profile_change` in the `extra` dir of your AAPS directory.
+Il est possible de désactiver le SMS « Profil basal dans la pompe mis à jour » quand le changement de profil vient de Nightscout. Pour cela, créez un fichier nommé **exactement** `do_not_send_sms_on_profile_change` dans le dossier `extra` de votre répertoire AAPS.

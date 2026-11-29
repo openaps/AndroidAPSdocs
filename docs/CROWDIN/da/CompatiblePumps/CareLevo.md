@@ -121,7 +121,7 @@ Tryk på **Kassér patch** på pumpeskærmen, og bekræft. Insulintilførslen st
 
 Når en kritisk alarm har stoppet patchen, tilbyder alarmen i stedet **Deaktiver patch**. Et tryk på den kasserer patchen på samme måde.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Hvis der ikke er forbindelse til patchen, kan du stadig kassere den. **AAPS** fjerner den og holder op med at tælle dens midlertidige basal og forlængede bolus, men patchen selv har ikke fået besked om at stoppe. **AAPS** advarer dig: *Der kunne ikke oprettes forbindelse til patchen. Den er fjernet fra AAPS, men ikke stoppet, og den giver muligvis stadig insulin. Tag den af.* Tag straks patchen af kroppen.
 
 (carelevo-alarms-and-notifications)=
 

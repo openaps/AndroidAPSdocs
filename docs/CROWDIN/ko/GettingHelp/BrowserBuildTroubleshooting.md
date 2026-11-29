@@ -89,7 +89,7 @@
 - **"The secret is too short"**(secret이 너무 짧음), **"The secret is not a valid code"**(secret이 올바른 코드가 아님) 또는 **"The secret does not contain a keystore"**(secret에 키 저장소가 없음): secret에 잘못된 텍스트를 붙여 넣었습니다. 흔히 `KEYSTORE_SET`이라는 단어 자체나 코드의 일부만 붙여 넣은 경우입니다. 저장소에서 **Settings** → **Secrets and variables** → **Actions**를 열고, `KEYSTORE_SET`을 편집하여 **Copy secret**으로 복사한 긴 코드를 다시 붙여 넣으십시오(설정 페이지를 닫았다면 먼저 설정 페이지의 2단계를 다시 하십시오).
 - **"Keystore, password or alias is wrong"**(키 저장소, 비밀번호 또는 별칭이 틀림): 키 저장소의 비밀번호와 별칭을 확인한 다음 설정 페이지의 2단계와 3단계를 다시 하십시오.
 - **"Google Drive access has expired or was revoked"**(Google Drive 액세스가 만료되었거나 취소됨): [6단계](#aaps-builder-google-drive)를 다시 하고 `GDRIVE_OAUTH2` secret을 업데이트하십시오.
-- **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
+- **"Process completed with exit code 1"과 `services.gradle.org` 링크만 있는 빨간 줄**(1분이 지나기 전에 표시됨): 빌드가 앱을 빌드하는 데 필요한 도구인 Gradle을 다운로드하지 못했습니다. Gradle 웹사이트가 응답하지 않았습니다. 저장소와 설정에는 문제가 없습니다. 30분 기다린 다음 [빌드를 다시 실행](#aaps-ci-rerun)하십시오.
 - **다른 오류**: [빌드 로그를 읽은](#aaps-ci-read-the-logs) 다음 [빌드를 다시 실행](#aaps-ci-rerun)하십시오. 같은 방식으로 다시 실패하면, 실패한 단계의 이름과 오류 줄을 알려 주며 도움을 요청하십시오. secret의 내용은 절대 공유하지 마십시오.
 
 ### 5단계: 앱

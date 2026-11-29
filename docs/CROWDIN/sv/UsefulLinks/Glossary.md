@@ -1,4 +1,4 @@
-# Glossary
+# Ordlista
 
 **AAPS** = AndroidAPS är namnet på Android-appen.
 

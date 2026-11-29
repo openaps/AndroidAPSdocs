@@ -1,6 +1,6 @@
-# Compatible Pumps
+# משאבות תואמות
 
-AAPS works with a number of insulin pumps. הרשימה הבאה מציגה את ההתקנים הנתמכים כעת. בסוגריים מצוין אם AAPS מתקשר עם המשאבה דרך ה-Bluetooth המובנה של הטלפון, או שנדרש התקן תואם RileyLink.
+AAPS פועל עם כמה משאבות אינסולין. הרשימה הבאה מציגה את ההתקנים הנתמכים כעת. בסוגריים מצוין אם AAPS מתקשר עם המשאבה דרך ה-Bluetooth המובנה של הטלפון, או שנדרש התקן תואם RileyLink.
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -39,15 +39,15 @@ AAPS works with a number of insulin pumps. הרשימה הבאה מציגה את
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; מנהל התקן בפיתוח, גרסאות בדיקה בלבד)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) (נדרש [התקן תקשורת נוסף](#CompatiblePumps-additional-communication-device))
 
-## My pump is not listed
+## המשאבה שלי אינה ברשימה
 
 פרטים על מצב משאבות אחרות שאולי יוכלו לעבוד עם AAPS מופיעים בדף [מנהלי התקן עתידיים (אפשריים) למשאבות](../CompatiblePumps/Future-possible-Pump-Drivers.md).
 
 (CompatiblePumps-additional-communication-device)=
-## Additional communication device
+## התקן תקשורת נוסף
 
 אם לא מצוין התקן תקשורת נוסף, התקשורת בין משאבת האינסולין לבין **AAPS** מבוססת על מערכת ה-Bluetooth המובנית של Android. אין צורך בהתקן תקשורת נוסף שיתרגם את פרוטוקול התקשורת.
 
@@ -58,8 +58,8 @@ AAPS works with a number of insulin pumps. הרשימה הבאה מציגה את
 
 התקני תקשורת זמינים:
 
-- ![OrangeLink](../images/omnipod/OrangeLink.png)  [OrangeLink Website](https://getrileylink.org/product/orangelink)
+- ![OrangeLink](../images/omnipod/OrangeLink.png)  [אתר OrangeLink](https://getrileylink.org/product/orangelink)
 - ![RileyLink](../images/omnipod/RileyLink.png) [RileyLink בתדר 433MHz](https://getrileylink.org/product/rileylink433)
-- ![EmaLink](../images/omnipod/EmaLink.png)  [Emalink Website](https://github.com/sks01/EmaLink) - [Contact Info](mailto:getemalink@gmail.com)
-- ![DiaLink](../images/omnipod/DiaLink.png)  DiaLink - [Contact Info](mailto:Boshetyn@ukr.net)
-- ![LoopLink](../images/omnipod/LoopLink.png)  [LoopLink Website](https://www.getlooplink.org/) - [Contact Info](https://jameswedding.substack.com/) - Untested
+- ![EmaLink](../images/omnipod/EmaLink.png)  [אתר Emalink](https://github.com/sks01/EmaLink) - [פרטי קשר](mailto:getemalink@gmail.com)
+- ![DiaLink](../images/omnipod/DiaLink.png)  DiaLink - [פרטי קשר](mailto:Boshetyn@ukr.net)
+- ![LoopLink](../images/omnipod/LoopLink.png)  [אתר LoopLink](https://www.getlooplink.org/) - [פרטי קשר](https://jameswedding.substack.com/) - לא נבדק

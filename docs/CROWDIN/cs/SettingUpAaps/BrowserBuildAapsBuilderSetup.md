@@ -57,9 +57,9 @@ Repozitář už máte: zavřete kartu GitHubu a pokračujte na této stránce. P
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Aktualizace vaší kopie (existující repozitář AAPS Builder)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Váš secret `KEYSTORE_SET` zůstává beze změny.
+Kroky sestavení se aktualizují za vás: při každém sestavení váš repozitář spustí verzi vydanou vývojáři AAPS v nightscout/aaps-builder a ve vašem repozitáři se nic nemění. Soubor workflow nahrazujete jen tehdy, když to oznámí [Aktualizace a změny dokumentace](../Maintenance/DocumentationUpdate.md) (například kvůli nové variantě sestavení), nebo jednou, pokud byl váš repozitář vytvořen podle starší verze této stránky nebo ze staré šablony. Váš secret `KEYSTORE_SET` zůstává beze změny.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Otevřít nejnovější workflow</a>
 

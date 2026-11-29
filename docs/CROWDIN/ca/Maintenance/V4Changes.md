@@ -111,7 +111,7 @@ A **AAPS** v4, la insulina marcada com a **ACTIU** a **Gestionar → Configuraci
 
 Quan actualitzeu, **AAPS** conserva la insulina i la DIA que ja tenien guardades els canvis de perfil de la v3. Si troba registres antics amb la insulina coneguda però sense DIA, per a aquests registres utilitza una DIA per defecte i mostra un missatge una sola vegada, per exemple *Els registres antics no tenien durada de la insulina, per això s'han utilitzat 9,0 hores per a Lyumjev. Comproveu la configuració d'insulina: els registres ja migrats no s'actualitzen després.* Quan vegeu aquest missatge, comproveu la configuració d'insulina.
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+Quan [importeu una configuració](../Maintenance/ExportImportSettings.md) exportada des d'**AAPS** 3.x, **AAPS** afegeix la insulina d'aquella còpia de seguretat a la vostra llista d'insulines i us diu quina és, per exemple *S'ha afegit a la vostra llista d'insulines des de la còpia de seguretat: Free-Peak Oref 38m 6h U100.* Aquesta insulina encara no es fa servir: seleccioneu la insulina correcta quan activeu el perfil, i feu-ho abans que Nightscout descarregui els vostres tractaments més antics.
 
 ```{admonition} What you need to do
 :class: important

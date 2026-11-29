@@ -1,151 +1,151 @@
-# Glossary
+# Sanasto
 
-**AAPS** = AndroidAPS is the name of the Android app.
+**AAPS** = AndroidAPS on Android-sovelluksen nimi.
 
-**AAPSClient** = the follower app for caregivers. On a follower phone it follows a user’s **AAPS** through the user’s **Nightscout** site and, once paired with the **AAPS** phone, controls it remotely. Not to be confused with **NSClient**. Further info → [Wiki - 'The AAPSClient app'](../RemoteFeatures/AapsClient.md) and [Master ↔ Client control](#client-master-control).
+**AAPSClient** = seurantasovellus omaisille. Seuraajan puhelimessa se seuraa käyttäjän **AAPS**:ää käyttäjän **Nightscout**-sivuston kautta ja ohjaa sitä etänä, kun se on yhdistetty pariksi **AAPS**-puhelimen kanssa. Ei pidä sekoittaa **NSClient**-lisäosaan. Lisätietoja → [Wiki – ”AAPSClient-sovellus”](../RemoteFeatures/AapsClient.md) ja [Master ↔ Client -ohjaus](#client-master-control).
 
-**Activity** = Insulin activity, representing the speed of decay of IOB. See [Wiki - 'DIA'](#Config-Builder-insulin-dia) and the related **BGI**.
+**Activity** = insuliinin aktiivisuus, joka kuvaa IOB:n vähenemisnopeutta. Katso [Wiki – ”DIA”](#Config-Builder-insulin-dia) ja siihen liittyvä **BGI**.
 
-**AID** = Automated Insulin Delivery. The term generally used in clinical practice and research for a system which automatically adjusts insulin delivery using **CGM** data. **APS** and **closed loop** mean the same thing → see also **OS-AID**.
+**AID** = automatisoitu insuliinin annostelu (Automated Insulin Delivery). Kliinisessä työssä ja tutkimuksessa yleisesti käytetty termi järjestelmälle, joka säätää insuliinin annostelua automaattisesti **CGM**-tietojen perusteella. **APS** ja **closed loop** tarkoittavat samaa → katso myös **OS-AID**.
 
-**APS** = Artificial Pancreas System → see also **AID**.
+**APS** = keinohaimajärjestelmä (Artificial Pancreas System) → katso myös **AID**.
 
-**AMA** = Advanced Meal Assist. An algorithm which allows **AAPS** to increase the user’s basal more aggressively after a meal bolus. Further info → [Wiki - 'Advanced Meal Assist (AMA)'](#Open-APS-features-advanced-meal-assist-ama).
+**AMA** = Advanced Meal Assist. Algoritmi, jonka avulla **AAPS** voi nostaa käyttäjän basaalia voimakkaammin ateriaboluksen jälkeen. Lisätietoja → [Wiki – ”Advanced Meal Assist (AMA)”](#Open-APS-features-advanced-meal-assist-ama).
 
-**Adjustment Factor** = **DynamicISF**:ssä käytetty arvo, joka asetetaan käyttäjän **Asetukset**-asetuksissa välille 1–300 %. This acts as a multiplier on the **TDD** value. See [Wiki - DynamicISF adjustment factor](#dyn-isf-adjustment-factor)
+**Adjustment Factor** = **DynamicISF**:ssä käytetty arvo, joka asetetaan käyttäjän **Asetukset**-asetuksissa välille 1–300 %. Tämä toimii **TDD**-arvon kertoimena. Katso [Wiki – DynamicISF-säätökerroin](#dyn-isf-adjustment-factor)
 
-**Android Auto** = a system used to host certain functions of an Android smartphone’s features, including **AAPS**, within a car's display. Further info → [Wiki - 'android auto'](../RemoteFeatures/AndroidAuto.md).
+**Android Auto** = järjestelmä, joka näyttää tiettyjä Android-älypuhelimen toimintoja, myös **AAPS**:n, auton näytöllä. Lisätietoja → [Wiki – ”Android Auto”](../RemoteFeatures/AndroidAuto.md).
 
-**APK** = Android application Package. A software installation file. Further info → [Wiki - 'Building APK'](../SettingUpAaps/BuildingAaps.md).
+**APK** = Android application Package. Ohjelmiston asennustiedosto. Lisätietoja → [Wiki – ”AAPS:n rakentaminen”](../SettingUpAaps/BuildingAaps.md).
 
-**Autosens** = calculation of sensitivity to insulin over a 24-hour and an 8-hour window etc. Further info → [DIABETTECH - **Autosens**](https://www.diabettech.com/what-conclusions-can-we-draw-when-investigating-insulin-sensitivity-using-the-autosens-function-within-openaps-an-n1-study/).
+**Autosens** = insuliiniherkkyyden laskenta 24 tunnin ja 8 tunnin aikaikkunassa ym. Lisätietoja → [DIABETTECH – **Autosens**](https://www.diabettech.com/what-conclusions-can-we-draw-when-investigating-insulin-sensitivity-using-the-autosens-function-within-openaps-an-n1-study/).
 
-**Azure** = cloud computing platform to host **Nightscout** web app → see also **Nightscout**.
+**Azure** = pilvipalvelu **Nightscout**-verkkosovelluksen ylläpitämiseen → katso myös **Nightscout**.
 
 **BAT** = pumpun paristo vähissä -merkkivalo, joka näkyy **AAPS:n** päänäkymän tilarivillä → katso myös **CAN** / **RES** / **SEN**.
 
-**BG** = blood glucose.
+**BG** = verensokeri (blood glucose).
 
-**BGI** = blood glucose impact. The degree to which **BG** 'should' rise or fall based on insulin activity alone.
+**BGI** = blood glucose impact (vaikutus verensokeriin). Kuinka paljon **verensokerin** ”pitäisi” nousta tai laskea pelkän insuliinin aktiivisuuden perusteella.
 
-**BG source** = An AAPS setting for configuring the source for blood glucose data. See [Wiki - BG Source](#Config-Builder-bg-source)
+**Verensokerilähde** = AAPS:n asetus, jolla määritetään verensokeritietojen lähde. Katso [Wiki – Verensokerilähde](#Config-Builder-bg-source)
 
-**Bridge** = an additional device transforming **FGM** to **CGM**.
+**Bridge** = silta, lisälaite, joka muuttaa **FGM**-järjestelmän **CGM**-järjestelmäksi.
 
-**BR** = Basal Rate. The amount of insulin in a given time block to maintain **BG** at a stable level. → see also **IC** / **ISF**.
+**BR** = basaalitaso (Basal Rate). Insuliinimäärä tietyllä aikavälillä, jolla **verensokeri** pidetään vakaana. → katso myös **IC** / **ISF**.
 
-**BYODA** = Build Your Own Dexcom App. A way to generate the user’s own Dexcom App for reading out the sensor data Dexcom G6.
+**BYODA** = Build Your Own Dexcom App. Tapa luoda käyttäjän oma Dexcom-sovellus Dexcom G6 -sensorin tietojen lukemiseen.
 
-**CAGE** = Cannula AGE. Näytetään **AAPS**:n päänäkymässä ja Nightscoutissa käyttäjän **Esitäyttö/täyttö**-careportal-merkintöjen perusteella → katso myös **Nightscout**.
+**CAGE** = kanyylin ikä (Cannula AGE). Näytetään **AAPS**:n päänäkymässä ja Nightscoutissa käyttäjän **Esitäyttö/täyttö**-careportal-merkintöjen perusteella → katso myös **Nightscout**.
 
-**CAN** = status light for overdue cannula change, shown in the status row of **AAPS'** main screen → see also **BAT** / **RES** / **SEN**.
+**CAN** = tilavalo, joka ilmaisee myöhässä olevan kanyylin vaihdon ja näkyy **AAPS**:n päänäkymän tilarivillä → katso myös **BAT** / **RES** / **SEN**.
 
-**CGM** = Continuous Glucose Monitor → see also **FGM**.
+**CGM** = jatkuva glukoosinseuranta (Continuous Glucose Monitor) → katso myös **FGM**.
 
-**Closed Loop** = a closed loop system which makes automatic adjustments to the user’s basal delivery based on an **AAPS’s** algorithm and the user’s **Profile** settings without requiring the user’s approval. Further info → [Wiki - 'closed loop'](#KeyAapsFeatures-ClosedLoop) and see also **HCL** / **FCL**.
+**Closed Loop** = closed loop -järjestelmä, joka säätää käyttäjän basaalin annostelua automaattisesti **AAPS**:n algoritmin ja käyttäjän **profiilin** asetusten perusteella ilman käyttäjän hyväksyntää. Lisätietoja → [Wiki – ”closed loop”](#KeyAapsFeatures-ClosedLoop) ja katso myös **HCL** / **FCL**.
 
-**COB** = Carbs On Board. This is the amount of carbohydrates currently available for the user's digestion → see also IOB.
+**COB** = aktiiviset hiilihydraatit (Carbs On Board). Hiilihydraattien määrä, joka on parhaillaan imeytymässä käyttäjän elimistöön → katso myös IOB.
 
-**CSF** =Carbs Sensitivity Factor. i.e. how much does the user’s **BG** increase for 1g of carbs absorbed.
+**CSF** = hiilihydraattiherkkyyskerroin (Carbs Sensitivity Factor). eli kuinka paljon käyttäjän **verensokeri** nousee 1 g:aa imeytynyttä hiilihydraattia kohden.
 
-**DIA** = Duration of Insulin Action. Further info → [Wiki - 'DIA'](#Config-Builder-insulin-dia) and see also → [DIABETTECH - 'DIA'](https://www.diabettech.com/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/).
+**DIA** = insuliinin vaikutusaika (Duration of Insulin Action). Lisätietoja → [Wiki – ”DIA”](#Config-Builder-insulin-dia) ja katso myös → [DIABETTECH – ”DIA”](https://www.diabettech.com/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/).
 
-**DST** = Daylight Saving Time. See [Wiki - Timezone Change and Daylight Saving](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md).
+**DST** = kesäaika (Daylight Saving Time). Katso [Wiki – Aikavyöhykkeet matkoilla ja kesäaika](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md).
 
-**Dynamic ISF (or DynISF)** = a feature within **AAPS** that adapts the insulin sensitivity factor (**ISF**) dynamically based on the user’s **TDD** and **BG**.
+**Dynamic ISF (tai DynISF)** = **AAPS**:n toiminto, joka mukauttaa insuliiniherkkyyttä (**ISF**) dynaamisesti käyttäjän **TDD**:n ja **verensokerin** perusteella.
 
-**eCarbs** = extended Carbs. Carbs split up over several hours (e.g. to cover fat/protein), which lets **AAPS** spread the insulin like an extended bolus. Further info → [Wiki - 'Extended Carbs'](../DailyLifeWithAaps/ExtendedCarbs.md)
+**eCarbs** = jatketut hiilihydraatit (extended Carbs). Useiden tuntien ajalle jaetut hiilihydraatit (esim. rasvan/proteiinin kattamiseksi), joiden avulla **AAPS** voi jakaa insuliinin jatketun boluksen tapaan. Lisätietoja → [Wiki – ”Jatketut hiilihydraatit (eCarbs)”](../DailyLifeWithAaps/ExtendedCarbs.md)
 
-**FCL** = Full Closed Loop. A loop which needs no mealtime input from the user: no carb counting and no meal bolus. Further info → [Wiki - 'full closed loop'](../AdvancedOptions/FullClosedLoop.md) and see also **HCL**.
+**FCL** = Full Closed Loop. Loop, joka ei tarvitse käyttäjältä mitään ateriatietoja: ei hiilihydraattien laskemista eikä ateriabolusta. Lisätietoja → [Wiki – ”Full Closed Loop”](../AdvancedOptions/FullClosedLoop.md) ja katso myös **HCL**.
 
-**FGM** = Flash Glucose Monitor such as the Abbott Freestyle Libre. Further info → [Wiki - 'BG source'](#Config-Builder-bg-source) and see also 'CGM'.
+**FGM** = Flash Glucose Monitor, esimerkiksi Abbott Freestyle Libre. Lisätietoja → [Wiki – ”Verensokerilähde”](#Config-Builder-bg-source) ja katso myös ”CGM”.
 
-**git** = a tool used to store and download the **AAPS’** source code.
+**git** = työkalu, jolla **AAPS**:n lähdekoodia säilytetään ja ladataan.
 
-**GitHub** = a web-based service that hosts the **AAPS** source code and its version control (tracking changes in files and coordinating work on them, especially for teams), and can also build the app. It is also necessary for **APK** updates. Further info → [Wiki - 'update APK'](../Maintenance/UpdateToNewVersion.md).
+**GitHub** = verkkopalvelu, joka säilyttää **AAPS**:n lähdekoodin ja sen versionhallinnan (tiedostojen muutosten seuranta ja niiden parissa tehtävän työn koordinointi, erityisesti tiimeissä) ja voi myös rakentaa sovelluksen. Sitä tarvitaan myös **APK**-päivityksiin. Lisätietoja → [Wiki – ”AAPS:n päivittäminen uuteen versioon”](../Maintenance/UpdateToNewVersion.md).
 
-**Glimp** = an app to collect values from Freestyle Libre.
+**Glimp** = sovellus, joka kerää arvoja Freestyle Libre -sensorista.
 
-**HCL (or Hybrid Closed Loop)** = a loop which automates insulin delivery between meals, but still requires the user to bolus for meals. Nearly every system in everyday use, including **AAPS**, is a hybrid closed loop → see also **FCL** / **Closed Loop**.
+**HCL (tai Hybrid Closed Loop)** = loop, joka automatisoi insuliinin annostelun aterioiden välillä, mutta vaatii käyttäjää edelleen antamaan ateriabolukset. Lähes kaikki arkikäytössä olevat järjestelmät, myös **AAPS**, ovat hybridi closed loop -järjestelmiä → katso myös **FCL** / **Closed Loop**.
 
-**IC (I:C, ICR, CR, carb ratio)** = Insulin to Carb ratio. Note that this is conventionally g/U despite the acronym suggesting inverse.
+**IC (I:C, ICR, CR, carb ratio)** = hiilihydraattisuhde (Insulin to Carb ratio). Huomaa, että yksikkö on tavallisesti g/U, vaikka lyhenne viittaa päinvastaiseen.
 
-**IOB** = Insulin On Board. Insulin active in the user’s body. See [Wiki - Insulin on Board](#aaps-screens-iob)
+**IOB** = aktiivinen insuliini (Insulin On Board). Käyttäjän elimistössä vaikuttava insuliini. Katso [Wiki – Aktiivinen insuliini (IOB)](#aaps-screens-iob)
 
-**ISF** = Insulin Sensitivity Factor. The expected decrease in BG as a result of one unit of insulin. Unit is either mg/dL/U or mmol/L/U. These are not equivalent without a conversion!
+**ISF** = insuliiniherkkyys (Insulin Sensitivity Factor). Verensokerin odotettu lasku yhden insuliiniyksikön seurauksena. Yksikkö on joko mg/dL/U tai mmol/L/U. Nämä eivät ole samanarvoisia ilman muuntamista!
 
-**Keystore (or JKS)** = a Java Key Store which is an encrypted file where your personal developer certificates and keys will be stored required for your **AAPS'** build (and rebuild).
+**Keystore (tai JKS)** = Java Key Store, salattu tiedosto, johon tallennetaan henkilökohtaiset kehittäjävarmenteesi ja avaimesi. Sitä tarvitaan **AAPS**:n rakentamiseen (ja uudelleenrakentamiseen).
 
-**LGS** = Low Glucose Suspend. See [Wiki - Low Glucose Suspend](#KeyAapsFeatures-LGS)
+**LGS** = Low Glucose Suspend (matalan verensokerin keskeytys). Katso [Wiki – Low Glucose Suspend](#KeyAapsFeatures-LGS)
 
-**LineageOS** = free and open-source operating system for smartphones etc. When using Accu-Chek Combo see [Wiki - Combo pump](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md).
+**LineageOS** = ilmainen avoimen lähdekoodin käyttöjärjestelmä älypuhelimille ym. Jos käytät Accu-Chek Combo -pumppua, katso [Wiki – Combo-pumppu](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md).
 
-**Log files** = **AAPS’** records of the user's actions (useful for troubleshooting and debugging). Further info → [Wiki - 'log files'](../GettingHelp/AccessingLogFiles.md).
+**Lokitiedostot** = **AAPS**:n tallenteet käyttäjän toiminnoista (hyödyllisiä vianmäärityksessä ja virheiden etsimisessä). Lisätietoja → [Wiki – ”Lokitiedostojen hakeminen”](../GettingHelp/AccessingLogFiles.md).
 
-**maxIOB** = maximum total IOB. This is a safety feature and prevents **AAPS** delivering insulin over the user’s settings. Further info → [Wiki - 'Maximum total IOB OpenAPS can’t go over'](#Open-APS-features-maximum-total-iob-openaps-cant-go-over).
+**maxIOB** = suurin sallittu kokonais-IOB. Tämä on turvaominaisuus, joka estää **AAPS**:ää antamasta insuliinia yli käyttäjän asetusten. Lisätietoja → [Wiki – ”Maximum total IOB OpenAPS can’t go over”](#Open-APS-features-maximum-total-iob-openaps-cant-go-over).
 
-**min_5m_carbimpact** = safety feature that is a calculation of default carb decay when carb absorption cannot be determined based on the user’s blood’s reactions. Further info → [Wiki - 'min_5m_carbimpact'](#Preferences-min_5m_carbimpact).
+**min_5m_carbimpact** = turvaominaisuus: oletusarvoinen hiilihydraattien imeytymisnopeus, jota käytetään, kun imeytymistä ei voida päätellä käyttäjän verensokerin reaktioista. Lisätietoja → [Wiki – ”min_5m_carbimpact”](#Preferences-min_5m_carbimpact).
 
-**Nightscout** = open source project to access and report **CGM** data. The central data hub for the user’s **AAPS** data and can generate reports to view the user’s historical **Nightscout** data, such as expected HbA1c, time in range or search for patterns in the data via percentile chart etc.
+**Nightscout** = avoimen lähdekoodin projekti **CGM**-tietojen tarkasteluun ja raportointiin. Käyttäjän **AAPS**-tietojen keskeinen tietokeskus, joka voi luoda raportteja käyttäjän aiemmista **Nightscout**-tiedoista, kuten arvioidusta HbA1c:stä ja ajasta tavoitealueella, tai etsiä tiedoista toistuvia kuvioita esimerkiksi persentiilikaavion avulla.
 
-**Nightscout** → see also **Nightscout Reporter**. This is particularly useful for parents following their child's diabetes management.
+**Nightscout** → katso myös **Nightscout Reporter**. Tämä on erityisen hyödyllinen vanhemmille, jotka seuraavat lapsensa diabeteksen hoitoa.
 
-**Nightscout Reporter Tool** = a tool which generates PDFs reports from Nightscout web app data. See 'Nightscout Reporter', 'NS Reporter' @ Facebook.
+**Nightscout Reporter Tool** = työkalu, joka luo PDF-raportteja Nightscout-verkkosovelluksen tiedoista. Katso ”Nightscout Reporter”, ”NS Reporter” Facebookissa.
 
-**NSClient** (**NSClientV3**) = **AAPS**:n lisäosa, joka synkronoi tiedot **Nightscoutin** kanssa (**Kokoonpano** → **Viestintä**). It is not the same as **AAPSClient**, the follower app. Further info → [Wiki - 'NSClient'](#Preferences-nsclient).
+**NSClient** (**NSClientV3**) = **AAPS**:n lisäosa, joka synkronoi tiedot **Nightscoutin** kanssa (**Kokoonpano** → **Viestintä**). Se ei ole sama kuin seurantasovellus **AAPSClient**. Lisätietoja → [Wiki – ”NSClient”](#Preferences-nsclient).
 
-**OpenAPS** = Open Artificial Pancreas System, the predecessor project and basis of AAPS.
+**OpenAPS** = Open Artificial Pancreas System, edeltäjäprojekti ja AAPS:n perusta.
 
-**Open Loop system** = an **AAPS** feature that will recommend adjustments and which must be performed manually by the user on **AAPS**. Further info → [Wiki - 'Open Loop'](#KeyAapsFeatures-OpenLoop).
+**Open Loop -järjestelmä** = **AAPS**:n toiminto, joka suosittelee muutoksia, jotka käyttäjän on tehtävä itse **AAPS**:ssä. Lisätietoja → [Wiki – ”Open Loop”](#KeyAapsFeatures-OpenLoop).
 
-**Oref0 / Oref1** = sensitivity detection and "reference design implementation version 0/1". It is the key algorithm behind OpenAPS. Further info → [Wiki - 'sensitivity detection'](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+**Oref0 / Oref1** = herkkyyden tunnistus ja ”reference design implementation version 0/1”. Se on OpenAPS:n keskeinen algoritmi. Lisätietoja → [Wiki – ”Herkkyyden tunnistus”](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
-**OS-AID** = Open-Source Automated Insulin Delivery. An **AID** system built from open-source software, such as **AAPS**, **OpenAPS**, Loop or Trio. These systems are not formally approved by health bodies (FDA, NHS etc.) → see also **AID**.
+**OS-AID** = avoimen lähdekoodin automatisoitu insuliinin annostelu (Open-Source Automated Insulin Delivery). Avoimen lähdekoodin ohjelmistosta rakennettu **AID**-järjestelmä, kuten **AAPS**, **OpenAPS**, Loop tai Trio. Terveysviranomaiset (FDA, NHS jne.) eivät ole virallisesti hyväksyneet näitä järjestelmiä → katso myös **AID**.
 
-**Peak time** = time of maximum effect of insulin given. Further info → [Wiki - 'Duration of insulin action (DIA) and peak'](#Config-Builder-insulin-dia).
+**Huippuaika** = aika, jolloin annetun insuliinin vaikutus on voimakkaimmillaan. Lisätietoja → [Wiki – ”Insuliinin vaikutusaika (DIA) ja huippu”](#Config-Builder-insulin-dia).
 
-**PH** = Pump History. Tämän näet **AAPS**:n hoitohistoriassa: avaa päänäkymän vasemmasta yläkulmasta **valikko** (☰) ja valitse **Hoidot**.
+**PH** = pumpun historia (Pump History). Tämän näet **AAPS**:n hoitohistoriassa: avaa päänäkymän vasemmasta yläkulmasta **valikko** (☰) ja valitse **Hoidot**.
 
-**Predictions** = predictions for **BG** in the future based on different calculations. Further info → [Wiki - 'prediction lines'](#aaps-screens-prediction-lines).
+**Ennusteet** = eri laskelmiin perustuvat ennusteet tulevasta **verensokerista**. Lisätietoja → [Wiki – ”ennusteviivat”](#aaps-screens-prediction-lines).
 
-**Profile** = the user’s basic treatment settings (basal rate, **DIA**, **IC**, **ISF**, **BG** target). **AAPS** käyttää vain **AAPS**:ssä luotuja profiileja (**Hallinta** → **Profiili**), mutta **Nightscoutin** **profiileja** voi kopioida (synkronoida) **AAPS**:ään. Further info → [Wiki - 'Your AAPS profile'](../SettingUpAaps/YourAapsProfile.md).
+**Profiili** = käyttäjän perushoitoasetukset (basaalitaso, **DIA**, **IC**, **ISF**, **verensokerin** tavoite). **AAPS** käyttää vain **AAPS**:ssä luotuja profiileja (**Hallinta** → **Profiili**), mutta **Nightscoutin** **profiileja** voi kopioida (synkronoida) **AAPS**:ään. Lisätietoja → [Wiki – ”AAPS-profiilisi”](../SettingUpAaps/YourAapsProfile.md).
 
-**Profile switch** = (temporary) switch of the user’s **Profile** to a different **Profile** saved within **AAPS**.
+**Profiilin vaihto** = käyttäjän **profiilin** (tilapäinen) vaihtaminen toiseen **AAPS**:ään tallennettuun **profiiliin**.
 
-**Profile Percentage** = a (temporary) percentage increase or decrease applied to a user’s **Profile** for a selected time period.
+**Profiilin prosenttiosuus** = (tilapäinen) prosentuaalinen lisäys tai vähennys, jota sovelletaan käyttäjän **profiiliin** valitun ajan.
 
-**RES** = status light for overdue reservoir change, shown in the status row of **AAPS'** main screen → see also **BAT** / **CAN** / **SEN**.
+**RES** = tilavalo, joka ilmaisee myöhässä olevan säiliön vaihdon ja näkyy **AAPS**:n päänäkymän tilarivillä → katso myös **BAT** / **CAN** / **SEN**.
 
-**RileyLink** = open source hardware device to bridge Bluetooth Low Energy (BLE) to 916MHz (used for old Medtronic pumps) or 433MHz (used for Omnipod Eros pumps) wireless communication.
+**RileyLink** = avoimen lähdekoodin laite, joka välittää langattoman yhteyden Bluetooth Low Energyn (BLE) ja 916 MHz:n (vanhat Medtronic-pumput) tai 433 MHz:n (Omnipod Eros -pumput) radioliikenteen välillä.
 
-**SAGE** = sensor age. Tämä näytetään **AAPS**:n päänäkymässä ja **Nightscoutissa** käyttäjän **Sensorin asetus**-careportal-merkintöjen perusteella → katso myös **Nightscout**.
+**SAGE** = sensorin ikä (sensor age). Tämä näytetään **AAPS**:n päänäkymässä ja **Nightscoutissa** käyttäjän **Sensorin asetus**-careportal-merkintöjen perusteella → katso myös **Nightscout**.
 
-**SEN** = status light for overdue sensor change, shown in the status row of **AAPS'** main screen → see also **BAT** / **CAN** / **RES**.
+**SEN** = tilavalo, joka ilmaisee myöhässä olevan sensorin vaihdon ja näkyy **AAPS**:n päänäkymän tilarivillä → katso myös **BAT** / **CAN** / **RES**.
 
-**Sensitivity detection** = calculation of sensitivity to insulin as a result of exercise, hormones etc. see also → [DIABETTECH - 'Autosens'](https://www.diabettech.com/what-conclusions-can-we-draw-when-investigating-insulin-sensitivity-using-the-autosens-function-within-openaps-an-n1-study/).
+**Herkkyyden tunnistus** = insuliiniherkkyyden laskenta liikunnan, hormonien ym. vaikutuksesta. katso myös → [DIABETTECH – ”Autosens”](https://www.diabettech.com/what-conclusions-can-we-draw-when-investigating-insulin-sensitivity-using-the-autosens-function-within-openaps-an-n1-study/).
 
-**Sensor noise** = a term used to describe the unstable **CGM’s** readings leading to "jumping" **BG** values. Lisätietoja → [Wiki – ”Verensokeritietojen tasoitus”](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+**Sensorin kohina** = termi, jolla kuvataan **CGM**:n epävakaita lukemia, jotka johtavat ”hyppiviin” **verensokeri**arvoihin. Lisätietoja → [Wiki – ”Verensokeritietojen tasoitus”](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
-**SMB** = Super Micro Bolus. An **AAPS** feature for faster insulin delivery in order to adjust **BG**. Further info → [Wiki - '**SMB**'](#Open-APS-features-super-micro-bolus-smb) and see also **UAM**.
+**SMB** = Super Micro Bolus. **AAPS**:n toiminto, joka antaa insuliinia nopeammin **verensokerin** korjaamiseksi. Lisätietoja → [Wiki – ”**SMB**”](#Open-APS-features-super-micro-bolus-smb) ja katso myös **UAM**.
 
-**Super bolus** = shift of basal to bolus insulin for faster **BG** adjustment.
+**Superbolus** = basaali-insuliinin siirtäminen bolukseksi, jotta **verensokeri** korjautuu nopeammin.
 
-**TBB** = total base basal (sum of basal rate within 24 hours) → see also **TBR** / **TDD**.
+**TBB** = perusbasaalin kokonaismäärä (total base basal, basaalitasojen summa 24 tunnin aikana) → katso myös **TBR** / **TDD**.
 
-**TBR** = temporary basal rate → see also **TBB** / **TDD**.
+**TBR** = tilapäinen basaali (temporary basal rate) → katso myös **TBB** / **TDD**.
 
-**TDD** = total daily dose (bolus + basal per day) → see also **TBB** / **TBR**.
+**TDD** = päivän kokonaisinsuliiniannos (total daily dose, bolus + basaali päivässä) → katso myös **TBB** / **TBR**.
 
-**TT** = temporary target: temporary increase/decrease of the user’s **BG** target (range) e.g. for eating or sport activities. Further info → [Wiki - 'temp targets'](../DailyLifeWithAaps/TempTargets.md).
+**TT** = tilapäinen tavoite (temporary target): käyttäjän **verensokerin** tavoitteen (tai tavoitealueen) tilapäinen nosto tai lasku esim. syömisen tai liikunnan vuoksi. Lisätietoja → [Wiki – ”Tilapäiset tavoitteet”](../DailyLifeWithAaps/TempTargets.md).
 
-**UAM** = unannounced meals. Detection of significant increase in **BG** levels due to meals, adrenaline or other influences and attempt to adjust this. Further info → [Wiki - 'UAM'](#enable-uam) and see also **SMB**.
+**UAM** = ilmoittamattomat ateriat (unannounced meals). Aterioista, adrenaliinista tai muista tekijöistä johtuvan merkittävän **verensokerin** nousun tunnistaminen ja yritys korjata se. Lisätietoja → [Wiki – ”UAM”](#enable-uam) ja katso myös **SMB**.
 
-**Virtual pump** = an **AAPS** feature which allows the user to try **AAPS’** functions, or lets PWD whose pump model has no **AAPS** driver use **AAPS** as an open loop → see also **Open Loop**.
+**Virtuaalipumppu** = **AAPS**:n toiminto, jolla käyttäjä voi kokeilla **AAPS**:n toimintoja tai jonka avulla diabeetikot, joiden pumppumallille ei ole **AAPS**-ajuria, voivat käyttää **AAPS**:ää open loop -tilassa → katso myös **Open Loop**.
 
-**Wallpaper** = **AAPS** background image see phones page.
+**Taustakuva** = **AAPS**-taustakuva, katso puhelinsivu.
 
-**xDrip** = open source software to read **CGM** systems.
+**xDrip** = avoimen lähdekoodin ohjelmisto **CGM**-järjestelmien lukemiseen.
 
-**Zero-temp** = temporary basal rate with 0% (no basal insulin delivery).
+**Zero-temp** = nollabasaali, tilapäinen basaalitaso 0 % (basaali-insuliinia ei anneta).
 
-→ see also [the OpenAPS documentation](https://openaps.readthedocs.io/en/latest/docs/Resources/glossary.html)
+→ katso myös [OpenAPS-dokumentaatio](https://openaps.readthedocs.io/en/latest/docs/Resources/glossary.html)

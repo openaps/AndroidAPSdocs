@@ -141,7 +141,7 @@ Nustatykite reikšmę, tinkamą jūsų insulino poreikiui.
 
 Yra skiltyje **Papildomi nustatymai**.
 
-Įjunkite tai tik tada, jei turite ryšio problemų. Kai įjungta, prieš bandydama vėl prisijungti, tvarkyklė iš naujo ieško pompos. Įsitikinkite, kad **AAPS** leidimas „Vieta“ (Location) nustatytas į „Allow all the time“ (leisti visada).
+Įjunkite tai tik tada, jei turite ryšio problemų. Kai įjungta, prieš bandydama vėl prisijungti, tvarkyklė iš naujo ieško pompos. Įsitikinkite, kad **AAPS** leidimas „Vietovė“ (Location) nustatytas į „Leisti visada“ (Allow all the time).
 
 ### 2b žingsnis: AAPS įspėjimų nustatymai
 
@@ -380,7 +380,7 @@ Po nustatymų importavimo tvarkyklė sinchronizuoja istoriją su pompa. Tai gali
 ### Ryšio problemos
 
 Jei baigiasi ryšio laukimo laikas (timeout) arba kyla kitų ryšio problemų:
-- **AAPS** Android programėlės nustatymuose leidimą „Vieta“ (Location) nustatykite į „Allow all the time“ (leisti visada).
+- **AAPS** Android programėlės nustatymuose leidimą „Vietovė“ (Location) nustatykite į „Leisti visada“ (Allow all the time).
 - Pabandykite įjungti **Skenuoti, jei kyla ryšio klaida** (Medtrum nustatymai > **Papildomi nustatymai**) ir **BT Watchdog** (**Nustatymai** > **Pompa**), žr. [2 žingsnis](#medtrum-step-2).
 
 ### Bluetooth problemos

@@ -25,7 +25,7 @@
 - 夏令時間和時區變更不會自動套用。變更時間後，您必須手動更新藥匣：在 DASH 幫浦螢幕上按下**重新整理**，接著按下**設定時間**（藥匣與手機的時區不同時會顯示此選項），或執行**設定檔切換**（請參閱[Omnipod DASH 的時區變更](#timezone-traveling-with-pumps)）。
 - Dash 僅支援以 0.05 U/h 步階設定的基礎率。如果你嘗試在 **AAPS 設定檔** 中以 0.01 的步階設定基礎率，AAPS 不會提出警告，儘管 Pod 會將該速率進位到 0.05 的步階。如果您在 DASH 幫浦螢幕上開啟**藥匣記錄**，會看到已設定 0.05 的基礎率。這也表示在 AAPS 中，DASH 允許的最低基礎率為 0.05 U/h。
 - 設定檔包含目前使用中的藥匣工作階段。每次啟動藥匣後，請匯出設定檔；匯入設定檔之前，請參閱[匯出及匯入設定檔](#omnipod-dash-export-import)。
-- 當設定新的基礎率設定檔時，DASH 會先暫停輸注，然後再設定新的基礎率設定檔。 If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. 詳細內容請參閱 [恢復胰島素輸注](#omnipod-dash-resuming-insulin-delivery) 章節。
+- 當設定新的基礎率設定檔時，DASH 會先暫停輸注，然後再設定新的基礎率設定檔。如果通訊中斷或發生錯誤，輸注可能會持續暫停，直到 **AAPS** 再次設定基礎率設定檔（每 15 分鐘一次），或由您手動恢復輸注。詳細內容請參閱 [恢復胰島素輸注](#omnipod-dash-resuming-insulin-delivery) 章節。
 - 如果已設定警示，且 Pod 即將到期，Pod 會持續發出嗶聲，直到將警示靜音為止；詳情請參閱 [靜音 Pod 警示](#omnipod-dash-silencing-pod-alerts)。
 - 有多項已知的藍牙問題可能導致 Pod 註冊異常。請參閱 [藍牙疑難排解](../GettingHelp/BluetoothTroubleshooting.md)，以了解已知問題與對應的解決方案。
 
@@ -150,7 +150,7 @@
 
 - **Pod 最終期限：**Pod 寬限期結束的時間（**Pod 到期時間**後 8 小時，Pod 最長使用時間為 80 小時）。寬限期開始時（即**Pod 到期時間**），文字會變成黃色；最終期限前最後 4 小時則會變成紅色。寬限期間也會顯示剩餘時間，例如 *（剩餘 17 分鐘）*。到達最終期限時，Pod 會停止輸注胰島素，必須更換。
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![距離 Pod 強制結束不到一小時時，Pod 即將到期會顯示黃色，Pod 強制結束會顯示紅色](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Pod 狀態：**Pod 的狀態：**沒有啟用中的 Pod**、**設定進行中**、**運作中**、**暫停**，或 Pod 發生故障後顯示的**警報**。
 
@@ -189,7 +189,7 @@
 - **將警示靜音：**停止 Pod 警示嗶聲（例如 Pod 即將到期或儲液槽容量不足時的警示）。僅在 Pod 有啟動中的警示時顯示。請參閱[將 Pod 警示靜音](#omnipod-dash-silencing-pod-alerts)。
 
 - **恢復輸注：**恢復已暫停的 Pod 輸注胰島素。僅在輸注暫停時顯示。請參閱[恢復胰島素輸注](#omnipod-dash-resuming-insulin-delivery)。
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *沒有 **暫停**按鈕。若要暫停胰島素輸注一段時間，請在主畫面點選[循環圖示](#AapsScreens-loop-status)中的 **中斷幫浦連線**：請參閱[中斷幫浦連線](#pumps-cannulas-disconnecting)。*
 
 - **設定時間：**再次傳送您的基礎設定檔，將 Pod 的時區更新為與手機相同的時區。僅在 Pod 的時區與手機的時區不同時顯示。
 
@@ -301,7 +301,7 @@
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![停用 Pod 前的確認畫面](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. 停用藥量時，畫面會顯示**正在停用藥量**步驟。藥量會發出嗶聲，確認停用成功。
 
@@ -399,7 +399,7 @@
 
 2. 開啟「**Pod 歷程記錄**」畫面時，預設會選取「**全部**」篩選條件。畫面會依日期分組，並依時間由新到舊列出每個指令及其結果。使用畫面上方的篩選按鈕（例如「**注射**」或「**基礎胰島素**」），即可只顯示一種類型的指令。按下返回箭頭，回到 DASH 幫浦畫面。
 
-   ![The Pod History filter buttons](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![The Pod History list with TBRs, an SMB and a basal correction](../images/v4/Pumps/dash_pod_history_list.png)
+   ![Pod 歷史記錄篩選按鈕](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Pod 歷史記錄清單，包含臨時基礎率、微量注射和基礎率校正](../images/v4/Pumps/dash_pod_history_list.png)
 
    若不是一般注射，注射劑量後方會標示注射類型，例如 *0.05 U（微量注射）*或 *0.05 U（基礎胰島素修正）*。基礎胰島素修正是非常小量的注射（一次 Pod 脈衝，0.05 U），由驅動程式自行傳送，並非由您要求。
 
@@ -490,13 +490,13 @@ Pod 到期、關機及儲液槽低液量警示。 Pod 啟動期間變更這些�
 
 ## 胰島素與導管使用時間
 
-主畫面的[狀態列](#screens-sensor-level-battery)會顯示胰島素與導管的使用時間。 With Omnipod, these work a little differently than with tube-based pumps: the cannula row is called **Patch pump**.
+主畫面的[狀態列](#screens-sensor-level-battery)會顯示胰島素與導管的使用時間。 Omnipod 的運作方式與使用導管的幫浦稍有不同：導管那一列稱為 **貼片式幫浦**。
 
-每次啟用 Pod 時，**AAPS** 都會自動記錄更換導管及胰島素。 This resets the **Patch pump** and **Insulin** ages to zero after every pod change. 您不需要使用 **預充／填充**自行記錄。這是因為 Pod 會將導管直接插入其附著處的外觀中：Omnipod 不使用管路。
+每次啟用 Pod 時，**AAPS** 都會自動記錄更換導管及胰島素。每次更換 Pod 後，這會將 **貼片式幫浦**和 **胰島素**的使用時間重設為零。您不需要使用 **預充／填充**自行記錄。這是因為 Pod 會將導管直接插入其附著處的外觀中：Omnipod 不使用管路。
 
 不會回報**幫浦電池**的使用時間：電池和胰島素儲液槽都裝在 Pod 內，而且電池的續航時間一定比 Pod 本身的使用時間長（最長 80 小時）。
 
-![Expanded status panel with Omnipod DASH: Patch pump and Insulin ages, no Pump battery row](../images/v4/Pumps/dash_status_panel.png)
+![Omnipod DASH 的展開狀態面板：貼片式幫浦和胰島素使用時間，沒有幫浦電池那一列](../images/v4/Pumps/dash_status_panel.png)
 
 ### 等級
 
@@ -533,7 +533,7 @@ DASH 幫浦畫面會以下列方式顯示胰島素量：
 
 ### 暫停輸送
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - DASH 幫浦畫面沒有 **暫停**按鈕。若要暫停胰島素輸注一段時間，請點選主畫面上的[循環圖示](#AapsScreens-loop-status)，並選取 **中斷幫浦連線**，再設定所需的持續時間。 **AAPS** 會在 Pod 上設定為零的 **臨時基礎率**，並確保您的 **活性胰島素**數值正確。請參閱[中斷幫浦連線](#pumps-cannulas-disconnecting)。
   - 在**設定檔切換**期間，DASH 必須在設置新的基礎**設定檔**之前暫停送藥。如果兩個指令之間的通訊失敗，則輸送可能會保持暫停。當這種情況發生時：
      - 將不會有胰島素輸送，包括基礎率、SMB、手動注射等。
      - 可能會通知某個指令未確認：這取決於失敗發生的時間。

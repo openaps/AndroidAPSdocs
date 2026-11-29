@@ -92,7 +92,7 @@ Vanaf **AAPS** versie 4 bedient **AAPSClient** **AAPS** via een veilige, **gekop
 2. Tik op **+**, voer een naam in voor de volgtelefoon, kies hoe die wordt ingesteld en kies de **rol**:
    - **QR-code: Nightscout en koppelen** — **AAPS** toont een QR-code die Nightscout op de volgtelefoon instelt en de telefoon koppelt, met één scan. Hiervoor is een admin-token nodig in de NSClientV3-instellingen van de **AAPS**-telefoon.
    - **PIN** — voor een volgtelefoon zonder camera die al met Nightscout verbonden is: noteer de eenmalige **PIN** (ongeveer twee minuten geldig).
-3. Scan op de **AAPSClient**-telefoon de code (in de Setup Wizard, of via **Beheren → Koppel met master → Scan de QR-code**), of open **Beheren → Koppel met master** en voer de PIN in. Bevestig.
+3. Scan op de **AAPSClient**-telefoon de code (in de Installatiewizard, of via **Beheren → Koppel met master → Scan de QR-code**), of open **Beheren → Koppel met master** en voer de PIN in. Bevestig.
 
 De volgtelefoon staat dan als **Actief** in de lijst **Geautoriseerde clients**, en **AAPSClient** toont **Behandelingen**, **Scènes** en **Beheren**. De volgtelefoon krijgt een eigen Nightscout-token, met alleen de rechten die nodig zijn. De volledige werkwijze, met schermafbeeldingen en probleemoplossing, staat bij [Master ↔ Client besturing](#client_master_master_setup).
 
@@ -115,7 +115,7 @@ Na het koppelen biedt **AAPSClient** de verzorger bijna dezelfde schermen als **
 - **Beheren**: profielen, insuline-instellingen, tijdelijke streefdoelen, QuickWizard, automatisering, voeding, site rotatie, koppelen en de lopende tijdelijke basaal.
 - **Hoofdmenu**: behandelingen geschiedenis, historie bekijken, statistieken, onderhoud, configuratie.
 
-Op **AAPSClient** is er geen pomp en zijn er geen doelen. Zie [De app AAPSClient](AapsClient.md) voor een uitgebreide beschrijving.
+Op **AAPSClient** is er geen pomp en zijn er geen leerdoelen. Zie [De app AAPSClient](AapsClient.md) voor een uitgebreide beschrijving.
 
 Met **AAPSClient** kan de verzorger op afstand, via het mobiele netwerk of internet, de meeste aanpassingen doen die ook direct in **AAPS** kunnen, **ook insulinebolussen**. Elke opdracht wordt ondertekend en via Nightscout naar de **AAPS**-telefoon gestuurd. Die controleert de opdracht met zijn eigen gegevens, begrenst hem, toont zijn eigen bevestiging en voert hem pas daarna uit. **AAPSClient** _kan_ veel sneller zijn dan [SMS-commando's](../RemoteFeatures/SMSCommands.md), vooral voor opdrachten die authenticatie nodig hebben.
 

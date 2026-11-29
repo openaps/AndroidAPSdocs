@@ -1,31 +1,31 @@
 # Freestyle Libre 1
 
-To use your Libre as a CGM that is getting new BG values every 5 minutes without having to scan the sensor, you need to buy an NFC to Bluetooth bridge (commercially available devices, based on the obsolete [LimiTTer](https://github.com/JoernL/LimiTTer) project).
+Jos haluat käyttää Librea CGM:nä, joka saa uuden verensokeriarvon 5 minuutin välein ilman sensorin skannaamista, tarvitset NFC–Bluetooth-sillan (bridge) (kaupallisesti saatavia laitteita, jotka perustuvat vanhentuneeseen [LimiTTer](https://github.com/JoernL/LimiTTer)-projektiin).
 
 ```{admonition} Libre 2, Libre 1 US and Libre Pro
 :class: warning
-Verify the bridge and the app you want to use are compatible with your sensor.  
+Tarkista, että silta (bridge) ja sovellus, jota haluat käyttää, ovat yhteensopivia sensorisi kanssa.  
 ```
 
-Some bridges are still available on the market:
+Joitakin siltoja on yhä saatavilla:
 
--   [MiaoMiao Reader](https://www.miaomiao.cool/) (version 1, 2 or 3) also available on AliExpress.
--   Bubble / Mini / Nano eurooppalaisilta myyjiltä ([BubbleShop](https://bubbleshop.eu/)) tai venäläisille käyttäjille [täältä](https://vk.com/saharmonitor/). Also available on AliExpress.
--   Atom for Russian users.
+-   [MiaoMiao Reader](https://www.miaomiao.cool/) (versio 1, 2 tai 3), saatavilla myös AliExpressistä.
+-   Bubble / Mini / Nano eurooppalaisilta myyjiltä ([BubbleShop](https://bubbleshop.eu/)) tai venäläisille käyttäjille [täältä](https://vk.com/saharmonitor/). Saatavilla myös AliExpressistä.
+-   Atom venäläisille käyttäjille.
 
-## 1. Using xDrip
+## 1. xDripin käyttö
 
 -   xDrip tukee laitteita Miaomiao, Blucon, Atom ja LibreAlarm.
--   You can safely download the [latest APK (stable)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk) unless you need recent features, in which case you should use the latest [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases).
--   Follow setup instructions on [xDrip settings page](../CompatibleCgms/xDrip.md).
--    You also need OOP2 for Libre 1 US (and Libre 2 EU).
+-   Voit turvallisesti ladata [uusimman APK:n (stable)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk), ellet tarvitse uusimpia ominaisuuksia; silloin käytä uusinta [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases) -versiota.
+-   Noudata [xDrip-asetukset-sivun](../CompatibleCgms/xDrip.md) asennusohjeita.
+-    Tarvitset myös OOP2:n Libre 1 US -sensorille (ja Libre 2 EU -sensorille).
 -   Valitse xDrip kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
 
 (libre1-diabox)=
-## 2. Using Diabox
+## 2. Diaboxin käyttö
 
-- Diabox is the vendor app for Bubble.
-- Install [Diabox](https://t.me/s/DiaboxApp). In Settings, Integration, enable Share data with other apps.
+- Diabox on Bubblen valmistajan sovellus.
+- Asenna [Diabox](https://t.me/s/DiaboxApp). Ota kohdassa Settings, Integration käyttöön Share data with other apps.
 
 ![Diabox](../images/Diabox.png)
 

@@ -1,7 +1,7 @@
 (v4-changes)=
 # Cosa è cambiato in AAPS v4
 
-This page collects the notable **changes in behavior** between **AAPS** v3 and v4 — things that work differently, have moved, or have been removed — so existing users know what to expect when they update. See also the [Release Notes](ReleaseNotes.md) and the [update manual](UpdateToNewVersion.md).
+Questa pagina raccoglie i principali **cambiamenti di comportamento** tra **AAPS** v3 e v4: cose che funzionano in modo diverso, che sono state spostate o che sono state rimosse. Così chi usa già AAPS sa cosa aspettarsi dopo l'aggiornamento. Vedi anche le [Note di rilascio](ReleaseNotes.md) e la [guida all'aggiornamento](UpdateToNewVersion.md).
 
 ```{contents} Table of contents
 :depth: 2
@@ -12,38 +12,38 @@ This page collects the notable **changes in behavior** between **AAPS** v3 and v
 
 ## NSClient v1 è stato rimosso
 
-**AAPS** v3 shipped **two** Nightscout synchronization plugins:
+**AAPS** v3 includeva **due** plugin di sincronizzazione con Nightscout:
 
-- **NSClient** — the legacy client (the old Nightscout REST / socket.io API, also called *“v1”*), and
-- **NSClientV3** — the client for the newer Nightscout **API v3**.
+- **NSClient**: il client precedente (la vecchia API REST / socket.io di Nightscout, chiamata anche *“v1”*), e
+- **NSClientV3**: il client per la nuova **API v3** di Nightscout.
 
-In **AAPS** v4 il vecchio plugin **NSClient (v1)** è stato **rimosso**. Only **NSClientV3** remains for synchronizing with Nightscout.
+In **AAPS** v4 il vecchio plugin **NSClient (v1)** è stato **rimosso**. Per sincronizzare con Nightscout resta solo **NSClientV3**.
 
 ```{admonition} What you need to do
 :class: important
-If you (or your **AAPSClient** follower) were still synchronizing with the old **NSClient (v1)** plugin, switch to **NSClientV3** before/after updating:
+Se tu (o il tuo follower **AAPSClient**) sincronizzavate ancora con il vecchio plugin **NSClient (v1)**, passa a **NSClientV3** prima o dopo l'aggiornamento:
 
-- Open **[Configuration](../SettingUpAaps/ConfigBuilder.md) → Communication → NSClientV3**.
-- Enter your **Nightscout URL** and an **access token** (NSClientV3 uses an access token, *not* the old API secret — see [creating a token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Your Nightscout site must support the **API v3** (Nightscout 15 or newer).
-- If you use **websockets**, enable or disable them on **both** the master and the follower — never on only one.
+- Apri **[Configurazione](../SettingUpAaps/ConfigBuilder.md) → Comunicazione → NSClientV3**.
+- Inserisci il tuo **URL di Nightscout** e un **token di accesso** (NSClientV3 usa un token di accesso, *non* il vecchio API secret: vedi [come creare un token](https://nightscout.github.io/nightscout/security/#create-a-token)).
+- Il tuo sito Nightscout deve supportare l'**API v3** (Nightscout 15 o successivo).
+- Se usi i **websocket**, attivali o disattivali su **entrambi**, master e follower, mai solo su uno dei due.
 - I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni.
 ```
 
-This affects only how the app talks to Nightscout; your data on Nightscout is unchanged.
+Questo cambia solo il modo in cui l'app parla con Nightscout; i tuoi dati su Nightscout non cambiano.
 
 ---
 
-## The bottom navigation: Treatments, Scenes and Manage
+## La navigazione in basso: Trattamenti, Scene e Gestisci
 
-In **AAPS** v3 you moved around the app with a row of **tabs** (Overview, Actions, Treatments, …), and several features were **plugins** you enabled in the Config Builder (**Actions**, **Automation**, **Food**, …).
+In **AAPS** v3 ti muovevi nell'app con una riga di **schede** (Panoramica, Azioni, Trattamenti, …) e diverse funzioni erano **plugin** da attivare nel Config Builder (**Azioni**, **Automazione**, **Cibo**, …).
 
-In **AAPS** v4 the tabs are gone, and so is the eye checkbox in the Config Builder that showed a plugin as a tab. The main screen is the **Overview**, and a **bottom navigation** gives you three sheets. **Actions, Automation and Food are no longer plugins** — there is nothing to enable in [Configuration](../SettingUpAaps/ConfigBuilder.md) (the renamed Config Builder); their functions now live in these sheets.
+In **AAPS** v4 le schede non ci sono più, e non c'è più nemmeno la casella a forma di occhio nel Config Builder che mostrava un plugin come scheda. La schermata principale è la **Panoramica**, e una **navigazione in basso** ti dà tre pannelli. **Azioni, Automazione e Cibo non sono più plugin**: non c'è nulla da attivare in [Configurazione](../SettingUpAaps/ConfigBuilder.md) (il Config Builder rinominato). Le loro funzioni si trovano ora in questi pannelli.
 
 (v4changes-treatments)=
-### Treatments — enter and deliver
+### Trattamenti: inserire ed erogare
 
-The **Treatments** sheet is where you record or deliver a treatment: **Bolus wizard**, **Insulin** (manual bolus), **Carbs**, **Treatment** (insulin + carbs together), **Calibration**, **CGM** (open your CGM app, when one is configured), and your **[QuickWizards](../DailyLifeWithAaps/QuickWizards.md)**.
+Il pannello **Trattamenti** serve per registrare o erogare un trattamento: **Calcolatore**, **Insulina** (bolo manuale), **CHO**, **Trattamento** (insulina e carboidrati insieme), **Calibrazione**, **CGM** (apre l'app del tuo CGM, se ne hai configurata una) e i tuoi **[Assistenti Rapidi](../DailyLifeWithAaps/QuickWizards.md)**.
 
 ![Il pannello Trattamenti](../images/v4/BehavioralChanges/treatments_sheet.png)
 
@@ -53,30 +53,30 @@ Su uno **smartwatch Wear OS** gli stessi trattamenti si inseriscono dal **menu A
 
 ### Scene
 
-Your situation presets — see [Scenes](../DailyLifeWithAaps/Scenes.md).
+I tuoi preset per le diverse situazioni: vedi [Scene](../DailyLifeWithAaps/Scenes.md).
 
 (v4changes-manage)=
-### Manage — manage and activate
+### Gestisci: gestire e attivare
 
-The **Manage** sheet is where you manage and activate everything else: **[Profile](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)**, **Insulin settings** (your insulin configurations), **[Temp Target](../DailyLifeWithAaps/TempTargets.md)**, **[QuickWizard](../DailyLifeWithAaps/QuickWizards.md)** presets, **[Scenes](../DailyLifeWithAaps/Scenes.md)**, **Automation**, **Food**, **Site Rotation**, **Pump**, **[Authorized clients](../RemoteFeatures/ClientMasterControl.md)** — plus the pump actions that used to be on the *Actions* tab (**Extended Bolus**, **cancel temp basal**, **Prime/Fill**, **Sensor Insert**, **Pump Battery Change**).
+Il pannello **Gestisci** serve per gestire e attivare tutto il resto: **[Profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)**, **Impostazioni insulina** (le tue configurazioni di insulina), **[Target Temporaneo](../DailyLifeWithAaps/TempTargets.md)**, i preset di **[Assistente Rapido](../DailyLifeWithAaps/QuickWizards.md)**, **[Scene](../DailyLifeWithAaps/Scenes.md)**, **Automazione**, **Cibo**, **Rotazione del Sito**, **Micro**, **[Client autorizzati](../RemoteFeatures/ClientMasterControl.md)**. In più ci sono le azioni del micro che prima stavano nella scheda *Azioni* (**Bolo esteso**, **annulla la basale temporanea**, **Carica/Riempi**, **Inserimento sensore**, **Cambio batteria micro**).
 
 ![Il pannello Gestisci](../images/v4/BehavioralChanges/manage_sheet.png)
 
-All of your existing automation rules and food entries are kept; only the way you reach these features has changed.
+Tutte le tue regole di automazione e i tuoi alimenti restano al loro posto; è cambiato solo il modo di raggiungere queste funzioni.
 
 (screens-action-tab)=
 #### Dov'è finita la scheda Azioni?
 
-**AAPS** 3.x aveva una scheda "Azioni". In **AAPS** 4 its functions live in other places:
+**AAPS** 3.x aveva una scheda "Azioni". In **AAPS** 4 le sue funzioni sono in altri posti:
 
-* **Profile switch** and **Profile Percentage**: tap the [profile name](#aaps-screens-profile--target) on the main screen, or **Manage → Profile**. Vedi [Cambiare la percentuale del profilo](#ProfileSwitch-change-percentage).
+* **Cambio profilo** e **Percentuale del profilo**: tocca il [nome del profilo](#aaps-screens-profile--target) nella schermata principale, oppure **Gestisci → Profilo**. Vedi [Cambiare la percentuale del profilo](#ProfileSwitch-change-percentage).
 * **Target temporaneo**: premi il [target](#aaps-screens-profile--target) nella schermata principale, oppure **Gestisci → Target Temporaneo**.
-* **Prime/Fill**, **Sensor Insert**, **BG check** and the other careportal entries: in the expanded [status panel](#aaps-screens-careportal), in **Manage**, or as [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) buttons.
+* **Carica/Riempi**, **Inserimento sensore**, **controllo della glicemia** e le altre voci del Careportal: nel [pannello di stato](#aaps-screens-careportal) espanso, in **Gestisci**, oppure come pulsanti [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md).
 * **Navigatore della cronologia**, **Statistiche** (TDD): nel **menu** (☰).
 
 ```{admonition} Profile switch and profile percentage
 :class: note
-In **AAPS** v3, a long press on the profile name opened the profile switch dialog (percentage, duration, Activity temp target). In **AAPS** v4, **tap** the profile name (or **Manage → Profile**), then tap the round **▶** button at the bottom right to open the same settings. Vedi [Cambiare la percentuale del profilo](#ProfileSwitch-change-percentage).
+In **AAPS** v3, premendo a lungo il nome del profilo si apriva la finestra del cambio profilo (percentuale, durata, target temporaneo Attività). In **AAPS** v4 devi **toccare** il nome del profilo (oppure **Gestisci → Profilo**), poi toccare il pulsante rotondo **▶** in basso a destra per aprire le stesse impostazioni. Vedi [Cambiare la percentuale del profilo](#ProfileSwitch-change-percentage).
 ```
 
 ---
@@ -84,20 +84,20 @@ In **AAPS** v3, a long press on the profile name opened the profile switch dialo
 (v4changes-read-only-management)=
 ## La protezione delle impostazioni ora blocca anche le schermate di gestione
 
-In **AAPS** v3, [Settings protection](#Preferences-settings-protection) asked for your password only when you opened the settings. You could still add or edit profiles in the **Local Profile** tab without it.
+In **AAPS** v3 la [Protezione impostazioni](#Preferences-settings-protection) chiedeva la password solo quando aprivi le impostazioni. Potevi comunque aggiungere o modificare i profili nella scheda **Profilo locale** senza password.
 
-In **AAPS** v4, Settings protection also covers editing on the management screens: **Profile**, **Insulin settings**, **Temp Target** and **QuickWizard**. Se le tue impostazioni sono bloccate, queste schermate si aprono in **sola lettura**:
+In **AAPS** v4 la Protezione impostazioni copre anche la modifica nelle schermate di gestione: **Profilo**, **Impostazioni insulina**, **Target Temporaneo** e **Assistente Rapido**. Se le tue impostazioni sono bloccate, queste schermate si aprono in **sola lettura**:
 
-- You can browse the entries and **▶ Activate** or use them.
-- I pulsanti **Aggiungi / Modifica / Clona / Cancella** sono **nascosti**. Only the **✏️ pencil** in the top bar shows that you can unlock editing.
+- Puoi sfogliare le voci e **▶ Attivarle** o usarle.
+- I pulsanti **Aggiungi / Modifica / Clona / Cancella** sono **nascosti**. Solo la **✏️ matita** nella barra in alto mostra che puoi sbloccare la modifica.
 
-![The read-only Profile screen — only Activate at the bottom, pencil in the top bar](../images/v4/Profiles/profile_manage_readonly.png)
+![La schermata Profilo in sola lettura: in basso solo Attiva, la matita nella barra in alto](../images/v4/Profiles/profile_manage_readonly.png)
 
 ```{admonition} What you need to do
 :class: important
-To add, edit, clone or delete an entry, tap the **✏️ pencil** in the top bar and enter your settings password (or use biometrics). I pulsanti compaiono.
+Per aggiungere, modificare, clonare o cancellare una voce, tocca la **✏️ matita** nella barra in alto e inserisci la password delle impostazioni (oppure usa la biometria). I pulsanti compaiono.
 
-If you don't need to protect your settings, you can turn Settings protection off in **Settings → Protection**.
+Se non ti serve proteggere le impostazioni, puoi disattivare la Protezione impostazioni in **Impostazioni → Protezione**.
 ```
 
 ---
@@ -105,68 +105,68 @@ If you don't need to protect your settings, you can turn Settings protection off
 (v4changes-active-insulin)=
 ## L'insulina in uso non si può modificare
 
-In **AAPS** v3, you could change the DIA of the insulin you were using at any time.
+In **AAPS** v3 potevi cambiare in qualsiasi momento il DIA dell'insulina che stavi usando.
 
-In **AAPS** v4, the insulin marked **ACTIVE** in **Manage → Insulin settings** is greyed out: you cannot edit or delete it.
+In **AAPS** v4 l'insulina contrassegnata come **ATTIVO** in **Gestisci → Impostazioni insulina** è in grigio: non puoi modificarla né cancellarla.
 
-When you upgrade, **AAPS** keeps the insulin and DIA that your v3 profile switches already stored. If it finds older records whose insulin is known but whose DIA is not, it uses a default DIA for them and shows a message once, for example *Older records had no insulin duration, so 9.0 hours was used for Lyumjev. Check your insulin settings — already migrated records are not updated afterwards.* Check your insulin settings when you see it.
+Quando aggiorni, **AAPS** mantiene l'insulina e il DIA che i tuoi cambi profilo della v3 avevano già salvato. Se trova registrazioni più vecchie in cui l'insulina è nota ma il DIA no, usa per loro un DIA predefinito e mostra una volta un messaggio, per esempio *Older records had no insulin duration, so 9.0 hours was used for Lyumjev. Check your insulin settings — already migrated records are not updated afterwards.* Quando lo vedi, controlla le tue impostazioni insulina.
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+Quando [importi le impostazioni](../Maintenance/ExportImportSettings.md) esportate da **AAPS** 3.x, **AAPS** aggiunge l'insulina di quel backup alla tua lista delle insuline e ti dice quale, per esempio *Aggiunta alla tua lista delle insuline dal backup: Free-Peak Oref 38m 6h U100.* Questa insulina non è ancora in uso: seleziona l'insulina giusta quando attivi il profilo, e fallo prima che i tuoi trattamenti precedenti vengano scaricati da Nightscout.
 
 ```{admonition} What you need to do
 :class: important
-To change the DIA or peak, add a new insulin with **+**, adjust it, save it and **▶ Activate** it. Vedi [Cambiare l'insulina in uso](#Config-Builder-insulin-change-active).
+Per cambiare il DIA o il picco, aggiungi una nuova insulina con **+**, regolala, salvala e **▶ Attivala**. Vedi [Cambiare l'insulina in uso](#Config-Builder-insulin-change-active).
 ```
 
 ---
 
 (v4changes-remote-control)=
-## AAPSClient remote control needs pairing
+## Il controllo remoto di AAPSClient richiede l'accoppiamento
 
-In **AAPS** v3, **AAPSClient** controlled **AAPS** by writing care-portal treatments to Nightscout, and could not deliver a bolus.
+In **AAPS** v3, **AAPSClient** controllava **AAPS** scrivendo su Nightscout i trattamenti del Careportal, e non poteva erogare un bolo.
 
-In **AAPS** v4, the client and the main phone are **paired** once, and every command is signed. Il telefono principale controlla e conferma ogni comando, e ora un client può anche erogare un bolo.
+In **AAPS** v4 il client e il telefono principale vengono **accoppiati** una sola volta, e ogni comando è firmato. Il telefono principale controlla e conferma ogni comando, e ora un client può anche erogare un bolo.
 
-- Each client has a **[role](#client-master-control-roles)** that limits what it may do.
-- While client control is on, the main phone is in **[hardened mode](#client-master-control-hardened-mode)**: treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied.
-- Each client gets a **[Nightscout token of its own](#client-master-control-own-token)** with only the rights it needs.
+- Ogni client ha un **[ruolo](#client-master-control-roles)** che limita ciò che può fare.
+- Quando il controllo del client è attivo, il telefono principale è in **[modalità protetta](#client-master-control-hardened-mode)**: i trattamenti e le modifiche inseriti direttamente su Nightscout (il sito web, altre app) non vengono più applicati.
+- Ogni client riceve un **[token Nightscout tutto suo](#client-master-control-own-token)**, con solo i permessi che gli servono.
 
 ```{admonition} What you need to do
 :class: important
-Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). With an admin token on the main phone, the main phone shows a QR code that sets up and pairs the client in one scan. If you used to enter treatments on the Nightscout website, enter them on a paired client instead.
+Accoppia ogni **AAPSClient** con il telefono principale: vedi [Controllo Master ↔ Client](#client-master-control). Se sul telefono principale c'è un token admin, il telefono principale mostra un codice QR che configura e accoppia il client con una sola scansione. Se prima inserivi i trattamenti sul sito di Nightscout, inseriscili invece su un client accoppiato.
 ```
 
 ---
 
-## Duplicate BG data now switches the loop to Low Glucose Suspend
+## I dati glicemici duplicati ora portano il loop in Sospensione a glicemia bassa (LGS)
 
-When **AAPS** receives the same BG reading twice (a red warning badge on the BG source shortcut in the bottom bar), it cannot calculate your trend reliably, so it stops giving correction insulin.
+Quando **AAPS** riceve due volte la stessa glicemia (un badge rosso di avviso sulla scorciatoia della Sorgente Glicemia nella barra in basso), non riesce a calcolare l'andamento in modo affidabile, quindi smette di dare insulina di correzione.
 
-In **AAPS** v3 this happened quietly in the background: your loop still showed as **Closed Loop**, even though it could no longer correct.
+In **AAPS** v3 questo succedeva in silenzio, in background: il tuo loop risultava ancora **Loop chiuso**, anche se non poteva più correggere.
 
-In **AAPS** v4 il cambiamento è visibile. A closed loop is switched to **Low Glucose Suspend** mode, and the loop dialog tells you why: *"LGS mode due to doubled values in BG source"*. **AAPS** can still reduce or suspend your basal to protect you against lows.
+In **AAPS** v4 il cambiamento è visibile. Un loop chiuso passa in modalità **Sospensione a glicemia bassa (LGS)**, e la finestra del loop ti dice perché: *"LGS mode due to doubled values in BG source"*. **AAPS** può comunque ridurre o sospendere la basale per proteggerti dalle ipoglicemie.
 
 ```{admonition} What you need to do
 :class: important
-Find and remove the duplicate readings — see [BG warning sign](#aaps-screens-bg-warning-sign).
+Trova e rimuovi le letture duplicate: vedi [Segnale di avviso glicemia](#aaps-screens-bg-warning-sign).
 
-Once they are gone, **AAPS** stays in **Low Glucose Suspend**. It does not go back to **Closed Loop** on its own: press and hold the loop icon and select **Closed Loop** again.
+Quando non ci sono più, **AAPS** resta in **Sospensione a glicemia bassa (LGS)**. Non torna da solo a **Loop chiuso**: tieni premuta l'icona del loop e seleziona di nuovo **Loop chiuso**.
 ```
 
 ---
 
 (v4changes-tidepool)=
-## Tidepool: data now shows under the device name AAPS
+## Tidepool: i dati ora compaiono con il nome del dispositivo AAPS
 
-In **AAPS** v3, the data uploaded to [Tidepool](../SettingUpAaps/Tidepool.md) was shown in Tidepool under another device name.
+In **AAPS** v3 i dati caricati su [Tidepool](../SettingUpAaps/Tidepool.md) comparivano in Tidepool con un altro nome di dispositivo.
 
-In **AAPS** v4, the data is shown under the device name **AAPS**. Dopo l'aggiornamento, **AAPS** inizia un nuovo set di dati in Tidepool. Your older data stays in Tidepool under the old device name.
+In **AAPS** v4 i dati compaiono con il nome del dispositivo **AAPS**. Dopo l'aggiornamento, **AAPS** inizia un nuovo set di dati in Tidepool. I tuoi dati più vecchi restano in Tidepool con il vecchio nome del dispositivo.
 
 ```{admonition} What you need to do
 :class: important
-Usually nothing: new data simply appears under **AAPS**.
+Di solito non devi fare nulla: i nuovi dati compaiono semplicemente sotto **AAPS**.
 
-Do **not** run "**Full synchronization**" while the old data is still in Tidepool: the same data would then be there twice. If you want all your data under the new name, use the "**Purge all data**" button on the [Tidepool screen](#tidepool-menu) first (it also deletes the old data uploaded by **AAPS**), then run "**Full synchronization**". Only the data still stored in **AAPS** on your phone can be uploaded again.
+**Non** eseguire la "**Sincronizzazione completa**" finché i vecchi dati sono ancora in Tidepool: gli stessi dati sarebbero presenti due volte. Se vuoi tutti i tuoi dati con il nuovo nome, usa prima il pulsante "**Elimina tutti i dati**" nella [schermata Tidepool](#tidepool-menu) (elimina anche i vecchi dati caricati da **AAPS**), poi esegui la "**Sincronizzazione completa**". Si possono ricaricare solo i dati ancora salvati in **AAPS** sul tuo telefono.
 ```
 
 ---

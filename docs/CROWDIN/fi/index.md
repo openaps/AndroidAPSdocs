@@ -1,108 +1,108 @@
-# Welcome to the AAPS documentation
+# Tervetuloa AAPS-dokumentaatioon
 
-![image](./images/basic-outline-of-AAPS.png)
+![kuva](./images/basic-outline-of-AAPS.png)
 
 ```{admonition} Latest Release
 :class: note
 
-31 October 2026: Version 4.0.0 is out. Check the [Release Notes](#latestrelease) to see what's new and follow the instructions in the [update manual](./Maintenance/UpdateToNewVersion.md) to update.
+31. lokakuuta 2026: Versio 4.0.0 on julkaistu. Katso [julkaisutiedoista](#latestrelease), mitä uutta on, ja päivitä noudattamalla [päivitysohjeen](./Maintenance/UpdateToNewVersion.md) ohjeita.
 
 ```
 
-Android APS (**AAPS**) is an open source app for people living with insulin-dependent diabetes. It is an artificial pancreas system (APS) which runs on Android smartphones. **AAPS** uses an OpenAPS software algorithm and aims to do what a real pancreas does: keep blood sugar levels within healthy limits by using automated insulin dosing. To use **AAPS** you need **three** compatible devices: **(1)** an Android phone, **(2)** a continuous glucose monitor (CGM), and **(3)** an FDA/CE approved insulin pump. You can also add **(4)** cloud services to remotely control **AAPS**, share your data, and store it on a reporting server, and **(5)** a smartwatch.
+Android APS (**AAPS**) on avoimen lähdekoodin sovellus ihmisille, joilla on insuliinihoitoinen diabetes. Se on keinohaimajärjestelmä (APS), joka toimii Android-älypuhelimissa. **AAPS** käyttää OpenAPS-ohjelmistoalgoritmia ja pyrkii tekemään sen, mitä oikea haima tekee: pitämään verensokerin terveellisissä rajoissa automatisoidun insuliinin annostelun avulla. **AAPS**:n käyttöön tarvitset **kolme** yhteensopivaa laitetta: **(1)** Android-puhelimen, **(2)** jatkuvan glukoosinseurannan järjestelmän (CGM) ja **(3)** FDA/CE-hyväksytyn insuliinipumpun. Voit myös lisätä **(4)** pilvipalveluja, joilla voit ohjata **AAPS**:ää etänä, jakaa tietojasi ja tallentaa ne raportointipalvelimelle, sekä **(5)** älykellon.
 
-This documentation explains how to set up and use **AAPS**. Voit liikkua **AAPS**-dokumentaatiossa joko vasemman reunan valikon kautta (ja kätevän **Search docs** -hakutoiminnon avulla) tai tämän sivun alareunan [hakemiston](#index-aaps-documentation-index) kautta.
+Tässä dokumentaatiossa kerrotaan, miten **AAPS** otetaan käyttöön ja miten sitä käytetään. Voit liikkua **AAPS**-dokumentaatiossa joko vasemman reunan valikon kautta (ja kätevän **Search docs** -hakutoiminnon avulla) tai tämän sivun alareunan [hakemiston](#index-aaps-documentation-index) kautta.
 
-## Overview of the AAPS documentation ("The docs")
+## AAPS-dokumentaation yleiskatsaus (”dokumentaatio”)
 
-Section **1) Getting Started**, the [Introduction](Getting-Started/Introduction.md) explains the general concept of what an artificial pancreas system (APS) is designed to do. It outlines the background of looping in general, why **AAPS** was developed, compares **AAPS** to other systems, and addresses safety. It gives suggestions about how to talk to your clinical team about **AAPS**, explains why you need to build the **AAPS** app yourself rather than just downloading it, and gives an overview of the typical connectivity of an **AAPS** system. It also addresses accessibility, and who is likely to benefit from **AAPS**.
+Osiossa **1) Aloittaminen** [johdanto](Getting-Started/Introduction.md) selittää yleisesti, mihin keinohaimajärjestelmä (APS) on tarkoitettu. Siinä kerrotaan loopin taustasta yleisesti, miksi **AAPS** kehitettiin, verrataan **AAPS**:ää muihin järjestelmiin ja käsitellään turvallisuutta. Siinä annetaan vinkkejä siihen, miten voit keskustella **AAPS**:stä hoitotiimisi kanssa, selitetään, miksi sinun on rakennettava (build) **AAPS**-sovellus itse sen sijaan, että vain lataisit sen, ja annetaan yleiskuva **AAPS**-järjestelmän tyypillisistä yhteyksistä. Siinä käsitellään myös saavutettavuutta ja sitä, kenelle **AAPS**:stä on todennäköisesti hyötyä.
 
-[Preparing for AAPS](./Getting-Started/PreparingForAaps.md) gives more detail about safety considerations, and the phones, CGMs (Continuous Glucose Monitors) and insulin pumps which are compatible with **AAPS**. It gives an overview of the process you will go through, and provides an approximate timeline for gaining full functionality of **AAPS**. This section gets you technically prepared to assemble your **AAPS** setup as quickly and efficiently as possible. The subsection [Compatible CGMs](./Getting-Started/CompatiblesCgms.md) explains how to optimize your CGM setup and which smoothing options are best.
+[Valmistautuminen AAPS:n käyttöön](./Getting-Started/PreparingForAaps.md) kertoo tarkemmin turvallisuusnäkökohdista sekä puhelimista, CGM-järjestelmistä (jatkuva glukoosinseuranta) ja insuliinipumpuista, jotka ovat yhteensopivia **AAPS**:n kanssa. Siinä annetaan yleiskuva prosessista, jonka käyt läpi, ja arvioidaan, kuinka kauan kestää, ennen kuin voit käyttää kaikkia **AAPS**:n toimintoja. Tämän osion avulla valmistaudut teknisesti kokoamaan **AAPS**-järjestelmäsi mahdollisimman nopeasti ja tehokkaasti. Alaosio [Yhteensopivat CGM-järjestelmät](./Getting-Started/CompatiblesCgms.md) kertoo, miten optimoit CGM-asetuksesi ja mitkä tasoitusvaihtoehdot ovat parhaita.
 
-Now that you have a solid understanding of the process, you can start assembling your **AAPS** loop.
+Kun ymmärrät prosessin hyvin, voit alkaa koota **AAPS**-loopiasi.
 
-Section **2) Build the app** explains why you need to build the **AAPS** app yourself rather than just downloading it, and takes you step-by-step through [building it](./SettingUpAaps/BuildingAaps.md) (using a browser, Android Studio, or the command line) and then transferring and installing it on your phone. It starts with an optional step, setting up a [dedicated Google account](./UsefulLinks/DedicatedGoogleAccountForAaps.md) to hold your builds and backups. It also explains [Android developer verification](#android-developer-verification), a change Google is rolling out from September 2026 that affects how self-built apps are installed.
+Osiossa **2) Sovelluksen rakentaminen** selitetään, miksi sinun on rakennettava (build) **AAPS**-sovellus itse sen sijaan, että vain lataisit sen, ja opastetaan vaihe vaiheelta [sen rakentaminen](./SettingUpAaps/BuildingAaps.md) (selaimella, Android Studiolla tai komentorivillä) sekä sen siirtäminen ja asentaminen puhelimeesi. Se alkaa valinnaisella vaiheella: [erillisen Google-tilin](./UsefulLinks/DedicatedGoogleAccountForAaps.md) luomisella build-versioitasi ja varmuuskopioitasi varten. Siinä selitetään myös [Androidin kehittäjävahvistus (developer verification)](#android-developer-verification), muutos, jota Google ottaa käyttöön syyskuusta 2026 alkaen ja joka vaikuttaa itse rakennettujen sovellusten asentamiseen.
 
-Section **3) Setting up the reporting server** covers choosing and [setting up your reporting server](./SettingUpAaps/SettingUpTheReportingServer.md) (Nightscout or Tidepool) so you can review and share your data.
+Osio **3) Raportointipalvelimen käyttöönotto** käsittelee [raportointipalvelimen](./SettingUpAaps/SettingUpTheReportingServer.md) (Nightscout tai Tidepool) valintaa ja käyttöönottoa, jotta voit tarkastella ja jakaa tietojasi.
 
-Osio **4) [AAPS:n määrittäminen](./SettingUpAaps/SetupWizard.md)** käsittelee **AAPS**-sovelluksen käyttöönottoa ohjatun käyttöönoton avulla, sen yhdistämistä CGM-sovellukseesi ja joko oikeaan tai virtuaaliseen insuliinipumppuun sekä **AAPS**:n yhdistämistä raportointipalvelimeesi. You are then introduced to everything **AAPS** can do, through a safe, carefully paced, step-by-step process. Näin varmistetaan, että sinä (tai lapsesi) tunnet hyvin kaikki eri tasot ja valikkoasetukset ja osaat käyttää niitä varmasti, ennen kuin siirryt seuraavaan vaiheeseen, jota kutsutaan yleisesti seuraavaksi ”tehtäväksi”. You keep progressing this way until you have enough experience to begin using the more advanced options in the app. Nämä tehtävät on suunniteltu niin, että ne avaavat vähitellen lisää **AAPS**:n mahdollisuuksia ja siirtävät sinut Open Loopista Closed Loopiin.
+Osio **4) [AAPS:n määrittäminen](./SettingUpAaps/SetupWizard.md)** käsittelee **AAPS**-sovelluksen käyttöönottoa ohjatun käyttöönoton avulla, sen yhdistämistä CGM-sovellukseesi ja joko oikeaan tai virtuaaliseen insuliinipumppuun sekä **AAPS**:n yhdistämistä raportointipalvelimeesi. Sen jälkeen tutustut kaikkeen, mitä **AAPS** osaa, turvallisen ja huolellisesti tahditetun prosessin kautta vaihe vaiheelta. Näin varmistetaan, että sinä (tai lapsesi) tunnet hyvin kaikki eri tasot ja valikkoasetukset ja osaat käyttää niitä varmasti, ennen kuin siirryt seuraavaan vaiheeseen, jota kutsutaan yleisesti seuraavaksi ”tehtäväksi”. Etenet näin, kunnes sinulla on tarpeeksi kokemusta sovelluksen edistyneempien vaihtoehtojen käyttöön. Nämä tehtävät on suunniteltu niin, että ne avaavat vähitellen lisää **AAPS**:n mahdollisuuksia ja siirtävät sinut Open Loopista Closed Loopiin.
 
-Section **5) [Daily life with AAPS](./DailyLifeWithAaps/AapsScreens.md)** covers key **AAPS** features, to help you use (and customize) **AAPS**. This includes understanding the screens, carbs-on-board, sensitivity, DynamicISF, profile switching, temp targets, extended carbs (or eCarbs), automations, and [reviewing your data](./Maintenance/Reviewing.md) in the history browser and statistics. It also covers frequent topics like how to manage different types of meals, how to deal with cannula and sensor changes, smartphone updates, daylight saving changes, [traveling with AAPS](DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md), and sports. Common questions and answers are located within the troubleshooting section.
+Osio **5) [Arki AAPS:n kanssa](./DailyLifeWithAaps/AapsScreens.md)** käsittelee **AAPS**:n tärkeimpiä ominaisuuksia, jotta osaat käyttää (ja mukauttaa) **AAPS**:ää. Tähän kuuluu näkymien ymmärtäminen, aktiiviset hiilihydraatit (COB), herkkyys, DynamicISF, profiilin vaihto, tilapäiset tavoitteet, jatketut hiilihydraatit (eCarbs), automaatiot sekä [tietojesi tarkastelu](./Maintenance/Reviewing.md) historiaselaimessa ja tilastoissa. Siinä käsitellään myös usein esiin tulevia aiheita, kuten erilaisten aterioiden hallintaa, kanyylin ja sensorin vaihtoja, älypuhelimen päivityksiä, kesäajan muutoksia, [matkustamista AAPS:n kanssa](DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) ja urheilua. Yleiset kysymykset ja vastaukset löytyvät vianmääritysosiosta.
 
-Section **6) [Remote AAPS features](./RemoteFeatures/RemoteControl.md)** highlights a real strength of **AAPS**. There are a wide range of possibilities for remotely sending commands to, or simply following the data from **AAPS**. This is equally useful for carers who want to use **AAPS** for minors, and for adults with diabetes who either want to monitor their sugars (and other metrics) more conveniently than just on their phone (on a watch, in the car _etc._), or wish to have significant others to also monitor the data. This section also provides guidance for using Android Auto so you can view glucose levels in the car.
+Osio **6) [AAPS:n etäominaisuudet](./RemoteFeatures/RemoteControl.md)** tuo esiin yhden **AAPS**:n todellisista vahvuuksista. **AAPS**:lle voi lähettää komentoja etänä tai sen tietoja voi pelkästään seurata monella eri tavalla. Tästä on yhtä lailla hyötyä huoltajille, jotka haluavat käyttää **AAPS**:ää alaikäisten hoidossa, ja aikuisille diabeetikoille, jotka haluavat seurata verensokeriaan (ja muita arvoja) kätevämmin kuin pelkästään puhelimesta (kellosta, autossa _jne._) tai haluavat, että myös läheiset voivat seurata tietoja. Tässä osiossa neuvotaan myös Android Auton käytössä, jotta näet glukoosiarvot autossa.
 
-Section **7) [Wear OS smartwatches](./WearOS/BuildingAapsWearOS.md)** gives information and procedures to use an Android **Wear OS** smartwatch with the dedicated **AAPS** watchfaces or custom watchfaces, either as a remote control of your phone or just a display indicator.
-
-
-Section **8) [Maintenance of AAPS](./Maintenance/ExportImportSettings.md)** covers how to export and back up your settings (which is very important in case you lose/break your phone), gives the latest version notes, details how to update **AAPS** and explains what happens when a version reaches its end of life. You can expect that there will be one new version and 2-3 required updates per year. You are required to do these updates as with all software, as any minor bugs are ironed out, and improvements to **AAPS** are made. There is a dedicated "updating" troubleshooting section with the common queries.
-
-Section **9) [Help & Troubleshooting](GettingHelp/WhereCanIGetHelp.md)** should help direct you to the best places to go to find general help with **AAPS**. It is the single place to go when something is not working: the [Troubleshooting](GettingHelp/GeneralTroubleshooting.md) hub collects, by topic, the solutions to the most common problems, and the [FAQ](UsefulLinks/FAQ.md) answers frequent questions. This is very important so that you can get in touch with others as quickly as possible, clarify questions and solve the usual pitfalls. A lot of people are already using **AAPS** successfully, but everyone has a question at some point that they couldn't solve on their own. Due to the large number of users, the response times to questions are usually very quick, typically only a few hours. Don’t worry about asking for help, there is no such thing as a dumb question! We encourage users of any/all levels of experience to ask as many questions as they feel is necessary to help get them up and running safely. This section includes general troubleshooting for **AAPS** and **AAPSClient** (a companion following app) as well as explaining how to send your **AAPS** data (logfiles) to the developers for investigation, if you think a technical issue with **AAPS** needs looking at.
-
-Section **10)** covers **[Advanced AAPS options](./AdvancedOptions/FullClosedLoop.md)** such as how to progress from using **AAPS** for hybrid-closed looping (bolusing for meals _etc._) to full closed looping (no bolusing), how to [tune your profile](./GettingHelp/ProfileTuning.md) and use Autotune, and details development and engineering modes. Most users get on just fine with the main or "Master" **AAPS** version without looking into these options, this section is for users who already have good control and are looking to further improve their setup.
-
-In section **11) [How to support AAPS](SupportingAaps/HowCanIHelp.md)** we provide information so that you can support this project. You can donate money, equipment or expertise. You can suggest/make changes to the documentation yourself, help with [translation of the documentation](SupportingAaps/Translations.md) and provide your data through the Open Humans project.
-
-Section **12) Resources**, contains archived or additional documentation, including a subsection for [clinicians](UsefulLinks/ClinicianGuideToAaps.md) who have expressed interest in open source artificial pancreas technology such as **AAPS**, or for patients who want to share such information with their clinicians, this topic is also addressed in the introduction. More diabetes and looping references and resources are also contained in this section. It includes the [Glossary](./UsefulLinks/Glossary.md), a list of the acronyms (or short-term names) used throughout **AAPS**. This is where to go to find out what the terms ISF or TT, stand for, for example.
+Osio **7) [Wear OS -älykellot](./WearOS/BuildingAapsWearOS.md)** antaa tietoa ja ohjeita Android **Wear OS** -älykellon käyttöön **AAPS**:n omien tai mukautettujen kellotaulujen kanssa, joko puhelimesi kaukosäätimenä tai pelkkänä näyttönä.
 
 
- ### Interested in getting started with **AAPS**? Read more about **AAPS** in the [Introduction](Getting-Started/Introduction.md).
+Osio **8) [AAPS:n ylläpito](./Maintenance/ExportImportSettings.md)** käsittelee asetusten vientiä ja varmuuskopiointia (mikä on hyvin tärkeää, jos puhelimesi katoaa tai rikkoutuu), kertoo uusimman version tiedot, kuvaa yksityiskohtaisesti **AAPS**:n päivittämisen ja selittää, mitä tapahtuu, kun version tuki päättyy. Voit odottaa, että vuodessa julkaistaan yksi uusi versio ja 2–3 pakollista päivitystä. Nämä päivitykset on tehtävä, kuten kaikissa ohjelmistoissa, koska niissä korjataan pieniä virheitä ja parannetaan **AAPS**:ää. Päivittämiselle on oma vianmääritysosio, jossa käsitellään yleisiä kysymyksiä.
+
+Osion **9) [Apu ja vianmääritys](GettingHelp/WhereCanIGetHelp.md)** pitäisi ohjata sinut parhaisiin paikkoihin, joista saat yleistä apua **AAPS**:n kanssa. Se on ainoa paikka, johon mennä, kun jokin ei toimi: [vianmäärityksen](GettingHelp/GeneralTroubleshooting.md) keskussivu kokoaa aiheittain ratkaisut yleisimpiin ongelmiin, ja [UKK](UsefulLinks/FAQ.md) vastaa usein kysyttyihin kysymyksiin. Tämä on hyvin tärkeää, jotta saat mahdollisimman nopeasti yhteyden muihin, saat vastauksia kysymyksiisi ja vältät tavalliset sudenkuopat. Monet käyttävät jo **AAPS**:ää onnistuneesti, mutta jokaisella tulee jossain vaiheessa kysymys, jota hän ei pysty ratkaisemaan yksin. Koska käyttäjiä on paljon, kysymyksiin vastataan yleensä hyvin nopeasti, tyypillisesti muutamassa tunnissa. Älä epäröi pyytää apua, tyhmiä kysymyksiä ei ole! Kannustamme kaikkia käyttäjiä kokemustasosta riippumatta kysymään niin paljon kuin tarvitsee, jotta he pääsevät alkuun turvallisesti. Tämä osio sisältää yleistä vianmääritystä **AAPS**:lle ja **AAPSClient**-sovellukselle (seurantaan tarkoitettu oheissovellus) sekä ohjeet siihen, miten lähetät **AAPS**-tietosi (lokitiedostot) kehittäjille tutkittavaksi, jos epäilet **AAPS**:ssä teknistä ongelmaa.
+
+Osio **10)** käsittelee **[AAPS:n lisäasetuksia](./AdvancedOptions/FullClosedLoop.md)**, kuten sitä, miten siirryt **AAPS**:n hybrid closed loop -käytöstä (boluksia aterioille _jne._) full closed loop -käyttöön (ei boluksia), miten [hienosäädät profiiliasi](./GettingHelp/ProfileTuning.md) ja käytät Autotunea, ja kuvaa kehitys- ja engineering-tilat. Useimmat käyttäjät pärjäävät hyvin pää- eli ”Master”-versiolla **AAPS**:stä tutustumatta näihin vaihtoehtoihin. Tämä osio on käyttäjille, joiden hoitotasapaino on jo hyvä ja jotka haluavat parantaa järjestelmäänsä edelleen.
+
+Osiossa **11) [Miten tukea AAPS:ää](SupportingAaps/HowCanIHelp.md)** kerromme, miten voit tukea tätä projektia. Voit lahjoittaa rahaa, laitteita tai asiantuntemusta. Voit ehdottaa tai tehdä muutoksia dokumentaatioon itse, auttaa [dokumentaation kääntämisessä](SupportingAaps/Translations.md) ja luovuttaa tietojasi Open Humans -projektiin.
+
+Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokumentaatiota, mukaan lukien alaosion [terveydenhuollon ammattilaisille](UsefulLinks/ClinicianGuideToAaps.md), jotka ovat kiinnostuneita avoimen lähdekoodin keinohaimateknologiasta, kuten **AAPS**:stä, tai potilaille, jotka haluavat jakaa tällaista tietoa hoitotiiminsä kanssa. Tätä aihetta käsitellään myös johdannossa. Tässä osiossa on myös lisää diabetekseen ja looppiin liittyviä lähteitä ja materiaaleja. Siihen kuuluu [sanasto](./UsefulLinks/Glossary.md), luettelo **AAPS**:ssä käytetyistä lyhenteistä (tai lyhyistä nimistä). Täältä löydät esimerkiksi sen, mitä lyhenteet ISF tai TT tarkoittavat.
+
+
+ ### Haluatko aloittaa **AAPS**:n käytön? Lue lisää **AAPS**:stä [johdannosta](Getting-Started/Introduction.md).
 
 ```{admonition} SAFETY NOTICE
 :class: danger
-The safety of **AAPS** relies on the safety features of your hardware (phone, pump, CGM). Only use a fully functioning FDA/CE approved insulin pump and CGM. Do not use broken, modified or self-built insulin pumps or CGM receivers. Käytä vain alkuperäisiä kulutustarvikkeita (asettimia, kanyyleja ja insuliinisäiliöitä), jotka valmistaja on hyväksynyt käytettäväksi pumppusi ja CGM:si kanssa. Using untested or modified supplies can cause inaccuracy and insulin dosing errors, resulting in significant risk to the user. 
+**AAPS**:n turvallisuus perustuu laitteistosi (puhelin, pumppu, CGM) turvaominaisuuksiin. Käytä vain täysin toimivaa, FDA/CE-hyväksyttyä insuliinipumppua ja CGM-järjestelmää. Älä käytä rikkinäisiä, muokattuja tai itse tehtyjä insuliinipumppuja tai CGM-vastaanottimia. Käytä vain alkuperäisiä kulutustarvikkeita (asettimia, kanyyleja ja insuliinisäiliöitä), jotka valmistaja on hyväksynyt käytettäväksi pumppusi ja CGM:si kanssa. Testaamattomat tai muokatut tarvikkeet voivat aiheuttaa epätarkkuutta ja virheitä insuliinin annostelussa, mikä on käyttäjälle merkittävä riski. 
 
-Do not use **AAPS** if you take SGLT-2 inhibitors (gliflozins), as they lower blood sugar levels. You increase the risk of diabetic ketoacidosis (DKA) due to reduced insulin delivery and hypoglycemia due to lowered blood sugar levels. 
+Älä käytä **AAPS**:ää, jos käytät SGLT2:n estäjiä (gliflotsiineja), koska ne laskevat verensokeria. Lisäät diabeettisen ketoasidoosin (DKA) riskiä, koska insuliinia annostellaan vähemmän, ja hypoglykemian riskiä, koska verensokeri laskee. 
 ```
 
 ```{admonition} Disclaimer
 :class: note
 
-- All information and code described here is for informational and educational purposes only. Use [Nightscout](https://nightscout.github.io/) and **AAPS** at your own risk, and do not use the information or code to make medical decisions. Nightscout currently makes no attempt at HIPAA privacy compliance. 
-- Use of code from github.com is without warranty or formal support of any kind. Please review this repository's LICENSE for details.
-- All product and company names, trademarks, servicemarks, registered trademarks, and registered servicemarks are the property of their respective holders. Their use is for information purposes and does not imply any affiliation with or endorsement by them.
+- Kaikki tässä kuvatut tiedot ja koodi ovat vain tiedotus- ja opetustarkoituksiin. Käytä [Nightscoutia](https://nightscout.github.io/) ja **AAPS**:ää omalla vastuullasi, äläkä käytä tietoja tai koodia lääketieteellisten päätösten tekemiseen. Nightscout ei tällä hetkellä pyri noudattamaan HIPAA-tietosuojavaatimuksia. 
+- Sivuston github.com koodia käytetään ilman minkäänlaista takuuta tai virallista tukea. Katso lisätiedot tämän repositorion LICENSE-tiedostosta.
+- Kaikki tuote- ja yritysnimet, tavaramerkit, palvelumerkit, rekisteröidyt tavaramerkit ja rekisteröidyt palvelumerkit ovat omistajiensa omaisuutta. Niiden käyttö on vain tiedottavaa, eikä se tarkoita minkäänlaista yhteyttä niihin tai niiden hyväksyntää.
 
-**AAPS** has no association with, and is not endorsed by: [SOOIL](http://www.sooil.com/eng/), [Dexcom](https://www.dexcom.com/), [Accu-Chek, Roche Diabetes Care](https://www.accu-chek.com/), [Insulet](https://www.insulet.com/), [Medtronic](https://www.medtronic.com/), [Diaconn](https://www.diaconn.com/en/index.html), [EOFlow](http://www.eoflow.com/), [MicroTech Medical (Equil)](https://www.microtechmd.com/), [Medtrum](https://www.medtrum.com/), [Senseonics (Eversense)](https://www.senseonics.com/), [i-SENS (CareSens)](https://i-sens.com/), [POCTech](https://poctechcorp.com/en/), [Ottai](https://ottai.com/) or [Syai](https://www.syai.com/).
+**AAPS** ei ole yhteydessä seuraaviin, eivätkä ne ole hyväksyneet sitä: [SOOIL](http://www.sooil.com/eng/), [Dexcom](https://www.dexcom.com/), [Accu-Chek, Roche Diabetes Care](https://www.accu-chek.com/), [Insulet](https://www.insulet.com/), [Medtronic](https://www.medtronic.com/), [Diaconn](https://www.diaconn.com/en/index.html), [EOFlow](http://www.eoflow.com/), [MicroTech Medical (Equil)](https://www.microtechmd.com/), [Medtrum](https://www.medtrum.com/), [Senseonics (Eversense)](https://www.senseonics.com/), [i-SENS (CareSens)](https://i-sens.com/), [POCTech](https://poctechcorp.com/en/), [Ottai](https://ottai.com/) tai [Syai](https://www.syai.com/).
 
 ```
 
 (index-aaps-documentation-index)=
 
-## AAPS Documentation Index
+## AAPS-dokumentaation hakemisto
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Tämän dokumentaation käyttö
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Kielen ja version vaihtaminen <./NavigateDoc/ChangeLanguageVersion.md>
+Dokumentaation hakeminen <./NavigateDoc/SearchDoc.md>
+Dokumentaation päivitykset <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
-:caption: 1) Getting started
+:caption: 1) Aloittaminen
 
-Introduction to AAPS <./Getting-Started/Introduction.md>
-Preparing for AAPS <./Getting-Started/PreparingForAaps.md>
-Component Overview <./Getting-Started/ComponentOverview.md>
-- Compatible pumps <./Getting-Started/CompatiblePumps.md>
-- Compatible CGMs <./Getting-Started/CompatiblesCgms.md>
-- Compatible phones  <./Getting-Started/Phones.md>
-- Compatible watches  <./Getting-Started/Watches.md>
+Johdanto AAPS:ään <./Getting-Started/Introduction.md>
+Valmistautuminen AAPS:n käyttöön <./Getting-Started/PreparingForAaps.md>
+Järjestelmän osat <./Getting-Started/ComponentOverview.md>
+- Yhteensopivat pumput <./Getting-Started/CompatiblePumps.md>
+- Yhteensopivat CGM-järjestelmät <./Getting-Started/CompatiblesCgms.md>
+- Yhteensopivat puhelimet <./Getting-Started/Phones.md>
+- Yhteensopivat älykellot <./Getting-Started/Watches.md>
 ```
 
 ```{toctree}
-:caption: 2) Build the app
+:caption: 2) Sovelluksen rakentaminen
 
-Dedicated Google account for AAPS (optional) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-Building AAPS <./SettingUpAaps/BuildingAaps.md>
-- Browser Build <./SettingUpAaps/BrowserBuild.md>
-- Android Studio Build <./SettingUpAaps/ComputerBuild.md>
-- CLI Build <./SettingUpAaps/CLIBuild.md>
-Transferring and Installing AAPS <./SettingUpAaps/TransferringAndInstallingAaps.md>
+Erillinen Google-tili AAPS:lle (valinnainen) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
+AAPS:n rakentaminen <./SettingUpAaps/BuildingAaps.md>
+- Selainrakennus <./SettingUpAaps/BrowserBuild.md>
+- Rakentaminen Android Studiolla <./SettingUpAaps/ComputerBuild.md>
+- Rakentaminen komentorivillä (CLI) <./SettingUpAaps/CLIBuild.md>
+AAPS:n siirtäminen ja asentaminen <./SettingUpAaps/TransferringAndInstallingAaps.md>
 ```
 ```{toctree}
-:caption: 3) Setting up the reporting server
+:caption: 3) Raportointipalvelimen käyttöönotto
 
-Setting up the reporting server <./SettingUpAaps/SettingUpTheReportingServer.md>
+Raportointipalvelimen käyttöönotto <./SettingUpAaps/SettingUpTheReportingServer.md>
 - Nightscout <./SettingUpAaps/Nightscout.md>
 - Tidepool <./SettingUpAaps/Tidepool.md>
 ```
@@ -143,80 +143,80 @@ Aikavyöhykkeet matkoilla ja kesäaika <./DailyLifeWithAaps/TimezoneTraveling-Da
 ```
 
 ```{toctree}
-:caption: 6) Remote AAPS features
+:caption: 6) AAPS:n etäominaisuudet
 
-Remote monitoring <./RemoteFeatures/RemoteMonitoring.md>
-Following Only <./RemoteFeatures/FollowingOnly.md>
+Etäseuranta <./RemoteFeatures/RemoteMonitoring.md>
+Pelkkä seuranta <./RemoteFeatures/FollowingOnly.md>
 Android Auto <./RemoteFeatures/AndroidAuto.md>
-Remote control <./RemoteFeatures/RemoteControl.md>
-The AAPSClient app <./RemoteFeatures/AapsClient.md>
-Master ↔ Client control <./RemoteFeatures/ClientMasterControl.md>
-SMS Commands <./RemoteFeatures/SMSCommands.md>
+Etäohjaus <./RemoteFeatures/RemoteControl.md>
+AAPSClient-sovellus <./RemoteFeatures/AapsClient.md>
+Master ↔ Client -ohjaus <./RemoteFeatures/ClientMasterControl.md>
+SMS-komennot <./RemoteFeatures/SMSCommands.md>
 
 ```
 ```{toctree}
-:caption: 7) Wear OS Smartwatches
+:caption: 7) Wear OS -älykellot
 
-AAPS for Wear OS <./WearOS/BuildingAapsWearOS.md>
-Use the smartwatch <./WearOS/WearOsSmartwatch.md>
-Remote control <./RemoteFeatures/RemoteControlWearOS.md>
-Custom watchfaces reference <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-Exchange site custom watchfaces <./ExchangeSiteCustomWatchfaces/index.md>
-
-```
-
-```{toctree}
-:caption: 8) Maintenance of AAPS
-
-Export/Import Settings <./Maintenance/ExportImportSettings.md>
-AAPS Release Notes <./Maintenance/ReleaseNotes.md>
-What changed in AAPS v4 <./Maintenance/V4Changes.md>
-Updating to a new version of AAPS <./Maintenance/UpdateToNewVersion.md>
-- Browser Update (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
-- Android Studio Update <./Maintenance/UpdateComputerBuild.md>
-End of life <./Maintenance/EndOfLife.md>
+AAPS Wear OS -kelloille <./WearOS/BuildingAapsWearOS.md>
+Älykellon käyttö <./WearOS/WearOsSmartwatch.md>
+Etäohjaus <./RemoteFeatures/RemoteControlWearOS.md>
+Mukautettujen kellotaulujen viiteopas <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
+Mukautettujen kellotaulujen vaihtosivusto <./ExchangeSiteCustomWatchfaces/index.md>
 
 ```
 
 ```{toctree}
-:caption: 9) Help & Troubleshooting
+:caption: 8) AAPS:n ylläpito
 
-Where can I get help with AAPS <./GettingHelp/WhereCanIGetHelp.md>
-Troubleshooting (start here) <./GettingHelp/GeneralTroubleshooting.md>
-- Bluetooth troubleshooting <./GettingHelp/BluetoothTroubleshooting.md>
-- Troubleshooting NSClient <./GettingHelp/TroubleshootingNsClient.md>
-- Troubleshooting Android Studio <./GettingHelp/TroubleshootingAndroidStudio.md>
-- Browser build troubleshooting <./GettingHelp/BrowserBuildTroubleshooting.md>
-- Reinstalling AAPS (new keystore) <./GettingHelp/ReinstallAaps.md>
-- Accessing logfiles <./GettingHelp/AccessingLogFiles.md>
-FAQ <./UsefulLinks/FAQ.md>
+Asetusten vienti ja tuonti <./Maintenance/ExportImportSettings.md>
+AAPS:n julkaisutiedot <./Maintenance/ReleaseNotes.md>
+Mitä AAPS v4:ssä muuttui <./Maintenance/V4Changes.md>
+AAPS:n päivittäminen uuteen versioon <./Maintenance/UpdateToNewVersion.md>
+- Päivitys selaimessa (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
+- Päivitys Android Studiolla <./Maintenance/UpdateComputerBuild.md>
+Tuen päättyminen (End of life) <./Maintenance/EndOfLife.md>
+
 ```
 
 ```{toctree}
-:caption: 10) Advanced AAPS options
+:caption: 9) Apu ja vianmääritys
+
+Mistä saan apua AAPS:n kanssa <./GettingHelp/WhereCanIGetHelp.md>
+Vianmääritys (aloita tästä) <./GettingHelp/GeneralTroubleshooting.md>
+- Bluetooth-vianmääritys <./GettingHelp/BluetoothTroubleshooting.md>
+- NSClientin vianmääritys <./GettingHelp/TroubleshootingNsClient.md>
+- Android Studion vianmääritys <./GettingHelp/TroubleshootingAndroidStudio.md>
+- Selaimessa rakentamisen vianmääritys <./GettingHelp/BrowserBuildTroubleshooting.md>
+- AAPS:n uudelleenasennus (uusi keystore) <./GettingHelp/ReinstallAaps.md>
+- Lokitiedostojen hakeminen <./GettingHelp/AccessingLogFiles.md>
+UKK <./UsefulLinks/FAQ.md>
+```
+
+```{toctree}
+:caption: 10) AAPS:n lisäasetukset
 
 Full Closed Loop <./AdvancedOptions/FullClosedLoop.md>
-Profile Tuning Guide <./GettingHelp/ProfileTuning.md>
+Profiilin hienosäätöopas <./GettingHelp/ProfileTuning.md>
 Autotune <./AdvancedOptions/Autotune.md>
-Insulin concentration <./AdvancedOptions/InsulinConcentration.md>
-Dev branch <./AdvancedOptions/DevBranch.md>
-Browser build: cherry-pick a commit <./AdvancedOptions/BrowserBuildCherryPick.md>
+Insuliinin pitoisuus <./AdvancedOptions/InsulinConcentration.md>
+Dev-haara <./AdvancedOptions/DevBranch.md>
+Selainrakennus: commitin poiminta (cherry-pick) <./AdvancedOptions/BrowserBuildCherryPick.md>
 
 ```
 ```{toctree}
-:caption: 11) How to support AAPS
+:caption: 11) Miten tukea AAPS:ää
 
-How to help <./SupportingAaps/HowCanIHelp.md>
-Editing the docs <./SupportingAaps/HowToEditTheDocs.md>
-Translating the app and docs <./SupportingAaps/Translations.md>
-State of translations <./SupportingAaps/StateOfTranslations.md>
+Miten voin auttaa <./SupportingAaps/HowCanIHelp.md>
+Dokumentaation muokkaaminen <./SupportingAaps/HowToEditTheDocs.md>
+Sovelluksen ja dokumentaation kääntäminen <./SupportingAaps/Translations.md>
+Käännösten tila <./SupportingAaps/StateOfTranslations.md>
 Open Humans Uploader <./SupportingAaps/OpenHumans.md>
 
 ```
 ```{toctree}
-:caption: 12) Resources
+:caption: 12) Lisämateriaalit
 
-Glossary <./UsefulLinks/Glossary.md>
-General diabetes and looping resources <./UsefulLinks/BackgroundReading.md>
-For Clinicians <./UsefulLinks/ClinicianGuideToAaps.md>
+Sanasto <./UsefulLinks/Glossary.md>
+Yleistä tietoa diabeteksesta ja loopista <./UsefulLinks/BackgroundReading.md>
+Terveydenhuollon ammattilaisille <./UsefulLinks/ClinicianGuideToAaps.md>
 ```

@@ -2,14 +2,14 @@
 
 # גישה לקובצי היומן
 
-* Connect phone to a computer in file transfer mode
-* Locate the log files in the AAPS data directory, in `Android\data\info.nightscout.androidaps\files`.  
-    The naming of the root storage folder may vary a little depending on the phone.
-* The location is `Android\data\info.nightscout.aapsclient\files` for [AAPSClient](#RemoteControl_aapsclient).
-* הערה: מיקום היומנים השתנה ב־**AAPS 3.3**. See the previous versions' documentation if needed.
+* חברו את הטלפון למחשב במצב העברת קבצים
+* אתרו את קובצי היומן בתיקיית הנתונים של AAPS, ב־`Android\data\info.nightscout.androidaps\files`.  
+    שם תיקיית האחסון הראשית עשוי להשתנות מעט בהתאם לטלפון.
+* עבור [AAPSClient](#RemoteControl_aapsclient), המיקום הוא `Android\data\info.nightscout.aapsclient\files`.
+* הערה: מיקום היומנים השתנה ב־**AAPS 3.3**. עיינו בתיעוד הגרסאות הקודמות במידת הצורך.
 
 ![יומנים](../images/aapslog.png)
 
 * היומן הנוכחי הוא קובץ .log שניתן לצפות בו בכמה דרכים, כגון [LogCat](https://developer.android.com/studio/debug/am-logcat.html) בתוך Android Studio, כל אפליקציה לצפייה ביומנים ב־Android, או פשוט כטקסט רגיל. 
-* Previous log files are zipped and stored in folders in date/time order. 
+* קובצי יומן קודמים נדחסים ונשמרים בתיקיות לפי סדר התאריך והשעה. 
 * אם אתם משתפים קובץ יומן ב־[discord](https://discord.gg/4fQUWHZ4Mw) כדי לדון בבאג אפשרי, יש לחלץ מהארכיון ולהעלות את הקובץ שתאריכו קודם להתרחשות השגיאה.

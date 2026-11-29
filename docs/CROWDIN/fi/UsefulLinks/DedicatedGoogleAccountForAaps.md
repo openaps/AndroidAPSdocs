@@ -1,147 +1,147 @@
-# A dedicated Google account for AAPS (optional)
+# Erillinen Google-tili AAPS:lle (valinnainen)
 
-Some **AAPS** users prefer to use their main email account for **AAPS** as well. Alternatively, some **AAPS** users (or their caregivers) set-up a dedicated **AAPS** email account - this is optional, we give an example of how to do it below.
+Jotkut **AAPS**:n käyttäjät käyttävät mieluummin pääsähköpostitiliään myös **AAPS**:lle. Toiset **AAPS**:n käyttäjät (tai heidän omaisensa) luovat erillisen **AAPS**-sähköpostitilin - tämä on valinnaista, ja alla on esimerkki siitä, miten se tehdään.
 
-If you don't want to set up an **AAPS**-dedicated Gmail account, you can just go straight to the next section, [building AAPS](../SettingUpAaps/BuildingAaps.md).
+Jos et halua luoda erillistä **AAPS**-Gmail-tiliä, voit siirtyä suoraan seuraavaan osioon, [AAPS:n rakentaminen](../SettingUpAaps/BuildingAaps.md).
 
 ```{admonition} Advantages of a dedicated Google account for AAPS
 :class: dropdown
 
 - Erillinen Google Drive -tila tarkoittaa, ettei henkilökohtainen Google Drive -tallennustilasi uhkaa täyttyä **Vie asetukset** -tiedostoista.
-- Each version of **AAPS** (and supporting apps like xDrip, BYODA, etc) will be stored in one single place which is independent of your computer hardware. If your PC or phone is stolen/lost/broken you will still have access.
-- By harmonizing the setup, it will make online support simpler across users with similar folder structure.
-- Depending on the setup (see below), you will have a separate identity as an alias to communicate within the community which can protect your privacy. 
-- Children with T1D can preserve their own “everyday” email account as minors while using **AAPS** and associated features which require an adult account.
-- Gmail allows you to register up to 4 accounts under the same phone number.
+- Jokainen **AAPS**-versio (ja tukisovellukset, kuten xDrip, BYODA jne.) tallennetaan yhteen paikkaan, joka ei riipu tietokoneesi laitteistosta. Jos tietokoneesi tai puhelimesi varastetaan, katoaa tai hajoaa, pääset silti tietoihin käsiksi.
+- Kun asetukset ovat yhtenäiset, verkossa annettava tuki on helpompaa käyttäjien kesken, joilla on samanlainen kansiorakenne.
+- Asetuksista riippuen (katso alla) sinulla on erillinen identiteetti aliaksena, jolla voit viestiä yhteisössä ja suojata yksityisyyttäsi. 
+- Tyypin 1 diabetesta sairastavat lapset voivat alaikäisinä säilyttää oman ”arkisen” sähköpostitilinsä ja käyttää silti **AAPS**:ää ja siihen liittyviä ominaisuuksia, jotka vaativat aikuisen tilin.
+- Gmailissa voit rekisteröidä enintään 4 tiliä samalla puhelinnumerolla.
 ```
 
-## How to set up a dedicated Google account for AAPS
+## Erillisen Google-tilin luominen AAPS:lle
 
-(⌛About 10 minutes)
+(⌛Noin 10 minuuttia)
 
 ![](../images/Building-the-App/building_0001.png)
 
-Requirements:
+Vaatimukset:
 
-* You have a Windows’ PC (Windows 10 or newer) and an Android phone (Android 12 or newer) which will host the **AAPS** app. These both have all the latest security updates, internet access and admin privileges, since some steps require downloading and installing programs.
-* The Android phone is already set-up with your personal ”everyday” email address, such as a Gmail account.
+* Sinulla on Windows-tietokone (Windows 10 tai uudempi) ja Android-puhelin (Android 12 tai uudempi), johon **AAPS**-sovellus asennetaan. Molemmissa on oltava uusimmat tietoturvapäivitykset, internetyhteys ja järjestelmänvalvojan oikeudet, koska joissakin vaiheissa ladataan ja asennetaan ohjelmia.
+* Android-puhelimessa on jo käytössä henkilökohtainen ”arkinen” sähköpostiosoitteesi, esimerkiksi Gmail-tili.
 
 ```{admonition} Things to consider when setting up your new account
 :class: dropdown
-- You could use a name different to your own, which has relevance to the account (like t1dsuperstar) for privacy reasons. You can then use it in **AAPS** public forums while keeping your own identity private. Since Google requires a recovery email and phone number, it is still traceable.
-- The new **AAPS** account will use the same phone number for verification as your “_everyday_” one. It will use the “everyday” email address for verification;
-- We will setup email forwarding such that any email sent to the new dedicated AAPS account will be forwarded to the primary one (so there is no need to check two different mailboxes);
-- Use separate passwords for your _everyday_ Gmail account and the AAPS-dedicated Gmail account
-- If you use google “2-step verification” (aka multifactor) authentication for one Gmail account, you might as well do it for both Gmail accounts.
-- If you plan to use Google “Passkeys”, make sure you register multiple devices. This is so you don’t lock yourself out. Only do it on devices that nobody else can access (_i.e._ not on a PC with a shared account that other people can unlock).
+- Yksityisyyden vuoksi voit käyttää muuta kuin omaa nimeäsi, kunhan se liittyy tiliin (esimerkiksi t1dsuperstar). Voit sitten käyttää sitä **AAPS**:n julkisilla keskustelupalstoilla ja pitää oman henkilöllisyytesi yksityisenä. Koska Google vaatii palautussähköpostin ja puhelinnumeron, tili on silti jäljitettävissä.
+- Uusi **AAPS**-tili käyttää vahvistukseen samaa puhelinnumeroa kuin ”_arkinen_” tilisi. Se käyttää vahvistukseen ”arkista” sähköpostiosoitettasi;
+- Määritämme sähköpostin edelleenlähetyksen niin, että kaikki uudelle erilliselle AAPS-tilille lähetetyt viestit välitetään päätilille (joten sinun ei tarvitse tarkistaa kahta eri postilaatikkoa);
+- Käytä eri salasanoja _arkiselle_ Gmail-tilillesi ja AAPS:lle erilliselle Gmail-tilille
+- Jos käytät Googlen ”2-step verification” (kaksivaiheinen vahvistus, monivaiheinen todennus) -todennusta yhdellä Gmail-tilillä, kannattaa käyttää sitä molemmilla Gmail-tileillä.
+- Jos aiot käyttää Googlen ”Passkeys”-toimintoa, rekisteröi useita laitteita. Näin et lukitse itseäsi ulos. Tee se vain laitteilla, joihin kukaan muu ei pääse (_eli_ ei tietokoneella, jossa on jaettu tili, jonka muut voivat avata).
 ```
 
 
 ```{admonition} Video Walkthrough!
 :class: note
-Click [here](<https://drive.google.com/file/d/1dMZTIolO-kd2eB0soP7boEVtHeCDEQBF/view?usp=drive_link>) for a video walkthrough of how to set up a dedicated Google account.
+Katso [täältä](<https://drive.google.com/file/d/1dMZTIolO-kd2eB0soP7boEVtHeCDEQBF/view?usp=drive_link>) video siitä, miten erillinen Google-tili luodaan.
 ```
 
- These are the steps outlined in the video:
+ Videossa näytetyt vaiheet ovat:
 
-In this example: 
-- Your existing “_Everyday_” Google account is <donald.muck42@gmail.com>; ![](../images/Building-the-App/building_0002.png)
-- Your new “_AAPS_” Gmail account will be: <donald.muck42.aaps@gmail.com>; ![](../images/Building-the-App/building_0003.png)
+Tässä esimerkissä: 
+- Nykyinen ”_arkinen_” Google-tilisi on <donald.muck42@gmail.com>; ![](../images/Building-the-App/building_0002.png)
+- Uusi ”_AAPS_”-Gmail-tilisi on: <donald.muck42.aaps@gmail.com>; ![](../images/Building-the-App/building_0003.png)
 
 
-### Go to <https://myaccount.google.com> 
+### Siirry osoitteeseen <https://myaccount.google.com> 
 
- If you are already logged into Google, this will direct you to your “Everyday” **My Account** page. (1) Click on the top right of the page on your profile picture (in this case, a simple ![](../images/Building-the-App/building_0002.png)) (2) select “_add another account_”.
+ Jos olet jo kirjautunut Googleen, sinut ohjataan ”arkisen” tilisi **My Account** -sivulle. (1) Napsauta sivun oikeassa yläkulmassa profiilikuvaasi (tässä tapauksessa yksinkertainen ![](../images/Building-the-App/building_0002.png)) (2) valitse ”_add another account_”.
 
 ![](../images/Building-the-App/building_0005.png)
 
 
-### Enter your NEW dedicated account details: 
+### Syötä UUDEN erillisen tilisi tiedot: 
 
-- Enter the new account: 
-- Create Account
-- for my personal use. 
+- Syötä uuden tilin tiedot: 
+- Create Account (Luo tili)
+- for my personal use (omaan käyttööni). 
 
 
-### Enter your persona:
- - Enter firstname
- - lastname
- - birthdate (needs to be an Adult age)
+### Syötä henkilötietosi:
+ - Syötä etunimi
+ - sukunimi
+ - syntymäaika (sinun on oltava täysi-ikäinen)
 
-### Choose your NEW email address & password
+### Valitse UUSI sähköpostiosoite ja salasana
 
-This example appends “.AAPS” to Donald Muck’s existing one…\
-Set a password
+Tässä esimerkissä Donald Muckin nykyiseen nimeen lisätään ”.AAPS”…\
+Aseta salasana
 
-### Enter a phone number which can receive the SMS verification
+### Syötä puhelinnumero, johon voi vastaanottaa vahvistus-SMS:n
 
-Gmail will now send you a unique code to enter for validation.
+Gmail lähettää nyt yksilöllisen koodin, joka syötetään vahvistusta varten.
 
-### Enter the recovery email address
+### Syötä palautussähköpostiosoite
 
-In this case it will be your existing “_everyday_” email…
+Tässä tapauksessa se lähetetään nykyiseen ”_arkiseen_” sähköpostiisi…
 
-### Finish setting up the account
+### Viimeistele tilin luominen
 
-Gmail will display the account name. It will ask you to accept Gmail’s terms and conditions & confirm your personalization settings.
+Gmail näyttää tilin nimen. Sinua pyydetään hyväksymään Gmailin käyttöehdot ja vahvistamaan personointiasetuksesi.
 
-### Customize the new profile display
+### Mukauta uuden profiilin näkymä
 
-At this point you should be on Gmail’s MyAccount page showing your new **AAPS**-dedicated email account. The profile picture will be set by default to the first letter of your name. Change it to something unique to avoid confusion… in this example, Donald.Muck.AAPS has replaced ![](../images/Building-the-App/building_0002.png) with ![](../images/Building-the-App/building_0003.png).
+Nyt sinun pitäisi olla Gmailin MyAccount-sivulla, jossa näkyy uusi **AAPS**:lle erillinen sähköpostitilisi. Profiilikuvaksi asetetaan oletuksena nimesi ensimmäinen kirjain. Vaihda se joksikin yksilölliseksi sekaannusten välttämiseksi… tässä esimerkissä Donald.Muck.AAPS on korvannut kuvan ![](../images/Building-the-App/building_0002.png) kuvalla ![](../images/Building-the-App/building_0003.png).
 
 ![](../images/Building-the-App/building_0007.png)\
 ![](../images/Building-the-App/building_0008.png)
 
-### Open the Gmail website on both windows to configure the new account
+### Avaa Gmail-sivusto molempiin ikkunoihin uuden tilin määrittämistä varten
 
-So that you don’t need to monitor a separate email account, forward all the emails from the new **AAPS**-dedicated account to your everyday account\
-This part can be a bit confusing, since you will have to switch back and forth between both accounts. To make it easier, open 2 separate browser windows on top of each other:
+Jotta sinun ei tarvitse seurata erillistä sähköpostitiliä, välitä kaikki uuden **AAPS**-tilin viestit arkiselle tilillesi\
+Tämä vaihe voi olla hieman sekava, koska joudut vaihtamaan tilien välillä edestakaisin. Helpottaaksesi tätä avaa 2 erillistä selainikkunaa päällekkäin:
 
-1. Move your existing browser to the top of your screen and resize it such that it only takes about half of the top of the screen…
-2. Right click on your Browser logo in your taskbar
-3. From the menu select “New Window”... and adjust it so it only takes the bottom half of the screen.
+1. Siirrä nykyinen selainikkunasi näytön yläosaan ja muuta sen kokoa niin, että se vie vain noin puolet näytöstä ylhäältä…
+2. Napsauta hiiren oikealla painikkeella selaimesi kuvaketta tehtäväpalkissa
+3. Valitse valikosta ”New Window”... ja säädä se niin, että se vie vain näytön alaosan.
 
-Open <https://gmail.com> in each browser window. Make sure your personal account is on top and the new dedicated **AAPS** account is on the bottom, and is easily identifiable by the profile picture in the top right corner. If needed, you can always switch accounts by clicking on the profile picture and selecting the correct one.
+Avaa <https://gmail.com> kumpaankin selainikkunaan. Varmista, että henkilökohtainen tilisi on ylhäällä ja uusi erillinen **AAPS**-tili alhaalla ja että sen tunnistaa helposti oikean yläkulman profiilikuvasta. Voit tarvittaessa aina vaihtaa tiliä napsauttamalla profiilikuvaa ja valitsemalla oikean tilin.
 
 ![](../images/Building-the-App/building_0009.png)
 
-Your Gmail homepages screen should look like this:\
+Gmailin aloitussivujen pitäisi näyttää tältä:\
 ![](../images/Building-the-App/building_0010.png)
 
- ### In the new Gmail account (bottom window), open Gmail settings…
+ ### Avaa uudella Gmail-tilillä (alempi ikkuna) Gmailin asetukset…
 
-- Click on the gear on the left of the profile picture
-- then select “**See all Settings**”
+- Napsauta profiilikuvan vasemmalla puolella olevaa rataskuvaketta
+- ja valitse sitten ”**See all Settings**”
 
 ![](../images/Building-the-App/building_0011.png)
 
-### Setup forwarding…
+### Määritä edelleenlähetys…
 
-- Click on the “Forwarding and POP/IMAP” Setting tab
-- Click on “add a forwarding address”
-- Add your “everyday” email address
-- Gmail will send a verification code to your “everyday” email address.
-- You will switch back to your everyday profile and click on the link to verify that you accept the forwarding (or get the code from Gmail’s verification email in your “everyday” Gmail window and cut and paste it in your “new AAPS dedicated” Gmail window).
+- Napsauta asetusvälilehteä ”Forwarding and POP/IMAP”
+- Napsauta ”add a forwarding address”
+- Lisää ”arkinen” sähköpostiosoitteesi
+- Gmail lähettää vahvistuskoodin ”arkiseen” sähköpostiosoitteeseesi.
+- Vaihda takaisin arkiseen profiiliisi ja napsauta linkkiä vahvistaaksesi, että hyväksyt edelleenlähetyksen (tai hae koodi Gmailin vahvistusviestistä ”arkisessa” Gmail-ikkunassasi ja leikkaa ja liitä se ”uuteen AAPS-tilin” Gmail-ikkunaan).
 
-There is quite a bit of back and forth between the windows but this will ensure that when you check your “everyday” account emails you will also see the emails forwarded from your AAPS dedicated account such as Gmail alerts.
+Ikkunoiden välillä joutuu siirtymään melko paljon edestakaisin, mutta näin varmistat, että kun tarkistat ”arkisen” tilisi sähköpostit, näet myös AAPS-tililtä edelleenlähetetyt viestit, kuten Gmailin ilmoitukset.
 
 ![](../images/Building-the-App/building_0012.png)
 
-### Verify the forwarded email address
+### Vahvista edelleenlähetysosoite
 
-- In the “Everyday” gmail (top window), you will get the “Gmail forwarding Confirmation” email.
-- Open it and “click the link to confirm the request”
+- ”Arkisessa” Gmailissa (ylempi ikkuna) saat sähköpostiviestin ”Gmail forwarding Confirmation”.
+- Avaa se ja ”click the link to confirm the request” (napsauta linkkiä vahvistaaksesi pyynnön)
 
-### Archive forwarded emails in the new dedicated Gmail account (bottom window)
+### Arkistoi edelleenlähetetyt viestit uudella erillisellä Gmail-tilillä (alempi ikkuna)
 
 <!---->
 
-1. Refresh the bottom window
-2. Check “forward incoming email”
-3. And archive Gmail’s copy (to keep your new dedicated mailbox clean)
-4. Scroll all the way to the bottom to save your changes\
+1. Päivitä alempi ikkuna
+2. Valitse ”forward incoming email”
+3. Ja arkistoi Gmailin kopio (jotta uusi erillinen postilaatikkosi pysyy siistinä)
+4. Vieritä aivan alas ja tallenna muutokset\
    ![](../images/Building-the-App/building_0013.png)
 
 ![](../images/Building-the-App/building_0014.png)
 
-Congratulations! Now you have created an AAPS-dedicated Google account. The next step is to [build the AAPS app](../SettingUpAaps/BuildingAaps.md).
+Onnittelut! Nyt olet luonut AAPS:lle erillisen Google-tilin. Seuraava vaihe on [AAPS-sovelluksen rakentaminen](../SettingUpAaps/BuildingAaps.md).

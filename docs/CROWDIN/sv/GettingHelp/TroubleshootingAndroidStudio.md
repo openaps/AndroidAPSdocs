@@ -247,7 +247,7 @@ Din apk byggdes utan problem och kan föras över till telefonen!
 2. Avinstallera **AAPS** på telefonen.
 3. Aktivera flygplansläge och stäng av Bluetooth.
 4. Installera den nya versionen (”app-full-release.apk”)
-5. [Import settings](../Maintenance/ExportImportSettings.md)
+5. [Importera inställningar](../Maintenance/ExportImportSettings.md)
 6. Slå på Bluetooth igen och stäng av flygplansläget
 
 ## Apk installerad men gammal version

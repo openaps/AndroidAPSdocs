@@ -171,7 +171,7 @@ Urmați instrucțiunile:
 - Porniți senzorul în xDrip.
     
         {admonition} Avertisment de siguranță
-        :class: avertizare
+        :class: warning
         Nu utilizați datele senzorului înainte ca încălzirea de o oră să se termine: valorile pot fi extrem de mari și pot cauza decizii greșite în AAPS.
     
     → Hamburger Meniu (1) → Pornire senzor (2) → Pornire senzor (3) → Setează ora exactă la care l-ai pornit cu cititorul sau cu aplicația oficială. Dacă nu l-ați pornit astăzi, răspundeți "Nu astăzi" (4).
@@ -188,6 +188,6 @@ Urmați instrucțiunile:
     
     ![xDrip Libre Patched app 1](../images/xDrip_Libre_Patched01.png)
 
-- Puteți adăuga `BgReading:d,xdrip libre_receiver:v` sub Setări mai puțin comune>Setări suplimentare de jurnalizare->Etichete suplimentare pentru jurnalizare. Aceasta va înregistra mesaje de eroare suplimentare pentru a depana problema.
+- Puteți adăuga `BgReading:d,xdrip libre_receiver:v` sub Less Common Settings->Extra Logging Settings->Extra tags for logging. Aceasta va înregistra mesaje de eroare suplimentare pentru a depana problema.
 
 ![xDrip LibreLink logging](../images/Libre2_Tags.png)

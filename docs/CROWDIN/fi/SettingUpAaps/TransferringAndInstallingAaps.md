@@ -1,274 +1,274 @@
-# Transferring and Installing AAPS on your smartphone
+# AAPS:n siirtäminen ja asentaminen älypuhelimeen
 
 Edellisessä osiossa, [**AAPS**:n rakentaminen](../SettingUpAaps/BuildingAaps.md), teit tietokoneella **AAPS**-sovelluksen (joka on .apk-tiedosto).
 
-The next steps are to **transfer** the **AAPS** APK file (as well as other apps you may need, like BYODA, xDrip or another CGM receiver app) to your Android smartphone, and then **install** the app(s). Following installation of **AAPS** on the smartphone, you will then be able to move onto [**configuring the AAPS loop**](../SettingUpAaps/SetupWizard.md).
+Seuraavaksi **siirrät** **AAPS**-APK-tiedoston (sekä muut mahdollisesti tarvitsemasi sovellukset, kuten BYODA, xDrip tai jokin muu CGM-vastaanottosovellus) Android-älypuhelimeesi ja **asennat** sovelluksen (tai sovellukset). Kun **AAPS** on asennettu älypuhelimeen, voit siirtyä kohtaan [**AAPS-loopin määrittäminen**](../SettingUpAaps/SetupWizard.md).
 
-This page also explains [Android developer verification](#android-developer-verification), a change Google is rolling out from September 2026 that affects installing self-built apps, and the [free installation methods](#android-developer-verification-free-methods) that keep working after the change.
+Tällä sivulla kerrotaan myös [Androidin kehittäjävahvistuksesta](#android-developer-verification) (Android developer verification). Se on Googlen syyskuusta 2026 alkaen käyttöön ottama muutos, joka vaikuttaa itse rakennettujen sovellusten asentamiseen. Lisäksi sivulla kerrotaan [maksuttomista asennustavoista](#android-developer-verification-free-methods), jotka toimivat muutoksen jälkeenkin.
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-## Installing AAPS by tapping the APK file
+## AAPS:n asentaminen napauttamalla APK-tiedostoa
 
-Today, you install **AAPS** by transferring the APK file to your phone and opening ("tapping") it. There are several ways to transfer the **AAPS** APK file from your computer to the smartphone. Here we explain two different ways:
+Nykyisin **AAPS** asennetaan siirtämällä APK-tiedosto puhelimeen ja avaamalla (”napauttamalla”) se. **AAPS**-APK-tiedoston voi siirtää tietokoneelta älypuhelimeen monella tavalla. Tässä kerromme kaksi eri tapaa:
 
-* Option 1 -  Use your Google drive (Gdrive)
-* Option 2 -  Use a USB cable
+* Vaihtoehto 1 -  Käytä Google Drivea (Gdrive)
+* Vaihtoehto 2 -  Käytä USB-kaapelia
 
-Please note that transfer by email might cause difficulties, and is discouraged.
+Huomaa, että siirto sähköpostilla voi aiheuttaa ongelmia, eikä sitä suositella.
 
 ```{admonition} Android developer verification
 :class: warning
-Google is rolling out [Android developer verification](#android-developer-verification) from September 2026 (starting in Brazil, Indonesia, Singapore and Thailand; worldwide in 2027). Where it is enforced, installing an APK by tapping the file — as described in both options below — is blocked. In that case, use one of the [free installation methods](#android-developer-verification-free-methods) further down this page.
+Google ottaa [Androidin kehittäjävahvistuksen](#android-developer-verification) käyttöön syyskuusta 2026 alkaen (ensin Brasiliassa, Indonesiassa, Singaporessa ja Thaimaassa; koko maailmassa vuonna 2027). Siellä, missä vahvistus on käytössä, APK-tiedoston asentaminen napauttamalla tiedostoa – kuten molemmissa alla olevissa vaihtoehdoissa – on estetty. Käytä siinä tapauksessa jotakin tämän sivun alempana kuvatuista [maksuttomista asennustavoista](#android-developer-verification-free-methods).
 ```
 
-### Option 1. Use Google drive to transfer files
+### Vaihtoehto 1. Tiedostojen siirto Google Drivella
 
-Open [Google.com](https://www.google.com/) in your web browser and login to your Google Account.
+Avaa [Google.com](https://www.google.com/) verkkoselaimessa ja kirjaudu Google-tilillesi.
 
-On the right upper side select the Drive app in the Google menu.
+Valitse oikeasta yläkulmasta Google-valikosta Drive-sovellus.
 
-![Start Drive App](../images/install/GoogleDriveInWebbrowser.png)
+![Drive-sovelluksen käynnistäminen](../images/install/GoogleDriveInWebbrowser.png)
 
-Click **New** at the top left (or right-click an empty area below your files and folders) and select **File upload**.
+Napsauta vasemmassa yläkulmassa **New** (tai napsauta hiiren kakkospainikkeella tyhjää kohtaa tiedostojesi ja kansioidesi alapuolella) ja valitse **File upload**.
 
-![Upload apk file with Google Drive App](../images/install/GoogleDriveUploadFile.png)
+![APK-tiedoston lataaminen Google Drive -sovellukseen](../images/install/GoogleDriveUploadFile.png)
 
-The apk file should now be uploaded on Google Drive.
+APK-tiedoston pitäisi nyt olla ladattuna Google Driveen.
 
-#### Use the Google Drive app to execute the apk file for installation
+#### APK-tiedoston asentaminen Google Drive -sovelluksella
 
-Switch to your mobile and start the Google Drive app. It is a preinstalled app and can be found where the other Google apps are located or with search for the name of the app.
+Siirry puhelimeesi ja käynnistä Google Drive -sovellus. Sovellus on esiasennettu, ja löydät sen muiden Google-sovellusten joukosta tai hakemalla sovelluksen nimellä.
 
-![start the Google Drive app](../images/install/GoogleDriveMobileAPPLaunch.png)
+![Google Drive -sovelluksen käynnistäminen](../images/install/GoogleDriveMobileAPPLaunch.png)
 
-Launch the apk installation by tapping the filename in the Google Drive App on the mobile.
+Käynnistä APK-asennus napauttamalla tiedoston nimeä puhelimen Google Drive -sovelluksessa.
 
-![launch the apk installation](../images/install/GoogleDriveMobileUploadedAPK.png)
+![APK-asennuksen käynnistäminen](../images/install/GoogleDriveMobileUploadedAPK.png)
 
 Jos saat turvallisuusilmoituksen, jonka mukaan sovellusten asentaminen Google Drivesta ei tällä hetkellä ole sallittua, napauta ”Asetukset” ja salli asennus vain tämän hetken ajaksi. Estä se sen jälkeen uudelleen, koska jatkuvasti sallittuna se on tietoturvariski.
 
-![Security Notice Google Drive](../images/install/GoogleDriveMobileMissingSecuritySetting.png)
+![Google Driven turvallisuusilmoitus](../images/install/GoogleDriveMobileMissingSecuritySetting.png)
 
-![Security Notice Google Drive](../images/install/GoogleDriveMobileSettingSecuritySetting.png)
+![Google Driven turvallisuusilmoitus](../images/install/GoogleDriveMobileSettingSecuritySetting.png)
 
-After the installation finishes, you are done with this step.
+Kun asennus on valmis, tämä vaihe on tehty.
 
-You should see the **AAPS** icon and be able to open the app.
+Sinun pitäisi nähdä **AAPS**-kuvake ja pystyä avaamaan sovellus.
 
 ```{warning}
-**IMPORTANT SAFETY NOTICE**
-Did you remember to disallow the installation from Google Drive?
+**TÄRKEÄ TURVALLISUUSILMOITUS**
+Muistitko estää asennuksen Google Drivesta uudelleen?
 ```
 
-Please go on with [configuring the AAPS loop](../SettingUpAaps/SetupWizard.md).
+Jatka kohtaan [AAPS-loopin määrittäminen](../SettingUpAaps/SetupWizard.md).
 
-### Option 2. Use a USB cable to transfer files
+### Vaihtoehto 2. Tiedostojen siirto USB-kaapelilla
 
-The second way to transfer the AAPS apk file is with a [USB cable](https://support.google.com/android/answer/9064445?hl=en).
+Toinen tapa siirtää AAPS-APK-tiedosto on [USB-kaapeli](https://support.google.com/android/answer/9064445?hl=en).
 
-Transfer the file from its location on your computer to the "downloads" folder on the phone.
+Siirrä tiedosto tietokoneelta puhelimen ”downloads”-kansioon.
 
-On your phone, you will have to allow installation from unknown sources. Explanations of how to do this can be found on the internet (_e.g._ [here](https://www.expressvpn.com/de/support/vpn-setup/enable-apk-installs-android/) or [here](https://www.androidcentral.com/unknown-sources)).
+Puhelimessa sinun on sallittava asennus tuntemattomista lähteistä. Ohjeita tähän löytyy internetistä (_esim._ [täältä](https://www.expressvpn.com/de/support/vpn-setup/enable-apk-installs-android/) tai [täältä](https://www.androidcentral.com/unknown-sources)).
 
-Once you have transferred the file by dragging it across, open the "Downloads" folder on the phone and press the AAPS apk file:
+Kun olet siirtänyt tiedoston vetämällä sen puhelimeen, avaa puhelimen ”Downloads”-kansio ja paina AAPS-APK-tiedostoa:
 
-![The apk file in the Downloads folder](../images/install/install_01_downloads_apk.png)
+![APK-tiedosto Downloads-kansiossa](../images/install/install_01_downloads_apk.png)
 
-The first time, Android tells you that the phone is not allowed to install unknown apps from this source. Paina ”**Asetukset**”:
+Ensimmäisellä kerralla Android ilmoittaa, että puhelin ei saa asentaa tuntemattomia sovelluksia tästä lähteestä. Paina ”**Asetukset**”:
 
-![Security notice for unknown apps](../images/install/install_02_unknown_apps_notice.png)
+![Turvallisuusilmoitus tuntemattomista sovelluksista](../images/install/install_02_unknown_apps_notice.png)
 
-Enable "**Allow from this source**", then go back:
+Ota käyttöön ”**Salli tästä lähteestä**” ja palaa sitten takaisin:
 
-![Allow from this source enabled](../images/install/install_04_unknown_apps_allowed.png)
+![Salli tästä lähteestä käytössä](../images/install/install_04_unknown_apps_allowed.png)
 
-Press the apk file again and select "**Install**":
+Paina APK-tiedostoa uudelleen ja valitse ”**Install**”:
 
-![Install prompt](../images/install/install_05_install_prompt.png)
+![Asennuskehote](../images/install/install_05_install_prompt.png)
 
 Kun asennus on valmis, käynnistä **AAPS** painamalla ”**Avaa**” tai paina ”**Valmis**”, jos haluat avata sen myöhemmin:
 
-![App installed](../images/install/install_07_app_installed.png)
+![Sovellus asennettu](../images/install/install_07_app_installed.png)
 
 ```{warning}
-**IMPORTANT SAFETY NOTICE**
-Remember to disable "Allow from this source" again after the installation, as it is a security risk to leave it enabled all the time.
+**TÄRKEÄ TURVALLISUUSILMOITUS**
+Muista poistaa ”Salli tästä lähteestä” uudelleen käytöstä asennuksen jälkeen, koska jatkuvasti käytössä oleva asetus on tietoturvariski.
 ```
 
-Please go on with [configuring the AAPS loop](../SettingUpAaps/SetupWizard.md).
+Jatka kohtaan [AAPS-loopin määrittäminen](../SettingUpAaps/SetupWizard.md).
 
 (transferring-installing-play-protect-warning)=
-## Google Play Protect warning
+## Google Play Protect -varoitus
 
-When you install **AAPS**, Google Play Protect may warn you that the app is unsafe, was built for an older version of Android and doesn't include the latest privacy protections.
+Kun asennat **AAPS**:n, Google Play Protect saattaa varoittaa, että sovellus ei ole turvallinen, että se on rakennettu vanhemmalle Android-versiolle eikä sisällä uusimpia tietosuojaominaisuuksia.
 
-![Google Play Protect warning](../images/troubleshooting/InstallGPP.png)
+![Google Play Protect -varoitus](../images/troubleshooting/InstallGPP.png)
 
-This is expected for an app you built yourself. Tap **More details**, then **Install anyway**.
+Tämä on odotettavaa itse rakennetun sovelluksen kohdalla. Napauta **More details** ja sitten **Install anyway**.
 
-If the installation is **blocked** with a message about an unverified developer (not just a warning), see [Android developer verification](#android-developer-verification) below.
+Jos asennus **estetään** ilmoituksella vahvistamattomasta kehittäjästä (eikä kyse ole pelkästä varoituksesta), katso alempana [Androidin kehittäjävahvistus](#android-developer-verification).
 
 (android-developer-verification)=
 
-## Android developer verification
+## Androidin kehittäjävahvistus
 
-Google is introducing **Android developer verification**: on most Android phones, apps will only install if they were registered with Google by a verified developer. This also applies to apps installed from an APK file ("sideloading") — which is how you install the **AAPS** app you built yourself.
+Google ottaa käyttöön **Androidin kehittäjävahvistuksen** (Android developer verification): useimmissa Android-puhelimissa sovellukset asentuvat vain, jos vahvistettu kehittäjä on rekisteröinyt ne Googlelle. Tämä koskee myös APK-tiedostosta asennettavia sovelluksia (”sideloading”) – ja juuri niin asennat itse rakentamasi **AAPS**-sovelluksen.
 
-### What is changing
+### Mikä muuttuu
 
-When you install **AAPS** on a phone with Google services (a "certified" Android device — virtually every phone sold with the Play Store), Android will check whether the app comes from a developer registered with Google. If not, the normal installation by tapping the APK file is blocked.
+Kun asennat **AAPS**:n puhelimeen, jossa on Googlen palvelut (”sertifioitu” Android-laite – käytännössä jokainen Play Kaupan kanssa myyty puhelin), Android tarkistaa, onko sovelluksen kehittäjä rekisteröity Googlelle. Jos ei ole, tavallinen asennus napauttamalla APK-tiedostoa estetään.
 
-**The check happens when an app is installed or updated.** It does not remove apps that are already installed and running.
+**Tarkistus tehdään, kun sovellus asennetaan tai päivitetään.** Se ei poista sovelluksia, jotka on jo asennettu ja jotka ovat käytössä.
 
-Google is rolling this out gradually:
+Google ottaa tämän käyttöön vähitellen:
 
-| When               | What happens                                                                                                                              |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| August 2026        | Free "limited distribution" developer accounts are open worldwide, and the "advanced flow" starts rolling out to phones                   |
-| September 30, 2026 | Verification is enforced in **Brazil, Indonesia, Singapore and Thailand**, for apps installed from Google Play and a few other app stores |
-| 2027               | Enforcement expands to the **rest of the world** and to **all installations**, including APK files                                        |
+| Milloin     | Mitä tapahtuu                                                                                                                                                                      |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Elokuu 2026 | Maksuttomat ”limited distribution” -kehittäjätilit (rajoitettu jakelu) avautuvat kaikkialla maailmassa, ja ”advanced flow” (lisävaihtoehtoinen asennustapa) alkaa tulla puhelimiin |
+| 30.9.2026   | Vahvistus tulee pakolliseksi **Brasiliassa, Indonesiassa, Singaporessa ja Thaimaassa** sovelluksille, jotka asennetaan Google Playsta ja muutamasta muusta sovelluskaupasta        |
+| 2027        | Vaatimus laajenee **muualle maailmaan** ja **kaikkiin asennuksiin**, myös APK-tiedostoihin                                                                                         |
 
-Details are published by Google on the [Android developer verification](https://developer.android.com/developer-verification) pages, including a [FAQ](https://developer.android.com/developer-verification/guides/faq). Google may still adjust dates and details; this page will be updated as the rollout progresses.
+Google julkaisee tiedot [Android developer verification](https://developer.android.com/developer-verification) -sivuilla, joilla on myös [usein kysytyt kysymykset (FAQ)](https://developer.android.com/developer-verification/guides/faq). Google saattaa vielä muuttaa päivämääriä ja yksityiskohtia; tätä sivua päivitetään käyttöönoton edetessä.
 
-### Does this affect me?
+### Koskeeko tämä minua?
 
-- **Building AAPS is not affected at all.** The [browser build](#browser-build), the [Android Studio build](ComputerBuild.md) and the [CLI build](CLIBuild.md) work exactly as before, and your keystore does not change.
-- **Your current AAPS keeps running.** Verification is only checked when installing or updating an app.
-- **If you live in Brazil, Indonesia, Singapore or Thailand:** from September 30, 2026, verification is enforced for apps installed from Google Play and a few other app stores. Google states that installing an APK file directly is not covered by this first step, so **AAPS** should still install as usual. Nevertheless, prepare one of the [free installation methods](#android-developer-verification-free-methods) below now, so that you are not caught out if this changes.
-- **If you live anywhere else:** nothing changes for you before 2027, and doing nothing for now is a legitimate choice. But set up one of the [free installation methods](#android-developer-verification-free-methods) below while nothing is broken: discovering the block on the day an update is refused, with the [advanced flow's](#android-developer-verification-advanced-flow) 24-hour wait ahead of you, is the wrong moment.
-- **Old phones:** verification applies to phones running Android 7 or higher, which means every phone able to run **AAPS**.
+- **AAPS:n rakentamiseen tämä ei vaikuta lainkaan.** [Selainrakennus](#browser-build), [rakentaminen Android Studiolla](ComputerBuild.md) ja [rakentaminen komentorivillä (CLI)](CLIBuild.md) toimivat täsmälleen kuten ennenkin, eikä keystore muutu.
+- **Nykyinen AAPS:si toimii edelleen.** Vahvistus tarkistetaan vain sovellusta asennettaessa tai päivitettäessä.
+- **Jos asut Brasiliassa, Indonesiassa, Singaporessa tai Thaimaassa:** 30.9.2026 alkaen vahvistus on pakollinen sovelluksille, jotka asennetaan Google Playsta ja muutamasta muusta sovelluskaupasta. Googlen mukaan APK-tiedoston suora asentaminen ei kuulu tähän ensimmäiseen vaiheeseen, joten **AAPS**:n pitäisi asentua edelleen tavalliseen tapaan. Valmistele silti jo nyt jokin alla olevista [maksuttomista asennustavoista](#android-developer-verification-free-methods), jotta tilanne ei yllätä sinua, jos tämä muuttuu.
+- **Jos asut muualla:** sinulle mikään ei muutu ennen vuotta 2027, ja voit hyvin olla toistaiseksi tekemättä mitään. Ota kuitenkin käyttöön jokin alla olevista [maksuttomista asennustavoista](#android-developer-verification-free-methods) silloin, kun kaikki vielä toimii: huono hetki huomata esto on se päivä, jona päivitys hylätään ja edessäsi on [advanced flow’n](#android-developer-verification-advanced-flow) 24 tunnin odotus.
+- **Vanhat puhelimet:** vahvistus koskee puhelimia, joissa on Android 7 tai uudempi, eli jokaista puhelinta, jossa **AAPS** toimii.
 
 (android-developer-verification-free-methods)=
 
-## Free ways to install AAPS
+## Maksuttomat tavat asentaa AAPS
 
-You do **not** need to pay Google anything to keep using **AAPS**. There are several free methods; pick the one that matches your situation.
+Sinun **ei** tarvitse maksaa Googlelle mitään, jotta voit jatkaa **AAPS**:n käyttöä. Maksuttomia tapoja on useita; valitse se, joka sopii tilanteeseesi.
 
 ```{admonition} Which method should I use?
 :class: tip
-- You have a **computer** (whichever way you built **AAPS**): use [ADB](#android-developer-verification-adb) or, if you prefer to avoid the command line, the [web installer](#android-developer-verification-web). Both are exempt from verification, have no limits, and need no Google account.
-- You have **no computer at all**: use the [advanced flow](#android-developer-verification-advanced-flow) on your phone.
-- You prefer to register with Google so the normal "tap the APK" installation keeps working: a [free limited distribution account](#android-developer-verification-limited-account) exists, but it is untested with **AAPS**.
+- Sinulla on **tietokone** (rakensitpa **AAPS**:n millä tavalla tahansa): käytä [ADB:tä](#android-developer-verification-adb) tai, jos haluat välttää komentorivin, [verkkoasenninta](#android-developer-verification-web). Kumpaakaan ei koske vahvistus, niissä ei ole rajoituksia, eikä niihin tarvita Google-tiliä.
+- Sinulla **ei ole lainkaan tietokonetta**: käytä puhelimessasi [advanced flow’ta](#android-developer-verification-advanced-flow).
+- Haluat rekisteröityä Googlelle, jotta tavallinen ”napauta APK-tiedostoa” -asennus toimii edelleen: tähän on olemassa [maksuton limited distribution -tili](#android-developer-verification-limited-account), mutta sitä ei ole testattu **AAPS**:n kanssa.
 ```
 
 (android-developer-verification-adb)=
 
-### Option 1: Install with ADB (computer needed)
+### Vaihtoehto 1: Asennus ADB:llä (tarvitaan tietokone)
 
-ADB (Android Debug Bridge) is Google's official tool for installing apps from a computer onto a phone with a USB cable. Google has confirmed that **apps installed with ADB do not require verification** — there is no waiting period, no device limit and no registration.
+ADB (Android Debug Bridge) on Googlen virallinen työkalu, jolla sovelluksia asennetaan tietokoneelta puhelimeen USB-kaapelin kautta. Google on vahvistanut, että **ADB:llä asennetut sovellukset eivät vaadi vahvistusta** – ei odotusaikaa, ei laiterajaa eikä rekisteröintiä.
 
-One-time preparation:
+Kertaluonteinen valmistelu:
 
 1. Ota puhelimessa käyttöön piilotetut kehittäjäasetukset: avaa **Asetukset** > **Tietoja puhelimesta** (joissakin puhelimissa **Ohjelmistotiedot**) ja napauta **Koontiversion numero** seitsemän kertaa, kunnes puhelin vahvistaa, että olet kehittäjä.
 1. Palaa **Asetukset**-päävalikkoon, avaa uusi kohta **Kehittäjäasetukset** ja ota käyttöön **USB-virheenkorjaus**.
-1. On your computer, make sure ADB is available:
-   - If you use **Android Studio**, ADB is already installed with it.
-   - Otherwise, download Google's free [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) and unzip the folder. No installation is needed; ADB is the `adb` program inside that folder.
+1. Varmista tietokoneella, että ADB on käytettävissä:
+   - Jos käytät **Android Studiota**, ADB on asennettu sen mukana.
+   - Muussa tapauksessa lataa Googlen maksuton [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) ja pura kansio. Asennusta ei tarvita; ADB on kansiossa oleva `adb`-ohjelma.
 
-Installing (and later updating) **AAPS**:
+**AAPS**:n asentaminen (ja myöhemmin päivittäminen):
 
-1. Connect the phone to the computer with a USB cable. There is no need to transfer the APK file to the phone first: ADB sends it straight from the computer.
-1. On the phone, accept the **Allow USB debugging?** prompt (the first time only).
-1. On the computer, open a terminal (command prompt) in the folder containing ADB and the **AAPS** APK file, and run:
+1. Liitä puhelin tietokoneeseen USB-kaapelilla. APK-tiedostoa ei tarvitse ensin siirtää puhelimeen: ADB lähettää sen suoraan tietokoneelta.
+1. Hyväksy puhelimessa kehote **Allow USB debugging?** (vain ensimmäisellä kerralla).
+1. Avaa tietokoneella pääte (komentokehote) kansiossa, jossa ADB ja **AAPS**-APK-tiedosto ovat, ja suorita:
 
    ```
    adb install -r app-full-release.apk
    ```
 
-   Replace `app-full-release.apk` with the actual name of your APK file. The `-r` option updates an already installed **AAPS** while keeping all its data and settings.
+   Korvaa `app-full-release.apk` APK-tiedostosi todellisella nimellä. Valitsin `-r` päivittää jo asennetun **AAPS**:n niin, että kaikki sen tiedot ja asetukset säilyvät.
 
-1. Wait for `Success` to be displayed. **AAPS** is now installed on your phone.
+1. Odota, kunnes näkyviin tulee `Success`. **AAPS** on nyt asennettu puhelimeesi.
 
-The same command is used for every future update. The [Wear OS pages](../WearOS/WearOsSmartwatch.md) already use ADB in the same way to install the watch app.
+Samaa komentoa käytetään jokaisessa tulevassa päivityksessä. [Wear OS -sivuilla](../WearOS/WearOsSmartwatch.md) ADB:tä käytetään jo samalla tavalla kellosovelluksen asentamiseen.
 
-If you would rather not use a cable: on Android 11 and later, **wireless debugging** (also under **Developer options**) can do the same over Wi-Fi, after a one-time pairing with a code shown on the phone.
+Jos et halua käyttää kaapelia: Android 11:ssä ja uudemmissa **Langaton virheenkorjaus** (myös kohdassa **Kehittäjäasetukset**) tekee saman Wi-Fin kautta, kun olet kerran muodostanut pariliitoksen puhelimessa näkyvällä koodilla.
 
 (android-developer-verification-web)=
 
-### Option 2: Install from a web page (computer, no command line)
+### Vaihtoehto 2: Asennus verkkosivulta (tietokone, ei komentoriviä)
 
-If the command line is not for you, a web page can do exactly what ADB does, directly from your browser. Because it talks to the phone through the same mechanism as ADB, it carries the **same exemption from verification** — but there is nothing to download, no folder to unzip and no command to type.
+Jos komentorivi ei ole sinua varten, verkkosivu voi tehdä suoraan selaimessasi täsmälleen saman kuin ADB. Koska se viestii puhelimen kanssa samalla mekanismilla kuin ADB, sitä koskee **sama vapautus vahvistuksesta** – mutta mitään ei tarvitse ladata, kansiota ei tarvitse purkaa eikä komentoja tarvitse kirjoittaa.
 
-This is the easiest route if you used the [browser build](#browser-build) and have never opened a command line.
+Tämä on helpoin tapa, jos käytit [selainrakennusta](#browser-build) etkä ole koskaan avannut komentoriviä.
 
-1. Enable **USB debugging** on the phone (steps 1 and 2 of the [ADB method](#android-developer-verification-adb) above — one-time setup).
-1. Open the **[AAPS web installer](#web-installer)** in your browser.
-1. Connect the phone with a USB cable and follow the instructions on the page: connect, choose your APK file, and install.
+1. Ota puhelimessa käyttöön **USB debugging** (yllä olevan [ADB-menetelmän](#android-developer-verification-adb) vaiheet 1 ja 2 – kertaluonteinen asetus).
+1. Avaa selaimessasi **[AAPS-verkkoasennin](#web-installer)**.
+1. Liitä puhelin USB-kaapelilla ja seuraa sivun ohjeita: yhdistä, valitse APK-tiedostosi ja asenna.
 
-Three things to know:
+Kolme asiaa, jotka on hyvä tietää:
 
-- It only works in **Chrome, Edge or Opera**. Firefox and Safari cannot talk to USB devices.
-- Only one program can use the phone's ADB connection at a time, so **close Android Studio** (or anything else that uses ADB) before connecting.
-- A web page connected this way gets full control of your phone. **Use only the address above**, from the **AAPS** documentation — never an installer page found through a search engine. The **AAPS** web installer runs entirely in your browser: your APK file is not uploaded anywhere.
+- Se toimii vain **Chromessa, Edgessä tai Operassa**. Firefox ja Safari eivät pysty viestimään USB-laitteiden kanssa.
+- Vain yksi ohjelma kerrallaan voi käyttää puhelimen ADB-yhteyttä, joten **sulje Android Studio** (tai mikä tahansa muu ADB:tä käyttävä ohjelma) ennen yhdistämistä.
+- Tällä tavalla yhdistetty verkkosivu saa puhelimesi täyden hallinnan. **Käytä vain yllä olevaa osoitetta** **AAPS**-dokumentaatiosta – älä koskaan hakukoneella löydettyä asennussivua. **AAPS**-verkkoasennin toimii kokonaan selaimessasi: APK-tiedostoasi ei lähetetä minnekään.
 
 ```{admonition} No computer? A second phone works too
 :class: tip
-The web installer also works from **Chrome on another Android phone** with a USB-C to USB-C cable — so a parent can install **AAPS** onto a child's phone with no computer in the house.
+Verkkoasennin toimii myös **toisen Android-puhelimen Chromesta** USB-C–USB-C-kaapelilla – joten vanhempi voi asentaa **AAPS**:n lapsen puhelimeen, vaikka kotona ei olisi tietokonetta.
 ```
 
 (android-developer-verification-advanced-flow)=
 
-### Option 3: The "advanced flow" on your phone (no computer needed)
+### Vaihtoehto 3: ”Advanced flow” puhelimessa (tietokonetta ei tarvita)
 
-Google provides an escape hatch for experienced users who understand the risks of installing unverified apps, called the **advanced flow**. Google started rolling it out to phones in August 2026, ahead of enforcement, so you can set it up now. It is a one-time setup on the phone itself, which **takes 24 hours** to complete:
+Google tarjoaa kokeneille käyttäjille, jotka ymmärtävät vahvistamattomien sovellusten asentamisen riskit, varaväylän nimeltä **advanced flow**. Google alkoi tuoda sitä puhelimiin elokuussa 2026, ennen kuin vaatimus tulee voimaan, joten voit ottaa sen käyttöön jo nyt. Se on kertaluonteinen asetus itse puhelimessa, ja sen valmistuminen **kestää 24 tuntia**:
 
 1. Ota käyttöön piilotetut kehittäjäasetukset (katso yllä olevan ADB-menetelmän vaihe 1) ja avaa sitten **Asetukset** > **Kehittäjäasetukset** > **Apps from unverified developers**.
-1. Turn on **Allow apps from unverified developers**. The phone asks for your screen lock to confirm it is you.
-1. The phone asks whether someone is asking you to turn on this setting, and explains that banks, government agencies or police would never ask you to do so. Read the warning and confirm that nobody is pressuring or guiding you (this is a protection against scammers).
-1. **Restart your phone.** This starts a one-time **24-hour waiting period**.
+1. Ota käyttöön **Allow apps from unverified developers**. Puhelin pyytää näytön lukitustasi varmistaakseen, että kyse on sinusta.
+1. Puhelin kysyy, pyytääkö joku sinua ottamaan tämän asetuksen käyttöön, ja kertoo, että pankit, viranomaiset tai poliisi eivät koskaan pyytäisi sinua tekemään niin. Lue varoitus ja vahvista, ettei kukaan painosta tai ohjaa sinua (tämä on suoja huijareita vastaan).
+1. **Käynnistä puhelin uudelleen.** Tämä aloittaa kertaluonteisen **24 tunnin odotusajan**.
 1. Palaa 24 tunnin kuluttua kohtaan **Asetukset** > **Kehittäjäasetukset** > **Apps from unverified developers** viimeistelläksesi asetuksen.
-1. Choose whether to allow unverified apps for **7 days** or **indefinitely**. For **AAPS**, choose **indefinitely**, otherwise your next update will be blocked once the 7 days have passed.
+1. Valitse, sallitaanko vahvistamattomat sovellukset **7 days** (7 päiväksi) vai **indefinitely** (toistaiseksi). Valitse **AAPS**:ää varten **indefinitely**, muuten seuraava päivityksesi estetään, kun 7 päivää on kulunut.
 
-After this setup, installing or updating the **AAPS** APK works as it does today, with one extra warning that the app is from an unverified developer — tap **Install anyway**.
+Tämän asetuksen jälkeen **AAPS**-APK:n asentaminen tai päivittäminen toimii kuten nykyään, mutta näkyviin tulee yksi lisävaroitus siitä, että sovellus on vahvistamattomalta kehittäjältä – napauta **Install anyway**.
 
-Good to know:
+Hyvä tietää:
 
-- You can turn **Developer options** off again afterwards: the advanced flow stays enabled. Google also does not give apps (such as banking apps) any way to detect that the advanced flow is enabled.
-- If you turn the advanced flow off, installing **or updating** **AAPS** is blocked again (your installed **AAPS** keeps running). You have a 10-minute window to turn it back on; after that, the 24-hour waiting period starts again.
-- Changing the phone's clock does not shorten the waiting period, and ADB cannot skip it.
-- Google states that your choice follows your Google account to your other devices, so a new phone should not mean another 24-hour wait.
-- If you cannot find **Apps from unverified developers** in the developer options, your phone has not received the feature yet. It is delivered by a system component called **Android Developer Verifier**, which Google is rolling out gradually through the Play Store. You can help it along by opening **Android Developer Verifier** in the Play Store.
+- Voit poistaa **Kehittäjäasetukset** jälkeenpäin käytöstä: advanced flow pysyy käytössä. Google ei myöskään anna sovelluksille (kuten pankkisovelluksille) mitään keinoa havaita, että advanced flow on käytössä.
+- Jos poistat advanced flow’n käytöstä, **AAPS**:n asentaminen **tai päivittäminen** estetään taas (asennettu **AAPS** toimii edelleen). Sinulla on 10 minuuttia aikaa ottaa se uudelleen käyttöön; sen jälkeen 24 tunnin odotusaika alkaa alusta.
+- Puhelimen kellon muuttaminen ei lyhennä odotusaikaa, eikä ADB voi ohittaa sitä.
+- Googlen mukaan valintasi seuraa Google-tiliäsi muihin laitteisiisi, joten uusi puhelin ei pitäisi tarkoittaa uutta 24 tunnin odotusta.
+- Jos et löydä kehittäjäasetuksista kohtaa **Apps from unverified developers**, puhelimesi ei ole vielä saanut tätä ominaisuutta. Ominaisuus tulee järjestelmäkomponentin **Android Developer Verifier** mukana, ja Google jakelee sitä vähitellen Play Kaupan kautta. Voit nopeuttaa sitä avaamalla **Android Developer Verifier** -sivun Play Kaupassa.
 
 ```{note}
-Google describes this as a first version and may still change the screens and steps; this section will be updated with screenshots once the final version is available.
+Google kuvaa tätä ensimmäiseksi versioksi ja saattaa vielä muuttaa näyttöjä ja vaiheita; tähän osioon lisätään kuvakaappaukset, kun lopullinen versio on saatavilla.
 ```
 
 (android-developer-verification-limited-account)=
 
-### Option 4: Register with Google (free limited distribution account)
+### Vaihtoehto 4: Rekisteröityminen Googlelle (maksuton limited distribution -tili)
 
-Google offers a **free** developer account type for hobbyists and personal use, called a **limited distribution account**, open to everyone since August 2026:
+Google tarjoaa harrastajille ja henkilökohtaiseen käyttöön **maksuttoman** kehittäjätilityypin nimeltä **limited distribution account** (rajoitetun jakelun tili). Se on ollut kaikkien käytettävissä elokuusta 2026 alkaen:
 
-- **No government ID** and **no fee** (unlike the paid developer account, which is not needed for personal **AAPS** use). You do need a Google account with 2-step verification, a Google payments profile holding your legal name and address, and a contact email address.
-- You register your app's package name in Google's Android Developer Console, and authorize the phones it may be installed on, up to **20 devices**, through a handshake with a QR code or link between the phone and the console.
-- Once registered, the normal installation (tapping the APK file) works again on the authorized phones, without ADB and without the advanced flow.
-- A limited distribution account can later be upgraded to a full account, but not the other way round.
+- **Ei henkilöllisyystodistusta** eikä **maksua** (toisin kuin maksullisessa kehittäjätilissä, jota ei tarvita **AAPS**:n henkilökohtaiseen käyttöön). Tarvitset kuitenkin Google-tilin, jossa on kaksivaiheinen vahvistus, Google-maksuprofiilin, jossa on virallinen nimesi ja osoitteesi, sekä yhteydenottoon käytettävän sähköpostiosoitteen.
+- Rekisteröit sovelluksesi paketin nimen Googlen Android Developer Consolessa ja valtuutat puhelimet, joihin sen saa asentaa, enintään **20 laitetta**. Valtuutus tehdään puhelimen ja konsolin välisellä kättelyllä QR-koodin tai linkin avulla.
+- Rekisteröinnin jälkeen tavallinen asennus (APK-tiedoston napauttaminen) toimii taas valtuutetuissa puhelimissa ilman ADB:tä ja ilman advanced flow’ta.
+- Limited distribution -tilin voi myöhemmin päivittää täydeksi tiliksi, mutta ei toisin päin.
 
 ```{warning}
-Google has not explained how registration works when many people build the same open-source app: every self-built **AAPS** uses the same package name (`info.nightscout.androidaps`) with a different signing key, and Google's FAQ states that a package name already in use by others cannot be claimed outright and requires an additional review. The outcome of such a review is unknown, and the paid developer account ($25 and a government ID) does not help here: paying only removes the 20-device cap, not the package name review.
+Google ei ole kertonut, miten rekisteröinti toimii, kun monet ihmiset rakentavat saman avoimen lähdekoodin sovelluksen: jokaisella itse rakennetulla **AAPS**:llä on sama paketin nimi (`info.nightscout.androidaps`) mutta eri allekirjoitusavain, ja Googlen FAQ:n mukaan muiden jo käyttämää paketin nimeä ei voi suoraan ottaa omaksi, vaan se vaatii lisätarkistuksen. Tällaisen tarkistuksen lopputulosta ei tiedetä, eikä maksullinen kehittäjätili (25 dollaria ja henkilöllisyystodistus) auta tässä: maksaminen poistaa vain 20 laitteen rajan, ei paketin nimen tarkistusta.
 
-For this reason, step-by-step instructions cannot be written yet. This section will be completed once registration has been tested with **AAPS**. In the meantime, ADB, the web installer and the advanced flow above are reliable alternatives.
+Tästä syystä vaiheittaisia ohjeita ei voi vielä kirjoittaa. Tämä osio täydennetään, kun rekisteröintiä on testattu **AAPS**:n kanssa. Sillä välin ADB, verkkoasennin ja yllä kuvattu advanced flow ovat luotettavia vaihtoehtoja.
 ```
 
-## What does not change
+## Mikä ei muutu
 
-- Building **AAPS** yourself, with any of the three [build methods](BuildingAaps.md).
-- Your GitHub account, your build repository (AAPS Builder) or fork, and your keystore.
+- **AAPS**:n rakentaminen itse millä tahansa kolmesta [rakennustavasta](BuildingAaps.md).
+- GitHub-tilisi, build-repositoriosi (AAPS Builder) tai forkkisi sekä keystoresi.
 - Asennettu **AAPS**-sovelluksesi, asetuksesi ja [tehtäväsi](CompletingTheObjectives.md).
-- Phones without Google services, and [ADB installations](#android-developer-verification-adb) in general.
+- Puhelimet ilman Googlen palveluja sekä [ADB-asennukset](#android-developer-verification-adb) yleensä.
 
-## Where to get help
+## Mistä saat apua
 
-1. **Read** Google's [developer verification FAQ](https://developer.android.com/developer-verification/guides/faq) for questions about the verification itself.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md), if an installation is blocked.
-3. When asking for help, include your phone make and model, Android version, your country, and the exact message displayed when the installation fails.
+1. **Lue** Googlen [kehittäjävahvistuksen FAQ](https://developer.android.com/developer-verification/guides/faq), jos sinulla on kysyttävää itse vahvistuksesta.
+2. **Kysy** [Discordin](https://discord.gg/4fQUWHZ4Mw) *#AAPS*-kanavalla tai jollakin muulla [yhteisön kanavalla](../GettingHelp/WhereCanIGetHelp.md), jos asennus estetään.
+3. Kun pyydät apua, kerro puhelimesi merkki ja malli, Android-versio, maasi ja tarkka ilmoitus, joka näkyy, kun asennus epäonnistuu.
 
 ```{toctree}
 :hidden:
 
-AAPS web installer <WebInstaller.md>
+AAPS-verkkoasennin <WebInstaller.md>
 ```

@@ -406,7 +406,7 @@
 
 (Config-Builder-wear)=
 ### Wear
-Monitor and control **AAPS** from a Wear OS watch. Η ρύθμιση του ρολογιού εξηγείται στη σελίδα [Ρύθμιση του AAPS στο ρολόι Wear OS σας](../WearOS/WearOsSmartwatch.md). Αφού ενεργοποιήσετε το πρόσθετο, επιλέξτε τις ρυθμίσεις του στις [Ρυθμίσεις > Wear](#preferences-wear). Η χρήση του ρολογιού εξηγείται στη σελίδα [Χειρισμός του AAPS από το έξυπνο ρολόι Wear OS](../RemoteFeatures/RemoteControlWearOS.md).
+Παρακολουθήστε και ελέγξτε το **AAPS** από ένα ρολόι Wear OS. Η ρύθμιση του ρολογιού εξηγείται στη σελίδα [Ρύθμιση του AAPS στο ρολόι Wear OS σας](../WearOS/WearOsSmartwatch.md). Αφού ενεργοποιήσετε το πρόσθετο, επιλέξτε τις ρυθμίσεις του στις [Ρυθμίσεις > Wear](#preferences-wear). Η χρήση του ρολογιού εξηγείται στη σελίδα [Χειρισμός του AAPS από το έξυπνο ρολόι Wear OS](../RemoteFeatures/RemoteControlWearOS.md).
 
 (external-companion-apps)=
 ### Εξωτερικές συνοδευτικές εφαρμογές

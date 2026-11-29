@@ -190,7 +190,7 @@ Yaklaşık bir zaman çizelgesi:
 
 **AAPS** tam olarak çalışır hale geldikten sonra da genel diyabet yönetiminizi iyileştirmek için ayarlarınıza düzenli olarak ince ayar yapmanız gerekecektir.
 
-## Requirements
+## Gereksinimler
 
 ### Tıbbi konular
 

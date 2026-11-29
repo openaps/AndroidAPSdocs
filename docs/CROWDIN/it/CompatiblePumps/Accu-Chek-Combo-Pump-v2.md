@@ -1,11 +1,11 @@
 # Accu-Chek Combo
 
-**This software is part of a DIY solution and is not a product, but requires YOU to read, learn and understand the system including how to use it. It is not something that does all your diabetes management for you, but allows you to improve your diabetes and your quality of life if you're willing to put in the time required. Don't rush into it, but allow yourself time to learn. You alone are responsible for what you do with it.**
+**Questo software fa parte di una soluzione fai da te (DIY) e non è un prodotto, ma richiede che TU lo legga, lo impari e capisca il sistema, compreso come si usa. Non gestisce il diabete al posto tuo, ma ti permette di migliorare il tuo diabete e la tua qualità di vita se sei disposto a dedicargli il tempo necessario. Non avere fretta, concediti il tempo per imparare. Sei l'unico responsabile di quello che farai con questo software.**
 
 ```{admonition} Accu-Chek Combo is being phased out
 :class: note
 
-Roche is withdrawing from the insulin pump market to refocus its diabetes portfolio on the Accu-Chek SmartGuide CGM. It has communicated the end of sales of both the Accu-Chek Combo and Accu-Chek Insight pumps; its remaining Accu-Chek Solo micropump is also being wound down (last deliveries in Germany at the end of 2025). The change is being rolled out by region, starting in Germany, with other European markets expected to follow. Se usi questo micro, pianifica per tempo il passaggio a un micro supportato.
+Roche si ritira dal mercato dei micro per insulina per concentrare la sua offerta sul diabete sul CGM Accu-Chek SmartGuide. Ha comunicato la fine delle vendite dei micro Accu-Chek Combo e Accu-Chek Insight; anche la micropompa Accu-Chek Solo, l'ultima rimasta, viene dismessa (ultime consegne in Germania a fine 2025). Il cambiamento avviene per regioni, a partire dalla Germania, e ci si aspetta che seguano gli altri mercati europei. Se usi questo micro, pianifica per tempo il passaggio a un micro supportato.
 ```
 
 ```{contents} Table of contents
@@ -15,8 +15,8 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
 
 ## Funzioni del micro con AAPS
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* Automatic DST and timezone handling.
+* Comunica con **AAPS** tramite il Bluetooth nativo del telefono, senza bisogno di un dispositivo di comunicazione aggiuntivo.
+* Gestione automatica di ora legale e fuso orario.
 
 ## Requisiti hardware e software
 
@@ -25,26 +25,26 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
 * Un telefono compatibile con Android 12 o più recente. Vedi le [note di rilascio](#maintenance-android-version-aaps-version) per i dettagli.
 * L'app **AAPS** installata sul telefono.
 
-Some phones may work better than others, depending on their quality of Bluetooth support and whether or not they have additional, very aggressive power saving logic. A list of phones can be found in the [AAPS Phones](#Phones-list-of-tested-phones) document. Tieni presente che questo elenco non è completo e riflette l'esperienza personale degli utenti. You are encouraged to also enter your experience and thereby help others (these projects are all about paying it forward).
+Alcuni telefoni possono funzionare meglio di altri, a seconda della qualità del supporto Bluetooth e del fatto che abbiano o no una logica di risparmio energetico aggiuntiva e molto aggressiva. Un elenco di telefoni si trova nella pagina [Telefoni](#Phones-list-of-tested-phones). Tieni presente che questo elenco non è completo e riflette l'esperienza personale degli utenti. Ti invitiamo a inserire anche la tua esperienza e ad aiutare così gli altri (in questi progetti conta restituire agli altri quello che si riceve).
 
 (combov2-before-you-begin)=
 ## Prima di iniziare
 
-**SAFETY FIRST** - do not attempt this process in an environment where you cannot recover from an error. Keep your Smartpix / Realtyme device handy, along with the 360 Configuration Software. Plan on spending about an hour for setting everything up and checking that everything is working properly.
+**PRIMA LA SICUREZZA** - non provare questa procedura in un ambiente in cui non puoi rimediare a un errore. Tieni a portata di mano il dispositivo Smartpix / Realtyme e il 360 Configuration Software. Prevedi circa un'ora per configurare tutto e controllare che tutto funzioni correttamente.
 
-Be aware of the following limitations:
+Tieni presenti questi limiti:
 
-* Extended bolus and multiwave bolus are currently not supported (you can use [Extended Carbs](../DailyLifeWithAaps/ExtendedCarbs.md) instead).
+* Il bolo esteso e il bolo multiwave al momento non sono supportati (puoi usare invece i [Carboidrati estesi (eCarbs)](../DailyLifeWithAaps/ExtendedCarbs.md)).
 * È supportato un solo profilo basale (il primo).
-* The lowest basal rate in your **Profile** is 0.05 U/h. **AAPS** rifiuta un **Profilo** con una velocità più bassa. The Combo rounds basal rates to its own steps (0.01 U/h below 1 U/h, 0.05 U/h up to 10 U/h, 0.1 U/h above). **AAPS** usa le velocità che il micro eroga davvero.
-* Temporary basal rates are limited to 500% of the current basal rate. **AAPS** tiene conto di questo limite.
-* The loop is disabled if the currently active profile on the pump isn't profile no. 1. This continues until profile no. 1 is made the active one; when that is done, the next time AAPS connects (either on its own after a while or because you tap **Refresh** on the Accu-Chek Combo pump screen), it will notice that profile no. 1 is the current one, and enable the loop again.
-* If the loop requests a running TBR to be cancelled, the Combo will set a TBR of 90% or 110% for 15 minutes instead. This is because actually cancelling a TBR causes an alert on the pump which causes a lot of vibrations, and these vibrations cannot be disabled.
-* Bluetooth connection stability varies with different phones, causing "pump unreachable" alerts, where no connection to the pump is established anymore. If that error occurs, make sure Bluetooth is enabled, tap **Refresh** on the pump screen (**Manage** > **Pump**) to see if this was caused by an intermittent issue and if still no connection is established, reboot the phone which should usually fix this.
-* There is another issue where a restart doesn't help but a button on the pump must be pressed (which resets the pump's Bluetooth stack), before the pump accepts connections from the phone again.
-* Setting a TBR on the pump is to be avoided since the loop assumes control of TBRs. Detecting a new TBR on the pump might take up to 20 minutes and the TBR's effect will only be accounted from the moment it is detected, so in the worst case there might be 20 minutes of a TBR that is not reflected in IOB.
+* La basale più bassa nel tuo **Profilo** è 0,05 U/h. **AAPS** rifiuta un **Profilo** con una velocità più bassa. Il Combo arrotonda le basali ai suoi passi (0,01 U/h sotto 1 U/h, 0,05 U/h fino a 10 U/h, 0,1 U/h sopra). **AAPS** usa le velocità che il micro eroga davvero.
+* Le basali temporanee sono limitate al 500% della basale attuale. **AAPS** tiene conto di questo limite.
+* Il loop è disattivato se il profilo attualmente attivo sul micro non è il profilo n. 1. Questo continua finché il profilo n. 1 non viene reso quello attivo; quando succede, alla connessione successiva di AAPS (da sola dopo un po' oppure perché tocchi **Aggiorna** sulla schermata del micro Accu-Chek Combo) vedrà che il profilo n. 1 è quello attuale e riattiverà il loop.
+* Se il loop chiede di annullare una TBR in corso, il Combo imposta invece una TBR del 90% o del 110% per 15 minuti. Questo perché annullare davvero una TBR causa sul micro un avviso con molte vibrazioni, che non possono essere disattivate.
+* La stabilità della connessione Bluetooth varia da telefono a telefono e causa avvisi "micro irraggiungibile", cioè non si riesce più a stabilire la connessione con il micro. Se si verifica questo errore, assicurati che il Bluetooth sia attivo, tocca **Aggiorna** nella schermata del micro (**Gestisci** > **Micro**) per vedere se era un problema momentaneo e, se ancora non si stabilisce una connessione, riavvia il telefono: di solito risolve.
+* C'è un altro problema in cui il riavvio non aiuta, ma bisogna premere un tasto sul micro (che resetta lo stack Bluetooth del micro) prima che il micro accetti di nuovo connessioni dal telefono.
+* Evita di impostare una TBR sul micro, perché il loop assume il controllo delle TBR. Rilevare una nuova TBR sul micro può richiedere fino a 20 minuti e l'effetto della TBR viene considerato solo dal momento in cui viene rilevata: nel caso peggiore ci possono essere 20 minuti di TBR che non sono riflessi nell'IOB.
 
-The driver is currently written to support the following languages on the Combo. (This is unrelated to the language in AAPS - it is the language shown on the Combo's LCD itself.)
+Il driver è attualmente scritto per supportare queste lingue sul Combo. (Non c'entra con la lingua di AAPS: è la lingua mostrata sull'LCD del Combo stesso.)
 
 * Inglese
 * Spagnolo
@@ -69,271 +69,271 @@ The driver is currently written to support the following languages on the Combo.
 * Sloveno
 * Lituano
 
-**Important**: If your pump is set to a language that is not part of this list, please contact the developers, and set the pump's language to one in this list. Altrimenti il driver non funzionerà correttamente.
+**Importante**: se il tuo micro è impostato su una lingua che non è in questo elenco, contatta gli sviluppatori e imposta il micro su una lingua di questo elenco. Altrimenti il driver non funzionerà correttamente.
 
 ## Configurazione del telefono
 
-È molto importante assicurarsi che le ottimizzazioni della batteria siano disattivate. AAPS already auto-detects when it is subject to these optimizations, and requests in its UI that these be turned off. But, on modern Android phones, Bluetooth _itself_ is an app (a system app). And, usually, that "Bluetooth app" is run _with battery optimizations on by default_. Per questo il Bluetooth può smettere di rispondere quando il telefono vuole risparmiare energia, perché chiude l'app Bluetooth. This means that in that Bluetooth system app's settings, battery optimizations must be turned off as well. Unfortunately, how one can find that Bluetooth system app differs between phones. In stock Android, go to Settings -> Apps -> See all N apps (N = the number of apps on your phone). Then, open the menu to the top right corner, tap on "Show system" or "Show system apps" or "All apps". Now, in the newly expanded list of apps, look for a "Bluetooth" app. Select it, and on its "App info" UI, tap on "Battery". There, disable battery optimizations (sometimes called "battery usage").
+È molto importante assicurarsi che le ottimizzazioni della batteria siano disattivate. AAPS rileva già da solo quando è soggetta a queste ottimizzazioni e chiede nella sua interfaccia di disattivarle. Ma sui telefoni Android moderni il Bluetooth _stesso_ è un'app (un'app di sistema). E di solito quell'"app Bluetooth" viene eseguita _con le ottimizzazioni della batteria attive per impostazione predefinita_. Per questo il Bluetooth può smettere di rispondere quando il telefono vuole risparmiare energia, perché chiude l'app Bluetooth. Quindi anche nelle impostazioni di quell'app di sistema Bluetooth le ottimizzazioni della batteria devono essere disattivate. Purtroppo il modo di trovare l'app di sistema Bluetooth cambia da telefono a telefono. In Android standard vai su Settings -> Apps -> See all N apps (N = il numero di app sul tuo telefono). Poi apri il menu in alto a destra e tocca "Show system" o "Show system apps" o "All apps". Ora, nell'elenco di app appena esteso, cerca un'app "Bluetooth". Selezionala e, nella sua schermata "App info", tocca "Battery". Qui disattiva le ottimizzazioni della batteria (a volte chiamate "battery usage").
 
 ## Configurazione del Combo
 
-* Configura il micro con l'Accu-Chek 360 Configuration Software. If you do not have the software, please contact your Accu-Chek hotline. Di solito inviano agli utenti registrati un CD con il "360° Pump Configuration Software" e un dispositivo di connessione USB-infrarossi SmartPix (va bene anche il dispositivo Realtyme, se lo hai).
+* Configura il micro con l'Accu-Chek 360 Configuration Software. Se non hai il software, contatta l'assistenza telefonica di Accu-Chek. Di solito inviano agli utenti registrati un CD con il "360° Pump Configuration Software" e un dispositivo di connessione USB-infrarossi SmartPix (va bene anche il dispositivo Realtyme, se lo hai).
 
-  - **Required settings** (marked green in screenshots):
+  - **Impostazioni obbligatorie** (segnate in verde negli screenshot):
 
-     * Set/leave the menu configuration as "Standard", this will show only the supported menus/actions on the pump and hide those which are unsupported (extended/multiwave bolus, multiple basal rates), which cause the loop functionality to be restricted when used because it's not possible to run the loop in a safe manner when used.
-     * Verify the _Quick Info Text_ is set to "QUICK INFO" (without the quotes, found under _Insulin Pump Options_).
-     * Set TBR _Maximum Adjustment_ to 500%
+     * Imposta o lascia la configurazione del menu su "Standard": sul micro compaiono così solo i menu e le azioni supportati e vengono nascosti quelli non supportati (bolo esteso/multiwave, più basali), che limitano il loop perché con essi non è possibile usare il loop in modo sicuro.
+     * Verifica che il _Quick Info Text_ sia impostato su "QUICK INFO" (senza virgolette, lo trovi in _Insulin Pump Options_).
+     * Imposta la _Maximum Adjustment_ della TBR al 500%
      * Disattiva _Signal End of Temporary Basal Rate_
-     * Set TBR _Duration increment_ to 15 min
+     * Imposta la _Duration increment_ della TBR a 15 min
      * Attiva il Bluetooth
 
-  - **Recommended settings** (marked blue in screenshots)
+  - **Impostazioni consigliate** (segnate in blu negli screenshot)
 
      * Imposta l'allarme di cartuccia quasi vuota come preferisci
-     * Configure a max bolus suited for your therapy to protect against bugs in the software
-     * Similarly, configure maximum TBR duration as a safeguard. Allow at least 3 hours, since the option to disconnect the pump for 3 hours sets a 0% for 3 hours.
-     * Enable key lock on the pump to prevent bolusing from the pump, esp. when the pump was used before and quick bolusing was a habit.
-     * Set display timeout and menu timeout to the minimum of 5.5 and 5 respectively. This allows the AAPS to recover more quickly from error situations and reduces the amount of vibrations that can occur during such errors
+     * Imposta un bolo massimo adatto alla tua terapia, per proteggerti da eventuali errori del software
+     * Allo stesso modo imposta la durata massima della TBR come misura di sicurezza. Consenti almeno 3 ore, perché l'opzione per scollegare il micro per 3 ore imposta lo 0% per 3 ore.
+     * Attiva il blocco tasti sul micro per evitare di fare boli dal micro, soprattutto se il micro è stato usato prima e fare il bolo rapido era un'abitudine.
+     * Imposta il timeout del display a 5,5 e il timeout del menu a 5, cioè il minimo. Così AAPS può riprendersi più in fretta dalle situazioni di errore e si riducono le vibrazioni che possono verificarsi durante questi errori
 
-  ![Screenshot of user menu settings](../images/combo/combo-menu-settings.png)
+  ![Schermata delle impostazioni del menu utente](../images/combo/combo-menu-settings.png)
 
-  ![Screenshot of TBR settings](../images/combo/combo-tbr-settings.png)
+  ![Schermata delle impostazioni TBR](../images/combo/combo-tbr-settings.png)
 
-  ![Screenshot of bolus settings](../images/combo/combo-bolus-settings.png)
+  ![Schermata delle impostazioni del bolo](../images/combo/combo-bolus-settings.png)
 
-  ![Screenshot of insulin cartridge settings](../images/combo/combo-insulin-settings.png)
+  ![Schermata delle impostazioni della cartuccia di insulina](../images/combo/combo-insulin-settings.png)
 
-## Activating the driver and pairing it with the Combo
+## Attivare il driver e accoppiarlo con il Combo
 
-* Open the **menu** (☰) in the top-left corner, go to [**Configuration** > **Pump**](../SettingUpAaps/ConfigBuilder.md) and select **Accu-Chek Combo**.
+* Apri il **menu** (☰) in alto a sinistra, vai su [**Configurazione** > **Micro**](../SettingUpAaps/ConfigBuilder.md) e seleziona **Accu-Chek Combo**.
 
   ![Configurazione > Micro con il plugin Accu-Chek Combo](../images/v4/Configuration/configuration_pump_list_1.png)
 
-  Once it is selected, the **Accu-Chek Combo** card shows two buttons, **Settings** and **Open plugin**:
+  Dopo la selezione, la scheda **Accu-Chek Combo** mostra due pulsanti, **Impostazioni** e **Apri plugin**:
 
   ![Il plugin Accu-Chek Combo selezionato in Configurazione > Micro](../images/v4/Pumps/accu_chek_combo_enabled.png)
 
-  **Settings** opens the settings of the Accu-Chek Combo driver (see [Settings](#combov2-preferences) below):
+  **Impostazioni** apre le impostazioni del driver Accu-Chek Combo (vedi [Impostazioni](#combov2-preferences) qui sotto):
 
   ![Impostazioni del driver Accu-Chek Combo](../images/v4/Pumps/accu_chek_combo_settings.png)
 
-  **Open plugin** (or **Manage** > **Pump**) opens the Accu-Chek Combo pump screen. Before a pump is paired it shows **Not paired to a pump**:
+  **Apri plugin** (oppure **Gestisci** > **Micro**) apre la schermata del micro Accu-Chek Combo. Prima dell'accoppiamento mostra **Non accoppiato a un micro**:
 
-  ![Accu-Chek Combo pump screen before pairing](../images/v4/Pumps/accu_chek_combo_pump_screen.png)
+  ![Schermata del micro Accu-Chek Combo prima dell'accoppiamento](../images/v4/Pumps/accu_chek_combo_pump_screen.png)
 
-* On the pump screen, tap **Pairing**. The **Pair with pump** screen opens. Follow the steps shown on screen, then tap **Start pairing**. Quando Android chiede il permesso di rendere il telefono visibile ad altri dispositivi Bluetooth, tocca **Consenti**. Eventually, the Combo shows a 10-digit pairing PIN on its screen, and **AAPS** asks for it. Inserisci quel PIN nel campo **PIN a 10 cifre**.
+* Nella schermata del micro tocca **Accoppiamento**. Si apre la schermata **Accoppia micro**. Segui i passi mostrati sullo schermo, poi tocca **Avvia accoppiamento**. Quando Android chiede il permesso di rendere il telefono visibile ad altri dispositivi Bluetooth, tocca **Consenti**. Alla fine il Combo mostra sul suo schermo un PIN di accoppiamento di 10 cifre e **AAPS** te lo chiede. Inserisci quel PIN nel campo **PIN a 10 cifre**.
 
-  ![The Pair with pump screen with the Start pairing button](../images/combo/combov2-pairing-screen-1.png)
+  ![La schermata Accoppia micro con il pulsante Avvia accoppiamento](../images/combo/combov2-pairing-screen-1.png)
 
-  ![Android asking to make the phone visible to other Bluetooth devices](../images/combo/combov2-pairing-bt-visible-prompt.png)
+  ![Android che chiede di rendere il telefono visibile ad altri dispositivi Bluetooth](../images/combo/combov2-pairing-bt-visible-prompt.png)
 
-  ![Combo pairing in progress, scanning for the pump](../images/combo/combov2-pairing-screen-2.png)
+  ![Accoppiamento Combo in corso, ricerca del micro](../images/combo/combov2-pairing-screen-2.png)
 
-  Le immagini seguenti vengono da una versione precedente di **AAPS**. The steps and texts are the same, but the screens look slightly different.
+  Le immagini seguenti vengono da una versione precedente di **AAPS**. I passi e i testi sono gli stessi, ma le schermate hanno un aspetto leggermente diverso.
 
-  ![Screenshot of Combo Pairing UI 3](../images/combo/combov2-pairing-screen-3.png)
+  ![Schermata di accoppiamento del Combo 3](../images/combo/combov2-pairing-screen-3.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-4.png)
+  ![Schermata di accoppiamento del Combo 4](../images/combo/combov2-pairing-screen-4.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-5.png)
+  ![Schermata di accoppiamento del Combo 4](../images/combo/combov2-pairing-screen-5.png)
 
-* If the PIN is entered incorrectly, **AAPS** shows **PIN did not work. Controlla se c'è stato un errore di battitura. If this keeps happening, cancel and retry pairing.**
+* Se il PIN viene inserito in modo errato, **AAPS** mostra **Il PIN non ha funzionato. Controlla se c'è stato un errore di battitura. Se continua ad accadere, annulla e riprova l'accoppiamento.**
 
-  ![Screenshot of Combo Pairing UI 3](../images/combo/combov2-pairing-screen-incorrect-pin.png)
+  ![Schermata di accoppiamento del Combo 3](../images/combo/combov2-pairing-screen-incorrect-pin.png)
 
-* When **Successfully paired with Combo** is shown, tap **OK**. You return to the pump screen, which now shows the pump status (see [Accu-Chek Combo pump screen contents](#combov2-tab-contents) below). The **Pairing** button is replaced by **Unpair**.
+* Quando compare **Accoppiato al Combo con successo**, tocca **OK**. Torni alla schermata del micro, che ora mostra lo stato del micro (vedi [Contenuto della schermata del micro Accu-Chek Combo](#combov2-tab-contents) qui sotto). Il pulsante **Accoppiamento** viene sostituito da **Disaccoppia**.
 
-* To verify your setup (with the pump **disconnected** from any cannula to be safe!) use AAPS to set a TBR of 500% for 15 min and issue a bolus. The pump should now have a TBR running and the bolus in the history. AAPS should also show the active TBR and delivered bolus.
+* Per verificare la configurazione (con il micro **scollegato** da qualsiasi cannula, per sicurezza!) usa AAPS per impostare una TBR del 500% per 15 min e fai un bolo. Il micro dovrebbe ora avere una TBR in corso e il bolo nello storico. Anche AAPS dovrebbe mostrare la TBR attiva e il bolo erogato.
 
-* On the Combo, it is recommended to enable the key lock to prevent bolusing from the pump, esp. when the pump was used before and using the "quick bolus" feature was a habit.
+* Sul Combo si consiglia di attivare il blocco tasti per evitare di fare boli dal micro, soprattutto se il micro è stato usato prima e usare la funzione "bolo rapido" era un'abitudine.
 
-## Notes about pairing
+## Note sull'accoppiamento
 
-The Accu-Chek Combo was developed before Bluetooth 4.0 was released, and just one year after the very first Android version was released. This is why its way of pairing with other devices is not 100% compatible with how it is done in Android today. To fully overcome this, AAPS would need system level permissions, which are only available for system apps. These are installed by the phone makers into the phone - users cannot install system apps.
+L'Accu-Chek Combo è stato sviluppato prima dell'uscita del Bluetooth 4.0 e solo un anno dopo la prima versione di Android. Per questo il suo modo di accoppiarsi con altri dispositivi non è compatibile al 100% con il modo in cui si fa oggi in Android. Per superare del tutto il problema, AAPS avrebbe bisogno di permessi a livello di sistema, disponibili solo per le app di sistema. Queste app sono installate nel telefono dai produttori: gli utenti non possono installare app di sistema.
 
-The consequence of this is that pairing will never be 100% without problems. In particular, during pairing, Android's Bluetooth PIN dialog can briefly show up and automatically go away. But sometimes, it stays on screen, and asks for a 4-digit PIN. (This is not to be confused with the 10-digit Combo pairing PIN.) Do not enter anything, just press cancel. If pairing does not continue, follow the instructions on screen to retry the pairing attempt.
+La conseguenza è che l'accoppiamento non andrà mai al 100% senza problemi. In particolare, durante l'accoppiamento la finestra Android per il PIN Bluetooth può comparire per un attimo e sparire da sola. A volte però resta sullo schermo e chiede un PIN di 4 cifre. (Non confonderlo con il PIN di accoppiamento del Combo, di 10 cifre.) Non inserire nulla, premi solo Annulla. Se l'accoppiamento non continua, segui le istruzioni sullo schermo per ripetere il tentativo.
 
 (combov2-tab-contents)=
 ## Contenuto della schermata del micro Accu-Chek Combo
 
-To open the pump screen, go to **Manage** > **Pump**. Once a pump is paired, it shows the following information (items are listed from top to bottom):
+Per aprire la schermata del micro vai su **Gestisci** > **Micro**. Dopo l'accoppiamento mostra queste informazioni (gli elementi sono elencati dall'alto in basso):
 
-![Screenshot of the Accu-Chek Combo pump screen with pairing (older AAPS version)](../images/combo/combov2-tab-with-pairing.png)
+![Schermata del micro Accu-Chek Combo con accoppiamento (versione precedente di AAPS)](../images/combo/combov2-tab-with-pairing.png)
 
-1. **Driver state**: The driver can be in one of the following states:
-   - **Disconnected**: There is no Bluetooth connection; the driver is in this state most of the time, and only connects to the pump when needed - this saves power
+1. **Stato driver**: il driver può trovarsi in uno di questi stati:
+   - **Disconnesso**: non c'è connessione Bluetooth; il driver è in questo stato per la maggior parte del tempo e si connette al micro solo quando serve - così si risparmia energia
    - **Connessione**
-   - **Checking pump**: the pump is connected, but the driver is currently performing safety checks to ensure that everything is OK and up to date
+   - **Controllo micro**: il micro è connesso, ma il driver sta eseguendo controlli di sicurezza per assicurarsi che tutto sia a posto e aggiornato
    - **Pronto**: il driver è pronto ad accettare comandi da AAPS
-   - **Suspended**: the pump is suspended (shown as "stopped" in the Combo)
-   - A description of the command being executed, for example **Setting basal profile** or **Updating pump status**
+   - **Sospeso**: il micro è sospeso (sul Combo compare come "stopped")
+   - La descrizione del comando in esecuzione, per esempio **Impostazione profilo basale** o **Aggiornamento stato micro**
    - **Errore**: si è verificato un errore; la connessione è stata chiusa e qualsiasi comando in corso è stato interrotto
-2. **Last connection**: How many minutes ago the driver successfully connected to the Combo; if this goes beyond 30 minutes, this item is shown with a red color
-3. **Battery**: Battery level; the Combo only indicates **Full**, **Low** or **Empty**, and does not offer anything more accurate (like a percentage), so only these three levels are shown here
+2. **Ultima connessione**: quanti minuti fa il driver si è connesso al Combo con successo; se supera i 30 minuti, questa voce è mostrata in rosso
+3. **Batteria**: livello della batteria; il Combo indica solo **Carica**, **Bassa** o **Scarica** e non offre nulla di più preciso (come una percentuale), quindi qui si vedono solo questi tre livelli
 4. **Serbatoio**: quante UI ci sono ora nel serbatoio del Combo
-5. **Last bolus**: How many minutes ago the last bolus was delivered; if none was delivered yet after AAPS was started, this is not shown
-6. **Temp basal**: Details about the currently active temporary basal; if none is currently active, this is not shown
-7. **Base basal rate**: Currently active base basal rate ("base" means the basal rate without any active TBR influencing the basal rate factor)
-8. **Serial number**: Combo serial number as indicated by the pump (this corresponds to the serial number shown on the back of the Combo)
+5. **Ultimo bolo**: quanti minuti fa è stato erogato l'ultimo bolo; se dopo l'avvio di AAPS non ne è stato erogato nessuno, non viene mostrato
+6. **Basale temporanea**: dettagli sulla basale temporanea attiva; se non ce n'è nessuna, non viene mostrato
+7. **Velocità basale originale**: la basale originale attualmente attiva ("originale" significa la basale senza alcuna TBR attiva che ne modifichi il fattore)
+8. **Numero seriale**: numero di serie del Combo come indicato dal micro (corrisponde al numero di serie sul retro del Combo)
 9. **Indirizzo bluetooth**: l'indirizzo Bluetooth del Combo di 6 byte, mostrato nel formato `XX:XX:XX:XX:XX:XX`
 
 Mentre il driver sta facendo qualcosa (per esempio impostando un profilo basale), un riquadro sotto l'elenco descrive l'attività in corso, con una sottile barra di avanzamento.
 
-The Combo can be operated through Bluetooth in the _remote-terminal_ mode or in the _command_ mode. The remote-terminal mode corresponds to the "remote control mode" on the Combo's meter, which mimics the pump's LCD and four buttons. Some commands have to be performed in this mode by the driver, since they have no counterpart in the command mode. That latter mode is much faster, but, as said, limited in scope. When the remote-terminal mode is active, the current remote-terminal screen is shown in the field that is located just above the Combo drawing. When the driver switches to the command mode however, that field is left blank.
+Il Combo può essere usato tramite Bluetooth in modalità _terminale remoto_ (remote-terminal) o in modalità _comando_ (command). La modalità terminale remoto corrisponde alla "modalità telecomando" sul glucometro del Combo, che riproduce l'LCD del micro e i suoi quattro tasti. Alcuni comandi devono essere eseguiti in questa modalità dal driver, perché non hanno un equivalente nella modalità comando. Quest'ultima modalità è molto più veloce ma, come detto, limitata. Quando è attiva la modalità terminale remoto, la schermata attuale del terminale remoto è mostrata nel campo che si trova subito sopra il disegno del Combo. Quando però il driver passa alla modalità comando, quel campo resta vuoto.
 
-(You do not influence this; the driver fully decides on its own what mode to use. This is merely a note for you to know why sometimes you can see Combo frames in that field.)
+(Non puoi influenzarlo; il driver decide da solo quale modalità usare. È solo una nota per farti capire perché a volte vedi i fotogrammi del Combo in quel campo.)
 
 In basso ci sono questi pulsanti:
 
-- **Refresh**: Triggers an immediate pump status update. It is also used to let AAPS know that a previously discovered error is now fixed and that AAPS can check again that everything is OK (more on that below in [the section about alerts](#combov2-alerts)). You can only tap it when the driver is disconnected, suspended or in the error state.
-- **Unpair**: Unpairs the paired Combo from **AAPS** and Android, after you confirm **Do you really want to unpair the pump?**. When no pump is paired, this button is replaced by **Pairing**.
+- **Aggiorna**: avvia subito un aggiornamento dello stato del micro. Serve anche a far sapere ad AAPS che un errore trovato in precedenza è stato risolto e che AAPS può controllare di nuovo che sia tutto a posto (ne parliamo meglio più sotto in [la sezione sugli avvisi](#combov2-alerts)). Puoi toccarlo solo quando il driver è disconnesso, sospeso o in stato di errore.
+- **Disaccoppia**: disaccoppia il Combo accoppiato da **AAPS** e da Android, dopo che hai confermato **Vuoi davvero disaccoppiare il micro?**. Quando nessun micro è accoppiato, questo pulsante viene sostituito da **Accoppiamento**.
 
 (combov2-preferences)=
-## Settings
+## Impostazioni
 
-Queste impostazioni sono disponibili per il driver del Combo (**Configurazione** > **Micro** > **Accu-Chek Combo** > **Impostazioni**, oppure l'icona delle impostazioni (ingranaggio) nella schermata del micro). Items are listed from top to bottom:
+Queste impostazioni sono disponibili per il driver del Combo (**Configurazione** > **Micro** > **Accu-Chek Combo** > **Impostazioni**, oppure l'icona delle impostazioni (ingranaggio) nella schermata del micro). Gli elementi sono elencati dall'alto in basso:
 
-1. **Discovery duration (in seconds)**: When pairing, the driver makes the phone discoverable by the pump. This controls how long that discoverability lasts. Per impostazione predefinita è selezionato il massimo (300 secondi = 5 minuti). Android does not allow for discoverability to last indefinitely, so a duration has to be chosen.
-2. **Autodetect and automatically enter insulin reservoir change**: If enabled, the driver enters the "reservoir change" that you would normally enter yourself with **Manage** > **Prime/Fill**. This is explained [in further detail below](#combov2-autodetections).
-3. **Autodetect and automatically enter battery change**: If enabled, the driver enters the "battery change" that you would normally enter yourself with **Manage** > **Pump Battery Change**. This is explained [in further detail below](#combov2-autodetections).
-4. **Enable verbose Combo logging**: This greatly expands the amount of logging done by the driver. **CAUTION**: Do not enable this unless asked to by a developer. Otherwise, this can add a lot of noise to **AAPS** logs and lessen their usefulness.
+1. **Durata ricerca (in secondi)**: durante l'accoppiamento il driver rende il telefono visibile al micro. Questo controlla per quanto tempo dura la visibilità. Per impostazione predefinita è selezionato il massimo (300 secondi = 5 minuti). Android non permette una visibilità illimitata, quindi bisogna scegliere una durata.
+2. **Rileva e inserisci automaticamente il cambio del serbatoio di insulina**: se attivo, il driver inserisce il "cambio serbatoio" che di solito inseriresti tu con **Gestisci** > **Carica/Riempi**. Lo spieghiamo [più in dettaglio qui sotto](#combov2-autodetections).
+3. **Rileva e inserisci automaticamente il cambio batteria**: se attivo, il driver inserisce il "cambio batteria" che di solito inseriresti tu con **Gestisci** > **Cambio batteria micro**. Lo spieghiamo [più in dettaglio qui sotto](#combov2-autodetections).
+4. **Abilita log verboso del Combo**: aumenta molto la quantità di log scritti dal driver. **ATTENZIONE**: non attivarlo se non te lo chiede uno sviluppatore. Altrimenti può aggiungere molto rumore ai log di **AAPS** e ridurne l'utilità.
 
-Pairing and unpairing are done on the pump screen, not in the settings (see above).
+L'accoppiamento e il disaccoppiamento si fanno nella schermata del micro, non nelle impostazioni (vedi sopra).
 
 (combov2-autodetections)=
-## Autodetecting and automatically entering battery and reservoir changes
+## Rilevare e inserire automaticamente i cambi di batteria e di serbatoio
 
-The driver is capable of detecting battery and reservoir changes by keeping track of the battery and reservoir levels. If the battery level was reported by the Combo as low the last time the pump status was updated, and now, during the new pump status update, the battery level shows up as normal, then the driver concludes that the user must have replaced the battery. The same logic is used for the reservoir level: If it now is higher than before, this is interpreted as a reservoir change.
+Il driver riesce a rilevare i cambi di batteria e di serbatoio tenendo traccia dei livelli di batteria e di serbatoio. Se l'ultima volta che lo stato del micro è stato aggiornato il Combo indicava il livello di batteria come basso e ora, nel nuovo aggiornamento, il livello risulta normale, il driver conclude che l'utente ha sostituito la batteria. La stessa logica vale per il livello del serbatoio: se ora è più alto di prima, viene interpretato come un cambio di serbatoio.
 
-This only works if the battery and reservoir are replaced when these levels are reported as low _and_ the battery and reservoir are sufficiently filled.
+Funziona solo se batteria e serbatoio vengono sostituiti quando questi livelli sono indicati come bassi _e_ la batteria e il serbatoio nuovi sono sufficientemente carichi.
 
-These autodetections can be turned off in the driver [settings](#combov2-preferences).
+Questi rilevamenti automatici possono essere disattivati nelle [impostazioni](#combov2-preferences) del driver.
 
 (combov2-alerts)=
 ## Avvisi (avvertenze ed errori) e come vengono gestiti
 
-Il Combo mostra gli avvisi come schermate del terminale remoto. Le avvertenze sono mostrate con un codice "Wx" (x è una cifra), insieme a una breve descrizione. Un esempio è "W7", "TBR OVER". Errors are similar, but show up with an "Ex" code instead.
+Il Combo mostra gli avvisi come schermate del terminale remoto. Le avvertenze sono mostrate con un codice "Wx" (x è una cifra), insieme a una breve descrizione. Un esempio è "W7", "TBR OVER". Gli errori sono simili, ma compaiono con un codice "Ex".
 
-Alcune avvertenze vengono chiuse automaticamente dal driver. These are:
+Alcune avvertenze vengono chiuse automaticamente dal driver. Sono:
 
-- W1 "reservoir low" : the driver turns this into a "low reservoir" warning that is shown on the AAPS main screen
-- W2 "battery low" : the driver turns this into a "low battery" warning that is shown on the AAPS main screen
-- W3, W6, W7, W8 : these are all purely informational for the user, so it is safe for the driver to auto-dismiss them
+- W1 "reservoir low" : il driver lo trasforma in un avviso di "serbatoio quasi vuoto" mostrato nella schermata principale di AAPS
+- W2 "battery low" : il driver lo trasforma in un avviso di "batteria scarica" mostrato nella schermata principale di AAPS
+- W3, W6, W7, W8 : sono tutte solo informative per l'utente, quindi il driver può chiuderle in automatico senza rischi
 
-Le altre avvertenze _non_ vengono chiuse automaticamente. Anche gli errori non vengono _mai_ chiusi automaticamente. Both of these are handled the same way: They cause the driver to produce an alert dialog on top of the AAPS UI, and also cause it to abort any ongoing command execution. The driver then switches to the "error" state (see [the Accu-Chek Combo pump screen contents above](#combov2-tab-contents)). In questo stato non si può eseguire nessun comando. The user has to handle the error on the pump; for example, an occlusion error may require replacing the cannula. Once the user took care of the error, normal operation can be resumed by tapping **Refresh** on the Accu-Chek Combo pump screen. The driver then connects to the Combo and updates its status, checking for whether an error is still shown on screen etc. Also, the driver auto-refreshes the pump status after a while, so manually pressing that button is not mandatory.
+Le altre avvertenze _non_ vengono chiuse automaticamente. Anche gli errori non vengono _mai_ chiusi automaticamente. Entrambi vengono gestiti allo stesso modo: il driver mostra una finestra di avviso sopra l'interfaccia di AAPS e interrompe l'esecuzione di qualsiasi comando in corso. Il driver passa poi allo stato "errore" (vedi [il contenuto della schermata del micro Accu-Chek Combo qui sopra](#combov2-tab-contents)). In questo stato non si può eseguire nessun comando. L'utente deve gestire l'errore sul micro; per esempio, un errore di occlusione può richiedere la sostituzione della cannula. Quando l'utente ha risolto l'errore, si può riprendere il funzionamento normale toccando **Aggiorna** sulla schermata del micro Accu-Chek Combo. Il driver si connette poi al Combo e ne aggiorna lo stato, controllando tra l'altro se sullo schermo è ancora mostrato un errore. Inoltre il driver aggiorna da solo lo stato del micro dopo un po', quindi premere a mano quel pulsante non è obbligatorio.
 
-Il bolo è un caso speciale. It is done in the Combo's command mode, which does not report mid-bolus that an alert appeared. As a consequence, the driver cannot automatically dismiss warnings _during_ a bolus. This means that unfortunately, the pump will be beeping until the bolus is finished. The most common mid-bolus alert typically is W1 "reservoir low". **Don't** dismiss Combo warnings on the pump itself manually during a bolus. Rischi di interrompere il bolo. The driver will take care of the warning once the bolus is over.
+Il bolo è un caso speciale. Viene eseguito nella modalità comando del Combo, che durante il bolo non segnala la comparsa di un avviso. Di conseguenza il driver non può chiudere automaticamente le avvertenze _durante_ un bolo. Questo significa che purtroppo il micro suonerà finché il bolo non è finito. L'avviso più comune durante un bolo di solito è W1 "reservoir low". **Non** chiudere a mano le avvertenze del Combo sul micro stesso durante un bolo. Rischi di interrompere il bolo. Il driver gestirà l'avvertenza quando il bolo è finito.
 
-Alerts that happen while the driver is not connected to the Combo will not be noticed by the driver. Il Combo non ha modo di inviare da solo l'avviso al telefono: è sempre il telefono che deve avviare la connessione. As a consequence, the alert will persist until the driver connects to the pump. You can tap **Refresh** on the pump screen to trigger a connection and let the driver handle the alert right then and there (instead of waiting until AAPS itself decides to initiate a connection).
+Gli avvisi che compaiono mentre il driver non è connesso al Combo non vengono notati dal driver. Il Combo non ha modo di inviare da solo l'avviso al telefono: è sempre il telefono che deve avviare la connessione. Di conseguenza l'avviso resta finché il driver non si connette al micro. Puoi toccare **Aggiorna** nella schermata del micro per avviare una connessione e far gestire subito l'avviso al driver (invece di aspettare che sia AAPS stessa a decidere di avviare una connessione).
 
-**IMPORTANTE**: se si verifica un errore, o compare un'avvertenza che non è tra quelle chiuse automaticamente, il driver passa allo stato di errore. In that state, the loop **WILL BE BLOCKED** until the pump status is refreshed! It is unblocked after the pump status is updated (either by tapping **Refresh** or by the driver's eventual auto-update) and no error is shown anymore.
+**IMPORTANTE**: se si verifica un errore, o compare un'avvertenza che non è tra quelle chiuse automaticamente, il driver passa allo stato di errore. In questo stato il loop **RESTA BLOCCATO** finché lo stato del micro non viene aggiornato! Si sblocca dopo l'aggiornamento dello stato del micro (toccando **Aggiorna** o con l'aggiornamento automatico del driver) e quando non viene più mostrato alcun errore.
 
-## Things to be careful about when using the Combo
+## Cose a cui fare attenzione quando usi il Combo
 
-* Keep in mind that this is not a product, esp. in the beginning the user needs to monitor and understand the system, its limitations and how it can fail. It is strongly advised NOT to use this system when the person using it is not able to fully understand the system.
-* Due to the way the Combo's remote control functionality works, several operations (especially setting a basal profile) are slow compared to other pumps. This is an unfortunate limitation of the Combo that cannot be overcome.
-* Don't set or cancel a TBR on the pump. The loop assumes control of TBRs and cannot work reliably otherwise, since it's not possible to determine the start time of a TBR that was set by the user on the pump.
-* Don't press any buttons on the pump while AAPS communicates with the pump (the Bluetooth logo is shown on the pump while it is connected to AAPS). Doing that will interrupt the Bluetooth connection. Only do that if there are problems with establishing a connection (see [the "Before you begin" section above](#combov2-before-you-begin)).
-* Don't press any buttons while the pump is bolusing. In particolare, non cercare di chiudere gli avvisi premendo i tasti. Vedi [la sezione sugli avvisi](#combov2-alerts) per una spiegazione più dettagliata del perché.
+* Ricorda che questo non è un prodotto: soprattutto all'inizio l'utente deve controllare e capire il sistema, i suoi limiti e come può guastarsi. Si sconsiglia fortemente di usare questo sistema se la persona che lo usa non è in grado di capirlo del tutto.
+* Per come funziona il telecomando del Combo, diverse operazioni (soprattutto l'impostazione di un profilo basale) sono lente rispetto ad altri micro. È un limite sfortunato del Combo che non si può superare.
+* Non impostare e non annullare una TBR sul micro. Il loop assume il controllo delle TBR e altrimenti non può funzionare in modo affidabile, perché non è possibile stabilire l'ora di inizio di una TBR impostata dall'utente sul micro.
+* Non premere nessun tasto sul micro mentre AAPS comunica con il micro (sul micro è mostrato il logo Bluetooth finché è connesso ad AAPS). Farlo interrompe la connessione Bluetooth. Fallo solo se ci sono problemi a stabilire la connessione (vedi [la sezione "Prima di iniziare" qui sopra](#combov2-before-you-begin)).
+* Non premere nessun tasto mentre il micro sta erogando un bolo. In particolare, non cercare di chiudere gli avvisi premendo i tasti. Vedi [la sezione sugli avvisi](#combov2-alerts) per una spiegazione più dettagliata del perché.
 
-## Checklist for when no connection can be established with the Combo
+## Checklist per quando non si riesce a stabilire la connessione con il Combo
 
-The driver does its best to connect to the Combo, and uses a couple of tricks to maximize reliability. Still, sometimes, connections aren't established. Here are some steps to take for trying to remedy this situation.
+Il driver fa del suo meglio per connettersi al Combo e usa alcuni trucchi per essere il più affidabile possibile. Comunque a volte la connessione non si stabilisce. Ecco alcuni passaggi da provare per rimediare.
 
-1. Premi un tasto sul Combo. A volte lo stack Bluetooth del Combo smette di rispondere e non accetta più connessioni. By pressing a button on the Combo and making the LCD show something, the Bluetooth stack is reset. Most of the time, this is the only step that's needed to fix the connection issues.
+1. Premi un tasto sul Combo. A volte lo stack Bluetooth del Combo smette di rispondere e non accetta più connessioni. Premendo un tasto sul Combo e facendo mostrare qualcosa all'LCD, lo stack Bluetooth viene resettato. Nella maggior parte dei casi è l'unico passaggio necessario per risolvere i problemi di connessione.
 2. Riavvia il telefono. Può servire se c'è un problema nello stack Bluetooth del telefono stesso.
-3. If the Combo's battery cap is old, consider replacing it. Old battery caps can cause issues with the Combo's power supply, which affect Bluetooth.
-4. If connection attempts still keep failing, consider unpairing and then re-pairing the pump.
+3. Se il coperchio della batteria del Combo è vecchio, valuta di sostituirlo. I coperchi della batteria vecchi possono causare problemi all'alimentazione del Combo, che si ripercuotono sul Bluetooth.
+4. Se i tentativi di connessione continuano a fallire, valuta di disaccoppiare e poi accoppiare di nuovo il micro.
 
 (combov2-tips-for-basic-usage)=
 ## Consigli per l'uso di base
 
-### How to ensure smooth operations
+### Come assicurare un funzionamento regolare
 
-* Always **carry the smartphone with you**, leave it next to your bed at night. As your pump may lay behind or under your body while you sleep, a higher position (on a shelf or board) works best.
-* Assicurati sempre che la batteria del micro sia il più carica possibile. See the battery section for tips regarding the battery.
-* Whenever possible, only operate the pump via the AAPS app. To facilitate this, activate the key lock on the pump under **PUMP SETTINGS / KEY LOCK / ON**. Only when changing the battery or the cartridge, it is necessary to use the pump's keys.
+* **Porta sempre con te lo smartphone**, e di notte tienilo vicino al letto. Poiché durante il sonno il micro può trovarsi dietro o sotto il corpo, funziona meglio una posizione più alta (su uno scaffale o una mensola).
+* Assicurati sempre che la batteria del micro sia il più carica possibile. Vedi la sezione sulla batteria per i consigli sulla batteria.
+* Quando possibile, usa il micro solo tramite l'app AAPS. Per farlo, attiva il blocco tasti sul micro in **PUMP SETTINGS / KEY LOCK / ON**. Solo per cambiare la batteria o la cartuccia serve usare i tasti del micro.
 
 ![Blocco tasti](../images/combo/combo-tips-keylock.png)
 
 ### Micro non raggiungibile. Cosa fare?
 
 #### Attivare l'allarme micro irraggiungibile
-* In **AAPS**, tap the **Settings** (gear) icon at the top right of the main screen, go to **Local alerts**, activate **Alert if pump is unreachable** and set **Pump unreachable threshold** to **31** minutes.
-* This will give you enough time to not trigger the alarm when leaving the room while your phone is left on the desk, but informs you if the pump cannot be reached for a time that exceeds the duration of a temporary basal rate.
+* In **AAPS** tocca l'icona **Impostazioni** (ingranaggio) in alto a destra nella schermata principale, vai su **Avvisi locali**, attiva **Avviso se il micro è irraggiungibile** e imposta **Soglia micro irraggiungibile** a **31** minuti.
+* Così hai tempo sufficiente per non far scattare l'allarme quando esci dalla stanza lasciando il telefono sulla scrivania, ma vieni avvisato se il micro non è raggiungibile per un tempo superiore alla durata di una basale temporanea.
 
-#### Restore reachability of the pump
+#### Ripristinare la raggiungibilità del micro
 
-* When AAPS reports a **pump unreachable** alarm, first release the keylock and **press any key on the pump** (e.g. "down" button). As soon as the pump display has turned off, tap **Refresh** on the Accu-Chek Combo pump screen (**Manage** > **Pump**). Di solito poi la comunicazione funziona di nuovo.
-* Se non basta, riavvia lo smartphone. After the restart, AAPS will be reactivated and a new connection will be established with the pump.
+* Quando AAPS segnala un allarme **micro irraggiungibile**, sblocca prima il blocco tasti e **premi un tasto qualsiasi sul micro** (per esempio il tasto "giù"). Appena il display del micro si spegne, tocca **Aggiorna** sulla schermata del micro Accu-Chek Combo (**Gestisci** > **Micro**). Di solito poi la comunicazione funziona di nuovo.
+* Se non basta, riavvia lo smartphone. Dopo il riavvio AAPS viene riattivata e viene stabilita una nuova connessione con il micro.
 
-* The tests with different smartphones have shown that certain smartphones trigger the "pump unreachable" error more often than others. See [AAPS Phones](#Phones-list-of-tested-phones) for successfully tested smartphones.
+* I test con vari smartphone hanno mostrato che certi smartphone causano l'errore "micro irraggiungibile" più spesso di altri. Vedi [Telefoni](#Phones-list-of-tested-phones) per gli smartphone testati con successo.
 
-#### Root causes and consequences of frequent communication errors
-* On phones with **low memory** (or **aggressive power-saving** settings), AAPS is often shut down. You can tell by the fact that the treatment buttons (QuickLaunch toolbar) on the main screen are not shown when opening AAPS because the system is initializing. Questo può far scattare "allarmi micro irraggiungibile" all'avvio. In the **Last connection** field of the pump screen (**Manage** > **Pump**), you can check when AAPS last communicated with the pump.
+#### Cause e conseguenze degli errori di comunicazione frequenti
+* Sui telefoni con **poca memoria** (o con impostazioni di **risparmio energetico aggressivo**) AAPS viene spesso chiusa. Lo si capisce dal fatto che i pulsanti dei trattamenti (barra QuickLaunch) nella schermata principale non compaiono all'apertura di AAPS, perché il sistema si sta inizializzando. Questo può far scattare "allarmi micro irraggiungibile" all'avvio. Nel campo **Ultima connessione** della schermata del micro (**Gestisci** > **Micro**) puoi controllare quando AAPS ha comunicato per l'ultima volta con il micro.
 
-![No connection to pump](../images/combo/combov2-tips-no-connection-to-pump.png)
+![Nessuna connessione al micro](../images/combo/combov2-tips-no-connection-to-pump.png)
 
 * Questo errore può scaricare più in fretta la batteria del micro, perché al riavvio dell'app il profilo basale viene letto dal micro.
-* It also increases the likelihood of causing the error that causes the pump to reject all incoming connections until a button on the pump is pressed.
+* Aumenta anche la probabilità di causare l'errore per cui il micro rifiuta tutte le connessioni in entrata finché non viene premuto un tasto sul micro.
 
 ### L'annullamento della basale temporanea non riesce
-* Occasionally, AAPS cannot automatically cancel a **TBR CANCELED** alert. Then you have to either tap **Refresh** on the Accu-Chek Combo pump screen or the alarm on the pump will need to be confirmed.
+* Ogni tanto AAPS non riesce a chiudere in automatico un avviso **TBR CANCELED**. Allora devi toccare **Aggiorna** sulla schermata del micro Accu-Chek Combo oppure confermare l'allarme sul micro.
 
-### Pump battery considerations
+### Considerazioni sulla batteria del micro
 
 #### Cambiare la batteria
-* After a **low battery** alarm, the battery should be changed as soon as possible to always have enough energy for a reliable Bluetooth communication with the smartphone, even if the phone is within a wider distance of the pump.
-* Even after a **low battery** alarm, the battery might be used for a significant amount of time. However, it is recommended to always have a fresh battery with you after a "low battery" alarm rang.
-* Before changing the battery, press on the **Loop** symbol on the main screen and select **Suspend loop** for 1 hour.
-* Wait for the phone to communicate with the pump and for the Bluetooth logo on the pump to fade.
+* Dopo un allarme di **batteria scarica**, la batteria va cambiata il prima possibile per avere sempre abbastanza energia per una comunicazione Bluetooth affidabile con lo smartphone, anche se il telefono è a una distanza maggiore dal micro.
+* Anche dopo un allarme di **batteria scarica**, la batteria può durare ancora a lungo. Si consiglia comunque di avere sempre con sé una batteria nuova dopo che è suonato un allarme di "batteria scarica".
+* Prima di cambiare la batteria, tocca il simbolo **Loop** nella schermata principale e seleziona **Sospendi loop** per 1 ora.
+* Aspetta che il telefono comunichi con il micro e che il logo Bluetooth sul micro si spenga.
 
 ![Bluetooth attivo](../images/combo/combo-tips-compo.png)
 
-* Release the key lock on the pump, put the pump into stop mode, confirm a possibly canceled temporary basal rate, and change the battery quickly.
-* You don't need to re-set the pump's clock after the battery change: AAPS automatically updates the pump's date and time.
-* Then put the pump back in run mode and select **Resume** when pressing on the **Suspended Loop** icon on the main screen.
-* AAPS will re-set a necessary temporary basal rate with the arrival of the next blood sugar value.
+* Sblocca il blocco tasti sul micro, metti il micro in modalità stop, conferma un'eventuale basale temporanea annullata e cambia la batteria in fretta.
+* Dopo il cambio della batteria non devi reimpostare l'orologio del micro: AAPS aggiorna automaticamente data e ora del micro.
+* Poi rimetti il micro in modalità di funzionamento e seleziona **Riprendi** toccando l'icona **Loop sospeso** nella schermata principale.
+* AAPS reimposterà un'eventuale basale temporanea necessaria all'arrivo del prossimo valore di glicemia.
 
 (Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)=
-#### Battery type and causes of short battery life
-* As intensive Bluetooth communication consumes a lot of energy, only use **high-quality batteries** like Energizer Ultimate Lithium, the "power one"s from the "large" Accu-Chek service pack, or if you are going for a rechargeable battery, use Eneloop batteries.
+#### Tipo di batteria e cause di una batteria che dura poco
+* Poiché la comunicazione Bluetooth intensa consuma molta energia, usa solo **batterie di alta qualità** come le Energizer Ultimate Lithium, le "power one" del "grande" service pack Accu-Chek, oppure, se vuoi una batteria ricaricabile, le Eneloop.
 
 ![Energizer](../images/combo/combo-tips-energizer.jpg) ![OnePower](../images/combo/combo-tips-power-one.png)
 
-Ranges for typical life time of the different battery types are as follows:
+Gli intervalli di durata tipici dei diversi tipi di batteria sono questi:
 * **Energizer Ultimate Lithium**: da 4 a 7 settimane
-* **Power One Alkaline** (Varta) from the service pack: 2 to 4 weeks
-* **Eneloop rechargeable** batteries (BK-3MCCE): 1 to 3 weeks
+* **Power One Alkaline** (Varta) del service pack: da 2 a 4 settimane
+* Batterie **ricaricabili Eneloop** (BK-3MCCE): da 1 a 3 settimane
 
-If your battery life is significantly shorter than the ranges given above, please check the following possible causes:
-* There are some variants of the screw-on battery cap of the Combo pump, which partially short circuit the batteries and drain them quickly. The caps without this problem can be recognized by the golden metal contacts.
-* If the pump clock does not "survive" a short battery change, it is likely that the capacitor is broken which keeps the clock running during a brief power outage. In this case, a replacement of the pump by Roche might help, which is not a problem during the warranty period.
-* The smart phone hardware and software (Android operating system and Bluetooth stack) also impact the battery lifetime of the pump, even though the exact factors are not completely known yet. If you have the opportunity, try another smartphone and compare battery lifetimes.
+Se la durata della tua batteria è molto più breve degli intervalli indicati sopra, controlla queste possibili cause:
+* Alcune varianti del coperchio a vite della batteria del micro Combo mettono in parziale cortocircuito le batterie e le scaricano in fretta. I coperchi senza questo problema si riconoscono dai contatti metallici dorati.
+* Se l'orologio del micro non "sopravvive" a un cambio batteria rapido, è probabile che sia rotto il condensatore che tiene in funzione l'orologio durante una breve interruzione di alimentazione. In questo caso può aiutare la sostituzione del micro da parte di Roche, che durante il periodo di garanzia non è un problema.
+* Anche l'hardware e il software dello smartphone (sistema operativo Android e stack Bluetooth) influenzano la durata della batteria del micro, anche se i fattori esatti non sono ancora del tutto noti. Se puoi, prova un altro smartphone e confronta la durata della batteria.
 
 ### Bolo esteso, bolo multiwave
-The OpenAPS algorithm does not support a parallel extended bolus or multiwave bolus. Ma si può ottenere un trattamento simile con queste alternative:
-* Use **e-Carbs** when entering carbs or using the Bolus wizard by entering the carbs of the full meal and the duration you expect the carbs to arrive as glucose in your blood. The system will then calculate small carbs equally distributed over the whole duration which will cause the algorithm to provide equivalent insulin dosing while still permanently checking the overall rise/decrease of the blood glucose level. For a multiwave bolus approach, you can also combine a smaller immediate bolus with e-carbs.
-* Prima di mangiare, imposta per diverse ore un target temporaneo **Pasto a breve** di 80 mg/dL (4,4 mmol/L) (premi sul target nella schermata principale, oppure **Gestisci** > **Target Temporaneo**). The duration should be based on the interval you would choose for an extended bolus. This will keep your target lower than usual and therefore increase the amount of insulin delivered.
-* Poi usa il **Calcolatore** per inserire tutti i carboidrati del pasto, ma non applicare direttamente i valori che suggerisce. If a multiwave-like bolus is to be delivered, correct the insulin dosage down. Depending on the meal, the algorithm now has to deliver additional SMBs or higher temporary basal rates to counteract the increase in blood sugar. Here, the safety limitation of the basal rate (Max U/h, Maximum basal IOB) should be very carefully experimented with and, if necessary, temporarily changed.
+L'algoritmo OpenAPS non supporta un bolo esteso o multiwave in parallelo. Ma si può ottenere un trattamento simile con queste alternative:
+* Usa gli **e-Carbs** quando inserisci i carboidrati o usi il Calcolatore: inserisci i carboidrati dell'intero pasto e il tempo in cui ti aspetti che arrivino come glucosio nel sangue. Il sistema calcola poi piccoli carboidrati distribuiti in modo uniforme per tutta la durata, così l'algoritmo eroga una dose di insulina equivalente continuando a controllare l'aumento o la diminuzione complessiva della glicemia. Per un approccio simile al bolo multiwave puoi anche combinare un bolo immediato più piccolo con gli e-carbs.
+* Prima di mangiare, imposta per diverse ore un target temporaneo **Pasto a breve** di 80 mg/dL (4,4 mmol/L) (premi sul target nella schermata principale, oppure **Gestisci** > **Target Temporaneo**). La durata dovrebbe basarsi sull'intervallo che sceglieresti per un bolo esteso. Così il target resta più basso del solito e quindi aumenta la quantità di insulina erogata.
+* Poi usa il **Calcolatore** per inserire tutti i carboidrati del pasto, ma non applicare direttamente i valori che suggerisce. Se si vuole erogare un bolo simile al multiwave, riduci la dose di insulina. A seconda del pasto, ora l'algoritmo deve erogare SMB aggiuntivi o basali temporanee più alte per contrastare l'aumento della glicemia. Qui il limite di sicurezza della basale (Max U/h, IOB massimo della basale) va sperimentato con molta cautela e, se necessario, modificato temporaneamente.
 
-* Don't use the extended or multiwave bolus directly on the pump. The driver does not support them (see [Before you begin](#combov2-before-you-begin)); if a multiwave bolus is given on the pump anyway, **AAPS** records it from the pump history as a normal bolus plus an extended bolus, so it is counted in IOB. An extended bolus does not work in a closed loop environment (see [this page](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) for details).
+* Non usare il bolo esteso o multiwave direttamente sul micro. Il driver non li supporta (vedi [Prima di iniziare](#combov2-before-you-begin)); se un bolo multiwave viene comunque erogato sul micro, **AAPS** lo registra dallo storico del micro come un bolo normale più un bolo esteso, quindi viene contato nell'IOB. Un bolo esteso non funziona in un ambiente di loop chiuso (vedi [questa pagina](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) per i dettagli).
 
 ### Allarmi durante l'erogazione del bolo
-* After each bolus, the driver reads the pump's bolus history. È un meccanismo di sicurezza per calcolare correttamente l'insulina attiva (IOB), anche quando un bolo viene erogato direttamente dal micro.
-* Before a bolus, if the pump history has a bolus that **AAPS** did not know about (for example, a bolus given directly on the pump), the requested bolus is **not given**, because it was calculated without that insulin. **AAPS** shows **The pump history has a bolus that AAPS did not know about. The requested bolus was not given...** Check the bolus history on the pump and your IOB. Se serve ancora un bolo, calcolalo di nuovo. This also applies when the unknown bolus is found on a new connection.
-* If the bolus was given but the pump history also had other boluses that **AAPS** did not know about, they are recorded now and **AAPS** asks you to check IOB before the next bolus.
-* If the connection to the pump is lost **during** a bolus, **AAPS** does not record 0 U: it shows how much the pump had given by then and warns that the pump may still give the rest. **Do not bolus again.** **AAPS** reads the real amount from the pump history at the next connection.
-* If the connection is lost while **AAPS** sends the bolus, it is not known whether the pump got it. Check the bolus history on the pump before the next bolus.
-* If **AAPS** cannot confirm that a bolus was delivered, it shows **Bolus delivery failed. Sembra che nessun bolo sia stato erogato. To be sure, please check the pump to avoid a double bolus and then bolus again.** Boluses are never retried automatically.
+* Dopo ogni bolo il driver legge lo storico dei boli del micro. È un meccanismo di sicurezza per calcolare correttamente l'insulina attiva (IOB), anche quando un bolo viene erogato direttamente dal micro.
+* Prima di un bolo, se lo storico del micro contiene un bolo che **AAPS** non conosceva (per esempio un bolo dato direttamente sul micro), il bolo richiesto **non viene erogato**, perché è stato calcolato senza quell'insulina. **AAPS** mostra **Lo storico del micro contiene un bolo che AAPS non conosceva. Il bolo richiesto non è stato erogato...** Controlla lo storico dei boli sul micro e il tuo IOB. Se serve ancora un bolo, calcolalo di nuovo. Vale anche quando il bolo sconosciuto viene trovato a una nuova connessione.
+* Se il bolo è stato erogato ma lo storico del micro conteneva anche altri boli che **AAPS** non conosceva, vengono registrati ora e **AAPS** ti chiede di controllare l'IOB prima del bolo successivo.
+* Se la connessione al micro si perde **durante** un bolo, **AAPS** non registra 0 U: mostra quanto il micro aveva erogato fino a quel momento e avverte che il micro potrebbe erogare ancora il resto. **Non fare di nuovo il bolo.** **AAPS** legge la quantità reale dallo storico del micro alla connessione successiva.
+* Se la connessione si perde mentre **AAPS** invia il bolo, non si sa se il micro l'abbia ricevuto. Controlla lo storico dei boli sul micro prima del bolo successivo.
+* Se **AAPS** non riesce a confermare che un bolo è stato erogato, mostra **Erogazione del bolo fallita. Sembra che nessun bolo sia stato erogato. Per essere sicuro, controlla il micro per evitare un doppio bolo e poi fai di nuovo il bolo.** I boli non vengono mai ripetuti automaticamente.
 
 ## Dove trovare aiuto
 
-Development of the Combo driver is done by the community on a **volunteer** basis. Prima di chiedere aiuto, per favore:
+Il driver del Combo è sviluppato dalla comunità su base **volontaria**. Prima di chiedere aiuto, per favore:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **Leggi** la sezione corrispondente di questa documentazione per capire come dovrebbe funzionare la funzione.
+2. **Chiedi** sul canale *#AAPS* di [Discord](https://discord.gg/4fQUWHZ4Mw), o in uno degli altri [canali della community](../GettingHelp/WhereCanIGetHelp.md).
+3. **Segnala un bug** cercando tra i [problemi già aperti](https://github.com/nightscout/AndroidAPS/issues); se il tuo non c'è, apri una [nuova segnalazione](https://github.com/nightscout/AndroidAPS/issues) e allega i tuoi [file di log](../GettingHelp/AccessingLogFiles.md).
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+Quando chiedi aiuto, indica marca e modello del telefono, versione di Android, versione di **AAPS**, e una descrizione semplice del problema (cosa è cambiato, quando ha funzionato l'ultima volta).

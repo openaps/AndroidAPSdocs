@@ -30,7 +30,7 @@ Tablo, her AAPS sürümü için bir bitiş tarihi göstermez. Sürümünüz list
 
 Android, her sistem sürümüne bir **API seviyesi** verir. Bu, uygulamaların kullandığı bir sayıdır. Örneğin API seviyesi 30, Android 11'dir. Aşağıdaki tablo, AAPS sürüm verilerindeki API seviyelerini kullanır. Her satırdaki AAPS sürümü, gösterilen API seviyesi için listelenen değerdir. Bu, yükleyebileceğiniz sürümlerin tam listesi değildir.
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+Telefonunuz için bir AAPS sürümü seçmek üzere [Sürüm notlarındaki Android sürümü ve AAPS sürümü rehberini](#maintenance-android-version-aaps-version) kullanın.
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
     const label = list => list.length === 1 ? list[0]
-      : list.length === 2 ? `${list[0]} and ${list[1]}`
-      : `${list[0]} to ${list[list.length - 1]}`;
+      : list.length === 2 ? `${list[0]} ve ${list[1]}`
+      : `${list[0]} ile ${list[list.length - 1]} arası`;
     showRows('aaps-eol-versions', groups.reverse().map(g => [label(g.versions), g.endDate]));
     showRows('aaps-eol-android', android.map(entry => [
       entry.minAndroid === entry.maxAndroid
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Could not load AAPS version data. Lütfen daha sonra tekrar deneyin.';
+    status.textContent = 'AAPS sürüm verileri yüklenemedi. Lütfen daha sonra tekrar deneyin.';
   }
 });
 </script>

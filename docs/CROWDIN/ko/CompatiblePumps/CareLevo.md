@@ -121,7 +121,7 @@ CareLevo 드라이버는 **AAPS**에 새로 추가되었습니다. 첫 번째 �
 
 위험 알람으로 패치가 멈춘 경우에는 알람에 대신 **사용 종료** 버튼이 표시됩니다. 이 버튼을 누르면 같은 방법으로 패치가 폐기됩니다.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+패치에 연결할 수 없어도 패치를 폐기할 수 있습니다. **AAPS**는 패치를 제거하고 그 임시 기저와 확장 볼러스를 더 이상 계산하지 않지만, 패치 자체에는 중지 명령이 전달되지 않았습니다. **AAPS**가 다음과 같이 경고합니다: *패치에 연결할 수 없었습니다. 패치는 AAPS에서 제거되었지만 중지되지 않았으며, 아직 인슐린을 주입할 수 있습니다. 패치를 떼어 내십시오.* 즉시 패치를 몸에서 떼어 내십시오.
 
 (carelevo-alarms-and-notifications)=
 

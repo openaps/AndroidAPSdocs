@@ -38,7 +38,7 @@
 
 * На экране помпы нажмите **Сопряжение**. **AAPS** ищет помпы поблизости.
 
-* Нажмите на свою помпу в списке. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* Нажмите на свою помпу в списке. Если в вашем телефоне еще есть старое Bluetooth-сопряжение с этой помпой (например, после того как сопряжение было удалено на самой помпе или помпа была сопряжена с другим телефоном), **AAPS** сначала удаляет его и начинает новое сопряжение. Удалять помпу в настройках Bluetooth Android не нужно.
     
     ![Экран сопряжения со списком найденных помп Dana](../images/DanaRS_i_Pairing.png)
 

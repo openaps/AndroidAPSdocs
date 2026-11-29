@@ -73,7 +73,7 @@ HbA1c: odhad výsledného glykovaného hemoglobínu na základe priemeru meraní
 
 - **Graf**: jeden deň od polnoci do polnoci. Čiara je **Medián** (polovica vašich hodnôt v danej hodine bola nižšia, polovica vyššia). Okolo nej jedno pásmo obsahuje strednú polovicu vašich hodnôt (**25–75%**) a širšie pásmo väčšinu z nich (**10–90%**). Úzke pásmo znamená, že vaša glykémia je v danej hodine zo dňa na deň podobná. Prerušované čiary označujú vašu hodnotu **Dolná značka**, 140 mg/dl (7,8 mmol/l) a vašu hodnotu **Horná značka**.
 - **Prehľad glykémie**: čas strávený vo vašom rozsahu, v úzkom rozsahu (70–140 mg/dl alebo 3,9–7,8 mmol/l), nad vaším rozsahom a pod ním, potom **Priemer** a **Medián** vašej glykémie. Váš rozsah tvoria **Dolná značka** a **Horná značka** nastavené v časti [Rozsah pre zobrazenie](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Rovnako ako vyššie uvedený HbA1c sa nemusia zhodovať s vašimi výsledkami HbA1c z krvi.
+- **eA1c** a **GMI**: dva odhady HbA1c vypočítané z hodnôt vášho CGM, zobrazené v % a pod nimi rovnaká hodnota v mmol/mol. Rovnako ako vyššie uvedený HbA1c sa nemusia zhodovať s vašimi výsledkami HbA1c z krvi.
 - **SD** (smerodajná odchýlka) a **CV** (variačný koeficient): ako veľmi vaša glykémia kolíše. Nižšia hodnota znamená stabilnejšiu glykémiu.
 - **Dni**: počet dní, z ktorých sa použili dáta z CGM.
 

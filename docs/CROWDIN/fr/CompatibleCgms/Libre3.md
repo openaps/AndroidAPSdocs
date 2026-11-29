@@ -69,7 +69,7 @@ Après un changement de capteur, xDrip détecte automatiquement le nouveau capte
 
 ![Terminer le capteur](../images/libre3/step_14.jpg)
 
-Remarque : quand deux capteurs sont actifs, Juggluco envoie à xDrip la valeur la plus récente de l'un ou l'autre capteur. If the sensors are not calibrated to read BG similarly, this may result in jumpy BG values being reported to xDrip. Si vous terminez le mauvais capteur, vous pouvez le réactiver simplement en scannant ce capteur.
+Remarque : quand deux capteurs sont actifs, Juggluco envoie à xDrip la valeur la plus récente de l'un ou l'autre capteur. Si les capteurs ne sont pas étalonnés pour mesurer la glycémie de la même façon, xDrip peut recevoir des glycémies qui sautent. Si vous terminez le mauvais capteur, vous pouvez le réactiver simplement en scannant ce capteur.
 
 ## Passer le capteur de l'application Libre 3 à Juggluco et inversement
 
@@ -99,4 +99,4 @@ Pour passer de l'application Libre 3 à Juggluco, vous devez forcer l'arrêt de 
 
 Instructions d'origine : [site web jkaltes](https://www.juggluco.nl/Juggluco/libre3/)
 
-Additional GitHub repo: [GitHub link](https://github.com/maheini/FreeStyle-Libre-3-patch)
+Autre dépôt GitHub : [lien GitHub](https://github.com/maheini/FreeStyle-Libre-3-patch)

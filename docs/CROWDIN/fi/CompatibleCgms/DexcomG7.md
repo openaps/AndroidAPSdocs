@@ -1,154 +1,154 @@
-# Dexcom G7, ONE+ and Stelo
+# Dexcom G7, ONE+ ja Stelo
 
 
-## Fundamental in advance
+## Tärkeää tietää etukäteen
 
-Noteworthy is the fact that the G7, ONE+ and Stelo systems, compared to the G6, do not smooth the values, neither in the app, nor in the reader. More details about this [here](https://www.dexcom.com/en-us/faqs/why-does-past-cgm-data-look-different-from-past-data-on-receiver-and-follow-app).
+On huomattava, että G7-, ONE+- ja Stelo-järjestelmät eivät G6:sta poiketen tasoita arvoja, eivät sovelluksessa eivätkä näyttölaitteessa. Lisätietoja [täällä](https://www.dexcom.com/en-us/faqs/why-does-past-cgm-data-look-different-from-past-data-on-receiver-and-follow-app).
 
 ```{admonition} Smoothing method 
-Read [Smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) suggestions to use for Dexcom G7/ONE+/Stelo
+Lue Dexcom G7/ONE+/Stelo -järjestelmille suositellut [tasoitusmenetelmät](../CompatibleCgms/SmoothingBloodGlucoseData.md)
 ```
 
-## 1. xDrip (direct connection to G7, ONE+ or Stelo)
+## 1. xDrip (suora yhteys G7:ään, ONE+:aan tai Steloon)
 
-- xDrip connects to the sensor itself: uninstall the Dexcom app, as only one app can connect to the sensor. To keep the Dexcom app, use [xDrip Companion App](#DexcomG7-xdrip-companion-app) instead.
-- Follow the instructions here: [xDrip G7, ONE+ and Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html). A recent xDrip release is required — see the linked page for the minimum version.
+- xDrip muodostaa yhteyden suoraan sensoriin: poista Dexcom-sovellus, koska vain yksi sovellus voi olla yhteydessä sensoriin. Jos haluat pitää Dexcom-sovelluksen, käytä sen sijaan [xDrip Companion App](#DexcomG7-xdrip-companion-app) -tilaa.
+- Noudata näitä ohjeita: [xDrip G7, ONE+ and Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html). Tarvitset tuoreen xDrip-version – katso vähimmäisversio linkitetyltä sivulta.
 - Valitse xDrip kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
 
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- Säädä xDripin asetukset xDrip-asetukset-sivun ohjeiden mukaan: [xDrip-asetukset](../CompatibleCgms/xDrip.md).
 
-## 2. Build Your Own Dexcom App (G7 only)
+## 2. Build Your Own Dexcom App (vain G7)
 
 ```{admonition} Old app version
 :class: warning
-Dexcom BYODA is now a very old version of the app and cannot be updated. Not available for ONE+ or Stelo.
+Dexcom BYODA on nyt hyvin vanha sovellusversio, eikä sitä voi päivittää. Ei saatavilla ONE+:lle eikä Stelolle.
 ```
 
--   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) supports local broadcast to AAPS
+-   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) tukee paikallista lähetystä (local broadcast) AAPS:ään
 
--   This app lets you use your Dexcom G7 with any Android smartphone.
--   Uninstall the original Dexcom app
--   Install the downloaded apk
--   Enter sensor code in patched app
--   After a short time BYODA should pick up the sensor signal.
+-   Tämän sovelluksen avulla voit käyttää Dexcom G7 -järjestelmää millä tahansa Android-älypuhelimella.
+-   Poista alkuperäinen Dexcom-sovellus
+-   Asenna ladattu apk-tiedosto
+-   Syötä sensorin koodi muokattuun (patched) sovellukseen
+-   Hetken kuluttua BYODA:n pitäisi löytää sensorin signaali.
 
 (DexcomG7-xdrip-companion-app)=
 
-## 3. xDrip Companion App (G7, ONE+ and Stelo)
+## 3. xDrip Companion App (G7, ONE+ ja Stelo)
 
-The official Dexcom app stays connected to the sensor. xDrip reads the glucose values from the notifications of the Dexcom app and sends them to **AAPS**.
+Virallinen Dexcom-sovellus pysyy yhteydessä sensoriin. xDrip lukee glukoosiarvot Dexcom-sovelluksen ilmoituksista ja lähettää ne **AAPS**:lle.
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** ei pidä Companion App -tilassa olevaa xDripiä [luotettuna verensokeritietojen lähteenä](#GettingStarted-TrustedBGSource): SMB:itä ei sallita aina.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+Jos haluat lukea Dexcom-sovelluksen ilmoitukset ilman xDripiä luotettuna tietolähteenä, käytä [Ilmoitusten lukijaa](#DexcomG7-notification-reader).
 ```
 
-### Read the Dexcom app notifications
+### Dexcom-sovelluksen ilmoitusten lukeminen
 
-- Keep the Dexcom app installed and connected to the sensor. Its notifications must stay visible: do not silence or hide them.
-- Download and install [xDrip](https://github.com/NightscoutFoundation/xDrip). Use the same glucose units in xDrip as in the Dexcom app.
-- In xDrip, go to **Settings** > **Hardware Data Source** and select **Companion App**.
+- Pidä Dexcom-sovellus asennettuna ja yhteydessä sensoriin. Sen ilmoitusten on pysyttävä näkyvissä: älä mykistä tai piilota niitä.
+- Lataa ja asenna [xDrip](https://github.com/NightscoutFoundation/xDrip). Käytä xDripissä samoja glukoosiyksiköitä kuin Dexcom-sovelluksessa.
+- Siirry xDripissä kohtaan **Settings** > **Hardware Data Source** ja valitse **Companion App**.
 
   ![xDrip Hardware Data Source: Companion App](../images/xDrip_Companion_DataSource.png)
 
-- xDrip asks for permission to read notifications. Tap **OK**, then select **xDrip** in the list and turn on **Allow notification access**.
+- xDrip pyytää lupaa lukea ilmoituksia. Napauta **OK**, valitse sitten luettelosta **xDrip** ja ota käyttöön **Allow notification access**.
 
-  ![Notification access list](../images/xDrip_Companion_NotificationAccess1.png)
+  ![Ilmoitusten käyttöoikeusluettelo](../images/xDrip_Companion_NotificationAccess1.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because xDrip was not installed from the Play Store:
+- Jos **Salli ilmoitusten käyttöoikeus** on harmaana (*Rajoitetun asetuksen hallitsema*), Android estää sen, koska xDripiä ei ole asennettu Play Kaupasta:
 
-  ![Notification access controlled by restricted setting](../images/xDrip_Companion_Restricted.png)
+  ![Ilmoitusten käyttöoikeutta hallitsee rajoitettu asetus](../images/xDrip_Companion_Restricted.png)
 
-  Open the xDrip app info (long press the xDrip icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Then go back to the notification access screen and allow it.
+  Avaa xDripin sovelluksen tiedot (paina pitkään xDrip-kuvaketta > **Sovelluksen tiedot**), napauta oikean yläkulman kolmen pisteen valikkoa ja valitse **Salli rajoitetut asetukset**. Palaa sitten ilmoitusten käyttöoikeusnäyttöön ja salli käyttöoikeus.
 
-  ![App info: Allow restricted settings](../images/xDrip_Companion_AllowRestricted.png)
+  ![Sovelluksen tiedot: Salli rajoitetut asetukset](../images/xDrip_Companion_AllowRestricted.png)
 
-  ![Notification access allowed for xDrip](../images/xDrip_Companion_NotificationAccess2.png)
+  ![Ilmoitusten käyttöoikeus sallittu xDripille](../images/xDrip_Companion_NotificationAccess2.png)
 
-- Readings appear in xDrip when the Dexcom app shows a new value. If nothing appears, you may need to start a sensor in xDrip: this has no effect on the real sensor. Stelo gives a reading every 15 minutes in this mode.
+- Lukemat näkyvät xDripissä, kun Dexcom-sovellus näyttää uuden arvon. Jos mitään ei näy, sinun on ehkä käynnistettävä sensori xDripissä: tämä ei vaikuta oikeaan sensoriin. Tässä tilassa Stelo antaa lukeman 15 minuutin välein.
 
 ### Companion Bluetooth (G7)
 
-When the Dexcom app is connected to a G7 sensor, xDrip can also listen to the readings the sensor sends to the Dexcom app over Bluetooth. xDrip does not pair with the sensor and you do not need to enter the sensor code: the Dexcom app stays in control.
+Kun Dexcom-sovellus on yhteydessä G7-sensoriin, xDrip voi myös kuunnella lukemia, joita sensori lähettää Dexcom-sovellukselle Bluetoothin kautta. xDrip ei yhdisty sensoriin pariksi, eikä sinun tarvitse syöttää sensorin koodia: Dexcom-sovellus pysyy ohjauksessa.
 
-With **Companion Bluetooth**, xDrip gets the exact time and trend of each reading from the sensor, instead of the time the notification appeared, and fills gaps when the phone was out of range (backfill).
+**Companion Bluetooth** -toiminnon avulla xDrip saa sensorilta kunkin lukeman tarkan ajan ja trendin ilmoituksen ilmestymisajan sijaan, ja se täyttää aukot, kun puhelin on ollut kantaman ulkopuolella (backfill).
 
-- In xDrip, go to **Settings** > **Less common settings** > **Bluetooth Settings** and enable **Companion Bluetooth**.
+- Siirry xDripissä kohtaan **Settings** > **Less common settings** > **Bluetooth Settings** ja ota käyttöön **Companion Bluetooth**.
 
   ![xDrip Bluetooth Settings: Companion Bluetooth](../images/xDrip_Companion_Bluetooth.png)
 
-- This does not work on all phones and Android versions. Disable it if you see problems.
+- Tämä ei toimi kaikissa puhelimissa ja Android-versioissa. Poista se käytöstä, jos huomaat ongelmia.
 - Jos vanha Dexcom-sensori on yhä puhelimen Bluetooth-luettelossa, xDrip saattaa kuunnella väärää sensoria: unohda käyttämättömät sensorit Androidin kohdassa **Asetukset** > **Yhdistetyt laitteet**.
-- Companion Bluetooth is made for the G7. With ONE+ and Stelo, rely on notifications.
+- Companion Bluetooth on tehty G7:lle. ONE+:n ja Stelon kanssa luota ilmoituksiin.
 
-### Configuration in AAPS
+### AAPS:n asetukset
 
 - Valitse xDrip kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- Säädä xDripin asetukset xDrip-asetukset-sivun ohjeiden mukaan: [xDrip-asetukset](../CompatibleCgms/xDrip.md).
 
-## 4. Juggluco (G7 and ONE+)
+## 4. Juggluco (G7 ja ONE+)
 
-Version 9.0+ required
+Vaatii version 9.0 tai uudemman
 
-- Disable the app previously connected to the sensor: Uninstall the app or use "Force Stop." Disable "Nearby Devices" permission in app settings. Restrict the app's battery usage.
+- Poista käytöstä sovellus, joka oli aiemmin yhteydessä sensoriin: poista sovellus tai käytä toimintoa ”Force Stop”. Poista sovelluksen asetuksista käyttöoikeus ”Nearby Devices”. Rajoita sovelluksen akun käyttöä.
 
-- Forget the sensor in Bluetooth settings: In Android settings, find the sensor in bonded devices and select "Forget." Dexcom G7 sensor names start with DXCM.
+- Unohda sensori Bluetooth-asetuksissa: etsi Androidin asetuksista sensori pariksi yhdistettyjen laitteiden (bonded devices) joukosta ja valitse ”Unohda”. Dexcom G7 -sensoreiden nimet alkavat kirjaimilla DXCM.
 
-- Avoid interference from other sensors: Keep old Dexcom sensors out of Bluetooth range.
+- Vältä muiden sensoreiden aiheuttamia häiriöitä: pidä vanhat Dexcom-sensorit Bluetooth-kantaman ulkopuolella.
 
-- Connect the G7 sensor to Juggluco: Open Juggluco → Left menu → Photo. Scan the data matrix on the G7 sensor's applicator. Wait up to 5 minutes for Juggluco to find the sensor.
+- Yhdistä G7-sensori Jugglucoon: avaa Juggluco → Left menu → Photo. Skannaa data matrix -koodi G7-sensorin asettimesta. Odota enintään 5 minuuttia, että Juggluco löytää sensorin.
 
-- Pairing requirements: Agree to pair the sensor with Juggluco. Ensure the screen isn’t locked during pairing. If pairing fails, wait 5 minutes before trying again.
+- Pariksi yhdistämisen edellytykset: hyväksy sensorin yhdistäminen pariksi Jugglucon kanssa. Varmista, ettei näyttö ole lukittuna yhdistämisen aikana. Jos yhdistäminen epäonnistuu, odota 5 minuuttia ennen kuin yrität uudelleen.
 
-- Exception: Wear OS watches can bond without pressing an agree button.
+- Poikkeus: Wear OS -kellot voivat yhdistyä pariksi (bond) ilman hyväksyntäpainikkeen painamista.
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. Ilmoitusten lukija (G7, ONE+ ja Stelo)
 
-The official Dexcom app stays connected to the sensor. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+Virallinen Dexcom-sovellus pysyy yhteydessä sensoriin. **AAPS** lukee glukoosiarvon suoraan Dexcom-sovelluksen ilmoituksesta ilman muita sovelluksia välissä.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Dexcom G7-, ONE+- ja Stelo-sovellusten lukemat ovat [luotettu verensokeritietojen lähde](#GettingStarted-TrustedBGSource): SMB:t voidaan sallia aina.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+Muihin tällä sivulla kuvattuihin tapoihin verrattuna Ilmoitusten lukijalla on rajoituksia:
 
 - **Ei trendinuolta** eikä **puuttuvien lukemien täydennystä (backfill)**: lukemat, jotka jäivät saamatta puhelimen ollessa pois päältä tai kantaman ulkopuolella, menetetään.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- Jokainen lukema saa ajan, jolloin ilmoitus ilmestyi, eikä sensorilukeman tarkkaa aikaa.
+- Vain arvot välillä 40–405 mg/dL (2,2–22,5 mmol/L) luetaan. ”LOW”- ja ”HIGH”-arvoja ei lueta.
+- Stelo antaa lukeman 15 minuutin välein.
 
-### Set up the Dexcom app
+### Dexcom-sovelluksen käyttöönotto
 
-- Keep the Dexcom app installed and connected to the sensor.
-- Make sure the Dexcom app shows the current glucose value in its notification. Its notifications must stay visible: do not silence or hide them.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- Pidä Dexcom-sovellus asennettuna ja yhteydessä sensoriin.
+- Varmista, että Dexcom-sovellus näyttää nykyisen glukoosiarvon ilmoituksessaan. Sen ilmoitusten on pysyttävä näkyvissä: älä mykistä tai piilota niitä.
+- Käytä Dexcom-sovelluksessa samoja glukoosiyksiköitä (mg/dL tai mmol/L) kuin **AAPS**:ssä. Muuten **AAPS** ei pysty lukemaan arvoa.
 
-### Configuration in AAPS
+### AAPS:n asetukset
 
 - Valitse **Ilmoitusten lukija** kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source) ja vahvista vaihto.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![Verensokerilähde: Ilmoitusten lukija valittuna](../images/NotificationReader_BgSource.png)
 
 - Kun palaat päänäkymään, **AAPS** näyttää ilmoituksen **Käyttöoikeuksia tarvitaan**. Napauta **Ilmoitusten käyttöoikeus** -kohdan vieressä **Myönnä**.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![Käyttöoikeuksia tarvitaan: Ilmoitusten käyttöoikeus](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android avaa luettelon sovelluksista, joilla on ilmoitusten käyttöoikeus (sen nimi riippuu Android-versiosta, esimerkiksi *Notification read, reply & control*). Valitse **AAPS**, ota käyttöön **Allow notification access** ja vahvista valitsemalla **Allow**.
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android pyytää sallimaan ilmoitusten käyttöoikeuden AAPS:lle](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android varoittaa, että **AAPS** voisi lukea kaikki ilmoituksesi. **AAPS** lukee vain tuettujen CGM-sovellusten ilmoitukset ja jättää kaikki muut huomiotta.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![Ilmoitusten käyttöoikeus sallittu AAPS:lle](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Then go back to the notification access screen and allow it.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- Jos **Salli ilmoitusten käyttöoikeus** on harmaana (*Rajoitetun asetuksen hallitsema*), Android estää sen, koska **AAPS**:ää ei ole asennettu Play Kaupasta. Avaa **AAPS**:n sovelluksen tiedot (paina pitkään **AAPS**-kuvaketta > **Sovelluksen tiedot**), napauta oikean yläkulman kolmen pisteen valikkoa ja valitse **Salli rajoitetut asetukset**. Palaa sitten ilmoitusten käyttöoikeusnäyttöön ja salli käyttöoikeus.
+- Lukemat näkyvät **AAPS**:ssä, kun Dexcom-sovellus näyttää uuden arvon.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Jos Dexcom-sovelluksen ilmoituksessa näkyy useampi kuin yksi glukoosiarvo tai ei yhtään, **AAPS** ohittaa kyseisen ilmoituksen.
 ```

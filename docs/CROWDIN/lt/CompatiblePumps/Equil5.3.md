@@ -10,8 +10,8 @@
 ## Pompos galimybės su AAPS
 
 * Pompa be vamzdelio (patch), kuri ryšį su **AAPS** palaiko per telefono vidinį Bluetooth, be papildomo ryšio įrenginio.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** Equil laiko patch pompa su 200 V rezervuaru: pagrindiniame ekrane rodomi tokios pompos būsenos indikatoriai. Rezervuaro pildymas, sistemos užpildymas (prime) ir baterijos keitimas atliekami pompos vedliuose, todėl **Baterijos keitimas** nesiūlomas.
+* **Užpildymas** siūlomas meniu **Valdymas**, QuickLaunch ir išskleistame būsenos skydelyje pagrindiniame ekrane. Naudokite jį tik tada, kai pompa yra **nuimta nuo pagrindo**, kad insulinas ištekėtų į orą: kaip ir bet koks užpildymas, jis neįskaičiuojamas į AIO, todėl užpildant prie pagrindo pritvirtintą pompą suleidžiamas insulinas, apie kurį ciklas nežino.
 * Kol pompa sustabdyta, **AAPS** įrašo 0 V/val. laikiną bazę, todėl į AIO neįskaičiuojamas joks bazinis insulinas.
 * Vasaros laiko ir laiko juostos pakeitimus reikia tvarkyti rankiniu būdu.
 
@@ -43,7 +43,7 @@ Equil nustatymus atidarykite mygtuku **Parametrai** **Equil** kortelėje arba kr
 ![Equil tvarkyklės nustatymai](../images/v4/Pumps/equil_settings.png)
 
 * **Senkančios baterijos aliarmas**: įspėja, kai pompos baterija senka.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Mažo insulino likučio aliarmas**: įspėja, kai rezervuare lieka mažai insulino.
 * **Perspėjimo tonas**: kaip pompa jus perspėja: **Nutildyti**, **Tik vibravimas**, **Tik garsas** arba **Vibracija ir garsas**.
 * **Boluso greitis**: kaip greitai suleidžiamas bolusas: **1,5 V/min (standartinis)**, **3 V/min**, **6 V/min** arba **12 V/min**. Greitesni bolusai gali sukelti daugiau užsikimšimo aliarmų.
 

@@ -1,24 +1,24 @@
-# Development branch
+# ענף הפיתוח
 
 ```{warning}
-Dev branch is for the further development of AAPS only. It should be used on a separate phone for testing <font color="#FF0000">**not for actual looping!**</font>
+ענף dev מיועד רק להמשך הפיתוח של AAPS. יש להשתמש בו בטלפון נפרד לצורך בדיקות <font color="#FF0000">**ולא להפעלת לולאה בפועל!**</font>
 ```
 
-The most stable version of AAPS to use is that in the [Master branch](https://github.com/nightscout/AndroidAPS/tree/master). It is advised to stay on the Master branch for actual looping.
+הגרסה היציבה ביותר של AAPS לשימוש היא זו שב[ענף Master](https://github.com/nightscout/AndroidAPS/tree/master). מומלץ להישאר בענף Master להפעלת לולאה בפועל.
 
-The dev version of AAPS is only for developers and testers comfortable dealing with stacktraces, looking through log files and maybe firing up the debugger to produce bug reports that are helpful to the developers (in short: people that know what they are doing without being assisted!). Therefore many unfinished features are disabled. כדי להפעיל תכונות אלה, יש להיכנס ל**מצב הנדסה** (Engineering Mode) באמצעות יצירת קובץ בשם `engineering_mode` בתיקייה /AAPS/extra. Enabling the engineering mode might break the loop entirely.
+גרסת dev של AAPS מיועדת רק למפתחים ולבודקים שמרגישים בנוח להתמודד עם עקבות מחסנית, לעיין בקובצי יומן ואולי להפעיל את מנפה השגיאות כדי להפיק דיווחי באגים שיועילו למפתחים (בקצרה: אנשים שיודעים מה הם עושים ללא סיוע!). לכן תכונות רבות שטרם הושלמו מושבתות. כדי להפעיל תכונות אלה, יש להיכנס ל**מצב הנדסה** (Engineering Mode) באמצעות יצירת קובץ בשם `engineering_mode` בתיקייה /AAPS/extra. הפעלת מצב ההנדסה עלולה לשבש לחלוטין את הלולאה.
 
-However, the Dev branch is a good place to see what features are being tested and to help iron out the bugs and give feedback on how the new features work in practice. Often people will test the Dev branch on an old phone and pump until they are confident it is stable - any use of it is at your own risk. When testing any new features, remember that you are choosing to test a still-in-development feature. עשו זאת באחריותכם בלבד ובזהירות הראויה כדי לשמור על בטיחותכם.
+עם זאת, ענף Dev הוא מקום טוב לראות אילו תכונות נבדקות, לעזור לפתור באגים ולתת משוב על אופן הפעולה של התכונות החדשות בפועל. לעיתים קרובות משתמשים בודקים את ענף Dev בטלפון ובמשאבה ישנים עד שהם בטוחים שהוא יציב. כל שימוש בו הוא באחריותכם בלבד. כאשר אתם בודקים תכונות חדשות, זכרו שאתם בוחרים לבדוק תכונה שעדיין נמצאת בפיתוח. עשו זאת באחריותכם בלבד ובזהירות הראויה כדי לשמור על בטיחותכם.
 
-If you find a bug or think something wrong has happened when using the Dev branch, then view the [issues tab](https://github.com/nightscout/AndroidAPS/issues) to check whether anyone else has found it, or add it yourself if not. ככל שמשתפים כאן יותר מידע, כך ייטב (אל תשכחו שייתכן שיהיה צורך לשתף את [קובצי היומן](../GettingHelp/AccessingLogFiles.md)). The new features can also be discussed on [discord](https://discord.gg/4fQUWHZ4Mw).
+אם מצאתם באג או שאתם חושבים שמשהו השתבש בעת השימוש בענף Dev, עיינו ב[לשונית issues](https://github.com/nightscout/AndroidAPS/issues) כדי לבדוק אם מישהו אחר כבר מצא אותו, ואם לא, הוסיפו דיווח בעצמכם. ככל שמשתפים כאן יותר מידע, כך ייטב (אל תשכחו שייתכן שיהיה צורך לשתף את [קובצי היומן](../GettingHelp/AccessingLogFiles.md)). ניתן לדון בתכונות החדשות גם ב-[discord](https://discord.gg/4fQUWHZ4Mw).
 
-A dev version has an expiration date. This seems inconvenient when using it satisfactorily, but serves a purpose. כאשר בשימוש רק גרסת dev אחת, קל יותר לעקוב אחר הבאגים שאנשים מדווחים עליהם. The developers do not want to be in a position where there are three versions of dev in the wild where bugs are fixed in some and not others, and people continue to report the fixed ones.
+לגרסת dev יש תאריך תפוגה. הדבר נראה לא נוח כשהגרסה פועלת לשביעות רצונכם, אך יש לכך מטרה. כאשר בשימוש רק גרסת dev אחת, קל יותר לעקוב אחר הבאגים שאנשים מדווחים עליהם. המפתחים אינם רוצים להגיע למצב שבו יש בשימוש שלוש גרסאות dev, שבהן באגים תוקנו בחלק מהגרסאות ובאחרות לא, ואנשים ממשיכים לדווח על באגים שכבר תוקנו.
 
 (branch-ci-test)=
 
-## Test a specific branch (branch-ci)
+## בדיקת ענף מסוים (branch-ci)
 
-To build a test branch, select branch-ci, which allows you to choose a specific branch for APK creation. You can use this method when you need to test the dev branch.
+כדי לבנות ענף לבדיקה, בחרו branch-ci, המאפשר לבחור ענף מסוים ליצירת APK. ניתן להשתמש בשיטה זו כאשר עליכם לבדוק את ענף dev.
 
 ![aaps_ci_branch_ci1](../images/Building-the-App/CI/aaps_ci_branch_ci1.png)
 
@@ -26,11 +26,11 @@ To build a test branch, select branch-ci, which allows you to choose a specific 
 
 (github-pr-test)=
 
-## Test items in a pull request (GitHub CI actions deploy)
+## בדיקת פריטים בבקשת משיכה (GitHub CI actions deploy)
 
-Available from 3.3.2.1.dev
+זמין החל מ-3.3.2.1.dev
 
-- Suitable for testers or those helping with testing.
+- מתאים לבודקים או למי שמסייעים בבדיקות.
 
 ```{eval-rst}
 .. raw:: html
@@ -53,20 +53,20 @@ Available from 3.3.2.1.dev
 
 - Target repository: המאגר שמכיל את ה-PR, בתבנית owner/repo. יש להשאיר את ברירת המחדל **nightscout/AndroidAPS**, אלא אם התבקשתם להשתמש במאגר אחר (רק מפתחים צריכים לעשות זאת).
 
-- PR number: Please enter the PR number that you want to test.
+- PR number: הזינו את מספר ה-PR שברצונכם לבדוק.
 
-- PR reference types: PR reference types include two options:
+- PR reference types: סוגי ההפניות ל-PR כוללים שתי אפשרויות:
     
     - head:
-    - Fetches the actual content from the PR author’s branch (i.e., the original commit history without any merge operations).
+    - מאחזר את התוכן בפועל מהענף של יוצר ה-PR (כלומר, את היסטוריית הקומיטים המקורית ללא פעולות מיזוג).
     - הדבר שקול למצב המקורי של ענף ה-PR, כאילו אוחזר ישירות מ-fork או מענף תכונה.
     
     - merge:
     
-    - Fetches the result of GitHub’s pre-simulated merge of the PR into the target branch (e.g., dev).
-    - This is a virtual merge commit automatically created by GitHub.
-    - This commit only exists when the PR has no conflicts and is mergeable.
+    - מאחזר את תוצאת המיזוג המדומה מראש של ה-PR לענף היעד (למשל dev), שמבצע GitHub.
+    - זהו קומיט מיזוג וירטואלי שנוצר אוטומטית על ידי GitHub.
+    - קומיט זה קיים רק כאשר ל-PR אין התנגשויות וניתן למזג אותו.
     
     - variant:
     
-    - Please refer to [variant](#browserbuild-variant)
+    - ראו [וריאנט](#browserbuild-variant)

@@ -1,18 +1,18 @@
-# Making changes to your AAPS configuration
+# AAPS:n kokoonpanon muuttaminen
 
 Kun olet käynyt läpi **[ohjatun käyttöönoton](../SettingUpAaps/SetupWizard.md)**, sinun ei tarvitse ajaa koko ohjattua toimintoa uudelleen, jos haluat muuttaa vain osaa **AAPS**:n kokoonpanosta.
 
-There are three routes to change **AAPS**' configuration. As to which route you take, it is simply a matter of convenience or personal preference, as each route leads to the same settings.
+**AAPS**:n kokoonpanoa voi muuttaa kolmea reittiä. Reitin valinta on pelkkä mukavuus- tai makuasia, sillä jokainen reitti johtaa samoihin asetuksiin.
 
-These are as follows:
+Ne ovat:
 
 1. **Kokoonpano**-näkymä,
 2. **Asetukset**-näkymä tai
 3. lisäosan **Asetukset**, joka avataan sen kategoriasta **Kokoonpano**-näkymässä.
 
-Here we explain which option is most convenient for each situation:
+Tässä kerrotaan, mikä vaihtoehto on kätevin missäkin tilanteessa:
 
-## Configuration
+## Määritykset
 
 Avaa päänäkymän vasemman yläkulman **valikko** (☰) ja valitse **Kokoonpano**:
 
@@ -22,19 +22,19 @@ Avaa päänäkymän vasemman yläkulman **valikko** (☰) ja valitse **Kokoonpan
 
 Kokoonpano-näkymän ohjeet löytyvät [täältä](../SettingUpAaps/ConfigBuilder.md).
 
-## Settings
+## Asetukset
 
-Napauta päänäkymän oikean yläkulman **Asetukset**-kuvaketta (ratas). This opens the settings of **all enabled plugins in a single place**, grouped into expandable sections:
+Napauta päänäkymän oikean yläkulman **Asetukset**-kuvaketta (ratas). Tämä avaa **kaikkien käytössä olevien lisäosien asetukset yhdessä paikassa**, ryhmiteltyinä laajennettaviin osioihin:
 
 ![Asetukset-näkymä laajennettavine osioineen](../images/v4/Configuration/settings_overview.png)
 
-This is a good route if you are not really sure where to look for a configuration option, but it can be a bit tedious if you know you want to change the configuration for just one specific plugin.
+Tämä on hyvä reitti, jos et ole varma, mistä jokin asetus löytyy, mutta se voi olla hieman työläs, jos tiedät haluavasi muuttaa vain yhden tietyn lisäosan asetuksia.
 
-The documentation of the settings is available [here](../SettingUpAaps/Preferences.md).
+Asetusten ohjeet löytyvät [täältä](../SettingUpAaps/Preferences.md).
 
 ## Lisäosan asetukset
 
-Avaa **Kokoonpano**-näkymässä kategoria ja napauta ”**Asetukset**” käytössä olevan lisäosan alla. You are taken directly to the settings of **that plugin only**:
+Avaa **Kokoonpano**-näkymässä kategoria ja napauta ”**Asetukset**” käytössä olevan lisäosan alla. Pääset suoraan **vain kyseisen lisäosan** asetuksiin:
 
 ![Asetukset ja Avaa lisäosa käytössä olevan lisäosan alla](../images/v4/Configuration/configuration_open_plugin.png)
 

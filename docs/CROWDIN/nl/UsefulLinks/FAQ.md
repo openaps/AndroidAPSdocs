@@ -80,7 +80,7 @@ Je moet dezelfde noodapparatuur bij je hebben als elke andere T1D met insulinepo
 
 #### Hoe organiseer ik mijn back-ups?
 
-Exporteer je instellingen heel regelmatig: na elke wissel van pod of reservoir, na een wijziging van je profiel, als je een doel hebt gehaald, als je van pomp wisselt… Ook als er niets verandert: exporteer één keer per maand. Bewaar meerdere oude exportbestanden.
+Exporteer je instellingen heel regelmatig: na elke wissel van pod of reservoir, na een wijziging van je profiel, als je een leerdoel hebt gehaald, als je van pomp wisselt… Ook als er niets verandert: exporteer één keer per maand. Bewaar meerdere oude exportbestanden.
 
 **AAPS** kan dit voor je doen: het kan je instellingen automatisch exporteren (bijvoorbeeld met een [Automatisering](#ExportImportSettings-Automating-Settings-Export) na elke podwissel) en de export direct opslaan in een cloudmap (Google Drive). Zie [Back-ups maken en terugzetten](../Maintenance/ExportImportSettings.md).
 
@@ -272,16 +272,16 @@ De dev versie is bedoeld om te testen, niet om echt mee te loopen: lees [Develop
 
 Zo zet je de engineering modus aan:
 
-1. Zet een bestand met de naam `engineering_mode` in de submap `extra` van je AAPS map (de map die je in de Setup Wizard hebt gekozen, meestal `AAPS/extra`). Elk bestand is goed, zolang het de juiste naam heeft.
+1. Zet een bestand met de naam `engineering_mode` in de submap `extra` van je AAPS map (de map die je in de Installatiewizard hebt gekozen, meestal `AAPS/extra`). Elk bestand is goed, zolang het de juiste naam heeft.
 2. Start **AAPS** opnieuw, zodat het het bestand vindt.
 
 Tip: Maak een kopie van een bestaand logbestand en hernoem het naar "engineering_mode" (let op: geen bestandsextensie!).
 
-### Doelen
+### Leerdoelen
 
-#### Ik zit vast op een doel en heb hulp nodig.
+#### Ik zit vast op een leerdoel en heb hulp nodig.
 
-Lees eerst [De Doelen voltooien](../SettingUpAaps/CompletingTheObjectives.md). Zit je nog steeds vast, maak dan een schermafbeelding van de vraag en de antwoorden en plaats die in het AAPS-kanaal op Discord. Vergeet niet te vertellen welke opties je kiest (of niet) en waarom. Je krijgt hints en hulp, maar je moet de antwoorden zelf vinden.
+Lees eerst [Leerdoelen voltooien](../SettingUpAaps/CompletingTheObjectives.md). Zit je nog steeds vast, maak dan een schermafbeelding van de vraag en de antwoorden en plaats die in het AAPS-kanaal op Discord. Vergeet niet te vertellen welke opties je kiest (of niet) en waarom. Je krijgt hints en hulp, maar je moet de antwoorden zelf vinden.
 
 ### Instellingen, wachtwoorden en back-ups
 
@@ -312,7 +312,7 @@ Dit reset alleen het hoofdwachtwoord. Een wachtwoord of pincode voor instellinge
 
 #### Waar vind ik de instellingenbestanden?
 
-Instellingenbestanden worden opgeslagen in de submap `preferences` van de AAPS map die je in de [Setup Wizard](#SetupWizard-StoragePermission) hebt gekozen (bijvoorbeeld `/internal storage/AAPS/preferences`). Heb je een cloudmap (Google Drive) ingesteld, dan kunnen je exports ook daar worden opgeslagen. Zie [Back-ups maken en terugzetten](../Maintenance/ExportImportSettings.md).
+Instellingenbestanden worden opgeslagen in de submap `preferences` van de AAPS map die je in de [Installatiewizard](#SetupWizard-StoragePermission) hebt gekozen (bijvoorbeeld `/internal storage/AAPS/preferences`). Heb je een cloudmap (Google Drive) ingesteld, dan kunnen je exports ook daar worden opgeslagen. Zie [Back-ups maken en terugzetten](../Maintenance/ExportImportSettings.md).
 
 WAARSCHUWING: Zorg dat je je wachtwoord niet kwijtraakt, want zonder dit wachtwoord kun je een versleuteld instellingenbestand niet importeren!
 
@@ -324,7 +324,7 @@ Je kunt (in AAPS v3 of v4) alleen instellingen importeren die zijn geëxporteerd
 
 Gebruik je dezelfde sleutel om de oude en de nieuwe versie te bouwen, dan hoef je de instellingen niet eens te importeren. Je kunt de nieuwe versie over de oude heen installeren.
 
-Er zijn enkele nieuwe doelen toegevoegd. Je moet ze valideren.
+Er zijn enkele nieuwe leerdoelen toegevoegd. Je moet ze valideren.
 
 (FAQ-delete-treatments)=
 

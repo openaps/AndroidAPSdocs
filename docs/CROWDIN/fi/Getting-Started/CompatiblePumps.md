@@ -1,6 +1,6 @@
-# Compatible Pumps
+# Yhteensopivat pumput
 
-AAPS works with a number of insulin pumps. The following list shows the currently supported devices. It indicates, in brackets, whether AAPS communicates with the pump using your phone's native Bluetooth function or whether it requires a RileyLink compatible device.
+AAPS toimii useiden insuliinipumppujen kanssa. Alla on luettelo tällä hetkellä tuetuista laitteista. Suluissa kerrotaan, viestiikö AAPS pumpun kanssa puhelimesi oman Bluetooth-toiminnon kautta vai tarvitaanko RileyLink-yhteensopiva laite.
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@ AAPS works with a number of insulin pumps. The following list shows the currentl
 ../CompatiblePumps/Future-possible-Pump-Drivers.md
 ```
 
-- [Accu-Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) (Bluetooth; see also [Tips for basic usage](#combov2-tips-for-basic-usage))
+- [Accu-Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) (Bluetooth; katso myös [Vinkkejä peruskäyttöön](#combov2-tips-for-basic-usage))
 - [Accu-Chek Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md) (Bluetooth)
 - [AP550](../CompatiblePumps/AP550-Insulin-Pump.md) (Bluetooth)
 - [CareLevo](../CompatiblePumps/CareLevo.md) (Bluetooth)
@@ -35,31 +35,31 @@ AAPS works with a number of insulin pumps. The following list shows the currentl
 - [Diaconn G8](../CompatiblePumps/DiaconnG8.md) (Bluetooth)
 - [EOPatch2](../CompatiblePumps/EOPatch2.md) (Bluetooth)
 - [Equil 5.3](../CompatiblePumps/Equil5.3.md) (Bluetooth)
-- Certain older [Medtronic](../CompatiblePumps/MedtronicPump.md) ([additional communication device](#CompatiblePumps-additional-communication-device) needed)
+- Tietyt vanhemmat [Medtronic](../CompatiblePumps/MedtronicPump.md)-pumput (tarvitaan [lisäksi viestintälaite](#CompatiblePumps-additional-communication-device))
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
-- [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) ([additional communication device](#CompatiblePumps-additional-communication-device) needed)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; ajuri on kehitteillä, saatavilla vain testiversioissa)
+- [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) (tarvitaan [lisäksi viestintälaite](#CompatiblePumps-additional-communication-device))
 
-## My pump is not listed
+## Pumppuani ei ole luettelossa
 
-Details of the status of other pumps that may have the potential to work with AAPS are listed on the [Future (possible) Pumps](../CompatiblePumps/Future-possible-Pump-Drivers.md) page.
+Tietoja muista pumpuista, jotka voisivat mahdollisesti toimia AAPS:n kanssa, on sivulla [Tulevat (mahdolliset) pumput](../CompatiblePumps/Future-possible-Pump-Drivers.md).
 
 (CompatiblePumps-additional-communication-device)=
-## Additional communication device
+## Lisäksi tarvittava viestintälaite
 
-If no additional communication device is mentioned, the communication between the insulin pump and **AAPS** is based on the integrated Bluetooth stack of Android, without the need for an additional communication device to translate the communication protocol.
+Jos lisälaitetta ei mainita, insuliinipumppu ja **AAPS** viestivät Androidin sisäänrakennetun Bluetooth-toiminnon kautta. Erillistä viestintälaitetta, joka kääntäisi viestintäprotokollan, ei tarvita.
 
-For old Medtronic pumps and Omnipod Eros, an additional communication device (besides your phone) is needed to "translate" the radio signal from the pump to Bluetooth. The device must use the same radio frequency as your pump:
+Vanhoille Medtronic-pumpuille ja Omnipod Eros -järjestelmälle tarvitaan puhelimen lisäksi erillinen viestintälaite, joka ”kääntää” pumpun radiosignaalin Bluetooth-signaaliksi. Laitteen on käytettävä samaa radiotaajuutta kuin pumppusi:
 
 - **Omnipod Eros**: 433 MHz.
-- **Medtronic**: 916 MHz for pumps sold in the US and Canada, 868 MHz for pumps sold elsewhere. See [How to determine what frequency my pump uses](#MedtronicPump-faq).
+- **Medtronic**: 916 MHz Yhdysvalloissa ja Kanadassa myydyille pumpuille, 868 MHz muualla myydyille pumpuille. Katso [Miten selvitän, mitä taajuutta pumppuni käyttää](#MedtronicPump-faq).
 
-Available communication devices:
+Saatavilla olevat viestintälaitteet:
 
-- ![OrangeLink](../images/omnipod/OrangeLink.png)  [OrangeLink Website](https://getrileylink.org/product/orangelink)
+- ![OrangeLink](../images/omnipod/OrangeLink.png)  [OrangeLink-verkkosivusto](https://getrileylink.org/product/orangelink)
 - ![RileyLink](../images/omnipod/RileyLink.png) [433MHz RileyLink](https://getrileylink.org/product/rileylink433)
-- ![EmaLink](../images/omnipod/EmaLink.png)  [Emalink Website](https://github.com/sks01/EmaLink) - [Contact Info](mailto:getemalink@gmail.com)
-- ![DiaLink](../images/omnipod/DiaLink.png)  DiaLink - [Contact Info](mailto:Boshetyn@ukr.net)
-- ![LoopLink](../images/omnipod/LoopLink.png)  [LoopLink Website](https://www.getlooplink.org/) - [Contact Info](https://jameswedding.substack.com/) - Untested
+- ![EmaLink](../images/omnipod/EmaLink.png)  [Emalink-verkkosivusto](https://github.com/sks01/EmaLink) - [Yhteystiedot](mailto:getemalink@gmail.com)
+- ![DiaLink](../images/omnipod/DiaLink.png)  DiaLink - [Yhteystiedot](mailto:Boshetyn@ukr.net)
+- ![LoopLink](../images/omnipod/LoopLink.png)  [LoopLink-verkkosivusto](https://www.getlooplink.org/) - [Yhteystiedot](https://jameswedding.substack.com/) - Testaamaton

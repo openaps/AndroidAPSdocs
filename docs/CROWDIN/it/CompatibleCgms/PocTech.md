@@ -1,4 +1,4 @@
 # PocTech CT-100
 
 - Installa l'[app PocTech](https://play.google.com/store/apps/details?id=com.poctechcorp.pocct)
-- Select PocTech App in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- Seleziona PocTech App in [**Configurazione → Sorgente Glicemia**](#Config-Builder-bg-source).

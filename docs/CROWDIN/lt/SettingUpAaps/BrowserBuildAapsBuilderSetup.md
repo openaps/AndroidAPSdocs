@@ -57,9 +57,9 @@ Savo saugyklą jau turite: uždarykite GitHub skirtuką ir tęskite šiame pusla
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Jūsų kopijos atnaujinimas (esama AAPS Builder saugykla)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Jūsų slaptoji reikšmė `KEYSTORE_SET` lieka tokia pati.
+Kūrimo žingsniai atnaujinami už jus: kiekvieno kūrimo metu jūsų saugykla paleidžia versiją, kurią AAPS kūrėjai išleido nightscout/aaps-builder, o jūsų saugykloje niekas nesikeičia. Darbo eigos failą (workflow) keiskite tik tada, kai tai paskelbiama puslapyje [Dokumentacijos atnaujinimai ir pakeitimai](../Maintenance/DocumentationUpdate.md) (pavyzdžiui, dėl naujo kūrimo varianto), arba vieną kartą, jei jūsų saugykla buvo sukurta pagal ankstesnę šio puslapio versiją arba iš senojo šablono. Jūsų slaptoji reikšmė `KEYSTORE_SET` lieka tokia pati.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 
@@ -148,8 +148,8 @@ Visų trijų jums prireiks, jei kada nors kursite AAPS kitu būdu, pvz., su Andr
    Atidaro: <code class="aapsb-repoUrl"></code>
 
    Rodoma „Page not found“ (404)? Pirmiausia patikrinkite, ar šioje naršyklėje esate prisijungę prie github.com: kai nesate prisijungę, GitHub privačioms saugykloms rodo 404. Kitu atveju jūsų naudotojo vardas arba saugyklos pavadinimas 1 žingsnyje nesutampa su jūsų saugykla: patikrinkite juos github.com ir įveskite 1 žingsnyje. Vietoj to atsidarė GitHub programėlė? Spauskite „RUN WORKFLOW“, patikrinkite versiją ir variantą, tada vėl spauskite „RUN WORKFLOW“. Jei programėlėje vis dar rodoma „Nothing to see here“, patraukite sąrašą žemyn, kad pamatytumėte savo kūrimą.
-2. If asked, click the green button to enable workflows.
-The list of workflows shows two entries: use "Build AAPS". Ignore "AAPS Builder": it holds the build steps and has no "Run workflow" button.
+2. Jei paprašys, spustelėkite žalią mygtuką, kad įjungtumėte darbo eigas (workflows).
+Darbo eigų sąraše yra du įrašai: naudokite „Build AAPS“. „AAPS Builder“ nekreipkite dėmesio: jame yra kūrimo žingsniai ir nėra mygtuko „Run workflow“.
 3. Spauskite „Run workflow“, tada žalią mygtuką „Run workflow“. „latest“ sukuria naujausią AAPS versiją. ***patarimas:*** *galite sukurti kitą versiją, vietoj „latest“ įvesdami jos [žymos (tag)](https://github.com/nightscout/AndroidAPS/tags) pavadinimą*
 4. Palaukite apie 15–30 minučių. Žalia varnelė reiškia, kad kūrimas baigtas.
 Norite gauti el. laišką, kai kūrimas baigsis? GitHub siunčia el. laišką tik tada, kai kūrimas nepavyksta. Kad laišką gautumėte ir tada, kai kūrimas pavyksta: github.com atidarykite savo profilio nuotrauką → Settings → Notifications → System → Actions ir nuimkite žymę „Only notify for failed workflows“.

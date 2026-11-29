@@ -1,19 +1,19 @@
-# Setup Wizard van AAPS
+# Installatiewizard van AAPS
 
 ```{contents} In this page
 :backlinks: entry
 :depth: 2
 ```
 
-Als je **AAPS** voor het eerst start, word je begeleid door de "**Setup Wizard**". Zo stel je snel alle basisinstellingen van je app in één keer in. De **Setup Wizard** begeleidt je, zodat je niets belangrijks vergeet. Zo zijn bijvoorbeeld de **instellingen voor machtigingen** essentieel om **AAPS** goed in te stellen.
+Als je **AAPS** voor het eerst start, word je begeleid door de "**Installatiewizard**". Zo stel je snel alle basisinstellingen van je app in één keer in. De **Installatiewizard** begeleidt je, zodat je niets belangrijks vergeet. Zo zijn bijvoorbeeld de **instellingen voor machtigingen** essentieel om **AAPS** goed in te stellen.
 
-Je hoeft echter niet alles volledig in te stellen bij de eerste keer dat je de **Setup Wizard** gebruikt. Je kunt de wizard eenvoudig verlaten en er later naar terugkeren. Na de **Setup Wizard** zijn er drie manieren om de configuratie verder te verbeteren of aan te passen. Die worden in het volgende deel uitgelegd. Het is dus geen probleem als je sommige punten in de Setup Wizard overslaat: je kunt ze later eenvoudig instellen.
+Je hoeft echter niet alles volledig in te stellen bij de eerste keer dat je de **Installatiewizard** gebruikt. Je kunt de wizard eenvoudig verlaten en er later naar terugkeren. Na de **Installatiewizard** zijn er drie manieren om de configuratie verder te verbeteren of aan te passen. Die worden in het volgende deel uitgelegd. Het is dus geen probleem als je sommige punten in de Installatiewizard overslaat: je kunt ze later eenvoudig instellen.
 
-Tijdens en direct na het gebruik van de **Setup Wizard** merk je misschien geen grote zichtbare veranderingen in **AAPS**. Om je **AAPS**-loop aan te zetten, moet je de **Doelen** volgen. Zo zet je de ene functie na de andere aan. Aan het einde van de Setup Wizard start je **Doel 1**. Jij bent de baas over **AAPS**, niet andersom.
+Tijdens en direct na het gebruik van de **Installatiewizard** merk je misschien geen grote zichtbare veranderingen in **AAPS**. Om je **AAPS**-loop aan te zetten, moet je de **leerdoelen** volgen. Zo zet je de ene functie na de andere aan. Aan het einde van de Installatiewizard start je **Leerdoel 1**. Jij bent de baas over **AAPS**, niet andersom.
 
 ```{admonition} Preview Objectives
 :class: note
-Wil je graag weten hoe de doelen zijn opgebouwd, lees dan [De doelen voltooien](../SettingUpAaps/CompletingTheObjectives.md), maar kom daarna hier terug om eerst de Setup Wizard te doorlopen.
+Wil je graag weten hoe de leerdoelen zijn opgebouwd, lees dan [Leerdoelen voltooien](../SettingUpAaps/CompletingTheObjectives.md), maar kom daarna hier terug om eerst de Installatiewizard te doorlopen.
 
 ```
 
@@ -27,7 +27,7 @@ Als er een fout in de documentatie staat of als je een beter idee hebt om iets u
 ```
 ## Welkomstbericht
 
-Als de Setup Wizard opent, begroet hij je met een kort welkomstbericht en toont hij direct onderaan het scherm een paneel "**Vereiste machtigingen**" (zie het volgende deel).
+Als de Installatiewizard opent, begroet hij je met een kort welkomstbericht en toont hij direct onderaan het scherm een paneel "**Vereiste machtigingen**" (zie het volgende deel).
 
 Als je de machtigingen hebt gegeven, sluit het paneel en toont het welkomstscherm een knop "**Volgende**". Druk op "**VOLGENDE**" om verder te gaan:
 
@@ -93,7 +93,7 @@ Zodra alle machtigingen een vinkje tonen (drie, of vier op Android 14 en nieuwer
 
 ```{admonition} Extra Android setting, not part of the Wizard
 :class: note
-Het volgende is extra Android-configuratie die je buiten de Setup Wizard doet. Het is geen van de knoppen "Toestaan" hierboven, maar het is belangrijk voor een betrouwbare verbinding met de pomp.
+Het volgende is extra Android-configuratie die je buiten de Installatiewizard doet. Het is geen van de knoppen "Toestaan" hierboven, maar het is belangrijk voor een betrouwbare verbinding met de pomp.
 ```
 
 Nieuwere versies van Android hebben ook batterijoptimalisatie toegevoegd aan de systeem-app Bluetooth.
@@ -140,7 +140,7 @@ In de licentieovereenkomst voor eindgebruikers staat belangrijke informatie over
 
 Als je de licentieovereenkomst voor eindgebruikers niet begrijpt of er niet mee akkoord kunt gaan, gebruik **AAPS** dan helemaal niet!
 
-Als je het begrijpt en ermee akkoord gaat, druk dan op de knop "**Begrepen en goedgekeurd**" en volg de Setup Wizard:
+Als je het begrijpt en ermee akkoord gaat, druk dan op de knop "**Begrepen en goedgekeurd**" en volg de Installatiewizard:
 
 ![EULA](../images/setup-wizard/Wizard-EULA.png)
 
@@ -172,7 +172,7 @@ Ga terug met de pijl linksboven. De wizard toont nu "**Wachtwoord ingesteld!**":
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**RAAK JE HOOFDWACHTWOORD NIET KWIJT**. Schrijf het op, _bijv._ in Google Drive. Dat is een goede plek, want Google maakt er een back-up van voor je. Je smartphone of pc kan crashen, en dan heb je misschien geen actuele kopie. Als je je hoofdwachtwoord vergeet, kan het later moeilijk zijn om je profielconfiguratie en je voortgang in de **Doelen** terug te halen. Zie [Hoe reset ik het hoofdwachtwoord?](#FAQ-reset-master-password)
+**RAAK JE HOOFDWACHTWOORD NIET KWIJT**. Schrijf het op, _bijv._ in Google Drive. Dat is een goede plek, want Google maakt er een back-up van voor je. Je smartphone of pc kan crashen, en dan heb je misschien geen actuele kopie. Als je je hoofdwachtwoord vergeet, kan het later moeilijk zijn om je profielconfiguratie en je voortgang in de **leerdoelen** terug te halen. Zie [Hoe reset ik het hoofdwachtwoord?](#FAQ-reset-master-password)
 ```
 
 Als je klaar bent, druk je op "**VOLGENDE**" om naar het volgende scherm te gaan.
@@ -182,7 +182,7 @@ Als je klaar bent, druk je op "**VOLGENDE**" om naar het volgende scherm te gaan
 
 Dit scherm wordt alleen getoond als **AAPS** eerder geëxporteerde instellingen vindt in de **AAPS**-map ("Opgeslagen instellingen gevonden"), bijvoorbeeld als je de app opnieuw installeert of naar een nieuwe telefoon overstapt.
 
-- Om je vorige configuratie terug te zetten, druk je op "**Importeer instellingen**" — zie [Instellingen exporteren & importeren](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Om je vorige configuratie terug te zetten, druk je op "**Importeer instellingen**" — zie [Instellingen exporteren & importeren](../Maintenance/ExportImportSettings.md). Na een geslaagde import sluit de Installatiewizard: de geïmporteerde instellingen vervangen de overige stappen.
 - Om met een nieuwe configuratie te beginnen, druk je op "**VOLGENDE**" en ga je verder met de wizard.
 
 ![Importeer instellingen](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -350,7 +350,7 @@ Druk na je keuze op "**VOLGENDE**" om naar het volgende scherm te gaan.
 (setup-wizard-profile)=
 ## Profiel
 
-Nu komen we bij een heel belangrijk deel van de Setup Wizard.
+Nu komen we bij een heel belangrijk deel van de Installatiewizard.
 
 Lees de documentatie over [profielen](../SettingUpAaps/YourAapsProfile.md) voordat je je profielgegevens invult op het volgende scherm.
 
@@ -456,13 +456,13 @@ Als je een echte pomp kiest, vraagt **AAPS** om een bevestiging. Het kopieert na
 
 Als de pomp die je kiest via Bluetooth communiceert, vraagt **AAPS** na het afronden van de wizard om toestemming om verbinding te maken met apparaten in de buurt (zie [Bluetooth-machtiging](#setup-wizard-bluetooth-permission)).
 
-Als je je profiel al hebt ingesteld en weet hoe je je pomp verbindt, kun je hem nu gerust verbinden. Laat hem anders voorlopig op **Virtuele Pomp** staan — je kunt dit altijd aanpassen. Je kunt de Setup Wizard ook verlaten met de pijl linksboven en **AAPS** eerst wat bloedglucosewaarden laten tonen.
+Als je je profiel al hebt ingesteld en weet hoe je je pomp verbindt, kun je hem nu gerust verbinden. Laat hem anders voorlopig op **Virtuele Pomp** staan — je kunt dit altijd aanpassen. Je kunt de Installatiewizard ook verlaten met de pijl linksboven en **AAPS** eerst wat bloedglucosewaarden laten tonen.
 
 Druk op "**VOLGENDE**" om naar het volgende scherm te gaan.
 
 ## APS algoritme
 
-Gebruik het OpenAPS SMB-algoritme als je APS-algoritme. Ondanks de naam is de SMB-functie van het algoritme uitgeschakeld tot je AAPS kent en de eerste doelen hebt doorlopen. OpenAPS SMB is hoe dan ook nieuwer en meestal beter dan OpenAPS AMA.
+Gebruik het OpenAPS SMB-algoritme als je APS-algoritme. Ondanks de naam is de SMB-functie van het algoritme uitgeschakeld tot je AAPS kent en de eerste leerdoelen hebt doorlopen. OpenAPS SMB is hoe dan ook nieuwer en meestal beter dan OpenAPS AMA.
 
 SMB staat in het begin uit, omdat de SMB-functie sneller reageert op een stijgende bloedglucose. Het gebruikt dan een Super Micro Bolus in plaats van het percentage van de basaalstand te verhogen. Omdat je profiel in het begin meestal nog niet zo goed is als na wat ervaring, staat de functie eerst uit.
 
@@ -477,7 +477,7 @@ Kies "**OpenAPS SMB**" en druk dan op "**Instellingen**" om de details te zien:
 
 De enige optie hier is "**Gebruik dynamische gevoeligheid**". Laat het uit staan en verander voorlopig niets — lees alleen de tekst.
 
-Door de beperkingen van de **Doelen** kun je op dit moment toch nog geen "gesloten loop" of "SMB-functies" gebruiken.
+Door de beperkingen van de **leerdoelen** kun je op dit moment toch nog geen "gesloten loop" of "SMB-functies" gebruiken.
 
 Ga terug en druk op "**VOLGENDE**" om naar het volgende scherm te gaan:
 
@@ -495,31 +495,31 @@ Als je op "**Instellingen**" drukt, kun je de instellingen voor absorptie bekijk
 
 Druk op "**VOLGENDE**" om naar het volgende scherm te gaan.
 
-## Doel 1 starten
+## Leerdoel 1 starten
 
-Je komt nu bij de Doelen — de voorwaarden om toegang te krijgen tot meer functies van **AAPS**.
+Je komt nu bij de leerdoelen — de voorwaarden om toegang te krijgen tot meer functies van **AAPS**.
 
-Druk op "**Open Doelen**":
+Druk op "**Open Leerdoelen**":
 
-![Doelen](../images/setup-wizard/Wizard-Objectives.png)
+![Leerdoelen](../images/setup-wizard/Wizard-Objectives.png)
 
-Hier starten we Doel 1, ook al is onze installatie op dit moment nog niet helemaal klaar om dit doel met succes te voltooien. Maar dit is het begin.
+Hier starten we Leerdoel 1, ook al is onze installatie op dit moment nog niet helemaal klaar om dit leerdoel met succes te voltooien. Maar dit is het begin.
 
-Druk op de knop "**Start**" van **Doel 1**:
+Druk op de knop "**Start**" van **Leerdoel 1**:
 
-![Lijst met doelen](../images/setup-wizard/Wizard-Objectives-List.png)
+![Lijst met leerdoelen](../images/setup-wizard/Wizard-Objectives-List.png)
 
-Het doel klapt uit en toont de afzonderlijke controles. Je ziet dat je al wat vooruitgang hebt geboekt, terwijl andere punten nog moeten gebeuren:
+Het leerdoel klapt uit en toont de afzonderlijke controles. Je ziet dat je al wat vooruitgang hebt geboekt, terwijl andere punten nog moeten gebeuren:
 
-![Doel gestart](../images/setup-wizard/Wizard-Objectives-Started.png)
+![Leerdoel gestart](../images/setup-wizard/Wizard-Objectives-Started.png)
 
-Ga terug en druk dan op "**VOLTOOIEN**" om de Setup Wizard af te ronden:
+Ga terug en druk dan op "**VOLTOOIEN**" om de Installatiewizard af te ronden:
 
 ![Voltooien](../images/setup-wizard/Wizard-Objectives-Finish.png)
 
 Na het drukken op "**VOLTOOIEN**" kom je op het hoofdscherm van **AAPS**. Er kan een paneel "**Notificatie**" openen met informatieberichten, bijvoorbeeld over de profielwissel die je net hebt gedaan — druk onder elk bericht op "**Negeren**" om het weg te halen.
 
-Als je de Setup Wizard per ongeluk op een bepaald moment verlaat, kun je de wizard gewoon opnieuw starten, of de [configuratie van de AAPS-loop](../SettingUpAaps/ChangeAapsConfiguration.md) handmatig aanpassen.
+Als je de Installatiewizard per ongeluk op een bepaald moment verlaat, kun je de wizard gewoon opnieuw starten, of de [configuratie van de AAPS-loop](../SettingUpAaps/ChangeAapsConfiguration.md) handmatig aanpassen.
 
 (setup-wizard-bluetooth-permission)=
 ## Bluetooth-machtiging
@@ -528,7 +528,7 @@ Als je een pomp kiest die via Bluetooth verbindt (bijvoorbeeld **Omnipod Dash**)
 
 ![Bluetooth nodig](../images/setup-wizard/Wizard-Pump-Bluetooth.png)
 
-Als de Setup Wizard klaar is, toont het hoofdscherm van **AAPS** een paneel "**Vereiste machtigingen**". De andere machtigingen zijn al gegeven; druk op "**Toestaan**" naast "**Bluetooth**":
+Als de Installatiewizard klaar is, toont het hoofdscherm van **AAPS** een paneel "**Vereiste machtigingen**". De andere machtigingen zijn al gegeven; druk op "**Toestaan**" naast "**Bluetooth**":
 
 ![Bluetooth Toestaan](../images/setup-wizard/Wizard-Bluetooth-Permission.png)
 
@@ -536,4 +536,4 @@ Kies "**Toestaan**" (Allow) zodat **AAPS** je pomp kan vinden en ermee kan verbi
 
 ![Bluetooth toestaan (Allow)](../images/setup-wizard/Wizard-Bluetooth-Allow.png)
 
-Als je **AAPS**-loop nu helemaal is ingesteld, ga dan verder naar het volgende deel ["De doelen voltooien"](../SettingUpAaps/CompletingTheObjectives.md).
+Als je **AAPS**-loop nu helemaal is ingesteld, ga dan verder naar het volgende deel ["Leerdoelen voltooien"](../SettingUpAaps/CompletingTheObjectives.md).

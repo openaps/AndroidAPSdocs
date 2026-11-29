@@ -10,15 +10,15 @@
 - Kai išleidžiama nauja versija, pačioje **AAPS** programėlėje pamatysite informacinį pranešimą apie naują versiją.
 - Nauja versija išleidimo metu taip pat paskelbiama Facebook.
 - Kai nauja versija išleista, prieš atnaujindami atidžiai perskaitykite [versijų pastabas](ReleaseNotes.md) ir neaiškius klausimus išsiaiškinkite su bendruomene Facebook arba Discord.
-- Updating from **AAPS** 3.x? Read [What changed in AAPS v4](V4Changes.md) first: it lists the features that moved, were renamed or were removed.
-- Do not forget to [export your settings](ExportImportSettings.md). When you import them again after the update, you choose whether the pump settings are replaced too.
+- Atnaujinate iš **AAPS** 3.x? Pirmiausia perskaitykite [Kas pasikeitė AAPS v4](V4Changes.md): ten išvardytos perkeltos, pervadintos arba pašalintos funkcijos.
+- Nepamirškite [eksportuoti savo nustatymų](ExportImportSettings.md). Po atnaujinimo juos vėl importuodami pasirinksite, ar pakeisti ir pompos nustatymus.
 
 ## AAPS atnaujinimas naršyklėje
 
 AAPS programėlę jau kūrėte naršyklėje? Vadovaukitės instrukcijomis pagal būdą, kurį naudojote:
 
-- **AAPS Builder**: you build from the **Build AAPS** page of your private repository (usually named `my-aaps`) and download the app from GitHub. Follow [Updating AAPS with AAPS Builder](#aaps-builder-updates). Nereikia sinchronizuoti jokio fork.
-- **Fork and preparation file**: you run the **AAPS-CI** workflow in your own copy (fork) of AndroidAPS, a repository named `AndroidAPS` in your GitHub account, and the app lands in your Google Drive. Follow [Update with a browser (fork)](./UpdateBrowserBuild.md).
+- **AAPS Builder**: programėlę kuriate savo privačios saugyklos (dažniausiai pavadintos `my-aaps`) puslapyje **Build AAPS** ir atsisiunčiate ją iš GitHub. Vadovaukitės [AAPS atnaujinimas su AAPS Builder](#aaps-builder-updates). Nereikia sinchronizuoti jokio fork.
+- **Fork ir paruošiamasis failas**: darbo eigą **AAPS-CI** paleidžiate savo AndroidAPS kopijoje (fork) – saugykloje, pavadintoje `AndroidAPS`, jūsų GitHub paskyroje, o programėlė atsiranda jūsų Google Drive. Vadovaukitės [Atnaujinimas naršyklėje (fork)](./UpdateBrowserBuild.md).
 
 ## AAPS atnaujinimas su Android Studio
 
@@ -30,9 +30,9 @@ Naudokite [tas pačias instrukcijas](../SettingUpAaps/CLIBuild.md) kaip ir anks�
 
 (Update-to-new-version-check-aaps-version-on-phone)=
 
-## After the update
+## Po atnaujinimo
 
-These steps are the same for every build method. Patikrinkite [versijų pastabose](../Maintenance/ReleaseNotes.md), ar po atnaujinimo reikia atlikti kokių nors papildomų veiksmų.
+Šie žingsniai vienodi visiems kūrimo būdams. Patikrinkite [versijų pastabose](../Maintenance/ReleaseNotes.md), ar po atnaujinimo reikia atlikti kokių nors papildomų veiksmų.
 
 Įdiegę naują apk:
 

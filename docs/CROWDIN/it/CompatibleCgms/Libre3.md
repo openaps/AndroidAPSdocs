@@ -1,60 +1,60 @@
 # **Freestyle Libre 3** e 3+
 
-Freestyle Libre 3 (FSL3) requires a unique setup to receive BG values in to AAPS. There are two possible ways of getting Freestyle Libre 3 (FSL3) values to AAPS.
+Freestyle Libre 3 (FSL3) richiede una configurazione particolare per ricevere i valori di glicemia in AAPS. Ci sono due modi per far arrivare i valori di Freestyle Libre 3 (FSL3) ad AAPS.
 
 ![FL3](../images/libre3/libre3_juggluco_xdrip_data_flow.jpeg)
 
-I metodi qui sotto usano l'app separata Juggluco. It uses Juggluco to receive raw, 1-minute interval data from the sensor which is then passed to xDrip or AAPS. New sensors can be started either with the Libre 3 App or directly in Juggluco. La guida qui sotto descrive come avviare un sensore con l'app Juggluco. If the sensor has been started with a Libreview account logged in, it is also possible to switch between Juggluco and the Libre 3 app as receiver.
+I metodi qui sotto usano l'app separata Juggluco. Usa Juggluco per ricevere dal sensore i dati grezzi a intervalli di 1 minuto, che poi vengono passati a xDrip o ad AAPS. Puoi avviare i nuovi sensori con l'app Libre 3 oppure direttamente in Juggluco. La guida qui sotto descrive come avviare un sensore con l'app Juggluco. Se il sensore è stato avviato con un account Libreview connesso, puoi anche passare da Juggluco all'app Libre 3 come ricevitore, e viceversa.
 
-Juggluco can also pass data to LibreView for sharing with health care providers when the sensor is started with the Libre 3 app.
+Juggluco può anche passare i dati a LibreView per condividerli con il team di cura, se il sensore è stato avviato con l'app Libre 3.
 
-Within xDrip the sensor can be calibrated in the range of -40 mg/dL to +20 mg/dL (-2.2 mmol/L to +1.1 mmol/L) to compensate for differences between a manual meter reading and the sensor readings.
+In xDrip il sensore si può calibrare nell'intervallo da -40 mg/dL a +20 mg/dL (da -2,2 mmol/L a +1,1 mmol/L), per compensare le differenze tra la misura di un glucometro e le letture del sensore.
 
-## Method 1: use 1-minute readings directly
-**AAPS** is tailored for 5-minute readings. Therefore processing 1-minute values has occasional limitations.
+## Metodo 1: usa direttamente le letture a 1 minuto
+**AAPS** è pensato per letture a 5 minuti. Per questo l'elaborazione dei valori a 1 minuto ha a volte dei limiti.
 
 Vedi [qui](#juggluco-to-aaps).
 
 
-## Method 2: convert 1-minute readings into 5-minute values via xDrip
-This method uses Juggluco to receive raw, 1-minute interval data from the sensor which is then passed to xDrip to be smoothed into 5-minute interval data to be passed to AAPS.
+## Metodo 2: converti le letture a 1 minuto in valori a 5 minuti tramite xDrip
+Questo metodo usa Juggluco per ricevere dal sensore i dati grezzi a intervalli di 1 minuto, che vengono passati a xDrip e levigati in dati a intervalli di 5 minuti da passare ad AAPS.
 
-### Step 1: Setup Juggluco
+### Passo 1: configura Juggluco
 Scarica e installa l'app Juggluco da [qui](https://www.juggluco.nl/Juggluco/download.html). Segui le istruzioni [qui](https://www.juggluco.nl/Juggluco/libre3/)
 
-Make sure you send the glucose values to xDrip: In Juggluco's settings you can configure Juggluco to send its glucose value to other apps. Juggluco può inviare tre tipi di broadcast: il **Patched Libre broadcast** era usato in origine dall'app Librelink modificata e si può usare per inviare i valori di glicemia a xDrip.
+Assicurati di inviare i valori di glicemia a xDrip: nelle impostazioni di Juggluco puoi configurare Juggluco perché invii il suo valore di glicemia ad altre app. Juggluco può inviare tre tipi di broadcast: il **Patched Libre broadcast** era usato in origine dall'app Librelink modificata e si può usare per inviare i valori di glicemia a xDrip.
 
-### Step 2: Setup xDrip
+### Passo 2: configura xDrip
 
-The blood glucose values are received by the xDrip app on the smartphone.
+I valori di glicemia vengono ricevuti dall'app xDrip sullo smartphone.
 
-- If not already set up then download [xDrip](https://github.com/NightscoutFoundation/xDrip) and follow the instructions on [xDrip settings page](../CompatibleCgms/xDrip.md).
-- In xDrip select "Libre2 (patched app)" as data source.
-- If necessary, enter "BgReading:d,xdrip libre_receiver:v" under Less Common Settings → Extra Logging Settings → Extra tags for logging. This will log additional error messages for troubleshooting.
+- Se non l'hai già fatto, scarica [xDrip](https://github.com/NightscoutFoundation/xDrip) e segui le istruzioni nella [pagina delle impostazioni di xDrip](../CompatibleCgms/xDrip.md).
+- In xDrip seleziona "Libre2 (patched app)" come origine dati.
+- Se necessario, inserisci "BgReading:d,xdrip libre_receiver:v" in Less Common Settings → Extra Logging Settings → Extra tags for logging. Così vengono registrati altri messaggi di errore utili per la risoluzione dei problemi.
 
-![xDrip LibreLink logging](../images/Libre2_Tags.png)
+![Log di xDrip LibreLink](../images/Libre2_Tags.png)
 
-- Technically, the current blood sugar value is transmitted to xDrip every minute. A weighted average filter calculates a smoothed value over the last 25 minutes by default. Puoi cambiare il periodo nel menu NFC Scan features.
+- Tecnicamente, il valore attuale di glicemia viene trasmesso a xDrip ogni minuto. Per impostazione predefinita, un filtro a media pesata calcola un valore levigato sugli ultimi 25 minuti. Puoi cambiare il periodo nel menu NFC Scan features.
 
   → Hamburger menu → Settings → NFC Scan features → Smooth libre 3 data when using xxx method
 
-  ![xDrip advanced settings Libre 2 & raw values](../images/libre3/xDrip_Libre3_Smooth.png)
+  ![Impostazioni avanzate di xDrip per Libre 2 e valori grezzi](../images/libre3/xDrip_Libre3_Smooth.png)
 
 
 
-### Step 3: Start sensor within xDrip
+### Passo 3: avvia il sensore in xDrip
 
-In xDrip avvia il sensore con "Start Sensor" e "not today". It is not necessary to hold the mobile phone onto the sensor. In fact "Start Sensor" will not physically start any Libre 3 sensor or interact with them in any case. This is simply to indicate xDrip that a new sensor is delivering blood sugar levels. If available, enter two blood-measured values for the initial calibration. Now the blood glucose values should be displayed in xDrip every 5 minutes. Skipped values, e.g. because you were too far away from your phone, will not be backfilled.
+In xDrip avvia il sensore con "Start Sensor" e "not today". Non serve tenere il telefono appoggiato al sensore. In realtà "Start Sensor" non avvia fisicamente nessun sensore Libre 3 e non interagisce in alcun modo con i sensori. Serve solo a far sapere a xDrip che un nuovo sensore sta fornendo i valori di glicemia. Se disponibili, inserisci due valori misurati nel sangue per la calibrazione iniziale. Ora i valori di glicemia dovrebbero comparire in xDrip ogni 5 minuti. I valori saltati, ad esempio perché eri troppo lontano dal telefono, non vengono recuperati.
 
-Wait at least 15-20 minutes if there is still no data.
+Se ancora non ci sono dati, aspetta almeno 15-20 minuti.
 
-After a sensor change xDrip will automatically detect the new sensor and will delete all calibration data. You may check your blood glucose after activation and make a new initial calibration.
+Dopo un cambio sensore xDrip rileva automaticamente il nuovo sensore e cancella tutti i dati di calibrazione. Dopo l'attivazione puoi controllare la tua glicemia e fare una nuova calibrazione iniziale.
 
-### Step 4: Configure AAPS
+### Passo 4: configura AAPS
 
 - Vedi [qui](#juggluco-to-xdrip) e poi torna qui.
 
-- If **AAPS** does not receive BG values when phone is in airplane mode, use "Identify receiver"
+- Se **AAPS** non riceve i valori di glicemia quando il telefono è in modalità aereo, usa "Identify receiver"
 - Disattiva lo smoothing (lo fa già xDrip)
 
 ## Cambi sensore successivi
@@ -63,40 +63,40 @@ After a sensor change xDrip will automatically detect the new sensor and will de
 
 ![Numero di serie del Libre](../images/libre3/step_13.jpg)
 
-2. Now simply scan your new sensor with your phone’s NFC reader. Juggluco will display a notice if the process had been started successfully.
-3. When you are ready to deactivate the old sensor, then open the Juggluco menu by clicking anywhere in the empty space in the upper left hand corner of the screen.
+2. Ora scansiona il nuovo sensore con il lettore NFC del telefono. Juggluco mostra un avviso se il processo è partito correttamente.
+3. Quando sei pronto a disattivare il vecchio sensore, apri il menu di Juggluco toccando un punto qualsiasi dello spazio vuoto in alto a sinistra dello schermo.
 4. Seleziona il sensore scaduto e tocca "Terminate"
 
 ![Terminate sensor](../images/libre3/step_14.jpg)
 
-Nota: quando due sensori sono attivi, Juggluco invia a xDrip il valore più recente di uno dei due sensori. Se i sensori non sono calibrati per leggere la glicemia in modo simile, a xDrip possono arrivare valori della glicemia che saltano. If you terminate the wrong sensor, you can reactivate it by simply scanning the sensor.
+Nota: quando due sensori sono attivi, Juggluco invia a xDrip il valore più recente di uno dei due sensori. Se i sensori non sono calibrati per leggere la glicemia in modo simile, a xDrip possono arrivare valori della glicemia che saltano. Se termini il sensore sbagliato, puoi riattivarlo semplicemente scansionandolo di nuovo.
 
-## Switch sensor between Libre 3 and Juggluco app
+## Passare dall'app Libre 3 a Juggluco e viceversa
 
-If the sensor has been started with a Libreview account logged in, it is also possible to switch between Juggluco and the Libre 3 app as receiver. This requires the following steps:
+Se il sensore è stato avviato con un account Libreview connesso, puoi anche passare da Juggluco all'app Libre 3 come ricevitore, e viceversa. Servono questi passaggi:
 
 1. Installa l'app Libre 3 dal Google Play Store
-2. Set up the Libre 3 app with the Libreview account with which the sensor was activated.
+2. Configura l'app Libre 3 con l'account Libreview con cui è stato attivato il sensore.
 3. Forza l'arresto dell'app Juggluco nelle impostazioni di Android.
 4. Nel menu di Libre 3 tocca "Start Sensor", seleziona "Yes", "Next" e scansiona il sensore.
-5. After some minutes, the BG-Values should be visible within Libre 3 App.
+5. Dopo qualche minuto i valori di glicemia dovrebbero essere visibili nell'app Libre 3.
 
-In order to switch from the Libre 3 app to Juggluco, you need to force-stop Libre 3 app via Android settings and proceed with Step 1 & 2.
+Per passare dall'app Libre 3 a Juggluco, devi forzare l'arresto dell'app Libre 3 dalle impostazioni di Android e proseguire con i passi 1 e 2.
 
 (libre3-experiences-and-troubleshooting)=
-## Experiences and Troubleshooting
+## Esperienze e risoluzione problemi
 
-### Troubleshooting Libre3 -> Juggluco Connection
+### Risoluzione problemi della connessione Libre3 -> Juggluco
 
-- Make sure you are using a current version of the Juggluco app
-- Check your settings according to this guide
-- You may sometimes have to force stop the Libre 3 app and Juggluco and restart it.
+- Controlla di usare una versione aggiornata dell'app Juggluco
+- Controlla le tue impostazioni seguendo questa guida
+- A volte può essere necessario forzare l'arresto dell'app Libre 3 e di Juggluco e poi riavviarle.
 - Disattiva il Bluetooth e riattivalo
-- Wait some time or try to close Juggluco
-- Older versions of Juggluco (below 2.9.6) do not send subsequent data from the Libre3 sensor to connected devices (e.g. Juggluco on WearOS). You may need to click "Resend data" in the patched Libre3 app (Juggluco menu).
+- Aspetta un po' oppure prova a chiudere Juggluco
+- Le versioni più vecchie di Juggluco (prima della 2.9.6) non inviano i dati successivi del sensore Libre3 ai dispositivi collegati (ad esempio Juggluco su WearOS). Potresti dover toccare "Resend data" nell'app Libre3 patched (menu di Juggluco).
 
-### Further help
+### Ulteriore aiuto
 
-Original instructions: [jkaltes website](https://www.juggluco.nl/Juggluco/libre3/)
+Istruzioni originali: [sito di jkaltes](https://www.juggluco.nl/Juggluco/libre3/)
 
 Repository GitHub aggiuntivo: [link GitHub](https://github.com/maheini/FreeStyle-Libre-3-patch)

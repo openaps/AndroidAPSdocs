@@ -1,57 +1,57 @@
 # Come configurare un telefono Huawei
 
-**Which phones this page covers:** Huawei phones running **EMUI 12 to EMUI 15**. All of these are based on Android 12, the minimum for the current version of **AAPS**. On a phone with an older EMUI version, you can only use an [older AAPS version](#maintenance-android-version-aaps-version).
+**Quali telefoni copre questa pagina:** telefoni Huawei con **EMUI da 12 a 15**. Sono tutti basati su Android 12, la versione minima per la versione attuale di **AAPS**. Su un telefono con una versione di EMUI più vecchia puoi usare solo una [versione precedente di AAPS](#maintenance-android-version-aaps-version).
 
 ```{admonition} Telefoni con HarmonyOS NEXT / HarmonyOS 5 :class: warning
 
-I telefoni Huawei recenti venduti in Cina usano HarmonyOS NEXT (HarmonyOS 5 e successivi). This system is not Android anymore and cannot run **AAPS**. ```
+I telefoni Huawei recenti venduti in Cina usano HarmonyOS NEXT (HarmonyOS 5 e successivi). Questo sistema non è più Android e non può far funzionare **AAPS**. ```
 
-Huawei phones close apps running in the background very aggressively. Apply all the settings below to **AAPS** and to your CGM app (for example xDrip+ or Juggluco), otherwise the loop and glucose readings may stop when the screen is off.
+I telefoni Huawei chiudono in modo molto aggressivo le app che girano in background. Applica tutte le impostazioni qui sotto ad **AAPS** e all'app del tuo CGM (per esempio xDrip+ o Juggluco). Altrimenti il loop e le letture della glicemia possono fermarsi quando lo schermo è spento.
 
-Menu names can differ slightly between models. If you can't find a setting, type its name in the search bar at the top of **Settings**.
+I nomi dei menu possono cambiare un po' da un modello all'altro. Se non trovi un'impostazione, scrivi il suo nome nella barra di ricerca in alto in **Settings**.
 
-The screenshots below come from an older EMUI version. Le impostazioni sono le stesse su EMUI da 12 a 15.
+Gli screenshot qui sotto vengono da una versione di EMUI più vecchia. Le impostazioni sono le stesse su EMUI da 12 a 15.
 
-## Ignore battery optimization
+## Ignora l'ottimizzazione della batteria
 
-1. Open **Settings > Apps > Apps**.
-2. Tap the menu **⋮** in the top right corner and select **Special access > Battery optimization**.
-3. Tap the arrow at the top of the list and select **All apps**.
-4. Select **AAPS** and choose **Don't allow**. Huawei won't optimize apps in this list anymore.
-5. Repeat for your CGM app.
+1. Apri **Settings > Apps > Apps**.
+2. Tocca il menu **⋮** in alto a destra e seleziona **Special access > Battery optimization**.
+3. Tocca la freccia in cima all'elenco e seleziona **All apps**.
+4. Seleziona **AAPS** e scegli **Don't allow**. Huawei non ottimizzerà più le app in questo elenco.
+5. Ripeti per l'app del tuo CGM.
 
-![Huawei - ignore battery optimization](../images/Huawei_BatteryOptimization.png)
+![Huawei - ignora l'ottimizzazione della batteria](../images/Huawei_BatteryOptimization.png)
 
-## App launch: allow running in the background
+## Avvio app: consenti l'esecuzione in background
 
-1. Open **Settings > Battery > App launch** (or **Settings > Apps > Apps >** select the app **> Battery > App launch**).
-2. Find **AAPS** and turn off **Manage automatically**.
-3. In the **Manage manually** window, turn on all three options: 
+1. Apri **Settings > Battery > App launch** (oppure **Settings > Apps > Apps >** seleziona l'app **> Battery > App launch**).
+2. Trova **AAPS** e disattiva **Manage automatically**.
+3. Nella finestra **Manage manually** attiva tutte e tre le opzioni: 
     - **Auto-launch**
-    - **Secondary launch** (can be launched by other apps)
+    - **Secondary launch** (può essere avviata da altre app)
     - **Run in background**
-4. Repeat for your CGM app.
+4. Ripeti per l'app del tuo CGM.
 
 ![Huawei - opzioni della batteria](../images/Huawei_BatteryOptions.png)
 
-## Lock AAPS in the recent apps
+## Blocca AAPS tra le app recenti
 
-Locked apps are not closed when you clear the recent apps list.
+Le app bloccate non vengono chiuse quando cancelli l'elenco delle app recenti.
 
-1. Open the recent apps list.
-2. Scorri verso il basso sulla scheda di **AAPS**. A lock symbol appears on the card.
-3. Do the same for your CGM app.
+1. Apri l'elenco delle app recenti.
+2. Scorri verso il basso sulla scheda di **AAPS**. Sulla scheda compare un simbolo di lucchetto.
+3. Fai lo stesso per l'app del tuo CGM.
 
-![Huawei - lock app](../images/Huawei_LockApp.png)
+![Huawei - blocca l'app](../images/Huawei_LockApp.png)
 
 ## Modalità risparmio energetico
 
-Keep **Power saving mode** and **Ultra power saving** turned off (**Settings > Battery**). They close background apps regardless of the settings above.
+Tieni disattivati **Power saving mode** e **Ultra power saving** (**Settings > Battery**). Chiudono le app in background, qualunque siano le impostazioni sopra.
 
 ## Se AAPS si ferma ancora in background
 
-See [Don't kill my app](https://dontkillmyapp.com/huawei) for more Huawei-specific solutions.
+Per altre soluzioni specifiche per Huawei vedi [Don't kill my app](https://dontkillmyapp.com/huawei).
 
 ## Telefoni Honor
 
-Honor is a separate brand now and its phones run MagicOS instead of EMUI. The background settings are very similar: look for **App launch** in the app's battery settings, turn off **Manage automatically** and allow all three options, then remove the app from battery optimization.
+Honor ora è un marchio separato e i suoi telefoni usano MagicOS al posto di EMUI. Le impostazioni per il background sono molto simili: cerca **App launch** nelle impostazioni della batteria dell'app, disattiva **Manage automatically** e consenti tutte e tre le opzioni, poi togli l'app dall'ottimizzazione della batteria.

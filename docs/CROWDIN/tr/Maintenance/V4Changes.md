@@ -27,7 +27,7 @@ Siz (veya **AAPSClient** takipçiniz) hâlâ eski **NSClient (v1)** eklentisiyle
 - **Nightscout URL**'nizi ve bir **erişim belirteci** girin (NSClientV3 eski API secret'ı *değil*, bir erişim belirteci kullanır; bkz. [belirteç oluşturma](https://nightscout.github.io/nightscout/security/#create-a-token)).
 - Nightscout sitenizin **API v3**'ü desteklemesi gerekir (Nightscout 15 veya daha yeni).
 - **websockets** kullanıyorsanız, bunları **hem** ana birimde hem de takipçide etkinleştirin veya devre dışı bırakın; asla yalnızca birinde değil.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**.
 ```
 
 Bu yalnızca uygulamanın Nightscout ile nasıl iletişim kurduğunu etkiler; Nightscout'taki verileriniz değişmez.
@@ -111,7 +111,7 @@ Ayarlarınızı korumanız gerekmiyorsa, Ayar korumasını **Ayarlar → Koruma*
 
 Yükseltme yaptığınızda **AAPS**, v3 profil değişimlerinizin zaten kaydettiği insülini ve İES'i korur. İnsülini bilinen ama İES'i bilinmeyen eski kayıtlar bulursa, bunlar için varsayılan bir İES kullanır ve bir kez bir mesaj gösterir, örneğin *Eski kayıtlarda insülin süresi bilgisi bulunmadığından, Lyumjev için 9,0 saat değeri kullanılmıştır. İnsülin ayarlarınızı kontrol edin; halihazırda taşınmış olan kayıtlar sonradan güncellenmez.* Bu mesajı gördüğünüzde insülin ayarlarınızı kontrol edin.
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+**AAPS** 3.x'ten dışa aktarılmış [ayarları içe aktardığınızda](../Maintenance/ExportImportSettings.md), **AAPS** o yedekteki insülini insülin listenize ekler ve hangisi olduğunu size bildirir, örneğin *İnsülin listenize yedek dosyadan şunlar eklendi: Free-Peak Oref 38m 6h U100.* Bu insülin henüz kullanımda değildir: profilinizi etkinleştirirken doğru insülini seçin ve bunu Nightscout eski tedavilerinizi indirmeden önce yapın.
 
 ```{admonition} What you need to do
 :class: important

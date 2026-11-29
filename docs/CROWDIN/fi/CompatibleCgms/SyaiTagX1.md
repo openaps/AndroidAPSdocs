@@ -1,19 +1,19 @@
 # Syai X1
 
 
-## Using X1 And Syai Tag app
+## X1:n ja Syai Tag -sovelluksen käyttö
 
--   Install the apk from <https://play.google.com/store/apps/details?id=com.syai.tag>.
+-   Asenna apk osoitteesta <https://play.google.com/store/apps/details?id=com.syai.tag>.
 
--   Start X1 sensor
+-   Käynnistä X1-sensori
 
 - Valitse **Syai/Ottai** kohdassa [**Kokoonpano → Verensokerilähde**](#Config-Builder-bg-source).
 
-Enable broadcast in the Syai app:
+Ota lähetys (broadcast) käyttöön Syai-sovelluksessa:
 
-1. Select Profile
+1. Valitse Profile
 2. Syai Health Ecosystem
-3. Tap Connect Now with AAPS, accept the third party data transfer agreement
-4. Enable share data with AAPS
+3. Napauta Connect Now with AAPS ja hyväksy kolmannen osapuolen tiedonsiirtosopimus
+4. Ota käyttöön share data with AAPS
 
 ![Syai](../images/Syai.png)

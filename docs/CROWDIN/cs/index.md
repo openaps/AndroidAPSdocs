@@ -70,12 +70,12 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ## Obsah dokumentace AAPS
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Používání této dokumentace
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Změna jazyka a verze <./NavigateDoc/ChangeLanguageVersion.md>
+Vyhledávání v dokumentaci <./NavigateDoc/SearchDoc.md>
+Aktualizace a změny dokumentace <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
 :caption: 1) Začínáme

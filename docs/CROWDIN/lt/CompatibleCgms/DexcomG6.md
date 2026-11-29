@@ -93,7 +93,7 @@ Palyginti su BYODA ar xDrip, Pranešimų skaitytuvas turi apribojimų:
 
     ![Prieiga prie pranešimų leista AAPS programėlei](../images/NotificationReader_AccessOn.png)
 
--   Jei **Allow notification access** yra pilkas (*Controlled by Restricted Setting*), Android jį blokuoja, nes **AAPS** įdiegta ne iš Play Store. Atverkite **AAPS** programėlės informaciją (ilgai spauskite **AAPS** piktogramą > **App info**), viršuje dešinėje spauskite trijų taškų meniu ir pasirinkite **Allow restricted settings**. Tada grįžkite į prieigos prie pranešimų ekraną ir leiskite prieigą.
+-   Jei **Leisti pasiekti pranešimus** yra pilkas (*Valdoma apriboto nustatymo*), Android jį blokuoja, nes **AAPS** įdiegta ne iš Play Store. Atverkite **AAPS** programėlės informaciją (ilgai spauskite **AAPS** piktogramą > **Programos informacija**), viršuje dešinėje spauskite trijų taškų meniu ir pasirinkite **Leisti apribotus nustatymus**. Tada grįžkite į prieigos prie pranešimų ekraną ir leiskite prieigą.
 -   Rodmenys **AAPS** atsiranda, kai Dexcom programėlė parodo naują reikšmę.
 
 ```{warning}

@@ -31,7 +31,7 @@ Den minsta dos som podden kan ge är 0,05 U. Ställ in basaldoserna i **Profil**
 
 ![Pluginen Carelevo vald i Konfiguration > Pump](../images/v4/Pumps/carelevo_enabled.png)
 
-## Settings
+## Inställningar
 
 Öppna pumpskärmen med **Hantera → Pump** (eller **Konfiguration → Pump → Öppna plugin**).
 
@@ -121,7 +121,7 @@ Tryck på **Kassera pod** på pumpskärmen och bekräfta. Insulinleveransen stop
 
 När ett kritiskt larm har stoppat podden, erbjuder larmet i stället **Inaktivera pod**. Om du trycker på den kasseras podden på samma sätt.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Om det inte går att nå podden kan du ändå kassera den. **AAPS** tar bort den och slutar räkna med dess tillfälliga basal och förlängda bolus, men själva podden har inte fått något kommando om att stoppa. **AAPS** varnar dig: *Det gick inte att ansluta till podden. Den har tagits bort från AAPS men inte stoppats, och den kan fortfarande tillföra insulin. Ta av den.* Ta genast av podden från kroppen.
 
 (carelevo-alarms-and-notifications)=
 

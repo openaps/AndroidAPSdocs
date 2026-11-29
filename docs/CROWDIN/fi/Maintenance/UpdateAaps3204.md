@@ -1,88 +1,88 @@
-# Updating to AAPS 3.2.0.4
+# Päivitys AAPS 3.2.0.4 -versioon
 
 (update-aaps-3204)=
 
-## Build yourself instead of download
+## Rakenna itse lataamisen sijaan
 
-**The AAPS app (an apk file) is not available for download, due to regulations around medical devices. It is legal to build the app for your own use, but you must not give a copy to others!**
+**AAPS-sovellusta (apk-tiedostoa) ei voi ladata valmiina lääkinnällisiä laitteita koskevien säädösten vuoksi. Sovelluksen rakentaminen omaan käyttöön on laillista, mutta et saa antaa kopiota muille!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+Lisätietoja on [UKK-sivulla](../UsefulLinks/FAQ.md).
 
-## Computer and software specifications for building AAPS 3.2.0.4
+## Tietokone- ja ohjelmistovaatimukset AAPS 3.2.0.4:n rakentamiseen
 
-* A specific **[Android Studio](https://developer.android.com/studio/)** version may be required to build the apk.
+* APK:n rakentamiseen voidaan tarvita tietty **[Android Studio](https://developer.android.com/studio/)** -versio.
 
-| AAPS Version            | Preferred<br/>Android Studio<br/>Version | Alternative<br/>Android Studio<br/>Version | Gradle | JVM |
-| ----------------------- | ---------------------------------------------------- | ------------------------------------------------------ | ------ |:--- |
-| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                  | up to Meerkat                                          | 8.2    | 17  |
+| AAPS-versio             | Suositeltu<br/>Android Studio<br/>-versio | Vaihtoehtoinen<br/>Android Studio<br/>-versio | Gradle | JVM |
+| ----------------------- | ----------------------------------------------------- | --------------------------------------------------------- | ------ |:--- |
+| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                   | Meerkatiin asti                                           | 8.2    | 17  |
 
-The "preferred version" is packaged with the appropriate JVM version. The preferred version is also the minimal version you can use to build **AAPS**. You will **NOT** be able to build on a version older than the "preferred" one. If using a different version, you may encounter issues related to JVM version. See the [Troubleshooting Android Studio](#incompatible-gradle-jvm) page to help solve these issues. If your current Android Studio version is not listed in the table, you must update it first.
+”Suositellun version” mukana tulee sopiva JVM-versio. Suositeltu versio on myös vanhin versio, jolla voit rakentaa **AAPS**:n. Et **VOI** rakentaa versiolla, joka on vanhempi kuin ”suositeltu” versio. Jos käytät eri versiota, voit kohdata JVM-versioon liittyviä ongelmia. Katso sivulta [Android Studion vianmääritys](#incompatible-gradle-jvm) apua näiden ongelmien ratkaisemiseen. Jos nykyistä Android Studio -versiotasi ei ole taulukossa, sinun on ensin päivitettävä se.
 
-The Gradle version is linked to the source code, you will always get the correct Gradle version when downloading / updating the source code. It is mentioned here for reference only, you don't have to take action on it.
+Gradle-versio on sidottu lähdekoodiin. Saat aina oikean Gradle-version, kun lataat tai päivität lähdekoodin. Se mainitaan tässä vain tiedoksi, sinun ei tarvitse tehdä sille mitään.
 
-* [Windows 32-bit systems](#troubleshooting_androidstudio-unable-to-start-daemon-process) are not supported by Android Studio. Please keep in mind that both **64 bit CPU and 64 bit OS are mandatory condition.** If your system DOES NOT meet this condition, you have to change affected hardware or software or the whole system.
+* Android Studio ei tue [32-bittisiä Windows-järjestelmiä](#troubleshooting_androidstudio-unable-to-start-daemon-process). Muista, että sekä **64-bittinen suoritin että 64-bittinen käyttöjärjestelmä ovat pakollisia.** Jos järjestelmäsi EI täytä tätä ehtoa, sinun on vaihdettava kyseinen laitteisto tai ohjelmisto tai koko järjestelmä.
 
 <table class="tg">
 <tbody>
   <tr>
-    <th class="tg-baqh">OS (Only 64 bit)</th>
-    <td class="tg-baqh">Windows 8 or higher</td>
-    <td class="tg-baqh">Mac OS 10.14 or higher</td>
-    <td class="tg-baqh">Any Linux supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library 2.31 or later</td>
+    <th class="tg-baqh">Käyttöjärjestelmä (vain 64-bittinen)</th>
+    <td class="tg-baqh">Windows 8 tai uudempi</td>
+    <td class="tg-baqh">Mac OS 10.14 tai uudempi</td>
+    <td class="tg-baqh">Mikä tahansa Linux, joka tukee Gnome-, KDE- tai Unity-työpöytäympäristöä;&nbsp;&nbsp;GNU C Library 2.31 tai uudempi</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">CPU (Only 64 bit)</th>
-    <td class="tg-baqh">x86_64 CPU architecture; 2nd generation Intel Core or newer, or AMD CPU with support for a <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-windows" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Windows Hypervisor</span></a></td>
-    <td class="tg-baqh">ARM-based chips, or 2nd generation Intel Core or newer with support for <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-mac" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Hypervisor.Framework</span></a></td>
-    <td class="tg-baqh">x86_64 CPU architecture; 2nd generation Intel Core or newer, or AMD processor with support for AMD Virtualization (AMD-V) and SSSE3</td>
+    <th class="tg-baqh"><p align="center">Suoritin (vain 64-bittinen)</th>
+    <td class="tg-baqh">x86_64-suoritinarkkitehtuuri; 2. sukupolven Intel Core tai uudempi tai AMD-suoritin, joka tukee <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-windows" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Windows Hypervisor</span></a> -tekniikkaa</td>
+    <td class="tg-baqh">ARM-pohjaiset sirut tai 2. sukupolven Intel Core tai uudempi, joka tukee <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-mac" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Hypervisor.Framework</span></a> -tekniikkaa</td>
+    <td class="tg-baqh">x86_64-suoritinarkkitehtuuri; 2. sukupolven Intel Core tai uudempi tai AMD-suoritin, joka tukee AMD-virtualisointia (AMD-V) ja SSSE3:a</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">RAM</th>
-    <td class="tg-baqh" colspan="3"><p align="center">8GB or more</td>
+    <th class="tg-baqh"><p align="center">RAM-muisti</th>
+    <td class="tg-baqh" colspan="3"><p align="center">8 Gt tai enemmän</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 30GB free space. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Levy</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Vähintään 30 Gt vapaata tilaa. SSD-levyä suositellaan.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 Minimum <br></td>
+    <th class="tg-baqh"><p align="center">Näytön tarkkuus</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Vähintään 1280 x 800<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <td class="tg-baqh" colspan="3"><p align="center">Laajakaista</td>
   </tr>
 </tbody>
 </table>
 
-**It is strongly recommended (not mandatory) to use SSD (Solid State Disk) instead of HDD (Hard Disk Drive) because it will take less time when you are building the AAPS apk file.**  You can still use a HDD when you are building the **AAPS** apk file. If you do, the building process may take a long time to complete, but once it has started, you can leave it running unattended.
+**On erittäin suositeltavaa (ei pakollista) käyttää SSD-levyä (Solid State Disk) HDD-levyn (Hard Disk Drive) sijaan, koska AAPS:n APK-tiedoston rakentaminen vie silloin vähemmän aikaa.**  Voit silti käyttää HDD-levyä **AAPS**:n APK-tiedoston rakentamiseen. Silloin rakentaminen voi kestää kauan, mutta kun se on käynnistynyt, voit jättää sen käyntiin ilman valvontaa.
 
-## Help and support during 3.2.0.4 building process
+## Apua ja tukea 3.2.0.4:n rakentamisen aikana
 
-If you run into difficulties in the process of building the **AAPS** app, there is a dedicated [**troubleshooting Android Studio**](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html) section, please consult that first.
+Jos **AAPS**-sovelluksen rakentamisessa tulee ongelmia, katso ensin erillinen osio [**Android Studion vianmääritys**](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html).
 
-If you think something in the building instructions is wrong, missing or confusing, or you are still struggling, please reach out to other **AAPS** users group on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw). If you want to change something yourself (updating screenshots _etc_), please submit a [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
+Jos mielestäsi rakennusohjeissa on jotain väärin, puuttuu tai on epäselvää, tai sinulla on yhä vaikeuksia, ota yhteyttä muihin **AAPS**:n käyttäjiin [Facebookissa](https://www.facebook.com/groups/AndroidAPSUsers) tai [Discordissa](https://discord.gg/4fQUWHZ4Mw). Jos haluat muuttaa jotain itse (päivittää kuvakaappauksia _tms._), tee [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
 
 ```{note}
-This page provides both example pictures for the **New** and old (**Classic**) Android Studio user interfaces.
+Tällä sivulla on esimerkkikuvia sekä uudesta (**New**) että vanhasta (**Classic**) Android Studion käyttöliittymästä.
 ```
 
-## Overview for updating 3.2.0.x to 3.2.0.4
+## Yleiskatsaus: päivitys 3.2.0.x:stä 3.2.0.4:ään
 
 ```{contents} Steps for updating to 3.2.0.4
 :depth: 1
 :local: true
 ```
 
-### Export your current settings
+### Vie nykyiset asetuksesi
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+Vie asetuksesi puhelimesi nykyisestä **AAPS**-versiosta. Et ehkä tarvitse niitä, mutta varminta on varautua.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+Katso sivu [Asetusten vienti ja tuonti](ExportImportSettings.md), jos et muista, miten tämä tehdään.
 
-### Update your local AAPS copy
+### Päivitä paikallinen AAPS-kopiosi
 
-* Open your existing AAPS project with Android Studio. You might need to select your project. (Double) click on the AAPS project.
+* Avaa nykyinen AAPS-projektisi Android Studiossa. Sinun on ehkä valittava projektisi. Napsauta (kaksoisnapsauta) AAPS-projektia.
 
 ![Android Studio - Select Project](../images/update/01_ProjectSelection.png)
 
@@ -90,52 +90,52 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio - Select Project](https://androidaps.readthedocs.io/en/3.1/_images/01_ProjectSelection.png)
 
-* In the menu bar of Android Studio, select Git -> Fetch
+* Valitse Android Studion valikkorivillä Git -> Fetch
 
-![Android Studio Menu - Git - Fetch](../images/update/02_GitFetch.png)
-
-<br>
-
-![Android Studio Menu - Git - Fetch](https://androidaps.readthedocs.io/en/3.1/_images/02_GitFetch.png)
-
-* You will see a message in the lower right corner that Fetch was successful.
-
-![Android Studio Menu - Git - Fetch successful](../images/update/03_GitFetchSuccessful.png)
+![Android Studio -valikko - Git - Fetch](../images/update/02_GitFetch.png)
 
 <br>
 
-![Android Studio Menu - Git - Fetch successful](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
+![Android Studio -valikko - Git - Fetch](https://androidaps.readthedocs.io/en/3.1/_images/02_GitFetch.png)
 
-* In the menu bar, now select Git -> Pull
+* Oikeaan alakulmaan tulee viesti, että Fetch onnistui.
 
-![Android Studio Menu - Git - Pull](../images/update/04_GitPull.png)
-
-<br>
-
-![Android Studio Menu - Git - Pull](https://androidaps.readthedocs.io/en/3.1/_images/04_GitPull.png)
-
-* Leave all options as they are (origin/master) and select Pull
-
-![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
+![Android Studio -valikko - Git - Fetch onnistui](../images/update/03_GitFetchSuccessful.png)
 
 <br>
 
-![Android Studio - Git - Pull dialog](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
+![Android Studio -valikko - Git - Fetch onnistui](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
 
-* Wait while download is in progress, you will see this as info in the bottom bar. When it's done, you will see a success message.
+* Valitse nyt valikkoriviltä Git -> Pull
+
+![Android Studio -valikko - Git - Pull](../images/update/04_GitPull.png)
+
+<br>
+
+![Android Studio -valikko - Git - Pull](https://androidaps.readthedocs.io/en/3.1/_images/04_GitPull.png)
+
+* Jätä kaikki valinnat ennalleen (origin/master) ja valitse Pull
+
+![Android Studio - Git - Pull -valintaikkuna](../images/update/05_GitPullOptions.png)
+
+<br>
+
+![Android Studio - Git - Pull -valintaikkuna](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
+
+* Odota latauksen ajan, näet sen tietona alapalkissa. Kun lataus on valmis, näet onnistumisviestin.
 
   ```{note}
-  The files that were updated may vary! This is not an indication of a problem.
+  Päivitetyt tiedostot voivat vaihdella! Tämä ei tarkoita ongelmaa.
   ```
 
 
-![Android Studio - Pull successful](../images/update/06_GitPullSuccess.png)
+![Android Studio - Pull onnistui](../images/update/06_GitPullSuccess.png)
 
 <br>
 
-![Android Studio - Pull successful](https://androidaps.readthedocs.io/en/3.1/_images/06_GitPullSuccess.png)
+![Android Studio - Pull onnistui](https://androidaps.readthedocs.io/en/3.1/_images/06_GitPullSuccess.png)
 
-* Gradle Sync will be running to download some dependencies. Wait until it is finished.
+* Gradle Sync käynnistyy ja lataa joitakin riippuvuuksia. Odota, kunnes se on valmis.
 
 ![Android Studio - Gradle Sync](../images/studioSetup/40_BackgroundTasks.png)
 
@@ -143,69 +143,69 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio - Gradle Sync](https://androidaps.readthedocs.io/en/3.1/_images/40_BackgroundTasks.png)
 
-### Select JVM version 17
+### Valitse JVM-versio 17
 
-- Open the Gradle view by clicking on the elephant (1) on the right side of Android Studio and open the settings (2) and select **Gradle Settings** (3):
+- Avaa Gradle-näkymä napsauttamalla Android Studion oikeassa reunassa olevaa norsua (1), avaa asetukset (2) ja valitse **Gradle Settings** (3):
 
-![Open Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
-
-<br>
-
-![Open Gradle Settings](../images/studioTroubleshooting/09_GradleSettings.png)
-
-- In **Gradle JDK** field (1), check if the appropriate version: **jbr-17** is selected. If not, click on the field, and see if it is already available in the list. If it is not in the list (the screenshot below shows a computer where only **jbr-21** is available), select **Download JDK...** (2).
-
-![Select Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
-
-
-
-- In Version (1), select **17**. In Vendor (2) select JetBrains Runtime or any Vendor. Location (3): do not change.
-
-![Select JDK 17](https://androidaps.readthedocs.io/en/3.2/_images/163_JDKSelection.png)
-
-- Close the **Settings** dialog with **OK**.
-
-### Select the AAPS 3.2.0.4 branch
-
-- At the bottom left, select the Git symbol, right-click on 3.2.0.4 and Checkout.
-
-![Select Download JDK](../images/studioTroubleshooting/17_Checkout.png)
+![Avaa Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
 
 <br>
 
-![Select Download JDK](../images/studioTroubleshooting/17_CheckoutOld.png)
+![Avaa Gradle Settings](../images/studioTroubleshooting/09_GradleSettings.png)
 
-### Sync project with Gradle
+- Tarkista kentästä **Gradle JDK** (1), että oikea versio **jbr-17** on valittuna. Jos ei ole, napsauta kenttää ja katso, onko se jo luettelossa. Jos sitä ei ole luettelossa (alla olevassa kuvakaappauksessa tietokoneella on saatavilla vain **jbr-21**), valitse **Download JDK...** (2).
+
+![Valitse Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
+
+
+
+- Valitse kohdassa Version (1) **17**. Valitse kohdassa Vendor (2) JetBrains Runtime tai mikä tahansa toimittaja. Location (3): älä muuta.
+
+![Valitse JDK 17](https://androidaps.readthedocs.io/en/3.2/_images/163_JDKSelection.png)
+
+- Sulje **Settings**-ikkuna valitsemalla **OK**.
+
+### Valitse AAPS 3.2.0.4 -haara
+
+- Valitse vasemmasta alakulmasta Git-symboli, napsauta hiiren oikealla painikkeella 3.2.0.4 ja valitse Checkout.
+
+![Valitse Download JDK](../images/studioTroubleshooting/17_Checkout.png)
+
+<br>
+
+![Valitse Download JDK](../images/studioTroubleshooting/17_CheckoutOld.png)
+
+### Synkronoi projekti Gradlen kanssa
 
 ```{admonition} WARNING!
 :class: warning
-**Never update Gradle.** Always sync it with the project.
+**Älä koskaan päivitä Gradlea.** Synkronoi se aina projektin kanssa.
 ```
 
-Use the elephant icon and Sync Project with Gradle Files (or follow [this](#gradle-resync)) for the new UI.
+Uudessa käyttöliittymässä käytä norsukuvaketta ja valitse Sync Project with Gradle Files (tai noudata [näitä ohjeita](#gradle-resync)).
 
 ![Sync Project with Gradle Files](../images/studioTroubleshooting/06_GradleResyncElephant.png)
 
-Or ([this](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html#gradle-resync)) for the classic UI.
+Tai klassisessa käyttöliittymässä noudata ([näitä ohjeita](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html#gradle-resync)).
 
 ![Sync Project with Gradle Files](../images/studioTroubleshooting/06_GradleResyncElephantOld.png)
 
-### Build the Signed 3.2.0.4 APK
+### Rakenna allekirjoitettu 3.2.0.4-APK
 
-Your sourcecode is now the current released version, and all prerequisites have been checked. It's time to build the signed apk as described in the [build signed apk section](#Building-APK-generate-signed-apk).
+Lähdekoodisi on nyt nykyinen julkaistu versio, ja kaikki edellytykset on tarkistettu. Nyt on aika rakentaa allekirjoitettu APK osion [Allekirjoitetun APK:n rakentaminen](#Building-APK-generate-signed-apk) mukaisesti.
 
-### Transfer and install the 3.2.0.4 APK
+### Siirrä ja asenna 3.2.0.4-APK
 
-You need to transfer the apk to your phone so you can install it.
+Sinun on siirrettävä APK puhelimeesi, jotta voit asentaa sen.
 
 ```{note}
-If you completed the build with the same existing key store in Android Studio, then you do not need to remove the existing app on your phone. When you install the apk, follow the prompts to install updates.
-For other scenarios such as establishing a new key store in Android Studio for your signed apk, you will need to delete the old app before installing the apk. **Make sure to export your settings!**
+Jos rakensit APK:n Android Studiossa samalla olemassa olevalla keystorella, sinun ei tarvitse poistaa puhelimessa olevaa sovellusta. Kun asennat APK:n, asenna päivitykset kehotteiden mukaan.
+Muissa tilanteissa, esimerkiksi jos luot Android Studiossa uuden keystoren allekirjoitettua APK:ta varten, sinun on poistettava vanha sovellus ennen APK:n asentamista. **Muista viedä asetuksesi!**
 ```
 
-See the instructions for [transferring and installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md)
+Katso ohjeet sivulta [AAPS:n siirtäminen ja asentaminen älypuhelimeen](../SettingUpAaps/TransferringAndInstallingAaps.md)
 
-### Check AAPS version 3.2.0.4 on phone
+### Tarkista AAPS-versio 3.2.0.4 puhelimesta
 
-After you installed the new apk, you can check the AAPS version on your phone by clicking the three dots menu on the top right and then About. You should see the current version.
+Kun olet asentanut uuden APK:n, voit tarkistaa AAPS-version puhelimestasi napauttamalla oikean yläkulman kolmen pisteen valikkoa ja sitten Tietoja. Sinun pitäisi nähdä nykyinen versio.
 

@@ -21,7 +21,7 @@
 
 - הסרת **AAPS** מוחקת את כל ההגדרות שלו, את [המשימות](../SettingUpAaps/CompletingTheObjectives.md) שלכם ואת החיבור הנוכחי למשאבה. מקבלים אותם בחזרה על ידי ייבוא **קובץ ההגדרות**, לכן ודאו שיש לכם קובץ עדכני.
 - קובץ ההגדרות אינו כולל את היסטוריית הטיפולים ואת היסטוריית ערכי הסוכר. אם אתם מעלים נתונים ל-[Nightscout](../SettingUpAaps/SettingUpTheReportingServer.md), אפשר לטעון אותם בחזרה אחרי ההתקנה מחדש (שלב 8).
-- צריך את [**הסיסמה הראשית**](#Preferences-master-password): קובץ ההגדרות מוצפן באמצעותה. Resetting a forgotten master password does not help here: a settings file can only be imported with the password it was exported with (see [How to reset the master password?](#FAQ-reset-master-password)).
+- צריך את [**הסיסמה הראשית**](#Preferences-master-password): קובץ ההגדרות מוצפן באמצעותה. איפוס של סיסמה ראשית שנשכחה לא עוזר כאן: ניתן לייבא קובץ הגדרות רק עם הסיסמה שאיתה הוא יוצא (ראו [איך לאפס את הסיסמה הראשית?](#FAQ-reset-master-password)).
 - **משתמשי Omnipod ו-Medtrum:** קראו קודם את [משאבות ללא צינורית](#ExportImportSettings-tubeless-pumps). קובץ ההגדרות חייב להיות מיוצא בזמן הפוד או הפאץ' שמחובר אליכם עכשיו.
 - אם צריך, [הגדירו את המקלט של ה-CGM / מקור ערכי הסוכר](../Getting-Started/CompatiblesCgms.md) לפני שמתחילים.
 
@@ -31,7 +31,7 @@
 התמונות מראות מעבר מ-**AAPS** 3.4 (שלבים 1 עד 3) ל-**AAPS** 4 (שלבים 6 עד 8). בגרסאות אחרות המסכים נראים מעט שונה.
 
 (reinstall-aaps-export)=
-### 1. Export your settings
+### 1. ייצוא ההגדרות שלכם
 
 ייצאו את ההגדרות באמצעות ה-**AAPS** שמותקן כרגע בטלפון. לפרטים, ראו [ייצוא הגדרות](#ExportImportSettings-Settings-Export).
 
@@ -85,9 +85,9 @@
 (reinstall-aaps-uninstall)=
 ### 5. הסרת ההתקנה של AAPS
 
-בטלפון, ב-**Settings** (הגדרות) > **Apps** (אפליקציות) > **AAPS**, הקישו על **Uninstall** (הסרת התקנה) ואשרו עם **OK**.
+בטלפון, ב-**הגדרות** > **אפליקציות** > **AAPS**, הקישו על **הסרת התקנה** ואשרו עם **אישור**.
 
-![פרטי האפליקציה AAPS עם הלחצן Uninstall](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
+![פרטי האפליקציה AAPS עם הלחצן "הסרת התקנה"](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
 
 (reinstall-aaps-install)=
 ### 6. התקנה והפעלה של AAPS החדש

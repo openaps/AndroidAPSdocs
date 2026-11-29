@@ -382,7 +382,7 @@ Release datum: 27-03-2025
 * Probleem met unbonding bij Dash opgelost @Andreas
 * Verbeteringen voor Garmin @robertbuessow @suside
 * Weergave van IOB in dialoogvensters opgelost @olorinmaia
-* Betere spelling en controle in Doelen @MilosKozak
+* Betere spelling en controle in de leerdoelen @MilosKozak
 * Weergave van geëmuleerde TBR's opgelost @MilosKozak
 * Omzeilen van de beveiliging opgelost @tdrkDev
 
@@ -520,7 +520,7 @@ Release datum: 29-12-2024
 * Negatieve koolhydraten kunnen worden ingevoerd @MilosKozak
 * Nieuwe parameter ["AAPS map"](#preferences-maintenance-settings) om een andere opslagmap dan de standaardmap te kiezen.
 * [Insuline vastleggen als de pomp onderbroken is](#aaps-screens-buttons-insulin) is nu mogelijk @jbr77rr
-* [Doel 2](#objectives-objective2) bijgewerkt @MilosKozak
+* [Leerdoel 2](#objectives-objective2) bijgewerkt @MilosKozak
   * Controle dat het hoofdwachtwoord is ingesteld en bekend is
 * Willekeurige koolhydraten in testmodus @MilosKozak
 * Fout in de TDD-berekening opgelost @MilosKozak
@@ -562,7 +562,7 @@ Dit is de laatste versie die Android 10 ondersteunt. Als je niet kunt bijwerken 
 - Ondersteuning voor G7 via xDrip
 - Verbeteringen voor Medtrum
 - Pictogram van Automatisering opgelost
-- Probleem bij het halen van doel 1 opgelost
+- Probleem bij het halen van Leerdoel 1 opgelost
 
 ---
 
@@ -578,10 +578,10 @@ Release datum: 23-10-2023
 - Als je websockets gebruikt in de NS v3-plugin, worden behandelingen die zijn ingevoerd via de NS-website (plusknop) en via andere apps die de v1 API gebruiken, niet naar AAPS gestuurd. Dit wordt opgelost in een toekomstige versie van NS. Gebruik altijd dezelfde client (v1 of v3) in AAPS en AAPSClient, totdat NS intern helemaal is overgestapt op v3. Hetzelfde geldt voor AAPS en AAPSClient zelf.
 - Websockets in de v3-plugin werken ongeveer op dezelfde manier als in de v1-plugin. Zonder websockets haalt AAPS op vaste tijden gegevens op uit NS. Dit zou minder stroom moeten gebruiken, omdat NS niet steeds verbonden is. Aan de andere kant betekent dit vertraging bij het uitwisselen van gegevens. Lees [hier](#Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS) de belangrijke opmerkingen van het ontwikkelteam voordat je deze versie gebruikt!
 - Als je xDrip als CGM-bron gebruikt, moet je deze na de update opnieuw kiezen, door interne wijzigingen
-- Tidepool kan in plaats van NS worden gebruikt om het eerste doel te halen
+- Tidepool kan in plaats van NS worden gebruikt om het eerste leerdoel te halen
 - Als je gegevens naar xDrip+ stuurt, moet je de xDrip-synchronisatieplugin instellen. Om BG-waarden van AAPS in xDrip te ontvangen, moet "xDrip+ Sync Follower" als bron gekozen zijn
 - Als je wilt overstappen naar de ComboV2-driver, moet je Ruffy verwijderen en de pomp opnieuw koppelen met AAPS
-- Om de DynISF-plugin te gebruiken, moet je Doel 11 starten (alle vorige doelen moeten afgerond zijn voordat je Doel 11 kunt starten)
+- Om de DynISF-plugin te gebruiken, moet je Leerdoel 11 starten (alle vorige leerdoelen moeten afgerond zijn voordat je Leerdoel 11 kunt starten)
 
 **Wijzigingen**
 

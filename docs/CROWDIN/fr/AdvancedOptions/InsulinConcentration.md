@@ -30,7 +30,7 @@ L'insuline existe en différentes concentrations, définies par le nombre d'unit
 Utiliser une concentration avec un appareil qui ne lui correspond pas est extrêmement dangereux et peut causer un grave surdosage ou sous-dosage. **Vérifiez toujours trois fois que la concentration de l'insuline correspond aux caractéristiques de la seringue, du stylo ou de la pompe.**
 ```
 
-## When is a non-standard concentration used?
+## Quand utilise-t-on une concentration non standard ?
 
 Les pompes à insuline sont conçues pour de l'insuline U100, mais certaines situations médicales particulières demandent des concentrations non standard. Ces situations demandent une extrême prudence et une gestion très rigoureuse.
 
@@ -185,11 +185,11 @@ C'est tout !
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+La nouvelle insuline est déjà dans la pompe avant que le profil avec la nouvelle concentration y soit écrit. Tant qu'il n'est pas écrit, la pompe délivre une mauvaise quantité d'insuline.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Tant que le profil n'est pas encore écrit, **AAPS** refuse les bolus, les SMB, les débits basaux temporaires et les bolus étendus : *Le profil avec la nouvelle insuline n'est pas encore écrit dans la pompe. Aucune insuline ne peut être délivrée tant qu'il n'est pas écrit.* L'amorçage et l'annulation fonctionnent toujours.
+- Si l'écriture du profil échoue, **AAPS** déclenche une alarme **Échec du changement d'insuline**, et la déclenche de nouveau à chaque nouvelle tentative, jusqu'à ce que le profil soit écrit. **Déconnectez ou retirez la pompe**, vérifiez votre glycémie et prenez de l'insuline d'une autre façon si vous en avez besoin. Ne reconnectez la pompe qu'une fois le profil écrit.
+- Si l'amorçage lui-même échoue, l'insuline n'est pas changée non plus. Si la nouvelle insuline est déjà dans la pompe, ne connectez pas la pompe, et refaites le changement d'insuline.
 ```
 
 Si un **Changement de profil** temporaire (avec une durée) est en cours quand vous changez l'insuline, la nouvelle insuline est aussi donnée au profil qui revient à la fin du changement temporaire. L'ancienne insuline ne revient pas.

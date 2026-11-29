@@ -27,7 +27,7 @@
 ההבדל העיקרי לעומת DASH הוא **התעודה האישית**. **AAPS** צריך אותה כדי לבצע צימוד עם פוד של Omnipod 5. מקבלים אותה פעם אחת, לפני הפעלת הפוד הראשון, באמצעות כניסה עם חשבון GitHub (ראו [קבלת תעודת Omnipod 5](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
-## Requirements
+## דרישות
 
 - פודים של Omnipod 5.
 - טלפון Android תואם עם Bluetooth Low Energy (ראו [טלפונים](../Getting-Started/Phones.md)).
@@ -147,7 +147,7 @@ GitHub שולח לכם דוא"ל שאפליקציה של צד שלישי (*OSAID
 ```
 
 (omnipod5-activate-pod)=
-## Activate Pod
+## הפעלת פוד
 
 1. יש לפתוח את מסך המשאבה של Omnipod 5 (**ניהול** > **משאבה**) וללחוץ על **הפעלת פוד**.
 
@@ -253,6 +253,6 @@ GitHub שולח לכם דוא"ל שאפליקציה של צד שלישי (*OSAID
 יש לבדוק את רמת הסוכר בדם, ואז [להשבית את הפוד](#omnipod-dash-deactivate-pod) ולהפעיל פוד חדש. לא ניתן להשתמש שוב בפוד שנכשל.
 
 (omnipod5-help)=
-## Where to get help
+## היכן לקבל עזרה
 
 מנהל ההתקן של Omnipod 5 נבנה על ידי מתנדבים. יש לקרוא קודם את הדף הזה ואת [הדף Omnipod DASH](../CompatiblePumps/OmnipodDASH.md). אחר כך אפשר לשאול בערוץ *#AAPS* ב-**Discord** ([קישור הזמנה](https://discord.gg/4fQUWHZ4Mw)) או לעיין ב[איפה אפשר לקבל עזרה](../GettingHelp/WhereCanIGetHelp.md). יש לדווח על באגים ב-[GitHub issues](https://github.com/nightscout/AndroidAPS/issues) ולצרף את [קובצי היומן](../GettingHelp/AccessingLogFiles.md) שלכם.

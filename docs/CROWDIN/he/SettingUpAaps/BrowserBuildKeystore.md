@@ -60,7 +60,7 @@
 לפני שמשתמשים בשיטת הייצוא הזו, יש לוודא שההגדרות של ה-keystore ושל Google Drive הושלמו.
 ```
 
-### Steps:
+### שלבים:
 
 1. **הוספת secret לסיסמת ה-ZIP:**
    - עברו במאגר שלכם אל **Settings** ← **Secrets and variables** ← **Actions**

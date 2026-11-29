@@ -145,7 +145,7 @@ Postupujte podľa pokynov:
 
 ### Úroveň batérie čítačky Libre smart reader
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- Úroveň batérie mostíkov, ako je MiaoMiao, sa môže zobrazovať v AAPS (nie pri Blucon).
 - Podrobnosti nájdete na [stránke so snímkami obrazovky](#screens-sensor-level-battery).
 
 ### Pripojte vysielač Libre a spustite senzor

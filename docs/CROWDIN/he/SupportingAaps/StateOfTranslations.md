@@ -4,7 +4,7 @@
 
 ```{tip}
 שימו לב: אחוז ההגהה תמיד נמוך מאחוז התרגום או שווה לו, אבל Crowdin מציג אותו מעל אחוז התרגום.
-It's better to look only at the percentage level of translations to see if work is to be done.
+עדיף להסתכל רק על אחוז התרגום כדי לראות אם נותרה עבודה לביצוע.
 ```
 
 ```{admonition} needed time for final publication

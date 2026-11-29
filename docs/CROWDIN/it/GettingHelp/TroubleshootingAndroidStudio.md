@@ -1,6 +1,6 @@
 (troubleshooting_androidstudio-troubleshooting-android-studio)=
 
-# Troubleshooting Android Studio
+# Risoluzione problemi di Android Studio
 
 ```{contents} List of common issues
 :depth: 2
@@ -9,22 +9,22 @@
 
 (troubleshooting_androidstudio-lost-keystore)=
 ## Keystore perso
-If you lost your keystore or its password, an apk signed with a new keystore cannot update your current **AAPS**: you have to uninstall and reinstall it. Vedi [Reinstallare AAPS con un nuovo keystore](#reinstall-aaps).
+Se hai perso il keystore o la sua password, un apk firmato con un nuovo keystore non può aggiornare il tuo **AAPS** attuale: devi disinstallarlo e installarlo di nuovo. Vedi [Reinstallare AAPS con un nuovo keystore](#reinstall-aaps).
 
-## Gradle Sync failed
-Gradle Sync can fail for various reasons. When you receive a message saying that 'gradle sync failed', open the "Build" tab (1) at the bottom of Android Studio and check what error message (2) is displayed.
+## Sincronizzazione Gradle fallita (Gradle Sync failed)
+La sincronizzazione di Gradle può fallire per vari motivi. Quando ricevi il messaggio 'gradle sync failed', apri la scheda "Build" (1) in basso in Android Studio e controlla quale messaggio di errore (2) viene mostrato.
 
-![Gradle Failed](../images/studioTroubleshooting/07_GradleSyncFailed2.png)
+![Gradle fallito](../images/studioTroubleshooting/07_GradleSyncFailed2.png)
 
 ```{contents} Likely reasons for gradle sync failures are:
 :depth: 1
 :local: true
 ```
 
-*Important*: After you have followed the instructions for your specific problem, you need to trigger the [gradle sync](#gradle-resync) again.
+*Importante*: Dopo aver seguito le istruzioni per il tuo problema specifico, devi avviare di nuovo la [sincronizzazione di Gradle](#gradle-resync).
 
 (troubleshooting_androidstudio-uncommitted-changes)=
-### Uncommitted changes
+### Modifiche non committate (Uncommitted changes)
 
 Se ricevi un messaggio di errore come questo:
 
@@ -34,11 +34,11 @@ Se ricevi un messaggio di errore come questo:
 Build file 'C:\Data\50-Android\AndroidAPS\app\build.gradle.kts' line: 243
 
 There are uncommitted changes.
-Clone sources again as described in wiki and do not allow gradle update
+Clona di nuovo i sorgenti come descritto nel wiki e non permettere l'aggiornamento di gradle
 ```
 
-#### Step 1 - Check git installation
-  * Open the terminal tab (1) at the bottom of Android Studio and copy the following text and paste or type into the terminal (2).
+#### Passo 1 - Controlla l'installazione di git
+  * Apri la scheda del terminale (1) in basso in Android Studio, copia il testo seguente e incollalo o scrivilo nel terminale (2).
     ```
     git --version
     ```
@@ -47,7 +47,7 @@ Clone sources again as described in wiki and do not allow gradle update
 
     Nota: tra Git e version ci sono uno spazio e due trattini!
 
-  * You must receive a message saying what Git version is installed, as you can see in the screenshot above. In this case, go to [Step 2](#troubleshooting-android-studio-check-for-uncommitted-changes).
+  * Devi ricevere un messaggio che indica quale versione di Git è installata, come vedi nello screenshot qui sopra. In questo caso vai al [Passo 2](#troubleshooting-android-studio-check-for-uncommitted-changes).
 
   * Se ricevi un messaggio che dice
     ```
@@ -55,54 +55,54 @@ Clone sources again as described in wiki and do not allow gradle update
     ```
     la tua installazione di Git non è corretta.
 
-  * [Check git installation](#BuildingAaps-steps-for-installing-git)
+  * [Controlla l'installazione di git](#BuildingAaps-steps-for-installing-git)
 
-  * If you are on Windows and Git was just installed, you should restart your computer to make Git globally available after the installation
+  * Se usi Windows e Git è appena stato installato, riavvia il computer per rendere Git disponibile a livello globale dopo l'installazione
 
   * Se Git è installato, hai riavviato (se usi Windows) e Git non si trova ancora:
 
-  * Search your computer for a file "git.exe".
+  * Cerca sul computer un file "git.exe".
 
-    Note for yourself, which directory it is saved in.
+    Annota la cartella in cui è salvato.
 
-  * Vai alle variabili d'ambiente di Windows, seleziona la variabile "PATH" e fai clic su modifica. Add the directory where you have found your Git installation.
+  * Vai alle variabili d'ambiente di Windows, seleziona la variabile "PATH" e fai clic su modifica. Aggiungi la cartella in cui hai trovato la tua installazione di Git.
 
   * Salva e chiudi.
 
   * Riavvia Android Studio.
 
 (troubleshooting-android-studio-check-for-uncommitted-changes)=
-#### Step 2: Check for uncommitted changes.
+#### Passo 2: Controlla se ci sono modifiche non committate.
 
-  * In Android Studio, open the 'Commit' tab (1) on the left-hand side. ![Commit Tab: Uncommitted changes](../images/studioTroubleshooting/04_CommitTabWithChanges.png)
-  * You can see either "Changes" (called "Default changeset" in older Android Studio versions) (2) or "Unversioned Files" (3):
+  * In Android Studio apri la scheda 'Commit' (1) sul lato sinistro. ![Scheda Commit: modifiche non committate](../images/studioTroubleshooting/04_CommitTabWithChanges.png)
+  * Puoi vedere "Changes" (chiamato "Default changeset" nelle versioni più vecchie di Android Studio) (2) oppure "Unversioned Files" (3):
 
-    * For "Changes", you probably updated 'Gradle' or changed some of the file contents by mistake.
+    * Per "Changes", probabilmente hai aggiornato 'Gradle' o hai cambiato per errore il contenuto di qualche file.
 
-    * Right click on "Changes" and select "Rollback…" (1)
+    * Clicca con il tasto destro su "Changes" e seleziona "Rollback…" (1)
 
-      ![Commit Tab: Rollback changes](../images/studioTroubleshooting/05_CommitTabRollback.png)
+      ![Scheda Commit: annullamento delle modifiche (Rollback)](../images/studioTroubleshooting/05_CommitTabRollback.png)
 
-    * I file vengono scaricati di nuovo dal server Git. If there are no other changes in the commit tab, go to [Step 3](#gradle-resync).
+    * I file vengono scaricati di nuovo dal server Git. Se nella scheda Commit non ci sono altre modifiche, vai al [Passo 3](#gradle-resync).
 
-  * If you can see "Unversioned Files", you might have stored files in your source code directory by mistake. Maybe they are important files: like your keystore file, that should be moved elsewhere. If you don't know what those files are and you have not created them yourself, you can delete them.
+  * Se vedi "Unversioned Files", forse hai salvato per errore dei file nella cartella del codice sorgente. Forse sono file importanti, come il tuo file keystore, che va spostato altrove. Se non sai cosa sono quei file e non li hai creati tu, puoi eliminarli.
 
-    * Use your regular file explorer on your computer to move or cut and paste that file to a safe place.
+    * Con il normale file explorer del computer sposta o taglia e incolla quel file in un posto sicuro.
 
-    * Go back to Android Studio and click the Refresh button (4) within the Commit tab to make sure the file is not stored in the **AAPS** directory anymore.
+    * Torna ad Android Studio e clicca il pulsante Refresh (4) nella scheda Commit, per controllare che il file non sia più nella cartella di **AAPS**.
 
-      If there are no other changes in the Commit tab, go to [Step 3](#gradle-resync).
+      Se nella scheda Commit non ci sono altre modifiche, vai al [Passo 3](#gradle-resync).
 
 
-#### Step 3: Resync Gradle (again)
+#### Passo 3: Risincronizza Gradle (di nuovo)
 
-Follow the instructions at [Gradle Resync](#gradle-resync).
+Segui le istruzioni di [Risincronizzazione di Gradle](#gradle-resync).
 
 ### Git Pull Failed - Please tell me who you are
 
-If you see this message, Git needs you to identify yourself.
+Se vedi questo messaggio, Git ti chiede di identificarti.
 
-![Git identification](../images/studioTroubleshooting/164_Git_Identify.png)
+![Identificazione in Git](../images/studioTroubleshooting/164_Git_Identify.png)
 
 Apri il terminale e scrivi questi due comandi, uno dopo l'altro.
 
@@ -113,7 +113,7 @@ git config --global user.email your.email@here.com
 
 Il tuo nome va scritto tra virgolette.
 
-![Git identification fix](../images/studioTroubleshooting/164_Git_Identify2.png)
+![Correzione dell'identificazione in Git](../images/studioTroubleshooting/164_Git_Identify2.png)
 
 (troubleshooting_androidstudio-android-gradle-plugin-requires-java-11-to-run)=
 
@@ -141,34 +141,34 @@ Cause: error: invalid source release: 21
 
 Se ricevi il messaggio di errore qui sopra, devi scaricare una versione corretta di JVM prima di provare di nuovo la build:
 
-1.  Check in the [requirement table](#Building-APK-recommended-specification-of-computer-for-building-apk-file) which JVM version you need for the **AAPS** version you are building, and make a note of it.
+1.  Controlla nella [tabella dei requisiti](#Building-APK-recommended-specification-of-computer-for-building-apk-file) quale versione di JVM serve per la versione di **AAPS** che stai creando e annotala.
 
-2. Open the Gradle view by clicking on the elephant (1) on the right side of Android Studio and open the settings (2) and select **Gradle Settings** (3):
+2. Apri la vista Gradle cliccando sull'elefante (1) sul lato destro di Android Studio, apri le impostazioni (2) e seleziona **Gradle Settings** (3):
 
-![Open Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
+![Apri le impostazioni di Gradle (Gradle Settings)](../images/studioTroubleshooting/161_GradleSettings.png)
 
-3.  In **Gradle JDK** field, check if the appropriate version is selected (1) If not, click on the field, and see if it is already available in the list. The example below shows JVM 21 is labeled as “jbr-21”. Se la trovi, selezionala e hai finito. Se non è disponibile, seleziona **Download JDK** (2).
+3.  Nel campo **Gradle JDK** controlla se è selezionata la versione giusta (1). Se non lo è, clicca sul campo e guarda se è già disponibile nell'elenco. Nell'esempio qui sotto JVM 21 si chiama "jbr-21". Se la trovi, selezionala e hai finito. Se non è disponibile, seleziona **Download JDK** (2).
 
 
-![Select Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
+![Seleziona Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
 
-4. In Version (1), select the JDK required for your **AAPS** version (the one you made a note of when you checked the requirement table). In Vendor (2) seleziona un Vendor qualsiasi. Location (3): non cambiarla. Click **Download** (4).
+4. In Version (1) seleziona il JDK richiesto dalla tua versione di **AAPS** (quello che hai annotato quando hai controllato la tabella dei requisiti). In Vendor (2) seleziona un Vendor qualsiasi. Location (3): non cambiarla. Clicca **Download** (4).
 
-![Select JDK 17](../images/studioTroubleshooting/163_JDKSelection.png)
+![Seleziona JDK 17](../images/studioTroubleshooting/163_JDKSelection.png)
 
 5.  Chiudi la finestra **Settings** con **OK**.
-6. You now need to restart the Gradle Sync. Follow the instructions at [Gradle Resync](#gradle-resync).
+6. Ora devi riavviare la sincronizzazione di Gradle (Gradle Sync). Segui le istruzioni di [Risincronizzazione di Gradle](#gradle-resync).
 
 (incompatible-version-of-android-gradle-plugin)=
-### Incompatible version of Android Gradle plugin
+### Versione incompatibile del plugin Android Gradle
 
   Se ricevi questo messaggio di errore
 
 `The project is using an incompatible version (AGP x.x.x) of the Android Gradle plugin. Latest supported version is AGP x.x.x`
 
-  ![Incompatible version of Android Gradle plugin](../images/studioTroubleshooting/15_InkompatibelAndroidGradlePlugin.png)
+  ![Versione incompatibile del plugin Android Gradle](../images/studioTroubleshooting/15_InkompatibelAndroidGradlePlugin.png)
 
-  You are using an outdated version of Android Studio. In the menu, go to Help > Check for updates and install any updates of Android Studio and its plugins that are found.
+  Stai usando una versione obsoleta di Android Studio. Nel menu vai a Help > Check for updates e installa tutti gli aggiornamenti di Android Studio e dei suoi plugin che vengono trovati.
 
 (troubleshooting_androidstudio-could-not-resolve-no-cached-version)=
 ### Could not resolve/No cached version
@@ -179,100 +179,100 @@ Se ricevi il messaggio di errore qui sopra, devi scaricare una versione corretta
 
   * Sul lato destro, apri la scheda Gradle (1).
 
-    Make sure the button shown at (2) is *NOT* selected.
+    Controlla che il pulsante indicato in (2) *NON* sia selezionato.
 
     ![Gradle Offline Mode](../images/studioTroubleshooting/10_GradleOfflineMode.png)
 
-  * Now you need to trigger a [Gradle Resync](#gradle-resync)
+  * Ora devi avviare una [risincronizzazione di Gradle](#gradle-resync)
 
 (troubleshooting_androidstudio-unable-to-start-daemon-process)=
 ### Unable to start daemon process
 
-  Se vedi un messaggio di errore come quello qui sotto, probabilmente usi un sistema Windows 10 a 32 bit. This is not supported by Android Studio 3.5.1 and above and unfortunately there is nothing that the **AAPS** developers can do about this!
+  Se vedi un messaggio di errore come quello qui sotto, probabilmente usi un sistema Windows 10 a 32 bit. Questo non è supportato da Android Studio 3.5.1 in poi e purtroppo gli sviluppatori di **AAPS** non possono farci niente!
 
-  There is information on the internet about how to determine whether you have a 32-bit or 64-bit OS - i.e. [this one](https://support.microsoft.com/en-us/windows/32-bit-and-64-bit-windows-frequently-asked-questions-c6ca9541-8dce-4d48-0415-94a3faa2e13d).
+  Su internet ci sono informazioni su come capire se hai un sistema operativo a 32 o a 64 bit, per esempio [questa](https://support.microsoft.com/en-us/windows/32-bit-and-64-bit-windows-frequently-asked-questions-c6ca9541-8dce-4d48-0415-94a3faa2e13d).
 
-  ![Screenshot Unable to start daemon process](../images/studioTroubleshooting/AndroidStudioWin10_32bitError.png)
+  ![Screenshot di Unable to start daemon process](../images/studioTroubleshooting/AndroidStudioWin10_32bitError.png)
 
 (gradle-resync)=
-### Gradle Resync
+### Risincronizzazione di Gradle
 
-  If you can still see the message that the gradle sync failed, now select the link **Try again** (1). ![Gradle Sync Failed Mode](../images/studioTroubleshooting/01_GradleSyncFailed.png)
+  Se vedi ancora il messaggio che la sincronizzazione di gradle è fallita, seleziona il link **Try again** (1). ![Modalità Gradle Sync Failed](../images/studioTroubleshooting/01_GradleSyncFailed.png)
 
 
-  If you don't see the message anymore, you can still trigger this manually:
+  Se non vedi più il messaggio, puoi comunque avviarla a mano:
 
   * Apri la scheda Gradle (1) sul bordo destro di Android Studio.
 
-    ![Gradle Reload](../images/studioTroubleshooting/06_GradleResyncManually.png)
+    ![Ricarica di Gradle](../images/studioTroubleshooting/06_GradleResyncManually.png)
 
-  * Right-click on AAPS (2)
+  * Clicca con il tasto destro su AAPS (2)
 
-  * Click on "Reload Gradle Project" (3)
+  * Clicca su "Reload Gradle Project" (3)
 
 ## Generate Signed APK generated successfully with 0 build variants
 
-When you generate the signed apk, you might get the notification that generation was successful but that '0 build variants' were generated:
+Quando generi l'apk firmato, potresti ricevere una notifica che dice che la generazione è riuscita ma sono state generate '0 build variants':
 
 ![APK generato con 0 build variants](../images/studioTroubleshooting/14_BuildWith0Variants.png)
 
-This is a false warning. Check the directory for your selected "Destination folder" for generation (step [Generate Signed APK](#Building-APK-generate-signed-apk)) and you will find the generated apk there!
+È un falso avviso. Guarda la cartella che hai scelto come "Destination folder" per la generazione (passo [Generate Signed APK](#Building-APK-generate-signed-apk)): lì trovi l'apk generato!
 
 
-## App was created with compiler/kotlin warnings
+## L'app è stata creata con avvisi del compilatore/kotlin
 
-If your build completed successfully but you get compiler or kotlin warnings (indicated by a yellow or blue exclamation mark) then you can just ignore these warnings.
+Se la build è stata completata con successo ma ricevi avvisi del compilatore o di kotlin (indicati da un punto esclamativo giallo o blu), puoi ignorarli.
 
  ![Gradle finished with warnings](../images/studioTroubleshooting/13_BuildWithWarnings.png)
 
-Your apk was built successfully and can be transferred to your phone!
+Il tuo apk è stato creato con successo e puoi trasferirlo sul telefono!
 
 
-## No CGM data is received by AAPS
+## AAPS non riceve dati dal CGM
 
-* If you are using patched Dexcom G6 app: this app is outdated. Usa invece l'app [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app).
+* Se usi l'app Dexcom G6 modificata (patched): questa app è obsoleta. Usa invece l'app [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app).
 
-* If you are using xDrip: identify receiver as described on [xDrip settings page](#xdrip-identify-receiver).
+* Se usi xDrip: identifica il ricevitore come descritto nella [pagina delle impostazioni di xDrip](#xdrip-identify-receiver).
 
 
 ## Apk non installato
 
-![phone app not installed](../images/studioTroubleshooting/Update_AppNotInstalled.png)
+![App del telefono non installata](../images/studioTroubleshooting/Update_AppNotInstalled.png)
 
-* Make sure you have transferred the “app-full-release.apk” file to your phone.
-* This error usually means the new apk is signed with a different keystore than your installed **AAPS**. If you still have your previous keystore, select it and build again. Otherwise, see [Reinstalling AAPS with a new keystore](#reinstall-aaps).
-* If "App not installed" is displayed on your phone follow these steps:
+* Controlla di aver trasferito il file "app-full-release.apk" sul tuo telefono.
+* Questo errore di solito significa che il nuovo apk è firmato con un keystore diverso da quello del tuo **AAPS** installato. Se hai ancora il keystore precedente, selezionalo e crea di nuovo l'app. Altrimenti vedi [Reinstallare AAPS con un nuovo keystore](#reinstall-aaps).
+* Se sul telefono compare "App not installed" (App non installata), segui questi passi:
 
-1. [Export settings](../Maintenance/ExportImportSettings.md) (in AAPS version already installed on your phone)
-2. Uninstall **AAPS** on your phone.
+1. [Esporta impostazioni](../Maintenance/ExportImportSettings.md) (nella versione di AAPS già installata sul telefono)
+2. Disinstalla **AAPS** dal telefono.
 3. Attiva la modalità aereo e spegni il Bluetooth.
-4. Install new version (“app-full-release.apk”)
-5. [Import settings](../Maintenance/ExportImportSettings.md)
+4. Installa la nuova versione ("app-full-release.apk")
+5. [Importa impostazioni](../Maintenance/ExportImportSettings.md)
 6. Riaccendi il Bluetooth e disattiva la modalità aereo
 
 ## Apk installato ma versione vecchia
 
 Se hai fatto la build dell'app con successo, l'hai trasferita sul telefono e installata con successo, ma il numero di versione resta lo stesso, forse hai dimenticato di [aggiornare la tua copia locale](#Update-to-new-version-update-your-local-copy)
 
-## None of the above worked
+## Nessuna delle soluzioni precedenti ha funzionato
 
-If none of the above tips helped you might consider building the apk from scratch:
+Se nessuno dei consigli qui sopra ti ha aiutato, puoi provare a creare l'apk da zero:
 
-1. [Export settings](../Maintenance/ExportImportSettings.md) (in AAPS version already installed on your phone)
+1. [Esporta impostazioni](../Maintenance/ExportImportSettings.md) (nella versione di AAPS già installata sul telefono)
 
 2. Tieni pronte la password della chiave (key password) e la password del keystore (key store password).
 
     Oppure usa semplicemente un nuovo keystore.
 
-3. Build the apk from scratch as described [here](#Building-APK-download-AAPS-code).
+3. Crea l'apk da zero come descritto [qui](#Building-APK-download-AAPS-code).
 
-4. When you have built the apk successfully delete the existing apk on your phone, transfer the new apk to your phone and install.
+4. Quando hai creato l'apk con successo, elimina l'apk esistente dal telefono, trasferisci il nuovo apk sul telefono e installalo.
 5. [Importa impostazioni](../Maintenance/ExportImportSettings.md) di nuovo per ripristinare i tuoi obiettivi e le tue impostazioni.
-6. You should check your battery optimization options and disable them again.
+6. Controlla le opzioni di ottimizzazione della batteria e disattivale di nuovo.
 
-## Worst case scenario
+## Nel caso peggiore
 
-If the above does not solve your build issue you may wish to try to uninstall Android Studio completely and rebuild from scratch.  Some users find that this can resolve their build problem.  When deleting Android Studio, do not delete Android user settings and **Make sure to uninstall all files associated with Android Studio.** If you do not completely remove Android Studio with all hidden files, uninstalling may cause new problems instead of solving your existing one(s). Manuals for complete uninstall can be found online i.e.
+Se quanto sopra non risolve il problema della build, puoi provare a disinstallare completamente Android Studio e ricreare tutto da zero.  Alcuni utenti hanno visto che così si risolve il problema della build.  Quando elimini Android Studio, non eliminare le impostazioni utente di Android e **assicurati di disinstallare tutti i file associati ad Android Studio.** Se non rimuovi completamente Android Studio con tutti i file nascosti, la disinstallazione può causare nuovi problemi invece di risolvere quelli esistenti. Le guide per la disinstallazione completa si trovano online, per esempio:
 
 [https://stackoverflow.com/questions/39953495/how-to-completely-uninstall-android-studio-from-windowsv10](https://stackoverflow.com/questions/39953495/how-to-completely-uninstall-android-studio-from-windowsv10).
 

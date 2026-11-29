@@ -1,82 +1,82 @@
 (aaps-ci-preparation)=
 
-# Browser build – Step 2: Create your signing keystore
+# Selainrakennus – vaihe 2: Luo allekirjoitus-keystore
 
 ```{note}
-This is **Step 2** of the [Browser build](BrowserBuild.md). First complete [Step 1 – Create your GitHub fork](BrowserBuildFork.md).
+Tämä on [selainrakennuksen](BrowserBuild.md) **vaihe 2**. Tee ensin [vaihe 1 – Luo GitHub-fork](BrowserBuildFork.md).
 ```
 
-AAPS must be signed with private keys stored in a **Java KeyStore (JKS)**. This is the most important decision of the whole process, because it determines whether you will be able to **upgrade** AAPS later without reinstalling.
+AAPS on allekirjoitettava yksityisillä avaimilla, jotka on tallennettu **Java KeyStoreen (JKS)**. Tämä on koko prosessin tärkein päätös, koska se ratkaisee, voitko myöhemmin **päivittää** AAPS:n ilman uudelleenasennusta.
 
 ```{note}
-In the next steps you will store private information (your keystore, and later your Google Drive access) inside GitHub as **secrets**. A secret is simply an encrypted value that only your own build can read – nobody else, not even people looking at your fork, can see it. This is what keeps your build yours.
+Seuraavissa vaiheissa tallennat yksityisiä tietoja (keystoren ja myöhemmin Google Driven käyttöoikeuden) GitHubiin **secreteinä**. Secret on yksinkertaisesti salattu arvo, jonka vain oma build-ajosi voi lukea – kukaan muu, ei edes forkkiasi katsova, näe sitä. Näin build pysyy omanasi.
 ```
 
-## Choose your keystore strategy
+## Valitse keystore-tapa
 
-Read both options and pick the one that matches your situation.
+Lue molemmat vaihtoehdot ja valitse tilanteeseesi sopiva.
 
-### Option 1 – Generate a new keystore (new users)
+### Vaihtoehto 1 – Luo uusi keystore (uudet käyttäjät)
 
-Choose this if **any** of these is true:
+Valitse tämä, jos **jokin** näistä pitää paikkansa:
 
-- This is your **first time** building AAPS.
-- You don't have a keystore from a previous Android Studio (computer) build.
-- You have forgotten your keystore password or alias.
+- Rakennat AAPS:n **ensimmäistä kertaa**.
+- Sinulla ei ole keystorea aiemmasta Android Studio -rakennuksesta (tietokoneella).
+- Olet unohtanut keystoren salasanan tai aliaksen.
 
 ```{warning}
-Building AAPS with **Option 1** creates a brand-new keystore, so it **will not allow you to upgrade your existing AAPS** in place. To move to this new build you must export your settings, uninstall the old AAPS, install the new one and import your settings again. Follow the steps in [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+**Vaihtoehto 1** luo AAPS:ää rakennettaessa täysin uuden keystoren, joten **sillä ei voi päivittää nykyistä AAPS-asennustasi** paikallaan. Siirtyäksesi tähän uuteen versioon sinun on vietävä asetukset, poistettava vanha AAPS, asennettava uusi ja tuotava asetukset takaisin. Noudata ohjeita sivulla [AAPS:n uudelleenasennus (uusi keystore)](#reinstall-aaps).
 ```
 
-**→ [Continue with Option 1 – Generate a new keystore](BrowserBuildO1.md)**
+**→ [Jatka vaihtoehtoon 1 – Luo uusi keystore](BrowserBuildO1.md)**
 
-### Option 2 – Upload your existing keystore (existing / past users)
+### Vaihtoehto 2 – Lataa nykyinen keystoresi (nykyiset / aiemmat käyttäjät)
 
-Choose this if you **already have** the `.jks` keystore you used on a previous build of AAPS from a computer in Android Studio, **and** you know its password and alias (usually `key0`).
+Valitse tämä, jos sinulla **on jo** `.jks`-keystore, jota käytit aiemmassa AAPS:n rakentamisessa tietokoneella Android Studiolla, **ja** tiedät sen salasanan ja aliaksen (yleensä `key0`).
 
-This keeps your current AAPS install upgradeable: future updates will use the same keystore.
+Näin nykyistä AAPS-asennustasi voi edelleen päivittää: tulevat päivitykset käyttävät samaa keystorea.
 
-**→ [Continue with Option 2 – Upload your existing keystore](BrowserBuildO2.md)**
+**→ [Jatka vaihtoehtoon 2 – Lataa nykyinen keystoresi](BrowserBuildO2.md)**
 
 ----
 
 ```{note}
-On the next page you will pick your device (computer or iPhone). Each device page then walks you through downloading and opening the preparation file the right way for that device, and creating your keystore. The built AAPS app will be saved in your Google Drive.
+Seuraavalla sivulla valitset laitteesi (tietokone tai iPhone). Kunkin laitteen sivu opastaa sitten lataamaan ja avaamaan valmistelutiedoston oikealla tavalla kyseisellä laitteella sekä luomaan keystoren. Rakennettu AAPS-sovellus tallennetaan Google Driveesi.
 ```
 
-**Next: choose [Option 1](BrowserBuildO1.md) or [Option 2](BrowserBuildO2.md) above, then follow the page for your device.**
+**Seuraavaksi: valitse yllä [vaihtoehto 1](BrowserBuildO1.md) tai [vaihtoehto 2](BrowserBuildO2.md) ja noudata sitten laitteesi sivua.**
 
 ----
 
 (ci-keystore-export)=
 
-## Export your keystore (optional)
+## Keystoren vieminen (valinnainen)
 
-If you want to export your stored keystore, use this method.
+Jos haluat viedä tallennetun keystoresi, käytä tätä tapaa.
 
-This script will export your previously configured keystore information (from Option 1 or Option 2) as a password-protected ZIP file to the `/AAPS/KeyStore` directory in your Google Drive.
+Tämä skripti vie aiemmin määrittämäsi keystore-tiedot (vaihtoehdosta 1 tai 2) salasanalla suojattuna ZIP-tiedostona Google Drivesi kansioon `/AAPS/KeyStore`.
 
 ```{warning}
-Before using this export method, make sure your keystore and Google Drive settings have been completed.
+Varmista ennen tämän vientitavan käyttöä, että keystoren ja Google Driven asetukset on tehty.
 ```
 
-### Steps:
+### Vaiheet:
 
-1. **Add ZIP Password Secret:**
-   - Go to your repository's **Settings** → **Secrets and variables** → **Actions**
-   - Click **New repository secret**
-   - In the **Name** field, enter: `ZIP_PASSWORD`
-   - In the **Secret** field, enter your custom ZIP encryption password
-   - Use only English letters and numbers for the password (no special symbols)
-   - Click **Add secret**
+1. **Lisää ZIP-salasanan secret:**
+   - Siirry repositoriosi kohtaan **Settings** → **Secrets and variables** → **Actions**
+   - Napsauta **New repository secret**
+   - Kirjoita **Name**-kenttään: `ZIP_PASSWORD`
+   - Kirjoita **Secret**-kenttään oma ZIP-salauksen salasanasi
+   - Käytä salasanassa vain englannin kirjaimia ja numeroita (ei erikoismerkkejä)
+   - Napsauta **Add secret**
 
    ![aaps_ci_zip_password.png](../images/Building-the-App/CI/aaps_ci_zip_password.png)
 
-2. **Run Export Workflow:**
-   - Go to the **Actions** tab in your repository
-   - Select **CI Keystore Export**
-   - Click **Run workflow**
-   - The exported keystore ZIP file will be saved to your Google Drive
+2. **Suorita vientityönkulku:**
+   - Siirry repositoriosi **Actions**-välilehdelle
+   - Valitse **CI Keystore Export**
+   - Napsauta **Run workflow**
+   - Viety keystoren ZIP-tiedosto tallennetaan Google Driveesi
 
    ![aaps_ci_keystore_export.png](../images/Building-the-App/CI/aaps_ci_keystore_export.png)
 
@@ -85,6 +85,6 @@ Before using this export method, make sure your keystore and Google Drive settin
 ```{toctree}
 :hidden:
 
-Option 1 – Generate a new keystore <BrowserBuildO1.md>
-Option 2 – Upload your existing keystore <BrowserBuildO2.md>
+Vaihtoehto 1 – Luo uusi keystore <BrowserBuildO1.md>
+Vaihtoehto 2 – Lataa nykyinen keystoresi <BrowserBuildO2.md>
 ```

@@ -1,565 +1,565 @@
-# How to edit the docs
+# Dokumentaation muokkaaminen
 
-**This description is just for editing the English documentation. All new information must be added in English first. If you want to translate to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidapsdocs).**
+**Tämä kuvaus koskee vain englanninkielisen dokumentaation muokkaamista. Kaikki uudet tiedot on lisättävä ensin englanniksi. Jos haluat kääntää muille kielille (kiitos!), käytä [Crowdinia](https://crowdin.com/project/androidapsdocs).**
 
-For hints how to format text (headline, bold...) and set links please see the ["code syntax"](#edit-the-docs-code-syntax) section of this page.
+Vinkkejä tekstin muotoiluun (otsikot, lihavointi...) ja linkkien lisäämiseen löydät tämän sivun [”Koodin syntaksi”](#edit-the-docs-code-syntax) -osiosta.
 
-## General
+## Yleistä
 
-For any questions, feedback or new ideas you can contact the documentation team via [discord](https://discord.gg/4fQUWHZ4Mw).
+Jos sinulla on kysyttävää, palautetta tai uusia ideoita, voit ottaa yhteyttä dokumentaatiotiimiin [Discordissa](https://discord.gg/4fQUWHZ4Mw).
 
-At some point it will be suggested that you make a pull request (PR), which is how your changes in the documentation are actually put onto the AAPS webpages, which are stored in GitHub. It's actually not too hard to do a PR and it is a great way to contribute. You are reading this documentation right now because people like you made PRs. Don't worry about making a mistake or somehow editing the wrong documents. Your changes are reviewed before they are merged into the "formal" AAPS documentation repository. You can't mess up the originals through any accidents in the process. The general process is:
+Jossain vaiheessa sinua pyydetään ehkä tekemään pull request (PR). Sillä dokumentaatioon tekemäsi muutokset päätyvät AAPS:n verkkosivuille, jotka on tallennettu GitHubiin. PR:n tekeminen ei ole kovin vaikeaa, ja se on erinomainen tapa osallistua. Luet tätä dokumentaatiota juuri nyt, koska kaltaisesi ihmiset ovat tehneet PR:iä. Älä pelkää tekeväsi virhettä tai muokkaavasi vääriä dokumentteja. Muutoksesi tarkistetaan, ennen kuin ne yhdistetään AAPS:n ”viralliseen” dokumentaatiorepositorioon. Et voi vahingossa sotkea alkuperäisiä tiedostoja. Yleinen prosessi on seuraava:
 
-- Make edits and improvements to code or documentation by editing the existing content.
-- Double-check that your edits look good to you.
-- Make a few notes of what's changed so people may understand the edits.
-- Create a pull request, which asks the administrators to use your changes.
-- They will do a review and either (1)merge your changes, (2)comment back to you about your changes, or (3)start a new document with your changes.
+- Tee muokkauksia ja parannuksia koodiin tai dokumentaatioon muokkaamalla olemassa olevaa sisältöä.
+- Tarkista vielä, että muokkauksesi näyttävät hyviltä.
+- Kirjoita muutamalla sanalla, mitä muutit, jotta muut ymmärtävät muokkaukset.
+- Luo pull request, jolla pyydät ylläpitäjiä ottamaan muutoksesi käyttöön.
+- He tarkistavat muutokset ja joko (1) yhdistävät (merge) muutoksesi, (2) kommentoivat muutoksiasi sinulle tai (3) aloittavat muutoksistasi uuden dokumentin.
 
-(Side note: If you are a visual learner, there is a YouTube video [here](https://youtu.be/4b6tsL0_kzg) showing the PR workflow.)
+(Sivuhuomautus: jos opit parhaiten katsomalla, [tässä](https://youtu.be/4b6tsL0_kzg) on YouTube-video, joka näyttää PR-työnkulun.)
 
-For our example we are going to make an edit to AndroidAPSdocs. This can be done on any Windows PC, Mac, etc. (any computer with Internet access).
+Esimerkissämme muokkaamme AndroidAPSdocs-repositoriota. Tämän voi tehdä millä tahansa Windows-tietokoneella, Macilla jne. (millä tahansa tietokoneella, jossa on internetyhteys).
 
-1. Go to <https://github.com/openaps/AndroidAPSdocs> and hit Fork in the upper right to make your own copy of the repository.
+1. Mene osoitteeseen <https://github.com/openaps/AndroidAPSdocs> ja napsauta oikeassa yläkulmassa Fork, jolloin saat oman kopion repositoriosta.
 
-![Fork repo](../images/docs_pr_fork_repository.png)
+![Repositorion forkkaaminen](../images/docs_pr_fork_repository.png)
 
-2. Go to any page and navigate to the page you want to edit. You can click on the "Edit in GitHub" link in the upper right corner. This is only possible for English pages. 
+2. Siirry millä tahansa sivulla siihen sivuun, jota haluat muokata. Voit napsauttaa oikeassa yläkulmassa olevaa ”Edit in GitHub” -linkkiä. Tämä on mahdollista vain englanninkielisillä sivuilla. 
 
-![edit doc](../images/docs_pr_edit_on_github.png)
+![Sivun muokkaaminen](../images/docs_pr_edit_on_github.png)
 
-Or click the pencil icon that appears in the top bar of the page contents to be edited. You will need to be already logged into your Github account to do this (if you don't have one, they are straightforward to set up).
+Tai napsauta kynäkuvaketta, joka näkyy muokattavan sivun sisällön yläpalkissa. Sinun on oltava jo kirjautuneena GitHub-tilillesi (jos sinulla ei ole tiliä, sen luominen on helppoa).
 
 ![RTD io](../images/docs_pr_pencil_icon.png)
 
-3. One or the other of the options in Step 2 will create a new branch in YOUR repository where your edits will be saved. Make your edits to the file.
+3. Kumpi tahansa vaiheen 2 vaihtoehdoista luo SINUN repositorioosi uuden haaran, johon muokkauksesi tallentuvat. Tee muokkaukset tiedostoon.
 
-We are using markdown for the docs pages. The files have the suffix ".md". The Markdown specification is not fixed and we use at the moment the myst_parser for our markdown files. Take care to use the correct syntax as [described below](#edit-the-docs-code-syntax).
+Käytämme dokumentaation sivuilla Markdownia. Tiedostojen pääte on ”.md”. Markdown-määrittely ei ole vakiintunut, ja käytämme tällä hetkellä Markdown-tiedostoillemme myst_parseria. Käytä oikeaa syntaksia [alla kuvatulla tavalla](#edit-the-docs-code-syntax).
 
-![Edit branch](../images/docs_pr_edit_file.png)
+![Muokkaushaara](../images/docs_pr_edit_file.png)
 
-4. You have been working in the "<>Edit file" tab. Select the "Preview changes" tab for a fresh look to make sure everything you changed looks like you meant it to (check for typos). If you see a needed improvement, go back to the edit tab to make more improvements. 
+4. Olet työskennellyt ”<>Edit file” -välilehdellä. Valitse ”Preview changes” -välilehti ja tarkista, että kaikki muutoksesi näyttävät siltä kuin tarkoitit (tarkista kirjoitusvirheet). Jos huomaat jotain parannettavaa, palaa muokkausvälilehdelle ja tee lisää parannuksia. 
 
-![preview mode](../images/docs_pr_preview_changes.png)
+![esikatselutila](../images/docs_pr_preview_changes.png)
 
-5. When you have finished your edits, scroll to the bottom of the page. In the box at the bottom, provide your comments in the text field that reads, "Add an optional extended description...". The default title has the file name. Try to include a sentence explaining the **reason** for the change. Relating the reason helps reviewers understand what you are attempting to do with the PR.
+5. Kun olet valmis, vieritä sivun alalaitaan. Kirjoita kommenttisi alalaidan ruudussa olevaan tekstikenttään, jossa lukee ”Add an optional extended description...”. Oletusotsikossa on tiedoston nimi. Kirjoita mukaan lause, joka kertoo muutoksen **syyn**. Kun kerrot syyn, tarkistajat ymmärtävät, mitä yrität PR:llä saavuttaa.
 
-![commit comments](../images/docs_pr_commit_description.png)
+![commit-kommentit](../images/docs_pr_commit_description.png)
 
-6. Click the green "Propose file changes" or "Commit changes" button. In the page that appears click "Create Pull Request" and again in the next page click "Create Pull Request".
+6. Napsauta vihreää ”Propose file changes” tai ”Commit changes” -painiketta. Napsauta avautuvalla sivulla ”Create Pull Request” ja napsauta seuraavalla sivulla uudelleen ”Create Pull Request”.
 
-![create pull request](../images/docs_pr_create_pull_request.png)
+![pull requestin luominen](../images/docs_pr_create_pull_request.png)
 
-7. That completes the opening of a pull request, PR. GitHub assigns the PR a number, located after the title and a hash mark. Return to this page to check for feedback (or, if you have GitHub notifications emailed to you, you will get emails notifying you of any activity on the PR). The edit will now be in a list of PR's that the team will review and potentially give feedback on before committing to the main documentation for AAPS! If you want to check on the progress of the PR, you can click on the bell logo in the upper right corner of your GitHub account and see all your PRs.
+7. Pull request (PR) on nyt avattu. GitHub antaa PR:lle numeron, joka näkyy otsikon jälkeen risuaidan (#) perässä. Palaa tälle sivulle katsomaan palautetta (tai jos saat GitHubin ilmoitukset sähköpostiin, saat sähköpostin kaikesta PR:ään liittyvästä toiminnasta). Muokkaus on nyt PR-listalla. Tiimi tarkistaa sen ja antaa ehkä palautetta, ennen kuin se lisätään AAPS:n pääasialliseen dokumentaatioon! Jos haluat seurata PR:n etenemistä, voit napsauttaa GitHub-tilisi oikeassa yläkulmassa olevaa kellokuvaketta ja nähdä kaikki PR:si.
 
-![PR tracking](../images/docs_pr_tracking.png)
+![PR:n seuranta](../images/docs_pr_tracking.png)
 
-PS: Your fork and branch will still be sitting on your own personal GitHub account. After you get a notification that your PR has been merged, you can delete your branch if you are done with it (Step 7's notification area will provide a link to delete the branch once it has been closed or merged). For future edits, if you follow this procedure the edits will always start with an updated version of the AndroidAPSdocs repositories. If you choose to use another method to start a PR (e.g., editing starting from your forked repo's master branch as the starting point), you will need to ensure your repo is up-to-date by performing a "compare" first and merging in any updates that have happened since you last updated your fork. Since people tend to forget to update their repos, we recommend using the PR process outlined above until you get familiar with performing "compares".
+PS: Forkkisi ja haarasi jäävät edelleen omalle GitHub-tilillesi. Kun saat ilmoituksen, että PR:si on yhdistetty (merged), voit poistaa haarasi, jos et enää tarvitse sitä (vaiheen 7 ilmoitusalueella on linkki haaran poistamiseen, kun se on suljettu tai yhdistetty). Kun teet tulevia muokkauksia tällä tavalla, ne alkavat aina AndroidAPSdocs-repositorioiden ajantasaisesta versiosta. Jos aloitat PR:n jollakin muulla tavalla (esim. muokkaat forkatun repositoriosi master-haarasta lähtien), sinun on ensin varmistettava, että repositoriosi on ajan tasalla: tee ”compare” ja yhdistä kaikki päivitykset, jotka on tehty forkkisi edellisen päivityksen jälkeen. Ihmiset unohtavat usein päivittää repositorionsa, joten suosittelemme yllä kuvattua PR-tapaa, kunnes ”compare”-toiminto on sinulle tuttu.
 
 (edit-the-docs-code-syntax)=
 
-## Code syntax
+## Koodin syntaksi
 
-We are using markdown for the documentation pages. The files have got the suffix ".md".
+Käytämme dokumentaation sivuilla Markdownia. Tiedostojen pääte on ”.md”.
 
-Markdown is a very simple text formatting language which separates text content from text formatting.
+Markdown on hyvin yksinkertainen tekstin muotoilukieli, joka erottaa tekstin sisällön sen muotoilusta.
 
-The writer only e.g. marks a headline as level 1 headline and the markdown processor generates the necessary HTML code during processing to render the heading in HTML.
+Kirjoittaja esimerkiksi vain merkitsee otsikon tason 1 otsikoksi, ja Markdown-käsittelijä tuottaa käsittelyn aikana tarvittavan HTML-koodin otsikon näyttämiseksi HTML-muodossa.
 
-The idea behind this is that
+Ajatuksena on, että
 
-- the writer should think about the text and not the formatting first,
-- the markdown text is open for exchange between different markdown tools instead of e.g. proprietary tools like Microsoft Word and
-- you can generate several output formats from one markdown file.
+- kirjoittaja voi keskittyä ensin tekstiin eikä muotoiluun,
+- Markdown-teksti on siirrettävissä eri Markdown-työkalujen välillä, toisin kuin esim. suljettujen työkalujen, kuten Microsoft Wordin, teksti, ja
+- yhdestä Markdown-tiedostosta voi tuottaa useita tulostemuotoja.
 
-Markdown is not a 100% fixed standard and we try to stay as near as possible to the standard, to
+Markdown ei ole täysin vakiintunut standardi, ja pyrimme pysymään mahdollisimman lähellä standardia, jotta
 
-- stay flexible to change markdown tools as needed or forced in the further innovation of markdown tools and markdown SaaS services and
-- enable us to use translation services to translate the English language in a target language like French or German. They can work on markdown but not complex formatting codes, because they can't separate content from layout, which might be fatal.
+- pysymme joustavina ja voimme vaihtaa Markdown-työkaluja tarpeen mukaan tai kun Markdown-työkalujen ja Markdown-SaaS-palveluiden kehitys sitä vaatii ja
+- voimme käyttää käännöspalveluita englanninkielisen tekstin kääntämiseen kohdekielelle, kuten ranskaksi tai saksaksi. Ne osaavat käsitellä Markdownia mutta eivät monimutkaisia muotoilukoodeja, koska ne eivät pysty erottamaan sisältöä ulkoasusta, mikä voi olla kohtalokasta.
 
-### Headlines
+### Otsikot
 
-- Headline 1: `# headline`
-- Headline 2: `## headline`
-- Headline 3: `### headline`
-- Headline 4: `#### headline`
+- Otsikko 1: `# headline`
+- Otsikko 2: `## headline`
+- Otsikko 3: `### headline`
+- Otsikko 4: `#### headline`
 
-We try to avoid further levels of headlines.
+Vältämme tätä syvempiä otsikkotasoja.
 
-### Text format
+### Tekstin muotoilu
 
-- **bold**: `**text**`
-- *italic*: `*text*`
-- ***bold italic***: `***text***`
+- **lihavointi**: `**text**`
+- *kursiivi*: `*text*`
+- ***lihavoitu kursiivi***: `***text***`
 
-### Ordered list
+### Numeroitu lista
 
-    1. first
-    1. second
-    1. third
+    1. ensimmäinen
+    1. toinen
+    1. kolmas
     
 
-1. first
-2. second
-3. third
+1. ensimmäinen
+2. toinen
+3. kolmas
 
-### Unordered list
+### Numeroimaton lista
 
-    - one element
-    - another element
-    - and another element
+    - yksi kohta
+    - toinen kohta
+    - ja vielä yksi kohta
     
 
-- one element
-- another element
-- and another element
+- yksi kohta
+- toinen kohta
+- ja vielä yksi kohta
 
-### Multi level list
+### Monitasoinen lista
 
-You can insert lists in lists by indenting the next level with 4 more spaces to the right than the one before.
+Voit lisätä listoja listojen sisään sisentämällä seuraavan tason 4 välilyöntiä edellistä tasoa enemmän oikealle.
 
-    1. first
-    1. second
-    1. third
-      1. one element
-      1. another element
-      1. and another element
-    1. four
-    1. five
-    1. six
+    1. ensimmäinen
+    1. toinen
+    1. kolmas
+      1. yksi kohta
+      1. toinen kohta
+      1. ja vielä yksi kohta
+    1. neljäs
+    1. viides
+    1. kuudes
     
 
-1. first
-2. second
-3. third 
-    1. one element
-    2. another element
-    3. and another element
-4. four
-5. five
-6. six
+1. ensimmäinen
+2. toinen
+3. kolmas 
+    1. yksi kohta
+    2. toinen kohta
+    3. ja vielä yksi kohta
+4. neljäs
+5. viides
+6. kuudes
 
-### Images
+### Kuvat
 
-To include images you use this markdown syntax.
+Kuvat lisätään tällä Markdown-syntaksilla.
 
-- images: `![alt text](../images/file.png)`
+- kuvat: `![alt text](../images/file.png)`
 
-The type of image should be PNG or JPEG.
+Kuvan tyypin on oltava PNG tai JPEG.
 
-Image names should conform to one of the following naming rules. In the example I use png as suffix. In case you use JPEG please use jpeg as a suffix instead.
+Kuvien nimien on noudatettava yhtä seuraavista nimeämissäännöistä. Esimerkissä käytän päätettä png. Jos käytät JPEG-muotoa, käytä päätteenä jpeg.
 
-- `filename-image-xx.png` where xx is a unique double digit number for the images in this file.
-- `filename-image-xx.png` where xx is a meaningful name chosen by the author of the md file.
+- `filename-image-xx.png`, jossa xx on yksilöllinen kaksinumeroinen numero tämän tiedoston kuville.
+- `filename-image-xx.png`, jossa xx on md-tiedoston kirjoittajan valitsema kuvaava nimi.
 
-Images are located in the images folder for the english language and propagated to the other languages automatically by Crowdin. You have nothing to do for this!
+Kuvat ovat englanninkielisen version images-kansiossa, ja Crowdin siirtää ne automaattisesti muihin kieliin. Sinun ei tarvitse tehdä tälle mitään!
 
-We are not translating images at the moment: images should contain the **minimum possible text** to allow accessibility to non-English readers.
+Emme käännä kuvia tällä hetkellä: kuvissa on oltava **mahdollisimman vähän tekstiä**, jotta ne ovat saavutettavia myös muille kuin englanninkielisille lukijoille.
 
-(make-a-PR-image-size)= Use a reasonable size for the images which must be readable on PC, tablet and mobiles.
+(make-a-PR-image-size)= Käytä kohtuullista kuvakokoa: kuvien on oltava luettavia tietokoneella, tabletilla ja puhelimella.
 
-- Screenshots from web pages images should be up to **1050 pixels wide**.
-- Diagrams of process flows should be up to **1050 pixels wide**.
-- Screenshots from the app should be up to **500 pixels wide**. Do not place them side to side if not necessary.
-- Screenshots from the watch (**Wear OS**) should be up to **360 pixels wide**. Never upscale a screenshot that is smaller.
+- Verkkosivuista otettujen kuvakaappausten leveys saa olla enintään **1050 pikseliä**.
+- Prosessikaavioiden leveys saa olla enintään **1050 pikseliä**.
+- Sovelluksesta otettujen kuvakaappausten leveys saa olla enintään **500 pikseliä**. Älä sijoita niitä vierekkäin, jos se ei ole tarpeen.
+- Kellosta (**Wear OS**) otettujen kuvakaappausten leveys saa olla enintään **360 pikseliä**. Älä koskaan suurenna pienempää kuvakaappausta.
 
-### Links
+### Linkit
 
-#### External links
+#### Ulkoiset linkit
 
-External links are links to external web sites.
+Ulkoiset linkit ovat linkkejä ulkopuolisille verkkosivustoille.
 
-- external link: `[alt text](www.url.tld)`
+- ulkoinen linkki: `[alt text](www.url.tld)`
 
-#### Internal links to the start of a md file
+#### Sisäiset linkit md-tiedoston alkuun
 
-Internal links to pages are links to the start of a md file which is hosted on our own server.
+Sisäiset linkit sivuille ovat linkkejä omalla palvelimellamme olevan md-tiedoston alkuun.
 
-- internal link to .md page: `[alt text](../folder/file.md)`
+- sisäinen linkki .md-sivulle: `[alt text](../folder/file.md)`
 
-#### Internal links to named inline references
+#### Sisäiset linkit nimettyihin viittauksiin
 
-Internal links to named inline references are links to any point in a md file which is hosted on our own server and where a reference was set to link to.
+Sisäiset linkit nimettyihin viittauksiin ovat linkkejä mihin tahansa kohtaan omalla palvelimellamme olevassa md-tiedostossa, johon on asetettu viittaus.
 
-Add a named reference at the location in the target md file you want to jump to.
+Lisää nimetty viittaus siihen kohtaan kohde-md-tiedostossa, johon haluat siirtyä.
 
 `(name-of-my-md-file-this-is-my-fancy-named-reference)=`
 
-The named reference must be unique in the whole AndroidAPSDocs md files and not only the own md file it resides in!
+Nimetyn viittauksen on oltava yksilöllinen kaikissa AndroidAPSDocsin md-tiedostoissa, ei vain siinä md-tiedostossa, jossa se on!
 
-Therefore it is a good practice to start with the filename and then the reference name you select.
+Siksi on hyvä aloittaa tiedoston nimellä ja lisätä sen perään valitsemasi viittauksen nimi.
 
-Use only lowercase letters and hyphenate words.
+Käytä vain pieniä kirjaimia ja erottele sanat yhdysmerkillä.
 
-Then link this reference in the text you are writing with the following kind of link.
+Linkitä sitten tähän viittaukseen kirjoittamassasi tekstissä seuraavanlaisella linkillä.
 
-- Internal links to named inline references: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
+- Sisäiset linkit nimettyihin viittauksiin: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
 
-### Notes, Warnings, Collapsing Notes
+### Huomautukset, varoitukset ja kutistettavat huomautukset
 
-You can add notes and warning boxes to documentation.
+Voit lisätä dokumentaatioon huomautus- ja varoitusruutuja.
 
-Furthermore you can add collapsing notes for detailed information, so that users who are not interested in the details are not put off reading the text. Please use these carefully as the documentation should be as easy to read as possible.
+Lisäksi voit lisätä kutistettavia huomautuksia yksityiskohtaisia tietoja varten, jotta yksityiskohdista kiinnostumattomat käyttäjät eivät lannistu tekstin lukemisesta. Käytä niitä harkiten, sillä dokumentaation on oltava mahdollisimman helppolukuinen.
 
-#### Notes
+#### Huomautukset
 
-    ```{admonition} Note headline
+    ```{admonition} Huomautuksen otsikko
     :class: note
-    This is a note.
+    Tämä on huomautus.
     ```
     
 
-```{admonition} Note headline :class: note This is a note.
+```{admonition} Huomautuksen otsikko :class: note Tämä on huomautus.
 
-    <br />#### Warnings
+    <br />#### Varoitukset
     
     ````
-    ```{admonition} Warning
+    ```{admonition} Varoitus
     :class: warning
-    This is a warning.
+    Tämä on varoitus.
     
 
-    ```{admonition} Warning headline
+    ```{admonition} Varoituksen otsikko
     :class: warning
-    This is a warning.
+    Tämä on varoitus.
     ```
     
-    #### Collapsing Notes
+    #### Kutistettavat huomautukset
     
     
 
-    {admonition} further detailed readings for interested readers
+    {admonition} lisätietoa kiinnostuneille lukijoille
     :class: dropdown
     
-    This admonition has been collapsed,
-    meaning you can add longer form content here,
-    without it taking up too much space on the page.
+    Tämä huomautus on kutistettu,
+    eli voit lisätä tähän pidempää sisältöä
+    ilman, että se vie liikaa tilaa sivulla.
     
 
 ````
 
-```{admonition} further detailed readings for interested readers :class: dropdown This admonition has been collapsed, meaning you can add longer form content here, without it taking up too much space on the page.
+```{admonition} lisätietoa kiinnostuneille lukijoille :class: dropdown Tämä huomautus on kutistettu, eli voit lisätä tähän pidempää sisältöä ilman, että se vie liikaa tilaa sivulla.
 
 ```
 
-## Tables
+## Taulukot
 
-Avoid using tables with long texts as the content is difficult to set in Markdown, they will usually not fit in a mobile phone screen width, and probably won't display the same after translation.
+Vältä taulukoita, joissa on pitkiä tekstejä: niiden sisältöä on vaikea muotoilla Markdownissa, ne eivät yleensä mahdu puhelimen näytön leveyteen, ja ne eivät todennäköisesti näy samalla tavalla käännöksen jälkeen.
 
-## Style Guide
+## Tyyliopas
 
-### Contents
+### Sisältö
 
-1. English language writing tips
+1. Vinkkejä englanninkieliseen kirjoittamiseen
 
-2. AAPS-specific writing notes
+2. AAPS-kohtaisia kirjoitusohjeita
 
-3. Useful references
+3. Hyödyllisiä lähteitä
 
-### ![Image](../images/styleguide01.png) 1\. English language writing tips
+### ![Kuva](../images/styleguide01.png) 1\. Vinkkejä englanninkieliseen kirjoittamiseen
 
-#### Use language that is appropriate for the reader
+#### Käytä lukijalle sopivaa kieltä
 
-Use plain English wherever possible. This helps non-native readers and also aids translation of AAPS documents into other languages. Write in a conversational way with the user, imagine you are sitting across the desk from the person you are writing for. Remember - most AAPS users do not have programming backgrounds. Diabetes itself also has a lot of jargon and abbreviations. Bear in mind that some people may be recently diagnosed, may not be as experienced as you with diabetes, or may have been given different diabetes training. If you use shorthand or an abbreviation, write it out in full the first time you use it, giving the abbreviation directly after it in brackets, like “super micro bolus (SMB)”. Also, link to the glossary. Technical terms which might not be familiar to the reader can be also be added in brackets.
+Käytä mahdollisimman selkeää englantia (plain English). Se auttaa lukijoita, joiden äidinkieli ei ole englanti, ja helpottaa myös AAPS-dokumenttien kääntämistä muille kielille. Kirjoita keskustelevasti, ikään kuin istuisit pöydän toisella puolella sitä ihmistä vastapäätä, jolle kirjoitat. Muista: useimmilla AAPS:n käyttäjillä ei ole ohjelmointitaustaa. Diabetekseen liittyy myös paljon ammattikieltä ja lyhenteitä. Muista, että jotkut ovat ehkä saaneet diagnoosin vasta äskettäin, heillä ei ehkä ole yhtä paljon kokemusta diabeteksesta kuin sinulla tai he ovat saaneet erilaisen diabetesopetuksen. Jos käytät lyhennettä, kirjoita se ensimmäisellä kerralla kokonaan ja lisää lyhenne heti perään sulkuihin, esimerkiksi ”super micro bolus (SMB)”. Lisää myös linkki sanastoon. Myös lukijalle mahdollisesti vieraat tekniset termit voi lisätä sulkuihin.
 
-Instead of: *“What causes high postprandial BG peaks in closed loop?”*
+Sen sijaan, että kirjoitat: *“What causes high postprandial BG peaks in closed loop?”*
 
-Use: *“What causes a high BG peak **after lunch** (postprandial) in closed loop?”*
+Kirjoita: *“What causes a high BG peak **after lunch** (postprandial) in closed loop?”*
 
-##### Use plain words that everyone can understand
+##### Käytä selkeitä sanoja, jotka kaikki ymmärtävät
 
-Find an A-Z of alternative words to make your writing easier to understand here:
+Täältä löydät aakkosellisen luettelon vaihtoehtoisista sanoista, joilla tekstistäsi tulee helpommin ymmärrettävää:
 
 <https://www.plainenglish.co.uk/the-a-z-of-alternative-words.html>
 
-#### Privacy/licensing concerns:
+#### Yksityisyys ja lisenssit:
 
-Particularly if you record video or screenshots, make sure not to disclose your private details (API key, passwords). Make sure YouTube content is not openly listed, and needs a link from the documentation to view. Avoid drawing attention to infringed copyrighted materials (BYODA etc).
+Varsinkin kun tallennat videoita tai kuvakaappauksia, varmista, ettet paljasta yksityisiä tietojasi (API-avain, salasanat). Varmista, ettei YouTube-sisältö ole julkisesti listattu ja että sen katsomiseen tarvitaan linkki dokumentaatiosta. Älä kiinnitä huomiota tekijänoikeuksia loukkaaviin materiaaleihin (BYODA jne.).
 
-#### Keep sentences short, get to the point
+#### Pidä virkkeet lyhyinä, mene suoraan asiaan
 
-- Clear writing should have an average sentence length of 15 to 20 words.
+- Selkeässä tekstissä virkkeiden keskipituus on 15–20 sanaa.
 
-- This does not mean making every sentence the same length. Be punchy. Vary your writing by mixing short sentences (like the last one) with longer ones (like this one).
+- Tämä ei tarkoita, että jokaisen virkkeen pitäisi olla yhtä pitkä. Kirjoita napakasti. Vaihtele tekstiäsi yhdistelemällä lyhyitä virkkeitä (kuten edellinen) pidempiin (kuten tämä).
 
-- Stick to one main idea in a sentence, plus perhaps one other related point.
+- Pysy virkkeessä yhdessä pääajatuksessa ja ehkä yhdessä siihen liittyvässä asiassa.
 
-- You may still find yourself writing the odd long sentence, especially when trying to explain a complicated point. But most long sentences can be broken up in some way.
+- Saatat silti kirjoittaa joskus pitkän virkkeen, varsinkin kun yrität selittää monimutkaista asiaa. Useimmat pitkät virkkeet voi kuitenkin jakaa jollakin tavalla.
 
-- Remove weak words: “you can”, “there is/are/were”, “in order to”.
+- Poista heikot sanat: ”you can”, ”there is/are/were”, ”in order to”.
 
-- Place keywords near the beginning of titles, sentences and paragraphs.
+- Sijoita avainsanat otsikoiden, virkkeiden ja kappaleiden alkuun.
 
-- Be visual! Wherever possible provide a brief diagram, screenshot or video.
+- Havainnollista! Lisää aina kun mahdollista lyhyt kaavio, kuvakaappaus tai video.
 
-#### Don't be afraid to give instructions
+#### Älä pelkää antaa ohjeita
 
-Commands are the fastest way to give instructions, but writers sometimes fear giving commands, writing “you should do this” instead of just “do this”. Perhaps people worry that commands sound too harsh. You can often solve this by putting the word 'please' in front. However, if something must be done, it is best not to say ‘please’ as it gives the reader the option to refuse.
+Käskymuoto on nopein tapa antaa ohjeita, mutta kirjoittajat pelkäävät joskus käskeä ja kirjoittavat ”sinun pitäisi tehdä tämä” pelkän ”tee tämä” sijaan. Ehkä pelätään, että käskyt kuulostavat liian tylyiltä. Tämän voi usein ratkaista lisäämällä alkuun sanan ”please”. Jos jokin on kuitenkin pakko tehdä, ”please”-sanaa ei kannata käyttää, koska se antaa lukijalle mahdollisuuden kieltäytyä.
 
-Instead of: *“You should just think of it as a complete statement.”*
+Sen sijaan, että kirjoitat: *“You should just think of it as a complete statement.”*
 
-Use: *“Think of it as a complete statement.”*
+Kirjoita: *“Think of it as a complete statement.”*
 
-#### Mostly use active verbs, rather than passive verbs
+#### Käytä useimmiten aktiivia passiivin sijaan
 
-Example of an **active verb**:
+Esimerkki **aktiivista**:
 
 - *“The pump (subject) delivers (verb) the insulin (object).”*
 
-“delivers” is an active verb here. The sentence says what is doing the delivering before it says what is being delivered.
+”delivers” on tässä aktiivimuoto. Virke kertoo ensin, mikä annostelee, ja vasta sitten, mitä annostellaan.
 
-Example of a **passive verb**:
+Esimerkki **passiivista**:
 
 - *“The insulin (subject) is delivered (verb) by the pump (object).”*
 
-*“delivered”* is a passive verb here. The subject and object are switched around, compared to the active verb sentence. We have had to make the sentence longer by introducing “is” and “by the”. Also consider starting with the active verb.
+*”delivered”* on tässä passiivimuoto. Subjekti ja objekti ovat vaihtaneet paikkaa aktiivivirkkeeseen verrattuna. Virkettä on täytynyt pidentää lisäämällä sanat ”is” ja ”by the”. Harkitse myös virkkeen aloittamista aktiiviverbillä.
 
-Instead of: *“You can connect your pump with the phone through the AAPS pump menu, and there are a number of pumps available for you to connect with.”*
+Sen sijaan, että kirjoitat: *“You can connect your pump with the phone through the AAPS pump menu, and there are a number of pumps available for you to connect with.”*
 
-Use: *“Connect your desired pump to the phone through the AAPS pump menu.”*
+Kirjoita: *“Connect your desired pump to the phone through the AAPS pump menu.”*
 
-Passive verbs can cause problems:
+Passiivi voi aiheuttaa ongelmia:
 
-- They can be confusing.
+- Se voi olla hämmentävä.
 
-- They often make writing more long-winded.
+- Se tekee tekstistä usein pitkäveteisempää.
 
-- They make writing less lively.
+- Se tekee tekstistä vähemmän eloisaa.
 
-##### Good uses of passives
+##### Passiivin hyvät käyttötavat
 
-There are times when it might be appropriate to use a passive.
+Joskus passiivin käyttö voi olla perusteltua.
 
-- To make something less hostile - 'this bill has not been paid' (passive) is softer than 'you have not paid this bill' (active).
+- Kun haluat kuulostaa vähemmän tylyltä – 'this bill has not been paid' (passiivi) on pehmeämpi kuin 'you have not paid this bill' (aktiivi).
 
-- To avoid taking the blame - 'a mistake was made' (passive) rather than 'You made a mistake' (active).
+- Kun et halua syyttää ketään – 'a mistake was made' (passiivi) mieluummin kuin 'You made a mistake' (aktiivi).
 
-- When you don't know who or what the doer is - 'the England team has been picked'.
+- Kun et tiedä, kuka tai mikä tekijä on – 'the England team has been picked'.
 
-- If it simply sounds better.
+- Kun se yksinkertaisesti kuulostaa paremmalta.
 
-#### Avoid nominalisations
+#### Vältä nominalisaatioita
 
-A nominalisation is the name of something that isn't a physical object, such as a process, technique or emotion. Nominalizations are formed from verbs.
+Nominalisaatio on jonkin muun kuin fyysisen esineen nimi, esimerkiksi prosessin, tekniikan tai tunteen. Nominalisaatiot muodostetaan verbeistä.
 
-For example:
+Esimerkiksi:
 
-| Verb      | Nominalization |
+| Verbi     | Nominalisaatio |
 | --------- | -------------- |
 | complete  | completion     |
 | introduce | introduction   |
 | provide   | provision      |
 | fail      | failure        |
 
-They are often used **instead** of the verbs they come from, but they can sound as if nothing is actually happening. Too many of them can make writing very dull and heavy-going.
+Niitä käytetään usein **niiden verbien sijaan**, joista ne on muodostettu, mutta ne voivat saada tekstin kuulostamaan siltä, ettei mitään oikeastaan tapahdu. Liian monta nominalisaatiota tekee tekstistä hyvin tylsää ja raskaslukuista.
 
-Instead of: *“The implementation of the method has been done by a team.”*
+Sen sijaan, että kirjoitat: *“The implementation of the method has been done by a team.”*
 
-Use: *“A team has implemented the method.”*
+Kirjoita: *“A team has implemented the method.”*
 
-#### Use lists where appropriate
+#### Käytä listoja, kun se sopii
 
-Lists are excellent for splitting information up. There are two main types of list:
+Listat sopivat erinomaisesti tiedon jäsentämiseen. Listoja on kahta päätyyppiä:
 
-- A continuous sentence with several listed points picked out at the beginning, middle or end.
+- Yhtenäinen virke, jonka alussa, keskellä tai lopussa on poimittu useita lueteltuja kohtia.
 
-- Separate bullet points with an introductory statement.
+- Erilliset luettelomerkein merkityt kohdat, joita edeltää johdantolause.
 
-In the bulleted list above, each point is a complete sentence so they each start with a capital letter and end with a full stop. Use bullet points rather than numbers or letters, as they draw your attention to each point without giving you extra information to take in.
+Yllä olevassa luettelossa jokainen kohta on kokonainen virke, joten jokainen alkaa isolla kirjaimella ja päättyy pisteeseen. Käytä luettelomerkkejä numeroiden tai kirjainten sijaan, koska ne kiinnittävät huomion jokaiseen kohtaan antamatta ylimääräistä omaksuttavaa tietoa.
 
-#### Mythbusting
+#### Myyttien murtaminen
 
-- You can start a sentence with **and, but, because, so or however**.
+- Voit aloittaa virkkeen sanoilla **and, but, because, so tai however**.
 
-- You can split infinitives. So you can say **“to boldly go”**.
+- Voit jakaa infinitiivin (split infinitive). Voit siis sanoa **”to boldly go”**.
 
-- You can end a sentence with a preposition. In fact, it is something **we should stand up for**.
+- Voit lopettaa virkkeen prepositioon. Itse asiassa se on jotain, mitä meidän pitäisi puolustaa: **we should stand up for**.
 
-- And **you** can use the same **word** twice in a sentence if **you** can't find a better **word**.
+- Ja **sinä** voit käyttää samaa **sanaa** kahdesti virkkeessä, jos **sinä** et löydä parempaa **sanaa**.
 
-#### Optimizing writing style by purpose
+#### Kirjoitustyylin valitseminen tarkoituksen mukaan
 
-To keep the documentation clear and short, we write different sections of the documentation in different styles.
+Jotta dokumentaatio pysyy selkeänä ja lyhyenä, kirjoitamme sen eri osiot eri tyyleillä.
 
-An “explanation” style is used for the introduction, background and knowledge development sections.
+Johdanto-, tausta- ja tiedon syventämisosioissa käytetään ”selittävää” tyyliä.
 
-A “How-to-guide” style (with minimal explanation) is used for building, configuring AAPS, and some of the troubleshooting sections.
+AAPS:n rakentamista ja määrittämistä käsittelevissä osioissa sekä joissakin vianmääritysosioissa käytetään ”how-to-ohjeen” tyyliä (mahdollisimman vähän selityksiä).
 
-A tutorial helps the pupil acquire basic competence. The user will **learn by doing**.
+Opetusohjelma (tutorial) auttaa oppijaa saavuttamaan perustaidot. Käyttäjä **oppii tekemällä**.
 
-![Image](../images/styleguide02.png)
+![Kuva](../images/styleguide02.png)
 
-##### ![Image](../images/styleguide03.png) Tutorials (e.g. teaching a kid to beat egg whites)
+##### ![Kuva](../images/styleguide03.png) Opetusohjelmat (esim. lapsen opettaminen vatkaamaan munanvalkuaisia)
 
-- narrator directly talks to the reader: In this tutorial **you** will (we) could be used to convey “we are in this together” frame-of-thought in some rare cases
+- kertoja puhuu suoraan lukijalle: Tässä opetusohjelmassa **sinä** (me)-muotoa voi joissakin harvoissa tapauksissa käyttää välittämään ”olemme tässä yhdessä” -ajattelutapaa
 
-- Future Tense -> to show the final target
+- Futuuri -> näyttää lopullisen tavoitteen
 
-- Imperative Tense -> to do the tasks -> Concrete steps - avoid abstract concepts
+- Käskymuoto -> tehtävien tekemiseen -> Konkreettiset vaiheet – vältä abstrakteja käsitteitä
 
-- Past Tense -> to show accomplished tasks -> Quick and immediate visible results
+- Mennyt aikamuoto -> näyttää suoritetut tehtävät -> Nopeat ja heti näkyvät tulokset
 
-- Minimum Explanations -> strict necessary to complete the task - **what and why**
+- Mahdollisimman vähän selityksiä -> vain se, mikä on välttämätöntä tehtävän suorittamiseksi – **mitä ja miksi**
 
-- Ignore options/alternatives/…. No ambiguity
+- Jätä vaihtoehdot pois…. Ei epäselvyyksiä
 
-- Step Transitions: finish a step with a sentence leading to the next step as a logical progression flow. Example: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- Siirtymät vaiheiden välillä: päätä vaihe virkkeeseen, joka johtaa loogisesti seuraavaan vaiheeseen. Esimerkki: *Olet nyt asentanut Let’s Encrypt -asiakasohjelman, mutta ennen varmenteiden hankkimista sinun on varmistettava, että kaikki tarvittavat portit ovat auki. Tätä varten päivität palomuuriasetuksesi seuraavassa vaiheessa.*
 
-- **Tutorial** Title (Level 1 heading)
+- **Opetusohjelman** otsikko (tason 1 otsikko)
 
-- Introduction (no heading)
+- Johdanto (ei otsikkoa)
 
-- Prerequisites (Level 2 heading)
+- Edellytykset (tason 2 otsikko)
 
-- Steps:
+- Vaiheet:
 
-- Step 1 — Doing the First Thing (Level 2 heading)
+- Vaihe 1 — Ensimmäisen asian tekeminen (tason 2 otsikko)
 
-- Step 2 — Doing the Next Thing (Level 2 heading)
+- Vaihe 2 — Seuraavan asian tekeminen (tason 2 otsikko)
 
-- Step n — Doing the Last Thing (Level 2 heading)
+- Vaihe n — Viimeisen asian tekeminen (tason 2 otsikko)
 
-- Conclusion (Level 2 heading)
+- Yhteenveto (tason 2 otsikko)
     
-    - **The Language of Tutorials**
+    - **Opetusohjelmien kieli**
         
-        *In this tutorial, you will…*
+        *Tässä opetusohjelmassa sinä…*
         
-        Describe what the learner will accomplish (note - not: “you will learn…”).
+        Kuvaa, mitä oppija saa aikaan (huom. – ei: ”opit…”).
         
-        *First, do x. Now, do y. Now that you have done y, do z.*
+        *Tee ensin x. Tee nyt y. Nyt kun olet tehnyt y:n, tee z.*
         
-        No room for ambiguity or doubt.
+        Ei tilaa epäselvyydelle tai epäilylle.
         
-        *We must always do x before we do y because… (see Explanation for more details).*
+        *x on aina tehtävä ennen y:tä, koska… (katso lisätietoja selityksestä).*
         
-        Provide minimal explanation of actions in the most basic language possible. Link to more detailed explanation.
+        Selitä toiminnot mahdollisimman lyhyesti ja mahdollisimman yksinkertaisella kielellä. Linkitä tarkempaan selitykseen.
         
-        *The output should look something like this…*
+        *Tulosteen pitäisi näyttää suunnilleen tältä…*
         
-        Give your learner clear expectations.
+        Kerro oppijalle selvästi, mitä odottaa.
         
-        *Notice that… Remember that…*
+        *Huomaa, että… Muista, että…*
         
-        Give your learner plenty of clues to help confirm they are on the right track and orient themselves.
+        Anna oppijalle runsaasti vihjeitä, joiden avulla hän voi varmistaa olevansa oikealla tiellä ja suunnistaa.
         
-        *You have built a secure, three-layer hylomorphic stasis engine…*
+        *Olet rakentanut turvallisen, kolmikerroksisen hylomorfisen staasimoottorin…*
         
-        Describe (and admire, in a mild way) what your learner has accomplished (note - not: “you have learned…”)
+        Kuvaa (ja ihaile maltillisesti), mitä oppija on saanut aikaan (huom. – ei: ”olet oppinut…”)
 
-##### ![Image](../images/styleguide05.png) How-To Guides (e.g. a recipe)
+##### ![Kuva](../images/styleguide05.png) How-to-ohjeet (esim. resepti)
 
-A how-to guide’s purpose is to help the already-competent user perform a particular task correctly.
+How-to-ohjeen tarkoitus on auttaa jo osaavaa käyttäjää tekemään tietty tehtävä oikein.
 
-- HOW-to
+- MITEN
 
-- narrator directly talks to the reader: In this guide **you** will
+- kertoja puhuu suoraan lukijalle: Tässä ohjeessa **sinä**
 
-- Future Tense -> to show the final target
+- Futuuri -> näyttää lopullisen tavoitteen
 
-- Conditional Imperative Tense -> to get X do y -> Concrete steps - avoid abstract concepts
+- Ehdollinen käskymuoto -> saadaksesi X:n tee y -> Konkreettiset vaiheet – vältä abstrakteja käsitteitä
 
-- Minimum Explanations -> strict necessary to complete the task -> **what and why**
+- Mahdollisimman vähän selityksiä -> vain se, mikä on välttämätöntä tehtävän suorittamiseksi -> **mitä ja miksi**
 
-- Ignore options/alternatives/…. No ambiguity, but you can link to the reference entry or explanation entry
+- Jätä vaihtoehdot pois…. Ei epäselvyyksiä, mutta voit linkittää viite- tai selitysosioon
 
-- **How-to**: Title (Level 1 heading)
+- **How-to**: otsikko (tason 1 otsikko)
 
-- Introduction paragraph
+- Johdantokappale
 
-- Optional Prerequisites (paragraph or Level 2 heading if more than 1)
+- Valinnaiset edellytykset (kappale tai tason 2 otsikko, jos niitä on enemmän kuin 1)
 
-- Steps:
+- Vaiheet:
 
-- Step 1 — Doing the First Thing (Level 2 heading)
+- Vaihe 1 — Ensimmäisen asian tekeminen (tason 2 otsikko)
 
-- Step 2 — Doing the Next Thing (Level 2 heading)
+- Vaihe 2 — Seuraavan asian tekeminen (tason 2 otsikko)
 
-- Step n — Doing the Last Thing (Level 2 heading)
+- Vaihe n — Viimeisen asian tekeminen (tason 2 otsikko)
 
-- Conclusion paragraph
+- Yhteenvetokappale
     
-    - **The Language of How-To Guides**
+    - **How-to-ohjeiden kieli**
         
-        *This guide shows you how to…*
+        *Tämä ohje näyttää, miten…*
         
-        Describe clearly the problem or task that the guide shows the user how to solve.
+        Kuvaa selvästi ongelma tai tehtävä, jonka ratkaisemisen ohje näyttää käyttäjälle.
         
-        *If you want x, do y. To achieve w, do z.*
+        *Jos haluat x:n, tee y. Saavuttaaksesi w:n tee z.*
         
-        Use conditional imperatives.
+        Käytä ehdollisia käskyjä.
         
-        *Refer to the x reference guide for a full list of options.*
+        *Katso kaikki vaihtoehdot x-viiteoppaasta.*
         
-        Don’t pollute your practical how-to guide with every possible thing the user might do related to x.
+        Älä täytä käytännön how-to-ohjettasi kaikella, mitä käyttäjä voisi x:n kanssa tehdä.
 
-##### ![Image](../images/styleguide07.png) Explanation (e.g. Science behind why egg whites stiffen when you beat them)
+##### ![Kuva](../images/styleguide07.png) Selitys (esim. tiede sen takana, miksi munanvalkuaiset jäykistyvät vatkattaessa)
 
-An explanation clarifies, deepens and broadens the reader’s understanding of a subject.
+Selitys selventää, syventää ja laajentaa lukijan ymmärrystä aiheesta.
 
-- WHY
+- MIKSI
 
-- Start with **About**
+- Aloita sanalla **About**
 
-- Provide context, link ALL relevant references
+- Anna taustatietoa ja linkitä KAIKKI asiaan liittyvät lähteet
 
-- Discuss options/alternatives
+- Käsittele vaihtoehtoja
 
-- Don’t instruct or provide reference (link to them)
+- Älä anna ohjeita tai viitetietoja (linkitä niihin)
 
-- State the unknown/moving targets etc…
+- Kerro, mitä ei tiedetä tai mikä on vielä muuttumassa jne…
 
-- **About** Title (Level 1 heading)
+- **About**-otsikko (tason 1 otsikko)
 
-- Introduction (no heading)
+- Johdanto (ei otsikkoa)
 
-- Optional Prerequisites (Level 2 heading)
+- Valinnaiset edellytykset (tason 2 otsikko)
 
-- Subtopic 1 (level 2 heading)
+- Alaotsikko 1 (tason 2 otsikko)
 
-- Conclusion (Level 2 heading)
+- Yhteenveto (tason 2 otsikko)
     
-    - **The Language of Explanation**
+    - **Selityksen kieli**
     
-    *The reason for x is because historically, y…*
+    *x johtuu siitä, että historiallisesti y…*
     
-    Explain.
+    Selitä.
     
-    *W is better than z, because…*
+    *W on parempi kuin z, koska…*
     
-    Offer judgements and even opinions where appropriate.
+    Esitä arvioita ja jopa mielipiteitä, kun se sopii.
     
-    *An x in system y is analogous to a w in system z. However…*
+    *Järjestelmän y x vastaa järjestelmän z w:tä. Kuitenkin…*
     
-    Provide context that helps the reader.
+    Anna lukijaa auttavaa taustatietoa.
     
-    *Some users prefer w (because z). This can be a good approach, but…*
+    *Jotkut käyttäjät suosivat w:tä (koska z). Tämä voi olla hyvä tapa, mutta…*
     
-    Weigh up alternatives.
+    Punnitse vaihtoehtoja.
     
-    *An x interacts with a y as follows:…*
+    *x toimii y:n kanssa näin:…*
     
-    Unfold the machinery’s internal secrets, to help understand why something does what it does.
+    Paljasta koneiston sisäiset salaisuudet, jotta lukija ymmärtää, miksi jokin toimii niin kuin toimii.
 
-### 2\. AAPS-specific writing/updating notes
+### 2\. AAPS-kohtaisia kirjoitus- ja päivitysohjeita
 
-#### Author & Editor
+#### Kirjoittaja ja editori
 
-For writing/updating the AAPS documentation, consider the process as consisting of two stages. These can be carried out by the same person at different points, or more than one person.
+Ajattele AAPS-dokumentaation kirjoittamista tai päivittämistä kaksivaiheisena prosessina. Vaiheet voi tehdä sama ihminen eri aikoina tai useampi ihminen.
 
-An **author (e.g. you!)** writes/edits a section of the documentation in a concise conversational tone, then passes it to the editor.
+**Kirjoittaja (esim. sinä!)** kirjoittaa tai muokkaa dokumentaation osion tiiviillä ja keskustelevalla otteella ja antaa sen sitten editorille.
 
-The **editor (e.g. a fellow AAPS user, or the person who receives the pull request)** reviews adherence to the style guide, edits the section for clarity and accessibility, removing as many words as possible (especially for tutorial/how-to sections). Reading the text out loud may help.
+**Editori (esim. toinen AAPS:n käyttäjä tai pull requestin vastaanottaja)** tarkistaa, että tyyliopasta on noudatettu, ja muokkaa osiota selkeämmäksi ja saavutettavammaksi poistamalla mahdollisimman paljon sanoja (varsinkin opetusohjelma- ja how-to-osioista). Tekstin lukeminen ääneen voi auttaa.
 
-#### General AAPS points
+#### Yleisiä AAPS-asioita
 
-- For glucose values, state both mg/dL and mmol/L in each occurrence (also consider this for screenshots, if possible).
+- Ilmoita glukoosiarvot joka kerta sekä mg/dL- että mmol/L-yksikköinä (huomioi tämä mahdollisuuksien mukaan myös kuvakaappauksissa).
 
-- For consistency, use “AAPS” rather than “Android APS”.
+- Käytä johdonmukaisesti nimeä ”AAPS” eikä ”Android APS”.
 
-- Clearly state the version of Android Studio/AAPS you are writing for, or that the screenshots are taken from.
+- Kerro selvästi, mille Android Studion tai AAPS:n versiolle kirjoitat tai mistä versiosta kuvakaappaukset on otettu.
 
-### 3\. Useful References
+### 3\. Hyödyllisiä lähteitä
 
 <https://dev.readthedocs.io/en/latest/style-guide.html>
 

@@ -25,7 +25,7 @@ Vigtige egenskaber ved **Omnipod DASH** (»DASH«):
 - Skift til sommertid/vintertid og skift af tidszone bliver ikke anvendt automatisk. Efter et skift af tiden skal du opdatere poden manuelt: tryk på **Opdater** på DASH-pumpeskærmen, og tryk derefter på **Sæt tid** (vises, når poden og telefonen har forskellige tidszoner), eller lav et **profilskift** (se [Skift af tidszone med Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash understøtter kun basalrater i trin på 0,05 E/t. Hvis du prøver at sætte basal med trin på 0,01 i din **AAPS-profil**, giver AAPS ingen advarsel, selvom poden runder raten op til trin på 0,05. Hvis du åbner **Pod-historik** på DASH-pumpeskærmen, viser den, at der blev sat en basal på 0,05. Det betyder også, at den laveste basalrate, som DASH tillader i **AAPS**, er 0,05 E/t.
 - Indstillingsfilen indeholder den aktive pod-session. Eksporter dine indstillinger efter hver aktivering af en pod, og læs [Eksport og import af indstillinger](#omnipod-dash-export-import), før du importerer indstillinger.
-- Når en ny basalprofil sættes, suspenderer DASH tilførslen, før den nye basal-**profil** sættes. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Se afsnittet [Genoptagelse af insulintilførsel](#omnipod-dash-resuming-insulin-delivery) for detaljer.
+- Når en ny basalprofil sættes, suspenderer DASH tilførslen, før den nye basal-**profil** sættes. Hvis der opstår en afbrydelse i kommunikationen eller en fejl, kan tilførslen forblive suspenderet, indtil **AAPS** sætter basalprofilen igen (hvert 15. minut), eller du selv genoptager den. Se afsnittet [Genoptagelse af insulintilførsel](#omnipod-dash-resuming-insulin-delivery) for detaljer.
 - Hvis alarmer er sat op, og poden snart udløber, bliver poden ved med at bippe, indtil alarmerne er gjort lydløse. Se [Gør pod-alarmer lydløse](#omnipod-dash-silencing-pod-alerts) for detaljer.
 - Der er en række kendte problemer med Bluetooth, som kan give problemer med at aktivere poden. Se [Problemer med Bluetooth](../GettingHelp/BluetoothTroubleshooting.md) for det kendte problem og løsninger på disse problemer.
 
@@ -150,7 +150,7 @@ Ikonet **Indstillinger** (tandhjul) i øverste højre hjørne åbner [Dash-indst
 
 - **Pod stopper endeligt:** Slutningen af podens ekstra tid (8 timer efter **Pod udløber**, så en pod højst kan bruges i 80 timer). Teksten bliver gul, når den ekstra tid starter (ved **Pod udløber**), og rød i de sidste 4 timer før det endelige stop. I den ekstra tid viser feltet også den resterende tid, f.eks. *(17m tilbage)*. Poden stopper med at tilføre insulin ved det endelige stop og skal skiftes.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![Pod udløber i gult og Pod stopper endeligt i rødt, mindre end en time før det endelige stop](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Pod-status:** Podens tilstand: **Ingen aktiv pod**, **Opsætning i gang**, **Kører**, **Sat på pause** eller, efter en pod-fejl, **ALARM**.
 
@@ -189,7 +189,7 @@ Knapperne nederst på pumpeskærmen skifter efter podens tilstand. Kun de knappe
 - **Gør alarmer lydløse:** Stopper podens alarmbip (f.eks. når poden udløber eller reservoiret er lavt). Vises kun, mens poden har en aktiv alarm. Se [Gør pod-alarmer lydløse](#omnipod-dash-silencing-pod-alerts).
 
 - **Genoptag insulinafgivelse:** Genoptager insulintilførslen på en suspenderet pod. Vises kun, når tilførslen er suspenderet. Se [Genoptagelse af insulintilførsel](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Der er ingen knap **Suspendér**. For at stoppe insulintilførslen et stykke tid skal du bruge **Afbryd pumpe** fra [loop-ikonet](#AapsScreens-loop-status) på hovedskærmen: se [Afbrydelse af pumpen](#pumps-cannulas-disconnecting).*
 
 - **Sæt tid:** Opdaterer poden til din telefons tidszone ved at sende din basal-**profil** igen. Vises kun, når podens tidszone er en anden end telefonens tidszone.
 
@@ -301,7 +301,7 @@ Sådan deaktiverer du en pod (enten fordi den er udløbet, eller fordi den har s
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![Bekræftelsen, før poden deaktiveres](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. Trinnet **Deaktiverer Pod** vises, mens **AAPS** deaktiverer poden. Poden bipper for at bekræfte, at deaktiveringen lykkedes.
 
@@ -533,7 +533,7 @@ Kendte problemer med Bluetooth-forbindelser, afbrydelser af pumper/pods eller pr
 
 ### Insulintilførsel suspenderet
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - DASH-pumpeskærmen har ingen knap **Suspendér**. For at stoppe insulintilførslen et stykke tid skal du trykke på [loop-ikonet](#AapsScreens-loop-status) på hovedskærmen og vælge **Afbryd pumpe** med den varighed, du har brug for. **AAPS** sætter en **TBR** på nul på poden og holder din **IOB** korrekt. Se [Afbrydelse af pumpen](#pumps-cannulas-disconnecting).
   - Ved **profilskift** skal DASH suspendere tilførslen, før den nye basal-**profil** sættes. Hvis kommunikationen fejler mellem de to kommandoer, kan tilførslen forblive suspenderet. Når det sker:
      - Der bliver ikke tilført insulin. Det gælder basal, SMB, manuel bolus osv.
      - Der kan komme en notifikation om, at en af kommandoerne ikke er bekræftet. Det afhænger af, hvornår fejlen skete.

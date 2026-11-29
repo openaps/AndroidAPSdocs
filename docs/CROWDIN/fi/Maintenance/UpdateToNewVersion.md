@@ -1,43 +1,43 @@
-# Update to a new version or branch
+# AAPS:n päivittäminen uuteen versioon tai haaraan
 
-## Build yourself instead of download
+## Rakenna itse lataamisen sijaan
 
-**AAPS** is not available to download, due to regulations concerning medical devices. It is legal to build the app for your own use, but you must not give a copy to others! See [FAQ page](../UsefulLinks/FAQ.md) for details.
+**AAPS**:ää ei voi ladata valmiina lääkinnällisiä laitteita koskevien säädösten vuoksi. Sovelluksen rakentaminen omaan käyttöön on laillista, mutta et saa antaa kopiota muille! Lisätietoja on [UKK-sivulla](../UsefulLinks/FAQ.md).
 
-## Important notes
+## Tärkeitä huomautuksia
 
-- Please update to the new version of **AAPS** as soon as possible after a new release is available.
-- When a new release is available, in the **AAPS** app itself, you will receive an information banner about the new version.
-- The new version will also be announced on Facebook at the time of release.
-- Following the release, please read the [Release Notes](ReleaseNotes.md) in detail, and clarify any queries with the community on Facebook or Discord, before proceeding with the update.
-- Updating from **AAPS** 3.x? Read [What changed in AAPS v4](V4Changes.md) first: it lists the features that moved, were renamed or were removed.
-- Do not forget to [export your settings](ExportImportSettings.md). When you import them again after the update, you choose whether the pump settings are replaced too.
+- Päivitä **AAPS**:n uuteen versioon mahdollisimman pian, kun uusi julkaisu on saatavilla.
+- Kun uusi julkaisu on saatavilla, saat **AAPS**-sovelluksessa ilmoituspalkin uudesta versiosta.
+- Uudesta versiosta ilmoitetaan myös Facebookissa julkaisun yhteydessä.
+- Lue julkaisun jälkeen [julkaisutiedot](ReleaseNotes.md) huolellisesti ja selvitä mahdolliset kysymykset yhteisön kanssa Facebookissa tai Discordissa ennen kuin aloitat päivityksen.
+- Päivitätkö **AAPS** 3.x:stä? Lue ensin [Mitä AAPS v4:ssä muuttui](V4Changes.md): siinä luetellaan ominaisuudet, jotka on siirretty, nimetty uudelleen tai poistettu.
+- Muista [viedä asetuksesi](ExportImportSettings.md). Kun tuot ne päivityksen jälkeen takaisin, valitset, korvataanko myös pumpun asetukset.
 
-## Update AAPS with browser build
+## AAPS:n päivittäminen selainrakennuksella
 
-You already built your AAPS app with a browser? Follow the instructions for the method you used:
+Oletko jo rakentanut AAPS-sovelluksesi selaimessa? Seuraa käyttämäsi tavan ohjeita:
 
-- **AAPS Builder**: you build from the **Build AAPS** page of your private repository (usually named `my-aaps`) and download the app from GitHub. Follow [Updating AAPS with AAPS Builder](#aaps-builder-updates). There is no fork to sync.
-- **Fork and preparation file**: you run the **AAPS-CI** workflow in your own copy (fork) of AndroidAPS, a repository named `AndroidAPS` in your GitHub account, and the app lands in your Google Drive. Follow [Update with a browser (fork)](./UpdateBrowserBuild.md).
+- **AAPS Builder**: rakennat sovelluksen yksityisen repositoriosi (yleensä nimeltään `my-aaps`) **Build AAPS** -sivulta ja lataat sovelluksen GitHubista. Seuraa ohjetta [AAPS:n päivittäminen AAPS Builderilla](#aaps-builder-updates). Synkronoitavaa forkia ei ole.
+- **Fork ja valmistelutiedosto**: suoritat **AAPS-CI**-työnkulun omassa AndroidAPS-kopiossasi (forkissa), joka on GitHub-tililläsi oleva repositorio nimeltä `AndroidAPS`, ja sovellus tallentuu Google Driveesi. Seuraa ohjetta [Päivitys selaimessa (fork)](./UpdateBrowserBuild.md).
 
-## Update AAPS with Android Studio
+## AAPS:n päivittäminen Android Studiolla
 
-Follow [these instructions](./UpdateComputerBuild.md).
+Seuraa [näitä ohjeita](./UpdateComputerBuild.md).
 
-## Update AAPS with the command-line
+## AAPS:n päivittäminen komentorivillä
 
-Use the [same instructions](../SettingUpAaps/CLIBuild.md) as when building AAPS previously, but pull new changes with git.
+Käytä [samoja ohjeita](../SettingUpAaps/CLIBuild.md) kuin AAPS:n aiemmassa rakentamisessa, mutta hae uudet muutokset gitillä (pull).
 
 (Update-to-new-version-check-aaps-version-on-phone)=
 
-## After the update
+## Päivityksen jälkeen
 
-These steps are the same for every build method. Check in the [Release Notes](../Maintenance/ReleaseNotes.md) if there are any specific instructions after update.
+Nämä vaiheet ovat samat kaikilla rakennustavoilla. Tarkista [julkaisutiedoista](../Maintenance/ReleaseNotes.md), onko päivityksen jälkeen tehtävä jotain erityistä.
 
-After you installed the new apk:
+Kun olet asentanut uuden APK:n:
 
-- voit tarkistaa puhelimesi **AAPS**-version avaamalla vasemmasta yläkulmasta **valikon** (☰) ja sitten **Tietoja** (kuten alla olevassa kuvakaappauksessa). The current **AAPS** version can be viewed;
-- make sure you have imported your settings; and
+- voit tarkistaa puhelimesi **AAPS**-version avaamalla vasemmasta yläkulmasta **valikon** (☰) ja sitten **Tietoja** (kuten alla olevassa kuvakaappauksessa). näet nykyisen **AAPS**-version;
+- varmista, että olet tuonut asetuksesi; ja
 - tarkista **AAPS**-asetuksesi kohdassa **Asetukset** ja varmista, että ne ovat edelleen oikein.
 
-![About dialog with the AAPS version installed](../images/update/about_dialog_version.png)
+![Tietoja-ikkuna, jossa näkyy asennettu AAPS-versio](../images/update/about_dialog_version.png)

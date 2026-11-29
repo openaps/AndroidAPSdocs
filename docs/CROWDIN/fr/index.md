@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-31 October 2026: Version 4.0.0 is out. Consultez les [notes de version](#latestrelease) pour voir les nouveautés, et suivez les instructions du [manuel de mise à jour](./Maintenance/UpdateToNewVersion.md) pour faire la mise à jour.
+31 octobre 2026 : la version 4.0.0 est disponible. Consultez les [notes de version](#latestrelease) pour voir les nouveautés, et suivez les instructions du [manuel de mise à jour](./Maintenance/UpdateToNewVersion.md) pour faire la mise à jour.
 
 ```
 
@@ -17,7 +17,7 @@ Cette documentation explique comment installer et utiliser **AAPS**. Vous pouvez
 
 Dans le chapitre **1) Démarrage**, l'[Introduction](Getting-Started/Introduction.md) explique de manière générale à quoi sert un système de pancréas artificiel (APS). Elle décrit le contexte général de la boucle, explique pourquoi **AAPS** a été développé, compare **AAPS** à d'autres systèmes et parle de la sécurité. Elle donne des suggestions sur la façon d'aborder le sujet d'**AAPS** avec votre équipe médicale, explique pourquoi vous devez compiler l'application **AAPS** vous-même plutôt que de simplement la télécharger, et donne un aperçu basique de la façon dont communiquent les différents éléments d'un système **AAPS**. Elle aborde également l'accessibilité et qui peut bénéficier de l'utilisation d'**AAPS**.
 
-[Se préparer à démarrer avec AAPS](./Getting-Started/PreparingForAaps.md) donne plus de détails sur la sécurité, et sur les téléphones, les MGC (systèmes de mesure du glucose en continu) et les pompes à insuline compatibles avec **AAPS**. Cette page donne un aperçu du processus que vous allez suivre, et vous donne une idée du temps nécessaire jusqu'à pouvoir profiter pleinement de toutes les fonctionnalités de **AAPS**. Cette section vous prépare techniquement à assembler aussi rapidement et efficacement que possible les différents éléments de votre **AAPS**. The subsection [Compatible CGMs](./Getting-Started/CompatiblesCgms.md) explains how to optimize your CGM setup and which smoothing options are best.
+[Se préparer à démarrer avec AAPS](./Getting-Started/PreparingForAaps.md) donne plus de détails sur la sécurité, et sur les téléphones, les MGC (systèmes de mesure du glucose en continu) et les pompes à insuline compatibles avec **AAPS**. Cette page donne un aperçu du processus que vous allez suivre, et vous donne une idée du temps nécessaire jusqu'à pouvoir profiter pleinement de toutes les fonctionnalités de **AAPS**. Cette section vous prépare techniquement à assembler aussi rapidement et efficacement que possible les différents éléments de votre **AAPS**. La sous-section [MGC compatibles](./Getting-Started/CompatiblesCgms.md) explique comment optimiser la configuration de votre MGC et quelles options de lissage sont les meilleures.
 
 Maintenant que vous avez une bonne compréhension du processus, vous pouvez démarrer l'assemblage de votre boucle **AAPS**.
 
@@ -70,12 +70,12 @@ N'utilisez pas **AAPS** si vous prenez des inhibiteurs de SGLT-2 (gliflozines), 
 ## Index de la documentation AAPS
 
 ```{toctree}
-:caption: Using this documentation
+:caption: Utiliser cette documentation
 :titlesonly:
 
-Change language and version <./NavigateDoc/ChangeLanguageVersion.md>
-Search the documentation <./NavigateDoc/SearchDoc.md>
-Documentation updates <./Maintenance/DocumentationUpdate.md>
+Changer la langue et la version <./NavigateDoc/ChangeLanguageVersion.md>
+Rechercher dans la documentation <./NavigateDoc/SearchDoc.md>
+Mises à jour de la documentation <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
 :caption: 1) Démarrage
@@ -107,14 +107,14 @@ Mise en place du serveur de rapports <./SettingUpAaps/SettingUpTheReportingServe
 - Tidepool <./SettingUpAaps/Tidepool.md>
 ```
 ```{toctree}
-:caption: 4) Configure AAPS
+:caption: 4) Configurer AAPS
 
-Setup Wizard <./SettingUpAaps/SetupWizard.md>
-Your AAPS Profile <./SettingUpAaps/YourAapsProfile.md>
-Change AAPS configuration <./SettingUpAaps/ChangeAapsConfiguration.md>
+Assistant de configuration <./SettingUpAaps/SetupWizard.md>
+Votre profil AAPS <./SettingUpAaps/YourAapsProfile.md>
+Modifier la configuration d'AAPS <./SettingUpAaps/ChangeAapsConfiguration.md>
 - Configuration (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Settings <./SettingUpAaps/Preferences.md>
-Completing the objectives <./SettingUpAaps/CompletingTheObjectives.md>
+- Paramètres <./SettingUpAaps/Preferences.md>
+Compléter les objectifs <./SettingUpAaps/CompletingTheObjectives.md>
 ```
 
 ```{toctree}
@@ -166,15 +166,15 @@ Site d'échange pour les cadrans personnalisés <./ExchangeSiteCustomWatchfaces/
 ```
 
 ```{toctree}
-:caption: 8) Maintenance of AAPS
+:caption: 8) Maintenance d'AAPS
 
-Export/Import Settings <./Maintenance/ExportImportSettings.md>
-AAPS Release Notes <./Maintenance/ReleaseNotes.md>
-What changed in AAPS v4 <./Maintenance/V4Changes.md>
-Updating to a new version of AAPS <./Maintenance/UpdateToNewVersion.md>
-- Browser Update (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
-- Android Studio Update <./Maintenance/UpdateComputerBuild.md>
-End of life <./Maintenance/EndOfLife.md>
+Créer et restaurer des sauvegardes <./Maintenance/ExportImportSettings.md>
+Notes de version AAPS <./Maintenance/ReleaseNotes.md>
+Ce qui a changé dans AAPS v4 <./Maintenance/V4Changes.md>
+Mise à jour vers une nouvelle version d'AAPS <./Maintenance/UpdateToNewVersion.md>
+- Mise à jour avec un navigateur (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
+- Mise à jour avec Android Studio <./Maintenance/UpdateComputerBuild.md>
+Fin de vie <./Maintenance/EndOfLife.md>
 
 ```
 

@@ -1,10 +1,10 @@
 # Come aiutare AAPS
 
-## AAPS operates entirely on volunteer efforts and has no paid staff.
+## AAPS funziona interamente grazie al lavoro dei volontari e non ha personale retribuito.
 
-Gli sviluppatori sono genitori, caregiver, persone care e persone con diabete che lavorano insieme per sviluppare e migliorare una soluzione a un bisogno molto comune. Developers donate their spare time for free, but it's a bit unfair to expect them to face additional costs to make something so amazing open source and free for all.
+Gli sviluppatori sono genitori, caregiver, persone care e persone con diabete che lavorano insieme per sviluppare e migliorare una soluzione a un bisogno molto comune. Gli sviluppatori donano il loro tempo libero gratuitamente, ma sarebbe un po' ingiusto aspettarsi che sostengano anche costi aggiuntivi per rendere open source e gratuito per tutti qualcosa di così straordinario.
 
-*To fully test a new rig developers need to have a spare phone and a spare pump as it cannot be used on a human until it is stable. Newer models need testing as they become available. Some of the money donated is needed also for the logistical costs of shipping these supplies across countries to the developers. Sometimes it's also nice to contribute towards the developers costs to leave their darkened rooms and meet each other at conferences and events to let their creative and analytical brains bounce off each other.*
+*Per testare a fondo un nuovo sistema, gli sviluppatori hanno bisogno di un telefono e di un micro di riserva, perché non si può usare su una persona finché non è stabile. I modelli più recenti vanno testati man mano che diventano disponibili. Una parte del denaro donato serve anche a coprire i costi logistici di spedizione di questo materiale agli sviluppatori nei vari paesi. A volte è bello anche contribuire ai costi degli sviluppatori, perché possano uscire dalle loro stanze buie e incontrarsi a conferenze ed eventi, così che le loro menti creative e analitiche si stimolino a vicenda.*
 
 (donate-to-aaps)=
 
@@ -18,28 +18,28 @@ Puoi sostenere **AAPS** in diversi modi:
 
 ## So scrivere codice! Come posso partecipare?
 
-Evviva! Guarda le issue, chiedi nel canale Discord: c'è sempre molto da fare! Pick a small task at first and do your first pull request! :)
+Evviva! Guarda le issue, chiedi nel canale Discord: c'è sempre molto da fare! Scegli prima un compito piccolo e fai la tua prima pull request! :)
 
 ## Conosco il sistema e so scrivere documentazione!
 
-Great, this is a highly appreciated thing and a good way to pay it forward!
+Ottimo, è molto apprezzato ed è un bel modo per ricambiare!
 
 * Il canale Discord dedicato al wiki si trova qui: [AndroidAPS](https://discord.gg/4fQUWHZ4Mw). 
-* A guide how to do commits on English wiki can be found here: [How to make a PR](../SupportingAaps/HowToEditTheDocs.md). Other languages are only translated from English and can't be edited for consistency reasons.
+* Una guida su come fare i commit sul wiki inglese si trova qui: [Come fare una pull request (PR)](../SupportingAaps/HowToEditTheDocs.md). Le altre lingue sono tradotte solo a partire dall'inglese e, per ragioni di coerenza, non si possono modificare direttamente.
 
 ## Parlo più lingue e voglio tradurre l'app o la documentazione
 
-If you are translating something for the first time, please start with translating the strings for the app, as this is easier and you will get results faster.
+Se traduci per la prima volta, inizia dalle stringhe dell'app: è più facile e ottieni risultati più in fretta.
 
-You are welcome to start as a translator for the documentation in parallel or later.
+Puoi iniziare a tradurre anche la documentazione, in parallelo o più avanti.
 
 Puoi controllare lo stato delle traduzioni dell'app e della documentazione nelle varie lingue [qui](StateOfTranslations.md).
 
-* If you want to translate **the app** to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidaps).
-* If you want to translate **the docs** to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidapsdocs). 
+* Se vuoi tradurre **l'app** in altre lingue (grazie), usa [Crowdin](https://crowdin.com/project/androidaps).
+* Se vuoi tradurre **la documentazione** in altre lingue (grazie), usa [Crowdin](https://crowdin.com/project/androidapsdocs). 
 
-Just sign up to CROWDIN, click your language, wait for admin authorization and go ahead!
+Basta registrarsi su CROWDIN, cliccare sulla propria lingua, aspettare l'autorizzazione di un amministratore e iniziare!
 
 ## Ci sono altri modi per aiutare?
 
-Skills needed include graphic design, UX design, translators, wiki editors or simply paying it forward by answering the simple questions in discord & Facebook to allow developers the time and space to focus on the harder stuff.
+Servono anche competenze di grafica, UX design, traduzione, redazione del wiki, oppure semplicemente ricambiare rispondendo alle domande semplici su Discord e Facebook, per lasciare agli sviluppatori il tempo e lo spazio per concentrarsi sulle cose più difficili.

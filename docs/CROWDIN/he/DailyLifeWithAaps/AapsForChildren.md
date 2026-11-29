@@ -1,30 +1,30 @@
-# AAPS for children
+# AAPS לילדים
 
-**AAPS** can be used successfully with type 1 kids as well. עם זאת, יש כמה דברים שכדאי לקחת בחשבון.
+ניתן להשתמש בהצלחה ב-**AAPS** גם עבור ילדים עם סוכרת סוג 1. עם זאת, יש כמה דברים שכדאי לקחת בחשבון.
 
 ## דברים שיש לקחת בחשבון
 
-### Initial Profile
+### פרופיל התחלתי
 
-הגדרה נכונה של [**פרופיל**](../SettingUpAaps/YourAapsProfile.md) (קצב בזאלי, ISF, I:C...) ושל [סוג האינסולין](#Config-Builder-insulin-dia) (DIA) עשויה להיות קשה אצל ילדים עם סוכרת סוג 1, במיוחד כאשר מעורבים הורמוני גדילה. קחו את הזמן כדי לבדוק ולוודא שאתם מרוצים מהקצב הבזאלי, מה-I:C, מה-ISF ומה-DIA של ילדכם. Test them in real life with your kid next to you before starting remote monitoring and remote treatment. Weekends or school holidays might be a good time for that.
+הגדרה נכונה של [**פרופיל**](../SettingUpAaps/YourAapsProfile.md) (קצב בזאלי, ISF, I:C...) ושל [סוג האינסולין](#Config-Builder-insulin-dia) (DIA) עשויה להיות קשה אצל ילדים עם סוכרת סוג 1, במיוחד כאשר מעורבים הורמוני גדילה. קחו את הזמן כדי לבדוק ולוודא שאתם מרוצים מהקצב הבזאלי, מה-I:C, מה-ISF ומה-DIA של ילדכם. בדקו אותם בפועל כאשר ילדכם נמצא לידכם, לפני תחילת ניטור וטיפול מרחוק. סופי שבוע או חופשות מבית הספר עשויים להתאים לכך.
 
-### Monitor and adjust your child’s Profile where necessary
+### עקבו אחר הפרופיל של ילדכם והתאימו אותו לפי הצורך
 
-As the child grows, **Profile** adjustments will be necessary in order to account for your child’s body’s demands and needs. However this issue exists for all type 1 children including those who are on other pumps or injections.
+ככל שילדכם גדל, יהיה צורך בהתאמות של **הפרופיל** כדי להתחשב בדרישות ובצרכים של גופו. עם זאת, צורך זה קיים אצל כל הילדים עם סוכרת סוג 1, כולל אלה המשתמשים במשאבות אחרות או בזריקות.
 
-### Keeping the phone in range
+### שמירת הטלפון בטווח
 
-Think about how you will keep the child’s phone in range of their pump and **CGM**. This can be challenging with children who are too young to be responsible for a phone. יש לבחור טלפון ל-**AAPS** עם טווח חיבור Bluetooth טוב, וגם למצוא דרך נוחה שבה הילד יוכל לשאת את המשאבה ואת הטלפון. Many solutions exist, like insulin pump belts that also have space for a phone, or a harness to carry like a backpack.
+חשבו כיצד תשמרו את הטלפון של ילדכם בטווח המשאבה וה-**CGM** שלו. זה עשוי להיות מאתגר אצל ילדים צעירים מכדי להיות אחראים לטלפון. יש לבחור טלפון ל-**AAPS** עם טווח חיבור Bluetooth טוב, וגם למצוא דרך נוחה שבה הילד יוכל לשאת את המשאבה ואת הטלפון. קיימים פתרונות רבים, כגון חגורות למשאבת אינסולין שיש בהן גם מקום לטלפון, או רתמה לנשיאה כמו תיק גב.
 
 ### כיצד להגן על ה-AAPS של ילדכם מפני שימוש לא נכון?
 
 ב-**AAPS** יש כמה הגדרות הגנה שמונעות מהילד או מאדם זר להשתמש ב-**AAPS** בצורה לא נכונה. ראו [הגדרות ← הגנה בסיסמאות](#Preferences-protection) כדי להוסיף הגנה בסיסמה או בזיהוי ביומטרי לבולוסים, לשינויי הגדרות, או אפילו ל-**AAPS** עצמו.
 
-## Remote monitoring and remote control
+## ניטור ושליטה מרחוק
 
-Remote monitoring is an essential functionality when using **AAPS** for children. See the dedicated section [Remote Monitoring](../RemoteFeatures/RemoteMonitoring.md) to explore possible options.
+ניטור מרחוק הוא פונקציה חיונית בעת שימוש ב-**AAPS** עבור ילדים. ראו את הסעיף הייעודי [ניטור מרחוק](../RemoteFeatures/RemoteMonitoring.md) כדי לבחון את האפשרויות.
 
-Remote monitoring and treatment can be hugely beneficial for parents of a type 1 child and this is particularly so when the child attends kindergarten and elementary school. אך יש לוודא שהמורים והצוות החינוכי מכירים את תוכנית הטיפול של ילדכם.
+ניטור וטיפול מרחוק עשויים להועיל מאוד להורים לילד עם סוכרת סוג 1, במיוחד כשהילד בגן או בבית הספר היסודי. אך יש לוודא שהמורים והצוות החינוכי מכירים את תוכנית הטיפול של ילדכם.
 
 חשבו כיצד השליטה מרחוק תשתלב בתוכנית הקיימת ותשפר אותה. הורים רבים מוצאים שמועיל לקיים ערוץ תקשורת נפרד עם המטפלים בילד, למשל טלפון קטן וזול למורה, שמשמש למעקב ("follow").
 

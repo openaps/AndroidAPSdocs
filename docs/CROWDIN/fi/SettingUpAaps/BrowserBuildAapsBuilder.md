@@ -1,9 +1,9 @@
 (aaps-builder)=
 
-# Browser build with AAPS Builder
+# Selainrakennus AAPS Builderilla
 
 ```{note}
-This is the recommended way to build AAPS from an **Android phone**. It also works from any computer browser. For the other ways to build from a computer or an iPhone, see the [Browser build](BrowserBuild.md) overview.
+Tämä on suositeltu tapa rakentaa AAPS **Android-puhelimella**. Se toimii myös millä tahansa tietokoneen selaimella. Muut tavat rakentaa tietokoneella tai iPhonella löydät [Selainrakennus](BrowserBuild.md)-yleiskatsauksesta.
 ```
 
 ```{contents} In this page
@@ -11,371 +11,371 @@ This is the recommended way to build AAPS from an **Android phone**. It also wor
 :depth: 2
 ```
 
-**AAPS Builder** builds the AAPS app for you in GitHub, the free code-hosting website. There is nothing to install on your phone, and no preparation file to open.
+**AAPS Builder** rakentaa AAPS-sovelluksen puolestasi GitHubissa, joka on maksuton koodin säilytykseen tarkoitettu verkkosivusto. Puhelimeesi ei tarvitse asentaa mitään, eikä valmistelutiedostoa tarvitse avata.
 
-A setup page walks you through it. It takes about 10 minutes the first time:
+Asetussivu opastaa sinut läpi. Ensimmäisellä kerralla se vie noin 10 minuuttia:
 
-1. Create your own **private copy** of AAPS Builder in your GitHub account: the setup page opens GitHub with everything filled in, you only confirm. The build workflow, the file that tells GitHub how to build AAPS, is already in it.
-2. Create or upload your **signing key** (the keystore).
-3. Give the key to your repository as a GitHub **secret**.
-4. **Build** the app. One build takes 15 to 30 minutes.
-5. **Download and install** the app on your phone.
+1. Luo GitHub-tilillesi oma **yksityinen kopio** AAPS Builderista: asetussivu avaa GitHubin valmiiksi täytettynä, sinä vain vahvistat. Build-työnkulku, eli tiedosto, joka kertoo GitHubille, miten AAPS rakennetaan, on siinä jo valmiina.
+2. Luo tai lataa **allekirjoitusavaimesi** (keystore).
+3. Anna avain repositoriollesi GitHub-**secretinä**.
+4. **Rakenna** sovellus. Yksi build-ajo kestää 15–30 minuuttia.
+5. **Lataa ja asenna** sovellus puhelimeesi.
 
-You do **not** need to fork AndroidAPS: the AAPS source code is downloaded from the official AndroidAPS repository at every build. You also do **not** need Google Drive: you download the app directly from GitHub.
+AndroidAPS:ää **ei** tarvitse forkata: AAPS:n lähdekoodi ladataan jokaisessa build-ajossa virallisesta AndroidAPS-repositoriosta. Et **myöskään** tarvitse Google Drivea: lataat sovelluksen suoraan GitHubista.
 
 ```{admonition} Where the code comes from
 :class: note
 
-The build workflow is maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository, and your repository is a copy of it. The [workflow](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml) in your copy is short: it runs the [build steps](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/aaps-builder.yml) kept in that repository, so improvements reach you without any change to your repository. You can read both files. When it builds, the workflow downloads only the official AAPS source code and GitHub's own build tools. Your keystore never leaves your browser and your private repository.
+Build-työnkulkua ylläpitävät AAPS-kehittäjät [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder)-repositoriossa, ja sinun repositoriosi on sen kopio. Kopiosi [työnkulku](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml) on lyhyt: se suorittaa siinä repositoriossa säilytettävät [build-vaiheet](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/aaps-builder.yml), joten parannukset tulevat sinulle ilman muutoksia repositorioosi. Voit lukea molemmat tiedostot. Build-ajon aikana työnkulku lataa vain AAPS:n virallisen lähdekoodin ja GitHubin omat rakennustyökalut. Keystoresi ei koskaan poistu selaimestasi ja yksityisestä repositoriostasi.
 ```
 
 (aaps-builder-before-you-start)=
 
-## Before you start
+## Ennen kuin aloitat
 
-You will need:
+Tarvitset:
 
-- A **GitHub account** (free). If you don't have one, create it on [github.com](https://github.com/signup) first.
-- A **web browser**: Chrome on your phone, or any browser on a computer. Log in to github.com in that browser before you start.
-- **GitHub app on your phone?** You can keep it. Some buttons of the setup page then open the app instead of Chrome. Building works in the app, but the app **cannot download** the finished AAPS: [step 5](#aaps-builder-step5) shows how to switch to Chrome for the download.
-- Your **existing keystore** (`.jks` file), its password and its alias, if you built AAPS before and want to update it without reinstalling.
+- **GitHub-tilin** (maksuton). Jos sinulla ei ole tiliä, luo se ensin osoitteessa [github.com](https://github.com/signup).
+- **Verkkoselaimen**: Chrome puhelimessasi tai mikä tahansa selain tietokoneella. Kirjaudu github.com-sivustolle tällä selaimella ennen kuin aloitat.
+- **Onko puhelimessasi GitHub-sovellus?** Voit pitää sen. Silloin jotkin asetussivun painikkeet avaavat sovelluksen Chromen sijaan. Rakentaminen toimii sovelluksessa, mutta sovelluksella **ei voi ladata** valmista AAPS:ää: [vaihe 5](#aaps-builder-step5) näyttää, miten vaihdat lataamista varten Chromeen.
+- **Nykyisen keystoresi** (`.jks`-tiedosto), sen salasanan ja aliaksen, jos olet rakentanut AAPS:n aiemmin ja haluat päivittää sen asentamatta uudelleen.
 
 ```{warning}
-**Your build repository must stay private.** Everything a build produces is visible to anyone who can see the repository. The setup page creates a private repository for you. Never change it to public, and don't **fork** AAPS Builder instead: a fork is always public.
+**Build-repositoriosi on pysyttävä yksityisenä.** Kaikki, mitä build-ajo tuottaa, näkyy jokaiselle, joka näkee repositorion. Asetussivu luo sinulle yksityisen repositorion. Älä koskaan muuta sitä julkiseksi, äläkä **forkkaa** AAPS Builderia sen sijaan: fork on aina julkinen.
 
-A private repository gets 2000 free GitHub Actions minutes per month, which is enough for several builds.
+Yksityinen repositorio saa kuukaudessa 2000 maksutonta GitHub Actions -minuuttia, mikä riittää useaan build-ajoon.
 ```
 
 ```{warning}
-**New key or existing key: this decides whether you can update AAPS.**
+**Uusi avain vai nykyinen avain: tämä ratkaisee, voitko päivittää AAPS:n.**
 
-- **You already have AAPS on your phone, built with a keystore you still have**: choose **I already have a keystore** on the setup page and upload it. Your next build will update AAPS in place. Built AAPS with the previous browser build (your own fork)? Your keystore is in your fork: [get a copy of it first](#aaps-builder-from-fork).
-- **You build AAPS for the first time, or you lost your keystore or its password**: choose **Create a new key**. An app signed with a new key **cannot update** an AAPS signed with another key. You must export your settings, copy the file off your phone, uninstall the old AAPS, install the new one, then import your settings: see [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+- **Puhelimessasi on jo AAPS, joka on rakennettu keystorella, joka sinulla on yhä tallessa**: valitse asetussivulla **I already have a keystore** (minulla on jo keystore) ja lähetä se. Seuraava build-ajosi päivittää AAPS:n paikallaan. Rakensitko AAPS:n aiemmalla selainrakennuksella (omalla forkillasi)? Keystoresi on forkissasi: [hae siitä ensin kopio](#aaps-builder-from-fork).
+- **Rakennat AAPS:n ensimmäistä kertaa, tai olet kadottanut keystoresi tai sen salasanan**: valitse **Create a new key** (luo uusi avain). Uudella avaimella allekirjoitettu sovellus **ei voi päivittää** toisella avaimella allekirjoitettua AAPS:ää. Sinun on vietävä asetuksesi, kopioitava tiedosto pois puhelimestasi, poistettava vanha AAPS, asennettava uusi ja tuotava sitten asetuksesi: katso [AAPS:n uudelleenasennus (uusi keystore)](#reinstall-aaps).
 
-Always keep using the same key afterwards. When you create a new key, download the backup the page offers and store it with its password and its alias (`key0`) somewhere safe, off your phone.
+Käytä sen jälkeen aina samaa avainta. Kun luot uuden avaimen, lataa sivun tarjoama varmuuskopio ja säilytä se salasanansa ja aliaksensa (`key0`) kanssa turvallisessa paikassa puhelimesi ulkopuolella.
 ```
 
 (aaps-builder-from-fork)=
 
-## Coming from the previous browser build (fork)
+## Siirtyminen aiemmasta selainrakennuksesta (fork)
 
-Skip this section if you never built AAPS with the previous browser build method (your own copy, or fork, of AndroidAPS in GitHub, with the preparation file and Google Drive).
+Ohita tämä osio, jos et ole koskaan rakentanut AAPS:ää aiemmalla selainrakennustavalla (oma kopiosi eli fork AndroidAPS:stä GitHubissa, valmistelutiedosto ja Google Drive).
 
-Your keystore is stored as secrets in your fork. GitHub never shows a secret again, so you can't copy it to your new repository. Get a copy of your keystore first, then use it in [step 2](#aaps-builder-step2) with **I already have a keystore**.
+Keystoresi on tallennettu forkkiisi secreteinä. GitHub ei koskaan näytä secretiä uudelleen, joten et voi kopioida sitä uuteen repositorioosi. Hae ensin kopio keystorestasi ja käytä sitä sitten [vaiheessa 2](#aaps-builder-step2) valinnalla **I already have a keystore**.
 
 ```{warning}
-Don't choose **Create a new key**. AAPS built with a new key cannot update the AAPS on your phone.
+Älä valitse **Create a new key**. Uudella avaimella rakennettu AAPS ei voi päivittää puhelimessasi olevaa AAPS:ää.
 ```
 
-Which case is yours?
+Kumpi tilanne on sinun?
 
-- **You used Option 2** (you uploaded your own keystore from Android Studio), and you still have the `.jks` file, its passwords and its alias: nothing to do here. Use that file in step 2.
-- **You used Option 1** (the preparation file created your key), or you no longer have your keystore file: export it from your fork as below.
+- **Käytit vaihtoehtoa 2** (latasit oman keystoresi Android Studiosta), ja sinulla on yhä `.jks`-tiedosto, sen salasanat ja sen alias: sinun ei tarvitse tehdä tässä mitään. Käytä tätä tiedostoa vaiheessa 2.
+- **Käytit vaihtoehtoa 1** (valmistelutiedosto loi avaimesi), tai sinulla ei enää ole keystore-tiedostoasi: vie se forkistasi alla kuvatulla tavalla.
 
-To export your keystore from your fork:
+Keystoren vieminen forkista:
 
-1. In your fork, open **Settings** → **Secrets and variables** → **Actions** and add a secret named `ZIP_PASSWORD`. Choose a password with only English letters and numbers. It protects the file you are about to create.
-2. Open the **Actions** tab of your fork, tap **CI Keystore Export**, then **Run workflow**. More details: [Export your keystore](#ci-keystore-export).
-3. When the run has a green check, open your Google Drive: the file `keystore.zip` is in the folder **AAPS** → **KeyStore**. If the run fails at the Google Drive step, your fork's Google Drive access has expired: see [Google refresh token expired](#aaps-ci-google-token-expired).
-4. Download `keystore.zip` and open it with your `ZIP_PASSWORD`: on a computer, or on your phone with a file manager app that can open password-protected ZIP files. It contains:
-   - `keystore.jks`: your keystore,
-   - `keyStoreInfo.txt`: your `KEYSTORE_PASSWORD`, `KEY_PASSWORD` and `ALIAS` (usually `key0`).
-5. Copy `keystore.jks` to your phone (or to Google Drive, so you can pick it from there).
+1. Avaa forkissasi **Settings** → **Secrets and variables** → **Actions** ja lisää secret nimeltä `ZIP_PASSWORD`. Valitse salasana, jossa on vain englannin aakkosten kirjaimia (ei ä, ö tai å) ja numeroita. Se suojaa tiedoston, jonka olet luomassa.
+2. Avaa forkisi **Actions**-välilehti, napauta **CI Keystore Export** ja sitten **Run workflow**. Lisätietoja: [Keystoren vieminen](#ci-keystore-export).
+3. Kun ajossa on vihreä valintamerkki, avaa Google Drivesi: tiedosto `keystore.zip` on kansiossa **AAPS** → **KeyStore**. Jos ajo epäonnistuu Google Drive -vaiheessa, forkisi pääsy Google Driveen on vanhentunut: katso [Google refresh token expired](#aaps-ci-google-token-expired).
+4. Lataa `keystore.zip` ja avaa se `ZIP_PASSWORD`-salasanallasi: tietokoneella tai puhelimessa tiedostonhallintasovelluksella, joka osaa avata salasanalla suojattuja ZIP-tiedostoja. Se sisältää:
+   - `keystore.jks`: keystoresi,
+   - `keyStoreInfo.txt`: `KEYSTORE_PASSWORD`, `KEY_PASSWORD` ja `ALIAS` (yleensä `key0`).
+5. Kopioi `keystore.jks` puhelimeesi (tai Google Driveen, jotta voit valita sen sieltä).
 
-In [step 2](#aaps-builder-step2) of the setup page:
+Asetussivun [vaiheessa 2](#aaps-builder-step2):
 
-1. Tap **I already have a keystore**.
-2. In **Keystore file**, choose `keystore.jks`.
-3. In **Keystore password**, type the `KEYSTORE_PASSWORD` from `keyStoreInfo.txt`.
-4. In **Key alias**, pick or type the `ALIAS` from `keyStoreInfo.txt`.
-5. If `KEY_PASSWORD` is different from `KEYSTORE_PASSWORD`, untick **Key password is the same as the keystore password** and type the `KEY_PASSWORD`.
+1. Napauta **I already have a keystore**.
+2. Valitse kohdassa **Keystore file** `keystore.jks`.
+3. Kirjoita kohtaan **Keystore password** `keyStoreInfo.txt`-tiedoston `KEYSTORE_PASSWORD`.
+4. Valitse tai kirjoita kohtaan **Key alias** `keyStoreInfo.txt`-tiedoston `ALIAS`.
+5. Jos `KEY_PASSWORD` on eri kuin `KEYSTORE_PASSWORD`, poista valinta kohdasta **Key password is the same as the keystore password** ja kirjoita `KEY_PASSWORD`.
 
-Keep `keystore.zip` and its `ZIP_PASSWORD` somewhere safe, off your phone: it is the backup of your key.
+Säilytä `keystore.zip` ja sen `ZIP_PASSWORD` turvallisessa paikassa puhelimesi ulkopuolella: se on avaimesi varmuuskopio.
 
-To also save the builds of AAPS Builder in Google Drive, do [step 6](#aaps-builder-google-drive): the setup page gets a new `GDRIVE_OAUTH2` for you. You can keep your fork until AAPS built with AAPS Builder is installed on your phone.
+Jos haluat tallentaa myös AAPS Builderin build-ajojen tulokset Google Driveen, tee [vaihe 6](#aaps-builder-google-drive): asetussivu hakee sinulle uuden `GDRIVE_OAUTH2`-arvon. Voit pitää forkisi, kunnes AAPS Builderilla rakennettu AAPS on asennettu puhelimeesi.
 
-## Open the setup page
+## Avaa asetussivu
 
-**→ [Open the AAPS Builder setup page](#aaps-builder-setup)**
+**→ [Avaa AAPS Builderin asetussivu](#aaps-builder-setup)**
 
-The setup page is part of this documentation, in your language. Keep this page open in another tab as well: the sections below explain each step of the setup page in more detail, with screenshots.
+Asetussivu on osa tätä dokumentaatiota, ja se on omalla kielelläsi. Pidä tämä sivu auki myös toisessa välilehdessä: alla olevat osiot selittävät asetussivun jokaisen vaiheen tarkemmin kuvakaappausten kanssa.
 
-The setup page opens each GitHub page in a new Chrome tab. To come back to the setup page, tap the tab button next to Chrome's address bar (the square with a number) and choose the AAPS Builder setup page.
+Asetussivu avaa jokaisen GitHub-sivun uuteen Chrome-välilehteen. Palataksesi asetussivulle napauta Chromen osoiterivin vieressä olevaa välilehtipainiketta (neliö, jossa on numero) ja valitse AAPS Builderin asetussivu.
 
-![Tab switcher](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
+![Välilehtien vaihto](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
-The setup page runs entirely in your browser: your key and passwords are never sent anywhere, except into the GitHub secret you paste them into yourself. Only your GitHub username is sent to GitHub, to check that it exists. It remembers your GitHub username and repository name, so you can come back to it at any time to reopen your secrets page or your builds.
+Asetussivu toimii kokonaan selaimessasi: avaintasi ja salasanojasi ei lähetetä mihinkään, paitsi siihen GitHub-secretiin, johon liität ne itse. Vain GitHub-käyttäjänimesi lähetetään GitHubiin, jotta voidaan tarkistaa, että se on olemassa. Se muistaa GitHub-käyttäjänimesi ja repositoriosi nimen, joten voit palata sille milloin tahansa avataksesi uudelleen secrets-sivusi tai build-ajosi.
 
-![The AAPS Builder setup page](../images/Building-the-App/CI/AapsBuilder30_Step1.png)
+![AAPS Builderin asetussivu](../images/Building-the-App/CI/AapsBuilder30_Step1.png)
 
 (aaps-builder-step1)=
 
-## Step 1 – Create your private build repository
+## Vaihe 1 – Luo yksityinen build-repositorio
 
-This step creates your own private copy of AAPS Builder in your GitHub account, with the build workflow already in it. Only you can see it and the apps it builds.
+Tämä vaihe luo GitHub-tilillesi oman yksityisen kopion AAPS Builderista, ja build-työnkulku on siinä valmiina. Vain sinä näet sen ja sen rakentamat sovellukset.
 
-1. Make sure you are logged in to github.com in this browser.
+1. Varmista, että olet kirjautunut github.com-sivustolle tällä selaimella.
 
-2. In **Your GitHub username**, type your GitHub username, not your e-mail. The page checks it with GitHub: **✓ GitHub user found** means it is right.
+2. Kirjoita kohtaan **Your GitHub username** GitHub-käyttäjänimesi, älä sähköpostiosoitettasi. Sivu tarkistaa sen GitHubista: **✓ GitHub user found** tarkoittaa, että se on oikein.
 
-3. In **Name of your repository**, keep the suggestion `my-aaps`. If you already created your repository with another name, type that exact name.
+3. Pidä kohdassa **Name of your repository** ehdotettu nimi `my-aaps`. Jos olet jo luonut repositoriosi toisella nimellä, kirjoita täsmälleen se nimi.
 
    ```{note}
-   **Already have an AAPS Builder repository** (made with an earlier version of the setup page)? Don't create a new one: type its exact name, skip **Create my private repository**, and update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). Your secrets stay as they are. If you want a new repository anyway, choose a name you don't have yet, for example `my-aaps-2`, and use the same keystore in step 2.
+   **Onko sinulla jo AAPS Builder -repositorio** (tehty asetussivun aiemmalla versiolla)? Älä luo uutta: kirjoita sen tarkka nimi, ohita **Create my private repository** ja päivitä sen työnkulku kerran kohdan [AAPS:n päivittäminen](#aaps-builder-updates) ohjeiden mukaan. Secretisi pysyvät ennallaan. Jos haluat silti uuden repositorion, valitse nimi, jota sinulla ei vielä ole, esimerkiksi `my-aaps-2`, ja käytä samaa keystorea vaiheessa 2.
 
-   Don't type the name of your fork of AndroidAPS: a fork is public, and it already builds with its own **AAPS CI** workflow.
+   Älä kirjoita AndroidAPS-forkisi nimeä: fork on julkinen, ja se rakentaa jo omalla **AAPS CI** -työnkulullaan.
    ```
 
-   ![Setup page step 1 filled in](../images/Building-the-App/CI/AapsBuilder31_Step1Filled.png)
+   ![Asetussivun vaihe 1 täytettynä](../images/Building-the-App/CI/AapsBuilder31_Step1Filled.png)
 
-4. Check the line **Your repository:** it shows `github.com/<your username>/my-aaps`. The setup page remembers the name from your last visit: check it every time before you use its buttons.
+4. Tarkista rivi **Your repository:** siinä näkyy `github.com/<your username>/my-aaps`. Asetussivu muistaa nimen edelliseltä käyntikerraltasi: tarkista se joka kerta ennen kuin käytät sen painikkeita.
 
-5. Tap **Create my private repository**.
+5. Napauta **Create my private repository**.
 
-   ![The repository line and the Create my private repository button](../images/Building-the-App/CI/AapsBuilder33_Step1Button.png)
+   ![Repositoriorivi ja Create my private repository -painike](../images/Building-the-App/CI/AapsBuilder33_Step1Button.png)
 
-6. GitHub opens **Create a new repository** in a new tab. Everything is already filled in: under **Start with a template**, the template `nightscout/aaps-builder` with **Include all branches** off, and under **General**, your account as **Owner** and the name you chose.
+6. GitHub avaa uudessa välilehdessä sivun **Create a new repository**. Kaikki on jo täytetty: kohdassa **Start with a template** on malli `nightscout/aaps-builder` ja **Include all branches** pois päältä, ja kohdassa **General** tilisi on **Owner** ja nimenä on valitsemasi nimi.
 
-   ![GitHub Create a new repository page](../images/Building-the-App/CI/AapsBuilder32_GitHubNewRepo.png)
+   ![GitHubin Create a new repository -sivu](../images/Building-the-App/CI/AapsBuilder32_GitHubNewRepo.png)
 
-   Don't change anything.
+   Älä muuta mitään.
 
-7. Scroll down: under **Configuration**, **Choose visibility** is already **Private**. Tap the green **Create repository** button.
+7. Vieritä alas: kohdassa **Configuration** asetus **Choose visibility** on jo **Private**. Napauta vihreää **Create repository** -painiketta.
 
-   ![Visibility Private and the Create repository button](../images/Building-the-App/CI/AapsBuilder34_GitHubCreate.png)
+   ![Visibility Private ja Create repository -painike](../images/Building-the-App/CI/AapsBuilder34_GitHubCreate.png)
 
-   GitHub shows your new repository: it contains a folder `.github` (with the build workflow) and a file `README.md`. **Go back to the setup page tab** for step 2: tap the tab button next to Chrome's address bar and choose the setup page.
+   GitHub näyttää uuden repositoriosi: siinä on kansio `.github` (jossa on build-työnkulku) ja tiedosto `README.md`. **Palaa asetussivun välilehdelle** vaihetta 2 varten: napauta Chromen osoiterivin vieressä olevaa välilehtipainiketta ja valitse asetussivu.
 
-   ![New repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
+   ![Uusi repositorio](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
-**Your new repository is empty**, with no files? It was not created from the template, and it cannot build. Delete it (**Settings** → bottom of the page → **Delete this repository**), then tap **Create my private repository** on the setup page again.
+**Onko uusi repositoriosi tyhjä** ilman tiedostoja? Sitä ei luotu mallista, eikä sillä voi rakentaa. Poista se (**Settings** → sivun alaosa → **Delete this repository**) ja napauta sitten asetussivulla uudelleen **Create my private repository**.
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+Ilmoittaako GitHub **my-aaps already exists in this account**? Sinulla on jo repositoriosi: sulje GitHub-välilehti ja jatka asetussivulla. Jos avaimesi on jo siinä, jatka [vaiheesta 4](#aaps-builder-step4). Katso [vianmääritys](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
 
-## Step 2 – Your signing key
+## Vaihe 2 – Allekirjoitusavaimesi
 
-The app must be signed with your own key. Choose one of the two tabs. Read the [new key or existing key warning](#aaps-builder-before-you-start) first.
+Sovellus on allekirjoitettava omalla avaimellasi. Valitse toinen kahdesta välilehdestä. Lue ensin [varoitus uudesta tai nykyisestä avaimesta](#aaps-builder-before-you-start).
 
-![Setup page step 2: the two key options](../images/Building-the-App/CI/AapsBuilder40_Step3.png)
+![Asetussivun vaihe 2: kaksi avainvaihtoehtoa](../images/Building-the-App/CI/AapsBuilder40_Step3.png)
 
 ### I already have a keystore
 
-1. Tap **I already have a keystore**.
-2. In **Keystore file**, choose your `.jks` file (or `.keystore`, `.p12`, `.pfx`). On a phone, copy the file to your phone or to Google Drive first.
-3. In **Keystore password**, type the keystore password.
-4. In **Key alias**, pick your alias from the list, or type it if there is no list. For keystores made with Android Studio it is usually `key0`.
-5. If your key password is different from the keystore password, untick **Key password is the same as the keystore password** and type the key password.
-6. Tap **Check and continue**.
+1. Napauta **I already have a keystore**.
+2. Valitse kohdassa **Keystore file** `.jks`-tiedostosi (tai `.keystore`, `.p12`, `.pfx`). Jos käytät puhelinta, kopioi tiedosto ensin puhelimeesi tai Google Driveen.
+3. Kirjoita kohtaan **Keystore password** keystoren salasana.
+4. Valitse kohdassa **Key alias** aliaksesi luettelosta tai kirjoita se, jos luetteloa ei ole. Android Studiolla tehdyissä keystoreissa se on yleensä `key0`.
+5. Jos avaimesi salasana on eri kuin keystoren salasana, poista valinta kohdasta **Key password is the same as the keystore password** ja kirjoita avaimen salasana.
+6. Napauta **Check and continue**.
 
-The page checks the password and the alias on your device. **Keystore OK! Continue with step 3.** means everything is right. If it says the password will be checked when you build, continue anyway: the build tells you if something is wrong.
+Sivu tarkistaa salasanan ja aliaksen laitteellasi. **Keystore OK! Continue with step 3.** tarkoittaa, että kaikki on kunnossa. Jos sivu ilmoittaa, että salasana tarkistetaan build-ajon yhteydessä, jatka silti: build-ajo kertoo, jos jokin on vialla.
 
 ### Create a new key
 
-1. Tap **Create a new key**.
+1. Napauta **Create a new key**.
 
-2. Choose a password and type it twice. Rules: at least 8 characters, only the letters a–z and A–Z, the digits 0–9 and symbols such as `! ? #`. No spaces, no accented letters, and not the `|` character.
+2. Valitse salasana ja kirjoita se kahdesti. Säännöt: vähintään 8 merkkiä, vain kirjaimet a–z ja A–Z, numerot 0–9 ja symbolit, kuten `! ? #`. Ei välilyöntejä, ei aksentillisia kirjaimia (myöskään ä, ö tai å) eikä merkkiä `|`.
 
-3. Tap **Create key**. It takes a few seconds before **Key created** appears.
+3. Napauta **Create key**. Kestää muutaman sekunnin, ennen kuin **Key created** tulee näkyviin.
 
-   ![New key form with the password typed twice](../images/Building-the-App/CI/AapsBuilder41_NewKey.png)
+   ![Uuden avaimen lomake, salasana kirjoitettuna kahdesti](../images/Building-the-App/CI/AapsBuilder41_NewKey.png)
 
-4. Tap **Download backup (aaps-keystore.jks)**. Jos Chrome kysyy **Download file again?** (ladataanko tiedosto uudelleen?), puhelimessasi on jo vanhempi samanniminen varmuuskopio: napauta **Download again** (lataa uudelleen). Chrome then saves the new key as `aaps-keystore (1).jks`: that is the file that goes with this key, keep it and don't mix it up with the older one.
+4. Napauta **Download backup (aaps-keystore.jks)**. Jos Chrome kysyy **Download file again?** (ladataanko tiedosto uudelleen?), puhelimessasi on jo vanhempi samanniminen varmuuskopio: napauta **Download again** (lataa uudelleen). Chrome tallentaa silloin uuden avaimen nimellä `aaps-keystore (1).jks`: se on tähän avaimeen kuuluva tiedosto. Säilytä se äläkä sekoita sitä vanhempaan.
 
-   Keep these three together, somewhere safe off your phone (for example your own cloud storage):
+   Säilytä nämä kolme yhdessä turvallisessa paikassa puhelimesi ulkopuolella (esimerkiksi omassa pilvitallennuksessasi):
 
-   - the file `aaps-keystore.jks`,
-   - your password,
-   - the alias of the key: **`key0`**.
+   - tiedosto `aaps-keystore.jks`,
+   - salasanasi,
+   - avaimen alias: **`key0`**.
 
-   You need all three if you ever build AAPS another way, for example with Android Studio. Keys created with an earlier version of the setup page have the alias `aaps`.
+   Tarvitset kaikki kolme, jos joskus rakennat AAPS:n muulla tavalla, esimerkiksi Android Studiolla. Aiemmalla asetussivun versiolla luoduilla avaimilla on alias `aaps`.
 
-   ![Key created and the backup box](../images/Building-the-App/CI/AapsBuilder42_KeyCreated.png)
+   ![Avain luotu ja varmuuskopioruutu](../images/Building-the-App/CI/AapsBuilder42_KeyCreated.png)
 
 (aaps-builder-step3)=
 
-## Step 3 – Give the key to your repository
+## Vaihe 3 – Anna avain repositoriollesi
 
-Step 3 unlocks when step 2 is done. Your key, its passwords and its alias are packed into one value, the `KEYSTORE_SET` secret.
+Vaihe 3 avautuu, kun vaihe 2 on tehty. Avaimesi, sen salasanat ja sen alias pakataan yhdeksi arvoksi, `KEYSTORE_SET`-secretiksi.
 
-1. Tap **Open the secrets page**.
+1. Napauta **Open the secrets page**.
 
-![Setup page step 3](../images/Building-the-App/CI/AapsBuilder43_Step4.png)
+![Asetussivun vaihe 3](../images/Building-the-App/CI/AapsBuilder43_Step4.png)
 
-2. GitHub opens the **New secret** page of your repository. On a phone, it is below the settings menu: scroll down.
+2. GitHub avaa repositoriosi **New secret** -sivun. Puhelimessa se on asetusvalikon alapuolella: vieritä alas.
 
-![GitHub New secret form](../images/Building-the-App/CI/AapsBuilder11_NewSecret.png)
+![GitHubin New secret -lomake](../images/Building-the-App/CI/AapsBuilder11_NewSecret.png)
 
-3. Switch to the setup page tab and tap **Copy name**. Switch back to the GitHub tab and paste it into the small **Name** field. The name is `KEYSTORE_SET`.
+3. Vaihda asetussivun välilehdelle ja napauta **Copy name**. Vaihda takaisin GitHub-välilehdelle ja liitä se pieneen **Name**-kenttään. Nimi on `KEYSTORE_SET`.
 
-4. Switch to the setup page tab and tap **Copy secret**. Switch back to the GitHub tab and paste it into the big **Secret** box (long press on a phone). The secret is a very long code, thousands of characters: the setup page shows its first characters next to the button. Don't paste the word `KEYSTORE_SET` there.
+4. Vaihda asetussivun välilehdelle ja napauta **Copy secret**. Vaihda takaisin GitHub-välilehdelle ja liitä se isoon **Secret**-ruutuun (puhelimessa paina pitkään). Secret on hyvin pitkä koodi, tuhansia merkkejä: asetussivu näyttää sen ensimmäiset merkit painikkeen vieressä. Älä liitä sinne sanaa `KEYSTORE_SET`.
 
-5. Tap **Add secret**. `KEYSTORE_SET` now shows under **Repository secrets**.
+5. Napauta **Add secret**. `KEYSTORE_SET` näkyy nyt kohdassa **Repository secrets**.
 
-![Repository secrets list with KEYSTORE_SET](../images/Building-the-App/CI/AapsBuilder13_SecretList.png)
+![Repository secrets -luettelo, jossa näkyy KEYSTORE_SET](../images/Building-the-App/CI/AapsBuilder13_SecretList.png)
 
-You only need to do this once.
+Tämä tarvitsee tehdä vain kerran.
 
 ```{tip}
-GitHub shows **Page not found** (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise the username or repository name in step 1 doesn't match your repository. Check the name on github.com, correct it in step 1, and tap the button again.
+Näyttääkö GitHub **Page not found** (404)? Tarkista ensin, että olet kirjautunut github.com-sivustolle tällä selaimella: GitHub näyttää yksityisille repositorioille 404, kun et ole kirjautunut. Muuten vaiheen 1 käyttäjänimi tai repositorion nimi ei vastaa repositoriotasi. Tarkista nimi github.com-sivustolla, korjaa se vaiheessa 1 ja napauta painiketta uudelleen.
 ```
 
 (aaps-builder-step4)=
 
-## Step 4 – Build the app
+## Vaihe 4 – Rakenna sovellus
 
-1. On the setup page, tap **Open the build page**. GitHub opens the **Build AAPS** page of your repository.
+1. Napauta asetussivulla **Open the build page**. GitHub avaa repositoriosi **Build AAPS** -sivun.
 
-   ![GitHub Build AAPS page with the Run workflow button](../images/Building-the-App/CI/AapsBuilder15_BuildPage.png)
+   ![GitHubin Build AAPS -sivu ja Run workflow -painike](../images/Building-the-App/CI/AapsBuilder15_BuildPage.png)
 
-   If the **GitHub app** opens instead: tap **RUN WORKFLOW**, check the version and the variant, and tap **RUN WORKFLOW** again. The app may still show **Nothing to see here**: pull the list down to refresh it and see your build. Then continue with step 4 below.
+   Jos sen sijaan avautuu **GitHub-sovellus**: napauta **RUN WORKFLOW**, tarkista versio ja variantti ja napauta uudelleen **RUN WORKFLOW**. Sovellus saattaa silti näyttää **Nothing to see here**: päivitä luettelo vetämällä sitä alas, niin näet build-ajosi. Jatka sitten alla olevasta vaiheesta 4.
 
-2. If GitHub asks, tap the green button to enable workflows.
+2. Jos GitHub pyytää, ota työnkulut käyttöön napauttamalla vihreää painiketta.
 
-   The list of workflows shows two entries: use **Build AAPS**. Ignore **AAPS Builder**: it holds the build steps and has no **Run workflow** button.
+   Työnkulkuluettelossa on kaksi kohtaa: käytä kohtaa **Build AAPS**. Ohita **AAPS Builder**: se sisältää build-vaiheet, eikä siinä ole **Run workflow** -painiketta.
 
-3. Tap **Run workflow**. A small form opens:
-   - **Version**: keep `latest` to build the newest AAPS release, or type a release number such as `4.0.0`.
-   - **Variant**: keep `fullRelease` for normal use with a pump. The other variants are explained in [build variants](#browserbuild-variant). `aapsclient3Release` builds **AAPSClient3**, available from **AAPS** version 4.0 (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)).
-   - Tap the green **Run workflow** button.
+3. Napauta **Run workflow**. Pieni lomake avautuu:
+   - **Version**: pidä `latest`, jos haluat rakentaa uusimman AAPS-julkaisun, tai kirjoita julkaisun versionumero, kuten `4.0.0`.
+   - **Variant**: pidä `fullRelease` tavallista käyttöä varten pumpun kanssa. Muut variantit selitetään kohdassa [build-variantit](#browserbuild-variant). `aapsclient3Release` rakentaa **AAPSClient3**-sovelluksen, joka on saatavilla **AAPS**-versiosta 4.0 alkaen (katso [Tietoa AAPSClient-, AAPSClient2- ja AAPSClient3-sovelluksista](#remotecontrol-aapsclient-versions)).
+   - Napauta vihreää **Run workflow** -painiketta.
 
-   ![Run workflow form with latest and fullRelease](../images/Building-the-App/CI/AapsBuilder16_RunWorkflow.png)
+   ![Run workflow -lomake, jossa latest ja fullRelease](../images/Building-the-App/CI/AapsBuilder16_RunWorkflow.png)
 
-4. The build starts and shows **In progress**, with two parts: **AAPS / Check**, then **AAPS / Build AAPS**.
+4. Build-ajo alkaa ja näyttää tilan **In progress**. Siinä on kaksi osaa: ensin **AAPS / Check**, sitten **AAPS / Build AAPS**.
 
-   ![Build in progress](../images/Building-the-App/CI/AapsBuilder45_BuildRunning.png)
+   ![Build-ajo käynnissä](../images/Building-the-App/CI/AapsBuilder45_BuildRunning.png)
 
-5. Wait 15 to 30 minutes. A green check means the build is done. A red cross means it failed: open the build to read the message, then see [troubleshooting](#aaps-builder-troubleshooting).
+5. Odota 15–30 minuuttia. Vihreä valintamerkki tarkoittaa, että build-ajo on valmis. Punainen risti tarkoittaa, että se epäonnistui: avaa build-ajo ja lue viesti, katso sitten [vianmääritys](#aaps-builder-troubleshooting).
 
-   ![Finished build with a green check](../images/Building-the-App/CI/AapsBuilder22_BuildDone.png)
+   ![Valmis build-ajo vihreällä valintamerkillä](../images/Building-the-App/CI/AapsBuilder22_BuildDone.png)
 
    ```{tip}
-   **E-mail when a build is done:** GitHub only e-mails you when a build fails. To also get an e-mail when it succeeds: on github.com, open your profile picture → **Settings** → **Notifications** → **System** → **Actions**, and untick **Only notify for failed workflows**.
+   **Sähköposti, kun build-ajo on valmis:** GitHub lähettää sinulle sähköpostia vain, kun build-ajo epäonnistuu. Saadaksesi sähköpostin myös onnistumisesta: avaa github.com-sivustolla profiilikuvasi → **Settings** → **Notifications** → **System** → **Actions** ja poista valinta kohdasta **Only notify for failed workflows**.
    ```
 
-If there is no **Build AAPS** or **Run workflow** button:
+Jos **Build AAPS**- tai **Run workflow** -painiketta ei ole:
 
-- Open your repository and check that it has a folder `.github` with the file `workflows/build.yml`. If the repository is empty, it was not created from the template: delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-step1) again with the button.
-- The file is there, but GitHub shows **This workflow does not exist**: see [troubleshooting](#aaps-builder-ts-workflow-not-found).
-- Open the **Actions** tab. If it says workflows are disabled, tap the green button to enable them, then tap **Build AAPS** in the list.
+- Avaa repositoriosi ja tarkista, että siinä on kansio `.github`, jossa on tiedosto `workflows/build.yml`. Jos repositorio on tyhjä, sitä ei luotu mallista: poista se (**Settings** → sivun alaosa → **Delete this repository**) ja tee [vaihe 1](#aaps-builder-step1) uudelleen painikkeella.
+- Tiedosto on olemassa, mutta GitHub näyttää **This workflow does not exist**: katso [vianmääritys](#aaps-builder-ts-workflow-not-found).
+- Avaa **Actions**-välilehti. Jos siinä lukee, että työnkulut on poistettu käytöstä, ota ne käyttöön napauttamalla vihreää painiketta ja napauta sitten luettelosta **Build AAPS**.
 
 (aaps-builder-step5)=
 
-## Step 5 – Install the app on your phone
+## Vaihe 5 – Asenna sovellus puhelimeesi
 
 ```{warning}
-**Before every update**, [export your settings](#ExportImportSettings-Automating-Settings-Export) in AAPS and copy the file **off the phone** (Google Drive, Dropbox…). Keep several older exports and the APK files there too, so you can always go back.
+**Ennen jokaista päivitystä** [vie asetuksesi](#ExportImportSettings-Automating-Settings-Export) AAPS:ssä ja kopioi tiedosto **pois puhelimesta** (Google Drive, Dropbox…). Säilytä siellä myös useita vanhempia vientitiedostoja ja APK-tiedostoja, jotta voit aina palata takaisin.
 ```
 
-1. On your phone, open the setup page in **Chrome**. Log in to github.com if asked.
-2. Tap **Open my builds**, then the newest build with a green check.
+1. Avaa asetussivu puhelimellasi **Chromessa**. Kirjaudu github.com-sivustolle, jos sitä pyydetään.
+2. Napauta **Open my builds** ja sitten uusinta build-ajoa, jossa on vihreä valintamerkki.
 
    ```{admonition} The GitHub app opened instead of Chrome?
    :class: note
 
-   The GitHub app cannot download builds. In the app, open the newest build, then tap **Artifacts ↗**, or tap the share icon at the top and choose **Chrome** (or **Copy link**, then paste the link in Chrome's address bar). The build opens in Chrome: continue with the next step there.
+   GitHub-sovelluksella ei voi ladata build-ajojen tuloksia. Avaa sovelluksessa uusin build-ajo ja napauta sitten **Artifacts ↗**, tai napauta ylhäällä jakokuvaketta ja valitse **Chrome** (tai **Copy link**, ja liitä linkki Chromen osoiteriville). Build-ajo avautuu Chromessa: jatka siellä seuraavasta vaiheesta.
 
    Jos et halua GitHub-linkkien avautuvan sovelluksessa: Androidin **Asetukset** → **Sovellukset** → **GitHub** → **Avaa oletuksena** → poista käytöstä **Avaa tuetut linkit**.
    ```
 
-   ![Finished build: status Success and 2 artifacts](../images/Building-the-App/CI/AapsBuilder50_RunSummary.png)
+   ![Valmis build-ajo: tila Success ja 2 artifactia](../images/Building-the-App/CI/AapsBuilder50_RunSummary.png)
 
-3. Scroll down to the build summary and tap the **Download AAPS** link.
+3. Vieritä alas build-ajon yhteenvetoon ja napauta linkkiä **Download AAPS**.
 
-   ![Build summary with the Download AAPS link](../images/Building-the-App/CI/AapsBuilder51_DownloadLink.png)
+   ![Build-ajon yhteenveto ja Download AAPS -linkki](../images/Building-the-App/CI/AapsBuilder51_DownloadLink.png)
 
    ```{tip}
-   Scroll with your finger on the text, not on the diagram of the build steps: the diagram moves instead of the page.
+   Vieritä sormella tekstin kohdalla, älä build-vaiheiden kaavion kohdalla: muuten kaavio liikkuu sivun sijaan.
    ```
 
-   You can also scroll further down to **Artifacts** and tap the download icon next to `aaps-….apk`.
+   Voit myös vierittää alemmas kohtaan **Artifacts** ja napauttaa latauskuvaketta tiedoston `aaps-….apk` vieressä.
 
-   ![Artifacts with the phone and watch apps](../images/Building-the-App/CI/AapsBuilder52_Artifacts.png)
+   ![Artifacts, joissa puhelin- ja kellosovellus](../images/Building-the-App/CI/AapsBuilder52_Artifacts.png)
 
-4. When the download is done, open Chrome's menu **⋮** → **Downloads**, tap `aaps-….apk` and choose **Install**. If asked, allow installing apps from this source.
+4. Kun lataus on valmis, avaa Chromen valikko **⋮** → **Downloads** (Lataukset), napauta `aaps-….apk` ja valitse **Install** (Asenna). Jos sitä kysytään, salli sovellusten asentaminen tästä lähteestä.
 
-   ![Chrome Downloads with the AAPS APK](../images/Building-the-App/CI/AapsBuilder29_Downloads.png)
+   ![Chromen Downloads, jossa AAPS:n APK](../images/Building-the-App/CI/AapsBuilder29_Downloads.png)
 
-`aaps-wear-….apk` is the smartwatch app. Skip it if you don't use one.
+`aaps-wear-….apk` on älykellosovellus. Ohita se, jos et käytä älykelloa.
 
-The app is kept on the build page for **14 days**. It is not shown under **Code** in your repository. Copy it somewhere safe, off your phone, together with your settings exports.
+Sovellus säilyy build-sivulla **14 päivää**. Se ei näy repositoriosi kohdassa **Code**. Kopioi se turvalliseen paikkaan puhelimesi ulkopuolelle yhdessä asetusten vientitiedostojen kanssa.
 
-For more ways to install the app, see [Transferring and Installing AAPS](TransferringAndInstallingAaps.md).
+Lisää tapoja asentaa sovellus: katso [AAPS:n siirtäminen ja asentaminen](TransferringAndInstallingAaps.md).
 
 ```{note}
-From September 2026, Google's [Android developer verification](#android-developer-verification) may block installing the APK by tapping the file, depending on your country. Free workarounds are explained on that page.
+Syyskuusta 2026 alkaen Googlen [Android-kehittäjien vahvistus](#android-developer-verification) voi maastasi riippuen estää APK:n asentamisen tiedostoa napauttamalla. Maksuttomat kiertotavat selitetään sillä sivulla.
 ```
 
 (aaps-builder-google-drive)=
 
-## Step 6 (optional) – Also save the app in Google Drive
+## Vaihe 6 (valinnainen) – Tallenna sovellus myös Google Driveen
 
-You can also have each build saved to your Google Drive, in the folder `AAPS/<version>`. This is optional: the app is always available on the build page.
+Voit myös tallentaa jokaisen build-ajon tuloksen Google Driveesi kansioon `AAPS/<version>`. Tämä on valinnaista: sovellus on aina saatavilla build-sivulla.
 
-It needs one more secret, `GDRIVE_OAUTH2`. Step 6 of the setup page gets it from Google for you, on a phone or a computer. **AAPS** can then only see and change the files it creates in your Google Drive, nothing else.
+Siihen tarvitaan yksi secret lisää, `GDRIVE_OAUTH2`. Asetussivun vaihe 6 hakee sen sinulle Googlelta, puhelimella tai tietokoneella. **AAPS** voi silloin nähdä ja muuttaa vain Google Driveesi itse luomiaan tiedostoja, ei mitään muuta.
 
-1. On the setup page, tap **Connect Google Drive**. Google opens in a new tab.
+1. Napauta asetussivulla **Connect Google Drive**. Google avautuu uuteen välilehteen.
 
-2. Choose your Google account and allow access. If Google says the app is not verified, tap **Advanced**, then **Go to …**.
+2. Valitse Google-tilisi ja salli pääsy. Jos Google ilmoittaa, ettei sovellusta ole vahvistettu, napauta **Advanced** ja sitten **Go to …**.
 
    ![Choose an account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
    ![Continue](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. The new tab then shows an error such as **This site can't be reached** or **127.0.0.1 refused to connect**. **This is expected:** Google's answer is in the address of that tab. Tap the address bar, then the copy icon next to the address (on a computer: select the whole address and copy it). It starts with `http://127.0.0.1:47913/`.
+3. Uusi välilehti näyttää sitten virheen, kuten **This site can't be reached** tai **127.0.0.1 refused to connect** (tai vastaava viesti selaimesi kielellä). **Tämä on odotettua:** Googlen vastaus on kyseisen välilehden osoitteessa. Napauta osoiteriviä ja sitten osoitteen vieressä olevaa kopiointikuvaketta (tietokoneella: valitse koko osoite ja kopioi se). Se alkaa `http://127.0.0.1:47913/`.
 
    ![This site can't be reached](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
-   ![Copy icon](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
+   ![Kopiointikuvake](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
-4. Go back to the setup page tab within a few minutes: Google's answer is only valid for a short time, and only once. Paste the address into **Paste the copied address here** and tap **Get GDRIVE_OAUTH2**. The page shows **GDRIVE_OAUTH2 is ready**.
+4. Palaa asetussivun välilehdelle muutaman minuutin kuluessa: Googlen vastaus on voimassa vain lyhyen aikaa ja vain kerran. Liitä osoite kenttään **Paste the copied address here** ja napauta **Get GDRIVE_OAUTH2**. Sivulla näkyy **GDRIVE_OAUTH2 is ready**.
 
-   ![Address pasted](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
+   ![Osoite liitetty](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
    ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
-5. Tap **Open the secrets page**. Tap **Copy name**, then paste it into the small **Name** field (the name is `GDRIVE_OAUTH2`). Tap **Copy secret**, paste it into the big **Secret** box and tap **Add secret**.
+5. Napauta **Open the secrets page**. Napauta **Copy name** ja liitä se pieneen **Name**-kenttään (nimi on `GDRIVE_OAUTH2`). Napauta **Copy secret**, liitä se isoon **Secret**-ruutuun ja napauta **Add secret**.
 
-   ![Add the secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
+   ![Lisää secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
-From the next build, the APKs are also saved in Google Drive.
+Seuraavasta build-ajosta alkaen APK-tiedostot tallennetaan myös Google Driveen.
 
-Already have a `GDRIVE_OAUTH2` value from the preparation file of the other browser build methods? It works too: add it as the `GDRIVE_OAUTH2` secret.
+Onko sinulla jo `GDRIVE_OAUTH2`-arvo muiden selainrakennustapojen valmistelutiedostosta? Sekin toimii: lisää se `GDRIVE_OAUTH2`-secretiksi.
 
-Google stops the access if you don't build for 6 months, or if you change your Google password. The build then tells you so: redo these steps. See [Google refresh token expired](#aaps-ci-google-token-expired).
+Google lopettaa pääsyn, jos et rakenna 6 kuukauteen tai jos vaihdat Google-salasanasi. Build-ajo kertoo silloin siitä: tee nämä vaiheet uudelleen. Katso [Google refresh token expired](#aaps-ci-google-token-expired).
 
 (aaps-builder-updates)=
 
-## Updating AAPS
+## AAPS:n päivittäminen
 
-Your repository never builds anything by itself: you decide when to build, which version and which variant. When a new AAPS version is released:
+Repositoriosi ei koskaan rakenna mitään itsestään: sinä päätät, milloin rakennetaan, mikä versio ja mikä variantti. Kun uusi AAPS-versio julkaistaan:
 
-1. [Back up your settings](#aaps-builder-step5) as explained in step 5.
-2. Build the new version as in [step 4](#aaps-builder-step4). Keep `latest`, or type the release number.
-3. Download and install it as in [step 5](#aaps-builder-step5).
+1. [Varmuuskopioi asetuksesi](#aaps-builder-step5) vaiheen 5 ohjeiden mukaan.
+2. Rakenna uusi versio kuten [vaiheessa 4](#aaps-builder-step4). Pidä `latest` tai kirjoita julkaisun versionumero.
+3. Lataa ja asenna se kuten [vaiheessa 5](#aaps-builder-step5).
 
-**Updates of the build steps** reach you by themselves: at every build, your repository runs the build steps released by the AAPS developers in nightscout/aaps-builder. Nothing changes in your repository, and there is no automatic build.
+**Build-vaiheiden päivitykset** tulevat sinulle itsestään: jokaisessa build-ajossa repositoriosi suorittaa AAPS-kehittäjien nightscout/aaps-builder-repositoriossa julkaisemat build-vaiheet. Repositoriossasi ei muutu mitään, eikä automaattista build-ajoa ole.
 
-**Updates of your workflow file** are rare: only when the **Run workflow** form changes, for example for a new build variant, or once if your repository was made with an earlier version of the setup page (an empty repository with a short workflow file) or from the old template. The [Docs updates & changes](../Maintenance/DocumentationUpdate.md) page says so. Your `KEYSTORE_SET` secret stays as it is. On the setup page, open **Updating your copy** at the end of step 1:
+**Työnkulkutiedostosi päivitykset** ovat harvinaisia: vain silloin, kun **Run workflow** -lomake muuttuu, esimerkiksi uuden build-variantin vuoksi, tai kerran, jos repositoriosi on tehty asetussivun aiemmalla versiolla (tyhjä repositorio, jossa on lyhyt työnkulkutiedosto) tai vanhasta mallista. Sivu [Dokumentaation päivitykset ja muutokset](../Maintenance/DocumentationUpdate.md) kertoo siitä. `KEYSTORE_SET`-secretisi pysyy ennallaan. Avaa asetussivulla vaiheen 1 lopussa oleva **Updating your copy**:
 
-1. Tap **Open the newest workflow**. On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the **plain-text version** instead, press and hold the text, then **Select all** and **Copy**.
-2. Tap **Open my workflow file**, then the **⋯** menu at the top right of the file and **Edit file… In place** (on a computer, click the pencil).
-3. Replace the whole text with the copied workflow (long press on a phone: **Select all**, then **Paste**).
-4. Tap **Commit changes…**, then **Commit changes**.
+1. Napauta **Open the newest workflow**. Napsauta tietokoneella tiedoston oikeassa yläkulmassa olevaa **kopiointikuvaketta** ("Copy raw file"). Avaa puhelimella sen sijaan **pelkkä teksti -versio**, paina tekstiä pitkään ja valitse sitten **Select all** ja **Copy**.
+2. Napauta **Open my workflow file**, sitten tiedoston oikean yläkulman **⋯**-valikkoa ja **Edit file… In place** (tietokoneella napsauta kynää).
+3. Korvaa koko teksti kopioidulla työnkululla (puhelimessa paina pitkään: **Select all** ja sitten **Paste**).
+4. Napauta **Commit changes…** ja sitten **Commit changes**.
 
-The first line of the file shows its version.
+Tiedoston ensimmäinen rivi näyttää sen version.
 
-## Troubleshooting
+## Vianmääritys
 
-Something went wrong? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+Menikö jokin pieleen? Katso [AAPS Builderin vianmääritys](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:
 
-AAPS Builder setup page <BrowserBuildAapsBuilderSetup.md>
+AAPS Builderin asetussivu <BrowserBuildAapsBuilderSetup.md>
 ```

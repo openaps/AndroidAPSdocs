@@ -89,7 +89,7 @@
 - **"The secret is too short"**, **"The secret is not a valid code"** או **"The secret does not contain a keystore"**: הודבק ב-secret טקסט שגוי, לרוב המילה `KEYSTORE_SET` עצמה, או רק חלק מהקוד. במאגר שלכם, יש לפתוח **Settings** ← **Secrets and variables** ← **Actions**, לערוך את `KEYSTORE_SET` ולהדביק שוב את הקוד הארוך מ-**Copy secret** (אם סגרתם את דף ההגדרה, קודם יש לבצע שוב את שלב 2 שלו).
 - **"Keystore, password or alias is wrong"**: יש לבדוק את הסיסמה ואת ה-alias של ה-keystore, ואז לבצע שוב את שלבים 2 ו-3 של דף ההגדרה.
 - **"Google Drive access has expired or was revoked"**: יש לבצע שוב את [שלב 6](#aaps-builder-google-drive) ולעדכן את ה-secret `GDRIVE_OAUTH2`.
-- **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
+- **"Process completed with exit code 1" ושורה אדומה שיש בה רק קישור ל-`services.gradle.org`**, אחרי פחות מדקה: הבנייה לא הצליחה להוריד את Gradle, כלי שהיא צריכה כדי לבנות את האפליקציה. אתר Gradle לא הגיב. המאגר וההגדרות שלכם תקינים. יש לחכות חצי שעה, ואז [להריץ שוב את הבנייה](#aaps-ci-rerun).
 - **שגיאה אחרת**: יש [לקרוא את יומן הבנייה](#aaps-ci-read-the-logs), ואז [להריץ שוב את הבנייה](#aaps-ci-rerun). אם היא נכשלת שוב באותה דרך, יש לבקש עזרה ולציין את שם השלב שנכשל ואת שורות השגיאה. אף פעם אין לשתף את התוכן של ה-secrets שלכם.
 
 ### שלב 5: האפליקציה

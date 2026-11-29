@@ -1,10 +1,10 @@
-# Temp-Targets
+# Target Temporanei
 
-## What are Temp-Targets and where can I set and configure them?
+## Cosa sono i Target Temporanei e dove posso impostarli e configurarli?
 
-A **Temp-Target** (or short **TT**) is an **AAPS** feature that allows the user to alter their [**BG** target range](#profile-glucose-targets) for planned activities. This is achieved by **AAPS** manipulating the user’s insulin usage.
+Un **Target Temporaneo** (o **TT**, in breve) è una funzione di **AAPS** che permette di cambiare l'[intervallo target di **glicemia**](#profile-glucose-targets) per attività programmate. Questo avviene perché **AAPS** regola l'insulina usata dall'utente.
 
-A glucose target, particularly if it is only short-term (less than 4 hours in duration), does not need to be the *actual value* you expect or want your glucose level to get to, rather, it is a good way to tell **AAPS** to be more or less aggressive, while still keeping your glucose levels in range.
+Un target di glicemia, soprattutto se è di breve durata (meno di 4 ore), non deve per forza essere il *valore reale* che ti aspetti o vuoi raggiungere: è un buon modo per dire ad **AAPS** di essere più o meno aggressivo, mantenendo comunque la glicemia nell'intervallo.
 
 I target temporanei possono essere definiti entro questi limiti:
 
@@ -13,130 +13,130 @@ I target temporanei possono essere definiti entro questi limiti:
 | Minimo  | 4 mmol/L o 72 mg/dL   |
 | Massimo | 10 mmol/L o 180 mg/dL |
 
-**AAPS** provides three built-in **Temp-Target** presets suitable for exercise (**Activity**), meals (**Eating Soon**) and predicted hypoglycemia (**Hypo**). They live on the **Temp Target** screen (**Manage** → **Temp Target**), which you can also open by simply tapping the **target chip** on the main screen.
+**AAPS** offre tre preset di **Target Temporaneo** integrati, adatti all'attività fisica (**Attività**), ai pasti (**Pasto a breve**) e a una ipoglicemia prevista (**Ipoglicemia**). Si trovano nella schermata **Target Temporaneo** (**Gestisci** → **Target Temporaneo**), che puoi aprire anche toccando il **chip del target** nella schermata principale.
 
-Users should have realistic expectations on the results that can be achieved when selecting a **Temp-Target** in **AAPS**. The success of attaining a desired **BG** target will vary depending on a multiple factors ranging from: the reliability of the user’s **AAPS** settings, overall **BG** control, **IOB**, insulin sensitivity, insulin resistance, level of exertion undertaken during the exercise and so forth.
+Dovresti avere aspettative realistiche sui risultati che si possono ottenere scegliendo un **Target Temporaneo** in **AAPS**. Raggiungere la **glicemia** desiderata dipende da molti fattori: l'affidabilità delle impostazioni di **AAPS**, il controllo generale della **glicemia**, l'**IOB**, la sensibilità all'insulina, la resistenza all'insulina, l'intensità dello sforzo durante l'attività fisica e così via.
 
-A **Temp-Target** can take approximately 30 minutes or longer in order to attain a desired **BG** target. It is impossible for **AAPS** to achieve a **BG** target with immediate effect and users should be mindful of this when selecting a **Temp-Target**.
+Un **Target Temporaneo** può richiedere circa 30 minuti o più per raggiungere la **glicemia** desiderata. **AAPS** non può raggiungere un target di **glicemia** con effetto immediato: tienine conto quando scegli un **Target Temporaneo**.
 
-Le sezioni sotto riassumono le caratteristiche del **target temporaneo Attività fisica**, del **target temporaneo Pasto a breve** e del **target temporaneo Ipoglicemia**. The values shown are the shipped defaults — you can [adjust each preset](#TempTargets-change-preset-defaults) to your own needs.
+Le sezioni sotto riassumono le caratteristiche del **target temporaneo Attività fisica**, del **target temporaneo Pasto a breve** e del **target temporaneo Ipoglicemia**. I valori mostrati sono quelli predefiniti all'installazione: puoi [modificare ogni preset](#TempTargets-change-preset-defaults) secondo le tue esigenze.
 
 ### TT - Attività fisica
 
 ![TT Attività fisica](../images/v4/TempTarget/TempTarget2.png)
 
-**BG Target (default preset, adjustable)**
+**Target di glicemia (preset predefinito, modificabile)**
 
 AAPS cercherà di raggiungere 140 mg/dL o 7,8 mmol/L per 1 h 30 min
 
-**Other considerations users may wish to factor in when selecting**:
+**Altre cose da considerare quando scegli**:
 
-Depending on **BG** level, **AAPS** will "decrease" insulin usage in order to reach **BG** target. If **BG** target is not within range (i.e. above the users **Profile's** selected **BG** target), then **AAPS** may keep the basal on.
+A seconda del livello di **glicemia**, **AAPS** "ridurrà" l'insulina per raggiungere il target di **glicemia**. Se la **glicemia** non è nell'intervallo (cioè è sopra il target di **glicemia** scelto nel tuo **Profilo**), **AAPS** può lasciare attiva la basale.
 
 In modalità loop chiuso, gli **SMB**:
 
-- *may be* deactivated (discussed further below); and/or
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- *possono essere* disattivati (ne parliamo più sotto); e/o
+- la basale può essere attivata se **AAPS** ha un **IOB** negativo, oppure < 0.
 
-Users may also wish to consider:
+Potresti anche valutare di:
 
-- *selecting* this **TT** 1-2 hours before the planned exercise to ensure reduced IOB (the correct timing for this TT will vary person to person); and
-- *selecting* a temporary Profile (decrease) for the duration of the planned activity to ensure reduced **IOB**;
-- *ensuring* **TT** is timed to be *deactivated* shortly before the exercise, because **IOB** is already reduced and some users experience a rapid rise in **BG** post exercise.
+- *selezionare* questo **TT** 1-2 ore prima dell'esercizio programmato, per avere meno IOB (il momento giusto per questo TT varia da persona a persona); e
+- *selezionare* un Profilo temporaneo (ridotto) per la durata dell'attività programmata, per avere meno **IOB**;
+- *assicurarti* che il **TT** sia *disattivato* poco prima dell'esercizio, perché l'**IOB** è già ridotto e alcuni utenti hanno una salita rapida della **glicemia** dopo l'esercizio.
 
 ### TT - Pasto a breve
 
 ![TT Pasto a breve](../images/v4/TempTarget/TempTarget1.png)
 
-**BG Target (default preset, adjustable)**
+**Target di glicemia (preset predefinito, modificabile)**
 
 AAPS cercherà di raggiungere 90 mg/dL o 5,0 mmol/L per 45 minuti
 
-**Other considerations users may wish to factor in when selecting**:
+**Altre cose da considerare quando scegli**:
 
 In modalità loop chiuso, gli **SMB**:
 
 - resteranno attivi; e/o
-- basal may be also activated depending on the user's **Profile's** settings.
+- la basale può essere attivata anche in base alle impostazioni del tuo **Profilo**.
 
-Depending on **BG** level, **AAPS** will "increase" insulin usage within the user's **AAPS** setting parameters in order to achieve the desired **BG** target.
+A seconda del livello di **glicemia**, **AAPS** "aumenterà" l'insulina entro i parametri impostati in **AAPS** per raggiungere il target di **glicemia** desiderato.
 
 ### TT - Ipoglicemia
 
 ![TT Ipoglicemia](../images/v4/TempTarget/TempTarget3.png)
 
-**BG Target (default preset, adjustable)**
+**Target di glicemia (preset predefinito, modificabile)**
 
 AAPS cercherà di raggiungere 160 mg/dL o 8,9 mmol/L per 1 ora
 
-**Other considerations users may wish to factor in when selecting**:
+**Altre cose da considerare quando scegli**:
 
 In modalità loop chiuso, gli **SMB**:
 
-- *may be* deactivated (discussed further below); and/or
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- *possono essere* disattivati (ne parliamo più sotto); e/o
+- la basale può essere attivata se **AAPS** ha un **IOB** negativo, oppure < 0.
 
 (TempTargets-manage-v4)=
 
 ## Impostare e gestire i target temporanei (Gestisci → Target Temporaneo)
 
-In **AAPS** v4 you manage your TT **presets** and start a temporary target from the **Manage** screen (bottom navigation) → **Temp Target** (*“Manage and set temporary targets”*).
+In **AAPS** v4 gestisci i **preset** dei TT e avvii un target temporaneo dalla schermata **Gestisci** (navigazione in basso) → **Target Temporaneo** (*“Gestisci e imposta target temporanei”*).
 
-![The Temp Target screen — preset carousel, editor and action bar](../images/v4/TempTarget/tt_management.png)
+![La schermata Target Temporaneo: carosello dei preset, editor e barra delle azioni](../images/v4/TempTarget/tt_management.png)
 
 La schermata ha tre parti:
 
-1. **Preset carousel** (top) — swipe through your TT presets. Each card shows the preset's **name**, **target** and **duration**; the currently running TT is highlighted.
-2. **Editor** (middle) — the **Temporary target** and **Duration** that will actually be applied, plus an **Activation** date/time.
-3. **Action bar** (bottom) — **➕ add**, **delete** and the **▶ activate** button.
+1. **Carosello dei preset** (in alto): scorri tra i tuoi preset di TT. Ogni scheda mostra **nome**, **target** e **durata** del preset; il TT in corso è evidenziato.
+2. **Editor** (al centro): il **Target temporaneo** e la **Durata** che verranno davvero applicati, più una data e un'ora di **Attivazione**.
+3. **Barra delle azioni** (in basso): **➕ aggiungi**, **cancella** e il pulsante **▶ attiva**.
 
-Selecting a preset card loads its **target** and **duration** into the editor.
+Selezionando la scheda di un preset, il suo **target** e la sua **durata** vengono caricati nell'editor.
 
-```{admonition} Built-in vs custom presets :class: note The built-in presets — **Eating Soon**, **Activity** and **Hypo** — always exist and **cannot be deleted** (you can change their values and save, though). Any presets you create yourself are **custom** and can be edited or deleted freely.
+```{admonition} Preset integrati e personalizzati :class: note I preset integrati (**Pasto a breve**, **Attività** e **Ipoglicemia**) esistono sempre e **non si possono cancellare** (puoi però cambiarne i valori e salvarli). I preset che crei tu sono **personalizzati** e puoi modificarli o cancellarli liberamente.
 
-    <br />### Activating a temporary target
+    <br />### Attivare un target temporaneo
     
-    Swipe to the preset you want (its values load into the editor), optionally adjust the **target**/**duration** in the editor, then tap **▶ Activate**. Una conferma mostra il target, la durata e il motivo esatti prima che parta qualcosa:
+    Scorri fino al preset che vuoi (i suoi valori vengono caricati nell'editor), se vuoi modifica **target** e **durata** nell'editor, poi tocca **▶ Attiva**. Una conferma mostra il target, la durata e il motivo esatti prima che parta qualcosa:
     
     ![Conferma di attivazione](../images/v4/TempTarget/TempTarget8.png)
     
     Dopo la conferma, il target temporaneo parte subito (oppure all'ora di **Attivazione** scelta) e dura per la **durata** impostata.
     
-    ```{admonition} Editing the numbers is a one-off — it does not change the preset
+    ```{admonition} Modificare i numeri vale una sola volta: non cambia il preset
     :class: important
-    The **target** and **duration** in the editor are the values **Activate** will use *right now*. If you change them, that change is **temporary**: it applies only to this activation and **does not modify the saved preset**. This lets you "tweak and activate" a one-off TT (for example activate *Activity* at a slightly different target today) without permanently altering the preset.
+    Il **target** e la **durata** nell'editor sono i valori che **Attiva** userà *subito*. Se li cambi, la modifica è **temporanea**: vale solo per questa attivazione e **non modifica il preset salvato**. Così puoi "ritoccare e attivare" un TT una tantum (per esempio attivare *Attività* con un target leggermente diverso oggi) senza cambiare per sempre il preset.
     
 
-### Saving changes to a preset
+### Salvare le modifiche a un preset
 
-If you *do* want to keep an edited value, **Save** it: when the editor differs from the selected preset, a **Save** icon appears in the top toolbar. Tapping it stores the current **target** and **duration** (and name, for custom presets) back into the selected preset. For the built-in presets, a **Revert to defaults** button (↺) also appears in the action bar: it brings back the preset's default values.
+Se *vuoi* tenere un valore modificato, **Salva**: quando l'editor è diverso dal preset selezionato, nella barra degli strumenti in alto compare un'icona **Salva**. Toccandola, il **target** e la **durata** attuali (e il nome, per i preset personalizzati) vengono salvati nel preset selezionato. Per i preset integrati compare nella barra delle azioni anche un pulsante **Ripristina i valori predefiniti** (↺): riporta i valori predefiniti del preset.
 
 ![Schermata Target Temporaneo con l'icona Salva e il pulsante Ripristina i valori predefiniti](../images/v4/TempTarget/tt_preset_save_revert.png)
 
 Quindi la regola pratica è:
 
-- **Activate** → use the numbers **once** (preset unchanged).
-- **Save** → make the numbers the preset's **new defaults**.
+- **Attiva** → usa i numeri **una volta** (il preset resta invariato).
+- **Salva** → i numeri diventano i **nuovi valori predefiniti** del preset.
 
-To put a built-in preset back the way it shipped, select it and tap the **↺ Revert** button — it appears in the action bar only for a **built-in** preset whose values currently differ from its factory defaults, and it restores that preset's original **target** and **duration**.
+Per riportare un preset integrato com'era all'inizio, selezionalo e tocca il pulsante **↺ Ripristina**: compare nella barra delle azioni solo per un preset **integrato** i cui valori attuali sono diversi da quelli di fabbrica, e ripristina il suo **target** e la sua **durata** originali.
 
-### Adding and removing presets
+### Aggiungere e rimuovere preset
 
-- **➕ Add** — create a **new custom preset** from the current editor values. The new card appears in the carousel.
-- **Delete** — remove the selected **custom** preset. Built-in presets (*Eating Soon*, *Activity*, *Hypo*) cannot be deleted.
+- **➕ Aggiungi**: crea un **nuovo preset personalizzato** con i valori attuali dell'editor. La nuova scheda compare nel carosello.
+- **Cancella**: rimuove il preset **personalizzato** selezionato. I preset integrati (*Pasto a breve*, *Attività*, *Ipoglicemia*) non si possono cancellare.
 
-Once you have at least two **custom** presets, you can also change their order in the carousel: tap the **Reorder** icon (⇅) in the top bar, step the centred card with the **◀ / ▶ move buttons**, then confirm with **✓**. The built-in presets keep their places — only custom presets can be moved. (The controls look the same as [reordering profiles](ProfileSwitch-ProfilePercentage.md).)
+Quando hai almeno due preset **personalizzati**, puoi anche cambiarne l'ordine nel carosello: tocca l'icona **Riordina** (⇅) nella barra in alto, sposta la scheda al centro con i **pulsanti ◀ / ▶**, poi conferma con **✓**. I preset integrati restano al loro posto: si possono spostare solo quelli personalizzati. (I controlli sono gli stessi del [riordino dei profili](ProfileSwitch-ProfilePercentage.md).)
 
-Your presets are part of the synced configuration, so they are shared across your master and paired clients.
+I tuoi preset fanno parte della configurazione sincronizzata, quindi sono condivisi tra il master e i client accoppiati.
 
 ### Altri modi per impostare un target temporaneo
 
 Un target temporaneo si può impostare anche senza aprire questa schermata:
 
 - con gli **interruttori TT nella finestra CHO**: vedi [sotto](#TempTargets-carbs-dialog),
-- with a **preset button on the [QuickLaunch toolbar](QuickLaunch.md)** — the *Temp Target Presets* category in *Configure QuickLaunch* offers a one-tap button for each of your presets,
-- from a **Wear OS watch** (the **Temp Target** menu item / tile),
-- from a paired **client** — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md),
+- con un **pulsante preset nella [barra QuickLaunch](QuickLaunch.md)**: la categoria *Preimpostazioni target temporaneo* in *Configura Avvio Rapido* offre un pulsante a un tocco per ognuno dei tuoi preset,
+- da un **orologio Wear OS** (la voce di menu o il riquadro **Target Temporaneo**),
+- da un **client** accoppiato: vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md),
 - come parte di una **[scena](Scenes.md)** (l'azione *Target temporaneo*), oppure
 - da una regola di **Automazione** (*Avvia target temporaneo* / *Ferma target temporaneo*).
 
@@ -144,93 +144,93 @@ Un target temporaneo si può impostare anche senza aprire questa schermata:
 
 (TempTargets-where-can-i-select-a-temp-target)=
 
-## Where can I select a Temp-Target?
+## Dove posso selezionare un Target Temporaneo?
 
-The quickest way is to tap the **target chip** on the main screen (it shows your current target range):
+Il modo più rapido è toccare il **chip del target** nella schermata principale (mostra il tuo intervallo target attuale):
 
 ![Chip del target nella schermata principale](../images/v4/TempTarget/TempTarget6.png)
 
-This opens the **Temp Target** screen described above — swipe to a preset and tap **▶ Activate**. The same screen is also reachable via **Manage** → **Temp Target**.
+Si apre la schermata **Target Temporaneo** descritta sopra: scorri fino a un preset e tocca **▶ Attiva**. La stessa schermata si raggiunge anche con **Gestisci** → **Target Temporaneo**.
 
-(TempTargets-carbs-dialog)= When entering carbs, you don't need to open the **Temp Target** screen at all: the **Carbs dialog** (**Treatments** → **Carbs**) has **Start Hypo TT**, **Start Eating soon TT** and **Start Activity TT** toggles at the top. Switch one on and the corresponding preset is activated together with the carb entry:
+(TempTargets-carbs-dialog)= Quando inserisci i carboidrati non serve aprire la schermata **Target Temporaneo**: la **finestra CHO** (**Trattamenti** → **CHO**) ha in alto gli interruttori **Avvia TT Ipoglicemia**, **Avvia TT Pasto a breve** e **Avvia TT Attività fisica**. Attivane uno e il preset corrispondente viene attivato insieme all'inserimento dei carboidrati:
 
 ![Interruttori TT nella finestra CHO](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatic Hypo TT
+    {admonition} Target Temporaneo Ipoglicemia automatico
     :class: note
-    If you open the **Carbs dialog** while your glucose is below 72 mg/dL (4 mmol/L), **AAPS** pre-selects the **Start Hypo TT** toggle for you (unless a higher temporary target with a longer remaining duration is already running).
+    Se apri la **finestra CHO** mentre la glicemia è sotto 72 mg/dl (4 mmol/l), **AAPS** preseleziona per te l'interruttore **Avvia TT Ipoglicemia** (a meno che sia già in corso un target temporaneo più alto con una durata residua più lunga).
 
 (TempTargets-change-preset-defaults)=
 
-## Where can I change the default Temp-Target and override with my own preferences?
+## Dove posso cambiare il Target Temporaneo predefinito e sostituirlo con le mie preferenze?
 
-Each preset's **target** and **duration** are edited directly on the **Temp Target** screen — there is no separate preferences entry for this anymore:
+**Target** e **durata** di ogni preset si modificano direttamente nella schermata **Target Temporaneo**: non c'è più una voce separata nelle preferenze:
 
 1. Apri la schermata **Target Temporaneo** (tocca il chip del target, oppure **Gestisci** → **Target Temporaneo**).
-2. Swipe to the preset you want to change.
-3. Adjust **Temporary target** and/or **Duration** in the editor.
-4. Tap the **Save** icon that appears in the top toolbar.
+2. Scorri fino al preset che vuoi cambiare.
+3. Modifica **Target temporaneo** e/o **Durata** nell'editor.
+4. Tocca l'icona **Salva** che compare nella barra degli strumenti in alto.
 
-![Editing a preset — Save icon in the toolbar, Revert in the action bar](../images/v4/TempTarget/TempTarget7.png)
+![Modifica di un preset: icona Salva nella barra degli strumenti, Ripristina nella barra delle azioni](../images/v4/TempTarget/TempTarget7.png)
 
-While the editor differs from a built-in preset's factory values, a **↺ Revert** button also appears in the action bar — tap it to restore the preset's original target and duration.
+Finché l'editor è diverso dai valori di fabbrica di un preset integrato, nella barra delle azioni compare anche un pulsante **↺ Ripristina**: toccalo per riportare il target e la durata originali del preset.
 
-## How do I cancel a Temp-Target?
+## Come annullo un Target Temporaneo?
 
-Mentre un target temporaneo è in corso, il chip del target nella schermata principale mostra il target e il tempo che resta. Tap it — on the **Temp Target** screen the running preset is highlighted as **ACTIVE**, and a red **✗ Cancel** button appears at the end of the toolbar at the bottom, just left of the **▶ Activate** button. Toccalo e conferma:
+Mentre un target temporaneo è in corso, il chip del target nella schermata principale mostra il target e il tempo che resta. Toccalo: nella schermata **Target Temporaneo** il preset in corso è evidenziato come **ATTIVO** e, alla fine della barra in basso, appare un pulsante rosso **✗ Annulla**, subito a sinistra del pulsante **▶ Attiva**. Toccalo e conferma:
 
 ![Annullare un target temporaneo in corso](../images/v4/TempTarget/TempTarget9.png)
 
-A running temporary target can also be stopped from a **Wear OS watch**, from a paired **client**, or by an **Automation** rule (*Stop temp target*).
+Un target temporaneo in corso si può fermare anche da un **orologio Wear OS**, da un **client** accoppiato o con una regola di **Automazione** (*Ferma target temporaneo*).
 
 (TempTargets-hypo-temp-target)=
 
-## Hypo Temp-Target
+## Target Temporaneo Ipoglicemia
 
-**Temp-Target Hypo** enables **AAPS** to prevent the user from experiencing low blood sugar by reducing insulin intake. If the user predicts their **BG** will go low: usually, **AAPS** should handle it, but much will depend on the stability of the user’s **AAPS'** settings. A **Temp-Target Hypo** enables the user to get ahead of the predicted low and update **AAPS** to reduce insulin.
+**Target Temporaneo Ipoglicemia** permette ad **AAPS** di evitare che tu vada in ipoglicemia riducendo l'insulina. Se prevedi che la tua **glicemia** scenderà troppo: di solito **AAPS** dovrebbe gestirlo, ma molto dipende dalla stabilità delle impostazioni di **AAPS**. Un **Target Temporaneo Ipoglicemia** ti permette di anticipare l'ipoglicemia prevista e dire ad **AAPS** di ridurre l'insulina.
 
-Sometimes when hypo-treated carbs are eaten, the user's **BG** can rapidly rise, and **AAPS** will correct against the fast rising **BG** by enabling **SMBs**.
+A volte, dopo aver mangiato i carboidrati per trattare l'ipoglicemia, la **glicemia** può salire in fretta, e **AAPS** correggerà la salita rapida della **glicemia** abilitando gli **SMB**.
 
-Some users wish to avoid **SMBs** being given during **Temp-Target Hypo**. This is achieved by deactivating *'Enable SMB with high temp target'* in **Settings** → **OpenAPS SMB** (see further below):
+Alcuni utenti vogliono evitare che vengano erogati **SMB** durante un **Target Temporaneo Ipoglicemia**. Si ottiene disattivando *Abilita SMB con target temporanei "alti"* in **Impostazioni** → **OpenAPS SMB** (vedi più sotto):
 
 - Avanzato, obiettivo 9: l'utente può abilitare *“Target temporaneo "alto" aumenta la sensibilità”* per **target temporanei** di 100 mg/dL (5,6 mmol/L) o più in OpenAPS SMB, e **AAPS** sarà più sensibile.
 
 - Avanzato, obiettivo 9: l'utente può disattivare *“Abilita SMB con target temporanei "alti"”*, così, anche se **AAPS** ha COB > 0, “Abilita SMB con target temporanei "bassi"” o “Abilita SMB sempre” abilitati e OpenAPS SMB attivo, **AAPS** non darà SMB mentre sono attivi target temporanei alti.
 
-Note: if you open the **Carbs dialog** while your blood glucose is less than 72 mg/dL or 4 mmol/L, **AAPS** pre-selects the **Start Hypo TT** toggle automatically.
+Nota: se apri la **finestra CHO** mentre la glicemia è sotto 72 mg/dl o 4 mmol/l, **AAPS** preseleziona in automatico l'interruttore **Avvia TT Ipoglicemia**.
 
 (TempTargets-activity-temp-target)=
 
-## Activity Temp-Target
+## Target Temporaneo Attività fisica
 
-Before and during exercise, the user may require a higher target to prevent hypoglycemia during the activity.
+Prima e durante l'attività fisica, potresti avere bisogno di un target più alto per evitare l'ipoglicemia durante l'attività.
 
-To simplify **Temp-Target Activity**, the user can configure a default **Temp-Target - Activity** to raise **BG** levels by reducing insulin usage in order to slow down **BG** fall and avoid hypoglycemia.
+Per semplificare il **Target Temporaneo Attività fisica**, puoi configurare un **Target Temporaneo - Attività fisica** predefinito che alza i livelli di **glicemia** riducendo l'insulina, per rallentare la discesa della **glicemia** ed evitare l'ipoglicemia.
 
-New users to **AAPS** may need to experiment and personalize their **Temp-Target Activity** default settings in order to optimize this feature to work best for them. Everyone is different when it comes to attaining stable BG control during exercise. See also the [sports section in FAQ](#FAQ-sports).
+Se sei nuovo con **AAPS**, potresti dover fare delle prove e personalizzare le impostazioni predefinite di **Target Temporaneo - Attività fisica**, per farla funzionare al meglio per te. Ognuno è diverso quando si tratta di ottenere una glicemia stabile durante l'attività fisica. Vedi anche la [sezione sullo sport nelle Domande frequenti (FAQ)](#FAQ-sports).
 
-Some users also prefer to activate a **Profile switch** (being a Profile decrease < 100% to reduce insulin delivery by **AAPS**) before and while **Temp-Target Activity** is on. You can start both in one step: tap the profile name on the main screen, tap the round **▶** button, set a **Percentage** below 100 % and a **Duration**, then switch on **Temporary target / Activity**. Vedi [Cambiare la percentuale del profilo](#ProfileSwitch-change-percentage).
+Alcuni utenti preferiscono anche attivare un **Cambio profilo** (cioè un Profilo ridotto < 100% per diminuire l'insulina erogata da **AAPS**) prima e durante il **Target Temporaneo - Attività fisica**. Puoi avviarli entrambi in un passo: tocca il nome del profilo nella schermata principale, tocca il pulsante rotondo **▶**, imposta una **Percentuale** sotto il 100 % e una **Durata**, poi attiva **Target temporaneo / Attività**. Vedi [Cambiare la percentuale del profilo](#ProfileSwitch-change-percentage).
 
-Advanced, objective 9: users can enable *'High temp target raises sensitivity'* for **Temp-Targets** of 100 mg/dL (5.6 mmol/L) or higher in OpenAPS **SMB**. Un target di 99 mg/dL (5,5 mmol/L) è un target normale, né alto né basso. Then **AAPS** is more sensitive.
+Avanzato, Obiettivo 9: puoi attivare *Target temporaneo "alto" aumenta la sensibilità* per i **Target Temporanei** di 100 mg/dl (5,6 mmol/l) o più in OpenAPS **SMB**. Un target di 99 mg/dL (5,5 mmol/L) è un target normale, né alto né basso. In questo caso **AAPS** è più sensibile.
 
-Additionally, if *'Enable SMB with high temp target'* is deactivated, **AAPS** will not deliver **SMBs**, even with COB > 0, *'Enable SMB with low temp target'* or *'Enable SMB always'* enabled and OpenAPS **SMB** active.
+Inoltre, se *Abilita SMB con target temporanei "alti"* è disattivato, **AAPS** non erogherà **SMB**, anche con COB > 0, *Abilita SMB con target temporanei "bassi"* o *Abilita SMB sempre* attivo e OpenAPS **SMB** attivo.
 
 (TempTargets-eating-soon-temp-target)=
 
-## Eating soon Temp-Target
+## Target Temporaneo Pasto a breve
 
 Il **target temporaneo Pasto a breve** può aiutare a far scendere dolcemente la **glicemia** e ad avere abbastanza **IOB** prima di mangiare.
 
 Questo può essere uno strumento importante per gli utenti che non fanno il pre-bolo; però l'efficacia del **target temporaneo Pasto a breve** dipende da diversi fattori, tra cui: le impostazioni dell'utente, se segue una dieta povera di carboidrati e se usa un'insulina ad azione rapida (come Fiasp o Lyumjev) per evitare di dover fare il pre-bolo. Di solito, finché non hanno esperienza con **AAPS**, gli utenti dovrebbero fare un pre-bolo quando usano il **target temporaneo Pasto a breve**, soprattutto se seguono una dieta ricca di carboidrati.
 
-You can read more about the “Eating soon mode” in the article ['How to do “eating soon” mode'](https://diyps.org/2015/03/26/how-to-do-eating-soon-mode-diyps-lessons-learned/) or [here](https://diyps.org/tag/eating-soon-mode/).
+Puoi leggere di più sulla "modalità Pasto a breve" nell'articolo ['How to do “eating soon” mode'](https://diyps.org/2015/03/26/how-to-do-eating-soon-mode-diyps-lessons-learned/) (in inglese) oppure [qui](https://diyps.org/tag/eating-soon-mode/).
 
-Advanced, [objective 9](#objectives-objective9): If you use OpenAPS SMB and have *'Low temp target lowers sensitivity'*, **AAPS** works a little bit more aggressively. For this option there is a requirement for **Temp-Target** to be 98 mg/dL (5.4 mmol/L) or lower.
+Avanzato, [Obiettivo 9](#objectives-objective9): se usi OpenAPS SMB e hai *Target temporaneo "basso" riduce la sensibilità*, **AAPS** lavora in modo un po' più aggressivo. Per questa opzione il **Target Temporaneo** deve essere di 98 mg/dl (5,4 mmol/l) o meno.
 
-## How do I turn off SMB during Temp-Targets?
+## Come disattivo gli SMB durante i Target Temporanei?
 
-To action this open **Settings** → **OpenAPS SMB** and deactivate *'Enable SMB with high temp target'*.
+Per farlo apri **Impostazioni** → **OpenAPS SMB** e disattiva *Abilita SMB con target temporanei "alti"*.
 
 ![Preferenza Abilita SMB con target temporanei "alti"](../images/v4/TempTarget/TempTargetSMB.png)
 
-This will ensure **AAPS** will not give **SMBs**, even with COB > 0, *'Enable SMB with low temp target'* or *'Enable SMB always'* enabled and OpenAPS SMB active.
+Così **AAPS** non erogherà **SMB**, anche con COB > 0, *Abilita SMB con target temporanei "bassi"* o *Abilita SMB sempre* attivo e OpenAPS SMB attivo.

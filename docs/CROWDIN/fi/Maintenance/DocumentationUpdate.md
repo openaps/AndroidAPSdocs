@@ -2,97 +2,97 @@
 tocdepth: 1
 - - -
 
-# Docs updates & changes
+# Dokumentaation päivitykset ja muutokset
 
-## October 2026
+## Lokakuu 2026
 
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 8, now maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository. Setting up is one step shorter: [step 1](#aaps-builder-step1) of the [setup page](#aaps-builder-setup) creates your private repository as a copy of that repository, with the build workflow already in it, so there is no workflow to add any more. From now on the build steps are updated for you: your repository runs the version released by the AAPS developers at every build, without any change on your side (and still no automatic build). The build itself does not change, and your existing repository keeps working. To get these automatic updates, replace your `.github/workflows/build.yml` once as explained in [Updating AAPS](#aaps-builder-updates). Your `KEYSTORE_SET` secret stays as it is. The optional [Google Drive step](#aaps-builder-google-drive) now works on the setup page itself, on a phone or a computer: no preparation file needed @psonnera
-- [Älykellot ja AAPS](#watches-external-companion-apps): **Samsung Tizen** -osion nimi on nyt **Ulkoiset kumppanisovellukset**, ja siinä luetellaan sovellukset, jotka lukevat **AAPS**:n broadcast-lähetystä (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 and later connect directly to **AAPS** without xDrip+: setup steps added, also summarized in [Configuration](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) and [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md). Bluejay watches: GTS discontinued, current model updated @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 6. The build steps now use exact, reviewed versions of GitHub's tools and build machine, and the build explains clearly when the wrong text was pasted into the `KEYSTORE_SET` secret. The [setup page](#aaps-builder-setup) is now part of the documentation and translated, checks your GitHub username, and has clearer help for the secret, "Page not found" (404) and the GitHub app. If your `.github/workflows/build.yml` says version 5 or earlier, replace it as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
-- [AAPS web installer](#web-installer): now a documentation page, translated like the others. The old address still works @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 3 adds the `aapsclient3Release` variant (**AAPSClient3**, AAPS 4.0 and later). To build it, replace your `.github/workflows/build.yml` as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
-- [Dexcom G7](../CompatibleCgms/DexcomG7.md): removed the patched Dexcom G7 app (DiaKEM), which no longer works for new installs @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 2. Automatic weekly builds are removed (no schedule, no `AUTO_BUILD` / `AUTO_VARIANT` variables, no `built/…` tags): every build is started by you, with the version and variant you choose, and the workflow only has read access to your repository. If your `.github/workflows/build.yml` says version 1, replace it as explained in [Updating AAPS](#aaps-builder-updates). Added screenshots for every step @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): the build workflow is now part of this documentation. No template repository: you create an empty private repository and add the workflow from the setup page (new step 2). The workflow no longer checks an outside repository for updates. If you created your repository from the earlier template, replace `.github/workflows/build.yml` with the workflow from the setup page as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
-- New page [Browser build with AAPS Builder](#aaps-builder): build AAPS from an Android phone with a setup page hosted on this site, with automatic weekly builds and no preparation file. It replaces the Android instructions of the browser build (File Manager Plus pages removed). AAPS Builder created by @dio99, docs @psonnera
+- [Selainrakennus AAPS Builderilla](#aaps-builder): build-työnkulun versio 8, jota AAPS:n kehittäjät nyt ylläpitävät repositoriossa [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder). Käyttöönotto on yhtä vaihetta lyhyempi: [asetussivun](#aaps-builder-setup) [vaihe 1](#aaps-builder-step1) luo yksityisen repositoriosi kopiona kyseisestä repositoriosta, ja build-työnkulku on jo valmiina siinä, joten työnkulkua ei enää tarvitse lisätä. Tästä lähtien build-vaiheet päivittyvät puolestasi: repositoriosi käyttää jokaisessa build-ajossa AAPS:n kehittäjien julkaisemaa versiota ilman, että sinun tarvitsee muuttaa mitään (eikä automaattisia build-ajoja edelleenkään ole). Itse build-ajo ei muutu, ja nykyinen repositoriosi toimii edelleen. Saadaksesi nämä automaattiset päivitykset korvaa tiedosto `.github/workflows/build.yml` kerran kohdan [AAPS:n päivittäminen](#aaps-builder-updates) ohjeiden mukaan. `KEYSTORE_SET`-secretisi pysyy ennallaan. Valinnainen [Google Drive -vaihe](#aaps-builder-google-drive) toimii nyt suoraan asetussivulla, puhelimella tai tietokoneella: valmistelutiedostoa ei tarvita @psonnera
+- [Älykellot ja AAPS](#watches-external-companion-apps): **Samsung Tizen** -osion nimi on nyt **Ulkoiset kumppanisovellukset**, ja siinä luetellaan sovellukset, jotka lukevat **AAPS**:n broadcast-lähetystä (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 ja uudemmat muodostavat yhteyden suoraan **AAPS**:ään ilman xDrip+:aa: asennusvaiheet lisätty, ja ne on tiivistetty myös sivuille [Kokoonpano](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) ja [Etäseuranta](../RemoteFeatures/RemoteMonitoring.md). Bluejay-kellot: GTS:n valmistus lopetettu, nykyinen malli päivitetty @psonnera
+- [Selainrakennus AAPS Builderilla](#aaps-builder): build-työnkulun versio 6. Build-vaiheet käyttävät nyt GitHubin työkalujen ja build-koneen tarkkoja, tarkistettuja versioita, ja build-ajo kertoo selvästi, jos `KEYSTORE_SET`-secretiin on liitetty väärä teksti. [Asetussivu](#aaps-builder-setup) on nyt osa dokumentaatiota ja käännetty, se tarkistaa GitHub-käyttäjänimesi, ja siinä on selkeämpi ohje secretiin, ”Page not found” (404) -virheeseen ja GitHub-sovellukseen. Jos tiedostossasi `.github/workflows/build.yml` lukee versio 5 tai vanhempi, korvaa se kohdan [AAPS:n päivittäminen](#aaps-builder-updates) ohjeiden mukaan @psonnera
+- [AAPS:n verkkoasennin](#web-installer): nyt dokumentaation sivu, joka käännetään kuten muutkin. Vanha osoite toimii edelleen @psonnera
+- [Selainrakennus AAPS Builderilla](#aaps-builder): build-työnkulun versio 3 lisää variantin `aapsclient3Release` (**AAPSClient3**, AAPS 4.0 ja uudemmat). Jos haluat rakentaa sen, korvaa tiedosto `.github/workflows/build.yml` kohdan [AAPS:n päivittäminen](#aaps-builder-updates) ohjeiden mukaan @psonnera
+- [Dexcom G7](../CompatibleCgms/DexcomG7.md): muokattu (patched) Dexcom G7 -sovellus (DiaKEM) poistettu, koska se ei enää toimi uusissa asennuksissa @psonnera
+- [Selainrakennus AAPS Builderilla](#aaps-builder): build-työnkulun versio 2. Automaattiset viikoittaiset build-ajot on poistettu (ei ajastusta, ei muuttujia `AUTO_BUILD` / `AUTO_VARIANT`, ei tageja `built/…`): käynnistät jokaisen build-ajon itse valitsemallasi versiolla ja variantilla, ja työnkululla on vain lukuoikeus repositorioosi. Jos tiedostossasi `.github/workflows/build.yml` lukee versio 1, korvaa se kohdan [AAPS:n päivittäminen](#aaps-builder-updates) ohjeiden mukaan. Kuvakaappaukset lisätty jokaiseen vaiheeseen @psonnera
+- [Selainrakennus AAPS Builderilla](#aaps-builder): build-työnkulku on nyt osa tätä dokumentaatiota. Ei mallirepositoriota: luot tyhjän yksityisen repositorion ja lisäät työnkulun asetussivulta (uusi vaihe 2). Työnkulku ei enää tarkista päivityksiä ulkopuolisesta repositoriosta. Jos loit repositoriosi aiemmasta mallista, korvaa `.github/workflows/build.yml` asetussivun työnkululla kohdan [AAPS:n päivittäminen](#aaps-builder-updates) ohjeiden mukaan @psonnera
+- Uusi sivu [Selainrakennus AAPS Builderilla](#aaps-builder): rakenna AAPS Android-puhelimella tällä sivustolla olevan asetussivun avulla, automaattisin viikoittaisin build-ajoin ja ilman valmistelutiedostoa. Se korvaa selainrakennuksen Android-ohjeet (File Manager Plus -sivut poistettu). AAPS Builderin on luonut @dio99, dokumentaatio @psonnera
 
-## August 2026
+## Elokuu 2026
 
-- [Transferring and Installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md): merged the *Android developer verification* page into the installation guide, added the [web installer](#android-developer-verification-web) (install the APK straight from the browser, exempt from verification) and wireless ADB @psonnera
+- [AAPS:n siirtäminen ja asentaminen älypuhelimeen](../SettingUpAaps/TransferringAndInstallingAaps.md): *Androidin kehittäjävahvistus* -sivu yhdistetty asennusohjeeseen, lisätty [verkkoasennin](#android-developer-verification-web) (APK:n asennus suoraan selaimesta, vapautettu vahvistuksesta) ja langaton ADB @psonnera
 
-## July 2026
+## Heinäkuu 2026
 
-- [Introduction](../Getting-Started/Introduction.md): accuracy review of the APS section. Corrected the Frontiers citation title and link, reframed it as background rather than a current market guide, updated the dual-hormone and full closed loop statements, clarified that the controller is not always a phone app, removed commercial brand names and unsourced user counts, and fixed OS-AID to *Open-Source Automated Insulin Delivery* @psonnera
-- [Glossary](../UsefulLinks/Glossary.md): added **AID**, **FCL**, **HCL** and **OS-AID** entries, cross-linked from **APS** and **Closed Loop** @psonnera
-- New page [Android developer verification](#android-developer-verification): impact of Google's upcoming verification requirement on installing self-built apps, with free installation methods (ADB, advanced flow, limited distribution account) @psonnera
+- [Johdanto](../Getting-Started/Introduction.md): APS-osion tarkkuustarkistus. Korjattu Frontiers-viittauksen otsikko ja linkki, esitetty se taustatietona eikä ajantasaisena markkinaoppaana, päivitetty kaksihormonijärjestelmiä ja full closed loopia koskevat lausumat, selvennetty, ettei ohjain ole aina puhelinsovellus, poistettu kaupalliset tuotenimet ja lähteettömät käyttäjämäärät sekä korjattu OS-AID muotoon *Open-Source Automated Insulin Delivery* @psonnera
+- [Sanasto](../UsefulLinks/Glossary.md): lisätty hakusanat **AID**, **FCL**, **HCL** ja **OS-AID**, ristiviittaukset hakusanoista **APS** ja **Closed Loop** @psonnera
+- Uusi sivu [Androidin kehittäjävahvistus](#android-developer-verification): Googlen tulevan vahvistusvaatimuksen vaikutus itse rakennettujen sovellusten asentamiseen sekä maksuttomat asennustavat (ADB, advanced flow, limited distribution -tili) @psonnera
 
-## June 2026
+## Kesäkuu 2026
 
-- [Browser Build](#browser-build): restructured into a decision-first, multi-page flow (Fork → keystore Option 1/Option 2 with a dedicated page per device → Google Drive → Build → Troubleshooting); removed nested tabs and made installing File Manager Plus a prominent step @psonnera
-- [Introduction](../Getting-Started/Introduction.md): terminology switched from *DIY* to *OS-AID* (Open-Source Automated Insulin Delivery), added Trio and Stelo, updated pump/CGM compatibility table @tmhastings
+- [Selainrakennus](#browser-build): järjestetty uudelleen päätöksestä alkavaksi, usean sivun kuluksi (Fork → keystore, vaihtoehto 1/vaihtoehto 2, jokaiselle laitteelle oma sivu → Google Drive → Build → vianmääritys); sisäkkäiset välilehdet poistettu ja File Manager Plus -sovelluksen asentamisesta tehty näkyvä vaihe @psonnera
+- [Johdanto](../Getting-Started/Introduction.md): termi *DIY* vaihdettu termiin *OS-AID* (Open-Source Automated Insulin Delivery), lisätty Trio ja Stelo, päivitetty pumppujen ja CGM:ien yhteensopivuustaulukko @tmhastings
 
-## March 2026
+## Maaliskuu 2026
 
-- [Add CLI Build option](../SettingUpAaps/CLIBuild.md) @je-l
-- Rename *Computer Build* to *Android Studio Build*. Preserve file names for URLs.
+- [Lisätty komentorivirakennus (CLI)](../SettingUpAaps/CLIBuild.md) @je-l
+- Sivun *Computer Build* nimeksi muutettu *Android Studio Build*. Tiedostonimet säilytetään URL-osoitteita varten.
 
-## January 2025
+## Tammikuu 2025
 
 - Julkaisu [3.4](#version3400) ja koottu dokumentaatiopäivitys (ohjattu käyttöönotto, Computer build -versiot, Kokoonpano)
-- CGM list update. Dexcom G5, Tomato, Glimp removed.
+- CGM-luettelon päivitys. Dexcom G5, Tomato ja Glimp poistettu.
 - [Pistokohtien kierron käyttöliittymä](#Aapsscreens-site-rotation)
 - [Käyttötila](#AapsScreens-running-mode)
 - [Autotune](../AdvancedOptions/Autotune.md)
 
-## December 2025
+## Joulukuu 2025
 
-- [Profile tuning](../GettingHelp/ProfileTuning.md) from @robrub
+- [Profiilin hienosäätöopas](../GettingHelp/ProfileTuning.md), kirjoittanut @robrub
 
-## October 2025
+## Lokakuu 2025
 
-- DiaKEM: new installs don't work after servers upgrade @psonnera
-- Removed Libre 2 patched app (obsolete): doesn't work with new sensors @psonnera
-- Reworked Omnipod DASH page @XiTatiON
+- DiaKEM: uudet asennukset eivät toimi palvelinpäivityksen jälkeen @psonnera
+- Muokattu (patched) Libre 2 -sovellus poistettu (vanhentunut): se ei toimi uusien sensorien kanssa @psonnera
+- Omnipod DASH -sivu uudistettu @XiTatiON
 
-## August 2025
+## Elokuu 2025
 
-- Updated versions and Android Studio prerequisites
-- Added [3.3.2.1](#version3321) release, removed Android 16 references (fixed)
-- Added [Browser Build](#browser-build) @Angus
+- Versiot ja Android Studion vaatimukset päivitetty
+- Lisätty julkaisu [3.3.2.1](#version3321), poistettu viittaukset Android 16:een (korjattu)
+- Lisätty [Selainrakennus](#browser-build) @Angus
 
-## May 2025
+## Toukokuu 2025
 
-- Added [3.2.0.4 upgrade page](#update-aaps-3204) @psonnera
+- Lisätty [version 3.2.0.4 päivityssivu](#update-aaps-3204) @psonnera
 
-## January 2025
+## Tammikuu 2025
 
-- Quick wizard [long press feature](#Preferences-quick-wizard) @emilise
-- [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) page rewritten @emilise
+- Pikalaskurin [pitkän painalluksen toiminto](#Preferences-quick-wizard) @emilise
+- [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)-sivu kirjoitettu uudelleen @emilise
 
-## December 2024
+## Joulukuu 2024
 
-- Documentation of [3.3 version](#version3300) @emilise
+- [Version 3.3](#version3300) dokumentaatio @emilise
 
-## November 2024
+## Marraskuu 2024
 
-- Update of [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) @emilise
-- Reorganization of [Wear OS Smartwatches](../WearOS/BuildingAapsWearOS.md) content @psonnera
+- Sivun [AAPS-profiilisi](../SettingUpAaps/YourAapsProfile.md) päivitys @emilise
+- [Wear OS -älykelloja](../WearOS/BuildingAapsWearOS.md) koskevan sisällön uudelleenjärjestely @psonnera
 
-## October 2024
+## Lokakuu 2024
 
-- Update of several pages:
+- Useita sivuja päivitetty:
   - [Kuinka kauan se kestää](#preparing-how-long-will-it-take), [Järjestelmän osat](../Getting-Started/ComponentOverview.md), [Tehtävien suorittaminen](../SettingUpAaps/CompletingTheObjectives.md), [AAPS-profiilisi](../SettingUpAaps/YourAapsProfile.md), [Kokoonpano (Config Builder)](../SettingUpAaps/ConfigBuilder.md) & [Asetukset](../SettingUpAaps/Preferences.md), [AAPS:n näkymät](../DailyLifeWithAaps/AapsScreens.md) @emilise
-  - [COB Calculation](../DailyLifeWithAaps/CobCalculation.md), [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
-- [Building instructions for Android Studio Ladybug](../SettingUpAaps/BuildingAaps.md) @tanja
-- Technical work (deployment process for the documentation, files organization...) @psonnera & @emilise
+  - [COB-laskenta](../DailyLifeWithAaps/CobCalculation.md), [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
+- [Rakennusohjeet Android Studio Ladybugille](../SettingUpAaps/BuildingAaps.md) @tanja
+- Tekninen työ (dokumentaation julkaisuprosessi, tiedostojen järjestys...) @psonnera & @emilise
 
 ***
 
-Missing history from March 2022 to September 2024
+Historia puuttuu maaliskuusta 2022 syyskuuhun 2024
 
-With 3.2 rework, some obsolete information was removed. You can find it in the previous documentation version:
+Version 3.2 uudistuksen yhteydessä vanhentuneita tietoja poistettiin. Ne löytyvät dokumentaation edellisestä versiosta:
 
-AAPS 3.1 documentation is available [here](https://androidaps.readthedocs.io/en/3.1/index.html).
+AAPS 3.1:n dokumentaatio on saatavilla [täällä](https://androidaps.readthedocs.io/en/3.1/index.html).
 
 ***
 
@@ -266,6 +266,6 @@ AAPS 3.1 documentation is available [here](https://androidaps.readthedocs.io/en/
 
 - Dexcom G6:n muokatun (patched) sovelluksen alue
 - [Dexcom G6:n uusi lähetin](#xdrip-connect-g6-transmitter-for-the-first-time) (”firefly” / 8G...)
-- What do I need? - new structure & additional information
-- New structure
+- Mitä tarvitsen? - uusi rakenne ja lisätietoja
+- Uusi rakenne
 ```

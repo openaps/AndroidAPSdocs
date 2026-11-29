@@ -1,14 +1,14 @@
-# Key AAPS features
+# תכונות מרכזיות של AAPS
 
-## Loop mode
+## מצב לולאה
 
-The loop status is shown on the main screen with one of the icons below.
+מצב הלולאה מוצג במסך הראשי באמצעות אחד מהסמלים להלן.
 
 **AAPS** מציע כמה מצבי לולאה, כמו לולאה סגורה (1), השהיה עקב ערך סוכר נמוך (LGS - 2) ולולאה פתוחה (3).
 
 ראו [מסכי AAPS ← המסך הראשי ← מצב הלולאה](#AapsScreens-loop-status) למידע על בחירת מצב הלולאה ועל הסמלים האחרים בתמונה (4 עד 6).
 
-![Loop status](../images/main/main_loop_status.png)
+![מצב הלולאה](../images/main/main_loop_status.png)
 
 (KeyAapsFeatures-OpenLoop)=
 
@@ -16,25 +16,25 @@ The loop status is shown on the main screen with one of the icons below.
 
 **AAPS** מעריך ברציפות את כל הנתונים הזמינים (IOB, COB, BG...) ומציע טיפולים (קצבים בזאליים זמניים) להתאמת הטיפול שלכם במידת הצורך.
 
-The suggestions will not be executed automatically (as in closed loop). The suggestions have to be enacted by the user manually into the pump (if using virtual pump) or by using a button if **AAPS** is connected to a real pump.
+ההצעות לא יבוצעו אוטומטית (כפי שקורה בלולאה סגורה). המשתמש צריך לבצע את ההצעות ידנית במשאבה (אם משתמשים במשאבה וירטואלית), או באמצעות לחצן אם **AAPS** מחובר למשאבה אמיתית.
 
-When **AAPS** has a suggestion, a **Loop** entry with a green dot appears in the bottom navigation of the main screen. יש ללחוץ עליו כדי לקרוא את ההצעה ("לאשר בזאלי זמני חדש:") עם המינון, משך הזמן והסיבה, ואז ללחוץ על **לבצע** כדי לבצע אותה:
+כאשר ל-**AAPS** יש הצעה, מופיע פריט **לולאה** עם נקודה ירוקה בסרגל הניווט התחתון של המסך הראשי. יש ללחוץ עליו כדי לקרוא את ההצעה ("לאשר בזאלי זמני חדש:") עם המינון, משך הזמן והסיבה, ואז ללחוץ על **לבצע** כדי לבצע אותה:
 
 ![הצעה בלולאה פתוחה עם הלחצן לבצע](../images/screens/loop_tab.png)
 
 הצעה תקפה רק לכמה דקות. אם היא ישנה מיותר מכ-9 דקות, או אם בינתיים הלולאה הושהתה או שהמשאבה נותקה, **AAPS** דוחה אותה ושום דבר לא נשלח למשאבה (*"הצעה זו ישנה מדי. לא נשלח דבר למשאבה. נא להמתין להצעה הבאה."*). יש להמתין להצעה הבאה.
 
-This option is for getting to know how **AAPS** works or if you are using an unsupported pump. You will be in Open Loop, no matter what choice you make here, until the end of **[Objective 5](#objectives-objective5)**.
+אפשרות זו מיועדת להיכרות עם אופן הפעולה של **AAPS** או לשימוש עם משאבה שאינה נתמכת. תהיו בלולאה פתוחה, ללא קשר לבחירה שתעשו כאן, עד לסיום **[משימה 5](#objectives-objective5)**.
 
 (KeyAapsFeatures-LGS)=
 
 ### השהיה עקב ערך סוכר נמוך (LGS)
 
-In this mode, [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) is set to zero.
+במצב זה, [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) מוגדר לאפס.
 
-This means that if blood glucose is dropping, **AAPS** can reduce the basal for you. But if blood glucose is rising, no automatic correction will be made. הקצבים הבזאליים שלכם יישארו כפי שהוגדרו ב-**פרופיל** הנוכחי שלכם. Only if IOB is negative (from a previous Low Glucose Suspend) additional insulin will be given to lower **BG**.
+משמעות הדבר היא שאם הסוכר בדם יורד, **AAPS** יכול להפחית עבורכם את הבזאלי. אך אם הסוכר בדם עולה, לא יבוצע תיקון אוטומטי. הקצבים הבזאליים שלכם יישארו כפי שהוגדרו ב-**פרופיל** הנוכחי שלכם. רק אם האינסולין הפעיל (IOB) שלילי (עקב השהיה קודמת בשל גלוקוז נמוך), יינתן אינסולין נוסף להורדת ה-**סוכר בדם (BG)**.
 
-This mode is available starting at **[Objective 6](#objectives-objective6)**.
+מצב זה זמין החל מ-**[משימה 6](#objectives-objective6)**.
 
 מלבד בחירה ידנית, **AAPS** יכול גם לעבור למצב הזה בעצמו: בזמן העבודה על **[משימה 6](#objectives-objective6)**, ובכל פעם שהוא מזהה ערכי סוכר כפולים (ראו [סימן אזהרת הסוכר](#aaps-screens-bg-warning-sign)).
 
@@ -44,21 +44,21 @@ This mode is available starting at **[Objective 6](#objectives-objective6)**.
 
 **AAPS** מעריך ברציפות את כל הנתונים הזמינים (IOB, COB, BG...) ומתאים אוטומטית את הטיפול במידת הצורך (*כלומר*, ללא התערבות נוספת מצדכם), כדי להגיע ל[טווח היעד או ערך היעד](#profile-glucose-targets) שהוגדרו (מתן בולוס, קצב בזאלי זמני, הפסקת אינסולין למניעת היפוגליקמיה וכדומה).
 
-The Closed Loop works within numerous safety limits, which can be set individually.
+הלולאה הסגורה פועלת במסגרת מגבלות בטיחות רבות, שניתן להגדיר בנפרד.
 
-Closed Loop is only possible if you are in **[Objective 7](#objectives-objective7)** or higher and use a supported pump.
+לולאה סגורה אפשרית רק אם אתם ב-**[משימה 7](#objectives-objective7)** או מעבר לה ומשתמשים במשאבה נתמכת.
 
 (autosens)= (Open-APS-features-autosens)=
 
 ## Autosens
 
-- Autosens is an algorithm which looks at blood glucose deviations (positive/negative/neutral).
+- Autosens הוא אלגוריתם שבוחן סטיות בסוכר בדם (חיוביות, שליליות או ניטרליות).
 - Autosens ינסה להעריך את הרגישות/תנגודת על סמך סטיות אלו.
 - אלגוריתם oref ב-**OpenAPS** פועל באמצעות התחשבות בנתונים מ-24 ו-8 השעות האחרונות. הוא יבחר בנתון בו הרגישות גדולה יותר מבין חלונות הזמן הללו.
 - אם משתמשים הגיעו מ-oref1, הם כנראה ישימו לב שהמערכת עשויה להיות פחות דינמית לשינויים, בגלל המשתנה של 24 או 8 שעות של רגישות.
 - החלפת צינורית או שינוי פרופיל יאפס את יחס ה-Autosens בחזרה ל-100% (החלפת פרופיל באחוזים עם משך זמן לא יאפס את Autosens).
 - Autosens מתאים את הקצב הבזאלי ואת יחס התיקון-ISF (כלומר: מחקה את מה שעושה שינוי פרופיל).
-- If continuously eating carbs over an extended period, Autosens will be less effective during that period as carbs are excluded from **BG** delta calculations.
+- אם אוכלים פחמימות ברציפות לאורך תקופה ממושכת, Autosens יהיה פחות יעיל בתקופה זו, מכיוון שפחמימות אינן נכללות בחישובי דלתא של ה-**סוכר בדם (BG)**.
 - הסטיות מומרות ל**יחס רגישות** (אחוז): יחס מתחת ל-100% אומר ש-AAPS חושב שאתם רגישים לאינסולין יותר ממה שה**פרופיל** מניח (ולכן הוא מוריד את הבזאלי בפועל ומעלה את ערך ה-ISF), ויחס מעל 100% אומר שיש לכם תנגודת גבוהה יותר (ולכן הוא מעלה את הבזאלי ומוריד את ערך ה-ISF).
 - כברירת מחדל היחס הזה נשמר בין 0.7 (70%, רגישות גבוהה יותר) ל-1.2 (120%, תנגודת גבוהה יותר), כך שרצף של נתונים חריגים לא יכול להרחיק את המינונים שלכם יותר מדי מה**פרופיל**. את הגבולות האלה אפשר לשנות בהגדרות המתקדמות של זיהוי הרגישות.
 - Autosens ו-[Autotune](../AdvancedOptions/Autotune.md) מטפלים באותה בעיה בסיסית בטווחי זמן שונים: Autosens מתקן בעדינות את המינונים *בזמן אמת*, מדקה לדקה, על סמך 8-24 השעות האחרונות, ואילו Autotune משכתב לאט את ה*פרופיל* עצמו על סמך היסטוריה של שבועות. שימוש בשניהם יחד הוא רגיל וצפוי — הם משלימים זה את זה ולא עושים את אותה עבודה פעמיים.
@@ -69,18 +69,18 @@ Closed Loop is only possible if you are in **[Objective 7](#objectives-objective
 
 ## Super Micro Bolus (SMB)
 
-**SMB**, the shortform of **Super micro bolus**, is an OpenAPS feature introduced from 2018 onwards, within the Oref1 algorithm. בניגוד ל-**AMA**, **SMB** אינו משתמש בקצבים בזאליים זמניים לשליטה ברמות הגלוקוז, אלא בעיקר ב-**סופר מיקרו בולוסים קטנים**. במצבים שבהם **AMA** היה מוסיף 1.0 IU אינסולין באמצעות קצב בזאלי זמני, **SMB** נותן מספר סופר מיקרו בולוסים בצעדים קטנים ב-**מרווחים של 5 דקות**, למשל 0.4 IU, 0.3 IU, 0.2 IU ו-0.1 IU. במקביל (מטעמי בטיחות) הקצב הבזאלי מוגדר ל-0 יח'/שעה לתקופה מסוימת כדי למנוע מנת יתר (**'zero-temping'**). This allows the system to adjust the blood glucose faster than with the temporary basal rate increase in **AMA**.
+**SMB**, קיצור של **Super micro bolus**, הוא תכונה של OpenAPS שהוצגה החל מ-2018 כחלק מאלגוריתם Oref1. בניגוד ל-**AMA**, **SMB** אינו משתמש בקצבים בזאליים זמניים לשליטה ברמות הגלוקוז, אלא בעיקר ב-**סופר מיקרו בולוסים קטנים**. במצבים שבהם **AMA** היה מוסיף 1.0 IU אינסולין באמצעות קצב בזאלי זמני, **SMB** נותן מספר סופר מיקרו בולוסים בצעדים קטנים ב-**מרווחים של 5 דקות**, למשל 0.4 IU, 0.3 IU, 0.2 IU ו-0.1 IU. במקביל (מטעמי בטיחות) הקצב הבזאלי מוגדר ל-0 יח'/שעה לתקופה מסוימת כדי למנוע מנת יתר (**'zero-temping'**). כך המערכת יכולה להתאים את הסוכר בדם מהר יותר מאשר באמצעות העלאת הבזאלי הזמני ב-**AMA**.
 
-Thanks to SMB, it may be sufficient for meals containing only "slow" carbs to inform the system of the planned amount of carbohydrate and leave the rest to **AAPS**. עם זאת, זה עלול להוביל לשיאים גבוהים יותר לאחר הארוחה מכיוון שלא ניתן בולוס מראש. Or you can give, if necessary with pre-bolusing, a **start bolus**, which **only partly** covers the carbohydrates (e.g. 2/3 of the estimated amount) and let **SMB** deliver the rest of the insulin.
+הודות ל-SMB, בארוחות המכילות רק פחמימות "איטיות" ייתכן שיספיק ליידע את המערכת על כמות הפחמימות המתוכננת ולהשאיר את השאר ל-**AAPS**. עם זאת, זה עלול להוביל לשיאים גבוהים יותר לאחר הארוחה מכיוון שלא ניתן בולוס מראש. לחלופין, ניתן לתת **בולוס התחלתי**, במידת הצורך מראש, המכסה את הפחמימות **באופן חלקי בלבד** (למשל 2/3 מהכמות המשוערת), ולאפשר ל-**SMB** לתת את יתר האינסולין.
 
 ![SMB בגרף IOB](../images/SMBs.png)
 
 SMB מוצגים ב[גרף ה-IOB](#aaps-screens-iob) כמשולשים כחולים. [לחיצה ארוכה](#aaps-screens-graph-press-and-hold) על הגרף במקום של משולש מראה כמה אינסולין ניתן; אפשר גם להשתמש ב[היסטוריית טיפולים](#aaps-screens-treatments).
 
-**SMB's** features contain some safety mechanisms:
+התכונות של **SMB** כוללות מספר מנגנוני בטיחות:
 
-1. **Largest single SMB dose**  
-  The largest single SMB dose can only be the smallest value of:
+1. **מנת SMB יחידה מרבית**  
+  מנת SMB יחידה מרבית יכולה להיות רק הערך הקטן ביותר מבין:
   
         * ערך שמתאים לקצב הבזאלי הנוכחי (כפי ש-autosens התאים אותו) למשך הזמן שהוגדר ב"מספר דקות בזאלי מרבי להגבלת SMB", למשל כמות הבזאלי ל-30 הדקות הבאות, או
         * מחצית מכמות האינסולין שנדרשת כרגע, או
@@ -88,32 +88,32 @@ SMB מוצגים ב[גרף ה-IOB](#aaps-screens-iob) כמשולשים כחול�
       
 
 2. **קצבים בזאליים זמניים נמוכים**  
-  קצבים בזאליים זמניים נמוכים (המכונים 'low temps') או קצבים בזאליים זמניים של 0 U/h (המכונים 'zero-temps') מופעלים יותר ב-**SMB**. This is by design for safety reasons and has no negative effects if the **Profile** is set correctly. בגרף הראשי, עקומת האינסולין הפעיל (IOB, קו צהוב דק) משמעותית יותר ממהלך הקצבים הבזאליים הזמניים.
+  קצבים בזאליים זמניים נמוכים (המכונים 'low temps') או קצבים בזאליים זמניים של 0 U/h (המכונים 'zero-temps') מופעלים יותר ב-**SMB**. זהו חלק מהתכנון מטעמי בטיחות, ואין לכך השפעות שליליות אם ה-**פרופיל** מוגדר נכון. בגרף הראשי, עקומת האינסולין הפעיל (IOB, קו צהוב דק) משמעותית יותר ממהלך הקצבים הבזאליים הזמניים.
 
-3. **Un-Announced Meals**  
-  Additional calculations to predict the course of glucose, e.g. by **UAM** (un-announced meals). Even without manual carbohydrate input from the user, **UAM** can automatically detect a significant increase in glucose levels due to meals, adrenaline or other influences and try to adjust this with **SMB**. ליתר בטחון זה עובד גם הפוך ויכול לעצור את ה-SMB מוקדם יותר אם מתרחשת ירידה מהירה באופן בלתי צפוי בסוכר שבדם. זו הסיבה לכך שעל UAM להיות תמיד מופעל עם SMB.
+3. **ארוחות שלא דווחו**  
+  חישובים נוספים לחיזוי מהלך הגלוקוז, למשל באמצעות **UAM** (ארוחות שלא דווחו). גם ללא הזנה ידנית של פחמימות על ידי המשתמש, **UAM** יכול לזהות אוטומטית עלייה משמעותית ברמות הגלוקוז עקב ארוחות, אדרנלין או השפעות אחרות, ולנסות להתאים אותה באמצעות **SMB**. ליתר בטחון זה עובד גם הפוך ויכול לעצור את ה-SMB מוקדם יותר אם מתרחשת ירידה מהירה באופן בלתי צפוי בסוכר שבדם. זו הסיבה לכך שעל UAM להיות תמיד מופעל עם SMB.
 
 SMB לא מחליט לבד שצריך אינסולין — הוא מסתמך על אותן תחזיות סוכר משולבות (eventual BG, zero-temp, COB, UAM) שמתוארות ב[איך AAPS הופך תחזיות להחלטה על מינון](#aaps-screens-how-predictions-become-a-dosing-decision). SMB ו-zero-temping הם פשוט שני הכלים ש-AAPS משתמש בהם כדי לפעול לפי ההחלטה הזו.
 
-**You must have started [objective 9](#objectives-objective9) to use SMB.**
+**יש להתחיל את [משימה 9](#objectives-objective9) כדי להשתמש ב-SMB.**
 
 ראו גם [תיעוד oref1/SMB של OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html#understanding-super-micro-bolus-smb) להסבר הטכני המלא, או [המידע של Tim על SMB](https://www.diabettech.com/artificial-pancreas/understanding-smb-and-oref1/) לסקירה מהקהילה.
 
-The settings for OpenAPS SMB are described below.
+הגדרות OpenAPS SMB מתוארות להלן.
 
 (Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)=
 
 ### קצב בזאלי מרבי
 
-הגדרת בטיחות זו קובעת את הקצב הבזאלי הזמני המרבי שמשאבת האינסולין יכולה לספק. It is also known as **max-basal**.
+הגדרת בטיחות זו קובעת את הקצב הבזאלי הזמני המרבי שמשאבת האינסולין יכולה לספק. הוא מכונה גם **max-basal**.
 
-The value is measured in units per hour (U/h). מומלץ להגדיר ערך סביר. A good recommendation for setting this parameter is:
+The value is measured in units per hour (U/h). מומלץ להגדיר ערך סביר. המלצה טובה להגדרת פרמטר זה היא:
 
 **MAX-BASAL = הקצב הבזאלי הגבוה ביותר x 4**
 
 למשל, אם הקצב הבזאלי הגבוה ביותר בפרופיל שלכם היה 0.5 U/h, ניתן להכפיל אותו ב-4 ולקבל ערך של 2 U/h.
 
-**AAPS** מגביל את הערך הזה ב'מגבלה קשיחה' לפי [הגדרות ← בטיחות ← גיל המטופל](#preferences-patient-type). The hard limits are as follows:
+**AAPS** מגביל את הערך הזה ב'מגבלה קשיחה' לפי [הגדרות ← בטיחות ← גיל המטופל](#preferences-patient-type). המגבלות הקשיחות הן:
 
 - ילד/ה: 2
 - מתבגר/ת: 5
@@ -121,24 +121,24 @@ The value is measured in units per hour (U/h). מומלץ להגדיר ערך ס
 - מבוגר/ת עם תנגודת אינסולין גבוהה: 12
 - הריון: 25
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*ראו גם [סקירת המגבלות הקבועות בקוד](#Open-APS-features-overview-of-hard-coded-limits).*
 
 (Open-APS-features-maximum-total-iob-openaps-cant-go-over)=
 
 ### IOB מרבי עבור SMB
 
-This value determines the maximum **Insulin on Board** (basal and bolus IOB) that **AAPS** will remain under while running in closed loop mode. It is also known as **maxIOB**.
+ערך זה קובע את כמות ה-**אינסולין הפעיל** המרבית (IOB מבזאלי ומבולוס) ש-**AAPS** יישאר מתחתיה בעת פעולה במצב לולאה סגורה. הוא מכונה גם **maxIOB**.
 
-If the current IOB (e.g. after a meal bolus) is above the defined value, the loop stops dosing insulin until the IOB limit is below the given value.
+אם האינסולין הפעיל הנוכחי (למשל לאחר בולוס ארוחה) גבוה מהערך שהוגדר, הלולאה מפסיקה לתת אינסולין עד שהאינסולין הפעיל יורד מתחת לערך הנתון.
 
-A good start for setting this parameter is:
+נקודת התחלה טובה להגדרת פרמטר זה היא:
 
       maxIOB = בולוס ארוחה ממוצע + פי 3 מהמינון הבזאלי היומי המרבי
     
 
-Be careful and patient when adjusting your **max-IOB**. It is different for everyone and can also depend on the average total daily dose (TDD).
+היו זהירים וסבלניים בעת התאמת **max-IOB** שלכם. הוא שונה אצל כל אדם ועשוי גם להיות תלוי במינון היומי הכולל הממוצע (TDD).
 
-**AAPS** מגביל את הערך הזה ב'מגבלה קשיחה' לפי [הגדרות ← בטיחות ← גיל המטופל](#preferences-patient-type). The hard limits are as follows:
+**AAPS** מגביל את הערך הזה ב'מגבלה קשיחה' לפי [הגדרות ← בטיחות ← גיל המטופל](#preferences-patient-type). המגבלות הקשיחות הן:
 
 - ילד/ה: 7
 - מתבגר/ת: 13
@@ -146,21 +146,21 @@ Be careful and patient when adjusting your **max-IOB**. It is different for ever
 - מבוגר/ת עם תנגודת אינסולין גבוהה: 30
 - הריון: 70
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*ראו גם [סקירת המגבלות הקבועות בקוד](#Open-APS-features-overview-of-hard-coded-limits).*
 
-Note : When using **SMB**, the **max-IOB** is calculated differently than in AMA. In **AMA**, maxIOB is a safety-parameter for basal **IOB**, while in SMB-mode, it also includes bolus IOB.
+הערה: בשימוש ב-**SMB**, **max-IOB** מחושב אחרת מאשר ב-AMA. ב-**AMA**, maxIOB הוא פרמטר בטיחות ל-**IOB** מבזאלי, ואילו במצב SMB הוא כולל גם IOB מבולוס.
 
 ### שימוש ברגישות דינמית
 
-This is the [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) feature. When enabled, new settings become available. Settings are explained on the [DynamicISF](#dyn-isf-preferences) page.
+זוהי תכונת [DynamicISF](../DailyLifeWithAaps/DynamicISF.md). כאשר היא מופעלת, הגדרות חדשות נעשות זמינות. ההגדרות מוסברות בדף [DynamicISF](#dyn-isf-preferences).
 
 ### שימוש ב-Autosens
 
-This is the [Autosens](#Open-APS-features-autosens) feature. כשמשתמשים ב-DynamicISF אי אפשר להשתמש ב-Autosens, כי אלה שני אלגוריתמים שונים שמשנים את אותו משתנה (הרגישות).
+זוהי תכונת [Autosens](#Open-APS-features-autosens). כשמשתמשים ב-DynamicISF אי אפשר להשתמש ב-Autosens, כי אלה שני אלגוריתמים שונים שמשנים את אותו משתנה (הרגישות).
 
-Autosens looks at blood glucose deviations (positive/negative/neutral). הוא ינסה לקבוע את מידת הרגישות או התנגודת שלכם על סמך סטיות אלה, ולהתאים לפיהן את הקצב הבזאלי ואת ISF.
+Autosens בוחן סטיות בסוכר בדם (חיוביות, שליליות או ניטרליות). הוא ינסה לקבוע את מידת הרגישות או התנגודת שלכם על סמך סטיות אלה, ולהתאים לפיהן את הקצב הבזאלי ואת ISF.
 
-When enabled, new settings become available.
+כאשר היא מופעלת, הגדרות חדשות נעשות זמינות.
 
 #### רגישות מעלה את היעד
 
@@ -178,11 +178,11 @@ When enabled, new settings become available.
 
 ההגדרה הזו זמינה כאשר "שימוש ברגישות דינמית" או "שימוש ב-Autosens" מופעלת.
 
-### Enable SMB
+### הפעלת SMB
 
-Enable this to use SMB functionality. If disabled, no **SMBs** will be given.
+הפעילו אפשרות זו כדי להשתמש בתכונת SMB. אם היא מושבתת, לא יינתנו **בולוסי SMB**.
 
-When enabled, new settings become available.
+כאשר היא מופעלת, הגדרות חדשות נעשות זמינות.
 
 (Open-APS-features-enable-smb-with-high-temp-targets)=
 
@@ -198,15 +198,15 @@ When enabled, new settings become available.
 
 #### Enable SMB always
 
-אם ההגדרה הזו מופעלת, SMB מופעל תמיד (בלי תלות ב-COB, ביעדים זמניים או בבולוסים). If this setting is enabled, the rest of the enable settings below will have no effect. עם זאת, אם **הפעלת SMB עם יעד זמני גבוה** מושבתת ומוגדר יעד זמני גבוה, בולוסי SMB יושבתו.
+אם ההגדרה הזו מופעלת, SMB מופעל תמיד (בלי תלות ב-COB, ביעדים זמניים או בבולוסים). אם הגדרה זו מופעלת, לשאר הגדרות ההפעלה להלן לא תהיה השפעה. עם זאת, אם **הפעלת SMB עם יעד זמני גבוה** מושבתת ומוגדר יעד זמני גבוה, בולוסי SMB יושבתו.
 
-This setting is only available if **AAPS** detects that you are using a [reliable BG source](#GettingStarted-TrustedBGSource), with advanced filtering. FreeStyle Libre 1 is not considered a reliable source due to the risk of infinitely repeating old BG data in case of sensor failure.
+הגדרה זו זמינה רק אם **AAPS** מזהה שאתם משתמשים ב-[מקור סוכר אמין](#GettingStarted-TrustedBGSource) עם סינון מתקדם. FreeStyle Libre 1 אינו נחשב למקור אמין עקב הסיכון לחזרה אינסופית על נתוני סוכר ישנים במקרה של כשל בחיישן.
 
-Noisy data could cause **AAPS** to believe BG is rising really fast, resulting in the administration of unnecessary SMBs. For more information about noise and data smoothing, see [here](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+נתונים רועשים עלולים לגרום ל-**AAPS** להאמין שהסוכר עולה מהר מאוד, וכתוצאה מכך לתת בולוסי SMB מיותרים. למידע נוסף על רעש והחלקת נתונים, ראו [כאן](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 #### הפעלת SMB עם פחמימות פעילות (COB)
 
-If this setting is enabled, SMB is enabled when the COB is greater than 0.
+אם הגדרה זו מופעלת, SMB מופעל כאשר COB גדול מ-0.
 
 הגדרה זו אינה מוצגת אם "הפעלת SMB תמיד" מופעלת.
 
@@ -216,20 +216,20 @@ If this setting is enabled, SMB is enabled when the COB is greater than 0.
 
 הגדרה זו אינה מוצגת אם "הפעלת SMB תמיד" מופעלת.
 
-#### Enable SMB after carbs
+#### הפעלת SMB אחרי פחמימות
 
 אם ההגדרה מופעלת, SMB מופעל למשך 6 שעות אחרי רישום פחמימות, גם אם COB הגיע ל-0.
 
-For safety reasons, this setting is only available if **AAPS** detects that you are using a reliable BG source. היא אינה מוצגת אם "הפעלת SMB תמיד" מופעלת.
+מטעמי בטיחות, הגדרה זו זמינה רק אם **AAPS** מזהה שאתם משתמשים במקור סוכר אמין. היא אינה מוצגת אם "הפעלת SMB תמיד" מופעלת.
 
-This setting is only available if **AAPS** detects that you are using a [reliable BG source,](#GettingStarted-TrustedBGSource) with advanced filtering. FreeStyle Libre 1 is not considered a reliable source due to the risk of infinitely repeating old BG data in case of sensor failure.
+הגדרה זו זמינה רק אם **AAPS** מזהה שאתם משתמשים ב-[מקור סוכר אמין,](#GettingStarted-TrustedBGSource) עם סינון מתקדם. FreeStyle Libre 1 אינו נחשב למקור אמין עקב הסיכון לחזרה אינסופית על נתוני סוכר ישנים במקרה של כשל בחיישן.
 
-Noisy data could cause **AAPS** to believe BG is rising really fast, resulting in the administration of unnecessary SMBs. למידע נוסף על רעש והחלקת נתונים, ראו [כאן](../CompatibleCgms/SmoothingBloodGlucoseData.md).  
+נתונים רועשים עלולים לגרום ל-**AAPS** להאמין שהסוכר עולה מהר מאוד, וכתוצאה מכך לתת בולוסי SMB מיותרים. למידע נוסף על רעש והחלקת נתונים, ראו [כאן](../CompatibleCgms/SmoothingBloodGlucoseData.md).  
 הגדרה זו אינה מוצגת אם "הפעלת SMB תמיד" מופעלת.
 
 #### מרווח SMB
 
-This feature limits the frequency of SMBs. This value determines the minimum time between SMBs. Note that the loop runs every time a glucose value comes in (generally 5 minutes). הפחיתו 2 דקות כדי לתת ללולאה זמן נוסף להשלמת הפעולה. E.g. if you want SMB to be given every loop run, set this to 3 minutes.
+תכונה זו מגבילה את תדירות בולוסי SMB. ערך זה קובע את הזמן המזערי בין בולוסי SMB. שימו לב שהלולאה פועלת בכל פעם שמתקבל ערך גלוקוז (בדרך כלל כל 5 דקות). הפחיתו 2 דקות כדי לתת ללולאה זמן נוסף להשלמת הפעולה. למשל, אם ברצונכם ש-SMB יינתן בכל הפעלת לולאה, הגדירו ערך זה ל-3 דקות.
 
 Default value: 3 min.
 
@@ -237,11 +237,11 @@ Default value: 3 min.
 
 #### מספר דקות בזאלי מרבי להגבלת SMB
 
-This is an important safety setting. This value determines how much SMB can be given based on the amount of basal insulin in a given time, when it is covered by COBs.
+זוהי הגדרת בטיחות חשובה. ערך זה קובע כמה SMB ניתן לתת על סמך כמות האינסולין הבזאלי בפרק זמן נתון, כאשר הוא מכוסה בפחמימות פעילות (COB).
 
-Making this value larger allows the SMB to be more aggressive. You should start with the default value of 30 minutes. After some experience, increase the value in 15 minutes increments and observe the effects over multiple meals.
+הגדלת ערך זה מאפשרת ל-SMB להיות אגרסיבי יותר. עליכם להתחיל בערך ברירת המחדל של 30 דקות. לאחר צבירת ניסיון, הגדילו את הערך בצעדים של 15 דקות ובחנו את ההשפעות לאורך מספר ארוחות.
 
-It is recommended not to set the value higher than 90 minutes, as this would lead to a point where the algorithm might not be able to accommodate a decreasing BG with 0 U/h basal ('zero-temp'). You should also set alarms, especially if you are still testing new settings, which will warn you well before a hypo.
+מומלץ לא להגדיר ערך גבוה מ-90 דקות, מכיוון שהדבר עלול להביא למצב שבו האלגוריתם לא יוכל להתמודד עם ירידת סוכר באמצעות בזאלי של 0 U/h ('zero-temp'). כדאי גם להגדיר התראות שיזהירו אתכם זמן רב לפני היפוגליקמיה, במיוחד אם אתם עדיין בודקים הגדרות חדשות.
 
 Default value: 30 min.
 
@@ -257,15 +257,15 @@ Default value: 30 min.
 
 ### Enable UAM
 
-With this option enabled, the SMB algorithm can recognize unannounced meals. This is helpful if you forget to tell **AAPS** about your carbs or estimate your carbs wrong and the amount of entered carbs is wrong or if a meal with lots of fat and protein has a longer duration than expected. Without any carb entry, UAM can recognize fast glucose increase caused by carbs, adrenaline, etc., and tries to adjust it with SMBs. This also works the opposite way: if there is a fast glucose decrease, it can stop SMBs earlier.
+כאשר אפשרות זו מופעלת, אלגוריתם SMB יכול לזהות ארוחות שלא דווחו. הדבר מועיל אם שכחתם לדווח ל-**AAPS** על הפחמימות, אם הערכתם אותן באופן שגוי ולכן הכמות שהוזנה שגויה, או אם ארוחה עם הרבה שומן וחלבון נמשכת יותר מהצפוי. ללא כל הזנת פחמימות, UAM יכול לזהות עלייה מהירה בגלוקוז עקב פחמימות, אדרנלין וכדומה, ולנסות להתאים אותה באמצעות בולוסי SMB. הדבר פועל גם בכיוון ההפוך: אם יש ירידה מהירה בגלוקוז, הוא יכול להפסיק את בולוסי SMB מוקדם יותר.
 
-**Therefore, UAM should always be activated when using SMB.**
+**לכן יש להפעיל UAM תמיד בעת שימוש ב-SMB.**
 
 (key-aaps-features-minimal-carbs-required-for-suggestion)=
 
 ### סף דרישת פחמימות
 
-Minimum grams of carbs to display a carbs suggestion alert. Eating of additional carbs will be suggested when the reference design detects that it requires carbs. In this case you will receive a notification which can be snoozed for 5, 15 or 30 minutes.
+כמות הפחמימות המזערית בגרמים להצגת התראה עם הצעת פחמימות. תוצע אכילת פחמימות נוספות כאשר תכנון הייחוס מזהה שנדרשות פחמימות. במקרה זה תקבלו התראה שניתן לדחות למשך 5, 15 או 30 דקות.
 
 הודעות של דרישה לפחמימות יכולות להישלח ל-Nightscout אם תרצו, ובמקרה זה תוצג ותשודר הודעה.
 
@@ -279,13 +279,13 @@ Minimum grams of carbs to display a carbs suggestion alert. Eating of additional
 
 **שימוש תמיד בדלתא ממוצעת קצרת טווח במקום בדלתא הפשוטה** אם תפעילו תכונה זו, **AAPS** ישתמש בממוצע הקצר של הדלתא/הסוכר בדם מ-15 הדקות האחרונות, שהוא בדרך כלל ממוצע שלושת הערכים האחרונים. כך **AAPS** יציב יותר עם מקורות נתונים רועשים כמו xDrip ו-Libre.
 
-**מכפיל בטיחות יומי מרבי** זוהי מגבלת בטיחות חשובה. The default setting (which is unlikely to need adjusting) is 3. משמעות הדבר היא של-**AAPS** לעולם לא תותר הגדרת בזאלי זמני הגבוה מ-3x הקצב הבזאלי השעתי הגבוה ביותר שתוכנת במשאבה ו/או בפרופיל המשתמש. דוגמה: אם הקצב הבזאלי הגבוה ביותר שלכם הוא 1.0 U/h ומכפיל הבטיחות היומי המרבי הוא 3, **AAPS** יכול להגדיר בזאלי זמני מרבי של 3.0 U/h (= 3 x 1.0 U/h).
+**מכפיל בטיחות יומי מרבי** זוהי מגבלת בטיחות חשובה. הגדרת ברירת המחדל (שלא סביר שתצריך התאמה) היא 3. משמעות הדבר היא של-**AAPS** לעולם לא תותר הגדרת בזאלי זמני הגבוה מ-3x הקצב הבזאלי השעתי הגבוה ביותר שתוכנת במשאבה ו/או בפרופיל המשתמש. דוגמה: אם הקצב הבזאלי הגבוה ביותר שלכם הוא 1.0 U/h ומכפיל הבטיחות היומי המרבי הוא 3, **AAPS** יכול להגדיר בזאלי זמני מרבי של 3.0 U/h (= 3 x 1.0 U/h).
 
-Default value: 3 (shouldn’t be changed unless you really need to and know what you are doing)
+ערך ברירת המחדל: 3 (אין לשנותו אלא אם הדבר נחוץ באמת ואתם יודעים מה אתם עושים)
 
-**מכפיל בטיחות לבזאלי הנוכחי** זוהי מגבלת בטיחות חשובה נוספת. The default setting (which is also unlikely to need adjusting) is 4. משמעות הדבר היא של-**AAPS** לעולם לא תותר הגדרת בזאלי זמני הגבוה מ-4x הקצב הבזאלי השעתי הנוכחי שתוכנת במשאבה ו/או בפרופיל המשתמש.
+**מכפיל בטיחות לבזאלי הנוכחי** זוהי מגבלת בטיחות חשובה נוספת. הגדרת ברירת המחדל (שגם היא לא צפויה להצריך התאמה) היא 4. משמעות הדבר היא של-**AAPS** לעולם לא תותר הגדרת בזאלי זמני הגבוה מ-4x הקצב הבזאלי השעתי הנוכחי שתוכנת במשאבה ו/או בפרופיל המשתמש.
 
-Default value: 4 (shouldn’t be changed unless you really need to and know what you are doing)
+ערך ברירת המחדל: 4 (אין לשנותו אלא אם הדבר נחוץ באמת ואתם יודעים מה אתם עושים)
 
 * * *
 
@@ -317,19 +317,19 @@ Default value: 4 (shouldn’t be changed unless you really need to and know what
 
 (Open-APS-features-advanced-meal-assist-ama)=
 
-## Advanced Meal Assist (AMA)
+## סיוע מתקדם לארוחות (AMA)
 
-AMA, the short form of "advanced meal assist" is an OpenAPS feature from 2017 (oref0). OpenAPS Advanced Meal Assist (AMA) allows the system to high-temp more quickly after a meal bolus if you enter carbs reliably.
+AMA, קיצור של "advanced meal assist", הוא תכונה של OpenAPS משנת 2017 (oref0). הסיוע המתקדם לארוחות (AMA) של OpenAPS מאפשר למערכת להגדיר בזאלי זמני גבוה מהר יותר לאחר בולוס ארוחה, אם אתם מזינים פחמימות באופן אמין.
 
-You can find more information in the [OpenAPS documentation](https://newer-docs.readthedocs.io/en/latest/docs/walkthrough/phase-4/advanced-features.html#advanced-meal-assist-or-ama).
+ניתן למצוא מידע נוסף ב[תיעוד OpenAPS](https://newer-docs.readthedocs.io/en/latest/docs/walkthrough/phase-4/advanced-features.html#advanced-meal-assist-or-ama).
 
 ### קצב בזאלי מרבי ("max-basal" ב-OpenAPS)
 
 הגדרת בטיחות זו עוזרת למנוע מ-**AAPS** לתת אי פעם קצב בזאלי גבוה באופן מסוכן, ומגבילה את הקצב הבזאלי הזמני ל-x U/h. מומלץ להגדיר ערך סביר. המלצה טובה היא לקחת את הקצב הבזאלי הגבוה ביותר בפרופיל שלכם ולהכפיל אותו ב-4, ולפחות ב-3. לדוגמה, אם הקצב הבזאלי הגבוה ביותר בפרופיל שלכם הוא 1.0 U/h, ניתן להכפיל אותו ב-4 כדי לקבל ערך של 4 U/h ולהגדיר 4 כפרמטר הבטיחות שלכם.
 
-You cannot choose any value: For safety reason, there is a 'hard limit', which depends on the patient age. The 'hard limit' for maxIOB is lower in AMA than in SMB. For children, the value is the lowest while for insulin resistant adults, it is the biggest.
+לא ניתן לבחור כל ערך: מטעמי בטיחות קיימת מגבלה קשיחה התלויה בגיל המטופל. המגבלה הקשיחה של maxIOB נמוכה יותר ב-AMA מאשר ב-SMB. לילדים הערך הוא הנמוך ביותר, ואילו למבוגרים עם תנגודת לאינסולין הוא הגבוה ביותר.
 
-The hardcoded parameters in **AAPS** are:
+הפרמטרים הקבועים בקוד של **AAPS** הם:
 
 - ילד/ה: 2
 - מתבגר/ת: 5
@@ -337,13 +337,13 @@ The hardcoded parameters in **AAPS** are:
 - מבוגר/ת עם תנגודת אינסולין גבוהה: 12
 - הריון: 25
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*ראו גם [סקירת המגבלות הקבועות בקוד](#Open-APS-features-overview-of-hard-coded-limits).*
 
 ### IOB מרבי עבור AMA
 
-פרמטר זה מגביל את הכמות המרבית של אינסולין בזאלי פעיל שבה **AAPS** עדיין פועל. If the IOB is higher, it stops giving additional basal insulin until the basal IOB is under the limit.
+פרמטר זה מגביל את הכמות המרבית של אינסולין בזאלי פעיל שבה **AAPS** עדיין פועל. אם האינסולין הפעיל גבוה יותר, הוא מפסיק לתת אינסולין בזאלי נוסף עד שהאינסולין הבזאלי הפעיל יורד מתחת למגבלה.
 
-ערך ברירת המחדל הוא 2, אך כדאי להעלות פרמטר זה בהדרגה כדי לראות עד כמה הוא משפיע עליכם ואיזה ערך מתאים ביותר. הערך שונה אצל כל אחד ותלוי גם במינון היומי הכולל הממוצע (TDD). מטעמי בטיחות קיימת מגבלה התלויה בגיל המטופל. The 'hard limit' for maxIOB is lower in AMA than in SMB.
+ערך ברירת המחדל הוא 2, אך כדאי להעלות פרמטר זה בהדרגה כדי לראות עד כמה הוא משפיע עליכם ואיזה ערך מתאים ביותר. הערך שונה אצל כל אחד ותלוי גם במינון היומי הכולל הממוצע (TDD). מטעמי בטיחות קיימת מגבלה התלויה בגיל המטופל. המגבלה הקשיחה של maxIOB נמוכה יותר ב-AMA מאשר ב-SMB.
 
 - ילד/ה: 3
 - מתבגר/ת: 5
@@ -351,15 +351,15 @@ The hardcoded parameters in **AAPS** are:
 - מבוגר/ת עם תנגודת אינסולין גבוהה: 12
 - הריון: 25
 
-*See also [overview of hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits).*
+*ראו גם [סקירת המגבלות הקבועות בקוד](#Open-APS-features-overview-of-hard-coded-limits).*
 
 ### שימוש ב-Autosens (AMA)
 
-Here, you can choose, if you want to use the [sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md) autosens or not.
+כאן ניתן לבחור אם להשתמש ב-autosens ל[זיהוי רגישות](../DailyLifeWithAaps/SensitivityDetectionAndCob.md) או לא.
 
 ### Autosens מתאים את היעדים
 
-אם אפשרות זו מופעלת, autosens יכול להתאים גם את היעדים (בנוסף לבזאלי ול-ISF). This lets **AAPS** work more 'aggressive' or not. כך ייתכן שהיעד יושג מהר יותר.
+אם אפשרות זו מופעלת, autosens יכול להתאים גם את היעדים (בנוסף לבזאלי ול-ISF). הדבר מאפשר ל-**AAPS** לפעול באופן אגרסיבי יותר או פחות. כך ייתכן שהיעד יושג מהר יותר.
 
 ### Advanced Settings
 
@@ -368,13 +368,13 @@ Here, you can choose, if you want to use the [sensitivity detection](../DailyLif
 
 **שימוש תמיד בדלתא ממוצעת קצרת טווח במקום בדלתא הפשוטה** אם תפעילו תכונה זו, **AAPS** ישתמש בממוצע הקצר של הדלתא/הסוכר בדם מ-15 הדקות האחרונות, שהוא בדרך כלל ממוצע שלושת הערכים האחרונים. כך **AAPS** פועל ביציבות רבה יותר עם מקורות נתונים רועשים כמו xDrip ו-Libre.
 
-**מכפיל בטיחות יומי מרבי** זוהי מגבלת בטיחות חשובה. The default setting (which is unlikely to need adjusting) is 3. משמעות הדבר היא של-**AAPS** לעולם לא יהיה מותר להגדיר קצב בזאלי זמני הגדול מ-3x הקצב הבזאלי השעתי הגבוה ביותר שתוכנת במשאבת המשתמש. דוגמה: אם הקצב הבזאלי הגבוה ביותר שלכם הוא 1.0 U/h ומכפיל הבטיחות היומי המרבי הוא 3, **AAPS** יכול להגדיר בזאלי זמני מרבי של 3.0 U/h (= 3 x 1.0 U/h).
+**מכפיל בטיחות יומי מרבי** זוהי מגבלת בטיחות חשובה. הגדרת ברירת המחדל (שלא סביר שתצריך התאמה) היא 3. משמעות הדבר היא של-**AAPS** לעולם לא יהיה מותר להגדיר קצב בזאלי זמני הגדול מ-3x הקצב הבזאלי השעתי הגבוה ביותר שתוכנת במשאבת המשתמש. דוגמה: אם הקצב הבזאלי הגבוה ביותר שלכם הוא 1.0 U/h ומכפיל הבטיחות היומי המרבי הוא 3, **AAPS** יכול להגדיר בזאלי זמני מרבי של 3.0 U/h (= 3 x 1.0 U/h).
 
-Default value: 3 (shouldn’t be changed unless you really need to and know what you are doing)
+ערך ברירת המחדל: 3 (אין לשנותו אלא אם הדבר נחוץ באמת ואתם יודעים מה אתם עושים)
 
-**מכפיל בטיחות לבזאלי הנוכחי** זוהי מגבלת בטיחות חשובה נוספת. The default setting (which is also unlikely to need adjusting) is 4. משמעות הדבר היא של-**AAPS** לעולם לא יהיה מותר להגדיר קצב בזאלי זמני הגדול מ-4x הקצב הבזאלי השעתי הנוכחי שתוכנת במשאבת המשתמש.
+**מכפיל בטיחות לבזאלי הנוכחי** זוהי מגבלת בטיחות חשובה נוספת. הגדרת ברירת המחדל (שגם היא לא צפויה להצריך התאמה) היא 4. משמעות הדבר היא של-**AAPS** לעולם לא יהיה מותר להגדיר קצב בזאלי זמני הגדול מ-4x הקצב הבזאלי השעתי הנוכחי שתוכנת במשאבת המשתמש.
 
-Default value: 4 (shouldn’t be changed unless you really need to and know what you are doing)
+ערך ברירת המחדל: 4 (אין לשנותו אלא אם הדבר נחוץ באמת ואתם יודעים מה אתם עושים)
 
 **מחלק DIA למעכב בולוס** התכונה "מעכב בולוס" (bolus snooze) פועלת אחרי בולוס ארוחה. **AAPS** לא מגדיר קצבים בזאליים זמניים נמוכים אחרי ארוחה, במשך פרק זמן של DIA חלקי הפרמטר "מעכב בולוס". The default value is 2. כלומר, עם DIA של 5 שעות, "מעכב הבולוס" יימשך 5 שעות : 2 = 2.5 שעות.
 
@@ -384,7 +384,7 @@ Default value: 2
 
 (Open-APS-features-overview-of-hard-coded-limits)=
 
-## Overview of hard-coded limits
+## סקירת המגבלות הקבועות בקוד
 
 |                             | ילד/ה | מתבגר/ת | מבוגר/ת | מבוגר/ת עם תנגודת אינסולין גבוהה | הריון |
 | --------------------------- | ----- | ------- | ------- | -------------------------------- | ----- |

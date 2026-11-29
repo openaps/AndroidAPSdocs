@@ -72,7 +72,7 @@ L'approbation est une étape manuelle. En tant qu’organisation à but non lucr
     
         1. la traduction est approuvée
     
-        1. the sync run between Crowdin and Github finished (once an hour) which creates a PR for GitHub.
+        1. la synchronisation entre Crowdin et GitHub est terminée (une fois par heure), ce qui crée une PR pour GitHub.
     
         1. le PR de Github a été approuvé.
     
@@ -83,11 +83,11 @@ L'approbation est une étape manuelle. En tant qu’organisation à but non lucr
     ```{admonition} Les liens ne sont plus traduits
     :class: note
     
-    Les liens ne sont plus traduits. In the past we had a topic here but this is gone as through migration to Markdown and the myst_parser we explicitly create labels in the english text and propagate these labels under the hood to the languages.
+    Les liens ne sont plus traduits. Avant, il y avait une rubrique ici, mais elle a disparu : avec la migration vers Markdown et myst_parser, nous créons explicitement des labels dans le texte anglais, et ces labels sont propagés en arrière-plan vers les autres langues.
     
     
 
-Vous traduisez le texte qui représente le lien. Please be careful **not** to remove the link, which is represented by a pair of `<0></0>` tags (or other numbers, if there are more links in one paragraph).
+Vous traduisez le texte qui représente le lien. Faites attention à **ne pas** supprimer le lien, qui est représenté par une paire de balises `<0></0>` (ou d'autres numéros s'il y a plusieurs liens dans un paragraphe).
 
 Les relecteurs doivent y faire particulièrement attention !
 

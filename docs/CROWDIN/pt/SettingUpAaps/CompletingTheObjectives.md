@@ -241,10 +241,10 @@ Toque em «**Mais**» por baixo de um objetivo para ver outra vez as suas tarefa
 ![Detalhes de um objetivo concluído](../images/objectives/objective_1_details.png)
 
 (CompletingTheObjectives-go-back-in-objectives)=
-## Go back in objectives
+## Voltar atrás nos objetivos
 
 Se, por qualquer razão, quiser voltar atrás nos **Objetivos**, abra o **Objetivo** concluído com «**Mais**» e toque em «**Repor estado concluído**»:
 
-![Go back in objectives](../images/objectives/Objective_ClearFinished.png)
+![Voltar atrás nos objetivos](../images/objectives/Objective_ClearFinished.png)
 
 Da mesma forma, o **Objetivo** em que está a trabalhar pode ser reiniciado com «**Repor estado iniciado**».

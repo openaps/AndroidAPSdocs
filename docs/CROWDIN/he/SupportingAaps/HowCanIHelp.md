@@ -4,7 +4,7 @@
 
 המפתחים הם הורים, מטפלים, בני משפחה ואנשים עם סוכרת, שעובדים יחד כדי לפתח ולשפר פתרון לצורך נפוץ מאוד. המפתחים תורמים את זמנם הפנוי בחינם, אבל לא הוגן לצפות שהם גם ישלמו עלויות נוספות כדי שמשהו כל כך טוב יהיה קוד פתוח וחינמי לכולם.
 
-*כדי לבדוק מערכת חדשה עד הסוף, המפתחים צריכים טלפון נוסף ומשאבה נוספת, כי אי אפשר להשתמש במערכת על אדם עד שהיא יציבה. Newer models need testing as they become available. Some of the money donated is needed also for the logistical costs of shipping these supplies across countries to the developers. לפעמים נחמד גם לעזור במימון העלויות של המפתחים, כדי שיוכלו לצאת מהחדרים החשוכים שלהם ולהיפגש בכנסים ובאירועים, ולהחליף רעיונות יצירתיים ואנליטיים זה עם זה.*
+*כדי לבדוק מערכת חדשה עד הסוף, המפתחים צריכים טלפון נוסף ומשאבה נוספת, כי אי אפשר להשתמש במערכת על אדם עד שהיא יציבה. יש לבדוק דגמים חדשים יותר כשהם נעשים זמינים. חלק מהכסף הנתרם נחוץ גם לעלויות הלוגיסטיות של משלוח הציוד הזה למפתחים בין מדינות. לפעמים נחמד גם לעזור במימון העלויות של המפתחים, כדי שיוכלו לצאת מהחדרים החשוכים שלהם ולהיפגש בכנסים ובאירועים, ולהחליף רעיונות יצירתיים ואנליטיים זה עם זה.*
 
 (donate-to-aaps)=
 
@@ -18,27 +18,27 @@
 
 ## אני יודע/ת לכתוב קוד! איך משתתפים?
 
-Yay! עיינו ב-issues (בעיות פתוחות) ושאלו בערוץ Discord. תמיד יש הרבה מה לעשות! בחרו קודם משימה קטנה והגישו את בקשת המשיכה (pull request) הראשונה שלכם! :)
+נהדר! עיינו ב-issues (בעיות פתוחות) ושאלו בערוץ Discord. תמיד יש הרבה מה לעשות! בחרו קודם משימה קטנה והגישו את בקשת המשיכה (pull request) הראשונה שלכם! :)
 
 ## אני מכיר/ה את המערכת ויכול/ה לכתוב תיעוד!
 
 מצוין! זו עזרה שמוערכת מאוד, ודרך טובה להעביר הלאה את העזרה שקיבלתם!
 
-* The discord channel regarding the wiki can be found here: [AndroidAPS](https://discord.gg/4fQUWHZ4Mw). 
-* מדריך לביצוע commits בוויקי באנגלית נמצא כאן: [איך ליצור PR](../SupportingAaps/HowToEditTheDocs.md). Other languages are only translated from English and can't be edited for consistency reasons.
+* ערוץ Discord העוסק בוויקי נמצא כאן: [AndroidAPS](https://discord.gg/4fQUWHZ4Mw). 
+* מדריך לביצוע commits בוויקי באנגלית נמצא כאן: [איך ליצור PR](../SupportingAaps/HowToEditTheDocs.md). שפות אחרות מתורגמות רק מאנגלית ואינן ניתנות לעריכה, לשם שמירה על עקביות.
 
 ## אני דובר/ת כמה שפות ורוצה לתרגם את האפליקציה או את התיעוד
 
-If you are translating something for the first time, please start with translating the strings for the app, as this is easier and you will get results faster.
+אם אתם מתרגמים בפעם הראשונה, התחילו בתרגום המחרוזות של האפליקציה, מכיוון שזה קל יותר ותראו תוצאות מהר יותר.
 
-You are welcome to start as a translator for the documentation in parallel or later.
+אתם מוזמנים להתחיל לתרגם את התיעוד במקביל או בהמשך.
 
 ניתן לבדוק את מצב התרגומים בשפות השונות לאפליקציה ולתיעוד [כאן](StateOfTranslations.md).
 
-* If you want to translate **the app** to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidaps).
-* If you want to translate **the docs** to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidapsdocs). 
+* אם ברצונכם לתרגם את **האפליקציה** לשפות אחרות (תודה), השתמשו ב-[crowdin](https://crowdin.com/project/androidaps).
+* אם ברצונכם לתרגם את **התיעוד** לשפות אחרות (תודה), השתמשו ב-[crowdin](https://crowdin.com/project/androidapsdocs). 
 
-Just sign up to CROWDIN, click your language, wait for admin authorization and go ahead!
+פשוט הירשמו ל-CROWDIN, לחצו על השפה שלכם, המתינו לאישור מנהל והתחילו!
 
 ## יש דרכים אחרות לעזור?
 
