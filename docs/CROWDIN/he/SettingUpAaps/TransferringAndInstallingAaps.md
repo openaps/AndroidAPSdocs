@@ -1,6 +1,6 @@
-# Transferring and Installing AAPS on your smartphone
+# העברה והתקנה של AAPS בטלפון החכם
 
-In the previous section, [building **AAPS**](../SettingUpAaps/BuildingAaps.md), you built the **AAPS** app (which is an .apk file) on a computer.
+בסעיף הקודם, [בניית **AAPS**](../SettingUpAaps/BuildingAaps.md), בניתם במחשב את אפליקציית **AAPS** (שהיא קובץ .apk).
 
 השלבים הבאים הם **להעביר** את קובץ ה-APK של **AAPS** (וגם אפליקציות אחרות שאולי תצטרכו, כמו BYODA, xDrip או אפליקציית קליטה אחרת של CGM) לטלפון ה-Android, ואז **להתקין** את האפליקציה (או האפליקציות). אחרי ההתקנה של **AAPS** בטלפון, אפשר להמשיך ל[**הגדרת לולאת AAPS**](../SettingUpAaps/SetupWizard.md).
 
@@ -13,66 +13,66 @@ In the previous section, [building **AAPS**](../SettingUpAaps/BuildingAaps.md), 
 
 ## התקנת AAPS בהקשה על קובץ ה-APK
 
-היום מתקינים את **AAPS** כך: מעבירים את קובץ ה-APK לטלפון ופותחים אותו (מקישים עליו). There are several ways to transfer the **AAPS** APK file from your computer to the smartphone. Here we explain two different ways:
+היום מתקינים את **AAPS** כך: מעבירים את קובץ ה-APK לטלפון ופותחים אותו (מקישים עליו). יש כמה דרכים להעביר את קובץ ה-APK של **AAPS** מהמחשב לטלפון החכם. כאן נסביר שתי דרכים שונות:
 
-* Option 1 -  Use your Google drive (Gdrive)
-* Option 2 -  Use a USB cable
+* אפשרות 1 - שימוש ב־Google Drive ‏(Gdrive)
+* אפשרות 2 - שימוש בכבל USB
 
-Please note that transfer by email might cause difficulties, and is discouraged.
+שימו לב שהעברה באמצעות דוא״ל עלולה לגרום לקשיים ואינה מומלצת.
 
 ```{admonition} Android developer verification
 :class: warning
 Google מתחילה להפעיל [אימות מפתחים ב-Android](#android-developer-verification) מספטמבר 2026 (קודם בברזיל, באינדונזיה, בסינגפור ובתאילנד; בכל העולם ב-2027). במקומות שבהם האימות נאכף, התקנת APK בהקשה על הקובץ — כמו בשתי האפשרויות שלמטה — חסומה. במקרה כזה יש להשתמש באחת מ[שיטות ההתקנה החינמיות](#android-developer-verification-free-methods) בהמשך הדף.
 ```
 
-### Option 1. Use Google drive to transfer files
+### אפשרות 1. שימוש ב־Google Drive להעברת קבצים
 
-Open [Google.com](https://www.google.com/) in your web browser and login to your Google Account.
+פתחו [Google.com](https://www.google.com/) בדפדפן והתחברו לחשבון Google שלכם.
 
-On the right upper side select the Drive app in the Google menu.
+בפינה הימנית העליונה, בחרו באפליקציית Drive מתוך תפריט Google.
 
-![Start Drive App](../images/install/GoogleDriveInWebbrowser.png)
+![הפעלת אפליקציית Drive](../images/install/GoogleDriveInWebbrowser.png)
 
 לחצו על **New** (חדש) בפינה השמאלית העליונה (או לחצו לחיצה ימנית על אזור ריק מתחת לקבצים ולתיקיות) ובחרו **File upload** (העלאת קובץ).
 
-![Upload apk file with Google Drive App](../images/install/GoogleDriveUploadFile.png)
+![העלאת קובץ apk באמצעות אפליקציית Google Drive](../images/install/GoogleDriveUploadFile.png)
 
-The apk file should now be uploaded on Google Drive.
+קובץ ה־apk אמור להיות כעת ב־Google Drive.
 
-#### Use the Google Drive app to execute the apk file for installation
+#### שימוש באפליקציית Google Drive לפתיחת קובץ apk להתקנה
 
-Switch to your mobile and start the Google Drive app. It is a preinstalled app and can be found where the other Google apps are located or with search for the name of the app.
+עברו לטלפון ופתחו את אפליקציית Google Drive. זוהי אפליקציה שמותקנת מראש. ניתן למצוא אותה ליד אפליקציות Google האחרות או בחיפוש לפי שמה.
 
-![start the Google Drive app](../images/install/GoogleDriveMobileAPPLaunch.png)
+![הפעילו את אפליקציית Google Drive](../images/install/GoogleDriveMobileAPPLaunch.png)
 
 כדי להתחיל בהתקנת ה-apk, יש להקיש על שם הקובץ באפליקציית Google Drive בטלפון.
 
-![launch the apk installation](../images/install/GoogleDriveMobileUploadedAPK.png)
+![התחילו בהתקנת ה-apk](../images/install/GoogleDriveMobileUploadedAPK.png)
 
 אם מופיעה הודעת אבטחה שאסור כרגע להתקין אפליקציות מ-Google Drive, הקישו על "Settings" (הגדרות) ואפשרו זאת לזמן קצר, ואחר כך בטלו שוב את ההרשאה, כי השארת ההרשאה פעילה כל הזמן היא סיכון אבטחה.
 
-![Security Notice Google Drive](../images/install/GoogleDriveMobileMissingSecuritySetting.png)
+![הודעת אבטחה של Google Drive](../images/install/GoogleDriveMobileMissingSecuritySetting.png)
 
-![Security Notice Google Drive](../images/install/GoogleDriveMobileSettingSecuritySetting.png)
+![הודעת אבטחה של Google Drive](../images/install/GoogleDriveMobileSettingSecuritySetting.png)
 
 כשההתקנה מסתיימת, השלב הזה הושלם.
 
 סמל **AAPS** אמור להופיע, ואפשר לפתוח את האפליקציה.
 
 ```{warning}
-**IMPORTANT SAFETY NOTICE**
-Did you remember to disallow the installation from Google Drive?
+**הודעת בטיחות חשובה**
+האם זכרתם לבטל את ההרשאה להתקנה מ-Google Drive?
 ```
 
-Please go on with [configuring the AAPS loop](../SettingUpAaps/SetupWizard.md).
+המשיכו ל[הגדרת לולאת AAPS](../SettingUpAaps/SetupWizard.md).
 
-### Option 2. Use a USB cable to transfer files
+### אפשרות 2. שימוש בכבל USB להעברת קבצים
 
 הדרך השנייה להעביר את קובץ ה-apk של AAPS היא עם [כבל USB](https://support.google.com/android/answer/9064445?hl=en).
 
-Transfer the file from its location on your computer to the "downloads" folder on the phone.
+העבירו את הקובץ מהמיקום שלו במחשב לתיקיית "downloads" בטלפון.
 
-On your phone, you will have to allow installation from unknown sources. Explanations of how to do this can be found on the internet (_e.g._ [here](https://www.expressvpn.com/de/support/vpn-setup/enable-apk-installs-android/) or [here](https://www.androidcentral.com/unknown-sources)).
+בטלפון תצטרכו לאפשר התקנה ממקורות לא מוכרים. ניתן למצוא הסברים לכך באינטרנט (_למשל_ [כאן](https://www.expressvpn.com/de/support/vpn-setup/enable-apk-installs-android/) או [כאן](https://www.androidcentral.com/unknown-sources)).
 
 אחרי שגררתם את הקובץ לטלפון, פתחו בטלפון את התיקייה "Downloads" (הורדות) והקישו על קובץ ה-apk של AAPS:
 
@@ -99,14 +99,14 @@ On your phone, you will have to allow installation from unknown sources. Explana
 זכרו לכבות שוב את "Allow from this source" אחרי ההתקנה, כי השארת האפשרות פעילה כל הזמן היא סיכון אבטחה.
 ```
 
-Please go on with [configuring the AAPS loop](../SettingUpAaps/SetupWizard.md).
+המשיכו ל[הגדרת לולאת AAPS](../SettingUpAaps/SetupWizard.md).
 
 (transferring-installing-play-protect-warning)=
-## Google Play Protect warning
+## אזהרת Google Play Protect
 
 כשמתקינים את **AAPS**, ייתכן ש-Google Play Protect יזהיר שהאפליקציה לא בטוחה, שהיא נבנתה לגרסה ישנה של Android ושאין בה את הגנות הפרטיות העדכניות.
 
-![Google Play Protect warning](../images/troubleshooting/InstallGPP.png)
+![אזהרת Google Play Protect](../images/troubleshooting/InstallGPP.png)
 
 זה צפוי באפליקציה שבניתם בעצמכם. הקישו על **More details** (פרטים נוספים), ואז על **Install anyway** (להתקין בכל זאת).
 
@@ -261,7 +261,7 @@ Google לא הסבירה איך ההרשמה עובדת כשהרבה אנשים 
 - אפליקציית **AAPS** המותקנת, ההגדרות שלכם וה[משימות](CompletingTheObjectives.md) שלכם.
 - טלפונים בלי שירותי Google, ו[התקנות עם ADB](#android-developer-verification-adb) באופן כללי.
 
-## Where to get help
+## היכן לקבל עזרה
 
 1. **קראו** את [השאלות הנפוצות של Google על אימות מפתחים](https://developer.android.com/developer-verification/guides/faq) לשאלות על האימות עצמו.
 2. **שאלו** בערוץ *#AAPS* ב-[Discord](https://discord.gg/4fQUWHZ4Mw), או באחד מ[ערוצי הקהילה](../GettingHelp/WhereCanIGetHelp.md) האחרים, אם התקנה חסומה.
