@@ -122,7 +122,7 @@ Suivez ces étapes sur Android 16 ; sur les autres versions, les écrans sont u
 
    ![settings_apps_1](../images/setup-wizard/apps_search_blue_13-14.png)    ![settings_apps_2](../images/setup-wizard/apps_search_blue_12.png)    ![settings_apps_3](../images/setup-wizard/apps_search_blue_15.png)
 
-   1. On Android 12 click on `Battery`, on Android 13+ click on `App battery usage`.
+   1. Sur Android 12, appuyez sur `Battery` (Batterie), sur Android 13 et plus, appuyez sur `App battery usage` (Utilisation de la batterie par l'application).
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
@@ -172,7 +172,7 @@ Revenez en arrière avec la flèche en haut à gauche. L'assistant affiche maint
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**NE PERDEZ PAS VOTRE MOT DE PASSE PRINCIPAL**. Notez-le, _p. ex._ sur Google Drive : c'est un bon endroit, car Google en fait une sauvegarde pour vous. Votre smartphone ou PC peuvent vous lâcher et vous pourriez ne pas avoir de sauvegarde locale. Si vous oubliez votre mot de passe principal, il peut être difficile de récupérer la configuration de votre profil et de progresser dans les **Objectifs** par la suite. See [How to reset the master password?](#FAQ-reset-master-password)
+**NE PERDEZ PAS VOTRE MOT DE PASSE PRINCIPAL**. Notez-le, _p. ex._ sur Google Drive : c'est un bon endroit, car Google en fait une sauvegarde pour vous. Votre smartphone ou PC peuvent vous lâcher et vous pourriez ne pas avoir de sauvegarde locale. Si vous oubliez votre mot de passe principal, il peut être difficile de récupérer la configuration de votre profil et de progresser dans les **Objectifs** par la suite. Voir [Comment réinitialiser le mot de passe principal ?](#FAQ-reset-master-password)
 ```
 
 Quand vous avez terminé, appuyez sur « **SUIVANT** » pour passer à l'écran suivant.
@@ -182,7 +182,7 @@ Quand vous avez terminé, appuyez sur « **SUIVANT** » pour passer à l'écra
 
 Cet écran n'est affiché que si **AAPS** trouve des paramètres exportés auparavant dans le répertoire **AAPS** (« Paramètres sauvegardés trouvés »), par exemple quand vous réinstallez l'application ou passez à un nouveau téléphone.
 
-- Pour restaurer votre configuration précédente, appuyez sur « **Importer les paramètres** » : voir [Exporter et importer les paramètres](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Pour restaurer votre configuration précédente, appuyez sur « **Importer les paramètres** » : voir [Exporter et importer les paramètres](../Maintenance/ExportImportSettings.md). Après une importation réussie, l'Assistant de configuration se ferme : les paramètres importés remplacent les étapes restantes.
 - Pour commencer avec une nouvelle configuration, appuyez sur « **SUIVANT** » et continuez avec l'assistant.
 
 ![Importer les paramètres](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Appuyez sur « **URL Nightscout** » et saisissez l'adresse de votre serveur N
 
 Appuyez sur « **Jeton d'accès Nightscout** » et saisissez le jeton d'accès de votre serveur Nightscout. Sans ce jeton, l'accès ne fonctionnera pas. Si vous ne l'avez pas encore, consultez la documentation sur la mise en place du serveur de rapports.
 
-Laissez « **Utiliser les websockets** » activé pour une communication en temps réel avec Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Laissez « **Utiliser les websockets** » activé pour une communication en temps réel avec Nightscout. Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones.
 
 Les autres sections peuvent garder leurs valeurs par défaut pour l'instant. Elles sont décrites ici pour que vous sachiez où les trouver plus tard :
 
@@ -505,7 +505,7 @@ Appuyez sur « **Ouvrir les objectifs** » :
 
 Ici, nous commençons l'objectif 1, même si pour le moment notre configuration n'est pas complètement terminée et ne permet pas de valider cet objectif. Nous n'en sommes qu'au début.
 
-Press the "**Start**" button of **Objective 1**:
+Appuyez sur le bouton « **Départ** » de l'**Objectif 1** :
 
 ![Liste des objectifs](../images/setup-wizard/Wizard-Objectives-List.png)
 
