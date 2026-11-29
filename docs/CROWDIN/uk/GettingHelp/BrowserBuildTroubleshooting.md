@@ -3,7 +3,7 @@
 # Збірка в браузері: усунення проблем
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+На цій сторінці зібрано поради щодо усунення проблем зі [Збіркою в браузері](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
