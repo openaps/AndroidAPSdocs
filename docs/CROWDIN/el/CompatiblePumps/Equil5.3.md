@@ -10,8 +10,8 @@
 ## Δυνατότητες της αντλίας με το AAPS
 
 * Αντλία patch χωρίς σωληνάκι που επικοινωνεί με το **AAPS** μέσω του Bluetooth του τηλεφώνου σας, χωρίς επιπλέον συσκευή επικοινωνίας.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* Το **AAPS** χειρίζεται την Equil ως αυτοκόλλητη αντλία με δεξαμενή 200 U: η κύρια οθόνη δείχνει τις ενδείξεις κατάστασης της αυτοκόλλητης αντλίας. Το γέμισμα της δεξαμενής, η πλήρωση και η αλλαγή μπαταρίας γίνονται στους οδηγούς της αντλίας, γι' αυτό η **Αλλαγή Μπαταρίας Αντλίας** δεν προσφέρεται.
+* Η **Πλήρωση/Γέμισμα** προσφέρεται στο φύλλο **Διαχείριση**, στη γραμμή QuickLaunch και στην ανοιγμένη περιοχή κατάστασης της κύριας οθόνης. Χρησιμοποιήστε την μόνο όταν η αντλία είναι **εκτός της βάσης της**, ώστε η ινσουλίνη να πάει στον αέρα: όπως κάθε πλήρωση, δεν μετράει στο IOB, οπότε μια πλήρωση με την αντλία τοποθετημένη δίνει ινσουλίνη που το κύκλωμα δεν γνωρίζει.
 * Όσο η αντλία είναι σε αναστολή ή σταματημένη, το **AAPS** καταγράφει προσωρινό βασικό ρυθμό 0 U/h, ώστε να μη μετράει βασική ινσουλίνη στο IOB.
 * Τις αλλαγές θερινής ώρας και ζώνης ώρας πρέπει να τις κάνετε χειροκίνητα.
 
@@ -43,7 +43,7 @@
 ![Ρυθμίσεις του οδηγού Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Συναγερμός χαμηλής μπαταρίας**: σας προειδοποιεί όταν η μπαταρία της αντλίας είναι χαμηλή.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Συναγερμός χαμηλής δεξαμενής**: σας προειδοποιεί όταν η ινσουλίνη στη δεξαμενή είναι λίγη.
 * **Ήχος ειδοποίησης**: πώς σας ειδοποιεί η αντλία: **Σίγαση**, **Μόνο δόνηση**, **Μόνο ήχος** ή **Δόνηση και ήχος**.
 * **Ταχύτητα Bolus**: πόσο γρήγορα χορηγείται ένα bolus: **1,5 U/min (κανονική)**, **3 U/min**, **6 U/min** ή **12 U/min**. Ένα πιο γρήγορο bolus μπορεί να δώσει περισσότερους συναγερμούς απόφραξης.
 
