@@ -10,18 +10,18 @@
 
 Это нельзя сделать в публичном репозитории AndroidAPS, поэтому вам нужно создать свою личную копию исходного кода (она называется fork).
 
-## GitHub account
+## Учетная запись GitHub
 
 Если у вас еще нет учетной записи GitHub, [создайте ее](https://github.com/signup).  
-Зарегистрироваться можно с помощью электронной почты или с помощью Google. Follow the registration and verification process.
+Зарегистрироваться можно с помощью электронной почты или с помощью Google. Следуйте подсказкам при регистрации и верификации.
 
-When you have an account, [sign in to GitHub](https://github.com/login).
+После того, как вы создадите учетную запись, [авторизуйтесь в GitHub](https://github.com/login).
 
 ## Fork AndroidAPS
 
-Open the official AndroidAPS repository following [this link](https://github.com/nightscout/AndroidAPS).
+Откройте официальный репозиторий AndroidAPS с помощью [этой ссылки](https://github.com/nightscout/AndroidAPS).
 
-Нажмите на значок fork. This will create a copy inside your own account.
+Нажмите на значок fork. Это создаст копию репозитория в вашем аккаунте.
 
 ![fork_aaps](../images/Building-the-App/CI/ForkAAPS.png)
 
@@ -45,7 +45,7 @@ Open the official AndroidAPS repository following [this link](https://github.com
 **Никогда не удаляйте свой fork, не сделав резервную копию ваших секретов!**
 ```
 
-GitHub now displays your personal copy of AndroidAPS. Не закрывайте эту вкладку браузера.
+Теперь GitHub отображает вашу персональную копию AndroidAPS. Не закрывайте эту вкладку браузера.
 
 ![forked_aaps](../images/Building-the-App/CI/ForkAAPS4.png)
 
