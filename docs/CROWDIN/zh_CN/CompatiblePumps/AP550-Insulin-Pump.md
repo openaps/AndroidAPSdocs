@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# AP550 胰岛素泵
 
-_Insulin Pump uAP 550S_
+_胰岛素泵 uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_如果您使用 uAP 550S，本说明介绍如何配置 AAPS 和您的泵。驱动程序通过低功耗蓝牙（Bluetooth LE）与泵通信。_
 
-The pump runs on standard **AAA batteries**.
+泵使用普通的 **AAA 电池**（7 号电池）。
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## 配对泵
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* 在 AAPS 主界面上，点击左上角的汉堡菜单，然后进入 **配置构建器**。
+* 在泵部分选择 **AP550**。 ![AAPS AP550 配置构建器](../images/AP550/configureBuilder.jpg)
+* AP550 概览界面会打开。点击显示以下文字的连接卡片： **“Insulin pump not bound”**（胰岛素泵未绑定）。您也可以点击底部的 **“Pair”**（配对）按钮。
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![AAPS AP550 概览界面，未配对](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* 配对向导启动。您可以用两种方式找到泵：
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **扫描** — 向导会扫描附近的泵 15 秒，并按名称和序列号列出（泵的序列号在背面的标签上）。在列表中点击您的泵。
+  2. **二维码** — 点击“QR code scan”（扫描二维码），并把相机对准 **泵背面** 的二维码。二维码包含型号和序列号。然后 AAPS 会一直扫描，直到找到这个序列号的泵。
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![AP550 配对向导，扫描](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* AAPS 连接到泵（“Bluetooth is connecting...”，蓝牙正在连接）。
+* **输入泵上显示的 6 位配对码。** 您还必须在泵上确认这个配对码。这和普通的蓝牙配对一样，例如手机和车载音响的配对。 ![AP550 输入配对码](../images/AP550/Enter_pairing_code.jpg)
+* 如果配对码错误，您可以再试一次。第二次输错后，连接会断开，您需要从扫描步骤重新开始。
+* 配对成功后，您会看到“Pump pair successes”（泵配对成功）。点击确定返回概览界面。
 
-## Operating the pump
+## 操作泵
 
-The default password to enter the menu on the pump is **211**.
+进入泵菜单的默认密码是 **211**。
 
 
-### Unlocking the pump
+### 解锁泵
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **双击屏幕上的圆圈**，唤醒屏幕。
+2. 点击 **解锁按钮**。
+3. **向上滑动** 解锁。 ![AP550 解锁泵](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### 泵按钮
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+下表列出了 AP550 泵上的常用按钮及其作用。一张截图可能同时显示多个按钮；这时图片会跨越多行，每个按钮有自己的说明行。
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>按钮</th>
     <th>描述</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="按钮"></td>
+    <td>1：停止泵输注</td>
   </tr>
-  <tr><td>2: bolus</td></tr>
-  <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>2：大剂量</td></tr>
+  <tr><td>3：基础率</td></tr>
+  <tr><td>4：更换输注管路</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="按钮"></td>
+    <td>1：设置</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2：历史</td></tr>
+  <tr><td>3：设备信息</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="基础率菜单"></td>
+    <td>1：常规基础率</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2：临时基础率</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="按钮"></td>
+    <td>1：按百分比设置临时基础率。</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2：按速率设置临时基础率</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="按钮"></td>
+    <td>1：手动大剂量</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2：预设大剂量</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
-    <td>1: Alarm</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="按钮"></td>
+    <td>1：警报</td>
   </tr>
-  <tr><td>2: Time</td></tr>
-  <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>2：时间</td></tr>
+  <tr><td>3：输注</td></tr>
+  <tr><td>4：无线</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="按钮"></td>
+    <td>1：大剂量设置</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2：储药器低量阈值</td></tr>
+  <tr><td>3：最大基础率</td></tr>
+  <tr><td>4：最大大剂量</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### 更换储药器和输注管路
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+每当需要打开输注管道时，都要使用主菜单中的 **更换输注管路** 按钮。有两种情况：
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* 储药器中的胰岛素已用完，需要更换新的储药器：
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550 更换储药器，第 1 至 3 步](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550 更换储药器，第 4 至 6 步](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550 更换储药器，第 7 至 9 步](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550 更换储药器，第 10 至 12 步](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550 更换储药器，第 13 和 14 步](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* 需要更换输注管路（软管和输注导管）：
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550 仅充盈，第 1 至 3 步](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550 仅充盈，第 4 至 6 步](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550 仅充盈，第 7 至 9 步](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550 仅充盈，第 10 至 12 步](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### 泵警报
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+当有事情需要您注意时，泵会显示警报界面。下面的 图片显示了警报在泵上的样子，以及 您可以按的按钮。表中解释了每个警报。
 
 
 <table>
   <tr>
     <th>报警</th>
-    <th>Meaning / what to do</th>
+    <th>含义 / 该怎么做</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="泵警报"></td>
+    <td><strong>H1 泵电池耗尽</strong> — AAA 电池已经没电。请立即更换电池。</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 泵电机异常</strong> — 泵检测到电机故障。请停止使用此泵，并联系您的供应商。</td></tr>
+  <tr><td><strong>H3 胰岛素耗尽</strong> — 胰岛素已用完。无法完成输注。</td></tr>
+  <tr><td><strong>H4 堵塞</strong> — 软管或输注导管堵塞。请检查输注管路，必要时更换。</td></tr>
+  <tr><td><strong>L1 储药器为空</strong> — 未检测到储药器。</td></tr>
+  <tr><td><strong>L2 管路脱落</strong> — 软管已脱落。请重新连接或更换输注管路。</td></tr>
+  <tr><td><strong>L3 电量低</strong> — 电池电量快用完了。请尽快更换电池。</td></tr>
+  <tr><td><strong>L4 胰岛素不足</strong> — 剩余胰岛素低于警报阈值。</td></tr>
 </table>
 
-### Pump prompts
+### 泵提示
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+除了警报，泵还会显示 **提示**：这些是简短的界面，要求您 确认某个操作，或告诉您泵的状态。下表 显示了每个提示界面并解释其含义。
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>提示</th><th>含义</th>
+    <th>提示</th><th>含义</th>
+    <th>提示</th><th>含义</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="提示 1"></td>
+    <td>设备关机时间过长。请重新设置时间。</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="提示 2"></td>
+    <td>数值超过最大值。请重新输入。</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="提示 3"></td>
+    <td>已输注 ** U（** 分钟前）。</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="提示 4"></td>
+    <td>本次大剂量最多可输注 ** U。</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="提示 5"></td>
+    <td>已达到 4 小时大剂量上限：** U。</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="提示 6"></td>
+    <td>已达到每日大剂量上限：** U。</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="提示 7"></td>
+    <td>大剂量已中止。请检查记录。</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="提示 8"></td>
+    <td>在当前警报状态下无法恢复输注。</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="提示 9"></td>
+    <td>大剂量正在输注中。不允许更换输注管路。</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="提示 10"></td>
+    <td>临时基础率正在运行中。不允许更换输注管路。</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="提示 11"></td>
+    <td>大剂量正在输注中。不允许编辑。</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="提示 12"></td>
+    <td>临时基础率正在运行中。不允许编辑。</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="提示 13"></td>
+    <td>剂量为 0。无法设置。</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="提示 14"></td>
+    <td>输注已暂停。请前往主屏幕恢复输注。</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="提示 15"></td>
+    <td>所有输注均已暂停。不允许编辑。</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="提示 16"></td>
+    <td>不是新电池。</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="提示 17"></td>
+    <td>请更换电池。</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="提示 18"></td>
+    <td>请重新设置时间。</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="提示 19"></td>
+    <td>请重新设置胰岛素泵参数。</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="提示 20"></td>
+    <td>有一个未完成的操作。</td>
   </tr>
 </table>
 
-## Overview screen
+## 概览界面
 
-The AP550 overview screen shows the state of the pump:
+AP550 概览界面显示泵的状态：
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* 顶部的连接卡片：点击它可以 **连接** 或 **断开连接**。
+* 信息行：序列号、电池、上次连接、每日单位数、 储药器、基本基础率、基础率步长、大剂量步长、固件、最大大剂量、最大基础率。
+* **Pump History**（泵历史）— 大剂量、临时基础率、警报、加药等记录。这些历史记录来自泵本身，并保存在手机上。
+* **Stop pump Injection / Resume pump Injection**（停止 / 恢复泵输注）— 暂停或恢复 泵。 AAPS 会先请您确认。
+* **Connect Status**（连接状态）— 过去连接和断开事件的列表。
+* **Turn pump sound on/off**（打开 / 关闭泵声音）— 让泵静音或取消静音。 AAPS 会先请您 确认。
 
 ## 设置
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+通过配置构建器打开泵设置（AP550 旁边的齿轮图标）：
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
-* **Unpair** — forgets the pump.
+* **Visualize basal as percentage**（以百分比显示基础率）— 泵使用百分比临时基础率 （10 % – 300 %）。开启后，AAPS 以 百分比而不是 U/h 发送和显示临时基础率。
+* **Hypoglycemia risk alert**（低血糖风险警报）— 当近期可能出现低血糖时， 泵会发出警告。 AAPS 每天检查一次风险，并在每次大剂量后检查。
+* **取消配对** — 让驱动程序忘记这个泵。
 
-## Bolus limits
+## 大剂量上限
 
-The pump and the driver limit how much insulin can be given:
+泵和驱动程序会限制可输注的胰岛素量：
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* 单次最大大剂量 — 在泵上设置。
+* **4 小时大剂量总量上限** — 泵最大大剂量的 2 倍。
+* **每日大剂量总量上限** — 泵最大大剂量的 4 倍。
 
-AAPS blocks a bolus which would go over one of these limits.
+如果大剂量会超过其中任何一个上限，AAPS 会阻止它。
 
-## Errors and alarms
+## 错误和警报
 
-### Errors during insulin delivery
+### 胰岛素输注过程中的错误
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+如果在输注大剂量时连接中断（例如您离开了 手机），AAPS 会显示一条消息，说明与泵的通信已中断， 并请您 **在泵上检查实际输注了多少大剂量**。下次连接时，会从泵读取实际的输注量。
 
-### Delivery error codes
+### 输注错误代码
 
-When a delivery fails, the pump reports a code. The most important ones:
+输注失败时，泵会报告一个代码。最重要的代码：
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| 代码 | 含义                           |
+| -- | ---------------------------- |
+| 01 | 手动暂停输注                       |
+| 03 | 泵电机异常                        |
+| 04 | 泵电池耗尽                        |
+| 05 | 已达到每日剂量上限                    |
+| 06 | 堵塞（泵管路堵塞）                    |
+| 07 | 储药器为空                        |
+| 08 | 管路脱落                         |
+| 09 | 大剂量超过泵的最大值                   |
+| 10 | 电量低 — 或者泵上已经有大剂量 / 临时基础率正在运行 |
+| 12 | 通信错误，请重新连接泵                  |
 
 ### 连接问题
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+当 AAPS 尝试连接泵时，会每隔几分钟提醒您：
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. 请确认泵在可搜索范围内。
+2. 请确认泵和手机的蓝牙都已开启。
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+如果 AAPS 超过 10 分钟没有收到血糖数据，会显示一条 通知（“AAPS blood glucose data lost”，AAPS 血糖数据丢失），以便您检查连接。
 
-### Basal profile mismatch
+### 基础率配置文件不一致
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+如果泵上的基础率配置文件与 AAPS 中的配置文件不一致，泵 会报告它自己的速率（例如“pump basal rate: 0.80 U/h, please reset profile”，泵基础率：0.80 U/h，请重新设置配置文件）。请从 AAPS 重新发送您的配置文件。
 
-## Unpair and switching phone
+## 取消配对和更换手机
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **取消配对** — 在泵设置中点击“Unpair”（取消配对）并确认。驱动程序会 忘记泵的地址和序列号。泵在 Android 蓝牙设置中仍然 保持配对；如果您愿意，也可以在那里删除它。
+* **配对另一个泵** — 只需再次启动配对向导。配对新泵 会替换旧的登记信息，旧泵的历史记录不会 合并。
+* **更换手机** — 在旧手机上取消配对（或者直接重新配对），然后 在旧手机上 [导出设置](../Maintenance/ExportImportSettings.md)， 在新手机上安装 AAPS，然后 [导入设置](../Maintenance/ExportImportSettings.md)。如果连接 没有恢复，请按照 [上文](#AP550-Insulin-Pump-pairing-pump) 的说明重新配对泵。
 
-## Timezone traveling with AP550
+## AP550 跨时区旅行
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+AP550 不支持超过 24 小时的时间变更。如果您跨越 时区旅行，手机时间改变后，AAPS 会在下次连接时 更新泵的时间。如果时差超过 24 小时，AAPS 会请您先检查 手机和泵上的时间。
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+请记住，泵上的时间变化可能会导致泵历史中 出现错误的基础率记录。另请参阅 [泵的跨时区旅行](#timezone-traveling-with-pumps)。
