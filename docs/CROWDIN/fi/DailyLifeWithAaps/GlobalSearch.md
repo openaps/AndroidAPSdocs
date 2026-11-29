@@ -1,7 +1,7 @@
 (global-search)=
 # Yleinen haku
 
-**AAPS** v4 has a **global search** box at the top of the main screen. Kirjoita sana, niin haku käy läpi koko sovelluksen kerralla — lisäosat, valintaikkunat, asetusnäkymät ja yksittäiset asetukset — ja, jos olet verkossa, myös **AndroidAPS-dokumentaation**. It is the fastest way to jump to a setting or screen without remembering where it lives.
+**AAPS** v4:n päänäkymän yläreunassa on **yleinen haku** -kenttä. Kirjoita sana, niin haku käy läpi koko sovelluksen kerralla — lisäosat, valintaikkunat, asetusnäkymät ja yksittäiset asetukset — ja, jos olet verkossa, myös **AndroidAPS-dokumentaation**. Se on nopein tapa siirtyä asetukseen tai näkymään, vaikka et muistaisi, missä se on.
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,87 +10,87 @@
 
 ---
 
-## Opening search
+## Haun avaaminen
 
-Napauta **🔍 Hae** -kenttää **päänäkymän** yläreunassa (☰-valikon vieressä). Start typing and results appear as you type (after a short pause), grouped by category:
+Napauta **🔍 Hae** -kenttää **päänäkymän** yläreunassa (☰-valikon vieressä). Aloita kirjoittaminen. Tulokset näkyvät kirjoittaessasi (lyhyen tauon jälkeen) luokittain ryhmiteltyinä:
 
-![Global search results, grouped by category](../images/v4/Search/search_results.png)
+![Yleisen haun tulokset luokittain ryhmiteltyinä](../images/v4/Search/search_results.png)
 
-Kun kenttä on tyhjä, **AAPS** näyttää **Viimeisimmät haut** -luettelon, uusin ensin (enintään kymmenen). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Kun kenttä on tyhjä, **AAPS** näyttää **Viimeisimmät haut** -luettelon, uusin ensin (enintään kymmenen). Suorita haku uudelleen napauttamalla sitä, tai poista vain kyseinen haku luettelosta napauttamalla rivin lopussa olevaa **✕**-painiketta. Haku lisätään luetteloon, kun avaat yhden sen tuloksista, joten puoliksi kirjoitettuja sanoja ei tallenneta. Luettelo tallennetaan vain tähän puhelimeen: se ei sisälly asetusten vientiin, eikä sitä lähetetä **AAPSClient**-sovellukseen.
 
 Tyhjennä kenttä **✕**-painikkeella tai sulje haku laitteen **Takaisin**-painikkeella.
 
 ---
 
-## Search in English *or* your own language
+## Hae englanniksi *tai* omalla kielelläsi
 
-This is the part worth knowing: search matches against **both** the text in your **selected language** **and** the original **English** text.
+Tämä kannattaa tietää: haku vertaa hakusanaa **sekä** **valitsemasi kielen** tekstiin **että** alkuperäiseen **englanninkieliseen** tekstiin.
 
-- If your app is in, say, German or Czech, you can type the **localized** word **or** the **English** word — either finds the setting.
-- A match on the **localized** title ranks highest, then the **English** title, then the localized and English **descriptions**.
-- Matching ignores **accents/diacritics** (so *ů* matches *u*, *é* matches *e*) and is **case-insensitive**.
+- Jos sovelluksesi on esimerkiksi saksaksi tai tšekiksi, voit kirjoittaa **käännetyn** sanan **tai** **englanninkielisen** sanan — kumpi tahansa löytää asetuksen.
+- Osuma **käännettyyn** otsikkoon on järjestyksessä ensimmäisenä, sitten **englanninkielinen** otsikko ja sen jälkeen käännetyt ja englanninkieliset **kuvaukset**.
+- Haku ei huomioi **tarkkeita** (joten *ů* vastaa *u*:ta ja *é* vastaa *e*:tä), eikä se **erottele isoja ja pieniä kirjaimia**.
 
-This means a guide or forum post written in English still leads you to the right setting even when your phone shows everything translated.
+Näin englanniksi kirjoitettu ohje tai foorumiviesti vie sinut silti oikeaan asetukseen, vaikka puhelimesi näyttäisi kaiken käännettynä.
 
 ---
 
-## What search covers
+## Mitä haku kattaa
 
-Results are grouped into these categories:
+Tulokset on ryhmitelty näihin luokkiin:
 
-- **Lisäosat** — jokainen buildissasi näkyvä lisäosa (samat, jotka on lueteltu [kokoonpanossa](../SettingUpAaps/ConfigBuilder.md)). Each plugin row carries its **enable switch**, so you can enable or disable a plugin right from the results — tapping the row of a disabled (toggleable) plugin enables it.
+- **Lisäosat** — jokainen buildissasi näkyvä lisäosa (samat, jotka on lueteltu [kokoonpanossa](../SettingUpAaps/ConfigBuilder.md)). Jokaisella lisäosarivillä on oma **käyttöönottokytkin**, joten voit ottaa lisäosan käyttöön tai poistaa sen käytöstä suoraan tuloksista. Kun napautat käytöstä poistetun (kytkettävän) lisäosan riviä, lisäosa otetaan käyttöön.
 - **Valintaikkunat** — hoito-, toiminto- ja hallintanäkymät (Boluslaskuri, Insuliini, Jatkettu bolus, Kalibrointi, Tilapäinen tavoite, Profiili, …). Näkymät, jotka eivät koske buildiasi, jätetään pois (esimerkiksi *Yhdistä pariksi masterin kanssa* master-laitteessa ja *Valtuutetut clientit* client-laitteessa).
 - **Asetusryhmät** — asetusten **näkymät** ja alanäkymät, sekä sisäänrakennetut (Yleiset, Ulkoasu, Suojaus, Hälytykset, Ylläpito, …) että lisäosien omat, sekä dialogeista avattavat pienet asetusryhmät (Täyttö-painikkeet, Insuliini- ja Hiilihydraatit-painikkeiden askeleet, tilavalojen kynnysarvot, boluslaskurin asetukset, …).
-- **Asetukset** — jokainen **yksittäinen asetus**, jolla on otsikko. These are filtered to your build/mode, so you only see settings that actually apply (APS / NSClient / pump-control).
+- **Asetukset** — jokainen **yksittäinen asetus**, jolla on otsikko. Ne suodatetaan sovellusversiosi ja käyttötilasi mukaan, joten näet vain asetukset, jotka todella koskevat sinua (APS / NSClient / pumpun ohjaus).
 - **Dokumentaatio** — sivut verkossa olevasta **AndroidAPS-dokumentaatiosta** (katso alla).
 
 ```{admonition} Settings that belong to a disabled plugin
 :class: note
-A preference whose plugin is currently **disabled** still shows up — **greyed out** and not tappable — with a *“Plugin … disabled”* note, so you can tell the setting exists and which plugin to enable to reach it.
+Asetus, jonka lisäosa on tällä hetkellä **poistettu käytöstä**, näkyy silti — **harmaana** eikä sitä voi napauttaa — ja siinä on huomautus *”Lisäosa … ei ole käytössä”*. Näin tiedät, että asetus on olemassa ja mikä lisäosa on otettava käyttöön, jotta pääset siihen.
 
-![A greyed-out setting from a disabled plugin](../images/v4/Search/search_disabled_plugin.png)
+![Harmaana näkyvä asetus käytöstä poistetusta lisäosasta](../images/v4/Search/search_disabled_plugin.png)
 ```
 
 ---
 
-## Documentation results (online)
+## Dokumentaatiotulokset (verkossa)
 
-While the local search runs, **AAPS** also queries the official **AndroidAPS documentation** (hosted on ReadTheDocs) in parallel. Osuvat sivut näkyvät alareunassa **Dokumentaatio**-ryhmässä, kukin 📖-kuvakkeen, osion otsikon ja lyhyen otteen kanssa:
+Paikallisen haun aikana **AAPS** hakee samanaikaisesti myös virallisesta **AndroidAPS-dokumentaatiosta** (ReadTheDocs-palvelussa). Osuvat sivut näkyvät alareunassa **Dokumentaatio**-ryhmässä, kukin 📖-kuvakkeen, osion otsikon ja lyhyen otteen kanssa:
 
-![Documentation (wiki) results with snippets](../images/v4/Search/search_documentation.png)
+![Dokumentaation (wikin) tulokset otteineen](../images/v4/Search/search_documentation.png)
 
-- If the documentation is translated into your app language, **AAPS** searches the translated pages and the English pages at the same time. Pages in your language come first, then the English pages that were not already found.
-- Tapping a documentation result opens that page in your **browser**.
+- Jos dokumentaatio on käännetty sovelluksesi kielelle, **AAPS** hakee käännetyiltä ja englanninkielisiltä sivuilta samaan aikaan. Omankieliset sivut tulevat ensin, sitten ne englanninkieliset sivut, joita ei ollut jo löydetty.
+- Kun napautat dokumentaatiotulosta, sivu avautuu **selaimessasi**.
 - Dokumentaatiohaku vaatii **internetyhteyden** — kun olet offline-tilassa, näet sen sijaan huomautuksen *“Dokumentaation haku vaatii internetyhteyden”*, ja paikalliset (sovelluksen sisäiset) tulokset toimivat edelleen normaalisti.
 
 ---
 
-## Opening a result
+## Tuloksen avaaminen
 
-Tap a result to go straight to it:
+Napauta tulosta, niin siirryt suoraan siihen:
 
-- **Plugin** → opens that plugin.
+- **Lisäosa** → avaa lisäosan.
 - **Valintaikkuna** → avaa näkymän tai valintaikkunan.
-- **Preference category** → opens that settings screen.
-- **Preference** → opens the setting **in place** (jumps to it within its screen).
+- **Asetusluokka** → avaa asetusnäkymän.
+- **Asetus** → avaa asetuksen **paikallaan** (siirtyy siihen sen omassa näkymässä).
 - **Dokumentaatio** → avaa sivun selaimessasi.
 
-Opening settings and protected actions still respects your **[protection](#Preferences-protection)** (PIN/password), exactly as it would if you had navigated there by hand. Kun olet käyttänyt tulosta, voit palata hakutuloksiin painamalla **Takaisin**.
+Asetusten ja suojattujen toimintojen avaaminen noudattaa edelleen **[suojausta](#Preferences-protection)** (PIN-koodi/salasana) täsmälleen samoin kuin jos olisit siirtynyt sinne itse. Kun olet käyttänyt tulosta, voit palata hakutuloksiin painamalla **Takaisin**.
 
 ---
 
-## Power-user shortcuts
+## Oikoteitä kokeneille käyttäjille
 
-Two special queries list a whole category at once:
+Kaksi erityistä hakua listaa kokonaisen luokan kerralla:
 
-- `%PLUGINS%` — list **all** plugins.
+- `%PLUGINS%` — listaa **kaikki** lisäosat.
 - `%DIALOGS%` — listaa **kaikki** valintaikkunat ja toimintonäkymät.
 
 ---
 
 ```{admonition} The index stays current
 :class: note
-The search index is built the first time you search and kept ready after that. It is rebuilt automatically when you **enable/disable a plugin** or **change the app language**, so results always reflect your current setup.
+Hakuindeksi rakennetaan, kun haet ensimmäisen kerran, ja se pidetään sen jälkeen valmiina. Se rakennetaan automaattisesti uudelleen, kun **otat lisäosan käyttöön tai poistat sen käytöstä** tai **vaihdat sovelluksen kieltä**, joten tulokset vastaavat aina nykyisiä asetuksiasi.
 ```
 
 ---
