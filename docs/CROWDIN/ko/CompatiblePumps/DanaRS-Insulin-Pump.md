@@ -38,7 +38,7 @@
 
 * 펌프 화면에서 **페어링**을 누르십시오. **AAPS**가 주변의 펌프를 검색합니다.
 
-* 목록에서 사용하는 펌프 항목을 누르십시오. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* 목록에서 사용하는 펌프 항목을 누르십시오. 휴대폰에 이 펌프와의 이전 Bluetooth 페어링이 아직 남아 있으면(예: 펌프 자체에서 페어링을 해제했거나 펌프를 다른 휴대폰과 페어링한 경우), **AAPS**가 먼저 이를 제거하고 새 페어링을 시작합니다. Android Bluetooth 설정에서 펌프를 제거할 필요는 없습니다.
     
     ![검색으로 찾은 Dana 펌프가 표시된 페어링 화면](../images/DanaRS_i_Pairing.png)
 
@@ -85,7 +85,7 @@
 
 (DanaRS-Insulin-Pump-change-password-on-pump)=
 
-## Change password on pump
+## 펌프에서 비밀번호 변경하기
 
 * 펌프에서 OK 버튼을 누르십시오.
 * 메인 메뉴에서 "OPTION"을 선택하십시오(화살표 버튼을 여러 번 눌러 오른쪽으로 이동).
