@@ -1,19 +1,19 @@
 (github-fork)=
 
-# Browser build – Step 1: Create your GitHub fork
+# Build da browser – Passo 1: Crea il tuo fork GitHub
 
 ```{note}
-This is **Step 1** of the [Browser build](BrowserBuild.md).
+Questo è il **Passo 1** della [Build da browser](BrowserBuild.md).
 ```
 
 Dovrai salvare in GitHub, come secret, la tua chiave Java Android personale e i dati di Google Drive (più avanti ti spieghiamo come).
 
-Since this cannot be done inside the public repository of AndroidAPS, you need to make your personal copy of the source code (called a fork).
+Non si può fare nel repository pubblico di AndroidAPS, quindi devi creare la tua copia personale del codice sorgente (chiamata fork).
 
 ## Account GitHub
 
-You need to [create a GitHub account](https://github.com/signup) if you don't have one yet.  
-You can sign up with your email, or you can sign up with Google. Follow the registration and verification process.
+Se non ce l'hai ancora, [crea un account GitHub](https://github.com/signup).  
+Puoi registrarti con la tua email o con Google. Segui la procedura di registrazione e verifica.
 
 Quando hai un account, [accedi a GitHub](https://github.com/login).
 
@@ -21,11 +21,11 @@ Quando hai un account, [accedi a GitHub](https://github.com/login).
 
 Apri il repository ufficiale di AndroidAPS con [questo link](https://github.com/nightscout/AndroidAPS).
 
-Tocca l'icona del fork. This will create a copy inside your own account.
+Tocca l'icona del fork. Così crei una copia nel tuo account.
 
 ![fork_aaps](../images/Building-the-App/CI/ForkAAPS.png)
 
-Scroll down the next screen and tap **Create Fork**.
+Scorri in basso nella schermata successiva e tocca **Create Fork**.
 
 ![fork_aaps_confirm](../images/Building-the-App/CI/ForkAAPS2.png)
 
@@ -42,7 +42,7 @@ Controlla che sia aggiornato e continua con i passi di preparazione.
 ```
 
 ```{warning}
-**Never delete your fork without having done a backup of your secrets!**
+**Non eliminare mai il tuo fork senza aver fatto un backup dei tuoi segreti!**
 ```
 
 Ora GitHub mostra la tua copia personale di AndroidAPS. Lascia aperta questa scheda del browser.
