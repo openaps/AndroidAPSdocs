@@ -57,7 +57,7 @@ Veiksmai, kuriuos galima paleisti iš kliento: **bolusas**, **angliavandeniai / 
 - **Pagrindiniame įrenginyje** veikia įprasta `full` **AAPS** versija, ir jis prijungtas prie jūsų pompos.
 - **Pagrindinis įrenginys** naudoja **NSClientV3** su jūsų Nightscout ir rodo *Prisijungta*. Suteikite jam savo Nightscout **admin prieigos raktą**: su juo pagrindinis įrenginys gali kiekvienam klientui sukurti atskirą prieigos raktą ir parodyti jį klientui kaip QR kodą.
 - **Kliente** veikia **[AAPSClient](AapsClient.md)** (arba **AAPSClient2** / **AAPSClient3** kitiems pacientams – žr. [Apie AAPSClient, AAPSClient2 ir AAPSClient3](#remotecontrol-aapsclient-versions)). Jis turi naudoti **tą patį** Nightscout. Jei jį nustatote pagrindinio įrenginio QR kodu, klientas gauna Nightscout adresą ir prieigos raktą iš pagrindinio įrenginio; kitu atveju pirmiausia patys nustatykite jame **NSClientV3**.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. Kol įjungtas kliento valdymas, **AAPS** laiko websockets įjungtus pagrindiniame įrenginyje ir susietuose klientuose. Your Nightscout host must support websockets.
+- Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. Komanda galioja tik kelias sekundes: be websockets ji nepavyksta, o ne pasiekia pagrindinį įrenginį per vėlai. Kol įjungtas kliento valdymas, **AAPS** laiko websockets įjungtus pagrindiniame įrenginyje ir susietuose klientuose. Jūsų Nightscout talpinimo paslauga turi palaikyti websockets.
 ```
 
 Susiejimas ir sinchronizacija yra du skirtingi dalykai:
@@ -134,7 +134,7 @@ Nukreipkite kamerą į kodą. Klientas parodo, ką daro kodas – Nightscout adr
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+Kompiuteris be kameros: jame naudokite PIN kodą.
 ```
 
 #### PIN įvedimas
@@ -336,11 +336,11 @@ Jei klientas atkuriamas iš atsarginės kopijos, kuri jo komandų skaitiklį gr�
 
 Nightscout / sinchronizacijos problemoms pirmiausia žr. [NSClient trikčių šalinimas](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Susiejimas
 
-**The QR code options cannot be chosen in the New client dialog**
+**Lange Naujas klientas negalima pasirinkti QR kodo parinkčių**
 
-The dialog says why:
+Lange paaiškinama kodėl:
 
 - *Prieigos raktas nėra administratoriaus prieigos raktas*: suteikite pagrindiniam įrenginiui savo Nightscout admin prieigos raktą arba pridėkite klientą naudodami **PIN**.
 - *Neprijungtas prie Nightscout*: palaukite, kol pagrindinis įrenginys **NSClientV3** parodys *Prisijungta*.
@@ -353,19 +353,19 @@ Vienas iš jūsų Nightscout prieigos raktų vadinasi `aaps-` ir šiuo pavadinim
 
 Pasirinkite kitą pavadinimą arba pirmiausia pašalinkite tą klientą.
 
-**The client says "This code is from another AAPS version"**
+**Klientas rodo „Šis kodas iš kitos AAPS versijos“**
 
 Pagrindiniame įrenginyje ir kliente turi veikti **ta pati** **AAPS** versija. Atnaujinkite senesnę.
 
-**The client says "This code has expired"**
+**Klientas rodo „Šio kodo galiojimas baigėsi“**
 
 Kodas, kuris susieja, galioja apie dvi minutes. Norėdami gauti naują kodą, pagrindiniame įrenginyje vėl pridėkite klientą.
 
-**The client says "This phone is paired already"**
+**Klientas rodo „Šis telefonas jau susietas“**
 
 Pirmiausia jį atsiekite (**Valdymas → Susieti su pagrindiniu įrenginiu → Atsieti**), tada nuskaitykite iš naujo. Kodas **tik Nightscout** veikia ir susietame telefone.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**Susiejimas atšaukiamas su pranešimu „Nepavyko išsaugoti susiejimo rakto“**
 
 Niekas nepakeista. Pradėkite susiejimą iš naujo. Jei vis tiek nepavyksta, iš naujo paleiskite **AAPSClient** ir bandykite dar kartą.
 
@@ -387,7 +387,7 @@ Patikrinkite, ar:
 - abu telefonai prisijungę per **NSClientV3** prie tos pačios Nightscout svetainės,
 - **websockets** įjungti abiejuose telefonuose.
 
-Nuotoliniam valdymui iš **AAPSClient** websockets yra **būtini**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Nuotoliniam valdymui iš **AAPSClient** websockets yra **būtini**. Jei websocket ryšys vis nutrūksta, nuotolinis valdymas neveikia. Žr. [NSClient trikčių šalinimas](../GettingHelp/TroubleshootingNsClient.md).
 
 **Pagrindinis įrenginys atmeta komandą**
 
@@ -399,15 +399,15 @@ Tai normalu [Sustiprintos apsaugos režime](#client-master-control-hardened-mode
 
 ### Nightscout prieigos raktai ir nustatymai
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**Klientas rodo „Pagrindinis telefonas atmetė komandą: šis telefonas į Nightscout siunčia duomenis naudodamas ne jam skirtą prieigos raktą“**
 
 Klientas anksčiau naudojo savo Nightscout prieigos raktą, o dabar rašo kitu, pavyzdžiui, po to, kai prieigos raktas buvo įvestas jo Nightscout nustatymuose. Pagrindiniame įrenginyje pašalinkite klientą ir pridėkite jį iš naujo (žr. [Kliento nuosavas Nightscout prieigos raktas](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**Kliento kortelėje raudonai rodoma „Naudoja Nightscout prieigos raktą …“**
 
 Klientas vis dar rašo prieigos raktu, kuris turi daugiau teisių, nei jam reikia. Po susiejimo pagrindinis įrenginys siunčia klientui jo paties prieigos raktą, bet tik jei pagrindinis įrenginys turi admin prieigos raktą. Patikrinkite pagrindinio įrenginio prieigos raktą arba iš naujo nustatykite klientą QR kodu.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**Kliento NSClient žurnale rodoma „✕ SETTINGS … refused“, ir jo nustatymai nebeatitinka pagrindinio įrenginio**
 
 Kažkas kitas įrašė pagrindinio įrenginio nustatymų dokumentą, arba pagrindinis įrenginys turi naują raktą (pavyzdžiui, ištrynus jo duomenis). Susietas klientas pats gauna naują raktą kitą kartą, kai prisijungia prie Nightscout. Telefonui, kuris tik skaito Nightscout, vėl reikia pagrindinio įrenginio QR kodo (**Tik Nightscout duomenų skaitymas → Rodyti QR kodą**).
 
