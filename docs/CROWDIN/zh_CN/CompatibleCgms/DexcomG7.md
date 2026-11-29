@@ -30,7 +30,7 @@ Dexcom BYODA 现在已经是该应用的一个非常旧的版本，并且无法�
 -   卸载原版 Dexcom 应用
 -   安装下载的 apk
 -   在修改版应用中输入传感器代码
--   After a short time BYODA should pick up the sensor signal.
+-   稍等片刻后，BYODA 应该就能接收到传感器信号。
 
 (DexcomG7-xdrip-companion-app)=
 
@@ -40,9 +40,9 @@ Dexcom BYODA 现在已经是该应用的一个非常旧的版本，并且无法�
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** 不把 Companion App 模式下的 xDrip 视为[可信的血糖数据来源](#GettingStarted-TrustedBGSource)：SMB 不能一直被允许。
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+如果要在不使用 xDrip 的情况下读取 Dexcom 应用的通知，并作为可信的数据来源，请使用[通知读取器](#DexcomG7-notification-reader)。
 ```
 
 ### 读取 Dexcom 应用的通知
@@ -106,49 +106,49 @@ Version 9.0+ required
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. 通知读取器（G7、ONE+ 和 Stelo）
 
-官方 Dexcom 应用保持与传感器的连接。 **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+官方 Dexcom 应用保持与传感器的连接。 **AAPS** 直接从 Dexcom 应用的通知中读取血糖值，中间不需要任何其他应用。
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+来自 Dexcom G7、ONE+ 和 Stelo 应用的读数是[可信的血糖数据来源](#GettingStarted-TrustedBGSource)：SMB 可以一直被允许。
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+与本页的其他方法相比，通知读取器有以下限制：
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **没有趋势箭头**，并且**没有回填**：手机关机或超出范围时错过的读数会丢失。
+- 每个读数使用的是通知出现的时间，而不是传感器读数的准确时间。
+- 只读取 40 至 405 mg/dL（2.2 至 22.5 mmol/L）之间的数值。不读取“LOW”和“HIGH”。
+- Stelo 每 15 分钟提供一个读数。
 
-### Set up the Dexcom app
+### 设置 Dexcom 应用
 
 - 请保持 Dexcom 应用已安装并已连接传感器。
-- Make sure the Dexcom app shows the current glucose value in its notification. 它的通知必须保持可见：不要将其静音或隐藏。
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- 确保 Dexcom 应用在其通知中显示当前血糖值。它的通知必须保持可见：不要将其静音或隐藏。
+- 在 Dexcom 应用中使用与 **AAPS** 相同的血糖单位（mg/dL 或 mmol/L）。否则 **AAPS** 无法读取该数值。
 
 ### AAPS 中的配置
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- 在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 **通知读取器**，并确认切换。
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![血糖来源：已选择通知读取器](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- 回到主界面后，**AAPS** 会显示 **需要权限**。在 **通知权限** 旁边，点击 **允许**。
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![需要权限：通知权限](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android 会打开它的通知使用权列表（名称取决于您的 Android 版本，例如 *通知读取、回复和控制*）。选择 **AAPS**，打开 **允许通知使用权**，然后点击 **允许** 确认。
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android 请求允许 AAPS 的通知使用权](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android 会警告 **AAPS** 可以读取您的所有通知。 **AAPS** 只读取受支持的 CGM 应用的通知，并忽略所有其他通知。
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![已为 AAPS 允许通知使用权](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. 然后返回通知使用权界面并允许它。
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- 如果 **允许通知使用权** 显示为灰色（*受限制的设置控制*），这是因为 **AAPS** 不是从 Play 商店安装的，Android 阻止了它。打开 **AAPS** 的应用信息（长按 **AAPS** 图标 > **应用信息**），点击右上角的三点菜单，然后选择 **允许受限制的设置**。然后返回通知使用权界面并允许它。
+- 当 Dexcom 应用显示新数值时，读数会出现在 **AAPS** 中。
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+如果 Dexcom 应用的通知显示了多个血糖数字，或者没有显示，**AAPS** 会跳过该通知。
 ```
