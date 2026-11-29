@@ -22,7 +22,7 @@ Här förklarar vi vilket alternativ som passar bäst i varje situation:
 
 Dokumentationen för skärmen Konfiguration finns [här](../SettingUpAaps/ConfigBuilder.md).
 
-## Settings
+## Inställningar
 
 Tryck på ikonen **Inställningar** (kugghjulet) i det övre högra hörnet av huvudskärmen. Då öppnas inställningarna för **alla aktiverade plugins på ett och samma ställe**, grupperade i utfällbara avsnitt:
 
