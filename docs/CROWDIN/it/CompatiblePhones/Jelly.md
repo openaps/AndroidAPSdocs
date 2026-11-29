@@ -5,25 +5,25 @@
 **Funzioni**
 
 * Android 13
-* 8 GB RAM
+* 8 GB di RAM
 
 **Vantaggi**
 
 * È davvero piccolo.
-* Even if you tell people, they might not consider it as a normal smartphone and will accept it more easily as an exception when phones are normally not allowed.
+* Anche se lo dici alle persone, potrebbero non considerarlo un normale smartphone e accettarlo più facilmente come eccezione dove i telefoni di solito non sono ammessi.
 
 **Svantaggi**
 
 * Consigliato solo a chi usa il loop da tempo. Alcune impostazioni non sono facili da riconoscere: devi sapere per esperienza, da un normale telefono Android con AAPS, come e dove si trova ogni cosa. Alcuni pulsanti di AAPS sono piccoli e difficili da toccare: serve un tocco preciso, non dita grosse.
-* Can only be used as LooperPhone. It's better to have a normal smartphone in your pocket. 
+* Si può usare solo come telefono per il loop (LooperPhone). Meglio avere in tasca un normale smartphone. 
 
 ### Ottimizzazione della durata della batteria
 
-The Jelly comes with strong optimization features that **must** be disabled for AAPS (and other DIY apps like BYODA, xDrip, OOP2, Juggluco, etc...).
+Il Jelly ha funzioni di ottimizzazione molto forti che **devono** essere disattivate per AAPS (e per altre app DIY come BYODA, xDrip, OOP2, Juggluco, ecc.).
 
 ![](../images/Jelly_Settings1.png)
 
-You can leave Intelligent assistance enabled, but it **must be disabled for DIY apps**.
+Puoi lasciare attivo Intelligent assistance, ma **va disattivato per le app DIY**.
 
 ![](../images/Jelly_Settings2.png)
 
@@ -33,7 +33,7 @@ Puoi attivare l'NFC per i sensori Libre.
 
 ### Ottimizzazione della durata della batteria
 
-To avoid interference with **AAPS**, the Jelly Star 'battery usage' should be disabled by selecting 'unrestricted' for **AAPS** (and for other **DIY apps** like BYODA, xDrip, OOP2, Juggluco, etc...).
+Per evitare interferenze con **AAPS**, l'uso della batteria ('battery usage') del Jelly Star va disattivato scegliendo 'unrestricted' per **AAPS** (e per le altre **app DIY** come BYODA, xDrip, OOP2, Juggluco, ecc.).
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
@@ -41,7 +41,7 @@ To avoid interference with **AAPS**, the Jelly Star 'battery usage' should be di
 
 Ricorda di disattivare Google Play Protect.
 
-### Remote Connection for Wear apk
+### Remote Connection per l'apk Wear
 
 Con alcuni smartwatch, come i Samsung Galaxy, l'opzione 'Remote connection' (Connessione remota) nelle funzioni avanzate dell'app Galaxy Wearable deve essere **attiva** per usare il Jelly, **Wear.apk** e **AAPS** da remoto via Wi-Fi.
 
