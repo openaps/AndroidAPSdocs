@@ -10,8 +10,8 @@ Estas instruções servem para configurar a bomba de insulina Equil.
 ## Funções da bomba com o AAPS
 
 * Bomba patch sem tubo que comunica com o **AAPS** através do Bluetooth do seu telefone, sem outro dispositivo de comunicação.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* O **AAPS** trata a Equil como uma bomba patch com um reservatório de 200 U: o ecrã principal mostra as luzes de estado de bomba patch. Encher o reservatório, purgar e mudar a bateria fazem-se nos assistentes da bomba, por isso **Troca Bateria Bomba** não é oferecido.
+* **Purgar/Preencher** é oferecido no painel **Gerir**, no QuickLaunch e no painel de estado expandido do ecrã principal. Use-o só quando a bomba está **fora da placa base**, para que a insulina vá para o ar: como qualquer purga, não conta para a IA, por isso uma purga com a bomba colocada administra insulina que o loop não conhece.
 * Enquanto a bomba está suspensa ou parada, o **AAPS** regista uma basal temporária de 0 U/h; assim, nenhuma insulina basal é contada na IA.
 * As mudanças de hora (hora de verão) e de fuso horário têm de ser feitas manualmente.
 
@@ -43,7 +43,7 @@ Abra as definições da Equil com **Definições** no cartão **Equil**, ou com 
 ![Definições do controlador Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Alarme de bateria fraca**: avisa quando a bateria da bomba está fraca.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Alarme de reservatório baixo**: avisa quando há pouca insulina no reservatório.
 * **Som de alerta**: como a bomba o avisa: **Silêncio**, **Só vibração**, **Só som** ou **Vibração e som**.
 * **Velocidade do bólus**: a rapidez com que um bólus é administrado: **1,5 U/min (padrão)**, **3 U/min**, **6 U/min** ou **12 U/min**. Um bólus mais rápido pode causar mais alarmes de oclusão.
 
