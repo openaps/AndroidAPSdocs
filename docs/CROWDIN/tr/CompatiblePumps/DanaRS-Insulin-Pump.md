@@ -38,7 +38,7 @@
 
 * Pompa ekranında **Eşleştirme** düğmesine dokunun. **AAPS** yakındaki pompaları tarar.
 
-* Listede pompanızın kaydına dokunun. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* Listede pompanızın kaydına dokunun. Telefonunuzda bu pompayla eski bir Bluetooth eşleştirmesi hâlâ varsa (örneğin eşleştirme pompanın kendisinde kaldırıldıktan sonra veya pompa başka bir telefonla eşleştirildiyse), **AAPS** önce bu eşleştirmeyi kaldırır ve yeni bir eşleştirme başlatır. Pompayı Android Bluetooth ayarlarından kaldırmanız gerekmez.
     
     ![Taramada bulunan bir Dana pompasını listeleyen eşleştirme ekranı](../images/DanaRS_i_Pairing.png)
 
