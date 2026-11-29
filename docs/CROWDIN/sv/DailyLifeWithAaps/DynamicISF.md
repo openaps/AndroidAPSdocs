@@ -94,7 +94,7 @@ När du använder [kalkylatorn](#aaps-screens-bolus-wizard) används **ISF** fö
 När du använder **Dynamisk ISF** är den **ISF** som används här medelvärdet av värdena för dynamisk ISF de senaste 24 timmarna.
 
 (dyn-isf-preferences)=
-## Settings
+## Inställningar
 
 Markera **Använd dynamisk känslighet** i [Inställningar > OpenAPS SMB](#Preferences-openaps-smb-settings) för att aktivera. Nya inställningar blir tillgängliga när funktionen är vald.
 
