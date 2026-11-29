@@ -1,7 +1,7 @@
 (widgets)=
-# Home screen widgets
+# Aloitusnäytön widgetit
 
-**AAPS** provides widgets that you can add to your phone's home screen. A widget shows your current data without opening the app. Tap a widget to open **AAPS**.
+**AAPS** tarjoaa widgetejä, jotka voit lisätä puhelimesi aloitusnäyttöön. Widget näyttää nykyiset tietosi avaamatta sovellusta. Avaa **AAPS** napauttamalla widgetiä.
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,70 +10,70 @@
 
 ---
 
-## Available widgets
+## Saatavilla olevat widgetit
 
-Five widgets are available. They are listed under **AAPS** in the Android widget picker:
+Saatavilla on viisi widgetiä. Ne löytyvät Androidin widget-valitsimesta **AAPS**:n alta:
 
-![AAPS widgets in the Android widget picker](../images/widgets/widget_picker_aaps.png)
+![AAPS:n widgetit Androidin widget-valitsimessa](../images/widgets/widget_picker_aaps.png)
 
-| Widget                           | Default size | What it shows                                                                                                                                                                                                                                              |
-| -------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **AAPS-widget**                  | 5 × 2        | The status block of the main screen: BG with trend and delta, the loop mode as an icon beside the profile name, target, sensitivity (shown as on the main screen), IOB and COB. The texts shrink to fit the size you give the widget instead of being cut. |
-| **AAPS-glukoosiympyrä**          | 2 × 2        | The BG circle of the main screen: a ring in the BG colour, the trend arc, the delta, the BG value and the time since the last reading.                                                                                                                     |
-| **AAPS pieni**                   | 2 × 2        | Profile name, BG with trend arrow, time since the last reading, delta, IOB and COB.                                                                                                                                                                        |
-| **AAPS VS + IOB + COB (tiivis)** | 4 × 1        | One line with BG and trend arrow, IOB and COB.                                                                                                                                                                                                             |
-| **AAPS-VS-kuvaaja**              | 3 × 1        | The BG value with a small graph of the recent readings.                                                                                                                                                                                                    |
+| Widget                           | Oletuskoko | Mitä se näyttää                                                                                                                                                                                                                                       |
+| -------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AAPS-widget**                  | 5 × 2      | Päänäkymän tilalohko: verensokeri, trendi ja delta, loop-tila kuvakkeena profiilin nimen vieressä, tavoite, herkkyys (näytetään kuten päänäkymässä), IOB ja COB. Tekstit pienenevät widgetille antamasi koon mukaan sen sijaan, että ne katkeaisivat. |
+| **AAPS-glukoosiympyrä**          | 2 × 2      | Päänäkymän verensokeriympyrä: verensokerin värinen rengas, trendikaari, delta, verensokeriarvo ja aika viimeisestä lukemasta.                                                                                                                         |
+| **AAPS pieni**                   | 2 × 2      | Profiilin nimi, verensokeri ja trendinuoli, aika viimeisestä lukemasta, delta, IOB ja COB.                                                                                                                                                            |
+| **AAPS VS + IOB + COB (tiivis)** | 4 × 1      | Yksi rivi, jossa on verensokeri ja trendinuoli, IOB ja COB.                                                                                                                                                                                           |
+| **AAPS-VS-kuvaaja**              | 3 × 1      | Verensokeriarvo ja pieni kuvaaja viimeaikaisista lukemista.                                                                                                                                                                                           |
 
 **AAPS-widget**, **AAPS-glukoosiympyrä** ja **AAPS pieni** -widget aloitusnäytössä:
 
-![AAPS widget, glucose circle and Small widget on the home screen](../images/widgets/home_widgets_full_circle_small.png)
+![AAPS-widget, glukoosiympyrä ja pieni widget aloitusnäytössä](../images/widgets/home_widgets_full_circle_small.png)
 
 **tiivis**-widget ja **AAPS-VS-kuvaaja** -widget:
 
-![Compact widget and BG graph widget on the home screen](../images/widgets/home_widgets_compact_graph.png)
+![Tiivis widget ja VS-kuvaaja-widget aloitusnäytössä](../images/widgets/home_widgets_compact_graph.png)
 
-BG values use the same colours as in **AAPS**: green in range, yellow above range, red below range.
+Verensokeriarvot näytetään samoilla väreillä kuin **AAPS**:ssä: vihreä tavoitealueella, keltainen tavoitealueen yläpuolella, punainen tavoitealueen alapuolella.
 
 ---
 
-## Adding a widget
+## Widgetin lisääminen
 
-The exact steps depend on your phone and its launcher. On most phones:
+Tarkat vaiheet riippuvat puhelimestasi ja sen käynnistysohjelmasta (launcher). Useimmissa puhelimissa:
 
-1. Long-press an empty area of the home screen and select **Widgets**.
+1. Paina pitkään aloitusnäytön tyhjää kohtaa ja valitse **Widgets** (widgetit).
 
-   ![The widget picker](../images/widgets/widget_picker_list.png)
+   ![Widget-valitsin](../images/widgets/widget_picker_list.png)
 
-2. Open **AAPS** in the list and tap the widget you want.
+2. Avaa luettelosta **AAPS** ja napauta haluamaasi widgetiä.
 3. Paina **Lisää** tai vedä widget haluamaasi kohtaan.
 
-   ![The Add button below the selected widget](../images/widgets/widget_picker_add_button.png)
+   ![Add-painike valitun widgetin alla](../images/widgets/widget_picker_add_button.png)
 
-The widget is placed on the home screen. Right after adding it, it is shown with handles: drag a handle to **resize** the widget, or drag the widget to move it. The glucose circle can be resized to any size.
+Widget sijoitetaan aloitusnäyttöön. Heti lisäämisen jälkeen widgetissä näkyy kahvat: vedä kahvaa **muuttaaksesi widgetin kokoa** tai vedä widgetiä siirtääksesi sitä. Glukoosiympyrä-widgetin voi muuttaa minkä kokoiseksi tahansa.
 
-![A widget just added, with its resize handles and the settings button](../images/widgets/widget_glucose_circle_added.png)
+![Juuri lisätty widget, jossa näkyvät koonmuutoskahvat ja asetuspainike](../images/widgets/widget_glucose_circle_added.png)
 
-If the home screen page is full, the phone puts the widget on a new page.
+Jos aloitusnäytön sivu on täynnä, puhelin sijoittaa widgetin uudelle sivulle.
 
 ---
 
-## Widget configuration
+## Widgetin asetukset
 
 Napauta **kynä**-painiketta, joka näkyy widgetissä heti sen lisäämisen jälkeen. Myöhemmin saat kahvat ja kynän takaisin painamalla widgetiä pitkään.
 
 **Widgetin asetukset** -valintaikkunassa on kaksi asetusta:
 
-- **Säädä peittävyys** — kuinka peittävä widgetin tausta on. A low value lets the wallpaper show through.
+- **Säädä peittävyys** — kuinka peittävä widgetin tausta on. Pienellä arvolla taustakuva näkyy läpi.
 - **Käytä mustaa väriä** — käytä mustaa taustaa oletustaustan sijaan.
 
-![Widget configuration](../images/widgets/widget_configuration.png)
+![Widgetin asetukset](../images/widgets/widget_configuration.png)
 
-Each widget has its own configuration.
+Jokaisella widgetillä on omat asetuksensa.
 
 ---
 
-## Good to know
+## Hyvä tietää
 
-- A widget only **displays** data. You cannot bolus or change anything from a widget.
-- The widget is refreshed by **AAPS**. If **AAPS** is not running, or if Android restricts it in the background, the widget may show old data. Check the time since the last reading, and make sure **AAPS** is excluded from [battery optimization](#SetupWizard-StoragePermission).
-- With **AAPSClient**, **AAPSClient2** and **AAPSClient3**, the widget background is yellow, blue or green, so that you can tell the apps apart. Raise the opacity in the widget configuration if the color is hard to see. See [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions).
+- Widget vain **näyttää** tietoja. Widgetistä ei voi antaa bolusta eikä muuttaa mitään.
+- **AAPS** päivittää widgetin. Jos **AAPS** ei ole käynnissä tai Android rajoittaa sitä taustalla, widget voi näyttää vanhoja tietoja. Tarkista aika viimeisestä lukemasta ja varmista, että **AAPS** on jätetty [akun optimoinnin](#SetupWizard-StoragePermission) ulkopuolelle.
+- **AAPSClient**-, **AAPSClient2**- ja **AAPSClient3**-sovelluksissa widgetin tausta on keltainen, sininen tai vihreä, jotta erotat sovellukset toisistaan. Suurenna peittävyyttä widgetin asetuksissa, jos väriä on vaikea nähdä. Katso [Tietoa AAPSClient-, AAPSClient2- ja AAPSClient3-sovelluksista](#remotecontrol-aapsclient-versions).
