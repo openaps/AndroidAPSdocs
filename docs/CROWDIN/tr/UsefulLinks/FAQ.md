@@ -74,7 +74,7 @@ Döngünün pratik yönlerini anlamanıza yardımcı olacak iyi ipuçları içer
   * AAPS'in ve kullandığınız diğer uygulamaların (ör. xDrip, Juggluco, BYODA) güncel [apk](../SettingUpAaps/BuildingAaps.md) dosyası.
   * anahtar deposu (keystore) dosyanız (apk'yi oluştururken kullanılan) ve parolası,
   * AAPS'ten ve diğer uygulamalarınızdan en son dışa aktardığınız ayar dosyaları,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * **AAPS** ana parolanız: ayar dosyasını bu parola olmadan içe aktaramazsınız. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
