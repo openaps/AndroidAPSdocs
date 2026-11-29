@@ -19,7 +19,7 @@
 
 **临时目标**大约需要30分钟或更长时间才能达到期望的**BG**目标。 **AAPS**无法实现立即达到**BG**目标的效果，用户在选择**临时目标**时应考虑到这一点。
 
-The sections below summarize the features of **Temp-Target Activity**, **Temp-Target Eating soon** and **Temp-Target Hypo**. 显示的数值是出厂默认值，您可以按自己的需要[调整每个预设](#TempTargets-change-preset-defaults)。
+以下各节总结了**临时目标-活动**、**临时目标-马上吃饭**和**临时目标-低血糖**的功能。显示的数值是出厂默认值，您可以按自己的需要[调整每个预设](#TempTargets-change-preset-defaults)。
 
 ### TT - 活动
 
@@ -36,13 +36,13 @@ AAPS 将在 1 小时 30 分钟内以 140 mg/dL 或 7.8 mmol/L 为目标
 在闭环模式下，**SMB**：
 
 - *可能*会被停用（下文进一步讨论）；和/或
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- 如果 **AAPS** 的 **IOB** 为负（< 0），基础率可能会被激活。
 
 用户可能还希望考虑：
 
 - 在计划运动前 1-2 小时*选择*此 **TT**，以确保 IOB 已经降低（此 TT 的合适时间因人而异）；以及
 - 在计划活动的持续时间内*选择*一个临时配置文件（降低）以确保减少**IOB**；
-- *ensuring* **TT** is timed to be *deactivated* shortly before the exercise, because **IOB** is already reduced and some users experience a rapid rise in **BG** post exercise.
+- *确保* **TT** 在运动开始前不久*停用*，因为此时 **IOB** 已经降低，而且有些用户在运动后 **BG** 会快速上升。
 
 ### TT - 马上吃饭
 
@@ -74,7 +74,7 @@ AAPS 将在 1 小时内以 160 mg/dL 或 8.9 mmol/L 为目标
 在闭环模式下，**SMB**：
 
 - *可能*会被停用（下文进一步讨论）；和/或
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- 如果 **AAPS** 的 **IOB** 为负（< 0），基础率可能会被激活。
 
 (TempTargets-manage-v4)=
 
@@ -88,7 +88,7 @@ AAPS 将在 1 小时内以 160 mg/dL 或 8.9 mmol/L 为目标
 
 1. **预设轮播**（顶部）：左右滑动浏览您的 TT 预设。每张卡片显示预设的**名称**、**目标**和**持续时间**；当前正在运行的 TT 会高亮显示。
 2. **编辑器**（中间）：实际要使用的**临时目标**和**持续时间**，以及**激活**日期/时间。
-3. **Action bar** (bottom) — **➕ add**, **delete** and the **▶ activate** button.
+3. **操作栏**（底部）：**➕ 添加**、**删除**和 **▶ 激活**按钮。
 
 选择一张预设卡片后，它的**目标**和**持续时间**会载入编辑器。
 
@@ -96,11 +96,11 @@ AAPS 将在 1 小时内以 160 mg/dL 或 8.9 mmol/L 为目标
 
     <br />### 激活临时目标
     
-    滑动到您需要的预设（它的数值会载入编辑器），可以在编辑器中调整**目标**/**持续时间**，然后点击 **▶ 激活**。 A confirmation shows the exact target, duration and reason before anything starts:
+    滑动到您需要的预设（它的数值会载入编辑器），可以在编辑器中调整**目标**/**持续时间**，然后点击 **▶ 激活**。确认会在开始前显示准确的目标、持续时间和原因：
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![激活确认](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    确认后，临时目标会立即开始（或在所选的**激活**时间开始），并持续设定的**持续时间**。
     
     ```{admonition} 编辑数值只对本次有效，不会更改预设
     :class: important
@@ -123,7 +123,7 @@ AAPS 将在 1 小时内以 160 mg/dL 或 8.9 mmol/L 为目标
 ### 添加和删除预设
 
 - **➕ 添加**：用当前编辑器中的数值创建一个**新的自定义预设**。新卡片会出现在轮播中。
-- **Delete** — remove the selected **custom** preset. 内置预设（*马上吃饭*、*活动*、*低血糖*）不能删除。
+- **删除**：删除所选的**自定义**预设。内置预设（*马上吃饭*、*活动*、*低血糖*）不能删除。
 
 当您至少有两个**自定义**预设时，还可以更改它们在轮播中的顺序：点击顶部栏中的**重新排序**图标（⇅），用 **◀ / ▶ 移动按钮**移动居中的卡片，然后点击 **✓** 确认。内置预设的位置保持不变，只有自定义预设可以移动。（这些控件与[调整配置文件顺序](ProfileSwitch-ProfilePercentage.md)的控件相同。）
 
@@ -193,9 +193,9 @@ AAPS 将在 1 小时内以 160 mg/dL 或 8.9 mmol/L 为目标
 
 一些用户希望在**临时目标-低血糖**期间避免给予**SMB**。方法是在**设置** → **OpenAPS SMB** 中关闭*“启用具有高临时目标的 SMB”*（见下文）：
 
-- Advanced, objective 9: the user can enable *“High temp target raises sensitivity”* for **Temp-Targets** of 100 mg/dL (5.6 mmol/L) or higher in OpenAPS SMB, **AAPS** will be more sensitive.
+- 高级，目标 9：在 OpenAPS SMB 中，对于 100 mg/dL（5.6 mmol/L）或更高的**临时目标**，用户可以启用*“高临时目标提高敏感性”*，这样 **AAPS** 会更加敏感。
 
-- Advanced, objective 9: the user can deactivate *“Enable SMB with high temp target”*, so that even if **AAPS** has COB > 0, “Enable SMB with low temp target” or “Enable SMB always” enabled and OpenAPS SMB active, **AAPS** will not give SMBs while high temp targets are active.
+- 高级，目标 9：用户可以关闭*“启用具有高临时目标的 SMB”*。这样即使 **AAPS** 的 COB > 0、启用了“启用具有低临时目标的 SMB”或“始终启用 SMB”并且 OpenAPS SMB 处于活动状态，在高临时目标生效期间 **AAPS** 也不会给予 SMB。
 
 注意：如果您在血糖低于 72 mg/dL 或 4 mmol/L 时打开**碳水化合物对话框**，**AAPS** 会自动预先选中**开始低血糖临时目标**开关。
 
@@ -209,7 +209,7 @@ AAPS 将在 1 小时内以 160 mg/dL 或 8.9 mmol/L 为目标
 
 **AAPS** 的新用户可能需要多做尝试，按个人情况调整**临时目标-活动**的默认设置，使这个功能最适合自己。每个人在运动期间达到稳定BG控制的能力都是不同的。另请参阅[FAQ中的运动部分](#FAQ-sports)。
 
-Some users also prefer to activate a **Profile switch** (being a Profile decrease < 100% to reduce insulin delivery by **AAPS**) before and while **Temp-Target Activity** is on. 您可以一步同时启动两者：点击主界面上的配置文件名称，点击圆形的 **▶** 按钮，设置低于 100% 的**百分比**和**持续时间**，然后打开**临时目标 / 活动**。请参阅[更改配置文件百分比](#ProfileSwitch-change-percentage)。
+有些用户还喜欢在**临时目标-活动**开启之前和期间激活一个**配置文件切换**（即把配置文件降低到 100% 以下，以减少 **AAPS** 输注的胰岛素）。您可以一步同时启动两者：点击主界面上的配置文件名称，点击圆形的 **▶** 按钮，设置低于 100% 的**百分比**和**持续时间**，然后打开**临时目标 / 活动**。请参阅[更改配置文件百分比](#ProfileSwitch-change-percentage)。
 
 高级，目标 9：在 OpenAPS **SMB** 中，对于 100 mg/dL（5.6 mmol/L）或更高的**临时目标**，用户可以启用*“高临时目标提高敏感性”*。 99 mg/dL（5.5 mmol/L）的目标是正常目标，既不高也不低。那么 **AAPS** 会更加敏感。
 
@@ -219,9 +219,9 @@ Some users also prefer to activate a **Profile switch** (being a Profile decreas
 
 ## 临时目标 - 马上吃饭
 
-**Temp-Target Eating soon** can help accomplish a gentle drive down of **BG** and ensure there is ample **IOB** before eating.
+**临时目标-马上吃饭**可以帮助温和地降低 **BG**，并确保进餐前有足够的 **IOB**。
 
-This can be an important tool for those users who do not pre bolus, however the efficacy of **Temp-Target Eating soon** will depend on a number of factors including: the user’s settings, if they eat a low carb diet and whether they are using a fast acting insulin (like Fiasp or Lyumjev) in order to eliminate the need to pre bolus. Ordinarily, until users are experienced in **AAPS** they should expect to pre bolus when using **Temp-Target Eating soon** and this is particularly so, if eating a high carb diet.
+对于不提前输注大剂量的用户，这可能是一个重要的工具。不过**临时目标-马上吃饭**的效果取决于多种因素，包括：用户的设置、是否采用低碳水饮食，以及是否使用速效胰岛素（如 Fiasp 或 Lyumjev）来免去提前输注大剂量的需要。通常，在用户熟悉 **AAPS** 之前，使用**临时目标-马上吃饭**时仍应提前输注大剂量，如果采用高碳水饮食更应如此。
 
 您可以在文章['How to do “eating soon” mode'](https://diyps.org/2015/03/26/how-to-do-eating-soon-mode-diyps-lessons-learned/)或[此处](https://diyps.org/tag/eating-soon-mode/)了解更多关于“即将进食模式”的信息。
 
