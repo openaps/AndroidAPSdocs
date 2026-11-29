@@ -82,9 +82,9 @@ Ensimmäisellä kerralla Android ilmoittaa, että puhelin ei saa asentaa tuntema
 
 ![Turvallisuusilmoitus tuntemattomista sovelluksista](../images/install/install_02_unknown_apps_notice.png)
 
-Ota käyttöön ”**Allow from this source**” ja palaa sitten takaisin:
+Ota käyttöön ”**Salli tästä lähteestä**” ja palaa sitten takaisin:
 
-![Allow from this source käytössä](../images/install/install_04_unknown_apps_allowed.png)
+![Salli tästä lähteestä käytössä](../images/install/install_04_unknown_apps_allowed.png)
 
 Paina APK-tiedostoa uudelleen ja valitse ”**Install**”:
 
@@ -96,7 +96,7 @@ Kun asennus on valmis, käynnistä **AAPS** painamalla ”**Avaa**” tai paina 
 
 ```{warning}
 **TÄRKEÄ TURVALLISUUSILMOITUS**
-Muista poistaa ”Allow from this source” uudelleen käytöstä asennuksen jälkeen, koska jatkuvasti käytössä oleva asetus on tietoturvariski.
+Muista poistaa ”Salli tästä lähteestä” uudelleen käytöstä asennuksen jälkeen, koska jatkuvasti käytössä oleva asetus on tietoturvariski.
 ```
 
 Jatka kohtaan [AAPS-loopin määrittäminen](../SettingUpAaps/SetupWizard.md).
@@ -185,7 +185,7 @@ Kertaluonteinen valmistelu:
 
 Samaa komentoa käytetään jokaisessa tulevassa päivityksessä. [Wear OS -sivuilla](../WearOS/WearOsSmartwatch.md) ADB:tä käytetään jo samalla tavalla kellosovelluksen asentamiseen.
 
-Jos et halua käyttää kaapelia: Android 11:ssä ja uudemmissa **wireless debugging** (myös kohdassa **Developer options**) tekee saman Wi-Fin kautta, kun olet kerran muodostanut pariliitoksen puhelimessa näkyvällä koodilla.
+Jos et halua käyttää kaapelia: Android 11:ssä ja uudemmissa **Langaton virheenkorjaus** (myös kohdassa **Kehittäjäasetukset**) tekee saman Wi-Fin kautta, kun olet kerran muodostanut pariliitoksen puhelimessa näkyvällä koodilla.
 
 (android-developer-verification-web)=
 
@@ -227,7 +227,7 @@ Tämän asetuksen jälkeen **AAPS**-APK:n asentaminen tai päivittäminen toimii
 
 Hyvä tietää:
 
-- Voit poistaa **Developer options** -asetukset jälkeenpäin käytöstä: advanced flow pysyy käytössä. Google ei myöskään anna sovelluksille (kuten pankkisovelluksille) mitään keinoa havaita, että advanced flow on käytössä.
+- Voit poistaa **Kehittäjäasetukset** jälkeenpäin käytöstä: advanced flow pysyy käytössä. Google ei myöskään anna sovelluksille (kuten pankkisovelluksille) mitään keinoa havaita, että advanced flow on käytössä.
 - Jos poistat advanced flow’n käytöstä, **AAPS**:n asentaminen **tai päivittäminen** estetään taas (asennettu **AAPS** toimii edelleen). Sinulla on 10 minuuttia aikaa ottaa se uudelleen käyttöön; sen jälkeen 24 tunnin odotusaika alkaa alusta.
 - Puhelimen kellon muuttaminen ei lyhennä odotusaikaa, eikä ADB voi ohittaa sitä.
 - Googlen mukaan valintasi seuraa Google-tiliäsi muihin laitteisiisi, joten uusi puhelin ei pitäisi tarkoittaa uutta 24 tunnin odotusta.
