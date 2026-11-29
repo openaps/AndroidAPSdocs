@@ -170,7 +170,7 @@ Insight-pumpen har ett litet inbyggt batteri som håller igång viktiga funktion
 
 ## Fel som gäller Insight
 
-### Extended bolus
+### Förlängd bolus
 
 Använd bara en förlängd bolus åt gången, eftersom flera förlängda bolusar samtidigt kan orsaka fel.
 
