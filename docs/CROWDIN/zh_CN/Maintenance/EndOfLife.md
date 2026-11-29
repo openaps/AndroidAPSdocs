@@ -6,7 +6,7 @@
 
 ## 如何使用本页
 
-1. In AAPS, open the **menu** (☰) at the top left and choose **About**. 您会在那里看到您的 AAPS 版本。
+1. 在 AAPS 中，打开左上角的**菜单**（☰），然后选择**关于**。您会在那里看到您的 AAPS 版本。
 2. 在下面的第一个表格中找到相同的版本。查看它旁边的终止日期。日期的格式为**年-月-日**。例如，`2026-10-30` 表示 2026 年 10 月 30 日。
 3. 更新前，请查看[发布说明](ReleaseNotes.md)和[更新指南](UpdateToNewVersion.md)。您可以使用的版本还取决于您手机的 Android 版本。
 
@@ -30,7 +30,7 @@
 
 Android 为每个系统版本分配一个 **API 级别**，这是应用使用的一个数字。例如，API 级别 30 就是 Android 11。下表使用的是 AAPS 版本数据中的 API 级别。每一行中的 AAPS 版本是为所示 API 级别列出的值。这不是您可以安装的所有版本的完整列表。
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+要为您的手机选择 AAPS 版本，请使用[发布说明中的 Android 版本指南](#maintenance-android-version-aaps-version)。
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
     const label = list => list.length === 1 ? list[0]
-      : list.length === 2 ? `${list[0]} and ${list[1]}`
-      : `${list[0]} to ${list[list.length - 1]}`;
+      : list.length === 2 ? `${list[0]} 和 ${list[1]}`
+      : `${list[0]} 至 ${list[list.length - 1]}`;
     showRows('aaps-eol-versions', groups.reverse().map(g => [label(g.versions), g.endDate]));
     showRows('aaps-eol-android', android.map(entry => [
       entry.minAndroid === entry.maxAndroid
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Could not load AAPS version data. 请稍后再试。';
+    status.textContent = '无法加载 AAPS 版本数据。请稍后再试。';
   }
 });
 </script>
