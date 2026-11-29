@@ -27,10 +27,10 @@ Omnipod 5 -ajuri toimii lähes samalla tavalla kuin [Omnipod DASH -ajuri](../Com
 Suurin ero DASHiin on **henkilökohtainen varmenne**. **AAPS** tarvitsee sen, jotta se voi yhdistää Omnipod 5 -podin pariksi. Saat sen kerran, ennen kuin aktivoit ensimmäisen podisi, kirjautumalla sisään GitHub-tililläsi (katso [Omnipod 5 -varmenteen hankkiminen](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
-## Requirements
+## Vaatimukset
 
 - Omnipod 5 -podit.
-- Yhteensopiva Android-puhelin, jossa on Bluetooth Low Energy (katso [Yhteensopivat puhelimet](../Getting-Started/Phones.md)).
+- Yhteensopiva Android-puhelin, jossa on Bluetooth Low Energy (katso [Puhelimet](../Getting-Started/Phones.md)).
 - **AAPS**-versio, jossa on Omnipod 5 -ajuri.
 - [GitHub-tili](#omnipod5-github-account), jossa on vahvistettu sähköpostiosoite ja joka on vähintään 7 päivää vanha.
 - Internetyhteys puhelimessa, kun aktivoit podin ensimmäisen kerran.
@@ -109,7 +109,7 @@ Käytä samaa GitHub-tiliä, jolla rakennat **AAPS**:n. Tilin on täytettävä n
 
 Jos sinulla ei vielä ole GitHub-tiliä, katso [AAPS:n rakentaminen](../SettingUpAaps/BuildingAaps.md). Luo tili vähintään viikkoa ennen kuin aiot aloittaa Omnipod 5:n käytön.
 
-### Steps
+### Vaiheet
 
 1. Varmista, että puhelimessa on internetyhteys. Avaa Omnipod 5 -pumppunäkymä ja paina **Aktivoi podi**.
 
@@ -147,7 +147,7 @@ Varmenne tallennetaan puhelimeen salattuna. Se ei sisälly vietyihin asetuksiin.
 ```
 
 (omnipod5-activate-pod)=
-## Activate Pod
+## Podin aktivointi
 
 1. Avaa Omnipod 5 -pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Aktivoi podi**.
 
@@ -155,7 +155,7 @@ Varmenne tallennetaan puhelimeen salattuna. Se ei sisälly vietyihin asetuksiin.
 
    Jos et ole koskaan aiemmin aktivoinut **profiilia** **AAPS**:ssä, ohjattu toiminto näyttää ensin **Profiili vaaditaan** -vaiheen: valitse profiili, joka otetaan käyttöön aktivoinnissa, ja jatka.
 
-2. **Täytä podi** -vaiheessa täytä uuteen podiin riittävästi insuliinia 3 päiväksi, **vähintään 80 yksikköä**. Kuuntele, kun podi piippaa kaksi kertaa: se tarkoittaa, että vähimmäismäärä 80 yksikköä on täytetty. Tyhjennä täyttöruisku kokonaan, myös kahden piippauksen jälkeen. Do not remove the pod's needle cap yet.
+2. **Täytä podi** -vaiheessa täytä uuteen podiin riittävästi insuliinia 3 päiväksi, **vähintään 80 yksikköä**. Kuuntele, kun podi piippaa kaksi kertaa: se tarkoittaa, että vähimmäismäärä 80 yksikköä on täytetty. Tyhjennä täyttöruisku kokonaan, myös kahden piippauksen jälkeen. Älä vielä poista podin neulansuojusta.
 
    ***HUOM.:** Podin esitäyttö käyttää noin 3–10 yksikköä. Ota tämä huomioon, kun lasket 3 päivän insuliinitarpeesi.*
 
@@ -229,7 +229,7 @@ Asetukset ovat samat kuin DASHin asetukset, kolmessa osiossa:
 **Lisäasetukset**-osiota ei ole: Bluetooth-sidonta ei ole käytettävissä Omnipod 5:ssä.
 
 (omnipod5-troubleshooting)=
-## Troubleshooting
+## Vianmääritys
 
 Useimmat ongelmat ovat samat kuin DASHissa: katso [Vianmääritys](#omnipod-dash-troubleshooting) ja [Bluetoothiin liittyvät ongelmat](../GettingHelp/BluetoothTroubleshooting.md). Seuraavat koskevat vain Omnipod 5:tä.
 
@@ -250,9 +250,9 @@ Paina Omnipod 5 -pumppunäkymässä **Päivitä**, kun podi on kantaman sisäll�
 
 Kun podiin tulee vika, se lopettaa insuliinin annostelun ja piippaa. **AAPS** näyttää ilmoituksen, jossa on vikakoodi. Pumppunäkymän **PDM-ilmoitus**-kenttä kertoo, mitä tapahtui, samalla tavalla kuin Omnipod 5 -sovellus, esimerkiksi *Blockage detected. Insuliinin annostelu pysähtyi. Vaihda podi nyt. Check your BG.* (tukos havaittu; tarkista verensokerisi).
 
-Check your blood glucose, then [deactivate the pod](#omnipod-dash-deactivate-pod) and activate a new one. A failed pod cannot be used again.
+Tarkista verensokerisi, [deaktivoi podi](#omnipod-dash-deactivate-pod) ja aktivoi uusi. Vikaantunutta podia ei voi käyttää uudelleen.
 
 (omnipod5-help)=
-## Where to get help
+## Mistä saat apua
 
 Omnipod 5 -ajurin ovat tehneet vapaaehtoiset. Lue ensin tämä sivu ja [Omnipod DASH -sivu](../CompatiblePumps/OmnipodDASH.md). Kysy sitten **Discordin** *#AAPS*-kanavalla ([kutsulinkki](https://discord.gg/4fQUWHZ4Mw)) tai katso [Mistä saan apua](../GettingHelp/WhereCanIGetHelp.md). Ilmoita virheistä [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) -sivulla ja liitä mukaan [lokitiedostosi](../GettingHelp/AccessingLogFiles.md).
