@@ -10,12 +10,12 @@ Sprawdź, czy mostek i aplikacja, której chcesz używać, są zgodne z Twoim se
 Niektóre mostki są nadal dostępne w sprzedaży:
 
 -   [MiaoMiao Reader](https://www.miaomiao.cool/) (wersja 1, 2 lub 3), dostępny także na AliExpress.
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). Dostępny także na AliExpress.
+-   Bubble / Mini / Nano od europejskich sprzedawców ([BubbleShop](https://bubbleshop.eu/)) lub dla użytkowników z Rosji [tutaj](https://vk.com/saharmonitor/). Dostępny także na AliExpress.
 -   Atom dla użytkowników z Rosji.
 
 ## 1. Używanie xDrip
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
+-   xDrip obsługuje Miaomiao, Blucon, Atom i LibreAlarm.
 -   Możesz bezpiecznie pobrać [najnowszy plik APK (stabilny)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk). Jeśli potrzebujesz najnowszych funkcji, użyj najnowszej wersji [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases).
 -   Postępuj według instrukcji konfiguracji na [stronie ustawień xDrip](../CompatibleCgms/xDrip.md).
 -    Dla Libre 1 US (i Libre 2 EU) potrzebujesz także OOP2.
