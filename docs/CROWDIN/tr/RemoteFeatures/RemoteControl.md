@@ -74,7 +74,7 @@ Kullanıcı, her birinde NSClientV3'ü kurarak AAPS ve AAPSClient telefonların�
 
 - Aynı ayarlarda **Nightscout erişim belirteci** alanına belirtecinizi girin. Lütfen [buradaki](https://nightscout.github.io/nightscout/security/#create-a-token) notları izleyin. **AAPS** telefonunda bir **yönetici belirteci** (admin token) kullanın: **AAPS** bununla her takipçi telefon için ayrı bir belirteç oluşturur.
 
-- Enable **Use websockets** on **both** phones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. Her iki telefonda da senkronizasyonu hızlandırırlar, ancak pil kullanımı biraz artar.
+- **Her iki** telefonda da **Websocket'leri kullan** seçeneğini etkinleştirin. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. Her iki telefonda da senkronizasyonu hızlandırırlar, ancak pil kullanımı biraz artar.
 
   Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
