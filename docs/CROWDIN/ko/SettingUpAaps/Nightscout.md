@@ -2,7 +2,7 @@
 
 (Nightscout-security-considerations)=
 
-## Security considerations
+## 보안상의 고려 사항
 
 Nightscout는 **AAPS**의 리포팅 및 모니터링 서버입니다. **AAPS**가 데이터를 Nightscout에 업로드하면, 사용자나 보호자가 Nightscout 웹사이트나 팔로워 앱에서 데이터를 봅니다. Nightscout에는 의료 데이터, 프로파일, 처치가 저장되므로 Nightscout 웹사이트의 보안을 생각해 두는 것이 좋습니다.
 
