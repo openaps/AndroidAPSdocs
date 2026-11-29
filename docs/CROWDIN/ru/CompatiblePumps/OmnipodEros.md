@@ -1,6 +1,6 @@
 # Omnipod Eros
 
-These instructions are for configuring the Omnipod Eros generation pump (**NOT Omnipod Dash**).
+Эти инструкции для настройки помп Omnipod Eros (**НЕ Omnipod DASH**).
 
 ```{admonition} Omnipod Eros is being phased out
 :class: note
@@ -461,7 +461,7 @@ To deactivate a pod (either from expiration or from a pod failure):
 > - **Тип устройства:** тип устройства, которое связывается с устройством связи с Pod (Omnipod (Eros)).
 > - **Настроенная модель устройства:** модель устройства, настроенного для связи с устройством связи с Pod.
 > - **Подключенное устройство:** модель устройства, которое сейчас связывается с устройством связи с Pod.
-> - **Pump Serial Number:** Serial number of the currently activated pod.
+> - **Серийный номер помпы:** Серийный номер активированного в настоящее время пода.
 > - **Частота помпы:** радиочастота, на которой идет связь с Pod.
 > - **Последняя использованная частота:** последняя известная радиочастота, на которой Pod связывался с устройством связи с Pod.
 > - **Последняя Контактная запись устройства:** Дата и время последнего контакта c устройством соединения.
@@ -511,7 +511,7 @@ To deactivate a pod (either from expiration or from a pod failure):
 
 ### Fields
 
-- **RileyLink Status:** Displays the current connection status of the RileyLink. Ошибки показаны красным цветом.
+- **Статус RileyLink:** Отображает текущее состояние соединения RileyLink. Ошибки показаны красным цветом.
 
 - *Не запущено* — RileyLink еще не привязан или соединение еще не начато.
 - *RileyLink недоступен* — устройство связи с Pod вне зоны действия Bluetooth телефона, выключено или неисправно, и связь по Bluetooth невозможна.
@@ -747,12 +747,12 @@ To deactivate a pod (either from expiration or from a pod failure):
 
 - **Включить учет расхода заряда батареи:** доступно, только если включен параметр показа уровня батареи выше. В некоторых устройствах связи с Pod можно использовать обычные сменные батарейки. Если этот параметр включен, можно сделать запись **Замена батареи помпы** в [Портале терапии](#aaps-screens-careportal), чтобы отметить замену и сбросить возраст батареи.
 
-### Confirmation Beeps
+### Звуковые сигналы подтверждения
 
 Provides confirmation beeps from the pod for bolus, basal, SMB, and TBR delivery and changes.
 
 - **Звуковой сигнал болюса включен** Включить или отключить подтверждающие сигналы при подаче болюса.
-- **Basal beeps enabled:** Enable or disable confirmation beeps when a new basal rate is set, active basal rate is canceled or current basal rate is changed.
+- **Звуковой сигнал базала включен:** Включить или отключить звуки подтверждения, когда установлена новая базальная скорость, отменена или изменена действующая базальная скорость.
 - **Звуковой сигнал микроболюсов SMB включен** Включить или отключить подтверждающие сигналы при подаче микроболюсов.
 - **Звуковой сигнал временного базала TBR включен** Включить или отключить подтверждающие сигналы при установке или отмене TBR.
 
