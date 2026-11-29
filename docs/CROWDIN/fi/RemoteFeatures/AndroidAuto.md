@@ -1,86 +1,86 @@
 # Android Auto
 
-**AAPS** is capable of sending you information about your current status as a message, directly into Android Auto in your car.
+**AAPS** voi lähettää sinulle tiedot nykyisestä tilastasi viestinä suoraan autosi Android Autoon.
 
-## Requirements
+## Vaatimukset
 
-**AAPS** uses a feature of Android Auto which allows messages from apps on the mobile to be routed to the display of the car audio system.
+**AAPS** käyttää Android Auton ominaisuutta, jonka avulla puhelimen sovellusten viestit voidaan ohjata auton äänentoistojärjestelmän näytölle.
 
-That means that:
+Tämä tarkoittaa, että:
 
-* Android must allow **AAPS** to show notifications and
-* As **AAPS** is an unofficial App, allow the use of "unknown sources" with Android Auto.
+* Androidin on sallittava **AAPS**:n näyttää ilmoituksia ja
+* Koska **AAPS** on epävirallinen sovellus, salli "unknown sources" (tuntemattomat lähteet) -asetuksen käyttö Android Autossa.
 
-![AAPS CGM data on Android Auto](../images/android_auto_01.png)
+![AAPS:n CGM-tiedot Android Autossa](../images/android_auto_01.png)
 
 (androidauto-check-that-aaps-can-show-notifications)=
 
-## Check that AAPS can show notifications
+## Tarkista, että AAPS voi näyttää ilmoituksia
 
-**AAPS** always shows a status notification with your current glucose, IOB and COB. This is the notification that Android Auto displays in the car. There is nothing to switch on in **AAPS**, but Android must allow **AAPS** to show notifications.
+**AAPS** näyttää aina tilailmoituksen, jossa näkyvät nykyinen glukoosiarvosi, IOB ja COB. Tämän ilmoituksen Android Auto näyttää autossa. **AAPS**:ssä ei tarvitse ottaa mitään käyttöön, mutta Androidin on sallittava **AAPS**:n näyttää ilmoituksia.
 
 Avaa puhelimessasi **Asetukset** > **Sovellukset** > **AAPS** > **Ilmoitukset** ja varmista, että **Kaikki AAPS-ilmoitukset** on päällä.
 
-![All AAPS notifications switched on](../images/android_auto_notifications_all.png)
+![Kaikki AAPS-ilmoitukset päällä](../images/android_auto_notifications_all.png)
 
 Vieritä alas ja varmista, että **Jatkuva tila** on päällä: tämä on tilailmoituksen kanava.
 
-![Ongoing status notification channel switched on](../images/android_auto_ongoing_channel.png)
+![Jatkuva tila -ilmoituskanava päällä](../images/android_auto_ongoing_channel.png)
 
-Please check now that you see the **AAPS** status notification on the phone before you walk to your car!
+Tarkista nyt, että näet **AAPS**:n tilailmoituksen puhelimessa, ennen kuin menet autollesi!
 
-![AAPS notification on the phone](../images/android_auto_04.png)
+![AAPS:n ilmoitus puhelimessa](../images/android_auto_04.png)
 
 (androidauto-allow-the-use-of-unknown-sources-with-android-auto)=
 
-## Allow the use of "unknown sources" with Android Auto.
+## Salli "unknown sources" -asetuksen käyttö Android Autossa.
 
-As **AAPS** is not an official Android Auto app, notifications have to be activated for "unknown sources" in Android Auto. This is done through the use of the developer mode which we will show you here.
+Koska **AAPS** ei ole virallinen Android Auto -sovellus, ilmoitukset on otettava Android Autossa käyttöön "unknown sources" -lähteille. Tämä tehdään kehittäjätilan avulla, jonka näytämme sinulle tässä.
 
-Go to your car and connect your mobile with the car's audio system.
+Mene autollesi ja yhdistä puhelimesi auton äänentoistojärjestelmään.
 
-You should now see a screen similar to this screen.
+Sinun pitäisi nyt nähdä tämän kaltainen näyttö.
 
-![Enable developer mode](../images/android_auto_05.png)
+![Ota kehittäjätila käyttöön](../images/android_auto_05.png)
 
-Press on the **setting** icon to start the configuration.
+Aloita määritys painamalla **setting**-kuvaketta (asetukset).
 
-Scroll down to the end of the page and select **see more in the phone**.
+Vieritä sivun loppuun ja valitse **see more in the phone**.
 
-![Enable developer mode](../images/android_auto_06.png)
+![Ota kehittäjätila käyttöön](../images/android_auto_06.png)
 
-Now on the mobile we will activate the developer mode.
+Otetaan nyt puhelimessa käyttöön kehittäjätila.
 
-The first screen looks like this. Scroll down to the end of the page.
+Ensimmäinen näyttö näyttää tältä. Vieritä sivun loppuun.
 
-![Enable developer mode](../images/android_auto_07.png)
+![Ota kehittäjätila käyttöön](../images/android_auto_07.png)
 
-There you see the version of Android Auto listed. Tap 10 times (in word ten) on the version of Android Auto. With this hidden combination you have now enabled developer mode.
+Siellä näkyy Android Auton versio. Napauta Android Auton versiota 10 kertaa (kymmenen kertaa). Tällä piilotetulla yhdistelmällä olet nyt ottanut kehittäjätilan käyttöön.
 
-![Enable developer mode](../images/android_auto_08.png)
+![Ota kehittäjätila käyttöön](../images/android_auto_08.png)
 
-Confirm that you want to enable the developer mode in the modal dialog "Allow development settings?".
+Vahvista ikkunassa "Allow development settings?", että haluat ottaa kehittäjätilan käyttöön.
 
-![Enable developer mode](../images/android_auto_09.png)
+![Ota kehittäjätila käyttöön](../images/android_auto_09.png)
 
-In the **developer settings** enable the "Unknown sources".
+Ota **developer settings** -kohdassa (kehittäjäasetukset) käyttöön "Unknown sources".
 
-![Enable developer mode](../images/android_auto_10.png)
+![Ota kehittäjätila käyttöön](../images/android_auto_10.png)
 
-Now you can quit developer mode if you want. Tap three dots menu on the top right to do so.
+Nyt voit halutessasi poistua kehittäjätilasta. Tee se napauttamalla oikean yläkulman kolmen pisteen valikkoa.
 
-## Show notifications in car
+## Ilmoitusten näyttäminen autossa
 
-Tap the **number icon** on the lower right side in Android Auto in your car.
+Napauta autosi Android Autossa oikeassa alakulmassa olevaa **numerokuvaketta**.
 
-![number icon - Android Auto in car](../images/android_auto_11.png)
+![numerokuvake – Android Auto autossa](../images/android_auto_11.png)
 
-Your CGM data will be shown as follows:
+CGM-tietosi näytetään näin:
 
-![AAPS CGM data on Android Auto](../images/android_auto_01.png)
+![AAPS:n CGM-tiedot Android Autossa](../images/android_auto_01.png)
 
 (android-auto-troubleshooting)=
 
-## Troubleshooting:
+## Vianmääritys:
 
-* If you don't see the notification, check if you [allowed AAPS to show notifications](#androidauto-check-that-aaps-can-show-notifications) in Android and if [Android Auto has access rights to notifications](#androidauto-allow-the-use-of-unknown-sources-with-android-auto).
+* Jos et näe ilmoitusta, tarkista, oletko [sallinut AAPS:n näyttää ilmoituksia](#androidauto-check-that-aaps-can-show-notifications) Androidissa ja onko [Android Autolla käyttöoikeus ilmoituksiin](#androidauto-allow-the-use-of-unknown-sources-with-android-auto).
