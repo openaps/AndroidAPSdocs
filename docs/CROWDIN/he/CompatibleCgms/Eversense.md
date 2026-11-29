@@ -2,52 +2,52 @@
 
 יש ארבע שיטות שונות לקבל את הערכים מ-Eversense:
 
-- ESEL companion mode
-- ESEL patched mode
+- מצב נלווה של ESEL
+- מצב מתוקן של ESEL
 - xDrip כאפליקציה נלווית (companion app)
 - קורא התראות (מובנה ב-**AAPS**)
 
 ## ESEL
 
-Get and install the [ESEL app](https://github.com/BernhardRo/Esel/tree/master/apk), following these [instructions](https://github.com/BernhardRo/Esel?tab=readme-ov-file#esel).
+הורידו והתקינו את [אפליקציית ESEL](https://github.com/BernhardRo/Esel/tree/master/apk) לפי [ההוראות](https://github.com/BernhardRo/Esel?tab=readme-ov-file#esel) האלה.
 
 - ב-ESEL, פתחו את תפריט שלוש הנקודות (⋮) בחלק העליון של המסך ובחרו **Settings** (זמין גם מהתפריט ☰). בהגדרות:
-  - Enable "Send to AAPS and xDrip"
-  - **Disable** "Send to Nightscout"
-  - As the BG data from Eversense can be noisy, it is recommended to enable "Smooth Data" in ESEL.
+  - הפעילו "Send to AAPS and xDrip"
+  - **השביתו** "Send to Nightscout"
+  - מכיוון שנתוני הסוכר מ-Eversense עשויים להיות רועשים, מומלץ להפעיל "Smooth Data" ב-ESEL.
 
-![ESEL Broadcast](../images/ESEL.png)
+![שידור ESEL](../images/ESEL.png)
 
-### Companion Mode
+### מצב נלווה
 
-Reads the data from the Eversense app notifications (works with the standard Eversense App, available since ESEL version 3.0.1).
+קורא את הנתונים מההתראות של אפליקציית Eversense (פועל עם אפליקציית Eversense הרגילה, זמין החל מגרסת ESEL ‏3.0.1).
 
-1. Use the official Eversense App from the Google Play Store
-   - Optional, but required for backfilling: Login to your Eversense account
-   - In Sync, enable Auto synchronization
-2. Configuration of ESEL:
-   - Disable the setting "Get data from patched Eversense App"
-   - For backfilling: Enable "Fill missing data from eversensedms.com"
-   - Provide as Email address and password your Eversense login data
+1. השתמשו באפליקציית Eversense הרשמית מחנות Google Play
+   - אופציונלי, אך נדרש להשלמת נתונים חסרים: התחברו לחשבון Eversense שלכם
+   - ב-Sync, הפעילו Auto synchronization
+2. הגדרת ESEL:
+   - השביתו את ההגדרה "Get data from patched Eversense App"
+   - להשלמת נתונים חסרים: הפעילו "Fill missing data from eversensedms.com"
+   - הזינו ככתובת הדוא"ל וכסיסמה את פרטי ההתחברות שלכם ל-Eversense
 3. בחרו "Minimed 640G" (MM640g) כמקור ערכי הסוכר ב-[**הגדרות תצורה ← מקור ערכי הסוכר**](#Config-Builder-bg-source).
 
-### Patched Eversense App
+### אפליקציית Eversense מתוקנת
 
- Requires a patched version of the Eversense App (works completely offline, including backfilling).
+ נדרשת גרסה מתוקנת של אפליקציית Eversense (פועלת ללא חיבור לאינטרנט, כולל השלמת נתונים חסרים).
 
-1. Uninstall the Eversense App (Warning: your local historical data (older than 1 week) will be lost!)
+1. הסירו את אפליקציית Eversense (אזהרה: הנתונים ההיסטוריים המקומיים שלכם, שגילם יותר מ-1 שבוע, יאבדו!).
 
-2. Install the [patched Eversense app](https://cr4ck3d3v3r53n53.club) and use it as described by the vendor
+2. התקינו את [אפליקציית Eversense המתוקנת](https://cr4ck3d3v3r53n53.club) והשתמשו בה בהתאם להוראות היצרן
 
-   - Start the Eversense App, login, connect to your transmitter and use it just like the normal app.
+   - הפעילו את אפליקציית Eversense, התחברו לחשבון, התחברו למשדר שלכם והשתמשו בה כמו באפליקציה הרגילה.
 
-3. Configuration of ESEL:
+3. הגדרת ESEL:
 
-   - Enable the setting "Get data from patched Eversense App"
+   - הפעילו את ההגדרה "Get data from patched Eversense App"
 
 
 
-![ESEL Broadcast](../images/ESELpatch.png)
+![שידור ESEL](../images/ESELpatch.png)
 
 אם מפעילים את ESEL בפעם הראשונה עם התקנה חדשה של Eversense, ייתכן שיעברו עד 15 דקות עד שהערכים הראשונים יופיעו ב-xDrip!
 
@@ -55,23 +55,23 @@ Reads the data from the Eversense app notifications (works with the standard Eve
 
 ## xDrip
 
-xDrip יכול לקרוא התראות מאפליקציית היצרן, כמו ש-ESEL עושה. No backfilling available.
+xDrip יכול לקרוא התראות מאפליקציית היצרן, כמו ש-ESEL עושה. אין אפשרות להשלמת נתונים חסרים.
 
 - הורידו והתקינו את xDrip: [xDrip](https://github.com/NightscoutFoundation/xDrip)
 - ב-xDrip יש לבחור “Companion App” כמקור הנתונים.
 - בחרו xDrip ב-[**הגדרות תצורה ← מקור ערכי הסוכר**](#Config-Builder-bg-source).
 - התאימו את הגדרות xDrip לפי ההסברים בדף [הגדרות xDrip](../CompatibleCgms/xDrip.md).
-- Enable [Exponential Smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md) in AAPS.
+- הפעילו [החלקה מעריכית](../CompatibleCgms/SmoothingBloodGlucoseData.md) ב-AAPS.
 
 ## קורא התראות
 
-**AAPS** יכול לקרוא את ערכי הסוכר ישירות מההתראות שאפליקציית Eversense הרשמית מציגה, בלי אפליקציה נוספת באמצע. No backfilling available.
+**AAPS** יכול לקרוא את ערכי הסוכר ישירות מההתראות שאפליקציית Eversense הרשמית מציגה, בלי אפליקציה נוספת באמצע. אין אפשרות להשלמת נתונים חסרים.
 
-This works with the **Eversense 365** app, both the US version and the version for other countries.
+זה עובד עם אפליקציית **Eversense 365**, גם בגרסה האמריקאית וגם בגרסה לשאר המדינות.
 
 - בחרו **קורא התראות** ב-[**הגדרות תצורה ← מקור ערכי הסוכר**](#Config-Builder-bg-source) ואשרו ל-**AAPS** גישה להתראות כשהבקשה מופיעה.
 - ודאו שאפליקציית Eversense מציגה את ערך הסוכר הנוכחי בהתראה שלה.
 
 ```{warning}
-BG values reading frequency is not always 5 minutes and duplicates can occur.
+תדירות קריאת ערכי הסוכר אינה תמיד 5 דקות וייתכנו כפילויות.
 ```
