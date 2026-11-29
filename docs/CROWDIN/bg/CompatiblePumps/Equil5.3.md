@@ -10,8 +10,8 @@
 ## Възможности на помпата при употреба с AAPS
 
 * Пач помпа без маркуч, която комуникира с **AAPS** през вградения Bluetooth на телефона, без допълнително комуникационно устройство.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** третира Equil като пач помпа с резервоар 200 U: главният екран показва индикаторите за статус на пач помпа. Напълването на резервоара, пълненето (prime) и смяната на батерията се правят в съветниците на помпата, затова **Смяна на батерия на помпата** не се предлага.
+* **Смяна/Пълнене** се предлага в листа **Управление**, в QuickLaunch и в разгънатия панел за статус на главния екран. Използвайте го само докато помпата е **свалена от основата си**, така че инсулинът да отиде във въздуха: както всяко пълнене, то не се отчита в IOB, затова пълнене, докато помпата е закачена, подава инсулин, за който кръгът не знае.
 * Докато помпата е на пауза или е спряна, **AAPS** записва временен базал 0 U/ч. Така в IOB не се отчита базален инсулин.
 * Преминаването към лятно часово време (DST) и смяната на часовата зона трябва да се правят ръчно.
 
@@ -43,7 +43,7 @@
 ![Настройки на драйвера Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Аларма за слаба батерия**: предупреждава ви, когато батерията на помпата е слаба.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Аларма за нисък резервоар**: предупреждава ви, когато инсулинът в резервоара е малко.
 * **Предупредителен сигнал**: как помпата ви предупреждава – **Без звук**, **Само вибрация**, **Само звук** или **Вибрация и звук**.
 * **Скорост на болус**: колко бързо се подава болусът – **1.5 Ед/мин (стандартно)**, **3 Ед/мин**, **6 Ед/мин** или **12 Ед/мин**. По-бърз болус може да дава повече аларми за запушване.
 
