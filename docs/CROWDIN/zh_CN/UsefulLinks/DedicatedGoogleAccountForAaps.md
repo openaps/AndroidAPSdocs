@@ -7,7 +7,7 @@
 ```{admonition} Advantages of a dedicated Google account for AAPS
 :class: dropdown
 
-- Dedicated Google Drive space means you will not risk filling up your personal Google Drive limit with **Export settings**.
+- 使用专用的 Google Drive 空间，您就不会因为**导出设置**而占满个人 Google Drive 的容量。
 - 每个版本的 **AAPS**（以及 xDrip、BYODA 等辅助应用）都会保存在同一个地方，与您的电脑硬件无关。如果你的电脑或手机被盗/丢失/损坏，你仍然可以访问。
 -通过统一设置，它将简化具有相似文件夹结构的用户之间的在线支持。
 - 根据设置（见下文），您将在社区内拥有一个作为别名的独立身份进行通讯，这可以保护您的隐私。 
@@ -45,13 +45,13 @@
  视频中概述的步骤如下：
 
 在此示例中： 
-- Your existing “_Everyday_” Google account is <donald.muck42@gmail.com>; ![](../images/Building-the-App/building_0002.png)
+- 您现有的“_日常_”Google 账户是 <donald.muck42@gmail.com>； ![](../images/Building-the-App/building_0002.png)
 - 你的新“_AAPS_”Gmail账户将是：<donald.muck42.aaps@gmail.com>； ![](../images/Building-the-App/building_0003.png)
 
 
-### Go to <https://myaccount.google.com> 
+### 前往 <https://myaccount.google.com> 
 
- 如果你已经登录了谷歌，这将直接带你到你的“日常”**我的账户**页面。 (1) Click on the top right of the page on your profile picture (in this case, a simple ![](../images/Building-the-App/building_0002.png)) (2) select “_add another account_”.
+ 如果你已经登录了谷歌，这将直接带你到你的“日常”**我的账户**页面。 (1) 点击页面右上角您的头像（在此例中是一个简单的 ![](../images/Building-the-App/building_0002.png)） (2) 选择“_添加其他账号_”。
 
 ![](../images/Building-the-App/building_0005.png)
 
@@ -87,7 +87,7 @@ Gmail 将显示账户名称。它将要求你接受Gmail的条款和条件&确�
 
 ### 自定义新个人资料显示
 
-此时，您应该在 Gmail 的“我的账户”页面上，页面显示的是您新的 **AAPS** 专用电子邮件账户。个人资料图片将默认设置为您的名字的首字母。 Change it to something unique to avoid confusion… in this example, Donald.Muck.AAPS has replaced ![](../images/Building-the-App/building_0002.png) with ![](../images/Building-the-App/building_0003.png).
+此时，您应该在 Gmail 的“我的账户”页面上，页面显示的是您新的 **AAPS** 专用电子邮件账户。个人资料图片将默认设置为您的名字的首字母。请把它改成独特的图片以免混淆……在此例中，Donald.Muck.AAPS 已经把 ![](../images/Building-the-App/building_0002.png) 换成了 ![](../images/Building-the-App/building_0003.png)。
 
 ![](../images/Building-the-App/building_0007.png)\
 ![](../images/Building-the-App/building_0008.png)
@@ -101,7 +101,7 @@ Gmail 将显示账户名称。它将要求你接受Gmail的条款和条件&确�
 2. 在任务栏中的浏览器图标上右键单击
 3. 从菜单中选择“新窗口”……并调整其大小，使其只占屏幕底部的一半。
 
-在两个浏览器窗口中打开<https://gmail.com>。确保你的个人账户在上面，新的专用**AAPS**账户在下面，并且可以通过右上角的个人资料图片轻松识别。 If needed, you can always switch accounts by clicking on the profile picture and selecting the correct one.
+在两个浏览器窗口中打开<https://gmail.com>。确保你的个人账户在上面，新的专用**AAPS**账户在下面，并且可以通过右上角的个人资料图片轻松识别。如有需要，您随时可以点击头像并选择正确的账户来切换账户。
 
 ![](../images/Building-the-App/building_0009.png)
 
