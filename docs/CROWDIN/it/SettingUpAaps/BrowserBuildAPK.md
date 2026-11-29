@@ -1,43 +1,43 @@
 (github-build-apk)=
 
-# Browser build – Step 4: Build the APK
+# Build da browser – Passo 4: Crea l'APK
 
 ```{note}
-This is **Step 4** of the [Browser build](BrowserBuild.md). Prima completa il [Passo 3 – Autorizza Google Drive](BrowserBuildGoogleDrive.md).
+Questo è il **Passo 4** della [Build da browser](BrowserBuild.md). Prima completa il [Passo 3 – Autorizza Google Drive](BrowserBuildGoogleDrive.md).
 ```
 
-## AAPS-CI GitHub Actions to Build the AAPS APK
+## AAPS-CI: GitHub Actions per creare l'APK di AAPS
  - Adatto a tutti gli utenti.
 
 ```{tab-set}
 
 :::{tab-item} Wiki
-### Run the Workflow to Build the Signed APK
+### Avvia il workflow per creare l'APK firmato
 
-1. In your GitHub copy of AndroidAPS, select Actions.
+1. Nella tua copia di AndroidAPS su GitHub, seleziona Actions.
 2. Espandi All Workflows.
 3. Seleziona AAPS-CI
 
 ![Actions AAPS-CI](../images/update/CI/GitHubActions1.png)
 
-4. Scroll down and tap Run Workflow.
+4. Scorri in basso e tocca Run Workflow.
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Leave **Use workflow from** on the master branch. In **Select AAPS Version**, select the **AAPS** version you want to build (normally the newest one). Seleziona la [variante](#browserbuild-variant) (fullRelease) e tocca Run workflow.
+5. Lascia **Use workflow from** sul branch master. In **Select AAPS Version** seleziona la versione di **AAPS** che vuoi creare (di solito la più recente). Seleziona la [variante](#browserbuild-variant) (fullRelease) e tocca Run workflow.
 
 
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. Vedrai il messaggio Workflow run was successfully requested. Aggiorna la pagina del browser e potrai seguire l'avanzamento della build. When the action completes, the AAPS CI action will show a green tick mark. You have successfully built the updated version of Android APS.
+6. Vedrai il messaggio Workflow run was successfully requested. Aggiorna la pagina del browser e potrai seguire l'avanzamento della build. Quando l'azione finisce, AAPS CI mostra un segno di spunta verde. Hai creato con successo la versione aggiornata di AAPS.
 
 ![Monitor Workflow](../images/update/CI/GitHubActions4.png)
 
-### Install the AAPS APK
+### Installa l'APK di AAPS
 
 1. Apri il tuo Google Drive
-2. Browse into AAPS, select the new version folder and you will find both the phone and Android Wear versions.
+2. Entra nella cartella AAPS, seleziona la cartella della nuova versione e troverai sia la versione per il telefono sia quella per lo smartwatch (Wear).
 
 ![Google Drive Location](../images/update/CI/GitHubActions5.png)
 :::  
@@ -58,37 +58,37 @@ This is **Step 4** of the [Browser build](BrowserBuild.md). Prima completa il [P
 
 ```
 
-## Build Version selection
+## Scelta della versione da creare
 
-**Only AAPS versions from 3.3.2.1 and above will build with the Browser method.**
+**Con il metodo da browser si possono creare solo le versioni di AAPS dalla 3.3.2.1 in poi.**
 
-Tap **Select AAPS Version** and pick the version to build. The newest version is at the top of the list.
+Tocca **Select AAPS Version** e scegli la versione da creare. La versione più recente è in cima all'elenco.
 
-![Select AAPS Version list](../images/Building-the-App/CI/BrowserBuildVariant2.png)
+![Elenco di Select AAPS Version](../images/Building-the-App/CI/BrowserBuildVariant2.png)
 
 (browserbuild-variant)=
 
-## Build Variants selection
+## Scelta della variante
 
-*Note: both Android and Android Wear apps will be built automatically.*
+*Nota: le app per Android e per Android Wear (smartwatch) vengono create automaticamente.*
 
-  - Select the variant you need:
-    - fullRelease: For regular pump usage with full functionality.
-    - [aapsclientRelease, aapsclient2Release, aapsclient3Release](#RemoteControl_aapsclient): For caregivers (requires [Nightscout](../SettingUpAaps/Nightscout.md)). `aapsclient3Release` crea **AAPSClient3**, disponibile dalla versione 4.0 di **AAPS** (vedi [Informazioni su AAPSClient, AAPSClient2 e AAPSClient3](#remotecontrol-aapsclient-versions)).
+  - Scegli la variante che ti serve:
+    - fullRelease: per l'uso normale con un micro, con tutte le funzioni.
+    - [aapsclientRelease, aapsclient2Release, aapsclient3Release](#RemoteControl_aapsclient): per chi si prende cura di te (serve [Nightscout](../SettingUpAaps/Nightscout.md)). `aapsclient3Release` crea **AAPSClient3**, disponibile dalla versione 4.0 di **AAPS** (vedi [Informazioni su AAPSClient, AAPSClient2 e AAPSClient3](#remotecontrol-aapsclient-versions)).
     - pumpcontrolRelease: per sostituire l'app o il controller del tuo micro
 
 ![](../images/Building-the-App/CI/BrowserBuildVariant3.png)
 
-Variants ending with “Debug” indicate that the APK will be built in debug mode, which is useful for developers for troubleshooting.
+Le varianti che finiscono con “Debug” creano l'APK in modalità debug, utile agli sviluppatori per risolvere problemi.
 
 <!-- If you want to test the items in a pull request has been moved to dev page /AdvancedOptions/DevBranch.md -->
 
 ----
 
-Quando la build riesce, l'apk viene salvato nel tuo Google Drive. Continue with [Transferring and Installing AAPS](TransferringAndInstallingAaps.md).
+Quando la build riesce, l'apk viene salvato nel tuo Google Drive. Continua con [Trasferire e installare AAPS sul telefono](TransferringAndInstallingAaps.md).
 
 ```{note}
-From September 2026, Google's [Android developer verification](#android-developer-verification) may block installing the APK by tapping the file, depending on your country. Le soluzioni gratuite sono spiegate in quella pagina.
+Da settembre 2026, la [verifica degli sviluppatori Android](#android-developer-verification) di Google può impedire di installare l'APK toccando il file, a seconda del tuo Paese. Le soluzioni gratuite sono spiegate in quella pagina.
 ```
 
-If the build fails, first [find out what went wrong in the build log](#aaps-ci-read-the-logs), then see [Browser build troubleshooting](../GettingHelp/BrowserBuildTroubleshooting.md). To include a specific commit in your build, see [cherry-pick a commit](#github-cherry-pick).
+Se la build non riesce, prima [scopri nel log della build cosa è andato storto](#aaps-ci-read-the-logs), poi vedi [Build da browser: risoluzione problemi](../GettingHelp/BrowserBuildTroubleshooting.md). Per includere un commit specifico nella tua build, vedi [cherry-pick di un commit](#github-cherry-pick).
