@@ -1,5 +1,5 @@
 
-# Release notes
+# הערות גרסה
 
 ```{toctree}
 :hidden:
@@ -16,40 +16,40 @@ UpdateAaps3204.md
 ראו [מה השתנה ב-AAPS v4](V4Changes.md) לשינויים העיקריים בהתנהגות — תכונות שעברו מקום, ששמן שונה או שהוסרו.
 ```
 
-You will receive a notification like this when a new update is available:
+תקבלו הודעה כזו כשעדכון חדש יהיה זמין:
 
-![Update info](../images/AAPS_LoopDisable90days.png)
+![מידע על העדכון](../images/AAPS_LoopDisable90days.png)
 
-If you do not update until expiration date **AAPS** will switch to Open Loop.
+אם לא תעדכנו עד תאריך התפוגה, **AAPS** יעבור ללולאה פתוחה.
 
 ראו [סוף התמיכה](EndOfLife.md) לתאריכי הסיום של גרסאות AAPS.
 
-**Do not ignore the notification.** New versions of **AAPS** provide important safety fixes. Therefore, every **AAPS** user must update to the latest version as soon as possible. זהו מאמץ לשפר את הבטיחות של כל משתמש **AAPS** ושל קהילת ה-DIY. Thank you for your understanding.
+**אל תתעלמו מההודעה.** גרסאות חדשות של **AAPS** מספקות תיקוני בטיחות חשובים. לכן כל משתמשי **AAPS** חייבים לעדכן לגרסה האחרונה בהקדם האפשרי. זהו מאמץ לשפר את הבטיחות של כל משתמש **AAPS** ושל קהילת ה-DIY. תודה על ההבנה.
 
 (maintenance-android-version-aaps-version)=
 
-## Android version and AAPS version
+## גרסת Android וגרסת AAPS
 
-If your smartphone uses an Android Version older than Android 12 you will not be able to use AAPS v3.4 and up as it requires at least Android 12.
+אם הטלפון החכם שלכם משתמש בגרסת Android ישנה מ-Android 12, לא תוכלו להשתמש ב-AAPS v3.4 ומעלה, מכיוון שנדרשת לפחות Android 12.
 
-In order to allow users with older Android to use older version of AAPS new versions were pushed which only change version verification. No other improvements are included.
+כדי לאפשר למשתמשים עם Android ישן להשתמש בגרסה ישנה יותר של AAPS, פורסמו גרסאות חדשות שמשנות רק את בדיקת הגרסה. לא נכללים שיפורים אחרים.
 
 יש למצוא את גרסת ה-Android שלכם בטבלה שלמטה ולהשתמש בגרסת **AAPS** המתאימה. הקוד מורד מ-<https://github.com/nightscout/AndroidAPS> מהענף שמוצג.
 
 | גרסת ה-Android שלכם | גרסת AAPS לשימוש | ענף להורדה                                                       |
 | ------------------- | ---------------- | ---------------------------------------------------------------- |
-| Android 12 and up   | הגרסה האחרונה    | [master](https://github.com/nightscout/AndroidAPS) (ברירת מחדל)  |
+| Android 12 ומעלה    | הגרסה האחרונה    | [master](https://github.com/nightscout/AndroidAPS) (ברירת מחדל)  |
 | Android 11          | **3.3.2.1**      | [3.3.2.1](https://github.com/nightscout/AndroidAPS/tree/3.3.2.1) |
 | Android 9, 10       | **3.2.0.4**      | [3.2.0.4](https://github.com/nightscout/AndroidAPS/tree/3.2.0.4) |
 | Android 8           | **2.8.2.1**      | [2.8.2.1](https://github.com/nightscout/AndroidAPS/tree/2.8.2.1) |
 | Android 7           | **2.6.2**        | [2.6.2](https://github.com/nightscout/AndroidAPS/tree/2.6.2)     |
 
-## WearOS version
+## גרסת WearOS
 
 - AAPS דורש WearOS 3.0, 3.2 או 3.5 (Android 11, רמת API 30) או חדשה יותר. שעוני WearOS 2 אינם נתמכים.
 
 ```{tip}
-WearOS 5, API level 34 (Android 14) has [limitations](#BuildingAapsWearOs-WearOS5).
+ל-WearOS 5, רמת API 34 (Android 14), יש [מגבלות](#BuildingAapsWearOs-WearOS5).
 ```
 
 גרסאות עם כותרת הן הגרסה האחרונה לכל גרסת Android (ראו בטבלה למעלה). שאר הגרסאות מופיעות ביניהן, עם ההערות שלהן או עם קישור אליהן ב-GitHub.
@@ -323,44 +323,44 @@ WearOS 5, API level 34 (Android 14) has [limitations](#BuildingAapsWearOs-WearOS
 
 (version3321)=
 
-## Version 3.3.2.1
+## גרסה 3.3.2.1
 
-Release date: 13-08-2025
+תאריך פרסום: 13-08-2025
 
-- Fixed Omnipod Bluetooth connection on Android 16
-- CI process (Browser build)
-- Fix mmol-mgdl conversion
-- Fix wrong time selection in dialogs in some timezones
-- Fix reading keys in simple mode
-- Fix missed predictions on wear
+- תיקון חיבור Bluetooth של Omnipod ב-Android 16
+- תהליך CI (בנייה בדפדפן)
+- תיקון המרת mmol-mgdl
+- תיקון בחירת שעה שגויה בתיבות דו-שיח בחלק מאזורי הזמן
+- תיקון קריאת מפתחות במצב פשוט
+- תיקון תחזיות חסרות ב-Wear
 - שיפור הגדרות תצורה (ConfigBuilder)
-- Improved NSCv3 full sync
+- שיפור סנכרון מלא ב-NSCv3
 
 ---
 
 (version3300)=
 
-**Version 3.3.2.0**
+**גרסה 3.3.2.0**
 
-Release date: 27-03-2025
+תאריך פרסום: 27-03-2025
 
-**How to upgrade**
+**כיצד לשדרג**
 
-* [Android Studio version called "Meerkat"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) or above is required to build this version. If you already built a 3.3.x version, you need to upgrade Android Studio again.
+* לבניית גרסה זו נדרשת [גרסת Android Studio בשם "Meerkat"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) או גרסה חדשה יותר. אם כבר בניתם גרסת 3.3.x, עליכם לשדרג שוב את Android Studio.
 
 (version-enforcement)=
 
 **החל מגרסה זו, ההודעות ואכיפת הגרסה פושטו והוקלו, והן פועלות כך:**
 
-*  No expiration when device is offline (if no connection to the internet). It means no 60 and 90 days grace periods anymore.
-*  After expiration LGS mode is enforced
-*  You'll receive warning/notifications less often:
-   - 28+ days remaining: every 7 days
-   - 27-14 days remaining: every 3 days
-   - then once a day
-   - Notification will be generated after noon to not bother you during nights
-* There are only 2 kinds of notification
-   - New version available (has no effect on AAPS)
+*  אין תפוגה כשההתקן אינו מקוון (ללא חיבור לאינטרנט). משמעות הדבר היא שאין עוד תקופות חסד של 60 ו-90 ימים.
+*  לאחר התפוגה נאכף מצב LGS
+*  תקבלו אזהרות והודעות בתדירות נמוכה יותר:
+   - נותרו 28+ ימים: כל 7 ימים
+   - נותרו 27-14 ימים: כל 3 ימים
+   - לאחר מכן פעם ביום
+   - ההודעה תיווצר לאחר הצהריים כדי לא להפריע לכם בלילה
+* יש רק 2 סוגי הודעות
+   - גרסה חדשה זמינה (ללא השפעה על AAPS)
    - תוקף האפליקציה יפוג בתאריך עתידי מסוים (עדיין ללא השפעה על AAPS) / פג תוקף האפליקציה (AAPS יעבור למצב LGS)
 
 **חידושים**
@@ -409,7 +409,7 @@ Release date: 27-03-2025
 
 תאריך פרסום: 15-01-2025
 
-**How to upgrade**
+**כיצד לשדרג**
 
 * לבניית גרסה זו נדרשת [גרסת Android Studio בשם "Ladybug Feature Drop"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) או גרסה חדשה יותר. **זו אינה אותה גרסה כמו "Ladybug" הרגילה.** אם כבר בניתם גרסת 3.3.x, עליכם לשדרג שוב את Android Studio.
 
@@ -469,7 +469,7 @@ Release date: 27-03-2025
 * טריגרים חדשים של **אוטומציות**
 * ייצוא הגדרות ללא השגחה
 
-**How to upgrade**
+**כיצד לשדרג**
 
 * לפני השדרוג:
   * **<span style="color:red">גרסה זו דורשת Google Android 11.0 ומעלה</span>**. בדקו את גרסת הטלפון לפני שתנסו לעדכן.
@@ -551,18 +551,18 @@ Release date: 27-03-2025
 
 (version3204)=
 
-## [Version 3.2.0.4](https://github.com/nightscout/AndroidAPS/releases/tag/3.2.0.4)
+## [גרסה 3.2.0.4](https://github.com/nightscout/AndroidAPS/releases/tag/3.2.0.4)
 
-Release date: 27-02-2024
+תאריך פרסום: 27-02-2024
 
-This version is the last one supporting Android 10. If you cannot upgrade to Android 11, [update AAPS to 3.2.0.4](#update-aaps-3204).
+זו הגרסה האחרונה שתומכת ב-Android 10. אם אינכם יכולים לשדרג ל-Android 11, [עדכנו את AAPS ל-3.2.0.4](#update-aaps-3204).
 
-**Changes**
+**שינויים**
 
-- xDrip G7 support
-- Medtrum fixes
-- Automation icon fix
-- Passing objective 1 fix
+- תמיכה ב-xDrip G7
+- תיקונים ב-Medtrum
+- תיקון סמל אוטומציה
+- תיקון מעבר משימה 1
 
 ---
 
@@ -583,7 +583,7 @@ This version is the last one supporting Android 10. If you cannot upgrade to And
 - אם ברצונכם לעבור למנהל ההתקן ComboV2, יש להסיר את Ruffy ולצמד שוב את המשאבה ל-AAPS
 - כדי להשתמש בתוסף DynISF, עליכם להתחיל את משימה 11 (כל המשימות הקודמות חייבות להיות מושלמות כדי לאפשר התחלה של 11)
 
-**Changes**
+**שינויים**
 
 - מנהל התקן למשאבת EOPatch2 / GlucomenDay @jungsomyeonggithub @MilosKozak
 - מנהל התקן למשאבת ComboV2 (אין צורך ב-Ruffy) @dv1
@@ -649,7 +649,7 @@ v3 הוא פרוטוקול חדש. בטוח ויעיל יותר
 
 תאריך פרסום: 19-07-2022
 
-[Release notes](https://github.com/nightscout/AndroidAPS/releases/tag/3.1.0)
+[הערות גרסה](https://github.com/nightscout/AndroidAPS/releases/tag/3.1.0)
 
 ---
 
@@ -657,7 +657,7 @@ v3 הוא פרוטוקול חדש. בטוח ויעיל יותר
 
 תאריך פרסום: 31-01-2022
 
-[Release notes](https://github.com/nightscout/AndroidAPS/releases/tag/3.0.0)
+[הערות גרסה](https://github.com/nightscout/AndroidAPS/releases/tag/3.0.0)
 
 ---
 
@@ -671,11 +671,11 @@ v3 הוא פרוטוקול חדש. בטוח ויעיל יותר
 
 ---
 
-**Version 2.8.2**
+**גרסה 2.8.2**
 
-Release date: 23-01-2021
+תאריך פרסום: 23-01-2021
 
-[Release notes](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2)
+[הערות גרסה](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2)
 
 ---
 
@@ -685,7 +685,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 12-01-2021
 
-[Release notes](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.1.1)
+[הערות גרסה](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.1.1)
 
 ---
 
@@ -695,7 +695,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 01-01-2021
 
-[Release notes](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.0)
+[הערות גרסה](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.0)
 
 ---
 
@@ -705,7 +705,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 24-09-2020
 
-[Release notes](https://github.com/nightscout/AndroidAPS/releases/tag/2.7.0)
+[הערות גרסה](https://github.com/nightscout/AndroidAPS/releases/tag/2.7.0)
 
 ---
 
@@ -715,7 +715,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 04-05-2020
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2614)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2614)
 
 ---
 
@@ -723,7 +723,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 03-05-2020
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2613)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2613)
 
 ---
 
@@ -731,7 +731,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 19-04-2020
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2612)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2612)
 
 ---
 
@@ -739,7 +739,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 06-04-2020
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2611)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2611)
 
 ---
 
@@ -747,7 +747,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 21-03-2020
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-261)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-261)
 
 ---
 
@@ -757,7 +757,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 29-02-2020
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-260)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-260)
 
 ---
 
@@ -765,7 +765,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 31-10-2019
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-251)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-251)
 
 ---
 
@@ -775,7 +775,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 26-10-2019
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-250)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-250)
 
 ---
 
@@ -783,7 +783,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 25-04-2019
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-23)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-23)
 
 ---
 
@@ -791,7 +791,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 07-04-2019
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-222)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-222)
 
 ---
 
@@ -799,7 +799,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 29-03-2019
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-22)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-22)
 
 ---
 
@@ -807,7 +807,7 @@ Release date: 23-01-2021
 
 תאריך פרסום: 03-03-2019
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-21)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-21)
 
 ---
 
@@ -815,18 +815,18 @@ Release date: 23-01-2021
 
 תאריך פרסום: 03-11-2018
 
-[Release notes](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-20)
+[הערות גרסה](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-20)
 
 ---
 
-**Version 1.0**
+**גרסה 1.0**
 
 ```{admonition} First version of **AAPS**
 :class: note
 
-The first test version started in 2015 and the first release was in 2016.
+גרסת הבדיקה הראשונה החלה ב-2015 והגרסה הראשונה פורסמה ב-2016.
 
-The exact chronology of these releases is not available at the moment but as this question has been asked several times we document it here.
+סדר הפרסום המדויק של גרסאות אלה אינו זמין כרגע, אך מכיוון ששאלה זו נשאלה כמה פעמים, אנו מתעדים זאת כאן.
 
 ```
 ![AAPS 1.0](../images/update/AAPS1.0.png)
