@@ -1,89 +1,89 @@
-# Component Overview
+# Järjestelmän osat
 
-**AAPS** is not just a (self-built) application; it is one of several modules of your closed loop system. Before deciding on components, it is a good idea to look at the component documentation.
+**AAPS** ei ole pelkkä (itse koottu) sovellus; se on yksi closed loop -järjestelmäsi useista osista. Ennen kuin valitset osat, kannattaa tutustua niiden dokumentaatioon.
 
-![Components overview](../images/modules.png)
+![Järjestelmän osat](../images/modules.png)
 
 ```{admonition} IMPORTANT SAFETY NOTICE
 :class: important
 
-The foundation of **AAPS** safety features discussed in this documentation is built on the safety features of the hardware used to build your system. For closing an automated insulin dosing loop, it is critically important that you only use an insulin pump and CGM that are tested, fully functioning and approved by the official instances of your country. Hardware or software modifications to these components can cause unexpected insulin dosing, causing significant risk to the user. If you find or get offered broken, modified or self-made insulin pumps or CGM receivers, **do not use** these for creating an **AAPS** system.
+Tässä dokumentaatiossa kuvatut **AAPS**:n turvaominaisuudet perustuvat järjestelmäsi rakentamiseen käytettyjen laitteiden turvaominaisuuksiin. Jotta voit sulkea automaattisen insuliinin annostelun loopin, on äärimmäisen tärkeää käyttää vain insuliinipumppua ja CGM-järjestelmää, jotka on testattu, toimivat täysin ja jotka maasi viranomaiset ovat hyväksyneet. Näihin osiin tehdyt laitteisto- tai ohjelmistomuutokset voivat aiheuttaa odottamatonta insuliinin annostelua, mikä on käyttäjälle merkittävä riski. Jos löydät tai sinulle tarjotaan rikkinäisiä, muokattuja tai itse tehtyjä insuliinipumppuja tai CGM-vastaanottimia, **älä käytä** niitä **AAPS**-järjestelmän rakentamiseen.
 
-Lisäksi on yhtä tärkeää käyttää vain alkuperäisiä tarvikkeita, kuten asettimia, kanyyleja ja insuliinisäiliöitä, jotka valmistaja on hyväksynyt käytettäväksi pumppusi tai CGM:si kanssa. Using untested or modified supplies can cause CGM inaccuracy and insulin dosing errors. Insulin is highly dangerous when misdosed - please do not play with your life by hacking with your supplies.
+Lisäksi on yhtä tärkeää käyttää vain alkuperäisiä tarvikkeita, kuten asettimia, kanyyleja ja insuliinisäiliöitä, jotka valmistaja on hyväksynyt käytettäväksi pumppusi tai CGM:si kanssa. Testaamattomat tai muokatut tarvikkeet voivat tehdä CGM-arvoista epätarkkoja ja aiheuttaa virheitä insuliinin annostelussa. Väärin annosteltuna insuliini on erittäin vaarallista - älä leiki hengelläsi muokkaamalla tarvikkeitasi.
 
-Last but not least, you must not take SGLT-2 inhibitors (gliflozins) as they incalculably lower blood sugar levels. The combination with a system that lowers basal rates in order to increase BG is especially dangerous as due to the gliflozin this rise in BG might not happen and a dangerous state of lack of insulin can happen. [More information here](#PreparingForAaps-no-sglt-2-inhibitors).
+Lopuksi: et saa käyttää SGLT2:n estäjiä (gliflotsiineja), koska ne laskevat verensokeria arvaamattomasti. Yhdistelmä järjestelmän kanssa, joka laskee basaalitasoja verensokerin nostamiseksi, on erityisen vaarallinen: gliflotsiinin vuoksi verensokeri ei ehkä nouse, ja seurauksena voi olla vaarallinen insuliinin puute. [Lisätietoja täällä](#PreparingForAaps-no-sglt-2-inhibitors).
 ```
 
-## Necessary Modules
+## Välttämättömät osat
 
-### Good individual dosage algorithm for your diabetes therapy
+### Hyvä yksilöllinen annostusalgoritmi diabeteksesi hoitoon
 
-Even though this is not something to create or buy, it is probably the most underestimated 'module' — but it is essential. When you let an algorithm help manage your diabetes, it needs to know the right settings so it does not make severe mistakes. Even if you are still missing other modules, you can already verify and adapt your **Profile** in collaboration with your diabetes team.
+Vaikka tätä ei voi tehdä tai ostaa, se on luultavasti aliarvioiduin ”osa” — mutta se on välttämätön. Kun annat algoritmin auttaa diabeteksesi hoidossa, sen on tiedettävä oikeat asetukset, jotta se ei tee vakavia virheitä. Vaikka sinulta puuttuisi vielä muita osia, voit jo tarkistaa ja säätää **profiiliasi** yhdessä diabetestiimisi kanssa.
 
-The **Profile** includes:
+**Profiiliin** kuuluvat:
 
-- BR (Basal rates): provides background insulin;
-- ISF (insulin sensitivity factor): how much your blood glucose level will be reduced by 1 unit of insulin;
-- CR (carb ratio): how many grams of carbohydrate are covered by one unit of insulin.
+- BR (basaalitasot): antaa taustainsuliinin;
+- ISF (insuliiniherkkyys): kuinka paljon 1 yksikkö insuliinia laskee verensokeriasi;
+- CR (hiilihydraattisuhde): kuinka monta grammaa hiilihydraattia yksi yksikkö insuliinia kattaa.
 
-Most loopers use circadian BR, ISF and CR, which adapt hormonal insulin sensitivity during the day.
+Useimmat loopin käyttäjät käyttävät vuorokaudenajan mukaan vaihtelevia BR-, ISF- ja CR-arvoja, jotka mukautuvat päivän aikana hormonien vuoksi vaihtelevaan insuliiniherkkyyteen.
 
 **Profiilin** lisäksi sinun on määritettävä **insuliinisi** kohdassa **Hallinta → Insuliiniasetukset**, mukaan lukien sen DIA (insuliinin vaikutusaika) — katso [Insuliiniasetukset](#Config-Builder-insulin-dia).
 
-More information about your **Profile** [on the dedicated page](../SettingUpAaps/YourAapsProfile.md).
+Lisätietoja **profiilista** on [sitä käsittelevällä sivulla](../SettingUpAaps/YourAapsProfile.md).
 
-### Phone
+### Puhelin
 
-See the dedicated page [Phones](../Getting-Started/Phones.md).
+Katso erillinen sivu [Puhelimet](../Getting-Started/Phones.md).
 
-### Insulin pump
+### Insuliinipumppu
 
-See the dedicated page [Compatible Pumps](../Getting-Started/CompatiblePumps.md).
+Katso erillinen sivu [Yhteensopivat pumput](../Getting-Started/CompatiblePumps.md).
 
-**Advantages and disadvantages of some pump models**
+**Joidenkin pumppumallien hyvät ja huonot puolet**
 
-The Combo, the Insight and the older Medtronic are solid pumps, and loopable. The Combo has the advantage of many more infusion set types to choose from as it has a standard Luer-Lock. And the battery is a default one you can buy at any gas station, 24-hour convenience store and if you really need one, you can steal/borrow it from the remote control in the hotel room ;-).
+Combo, Insight ja vanhemmat Medtronic-pumput ovat luotettavia pumppuja, ja niitä voi käyttää loopin kanssa. Comboon on valittavana paljon enemmän infuusiosettityyppejä, koska siinä on tavallinen Luer-Lock-liitin. Lisäksi sen paristo on tavallinen paristo, jonka voi ostaa miltä tahansa huoltoasemalta tai ympäri vuorokauden auki olevasta kaupasta, ja hätätilanteessa sen voi varastaa/lainata hotellihuoneen kaukosäätimestä ;-).
 
-The advantages of the DanaR/RS and Dana-i vs. the Combo as the pump of choice however are:
+DanaR/RS- ja Dana-i-pumppujen edut Comboon verrattuna ovat kuitenkin:
 
-- Initial pairing is simpler with the Dana-i/RS. But you usually only do this once so it only impacts if you want to test a new feature with different pumps.
-- So far the Combo works with screen parsing. In general that works great but it is slow. For looping this does not matter much as everything works in the background. Still there is much more time you need to be connected so more time when the BT connection might break, which isn't so easy if you walk away from your phone whilst bolusing & cooking.
-- The Combo vibrates on the end of TBRs, the DanaR vibrates (or beeps) on SMB. At nighttime, you are likely to be using TBRs more than SMB.  The Dana-i/RS is configurable so that it does neither beep nor vibrate.
-- Reading the history on the Dana-i/RS in a few seconds with carbs makes it possible to switch phones easily while offline and continue looping as soon as some CGM values are in.
-- All pumps **AAPS** can talk with are waterproof on delivery. Only the Dana pumps are also "waterproof by warranty" due to the sealed battery compartment and reservoir filling system.
+- Ensimmäinen pariksi yhdistäminen on helpompaa Dana-i/RS-pumpulla. Tämä tehdään kuitenkin yleensä vain kerran, joten sillä on merkitystä vain, jos haluat testata uutta ominaisuutta eri pumpuilla.
+- Toistaiseksi Combo toimii lukemalla pumpun näyttöä (screen parsing). Yleensä se toimii hyvin, mutta se on hidas. Loopin kannalta tällä ei ole suurta merkitystä, koska kaikki tapahtuu taustalla. Silti yhteyden täytyy olla auki paljon pidempään, joten on myös enemmän aikaa, jolloin Bluetooth-yhteys voi katketa. Se ei ole kovin kätevää, jos kävelet pois puhelimesi luota bolusta annettaessa ja ruokaa laittaessa.
+- Combo värisee tilapäisen basaalin (TBR) päättyessä, DanaR värisee (tai piippaa) SMB:n yhteydessä. Yöllä käytät todennäköisesti enemmän tilapäisiä basaaleja (TBR) kuin SMB:tä.  Dana-i/RS-pumpun voi asettaa niin, että se ei piippaa eikä värise.
+- Koska Dana-i/RS-pumpun historian ja hiilihydraatit voi lukea muutamassa sekunnissa, puhelinta on helppo vaihtaa ilman verkkoyhteyttä, ja loop voi jatkua heti, kun ensimmäiset CGM-arvot ovat tulleet.
+- Kaikki pumput, joiden kanssa **AAPS** voi viestiä, ovat toimitettaessa vedenpitäviä. Vain Dana-pumput ovat lisäksi ”takuun puolesta vedenpitäviä” suljetun paristokotelon ja säiliön täyttöjärjestelmän ansiosta.
 
-### BG Source
+### Verensokerilähde
 
-See the dedicated page [Compatible CGMs](../Getting-Started/CompatiblesCgms.md).
+Katso erillinen sivu [Yhteensopivat CGM-järjestelmät](../Getting-Started/CompatiblesCgms.md).
 
-### **AAPS**-.apk file
+### **AAPS**-.apk-tiedosto
 
-The main component of the system. In order to install the app, you have to build the apk-file yourself first. Instructions are [here](../SettingUpAaps/BuildingAaps.md).
+Järjestelmän pääosa. Jotta voit asentaa sovelluksen, sinun on ensin rakennettava (build) apk-tiedosto itse. Ohjeet ovat [täällä](../SettingUpAaps/BuildingAaps.md).
 
-### Reporting server
+### Raportointipalvelin
 
-A reporting server displays your glucose and treatment data, and creates reports for detailed analysis. There are currently two reporting servers available for use with AAPS: [Nightscout](#SettingUpTheReportingServer-nightscout) and [Tidepool](#SettingUpTheReportingServer-tidepool). They both provide ways to visualize your diabetes data over time, provide statistics about the **time in range** (TIR) and other measures.
+Raportointipalvelin näyttää glukoosi- ja hoitotietosi ja luo raportteja tarkkaa analyysia varten. AAPS:n kanssa voi tällä hetkellä käyttää kahta raportointipalvelinta: [Nightscout](#SettingUpTheReportingServer-nightscout) ja [Tidepool](#SettingUpTheReportingServer-tidepool). Molemmilla voi tarkastella diabetestietojasi pitkältä ajalta, ja ne antavat tilastoja **tavoitealueella vietetystä ajasta** (TIR) ja muista mittareista.
 
-The Reporting server is independent of the other modules. If you don’t want to use a reporting server, you should know that it is not mandatory for running **AAPS** in the long term. Sinun on kuitenkin otettava se käyttöön, koska sitä tarvitaan [**tehtävän 1**](#objectives-objective1) suorittamiseen.
+Raportointipalvelin on riippumaton muista osista. Jos et halua käyttää raportointipalvelinta, se ei ole pakollinen **AAPS**:n pitkäaikaisessa käytössä. Sinun on kuitenkin otettava se käyttöön, koska sitä tarvitaan [**tehtävän 1**](#objectives-objective1) suorittamiseen.
 
-Additional information on how to set up your reporting server can be found [here](../SettingUpAaps/SettingUpTheReportingServer.md).
+Lisätietoja raportointipalvelimen käyttöönotosta on [täällä](../SettingUpAaps/SettingUpTheReportingServer.md).
 
-## Optional Modules
+## Valinnaiset osat
 
-### Smartwatch
+### Älykello
 
-You can choose any smartwatch running **Wear OS 3** or newer. See [Watches](../Getting-Started/Watches.md) for details.
+Voit valita minkä tahansa älykellon, jossa on **Wear OS 3** tai uudempi. Lisätietoja on sivulla [Älykellot](../Getting-Started/Watches.md).
 
-Users are creating a [list of tested phones and watches](#Phones-list-of-tested-phones). There are different watchfaces for use with **AAPS**, which you can find [here](../WearOS/WearOsSmartwatch.md).
+Käyttäjät kokoavat [luetteloa testatuista puhelimista ja kelloista](#Phones-list-of-tested-phones). **AAPS**:n kanssa voi käyttää erilaisia kellotauluja, jotka löydät [täältä](../WearOS/WearOsSmartwatch.md).
 
 ### xDrip
 
-Even if you don't need the xDrip app as your **BG Source**, you can still use it, for example for alarms or a different blood glucose display. You can have as many alarms as you want, specify the time when an alarm should be active, choose whether it can override silent mode, etc. Some xDrip information can be found [here](../CompatibleCgms/xDrip.md). Please be aware that the documentation for this app is not always up to date, as it changes quickly.
+Vaikka et tarvitsisi xDrip-sovellusta **verensokerilähteeksi**, voit silti käyttää sitä esimerkiksi hälytyksiin tai verensokerin näyttämiseen eri tavalla. Voit luoda niin monta hälytystä kuin haluat, määrittää, milloin hälytys on käytössä, valita, saako se ohittaa äänettömän tilan, jne. Tietoja xDripistä on [täällä](../CompatibleCgms/xDrip.md). Huomaa, että tämän sovelluksen dokumentaatio ei ole aina ajan tasalla, koska sovellus muuttuu nopeasti.
 
-## What to do while waiting for modules
+## Mitä tehdä odottaessa osia
 
-It sometimes takes a while to get all the modules for closing the loop. But no worries, there are a lot of things you can do while waiting. Basaalitasot (BR), hiilihydraattisuhde (IC), insuliiniherkkyyskertoimet (ISF) jne. on **välttämätöntä** tarkistaa ja tarvittaessa mukauttaa. And maybe open loop can be a good way to test the system and get familiar with **AAPS**. Using this mode, **AAPS** gives treatment recommendations you can manually execute.
+Kaikkien loopin sulkemiseen tarvittavien osien hankkiminen kestää joskus jonkin aikaa. Ei hätää, odottaessa voi tehdä paljon asioita. Basaalitasot (BR), hiilihydraattisuhde (IC), insuliiniherkkyyskertoimet (ISF) jne. on **välttämätöntä** tarkistaa ja tarvittaessa mukauttaa. Myös open loop voi olla hyvä tapa testata järjestelmää ja tutustua **AAPS**:ään. Tässä tilassa **AAPS** antaa hoitosuosituksia, jotka voit toteuttaa käsin.
 
-You can keep on reading through the docs here, get in touch with other loopers online or offline, [read](../UsefulLinks/BackgroundReading.md) documentations or what other loopers write (even if you have to be careful, not everything is correct or good for you to reproduce).
+Voit jatkaa tämän dokumentaation lukemista, olla yhteydessä muihin loopin käyttäjiin verkossa tai kasvokkain, [lukea](../UsefulLinks/BackgroundReading.md) dokumentaatiota tai sitä, mitä muut loopin käyttäjät kirjoittavat (ole kuitenkin varovainen: kaikki ei ole oikein tai sopivaa sinulle).
 
 **Valmista?** Jos sinulla on kaikki **AAPS**-järjestelmän osat koossa (onnittelut!) tai ainakin tarpeeksi open loop -tilan aloittamiseen, lue ensin [tehtävien kuvaus](../SettingUpAaps/CompletingTheObjectives.md) ennen jokaista uutta tehtävää ja ota laitteistosi käyttöön.
