@@ -37,11 +37,11 @@ Hay tres ajustes:
 
 ![Ajustes de EOPatch2](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Alertas de reservorio bajo
 
 Aparece una advertencia cuando la insulina que queda en el parche baja a esta cantidad o menos. Puedes ponerlo entre 10 y 50 U, en pasos de 5 U. El valor predeterminado es 10 U.
 
-### Patch Expiration Reminder
+### Recordatorio de caducidad del parche
 
 Te recuerda cuánto tiempo queda hasta que caduque el parche actual. Puedes ponerlo entre 1 y 24 horas, en pasos de 1 hora. El valor predeterminado es 4 horas.
 
