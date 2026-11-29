@@ -8,7 +8,7 @@ AAPS'i oluşturmanın en basit yolu [Tarayıcı ile oluşturma](./BrowserBuild.m
 
 Fedora ve Debian Linux ile test edilmiştir; diğer sistemler de küçük değişikliklerle çalışmalıdır.
 
-## Requirements
+## Gereksinimler
 
 Gereken en düşük Java sürümünü [bu tablodan](#Building-APK-recommended-specification-of-computer-for-building-apk-file) öğrenin. Uygun OpenJDK paketini sistemin paket yöneticisiyle yükleyin. Örneğin Debian'da paketlerin adı `openjdk-21-jdk` gibidir. Paket `javac` ve `keytool` programlarını içermelidir.
 
