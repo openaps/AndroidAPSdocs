@@ -185,11 +185,11 @@
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+Новий інсулін уже є в помпі ще до того, як у неї записано профіль із новою концентрацією. Доки профіль не записано, помпа вводить неправильну кількість інсуліну.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Поки профіль ще не записано, **AAPS** відхиляє болюси, SMB, TBR і подовжені болюси: *Профіль із новим інсуліном ще не записано в помпу. Інсулін не можна вводити, доки профіль не буде записано.* Заповнення і скасування працюють і далі.
+- Якщо записати профіль не вдалося, **AAPS** подає сигнал **Не вдалося змінити інсулін** і подає його знову при кожній новій спробі, доки профіль не буде записано. **Від’єднайте або зніміть помпу**, перевірте ГК і, якщо потрібно, введіть інсулін іншим способом. Під’єднуйте помпу знову лише після того, як профіль буде записано.
+- Якщо не вдалося саме заповнення, інсулін теж не буде замінено. Якщо новий інсулін уже в помпі, не під’єднуйте помпу і знову виконайте заміну інсуліну.
 ```
 
 Якщо під час заміни інсуліну діє тимчасове **Перемикання профілю** (з тривалістю), новий інсулін також отримує профіль, який повернеться після завершення тимчасового перемикання. Старий інсулін не повертається.
