@@ -6,7 +6,7 @@
 Ceci est l'**Étape 1** de la [Compilation dans le navigateur](BrowserBuild.md).
 ```
 
-You will need to store your personal Android Java Key and Google Drive information as secrets in GitHub (later in the process, we will explain how).
+Vous devrez enregistrer votre clé Java Android personnelle et les informations de Google Drive comme secrets dans GitHub (nous expliquerons comment plus loin).
 
 Comme cela n'est pas possible dans le dépôt public d'AndroidAPS, vous devez créer votre copie personnelle du code source (appelée un fork).
 
@@ -29,7 +29,7 @@ Faites défiler l'écran suivant vers le bas et appuyez sur **Create Fork**.
 
 ![fork_aaps_confirm](../images/Building-the-App/CI/ForkAAPS2.png)
 
-*Note: you can **unselect** "Copy the master branch only" if you will want to build developer versions or customizations.*
+*Remarque : vous pouvez **décocher** « Copy the master branch only » si vous voulez compiler des versions de développement ou des personnalisations.*
 
 ![fork_aaps_main](../images/Building-the-App/CI/ForkAAPS3.png)
 
