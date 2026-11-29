@@ -1,172 +1,172 @@
-# Following AAPS (no interaction with the AAPS system)
+# AAPS:n seuranta (ei vuorovaikutusta AAPS-järjestelmän kanssa)
 
-In addition to the range of possibilities available for remotely controlling _and_ following **AAPS** which are described at [remote control](../RemoteFeatures/RemoteControl.md), there are several additional apps and devices which the community has developed, to simply follow numbers (glucose levels and other information), without interacting with **AAPS**.
+[Etäohjaus](../RemoteFeatures/RemoteControl.md)-sivulla kuvattujen **AAPS**:n etäohjaus- _ja_ seurantamahdollisuuksien lisäksi yhteisö on kehittänyt useita sovelluksia ja laitteita, joilla voi pelkästään seurata lukuja (glukoosiarvoja ja muita tietoja) ilman vuorovaikutusta **AAPS**:n kanssa.
 
-A good overview of the extensive options available for following **AAPS** is at [Nightscout follower](https://nightscout.github.io/nightscout/downloaders/#) webpage.
+Hyvä yleiskatsaus **AAPS**:n monipuolisiin seurantavaihtoehtoihin löytyy [Nightscout follower](https://nightscout.github.io/nightscout/downloaders/#) -verkkosivulta.
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-The most common strategies used in combination with **AAPS** are explained in more detail below.
+Yleisimmät **AAPS**:n kanssa käytetyt tavat kuvataan tarkemmin alla.
 
-## Smartphone apps
+## Älypuhelinsovellukset
 
 ```{contents} These are some of the main “follower” apps used by **AAPS** users. All of these apps are “free”: 
 :depth: 1
 :local: true
 ```
 
-### Dexcom Follow ([Android](https://play.google.com/store/apps/details?id=com.dexcom.follow.region2.mgdl) and [iOS](https://apps.apple.com/fr/app/dexcom-follow-mg-dl-dxcm2/id1032203080))
+### Dexcom Follow ([Android](https://play.google.com/store/apps/details?id=com.dexcom.follow.region2.mgdl) ja [iOS](https://apps.apple.com/fr/app/dexcom-follow-mg-dl-dxcm2/id1032203080))
 
-![image](../images/remote_control_and_following/following_dexcom_follow.png)
+![kuva](../images/remote_control_and_following/following_dexcom_follow.png)
 
-* Dexcom Follow is compatible with a wide range of handsets (both Android and iPhone). Dexcom Follow can be used even if you are not using the official Dexcom app to receive sensor data.
+* Dexcom Follow toimii monenlaisissa puhelimissa (sekä Android että iPhone). Dexcom Follow -sovellusta voi käyttää, vaikka et käyttäisi virallista Dexcom-sovellusta sensoritietojen vastaanottamiseen.
 
-* Many caregivers are familiar with Dexcom Follow, preferring its clear interface over something more complicated.
+* Monet omaiset tuntevat Dexcom Follow -sovelluksen ja pitävät sen selkeää käyttöliittymää parempana kuin monimutkaisempia vaihtoehtoja.
 
-* Dexcom Follow is very good for teachers/grandparents and people who know very little about diabetes and sugar levels. It has customizable alerts (BG level, what sound to play etc.). Alarms can be completely switched off if needed, which is very useful if you have a sensor which is still settling down and creating multiple fake lows.
+* Dexcom Follow sopii hyvin opettajille, isovanhemmille ja muille, jotka tietävät diabeteksesta ja verensokeriarvoista hyvin vähän. Siinä on mukautettavat hälytykset (verensokeritaso, toistettava ääni jne.). Hälytykset voi tarvittaessa kytkeä kokonaan pois. Tästä on paljon hyötyä, jos sensori vielä asettuu ja antaa useita vääriä matalia arvoja.
 
-#### Setting up Dexcom Follow: how-to-guide
+#### Dexcom Follow -sovelluksen käyttöönotto: ohje
 
-If you use the unofficial Dexcom app BYODA for receiving sensor data, you may be able to send invites to followers from within the BYODA app.
+Jos käytät sensoritietojen vastaanottamiseen epävirallista Dexcom-sovellusta BYODA, voit ehkä lähettää kutsuja seuraajille suoraan BYODA-sovelluksesta.
 
-You cannot send invite emails to Dexcom followers anymore from third-party apps. In xDrip the invite request will just result in the message “invite not sent”.
+Kolmannen osapuolen sovelluksista ei voi enää lähettää kutsusähköposteja Dexcom-seuraajille. xDripissä kutsupyyntö johtaa vain viestiin ”invite not sent”.
 
-You must install the official Dexcom app, send the invite, and then uninstall the official app.
+Sinun on asennettava virallinen Dexcom-sovellus, lähetettävä kutsu ja sen jälkeen poistettava virallinen sovellus.
 
-The steps to do this are as follows:
+Toimi näin:
 
-1)  Install the official “Dexcom” app on _any_ smartphone (Android/iPhone), this can be the Follower phone, if it is more convenient. 2)  Log in with your Dexcom username and password, this is the same login details you would use for Dexcom Clarity, if you are already a current Dexcom/Clarity customer. If you don’t have a Dexcom login, there is the option to create a new login at this point.   
-3)  Swipe through the introduction menus. 4)  Syötä sensorin koodiksi ”no code” (ei koodia). 5)  Valitse kohdassa Transmitter SN (lähettimen sarjanumero) ”enter manually” (syötä käsin) ja syötä mikä tahansa kelvollinen lähettimen koodi. Käytä jotain vanhentuneen lähettimesi koodia, jos tiedät sellaisen, jotta se ei häiritse nykyisen lähettimesi toimintaa. Koodit noudattavat tiettyä numeroiden ja kirjainten muotoa ”NLNNNL”, ja vain tietyt yhdistelmät käyvät, joten helpointa on käyttää koodia, jonka tiedät jo kelvolliseksi. 6)  Once the app is trying to find the transmitter and sensor, you will be able to invite followers: select the small three dots in the top left of the app, and add new follower. You can also use this if one of your followers has changed their handset and needs a fresh invite, here you can delete them from the follower list and resend a new invite email for them to use on their new handset. 7)  On the Follower phone, install Dexcom Follow by downloading it from the App Store (iPhone) or Play (Android). Set up the Dexcom Follow app, and you will be prompted to open your email to find the invite to be a Follower.    
-8)  You can now delete the official Dexcom G6 app.
+1)  Asenna virallinen ”Dexcom”-sovellus _mihin tahansa_ älypuhelimeen (Android/iPhone). Se voi olla myös seuraajan puhelin, jos se on kätevämpää. 2)  Kirjaudu sisään Dexcom-käyttäjätunnuksellasi ja salasanallasi. Jos olet jo Dexcomin/Clarityn asiakas, nämä ovat samat tunnukset, joilla kirjaudut Dexcom Clarityyn. Jos sinulla ei ole Dexcom-tunnuksia, voit luoda uudet tunnukset tässä vaiheessa.   
+3)  Pyyhkäise esittelynäyttöjen läpi. 4)  Syötä sensorin koodiksi ”no code” (ei koodia). 5)  Valitse kohdassa Transmitter SN (lähettimen sarjanumero) ”enter manually” (syötä käsin) ja syötä mikä tahansa kelvollinen lähettimen koodi. Käytä jotain vanhentuneen lähettimesi koodia, jos tiedät sellaisen, jotta se ei häiritse nykyisen lähettimesi toimintaa. Koodit noudattavat tiettyä numeroiden ja kirjainten muotoa ”NLNNNL”, ja vain tietyt yhdistelmät käyvät, joten helpointa on käyttää koodia, jonka tiedät jo kelvolliseksi. 6)  Kun sovellus yrittää löytää lähetintä ja sensoria, voit kutsua seuraajia: valitse sovelluksen vasemmasta yläkulmasta kolme pientä pistettä ja lisää uusi seuraaja. Voit käyttää tätä myös, jos joku seuraajistasi on vaihtanut puhelinta ja tarvitsee uuden kutsun: poista hänet seuraajaluettelosta ja lähetä uusi kutsusähköposti, jota hän voi käyttää uudessa puhelimessaan. 7)  Asenna seuraajan puhelimeen Dexcom Follow -sovellus App Storesta (iPhone) tai Playsta (Android). Ota Dexcom Follow -sovellus käyttöön. Sovellus pyytää sinua avaamaan sähköpostisi, josta löydät kutsun seuraajaksi.    
+8)  Voit nyt poistaa virallisen Dexcom G6 -sovelluksen.
 
-For Dexcom Follow, the sensor data is then exported from the **AAPS** phone either directly from BYODA, or from xDrip, depending on which app you are using.
+Dexcom Follow -sovellusta varten sensoritiedot viedään sitten **AAPS**-puhelimesta joko suoraan BYODA-sovelluksesta tai xDripistä sen mukaan, kumpaa sovellusta käytät.
 
 
 ### [Nightguard](https://apps.apple.com/fr/app/nightguard/id1116430352) (iOS)
 
-![image](../images/remote_control_and_following/following_nightguard.png)
+![kuva](../images/remote_control_and_following/following_nightguard.png)
 
-Pros (as reported by users):
+Hyödyt (käyttäjien kokemusten mukaan):
 
-* Available in the [app store](https://apps.apple.com/us/app/nightguard/id1116430352), simple, user-friendly interface.
+* Saatavilla [App Storesta](https://apps.apple.com/us/app/nightguard/id1116430352), yksinkertainen ja helppokäyttöinen käyttöliittymä.
 
-* Swipe button or shake phone to snooze alarms at different intervals ranging from 5 min to 24 hours
+* Pyyhkäise painiketta tai ravista puhelinta, niin voit torkuttaa hälytyksiä eri pituisiksi ajoiksi 5 minuutista 24 tuntiin
 
-* Customize alarms (high, low alerts, missed readings when no data for 15-45 minutes).
+* Mukautettavat hälytykset (korkea, matala, puuttuvat lukemat, kun tietoja ei ole tullut 15–45 minuuttiin).
 
-* Fast rise/drop over 2-5 consecutive readings (you choose). Can also choose the delta between two individual readings
+* Nopea nousu/lasku 2–5 peräkkäisen lukeman aikana (valitset itse). Voi myös valita kahden yksittäisen lukeman välisen muutoksen (delta)
 
-* Smart snooze so doesn't alert if levels are moving in right direction
+* Smart snooze: ei hälytä, jos arvot ovat menossa oikeaan suuntaan
 
-* There is a Care tab which appears to enable you to set a new temp target for a certain duration, delete the temp target or enter carbs.
+* Sovelluksessa on Care-välilehti, jolla näyttää voivan asettaa uuden tilapäisen tavoitteen tietyksi ajaksi, poistaa tilapäisen tavoitteen tai syöttää hiilihydraatteja.
 
-Cons (as reported by users)
+Haitat (käyttäjien kokemusten mukaan)
 
-* Only available for iOS
+* Saatavilla vain iOS:lle
 
-* The TT shows as 5 mmol regardless of which TT level is set
+* Tilapäinen tavoite (TT) näkyy aina 5 mmol:na riippumatta siitä, mikä TT-taso on asetettu
 
-* Never shows Temp Basal rate even though it shows TB
+* Ei koskaan näytä tilapäisen basaalin tasoa, vaikka näyttää TB:n
 
 ### [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) (Android)
 
-![image](../images/remote_control_and_following/following_nightwatch.png)
+![kuva](../images/remote_control_and_following/following_nightwatch.png)
 
 
-* Nightwatch markets itself as a Nightscout client and monitors the user’s Nightscout glucose levels on either Android phone or tablet.
+* Nightwatch on Nightscout-asiakassovellus, joka seuraa käyttäjän Nightscoutin glukoosiarvoja Android-puhelimella tai -tabletilla.
 
-* The app can be downloaded from [Google play](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) and displays BG data in real time.
+* Sovelluksen voi ladata [Google Playsta](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch), ja se näyttää verensokeritiedot reaaliajassa.
 
-* The user can be alerted with customized noisy low and high alarms set.
+* Käyttäjälle voi asettaa mukautetut, kovaääniset matalan ja korkean arvon hälytykset.
 
-* BG data can be viewed in either mmol/L or mg/dL.
+* Verensokeritiedot voi näyttää joko yksikössä mmol/L tai mg/dL.
 
-* It requires Android 5.0 and up.
+* Se vaatii Android 5.0:n tai uudemman.
 
-* It has a dark UI, large readings and buttons, designed for usage at night.
+* Siinä on tumma käyttöliittymä sekä suuret lukemat ja painikkeet, ja se on suunniteltu yökäyttöön.
 
 ### xDrip (Android)
 
-You can use xDrip as a follower.
+Voit käyttää xDripiä seurantaan.
 
-#### With Nightscout
+#### Nightscoutin kanssa
 
-Set xDrip as a Nightscout Follower. You will receive BG and treatments, not basal.
+Aseta xDrip Nightscout Follower -tilaan. Saat verensokeriarvot ja hoidot, mutta et basaalia.
 
-![image](../images/remote_control_and_following/xDrip+_Nightscout_Follower.png)
+![kuva](../images/remote_control_and_following/xDrip+_Nightscout_Follower.png)
 
-#### Without Nightscout - xDrip BG data source
+#### Ilman Nightscoutia – xDrip verensokerilähteenä
 
-If your **AAPS** data source is xDrip (or if xDrip can also receive BG from another app like BYODA, Juggluco, ...) you can use it from the master phone to share data with xDrip followers, displaying BG, treatments and basal rates.
+Jos **AAPS**:n tietolähde on xDrip (tai jos xDrip voi vastaanottaa verensokeriarvoja myös toisesta sovelluksesta, kuten BYODA, Juggluco, ...), voit jakaa sen avulla tietoja pääpuhelimesta (master) xDrip-seuraajille. Ne näyttävät verensokerin, hoidot ja basaalitasot.
 
-![image](../images/remote_control_and_following/xDrip+_Master_Sync.png)
+![kuva](../images/remote_control_and_following/xDrip+_Master_Sync.png)
 
-#### Without Nightscout - xDrip BG companion app
+#### Ilman Nightscoutia – xDrip ja Companion App -verensokerilähde
 
-If your **AAPS** data source is not xDrip but you can display BG data from the Companion App data source, you can use it from the master phone to share data with xDrip followers, displaying BG, treatments and basal rates.
+Jos **AAPS**:n tietolähde ei ole xDrip, mutta voit näyttää verensokeritiedot Companion App -tietolähteestä, voit jakaa sen avulla tietoja pääpuhelimesta (master) xDrip-seuraajille. Ne näyttävät verensokerin, hoidot ja basaalitasot.
 
-![image](../images/remote_control_and_following/xDrip+_Companion_Sync.png)
+![kuva](../images/remote_control_and_following/xDrip+_Companion_Sync.png)
 
 ### xDrip4iOS (iOS)
 
-![image](../images/remote_control_and_following/xdrip4ios.jpg)
+![kuva](../images/remote_control_and_following/xdrip4ios.jpg)
 
-xDripSwift was created from porting the original xDrip app to iOS and evolved into "xDrip for iOS", written as **xDrip4iOS**.
+xDripSwift syntyi, kun alkuperäinen xDrip-sovellus siirrettiin iOS:lle, ja siitä kehittyi ”xDrip for iOS”, joka kirjoitetaan **xDrip4iOS**.
 
 ```{admonition} Further detail about how to attempt to obtain the original **xDrip4iOS** app
 :class: dropdown
-The [xDrip4iOS Facebook group](https://www.facebook.com/groups/853994615056838/announcements) is the main community support for xDrip4iOS and Shuggah. **xDrip4iOS** can connect to many different CGM systems and transmitters and display blood glucose values, charts and statistics as well as provide alarms. It can also upload to Nightscout or act as a [follower app for Nightscout](https://xdrip4ios.readthedocs.io/en/latest/connect/follower/). 
+[xDrip4iOS-Facebook-ryhmä](https://www.facebook.com/groups/853994615056838/announcements) on xDrip4iOS- ja Shuggah-sovellusten tärkein yhteisötuki. **xDrip4iOS** voi yhdistää moniin eri CGM-järjestelmiin ja lähettimiin ja näyttää verensokeriarvot, kuvaajat ja tilastot sekä antaa hälytyksiä. Se voi myös lähettää tietoja Nightscoutiin tai toimia [Nightscoutin seurantasovelluksena](https://xdrip4ios.readthedocs.io/en/latest/connect/follower/). 
 
-"How can I get **xDrip4iOS** on my iPhone?"
-There are two options:
+”Miten saan **xDrip4iOS**:n iPhoneeni?”
+Vaihtoehtoja on kaksi:
 
-1. If you have a Mac and an Apple Developer account (99 EUR/USD per year) you can build your own xDrip4iOS by [following the instructions](https://xdrip4ios.readthedocs.io/en/latest/install/build/).
+1. Jos sinulla on Mac ja Apple Developer -tili (99 EUR/USD vuodessa), voit rakentaa oman xDrip4iOS:n [ohjeiden mukaan](https://xdrip4ios.readthedocs.io/en/latest/install/build/).
 
-If you want, you can then become a "releaser" and [share a Personal Testflight xDrip4iOS](https://xdrip4ios.readthedocs.io/en/latest/install/personal_testflight/) with up to 100 other people to help them.
+Halutessasi voit sen jälkeen ryhtyä ”julkaisijaksi” (releaser) ja [jakaa oman Personal Testflight xDrip4iOS -version](https://xdrip4ios.readthedocs.io/en/latest/install/personal_testflight/) jopa 100 muulle ihmiselle heidän avukseen.
 
-2. You join the [xDrip4iOS Facebook group](https://www.facebook.com/groups/853994615056838/announcements) and read the pinned posts for current methods to get the app. **You should not ask for an invitation to the app** (read the group rules).
+2. Liity [xDrip4iOS-Facebook-ryhmään](https://www.facebook.com/groups/853994615056838/announcements) ja lue kiinnitetyistä julkaisuista ajantasaiset tavat saada sovellus. **Älä pyydä kutsua sovellukseen** (lue ryhmän säännöt).
 ```
 
 
 
-![image](../images/remote_control_and_following/following_xdrip4ios.png)
+![kuva](../images/remote_control_and_following/following_xdrip4ios.png)
 
-"What is **Shuggah**?" A group of Ukrainian developers copied the project code for xDrip4iOS (which is shared publicly on GitHub) and released it on the App Store under a business account. The Shuggah release is in no way managed by the xDrip4iOS developers.
+”Mikä on **Shuggah**?” Ryhmä ukrainalaisia kehittäjiä kopioi xDrip4iOS:n projektikoodin (joka on julkisesti jaettu GitHubissa) ja julkaisi sen App Storessa yritystilin kautta. xDrip4iOS:n kehittäjät eivät millään tavalla hallinnoi Shuggah-julkaisua.
 
-The [xDrip4iOS Facebook group](https://www.facebook.com/groups/853994615056838/announcements) supports xDrip4iOS, and the matching Apple Watch apps.
+[xDrip4iOS-Facebook-ryhmä](https://www.facebook.com/groups/853994615056838/announcements) tukee xDrip4iOS:ää ja siihen kuuluvia Apple Watch -sovelluksia.
 
 ### [Sugarmate](https://apps.apple.com/fr/app/sugarmate/id1111093108) (iOS)
 
-![image](../images/remote_control_and_following/following_sugarmate.png)
+![kuva](../images/remote_control_and_following/following_sugarmate.png)
 
-![image](../images/remote_control_and_following/following_sugarmate_graph.png)
+![kuva](../images/remote_control_and_following/following_sugarmate_graph.png)
 
 
-[Sugarmate](https://sugarmate.io/) is available to download onto iPhones from the App store. Sugarmate is compatible with:
-* Apple iPhone (Requires software version 13.0 or later)
-* Apple iPad (Requires software version 13.0 or later)
-* Google Android (Save web app to your homescreen)
+[Sugarmate](https://sugarmate.io/) on ladattavissa iPhoneen App Storesta. Sugarmate toimii seuraavissa:
+* Apple iPhone (vaatii ohjelmistoversion 13.0 tai uudemman)
+* Apple iPad (vaatii ohjelmistoversion 13.0 tai uudemman)
+* Google Android (tallenna verkkosovellus aloitusnäytöllesi)
 
-It has been reported by users of Sugarmate that it can be used with Apple CarPlay in the USA to display glucose readings when driving. It is not yet established if this is possible in countries outside the USA. If you know more about this, please add details in here to the documentation by completing a [pull request](../SupportingAaps/HowToEditTheDocs.md), which is quick and easy to do.
+Sugarmaten käyttäjien mukaan sitä voi käyttää Yhdysvalloissa Apple CarPlayn kanssa glukoosilukemien näyttämiseen ajon aikana. Vielä ei tiedetä, onnistuuko tämä Yhdysvaltojen ulkopuolella. Jos tiedät tästä enemmän, lisää tiedot dokumentaatioon tekemällä [pull request](../SupportingAaps/HowToEditTheDocs.md). Se on nopeaa ja helppoa.
 
 
 ### [Spike](https://spike-app.com/) (iOS)
 
-![image](../images/remote_control_and_following/following_spike.png)
+![kuva](../images/remote_control_and_following/following_spike.png)
 
-Spike can be used as a primary receiver or as a follower app, providing BG, alarms and IOB and more.
+Spikea voi käyttää ensisijaisena vastaanottimena tai seurantasovelluksena. Se näyttää verensokerin, hälytykset, IOB:n ja muuta.
 
-The website and app are no longer developed. Support can be found on [Facebook](https://www.facebook.com/groups/1973791946274873) and [Gitter](https://gitter.im/SpikeiOS/Lobby).
+Verkkosivustoa ja sovellusta ei enää kehitetä. Tukea saa [Facebookista](https://www.facebook.com/groups/1973791946274873) ja [Gitteristä](https://gitter.im/SpikeiOS/Lobby).
 
-## Smartwatches for **Monitoring of AAPS** (full profile data, or glucose-only) where **AAPS** is running on a phone.
+## Älykellot **AAPS:n seurantaan** (kaikki profiilitiedot tai pelkät glukoosiarvot), kun **AAPS** on käynnissä puhelimessa.
 
-See [here](../Getting-Started/Watches.md).
+Katso [täältä](../Getting-Started/Watches.md).
 
 
-## Devices for following AAPS
+## Laitteet AAPS:n seurantaan
 
 ```{contents} Devices include:
 :depth: 1
@@ -175,36 +175,36 @@ See [here](../Getting-Started/Watches.md).
 
 ### M5Stack
 
-![image](../images/remote_control_and_following/following_m5stack.png)
+![kuva](../images/remote_control_and_following/following_m5stack.png)
 
-The M5Stack is a small box which can be programmed for many applications, Martin's project [M5Stack NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon/wiki) is displaying sensor glucose values and trends, IOB and COB. It is in a plastic box, equipped with a colour display, micro SD card slot, 3 buttons, speaker and internal battery. It is a great blood sugar monitor and is relatively easy to set up if you have a Nightscout account. Users typically run it on their home Wi-Fi, but some users report using it as a display when motorbiking, by running it off a phone Wi-Fi hotspot.
+M5Stack on pieni laite, jonka voi ohjelmoida moniin käyttötarkoituksiin. Martinin projekti [M5Stack NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon/wiki) näyttää sensorin glukoosiarvot ja trendit, IOB:n ja COB:n. Se on muovikotelossa, ja siinä on värinäyttö, micro SD -korttipaikka, 3 painiketta, kaiutin ja sisäinen akku. Se on erinomainen verensokerinäyttö, ja se on melko helppo ottaa käyttöön, jos sinulla on Nightscout-tili. Käyttäjät yleensä käyttävät sitä kodin Wi-Fi-verkossa, mutta jotkut kertovat käyttävänsä sitä näyttönä moottoripyöräillessään puhelimen Wi-Fi-yhteyspisteen kautta.
 
 ### SugarPixel
 
-SugarPixel is a device for secondary glucose display alert system for continuous glucose monitoring that connects with Dexcom app or Nightscout app on the user’s smartphone. The device displays real time blood sugar readings. This CGM hardware monitor benefits from random tone generation audio alerts (which are incredibly loud), vibration alerts for hearing impaired, customizable display options and native multi-user following.
+SugarPixel on jatkuvan glukoosinseurannan toissijainen glukoosinäyttö- ja hälytyslaite, joka on yhteydessä käyttäjän älypuhelimen Dexcom-sovellukseen tai Nightscout-sovellukseen. Laite näyttää verensokerilukemat reaaliajassa. Tässä CGM-näyttölaitteessa on satunnaisesti vaihtuvilla äänillä toimivat äänihälytykset (jotka ovat erittäin kovia), värinähälytykset kuulovammaisille, mukautettavat näyttövaihtoehdot ja sisäänrakennettu usean käyttäjän seuranta.
 
-![image](../images/remote_control_and_following/following_sugarpixel.png)
+![kuva](../images/remote_control_and_following/following_sugarpixel.png)
 
-![image](../images/remote_control_and_following/following_sugarpixel_led_display.png)
+![kuva](../images/remote_control_and_following/following_sugarpixel_led_display.png)
 
-* SugarPixel has multiple display options in mg/dL and mmol/L to suit the user’s needs with color-coded glucose values.
-* The standard face displays BG, Trend Arrow, and Delta. Delta is the change + or - from the last reading.
-* SugarPixel can be customized for use in low brightness with the BG and Time face to see the user’s BG reading and current time on the user’s nightstand.
-* SugarPixel’s color face uses the entire display to show a single color representing the BG value. This enables the user to see BG readings at a distance through the window while outside playing in the backyard, patio, or pool.
-* The Big BG face is useful for nightstand users who wear glasses or contact lenses.
+* SugarPixelissa on useita näyttövaihtoehtoja yksiköissä mg/dL ja mmol/L käyttäjän tarpeiden mukaan, ja glukoosiarvot on värikoodattu.
+* Vakionäkymä näyttää verensokerin, trendinuolen ja deltan. Delta on muutos (+ tai -) edellisestä lukemasta.
+* SugarPixelin voi säätää himmeään valaistukseen BG and Time -näkymällä, jolloin käyttäjän verensokerilukema ja kellonaika näkyvät yöpöydällä.
+* SugarPixelin värinäkymä käyttää koko näyttöä yhden verensokeriarvoa kuvaavan värin näyttämiseen. Näin käyttäjä näkee verensokerilukemat kauempaa ikkunan läpi esimerkiksi leikkiessään ulkona pihalla, terassilla tai uima-altaalla.
+* Big BG -näkymä on hyödyllinen yöpöydällä, jos käytät silmälaseja tai piilolinssejä.
 
-### Nightscout Clock on Ulanzi TC001
+### Nightscout Clock Ulanzi TC001 -laitteella
 
-**Nightscout Clock** is an open source software running on the **Ulanzi TC001** device. It connects with Dexcom servers or Nightscout and displays real time blood sugar readings.
+**Nightscout Clock** on avoimen lähdekoodin ohjelmisto, joka toimii **Ulanzi TC001** -laitteella. Se on yhteydessä Dexcomin palvelimiin tai Nightscoutiin ja näyttää verensokerilukemat reaaliajassa.
 
-![Following Nightscout Clock](../images/remote_control_and_following/FollowingNightscoutClock.png)
+![Seuranta Nightscout Clockilla](../images/remote_control_and_following/FollowingNightscoutClock.png)
 
-* The clock supports both mmol/L and mg/dL units, and includes audible alarms.
-* Several displays are available, see [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file#more-information-for-people-who-needs-it) for an overview.
-* Setting up and configuring the device involves just a few simple steps. Once set up, it only requires power and Wi-Fi to function.
-* The Ulanzi TC001 device is significantly cheaper than the SugarPixel to buy.
-* The software along with installation instructions can be found on [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file).
-* It is developed and maintained by Artiom Kenibasov, offering support on the [Facebook AAPS Users group](https://www.facebook.com/groups/cgminthecloud/posts/8776932509094594/).
+* Kello tukee sekä mmol/L- että mg/dL-yksiköitä, ja siinä on äänihälytykset.
+* Saatavilla on useita näkymiä, katso yleiskatsaus sivulta [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file#more-information-for-people-who-needs-it).
+* Laitteen käyttöönotto ja asetukset vaativat vain muutaman helpon vaiheen. Käyttöönoton jälkeen se tarvitsee toimiakseen vain virtaa ja Wi-Fi-yhteyden.
+* Ulanzi TC001 -laite on huomattavasti halvempi ostaa kuin SugarPixel.
+* Ohjelmisto ja asennusohjeet löytyvät osoitteesta [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file).
+* Sitä kehittää ja ylläpitää Artiom Kenibasov, joka tarjoaa tukea [Facebookin AAPS Users -ryhmässä](https://www.facebook.com/groups/cgminthecloud/posts/8776932509094594/).
 
 ### PC (TeamViewer)
-Some users find a full remote access tool like [TeamViewer](https://www.teamviewer.com/) to be helpful for advanced remote troubleshooting.
+Jotkut käyttäjät pitävät täyttä etäkäyttötyökalua, kuten [TeamVieweria](https://www.teamviewer.com/), hyödyllisenä vaativammassa etävianmäärityksessä.
