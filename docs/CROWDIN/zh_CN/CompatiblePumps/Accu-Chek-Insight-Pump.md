@@ -84,11 +84,11 @@
     
     要打开设置，请在 **配置** > **胰岛素泵** 中点击 **Accu-Chek Insight** 卡片上的 **设置**，或点击泵界面右上角的齿轮图标。
     
-    ![Accu-Chek Insight driver settings](../images/v4/Pumps/accu_chek_insight_settings.png)
+    ![Accu-Chek Insight 驱动程序设置](../images/v4/Pumps/accu_chek_insight_settings.png)
     
-    In the Insight settings in **AAPS** you can enable the following options:
+    在 **AAPS** 的 Insight 设置中，您可以启用以下选项：
     
-    * **Log reservoir changes**: automatically records an insulin cartridge change when you change the cartridge in the pump.
+    * **记录储药器更换**：当您在泵中更换储药器时，自动记录一次“更换储药器”。
     
     * **记录管路更换**：当您在泵上运行“tube filling”（管路充盈）程序时，在 **AAPS** 数据库中添加一条备注。
     
@@ -162,7 +162,7 @@
 
 ## 更换电池
 
-Battery life for Insight when looping ranges from 10 to 14 days, maximum 20 days. 该数据由使用劲量锂电池的用户提供。
+在闭环使用时，Insight 的电池寿命为 10 至 14 天，最长 20 天。该数据由使用劲量锂电池的用户提供。
 
 Insight泵体内置微型电池，可在更换可拆卸电池时维持时钟等核心功能运行。若更换电池耗时过长导致内置电池耗尽，时钟将重置，插入新电池后需重新输入时间日期。若发生此情况，因时间戳无法正确识别，电池更换前所有AAPS记录将不再参与计算。
 
