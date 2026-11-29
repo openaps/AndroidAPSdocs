@@ -15,7 +15,7 @@ Följande data laddas upp till ditt Open Humans-konto:
 - Total daglig dos (TDD)
 - Tillfälliga basaler
 - Tillfälliga målvärden
-- Preferences
+- Inställningar
 - Programversion
 - Enhetsmodell
 - Skärmdimensioner
