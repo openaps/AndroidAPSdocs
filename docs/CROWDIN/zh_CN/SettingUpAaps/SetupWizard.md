@@ -122,7 +122,7 @@
 
    ![settings_apps_1](../images/setup-wizard/apps_search_blue_13-14.png)    ![settings_apps_2](../images/setup-wizard/apps_search_blue_12.png)    ![settings_apps_3](../images/setup-wizard/apps_search_blue_15.png)
 
-   1. On Android 12 click on `Battery`, on Android 13+ click on `App battery usage`.
+   1. 在 Android 12 上，请点击 `电池`；在 Android 13 及更高版本上，请点击 `应用电池用量`。
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
@@ -172,7 +172,7 @@
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-请**不要丢失您的主密码**。请把它记下来，_例如_ 记在 Google Drive 上，这是一个好地方，因为 Google 会为您备份。您的智能手机或电脑可能会崩溃，而您可能没有实际备份。如果您忘记了主密码，以后可能会很难恢复您的配置文件设置和您在 **目标** 中的进度。 See [How to reset the master password?](#FAQ-reset-master-password)
+请**不要丢失您的主密码**。请把它记下来，_例如_ 记在 Google Drive 上，这是一个好地方，因为 Google 会为您备份。您的智能手机或电脑可能会崩溃，而您可能没有实际备份。如果您忘记了主密码，以后可能会很难恢复您的配置文件设置和您在 **目标** 中的进度。参见 [如何重置主密码？](#FAQ-reset-master-password)
 ```
 
 完成后，点击“**下一步**”进入下一个界面。
@@ -182,7 +182,7 @@
 
 只有当 **AAPS** 在 **AAPS** 目录中找到以前导出的设置时（“发现曾经保存过的设置”），才会显示此界面，例如当您重新安装应用或换用新手机时。
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- 要恢复您以前的配置，请点击“**导入设置**”——参见 [创建和恢复备份](../Maintenance/ExportImportSettings.md)。导入成功后，设置向导会关闭：导入的设置会代替剩余的步骤。
 - 如果要使用新配置开始，请点击“**下一步**”，继续使用向导。
 
 ![导入配置](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ _例如_，您的血糖目标是在您的配置文件中单独配置的。
 
 点击“**Nightscout 访问令牌**”，输入您的 Nightscout 服务器的访问令牌。没有这个令牌，将无法访问。如果您还没有访问令牌，请查看设置报告服务器的文档。
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+请保持“**使用 websockets**”启用，以便与 Nightscout 进行实时通讯。在 **AAPSClient** 中使用远程控制时，两部手机都**必须**启用 websockets。
 
 其余部分暂时可以保留默认值。这里介绍它们，是为了让您以后知道在哪里找到它们：
 
@@ -454,7 +454,7 @@ Leave "**Use websockets**" enabled for real-time communication with Nightscout. 
 
 ![选择硬件泵时的确认](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
-If the pump you select communicates over Bluetooth, **AAPS** asks for permission to connect to nearby devices once you finish the Wizard (see [Bluetooth permission](#setup-wizard-bluetooth-permission)).
+如果您选择的泵通过蓝牙通讯，**AAPS** 会在您完成向导后请求连接附近设备的权限（参见 [蓝牙权限](#setup-wizard-bluetooth-permission)）。
 
 如果您已经设置好配置文件，并且知道如何连接泵，现在就可以连接。否则请暂时保留 **虚拟泵**——您可以随时更改，也可以点击左上角的箭头离开设置向导，先让 **AAPS** 显示一些血糖值。
 
@@ -505,7 +505,7 @@ OpenAPS AMA 是最基本的算法，它不支持用微型大剂量来纠正高�
 
 在这里，我们开始目标1，即使目前我们的设置还没有完全准备好成功完成这个目标。但这是开始。
 
-Press the "**Start**" button of **Objective 1**:
+点击 **目标 1** 的“**开始**”按钮：
 
 ![目标列表](../images/setup-wizard/Wizard-Objectives-List.png)
 
