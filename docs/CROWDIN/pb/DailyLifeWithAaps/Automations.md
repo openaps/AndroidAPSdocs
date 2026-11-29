@@ -129,9 +129,9 @@ Tenha cuidado ao selecionar um valor negativo na **Automação**
 
 ![Operadores de comparação](../images/Automations/automation_comparison_operators.png)
 
-**Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
+**Exemplo 1:** Criar uma Condição **"é menor que"** "-0,1 mmol/l" (ou "-2 mg/dl") vai:
 
-Aciona uma **Automação** para qualquer número que seja **estritamente menor que** -0,1 (-2). Isso inclui números como -0,2, -0,3, -0,4 (-4, -6, -8) e assim por diante. Lembre-se de que o próprio -0,1 (-2) **não está** incluído nesta condição. (The condition "is equal or less than -0.1mmol/L (-2 mg/dL)" _would_ include -0.1 mmol/L or -2 mg/dL).
+Aciona uma **Automação** para qualquer número que seja **estritamente menor que** -0,1 (-2). Isso inclui números como -0,2, -0,3, -0,4 (-4, -6, -8) e assim por diante. Lembre-se de que o próprio -0,1 (-2) **não está** incluído nesta condição. (A condição "é igual ou menor que -0,1 mmol/l (-2 mg/dl)" _incluiria_ -0,1 mmol/l ou -2 mg/dl).
 
 **Exemplo 2:** Criar uma Condição "é maior que" -0,1 mmol/l (-2 mg/dl) vai:
 
@@ -226,7 +226,7 @@ nenhum
 
 **Opções:**
 
-* select the [smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) to switch to. A lista é a mesma de **Configuração** > **Suavização**, e a ação faz exatamente o mesmo que uma alteração ali: o novo método é salvo, sincronizado com os clientes pareados, e os dados de glicose são suavizados de novo na hora.
+* selecione o [método de suavização](../CompatibleCgms/SmoothingBloodGlucoseData.md) para o qual mudar. A lista é a mesma de **Configuração** > **Suavização**, e a ação faz exatamente o mesmo que uma alteração ali: o novo método é salvo, sincronizado com os clientes pareados, e os dados de glicose são suavizados de novo na hora.
 * só é executada se esse método de suavização ainda não estiver ativo — o **AAPS** adiciona isso automaticamente à regra como uma linha "**Precondições: A suavização … não está ativa**". Quando a suavização selecionada já está ativa, a regra é ignorada sem aviso.
 * Exemplo: um sensor novo muitas vezes tem muito ruído no primeiro dia. Duas regras com o gatilho **Idade do sensor** dão uma filtragem mais forte enquanto o sensor se estabiliza, e depois uma suavização sem atraso:
   * **Idade do sensor** menor que 24 h: **Alterar suavização** para **Filtro de Kalman Unscented**
@@ -306,7 +306,7 @@ Abaixo estão exemplos de **Automações**. Mais discussões sobre as **Automaç
 (automations-low-glucose-temp-target)=
 ### Alvo temporário para glicose baixa
 
-This **Automation** triggers an automatic **Temp Target** when **BG** falls below a certain threshold — here, when glucose is less than 70 mg/dL, a target of 110 mg/dL is started for 30 minutes:
+Esta **Automação** inicia automaticamente um **Alvo temporário** quando a **glicose** cai abaixo de um certo limite — aqui, quando a glicose está abaixo de 70 mg/dl, um alvo de 110 mg/dl é iniciado por 30 minutos:
 
 ![Exemplo: regra de glicose baixa](../images/Automations/automation_example_low_glucose_rule.png)
 
