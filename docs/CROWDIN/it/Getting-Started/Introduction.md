@@ -9,7 +9,7 @@
 
 Un pancreas umano fa molte cose oltre a regolare la glicemia. Tuttavia, il termine **“sistema di pancreas artificiale” (APS, Artificial Pancreas System)** indica di solito un sistema che lavora per mantenere in automatico la glicemia entro limiti sani.
 
-Il modo più semplice per farlo è rilevare i **livelli di glucosio**, usare questi valori per fare dei **calcoli** e poi erogare nel corpo la quantità giusta (prevista) di **insulina**. Ripete il calcolo ogni pochi minuti, 24 ore su 24, 7 giorni su 7. Usa **allarmi** e **avvisi** per informare l'utente quando serve un intervento o attenzione. This system is typically made up of a **glucose sensor**, an **insulin pump** and a **controller** which runs the calculations. In **AAPS** e negli altri sistemi open source il controller è un'app su un telefono. Nella maggior parte dei sistemi commerciali è un software integrato nel micro stesso, con un'app per telefono usata soprattutto per visualizzare e controllare.
+Il modo più semplice per farlo è rilevare i **livelli di glucosio**, usare questi valori per fare dei **calcoli** e poi erogare nel corpo la quantità giusta (prevista) di **insulina**. Ripete il calcolo ogni pochi minuti, 24 ore su 24, 7 giorni su 7. Usa **allarmi** e **avvisi** per informare l'utente quando serve un intervento o attenzione. Di solito questo sistema è composto da un **sensore del glucosio**, un **micro di insulina** e un **controller** che fa i calcoli. In **AAPS** e negli altri sistemi open source il controller è un'app su un telefono. Nella maggior parte dei sistemi commerciali è un software integrato nel micro stesso, con un'app per telefono usata soprattutto per visualizzare e controllare.
 
 Per sapere come sono nati i sistemi a loop chiuso e come funzionano, questo articolo di revisione del 2022 è un buon punto di partenza. Tieni presente che è precedente alla maggior parte dei sistemi disponibili oggi, quindi non è una guida a ciò che c'è attualmente sul mercato:
 
@@ -30,7 +30,7 @@ La soluzione migliore per il diabete di tipo 1 sarebbe una “cura funzionale”
 
 ## Come e perché è nato il loop?
 
-Lo sviluppo di tecnologia commerciale per le persone con diabete di tipo 1 (DT1) è molto lento. Nel 2013 la comunità DT1 ha fondato il movimento #WeAreNotWaiting. They developed systems themselves using existing approved technology (insulin pumps and sensors) to improve blood glucose control, safety, and quality of life. Sono chiamati sistemi OS-AID (Open-Source Automated Insulin Delivery, erogazione automatica di insulina open source; in passato sistemi DIY, “fai da te”), perché non sono approvati ufficialmente dagli enti sanitari (FDA, NHS ecc.). Sono disponibili quattro sistemi OS-AID principali: [OpenAPS](https://openaps.org/what-is-openaps/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) e [Trio](https://triodocs.org).
+Lo sviluppo di tecnologia commerciale per le persone con diabete di tipo 1 (DT1) è molto lento. Nel 2013 la comunità DT1 ha fondato il movimento #WeAreNotWaiting. Hanno sviluppato da soli dei sistemi usando tecnologia esistente e approvata (micro di insulina e sensori) per migliorare il controllo della glicemia, la sicurezza e la qualità della vita. Sono chiamati sistemi OS-AID (Open-Source Automated Insulin Delivery, erogazione automatica di insulina open source; in passato sistemi DIY, “fai da te”), perché non sono approvati ufficialmente dagli enti sanitari (FDA, NHS ecc.). Sono disponibili quattro sistemi OS-AID principali: [OpenAPS](https://openaps.org/what-is-openaps/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) e [Trio](https://triodocs.org).
 
 Un ottimo modo per capire le basi del loop OS-AID è leggere il libro di Dana Lewis “Automated Insulin Delivery”. Puoi leggerlo gratuitamente [qui](https://www.artificialpancreasbook.com/) (oppure comprare una copia stampata del libro). Se vuoi capire meglio [OpenAPS](https://openaps.org/what-is-openaps/), da cui è nato **AAPS**, il [sito web di OpenAPS](https://openaps.org/what-is-openaps/) è un'ottima risorsa.
 
@@ -44,7 +44,7 @@ Sono stati lanciati anche diversi sistemi commerciali a loop chiuso ibrido. Sono
 
 Android APS (**AAPS**) è un sistema a loop chiuso ibrido, o sistema di pancreas artificiale (APS). Calcola le dosi di insulina usando gli algoritmi consolidati di [OpenAPS](https://openaps.org/) (un insieme di regole) sviluppati dalla comunità DT1 #WeAreNotWaiting.
 
-Since OpenAPS is only compatible with certain older insulin pumps, **AAPS** (which can be used with a wider range of insulin pumps) was first developed in 2016 for a family member with type 1 diabetes. Da quei primi giorni, **AAPS** è stato continuamente sviluppato e migliorato da un gruppo di sviluppatori informatici volontari e altri appassionati che hanno un legame con il mondo del diabete di tipo 1. Oggi **AAPS** è usato da molte migliaia di persone in tutto il mondo. È un sistema molto personalizzabile e versatile e, essendo open source, è anche facilmente compatibile con molti altri software e piattaforme open source per il diabete. I componenti fondamentali dell'attuale sistema **AAPS** sono mostrati nella **Figura 1** qui sopra.
+Dato che OpenAPS è compatibile solo con alcuni micro di insulina più vecchi, **AAPS** (che può essere usato con una gamma più ampia di micro di insulina) è stato sviluppato per la prima volta nel 2016 per un familiare con diabete di tipo 1. Da quei primi giorni, **AAPS** è stato continuamente sviluppato e migliorato da un gruppo di sviluppatori informatici volontari e altri appassionati che hanno un legame con il mondo del diabete di tipo 1. Oggi **AAPS** è usato da molte migliaia di persone in tutto il mondo. È un sistema molto personalizzabile e versatile e, essendo open source, è anche facilmente compatibile con molti altri software e piattaforme open source per il diabete. I componenti fondamentali dell'attuale sistema **AAPS** sono mostrati nella **Figura 1** qui sopra.
 
 
 
@@ -54,7 +54,7 @@ Il “cervello” di AAPS è un'**app** di cui fai tu stesso la build. Per quest
 
 Sullo **smartphone Android** dovrà essere installata anche un'altra app oltre ad **AAPS**. Questa [app aggiuntiva](../Getting-Started/CompatiblesCgms.md) riceve i dati del glucosio da un sensore (**2**) via Bluetooth e poi li invia internamente sul telefono all'**app AAPS**.
 
-L'**app AAPS** usa un processo decisionale (**algoritmo**) di OpenAPS. I principianti iniziano con l'algoritmo di base **oref0**, ma è possibile passare all'algoritmo più recente **oref1** man mano che fai progressi con AAPS. Quale algoritmo usare (oref0 o oref1) dipende da quale si adatta meglio alla tua situazione specifica.  In entrambi i casi l'algoritmo tiene conto di molti fattori e fa calcoli rapidi ogni volta che arriva una nuova lettura dal sensore. The algorithm then sends instructions to the insulin pump (**3**) on how much insulin to deliver by Bluetooth. Tutte le informazioni possono essere inviate a internet (**4**) tramite dati mobili o Wi-Fi. Se vuoi, questi dati possono anche essere condivisi con chi ti segue e/o raccolti per essere analizzati. Se vuoi, puoi anche associare uno [smartwatch](../Getting-Started/Watches.md) (**5**) al telefono per vedere i tuoi dati a colpo d'occhio e, con alcuni orologi, inviare comandi di base ad **AAPS**.
+L'**app AAPS** usa un processo decisionale (**algoritmo**) di OpenAPS. I principianti iniziano con l'algoritmo di base **oref0**, ma è possibile passare all'algoritmo più recente **oref1** man mano che fai progressi con AAPS. Quale algoritmo usare (oref0 o oref1) dipende da quale si adatta meglio alla tua situazione specifica.  In entrambi i casi l'algoritmo tiene conto di molti fattori e fa calcoli rapidi ogni volta che arriva una nuova lettura dal sensore. L'algoritmo poi invia via Bluetooth al micro di insulina (**3**) le istruzioni su quanta insulina erogare. Tutte le informazioni possono essere inviate a internet (**4**) tramite dati mobili o Wi-Fi. Se vuoi, questi dati possono anche essere condivisi con chi ti segue e/o raccolti per essere analizzati. Se vuoi, puoi anche associare uno [smartwatch](../Getting-Started/Watches.md) (**5**) al telefono per vedere i tuoi dati a colpo d'occhio e, con alcuni orologi, inviare comandi di base ad **AAPS**.
 
 ## Quali sono i vantaggi del sistema AAPS?
 
@@ -90,7 +90,7 @@ Per leggere le funzioni di sicurezza degli algoritmi, chiamati oref0 e oref1, [c
 
 #### 2) Flessibilità dell'hardware
 
-**AAPS** works with a wide range of insulin pumps and sensors and offers flexibility as life changes. Per esempio, se sviluppi un'allergia alla colla del cerotto dei sensori Dexcom, puoi passare a un sensore Libre. Non serve rifare la build o reinstallare l'app **AAPS**: per cambiare hardware basta scegliere un altro micro o un'altra sorgente glicemia in **Configurazione**. **AAPS** non dipende da driver specifici del micro e contiene anche un "micro virtuale", così gli utenti possono fare prove in sicurezza prima di usarlo su sé stessi.
+**AAPS** funziona con un'ampia gamma di micro di insulina e sensori e offre flessibilità quando la vita cambia. Per esempio, se sviluppi un'allergia alla colla del cerotto dei sensori Dexcom, puoi passare a un sensore Libre. Non serve rifare la build o reinstallare l'app **AAPS**: per cambiare hardware basta scegliere un altro micro o un'altra sorgente glicemia in **Configurazione**. **AAPS** non dipende da driver specifici del micro e contiene anche un "micro virtuale", così gli utenti possono fare prove in sicurezza prima di usarlo su sé stessi.
 
 #### 3) Molto personalizzabile, con parametri ampi
 
@@ -211,7 +211,7 @@ La maggior parte degli utenti di **AAPS** riporta più tempo nell'intervallo, un
 ### Sicurezza del sistema AAPS
 Una domanda più precisa è probabilmente “è sicuro **rispetto** al mio attuale sistema di erogazione di insulina?”, perché nessun metodo di erogazione di insulina è senza rischi. In **AAPS** ci sono molti controlli e contrappesi. Un [articolo](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375) recente ha studiato l'uso di **AAPS** in una configurazione simulata al computer, un modo efficace per verificare in modo oggettivo quanto il sistema sia sicuro ed efficace. Più in generale, molte migliaia di persone in tutto il mondo usano sistemi open source di erogazione automatica di insulina, e il loro uso continua a crescere in tutto il mondo.
 
-Any device that uses radio communications could be hacked, and this is true for a non-looping insulin pump as well. Al momento non siamo a conoscenza di nessuno che abbia cercato di fare del male a qualcuno violando i suoi dispositivi medici per il diabete. Comunque ci sono diversi modi per proteggersi da questi rischi:
+Qualsiasi dispositivo che usa comunicazioni radio può essere violato da un hacker, e questo vale anche per un micro di insulina senza loop. Al momento non siamo a conoscenza di nessuno che abbia cercato di fare del male a qualcuno violando i suoi dispositivi medici per il diabete. Comunque ci sono diversi modi per proteggersi da questi rischi:
 
 1.  Nelle impostazioni del micro, limita sia il bolo massimo consentito sia la basale temporanea massima ai valori che ritieni più sicuri. Sono limiti fissi che secondo noi nessun hacker malintenzionato potrebbe aggirare.
 
@@ -219,7 +219,7 @@ Any device that uses radio communications could be hacked, and this is true for 
 
 3.  Controlla online l'erogazione della tua insulina. Gli utenti di Nightscout possono impostare allarmi aggiuntivi per molte situazioni diverse, comprese situazioni molto più probabili di un attacco malevolo. Oltre alle glicemie alte e basse, Nightscout può mostrare dati di diagnostica utili per verificare che il micro funzioni come previsto, tra cui l'IOB attuale, lo storico delle basali temporanee del micro e lo storico dei boli del micro. Può anche essere configurato per avvisare in anticipo gli utenti di situazioni indesiderate, come glicemie alte e basse previste, insulina bassa nel serbatoio e batteria del micro scarica.
 
-If a malicious attack was made on your insulin pump, these strategies would significantly mitigate the risk. Ogni potenziale utente di **AAPS** deve valutare i rischi legati all'uso di **AAPS** rispetto ai rischi dell'uso di un sistema diverso.
+Se ci fosse un attacco malevolo al tuo micro di insulina, queste strategie ridurrebbero molto il rischio. Ogni potenziale utente di **AAPS** deve valutare i rischi legati all'uso di **AAPS** rispetto ai rischi dell'uso di un sistema diverso.
 
 #### Aspetti di sicurezza legati a un miglioramento troppo rapido del controllo glicemico
 
@@ -227,9 +227,9 @@ Una rapida riduzione dell'HbA1c e un migliore controllo della glicemia sembrano 
 
 #### Sicurezza medica di dispositivi, materiali di consumo e altri farmaci
 
-Use a tested, fully functioning FDA or CE approved insulin pump and CGM for an artificial pancreas loop. Hardware or software modifications to these components can cause unexpected insulin dosing, causing significant risk to the user. If you find or get offered broken, modified or self-made insulin pumps or CGM receivers, do not use these for creating an AAPS system.
+Per un loop di pancreas artificiale usa un micro di insulina e un CGM testati, perfettamente funzionanti e approvati FDA o CE. Modifiche hardware o software a questi componenti possono causare dosaggi di insulina imprevisti e quindi un rischio significativo per te. Se trovi o ti vengono offerti micro di insulina o ricevitori CGM rotti, modificati o fatti in casa, non usarli per creare un sistema AAPS.
 
-Usa materiali originali, come inseritori, cannule e contenitori di insulina approvati dal produttore del tuo micro e del tuo CGM. Using untested or modified supplies can cause CGM inaccuracy and insulin dosing errors. L'insulina è molto pericolosa se dosata male - non giocare con la tua vita modificando i tuoi materiali.
+Usa materiali originali, come inseritori, cannule e contenitori di insulina approvati dal produttore del tuo micro e del tuo CGM. Materiali non testati o modificati possono rendere il CGM impreciso e causare errori nel dosaggio dell'insulina. L'insulina è molto pericolosa se dosata male - non giocare con la tua vita modificando i tuoi materiali.
 
 Non prendere inibitori SGLT-2 (gliflozine) quando usi **AAPS**, perché abbassano la glicemia in modo non calcolabile. Unire questo effetto a un sistema che abbassa le velocità basali per far salire la glicemia è pericoloso; trovi più dettagli nella [sezione principale sulla sicurezza](#preparing-safety-first).
 
@@ -259,7 +259,7 @@ c) Iniziare con **AAPS** significa passare _gradualmente_ dalla terapia con micr
 
 d) Il supporto tecnico è disponibile dalla comunità OS-AID tramite GitHub, Discord e gruppi chiusi su Facebook.
 
-e) You will be able to provide **both CGM and insulin looping/pumping information** as combined reports at clinic meetings (through Nightscout or Tidepool), either printed out or on-screen (if you bring a laptop/tablet). Riunire i dati del CGM e dell'insulina permetterà di usare meglio il tempo del tuo medico per esaminare i tuoi report e lo aiuterà nel valutare i tuoi progressi.
+e) Potrai fornire **sia le informazioni del CGM sia quelle del loop/micro di insulina** in report combinati agli appuntamenti in clinica (tramite Nightscout o Tidepool), stampati o sullo schermo (se porti un portatile/tablet). Riunire i dati del CGM e dell'insulina permetterà di usare meglio il tempo del tuo medico per esaminare i tuoi report e lo aiuterà nel valutare i tuoi progressi.
 
 f) Se il tuo team è ancora molto contrario, dai al tuo medico le copie stampate degli articoli citati in questo testo e il link alla sezione di **AAPS** per i medici: [Per i medici – Introduzione generale e guida ad **AAPS**](../UsefulLinks/ClinicianGuideToAaps.md)
 
@@ -352,7 +352,7 @@ David Burren [https://bionicwookie.com/](https://bionicwookie.com/)
 | ✔️ utenti non vedenti con diabete di tipo 1                                |
 | ✔️ *medici e professionisti sanitari                                       |
 
-The above table assumes that the user has access to both a continuous glucose monitor and an insulin pump.
+La tabella qui sopra presume che l'utente abbia sia un monitoraggio continuo del glucosio sia un micro di insulina.
 
 *Tutti i dati di **AAPS** possono essere resi disponibili ai professionisti sanitari tramite piattaforme di condivisione dei dati, tra cui Nightscout, che offre registrazione e monitoraggio in tempo reale dei dati del CGM, dell'erogazione di insulina, dei carboidrati inseriti, delle previsioni e delle impostazioni. I record di Nightscout comprendono report giornalieri e settimanali che possono aiutare i professionisti sanitari nel parlare con i pazienti con diabete di tipo 1, con dati più precisi sul controllo glicemico e su eventuali aspetti di comportamento.
 
