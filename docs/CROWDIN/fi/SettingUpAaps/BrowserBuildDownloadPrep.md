@@ -1,21 +1,21 @@
-Both keystore options (Option 1 and Option 2) use the same preparation file. Download it:
+Molemmat keystore-vaihtoehdot (vaihtoehto 1 ja vaihtoehto 2) käyttävät samaa valmistelutiedostoa. Lataa se:
 
 - [aaps-ci-preparation.html](https://github.com/nightscout/aaps-ci-preparation/releases/download/release-v1.1.2/aaps-ci-preparation.html)
 
 ````{admonition} Note
 :class: note
 
-1. If you open this page from within an app (via a web view), the HTML file may not download. Please copy the URL and open it in your browser instead:
+1. Jos avaat tämän sivun sovelluksen sisältä (web view -näkymässä), HTML-tiedosto ei ehkä lataudu. Kopioi sen sijaan URL-osoite ja avaa se selaimessasi:
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/download/release-v1.1.2/aaps-ci-preparation.html
 ```
-Or visit the latest release page:
+Tai avaa uusimman julkaisun sivu:
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/latest
 ```
 
-2. Backup copy hosted on this site:
- - If the external link is also unavailable, you can use this backup file to download.
+2. Tällä sivustolla oleva varakopio:
+ - Jos myös ulkoinen linkki ei ole käytettävissä, voit ladata tämän varatiedoston.
 <!--crowdin:disable-->
 
 ```{eval-rst}
