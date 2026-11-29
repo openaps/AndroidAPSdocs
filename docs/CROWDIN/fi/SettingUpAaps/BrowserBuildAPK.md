@@ -1,46 +1,46 @@
 (github-build-apk)=
 
-# Browser build – Step 4: Build the APK
+# Selainrakennus – vaihe 4: Rakenna APK
 
 ```{note}
-This is **Step 4** of the [Browser build](BrowserBuild.md). First complete [Step 3 – Authorize Google Drive](BrowserBuildGoogleDrive.md).
+Tämä on [selainrakennuksen](BrowserBuild.md) **vaihe 4**. Tee ensin [vaihe 3 – Valtuuta Google Drive](BrowserBuildGoogleDrive.md).
 ```
 
-## AAPS-CI GitHub Actions to Build the AAPS APK
- - Suitable for general users.
+## AAPS-CI GitHub Actions -työnkulku AAPS:n APK:n rakentamiseen
+ - Sopii tavallisille käyttäjille.
 
 ```{tab-set}
 
-:::{tab-item} Wiki
-### Run the Workflow to Build the Signed APK
+:::{tab-item} Ohje
+### Suorita työnkulku allekirjoitetun APK:n rakentamiseksi
 
-1. In your GitHub copy of AndroidAPS, select Actions.
-2. Expand All Workflows.
-3. Select AAPS-CI
+1. Valitse AndroidAPS:n GitHub-kopiossasi Actions.
+2. Laajenna All Workflows.
+3. Valitse AAPS-CI
 
 ![Actions AAPS-CI](../images/update/CI/GitHubActions1.png)
 
-4. Scroll down and tap Run Workflow.
+4. Vieritä alas ja napauta Run Workflow.
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Leave **Use workflow from** on the master branch. In **Select AAPS Version**, select the **AAPS** version you want to build (normally the newest one). Select the [variant](#browserbuild-variant) (fullRelease) and tap Run workflow.
+5. Jätä **Use workflow from** -kohtaan master-haara. Valitse **Select AAPS Version** -kohdasta **AAPS**-versio, jonka haluat rakentaa (yleensä uusin). Valitse [variantti](#browserbuild-variant) (fullRelease) ja napauta Run workflow.
 
 
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. You will see the message Workflow run was successfully requested. Refresh your browser page and you will be able to monitor the build progress. When the action completes, the AAPS CI action will show a green tick mark. You have successfully built the updated version of Android APS.
+6. Näet viestin Workflow run was successfully requested. Päivitä selainsivu, niin voit seurata build-ajon etenemistä. Kun ajo on valmis, AAPS CI -toiminnon kohdalla näkyy vihreä valintamerkki. Olet rakentanut Android APS:n päivitetyn version onnistuneesti.
 
 ![Monitor Workflow](../images/update/CI/GitHubActions4.png)
 
-### Install the AAPS APK
+### Asenna AAPS:n APK
 
-1. Open your Google Drive
-2. Browse into AAPS, select the new version folder and you will find both the phone and Android Wear versions.
+1. Avaa Google Drivesi
+2. Avaa kansio AAPS ja valitse uuden version kansio: sieltä löydät sekä puhelinversion että Android Wear -version.
 
 ![Google Drive Location](../images/update/CI/GitHubActions5.png)
-:::  
+:::
 
 :::{tab-item} Video
 <div align="center" style="max-width: 360px; margin: auto; margin-bottom: 2em;">
@@ -58,37 +58,37 @@ This is **Step 4** of the [Browser build](BrowserBuild.md). First complete [Step
 
 ```
 
-## Build Version selection
+## Version valinta
 
-**Only AAPS versions from 3.3.2.1 and above will build with the Browser method.**
+**Selainmenetelmällä voi rakentaa vain AAPS-versioita 3.3.2.1 ja uudempia.**
 
-Tap **Select AAPS Version** and pick the version to build. The newest version is at the top of the list.
+Napauta **Select AAPS Version** ja valitse rakennettava versio. Uusin versio on luettelon ylimpänä.
 
-![Select AAPS Version list](../images/Building-the-App/CI/BrowserBuildVariant2.png)
+![Select AAPS Version -luettelo](../images/Building-the-App/CI/BrowserBuildVariant2.png)
 
 (browserbuild-variant)=
 
-## Build Variants selection
+## Variantin valinta
 
-*Note: both Android and Android Wear apps will be built automatically.*
+*Huomaa: sekä Android- että Android Wear -sovellukset rakennetaan automaattisesti.*
 
-  - Select the variant you need:
-    - fullRelease: For regular pump usage with full functionality.
-    - [aapsclientRelease, aapsclient2Release, aapsclient3Release](#RemoteControl_aapsclient): For caregivers (requires [Nightscout](../SettingUpAaps/Nightscout.md)). `aapsclient3Release` builds **AAPSClient3**, available from **AAPS** version 4.0 (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)).
-    - pumpcontrolRelease: To replace your pump app/controller
+  - Valitse tarvitsemasi variantti:
+    - fullRelease: tavalliseen pumpun käyttöön, kaikki toiminnot käytössä.
+    - [aapsclientRelease, aapsclient2Release, aapsclient3Release](#RemoteControl_aapsclient): omaisille (vaatii [Nightscoutin](../SettingUpAaps/Nightscout.md)). `aapsclient3Release` rakentaa **AAPSClient3**-sovelluksen, joka on saatavilla **AAPS**-versiosta 4.0 alkaen (katso [Tietoa AAPSClient-, AAPSClient2- ja AAPSClient3-sovelluksista](#remotecontrol-aapsclient-versions)).
+    - pumpcontrolRelease: korvaa pumpun sovelluksen tai ohjaimen
 
 ![](../images/Building-the-App/CI/BrowserBuildVariant3.png)
 
-Variants ending with “Debug” indicate that the APK will be built in debug mode, which is useful for developers for troubleshooting.
+”Debug”-päätteiset variantit tarkoittavat, että APK rakennetaan debug-tilassa, mikä auttaa kehittäjiä vianmäärityksessä.
 
 <!-- If you want to test the items in a pull request has been moved to dev page /AdvancedOptions/DevBranch.md -->
 
 ----
 
-Once the build succeeds, the apk is saved to your Google Drive. Continue with [Transferring and Installing AAPS](TransferringAndInstallingAaps.md).
+Kun build-ajo onnistuu, APK tallennetaan Google Driveesi. Jatka sivulle [AAPS:n siirtäminen ja asentaminen älypuhelimeen](TransferringAndInstallingAaps.md).
 
 ```{note}
-From September 2026, Google's [Android developer verification](#android-developer-verification) may block installing the APK by tapping the file, depending on your country. Free workarounds are explained on that page.
+Syyskuusta 2026 alkaen Googlen [Android-kehittäjien vahvistus](#android-developer-verification) voi maastasi riippuen estää APK:n asentamisen tiedostoa napauttamalla. Maksuttomat kiertotavat selitetään sillä sivulla.
 ```
 
-If the build fails, first [find out what went wrong in the build log](#aaps-ci-read-the-logs), then see [Browser build troubleshooting](../GettingHelp/BrowserBuildTroubleshooting.md). To include a specific commit in your build, see [cherry-pick a commit](#github-cherry-pick).
+Jos build-ajo epäonnistuu, [selvitä ensin build-lokista, mikä meni vikaan](#aaps-ci-read-the-logs), ja katso sitten [Selainrakennuksen vianmääritys](../GettingHelp/BrowserBuildTroubleshooting.md). Jos haluat sisällyttää tietyn commitin build-ajoon, katso [commitin poiminta (cherry-pick)](#github-cherry-pick).
