@@ -9,7 +9,7 @@
 
 eCarbs 是分布在几个小时内的碳水化合物。对于标准餐食，如果碳水化合物多于脂肪/蛋白质，通常只需提前输入碳水化合物（并根据需要减少初始输注量）就足以防止胰岛素过早输注。但对于吸收较慢的餐食，如果一开始就输入全部碳水化合物会导致SMB产生过多的IOB，此时可以使用eCarbs来更准确地模拟碳水化合物（以及为其他广义上的营养素输入的任何碳水化合物等价物）的吸收过程及其对血糖的影响。有了这些信息，闭环可以更逐步地输注 SMB 来处理这些碳水化合物，这可以看作是一种动态的扩展大剂量（在没有 SMB 的情况下也应该可以使用，但效果可能较差）。
 
-**Note:** eCarbs aren't limited to fatty / protein heavy meals: they can also be used to help in any situation where there are influences that increase the blood sugar, e.g. other medication like corticosteroids.
+**注意：**eCarbs 不只用于高脂肪 / 高蛋白的餐食：在任何有因素使血糖升高的情况下，它们也可以帮助您，例如皮质类固醇等其他药物。
 
 ## 使用eCarbs的机制
 
@@ -26,7 +26,7 @@ eCarbs 是分布在几个小时内的碳水化合物。对于标准餐食，如�
 
 在[大剂量向导](#aaps-screens-bolus-wizard)中，**碳水化合物**字段下方的三个按钮可以让您选择这一餐吸收得有多快。请在确认之前选择一个。根据类型，**AAPS** 把您输入的碳水化合物中的一部分作为普通碳水化合物，并为吸收慢的丰盛餐食在之后添加[扩展碳水化合物（“eCarbs”）](#Extended-Carbs-extended-carbs-ecarbs)。按下按钮旁边的 **(i)** 图标，可以查看所选类型的典型食物，以及它如何改变您的碳水化合物。
 
-| 类型         | Typical foods (examples from the app)     | 现在的碳水化合物，用于计算大剂量 | 添加的 eCarbs              |
+| 类型         | 典型食物（来自 App 的示例）                          | 现在的碳水化合物，用于计算大剂量 | 添加的 eCarbs              |
 | ---------- | ----------------------------------------- | ---------------- | ----------------------- |
 | **面包**（默认） | 面包、咸味糕点、酸奶、水果、土豆、米饭、燕麦片、蔬菜                | 100 %            | 无                       |
 | **蛋糕**     | 饺子、意大利面、富含碳水化合物和脂肪的亚洲菜、甜点和发酵面点、谷物早餐、蜂蜜、果酱 | 90 %             | 20 %，60 分钟后开始，分布在 2 小时内 |
@@ -60,9 +60,9 @@ ______________________________________________________________________
 **重要注意事项**：当然，您需要尝试并确定哪些具体值对您有效。您还可以仔细调整*SMB 最长基础时长限制*设置，使算法更激进或更保守。对于低碳水化合物、高脂肪/蛋白质的餐食，可能只使用eCarbs而无需手动输注就足够了（请参阅上面的博客文章）。当生成 eCarbs 时，还会创建一条护理记录备注来记录所有输入，以便更容易地反复尝试和改进输入。
 
 (extended-bolus-and-why-they-wont-work-in-closed-loop-environment)=
-## Extended boluses and why they don't work in a closed-loop environment
+## 扩展大剂量以及它们为什么在闭环环境中不起作用
 
-如上所述，扩展大剂量或多波大剂量在闭环环境中实际上并不起作用。 [See below](#why-extended-boluses-won-t-work-in-a-closed-loop-environment) for details
+如上所述，扩展大剂量或多波大剂量在闭环环境中实际上并不起作用。详见[下文](#why-extended-boluses-won-t-work-in-a-closed-loop-environment)。
 
 (Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)=
 ### 扩展大剂量并切换到开环——仅限Dana和Insight泵
