@@ -40,7 +40,7 @@ A app oficial da Dexcom continua ligada ao sensor. O xDrip lê os valores de gli
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+O **AAPS** não considera o xDrip no modo Companion App uma [fonte de dados de glicose fiável](#GettingStarted-TrustedBGSource): os SMB não são permitidos em todas as situações.
 
 Para ler as notificações da app Dexcom sem o xDrip, como fonte de dados fiável, use o [Leitor de notificações](#DexcomG7-notification-reader).
 ```
