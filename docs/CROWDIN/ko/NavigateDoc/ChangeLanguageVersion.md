@@ -8,7 +8,7 @@
 
 ![언어 메뉴 열기](../images/documentation_language_menu.png)
 
-## Change language
+## 언어 변경
 
 메뉴에서 문서를 읽을 언어를 선택하십시오.
 
