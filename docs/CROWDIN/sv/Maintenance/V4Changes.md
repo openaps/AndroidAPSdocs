@@ -111,7 +111,7 @@ I **AAPS** v4 är insulinet som är markerat **AKTIV** i **Hantera → Insulinin
 
 När du uppgraderar behåller **AAPS** det insulin och den DIA som dina profilbyten i v3 redan har sparat. Om AAPS hittar äldre poster där insulinet är känt men inte DIA, används en standard-DIA för dem och ett meddelande visas en gång, till exempel *Äldre poster saknade insulinets verkningstid, så 9,0 timmar användes för Lyumjev. Kontrollera dina insulininställningar — redan migrerade poster uppdateras inte efteråt.* Kontrollera dina insulininställningar när du ser meddelandet.
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+När du [importerar inställningar](../Maintenance/ExportImportSettings.md) som exporterats från **AAPS** 3.x lägger **AAPS** till insulinet från den säkerhetskopian i din insulinlista och talar om vilket det är, till exempel *Från säkerhetskopian har detta lagts till i din insulinlista: Free-Peak Oref 38m 6h U100.* Det här insulinet används inte än: välj rätt insulin när du aktiverar din profil, och gör det innan Nightscout laddar ner dina äldre behandlingar.
 
 ```{admonition} What you need to do
 :class: important
