@@ -85,7 +85,7 @@
 
 * 需要Android 5.0及以上版本。
 
-* It has a dark UI, large readings and buttons, designed for usage at night.
+* 它有深色界面、大号读数和大按钮，专为夜间使用设计。
 
 ### xDrip (Android)
 
@@ -113,7 +113,7 @@
 
 ![image](../images/remote_control_and_following/xdrip4ios.jpg)
 
-xDripSwift was created from porting the original xDrip app to iOS and evolved into "xDrip for iOS", written as **xDrip4iOS**.
+xDripSwift 是把原来的 xDrip 应用移植到 iOS 后产生的，后来发展为 "xDrip for iOS"，写作 **xDrip4iOS**。
 
 ```{admonition} Further detail about how to attempt to obtain the original **xDrip4iOS** app
 :class: dropdown
@@ -148,7 +148,7 @@ xDripSwift was created from porting the original xDrip app to iOS and evolved in
 * Apple iPad（需要软件版本13.0或更高版本）
 * Google Android（将Web应用程序保存到主屏幕）
 
-据Sugarmate用户报告，它可以在美国与Apple CarPlay一起使用，在驾驶时显示血糖读数。目前尚不清楚在美国以外的国家是否可能实现这一点。 If you know more about this, please add details in here to the documentation by completing a [pull request](../SupportingAaps/HowToEditTheDocs.md), which is quick and easy to do.
+据Sugarmate用户报告，它可以在美国与Apple CarPlay一起使用，在驾驶时显示血糖读数。目前尚不清楚在美国以外的国家是否可能实现这一点。如果您对此了解更多，请通过提交 [pull request](../SupportingAaps/HowToEditTheDocs.md) 把详细信息添加到文档中，这既快速又简单。
 
 
 ### [Spike](https://spike-app.com/) (iOS)
@@ -198,7 +198,7 @@ SugarPixel是一种用于连续血糖监测的备选葡萄糖显示警报系统�
 ![Following Nightscout Clock](../images/remote_control_and_following/FollowingNightscoutClock.png)
 
 * 该时钟支持mmol/L和mg/dL单位，并包括声音警报。
-* Several displays are available, see [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file#more-information-for-people-who-needs-it) for an overview.
+* 有多种显示方式可用，概览请参见 [Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file#more-information-for-people-who-needs-it)。
 * 设置和配置设备只需几个简单步骤。一旦设置完成，它只需要电源和Wi-Fi即可工作。
 * Ulanzi TC001设备的购买成本显著低于SugarPixel。
 * 软件及安装说明可在[Github nightscout-clock](https://github.com/ktomy/nightscout-clock?tab=readme-ov-file)上找到。
