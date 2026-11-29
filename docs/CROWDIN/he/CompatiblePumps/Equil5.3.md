@@ -1,22 +1,22 @@
 # Equil
 
-These instructions are for configuring the Equil insulin pump.
+הוראות אלה נועדו להגדרת משאבת האינסולין Equil.
 
 ```{contents} Table of contents
 :depth: 1
 :local: true
 ```
 
-## Pump capabilities with AAPS
+## יכולות המשאבה עם AAPS
 
 * משאבת פאץ' ללא צינורית שמתקשרת עם **AAPS** דרך ה-Bluetooth המובנה של הטלפון, ללא מכשיר תקשורת נוסף.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** מתייחס ל-Equil כמשאבת פאץ' עם מכל של 200 U: המסך הראשי מציג את אורות החיווי של משאבת פאץ'. מילוי המכל, התיחול והחלפת הסוללה נעשים באשפים של המשאבה, ולכן **החלפת סוללת משאבה** לא מוצעת.
+* **תיחול/מילוי** מוצע בחלון **ניהול**, בהפעלה המהירה (QuickLaunch) ובלוח המצב המורחב במסך הראשי. יש להשתמש בו רק כשהמשאבה **מחוץ לבסיס ההדבקה שלה**, כך שהאינסולין יוצא לאוויר: כמו כל תיחול, הוא לא נספר ב-IOB, ולכן תיחול כשהמשאבה מחוברת נותן אינסולין שהלולאה לא יודעת עליו.
 * כשהמשאבה מושהית או עצורה, **AAPS** רושם בזאלי זמני של 0 U/h, כך שאינסולין בזאלי לא נספר ב-IOB.
 * את המעבר לשעון קיץ/חורף ואת שינויי אזור הזמן יש לבצע ידנית.
 
-## Hardware and software requirements
-* **Compatible Equil hardware**
+## דרישות חומרה ותוכנה
+* **חומרת Equil תואמת**
 
   כרגע נתמכות Equil 5.3 ו-5.4.
 
@@ -24,7 +24,7 @@ These instructions are for configuring the Equil insulin pump.
 
 ## תצורה
 
-### Select Equil pump
+### בחירת משאבת Equil
 
 יש לפתוח את **התפריט** (☰) בפינה העליונה של המסך, לבחור **[הגדרות תצורה](#Config-Builder-pump)**, ותחת **משאבה** לבחור **Equil**.
 
@@ -43,7 +43,7 @@ These instructions are for configuring the Equil insulin pump.
 ![הגדרות מנהל ההתקן Equil](../images/v4/Pumps/equil_settings.png)
 
 * **התראת סוללה חלשה**: מזהירה כשסוללת המשאבה חלשה.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **התראת כמות אינסולין נמוכה**: מזהירה כשכמות האינסולין במכל נמוכה.
 * **אופן ההתראה**: איך המשאבה מתריעה: **השתק**, **רטט בלבד**, **צליל בלבד** או **צליל ורטט**.
 * **מהירות הזרקת הבולוס**: באיזו מהירות ניתן בולוס: **1.5 יח'/דקה (רגיל)**, **3 יח'/דקה**, **6 יח'/דקה** או **12 יח'/דקה**. בולוס מהיר יותר עלול לגרום ליותר התראות חסימה.
 
@@ -121,7 +121,7 @@ These instructions are for configuring the Equil insulin pump.
 * התראות ועצירות של המשאבה נרשמות גם כהודעות בטיפולים, בזמן שבו המשאבה רשמה אותן, כך שאפשר לראות אחר כך מתי ולמה המשאבה נעצרה.
 * אם המכל מתרוקן במהלך בולוס, **AAPS** רושם רק את האינסולין שניתן עד אז ומציג לכם את שתי הכמויות.
 
-## Where to get help
+## היכן לקבל עזרה
 
 הפיתוח של מנהל ההתקן Equil נעשה על ידי הקהילה על בסיס **התנדבותי**. לפני שמבקשים עזרה, יש:
 
