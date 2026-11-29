@@ -1,10 +1,10 @@
 # DanaRS, Dana-i e Dana-i2
 
-*These instructions are for configuring the app and your pump if you have a DanaRS from 2017 onwards, a Dana-i or a Dana-i2. Visit [DanaR Insulin Pump](./DanaR-Insulin-Pump.md) if you have the original DanaR instead.*
+*Queste istruzioni servono per configurare l'app e il micro se hai un DanaRS dal 2017 in poi, un Dana-i o un Dana-i2. Se hai invece il DanaR originale, vai a [DanaR](./DanaR-Insulin-Pump.md).*
 
 **Il Dana-i2 si può usare da AAPS versione 4.0 in poi.** Usa lo stesso driver **Dana-i/RS** del Dana-i.
 
-* In DanaRS/i/i2 pump "BASAL A" is used by the app. Existing data gets overwritten.
+* Nei micro DanaRS/i/i2 l'app usa "BASAL A". I dati esistenti vengono sovrascritti.
 
     {contents} Indice
     :depth: 1
@@ -12,19 +12,19 @@
 
 ## Funzioni del micro con AAPS
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* DST and timezone changes must be handled manually (see [Timezone traveling](#timezone-traveling-danarv2-danars)).
+* Comunica con **AAPS** tramite il Bluetooth nativo del telefono, senza un dispositivo di comunicazione aggiuntivo.
+* I cambi di ora legale e di fuso orario vanno gestiti a mano (vedi [Viaggiare tra fusi orari](#timezone-traveling-danarv2-danars)).
 
 (DanaRS-Insulin-Pump-pairing-pump)=
 
-## Pairing pump
+## Accoppiamento del micro
 
 * Apri il **menu** (☰) in alto a sinistra nella schermata principale di **AAPS** e seleziona **Configurazione**.
 * Tocca **Micro** e seleziona **Dana-i/RS**.
     
     ![Configurazione > Micro con il plugin Dana-i/RS](../images/v4/Configuration/configuration_pump_list_2.png)
     
-    Once it is selected, the **Dana-i/RS** card shows two buttons, **Settings** and **Open plugin**:
+    Dopo averlo selezionato, la scheda **Dana-i/RS** mostra due pulsanti, **Impostazioni** e **Apri plugin**:
     
     ![Il plugin Dana-i/RS selezionato in Configurazione > Micro](../images/v4/Pumps/dana_i_rs_enabled.png)
     
@@ -32,56 +32,56 @@
     
     ![Impostazioni del driver Dana-i/RS](../images/v4/Pumps/dana_i_rs_settings.png)
     
-    **Apri plugin** (oppure **Gestisci** > **Micro**) apre la schermata del micro Dana-i/RS. Before a pump is paired it looks like this:
+    **Apri plugin** (oppure **Gestisci** > **Micro**) apre la schermata del micro Dana-i/RS. Prima dell'accoppiamento del micro, si presenta così:
     
-    ![Dana-i/RS pump screen before pairing](../images/v4/Pumps/dana_i_rs_pump_screen.png)
+    ![Schermata del micro Dana-i/RS prima dell'accoppiamento](../images/v4/Pumps/dana_i_rs_pump_screen.png)
 
-* On the pump screen, tap **Pairing**. **AAPS** scans for nearby pumps.
+* Nella schermata del micro, tocca **Accoppiamento**. **AAPS** cerca i micro nelle vicinanze.
 
-* Tocca la voce del tuo micro nell'elenco. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* Tocca la voce del tuo micro nell'elenco. Se il telefono ha ancora un vecchio accoppiamento Bluetooth con questo micro (per esempio dopo che il micro è stato disaccoppiato sul micro stesso, o accoppiato con un altro telefono), **AAPS** lo rimuove prima e avvia un nuovo accoppiamento. Non devi rimuovere il micro nelle impostazioni Bluetooth di Android.
     
-    ![The Pairing screen listing a Dana pump found by the scan](../images/DanaRS_i_Pairing.png)
+    ![La schermata Accoppiamento con un micro Dana trovato dalla ricerca](../images/DanaRS_i_Pairing.png)
 
-* **You have to confirm the pairing on the pump!** This works the same way as other Bluetooth pairings you may know (for example, smartphone and car audio).
+* **Devi confermare l'accoppiamento sul micro!** Funziona come gli altri accoppiamenti Bluetooth che forse conosci (per esempio telefono e autoradio).
     
-    ![Dana RS confirmation pairing](../images/DanaRS_Pairing.png)
+    ![Conferma dell'accoppiamento del Dana RS](../images/DanaRS_Pairing.png)
 
-* Follow the pairing process based on the type and firmware of your pump:
+* Segui la procedura di accoppiamento in base al tipo e al firmware del tuo micro:
     
     * Per il DanaRS v1, **AAPS** chiede la **Password micro (solo v1)**. Inserisci la password del micro (vedi [Password predefinita](#DanaRS-Insulin-Pump-default-password)).
     * Per il DanaRS v3, **AAPS** ti chiede di premere OK sul micro e di digitare le 2 sequenze di numeri e lettere mostrate sul micro. Tieni acceso il display del micro premendo il pulsante meno finché non hai finito. Poi tocca **Fatto**.
-    * For Dana-i and Dana-i2, the standard Android pairing dialog appears. Inserisci il numero di 6 cifre mostrato sul micro.
+    * Per il Dana-i e il Dana-i2 compare la finestra standard di accoppiamento di Android. Inserisci il numero di 6 cifre mostrato sul micro.
 
-* When **Pairing successful!** is shown, tap **Done**.
+* Quando compare **Accoppiamento riuscito!**, tocca **Fatto**.
     
-    ![Pairing successful!](../images/v4/Pumps/dana_i_rs_pairing_success.png)
+    ![Accoppiamento riuscito!](../images/v4/Pumps/dana_i_rs_pairing_success.png)
     
-    You are back on the pump screen, which now shows your pump's status.
+    Sei di nuovo nella schermata del micro, che ora mostra lo stato del tuo micro.
     
-    ![Dana-i/RS pump screen after pairing](../images/v4/Pumps/dana_i_rs_pump_screen_paired.png)
+    ![Schermata del micro Dana-i/RS dopo l'accoppiamento](../images/v4/Pumps/dana_i_rs_pump_screen_paired.png)
 
-* In **Settings**, select **Bolus speed** to change the default bolus speed (12 s/U, 30 s/U or 60 s/U).
+* In **Impostazioni**, seleziona **Velocità bolo** per cambiare la velocità predefinita del bolo (12 s/U, 30 s/U o 60 s/U).
 
-* Set basal step on pump to 0.01 U/h using Doctors menu (see pump user guide).
-* Set bolus step on pump to 0.05 U using Doctors menu (see pump user guide). **AAPS** reads the basal and bolus steps from the pump and uses them for every bolus, so a bolus always matches the step set on the pump. The pump screen shows them in the **Basal/Bolus step** row.
-* Enable extended boluses on pump
+* Imposta il passo basale del micro a 0,01 U/h usando il menu Doctors (vedi la guida utente del micro).
+* Imposta il passo del bolo del micro a 0,05 U usando il menu Doctors (vedi la guida utente del micro). **AAPS** legge dal micro i passi basale e bolo e li usa per ogni bolo, così un bolo corrisponde sempre al passo impostato sul micro. La schermata del micro li mostra nella riga **Passo basale/bolo**.
+* Abilita bolo esteso sul micro
 
 ### Opzioni mostrate solo per alcuni modelli
 
-* **Auto lock**: on a Dana-i2, the **User options** screen (on the pump screen, **Manage** > **Pump**) has an **Auto lock** switch for the pump's auto lock setting. Dopo averlo cambiato, premi **Salva opzioni nel micro**.
-* **Easy mode**: on pump models that have an easy menu mode, the pump screen shows an **Easy mode** row with **On** or **Off**.
-* If a Dana-i2 refuses a bolus, **AAPS** shows the reason, for example *Pump is not primed*, *Not enough insulin in the reservoir* or *Easy sleep mode is on in the pump*.
+* **Blocco automatico**: su un Dana-i2, la schermata **Opzioni utente** (nella schermata del micro, **Gestisci** > **Micro**) ha un interruttore **Blocco automatico** per l'impostazione di blocco automatico del micro. Dopo averlo cambiato, premi **Salva opzioni nel micro**.
+* **Modalità semplice**: sui modelli di micro che hanno una modalità menu semplice, la schermata del micro mostra una riga **Modalità semplice** con **On** oppure **Off**.
+* Se un Dana-i2 rifiuta un bolo, **AAPS** mostra il motivo, per esempio *Il micro non è stato caricato*, *Insulina insufficiente nel serbatoio* o *Easy sleep mode is on in the pump*.
 
 (DanaRS-Insulin-Pump-default-password)=
 
 ### Password predefinita
 
 * Per i DanaRS con firmware v1 e v2 la password predefinita è 1234.
-* For DanaRS with firmware v3 or Dana-i the default password is derived from the manufacturing date and calculates as MMDD where MM is the month and DD is the day, the pump was produced (i.e. '0124' representing month 01 and day 24).
+* Per i DanaRS con firmware v3 o per il Dana-i, la password predefinita deriva dalla data di produzione e si calcola come MMGG, dove MM è il mese e GG è il giorno in cui il micro è stato prodotto (per esempio '0124' indica mese 01 e giorno 24).
     
     * Dal MAIN MENU seleziona REVIEW, poi apri SHIPPING INFORMATION dal sottomenu
     * Il numero 3 è la data di produzione. 
-    * For v3/i this password is used only for locking menu on pump. It's not used for communication and it's not necessary to enter it in AAPS.
+    * Per v3/i questa password serve solo a bloccare il menu sul micro. Non viene usato per la comunicazione e non è necessario inserirlo in AAPS.
 
 (DanaRS-Insulin-Pump-change-password-on-pump)=
 
@@ -128,44 +128,44 @@
 
 ### Errore durante l'erogazione di insulina
 
-In case the connection between AAPS and Dana RS is lost during bolus insulin delivery (i.e. you walk away from phone while Dana RS is pumping insulin) you will see the following message and hear an alarm sound.
+Se la connessione tra AAPS e Dana RS si interrompe durante l'erogazione di un bolo (per esempio ti allontani dal telefono mentre il Dana RS sta erogando insulina), vedrai il messaggio seguente e sentirai un allarme.
 
 ![Allarme erogazione insulina](../images/DanaRS_Error_bolus.png)
 
 * Nella maggior parte dei casi è solo un problema di comunicazione e viene erogata la quantità corretta di insulina.
-* Check in the pump history that the correct bolus was given. Puoi farlo sul micro stesso, oppure in **AAPS** nella schermata del micro (**Gestisci** > **Micro**) > **Storico micro** > **Boli**.
-* Delete the error entry in [treatments](#screens-bolus-carbs) if you wish.
+* Controlla nello storico del micro che sia stato erogato il bolo corretto. Puoi farlo sul micro stesso, oppure in **AAPS** nella schermata del micro (**Gestisci** > **Micro**) > **Storico micro** > **Boli**.
+* Se vuoi, cancella la voce di errore nei [trattamenti](#screens-bolus-carbs).
 * La quantità reale viene letta e registrata alla connessione successiva. Per forzarlo, tocca **Aggiorna** nella schermata del micro, oppure aspetta la connessione successiva.
 
 ## Nota speciale per il cambio di telefono
 
-When switching to a new phone the following steps are necessary:
+Quando passi a un nuovo telefono, sono necessari i passi seguenti:
 
 * [Esporta impostazioni](../Maintenance/ExportImportSettings.md) sul vecchio telefono
 * Trasferire le impostazioni dal vecchio al nuovo telefono
 
 ### DanaRS v1
 
-* **Manually pair** Dana RS with the new phone
-* If you tick **Also replace pump settings** when importing, the pump connection settings are imported too and AAPS on your new phone will already "know" the pump and therefore not start a Bluetooth scan. Therefore new phone and pump must be paired manually.
+* **Accoppia manualmente** il Dana RS con il nuovo telefono
+* Se durante l'importazione spunti **Sostituisci anche le impostazioni del micro**, vengono importate anche le impostazioni di connessione del micro e AAPS sul tuo nuovo telefono "conoscerà" già il micro e quindi non avvierà la ricerca Bluetooth. Per questo il nuovo telefono e il micro vanno accoppiati manualmente.
 * Installa AAPS sul nuovo telefono.
 * [Importa impostazioni](../Maintenance/ExportImportSettings.md) sul nuovo telefono
 
 ### DanaRS v3, Dana-i, Dana-i2
 
-* Start pairing procedure as described [above](#DanaRS-Insulin-Pump-pairing-pump).
-* Sometimes you may need to clear the pairing information in **AAPS** first. On the pump screen (**Manage** > **Pump**), tap **Unpair** and confirm **Reset pairing information?**. Then tap **Pairing** again.
+* Avvia la procedura di accoppiamento come descritto [sopra](#DanaRS-Insulin-Pump-pairing-pump).
+* A volte può servire cancellare prima le informazioni di accoppiamento in **AAPS**. Nella schermata del micro (**Gestisci** > **Micro**), tocca **Disaccoppia** e conferma **Resettare le informazioni di accoppiamento?**. Poi tocca di nuovo **Accoppiamento**.
 
-## Timezone traveling with DanaRS, Dana-i and Dana-i2 pumps
+## Viaggiare tra fusi orari con i micro DanaRS, Dana-i e Dana-i2
 
-For information on traveling across time zones see section [Timezone traveling with pumps](#timezone-traveling-danarv2-danars).
+Per informazioni sui viaggi attraverso fusi orari vedi la sezione [Viaggi attraverso fusi orari con i micro](#timezone-traveling-danarv2-danars).
 
 ## Dove trovare aiuto
 
-Development of the DanaRS/Dana-i/Dana-i2 driver is done by the community on a **volunteer** basis. Prima di chiedere aiuto, per favore:
+Il driver DanaRS/Dana-i/Dana-i2 è sviluppato dalla community su base **volontaria**. Prima di chiedere aiuto, per favore:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **Leggi** la sezione pertinente di questa documentazione per capire come dovrebbe funzionare la funzione.
+2. **Chiedi** nel canale *#AAPS* su [Discord](https://discord.gg/4fQUWHZ4Mw), o in uno degli altri [canali della community](../GettingHelp/WhereCanIGetHelp.md).
+3. **Segnala un bug** cercando tra le [segnalazioni esistenti](https://github.com/nightscout/AndroidAPS/issues); se la tua non c'è, apri una [nuova segnalazione](https://github.com/nightscout/AndroidAPS/issues) e allega i tuoi [file di log](../GettingHelp/AccessingLogFiles.md).
 
 Quando chiedi aiuto, indica marca e modello del telefono, versione di Android, versione di **AAPS** e una descrizione semplice del problema (cosa è cambiato, quando ha funzionato l'ultima volta).
