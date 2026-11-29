@@ -1,50 +1,50 @@
-# Building AAPS
+# AAPS:n rakentaminen
 
-## Build yourself instead of download
+## Rakenna itse lataamisen sijaan
 
-**The AAPS app (an apk file) is not available for download, due to regulations around medical devices. It is legal to build the app for your own use, but you must not give a copy to others!**
+**AAPS-sovellusta (apk-tiedostoa) ei voi ladata valmiina lääkinnällisiä laitteita koskevien säädösten vuoksi. Sovelluksen rakentaminen omaan käyttöön on laillista, mutta et saa antaa kopiota muille!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+Lisätietoja on [UKK-sivulla](../UsefulLinks/FAQ.md).
 
 ---
 
-Three methods are available to build the AAPS app:
+AAPS-sovelluksen voi rakentaa (build) kolmella tavalla:
 
-### Build with a browser (recommended)
+### Rakenna selaimella (suositeltu)
 
-You can build the app in a web browser using GitHub Actions. From an Android phone, the [AAPS Builder](#aaps-builder) setup page walks you through it, and you start each build yourself. From a computer or an iPhone, you can also build with a fork and save the app in your Google Drive.
+Voit rakentaa sovelluksen verkkoselaimessa GitHub Actionsin avulla. Android-puhelimella [AAPS Builder](#aaps-builder) -asetussivu opastaa sinut vaihe vaiheelta, ja käynnistät jokaisen build-ajon itse. Tietokoneella tai iPhonella voit myös rakentaa sovelluksen forkin avulla ja tallentaa sen Google Driveen.
 
-**[Follow these instructions.](./BrowserBuild.md)**
-
-----
-
-### Build with Android Studio
-
-You can build the app with your computer using Android Studio. This used to be the only build option, nowadays Android Studio is mostly used by developers who consider making code changes.
-
-**[Follow these instructions.](./ComputerBuild.md)**
+**[Noudata näitä ohjeita.](./BrowserBuild.md)**
 
 ----
 
-### Build using the command-line
+### Rakenna Android Studiolla
 
-This option is intended for those who prefer to build AAPS in local command-line, without installing Android Studio.
+Voit rakentaa sovelluksen tietokoneellasi Android Studiolla. Tämä oli aiemmin ainoa rakennustapa, nykyään Android Studiota käyttävät lähinnä kehittäjät, jotka aikovat muuttaa koodia.
 
-**[Follow these instructions.](./CLIBuild.md)**
+**[Noudata näitä ohjeita.](./ComputerBuild.md)**
+
+----
+
+### Rakenna komentorivillä
+
+Tämä vaihtoehto on tarkoitettu niille, jotka haluavat rakentaa AAPS:n paikallisesti komentorivillä asentamatta Android Studiota.
+
+**[Noudata näitä ohjeita.](./CLIBuild.md)**
 
 ----
 
 (building-aaps-troubleshooting)=
-## If the build fails
+## Jos build-ajo epäonnistuu
 
-Each build method has its own troubleshooting section:
+Jokaisella rakennustavalla on oma vianmääritysosionsa:
 
-* **AAPS Builder**: [AAPS Builder troubleshooting](#aaps-builder-troubleshooting)
-* **Browser build** from a computer or an iPhone: [Browser build troubleshooting](#aaps-ci-troubleshooting)
-* **Android Studio**: [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
+* **AAPS Builder**: [AAPS Builderin vianmääritys](#aaps-builder-troubleshooting)
+* **Selainrakennus** tietokoneelta tai iPhonelta: [Selainrakennuksen vianmääritys](#aaps-ci-troubleshooting)
+* **Android Studio**: [Android Studion vianmääritys](../GettingHelp/TroubleshootingAndroidStudio.md)
 
-Lost your keystore or its password? See [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+Kadotitko keystoren tai sen salasanan? Katso [AAPS:n uudelleenasennus (uusi keystore)](#reinstall-aaps).
 
-If the app is built but does not install on your phone, see [Transferring and installing AAPS](TransferringAndInstallingAaps.md).
+Jos sovellus on rakennettu, mutta se ei asennu puhelimeesi, katso [AAPS:n siirtäminen ja asentaminen](TransferringAndInstallingAaps.md).
 
-If your problem is not listed, see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md).
+Jos ongelmaasi ei ole lueteltu, katso [Mistä saan apua](../GettingHelp/WhereCanIGetHelp.md).
