@@ -4,7 +4,7 @@
 
 Kad ir kokią NGJ sistemą naudojate, jei kalibruojate pagal kraujo mėginį, laikykitės kelių labai aiškių taisyklių, nesvarbu, ar naudojate „pasidaryk pats“ (DIY) NGJ programinę įrangą, ar oficialias programėles.
 
--   Make sure hands and kit are clean.
+-   Įsitikinkite, kad rankos ir įranga yra švarios.
 -   Kalibruokite, kai ekrane matote kelis taškus iš eilės su horizontalia rodykle (paprastai užtenka 15–30 minučių)
 -   Nekalibruokite, kai gliukozės kiekis kyla arba krenta.
 -   Kalibruokite „pakankamai“ – oficialios programėlės paprašys patikrinti vieną ar du kartus per dieną. „Pasidaryk pats“ sistemos to gali neprašyti, todėl būkite atsargūs, jei toliau naudojate jas be kalibravimo.
@@ -22,7 +22,7 @@ Kad ir kokią NGJ sistemą naudojate, jei kalibruojate pagal kraujo mėginį, la
 
 ### Ryšio problemos
 
-Bluetooth ryšį gali trikdyti kiti netoliese esantys Bluetooth įrenginiai, pavyzdžiui, gliukozės matuokliai, ausinės, planšetiniai kompiuteriai arba virtuvės prietaisai, tokie kaip mikrobangų krosnelės ar keraminės kaitlentės. Tokiu atveju xDrip nerodo jokių KG reikšmių. When Bluetooth connection is re-established the data is backfilled.
+Bluetooth ryšį gali trikdyti kiti netoliese esantys Bluetooth įrenginiai, pavyzdžiui, gliukozės matuokliai, ausinės, planšetiniai kompiuteriai arba virtuvės prietaisai, tokie kaip mikrobangų krosnelės ar keraminės kaitlentės. Tokiu atveju xDrip nerodo jokių KG reikšmių. Atkūrus Bluetooth ryšį, trūkstami duomenys įkeliami atgaline data.
 
 ### Jutiklio klaidos
 
