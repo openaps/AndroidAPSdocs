@@ -10,8 +10,8 @@
 ## AAPS에서 사용할 수 있는 펌프 기능
 
 * 추가 통신 장치 없이 휴대폰의 자체 블루투스로 **AAPS**와 통신하는 튜브 없는 패치 펌프입니다.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS**는 Equil을 200 U 레저버가 있는 패치 펌프로 취급합니다: 메인 화면에는 패치 펌프의 상태 등이 표시됩니다. 레저버 채우기, 프라임, 배터리 교체는 펌프 마법사에서 하므로 **펌프 배터리 교체**는 제공되지 않습니다.
+* **프라임/채우기**는 **관리** 시트, QuickLaunch, 메인 화면의 펼친 상태 패널에서 제공됩니다. 펌프가 **베이스 플레이트에서 분리된** 동안에만 사용하여 인슐린이 공기 중으로 나가게 하십시오: 모든 프라임과 마찬가지로 이 인슐린은 IOB에 포함되지 않으므로, 펌프가 부착된 상태에서 프라임하면 루프가 모르는 인슐린이 주입됩니다.
 * 펌프가 일시 중지되거나 멈춘 동안 **AAPS**는 0 U/h 임시 기저를 기록합니다. 그래서 기저 인슐린이 IOB에 포함되지 않습니다.
 * 서머타임(DST)과 시간대 변경은 수동으로 처리해야 합니다.
 
@@ -43,7 +43,7 @@
 ![Equil 드라이버 설정](../images/v4/Pumps/equil_settings.png)
 
 * **배터리 부족 알람**: 펌프 배터리가 부족하면 경고합니다.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **레저버 부족 알람**: 레저버의 인슐린이 부족하면 경고합니다.
 * **알림음**: 펌프가 알리는 방식입니다: **무음**, **진동만**, **소리만** 또는 **진동과 소리**.
 * **볼러스 속도**: 볼러스를 주입하는 속도입니다: **1.5 U/min (표준)**, **3 U/min**, **6 U/min** 또는 **12 U/min**. 볼러스가 빠를수록 막힘 알람이 더 자주 날 수 있습니다.
 
