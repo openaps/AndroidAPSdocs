@@ -26,7 +26,7 @@ tocdepth: 1
 - [Terminų žodynas](../UsefulLinks/Glossary.md): pridėti įrašai **AID**, **FCL**, **HCL** ir **OS-AID**, su nuorodomis iš **APS** ir **Uždaras ciklas** @psonnera
 - Naujas puslapis [Android kūrėjų tapatybės patikrinimas](#android-developer-verification): kaip būsimas Google patikrinimo reikalavimas paveiks pačių sukurtų programėlių diegimą, ir nemokami diegimo būdai (ADB, išplėstinė eiga, ribotos platinimo paskyra) @psonnera
 
-## June 2026
+## 2026 m. birželis
 
 - [Kūrimas naršyklėje](#browser-build): pertvarkyta į kelių puslapių eigą, kur pirmiausia priimamas sprendimas (Fork → raktų saugyklos 1 / 2 variantas su atskiru puslapiu kiekvienam įrenginiui → Google Drive → Kūrimas → Trikčių šalinimas); pašalinti įdėtiniai skirtukai, o File Manager Plus įdiegimas tapo aiškiai matomu žingsniu @psonnera
 - [Įvadas](../Getting-Started/Introduction.md): terminas *DIY* pakeistas į *OS-AID* (atvirojo kodo automatinis insulino tiekimas), pridėti Trio ir Stelo, atnaujinta pompų / NGJ suderinamumo lentelė @tmhastings
@@ -97,175 +97,175 @@ AAPS 3.1 dokumentacija pasiekiama [čia](https://androidaps.readthedocs.io/en/3.
 ***
 
 ```{dropdown} Older updates (2019 to 2022)
-**February 2022**
+**2022 m. vasaris**
 
-- [BG quality warning sign](#aaps-screens-bg-warning-sign) @tanja
-- [Medtronic pump update](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
-- [Necessary checks after update to AAPS 3.0](Update3_0.md) @tanja
+- [KG kokybės įspėjimo ženklas](#aaps-screens-bg-warning-sign) @tanja
+- [Medtronic pompos atnaujinimas](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
+- [Būtini patikrinimai atnaujinus į AAPS 3.0](Update3_0.md) @tanja
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) @Freloner @robertrub @vanelsberg
-- Update docs for AAPS 3.0 (partly) @xJoe
-- [Wear OS for AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
+- AAPS 3.0 dokumentacijos atnaujinimas (iš dalies) @xJoe
+- [Wear OS AAPS 3.0 versijai](../WearOS/WearOsSmartwatch.md) @peterleimbach
 
-**January 2022**
+**2022 m. sausis**
 
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md) - update @tanja
+- [Android Studio trikčių šalinimas](../GettingHelp/TroubleshootingAndroidStudio.md) – atnaujinta @tanja
 
-**December 2021**
+**2021 m. gruodis**
 
-- [Building the APK](../SettingUpAaps/BuildingAaps.md) - update Android Studio Arctic Fox | 2020.3.1 @tanja
-- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) information added @MilosKozak
+- [APK kūrimas](../SettingUpAaps/BuildingAaps.md) – atnaujinta pagal Android Studio Arctic Fox | 2020.3.1 @tanja
+- Pridėta informacija apie [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) @MilosKozak
 
-**November 2021**
+**2021 m. lapkritis**
 
-- Best practices for calibrating a Libre 2 sensor
-- [ISF](../UsefulLinks/FAQ.md) reformulation of impact
-- Update [troubleshooting Android studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- Removed patched [Dexcom](../CompatibleCgms/DexcomG6.md) app as it is obsolete
+- Geriausia praktika kalibruojant Libre 2 jutiklį
+- [JIF](../UsefulLinks/FAQ.md) – perrašytas poveikio aprašymas
+- Atnaujintas [Android Studio trikčių šalinimas](../GettingHelp/TroubleshootingAndroidStudio.md)
+- Pašalinta modifikuota [Dexcom](../CompatibleCgms/DexcomG6.md) programėlė, nes ji pasenusi
 
-**October 2021**
+**2021 m. spalis**
 
-- [Release notes](ReleaseNotes.md) AAPS 3.0 beta
+- [Versijų informacija](ReleaseNotes.md) AAPS 3.0 beta
 
-**September 2021**
+**2021 m. rugsėjis**
 
-- Recommended computer specification to [build AAPS app](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
+- Rekomenduojamos kompiuterio savybės, norint [sukurti AAPS programėlę](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
 
-**June 2021**
+**2021 m. birželis**
 
-- [Watchface sideload](../WearOS/WearOsSmartwatch.md)
+- [Laikrodžio ciferblato įdiegimas rankiniu būdu](../WearOS/WearOsSmartwatch.md)
 
-**April 2021**
+**2021 m. balandis**
 
-- List of [communication devices](#CompatiblePumps-additional-communication-device) for Omnipod and Medtronic pumps
-- AAPS predictions in [Nightscout](#Nightscout-manual-nightscout-setup)
+- [Ryšio įrenginių](#CompatiblePumps-additional-communication-device) sąrašas Omnipod ir Medtronic pompoms
+- AAPS prognozės [Nightscout](#Nightscout-manual-nightscout-setup)
 
-**March 2021**
+**2021 m. kovas**
 
-- Dev communication moved from gitter to [discord](https://discord.gg/4fQUWHZ4Mw)
+- Kūrėjų bendravimas perkeltas iš gitter į [discord](https://discord.gg/4fQUWHZ4Mw)
 
-**February 2021**
+**2021 m. vasaris**
 
-- New navigation bar and [language switch](../NavigateDoc/ChangeLanguageVersion.md)
+- Nauja navigacijos juosta ir [kalbos keitimas](../NavigateDoc/ChangeLanguageVersion.md)
 
-**January 2021**
+**2021 m. sausis**
 
-- [Action tab](#screens-action-tab) - more details on page 'AAPS screens'
-- Dexcom G6 with [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
-- Libre smart reader [battery level](#screens-sensor-level-battery)
-- [Objectives](#objectives-objective3) - new questions
-- Other [new AAPS 2.8.0 functions](#Releasenotes-version-2-8-0)
+- [Skirtukas Veiksmai](#screens-action-tab) – daugiau informacijos puslapyje „AAPS ekranai“
+- Dexcom G6 su [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
+- Libre išmaniojo skaitytuvo [baterijos lygis](#screens-sensor-level-battery)
+- [Mokymo etapai](#objectives-objective3) – nauji klausimai
+- Kitos [naujos AAPS 2.8.0 funkcijos](#Releasenotes-version-2-8-0)
 
-**December 2020**
+**2020 m. gruodis**
 
-- [Libre 2](../CompatibleCgms/Libre2.md) - patched app does not work with US sensors
-- [OpenAPS hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits)
-- Sony Smartwatch 3 Manual Installation of Google Play Service
+- [Libre 2](../CompatibleCgms/Libre2.md) – modifikuota programėlė neveikia su JAV jutikliais
+- [OpenAPS griežtai nustatytos ribos](#Open-APS-features-overview-of-hard-coded-limits)
+- Sony Smartwatch 3: Google Play paslaugų diegimas rankiniu būdu
 
-**October 2020**
+**2020 m. spalis**
 
-- Accu-Chek Combo - update [time adjustment daylight savings time](#time-adjustment-daylight-savings-time-dst)
-- Accu-Chek Insight - Option to [upload absolute values](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- Logs - more details about [folder location](../GettingHelp/AccessingLogFiles.md)
-- Omnipod Eros - status update
-- [SMS commands - time sync](../RemoteFeatures/SMSCommands.md)
+- Accu-Chek Combo – atnaujinta [laiko keitimas pereinant prie vasaros laiko](#time-adjustment-daylight-savings-time-dst)
+- Accu-Chek Insight – galimybė [siųsti absoliučias reikšmes](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- Žurnalai – daugiau informacijos apie [aplanko vietą](../GettingHelp/AccessingLogFiles.md)
+- Omnipod Eros – būsenos atnaujinimas
+- [SMS komandos – laiko sinchronizavimas](../RemoteFeatures/SMSCommands.md)
 
-**September 2020**
+**2020 m. rugsėjis**
 
-- Major update for new AAPS version 2.7
-- For details see the [release notes](#Releasenotes-version-2-7-0)
+- Didelis atnaujinimas naujai AAPS 2.7 versijai
+- Daugiau informacijos rasite [versijos informacijoje](#Releasenotes-version-2-7-0)
 
-**June 2020**
+**2020 m. birželis**
 
-- Libre 2 - more details patched Libre Link app & use of Bluetooth transmitters
-- [Time zone traveling](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) with Libre 2
+- Libre 2 – daugiau informacijos apie modifikuotą Libre Link programėlę ir Bluetooth siųstuvų naudojimą
+- [Kelionės per laiko juostas](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) su Libre 2
 
-**May 2020**
+**2020 m. gegužė**
 
-- [Extended bolus only for Dana + Insight pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Insight deactivate vibration](#Accu-Chek-Insight-Pump-vibration) (firmware 3.x only)
-- [Minimal request rate](#Preferences-minimal-request-change) to reduce number of notifications in open loop mode
-- Patched Libre Link app - check if correctly patched
-- [Prediction lines](#aaps-screens-prediction-lines) - more details
+- [Ištęstas bolusas tik Dana ir Insight pompoms](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Insight vibracijos išjungimas](#Accu-Chek-Insight-Pump-vibration) (tik su 3.x programine įranga)
+- [Mažiausias užklausos pokytis](#Preferences-minimal-request-change), kad atviro ciklo režime būtų mažiau pranešimų
+- Modifikuota Libre Link programėlė – patikrinkite, ar ji modifikuota teisingai
+- [Prognozių linijos](#aaps-screens-prediction-lines) – daugiau informacijos
 
-**April 2020**
+**2020 m. balandis**
 
-- Backdate insulin (i.e. given by syringe)
-- Android 6 support will be discontinued in next master version
+- Insulino įrašymas atgaline data (pvz., suleisto švirkštu)
+- Kitoje master versijoje Android 6 nebebus palaikomas
 
-**March 2020**
+**2020 m. kovas**
 
-- [Build apk with Android Studio 3.6.1](../SettingUpAaps/BuildingAaps.md)
-- [DanaRS with firmware v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **cannot currently be used with AAPS!**
-- [Extended bolus and switch to open loop](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Update apk with Android Studio 3.6.1](../Maintenance/UpdateToNewVersion.md)
+- [APK kūrimas su Android Studio 3.6.1](../SettingUpAaps/BuildingAaps.md)
+- [DanaRS su v3 programine įranga](../CompatiblePumps/DanaRS-Insulin-Pump.md) **šiuo metu negali būti naudojama su AAPS!**
+- [Ištęstas bolusas ir perjungimas į atvirą ciklą](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [APK atnaujinimas su Android Studio 3.6.1](../Maintenance/UpdateToNewVersion.md)
 
-**February 2020**
+**2020 m. vasaris**
 
-- Automation caveats
-- [Autosens](#Open-APS-features-autosens) - short explanation
-- Careportal alternatives
-- [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) feature - closed loop will be disabled
-- New [Local Profile plugin](../SettingUpAaps/ConfigBuilder.md)
-- Sample Setup - update Dexcom G6
-- [Version 2.6.0](#Releasenotes-version-2-6-0) - major new features
-- [Wear complications](../WearOS/WearOsSmartwatch.md)
+- Automatizacijos įspėjimai
+- [Autosens](#Open-APS-features-autosens) – trumpas paaiškinimas
+- Careportal alternatyvos
+- Funkcija [Ištęstas bolusas](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) – uždaras ciklas bus išjungtas
+- Naujas [vietinio profilio įskiepis](../SettingUpAaps/ConfigBuilder.md)
+- Pavyzdinė sąranka – atnaujinta Dexcom G6
+- [2.6.0 versija](#Releasenotes-version-2-6-0) – svarbios naujos funkcijos
+- [Wear komplikacijos](../WearOS/WearOsSmartwatch.md)
 
-**January 2020**
+**2020 m. sausis**
 
-- [Manual carb correction](#screens-bolus-carbs) for faulty carb entries
-- [Image size](../SupportingAaps/HowToEditTheDocs.md) when editing docs
+- [Angliavandenių korekcija rankiniu būdu](#screens-bolus-carbs) klaidingiems angliavandenių įrašams
+- [Paveikslėlių dydis](../SupportingAaps/HowToEditTheDocs.md) redaguojant dokumentaciją
 
-**December 2019**
+**2019 m. gruodis**
 
-- [Android Auto](../RemoteFeatures/AndroidAuto.md) - setup with screenshots
-- [Accu-Chek Insight & Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - workaround for usage
-- [Glimp](#Config-Builder-bg-source) - version 4.15.57 and newer supported
-- [Watchfaces](../WearOS/WearOsSmartwatch.md) - major update, way more details
-- [Watchface complications](#Watchfaces-complications) - use your favorite watchface with AAPS data
+- [Android Auto](../RemoteFeatures/AndroidAuto.md) – nustatymas su ekrano vaizdais
+- [Accu-Chek Insight ir Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) – kaip apeiti problemą
+- [Glimp](#Config-Builder-bg-source) – palaikoma 4.15.57 ir naujesnė versija
+- [Laikrodžio ciferblatai](../WearOS/WearOsSmartwatch.md) – didelis atnaujinimas, daug daugiau informacijos
+- [Laikrodžio ciferblato komplikacijos](#Watchfaces-complications) – naudokite mėgstamą ciferblatą su AAPS duomenimis
 
-**November 2019**
+**2019 m. lapkritis**
 
-- [Automation - deactivate when disabling loop](../DailyLifeWithAaps/Automations.md)
-- [Dexcom G6 replace transmitter update](#xdrip-replace-transmitter)
-- [Extended bolus - why they do not work in a loop context](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [FAQ - sports](#FAQ-sports)
-- [Homescreen - lines on graph](#aaps-screens-main-graph)
-- [Insight - Disable absolute values in NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [Medtronic pump - possible double entries](../CompatiblePumps/MedtronicPump.md)
-- [New Freestyle Libre 2 tutorial](../CompatibleCgms/Libre2.md)
-- [Profile switch with percentage - example](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
-- [SMS commands update](../RemoteFeatures/SMSCommands.md)
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- [Troubleshooting - link collection](../GettingHelp/GeneralTroubleshooting.md)
-- Update - quick walk-through for experienced users
-- Docs - update [edit](#edit-the-docs-code-syntax) and [translation](#translations-translation-of-the-documentation).
+- [Automatizacija – išjungimas, kai išjungiamas ciklas](../DailyLifeWithAaps/Automations.md)
+- [Dexcom G6 siųstuvo keitimo atnaujinimas](#xdrip-replace-transmitter)
+- [Ištęstas bolusas – kodėl jis neveikia cikle](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [DUK – sportas](#FAQ-sports)
+- [Pagrindinis ekranas – linijos grafike](#aaps-screens-main-graph)
+- [Insight – absoliučių reikšmių išjungimas NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [Medtronic pompa – galimi pasikartojantys įrašai](../CompatiblePumps/MedtronicPump.md)
+- [Nauja Freestyle Libre 2 instrukcija](../CompatibleCgms/Libre2.md)
+- [Profilio keitimas su procentais – pavyzdys](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
+- [SMS komandų atnaujinimas](../RemoteFeatures/SMSCommands.md)
+- [Android Studio trikčių šalinimas](../GettingHelp/TroubleshootingAndroidStudio.md)
+- [Trikčių šalinimas – nuorodų rinkinys](../GettingHelp/GeneralTroubleshooting.md)
+- Atnaujinimas – trumpas aprašymas patyrusiems naudotojams
+- Dokumentacija – atnaujinta [redagavimas](#edit-the-docs-code-syntax) ir [vertimas](#translations-translation-of-the-documentation).
 
-**October 2019**
+**2019 m. spalis**
 
-- [AAPS version 2.5](#Releasenotes-version-2-5-0) updates (especially on [update page](../Maintenance/UpdateToNewVersion.md))
-- [Accu-Chek Insight - log options](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [COB calculation on separate page](../DailyLifeWithAaps/CobCalculation.md)
-- [COB - wrong COB value detection](#CobCalculation-detection-of-wrong-cob-values)
-- [Dexcom G6 specific troubleshooting](#DexcomG6-troubleshooting-g6)
-- [Objectives update version 2.5](../SettingUpAaps/CompletingTheObjectives.md)
-- [Preferences update](../SettingUpAaps/Preferences.md)
-- [SGLT-2 inhibitors - do not use when looping](#PreparingForAaps-no-sglt-2-inhibitors)
-- [SMS Commands Troubleshooting](#SMSCommands-troubleshooting)
-- [xDrip - update G6 transmitter replacement](#xdrip-replace-transmitter)
+- [AAPS 2.5 versijos](#Releasenotes-version-2-5-0) atnaujinimai (ypač [atnaujinimo puslapyje](../Maintenance/UpdateToNewVersion.md))
+- [Accu-Chek Insight – žurnalo parinktys](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [AAO apskaičiavimas atskirame puslapyje](../DailyLifeWithAaps/CobCalculation.md)
+- [AAO – klaidingos AAO reikšmės aptikimas](#CobCalculation-detection-of-wrong-cob-values)
+- [Dexcom G6 trikčių šalinimas](#DexcomG6-troubleshooting-g6)
+- [Mokymo etapų atnaujinimas 2.5 versijai](../SettingUpAaps/CompletingTheObjectives.md)
+- [Nustatymų atnaujinimas](../SettingUpAaps/Preferences.md)
+- [SGLT-2 inhibitoriai – nenaudokite, kai naudojate ciklą](#PreparingForAaps-no-sglt-2-inhibitors)
+- [SMS komandų trikčių šalinimas](#SMSCommands-troubleshooting)
+- [xDrip – atnaujintas G6 siųstuvo keitimas](#xdrip-replace-transmitter)
 
-**September 2019**
+**2019 m. rugsėjis**
 
-- [Automate](../DailyLifeWithAaps/Automations.md)
-- [Bolus calculator](#AapsScreens-wrong-cob-detection) - slow carb absorption
-- [Nightscout security](#Nightscout-security-considerations)
-- [Profile timeshift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (more details)
-- [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md)
-- [What is a closed loop system?](#Introduction-what-does-hybrid-closed-loop-mean)
+- [Automatizacija](../DailyLifeWithAaps/Automations.md)
+- [Boluso skaičiuoklė](#AapsScreens-wrong-cob-detection) – lėtas angliavandenių įsisavinimas
+- [Nightscout sauga](#Nightscout-security-considerations)
+- [Profilio laiko poslinkis](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (daugiau informacijos)
+- [Nuotolinis stebėjimas](../RemoteFeatures/RemoteMonitoring.md)
+- [Kas yra uždaro ciklo sistema?](#Introduction-what-does-hybrid-closed-loop-mean)
 
-**August 2019**
+**2019 m. rugpjūtis**
 
-- Dexcom G6 patched app region
-- [Dexcom G6 new transmitter](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
-- What do I need? - new structure & additional information
-- New structure
+- Dexcom G6 modifikuotos programėlės regionas
+- [Naujas Dexcom G6 siųstuvas](#xdrip-connect-g6-transmitter-for-the-first-time) („firefly“ / 8G...)
+- Ko man reikia? - nauja struktūra ir papildoma informacija
+- Nauja struktūra
 ```
