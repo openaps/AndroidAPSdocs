@@ -82,9 +82,9 @@
 
   ![הגדרות Android¦Apps](../images/troubleshooting/pixel/01_androidsettings.png)
 
-* בחרו "See all apps"
+* בחרו "הצגת כל האפליקציות"
 
-  ![See all apps (הצגת כל האפליקציות)](../images/troubleshooting/pixel/02_apps.png)
+  ![הצגת כל האפליקציות](../images/troubleshooting/pixel/02_apps.png)
 
 * בתפריט שבחלק העליון של המסך, בחרו "Show system" (הצגת אפליקציות מערכת).
 
@@ -94,7 +94,7 @@
 
   ![אפליקציית Bluetooth](../images/troubleshooting/pixel/03_bluetooth.png)
 
-* לחצו על "App battery usage" (שימוש בסוללה של האפליקציה) ובחרו "Unrestricted" (ללא הגבלה). בגרסאות Android ישנות יותר האפשרות נקראת "Not optimized".
+* לחצו על "שימוש בסוללה של האפליקציה" ובחרו "ללא הגבלה". בגרסאות Android ישנות יותר האפשרות נקראת "ללא אופטימיזציה".
 
   ![אופטימיזציית סוללה של BT](../images/troubleshooting/pixel/04_btunrestricted.png)
 
@@ -117,9 +117,9 @@
 
   ![Battery](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
-* הגדירו אותה ל-"Unrestricted" (ללא הגבלה). בגרסאות Android ישנות יותר האפשרות נקראת "Not optimized".
+* הגדירו אותה ל-"ללא הגבלה". בגרסאות Android ישנות יותר האפשרות נקראת "ללא אופטימיזציה".
 
-  ![Unrestricted (ללא הגבלה)](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
+  ![ללא הגבלה](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
 
 #### טלפוני Huawei
 
