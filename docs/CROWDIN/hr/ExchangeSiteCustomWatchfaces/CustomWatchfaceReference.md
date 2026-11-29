@@ -1238,7 +1238,7 @@ Dodana su i tri nova prikaza (`"patient_name"`, `"patient_name_Ext1"` i `"patien
 | `"gridColor"`            | `"#FFFFFF"` (zadano bijela): boja linija i teksta skale na grafu                                                                                                                                                              |
 | `"pointSize"`            | 2 (zadano): veličina točaka na grafu (1 za male točke, 2 za velike točke)                                                                                                                                                     |
 | `"enableSecond"`         | false (zadano): određuje hoće li Watchface prikazivati sekunde u prikazima `time`, `second` ili `second_hand`. važno je da vidljivost prikaza odgovara ovoj općoj postavci, koja omogućuje osvježavanje vremena svake sekunde |
-| `"dayNameFormat"`        | "E" (default): from "E" to "EEEE" specify dayname format (number, short name, full name)                                                                                                                                      |
+| `"dayNameFormat"`        | "E" (zadano): od "E" do "EEEE" određuje format naziva dana (broj, kratki naziv, puni naziv)                                                                                                                                   |
 | `"monthFormat"`          | "MMM" (zadano): od "M" do "MMMM" određuje format mjeseca (broj, kratko ime, puno ime)                                                                                                                                         |
 
 (cwf-reference-list-of-hardcoded-resource-files)=
