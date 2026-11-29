@@ -1,43 +1,43 @@
-# Custom Watchface Reference Document
+# Documento di riferimento di Custom Watchface
 
-This page is for designers of new Watchfaces. It will list all the keywords and features available when you want to create or animate a new watchface.
+Questa pagina è per chi progetta nuovi quadranti. Elenca tutte le parole chiave e le funzioni disponibili quando vuoi creare o animare un nuovo quadrante.
 
-- New features and keys available in Custom Watchface V2 (Wear apk 3.3.0 or above) are available [here](#cwf-reference-new-v2-features)
+- Le novità e le chiavi disponibili in Custom Watchface V2 (apk Wear 3.3.0 o superiore) si trovano [qui](#cwf-reference-new-v2-features)
 
-## Custom Watchface Format
+## Formato Custom Watchface
 
-Custom Watchface is an open format designed for AAPS and associated to the new "AAPS (Custom)" watchface available on Watch.
+Custom Watchface è un formato aperto, pensato per AAPS e associato al nuovo quadrante "AAPS (Custom)" disponibile sull'orologio.
 
-The Watchface file is a simple zip file, but to be recognized as a Watchface file, the zip file must contain the following files:
+Il file del quadrante è un semplice file zip, ma per essere riconosciuto come file di quadrante deve contenere i file seguenti:
 
-- One image file named CustomWatchface (can be bitmap files `CustomWatchface.jpg`, `CustomWatchface.png` or a vector `CustomWatchface.svg`). This file is the little icon used to select the watchface when you click on "Load Watchface" button, and also the image visible within AAPS Wear plugin.
-- Un file chiamato `CustomWatchface.json` (vedi [Struttura JSON](#cwf-reference-json-structure) più sotto). This second file is the core file that will include all information required to design the watchface. This json file must be valid (it's probably the most tricky point when you edit manually this file within a text editor, because a missing or additional comma is enough to break the json format). This JSON file must also include a `"metadata"` block with a `"name"` key with not empty value. This will be the name of your custom watchface (see [Metadata settings](#cwf-reference-metadata-settings) below)
-- the size of this zip should be as small as possible (less than about 500kb). Se questo file è troppo grande, viene semplicemente bloccato e non viene trasmesso all'orologio.
+- Un file immagine chiamato CustomWatchface (può essere un file bitmap `CustomWatchface.jpg`, `CustomWatchface.png` oppure un'immagine vettoriale `CustomWatchface.svg`). Questo file è la piccola icona usata per scegliere il quadrante quando premi il pulsante "Carica watchface", ed è anche l'immagine visibile nel plugin AAPS Wear.
+- Un file chiamato `CustomWatchface.json` (vedi [Struttura JSON](#cwf-reference-json-structure) più sotto). Questo secondo file è il file principale: contiene tutte le informazioni necessarie per disegnare il quadrante. Questo file json deve essere valido (probabilmente è il punto più delicato quando lo modifichi a mano con un editor di testo, perché basta una virgola mancante o in più per rompere il formato json). Questo file JSON deve contenere anche un blocco `"metadata"` con una chiave `"name"` con valore non vuoto. Sarà il nome del tuo quadrante personalizzato (vedi [Impostazioni Metadata](#cwf-reference-metadata-settings) più sotto)
+- la dimensione di questo zip deve essere la più piccola possibile (meno di circa 500kb). Se questo file è troppo grande, viene semplicemente bloccato e non viene trasmesso all'orologio.
 
 Il file zip può contenere anche alcuni file di risorse aggiuntivi:
 
-- Hardcoded file names for images that will be used used in standard views included in the watchface (like `Background`, `CoverChart`... see [List of hardcoded resource files](#cwf-reference-list-of-hardcoded-resource-files) below). Tutti questi file possono essere in formato `jpg`, `png` o `svg`. but for most of them, you will have to use `png` or `svg` that manage transparency (jpg are smaller in size compared to png, but with no transparency). Note that the best quality associated to the smallest size will generally be with svg files (vector format).
-- File di risorse aggiuntivi con nomi liberi. These additional files can be either image files, or font files (`ttf` and `otf` format are accepted for fonts). Note that for these additional files, the `filename` (without extension) will be used as the keyValue, within JSON file, to specify where or when these files should be used.
-  - image files are often used as background of text views or for dynamic animation (like battery level from 0% to 100%)
-  - font files allow you to use dedicated fonts within your watchface
+- Nomi di file predefiniti (hardcoded) per le immagini usate nelle viste standard del quadrante (come `Background`, `CoverChart`... vedi [Elenco dei file di risorse predefiniti](#cwf-reference-list-of-hardcoded-resource-files) più sotto). Tutti questi file possono essere in formato `jpg`, `png` o `svg`. Per la maggior parte di essi però devi usare `png` o `svg`, che gestiscono la trasparenza (i jpg sono più piccoli dei png, ma non hanno trasparenza). Nota che la migliore qualità con la dimensione più piccola si ottiene in genere con i file svg (formato vettoriale).
+- File di risorse aggiuntivi con nomi liberi. Questi file aggiuntivi possono essere file immagine oppure file di font (per i font sono accettati i formati `ttf` e `otf`). Nota che per questi file aggiuntivi il `filename` (senza estensione) viene usato come keyValue, nel file JSON, per indicare dove o quando usare questi file.
+  - i file immagine sono spesso usati come sfondo delle viste di testo o per animazioni dinamiche (come il livello della batteria da 0% a 100%)
+  - i file di font ti permettono di usare font dedicati nel tuo quadrante
 
 (cwf-reference-json-structure)=
 
 ## Struttura JSON
 
-JSON files can be edited in Notepad (or notepad++) text editor (prefer notepad++ that recognize JSON and use color formatting)
+I file JSON si possono modificare con l'editor di testo Blocco note (o Notepad++; meglio Notepad++, che riconosce JSON e usa i colori nel testo)
 
-- it contains string keys `"string_key":` and key values that can be strings like `"key value"`, integer, boolean like `true`or `false` or block of data.
+- contiene chiavi di testo `"string_key":` e valori delle chiavi, che possono essere stringhe come `"key value"`, numeri interi, valori booleani come `true` o `false`, oppure blocchi di dati.
 - ogni valore è separato da una virgola `,`
-- A block of data starts by `{`  and ends by `}`
-- the json file is a whole block so it starts by  `{`  and ends by `}`, and inside this file all embedded blocks are associated to a `"key"` that should be unique within the block
-- To improve readability of json file, it's generally indented (each new key is on a new line, each new block is shifted on the right by 4 spaces characters)
+- Un blocco di dati inizia con `{`  e finisce con `}`
+- il file json è un unico grande blocco, quindi inizia con `{`  e finisce con `}`, e al suo interno tutti i blocchi annidati sono associati a una `"key"` che deve essere unica nel blocco
+- Per migliorare la leggibilità del file json, di solito si usa l'indentazione (ogni nuova chiave è su una nuova riga, ogni nuovo blocco è spostato a destra di 4 spazi)
 
 (cwf-reference-metadata-settings)=
 
 ### Impostazioni Metadata
 
-This block is the first block included into the json file and is mandatory. It contains all the information associated to this watchface, like the name, the author, the date of creation or update, the author version or the plugin version.
+Questo blocco è il primo blocco del file json ed è obbligatorio. Contiene tutte le informazioni associate a questo quadrante, come il nome, l'autore, la data di creazione o di aggiornamento, la versione dell'autore o la versione del plugin.
 
 Qui sotto trovi un esempio di blocco metadata:
 
@@ -52,15 +52,15 @@ Qui sotto trovi un esempio di blocco metadata:
 },
 ```
 
-Note that `/` used for the date is a special character, so to be recognize correctly within json file, you have to put before an "escape" character `\`
+Nota che `/`, usato per la data, è un carattere speciale: per essere riconosciuto correttamente nel file json devi mettere prima un carattere di "escape" `\`
 
-You can see in some json file an additional key `"filename"`, this key will be automatically created or updated when the custom watchface will be loaded within AAPS (it will be used to show to the user the zip filename within exports folder), so you can remove this key within metadata block.
+In alcuni file json puoi vedere una chiave in più, `"filename"`. Questa chiave viene creata o aggiornata automaticamente quando il quadrante personalizzato viene caricato in AAPS (serve a mostrare all'utente il nome del file zip nella cartella exports), quindi puoi rimuoverla dal blocco metadata.
 
 (cwf-reference-general-parameter-settings)=
 
 ### Impostazioni dei parametri generali
 
-After the first block with metadata, you will set some general parameters (see [List of general parameters](#cwf-reference-list-of-general-parameters) below), this allow you to set Graph colors (Carbs, Bolus, BG values...), and also default colors for value in range, hyper or hypo (default colors of BG value and arrows)
+Dopo il primo blocco con i metadata, imposti alcuni parametri generali (vedi [Elenco dei parametri generali](#cwf-reference-list-of-general-parameters) più sotto): servono a impostare i colori del grafico (CHO, Bolo, valori di glicemia...) e anche i colori predefiniti per un valore nell'intervallo, in iperglicemia o in ipoglicemia (colori predefiniti del valore della glicemia e delle frecce)
 
 Qui sotto trovi un esempio di parametri generali
 
@@ -80,7 +80,7 @@ Qui sotto trovi un esempio di parametri generali
 
 ### Impostazioni di ImageView
 
-Custom image can be tuned using correct filename associated to each ImageView included into custom watchface Layout, then the json block is only here to define the position, the size, if the view is visible or not, and optionally tune the color:
+Un'immagine personalizzata si regola usando il nome di file corretto associato a ogni ImageView del layout del quadrante personalizzato. Il blocco json serve solo a definire la posizione, la dimensione, se la vista è visibile o no e, se vuoi, a regolare il colore:
 
 Qui sotto trovi un esempio di blocco Image per second_hand (in questo caso nel file zip non c'è nessuna immagine, quindi viene usata l'immagine predefinita della lancetta dei secondi, ma con un colore personalizzato).
 
@@ -94,7 +94,7 @@ Qui sotto trovi un esempio di blocco Image per second_hand (in questo caso nel f
     "color": "#BC906A"
 }
 ```
-To have second_hand colored with default BG color (lowRange, midRange or highRange), you just have to modify the latest line with the keyValue `bgColor`
+Per avere second_hand colorata con il colore predefinito della glicemia (lowRange, midRange o highRange), devi solo modificare l'ultima riga con il keyValue `bgColor`
 
 ```json
     "color": "bgColor"
@@ -121,7 +121,7 @@ TextView ha più parametri disponibili rispetto a ImageView: puoi regolare la ro
     "fontColor": "#BDBDBD"
 },
 ```
-Note that if you don't want to manage one view within your watchface, then put the `"visibility"` key to `"gone"` but also set size and position outside visible area like that:
+Nota che se non vuoi gestire una vista nel tuo quadrante, metti la chiave `"visibility"` su `"gone"`, ma imposta anche dimensione e posizione fuori dall'area visibile, così:
 
 ```text
 "second": {
@@ -138,15 +138,15 @@ Note that if you don't want to manage one view within your watchface, then put t
     "fontColor": "#BDBDBD"
 },
 ```
-If size and position are within visible area, you can get some "flash" of the hidden value during the refresh of the watchface.
+Se dimensione e posizione sono dentro l'area visibile, durante l'aggiornamento del quadrante potresti vedere un "lampo" del valore nascosto.
 
-If you want to customize background image of a text view, then you can use the key `"background":` and put the filename of image included into zip file as keyValue, you can also just change the background color using `"color:"` key.
+Se vuoi personalizzare l'immagine di sfondo di una vista di testo, puoi usare la chiave `"background":` e mettere come keyValue il nome del file dell'immagine inclusa nel file zip; puoi anche cambiare solo il colore di sfondo con la chiave `"color:"`.
 
 ```json
 "background": "fileName"
 ```
 
-You also have 4 specific textViews (named freetext1 to freetext4) that have a specific parameter `"textvalue":` that can be used to set for example a label
+Hai anche 4 textView specifiche (chiamate da freetext1 a freetext4) che hanno un parametro particolare `"textvalue":`, utile per esempio per impostare un'etichetta
 
 (cwf-reference-chartview-settings)=
 
@@ -154,7 +154,7 @@ You also have 4 specific textViews (named freetext1 to freetext4) that have a sp
 
 La vista del grafico è una vista molto particolare, che può condividere alcuni parametri con ImageView o con TextView...
 
-Standard settings for this view is very simple:
+Le impostazioni standard di questa vista sono molto semplici:
 
 ```text
 "chart": {
@@ -165,67 +165,67 @@ Standard settings for this view is very simple:
     "visibility": "visible"
 },
 ```
-The 2 additional parameters you can include for Chart view is a background color (default is transparent), using `"color"` key or a background image using `"background"` key.
+I 2 parametri aggiuntivi che puoi inserire per la vista del grafico sono un colore di sfondo (quello predefinito è trasparente), con la chiave `"color"`, oppure un'immagine di sfondo, con la chiave `"background"`.
 
 (cwf-reference-how-to-build-watchface)=
 
-## How to build/design your first Watchface
+## Come costruire il tuo primo quadrante
 
 ### Strumenti necessari
 
-- Text editor: My advice is to use NotePad++ (or equivalent) that is a simple text editor, but added value is you can see formatted text with color code, so it's easier to detect errors. any simple text editor will do the job. Perché lo scopo è regolare le informazioni json.
+- Editor di testo: ti consiglio di usare NotePad++ (o equivalente), un semplice editor di testo che in più mostra il testo formattato con i colori, così è più facile trovare gli errori. va bene qualsiasi editor di testo semplice. Perché lo scopo è regolare le informazioni json.
 - Editor di immagini (bitmap e/o vettoriali)
-  - If you use Bitmap
-    - Image editor should be able to manage transparency (required for all image above background), and png format (if you used bitmap image)
+  - Se usi le bitmap
+    - L'editor di immagini deve saper gestire la trasparenza (necessaria per tutte le immagini sopra lo sfondo) e il formato png (se usi immagini bitmap)
     - L'immagine di sfondo può essere in formato jpg (più piccolo del png)
-    - Image editor should allow you to measure in pixel graphical objects (can be a simple square) (top, left, width, height)
+    - L'editor di immagini deve permetterti di misurare in pixel gli oggetti grafici (può essere un semplice quadrato) (alto, sinistra, larghezza, altezza)
     - L'editor di immagini deve poterti mostrare i colori con il codice RRGGBB in esadecimale
-    - Image editor should be able to resize image to 400px x 400px (very important to work with this resolution)
+    - L'editor di immagini deve poter ridimensionare le immagini a 400px x 400px (molto importante: si lavora con questa risoluzione)
   - Se usi immagini vettoriali
-    - Vector image should be exported in svg format
+    - Le immagini vettoriali devono essere esportate in formato svg
 
-### Get template to not start from scratch
+### Scarica un modello per non partire da zero
 
-When you want to design your first watchface, the best is to start by the default watchface (this will ensure you to have latest version with all available views correctly sorted)
+Quando vuoi disegnare il tuo primo quadrante, la cosa migliore è partire dal quadrante predefinito (così hai la versione più recente, con tutte le viste disponibili ordinate correttamente)
 
-- You can get zip file by clicking on "Export Template" button within Wear plugin and get zip file within AAPS/exports folder
-- Note that you will need to have a watch connected to AAPS to see Custom Watchface buttons (but watch is also required to check, test and tune your custom watchface)
+- Puoi ottenere il file zip premendo il pulsante "Esporta template" nel plugin Wear: il file zip si trova nella cartella AAPS/exports
+- Nota che devi avere un orologio collegato ad AAPS per vedere i pulsanti Custom Watchface (ma l'orologio serve comunque per controllare, provare e mettere a punto il tuo quadrante personalizzato)
 
-Default watchface is very simple and zip file will contains only the 2 files:
+Il quadrante predefinito è molto semplice e il file zip contiene solo 2 file:
 
-- CustomWatchface.png (image of default watchface for WF selection)
+- CustomWatchface.png (immagine del quadrante predefinito per la selezione del quadrante)
 - CustomWatchface.json
 
-### Organize your files within your computer
+### Organizza i file sul tuo computer
 
 Il modo più semplice di lavorare è avere il telefono collegato al computer e lavorare con due cartelle specifiche:
 
-- one explorer opened on a specific folder that will have all files (json, bitmap images, vector images, fonts), and the CustomWatchface.zip file within it
-- another explorer (or navigation tree tuned) opened to have Phone/AAPS/exports folder available
+- una finestra di Esplora file aperta su una cartella che contiene tutti i file (json, immagini bitmap, immagini vettoriali, font) e il file CustomWatchface.zip
+- un'altra finestra (o un albero di navigazione già impostato) aperta sulla cartella Phone/AAPS/exports
 
-That way working is very easy: each time you tune json file with a text editor, image with image editor (bitmap or vector) you have to just:
+In questo modo lavorare è molto facile: ogni volta che modifichi il file json con un editor di testo, o un'immagine con un editor di immagini (bitmap o vettoriale), devi solo:
 
 1. salvare le modifiche in ogni app
 2. trascinare tutti i file nel file CustomWatchface.zip
 3. trascinare CustomWatchface.zip nella cartella AAPS/exports del telefono
 4. inviare CustomWatchface all'orologio per controllare il risultato
 
-### Initialize Watchface customization
+### Avviare la personalizzazione del quadrante
 
-First step you will have to define a watchface Name (necessary to select it easily for testing), and start to tune metadata keys at the beginning of json file
+Come primo passo devi definire il nome del quadrante (necessario per selezionarlo facilmente durante i test) e iniziare a regolare le chiavi metadata all'inizio del file json
 
 Poi devi decidere quali informazioni vuoi mostrare, cioè quali viste devono essere visibili o nascoste.
 
 - vuoi gestire i secondi o no?
-- do you want to design an analog watch or a digital watch (or both...)
+- vuoi disegnare un orologio analogico o digitale (o entrambi...)
 
-Now you can start to modify json file with the `"visibility":` key of each view set to `"visible"` or `"gone"` (if you want to keep or not the view)
+Ora puoi iniziare a modificare il file json: nella chiave `"visibility":` di ogni vista scrivi `"visible"` o `"gone"` (a seconda che tu voglia mantenere la vista o no)
 
 Puoi anche iniziare a regolare in modo approssimativo i valori di margine superiore, margine sinistro, larghezza e altezza per iniziare a organizzare la watchface (questi valori verranno regolati dopo con l'editor di immagini)
 
-Note: everything is design within a **400px x 400px rectangle**. So everything will be position in absolute coordinates within this size.
+Nota: tutto è disegnato dentro un **rettangolo di 400px x 400px**. Quindi tutto viene posizionato con coordinate assolute dentro queste dimensioni.
 
-When you design your first watchface, you have to know that everything is organized by layer from the Back to the Top, so each view (ImageView or TextView) can hide something that is behind...
+Quando disegni il tuo primo quadrante, devi sapere che tutto è organizzato a livelli, dal fondo alla cima. Quindi ogni vista (ImageView o TextView) può nascondere ciò che sta dietro...
 
 
 
@@ -233,71 +233,71 @@ When you design your first watchface, you have to know that everything is organi
 
 
 
-Then within json file all views are sorted from the Back to the Top (this will help you to remember what is behind what...)
+Nel file json tutte le viste sono ordinate dal fondo alla cima (così ti è più facile ricordare cosa sta dietro a cosa...)
 
-If you design or tune your first custom watchface, start by simple things: change visibility of some views, include a dedicated background image without changing json file...
+Se disegni o regoli il tuo primo quadrante personalizzato, parti da cose semplici: cambia la visibilità di alcune viste, inserisci un'immagine di sfondo dedicata senza cambiare il file json...
 
 ### Gestire i colori
 
-Within json file, you will have several keys to specify colors: `"color"`, `"fontColor"`for views, but also `"highColor"`, `"midColor"`, `"lowColor"`, ... (see [List of General Parameters](#cwf-reference-list-of-general-parameters))
+Nel file json ci sono diverse chiavi per specificare i colori: `"color"` e `"fontColor"` per le viste, ma anche `"highColor"`, `"midColor"`, `"lowColor"`, ... (vedi [Elenco dei parametri generali](#cwf-reference-list-of-general-parameters))
 
-Colors are specified with a text field that starts by `#` followed by RRGGBB (Red, Green, Blue) values in hexadecimal format:
+I colori si specificano con un campo di testo che inizia con `#` seguito dai valori RRGGBB (Rosso, Verde, Blu) in formato esadecimale:
 
 - `"#FFFFFF"` è bianco, `"#000000"` è nero, `"#FF0000"` è rosso...
 
-You can also include 2 additional values for alpha layer and specify a transparency level (AARRGGBB):
+Puoi anche aggiungere 2 valori per il livello alpha e specificare un livello di trasparenza (AARRGGBB):
 
 - `"#00000000"` è completamente trasparente e `"#FF000000"` è completamente opaco (quindi `"#FF000000"` equivale a `"#000000"`)
 
-You can also use the specific keyvalue `"bgColor"` to automatically use `"highColor"`, `"midColor"`, `"lowColor"` specified in general parameters according to BG Value:
+Puoi anche usare il valore speciale `"bgColor"` per usare automaticamente `"highColor"`, `"midColor"`, `"lowColor"` indicati nei parametri generali, in base al valore della glicemia:
 
 - `"fontColor": "bgColor",` imposta automaticamente il colore del font della vista in base al valore della glicemia
-- Note that `sgv` (for BG Value) and `direction` (for trend arrow) views automatically apply BG colors set into general parameters (for these 2 views, if you want to have different colors, you will have to use advanced [dynData](#cwf-reference-dyndata-feature) feature with one step color...)
+- Nota che le viste `sgv` (per il valore della glicemia) e `direction` (per la freccia di tendenza) applicano automaticamente i colori della glicemia impostati nei parametri generali (per queste 2 viste, se vuoi colori diversi, devi usare la funzione avanzata [dynData](#cwf-reference-dyndata-feature) con un colore a un solo passo...)
 
 Per maggiori informazioni sulle ImageView e sulla chiave `"color":`, vedi il capitolo dedicato [Regolare il colore dell'immagine](#cwf-reference-tune-image-color) più sotto.
 
-### Include Hardcoded images
+### Inserire immagini predefinite (Hardcoded)
 
-the easiest way to start tuning your watchface is to include within zip file some images with a specific names (see [List of Hardcoded resource files](#cwf-reference-list-of-hardcoded-resource-files))
+il modo più semplice per iniziare a regolare il tuo quadrante è inserire nel file zip alcune immagini con nomi specifici (vedi [Elenco dei file di risorse predefiniti](#cwf-reference-list-of-hardcoded-resource-files))
 
-- L'immagine deve essere in formato `.jpg`, `.png` o `.svg`. but be careful, jpg doesn't manage transparency, so should be only used for background layer. Per tutti i livelli intermedi (cover_chart, cover_plate, lancette) usa immagini `.png` o `.svg`
+- L'immagine deve essere in formato `.jpg`, `.png` o `.svg`. ma attenzione: jpg non gestisce la trasparenza, quindi va usato solo per il livello di sfondo. Per tutti i livelli intermedi (cover_chart, cover_plate, lancette) usa immagini `.png` o `.svg`
 
-- If you have a vector image editor (like for example Illustrator), prefer this format that will produce small text files with `.svg` extension the best quality.
-- You should take care to use exact filename (including High/lower case)
+- Se hai un editor di immagini vettoriali (come per esempio Illustrator), preferisci questo formato: produce piccoli file di testo con estensione `.svg` e la migliore qualità.
+- Fai attenzione a usare il nome di file esatto (comprese maiuscole e minuscole)
 
-Now if you want a dedicated background image, you only have to include within the zip file a file named `Background.jpg` (without changing anything else). Invia il file zip all'orologio e controlla il risultato!
+Ora, se vuoi un'immagine di sfondo dedicata, devi solo inserire nel file zip un file chiamato `Background.jpg` (senza cambiare nient'altro). Invia il file zip all'orologio e controlla il risultato!
 
-If you want to customize hour_hand, minute_hand or second_hand for an analog watch, simply include `HourHand.png` (or `HourHand.svg`), `MinuteHand.png` and `SecondHand.png`.
+Se vuoi personalizzare hour_hand, minute_hand o second_hand per un orologio analogico, inserisci semplicemente `HourHand.png` (o `HourHand.svg`), `MinuteHand.png` e `SecondHand.png`.
 
-- these images will automatically rotate around the center of the image, so the images should be set to 00:00:00 (and for a "full frame" analog watch, use a size of 400 x 400 px positioned at top 0 left 0)
+- queste immagini ruotano automaticamente intorno al centro dell'immagine, quindi devono essere impostate su 00:00:00 (e per un orologio analogico a "schermo intero", usa una dimensione di 400 x 400 px posizionata in alto 0 a sinistra 0)
 
-You can also noticed within [List of Hardcoded resource files](#cwf-reference-list-of-hardcoded-resource-files) that for each image view, you have two additional hardcoded filenames `High` and `Low` (for example you can include other images named `BackgroundHigh.jpg` and `BackgroundLow.jpg` within zip file). then image will automatically change according to you BG level (within Range, Hyper or Hypo). See AIMICO watchface as example.
+Nell'[Elenco dei file di risorse predefiniti](#cwf-reference-list-of-hardcoded-resource-files) puoi anche notare che per ogni vista immagine ci sono due nomi di file predefiniti in più, `High` e `Low` (per esempio puoi inserire nel file zip altre immagini chiamate `BackgroundHigh.jpg` e `BackgroundLow.jpg`). poi l'immagine cambia automaticamente in base al tuo livello di glicemia (nell'intervallo, Iperglicemia o Ipoglicemia). Vedi il quadrante AIMICO come esempio.
 
 (cwf-reference-tune-image-color)=
 
 ### Regolare il colore dell'immagine
 
-`"color"` key can  be used to tune default image color:
+La chiave `"color"` si può usare per regolare il colore predefinito dell'immagine:
 
-- applied on background view, it will set the background color (default black)
-- applied on cover_plate (simple dial) or hands, it will change the default image (white) by the color specified (including `"bgColor"`)
+- applicata alla vista background, imposta il colore di sfondo (predefinito nero)
+- applicata a cover_plate (semplice quadrante) o alle lancette, cambia l'immagine predefinita (bianca) con il colore indicato (compreso `"bgColor"`)
 
-When you apply `"color"` key on a bitmap image (`.jpg` or `.png`), color will apply an interesting effect on color saturation. So you will still recognize your bitmap.
+Quando applichi la chiave `"color"` a un'immagine bitmap (`.jpg` o `.png`), il colore produce un effetto interessante sulla saturazione dei colori. Così riconoscerai comunque la tua bitmap.
 
-Infine, sui file immagine `.svg` la chiave `"color"` non ha effetto: considera il colore dei file vettoriali come fisso nell'immagine. If you want to change colors, you will have to include several `svg` files, and use advanced [dynData](#cwf-reference-dyndata-feature) feature to change it
+Infine, sui file immagine `.svg` la chiave `"color"` non ha effetto: considera il colore dei file vettoriali come fisso nell'immagine. Se vuoi cambiare i colori, devi inserire più file `svg` e usare la funzione avanzata [dynData](#cwf-reference-dyndata-feature) per cambiarli
 
-### Use additional fonts for TextViews
+### Usare font aggiuntivi per i TextView
 
-Several defaults font are already available within wear apk (see font keys included into [key values](#cwf-reference-key-values) chapter). But if you want to use additional fonts not available as default, you can include additional fonts within zip file:
+Nell'apk Wear sono già disponibili diversi font predefiniti (vedi le chiavi dei font nel capitolo [Valori delle chiavi](#cwf-reference-key-values)). Ma se vuoi usare font aggiuntivi che non sono disponibili di default, puoi inserirli nel file zip:
 
 - i 2 formati di font accettati sono i file `.ttf` e `.otf`
-- if you include a custom font within zip file, for example with a file named `myCustomFont.ttf`, then you will have to use the filename to use it within json file for a TextView:
+- se inserisci un font personalizzato nel file zip, per esempio con un file chiamato `myCustomFont.ttf`, nel file json devi usare il nome del file per usarlo in un TextView:
 
 ```
 "font": "myCustomFont",
 ```
 
-Keep in mind that some fonts can be included into big files (and you are limited to a maximum size for zip file). So if you only use very few characters (numbers, `.`, `,`), you can use free tools to remove unused characters (for example [here](https://products.aspose.app/font/generator/ttf-to-ttf)) and then reduce font size.
+Tieni presente che alcuni font possono essere contenuti in file grandi (e la dimensione massima del file zip è limitata). Quindi, se usi pochissimi caratteri (numeri, `.`, `,`), puoi usare strumenti gratuiti per togliere i caratteri inutilizzati (per esempio [qui](https://products.aspose.app/font/generator/ttf-to-ttf)) e ridurre così la dimensione del font.
 
 (cwf-reference-advanced-features)=
 
@@ -307,18 +307,18 @@ Keep in mind that some fonts can be included into big files (and you are limited
 
 ### Funzione Preferenze
 
-CustomWatchface can automatically tune some watch preferences to have the correct visualization of the watchface (if authorization is given within Wear preferencesby the user).
+CustomWatchface può regolare automaticamente alcune preferenze dell'orologio per avere la visualizzazione corretta del quadrante (se l'utente ha dato l'autorizzazione nelle preferenze di Wear).
 
-But this feature should be used with care. Preferences are common with all other watchfaces. So several rules to respect with this feature:
+Ma questa funzione va usata con cautela. Le preferenze sono comuni a tutti gli altri quadranti. Quindi ci sono alcune regole da rispettare con questa funzione:
 
 - non impostare mai preferenze che riguardano viste nascoste
-- try to maximize the visible views
-- feel free to oversize the width of certain views:
-  - TBR can be shown as percentage (small width, but also as absolute values much wider)
-  - delta or avg delta with detailed information can be wide
-  - same for iob2: this view can have total iob, but if detailed iob is selected, then text size can be very long
+- cerca di rendere visibili più viste possibile
+- senti libero di allargare la larghezza di certe viste:
+  - Il TBR può essere mostrato come percentuale (larghezza ridotta) ma anche come valore assoluto (molto più largo)
+  - delta o avg delta con informazioni dettagliate possono essere larghi
+  - lo stesso vale per iob2: questa vista può mostrare l'IOB totale, ma se è selezionato l'IOB dettagliato, il testo può diventare molto lungo
 
-If you still need some very specific settings to have a correct display (in example below, if there is not enough space for detailed iob, you can "force" this parameter to `false` of your watch, you can include within metadata block some settings constraint like that
+Se ti servono comunque impostazioni molto specifiche per avere una visualizzazione corretta (nell'esempio qui sotto, se non c'è abbastanza spazio per l'IOB dettagliato, puoi "forzare" questo parametro a `false` sul tuo orologio), puoi inserire nel blocco metadata alcuni vincoli di impostazione come questo
 
 ```text
 "metadata": {
@@ -332,11 +332,11 @@ If you still need some very specific settings to have a correct display (in exam
 },
 ```
 
-If user authorize custom watchface to modify watch parameter (setting within wear plugin) then Show detailed iob will be set to "disable", and locked to disable (no modification of this parameter possible, until authorization is disabled within wear plugin parameter, or another watchface is selected)
+Se l'utente autorizza il quadrante personalizzato a modificare i parametri dell'orologio (impostazione nel plugin Wear), allora "Mostra IOB dettagliato" viene impostato su "disable" e bloccato su disable (questo parametro non si può più modificare, finché l'autorizzazione non viene disattivata nei parametri del plugin Wear o non viene scelto un altro quadrante)
 
-- Note that when a user select a watchface, he can see the number of "required parameter" during watchface selection
+- Nota che quando un utente sceglie un quadrante, durante la selezione può vedere il numero di "parametri richiesti"
 
-In example below Gota watchface has one required parameter. If authorization is not given it will be shown in white color, but authorization is given, then this parameter will be set and locked on the watch (in this case the number is in orange color)
+Nell'esempio qui sotto il quadrante Gota ha un parametro richiesto. Se l'autorizzazione non è stata data, il numero è mostrato in bianco; se invece è stata data, questo parametro viene impostato e bloccato sull'orologio (in questo caso il numero è in arancione)
 
 ![Parametri richiesti](../images/CustomWatchface_2.jpg)
 
@@ -346,19 +346,19 @@ In example below Gota watchface has one required parameter. If authorization is 
 
 ### Funzione TwinView
 
-Twin views provide an easy way to adjust the view position based on the visible views. This does not have the power of a layout entirely made up of LinearLayout, but can handle many common cases.
+Le Twin view sono un modo semplice per regolare la posizione di una vista in base alle viste visibili. Non hanno la potenza di un layout fatto interamente di LinearLayout, ma gestiscono molti casi comuni.
 
-In example below you can see AAPS (Cockpit) watchface with all views visible within settings, and the same watchface with "Show rig battery" disabled and "Show avg delta" disabled
+Nell'esempio qui sotto vedi il quadrante AAPS (Cockpit) con tutte le viste visibili nelle impostazioni, e lo stesso quadrante con "Mostra batteria rig" disattivato e "Show avg delta" disattivato
 
-![Twin Views](../images/CustomWatchface_3.jpg)
+![Twin View](../images/CustomWatchface_3.jpg)
 
-You can see that when one of the twin views is hidden, the other is shifted to be centered
+Vedi che quando una delle twin view è nascosta, l'altra si sposta per restare centrata
 
-in this example, you can see that within `"uploader_battery"` block, we have `"twinView":` key is added to define `"rig_battery"` view, and in `"rig_battery"` block  `"twinView":` key define `"uploader_battery"` as twin. Poi la chiave aggiuntiva `"leftOffsetTwinHidden":` definisce il numero di pixel di cui spostare la vista quando la gemella è nascosta.
+in questo esempio vedi che nel blocco `"uploader_battery"` è stata aggiunta la chiave `"twinView":` per definire la vista `"rig_battery"`, e nel blocco `"rig_battery"` la chiave `"twinView":` definisce `"uploader_battery"` come gemella. Poi la chiave aggiuntiva `"leftOffsetTwinHidden":` definisce il numero di pixel di cui spostare la vista quando la gemella è nascosta.
 
-To calculate this number, you can see that the difference between the leftMargin of each of the twin views is 50 pixels, so the offset to stay centered is half in one direction or the other.
+Per calcolare questo numero, nota che la differenza tra i leftMargin delle due twin view è di 50 pixel, quindi lo spostamento per restare centrate è la metà, in una direzione o nell'altra.
 
-If the twin views are positioned vertically, in this case you must use the key `"topOffsetTwinHidden":`
+Se le twin view sono posizionate in verticale, in questo caso devi usare la chiave `"topOffsetTwinHidden":`
 
 ```text
 "uploader_battery": {
@@ -396,31 +396,31 @@ If the twin views are positioned vertically, in this case you must use the key `
 
 ### Funzione DynData
 
-DynData is the most powerful feature if you want to include some animation within you watchface, according to some internal values (like BG value, BG level, delta, % of battery... see list of available data [here](#cwf-reference-dyndata-key-values))
+DynData è la funzione più potente se vuoi inserire qualche animazione nel tuo quadrante, in base ad alcuni valori interni (come il valore della glicemia, il livello della glicemia, il delta, la % della batteria... vedi l'elenco dei dati disponibili [qui](#cwf-reference-dyndata-key-values))
 
-To illustrate this feature, I will take the example of AAPS (SteamPunk) watchface:
+Per illustrare questa funzione prendo come esempio il quadrante AAPS (SteamPunk):
 
 ![CustomWatchface_4](../images/CustomWatchface_4.png)
 
-In this watchface, we will have to manage the [rotation of BG value](#cwf-reference-background-management) (from 30 degrees to 330 degrees) on the right, the [dynamic range of avg_delta](#cwf-reference-avg-delta-management) (scale up to 5mgdl, 10mgdl or 20mgdl according to value), the [rotation of pointer](#cwf-reference-dynamic-rotation-management) that should be synchronized to the scale, and also the different layer of the views...
+In questo quadrante dobbiamo gestire la [rotazione del valore della glicemia](#cwf-reference-background-management) (da 30 gradi a 330 gradi) sulla destra, l'[intervallo dinamico di avg_delta](#cwf-reference-avg-delta-management) (scala fino a 5 mgdl, 10 mgdl o 20 mgdl in base al valore), la [rotazione della lancetta](#cwf-reference-dynamic-rotation-management), che deve essere sincronizzata con la scala, e anche i diversi livelli delle viste...
 
-To be able to manage this Watchface, see below all the images included into the zip file:
+Per poter gestire questo quadrante, qui sotto vedi tutte le immagini incluse nel file zip:
 
-Note: to be able to see the transparency, all these images are on a yellow background and surrounded by a red square
+Nota: per far vedere la trasparenza, tutte queste immagini sono su sfondo giallo e circondate da un quadrato rosso
 
 ![Immagini Steampunk](../images/CustomWatchface_5.jpg)
 
-- On the first row, Background.jpg and CoverPlate.png will be automatically mapped with associated view (default views filename), and steampunk_pointer.png will be managed by dynData
-- On the second row you see the 3 scales of dynamic range for avg_delta that will also be managed by dynData
-- On the third row, chartBackground.jpg will be linked manually within chart view, HourHand.png and finally MinuteHand.png files will be automatically mapped with associated views
+- Nella prima riga, Background.jpg e CoverPlate.png vengono associati automaticamente alla vista corrispondente (nomi di file predefiniti delle viste), mentre steampunk_pointer.png viene gestita da dynData
+- Nella seconda riga vedi le 3 scale di intervallo dinamico per avg_delta, che saranno gestite anch'esse da dynData
+- Nella terza riga, chartBackground.jpg viene collegata manualmente alla vista del grafico, mentre i file HourHand.png e MinuteHand.png vengono associati automaticamente alle viste corrispondenti
 
 (cwf-reference-background-management)=
 
 #### Gestione dello sfondo
 
-First, concerning BG value image, no choice here, it can only be in the background layer (otherwise it will be in front of the chart view and chart will not be visible!). So we will have to map BG value to the background, and then rotate background image according to BG value.
+Prima di tutto, per l'immagine del valore della glicemia non c'è scelta: può stare solo nel livello di sfondo (altrimenti sarebbe davanti alla vista del grafico e il grafico non sarebbe visibile!). Quindi dobbiamo collegare il valore della glicemia allo sfondo, e poi ruotare l'immagine di sfondo in base al valore della glicemia.
 
-Within `"background"` block, we will include 2 dedicated keys to make this rotation:
+Nel blocco `"background"` inseriamo 2 chiavi dedicate per fare questa rotazione:
 
 ```text
 "background": {
@@ -433,9 +433,9 @@ Within `"background"` block, we will include 2 dedicated keys to make this rotat
     "visibility": "visible"
 },
 ```
-`"dynData":` key will define which block should be used to define the animation (value, range, conversion...) here this block was named "rotateSgv" (choose an explicit name when you use this feature),
+La chiave `"dynData":` definisce quale blocco usare per definire l'animazione (valore, intervallo, conversione...); qui questo blocco si chiama "rotateSgv" (scegli un nome esplicito quando usi questa funzione),
 
-`"rotationOffset": true,` will define that the expected animation according to value should be a rotation. (others available keys are `"leftOffset"` and `"topOffset"` if you want to create a slider)
+`"rotationOffset": true,` indica che l'animazione attesa in base al valore è una rotazione. (le altre chiavi disponibili sono `"leftOffset"` e `"topOffset"`, se vuoi creare uno slider)
 
 Ora andiamo alla fine del file, dopo l'ultima vista:
 
@@ -454,21 +454,21 @@ Ora andiamo alla fine del file, dopo l'ultima vista:
         "maxData": 330
     },
 ```
-You can see that after the latest view (`"second_hand"`), we added a new `"dynData": { ... }` block that  will contains all the animations:
+Vedi che dopo l'ultima vista (`"second_hand"`) abbiamo aggiunto un nuovo blocco `"dynData": { ... }` che conterrà tutte le animazioni:
 
-The block defined within `"background"`view was named `"rotateSgv"`, it's the first block you will find into `"dynData"`!
+Il blocco definito nella vista `"background"` si chiama `"rotateSgv"`: è il primo blocco che trovi dentro `"dynData"`!
 
-This block is simple: you have a first key named `"valueKey":` that will be used to define which value should be used. in this case `"sgv"` is a "keyValue" that defines BG value (note that in most cases the keyValue has the same name that the view that shows this information).
+Questo blocco è semplice: la prima chiave, `"valueKey":`, serve a definire quale valore usare. in questo caso `"sgv"` è un "keyValue" che indica il valore della glicemia (nota che nella maggior parte dei casi il keyValue ha lo stesso nome della vista che mostra quell'informazione).
 
-Concerning BG value, default min data is set to 39mgdl and max  data is set to 400mgdl (see [DynData reference key values](#cwf-reference-dyndata-key-values) below all available keyValues and associated min/max data values).
+Per quanto riguarda il valore della glicemia, il dato minimo predefinito è 39 mgdl e il dato massimo è 400 mgdl (vedi [Valori delle chiavi di riferimento DynData](#cwf-reference-dyndata-key-values) più sotto per tutti i keyValue disponibili e i relativi valori min/max).
 
-Within `"rotateSgv"` block the two additional keys (`"minData":` and `"maxData":`) will be used to tune min and max data to 30 and 330. With these min and max values, we will be able to directly use data value (without any conversion) to rotate background in degrees. In questa situazione tutti i valori di glicemia sopra 330 mg/dL vengono limitati a 330, il limite superiore dell'immagine.
+Nel blocco `"rotateSgv"` le due chiavi aggiuntive (`"minData":` e `"maxData":`) servono a impostare i dati minimo e massimo a 30 e 330. Con questi valori minimo e massimo possiamo usare direttamente il valore del dato (senza nessuna conversione) per ruotare lo sfondo in gradi. In questa situazione tutti i valori di glicemia sopra 330 mg/dL vengono limitati a 330, il limite superiore dell'immagine.
 
 #### Gestione del grafico
 
-Default background of chart is transparent, so to hide BG scale included into background image, we will need to include a dedicated background image (this image will include the overall shadows of Steampunk watchface). Il collegamento al file chartBackground.jpg si fa con la chiave `"background":`
+Lo sfondo predefinito del grafico è trasparente, quindi per nascondere la scala della glicemia inclusa nell'immagine di sfondo dobbiamo inserire un'immagine di sfondo dedicata (questa immagine include le ombre generali del quadrante Steampunk). Il collegamento al file chartBackground.jpg si fa con la chiave `"background":`
 
-Of course, the sizing and positioning of the view must be done to the pixel!
+Naturalmente, dimensioni e posizione della vista devono essere precise al pixel!
 
 ```text
 "chart": {
@@ -482,15 +482,15 @@ Of course, the sizing and positioning of the view must be done to the pixel!
 ```
 (cwf-reference-avg-delta-management)=
 
-#### Avg delta management
+#### Gestione di avg delta
 
-To be able to manage dynamic range of avg delta, we will use the four freetext views. freetext1 will be used to manage the image scale, and freetext2 to freetext4 will be used to manage pointer rotation according to scale.
+Per gestire l'intervallo dinamico di avg delta usiamo le quattro viste freetext. freetext1 serve a gestire la scala dell'immagine, mentre da freetext2 a freetext4 servono a gestire la rotazione della lancetta in base alla scala.
 
 **freetext1**
 
-As explain before, freetext views are in front of chart and in front of background, that's why we included transparent area to see these images (right side and bottom side of the image)
+Come spiegato prima, le viste freetext stanno davanti al grafico e davanti allo sfondo, per questo abbiamo inserito aree trasparenti per vedere queste immagini (lato destro e lato inferiore dell'immagine)
 
-Note that the removed bottom part of these images has been used as background of chart to have a perfect integration.
+Nota che la parte inferiore tolta da queste immagini è stata usata come sfondo del grafico, per avere un'integrazione perfetta.
 
 ```text
 "freetext1": {
@@ -503,7 +503,7 @@ Note that the removed bottom part of these images has been used as background of
     "dynData": "avgDeltaBackground"
 },
 ```
-For this view we include the link to another `"dynData"`block named `avgDeltaBackground`. Questo blocco gestisce la scala di avgDelta in base al valore di avgDelta.
+Per questa vista inseriamo il collegamento a un altro blocco `"dynData"` chiamato `avgDeltaBackground`. Questo blocco gestisce la scala di avgDelta in base al valore di avgDelta.
 
 ```text
 "avgDeltaBackground": {
@@ -522,17 +522,17 @@ For this view we include the link to another `"dynData"`block named `avgDeltaBac
 },
 ```
 - `"valueKey":` crea il collegamento con il valore `"avg_delta"`
-- min and max Data will also limit the range to the maximum value available within this watchface (from -20mgdl to 20mgdl). For mmol users, keep in mind that all internal values are always in mgdl within AAPS.
+- minData e maxData limitano anche l'intervallo al valore massimo disponibile in questo quadrante (da -20 mg/dl a 20 mg/dl). Per chi usa mmol: tieni presente che in AAPS tutti i valori interni sono sempre in mg/dl.
 
-Then we will see here how to manage dynamic background image according to value.
+Vediamo ora come gestire l'immagine di sfondo dinamica in base al valore.
 
-`"invalidImage":` is the key to manage image to show when we have an invalid data (or missing data). Here we make the link to additional resource image including into zip file with 5 mgdl scale
+`"invalidImage":` è la chiave che gestisce l'immagine da mostrare quando il dato non è valido (o manca). Qui colleghiamo l'immagine aggiuntiva inclusa nel file zip, con scala di 5 mg/dl
 
-Then we will use a series of images, starting from `"image1":` to `"image8":`. Il numero di immagini fornite definisce il numero di passi tra `minData` e `maxData`.
+Poi useremo una serie di immagini, da `"image1":` a `"image8":`. Il numero di immagini fornite definisce il numero di passi tra `minData` e `maxData`.
 
-- `image1` will define image to show when avg_delta is equal or close to `minData` and the image with the highest number (here `image8`) will be used to define the image that should be shown when avg_delta is equal or close to `maxData`
-- between -20mgdl and 20mgdl, the overall range is 40mgdl, divided by 8 (number of images provided), we will have 8 steps of 5mgdl
-- Now we can map background images according to avg_delta value, starting from the lowest values: between -20 and -15, and also between -15 and -10 we will use  `steampunk_gauge_mgdl_20` for the scale, then between -10 and -5 `steampunk_gauge_mgdl_10`, and so on until +15 and +20 where we will again use `steampunk_gauge_mgdl_20` background image
+- `image1` definisce l'immagine da mostrare quando avg_delta è uguale o vicino a `minData`, mentre l'immagine con il numero più alto (qui `image8`) definisce l'immagine da mostrare quando avg_delta è uguale o vicino a `maxData`
+- tra -20 mgdl e 20 mgdl l'intervallo totale è di 40 mgdl; diviso per 8 (il numero di immagini fornite), avremo 8 passi da 5 mgdl
+- Ora possiamo collegare le immagini di sfondo al valore di avg_delta, partendo dai valori più bassi: tra -20 e -15, e anche tra -15 e -10, usiamo `steampunk_gauge_mgdl_20` per la scala; poi tra -10 e -5 usiamo `steampunk_gauge_mgdl_10`, e così via fino a +15 e +20, dove usiamo di nuovo l'immagine di sfondo `steampunk_gauge_mgdl_20`
 
 (cwf-reference-dynamic-rotation-management)=
 
@@ -572,7 +572,7 @@ Per queste viste combiniamo le immagini dinamiche e la funzione di rotazione spi
     "rotationOffset": true
 },
 ```
-Here each view is dedicated to a specific scale (so is linked to a dedicated dynData block), you can also notice that `"rotationOffset":` key is enabled for these 3 views.Now take a look on the first dynData block:
+Qui ogni vista è dedicata a una scala specifica (quindi è collegata a un blocco dynData dedicato); noterai anche che la chiave `"rotationOffset":` è attivata per queste 3 viste. Ora guardiamo il primo blocco dynData:
 
 ```text
 "avgDelta5": {
@@ -594,19 +594,19 @@ Here each view is dedicated to a specific scale (so is linked to a dedicated dyn
     "image8": "null"
 },
 ```
-Here, even if dynamic range will be used only between -5 and +5 avg_delta data, it's important to keep the overall range of -20, +20mgdl to ensure that the pointer will be synchronize with the background during scale switches. That's why we keep the same overall range than for `avgDeltaBackground`  and the same number of steps (8 images).
+Anche se l'intervallo dinamico sarà usato solo tra -5 e +5 di avg_delta, è importante mantenere l'intervallo totale da -20 a +20 mgdl, per essere sicuri che la lancetta resti sincronizzata con lo sfondo quando la scala cambia. Per questo manteniamo lo stesso intervallo totale di `avgDeltaBackground` e lo stesso numero di passi (8 immagini).
 
-You can note that either `"invalidImage"` or several `"imagexx"` are with `"null"` key value (it could be any string not existing as a filename within zip file). When a filename is not found, then view background image will be transparent. So the setting ensure that pointer will only be visible for step 4 and step 5 (avg delta between -5mgdl and +5 mgdl), and will not be visible outside this range.
+Nota che sia `"invalidImage"` sia diverse chiavi `"imagexx"` hanno il valore `"null"` (potrebbe essere qualsiasi stringa che non esiste come nome di file nel file zip). Quando un nome di file non viene trovato, l'immagine di sfondo della vista è trasparente. Quindi l'impostazione fa sì che la lancetta sia visibile solo per i passi 4 e 5 (avg delta tra -5 mg/dl e +5 mg/dl) e non sia visibile fuori da questo intervallo.
 
-Ora vediamo un nuovo blocco `"rotationOffset":` che contiene due chiavi, `"minValue":` e `"maxValue":`. These values are used to make the conversion between internal data (in mgdl), and the angle rotation we want to have.
+Ora vediamo un nuovo blocco `"rotationOffset":` che contiene due chiavi, `"minValue":` e `"maxValue":`. Questi valori servono a convertire i dati interni (in mgdl) nell'angolo di rotazione che vogliamo ottenere.
 
-- Steampunk watchface is designed to have maximum from -30 degrees to 30 degrees rotation for the pointer. Quindi, in base alla scala (qui da -5 mg/dL a 5 mg/dL), vogliamo avere 30 gradi per questi valori. Because `minData` and `maxData`are 4 times greater, then the corresponding minValues and maxValues are 4 * 30 degrees so -120 and +120 degrees. But for all rotation above or below +-30 degrees the pointer will be hidden (no image visible), and the pointer will only be visible for values between -5 and +5mgdl... So it's exactly what is expected here.
+- Il quadrante Steampunk è disegnato per avere al massimo una rotazione da -30 a 30 gradi per la lancetta. Quindi, in base alla scala (qui da -5 mg/dL a 5 mg/dL), vogliamo avere 30 gradi per questi valori. Poiché `minData` e `maxData` sono 4 volte più grandi, i corrispondenti minValue e maxValue sono 4 * 30 gradi, quindi -120 e +120 gradi. Ma per ogni rotazione sopra o sotto +-30 gradi la lancetta viene nascosta (nessuna immagine visibile), e la lancetta è visibile solo per valori tra -5 e +5 mg/dl... Ed è esattamente ciò che ci serve qui.
 
-The other dynData blocks are defined the same way to tune `"avgDelta10"`and `"avgDelta20"`
+Gli altri blocchi dynData sono definiti nello stesso modo per regolare `"avgDelta10"` e `"avgDelta20"`
 
 #### vista loop
 
-in Steampunk watchface loop green and red arrows (for status) are disabled, this is also managed with a dedicated dynData block associated to loop view.
+nel quadrante Steampunk le frecce verde e rossa del loop (per lo stato) sono disattivate; anche questo si gestisce con un blocco dynData dedicato, associato alla vista loop.
 
 ```text
     "loopArrows": {
@@ -615,15 +615,15 @@ in Steampunk watchface loop green and red arrows (for status) are disabled, this
         "image2": "redArrows"
     }
 ```
-Because this block is only called by loop View, and default data managed by this view is loop information, then `"valueKey":` key is optional.
+Poiché questo blocco è richiamato solo dalla vista loop, e il dato predefinito gestito da questa vista è l'informazione del loop, la chiave `"valueKey":` è facoltativa.
 
-Default `minData` and `maxData` for loop are defined to 0min and 28min, so with two images, all data values below 14 min will be shown with background `image1` and all data values above 14 min will be shown with `image2`. 14 min is exactly the threshold to switch from green arrow to red arrow.
+I valori predefiniti di `minData` e `maxData` per il loop sono 0 min e 28 min: quindi con due immagini, tutti i valori sotto i 14 min vengono mostrati con lo sfondo `image1` e tutti i valori sopra i 14 min con `image2`. 14 min è esattamente la soglia per passare dalla freccia verde alla freccia rossa.
 
-In this example, `greyArrows`, `greenArrows` and `redArrows` files are not included into zip file, so these arrows are just removed (invisible), but you can use this block "as is" if you want to tune status arrows with custom background images.
+In questo esempio i file `greyArrows`, `greenArrows` e `redArrows` non sono inclusi nel file zip, quindi queste frecce vengono semplicemente rimosse (invisibili), ma puoi usare questo blocco "così com'è" se vuoi personalizzare le frecce di stato con immagini di sfondo tue.
 
-#### rig_battery and uploader_battery views
+#### viste rig_battery e uploader_battery
 
-To finish the overview of dynData feature, we will take a look on battery management. L'idea qui è personalizzare il colore del testo in base al livello della batteria (da 0 a 100%)
+Per finire la panoramica della funzione dynData, vediamo la gestione della batteria. L'idea qui è personalizzare il colore del testo in base al livello della batteria (da 0 a 100%)
 
 ```text
 "uploader_battery": {
@@ -659,7 +659,7 @@ To finish the overview of dynData feature, we will take a look on battery manage
     "topOffsetTwinHidden": 13
 },
 ```
-You can see here that these both views share the same `dynData` block named `batteryIcons`. It's possible because by default attached data is the one of the view (to without specifying a  `"valueKey":` key within  `batteryIcons` block, it will be applied with `uploader_battery` data or `rig_battery` data according to the view).
+Qui vedi che entrambe le viste condividono lo stesso blocco `dynData`, chiamato `batteryIcons`. È possibile perché, per impostazione predefinita, il dato collegato è quello della vista (quindi, senza specificare una chiave `"valueKey":` nel blocco `batteryIcons`, verrà applicato il dato di `uploader_battery` o di `rig_battery`, a seconda della vista).
 
 Nota che queste due viste usano anche la funzione TwinView spiegata [qui](#cwf-reference-twinview-feature).
 
@@ -672,30 +672,30 @@ Ora diamo un'occhiata al blocco dynData:
     "fontColor2": "#000000",
     "fontColor3": "#000000",
     "fontColor4": "#000000",
-    "fontColor5": "#000000"        
+    "fontColor5": "#000000"
 },
 ```
-Here we use exactly the same logic that for dynamic background image, but with dedicated keys (`"invalidFontColor"` and  `"fontColor1"` to `"fontColor5"` to specify 5 steps of 20% each one).
+Qui usiamo esattamente la stessa logica dell'immagine di sfondo dinamica, ma con chiavi dedicate (`"invalidFontColor"` e da `"fontColor1"` a `"fontColor5"`, per specificare 5 passi da 20% ciascuno).
 
 - `"fontColor1"` (rosso scuro) viene usato per tutti i valori sotto il 20%, e il bianco per tutti i valori sopra questa soglia.
-- If you want to lower the threshold to "below 10%", you just have to add 5 additional keys from `"fontColor6"` to `"fontColor10"` , but you can also adjust each color if you want progressive variation from green to yellow, orange and red...
+- Se vuoi abbassare la soglia a "sotto il 10%", devi solo aggiungere altre 5 chiavi da `"fontColor6"` a `"fontColor10"`, ma puoi anche regolare ogni colore se vuoi una variazione progressiva dal verde al giallo, all'arancione e al rosso...
 
 (cwf-reference-dynpref-feature)=
 
 ### Funzione DynPref
 
-Before reading this chapter, you have to understand how [dynData](#cwf-reference-dyndata-feature) works, because DynPref is an advanced usage of DynData: You will now be able to adjust each DynData block according to preferences set by the user:
+Prima di leggere questo capitolo devi capire come funziona [dynData](#cwf-reference-dyndata-feature), perché DynPref è un uso avanzato di DynData: ora potrai regolare ogni blocco DynData in base alle preferenze scelte dall'utente:
 
 Per illustrare la funzione DynPref useremo due esempi:
 
-- Steampunk watchface (simple use to include into the same watchface mgdl and mmol version, watchface will automatically switch according to unit selected into aaps).
-- AAPS V2 watchface will combine different preferences to be able to manage text color and background according to dark and match divider preferences.
+- Il quadrante Steampunk (uso semplice: includere nello stesso quadrante la versione mgdl e quella mmol; il quadrante passa automaticamente dall'una all'altra in base all'unità scelta in AAPS).
+- Il quadrante AAPS V2 combinerà preferenze diverse per gestire il colore del testo e dello sfondo in base alle preferenze dark e match divider.
 
-#### Simple usage of dynPref within Steampunk watchface
+#### Uso semplice di dynPref nel quadrante Steampunk
 
-In Steampunk abbiamo due serie di immagini in base alle unità: l'immagine `background`, che contiene la scala della glicemia e ruota in base al valore della glicemia. and `freeText1` that contains dynamic scale according to avgDelta value.To be able to have one watchface that will automatically show correct units, we should select image according to unit selected.
+In Steampunk abbiamo due serie di immagini in base alle unità: l'immagine `background`, che contiene la scala della glicemia e ruota in base al valore della glicemia. e `freeText1`, che contiene la scala dinamica in base al valore di avgDelta. Per avere un solo quadrante che mostri automaticamente le unità corrette, dobbiamo scegliere l'immagine in base all'unità selezionata.
 
-To do that we will replace `dynData` key by a `dynPref`key within view block:
+Per farlo sostituiamo la chiave `dynData` con una chiave `dynPref` nel blocco della vista:
 
 ```text
  "background": {
@@ -710,7 +710,7 @@ To do that we will replace `dynData` key by a `dynPref`key within view block:
 ```
 L'uso delle chiavi `dynPref` è molto simile a quello delle chiavi `dynData` spiegate nel capitolo precedente
 
-Now we will take a look at the end of the json file, after `dynData` block:
+Ora guardiamo la fine del file json, dopo il blocco `dynData`:
 
 ```text
 "dynData": {
@@ -737,22 +737,22 @@ Now we will take a look at the end of the json file, after `dynData` block:
     ...
 }
 ```
-You can see that the dynpref key defined within `background` view block (`"dynPref": "rotateSgv"`) exists into the `dynPref` json block included at the end of json file:
+Vedi che la chiave dynpref definita nel blocco della vista `background` (`"dynPref": "rotateSgv"`) esiste nel blocco json `dynPref` inserito alla fine del file json:
 
-This block should contains a `"prefKey"`key that will define which preference should be used. In this example the key `"key_units"` is linked to units selected within AAPS on phone, and value is `"true"`if selected unit is mgdl, `"false"`if selected unit is mmol.
+Questo blocco deve contenere una chiave `"prefKey"` che definisce quale preferenza usare. In questo esempio la chiave `"key_units"` è collegata all'unità scelta in AAPS sul telefono, e il valore è `"true"` se l'unità scelta è mgdl, `"false"` se è mmol.
 
-Then you will find two json blocks that will use "dynData" format, and that will be used according to selected preference
+Poi trovi due blocchi json in formato "dynData", che vengono usati in base alla preferenza scelta
 
-Note that the "HardCoded" file name for Background image is now replaced by a dynamic image that will be the same whatever the BG value (`Background_mgdl.png`file if key_units is "true", `Background_mmol.png` if key_units is false), and we also include an `"invalidImage"` key to always have a background image even if no data has been received from the phone.
+Nota che il nome di file "HardCoded" per l'immagine di sfondo è ora sostituito da un'immagine dinamica che sarà la stessa qualunque sia il valore della glicemia (file `Background_mgdl.png` se key_units è "true", `Background_mmol.png` se key_units è false), e includiamo anche una chiave `"invalidImage"` per avere sempre un'immagine di sfondo anche se dal telefono non è stato ricevuto nessun dato.
 
-#### Combine different preferences within dynPref with AAPS V2
+#### Combinare preferenze diverse in dynPref con AAPS V2
 
-Most of the time, when you set a preference, it's not to get "dynamic behavior", but only the results according to what you select, but within dynPref, it's considered as a dynamic feature...
+Il più delle volte, quando imposti una preferenza non vuoi ottenere un "comportamento dinamico" ma solo il risultato in base a ciò che selezioni; tuttavia in dynPref viene considerata una funzione dinamica...
 
-- when in `dynData`you specify one full block of parameters (with images, fontColor, Color, ...), with `dynPref`, you will be able to combine each parameter according to one specific preference.
-- Here we will see how match divider preference will be associated to dark preference to show when it's enabled (true) white text on black background on dark watchface (dark parameter true) or black text on white background on light watchface (dark false)...
+- quando in `dynData` specifichi un blocco completo di parametri (con immagini, fontColor, Color, ...), con `dynPref` puoi combinare ogni parametro in base a una preferenza specifica.
+- Qui vediamo come la preferenza match divider viene associata alla preferenza dark per mostrare, quando è attiva (true), testo bianco su sfondo nero nel quadrante scuro (parametro dark true) o testo nero su sfondo bianco nel quadrante chiaro (dark false)...
 
-First lets see the beginning of json file:
+Guardiamo prima l'inizio del file json:
 
 ```text
 "dynPrefColor": "prefColorDark",
@@ -767,7 +767,7 @@ First lets see the beginning of json file:
     "dynPref": "dark"
 },
 ```
-`"dynPrefColor": "prefColorDark"` will specify the dynPref block of all default colors outside views. These colors will be tuned according to dark parameter within `"prefColorDark"`:
+`"dynPrefColor": "prefColorDark"` indica il blocco dynPref di tutti i colori predefiniti esterni alle viste. Questi colori vengono regolati in base al parametro dark nel blocco `"prefColorDark"`:
 
 E alla fine, nel blocco `dynPref`, trovi un blocco dynPref specifico per i colori predefiniti:
 
@@ -796,9 +796,9 @@ E alla fine, nel blocco `dynPref`, trovi un blocco dynPref specifico per i color
     }
 }
 ```
-The difference between this dynPref block and the other standard dynPref blocks used for views is that here you don't have a dynData block for each value of `"key_dark"` parameter, but only the list of main colors (`highColor`, `midColor` , ...)
+La differenza tra questo blocco dynPref e gli altri blocchi dynPref standard usati per le viste è che qui non c'è un blocco dynData per ogni valore del parametro `"key_dark"`, ma solo l'elenco dei colori principali (`highColor`, `midColor` , ...)
 
-Lets now take a look on items included into the "divider banner" (in example below `"basalRate"` view linked to `"matchDivider"` dynPref view):
+Guardiamo ora gli elementi inclusi nel "divider banner" (nell'esempio qui sotto la vista `"basalRate"` collegata alla vista dynPref `"matchDivider"`):
 
 ```text
 "basalRate": {
@@ -812,7 +812,7 @@ Lets now take a look on items included into the "divider banner" (in example bel
     "dynPref": "matchDivider"
 },
 ```
-Then within dynPref block, you can see that Match divider parameter (`key_match_divider` key), include the 2 blocks "true" and "false", but these two blocks are only used to define that view will use either "dark" dynBlock (so exactly the same background and text color than the otherviews outside the banner), or "white" dynBLock that will set opposite colors for background and text...
+Poi, nel blocco dynPref, vedi che il parametro Match divider (chiave `key_match_divider`) include i 2 blocchi "true" e "false", ma questi due blocchi servono solo a definire se la vista userà il dynBlock "dark" (quindi esattamente lo stesso colore di sfondo e di testo delle altre viste fuori dal banner) oppure il dynBlock "white", che imposta colori opposti per sfondo e testo...
 
 ```text
 "matchDivider": {
@@ -836,13 +836,13 @@ Then within dynPref block, you can see that Match divider parameter (`key_match_
     }
 },
 ```
-Note that here you are within a "dynData" block, then to define a color or a fontColor, you will use a dynData (not specified here), and a single step (`"color1"` and `'fontColor1'` are used)
+Nota che qui sei dentro un blocco "dynData": per definire un color o un fontColor userai un dynData (non indicato qui) e un solo passo (si usano `"color1"` e `'fontColor1'`)
 
-- for all parameter other than `image` default "invalid value (if not set specifically by `"invalidColor"` key or `"invalidFontColor"` keys) will be `"color1"` and `"fontColor1"`.
+- per tutti i parametri diversi da `image`, il "valore non valido" predefinito (se non è impostato in modo specifico con le chiavi `"invalidColor"` o `"invalidFontColor"`) sarà `"color1"` e `"fontColor1"`.
 
 
 
-Then we will see a third example with iob views (`iob1` and `iob2`), where we will use smaller text for detailed iob and bigger text for total iob:
+Poi vedremo un terzo esempio con le viste iob (`iob1` e `iob2`), in cui useremo un testo più piccolo per l'IOB dettagliato e un testo più grande per l'IOB totale:
 
 ```text
 "iob1": {
@@ -869,7 +869,7 @@ Then we will see a third example with iob views (`iob1` and `iob2`), where we wi
     "dynPref": "prefIob2"
 },
 ```
-You will see within default view settings the text size (19 on `iob1` and 24 on `iob2`) and the two different `dynPref` block that should tune textsize (according to detailed iob parameter), and colors (according to dark parameter)
+Nelle impostazioni predefinite della vista vedrai la dimensione del testo (19 su `iob1` e 24 su `iob2`) e i due diversi blocchi `dynPref` che regolano la dimensione del testo (in base al parametro dell'IOB dettagliato) e i colori (in base al parametro dark)
 
 ```text
 "prefIob1": {
@@ -893,11 +893,11 @@ You will see within default view settings the text size (19 on `iob1` and 24 on 
     }
 },
 ```
-You can see here that according to detailed iob parameter (`"key_show_detailed_iob"` key), when it's "true" then textsize is defined to a fix value bigger than default (24 instead of 19): this is done using textsize "step" feature, within only one value so one step... (note that for all parameter others than images,if invalidTextSize is not set, then textsize1 will be used for invalid data)
+Qui vedi che, in base al parametro dell'IOB dettagliato (chiave `"key_show_detailed_iob"`), quando è "true" la dimensione del testo viene definita con un valore fisso più grande di quello predefinito (24 invece di 19): questo si fa con la funzione "step" di textsize, con un solo valore, quindi un solo passo... (nota che per tutti i parametri diversi dalle immagini, se invalidTextSize non è impostato, per i dati non validi si usa textsize1)
 
 Poi il blocco dynPref "dark" viene usato per impostare color e fontColor
 
-In this example the dynData block that will be used for iob1 view will be if detailed IOB is enabled and dark enabled:
+In questo esempio il blocco dynData usato per la vista iob1, se l'IOB dettagliato è attivo e dark è attivo, sarà:
 
 ```text
 {
@@ -909,7 +909,7 @@ In this example the dynData block that will be used for iob1 view will be if det
 
 Quindi il testo sarà bianco su sfondo nero e la dimensione 24 sostituirà la dimensione predefinita di 19 impostata nella vista
 
-The dynData block that will be used for the same view iob1 if detailed IOB is disabled and dark disabled will be:
+Il blocco dynData usato per la stessa vista iob1, se l'IOB dettagliato è disattivato e dark è disattivato, sarà:
 
 ```text
 {
@@ -918,94 +918,94 @@ The dynData block that will be used for the same view iob1 if detailed IOB is di
 },
 ```
 
-Now the text will be in black on white background with a size of 19
+Ora il testo sarà nero su sfondo bianco, con dimensione 19
 
-#### Tips and tricks for dynPref
+#### Trucchi e consigli per dynPref
 
-- You can combine as many pref than you want, but be careful, the number of blocks to describe can increase very fast (it's exponential): if you chain 3 parameters and you want to define all situations, you will have 8 blocks to describe, if each parameter has only 2 values...
-- Be careful to not build "infinite loop" (for example if dynpref1 block should be completed by dynpref2 block that should be completed by dynpref1 block...). In this case the dynpref blocks will be considered as invalid...
+- Puoi combinare tutte le preferenze che vuoi, ma attenzione: il numero di blocchi da descrivere può crescere molto in fretta (in modo esponenziale): se concateni 3 parametri e vuoi definire tutte le situazioni, avrai 8 blocchi da descrivere, anche se ogni parametro ha solo 2 valori...
+- Fai attenzione a non costruire "cicli infiniti" (per esempio se il blocco dynpref1 deve essere completato dal blocco dynpref2, che deve essere completato dal blocco dynpref1...). In questo caso i blocchi dynpref verranno considerati non validi...
 - Non dimenticare di includere l'indice numerico dopo la chiave (quando usi ad esempio la chiave `"textsize"` in una vista, nel blocco di valori dynPref devi usare `"textsize1"`, perché è un formato "dynData", quindi collegato al valore con un solo passo in questo caso)
-- Only one key `"valueKey"` should be set for one view, so if the final `dynData` block is built from several `dynPref`blocks, do not include several `"valueKey"`  (and associated `"minData"`, `"maxData"`, ...)
+- Per ogni vista va impostata una sola chiave `"valueKey"`: quindi, se il blocco `dynData` finale è costruito da più blocchi `dynPref`, non inserire più chiavi `"valueKey"` (e i relativi `"minData"`, `"maxData"`, ...)
 
 (cwf-reference-new-v2-features)=
 
-### New Features in CustomWatchface V2 (AAPS V3.3.0 or above)
+### Novità in CustomWatchface V2 (AAPS V3.3.0 o superiore)
 
-Note that the watchfaces using these new features or views will require the latest wear apk built from 3.3.0 version of AAPS.
+Nota che i quadranti che usano queste nuove funzioni o viste richiedono l'ultimo apk Wear creato dalla versione 3.3.0 di AAPS.
 
 Se usi uno zip "v2" con un orologio che ha CustomWatchface V1, avrai informazioni mancanti o contenuti errati nella watchface.
 
-CustomWatchface V2 includes these new features:
+CustomWatchface V2 include queste nuove funzioni:
 
 - [Nuova vista Status](#cwf-reference-new-status-feature)
 - [Nuova vista TempTarget](#cwf-reference-new-temp-target-feature)
-- [New Reservoir Level view](#cwf-reference-new-reservoir-level-feature)
+- [Nuova vista Livello del serbatoio](#cwf-reference-new-reservoir-level-feature)
 - [Nuova funzione di formattazione](#cwf-reference-new-formating-feature)
-- [Show External data for Follower](#cwf-reference-show-external-datas) (up to 3 set of data within one single Watchface, for AAPS, AAPSCLIENT and AAPSCLIENT2)
+- [Mostrare i dati esterni per il Follower](#cwf-reference-show-external-datas) (fino a 3 serie di dati in un solo quadrante, per AAPS, AAPSCLIENT e AAPSCLIENT2)
 
 (cwf-reference-new-status-feature)=
 
 #### Nuova vista Status
 
-The key of this view is `"status"` and associated block is automatically included into the template exported from wear apk "Custom Watchface V2" (built from AAPS 3.3.0 version or above)
+La chiave di questa vista è `"status"` e il blocco associato è incluso automaticamente nel modello esportato dall'apk Wear "Custom Watchface V2" (creato dalla versione 3.3.0 di AAPS o superiore)
 
-This view was included into previous AAPS (NoChart), AAPS (BigChart) and AAPS (Large) previous existing watchfaces available and include a string value (built within wear apk).
+Questa vista era inclusa nei quadranti precedenti AAPS (NoChart), AAPS (BigChart) e AAPS (Large) e contiene un valore di testo (creato nell'apk Wear).
 
 Queste watchface precedenti sono state rimosse e sostituite da 3 nuove watchface personalizzate in AAPS 3.3.0.
 
-- the minimum information is IOB value (always visible whatever IOB parameter into watch)
-- then you have detailed IOB values (BolusIOB|BasalIOB) if enabled within preferences
+- l'informazione minima è il valore IOB (sempre visibile, qualunque sia il parametro IOB nell'orologio)
+- poi ci sono i valori IOB dettagliati (BolusIOB|BasalIOB) se attivati nelle preferenze
 - e il valore BGI (anche questo se attivato nelle preferenze)
 
 Questa vista `"status"` è associata alla chiave `"key_show_loop_status"` (in dynPref) per gestire la visibilità.
 
-This view could be managed in V1 using `"iob1"`, `"iob2"` and `"bgi"`  existing views, but with the need of complex dynPref settings to manage spacing within each information according to different settings selected within Watch.
+Questa vista si poteva gestire in V1 con le viste esistenti `"iob1"`, `"iob2"` e `"bgi"`, ma servivano impostazioni dynPref complesse per gestire la spaziatura di ogni informazione in base alle diverse impostazioni scelte sull'orologio.
 
 (cwf-reference-new-temp-target-feature)=
 
 #### Nuova vista TempTarget
 
-The key of this view is `"tempTarget"` and associated block is automatically included into the template exported from wear apk "Custom Watchface V2" (built from AAPS 3.3.0 version or above).
+La chiave di questa vista è `"tempTarget"` e il blocco associato è incluso automaticamente nel modello esportato dall'apk Wear "Custom Watchface V2" (creato dalla versione 3.3.0 di AAPS o superiore).
 
-It shows within watchface:
+Mostra nel quadrante:
 
-- Profile target (single value or min-max target values) (default color in white)
-- Loop adjusted target (default color in Green)
-- Temp Target defined by user (default color in Yellow)
+- Target del profilo (valore singolo o valori target min-max) (colore predefinito bianco)
+- Target corretto dal loop (colore predefinito verde)
+- Target Temporaneo definito dall'utente (colore predefinito giallo)
 
 Questa vista `"tempTarget"` è associata alla chiave `"key_show_temp_target"` (in dynPref) per gestire la visibilità.
 
-The DynData Key (associated with color information) is `"tempTarget"` (default DynData key associated with TempTarget View)
+La chiave DynData (associata all'informazione sul colore) è `"tempTarget"` (la chiave DynData predefinita associata alla vista TempTarget)
 
-DynData value equals:
+Il valore DynData è uguale a:
 
-- 0 (Profile Target),
-- 1 (Loop Target) or
+- 0 (Target del profilo),
+- 1 (Target del loop) oppure
 - 2 (Target Temporaneo dell'utente)
 
-Note that this view is also available for external data (see [below](#cwf-reference-show-external-datas)) with `"tempTarget_Ext1"` and  `"tempTarget_Ext2"` keys (View and DynData)
+Nota che questa vista è disponibile anche per i dati esterni (vedi [più sotto](#cwf-reference-show-external-datas)) con le chiavi `"tempTarget_Ext1"` e `"tempTarget_Ext2"` (View e DynData)
 
 (cwf-reference-new-reservoir-level-feature)=
 
-#### New Reservoir Level view
+#### Nuova vista Livello del serbatoio
 
-The key of this view is `"reservoir"` and associated block is automatically included into the template exported from wear apk "Custom Watchface V2" (built from AAPS 3.3.0 version or above).
+La chiave di questa vista è `"reservoir"` e il blocco associato è incluso automaticamente nel modello esportato dall'apk Wear "Custom Watchface V2" (creato dalla versione 3.3.0 di AAPS o superiore).
 
-This view show Reservoir level (in `U`) with a White default color, Yellow if Warning Level, Red if Urgent Level
+Questa vista mostra il livello del serbatoio (in `U`) con colore predefinito bianco, giallo se è al livello di avviso, rosso se è al livello urgente
 
 Questa vista `"reservoir"` è associata alla chiave `"key_show_reservoir_level"` (in dynPref) per gestire la visibilità.
 
 Le chiavi DynData associate al livello del serbatoio sono:
 
--  `"reservoir"`  (Default DynData Key associated with Reservoir Level view) associated with level in insulin `U`
-  - Min Value is 0.0 U
-  - Max Value is 500.0 U
+-  `"reservoir"`  (chiave DynData predefinita associata alla vista Livello del serbatoio), associata al livello di insulina in `U`
+  - Il valore minimo è 0,0 U
+  - Il valore massimo è 500,0 U
 -  `"reservoirLevel"`
-  - 0 (Standard Level, White Color by default)
-  - 1 (Warning Level, Yellow color by default)
-  - 2 (Urgent Level, Red color by default)
+  - 0 (livello standard, colore bianco per impostazione predefinita)
+  - 1 (livello di avviso, colore giallo per impostazione predefinita)
+  - 2 (livello urgente, colore rosso per impostazione predefinita)
 
-Note that this view is also available for external data (see [below](#cwf-reference-show-external-datas)) with `"reservoir_Ext1"`, `"reservoir_Ext2"`, `"reservoirLevel_Ext1"` and  `"reservoirLevel_Ext2"` keys (View and DynData).
+Nota che questa vista è disponibile anche per i dati esterni (vedi [più sotto](#cwf-reference-show-external-datas)) con le chiavi `"reservoir_Ext1"`, `"reservoir_Ext2"`, `"reservoirLevel_Ext1"` e `"reservoirLevel_Ext2"` (View e DynData).
 
 (cwf-reference-new-formating-feature)=
 
@@ -1013,21 +1013,21 @@ Note that this view is also available for external data (see [below](#cwf-refere
 
 Ora puoi gestire una formattazione personalizzata dei valori grezzi ricevuti dall'orologio e inclusi nella [tabella dei valori delle chiavi dyndata](#cwf-reference-dyndata-key-values) più sotto.
 
-To illustrate how this feature works, lets take as an example AAPS (Large) watchface and look at the results according to "time ago value" and the new "status" view visible or not:
+Per illustrare come funziona questa funzione, prendiamo come esempio il quadrante AAPS (Large) e guardiamo i risultati in base al valore "tempo trascorso" e alla nuova vista "status", visibile o no:
 
 ![AAPS (Large)](../images/CustomWatchface_6.jpg)
 
 - Nel primo screenshot a sinistra la vista status è visibile (con IOB, IOB dettagliato e BGI), quindi per mostrare il timestamp è disponibile solo 1/3 della riga (informazione molto compatta con `1'`, e per la batteria dell'uploader `U: 55%`)
-- In second screenshot, now `status`view has been hidden in watch parameter, so you have a lot of place available to show full label for timestamp information and uploader battery (`1 minute ago` and `Uploader : 55%`)
-- In the third screenshot in the right, you have exactly the same setting within watch, but now timestamp has changed and is above "1". now the custom watchface is able to show the label updated with plural management (`2 minutes ago`)
+- Nel secondo screenshot la vista `status` è stata nascosta nei parametri dell'orologio, quindi hai molto spazio per mostrare l'etichetta completa del timestamp e della batteria dell'uploader (`1 minute ago` e `Uploader : 55%`)
+- Nel terzo screenshot a destra le impostazioni dell'orologio sono esattamente le stesse, ma ora il timestamp è cambiato e si trova sopra "1". ora il quadrante personalizzato può mostrare l'etichetta aggiornata con la gestione del plurale (`2 minutes ago`)
 
-I will not explain below how the whole views are managed within zip file (positioning of each view according to different settings), but I will only focus on the way we manage formatting feature and associated dynamic value within AAPS (Large) watchface.
+Qui sotto non spiego come sono gestite tutte le viste nel file zip (il posizionamento di ogni vista in base alle diverse impostazioni), ma mi concentro solo sul modo in cui gestiamo la funzione di formattazione e il relativo valore dinamico nel quadrante AAPS (Large).
 
 
 
 **Questa funzione richiede un "blocco dinamico"** (può essere un blocco `dynData` o un blocco `dynPref`)
 
-- For AAPS (Large) Watchface, we wanted to have the format tuned according to parameters (short or long format according to `status` view visibility) so we used a `dynPref` block for that.
+- Per il quadrante AAPS (Large) volevamo regolare il formato in base ai parametri (formato breve o lungo in base alla visibilità della vista `status`), quindi abbiamo usato un blocco `dynPref`.
 
 Iniziamo dalle viste:
 
@@ -1064,16 +1064,16 @@ Iniziamo dalle viste:
     "fontColor": "#FFFFFF"
 },
 ```
-here the most important key is `"dynValue"`: Having this key information will enable dynamic management of raw value. the boolean behind (true or false) will define if value should be "converted or not"
+qui la chiave più importante è `"dynValue"`: la sua presenza attiva la gestione dinamica del valore grezzo. il valore booleano che la segue (true o false) definisce se il valore deve essere "convertito o no"
 
-- `false`: raw value will be use as it is without any limitation or conversion
-- `true`: raw value will be converted (using `minData` and `maxData` keys in dynData block and using `minValue` and `maxValue` defined in dynData)
+- `false`: il valore grezzo viene usato così com'è, senza limiti né conversioni
+- `true`: il valore grezzo viene convertito (usando le chiavi `minData` e `maxData` nel blocco dynData e i valori `minValue` e `maxValue` definiti in dynData)
 
-For this watchface, raw values are used without any conversion, so for both views, `"dynValue"` key as been set to `false`.
+Per questo quadrante i valori grezzi sono usati senza nessuna conversione, quindi per entrambe le viste la chiave `"dynValue"` è stata impostata su `false`.
 
 
 
-Now we will take a look on `"uploader"` block defined within `"dynPref"`:
+Ora guardiamo il blocco `"uploader"` definito in `"dynPref"`:
 
 ```text
 "uploader": {
@@ -1090,30 +1090,30 @@ Now we will take a look on `"uploader"` block defined within `"dynPref"`:
     }
 },
 ```
-By default  `"uploader_battery"` view is linked to `"uploader_battery"` , so no need to add an explicit line with
+Per impostazione predefinita la vista `"uploader_battery"` è collegata a `"uploader_battery"`, quindi non serve aggiungere una riga esplicita con
 
-`"valueKey": "uploader_battery"` (min value 0, max value 100, and raw value is percentage of phone battery)
+`"valueKey": "uploader_battery"` (valore minimo 0, valore massimo 100, e il valore grezzo è la percentuale della batteria del telefono)
 
-The formatting string is included into `"textvalue1"` key (`"textvalue1"`, `"textvalue2"`, etc keys are linked to `"textvalue"` key that could be included into `view` block)
+La stringa di formato è inclusa nella chiave `"textvalue1"` (le chiavi `"textvalue1"`, `"textvalue2"`, ecc. sono collegate alla chiave `"textvalue"` che può essere inclusa nel blocco `view`)
 
-- `"textvalue"`  key can be used with formatting information within the view block (in this situation format will be static, whatever the value or the settings)
+- La chiave `"textvalue"` può essere usata con le informazioni di formato nel blocco della vista (in questo caso il formato sarà statico, qualunque siano il valore o le impostazioni)
 - Se vuoi modificare le informazioni di formattazione in base alle impostazioni o ai valori, puoi applicare tutta la funzione dynData. Le chiavi dedicate sono la chiave `"invalidTextValue"` (senza "informazioni di formattazione", perché il valore non è valido) e `"textvalue1"`, `"textvalue2"`... (e tanti valori quanti sono i passi che vuoi gestire tra minData e maxData)
-- the additional `"dynPref"` keys are used to define other blocks for positioning variation and color variation depending on visible views, dark and matchDivider settings
+- le chiavi `"dynPref"` aggiuntive servono a definire altri blocchi per variare la posizione e il colore in base alle viste visibili e alle impostazioni dark e matchDivider
 
-Concerning now the formatting string, syntax is the following: `%[flags][width][.precision]f`
+Per quanto riguarda la stringa di formato, la sintassi è questa: `%[flags][width][.precision]f`
 
-- `%` is the beginning of a formatting, `f` is the end and should be used for Double value conversion.
-  - Note that if you want to use `%` character within your string, you will have to use `%%` to specify that it's not a formatting string but percentage character.
-- `[flag]` is optional, mainly can be `+` if you always want a sign before the number, or `(` if you want negative values in parentheses
-- `[width]`  is optional, define the minimum number of characters to be written to the output
-- `[.precision]` used to define number of digits after radix point.
-  - Note that values are Double so it's wise to always set a precision (to avoid a lot of characters after radix point due to kotlin precision)
+- `%` è l'inizio di un formato, `f` è la fine e va usato per la conversione di valori Double.
+  - Nota che se vuoi usare il carattere `%` nella tua stringa, devi usare `%%` per indicare che non è una stringa di formato ma il carattere della percentuale.
+- `[flag]` è facoltativo; di solito può essere `+` se vuoi sempre un segno prima del numero, oppure `(` se vuoi i valori negativi tra parentesi
+- `[width]`  è facoltativo e definisce il numero minimo di caratteri da scrivere nell'output
+- `[.precision]` serve a definire il numero di cifre dopo la virgola (il separatore decimale).
+  - Nota che i valori sono di tipo Double, quindi è saggio impostare sempre una precisione (per evitare un sacco di cifre dopo la virgola dovute alla precisione di kotlin)
 
 Quindi nell'esempio qui sopra `%.0f` mostra il valore Double come numero intero
 
 
 
-Let's now take a look on timestamp dynPref block to manage plural:
+Guardiamo ora il blocco dynPref di timestamp, per gestire il plurale:
 
 ```text
 "timestamp": {
@@ -1133,37 +1133,37 @@ Let's now take a look on timestamp dynPref block to manage plural:
     }
 },
 ```
-- here if `status` view is visible (so  `"key_show_loop_status"` key is `true`), a single format is used (`"textvalue1"`), with `'`  as "unit"
-- if  `status` view is hidden, you have 2 different format used one for 0 or 1 with singular, and another format for values above 2 with plural
-  - `"minData"` and `"maxData"` are used to define the range and be sure the switch from singular to plural will be done between 1 and 2 values
-  - Note that `"maxData"` (integer) has been set to 3 and not 2, just because Double data managed into the system is not integer, so a value a bit above or a bit lower 1 may have singular or plural format even if after rounding to integer, the value equals 1.
+- qui, se la vista `status` è visibile (quindi la chiave `"key_show_loop_status"` è `true`), si usa un solo formato (`"textvalue1"`), con `'`  come "unità"
+- se la vista `status` è nascosta, vengono usati 2 formati diversi: uno per 0 o 1, al singolare, e un altro per i valori da 2 in su, al plurale
+  - `"minData"` e `"maxData"` servono a definire l'intervallo e ad assicurarsi che il passaggio da singolare a plurale avvenga tra i valori 1 e 2
+  - Nota che `"maxData"` (numero intero) è stato impostato a 3 e non a 2, solo perché il dato Double gestito dal sistema non è un intero: un valore appena sopra o appena sotto 1 può avere il formato singolare o plurale anche se, arrotondato a intero, il valore è 1.
 
-- For `timestamp` view, it's important to set `"dynValue"` key to `false`,  otherwise because of formatting (singular/plural), all values above 3 will be limited to `3 minutes ago` with conversion using `maxData`...
+- Per la vista `timestamp` è importante impostare la chiave `"dynValue"` su `false`; altrimenti, a causa della formattazione (singolare/plurale), tutti i valori sopra 3 verrebbero limitati a `3 minutes ago` con la conversione che usa `maxData`...
 
 
 
-**Additional comment concerning formatting feature**
+**Commento aggiuntivo sulla funzione di formattazione**
 
-- keep in mind that the only dynamic values available are the one listed [here](#cwf-reference-dyndata-key-values)
-- All `BG` values are in mgdl unit, if you want to use formatting feature to show values in mmol units, you will have to manage mgdl to mmol conversion. Within a `dynData` or `dynPref` block, the key that should be used to name the block that will include `"minValue"`and `"maxValue"` for value conversion should be named `"dynValue": { ...  }`. (vedi [Chiavi DynData](#cwf-reference-dyndata-keys))
-- If within a view you want to use a static formatting string, with `"textvalue"` key to define format, and `"dynValue"` key to define usage of dynamic value, then you will have to also use a `"dynData"` or a `"dynPref"`block (even if empty), to be able to use formatting feature.
-- `"textvalue1"`, `"textvalue2"` to textvalue*n* can be used without formatting feature to replace double value step by a dedicated text label (for example with `"day_name"` key value and  seven steps to define custom name of the dayx of the week, ... )
+- tieni presente che gli unici valori dinamici disponibili sono quelli elencati [qui](#cwf-reference-dyndata-key-values)
+- Tutti i valori della `BG` sono in unità mgdl; se vuoi usare la funzione di formattazione per mostrare i valori in mmol, devi gestire tu la conversione da mgdl a mmol. In un blocco `dynData` o `dynPref`, la chiave da usare per dare un nome al blocco che contiene `"minValue"` e `"maxValue"` per la conversione dei valori deve chiamarsi `"dynValue": { ...  }`. (vedi [Chiavi DynData](#cwf-reference-dyndata-keys))
+- Se in una vista vuoi usare una stringa di formato statica, con la chiave `"textvalue"` per definire il formato e la chiave `"dynValue"` per definire l'uso del valore dinamico, devi usare anche un blocco `"dynData"` o `"dynPref"` (anche vuoto), per poter usare la funzione di formattazione.
+- `"textvalue1"`, `"textvalue2"` fino a textvalue*n* si possono usare senza la funzione di formattazione per sostituire un passo del valore double con un'etichetta di testo dedicata (per esempio con il valore di chiave `"day_name"` e sette passi per definire il nome personalizzato dei giorni della settimana, ... )
 
 - Per la documentazione completa puoi vedere [Class Formatter](https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html)
 
 (cwf-reference-show-external-datas)=
 
-#### Show External data for Follower
+#### Mostrare i dati esterni per il Follower
 
-Custom Watchface is now able to display on the same watchface up to 3 set of data: AAPS, AAPSCLIENT and AAPSCLIENT2
+Custom Watchface ora può mostrare sullo stesso quadrante fino a 3 serie di dati: AAPS, AAPSCLIENT e AAPSCLIENT2
 
 Per usare questa funzione devi:
 
-- have at least 2 of the 3 following apps installed in phone (AAPS, AAPSCLIENT, AAPSCLIENT2)
-- enable Broadcast data in AAPSCLIENT and/or AAPSCLIENT2 to broadcast data to the main app used to sync with CustomWatchface (AAPS or AAPSCLIENT)
-- Use a CustomWatchface that implement Views with Key including `_Ext1` or `_Ext2` (see [Key and KeyValue reference](#cwf-reference-key-and-keyvalue-reference) below)
+- avere installate sul telefono almeno 2 delle 3 app seguenti (AAPS, AAPSCLIENT, AAPSCLIENT2)
+- attivare Broadcast data in AAPSCLIENT e/o AAPSCLIENT2, per trasmettere i dati all'app principale usata per la sincronizzazione con CustomWatchface (AAPS o AAPSCLIENT)
+- Usa un CustomWatchface che implementa viste con chiavi che includono `_Ext1` o `_Ext2` (vedi [Riferimento a chiavi e valori delle chiavi](#cwf-reference-key-and-keyvalue-reference) più sotto)
 
-Note that if main app in phone is AAPSCLIENT and secondary app which broadcast data is AAPSCLIENT2, you will have to enable `Switch external data in watchface` parameter within Custom Watchface dedicated parameter if you use a watchface which use standard views and Ext1 additional views (Ext1 is linked to AAPSCLIENT and Ext2 is linked to AAPSCLIENT2)
+Nota che se l'app principale sul telefono è AAPSCLIENT e l'app secondaria che trasmette i dati è AAPSCLIENT2, devi attivare il parametro `Cambia dati esterni in Watchface` nei parametri dedicati di Custom Watchface, se usi un quadrante che usa le viste standard e le viste aggiuntive Ext1 (Ext1 è collegata ad AAPSCLIENT ed Ext2 è collegata ad AAPSCLIENT2)
 
 Inoltre sono state aggiunte tre nuove viste (`"patient_name"`, `"patient_name_Ext1"` e `"patient_name_Ext2"` *) per includere automaticamente nella watchface il nome del paziente (impostato nelle preferenze di AAPS) (vedi l'esempio qui sotto)
 
@@ -1171,7 +1171,7 @@ Inoltre sono state aggiunte tre nuove viste (`"patient_name"`, `"patient_name_Ex
 
 (cwf-reference-key-and-keyvalue-reference)=
 
-## Key and KeyValue reference
+## Riferimento a chiavi e valori delle chiavi
 
 (cwf-reference-list-of-metadata-keys)=
 
@@ -1179,144 +1179,144 @@ Inoltre sono state aggiunte tre nuove viste (`"patient_name"`, `"patient_name_Ex
 
 (cwf-reference-list-of-standard-metadata-keys)=
 
-#### List of Standard information metadata keys
+#### Elenco delle chiavi Metadata con informazioni standard
 
-| Chiave             | Commento                                                                                                       |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `"name"`           | Name of custom watchface                                                                                       |
-| `"author"`         | Nome o pseudonimo dell'autore o degli autori                                                                   |
-| `"created_at"`     | Creation (or update) date, be careful `/` is a special character, so if you use it for the date put `\`before |
-| `"cwf_version"`    | Watchface plugin compatible with the design of your watchface                                                  |
-| `"author_version"` | The author can specify here the version of his watchface                                                       |
-| `"comment"`        | Free text that can be used to give some information or limitation of current watchface                         |
+| Chiave             | Commento                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `"name"`           | Nome del quadrante personalizzato                                                                                              |
+| `"author"`         | Nome o pseudonimo dell'autore o degli autori                                                                                   |
+| `"created_at"`     | Data di creazione (o di aggiornamento): attenzione, `/` è un carattere speciale, quindi se lo usi per la data metti prima `\` |
+| `"cwf_version"`    | Plugin Watchface compatibile con il design del tuo quadrante                                                                   |
+| `"author_version"` | L'autore può indicare qui la versione del suo quadrante                                                                        |
+| `"comment"`        | Testo libero che si può usare per dare informazioni o indicare limiti del quadrante attuale                                    |
 
 (cwf-reference-preference-keys)=
 
 #### Chiavi delle preferenze
 
-| Chiave                        | Valore predefinito e commento                                                                                                                                                                                                                                |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"key_show_detailed_iob"`     | true will lock detailed IOB data on view `iob2`, then `iob1` (if visible and not replaced by an icon) will show iob total.<br />false will lock total iob on `iob2`view. can be used if the width of `iob2`is too small to show correctly detailed iob |
-| `"key_show_detailed_delta"`   | false (only if design is not compatible with the width of detailed delta for `delta`and `avg_delta` views)                                                                                                                                                   |
-| `"key_show_bgi"`              | true se il tuo design richiede l'informazione `bgi`                                                                                                                                                                                                          |
-| `"key_show_iob"`              | true se il tuo design richiede le viste `iob1` o `iob2`                                                                                                                                                                                                      |
-| `"key_show_cob"`              | true se il tuo design richiede le viste `cob1` o `cob2`                                                                                                                                                                                                      |
-| `"key_show_delta"`            | true se il tuo design richiede l'informazione `delta`                                                                                                                                                                                                        |
-| `"key_show_avg_delta"`        | true se il tuo design richiede l'informazione `avg_delta`                                                                                                                                                                                                    |
-| `"key_show_temp_target"`      | true se il tuo design richiede l'informazione `tempTarget`                                                                                                                                                                                                   |
-| `"key_show_reservoir_level"`  | true se il tuo design richiede l'informazione `reservoir`                                                                                                                                                                                                    |
-| `"key_show_uploader_battery"` | true se il tuo design richiede l'informazione `uploader_battery` (batteria del telefono)                                                                                                                                                                     |
-| `"key_show_rig_battery"`      | true se il tuo design richiede l'informazione `rig_battery`                                                                                                                                                                                                  |
-| `"key_show_temp_basal"`       | true se il tuo design richiede l'informazione `basalRate`                                                                                                                                                                                                    |
-| `"key_show_direction"`        | true se il tuo design richiede l'informazione `direction` (frecce di variazione della glicemia)                                                                                                                                                              |
-| `"key_show_ago"`              | true se il tuo design richiede l'informazione `timestamp` (minuti trascorsi dall'ultima glicemia ricevuta)                                                                                                                                                   |
-| `"key_show_bg"`               | true se il tuo design richiede l'informazione `sgv` (valore della glicemia)                                                                                                                                                                                  |
-| `"key_show_loop_status"`      | true se il tuo design richiede l'informazione `loop` (stato del loop e tempo trascorso)                                                                                                                                                                      |
-| `"key_show_week_number"`      | true se il tuo design richiede l'informazione `week_number`                                                                                                                                                                                                  |
-| `"key_show_date"`             | true if your design requires `Date`, `Month` or `Day of the week` information                                                                                                                                                                                |
+| Chiave                        | Valore predefinito e commento                                                                                                                                                                                                                                                                 |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"key_show_detailed_iob"`     | true blocca i dati IOB dettagliati sulla vista `iob2`, e allora `iob1` (se visibile e non sostituita da un'icona) mostrerà l'IOB totale.<br />false blocca l'IOB totale sulla vista `iob2`. si può usare se la larghezza di `iob2` è troppo piccola per mostrare bene l'IOB dettagliato |
+| `"key_show_detailed_delta"`   | false (solo se il design non è compatibile con la larghezza del delta dettagliato per le viste `delta` e `avg_delta`)                                                                                                                                                                         |
+| `"key_show_bgi"`              | true se il tuo design richiede l'informazione `bgi`                                                                                                                                                                                                                                           |
+| `"key_show_iob"`              | true se il tuo design richiede le viste `iob1` o `iob2`                                                                                                                                                                                                                                       |
+| `"key_show_cob"`              | true se il tuo design richiede le viste `cob1` o `cob2`                                                                                                                                                                                                                                       |
+| `"key_show_delta"`            | true se il tuo design richiede l'informazione `delta`                                                                                                                                                                                                                                         |
+| `"key_show_avg_delta"`        | true se il tuo design richiede l'informazione `avg_delta`                                                                                                                                                                                                                                     |
+| `"key_show_temp_target"`      | true se il tuo design richiede l'informazione `tempTarget`                                                                                                                                                                                                                                    |
+| `"key_show_reservoir_level"`  | true se il tuo design richiede l'informazione `reservoir`                                                                                                                                                                                                                                     |
+| `"key_show_uploader_battery"` | true se il tuo design richiede l'informazione `uploader_battery` (batteria del telefono)                                                                                                                                                                                                      |
+| `"key_show_rig_battery"`      | true se il tuo design richiede l'informazione `rig_battery`                                                                                                                                                                                                                                   |
+| `"key_show_temp_basal"`       | true se il tuo design richiede l'informazione `basalRate`                                                                                                                                                                                                                                     |
+| `"key_show_direction"`        | true se il tuo design richiede l'informazione `direction` (frecce di variazione della glicemia)                                                                                                                                                                                               |
+| `"key_show_ago"`              | true se il tuo design richiede l'informazione `timestamp` (minuti trascorsi dall'ultima glicemia ricevuta)                                                                                                                                                                                    |
+| `"key_show_bg"`               | true se il tuo design richiede l'informazione `sgv` (valore della glicemia)                                                                                                                                                                                                                   |
+| `"key_show_loop_status"`      | true se il tuo design richiede l'informazione `loop` (stato del loop e tempo trascorso)                                                                                                                                                                                                       |
+| `"key_show_week_number"`      | true se il tuo design richiede l'informazione `week_number`                                                                                                                                                                                                                                   |
+| `"key_show_date"`             | true se il tuo design richiede le informazioni `Date`, `Month` o `Day of the week`                                                                                                                                                                                                            |
 
 #### Chiavi interne
 
-| Chiave                | Commento                                                                                                                                                                                      |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"filename"`          | This key will be created (or updated) automatically when the watchface is loaded and will contains local zip filename within exports folder                                                   |
-| `"cwf_authorization"` | this key will be created (when the watchface is loaded) and updated each time authorization preference is changed in Wear settings, and it will be used to synchronize authorization to watch |
+| Chiave                | Commento                                                                                                                                                                                                             |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"filename"`          | Questa chiave viene creata (o aggiornata) automaticamente quando il quadrante viene caricato e contiene il nome del file zip locale nella cartella exports                                                           |
+| `"cwf_authorization"` | questa chiave viene creata (quando il quadrante viene caricato) e aggiornata ogni volta che cambia la preferenza di autorizzazione nelle impostazioni di Wear; serve a sincronizzare l'autorizzazione con l'orologio |
 
 (cwf-reference-list-of-general-parameters)=
 
 ### Elenco dei parametri generali
 
-| Chiave                   | Commento                                                                                                                                                                                                                                                  |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"highColor"`            | `"#FFFF00"`(default Yellow): Color of BG value, trend arrows and bg value in graph if bg is above upper limit (Hyper)                                                                                                                                     |
-| `"midColor"`             | `"#00FF00"`(default Green): Color of BG value, trend arrows and bg value in graph if bg is within range                                                                                                                                                   |
-| `"lowColor"`             | `"#FF0000"`(default Red): Color of BG value, trend arrows and bg value in graph if bg is below lower limit (Hypo)                                                                                                                                         |
-| `"lowBatColor"`          | `"#E53935"`(predefinito rosso scuro): colore di `uploader_battery` quando il valore è basso (sotto il 30%)                                                                                                                                                |
-| `"carbColor"`            | `"#FB8C00"`(default Orange): Color of Carbs points within graph                                                                                                                                                                                           |
-| `"basalBackgroundColor"` | `"#0000FF"`(default Dark blue): Color of TBR curve within graph                                                                                                                                                                                           |
-| `"basalCenterColor"`     | `"#64B5F6"`(default Light blue): Color of Bolus or SMB points within graph                                                                                                                                                                                |
-| `"gridColor"`            | `"#FFFFFF"`(default White): Color of lines and text scale within graph                                                                                                                                                                                    |
-| `"pointSize"`            | 2 (predefinito): dimensione dei punti nel grafico (1 per punti piccoli, 2 per punti grandi)                                                                                                                                                               |
-| `"enableSecond"`         | false (default): specify if watchface will manage seconds or not within `time`, `second` or `second_hand` views. it's important to be consistent between view visibility and this overall setting that will allow update every second of time information |
-| `"dayNameFormat"`        | "E" (predefinito): da "E" a "EEEE" indica il formato del nome del giorno (numero, nome breve, nome completo)                                                                                                                                              |
-| `"monthFormat"`          | "MMM" (predefinito): da "M" a "MMMM" indica il formato del mese (numero, nome breve, nome completo)                                                                                                                                                       |
+| Chiave                   | Commento                                                                                                                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"highColor"`            | `"#FFFF00"`(predefinito Giallo): colore del valore della glicemia, delle frecce di tendenza e del valore della glicemia nel grafico se la glicemia è sopra il limite superiore (Iperglicemia)                                                                            |
+| `"midColor"`             | `"#00FF00"`(predefinito Verde): colore del valore della glicemia, delle frecce di tendenza e del valore della glicemia nel grafico se la glicemia è nell'intervallo                                                                                                      |
+| `"lowColor"`             | `"#FF0000"`(predefinito Rosso): colore del valore della glicemia, delle frecce di tendenza e del valore della glicemia nel grafico se la glicemia è sotto il limite inferiore (Ipoglicemia)                                                                              |
+| `"lowBatColor"`          | `"#E53935"`(predefinito rosso scuro): colore di `uploader_battery` quando il valore è basso (sotto il 30%)                                                                                                                                                               |
+| `"carbColor"`            | `"#FB8C00"`(predefinito Arancione): colore dei punti dei CHO nel grafico                                                                                                                                                                                                 |
+| `"basalBackgroundColor"` | `"#0000FF"`(predefinito Blu scuro): colore della curva TBR nel grafico                                                                                                                                                                                                   |
+| `"basalCenterColor"`     | `"#64B5F6"`(predefinito Azzurro): colore dei punti di Bolo o SMB nel grafico                                                                                                                                                                                             |
+| `"gridColor"`            | `"#FFFFFF"`(predefinito Bianco): colore delle linee e del testo della scala nel grafico                                                                                                                                                                                  |
+| `"pointSize"`            | 2 (predefinito): dimensione dei punti nel grafico (1 per punti piccoli, 2 per punti grandi)                                                                                                                                                                              |
+| `"enableSecond"`         | false (predefinito): indica se il quadrante gestirà i secondi o no nelle viste `time`, `second` o `second_hand`. è importante che la visibilità delle viste e questa impostazione generale siano coerenti: questa impostazione permette di aggiornare l'ora ogni secondo |
+| `"dayNameFormat"`        | "E" (predefinito): da "E" a "EEEE" indica il formato del nome del giorno (numero, nome breve, nome completo)                                                                                                                                                             |
+| `"monthFormat"`          | "MMM" (predefinito): da "M" a "MMMM" indica il formato del mese (numero, nome breve, nome completo)                                                                                                                                                                      |
 
 (cwf-reference-list-of-hardcoded-resource-files)=
 
-### List of HardCoded resource files
+### Elenco dei file di risorse predefiniti (HardCoded)
 
-For most images, High and Low suffix allow tuning of image according to BG level (in Range, Hyper or Hypo)
+Per la maggior parte delle immagini, i suffissi High e Low permettono di regolare l'immagine in base al livello della glicemia (nell'intervallo, Iperglicemia o Ipoglicemia)
 
-| Filenames                                                       | Commento                                                                                                                                                                                                             |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CustomWatchface                                                 | Image shown for watchface selection and within Wear plugin                                                                                                                                                           |
-| Background,<br />BackgroundHigh,<br />BackgroundLow | nessuna (predefinito nero): immagine di sfondo. background is always visible and default color is black if no image provided. Color can be modified to fit watchface design                                          |
-| CoverChart,<br />CoverChartHigh,<br />CoverChartLow | none (default): Image in front of Chart (transparency should be available to see Chart behind) Can be used to limit boundaries of graph                                                                              |
-| CoverPlate,<br />CoverPlateHigh,<br />CoverPlateLow | simple dial (default): image in front of all text values. la trasparenza è obbligatoria per vedere tutti i valori che stanno dietro                                                                                  |
-| HourHand,<br />HourHandHigh,<br />HourHandLow       | hour_hand (predefinito): immagine della lancetta delle ore. viene fornita un'immagine predefinita, che si può colorare per adattarla al design analogico. Note axis for rotation will be the center of the image     |
-| MinuteHand,<br />MinuteHandHigh,<br />MinuteHandLow | minute_hand (predefinito): immagine della lancetta dei minuti. viene fornita un'immagine predefinita, che si può colorare per adattarla al design analogico. Note axis for rotation will be the center of the image  |
-| SecondHand,<br />SecondHandHigh,<br />SecondHandLow | second_hand (predefinito): immagine della lancetta dei secondi. viene fornita un'immagine predefinita, che si può colorare per adattarla al design analogico. Note axis for rotation will be the center of the image |
-| ArrowNone                                                       | ?? (default): image shown when no valid arrow is available.                                                                                                                                                          |
-| ArrowDoubleUp                                                   | ↑↑ (predefinito): immagine della doppia freccia in su                                                                                                                                                                |
-| ArrowSingleUp                                                   | ↑ (predefinito): immagine della freccia singola in su                                                                                                                                                                |
-| Arrow45Up                                                       | ↗ (default): image of fortyfive arrow up                                                                                                                                                                             |
-| ArrowFlat                                                       | → (default): image of flat arrow                                                                                                                                                                                     |
-| Arrow45Down                                                     | ↘ (default): image of fortyfive arrow down                                                                                                                                                                           |
-| ArrowSingleDown                                                 | ↓ (predefinito): immagine della freccia singola in giù                                                                                                                                                               |
-| ArrowDoubleDown                                                 | ↓↓ (predefinito): immagine della doppia freccia in giù                                                                                                                                                               |
+| Nomi dei file                                                   | Commento                                                                                                                                                                                                                |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CustomWatchface                                                 | Immagine mostrata per la selezione del quadrante e nel plugin Wear                                                                                                                                                      |
+| Background,<br />BackgroundHigh,<br />BackgroundLow | nessuna (predefinito nero): immagine di sfondo. lo sfondo è sempre visibile e il colore predefinito è nero se non viene fornita nessuna immagine. Il colore può essere modificato per adattarlo al design del quadrante |
+| CoverChart,<br />CoverChartHigh,<br />CoverChartLow | nessuna (predefinito): immagine davanti al grafico (deve esserci trasparenza per vedere il grafico dietro). Si può usare per limitare i bordi del grafico                                                               |
+| CoverPlate,<br />CoverPlateHigh,<br />CoverPlateLow | semplice quadrante (predefinito): immagine davanti a tutti i valori di testo. la trasparenza è obbligatoria per vedere tutti i valori che stanno dietro                                                                 |
+| HourHand,<br />HourHandHigh,<br />HourHandLow       | hour_hand (predefinito): immagine della lancetta delle ore. viene fornita un'immagine predefinita, che si può colorare per adattarla al design analogico. Nota che l'asse di rotazione sarà il centro dell'immagine     |
+| MinuteHand,<br />MinuteHandHigh,<br />MinuteHandLow | minute_hand (predefinito): immagine della lancetta dei minuti. viene fornita un'immagine predefinita, che si può colorare per adattarla al design analogico. Nota che l'asse di rotazione sarà il centro dell'immagine  |
+| SecondHand,<br />SecondHandHigh,<br />SecondHandLow | second_hand (predefinito): immagine della lancetta dei secondi. viene fornita un'immagine predefinita, che si può colorare per adattarla al design analogico. Nota che l'asse di rotazione sarà il centro dell'immagine |
+| ArrowNone                                                       | ?? (predefinito): immagine mostrata quando non c'è nessuna freccia valida.                                                                                                                                              |
+| ArrowDoubleUp                                                   | ↑↑ (predefinito): immagine della doppia freccia in su                                                                                                                                                                   |
+| ArrowSingleUp                                                   | ↑ (predefinito): immagine della freccia singola in su                                                                                                                                                                   |
+| Arrow45Up                                                       | ↗ (predefinito): immagine della freccia a quarantacinque gradi in su                                                                                                                                                    |
+| ArrowFlat                                                       | → (predefinito): immagine della freccia orizzontale                                                                                                                                                                     |
+| Arrow45Down                                                     | ↘ (predefinito): immagine della freccia a quarantacinque gradi in giù                                                                                                                                                   |
+| ArrowSingleDown                                                 | ↓ (predefinito): immagine della freccia singola in giù                                                                                                                                                                  |
+| ArrowDoubleDown                                                 | ↓↓ (predefinito): immagine della doppia freccia in giù                                                                                                                                                                  |
 
-For each above filenames, extension can be either `.jpg`, `.png` or `.svg`. Ma attenzione: `.jpg` non gestisce la trasparenza (quindi la maggior parte dei file dovrebbe essere .png o .svg, per non nascondere le viste che stanno dietro...)
+Per ognuno dei nomi di file qui sopra, l'estensione può essere `.jpg`, `.png` o `.svg`. Ma attenzione: `.jpg` non gestisce la trasparenza (quindi la maggior parte dei file dovrebbe essere .png o .svg, per non nascondere le viste che stanno dietro...)
 
 (cwf-reference-list-of-view-keys)=
 
-### List of View keys
+### Elenco delle chiavi View
 
-This list is sorted from background to foreground this is very important when you organize your watchface to know this order because some image or text can be hidden by other images.
+Questo elenco è ordinato dallo sfondo al primo piano. È molto importante conoscere questo ordine quando organizzi il tuo quadrante, perché alcune immagini o testi possono essere nascosti da altre immagini.
 
-Note: all keys including `_Ext1` or `_Ext2` at the end are new and dedicated for multi users Watchfaces.
+Nota: tutte le chiavi che contengono `_Ext1` o `_Ext2` alla fine sono nuove e dedicate ai quadranti multiutente.
 
-| Chiave                                                                                 | Tipo di vista        | Data attached                                                                                                                         | Chiave DynData                                                                                                                                   |
-| -------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"background"`                                                                         | Image View           |                                                                                                                                       |                                                                                                                                                  |
-| `"chart"`                                                                              | Chart View specifica | Curve grafiche                                                                                                                        |                                                                                                                                                  |
-| `"cover_chart"`                                                                        | Image View           |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext1"`                                                                          | Text View            |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext2"`                                                                          | Text View            |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext3"`                                                                          | Text View            |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext4"`                                                                          | Text View            |                                                                                                                                       |                                                                                                                                                  |
-| `"patient_name"` *<br/>`"patient_name_Ext1"` *<br/>`"patient_name_Ext2"` * | Text View            | Patient Name                                                                                                                          |                                                                                                                                                  |
-| `"iob1"`<br/>`"iob1_Ext1"` *<br/>`"iob1_Ext2"` *                           | Text View            | IOB label or IOB Total                                                                                                                |                                                                                                                                                  |
-| `"iob2"`<br/>`"iob2_Ext1"` *<br/>`"iob2_Ext2"` *                           | Text View            | IOB totale o IOB dettagliato                                                                                                          |                                                                                                                                                  |
-| `"cob1"`<br/>`"cob1_Ext1"` *<br/>`"cob1_Ext2"` *                           | Text View            | Carb label                                                                                                                            |                                                                                                                                                  |
-| `"cob2"`<br/>`"cob2_Ext1"` *<br/>`"cob2_Ext2"` *                           | Text View            | COB Value                                                                                                                             |                                                                                                                                                  |
-| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                        | Text View            | Delta breve (5 min)                                                                                                                   | delta<br/>delta_Ext1<br/>delta_Ext2                                                                                                  |
-| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *            | Text View            | Delta medio (15 min)                                                                                                                  | avg_delta<br/>avg_delta_Ext1<br/>avg_delta_Ext2                                                                                  |
-| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *        | Text View            | Target glicemico (valore singolo o valori target min - max)                                                                           | tempTarget<br/>tempTarget_Ext1<br/>tempTarget_Ext2                                                                                   |
-| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *           | Text View            | Reservoir level                                                                                                                       | reservoir<br/>reservoirLevel<br/>reservoir_Ext1<br/>reservoirLevel_Ext1<br/>reservoir_Ext2<br/>reservoirLevel_Ext2 |
-| `"uploader_battery"`                                                                   | Text View            | livello della batteria del telefono (%)                                                                                               | uploader_battery                                                                                                                                 |
-| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *      | Text View            | livello della batteria del rig (%)                                                                                                    | rig_battery<br/>rig_battery_Ext1<br/>rig_battery_Ext2                                                                            |
-| `"basalRate"`<br/>`"basalRate_Ext1"` *<br/>`"basalRate_Ext2"` *            | Text View            | % o valore assoluto                                                                                                                   |                                                                                                                                                  |
-| `"bgi"`<br/>`"bgi_Ext1"` *<br/>`"bgi_Ext2"` *                              | Text View            | mgdl/(5 min) or mmol/(5 min)                                                                                                          |                                                                                                                                                  |
-| `"status"` *<br/>`"status_Ext1"` *<br/>`"status_Ext2"` *                   | Text View            | Synthesis of IOB (whatever IOB setting in watch), Detailed IOB (according to setting in watch and BGI (according to setting in watch) |                                                                                                                                                  |
-| `"time"`                                                                               | Text View            | HH:MM o HH:MM:SS                                                                                                                      |                                                                                                                                                  |
-| `"hour"`                                                                               | Text View            | HH                                                                                                                                    |                                                                                                                                                  |
-| `"minute"`                                                                             | Text View            | MM                                                                                                                                    |                                                                                                                                                  |
-| `"second"`                                                                             | Text View            | SS                                                                                                                                    |                                                                                                                                                  |
-| `"timePeriod"`                                                                         | Text View            | AM o PM                                                                                                                               |                                                                                                                                                  |
-| `"day_name"`                                                                           | Text View            | nome del giorno (vedi dayNameFormat)                                                                                                  | day_name                                                                                                                                         |
-| `"day"`                                                                                | Text View            | data DD                                                                                                                               | day                                                                                                                                              |
-| `"week_number"`                                                                        | Text View            | (WW) numero della settimana                                                                                                           | week_number                                                                                                                                      |
-| `"month"`                                                                              | Text View            | nome del mese (vedi monthFormat)                                                                                                      |                                                                                                                                                  |
-| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                           | Text View            | min ago since last run and status (color arrows in background), color arrows can be tuned with DynData                                | loop                                                                                                                                             |
-| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *            | Image View           | TrendArrows                                                                                                                           | direction                                                                                                                                        |
-| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *            | Text View            | integer (min ago)                                                                                                                     | timestamp                                                                                                                                        |
-| `"sgv"`<br/>`"sgv_Ext1"` *<br/>`"sgv_Ext2"` *                              | Text View            | sgv value (mgdl or mmol)                                                                                                              | sgv<br />sgvLevel<br/>sgv_Ext1<br />sgvLevel_Ext1<br/>sgv_Ext2<br />sgvLevel_Ext2                                  |
-| `"cover_plate"`                                                                        | Image View           |                                                                                                                                       |                                                                                                                                                  |
-| `"hour_hand"`                                                                          | Image View           |                                                                                                                                       |                                                                                                                                                  |
-| `"minute_hand"`                                                                        | Image View           |                                                                                                                                       |                                                                                                                                                  |
-| `"second_hand"`                                                                        | Image View           |                                                                                                                                       |                                                                                                                                                  |
+| Chiave                                                                                 | Tipo di vista        | Dato collegato                                                                                                                                                           | Chiave DynData                                                                                                                                   |
+| -------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"background"`                                                                         | Image View           |                                                                                                                                                                          |                                                                                                                                                  |
+| `"chart"`                                                                              | Chart View specifica | Curve grafiche                                                                                                                                                           |                                                                                                                                                  |
+| `"cover_chart"`                                                                        | Image View           |                                                                                                                                                                          |                                                                                                                                                  |
+| `"freetext1"`                                                                          | Text View            |                                                                                                                                                                          |                                                                                                                                                  |
+| `"freetext2"`                                                                          | Text View            |                                                                                                                                                                          |                                                                                                                                                  |
+| `"freetext3"`                                                                          | Text View            |                                                                                                                                                                          |                                                                                                                                                  |
+| `"freetext4"`                                                                          | Text View            |                                                                                                                                                                          |                                                                                                                                                  |
+| `"patient_name"` *<br/>`"patient_name_Ext1"` *<br/>`"patient_name_Ext2"` * | Text View            | Nome del Paziente                                                                                                                                                        |                                                                                                                                                  |
+| `"iob1"`<br/>`"iob1_Ext1"` *<br/>`"iob1_Ext2"` *                           | Text View            | etichetta IOB o IOB totale                                                                                                                                               |                                                                                                                                                  |
+| `"iob2"`<br/>`"iob2_Ext1"` *<br/>`"iob2_Ext2"` *                           | Text View            | IOB totale o IOB dettagliato                                                                                                                                             |                                                                                                                                                  |
+| `"cob1"`<br/>`"cob1_Ext1"` *<br/>`"cob1_Ext2"` *                           | Text View            | Etichetta dei CHO                                                                                                                                                        |                                                                                                                                                  |
+| `"cob2"`<br/>`"cob2_Ext1"` *<br/>`"cob2_Ext2"` *                           | Text View            | Valore dei CHO attivi (COB)                                                                                                                                              |                                                                                                                                                  |
+| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                        | Text View            | Delta breve (5 min)                                                                                                                                                      | delta<br/>delta_Ext1<br/>delta_Ext2                                                                                                  |
+| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *            | Text View            | Delta medio (15 min)                                                                                                                                                     | avg_delta<br/>avg_delta_Ext1<br/>avg_delta_Ext2                                                                                  |
+| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *        | Text View            | Target glicemico (valore singolo o valori target min - max)                                                                                                              | tempTarget<br/>tempTarget_Ext1<br/>tempTarget_Ext2                                                                                   |
+| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *           | Text View            | Livello del serbatoio                                                                                                                                                    | reservoir<br/>reservoirLevel<br/>reservoir_Ext1<br/>reservoirLevel_Ext1<br/>reservoir_Ext2<br/>reservoirLevel_Ext2 |
+| `"uploader_battery"`                                                                   | Text View            | livello della batteria del telefono (%)                                                                                                                                  | uploader_battery                                                                                                                                 |
+| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *      | Text View            | livello della batteria del rig (%)                                                                                                                                       | rig_battery<br/>rig_battery_Ext1<br/>rig_battery_Ext2                                                                            |
+| `"basalRate"`<br/>`"basalRate_Ext1"` *<br/>`"basalRate_Ext2"` *            | Text View            | % o valore assoluto                                                                                                                                                      |                                                                                                                                                  |
+| `"bgi"`<br/>`"bgi_Ext1"` *<br/>`"bgi_Ext2"` *                              | Text View            | mg/dl/(5 min) o mmol/(5 min)                                                                                                                                             |                                                                                                                                                  |
+| `"status"` *<br/>`"status_Ext1"` *<br/>`"status_Ext2"` *                   | Text View            | Sintesi di IOB (qualunque sia l'impostazione IOB nell'orologio), IOB dettagliato (in base all'impostazione nell'orologio) e BGI (in base all'impostazione nell'orologio) |                                                                                                                                                  |
+| `"time"`                                                                               | Text View            | HH:MM o HH:MM:SS                                                                                                                                                         |                                                                                                                                                  |
+| `"hour"`                                                                               | Text View            | HH                                                                                                                                                                       |                                                                                                                                                  |
+| `"minute"`                                                                             | Text View            | MM                                                                                                                                                                       |                                                                                                                                                  |
+| `"second"`                                                                             | Text View            | SS                                                                                                                                                                       |                                                                                                                                                  |
+| `"timePeriod"`                                                                         | Text View            | AM o PM                                                                                                                                                                  |                                                                                                                                                  |
+| `"day_name"`                                                                           | Text View            | nome del giorno (vedi dayNameFormat)                                                                                                                                     | day_name                                                                                                                                         |
+| `"day"`                                                                                | Text View            | data DD                                                                                                                                                                  | day                                                                                                                                              |
+| `"week_number"`                                                                        | Text View            | (WW) numero della settimana                                                                                                                                              | week_number                                                                                                                                      |
+| `"month"`                                                                              | Text View            | nome del mese (vedi monthFormat)                                                                                                                                         |                                                                                                                                                  |
+| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                           | Text View            | minuti trascorsi dall'ultima esecuzione e stato (frecce colorate sullo sfondo); le frecce colorate si possono regolare con DynData                                       | loop                                                                                                                                             |
+| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *            | Image View           | TrendArrows                                                                                                                                                              | direction                                                                                                                                        |
+| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *            | Text View            | numero intero (minuti trascorsi)                                                                                                                                         | timestamp                                                                                                                                        |
+| `"sgv"`<br/>`"sgv_Ext1"` *<br/>`"sgv_Ext2"` *                              | Text View            | valore sgv (mg/dl o mmol)                                                                                                                                                | sgv<br />sgvLevel<br/>sgv_Ext1<br />sgvLevel_Ext1<br/>sgv_Ext2<br />sgvLevel_Ext2                                  |
+| `"cover_plate"`                                                                        | Image View           |                                                                                                                                                                          |                                                                                                                                                  |
+| `"hour_hand"`                                                                          | Image View           |                                                                                                                                                                          |                                                                                                                                                  |
+| `"minute_hand"`                                                                        | Image View           |                                                                                                                                                                          |                                                                                                                                                  |
+| `"second_hand"`                                                                        | Image View           |                                                                                                                                                                          |                                                                                                                                                  |
 
-**View added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**Vista aggiunta in Custom Watchface V2.0 o superiore (disponibile con l'apk Wear di AAPS 3.3.0 o superiore)*
 
 (cwf-reference-list-of-json-keys)=
 
@@ -1326,86 +1326,86 @@ Note: all keys including `_Ext1` or `_Ext2` at the end are new and dedicated for
 
 #### Chiavi comuni
 
- that can be used on all view types (Text View, image View, graph view)
+ che si possono usare su tutti i tipi di vista (Text View, Image View, Chart View)
 
-| Chiave                   | tipo    | commento / valore                                                                                                                                                                      |
-| ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"width"`                | int     | larghezza della vista in pixel                                                                                                                                                         |
-| `"height"`               | int     | altezza della vista in pixel                                                                                                                                                           |
-| `"topmargin"`            | int     | margine superiore in pixel                                                                                                                                                             |
-| `"leftmargin"`           | int     | margine sinistro in pixel                                                                                                                                                              |
-| `"rotation"`             | int     | angolo di rotazione in gradi                                                                                                                                                           |
-| `"visibility"`           | string  | vedi la tabella dei valori delle chiavi                                                                                                                                                |
-| `"dynData"`              | string  | key block name that will specify dynamic data to link and associated animation (colors, image, shift, rotation)<br />`"dynData": "customName",` (see below )                     |
-| `"leftOffset"`           | boolean | include this key with key value true to enable horizontal shift (positive or negative value) due to dynData value                                                                      |
-| `"topOffset"`            | boolean | include this key with key value true to enable vertical shift (positive or negative value) due to dynData value                                                                        |
-| `"rotationOffset"`       | boolean | include this key with key value true to enable rotation (positive or negative value) due to dynData value                                                                              |
-| `"twinView"`             | string  | key of the other view (generally the other view also include the twinView parameter with the key of this view in it)                                                                   |
-| `"topOffsetTwinHidden"`  | int     | number of pixel to shift view position vertically if twin view is hidden (positive or negative value)<br />topOffsetTwinHidden = (topOffset twinView - topOffset thisView)/2     |
-| `"leftOffsetTwinHidden"` | int     | number of pixel to shift view position horizontally if twin view is hidden (positive or negative value)<br />leftOffsetTwinHidden= (leftOffset twinView - leftOffset thisView)/2 |
-| `"dynPref"`              | string  | key block name that will specify dynamic pref to link and associated animation (colors, image, shift, rotation)<br />`"dynPref": "customName",` (see below )                     |
+| Chiave                   | tipo    | commento / valore                                                                                                                                                                                              |
+| ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"width"`                | int     | larghezza della vista in pixel                                                                                                                                                                                 |
+| `"height"`               | int     | altezza della vista in pixel                                                                                                                                                                                   |
+| `"topmargin"`            | int     | margine superiore in pixel                                                                                                                                                                                     |
+| `"leftmargin"`           | int     | margine sinistro in pixel                                                                                                                                                                                      |
+| `"rotation"`             | int     | angolo di rotazione in gradi                                                                                                                                                                                   |
+| `"visibility"`           | string  | vedi la tabella dei valori delle chiavi                                                                                                                                                                        |
+| `"dynData"`              | string  | nome del blocco chiave che specifica i dati dinamici da collegare e l'animazione associata (colori, immagine, spostamento, rotazione)<br />`"dynData": "customName",` (vedi sotto )                      |
+| `"leftOffset"`           | boolean | inserisci questa chiave con valore true per attivare lo spostamento orizzontale (valore positivo o negativo) in base al valore di dynData                                                                      |
+| `"topOffset"`            | boolean | inserisci questa chiave con valore true per attivare lo spostamento verticale (valore positivo o negativo) in base al valore di dynData                                                                        |
+| `"rotationOffset"`       | boolean | inserisci questa chiave con valore true per attivare la rotazione (valore positivo o negativo) in base al valore di dynData                                                                                    |
+| `"twinView"`             | string  | chiave dell'altra vista (in genere anche l'altra vista contiene il parametro twinView con la chiave di questa vista)                                                                                           |
+| `"topOffsetTwinHidden"`  | int     | numero di pixel di cui spostare in verticale la posizione della vista se la twin view è nascosta (valore positivo o negativo)<br />topOffsetTwinHidden = (topOffset twinView - topOffset thisView)/2     |
+| `"leftOffsetTwinHidden"` | int     | numero di pixel di cui spostare in orizzontale la posizione della vista se la twin view è nascosta (valore positivo o negativo)<br />leftOffsetTwinHidden= (leftOffset twinView - leftOffset thisView)/2 |
+| `"dynPref"`              | string  | nome del blocco chiave che specifica le preferenze dinamiche da collegare e l'animazione associata (colori, immagine, spostamento, rotazione)<br />`"dynPref": "customName",` (vedi sotto )              |
 
 (cwf-reference-textview-keys)=
 
 #### Chiavi di TextView
 
-| Chiave         | tipo    | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| -------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"textsize"`   | int     | size of font in pixel (keep in mind that font can include top and bottom margin so the real text size will generally be smaller than the number of pixel set). Note that size should be smaller than view height to not be truncated                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `"gravity"`    | string  | vedi la tabella dei valori delle chiavi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `"font"`       | string  | see key value table for available fonts.<br />Can also be font filename (without extension) for fonts included into zip file                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `"fontStyle"`  | string  | vedi la tabella dei valori delle chiavi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `"fontColor"`  | string  | Manage color of the font<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `"allCaps"`    | boolean | true se vuoi il testo in maiuscolo (soprattutto per il nome del giorno o del mese)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `"background"` | string  | `resource_filename` you can include a resource image as background of the text view (resource file will be resized to fit height and width of text view, but keeping image ratio). text value will be in front of background image.<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `"color"`      | string  | Manage the color of view Background or tune color of image (if bitmap only)<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value<br />- For default embedded image (hand, dial) color will be applied directly, for bitmap image (jpg or png) this will apply a saturation gradient filter on image<br />- For svg this parameter will have no effect (color of svg files cannot be modified)<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image |
-| `"textvalue"`  | string  | Key specific to the 4 free text views included into the layout (from freetext1 to freetext4), this allow you to set the text that should be included (can be a label, or just `:` if you want to add a separator between hour view and minute view...)  
-From Custom Watchface plugin v2 (AAPS 3.3), textvalue can be used to include a format string for the other textViews (to use with `dynValue` key and `dynData` or `dynPref`). for example                                                                                                                                                                                                                                                                                                                                                           |
-| `"dynValue"`*  | boolean | true if you want to include raw value in (double). Utile con la chiave `textvalue` se vuoi un formato dedicato per mostrare il valore                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Chiave         | tipo    | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"textsize"`   | int     | dimensione del font in pixel (tieni presente che il font può includere margini sopra e sotto, quindi la dimensione reale del testo in genere sarà più piccola del numero di pixel impostato). Nota che la dimensione deve essere più piccola dell'altezza della vista per non essere tagliata                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `"gravity"`    | string  | vedi la tabella dei valori delle chiavi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `"font"`       | string  | vedi la tabella dei valori delle chiavi per i font disponibili.<br />Può essere anche il nome del file (senza estensione) di un font incluso nel file zip                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `"fontStyle"`  | string  | vedi la tabella dei valori delle chiavi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `"fontColor"`  | string  | Gestisce il colore del font<br />`"#RRGGBB"`: codice colore in formato RGB, valori esadecimali; #FF0000 è rosso<br />`"#AARRGGBB"`: AA contiene l'informazione alpha (trasparenza), 00 è trasparente, FF è opaco<br />`"bgColor"`: il keyValue bgColor è un modo semplice per usare highColor, midColor o lowColor in base al valore della glicemia                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `"allCaps"`    | boolean | true se vuoi il testo in maiuscolo (soprattutto per il nome del giorno o del mese)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `"background"` | string  | `resource_filename`: puoi inserire un'immagine di risorsa come sfondo della vista di testo (il file viene ridimensionato per adattarsi all'altezza e alla larghezza della vista di testo, mantenendo le proporzioni dell'immagine). il valore di testo sarà davanti all'immagine di sfondo.<br />- Nota che questa chiave si può usare anche per la vista `chart`, per impostare uno sfondo personalizzato del grafico, davanti all'immagine di sfondo                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `"color"`      | string  | Gestisce il colore dello sfondo della vista o regola il colore dell'immagine (solo se è una bitmap)<br />`"#RRGGBB"`: codice colore in formato RGB, valori esadecimali; #FF0000 è rosso<br />`"#AARRGGBB"`: AA contiene l'informazione alpha (trasparenza), 00 è trasparente, FF è opaco<br />`"bgColor"`: il keyValue bgColor è un modo semplice per usare highColor, midColor o lowColor in base al valore della glicemia<br />- Per l'immagine predefinita incorporata (lancetta, quadrante) il colore viene applicato direttamente; per le immagini bitmap (jpg o png) viene applicato all'immagine un filtro a gradiente di saturazione<br />- Per gli svg questo parametro non ha effetto (il colore dei file svg non si può modificare)<br />- Nota che questa chiave si può usare anche per la vista `chart`, per impostare uno sfondo personalizzato del grafico, davanti all'immagine di sfondo |
+| `"textvalue"`  | string  | Chiave specifica per le 4 viste di testo libero incluse nel layout (da freetext1 a freetext4): ti permette di impostare il testo da mostrare (può essere un'etichetta, o semplicemente `:` se vuoi aggiungere un separatore tra la vista dell'ora e quella dei minuti...)  
+Dal plugin Custom Watchface v2 (AAPS 3.3), textvalue può essere usato per inserire una stringa di formato per le altre textView (da usare con la chiave `dynValue` e con `dynData` o `dynPref`). per esempio                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `"dynValue"`*  | boolean | true se vuoi includere il valore grezzo in (double). Utile con la chiave `textvalue` se vuoi un formato dedicato per mostrare il valore                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
-**Key added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**Chiave aggiunta in Custom Watchface V2.0 o superiore (disponibile con l'apk Wear di AAPS 3.3.0 o superiore)*
 
 (cwf-reference-imageview-keys)=
 
 #### Chiavi di ImageView
 
-| Chiave    | tipo   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| --------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"color"` | string | Manage the color of view Background or tune color of image (if bitmap only)<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value<br />- For default embedded image (hand, dial) color will be applied directly, for bitmap image (jpg or png) this will apply a saturation gradient filter on image<br />- For svg this parameter will have no effect (color of svg files cannot be modified)<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image |
+| Chiave    | tipo   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"color"` | string | Gestisce il colore dello sfondo della vista o regola il colore dell'immagine (solo se è una bitmap)<br />`"#RRGGBB"`: codice colore in formato RGB, valori esadecimali; #FF0000 è rosso<br />`"#AARRGGBB"`: AA contiene l'informazione alpha (trasparenza), 00 è trasparente, FF è opaco<br />`"bgColor"`: il keyValue bgColor è un modo semplice per usare highColor, midColor o lowColor in base al valore della glicemia<br />- Per l'immagine predefinita incorporata (lancetta, quadrante) il colore viene applicato direttamente; per le immagini bitmap (jpg o png) viene applicato all'immagine un filtro a gradiente di saturazione<br />- Per gli svg questo parametro non ha effetto (il colore dei file svg non si può modificare)<br />- Nota che questa chiave si può usare anche per la vista `chart`, per impostare uno sfondo personalizzato del grafico, davanti all'immagine di sfondo |
 
 (cwf-reference-chartview-keys)=
 
 #### Chiavi di ChartView
 
-| Chiave         | tipo   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| -------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"color"`      | string | Manage the color of view Background or tune color of image (if bitmap only)<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value<br />- For default embedded image (hand, dial) color will be applied directly, for bitmap image (jpg or png) this will apply a saturation gradient filter on image<br />- For svg this parameter will have no effect (color of svg files cannot be modified)<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image |
-| `"background"` | string | `resource_filename` you can include a resource image as background of the text view (resource file will be resized to fit height and width of text view, but keeping image ratio). text value will be in front of background image.<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Chiave         | tipo   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"color"`      | string | Gestisce il colore dello sfondo della vista o regola il colore dell'immagine (solo se è una bitmap)<br />`"#RRGGBB"`: codice colore in formato RGB, valori esadecimali; #FF0000 è rosso<br />`"#AARRGGBB"`: AA contiene l'informazione alpha (trasparenza), 00 è trasparente, FF è opaco<br />`"bgColor"`: il keyValue bgColor è un modo semplice per usare highColor, midColor o lowColor in base al valore della glicemia<br />- Per l'immagine predefinita incorporata (lancetta, quadrante) il colore viene applicato direttamente; per le immagini bitmap (jpg o png) viene applicato all'immagine un filtro a gradiente di saturazione<br />- Per gli svg questo parametro non ha effetto (il colore dei file svg non si può modificare)<br />- Nota che questa chiave si può usare anche per la vista `chart`, per impostare uno sfondo personalizzato del grafico, davanti all'immagine di sfondo |
+| `"background"` | string | `resource_filename`: puoi inserire un'immagine di risorsa come sfondo della vista di testo (il file viene ridimensionato per adattarsi all'altezza e alla larghezza della vista di testo, mantenendo le proporzioni dell'immagine). il valore di testo sarà davanti all'immagine di sfondo.<br />- Nota che questa chiave si può usare anche per la vista `chart`, per impostare uno sfondo personalizzato del grafico, davanti all'immagine di sfondo                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 (cwf-reference-key-values)=
 
 ### Valori delle chiavi
 
-| Valore della chiave          | chiave     | comment                                                                           |
-| ---------------------------- | ---------- | --------------------------------------------------------------------------------- |
-| `"gone"`                     | visibility | vista nascosta                                                                    |
-| `"visible"`                  | visibility | view visible in watchface (but visibility can be enable or disable in parameters) |
-| `"center"`                   | gravity    | il testo è centrato in verticale e in orizzontale nella vista                     |
-| `"left"`                     | gravity    | il testo è centrato in verticale ma allineato a sinistra nella vista              |
-| `"right"`                    | gravity    | il testo è centrato in verticale ma allineato a destra nella vista                |
-| `"sans_serif"`               | font       |                                                                                   |
-| `"default"`                  | font       |                                                                                   |
-| `"default_bold"`             | font       |                                                                                   |
-| `"monospace"`                | font       |                                                                                   |
-| `"serif"`                    | font       |                                                                                   |
-| `"roboto_condensed_bold"`    | font       |                                                                                   |
-| `"roboto_condensed_light"`   | font       |                                                                                   |
-| `"roboto_condensed_regular"` | font       |                                                                                   |
-| `"roboto_slab_light"`        | font       |                                                                                   |
-| `"normal"`                   | fontStyle  |                                                                                   |
-| `"bold"`                     | fontStyle  |                                                                                   |
-| `"bold_italic"`              | fontStyle  |                                                                                   |
-| `"italic"`                   | fontStyle  |                                                                                   |
+| Valore della chiave          | chiave     | comment                                                                                         |
+| ---------------------------- | ---------- | ----------------------------------------------------------------------------------------------- |
+| `"gone"`                     | visibility | vista nascosta                                                                                  |
+| `"visible"`                  | visibility | vista visibile nel quadrante (ma la visibilità può essere attivata o disattivata nei parametri) |
+| `"center"`                   | gravity    | il testo è centrato in verticale e in orizzontale nella vista                                   |
+| `"left"`                     | gravity    | il testo è centrato in verticale ma allineato a sinistra nella vista                            |
+| `"right"`                    | gravity    | il testo è centrato in verticale ma allineato a destra nella vista                              |
+| `"sans_serif"`               | font       |                                                                                                 |
+| `"default"`                  | font       |                                                                                                 |
+| `"default_bold"`             | font       |                                                                                                 |
+| `"monospace"`                | font       |                                                                                                 |
+| `"serif"`                    | font       |                                                                                                 |
+| `"roboto_condensed_bold"`    | font       |                                                                                                 |
+| `"roboto_condensed_light"`   | font       |                                                                                                 |
+| `"roboto_condensed_regular"` | font       |                                                                                                 |
+| `"roboto_slab_light"`        | font       |                                                                                                 |
+| `"normal"`                   | fontStyle  |                                                                                                 |
+| `"bold"`                     | fontStyle  |                                                                                                 |
+| `"bold_italic"`              | fontStyle  |                                                                                                 |
+| `"italic"`                   | fontStyle  |                                                                                                 |
 
 (cwf-reference-dyndata-keys)=
 
@@ -1413,85 +1413,85 @@ From Custom Watchface plugin v2 (AAPS 3.3), textvalue can be used to include a f
 
 | Chiave                    | tipo   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"dynData"`               | blocco | define the block of all dynamic data blocks that will be used for the views. generally after the last view.<br />All the keys defined within this block will be used as key Value within view block:<br />`"dynData": { dynData blocks }`<br />and each block is defined by a custom name and several keys inside:<br />`"customName": { one dynData block }`                                                                                                                                           |
-| `"valueKey"`              | string | name of dynamic data to use (generally same that associated view key).<br />If not existing, the default will be the values used for the view that uses this block. <br />for example you can define one block to customize battery level percentage without specifying valueKey, and then use the same block to customize uploader_battery and rig_battery                                                                                                                                                       |
-| `"minData"`               | int    | specify the minimum value to take into account for AAPS data : for example if value is sgv (unit mgdl internally), if minData is set to 50, all bg values below 50mgdl will be set to 50.<br />- Note that minData and maxData will be used to calculate dynamic values (in pixel or in degrees).                                                                                                                                                                                                                         |
-| `"maxData"`               | int    | specify the maximum value to take into account for AAPS data : for example if value is sgv (unit mgdl internally), if maxData is set to 330, all bg values above 330mgdl will be set to 330.                                                                                                                                                                                                                                                                                                                                    |
+| `"dynData"`               | blocco | definisce il blocco di tutti i blocchi di dati dinamici usati dalle viste. in genere dopo l'ultima vista.<br />Tutte le chiavi definite in questo blocco vengono usate come valore di chiave nel blocco della vista:<br />`"dynData": { dynData blocks }`<br />e ogni blocco è definito da un nome personalizzato e da diverse chiavi al suo interno:<br />`"customName": { one dynData block }`                                                                                                        |
+| `"valueKey"`              | string | nome del dato dinamico da usare (in genere uguale alla chiave della vista associata).<br />Se non esiste, si useranno per impostazione predefinita i valori usati dalla vista che usa questo blocco. <br />per esempio puoi definire un blocco per personalizzare la percentuale del livello della batteria senza specificare valueKey, e poi usare lo stesso blocco per personalizzare uploader_battery e rig_battery                                                                                            |
+| `"minData"`               | int    | specifica il valore minimo da considerare per i dati di AAPS: per esempio, se il valore è sgv (unità interna mgdl) e minData è impostato a 50, tutti i valori di glicemia sotto 50 mgdl saranno impostati a 50.<br />- Nota che minData e maxData servono a calcolare i valori dinamici (in pixel o in gradi).                                                                                                                                                                                                            |
+| `"maxData"`               | int    | specifica il valore massimo da considerare per i dati di AAPS: per esempio, se il valore è sgv (unità interna mgdl) e maxData è impostato a 330, tutti i valori di glicemia sopra 330 mgdl saranno impostati a 330.                                                                                                                                                                                                                                                                                                             |
 | `"leftOffset"`            | blocco | Indica lo spostamento orizzontale della vista in base ai valori min e max, in pixel.<br />- Contiene la chiave `minValue`, la chiave `maxValue` e la chiave `invalidValue` (facoltativa)<br />- Se i dati sono minori o uguali a minData, la vista viene spostata di minValue pixel; se i dati sono maggiori o uguali a maxData, la vista viene spostata di maxValue pixel<br />Nota: per applicare questo spostamento, `leftOffset` deve essere impostato su true nella vista                                |
 | `"topOffset"`             | blocco | Indica lo spostamento verticale della vista in base ai valori min e max, in pixel.<br />- Contiene la chiave `minValue`, la chiave `maxValue` e la chiave `invalidValue` (facoltativa)<br />- Se i dati sono minori o uguali a minData, la vista viene spostata di minValue pixel; se i dati sono maggiori o uguali a maxData, la vista viene spostata di maxValue pixel<br />Nota: per applicare questo spostamento, topOffset deve essere impostato su true nella vista                                     |
 | `"rotationOffset"`        | blocco | Indica l'angolo di rotazione in gradi della vista in base ai valori min e max.<br />- Contiene la chiave `minValue`, la chiave `maxValue` e la chiave `invalidValue` (facoltativa)<br />- Se i dati sono minori o uguali a `minData`, la vista ruota di `minValue` gradi; se i dati sono maggiori o uguali a `maxData`, la vista ruota di `maxValue` gradi<br />Nota: per applicare questa rotazione, `rotationOffset` deve essere impostato su true nella vista                                              |
 | `"dynValue"`*             | blocco | Indica la conversione dynValue dal range min e max ai valori min e max.<br />- Contiene la chiave `minValue`, la chiave `maxValue` e la chiave `invalidValue` (facoltativa)<br />- Se i dati sono minori o uguali a `minData`, il dynValue inviato sarà minValue (convertito in double); se i dati sono maggiori o uguali a `maxData`, il dynValue calcolato sarà maxValue (convertito in double)<br />Nota: per applicare questa conversione, la chiave `dynValue` deve essere impostata su true nella vista |
-| `"minValue"`              | int    | result value to apply to the view (key only applicable within a leftOffset, topOffset or rotationOffset block)                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `"maxValue"`              | int    | result value to apply to the view (key only applicable within a leftOffset, topOffset or rotationOffset block)                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `"invalidValue"`          | int    | result value to apply to the view if data is invalid (key only applicable within a leftOffset, topOffset or rotationOffset block)                                                                                                                                                                                                                                                                                                                                                                                               |
-| `"invalidImage"`          | string | `resource_filename` to use for the ImageView or background TextView if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| image*1_to_n*           | string | `resource_filename` image to use for each step between minData (or close to minData) with `"image1"` and maxData (or close to maxData) with image*n*<br />If for example your put 5 images (from image1 to image5), the range between minData and maxData will be divided in 5 steps and according to data value, the corresponding image will be shown                                                                                                                                                                   |
-| `"invalidFontColor"`      | string | Manage fontColor steps if the data is invalid<br />`"#RRGGBB"` or `"#AARRGGBB"`: Color to use if an invalid data is received (can be transparent if AA=00)                                                                                                                                                                                                                                                                                                                                                                |
+| `"minValue"`              | int    | valore risultante da applicare alla vista (chiave applicabile solo in un blocco leftOffset, topOffset o rotationOffset)                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `"maxValue"`              | int    | valore risultante da applicare alla vista (chiave applicabile solo in un blocco leftOffset, topOffset o rotationOffset)                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `"invalidValue"`          | int    | valore risultante da applicare alla vista se il dato non è valido (chiave applicabile solo in un blocco leftOffset, topOffset o rotationOffset)                                                                                                                                                                                                                                                                                                                                                                                 |
+| `"invalidImage"`          | string | `resource_filename` da usare per l'ImageView o per lo sfondo del TextView se il dato non è valido                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| image*1_to_n*           | string | immagine `resource_filename` da usare per ogni passo tra minData (o vicino a minData) con `"image1"` e maxData (o vicino a maxData) con image*n*<br />Se per esempio inserisci 5 immagini (da image1 a image5), l'intervallo tra minData e maxData viene diviso in 5 passi e, in base al valore del dato, viene mostrata l'immagine corrispondente                                                                                                                                                                        |
+| `"invalidFontColor"`      | string | Gestisce i passi di fontColor se il dato non è valido<br />`"#RRGGBB"` o `"#AARRGGBB"`: colore da usare se si riceve un dato non valido (può essere trasparente se AA=00)                                                                                                                                                                                                                                                                                                                                                 |
 | fontColor*1_to_n*       | string | Gestisce i passi di fontColor<br />`"#RRGGBB"` o `"#AARRGGBB"`: colore da usare per ogni passo tra minData (o vicino a minData) con `"fontColor1"` e maxData (o vicino a maxData) con fontColor*n*                                                                                                                                                                                                                                                                                                                        |
-| `"invalidColor"`          | string | Manage background color or image color steps if the data is invalid<br />`"#RRGGBB"` or `"#AARRGGBB"`: Color to use if an invalid data is received (can be transparent if AA=00)                                                                                                                                                                                                                                                                                                                                          |
+| `"invalidColor"`          | string | Gestisce i passi del colore di sfondo o del colore dell'immagine se il dato non è valido<br />`"#RRGGBB"` o `"#AARRGGBB"`: colore da usare se si riceve un dato non valido (può essere trasparente se AA=00)                                                                                                                                                                                                                                                                                                              |
 | color*1_to_n*           | string | Gestisce i passi del colore di sfondo o del colore dell'immagine<br />`"#RRGGBB"` o `"#AARRGGBB"`: colore da usare per ogni passo tra minData (o vicino a minData) con `"color1"` e maxData (o vicino a maxData) con color*n*                                                                                                                                                                                                                                                                                             |
-| `"invalidTextSize"`       | int    | Manage text size steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `"invalidTextSize"`       | int    | Gestisce i passi di dimensione del testo se il dato non è valido                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | textsize*1_to_n*        | int    | Gestisce la dimensione del testo da usare per ogni passo tra minData (o vicino a minData) con `"textsize1"` e maxData (o vicino a maxData) con textsize*n*                                                                                                                                                                                                                                                                                                                                                                      |
-| `"invalidLeftOffset"`     | int    | Manage leftOffset steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `"invalidLeftOffset"`     | int    | Gestisce i passi di leftOffset se il dato non è valido                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | leftOffset*1_to_n*      | int    | Gestisce il leftOffset da usare per ogni passo tra minData (o vicino a minData) con `"leftOffset1"` e maxData (o vicino a maxData) con leftOffset*n*<br />Nota: si può usare con dynPref per spostare una vista quando un'altra è nascosta...                                                                                                                                                                                                                                                                             |
-| `"invalidTopOffset"`      | int    | Manage topOffset steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `"invalidTopOffset"`      | int    | Gestisce i passi di topOffset se il dato non è valido                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | topOffset*1_to_n*       | int    | Gestisce il topOffset da usare per ogni passo tra minData (o vicino a minData) con topOffset1 e maxData (o vicino a maxData) con topOffset*n*<br />Nota: si può usare con dynPref per spostare una vista quando un'altra è nascosta...                                                                                                                                                                                                                                                                                    |
-| `"invalidRotationOffset"` | int    | Manage rotationOffset steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `"invalidRotationOffset"` | int    | Gestisce i passi di rotationOffset se il dato non è valido                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | rotationOffset*1_to_n*  | int    | Gestisce il rotationOffset da usare per ogni passo tra minData (o vicino a minData) con rotationOffset1 e maxData (o vicino a maxData) con rotationOffset*n*                                                                                                                                                                                                                                                                                                                                                                    |
-| `"invalidTextvalue"`*     | string | Manage textvalue if the data in invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| textvalue*1_to_n* *     | string | Manage textvalue to use for each step between minData (or close to minData) with textvalue1 and maxData (or close to maxData) with textvalue*n*<br />Note, can include formatting string if `"dynValue"` is set to true within view                                                                                                                                                                                                                                                                                       |
+| `"invalidTextvalue"`*     | string | Gestisce il textvalue se il dato non è valido                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| textvalue*1_to_n* *     | string | Gestisce il textvalue da usare per ogni passo tra minData (o vicino a minData) con textvalue1 e maxData (o vicino a maxData) con textvalue*n*<br />Nota: può includere una stringa di formato se `"dynValue"` è impostato su true nella vista                                                                                                                                                                                                                                                                             |
 
-**Key added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**Chiave aggiunta in Custom Watchface V2.0 o superiore (disponibile con l'apk Wear di AAPS 3.3.0 o superiore)*
 
 (cwf-reference-dyndata-key-values)=
 
 ### Valori delle chiavi DynData
 
-| Valore della chiave                                                                         | chiave   | comment                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"sgv"`<br/>`"sgv_Ext1"` *<br>`"sgv_Ext2"` *                                    | valueKey | default minData = 39 mgdl<br />default maxData = 400 mgdl<br />- Note that real maxData is linked to your sensor and units are always in mgdl for internal values                                                                                     |
-| `"sgvLevel"`<br/>`"sgvLevel_Ext1"` *<br/>`"sgvLevel_Ext2"` *                    | valueKey | default minData = -1 (Hypo)<br />default maxData = 1 (Hyper)<br />if BG is within Range = 0                                                                                                                                                           |
-| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *                 | valueKey | minData predefinito = 1 (doppia freccia in giù)<br />maxData predefinito = 7 (doppia freccia in su)<br />freccia piatta = 4<br />Errore o dati mancanti = 0                                                                                     |
-| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                             | valueKey | default minData = -25 mgdl<br />default maxData = 25 mgdl<br />- Note that real min and maxData can be above, and units are always mgdl for internal values                                                                                           |
-| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *                 | valueKey | default minData = -25 mgdl<br />default maxData = 25 mgdl<br />- Note that real min and maxData can be above, and units are always mgdl for internal values                                                                                           |
-| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *             | valueKey | minData predefinito = 0 (target del profilo)<br />maxData predefinito = 2 (Target Temporaneo)<br />Target adattato dal loop = 1<br/>Informazione predefinita o mancante = 0                                                                     |
-| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *                | valueKey | minData predefinito = 0 U<br />maxData predefinito = 500 U                                                                                                                                                                                                  |
-| `"reservoirLevel"`*<br/>`"reservoirLevel_Ext1"` *<br/>`"reservoirLevel_Ext2"` * | valueKey | minData predefinito = 0 (colore standard)<br/>maxData predefinito = 2 (colore urgente)<br/>Colore di avviso = 1                                                                                                                                       |
-| `"uploader_battery"`                                                                        | valueKey | minData predefinito = 0 %<br />maxData predefinito = 100%                                                                                                                                                                                                   |
-| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *           | valueKey | minData predefinito = 0 %<br />maxData predefinito = 100%                                                                                                                                                                                                   |
-| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *                 | valueKey | minData predefinito = 0 min<br />maxData predefinito = 60 min                                                                                                                                                                                               |
-| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                                | valueKey | default minData = 0 min<br />default maxData = 28 min<br />- Note that status arrows are in green below 14 min and in red above 14 min so if you put 2 images, you can replace status background with your custom images with default min and maxData |
-| `"day"`                                                                                     | valueKey | minData predefinito = 1<br />maxData predefinito = 31                                                                                                                                                                                                       |
-| `"day_name"`                                                                                | valueKey | minData predefinito = 1<br />maxData predefinito = 7                                                                                                                                                                                                        |
-| `"month"`                                                                                   | valueKey | minData predefinito = 1<br />maxData predefinito = 12                                                                                                                                                                                                       |
-| `"week_number"`                                                                             | valueKey | minData predefinito = 1<br />maxData predefinito = 53                                                                                                                                                                                                       |
+| Valore della chiave                                                                         | chiave   | comment                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"sgv"`<br/>`"sgv_Ext1"` *<br>`"sgv_Ext2"` *                                    | valueKey | minData predefinito = 39 mgdl<br />maxData predefinito = 400 mgdl<br />- Nota che il vero maxData dipende dal tuo sensore e che i valori interni sono sempre in mgdl                                                                                                                 |
+| `"sgvLevel"`<br/>`"sgvLevel_Ext1"` *<br/>`"sgvLevel_Ext2"` *                    | valueKey | minData predefinito = -1 (Ipoglicemia)<br />maxData predefinito = 1 (Iperglicemia)<br />se la glicemia è nell'intervallo = 0                                                                                                                                                         |
+| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *                 | valueKey | minData predefinito = 1 (doppia freccia in giù)<br />maxData predefinito = 7 (doppia freccia in su)<br />freccia piatta = 4<br />Errore o dati mancanti = 0                                                                                                                    |
+| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                             | valueKey | minData predefinito = -25 mgdl<br />maxData predefinito = 25 mgdl<br />- Nota che i veri minData e maxData possono essere più alti, e che i valori interni sono sempre in mgdl                                                                                                       |
+| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *                 | valueKey | minData predefinito = -25 mgdl<br />maxData predefinito = 25 mgdl<br />- Nota che i veri minData e maxData possono essere più alti, e che i valori interni sono sempre in mgdl                                                                                                       |
+| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *             | valueKey | minData predefinito = 0 (target del profilo)<br />maxData predefinito = 2 (Target Temporaneo)<br />Target adattato dal loop = 1<br/>Informazione predefinita o mancante = 0                                                                                                    |
+| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *                | valueKey | minData predefinito = 0 U<br />maxData predefinito = 500 U                                                                                                                                                                                                                                 |
+| `"reservoirLevel"`*<br/>`"reservoirLevel_Ext1"` *<br/>`"reservoirLevel_Ext2"` * | valueKey | minData predefinito = 0 (colore standard)<br/>maxData predefinito = 2 (colore urgente)<br/>Colore di avviso = 1                                                                                                                                                                      |
+| `"uploader_battery"`                                                                        | valueKey | minData predefinito = 0 %<br />maxData predefinito = 100%                                                                                                                                                                                                                                  |
+| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *           | valueKey | minData predefinito = 0 %<br />maxData predefinito = 100%                                                                                                                                                                                                                                  |
+| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *                 | valueKey | minData predefinito = 0 min<br />maxData predefinito = 60 min                                                                                                                                                                                                                              |
+| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                                | valueKey | minData predefinito = 0 min<br />maxData predefinito = 28 min<br />- Nota che le frecce di stato sono verdi sotto i 14 min e rosse sopra i 14 min: quindi, se inserisci 2 immagini, puoi sostituire lo sfondo dello stato con le tue immagini usando i minData e maxData predefiniti |
+| `"day"`                                                                                     | valueKey | minData predefinito = 1<br />maxData predefinito = 31                                                                                                                                                                                                                                      |
+| `"day_name"`                                                                                | valueKey | minData predefinito = 1<br />maxData predefinito = 7                                                                                                                                                                                                                                       |
+| `"month"`                                                                                   | valueKey | minData predefinito = 1<br />maxData predefinito = 12                                                                                                                                                                                                                                      |
+| `"week_number"`                                                                             | valueKey | minData predefinito = 1<br />maxData predefinito = 53                                                                                                                                                                                                                                      |
 
-**Key added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**Chiave aggiunta in Custom Watchface V2.0 o superiore (disponibile con l'apk Wear di AAPS 3.3.0 o superiore)*
 
 (cwf-reference-dynpref-keys)=
 
 ### Chiavi DynPref
 
-| Chiave           | tipo   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"dynPref"`      | blocco | define the block of all dynamic preference blocks that will be used for the views. Generally after the last view or after the dynData block.<br />All the keys defined within this block will be used as key Value within view block:<br />`"dynPref": { dynPref blocks }`<br />and each block is defined by a custom name and several keys inside:<br />`"customName": { one dynPref block }`                                                                                                                 |
-| `"dynPref"`      | string | *Within a view Block*<br />name of dynamic dynPref block to use (generally same that associated view key or associated preference).                                                                                                                                                                                                                                                                                                                                                                                              |
-| `"dynPref"`      | string | *In un blocco dynData parziale incluso in un blocco dynPref*<br />nome del blocco dynPref dinamico da usare per completare il blocco dynData. Questo ti permette di regolare un blocco dynData in base a più preferenze                                                                                                                                                                                                                                                                                                          |
-| `"dynPrefColor"` | string | questa chiave è specifica del blocco principale con tutti i colori principali (highColor, midColor, lowColor, colori del grafico...). you will use it if you want to tune main colors according to preferences                                                                                                                                                                                                                                                                                                                         |
-| `"prefKey"`      | string | specify the preference key Value that will be used to get user preferences (see [PrefKey values](#cwf-reference-prefkey-values) below). This key should be used within a `dynPref` block.<br />Then according to preference key, the `dynPref`block should contains as many keys than prefKey has values.<br />Note that most of the time preferences are "Boolean" so you should find within the dynPref block these two dynData blocks: <br />`"true": { dynData Block },`<br />`"false": { dynData Block }` |
-| `"true"`         | blocco | most preferences will set a boolean `"true"` or `"false"`. You will specify the dynData block to use if preference selected by user is true.<br />Note that if the block also contains a `"dynPref":`key, the dynData block will be merged with other block. This allow you to tune for example color according to one preference, and textsize according to another preference                                                                                                                                                  |
-| `"false"`        | blocco | most preferences will set a boolean `"true"` or `"false"`. You will specify the dynData block to use if preference selected by user is false.<br />Note that if the block also contains a `"dynPref":`key, the dynData block will be merged with other block. This allow you to tune for example color according to one preference, and textsize according to another preference                                                                                                                                                 |
+| Chiave           | tipo   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"dynPref"`      | blocco | definisce il blocco di tutti i blocchi di preferenze dinamiche usati dalle viste. In genere dopo l'ultima vista o dopo il blocco dynData.<br />Tutte le chiavi definite in questo blocco vengono usate come valore di chiave nel blocco della vista:<br />`"dynPref": { dynPref blocks }`<br />e ogni blocco è definito da un nome personalizzato e da diverse chiavi al suo interno:<br />`"customName": { one dynPref block }`                                                                                                                           |
+| `"dynPref"`      | string | *In un blocco vista*<br />nome del blocco dynPref dinamico da usare (in genere uguale alla chiave della vista associata o alla preferenza associata).                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `"dynPref"`      | string | *In un blocco dynData parziale incluso in un blocco dynPref*<br />nome del blocco dynPref dinamico da usare per completare il blocco dynData. Questo ti permette di regolare un blocco dynData in base a più preferenze                                                                                                                                                                                                                                                                                                                                                      |
+| `"dynPrefColor"` | string | questa chiave è specifica del blocco principale con tutti i colori principali (highColor, midColor, lowColor, colori del grafico...). la userai se vuoi regolare i colori principali in base alle preferenze                                                                                                                                                                                                                                                                                                                                                                       |
+| `"prefKey"`      | string | specifica il valore della chiave della preferenza usata per leggere le preferenze dell'utente (vedi [Valori di PrefKey](#cwf-reference-prefkey-values) più sotto). Questa chiave va usata in un blocco `dynPref`.<br />In base alla chiave della preferenza, il blocco `dynPref` deve contenere tante chiavi quanti sono i valori di prefKey.<br />Nota che nella maggior parte dei casi le preferenze sono "Boolean", quindi nel blocco dynPref troverai questi due blocchi dynData: <br />`"true": { dynData Block },`<br />`"false": { dynData Block }` |
+| `"true"`         | blocco | la maggior parte delle preferenze imposta un valore booleano `"true"` o `"false"`. Indichi il blocco dynData da usare se la preferenza scelta dall'utente è true.<br />Nota che se il blocco contiene anche una chiave `"dynPref":`, il blocco dynData verrà unito all'altro blocco. Questo ti permette di regolare per esempio il colore in base a una preferenza e la dimensione del testo in base a un'altra preferenza                                                                                                                                                   |
+| `"false"`        | blocco | la maggior parte delle preferenze imposta un valore booleano `"true"` o `"false"`. Indichi il blocco dynData da usare se la preferenza scelta dall'utente è false.<br />Nota che se il blocco contiene anche una chiave `"dynPref":`, il blocco dynData verrà unito all'altro blocco. Questo ti permette di regolare per esempio il colore in base a una preferenza e la dimensione del testo in base a un'altra preferenza                                                                                                                                                  |
 
 (cwf-reference-prefkey-values)=
 
 ### Valori di PrefKey
 
-All keys included into [Preference keys](#cwf-reference-preference-keys) chapter above can be used to tune view parameters
+Tutte le chiavi incluse nel capitolo [Chiavi delle preferenze](#cwf-reference-preference-keys) qui sopra si possono usare per regolare i parametri della vista
 
 Puoi usare anche queste chiavi aggiuntive, incluse nei parametri specifici di AAPS (Custom):
 
-| Chiave                | tipo    | comment                                                                                                                                                                                                                                                                                                                                                             |
-| --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"key_units"`         | boolean | *true*: if units selected on AAPS is mgdl<br />*false*: if units selected on AAPS is mmol                                                                                                                                                                                                                                                                     |
-| `"key_dark"`          | boolean | *true*: to use a dark background<br />*false*: to use a light background<br />Note: this parameter is often used in previous AAPS watchfaces (AAPS, AAPS V2...)                                                                                                                                                                                         |
-| `"key_match_divider"` | boolean | *true*: divider included into AAPS, AAPS v2 watchfaces will not be visible<br />*false*: divider included into AAPS, AAPS v2 watchfaces will be visible<br />Note: this setting is often combine with dark preference (using `dynPref` key into `dynData`block) to set text color (and background) on the same or opposite color than dark parameter... |
+| Chiave                | tipo    | comment                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"key_units"`         | boolean | *true*: se l'unità scelta in AAPS è mgdl<br />*false*: se l'unità scelta in AAPS è mmol                                                                                                                                                                                                                                                                                                |
+| `"key_dark"`          | boolean | *true*: per usare uno sfondo scuro<br />*false*: per usare uno sfondo chiaro<br />Nota: questo parametro è spesso usato nei quadranti AAPS precedenti (AAPS, AAPS V2...)                                                                                                                                                                                                         |
+| `"key_match_divider"` | boolean | *true*: il divisore incluso in AAPS; i quadranti AAPS v2 non saranno visibili<br />*false*: il divisore incluso in AAPS; i quadranti AAPS v2 saranno visibili<br />Nota: questa impostazione si combina spesso con la preferenza dark (usando la chiave `dynPref` nel blocco `dynData`) per impostare il colore del testo (e dello sfondo) uguale o opposto al parametro dark... |
