@@ -379,7 +379,7 @@ Gdy używasz NSClientV3, wszystkie programy wysyłające dane (uploadery) muszą
 - W Nightscout utwórz *[token Admin](https://nightscout.github.io/nightscout/security/#create-a-token)* (do API V3 potrzebny jest [Nightscout 15](https://nightscout.github.io/update/update/)) i wpisz go w polu **Token dostępu do Nightscout** (nie twój API Secret!). W **AAPSClient** możesz zamiast tego zeskanować kod QR z głównego telefonu. W ten sposób klient dostaje własny token. Klient sparowany za pomocą PIN-u po sparowaniu dostaje własny token od głównego telefonu. Zobacz [Własny token Nightscout klienta](#client-master-control-own-token).
 - Dzięki temu dane mogą być odczytywane i zapisywane zarówno na stronie Nightscout, jak i w **AAPS**.
 - Jeśli utknąłeś w Zadaniu 1, sprawdź tu dokładnie, czy nie ma literówek.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Zostaw włączoną opcję „Użyj websockets” (zalecane). Websockety są **obowiązkowe** do zdalnego sterowania z **AAPSClient**, na obu telefonach.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronizacja
@@ -479,19 +479,19 @@ Ustawienia są zrozumiałe same przez się.
 
 **Powiadamiaj pomimo trybu Nie przeszkadzać** (domyślnie włączone): alarmy **AAPS** dzwonią nawet wtedy, gdy telefon jest wyciszony albo w trybie Nie przeszkadzać. Wyłącz tę opcję, jeśli **AAPS** ma respektować te tryby: alarmy wtedy nie dzwonią, a w trybie Nie przeszkadzać tylko wibrują, na telefonie i na zegarku. Sugestie pętli, które przyjdą w trybie Nie przeszkadzać, są pokazywane bez dźwięku.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Gdy odrzucisz powiadomienie o alarmie, przesuwając je w obszarze powiadomień, alarm zostanie wyciszony. Gdy później otworzysz **AAPS**, alarm, na który nie odpowiedziałeś, zostanie pokazany ponownie.
+Gdy dzwoni alarm, ekran alarmu ma przyciski **Wycisz na 5 minut**, **Wycisz alarm** (ekran zostaje otwarty, więc możesz przeczytać komunikat) i **Wycisz i zamknij**. Gdy odrzucisz powiadomienie o alarmie, przesuwając je w obszarze powiadomień, alarm zostanie wyciszony. Gdy później otworzysz **AAPS**, alarm, na który nie odpowiedziałeś, zostanie pokazany ponownie.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Dźwięk, głośność i wibracje alarmu
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Dźwięk**: dźwięki alarmów **AAPS** są wbudowane i nie można ich zmienić.
+- **Głośność**: **AAPS** nie ma własnego ustawienia głośności. Gdy opcja **Powiadamiaj pomimo trybu Nie przeszkadzać** jest włączona, alarmy używają głośności alarmów telefonu. Gdy jest wyłączona, używają głośności powiadomień.
+- **Stopniowo zwiększaj głośność powiadomień** (domyślnie włączone): alarm zaczyna się cicho i staje się coraz głośniejszy. Wyłącz tę opcję, aby alarm od razu dzwonił z pełną głośnością.
+- **Wibracje**: w ustawieniach telefonu przejdź do **Aplikacje** > **AAPS** > **Powiadomienia**. Lista **Alarmy AAPS** pojawi się tam po pierwszym alarmie. Dotknij alarmu, aby włączyć lub wyłączyć jego **Wibracje**. Nie wyłączaj tych alarmów.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![Alarmy AAPS w ustawieniach powiadomień telefonu](../images/preferences/settings_alarm_channels.png) ![Ustawienie wibracji jednego alarmu AAPS](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Alarmy glukozy (wysoka, niska, brak danych) pochodzą z aplikacji CGM lub z Nightscout: tam ustaw ich dźwięk i wibracje.
 
 (preferences-maintenance-settings)=
 ## Ustawienia konserwacji
