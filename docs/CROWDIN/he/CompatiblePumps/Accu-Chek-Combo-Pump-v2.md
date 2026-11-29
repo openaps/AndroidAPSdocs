@@ -13,33 +13,33 @@ Roche יוצאת משוק משאבות האינסולין, כדי להתמקד �
 :local: true
 ```
 
-## Pump capabilities with AAPS
+## יכולות המשאבה עם AAPS
 
 * מתקשרת עם **AAPS** דרך ה-Bluetooth המובנה של הטלפון, ללא מכשיר תקשורת נוסף.
 * טיפול אוטומטי במעבר לשעון קיץ/חורף ובשינויי אזור הזמן.
 
-## Hardware and software requirements
+## דרישות חומרה ותוכנה
 
-* A Roche Accu-Chek Combo (any firmware, they all work).
+* Roche Accu-Chek Combo (בכל גרסת קושחה, כולן פועלות).
 * מכשיר Smartpix או Realtyme עם תוכנת 360 Configuration לקביעת הגדרות המשאבה. (חברת Roche שולחת מכשיר Smartpix ותוכנה ללקוחותיה לפי דרישה.)
-* טלפון תואם עם Android 12 ומעלה. See [release notes](#maintenance-android-version-aaps-version) for details.
+* טלפון תואם עם Android 12 ומעלה. ראו [הערות גרסה](#maintenance-android-version-aaps-version) לפרטים.
 * אפליקציית **AAPS** מותקנת בטלפון.
 
-Some phones may work better than others, depending on their quality of Bluetooth support and whether or not they have additional, very aggressive power saving logic. רשימת טלפונים נמצאת במסמך [טלפונים](#Phones-list-of-tested-phones). יש לשים לב - זו אינה רשימת טלפונים תואמים מלאה והיא כוללת התרשמות וחוו"ד שהועלו ע"י משתמשים. לאחר צבירת נסיון, חשוב להעלות את המסקנות והתובנות לגבי המכשיר שלך לטובת המשתמשים הבאים (הפרוייקט הזה ושכמותו נבנה ונסמך על רצון ונכונות המשתמשים "להעביר את זה הלאה").
+טלפונים מסוימים עשויים לפעול טוב יותר מאחרים, בהתאם לאיכות התמיכה שלהם ב־Bluetooth ולשאלה אם יש בהם מנגנוני חיסכון נוספים ואגרסיביים מאוד בחשמל. רשימת טלפונים נמצאת במסמך [טלפונים](#Phones-list-of-tested-phones). יש לשים לב - זו אינה רשימת טלפונים תואמים מלאה והיא כוללת התרשמות וחוו"ד שהועלו ע"י משתמשים. לאחר צבירת נסיון, חשוב להעלות את המסקנות והתובנות לגבי המכשיר שלך לטובת המשתמשים הבאים (הפרוייקט הזה ושכמותו נבנה ונסמך על רצון ונכונות המשתמשים "להעביר את זה הלאה").
 
 (combov2-before-you-begin)=
-## Before you begin
+## לפני שמתחילים
 
-**SAFETY FIRST** - do not attempt this process in an environment where you cannot recover from an error. Keep your Smartpix / Realtyme device handy, along with the 360 Configuration Software. Plan on spending about an hour for setting everything up and checking that everything is working properly.
+**בטיחות מעל הכול** - אל תנסו תהליך זה בסביבה שבה אינכם יכולים להתאושש משגיאה. החזיקו בהישג יד את מכשיר Smartpix / Realtyme שלכם, יחד עם תוכנת 360 Configuration Software. תכננו להקדיש כשעה להגדרת הכול ולבדיקה שהכול פועל כראוי.
 
-Be aware of the following limitations:
+שימו לב למגבלות הבאות:
 
 * בולוס ממושך ובולוס רב שלבי אינם נתמכים כרגע (ניתן להשתמש במקום זאת ב[פחמימות ממושכות](../DailyLifeWithAaps/ExtendedCarbs.md)).
-* Only one basal profile (the first one) is supported.
+* נתמך רק פרופיל בזאלי אחד (הראשון).
 * הקצב הבזאלי הנמוך ביותר ב**פרופיל** הוא 0.05 U/h. **AAPS** לא מקבל **פרופיל** עם מינון נמוך יותר. ה-Combo מעגלת קצבים בזאליים לצעדים שלה (0.01 U/h מתחת ל-1 U/h, 0.05 U/h עד 10 U/h, 0.1 U/h מעל זה). **AAPS** משתמש במינונים שהמשאבה נותנת באמת.
 * קצבים בזאליים זמניים מוגבלים ל-500% מהקצב הבזאלי הנוכחי. **AAPS** מתחשב במגבלה זו.
-* The loop is disabled if the currently active profile on the pump isn't profile no. 1. המצב הזה נמשך עד שפרופיל מס' 1 הופך לפרופיל הפעיל. אחרי זה, בפעם הבאה ש-AAPS מתחבר (מעצמו לאחר זמן מה, או כי לחצתם על **רענן** במסך המשאבה Accu-Chek Combo), הוא יזהה שפרופיל מס' 1 הוא הפרופיל הנוכחי, ויפעיל שוב את הלולאה.
-* אם הלולאה מבקשת לבטל בזאלי זמני פעיל, ה-Combo תגדיר במקום זאת בזאלי זמני של 90% או 110% למשך 15 דקות. This is because actually cancelling a TBR causes an alert on the pump which causes a lot of vibrations, and these vibrations cannot be disabled.
+* הלולאה מושבתת אם הפרופיל הפעיל הנוכחי במשאבה אינו פרופיל מס' 1. המצב הזה נמשך עד שפרופיל מס' 1 הופך לפרופיל הפעיל. אחרי זה, בפעם הבאה ש-AAPS מתחבר (מעצמו לאחר זמן מה, או כי לחצתם על **רענן** במסך המשאבה Accu-Chek Combo), הוא יזהה שפרופיל מס' 1 הוא הפרופיל הנוכחי, ויפעיל שוב את הלולאה.
+* אם הלולאה מבקשת לבטל בזאלי זמני פעיל, ה-Combo תגדיר במקום זאת בזאלי זמני של 90% או 110% למשך 15 דקות. הסיבה לכך היא שביטול בפועל של בזאלי זמני גורם להתראה במשאבה שגורמת לרעידות רבות, ולא ניתן להשבית רעידות אלה.
 * יציבות חיבור הבלוטות' משתנה בין טלפונים שונים, וגורמת להתראות "המשאבה אינה זמינה", כאשר אובד החיבור למשאבה. אם השגיאה הזו מופיעה, יש לוודא ש-Bluetooth מופעל, ללחוץ על **רענן** במסך המשאבה (**ניהול** > **משאבה**) כדי לבדוק אם זו הייתה בעיה זמנית, ואם עדיין אין חיבור, להפעיל מחדש את הטלפון. בדרך כלל זה פותר את הבעיה.
 * יש עוד בעיה, שבה הפעלה מחדש לא עוזרת, וצריך ללחוץ על לחצן במשאבה (מה שמאפס את מערכת ה-Bluetooth של המשאבה) לפני שהמשאבה תקבל שוב חיבורים מהטלפון.
 * יש להימנע מהגדרת בזאלי זמני על המשאבה מכיוון שהלולאה שולטת בבזאלי הזמני. זיהוי בזאלי זמני חדש על המשאבה עשוי להימשך עד 20 דקות, והשפעתו תחושב רק מרגע הזיהוי. לכן במקרה הגרוע ביותר עשויות להיות 20 דקות של TBR שאינן משתקפות ב-IOB.
@@ -54,38 +54,38 @@ Be aware of the following limitations:
 * Turkish
 * Polish
 * צ׳כית
-* Hungarian
+* הונגרית
 * Slovak
 * Romanian
-* Croatian
+* קרואטית
 * הולנדית
 * יוונית
-* Finnish
+* פינית
 * Norwegian
 * Portuguese
 * Swedish
-* Danish
+* דנית
 * גרמנית
-* Slovenian
+* סלובנית
 * ליטאית
 
-**Important**: If your pump is set to a language that is not part of this list, please contact the developers, and set the pump's language to one in this list. Otherwise, the driver won't work properly.
+**חשוב**: אם המשאבה שלכם מוגדרת לשפה שאינה ברשימה זו, פנו למפתחים והגדירו את שפת המשאבה לאחת מהשפות ברשימה. אחרת, מנהל ההתקן לא יפעל כראוי.
 
-## Phone setup
+## הגדרת הטלפון
 
-חשוב מאוד לוודא שאופטימיזציית הסוללה כבויה. AAPS כבר מזהה אוטומטית כשהוא כפוף לאופטימיזציה זו, ומבקש בממשק שלו לכבות אותה. אך בטלפונים מודרניים עם Android, ה-Bluetooth _עצמו_ הוא אפליקציה (אפליקציית מערכת). ובדרך כלל, "אפליקציית Bluetooth" זו פועלת _כשאופטימיזציית הסוללה מופעלת כברירת מחדל_. כתוצאה מכך, ה-Bluetooth עלול לא להגיב כשהטלפון מנסה לחסוך בחשמל, כי הטלפון סוגר את אפליקציית ה-Bluetooth. לכן יש לכבות את אופטימיזציית הסוללה גם בהגדרות של אפליקציית המערכת Bluetooth. לצערנו, הדרך למצוא את אפליקציית המערכת Bluetooth שונה מטלפון לטלפון. ב־Android המקורי, עברו ל־Settings -> Apps -> See all N apps (N = מספר האפליקציות בטלפון). לאחר מכן, פתחו את התפריט בפינה העליונה של המסך ולחצו על "Show system", "Show system apps" או "All apps". כעת, ברשימת האפליקציות המורחבת, חפשו אפליקציה בשם "Bluetooth". Select it, and on its "App info" UI, tap on "Battery". שם, השביתו את אופטימיזציית הסוללה (לעיתים נקרא "battery usage").
+חשוב מאוד לוודא שאופטימיזציית הסוללה כבויה. AAPS כבר מזהה אוטומטית כשהוא כפוף לאופטימיזציה זו, ומבקש בממשק שלו לכבות אותה. אך בטלפונים מודרניים עם Android, ה-Bluetooth _עצמו_ הוא אפליקציה (אפליקציית מערכת). ובדרך כלל, "אפליקציית Bluetooth" זו פועלת _כשאופטימיזציית הסוללה מופעלת כברירת מחדל_. כתוצאה מכך, ה-Bluetooth עלול לא להגיב כשהטלפון מנסה לחסוך בחשמל, כי הטלפון סוגר את אפליקציית ה-Bluetooth. לכן יש לכבות את אופטימיזציית הסוללה גם בהגדרות של אפליקציית המערכת Bluetooth. לצערנו, הדרך למצוא את אפליקציית המערכת Bluetooth שונה מטלפון לטלפון. ב־Android המקורי, עברו ל־Settings -> Apps -> See all N apps (N = מספר האפליקציות בטלפון). לאחר מכן, פתחו את התפריט בפינה העליונה של המסך ולחצו על "Show system", "Show system apps" או "All apps". כעת, ברשימת האפליקציות המורחבת, חפשו אפליקציה בשם "Bluetooth". בחרו בו, ובממשק "App info" שלו לחצו על "Battery". שם, השביתו את אופטימיזציית הסוללה (לעיתים נקרא "battery usage").
 
-## Combo setup
+## הגדרת Combo
 
-* Configure the pump using the Accu-Chek 360 Configuration Software. אם התוכנה לא ברשותכם, צרו קשר עם המוקד של Accu-Chek. בדרך כלל הם שולחים למשתמשים רשומים תקליטור עם "360° Pump Configuration Software" והתקן חיבור USB-אינפרא אדום מסוג SmartPix (גם התקן Realtyme עובד, אם יש לכם אותו).
+* הגדירו את המשאבה באמצעות תוכנת Accu-Chek 360 Configuration Software. אם התוכנה לא ברשותכם, צרו קשר עם המוקד של Accu-Chek. בדרך כלל הם שולחים למשתמשים רשומים תקליטור עם "360° Pump Configuration Software" והתקן חיבור USB-אינפרא אדום מסוג SmartPix (גם התקן Realtyme עובד, אם יש לכם אותו).
 
-  - **Required settings** (marked green in screenshots):
+  - **הגדרות נדרשות** (מסומנות בירוק בצילומי המסך):
 
      * הגדירו/השאירו את תצורת התפריט כ-"Standard". כך יוצגו במשאבה רק התפריטים/הפעולות הנתמכים, ויוסתרו אלה שאינם נתמכים (בולוס ממושך/בולוס רב שלבי, כמה פרופילים בזאליים). פעולות אלה מגבילות את פעולת הלולאה כשמשתמשים בהן, כי אז לא ניתן להריץ את הלולאה בצורה בטוחה.
-     * Verify the _Quick Info Text_ is set to "QUICK INFO" (without the quotes, found under _Insulin Pump Options_).
-     * Set TBR _Maximum Adjustment_ to 500%
-     * Disable _Signal End of Temporary Basal Rate_
-     * Set TBR _Duration increment_ to 15 min
+     * ודאו שהאפשרות _Quick Info Text_ מוגדרת ל-"QUICK INFO" (ללא המרכאות, תחת _Insulin Pump Options_).
+     * הגדירו את _Maximum Adjustment_ של TBR ל-500%
+     * השביתו את _Signal End of Temporary Basal Rate_
+     * הגדירו את _Duration increment_ של TBR ל-15 דקות
      * הפעילו בלוטות'
 
   - **Recommended settings** (marked blue in screenshots)
@@ -93,18 +93,18 @@ Be aware of the following limitations:
      * הגדירו את אזעקת מכל נמוך כרצונכם
      * הגדירו בולוס מקסימלי המתאים לטיפולכם כדי להגן מפני תקלות בתוכנה
      * בדומה, הגדירו את משך הבזאלי הזמני המרבי ליתר ביטחון. יש לאפשר לפחות 3 שעות, כי האפשרות לנתק את המשאבה למשך 3 שעות מגדירה 0% למשך 3 שעות.
-     * Enable key lock on the pump to prevent bolusing from the pump, esp. when the pump was used before and quick bolusing was a habit.
+     * הפעילו את נעילת המקשים במשאבה כדי למנוע מתן בולוס מהמשאבה, במיוחד אם השתמשתם במשאבה בעבר והתרגלתם למתן בולוס מהיר.
      * הגדירו את הזמן הקצוב לתצוגה ואת הזמן הקצוב לתפריט למינימום של 5.5 ו-5 בהתאמה. זה מאפשר ל-AAPS להתאושש מהר יותר ממצבי שגיאה, ומפחית את כמות הרעידות שיכולות להתרחש במהלך שגיאות כאלה
 
-  ![Screenshot of user menu settings](../images/combo/combo-menu-settings.png)
+  ![צילום מסך של הגדרות תפריט המשתמש](../images/combo/combo-menu-settings.png)
 
-  ![Screenshot of TBR settings](../images/combo/combo-tbr-settings.png)
+  ![צילום מסך של הגדרות TBR](../images/combo/combo-tbr-settings.png)
 
-  ![Screenshot of bolus settings](../images/combo/combo-bolus-settings.png)
+  ![צילום מסך של הגדרות בולוס](../images/combo/combo-bolus-settings.png)
 
-  ![Screenshot of insulin cartridge settings](../images/combo/combo-insulin-settings.png)
+  ![צילום מסך של הגדרות מחסנית האינסולין](../images/combo/combo-insulin-settings.png)
 
-## Activating the driver and pairing it with the Combo
+## הפעלת מנהל ההתקן וצימודו ל-Combo
 
 * יש לפתוח את **התפריט** (☰) בפינה העליונה של המסך, לעבור אל [**הגדרות תצורה** > **משאבה**](../SettingUpAaps/ConfigBuilder.md) ולבחור ב-**Accu-Chek Combo**.
 
@@ -132,27 +132,27 @@ Be aware of the following limitations:
 
   התמונות הבאות הן מגרסה ישנה יותר של **AAPS**. הצעדים והטקסטים זהים, אבל המסכים נראים קצת אחרת.
 
-  ![Screenshot of Combo Pairing UI 3](../images/combo/combov2-pairing-screen-3.png)
+  ![צילום מסך של ממשק הצימוד ל-Combo 3](../images/combo/combov2-pairing-screen-3.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-4.png)
+  ![צילום מסך של ממשק הצימוד ל-Combo 4](../images/combo/combov2-pairing-screen-4.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-5.png)
+  ![צילום מסך של ממשק הצימוד ל-Combo 4](../images/combo/combov2-pairing-screen-5.png)
 
 * אם הקוד הוזן לא נכון, **AAPS** מציג **הקוד לא עבד. וודאו שלא טעיתם בהעתקתו. אם זה קורה שוב ושוב, בטלו ונסו לצמד שוב.**
 
-  ![Screenshot of Combo Pairing UI 3](../images/combo/combov2-pairing-screen-incorrect-pin.png)
+  ![צילום מסך של ממשק הצימוד ל-Combo 3](../images/combo/combov2-pairing-screen-incorrect-pin.png)
 
 * כשמוצג **הצימוד עם Combo הושלם**, יש ללחוץ על **אישור**. חוזרים למסך המשאבה, שמציג עכשיו את מצב המשאבה (ראו [התוכן של מסך המשאבה Accu-Chek Combo](#combov2-tab-contents) בהמשך). הלחצן **צימוד** מוחלף בלחצן **ביטול צימוד**.
 
-* To verify your setup (with the pump **disconnected** from any cannula to be safe!) use AAPS to set a TBR of 500% for 15 min and issue a bolus. המשאבה צריכה כעת להפעיל בזאלי זמני ולהציג רישום של הבולוס בהיסטוריית המשאבה. AAPS צריך גם להציג את הבזאלי הזמני הנוכחי ואת הבולוס שניתן.
+* כדי לוודא שהמערכת מוגדרת כראוי (כאשר המשאבה **מנותקת** מכל צינורית למען הבטיחות!), השתמשו ב-AAPS כדי להגדיר בזאלי זמני של 500% למשך 15 דקות ולתת בולוס. המשאבה צריכה כעת להפעיל בזאלי זמני ולהציג רישום של הבולוס בהיסטוריית המשאבה. AAPS צריך גם להציג את הבזאלי הזמני הנוכחי ואת הבולוס שניתן.
 
-* On the Combo, it is recommended to enable the key lock to prevent bolusing from the pump, esp. when the pump was used before and using the "quick bolus" feature was a habit.
+* מומלץ להפעיל את נעילת המקשים ב-Combo כדי למנוע מתן בולוס מהמשאבה, במיוחד אם השתמשתם במשאבה בעבר והתרגלתם להשתמש בתכונה "quick bolus".
 
-## Notes about pairing
+## הערות על צימוד
 
-The Accu-Chek Combo was developed before Bluetooth 4.0 was released, and just one year after the very first Android version was released. This is why its way of pairing with other devices is not 100% compatible with how it is done in Android today. כדי להתגבר על כך לחלוטין, AAPS היה זקוק להרשאות ברמת המערכת, שזמינות רק לאפליקציות מערכת. These are installed by the phone makers into the phone - users cannot install system apps.
+Accu-Chek Combo פותחה לפני יציאת Bluetooth 4.0, ורק שנה לאחר יציאת הגרסה הראשונה של Android. לכן אופן הצימוד שלה להתקנים אחרים אינו תואם ב-100% לאופן שבו הצימוד נעשה כיום ב-Android. כדי להתגבר על כך לחלוטין, AAPS היה זקוק להרשאות ברמת המערכת, שזמינות רק לאפליקציות מערכת. אפליקציות אלה מותקנות בטלפון בידי יצרני הטלפונים - משתמשים אינם יכולים להתקין אפליקציות מערכת.
 
-לכן הצימוד לעולם לא יעבוד ב-100% בלי בעיות. In particular, during pairing, Android's Bluetooth PIN dialog can briefly show up and automatically go away. But sometimes, it stays on screen, and asks for a 4-digit PIN. (This is not to be confused with the 10-digit Combo pairing PIN.) Do not enter anything, just press cancel. If pairing does not continue, follow the instructions on screen to retry the pairing attempt.
+לכן הצימוד לעולם לא יעבוד ב-100% בלי בעיות. בפרט, במהלך הצימוד, תיבת הדו-שיח של Android להזנת PIN ל-Bluetooth עשויה להופיע לרגע ולהיעלם אוטומטית. אך לפעמים היא נשארת במסך ומבקשת קוד PIN בן 4 ספרות. (אל תבלבלו אותו עם קוד ה-PIN בן 10 הספרות לצימוד ל-Combo.) אל תזינו דבר, פשוט לחצו על ביטול. אם הצימוד אינו ממשיך, פעלו לפי ההוראות במסך כדי לנסות שוב את הצימוד.
 
 (combov2-tab-contents)=
 ## התוכן של מסך המשאבה Accu-Chek Combo
@@ -180,7 +180,7 @@ The Accu-Chek Combo was developed before Bluetooth 4.0 was released, and just on
 
 כשמנהל ההתקן עושה משהו (למשל, מגדיר פרופיל בזאלי), תיבה מתחת לרשימה מתארת את הפעולה הנוכחית, עם פס התקדמות דק.
 
-The Combo can be operated through Bluetooth in the _remote-terminal_ mode or in the _command_ mode. The remote-terminal mode corresponds to the "remote control mode" on the Combo's meter, which mimics the pump's LCD and four buttons. Some commands have to be performed in this mode by the driver, since they have no counterpart in the command mode. That latter mode is much faster, but, as said, limited in scope. כשמצב remote-terminal פעיל, מסך ה-remote-terminal הנוכחי מוצג בשדה שנמצא מעל ציור ה-Combo. When the driver switches to the command mode however, that field is left blank.
+ניתן להפעיל את ה-Combo באמצעות Bluetooth במצב _remote-terminal_ או במצב _command_. מצב remote-terminal תואם ל-"remote control mode" במד הסוכר של ה-Combo, המדמה את מסך ה-LCD ואת ארבעת הלחצנים של המשאבה. מנהל ההתקן חייב לבצע פקודות מסוימות במצב זה, מכיוון שאין להן מקבילה במצב command. המצב האחרון מהיר הרבה יותר, אך כפי שנאמר, היקף הפעולות הזמין בו מוגבל. כשמצב remote-terminal פעיל, מסך ה-remote-terminal הנוכחי מוצג בשדה שנמצא מעל ציור ה-Combo. לעומת זאת, כאשר מנהל ההתקן עובר למצב command, השדה נשאר ריק.
 
 (אין לכם השפעה על כך; מנהל ההתקן מחליט לבד באיזה מצב להשתמש. זו רק הערה, כדי שתדעו למה לפעמים רואים בשדה הזה מסכים של ה-Combo.)
 
@@ -194,57 +194,57 @@ The Combo can be operated through Bluetooth in the _remote-terminal_ mode or in 
 
 ההגדרות האלה זמינות למנהל ההתקן של ה-Combo (**הגדרות תצורה** > **משאבה** > **Accu-Chek Combo** > **הגדרות**, או סמל ההגדרות (גלגל שיניים) במסך המשאבה). הפריטים מסודרים מלמעלה למטה:
 
-1. **משך הגילוי (בשניות)**: בזמן הצימוד, מנהל ההתקן הופך את הטלפון לגלוי למשאבה. This controls how long that discoverability lasts. By default, the maximum (300 seconds = 5 minutes) is selected. Android does not allow for discoverability to last indefinitely, so a duration has to be chosen.
-2. **זיהוי אוטומטי ורישום החלפת מכל אינסולין**: אם האפשרות מופעלת, מנהל ההתקן רושם את "החלפת המכל" שבדרך כלל רושמים בעצמכם דרך **ניהול** > **תיחול/מילוי**. This is explained [in further detail below](#combov2-autodetections).
-3. **זיהוי אוטומטי ורישום החלפת סוללה**: אם האפשרות מופעלת, מנהל ההתקן רושם את "החלפת הסוללה" שבדרך כלל רושמים בעצמכם דרך **ניהול** > **החלפת סוללת משאבה**. This is explained [in further detail below](#combov2-autodetections).
-4. **אפשר רישום Combo מפורט**: מגדיל מאוד את כמות הרישום ביומן שמנהל ההתקן מבצע. **CAUTION**: Do not enable this unless asked to by a developer. אחרת, הדבר עלול להוסיף הרבה רעש ליומנים של **AAPS** ולהפחית את התועלת שלהם.
+1. **משך הגילוי (בשניות)**: בזמן הצימוד, מנהל ההתקן הופך את הטלפון לגלוי למשאבה. הגדרה זו קובעת כמה זמן הטלפון יישאר גלוי. כברירת מחדל, נבחר משך הזמן המרבי (300 שניות = 5 דקות). Android אינו מאפשר לטלפון להישאר גלוי ללא הגבלת זמן, ולכן יש לבחור משך זמן.
+2. **זיהוי אוטומטי ורישום החלפת מכל אינסולין**: אם האפשרות מופעלת, מנהל ההתקן רושם את "החלפת המכל" שבדרך כלל רושמים בעצמכם דרך **ניהול** > **תיחול/מילוי**. הדבר מוסבר [ביתר פירוט בהמשך](#combov2-autodetections).
+3. **זיהוי אוטומטי ורישום החלפת סוללה**: אם האפשרות מופעלת, מנהל ההתקן רושם את "החלפת הסוללה" שבדרך כלל רושמים בעצמכם דרך **ניהול** > **החלפת סוללת משאבה**. הדבר מוסבר [ביתר פירוט בהמשך](#combov2-autodetections).
+4. **אפשר רישום Combo מפורט**: מגדיל מאוד את כמות הרישום ביומן שמנהל ההתקן מבצע. **זהירות**: אל תפעילו אפשרות זו אלא אם מפתח ביקש זאת. אחרת, הדבר עלול להוסיף הרבה רעש ליומנים של **AAPS** ולהפחית את התועלת שלהם.
 
 הצימוד וביטול הצימוד נעשים במסך המשאבה, לא בהגדרות (ראו למעלה).
 
 (combov2-autodetections)=
-## Autodetecting and automatically entering battery and reservoir changes
+## זיהוי ורישום אוטומטיים של החלפות סוללה ומכל
 
-The driver is capable of detecting battery and reservoir changes by keeping track of the battery and reservoir levels. If the battery level was reported by the Combo as low the last time the pump status was updated, and now, during the new pump status update, the battery level shows up as normal, then the driver concludes that the user must have replaced the battery. The same logic is used for the reservoir level: If it now is higher than before, this is interpreted as a reservoir change.
+מנהל ההתקן יכול לזהות החלפות סוללה ומכל באמצעות מעקב אחר רמת הסוללה ורמת המילוי של המכל. אם בעדכון הקודם של מצב המשאבה ה-Combo דיווחה על רמת סוללה נמוכה, וכעת, בעדכון החדש של מצב המשאבה, רמת הסוללה מוצגת כתקינה, מנהל ההתקן מסיק שהמשתמשים החליפו את הסוללה. אותו היגיון משמש לרמת המילוי של המכל: אם היא כעת גבוהה יותר מאשר קודם, הדבר מפורש כהחלפת מכל.
 
-This only works if the battery and reservoir are replaced when these levels are reported as low _and_ the battery and reservoir are sufficiently filled.
+הדבר פועל רק אם הסוללה והמכל מוחלפים כאשר רמותיהם מדווחות כנמוכות _וגם_ הסוללה והמכל מלאים במידה מספקת.
 
 ניתן לכבות את הזיהויים האוטומטיים האלה ב[הגדרות](#combov2-preferences) של מנהל ההתקן.
 
 (combov2-alerts)=
-## Alerts (warnings and errors) and how they are handled
+## התראות (אזהרות ושגיאות) ואופן הטיפול בהן
 
-The Combo shows alerts as remote-terminal screens. אזהרות מוצגות עם קוד "Wx" (x הוא ספרה), יחד עם תיאור קצר. One example is "W7", "TBR OVER". Errors are similar, but show up with an "Ex" code instead.
+ה-Combo מציגה התראות כמסכי remote-terminal. אזהרות מוצגות עם קוד "Wx" (x הוא ספרה), יחד עם תיאור קצר. דוגמה לכך היא "W7", "TBR OVER". שגיאות מוצגות באופן דומה, אך עם קוד "Ex".
 
-Certain warnings are automatically dismissed by the driver. These are:
+מנהל ההתקן סוגר אוטומטית אזהרות מסוימות. אלה הן:
 
 - W1 "reservoir low" : מנהל ההתקן הופך אותה לאזהרת "מכל נמוך" שמוצגת במסך הראשי של AAPS
 - W2 "battery low" : מנהל ההתקן הופך אותה לאזהרת "סוללה חלשה" שמוצגת במסך הראשי של AAPS
-- W3, W6, W7, W8 : these are all purely informational for the user, so it is safe for the driver to auto-dismiss them
+- W3, W6, W7, W8 : כולן מספקות מידע בלבד למשתמשים, ולכן מנהל ההתקן יכול לסגור אותן אוטומטית בבטחה
 
-Other warnings are _not_ automatically dismissed. Also, errors are _never_ automatically dismissed. Both of these are handled the same way: They cause the driver to produce an alert dialog on top of the AAPS UI, and also cause it to abort any ongoing command execution. לאחר מכן מנהל ההתקן עובר למצב "שגיאה" (ראו [התוכן של מסך המשאבה Accu-Chek Combo למעלה](#combov2-tab-contents)). This state does not allow for any command execution. The user has to handle the error on the pump; for example, an occlusion error may require replacing the cannula. אחרי שטיפלו בשגיאה, ניתן לחזור לפעולה רגילה בלחיצה על **רענן** במסך המשאבה Accu-Chek Combo. The driver then connects to the Combo and updates its status, checking for whether an error is still shown on screen etc. Also, the driver auto-refreshes the pump status after a while, so manually pressing that button is not mandatory.
+אזהרות אחרות _אינן_ נסגרות אוטומטית. גם שגיאות _לעולם אינן_ נסגרות אוטומטית. הטיפול בשני המקרים זהה: הם גורמים למנהל ההתקן להציג תיבת דו-שיח של התראה מעל ממשק AAPS, וגם להפסיק כל פקודה שנמצאת בביצוע. לאחר מכן מנהל ההתקן עובר למצב "שגיאה" (ראו [התוכן של מסך המשאבה Accu-Chek Combo למעלה](#combov2-tab-contents)). מצב זה אינו מאפשר ביצוע של פקודות כלשהן. על המשתמשים לטפל בשגיאה במשאבה; לדוגמה, שגיאת חסימה עשויה לדרוש החלפת צינורית. אחרי שטיפלו בשגיאה, ניתן לחזור לפעולה רגילה בלחיצה על **רענן** במסך המשאבה Accu-Chek Combo. מנהל ההתקן מתחבר אז ל-Combo ומעדכן את מצבה, ובודק אם עדיין מוצגת שגיאה במסך וכדומה. בנוסף, מנהל ההתקן מרענן אוטומטית את מצב המשאבה לאחר זמן מה, ולכן אין חובה ללחוץ ידנית על הלחצן.
 
-Bolusing is a special case. It is done in the Combo's command mode, which does not report mid-bolus that an alert appeared. As a consequence, the driver cannot automatically dismiss warnings _during_ a bolus. This means that unfortunately, the pump will be beeping until the bolus is finished. The most common mid-bolus alert typically is W1 "reservoir low". **אין** לסגור ידנית אזהרות Combo במשאבה עצמה במהלך בולוס. You risk interrupting the bolus. The driver will take care of the warning once the bolus is over.
+מתן בולוס הוא מקרה מיוחד. הוא מתבצע במצב command של ה-Combo, שאינו מדווח במהלך הבולוס על הופעת התראה. כתוצאה מכך, מנהל ההתקן אינו יכול לסגור אוטומטית אזהרות _במהלך_ מתן בולוס. למרבה הצער, המשמעות היא שהמשאבה תצפצף עד לסיום הבולוס. ההתראה הנפוצה ביותר במהלך מתן בולוס היא בדרך כלל W1 "reservoir low". **אין** לסגור ידנית אזהרות Combo במשאבה עצמה במהלך בולוס. הדבר עלול להפסיק את הבולוס. מנהל ההתקן יטפל באזהרה לאחר סיום הבולוס.
 
-Alerts that happen while the driver is not connected to the Combo will not be noticed by the driver. The Combo has no way of automatically pushing that alert to the phone; it is always the phone that has to initiate the connection. As a consequence, the alert will persist until the driver connects to the pump. ניתן ללחוץ על **רענן** במסך המשאבה כדי ליצור חיבור ולתת למנהל ההתקן לטפל בהתראה מיד (במקום לחכות ש-AAPS עצמו יחליט ליצור חיבור).
+מנהל ההתקן לא יבחין בהתראות שמתרחשות כאשר הוא אינו מחובר ל-Combo. ל-Combo אין אפשרות לשלוח את ההתראה לטלפון באופן אוטומטי; הטלפון תמיד צריך ליזום את החיבור. כתוצאה מכך, ההתראה תישאר עד שמנהל ההתקן יתחבר למשאבה. ניתן ללחוץ על **רענן** במסך המשאבה כדי ליצור חיבור ולתת למנהל ההתקן לטפל בהתראה מיד (במקום לחכות ש-AAPS עצמו יחליט ליצור חיבור).
 
-**IMPORTANT**: If an error occurs, or a warning shows up that isn't one of those that are automatically dismissed, the driver enters the error state. במצב זה, הלולאה **תיחסם** עד שמצב המשאבה יתרענן! החסימה מוסרת אחרי שמצב המשאבה מתעדכן (בלחיצה על **רענן** או בעדכון האוטומטי של מנהל ההתקן) וכבר לא מוצגת שגיאה.
+**חשוב**: אם מתרחשת שגיאה, או מופיעה אזהרה שאינה אחת מהאזהרות הנסגרות אוטומטית, מנהל ההתקן עובר למצב שגיאה. במצב זה, הלולאה **תיחסם** עד שמצב המשאבה יתרענן! החסימה מוסרת אחרי שמצב המשאבה מתעדכן (בלחיצה על **רענן** או בעדכון האוטומטי של מנהל ההתקן) וכבר לא מוצגת שגיאה.
 
-## Things to be careful about when using the Combo
+## דברים שיש להיזהר מהם בעת השימוש ב-Combo
 
-* Keep in mind that this is not a product, esp. in the beginning the user needs to monitor and understand the system, its limitations and how it can fail. It is strongly advised NOT to use this system when the person using it is not able to fully understand the system.
-* Due to the way the Combo's remote control functionality works, several operations (especially setting a basal profile) are slow compared to other pumps. This is an unfortunate limitation of the Combo that cannot be overcome.
-* אין להגדיר או לבטל בזאלי זמני על גוף המשאבה. The loop assumes control of TBRs and cannot work reliably otherwise, since it's not possible to determine the start time of a TBR that was set by the user on the pump.
-* אל תלחצו על לחצנים במשאבה בזמן ש-AAPS מתקשר איתה (סמל ה-Bluetooth מוצג במשאבה בזמן שהיא מחוברת ל-AAPS). Doing that will interrupt the Bluetooth connection. Only do that if there are problems with establishing a connection (see [the "Before you begin" section above](#combov2-before-you-begin)).
-* Don't press any buttons while the pump is bolusing. In particular, don't try to dismiss alerts by pressing buttons. See [the section about alerts](#combov2-alerts) for a more detailed explanation why.
+* זכרו שזה אינו מוצר. במיוחד בתחילת הדרך, על המשתמשים לעקוב אחר המערכת ולהבין אותה, את מגבלותיה ואת הדרכים שבהן היא עלולה להיכשל. מומלץ מאוד לא להשתמש במערכת זו כאשר המשתמשים בה אינם מסוגלים להבין אותה במלואה.
+* בגלל אופן הפעולה של השליטה מרחוק ב-Combo, כמה פעולות (במיוחד הגדרת פרופיל בזאלי) איטיות בהשוואה למשאבות אחרות. זו מגבלה מצערת של ה-Combo שלא ניתן להתגבר עליה.
+* אין להגדיר או לבטל בזאלי זמני על גוף המשאבה. הלולאה שולטת בבזאלי הזמני ואינה יכולה לפעול באופן אמין אחרת, מכיוון שלא ניתן לקבוע את שעת ההתחלה של בזאלי זמני שהמשתמשים הגדירו במשאבה.
+* אל תלחצו על לחצנים במשאבה בזמן ש-AAPS מתקשר איתה (סמל ה-Bluetooth מוצג במשאבה בזמן שהיא מחוברת ל-AAPS). פעולה זו תנתק את חיבור ה-Bluetooth. עשו זאת רק אם יש בעיות ביצירת חיבור (ראו [את הסעיף "לפני שמתחילים" לעיל](#combov2-before-you-begin)).
+* אל תלחצו על לחצנים בזמן שהמשאבה נותנת בולוס. בפרט, אל תנסו לסגור התראות בלחיצה על לחצנים. ראו [את הסעיף על התראות](#combov2-alerts) להסבר מפורט יותר על הסיבה לכך.
 
-## Checklist for when no connection can be established with the Combo
+## רשימת בדיקה כאשר לא ניתן להתחבר ל-Combo
 
-The driver does its best to connect to the Combo, and uses a couple of tricks to maximize reliability. Still, sometimes, connections aren't established. Here are some steps to take for trying to remedy this situation.
+מנהל ההתקן עושה כמיטב יכולתו להתחבר ל-Combo, ומשתמש בכמה שיטות כדי למקסם את אמינות החיבור. ובכל זאת, לפעמים החיבור אינו נוצר. להלן כמה צעדים שניתן לנקוט כדי לנסות לתקן את המצב.
 
-1. Press a button on the Combo. Sometimes, the Combo's Bluetooth stack becomes non-responsive, and does not accept connections anymore. By pressing a button on the Combo and making the LCD show something, the Bluetooth stack is reset. Most of the time, this is the only step that's needed to fix the connection issues.
-2. Restart the phone. This may be needed if there is an issue with the phone's Bluetooth stack itself.
-3. If the Combo's battery cap is old, consider replacing it. Old battery caps can cause issues with the Combo's power supply, which affect Bluetooth.
-4. If connection attempts still keep failing, consider unpairing and then re-pairing the pump.
+1. לחצו על לחצן ב-Combo. לפעמים מערכת ה-Bluetooth של ה-Combo מפסיקה להגיב ואינה מקבלת עוד חיבורים. לחיצה על לחצן ב-Combo, הגורמת להצגת תוכן במסך ה-LCD, מאפסת את מערכת ה-Bluetooth. ברוב המקרים, זהו הצעד היחיד שנדרש כדי לתקן את בעיות החיבור.
+2. הפעילו מחדש את הטלפון. ייתכן שהדבר יידרש אם יש בעיה במערכת ה-Bluetooth של הטלפון עצמו.
+3. אם מכסה הסוללה של ה-Combo ישן, שקלו להחליף אותו. מכסי סוללה ישנים עלולים לגרום לבעיות באספקת החשמל ל-Combo, המשפיעות על Bluetooth.
+4. אם ניסיונות החיבור ממשיכים להיכשל, שקלו לבטל את הצימוד למשאבה ולאחר מכן לבצע צימוד מחדש.
 
 (combov2-tips-for-basic-usage)=
 ## טיפים לשימוש בסיסי
@@ -328,7 +328,7 @@ The driver does its best to connect to the Combo, and uses a couple of tricks to
 * אם החיבור אובד בזמן ש-**AAPS** שולח את הבולוס, לא ידוע אם המשאבה קיבלה אותו. יש לבדוק את היסטוריית הבולוסים במשאבה לפני הבולוס הבא.
 * אם **AAPS** לא יכול לאשר שבולוס ניתן, הוא מציג **מתן הבולוס נכשל. נראה כי לא ניתן בולוס. כדי להיות בטוחים, יש לבדוק את המשאבה כדי למנוע בולוס כפול ואז להזריק שוב בולוס.** בולוסים אף פעם לא ניתנים מחדש באופן אוטומטי.
 
-## Where to get help
+## היכן לקבל עזרה
 
 הפיתוח של מנהל ההתקן של ה-Combo נעשה על ידי הקהילה, **בהתנדבות**. לפני שמבקשים עזרה, יש:
 
