@@ -9,15 +9,14 @@
 由于医疗器械相关法规，**AAPS** 不提供下载。构建该应用供自己使用是合法的，但不得将副本提供给他人详情请参阅[常见问题页面](../UsefulLinks/FAQ.md)。
 
 ```{note}
-如果您是第一次用浏览器升级 **AAPS**：请把您备份的密钥库文件复制到您的 Google Drive。 Then follow the [Browser Build **AAPS** procedure](../SettingUpAaps/BrowserBuild.md) instead of this guide. 您不能创建新的密钥库（keystore），而必须选择您从电脑复制过来的那个密钥库。
-This operation will be mandatory only the first time, then for successive upgrades you will be able to follow this guide.
+如果您是第一次用浏览器升级 **AAPS**：请把您备份的密钥库文件复制到您的 Google Drive。然后按照 [浏览器构建 **AAPS** 程序](../SettingUpAaps/BrowserBuild.md) 操作，而非本指南。您不能创建新的密钥库（keystore），而必须选择您从电脑复制过来的那个密钥库。此操作仅在首次升级时必须执行，之后进行后续升级时，您可按照本指南操作。
 ```
 
 ```{tip}
 **要改用 AAPS Builder 吗？** [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) 是更简单的浏览器构建方式：不需要同步复刻（fork），您可以直接从 GitHub 下载应用。您不一定要改用：本指南仍然可以继续使用。如果您改用 AAPS Builder，请先从您的复刻中取得一份密钥库副本，具体请参见[从以前的浏览器构建迁移过来](#aaps-builder-from-fork)。否则，新的构建版本无法更新您手机上的 AAPS。
 ```
 
-## Overview for updating to a new version of AAPS with a browser
+## 使用浏览器更新到 AAPS 新版本概述
 
 ```{contents} Steps for updating to a new version of AAPS
 :depth: 1
@@ -26,19 +25,19 @@ This operation will be mandatory only the first time, then for successive upgrad
 
 如果遇到问题，请参见单独的页面[浏览器构建：故障排除](../GettingHelp/BrowserBuildTroubleshooting.md)。
 
-### Export your settings
+### 导出您的设置
 
 从手机现有**AAPS**版本导出设置。您可能用不到它，但以防万一最好保存。
 
 若忘记操作方法，请参阅[导出与导入设置](ExportImportSettings.md)。
 
 (Update-to-new-version-update-your-repo)=
-### Update your GitHub repository
+### 更新您的 GitHub 仓库
 
 [登录 GitHub](https://github.com/login)。
 
-1. Select Repositories.
-2. Scroll down and select your own AndroidAPS repository.
+1. 选择 Repositories。
+2. 向下滚动，选择您自己的 AndroidAPS 仓库。
 
 ![选择 AndroidAPS 仓库](../images/update/CI/GitHubUpdate1.png)
 
@@ -49,27 +48,27 @@ This operation will be mandatory only the first time, then for successive upgrad
 
 ![同步 AndroidAPS 仓库](../images/update/CI/GitHubUpdate2.png)
 
-5. Tap Update Branch
+5. 点击 Update Branch
 
 ![更新 AndroidAPS 仓库](../images/update/CI/GitHubUpdate3.png)
 
-Note: if you have modified your copy of AndroidAPS by mistake, you will see this screen. Discard all changes (commits) to return to the released version.
+注意：如果您误修改了您的 AndroidAPS 副本，您将看到如下画面。丢弃所有更改（提交）以恢复到发布版本。
 
 ![丢弃意外的修改](../images/update/CI/GitHubUpdate4.png)
 
-现在，您已经把您自己的副本同步（更新）到 **AAPS** 的最新版本。 Good job.
+现在，您已经把您自己的副本同步（更新）到 **AAPS** 的最新版本。干得好。
 
 ![仓库已同步](../images/update/CI/GitHubUpdate5.png)
 
 ### 运行工作流（workflow）以构建已签名的 APK
 
-1. In your GitHub copy of AndroidAPS, select Actions.
-2. Expand All Workflows.
-3. Select AAPS-CI
+1. 在您的 GitHub AndroidAPS 副本中，选择 Actions。
+2. 展开 All Workflows。
+3. 选择 AAPS-CI
 
 ![Actions AAPS-CI](../images/update/CI/GitHubActions1.png)
 
-4. Scroll down and tap Run Workflow.
+4. 向下滚动并点击 Run Workflow。
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
@@ -83,16 +82,16 @@ Note: if you have modified your copy of AndroidAPS by mistake, you will see this
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. You will see the message Workflow run was successfully requested. Refresh your browser page and you will be able to monitor the build progress. When the action completes, the AAPS CI action will show a green tick mark. 您已经成功构建了 **AAPS** 的新版本。这意味着主应用（Master）和 Wear 的 APK 现在会直接保存到您的 Google Drive 中（见下文）。 AAPSClient 的 APK 可以从 Github > nightscout > AndroidAPS 的[此处](https://github.com/nightscout/AndroidAPS/releases)下载
+6. 您将看到消息“Workflow run was successfully requested”。刷新浏览器页面，您将能够监控构建进度。当操作完成时，AAPS CI 操作将显示一个绿色对勾标记。您已经成功构建了 **AAPS** 的新版本。这意味着主应用（Master）和 Wear 的 APK 现在会直接保存到您的 Google Drive 中（见下文）。 AAPSClient 的 APK 可以从 Github > nightscout > AndroidAPS 的[此处](https://github.com/nightscout/AndroidAPS/releases)下载
 
 
 ![监控工作流](../images/update/CI/GitHubActions4.png)
 
 
-### Install the AAPS APK
+### 安装 AAPS APK
 
-1. Open your Google Drive
-2. Browse into AAPS, select the new version folder and you will find both the phone and Android Wear versions.
+1. 打开您的 Google Drive
+2. 浏览到 AAPS，选择新版本文件夹，您将找到手机版和 Android Wear 版。
 
 ![Google Drive 中的位置](../images/update/CI/GitHubActions5.png)
 
@@ -100,7 +99,7 @@ Note: if you have modified your copy of AndroidAPS by mistake, you will see this
 从 2026 年 9 月起，根据您所在的国家，Google 的 [Android 开发者验证](#android-developer-verification) 可能会阻止通过点击文件来安装 APK。该页面介绍了免费的解决方法。
 ```
 
-Continue [here](#Update-to-new-version-check-aaps-version-on-phone)
+从[此处](#Update-to-new-version-check-aaps-version-on-phone)继续
 
 (update-browser-build-troubleshooting)=
 
