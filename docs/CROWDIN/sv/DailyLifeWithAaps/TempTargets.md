@@ -96,11 +96,11 @@ När du väljer ett kort för en förinställning läses dess **målvärde** och
 
     <br />### Aktivera ett tillfälligt målvärde
     
-    Svep till den förinställning du vill ha (dess värden läses in i redigeraren), justera vid behov **målvärde**/**varaktighet** i redigeraren och tryck sedan på **▶ Aktivera**. A confirmation shows the exact target, duration and reason before anything starts:
+    Svep till den förinställning du vill ha (dess värden läses in i redigeraren), justera vid behov **målvärde**/**varaktighet** i redigeraren och tryck sedan på **▶ Aktivera**. En bekräftelse visar exakt målvärde, varaktighet och orsak innan något startar:
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![Bekräftelse av aktivering](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    När du har bekräftat startar det tillfälliga målvärdet direkt (eller vid den valda tiden för **Aktivering**) och gäller under den inställda **varaktigheten**.
     
     ```{admonition} Att ändra siffrorna gäller bara en gång – det ändrar inte förinställningen
     :class: important
