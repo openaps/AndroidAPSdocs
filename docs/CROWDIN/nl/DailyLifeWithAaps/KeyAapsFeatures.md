@@ -24,7 +24,7 @@ Als **AAPS** een voorstel heeft, verschijnt er een item **Loop** met een groene 
 
 Een voorstel is maar een paar minuten geldig. Als het ouder is dan ongeveer 9 minuten, of als de loop intussen is onderbroken of de pomp is losgekoppeld, weigert **AAPS** het voorstel en wordt er niets naar de pomp gestuurd (*"Deze suggestie is te oud. Er is niets naar de pomp gestuurd. Wacht op de volgende."*). Wacht op het volgende voorstel.
 
-Deze optie is om te leren hoe **AAPS** werkt, of als je een pomp gebruikt die niet wordt ondersteund. Wat je hier ook kiest, je blijft in de Open loop tot het einde van **[Doel 5](#objectives-objective5)**.
+Deze optie is om te leren hoe **AAPS** werkt, of als je een pomp gebruikt die niet wordt ondersteund. Wat je hier ook kiest, je blijft in de Open loop tot het einde van **[Leerdoel 5](#objectives-objective5)**.
 
 (KeyAapsFeatures-LGS)=
 
@@ -34,9 +34,9 @@ In deze modus wordt [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-g
 
 Dit betekent dat **AAPS** de basaal voor je kan verlagen als de bloedglucose daalt. Maar als de bloedglucose stijgt, wordt er niet automatisch gecorrigeerd. Je basaalstanden blijven zoals ze zijn ingesteld in je huidige **Profiel**. Alleen als de IOB negatief is (door een eerdere Stop bij laag) wordt er extra insuline gegeven om de **BG** te verlagen.
 
-Deze modus is beschikbaar vanaf **[Doel 6](#objectives-objective6)**.
+Deze modus is beschikbaar vanaf **[Leerdoel 6](#objectives-objective6)**.
 
-Je kunt deze modus zelf kiezen, maar **AAPS** kan er ook zelf naar overschakelen: zolang je bezig bent met **[Doel 6](#objectives-objective6)**, en altijd als het dubbele BG-waarden ziet (zie [BG-waarschuwingsteken](#aaps-screens-bg-warning-sign)).
+Je kunt deze modus zelf kiezen, maar **AAPS** kan er ook zelf naar overschakelen: zolang je bezig bent met **[Leerdoel 6](#objectives-objective6)**, en altijd als het dubbele BG-waarden ziet (zie [BG-waarschuwingsteken](#aaps-screens-bg-warning-sign)).
 
 (KeyAapsFeatures-ClosedLoop)=
 
@@ -46,7 +46,7 @@ Je kunt deze modus zelf kiezen, maar **AAPS** kan er ook zelf naar overschakelen
 
 De Closed loop werkt binnen veel veiligheidslimieten, die je zelf kunt instellen.
 
-Closed loop is alleen mogelijk als je bij **[Doel 7](#objectives-objective7)** of hoger bent en een ondersteunde pomp gebruikt.
+Closed loop is alleen mogelijk als je bij **[Leerdoel 7](#objectives-objective7)** of hoger bent en een ondersteunde pomp gebruikt.
 
 (autosens)= (Open-APS-features-autosens)=
 
@@ -95,7 +95,7 @@ De functies van **SMB** hebben een aantal veiligheidsmechanismen:
 
 SMB beslist niet zelf dat er insuline nodig is. Het gebruikt dezelfde gecombineerde BG-voorspellingen (eventual BG, zero-temp, COB, UAM) die worden beschreven in [hoe AAPS voorspellingen omzet in een doseerbeslissing](#aaps-screens-how-predictions-become-a-dosing-decision). SMB en zero-temping zijn gewoon de twee middelen die AAPS gebruikt om die beslissing uit te voeren.
 
-**Je moet met [doel 9](#objectives-objective9) begonnen zijn om SMB te gebruiken.**
+**Je moet met [Leerdoel 9](#objectives-objective9) begonnen zijn om SMB te gebruiken.**
 
 Zie ook de [oref1/SMB-documentatie van OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html#understanding-super-micro-bolus-smb) voor de volledige technische uitleg, of [Tims uitleg over SMB](https://www.diabettech.com/artificial-pancreas/understanding-smb-and-oref1/), geschreven voor de community.
 
@@ -295,7 +295,7 @@ Standaardwaarde: 4 (verander dit alleen als het echt nodig is en je weet wat je 
 
 **Auto ISF** is een **experimenteel** algoritme voor gevorderde gebruikers. Het is gebaseerd op OpenAPS SMB en voegt regels toe die de insulinegevoeligheidsfactor (ISF) sterker of zwakker maken, afhankelijk van hoe je glucose zich gedraagt.
 
-Het is een ontwikkelfunctie: je kunt het alleen aanzetten in een [dev-build](../AdvancedOptions/DevBranch.md) met **Engineering modus** aan. In een gewone release-build blijft het altijd uit en wordt het daarom niet getoond in **Configuratie → APS**. Het afronden van de [Doelen](../SettingUpAaps/CompletingTheObjectives.md) maakt het niet beschikbaar.
+Het is een ontwikkelfunctie: je kunt het alleen aanzetten in een [dev-build](../AdvancedOptions/DevBranch.md) met **Engineering modus** aan. In een gewone release-build blijft het altijd uit en wordt het daarom niet getoond in **Configuratie → APS**. Het afronden van de [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md) maakt het niet beschikbaar.
 
 Als je het hebt gekozen, bevatten de **Instellingen** de instellingen van OpenAPS SMB plus een groep **AutoISF instellingen**:
 
