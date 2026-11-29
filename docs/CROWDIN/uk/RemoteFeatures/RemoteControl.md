@@ -74,7 +74,7 @@
 
 - Введіть **Токен доступу Nightscout** у тих самих налаштуваннях. Будь ласка, дотримуйтеся інструкцій [тут](https://nightscout.github.io/nightscout/security/#create-a-token). На телефоні з **AAPS** використовуйте **токен адміністратора (admin token)**: з ним **AAPS** створює окремий токен для кожного телефону-послідовника.
 
-- Enable **Use websockets** on **both** phones. Websockets **обов'язкові** для віддаленого керування з **AAPSClient** на обох телефонах. Без них **AAPSClient** може стежити за **AAPS**, але не може ним керувати. На обох телефонах вони також прискорюють синхронізацію, але трохи більше витрачають батарею.
+- Увімкніть **Використовувати websockets** на **обох** телефонах. Websockets **обов'язкові** для віддаленого керування з **AAPSClient** на обох телефонах. Без них **AAPSClient** може стежити за **AAPS**, але не може ним керувати. На обох телефонах вони також прискорюють синхронізацію, але трохи більше витрачають батарею.
 
   Ваш хостинг Nightscout має підтримувати websockets. Якщо з'єднання websocket постійно розривається, віддалене керування не працює. Див. [Усунення проблем з NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -130,7 +130,7 @@
 (RemoteControl_nightscout)=
 ## 3) Nightscout
 
-Nightscout — це сервер «у хмарі», але є також окремий застосунок **Nightscout**, який можна завантажити прямо з App Store на iPhone. If you have an Android follower phone, there is not a dedicated Nightscout app and it is better to use [**AAPSClient**](#RemoteControl_aapsclient), or, if you only want to follow, and not send treatments you can download and install the [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) app from the Playstore.
+Nightscout — це сервер «у хмарі», але є також окремий застосунок **Nightscout**, який можна завантажити прямо з App Store на iPhone. Якщо ваш телефон-послідовник — Android, окремого застосунку Nightscout немає, і краще використовувати [**AAPSClient**](#RemoteControl_aapsclient). Або, якщо ви хочете лише стежити, а не надсилати терапію, можна завантажити і встановити застосунок [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) з Play Маркет.
 
 Після встановлення застосунку **Nightscout** на iPhone відкрийте його і виконайте кроки налаштування: введіть адресу вашого Nightscout (див. нижче, ліворуч). Вигляд адреси може бути різним, залежно від того, де розміщено ваш Nightscout. (_наприклад,_ http://youraddresshere.herokuapp.com). Потім введіть ваш API secret Nightscout (див. нижче, праворуч). Якщо застосунок не запитав пароль API, введіть його, натиснувши на замок угорі застосунку:
 
