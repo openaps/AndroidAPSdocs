@@ -20,13 +20,13 @@
 
 [OpenAPS参考设计 - https://openaps.org/reference-design/](https://openaps.org/reference-design/)
 
-[Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters](https://www.diabettech.com/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/)
+[为什么我们使用的胰岛素作用持续时间（DIA）经常是错的，以及为什么这很重要](https://www.diabettech.com/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/)
 
-[What conclusions can we draw when investigating Insulin Sensitivity using the Autosens function within #OpenAPS?](https://www.diabettech.com/what-conclusions-can-we-draw-when-investigating-insulin-sensitivity-using-the-autosens-function-within-openaps-an-n1-study/)
+[通过#OpenAPS中的Autosens功能研究胰岛素敏感性时，我们能得出哪些结论？](https://www.diabettech.com/what-conclusions-can-we-draw-when-investigating-insulin-sensitivity-using-the-autosens-function-within-openaps-an-n1-study/)
 
 [https://seemycgm.com/2017/10/29/fine-tuning-settings/](https://web.archive.org/web/20231130035337/https://seemycgm.com/2017/10/29/fine-tuning-settings/)
 
-[“Bright Spots and Landmines”](https://diatribe.org/bright-spots-and-landmines/) by Adam Brown
+Adam Brown 的[《Bright Spots and Landmines》（亮点与地雷）](https://diatribe.org/bright-spots-and-landmines/)
 
 [《像胰腺一样思考》](https://amzn.eu/d/iVU0RGe) 作者：Gary Scheiner
 
