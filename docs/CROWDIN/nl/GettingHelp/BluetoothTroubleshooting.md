@@ -21,7 +21,7 @@ Sommige van deze problemen gelden waarschijnlijk ook voor andere Bluetooth-insul
 
 In nieuwere versies van Android staat batterijoptimalisatie aan voor de Bluetooth-app van het systeem. Dit geeft bekende problemen met Bluetooth-pompen en -CGM's.
 
-Als je de [Setup Wizard](../SettingUpAaps/SetupWizard.md) hebt gevolgd en de instellingen uit het hoofdstuk [Batterijoptimalisatie van Bluetooth](#setup-wizard-bluetooth-battery-optimisation) hebt gebruikt, zou deze instelling goed moeten staan. Heb je een oudere versie van deze handleiding gevolgd, dan heb je deze instelling misschien niet gewijzigd.
+Als je de [Installatiewizard](../SettingUpAaps/SetupWizard.md) hebt gevolgd en de instellingen uit het hoofdstuk [Batterijoptimalisatie van Bluetooth](#setup-wizard-bluetooth-battery-optimisation) hebt gebruikt, zou deze instelling goed moeten staan. Heb je een oudere versie van deze handleiding gevolgd, dan heb je deze instelling misschien niet gewijzigd.
 
 Controleer of dit goed is ingesteld als je pomp en CGM de verbinding verliezen.
 
