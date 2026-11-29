@@ -172,7 +172,7 @@ Wróć strzałką w lewym górnym rogu. Kreator pokazuje teraz „**Hasło ustaw
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**NIE ZGUB SWOJEGO HASŁA GŁÓWNEGO**. Zapisz je _np._ na Dysku Google. To dobre miejsce, bo Google robi dla ciebie kopię zapasową. Twój smartfon lub komputer może ulec awarii, a Ty możesz nie mieć aktualnej kopii. Jeśli zapomnisz hasła głównego (Master Password), później odzyskanie konfiguracji profilu i postępu w **Zadaniach** może być trudne. See [How to reset the master password?](#FAQ-reset-master-password)
+**NIE ZGUB SWOJEGO HASŁA GŁÓWNEGO**. Zapisz je _np._ na Dysku Google. To dobre miejsce, bo Google robi dla ciebie kopię zapasową. Twój smartfon lub komputer może ulec awarii, a Ty możesz nie mieć aktualnej kopii. Jeśli zapomnisz hasła głównego (Master Password), później odzyskanie konfiguracji profilu i postępu w **Zadaniach** może być trudne. Zobacz [Jak zresetować hasło główne?](#FAQ-reset-master-password)
 ```
 
 Gdy skończysz, naciśnij „**DALEJ**”, aby przejść do następnego ekranu.
@@ -182,7 +182,7 @@ Gdy skończysz, naciśnij „**DALEJ**”, aby przejść do następnego ekranu.
 
 Ten ekran pojawia się tylko wtedy, gdy **AAPS** znajdzie w katalogu **AAPS** wcześniej wyeksportowane ustawienia („Znaleziono zapisane ustawienia”), na przykład gdy instalujesz aplikację ponownie albo przenosisz się na nowy telefon.
 
-- Aby przywrócić poprzednią konfigurację, naciśnij „**Importuj ustawienia**” — patrz [Tworzenie i przywracanie kopii zapasowych](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Aby przywrócić poprzednią konfigurację, naciśnij „**Importuj ustawienia**” — patrz [Tworzenie i przywracanie kopii zapasowych](../Maintenance/ExportImportSettings.md). Po udanym imporcie Kreator konfiguracji się zamyka: zaimportowane ustawienia zastępują pozostałe kroki.
 - Aby zacząć z nową konfiguracją, naciśnij „**DALEJ**” i kontynuuj w kreatorze.
 
 ![Importuj ustawienia](../images/setup-wizard/Wizard-ImportSettings.png)
