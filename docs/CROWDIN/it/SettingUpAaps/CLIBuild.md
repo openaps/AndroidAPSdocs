@@ -1,24 +1,24 @@
-# Build instructions for the command-line
+# Istruzioni di build da riga di comando
 
 ```{admonition} For users familiar with the command-line and git
 :class: note
 
-The simplest option to build AAPS is the [Browser build](./BrowserBuild.md) alternative.
+Il modo più semplice per creare AAPS è la [Build da browser](./BrowserBuild.md).
 ```
 
-Tested with Fedora and Debian Linux, other systems should work with minimal adjustments.
+Testato con Fedora e Debian Linux; gli altri sistemi dovrebbero funzionare con pochi adattamenti.
 
 ## Requisiti
 
-Controlla la versione minima di Java richiesta in [questa tabella](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Installa il pacchetto OpenJDK adatto con il gestore di pacchetti del sistema. Per esempio in Debian i pacchetti hanno nomi come `openjdk-21-jdk`. It should include `javac` and `keytool` binaries.
+Controlla la versione minima di Java richiesta in [questa tabella](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Installa il pacchetto OpenJDK adatto con il gestore di pacchetti del sistema. Per esempio in Debian i pacchetti hanno nomi come `openjdk-21-jdk`. Deve includere i programmi `javac` e `keytool`.
 
-Scarica il pacchetto *Android Command line tools* dalla [pagina di Android Studio](https://developer.android.com/studio#command-line-tools-only). Android Studio non è necessario. More information about installing this package is found in [sdkmanager docs](https://developer.android.com/tools/sdkmanager). Dopo aver installato il pacchetto, devi impostare a mano due [variabili d'ambiente](https://developer.android.com/tools/variables): `ANDROID_HOME` e `PATH`. Finally, run `sdkmanager --licenses` to finish the installation.
+Scarica il pacchetto *Android Command line tools* dalla [pagina di Android Studio](https://developer.android.com/studio#command-line-tools-only). Android Studio non è necessario. Altre informazioni sull'installazione di questo pacchetto si trovano nella [documentazione di sdkmanager](https://developer.android.com/tools/sdkmanager). Dopo aver installato il pacchetto, devi impostare a mano due [variabili d'ambiente](https://developer.android.com/tools/variables): `ANDROID_HOME` e `PATH`. Infine esegui `sdkmanager --licenses` per terminare l'installazione.
 
-## Building AAPS with Gradle wrapper
+## Creare AAPS con il Gradle wrapper
 
 ### 1. Genera un file keystore Java per firmare AAPS
 
-If you already have a keystore file for signing AAPS, reuse that.
+Se hai già un file keystore per firmare AAPS, riusa quello.
 
 ```sh
 keytool -genkeypair -v \
@@ -29,15 +29,15 @@ keytool -genkeypair -v \
   -validity 20000
 ```
 
-You will need the keystore file and passphrase every time you update AAPS.
+Ti serviranno il file keystore e la passphrase ogni volta che aggiorni AAPS.
 
 ### 2. Compila il file APK di AAPS
 
-Clone the [git repo](https://github.com/nightscout/AndroidAPS) if not already cloned. AAPS uses the master branch for the latest stable version; ensure you are on the branch/tag you want to build.
+Clona il [repository git](https://github.com/nightscout/AndroidAPS) se non l'hai già clonato. AAPS usa il branch master per l'ultima versione stabile: assicurati di essere sul branch o sul tag che vuoi creare.
 
-Esegui `./gradlew :app:assembleFullRelease` nel repository. It automatically downloads Gradle, dependencies, and then compiles the code. When the build succeeds, you should have an unsigned APK at `app/build/outputs/apk/full/release/app-full-release-unsigned.apk`. Dovrebbe aver installato anche il programma `apksigner` in `$ANDROID_HOME`. Aggiorna di nuovo il tuo `PATH`.
+Esegui `./gradlew :app:assembleFullRelease` nel repository. Scarica da solo Gradle e le dipendenze, poi compila il codice. Quando la build riesce, dovresti avere un APK non firmato in `app/build/outputs/apk/full/release/app-full-release-unsigned.apk`. Dovrebbe aver installato anche il programma `apksigner` in `$ANDROID_HOME`. Aggiorna di nuovo il tuo `PATH`.
 
-### 3. Create a signed APK file from the unsigned one
+### 3. Crea un file APK firmato partendo da quello non firmato
 
 <!-- Suggest building outside the git repo, to minimize risk of accidental APK commits -->
 
