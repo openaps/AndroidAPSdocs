@@ -1,31 +1,31 @@
 # AAPS per i bambini
 
-**AAPS** can be used successfully with type 1 kids as well. Ci sono però alcune cose da considerare.
+**AAPS** si può usare con successo anche con i bambini con diabete di tipo 1. Ci sono però alcune cose da considerare.
 
 ## Cose da considerare
 
 ### Profilo iniziale
 
-Setting the correct [**Profile**](../SettingUpAaps/YourAapsProfile.md) (basal rate, ISF, I:C...) and [insulin type](#Config-Builder-insulin-dia) (DIA) may prove difficult for children with type 1, especially when growth hormones are involved. Take your time to test and ensure that you are happy with your child’s basal, I:C, ISF and DIA. Test them in real life with your kid next to you before starting remote monitoring and remote treatment. Weekends or school holidays might be a good time for that.
+Impostare il [**Profilo**](../SettingUpAaps/YourAapsProfile.md) corretto (basale, ISF, I:C...) e il [tipo di insulina](#Config-Builder-insulin-dia) (DIA) può essere difficile per i bambini con diabete di tipo 1, soprattutto quando entrano in gioco gli ormoni della crescita. Prenditi il tempo per fare dei test e assicurarti di essere soddisfatto della basale, del rapporto I:C, dell'ISF e del DIA di tuo figlio. Provale nella vita reale, con tuo figlio accanto a te, prima di iniziare il monitoraggio e il trattamento da remoto. I fine settimana o le vacanze scolastiche possono essere un buon momento.
 
-### Monitor and adjust your child’s Profile where necessary
+### Controlla e adatta il Profilo di tuo figlio quando serve
 
-As the child grows, **Profile** adjustments will be necessary in order to account for your child’s body’s demands and needs. However this issue exists for all type 1 children including those who are on other pumps or injections.
+Mentre il bambino cresce, dovrai adattare il **Profilo** alle esigenze del suo corpo. Questo succede però a tutti i bambini con diabete di tipo 1, anche a chi usa altri micro o le iniezioni.
 
-### Keeping the phone in range
+### Tenere il telefono nel raggio d'azione
 
-Think about how you will keep the child’s phone in range of their pump and **CGM**. This can be challenging with children who are too young to be responsible for a phone. An **AAPS** phone with a good Bluetooth connection range should be selected as well as finding a comfortable way for the child to carry the pump and phone. Many solutions exist, like insulin pump belts that also have space for a phone, or a harness to carry like a backpack.
+Pensa a come tenere il telefono del bambino nel raggio d'azione del micro e del **CGM**. Può essere difficile con bambini troppo piccoli per occuparsi di un telefono. Scegli per **AAPS** un telefono con una buona portata Bluetooth e trova un modo comodo per far portare al bambino il micro e il telefono. Esistono molte soluzioni, come le cinture per micro con uno spazio per il telefono, oppure un'imbracatura da portare come uno zaino.
 
-### How to protect your child’s AAPS from being misused?
+### Come proteggere l'AAPS di tuo figlio da un uso scorretto?
 
-There are several protection settings available in **AAPS** to prevent the child or a stranger from misusing **AAPS**. See [Settings → Protection](#Preferences-protection) to add password or biometric protection to boluses, settings changes, or even **AAPS** itself.
+In **AAPS** ci sono diverse impostazioni di protezione, per evitare che il bambino o un estraneo usi **AAPS** in modo scorretto. Vai in [Impostazioni → Protezione](#Preferences-protection) per aggiungere una password o la protezione biometrica ai boli, alle modifiche delle impostazioni, o anche all'accesso ad **AAPS**.
 
-## Remote monitoring and remote control
+## Monitoraggio e controllo da remoto
 
-Remote monitoring is an essential functionality when using **AAPS** for children. See the dedicated section [Remote Monitoring](../RemoteFeatures/RemoteMonitoring.md) to explore possible options.
+Il monitoraggio da remoto è una funzione essenziale quando usi **AAPS** con i bambini. Nella sezione dedicata [Monitoraggio remoto](../RemoteFeatures/RemoteMonitoring.md) trovi le opzioni possibili.
 
-Remote monitoring and treatment can be hugely beneficial for parents of a type 1 child and this is particularly so when the child attends kindergarten and elementary school. But make sure the teachers and educators are aware of your kid's treatment plan.
+Il monitoraggio e il trattamento da remoto possono essere di grande aiuto ai genitori di un bambino con diabete di tipo 1, soprattutto quando frequenta la scuola dell'infanzia e la scuola primaria. Assicurati però che insegnanti ed educatori conoscano il piano di cura di tuo figlio.
 
-Work out how adding in remote control is going to work with/enhance the existing plan. Many parents find it helpful to have a separate line of communication with childcare providers, for example a cheap small teacher "follow" phone.
+Valuta come il controllo da remoto si inserisce nel piano esistente e come lo può migliorare. Molti genitori trovano utile avere un canale di comunicazione separato con chi si occupa del bambino, per esempio un telefono "follower" piccolo ed economico per l'insegnante.
 
-Examples for school care plans can be found in the [files section of AAPS users](https://www.facebook.com/groups/AndroidAPSUsers/files/) on Facebook. 
+Esempi di piani di cura per la scuola si trovano nella [sezione file degli utenti AAPS](https://www.facebook.com/groups/AndroidAPSUsers/files/) su Facebook. 
