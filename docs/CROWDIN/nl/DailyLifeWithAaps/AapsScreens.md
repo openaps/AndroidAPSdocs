@@ -15,7 +15,7 @@ Dit is het eerste scherm dat je ziet als je **AAPS** opent. Het bevat de meeste 
 
 ### Sectie A - Bovenste balk
 
-* Het **menu** (☰) links opent het navigatiemenu met **Behandelingen geschiedenis**, **Historie bekijken**, **Statistieken**, **Profielhulp**, **Onderhoud**, **Setup Wizard**, **Configuratie** en meer.
+* Het **menu** (☰) links opent het navigatiemenu met **Behandelingen geschiedenis**, **Historie bekijken**, **Statistieken**, **Profielhulp**, **Onderhoud**, **Installatiewizard**, **Configuratie** en meer.
 * De **zoekbalk** vindt instellingen, dialoogvensters en documentatie. Begin gewoon te typen (zie [Overal zoeken](../DailyLifeWithAaps/GlobalSearch.md)).
 * Het pictogram **Instellingen** (tandwiel) rechts opent alle [instellingen](../SettingUpAaps/Preferences.md).
 
@@ -105,7 +105,7 @@ Na elke keuze is een bevestiging nodig.
 
 ```{admonition} Alarm: de pomp heeft de tijdelijke nul-basaalstand niet geaccepteerd :class: warning Als de pomp ontkoppeld is, houdt **AAPS** een tijdelijke basaalstand van nul op de pomp, en stelt die opnieuw in als hij ontbreekt. Als dit na 10 minuten nog steeds mislukt, geeft **AAPS** een urgent alarm: *"De pomp heeft de tijdelijke nul-basaalstand niet geaccepteerd. Mogelijk wordt er nog steeds basale insuline afgegeven. Controleer de pomp."* Het alarm wordt elke 15 minuten herhaald, totdat de tijdelijke basaalstand van nul is ingesteld of de ontkoppeling eindigt. Als je dit ziet, controleer dan je pomp: misschien geeft hij nog basale insuline, ook al toont **AAPS** hem als ontkoppeld.
 
-    <br />Let op: welke modi je kunt kiezen hangt af van je voortgang in de [Doelen](../SettingUpAaps/CompletingTheObjectives.md). Closed loop en LGS komen pas beschikbaar als je de doelen voltooit.
+    <br />Let op: welke modi je kunt kiezen hangt af van je voortgang in de [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md). Closed loop en LGS komen pas beschikbaar als je de leerdoelen voltooit.
     
     (aaps-screens-bg-warning-sign)=
     #### BG-waarschuwingsteken
@@ -458,7 +458,7 @@ Toont de gevoeligheid die [Autosens](#Open-APS-features-autosens) heeft gevonden
 
 Gevoeligheid is een berekening van je gevoeligheid voor insuline door sport, hormonen enz.
 
-Let op: je moet in [Doel 8](#objectives-objective8) zijn voordat gevoeligheidsdetectie/[Autosens](#Open-APS-features-autosens) de hoeveelheid toegediende insuline automatisch mag aanpassen. Voordat je dat doel hebt bereikt, wordt de lijn in je grafiek alleen ter informatie getoond.
+Let op: je moet in [Leerdoel 8](#objectives-objective8) zijn voordat gevoeligheidsdetectie/[Autosens](#Open-APS-features-autosens) de hoeveelheid toegediende insuline automatisch mag aanpassen. Voordat je dat leerdoel hebt bereikt, wordt de lijn in je grafiek alleen ter informatie getoond.
 
 ### Variabele gevoeligheid (VSENS)
 
@@ -554,7 +554,7 @@ De onderste navigatiebalk geeft toegang tot:
     
     ![Menu Beheren](../images/v4/Screens/manage_sheet.png)
 
-* **Doelen** — je voortgang in de [Doelen](../SettingUpAaps/CompletingTheObjectives.md); een badge toont hoeveel er zijn voltooid. Dit onderdeel verdwijnt zodra alle doelen zijn voltooid, en staat niet in **AAPSClient**.
+* **Leerdoelen** — je voortgang in de [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md); een badge toont hoeveel er zijn voltooid. Dit onderdeel verdwijnt zodra alle leerdoelen zijn voltooid, en staat niet in **AAPSClient**.
 
 (aaps-screens-notifications)=
 
