@@ -14,7 +14,7 @@ Omnipod 5 ([Webbplats](https://www.omnipod.com/))
 
 ![Drivrutin för Omnipod 5 under utveckling](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Se [Omnipod 5](../CompatiblePumps/Omnipod5.md) för hur drivrutinen som är under utveckling fungerar.
 
 Tandem: t:Mobi ([Webbplats](https://www.tandemdiabetes.com/))
 
