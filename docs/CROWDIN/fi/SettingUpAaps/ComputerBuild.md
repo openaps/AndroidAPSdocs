@@ -1,89 +1,89 @@
 <!-- Android Studio Build, FKA Computer Build. Preserve filenames to avoid breaking URLs. -->
 
-# Android Studio Build
+# Rakentaminen Android Studiolla
 
-This is the traditional method to build your AAPS app.
+Tämä on perinteinen tapa rakentaa (build) AAPS-sovelluksesi.
 
-You can build the app without a computer using the [Browser Build](./BrowserBuild.md) method.
+Voit rakentaa sovelluksen ilman tietokonetta [selainrakennuksella](./BrowserBuild.md).
 
-## Build yourself instead of download
+## Rakenna itse lataamisen sijaan
 
-**The AAPS app (an apk file) is not available for download, due to regulations around medical devices. It is legal to build the app for your own use, but you must not give a copy to others!**
+**AAPS-sovellusta (apk-tiedostoa) ei voi ladata valmiina lääkinnällisiä laitteita koskevien säädösten vuoksi. Sovelluksen rakentaminen omaan käyttöön on laillista, mutta et saa antaa kopiota muille!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+Lisätietoja on [UKK-sivulla](../UsefulLinks/FAQ.md).
 
 ---
 
 (Building-APK-recommended-specification-of-computer-for-building-apk-file)=
-## Computer and software specifications for building AAPS
+## AAPS:n rakentamiseen tarvittavan tietokoneen ja ohjelmistojen vaatimukset
 
-* A specific **[Android Studio](https://developer.android.com/studio/)** version may be required to build the apk. See table below :
+* APK:n rakentamiseen voidaan tarvita tietty **[Android Studio](https://developer.android.com/studio/)** -versio. Katso alla oleva taulukko:
 
-| AAPS Version            | Preferred<br/>Android Studio<br/>Version | Alternative<br/>Android Studio<br/>Version | Gradle | JVM |
-| ----------------------- | ---------------------------------------------------- | ------------------------------------------------------ | ------ |:--- |
-| 2.6.2                   | 3.6.1                                                |                                                        | 5.6.4  | 11  |
-| 2.8.2.1                 | 4.1.1                                                |                                                        | 6.1.1  | 13  |
-| [3.1.0.3](#version3100) | 2020.3.1                                             | tested up to Quail 4                                   | 7.3.3  | 17  |
-| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                  | tested up to Quail 4                                   | 8.2    | 17  |
-| [3.3.1.3](#version3300) | Ladybug Feature Drop (2024.2.2)                      | tested up to Quail 4                                   | 8.10   | 21  |
-| [3.3.2](#version3300)   | Meerkat (2024.3.1)                                   | tested up to Quail 4                                   | 8.11.1 | 21  |
-| [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                   | tested up to Quail 4                                   | 8.13   | 21  |
-| [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                   | tested up to Quail 4                                   | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                  | Latest                                                 | 9.8    | 21  |
+| AAPS-versio             | Suositeltu<br/>Android Studio<br/>-versio | Vaihtoehtoinen<br/>Android Studio<br/>-versio | Gradle | JVM |
+| ----------------------- | ----------------------------------------------------- | --------------------------------------------------------- | ------ |:--- |
+| 2.6.2                   | 3.6.1                                                 |                                                           | 5.6.4  | 11  |
+| 2.8.2.1                 | 4.1.1                                                 |                                                           | 6.1.1  | 13  |
+| [3.1.0.3](#version3100) | 2020.3.1                                              | testattu versioon Quail 4 asti                            | 7.3.3  | 17  |
+| [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                   | testattu versioon Quail 4 asti                            | 8.2    | 17  |
+| [3.3.1.3](#version3300) | Ladybug Feature Drop (2024.2.2)                       | testattu versioon Quail 4 asti                            | 8.10   | 21  |
+| [3.3.2](#version3300)   | Meerkat (2024.3.1)                                    | testattu versioon Quail 4 asti                            | 8.11.1 | 21  |
+| [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                    | testattu versioon Quail 4 asti                            | 8.13   | 21  |
+| [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                    | testattu versioon Quail 4 asti                            | 9      | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                   | Uusin                                                     | 9.8    | 21  |
 
-The "preferred version" is packaged with the appropriate JVM version. The preferred version is also the minimal version you can use to build **AAPS**. You will **NOT** be able to build on a version older than the "preferred" one. If using a different version, you may encounter issues related to JVM version. See the [Troubleshooting Android Studio](#troubleshooting_androidstudio-uncommitted-changes) page to help solve these issues. If your current Android Studio version is not listed in the table, you must update it first.
+”Suositellun version” mukana tulee sopiva JVM-versio. Suositeltu versio on myös vanhin versio, jolla voit rakentaa **AAPS**:n. Et **VOI** rakentaa versiolla, joka on vanhempi kuin ”suositeltu” versio. Jos käytät eri versiota, voit kohdata JVM-versioon liittyviä ongelmia. Katso [Android Studion vianmääritys](#troubleshooting_androidstudio-uncommitted-changes) -sivulta apua näiden ongelmien ratkaisemiseen. Jos nykyistä Android Studio -versiotasi ei ole taulukossa, sinun on ensin päivitettävä se.
 
-The Gradle version is linked to the source code, you will always get the correct Gradle version when downloading / updating the source code. It is mentioned here for reference only, you don't have to take action on it.
+Gradle-versio on sidottu lähdekoodiin. Saat aina oikean Gradle-version, kun lataat tai päivität lähdekoodin. Se mainitaan tässä vain tiedoksi, sinun ei tarvitse tehdä sille mitään.
 
-* [Windows 32-bit systems](#troubleshooting_androidstudio-unable-to-start-daemon-process) are not supported by Android Studio. Please keep in mind that both **64 bit CPU and 64 bit OS are mandatory condition.** If your system DOES NOT meet this condition, you have to change affected hardware or software or the whole system.
+* Android Studio ei tue [32-bittisiä Windows-järjestelmiä](#troubleshooting_androidstudio-unable-to-start-daemon-process). Muista, että sekä **64-bittinen suoritin että 64-bittinen käyttöjärjestelmä ovat pakollisia.** Jos järjestelmäsi EI täytä tätä ehtoa, sinun on vaihdettava kyseinen laitteisto tai ohjelmisto tai koko järjestelmä.
 
 <table class="tg">
 <tbody>
   <tr>
-    <th class="tg-baqh">OS (Only 64 bit)</th>
-    <td class="tg-baqh">Windows 10 or higher</td>
-    <td class="tg-baqh">macOS 12 or higher</td>
-    <td class="tg-baqh">Any Linux distribution that supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 or later</td>
+    <th class="tg-baqh">Käyttöjärjestelmä (vain 64-bittinen)</th>
+    <td class="tg-baqh">Windows 10 tai uudempi</td>
+    <td class="tg-baqh">macOS 12 tai uudempi</td>
+    <td class="tg-baqh">Mikä tahansa Linux-jakelu, joka tukee Gnome-, KDE- tai Unity DE -työpöytää;&nbsp;&nbsp;GNU C Library (glibc) 2.31 tai uudempi</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">CPU (Only 64 bit)</th>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">virtualization support</a> (Intel VT-x or AMD-V) enabled in the BIOS</td>
-    <td class="tg-baqh">Apple Silicon (M1 or newer), or 6th generation Intel Core or newer (support for Intel Macs is being phased out)</td>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with virtualization support (Intel VT-x or AMD-V) enabled in the BIOS</td>
+    <th class="tg-baqh"><p align="center">Suoritin (vain 64-bittinen)</th>
+    <td class="tg-baqh">Vuonna 2017 tai myöhemmin julkaistu x86_64-suoritin (Intel 8. sukupolven Core i5, AMD Ryzen tai uudempi), jossa <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">virtualisointituki</a> (Intel VT-x tai AMD-V) on otettu käyttöön BIOSissa</td>
+    <td class="tg-baqh">Apple Silicon (M1 tai uudempi) tai 6. sukupolven Intel Core tai uudempi (Intel-Macien tuki on poistumassa)</td>
+    <td class="tg-baqh">Vuonna 2017 tai myöhemmin julkaistu x86_64-suoritin (Intel 8. sukupolven Core i5, AMD Ryzen tai uudempi), jossa virtualisointituki (Intel VT-x tai AMD-V) on otettu käyttöön BIOSissa</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">RAM</th>
-    <td class="tg-baqh" colspan="3"><p align="center">16GB or more (8GB is the strict minimum for Android Studio alone, 32GB is recommended)</td>
+    <th class="tg-baqh"><p align="center">RAM-muisti</th>
+    <td class="tg-baqh" colspan="3"><p align="center">16 Gt tai enemmän (8 Gt on ehdoton vähimmäismäärä pelkälle Android Studiolle, 32 Gt on suositeltava)</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 32GB free space. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Levy</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Vähintään 32 Gt vapaata tilaa. SSD-levyä suositellaan.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 minimum (1920 x 1080 recommended)<br></td>
+    <th class="tg-baqh"><p align="center">Näytön tarkkuus</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Vähintään 1280 x 800 (suositus 1920 x 1080)<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <td class="tg-baqh" colspan="3"><p align="center">Laajakaista</td>
   </tr>
 </tbody>
 </table>
 
-**It is strongly recommended (not mandatory) to use SSD (Solid State Disk) instead of HDD (Hard Disk Drive) because it will take less time when you are building the AAPS apk file.**  You can still use a HDD when you are building the **AAPS** apk file. If you do, the building process may take a long time to complete, but once it has started, you can leave it running unattended.
+**On erittäin suositeltavaa (ei pakollista) käyttää SSD-levyä (Solid State Disk) HDD-levyn (Hard Disk Drive) sijaan, koska AAPS:n APK-tiedoston rakentaminen vie silloin vähemmän aikaa.**  Voit silti käyttää HDD-levyä **AAPS**:n APK-tiedoston rakentamiseen. Silloin rakentaminen voi kestää kauan, mutta kun se on käynnistynyt, voit jättää sen käyntiin ilman valvontaa.
 
-## Help and support during the building process
+## Apua ja tukea rakentamisen aikana
 
-If you run into difficulties in the process of building the **AAPS** app, there is a dedicated [**troubleshooting Android Studio**](../GettingHelp/TroubleshootingAndroidStudio.md) section, please consult that first.
+Jos **AAPS**-sovelluksen rakentamisessa tulee vaikeuksia, katso ensin erillinen osio [**Android Studion vianmääritys**](../GettingHelp/TroubleshootingAndroidStudio.md).
 
-If you think something in the building instructions is wrong, missing or confusing, or you are still struggling, please reach out to other **AAPS** users group on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw). If you want to change something yourself (updating screenshots _etc_), please submit a [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
+Jos mielestäsi rakennusohjeissa on jotain väärin, puuttuu tai on epäselvää, tai sinulla on yhä vaikeuksia, ota yhteyttä muihin **AAPS**:n käyttäjiin [Facebookissa](https://www.facebook.com/groups/AndroidAPSUsers) tai [Discordissa](https://discord.gg/4fQUWHZ4Mw). Jos haluat muuttaa jotain itse (päivittää kuvakaappauksia _tms._), tee [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
 
-## Step-by-step guide to building the AAPS app
+## Vaiheittainen opas AAPS-sovelluksen rakentamiseen
 
 ```{admonition} WARNING
 :class: warning
-If you have built AAPS before, you don't need to take all the following steps again.
-Please jump directly to the [update guide](../Maintenance/UpdateToNewVersion.md)!
+Jos olet rakentanut AAPS:n aiemmin, sinun ei tarvitse tehdä kaikkia seuraavia vaiheita uudelleen.
+Siirry suoraan [päivitysoppaaseen](../Maintenance/UpdateToNewVersion.md)!
 ```
 
 ```{contents} The overall steps for building the **AAPS** apk file
@@ -91,347 +91,347 @@ Please jump directly to the [update guide](../Maintenance/UpdateToNewVersion.md)
 :local: true
 ```
 
-In this guide you will find _example_ screenshots of building of **AAPS** apk file. Because  **Android Studio** - the software which we use to build the **AAPS** apk - is regularly updated, these screenshots may not be identical to your installation, but they should still be possible to follow.
+Tästä oppaasta löydät _esimerkki_kuvakaappauksia **AAPS**-APK-tiedoston rakentamisesta. Koska **Android Studio** – ohjelmisto, jolla rakennamme **AAPS**-APK:n – päivittyy säännöllisesti, nämä kuvakaappaukset eivät välttämättä ole täysin samanlaisia kuin omassa asennuksessasi, mutta niitä pitäisi silti pystyä seuraamaan.
 
-Since **Android Studio** runs on Windows, Mac OS X and Linux platforms, there might also be minor differences in the steps for the different  platforms.
+Koska **Android Studio** toimii Windows-, Mac OS X- ja Linux-alustoilla, vaiheissa voi olla myös pieniä eroja alustojen välillä.
 
 (install-git-if-you-dont-have-it)=
-### Install Git
+### Asenna Git
 
 ```{admonition} Why Git? 
 :class: dropdown
 
-Git is known as a “_Versioning Control System_” (VCS).\
-Git is a program that allows you to track changes in code and to collaborate with others. You will use Git to make a copy of the **AAPS** source code from the GitHub website to your local computer. Then, you will use Android Studio on your computer to build the **AAPS** application (apk). 
+Git on niin sanottu ”_versionhallintajärjestelmä_” (Versioning Control System, VCS).\
+Git on ohjelma, jonka avulla voit seurata koodin muutoksia ja tehdä yhteistyötä muiden kanssa. Gitin avulla teet kopion **AAPS**:n lähdekoodista GitHub-verkkosivustolta omalle tietokoneellesi. Sen jälkeen käytät tietokoneesi Android Studiota **AAPS**-sovelluksen (APK) rakentamiseen. 
 ```
 
 (BuildingAaps-steps-for-installing-git)=
-#### Steps for Installing Git
+#### Gitin asennuksen vaiheet
 
-1.  Check that you don’t already have **Git** installed. You can do this by typing “git” in the Windows search bar – if you see **“Git bash”** or some other form of Git, it is already installed and you can go straight to [installing Android Studio](#Building-APK-install-android-studio):
+1.  Tarkista, ettei **Git** ole jo asennettuna. Voit tehdä tämän kirjoittamalla ”git” Windowsin hakupalkkiin. Jos näet **”Git bash”** tai jonkin muun Gitin muodon, se on jo asennettu, ja voit siirtyä suoraan [Android Studion asentamiseen](#Building-APK-install-android-studio):
 
 
 ![Git_installed](../images/Building-the-App/001_check_git_installed.png)
 
-2. If you don’t have Git installed, download and install the latest version for your system from the "Download" section [**here**](https://git-scm.com/downloads). Any recent Git version should work, select the correct version according to your system, either Mac, Windows and Linux.
+2. Jos Git ei ole asennettuna, lataa ja asenna järjestelmällesi uusin versio [**täältä**](https://git-scm.com/downloads) ”Download”-osiosta. Mikä tahansa tuore Git-versio toimii. Valitse järjestelmällesi oikea versio: Mac, Windows tai Linux.
 
-**Note for Mac users:** the Git webpage will also guide you to install an additional program called "homebrew" to aid the installation. If you install Git via homebrew, there is no need to change any preferences.
+**Huomautus Mac-käyttäjille:** Gitin verkkosivu opastaa sinua asentamaan myös lisäohjelman nimeltä ”homebrew”, joka helpottaa asennusta. Jos asennat Gitin homebrew’n kautta, mitään asetuksia ei tarvitse muuttaa.
 
 (Make_a_note_of_Git_path)=
 
-* During the installation, when you are asked to "select destination location" make a note of _where_ Git is being installed (the "**installation path**") you will need to check it in the next step. It will be something similar to "C:\Program Files\Git\cmd\git.exe"
+* Kun asennuksen aikana sinulta kysytään ”select destination location”, kirjaa muistiin, _mihin_ Git asennetaan (”**asennuspolku**”). Tarvitset sitä seuraavassa vaiheessa. Se on suunnilleen ”C:\Program Files\Git\cmd\git.exe”
 
-*  As you proceed through several steps of the Git installation, just accept all the default options.
+*  Kun etenet Gitin asennuksen vaiheiden läpi, hyväksy vain kaikki oletusvaihtoehdot.
 
-*  After the install, if you forgot to make a note of the where Git was installed, you can find it as follows: type "git" into the PC search bar, right click on "Git bash", select "open file location" hover over the "Git bash" icon with your mouse, which will then reveal where it is installed.
+*  Jos unohdit asennuksen jälkeen kirjata muistiin, mihin Git asennettiin, löydät sen näin: kirjoita ”git” tietokoneen hakupalkkiin, napsauta hiiren oikealla painikkeella ”Git bash”, valitse ”open file location” ja vie hiiren osoitin ”Git bash” -kuvakkeen päälle, jolloin näet, mihin se on asennettu.
 
-* Reboot your computer before the next step.
+* Käynnistä tietokone uudelleen ennen seuraavaa vaihetta.
 
 (Building-APK-install-android-studio)=
-### Install Android Studio
+### Asenna Android Studio
 
-- **You have to be online all of the time during the following steps, as Android Studio downloads several updates**
+- **Sinun on oltava verkossa koko ajan seuraavien vaiheiden aikana, koska Android Studio lataa useita päivityksiä**
 
 ```{admonition} What is Android Studio?
 :class: dropdown
-Android Studio is a program which runs on your computer. It allows you to download source code from the internet (using Git) and build smartphone (and smartwatch) apps. You cannot "break" a current, looping version of **AAPS** which you might have running on a smartphone by building a new or updated app on your PC with Android Studio, these are totally separate processes. 
+Android Studio on ohjelma, joka toimii tietokoneellasi. Sen avulla voit ladata lähdekoodia internetistä (Gitin avulla) ja rakentaa älypuhelin- (ja älykello-) sovelluksia. Et voi ”rikkoa” älypuhelimessasi mahdollisesti toimivaa, looppaavaa **AAPS**-versiota rakentamalla uuden tai päivitetyn sovelluksen tietokoneellasi Android Studiolla: nämä ovat täysin erillisiä prosesseja. 
 ```
 
-One of the most important things when installing Android Studio is **be patient!** During installation and setup, Android Studio is downloading a lot of stuff which will take time.
+Yksi tärkeimmistä asioista Android Studiota asennettaessa on **kärsivällisyys!** Asennuksen ja käyttöönoton aikana Android Studio lataa paljon tavaraa, mikä vie aikaa.
 
 ```{admonition} Different UI
 :class: warning
-Important note: Android Studio changed its UI during the last releases. This guide shows the steps with the *new UI*. The screenshots were taken with "Ladybug", so newer versions may look slightly different. If you still use the older UI, you might want to change Android Studio to the new UI first following [these instructions](#computerbuild-NewUI).
+Tärkeä huomautus: Android Studion käyttöliittymä muuttui viimeisimmissä julkaisuissa. Tämä opas näyttää vaiheet *uudella käyttöliittymällä* (new UI). Kuvakaappaukset on otettu ”Ladybug”-versiolla, joten uudemmat versiot voivat näyttää hieman erilaisilta. Jos käytät yhä vanhempaa käyttöliittymää, kannattaa ehkä ensin vaihtaa Android Studio uuteen käyttöliittymään [näiden ohjeiden](#computerbuild-NewUI) mukaan.
 ```
 
-The Android studio version is very important. See the [instructions above](#Building-APK-recommended-specification-of-computer-for-building-apk-file) to pick the proper version of Android Studio.
+Android Studion versio on erittäin tärkeä. Katso [yllä olevista ohjeista](#Building-APK-recommended-specification-of-computer-for-building-apk-file), mikä Android Studion versio sinun pitää valita.
 
-Download the [current version of Android Studio](https://developer.android.com/studio) or an older version from the [**Archives**](https://developer.android.com/studio/archive) and accept the download agreements.
+Lataa [Android Studion nykyinen versio](https://developer.android.com/studio) tai vanhempi versio [**Archives**](https://developer.android.com/studio/archive)-sivulta (arkisto) ja hyväksy latausehdot.
 
 ![DownloadAndroidStudio](../images/Building-the-App/010_DownloadLadybug.png)
 
-Once the download is finished, start the downloaded application to install it on your computer. You might need to accept/confirm some warnings about downloaded apps from Windows!
+Kun lataus on valmis, käynnistä ladattu sovellus asentaaksesi sen tietokoneellesi. Sinun on ehkä hyväksyttävä/vahvistettava joitakin Windowsin varoituksia ladatuista sovelluksista!
 
-Install Android Studio by clicking "Next", as shown in the following screenshots. You do **not** need to change any settings!
+Asenna Android Studio napsauttamalla ”Next”, kuten seuraavissa kuvakaappauksissa näytetään. Sinun **ei** tarvitse muuttaa mitään asetuksia!
 
 ![Welcome_to_Android_Studio_Setup](../images/Building-the-App/011_InstallLadybug.png)
 
-If you want to save hard disk space, you can uncheck Android Virtual Device: it is not used for building **AAPS**.
+Jos haluat säästää kiintolevytilaa, voit poistaa valinnan kohdasta Android Virtual Device: sitä ei käytetä **AAPS**:n rakentamiseen.
 
 ![Choose_components](../images/Building-the-App/012_InstallLadybug.png)
 
 ![Configuration_Settings](../images/Building-the-App/013_InstallLadybug.png)
 
-Now click on "Install":
+Napsauta nyt ”Install”:
 
 ![Choose_start_Menu_Folder](../images/Building-the-App/014_InstallLadybug.png)
 
-Once it's completed, press "Next"
+Kun asennus on valmis, paina ”Next”
 
 ![Installation_Complete](../images/Building-the-App/015_InstallLadybug.png)
 
-In the last step, click on "Finish" to start Android Studio for the first time.
+Napsauta viimeisessä vaiheessa ”Finish” käynnistääksesi Android Studion ensimmäistä kertaa.
 
 ![Completing_Android_Studio_Setup](../images/Building-the-App/016_InstallLadybug.png)
 
-You will be asked if you want to help improve Android Studio. Choose the option to your liking, it won't make any difference for the following steps.
+Sinulta kysytään, haluatko auttaa Android Studion parantamisessa. Valitse haluamasi vaihtoehto; se ei vaikuta mitenkään seuraaviin vaiheisiin.
 
 ![Help_improve_Android_Studio](../images/Building-the-App/020_ImproveAS.png)
 
-The welcome screen greets you to the installation of Android Studio. Press "Next".
+Tervetulonäyttö toivottaa sinut tervetulleeksi Android Studion asennukseen. Paina ”Next”.
 
-![Welcome](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
+![Tervetuloa](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
 
-Select "Standard" as installation type.
+Valitse asennustyypiksi ”Standard”.
 
 ![Install_Type](../images/Building-the-App/023_DefaultInstallation.png)
 
-Verify the settings by clicking "Next" again.
+Vahvista asetukset napsauttamalla taas ”Next”.
 
 ![Verify_Settings](../images/Building-the-App/024_DefaultInstallation.png)
 
-Now you need to accept the license agreements. You have two sections (1 + 3) on the left side which you have to select one after the other and each select "Accept" (2 + 4) on the right side.
+Nyt sinun on hyväksyttävä käyttöoikeussopimukset. Vasemmalla puolella on kaksi osiota (1 + 3), jotka sinun on valittava vuorotellen, ja kummassakin valitse oikealta ”Accept” (2 + 4).
 
-Then the "Finish" (5) button can be clicked.
+Sen jälkeen voit napsauttaa ”Finish”-painiketta (5).
 
 ![License_Agreement](../images/Building-the-App/025_LicenseAgreement.png)
 
-Some Android packages will now be downloaded and installed. Be patient and wait.
+Nyt ladataan ja asennetaan joitakin Android-paketteja. Ole kärsivällinen ja odota.
 
-When it's finished, you will find the following screen where you can select "Finish" again.
+Kun se on valmis, näet seuraavan näytön, jossa voit taas valita ”Finish”.
 
 ![Downloading_Components](../images/Building-the-App/026_DownloadFinished.png)
 
-You will now see the Welcome screen of Android Studio.
+Näet nyt Android Studion tervetulonäytön (Welcome).
 
 ![Welcome_to_Android_Studio](../images/Building-the-App/031_WelcomeAndroidStudio.png)
 
 
 (Building-APK-download-AAPS-code)=
-### Download the AAPS code
+### Lataa AAPS:n koodi
 
 ```{admonition} Why can it take a long time to download the AAPS code?
 :class: dropdown
 
-The first time **AAPS** is downloaded, Android Studio will connect over the internet to the Github website to download the source code for **AAPS**. This should take about 1 minute. 
+Kun **AAPS** ladataan ensimmäisen kerran, Android Studio muodostaa internetin kautta yhteyden GitHub-verkkosivustoon ladatakseen **AAPS**:n lähdekoodin. Tämän pitäisi kestää noin minuutin. 
 
-Android Studio will then use **Gradle** (a development tool for Android apps) to identify other components needed to build these items on your computer. 
+Sen jälkeen Android Studio käyttää **Gradlea** (Android-sovellusten kehitystyökalu) tunnistaakseen muut osat, joita näiden kohteiden rakentamiseen tietokoneellasi tarvitaan. 
 ```
 
-On the Android Studio Welcome screen, check that "**Projects**" (1) is highlighted on the left.
+Tarkista Android Studion tervetulonäytössä (Welcome), että ”**Projects**” (1) on korostettuna vasemmalla.
 
-Then click "**Clone Repository**" (2) on the right:
+Napsauta sitten oikealla ”**Clone Repository**” (2):
 
 ![Get_from_VCS](../images/Building-the-App/032_GetVCS.png)
 
-We will now tell Android Studio where to get the code from:
+Kerromme nyt Android Studiolle, mistä koodi haetaan:
 
 ![Get from Version Control](../images/Building-the-App/033_CloneGit.png)
 
-* "Repository URL" should be selected (by default) on the left (1).
-* "Git" should be selected (by default) as version control (2).
-* Now copy this URL:
+* Vasemmalla (1) pitäisi olla valittuna (oletuksena) ”Repository URL”.
+* Versionhallinnaksi (2) pitäisi olla valittuna (oletuksena) ”Git”.
+* Kopioi nyt tämä URL-osoite:
     ```
     https://github.com/nightscout/AndroidAPS.git
     ```
-    and paste it into the URL textbox (3).
+    ja liitä se URL-tekstikenttään (3).
 
-* Check the (default) directory for saving the cloned code does not already exist on your computer (4). You can change it to some directory, but please remember where you stored it!
-* Now click the button "Clone" (5).
+* Tarkista, ettei kloonatun koodin tallennukseen käytettävää (oletus)hakemistoa ole jo tietokoneellasi (4). Voit vaihtaa sen johonkin toiseen hakemistoon, mutta muista, mihin tallensit sen!
+* Napsauta nyt ”Clone”-painiketta (5).
 
 ```{admonition} INFORMATION
 :class: note
-Make a note of the directory. It is where your sourcecode is stored!
+Kirjaa hakemisto muistiin. Siellä lähdekoodisi on tallennettuna!
 ```
 
-You will now see a screen telling you that the repository is being cloned:
+Näet nyt näytön, joka kertoo, että repositoriota kloonataan:
 
 ![cloning_repository](../images/Building-the-App/034_CloningProgress.png)
 
-At some point, Android Studio will close and start again. You may be asked whether you want to trust the project. Click on "Trust project":
+Jossain vaiheessa Android Studio sulkeutuu ja käynnistyy uudelleen. Sinulta voidaan kysyä, luotatko projektiin. Napsauta ”Trust project”:
 
   ![Trust project](../images/Building-the-App/035_TrustProject.png)
 
 
-Only for Windows users: If your firewall asks for permission, grant access:
+Vain Windows-käyttäjät: jos palomuuri pyytää lupaa, myönnä käyttöoikeus:
 
- ![Firewall permission java](../images/Building-the-App/AndroidStudio361_18.png)
+ ![Palomuurin lupa javalle](../images/Building-the-App/AndroidStudio361_18.png)
 
-After the repository is cloned successfully, Android Studio will open the cloned project.
+Kun repositorio on kloonattu onnistuneesti, Android Studio avaa kloonatun projektin.
 
 (computerbuild-NewUI)=
 ```{admonition} New UI
 :class: note
-Android Studio changed its UI recently. New installations of Android Studio use the new UI by default!
+Android Studion käyttöliittymä muuttui hiljattain. Android Studion uudet asennukset käyttävät oletuksena uutta käyttöliittymää (new UI)!
 
-Only if your Android Studio looks different, you might need to switch to the new UI:
-Click on the hamburger menu on the top left, then select **Settings** (or **Preferences** on Apple computers).
-In **Appearance & Behavior**, go to **New UI** and tick **Enable new UI**. Then restart Android Studio to start using it.
+Vain jos Android Studiosi näyttää erilaiselta, sinun on ehkä vaihdettava uuteen käyttöliittymään:
+Napsauta vasemmassa yläkulmassa olevaa hamburger-valikkoa ja valitse **Settings** (tai Apple-tietokoneissa **Preferences**).
+Siirry kohdassa **Appearance & Behavior** kohtaan **New UI** ja valitse **Enable new UI**. Käynnistä sitten Android Studio uudelleen, jotta voit alkaa käyttää sitä.
 
-If you don't find the option **New UI** don't worry: you are already using it!
+Jos et löydä vaihtoehtoa **New UI**, älä huolestu: käytät sitä jo!
 ```
 
 
-When Android Studio opened, wait patiently (this may take a few minutes), and particularly, **do not** update the project as suggested in the pop-up.
+Kun Android Studio on avautunut, odota kärsivällisesti (tämä voi kestää muutaman minuutin) ja **älä** varsinkaan päivitä projektia ponnahdusikkunan ehdotuksen mukaisesti.
 
-Android Studio will start a "Gradle project sync" automatically, which will take a couple of minutes to finish. You can see it (still) running:
+Android Studio käynnistää automaattisesti ”Gradle project sync” -toiminnon (Gradle-synkronointi), joka kestää pari minuuttia. Näet sen olevan (yhä) käynnissä:
 
 ![AS_download_dependencies](../images/Building-the-App/036_GradleSyncing.png)
 
 ```{admonition} NEVER UPDATE GRADLE!
 :class: warning
 
-Android Studio might recommend updating the gradle system. **Never update gradle!** This will lead to difficulties.
+Android Studio saattaa suositella gradle-järjestelmän päivittämistä. **Älä koskaan päivitä gradlea!** Se aiheuttaa ongelmia.
 ```
 
-Only on windows computers: You might get a notification about windows defender running: Click on **Automatically** and confirm, it will make the build run faster!
+Vain Windows-tietokoneet: saatat saada ilmoituksen, että Windows Defender on käynnissä. Napsauta **Automatically** ja vahvista; se nopeuttaa build-ajoa!
 
 ![Windows Defender](../images/Building-the-App/037_WindowsDefender.png)
 
 
-You can leave the gradle sync running and follow the next steps already.
+Voit jättää gradle-synkronoinnin käyntiin ja jatkaa jo seuraaviin vaiheisiin.
 
 (Building-APK-set-git-path-in-preferences)=
-### Set Git path in Android Studio preferences
+### Aseta Gitin polku Android Studion asetuksissa
 
-Now we will tell Android studio where to find Git, which you installed [earlier](#install-git-if-you-dont-have-it).
+Kerromme nyt Android Studiolle, mistä se löytää Gitin, jonka asensit [aiemmin](#install-git-if-you-dont-have-it).
 
-* Windows users only: Make sure you have restarted your computer after [installing Git](#install-git-if-you-dont-have-it). If not, restart now and re-open Android Studio
+* Vain Windows-käyttäjät: varmista, että olet käynnistänyt tietokoneesi uudelleen [Gitin asentamisen](#install-git-if-you-dont-have-it) jälkeen. Jos et ole, käynnistä se nyt uudelleen ja avaa Android Studio uudelleen
 
-In the top left corner of **Android Studio**, open the hamburger menu and navigate to **File** > **Settings** (on Windows) or **Android Studio** > **Preferences** (on Mac). This opens the following window, click to expand the dropdown called **Version Control** (1) and select **Git** (2)
+Avaa **Android Studion** vasemmasta yläkulmasta hamburger-valikko ja siirry kohtaan **File** > **Settings** (Windowsissa) tai **Android Studio** > **Preferences** (Macissa). Tämä avaa seuraavan ikkunan. Laajenna avattava valikko **Version Control** (1) napsauttamalla ja valitse **Git** (2)
 
 ![Version_control_Git](../images/Building-the-App/038_SettingsGit.png)
 
-Check if **Android Studio** can automatically locate the correct **Path to Git executable** by clicking the button "Test" (1):
+Tarkista napsauttamalla ”Test”-painiketta (1), löytääkö **Android Studio** automaattisesti oikean polun kohtaan **Path to Git executable**:
 
 ![Git Executable](../images/Building-the-App/039_GitTest.png)
 
 
-If the automatic setting is successful, your current version of **Git** will be displayed next to the path.
+Jos automaattinen asetus onnistuu, **Gitin** nykyinen versio näkyy polun vieressä.
 
    ![Git_version_displayed](../images/Building-the-App/039_GitTestSuccess.png)
 
 
-If you find that **git.exe** is not found automatically, or that clicking "Test" results in an error, you can either
-* manually enter the path which you saved [earlier](#BuildingAaps-steps-for-installing-git), or
-* click on the folder icon (1) and manually navigate to the directory where **git.exe** was installed [earlier](#BuildingAaps-steps-for-installing-git)
-* Verify your settings with the **Test** button!
+Jos **git.exe**-tiedostoa ei löydy automaattisesti tai ”Test”-painikkeen napsauttaminen antaa virheen, voit joko
+* kirjoittaa käsin polun, jonka tallensit [aiemmin](#BuildingAaps-steps-for-installing-git), tai
+* napsauttaa kansiokuvaketta (1) ja siirtyä käsin hakemistoon, johon **git.exe** asennettiin [aiemmin](#BuildingAaps-steps-for-installing-git)
+* Tarkista asetuksesi **Test**-painikkeella!
 
-  ![Git not found](../images/Building-the-App/039_GitTestError.png)
+  ![Gitiä ei löydy](../images/Building-the-App/039_GitTestError.png)
 
 (Building-APK-generate-signed-apk)=
-### Build the AAPS "signed" APK
+### Rakenna AAPS:n ”allekirjoitettu” APK
 
 ```{admonition} Why does the AAPS app need to be "signed"?
 :class: dropdown
 
-Android requires each app to be _signed_, to ensure that it can only be updated later from the same trusted source that released the original app. For more information on this topic, follow [this link](https://developer.android.com/studio/publish/app-signing.html#generate-key). 
+Android vaatii, että jokainen sovellus on _allekirjoitettu_. Näin varmistetaan, että sen voi myöhemmin päivittää vain samasta luotetusta lähteestä, joka julkaisi alkuperäisen sovelluksen. Lisätietoa tästä aiheesta saat [tästä linkistä](https://developer.android.com/studio/publish/app-signing.html#generate-key). 
 
-For our purposes, this just means that we generate a signing or "keystore" file and use it when we build the **AAPS** app.
+Meidän tarkoituksiimme tämä tarkoittaa vain sitä, että luomme allekirjoitustiedoston eli ”keystore”-tiedoston ja käytämme sitä, kun rakennamme **AAPS**-sovelluksen.
 ```
 
 
-**Important: Make sure the gradle sync is finished successfully before proceeding!**
+**Tärkeää: varmista ennen jatkamista, että gradle-synkronointi on päättynyt onnistuneesti!**
 
 
-Click the hamburger menu on the top left to open the menu bar. Select **Build** (1), then select **Generate Signed App Bundle / APK** (2)
+Avaa valikkorivi napsauttamalla vasemmassa yläkulmassa olevaa hamburger-valikkoa. Valitse **Build** (1) ja valitse sitten **Generate Signed App Bundle / APK** (2)
 
-![Build apk](../images/Building-the-App/040_GenerateSignedAPK.png)
+![APK:n rakentaminen](../images/Building-the-App/040_GenerateSignedAPK.png)
 
-Select "APK" (1) instead of "Android App Bundle" and click "Next" (2):
+Valitse ”APK” (1) ”Android App Bundle” -vaihtoehdon sijaan ja napsauta ”Next” (2):
 
-![APK instead of bundle](../images/Building-the-App/041_APK.png)
+![APK bundlen sijaan](../images/Building-the-App/041_APK.png)
 
-In the next screen, make sure that "Module" is set to "AndroidAPS.app" (1). The part before ".app" is the name of the folder you cloned the code into.
+Varmista seuraavassa näytössä, että ”Module”-kohdan arvo on ”AndroidAPS.app” (1). ”.app”-osaa edeltävä osa on sen kansion nimi, johon kloonasit koodin.
 
 (Building-APK-wearapk)=
 ```{admonition} INFORMATION!
 :class: note
-If you want to create the apk for your watch, you now need to select AndroidAPS.wear!
+Jos haluat luoda APK:n kellollesi, sinun on nyt valittava AndroidAPS.wear!
 ```
 ![Create_key_store](../images/Building-the-App/042_CreateNewKey.png)
 
-Click "Create new..." (2) to start creating your key store.
+Napsauta ”Create new...” (2) aloittaaksesi keystoren luomisen.
 
 ```{admonition} INFORMATION!
 :class: note
-You will only need to create the keystore once.
-If you have built AAPS before, do NOT create a new keystore but select your existing one and enter its passwords!
+Keystore tarvitsee luoda vain kerran.
+Jos olet rakentanut AAPS:n aiemmin, ÄLÄ luo uutta keystorea, vaan valitse nykyinen keystoresi ja kirjoita sen salasanat!
 ```
 
-**_Note:_** The key store is a file in which the information for signing the app is stored. It is encrypted, and the information is secured with passwords.
+**_Huomautus:_** Keystore on tiedosto, johon sovelluksen allekirjoittamiseen tarvittavat tiedot tallennetaan. Se on salattu, ja tiedot on suojattu salasanoilla.
 
-![Create key store](../images/Building-the-App/043_Keystore.png)
+![Keystoren luominen](../images/Building-the-App/043_Keystore.png)
 
-* Click the "folder" symbol (1) to select a path on your computer for your key store.
+* Napsauta ”kansio”-symbolia (1) valitaksesi tietokoneeltasi polun keystorellesi.
 
-  Do **not** use the directory where you stored your sourcecode but some directory that you would also transfer to a new computer.
+  **Älä** käytä hakemistoa, johon tallensit lähdekoodisi, vaan jotain hakemistoa, jonka siirtäisit myös uudelle tietokoneelle.
 
 ```{admonition} WARNING!
 :class: warning
-Make sure to note down for yourself where your keystore is stored. You will need it when you build the next AAPS update!
+Kirjaa itsellesi muistiin, mihin keystoresi on tallennettu. Tarvitset sitä, kun rakennat seuraavan AAPS-päivityksen!
 ```
 
-* Now choose a simple password (and make a note of it), enter it in the password box (2), and confirm it (2).
+* Valitse nyt yksinkertainen salasana (ja kirjaa se muistiin), kirjoita se salasanakenttään (2) ja vahvista se (2).
 
-  The passwords for key store and key do not have to be sophisticated. If you lose your password in the future, see [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+  Keystoren ja avaimen salasanojen ei tarvitse olla monimutkaisia. Jos kadotat salasanasi tulevaisuudessa, katso [AAPS:n uudelleenasennus (uusi keystore)](#reinstall-aaps).
 
 ```{warning}
-**Avoid special characters in your passwords.** Use only letters and digits for the keystore and key passwords. In particular, do not use `$`, a backtick, `"` or `\`. If you later switch to the [Browser build](#aaps-ci-option2) and reuse this keystore, these characters can make the signing step fail, see [Browser build troubleshooting](#aaps-ci-password-special-characters).
+**Vältä erikoismerkkejä salasanoissasi.** Käytä keystoren ja avaimen salasanoissa vain kirjaimia ja numeroita. Älä varsinkaan käytä merkkejä `$`, gravis (backtick), `"` tai `\`. Jos vaihdat myöhemmin [selainrakennukseen](#aaps-ci-option2) ja käytät tätä keystorea uudelleen, nämä merkit voivat saada allekirjoitusvaiheen epäonnistumaan, katso [Selainrakennuksen vianmääritys](#aaps-ci-password-special-characters).
 ```
 
-* The default alias (3) for your key is "key0", leave this unchanged.
+* Avaimesi oletusalias (3) on ”key0”; jätä se ennalleen.
 
-* You now need a password for your key. To keep it simple, if you want, you can use the same password you used for your keystore, above. Enter a password (4) and confirm it.
+* Nyt tarvitset avaimellesi salasanan. Yksinkertaisuuden vuoksi voit halutessasi käyttää samaa salasanaa, jota käytit yllä keystorelle. Kirjoita salasana (4) ja vahvista se.
 
 ```{admonition} WARNING!
 :class: warning
-Note down these passwords! You will need them when you build the next AAPS update!
+Kirjaa nämä salasanat muistiin! Tarvitset niitä, kun rakennat seuraavan AAPS-päivityksen!
 ```
 
-* The validity is 25 years by default, leave it as it is.
+* Voimassaoloaika on oletuksena 25 vuotta; jätä se ennalleen.
 
-* Enter your first and last name (5). No other information needs to be added but you are free to do (6-7).
+* Kirjoita etu- ja sukunimesi (5). Muita tietoja ei tarvitse lisätä, mutta voit lisätä niitä halutessasi (6–7).
 
-* Click "OK" (8) to continue:
-
-
-On the **Generate signed App Bundle or APK** page, the path to your keystore will now be displayed. Now re-enter the Key Store password (1) and Key password (2), and tick the box (3) to remember passwords, so you don't have to enter them again next time you build the apk (i.e. when updating to a new AAPS version). Click "Next" (4):
-
-![Remember passwords](../images/Building-the-App/044_RememberPwd.png)
+* Jatka napsauttamalla ”OK” (8):
 
 
-On the next screen, select build variant "fullRelease" (1) and click "Create" (3). You should remember the destination folder displayed at (2), as later you will find your built apk file there!
+**Generate signed App Bundle or APK** -sivulla näkyy nyt keystoresi polku. Kirjoita nyt uudelleen Key Store -salasana (1) ja Key-salasana (2) ja valitse valintaruutu (3), jotta salasanat muistetaan. Näin sinun ei tarvitse kirjoittaa niitä uudelleen, kun rakennat APK:n seuraavan kerran (esim. kun päivität uuteen AAPS-versioon). Napsauta ”Next” (4):
 
-   ![Select build variant](../images/Building-the-App/045_BuildPath.png)
+![Muista salasanat](../images/Building-the-App/044_RememberPwd.png)
 
-Android Studio will now build the **AAPS** apk. It will show "Gradle Build running" (2) at the bottom right. The process takes some time, depending on your computer and internet connection, so **be patient!** If you want to watch the progress of the build, click on the small hammer "build" (1) at the bottom of Android Studio:
 
-![Gradle Running](../images/Building-the-App/046_BuildRunning.png)
+Valitse seuraavassa näytössä build-variantti ”fullRelease” (1) ja napsauta ”Create” (3). Muista kohdassa (2) näkyvä kohdekansio, koska löydät rakentamasi APK-tiedoston myöhemmin sieltä!
 
-Now you can watch the building progress:
+   ![Valitse build-variantti](../images/Building-the-App/045_BuildPath.png)
+
+Android Studio rakentaa nyt **AAPS**-APK:n. Oikeassa alakulmassa näkyy ”Gradle Build running” (2). Prosessi vie jonkin aikaa tietokoneestasi ja internetyhteydestäsi riippuen, joten **ole kärsivällinen!** Jos haluat seurata build-ajon etenemistä, napsauta Android Studion alareunassa olevaa pientä vasaraa ”build” (1):
+
+![Gradle käynnissä](../images/Building-the-App/046_BuildRunning.png)
+
+Nyt voit seurata rakentamisen etenemistä:
 
 ![Android_Studio_building](../images/Building-the-App/047_BuildDetails.png)
 
-Android Studio will display the information "BUILD SUCCESSFUL" after build is finished. You may see a popup notification which you can click to select "locate". If you miss this, click on the notification icon (1) to bring up the Notifications, and then on **locate** (2):
+Kun build-ajo on valmis, Android Studio näyttää tiedon ”BUILD SUCCESSFUL”. Saatat nähdä ponnahdusilmoituksen, jota napsauttamalla voit valita ”locate”. Jos et huomaa tätä, avaa Notifications napsauttamalla ilmoituskuvaketta (1) ja napsauta sitten **locate** (2):
 
-![Build finished](../images/Building-the-App/049_ReopenNotification.png)
+![Build-ajo valmis](../images/Building-the-App/049_ReopenNotification.png)
 
-**_If the build was not successful, refer to the [Android Studio Troubleshooting section](../GettingHelp/TroubleshootingAndroidStudio.md)._**
+**_Jos build-ajo ei onnistunut, katso osio [Android Studion vianmääritys](../GettingHelp/TroubleshootingAndroidStudio.md)._**
 
-In the Notifications box, click on the blue link "locate":
+Napsauta Notifications-ruudussa sinistä linkkiä ”locate”:
 
-![Locate build](../images/Building-the-App/048_BuildFinished.png) Your file manager will open and show you the build apk file that you have just built.
+![Buildin sijainnin etsiminen](../images/Building-the-App/048_BuildFinished.png) Tiedostonhallinta avautuu ja näyttää juuri rakentamasi APK-tiedoston.
 
-   ![File location apk](../images/Building-the-App/050_LocateAPK.png)
+   ![APK-tiedoston sijainti](../images/Building-the-App/050_LocateAPK.png)
 
-Congratulations! Now you have built the **AAPS** apk file, you will be transferring this file to your smartphone in the next section of the docs.
+Onnittelut! Nyt olet rakentanut **AAPS**-APK-tiedoston. Dokumentaation seuraavassa osiossa siirrät tämän tiedoston älypuhelimeesi.
 
 ```{tip}
-If you think you might want to use an Android Wear smartwatch in the future, this is the best time to build the AAPS Wear apk to be sure it will be synchronized with your AAPS apk.
+Jos arvelet haluavasi käyttää tulevaisuudessa Android Wear -älykelloa, nyt on paras aika rakentaa AAPS Wear -APK, jotta se on varmasti synkronoitu AAPS-APK:si kanssa.
 ```
 
-Move to the next stage of [Transferring and Installing **AAPS**](../SettingUpAaps/TransferringAndInstallingAaps.md).
+Siirry seuraavaan vaiheeseen: [**AAPS**:n siirtäminen ja asentaminen älypuhelimeen](../SettingUpAaps/TransferringAndInstallingAaps.md).
 
 
 
