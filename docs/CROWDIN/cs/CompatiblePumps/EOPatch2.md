@@ -261,7 +261,7 @@ Jednotlivá varování jsou vysvětlena níže.
 | Varování                    | Vysvětlení                                                                                                              |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Konec pozastavení inzulínu  | Zvolená doba pozastavení skončila. Stisknutím **Obnovit pumpu** v oznámení znovu spustíte výdej inzulínu.               |
-| Nízký stav zásobníku        | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                      |
+| Nízký stav zásobníku        | Množství inzulínu, které zbývá v patchi, je nižší než hodnota nastavená v **Upozornění na nízký stav zásobníku**.       |
 | Platnost patche vypršela    | Doba používání patche skončila.                                                                                         |
 | Platnost patche brzy vyprší | Patch musíte zahodit do 1 hodiny.                                                                                       |
 | Neúplná aktivace patche     | Aktivace patche byla po spárování přerušena na déle než 3 minuty. Otevřete obrazovku pumpy a dokončete aktivaci patche. |
