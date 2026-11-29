@@ -261,7 +261,7 @@ De forskellige advarsler er forklaret nedenfor.
 | Advarsel                          | Forklaring                                                                                                                           |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Afslutning af insulinsuspensionen | Den pausetid, du valgte, er slut. Tryk på **Genoptag pumpe** på notifikationen for at starte insulintilførslen igen.                 |
-| Lavt reservoir                    | The insulin left in the patch is below the amount set in **Low Reservoir Alerts**.                                                   |
+| Lavt reservoir                    | Den insulin, der er tilbage i patchen, er under den mængde, der er indstillet i **Advarsler om lavt reservoir**.                     |
 | Patch driftslevetid udløbet       | Patchens brugsperiode er slut.                                                                                                       |
 | Patch udløber snart               | Patchen skal kasseres inden for 1 time.                                                                                              |
 | Ufuldstændig Patch-aktivering     | Aktiveringen af patchen blev afbrudt i mere end 3 minutter efter parringen. Åbn pumpeskærmen, og gør aktiveringen af patchen færdig. |
