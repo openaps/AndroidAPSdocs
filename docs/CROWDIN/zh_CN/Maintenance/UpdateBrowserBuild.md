@@ -9,7 +9,7 @@
 由于医疗器械相关法规，**AAPS** 不提供下载。构建该应用供自己使用是合法的，但不得将副本提供给他人详情请参阅[常见问题页面](../UsefulLinks/FAQ.md)。
 
 ```{note}
-In case you want to upgrade **AAPS** with a browser for the first time: copy your back-up keystore file to your Google Drive. Then follow the [Browser Build **AAPS** procedure](../SettingUpAaps/BrowserBuild.md) instead of this guide. 您不能创建新的密钥库（keystore），而必须选择您从电脑复制过来的那个密钥库。
+如果您是第一次用浏览器升级 **AAPS**：请把您备份的密钥库文件复制到您的 Google Drive。 Then follow the [Browser Build **AAPS** procedure](../SettingUpAaps/BrowserBuild.md) instead of this guide. 您不能创建新的密钥库（keystore），而必须选择您从电脑复制过来的那个密钥库。
 This operation will be mandatory only the first time, then for successive upgrades you will be able to follow this guide.
 ```
 
@@ -24,7 +24,7 @@ This operation will be mandatory only the first time, then for successive upgrad
 :local: true
 ```
 
-In case you experience problems, see separate page for [browser build troubleshooting](../GettingHelp/BrowserBuildTroubleshooting.md).
+如果遇到问题，请参见单独的页面[浏览器构建：故障排除](../GettingHelp/BrowserBuildTroubleshooting.md)。
 
 ### Export your settings
 
@@ -57,7 +57,7 @@ Note: if you have modified your copy of AndroidAPS by mistake, you will see this
 
 ![丢弃意外的修改](../images/update/CI/GitHubUpdate4.png)
 
-You have now synchronized (updated) your own copy with the latest release of **AAPS**. Good job.
+现在，您已经把您自己的副本同步（更新）到 **AAPS** 的最新版本。 Good job.
 
 ![仓库已同步](../images/update/CI/GitHubUpdate5.png)
 
@@ -73,17 +73,17 @@ You have now synchronized (updated) your own copy with the latest release of **A
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Keep the branch set to master. In **Select AAPS Version**, check that **4.0.0**, the newest version at the top of the list, is selected. If your fork is not up to date, the preselected version is an older one: if you run the workflow with the form as it opens, you rebuild that older version and your app is not updated. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
+5. 分支保持为 master。在 **Select AAPS Version** 中，检查是否选中了列表最上面的最新版本 **4.0.0**。如果您的复刻不是最新的，预先选中的会是一个较旧的版本：如果您不修改表单就直接运行工作流，就会重新构建那个旧版本，您的应用不会得到更新。选择[变体](#browserbuild-variant)（fullRelease），然后点击 Run workflow。
 
    ```{note}
-   The list of versions is part of the workflow in your fork. If **4.0.0** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   版本列表是您复刻中的工作流的一部分。如果没有 **4.0.0**，说明您的复刻还没有同步：请返回[更新您的 GitHub 仓库](#Update-to-new-version-update-your-repo)。
    ```
 
 
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. You will see the message Workflow run was successfully requested. Refresh your browser page and you will be able to monitor the build progress. When the action completes, the AAPS CI action will show a green tick mark. You have successfully built the updated version of **AAPS**. 这意味着主应用（Master）和 Wear 的 APK 现在会直接保存到您的 Google Drive 中（见下文）。 AAPSClient 的 APK 可以从 Github > nightscout > AndroidAPS 的[此处](https://github.com/nightscout/AndroidAPS/releases)下载
+6. You will see the message Workflow run was successfully requested. Refresh your browser page and you will be able to monitor the build progress. When the action completes, the AAPS CI action will show a green tick mark. 您已经成功构建了 **AAPS** 的新版本。这意味着主应用（Master）和 Wear 的 APK 现在会直接保存到您的 Google Drive 中（见下文）。 AAPSClient 的 APK 可以从 Github > nightscout > AndroidAPS 的[此处](https://github.com/nightscout/AndroidAPS/releases)下载
 
 
 ![监控工作流](../images/update/CI/GitHubActions4.png)
@@ -110,6 +110,6 @@ Continue [here](#Update-to-new-version-check-aaps-version-on-phone)
 
 深呼吸！
 
-Then check if your problem is already documented: see [AAPS Builder troubleshooting](#aaps-builder-troubleshooting) if you build with **AAPS Builder**, or [Browser build troubleshooting](#aaps-ci-troubleshooting) otherwise.
+然后检查您的问题是否已有说明：如果您用 **AAPS Builder** 构建，请参见 [AAPS Builder 故障排除](#aaps-builder-troubleshooting)，否则请参见[浏览器构建：故障排除](#aaps-ci-troubleshooting)。
 
 If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
