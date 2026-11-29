@@ -52,7 +52,7 @@ Stel de volgende instellingen in op de pomp, zodat AAPS op afstand commando's ka
 - Zet automatisch draaien van het scherm uit op je telefoon. Op sommige toestellen zorgt automatisch draaien van het scherm ervoor dat Bluetooth-sessies opnieuw starten. Dat geeft problemen met je Medtronic-pomp. 
 - Er zijn twee manieren om je Medtronic-pomp in AAPS in te stellen:
 
-1. De Setup Wizard gebruiken bij een nieuwe installatie
+1. De Installatiewizard gebruiken bij een nieuwe installatie
 2. In **Configuratie** > **Pomp**, door **Medtronic** te kiezen
     
     ![Configuratie > Pomp met de Medtronic-plugin](../images/v4/Configuration/configuration_pump_list_3.png)
@@ -69,7 +69,7 @@ Stel de volgende instellingen in op de pomp, zodat AAPS op afstand commando's ka
     
     ![Medtronic-pompscherm vóór het koppelen](../images/v4/Pumps/medtronic_pump_screen.png)
 
-Wanneer je je Medtronic-pomp instelt met de Setup Wizard, kan het gebeuren dat je de installatie niet kunt afronden door Bluetooth-problemen (je krijgt bijvoorbeeld geen verbinding met de pomp). Kies in dat geval de optie virtuele pomp om de configuratie af te ronden. Daarna kun je het probleem verder oplossen met optie 2.
+Wanneer je je Medtronic-pomp instelt met de Installatiewizard, kan het gebeuren dat je de installatie niet kunt afronden door Bluetooth-problemen (je krijgt bijvoorbeeld geen verbinding met de pomp). Kies in dat geval de optie virtuele pomp om de configuratie af te ronden. Daarna kun je het probleem verder oplossen met optie 2.
 
 Om AAPS met je Medtronic-pomp te laten werken, stel je de volgende punten in bij **Instellingen** (zie de afbeelding van de instellingen hierboven):
 
