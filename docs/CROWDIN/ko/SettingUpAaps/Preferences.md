@@ -379,7 +379,7 @@ NSClientV3를 사용할 때는 모든 업로더가 Nightscout API v3를 사용�
 - Nightscout에서 *[관리자 토큰(Admin token)](https://nightscout.github.io/nightscout/security/#create-a-token)*을 만들고(V3 API를 사용하려면 [Nightscout 15](https://nightscout.github.io/update/update/)가 필요합니다) **Nightscout 액세스 토큰**에 입력하십시오(API Secret이 아닙니다!). **AAPSClient**에서는 대신 메인 휴대폰의 QR 코드를 스캔할 수 있으며, 그러면 클라이언트 자신의 토큰이 설정됩니다. PIN으로 페어링한 클라이언트는 페어링 후 메인 휴대폰에서 자신의 토큰을 받습니다. [클라이언트의 자기 Nightscout 토큰](#client-master-control-own-token)을 참조하십시오.
 - 이 기능으로 Nightscout 웹사이트와 **AAPS** 사이에서 데이터를 읽고 쓸 수 있습니다.
 - 목표 1에서 더 진행되지 않으면 여기에 오타가 없는지 다시 확인하십시오.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- "웹소켓 사용"은 켜진 상태로 두십시오(권장). **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronization
@@ -479,19 +479,19 @@ NSClientV3를 사용할 때는 모든 업로더가 Nightscout API v3를 사용�
 
 **방해 금지 모드 무시**(기본값 켜짐): 휴대폰이 무음이거나 방해 금지 모드여도 **AAPS** 알람이 울립니다. **AAPS**가 이 모드를 따라야 한다면 끄십시오: 그러면 알람이 울리지 않으며, 방해 금지 모드에서는 휴대폰과 워치에서 진동만 합니다. 방해 금지 모드 중에 오는 루프 제안은 소리 없이 표시됩니다.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. 알림 창에서 알람 알림을 밀어서 없애면 알람이 음소거됩니다. 나중에 **AAPS**를 열면, 응답하지 않은 알람이 다시 표시됩니다.
+알람이 울리면 알람 화면에 **5분 동안 음소거**, **알람 음소거**(화면은 열린 상태로 남아 메시지를 읽을 수 있음), **음소거 후 닫기**가 있습니다. 알림 창에서 알람 알림을 밀어서 없애면 알람이 음소거됩니다. 나중에 **AAPS**를 열면, 응답하지 않은 알람이 다시 표시됩니다.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### 알람 소리, 음량, 진동
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **소리**: **AAPS** 알람 소리는 앱에 내장되어 있으며 바꿀 수 없습니다.
+- **음량**: **AAPS**에는 자체 음량 설정이 없습니다. **방해 금지 모드 무시**가 켜져 있으면 알람은 휴대폰의 알람 음량을 따릅니다. 꺼져 있으면 알림 음량을 따릅니다.
+- **알림 음량을 점점 높이기**(기본값 켜짐): 알람이 작은 소리로 시작해서 점점 커집니다. 처음부터 최대 음량으로 울리게 하려면 끄십시오.
+- **진동**: 휴대폰 설정에서 **Apps**(앱) > **AAPS** > **Notifications**(알림)로 이동하십시오. 첫 알람이 울린 뒤 그곳에 **AAPS 알람** 목록이 나타납니다. 알람을 눌러 **Vibration**(진동)을 켜거나 끄십시오. 이 알람들은 켜진 상태로 두십시오.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![휴대폰 알림 설정의 AAPS 알람](../images/preferences/settings_alarm_channels.png) ![AAPS 알람 하나의 진동 설정](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- 혈당 알람(높음, 낮음, 데이터 없음)은 CGM 앱이나 Nightscout에서 옵니다: 소리와 진동은 그곳에서 설정하십시오.
 
 (preferences-maintenance-settings)=
 ## 정비 설정
