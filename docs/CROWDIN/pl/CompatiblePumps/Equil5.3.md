@@ -10,8 +10,8 @@ Ta instrukcja opisuje konfigurację pompy insulinowej Equil.
 ## Funkcje pompy w AAPS
 
 * Pompa typu patch bez drenu, która komunikuje się z **AAPS** przez wbudowany Bluetooth telefonu, bez dodatkowego urządzenia pośredniczącego.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
+* **AAPS** traktuje Equil jako pompę bezdrenową ze zbiornikiem 200 U: ekran główny pokazuje wskaźniki stanu pompy bezdrenowej. Napełnianie zbiornika, odpowietrzanie (prime) i wymiana baterii odbywają się w kreatorach pompy, dlatego opcja **Zmiana baterii pompy** nie jest dostępna.
+* Opcja **Napełnij/Wypełnij** jest dostępna w panelu **Zarządzaj**, w QuickLaunch i w rozwiniętym panelu stanu na ekranie głównym. Używaj jej tylko wtedy, gdy pompa jest **zdjęta z podstawki**, aby insulina poszła w powietrze: jak każde napełnianie, nie jest ono liczone do IOB, więc napełnianie, gdy pompa jest przymocowana, podaje insulinę, o której pętla nie wie.
 * Gdy pompa jest wstrzymana lub zatrzymana, **AAPS** zapisuje bazę tymczasową 0 U/h, więc insulina bazowa nie jest liczona do IOB.
 * Zmiany czasu letniego/zimowego i strefy czasowej trzeba obsłużyć ręcznie.
 
@@ -43,7 +43,7 @@ Ustawienia Equil otworzysz przyciskiem **Ustawienia** na karcie **Equil** albo i
 ![Ustawienia sterownika Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Alarm słabej baterii**: ostrzega, gdy bateria pompy jest słaba.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
+* **Alarm niskiego poziomu zbiornika**: ostrzega, gdy w zbiorniku jest mało insuliny.
 * **Sygnał dźwiękowy**: jak pompa Cię ostrzega: **Wycisz**, **Tylko wibracje**, **Tylko dźwięk** lub **Wibracje i dźwięk**.
 * **Prędkość podawania bolusa**: jak szybko podawany jest bolus: **1.5 U/min (standardowa)**, **3 U/min**, **6 U/min** lub **12 U/min**. Szybszy bolus może powodować więcej alarmów zatkania.
 
