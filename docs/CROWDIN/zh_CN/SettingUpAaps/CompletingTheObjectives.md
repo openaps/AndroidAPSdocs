@@ -10,7 +10,7 @@
 
 **目标1至8** 将引导你从在智能手机上配置 **AAPS** 开始，直至实现“基础”混合闭环操作。这将需要大约6周的时间来完成。你可以使用一个虚拟泵（同时采用其他胰岛素输送方式）来完成至 **目标5**。**目标 9 和 10** 用于测试 **AAPS** 更高级的功能，目的是更好地控制您的糖尿病，需要最多 3 个月才能完成，也可能更久。关于预计时间分配的更多详细信息，可在此处获取：[需要多长时间？ ](#preparing-how-long-will-it-take)
 
-As well as progressing through the **Objectives**, if required, you can also remove your progress and [go back to an earlier objective](#CompletingTheObjectives-go-back-in-objectives).
+除了逐步完成 **目标** 以外，如果需要，您也可以清除进度，[回到较早的目标](#CompletingTheObjectives-go-back-in-objectives)。
 
 ## 备份你的设置
 
@@ -39,7 +39,7 @@ As well as progressing through the **Objectives**, if required, you can also rem
 - 如果使用Tidepool:
   - 按照[Tidepool](../SettingUpAaps/Tidepool.md)页面上的说明进行操作，以确保**Tidepool**能够接收并显示**AAPS**的数据。
 
-Note: *You may need to wait for the next sensor glucose reading to arrive before **AAPS** will recognize it.*
+注意：*您可能需要等下一个传感器血糖读数到达后，**AAPS** 才会识别它。*
 
 (objectives-objective2)=
 ## 目标2：学习如何控制AAPS
@@ -51,7 +51,7 @@ Note: *You may need to wait for the next sensor glucose reading to arrive before
 完成**目标2**的任务包括：
 - 将你的**配置文件**设置为90%，持续时间为10分钟。
   - _提示_：点击主界面上的配置文件名称，打开 **配置文件** 界面，然后使用 **激活**（▶）按钮，设置百分比和持续时间。更多信息请参阅[配置文件切换&配置文件百分比](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)。
-  - _注意_：**AAPS** 不接受低于0.05U/hr的基础率。 If your **Profile** includes rates 0.05U/hr or lower you will need to create a temporary **Profile** with higher basal rates before completing this task. 在完成任务后切换回你的正常**配置文件**。
+  - _注意_：**AAPS** 不接受低于0.05U/hr的基础率。如果您的 **配置文件** 中有 0.05 U/h 或更低的基础率，完成这项任务前，您需要创建一个基础率更高的临时 **配置文件**。在完成任务后切换回你的正常**配置文件**。
 - 通过在 **AAPS** 中[断开你的泵](#AapsScreens-loop-status)来模拟“洗澡”，持续时间为1小时。
   - _提示_：点击主界面上的闭环图标，打开闭环对话框，然后在 **断开泵连接** 下选择一个持续时间。
 - 通过重新连接你的胰岛素泵来结束“淋浴”状态。
@@ -94,7 +94,7 @@ Note: *You may need to wait for the next sensor glucose reading to arrive before
 - 必要时使用[**临时目标**](../DailyLifeWithAaps/TempTargets.md)。在治疗低血糖后，使用预定义的“低血糖临时目标”来防止系统在血糖回升时出现过度校正。
 - 若您此刻仍处于[简易模式](#preferences-simple-mode)，现在可能是关闭该模式的最佳时机。
 
-To reduce the number of proposed basal rate changes while in Open Loop, you can still use the tips described in [**Objective 3**](#objectives-objective3). 此外，您可以在 **设置 → 闭环** 中，用“**开环模式最小调整值**”设置来更改建议的基础率调整的最小百分比。值越高，你收到的更改通知就越少。
+在开环模式下，要减少建议的基础率调整次数，您仍然可以使用[**目标 3**](#objectives-objective3)中介绍的技巧。此外，您可以在 **设置 → 闭环** 中，用“**开环模式最小调整值**”设置来更改建议的基础率调整的最小百分比。值越高，你收到的更改通知就越少。
 
 ![开环最小请求更改](../images/objectives/OpenLoop_MinimalRequestChange2.png)
 
@@ -110,7 +110,7 @@ To reduce the number of proposed basal rate changes while in Open Loop, you can 
 
 预计完成此目标的时间：**7天**。
 
-This **Objective** requires you to determine and set your “Maximum basal rate” (max-basal) value as described in [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to). 这个值可以在[设置 → OpenAPS SMB](#Preferences-openaps-smb-settings)中设置。在[简单模式](#preferences-simple-mode)下，**AAPS** 会自动设置这个值，您不需要更改它。如果您仍在使用虚拟泵，请确保在 **AAPS** 和您的胰岛素泵中都设置了此安全设置。
+这个 **目标** 要求您按照 [OpenAPS 功能](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)中的说明，确定并设置您的“最大基础率”（max-basal）值。这个值可以在[设置 → OpenAPS SMB](#Preferences-openaps-smb-settings)中设置。在[简单模式](#preferences-simple-mode)下，**AAPS** 会自动设置这个值，您不需要更改它。如果您仍在使用虚拟泵，请确保在 **AAPS** 和您的胰岛素泵中都设置了此安全设置。
 
 在您对**AAPS**的计算和设置感到满意之前，您可能会希望将[**配置文件**中的血糖目标值](#profile-glucose-targets)设定得比平时高一些。您可以尝试把 **配置文件** 中的 **血糖目标** 调到更窄的范围（例如宽度为 1 mmol/L 或以下 [20 mg/dL 或以下]），并观察结果。
 
@@ -119,7 +119,7 @@ This **Objective** requires you to determine and set your “Maximum basal rate�
 ```{admonition} If you have been using a virtual pump, change to a real insulin pump now!
 :class: note
 
-如果您正在用虚拟泵进行开环，请 **在这里停止**。 Only tap **Verify** at the end of this **Objective** once you have changed to using a "real" pump which delivers insulin.
+如果您正在用虚拟泵进行开环，请 **在这里停止**。只有当您已经换用会真正输注胰岛素的“真实”泵后，才可以在这个 **目标** 的最后点击 **验证**。
 
 ```
 
@@ -167,14 +167,14 @@ This **Objective** requires you to determine and set your “Maximum basal rate�
 
 - 点击主界面上的[闭环图标](#AapsScreens-loop-status)，选择 **闭环** 作为运行模式，即可选择 **闭环**。在 **闭环** 模式下保持 1 天。
 
-- Slowly raise your 'Max IOB for SMB' (in OpenAPS called 'max-iob') above 0, until you find the settings that work best for you.
+- 慢慢把 “SMB 模式下的最大 IOB 上限”（在 OpenAPS 中叫做 'max-iob'）提高到 0 以上，直到找到最适合您的设置。
 
 此设置的默认建议是“**平均餐时大剂量 + 3 倍最大每日基础率**”，其中“最大每日基础率”是每天任何时间段内的最大每小时值。
 
 ![最大每日基础率](../images/MaxDailyBasal2.png)
 
 这个建议应该被视为一个起点。如果你遵循这个规则，但发现AAPS在血糖水平上升时输送了过多的胰岛素，你可能需要：
-* lower the "Max IOB for SMB" value;
+* 降低 “SMB 模式下的最大 IOB 上限” 的值；
 * 逐一检查您的**配置文件**，并每次只进行一项调整。
 
 另外，如果您非常胰岛素抵抗，请非常谨慎地提高 **maxIOB** 值。
@@ -202,7 +202,7 @@ This **Objective** requires you to determine and set your “Maximum basal rate�
 完成此目标的最短时间**：28天**。这是一个强制性的等待时间。在达到这个时间之前，你不能继续下一个目标。
 
 - 本文档中的[SMB部分](#Open-APS-features-super-micro-bolus-smb)和[openAPS文档中的oref1介绍](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html)是理解**SMB**和**零临时基础率**概念的必读内容。
-- 完成后，您可以提高 [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) 以使 **SMB** 更有效地工作。现在，maxIOB 包括了所有 **IOB**，而不仅仅是累积的基础量。此阈值将在 IOB 降至此值以下时暂停 **SMB**（_例如_，如果 **maxIOB** 设置为 7U，并且给予 8U 的大剂量来覆盖一餐：除非 **IOB** 降至 7U 以下，否则将暂停SMB）。一个好的起点是把 **maxIOB**（最大 IOB）设为 **平均餐时大剂量 + 3 倍每日最大基础率**，其中“每日最大基础率”是一天中任何时间段的最大每小时值。 See [objective 7](#objectives-objective7) as reference.
+- 完成后，您可以提高 [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) 以使 **SMB** 更有效地工作。现在，maxIOB 包括了所有 **IOB**，而不仅仅是累积的基础量。此阈值将在 IOB 降至此值以下时暂停 **SMB**（_例如_，如果 **maxIOB** 设置为 7U，并且给予 8U 的大剂量来覆盖一餐：除非 **IOB** 降至 7U 以下，否则将暂停SMB）。一个好的起点是把 **maxIOB**（最大 IOB）设为 **平均餐时大剂量 + 3 倍每日最大基础率**，其中“每日最大基础率”是一天中任何时间段的最大每小时值。请参阅 [目标7](#objectives-objective7) 作为参考。
 - 评估您的碳水吸收速度；如果您觉得太慢或太快，可以考虑在[设置 → 食物吸收设置 → min_5m_carbimpact](#Preferences-min_5m_carbimpact)中更改 “min_5m_carbimpact” 参数。
 
 (objectives-objective10)=
