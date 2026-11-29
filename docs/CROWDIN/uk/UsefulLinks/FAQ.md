@@ -74,7 +74,7 @@ AAPS керує вашою помпою та вводить інсулін. Зг
   * поточний [apk](../SettingUpAaps/BuildingAaps.md) AAPS та інших застосунків, якими ви користуєтеся (наприклад, xDrip, Juggluco, BYODA),
   * ваш файл keystore (зі збірки apk) і його пароль,
   * ваші останні файли експорту налаштувань з AAPS та інших застосунків,
-  * your **AAPS** master password: you cannot import the settings file without it. Якщо ви його забули, див. [Як скинути головний пароль?](#FAQ-reset-master-password)
+  * ваш головний пароль **AAPS**: без нього не можна імпортувати файл налаштувань. Якщо ви його забули, див. [Як скинути головний пароль?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -369,7 +369,7 @@ AAPS керує вашою помпою та вводить інсулін. Зг
 
 На деяких телефонах Bluetooth-з'єднання з пристроями Link (RL/OL/EmaLink) розривається.
 
-Some also have non responsive Links (AAPS says that they are connected but the Links can't reach or command the pump).
+Деякі також мають пристрої Link, які не відповідають (AAPS показує, що вони підключені, але Link не може зв’язатися з помпою чи керувати нею).
 
 Спочатку спробуйте кнопку **Скинути RileyLink** на екрані помпи (див. сторінку вашої помпи: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). Якщо це не допомогло, найпростіший спосіб змусити всі ці частини працювати разом:
 
