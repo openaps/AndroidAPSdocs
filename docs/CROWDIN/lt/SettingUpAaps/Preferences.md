@@ -487,7 +487,7 @@ Kai skamba signalas, signalo ekrane galima pasirinkti **Nutildyti 5 min**, **Nut
 - **Garsas**: **AAPS** signalų garsai yra įdiegti programėlėje, jų pakeisti negalima.
 - **Garsumas**: **AAPS** neturi savo garsumo nustatymo. Kai įjungta **Nepaisyti netrukdymo režimo**, signalai skamba telefono žadintuvo garsumu. Kai išjungta, jie skamba pranešimų garsumu.
 - **Palaipsniui didinti pranešimų garsumą** (pagal numatytuosius nustatymus įjungta): signalas pradeda skambėti tyliai ir palaipsniui garsėja. Išjunkite, jei norite, kad signalas iš karto skambėtų visu garsumu.
-- **Vibracija**: telefono nustatymuose eikite į **Apps** (programos) > **AAPS** > **Notifications** (pranešimai). Ten po pirmojo signalo atsiranda sąrašas **AAPS įspėjimai**. Bakstelėkite signalą ir įjunkite arba išjunkite jo **Vibration** (vibracija). Šiuos signalus palikite įjungtus.
+- **Vibracija**: telefono nustatymuose eikite į **Programos** (Apps) > **AAPS** > **Pranešimai** (Notifications). Ten po pirmojo signalo atsiranda sąrašas **AAPS įspėjimai**. Bakstelėkite signalą ir įjunkite arba išjunkite jo **Vibration** (vibracija). Šiuos signalus palikite įjungtus.
 
 ![AAPS įspėjimai telefono pranešimų nustatymuose](../images/preferences/settings_alarm_channels.png) ![Vieno AAPS signalo vibracijos nustatymas](../images/preferences/settings_alarm_channel.png)
 
