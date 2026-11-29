@@ -32,7 +32,7 @@
 
 #### 在不造成永久性损害的情况下，能多快降低我的糖化血红蛋白（HbA1c）水平？
 
-One retrospective [study](https://pubmed.ncbi.nlm.nih.gov/1464975/) of 76 patients reported that the risk of progression of retinopathy increased by 1.6 times, 2.4 times and 3.8 times if the HbA1c dropped 1%, 2% or 3% respectively over a 6 month period. 他们建议，**“在任何 6 个月期间，糖化血红蛋白（HbA1c）的降低幅度应限制在 2% 以内，以防止视网膜病变的进展……在血糖控制开始时降低过快，可能导致视网膜病变的进展严重或暂时加剧。”**
+一项针对 76 名患者的回顾性[研究](https://pubmed.ncbi.nlm.nih.gov/1464975/)报告称，如果 HbA1c 在 6 个月内分别下降 1%、2% 或 3%，视网膜病变进展的风险会分别增加到 1.6 倍、2.4 倍和 3.8 倍。他们建议，**“在任何 6 个月期间，糖化血红蛋白（HbA1c）的降低幅度应限制在 2% 以内，以防止视网膜病变的进展……在血糖控制开始时降低过快，可能导致视网膜病变的进展严重或暂时加剧。”**
 
 请注意如果您使用其他 HbA1c 单位（mmol/mol 而不是 %），请点击[此处](https://www.diabetes.co.uk/hba1c-units-converter.html)使用 HbA1c 换算工具。
 
@@ -51,9 +51,9 @@ One retrospective [study](https://pubmed.ncbi.nlm.nih.gov/1464975/) of 76 patien
 :class: danger
 SGLT-2抑制剂，也称为格列净类药物，可抑制肾脏对葡萄糖的重吸收。格列净类药物（Gliflozins）能够极大地降低血糖水平，因此，在使用AAPS等闭环系统时，您绝对不能服用它们！这将存在发生酮症酸中毒和/或低血糖的重大风险！将这种药物与降低基础率以增加血糖（BG）的系统结合使用尤其危险。 
 
-In a nutshell:
-- **Example 1: risk of Hypo**
->During lunch, you use **AAPS** to bolus based on consuming 45 g of carbs. 问题在于，这些抑制剂会让身体排出一部分碳水化合物，而 AAPS 并不知道这一点。这样，与实际吸收的碳水化合物相比，您体内的胰岛素就太多了，从而导致低血糖。
+简而言之：
+- **示例 1：低血糖风险**
+>午餐时，您按摄入 45 g 碳水化合物用 **AAPS** 输注了大剂量。问题在于，这些抑制剂会让身体排出一部分碳水化合物，而 AAPS 并不知道这一点。这样，与实际吸收的碳水化合物相比，您体内的胰岛素就太多了，从而导致低血糖。
 
 - **示例 2：酮症酸中毒风险**
 >抑制剂在后台排出一部分碳水化合物，使您的血糖下降。 **AAPS** 会自动指示泵减少胰岛素输注，包括基础率。时间长了，您的血糖可能一直低于目标值，直到身体没有足够的背景胰岛素来吸收任何碳水化合物，从而导致酮症酸中毒。通常，1 型糖尿病患者发生酮症酸中毒是因为泵出现故障，这会在手机上触发警报，而且血糖值升高也会引起注意。然而，格列净类药物的危险在于不会有任何 AAPS 警报，因为泵仍在正常工作，血糖也可能仍在目标范围内。
@@ -80,7 +80,7 @@ SGLT-2抑制剂的常见商品名包括：Invokana、Farxiga、Jardiance、Glyxa
 
 #### 应用程序构建时间以及进展到完全闭环
 
-The time to build the **AAPS** app depends on your level of expertise and technical ability. 对于没有经验的用户来说，构建**AAPS**通常需要半天到一天的时间（如果得到社区的帮助的话）。随着你经验的积累，构建新版本**AAPS**的过程将会显著加快。
+构建 **AAPS** 应用所需的时间取决于您的专业水平和技术能力。对于没有经验的用户来说，构建**AAPS**通常需要半天到一天的时间（如果得到社区的帮助的话）。随着你经验的积累，构建新版本**AAPS**的过程将会显著加快。
 
 本文档有几个部分专门帮助您完成构建过程：
 
@@ -123,7 +123,7 @@ The time to build the **AAPS** app depends on your level of expertise and techni
 
 
 
-#### [Where to go for help](../GettingHelp/WhereCanIGetHelp.md)?
+#### [去哪里寻求帮助](../GettingHelp/WhereCanIGetHelp.md)？
 
 本节旨在为新用户提供资源链接，以便他们能够获得帮助，包括访问由新用户和经验丰富的用户组成的社区支持。这些用户可以帮助解答问题，并解决在使用AAPS时通常会遇到的陷阱或难题。
 
@@ -167,26 +167,26 @@ The time to build the **AAPS** app depends on your level of expertise and techni
 
 以下是一个大致的时间框架：
 
-| 任务                                                        |    预估时间    |
-| --------------------------------------------------------- |:----------:|
-| 初步阅读文档                                                    |   1-2 天    |
-| 配置 GitHub 以进行浏览器构建                                        |   1-4 小时   |
-| 设置报告服务器                                                   |    1 小时    |
-| 安装 CGM 应用（xDrip、BYODA……）                                  |    1 小时    |
-| Configuring CGM → xDrip → AAPS initially                  |    1 小时    |
-| 初步配置AAPS→泵                                                |    1 小时    |
-| 配置AAPS→Nightscout/Tidepool（仅用于报告）                         |    1 小时    |
-| Optional: Configuring Nightscout ↔ **AAPS** & NSFollowers |    1 小时    |
-| 目标1：设置可视化和监控                                              |    1 小时    |
-| 目标2：学习如何控制AAPS                                            |  2 hours   |
-| 目标3：证明您的知识                                                |   最多14天    |
-| 目标4：开始开环操作                                                |    至少7天    |
-| 目标5：理解您的开环操作                                              |    7 天     |
-| 目标6：开始闭环操作（低血糖暂停）                                         | 至少5天，最多14天 |
-| 目标7：调整闭环设置                                                | 至少1天，最多7天  |
-| 目标8：调整基础率和比例，启用 Autosens                                  | 至少7天，最多14天 |
-| 目标9：启用超级微小大剂量（SMB）                                        |   最少28天    |
-| 目标10：自动化                                                  |   最少28天    |
+| 任务                                                |    预估时间    |
+| ------------------------------------------------- |:----------:|
+| 初步阅读文档                                            |   1-2 天    |
+| 配置 GitHub 以进行浏览器构建                                |   1-4 小时   |
+| 设置报告服务器                                           |    1 小时    |
+| 安装 CGM 应用（xDrip、BYODA……）                          |    1 小时    |
+| 初步配置 CGM → xDrip → AAPS                           |    1 小时    |
+| 初步配置AAPS→泵                                        |    1 小时    |
+| 配置AAPS→Nightscout/Tidepool（仅用于报告）                 |    1 小时    |
+| 可选：配置 Nightscout ↔ **AAPS** & NS 关注者（NSFollowers） |    1 小时    |
+| 目标1：设置可视化和监控                                      |    1 小时    |
+| 目标2：学习如何控制AAPS                                    |    2 小时    |
+| 目标3：证明您的知识                                        |   最多14天    |
+| 目标4：开始开环操作                                        |    至少7天    |
+| 目标5：理解您的开环操作                                      |    7 天     |
+| 目标6：开始闭环操作（低血糖暂停）                                 | 至少5天，最多14天 |
+| 目标7：调整闭环设置                                        | 至少1天，最多7天  |
+| 目标8：调整基础率和比例，启用 Autosens                          | 至少7天，最多14天 |
+| 目标9：启用超级微小大剂量（SMB）                                |   最少28天    |
+| 目标10：自动化                                          |   最少28天    |
 
 一旦您全面使用**AAPS**系统，您仍然需要定期微调您的设置，以改善您的整体糖尿病管理。
 
