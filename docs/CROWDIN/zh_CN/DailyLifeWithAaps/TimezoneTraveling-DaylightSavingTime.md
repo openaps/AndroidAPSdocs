@@ -42,7 +42,7 @@
 
 * 在手机设置中关闭“自动日期和时间”（手动更改时区）。
 
-When you get off the plane:
+下飞机后：
 
 * 关闭泵。
 * 更改手机时区。
@@ -62,7 +62,7 @@ Insight还会记录历史条目，记录时间更改的时刻以及从（旧）�
 
 这可能导致 **每日总剂量（TDD）** 不准确。但这应该不成问题。 
 
-因此，Insight用户无需担心时区变化和时间变化。但这一规则有一个例外：Insight泵配有一个小型的内部电池，用于在更换“真实”电池时供电以保持时间等设置。 If changing battery takes too long this internal battery runs out of energy, the clock is reset and you are asked to enter time and date after inserting a new battery. 在这种情况下，由于无法正确识别时间，AAPS 在计算时会跳过电池更换之前的所有记录。
+因此，Insight用户无需担心时区变化和时间变化。但这一规则有一个例外：Insight泵配有一个小型的内部电池，用于在更换“真实”电池时供电以保持时间等设置。如果更换电池的时间太长，内部电池的电量会耗尽，时钟会被重置，装入新电池后会要求您输入时间和日期。在这种情况下，由于无法正确识别时间，AAPS 在计算时会跳过电池更换之前的所有记录。
 
 ## Accu-Chek Combo 的时区更改
 
@@ -76,7 +76,7 @@ Insight还会记录历史条目，记录时间更改的时刻以及从（旧）�
 
 时区更改会保持历史记录完整，只有 TDD 可能受到影响。在手机上手动更改时间可能导致历史记录和 **IOB** 出现问题。如果您手动更改了时间，请再次检查 **IOB**。
 
-When the time zone or time changes running **TBRs** are stopped.
+当时区或时间改变时，正在运行的 **临时基础率（TBR）** 会被停止。
 
 (time-adjustment-daylight-savings-time-dst)=
 
@@ -108,8 +108,8 @@ When the time zone or time changes running **TBRs** are stopped.
 
 ### Omnipod Dash 的夏令时
 
-* Either allow **AAPS** to temporarily default to background basal after DST has taken place as explained above.
-* Otherwise, if you do not want **AAPS** to temporarily default to background basal overnight, you can change the time zone the day before DST is due to take place to avoid overnight disruption. 注意：此选项可能导致您的 Pod 提前过期。如果选择使用下面的功能，请随身携带备用耗材。
+* 要么如上所述，允许 **AAPS** 在夏令时生效后临时默认使用基础率。
+* 否则，如果您不希望 **AAPS** 在夜间临时默认使用基础率，可以在夏令时生效的前一天更改时区，以避免夜间中断。注意：此选项可能导致您的 Pod 提前过期。如果选择使用下面的功能，请随身携带备用耗材。
 
 #### 夏令时更改前的操作
 
@@ -129,6 +129,6 @@ When the time zone or time changes running **TBRs** are stopped.
 
 3. 在 **AAPS** 中刷新泵，并切换到您想要的 **配置文件**。
 
-4. Check **AAPS's** **IOB** and **COB** and if this is inaccurate disable the **Loop** for at least one DIA or the maximum carb absorption time (**Absorption max time**), whichever is longer.
+4. 检查 **AAPS** 的 **IOB** 和 **COB**；如果不准确，请禁用 **闭环**，时间至少为一个 DIA 或最长碳水吸收时间（**吸收最长时间**），以较长者为准。
 
 5. 时钟更改后的操作。在 **IOB** 较低时恢复到当地时区比较好。例如在早餐等进餐前一小时。理想情况下，您的 **COB** 和 **IOB** 都应接近零。
