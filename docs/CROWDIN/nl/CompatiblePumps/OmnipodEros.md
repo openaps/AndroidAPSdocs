@@ -59,15 +59,15 @@ Op deze pagina betekent **RileyLink** elk van de pod-communicatieapparaten die h
 
 Je kunt de Omnipod-driver in AAPS op **twee manieren** inschakelen:
 
-### Optie 1: De Setup Wizard
+### Optie 1: De Installatiewizard
 
-Na het installeren van een nieuwe versie van AAPS start de **Setup Wizard** automatisch. Heb je je instellingen al geëxporteerd van een eerdere installatie, dan kun je ze in de wizard importeren. Bij een nieuwe installatie ga je hieronder verder.
+Na het installeren van een nieuwe versie van AAPS start de **Installatiewizard** automatisch. Heb je je instellingen al geëxporteerd van een eerdere installatie, dan kun je ze in de wizard importeren. Bij een nieuwe installatie ga je hieronder verder.
 
-Doorloop de [Setup Wizard](../SettingUpAaps/SetupWizard.md) tot je bij de stap **Pomp** komt, en kies dan **Omnipod Eros** (de beschrijving is "Pompintegratie voor Omnipod Eros").
+Doorloop de [Installatiewizard](../SettingUpAaps/SetupWizard.md) tot je bij de stap **Pomp** komt, en kies dan **Omnipod Eros** (de beschrijving is "Pompintegratie voor Omnipod Eros").
 
-![De stap Pomp van de Setup Wizard met Omnipod Eros](../images/setup-wizard/Wizard-Pump-Omnipod.png)
+![De stap Pomp van de Installatiewizard met Omnipod Eros](../images/setup-wizard/Wizard-Pump-Omnipod.png)
 
-De Setup Wizard koppelt je RileyLink niet. Open na de wizard het Omnipod-pompscherm en koppel de RileyLink zoals beschreven in het [deel RileyLink instellen](#OmnipodEros-rileylink-setup).
+De Installatiewizard koppelt je RileyLink niet. Open na de wizard het Omnipod-pompscherm en koppel de RileyLink zoals beschreven in het [deel RileyLink instellen](#OmnipodEros-rileylink-setup).
 
 **OF**
 
