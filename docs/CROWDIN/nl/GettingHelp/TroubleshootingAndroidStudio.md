@@ -267,7 +267,7 @@ Als geen van de tips hierboven helpt, kun je overwegen de apk helemaal opnieuw t
 3. Bouw de apk helemaal opnieuw zoals [hier](#Building-APK-download-AAPS-code) beschreven.
 
 4. Als de apk goed is gebouwd, verwijder dan de bestaande apk op je telefoon, zet de nieuwe apk over naar je telefoon en installeer deze.
-5. [Importeer instellingen](../Maintenance/ExportImportSettings.md) opnieuw om je doelen en instellingen terug te zetten.
+5. [Importeer instellingen](../Maintenance/ExportImportSettings.md) opnieuw om je leerdoelen en instellingen terug te zetten.
 6. Controleer je instellingen voor batterij optimalisatie en zet ze weer uit.
 
 ## In het ergste geval
