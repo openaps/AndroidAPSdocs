@@ -8,13 +8,13 @@ Vývojári sú rodičia, opatrovatelia, blízki a ľudia s diabetom, ktorí spol
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Ako môžem prispieť finančne?
 
-You can support **AAPS** in several ways:
+**AAPS** môžete podporiť niekoľkými spôsobmi:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** prispejte na [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** pomôžte financovať úsilie o certifikáciu AAPS ako zdravotníckej pomôcky na [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** pošlite na túto adresu **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## Viem programovať! Ako môžem prispieť?
 
