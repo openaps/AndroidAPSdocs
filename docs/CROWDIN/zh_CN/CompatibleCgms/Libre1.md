@@ -10,12 +10,12 @@
 市场上仍然可以买到一些桥接器：
 
 -   [喵喵 Reader](https://www.miaomiao.cool/)（第1、2或3代）亦可通过全球速卖通购买。
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). 也可在 AliExpress 上找到。
+-   欧洲供应商（[BubbleShop](https://bubbleshop.eu/)）的 Bubble / Mini / Nano，俄罗斯用户可在[这里](https://vk.com/saharmonitor/)购买。也可在 AliExpress 上找到。
 -   俄罗斯用户的 Atom。
 
-## 1. Using xDrip
+## 1. 使用 xDrip
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
+-   xDrip 支持 Miaomiao、Blucon、Atom 和 LibreAlarm。
 -   您可安全下载[最新稳定版APK](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk)；若需最新功能，则应使用[每日快照版](https://github.com/NightscoutFoundation/xDrip/releases)。
 -   请按照 [xDrip 设置页面](../CompatibleCgms/xDrip.md)上的设置说明操作。
 -    You also need OOP2 for Libre 1 US (and Libre 2 EU).
