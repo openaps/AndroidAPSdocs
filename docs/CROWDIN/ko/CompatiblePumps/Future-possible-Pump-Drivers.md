@@ -14,7 +14,7 @@ Omnipod 5 ([홈페이지](https://www.omnipod.com/))
 
 ![개발 중인 Omnipod 5 드라이버](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+개발 중인 드라이버의 작동 방식은 [Omnipod 5](../CompatiblePumps/Omnipod5.md)를 참조하십시오.
 
 Tandem: t:Mobi ([홈페이지](https://www.tandemdiabetes.com/))
 
