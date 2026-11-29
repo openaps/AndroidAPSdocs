@@ -1,38 +1,38 @@
-# Update to a new version or branch
+# Aggiornare a una nuova versione o a un altro branch
 
-## Build yourself instead of download
+## Crea l'app tu stesso invece di scaricarla
 
-**AAPS** is not available to download, due to regulations concerning medical devices. It is legal to build the app for your own use, but you must not give a copy to others! See [FAQ page](../UsefulLinks/FAQ.md) for details.
+**AAPS** non è disponibile per il download, a causa delle norme sui dispositivi medici. È legale creare l'app per uso personale, ma non devi dare una copia ad altri! Per i dettagli vedi la [pagina delle Domande frequenti (FAQ)](../UsefulLinks/FAQ.md).
 
 ## Note importanti
 
-- Please update to the new version of **AAPS** as soon as possible after a new release is available.
-- When a new release is available, in the **AAPS** app itself, you will receive an information banner about the new version.
-- The new version will also be announced on Facebook at the time of release.
-- Following the release, please read the [Release Notes](ReleaseNotes.md) in detail, and clarify any queries with the community on Facebook or Discord, before proceeding with the update.
-- Updating from **AAPS** 3.x? Read [What changed in AAPS v4](V4Changes.md) first: it lists the features that moved, were renamed or were removed.
-- Do not forget to [export your settings](ExportImportSettings.md). When you import them again after the update, you choose whether the pump settings are replaced too.
+- Aggiorna alla nuova versione di **AAPS** il prima possibile, appena è disponibile una nuova release.
+- Quando è disponibile una nuova release, nell'app **AAPS** stessa ricevi un banner informativo sulla nuova versione.
+- La nuova versione viene annunciata anche su Facebook al momento del rilascio.
+- Dopo il rilascio, leggi con attenzione le [Note di rilascio](ReleaseNotes.md) e chiarisci ogni dubbio con la community su Facebook o Discord, prima di procedere con l'aggiornamento.
+- Aggiorni da **AAPS** 3.x? Leggi prima [Cosa è cambiato in AAPS v4](V4Changes.md): elenca le funzioni che sono state spostate, rinominate o rimosse.
+- Non dimenticare di [esportare le tue impostazioni](ExportImportSettings.md). Quando le reimporti dopo l'aggiornamento, scegli se sostituire anche le impostazioni del micro.
 
-## Update AAPS with browser build
+## Aggiornare AAPS con la build da browser
 
-You already built your AAPS app with a browser? Follow the instructions for the method you used:
+Hai già creato la tua app AAPS con un browser? Segui le istruzioni del metodo che hai usato:
 
-- **AAPS Builder**: you build from the **Build AAPS** page of your private repository (usually named `my-aaps`) and download the app from GitHub. Follow [Updating AAPS with AAPS Builder](#aaps-builder-updates). Non c'è nessun fork da sincronizzare.
-- **Fork and preparation file**: you run the **AAPS-CI** workflow in your own copy (fork) of AndroidAPS, a repository named `AndroidAPS` in your GitHub account, and the app lands in your Google Drive. Follow [Update with a browser (fork)](./UpdateBrowserBuild.md).
+- **AAPS Builder**: crei l'app dalla pagina **Build AAPS** del tuo repository privato (di solito chiamato `my-aaps`) e scarichi l'app da GitHub. Segui [Aggiornare AAPS con AAPS Builder](#aaps-builder-updates). Non c'è nessun fork da sincronizzare.
+- **Fork e file di preparazione**: esegui il workflow **AAPS-CI** nella tua copia (fork) di AndroidAPS, un repository chiamato `AndroidAPS` nel tuo account GitHub, e l'app arriva nel tuo Google Drive. Segui [Aggiornare con un browser (fork)](./UpdateBrowserBuild.md).
 
 ## Aggiornare AAPS con Android Studio
 
 Segui [queste istruzioni](./UpdateComputerBuild.md).
 
-## Update AAPS with the command-line
+## Aggiornare AAPS con la riga di comando
 
-Use the [same instructions](../SettingUpAaps/CLIBuild.md) as when building AAPS previously, but pull new changes with git.
+Usa le [stesse istruzioni](../SettingUpAaps/CLIBuild.md) della prima creazione di AAPS, ma scarica le nuove modifiche con git (pull).
 
 (Update-to-new-version-check-aaps-version-on-phone)=
 
-## After the update
+## Dopo l'aggiornamento
 
-These steps are the same for every build method. Controlla nelle [Note di rilascio](../Maintenance/ReleaseNotes.md) se ci sono istruzioni specifiche dopo l'aggiornamento.
+Questi passaggi sono uguali per ogni metodo di build. Controlla nelle [Note di rilascio](../Maintenance/ReleaseNotes.md) se ci sono istruzioni specifiche dopo l'aggiornamento.
 
 Dopo aver installato il nuovo apk:
 
@@ -40,4 +40,4 @@ Dopo aver installato il nuovo apk:
 - assicurati di aver importato le tue impostazioni; e
 - controlla le impostazioni di **AAPS** in **Impostazioni** e assicurati che siano ancora corrette.
 
-![About dialog with the AAPS version installed](../images/update/about_dialog_version.png)
+![Finestra Informazioni su con la versione di AAPS installata](../images/update/about_dialog_version.png)
