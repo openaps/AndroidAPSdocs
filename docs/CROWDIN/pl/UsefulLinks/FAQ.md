@@ -74,7 +74,7 @@ Musisz mieć przy sobie ten sam sprzęt awaryjny, co każda inna osoba z cukrzyc
   * aktualny plik [APK](../SettingUpAaps/BuildingAaps.md) AAPS i innych aplikacji, których używasz (np. xDrip, Juggluco, BYODA).
   * plik magazynu kluczy (keystore) z budowania APK i jego hasło,
   * najnowsze pliki eksportu ustawień z AAPS i innych aplikacji,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * hasło główne **AAPS**: bez niego nie zaimportujesz pliku ustawień. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
