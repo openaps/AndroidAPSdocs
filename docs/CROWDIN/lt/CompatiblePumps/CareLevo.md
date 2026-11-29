@@ -121,7 +121,7 @@ Pompos ekrane paspauskite **Pašalinti pompą** ir patvirtinkite. Insulino tieki
 
 Kai pompą sustabdė kritinis aliarmas, aliarme vietoj to rodomas mygtukas **Išjungti pompą**. Jį paspaudus pompa pašalinama taip pat.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Jei su pompa susisiekti nepavyksta, ją vis tiek galite pašalinti. **AAPS** ją pašalina ir nebeskaičiuoja jos laikinos bazės ir ištęsto boluso, tačiau pačiai pompai nebuvo nurodyta sustoti. **AAPS** jus įspėja: *Nepavyko susisiekti su pompa. Ji pašalinta iš AAPS, bet nesustabdyta ir dar gali tiekti insuliną. Nuimkite ją nuo kūno.* Nedelsdami nuimkite pompą nuo kūno.
 
 (carelevo-alarms-and-notifications)=
 
