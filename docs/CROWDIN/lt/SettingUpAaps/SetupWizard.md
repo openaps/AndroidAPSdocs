@@ -108,7 +108,7 @@ Atlikite šiuos veiksmus Android 16. Kitose versijose ekranai gali šiek tiek sk
 
    ![settings_apps](../images/setup-wizard/settings_apps.png)
 
-2. Matysite programų nustatymus, bet reikia išskleisti sąrašą, kad matytumėte visas programas. Spauskite **See all apps** (rodyti visas programas).
+2. Matysite programų nustatymus, bet reikia išskleisti sąrašą, kad matytumėte visas programas. Spauskite **Žr. visas programas** (See all apps).
 
    ![settings_apps](../images/setup-wizard/apps_not_expanded.png)
 
@@ -126,11 +126,11 @@ Atlikite šiuos veiksmus Android 16. Kitose versijose ekranai gali šiek tiek sk
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
-5. Android 12+ pasirinkite `Unrestricted` (neribojama). Android 15+ reikia išskleisti nustatymą `Allow background usage`: spauskite raudonai pažymėtą sritį, tada atlikite 6 žingsnį.
+5. Android 12+ pasirinkite `Neribojama` (Unrestricted). Android 15+ reikia išskleisti nustatymą `Leisti naudoti fone`: spauskite raudonai pažymėtą sritį, tada atlikite 6 žingsnį.
 
    ![bluetooth_settings_apps_12](../images/setup-wizard/app_bluetooth_unrestricted_12-14.png)    ![bluetooth_settings_apps_15](../images/setup-wizard/app_bluetooth_allow_background.png)
 
-6. Android 16 pasirinkite `Unrestricted`
+6. Android 16 pasirinkite `Neribojama`
 
    ![settings_apps](../images/setup-wizard/app_bluetooth_allow_background_unrestrict.png)
 
