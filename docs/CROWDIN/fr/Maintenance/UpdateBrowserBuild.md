@@ -9,7 +9,7 @@ Vous avez compilé AAPS avec **AAPS Builder** ? Vous n'avez pas besoin de cette
 **AAPS** n'est pas disponible au téléchargement, à cause des règles sur les dispositifs médicaux. Il est légal de compiler l'application pour votre usage personnel, mais vous ne devez en aucun cas en donner une copie à d'autres personnes ! Consultez la [Foire Aux Questions (FAQ)](../UsefulLinks/FAQ.md) pour plus de détails.
 
 ```{note}
-In case you want to upgrade **AAPS** with a browser for the first time: copy your back-up keystore file to your Google Drive. Suivez ensuite la [procédure de Compilation dans le navigateur d'**AAPS**](../SettingUpAaps/BrowserBuild.md) au lieu de ce guide. Au lieu de créer un nouveau keystore, vous devez sélectionner celui que vous avez copié depuis votre ordinateur.
+Si vous mettez à jour **AAPS** avec un navigateur pour la première fois : copiez la sauvegarde de votre fichier keystore dans votre Google Drive. Suivez ensuite la [procédure de Compilation dans le navigateur d'**AAPS**](../SettingUpAaps/BrowserBuild.md) au lieu de ce guide. Au lieu de créer un nouveau keystore, vous devez sélectionner celui que vous avez copié depuis votre ordinateur.
 Cette opération est obligatoire seulement la première fois. Ensuite, pour les mises à jour suivantes, vous pourrez suivre ce guide.
 ```
 
@@ -57,7 +57,7 @@ Remarque : si vous avez modifié votre copie d'AndroidAPS par erreur, vous verr
 
 ![Supprimer les modifications non voulues](../images/update/CI/GitHubUpdate4.png)
 
-You have now synchronized (updated) your own copy with the latest release of **AAPS**. Bravo.
+Vous avez maintenant synchronisé (mis à jour) votre propre copie avec la dernière version d'**AAPS**. Bravo.
 
 ![Dépôt synchronisé](../images/update/CI/GitHubUpdate5.png)
 
@@ -73,17 +73,17 @@ You have now synchronized (updated) your own copy with the latest release of **A
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Keep the branch set to master. In **Select AAPS Version**, check that **4.0.0**, the newest version at the top of the list, is selected. If your fork is not up to date, the preselected version is an older one: if you run the workflow with the form as it opens, you rebuild that older version and your app is not updated. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
+5. Laissez la branche sur master. Dans **Select AAPS Version**, vérifiez que **4.0.0**, la version la plus récente en haut de la liste, est sélectionnée. Si votre fork n'est pas à jour, la version présélectionnée est plus ancienne : si vous lancez le workflow avec le formulaire tel qu'il s'ouvre, vous recompilez cette ancienne version et votre application n'est pas mise à jour. Choisissez la [variante](#browserbuild-variant) (fullRelease), puis appuyez sur Run workflow.
 
    ```{note}
-   The list of versions is part of the workflow in your fork. If **4.0.0** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   La liste des versions fait partie du workflow de votre fork. Si **4.0.0** n'est pas dans la liste, votre fork n'est pas encore synchronisé : revenez à [Mettre à jour votre dépôt GitHub](#Update-to-new-version-update-your-repo).
    ```
 
 
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. Vous verrez le message Workflow run was successfully requested. Actualisez la page de votre navigateur et vous pourrez suivre l'avancement de la compilation. Quand l'action est terminée, l'action AAPS CI affiche une coche verte. You have successfully built the updated version of **AAPS**. Cela signifie que l'apk Master et l'apk Wear sont maintenant enregistrés directement dans votre Google Drive (voir ci-dessous). L'apk AAPSClient peut être téléchargé depuis Github > nightscout > AndroidAPS [ici](https://github.com/nightscout/AndroidAPS/releases)
+6. Vous verrez le message Workflow run was successfully requested. Actualisez la page de votre navigateur et vous pourrez suivre l'avancement de la compilation. Quand l'action est terminée, l'action AAPS CI affiche une coche verte. Vous avez compilé avec succès la nouvelle version d'**AAPS**. Cela signifie que l'apk Master et l'apk Wear sont maintenant enregistrés directement dans votre Google Drive (voir ci-dessous). L'apk AAPSClient peut être téléchargé depuis Github > nightscout > AndroidAPS [ici](https://github.com/nightscout/AndroidAPS/releases)
 
 
 ![Suivre le workflow](../images/update/CI/GitHubActions4.png)
