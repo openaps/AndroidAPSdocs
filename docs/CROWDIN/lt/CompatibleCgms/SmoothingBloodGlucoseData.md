@@ -2,7 +2,7 @@
 
 Jei **KG** duomenys šokinėja arba yra triukšmingi, **AAPS** gali neteisingai dozuoti insuliną. Dėl to gliukozės kiekis gali tapti per didelis arba per mažas. Jei pastebite klaidų arba jūsų NGJ duomenys šokinėja, svarbu išjungti ciklą, kol problema bus išspręsta. Priklausomai nuo NGJ, tokias problemas gali sukelti NGJ konfigūracija **AAPS** programėlėje (kaip paaiškinta toliau) arba problema jutiklio įvedimo vietoje (tada gali tekti pakeisti jutiklį).
 
-## Smoothing data within AAPS
+## Duomenų glodinimas AAPS programėlėje
 
 **AAPS** leidžia glodinti duomenis pačioje **AAPS**, o ne NGJ programėlėje. Atverkite **meniu** (☰), pasirinkite [**Konfigūracija**](../SettingUpAaps/ConfigBuilder.md), tada **Glodinimas**. Yra keturios parinktys, bet vienu metu gali būti aktyvi tik viena: **Be glodinimo**, **Eksponentinis glodinimas**, **Vidutinis glodinimas** ir **Unscented Kalman Filter**.
 
@@ -10,13 +10,13 @@ Jei **KG** duomenys šokinėja arba yra triukšmingi, **AAPS** gali neteisingai 
 
 ### Exponential smoothing
 
-In general, this is the recommended option to start with, as it is most aggressive in resolving noise and rewrites the most recent value. However, see the table below for other specific recommendations.
+Apskritai rekomenduojama pradėti nuo šios parinkties, nes ji stipriausiai šalina triukšmą ir perrašo naujausią reikšmę. Tačiau konkrečiais atvejais žr. kitas rekomendacijas toliau pateiktoje lentelėje.
 
 ### Average smoothing
 
-This option works similar to back smoothing that was previously implemented on certain CGM platforms. It is more reactive to recent changes in BG value and therefore more prone to responding incorrectly to noisy CGM data.
+Ši parinktis veikia panašiai kaip anksčiau kai kuriose CGM platformose naudotas „back smoothing“. Ji greičiau reaguoja į naujausius gliukozės kiekio kraujyje pokyčius, todėl gali dažniau klaidingai sureaguoti į triukšmingus CGM duomenis.
 
-### No Smoothing
+### Be glodinimo
 
 Šią parinktį naudokite tik tada, jei duomenų rinkimo programėlė tinkamai glodina jūsų NGJ duomenis prieš perduodama juos į **AAPS**.
 
@@ -26,14 +26,14 @@ This option works similar to back smoothing that was previously implemented on c
 
 (smoothing-xdrip-dexcom-g6)=
 
-## Suggestions to use smoothing
+## Glodinimo naudojimo rekomendacijos
 
 Glodinimo metodą taip pat galite keisti automatiškai, pavyzdžiui, pagal jutiklio amžių, naudodami [automatizacijos veiksmą](#automations-automation-action) **Keisti glodinimą**.
 
-|               | Exponential |  Average  | No Smoothing |
-| ------------- |:-----------:|:---------:|:------------:|
-| G5/G6/ONE     |  If noisy   |           | Recommended  |
-| G7/ONE+/Stelo |  If noisy   | If stable |              |
+|               | Eksponentinis glodinimas |        Average        |  Be glodinimo  |
+| ------------- |:------------------------:|:---------------------:|:--------------:|
+| G5/G6/ONE     | Jei duomenys triukšmingi |                       | Rekomenduojama |
+| G7/ONE+/Stelo | Jei duomenys triukšmingi | Jei duomenys stabilūs |                |
 
 Libre jutiklių duomenys būna triukšmingi, todėl gali reikėti glodinimo. Kai naudojate tiesioginį xDrip ryšį arba pataisytos programėlės duomenų šaltinį (duomenys gaunami iš kitos programėlės, taip pat ir iš Juggluco), [duomenys jau glodinami pačioje programėlėje](#libre2-value-smoothing-raw-values).
 
