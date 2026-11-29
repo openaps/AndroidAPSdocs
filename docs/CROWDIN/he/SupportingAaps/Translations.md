@@ -1,13 +1,13 @@
 # כיצד לתרגם מחרוזות לאפליקציית AAPS או לתיעוד
 
 * למחרוזות של האפליקציה, עברו ל־<https://crowdin.com/project/androidaps> והתחברו באמצעות חשבון GitHub שלכם
-* For the documentation please visit <https://crowdin.com/project/androidapsdocs> and login using your GitHub account
+* לתיעוד, עברו ל־<https://crowdin.com/project/androidapsdocs> והתחברו באמצעות חשבון GitHub שלכם
 
-* Send a join request to the docs team. To do so click on the flag of the desired language and then the button "Join" on the top right corner of the next page. ציינו את השפה, ספרו מעט על עצמכם ועל הניסיון שלכם עם AAPS, וכתבו אם תרצו להיות מתרגמים או מגיהים (הגהה רק לאנשים עם ניסיון בתרגום שהם גם משתמשים מתקדמים ב־AAPS).
+* שלחו בקשת הצטרפות לצוות התיעוד. לשם כך, לחצו על דגל השפה הרצויה ואז על הלחצן "Join" בפינה הימנית העליונה של הדף הבא. ציינו את השפה, ספרו מעט על עצמכם ועל הניסיון שלכם עם AAPS, וכתבו אם תרצו להיות מתרגמים או מגיהים (הגהה רק לאנשים עם ניסיון בתרגום שהם גם משתמשים מתקדמים ב־AAPS).
 
-```{admonition} Time for Approval :class: note
+```{admonition} זמן עד לאישור :class: note
 
-The approval is a manual step. כארגון ללא מטרות רווח איננו מתחייבים לזמן תגובה (SLA), אך בדרך כלל האישור ניתן תוך פחות מיום אחד (< 1 יום). If not please contact the Doc team via Facebook or Discord.
+האישור הוא שלב ידני. כארגון ללא מטרות רווח איננו מתחייבים לזמן תגובה (SLA), אך בדרך כלל האישור ניתן תוך פחות מיום אחד (< 1 יום). אם לא, פנו לצוות התיעוד דרך Facebook או Discord.
 
     <br />* לאחר שנאשר אתכם, לחצו על הדגל
        ![לאחר שנאשר אתכם, לחצו על הדגל](../images/translation_flags.png)
@@ -17,11 +17,11 @@ The approval is a manual step. כארגון ללא מטרות רווח איננ�
     (translations-translate-strings-for-AAPS-app)=
     ### תרגום מחרוזות לאפליקציית AAPS
     
-    * אם אין לכם העדפה אילו מחרוזות לתרגם, פשוט בחרו בלחצן "Translate All" כדי להתחיל. It will show you the strings which need translation.
+    * אם אין לכם העדפה אילו מחרוזות לתרגם, פשוט בחרו בלחצן "Translate All" כדי להתחיל. הוא יציג את המחרוזות שזקוקות לתרגום.
     
-       ![Click translate all](../images/translations-click-translate-all.png)
+       ![לחצו על translate all](../images/translations-click-translate-all.png)
     
-    * If you want to translate an individual file please search for the file via search dialog or tree structure and click on the filename to start the translation work on strings in that file.
+    * אם ברצונכם לתרגם קובץ מסוים, חפשו אותו באמצעות תיבת החיפוש או מבנה העץ ולחצו על שם הקובץ כדי להתחיל לתרגם את המחרוזות שבו.
     
        ![לחצו על strings.xml](../images/translations-click-strings.png)
     
@@ -44,61 +44,61 @@ The approval is a manual step. כארגון ללא מטרות רווח איננ�
     כאשר מגיה מאשר תרגום, הוא יתווסף לגרסה הבאה של AAPS.
     
     (translations-translation-of-the-documentation)=
-    ## Translation of the documentation
+    ## תרגום התיעוד
     
-    * Click the name of the docs page you want to translate
+    * לחצו על שם דף התיעוד שברצונכם לתרגם
     
-    ![Click docs page](../images/translation_WikiPage.png)
+    ![לחצו על דף תיעוד](../images/translation_WikiPage.png)
     
     
-    * Translate sentences by sentence
+    * תרגמו משפט אחר משפט
     
-        1. The yellow text is the text you are working at the moment.
+        1. הטקסט הצהוב הוא הטקסט שעליו אתם עובדים כעת.
     
-        1. The green text is already translated. You don't need to do this again.
+        1. הטקסט הירוק כבר מתורגם. אין צורך לתרגם אותו שוב.
     
-        1. The red text is the remaining text which have to be translated.
+        1. הטקסט האדום הוא הטקסט שנותר לתרגום.
     
-        1. This is the source text you are working on at the moment
+        1. זהו טקסט המקור שעליו אתם עובדים כעת
     
-        1. This is the translation you are preparing. You can copy the text from above or select one of the suggestions below.
+        1. זהו התרגום שאתם מכינים. ניתן להעתיק את הטקסט מלמעלה או לבחור באחת ההצעות שלהלן.
     
         1. אלה ההצעות לתרגום. כאן אפשר לראות במיוחד עד כמה Crowdin מעריך שההצעה מתאימה, או אם הטקסט כבר תורגם בעבר וחזר רק משום שהוא הועבר למקום אחר ולא שונה.
-        1. Press the "save" button to save a proposal for the translation. לאחר מכן הוא יועבר למגיה לבדיקה סופית.
+        1. לחצו על הלחצן "save" כדי לשמור הצעת תרגום. לאחר מכן הוא יועבר למגיה לבדיקה סופית.
     
-    ![Translation docs](../images/translation_WikiTranslate.png)
+    ![תרגום התיעוד](../images/translation_WikiTranslate.png)
     
-    * A translated page will not be published in docs before 
+    * דף מתורגם לא יפורסם בתיעוד לפני ש־
     
-        1. the translation is proofread
+        1. התרגום עבר הגהה
     
         1. הסתיים הסנכרון בין Crowdin ל־GitHub (פעם בשעה), שיוצר PR ב־GitHub.
     
         1. ה־PR ב־GitHub אושר.
     
-    In general this needs 1 - 3 days but might during holiday take a little bit longer.
+    בדרך כלל הדבר אורך 1 - 3 ימים, אך בחגים הוא עשוי להימשך מעט יותר.
     
-    ### Translating links
+    ### תרגום קישורים
     
-    ```{admonition} Links are not translated anymore
+    ```{admonition} קישורים אינם מתורגמים עוד
     :class: note
     
-    Links are not translated anymore. בעבר היה כאן נושא שעסק בכך, אך הוא הוסר. בעקבות המעבר ל־Markdown ול־myst_parser, אנו יוצרים במפורש תוויות בטקסט האנגלי ומעבירים אותן אוטומטית לשפות האחרות מאחורי הקלעים.
+    קישורים אינם מתורגמים עוד. בעבר היה כאן נושא שעסק בכך, אך הוא הוסר. בעקבות המעבר ל־Markdown ול־myst_parser, אנו יוצרים במפורש תוויות בטקסט האנגלי ומעבירים אותן אוטומטית לשפות האחרות מאחורי הקלעים.
     
     
 
-You are translating the text which represents the link. יש להקפיד **לא** להסיר את הקישור. הוא מיוצג באמצעות זוג תגיות `<0></0>` (או מספרים אחרים, אם יש בפסקה יותר מקישור אחד).
+אתם מתרגמים את הטקסט המייצג את הקישור. יש להקפיד **לא** להסיר את הקישור. הוא מיוצג באמצעות זוג תגיות `<0></0>` (או מספרים אחרים, אם יש בפסקה יותר מקישור אחד).
 
 תפקידם של המגיהים לבדוק זאת בתשומת לב מיוחדת!
 
-### Proofreading
+### הגהה
 
-* Proofreaders have to switch to Proofreading mode
+* על המגיהים לעבור למצב Proofreading
     
-    ![Proofreading mode docs](../images/translation_WikiProofreadingmode.png)
+    ![מצב הגהה בתיעוד](../images/translation_WikiProofreadingmode.png)
     
-    and approve translated texts
+    ולאשר טקסטים מתורגמים
     
-    ![approve text](../images/translations-proofreading.png)
+    ![אישור טקסט](../images/translations-proofreading.png)
 
-* כאשר מגיה מאשר תרגום, הוא יתווסף לבניית התיעוד הבאה. היא נעשית לפי הצורך, ללא לוח זמנים קבוע, אך בערך פעם בשבוע, חוץ מבחגים. To speed up the process you can inform docs team about new translations.
+* כאשר מגיה מאשר תרגום, הוא יתווסף לבניית התיעוד הבאה. היא נעשית לפי הצורך, ללא לוח זמנים קבוע, אך בערך פעם בשבוע, חוץ מבחגים. כדי להאיץ את התהליך, ניתן לעדכן את צוות התיעוד על תרגומים חדשים.
