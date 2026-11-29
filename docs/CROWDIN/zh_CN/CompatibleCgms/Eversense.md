@@ -1,17 +1,17 @@
 # Eversense
 
-There are four different methods to access the readings from Eversense:
+有四种不同的方法可以获取 Eversense 的读数：
 
 - ESEL 伴侣模式
 - ESEL 修补模式
-- xDrip companion app
-- Notification Reader (built into **AAPS**)
+- xDrip 伴侣应用（Companion App）
+- 通知读取器（内置于 **AAPS**）
 
 ## ESEL
 
 请按照[说明](https://github.com/BernhardRo/Esel?tab=readme-ov-file#esel)获取并安装[ESEL应用](https://github.com/BernhardRo/Esel/tree/master/apk)。
 
-- In ESEL, open the three dots menu (⋮) at the top right and select **Settings** (also available from the ☰ menu). In the settings:
+- 在 ESEL 中，打开右上角的三点菜单（⋮），然后选择 **Settings**（也可以从 ☰ 菜单打开）。在设置中：
   - 启用“发送到 AAPS 和 xDrip”
   - **禁用**“发送到 Nightscout”
   - 由于来自 Eversense 的血糖数据可能存在噪点，建议在 ESEL 中启用“平滑数据”。
@@ -29,7 +29,7 @@ There are four different methods to access the readings from Eversense:
    - 禁用设置“从修补的 Eversense 应用程序获取数据”
    - 如需数据回填：请启用"从eversensedms.com填充缺失数据"功能
    - 请输入您的Eversense登录邮箱地址和密码
-3. Set "MM640g" as BG source in [**Configuration → BG Source**](#Config-Builder-bg-source).
+3. 在[**配置 → 血糖来源**](#Config-Builder-bg-source)中，把“美敦力640g”（MM640g）设为血糖来源。
 
 ### 已破解的Eversense应用
 
@@ -49,28 +49,28 @@ There are four different methods to access the readings from Eversense:
 
 ![ESEL Broadcast](../images/ESELpatch.png)
 
-If you run ESEL with a fresh installation of Eversense for the first time, it can take up to 15min until your first values appear in xDrip!
+如果您第一次在新安装的 Eversense 上运行 ESEL，可能需要长达 15 分钟，您的第一批数值才会出现在 xDrip 中！
 
-4. Set "MM640g" as BG source in [**Configuration → BG Source**](#Config-Builder-bg-source).
+4. 在[**配置 → 血糖来源**](#Config-Builder-bg-source)中，把“美敦力640g”（MM640g）设为血糖来源。
 
 ## xDrip
 
-xDrip can read notifications from the vendor app, like ESEL does. 没有回填功能。
+xDrip 可以像 ESEL 一样读取厂商应用的通知。没有回填功能。
 
-- Download and install xDrip: [xDrip](https://github.com/NightscoutFoundation/xDrip)
-- As data source in xDrip “Companion App” must be selected.
+- 下载并安装 xDrip：[xDrip](https://github.com/NightscoutFoundation/xDrip)
+- 在 xDrip 中，必须选择“Companion App”作为数据来源。
 - 在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 xDrip。
 - 请按照 xDrip 设置页面 [xDrip 设置](../CompatibleCgms/xDrip.md) 中的说明调整 xDrip 设置。
 - 在AAPS中启用[指数平滑功能](../CompatibleCgms/SmoothingBloodGlucoseData.md)。
 
 ## 通知读取器
 
-**AAPS** can read the glucose values directly from the notifications posted by the official Eversense app, without any other app in between. 没有回填功能。
+**AAPS** 可以直接从官方 Eversense 应用发布的通知中读取血糖值，中间不需要任何其他应用。没有回填功能。
 
-This works with the **Eversense 365** app, both the US version and the version for other countries.
+这适用于 **Eversense 365** 应用，包括美国版本和其他国家的版本。
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and grant **AAPS** access to notifications when asked.
-- Make sure the Eversense app shows the current glucose value in its notification.
+- 在[**配置 → 血糖来源**](#Config-Builder-bg-source)中选择**通知读取器**，并在系统询问时允许 **AAPS** 访问通知。
+- 请确保 Eversense 应用在其通知中显示当前血糖值。
 
 ```{warning}
 血糖值读取频率并非始终为5分钟，且可能出现重复数据。
