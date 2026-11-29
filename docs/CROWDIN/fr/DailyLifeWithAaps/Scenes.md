@@ -45,7 +45,7 @@ Appuyez sur le bouton **+** pour créer un nouveau scénario.
 
 ### Créer à partir d'un modèle
 
-Pour **créer** un scénario, appuyez sur le bouton **+** de l'écran Scénarii. La première étape est **Créer à partir d'un modèle** : choisissez un scénario prêt à l'emploi pour une situation courante — *Exercice*, *Journée de maladie*, *Journée de maladie avec vomissements*, *Sommeil*, *Nuit après exercice*, *Pré-repas*, *Alcool*, *Conduite*, *Baignade*, *Phase lutéale*, *Météo chaude*, *Acte médical* — ou partez d'un scénario *Vide*. Chaque modèle **pré-remplit les actions recommandées** et vous pouvez tout ajuster dans les étapes suivantes. For example, the *Sleep* template lasts 8 hours and sets a temporary target: it selects your *Custom* temp target preset if you have one, otherwise you choose a preset in the *Temporary target* step.
+Pour **créer** un scénario, appuyez sur le bouton **+** de l'écran Scénarii. La première étape est **Créer à partir d'un modèle** : choisissez un scénario prêt à l'emploi pour une situation courante — *Exercice*, *Journée de maladie*, *Journée de maladie avec vomissements*, *Sommeil*, *Nuit après exercice*, *Pré-repas*, *Alcool*, *Conduite*, *Baignade*, *Phase lutéale*, *Météo chaude*, *Acte médical* — ou partez d'un scénario *Vide*. Chaque modèle **pré-remplit les actions recommandées** et vous pouvez tout ajuster dans les étapes suivantes. Par exemple, le modèle *Sommeil* dure 8 heures et définit une cible temporaire : il choisit votre préréglage de cible temporaire *Manuel* si vous en avez un, sinon vous choisissez un préréglage à l'étape *Cible Temp*.
 
 ![« Créer à partir d'un modèle » — choisir un point de départ](../images/v4/Scenes/templates_picker.png)
 
@@ -99,7 +99,7 @@ Activez un scénario depuis la liste **Scénarii** (le bouton **▶**) ou depuis
 
 ![Le panneau Scénarii de la barre de navigation en bas](../images/v4/Scenes/scenes_sheet.png)
 
-If [bolus protection](#Preferences-protection) is on, **AAPS** asks for it before a scene starts or ends. Changing a scene needs the [settings protection](#Preferences-settings-protection) instead.
+Si la [protection des bolus](#Preferences-protection) est activée, **AAPS** la demande avant de démarrer ou de terminer un scénario. Pour modifier un scénario, c'est la [protection des paramètres](#Preferences-settings-protection) qui est demandée.
 
 Avant que quoi que ce soit soit appliqué, vous recevez une **confirmation** qui liste exactement ce que le scénario va faire. Vous pouvez ainsi la vérifier :
 
@@ -124,7 +124,7 @@ Un scénario sans scénario suivant vous demande seulement de confirmer :
 
 ![Boîte de dialogue Terminer le scénario](../images/v4/Scenes/scene_end_dialog.png)
 
-Terminer un scénario **annule** les changements qu'il a faits (par exemple le changement de profil et la cible temporaire qu'il a lancés). The **End Scene** dialog lists what will be undone, for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Careportal entries made by the scene stay: the dialog then says *CarePortal entries will not be reverted*. The confirmation asks *End scene "..." and revert changes?* and lists what will be undone, one line per change: for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Care-portal notes stay: the list then ends with *CarePortal entries will not be reverted*. You get the same confirmation whether you end the scene from the banner on the main screen or from the Scenes screen.
+Terminer un scénario **annule** les changements qu'il a faits (par exemple le changement de profil et la cible temporaire qu'il a lancés). La boîte de dialogue **Terminer le scénario** liste ce qui sera annulé, par exemple *Annuler Cible Temporaire*, *Annuler le changement de profil*, *Réactiver SMB* ou *Annuler le remplacement du mode actif*. Les saisies Careportal faites par le scénario restent : la boîte de dialogue indique alors *Les entrées CarePortal ne seront pas annulées*. La confirmation demande *Mettre fin au scénario "..." et annuler les modifications ?* et liste ce qui sera annulé, une ligne par modification : par exemple *Annuler Cible Temporaire*, *Annuler le changement de profil*, *Réactiver SMB* ou *Annuler le remplacement du mode actif*. Les notes du careportal restent : la liste se termine alors par *Les entrées CarePortal ne seront pas annulées*. Vous obtenez la même confirmation, que vous terminiez le scénario depuis la bannière de l'écran principal ou depuis l'écran Scénarii.
 
 Pendant qu'un scénario est actif, le profil et la cible sur l'écran principal portent une petite icône de scénario quand c'est le scénario qui les a définis. Le panneau **Scénarii** de la barre de navigation en bas reste disponible pour démarrer un autre scénario :
 
