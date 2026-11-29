@@ -1,6 +1,6 @@
 # שימוש בתוסף Autotune
 
-Autotune plugin is an implementation of OpenAPS autotune algorithm within AAPS. התוסף מנתח את ההיסטוריה האחרונה ב-AAPS ומציע התאמות לקצבים הבזאליים, ל-ISF וליחס הפחמימות (IC).
+תוסף Autotune הוא מימוש של אלגוריתם autotune של OpenAPS בתוך AAPS. התוסף מנתח את ההיסטוריה האחרונה ב-AAPS ומציע התאמות לקצבים הבזאליים, ל-ISF וליחס הפחמימות (IC).
 
 תוסף Autotune זמין בגרסאות AAPS החל מ-[3.4](#version3400), אך הוא מוסתר כברירת מחדל.
 
@@ -23,19 +23,19 @@ Autotune בוחן את ההיסטוריה האחרונה ב-AAPS — ערכי CG
 
 *לפרטים המתמטיים המלאים של אלגוריתם oref0 שבבסיס, ראו את [התיעוד של Autotune ב-OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/autotune.html).*
 
-## Show the Autotune plugin
+## הצגת תוסף Autotune
 
-Create an empty file named `enable_autotune` in the `extra` subfolder of your phone [AAPS directory](#preferences-maintenance-settings).
+צרו קובץ ריק בשם `enable_autotune` בתיקיית המשנה `extra` של [תיקיית AAPS](#preferences-maintenance-settings) בטלפון שלכם.
 
 ***הערה: יש לבדוק בהגדרות AAPS היכן נמצאת תיקיית AAPS, ולוודא שהקובץ הונח בתיקייה הנכונה. כמה משתמשים הניחו את הקובץ בתיקייה שגויה.***
 
-![Enable Autotune](../images/Autotune/Autotune_0.png)
+![הפעלת Autotune](../images/Autotune/Autotune_0.png)
 
 יש להפעיל מחדש את **AAPS**. לאחר מכן יש לפתוח את **התפריט** (☰), לבחור **הגדרות תצורה**, אחר כך את הקטגוריה **כללי**, ולסמן את **כוונון אוטומטי**. בכרטיס יופיעו אז **הגדרות** ו-**פתיחת תוסף**:
 
 ![כוונון אוטומטי (Autotune) מסומן בהגדרות תצורה > כללי](../images/v4/Configuration/configuration_general_autotune.png)
 
-## Autotune user interface
+## ממשק המשתמש של Autotune
 
 יש להקיש על **פתיחת תוסף** בכרטיס **כוונון אוטומטי** כדי לפתוח את מסך Autotune:
 
@@ -43,75 +43,75 @@ Create an empty file named `enable_autotune` in the `extra` subfolder of your ph
 
 - בתפריט הנפתח "פרופיל" ניתן לבחור את פרופיל הקלט לכוונון (כברירת מחדל נבחר הפרופיל הפעיל הנוכחי).
   - הערה: בכל פעם שבוחרים פרופיל חדש, התוצאות הקודמות יימחקו, והשדה **מספר ימי נתונים** יחזור לערך ברירת המחדל שלו
-- לאחר מכן, בשדה **מספר ימי נתונים** (בגרסאות ישנות יותר: **ימי כיוונון**) בוחרים את מספר הימים שבהם ישתמש החישוב לכוונון הפרופיל. The minimum value is 1 day and the maximum value 30 days. This number should not be too small to get correct iterative and smooth results (above 7 days for each calculation)
+- לאחר מכן, בשדה **מספר ימי נתונים** (בגרסאות ישנות יותר: **ימי כיוונון**) בוחרים את מספר הימים שבהם ישתמש החישוב לכוונון הפרופיל. הערך המינימלי הוא 1 יום והערך המרבי הוא 30 ימים. כדי לקבל תוצאות נכונות והדרגתיות בחישוב החוזר, מספר זה לא צריך להיות קטן מדי (מעל 7 ימים לכל חישוב).
   - הערה: בכל פעם שמשנים את **מספר ימי נתונים**, התוצאות הקודמות יימחקו
-- "הפעלה אחרונה" הוא קישור לשחזור החישוב התקף האחרון. If you didn't launch Autotune on current day, or if previous results was removed with a modification of calculation parameter above, then you can recover parameters and results of the latest successful run.
+- "הפעלה אחרונה" הוא קישור לשחזור החישוב התקף האחרון. אם לא הפעלתם את Autotune ביום הנוכחי, או אם התוצאות הקודמות נמחקו בעקבות שינוי בפרמטר החישוב שלעיל, ניתן לשחזר את הפרמטרים ואת התוצאות של ההרצה המוצלחת האחרונה.
 - השדה "אזהרה" מציג, לדוגמה, מידע על הפרופיל שנבחר (אם יש בו כמה ערכי IC או כמה ערכי ISF).
-  - Note: Autotune calculation works with only a single IC and a single ISF value. There is currently no existing Autotune algorithm to tune a circadian IC or circadian ISF. If your input profile  has several values, you can see in warning section the average value taken into account to tune your profile.
+  - הערה: חישוב Autotune פועל עם ערך IC יחיד וערך ISF יחיד בלבד. כיום אין אלגוריתם Autotune לכוונון IC או ISF המשתנים לאורך היממה. אם פרופיל הקלט שלכם כולל כמה ערכים, ניתן לראות בסעיף האזהרות את הערך הממוצע המשמש לכוונון הפרופיל שלכם.
 - הלחצן "בדיקת פרופיל הקלט" פותח את מציג הפרופילים, כדי לאפשר בדיקה מהירה של הפרופיל (יחידות, IC, ISF, בזאלי ויעד)
-  - Note: Autotune will only tune your IC (single value), ISF (single value) and basal (with circadian variation). היחידות והיעד לא ישתנו בפרופיל הפלט.
+  - הערה: Autotune יכוונן רק את ה-IC שלכם (ערך יחיד), את ה-ISF (ערך יחיד) ואת הבזאלי (עם שינויים לאורך היממה). היחידות והיעד לא ישתנו בפרופיל הפלט.
 
 - הלחצן "הפעלת כוונון אוטומטי" יתחיל את חישוב Autotune עם הפרופיל שנבחר ועם מספר ימי הנתונים שנבחר
-  - Note: Autotune calculation can take a long time. Once launched, you can switch to another view (home, ...) and come back later in Autotune plugin to see results
+  - הערה: חישוב Autotune עשוי להימשך זמן רב. לאחר הפעלתו, ניתן לעבור לתצוגה אחרת (מסך הבית, ...) ולחזור מאוחר יותר לתוסף Autotune כדי לראות את התוצאות.
 
-  ![Autotune Run start](../images/Autotune/Autotune_2b.png)
+  ![תחילת הרצת Autotune](../images/Autotune/Autotune_2b.png)
 
-- Then during the run you will see intermediate results below
+- לאחר מכן, במהלך ההרצה, תראו למטה תוצאות ביניים.
 
-  - Note: During run, settings are locked, so you cannot change anymore selected input profile or the number of day. You will have to wait the end of current calculation if you want to launch another run with other parameters.
+  - הערה: במהלך ההרצה ההגדרות נעולות, ולכן לא ניתן עוד לשנות את פרופיל הקלט שנבחר או את מספר הימים. אם תרצו להפעיל הרצה נוספת עם פרמטרים אחרים, עליכם להמתין לסיום החישוב הנוכחי.
 
-  ![Autotune during run](../images/Autotune/Autotune_3b.png)
+  ![Autotune במהלך ההרצה](../images/Autotune/Autotune_3b.png)
 
-- When Autotune calculation is finished, you will see the result (Tuned profile) and four buttons below.
+- כאשר חישוב Autotune מסתיים, תראו את התוצאה (הפרופיל המכוונן) ומתחתיה ארבעה לחצנים.
 
-  ![Autotune Result](../images/Autotune/Autotune_4b.png)
+  ![תוצאת Autotune](../images/Autotune/Autotune_4b.png)
 
 - חשוב להשוות תמיד בין פרופיל הקלט (העמודה "פרופיל"), פרופיל הפלט (העמודה "מכוונן") ואחוז השינוי של כל ערך (העמודה "%").
 
-- לקצבים הבזאליים מוצג גם מספר "הימים החסרים". ימים חסרים נוצרים כאשר אין ל-Autotune מספיק נתונים המסווגים כ"בזאלי" כדי לכוונן את הקצב הבזאלי לפרק זמן זה (למשל לאחר כל ארוחה, כאשר מתרחשת ספיגת פחמימות). This number should be as low as possible especially when basal is important (for example during the night or at the end of the afternoon)
+- לקצבים הבזאליים מוצג גם מספר "הימים החסרים". ימים חסרים נוצרים כאשר אין ל-Autotune מספיק נתונים המסווגים כ"בזאלי" כדי לכוונן את הקצב הבזאלי לפרק זמן זה (למשל לאחר כל ארוחה, כאשר מתרחשת ספיגת פחמימות). מספר זה צריך להיות נמוך ככל האפשר, במיוחד בזמנים שבהם הבזאלי חשוב (למשל בלילה או בסוף אחר הצהריים).
 
 - הלחצן "השוואת פרופילים" פותח את תצוגת השוואת הפרופילים. פרופיל הקלט מוצג בכחול, ופרופיל הפלט (בשם "מכוונן") מוצג באדום.
 
-  - Note: in the example below input profile has circadian variation for IC and ISF, but output calculated profile has a single value. If it's important for you to get a circadian output profile see [Circadian IC or ISF profile](#autotune-circadian-ic-or-isf-profile) below.
+  - הערה: בדוגמה שלהלן פרופיל הקלט כולל שינויים לאורך היממה ב-IC וב-ISF, אך פרופיל הפלט המחושב כולל ערך יחיד. אם חשוב לכם לקבל פרופיל פלט המשתנה לאורך היממה, ראו [פרופיל IC או ISF המשתנה לאורך היממה](#autotune-circadian-ic-or-isf-profile) להלן.
 
-  ![Autotune Compare profiles](../images/Autotune/Autotune_5.png)
+  ![השוואת פרופילים ב-Autotune](../images/Autotune/Autotune_5.png)
 
 - אם אתם סומכים על התוצאות (אחוז השינוי בין פרופיל הקלט לפרופיל הפלט נמוך), ניתן ללחוץ על הלחצן "הפעלת פרופיל" ולאחר מכן על "אישור" כדי לאשר.
 
   - הלחצן "הפעלת פרופיל" ייצור אוטומטית פרופיל חדש בשם "מכוונן" ברשימת הפרופילים (**ניהול ← פרופיל**).
   - אם כבר קיים פרופיל בשם "מכוונן" ב**ניהול ← פרופיל**, הפרופיל הזה יעודכן בפרופיל Autotune המחושב לפני ההפעלה
 
-  ![Autotune Activate profile](../images/Autotune/Autotune_6.png)
+  ![הפעלת פרופיל ב-Autotune](../images/Autotune/Autotune_6.png)
 
 - אם לדעתכם יש להתאים את הפרופיל המכוונן (למשל אם לדעתכם חלק מהשינויים גדולים מדי), ניתן ללחוץ על הלחצן "העתקה אל הפרופיל המקומי שלי".
 
   - ב**ניהול ← פרופיל** ייווצר פרופיל חדש עם הקידומת "מכוונן" ועם התאריך והשעה של ההרצה
 
-  ![Autotune Copy to local profile](../images/Autotune/Autotune_7.png)
+  ![העתקה לפרופיל מקומי ב-Autotune](../images/Autotune/Autotune_7.png)
 
 - לאחר מכן ניתן לערוך את הפרופיל המכוונן: יש לפתוח את **ניהול** > **פרופיל**, להחליק לכרטיס בשם "מכוונן" עם התאריך והשעה של ההרצה, ולהקיש על הלחצן **עריכה** (עיפרון)
 
   - הערכים בפרופיל יעוגלו בממשק המשתמש לפי היכולות של המשאבה
 
-  ![Autotune local profile update](../images/Autotune/Autotune_8.png)
+  ![עדכון פרופיל מקומי ב-Autotune](../images/Autotune/Autotune_8.png)
 
 - אם ברצונכם להחליף את פרופיל הקלט בתוצאת Autotune, לחצו על הלחצן "עדכון פרופיל הקלט" ואשרו את החלון הקופץ בלחיצה על "אישור".
 
   - הערה: אם לוחצים על "הפעלת פרופיל" אחרי "עדכון פרופיל הקלט", יופעל הפרופיל המעודכן ולא הפרופיל "מכוונן" שמוגדר כברירת מחדל.
 
-  ![Autotune Update input profile](../images/Autotune/Autotune_9.png)
+  ![עדכון פרופיל הקלט ב-Autotune](../images/Autotune/Autotune_9.png)
 
 - אם עדכנתם את פרופיל הקלט, הלחצן "עדכון פרופיל הקלט" יוחלף בלחצן "ביטול שינויים בפרופיל הקלט" (ראו צילום מסך להלן). כך ניתן לראות מיד אם פרופיל הקלט הנוכחי ב**ניהול ← פרופיל** כבר כולל את תוצאת ההרצה האחרונה או לא. בעזרת לחצן זה ניתן גם לשחזר את פרופיל הקלט ללא תוצאת autotune
 
-  ![Autotune Update input profile](../images/Autotune/Autotune_10.png)
+  ![עדכון פרופיל הקלט ב-Autotune](../images/Autotune/Autotune_10.png)
 
 
 
-## Autotune settings
+## הגדרות Autotune
 
 (autotune-plugin-settings)=
 
-### Autotune plugin settings
+### הגדרות תוסף Autotune
 
   ![הגדרות Autotune ב-AAPS 4](../images/preferences/settings_autotune.png)
 
@@ -121,7 +121,7 @@ Create an empty file named `enable_autotune` in the `extra` subfolder of your ph
 ```
 
 - **החלפת פרופיל אוטומטית** (ברירת מחדל: כבוי): ראו [הרצת Autotune באמצעות כלל אוטומציה](#autotune-run-autotune-with-an-automation-rule) להלן. אם הגדרה זו מופעלת, פרופיל הקלט יעודכן אוטומטית בפרופיל המכוונן ויופעל.
-  - **Be Careful, you must trust and verify during several following days, that after an update and activation of Tuned profile without modification, it improves your loop**
+  - **היזהרו: עליכם לסמוך על התוצאות ולוודא במשך כמה ימים לאחר מכן שעדכון והפעלה של הפרופיל המכוונן ללא שינוי אכן משפרים את הלולאה שלכם.**
 
 - **סיווג UAM כבזאלי** (ברירת מחדל: כבוי): הגדרה זו מיועדת למשתמשים ב-AAPS שלא מזינים פחמימות כלל (Full UAM). כאשר ההגדרה כבויה, היא מונעת סיווג של UAM כבזאלי.
   - הערה: אם במהלך יום מסוים זוהתה לפחות שעה אחת של ספיגת פחמימות, כל הנתונים המסווגים כ-"UAM" יסווגו כבזאלי, ללא קשר להגדרה זו (מופעלת או כבויה).
@@ -137,64 +137,64 @@ Create an empty file named `enable_autotune` in the `extra` subfolder of your ph
 
 
 
-## Advanced feature
+## תכונה מתקדמת
 
 (autotune-circadian-ic-or-isf-profile)=
 
-### Circadian IC or ISF profile
+### פרופיל IC או ISF המשתנה לאורך היממה
 
 - אם בפרופיל יש שינויים משמעותיים ב-IC ו/או ב-ISF, ויש אמון מלא בשעות ובשינויים לאורך היממה, ניתן להפעיל את **שימוש ב־IC/ISF לפי השעון הביולוגי** (בגרסאות ישנות יותר: "Apply average result in circadian IC/ISF")
 
-  - Note that Autotune calculation will always be done with a single value, and circadian variation will not be tuned by Autotune. This setting only apply average variation calculated for IC and/or ISF on your circadian values
+  - שימו לב שחישוב Autotune ייעשה תמיד עם ערך יחיד, והשינויים לאורך היממה לא יכווננו על ידי Autotune. הגדרה זו מחילה רק את השינוי הממוצע שחושב עבור IC ו/או ISF על הערכים שלכם לאורך היממה.
 
 - בצילום המסך שלהלן מוצג הפרופיל המכוונן כאשר Apply average variation כבוי (משמאל) ומופעל (מימין).
 
-  ![Autotune default screen](../images/Autotune/Autotune_13.png)
+  ![מסך ברירת המחדל של Autotune](../images/Autotune/Autotune_13.png)
 
 
 
-### Tune specific days of the week
+### כוונון ימים מסוימים בשבוע
 
-- בהקשה על סמל **העין** שליד השדה **מספר ימי נתונים** תוצג בחירת הימים. You can specify which day of the week should be included in Autotune calculation (in screenshot below you can see an example for "working days" with Saturday and Sunday removed from autotune calculation)
+- בהקשה על סמל **העין** שליד השדה **מספר ימי נתונים** תוצג בחירת הימים. ניתן לציין אילו ימים בשבוע ייכללו בחישוב Autotune (בצילום המסך שלהלן מוצגת דוגמה לימי עבודה, שבה שבת ויום ראשון הוסרו מחישוב autotune).
   - אם מספר הימים שנכללים בחישוב Autotune נמוך מ**מספר ימי נתונים**, יוצג ליד בורר הימים כמה ימים ייכללו בחישוב (10 ימים בדוגמה שלהלן)
   - הגדרה זו נותנת תוצאות טובות רק אם מספר הימים שנותרו אינו קטן מדי (למשל, אם מכווננים פרופיל מסוים לסופי שבוע ובוחרים רק ראשון ושבת, יש להגדיר את **מספר ימי נתונים** ל-21 או 28 לפחות, כדי ש-6 או 8 ימים ייכללו בחישוב Autotune)
 
-  ![Autotune default screen](../images/Autotune/Autotune_14b.png)
+  ![מסך ברירת המחדל של Autotune](../images/Autotune/Autotune_14b.png)
 
 - במהלך חישוב Autotune ניתן לראות את התקדמות החישובים ("תוצאה חלקית: יום 1 / 4 כוונן" בדוגמה שלהלן, כאשר שבת וראשון אינם נכללים)
 
-  ![Autotune default screen](../images/Autotune/Autotune_15b.png)
+  ![מסך ברירת המחדל של Autotune](../images/Autotune/Autotune_15b.png)
 
 
 
 (autotune-run-autotune-with-an-automation-rule)=
 
-## Run Autotune with an automation rule
+## הרצת Autotune באמצעות כלל אוטומציה
 
 ```{admonition} Only DEV
 :class: note
 התכונה **החלפת פרופיל אוטומטית** זמינה רק בגרסת Dev או במצב הנדסה (Engineering mode).
 ```
 
-First step is to define correct trigger for an automation rule with Autotune:
+השלב הראשון הוא להגדיר טריגר מתאים לכלל אוטומציה עם Autotune:
 
-Note: for more information on how to set an automation rule, see [here](../DailyLifeWithAaps/Automations.md).
+הערה: למידע נוסף על הגדרת כלל אוטומציה, ראו [כאן](../DailyLifeWithAaps/Automations.md).
 
 - עליכם לבחור בטריגר "זמן חוזרני": הריצו את Autotune רק פעם ביום. autotune מתוכנן להרצה יומית (בכל הרצה חדשה חלון הימים זז יום אחד קדימה, והשינויים בפרופיל אמורים להפוך לקטנים מאוד במהרה).
 
-  ![Autotune default screen](../images/Autotune/Autotune_16.png)
+  ![מסך ברירת המחדל של Autotune](../images/Autotune/Autotune_16.png)
 
-- It's better at the beginning to run Autotune during the day to be able to check results. If you want to run Autotune during the night, you have to select in the trigger 4AM or later to include current day in next Autotune Calculation.
+- בתחילת הדרך עדיף להריץ את Autotune במהלך היום כדי שתוכלו לבדוק את התוצאות. אם ברצונכם להריץ את Autotune בלילה, עליכם לבחור בטריגר שעה של 4AM או מאוחר יותר כדי לכלול את היום הנוכחי בחישוב Autotune הבא.
 
-  ![Autotune default screen](../images/Autotune/Autotune_17.png)
+  ![מסך ברירת המחדל של Autotune](../images/Autotune/Autotune_17.png)
 
 - לאחר מכן ניתן לבחור את הפעולה **הפעלת כוונון אוטומטי** (בקבוצה **לולאה & אינסולין**)
 
-  ![Autotune default screen](../images/Autotune/Autotune_18.png)
+  ![מסך ברירת המחדל של Autotune](../images/Autotune/Autotune_18.png)
 
 - לאחר מכן ניתן להתאים את הפרמטרים של הפעולה עבור ההרצה. בפעולה חדשה, **בחרו פרופיל לכוונון** מציג את הפרופיל הראשון ברשימת הפרופילים המקומיים, השדה **ימי כיוונון** ריק וכל הימים מסומנים. יש לבחור את הפרופיל לכוונון ולהזין את מספר **ימי כיוונון** (1 עד 30).
 
-  ![Autotune default screen](../images/Autotune/Autotune_19b.png)
+  ![מסך ברירת המחדל של Autotune](../images/Autotune/Autotune_19b.png)
 
 - לאחר כמה ימים, אם יש אמון מלא בתוצאות Autotune ואחוז השינוי נמוך, ניתן להפעיל ב[הגדרות Autotune](#autotune-plugin-settings) את "**החלפת פרופיל אוטומטית**", כדי לעדכן ולהפעיל אוטומטית את הפרופיל המכוונן לאחר החישוב.
 
@@ -202,35 +202,35 @@ Note: for more information on how to set an automation rule, see [here](../Daily
 
 - להלן דוגמה לכלל שרץ בכל יום עבודה (שני עד שישי) בשעה 04:00 ומכוונן את הפרופיל "Normal" עם 14 **ימי כיוונון**, בימי עבודה בלבד (כך שרק 10 ימים נכללים בחישוב Autotune).
 
-  ![Autotune default screen](../images/Autotune/Autotune_20b.png)
+  ![מסך ברירת המחדל של Autotune](../images/Autotune/Autotune_20b.png)
 
 
 
-## Tips and trick's
+## עצות וטיפים
 
-Autotune works with information existing in your database, so if you just installed AAPS on a new phone, you will have to wait several days before being able to launch Autotune with enough days to get relevant results.
+Autotune פועל עם המידע הקיים במסד הנתונים שלכם. לכן, אם זה עתה התקנתם את AAPS בטלפון חדש, עליכם להמתין כמה ימים לפני שתוכלו להריץ את Autotune עם מספיק ימים כדי לקבל תוצאות רלוונטיות.
 
-Autotune is just an help, it's important to regularly check if you agree with calculated profile. If you have any doubt, change Autotune settings (for example the number of days) or copy results in local profile and adjust profile before using it.
+Autotune הוא כלי עזר בלבד. חשוב לבדוק באופן קבוע אם הפרופיל המחושב מקובל עליכם. אם יש לכם ספק כלשהו, שנו את הגדרות Autotune (למשל את מספר הימים), או העתיקו את התוצאות לפרופיל מקומי והתאימו את הפרופיל לפני השימוש בו.
 
-Always use Autotune several days manually to check results before applying them. התחילו להשתמש באוטומציה רק כאשר אתם סומכים לחלוטין על תוצאות Autotune, וכאשר השינוי בין הפרופיל הקודם לפרופיל המחושב נעשה זעיר (לעולם לא לפני כן)
+השתמשו תמיד ב-Autotune באופן ידני במשך כמה ימים כדי לבדוק את התוצאות לפני החלתן. התחילו להשתמש באוטומציה רק כאשר אתם סומכים לחלוטין על תוצאות Autotune, וכאשר השינוי בין הפרופיל הקודם לפרופיל המחושב נעשה זעיר (לעולם לא לפני כן)
 
-- Autotune can work very well for some users and not for others, so **If you don't trust Autotune result, don't use it**
+- Autotune עשוי לעבוד היטב מאוד אצל משתמשים מסוימים ואצל אחרים לא. לכן, **אם אינכם סומכים על תוצאת Autotune, אל תשתמשו בה**.
 
 חשוב גם לנתח את תוצאות Autotune כדי להבין (או לנסות להבין) מדוע Autotune מציע את השינויים האלה
 
-- you can have a whole increase or decrease of the strength of your profile (for example increase of total basal associated to decrease of ISF and IC values). it could be associated to several following days with autosens correction above 100% (more aggressivity required) or below 100% (you are more sensitive)
+- ייתכן שתהיה עלייה או ירידה כוללת בעוצמת הפרופיל שלכם (למשל עלייה בסך הבזאלי לצד ירידה בערכי ISF ו-IC). הדבר עשוי להיות קשור לכמה ימים רצופים שבהם תיקון autosens היה מעל 100% (נדרשת פעולה אגרסיבית יותר) או מתחת ל-100% (אתם רגישים יותר).
 - לעיתים Autotune מציע איזון שונה בין הקצבים הבזאליים ל-IC/ISF (למשל בזאלי נמוך יותר ו-IC/ISF אגרסיביים יותר).
 
-We advise to not use Autotune in the following cases:
+אנו ממליצים לא להשתמש ב-Autotune במקרים הבאים:
 
-- You don't enter all your carbs
-  - אם אינכם מזינים פחמימות לתיקון היפוגליקמיה, Autotune יזהה עלייה בלתי צפויה בערך הסוכר שלכם ויגדיל את הקצבים הבזאליים 4 שעות קודם לכן. זו עלולה להיות פעולה הפוכה מזו שאתם צריכים כדי להימנע מהיפוגליקמיה, במיוחד אם מדובר באמצע הלילה. That's why it's important to enter all carbs, especially correction for hypo.
-- You have a lot of periods with UAM detected during the day.
-  - Do you have entered all your carbs and correctly estimated your Carbs?
-  - All UAM periods (except if you enter no carbs during a day and categorized UAM as basal is disabled), all your UAM periods will be categorized as basal, this can increase a lot your basal (much more than necessary)
+- אינכם מזינים את כל הפחמימות שלכם
+  - אם אינכם מזינים פחמימות לתיקון היפוגליקמיה, Autotune יזהה עלייה בלתי צפויה בערך הסוכר שלכם ויגדיל את הקצבים הבזאליים 4 שעות קודם לכן. זו עלולה להיות פעולה הפוכה מזו שאתם צריכים כדי להימנע מהיפוגליקמיה, במיוחד אם מדובר באמצע הלילה. לכן חשוב להזין את כל הפחמימות, ובמיוחד את אלו המשמשות לתיקון היפוגליקמיה.
+- יש לכם פרקי זמן רבים במהלך היום שבהם מזוהה UAM.
+  - האם הזנתם את כל הפחמימות שלכם והערכתם את כמותן נכון?
+  - כל פרקי הזמן עם UAM (למעט כאשר אינכם מזינים פחמימות כלל במהלך יום והסיווג של UAM כבזאלי מושבת) יסווגו כבזאלי. הדבר עלול להגדיל מאוד את הבזאלי שלכם (הרבה מעבר לנדרש).
 
-- Your carbs absorption is very slow: if most of your carbs absorption are calculated with min_5m_carbimpact parameter (you can see these periods with a little orange dot in the top of COB curve), the calculation of COB could be wrong and leads to wrong results.
-  - When you practice sport, you are generally more sensitive and your BG doesn't rise a lot, so during or after an exercise, it's usual to see some periods with slow carbs. But if you have too often unexpected slow carb absorption, then you may need a profile adjustment (higher value of IC) or a min_5m_carbimpact a bit too high.
-- You have "very bad days", for example stuck several hours in hyperglycemia with a huge amount of insulin to be able to go down within the range, or after a sensor change you have long periods of wrong BG values. If during the past weeks you only have one or 2 "bad days", you can disable manually these days in autotune calculation to exclude them from calculation, and again **check carefully if you can trust the results**
-- If the percentage of modification is too important
-  - You can try to increase the number of days to get smoother results
+- ספיגת הפחמימות שלכם איטית מאוד: אם רוב ספיגת הפחמימות שלכם מחושבת באמצעות הפרמטר min_5m_carbimpact (ניתן לזהות פרקי זמן אלו לפי נקודה כתומה קטנה בחלק העליון של עקומת COB), חישוב הפחמימות הפעילות (COB) עלול להיות שגוי ולהוביל לתוצאות שגויות.
+  - כשאתם עוסקים בספורט, לרוב אתם רגישים יותר והסוכר שלכם אינו עולה הרבה. לכן, במהלך פעילות גופנית או אחריה, מקובל לראות פרקי זמן מסוימים של ספיגת פחמימות איטית. אך אם ספיגת פחמימות איטית ובלתי צפויה מתרחשת לעיתים קרובות מדי, ייתכן שנדרשת התאמה של הפרופיל (ערך IC גבוה יותר), או שהערך min_5m_carbimpact גבוה מעט מדי.
+- יש לכם "ימים גרועים מאוד", למשל כמה שעות של היפרגליקמיה שבהן נדרשת כמות אינסולין עצומה כדי לחזור לטווח, או פרקי זמן ארוכים עם ערכי סוכר שגויים לאחר החלפת חיישן. אם במהלך השבועות האחרונים היה לכם רק יום גרוע אחד או 2 ימים גרועים, ניתן לבטל ידנית ימים אלה בחישוב autotune כדי להוציאם מהחישוב, ושוב **בדקו היטב אם ניתן לסמוך על התוצאות**.
+- אם אחוז השינוי גדול מדי
+  - ניתן לנסות להגדיל את מספר הימים כדי לקבל תוצאות חלקות יותר.
