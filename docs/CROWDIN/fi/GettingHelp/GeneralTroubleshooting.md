@@ -82,9 +82,9 @@ Puhelimesi mallista ja valmistajasta riippuen asetus voi olla poistettava käyt�
 
   ![Android Settings¦Apps](../images/troubleshooting/pixel/01_androidsettings.png)
 
-* Valitse ”See all apps”
+* Valitse ”Näytä kaikki sovellukset”
 
-  ![See all apps](../images/troubleshooting/pixel/02_apps.png)
+  ![Näytä kaikki sovellukset](../images/troubleshooting/pixel/02_apps.png)
 
 * Valitse oikealla olevasta valikosta ”Show system” (näytä järjestelmäsovellukset).
 
@@ -94,7 +94,7 @@ Puhelimesi mallista ja valmistajasta riippuen asetus voi olla poistettava käyt�
 
   ![Bluetooth-sovellus](../images/troubleshooting/pixel/03_bluetooth.png)
 
-* Napsauta ”App battery usage” ja valitse ”Unrestricted” (joissakin vanhemmissa Android-versioissa ”Not optimized”).
+* Napsauta ”Sovelluksen akunkäyttö” ja valitse ”Rajoittamaton” (joissakin vanhemmissa Android-versioissa ”Ei optimoitu”).
 
   ![Bluetoothin akun optimointi](../images/troubleshooting/pixel/04_btunrestricted.png)
 
@@ -117,9 +117,9 @@ Puhelimesi mallista ja valmistajasta riippuen asetus voi olla poistettava käyt�
 
   ![Battery](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
-* Aseta se tilaan ”Unrestricted” (joissakin vanhemmissa Android-versioissa ”Not optimized”).
+* Aseta se tilaan ”Rajoittamaton” (joissakin vanhemmissa Android-versioissa ”Ei optimoitu”).
 
-  ![Unrestricted](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
+  ![Rajoittamaton](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
 
 #### Huawei-puhelimet
 
