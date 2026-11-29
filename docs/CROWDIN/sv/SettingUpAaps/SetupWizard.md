@@ -172,20 +172,20 @@ Gå tillbaka med pilen i det övre vänstra hörnet. Guiden visar nu "**Lösenor
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**TAPPA INTE BORT DITT HUVUDLÖSENORD**. Skriv ner det, _t.ex._ på Google Drive. Det är ett bra ställe, eftersom Google säkerhetskopierar det åt dig. Din telefon eller dator kan krascha, och då kanske du inte har någon aktuell kopia. Om du glömmer ditt huvudlösenord kan det vara svårt att senare återställa din profilkonfiguration och dina framsteg i **Mål**. See [How to reset the master password?](#FAQ-reset-master-password)
+**TAPPA INTE BORT DITT HUVUDLÖSENORD**. Skriv ner det, _t.ex._ på Google Drive. Det är ett bra ställe, eftersom Google säkerhetskopierar det åt dig. Din telefon eller dator kan krascha, och då kanske du inte har någon aktuell kopia. Om du glömmer ditt huvudlösenord kan det vara svårt att senare återställa din profilkonfiguration och dina framsteg i **Mål**. Se [Hur återställer jag huvudlösenordet?](#FAQ-reset-master-password)
 ```
 
 När du är klar, tryck på "**Nästa**" för att gå till nästa skärm.
 
 (setup-wizard-import-settings)=
-## Import settings
+## Importera inställningar
 
 Den här skärmen visas bara när **AAPS** hittar tidigare exporterade inställningar i **AAPS**-katalogen ("Tidigare sparade inställningar hittade"), till exempel när du installerar om appen eller byter till en ny telefon.
 
-- Om du vill återställa din tidigare konfiguration, tryck på "**Importera inställningar**" — se [Skapa och återställa säkerhetskopior](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Om du vill återställa din tidigare konfiguration, tryck på "**Importera inställningar**" — se [Skapa och återställa säkerhetskopior](../Maintenance/ExportImportSettings.md). Efter en lyckad import stängs Installationsguiden: de importerade inställningarna ersätter de återstående stegen.
 - Om du vill börja med en ny konfiguration, tryck på "**Nästa**" och fortsätt med guiden.
 
-![Import settings](../images/setup-wizard/Wizard-ImportSettings.png)
+![Importera inställningar](../images/setup-wizard/Wizard-ImportSettings.png)
 
 ## Enheter (mg/dl <-> mmol/l)
 
@@ -339,7 +339,7 @@ Här väljer du varifrån **AAPS** får sina glukosdata. Läs dokumentationen f�
 
 Det finns många källor — rulla genom listan och välj den som du använder:
 
-![BG Source](../images/setup-wizard/Wizard-BGSource.png)
+![BG-källa](../images/setup-wizard/Wizard-BGSource.png)
 
 När du väljer en källa fälls dess kort ut och visar två knappar: "**Inställningar**" för att justera hur data tas emot, och "**Öppna plugin**" för att öppna källans egen skärm. I exemplet nedan är **BYODA** vald. Vissa källor har inget att ställa in i det här steget, så du kan oftast gå direkt till nästa skärm:
 
