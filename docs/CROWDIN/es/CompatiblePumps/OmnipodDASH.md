@@ -25,7 +25,7 @@ Características principales de **Omnipod DASH** («DASH»):
 - Los cambios de horario de verano y de zona horaria no se aplican automáticamente. Después de un cambio de hora debes actualizar el pod a mano: pulsa **Actualizar** en la pantalla de la bomba DASH y después pulsa **Ajustar la hora** (aparece cuando la zona horaria del pod y la del teléfono son distintas) o haz un **Cambio de perfil** (consulta [Cambio de zona horaria con Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash solo admite la tasa basal en pasos de 0,05 U/h. Si intentas poner la basal en pasos de 0,01 en tu **perfil de AAPS**, AAPS no mostrará ningún aviso, aunque el pod redondeará la tasa hacia arriba a pasos de 0,05. Si abres **Historial de Pod** en la pantalla de la bomba DASH, verás que se puso una basal de 0,05. Esto también significa que la tasa basal más baja que permite DASH en **AAPS** es 0,05 U/h.
 - El archivo de ajustes contiene la sesión del pod activo. Exporta tus ajustes después de cada activación de pod, y lee [Exportar e importar ajustes](#omnipod-dash-export-import) antes de importar ajustes.
-- Al poner un nuevo perfil basal, DASH suspende la administración antes de poner el nuevo **Perfil** basal. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Consulta la sección [Reanudar la administración de insulina](#omnipod-dash-resuming-insulin-delivery) para más detalles.
+- Al poner un nuevo perfil basal, DASH suspende la administración antes de poner el nuevo **Perfil** basal. Si hay una interrupción de la comunicación o un error, la administración puede quedar suspendida hasta que **AAPS** vuelva a establecer el perfil basal (cada 15 minutos) o hasta que la reanudes a mano. Consulta la sección [Reanudar la administración de insulina](#omnipod-dash-resuming-insulin-delivery) para más detalles.
 - Si las alertas están configuradas y el pod está a punto de caducar, el pod seguirá pitando hasta que se silencien las alertas; consulta [Silenciar alertas del pod](#omnipod-dash-silencing-pod-alerts) para más detalles.
 - Hay varios problemas conocidos con Bluetooth que pueden causar problemas al activar el pod. Consulta [Solución de problemas de Bluetooth](../GettingHelp/BluetoothTroubleshooting.md) para el problema conocido y las soluciones a estos problemas.
 
@@ -150,7 +150,7 @@ El icono **Ajustes** (engranaje) de la esquina superior derecha abre los [ajuste
 
 - **Fin de vida del Pod:** El final del periodo de gracia del pod (8 horas después de **El Pod caduca**, para una vida máxima del pod de 80 horas). El texto se pone amarillo cuando empieza el periodo de gracia (en **El Pod caduca**) y rojo en las últimas 4 horas antes del fin de vida. Durante el periodo de gracia también muestra el tiempo que queda, por ejemplo *(17m restantes)*. El pod deja de administrar insulina al llegar al fin de vida y hay que cambiarlo.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![El Pod caduca en amarillo y Fin de vida del Pod en rojo, menos de una hora antes del fin de vida](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Estado del Pod:** El estado del pod: **Ningún Pod activo**, **Configuración en curso**, **Funcionando**, **Suspendido** o, después de un fallo del pod, **ALARM**.
 
@@ -189,7 +189,7 @@ Los botones de la parte inferior de la pantalla de la bomba cambian según el es
 - **Silenciar alertas:** Para los pitidos de alerta del pod (por ejemplo, caducidad del pod o reservorio bajo). Solo se muestra mientras el pod tiene una alerta activa. Consulta [Silenciar alertas del pod](#omnipod-dash-silencing-pod-alerts).
 
 - **Reanudar la entrega:** Reanuda la administración de insulina en un pod suspendido. Solo se muestra cuando la administración está suspendida. Consulta [Reanudar la administración de insulina](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *No hay botón **Suspender**. Para detener la administración de insulina durante un tiempo, usa **Desconectar bomba** desde el [icono del lazo](#AapsScreens-loop-status) en la pantalla principal: consulta [Desconectar la bomba](#pumps-cannulas-disconnecting).*
 
 - **Ajustar la hora:** Pone el pod en la zona horaria de tu teléfono enviando otra vez tu **Perfil** basal. Solo se muestra cuando la zona horaria del pod es distinta de la de tu teléfono.
 
@@ -301,7 +301,7 @@ Para desactivar un pod (porque ha caducado o porque ha fallado):
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![La confirmación antes de desactivar el pod](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. Se muestra el paso **Desactivando el Pod** mientras **AAPS** desactiva el pod. El pod pita para confirmar que la desactivación se hizo con éxito.
 
@@ -533,7 +533,7 @@ Para problemas conocidos con conexiones Bluetooth, cortes de conexión de la bom
 
 ### Administración suspendida
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - La pantalla de la bomba DASH no tiene botón **Suspender**. Para detener la administración de insulina durante un tiempo, pulsa el [icono del lazo](#AapsScreens-loop-status) en la pantalla principal y selecciona **Desconectar bomba** con la duración que necesites. **AAPS** pone una **TBR** de cero en el pod y mantiene correcta tu **IOB**. Consulta [Desconectar la bomba](#pumps-cannulas-disconnecting).
   - Durante los **Cambios de perfil**, DASH debe suspender la administración antes de poner el nuevo **Perfil** basal. Si la comunicación falla entre los dos comandos, la administración puede quedar suspendida. Cuando esto pasa:
      - No habrá administración de insulina: ni basal, ni SMB, ni bolo manual, etc.
      - Puede aparecer una notificación de que uno de los comandos no está confirmado: depende de cuándo ocurrió el fallo.
