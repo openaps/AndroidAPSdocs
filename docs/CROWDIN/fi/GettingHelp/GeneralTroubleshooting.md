@@ -1,152 +1,152 @@
 (generaltroubleshooting)=
 
-# Troubleshooting
+# Vianmääritys
 
-**Start here when something is not working.** Troubleshooting information lives on many pages across the documentation. This page brings it together: it is a single collection of links, sorted by topic, to help you solve the most common problems.
+**Aloita tästä, kun jokin ei toimi.** Vianmääritystietoa on monilla dokumentaation sivuilla. Tämä sivu kokoaa ne yhteen: se on aiheittain lajiteltu linkkikokoelma, joka auttaa sinua ratkaisemaan yleisimmät ongelmat.
 
-If you do not find your answer below, also check:
+Jos et löydä vastausta alta, katso myös:
 
-* the [FAQ](../UsefulLinks/FAQ.md) for answers to frequent questions, and
-* the [Profile tuning guide](ProfileTuning.md) if your loop runs but your glucose control needs improving.
+* [UKK](../UsefulLinks/FAQ.md) eli vastauksia usein kysyttyihin kysymyksiin, ja
+* [Profiilin hienosäätöopas](ProfileTuning.md), jos loopisi toimii, mutta glukoositasapainosi kaipaa parannusta.
 
 ```{admonition} Still stuck?
 :class: tip
-If none of the links solve your problem, see [Where can I get help](WhereCanIGetHelp.md) to ask the community (Facebook, Discord), or send your [log files](AccessingLogFiles.md) to the developers.
+Jos mikään linkeistä ei ratkaise ongelmaasi, katso [Mistä saan apua AAPS:n kanssa](WhereCanIGetHelp.md) ja kysy yhteisöltä (Facebook, Discord), tai lähetä [lokitiedostosi](AccessingLogFiles.md) kehittäjille.
 ```
 
 ---
 
 (generaltroubleshooting-aaps-app)=
 
-## AAPS app
+## AAPS-sovellus
 
-### Building & updating
+### Rakentaminen ja päivittäminen
 
-* If the build fails, see [If the build fails](#building-aaps-troubleshooting): it lists the troubleshooting section for each build method:
+* Jos build-ajo epäonnistuu, katso [Jos build-ajo epäonnistuu](#building-aaps-troubleshooting): siinä on kunkin rakennustavan vianmääritysosio:
   * [AAPS Builder](#aaps-builder-troubleshooting)
-  * [Browser build](#aaps-ci-troubleshooting)
+  * [Selainrakennus](#aaps-ci-troubleshooting)
   * [Android Studio](TroubleshootingAndroidStudio.md)
-* Lost keystore, or new keystore: [Reinstalling AAPS](#reinstall-aaps)
-* Updating **AAPS**: [with AAPS Builder](#aaps-builder-updates), [with a browser build (fork)](#update-browser-build-troubleshooting), [with Android Studio](#update-computer-build-troubleshooting)
+* Kadonnut tai uusi keystore: [AAPS:n uudelleenasennus](#reinstall-aaps)
+* **AAPS**:n päivittäminen: [AAPS Builderilla](#aaps-builder-updates), [selainrakennuksella (fork)](#update-browser-build-troubleshooting), [Android Studiolla](#update-computer-build-troubleshooting)
 
-### Installing
+### Asentaminen
 
-* [Google Play Protect warning](#transferring-installing-play-protect-warning): the app is reported as unsafe.
-* Installation **blocked** with a message about an unverified developer: see [Android developer verification](#android-developer-verification) for the free installation methods.
+* [Google Play Protect -varoitus](#transferring-installing-play-protect-warning): sovellus ilmoitetaan vaaralliseksi.
+* Asennus **estetään** ja näkyviin tulee viesti vahvistamattomasta kehittäjästä: katso maksuttomat asennustavat kohdasta [Androidin kehittäjävahvistus](#android-developer-verification).
 
-### Settings
+### Asetukset
 
-* [Profile: "Basal rate is not compatible with the current pump"](#your-aaps-profile-basal-not-compatible)
-* [Pump: "Data is coming from different pump"](#config-builder-wrong-pump-data)
+* [Profiili: ”Basal rate is not compatible with the current pump”](#your-aaps-profile-basal-not-compatible)
+* [Pumppu: ”Data is coming from different pump”](#config-builder-wrong-pump-data)
 * [Nightscout Client](TroubleshootingNsClient.md)
-* **”AAPS-asetuksia ei voi lukea”** käynnistyksessä: asetukset on salattu avaimella, jota Android säilyttää **AAPS**:ää varten, eikä tämä avain enää avaa niitä, esimerkiksi sen jälkeen, kun puhelimen keystore on nollattu. While this screen is shown, **AAPS** is not running and does not control the pump. Napauta **Yritä uudelleen**: se sulkee **AAPS**:n ja käynnistää sen uudelleen. If that does not help, restart the phone. Käytä **Aloita alusta** -vaihtoehtoa vain, kun mikään muu ei auta: se siirtää lukukelvottoman asetustiedoston sivuun (se nimetään uudelleen ja säilytetään) ja käynnistää **AAPS**:n tyhjillä asetuksilla. Then import your last [settings export](../Maintenance/ExportImportSettings.md).
+* **”AAPS-asetuksia ei voi lukea”** käynnistyksessä: asetukset on salattu avaimella, jota Android säilyttää **AAPS**:ää varten, eikä tämä avain enää avaa niitä, esimerkiksi sen jälkeen, kun puhelimen keystore on nollattu. Kun tämä näkymä on näkyvissä, **AAPS** ei ole käynnissä eikä ohjaa pumppua. Napauta **Yritä uudelleen**: se sulkee **AAPS**:n ja käynnistää sen uudelleen. Jos se ei auta, käynnistä puhelin uudelleen. Käytä **Aloita alusta** -vaihtoehtoa vain, kun mikään muu ei auta: se siirtää lukukelvottoman asetustiedoston sivuun (se nimetään uudelleen ja säilytetään) ja käynnistää **AAPS**:n tyhjillä asetuksilla. Tuo sitten viimeisin [vientitiedostosi](../Maintenance/ExportImportSettings.md).
 
-### Usage
+### Käyttö
 
-* [Wrong carb values (slow carbs absorption)](#CobCalculation-detection-of-wrong-cob-values)
-* [Automations](#automations-troubleshooting)
-* [Full closed loop](#full-closed-loop-troubleshooting)
+* [Väärät hiilihydraattiarvot (hidas hiilihydraattien imeytyminen)](#CobCalculation-detection-of-wrong-cob-values)
+* [Automaatiot](#automations-troubleshooting)
+* [Full Closed Loop](#full-closed-loop-troubleshooting)
 
 ---
 
 (generaltroubleshooting-bluetooth-related-issues)=
 
 
-## Bluetooth related issues
+## Bluetoothiin liittyvät ongelmat
 
-For known issues with Bluetooth connections, dropouts of pump/pods, or activation and connection issues [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md)
+Bluetooth-yhteyksien tunnetut ongelmat, pumppujen tai podien yhteyskatkokset sekä aktivointi- ja yhteysongelmat: katso [Bluetooth-vianmääritys](../GettingHelp/BluetoothTroubleshooting.md)
 
 ---
 
 (generaltroubleshooting-android-related-issues)=
 
-## Android Related Issues
+## Androidiin liittyvät ongelmat
 
-### Battery optimization
+### Akun optimointi
 
-**AAPS** voi auttaa sinua löytämään puhelimellesi oikeat asetukset: avaa **valikko** (☰) > **Tietoja** ja napauta **Don't kill my app?**. It opens the instructions for your phone brand on [Don't kill my app](https://dontkillmyapp.com/). Myös [ohjattu käyttöönotto](#setup-wizard-bluetooth-battery-optimisation) pyytää sinua poistamaan akun optimoinnin käytöstä **AAPS**:ltä ja Bluetoothilta.
+**AAPS** voi auttaa sinua löytämään puhelimellesi oikeat asetukset: avaa **valikko** (☰) > **Tietoja** ja napauta **Don't kill my app?**. Se avaa puhelinmerkkisi ohjeet [Don't kill my app](https://dontkillmyapp.com/) -sivustolla. Myös [ohjattu käyttöönotto](#setup-wizard-bluetooth-battery-optimisation) pyytää sinua poistamaan akun optimoinnin käytöstä **AAPS**:ltä ja Bluetoothilta.
 
-Android has implemented battery saving setting that are enabled by default. These settings automatically suspend/pause applications that are not required for the system to function to help conserve the amount of battery energy used by apps that don't always need to be running.
+Androidissa on virransäästöasetuksia, jotka ovat oletuksena käytössä. Nämä asetukset keskeyttävät automaattisesti sovellukset, joita järjestelmä ei tarvitse toimiakseen, jotta sovellukset, joiden ei tarvitse olla aina käynnissä, kuluttaisivat vähemmän akkua.
 
-When this is enabled, it will very likely cause issue for **AAPS** and other supporting apps like **xDrip**.
+Kun tämä on käytössä, se aiheuttaa hyvin todennäköisesti ongelmia **AAPS**:lle ja muille sitä tukeville sovelluksille, kuten **xDripille**.
 
-It's important to ensure that you have disabled Battery Optimization to ensure **AAPS** and other supporting apps remain active all the time.
+On tärkeää varmistaa, että olet poistanut akun optimoinnin käytöstä, jotta **AAPS** ja muut sitä tukevat sovellukset pysyvät aina toiminnassa.
 
-Depending on your phone model and make there may be more than one location and setting which needs to have this disabled.
+Puhelimesi mallista ja valmistajasta riippuen asetus voi olla poistettava käytöstä useammassa kuin yhdessä paikassa.
 
-***NOTE:** Follow the steps below to Disable Battery Optimization for the Bluetooth service if your phone has this option, the same steps can be used to disable for **AAPS** and other apps, however the screenshots will only show how to do this for the Bluetooth service.*
+***HUOMAUTUS:** Poista Bluetooth-palvelun akun optimointi käytöstä alla olevien vaiheiden mukaan, jos puhelimessasi on tämä vaihtoehto. Samoilla vaiheilla voit poistaa sen käytöstä myös **AAPS**:ltä ja muilta sovelluksilta, mutta kuvakaappaukset näyttävät sen vain Bluetooth-palvelulle.*
 
-#### Pixel phones (stock Android)
+#### Pixel-puhelimet (vakio-Android)
 
-* Go to the Android settings, select "Apps".
+* Avaa Androidin asetukset ja valitse ”Apps”.
 
   ![Android Settings¦Apps](../images/troubleshooting/pixel/01_androidsettings.png)
 
-* Select "See all apps"
+* Valitse ”See all apps”
 
   ![See all apps](../images/troubleshooting/pixel/02_apps.png)
 
-* On the menu on the right, select "Show system" apps.
+* Valitse oikealla olevasta valikosta ”Show system” (näytä järjestelmäsovellukset).
 
-  ![Show system apps](../images/troubleshooting/pixel/03_allapps.png)
+  ![Järjestelmäsovellusten näyttäminen](../images/troubleshooting/pixel/03_allapps.png)
 
-* Now search and select the app "Bluetooth".
+* Etsi nyt sovellus ”Bluetooth” ja valitse se.
 
-  ![Bluetooth app](../images/troubleshooting/pixel/03_bluetooth.png)
+  ![Bluetooth-sovellus](../images/troubleshooting/pixel/03_bluetooth.png)
 
-* Click the "App battery usage" and select "Unrestricted" (called "Not optimized" on some older Android versions).
+* Napsauta ”App battery usage” ja valitse ”Unrestricted” (joissakin vanhemmissa Android-versioissa ”Not optimized”).
 
-  ![BT Battery optimization](../images/troubleshooting/pixel/04_btunrestricted.png)
+  ![Bluetoothin akun optimointi](../images/troubleshooting/pixel/04_btunrestricted.png)
 
 
-#### Samsung phones
+#### Samsung-puhelimet
 
-* Go to the android settings, select "Apps"
+* Avaa Androidin asetukset ja valitse ”Apps”
 
-* On the icon that supposedly changes the sorting algorithm (1), select "Show system apps" (2).
+* Valitse kuvakkeesta, jonka pitäisi muuttaa lajittelutapaa (1), ”Show system apps” (2).
 
-  ![App Filter](../images/troubleshooting/samsung/Samsung01_Apps.png)
+  ![Sovellussuodatin](../images/troubleshooting/samsung/Samsung01_Apps.png)
 
-  ![Show system apps](../images/troubleshooting/samsung/Samsung02_ShowSystemApps.png)
+  ![Järjestelmäsovellusten näyttäminen](../images/troubleshooting/samsung/Samsung02_ShowSystemApps.png)
 
-* Now search the Bluetooth app and select it to see its settings.
+* Etsi nyt Bluetooth-sovellus ja valitse se nähdäksesi sen asetukset.
 
-  ![Bluetooth App](../images/troubleshooting/samsung/Samsung03_BtApp.png)
+  ![Bluetooth-sovellus](../images/troubleshooting/samsung/Samsung03_BtApp.png)
 
-* Select "battery".
+* Valitse ”battery”.
 
   ![Battery](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
-* Set it to "Unrestricted" (called "Not optimized" on some older Android versions).
+* Aseta se tilaan ”Unrestricted” (joissakin vanhemmissa Android-versioissa ”Not optimized”).
 
   ![Unrestricted](../images/troubleshooting/samsung/Samsung05_NotOptimized.png)
 
-#### Huawei phones
+#### Huawei-puhelimet
 
-See this guide for [Huawei Bluetooth & battery optimization](../CompatiblePhones/Huawei.md)
+Katso tämä opas: [Huawein Bluetooth ja akun optimointi](../CompatiblePhones/Huawei.md)
 
 ---
 
 (generaltroubleshooting-cgm)=
 
-## Continuous Glucose Monitor (CGM)
+## Jatkuva glukoosinseuranta (CGM)
 
-Useful links to known issues and steps to resolve for CGMs.
+Hyödyllisiä linkkejä CGM-järjestelmien tunnettuihin ongelmiin ja niiden ratkaisuihin.
 
-* [General](#general-cgm-troubleshooting)
+* [Yleistä](#general-cgm-troubleshooting)
 * [Dexcom G6](#DexcomG6-troubleshooting-g6)
-* [Libre 2 with Minimal Looper](#minimallooper-troubleshooting)
+* [Libre 2 ja Minimal Looper](#minimallooper-troubleshooting)
 * [Libre 3](#libre3-experiences-and-troubleshooting)
-* [xDrip - no CGM data](#xdrip-identify-receiver)
-* [xDrip - Dexcom troubleshooting](#xdrip-troubleshooting-dexcom-g5-g6-and-xdrip)
+* [xDrip – ei CGM-tietoja](#xdrip-identify-receiver)
+* [xDrip – Dexcomin vianmääritys](#xdrip-troubleshooting-dexcom-g5-g6-and-xdrip)
 
 ---
 
 (generaltroubleshooting-pumps)=
 
-## Pumps
+## Pumput
 
-Useful links to known issues and steps to resolve for Pumps
+Hyödyllisiä linkkejä pumppujen tunnettuihin ongelmiin ja niiden ratkaisuihin
 
 * [Accu-Chek Combo](#combov2-tips-for-basic-usage)
 * [Accu-Chek Insight](#Accu-Chek-Insight-Pump-insight-specific-errors)
@@ -163,34 +163,34 @@ Useful links to known issues and steps to resolve for Pumps
 
 (generaltroubleshooting-phones)=
 
-## Phones
+## Puhelimet
 
-Useful links to known issues and steps to resolve for Phones
+Hyödyllisiä linkkejä puhelinten tunnettuihin ongelmiin ja niiden ratkaisuihin
 
-* [List of tested phone and device setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)
+* [Luettelo testatuista puhelin- ja laitekokoonpanoista](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)
 * [Jelly](../CompatiblePhones/Jelly.md)
-* [Huawei Bluetooth & battery optimization](../CompatiblePhones/Huawei.md)
+* [Huawein Bluetooth ja akun optimointi](../CompatiblePhones/Huawei.md)
 
 ---
 
 (generaltroubleshooting-remote-control)=
 
-## Remote control
+## Etäohjaus
 
-* [AAPSClient and remote control (pairing, commands not received)](#client-master-control-troubleshooting)
+* [AAPSClient ja etäohjaus (pariksi yhdistäminen, komennot eivät tule perille)](#client-master-control-troubleshooting)
 * [’Nightscoutin käyttötunniste’ -ongelmat](#remotecontrol-nightscout-access-token)
-* [SMS commands](#SMSCommands-troubleshooting)
+* [SMS-komennot](#SMSCommands-troubleshooting)
 * [Android Auto](#android-auto-troubleshooting)
 
 ---
 
 (generaltroubleshooting-smartwatches)=
 
-## Smartwatches
+## Älykellot
 
-Useful links to known issues and steps to resolve for Smartwatches
+Hyödyllisiä linkkejä älykellojen tunnettuihin ongelmiin ja niiden ratkaisuihin
 
-* [Troubleshooting Wear app](#Watchfaces-troubleshooting-the-wear-app)
-* [Watch and phone do not communicate](#wear-os-watch-phone-communication)
+* [Wear-sovelluksen vianmääritys](#Watchfaces-troubleshooting-the-wear-app)
+* [Kello ja puhelin eivät kommunikoi keskenään](#wear-os-watch-phone-communication)
 * [Wear OS 5](#wear-os-5-troubleshooting)
-* [Building the Wear app](#building-aaps-wear-os-troubleshooting)
+* [Wear-sovelluksen rakentaminen](#building-aaps-wear-os-troubleshooting)
