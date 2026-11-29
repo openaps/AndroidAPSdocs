@@ -10,11 +10,11 @@
 **优点**
 
 * 真的很小。
-* Even if you tell people, they might not consider it as a normal smartphone and will accept it more easily as an exception when phones are normally not allowed.
+* 即使您告诉别人，他们也可能不把它当作一部普通的智能手机，在通常不允许使用手机的场合，更容易把它作为例外接受。
 
 **缺点**
 
-* Recommended only for experienced loopers. Some settings are not easy to recognize: you have to know from experience with a big Android AAPS phone how and where things are located. Some AAPS buttons are small and hard to tap: you need a precise touch, not stubby fingers.
+* 只推荐有经验的闭环用户使用。有些设置不容易辨认：您需要根据在大屏 Android AAPS 手机上的经验，知道各项内容在哪里、如何操作。有些 AAPS 按钮很小，很难点中：需要准确地点击，手指粗的话不好操作。
 * 只能用作 LooperPhone。最好口袋里还有一部普通的智能手机。 
 
 ### 电池寿命优化
@@ -33,7 +33,7 @@ Jelly 自带很强的优化功能，必须为 AAPS（以及 BYODA、xDrip、OOP2
 
 ### 电池寿命优化
 
-To avoid interference with **AAPS**, the Jelly Star 'battery usage' should be disabled by selecting 'unrestricted' for **AAPS** (and for other **DIY apps** like BYODA, xDrip, OOP2, Juggluco, etc...).
+为了避免干扰 **AAPS**，应为 **AAPS**（以及 BYODA、xDrip、OOP2、Juggluco 等其他 **DIY 应用**）把 Jelly Star 的“电池用量”设为“无限制”，从而停用电池优化。
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
@@ -43,6 +43,6 @@ Remember to disable Google Play Protect.
 
 ### Wear apk 的远程连接
 
-For certain smart watches, like the Samsung Galaxy, 'Remote connection' under Advanced features in the Galaxy Wearable app must be switched **on** to use the Jelly, **Wear.apk** & **AAPS** remotely via Wi-Fi.
+对于某些智能手表（例如 Samsung Galaxy），必须在 Galaxy Wearable 应用的“高级功能”中**打开**“远程连接”，才能通过 Wi-Fi 远程使用 Jelly、**Wear.apk** 和 **AAPS**。
 
 ![Galaxy Wearable，高级功能，远程连接已打开](../images/wearos/galaxy_wearable_remote_connection.png)
