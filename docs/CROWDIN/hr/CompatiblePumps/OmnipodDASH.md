@@ -25,7 +25,7 @@ Glavne značajke **Omnipoda DASH** („DASH“):
 - Ljetno računanje vremena i promjene vremenske zone ne primjenjuju se automatski. Nakon promjene sata morate ručno ažurirati Pod: pritisnite **Osvježi** na zaslonu pumpe DASH, zatim pritisnite **Postavi vrijeme** (prikazuje se kada se vremenske zone Pod-a i telefona razlikuju) ili napravite **zamjenu profila** (pogledajte [Promjena vremenske zone za Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash podržava bazalnu stopu samo u koracima od 0,05 J/h. Ako u svom **AAPS profilu** pokušate postaviti bazal u koracima od 0,01, AAPS vas neće upozoriti, iako će Pod zaokružiti stopu na korake od 0,05. Ako otvorite **Povijest Pod-a** na zaslonu pumpe DASH, prikazat će se da je postavljen bazal od 0,05. To također znači da je najniža bazalna stopa koju DASH dopušta u **AAPS-u** 0,05 J/h.
 - Datoteka postavki sadrži aktivnu sesiju Pod-a. Izvezite svoje postavke nakon svake aktivacije Pod-a i prije uvoza postavki pročitajte [Izvoz i uvoz postavki](#omnipod-dash-export-import).
-- Kada se postavlja novi bazalni profil, DASH će obustaviti isporuku prije postavljanja novog bazalnog **Profila**. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Pojedinosti potražite u odjeljku [Nastavak isporuke inzulina](#omnipod-dash-resuming-insulin-delivery).
+- Kada se postavlja novi bazalni profil, DASH će obustaviti isporuku prije postavljanja novog bazalnog **Profila**. Ako dođe do prekida komunikacije ili pogreške, isporuka može ostati obustavljena dok **AAPS** ponovno ne postavi bazalni profil (svakih 15 minuta) ili dok je ručno ne nastavite. Pojedinosti potražite u odjeljku [Nastavak isporuke inzulina](#omnipod-dash-resuming-insulin-delivery).
 - Ako su upozorenja postavljena i Pod uskoro istječe, Pod će se oglašavati zvučnim signalima dok se upozorenja ne utišaju, pojedinosti potražite u [Utišavanje upozorenja Pod-a](#omnipod-dash-silencing-pod-alerts).
 - Postoji niz poznatih problema s Bluetoothom koji mogu uzrokovati probleme pri aktivaciji Pod-a. Poznate probleme i njihova rješenja pogledajte u [Problemi s Bluetoothom](../GettingHelp/BluetoothTroubleshooting.md).
 
@@ -150,7 +150,7 @@ Ikona **Postavke** (zupčanik) u gornjem desnom kutu otvara [postavke Dasha](#om
 
 - **Konačni istek Pod-a:** Kraj produženog razdoblja Pod-a (8 sati nakon **Pod istječe**, za najdulji vijek Pod-a od 80 sati). Tekst postaje žut kada počne dodatno razdoblje (u trenutku **Pod istječe**), a crven u zadnja 4 sata prije konačnog isteka. Tijekom produženog razdoblja prikazuje i preostalo vrijeme, na primjer *(preostalo 17 min)*. Pod prestaje isporučivati inzulin u trenutku konačnog isteka i mora se zamijeniti.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![Pod istječe žutom bojom i Konačni istek Pod-a crvenom bojom, manje od sat vremena prije konačnog isteka](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Status Pod-a:** Stanje Pod-a: **Nema aktivnog Pod-a**, **Postavljanje u tijeku**, **U tijeku**, **Suspendiran** ili, nakon kvara Pod-a, **ALARM**.
 
@@ -189,7 +189,7 @@ Gumbi na dnu zaslona pumpe mijenjaju se ovisno o stanju Pod-a. Prikazuju se samo
 - **Utišaj upozorenja:** Zaustavlja zvučne signale upozorenja Pod-a (na primjer istek Pod-a ili niska razina spremnika). Prikazuje se samo dok Pod ima aktivno upozorenje. Pogledajte [Utišavanje upozorenja Pod-a](#omnipod-dash-silencing-pod-alerts).
 
 - **Nastavi isporuku:** Nastavlja isporuku inzulina na suspendiranom Pod-u. Prikazuje se samo kada je isporuka obustavljena. Pogledajte [Nastavak isporuke inzulina](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Nema gumba **Obustavi**. Da biste na neko vrijeme zaustavili isporuku inzulina, upotrijebite **Odspoji pumpu** putem [ikone petlje](#AapsScreens-loop-status) na glavnom zaslonu: pogledajte [Odspajanje pumpe](#pumps-cannulas-disconnecting).*
 
 - **Postavi vrijeme:** Prebacuje Pod na vremensku zonu vašeg telefona tako da ponovno pošalje vaš bazalni **Profil**. Prikazuje se samo kada se vremenska zona Pod-a razlikuje od vremenske zone vašeg telefona.
 
@@ -301,7 +301,7 @@ Za deaktivaciju Pod-a (jer je istekao ili jer je zakazao):
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![Potvrda prije deaktivacije Pod-a](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. Korak **Deaktiviranje Pod-a** prikazuje se dok **AAPS** deaktivira Pod. Pod se oglašava zvučnim signalom kako bi potvrdio da je deaktivacija uspjela.
 
@@ -533,7 +533,7 @@ Za poznate probleme s Bluetooth vezama, prekidima veze s pumpom/Pod-ovima ili pr
 
 ### Isporuka obustavljena
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - Zaslon pumpe DASH nema gumb **Obustavi**. Da biste na neko vrijeme zaustavili isporuku inzulina, pritisnite [ikonu petlje](#AapsScreens-loop-status) na glavnom zaslonu i odaberite **Odspoji pumpu** s trajanjem koje vam treba. **AAPS** na Pod-u postavlja nulti **TBR** i održava vaš **IOB** točnim. Pogledajte [Odspajanje pumpe](#pumps-cannulas-disconnecting).
   - Tijekom **zamjene profila** DASH mora obustaviti isporuku prije postavljanja novog bazalnog **Profila**. Ako komunikacija ne uspije između dviju naredbi, isporuka može ostati obustavljena. Kada se to dogodi:
      - Neće biti isporuke inzulina, to uključuje bazal, SMB, ručne boluse itd.
      - Može se pojaviti obavijest da jedna od naredbi nije potvrđena: to ovisi o tome kada je došlo do pogreške.
