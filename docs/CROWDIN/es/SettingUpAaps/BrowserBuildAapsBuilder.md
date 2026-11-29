@@ -377,5 +377,5 @@ La primera línea del archivo muestra su versión.
 ```{toctree}
 :hidden:
 
-AAPS Builder setup page <BrowserBuildAapsBuilderSetup.md>
+Página de configuración de AAPS Builder <BrowserBuildAapsBuilderSetup.md>
 ```
