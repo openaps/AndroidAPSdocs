@@ -1,153 +1,153 @@
 (reinstall-aaps)=
-# Reinstalling AAPS with a new keystore
+# 使用新的密钥库重新安装 AAPS
 
-Every **AAPS** apk is signed with a **keystore**. An update only installs over your current **AAPS** if it is signed with the **same keystore**: all your settings and data are then kept. That's why it is recommended to store the keystore and its password in a safe place.
+每个 **AAPS** apk 都使用一个**密钥库（keystore）**签名。只有当更新使用**相同的密钥库**签名时，它才能覆盖安装在您当前的 **AAPS** 上：这样您的所有设置和数据都会保留。因此，建议将密钥库及其密码保存在安全的地方。
 
-If you try to install an apk signed with a different keystore than before, you will get an error message explaining that the installation failed!
+如果您尝试安装一个与之前使用不同密钥库签名的 apk，您会收到一条错误消息，说明安装失败！
 
 (reinstall-aaps-when)=
-## When do you need to reinstall?
+## 什么时候需要重新安装？
 
-You need to uninstall and reinstall **AAPS** when your new apk is signed with a different keystore, for example:
+当您的新 apk 使用不同的密钥库签名时，您需要卸载并重新安装 **AAPS**，例如：
 
-- You cannot find your old keystore or its password.
-- You created a new keystore, for example with [Option 1 of the browser build](../SettingUpAaps/BrowserBuildKeystore.md) or **Create a new key** in [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md).
-- You build on a new computer and did not copy your keystore to it.
+- 您找不到旧的密钥库或其密码。
+- 您创建了一个新的密钥库，例如使用[浏览器构建的选项 1](../SettingUpAaps/BrowserBuildKeystore.md)，或在 [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) 中使用 **Create a new key**（创建新密钥）。
+- 您在一台新电脑上构建，并且没有把密钥库复制到这台电脑上。
 
-If you still have your keystore, you don't need this page: reuse it and [update **AAPS**](../Maintenance/UpdateToNewVersion.md) in place.
+如果您仍然有密钥库，就不需要这个页面：请继续使用它，直接[更新 **AAPS**](../Maintenance/UpdateToNewVersion.md)。
 
 (reinstall-aaps-before)=
 ## 开始之前
 
-- Uninstalling **AAPS** deletes all its settings, your [objectives](../SettingUpAaps/CompletingTheObjectives.md) and the current pump connection. You get them back by importing your **settings file**, so make sure you have a recent one.
-- The settings file does not contain your treatment and glucose history. If you upload to [Nightscout](../SettingUpAaps/SettingUpTheReportingServer.md), you can load it back after the reinstall (step 8).
-- You need your [**master password**](#Preferences-master-password): the settings file is encrypted with it. Resetting a forgotten master password does not help here: a settings file can only be imported with the password it was exported with (see [How to reset the master password?](#FAQ-reset-master-password)).
-- **Omnipod and Medtrum users:** read [Tubeless pumps](#ExportImportSettings-tubeless-pumps) first. Your settings file must have been exported during the pod or patch you are wearing now.
-- If needed, [set up your CGM/BG source receiver](../Getting-Started/CompatiblesCgms.md) before you start.
+- 卸载 **AAPS** 会删除它的所有设置、您的[目标（Objectives）](../SettingUpAaps/CompletingTheObjectives.md)以及当前的泵连接。您可以通过导入**设置文件**找回它们，所以请确保您有一个最近的设置文件。
+- 设置文件不包含您的治疗和血糖历史记录。如果您上传数据到 [Nightscout](../SettingUpAaps/SettingUpTheReportingServer.md)，重新安装后可以把这些数据重新加载回来（第 8 步）。
+- 您需要您的 [**主密码**](#Preferences-master-password)：设置文件是用它加密的。重置忘记的主密码在这里没有帮助：设置文件只能使用导出时的密码导入（参见[如何重置主密码？](#FAQ-reset-master-password)）。
+- **Omnipod 和 Medtrum 用户：**请先阅读[无管泵](#ExportImportSettings-tubeless-pumps)。您的设置文件必须是在您现在佩戴的 Pod 或贴片使用期间导出的。
+- 如有需要，请在开始之前[设置好您的 CGM/血糖来源接收器](../Getting-Started/CompatiblesCgms.md)。
 
 (reinstall-aaps-steps)=
-## Steps
+## 步骤
 
-The pictures show a move from **AAPS** 3.4 (steps 1 to 3) to **AAPS** 4 (steps 6 to 8). Other versions look slightly different.
+图片展示的是从 **AAPS** 3.4（第 1 至 3 步）迁移到 **AAPS** 4（第 6 至 8 步）。其他版本的界面会稍有不同。
 
 (reinstall-aaps-export)=
 ### 1. Export your settings
 
-Export your settings with the **AAPS** currently installed on your phone. See [Settings Export](#ExportImportSettings-Settings-Export) for details.
+使用手机上当前安装的 **AAPS** 导出您的设置。详情请参见[设置导出](#ExportImportSettings-Settings-Export)。
 
-In **AAPS** 3.4: open **Maintenance** and tap **Export options**. Under **User Settings**, tick **Local Storage** and tap **OK**.
+在 **AAPS** 3.4 中：打开**维护**，然后点击**导出选项**。在**用户设置**下，勾选**本地存储**，然后点击**确定**。
 
-*Note: you can also use [Cloud Storage](#preferences-maintenance-cloud) to have a safety backup copy: that's a good idea, but keep Local Storage for recovering settings quickly.*
+*注意：您也可以使用[云存储](#preferences-maintenance-cloud)来保存一份安全备份：这是个好主意，但请保留本地存储，以便快速恢复设置。*
 
-![Export options with User Settings set to Local Storage](../images/ReinstallAaps/reinstall_export_options_local.png)
+![导出选项，用户设置设为本地存储](../images/ReinstallAaps/reinstall_export_options_local.png)
 
-The button now reads **Export settings (local)**. Tap it.
+按钮现在显示为**导出设置（本地）**。点击它。
 
-![Maintenance with the Export settings (local) button](../images/ReinstallAaps/reinstall_export_settings_local.png)
+![维护界面，带有“导出设置（本地）”按钮](../images/ReinstallAaps/reinstall_export_settings_local.png)
 
-**AAPS** shows the name of the file it will create. Tap **OK**, type your master password and tap **OK**.
+**AAPS** 会显示它将创建的文件名。点击**确定**，输入您的主密码，然后点击**确定**。
 
-![Export settings confirmation with the file name](../images/ReinstallAaps/reinstall_export_confirm.png)
+![导出设置确认，显示文件名](../images/ReinstallAaps/reinstall_export_confirm.png)
 
-In **AAPS** 4: open **Maintenance**, select the **Local** chip next to **Export settings** and tap **Export settings**.
+在 **AAPS** 4 中：打开**维护**，选择**导出设置**旁边的**本地**标签，然后点击**导出设置**。
 
 (reinstall-aaps-copy)=
-### 2. Copy the settings file off your phone
+### 2. 把设置文件从手机上复制出来
 
-The file is in the **preferences** folder of your [**AAPS** directory](#SetupWizard-StoragePermission), named like `2026-10-13_222735_full.json`. Copy or upload it to an external location (i.e. your computer, cloud storage service...). The file normally stays on your phone after the uninstall, but keep a copy elsewhere in case.
+该文件位于您的 [**AAPS** 目录](#SetupWizard-StoragePermission)中的 **preferences** 文件夹里，文件名类似 `2026-10-13_222735_full.json`。把它复制或上传到手机以外的地方（例如您的电脑、云存储服务……）。卸载后，该文件通常仍保留在手机上，但为了以防万一，请在别处另存一份。
 
 (reinstall-aaps-nightscout-before)=
-### 3. Synchronize with Nightscout
+### 3. 与 Nightscout 同步
 
-This step is not mandatory but recommended if you use [DynISF](#Open-APS-features-DynamicISF): it will allow you to resume directly with the current settings instead of waiting 5 days to build necessary data for the plugin. NSClient V3 needs to be [enabled and configured](../SettingUpAaps/SettingUpTheReportingServer.md).
+这一步不是必须的，但如果您使用 [DynISF](#Open-APS-features-DynamicISF)，建议执行：这样您可以直接使用当前设置继续，而不必等待 5 天来收集该插件所需的数据。 NSClient V3 需要[启用并配置好](../SettingUpAaps/SettingUpTheReportingServer.md)。
 
-Make sure Nightscout has all your data before you uninstall.
+卸载之前，请确保 Nightscout 已经有您的全部数据。
 
-Open **NSClient**, tap the **Full synchronization** button at the bottom of the screen, then **OK**.
+打开 **NSClient**，点击屏幕底部的**完全同步**按钮，然后点击**确定**。
 
-![NSClient screen with the Full synchronization button](../images/ReinstallAaps/reinstall_ns_fullsync_menu_before.png)
+![NSClient 界面，带有“完全同步”按钮](../images/ReinstallAaps/reinstall_ns_fullsync_menu_before.png)
 
-*Note: the time necessary depends on your Nightscout hosting service.*
+*注意：所需时间取决于您的 Nightscout 托管服务。*
 
-![Full synchronization confirmation](../images/ReinstallAaps/reinstall_ns_fullsync_confirm.png)
+![完全同步确认](../images/ReinstallAaps/reinstall_ns_fullsync_confirm.png)
 
-**AAPS** then offers to clean up its database. **OK** removes data older than 3 months from the phone, which makes the synchronization much faster. **Cancel** synchronizes without cleaning up. The phone database is deleted when you uninstall anyway, so both are fine.
+然后 **AAPS** 会提出清理它的数据库。**确定**会从手机上删除 3 个月以前的数据，这会让同步快很多。**取消**会只同步，不清理。反正卸载时手机数据库会被删除，所以两种选择都可以。
 
-![Database cleanup question](../images/ReinstallAaps/reinstall_ns_fullsync_cleanup.png)
+![数据库清理提问](../images/ReinstallAaps/reinstall_ns_fullsync_cleanup.png)
 
-Leave **AAPS** running until the synchronization is finished.
+请让 **AAPS** 保持运行，直到同步完成。
 
 (reinstall-aaps-build)=
-### 4. Build the new apk
+### 4. 构建新的 apk
 
-[Build](../SettingUpAaps/BuildingAaps.md) a new signed apk with your new keystore and transfer it to your phone.
+使用您的新密钥库[构建](../SettingUpAaps/BuildingAaps.md)一个新的已签名 apk，并把它传输到您的手机上。
 
 (reinstall-aaps-uninstall)=
-### 5. Uninstall AAPS
+### 5. 卸载 AAPS
 
-In your phone's **Settings** > **Apps** > **AAPS**, tap **Uninstall** and confirm with **OK**.
+在手机的**设置** > **应用** > **AAPS** 中，点击**卸载**，然后点击**确定**确认。
 
-![App info of AAPS with the Uninstall button](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
+![AAPS 的应用信息，带有“卸载”按钮](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
 
 (reinstall-aaps-install)=
-### 6. Install and start the new AAPS
+### 6. 安装并启动新的 AAPS
 
-[Install](../SettingUpAaps/TransferringAndInstallingAaps.md) the new apk and start **AAPS**. The [setup wizard](../SettingUpAaps/SetupWizard.md) asks for the permissions **AAPS** needs: tap **Grant** for each of them. This also turns [battery optimization](#setup-wizard-bluetooth-battery-optimisation) off again.
+[安装](../SettingUpAaps/TransferringAndInstallingAaps.md)新的 apk 并启动 **AAPS**。[设置向导](../SettingUpAaps/SetupWizard.md)会请求 **AAPS** 需要的权限：请对每一项点击**允许**。这也会再次关闭[电池优化](#setup-wizard-bluetooth-battery-optimisation)。
 
-![Permissions Required list of the setup wizard](../images/ReinstallAaps/reinstall_permissions.png)
+![设置向导中的“需要权限”列表](../images/ReinstallAaps/reinstall_permissions.png)
 
-For **AAPS Directory**, select the same **AAPS** folder as before (the one with the **preferences** folder in it), tap **Use this folder** and **Allow**.
+对于 **AAPS目录**，请选择与之前相同的 **AAPS** 文件夹（里面有 **preferences** 文件夹的那个），点击**使用此文件夹**，然后点击**允许**。
 
-![Selecting the existing AAPS folder](../images/ReinstallAaps/reinstall_aaps_directory.png)
+![选择现有的 AAPS 文件夹](../images/ReinstallAaps/reinstall_aaps_directory.png)
 
-When **AAPS** finds your exported settings, the setup wizard shows a [Stored settings found](#setup-wizard-import-settings) screen where you can import them. You can also close the wizard and import from **Maintenance** as described below.
+当 **AAPS** 找到您导出的设置时，设置向导会显示[发现曾经保存过的设置](#setup-wizard-import-settings)界面，您可以在那里导入它们。您也可以关闭向导，按下面的说明从**维护**中导入。
 
 (reinstall-aaps-import)=
-### 7. Import your settings
+### 7. 导入您的设置
 
-If the settings file is no longer on your phone, copy it back to the **preferences** folder of your **AAPS** directory.
+如果设置文件已经不在手机上，请把它复制回您的 **AAPS** 目录中的 **preferences** 文件夹。
 
-Open the menu (☰) > **Maintenance**, select the **Local** chip next to **Import settings** and tap **Import settings**.
+打开菜单（☰）> **维护**，选择**导入设置**旁边的**本地**标签，然后点击**导入设置**。
 
-![Maintenance with Import settings](../images/ReinstallAaps/reinstall_maintenance_import.png)
+![维护界面中的“导入设置”](../images/ReinstallAaps/reinstall_maintenance_import.png)
 
-The list shows each file with its **AAPS** version and how old it is. Choose the file you exported in step 1.
+列表中显示每个文件的 **AAPS** 版本以及它的创建时间距今多久。选择您在第 1 步中导出的文件。
 
 ![可导入的设置文件列表](../images/ReinstallAaps/reinstall_import_file_list.png)
 
-You don't need to set a master password in the new **AAPS** first. Type the master password you used for the export in **Decryption password** and tap **Decrypt**. **File was encrypted with a different password** is expected: the new **AAPS** doesn't know your password yet. The import restores it with your other settings.
+您不需要先在新的 **AAPS** 中设置主密码。在**解密密码**中输入您导出时使用的主密码，然后点击**解密**。出现**文件使用不同的密码加密**是正常的：新的 **AAPS** 还不知道您的密码。导入会把密码和您的其他设置一起恢复。
 
-![Decryption password for the settings file](../images/ReinstallAaps/reinstall_import_password.png)
+![设置文件的解密密码](../images/ReinstallAaps/reinstall_import_password.png)
 
-Tick **Also replace pump settings**: without it, your pump and its settings are not restored. Omnipod and Medtrum users: only tick it if the file was exported during your current pod or patch (see [Tubeless pumps](#ExportImportSettings-tubeless-pumps)).
+勾选**同时替换泵设置**：如果不勾选，您的泵及其设置不会被恢复。 Omnipod 和 Medtrum 用户：只有当文件是在您当前的 Pod 或贴片使用期间导出的，才勾选此项（参见[无管泵](#ExportImportSettings-tubeless-pumps)）。
 
-![Also replace pump settings ticked](../images/ReinstallAaps/reinstall_import_replace_pump.png)
+![已勾选“同时替换泵设置”](../images/ReinstallAaps/reinstall_import_replace_pump.png)
 
-Tap **Import**, then **OK** to apply the settings and **OK** again on **Settings applied**.
+点击**导入**，然后点击**确定**应用设置，并在**设置已应用**中再次点击**确定**。
 
-![Apply imported settings confirmation](../images/ReinstallAaps/reinstall_import_apply.png)
+![应用导入设置的确认](../images/ReinstallAaps/reinstall_import_apply.png)
 
 (reinstall-aaps-nightscout-after)=
-### 8. Get your history back from Nightscout
+### 8. 从 Nightscout 找回您的历史记录
 
-Open the menu (☰) > [**Configuration**](../SettingUpAaps/ChangeAapsConfiguration.md) > **Communication** and tap **Open plugin** under **NSClientV3**. Check that the status shows **Connected**. If it doesn't, see [Troubleshooting NSClient](TroubleshootingNsClient.md).
+打开菜单（☰）> [**配置**](../SettingUpAaps/ChangeAapsConfiguration.md) > **通讯**，然后点击 **NSClientV3** 下的**打开插件**。检查状态是否显示**已连接**。如果没有，请参见 [NSClient 故障排除](TroubleshootingNsClient.md)。
 
-![Communication with the NSClientV3 Open plugin button](../images/ReinstallAaps/reinstall_ns_open_plugin.png)
+![“通讯”界面，带有 NSClientV3 的“打开插件”按钮](../images/ReinstallAaps/reinstall_ns_open_plugin.png)
 
-Tap the **Full synchronization** button at the bottom of the screen and **OK**. The database is new, so you can answer the cleanup question either way.
+点击屏幕底部的**完全同步**按钮，然后点击**确定**。数据库是新的，所以清理提问选哪一项都可以。
 
-![NSClientV3 screen with the Full synchronization button](../images/ReinstallAaps/reinstall_ns_fullsync_menu_after.png)
+![NSClientV3 界面，带有“完全同步”按钮](../images/ReinstallAaps/reinstall_ns_fullsync_menu_after.png)
 
-**AAPS** loads your data from Nightscout. The log shows **Full sync finished** when it is done.
+**AAPS** 会从 Nightscout 加载您的数据。完成后，日志会显示 **Full sync finished**。
 
-![NSClientV3 log with Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
+![NSClientV3 日志，显示 Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=
-### 9. Check and keep looping
+### 9. 检查并继续闭环
 
-Check that your pump is connected and your CGM values arrive, then keep on looping.
+请检查您的泵已连接、CGM 数值正常到达，然后继续闭环。
 
 (reinstall-aaps-afterwards)=
-## Afterwards
+## 之后
 
-Always keep using your new keystore from now on, and store it with its password somewhere safe, off your phone. See [Creating back-ups](../Maintenance/ExportImportSettings.md).
+从现在起，请一直使用您的新密钥库，并把它和密码一起保存在手机以外的安全地方。参见[创建备份](../Maintenance/ExportImportSettings.md)。
