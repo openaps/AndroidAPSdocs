@@ -57,9 +57,9 @@ Your repository (내 저장소): <code class="aapsb-repoUrl"></code>
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">내 사본 업데이트하기 (기존 AAPS Builder 저장소)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. `KEYSTORE_SET` secret은 그대로 유지됩니다.
+빌드 단계는 자동으로 업데이트됩니다: 빌드할 때마다 저장소는 AAPS 개발자가 nightscout/aaps-builder에 릴리스한 버전을 실행하며, 저장소 안의 내용은 바뀌지 않습니다. 워크플로 파일은 [문서 업데이트 및 변경 사항](../Maintenance/DocumentationUpdate.md)에서 알릴 때(예: 새 빌드 변형이 생길 때)만 교체하면 됩니다. 또는 저장소를 이 페이지의 이전 버전이나 이전 템플릿으로 만들었다면 한 번 교체하십시오. `KEYSTORE_SET` secret은 그대로 유지됩니다.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow (최신 워크플로 열기)</a>
 
