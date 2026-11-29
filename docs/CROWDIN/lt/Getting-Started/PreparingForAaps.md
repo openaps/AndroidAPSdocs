@@ -232,9 +232,9 @@ Naudotojams rekomenduojama nuolat atnaujinti telefono Android versiją, įskaita
 :class: warning
 Deja, Samsung yra žinoma tuo, kad priverstinai atnaujina savo telefonus, o tai gali sukelti Bluetooth ryšio problemų. Norėdami išjungti šiuos priverstinius atnaujinimus, telefone turite įjungti kūrėjo režimą („developer mode“):
 
-1. Eikite į **Settings** > **About phone** > **Software information**, tada kelis kartus palieskite **Build number** (versijos numeris), kol bus patvirtinta, kad kūrėjo režimas atrakintas.
-2. Grįžkite į pagrindinį **Settings** (nustatymų) meniu. Jame turėtų atsirasti naujas meniu punktas **Developer options** (kūrėjo parinktys).
-3. Atidarykite **Developer options**, suraskite **Auto system update** (automatinis sistemos atnaujinimas) ir jį išjunkite.
+1. Eikite į **Nustatymai** > **Apie telefoną** > **Programinės įrangos informacija**, tada kelis kartus palieskite **Versijos numeris** (Build number), kol bus patvirtinta, kad kūrėjo režimas atrakintas.
+2. Grįžkite į pagrindinį meniu **Nustatymai** (Settings). Jame turėtų atsirasti naujas meniu punktas **Kūrėjo parinktys** (Developer options).
+3. Atidarykite **Kūrėjo parinktys**, suraskite **Automatiniai sistemos naujiniai** (Auto system update) ir šią parinktį išjunkite.
 ```
 
 ```{admonition} Google Play Protect potential issue
