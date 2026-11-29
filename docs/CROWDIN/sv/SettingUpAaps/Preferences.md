@@ -379,7 +379,7 @@ När du använder NSClientV3 måste alla uppladdare använda Nightscout API v3. 
 - Skapa en *[administratörstoken](https://nightscout.github.io/nightscout/security/#create-a-token)* i Nightscout (kräver [Nightscout 15](https://nightscout.github.io/update/update/) för att använda V3 API) och ange den i **Nightscout åtkomsttoken** (inte din API-hemlighet!). I **AAPSClient** kan du i stället skanna huvudtelefonens QR-kod, vilket ger klienten en egen token. En klient som parkopplas med PIN-kod får sin egen token från huvudtelefonen efter parkopplingen. Se [Klientens egen Nightscout-token](#client-master-control-own-token).
 - Detta gör att data kan läsas och skrivas mellan Nightscout-webbplatsen och **AAPS**.
 - Kontrollera noga att det inte finns några skrivfel här om du har fastnat på Mål 1.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Låt "Använd websockets" vara aktiverat (rekommenderas). Websockets är **obligatoriska** för fjärrstyrning från **AAPSClient**, på båda telefonerna.
 
 (Preferences-nsclient-synchronization)=
 ### Synkronisering
@@ -479,19 +479,19 @@ Inställningarna bör vara självförklarande.
 
 **Ignorera Stör ej-läge** (på som standard): larmen i **AAPS** ringer även när telefonen är ljudlös eller i Stör ej-läge. Stäng av den om **AAPS** ska respektera dessa lägen: då ringer larmen inte, och i Stör ej-läge vibrerar de bara, på telefonen och på klockan. Loopförslag som kommer under Stör ej-läge visas utan ljud.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Om du sveper bort larmaviseringen i aviseringsfältet tystas larmet. När du öppnar **AAPS** senare visas ett larm som du inte har svarat på igen.
+När ett larm ringer erbjuder larmskärmen **Tysta i 5 minuter**, **Tysta larm** (skärmen förblir öppen så att du kan läsa meddelandet) och **Tysta och stäng**. Om du sveper bort larmaviseringen i aviseringsfältet tystas larmet. När du öppnar **AAPS** senare visas ett larm som du inte har svarat på igen.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Larmljud, volym och vibration
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Ljud**: larmljuden i **AAPS** är inbyggda och kan inte ändras.
+- **Volym**: **AAPS** har ingen egen volyminställning. När **Ignorera Stör ej-läge** är på följer larmen telefonens larmvolym. När den är av följer de aviseringsvolymen.
+- **Öka aviseringsvolymen gradvis** (på som standard): larmet börjar tyst och blir starkare. Stäng av den om larmet ska ringa med full volym direkt.
+- **Vibration**: i telefonens inställningar går du till **Appar** > **AAPS** > **Aviseringar**. Listan **AAPS larm** visas där efter det första larmet. Tryck på ett larm för att slå på eller av dess **Vibration**. Låt de här larmen vara påslagna.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![AAPS larm i telefonens aviseringsinställningar](../images/preferences/settings_alarm_channels.png) ![Vibrationsinställning för ett AAPS-larm](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Glukoslarm (högt, lågt, inga data) kommer från din CGM-app eller Nightscout: ställ in deras ljud och vibration där.
 
 (preferences-maintenance-settings)=
 ## Underhållsinställningar
