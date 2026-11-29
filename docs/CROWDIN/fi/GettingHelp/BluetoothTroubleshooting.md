@@ -29,11 +29,11 @@ Tarkista, että tämä on määritetty oikein, jos pumpun ja CGM:n yhteys katkei
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission)=
 
-## Sovellukset, jotka käyttävät Androidin ”Nearby devices” -lupaa, voivat aiheuttaa yhteyskatkoja ja podin aktivointiongelmia
+## Sovellukset, jotka käyttävät Androidin ”Lähellä olevat laitteet” -lupaa, voivat aiheuttaa yhteyskatkoja ja podin aktivointiongelmia
 
 Androidissa voit lupien avulla määrittää, mitä kukin sovellus saa tehdä tai käyttää puhelimessasi. Voit sallia tai estää kunkin asennetun sovelluksen tietyt luvat, esim. pääsyn laitteen tiedostoihin, pääsyn Bluetoothiin, lähellä olevien laitteiden haun jne.
 
-**AAPS** tarvitsee toimiakseen useita erityisiä lupia, ja yksi podien toiminnalle välttämättömistä on ”Nearby devices” -lupa. Monet muutkin sovellukset tarvitsevat tämän luvan, ja yhteisö on huomannut, että useat sovellukset voivat joissakin laitteissa aiheuttaa ongelmia uusien podien aktivoinnissa, kun niille on annettu tämä lupa.
+**AAPS** tarvitsee toimiakseen useita erityisiä lupia, ja yksi podien toiminnalle välttämättömistä on ”Lähellä olevat laitteet” -lupa. Monet muutkin sovellukset tarvitsevat tämän luvan, ja yhteisö on huomannut, että useat sovellukset voivat joissakin laitteissa aiheuttaa ongelmia uusien podien aktivoinnissa, kun niille on annettu tämä lupa.
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission-known-apps)=
 
@@ -48,7 +48,7 @@ Jos haluat ehdottaa sovelluksia tähän luetteloon, ota yhteyttä käyttäjään
 
 - **myBMW** MyBMW häiritsi Medtrum Nanoa ja Omnipod DASHia. MyBMW-sovellus kysyy ”find nearby devices” -lupaa vain kerran; jos et anna lupaa, sovellus toimii silti täysin normaalisti
 
-- **Amazon Alexa**  ”Nearby devices” -luvan poistaminen Alexa-sovellukselta ratkaisi ongelman joillakin, mutta silloin Matter IoT -laitteita ei voi enää yhdistää
+- **Amazon Alexa**  ”Lähellä olevat laitteet” -luvan poistaminen Alexa-sovellukselta ratkaisi ongelman joillakin, mutta silloin Matter IoT -laitteita ei voi enää yhdistää
 
 - **MINI app**  Sovellus näyttää perustuvan myBMW-sovellukseen, joten se voi toimia samalla tavalla
 
@@ -78,11 +78,11 @@ Tämän oppaan kuvakaappaukset ja ohjeet ovat Google Pixel 8 Pro -puhelimesta, j
 
    ![android_priv_control](../images/android_16/android_priv_control.png)
 
-3. Vieritä alas ja paina **Nearby devices (1)**.
+3. Vieritä alas ja paina **Lähellä olevat laitteet (1)**.
 
    ![android_perm_man_nearby_dev](../images/android_16/android_perm_man_nearby_dev.png)
 
-4. Selaa sovellusluetteloa ja paina sovellusta, jolta haluat perua **Nearby devices** -luvat.
+4. Selaa sovellusluetteloa ja paina sovellusta, jolta haluat perua **Lähellä olevat laitteet** -luvat.
 
    Tässä oppaassa perumme luvan sovellukselta **Android Auto (1)**.
 
@@ -105,11 +105,11 @@ Jos et ole varma, mikä sovellus aiheuttaa ongelman, poista lupa kaikilta (muist
 
 1. Katso tarvittaessa osiosta **”Muiden sovellusten 'Nearby device' -lupien peruminen”**, miten pääset sovellusten tietosuoja-asetuksiin, ja kun olet **Nearby device** -asetuksissa, jatka kohtaan 2.
 
-2. Selaa sovellusluetteloa ja paina sovellusta, jolle haluat antaa **Nearby devices** -luvat.
+2. Selaa sovellusluetteloa ja paina sovellusta, jolle haluat antaa **Lähellä olevat laitteet** -luvat.
 
    Tässä oppaassa annamme luvan sovellukselle **Android Auto (1)**.
 
-   Huomaat, että **Android Auto (1)** puuttuu sovellusluettelosta, kun lupa on peruttu. Tämä johtuu siitä, että **Android Auto** on **System app** (järjestelmäsovellus), ja järjestelmäsovellukset on oletuksena piilotettu.
+   Huomaat, että **Android Auto (1)** puuttuu sovellusluettelosta, kun lupa on peruttu. Tämä johtuu siitä, että **Android Auto** on **järjestelmäsovellus**, ja järjestelmäsovellukset on oletuksena piilotettu.
 
    ![android_auto_nearby_dev_missing](../images/android_16/android_auto_nearby_dev_missing.png)
 
