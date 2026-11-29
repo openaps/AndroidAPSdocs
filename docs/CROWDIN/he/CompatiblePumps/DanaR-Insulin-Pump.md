@@ -1,21 +1,21 @@
 # DanaR
 
-*These instructions are for configuring the app and your pump if you have a DanaR. Visit [DanaRS Insulin Pump](./DanaRS-Insulin-Pump.md) if you have the DanaRS launched in 2017 instead.*
+*הוראות אלה נועדו להגדרת האפליקציה והמשאבה אם יש לכם DanaR. אם יש לכם במקום זאת DanaRS שהושקה ב-2017, עברו אל [משאבת האינסולין DanaRS](./DanaRS-Insulin-Pump.md).*
 
-## Pump capabilities with AAPS
+## יכולות המשאבה עם AAPS
 
 * מתקשרת עם **AAPS** דרך ה-Bluetooth המובנה של הטלפון, בלי התקן תקשורת נוסף.
 * שינויים באזור הזמן ובשעון הקיץ אינם דורשים פעולה מיוחדת, כי המשאבה אינה משתמשת בהיסטוריה שלה עצמה.
 
 ## תצורה
 
-* In the pump go to Main Menu > Setting > User Option
-* Turn on "8. Extended Bolus"
+* במשאבה, עברו אל Main Menu > Setting > User Option
+* הפעילו את "8. Extended Bolus"
 
-![DanaR pump](../images/danar1.png)
+![משאבת DanaR](../images/danar1.png)
 
-* Go to Main Menu > Setting > Discovery
-* בהגדרות הטלפון, עברו אל Bluetooth, סרקו התקנים קרובים, בחרו את המספר הסידורי של ה-DanaR שלכם והזינו את הסיסמה (סיסמת הצימוד היא 0000). If DanaR is not showing in scan then restart phone and take DanaR battery out, replace and start these two steps again.
+* עברו אל Main Menu > Setting > Discovery
+* בהגדרות הטלפון, עברו אל Bluetooth, סרקו התקנים קרובים, בחרו את המספר הסידורי של ה-DanaR שלכם והזינו את הסיסמה (סיסמת הצימוד היא 0000). אם DanaR אינה מופיעה בסריקה, הפעילו מחדש את הטלפון, הוציאו את סוללת ה-DanaR, החזירו אותה וחזרו על שני הצעדים האלה.
 
 * ב-**AAPS**, יש לפתוח את **התפריט** (☰) בחלק העליון של המסך, לעבור אל **הגדרות תצורה** > **משאבה** ולבחור את סוג ה-DanaR שלכם (**DanaR**, **DanaR קוריאנית** או **DanaRv2**).
   
@@ -34,11 +34,11 @@
 * יש להגדיר במשאבה את צעד הבולוס ל-0.1 U. **AAPS** קורא את צעד הבולוס מהמשאבה ומשתמש בו בכל בולוס.
 * הפעלת בולוסים ממושכים במשאבה
 
-## Timezone traveling with Dana R pump
+## נסיעות בין אזורי זמן עם משאבת Dana R
 
-For information on traveling across time zones see section [Timezone traveling with pumps](#timezone-traveling-danarv2-danars).
+למידע על נסיעות בין אזורי זמן, ראו את הסעיף [נסיעות בין אזורי זמן עם משאבות](#timezone-traveling-danarv2-danars).
 
-## Where to get help
+## היכן לקבל עזרה
 
 הפיתוח של מנהל ההתקן של DanaR נעשה על ידי הקהילה על בסיס **התנדבותי**. לפני שמבקשים עזרה, יש:
 
