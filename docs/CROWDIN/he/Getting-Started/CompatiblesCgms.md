@@ -1,4 +1,4 @@
-# Compatible CGMs
+# מערכות CGM תואמות
 
 סעיף זה נותן סקירה קצרה של כל מערכות ה-**CGM/FGM** התואמות ל-**AAPS**.
 
@@ -28,7 +28,7 @@
 ../CompatibleCgms/Caresens.md
 ```
 
-* [General recommendations](../CompatibleCgms/GeneralCGMRecommendation.md)
+* [המלצות כלליות](../CompatibleCgms/GeneralCGMRecommendation.md)
 * [Data Smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md)
 * [הגדרות xDrip](../CompatibleCgms/xDrip.md)
 * [Nightscout כמקור ערכי סוכר](../CompatibleCgms/CgmNightscoutUpload.md): אפשר להשתמש ב-Nightscout כמקור ערכי סוכר למתן אינסולין בלולאה סגורה, אבל **שיטה זו אינה מומלצת**, כי היא תלויה בחיבור יציב לנתונים סלולריים או ל-Wi-Fi. המשמעות היא ש-**AAPS** יקבל את נתוני ה-**CGM** רק כאשר יש חיבור לאינטרנט לאתר ה-Nightscout שלכם. להגדרה אמינה יותר, עדיף בהרבה להשתמש ב-CGM ששולח את הנתונים ל-**AAPS** בשידור מקומי (local broadcast) מהמקלט (כפי שמופיע ברשימה למטה).
@@ -42,7 +42,7 @@
 | [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                                              | [xDrip](../CompatibleCgms/xDrip.md) או [קורא התראות](#DexcomG6-notification-reader)                                                   |
 | [Libre 3/3+](../CompatibleCgms/Libre3.md)                                                | [Juggluco](../CompatibleCgms/Juggluco.md) (עם xDrip או בלעדיו)                                                                        |
 | [Libre 2/2+](../CompatibleCgms/Libre2.md)                                                | [xDrip](../CompatibleCgms/xDrip.md) (באיחוד האירופי בלבד) או [Juggluco](../CompatibleCgms/Juggluco.md) (עם xDrip או בלעדיו)           |
-| [Libre 1](../CompatibleCgms/Libre1.md)                                                   | [xDrip](../CompatibleCgms/xDrip.md) (Diabox שולחת את הקריאות שלה דרך המקור xDrip), Glimp או Tomato (MiaoMiao). Need a transmitter     |
+| [Libre 1](../CompatibleCgms/Libre1.md)                                                   | [xDrip](../CompatibleCgms/xDrip.md) (Diabox שולחת את הקריאות שלה דרך המקור xDrip), Glimp או Tomato (MiaoMiao). נדרש משדר              |
 | [Eversense](../CompatibleCgms/Eversense.md)                                              | [xDrip](../CompatibleCgms/xDrip.md), אפליקציית ESEL/Eversense מתוקנת (patched) או קורא התראות                                         |
 | [Enlite (MM640G/MM630G)](../CompatibleCgms/MM640g.md)                                    | [xDrip](../CompatibleCgms/xDrip.md) או MM640g + אפליקציית 600SeriesAndroidUploader                                                    |
 | [PocTech](../CompatibleCgms/PocTech.md)                                                  | אפליקציית PocTech                                                                                                                     |
@@ -64,7 +64,7 @@
 
 כדי ש-**AAPS** יזהה אותן נכון, האפליקציה ששולחת את ערכי ה-**BG** חייבת לספק מידע על החיישן.
 
-Trusted data sources allow **SMB** delivery, all the time.
+מקורות נתונים מהימנים מאפשרים מתן **SMB** בכל עת.
 
 **AAPS** בודק את החיישן שמופיע בערך ה-**BG** האחרון שהתקבל, לא משנה מאיזה מקור **BG** הוא הגיע. אחרי שמחליפים את מקור ה-**BG**, הגדרות ה-**SMB** "תמיד" מופיעות רק אחרי שהערך הראשון מהמקור החדש התקבל.
 
