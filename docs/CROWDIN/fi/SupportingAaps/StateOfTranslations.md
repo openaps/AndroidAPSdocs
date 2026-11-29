@@ -1,26 +1,26 @@
-# State of translation for the app and the documentation
+# Sovelluksen ja dokumentaation käännösten tila
 
-The state is once per hour updated and reflects only the state in Crowdin.
+Tila päivittyy kerran tunnissa, ja se näyttää vain Crowdinin tilanteen.
 
 ```{tip}
-Be careful the percentage of proofreading is always lower than or equal to the percentage of translations but Crowdin shows it on top of the translations.
-It's better to look only at the percentage level of translations to see if work is to be done.
+Huomaa: oikoluettu prosenttiosuus on aina pienempi tai yhtä suuri kuin käännetty prosenttiosuus, mutta Crowdin näyttää sen käännösten päällä.
+Kun haluat tietää, onko käännöstyötä jäljellä, katso vain käännösten prosenttiosuutta.
 ```
 
 ```{admonition} needed time for final publication
-After Crowdin translation a sync to Github is scheduled every day to transfer translations to Github as pull request (PR).
+Crowdinissa tehdyt käännökset synkronoidaan GitHubiin kerran päivässä pull requestina (PR).
 
-The acceptance of the PR is a manual task which will be done as fast as possible.
+PR hyväksytään käsin, ja se tehdään niin nopeasti kuin mahdollista.
 ```
 
-## state app translation
+## Sovelluksen käännösten tila
 
-State of the **app** translations per language (country code, percentage translation, percentage proofreading).
+**Sovelluksen** käännösten tila kielittäin (maakoodi, käännetty prosenttiosuus, oikoluettu prosenttiosuus).
 
-![state app translation](https://badges.awesome-crowdin.com/translation-13588158-309752.png)
+![Sovelluksen käännösten tila](https://badges.awesome-crowdin.com/translation-13588158-309752.png)
 
-## state documentation translation
+## Dokumentaation käännösten tila
 
-State of the **documentation** translations per language (country code, percentage translation, percentage proofreading).
+**Dokumentaation** käännösten tila kielittäin (maakoodi, käännetty prosenttiosuus, oikoluettu prosenttiosuus).
 
-![state documentation translation](https://badges.awesome-crowdin.com/translation-13588158-310610.png)
+![Dokumentaation käännösten tila](https://badges.awesome-crowdin.com/translation-13588158-310610.png)
