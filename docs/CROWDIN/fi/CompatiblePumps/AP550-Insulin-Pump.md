@@ -7,7 +7,7 @@ _Nämä ohjeet koskevat AAPS:n ja pumpun määrittämistä, jos käytät uAP 550
 Pumppu toimii tavallisilla **AAA-paristoilla**.
 
 (AP550-Insulin-Pump-pairing-pump)=
-## Pairing pump
+## Pumpun yhdistäminen pariksi
 
 * Paina AAPS:n aloitusnäytön vasemmasta yläkulmasta hampurilaisvalikkoa ja siirry kohtaan **Kokoonpano**.
 * Valitse pumppuosiosta **AP550**. ![AAPS:n AP550-kokoonpano](../images/AP550/configureBuilder.jpg)
@@ -45,7 +45,7 @@ Alla olevassa taulukossa on AP550-pumpun tavalliset painikkeet ja niiden toiminn
 <table>
   <tr>
     <th>Painike</th>
-    <th>Description</th>
+    <th>Kuvaus</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
@@ -135,7 +135,7 @@ Pumppu näyttää hälytysnäytön, kun jokin vaatii huomiotasi. Alla olevassa k
 
 <table>
   <tr>
-    <th>Alarm</th>
+    <th>Hälytys</th>
     <th>Merkitys / mitä tehdä</th>
   </tr>
   <tr>
@@ -243,7 +243,7 @@ AP550-yleisnäkymä näyttää pumpun tilan:
 * **Connect Status** (yhteyden tila) – luettelo aiemmista yhteyden muodostamis- ja katkaisutapahtumista.
 * **Turn pump sound on/off** (pumpun ääni päälle/pois) – mykistä pumppu tai poista mykistys. AAPS pyytää ensin vahvistuksen.
 
-## Settings
+## Asetukset
 
 Avaa pumpun asetukset Kokoonpanosta (ratas AP550:n vieressä):
 
@@ -284,7 +284,7 @@ Kun annostelu epäonnistuu, pumppu ilmoittaa koodin. Tärkeimmät koodit:
 | 10    | Paristo vähissä – tai bolus / tilapäinen basaali on jo käynnissä pumpussa |
 | 12    | Yhteysvirhe, yhdistä pumppu uudelleen                                     |
 
-### Connection problems
+### Yhteysongelmat
 
 Kun AAPS yrittää saada yhteyden pumppuun, se muistuttaa sinua muutaman minuutin välein:
 
