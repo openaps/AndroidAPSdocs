@@ -1,62 +1,62 @@
-# Setting up the Reporting Server
+# הגדרת שרת הדיווח
 
-There are currently two reporting servers available for use with **AAPS**:
+כיום זמינים שני שרתי דיווח לשימוש עם **AAPS**:
 
 - [Nightscout](https://nightscout.github.io/)
 - [Tidepool](https://www.tidepool.org/)
 
-![Reporting Servers](../images/Building-the-App/ReportingServer.png)
+![שרתי דיווח](../images/Building-the-App/ReportingServer.png)
 
-We recommend using Nightscout.
+אנו ממליצים להשתמש ב-Nightscout.
 
 (SettingUpTheReportingServer-nightscout)=
 ## Nightscout
 
-Nightscout הוא אפליקציית אינטרנט שיכולה לתעד ולהציג את נתוני ה-CGM ואת נתוני **AAPS** שלכם, ולהפיק דוחות. It is a powerful platform which has been integrated into **AAPS** for many years. It enables users and caregivers to track the patient's diabetes data in near real-time (only a few seconds may pass between data reception and data provision if there is a sufficient Internet connection between all components involved). Nightscout גם מעביר את הפקודות מרחוק שמטפלים שולחים ל-**AAPS** מ-**AAPSClient** (ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control)).
+Nightscout הוא אפליקציית אינטרנט שיכולה לתעד ולהציג את נתוני ה-CGM ואת נתוני **AAPS** שלכם, ולהפיק דוחות. זוהי פלטפורמה חזקה שמשולבת ב־**AAPS** כבר שנים רבות. היא מאפשרת למשתמשים ולמטפלים לעקוב אחר נתוני הסוכרת של המטופל כמעט בזמן אמת (ייתכן שיחלפו שניות מעטות בלבד בין קבלת הנתונים להצגתם, אם קיים חיבור אינטרנט מספק בין כל הרכיבים המעורבים). Nightscout גם מעביר את הפקודות מרחוק שמטפלים שולחים ל-**AAPS** מ-**AAPSClient** (ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control)).
 
-Nightscout is provided as open-source software. Anyone can create and operate a Nightscout server, using either free or paid-for services.
+Nightscout מסופק כתוכנה בקוד פתוח. כל אחד יכול ליצור ולהפעיל שרת Nightscout באמצעות שירותים חינמיים או בתשלום.
 
-You can find more information on the [website of the Nightscout project](http://nightscout.github.io/).
+מידע נוסף זמין ב[אתר פרויקט Nightscout](http://nightscout.github.io/).
 
-### Option 1 - Set up your Nightscout server yourself
+### אפשרות 1 - הקמת שרת Nightscout בעצמכם
 
-Creating your Nightscout reporting server can require one or more web-based applications that will require maintenance. In order to have a completely free service, you may need to migrate your Nightscout site and data, if and when providers remove the free tier.
+יצירת שרת הדיווח Nightscout שלכם עשויה לדרוש יישום רשת אחד או יותר, שידרשו תחזוקה. כדי לשמור על שירות חינמי לחלוטין, ייתכן שתצטרכו להעביר את אתר Nightscout ואת הנתונים שלכם אם וכאשר ספקים יבטלו את המסלול החינמי.
 
 תיאור של הגדרת Nightscout, עם היתרונות והחסרונות של אפשרויות ההפעלה השונות, כולל הערכת עלויות, זמין [כאן](https://nightscout.github.io/nightscout/new_user/#free-diy).
 
-### Option 2 - Pay for a hosted Nightscout service
+### אפשרות 2 - תשלום עבור שירות אירוח Nightscout
 
-There are also options from different service providers who host Nightscout for you, with a monthly fee. The costs are manageable, and the advantage of a hosted option is that you do not need to be IT-literate, or have any operating infrastructure.
+קיימות גם אפשרויות אצל ספקי שירות שונים המארחים עבורכם את Nightscout תמורת תשלום חודשי. העלויות סבירות, והיתרון של שירות אירוח הוא שאין צורך בידע במחשוב או בתשתית תפעולית.
 
 
-Existing Nightscout users can reconsider where and how their Nightscout server is hosted from time to time, and change to a different option if it becomes more suitable.
+משתמשי Nightscout קיימים יכולים לבחון מחדש מעת לעת היכן וכיצד שרת Nightscout שלהם מתארח, ולעבור לאפשרות אחרת אם היא נעשית מתאימה יותר.
 
-Some Nightscout hosted services are listed [here](https://nightscout.github.io/nightscout/new_user/#vendors-comparison-table).
+כמה שירותי אירוח של Nightscout מופיעים [כאן](https://nightscout.github.io/nightscout/new_user/#vendors-comparison-table).
 
-### Further configuration of Nightscout
+### הגדרות נוספות של Nightscout
 
-Once you have your Nightscout instance up and running, see [Nightscout configuration page](../SettingUpAaps/Nightscout.md) for additional considerations.
+לאחר שמופע Nightscout שלכם פועל, ראו את [דף הגדרת Nightscout](../SettingUpAaps/Nightscout.md) לשיקולים נוספים.
 
 (SettingUpTheReportingServer-tidepool)=
 ## Tidepool
 
-Tidepool has been available in **AAPS** since version 3.2 which was released in late 2023.
+Tidepool זמין ב־**AAPS** החל מגרסה 3.2, שיצאה בסוף 2023.
 
 ```{admonition} Tidepool with **AAPS** is only for reporting
 :class: danger
 כאשר משתמשים ב-**AAPS**, יש עיכוב של שלוש שעות בין קבלת הנתונים לבין הצגתם בדוחות. לכן Tidepool אינו מתאים לשיתוף מידע בזמן אמת עם מטפלים.  
-On the other hand, Tidepool can be a great solution for sharing reports with a patient's endocrinologist if Nightscout is not an accepted solution.  
+מצד שני, Tidepool יכול להיות פתרון מצוין לשיתוף דוחות עם האנדוקרינולוג של המטופל, אם Nightscout אינו פתרון מקובל.  
 ```
 
-Tidepool is an [open source](https://github.com/tidepool-org) project. It offers to run an account free of charge on the Tidepool servers.
+Tidepool הוא פרויקט [קוד פתוח](https://github.com/tidepool-org). הוא מציע ניהול חשבון ללא תשלום בשרתי Tidepool.
 
-More information about setting up Tidepool with AAPS [here](../SettingUpAaps/Tidepool.md).
+מידע נוסף על הגדרת Tidepool עם AAPS זמין [כאן](../SettingUpAaps/Tidepool.md).
 
 ```{admonition} **AAPS** has the uploader for Tidepool integrated
 :class: note
-**אין** צורך להשתמש באפליקציית ההעלאה של Tidepool: **AAPS** יעלה עבורכם את ערכי הסוכר בדם, הטיפולים והבזאלי. You only need a personal account with Tidepool. Do not upload your data with the separate Tidepool uploader tool as it will lead to duplicate values.  
+**אין** צורך להשתמש באפליקציית ההעלאה של Tidepool: **AAPS** יעלה עבורכם את ערכי הסוכר בדם, הטיפולים והבזאלי. נדרש רק חשבון אישי ב־Tidepool. אל תעלו את הנתונים שלכם באמצעות כלי ההעלאה הנפרד של Tidepool, מכיוון שהדבר יגרום לערכים כפולים.  
 ```
 
-## Next step
+## השלב הבא
 
 לאחר הגדרת שרת הדיווח, ניתן להגדיר את **AAPS** בטלפון בעזרת [אשף ההתקנה](./SetupWizard.md), שגם יקשר את **AAPS** לשרת הדיווח שלכם.
