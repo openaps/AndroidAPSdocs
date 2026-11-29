@@ -77,7 +77,7 @@ Jos sensori on käynnistetty LibreView-tilille kirjautuneena, Jugglucon ja Libre
 
 1. Asenna Libre 3 -sovellus Google Play Kaupasta
 2. Ota Libre 3 -sovellus käyttöön sillä LibreView-tilillä, jolla sensori aktivoitiin.
-3. Pakota Juggluco-sovellus pysähtymään (Force stop) Androidin asetuksissa.
+3. Lopeta Juggluco-sovellus Androidin asetuksissa painikkeella ”Pakota lopetus”.
 4. Napsauta Libre 3 -valikossa ”Start Sensor” (käynnistä sensori), valitse ”Yes” (kyllä), ”Next” (seuraava) ja skannaa sensorisi.
 5. Muutaman minuutin kuluttua verensokeriarvojen pitäisi näkyä Libre 3 -sovelluksessa.
 
