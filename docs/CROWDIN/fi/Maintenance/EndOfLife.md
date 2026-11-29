@@ -1,40 +1,40 @@
-# End of life
+# Tuen päättyminen (End of life)
 
-Even if your current AAPS system works exactly the way you like, upgrading is still worth it because newer releases bring safety fixes and bug corrections you may never notice until they matter, keep compatibility with new phone OS versions, CGM apps, pump firmware and Nightscout changes, add algorithm improvements and features that have been tested by the wider community, and ensure you stay on a version that is still supported and that others can actually help you troubleshoot. Some previous AAPS versions deliberately have no expiration date so they can keep working on older Android versions, so the lack of an expiration warning is not a sign that your version is still up to date or supported.
+Vaikka nykyinen AAPS-järjestelmäsi toimisi juuri niin kuin haluat, päivittäminen kannattaa silti, koska uudet versiot tuovat turvallisuuskorjauksia ja virheiden korjauksia, joita et ehkä huomaa ennen kuin niillä on merkitystä, säilyttävät yhteensopivuuden uusien puhelinkäyttöjärjestelmien, CGM-sovellusten, pumppujen laiteohjelmistojen ja Nightscoutin muutosten kanssa, tuovat algoritmiparannuksia ja ominaisuuksia, jotka laajempi yhteisö on testannut, ja varmistavat, että käytät versiota, jota tuetaan edelleen ja jonka vianmäärityksessä muut voivat oikeasti auttaa sinua. Joillakin aiemmilla AAPS-versioilla ei tarkoituksella ole vanhenemispäivää, jotta ne toimisivat edelleen vanhemmissa Android-versioissa. Siksi se, ettei vanhenemisvaroitusta tule, ei tarkoita, että versiosi olisi yhä ajan tasalla tai tuettu.
 
-Each AAPS version can have an end date. After this date, AAPS may [limit the loop](#version-enforcement). AAPS warns you before a version expires. Plan to update before the end date, and follow the [update guide](UpdateToNewVersion.md).
+Jokaisella AAPS-versiolla voi olla päättymispäivä. Tämän päivämäärän jälkeen AAPS voi [rajoittaa loopia](#version-enforcement). AAPS varoittaa sinua ennen kuin versio vanhenee. Suunnittele päivitys ennen päättymispäivää ja noudata [päivitysohjetta](UpdateToNewVersion.md).
 
-## How to use this page
+## Näin käytät tätä sivua
 
-1. Avaa AAPS:ssä vasemmasta yläkulmasta **valikko** (☰) ja valitse **Tietoja**. You will see your AAPS version there.
-2. Find the same version in the first table below. Read the end date next to it. Dates are written as **year-month-day**. For example, `2026-10-30` means 30 October 2026.
-3. Check the [Release Notes](ReleaseNotes.md) and the [update guide](UpdateToNewVersion.md) before you update. The version you can use also depends on your phone's Android version.
+1. Avaa AAPS:ssä vasemmasta yläkulmasta **valikko** (☰) ja valitse **Tietoja**. Näet siellä AAPS-versiosi.
+2. Etsi sama versio alla olevasta ensimmäisestä taulukosta. Lue päättymispäivä sen vierestä. Päivämäärät on kirjoitettu muodossa **vuosi-kuukausi-päivä**. Esimerkiksi `2026-10-30` tarkoittaa 30.10.2026.
+3. Lue [julkaisutiedot](ReleaseNotes.md) ja [päivitysohje](UpdateToNewVersion.md) ennen kuin päivität. Käytettävissä oleva versio riippuu myös puhelimesi Android-versiosta.
 
-The table does not show an end date for every AAPS version. If your version is missing, its end date may not have been set yet. This does not mean it will be supported forever.
+Taulukossa ei ole päättymispäivää jokaiselle AAPS-versiolle. Jos versiosi puuttuu, sen päättymispäivää ei ehkä ole vielä asetettu. Tämä ei tarkoita, että sitä tuetaan ikuisesti.
 
-## AAPS version end dates
+## AAPS-versioiden päättymispäivät
 
-<div id="aaps-eol-status" role="status" aria-live="polite">Loading AAPS version data…</div>
+<div id="aaps-eol-status" role="status" aria-live="polite">Ladataan AAPS-versiotietoja…</div>
 <noscript>
-  Turn on JavaScript to see the tables.
+  Ota JavaScript käyttöön, jotta näet taulukot.
 </noscript>
 
 <div id="aaps-eol-versions" class="wy-table-responsive" hidden>
   <table>
-    <thead><tr><th scope="col">AAPS version</th><th scope="col">End date</th></tr></thead>
+    <thead><tr><th scope="col">AAPS-versio</th><th scope="col">Päättymispäivä</th></tr></thead>
     <tbody></tbody>
   </table>
 </div>
 
-## Android API levels
+## Androidin API-tasot
 
-Android gives each system version an **API level**, which is a number used by apps. For example, API level 30 is Android 11. The table below uses API levels from AAPS version data. The AAPS version in each row is the value listed for the API level shown. This is not a full list of versions you can install.
+Android antaa jokaiselle järjestelmäversiolle **API-tason**, joka on sovellusten käyttämä numero. Esimerkiksi API-taso 30 on Android 11. Alla oleva taulukko käyttää AAPS-versiotietojen API-tasoja. Kunkin rivin AAPS-versio on se arvo, joka on ilmoitettu näytetylle API-tasolle. Tämä ei ole täydellinen luettelo versioista, jotka voit asentaa.
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+Kun valitset puhelimellesi AAPS-versiota, käytä [julkaisutietojen Android-versio-ohjeita](#maintenance-android-version-aaps-version).
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>
-    <thead><tr><th scope="col">Android API level</th><th scope="col">AAPS version listed</th></tr></thead>
+    <thead><tr><th scope="col">Androidin API-taso</th><th scope="col">Ilmoitettu AAPS-versio</th></tr></thead>
     <tbody></tbody>
   </table>
 </div>
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
     const label = list => list.length === 1 ? list[0]
-      : list.length === 2 ? `${list[0]} and ${list[1]}`
-      : `${list[0]} to ${list[list.length - 1]}`;
+      : list.length === 2 ? `${list[0]} ja ${list[1]}`
+      : `${list[0]}–${list[list.length - 1]}`;
     showRows('aaps-eol-versions', groups.reverse().map(g => [label(g.versions), g.endDate]));
     showRows('aaps-eol-android', android.map(entry => [
       entry.minAndroid === entry.maxAndroid
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Could not load AAPS version data. Please try again later.';
+    status.textContent = 'AAPS-versiotietoja ei voitu ladata. Yritä myöhemmin uudelleen.';
   }
 });
 </script>
