@@ -342,7 +342,7 @@ Quando **PRED** está ligado, o AAPS desenha as previsões como **linhas pontilh
 
 Quando duas previsões dão os mesmos valores, os pontos se sobrepõem e você só vê uma das cores (por exemplo, UAM sobre IOB quando a glicose está estável).
 
-* **COB** line (orange): [carbs on board](CobCalculation.md) (orange is used throughout AAPS for COB and carbs)
+* Linha **COB** (laranja): [carboidratos ativos](CobCalculation.md) (o laranja é usado em todo o AAPS para COB e carboidratos)
     
     Esta linha de previsão mostra para onde sua glicose (não o próprio COB!) vai, com base nas configurações atuais do **Perfil**, supondo que os desvios causados pela absorção de carboidratos fiquem constantes. Esta linha só aparece se houver COB conhecido.
 
@@ -424,7 +424,7 @@ A maioria dos usuários acha adequada a seguinte configuração de gráficos adi
 
 * Gráfico 1 com IOB, BAS
 * Gráfico 2 com COB, mudança de sensibilidade
-* Graph 3 with Deviations and BGI.
+* Gráfico 3 com Desvios e BGI.
 
 #### Insulina absoluta (ABS)
 
@@ -528,7 +528,7 @@ Alguns [alvos temporários predefinidos](#TempTargets-hypo-temp-target) (Hipo, C
 
 **Tempo dos carboidratos**: quando você vai comer ou comeu os carboidratos.
 
-**Duration**: To be used for ["extended carbs"](ExtendedCarbs.md). Esta linha fica recolhida para que você não digite os gramas nela por engano: use **-** / **+** para mudá-la, ou toque na seta para abri-la e digitar um valor.
+**Duração**: usada para ["carboidratos estendidos"](ExtendedCarbs.md). Esta linha fica recolhida para que você não digite os gramas nela por engano: use **-** / **+** para mudá-la, ou toque na seta para abri-la e digitar um valor.
 
 Você pode usar os botões **+5 / +10 / +20** para aumentar rapidamente a quantidade de carboidratos.
 
@@ -548,7 +548,7 @@ A barra de navegação inferior dá acesso a:
     
     ![Painel Tratamentos](../images/v4/Screens/treatments_sheet.png)
 
-* **Cenários** — só aparece quando você tem pelo menos um [cenário](../DailyLifeWithAaps/Scenes.md) ou uma regra de **Automação** marcada como **Ação do usuário**. It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. O **lápis** no topo do painel abre **Gerenciar → Cenários**.
+* **Cenários** — só aparece quando você tem pelo menos um [cenário](../DailyLifeWithAaps/Scenes.md) ou uma regra de **Automação** marcada como **Ação do usuário**. Ele abre um painel a partir do qual você pode iniciá-los; os itens que não podem ser iniciados agora ficam esmaecidos, com o motivo. O **lápis** no topo do painel abre **Gerenciar → Cenários**.
 
 * **Gerenciar** — o centro de tudo o que você gerencia no **AAPS**: Perfil, Configurações de insulina, Alvo temporário, Assistente rápido, Cenários, Automação, Alimentos, Rotação do local, Bomba e Clientes autorizados. Abaixo deles ficam ações de dispositivos e de basal, como Inserção do sensor e Basal temporária. Alguns itens só aparecem quando se aplicam ao seu sistema — por exemplo, Purgar/Preencher e a troca de bateria dependem da sua bomba, e Basal temporária, Bólus estendido e os registros do CarePortal ficam ocultos no [Modo simples](#preferences-simple-mode):
     
@@ -620,7 +620,7 @@ O campo **Tempo dos carboidratos** serve para o pré-bólus: assim você informa
 
 ![Definir alarme para carboidratos futuros](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-O lembrete começa quando o bólus foi administrado. Enquanto ele está ativo, uma barra **Hora de comer** na tela principal faz a contagem regressiva, com **Parar** e **+5 min**. **+5 min** adia o fim da espera em cinco minutos, e a barra mostra o tempo total de espera. Quando chega a hora, o lembrete toca com seu próprio som, um suave timer de cozinha. Além de **Silenciar alarme** (a tela fica aberta) e **Silenciar e fechar**, a tela do alarme oferece **+5 min**, que inicia uma nova espera de cinco minutos. Depois que ele tocou, a barra mostra *O tempo acabou* com **+5 min** e **Dispensar**; **Silenciar e fechar** também remove a barra. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. A barra e o alarme também são mostrados no **AAPSClient** e no [relógio](#WearOsSmartwatch-wizard-carb-time). O lembrete não cria um timer no app de relógio do seu telefone. Se o Android não permitir que o **AAPS** defina alarmes, o assistente pede que você permita *Alarmes e lembretes* para o **AAPS** nas configurações do Android. O sino não é oferecido para um horário dos carboidratos no passado.
+O lembrete começa quando o bólus foi administrado. Enquanto ele está ativo, uma barra **Hora de comer** na tela principal faz a contagem regressiva, com **Parar** e **+5 min**. **+5 min** adia o fim da espera em cinco minutos, e a barra mostra o tempo total de espera. Quando chega a hora, o lembrete toca com seu próprio som, um suave timer de cozinha. Além de **Silenciar alarme** (a tela fica aberta) e **Silenciar e fechar**, a tela do alarme oferece **+5 min**, que inicia uma nova espera de cinco minutos. Depois que ele tocou, a barra mostra *O tempo acabou* com **+5 min** e **Dispensar**; **Silenciar e fechar** também remove a barra. Enquanto ele está ativo, uma notificação no telefone diz quando o lembrete vai tocar, por exemplo *Toca às 19:25*, e mostra o tempo restante no cabeçalho; o relógio não mostra esta notificação uma segunda vez. A barra e o alarme também são mostrados no **AAPSClient** e no [relógio](#WearOsSmartwatch-wizard-carb-time). O lembrete não cria um timer no app de relógio do seu telefone. Se o Android não permitir que o **AAPS** defina alarmes, o assistente pede que você permita *Alarmes e lembretes* para o **AAPS** nas configurações do Android. O sino não é oferecido para um horário dos carboidratos no passado.
 
 ![A barra Hora de comer na tela principal, com +5 min e Parar](../images/main/main_eat_reminder_bar.png)
 
