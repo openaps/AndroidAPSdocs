@@ -293,7 +293,7 @@ Första gången du aktiverar en profil på en nyinstallerad klient kan klienten 
 
 På en klient som **inte är parkopplad** finns skärmen Profil fortfarande, men den är **skrivskyddad**: klienten visar profilerna som den tar emot via Nightscout (den behöver dem för sina egna beräkningar), men det finns ingen knapp för att redigera eller aktivera — det finns ingen huvudenhet att skicka ändringen till.
 
-### Preferences
+### Inställningar
 
 En del **inställningar** är **dubbelriktade**: du kan ändra dem på **huvudenheten eller på en parkopplad klient**, och ändringen synkroniseras till den andra sidan. När du ändrar en sådan inställning på en klient skickas den till huvudenheten via den signerade kanalen, tillämpas där, och det gällande värdet skickas tillbaka — så det du ser på klienten är alltid det som huvudenheten har sparat. Om samma inställning ändras på två enheter nästan samtidigt **gäller den senaste ändringen**. För en inställning med ett skjutreglage skickas det nya värdet när du lyfter fingret.
 
