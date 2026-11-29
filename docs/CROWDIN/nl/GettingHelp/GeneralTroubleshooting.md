@@ -64,7 +64,7 @@ Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/Pods, 
 
 ### Batterij optimalisatie
 
-**AAPS** kan je helpen de juiste instellingen voor je telefoon te vinden: open het **menu** (☰) > **Over** en tik op **Sluit mijn app niet af?**. Dit opent de instructies voor het merk van je telefoon op [Don't kill my app](https://dontkillmyapp.com/). De [Setup Wizard](#setup-wizard-bluetooth-battery-optimisation) vraagt je ook om de batterij optimalisatie voor **AAPS** en Bluetooth uit te zetten.
+**AAPS** kan je helpen de juiste instellingen voor je telefoon te vinden: open het **menu** (☰) > **Over** en tik op **Sluit mijn app niet af?**. Dit opent de instructies voor het merk van je telefoon op [Don't kill my app](https://dontkillmyapp.com/). De [Installatiewizard](#setup-wizard-bluetooth-battery-optimisation) vraagt je ook om de batterij optimalisatie voor **AAPS** en Bluetooth uit te zetten.
 
 Android heeft een instelling om batterij te sparen. Deze staat standaard aan. Deze instelling pauzeert automatisch apps die het systeem niet nodig heeft. Zo gebruiken apps die niet altijd hoeven te draaien minder batterij.
 
