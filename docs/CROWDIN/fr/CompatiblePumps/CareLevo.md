@@ -121,7 +121,7 @@ Appuyez sur **Jeter le patch** sur l'écran de la pompe et confirmez. L'injectio
 
 Quand une alarme critique a arrêté le patch, l'alarme propose à la place **Désactiver le Patch**. Ce bouton retire le patch de la même façon.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Si le patch est injoignable, vous pouvez quand même le jeter. **AAPS** le supprime et arrête de compter son débit basal temporaire et son bolus étendu, mais le patch lui-même n'a pas reçu l'ordre de s'arrêter. **AAPS** vous avertit : *Le patch est injoignable. Il a été supprimé d'AAPS mais pas arrêté, et il peut encore délivrer de l'insuline. Retirez-le.* Retirez immédiatement le patch de votre corps.
 
 (carelevo-alarms-and-notifications)=
 
@@ -147,7 +147,7 @@ L'injection d'insuline continue, mais quelque chose demande votre attention :
 * **Insuline faible** : le réservoir a atteint la quantité réglée dans **Réglage de la notification d'insuline faible**. Préparez le changement du patch.
 * **Le patch va bientôt expirer** et **Durée de vie du patch expirée** : changez le patch.
 * **Batterie faible** : préparez le changement du patch.
-* **High/Low Temperature**: delivery is paused until the patch is back between 40 ℉ and 99 ℉ (4.4 ℃ and 37.2 ℃).
+* **Température haute/basse** : l'injection est mise en pause jusqu'à ce que le patch revienne entre 40 ℉ et 99 ℉ (4,4 ℃ et 37,2 ℃).
 * **Arrêt automatique** : touchez **OK**. Si elle est ignorée, l'alerte devient une alarme critique et l'injection s'arrête.
 * **Activation du patch incomplète** : touchez **OK** pour terminer l'activation.
 * **Démarrer l'insuline** : la pause que vous avez réglée est terminée. Touchez **Démarrer l'insuline** pour reprendre l'injection.
