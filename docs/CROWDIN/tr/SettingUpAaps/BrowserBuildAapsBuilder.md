@@ -351,7 +351,7 @@ Diğer tarayıcı ile oluşturma yöntemlerinin hazırlık dosyasından elde ett
 
 (aaps-builder-updates)=
 
-## Updating AAPS
+## AAPS'i güncelleme
 
 Deponuz kendi kendine hiçbir şey oluşturmaz: ne zaman, hangi sürümü ve hangi varyantı oluşturacağınıza siz karar verirsiniz. Yeni bir AAPS sürümü yayınlandığında:
 
