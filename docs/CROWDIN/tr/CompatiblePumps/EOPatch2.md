@@ -37,11 +37,11 @@ EOPatch2 ayarlarını iki yoldan biriyle açın:
 
 ![EOPatch2 ayarları](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Düşük Rezervuar Uyarıları
 
 Patch'te kalan insülin bu miktara veya altına düştüğünde bir uyarı görünür. Bunu 10 ile 50 Ü arasında, 5 Ü'lik adımlarla ayarlayabilirsiniz. Varsayılan değer 10 Ü'dir.
 
-### Patch Expiration Reminder
+### Patch Süre Sonu Hatırlatıcısı
 
 Mevcut Patch'in süresi dolmadan önce ne kadar zaman kaldığını size hatırlatır. Bunu 1 ile 24 saat arasında, 1 saatlik adımlarla ayarlayabilirsiniz. Varsayılan değer 4 saattir.
 
