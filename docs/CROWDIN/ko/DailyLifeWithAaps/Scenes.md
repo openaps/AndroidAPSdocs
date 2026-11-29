@@ -45,7 +45,7 @@
 
 ### 템플릿에서 시작
 
-장면을 **만들려면** 장면 화면에서 **+** 버튼을 탭하십시오. 첫 단계는 **템플릿에서 시작**입니다. 자주 있는 상황에 맞게 미리 만들어진 장면을 고르십시오 — *운동*, *아픈 날*, *아픈 날 — 구토*, *수면*, *운동 후 밤*, *식사 전*, *음주*, *운전*, *목욕*, *황체기*, *더운 날씨*, *의료 시술* — 또는 *빈 장면*에서 시작하십시오. 각 템플릿은 **권장 동작을 미리 채웁니다**. 다음 단계에서 모든 것을 조정할 수 있습니다. For example, the *Sleep* template lasts 8 hours and sets a temporary target: it selects your *Custom* temp target preset if you have one, otherwise you choose a preset in the *Temporary target* step.
+장면을 **만들려면** 장면 화면에서 **+** 버튼을 탭하십시오. 첫 단계는 **템플릿에서 시작**입니다. 자주 있는 상황에 맞게 미리 만들어진 장면을 고르십시오 — *운동*, *아픈 날*, *아픈 날 — 구토*, *수면*, *운동 후 밤*, *식사 전*, *음주*, *운전*, *목욕*, *황체기*, *더운 날씨*, *의료 시술* — 또는 *빈 장면*에서 시작하십시오. 각 템플릿은 **권장 동작을 미리 채웁니다**. 다음 단계에서 모든 것을 조정할 수 있습니다. 예를 들어 *수면* 템플릿은 8시간 동안 지속되며 임시 목표를 설정합니다: *사용자 정의* 임시 목표 프리셋이 있으면 그것을 선택하고, 없으면 *임시 목표* 단계에서 프리셋을 고릅니다.
 
 ![“템플릿에서 시작” — 시작점 선택](../images/v4/Scenes/templates_picker.png)
 
@@ -124,7 +124,7 @@
 
 ![장면 종료 대화 상자](../images/v4/Scenes/scene_end_dialog.png)
 
-장면을 끝내면 장면이 만든 변경 사항이 **되돌려집니다**(예: 장면이 시작한 프로파일 전환과 임시 목표). The **End Scene** dialog lists what will be undone, for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Careportal entries made by the scene stay: the dialog then says *CarePortal entries will not be reverted*. The confirmation asks *End scene "..." and revert changes?* and lists what will be undone, one line per change: for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Care-portal notes stay: the list then ends with *CarePortal entries will not be reverted*. You get the same confirmation whether you end the scene from the banner on the main screen or from the Scenes screen.
+장면을 끝내면 장면이 만든 변경 사항이 **되돌려집니다**(예: 장면이 시작한 프로파일 전환과 임시 목표). **장면 종료** 대화 상자에는 되돌릴 항목이 표시됩니다. 예: *임시 목표 취소*, *프로파일 변경 되돌리기*, *SMB 다시 활성화* 또는 *실행 모드 변경 취소*. 장면에서 만든 케어포털 항목은 그대로 남습니다: 이 경우 대화 상자에 *케어포털 항목은 되돌리지 않습니다*가 표시됩니다. 확인 창은 *장면 "..."을(를) 종료하고 변경 사항을 되돌리시겠습니까?*라고 묻고, 되돌릴 내용을 변경 하나당 한 줄씩 보여 줍니다: 예를 들어 *임시 목표 취소*, *프로파일 변경 되돌리기*, *SMB 다시 활성화* 또는 *실행 모드 변경 취소*. 케어포털 메모는 그대로 남습니다: 그래서 목록 끝에 *케어포털 항목은 되돌리지 않습니다*가 표시됩니다. 메인 화면의 배너에서 장면을 종료하든 장면 화면에서 종료하든 같은 확인 창이 표시됩니다.
 
 장면이 활성인 동안, 장면이 설정한 프로파일과 목표에는 메인 화면에서 작은 장면 아이콘이 붙습니다. 하단 내비게이션의 **장면** 시트는 다른 장면을 시작할 수 있도록 계속 사용할 수 있습니다:
 
