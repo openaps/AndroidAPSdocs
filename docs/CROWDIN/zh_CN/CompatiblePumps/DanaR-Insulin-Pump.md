@@ -4,8 +4,8 @@
 
 ## AAPS支持的胰岛素泵功能
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* Timezone and DST changes need no special action, as the pump does not use its own history.
+* 通过手机自带的蓝牙与 **AAPS** 通讯，不需要额外的通讯设备。
+* 时区和夏令时变化不需要特别操作，因为泵不使用它自己的历史记录。
 
 ## 设置
 
@@ -15,23 +15,23 @@
 ![DanaR 泵](../images/danar1.png)
 
 * 转到主菜单 > 设置 > 发现
-* In phone settings go to Bluetooth, scan for nearby devices, select your DanaR serial number and input your password (Pairing password is 0000). 若扫描未发现DanaR设备，请重启手机并取出DanaR电池后重新执行上述步骤。
+* 在手机设置中进入蓝牙，扫描附近的设备，选择您的 DanaR 序列号并输入密码（配对密码是 0000）。若扫描未发现DanaR设备，请重启手机并取出DanaR电池后重新执行上述步骤。
 
-* In **AAPS**, open the **menu** (☰) in the top-left corner, go to **Configuration** > **Pump** and select the type of DanaR you have (**DanaR**, **DanaR Korean** or **DanaRv2**).
+* 在 **AAPS** 中，打开左上角的**菜单**（☰），进入**配置** > **胰岛素泵**，然后选择您的 DanaR 类型（**DanaR**、**DanaR 韩版**或**DanaRv2**）。
   
-  ![Configuration > Pump with the DanaR plugins](../images/v4/Configuration/configuration_pump_list_1.png)
+  ![配置 > 胰岛素泵，显示 DanaR 插件](../images/v4/Configuration/configuration_pump_list_1.png)
 
-* Open the pump screen: tap **Open plugin** on the DanaR card (or go to **Manage** > **Pump**).
+* 打开泵界面：点击 DanaR 卡片上的**打开插件**（或进入**管理** > **胰岛素泵**）。
 
-* Tap **Pairing**. On the pairing screen: 
-  * Enter your pump password under **Pump password** (default password is 1234).
-  * Under **Select paired device**, tap your DanaR serial number. If the list is empty, tap **Open Bluetooth settings** and pair the pump with your phone first (see the step above). When you come back to **AAPS**, the pump appears in the list. If it does not, tap the refresh icon.
-  * Tap **Pairing**. **AAPS** connects to the pump and checks the password.
-* To change the driver settings, tap **Settings** on the DanaR card in **Configuration** > **Pump**: 
-  * **Bolus speed** (DanaR and DanaRv2): change the default bolus speed (12 s/U, 30 s/U or 60 s/U).
-  * **Use extended boluses for >200%** (DanaR and DanaR Korean): enable this if you want **AAPS** to allow a basal rate above 200%. Note this means you cannot loop with high TBRs while using extended boluses for food.
+* 点击**配对**。在配对界面上： 
+  * 在**泵密码**下输入您的泵密码（默认密码是 1234）。
+  * 在**选择配对的设备**下，点击您的 DanaR 序列号。如果列表是空的，请点击**打开蓝牙设置**，先把泵与手机配对（请参见上一步）。当您回到 **AAPS** 时，泵会出现在列表中。如果没有出现，请点击刷新图标。
+  * 点击**配对**。 **AAPS** 会连接泵并检查密码。
+* 要更改驱动程序设置，请在**配置** > **胰岛素泵**中点击 DanaR 卡片上的**设置**： 
+  * **大剂量输注速度**（DanaR 和 DanaRv2）：更改默认的大剂量输注速度（12 s/U、30 s/U 或 60 s/U）。
+  * **对于 >200% 使用扩展大剂量**（DanaR 和 DanaR Korean）：如果您希望 **AAPS** 允许高于 200% 的基础率，请启用此项。请注意，这意味着在使用扩展大剂量吃饭时，您不能用高临时基础率（TBR）进行闭环。
 * 将泵体基础率步进值设为0.01单位/小时。
-* Set bolus step on pump to 0.1 U. **AAPS** reads the bolus step from the pump and uses it for every bolus.
+* 将泵上的大剂量步长设置为 0.1 U。 **AAPS** 从泵读取大剂量步长，并在每次输注大剂量时使用它。
 * 在泵上启用扩展大剂量
 
 ## Dana R泵跨时区操作指南
@@ -40,10 +40,10 @@
 
 ## 获取帮助途径
 
-Development of the DanaR driver is done by the community on a **volunteer** basis. Before requesting help, please:
+DanaR 驱动程序由社区**志愿**开发。在寻求帮助之前，请：
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **阅读**本文档的相关章节，确认该功能应该如何工作。
+2. 在 [Discord](https://discord.gg/4fQUWHZ4Mw) 的 *#AAPS* 频道或其他[社区频道](../GettingHelp/WhereCanIGetHelp.md)中**提问**。
+3. **报告问题**：先搜索[现有问题](https://github.com/nightscout/AndroidAPS/issues)；如果您的问题不在其中，请创建一个[新问题](https://github.com/nightscout/AndroidAPS/issues)，并附上您的[日志文件](../GettingHelp/AccessingLogFiles.md)。
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+寻求帮助时，请提供您的手机品牌和型号、Android 版本、**AAPS** 版本，以及用简单英文写的问题描述（有什么变化，上次正常工作是什么时候）。
