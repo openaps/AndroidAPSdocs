@@ -6,11 +6,11 @@ Come aggiungere domande alle FAQ: segui queste [istruzioni](../SupportingAaps/Ho
 
 ### Posso semplicemente scaricare il file di installazione di AAPS?
 
-No. Non esiste un file apk di AAPS da scaricare. You have to [build](../SettingUpAaps/BuildingAaps.md) it yourself. E per questo c'è un motivo:
+No. Non esiste un file apk di AAPS da scaricare. Devi [crearla](../SettingUpAaps/BuildingAaps.md) da solo. E per questo c'è un motivo:
 
-AAPS is used to control your pump and give insulin. Under current regulations in Europe, all systems classed as IIa or IIb are medical devices that require regulatory approval (a CE mark) which needs various studies and sign offs. Distribuire un dispositivo non regolamentato è illegale. Esistono norme analoghe in altre parti del mondo.
+AAPS serve a controllare il tuo micro ed erogare insulina. Secondo le norme attuali in Europa, tutti i sistemi di classe IIa o IIb sono dispositivi medici e richiedono un'approvazione normativa (marcatura CE), che prevede vari studi e autorizzazioni. Distribuire un dispositivo non regolamentato è illegale. Esistono norme analoghe in altre parti del mondo.
 
-This regulation is not restricted just to sales (in the meaning of getting money for something) but applies to any distribution (even giving away for free). Costruire un dispositivo medico per te stesso è l'unico modo per usare l'app nel rispetto di queste norme.
+Questa norma non riguarda solo la vendita (cioè ottenere denaro in cambio di qualcosa), ma qualsiasi distribuzione, anche gratuita. Costruire un dispositivo medico per te stesso è l'unico modo per usare l'app nel rispetto di queste norme.
 
 Ecco perché i file apk non sono disponibili.
 
@@ -18,43 +18,43 @@ Ecco perché i file apk non sono disponibili.
 
 ### Come iniziare?
 
-Start with [Preparing to start with AAPS](../Getting-Started/PreparingForAaps.md): it walks you through everything below in more detail.
+Inizia da [Prepararsi a iniziare con AAPS](../Getting-Started/PreparingForAaps.md): ti guida in tutto quello che segue, con più dettagli.
 
-First of all, you have to **get loopable hardware components**:
+Prima di tutto devi **procurarti i componenti hardware compatibili con il loop**:
 
-* A [supported insulin pump](../Getting-Started/CompatiblePumps.md), 
-* an [Android smartphone](../Getting-Started/Phones.md) (Apple iOS is not supported by AAPS - you can check [iOS Loop](https://loopkit.github.io/loopdocs/)) and
-* a [continuous glucose monitoring system](../Getting-Started/CompatiblesCgms.md). 
+* un [micro compatibile](../Getting-Started/CompatiblePumps.md), 
+* uno [smartphone Android](../Getting-Started/Phones.md) (Apple iOS non è supportato da AAPS: per iOS puoi guardare [iOS Loop](https://loopkit.github.io/loopdocs/)) e
+* un [sistema di monitoraggio continuo del glucosio](../Getting-Started/CompatiblesCgms.md). 
 
-Secondly, you have to **setup your software components**: [AAPS](../SettingUpAaps/BuildingAaps.md), [CGM/FGM source](../Getting-Started/CompatiblesCgms.md) and a [reporting server](../SettingUpAaps/SettingUpTheReportingServer.md).
+In secondo luogo devi **configurare i componenti software**: [AAPS](../SettingUpAaps/BuildingAaps.md), la [sorgente CGM/FGM](../Getting-Started/CompatiblesCgms.md) e un [server di report](../SettingUpAaps/SettingUpTheReportingServer.md).
 
-Thirdly, you have to learn and **understand the OpenAPS reference design to check your treatment factors**. The founding principle of closed looping is that your [basal rate and carb ratio](../SettingUpAaps/YourAapsProfile.md) are accurate. All recommendations assume that your basal needs are met and any peaks or troughs you're seeing are a result of other factors which therefore require some one-off adjustments (exercise, stress etc.). The adjustments the closed loop can make for safety have been limited (see maximum allowed temporary basal rate in [OpenAPS Reference Design](https://openaps.org/reference-design/)), which means that you don't want to waste the allowed dosing on correcting a wrong underlying basal. If for example you are frequently low temping on the approach of a meal then it is likely your basal needs adjusting. You can use [Autotune](#autotune-how-autotune-calculates-adjustments) to consider a large pool of data to suggest whether and how basals and/or ISF need to be adjusted, and also whether carb ratio needs to be changed. Or you can test and set your basal the [old-fashioned way](https://integrateddiabetes.com/basal-testing/).
+In terzo luogo devi imparare e **capire l'OpenAPS reference design per verificare i tuoi fattori di trattamento**. Il principio fondamentale del loop chiuso è che la tua [velocità basale e il rapporto insulina/carboidrati](../SettingUpAaps/YourAapsProfile.md) siano accurati. Tutti i consigli partono dal presupposto che il tuo fabbisogno basale sia corretto e che eventuali picchi o cali dipendano da altri fattori, che richiedono quindi aggiustamenti una tantum (esercizio fisico, stress ecc.). Gli aggiustamenti che il loop chiuso può fare per sicurezza sono limitati (vedi la velocità basale temporanea massima consentita in [OpenAPS Reference Design](https://openaps.org/reference-design/)). Quindi non conviene sprecare l'erogazione consentita per correggere una basale sbagliata. Se, per esempio, hai spesso basali temporanee basse prima di un pasto, è probabile che la tua basale vada corretta. Puoi usare [Autotune](#autotune-how-autotune-calculates-adjustments) per analizzare una grande quantità di dati e avere suggerimenti su se e come cambiare basali e/o ISF, e anche se cambiare il rapporto insulina/carboidrati. Oppure puoi testare e impostare la basale nel [modo tradizionale](https://integrateddiabetes.com/basal-testing/).
 
-### What practicalities of looping do I have?
+### Quali aspetti pratici ha il loop?
 
 #### Protezione con password
 
-If you don't want your settings to be easily changed, you can protect them with a password, a PIN or your phone's biometric authentication (fingerprint, face). Apri **Impostazioni** > **Protezione** > **Protezione impostazioni** e scegli il tipo di protezione. You can also protect the whole app or only boluses in the same place. Vedi [Protezione impostazioni](#Preferences-settings-protection) per i dettagli.
+Se non vuoi che le tue impostazioni siano modificate facilmente, puoi proteggerle con una password, un PIN o l'autenticazione biometrica del telefono (impronta digitale, volto). Apri **Impostazioni** > **Protezione** > **Protezione impostazioni** e scegli il tipo di protezione. Nello stesso punto puoi proteggere anche l'intera app o solo i boli. Vedi [Protezione impostazioni](#Preferences-settings-protection) per i dettagli.
 
 #### Smartwatch Android Wear
 
-If you use the AAPS watch app to bolus or change settings, every request has to be confirmed on the watch: after you send it, the watch shows a summary with a **CONFIRM** button. See [Remote control from a Wear OS watch](../RemoteFeatures/RemoteControlWearOS.md).
+Se usi l'app AAPS sull'orologio per fare un bolo o cambiare impostazioni, ogni richiesta deve essere confermata sull'orologio: dopo l'invio, l'orologio mostra un riepilogo con un pulsante **CONFERMA**. Vedi [Controllo remoto con Wear OS](../RemoteFeatures/RemoteControlWearOS.md).
 
 (FAQ-disconnect-pump)=
 
-#### Disconnect pump
+#### Disconnetti micro
 
-If you take your pump off for showering, bathing, swimming, sports or other activities you must let AAPS know that no insulin is delivered to keep IOB correct.
+Se togli il micro per la doccia, il bagno, il nuoto, lo sport o altre attività, devi far sapere ad AAPS che non viene erogata insulina, per mantenere corretto l'IOB.
 
-The pump can be disconnected using the [loop icon](#AapsScreens-loop-status) on the AAPS main screen: press it and select **Disconnect pump** with the duration you need. Se l'attività dura più del previsto, premi di nuovo l'icona e scegli una nuova durata: non serve riconnettere prima. See [Disconnecting the pump for showering or activity](#pumps-cannulas-disconnecting) for how to avoid a lack of insulin during long disconnections.
+Puoi disconnettere il micro con l'[icona del loop](#AapsScreens-loop-status) nella schermata principale di AAPS: premila e seleziona **Disconnetti micro** con la durata che ti serve. Se l'attività dura più del previsto, premi di nuovo l'icona e scegli una nuova durata: non serve riconnettere prima. Vedi [Disconnettere il micro per la doccia o per un'attività](#pumps-cannulas-disconnecting) per evitare una mancanza di insulina durante le disconnessioni lunghe.
 
-#### Recommendations not only based on one single CGM reading
+#### Consigli non basati su una sola lettura del CGM
 
-For safety, recommendations made are based on not one CGM reading but the average delta. Therefore, if you miss some readings it may take a while after getting data back before AAPS kicks in looping again.
+Per sicurezza, i consigli si basano non su una sola lettura del CGM, ma sul delta medio. Quindi, se perdi alcune letture, può passare un po' di tempo dopo il ritorno dei dati prima che AAPS riprenda a fare il loop.
 
-#### Further readings
+#### Per approfondire
 
-Ci sono diversi blog con buoni consigli per capire gli aspetti pratici del loop. Some of them are no longer online: the links below marked "archived copy" open a saved copy on the Internet Archive.
+Ci sono diversi blog con buoni consigli per capire gli aspetti pratici del loop. Alcuni non sono più online: i link qui sotto contrassegnati con "copia archiviata" aprono una copia salvata su Internet Archive.
 
     * [Fine-tuning Settings](https://web.archive.org/web/20171029031305/http://seemycgm.com/2017/10/29/fine-tuning-settings/) See my CGM (copia archiviata)
     * [Why DIA matters](https://web.archive.org/web/20231130035027/http://seemycgm.com/2017/08/09/why-dia-matters/) See my CGM (copia archiviata)
@@ -64,41 +64,41 @@ Ci sono diversi blog con buoni consigli per capire gli aspetti pratici del loop.
 
 (what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
 
-### What emergency equipment is recommended to take with me?
+### Quale equipaggiamento di emergenza è consigliato portare con me?
 
-You have to have the same emergency equipment with you like every other T1D with insulin pump therapy. When looping with AAPS it is strongly recommended to have the following additional equipment with or near to you:
+Devi avere con te lo stesso equipaggiamento di emergenza di ogni altra persona con diabete di tipo 1 in terapia con micro. Quando usi il loop con AAPS, è fortemente consigliato avere con te o vicino a te questo equipaggiamento aggiuntivo:
 
-* Battery pack and cables to charge your smartphone, watch and (if needed) BT reader or Link device
+* Power bank e cavi per caricare telefono, orologio e (se serve) lettore BT o dispositivo Link
 * Batterie del micro
-* Access to your backups, both on the phone and in the cloud (e.g. Google Drive, Dropbox), so that you can set up AAPS again on another phone (see [Creating and restoring back-ups](../Maintenance/ExportImportSettings.md)): 
-  * the current [apk](../SettingUpAaps/BuildingAaps.md) of AAPS and of any other apps you use (e.g. xDrip, Juggluco, BYODA).
-  * your keystore file (from building the apk) and its password,
-  * your latest settings export files from AAPS and your other apps,
-  * la password master di **AAPS**: senza di essa non puoi importare il file delle impostazioni. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+* Accesso ai tuoi backup, sia sul telefono sia nel cloud (ad esempio Google Drive, Dropbox), per poter configurare di nuovo AAPS su un altro telefono (vedi [Creare e ripristinare i backup](../Maintenance/ExportImportSettings.md)): 
+  * l'[apk](../SettingUpAaps/BuildingAaps.md) attuale di AAPS e di tutte le altre app che usi (ad esempio xDrip, Juggluco, BYODA).
+  * il tuo file keystore (creato con l'apk) e la sua password,
+  * gli ultimi file di esportazione delle impostazioni di AAPS e delle tue altre app,
+  * la password master di **AAPS**: senza di essa non puoi importare il file delle impostazioni. Se l'hai dimenticata, vedi [Come reimpostare la password master?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
 #### Come organizzare i miei backup?
 
-Export settings very regularly: after each pod or reservoir change, after modifying your profile, when you have validated an objective, if you change your pump… Even if nothing changes, export once a month. Keep several old export files.
+Esporta le impostazioni molto spesso: dopo ogni cambio di pod o serbatoio, dopo ogni modifica del profilo, quando convalidi un obiettivo, se cambi micro… Anche se non cambia nulla, esporta una volta al mese. Conserva diversi vecchi file di esportazione.
 
-**AAPS** can do this for you: it can export your settings automatically (for example with an [Automation](#ExportImportSettings-Automating-Settings-Export) after each pod change) and save the export directly to a cloud folder (Google Drive). Vedi [Creare e ripristinare i backup](../Maintenance/ExportImportSettings.md).
+**AAPS** può farlo per te: può esportare le impostazioni in automatico (ad esempio con un'[Automazione](#ExportImportSettings-Automating-Settings-Export) dopo ogni cambio di pod) e salvare l'esportazione direttamente in una cartella cloud (Google Drive). Vedi [Creare e ripristinare i backup](../Maintenance/ExportImportSettings.md).
 
-### How can I safely and securely attach the CGM/FGM?
+### Come posso fissare il CGM/FGM in modo sicuro e stabile?
 
-You can tape it. There are several pre-perforated 'overpatches' for common CGM systems available (search Google, eBay or Amazon). Some loopers use the cheaper standard kinesiology tape or rocktape.
+Puoi fissarlo con un cerotto. Per i sistemi CGM più comuni esistono diversi "overpatch" già forati (cerca su Google, eBay o Amazon). Alcuni loopers usano il più economico nastro kinesiologico standard o il rocktape.
 
-You can fix it. You can also purchase upper arm bracelets that fix the CGM/FGM with a band (search Google, eBay or Amazon).
+Puoi fissarlo con una fascia. Puoi anche acquistare bracciali da braccio che fissano il CGM/FGM con una fascia (cerca su Google, eBay o Amazon).
 
 ## Algoritmo APS
 
-### Why does OpenAPS AMA show "dia: 3" even though I have a different DIA in my profile?
+### Perché OpenAPS AMA mostra "dia: 3" anche se nel mio profilo ho un DIA diverso?
 
 Con **OpenAPS AMA** selezionato in **Configurazione** > **APS**, **Apri plugin** mostra i dati inviati all'algoritmo. Nella sezione **Profilo**, `dia` è sempre 3.0 o meno:
 
 ![Schermata del plugin OpenAPS AMA con dia 3.0 nei dati del profilo](../images/screens/openaps_ama_plugin.png)
 
-In AMA, DIA actually doesn't mean the 'duration of insulin acting'. It is a parameter, which used to be connected to the DIA. Now, it means, 'in which time should the correction be finished'. It has nothing to do with the calculation of the IOB. In OpenAPS SMB, there is no need for this parameter any longer.
+In AMA, DIA non significa davvero "durata dell'azione dell'insulina". È un parametro che in passato era legato al DIA. Ora significa "entro quanto tempo deve finire la correzione". Non ha nulla a che fare con il calcolo dell'IOB. In OpenAPS SMB questo parametro non serve più.
 
 ## Altre impostazioni
 
@@ -106,12 +106,12 @@ In AMA, DIA actually doesn't mean the 'duration of insulin acting'. It is a para
 
 (FAQ-nsclient-blocked)=
 
-#### AAPSClient (or AAPS) does not upload data: "Blocked by…". Cosa posso fare?
+#### AAPSClient (o AAPS) non carica i dati: "Bloccato da…". Cosa posso fare?
 
 Lo stato di NSClient mostra perché non vengono inviati dati:
 
-* **Blocked by connectivity options**: the connection settings do not allow the current connection. For example, you are on cellular data but only Wi-Fi is allowed, or you are not on one of the allowed Wi-Fi networks (SSIDs).
-* **Blocked by charging options**: the connection settings only allow syncing while the phone is charging (or only on battery), and this is not the case right now.
+* **Bloccato dalle opzioni di connettività**: le impostazioni di connessione non permettono la connessione attuale. Per esempio, sei con i dati mobili ma è consentito solo il Wi-Fi, oppure non sei in una delle reti Wi-Fi consentite (SSID).
+* **Bloccato dalle opzioni di ricarica**: le impostazioni di connessione permettono di sincronizzare solo durante la ricarica del telefono (o solo a batteria), e in questo momento non è così.
 * **Connettività assente**: il telefono non ha una connessione a internet.
 
 Controlla le [impostazioni di connessione di NSClient](#Preferences-nsclient): **Usa dati mobili**, **Usa roaming**, **Usa WiFi**, **WiFi SSID**, **Sincronizza quando si è a batteria** e **Sincronizza durante la ricarica**.
@@ -120,48 +120,48 @@ Controlla le [impostazioni di connessione di NSClient](#Preferences-nsclient): *
 
 (FAQ-advanced-filtering)=
 
-#### Why does AAPS say 'SMB always and after carbs disabled because active BG source doesn't support advanced filtering'?
+#### Perché AAPS dice "SMB sempre e dopo i CHO disattivati perché la sorgente glicemia attiva non supporta il filtraggio avanzato"?
 
-**Enable SMB always** and **Enable SMB after carbs** can only be used with a [trusted BG data source](#GettingStarted-TrustedBGSource): a sensor and CGM app that can tell **AAPS** which sensor the readings come from. Con qualsiasi altra sorgente glicemia, **AAPS** disattiva queste due opzioni e mostra questo messaggio. Check the list of trusted sources and, if your sensor is listed, make sure you use one of the CGM apps shown for it. Vedi anche [Smoothing dei dati glicemici](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+**Abilita SMB sempre** e **Abilita SMB dopo i CHO** si possono usare solo con una [sorgente di dati glicemia affidabile](#GettingStarted-TrustedBGSource): un sensore e un'app CGM in grado di dire ad **AAPS** da quale sensore arrivano le letture. Con qualsiasi altra sorgente glicemia, **AAPS** disattiva queste due opzioni e mostra questo messaggio. Controlla l'elenco delle sorgenti affidabili e, se il tuo sensore è in elenco, assicurati di usare una delle app CGM indicate per quel sensore. Vedi anche [Smoothing dei dati glicemici](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ### Micro
 
 #### Batterie
 
-Looping can reduce the pump battery faster than normal use because the system interacts through Bluetooth far more than a manual user does. È meglio cambiare la batteria al 25%, perché dopo la comunicazione diventa difficile. You can set warning alarms for pump battery by using the PUMP_WARN_BATT_P variable in your Nightscout site. Alcuni trucchi per far durare di più la batteria:
+Il loop può scaricare la batteria del micro più in fretta del normale, perché il sistema comunica via Bluetooth molto più di quanto faccia una persona che gestisce tutto a mano. È meglio cambiare la batteria al 25%, perché dopo la comunicazione diventa difficile. Puoi impostare avvisi per la batteria del micro usando la variabile PUMP_WARN_BATT_P nel tuo sito Nightscout. Alcuni trucchi per far durare di più la batteria:
 
-* reduce the length of time the LCD stays on (within pump settings menu)
+* riduci il tempo in cui l'LCD resta acceso (nel menu delle impostazioni del micro)
 * riduci il tempo in cui la retroilluminazione resta accesa (nel menu delle impostazioni del micro)
 * imposta le notifiche su un segnale acustico invece della vibrazione (nel menu delle impostazioni del micro)
-* only press the buttons on the pump to reload, use AAPS to view all history, battery level and reservoir volume.
-* Su alcuni telefoni l'app AAPS può essere chiusa spesso per risparmiare energia o liberare RAM. When AAPS is reinitialized at each startup it establishes a Bluetooth connection to the pump, and re-reads the current basal rate and bolus history. Questo consuma batteria. To see if this is happening, enable **Log app start event** in the NSClient **Advanced settings**: Nightscout will receive an event at every restart of AAPS, which makes it easy to track the issue. To reduce this happening, turn off battery optimization for AAPS so that the phone stops closing it down: see [battery savings](#FAQ-battery-savings) below.
-* clean battery terminals with alcohol wipe to ensure no manufacturing wax/grease remains.
-* for [Dana R/RS pumps](../CompatiblePumps/DanaRS-Insulin-Pump.md) the startup procedure draws a high current across the battery to purposefully break the passivation film (prevents loss of energy while in storage) but it doesn't always work to break it 100%. Either remove and reinsert battery 2-3 times until it does show 100% on screen, or use battery key to briefly short circuit battery before insertion by applying to both terminals for a split second.
-* see also more tips for [particular types of battery](#Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)
+* usa i tasti del micro solo per il caricamento; usa AAPS per vedere tutta la cronologia, il livello della batteria e il volume del serbatoio.
+* Su alcuni telefoni l'app AAPS può essere chiusa spesso per risparmiare energia o liberare RAM. Quando AAPS viene riavviata a ogni avvio, stabilisce una connessione Bluetooth con il micro e rilegge la velocità basale attuale e la cronologia dei boli. Questo consuma batteria. Per verificarlo, abilita **Registra l'avvio dell'app** nelle **Impostazioni avanzate** di NSClient: Nightscout riceverà un evento a ogni riavvio di AAPS, così è facile tenere traccia del problema. Per ridurre il problema, disattiva l'ottimizzazione della batteria per AAPS, così il telefono smette di chiuderla: vedi [risparmio energetico](#FAQ-battery-savings) più sotto.
+* pulisci i contatti della batteria con una salvietta imbevuta di alcool, per essere sicuro che non restino residui di cera o grasso di fabbricazione.
+* per i [micro Dana R/RS](../CompatiblePumps/DanaRS-Insulin-Pump.md) la procedura di avvio fa passare una corrente elevata nella batteria per rompere di proposito la pellicola di passivazione (che evita la perdita di energia durante lo stoccaggio), ma non sempre riesce a romperla al 100%. Togli e reinserisci la batteria 2-3 volte finché sullo schermo non compare 100%, oppure usa una chiave per batterie per cortocircuitarla per un attimo prima di inserirla, toccando per una frazione di secondo entrambi i contatti.
+* vedi anche altri consigli sui [tipi particolari di batteria](#Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)
 
-#### Changing reservoirs and cannulas
+#### Cambio del serbatoio e della cannula
 
-Il serbatoio va cambiato direttamente sul micro, poi il cambio viene registrato in **AAPS**. Follow the step-by-step [guide for changing the pump reservoir and cannula](#pumps-cannulas-changing-reservoir-and-cannula).
+Il serbatoio va cambiato direttamente sul micro, poi il cambio viene registrato in **AAPS**. Segui la [guida passo passo per cambiare serbatoio e cannula del micro](#pumps-cannulas-changing-reservoir-and-cannula).
 
 ### Sfondo
 
-You can find the AAPS wallpaper for your phone on the [phones page](#Phones-phone-wallpaper).
+Trovi lo sfondo di AAPS per il tuo telefono nella [pagina dei telefoni](#Phones-phone-wallpaper).
 
 ### Uso quotidiano
 
-Many of the situations below can be prepared once as a [scene](#scenes): a preset that switches profile, temp target and other settings with one tap. **AAPS** offers ready-made templates, for example *Exercise*, *Sleep*, *Alcohol* or *Bathing*.
+Molte delle situazioni qui sotto si possono preparare una volta sola come [scena](#scenes): un preset che cambia profilo, Target Temporaneo e altre impostazioni con un solo tocco. **AAPS** offre modelli già pronti, per esempio *Esercizio fisico*, *Sonno*, *Alcool* o *Fare il bagno*.
 
 #### Igiene
 
 (what-to-do-when-taking-a-shower-or-bath)=
 
-##### What to do when taking a shower or bath?
+##### Cosa fare quando faccio la doccia o il bagno?
 
-Puoi togliere il micro mentre fai la doccia o il bagno. For this short period of time you may not need it, but you should tell AAPS that you've disconnected so that the IOB calculations are correct. See [description above](#FAQ-disconnect-pump). Il modello di [scena](#scenes) *Fare il bagno* lo fa per te.
+Puoi togliere il micro mentre fai la doccia o il bagno. Per questo breve periodo potresti non averne bisogno, ma devi dire ad AAPS che l'hai scollegato, così il calcolo dell'IOB resta corretto. Vedi la [descrizione sopra](#FAQ-disconnect-pump). Il modello di [scena](#scenes) *Fare il bagno* lo fa per te.
 
 #### Lavoro
 
-A seconda del tuo lavoro, puoi scegliere di usare fattori di trattamento diversi nei giorni lavorativi. As a looper you should consider a [profile switch](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) for your typical working day. For example, you may switch to a profile higher than 100% if you have a less demanding job (e.g. sitting at a desk), or less than 100% if you are active and on your feet all day. You could also consider a high or low temporary target or a [time shift of your profile](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) when working much earlier or later than regular, or if you work different shifts. You can also create a second profile (e.g. 'home' and 'workday') and do a daily profile switch to the profile you actually need, or save your workday settings as a [scene](#scenes).
+A seconda del tuo lavoro, puoi scegliere di usare fattori di trattamento diversi nei giorni lavorativi. Come looper dovresti valutare un [cambio profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) per la tua tipica giornata di lavoro. Per esempio, puoi passare a un profilo superiore al 100% se hai un lavoro meno impegnativo (ad esempio seduto a una scrivania), oppure inferiore al 100% se sei attivo e in piedi tutto il giorno. Puoi anche valutare un Target Temporaneo alto o basso, oppure uno [spostamento temporale del profilo](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile), quando lavori molto prima o molto dopo del solito o se fai turni diversi. Puoi anche creare un secondo profilo (ad esempio "casa" e "lavoro") e fare ogni giorno un cambio profilo verso quello che ti serve davvero, oppure salvare le impostazioni dei giorni lavorativi come [scena](#scenes).
 
 ### Tempo libero
 
@@ -171,138 +171,138 @@ A seconda del tuo lavoro, puoi scegliere di usare fattori di trattamento diversi
 
 Devi rivedere le tue vecchie abitudini sportive di prima del loop. Se mangi semplicemente uno o più carboidrati per lo sport come prima, il sistema a loop chiuso li riconosce e li corregge di conseguenza.
 
-So, you would have more carbohydrates on board, but at the same time the loop would counteract and release insulin.
+Quindi avresti più CHO attivi, ma allo stesso tempo il loop reagirebbe ed erogherebbe insulina.
 
-When looping you should try these steps:
+Quando usi il loop, prova questi passi:
 
 * Fai un [cambio profilo](#ProfileSwitch-change-percentage) sotto il 100%: tocca il nome del profilo nella schermata principale, tocca il pulsante rotondo **▶**, poi imposta **Percentuale** e **Durata**.
-* Set an [activity temp target](#TempTargets-activity-temp-target) above your standard target. With a percentage below 100 % and a duration, the same **Activate** screen offers a **Temporary target / Activity** switch that starts both at once.
-* If you are using SMB make sure ["Enable SMB with high temp targets"](#Open-APS-features-enable-smb-with-high-temp-targets) and ["Enable SMB always"](#Open-APS-features-enable-smb-always) are disabled.
+* Imposta un [Target Temporaneo per l'attività](#TempTargets-activity-temp-target) sopra il tuo target standard. Con una percentuale inferiore al 100% e una durata, la stessa schermata **Attiva** offre un interruttore **Target temporaneo / Attività** che avvia entrambi insieme.
+* Se usi SMB, controlla che ["Abilita SMB con target temporanei alti"](#Open-APS-features-enable-smb-with-high-temp-targets) e ["Abilita SMB sempre"](#Open-APS-features-enable-smb-always) siano disattivati.
 
-Pre- and post-processing of these settings is important. Make the changes in time before sport and consider the effect of muscle filling.
+Preparare e rifinire queste impostazioni è importante. Fai le modifiche in anticipo rispetto allo sport e tieni conto dell'effetto del riempimento muscolare.
 
-The *Exercise* and *Post-exercise Night* [scene](#scenes) templates bundle these settings, so you can start them with one tap. If you do sports regularly at the same time (i.e. sports class in your gym) you can consider using [automation](../DailyLifeWithAaps/Automations.md) to start the profile switch and TT, or the scene. Location based automation might also be an idea but makes preprocessing more difficult.
+I modelli di [scena](#scenes) *Esercizio fisico* e *Notte Post-Esercizio* raggruppano queste impostazioni, così puoi avviarli con un tocco. Se fai sport regolarmente alla stessa ora (ad esempio un corso in palestra), puoi usare un'[automazione](../DailyLifeWithAaps/Automations.md) per avviare il cambio profilo e il TT, oppure la scena. Anche un'automazione basata sulla posizione può essere un'idea, ma rende più difficile la preparazione.
 
-The percentage of the profile switch, the value for your activity temp target and best time for the changes are individual. Start on the safe side if you are looking for the right value for you (start with lower percentage and higher TT).
+La percentuale del cambio profilo, il valore del tuo Target Temporaneo per l'attività e il momento migliore per le modifiche sono individuali. Se cerchi il valore giusto per te, parti con prudenza (con una percentuale più bassa e un TT più alto).
 
 #### Sesso
 
-You can remove the pump to be 'free', but you should tell AAPS so that the IOB calculations are correct. See [description above](#FAQ-disconnect-pump).
+Puoi togliere il micro per sentirti "libero", ma devi dirlo ad AAPS, così il calcolo dell'IOB resta corretto. Vedi la [descrizione sopra](#FAQ-disconnect-pump).
 
-#### Drinking alcohol
+#### Bere alcool
 
-Drinking alcohol is risky in closed loop mode as the algorithm cannot predict the alcohol influenced BG correctly. You have to check out your own method for treating this using the following functions in AAPS:
+Bere alcool è rischioso con il loop chiuso, perché l'algoritmo non riesce a prevedere correttamente la glicemia influenzata dall'alcool. Devi trovare il tuo metodo per gestire questa situazione, usando le seguenti funzioni di AAPS:
 
-* Deactivating closed loop mode and treating the diabetes manually or
+* disattivare il loop chiuso e gestire il diabete manualmente, oppure
 * impostare target temporanei alti e disattivare l'UAM, per evitare che il loop aumenti l'IOB a causa di un pasto non annunciato oppure
-* do a [profile switch](#ProfileSwitch-change-percentage) to noticeably less than 100% 
+* fai un [cambio profilo](#ProfileSwitch-change-percentage) con una percentuale nettamente inferiore al 100% 
 
 Il modello di [scena](#scenes) *Alcool* è un punto di partenza che puoi adattare al tuo metodo.
 
-When drinking alcohol, you always have to have an eye on your CGM to manually avoid a hypoglycemia by eating carbs.
+Quando bevi alcool devi sempre tenere d'occhio il CGM, per evitare a mano un'ipoglicemia mangiando carboidrati.
 
 #### Dormire
 
-##### How can I loop during the night without mobile and Wi-Fi radiation?
+##### Come posso usare il loop di notte senza radiazioni del telefono e del Wi-Fi?
 
-Molti utenti mettono il telefono in modalità aereo di notte. If you want the loop to support you when you are sleeping, proceed as follows (this will only work if your CGM app runs on the same phone as AAPS, such as xDrip, Juggluco or BYODA; it will NOT work if you get the BG-readings via Nightscout):
+Molti utenti mettono il telefono in modalità aereo di notte. Se vuoi che il loop ti assista mentre dormi, procedi così (funziona solo se la tua app CGM gira sullo stesso telefono di AAPS, come xDrip, Juggluco o BYODA; NON funziona se ricevi le glicemie tramite Nightscout):
 
 1. Attiva la modalità aereo sul telefono.
 2. Aspetta che la modalità aereo sia attiva.
 3. Attiva il Bluetooth.
 
-You are not receiving calls now, nor are you connected to the internet. Ma il loop continua a funzionare.
+Così non ricevi chiamate e non sei connesso a internet. Ma il loop continua a funzionare.
 
-Some people have discovered problems with local broadcast (AAPS not receiving BG values from xDrip) when phone is in airplane mode. In xDrip, vai su Settings > Inter-app settings > Identify receiver e inserisci `info.nightscout.androidaps`.
+Alcune persone hanno avuto problemi con il broadcast locale (AAPS non riceve i valori di glicemia da xDrip) quando il telefono è in modalità aereo. In xDrip, vai su Settings > Inter-app settings > Identify receiver e inserisci `info.nightscout.androidaps`.
 
-![xDrip Basic Inter-app Settings Identify receiver](../images/xDrip_InterApp_NS.png)
+![xDrip Basic Inter-app Settings Identify receiver (identifica il ricevitore)](../images/xDrip_InterApp_NS.png)
 
-If you want different settings at night (for example a higher target), the *Sleep* [scene](#scenes) template is a good starting point.
+Se di notte vuoi impostazioni diverse (ad esempio un target più alto), il modello di [scena](#scenes) *Sonno* è un buon punto di partenza.
 
-#### Traveling
+#### Viaggiare
 
 ##### Come gestire i cambi di fuso orario?
 
-With Dana R and Dana R Korean you don't have to do anything. Per gli altri micro vedi la pagina [Cambio di fuso orario e ora legale](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) per maggiori dettagli.
+Con Dana R e Dana R Korean non devi fare nulla. Per gli altri micro vedi la pagina [Cambio di fuso orario e ora legale](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) per maggiori dettagli.
 
 ### Argomenti medici
 
 #### Ricovero in ospedale
 
-If you want to share some information about AAPS and DIY looping with your clinicians, you can print out the [guide to AAPS for clinicians](../UsefulLinks/ClinicianGuideToAaps.md).
+Se vuoi condividere con i tuoi clinici alcune informazioni su AAPS e sul loop fai-da-te, puoi stampare la [guida ad AAPS per i clinici](../UsefulLinks/ClinicianGuideToAaps.md).
 
 #### Visita medica con il tuo endocrinologo
 
 ##### Report
 
-You can either show your Nightscout reports (https://YOUR-NS-SITE.com/report) or check [Nightscout Reporter](https://nightscout-reporter.zreptil.de/).
+Puoi usare i report di Nightscout (https://YOUR-NS-SITE.com/report) oppure [Nightscout Reporter](https://nightscout-reporter.zreptil.de/).
 
-## Frequent questions on Discord and their answers...
+## Domande frequenti su Discord e relative risposte...
 
-### My problem is not listed here.
+### Il mio problema non è in elenco.
 
 Vedi [Dove posso trovare aiuto?](../GettingHelp/WhereCanIGetHelp.md). Se hai trovato la soluzione da solo, **ricordaci di aggiungerla a questo elenco!**
 
-### Building and installing
+### Creare e installare
 
 (FAQ-build-errors)=
 
-#### I have problems, errors building the app.
+#### Ho problemi o errori nel creare l'app.
 
-Please check the troubleshooting page for the way you build **AAPS** (see [Building AAPS](../SettingUpAaps/BuildingAaps.md)):
+Controlla la pagina di risoluzione problemi per il modo in cui crei **AAPS** (vedi [Creare AAPS](../SettingUpAaps/BuildingAaps.md)):
 
-* building with a browser: [Browser build: troubleshooting](#aaps-ci-troubleshooting),
-* building with Android Studio: [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
+* creazione con un browser: [Build da browser: risoluzione problemi](#aaps-ci-troubleshooting),
+* creazione con Android Studio: [Risoluzione problemi di Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
 
 (FAQ-build-error-file-name-too-long)=
 
-#### Build error: file name too long
+#### Errore di build: nome file troppo lungo
 
-This error can happen when building with Android Studio: the build stops with an error stating the file name is too long. Possible solutions: Move your sources to a directory closer to the root directory of your drive (e.g. "C:\src\AndroidAPS").
+Questo errore può comparire quando crei l'app con Android Studio: la build si ferma con un errore che dice che il nome del file è troppo lungo. Possibili soluzioni: Sposta i sorgenti in una cartella più vicina alla cartella radice del disco (ad esempio "C:\src\AndroidAPS").
 
-From Android Studio: Make sure "Gradle" is done syncing and indexing after opening the project and pulling from GitHub. Execute a Build->Clean Project before doing a Rebuild Project. Execute File->Invalidate Caches and Restart Android Studio.
+Da Android Studio: Assicurati che "Gradle" abbia finito di sincronizzare e indicizzare dopo aver aperto il progetto e aver fatto il pull da GitHub. Esegui Build->Clean Project prima di Rebuild Project. Esegui File->Invalidate Caches e riavvia Android Studio.
 
 (FAQ-running-dev-version)=
 
-#### Alert: Running dev version. Closed loop is disabled
+#### Avviso: versione dev in esecuzione. Il loop chiuso è disattivato
 
-**AAPS** shows this message when you run a development (dev) version without engineering mode: in a dev version, closed loop only works in engineering mode.
+**AAPS** mostra questo messaggio quando usi una versione di sviluppo (dev) senza la modalità engineering: in una versione dev il loop chiuso funziona solo in modalità engineering.
 
-The dev version is meant for testing, not for actual looping: read [Development branch](../AdvancedOptions/DevBranch.md) before going further.
+La versione dev è pensata per i test, non per fare il loop davvero: leggi [Branch di sviluppo (dev)](../AdvancedOptions/DevBranch.md) prima di continuare.
 
-To turn on engineering mode:
+Per attivare la modalità engineering:
 
-1. Place a file named `engineering_mode` in the `extra` subfolder of your AAPS directory (the folder you chose in the setup wizard, usually `AAPS/extra`). Va bene qualsiasi file, purché abbia il nome giusto.
-2. Restart **AAPS** so that it finds the file.
+1. Metti un file chiamato `engineering_mode` nella sottocartella `extra` della tua directory AAPS (la cartella scelta nella configurazione guidata, di solito `AAPS/extra`). Va bene qualsiasi file, purché abbia il nome giusto.
+2. Riavvia **AAPS** in modo che trovi il file.
 
-Hint: Make a copy of an existing logfile and rename it to "engineering_mode" (note: no file extension!).
+Suggerimento: fai una copia di un file di log esistente e rinominala "engineering_mode" (attenzione: senza estensione!).
 
 ### Obiettivi
 
-#### I'm stuck on an objective and need help.
+#### Sono bloccato su un obiettivo e mi serve aiuto.
 
-First read [Completing the Objectives](../SettingUpAaps/CompletingTheObjectives.md). If you are still stuck, screen capture the question and answers and post them on the Discord AAPS channel. Don't forget to tell which options you choose (or not) and why. Riceverai suggerimenti e aiuto, ma le risposte dovrai trovarle tu.
+Leggi prima [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md). Se sei ancora bloccato, fai uno screenshot della domanda e delle risposte e pubblicalo nel canale Discord di AAPS. Non dimenticare di dire quali opzioni hai scelto (o non hai scelto) e perché. Riceverai suggerimenti e aiuto, ma le risposte dovrai trovarle tu.
 
 ### Impostazioni, password e backup
 
 (FAQ-reset-master-password)=
 
-#### How to reset the master password?
+#### Come reimpostare la password master?
 
 Se hai dimenticato la password master, puoi reimpostarla sul numero di serie del tuo micro:
 
 1. Crea un file vuoto chiamato `PasswordReset` (senza estensione) nella sottocartella `extra` della tua directory AAPS (di solito `AAPS/extra`).
 2. Riavvia **AAPS**. Il micro deve essere connesso: **AAPS** mostra "In attesa del micro…" e deve leggere il numero di serie del micro entro 30 secondi.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  Per riavviare, chiudi **AAPS** con **menu** (☰) > **Esci**, poi aprilo di nuovo. **AAPS** cerca il file solo quando si avvia da zero. Spegnere lo schermo o chiudere l'app scorrendola via non basta, perché **AAPS** continua a funzionare in background. Se "In attesa del micro…" non compare, usa **Forza interruzione** in **Informazioni app** di **AAPS** su Android, oppure riavvia il telefono. Funziona anche installare di nuovo l'apk di **AAPS** che usi ora sopra l'app installata: le tue impostazioni restano.
 
-3. **AAPS** mostra "Password impostata!": ora la tua password master è il **numero di serie del micro**. The `PasswordReset` file is deleted automatically.
+3. **AAPS** mostra "Password impostata!": ora la tua password master è il **numero di serie del micro**. Il file `PasswordReset` viene eliminato automaticamente.
 
 4. Apri **Impostazioni** > **Protezione** > **Password Master** e imposta una nuova password.
 
-If the pump is not reached in time, nothing changes: check the pump connection and try again.
+Se il micro non viene raggiunto in tempo, non cambia nulla: controlla la connessione al micro e riprova.
 
-This only resets the master password. A settings, application or bolus password or PIN is not reset, but you can always use the master password instead of them.
+Questo reimposta solo la password master. La password o il PIN delle impostazioni, dell'applicazione o del bolo non viene reimpostata, ma puoi sempre usare la password master al loro posto.
 
     {admonition} Vecchi file delle impostazioni
     :class: warning
@@ -312,23 +312,23 @@ This only resets the master password. A settings, application or bolus password 
 
 #### Dove trovo i file delle impostazioni?
 
-Settings files are stored in the `preferences` subfolder of the AAPS directory you chose in the [setup wizard](#SetupWizard-StoragePermission) (for example `/internal storage/AAPS/preferences`). If you set up a cloud folder (Google Drive), your exports can also be saved there. Vedi [Creare e ripristinare i backup](../Maintenance/ExportImportSettings.md).
+I file delle impostazioni sono salvati nella sottocartella `preferences` della directory AAPS scelta nella [configurazione guidata](#SetupWizard-StoragePermission) (ad esempio `/internal storage/AAPS/preferences`). Se hai configurato una cartella cloud (Google Drive), le esportazioni possono essere salvate anche lì. Vedi [Creare e ripristinare i backup](../Maintenance/ExportImportSettings.md).
 
-WARNING: Make sure not to lose your password as without it you will not be able to import an encrypted settings file!
+ATTENZIONE: non perdere la password! Senza di essa non potrai importare un file di impostazioni crittografato.
 
 (FAQ-import-settings-earlier-versions)=
 
-#### How do I import settings from earlier versions of AAPS into AAPS v3 or v4 ?
+#### Come importo le impostazioni delle versioni precedenti di AAPS in AAPS v3 o v4?
 
-In AAPS v3 o v4 puoi importare solo impostazioni esportate con AAPS v2.8x o successivo. If you were using a version of AAPS older than v2.8x or you need to use setting exports older than v2.8x, then you need to install AAPS v2.8 first. Import the older settings of v2.x in v2.8. After checking that all is OK, you can export settings from v2.8. Install the current AAPS version and import v2.8 settings in it.
+In AAPS v3 o v4 puoi importare solo impostazioni esportate con AAPS v2.8x o successivo. Se usavi una versione di AAPS precedente alla v2.8x, o devi usare esportazioni precedenti alla v2.8x, devi prima installare AAPS v2.8. Importa le vecchie impostazioni v2.x nella v2.8. Dopo aver controllato che sia tutto a posto, esporta le impostazioni dalla v2.8. Poi installa la versione attuale di AAPS e importa le impostazioni della v2.8.
 
-If you use the same key to build the old and the new version, you won't even have to import settings. You can install the new version over the old one.
+Se usi la stessa chiave per creare la vecchia e la nuova versione, non dovrai nemmeno importare le impostazioni. Puoi installare la nuova versione sopra la vecchia.
 
-Sono stati aggiunti alcuni nuovi obiettivi. You'll need to validate them.
+Sono stati aggiunti alcuni nuovi obiettivi. Dovrai convalidarli.
 
 (FAQ-delete-treatments)=
 
-#### Where can I delete treatments?
+#### Dove posso eliminare i trattamenti?
 
 Apri il **menu** (☰) e seleziona **Cronologia trattamenti**. Tieni premuta una voce per selezionarla, tocca altre voci se serve, poi tocca l'icona del **cestino** e conferma. Vedi [Cronologia trattamenti](#aaps-screens-treatments).
 
@@ -339,29 +339,29 @@ Apri il **menu** (☰) e seleziona **Cronologia trattamenti**. Tieni premuta una
 #### AAPS si ferma ogni giorno più o meno alla stessa ora.
 
 * Su alcuni telefoni Google Play Protect può chiudere **AAPS** ogni mattina. Se succede, vai nelle opzioni di Google Play e disattiva **Google Play Protect**.
-* Check for "cleaning" apps (ie CCleaner etc) and uninstall them.
-* Turn off all battery optimizations for **AAPS** (see [battery savings](#FAQ-battery-savings) below).
+* Cerca app di "pulizia" (come CCleaner ecc.) e disinstallale.
+* Disattiva tutte le ottimizzazioni della batteria per **AAPS** (vedi [risparmio energetico](#FAQ-battery-savings) più sotto).
 
 (FAQ-battery-savings)=
 
-#### How to configure battery savings?
+#### Come configurare il risparmio energetico?
 
-Your phone may suspend **AAPS** and related apps (CGM app, Bluetooth) when you are not using it. **AAPS** then cannot do its work, and Bluetooth connections to the sensor and pump (or RileyLink) may be shut down, causing "pump unreachable" alerts and communication errors.
+Il telefono può sospendere **AAPS** e le app collegate (app CGM, Bluetooth) quando non le usi. **AAPS** allora non può lavorare, e le connessioni Bluetooth con il sensore e il micro (o RileyLink) possono essere interrotte, causando avvisi "micro irraggiungibile" ed errori di comunicazione.
 
-Turn off battery optimization for **AAPS**, your CGM app (e.g. xDrip) and the Bluetooth system app. The way to do this depends on the phone's brand, model and Android version:
+Disattiva l'ottimizzazione della batteria per **AAPS**, per la tua app CGM (ad esempio xDrip) e per l'app di sistema Bluetooth. Il modo dipende da marca, modello e versione di Android del telefono:
 
 * vedi [Ottimizzazione della batteria](#generaltroubleshooting-android-related-issues) per i telefoni Pixel, Samsung e Huawei,
-* in **AAPS**, open the **menu** (☰) > **About** and tap **Don't kill my app?**, or visit [Don't kill my app](https://dontkillmyapp.com/) for other brands.
+* in **AAPS** apri il **menu** (☰) > **Informazioni su** e tocca **Non terminare l'app?**, oppure visita [Don't kill my app](https://dontkillmyapp.com/) per le altre marche.
 
-If you are not sure that battery savings cause your problem, you can temporarily turn off all battery savings on the phone: your battery will drain faster, but you will quickly see if the problem goes away.
+Se non sei sicuro che la causa sia il risparmio energetico, puoi disattivare temporaneamente tutti i risparmi energetici del telefono: la batteria si scaricherà più in fretta, ma vedrai subito se il problema sparisce.
 
 (FAQ-pump-unreachable-alerts)=
 
 #### Avvisi di micro irraggiungibile più volte al giorno o di notte.
 
-Your phone may be suspending **AAPS** or even Bluetooth, causing it to lose the connection to the pump or RileyLink (see [battery savings](#FAQ-battery-savings) above).
+Il telefono potrebbe sospendere **AAPS** o addirittura il Bluetooth, facendo perdere la connessione al micro o a RileyLink (vedi [risparmio energetico](#FAQ-battery-savings) sopra).
 
-You can also change when the alert is raised: press the **Settings** (gear) icon on the top right of the main screen, then select **Local alerts** > **Pump unreachable threshold** (30 to 300 minutes). Check your pump's page: some recommend a value, e.g. 120 minutes for [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md).
+Puoi anche cambiare quando viene generato l'avviso: premi l'icona **Impostazioni** (ingranaggio) in alto a destra nella schermata principale, poi seleziona **Avvisi locali** > **Soglia micro irraggiungibile** (da 30 a 300 minuti). Controlla la pagina del tuo micro: alcune consigliano un valore, ad esempio 120 minuti per [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md).
 
 (FAQ-link-unresponsive)=
 
@@ -371,15 +371,15 @@ Con alcuni telefoni ci sono disconnessioni Bluetooth dai Link (RL/OL/EmaLink).
 
 Alcuni hanno anche Link che non rispondono (AAPS dice che sono connessi, ma i Link non riescono a raggiungere o comandare il micro).
 
-First try the **Reset RileyLink** button on the pump screen (see your pump's page: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). Se non basta, il modo più semplice per far funzionare di nuovo insieme tutte queste parti è:
+Prova prima il pulsante **Reset RileyLink** nella schermata del micro (vedi la pagina del tuo micro: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). Se non basta, il modo più semplice per far funzionare di nuovo insieme tutte queste parti è:
 
 1. Spegni il Link.
 2. Chiudi **AAPS** (**menu** (☰) > **Esci**).
-3. Long press the **AAPS** icon, open the Android **App info**, tap **Force stop**, then **Storage** > **Clear cache** (do NOT clear storage/data!).
-4. Rarely some phones may need a reboot here. You can try without reboot.
+3. Tieni premuta l'icona di **AAPS**, apri le **Info app** di Android, tocca **Termina**, poi **Spazio di archiviazione** > **Svuota cache** (NON cancellare l'archivio/i dati!).
+4. In rari casi alcuni telefoni possono richiedere un riavvio a questo punto. Puoi provare senza riavviare.
 5. Accendi il Link.
 6. Avvia **AAPS**.
-7. On the pump screen, tap **Pair RileyLink** and select your Link again.
+7. Nella schermata del micro tocca **Accoppia RileyLink** e seleziona di nuovo il tuo Link.
 
 ### Controllo remoto
 
@@ -387,31 +387,31 @@ First try the **Reset RileyLink** button on the pump screen (see your pump's pag
 
 #### Configurare e usare l'app remota AAPSClient
 
-**AAPSClient** is a separate app that lets a caregiver follow and control **AAPS** remotely. Since **AAPS** v4, controlling **AAPS** from AAPSClient needs a one-time pairing between the two apps. Vedi:
+**AAPSClient** è un'app separata che permette a chi si prende cura di te di seguire e controllare **AAPS** da remoto. Da **AAPS** v4, per controllare **AAPS** da AAPSClient serve un Accoppiamento una tantum tra le due app. Vedi:
 
-* [The AAPSClient app](#aapsclient-app): installing, first start and pairing,
-* [Master ↔ Client control](#client-master-control): what can be controlled and how pairing works,
-* [AAPSClient on a smartwatch](#remotecontrol-smartwatches).
+* [L'app AAPSClient](#aapsclient-app): installazione, primo avvio e accoppiamento,
+* [Controllo Master ↔ Client](#client-master-control): cosa si può controllare e come funziona l'accoppiamento,
+* [AAPSClient su smartwatch](#remotecontrol-smartwatches).
 
 (FAQ-hardened-mode)=
 
-#### Treatments I enter on the Nightscout website are not applied
+#### I trattamenti che inserisco sul sito Nightscout non vengono applicati
 
-È la [modalità protetta](#client-master-control-hardened-mode). While client control is on — always in Simple Mode — **AAPS** takes changes only from paired clients, not from the Nightscout website or other apps. Enter them on a paired **AAPSClient** instead.
+È la [modalità protetta](#client-master-control-hardened-mode). Quando il controllo client è attivo (sempre, in Modalità Semplice), **AAPS** accetta modifiche solo dai client accoppiati, non dal sito Nightscout né da altre app. Inseriscili invece su un **AAPSClient** accoppiato.
 
-### Alerts and warnings
+### Avvisi e segnalazioni
 
-#### I have a red warning badge (red triangle) / AAPS won't enable closed loop / Loop stays in LGS / I had a yellow triangle
+#### Ho un badge di avviso rosso (triangolo rosso) / AAPS non attiva il loop chiuso / Il loop resta in LGS / Ho avuto un triangolo giallo
 
-The red warning badge on the BG source shortcut is a security feature in AAPS. See [BG warning sign](#aaps-screens-bg-warning-sign) for the full explanation.
+Il badge di avviso rosso sul collegamento alla sorgente glicemia è una funzione di sicurezza di AAPS. Vedi [Segnale di avviso glicemia](#aaps-screens-bg-warning-sign) per la spiegazione completa.
 
-A red warning badge on the BG source shortcut in the bottom bar (the red triangle of older versions) means that you have duplicate BGs and AAPS can't calculate precisely the deltas. A closed loop is switched to **Low Glucose Suspend** mode: it still reduces or suspends your basal to protect you against lows, but it gives no correction insulin. You need to delete one BG of each duplicated value in order to clear the warning. Tap the shortcut to open your [BG source screen](#aaps-screens-bg-source): the duplicate is highlighted in red. Long press one line you want to delete, check one of each lines that are doubled and tap the trash icon. You may need to reset the AAPS databases if there are too many double BGs. In this case, you'll also lose stats, IOB, COB, selected profile.
+Un badge di avviso rosso sul collegamento alla sorgente glicemia nella barra in basso (il triangolo rosso delle versioni precedenti) significa che hai glicemie duplicate e AAPS non può calcolare con precisione i delta. Un loop chiuso passa alla modalità **Sospensione a glicemia bassa (LGS)**: riduce o sospende comunque la basale per proteggerti dalle ipoglicemie, ma non eroga insulina di correzione. Devi eliminare una glicemia per ogni valore duplicato, per far sparire l'avviso. Tocca il collegamento per aprire la [schermata della sorgente glicemia](#aaps-screens-bg-source): il duplicato è evidenziato in rosso. Tieni premuta una riga da eliminare, seleziona una per ogni coppia di righe doppie e tocca l'icona del cestino. Se ci sono troppe glicemie doppie, potrebbe essere necessario reimpostare i database di AAPS. In questo caso perderai anche statistiche, IOB, CHO attivi e profilo selezionato.
 
-Once the warning is gone, AAPS does not go back to **Closed Loop** by itself. Premi l'icona del loop nella schermata principale e seleziona di nuovo **Loop chiuso**.
+Quando l'avviso sparisce, AAPS non torna da sola al **Loop chiuso**. Premi l'icona del loop nella schermata principale e seleziona di nuovo **Loop chiuso**.
 
-Possible origin of the problem: xDrip and/or NS backfilling BGs.
+Possibile origine del problema: xDrip e/o NS che riempiono a ritroso le glicemie.
 
-The yellow triangle of older versions meant unstable delay between each BG reading (BGs not received every 5 min regularly, or missing BGs), which often happens with Libre or after a G6 transmitter change. **AAPS** 4 non lo mostra più: ricalcola i valori in background e il loop funziona correttamente.
+Il triangolo giallo delle versioni precedenti indicava un ritardo instabile tra una lettura e l'altra (glicemie non ricevute regolarmente ogni 5 minuti, o glicemie mancanti), cosa frequente con Libre o dopo il cambio del trasmettitore G6. **AAPS** 4 non lo mostra più: ricalcola i valori in background e il loop funziona correttamente.
 
 ### Omnipod DASH
 
@@ -419,9 +419,9 @@ The yellow triangle of older versions meant unstable delay between each BG readi
 
 #### Posso spostare un Pod DASH attivo su un altro telefono?
 
-The Pod state is included in the exported settings, so an active Pod can be moved to another phone by exporting the settings right before the move and importing them on the other phone. This is not officially supported and there is a risk of losing the Pod: if possible, try it when your Pod is about to expire.
+Lo stato del Pod è incluso nelle impostazioni esportate, quindi un Pod attivo si può spostare su un altro telefono esportando le impostazioni subito prima dello spostamento e importandole sull'altro telefono. Questo non è supportato ufficialmente e c'è il rischio di perdere il Pod: se possibile, provaci quando il tuo Pod sta per scadere.
 
 Leggi prima queste sezioni:
 
-* [Export and import settings](#omnipod-dash-export-import) on the Omnipod DASH page, and [Tubeless pumps](#ExportImportSettings-tubeless-pumps): on the new phone, tick **Also replace pump settings** and use a file exported while wearing your current Pod,
-* [Discarding a pod](#omnipod-dash-discard-pod), to remove the Pod from the old phone afterwards. Tieni il vecchio telefono in modalità aereo finché il Pod non è stato scartato, così i due telefoni non parlano mai con il Pod nello stesso momento.
+* [Esportare e importare le impostazioni](#omnipod-dash-export-import) nella pagina di Omnipod DASH e [Micro tubeless](#ExportImportSettings-tubeless-pumps): sul nuovo telefono spunta **Sostituisci anche le impostazioni del micro** e usa un file esportato mentre porti il Pod attuale,
+* [Scartare un pod](#omnipod-dash-discard-pod), per rimuovere poi il Pod dal vecchio telefono. Tieni il vecchio telefono in modalità aereo finché il Pod non è stato scartato, così i due telefoni non parlano mai con il Pod nello stesso momento.
