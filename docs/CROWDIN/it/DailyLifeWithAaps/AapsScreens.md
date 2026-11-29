@@ -1,4 +1,4 @@
-# AAPS screens
+# Le schermate di AAPS
 
 ```{contents}
 :backlinks: entry
@@ -11,12 +11,12 @@
 
 ![Schermata principale](../images/main/Home_Homescreen.png)
 
-This is the first screen you will come across when you open **AAPS**, and it contains most of the information that you will need day to day.
+Questa è la prima schermata che vedi quando apri **AAPS** e contiene quasi tutte le informazioni che ti servono ogni giorno.
 
 ### Sezione A - Barra superiore
 
 * Il **menu** (☰) a sinistra apre il menu di navigazione con **Cronologia trattamenti**, **Navigatore della cronologia**, **Statistiche**, **Assistente profilo**, **Manutenzione**, **Configurazione guidata**, **Configurazione** e altro.
-* The **search bar** finds settings, dialogs and documentation — just start typing (see [Global search](../DailyLifeWithAaps/GlobalSearch.md)).
+* La **barra di ricerca** trova impostazioni, finestre e documentazione: basta iniziare a scrivere (vedi [Ricerca globale](../DailyLifeWithAaps/GlobalSearch.md)).
 * L'icona **Impostazioni** (ingranaggio) a destra apre tutte le [impostazioni](../SettingUpAaps/Preferences.md).
 
 (aaps-screens-profile--target)=
@@ -25,9 +25,9 @@ This is the first screen you will come across when you open **AAPS**, and it con
 
 #### Glicemia attuale
 
-The latest blood glucose reading from your CGM is shown in the big circle on the left, together with the difference to the previous reading (delta) and the age of the reading.
+L'ultima glicemia letta dal tuo CGM è mostrata nel grande cerchio a sinistra, insieme alla differenza rispetto alla lettura precedente (delta) e all'età della lettura.
 
-The color of the BG value reflects the status to the defined [range](#Preferences-range-for-visualization).
+Il colore del valore di glicemia indica lo stato rispetto all'[intervallo](#Preferences-range-for-visualization) definito.
 
 * verde = nell'intervallo
 * rosso = sotto l'intervallo
@@ -41,45 +41,45 @@ The color of the BG value reflects the status to the defined [range](#Preference
 
 ![Stato loop](../images/main/main_loop_status.png)
 
-Next to the BG circle, an icon shows the running mode of the loop (from top to bottom in the picture):
+Accanto al cerchio della glicemia, un'icona mostra la modalità di esecuzione del loop (dall'alto in basso nell'immagine):
 
 1. Cerchio verde = [loop chiuso](#KeyAapsFeatures-ClosedLoop), loop in funzione
 2. Cerchio viola con linea tratteggiata = [sospensione a glicemia bassa (LGS)](#KeyAapsFeatures-LGS)
 3. Cerchio blu con linea tratteggiata = [loop aperto](#KeyAapsFeatures-OpenLoop)
 4. Cerchio rosso con croce = loop disabilitato (non funziona in modo permanente)
-5. Red pause icon = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown next to the icon
-6. Grey circle with plug = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown next to the icon
+5. Icona rossa di pausa = loop sospeso (in pausa temporanea, ma l'insulina basale viene erogata): il tempo residuo è mostrato accanto all'icona
+6. Cerchio grigio con spina = micro disconnesso (temporaneamente nessuna erogazione di insulina): il tempo residuo è mostrato accanto all'icona
 
-Press the icon to open the Loop dialog. Il contenuto della finestra dipende dallo stato attuale:
+Premi l'icona per aprire la finestra del Loop. Il contenuto della finestra dipende dallo stato attuale:
 
-* While the loop is **running** (closed, open or LGS), you can switch the running mode (Closed Loop, Low Glucose Suspend, Open Loop or Disable loop), **suspend** the loop or **disconnect** the pump for a chosen duration.
-* While the loop is **disabled**, you can re-enable it by selecting a running mode, or disconnect the pump.
-* While the loop is **suspended**, you can **resume** it, disconnect the pump, or pick a new duration under **Suspend loop** to extend the suspension.
-* While the pump is **disconnected**, you can **reconnect** the pump, or pick a new duration under **Disconnect pump** to extend the disconnection.
+* Mentre il loop è **in esecuzione** (chiuso, aperto o LGS), puoi cambiare la modalità di esecuzione (Loop chiuso, Sospensione a glicemia bassa, Loop aperto o Disabilita loop), **sospendere** il loop o **disconnettere** il micro per una durata a scelta.
+* Mentre il loop è **disabilitato**, puoi riattivarlo scegliendo una modalità di esecuzione, oppure disconnettere il micro.
+* Mentre il loop è **sospeso**, puoi **riprenderlo**, disconnettere il micro, oppure scegliere una nuova durata sotto **Sospendi loop** per prolungare la sospensione.
+* Mentre il micro è **disconnesso**, puoi **riconnettere** il micro, oppure scegliere una nuova durata sotto **Disconnetti micro** per prolungare la disconnessione.
 
-When you extend a suspension or a disconnection, the new duration **starts from now**: it replaces the remaining time, it is not added to it. You do not have to resume or reconnect first.
+Quando prolunghi una sospensione o una disconnessione, la nuova durata **parte da adesso**: sostituisce il tempo residuo, non si somma. Non devi prima riprendere il loop o riconnettere il micro.
 
-The dialog while the loop is running in closed loop:
+La finestra mentre il loop è in esecuzione in loop chiuso:
 
-![Loop dialog in closed loop](../images/loop/loop_dialog_closed_loop.png)
+![Finestra del Loop in loop chiuso](../images/loop/loop_dialog_closed_loop.png)
 
-The dialog while the loop is suspended, with **Resume** and the durations to extend the suspension:
+La finestra mentre il loop è sospeso, con **Riprendi** e le durate per prolungare la sospensione:
 
-![Loop dialog while the loop is suspended](../images/loop/loop_dialog_suspended.png)
+![Finestra del Loop mentre il loop è sospeso](../images/loop/loop_dialog_suspended.png)
 
-The dialog while the pump is disconnected, with **Reconnect Pump** and the durations to extend the disconnection:
+La finestra mentre il micro è disconnesso, con **Riconnetti micro** e le durate per prolungare la disconnessione:
 
-![Loop dialog while the pump is disconnected](../images/loop/loop_dialog_disconnected.png)
+![Finestra del Loop mentre il micro è disconnesso](../images/loop/loop_dialog_disconnected.png)
 
-The dialog in Low Glucose Suspend, in open loop and while the loop is disabled only differs in the running modes it offers:
+La finestra in Sospensione a glicemia bassa, in loop aperto e a loop disabilitato differisce solo per le modalità di esecuzione offerte:
 
-![Loop dialog in Low Glucose Suspend](../images/loop/loop_dialog_lgs.png)
+![Finestra del Loop in Sospensione a glicemia bassa](../images/loop/loop_dialog_lgs.png)
 
-![Loop dialog in open loop](../images/loop/loop_dialog_open_loop.png)
+![Finestra del Loop in loop aperto](../images/loop/loop_dialog_open_loop.png)
 
-![Loop dialog while the loop is disabled](../images/loop/loop_dialog_disabled.png)
+![Finestra del Loop mentre il loop è disabilitato](../images/loop/loop_dialog_disabled.png)
 
-Ecco come appare la schermata principale in ogni modalità. The color band at the top of the graph changes at the time of the switch.
+Ecco come appare la schermata principale in ogni modalità. La fascia colorata in alto sul grafico cambia nel momento del passaggio.
 
 Sospensione a glicemia bassa:
 
@@ -97,99 +97,99 @@ Loop sospeso: il tempo residuo è mostrato accanto all'icona:
 
 ![Schermata principale con il loop sospeso](../images/main/main_screen_loop_suspended.png)
 
-Micro disconnesso: il tempo residuo è mostrato accanto all'icona. The treatment buttons stay in the QuickLaunch toolbar, so you can still record insulin given with a pen or carbs:
+Micro disconnesso: il tempo residuo è mostrato accanto all'icona. I pulsanti dei trattamenti restano nella barra QuickLaunch, quindi puoi comunque registrare l'insulina fatta con una penna o i CHO:
 
 ![Schermata principale con il micro disconnesso](../images/main/main_screen_pump_disconnected.png)
 
-A validation is required after each selection.
+Dopo ogni selezione serve una conferma.
 
-```{admonition} Alarm: the pump did not accept the zero temp basal :class: warning While the pump is disconnected, **AAPS** keeps a zero temporary basal on the pump and sets it again if it is missing. If this still fails after 10 minutes, **AAPS** raises an urgent alarm: *"The pump did not accept the zero temp basal. It may still be giving basal insulin. Check the pump."* The alarm repeats every 15 minutes until the zero temporary basal is set or the disconnection ends. If you see it, check your pump: it may be delivering basal insulin although **AAPS** shows it as disconnected.
+```{admonition} Allarme: il micro non ha accettato la basale temporanea a zero :class: warning Mentre il micro è disconnesso, **AAPS** mantiene sul micro una basale temporanea a zero e la imposta di nuovo se manca. Se dopo 10 minuti non funziona ancora, **AAPS** lancia un allarme urgente: *"Il micro non ha accettato la basale temporanea pari a zero. Potrebbe ancora erogare insulina basale. Controlla il micro."* L'allarme si ripete ogni 15 minuti finché la basale temporanea a zero non è impostata o la disconnessione non termina. Se lo vedi, controlla il micro: potrebbe erogare insulina basale anche se **AAPS** lo mostra come disconnesso.
 
     <br />Nota: le modalità offerte dipendono dai tuoi progressi negli [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md): Loop chiuso e LGS diventano disponibili solo man mano che li completi.
     
     (aaps-screens-bg-warning-sign)=
-    #### BG warning sign
+    #### Segnale di avviso della glicemia
     
-    If **AAPS** detects a problem with the BG readings it receives, a shortcut to your BG source (named after it, for example **xDrip+ BG**) appears in the bottom bar of the main screen, with a red warning badge. Tap it to open the [BG source screen](#aaps-screens-bg-source).
+    Se **AAPS** rileva un problema nelle glicemie che riceve, nella barra in basso della schermata principale compare, con un badge rosso di avviso, una scorciatoia alla tua sorgente glicemia (con il suo nome, per esempio **BG xDrip+**). Toccala per aprire la [schermata della Sorgente Glicemia](#aaps-screens-bg-source).
     
-    ##### Duplicate BG data
+    ##### Dati glicemici duplicati
     
-    The red warning sign is signaling you to get active immediately: You are receiving **duplicate BG data**, which prevents the loop from doing its work right. **AAPS** cannot calculate your BG trend reliably from duplicated readings, so it stops correcting.
+    Il segnale rosso di avviso ti chiede di agire subito: stai ricevendo **dati glicemici duplicati**, che impediscono al loop di lavorare bene. **AAPS** non riesce a calcolare in modo affidabile l'andamento della glicemia con letture duplicate, quindi smette di correggere.
     
-    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the loop icon turns purple.
+    Se il tuo loop era chiuso, **AAPS** lo porta in modalità [Sospensione a glicemia bassa (LGS)](#KeyAapsFeatures-LGS): l'icona del loop diventa viola.
     
-      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
+      ![Dati glicemici duplicati: icona del loop in LGS e scorciatoia alla sorgente glicemia con badge rosso di avviso](../images/bg_warn_red.png)
     
-    Press the loop icon: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
+    Premi l'icona del loop: la scheda **Vincoli** in alto ti spiega perché: "BgQualityCheck: LGS mode due to doubled values in BG source".
     
-      ![Running mode dialog: LGS due to doubled values](../images/main/bg_doubled_constraint.png)
+      ![Finestra della modalità di esecuzione: LGS per valori doppi](../images/main/bg_doubled_constraint.png)
     
-    ```{admonition} Your loop is running in Low Glucose Suspend
+    ```{admonition} Il tuo loop è in Sospensione a glicemia bassa
     :class: note
-    Your loop keeps running, but only to protect you against lows: **AAPS** can still reduce or suspend your basal, and it will not give any correction insulin until you solve this issue !
+    Il tuo loop continua a funzionare, ma solo per proteggerti dalle ipoglicemie: **AAPS** può ancora ridurre o sospendere la tua basale, ma non erogherà insulina di correzione finché non risolvi il problema!
     
 
-You need to find out why you get duplicate BGs:
+Devi capire perché ricevi glicemie duplicate:
 
-* Il bridge Dexcom è attivo sul tuo sito Nightscout? Disable the bridge by going to the administration panel of your Nightscout instance, edit the "enable" variable and remove the "bridge" part there. (Per Heroku [trovi i dettagli qui](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
+* Il bridge Dexcom è attivo sul tuo sito Nightscout? Disattiva il bridge: vai nel pannello di amministrazione della tua istanza Nightscout, modifica la variabile "enable" e togli la parte "bridge". (Per Heroku [trovi i dettagli qui](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
 * Più sorgenti caricano la tua glicemia su Nightscout? Se usi l'app BYODA, attiva il caricamento in **AAPS** ma non attivarlo in xDrip, se lo usi.
-* Do you have any followers that might receive your BG but do also upload it again to your Nightscout site?
-* Last resort: In [NSClient settings](#Preferences-nsclient), select the Synchronization settings and disable the "Receive CGM data from NS" option.
+* Hai dei follower che possono ricevere la tua glicemia ma poi la caricano di nuovo sul tuo sito Nightscout?
+* Ultima risorsa: nelle [impostazioni di NSClient](#Preferences-nsclient), seleziona le impostazioni di Sincronizzazione e disattiva l'opzione "Ricevi dati CGM da NS".
 
-To remove the warning immediately and get your loop correcting again, delete the duplicate entries from the BG source screen: tap the shortcut in the bottom bar. La lettura duplicata è evidenziata in rosso. Long press a reading to start selecting, tick the duplicates and tap the trash icon at the top right.
+Per eliminare subito l'avviso e far tornare a correggere il loop, cancella le letture duplicate dalla schermata della Sorgente Glicemia: tocca la scorciatoia nella barra in basso. La lettura duplicata è evidenziata in rosso. Premi a lungo una lettura per iniziare la selezione, spunta i duplicati e tocca l'icona del cestino in alto a destra.
 
-![BG source screen: duplicates selected for deletion](../images/main/bg_source_delete_duplicates.png)
+![Schermata della Sorgente Glicemia: duplicati selezionati per l'eliminazione](../images/main/bg_source_delete_duplicates.png)
 
-However, when there are a lot of duplicates, it might be easier to
+Tuttavia, quando i duplicati sono molti, può essere più facile
 
-* [backup your settings](../Maintenance/ExportImportSettings.md),
-* reset your database in the maintenance menu and
-* [import your settings](../Maintenance/ExportImportSettings.md) again
+* [fai il backup delle tue impostazioni](../Maintenance/ExportImportSettings.md),
+* reimposta il database nel menu Manutenzione e
+* [importa di nuovo le tue impostazioni](../Maintenance/ExportImportSettings.md)
 
-    {admonition} Switch back to Closed Loop yourself
+    {admonition} Torna tu al Loop chiuso
     :class: important
-    **AAPS** does not return to **Closed Loop** on its own once the duplicates are gone. Premi l'icona del loop nella schermata principale e seleziona di nuovo **Loop chiuso**.
+    **AAPS** non torna da solo al **Loop chiuso** quando i duplicati sono spariti. Premi l'icona del loop nella schermata principale e seleziona di nuovo **Loop chiuso**.
 
 ##### Dati glicemici piatti
 
-With some BG sources (Libre 1, AiDEX, Glutec, Medtronic and sources that do not report their sensor type), **AAPS** also checks for readings that do not change: if your BG has changed by less than 2 mg/dL (0.1 mmol/L) for 45 minutes, the data is considered wrong. The BG source shortcut then shows a red flat-trend badge, and the loop stops any high temporary basal and gives no correction insulin until the readings change again. Check your sensor and the app that sends the readings.
+Con alcune sorgenti glicemia (Libre 1, AiDEX, Glutec, Medtronic e sorgenti che non indicano il tipo di sensore), **AAPS** controlla anche le letture che non cambiano: se la tua glicemia è cambiata di meno di 2 mg/dl (0,1 mmol/l) per 45 minuti, i dati sono considerati errati. La scorciatoia alla sorgente glicemia mostra allora un badge rosso di andamento piatto, e il loop ferma ogni basale temporanea alta e non eroga insulina di correzione finché le letture non cambiano di nuovo. Controlla il tuo sensore e l'app che invia le letture.
 
 ##### Dati glicemici irregolari
 
-When readings arrive at irregular intervals or some are missing, **AAPS** recalculates 5-minute values from the readings it has. This happens for example after a sensor change, or with Libre sensors, whose timing slips a minute or two every few hours. Il loop continua a funzionare e non devi fare nulla. **AAPS** 4 no longer shows a yellow warning sign for this.
+Quando le letture arrivano a intervalli irregolari o alcune mancano, **AAPS** ricalcola i valori ogni 5 minuti a partire dalle letture che ha. Succede per esempio dopo un cambio sensore, o con i sensori Libre, il cui orario si sposta di un minuto o due ogni poche ore. Il loop continua a funzionare e non devi fare nulla. **AAPS** 4 non mostra più un segnale giallo di avviso per questo.
 
 #### Profilo attuale
 
-The current profile is displayed next to the star icon.
+Il profilo attuale è mostrato accanto all'icona della stella.
 
-Tap the profile name to open the [Profile screen](#aaps-screens-profile), where you can view the profile details and [switch between different profiles](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+Tocca il nome del profilo per aprire la [schermata del Profilo](#aaps-screens-profile), dove puoi vedere i dettagli del profilo e [passare da un profilo all'altro](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
 
-To **change the profile percentage** (and its duration), tap the profile name, then tap the round **▶** (Activate) button at the bottom right of the Profile screen. In **AAPS** 3.x this screen opened with a long press on the profile name; in **AAPS** 4 a long press does nothing. Passo per passo: [Cambiare la percentuale del profilo](#ProfileSwitch-change-percentage).
+Per **cambiare la percentuale del profilo** (e la sua durata), tocca il nome del profilo, poi tocca il pulsante rotondo **▶** (Attiva) in basso a destra nella schermata del Profilo. In **AAPS** 3.x questa schermata si apriva con una pressione lunga sul nome del profilo; in **AAPS** 4 la pressione lunga non fa nulla. Passo per passo: [Cambiare la percentuale del profilo](#ProfileSwitch-change-percentage).
 
 ![Profilo con un cambio profilo attivo](../images/main/main_profile_switch.png)
 
-1. Regular display with a standard profile activation.
+1. Schermata normale, con un profilo attivato in modo standard.
 2. Cambio profilo con una percentuale specifica del 90% e una durata residua di 9 minuti: il nome del profilo diventa giallo mentre è in corso un cambio profilo temporaneo.
-3. Profile switch with a time shift of 1 hour and a remaining duration of 9 minutes.
+3. Cambio profilo con uno spostamento orario di 1 ora e una durata residua di 9 minuti.
 
 #### Target
 
-![Temp target remaining duration](../images/main/main_temp_target.png)
+![Durata residua del Target Temporaneo](../images/main/main_temp_target.png)
 
-The current target blood glucose level is displayed below the profile name.
+Il target glicemico attuale è mostrato sotto il nome del profilo.
 
-Short press the target to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen.
+Premi brevemente il target per aprire la schermata del **[Target Temporaneo](../DailyLifeWithAaps/TempTargets.md)**.
 
-1. Regular display: the target range defined in your profile.
-2. If a temp target is set, the target turns yellow/orange with the icon of the used preset, and the remaining time in minutes is shown in brackets.
+1. Schermata normale: l'intervallo target definito nel tuo profilo.
+2. Se è impostato un Target Temporaneo, il target diventa giallo/arancione con l'icona del preset usato, e il tempo residuo in minuti è mostrato tra parentesi.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
-#### Visualization of Dynamic target adjustment
+#### Visualizzazione dell'adattamento dinamico del target
 
-When using the [SMB algorithm](#Config-Builder-aps) and [Autosens](#Open-APS-features-autosens) functionality, **AAPS** can dynamically adjust your target based on sensitivity.
+Con l'[algoritmo SMB](#Config-Builder-aps) e la funzione [Autosens](#Open-APS-features-autosens), **AAPS** può adattare dinamicamente il tuo target in base alla sensibilità.
 
-Enable either one or both of the following options in [OpenAPS SMB settings](#Preferences-openaps-smb-settings):
+Attiva una o entrambe le seguenti opzioni nelle [impostazioni OpenAPS SMB](#Preferences-openaps-smb-settings):
 
 * "La sensibilità aumenta il target" e/o
 * "La resistenza abbassa il target"
@@ -202,35 +202,35 @@ Se **AAPS** rileva resistenza o sensibilità, il target cambia rispetto a quello
 
 ![IOB, COB, basale e sensibilità](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **Siringa**: insulin on board (IOB) - amount of active insulin inside your body  
-    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
-    * IOB may be negative if there have recently been periods of reduced basal.
-    * Press the chip to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
-2. **Grain**: [carbs on board (COB)](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before
-3. The teal button on the right reflects the **current basal delivery**: a flat line when the profile basal is running, a changed icon while a temporary basal rate is active
-4. La **riga della percentuale** mostra la sensibilità attuale ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). When the loop changes your ISF, the row also shows the profile ISF, an arrow and the ISF the loop uses now, for example "80% 2.0 ↗ 2.5". Press it to see the Autosens value and the effective ISF (second dialog in the picture). If the loop works with a different value than the last Autosens result (for example because a temp target changes your sensitivity), the dialog also shows that value as **Autosens in algorithm**. When Autosens is off, the loop keeps your profile ISF and no effective ISF is shown.
+1. **Siringa**: insulina attiva (IOB), cioè la quantità di insulina ancora in azione nel tuo corpo  
+    Il valore dell'insulina attiva sarebbe zero se fosse in corso solo la tua basale standard e non restasse insulina dei boli precedenti. 
+    * L'IOB può essere negativo se di recente ci sono stati periodi di basale ridotta.
+    * Premi il chip per vedere la divisione tra insulina del bolo e insulina basale (prima finestra nell'immagine: qui con un IOB negativo dopo un periodo di basale ridotta)
+2. **Spiga**: [CHO attivi (COB)](../DailyLifeWithAaps/CobCalculation.md), cioè i carboidrati che hai mangiato prima e non sono ancora stati assorbiti
+3. Il pulsante verde acqua a destra riflette l'**erogazione basale attuale**: una linea piatta quando è in corso la basale del profilo, un'icona diversa mentre è attiva una basale temporanea
+4. La **riga della percentuale** mostra la sensibilità attuale ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Quando il loop cambia il tuo ISF, la riga mostra anche l'ISF del profilo, una freccia e l'ISF che il loop usa adesso, per esempio "80% 2,0 ↗ 2,5". Premila per vedere il valore di Autosens e l'ISF effettivo (seconda finestra nell'immagine). Se il loop lavora con un valore diverso dall'ultimo risultato di Autosens (per esempio perché un Target Temporaneo cambia la tua sensibilità), la finestra mostra anche quel valore come **Autosens nell'algoritmo**. Quando Autosens è spento, il loop mantiene l'ISF del tuo profilo e non viene mostrato nessun ISF effettivo.
 
-The IOB dialog, opened by pressing the IOB chip:
+La finestra dell'IOB, che si apre premendo il chip dell'IOB:
 
-![IOB dialog with bolus IOB and basal IOB](../images/main/main_chip_iob.png)
+![Finestra dell'IOB con IOB del bolo e IOB basale](../images/main/main_chip_iob.png)
 
-Press the teal button to see the temporary basal rate that is running, when it started and how long it has been running:
+Premi il pulsante verde acqua per vedere la basale temporanea in corso, quando è iniziata e da quanto tempo è attiva:
 
 ![Finestra della basale temporanea](../images/main/main_chip_temp_basal.png)
 
 (aaps-screens-carbs-required)=
 
-#### Carbs required
+#### CHO richiesti
 
-![Carbs required shown in the COB chip](../images/main/main_screen_carbs_required.png)
+![CHO richiesti mostrati nel chip dei COB](../images/main/main_screen_carbs_required.png)
 
-Carbs suggestions are given when the reference design detects that it requires carbs.
+I suggerimenti sui CHO compaiono quando il reference design rileva che servono carboidrati.
 
-This is when the oref algorithm thinks it can't rescue you by zero-temping, and you will need carbs to fix.
+Succede quando l'algoritmo oref pensa di non riuscire a proteggerti con una temp a zero e servono carboidrati per risolvere.
 
-The carb notifications are much more sophisticated than the bolus calculator ones. You might see a carbs suggestion while the bolus calculator does not show missing carbs.
+Le notifiche sui CHO richiesti sono molto più sofisticate di quelle del Calcolatore. Potresti vedere un suggerimento sui CHO mentre il Calcolatore non mostra CHO mancanti.
 
-Carb required notifications can be pushed to Nightscout if wished, in which case an announcement will be shown and broadcast.
+Se vuoi, le notifiche sui CHO richiesti possono essere inviate a Nightscout: in tal caso viene mostrato e trasmesso un avviso.
 
 ### Sezione C - Riga di stato
 
@@ -239,19 +239,19 @@ Carb required notifications can be pushed to Nightscout if wished, in which case
 La riga di stato dà un avviso visivo per
 
 * Età della cannula
-* Insulin age (days reservoir is used) and reservoir level (units)
+* Età dell'insulina (giorni di utilizzo del serbatoio) e livello del serbatoio (unità)
 * Età del sensore
-* Pump battery age and level (%)
+* Età e livello (%) della batteria del micro
 
-If threshold warning is exceeded, values will be shown in yellow.
+Se la soglia di avviso viene superata, i valori sono mostrati in giallo.
 
-If threshold critical is exceeded, values will be shown in red.
+Se la soglia critica viene superata, i valori sono mostrati in rosso.
 
-The age is always shown in its short form, whatever the screen size: *4h* on the first day, *3d4h* later.
+L'età è sempre mostrata in forma breve, qualunque sia la dimensione dello schermo: *4h* il primo giorno, *3d4h* dopo.
 
-Thresholds can be changed via the small **Settings** icon shown when the status row is **expanded** (chevron on the right) — see [Status lights](#Preferences-status-lights).
+Le soglie si possono cambiare con la piccola icona **Impostazioni** che compare quando la riga di stato è **espansa** (freccia a destra): vedi [Indicatori di stato](#Preferences-status-lights).
 
-The expanded status panel also has a button at the end of some rows to record a change, which resets the corresponding age: **Add** on the **Sensor** row records a sensor insertion. If your pump supports it, **Prime/Fill** appears on the **Cannula** (or **Patch pump**) and **Insulin** rows, and **Add** on the **Pump battery** row.
+Il pannello di stato espanso ha anche, alla fine di alcune righe, un pulsante per registrare un cambio, che azzera l'età corrispondente: **Aggiungi** nella riga **Sensore** registra l'inserimento di un sensore. Se il tuo micro lo supporta, **Carica/Riempi** compare nelle righe **Cannula** (o **Micro a patch**) e **Insulina**, e **Aggiungi** nella riga **Batteria micro**.
 
 ![Pannello di stato espanso con Carica/Riempi nelle righe Cannula e Insulina e Aggiungi nelle righe Sensore e Batteria micro](../images/main/main_status_row_expanded.png)
 
@@ -261,9 +261,9 @@ A seconda del micro che usi, potresti non avere tutte queste icone.
 
 #### Livello del sensore (batteria)
 
-Works for CGM with an additional transmitter such as MiaoMiao 2. (Tecnicamente il sensore deve inviare a xDrip le informazioni sul livello della batteria.)
+Funziona con un CGM con un trasmettitore aggiuntivo, come MiaoMiao 2. (Tecnicamente il sensore deve inviare a xDrip le informazioni sul livello della batteria.)
 
-Thresholds can be set in [Status lights](#Preferences-status-lights).
+Le soglie si possono impostare negli [Indicatori di stato](#Preferences-status-lights).
 
 (aaps-screens-main-graph)=
 
@@ -271,58 +271,58 @@ Thresholds can be set in [Status lights](#Preferences-status-lights).
 
 ![Grafico principale](../images/main/main_graph.png)
 
-The graph shows your blood glucose (BG) as read from your glucose monitor (CGM).
+Il grafico mostra la tua glicemia letta dal tuo sensore (CGM).
 
-Use scroll and pinch-zoom gestures on the graph to change the visible time frame.
+Usa lo scorrimento e lo zoom con due dita sul grafico per cambiare l'intervallo di tempo visibile.
 
-The green area reflects your target range.
+L'area verde indica il tuo intervallo target.
 
-This information is also shown on this graph :
+Questa informazione è mostrata anche in questo grafico:
 
-* Manual boluses: blue triangle just above the BG curve, pointing down at the reading of that moment, with the insulin amount
-* Carbs entries: orange triangle just below the BG curve, pointing up at the reading, with the carb amount. A meal entered with its bolus looks like one marker, split by the reading.
-* I triangoli hanno tre dimensioni (piccola, media, grande), secondo la quantità rispetto alla più grande della giornata. If there is no BG reading at that time (sensor gap), the triangle is drawn at the bottom of the graph.
+* Boli manuali: triangolo blu appena sopra la curva della glicemia, rivolto verso il basso sulla lettura di quel momento, con la quantità di insulina
+* Inserimenti di CHO: triangolo arancione appena sotto la curva della glicemia, rivolto verso l'alto sulla lettura, con la quantità di CHO. Un pasto inserito insieme al suo bolo appare come un unico segno, diviso dalla lettura.
+* I triangoli hanno tre dimensioni (piccola, media, grande), secondo la quantità rispetto alla più grande della giornata. Se in quel momento non c'è nessuna lettura della glicemia (vuoto del sensore), il triangolo è disegnato in fondo al grafico.
 * Controlli della glicemia e calibrazioni: disegnati al loro valore misurato, così puoi confrontarli con la curva del sensore
-* Target as defined in the profile or modified by temporary target: green line
+* Target come definito nel profilo o modificato da un Target Temporaneo: linea verde
 * Cambi profilo: icone a stella in alto nel grafico
-* Loop status: color band at the top of the graph when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus (in the screenshot: purple, then yellow). The history of these changes is listed in [Running mode](#AapsScreens-running-mode)
-* [SMBs](#Open-APS-features-super-micro-bolus-smb) are not drawn on the BG graph (there would be one every few minutes): they are shown on the [IOB graph](#aaps-screens-iob).
+* Stato del loop: fascia colorata in alto nel grafico quando la [modalità di esecuzione](#AapsScreens-loop-status) non è il loop chiuso: blu = loop aperto, viola = LGS, rosso = loop disabilitato, giallo = loop sospeso, grigio = micro disconnesso, arancione = superbolo (nella schermata: viola, poi giallo). La cronologia di questi cambiamenti è elencata in [Modalità esecuzione](#AapsScreens-running-mode)
+* Gli [SMB](#Open-APS-features-super-micro-bolus-smb) non sono disegnati sul grafico della glicemia (ce ne sarebbe uno ogni pochi minuti): sono mostrati nel [grafico dell'IOB](#aaps-screens-iob).
 
 Tocca un **Controllo BG** nel grafico per vedere il suo valore e la sua nota, se ne hai scritta una.
 
 (aaps-screens-graph-press-and-hold)=
 
-#### See the values at a given time
+#### Vedere i valori in un dato momento
 
-**Press and hold** the BG graph for a moment to see the values at one reading. A dot marks the nearest reading, a dashed line is drawn at that time in all the graphs, and a pop-up at the top of the graph shows:
+**Tieni premuto** per un momento il grafico della glicemia per vedere i valori di una lettura. Un punto indica la lettura più vicina, in tutti i grafici viene tracciata una linea tratteggiata in quel momento, e un pop-up in alto sul grafico mostra:
 
 * l'ora e il valore della glicemia
-* IOB, COB (only when it is above 0 g) and the basal rate at that time — the basal icon shows whether a temporary basal rate was running, as on the main screen
-* any bolus, SMB or carbs at that time, with the same triangles as in the graphs
+* IOB, COB (solo quando sono sopra 0 g) e la basale in quel momento: l'icona della basale indica se era in corso una basale temporanea, come nella schermata principale
+* eventuali boli, SMB o CHO in quel momento, con gli stessi triangoli dei grafici
 
-Keep your finger on the screen and move it left or right to go from one reading to the next. You feel a light tick at each reading, and the graph does not scroll while you do this. The pop-up stays for 2 seconds after you lift your finger.
+Tieni il dito sullo schermo e spostalo a sinistra o a destra per passare da una lettura alla successiva. Senti un leggero tocco a ogni lettura e il grafico non scorre mentre lo fai. Il pop-up resta per 2 secondi dopo che alzi il dito.
 
-This works the same way on the [additional graphs](#aaps-screens-additional-graphs) below the BG graph (IOB, COB...): press and hold any of them.
+Funziona allo stesso modo sui [grafici aggiuntivi](#aaps-screens-additional-graphs) sotto il grafico della glicemia (IOB, COB...): tieni premuto su uno qualsiasi.
 
-![Press and hold the BG graph: the pop-up shows time, BG, IOB and basal](../images/main/graph_press_and_hold.png)
+![Tieni premuto sul grafico della glicemia: il pop-up mostra ora, glicemia, IOB e basale](../images/main/graph_press_and_hold.png)
 
 (aaps-screens-graph-clock-change)=
 
-#### Clock changes
+#### Cambi di orario
 
-When the clock of the phone jumped, at a daylight saving change or in a new time zone, a dashed vertical line marks that moment in the BG graph, with a small clock icon at its foot. The same dashed line runs through the [additional graphs](#aaps-screens-additional-graphs) below.
+Quando l'orologio del telefono ha subito un salto, per il passaggio all'ora legale o in un nuovo fuso orario, una linea verticale tratteggiata segna quel momento nel grafico della glicemia, con una piccola icona di orologio alla base. La stessa linea tratteggiata attraversa i [grafici aggiuntivi](#aaps-screens-additional-graphs) qui sotto.
 
-![The clock-change marker: a dashed line with a clock icon, next to the now line](../images/main/graph_clock_change.png)
+![Il segnalino di cambio orario: una linea tratteggiata con un'icona di orologio, accanto alla linea dell'adesso](../images/main/graph_clock_change.png)
 
 (AapsScreens-activate-optional-information)=
 
-#### Activate optional information
+#### Attiva le informazioni opzionali
 
 Premi l'icona a **matita** nell'angolo in alto a destra del grafico per aprire le impostazioni del grafico:
 
 ![Impostazioni del grafico principale](../images/main/main_graph_settings.png)
 
-* **Graph height** adjusts how tall the graph is drawn.
+* **Altezza grafico** regola l'altezza del grafico.
 * **ACT** sovrappone la curva dell'attività dell'insulina: una linea continua giallo-verde <span style="background:#141218;color:#D3F166;padding:0 0.3em;border:1px solid #141218;border-radius:4px">━━━━</span> (da non confondere con la previsione UAM gialla tratteggiata)
 * **PRED** sovrappone le [linee di previsione](#aaps-screens-prediction-lines) (vedi sotto)
 
@@ -330,97 +330,97 @@ Premi l'icona a **matita** nell'angolo in alto a destra del grafico per aprire l
 
 #### Linee di previsione
 
-When **PRED** is on, AAPS draws its predictions as **dotted lines** to the right of the "now" line. Each prediction has its own color. The dark theme uses lighter shades of the same colors, and a line inside the green target range can look slightly greener.
+Quando **PRED** è attivo, AAPS disegna le sue previsioni come **linee tratteggiate** a destra della linea dell'"adesso". Ogni previsione ha il suo colore. Il tema scuro usa tonalità più chiare degli stessi colori, e una linea dentro l'area verde del target può sembrare leggermente più verde.
 
-| Linea                  | Tema chiaro                                                                                                                       | Tema scuro                                                                                                                         | Cosa prevede                |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| **IOB** (blu)          | <span style="background:#FFFFFF;color:#1E88E5;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#64B5F6;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | solo insulina               |
-| **COB** (arancione)    | <span style="background:#FFFFFF;color:#FB8C00;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#FFB74D;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | carbs on board              |
-| **UAM** (giallo)       | <span style="background:#FFFFFF;color:#C9BD60;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#E6D39A;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | unannounced meal            |
-| **ZT** (cyan)          | <span style="background:#FFFFFF;color:#00D2D2;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#4DD4D4;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | zero-temp (insulin stopped) |
-| **aCOB** (pale orange) | <span style="background:#FFFFFF;color:rgba(251,140,0,0.5);padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span> | <span style="background:#141218;color:rgba(255,183,77,0.5);padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span> | older AMA algorithm only    |
+| Linea                        | Tema chiaro                                                                                                                       | Tema scuro                                                                                                                         | Cosa prevede                      |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| **IOB** (blu)                | <span style="background:#FFFFFF;color:#1E88E5;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#64B5F6;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | solo insulina                     |
+| **COB** (arancione)          | <span style="background:#FFFFFF;color:#FB8C00;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#FFB74D;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | CHO attivi                        |
+| **UAM** (giallo)             | <span style="background:#FFFFFF;color:#C9BD60;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#E6D39A;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | pasto non dichiarato              |
+| **ZT** (azzurro)             | <span style="background:#FFFFFF;color:#00D2D2;padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span>             | <span style="background:#141218;color:#4DD4D4;padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span>              | temp a zero (insulina fermata)    |
+| **aCOB** (arancione pallido) | <span style="background:#FFFFFF;color:rgba(251,140,0,0.5);padding:0 0.3em;border:1px solid #CCCCCC;border-radius:4px">●●●●</span> | <span style="background:#141218;color:rgba(255,183,77,0.5);padding:0 0.3em;border:1px solid #141218;border-radius:4px">●●●●</span> | solo con il vecchio algoritmo AMA |
 
-When two predictions give the same values, their dots overlap and you only see one of the colors (for example, UAM on top of IOB when BG is flat).
+Quando due previsioni danno gli stessi valori, i loro punti si sovrappongono e vedi solo uno dei colori (per esempio UAM sopra IOB quando la glicemia è piatta).
 
 * Linea **COB** (arancione): [CHO attivi](CobCalculation.md) (in tutto AAPS l'arancione indica i COB e i carboidrati)
     
-    This prediction line shows where your BG (not where COB itself!) will go based on the current **Profile** settings, assuming that the deviations due to carb absorption remain constant. This line only appears if there are known COB.
+    Questa linea di previsione mostra dove andrà la tua glicemia (non i COB stessi!) in base alle impostazioni attuali del **Profilo**, supponendo che le deviazioni dovute all'assorbimento dei carboidrati restino costanti. Questa linea compare solo se ci sono CHO attivi noti.
 
-* **IOB** line (blue): insulin on board (blue is used throughout AAPS for IOB and insulin)
+* Linea **IOB** (blu): insulina attiva (in tutto AAPS il blu indica l'IOB e l'insulina)
     
-    This prediction line shows what would happen under the influence of insulin only. For example if you dialed in some insulin and then didn’t eat any carbs.
+    Questa linea di previsione mostra cosa succederebbe sotto l'effetto della sola insulina. Per esempio se hai fatto un bolo e poi non hai mangiato carboidrati.
 
-* **ZT** line (cyan): zero-temp (predicted BG if temporary basal rate at 0% would be set)
+* Linea **ZT** (azzurra): temp a zero (la glicemia prevista se fosse impostata una basale temporanea allo 0%)
     
-    This prediction line shows how the BG trajectory line would change if the pump stopped all insulin delivery (0% TBR). La linea si ferma quando sale sopra il tuo target.
+    Questa linea di previsione mostra come cambierebbe la traiettoria della glicemia se il micro fermasse tutta l'erogazione di insulina (TBR allo 0%). La linea si ferma quando sale sopra il tuo target.
     
-    *This line appears only when the [SMB](#Config-Builder-aps) algorithm is used.*
+    *Questa linea compare solo quando si usa l'algoritmo [SMB](#Config-Builder-aps).*
 
-* **UAM** line (yellow): [unannounced meals](#SensitivityDetectionAndCob-sensitivity-oref1)
+* Linea **UAM** (gialla): [pasti non dichiarati](#SensitivityDetectionAndCob-sensitivity-oref1)
     
-    Unannounced meals means that a significant increase in glucose levels due to meals, adrenaline or other influences is detected. Prediction line is similar to the **orange COB line**, but it assumes that the deviations will taper down at a constant rate (by extending the current rate of reduction).
+    Pasti non dichiarati significa che è stato rilevato un forte aumento della glicemia dovuto a pasti, adrenalina o altri fattori. La linea di previsione è simile alla **linea arancione dei COB**, ma suppone che le deviazioni diminuiscano a un ritmo costante (prolungando l'attuale ritmo di riduzione).
     
-    *This line appears only when the [SMB](#Config-Builder-aps) algorithm is used, **Enable UAM** is on in the OpenAPS SMB settings, and BG is rising more than insulin alone explains.*
+    *Questa linea compare solo quando si usa l'algoritmo [SMB](#Config-Builder-aps), **Abilita UAM** è attivo nelle impostazioni OpenAPS SMB e la glicemia sale più di quanto spieghi la sola insulina.*
 
-* **aCOB** line (pale, see-through orange): accelerated carbohydrate absorption
+* Linea **aCOB** (arancione pallido e trasparente): assorbimento accelerato dei carboidrati
     
     Simile ai COB, ma suppone una velocità fissa di assorbimento dei carboidrati di 10 mg/dL/5m (0,555 mmol/L/5m). Obsoleto e di utilità limitata.
     
-    *This line appears only when the older [AMA](#Config-Builder-aps) algorithm is used.*
+    *Questa linea compare solo quando si usa il vecchio algoritmo [AMA](#Config-Builder-aps).*
 
-Usually your real glucose curve ends up in the middle of these lines, or close to the one which makes assumptions that closest resemble your situation.
+Di solito la tua vera curva glicemica finisce in mezzo a queste linee, oppure vicino a quella le cui ipotesi assomigliano di più alla tua situazione.
 
 (aaps-screens-how-predictions-become-a-dosing-decision)=
 
 #### Come AAPS trasforma le previsioni in una decisione di dosaggio
 
-AAPS doesn't dose insulin based on your current BG alone — every loop cycle (roughly every 5 minutes) it looks at all of the prediction lines above together and works out the safest course of action.
+AAPS non eroga insulina basandosi solo sulla tua glicemia attuale: a ogni ciclo del loop (circa ogni 5 minuti) guarda insieme tutte le linee di previsione qui sopra e trova la linea d'azione più sicura.
 
-The core rule is **safety first**: if *any* prediction line, in any time frame, dips below your low safety threshold, AAPS issues a zero-temp (0% temporary basal rate) and withholds further insulin, even if your current BG is high. Only once every prediction line stays above that threshold will AAPS consider giving more insulin.
+La regola di base è **prima di tutto la sicurezza**: se *una qualsiasi* linea di previsione, in qualunque intervallo di tempo, scende sotto la tua soglia di sicurezza per la glicemia bassa, AAPS imposta una temp a zero (basale temporanea allo 0%) e non eroga altra insulina, anche se la tua glicemia attuale è alta. Solo quando ogni linea di previsione resta sopra quella soglia, AAPS valuta se erogare altra insulina.
 
-When it is safe to give more insulin, AAPS looks at where BG is ultimately predicted to end up (the **eventual BG**) across the blended predictions, and works out how much correction is needed to bring that eventual BG back to target — delivered either as an increased temporary basal rate, or (if the oref1/[SMB](#Open-APS-features-super-micro-bolus-smb) algorithm is enabled) as a small immediate bolus. If BG is high now but is already trending down enough on its own, AAPS will hold off, or may even reduce the basal rate, rather than add insulin that would only push a later low even lower.
+Quando è sicuro erogare altra insulina, AAPS guarda dove la glicemia è prevista arrivare alla fine (la **glicemia finale prevista**, eventual BG) nelle previsioni combinate, e calcola quanta correzione serve per riportarla al target: la eroga con una basale temporanea aumentata oppure (se l'algoritmo oref1/[SMB](#Open-APS-features-super-micro-bolus-smb) è attivo) con un piccolo bolo immediato. Se la glicemia ora è alta ma sta già scendendo abbastanza da sola, AAPS aspetta, o può perfino ridurre la basale, invece di aggiungere insulina che spingerebbe ancora più in basso un'ipoglicemia successiva.
 
-For worked examples of this decision logic with real screenshots, see the [dosing scenarios in the Clinician's guide](#clinicianguide-dosing-scenarios) — they were written for a clinician audience but apply to any AAPS user.
+Per esempi pratici di questa logica decisionale con schermate reali, vedi gli [scenari di dosaggio nella guida per i clinici](#clinicianguide-dosing-scenarios): sono scritti per i clinici, ma valgono per qualsiasi utente di AAPS.
 
-*For the full technical treatment of how these predictions and the resulting dosing decision are calculated, see [OpenAPS's determine-basal documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html).*
+*Per la spiegazione tecnica completa di come vengono calcolate queste previsioni e la decisione di dosaggio che ne risulta, vedi la [documentazione di determine-basal di OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html) (in inglese).*
 
 #### Basali
 
-A **solid blue** line shows the basal delivery of your pump and reflects the actual delivery over time.
+Una linea **blu continua** mostra la basale erogata dal tuo micro e riflette l'erogazione reale nel tempo.
 
-The **dotted blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+La linea **blu tratteggiata** mostra quale sarebbe la basale se non ci fossero modifiche temporanee della basale (TBR).
 
-When the standard basal rate is given, the area under the curve is shown in dark blue. When the basal rate is temporarily adjusted (increased or decreased), the area under the curve is shown in light blue.
+Quando viene erogata la basale standard, l'area sotto la curva è blu scuro. Quando la basale viene modificata temporaneamente (aumentata o diminuita), l'area sotto la curva è azzurra.
 
 #### Attività
 
 La linea **gialla sottile** mostra l'attività dell'insulina.
 
-It is based on the expected drop in BG of the insulin in your system if no other factors (like carbs) were present.
+Si basa sul calo di glicemia atteso dall'insulina presente nel tuo corpo, se non ci fossero altri fattori (come i carboidrati).
 
 (AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
 
 ### Sezione E - Grafici aggiuntivi
 
-You can activate additional graphs below the main graph. When in [Simple Mode](#preferences-simple-mode), additional graphs are preset and cannot be changed. Switch off **Simple Mode** if you wish to set your own configuration of additional graphs.
+Puoi attivare dei grafici aggiuntivi sotto il grafico principale. In [Modalità semplice](#preferences-simple-mode) i grafici aggiuntivi sono preimpostati e non si possono cambiare. Disattiva la **Modalità semplice** se vuoi impostare da solo la configurazione dei grafici aggiuntivi.
 
-The additional graphs follow the main graph: when you scroll or zoom the BG graph, they move with it. A sideways drag on an additional graph also scrolls all the graphs. They have no time labels of their own — read the time on the BG graph.
+I grafici aggiuntivi seguono il grafico principale: quando fai scorrere o zoom sul grafico della glicemia, si muovono con lui. Anche trascinando di lato un grafico aggiuntivo, tutti i grafici scorrono. Non hanno etichette dell'ora proprie: leggi l'ora sul grafico della glicemia.
 
 Per configurare un grafico aggiuntivo, premi l'icona a **matita** nel suo angolo in alto a destra:
 
-![Additional graph settings](../images/main/main_additional_graph_settings.png)
+![Altre impostazioni dei grafici](../images/main/main_additional_graph_settings.png)
 
-Select the chips corresponding to the data you want to see on this graph; the **Remove** button deletes the graph.
+Seleziona i chip corrispondenti ai dati che vuoi vedere in questo grafico; il pulsante **Rimuovi** elimina il grafico.
 
 Per creare un altro grafico, premi **Aggiungi grafico** sotto l'ultimo grafico e seleziona i suoi chip nello stesso modo:
 
 ![Aggiungi grafico](../images/main/graph_add.png)
 
-The new graph is added below the others — here a second additional graph with **SENS%** and **DEV**:
+Il nuovo grafico è aggiunto sotto gli altri: qui un secondo grafico aggiuntivo con **SENS%** e **DEV**:
 
 ![Schermata principale con un secondo grafico aggiuntivo](../images/main/main_screen_additional_graph.png)
 
-Most users find the following configuration of additional graphs to be adequate :
+La maggior parte degli utenti trova adeguata questa configurazione dei grafici aggiuntivi:
 
 * Grafico 1 con IOB, BAS
 * Grafico 2 con COB, Variazione di sensibilità
@@ -428,143 +428,143 @@ Most users find the following configuration of additional graphs to be adequate 
 
 #### Insulina assoluta (ABS)
 
-Active insulin including boluses **and basal**.
+Insulina attiva, inclusi i boli **e la basale**.
 
 (aaps-screens-iob)=
 
 #### Insulina attiva (IOB)
 
-Shows the insulin you have on board (= active insulin in your body). It includes insulin from bolus and temporary basal (**but excludes basal rates set in your profile**).
+Mostra l'insulina attiva (IOB) nel tuo corpo, cioè quella ancora in azione. Comprende l'insulina dei boli e delle basali temporanee (**ma esclude le basali impostate nel tuo profilo**).
 
-If there were no [SMBs](#Open-APS-features-super-micro-bolus-smb), no boluses and no TBR during DIA time this would be zero.
+Se durante il tempo DIA non ci fossero stati [SMB](#Open-APS-features-super-micro-bolus-smb), né boli, né TBR, questo valore sarebbe zero.
 
-SMBs are shown on this graph as blue triangles, in three sizes following the amount compared with the largest SMB of the day.
+Gli SMB sono mostrati in questo grafico come triangoli blu, in tre dimensioni secondo la quantità rispetto al più grande SMB della giornata.
 
-IOB can be negative if you have no remaining bolus and zero/low temp for a longer time.
+L'IOB può essere negativo se non hai più insulina da boli e per un tempo lungo hai una basale temporanea a zero o bassa.
 
-Decaying depends on your [DIA and insulin type settings](#Config-Builder-insulin-dia).
+Il decadimento dipende dalle tue [impostazioni di DIA e del tipo di insulina](#Config-Builder-insulin-dia).
 
 #### CHO attivi (COB)
 
-Shows the carbs you have on board (= active, not yet decayed carbs in your body).
+Mostra i CHO attivi (COB), cioè i carboidrati nel tuo corpo non ancora assorbiti del tutto.
 
-Decaying depends on the [deviations the algorithm detects](../DailyLifeWithAaps/CobCalculation.md).
+Il decadimento dipende dalle [deviazioni rilevate dall'algoritmo](../DailyLifeWithAaps/CobCalculation.md).
 
-If it detects a higher carb absorption than expected, insulin would be given and this will increase IOB (more or less, depending on your safety settings).
+Se rileva un assorbimento di carboidrati più alto del previsto, verrà erogata insulina e l'IOB aumenterà (più o meno, a seconda delle tue impostazioni di sicurezza).
 
 #### Variazione di sensibilità (SENS%)
 
 Mostra la sensibilità rilevata da [Autosens](#Open-APS-features-autosens).
 
-Sensitivity is a calculation of sensitivity to insulin as a result of exercise, hormones etc.
+La sensibilità è un calcolo della sensibilità all'insulina, che cambia con l'attività fisica, gli ormoni ecc.
 
-Note, you need to be in [Objective 8](#objectives-objective8) in order to let Sensitivity Detection/[Autosens](#Open-APS-features-autosens) automatically adjust the amount of insulin delivered. Before reaching that objective, the line in your graph is displayed for information only.
+Nota: devi essere all'[Obiettivo 8](#objectives-objective8) perché il Rilevamento sensibilità/[Autosens](#Open-APS-features-autosens) possa adattare in automatico la quantità di insulina erogata. Prima di raggiungere quell'obiettivo, la linea nel tuo grafico è mostrata solo a titolo informativo.
 
 ### Sensibilità variabile (VSENS)
 
-Mostra la sensibilità calcolata da [DynamicISF](../DailyLifeWithAaps/DynamicISF.md). Only populated if you use this feature.
+Mostra la sensibilità calcolata da [DynamicISF](../DailyLifeWithAaps/DynamicISF.md). Viene popolato solo se usi questa funzione.
 
 (screen-heart-rate-steps)=
 
-#### Heart rate (HR) & Steps
+#### Frequenza cardiaca (HR) & Passi
 
-Questi dati possono essere disponibili se usi uno [smartwatch Wear](../WearOS/WearOsSmartwatch.md). Enable them on **AAPS** Wear app and give permission for health data.
+Questi dati possono essere disponibili se usi uno [smartwatch Wear](../WearOS/WearOsSmartwatch.md). Attivali nell'app **AAPS** Wear e concedi il permesso per i dati sulla salute.
 
-Steps are drawn as columns, and the heart rate as a curved line that breaks where the watch sent no data.
+I passi sono disegnati come colonne e la frequenza cardiaca come una linea curva che si interrompe dove lo smartwatch non ha inviato dati.
 
 #### Deviazioni (DEV)
 
 * Le barre **grigie** mostrano una deviazione dovuta ai carboidrati.
-* **Green** bars show that BG is higher than the algorithm expected it to be. Green bars are used to increase resistance in [Autosens](#Open-APS-features-autosens).
-* **Red** bars show that BG is lower than the algorithm expected. Red bars are used to increase sensitivity in [Autosens](#Open-APS-features-autosens).
+* Le barre **verdi** mostrano che la glicemia è più alta di quanto l'algoritmo si aspettava. Le barre verdi indicano un aumento della resistenza in [Autosens](#Open-APS-features-autosens).
+* Le barre **rosse** mostrano che la glicemia è più bassa di quanto l'algoritmo si aspettava. Le barre rosse indicano un aumento della sensibilità in [Autosens](#Open-APS-features-autosens).
 * Le barre **gialle** mostrano una deviazione dovuta a UAM.
-* **Black** bars show small deviations not taken into account for sensitivity
+* Le barre **nere** mostrano piccole deviazioni che non vengono considerate per la sensibilità
 
 #### Impatto sulla glicemia (-BGI)
 
-This line shows the degree to which BG ‘should’ rise or fall based on insulin activity alone.
+Questa linea mostra di quanto la glicemia "dovrebbe" salire o scendere in base alla sola attività dell'insulina.
 
 ![Deviazioni e BGI](../images/main/graph_dev_bgi.png)
 
-It is a good combination to display this line along with the Deviation bars. Usano la stessa scala, ma diversa da quella degli altri dati opzionali, quindi è meglio mostrarle in un grafico separato, come sopra. Comparing the BGI line and the Deviation bars is another way to understand how **BG** fluctuates. Here, at the time marked **1**, the Deviation bars are well above the BGI line: BG rises more than insulin activity alone explains (for example after carbs). At the time marked **2**, the Deviation bars are below zero (red): BG is lower than the algorithm expected.
+È utile mostrare questa linea insieme alle barre delle Deviazioni. Usano la stessa scala, ma diversa da quella degli altri dati opzionali, quindi è meglio mostrarle in un grafico separato, come sopra. Confrontare la linea BGI e le barre delle Deviazioni è un altro modo per capire come cambia la **glicemia**. Qui, nel momento segnato con **1**, le barre delle Deviazioni sono molto sopra la linea BGI: la glicemia sale più di quanto spieghi la sola attività dell'insulina (per esempio dopo i carboidrati). Nel momento segnato con **2**, le barre delle Deviazioni sono sotto lo zero (rosse): la glicemia è più bassa di quanto l'algoritmo si aspettava.
 
-### Section F - QuickLaunch toolbar
+### Sezione F - Barra QuickLaunch
 
-![QuickLaunch toolbar](../images/main/main_quicklaunch_toolbar.png)
+![Barra QuickLaunch](../images/main/main_quicklaunch_toolbar.png)
 
-The floating toolbar at the bottom of the screen holds your **[QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md)** actions. The small **gear** opens the QuickLaunch configuration where you choose which buttons are shown (treatments, careportal entries, CGM actions, the screens of the **Manage** sheet, [Quick Wizard](../DailyLifeWithAaps/QuickWizards.md) buttons, [Scenes](../DailyLifeWithAaps/Scenes.md) and more).
+La barra mobile in fondo alla schermata contiene le tue azioni **[QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md)**. Il piccolo **ingranaggio** apre la configurazione di QuickLaunch, dove scegli quali pulsanti mostrare (trattamenti, voci del Careportal, azioni del CGM, le schermate del foglio **Gestisci**, i pulsanti [Assistente Rapido](../DailyLifeWithAaps/QuickWizards.md), le [Scene](../DailyLifeWithAaps/Scenes.md) e altro).
 
-A typical configuration is shown above: **Insulin**, **Carbs** and the **Bolus wizard**.
+Qui sopra vedi una configurazione tipica: **Insulina**, **CHO** e **Calcolatore**.
 
-While the pump is **disconnected**, the treatment buttons stay in the toolbar, for example to record insulin given with a pen (see [Insulin](#aaps-screens-buttons-insulin) below). The same actions are also available in the [Treatments sheet](#aaps-screens-treatments-sheet) of the bottom navigation.
+Mentre il micro è **disconnesso**, i pulsanti dei trattamenti restano nella barra, per esempio per registrare l'insulina fatta con una penna (vedi [Insulina](#aaps-screens-buttons-insulin) più sotto). Le stesse azioni sono disponibili anche nel [foglio Trattamenti](#aaps-screens-treatments-sheet) della navigazione in basso.
 
 (aaps-screens-buttons-insulin)=
 
-#### Insulin
+#### Insulina
 
-![Insulin dialog](../images/v4/Screens/insulin_dialog.png)
+![Finestra dell'insulina](../images/v4/Screens/insulin_dialog.png)
 
-To give a certain amount of insulin without using the [bolus calculator](#aaps-screens-bolus-wizard).
+Per erogare una certa quantità di insulina senza usare il [Calcolatore](#aaps-screens-bolus-wizard).
 
-By enabling **Start Eating soon TT**, you can automatically start your [eating soon temp target](#TempTargets-eating-soon-temp-target).
+Attivando **Avvia TT Pasto a breve**, puoi avviare automaticamente il tuo [Target Temporaneo Pasto a breve](#TempTargets-eating-soon-temp-target).
 
-Se non vuoi fare il bolo con il micro ma vuoi registrare una quantità di insulina (ad esempio insulina fatta con la penna), attiva "**Il bolo sarà solo registrato (non erogato dal micro)**". An additional **Time** row, set to **Now**, lets you record an insulin injection made in the past: use **-** / **+** to change it, or tap the chevron to type the minutes or pick a date and time.
+Se non vuoi fare il bolo con il micro ma vuoi registrare una quantità di insulina (ad esempio insulina fatta con la penna), attiva "**Il bolo sarà solo registrato (non erogato dal micro)**". Una riga **Ora** aggiuntiva, impostata su **Adesso**, ti permette di registrare un'iniezione di insulina fatta nel passato: usa **-** / **+** per cambiarla, oppure tocca la freccia per scrivere i minuti o scegliere data e ora.
 
 ![La riga Ora, chiusa](../images/v4/Screens/insulin_dialog_record_only_time.png) ![La riga Ora, aperta con la freccia](../images/v4/Screens/insulin_dialog_time_open.png)
 
-You can use the **+0.5 / +1.0 / +2.0** buttons to quickly increase the insulin quantity. The increment values can be changed in the [Bolus wizard settings](#Preferences-deliver-this-part-of-bolus-wizard-result).
+Puoi usare i pulsanti **+0,5 / +1,0 / +2,0** per aumentare in fretta la quantità di insulina. I valori degli incrementi si possono cambiare nelle [impostazioni del Calcolatore](#Preferences-deliver-this-part-of-bolus-wizard-result).
 
-The insulin dialog can be used when the pump is suspended or disconnected as well, e.g. to record insulin injected with a pen. In questo caso "**Il bolo sarà solo registrato (non erogato dal micro)**" è forzato su attivo (mostrato in rosso) e compaiono altri campi per scegliere il tipo di insulina e uno scostamento di **Ora** per un'iniezione fatta in passato:
+La finestra dell'insulina si può usare anche quando il micro è sospeso o disconnesso, per esempio per registrare l'insulina iniettata con una penna. In questo caso "**Il bolo sarà solo registrato (non erogato dal micro)**" è forzato su attivo (mostrato in rosso) e compaiono altri campi per scegliere il tipo di insulina e uno scostamento di **Ora** per un'iniezione fatta in passato:
 
-![Insulin dialog with pump disconnected](../images/main/insulin_dialog_pump_disconnected.png)
+![Finestra dell'insulina con il micro disconnesso](../images/main/insulin_dialog_pump_disconnected.png)
 
-#### Carbs
+#### CHO
 
-![Carbs dialog](../images/v4/Screens/carbs_dialog.png)
+![Finestra dei CHO](../images/v4/Screens/carbs_dialog.png)
 
-To record carbs without bolusing.
+Per registrare i CHO senza fare un bolo.
 
-Certain [pre-set temporary targets](#TempTargets-hypo-temp-target) (Hypo, Eating soon, Activity) can be started directly with the switches on top.
+Alcuni [Target Temporanei preimpostati](#TempTargets-hypo-temp-target) (Ipoglicemia, Pasto a breve, Attività) si possono avviare direttamente con gli interruttori in alto.
 
-**Carb time**: When will you / have you been eating carbs.
+**Tempo Carbo**: quando mangerai / hai mangiato i carboidrati.
 
-**Durata**: da usare per i ["carboidrati estesi"](ExtendedCarbs.md). This row is folded, so that you do not type the grams into it by mistake: use **-** / **+** to change it, or tap the chevron to open it and type a value.
+**Durata**: da usare per i ["carboidrati estesi"](ExtendedCarbs.md). Questa riga è chiusa, così non scrivi per errore i grammi al suo interno: usa **-** / **+** per cambiarla, oppure tocca la freccia per aprirla e scrivere un valore.
 
-You can use the **+5 / +10 / +20** buttons to quickly increase the carb amount.
+Puoi usare i pulsanti **+5 / +10 / +20** per aumentare in fretta la quantità di CHO.
 
 #### Assistente Rapido
 
-Easily enter amount of carbs and set calculation basics with a single pre-configured button.
+Inserisci facilmente la quantità di CHO e imposta le basi del calcolo con un solo pulsante preconfigurato.
 
 I dettagli si impostano in [Assistente Rapido](../DailyLifeWithAaps/QuickWizards.md).
 
 (aaps-screens-treatments-sheet)=
 
-### Section G - Bottom navigation
+### Sezione G - Navigazione in basso
 
 La barra di navigazione in basso dà accesso a:
 
-* **Treatments** — a quick-actions sheet with your treatment actions:
+* **Trattamenti**: un foglio di azioni rapide con le tue azioni sui trattamenti:
     
-    ![Treatments sheet](../images/v4/Screens/treatments_sheet.png)
+    ![Foglio Trattamenti](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenes** — shown only when you have at least one [scene](../DailyLifeWithAaps/Scenes.md) or an **Automation** rule marked as **User action**. It opens a sheet from which you can start them; items that cannot start right now are dimmed, with the reason. The **pencil** at the top of the sheet opens **Manage → Scenes**.
+* **Scene**: compare solo se hai almeno una [scena](../DailyLifeWithAaps/Scenes.md) o una regola di **Automazione** contrassegnata come **Azione utente**. Apre un foglio da cui puoi avviarle; le voci che ora non si possono avviare sono in grigio, con il motivo. La **matita** in alto nel foglio apre **Gestisci → Scene**.
 
-* **Manage** — the hub for everything you manage in **AAPS**: Profile, Insulin settings, Temp Target, QuickWizard, Scenes, Automation, Food, Site Rotation, Pump and Authorized clients. Below them are device and basal actions such as Sensor Insert and Temp Basal. Some items only appear when they apply to your setup — for example Prime/Fill and battery change depend on your pump, and Temp Basal, Extended Bolus and the Careportal entries are hidden in [Simple Mode](#preferences-simple-mode):
+* **Gestisci**: il centro di tutto ciò che gestisci in **AAPS**: Profilo, Impostazioni insulina, Target Temporaneo, Assistente Rapido, Scene, Automazione, Cibo, Rotazione del Sito, Micro e Client autorizzati. Sotto ci sono le azioni sui dispositivi e sulla basale, come Inserimento sensore e Basale temporanea. Alcune voci compaiono solo se valgono per la tua configurazione: per esempio Carica/Riempi e il cambio della batteria dipendono dal tuo micro, e Basale temporanea, Bolo esteso e le voci del Careportal sono nascoste in [Modalità semplice](#preferences-simple-mode):
     
-    ![Manage sheet](../images/v4/Screens/manage_sheet.png)
+    ![Foglio Gestisci](../images/v4/Screens/manage_sheet.png)
 
-* **Objectives** — your progress through the [Objectives](../SettingUpAaps/CompletingTheObjectives.md); a badge shows how many are completed. This item disappears once all objectives are finished, and is not present on **AAPSClient**.
+* **Obiettivi**: i tuoi progressi negli [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md); un badge indica quanti sono completati. Questa voce scompare quando tutti gli obiettivi sono finiti, e non c'è in **AAPSClient**.
 
 (aaps-screens-notifications)=
 
 #### Notifiche
 
-A **notification bubble** may appear above the bottom bar, on the right. It collects the active notifications of **AAPS**; the small number shows how many there are. Its color follows the most important one: red for an urgent message, green for a simple information.
+Sopra la barra in basso, a destra, può comparire una **bolla delle notifiche**. Raccoglie le notifiche attive di **AAPS**; il numero piccolo indica quante sono. Il suo colore segue la più importante: rosso per un messaggio urgente, verde per una semplice informazione.
 
 ![Schermata principale con la bolla delle notifiche](../images/main/main_screen_notification_bubble.png)
 
-Tap the bubble to open the **Notification** panel. Ogni messaggio mostra l'ora in cui è stato generato. Press **Dismiss** below a message to remove it; some messages have another button instead, to take you to the setting that needs your attention.
+Tocca la bolla per aprire il pannello delle **Notifiche**. Ogni messaggio mostra l'ora in cui è stato generato. Premi **Ignora** sotto un messaggio per rimuoverlo; alcuni messaggi hanno invece un altro pulsante, che ti porta all'impostazione che richiede la tua attenzione.
 
 ![Pannello delle notifiche con un messaggio e il suo pulsante Ignora](../images/main/notification_panel.png)
 
@@ -580,61 +580,61 @@ Quando vuoi fare un bolo per un pasto, di solito lo fai da qui.
 
 ### Sezione I
 
-L'intestazione **Calcolo** mostra il bolo calcolato. If the amount of insulin on board already exceeds the calculated bolus then it will just display the amount of carbs still required.
+L'intestazione **Calcolo** mostra il bolo calcolato. Se l'insulina attiva supera già il bolo calcolato, verrà mostrata solo la quantità di CHO ancora necessari.
 
-The bolus calculator can be used whatever your current **BG**, including when it is too high or too low. If **BG** is above target, a correction is added to the meal bolus. If **BG** is below target, the bolus is reduced and, if the insulin already on board is more than needed, the calculator tells you how many carbs are still required instead of proposing insulin.
+Il Calcolatore si può usare con qualsiasi **glicemia**, anche quando è troppo alta o troppo bassa. Se la **glicemia** è sopra il target, al bolo del pasto viene aggiunta una correzione. Se la **glicemia** è sotto il target, il bolo viene ridotto e, se l'insulina già attiva è più di quella necessaria, il Calcolatore ti dice quanti CHO servono ancora, invece di proporre insulina.
 
-La riga di icone sotto l'intestazione mostra quali dati entrano nel calcolo (glicemia, andamento, IOB, target temporaneo, COB). Pressing an icon enables / disables this entry from the calculation; the **(i)** icon shows the detailed numbers behind the calculation.
+La riga di icone sotto l'intestazione mostra quali dati entrano nel calcolo (glicemia, andamento, IOB, target temporaneo, COB). Premendo un'icona questa voce viene inclusa / esclusa dal calcolo; l'icona **(i)** mostra i numeri dettagliati del calcolo.
 
-#### Combinations of COB and IOB and what they mean
+#### Combinazioni di COB e IOB e cosa significano
 
-* For safety reasons, the IOB input cannot be disabled when COB is enabled as you might run the risk of too much insulin as **AAPS** is not accounting for what’s already given.
-* If you enable COB and IOB, unabsorbed carbs that are not already covered with insulin + all insulin that has been delivered as TBR or SMB will be taken into account.
-* If you enable IOB without COB, **AAPS** takes account of already delivered insulin but won’t cover that off against any carbs still to be absorbed. This leads to a 'missing carbs' notice.
-* If you bolus for **additional food** shortly after a meal bolus (e.g. additional dessert) it can be helpful to **disable all inputs**. This way just the new carbs are being added as the main meal won't necessarily be absorbed so IOB won't match COB accurately shortly after a meal bolus.
-* For safety reasons, a **temporary target** is only included in the calculation if you enable its input manually.
+* Per sicurezza, l'IOB non si può disattivare quando i COB sono attivi, perché rischieresti di avere troppa insulina: **AAPS** non terrebbe conto di quella già erogata.
+* Se attivi COB e IOB, vengono considerati i carboidrati non assorbiti non ancora coperti dall'insulina + tutta l'insulina erogata come TBR o SMB.
+* Se attivi l'IOB senza i COB, **AAPS** tiene conto dell'insulina già erogata ma non la confronta con i carboidrati ancora da assorbire. Questo porta a un avviso di "CHO mancanti".
+* Se fai un bolo per **cibo aggiuntivo** poco dopo un bolo per il pasto (per esempio un dolce in più), può essere utile **disattivare tutti i dati in ingresso**. In questo modo vengono aggiunti solo i nuovi CHO, perché il pasto principale non sarà necessariamente assorbito del tutto e subito dopo il bolo del pasto l'IOB non corrisponderà con precisione ai COB.
+* Per sicurezza, un **Target Temporaneo** è incluso nel calcolo solo se attivi manualmente la sua voce.
 
 (AapsScreens-section-j)=
 
 ### Sezione J - Campi di inserimento
 
-In the **Carbs** field, you add your estimate of the amount of carbs, **in grams**, that you want to bolus for; the **+** buttons below it add carbs quickly. **AAPS** only works with grams: if you count in bread units or exchanges (*e.g.* DAFNE "CHO" exchanges), convert them to grams before entering them. See the [note about bread units](#your-aaps-profile-insulin-to-carbs-ratio) on the profile page.
+Nel campo **CHO** inserisci la tua stima dei carboidrati, **in grammi**, per cui vuoi fare il bolo; i pulsanti **+** sotto servono ad aggiungerli in fretta. **AAPS** funziona solo con i grammi: se conti in unità di pane o scambi (*es.* gli scambi "CHO" di DAFNE), convertili in grammi prima di inserirli. Vedi la [nota sulle unità di pane](#your-aaps-profile-insulin-to-carbs-ratio) nella pagina del profilo.
 
 #### Tipo di carboidrati: pane, dolce o pizza
 
-Below the **Carbs** field, the **Bread**, **Cake** and **Pizza** buttons tell **AAPS** how fast the meal is absorbed. With **Cake** and **Pizza**, the bolus covers only a part of the carbs now and the rest is added later as eCarbs. See [Carbs type: bread, cake or pizza](#AapsScreens-carbs-type) on the Extended carbs page for the percentages and timing.
+Sotto il campo **CHO**, i pulsanti **Pane**, **Dolce** e **Pizza** dicono ad **AAPS** con che velocità viene assorbito il pasto. Con **Dolce** e **Pizza**, il bolo copre subito solo una parte dei carboidrati e il resto viene aggiunto dopo come eCarbs. Vedi [Tipo di carboidrati: pane, dolce o pizza](#AapsScreens-carbs-type) nella pagina Carboidrati estesi (eCarbs) per le percentuali e i tempi.
 
 La riga **Correzione** serve se vuoi modificare la dose finale per qualche motivo.
 
-Only the **Carbs** field is always open. The other rows (**Correction**, **Carb time**, **BG** and **Use percentage**) are folded: they show their value with **-** / **+** buttons, so you can change it in small steps. Tap the chevron to open a row and type a value, and tap it again to close the row. This avoids typing grams into the **Correction** field by mistake.
+Solo il campo **CHO** è sempre aperto. Le altre righe (**Correzione**, **Tempo Carbo**, **BG** e **Usa percentuale**) sono chiuse: mostrano il loro valore con i pulsanti **-** / **+**, così lo puoi cambiare a piccoli passi. Tocca la freccia per aprire una riga e scrivere un valore, e toccala di nuovo per chiuderla. Così eviti di scrivere per errore dei grammi nel campo **Correzione**.
 
-![Folded rows in the bolus wizard](../images/v4/Screens/bolus_wizard_bottom.png)
+![Righe chiuse nel Calcolatore](../images/v4/Screens/bolus_wizard_bottom.png)
 
-Tap anywhere on the **Profile** row to open the list of your profiles, then tap a name to use that profile for this calculation.
+Tocca un punto qualsiasi della riga **Profilo** per aprire l'elenco dei tuoi profili, poi tocca un nome per usare quel profilo in questo calcolo.
 
-![The list of profiles in the bolus wizard](../images/v4/Screens/bolus_wizard_profile_list.png)
+![L'elenco dei profili nel Calcolatore](../images/v4/Screens/bolus_wizard_profile_list.png)
 
-The **Carb time** field is for pre-bolusing so you can tell the system that there will be a delay before the carbs are to be expected. You can put a negative number in this field if you are bolusing for past carbs.
+Il campo **Tempo Carbo** serve per il pre-bolo: permette di dire al sistema che i carboidrati arriveranno dopo un po' di tempo. Puoi inserire un numero negativo in questo campo se stai facendo un bolo per carboidrati già assunti.
 
-**Set alarm** (eating reminder): when a carb time in the future is entered, a "**Set alarm**" switch appears so that you are reminded at the given time, when to eat the carbs you have input into **AAPS**:
+**Imposta allarme** (promemoria per mangiare): quando inserisci un tempo dei carboidrati nel futuro, compare un interruttore "**Imposta allarme**" che ti ricorda, all'ora indicata, di mangiare i carboidrati che hai inserito in **AAPS**:
 
-![Set alarm for future carbs](../images/v4/Screens/bolus_wizard_set_alarm.png)
+![Imposta allarme per i CHO futuri](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-The reminder starts when the bolus has been delivered. While it runs, a **Time to eat** bar on the main screen counts down, with **Stop** and **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Besides **Silence alarm** (the screen stays open) and **Silence and close**, the alarm screen offers **+5 min**, which starts a new five-minute wait. Once it has rung, the bar reads *The time is up* with **+5 min** and **Dismiss**; **Silence and close** removes the bar too. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
+Il promemoria parte quando il bolo è stato erogato. Mentre è in corso, sulla schermata principale una barra **È ora di mangiare** fa il conto alla rovescia, con **Stop** e **+5 min**. **+5 min** sposta di cinque minuti più avanti la fine dell'attesa, e la barra mostra l'attesa totale. Quando arriva il momento, il promemoria suona con un suono tutto suo, un dolce timer da cucina. Oltre a **Silenzia allarme** (la schermata resta aperta) e **Silenzia e chiudi**, la schermata dell'allarme offre **+5 min**, che avvia una nuova attesa di cinque minuti. Dopo che ha suonato, la barra mostra *Il tempo è scaduto* con **+5 min** e **Ignora**; anche **Silenzia e chiudi** rimuove la barra. Mentre il promemoria è attivo, una notifica sul telefono dice quando suona, per esempio *Suona a 19:25*, e mostra il tempo rimasto nella sua intestazione; l'orologio non mostra questa notifica una seconda volta. La barra e l'allarme sono mostrati anche su **AAPSClient** e sull'[orologio](#WearOsSmartwatch-wizard-carb-time). Il promemoria non crea un timer nell'app orologio del telefono. Se Android non permette ad **AAPS** di impostare allarmi, il Calcolatore ti chiede di consentire *Sveglie e promemoria* per **AAPS** nelle impostazioni di Android. La campanella non è disponibile per un tempo dei carboidrati nel passato.
 
-![The Time to eat bar on the main screen, with +5 min and Stop](../images/main/main_eat_reminder_bar.png)
+![La barra È ora di mangiare sulla schermata principale, con +5 min e Stop](../images/main/main_eat_reminder_bar.png)
 
-![The Time to eat alarm screen: +5 min, Silence alarm, Silence and close](../images/main/eat_reminder_alarm.png)
+![La schermata dell'allarme È ora di mangiare: +5 min, Silenzia allarme, Silenzia e chiudi](../images/main/eat_reminder_alarm.png)
 
-Il campo **BG** di solito è già compilato con l'ultima lettura del tuo CGM. If you don't have a working CGM then it will be blank. Quando la lettura è recente, la riga **BG** resta chiusa. The field follows new readings while the wizard is open, until you change it yourself.
+Il campo **BG** di solito è già compilato con l'ultima lettura del tuo CGM. Se non hai un CGM funzionante, resterà vuoto. Quando la lettura è recente, la riga **BG** resta chiusa. Il campo segue le nuove letture mentre il Calcolatore è aperto, finché non lo cambi tu.
 
-The result button at the bottom shows the proposed bolus; pressing it asks for confirmation before any insulin is delivered. While the confirmation is waiting, the loop gives no SMB, so the bolus you confirm is still right. If an SMB is being delivered at that moment, **OK** waits until it has finished.
+Il pulsante del risultato in fondo mostra il bolo proposto; premendolo viene chiesta una conferma prima di erogare qualsiasi insulina. Mentre la conferma è in attesa, il loop non eroga SMB, così il bolo che confermi resta corretto. Se in quel momento viene erogato un SMB, **OK** aspetta che sia finito.
 
-Good to know:
+Da sapere:
 
-* If the calculated bolus is above your **[Maximum bolus](#Preferences-maximum-bolus)**, it is reduced to the max bolus, and the confirmation shows the warning "Bolus constraint applied". Un [Assistente Rapido](../DailyLifeWithAaps/QuickWizards.md) invece viene rifiutato.
+* Se il bolo calcolato supera il tuo **[Bolo massimo](#Preferences-maximum-bolus)**, viene ridotto al bolo massimo e la conferma mostra l'avviso "Vincolo bolo applicato". Un [Assistente Rapido](../DailyLifeWithAaps/QuickWizards.md) invece viene rifiutato.
 * Quando il bolo viene solo registrato (ad esempio mentre il micro è disconnesso), l'avviso "**Il bolo sarà solo registrato (non erogato dal micro)**" resta in alto nella finestra, anche quando scorri.
-* A bolus you give by hand has priority over an [SMB](#Open-APS-features-super-micro-bolus-smb) that is waiting to be delivered: the SMB is dropped and the loop calculates again. If an SMB is being delivered right now, your bolus is refused with the message "An SMB is being delivered right now. Try again when it has finished." No insulin is given, and carbs entered with that bolus are not saved: wait a moment and enter them again.
+* Un bolo che fai a mano ha la precedenza su un [SMB](#Open-APS-features-super-micro-bolus-smb) in attesa di essere erogato: l'SMB viene scartato e il loop calcola di nuovo. Se un SMB è in erogazione proprio in quel momento, il tuo bolo viene rifiutato con il messaggio "Un SMB è in fase di erogazione. Riprova quando è finito." Non viene erogata insulina e i CHO inseriti con quel bolo non vengono salvati: aspetta un momento e inseriscili di nuovo.
 
 (AapsScreens-wrong-cob-detection)=
 
@@ -642,21 +642,21 @@ Good to know:
 
 ![Assorbimento lento dei carboidrati](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
 
-If you see the warning above after using bolus wizard, **AAPS** has detected that the calculated COB value may be wrong. So, if you want to bolus again after a previous meal with COB, you should be aware of overdosing!
+Se vedi l'avviso qui sopra dopo aver usato il Calcolatore, **AAPS** ha rilevato che il valore dei COB calcolato potrebbe essere sbagliato. Quindi, se vuoi fare un altro bolo dopo un pasto precedente con COB, fai attenzione al rischio di sovradosaggio!
 
-For details, see the hints on [COB calculation page](#CobCalculation-detection-of-wrong-cob-values).
+Per i dettagli, vedi i consigli nella [pagina sul calcolo dei COB](#CobCalculation-detection-of-wrong-cob-values).
 
-Cerchi la scheda **Azioni** di **AAPS** 3.x? Its functions moved to the main screen, the **Manage** sheet and the QuickLaunch toolbar: see [Where did the Actions tab go?](#screens-action-tab).
+Cerchi la scheda **Azioni** di **AAPS** 3.x? Le sue funzioni sono passate alla schermata principale, al foglio **Gestisci** e alla barra QuickLaunch: vedi [Che fine ha fatto la scheda Azioni?](#screens-action-tab).
 
 (aaps-screens-careportal)=
 
-## Careportal entries
+## Voci del Careportal
 
-The ages and levels shown in the [status row](#screens-sensor-level-battery) (sensor, insulin, cannula, pump battery) are based on careportal entries: **Prime/Fill** (records pump site and insulin cartridge changes), **Sensor Insert** and **Pump Battery Change**.
+Le età e i livelli mostrati nella [riga di stato](#screens-sensor-level-battery) (sensore, insulina, cannula, batteria del micro) si basano sulle voci del Careportal: **Carica/Riempi** (registra i cambi di sito del micro e di cartuccia di insulina), **Inserimento sensore** e **Cambio batteria micro**.
 
-You can record them from the expanded status panel on the main screen, from the **Manage** sheet, or with [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) buttons.
+Puoi registrarle dal pannello di stato espanso nella schermata principale, dal foglio **Gestisci**, oppure con i pulsanti [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md).
 
-**Prime/Fill** records a pump site change and/or an insulin cartridge change, and can deliver a prime amount:
+**Carica/Riempi** registra un cambio di sito del micro e/o un cambio di cartuccia di insulina, e può erogare una quantità di riempimento:
 
 ![Finestra Carica/Riempi](../images/dialogs/prime_fill.png)
 
@@ -664,15 +664,15 @@ You can record them from the expanded status panel on the main screen, from the 
 
 ![Finestra Inserimento sensore](../images/dialogs/sensor_insert.png)
 
-![Finestra Cambio batteria micro](../images/dialogs/pump_battery_change.png) Exercise, announcement, question and note entries reflect the Nightscout careportal and are special forms of notes.
+![Finestra Cambio batteria micro](../images/dialogs/pump_battery_change.png) Le voci Esercizio, avviso, domanda e nota riflettono il Careportal di Nightscout e sono forme particolari di note.
 
-In the **Manage** sheet, scroll down and press **Careportal** to show these entries: **BG Check**, **Note**, **Exercise**, **Question** and **Announcement**.
+Nel foglio **Gestisci**, scorri in basso e premi **Careportal** per mostrare queste voci: **Controllo BG**, **Nota**, **Esercizio fisico**, **Domanda** e **Avviso**.
 
-![Careportal section of the Manage sheet](../images/v4/Screens/manage_sheet_careportal.png)
+![Sezione Careportal del foglio Gestisci](../images/v4/Screens/manage_sheet_careportal.png)
 
-**BG Check**, **Question** and **Announcement** let you enter a glucose value (from a meter, the sensor or another source), a note and the time of the event. In **Question** and **Announcement**, the glucose row is folded and shows the meter type next to the value: if you change the value, the type changes from **Sensor** to **Meter**.
+**Controllo BG**, **Domanda** e **Avviso** ti permettono di inserire un valore di glicemia (da un glucometro, dal sensore o da un'altra fonte), una nota e l'ora dell'evento. In **Domanda** e **Avviso**, la riga della glicemia è chiusa e mostra il tipo di misura accanto al valore: se cambi il valore, il tipo passa da **Sensore** a **Glucometro**.
 
-![Question with the folded glucose row](../images/dialogs/careportal_question.png)
+![Domanda con la riga della glicemia chiusa](../images/dialogs/careportal_question.png)
 
 ![Finestra Controllo BG](../images/dialogs/careportal_bg_check.png)
 
@@ -680,36 +680,36 @@ In the **Manage** sheet, scroll down and press **Careportal** to show these entr
 
 ![Finestra Esercizio fisico](../images/dialogs/careportal_exercise.png)
 
-In all these dialogs (**Prime/Fill**, **Sensor Insert**, **Pump Battery Change** and the careportal entries), the time of the event uses the same **Time** row as the [insulin dialog](#aaps-screens-buttons-insulin) and the bolus wizard: use **-** / **+** to move the time in 5-minute steps (up to one week back and 12 hours ahead), or tap the chevron to pick any date and time.
+In tutte queste finestre (**Carica/Riempi**, **Inserimento sensore**, **Cambio batteria micro** e le voci del Careportal), l'ora dell'evento usa la stessa riga **Ora** della [finestra dell'insulina](#aaps-screens-buttons-insulin) e del Calcolatore: usa **-** / **+** per spostare l'ora a passi di 5 minuti (fino a una settimana indietro e 12 ore avanti), oppure tocca la freccia per scegliere una qualsiasi data e ora.
 
 ## Rotazione del Sito
 
-**Manage → Site Rotation** records where each cannula and sensor was placed on a body map, so you can rotate your sites: see [Site Rotation](#Aapsscreens-site-rotation) on the Pumps and cannulas page.
+**Gestisci → Rotazione del Sito** registra su una mappa del corpo dove hai messo ogni cannula e ogni sensore, così puoi ruotare i siti: vedi [Rotazione del Sito](#Aapsscreens-site-rotation) nella pagina Micro e cannule.
 
-**TDD** (total daily dose) and the basal/bolus ratio rule of thumb are explained with the [Statistics Insulin tab](#reviewing-tdd).
+La **TDD** (dose totale giornaliera) e la regola pratica del rapporto basale/bolo sono spiegate nella [scheda Insulina delle Statistiche](#reviewing-tdd).
 
 (AapsScreens-insulin-profile)=
 
-## Insulin
+## Insulina
 
-![Insulin screen](../images/manage/insulin_profile.png)
+![Schermata dell'insulina](../images/manage/insulin_profile.png)
 
-**Gestisci → Impostazioni insulina** mostra e gestisce le tue configurazioni di insulina. Each configuration is shown on a card with its **peak time** and **[DIA](#Config-Builder-insulin-dia)**; the one in use is marked **ACTIVE**. Sotto la scheda vedi la curva di attività. Puoi modificare il nome, il picco e la DIA di qualsiasi configurazione tranne quella attiva: per cambiare l'insulina che usi, [aggiungi una nuova configurazione e attivala](#Config-Builder-insulin-change-active).
+**Gestisci → Impostazioni insulina** mostra e gestisce le tue configurazioni di insulina. Ogni configurazione è mostrata in una scheda con il suo **tempo di picco** e la sua **[DIA](#Config-Builder-insulin-dia)**; quella in uso è contrassegnata come **ATTIVO**. Sotto la scheda vedi la curva di attività. Puoi modificare il nome, il picco e la DIA di qualsiasi configurazione tranne quella attiva: per cambiare l'insulina che usi, [aggiungi una nuova configurazione e attivala](#Config-Builder-insulin-change-active).
 
-See [Duration of insulin action](#Config-Builder-insulin-dia) to learn more about what it is and how to set it.
+Vedi [Durata dell'azione dell'insulina](#Config-Builder-insulin-dia) per sapere di più su cos'è e come impostarla.
 
 ## Stato micro
 
-![Virtual Pump status screen](../images/v4/Pumps/virtual_pump_screen.png)
+![Schermata di stato del micro virtuale](../images/v4/Pumps/virtual_pump_screen.png)
 
-**Manage → Pump** (or **Configuration → Pump → Open plugin**) shows the status of your pump: last connection, base basal rate, battery, reservoir...
+**Gestisci → Micro** (oppure **Configurazione → Micro → Apri plugin**) mostra lo stato del tuo micro: ultima connessione, basale di base, batteria, serbatoio...
 
 * Le informazioni mostrate dipendono dal modello del tuo micro.
-* See [pumps page](../Getting-Started/CompatiblePumps.md) for details.
+* Vedi la pagina [Micro compatibili](../Getting-Started/CompatiblePumps.md) per i dettagli.
 
 ## Loop, AMA / SMB
 
-**Configuration → Loop → Open plugin** (and **Configuration → APS → Open plugin**) show details about the algorithm's calculations and why **AAPS** acts the way it does: last run, the resulting request, and the constraints. The **Loop** screen lists only the constraints that actually limited the delivered temp basal rate or SMB (and why closed loop is not allowed, if that is the case); the **APS** screen lists every constraint that went into the calculation.
+**Configurazione → Loop → Apri plugin** (e **Configurazione → APS → Apri plugin**) mostrano i dettagli dei calcoli dell'algoritmo e perché **AAPS** agisce in quel modo: ultima esecuzione, la richiesta risultante e i vincoli. La schermata del **Loop** elenca solo i vincoli che hanno davvero limitato la basale temporanea o l'SMB erogati (e perché il loop chiuso non è consentito, se è il caso); la schermata **APS** elenca tutti i vincoli entrati nel calcolo.
 
 I calcoli vengono eseguiti ogni volta che il sistema riceve una nuova lettura dal CGM.
 
@@ -721,13 +721,13 @@ Per maggiori dettagli vedi la [sezione APS della pagina Configurazione](#Config-
 
 ![Profilo](../images/screens/Screenshots_Profile.png)
 
-**Manage → Profile** (or a tap on the profile name on the main screen) opens the Profile screen: your profiles as a swipeable card carousel, with buttons to add, edit, clone, delete and **activate** a profile.
+**Gestisci → Profilo** (oppure un tocco sul nome del profilo nella schermata principale) apre la schermata del Profilo: i tuoi profili come un carosello di schede da scorrere, con pulsanti per aggiungere, modificare, clonare, eliminare e **attivare** un profilo.
 
-Profile contains information on your individual diabetes settings, see the detailed **[Profile](../SettingUpAaps/YourAapsProfile.md)** page for more information.
+Il Profilo contiene le informazioni sulle tue impostazioni personali del diabete: per saperne di più vedi la pagina dettagliata **[Il tuo profilo AAPS](../SettingUpAaps/YourAapsProfile.md)**.
 
-## Automation
+## Automazione
 
-![Automation](../images/v4/Screens/automation_overview.png)
+![Automazione](../images/v4/Screens/automation_overview.png)
 
 **Gestisci → Automazione** elenca le tue regole di automazione. Vedi la pagina dedicata [qui](../DailyLifeWithAaps/Automations.md).
 
@@ -735,7 +735,7 @@ Profile contains information on your individual diabetes settings, see the detai
 
 ![NSClient](../images/screens/Screenshots_NSClient.png)
 
-**Configuration → Communication → NSClientV3 → Open plugin** displays the status of the connection with your Nightscout site: URL, websocket status, queue and a log of the synchronization activity.
+**Configurazione → Comunicazione → NSClientV3 → Apri plugin** mostra lo stato della connessione con il tuo sito Nightscout: URL, stato del websocket, coda e un registro dell'attività di sincronizzazione.
 
 Le impostazioni si possono cambiare nelle [impostazioni di NSClient](#Preferences-nsclient).
 
@@ -743,15 +743,15 @@ Per la risoluzione dei problemi vedi questa [pagina](../GettingHelp/Troubleshoot
 
 (aaps-screens-bg-source)=
 
-## BG Source - xDrip, BYODA...
+## Sorgente Glicemia - xDrip, BYODA...
 
-![BG Source screen](../images/screens/Screenshots_BGSource.png)
+![Schermata della Sorgente Glicemia](../images/screens/Screenshots_BGSource.png)
 
-**Configuration → BG Source → Open plugin** shows the history of CGM readings and offers the option to remove readings in case of failure (i.e. compression low) or duplicate readings.
+**Configurazione → Sorgente Glicemia → Apri plugin** mostra la cronologia delle letture del CGM e offre l'opzione di rimuovere le letture in caso di guasto (per esempio una compressione con valori bassi) o le letture duplicate.
 
 ## Cronologia trattamenti
 
-Open the **menu** (☰) and select **Treatments history** to view, check and correct everything **AAPS** has recorded: carbs and boluses, temp basals, temporary targets, profile switches, careportal entries, loop mode changes and user entries. Vedi [Cronologia trattamenti](#aaps-screens-treatments) nella pagina Rivedere i tuoi dati.
+Apri il **menu** (☰) e seleziona **Cronologia trattamenti** per vedere, controllare e correggere tutto ciò che **AAPS** ha registrato: CHO e boli, basali temporanee, target temporanei, cambi profilo, voci del Careportal, cambi di modalità del loop e voci dell'utente. Vedi [Cronologia trattamenti](#aaps-screens-treatments) nella pagina Rivedere i tuoi dati.
 
 ## Navigatore della cronologia
 
@@ -769,7 +769,7 @@ Ti permette di tornare indietro nella cronologia di **AAPS**. Vedi la pagina ded
 
 Apri il **menu** (☰) e seleziona **Statistiche**.
 
-Gives you statistics about your Total Daily Dose, Time In Range, your glucose profile over the day (AGP) and your insulin cycle pattern, on four tabs. Vedi la pagina dedicata [Rivedere i tuoi dati > Statistiche](#reviewing-statistics).
+Ti dà statistiche sulla tua dose totale giornaliera, sul tempo nell'intervallo, sul tuo profilo glicemico nell'arco della giornata (AGP) e sul tuo schema del ciclo dell'insulina, in quattro schede. Vedi la pagina dedicata [Rivedere i tuoi dati > Statistiche](#reviewing-statistics).
 
 (aaps-screens-profile-helper)=
 
@@ -779,12 +779,12 @@ Apri il **menu** (☰) e seleziona **Assistente profilo**.
 
 ![Assistente profilo](../images/screens/profile_helper.png)
 
-The Profile helper lets you compare profiles and generate starting profiles for children. See [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) — sections [Build a Profile from scratch for a kid](#your-aaps-profile-profile-from-scratch-for-a-kid) and [Compare two Profiles](#your-aaps-profile-compare-profiles).
+L'Assistente profilo ti permette di confrontare i profili e di generare profili di partenza per i bambini. Vedi [Il tuo profilo AAPS](../SettingUpAaps/YourAapsProfile.md), sezioni [Creare un Profilo da zero per un bambino](#your-aaps-profile-profile-from-scratch-for-a-kid) e [Confrontare due Profili](#your-aaps-profile-compare-profiles).
 
 (aaps-screens-widgets)=
 
-## Home screen widgets
+## Widget nella schermata Home
 
-**AAPS** provides five widgets that you can add to your phone's home screen, to see your data without opening the app. See the dedicated page [Home screen widgets](../DailyLifeWithAaps/Widgets.md).
+**AAPS** offre cinque widget che puoi aggiungere alla schermata Home del telefono, per vedere i tuoi dati senza aprire l'app. Vedi la pagina dedicata [Widget nella schermata Home](../DailyLifeWithAaps/Widgets.md).
 
 ![Widget di AAPS nella schermata Home](../images/widgets/home_widgets_full_circle_small.png)
