@@ -36,7 +36,7 @@
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH3.png)
 
-Switch back to the GitHub tab.
+חזרו ללשונית GitHub.
 
 גללו למטה אל Repository secrets והקישו על New repository secret.
 
@@ -48,7 +48,7 @@ Switch back to the GitHub tab.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH4b.png)
 
-בשדה Name, הדביקו את הטקסט שהעתקתם עכשיו. Use a long touch on the text box to show the paste menu.
+בשדה Name, הדביקו את הטקסט שהעתקתם עכשיו. לחצו לחיצה ארוכה על תיבת הטקסט כדי להציג את תפריט ההדבקה.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH5.png)
 
@@ -58,9 +58,9 @@ Switch back to the GitHub tab.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH6.png)
 
-Switch back to the GitHub tab.
+חזרו ללשונית GitHub.
 
-1. בשדה Secret, הדביקו את הטקסט שהעתקתם עכשיו. Use a long touch on the text box to show the paste menu.
+1. בשדה Secret, הדביקו את הטקסט שהעתקתם עכשיו. לחצו לחיצה ארוכה על תיבת הטקסט כדי להציג את תפריט ההדבקה.
 
 2. הקישו על Add secret.
 
