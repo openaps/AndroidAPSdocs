@@ -379,7 +379,7 @@ min_5m_carbimpact определя стандартното въздействи
 - В Nightscout създайте *[Admin токен](https://nightscout.github.io/nightscout/security/#create-a-token)* (за V3 API е нужен [Nightscout 15](https://nightscout.github.io/update/update/)) и го въведете в **Токен за достъп до Nightscout** (не вашия API Secret!). В **AAPSClient** вместо това можете да сканирате QR кода на главния телефон – така се настройва собствен токен на клиента. Клиент, свързан с PIN, получава собствен токен от главния телефон след свързването. Вижте [Собственият токен за Nightscout на клиента](#client-master-control-own-token).
 - Така данните могат да се четат и записват и в двете посоки между сайта на Nightscout и **AAPS**.
 - Ако не можете да преминете цел 1, проверете тук внимателно за грешки при писане.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Оставете „Използвай websockets“ включено (препоръчително). Websockets са **задължителни** за отдалечен контрол от **AAPSClient** и на двата телефона.
 
 (Preferences-nsclient-synchronization)=
 ### Синхронизация
@@ -479,19 +479,19 @@ min_5m_carbimpact определя стандартното въздействи
 
 **Прескочи DND режима** (включено по подразбиране): алармите на **AAPS** звънят дори когато телефонът е без звук или в режим „Не безпокойте“. Изключете го, ако **AAPS** трябва да спазва тези режими: тогава алармите не звънят, а в режим „Не безпокойте“ само вибрират – на телефона и на часовника. Предложенията на кръга, които пристигат по време на режим „Не безпокойте“, се показват без звук.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Ако плъзнете известието за алармата встрани в панела с известия, алармата се заглушава. Когато по-късно отворите **AAPS**, аларма, на която не сте отговорили, се показва отново.
+Когато алармата звъни, екранът на алармата предлага **Изключи за 5 минути**, **Заглуши алармата** (екранът остава отворен, за да можете да прочетете съобщението) и **Заглуши и затвори**. Ако плъзнете известието за алармата встрани в панела с известия, алармата се заглушава. Когато по-късно отворите **AAPS**, аларма, на която не сте отговорили, се показва отново.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Звук, сила на звука и вибриране на алармите
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Звук**: звуците на алармите на **AAPS** са вградени и не могат да се променят.
+- **Сила на звука**: **AAPS** няма собствена настройка за силата на звука. Когато **Прескочи DND режима** е включено, алармите следват силата на звука за аларми на телефона. Когато е изключено, те следват силата на звука за известия.
+- **Постепенно увеличаване на звука за нотификации** (включено по подразбиране): алармата започва тихо и става все по-силна. Изключете го, за да звъни алармата веднага с пълна сила.
+- **Вибриране**: в настройките на телефона отидете в **Приложения** (Apps) > **AAPS** > **Известия** (Notifications). Списъкът **AAPS аларми** се появява там след първата аларма. Докоснете аларма, за да включите или изключите нейното **Вибриране** (Vibration). Оставете тези аларми включени.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![AAPS аларми в настройките за известия на телефона](../images/preferences/settings_alarm_channels.png) ![Настройка за вибриране на една аларма на AAPS](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Алармите за глюкозата (висока, ниска, липса на данни) идват от приложението ви за CGM или от Nightscout: задайте техния звук и вибриране там.
 
 (preferences-maintenance-settings)=
 ## Настройки за поддръжка
