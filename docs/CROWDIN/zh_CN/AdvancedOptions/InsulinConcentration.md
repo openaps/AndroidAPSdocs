@@ -1,226 +1,226 @@
 (Insulin-Concentration)=
-# Insulin Concentration
+# 胰岛素浓度
 
 ```{warning}
-All commercial pumps are designed to be used with Insulin U100 **ONLY**. Using another insulin concentration in a pump can be dangerous. Although more and more users run AAPS with other concentrations, the conversion must always be managed and often leads to errors (even for very skilled users!).
+所有商用胰岛素泵的设计都 **只能** 使用 U100 胰岛素。在泵中使用其他浓度的胰岛素可能很危险。虽然越来越多的用户在 AAPS 中使用其他浓度，但换算必须始终由人来管理，而且常常导致错误（即使是非常有经验的用户也会出错！）。
 ```
 
-## Reminder of the basics of insulin
+## 胰岛素基础知识回顾
 
-This chapter covers the essential concepts of insulin measurement and delivery.
+本章介绍胰岛素计量和输注的基本概念。
 
-### The insulin unit: a measure of action
+### 胰岛素单位：作用的量度
 
-Insulin is measured in **International Units (IU)**, which quantify its biological activity (power to lower blood sugar), not just its physical mass.
+胰岛素以**国际单位（IU）**计量。它衡量的是胰岛素的生物活性（降低血糖的能力），而不只是它的物理质量。
 
-- **Definition:** 1 IU corresponds to the activity of a specific amount of insulin, standardized to **approximately 0.04167 mg**.
-- **Key Point:** A "unit" means the same biological effect across all insulin types, ensuring consistent dosing.
+- **定义：**1 IU 相当于一定量胰岛素的活性，标准化为**约 0.04167 mg**。
+- **要点：**对所有类型的胰岛素，一个“单位”都表示相同的生物作用，这样剂量才能保持一致。
 
-### Insulin concentrations
+### 胰岛素浓度
 
-Insulin comes in different strengths, defined by the number of units per millilitre (ml).
+胰岛素有不同的浓度，用每毫升（ml）所含的单位数来表示。
 
-- **U100:** The global standard, containing **100 IU/ml**.
-- **U200-U500:** More concentrated insulins (e.g. U200 has 200 IU/ml) for smaller injection volumes.
-- **U40/U50:** Less common, historical concentrations (40 IU/ml and 50 IU/ml). **U40 requires U40-specific syringes.**
-- **Manual Dilution:** A clinical practice to create highly diluted insulin (e.g. U50, U10) for rare cases like neonatal use or extreme sensitivity. This requires meticulous pharmacy preparation.
+- **U100：**全球标准，含 **100 IU/ml**。
+- **U200-U500：**浓度更高的胰岛素（例如 U200 含 200 IU/ml），注射体积更小。
+- **U40/U50：**较少见的、历史上使用过的浓度（40 IU/ml 和 50 IU/ml）。 **U40 需要使用 U40 专用注射器。**
+- **人工稀释：**一种临床做法，用来制备高度稀释的胰岛素（例如 U50、U10），用于少见的情况，例如新生儿或胰岛素极其敏感的人。这需要药房非常仔细地配制。
 
 ```{admonition} Critical Warning
 :class: danger
-Using a concentration with a non-matching device is extremely dangerous and can cause a severe overdose or underdose. **Always triple-check that the insulin concentration matches the syringe, pen, or pump specifications.**
+将胰岛素浓度用于不匹配的设备极其危险，可能导致严重的过量或剂量不足。**请务必反复检查三次，确认胰岛素浓度与注射器、胰岛素笔或泵的规格相匹配。**
 ```
 
-## When is a non-standard concentration used?
+## 什么时候使用非标准浓度？
 
-While insulin pumps are designed for U100 insulin, certain specific medical situations require non-standard concentrations. These scenarios require extreme caution and meticulous management.
+虽然胰岛素泵是为 U100 胰岛素设计的，但某些特殊的医疗情况需要使用非标准浓度。这些情况需要极其小心并非常仔细地管理。
 
-### Use Case 1: diluted insulin for very low doses
+### 使用场景 1：用于极低剂量的稀释胰岛素
 
-- **Scenario:** Managing type 1 diabetes in very young babies and toddlers.
-- **Problem:** Their insulin needs are so low that the pump's minimum deliverable dose (e.g. 0.05 U) may still be too large, leading to difficulty in achieving precise glycemic control and a high risk of hypoglycemia.
-- **Solution:** Use highly diluted insulin (e.g. U10, which is 10 IU/ml).
-- **Effect:** This increases the volume of fluid delivered per unit of insulin. By making the "packages" of insulin larger in volume but weaker in concentration, it allows much finer adjustments and greater dosing accuracy with the pump's existing settings.
+- **场景：**为非常小的婴儿和幼儿管理 1 型糖尿病。
+- **问题：**他们需要的胰岛素非常少，泵的最小输注剂量（例如 0.05 U）仍可能太大，因此很难精确控制血糖，而且低血糖的风险很高。
+- **解决方法：**使用高度稀释的胰岛素（例如 U10，即 10 IU/ml）。
+- **效果：**这会增加每单位胰岛素输注的液体体积。胰岛素的“包装”体积变大、浓度变低，因此在泵现有设置下可以做更精细的调整，剂量也更准确。
 
 ```{admonition} Critical Safety Note on Dilution
 :class: danger
-Insulin dilution is a high-risk procedure that must never be attempted at home without specific training and medical supervision. It must be performed by a healthcare professional or a trained caregiver using sterile diluent specifically designed for that insulin type. **Never use tap water, saline, or any other fluid**, as this can deactivate the insulin, alter its action, and introduce dangerous contaminants.
+稀释胰岛素是高风险操作，没有专门培训和医疗监督，绝不能在家中尝试。必须由医疗专业人员或受过培训的照护者完成，并使用专为该类型胰岛素设计的无菌稀释液。**绝不能使用自来水、生理盐水或任何其他液体**，因为这可能使胰岛素失效、改变它的作用，并带入危险的污染物。
 ```
 
-### Use Case 2: concentrated insulin for high insulin needs or significant insulin resistance
+### 使用场景 2：用于高胰岛素需求或严重胰岛素抵抗的浓缩胰岛素
 
-- **Scenario:** Managing adults or adolescents with significant insulin resistance, or individuals who experience localized pain from the additives in standard insulin.
-- **Problem:**
-  1. **High Needs:** Very high daily insulin requirements can exceed the pump's maximum bolus or daily delivery limits.
-  1. **Pain:** The preservatives in insulin can cause stinging or irritation upon infusion.
-- **Solution:** Use a more concentrated insulin, such as U200 (200 IU/ml).
-- **Effect:** This delivers the required insulin dose in half the volume. For the user, the pump's internal settings must be adjusted (e.g. basal rates and boluses halved) to account for the doubled concentration, ensuring the correct number of units are delivered. This also reduces the volume of potentially irritating fluid delivered subcutaneously.
+- **场景：**为有严重胰岛素抵抗的成人或青少年管理糖尿病，或者用于对标准胰岛素中的添加剂有局部疼痛反应的人。
+- **问题：**
+  1. **需求高：**每日胰岛素需求非常高，可能超过泵的最大大剂量或每日输注上限。
+  1. **疼痛：**胰岛素中的防腐剂在输注时可能引起刺痛或刺激。
+- **解决方法：**使用浓度更高的胰岛素，例如 U200（200 IU/ml）。
+- **效果：**输注所需的胰岛素剂量只需一半的体积。对用户来说，必须调整泵的内部设置（例如基础率和大剂量减半），以抵消浓度加倍的影响，确保输注正确的单位数。这也减少了输注到皮下、可能引起刺激的液体量。
 
-## How to manage insulin concentration with AAPS (AAPS 3 and earlier)?
+## 如何在 AAPS 中管理胰岛素浓度（AAPS 3 及更早版本）？
 
-Using non-U100 insulin in an AAPS loop requires meticulous configuration to align the software's calculations with the actual insulin being delivered. One common method is "Using a Modified Profile".
+在 AAPS 闭环中使用非 U100 胰岛素，需要非常仔细地配置，使软件的计算与实际输注的胰岛素一致。一种常见的方法是“使用修改后的配置文件”。
 
-### Using a modified profile
+### 使用修改后的配置文件
 
-This method involves tricking AAPS into thinking the patient's insulin needs are lower than they are, to compensate for the pump delivering more concentrated insulin than it is designed for. The use case below is for U200 concentration put into the pump, designed for U100.
+这种方法让 AAPS 误以为患者需要的胰岛素比实际少，以抵消泵输注的胰岛素比它设计的浓度更高这一问题。下面的例子是：在为 U100 设计的泵中装入 U200 胰岛素。
 
-- **The Core Problem:** A pump designed for U100 is calibrated to deliver **10 µL** for **1 unit**. If you fill it with U200 (1 unit of U200 corresponds to **5 µL** of insulin), when you select **1 unit** on the pump it delivers **10 µL** of insulin, but that volume now contains **2 units of U200 insulin**. This leads to a 100% overdose.
-- **The "Profile Switch 50%" Solution:** To correct this, the patient's entire therapy profile is scaled to be "twice as weak" inside AAPS.
-  1. The user creates a new profile based on their standard U100 profile, using the "Profile Switch **50%**" function.
-  1. This creates a new profile where:
-     - **Basal rates** are halved.
-     - **Insulin-to-Carb Ratio (IC)** is doubled (e.g. 1:10g becomes 1:20g).
-     - **Insulin Sensitivity Factor (ISF)** is doubled (e.g. 1 unit lowers BG by 50 mg/dL (2.8 mmol/L) becomes 1 unit lowers it by 100 mg/dL (5.6 mmol/L)).
-- **The Corrected Result:** AAPS now believes the patient only needs half the insulin. When it calculates and commands a **1-unit** bolus, the pump (designed for U100 but filled with U200) delivers the **10 µL**, which contains **2 real units of U200 insulin**. Because AAPS calculated this dose based on a "half-strength" profile, this **2 real-unit** delivery is the correct, intended dose. The loop's "half-strength" math aligns with the pump's "double-strength" delivery.
+- **核心问题：**为 U100 设计的泵按 **1 单位** 输注 **10 µL** 来校准。如果您装入 U200（1 单位 U200 相当于 **5 µL** 胰岛素），当您在泵上选择 **1 单位** 时，泵输注 **10 µL** 胰岛素，但这个体积现在含有 **2 单位 U200 胰岛素**。这会导致 100% 的过量。
+- **“配置文件切换 50%”的解决方法：** 为了纠正这一点，在 AAPS 中把患者的整个治疗配置文件按比例调成“弱一倍”。
+  1. 用户以标准 U100 配置文件为基础，使用“配置文件切换 **50%**”功能创建一个新的配置文件。
+  1. 这样创建的新配置文件中：
+     - **基础率** 减半。
+     - **碳水系数（IC）** 加倍（例如 1:10g 变为 1:20g）。
+     - **胰岛素敏感系数（ISF）** 加倍（例如“1 单位使血糖降低 50 mg/dL（2.8 mmol/L）”变为“1 单位使血糖降低 100 mg/dL（5.6 mmol/L）”）。
+- **纠正后的结果：** AAPS 现在认为患者只需要一半的胰岛素。当它计算并下达 **1 单位** 大剂量的指令时，泵（为 U100 设计，但装的是 U200）输注 **10 µL**，其中含有 **2 个实际单位的 U200 胰岛素**。因为 AAPS 是根据“半强度”配置文件计算这个剂量的，所以这 **2 个实际单位** 的输注正是正确的、预期的剂量。闭环的“半强度”计算与泵的“双倍强度”输注相互抵消。
 
 ```{admonition} Critical Risks and Common Errors
 :class: caution
 
-This method introduces significant risks by creating a persistent disconnect between the app's data and physical reality.
+这种方法会让 App 中的数据与实际情况长期不一致，因此带来很大的风险。
 
-**The Primary Error: The "External Bolus" Mismatch**
+**主要错误：“外部大剂量”不一致**
 
-The most common mistake occurs when delivering and logging insulin **outside** of the AAPS-pump system.
+最常见的错误发生在 AAPS 和泵这个系统 **之外** 输注和记录胰岛素的时候。
 
-- **The Scenario:** AAPS, using the modified profile, calculates a **5-unit** bolus for a meal. The user injects this with a U200 pen.
-- **The Dual Error:**
-  1. **Wrong Dose Selection:** The user thinks "AAPS calculates 5 units" and, because of the U200 pen, expects to deliver **5 real units of U200** without any conversion. However, because the profile is halved, the body actually needs **10 real units**. This is a **50% underdose**, which can lead to hyperglycemia.
-  1. **Wrong Insulin-on-Board (IOB) Calculation (Overestimated IOB):** When the user records this external bolus in AAPS, they log **5 units**. This is incorrect. Since the AAPS profile is for U200, **1 unit in AAPS equals 2 real units**. Therefore, the 5 real units delivered by the pen should be logged as **2.5 units** in the app. By logging 5 units, the user overestimates the IOB by 100%. AAPS now thinks there are 5 "concentrated units" on board (equivalent to 10 real units) when only 5 real units are active. This can cause the loop to suppress basal insulin or reduce future boluses, worsening the hyperglycemia risk from the initial underdose.
+- **场景**：AAPS 使用修改后的配置文件，为一餐计算出 **5 单位** 的大剂量。用户用 U200 胰岛素笔注射这个剂量。
+- **双重错误**：
+  1. **剂量选择错误**：用户认为“AAPS 算出 5 单位”，又因为用的是 U200 胰岛素笔，就打算不做任何换算，直接输注 **5 个实际单位的 U200**。但是，因为配置文件已减半，身体实际需要的是 **10 个实际单位**。这是 **50% 的剂量不足**，可能导致高血糖。
+  1. **活性胰岛素（IOB）计算错误（IOB 被高估）**：用户在 AAPS 中记录这次外部大剂量时，记录了 **5 单位**。这是错误的。因为 AAPS 的配置文件是为 U200 设置的，**AAPS 中的 1 单位等于 2 个实际单位**。所以，胰岛素笔输注的 5 个实际单位在 App 中应记录为 **2.5 单位**。如果记录 5 单位，用户就把 IOB 高估了 100%。 AAPS 现在认为体内有 5 个“浓缩单位”（相当于 10 个实际单位），而实际上只有 5 个实际单位在起作用。这可能使闭环减少基础胰岛素或减少以后的大剂量，使最初剂量不足造成的高血糖风险更严重。
 
-**Other Risks:**
+**其他风险**：
 
-- **Misleading Data and Reports:** All data within AAPS or Nightscout - including IOB, total daily dose (TDD), and historical reports - is in "concentrated units". This gives a distorted picture to the user and their medical team. A doctor reviewing a report might see a TDD of 30 units and not realize the patient actually received 60 real units, leading to incorrect therapy assessments.
-- **Altered Mental Model:** After prolonged use, the user begins to "think" in the app's halved values. They internalize that their ISF is 100 mg/dL (5.6 mmol/L) or their basal is 0.5 U/hr, forgetting these are "concentrated". This creates a dangerous dependency on the system and a loss of touch with their actual insulin requirements, which is critical for safety during pump failures or app issues.
+- **误导性的数据和报告**：AAPS 或 Nightscout 中的所有数据，包括 IOB、每日总剂量（TDD）和历史报告，都是“浓缩单位”。这会让用户和他们的医疗团队看到失真的情况。医生查看报告时，可能看到 TDD 为 30 单位，却没有意识到患者实际得到的是 60 个实际单位，从而做出错误的治疗评估。
+- **思维方式改变**：长期使用后，用户开始用 App 中减半的数值来“思考”。他们会记住自己的 ISF 是 100 mg/dL（5.6 mmol/L），或基础率是 0.5 U/h，却忘了这些是“浓缩”的数值。这会让用户危险地依赖系统，并失去对自己实际胰岛素需求的感觉，而在泵故障或 App 出问题时，这一点对安全至关重要。
 
-**Conclusion:** This method requires absolute vigilance, forcing the user to constantly convert between a "concentrated world" in the app and the physical world. Any external insulin delivery or data review breaks this mental model and poses a severe risk. It fundamentally changes the meaning of every number in the system.
+**结论**：这种方法需要时刻保持警惕，用户必须不断在 App 中的“浓缩世界”和现实世界之间换算。任何外部胰岛素输注或数据查看都会打破这种思维方式，带来严重的风险。它从根本上改变了系统中每一个数字的含义。
 ```
 
-## Using the concentration parameter (new feature in AAPS 4.0)
+## 使用浓度参数（AAPS 4.0 新功能）
 
-To mitigate the risks of using a modified profile, a new feature manages insulin concentration directly within AAPS. This feature handles the conversions automatically, allowing the main application to always work in **Real International Units (IU)**.
+为了减少使用修改后配置文件的风险，一个新功能直接在 AAPS 中管理胰岛素浓度。这个功能自动完成换算，使主程序始终使用**实际国际单位（IU）**工作。
 
-### How it works: automatic conversion
+### 工作原理：自动换算
 
-The core principle is a clear separation between the app's logic and the pump's communication:
+核心原则是把 App 的逻辑和与泵的通讯清楚地分开：
 
-- **AAPS Uses International Units:** The main AAPS database, algorithms, reports, and logs **always use Real IU**. This means your IOB, TDD, and therapy settings (basal, ISF, IC) reflect the actual biological insulin units.
-- **Pump Driver Uses Concentrated Units:** All values sent to or received from the pump driver are automatically converted to manage "Concentrated Units" within the pump driver, based on the selected concentration.
-  - **Example with U200:** When the user requests a **1 unit bolus**, the pump driver receives **0.5 CU (Concentrated Units)** before sending it to the pump. The pump (set for U100) then delivers **5 µL**, which contains **1 IU of U200 insulin**.
+- **AAPS 使用国际单位：**AAPS 的主数据库、算法、报告和日志**始终使用实际 IU**。这意味着您的 IOB、TDD 和治疗设置（基础率、ISF、IC）反映的是实际的生物胰岛素单位。
+- **泵驱动程序使用浓缩单位：**根据所选的浓度，发送给泵驱动程序或从泵驱动程序收到的所有数值都会自动换算，在泵驱动程序中按“浓缩单位”处理。
+  - **U200 的例子：**当用户要求输注 **1 单位大剂量** 时，泵驱动程序在发送给泵之前收到的是 **0.5 CU（浓缩单位）**。然后泵（按 U100 设置）输注 **5 µL**，其中含有 **1 IU 的 U200 胰岛素**。
 
-### Benefits and remaining risks
+### 好处和仍然存在的风险
 
-**Benefits:**
+**好处：**
 
-- Eliminates the need for a modified profile and its associated mental conversion errors.
-- Users can always "think" in Real IU.
-- For an external bolus with a pen, just select the expected amount of insulin on the pen (whatever the pen and insulin concentration used). No conversion is needed, as pens U100 and U200 always use IU for unit selection.
-- All AAPS reports and data (TDD, IOB) are in Real IU, providing clarity for the user and their medical team.
-- Removes the risk of miscalculating external boluses, as they are logged in Real IU.
+- 不再需要修改后的配置文件，也不会再有与之相关的心算换算错误。
+- 用户可以始终用实际 IU 来“思考”。
+- 用胰岛素笔输注外部大剂量时，只需在笔上选择预期的胰岛素量（无论使用哪种笔和哪种胰岛素浓度）。不需要任何换算，因为 U100 和 U200 胰岛素笔选择剂量时都始终使用 IU。
+- AAPS 的所有报告和数据（TDD、IOB）都是实际 IU，用户和医疗团队都能看得很清楚。
+- 消除了外部大剂量计算错误的风险，因为它们以实际 IU 记录。
 
-**Remaining Risks:**
+**仍然存在的风险：**
 
-- **Mental Model Transition:** Users switching from the "modified profile" method must switch their profile back to the correct real profile (i.e. twice as strong if they come from U200), and need time to adjust their **mental model**. After being accustomed to "Concentrated" values in the app, they must re-learn to trust the **real, unhidden IU values** displayed everywhere. This period of adjustment carries a risk of misinterpretation.
-- **Manual Pump Bolus:** Using the pump's own bolus function (bypassing AAPS) results in a 100% overdose, as the pump delivers U200 insulin using U100 volume calculations.
-- **General Warning:** Using non-standard concentrations remains an advanced procedure with risks and is not officially recommended.
+- **思维方式的转变：**从“修改后的配置文件”方法转过来的用户，必须把配置文件切换回正确的实际配置文件（也就是说，如果之前用 U200，就要强一倍），并需要时间来调整自己的**思维方式**。在习惯了 App 中的“浓缩”数值之后，他们必须重新学会相信到处显示的**实际的、未经隐藏的 IU 数值**。在这段适应期内，存在理解错误的风险。
+- **在泵上手动输注大剂量：**使用泵自身的大剂量功能（绕过 AAPS）会导致 100% 的过量，因为泵按 U100 的体积计算来输注 U200 胰岛素。
+- **一般警告：**使用非标准浓度仍然是有风险的高级操作，官方不推荐。
 
 ```{admonition} Never use the pump's own interface (tube pump users) to deliver a bolus manually
 :class: danger
-Stick a permanent note on your pump **"U200 Insulin"** as a reminder, to never forget it!
+请在泵上贴一张永久的标签 **“U200 胰岛素”** 作为提醒，永远不要忘记！
 ```
 
-### User interface display
+### 用户界面显示
 
-To provide clarity, the user interface shows both real and concentrated units where relevant. Note that the user interface remains unchanged if the current insulin is U100.
+为了清楚起见，用户界面会在需要的地方同时显示实际单位和浓缩单位。请注意，如果当前胰岛素是 U100，用户界面不会改变。
 
-**Display Examples:**
+**显示示例：**
 
-- **Bolus Progress Dialog:**
-  - The Bolus Progress dialog is within the core AAPS application, so only the information in IU is shown (consistent with the user selection): **`2.50 U / 10.00 U delivered`**
-- **Pump Driver Interface (Current Status):**
-  - Within the Pump overview, the delivered amount is shown in both units; for example, if `U200` is selected: **`Last Bolus: 10 U (5 CU) (10')`**
+- **大剂量进度对话框：**
+  - 大剂量进度对话框属于 AAPS 核心程序，所以只显示以 IU 表示的信息（与用户的选择一致）：**`2.50U / 10.00U 已输注`**
+- **泵驱动程序界面（当前状态）：**
+  - 在泵的概览页面中，已输注的量会用两种单位显示；例如，如果选择了 `U200`：**`上次大剂量: 10 U (5 CU) (10')`**
 
-**Please Note:** Both units (U and CU) are only visible in the main Pump overview. Depending on your specific pump, you can have other screens where only the Concentrated Units are shown. Historical data within pump drivers will typically remain in "Concentrated Units".
+**请注意：**两种单位（U 和 CU）只在泵的主概览页面中显示。根据您使用的泵，可能还有其他页面只显示浓缩单位。泵驱动程序中的历史数据通常仍然是“浓缩单位”。
 
-### Enabling the feature
+### 启用该功能
 
-Due to the inherent safety risks, this parameter is not enabled by default. To activate it, finish Objective 3 and enable **Insulin concentration support** within General Settings.
+由于存在固有的安全风险，该参数默认不启用。要启用它，请完成目标 3，并在“一般”设置中启用 **胰岛素浓度支持**。
 
-### Create a new insulin with another concentration
+### 创建一种其他浓度的新胰岛素
 
-To create an insulin with another concentration, first open **Manage → Insulin settings**.
+要创建一种其他浓度的胰岛素，请先打开 **管理 → 胰岛素设置**。
 
-- Click the "+" icon at the bottom of the screen.
-- Select the new expected concentration from the dropdown menu (U10, U20, U50, U100, U200 are available).
-  - Diluted concentrations like U10, U20 or U50 are for children with very low basal rates.
-  - U200 is more for adults with high insulin needs.
+- 点击屏幕底部的“+”图标。
+- 从下拉菜单中选择新的预期浓度（可选 U10、U20、U50、U100、U200）。
+  - U10、U20 或 U50 等稀释浓度用于基础率非常低的儿童。
+  - U200 更适合胰岛素需求高的成人。
 
-  ![The concentration dropdown in Insulin settings](../images/v4/Insulin/insulin_concentration_dropdown.png)
+  ![胰岛素设置中的浓度下拉菜单](../images/v4/Insulin/insulin_concentration_dropdown.png)
 
-- Adjust peak time, Duration of Insulin Action (DIA), and customize the Insulin Nickname (optional).
-- Use the save button at the top right of the screen.
+- 调整峰值时间、胰岛素作用持续时间（DIA），并自定义胰岛素昵称（可选）。
+- 点击屏幕右上角的保存按钮。
 
-At this step the insulin has been created, but cannot be selected directly from **Insulin settings**.
+到这一步，胰岛素已创建，但不能直接在 **胰岛素设置** 中选择它。
 
-### Switch concentration from U100 to Uxxx (AAPS 4)
+### 将浓度从 U100 切换为 Uxxx（AAPS 4）
 
 ```{admonition} Switching concentration is only allowed during a reservoir or patch/pod change
 :class: warning
-For safety reasons, AAPS only records a concentration switch during a Reservoir Change or Patch/Pod Change.
+出于安全原因，AAPS 只在更换储药器或更换贴片/Pod 时记录浓度切换。
 ```
 
-When you start from U100 insulin, all your profile, historical data and reports are consistent with the International Units standard, so the switch is very "easy":
+如果您从 U100 胰岛素开始，您的所有配置文件、历史数据和报告都与国际单位标准一致，所以切换非常“简单”：
 
-- For a Patch/Pod pump, you have a dedicated step when you change the pump, to select the insulin you put into it.
-- For a tube pump, click the Prime/Fill button (for Insulin Change) within the Overview (expanded status bar view), then click the "Change" button.
+- 对于贴片泵/Pod 泵，更换泵时有一个专门的步骤，用来选择您装入的胰岛素。
+- 对于有管路的泵，请在主界面（展开的状态栏视图）中点击“充盈/填充”按钮（用于更换胰岛素），然后点击“更改”按钮。
 
-1. Select the target concentration in the dropdown menu (e.g. `U200`).
-1. Then select the right insulin below. Until you confirm, the caption above its name says **Will be activated** (instead of **Currently active**).
+1. 在下拉菜单中选择目标浓度（例如 `U200`）。
+1. 然后在下面选择正确的胰岛素。在您确认之前，胰岛素名称上方的说明显示 **将被激活**（而不是 **当前已激活**）。
 
-   ![An insulin picked but not confirmed yet: Will be activated](../images/v4/Insulin/insulin_will_be_activated.png)
+   ![已选择但尚未确认的胰岛素：将被激活](../images/v4/Insulin/insulin_will_be_activated.png)
 
-1. **Important:** the concentration switch is only recorded within AAPS after the Profile Switch is applied to the pump.
-   - This step is mandatory for all Patch/Pod pumps.
-   - For tube pumps, wait for the Profile Switch to be applied to the pump, or within **Manage → Profile** or **Insulin settings**.
+1. **重要：**只有在配置文件切换已应用到泵之后，AAPS 才会记录浓度切换。
+   - 对所有贴片泵/Pod 泵，这一步都是必需的。
+   - 对于有管路的泵，请等待配置文件切换应用到泵，或在 **管理 → 配置文件** 或 **胰岛素设置** 中完成。
 
-That's all!
+就这么简单！
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+新胰岛素在新浓度的配置文件写入泵之前就已经装在泵中了。在写入之前，泵输注的胰岛素量是错误的。
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- 配置文件尚未写入时，**AAPS** 会拒绝大剂量、SMB、TBR 和扩展大剂量：*包含新胰岛素的配置文件尚未写入泵。在写入之前，无法输注胰岛素。* 充盈和取消仍然可以使用。
+- 如果写入配置文件失败，**AAPS** 会发出 **胰岛素变更失败** 警报，并在每次重试时再次发出，直到配置文件写入成功。**断开或取下泵**，检查您的血糖，如有需要，用其他方式补充胰岛素。只有在配置文件写入之后，才能重新连接泵。
+- 如果充盈本身失败，胰岛素也不会切换。如果新胰岛素已经在泵中，请不要连接泵，并重新进行胰岛素更换。
 ```
 
-If a temporary **Profile Switch** (one with a duration) is running when you change the insulin, the new insulin is also given to the profile that comes back when the temporary switch ends. The old insulin does not come back.
+如果更换胰岛素时有一个临时的 **配置文件切换**（有持续时间的切换）正在运行，临时切换结束后恢复的配置文件也会使用新的胰岛素。旧的胰岛素不会恢复。
 
-### Switch concentration for users with U200 insulin associated with a 50% profile (AAPS 4)
+### 已使用 U200 胰岛素并配合 50% 配置文件的用户如何切换浓度（AAPS 4）
 
-When you start from U200 already used in your pump, but associated with a 50% profile, you have to do additional steps compared to the standard switch from U100 insulin.
+如果您的泵中已经在使用 U200，并且配合 50% 的配置文件，那么与从 U100 胰岛素进行标准切换相比，您还需要做一些额外的步骤。
 
-Keep in mind that the most difficult part will probably not be how to manage the switch correctly within AAPS, but rather to train your brain again to think "IU" instead of "CU". All standard values for boluses (breakfast, lunch, dinner...) will be twice as high, the same for your TDDs, basal rates, etc. You have to be very cautious not to make errors during the first several weeks, until you "think again" in International Units.
+请记住，最难的部分可能不是如何在 AAPS 中正确完成切换，而是重新训练自己的大脑，用“IU”而不是“CU”来思考。大剂量的所有常用数值（早餐、午餐、晚餐……）都会变成两倍，您的 TDD、基础率等也是如此。在最初的几周内，直到您重新习惯用国际单位“思考”之前，必须非常小心，不要出错。
 
-- First, prepare a new profile with all values consistent with International Units:
-  - Do a temporary Profile Switch 200% of your standard running profile.
-  - Open the menu (☰) → **Treatments**, go to the **Profile switch** tab and clone the new 200% profile (see [Clone a Profile switch](#your-aaps-profile-clone-profile-switch)).
-  - Switch back to your standard profile until the next Reservoir or Patch change.
-  - Go to **Manage → Profile** and rename this new profile with an explicit name (it will be your future profile associated with U200 insulin set in AAPS 4).
-- If you use the Dynamic ISF (DynISF) feature, you have to disable it for at least one week:
-  - All your history recorded within AAPS or Nightscout is in the wrong units (CU), half the real value in International Units. Wait at least one week with the U200 insulin running before re-enabling it.
-- You are now ready to switch insulin (with a new U200 defined within **Insulin settings**) on the following Insulin Change or Pod Change.
-- Once the new U200 insulin is correctly applied, don't forget to apply the new standard profile defined in the first step.
+- 首先，准备一个所有数值都与国际单位一致的新配置文件：
+  - 对您当前使用的标准配置文件做一次 200% 的临时配置文件切换。
+  - 打开菜单（☰）→ **治疗**，进入 **配置文件切换** 标签页，克隆新的 200% 配置文件（参见 [克隆配置文件切换](#your-aaps-profile-clone-profile-switch)）。
+  - 切换回您的标准配置文件，直到下一次更换储药器或贴片。
+  - 进入 **管理 → 配置文件**，给这个新配置文件起一个明确的名字（它将是您以后在 AAPS 4 中与 U200 胰岛素一起使用的配置文件）。
+- 如果您使用动态 ISF（DynISF）功能，必须至少停用它一周：
+  - 您在 AAPS 或 Nightscout 中记录的所有历史数据都是错误的单位（CU），只有以国际单位表示的实际值的一半。使用 U200 胰岛素至少一周后，再重新启用它。
+- 现在您可以在下一次更换胰岛素或更换 Pod 时切换胰岛素了（使用在 **胰岛素设置** 中定义的新 U200 胰岛素）。
+- 新的 U200 胰岛素正确应用后，别忘了应用第一步中准备的新标准配置文件。
 
-## How to manage external boluses with different pens?
+## 如何用不同的胰岛素笔管理外部大剂量？
 
-### With U200 insulin associated with a 50% profile (AAPS 3)
+### 使用 U200 胰岛素并配合 50% 配置文件（AAPS 3）
 
-Keep in mind that all pen graduations are in International Units, so whatever the pen used (U100, U200), if you use a pen for an external bolus you have to manage conversion in both directions:
+请记住，所有胰岛素笔的刻度都是国际单位，所以无论使用哪种笔（U100、U200），如果您用笔输注外部大剂量，都必须在两个方向上进行换算：
 
-- From AAPS to the pen: if the Calculator proposes a bolus, or if you have a specific quantity in mind, multiply by 2 when you select the amount on the pen, compared to the same bolus applied from AAPS.
-- From the pen to AAPS: if you selected an amount on the pen to give an external bolus, divide this amount by 2 to record the right quantity within AAPS (Insulin button, external bolus), to get the correct IOB calculation in CU (Concentrated Units).
+- 从 AAPS 到胰岛素笔：如果“计算器”建议了一个大剂量，或者您心里有一个具体的量，那么在笔上选择剂量时，要比同样的大剂量在 AAPS 中输注时乘以 2。
+- 从胰岛素笔到 AAPS：如果您在笔上选择了一个量来输注外部大剂量，请把这个量除以 2，再记录到 AAPS 中（“胰岛素”按钮，外部大剂量），这样才能得到以 CU（浓缩单位）计算的正确 IOB。
 
-### With U200 insulin using the concentration management included in AAPS 4
+### 使用 U200 胰岛素并使用 AAPS 4 中的浓度管理
 
-Things are much simpler with the internal management of concentration within AAPS: just select the expected amount on the pen (whatever the pen and corresponding insulin used), and record it within AAPS.
+在 AAPS 内部管理浓度后，事情简单得多：只需在笔上选择预期的量（无论使用哪种笔和相应的胰岛素），然后在 AAPS 中记录它。
 
-- Within the Insulin button, if you select an external bolus, you can select any type of insulin defined within **Insulin settings** (mainly U100, U200 for pens). That way you get a very precise calculated IOB, even if the peak/DIA of the insulin used with the pen is very different from the peak/DIA used in the pump.
+- 在“胰岛素”按钮中，如果您选择外部大剂量，就可以选择在 **胰岛素设置** 中定义的任何类型的胰岛素（胰岛素笔主要是 U100、U200）。这样您就能得到非常精确的 IOB 计算结果，即使胰岛素笔所用胰岛素的峰值/DIA 与泵中所用胰岛素的峰值/DIA 差别很大。

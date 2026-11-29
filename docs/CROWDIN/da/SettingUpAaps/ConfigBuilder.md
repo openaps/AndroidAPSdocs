@@ -222,7 +222,7 @@ Rul ned for at se de andre kilder:
 - Instara - Instara-appen
 - Tilfældigt BS - laver tilfældige BS-data til test. Den kan kun aktiveres i et engineering-build (udvikler-build) med **Virtuel pumpe**, så i en normal **AAPS**-installation kan den ikke bruges.
 
-## Smoothing
+## Udjævning
 
 ![Konfiguration > Udjævning](../images/v4/Configuration/configuration_smoothing.png)
 

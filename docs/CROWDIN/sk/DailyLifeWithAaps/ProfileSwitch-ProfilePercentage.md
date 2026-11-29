@@ -22,7 +22,7 @@ Potrebujete aspoň jeden uložený **profil**. **Percento profilu** sa vždy pou
 
     <br />1. Na hlavnej obrazovke **ťuknite na názov profilu** (vedľa ikony hviezdičky). Otvorí sa [obrazovka Profil](#ProfileSwitch-manage-v4) na karte bežiaceho **profilu**, označenej ako **AKTÍVNY**.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![Ťuknutím na názov profilu na hlavnej obrazovke otvoríte obrazovku Profil](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. Ak chcete ponechať rovnaký **profil**, nechajte vybranú kartu **AKTÍVNY**. Ak chcete zároveň zmeniť **profil**, potiahnite prstom na inú kartu.
     3. Ťuknite na okrúhle tlačidlo **▶** (**Aktivovať**) vpravo dole. Otvorí sa obrazovka **Aktivovať**.

@@ -1,11 +1,11 @@
 (omnipod5)=
 # Omnipod 5
 
-These instructions are for using **Omnipod 5** pods with **AAPS**.
+Tento návod je určený na používanie Podov **Omnipod 5** s **AAPS**.
 
 ```{admonition} In development
 :class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+Ovládač pumpy pre Omnipod 5 je vo vývoji. Zatiaľ nie je súčasťou vydanej verzie **AAPS** a funguje iba v testovacích zostaveniach. Obrazovky a kroky na tejto stránke sa môžu do vydania ešte zmeniť.
 ```
 
 ```{contents} Table of contents
@@ -14,245 +14,245 @@ The Omnipod 5 driver is in development. It is not part of a released **AAPS** ve
 ```
 
 (omnipod5-how-it-works)=
-## How AAPS uses Omnipod 5
+## Ako AAPS používa Omnipod 5
 
-The Omnipod 5 driver works in almost the same way as the [Omnipod DASH driver](../CompatiblePumps/OmnipodDASH.md):
+Ovládač pumpy pre Omnipod 5 funguje takmer rovnako ako [ovládač pumpy pre Omnipod DASH](../CompatiblePumps/OmnipodDASH.md):
 
-- **AAPS** connects to the pod over the phone's Bluetooth. No RileyLink or other bridge device is needed.
-- **AAPS** connects only to send a command (for example a bolus or a **TBR**) or to read the pod status, and disconnects right after.
-- **AAPS** controls the pod as a normal pump: it sets the basal rates, **TBRs**, boluses and **SMBs**. The pod's own automated mode is never used.
-- The doses and limits are the same as for DASH: boluses in 0.05 U steps, basal rates in 0.05 U/h steps (minimum 0.05 U/h), **TBRs** up to 30 U/h for up to 12 hours.
-- Extended boluses are not supported.
+- **AAPS** sa k Podu pripája cez Bluetooth telefónu. Nepotrebujete RileyLink ani iné prepojovacie zariadenie.
+- **AAPS** sa pripojí iba vtedy, keď posiela príkaz (napríklad bolus alebo **TBR**) alebo číta stav Podu, a hneď potom sa odpojí.
+- **AAPS** ovláda Pod ako bežnú pumpu: nastavuje bazálne dávky, **TBR**, bolusy a **SMB**. Vlastný automatický režim Podu sa nikdy nepoužíva.
+- Dávky a limity sú rovnaké ako pri DASH: bolusy v krokoch po 0,05 U, bazálne dávky v krokoch po 0,05 U/h (minimum 0,05 U/h), **TBR** až do 30 U/h na najviac 12 hodín.
+- Predĺžené bolusy nie sú podporované.
 
-The main difference with DASH is the **personal certificate**. **AAPS** needs it to pair with an Omnipod 5 pod. You get it once, before you activate your first pod, by signing in with your GitHub account (see [Get your Omnipod 5 certificate](#omnipod5-certificate)).
+Hlavný rozdiel oproti DASH je **osobný certifikát**. **AAPS** ho potrebuje na spárovanie s Podom Omnipod 5. Získate ho raz, pred aktiváciou prvého Podu, prihlásením sa svojím účtom GitHub (pozrite [Získanie certifikátu Omnipod 5](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
 ## Požiadavky
 
-- Omnipod 5 pods.
-- A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
-- A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
-- An internet connection on the phone the first time you activate a pod.
-- A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
+- Pody Omnipod 5.
+- Kompatibilný telefón s Androidom s Bluetooth Low Energy (pozrite [Telefóny](../Getting-Started/Phones.md)).
+- Zostavenie **AAPS**, ktoré obsahuje ovládač pumpy pre Omnipod 5.
+- [Účet GitHub](#omnipod5-github-account) s overenou e-mailovou adresou, starý aspoň 7 dní.
+- Pripojenie telefónu na internet pri prvej aktivácii Podu.
+- Podporovaný [systém na kontinuálne meranie glykémie (CGM)](../Getting-Started/CompatiblesCgms.md), pripojený k **AAPS** ako obvykle.
 
-### Safety first
+### Bezpečnosť predovšetkým
 
-Do not connect **AAPS** to a pod for the first time without:
+Nepripájajte **AAPS** k Podu prvýkrát, ak nemáte:
 
-1. Spare pods (3 or more).
-2. Spare insulin and equipment for injections.
-3. A working Omnipod 5 controller or app, in case **AAPS** fails.
+1. Náhradné Pody (3 alebo viac).
+2. Náhradný inzulín a pomôcky na injekcie.
+3. Funkčný ovládač Omnipod 5 alebo aplikáciu Omnipod 5 pre prípad, že **AAPS** zlyhá.
 
-### The pod only talks to AAPS
+### Pod komunikuje iba s AAPS
 
-The device that activates a pod is the only device that can control it. Once **AAPS** has activated a pod, you cannot use your Omnipod 5 controller or app with that pod. Keep your controller or app anyway, as a backup for the next pod.
+Zariadenie, ktoré Pod aktivuje, je jediné zariadenie, ktoré ho môže ovládať. Keď **AAPS** Pod aktivuje, s týmto Podom už nemôžete používať svoj ovládač Omnipod 5 ani aplikáciu Omnipod 5. Ovládač Omnipod 5 alebo aplikáciu si napriek tomu ponechajte ako zálohu pre ďalší Pod.
 
-### The pod keeps delivering insulin without AAPS
+### Pod podáva inzulín aj bez AAPS
 
-On activation, **AAPS** programs the basal rates of your active [**Profile**](../SettingUpAaps/YourAapsProfile.md) on the pod. **TBRs** set by **AAPS** run for a limited time. If the phone loses contact with the pod, the pod goes back to these basal rates when the **TBR** ends.
+Pri aktivácii **AAPS** naprogramuje do Podu bazálne dávky vášho aktívneho [**profilu**](../SettingUpAaps/YourAapsProfile.md). **TBR** nastavené **AAPS** bežia iba obmedzený čas. Ak telefón stratí spojenie s Podom, Pod sa po skončení **TBR** vráti k týmto bazálnym dávkam.
 
-### Profile limits
+### Limity profilu
 
-The same limits as for DASH apply:
+Platia rovnaké limity ako pri DASH:
 
-- **AAPS** profiles only support basal rates that start on the full hour. A rate starting at 09:30 must be moved to 09:00 or 10:00.
-- Basal rates of 0 U/h are not supported in a **Profile**. Use a zero **TBR**, **Disconnect pump** or **Suspend loop** instead.
+- Profily **AAPS** podporujú iba bazálne dávky, ktoré začínajú celou hodinou. Dávku, ktorá začína o 09:30, treba presunúť na 09:00 alebo 10:00.
+- Bazálne dávky 0 U/h nie sú v **profile** podporované. Namiesto toho použite nulový **TBR**, **Odpojiť pumpu** alebo **Pozastaviť uzavretý okruh**.
 
 (omnipod5-select)=
-## Select Omnipod 5 in AAPS
+## Výber Omnipod 5 v AAPS
 
 1. Otvorte **ponuku** (☰) v ľavom hornom rohu hlavnej obrazovky a vyberte **Konfigurácia**.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
-3. The **Omnipod 5** card now shows two buttons:
-   - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
-   - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
+2. Ťuknite na **Pumpa** a vyberte **Omnipod 5** (*„Integrácia pumpy pre Omnipod 5.“*).
+3. Karta **Omnipod 5** teraz zobrazuje dve tlačidlá:
+   - **Nastavenia** otvorí [nastavenia Omnipod 5](#omnipod5-settings).
+   - **Otvoriť plugin** otvorí [obrazovku pumpy Omnipod 5](#omnipod5-pump-screen).
 
-![The Omnipod 5 plugin selected in Configuration > Pump](../images/v4/Pumps/omnipod5_enabled.png)
+![Plugin Omnipod 5 vybraný v Konfigurácia > Pumpa](../images/v4/Pumps/omnipod5_enabled.png)
 
 (omnipod5-pump-screen)=
-## The Omnipod 5 pump screen
+## Obrazovka pumpy Omnipod 5
 
-Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod 5** card. This is where you activate and deactivate pods, refresh the pod status and look at the pod history.
+Otvoríte ju cez **Spravovať** > **Pumpa** alebo tlačidlom **Otvoriť plugin** na karte **Omnipod 5**. Tu aktivujete a deaktivujete Pody, obnovujete stav Podu a prezeráte históriu Podu.
 
-Without an active pod, the **Pod Status** field shows **No Active Pod** and the **Activate Pod** button is shown:
+Bez aktívneho Podu zobrazuje pole **Stav Podu** hodnotu **Žiadny aktívny Pod** a je zobrazené tlačidlo **Aktivovať Pod**:
 
-![The Omnipod 5 pump screen without an active pod](../images/v4/Pumps/omnipod5_pump_screen.png)
+![Obrazovka pumpy Omnipod 5 bez aktívneho Podu](../images/v4/Pumps/omnipod5_pump_screen.png)
 
-With an active pod, the screen shows the pod information and the **Deactivate Pod** button:
+S aktívnym Podom obrazovka zobrazuje informácie o Pode a tlačidlo **Deaktivovať Pod**:
 
-![The Omnipod 5 pump screen with an active pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
+![Obrazovka pumpy Omnipod 5 s aktívnym Podom](../images/v4/Pumps/omnipod5_pump_screen_active.png)
 
-The fields and buttons are the same as on the DASH pump screen: see [Fields](#omnipod-dash-tab) and the button list below it. A few notes:
+Polia a tlačidlá sú rovnaké ako na obrazovke pumpy DASH: pozrite [Polia](#omnipod-dash-tab) a zoznam tlačidiel pod nimi. Niekoľko poznámok:
 
-- **Delivery Status** is only shown in engineering mode builds.
-- **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
-- There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- **Stav doručenia** sa zobrazuje iba vo vývojárskych (engineering mode) zostaveniach.
+- **Zásobník** zobrazuje *Zostáva viac ako 50,00 U*, kým v Pode nezostane menej ako 50 jednotiek. Potom zobrazuje presné množstvo.
+- Po poruche Podu zobrazí pole **PDM upozornenie** poruchu tak, ako by ju zobrazila aplikácia Omnipod 5, napríklad *Zistené upchatie*, *V Pode došiel inzulín*, *Pod expiroval*, *Pod sa vypol* alebo *Chyba Podu*.
+- Neexistuje tlačidlo na pozastavenie Podu. Ak chcete na chvíľu zastaviť podávanie inzulínu, nastavte nulový **TBR**.
 
-The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
+Ikona **Nastavenia** (ozubené koliesko) v pravom hornom rohu otvorí [nastavenia Omnipod 5](#omnipod5-settings).
 
 (omnipod5-certificate)=
-## Get your Omnipod 5 certificate
+## Získanie certifikátu Omnipod 5
 
-**AAPS** needs a personal certificate to pair with Omnipod 5 pods. You get it once, by signing in with GitHub. After that, you can activate new pods without an internet connection.
+**AAPS** potrebuje na spárovanie s Podmi Omnipod 5 osobný certifikát. Získate ho raz, prihlásením sa cez GitHub. Potom môžete aktivovať nové Pody aj bez pripojenia na internet.
 
-You do not have to start this step yourself: when you press **Activate Pod** and no certificate is installed yet, **AAPS** opens the **Import certificate** screen first.
+Tento krok nemusíte spúšťať sami: keď stlačíte **Aktivovať Pod** a ešte nie je nainštalovaný žiadny certifikát, **AAPS** najprv otvorí obrazovku **Importovať certifikát**.
 
 (omnipod5-github-account)=
-### Your GitHub account
+### Váš účet GitHub
 
-Use the GitHub account you use to build **AAPS**. The account must:
+Použite účet GitHub, ktorý používate na zostavenie **AAPS**. Účet musí:
 
-- have a **verified e-mail address**: you must have clicked the confirmation link that GitHub sent you,
-- be at least **7 days old**.
+- mať **overenú e-mailovú adresu**: musíte kliknúť na potvrdzovací odkaz, ktorý vám GitHub poslal,
+- byť starý aspoň **7 dní**.
 
-If you do not have a GitHub account yet, see [Building AAPS](../SettingUpAaps/BuildingAaps.md). Create it at least a week before you plan to start with Omnipod 5.
+Ak ešte nemáte účet GitHub, pozrite [Zostavenie AAPS](../SettingUpAaps/BuildingAaps.md). Vytvorte si ho aspoň týždeň predtým, ako chcete začať s Omnipod 5.
 
 ### Kroky
 
-1. Make sure the phone is connected to the internet. Open the Omnipod 5 pump screen and press **Activate Pod**.
+1. Uistite sa, že telefón je pripojený na internet. Otvorte obrazovku pumpy Omnipod 5 a stlačte **Aktivovať Pod**.
 
-   If there is no internet connection, **AAPS** shows *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.* Connect the phone to the internet and press **Try again**.
+   Ak nie je pripojenie na internet, **AAPS** zobrazí *Nedá sa pripojiť. Na získanie certifikátu Omnipod 5 je potrebné pripojenie na internet.* Pripojte telefón na internet a stlačte **Skúsiť to znova**.
 
-   ![The Import certificate screen without an internet connection](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
+   ![Obrazovka Importovať certifikát bez pripojenia na internet](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
 
-2. The **Import certificate** screen opens and loads the **Connect O5 to AAPS** page. Read it and press **Sign in with GitHub**.
+2. Otvorí sa obrazovka **Importovať certifikát** a načíta stránku **Connect O5 to AAPS**. Prečítajte si ju a stlačte **Sign in with GitHub** (prihlásiť sa cez GitHub).
 
-   Your GitHub login is only used for this step. It is not stored by **AAPS**.
+   Vaše prihlásenie do GitHubu sa používa iba na tento krok. **AAPS** ho neukladá.
 
-   ![The Connect O5 to AAPS page](../images/v4/Pumps/omnipod5_certificate_github.png)
+   ![Stránka Connect O5 to AAPS](../images/v4/Pumps/omnipod5_certificate_github.png)
 
-3. The GitHub sign-in page opens: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager is the service that issues your certificate. Enter your GitHub username or e-mail address and your password, and press **Sign in**.
+3. Otvorí sa prihlasovacia stránka GitHubu: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager je služba, ktorá vydáva váš certifikát. Zadajte svoje používateľské meno alebo e-mailovú adresu GitHub a heslo a stlačte **Sign in**.
 
-   ![The GitHub sign-in page](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
+   ![Prihlasovacia stránka GitHubu](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
 
-4. If you use two-factor authentication on GitHub, confirm the sign-in the way you usually do. For example, open the GitHub Mobile app and enter the digits shown on the phone.
+4. Ak na GitHube používate dvojfaktorové overenie, potvrďte prihlásenie tak, ako to robíte obvykle. Napríklad otvorte aplikáciu GitHub Mobile a zadajte číslice zobrazené v telefóne.
 
-   ![The GitHub two-factor authentication page](../images/v4/Pumps/omnipod5_certificate_2fa.png)
+   ![Stránka dvojfaktorového overenia GitHubu](../images/v4/Pumps/omnipod5_certificate_2fa.png)
 
-5. For a moment, *You are being redirected to the authorized application* is shown. Wait: you do not need to tap the link.
+5. Na chvíľu sa zobrazí *You are being redirected to the authorized application*. Počkajte: na odkaz nemusíte ťuknúť.
 
-   ![The redirect page](../images/v4/Pumps/omnipod5_certificate_redirect.png)
+   ![Stránka presmerovania](../images/v4/Pumps/omnipod5_certificate_redirect.png)
 
-6. **AAPS** shows *Omnipod 5 certificate imported* and the activation wizard opens at the **Fill Pod** step. Continue with [Activate Pod](#omnipod5-activate-pod), step 2.
+6. **AAPS** zobrazí *Certifikát Omnipod 5 bol importovaný* a sprievodca aktiváciou sa otvorí v kroku **Naplniť Pod**. Pokračujte krokom 2 v časti [Aktivovať Pod](#omnipod5-activate-pod).
 
-GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) with *user:email* scope was authorized for your account. This is expected: the service only reads your e-mail address to check your account.
+GitHub vám pošle e-mail, že pre váš účet bola autorizovaná aplikácia tretej strany (*OSAID Keymanager*) s rozsahom *user:email*. To je v poriadku: služba iba číta vašu e-mailovú adresu, aby skontrolovala váš účet.
 
-![The GitHub e-mail after signing in](../images/v4/Pumps/omnipod5_certificate_github_email.png)
+![E-mail od GitHubu po prihlásení](../images/v4/Pumps/omnipod5_certificate_github_email.png)
 
 ```{admonition} New phone or reinstall
 :class: note
-The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+Certifikát je v telefóne uložený šifrovane. Nie je súčasťou exportovaných nastavení. Po preinštalovaní **AAPS** alebo v novom telefóne vás **AAPS** pri ďalšom stlačení **Aktivovať Pod** znova požiada o prihlásenie cez GitHub. Uistite sa, že telefón má v tej chvíli pripojenie na internet.
 ```
 
 (omnipod5-activate-pod)=
 ## Aktivovať Pod
 
-1. Open the Omnipod 5 pump screen (**Manage** > **Pump**) and press **Activate Pod**.
+1. Otvorte obrazovku pumpy Omnipod 5 (**Spravovať** > **Pumpa**) a stlačte **Aktivovať Pod**.
 
-   The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
+   Pri prvej aktivácii vás **AAPS** najprv požiada, aby ste [získali certifikát](#omnipod5-certificate).
 
    Ak ste v **AAPS** ešte nikdy neaktivovali **profil**, sprievodca najprv zobrazí krok **Vyžaduje sa profil**: vyberte profil, ktorý sa má pri aktivácii použiť, a pokračujte.
 
-2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. Kryt ihly Podu zatiaľ neodstraňujte.
+2. V kroku **Naplniť Pod** naplňte nový Pod dostatočným množstvom inzulínu na 3 dni, **aspoň 80 jednotkami**. Počúvajte, či Pod dvakrát pípne: znamená to, že bolo naplnené minimálne množstvo 80 jednotiek. Plniacu striekačku úplne vyprázdnite, aj po dvoch pípnutiach. Kryt ihly Podu zatiaľ neodstraňujte.
 
-   ***NOTE:** Priming the pod uses about 3-10 units. Keep this in mind when you calculate the insulin you need for 3 days.*
+   ***POZNÁMKA:** Plnenie Podu spotrebuje približne 3–10 jednotiek. Myslite na to, keď počítate inzulín potrebný na 3 dni.*
 
-   Keep the new pod close to the phone and press **Next**.
+   Držte nový Pod blízko telefónu a stlačte **Ďalej**.
 
-   ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
+   ![Krok Naplniť Pod](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. Ak v **AAPS** používate viac ako jeden inzulín, zobrazí sa krok **Zvoliť inzulín**. **Will be activated** shows the insulin **AAPS** will use. Ak ste Pod naplnili iným inzulínom, stlačte **Zmeniť** a vyberte ho. Po dokončení aktivácie **AAPS** vykoná s týmto inzulínom **Prepnutie profilu**. Stlačte **Ďalej**.
+3. Ak v **AAPS** používate viac ako jeden inzulín, zobrazí sa krok **Zvoliť inzulín**. **Bude aktivovaný** zobrazuje inzulín, ktorý bude **AAPS** používať. Ak ste Pod naplnili iným inzulínom, stlačte **Zmeniť** a vyberte ho. Po dokončení aktivácie **AAPS** vykoná s týmto inzulínom **Prepnutie profilu**. Stlačte **Ďalej**.
 
    ![Krok Zvoliť inzulín](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. V kroku **Inicializovať Pod** sa **AAPS** spáruje s novým Podom a naplní ho. You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. Stlačte **Ďalej**.
+4. V kroku **Inicializovať Pod** sa **AAPS** spáruje s novým Podom a naplní ho. Budete počuť cvaknutie a potom sériu tikavých zvukov, keď sa Pod sám plní. Po dokončení sa zobrazí tlačidlo **Ďalej**. Stlačte **Ďalej**.
 
-   ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
+   ![Krok Inicializovať Pod počas párovania](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![Krok Inicializovať Pod po dokončení](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
-   If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+   Ak sa zobrazí chyba, napríklad *Skenovanie zlyhalo* alebo *Nájdených príliš veľa Podov*, stlačte **Opakovať**. Pri chybe *Nájdených príliš veľa Podov* sa najprv vzdiaľte od iných Podov, ktoré čakajú na aktiváciu.
 
-5. Ak v **AAPS** spravujete striedanie miest vpichu pumpy (**Spravovať rotáciu umiestnenia pumpy** v nastaveniach [Striedanie miest](#Aapsscreens-site-rotation)), zobrazí sa krok **Miesto aplikácie**. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. Ak v **AAPS** spravujete striedanie miest vpichu pumpy (**Spravovať rotáciu umiestnenia pumpy** v nastaveniach [Striedanie miest](#Aapsscreens-site-rotation)), zobrazí sa krok **Miesto aplikácie**. Na schéme tela ťuknite na miesto, kam umiestnite Pod, a stlačte **Ďalej**, alebo stlačte **Preskočiť**.
 
    ![Krok Miesto aplikácie](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
-6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
+6. Pripravte miesto vpichu: umyte si ruky, očistite pokožku mydlom a vodou alebo alkoholovým tampónom a nechajte ju úplne uschnúť.
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. Stlačte **Ďalej**.
+   V kroku **Nasaďte Pod** odstráňte z Podu kryt ihly. Ak z Podu vyčnieva kanyla alebo čokoľvek iné, **ZASTAVTE**: stlačte **Zrušiť** a začnite znova s novým Podom. Ak všetko vyzerá normálne, odstráňte z lepidla ochrannú fóliu a nalepte Pod na zvolené miesto. Stlačte **Ďalej**.
 
-   ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
+   ![Krok Nasaďte Pod](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
-7. A dialog asks you to confirm: *When you press OK, the cannula will be inserted.* **Press OK only when the pod is attached to your body.**
+7. Dialóg vás požiada o potvrdenie: *Keď stlačíte OK, kanyla sa vloží.* **Stlačte OK iba vtedy, keď je Pod nalepený na tele.**
 
-   ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
+   ![Potvrdenie pred vložením kanyly](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. V kroku **Vložiť kanylu** **AAPS** nastaví váš plán bazálu a Pod vloží kanylu. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. Stlačte **Ďalej**.
+8. V kroku **Vložiť kanylu** **AAPS** nastaví váš plán bazálu a Pod vloží kanylu. Môže to trvať 1–2 minúty. Keď je kanyla vložená, zobrazí sa tlačidlo **Ďalej**. Stlačte **Ďalej**.
 
-   ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
+   ***POZNÁMKA:** Ak pred vložením kanyly zovriete kožu v blízkosti Podu, kanyla vnikne hladšie.*
 
-   ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
+   ![Krok Vložiť kanylu počas vkladania](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![Krok Vložiť kanylu po dokončení](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. Zobrazí sa krok **Pod aktivovaný**. Check that the cannula has been inserted correctly. Change the pod if you think it has not. Stlačte **Dokončiť**.
+9. Zobrazí sa krok **Pod aktivovaný**. Skontrolujte, či bola kanyla vložená správne. Ak si myslíte, že nie, Pod vymeňte. Stlačte **Dokončiť**.
 
-   ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
+   ![Krok Pod aktivovaný](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
-10. The pump screen now shows your active pod, with **Pod Status** *Running*. **Activate Pod** is replaced by **Deactivate Pod**: you must deactivate the active pod before you can activate a new one.
+10. Obrazovka pumpy teraz zobrazuje váš aktívny Pod so **Stavom Podu** *V prevádzke*. Tlačidlo **Aktivovať Pod** nahradí tlačidlo **Deaktivovať Pod**: aktívny Pod musíte deaktivovať, až potom môžete aktivovať nový.
 
-    ***NOTE:** Export your settings after each pod activation, and copy the file to a safe place off your phone (see [Export settings](../Maintenance/ExportImportSettings.md)).*
+    ***POZNÁMKA:** Po každej aktivácii Podu exportujte svoje nastavenia a skopírujte súbor na bezpečné miesto mimo telefónu (pozrite [Exportovať nastavenia](../Maintenance/ExportImportSettings.md)).*
 
-If an activation stopped after the pod was primed, pressing **Activate Pod** continues from the **Attach Pod** step.
+Ak sa aktivácia zastavila po naplnení Podu, stlačením **Aktivovať Pod** pokračujete od kroku **Nasaďte Pod**.
 
 (omnipod5-daily-use)=
-## Deactivating, alerts and pod history
+## Deaktivácia, výstrahy a história Podu
 
-These work in the same way as with DASH:
+Fungujú rovnako ako pri DASH:
 
-- [Deactivate Pod](#omnipod-dash-deactivate-pod), and [Discarding a pod](#omnipod-dash-discard-pod) when the pod no longer responds.
-- [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
-- [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
-- [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [Deaktivovať Pod](#omnipod-dash-deactivate-pod) a [Vyradenie Podu](#omnipod-dash-discard-pod), keď Pod už nereaguje.
+- [Obnovenie podávania inzulínu](#omnipod-dash-resuming-insulin-delivery), keď podávanie zostalo pozastavené po **Prepnutí profilu**.
+- [Stíšenie výstrah Podu](#omnipod-dash-silencing-pod-alerts) pre výstrahy o expirácii a nízkom stave zásobníka.
+- [Zobrazenie histórie Podu](#omnipod-dash-view-pod-history) vrátane malých bolusov *Korekcia bazálu*, ktoré ovládač pumpy posiela sám.
 
-A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
+Pod expiruje 72 hodín po aktivácii (**Expirácia Podu**). Ešte 8 hodín (lehota) podáva inzulín a zastaví sa v čase **Definitívny koniec Podu**, 80 hodín po aktivácii.
 
 (omnipod5-settings)=
-## Omnipod 5 settings
+## Nastavenia Omnipod 5
 
-Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
+Otvoríte ich ikonou **Nastavenia** (ozubené koliesko) na obrazovke pumpy Omnipod 5 alebo tlačidlom **Nastavenia** na karte **Omnipod 5** v **Konfigurácia** > **Pumpa**.
 
-The settings are the same as the DASH settings, in three sections:
+Nastavenia sú rovnaké ako nastavenia DASH, v troch častiach:
 
-- [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
-- **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
+- [Potvrdzovacie pípnutia](#omnipod-dash-settings): pípnutia Podu pri boluse, bazále, **SMB** a **TBR**.
+- **Výstrahy**: pripomienka expirácie, výstraha expirácie a výstraha nízkeho stavu zásobníka. Keď ich zmeníte počas aktívneho Podu, **AAPS** pošle nové nastavenia výstrah do Podu.
+- **Notifikácie**: či **AAPS** prehrá zvuk, keď si nie je istý, že bol **TBR**, **SMB** alebo bolus podaný, a keď je podávanie pozastavené.
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+Nie je tu časť **Rozšírené nastavenia**: Bluetooth párovanie nie je pre Omnipod 5 dostupné.
 
 (omnipod5-troubleshooting)=
 ## Riešenie problémov
 
-Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
+Väčšina problémov je rovnaká ako pri DASH: pozrite [Riešenie problémov](#omnipod-dash-troubleshooting) a [Problémy súvisiace s Bluetooth](../GettingHelp/BluetoothTroubleshooting.md). Nasledujúce problémy sa týkajú iba Omnipod 5.
 
-### Certificate problems
+### Problémy s certifikátom
 
-- *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
-- The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
-- *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
-- *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *Nedá sa pripojiť. Na získanie certifikátu Omnipod 5 je potrebné pripojenie na internet.*: pripojte telefón na internet a stlačte **Skúsiť to znova**.
+- GitHub odmietne prihlásenie: skontrolujte, či je e-mailová adresa vášho účtu GitHub overená a či je účet starý aspoň 7 dní.
+- *Chyba pri importe certifikátu* alebo *Certifikát sa nepodarilo importovať. Prosím, skúste to znova.*: vráťte sa na obrazovku pumpy a znova stlačte **Aktivovať Pod**.
+- *WebView v tomto zariadení nepodporuje prepojenie pre certifikát.*: aktualizujte **Android System WebView** z Obchodu Google Play a skúste to znova.
 
-### Uncertain commands
+### Neisté príkazy
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+Ak telefón stratí spojenie s Podom počas posielania príkazu, **AAPS** si nemusí byť istý, či bol príkaz vykonaný. Potom zobrazí notifikáciu, napríklad *Nedá sa overiť, či bol SMB bolus (0,55 U) podaný. Obnovte stav Podu, aby sa tento príkaz potvrdil alebo zamietol.*
 
-Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
+Keď je Pod v dosahu, stlačte **Obnoviť** na obrazovke pumpy Omnipod 5. Kým nie je neistý príkaz potvrdený alebo zamietnutý, **AAPS** neposiela nové bolusy ani **TBR** (*Predchádzajúcu dávku sa nepodarilo v Pode potvrdiť, preto nová nebola odoslaná.*).
 
-### Pod faults
+### Poruchy Podu
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Podávanie inzulínu bolo zastavené. Vymeňte Pod. Check your BG.*
+Keď Pod zlyhá, prestane podávať inzulín a pípa. **AAPS** zobrazí notifikáciu s kódom poruchy. Pole **PDM upozornenie** na obrazovke pumpy vám povie, čo sa stalo, tak ako by to urobila aplikácia Omnipod 5, napríklad *Zistené upchatie. Podávanie inzulínu bolo zastavené. Vymeňte Pod. Skontrolujte si glykémiu.*
 
 Skontrolujte si glykémiu, potom [deaktivujte Pod](#omnipod-dash-deactivate-pod) a aktivujte nový. Zlyhaný Pod sa už nedá znova použiť.
 
 (omnipod5-help)=
 ## Kde získať pomoc
 
-The Omnipod 5 driver is made by volunteers. Read this page and the [Omnipod DASH page](../CompatiblePumps/OmnipodDASH.md) first. Then ask in the *#AAPS* channel on **Discord** ([invite link](https://discord.gg/4fQUWHZ4Mw)) or see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md). Report bugs on [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) with your [log files](../GettingHelp/AccessingLogFiles.md).
+Ovládač pumpy pre Omnipod 5 vytvárajú dobrovoľníci. Najprv si prečítajte túto stránku a [stránku Omnipod DASH](../CompatiblePumps/OmnipodDASH.md). Potom sa opýtajte v kanáli *#AAPS* na **Discorde** ([pozvánka](https://discord.gg/4fQUWHZ4Mw)) alebo pozrite [Kde získať pomoc](../GettingHelp/WhereCanIGetHelp.md). Chyby nahláste na [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) spolu so svojimi [log súbormi](../GettingHelp/AccessingLogFiles.md).

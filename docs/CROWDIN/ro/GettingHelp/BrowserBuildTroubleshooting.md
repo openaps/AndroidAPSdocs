@@ -3,96 +3,96 @@
 # Construirea în browser: depanare
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Această pagină adună sfaturi de depanare pentru [construirea în browser](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### Pasul 1: depozitul
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### „my-aaps already exists in this account” (my-aaps există deja în acest cont)
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Depozitul există deja](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Aveți deja acest depozit, de exemplu de la o încercare anterioară. Închideți fila GitHub, păstrați acel nume la pasul 1 al paginii de configurare și continuați. Dacă ați făcut deja pașii 2 și 3 pentru el, cheia dumneavoastră este încă în el: continuați cu [pasul 4](#aaps-builder-step4). Dacă a fost creat cu o versiune mai veche a paginii de configurare, actualizați o singură dată workflow-ul lui, așa cum este explicat în [Actualizarea AAPS](#aaps-builder-updates). Preferați să începeți de la zero? Introduceți alt nume, de exemplu `my-aaps-2`, și folosiți același keystore la pasul 2.
 
 (aaps-builder-ts-user-not-found)=
 
-#### "No GitHub user with this name"
+#### „No GitHub user with this name” (niciun utilizator GitHub cu acest nume)
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![Niciun utilizator GitHub](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - **"No GitHub user with this name"** in step 1: type your GitHub username, as shown in your GitHub profile, not your e-mail.
 - **No "Build AAPS" or "Run workflow" button, or the repository is empty**: the repository was not created from the template. Delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-step1) again with the **Create my private repository** button.
 
-### Step 3: the secret
+### Pasul 3: secretul
 
 (aaps-builder-ts-404)=
 
-#### "Page not found" (404)
+#### „Page not found” (404) (pagina nu a fost găsită)
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
 - **"Page not found" (404) when the setup page opens GitHub**: log in to github.com in the same browser (GitHub shows 404 for private repositories when you are not logged in). If you are logged in, the username or repository name in step 1 of the setup page does not match your repository. Type the exact names.
 
-### Step 4: the build
+### Pasul 4: construirea
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### „This workflow does not exist” (acest workflow nu există)
 
-![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
+![Acest workflow nu există](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Imediat după crearea depozitului, este posibil ca GitHub să nu fi citit încă fișierul workflow: **Build AAPS** lipsește din fila **Actions** (acțiuni) și nu există butonul **Run workflow** (rulare workflow). Orice mică modificare a fișierului face ca GitHub să îl citească:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. În depozitul dumneavoastră, deschideți **Code** (cod), apoi dosarul `.github`, apoi `workflows`, apoi fișierul `build.yml`.
+2. Apăsați meniul **⋯** din dreapta sus a fișierului, apoi **Edit file… In place** (editare fișier pe loc; pe un computer, faceți clic pe creion).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Meniul fișierului](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Apăsați chiar la sfârșitul textului și adăugați o linie goală (Enter). Apăsați **Commit changes…** (salvare modificări) în partea de sus.
 
    ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. Apăsați din nou **Commit changes**.
 
-   ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
+   ![Commit changes (salvare modificări)](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. Deschideți din nou fila **Actions**: **Build AAPS** se află acum în lista de workflow-uri (pe un telefon, lista se deschide cu pictograma din stânga lui **All workflows**). Apăsați-l, apoi **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![Lista de workflow-uri](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### Construirea a eșuat (cruce roșie)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. Pe pagina de configurare, apăsați **Deschideți construirile mele** și apăsați construirea cu cruce roșie.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Construire eșuată](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. Pagina construirii afișează **Failure** (eșec) și partea care a eșuat: **AAPS / Check** (depozitul, secretul, versiunea sau varianta: nu s-a construit nimic) sau **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Pagina construirii: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Derulați în jos până la **Annotations** (adnotări), cu degetul pe text, nu pe diagramă. Liniile roșii explică problema: apăsați **Show more** (afișare mai mult) pentru a citi tot mesajul, apoi căutați-l mai jos.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **„Secret KEYSTORE_SET is missing”** (lipsește secretul KEYSTORE_SET): faceți pasul 3 al paginii de configurare.
 - **The build stops with "This repository is PUBLIC"**: in your repository, open **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**, then build again.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
+- **„Version … does not exist”** (versiunea … nu există): pot fi construite doar versiunile publicate ale **AAPS**, cele de pe [pagina de etichete (tags)](https://github.com/nightscout/AndroidAPS/tags) a nightscout/AndroidAPS, de exemplu `3.3.2.0`. Un nume de ramură, cum ar fi `dev`, nu funcționează. Folosiți `latest` sau introduceți o etichetă exact cum apare în listă.
 - **"Variant … is not supported"**: your workflow file is an older version. Replace it as explained in [Updating AAPS](#aaps-builder-updates).
 - **"The secret is too short"**, **"The secret is not a valid code"** or **"The secret does not contain a keystore"**: the wrong text was pasted into the secret, often the word `KEYSTORE_SET` itself, or only part of the code. In your repository, open **Settings** → **Secrets and variables** → **Actions**, edit `KEYSTORE_SET` and paste the long code from **Copy secret** again (redo step 2 of the setup page first if you closed it).
 - **„Keystore, password or alias is wrong”** (keystore-ul, parola sau aliasul sunt greșite): verificați parola și aliasul keystore-ului, apoi refaceți pașii 2 și 3 ai paginii de configurare.
 - **"Google Drive access has expired or was revoked"**: redo [step 6](#aaps-builder-google-drive) and update the `GDRIVE_OAUTH2` secret.
 - **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Never share the content of your secrets.
+- **Altă eroare**: [citiți jurnalul de construire](#aaps-ci-read-the-logs), apoi [rulați din nou construirea](#aaps-ci-rerun). Dacă eșuează din nou la fel, cereți ajutor și dați numele pasului care a eșuat și liniile de eroare. Never share the content of your secrets.
 
-### Step 5: the app
+### Pasul 5: aplicația
 
 - **No Download link, or the GitHub app opened**: the GitHub app cannot download builds. Open the build in Chrome as explained in [step 5](#aaps-builder-step5). To stop GitHub links opening in the app: Android **Settings** → **Apps** → **GitHub** → **Open by default** → turn off **Open supported links**.
 

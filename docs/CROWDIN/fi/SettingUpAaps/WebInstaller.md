@@ -27,8 +27,8 @@ Your APK file and your phone's data never leave this computer: the page cannot s
 ## Step 1 – Before you start
 
 - **Enable USB debugging** on the phone (one-time setup):
-  - Go to **Settings** > **About phone** and tap **Build number** seven times, until the phone confirms you are a developer.
-  - Back in the main **Settings**, open **Developer options** and switch on **USB debugging**.
+  - Avaa **Asetukset** > **Tietoja puhelimesta** ja napauta **Koontiversion numero** seitsemän kertaa, kunnes puhelin vahvistaa, että olet kehittäjä.
+  - Palaa **Asetukset**-päävalikkoon, avaa **Kehittäjäasetukset** ja ota käyttöön **USB-virheenkorjaus**.
 - Connect the phone with a **data-capable USB cable** (some charging cables cannot transfer data: if the phone is never detected, try another cable).
 - **Close Android Studio** and any other program that uses ADB: only one program can talk to the phone at a time.
 - Have your **AAPS APK file** ready on this computer (for the browser build, download it from your Google Drive first).
@@ -88,7 +88,7 @@ Updating an existing **AAPS**? All its settings and history are kept, exactly li
 
 <div class="aapsi-box aapsi-success" id="aapsi-result-success" hidden>
 
-**AAPS is installed.** You can unplug the phone. If this was your first installation, continue with the [Setup Wizard](SetupWizard.md).
+**AAPS is installed.** You can unplug the phone. Jos tämä oli ensimmäinen asennuksesi, jatka [ohjattuun käyttöönottoon](SetupWizard.md).
 
 </div>
 

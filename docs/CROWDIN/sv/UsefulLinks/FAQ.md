@@ -74,7 +74,7 @@ Du måste ha samma nödutrustning med dig som alla andra med typ 1-diabetes som 
   * den aktuella [apk-filen](../SettingUpAaps/BuildingAaps.md) för AAPS och för andra appar som du använder (t.ex. xDrip, Juggluco, BYODA).
   * din keystore-fil (från när du byggde apk-filen) och dess lösenord,
   * dina senaste exporterade inställningsfiler från AAPS och dina andra appar,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * ditt huvudlösenord för **AAPS**: utan det kan du inte importera inställningsfilen. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 

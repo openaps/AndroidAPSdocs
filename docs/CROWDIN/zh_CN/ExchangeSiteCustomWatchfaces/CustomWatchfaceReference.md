@@ -94,7 +94,7 @@ JSON文件可通过记事本（或notepad++）文本编辑器编辑（推荐能�
     "color": "#BC906A"
 }
 ```
-To have second_hand colored with default BG color (lowRange, midRange or highRange), you just have to modify the latest line with the keyValue `bgColor`
+要让 second_hand（秒针）使用默认的血糖颜色（lowRange、midRange 或 highRange），您只需修改最后一行，使用 keyValue `bgColor`
 
 ```json
     "color": "bgColor"
@@ -104,7 +104,7 @@ To have second_hand colored with default BG color (lowRange, midRange or highRan
 
 ### TextView 设置
 
-TextView have more available parameters compare to ImageView: you can tune rotation (integer value in degrees), textsize (integer value in pixel), gravity (to define if text value will be centered (default value), or aligned left or right), set the font, fontStyle and fontColor, and also background color of the TextView
+与 ImageView 相比，TextView 有更多可用的参数：您可以调整旋转（以度为单位的整数值）、textsize（以像素为单位的整数值）、gravity（定义文本是居中（默认值）、左对齐还是右对齐），设置字体、fontStyle 和 fontColor，还可以设置 TextView 的背景颜色
 
 ```text
 "basalRate": {
@@ -179,7 +179,7 @@ TextView have more available parameters compare to ImageView: you can tune rotat
     - 图像编辑器需支持透明通道处理（背景上层图像均需此功能），若使用位图则需兼容png格式。
     - 背景图像可采用jpg格式（体积较png更小）。
     - 图像编辑器需支持以像素为单位测量图形对象（如简单方形）的坐标参数（顶部、左侧、宽度、高度）。
-    - Image editor should be able to show you colors with RRGGBB code in hexadecimal
+    - 图片编辑器应该能以十六进制 RRGGBB 代码显示颜色
     - 图像编辑器需能将图像调整为400px×400px分辨率（此分辨率至关重要）。
   - 如果您使用矢量图
     - 矢量图像应导出为svg格式。
@@ -198,7 +198,7 @@ TextView have more available parameters compare to ImageView: you can tune rotat
 
 ### 在电脑中整理您的文件
 
-The easiest way to work is to have phone connected to the computer, and work with two specific folders:
+最简单的工作方法是把手机连接到电脑，并使用两个特定的文件夹：
 
 - 在专用文件夹（内含json文件、位图/矢量图、字体等所有素材）中打开资源管理器，并将CustomWatchface.zip文件置于其中。
 - 同时打开另一个资源管理器（或调整导航树）以访问Phone/AAPS/exports文件夹。
@@ -221,7 +221,7 @@ The easiest way to work is to have phone connected to the computer, and work wit
 
 现在您可通过修改json文件中的`"visibility"`键值来设定每个视图为`"visible"`（显示）或`"gone"`（隐藏）。
 
-You can also start to tune approximately top, left margin and width height values to start organizing the watchface (these values will be tuned later using image editor)
+您也可以先大致调整 top、left 边距以及 width、height 的值，开始安排表盘的布局（这些值稍后会用图片编辑器精确调整）
 
 注：所有设计均在**400px×400px矩形框**内完成。因此所有元素均需在此尺寸范围内采用绝对坐标定位。
 
@@ -265,7 +265,7 @@ json文件中包含多个颜色设定键：视图的`"color"`、`"fontColor"`，
 - 若您使用矢量图像编辑器（如Illustrator），建议优先选择`.svg`格式，该格式能生成体积小巧的文本文件且画质最佳。
 - 务必确保使用精确的文件名（含大小写敏感）。
 
-Now if you want a dedicated background image, you only have to include within the zip file a file named `Background.jpg` (without changing anything else). Send the zip file to the watch and check the result!
+现在，如果您想要一张专用的背景图片，只需在 zip 文件中加入一个名为 `Background.jpg` 的文件（其他什么都不用改）。把 zip 文件发送到手表上，检查结果！
 
 若需定制模拟表盘的时针、分针或秒针，只需添加`HourHand.png`（或`HourHand.svg`）、`MinuteHand.png`及`SecondHand.png`文件。
 
@@ -305,13 +305,13 @@ Now if you want a dedicated background image, you only have to include within th
 
 (cwf-reference-preference-feature)=
 
-### 偏好设置功能
+### 首选项功能
 
-CustomWatchface可自动调整部分手表偏好设置，以确保表盘正确显示（前提是用户已在Wear偏好设置中授予权限）。
+CustomWatchface可自动调整部分手表首选项，以确保表盘正确显示（前提是用户已在Wear首选项中授予权限）。
 
-但此功能需谨慎使用。偏好设置与所有其他表盘共用。使用此功能需遵循以下规则：
+但此功能需谨慎使用。首选项与所有其他表盘共用。使用此功能需遵循以下规则：
 
-- 切勿设置与隐藏视图相关的偏好设置
+- 切勿设置与隐藏视图相关的首选项
 - 尽量最大化可见视图
 - 可随意放大某些视图的宽度：
   - TBR可显示为百分比（宽度较小）或绝对值（宽度较大）
@@ -416,7 +416,7 @@ DynData是最强大的功能，可根据内部数值（如血糖值、血糖水�
 
 (cwf-reference-background-management)=
 
-#### Background management
+#### 背景管理
 
 首先，关于血糖值图像，此处别无选择——必须置于背景层（否则会遮挡图表视图导致不可见！）因此需将血糖值映射至背景层，再根据血糖值旋转背景图像。
 
@@ -464,9 +464,9 @@ DynData是最强大的功能，可根据内部数值（如血糖值、血糖水�
 
 在`"rotateSgv"`区块中，另两个键(`"minData":`和`"maxData":`)用于将数据范围调整为30至330。通过这些最小和最大值，我们可以直接使用数据值（无需转换）来旋转背景（以度为单位）。在此设置下，所有高于330mgdl的血糖值都将被限制在图像上限330度。
 
-#### Chart management
+#### 图表管理
 
-图表默认背景为透明，为遮盖背景图像中的血糖刻度，需添加专用背景图（该图含蒸汽朋克表盘的整体阴影效果）。 The link to chartBackground.jpg file is done with `"background":` key
+图表默认背景为透明，为遮盖背景图像中的血糖刻度，需添加专用背景图（该图含蒸汽朋克表盘的整体阴影效果）。 chartBackground.jpg 文件通过 `"background":` 键来链接
 
 当然，视图的尺寸和定位必须精确到像素！
 
@@ -482,7 +482,7 @@ DynData是最强大的功能，可根据内部数值（如血糖值、血糖水�
 ```
 (cwf-reference-avg-delta-management)=
 
-#### Avg delta management
+#### 平均增量管理
 
 为实现平均差值的动态范围调控，我们将使用四个自由文本视图。 freetext1用于调控刻度图像，freetext2至freetext4则根据刻度控制指针旋转。
 
@@ -538,7 +538,7 @@ DynData是最强大的功能，可根据内部数值（如血糖值、血糖水�
 
 **freetext2 到 freetext4**
 
-For these views we will combine dynamic images and rotation feature explained before:
+对于这些视图，我们会把前面介绍的动态图片和旋转功能结合起来：
 
 ```text
 "freetext2": {
@@ -602,7 +602,7 @@ For these views we will combine dynamic images and rotation feature explained be
 
 - 蒸汽朋克表盘设计为指针提供-30度至30度的最大旋转范围。因此根据当前刻度（此处为-5mgdl至5mgdl），这些数值将对应30度的旋转角度。由于`minData`与`maxData`范围扩大4倍，对应的minValue和maxValue也需乘以4倍，即-120度至+120度。但当旋转角度超出±30度范围时指针将隐藏（无图像显示），仅当数值处于-5至+5mgdl区间时指针可见。这完全符合此处设计预期。
 
-The other dynData blocks are defined the same way to tune `"avgDelta10"`and `"avgDelta20"`
+其他 dynData 块用同样的方式定义，用来调整 `"avgDelta10"` 和 `"avgDelta20"`
 
 #### loop视图
 
@@ -684,16 +684,16 @@ The other dynData blocks are defined the same way to tune `"avgDelta10"`and `"av
 
 ### DynPref功能
 
-在阅读本章前，需先掌握[dynData](#cwf-reference-dyndata-feature)的工作原理，因DynPref是其高级应用：现在您将能根据用户偏好设置来调整每个DynData区块：
+在阅读本章前，需先掌握[dynData](#cwf-reference-dyndata-feature)的工作原理，因DynPref是其高级应用：现在您将能根据用户首选项来调整每个DynData区块：
 
 为演示DynPref功能，我们将使用两个示例：
 
 - 蒸汽朋克表盘（简易应用：通过同一表盘集成mgdl与mmol版本，根据aaps中选择的单位自动切换）。
-- AAPS V2表盘将结合多项偏好设置，实现根据暗色模式及匹配分隔线偏好来管理文本颜色与背景。
+- AAPS V2表盘将结合多项首选项，实现根据暗色模式及匹配分隔线偏好来管理文本颜色与背景。
 
 #### 蒸汽朋克表盘中dynPref的简易应用
 
-Within Steampunk, we have two sets of images according to units: `background` image that will have BG scale and will turn according to BG value. 以及根据avgDelta值动态调整刻度的`freeText1`。为实现表盘自动显示正确单位，需根据所选单位切换对应图像。
+在 Steampunk 中，我们根据单位准备了两组图片：`background` 图片带有血糖刻度，并会根据血糖值转动。以及根据avgDelta值动态调整刻度的`freeText1`。为实现表盘自动显示正确单位，需根据所选单位切换对应图像。
 
 为此，我们将在视图区块中用`dynPref`键替换`dynData`键：
 
@@ -739,17 +739,17 @@ Within Steampunk, we have two sets of images according to units: `background` im
 ```
 可见定义于`background`视图区块的dynpref键（`"dynPref": "rotateSgv"`）已存在于json文件末尾的`dynPref`区块中：
 
-该区块必须包含`"prefKey"`键，用于指定需调用的偏好设置项。本示例中，键`"key_units"`关联手机端AAPS选择的单位，其值为`"true"`表示选择mgdl单位，`"false"`表示选择mmol单位。
+该区块必须包含`"prefKey"`键，用于指定需调用的首选项项。本示例中，键`"key_units"`关联手机端AAPS选择的单位，其值为`"true"`表示选择mgdl单位，`"false"`表示选择mmol单位。
 
-随后您将看到两个采用"dynData"格式的json区块，系统将根据所选偏好设置调用对应区块。
+随后您将看到两个采用"dynData"格式的json区块，系统将根据所选首选项调用对应区块。
 
-Note that the "HardCoded" file name for Background image is now replaced by a dynamic image that will be the same whatever the BG value (`Background_mgdl.png`file if key_units is "true", `Background_mmol.png` if key_units is false), and we also include an `"invalidImage"` key to always have a background image even if no data has been received from the phone.
+请注意，背景图片“硬编码”的文件名现在被替换为一张动态图片，无论血糖值是多少，这张图片都相同（如果 key_units 为 "true"，使用 `Background_mgdl.png` 文件；如果 key_units 为 false，使用 `Background_mmol.png`）。我们还加入了一个 `"invalidImage"` 键，这样即使没有从手机收到任何数据，也总会有背景图片。
 
-#### 在AAPS V2中整合dynPref的多项偏好设置
+#### 在AAPS V2中整合dynPref的多项首选项
 
-Most of the time, when you set a preference, it's not to get "dynamic behavior", but only the results according to what you select, but within dynPref, it's considered as a dynamic feature...
+大多数时候，您设置一个首选项并不是为了得到“动态行为”，而只是为了得到与您的选择相应的结果；但在 dynPref 中，它被视为一种动态功能……
 
-- 当`dynData`需要指定包含图像、字体颜色、颜色等参数的完整区块时，`dynPref`则能根据特定偏好设置逐项组合各参数。
+- 当`dynData`需要指定包含图像、字体颜色、颜色等参数的完整区块时，`dynPref`则能根据特定首选项逐项组合各参数。
 - 此处将演示如何将分隔线偏好与暗色偏好关联：当启用时（true），暗色表盘（dark参数为true）显示黑底白字，浅色表盘（dark为false）则显示白底黑字...
 
 首先查看json文件起始部分：
@@ -798,7 +798,7 @@ Most of the time, when you set a preference, it's not to get "dynamic behavior",
 ```
 此dynPref区块与视图用标准区块的区别在于：此处未为`"key_dark"`参数的每个值配置dynData区块，仅列出主色列表（`highColor`、`midColor`等）
 
-Lets now take a look on items included into the "divider banner" (in example below `"basalRate"` view linked to `"matchDivider"` dynPref view):
+现在我们来看看“分隔横幅”中包含的项目（在下面的示例中，`"basalRate"` 视图与 `"matchDivider"` dynPref 视图相关联）：
 
 ```text
 "basalRate": {
@@ -812,7 +812,7 @@ Lets now take a look on items included into the "divider banner" (in example bel
     "dynPref": "matchDivider"
 },
 ```
-在dynPref区块中可见分隔线参数（`key_match_divider`键）包含"true"和"false"两个区块，这两个区块仅用于定义视图将采用"dark"动态区块（与横幅外其他视图完全相同的背景和文本颜色），或采用"white"动态区块（为背景和文本设置相反颜色）...
+在dynPref区块中匹配分隔线参数（`key_match_divider`键）包含"true"和"false"两个区块，这两个区块仅用于定义视图将采用"dark"动态区块（与横幅外其他视图完全相同的背景和文本颜色），或采用"white"动态区块（为背景和文本设置相反颜色）...
 
 ```text
 "matchDivider": {
@@ -895,7 +895,7 @@ Lets now take a look on items included into the "divider banner" (in example bel
 ```
 此处可见：根据详细iob参数（`"key_show_detailed_iob"`键），当其为"true"时，文本尺寸被固定设置为比默认值更大的数值（24替代19）——这是通过仅含单值的文本尺寸"阶梯"功能实现的...（注意：除图像外所有参数，若未设置invalidTextSize，则无效数据将使用textsize1）
 
-Then "dark" dynPref block will be used to set color and fontColor
+然后会使用 "dark" dynPref 块来设置 color 和 fontColor
 
 本示例中，当详细IOB启用且暗色模式开启时，将调用以下dynData区块作用于iob1视图：
 
@@ -907,7 +907,7 @@ Then "dark" dynPref block will be used to set color and fontColor
 },
 ```
 
-So the text will be in white on black background and the size 24 will replace default size of 19 set into the view
+这样文本会以白色显示在黑色背景上，并且大小 24 会替换视图中设置的默认大小 19
 
 当详细IOB禁用且暗色模式关闭时，作用于同一iob1视图的dynData区块为：
 
@@ -922,9 +922,9 @@ So the text will be in white on black background and the size 24 will replace de
 
 #### dynPref使用技巧
 
-- 您可以组合任意数量的偏好设置，但需注意描述区块数量会呈指数级增长：若串联3个参数且需定义所有情形（假设每个参数仅有2种取值），则需描述8个区块...
+- 您可以组合任意数量的首选项，但需注意描述区块数量会呈指数级增长：若串联3个参数且需定义所有情形（假设每个参数仅有2种取值），则需描述8个区块...
 - 注意避免构建"无限循环"（例如当dynpref1区块需由dynpref2区块补充，而dynpref2区块又需由dynpref1区块补充时...）。此时这些dynpref区块将被视为无效...
-- Do not forget to include the numeric index after the key (when you use for example `"textsize"`key within a view, you will have to use `"textsize1"`within the dynPref  value block, because it's a "dynData" format, so linked to value with a single step in this case)
+- 不要忘记在键后面加上数字索引（例如，当您在视图中使用 `"textsize"` 键时，在 dynPref 值块中必须使用 `"textsize1"`，因为这是一种 "dynData" 格式，在这种情况下它与只有一级的值相关联）
 - 每个视图仅应设置一个`"valueKey"`键，因此若最终`dynData`区块由多个`dynPref`区块构建时，切勿包含多个`"valueKey"`（及其关联的`"minData"`、`"maxData"`等参数）。
 
 (cwf-reference-new-v2-features)=
@@ -933,7 +933,7 @@ So the text will be in white on black background and the size 24 will replace de
 
 请注意，使用这些新功能或视图的表盘需要基于AAPS 3.3.0版本构建的最新wear apk。
 
-If you use a zip "v2" with a watch that includes CustomWatchface V1, you will have missing information or wrong content into the watchface.
+如果您在装有 CustomWatchface V1 的手表上使用 "v2" zip 文件，表盘中会缺少信息或显示错误的内容。
 
 自定义表盘V2包含以下新功能：
 
@@ -941,7 +941,7 @@ If you use a zip "v2" with a watch that includes CustomWatchface V1, you will ha
 - [全新临时目标视图](#cwf-reference-new-temp-target-feature)
 - [全新储药器余量视图](#cwf-reference-new-reservoir-level-feature)
 - [全新格式设置功能](#cwf-reference-new-formating-feature)
-- [Show External data for Follower](#cwf-reference-show-external-datas) (up to 3 set of data within one single Watchface, for AAPS, AAPSCLIENT and AAPSCLIENT2)
+- [为关注者显示外部数据](#cwf-reference-show-external-datas)（一个表盘内最多 3 组数据，分别来自 AAPS、AAPSCLIENT 和 AAPSCLIENT2）
 
 (cwf-reference-new-status-feature)=
 
@@ -951,11 +951,11 @@ If you use a zip "v2" with a watch that includes CustomWatchface V1, you will ha
 
 该视图已内置在早期AAPS（无图表）、AAPS（大图表）和AAPS（大号）等现有表盘中，并包含由wear apk构建的字符串值。
 
-These previous watchfaces have been removed and replaced by 3 new custom watchfaces in AAPS 3.3.0.
+这些以前的表盘已在 AAPS 3.3.0 中删除，并由 3 个新的自定义表盘代替。
 
 - 最低显示信息为IOB值（无论手表IOB参数如何设置始终可见）
-- 若在偏好设置中启用，则显示详细IOB值（大剂量IOB|基础率IOB）
-- 以及BGI值（同样需在偏好设置中启用）
+- 若在首选项中启用，则显示详细IOB值（大剂量IOB|基础率IOB）
+- 以及BGI值（同样需在首选项中启用）
 
 该`"status"`视图通过`"key_show_loop_status"`键（位于dynPref内）关联，用于管理可见性。
 
@@ -1097,7 +1097,7 @@ Note that this view is also available for external data (see [below](#cwf-refere
 格式化字符串包含在`"textvalue1"`键中（`"textvalue1"`、`"textvalue2"`等键与可置于`view`区块的`"textvalue"`键关联）
 
 - `"textvalue"`键可在视图区块中使用格式化信息（此时格式为静态，不受数值或设置影响）
-- If you want to modify formatting information according to settings or values, then all dynData feature can be applied, and the dedicated keys are `"invalidTextValue"` key (without "formatting information" because value is not valid) and `"textvalue1"`, `"textvalue2"`... (and as many values that you want to manage steps between minData and maxData)
+- 如果您想根据设置或数值修改格式信息，则可以使用所有 dynData 功能，专用的键是 `"invalidTextValue"` 键（没有“格式信息”，因为数值无效）以及 `"textvalue1"`、`"textvalue2"`……（您想在 minData 和 maxData 之间管理多少级，就用多少个值）
 - 额外`"dynPref"`键用于定义其他区块，以根据视图显隐、暗色模式及分界器设置调整定位与色彩
 
 关于格式化字符串的语法规则如下：`%[flags][width][.precision]f`
@@ -1133,7 +1133,7 @@ Note that this view is also available for external data (see [below](#cwf-refere
     }
 },
 ```
-- here if `status` view is visible (so  `"key_show_loop_status"` key is `true`), a single format is used (`"textvalue1"`), with `'`  as "unit"
+- 这里如果 `status` 视图可见（即 `"key_show_loop_status"` 键为 `true`），则使用单一格式（`"textvalue1"`），并以 `'` 作为“单位”
 - 若`status`视图隐藏，则采用两种格式：0或1时使用单数形式，大于2时使用复数形式
   - `"minData"`和`"maxData"`用于定义数值范围，确保单复数切换在1和2之间生效
   - 注意：`"maxData"`（整数值）设为3而非2，因系统处理的双精度数据并非整数，故略高于或低于1的值经四舍五入后可能仍为1，但需按单复数格式区分显示。
@@ -1165,7 +1165,7 @@ Note that this view is also available for external data (see [below](#cwf-refere
 
 请注意：若手机主应用为AAPSCLIENT且广播数据的次级应用为AAPSCLIENT2，当使用含标准视图及Ext1附加视图（Ext1关联AAPSCLIENT，Ext2关联AAPSCLIENT2）的表盘时，需在CustomWatchface专属参数中启用`切换表盘外部数据`选项。
 
-Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"patient_name_Ext2"` *) have been added to be able to automatically include patient name (set within AAPS preferences) within watchface (see example below)
+此外，还新增了三个视图（`"patient_name"`、`"patient_name_Ext1"` 和 `"patient_name_Ext2"` *），可以在表盘中自动显示患者姓名（在 AAPS 首选项中设置）（见下面的示例）
 
 ![CustomWatchface_7 ](../images/CustomWatchface_7.png)
 
@@ -1192,7 +1192,7 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 
 (cwf-reference-preference-keys)=
 
-#### 偏好设置键
+#### 首选项键
 
 | 键                             | 默认值与注释                                                                                                                         |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -1212,7 +1212,7 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 | `"key_show_ago"`              | 若设计需要显示`timestamp`信息（最近血糖数据接收时间/分钟前）则设为true                                                                                    |
 | `"key_show_bg"`               | 若设计需要显示`sgv`信息（血糖值）则设为true                                                                                                     |
 | `"key_show_loop_status"`      | 若设计需要显示`loop`信息（闭环状态及时间间隔）则设为true                                                                                              |
-| `"key_show_week_number"`      | true if your design requires `week_number` information                                                                         |
+| `"key_show_week_number"`      | 如果您的设计需要 `week_number`（周数）信息，则为 true                                                                                           |
 | `"key_show_date"`             | 若设计需要显示`Date`、`Month`或`Day of the week`信息则设为true                                                                               |
 
 #### 内部键
@@ -1231,14 +1231,14 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 | `"highColor"`            | `"#FFFF00"`（默认黄色）：当血糖值超过上限（高血糖）时，血糖值、趋势箭头及图表中血糖值的显示颜色                                     |
 | `"midColor"`             | `"#00FF00"`（默认绿色）：当血糖值在范围内时，血糖值、趋势箭头及图表中血糖值的显示颜色                                          |
 | `"lowColor"`             | `"#FF0000"`（默认红色）：当血糖值低于下限（低血糖）时，血糖值、趋势箭头及图表中血糖值的显示颜色                                     |
-| `"lowBatColor"`          | `"#E53935"`(default Dark Red): Color of `uploader_battery` when value is low (below 30%)  |
+| `"lowBatColor"`          | `"#E53935"`（默认深红色）：数值低（低于 30%）时 `uploader_battery` 的颜色                                    |
 | `"carbColor"`            | `"#FB8C00"`（默认橙色）：图表中碳水化合物数据点的显示颜色                                                        |
 | `"basalBackgroundColor"` | `"#0000FF"`（默认深蓝色）：图表中TBR曲线的显示颜色                                                          |
 | `"basalCenterColor"`     | `"#64B5F6"`（默认浅蓝色）：图表中大剂量或超微大剂量数据点的显示颜色                                                   |
 | `"gridColor"`            | `"#FFFFFF"`（默认白色）：图表中线条和文本刻度的显示颜色                                                         |
 | `"pointSize"`            | 2（默认值）：图表中数据点的大小（1为小点，2为大点）                                                               |
 | `"enableSecond"`         | false（默认值）：指定表盘是否在`time`、`second`或`second_hand`视图中处理秒数。必须确保视图可见性与该全局设置保持一致，该设置将允许每秒更新时间信息 |
-| `"dayNameFormat"`        | "E" (default): from "E" to "EEEE" specify dayname format (number, short name, full name)  |
+| `"dayNameFormat"`        | "E"（默认）：从 "E" 到 "EEEE"，指定星期名称的格式（数字、简称、全称）                                                |
 | `"monthFormat"`          | "MMM"（默认值）：从"M"到"MMMM"指定月份格式（数字、简称、全称）                                                    |
 
 (cwf-reference-list-of-hardcoded-resource-files)=
@@ -1343,25 +1343,25 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 | `"twinView"`             | string  | 另一视图的键（通常该视图也包含twinView参数，其中引用了本视图的键）                                                        |
 | `"topOffsetTwinHidden"`  | int     | 若孪生视图隐藏时垂直位移的像素数（正值或负值）<br />topOffsetTwinHidden = (孪生视图topOffset - 本视图topOffset)/2    |
 | `"leftOffsetTwinHidden"` | int     | 若孪生视图隐藏时水平位移的像素数（正值或负值）<br />leftOffsetTwinHidden = (孪生视图leftOffset - 本视图leftOffset)/2 |
-| `"dynPref"`              | string  | 指定关联动态偏好设置及动画效果（颜色、图像、位移、旋转）的键区块名称<br />`"dynPref": "customName",`（见下文）                |
+| `"dynPref"`              | string  | 指定关联动态首选项及动画效果（颜色、图像、位移、旋转）的键区块名称<br />`"dynPref": "customName",`（见下文）                 |
 
 (cwf-reference-textview-keys)=
 
 #### 文本视图键
 
-| 键              | 类型      | 备注                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| -------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"textsize"`   | int     | 字体大小（像素）（请注意字体可能包含上下边距，因此实际文本大小通常小于设定的像素值）。注意：字体大小应小于视图高度以避免被截断                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `"gravity"`    | string  | 参见键值表                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `"font"`       | string  | 可用字体参见键值表。<br />也可使用zip包内字体文件名（不含扩展名）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `"fontStyle"`  | string  | 参见键值表                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `"fontColor"`  | string  | Manage color of the font<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `"allCaps"`    | boolean | 若需文本大写（主要用于星期或月份名称）则设为true                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `"background"` | string  | `resource_filename` 可将资源图片设为文本视图背景（资源文件将按比例缩放以适应文本视图尺寸）。文本将显示在背景图前方。<br />- 注意：该键也可用于`图表`视图，为图表设置自定义背景（显示在背景图前方）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `"color"`      | string  | Manage the color of view Background or tune color of image (if bitmap only)<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value<br />- For default embedded image (hand, dial) color will be applied directly, for bitmap image (jpg or png) this will apply a saturation gradient filter on image<br />- For svg this parameter will have no effect (color of svg files cannot be modified)<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image |
+| 键              | 类型      | 备注                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"textsize"`   | int     | 字体大小（像素）（请注意字体可能包含上下边距，因此实际文本大小通常小于设定的像素值）。注意：字体大小应小于视图高度以避免被截断                                                                                                                                                                                                                                                                                                                                          |
+| `"gravity"`    | string  | 参见键值表                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `"font"`       | string  | 可用字体参见键值表。<br />也可使用zip包内字体文件名（不含扩展名）                                                                                                                                                                                                                                                                                                                                                              |
+| `"fontStyle"`  | string  | 参见键值表                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `"fontColor"`  | string  | 管理字体颜色<br />`"#RRGGBB"`：RGB 格式的颜色代码，十六进制值，#FF0000 为红色<br />`"#AARRGGBB"`：AA 包含 Alpha 信息（透明度），00 为透明，FF 为不透明<br />`"bgColor"`：keyValue bgColor 是一种简单的方法，可根据血糖值使用 highColor、midColor 或 lowColor                                                                                                                                                                                          |
+| `"allCaps"`    | boolean | 若需文本大写（主要用于星期或月份名称）则设为true                                                                                                                                                                                                                                                                                                                                                                               |
+| `"background"` | string  | `resource_filename` 可将资源图片设为文本视图背景（资源文件将按比例缩放以适应文本视图尺寸）。文本将显示在背景图前方。<br />- 注意：该键也可用于`图表`视图，为图表设置自定义背景（显示在背景图前方）                                                                                                                                                                                                                                                                                   |
+| `"color"`      | string  | 管理视图背景的颜色，或调整图片的颜色（仅限位图）<br />`"#RRGGBB"`：RGB 格式的颜色代码，十六进制值，#FF0000 为红色<br />`"#AARRGGBB"`：AA 包含 Alpha 信息（透明度），00 为透明，FF 为不透明<br />`"bgColor"`：keyValue bgColor 是一种简单的方法，可根据血糖值使用 highColor、midColor 或 lowColor<br />- 对于默认的内置图片（指针、表盘），颜色会直接应用；对于位图图片（jpg 或 png），会对图片应用饱和度渐变滤镜<br />- 对于 svg，此参数无效（svg 文件的颜色不能修改）<br />- 请注意，此键也可以用于 `chart` 视图，为图表设置自定义背景，位于背景图片之前 |
 | `"textvalue"`  | string  | 布局中4个自由文本视图（从freetext1到freetext4）的专用键，用于设置要包含的文本（可以是标签，或仅`:`若需在小时视图和分钟视图间添加分隔符...）  
-自Custom Watchface插件v2（AAPS 3.3）起，textvalue可包含其他文本视图的格式字符串（需配合`dynValue`键及`dynData`或`dynPref`使用）。例如                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `"dynValue"`*  | boolean | 若需包含原始数值（双精度型）则设为true Useful with `textvalue` key if you want a dedicated format to show value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+自Custom Watchface插件v2（AAPS 3.3）起，textvalue可包含其他文本视图的格式字符串（需配合`dynValue`键及`dynData`或`dynPref`使用）。例如                                                                                                                                                                                                                  |
+| `"dynValue"`*  | boolean | 若需包含原始数值（双精度型）则设为true 如果您想用专用的格式显示数值，可与 `textvalue` 键一起使用                                                                                                                                                                                                                                                                                                                                                |
 
 **在自定义表盘V2.0或更高版本中添加了按键（适用于AAPS 3.3.0 wear apk或更高版本）*
 
@@ -1369,18 +1369,18 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 
 #### ImageView键
 
-| 键         | 类型     | 备注                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| --------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"color"` | string | Manage the color of view Background or tune color of image (if bitmap only)<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value<br />- For default embedded image (hand, dial) color will be applied directly, for bitmap image (jpg or png) this will apply a saturation gradient filter on image<br />- For svg this parameter will have no effect (color of svg files cannot be modified)<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image |
+| 键         | 类型     | 备注                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"color"` | string | 管理视图背景的颜色，或调整图片的颜色（仅限位图）<br />`"#RRGGBB"`：RGB 格式的颜色代码，十六进制值，#FF0000 为红色<br />`"#AARRGGBB"`：AA 包含 Alpha 信息（透明度），00 为透明，FF 为不透明<br />`"bgColor"`：keyValue bgColor 是一种简单的方法，可根据血糖值使用 highColor、midColor 或 lowColor<br />- 对于默认的内置图片（指针、表盘），颜色会直接应用；对于位图图片（jpg 或 png），会对图片应用饱和度渐变滤镜<br />- 对于 svg，此参数无效（svg 文件的颜色不能修改）<br />- 请注意，此键也可以用于 `chart` 视图，为图表设置自定义背景，位于背景图片之前 |
 
 (cwf-reference-chartview-keys)=
 
 #### ChartView键
 
-| 键              | 类型     | 备注                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| -------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"color"`      | string | Manage the color of view Background or tune color of image (if bitmap only)<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value<br />- For default embedded image (hand, dial) color will be applied directly, for bitmap image (jpg or png) this will apply a saturation gradient filter on image<br />- For svg this parameter will have no effect (color of svg files cannot be modified)<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image |
-| `"background"` | string | `resource_filename` 可将资源图片设为文本视图背景（资源文件将按比例缩放以适应文本视图尺寸）。文本将显示在背景图前方。<br />- 注意：该键也可用于`图表`视图，为图表设置自定义背景（显示在背景图前方）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 键              | 类型     | 备注                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"color"`      | string | 管理视图背景的颜色，或调整图片的颜色（仅限位图）<br />`"#RRGGBB"`：RGB 格式的颜色代码，十六进制值，#FF0000 为红色<br />`"#AARRGGBB"`：AA 包含 Alpha 信息（透明度），00 为透明，FF 为不透明<br />`"bgColor"`：keyValue bgColor 是一种简单的方法，可根据血糖值使用 highColor、midColor 或 lowColor<br />- 对于默认的内置图片（指针、表盘），颜色会直接应用；对于位图图片（jpg 或 png），会对图片应用饱和度渐变滤镜<br />- 对于 svg，此参数无效（svg 文件的颜色不能修改）<br />- 请注意，此键也可以用于 `chart` 视图，为图表设置自定义背景，位于背景图片之前 |
+| `"background"` | string | `resource_filename` 可将资源图片设为文本视图背景（资源文件将按比例缩放以适应文本视图尺寸）。文本将显示在背景图前方。<br />- 注意：该键也可用于`图表`视图，为图表设置自定义背景（显示在背景图前方）                                                                                                                                                                                                                                                                                   |
 
 (cwf-reference-key-values)=
 
@@ -1411,35 +1411,35 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 
 ### 动态数据键
 
-| 键                         | 类型     | 备注                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"dynData"`               | 区块     | 定义视图将使用的所有动态数据区块通常在末视图后<br />定义。本区块内所有键将作为视图区块的键值使用：<br />`"dynData": { 动态数据区块 }`<br />每个区块通过自定义名称及内部多个键定义：<br />`"customName": { 单个动态数据区块 }`                                                                                                                                                                                                                                                                                                                                         |
-| `"valueKey"`              | string | 使用的动态数据名称（通常与关联视图键同名）<br />若不存在，则默认采用调用本区块的视图数值。<br />例如可定义区块自定义电池百分比而不指定valueKey，随后复用该区块自定义上传器电池与设备电池                                                                                                                                                                                                                                                                                                                                                                                            |
-| `"minData"`               | int    | 设定AAPS数据的最小有效值：例如若数值为sgv（内部单位mgdl），当minData设为50时，所有低于50mgdl的血糖值将强制设为50<br />- 注意minData与maxData将用于计算动态值（像素或角度）                                                                                                                                                                                                                                                                                                                                                                                          |
-| `"maxData"`               | int    | 设定AAPS数据的最大有效值：例如若数值为sgv（内部单位mgdl），当maxData设为330时，所有高于330mgdl的血糖值将强制设为330。                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `"leftOffset"`            | 区块     | Specify the horizontal shift of the view according to min and max values in pixels.<br />- It includes `minValue` key, `maxValue` key and `invalidValue` key (optional)<br />- If data is below or equal minData, then the view will be shifted to minValue pixels, and if data is above or equal to maxData, then the view will be shifted to maxValue pixels<br />Note that to apply this shift, `leftOffset` should be set to true within the view                                       |
-| `"topOffset"`             | 区块     | Specify the vertical shift of the view according to min and max values in pixels.<br />- It includes `minValue` key, `maxValue` key and `invalidValue` key (optional)<br />- If data is below or equal minData, then the view will be shifted to minValue pixels, and if data is above or equal to maxData, then the view will be shifted to maxValue pixels<br />Note that to apply this shift topOffset should be set to true within the view                                             |
-| `"rotationOffset"`        | 区块     | Specify the rotation angle in degrees of the view according to min and max values.<br />- It includes `minValue` key, `maxValue` Key and `invalidValue` key (optional)<br />- If data is below or equal `minData`, then the view will rotate by `minValue` degrees, and if data is above or equal to `maxData`, then the view will rotate by `maxValue` degrees<br />Note that to apply this rotation, `rotationOffset` should be set to true within the view                               |
-| `"dynValue"`*             | 区块     | Specify the dynValue conversion from min and max range to min and max values.<br />- It includes `minValue` key, `maxValue` Key and `invalidValue` key (optional)<br />- If data is below or equal `minData`, then the dynValue sent will be minValue (converted to double) , and if data is above or equal to `maxData`, then the dynValue calculated will be maxValue (converted to double)<br />Note that to apply this conversion, `dynValue` key should be set to true within the view |
-| `"minValue"`              | int    | 应用于视图的最终数值（该键仅适用于leftOffset、topOffset或rotationOffset区块内）                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `"maxValue"`              | int    | 应用于视图的最终数值（该键仅适用于leftOffset、topOffset或rotationOffset区块内）                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `"invalidValue"`          | int    | 数据无效时应用于视图的最终数值（该键仅适用于leftOffset、topOffset或rotationOffset区块内）                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `"invalidImage"`          | string | 数据无效时ImageView或背景TextView使用的`资源文件名`                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| image*1_to_n*           | string | `资源文件名`图像用于从接近minData的`"image1"`到接近maxData的image*n*之间的每个阶梯<br />例如若设置5张图像（从image1到image5），minData与maxData之间的范围将被分为5个阶梯，根据数据值显示对应图像                                                                                                                                                                                                                                                                                                                                                                      |
-| `"invalidFontColor"`      | string | Manage fontColor steps if the data is invalid<br />`"#RRGGBB"` or `"#AARRGGBB"`: Color to use if an invalid data is received (can be transparent if AA=00)                                                                                                                                                                                                                                                                                                                                              |
-| fontColor*1_to_n*       | string | Manage fontColor steps<br />`"#RRGGBB"` or `"#AARRGGBB"`: color to use for each step between minData (or close to minData) with `"fontColor1"` and maxData (or close to maxData) with fontColor*n*                                                                                                                                                                                                                                                                                                      |
-| `"invalidColor"`          | string | Manage background color or image color steps if the data is invalid<br />`"#RRGGBB"` or `"#AARRGGBB"`: Color to use if an invalid data is received (can be transparent if AA=00)                                                                                                                                                                                                                                                                                                                        |
-| color*1_to_n*           | string | Manage background color or image Color steps<br />`"#RRGGBB"` or `"#AARRGGBB"`: color to use for each step between minData (or close to minData) with `"color1"` and maxData (or close to maxData) with color*n*                                                                                                                                                                                                                                                                                        |
-| `"invalidTextSize"`       | int    | 管理数据无效时的文本字号阶梯                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| textsize*1_to_n*        | int    | 管理文本字号阶梯：从接近minData的`"textsize1"`到接近maxData的textsize*n*之间每个阶梯使用的字号                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `"invalidLeftOffset"`     | int    | 管理数据无效时的水平位移阶梯                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| leftOffset*1_to_n*      | int    | 管理水平位移阶梯：从接近minData的`"leftOffset1"`到接近maxData的leftOffset*n*之间每个阶梯使用的位移值<br />注：可与dynPref配合实现视图隐藏时的位移联动                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `"invalidTopOffset"`      | int    | 管理数据无效时的垂直位移阶梯                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| topOffset*1_to_n*       | int    | 管理垂直位移阶梯：从接近minData的topOffset1到接近maxData的topOffset*n*之间每个阶梯使用的位移值<br />注：可与dynPref配合实现视图隐藏时的位移联动                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `"invalidRotationOffset"` | int    | 管理数据无效时的旋转角度阶梯                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| rotationOffset*1_to_n*  | int    | 管理旋转角度阶梯：从接近minData的rotationOffset1到接近maxData的rotationOffset*n*之间每个阶梯使用的旋转角度                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `"invalidTextvalue"`*     | string | 管理数据无效时的文本值                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| textvalue*1_to_n* *     | string | Manage textvalue to use for each step between minData (or close to minData) with textvalue1 and maxData (or close to maxData) with textvalue*n*<br />Note, can include formatting string if `"dynValue"` is set to true within view                                                                                                                                                                                                                                                                     |
+| 键                         | 类型     | 备注                                                                                                                                                                                                                                                                                 |
+| ------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"dynData"`               | 区块     | 定义视图将使用的所有动态数据区块通常在末视图后<br />定义。本区块内所有键将作为视图区块的键值使用：<br />`"dynData": { 动态数据区块 }`<br />每个区块通过自定义名称及内部多个键定义：<br />`"customName": { 单个动态数据区块 }`                                                                                                              |
+| `"valueKey"`              | string | 使用的动态数据名称（通常与关联视图键同名）<br />若不存在，则默认采用调用本区块的视图数值。<br />例如可定义区块自定义电池百分比而不指定valueKey，随后复用该区块自定义上传器电池与设备电池                                                                                                                                                                 |
+| `"minData"`               | int    | 设定AAPS数据的最小有效值：例如若数值为sgv（内部单位mgdl），当minData设为50时，所有低于50mgdl的血糖值将强制设为50<br />- 注意minData与maxData将用于计算动态值（像素或角度）                                                                                                                                                               |
+| `"maxData"`               | int    | 设定AAPS数据的最大有效值：例如若数值为sgv（内部单位mgdl），当maxData设为330时，所有高于330mgdl的血糖值将强制设为330。                                                                                                                                                                                                         |
+| `"leftOffset"`            | 区块     | 根据最小值和最大值（以像素为单位）指定视图的水平偏移。<br />- 它包含 `minValue` 键、`maxValue` 键和 `invalidValue` 键（可选）<br />- 如果数据低于或等于 minData，视图将偏移 minValue 像素；如果数据高于或等于 maxData，视图将偏移 maxValue 像素<br />请注意，要应用此偏移，必须在视图中将 `leftOffset` 设为 true                                               |
+| `"topOffset"`             | 区块     | 根据最小值和最大值（以像素为单位）指定视图的垂直偏移。<br />- 它包含 `minValue` 键、`maxValue` 键和 `invalidValue` 键（可选）<br />- 如果数据低于或等于 minData，视图将偏移 minValue 像素；如果数据高于或等于 maxData，视图将偏移 maxValue 像素<br />请注意，要应用此偏移，必须在视图中将 topOffset 设为 true                                                  |
+| `"rotationOffset"`        | 区块     | 根据最小值和最大值指定视图的旋转角度（以度为单位）。<br />- 它包含 `minValue` 键、`maxValue` 键和 `invalidValue` 键（可选）<br />- 如果数据低于或等于 `minData`，视图将旋转 `minValue` 度；如果数据高于或等于 `maxData`，视图将旋转 `maxValue` 度<br />请注意，要应用此旋转，必须在视图中将 `rotationOffset` 设为 true                                      |
+| `"dynValue"`*             | 区块     | 指定 dynValue 从最小/最大范围到最小/最大值的转换。<br />- 它包含 `minValue` 键、`maxValue` 键和 `invalidValue` 键（可选）<br />- 如果数据低于或等于 `minData`，发送的 dynValue 将为 minValue（转换为 double）；如果数据高于或等于 `maxData`，计算出的 dynValue 将为 maxValue（转换为 double）<br />请注意，要应用此转换，必须在视图中将 `dynValue` 键设为 true |
+| `"minValue"`              | int    | 应用于视图的最终数值（该键仅适用于leftOffset、topOffset或rotationOffset区块内）                                                                                                                                                                                                                           |
+| `"maxValue"`              | int    | 应用于视图的最终数值（该键仅适用于leftOffset、topOffset或rotationOffset区块内）                                                                                                                                                                                                                           |
+| `"invalidValue"`          | int    | 数据无效时应用于视图的最终数值（该键仅适用于leftOffset、topOffset或rotationOffset区块内）                                                                                                                                                                                                                      |
+| `"invalidImage"`          | string | 数据无效时ImageView或背景TextView使用的`资源文件名`                                                                                                                                                                                                                                                |
+| image*1_to_n*           | string | `资源文件名`图像用于从接近minData的`"image1"`到接近maxData的image*n*之间的每个阶梯<br />例如若设置5张图像（从image1到image5），minData与maxData之间的范围将被分为5个阶梯，根据数据值显示对应图像                                                                                                                                           |
+| `"invalidFontColor"`      | string | 数据无效时管理 fontColor 的分级<br />`"#RRGGBB"` 或 `"#AARRGGBB"`：收到无效数据时使用的颜色（如果 AA=00，可以是透明的）                                                                                                                                                                                         |
+| fontColor*1_to_n*       | string | 管理 fontColor 的分级<br />`"#RRGGBB"` 或 `"#AARRGGBB"`：从 minData（或接近 minData）的 `"fontColor1"` 到 maxData（或接近 maxData）的 fontColor*n*，每一级使用的颜色                                                                                                                                       |
+| `"invalidColor"`          | string | 数据无效时管理背景颜色或图片颜色的分级<br />`"#RRGGBB"` 或 `"#AARRGGBB"`：收到无效数据时使用的颜色（如果 AA=00，可以是透明的）                                                                                                                                                                                           |
+| color*1_to_n*           | string | 管理背景颜色或图片颜色的分级<br />`"#RRGGBB"` 或 `"#AARRGGBB"`：从 minData（或接近 minData）的 `"color1"` 到 maxData（或接近 maxData）的 color*n*，每一级使用的颜色                                                                                                                                                 |
+| `"invalidTextSize"`       | int    | 管理数据无效时的文本字号阶梯                                                                                                                                                                                                                                                                     |
+| textsize*1_to_n*        | int    | 管理文本字号阶梯：从接近minData的`"textsize1"`到接近maxData的textsize*n*之间每个阶梯使用的字号                                                                                                                                                                                                                 |
+| `"invalidLeftOffset"`     | int    | 管理数据无效时的水平位移阶梯                                                                                                                                                                                                                                                                     |
+| leftOffset*1_to_n*      | int    | 管理水平位移阶梯：从接近minData的`"leftOffset1"`到接近maxData的leftOffset*n*之间每个阶梯使用的位移值<br />注：可与dynPref配合实现视图隐藏时的位移联动                                                                                                                                                                       |
+| `"invalidTopOffset"`      | int    | 管理数据无效时的垂直位移阶梯                                                                                                                                                                                                                                                                     |
+| topOffset*1_to_n*       | int    | 管理垂直位移阶梯：从接近minData的topOffset1到接近maxData的topOffset*n*之间每个阶梯使用的位移值<br />注：可与dynPref配合实现视图隐藏时的位移联动                                                                                                                                                                             |
+| `"invalidRotationOffset"` | int    | 管理数据无效时的旋转角度阶梯                                                                                                                                                                                                                                                                     |
+| rotationOffset*1_to_n*  | int    | 管理旋转角度阶梯：从接近minData的rotationOffset1到接近maxData的rotationOffset*n*之间每个阶梯使用的旋转角度                                                                                                                                                                                                       |
+| `"invalidTextvalue"`*     | string | 管理数据无效时的文本值                                                                                                                                                                                                                                                                        |
+| textvalue*1_to_n* *     | string | 管理从 minData（或接近 minData）的 textvalue1 到 maxData（或接近 maxData）的 textvalue*n*，每一级使用的 textvalue<br />注意：如果视图中 `"dynValue"` 设为 true，可以包含格式字符串                                                                                                                                      |
 
 **在自定义表盘V2.0或更高版本中添加了按键（适用于AAPS 3.3.0 wear apk或更高版本）*
 
@@ -1447,24 +1447,24 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 
 ### 动态数据键值
 
-| 键值                                                                                          | 键  | 备注                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------- | -- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"sgv"`<br/>`"sgv_Ext1"` *<br>`"sgv_Ext2"` *                                    | 键值 | 默认minData = 39 mgdl<br />默认maxData = 400 mgdl<br />- 注意实际maxData取决于传感器，且内部计算值单位始终为mgdl                                                                           |
-| `"sgvLevel"`<br/>`"sgvLevel_Ext1"` *<br/>`"sgvLevel_Ext2"` *                    | 键值 | 默认minData = -1（低血糖）<br />默认maxData = 1（高血糖）<br />血糖在范围内 = 0                                                                                                      |
-| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *                 | 键值 | default minData = 1 (double Down)<br />default maxData = 7 (double Up)<br />flat arrow data = 4<br />Error or missing data = 0                             |
-| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                             | 键值 | 默认minData = -25 mgdl<br />默认maxData = 25 mgdl<br />- 注意实际最小/最大值可能超出此范围，且内部计算值单位始终为mgdl                                                                           |
-| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *                 | 键值 | 默认minData = -25 mgdl<br />默认maxData = 25 mgdl<br />- 注意实际最小/最大值可能超出此范围，且内部计算值单位始终为mgdl                                                                           |
-| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *             | 键值 | default minData = 0 (Profile Target)<br />default maxData = 2 (Temp Target)<br />Target is adjusted by the loop = 1<br/>Default or missing information = 0 |
-| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *                | 键值 | 默认minData = 0单位<br />默认maxData = 500单位                                                                                                                                 |
-| `"reservoirLevel"`*<br/>`"reservoirLevel_Ext1"` *<br/>`"reservoirLevel_Ext2"` * | 键值 | 默认minData = 0（标准颜色）<br/>默认maxData = 2（紧急颜色）<br/>警告颜色 = 1                                                                                                         |
-| `"uploader_battery"`                                                                        | 键值 | 默认minData = 0%<br />默认maxData = 100%                                                                                                                                   |
-| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *           | 键值 | 默认minData = 0%<br />默认maxData = 100%                                                                                                                                   |
-| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *                 | 键值 | 默认minData = 0分钟<br />默认maxData = 60分钟                                                                                                                                  |
-| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                                | 键值 | 默认minData = 0分钟<br />默认maxData = 28分钟<br />- 注意：14分钟以下状态箭头显示绿色，14分钟以上显示红色。若设置2张图像，可使用自定义图像替换状态背景（保持默认min和maxData值）                                               |
-| `"day"`                                                                                     | 键值 | 默认minData = 1<br />默认maxData = 31                                                                                                                                      |
-| `"day_name"`                                                                                | 键值 | 默认minData = 1<br />默认maxData = 7                                                                                                                                       |
-| `"month"`                                                                                   | 键值 | 默认minData = 1<br />默认maxData = 12                                                                                                                                      |
-| `"week_number"`                                                                             | 键值 | 默认minData = 1<br />默认maxData = 53                                                                                                                                      |
+| 键值                                                                                          | 键  | 备注                                                                                                                             |
+| ------------------------------------------------------------------------------------------- | -- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `"sgv"`<br/>`"sgv_Ext1"` *<br>`"sgv_Ext2"` *                                    | 键值 | 默认minData = 39 mgdl<br />默认maxData = 400 mgdl<br />- 注意实际maxData取决于传感器，且内部计算值单位始终为mgdl                             |
+| `"sgvLevel"`<br/>`"sgvLevel_Ext1"` *<br/>`"sgvLevel_Ext2"` *                    | 键值 | 默认minData = -1（低血糖）<br />默认maxData = 1（高血糖）<br />血糖在范围内 = 0                                                        |
+| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *                 | 键值 | 默认 minData = 1（double Down，双向下箭头）<br />默认 maxData = 7（double Up，双向上箭头）<br />平箭头数据 = 4<br />错误或缺少数据 = 0       |
+| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                             | 键值 | 默认minData = -25 mgdl<br />默认maxData = 25 mgdl<br />- 注意实际最小/最大值可能超出此范围，且内部计算值单位始终为mgdl                             |
+| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *                 | 键值 | 默认minData = -25 mgdl<br />默认maxData = 25 mgdl<br />- 注意实际最小/最大值可能超出此范围，且内部计算值单位始终为mgdl                             |
+| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *             | 键值 | 默认 minData = 0（配置文件目标）<br />默认 maxData = 2（临时目标）<br />目标由闭环调整 = 1<br/>默认或缺少信息 = 0                            |
+| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *                | 键值 | 默认minData = 0单位<br />默认maxData = 500单位                                                                                   |
+| `"reservoirLevel"`*<br/>`"reservoirLevel_Ext1"` *<br/>`"reservoirLevel_Ext2"` * | 键值 | 默认minData = 0（标准颜色）<br/>默认maxData = 2（紧急颜色）<br/>警告颜色 = 1                                                           |
+| `"uploader_battery"`                                                                        | 键值 | 默认minData = 0%<br />默认maxData = 100%                                                                                     |
+| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *           | 键值 | 默认minData = 0%<br />默认maxData = 100%                                                                                     |
+| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *                 | 键值 | 默认minData = 0分钟<br />默认maxData = 60分钟                                                                                    |
+| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                                | 键值 | 默认minData = 0分钟<br />默认maxData = 28分钟<br />- 注意：14分钟以下状态箭头显示绿色，14分钟以上显示红色。若设置2张图像，可使用自定义图像替换状态背景（保持默认min和maxData值） |
+| `"day"`                                                                                     | 键值 | 默认minData = 1<br />默认maxData = 31                                                                                        |
+| `"day_name"`                                                                                | 键值 | 默认minData = 1<br />默认maxData = 7                                                                                         |
+| `"month"`                                                                                   | 键值 | 默认minData = 1<br />默认maxData = 12                                                                                        |
+| `"week_number"`                                                                             | 键值 | 默认minData = 1<br />默认maxData = 53                                                                                        |
 
 **在自定义表盘V2.0或更高版本中添加了按键（适用于AAPS 3.3.0 wear apk或更高版本）*
 
@@ -1474,24 +1474,24 @@ Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"pa
 
 | 键                | 类型     | 备注                                                                                                                                                                                                                                                               |
 | ---------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"dynPref"`      | 区块     | 定义视图将使用的所有动态偏好设置块。通常放置在最后一个视图或dynData块之后。<br />本块内定义的所有键都将作为视图块中的键值使用：<br />`"dynPref": { 动态偏好设置块 }`<br />每个块由自定义名称和若干内部键组成：<br />`"自定义名称": { 单个动态偏好设置块 }`                                                                               |
-| `"dynPref"`      | string | *在视图块内*<br />指定使用的动态dynPref块名称（通常与关联视图键或关联偏好设置同名）。                                                                                                                                                                                                         |
-| `"dynPref"`      | string | *在包含于dynPref块的部分dynData块内*<br />指定用于补全dynData块的动态dynPref块名称。这允许您根据多项偏好设置来调整dynData块                                                                                                                                                                        |
-| `"dynPrefColor"` | string | 此键专用于包含所有主颜色（高值颜色、中值颜色、低值颜色、图表颜色等）的主配置块。若需根据偏好设置调整主颜色时使用此键                                                                                                                                                                                                       |
+| `"dynPref"`      | 区块     | 定义视图将使用的所有动态首选项块。通常放置在最后一个视图或dynData块之后。<br />本块内定义的所有键都将作为视图块中的键值使用：<br />`"dynPref": { 动态首选项块 }`<br />每个块由自定义名称和若干内部键组成：<br />`"自定义名称": { 单个动态首选项块 }`                                                                                  |
+| `"dynPref"`      | string | *在视图块内*<br />指定使用的动态dynPref块名称（通常与关联视图键或关联首选项同名）。                                                                                                                                                                                                          |
+| `"dynPref"`      | string | *在包含于dynPref块的部分dynData块内*<br />指定用于补全dynData块的动态dynPref块名称。这允许您根据多项首选项来调整dynData块                                                                                                                                                                         |
+| `"dynPrefColor"` | string | 此键专用于包含所有主颜色（高值颜色、中值颜色、低值颜色、图表颜色等）的主配置块。若需根据首选项调整主颜色时使用此键                                                                                                                                                                                                        |
 | `"prefKey"`      | string | 指定用于获取用户偏好的键值（参见下方[PrefKey取值](#cwf-reference-prefkey-values)）。此键应在`dynPref`块中使用。<br />根据偏好键的不同，`dynPref`块应包含与prefKey取值数量相同的键。<br />注意多数情况下偏好为"布尔型"，因此dynPref块中通常包含这两个dynData块：<br />`"true": { dynData块 },`<br />`"false": { dynData块 }` |
-| `"true"`         | 区块     | 大多数偏好设置将使用布尔值`"true"`或`"false"`。指定用户选择偏好为true时使用的dynData块。<br />注意：若该块同时包含`"dynPref":`键，此dynData块将与其他块合并。这允许您根据一项偏好调整颜色，同时根据另一项偏好调整文本大小                                                                                                                    |
-| `"false"`        | 区块     | 大多数偏好设置将使用布尔值`"true"`或`"false"`。指定用户选择偏好为false时使用的dynData块。<br />注意：若该块同时包含`"dynPref":`键，此dynData块将与其他块合并。这允许您根据一项偏好调整颜色，同时根据另一项偏好调整文本大小                                                                                                                   |
+| `"true"`         | 区块     | 大多数首选项将使用布尔值`"true"`或`"false"`。指定用户选择偏好为true时使用的dynData块。<br />注意：若该块同时包含`"dynPref":`键，此dynData块将与其他块合并。这允许您根据一项偏好调整颜色，同时根据另一项偏好调整文本大小                                                                                                                     |
+| `"false"`        | 区块     | 大多数首选项将使用布尔值`"true"`或`"false"`。指定用户选择偏好为false时使用的dynData块。<br />注意：若该块同时包含`"dynPref":`键，此dynData块将与其他块合并。这允许您根据一项偏好调整颜色，同时根据另一项偏好调整文本大小                                                                                                                    |
 
 (cwf-reference-prefkey-values)=
 
 ### PrefKey取值
 
-上文[偏好设置键](#cwf-reference-preference-keys)章节中包含的所有键都可用于调整视图参数
+上文[首选项键](#cwf-reference-preference-keys)章节中包含的所有键都可用于调整视图参数
 
-You can also use these additional keys below included into AAPS (Custom) specific parameters:
+您还可以使用下面这些包含在 AAPS（自定义）专用参数中的附加键：
 
-| 键                     | 类型      | 备注                                                                                                                                                                          |
-| --------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"key_units"`         | boolean | *true*: AAPS中选定单位为mgdl时<br />*false*: AAPS中选定单位为mmol时                                                                                                                 |
-| `"key_dark"`          | boolean | *true*: to use a dark background<br />*false*: to use a light background<br />Note: this parameter is often used in previous AAPS watchfaces (AAPS, AAPS V2...) |
-| `"key_match_divider"` | boolean | *true*: AAPS、AAPS v2表盘中的分隔线将不可见 <br />*false*: AAPS、AAPS v2表盘中的分隔线将可见 <br />注：该设置常与深色偏好结合使用（通过在`dynData`块中使用`dynPref`键），以设置与深色参数相同或相反的文本颜色（及背景）...              |
+| 键                     | 类型      | 备注                                                                                                                                                               |
+| --------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"key_units"`         | boolean | *true*: AAPS中选定单位为mgdl时<br />*false*: AAPS中选定单位为mmol时                                                                                                      |
+| `"key_dark"`          | boolean | *true*：使用深色背景<br />*false*：使用浅色背景<br />注意：此参数常用于以前的 AAPS 表盘（AAPS、AAPS V2……）                                                                          |
+| `"key_match_divider"` | boolean | *true*：AAPS、AAPS v2 表盘中的分隔线将不可见<br />*false*：AAPS、AAPS v2 表盘中的分隔线将可见<br />注意：此设置常与深色偏好结合使用（在 `dynData` 块中使用 `dynPref` 键），把文本颜色（及背景）设为与深色参数相同或相反的颜色…… |

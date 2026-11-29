@@ -30,7 +30,7 @@
 
 Android נותן לכל גרסת מערכת **רמת API**, שהיא מספר שאפליקציות משתמשות בו. לדוגמה, רמת API 30 היא Android 11. הטבלה שלמטה משתמשת ברמות API מתוך נתוני הגרסאות של AAPS. גרסת AAPS בכל שורה היא הערך שרשום עבור רמת ה-API שמוצגת. זו לא רשימה מלאה של הגרסאות שאפשר להתקין.
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+כדי לבחור גרסת AAPS לטלפון שלכם, יש להיעזר ב[הנחיות לגרסאות Android בהערות הגרסה](#maintenance-android-version-aaps-version).
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>

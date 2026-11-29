@@ -102,7 +102,7 @@ Strona konfiguracji jest częścią tej dokumentacji, w twoim języku. Miej też
 
 Strona konfiguracji otwiera każdą stronę GitHub w nowej karcie Chrome. Aby wrócić do strony konfiguracji, dotknij przycisku kart obok paska adresu Chrome (kwadrat z liczbą) i wybierz stronę konfiguracji AAPS Builder.
 
-![Tab switcher](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
+![Przełącznik kart](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
 Strona konfiguracji działa w całości w twojej przeglądarce: twój klucz i hasła nie są nigdzie wysyłane, poza sekretem GitHub, do którego sam je wklejasz. Do GitHub wysyłana jest tylko Twoja nazwa użytkownika GitHub, aby sprawdzić, czy istnieje. Strona zapamiętuje twoją nazwę użytkownika GitHub i nazwę repozytorium, więc możesz do niej wrócić w każdej chwili, aby znów otworzyć stronę sekretów lub swoje budowania.
 
@@ -146,14 +146,14 @@ W tym kroku na twoim koncie GitHub powstaje twoja własna prywatna kopia AAPS Bu
 
    GitHub pokazuje twoje nowe repozytorium: jest w nim folder `.github` (z workflow budowania) i plik `README.md`. **Wróć do karty ze stroną konfiguracji**, aby wykonać krok 2: dotknij przycisku kart obok paska adresu Chrome i wybierz stronę konfiguracji.
 
-   ![New repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
+   ![Nowe repozytorium (New repository)](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
 **Twoje nowe repozytorium jest puste**, bez żadnych plików? Nie zostało utworzone z szablonu i nie może budować. Usuń je (**Settings** → dół strony → **Delete this repository**), a potem na stronie konfiguracji jeszcze raz dotknij **Create my private repository**.
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+GitHub pokazuje **my-aaps already exists in this account** (my-aaps już istnieje na tym koncie)? Masz już swoje repozytorium: zamknij kartę GitHub i kontynuuj na stronie konfiguracji. Jeśli Twój klucz już w nim jest, przejdź do [kroku 4](#aaps-builder-step4). Zobacz [rozwiązywanie problemów](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
@@ -261,7 +261,7 @@ GitHub pokazuje **Page not found** (404)? Najpierw sprawdź, czy jesteś zalogow
 Jeśli nie ma przycisku **Build AAPS** ani **Run workflow**:
 
 - Otwórz swoje repozytorium i sprawdź, czy jest w nim folder `.github` z plikiem `workflows/build.yml`. Jeśli repozytorium jest puste, nie zostało utworzone z szablonu: usuń je (**Settings** → dół strony → **Delete this repository**) i wykonaj jeszcze raz [krok 1](#aaps-builder-step1) za pomocą przycisku.
-- The file is there, but GitHub shows **This workflow does not exist**: see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+- Plik jest na miejscu, ale GitHub pokazuje **This workflow does not exist**: zobacz [rozwiązywanie problemów](#aaps-builder-ts-workflow-not-found).
 - Otwórz kartę **Actions**. Jeśli jest napisane, że workflow są wyłączone, dotknij zielonego przycisku, aby je włączyć, a potem dotknij **Build AAPS** na liście.
 
 (aaps-builder-step5)=
@@ -323,25 +323,25 @@ Potrzebny jest do tego jeszcze jeden sekret: `GDRIVE_OAUTH2`. Krok 6 na stronie 
 
 2. Wybierz swoje konto Google i zezwól na dostęp. Jeśli Google napisze, że aplikacja nie jest zweryfikowana, dotknij **Advanced** (Zaawansowane), a potem **Go to …** (Przejdź do …).
 
-   ![Choose an account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
+   ![Wybór konta (Choose an account)](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
-   ![Continue](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
+   ![Przycisk Continue (Dalej)](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. Nowa karta pokaże wtedy błąd, np. **This site can't be reached** albo **127.0.0.1 refused to connect**. **Tak ma być:** odpowiedź Google jest w adresie tej karty. Tap the address bar, then the copy icon next to the address (on a computer: select the whole address and copy it). Zaczyna się od `http://127.0.0.1:47913/`.
+3. Nowa karta pokaże wtedy błąd, np. **This site can't be reached** albo **127.0.0.1 refused to connect**. **Tak ma być:** odpowiedź Google jest w adresie tej karty. Dotknij paska adresu, a potem ikony kopiowania obok adresu (na komputerze: zaznacz cały adres i skopiuj go). Zaczyna się od `http://127.0.0.1:47913/`.
 
-   ![This site can't be reached](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
+   ![Błąd „This site can't be reached”](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
-   ![Copy icon](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
+   ![Ikona kopiowania](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
 4. W ciągu kilku minut wróć do karty ze stroną konfiguracji: odpowiedź Google jest ważna tylko przez krótki czas i tylko raz. Wklej adres w pole **Paste the copied address here** i dotknij **Get GDRIVE_OAUTH2**. Strona pokaże **GDRIVE_OAUTH2 jest gotowy**.
 
-   ![Address pasted](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
+   ![Wklejony adres](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
-   ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
+   ![GDRIVE_OAUTH2 jest gotowy](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. Dotknij **Open the secrets page**. Dotknij **Copy name**, a potem wklej go w małe pole **Name** (nazwa to `GDRIVE_OAUTH2`). Dotknij **Copy secret**, wklej go w duże pole **Secret** i dotknij **Add secret**.
 
-   ![Add the secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
+   ![Dodaj sekret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
 Od następnego budowania pliki APK są zapisywane także na Dysku Google.
 
@@ -364,7 +364,7 @@ Twoje repozytorium nigdy niczego nie buduje samo: to ty decydujesz, kiedy budowa
 **Aktualizacje twojego pliku workflow** są rzadkie: tylko gdy zmienia się formularz **Run workflow**, na przykład dla nowego wariantu budowania, albo jeden raz, jeśli twoje repozytorium zostało utworzone we wcześniejszej wersji strony konfiguracji (puste repozytorium z krótkim plikiem workflow) lub ze starego szablonu. Będzie o tym napisane na stronie [Aktualizacje i zmiany w dokumentacji](../Maintenance/DocumentationUpdate.md). Twój sekret `KEYSTORE_SET` zostaje bez zmian. Na stronie konfiguracji otwórz **Updating your copy** na końcu kroku 1:
 
 1. Dotknij **Open the newest workflow**. Na komputerze kliknij **ikonę kopiowania** („Copy raw file”) w prawym górnym rogu pliku. Na telefonie otwórz zamiast tego **wersję tekstową**, przytrzymaj palec na tekście, a potem wybierz **Zaznacz wszystko** i **Kopiuj**.
-2. Tap **Open my workflow file**, then the **⋯** menu at the top right of the file and **Edit file… In place** (on a computer, click the pencil).
+2. Dotknij **Open my workflow file**, potem menu **⋯** w prawym górnym rogu pliku i **Edit file… In place** (na komputerze kliknij ołówek).
 3. Zastąp cały tekst skopiowanym workflow (na telefonie długie naciśnięcie: **Zaznacz wszystko**, a potem **Wklej**).
 4. Dotknij **Commit changes…**, a potem **Commit changes**.
 
@@ -372,7 +372,7 @@ W pierwszym wierszu pliku jest jego wersja.
 
 ## Rozwiązywanie problemów
 
-Something went wrong? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+Coś poszło nie tak? Zobacz [Rozwiązywanie problemów z AAPS Builder](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:

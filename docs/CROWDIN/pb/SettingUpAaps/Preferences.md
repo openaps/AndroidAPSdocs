@@ -31,7 +31,7 @@ No **AAPS** v4, as preferências ficam na tela **Configurações**. Há três ca
 - Por padrão, o **AAPS** usa o idioma do telefone (recomendado).
 
 - Se você quiser o **AAPS** em um idioma diferente do telefone, escolha-o aqui. No Android 13 e mais recentes, o **AAPS** registra esse idioma como o idioma próprio do app no Android, por isso todas as telas, a tela principal, os widgets e a forma de escrever os números seguem esse idioma.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- A configuração sempre se chama **Idioma**, e cada idioma aparece com o seu próprio nome (por exemplo *Deutsch*, *Français* ou *Polski*). Assim você consegue encontrar o seu idioma de novo, mesmo quando o **AAPS** está configurado em um idioma que você não consegue ler.
 
 - Quando você muda o idioma, os textos do **AAPS** passam para o novo idioma na hora. Se alguns textos ainda aparecerem no idioma antigo, reinicie o **AAPS**.
 - No Android 12 esta configuração não aparece: o **AAPS** sempre usa o idioma do telefone.
@@ -87,9 +87,9 @@ Escolha entre o tema claro, o tema escuro ou seguir a configuração do sistema 
 
 ![Configurações > Proteção](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Qualquer que seja a proteção escolhida (senha personalizada, PIN ou biometria), o pedido também aceita a sua **Senha mestra**. Se você esquecer uma senha personalizada ou um PIN, digite a senha mestra no lugar.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+Uma senha personalizada ou um PIN que você nunca digitou conta como nenhuma proteção: o **AAPS** não pede por ela.
 
 (Preferences-master-password)=
 ### Senha mestra
@@ -115,9 +115,9 @@ Se você esqueceu a sua senha mestra, veja [Como redefinir a senha mestra?](#FAQ
 
 ### Proteção do aplicativo
 
-Se o app estiver protegido, você precisa digitar a senha ou usar a autenticação biométrica do telefone para abrir o **AAPS**, e de novo quando voltar a ele depois do [tempo limite de proteção](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Se o app estiver protegido, você precisa digitar a senha ou usar a autenticação biométrica do telefone para abrir o **AAPS**, e de novo quando voltar a ele depois do [tempo limite de proteção](#Preferences-password-and-pin-retention). Até que você faça isso, a tela fica coberta: a sua glicose, a IOB e os gráficos não podem ser lidos por trás do pedido.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Se você cancelar o pedido ou a autenticação falhar, o **AAPS** mostra *Falha na autorização* e fecha a sua tela. Ele continua funcionando em segundo plano, se tiver sido aberto com sucesso antes.
 
 ### Proteção do bólus
 
@@ -379,7 +379,7 @@ Ao usar o NSClientV3, todos os uploaders precisam usar a API v3 do Nightscout. S
 - No Nightscout, crie um *[token de administrador](https://nightscout.github.io/nightscout/security/#create-a-token)* (é preciso o [Nightscout 15](https://nightscout.github.io/update/update/) para usar a API V3) e digite-o em **Token de acesso do Nightscout** (não o seu API Secret!). No **AAPSClient**, você pode escanear o código QR do telefone principal, o que configura um token próprio do cliente. Um cliente pareado com o PIN recebe o seu próprio token do telefone principal depois do pareamento. Veja [O token próprio do Nightscout do cliente](#client-master-control-own-token).
 - Isso permite que os dados sejam lidos e gravados entre o site do Nightscout e o **AAPS**.
 - Se você estiver travado no Objetivo 1, confira aqui se há erros de digitação.
-- Leave "Use websockets" enabled (recommended). Os websockets são **obrigatórios** para o controle remoto pelo **AAPSClient**, nos dois telefones.
+- Deixe "Usar websockets" ativado (recomendado). Os websockets são **obrigatórios** para o controle remoto pelo **AAPSClient**, nos dois telefones.
 
 (Preferences-nsclient-synchronization)=
 ### Sincronização

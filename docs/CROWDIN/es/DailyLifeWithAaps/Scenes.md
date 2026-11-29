@@ -99,7 +99,7 @@ Activa una escena desde la lista **Escenas** (el botón **▶**) o desde la entr
 
 ![El panel Escenas de la navegación inferior](../images/v4/Scenes/scenes_sheet.png)
 
-If [bolus protection](#Preferences-protection) is on, **AAPS** asks for it before a scene starts or ends. Changing a scene needs the [settings protection](#Preferences-settings-protection) instead.
+Si la [protección de bolo](#Preferences-protection) está activada, **AAPS** la pide antes de que una escena empiece o termine. Para cambiar una escena hace falta, en su lugar, la [protección de ajustes](#Preferences-settings-protection).
 
 Antes de aplicar nada, recibes una **confirmación** con la lista exacta de lo que hará la escena, para que puedas revisarlo:
 

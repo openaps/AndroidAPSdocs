@@ -102,7 +102,7 @@
 
 דף ההגדרה פותח כל דף של GitHub בלשונית חדשה של Chrome. כדי לחזור לדף ההגדרה, יש להקיש על כפתור הלשוניות ליד שורת הכתובת של Chrome (הריבוע עם המספר) ולבחור את דף ההגדרה של AAPS Builder.
 
-![Tab switcher](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
+![מחליף הכרטיסיות](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
 דף ההגדרה פועל כולו בדפדפן שלכם: המפתח והסיסמאות שלכם לא נשלחים לשום מקום, חוץ מה-secret ב-GitHub שאתם מדביקים אותם בו בעצמכם. רק שם המשתמש שלכם ב-GitHub נשלח ל-GitHub, כדי לבדוק שהוא קיים. הדף זוכר את שם המשתמש שלכם ב-GitHub ואת שם המאגר, כך שאפשר לחזור אליו בכל זמן כדי לפתוח שוב את דף ה-secrets או את הבניות שלכם.
 
@@ -146,14 +146,14 @@
 
    GitHub מציג את המאגר החדש שלכם: יש בו תיקייה `.github` (עם ה-workflow לבנייה) וקובץ `README.md`. **יש לחזור ללשונית של דף ההגדרה** לשלב 2: יש להקיש על כפתור הלשוניות ליד שורת הכתובת של Chrome ולבחור את דף ההגדרה.
 
-   ![New repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
+   ![מאגר חדש](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
 **המאגר החדש שלכם ריק**, בלי קבצים? הוא לא נוצר מהתבנית, והוא לא יכול לבנות. יש למחוק אותו (**Settings** ← בתחתית הדף ← **Delete this repository**), ואז להקיש שוב על **Create my private repository** בדף ההגדרה.
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+GitHub מציג **my-aaps already exists in this account**? המאגר שלכם כבר קיים: יש לסגור את הכרטיסייה של GitHub ולהמשיך בדף ההגדרה. אם המפתח שלכם כבר נמצא בו, יש להמשיך ל[שלב 4](#aaps-builder-step4). ראו [פתרון תקלות](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
@@ -261,7 +261,7 @@ GitHub מציג **Page not found** (404)? קודם יש לוודא שאתם מח
 אם אין כפתור **Build AAPS** או **Run workflow**:
 
 - יש לפתוח את המאגר שלכם ולבדוק שיש בו תיקייה `.github` עם הקובץ `workflows/build.yml`. אם המאגר ריק, הוא לא נוצר מהתבנית: יש למחוק אותו (**Settings** ← בתחתית הדף ← **Delete this repository**) ולבצע שוב את [שלב 1](#aaps-builder-step1) עם הכפתור.
-- The file is there, but GitHub shows **This workflow does not exist**: see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+- הקובץ נמצא שם, אבל GitHub מציג **This workflow does not exist**: ראו [פתרון תקלות](#aaps-builder-ts-workflow-not-found).
 - יש לפתוח את הלשונית **Actions**. אם כתוב שה-workflows מושבתים, יש להקיש על הכפתור הירוק כדי להפעיל אותם, ואז להקיש על **Build AAPS** ברשימה.
 
 (aaps-builder-step5)=
@@ -323,25 +323,25 @@ GitHub מציג **Page not found** (404)? קודם יש לוודא שאתם מח
 
 2. יש לבחור את חשבון Google שלכם ולאשר גישה. אם Google אומר שהאפליקציה לא מאומתת, יש להקיש על **Advanced** (מתקדם), ואז על **Go to …** (מעבר אל …).
 
-   ![Choose an account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
+   ![Choose an account (בחירת חשבון)](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
-   ![Continue](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
+   ![Continue (המשך)](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. אז הלשונית החדשה מציגה שגיאה כמו **This site can't be reached** או **127.0.0.1 refused to connect**. **זה צפוי:** התשובה של Google נמצאת בכתובת של הלשונית הזו. Tap the address bar, then the copy icon next to the address (on a computer: select the whole address and copy it). היא מתחילה ב-`http://127.0.0.1:47913/`.
+3. אז הלשונית החדשה מציגה שגיאה כמו **This site can't be reached** או **127.0.0.1 refused to connect**. **זה צפוי:** התשובה של Google נמצאת בכתובת של הלשונית הזו. יש להקיש על שורת הכתובת, ואז על סמל ההעתקה שליד הכתובת (במחשב: יש לבחור את כל הכתובת ולהעתיק אותה). היא מתחילה ב-`http://127.0.0.1:47913/`.
 
-   ![This site can't be reached](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
+   ![This site can't be reached (לא ניתן להגיע לאתר)](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
-   ![Copy icon](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
+   ![סמל ההעתקה](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
 4. יש לחזור ללשונית של דף ההגדרה תוך כמה דקות: התשובה של Google תקפה רק לזמן קצר, ורק פעם אחת. יש להדביק את הכתובת ב-**Paste the copied address here** (הדביקו כאן את הכתובת שהועתקה) ולהקיש על **Get GDRIVE_OAUTH2**. הדף מציג **GDRIVE_OAUTH2 is ready** (GDRIVE_OAUTH2 מוכן).
 
-   ![Address pasted](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
+   ![הכתובת הודבקה](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
-   ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
+   ![GDRIVE_OAUTH2 מוכן](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. יש להקיש על **Open the secrets page** (פתיחת דף ה-secrets). יש להקיש על **Copy name**, ואז להדביק אותו בשדה הקטן **Name** (השם הוא `GDRIVE_OAUTH2`). יש להקיש על **Copy secret**, להדביק אותו בתיבה הגדולה **Secret** ולהקיש על **Add secret**.
 
-   ![Add the secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
+   ![הוספת ה-secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
 מהבנייה הבאה, קובצי ה-APK נשמרים גם ב-Google Drive.
 
@@ -351,7 +351,7 @@ Google מפסיקה את הגישה אם לא בונים במשך 6 חודשים
 
 (aaps-builder-updates)=
 
-## Updating AAPS
+## עדכון AAPS
 
 המאגר שלכם אף פעם לא בונה שום דבר לבד: אתם מחליטים מתי לבנות, איזו גרסה ואיזה וריאנט. כשיוצאת גרסה חדשה של AAPS:
 
@@ -364,7 +364,7 @@ Google מפסיקה את הגישה אם לא בונים במשך 6 חודשים
 **עדכונים של קובץ ה-workflow שלכם** נדירים: רק כשהטופס **Run workflow** משתנה, למשל בגלל וריאנט בנייה חדש, או פעם אחת אם המאגר שלכם נוצר עם גרסה קודמת של דף ההגדרה (מאגר ריק עם קובץ workflow קצר) או מהתבנית הישנה. הדף [עדכונים ושינויים בתיעוד](../Maintenance/DocumentationUpdate.md) מודיע על כך. ה-secret `KEYSTORE_SET` שלכם נשאר כמו שהוא. בדף ההגדרה, יש לפתוח את **Updating your copy** (עדכון העותק שלך) בסוף שלב 1:
 
 1. יש להקיש על **Open the newest workflow** (פתיחת ה-workflow החדש ביותר). במחשב, יש ללחוץ על **סמל ההעתקה** ("Copy raw file") בפינה העליונה של הקובץ. בטלפון, יש לפתוח במקום זה את **גרסת הטקסט הפשוט**, ללחוץ לחיצה ארוכה על הטקסט, ואז לבחור **Select all** (בחירת הכול) ו-**Copy** (העתקה).
-2. Tap **Open my workflow file**, then the **⋯** menu at the top right of the file and **Edit file… In place** (on a computer, click the pencil).
+2. יש להקיש על **Open my workflow file**, ואז על התפריט **⋯** בפינה הימנית העליונה של הקובץ, ואז על **Edit file… In place** (במחשב, ללחוץ על העיפרון).
 3. יש להחליף את כל הטקסט ב-workflow שהועתק (בטלפון בלחיצה ארוכה: **Select all**, ואז **Paste**).
 4. יש להקיש על **Commit changes…**, ואז על **Commit changes**.
 
@@ -372,7 +372,7 @@ Google מפסיקה את הגישה אם לא בונים במשך 6 חודשים
 
 ## פתרון תקלות
 
-Something went wrong? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+משהו השתבש? ראו [פתרון תקלות ב-AAPS Builder](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:

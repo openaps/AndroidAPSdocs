@@ -1,25 +1,25 @@
 # Freestyle Libre 1
 
-若要将Libre用作CGM设备实现每5分钟自动获取血糖值（无需手动扫描传感器），需购买NFC转蓝牙桥接器（市售设备，基于已停用的[LimiTTer](https://github.com/JoernL/LimiTTer)项目）。
+如果想把 Libre 用作 CGM，每 5 分钟获得新的血糖值而无需扫描传感器， 您需要购买一个 NFC 转蓝牙的桥接器（市售设备，基于已停止的 [LimiTTer](https://github.com/JoernL/LimiTTer) 项目）。
 
 ```{admonition} Libre 2, Libre 1 US and Libre Pro
 :class: warning
 请确认您选用的桥接器及应用程序与传感器兼容。  
 ```
 
-Some bridges are still available on the market:
+市场上仍然可以买到一些桥接器：
 
 -   [喵喵 Reader](https://www.miaomiao.cool/)（第1、2或3代）亦可通过全球速卖通购买。
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). 也可在 AliExpress 上找到。
+-   欧洲供应商（[BubbleShop](https://bubbleshop.eu/)）的 Bubble / Mini / Nano，俄罗斯用户可在[这里](https://vk.com/saharmonitor/)购买。也可在 AliExpress 上找到。
 -   俄罗斯用户的 Atom。
 
-## 1. Using xDrip
+## 1. 使用 xDrip
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
+-   xDrip 支持 Miaomiao、Blucon、Atom 和 LibreAlarm。
 -   您可安全下载[最新稳定版APK](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk)；若需最新功能，则应使用[每日快照版](https://github.com/NightscoutFoundation/xDrip/releases)。
--   Follow setup instructions on [xDrip settings page](../CompatibleCgms/xDrip.md).
+-   请按照 [xDrip 设置页面](../CompatibleCgms/xDrip.md)上的设置说明操作。
 -    You also need OOP2 for Libre 1 US (and Libre 2 EU).
--   Select xDrip in [**Configuration → BG Source**](#Config-Builder-bg-source).
+-   在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 xDrip。
 
 (libre1-diabox)=
 ## 2. 使用 Diabox
@@ -29,4 +29,4 @@ Some bridges are still available on the market:
 
 ![Diabox](../images/Diabox.png)
 
-- Select xDrip in [**Configuration → BG Source**](#Config-Builder-bg-source).
+- 在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 xDrip。

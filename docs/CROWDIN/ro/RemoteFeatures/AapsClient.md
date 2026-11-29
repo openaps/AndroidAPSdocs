@@ -11,7 +11,7 @@
 
 ```{admonition} Which devices can run AAPSClient?
 :class: note
-From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. See the [table of downloads by device](#aapsclient-platforms).
+Începând cu **AAPS** versiunea 4, **AAPSClient** rulează pe telefoane și tablete Android, pe ceasuri Wear OS și pe computere (Windows, Mac și Linux). Pe un iPhone nu există o descărcare gata făcută: construiți singur aplicația. Vedeți [tabelul cu descărcările pentru fiecare dispozitiv](#aapsclient-platforms).
 ```
 
 ```{contents} Table of contents
@@ -36,38 +36,38 @@ Up to three client apps can be installed side by side on the same follower phone
 (aapsclient-platforms)=
 ## Obținerea aplicației
 
-All the ready-made files are in the *Assets* list of the latest release on [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (click *Assets* at the bottom of the release to expand it). In the table, *x.y.z* stands for the version number. Choose the file that matches your device:
+Toate fișierele gata făcute se află în lista *Assets* a celei mai noi versiuni de pe [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (faceți clic pe *Assets* în partea de jos a versiunii pentru a extinde lista). În tabel, *x.y.z* înseamnă numărul versiunii. Alegeți fișierul potrivit pentru dispozitivul dumneavoastră:
 
-| Dispozitiv              | File to download                    | Note                                                                                                                                                                                         |
-| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Install it like the main app: see [Download and installation of AAPSClient](#RemoteControl_aapsclient) and [Transferring and installing](../SettingUpAaps/TransferringAndInstallingAaps.md). |
-| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Goes with the AAPSClient app on the phone. See [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md).                                                                                          |
-| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                                    |
-| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                                       |
-| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                                        |
-| iPhone                  | niciunul                            | There is no App Store version and no download. You build the app yourself, see [AAPSClient on an iPhone](#aapsclient-iphone).                                                                |
+| Dispozitiv                  | Fișier de descărcat                 | Note                                                                                                                                                                                                                                          |
+| --------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Telefon sau tabletă Android | `app-aapsclient-release_x.y.z.apk`  | Instalați-l ca pe aplicația principală: vedeți [Descărcarea și instalarea AAPSClient](#RemoteControl_aapsclient) și [Transferul și instalarea AAPS pe telefonul dumneavoastră inteligent](../SettingUpAaps/TransferringAndInstallingAaps.md). |
+| Ceas Wear OS                | `wear-aapsclient-release_x.y.z.apk` | Se folosește împreună cu aplicația AAPSClient de pe telefon. Vedeți [Ceas inteligent Wear OS](../WearOS/WearOsSmartwatch.md).                                                                                                                 |
+| Computer cu Windows         | `AAPSClient-x.y.z.msi`              | Deschideți fișierul pentru a-l instala.                                                                                                                                                                                                       |
+| Mac                         | `AAPSClient-x.y.z.dmg`              | Vedeți nota despre macOS de sub tabel.                                                                                                                                                                                                        |
+| Linux (Debian, Ubuntu)      | `aapsclient_x.y.z_amd64.deb`        | Instalați-l cu managerul de pachete.                                                                                                                                                                                                          |
+| iPhone                      | niciunul                            | Nu există o versiune în App Store și nici o descărcare. Construiți singur aplicația, vedeți [AAPSClient pe un iPhone](#aapsclient-iphone).                                                                                                    |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. It is a second client app that installs next to the first one, so one device can follow two people (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** is not in the release assets: build it yourself ([build variants](#browserbuild-variant)).
+**Urmăriți două persoane?** Fiecare fișier de mai sus există și ca *aapsclient2* / *AAPSClient2*. Este o a doua aplicație client, care se instalează lângă prima, astfel încât un dispozitiv poate urmări două persoane (vedeți [Despre AAPSClient, AAPSClient2 și AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** nu se află printre fișierele versiunii: construiți-l singur ([variante de construire](#browserbuild-variant)).
 
-**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Leave them out.
+**Fișiere de ignorat:** fișierele *pumpcontrol* (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) nu sunt un client. Nu le folosiți.
 
-**Mac: the first start.** The app is not notarized by Apple, so macOS blocks it the first time you open it. Click *Done*, then open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*.
+**Mac: prima pornire.** Aplicația nu este notarizată de Apple, de aceea macOS o blochează prima dată când o deschideți. Faceți clic pe *Done* (Gata), apoi deschideți *System Settings → Privacy & Security* (Setări sistem → Confidențialitate și securitate), derulați în jos și faceți clic pe *Open Anyway* (Deschide oricum).
 
-**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. Set up **Nightscout** in the client, then on the master add the client with a **PIN** and type the 8-digit PIN in the client (**Pair with master**). See [Pairing with the master](#aapsclient-pairing-with-the-master).
+**Computer: cum vă conectați.** Un computer nu are cameră, deci codul QR nu poate fi scanat. Configurați **Nightscout** în client, apoi pe dispozitivul principal adăugați clientul cu un **PIN** și introduceți în client PIN-ul din 8 cifre (**Asociați cu dispozitivul principal**). Vedeți [Asocierea cu dispozitivul principal](#aapsclient-pairing-with-the-master).
 
-**Same version everywhere.** The master and all its clients must run the same **AAPS** version. When you update the master, update the clients too.
+**Aceeași versiune peste tot.** Dispozitivul principal și toți clienții lui trebuie să ruleze aceeași versiune **AAPS**. Când actualizați dispozitivul principal, actualizați și clienții.
 
 (aapsclient-iphone)=
-### AAPSClient on an iPhone
+### AAPSClient pe un iPhone
 
-There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
+Nu există **AAPSClient** în App Store și nici un fișier gata făcut de descărcat, de aceea construiți singur aplicația:
 
-- You need a Mac with **Xcode** and an Apple developer account.
-- The project is the `ios` folder of the [AndroidAPS repository on GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
-- A build for a real iPhone is signed with your own Apple developer team. A build for the iPhone simulator does not need one.
-- There is no step-by-step guide yet. This page will be updated when there is one.
+- Aveți nevoie de un Mac cu **Xcode** și de un cont de dezvoltator Apple.
+- Proiectul este dosarul `ios` din [depozitul AndroidAPS de pe GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
+- O versiune construită pentru un iPhone real este semnată cu propria dumneavoastră echipă de dezvoltator Apple. O versiune construită pentru simulatorul de iPhone nu are nevoie de una.
+- Încă nu există un ghid pas cu pas. Această pagină va fi actualizată când va exista unul.
 
-The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
+Versiunea pentru iPhone se asociază cu dispozitivul principal la fel ca celelalte. Spre deosebire de versiunile pentru computer, iPhone-ul poate scana cu camera codul QR al dispozitivului principal.
 
 ## Prima pornire: un Asistent de configurare mai scurt
 
@@ -75,11 +75,11 @@ On first start **AAPSClient** runs the same **Setup Wizard** you know from **AAP
 
 1. **Welcome**, **license agreement**, **permissions** and **master password** — identical to the main app, see the [AAPS Setup Wizard](../SettingUpAaps/SetupWizard.md).
 2. The client does **not** ask for **units** or the **low/high marks**: it takes them from the main phone as soon as it is connected to Nightscout. You can see them later in **Settings**, where a small **phone icon** shows that they are [synchronized with the main phone](#client-master-config-prefs). They can only be edited while the master is reachable.
-3. **Set up from the master** — on the master, open **Manage → Authorized clients**, add this phone with a **QR code** and tap **Scan the QR code** here. One scan sets up Nightscout with a token of this phone's own and, with a code that pairs, also pairs the phone. The phone also takes the name it was added with on the master as its instance name (letters with accents become plain letters, "Miloš" becomes "Milos"). **După scanare, configurarea este terminată**: asistentul se închide, deoarece pașii următori ar arăta doar ce a făcut codul. Without a QR code, skip this step. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, add this phone with a **QR code** and tap **Scan the QR code** here. One scan sets up Nightscout with a token of this phone's own and, with a code that pairs, also pairs the phone. The phone also takes the name it was added with on the master as its instance name (letters with accents become plain letters, "Miloš" becomes "Milos"). **După scanare, configurarea este terminată**: asistentul se închide, deoarece pașii următori ar arăta doar ce a făcut codul. Without a QR code, skip this step. (Nu și pe un computer: acesta nu are cameră, vedeți [Obținerea aplicației](#aapsclient-platforms).)
 
    ![Pasul Configurare de pe dispozitivul principal, cu butonul Scanați codul QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Communication** — the plugin list only offers what a follower needs (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token, with **websockets** enabled — exactly as described in [Synchronization](#RemoteControl_aapsclient). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+4. **Communication** — the plugin list only offers what a follower needs (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token, with **websockets** enabled — exactly as described in [Synchronization](#RemoteControl_aapsclient). Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane.
 
    ![Pasul Comunicare pe client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 

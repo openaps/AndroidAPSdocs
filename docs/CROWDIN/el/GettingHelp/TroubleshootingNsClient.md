@@ -32,9 +32,9 @@
 
 Μια λύση για τα προβλήματα σύνδεσης στο Azure: στα Application settings ορίστε το HTTP protocol σε 2.0 και τα Websockets σε ON
 
-    {admonition} Remote control needs websockets
+    {admonition} Ο απομακρυσμένος έλεγχος χρειάζεται websockets
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. Αν η σύνδεση websocket διακόπτεται συνέχεια, ο απομακρυσμένος έλεγχος δεν λειτουργεί. Ο συγχρονισμός των δεδομένων λειτουργεί ακόμα, αλλά πιο αργά. Ο διακομιστής (host) του Nightscout σας πρέπει να υποστηρίζει websockets.
 
 * Δεν υπάρχει μέτρηση BG από το Nightscout
 
@@ -42,6 +42,6 @@
 
 * Εάν εξακολουθείτε να έχετε κάποιο σφάλμα...
 
-Ελέγξτε το μέγεθος της βάσης δεδομένων σας στο MongoDB (ή μέσω του πρόσθετου database size στο nightscout). Αν χρησιμοποιείτε το δωρεάν πακέτο του MongoDB, τα 496MB σημαίνουν ότι η βάση είναι γεμάτη και πρέπει να καθαριστεί. [Follow these Nightscout instructions for checking the size of your database and clearing out data](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
+Ελέγξτε το μέγεθος της βάσης δεδομένων σας στο MongoDB (ή μέσω του πρόσθετου database size στο nightscout). Αν χρησιμοποιείτε το δωρεάν πακέτο του MongoDB, τα 496MB σημαίνουν ότι η βάση είναι γεμάτη και πρέπει να καθαριστεί. [Ακολουθήστε αυτές τις οδηγίες του Nightscout για να ελέγξετε το μέγεθος της βάσης δεδομένων σας και να διαγράψετε δεδομένα](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
 
 Πριν διαγράψετε δεδομένα από τη βάση δεδομένων σας, και αν δεν το έχετε ήδη ρυθμίσει, σκεφτείτε να δωρίσετε τα δεδομένα σας από το AAPS στο έργο Open Humans (για έρευνα). Οι οδηγίες βρίσκονται στη [σελίδα ρύθμισης του OpenHumans](../SupportingAaps/OpenHumans.md).

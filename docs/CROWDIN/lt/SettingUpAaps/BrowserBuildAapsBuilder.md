@@ -102,7 +102,7 @@ Sąrankos puslapis yra šios dokumentacijos dalis, jūsų kalba. Šį puslapį t
 
 Sąrankos puslapis kiekvieną GitHub puslapį atidaro naujame Chrome skirtuke. Norėdami grįžti į sąrankos puslapį, spauskite skirtukų mygtuką šalia Chrome adreso juostos (kvadratas su skaičiumi) ir pasirinkite AAPS Builder sąrankos puslapį.
 
-![Tab switcher](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
+![Skirtukų perjungiklis](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
 Sąrankos puslapis veikia tik jūsų naršyklėje: jūsų raktas ir slaptažodžiai niekur nesiunčiami, išskyrus į GitHub slaptąją reikšmę (secret), į kurią juos įklijuojate patys. GitHub siunčiamas tik jūsų GitHub naudotojo vardas, kad būtų patikrinta, ar jis yra. Jis įsimena jūsų GitHub naudotojo vardą ir saugyklos pavadinimą, todėl bet kada galite prie jo grįžti ir vėl atidaryti slaptųjų reikšmių puslapį arba savo kūrimus.
 
@@ -146,14 +146,14 @@ Sąrankos puslapis veikia tik jūsų naršyklėje: jūsų raktas ir slaptažodž
 
    GitHub parodo jūsų naują saugyklą: joje yra aplankas `.github` (su kūrimo darbo eiga) ir failas `README.md`. 2 žingsniui **grįžkite į sąrankos puslapio skirtuką**: spauskite skirtukų mygtuką šalia Chrome adreso juostos ir pasirinkite sąrankos puslapį.
 
-   ![New repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
+   ![Nauja saugykla](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
 **Jūsų nauja saugykla tuščia**, be failų? Ji nebuvo sukurta iš šablono ir negali kurti. Ištrinkite ją (**Settings** → puslapio apačia → **Delete this repository**), tada sąrankos puslapyje dar kartą spauskite **Create my private repository**.
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+GitHub rodo **my-aaps already exists in this account**? Savo saugyklą jau turite: uždarykite GitHub skirtuką ir tęskite sąrankos puslapyje. Jei jūsų raktas jau joje, tęskite nuo [4 žingsnio](#aaps-builder-step4). Žr. skyrių [Trikčių šalinimas](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
@@ -261,7 +261,7 @@ GitHub rodo **Page not found** (404)? Pirmiausia patikrinkite, ar šioje naršyk
 Jei nėra mygtuko **Build AAPS** arba **Run workflow**:
 
 - Atidarykite savo saugyklą ir patikrinkite, ar joje yra aplankas `.github` su failu `workflows/build.yml`. Jei saugykla tuščia, ji nebuvo sukurta iš šablono: ištrinkite ją (**Settings** → puslapio apačia → **Delete this repository**) ir dar kartą atlikite [1 žingsnį](#aaps-builder-step1) su mygtuku.
-- The file is there, but GitHub shows **This workflow does not exist**: see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+- Failas yra, bet GitHub rodo **This workflow does not exist**: žr. [trikčių šalinimą](#aaps-builder-ts-workflow-not-found).
 - Atidarykite skirtuką **Actions**. Jei rodoma, kad darbo eigos išjungtos, spauskite žalią mygtuką, kad jas įjungtumėte, tada sąraše spauskite **Build AAPS**.
 
 (aaps-builder-step5)=
@@ -323,25 +323,25 @@ Tam reikia dar vienos slaptosios reikšmės – `GDRIVE_OAUTH2`. Sąrankos pusla
 
 2. Pasirinkite savo Google paskyrą ir suteikite prieigą. Jei Google rodo, kad programėlė nepatvirtinta, spauskite **Advanced**, tada **Go to …**.
 
-   ![Choose an account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
+   ![Paskyros pasirinkimas](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
-   ![Continue](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
+   ![Continue (tęsti)](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. Tada naujame skirtuke rodoma klaida, pavyzdžiui, **This site can't be reached** arba **127.0.0.1 refused to connect**. **Taip ir turi būti:** Google atsakymas yra to skirtuko adrese. Tap the address bar, then the copy icon next to the address (on a computer: select the whole address and copy it). Jis prasideda `http://127.0.0.1:47913/`.
+3. Tada naujame skirtuke rodoma klaida, pavyzdžiui, **This site can't be reached** arba **127.0.0.1 refused to connect**. **Taip ir turi būti:** Google atsakymas yra to skirtuko adrese. Bakstelėkite adreso juostą, tada kopijavimo piktogramą šalia adreso (kompiuteryje: pažymėkite visą adresą ir nukopijuokite jį). Jis prasideda `http://127.0.0.1:47913/`.
 
-   ![This site can't be reached](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
+   ![This site can't be reached (svetainė nepasiekiama)](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
-   ![Copy icon](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
+   ![Kopijavimo piktograma](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
 4. Per kelias minutes grįžkite į sąrankos puslapio skirtuką: Google atsakymas galioja tik trumpai ir tik vieną kartą. Įklijuokite adresą į lauką **Paste the copied address here** ir spauskite **Get GDRIVE_OAUTH2**. Puslapis rodo **GDRIVE_OAUTH2 is ready**.
 
-   ![Address pasted](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
+   ![Adresas įklijuotas](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
    ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. Spauskite **Open the secrets page**. Spauskite **Copy name**, tada įklijuokite jį į mažą lauką **Name** (pavadinimas yra `GDRIVE_OAUTH2`). Spauskite **Copy secret**, įklijuokite ją į didelį lauką **Secret** ir spauskite **Add secret**.
 
-   ![Add the secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
+   ![Slaptosios reikšmės pridėjimas](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
 Nuo kito kūrimo APK failai taip pat išsaugomi Google Drive.
 
@@ -364,7 +364,7 @@ Jūsų saugykla niekada nieko nekuria pati: jūs sprendžiate, kada kurti, kuri�
 **Jūsų darbo eigos failo atnaujinimai** reikalingi retai: tik kai pasikeičia forma **Run workflow**, pavyzdžiui, dėl naujo kūrimo varianto, arba vieną kartą, jei jūsų saugykla sukurta su ankstesne sąrankos puslapio versija (tuščia saugykla su trumpu darbo eigos failu) arba iš senojo šablono. Tai nurodoma puslapyje [Dokumentacijos atnaujinimai ir pakeitimai](../Maintenance/DocumentationUpdate.md). Jūsų slaptoji reikšmė `KEYSTORE_SET` lieka tokia pati. Sąrankos puslapyje, 1 žingsnio pabaigoje, atidarykite **Updating your copy**:
 
 1. Spauskite **Open the newest workflow**. Kompiuteryje spauskite **kopijavimo piktogramą** („Copy raw file“) failo viršuje dešinėje. Telefone vietoj to atidarykite **paprasto teksto versiją**, palaikykite paspaudę tekstą, tada **Select all** ir **Copy**.
-2. Tap **Open my workflow file**, then the **⋯** menu at the top right of the file and **Edit file… In place** (on a computer, click the pencil).
+2. Bakstelėkite **Open my workflow file**, tada meniu **⋯** failo viršuje dešinėje ir **Edit file… In place** (kompiuteryje spustelėkite pieštuką).
 3. Pakeiskite visą tekstą nukopijuota darbo eiga (telefone ilgai paspauskite: **Select all**, tada **Paste**).
 4. Spauskite **Commit changes…**, tada **Commit changes**.
 
@@ -372,7 +372,7 @@ Pirmoje failo eilutėje rodoma jo versija.
 
 ## Troubleshooting
 
-Something went wrong? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+Įvyko klaida? Žr. [AAPS Builder trikčių šalinimas](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:

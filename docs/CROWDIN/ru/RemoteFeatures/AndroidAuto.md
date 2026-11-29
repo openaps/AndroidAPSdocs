@@ -83,4 +83,4 @@
 
 ## Устранение неполадок:
 
-* If you don't see the notification, check if you [allowed AAPS to show notifications](#androidauto-check-that-aaps-can-show-notifications) in Android and if [Android Auto has access rights to notifications](#androidauto-allow-the-use-of-unknown-sources-with-android-auto).
+* Если вы не видите уведомления, проверьте, [разрешили ли вы AAPS показывать уведомления](#androidauto-check-that-aaps-can-show-notifications) в Android и имеет ли [Android Auto права доступа к уведомлениям](#androidauto-allow-the-use-of-unknown-sources-with-android-auto).

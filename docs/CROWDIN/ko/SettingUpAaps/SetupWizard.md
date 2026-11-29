@@ -182,7 +182,7 @@ Android 16에서는 다음 단계를 따르십시오. 다른 버전에서는 제
 
 이 화면은 **AAPS**가 **AAPS** 디렉터리에서 이전에 내보낸 설정을 찾았을 때만 표시됩니다("저장된 설정이 있습니다."). 예를 들어 앱을 다시 설치하거나 새 휴대폰으로 옮길 때입니다.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- 이전 구성을 복원하려면 "**설정 가져오기**"를 누르십시오. [백업 만들기와 복원하기](../Maintenance/ExportImportSettings.md)를 참조하십시오. After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - 새 구성으로 시작하려면 "**다음**"을 누르고 마법사를 계속하십시오.
 
 ![설정 가져오기](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ TIR(범위 내 시간)을 분석하는 범위는 리포팅 서버에서 따로 �
 
 "**Nightscout 액세스 토큰**"을 누르고 Nightscout 서버의 액세스 토큰을 입력하십시오. 이 토큰이 없으면 접근할 수 없습니다. 아직 토큰이 없다면 리포팅 서버 설정 문서를 확인하십시오.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Nightscout와 실시간으로 통신하도록 "**웹소켓 사용**"은 켜 둔 채로 두십시오. **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다.
 
 나머지 섹션은 지금은 기본값으로 두어도 됩니다. 나중에 어디에서 찾을 수 있는지 알 수 있도록 여기에서 설명합니다:
 

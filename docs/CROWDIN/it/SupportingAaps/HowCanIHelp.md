@@ -8,13 +8,13 @@ Gli sviluppatori sono genitori, caregiver, persone care e persone con diabete ch
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Come posso fare una donazione?
 
-You can support **AAPS** in several ways:
+Puoi sostenere **AAPS** in diversi modi:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** fai una donazione su [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** aiuta a finanziare il lavoro per certificare AAPS come dispositivo medico su [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** invia a questo indirizzo **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## So scrivere codice! Come posso partecipare?
 

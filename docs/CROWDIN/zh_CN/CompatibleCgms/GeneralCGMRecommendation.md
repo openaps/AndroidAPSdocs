@@ -9,7 +9,7 @@
 -   避免在血糖水平上升或下降时进行校准。
 -   请进行"充分"校准——在官方应用程序中，系统会提示您每天检查一至两次。对于DIY系统可能无校准提示，需谨慎对待长期未校准的情况。
 -   对于无需或无法校准的传感器，请至少每日检测一次真实血糖值。 AAPS系统的安全性与您传感器读数的可靠性直接相关。
--   If at all possible, calibrate with some of your readings in a lower range (4-5mmol/L or 72-90mg/dL) and some at a slightly higher level (7-9mmol/L or 126-160mg/dL) as this provides a better range for the point/slope calibration.
+-   如果可能，请在较低范围（4-5 mmol/L 或 72-90 mg/dL）内用一些读数校准，并在稍高的水平（7-9 mmol/L 或 126-160 mg/dL）用另一些读数校准，因为这样可以为点/斜率校准提供更好的范围。
 
 ## 设置传感器 (G6)
 
@@ -22,7 +22,7 @@
 
 ### 连接问题
 
-蓝牙连接可能受到附近其他蓝牙设备的干扰，例如血糖仪、耳机、平板电脑，或微波炉、电磁炉等厨房电器。 In this case xDrip does not display any BG values. 当蓝牙连接恢复时，系统将自动回填数据。
+蓝牙连接可能受到附近其他蓝牙设备的干扰，例如血糖仪、耳机、平板电脑，或微波炉、电磁炉等厨房电器。这时 xDrip 不显示任何血糖值。当蓝牙连接恢复时，系统将自动回填数据。
 
 ### 传感器错误
 
@@ -32,10 +32,10 @@
 
 ### 跳点
 
-You might try to change settings for noise blocking in xDrip (Settings - Inter-App Settings - Noise Blocking) i.e. "Block Very High noise and worse". 另请参阅[血糖数据平滑处理](../CompatibleCgms/SmoothingBloodGlucoseData.md)。
+您可以尝试更改 xDrip 中的噪声屏蔽设置（设置 - 应用间设置 - 噪声屏蔽），例如选择“屏蔽极高噪声及更差的数据”。另请参阅[血糖数据平滑处理](../CompatibleCgms/SmoothingBloodGlucoseData.md)。
 
 ### 传感器负向使用时长
 
-![Sensor age on the Sensor row of the expanded status panel](../images/main/main_status_row_expanded.png)
+![展开的状态面板中“传感器”一行显示的传感器使用时间](../images/main/main_status_row_expanded.png)
 
-The sensor age is shown on the **Sensor** row of the status panel on the main screen (tap the chevron to expand it). A negative age occurs if there is either a double "Sensor Insert" [careportal entry](#aaps-screens-careportal) or a sensor insert with wrong date. Open **Treatments history** (menu ☰), select the **Careportal** tab and delete the wrong entry.
+传感器使用时间显示在主界面状态面板的**传感器**一行中（点击箭头图标可展开面板）。如果有两条“传感器植入”[护理记录条目](#aaps-screens-careportal)，或者有一条 日期错误的传感器植入记录，就会出现负数的使用时间。打开**治疗历史**（菜单 ☰），选择**护理记录**标签页，然后删除错误的条目。

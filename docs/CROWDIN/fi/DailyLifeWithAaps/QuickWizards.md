@@ -1,7 +1,7 @@
 (quickwizards)=
-# QuickWizards (one-tap boluses)
+# Pikalaskurit (yhden napautuksen bolukset)
 
-A **QuickWizard** is a saved one-tap button for a recurring meal or situation. It carries a fixed amount of **carbs** (and how to dose for them), so you can deliver a bolus — or just log carbs — with a single tap and a confirmation, instead of opening the full bolus calculator every time.
+**Pikalaskuri** on tallennettu yhden napautuksen painike toistuvaa ateriaa tai tilannetta varten. It carries a fixed amount of **carbs** (and how to dose for them), so you can deliver a bolus — or just log carbs — with a single tap and a confirmation, instead of opening the full bolus calculator every time.
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,44 +10,44 @@ A **QuickWizard** is a saved one-tap button for a recurring meal or situation. I
 
 ---
 
-## Opening QuickWizards
+## Pikalaskurien avaaminen
 
-Open the **Manage** screen (bottom navigation) and choose **QuickWizard** (*“Manage quick wizard presets”*).
+Avaa **Hallinta**-näkymä (alareunan navigointi) ja valitse **Pikalaskuri** (*“Hallitse pikalaskurin esiasetuksia”*).
 
 ---
 
-## Managing QuickWizards
+## Pikalaskurien hallinta
 
-Your QuickWizards are shown as a **swipeable card carousel** (each card shows the button text, carbs and valid time range). The editor below configures the **selected** one; the bottom action bar has **➕ add**, **⧉ clone**, **🗑️ delete** and a **▶** button to run the selected QuickWizard.
+Pikalaskurisi näytetään **pyyhkäistävänä korttikarusellina** (jokaisessa kortissa näkyy painikkeen teksti, hiilihydraatit ja voimassaoloaika). Alla oleva editori määrittää **valitun** pikalaskurin. Alareunan toimintopalkissa on **➕ Lisää**, **⧉ Kloonaa**, **🗑️ Poista** ja **▶**-painike valitun pikalaskurin suorittamiseen.
 
-![The QuickWizard editor — mode, carbs, carb time and valid time range](../images/v4/QuickWizard/quickwizard_editor.png)
+![Pikalaskurieditori — tila, hiilihydraatit, syöntiaika ja voimassaoloaika](../images/v4/QuickWizard/quickwizard_editor.png)
 
 The editor's main fields are:
 
-- **Button text** — the label shown on the button.
-- **Carbs** and **Carb Time** — the carb amount and its time offset.
-- **Valid Time Range** — see [Validity](#quickwizard_validity).
-- **Calculator Options** and **Device Selection** — see below.
+- **Painikkeen teksti** — painikkeessa näkyvä teksti.
+- **Hiilihydraatit** ja **Hiilihydraattien aika** — hiilihydraattimäärä ja sen aikasiirtymä.
+- **Voimassaoloaika** — katso [Voimassaolo](#quickwizard_validity).
+- **Laskurin asetukset** ja **Laitteen valinta** — katso alla.
 
 ---
 
 ## The three modes
 
-The selector at the top of the editor — **Wizard / Insulin / Carbs** — decides **what the button does** when tapped:
+Editorin yläreunan valitsin — **Laskuri / Insuliini / Hiilihydraatit** — määrää, **mitä painike tekee**, kun sitä napautetaan:
 
-- **Wizard** — runs the full **bolus calculator** for the configured carbs, using your current **BG, IOB, COB and trend** (per the *Calculator Options* below). It delivers the *calculated* bolus and records the carbs. This is the classic quick wizard.
-- **Insulin** — delivers a **fixed, preset insulin amount** that you set — no calculation.
-- **Carbs** — records the configured **carbs only**, with **no bolus**.
+- **Laskuri** — suorittaa koko **boluslaskurin** määritetyille hiilihydraateille käyttäen nykyistä **verensokeria, IOB:tä, COB:tä ja trendiä** (alla olevien *Laskurin asetukset* -asetusten mukaan). It delivers the *calculated* bolus and records the carbs. Tämä on perinteinen pikalaskuri.
+- **Insuliini** — annostelee **kiinteän, ennalta asettamasi insuliinimäärän** — ilman laskentaa.
+- **Hiilihydraatit** — kirjaa määritetyt **hiilihydraatit ainoastaan**, **ilman bolusta**.
 
 ---
 
 ## Calculator Options (Wizard mode)
 
-For a **Wizard**-mode button you choose which inputs the calculation uses:
+**Laskuri**-tilan painikkeelle valitset, mitä tietoja laskenta käyttää:
 
-- **Use BG**, **Use COB**, **Use IOB** (with *Positive IOB only*), **Use Trend** (*All / Positive only / Negative only*), **Use Temp Target**, **Use Alarm**.
-- **Bolus percentage** — scale the calculated bolus.
-- **Add eCarbs** — also schedule extended carbs.
+- **Käytä VS:ää**, **Käytä COB:tä**, **Käytä IOB:tä** (ja *Vain positiivinen IOB*), **Käytä trendiä** (*Kaikki / Vain positiivinen / Vain negatiivinen*), **Käytä tilapäistä tavoitetta**, **Käytä hälytystä**.
+- **Boluksen prosenttiosuus** — skaalaa laskettua bolusta.
+- **Lisää eCarbs** — ajastaa lisäksi jatketut hiilihydraatit.
 
 ![Calculator Options, Bolus percentage and Device Selection](../images/v4/QuickWizard/quickwizard_options.png)
 
@@ -55,7 +55,7 @@ For a **Wizard**-mode button you choose which inputs the calculation uses:
 
 ## Validity — when the button appears
 
-(quickwizard_validity)= The **Valid Time Range** (*From / To*) controls **when** a QuickWizard is shown and usable. A button set to, say, **06:00–10:00** only appears in the morning — so a *Breakfast* QuickWizard does not clutter your screen (or get tapped by mistake) at dinner. Outside its window the button is hidden from the **Treatments** sheet and from the [QuickLaunch toolbar](QuickLaunch.md). A toolbar button is not deleted: it comes back when the window opens again.
+(quickwizard_validity)= **Voimassaoloaika** (*Alkaen / Asti*) määrää, **milloin** pikalaskuri näytetään ja on käytettävissä. Esimerkiksi aikavälille **06:00–10:00** asetettu painike näkyy vain aamulla — joten *Breakfast*-pikalaskuri ei sotke näyttöäsi (eikä tule napautetuksi vahingossa) päivällisellä. Aikavälin ulkopuolella painike on piilotettu **Hoidot**-valikosta ja [pikatoimintopalkista](QuickLaunch.md). A toolbar button is not deleted: it comes back when the window opens again.
 
 When the valid time range is shorter than 4 hours, the button is also hidden for 30 minutes after you use it, so that the same meal is not entered twice by mistake.
 
@@ -63,43 +63,43 @@ When the valid time range is shorter than 4 hours, the button is also hidden for
 
 ## Invocation points — where you use it
 
-The **Device Selection** toggles decide where each QuickWizard appears:
+**Laitteen valinta** -kytkimet määräävät, missä kukin pikalaskuri näkyy:
 
-- **Show on Phone** — it appears in the **[Treatments](../Maintenance/V4Changes.md) sheet** (with the calculated dose shown right on the button). A QuickWizard shown on the phone can also be **pinned as a quick-action button on the overview**: open *Configure QuickLaunch* (the ⚙ on the [QuickLaunch](QuickLaunch.md) toolbar) and add it from the **Quick Wizard** category.
-- **Show on Watch** — it appears on the **Wear OS QuickWizard tile** (swipe to it in the watch's tile carousel, then tap a button to run it — just like the [Scene tile](#scenes-from-watch)).
+- **Näytä puhelimessa** — se näkyy **[Hoidot](../Maintenance/V4Changes.md)-valikossa** (laskettu annos näkyy suoraan painikkeessa). Puhelimessa näkyvän pikalaskurin voi myös **kiinnittää pikatoimintopainikkeeksi yleisnäkymään**: avaa *Määritä pikatoiminnot* (⚙ [pikatoimintopalkissa](QuickLaunch.md)) ja lisää se **Pikalaskuri** -luokasta.
+- **Näytä kellossa** — se näkyy **Wear OS -kellon Pikalaskuri-ruudussa** (pyyhkäise siihen kellon ruutukarusellissa ja suorita painike napauttamalla — samoin kuin [Tilanne-ruudussa](#scenes-from-watch)).
 
 ```{admonition} Don't see Device Selection?
 :class: note
-The **Device Selection** section only appears in the editor when the **Wear** plugin is enabled and its **Wear control** preference is on. Without it, every QuickWizard simply shows on the phone.
+**Laitteen valinta** -osio näkyy editorissa vain, kun **Wear**-lisäosa on käytössä ja sen **Wear-ohjaus** -asetus on päällä. Muuten jokainen pikalaskuri näkyy yksinkertaisesti puhelimessa.
 ```
 
-On the phone the QuickWizards appear at the top of the **Treatments** bottom sheet:
+Puhelimessa pikalaskurit näkyvät alhaalta nousevan **Hoidot**-paneelin yläosassa:
 
-![QuickWizards (top) in the open Treatments bottom sheet](../images/v4/QuickWizard/quickwizard_in_treatments.png)
+![Pikalaskurit (ylhäällä) avoimessa Hoidot-paneelissa](../images/v4/QuickWizard/quickwizard_in_treatments.png)
 
 …and as a quick-action button on the overview:
 
-![A QuickWizard quick-action button on the overview](../images/v4/QuickWizard/quickwizard_overview.png)
+![Pikalaskurin pikatoimintopainike yleisnäkymässä](../images/v4/QuickWizard/quickwizard_overview.png)
 
-![The QuickWizard tile on a Wear OS watch](../images/v4/QuickWizard/quickwizard_watch_tile.png)
+![Pikalaskuri-ruutu Wear OS -kellossa](../images/v4/QuickWizard/quickwizard_watch_tile.png)
 
-A paired **client** (**AAPSClient**) can also trigger a QuickWizard — the **master** computes and delivers it (see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md)).
+Yhdistetty **client**-laite (**AAPSClient**) voi myös käynnistää pikalaskurin — **master**-laite laskee ja annostelee sen (katso [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md)).
 
-Wherever it is triggered, tapping a QuickWizard always shows a **confirmation** (the master-authored confirmation, when triggered from a client or watch) before anything is delivered.
+Käynnistettiinpä pikalaskuri mistä tahansa, sen napauttaminen näyttää aina **vahvistuksen** (master-laitteen laatiman vahvistuksen, kun se käynnistetään client-laitteesta tai kellosta) ennen kuin mitään annostellaan.
 
-A QuickWizard is refused when its dose is above your max bolus, or when its carbs or eCarbs are above your max carbs (for example after you lowered the limit). When the carbs are above the limit, the button in the **Treatments** sheet is disabled. Edit the QuickWizard or the limit.
+Pikalaskuri hylätään, jos sen annos on suurempi kuin maksimibolus tai jos sen hiilihydraatit tai eCarbs ovat suurempia kuin hiilihydraattien enimmäismäärä (esimerkiksi sen jälkeen, kun olet laskenut rajaa). Kun hiilihydraatit ylittävät rajan, painike **Hoidot**-valikossa on pois käytöstä. Muokkaa pikalaskuria tai rajaa.
 
 ---
 
 ## Adding and removing
 
-- **➕ Add** — create a new QuickWizard.
+- **➕ Add** — luo uusi pikalaskuri.
 - **⧉ Clone** — duplicate one as a starting point.
-- **🗑️ Delete** — remove one.
+- **🗑️ Delete** — poista pikalaskuri.
 
-With two or more QuickWizards you can also change their order in the carousel: tap the **Reorder** icon (⇅) in the top bar, step the centred card with the **◀ / ▶ move buttons**, then confirm with **✓**. (The controls look the same as [reordering profiles](ProfileSwitch-ProfilePercentage.md).)
+Kun pikalaskureita on kaksi tai enemmän, voit myös muuttaa niiden järjestystä karusellissa: napauta yläpalkin **Järjestä uudelleen**-kuvaketta (⇅), siirrä keskellä olevaa korttia **◀ / ▶ -siirtopainikkeilla** ja vahvista sitten **✓**-painikkeella. (The controls look the same as [reordering profiles](ProfileSwitch-ProfilePercentage.md).)
 
-QuickWizards are part of the synced configuration, so they are shared across your master and paired clients.
+Pikalaskurit kuuluvat synkronoituihin asetuksiin, joten ne jaetaan master-laitteen ja yhdistettyjen client-laitteiden kesken.
 
 ---
 

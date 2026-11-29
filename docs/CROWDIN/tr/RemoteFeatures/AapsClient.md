@@ -11,7 +11,7 @@
 
 ```{admonition} Which devices can run AAPSClient?
 :class: note
-From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. See the [table of downloads by device](#aapsclient-platforms).
+From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. Bkz. [cihaza göre indirmeler tablosu](#aapsclient-platforms).
 ```
 
 ```{contents} Table of contents
@@ -36,36 +36,36 @@ Aynı takipçi telefona yan yana en fazla üç istemci uygulaması yüklenebilir
 (aapsclient-platforms)=
 ## Uygulamayı edinme
 
-All the ready-made files are in the *Assets* list of the latest release on [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (click *Assets* at the bottom of the release to expand it). In the table, *x.y.z* stands for the version number. Choose the file that matches your device:
+Tüm hazır dosyalar, [GitHub](https://github.com/nightscout/AndroidAPS/releases/)'daki en son sürümün *Assets* (dosyalar) listesindedir (listeyi açmak için sürümün altındaki *Assets*'e tıklayın). Tabloda *x.y.z* sürüm numarası anlamına gelir. Cihazınıza uyan dosyayı seçin:
 
-| Cihaz                   | File to download                    | Notes                                                                                                                                                                                        |
-| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Install it like the main app: see [Download and installation of AAPSClient](#RemoteControl_aapsclient) and [Transferring and installing](../SettingUpAaps/TransferringAndInstallingAaps.md). |
-| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Goes with the AAPSClient app on the phone. See [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md).                                                                                          |
-| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                                    |
-| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                                       |
-| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                                        |
-| iPhone                  | none                                | There is no App Store version and no download. You build the app yourself, see [AAPSClient on an iPhone](#aapsclient-iphone).                                                                |
+| Cihaz                   | File to download                    | Notes                                                                                                                                                                             |
+| ----------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Ana uygulama gibi yükleyin: bkz. [AAPSClient'in indirilmesi ve yüklenmesi](#RemoteControl_aapsclient) ve [Aktarma ve yükleme](../SettingUpAaps/TransferringAndInstallingAaps.md). |
+| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Telefondaki AAPSClient uygulamasıyla birlikte kullanılır. Bkz. [Wear OS akıllı saat](../WearOS/WearOsSmartwatch.md).                                                              |
+| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                         |
+| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                            |
+| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                             |
+| iPhone                  | none                                | There is no App Store version and no download. Uygulamayı kendiniz oluşturursunuz, bkz. [iPhone'da AAPSClient](#aapsclient-iphone).                                               |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. It is a second client app that installs next to the first one, so one device can follow two people (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** is not in the release assets: build it yourself ([build variants](#browserbuild-variant)).
+**İki kişiyi mi takip ediyorsunuz?** Yukarıdaki her dosya *aapsclient2* / *AAPSClient2* olarak da vardır. Bu, birincisinin yanına yüklenen ikinci bir istemci uygulamasıdır. Böylece bir cihaz iki kişiyi takip edebilir (bkz. [AAPSClient, AAPSClient2 ve AAPSClient3 hakkında](#remotecontrol-aapsclient-versions)). **AAPSClient3** sürüm dosyaları arasında yoktur: kendiniz oluşturun ([oluşturma varyantları](#browserbuild-variant)).
 
-**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Leave them out.
+**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Bunları kullanmayın.
 
-**Mac: the first start.** The app is not notarized by Apple, so macOS blocks it the first time you open it. Click *Done*, then open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*.
+**Mac: ilk başlatma.** Uygulama Apple tarafından onaylanmamıştır (notarized değildir), bu yüzden macOS onu ilk açtığınızda engeller. *Done* (Bitti) düğmesine tıklayın, ardından *System Settings → Privacy & Security* (Sistem Ayarları → Gizlilik ve Güvenlik) bölümünü açın, aşağı kaydırın ve *Open Anyway* (Yine de Aç) düğmesine tıklayın.
 
-**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. Set up **Nightscout** in the client, then on the master add the client with a **PIN** and type the 8-digit PIN in the client (**Pair with master**). See [Pairing with the master](#aapsclient-pairing-with-the-master).
+**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. İstemcide **Nightscout**'u kurun, ardından ana birimde istemciyi bir **PIN** ile ekleyin ve 8 haneli PIN'i istemciye yazın (**Ana birimle eşleştir**). Bkz. [Ana birimle eşleştirme](#aapsclient-pairing-with-the-master).
 
 **Same version everywhere.** The master and all its clients must run the same **AAPS** version. When you update the master, update the clients too.
 
 (aapsclient-iphone)=
 ### AAPSClient on an iPhone
 
-There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
+App Store'da **AAPSClient** yoktur ve indirilecek hazır bir dosya da yoktur. Bu yüzden uygulamayı kendiniz oluşturursunuz:
 
-- You need a Mac with **Xcode** and an Apple developer account.
+- **Xcode** yüklü bir Mac'e ve bir Apple geliştirici hesabına ihtiyacınız vardır.
 - The project is the `ios` folder of the [AndroidAPS repository on GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
-- A build for a real iPhone is signed with your own Apple developer team. A build for the iPhone simulator does not need one.
-- There is no step-by-step guide yet. This page will be updated when there is one.
+- A build for a real iPhone is signed with your own Apple developer team. iPhone simülatörü için yapılan oluşturmada buna gerek yoktur.
+- There is no step-by-step guide yet. Bir kılavuz olduğunda bu sayfa güncellenecektir.
 
 The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
 
@@ -75,7 +75,7 @@ The iPhone version pairs with the master like the others. Unlike the computer ve
 
 1. **Hoş geldiniz**, **lisans sözleşmesi**, **izinler** ve **ana parola**: ana uygulamayla aynıdır, bkz. [AAPS Kurulum Sihirbazı](../SettingUpAaps/SetupWizard.md).
 2. İstemci **birimleri** veya **düşük/yüksek işaretlerini** **sormaz**: Nightscout'a bağlanır bağlanmaz bunları ana telefondan alır. Bunları daha sonra **Ayarlar** içinde görebilirsiniz; orada küçük bir **telefon simgesi**, bunların [ana telefonla senkronize edildiğini](#client-master-config-prefs) gösterir. Yalnızca ana birime ulaşılabildiği sürece düzenlenebilirler.
-3. **Ana birimden kurulumu yapın**: ana birimde **Yönet → Yetkili istemciler** bölümünü açın, bu telefonu bir **QR kodu** ile ekleyin ve burada **QR kodunu tarayın** düğmesine dokunun. Tek bir tarama, Nightscout'u bu telefona ait bir belirteç ile kurar ve eşleştirme yapan bir kodla telefonu da eşleştirir. Telefon, ana birimde eklendiği adı da kurulum adı olarak alır (aksanlı harfler düz harflere dönüşür, "Miloš" "Milos" olur). **Taramadan sonra kurulum tamamlanır**: sonraki adımlar yalnızca kodun yaptığını göstereceği için sihirbaz kapanır. QR kodu yoksa bu adımı atlayın. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
+3. **Ana birimden kurulumu yapın**: ana birimde **Yönet → Yetkili istemciler** bölümünü açın, bu telefonu bir **QR kodu** ile ekleyin ve burada **QR kodunu tarayın** düğmesine dokunun. Tek bir tarama, Nightscout'u bu telefona ait bir belirteç ile kurar ve eşleştirme yapan bir kodla telefonu da eşleştirir. Telefon, ana birimde eklendiği adı da kurulum adı olarak alır (aksanlı harfler düz harflere dönüşür, "Miloš" "Milos" olur). **Taramadan sonra kurulum tamamlanır**: sonraki adımlar yalnızca kodun yaptığını göstereceği için sihirbaz kapanır. QR kodu yoksa bu adımı atlayın. (Bilgisayarda olmaz: kamerası yoktur, bkz. [Uygulamayı edinme](#aapsclient-platforms).)
 
    ![QR kodunu tarayın düğmesiyle Ana birimden kurulumu yapın adımı](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 

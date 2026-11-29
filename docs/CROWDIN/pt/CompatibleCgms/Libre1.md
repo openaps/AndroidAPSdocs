@@ -10,12 +10,12 @@ Verifique se a ponte e a app que quer usar são compatíveis com o seu sensor.
 Algumas pontes ainda estão disponíveis no mercado:
 
 -   [MiaoMiao Reader](https://www.miaomiao.cool/) (versão 1, 2 ou 3), também disponível no AliExpress.
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). Também disponível no AliExpress.
+-   Bubble / Mini / Nano de vendedores europeus ([BubbleShop](https://bubbleshop.eu/)) ou, para utilizadores russos, [aqui](https://vk.com/saharmonitor/). Também disponível no AliExpress.
 -   Atom para utilizadores russos.
 
 ## 1. Usar o xDrip
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
+-   O xDrip suporta Miaomiao, Blucon, Atom e LibreAlarm.
 -   Pode transferir com segurança o [APK mais recente (estável)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk), a não ser que precise de funções recentes. Nesse caso, deve usar o [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases) mais recente.
 -   Siga as instruções de configuração na [página Definições do xDrip](../CompatibleCgms/xDrip.md).
 -    Também precisa do OOP2 para o Libre 1 dos EUA (e para o Libre 2 europeu).

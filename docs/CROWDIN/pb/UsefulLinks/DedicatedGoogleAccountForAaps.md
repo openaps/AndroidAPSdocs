@@ -49,7 +49,7 @@ Neste exemplo: 
 - A sua nova conta Gmail do “_AAPS_” será: <donald.muck42.aaps@gmail.com>; ![](../images/Building-the-App/building_0003.png)
 
 
-### Go to <https://myaccount.google.com> 
+### Acesse <https://myaccount.google.com> 
 
  Se você já estiver conectado ao Google, isso vai levar você à página **My Account** (Minha conta) da sua conta do “dia a dia”. (1) Clique na sua foto do perfil, no canto superior direito da página (neste caso, um simples ![](../images/Building-the-App/building_0002.png)) (2) selecione “_add another account_” (adicionar outra conta).
 

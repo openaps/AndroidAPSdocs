@@ -232,7 +232,7 @@ Your apk was built successfully and can be transferred to your phone!
 
 * If you are using patched Dexcom G6 app: this app is outdated. Use the [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) app instead.
 
-* If you are using xDrip: identify receiver as described on [xDrip settings page](#xdrip-identify-receiver).
+* Jos käytät xDripiä: tunnista vastaanotin (Identify receiver) [xDripin asetussivulla](#xdrip-identify-receiver) kuvatulla tavalla.
 
 
 ## Apk not installed
@@ -267,7 +267,7 @@ If none of the above tips helped you might consider building the apk from scratc
 3. Build the apk from scratch as described [here](#Building-APK-download-AAPS-code).
 
 4. When you have built the apk successfully delete the existing apk on your phone, transfer the new apk to your phone and install.
-5. [Import settings](../Maintenance/ExportImportSettings.md) again to restore your objectives and settings.
+5. [Tuo asetukset](../Maintenance/ExportImportSettings.md) uudelleen, jotta tehtäväsi ja asetuksesi palautuvat.
 6. You should check your battery optimization options and disable them again.
 
 ## Worst case scenario

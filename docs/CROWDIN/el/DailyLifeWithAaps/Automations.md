@@ -19,7 +19,7 @@
 
 - Μία ή περισσότερες ενέργειες που θα εκτελεστούν.
 
-    Such as an alarm or setting a profile percentage or exporting the AAPS settings on Pod change.
+    Για παράδειγμα ένας συναγερμός, η ρύθμιση ενός ποσοστού προφίλ ή η εξαγωγή των ρυθμίσεων του AAPS σε αλλαγή Pod.
 
 
 Υπάρχουν πολλές επιλογές Αυτοματισμού. Σας προτείνουμε να τις μελετήσετε μέσα στην εφαρμογή AAPS, στην ενότητα Αυτοματισμός. Μπορείτε επίσης να ψάξετε στις ομάδες χρηστών του AAPS στο [**Facebook**](https://www.facebook.com/groups/AndroidAPSUsers) και στο [**Discord**](https://discord.gg/4fQUWHZ4Mw) για παραδείγματα Αυτοματισμών από άλλους χρήστες.
@@ -38,11 +38,11 @@
 
 Ο χρήστης γυμνάζεται κάθε πρωί στις 6:00: πρέπει να θυμηθεί να ορίσει χειροκίνητα στις 5:00 στο AAPS έναν «Προσωρινό στόχο - Άσκηση», πριν από τη γυμναστική.
 
-![Manual actions without automation](../images/Automations/automation_concept_manual.png)
+![Χειροκίνητες ενέργειες χωρίς αυτοματισμό](../images/Automations/automation_concept_manual.png)
 
 Ο χρήστης έχει ορίσει έναν **Αυτοματισμό** που ενεργοποιεί στις 5:00 έναν «Προσωρινό στόχο - Άσκηση», ώστε η **BG** και το **IOB** του να είναι στο καλύτερο επίπεδο για τη γυμναστική των 6:00:
 
-![Actions done by an automation](../images/Automations/automation_concept_automated.png)
+![Ενέργειες που έγιναν από έναν αυτοματισμό](../images/Automations/automation_concept_automated.png)
 
 ## Τι πρέπει να σκεφτείτε πριν ξεκινήσετε με τους Αυτοματισμούς
 
@@ -91,12 +91,12 @@
 
 Για να απενεργοποιήσετε έναν κανόνα **Αυτοματισμού**, βγάλτε το σημάδι από το κουτί αριστερά από το όνομα του **Αυτοματισμού**. Το παρακάτω παράδειγμα δείχνει έναν **Αυτοματισμό** ενεργοποιημένο («επιλεγμένο») ή απενεργοποιημένο («μη επιλεγμένο»):
 
-![Automation rules switched on and off](../images/Automations/automation_rule_activated_deactivated.png)
+![Κανόνες αυτοματισμού που ενεργοποιήθηκαν και απενεργοποιήθηκαν](../images/Automations/automation_rule_activated_deactivated.png)
 
 
 Όταν ρυθμίζετε έναν **Αυτοματισμό**, μπορείτε πρώτα να τον δοκιμάσετε επιλέγοντας την «ειδοποίηση» στις «Ενέργειες». Έτσι το **AAPS** πρώτα εμφανίζει μια ειδοποίηση, αντί να κάνει πραγματικά την ενέργεια αυτόματα. Όταν είστε σίγουροι ότι η ειδοποίηση εμφανίζεται τη σωστή ώρα και με τις σωστές συνθήκες, μπορείτε να αλλάξετε τον κανόνα **Αυτοματισμού** και να βάλετε μια «Ενέργεια» στη θέση της «Ειδοποίησης».
 
-![Alert actions](../images/Automations/automation_alert_actions.png)
+![Ενέργειες ειδοποίησης](../images/Automations/automation_alert_actions.png)
 
 ```{admonition} Important note
 :class: note
@@ -115,7 +115,7 @@
 
 * Ένας **Προσωρινός στόχος** που ορίζεται από **Αυτοματισμό** πρέπει να είναι μεταξύ 72 και 180 mg/dl (ή 4 και 10 mmol/l).
 * Το **Ποσοστό προφίλ** πρέπει να είναι μεταξύ 50% και 130%.
-* There is a 5 minute time limit between executions of **Automation** (and first execution).
+* Υπάρχει χρονικό όριο 5 λεπτών ανάμεσα στις εκτελέσεις ενός **Αυτοματισμού** (και πριν από την πρώτη εκτέλεση).
 
 ## Σωστή χρήση αρνητικών τιμών
 
@@ -127,7 +127,7 @@
 
 Χρειάζεται προσοχή όταν επιλέγετε μια «αρνητική τιμή» σε μια «Συνθήκη», όπως «λιγότερο από», στους **Αυτοματισμούς**. Για παράδειγμα:
 
-![Comparison operators](../images/Automations/automation_comparison_operators.png)
+![Τελεστές σύγκρισης](../images/Automations/automation_comparison_operators.png)
 
 **Example 1:** Creating a Condition **"is less than"** "-0.1mmol/L" (or "-2mg/dL") will:
 
@@ -222,15 +222,15 @@
 * Το **Προφίλ** πρέπει να είναι μεταξύ 50% και 130%
 * λειτουργεί μόνο αν το προηγούμενο Ποσοστό είναι 100%
 
-**Actions:** **Change smoothing** (in the **Loop & insulin** group)
+**Ενέργειες:** **Αλλαγή εξομάλυνσης** (στην ομάδα **Κύκλωμα & ινσουλίνη**)
 
 **Επιλογές:**
 
-* select the [smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) to switch to. The list is the same as under **Configuration** > **Smoothing**, and the action does exactly what a change there does: the new method is saved, synced to paired clients, and the BG data is smoothed again right away.
+* επιλέξτε τη [μέθοδο εξομάλυνσης](../CompatibleCgms/SmoothingBloodGlucoseData.md) στην οποία θα γίνει η αλλαγή. Η λίστα είναι ίδια με αυτή στο **Διαμόρφωση** > **Εξομάλυνση**, και η ενέργεια κάνει ακριβώς ό,τι κάνει μια αλλαγή εκεί: η νέα μέθοδος αποθηκεύεται, συγχρονίζεται με τους συζευγμένους πελάτες και τα δεδομένα BG εξομαλύνονται ξανά αμέσως.
 * εκτελείται μόνο αν αυτή η μέθοδος εξομάλυνσης δεν είναι ήδη ενεργή — το **AAPS** το προσθέτει αυτόματα στον κανόνα ως γραμμή «**Προϋποθέσεις: Η εξομάλυνση … δεν είναι ενεργή**». Όταν η επιλεγμένη εξομάλυνση είναι ήδη ενεργή, ο κανόνας παραλείπεται χωρίς μήνυμα.
-* Example: a new sensor is often noisy during its first day. Two rules with the **Sensor age** trigger give stronger filtering while the sensor settles, and lag-free smoothing after that:
-  * **Sensor age** less than 24 h: **Change smoothing** to **Unscented Kalman Filter**
-  * **Sensor age** more than 24 h: **Change smoothing** to **Average smoothing**
+* Παράδειγμα: ένας νέος αισθητήρας έχει συχνά θόρυβο την πρώτη ημέρα. Δύο κανόνες με τη συνθήκη **Ηλικία αισθητήρα** δίνουν πιο δυνατό φιλτράρισμα όσο ο αισθητήρας σταθεροποιείται και εξομάλυνση χωρίς καθυστέρηση μετά:
+  * **Ηλικία αισθητήρα** λιγότερο από 24 h: **Αλλαγή εξομάλυνσης** σε **Unscented Kalman Filter**
+  * **Ηλικία αισθητήρα** περισσότερο από 24 h: **Αλλαγή εξομάλυνσης** σε **Μέση εξομάλυνση**
 
 **Ενέργειες:** **Σημείωση** (στην ομάδα **Ειδοποιήσεις** της λίστας)
 
@@ -242,7 +242,7 @@
 
 ![Τα συμβάντα της ενέργειας Σημείωση](../images/Automations/automation_action_careportal_events.png) ![Η ενέργεια Σημείωση ρυθμισμένη σε Αλλαγή σημείου αντλίας](../images/Automations/automation_action_careportal_site_change.png)
 
-**Actions:** **Send SMS to all numbers** (in the **Alerts** group)
+**Ενέργειες:** **Αποστολή SMS σε όλους τους αριθμούς** (στην ομάδα **Ειδοποιήσεις**)
 
 **Επιλογές:**
 
@@ -260,7 +260,7 @@
 
 * επιλέξτε **Ενεργό** ή **Ανενεργό**. Αυτό αλλάζει τη ρύθμιση **Ενεργοποίηση SMB** του OpenAPS SMB, ακριβώς σαν να την είχατε αλλάξει στις **Ρυθμίσεις**, και μένει έτσι μέχρι να την αλλάξετε πάλι εσείς ή κάποιος άλλος κανόνας.
 
-**Actions:** **Run Autotune** (in the **Loop & insulin** group)
+**Ενέργειες:** **Εκτέλεση Autotune** (στην ομάδα **Κύκλωμα & ινσουλίνη**)
 
 **Επιλογές:**
 
@@ -270,7 +270,7 @@
 
 **Επιλογές:**
 
-* καμία. While the conditions of a rule with this action are true, **AAPS** does not check the rules below it in the list. As soon as its conditions are false again, the rules below are checked as usual. Προσθέστε την σε έναν κανόνα που πρέπει να έχει προτεραιότητα από τους κανόνες κάτω από αυτόν (δείτε [τη σειρά των Αυτοματισμών](#Automations-the-order-of-the-automations-in-the-list-matters)).
+* καμία. Όσο οι συνθήκες ενός κανόνα με αυτή την ενέργεια ισχύουν, το **AAPS** δεν ελέγχει τους κανόνες που βρίσκονται κάτω από αυτόν στη λίστα. Μόλις οι συνθήκες του δεν ισχύουν πια, οι κανόνες από κάτω ελέγχονται κανονικά. Προσθέστε την σε έναν κανόνα που πρέπει να έχει προτεραιότητα από τους κανόνες κάτω από αυτόν (δείτε [τη σειρά των Αυτοματισμών](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
 **Ενέργειες:** **Εκτέλεση σεναρίου**, **Ενεργοποίηση σεναρίου**, **Απενεργοποίηση σεναρίου** (στην ομάδα **Σενάρια**)
 
@@ -280,39 +280,39 @@
 
 Αφού προσθέσετε την «Ενέργεια», πρέπει να αλλάξετε τις προεπιλεγμένες τιμές στον αριθμό που θέλετε, πατώντας πάνω τους και αλλάζοντάς τες.
 
-![Temp target action values](../images/Automations/automation_action_temp_target_values.png)
+![Τιμές της ενέργειας προσωρινού στόχου](../images/Automations/automation_action_temp_target_values.png)
 
 (Automations-the-order-of-the-automations-in-the-list-matters)=
 ## Η σειρά των **Αυτοματισμών** στη λίστα έχει σημασία
- Το **AAPS** εκτελεί τους κανόνες με τη σειρά προτεραιότητας, ξεκινώντας από την κορυφή της λίστας **Αυτοματισμού**. For example, if the ‘Low’ **Automation** is the most important **Automation**, above all other rules, then this **Automation** should appear at the top of the user’s **Automation** list as demonstrated below:
+ Το **AAPS** εκτελεί τους κανόνες με τη σειρά προτεραιότητας, ξεκινώντας από την κορυφή της λίστας **Αυτοματισμού**. Για παράδειγμα, αν ο **Αυτοματισμός** «Χαμηλή» είναι ο πιο σημαντικός **Αυτοματισμός**, πάνω από όλους τους άλλους κανόνες, τότε αυτός ο **Αυτοματισμός** πρέπει να βρίσκεται στην κορυφή της λίστας **Αυτοματισμού** του χρήστη, όπως φαίνεται παρακάτω:
 
 
-![List of automation rules](../images/Automations/automation_rule_list.png)
+![Λίστα κανόνων αυτοματισμού](../images/Automations/automation_rule_list.png)
 
-Για να αλλάξετε την προτεραιότητα των κανόνων **Αυτοματισμού**, πατήστε παρατεταμένα τη λαβή **=** στη δεξιά πλευρά του κανόνα. Reorder the **Automations** by moving the rules up or down.
+Για να αλλάξετε την προτεραιότητα των κανόνων **Αυτοματισμού**, πατήστε παρατεταμένα τη λαβή **=** στη δεξιά πλευρά του κανόνα. Αλλάξτε τη σειρά των **Αυτοματισμών** μετακινώντας τους κανόνες πάνω ή κάτω.
 
-![Reorder automation rules](../images/Automations/automation_rule_reorder.png)
+![Αλλαγή σειράς κανόνων αυτοματισμού](../images/Automations/automation_rule_reorder.png)
 
 ## Πώς διαγράφετε κανόνες Αυτοματισμού
 
 Για να διαγράψετε έναν κανόνα **Αυτοματισμού**, πατήστε το εικονίδιο του κάδου.
 
-![Delete automation rules](../images/Automations/automation_rule_delete.png)
+![Διαγραφή κανόνων αυτοματισμού](../images/Automations/automation_rule_delete.png)
 
 ## Παραδείγματα Αυτοματισμών
 
-Παρακάτω υπάρχουν παραδείγματα **Αυτοματισμών**. Further discussion on **Automations** and how users have individualised their **Automation** can be found in Facebook discussions groups or on Discord. Μην αντιγράψετε τα παρακάτω παραδείγματα αν δεν καταλαβαίνετε καλά πώς θα λειτουργήσει ο **Αυτοματισμός**.
+Παρακάτω υπάρχουν παραδείγματα **Αυτοματισμών**. Περισσότερη συζήτηση για τους **Αυτοματισμούς** και για το πώς οι χρήστες έχουν προσαρμόσει τον δικό τους **Αυτοματισμό** θα βρείτε σε ομάδες συζήτησης στο Facebook ή στο Discord. Μην αντιγράψετε τα παρακάτω παραδείγματα αν δεν καταλαβαίνετε καλά πώς θα λειτουργήσει ο **Αυτοματισμός**.
 
 (automations-low-glucose-temp-target)=
 ### Προσωρινός Στόχος Χαμηλής Γλυκόζης
 
 This **Automation** triggers an automatic **Temp Target** when **BG** falls below a certain threshold — here, when glucose is less than 70 mg/dL, a target of 110 mg/dL is started for 30 minutes:
 
-![Example: low glucose rule](../images/Automations/automation_example_low_glucose_rule.png)
+![Παράδειγμα: κανόνας για χαμηλή γλυκόζη](../images/Automations/automation_example_low_glucose_rule.png)
 
 ### Προσωρινός στόχος για το μεσημεριανό (με «Τοποθεσία»)
 
-![Example: lunch rule](../images/Automations/automation_example_lunch_rule.png)
+![Παράδειγμα: κανόνας για μεσημεριανό](../images/Automations/automation_example_lunch_rule.png)
 
 Αυτός ο **Αυτοματισμός** δημιουργήθηκε για έναν χρήστη που τρώει μεσημεριανό στη δουλειά περίπου την ίδια ώρα κάθε εργάσιμη ημέρα, αλλά ενεργοποιείται μόνο αν ο χρήστης βρίσκεται σε μια ορισμένη «τοποθεσία».  Έτσι, αν ο χρήστης δεν είναι στη δουλειά μια μέρα, αυτός ο **Αυτοματισμός** δεν θα ενεργοποιηθεί.
 
@@ -320,7 +320,7 @@ This **Automation** triggers an automatic **Temp Target** when **BG** falls belo
 
 Η «Συνθήκη» τοποθεσίας έχει όνομα, θέση (πατήστε **Επιλογή από χάρτη** ή χρησιμοποιήστε την τρέχουσα τοποθεσία σας) και ακτίνα σε μέτρα, και ενεργοποιείται όταν είστε μέσα (ή έξω) από την περιοχή:
 
-![Example: lunch rule with location condition](../images/Automations/automation_example_lunch_location_condition.png)
+![Παράδειγμα: κανόνας για μεσημεριανό με συνθήκη τοποθεσίας](../images/Automations/automation_example_lunch_location_condition.png)
 
 Λόγω της σύνδεσης «Και», ο **Αυτοματισμός** εκτελείται μόνο στον «επιλεγμένο χρόνο» και μόνο αν ο χρήστης βρίσκεται στην επιλεγμένη τοποθεσία.
 
@@ -330,11 +330,11 @@ This **Automation** triggers an automatic **Temp Target** when **BG** falls belo
 
 Ένα Wi-Fi SSID είναι καλή επιλογή για να ενεργοποιείται ένας **Αυτοματισμός** όταν είστε μέσα στην εμβέλεια ενός συγκεκριμένου δικτύου Wi-Fi (σε σύγκριση με το GPS): είναι αρκετά ακριβές, καταναλώνει λιγότερη μπαταρία και λειτουργεί σε κλειστούς χώρους όπου το GPS και άλλες υπηρεσίες τοποθεσίας μπορεί να μην είναι διαθέσιμες.
 
-Here is another example of setting up a **Temp Target** for work days only before breakfast (1).
+Εδώ είναι ένα άλλο παράδειγμα που ορίζει έναν **Προσωρινό στόχο** μόνο τις εργάσιμες ημέρες, πριν από το πρωινό (1).
 
 
-The **Automation** will trigger at 05:30am only on Monday-Friday (2)  
-and while being connected to a home Wi-Fi network (3).
+Ο **Αυτοματισμός** θα ενεργοποιηθεί στις 05:30 μόνο από Δευτέρα έως Παρασκευή (2)  
+και ενώ το τηλέφωνο είναι συνδεδεμένο σε ένα οικιακό δίκτυο Wi-Fi (3).
 
 
 Μετά θα ορίσει έναν **Προσωρινό στόχο** 75 mg/dl για 30 λεπτά (4). Ένα πλεονέκτημα όταν προσθέτετε την τοποθεσία είναι ότι ο κανόνας δεν θα ενεργοποιηθεί, για παράδειγμα, αν ο χρήστης ταξιδεύει σε διακοπές.
@@ -350,7 +350,7 @@ and while being connected to a home Wi-Fi network (3).
 1) Κάτω από το κύριο «ΚΑΙ» (πρέπει να ισχύουν και οι δύο συνθήκες για να ενεργοποιηθεί) 1) Επαναλαμβανόμενος χρόνος = Δ,Τ,Τ,Π,Π στις 5:30  
 1) Wi-Fi SSID = My_Home_WiFi_Name
 
-![Example: WiFi condition](../images/Automations/automation_example_wifi_condition.png)
+![Παράδειγμα: συνθήκη WiFi](../images/Automations/automation_example_wifi_condition.png)
 
 (automating-preference-settings-export)=
 
@@ -395,7 +395,7 @@ and while being connected to a home Wi-Fi network (3).
 
 Ελέγξτε ότι το κουτί αριστερά από το όνομα του **Αυτοματισμού** είναι «επιλεγμένο», ώστε ο κανόνας να είναι ενεργοποιημένος:
 
-![Automation rules switched on and off](../images/Automations/automation_rule_activated_deactivated.png)
+![Κανόνες αυτοματισμού που ενεργοποιήθηκαν και απενεργοποιήθηκαν](../images/Automations/automation_rule_activated_deactivated.png)
 
 * Πρόβλημα: __Οι αυτοματισμοί μου ενεργοποιούνται με λάθος σειρά.__
 

@@ -30,7 +30,7 @@ La tabla no muestra una fecha de fin para todas las versiones de AAPS. Si tu ver
 
 Android da a cada versión del sistema un **nivel de API**, que es un número que usan las apps. Por ejemplo, el nivel de API 30 es Android 11. La tabla de abajo usa los niveles de API de los datos de versiones de AAPS. La versión de AAPS de cada fila es el valor indicado para el nivel de API mostrado. Esta no es una lista completa de las versiones que puedes instalar.
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+Para elegir una versión de AAPS para tu teléfono, usa la [guía de versiones de Android en las Notas de la versión](#maintenance-android-version-aaps-version).
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
     const label = list => list.length === 1 ? list[0]
-      : list.length === 2 ? `${list[0]} and ${list[1]}`
-      : `${list[0]} to ${list[list.length - 1]}`;
+      : list.length === 2 ? `${list[0]} y ${list[1]}`
+      : `${list[0]} a ${list[list.length - 1]}`;
     showRows('aaps-eol-versions', groups.reverse().map(g => [label(g.versions), g.endDate]));
     showRows('aaps-eol-android', android.map(entry => [
       entry.minAndroid === entry.maxAndroid
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Could not load AAPS version data. Inténtalo de nuevo más tarde.';
+    status.textContent = 'No se pudieron cargar los datos de versiones de AAPS. Inténtalo de nuevo más tarde.';
   }
 });
 </script>

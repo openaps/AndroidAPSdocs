@@ -57,7 +57,7 @@ Acciones que se pueden iniciar desde un cliente: **bolo**, **carbohidratos / eCa
 - El **máster** ejecuta la compilación normal `full` de **AAPS** y está conectado a tu bomba.
 - El **máster** usa **NSClientV3** con tu Nightscout y muestra *conectado*. Dale un **token de administrador** de tu Nightscout: con él, el máster puede crear un token propio para cada cliente y mostrárselo al cliente como código QR.
 - El **cliente** ejecuta **[AAPSClient](AapsClient.md)** (o **AAPSClient2** / **AAPSClient3** para más pacientes; consulta [Sobre AAPSClient, AAPSClient2 y AAPSClient3](#remotecontrol-aapsclient-versions)). Debe usar el **mismo** Nightscout. Si lo configuras con el código QR del máster, el cliente recibe la dirección y el token de Nightscout del máster; si no, primero configura tú mismo **NSClientV3** en él.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. Mientras el control de clientes está activado, **AAPS** mantiene los websockets activados en el máster y en los clientes emparejados. Your Nightscout host must support websockets.
+- Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos. Un comando solo es válido durante unos segundos: sin websockets, falla en lugar de llegar tarde. Mientras el control de clientes está activado, **AAPS** mantiene los websockets activados en el máster y en los clientes emparejados. Tu servidor de Nightscout debe admitir websockets.
 ```
 
 El emparejamiento y la sincronización son dos cosas distintas:
@@ -107,7 +107,7 @@ Cualquiera que vea el código QR puede leer tu Nightscout, y un código que empa
 
 #### Con un PIN
 
-Toca **OK**: el máster muestra un **PIN de emparejamiento** de 8 dígitos, en dos grupos de cuatro (por ejemplo `1234 5678`). Este PIN es **de un solo uso** y **caduca a los dos minutos aproximadamente**. As with the QR code, the master refuses a client name that is already in its list: each client gets its own Nightscout token under its name.
+Toca **OK**: el máster muestra un **PIN de emparejamiento** de 8 dígitos, en dos grupos de cuatro (por ejemplo `1234 5678`). Este PIN es **de un solo uso** y **caduca a los dos minutos aproximadamente**. Igual que con el código QR, el máster rechaza un nombre de cliente que ya está en su lista: cada cliente recibe su propio token de Nightscout con su nombre.
 
 ![Pantalla de emparejamiento del máster con el PIN de un solo uso (el PIN que se ve aquí ha caducado)](../images/v4/ClientMaster/pairing_pin_master.png)
 
@@ -134,7 +134,7 @@ Apunta la cámara al código. El cliente muestra lo que hace el código (la dire
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+En un ordenador sin cámara, usa allí el PIN.
 ```
 
 #### Introducir el PIN
@@ -338,9 +338,9 @@ Para problemas de Nightscout o de sincronización, consulta primero [Solución d
 
 ### Emparejamiento
 
-**The QR code options cannot be chosen in the New client dialog**
+**Las opciones de código QR no se pueden elegir en el diálogo Nuevo cliente**
 
-The dialog says why:
+El diálogo explica por qué:
 
 - *No es un token de administrador*: da al máster un token de administrador de tu Nightscout, o añade el cliente con el **PIN**.
 - *No conectado*: espera hasta que el máster muestre *conectado* en **NSClientV3**.
@@ -353,19 +353,19 @@ Uno de tus propios tokens de Nightscout se llama `aaps-` más este nombre. Elige
 
 Elige otro nombre, o elimina primero ese cliente.
 
-**The client says "This code is from another AAPS version"**
+**El cliente dice «Este código es de otra versión de AAPS»**
 
 El máster y el cliente deben ejecutar la **misma** versión de **AAPS**. Actualiza el más antiguo.
 
-**The client says "This code has expired"**
+**El cliente dice «Este código ha caducado»**
 
 Un código que empareja funciona unos dos minutos. Vuelve a añadir el cliente en el máster para obtener un código nuevo.
 
-**The client says "This phone is paired already"**
+**El cliente dice «Este teléfono ya está emparejado»**
 
 Primero desvincúlalo (**Administrar → Emparejar con el máster → Desvincular**) y después vuelve a escanear. Un código **solo Nightscout** también funciona en un teléfono emparejado.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**El emparejamiento se cancela con «No se ha podido almacenar el secreto de emparejamiento»**
 
 No se ha cambiado nada. Vuelve a iniciar el emparejamiento. Si sigue fallando, reinicia **AAPSClient** e inténtalo una vez más.
 
@@ -387,7 +387,7 @@ Comprueba que:
 - los dos teléfonos están conectados en **NSClientV3** al mismo sitio de Nightscout,
 - los **websockets** están activados en los dos teléfonos.
 
-Los websockets son **obligatorios** para el control remoto desde **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Los websockets son **obligatorios** para el control remoto desde **AAPSClient**. Si la conexión websocket se corta una y otra vez, el control remoto no funciona. Consulta [Solución de problemas de NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 **El máster rechaza un comando**
 
@@ -399,15 +399,15 @@ Esto es lo esperado en el [modo reforzado](#client-master-control-hardened-mode)
 
 ### Tokens y ajustes de Nightscout
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**El cliente dice «El máster lo ha rechazado: este teléfono escribe en Nightscout con un token distinto al suyo»**
 
 El cliente usaba antes su propio token de Nightscout y ahora escribe con otro, por ejemplo después de escribir un token en sus ajustes de Nightscout. Elimina el cliente en el máster y vuelve a añadirlo (consulta [El token de Nightscout propio del cliente](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**La tarjeta del cliente muestra «Utiliza el token de Nightscout …» en rojo**
 
 El cliente todavía escribe con un token que tiene más permisos de los que necesita. El máster envía al cliente su propio token después del emparejamiento, pero solo si el máster tiene un token de administrador. Comprueba el token del máster, o vuelve a configurar el cliente con un código QR.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**El registro de NSClient en el cliente muestra «✕ SETTINGS … refused» y sus ajustes ya no siguen al máster**
 
 Otra persona escribió el documento de ajustes del máster, o el máster tiene una clave nueva (por ejemplo, después de borrar sus datos). Un cliente emparejado recibe la nueva clave por sí solo la próxima vez que se conecta a Nightscout. Un teléfono que solo lee Nightscout necesita otra vez el código QR del máster (**Leer solo Nightscout → mostrar el código**).
 

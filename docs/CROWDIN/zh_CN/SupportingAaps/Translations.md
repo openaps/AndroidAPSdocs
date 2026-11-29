@@ -1,6 +1,6 @@
 # AAPS应用及文档翻译指南
 
-* For the strings used in the app go to <https://crowdin.com/project/androidaps> and login using your GitHub account
+* 应用中使用的字符串，请访问 <https://crowdin.com/project/androidaps>，并使用您的 GitHub 账户登录
 * 文档翻译请访问<https://crowdin.com/project/androidapsdocs> 并使用您的GitHub 账户登录。
 
 * 请发送加入文档团队的申请。操作步骤：点击目标语言国旗图标 → 在下一页右上角点击"加入"按钮。请注明语言、提供您的个人简介及AAPS使用经验，并说明申请译者或校对员（需具备翻译技能+AAPS高级用户资质）。
@@ -15,8 +15,9 @@
     ## 应用翻译
     
     (translations-translate-strings-for-AAPS-app)=
-    ### 翻译AAPS应用字符串
-    * 若无特定字符串偏好，直接点击"全部翻译"按钮即可开始。系统将显示待翻译的字符串。
+    ### 翻译 AAPS 应用字符串
+    
+    * 如果您对要翻译的字符串没有偏好，直接点击“全部翻译”（Translate All）按钮即可开始。系统将显示待翻译的字符串。
     
        ![Click translate all](../images/translations-click-translate-all.png)
     
@@ -24,13 +25,14 @@
     
        ![Click strings.xml](../images/translations-click-strings.png)
     
-    * 在左侧翻译句子：添加新译文或编辑现有建议
+    * 在左侧翻译句子：添加新的译文，或使用并编辑建议
     
        ![Translation app](../images/translations-translate.png)
     
-    ### 校对AAPS应用字符串
     
-    * 校对人员需从语言首页选择"校对"模式开始工作。
+    ### 校对 AAPS 应用字符串
+    
+    * 校对员从语言首页开始时，选择“校对”（Proofread）。
     
        ![Proofreading mode app](../images/translations-proofreading-mode.png) 
     
@@ -61,8 +63,8 @@
     
         1. 这是您正在准备的翻译文本。您可以复制上面的文本或选择下面的建议之一。
     
-        1. These are the suggestions for a translation. Especially you can see how much Crowdin rates this as a fit, or whether it was already translated in the past and only came back because the text was moved, not changed.
-        1. 点击"保存"按钮提交翻译建议。 It will then be passed to a proofreader for final check.
+        1. 这些是翻译建议。特别是您可以看到 Crowdin 认为这条建议的匹配度有多高，或者它以前是否已经翻译过，只是因为文本被移动（而不是被修改）才重新出现。
+        1. 点击"保存"按钮提交翻译建议。之后它会交给校对员做最后检查。
     
     ![Translation docs](../images/translation_WikiTranslate.png)
     
@@ -70,7 +72,7 @@
     
         1. 翻译已校对
     
-        1. the sync run between Crowdin and Github finished (once an hour) which creates a PR for GitHub.
+        1. Crowdin 与 GitHub 之间的同步运行已完成（每小时一次），它会在 GitHub 上创建一个 PR。
     
         1. 该GitHub上的PR（拉取请求）已获批准。
     
@@ -81,11 +83,11 @@
     ```{admonition} 链接不再进行翻译
     :class: note
     
-    链接不再进行翻译。 In the past we had a topic here but this is gone as through migration to Markdown and the myst_parser we explicitly create labels in the english text and propagate these labels under the hood to the languages.
+    链接不再进行翻译。以前这里有一个主题，但现在已经没有了，因为在迁移到 Markdown 和 myst_parser 之后，我们会在英文文本中明确创建标签，并在后台把这些标签传递到各语言版本中。
     
     
 
-您正在翻译的是链接的显示文本。 Please be careful **not** to remove the link, which is represented by a pair of `<0></0>` tags (or other numbers, if there are more links in one paragraph).
+您正在翻译的是链接的显示文本。请注意**不要**删除链接，链接由一对 `<0></0>` 标签表示（如果一个段落中有多个链接，也可能是其他数字）。
 
 校对人员需对此进行专项检查！
 
@@ -99,4 +101,4 @@
     
     ![approve text](../images/translations-proofreading.png)
 
-* When a proofreader approves a translation it will be added to the next docs build which happens in no fixed schedule on demand but around once a week except during holidays. 要加快此过程，您可以通知文档团队有关新翻译的信息。
+* 当校对员批准翻译后，它会被加入下一次文档构建。文档构建没有固定时间表，按需进行，但大约每周一次（假期除外）。要加快此过程，您可以通知文档团队有关新翻译的信息。

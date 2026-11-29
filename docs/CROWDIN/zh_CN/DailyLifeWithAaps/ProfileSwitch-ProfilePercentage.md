@@ -1,115 +1,115 @@
 # 配置文件切换与配置文件百分比
 
-本节将解释什么是**配置文件切换（Profile Switch）**和**配置文件百分比（Profile Percentage）**。 You can learn how to create a **Profile** in [Your AAPS Profile](#your-aaps-profile-create-and-edit-profiles).
+本节将解释什么是**配置文件切换（Profile Switch）**和**配置文件百分比（Profile Percentage）**。您可以在[您的 AAPS 配置文件](#your-aaps-profile-create-and-edit-profiles)中了解如何创建**配置文件**。
 
-当您初次开始使用**AAPS**时，您需要创建一个**配置文件**，了解如何进行**配置文件切换**，并学习配置文件百分比在AAPS中的影响。 The features of a **Profile Switch** or **Profile Percentage** can be particularly beneficial for:
+当您初次开始使用 **AAPS** 时，您需要创建一个**配置文件**，了解如何进行**配置文件切换**，并了解**配置文件百分比**在 **AAPS** 中的作用。**配置文件切换**或**配置文件百分比**功能对以下情况特别有帮助：
 
-- **月经周期**：可以在**自动化（Automations）**中设置**配置文件**内的百分比调整，以便<0>AAPS</0>能够适应激素周期的不同阶段和预测的胰岛素抵抗。
+- 月经周期：可以在**自动化**中设置**配置文件**内的百分比调整，以便 **AAPS** 能够适应激素周期的不同阶段以及预计的胰岛素抵抗。
 
-- **锻炼**：可以在**自动化**中为运动设置<0>配置文件</0>内的百分比调整，以减少基础量摄入。
+- 运动：可以在**自动化**中为运动设置**配置文件**内的百分比调整，以减少基础率输注。
 
-- 夜班或轮班工作者：通过更改**配置文件**中的小时数，为轮班工作者设置时间偏移，以反映他们睡觉或起床时间的早晚变化。
+- 夜班或轮班工作者：可以在**配置文件**中为轮班工作者设置时间偏移，方法是把**配置文件**中的小时数改为用户推迟或提前睡觉或起床的时间。
 
-Why use a **Profile Percentage** rather than a temporary basal adjustment? To be more effective in its application a **Profile Percentage** applies a proportionate reduction or increase across: basal, ISF and I:C. 这确保了**AAPS**在计算用户的胰岛素摄入量时采用平衡的方法。如果算法继续为ISF和I:C提供相同的比例，仅通过基础量减少在用户的**AAPS****配置文件**中获益甚微。
+为什么使用**配置文件百分比**而不是临时调整基础率？为了更有效，**配置文件百分比**会按比例降低或增加以下各项：基础率、ISF 和 I:C。这确保了**AAPS**在计算用户的胰岛素摄入量时采用平衡的方法。如果算法继续为ISF和I:C提供相同的比例，仅通过基础量减少在用户的**AAPS****配置文件**中获益甚微。
 
 (ProfileSwitch-change-percentage)=
 
-## Change the Profile Percentage from the main screen
+## 在主界面上更改配置文件百分比
 
-You need at least one saved **Profile**. A **Profile Percentage** is always applied through a **Profile Switch**: you activate a **Profile** again, this time with a percentage.
+您至少需要一个已保存的**配置文件**。**配置文件百分比**始终通过**配置文件切换**来应用：您再次激活一个**配置文件**，这次带上百分比。
 
-```{admonition} Coming from AAPS 3? :class: note A long press on the profile name no longer opens the profile switch dialog. **Tap** the profile name, then tap the round **▶** button at the bottom right: it opens the same settings (percentage, duration, Activity temp target).
+```{admonition} 从 AAPS 3 升级而来？ :class: note 长按配置文件名称不再打开配置文件切换对话框。**点击**配置文件名称，然后点击右下角的圆形 **▶** 按钮：它会打开相同的设置（百分比、持续时间、活动临时目标）。
 
-    <br />1. On the main screen, **tap the profile name** (next to the star icon). The [Profile screen](#ProfileSwitch-manage-v4) opens on the card of the running **Profile**, marked **ACTIVE**.
+    <br />1. 在主界面上，**点击配置文件名称**（星形图标旁边）。[配置文件界面](#ProfileSwitch-manage-v4)会打开，并显示正在运行的**配置文件**的卡片，卡片上标有**激活**。
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![在主界面上点击配置文件名称以打开配置文件界面](../images/v4/Profiles/ProfileSwitch2.png)
     
-    2. To keep the same **Profile**, leave the **ACTIVE** card selected. To change **Profile** at the same time, swipe to another card.
-    3. Tap the round **▶** button (**Activate**) at the bottom right. The **Activate** screen opens.
-    4. Set the **Percentage** with **−** / **+** (steps of 5 %), or type it in (30 to 250 %). The field always starts at **100 %**: it does not show the percentage that is running now. For example, enter **80** for 20 % less insulin, or **120** for 20 % more.
-    5. Set the **Duration** in minutes:
-       * **0** keeps the new percentage until you make another **Profile Switch**;
-       * any other value ends the switch after that time, and **AAPS** goes back to the **Profile** that was running before.
+    2. 若要保留同一个**配置文件**，请保持选中**激活**卡片。若要同时更换**配置文件**，请滑动到另一张卡片。
+    3. 点击右下角的圆形 **▶** 按钮（**激活**）。**激活**界面随即打开。
+    4. 使用 **−** / **+** 设置**百分比**（步长为 5%），或直接输入（30% 至 250%）。该字段始终从 **100%** 开始：它不会显示当前正在运行的百分比。例如，输入 **80** 表示减少 20% 胰岛素，输入 **120** 表示增加 20%。
+    5. 设置**持续时间**（分钟）：
+       * **0** 表示保持新的百分比，直到您进行下一次**配置文件切换**；
+       * 任何其他值都会在该时间后结束切换，然后 **AAPS** 会回到之前正在运行的**配置文件**。
     
-       ![The Activate screen set to 80 % for 60 minutes](../images/v4/Profiles/profile_activate_percentage.png)
+       ![激活界面设置为 80%，持续 60 分钟](../images/v4/Profiles/profile_activate_percentage.png)
     
-    6. Tap **▶ Activate** at the bottom of the screen. Check the summary in the **Profile switch** dialog and tap **OK**.
+    6. 点击屏幕底部的 **▶ 激活**。在**配置文件切换**对话框中检查摘要，然后点击**确定**。
     
-       ![The confirmation dialog — profile, percentage and duration](../images/v4/Profiles/profile_activate_confirm.png)
+       ![确认对话框：配置文件、百分比和持续时间](../images/v4/Profiles/profile_activate_confirm.png)
     
-    Back on the main screen, the profile name shows the percentage and the remaining time, for example *Normal (80%) (59')*, and turns yellow while a switch with a duration is running. A star marks the switch on the glucose graph. See [the main screen](#aaps-screens-profile--target).
+    回到主界面后，配置文件名称会显示百分比和剩余时间，例如 *Normal (80%) (59')*；当带持续时间的切换正在运行时，名称会变为黄色。血糖图上会用一个星形标记该切换。请参阅[主界面](#aaps-screens-profile--target)。
     
-    ![The main screen while an 80 % profile switch is running](../images/v4/Profiles/profile_switch_running.png)
+    ![80% 配置文件切换运行时的主界面](../images/v4/Profiles/profile_switch_running.png)
     
-    To **go back to 100 %** before the end, repeat the steps and keep **Percentage** at 100 and **Duration** at 0.
+    若要在结束前**回到 100%**，请重复上述步骤，并将**百分比**保持为 100、**持续时间**保持为 0。
     
-    ```{admonition} One-tap percentages
+    ```{admonition} 一键设置百分比
     :class: tip
-    If you often use the same percentage (sport, illness), add a [Profile shortcut](#profile-shortcuts) to the Quick Launch bar, or create a [scene](Scenes.md). Both apply a profile with a preset percentage and duration in one tap.
+    如果您经常使用相同的百分比（运动、生病），可以在快速启动器工具栏中添加一个[配置文件快捷方式](#profile-shortcuts)，或者创建一个[情景](Scenes.md)。两者都可以一键应用带有预设百分比和持续时间的配置文件。
     
 
 (ProfileSwitch-manage-v4)=
 
-## Managing and activating profiles (Manage → Profile)
+## 管理和激活配置文件（管理 → 配置文件）
 
-In **AAPS** v4 profiles are managed and activated from the **Manage** screen (bottom navigation) → **Profile** (*“Manage and activate profiles”*).
+在 **AAPS** v4 中，配置文件在**管理**界面（底部导航栏）→ **配置文件**（*“管理和激活配置文件”*）中进行管理和激活。
 
-The Profile screen shows your profiles as a **swipeable card carousel**. The card of the running profile is marked **ACTIVE** and shows its total daily basal (e.g. *∑ 30.15 U*). Below the selected card you see that profile's details — the **Insulin** type, and the **IC**, **ISF**, **basal** and **target** schedules with graphs.
+配置文件界面将您的配置文件显示为**可滑动的卡片轮播**。正在运行的配置文件的卡片标有**激活**，并显示其每日基础率总量（例如 *∑ 30.15 U*）。在所选卡片下方，您可以看到该配置文件的详细信息：**胰岛素**类型，以及带图表的 **IC**、**ISF**、**基础率**和**目标**时间表。
 
-When a temporary switch is running, the **ACTIVE** card shows its percentage and time shift with the time left, for example *110% +2 h · 2 h 40 min*, above a progress bar. Both are refreshed every 30 seconds. The details below then have two columns: the values of the profile in blue, and the values in use with the percentage in red.
+当临时切换正在运行时，**激活**卡片会在进度条上方显示其百分比、时间偏移和剩余时间，例如 *110% +2 h · 2 h 40 min*。两者每 30 秒刷新一次。此时下方的详细信息分为两列：蓝色为配置文件的数值，红色为应用百分比后正在使用的数值。
 
-![The Profile screen — profile carousel, details and action bar](../images/v4/Profiles/profile_manage.png)
+![配置文件界面：配置文件轮播、详细信息和操作栏](../images/v4/Profiles/profile_manage.png)
 
-The buttons at the bottom act on the **selected** profile: **➕ Add**, **✏️ Edit**, **⧉ Clone** and **Delete**, and the round **▶ Activate** button on the right. For how to fill in the four schedules in the editor (IC / ISF / BAS / TARG), see [Create and edit Profiles](#your-aaps-profile-create-and-edit-profiles).
+底部的按钮作用于**所选**的配置文件：**➕ 添加**、**✏️ 编辑**、**⧉ 克隆**和**删除**，以及右侧的圆形**▶ 激活**按钮。关于如何在编辑器中填写四个时间表（IC / ISF / BAS / TARG），请参阅[创建和编辑配置文件](#your-aaps-profile-create-and-edit-profiles)。
 
-**⧉ Clone** uses the two-squares icon often used for *copy*, but there is nothing to paste: it makes the duplicate in one step. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). This is not the same as cloning a past **Profile Switch** from the Treatments history, which creates a new profile *with the percentage and time shift applied*. See [Keep a profile switch for later use](#ProfileSwitch-keep-for-later).
+**⧉ 克隆**使用常用于表示*复制*的双方框图标，但这里没有需要粘贴的内容：它一步就完成复制。确认*克隆配置文件 "Normal"？*后，一个名为 *Normal 副本* 的新配置文件会添加到轮播的末尾并被选中，可以直接进行**✏️ 编辑**（在那里您也可以重命名它）。这与从治疗历史中克隆过去的**配置文件切换**不同，后者会创建一个*已应用百分比和时间偏移*的新配置文件。请参阅[保存配置文件切换以供后续使用](#ProfileSwitch-keep-for-later)。
 
-(ProfileSwitch-read-only-mode)= **Only the ▶ Activate button?** Your settings are protected, so the screen opens read-only. Tap the **✏️ pencil** in the top bar and enter your settings password. See [Settings protection now also locks the management screens](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)= **只有 ▶ 激活按钮？**您的设置受到保护，因此界面以只读方式打开。点击顶部栏中的**✏️ 铅笔**，然后输入您的设置密码。请参阅[设置保护现在也会锁定管理界面](#v4changes-read-only-management)。
 
-### Reordering profiles
+### 重新排列配置文件
 
-If you have more than one profile you can choose their order in the carousel: tap the **Reorder** icon (⇅, two arrows pointing up and down) in the top bar. The page indicator is replaced by **◀ / ▶ move buttons** with a *position / total* readout — step the centred card earlier or later, then confirm with **✓** (or discard with **✕**). The new order is saved once, when you confirm.
+如果您有多个配置文件，可以选择它们在轮播中的顺序：点击顶部栏中的**重新排序**图标（⇅，一个向上、一个向下的两个箭头）。页面指示器会被替换为带有*位置 / 总数*显示的**◀ / ▶ 移动按钮**：将居中的卡片向前或向后移动，然后点击 **✓** 确认（或点击 **✕** 放弃）。新的顺序只在您确认时保存一次。
 
-![Reorder mode — move buttons and position readout](../images/v4/Profiles/profile_reorder.png)
+![重新排序模式：移动按钮和位置显示](../images/v4/Profiles/profile_reorder.png)
 
-### Activating a profile
+### 激活配置文件
 
-Select a profile and tap **▶ Activate**. The **Activate** screen lets you tailor how the **Profile Switch** is applied:
+选择一个配置文件，然后点击**▶ 激活**。在**激活**界面中，您可以调整**配置文件切换**的应用方式：
 
-![The Activate screen — percentage, duration, time shift, time](../images/v4/Profiles/profile_activate.png)
+![激活界面：百分比、持续时间、时间偏移、时间](../images/v4/Profiles/profile_activate.png)
 
-- **Percentage** (30–250 %, starts at 100 % every time) — scale the whole profile. 100 % uses it as-is; for example 70 % reduces basal and the calculated insulin dose (both meal boluses and corrections) by 30 %. It does not change your glucose targets or carb absorption. See [Profile Percentage](#ProfileSwitch-profile-percentage) for the full effect.
-- **Duration** (0–10080 minutes, that is up to 7 days) — how long the switch lasts. **0 = indefinite** (until you switch again); a non-zero value reverts to the previous profile when it ends.
-- **Temporary target / Activity** — appears only when you set a **Duration** and a **Percentage** below 100 %. Switch it on to also start an [Activity temp target](#TempTargets-activity-temp-target) for the same duration, as you would before exercise.
-- **Time shift** — shows *0h*; tap **Change** to move the schedule forward or back by up to 23 hours (useful for shift work or travel). See [Time shift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile).
-- **Reuse** — appears when the running switch has a percentage other than 100 % or a time shift, for example **Reuse 80% 0h**. Tap it to fill in the same percentage and time shift, for instance to prolong a switch that is about to end.
+- **百分比**（30–250%，每次都从 100% 开始）：按比例调整整个配置文件。 100% 表示按原样使用；例如，70% 会将基础率和计算出的胰岛素剂量（餐时大剂量和矫正大剂量）都减少 30%。它不会改变您的血糖目标或碳水吸收。完整效果请参阅[配置文件百分比](#ProfileSwitch-profile-percentage)。
+- **持续时间**（0–10080 分钟，即最多 7 天）：切换持续多长时间。 **0 = 无限期**（直到您再次切换）；非零值会在结束时恢复到之前的配置文件。
+- **临时目标 / 活动**：只有在您设置了**持续时间**并且**百分比**低于 100% 时才会出现。打开它，可以同时启动一个相同持续时间的[活动临时目标](#TempTargets-activity-temp-target)，就像您在运动前所做的那样。
+- **时间偏移**：显示 *0h*；点击**更改**可以将时间表向前或向后移动最多 23 小时（适用于轮班工作或旅行）。请参阅[时间偏移](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile)。
+- **重新使用**：当正在运行的切换的百分比不是 100% 或带有时间偏移时出现，例如**重新使用80% 0小时**。点击它可以填入相同的百分比和时间偏移，例如用于延长一个即将结束的切换。
     
-    ![The Reuse button while an 80 % switch is running](../images/v4/Profiles/profile_activate_reuse.png)
+    ![运行 80% 切换时的“重新使用”按钮](../images/v4/Profiles/profile_activate_reuse.png)
 
-- **Time** — *Now* by default. You can pick another time, up to 24 hours before or after now. A switch set in the future starts at that time; an Activity temp target set with it then also starts at that time.
+- **时间**：默认为*现在*。您可以选择另一个时间，最多为当前时间之前或之后 24 小时。设置在未来的切换会在该时间开始；与它一起设置的活动临时目标也会在该时间开始。
     
-    ![Choosing the time of a profile switch](../images/v4/Profiles/profile_activate_time_picker.png)
+    ![选择配置文件切换的时间](../images/v4/Profiles/profile_activate_time_picker.png)
 
-- **Notes** — only shown if [Show notes in dialogs](#Preferences-show-notes-field-in-treatments-dialogs) is on.
+- **备注**：仅在[在对话框中显示备注](#Preferences-show-notes-field-in-treatments-dialogs)开启时显示。
 
-If the basal rates at the chosen percentage are not compatible with your pump, a warning appears at the top and **▶ Activate** stays disabled: choose another percentage.
+如果所选百分比下的基础率与您的泵不兼容，顶部会出现警告，并且**▶ 激活**保持禁用：请选择其他百分比。
 
-Tap **▶ Activate**, then **OK** in the confirmation dialog. The running profile then carries the **ACTIVE** badge on its card.
+点击**▶ 激活**，然后在确认对话框中点击**确定**。之后，正在运行的配置文件的卡片上会带有**激活**标记。
 
-```{admonition} Your pump may round the basal rates :class: note Each pump can only give basal rates in its own steps (for example 0.05 U/h), so it rounds the rates of your **Profile**. **AAPS** then uses the basal the pump really gives, so IOB and TDD stay correct. If the pump gives a little more or less insulin per day than your **Profile**, the notice *"Basal profile in pump updated"* tells you how much, for example *"it gives 10.00 U per day instead of 10.12 U"*.
+```{admonition} 您的泵可能会对基础率取整 :class: note 每个泵只能按其自身的步长输注基础率（例如 0.05 U/h），因此它会对您**配置文件**中的基础率取整。然后 **AAPS** 会使用泵实际输注的基础率，因此 IOB 和 TDD 保持正确。如果泵每天输注的胰岛素比您的**配置文件**稍多或稍少，通知*“泵中的基础率配置文件已更新”*会告诉您相差多少，例如*“它每天输注 10.00 U，而非 10.12 U”*。
 
-If the pump reports a basal that is far from your **Profile**, **AAPS** keeps the **Profile** basal and asks you to check the basal rates in the pump.
+如果泵报告的基础率与您的**配置文件**相差很大，**AAPS** 会保留**配置文件**中的基础率，并请您检查泵中的基础率。
 
-    <br />```{admonition} Percentage and time shift make one profile go a long way
+    <br />```{admonition} 百分比和时间偏移让一个配置文件用途更广
     :class: note
-    Rather than building many similar profiles, keep one base profile and apply it at a different **percentage** or **time shift** for recurring situations (illness, exercise, travel). This is exactly what [scenes](Scenes.md) automate.
+    与其创建许多相似的配置文件，不如保留一个基础配置文件，在反复出现的情况（生病、运动、旅行）下以不同的**百分比**或**时间偏移**来应用它。这正是[情景](Scenes.md)自动完成的事情。
     
 
-A profile switch is not limited to this screen. The same switch can also be triggered from a **Wear OS watch**, a paired **client** (see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md)), a **[scene](Scenes.md)**, or an **Automation** rule.
+配置文件切换不限于此界面。同样的切换也可以通过 **Wear OS 手表**、已配对的**客户端**（请参阅[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)）、**[情景](Scenes.md)**或**自动化**规则来触发。
 
 (ProfileSwitch-profile-percentage)=
 
-## Profile Percentage
+## 配置文件百分比
 
 用户了解**配置文件百分比**的基本功能至关重要。通过对**配置文件切换**应用百分比增加或减少，这将以相同的百分比提高或降低用户在**配置文件**中设置的参数。
 
@@ -121,33 +121,33 @@ A profile switch is not limited to this screen. The same switch can also be trig
 
 请注意，降低**ISF**或**I:C**意味着比例增强，从而施用更多胰岛素。这一事实很容易被**AAPS**的新用户忽视。
 
-选择后，**AAPS**会重新调整默认基础率，并且**AAPS**（无论开启还是关闭）将继续在所选百分比**配置文件**的基础上运行。
+选择后，**AAPS** 会重新调整默认基础率，并且 **AAPS**（开环或闭环）将继续在所选百分比的**配置文件**基础上工作。
 
 **配置文件百分比**的影响总结如下表：
 
 | 配置文件切换  
 百分比 |   影响   |     I:C  
-g/U      | Example  
+g/U      | 示例  
 15 g |          ISF  
 mmol/L/U  
-mg/dL/U          | U to lower  
+mg/dL/U          | 降低以下值所需 U  
 2mmol/L  
 40mg/dL |
-|:------------:|:------:|:------------------:|:--------------:|:------------------------------------------:|:------------------------------:|
+|:------------:|:------:|:------------------:|:---------:|:------------------------------------------:|:-----------------------------:|
 |     90%      |   较弱   | 5/0.9  
-= **5.55** |     2.7 U      | 2.2/0.9  
+= **5.55** |   2.7 U   | 2.2/0.9  
 =**2.4**  
   
 40/0.9  
-=**44.4** |             0.8 U              |
-|   **100%**   | **标准** |       **5**        |    **3 U**     |                **2.2  
-40**                |           **0.9** U            |
+=**44.4** |             0.8 U             |
+|   **100%**   | **标准** |       **5**        |  **3 U**  |                **2.2  
+40**                |           **0.9** U           |
 |     130%     |   较强   | 5/1.3  
-=**3.85**  |     3.9 U      | 2.2/1.3  
+=**3.85**  |   3.9 U   | 2.2/1.3  
 =**1.7**  
   
 40/1.3  
-=**30.8** |             1.2 U              |
+=**30.8** |             1.2 U             |
 
 (ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile)=
 
@@ -155,7 +155,7 @@ mg/dL/U          | U to lower
 
 用户**配置文件**功能中的“时间偏移”可以将用户的**配置文件**设置围绕日常时钟（“昼夜节律”）移动到所需的小时数。这可以有助于以下情况：
 
-- **night shift or pattern workers**: work night shifts by altering the number of hours to how much later/earlier in the **Profile** the user will go to bed or wake up; 
+- **夜班或轮班工作者**：通过更改**配置文件**中的小时数，反映用户睡觉或起床时间推迟或提前了多少，以适应夜班工作； 
 - **旅行中更改时区的用户**；或
 - **1型糖宝**：在其**配置文件**中考虑到其固定的睡觉时间和胰岛素抵抗。如果出于某种原因，孩子预计睡觉时间较晚，看护者可以对孩子的**配置文件**应用“时间偏移”，以便**AAPS**在用户设定的时间段内对胰岛素抵抗做出反应。
 
@@ -171,7 +171,7 @@ mg/dL/U          | U to lower
 
 ![配置文件切换时间偏移方向](../images/v4/Profiles/ProfileSwitch_PlusMinus2.png)
 
-This mechanism of taking snapshots of the **Profile** allows a much more precise calculation of the past and the possibility to track **Profile** changes.
+这种为**配置文件**保存快照的机制可以更精确地计算过去的数据，并且可以追踪**配置文件**的变化。
 
 (ProfileSwitch-keep-for-later)=
 
@@ -179,4 +179,4 @@ This mechanism of taking snapshots of the **Profile** allows a much more precise
 
 执行带有百分比和/或时间偏移的配置文件切换后，您可以将此临时配置文件复制到一个新配置文件中。
 
-To do this, open the menu (☰) → **Treatments** and go to the **Profile switch** tab, see [Clone a Profile switch to a new Profile](#your-aaps-profile-clone-profile-switch).
+为此，请打开菜单（☰）→ **治疗**，然后转到**配置文件切换**标签页，请参阅[将配置文件切换克隆为新的配置文件](#your-aaps-profile-clone-profile-switch)。

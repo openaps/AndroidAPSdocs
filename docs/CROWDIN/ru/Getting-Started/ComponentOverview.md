@@ -24,27 +24,27 @@
 
 - BR (уровни базала): обеспечивают фоновый (базальный) инсулин;
 - ISF (рус: ФЧИ, фактор чувствительности к инсулину): насколько ваш уровень ГК понижается от 1 единицы инсулина;
-- CR (carb ratio): how many grams of carbohydrate are covered by one unit of insulin.
+- CR (рус: УК, углеводный коэффициент): кол-во грамм углеводов, покрываемых 1 единицей инсулина.
 
 Большинство пользователей систем ИПЖ используют циклические суточные величины скорости базала (BR), гормональную чувствительность к инсулину ISF и углеводный коэффициент CR.
 
 Кроме **профиля** нужно также настроить **инсулин** в **Управление → Настройки инсулина**, включая его DIA (время действия инсулина) — см. [Настройки инсулина](#Config-Builder-insulin-dia).
 
-More information about your **Profile** [on the dedicated page](../SettingUpAaps/YourAapsProfile.md).
+Узнать больше о **профиле** можно на [отведенной ему странице](../SettingUpAaps/YourAapsProfile.md).
 
 ### Телефон
 
-See the dedicated page [Phones](../Getting-Started/Phones.md).
+См. на отдельной странице - [Телефоны](../Getting-Started/Phones.md).
 
 ### Инсулиновая помпа
 
-See the dedicated page [Compatible Pumps](../Getting-Started/CompatiblePumps.md).
+См. на отдельной странице - [Совместимые помпы](../Getting-Started/CompatiblePumps.md).
 
-**Advantages and disadvantages of some pump models**
+**Преимущества и недостатки различных помп**
 
-The Combo, the Insight and the older Medtronic are solid pumps, and loopable. The Combo has the advantage of many more infusion set types to choose from as it has a standard Luer-Lock. И батарея у нее стандартная: ее можно купить на любой заправке или в круглосуточном магазине, а если она очень нужна, можно «одолжить» ее из пульта в гостиничном номере ;-).
+Combo, Insight и старые Medtronic – это надежные помпы, которые можно использовать в системах замкнутого цикла. У Combo преимущество более широкого выбора инфузионных систем, так как в ней применен стандартный люэровский наконечник (Luer-lock). И батарея у нее стандартная: ее можно купить на любой заправке или в круглосуточном магазине, а если она очень нужна, можно «одолжить» ее из пульта в гостиничном номере ;-).
 
-The advantages of the DanaR/RS and Dana-i vs. the Combo as the pump of choice however are:
+Однако преимущества помп Dana R/ RS и Dana-i по сравнению с Combo следующие:
 
 - Первоначальное сопряжение проходит проще с Dana-i/RS. Но обычно это делается только один раз, так что это свойство важно, если хотите проверить новую функцию на других помпах.
 - На данный момент Combo работает с экранным анализом (для обратного инжиниринга). В целом, это неплохо, но этот процесс идет медленно. Для цикла ИПЖ это не имеет значения, так как он работает в фоновом режиме. Still there is much more time you need to be connected so more time when the BT connection might break, which isn't so easy if you walk away from your phone whilst bolusing & cooking.
@@ -58,7 +58,7 @@ The advantages of the DanaR/RS and Dana-i vs. the Combo as the pump of choice ho
 
 ### **AAPS**-.apk file
 
-The main component of the system. In order to install the app, you have to build the apk-file yourself first. Instructions are [here](../SettingUpAaps/BuildingAaps.md).
+Это основной модуль системы. Для установки приложения, вам необходимо собрать APK файл самостоятельно. Инструкции можно найти [здесь](../SettingUpAaps/BuildingAaps.md).
 
 ### Reporting server
 
@@ -82,7 +82,7 @@ The main component of the system. In order to install the app, you have to build
 
 ## Что делать во время ожидания модулей
 
-Иногда получение всех модулей для замыкания цикла занимает какое-то время. But no worries, there are a lot of things you can do while waiting. It is **necessary** to check and (where appropriate) adapt basal rates (BR), insulin-carb ratio (IC), insulin-sensitivity-factors (ISF) etc. Кроме того, открытый цикл может быть хорошим способом проверить систему и познакомиться с **AAPS**. В этом режиме **AAPS** дает рекомендации по терапии, которые вы выполняете вручную.
+Иногда получение всех модулей для замыкания цикла занимает какое-то время. Но не беспокойтесь, можно многое сделать во время ожидания. It is **necessary** to check and (where appropriate) adapt basal rates (BR), insulin-carb ratio (IC), insulin-sensitivity-factors (ISF) etc. Кроме того, открытый цикл может быть хорошим способом проверить систему и познакомиться с **AAPS**. В этом режиме **AAPS** дает рекомендации по терапии, которые вы выполняете вручную.
 
 Можно продолжать читать документацию, общаться с другими пользователями ИПЖ онлайн или вживую, [читать](../UsefulLinks/BackgroundReading.md) документацию или то, что пишут другие пользователи (но будьте осторожны: не все верно или подходит для повторения).
 

@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Could not load AAPS version data. Please try again later.';
+    status.textContent = 'Nu s-au putut încărca datele despre versiunile AAPS. Please try again later.';
   }
 });
 </script>

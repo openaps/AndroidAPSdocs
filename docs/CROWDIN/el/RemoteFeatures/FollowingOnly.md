@@ -114,7 +114,7 @@
 
 ![image](../images/remote_control_and_following/xdrip4ios.jpg)
 
-xDripSwift was created from porting the original xDrip app to iOS and evolved into "xDrip for iOS", written as **xDrip4iOS**.
+Το xDripSwift δημιουργήθηκε με μεταφορά της αρχικής εφαρμογής xDrip στο iOS και εξελίχθηκε στο «xDrip for iOS», που γράφεται **xDrip4iOS**.
 
 ```{admonition} Further detail about how to attempt to obtain the original **xDrip4iOS** app
 :class: dropdown
@@ -150,7 +150,7 @@ xDripSwift was created from porting the original xDrip app to iOS and evolved in
 * Apple iPad (χρειάζεται έκδοση λογισμικού 13.0 ή νεότερη)
 * Google Android (αποθηκεύστε την εφαρμογή web στην αρχική σας οθόνη)
 
-Χρήστες του Sugarmate αναφέρουν ότι μπορεί να χρησιμοποιηθεί με το Apple CarPlay στις ΗΠΑ για να δείχνει τις τιμές γλυκόζης όταν οδηγείτε. Δεν είναι ακόμη γνωστό αν αυτό είναι δυνατό σε χώρες εκτός των ΗΠΑ. If you know more about this, please add details in here to the documentation by completing a [pull request](../SupportingAaps/HowToEditTheDocs.md), which is quick and easy to do.
+Χρήστες του Sugarmate αναφέρουν ότι μπορεί να χρησιμοποιηθεί με το Apple CarPlay στις ΗΠΑ για να δείχνει τις τιμές γλυκόζης όταν οδηγείτε. Δεν είναι ακόμη γνωστό αν αυτό είναι δυνατό σε χώρες εκτός των ΗΠΑ. Αν γνωρίζετε περισσότερα για αυτό, προσθέστε λεπτομέρειες εδώ στην τεκμηρίωση με ένα [pull request](../SupportingAaps/HowToEditTheDocs.md). Είναι γρήγορο και εύκολο.
 
 
 ### [Spike](https://spike-app.com/) (iOS)

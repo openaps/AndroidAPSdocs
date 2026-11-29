@@ -37,7 +37,7 @@ These instructions are for configuring the Medtrum insulin pump.
 
 **0U/h profile basal rates are NOT supported in AAPS** While the Medtrum pump does support a zero basal rate, AAPS uses multiples of the profile basal rate to determine automated treatment and therefore cannot function with a zero basal rate. The minimum profile basal rate is 0.05 U/h.
 
-A temporary zero basal rate can be achieved through the "Disconnect pump" function or through a combination of Disable Loop/Temp Basal Rate or Suspend Loop/Temp Basal Rate.
+Tilapäisen nollabasaalin voi asettaa ”Irrota pumppu” -toiminnolla tai yhdistelmällä ”Poista loop käytöstä” / tilapäinen basaali tai ”Keskeytä loop” / tilapäinen basaali.
 
 ## Setup
 
@@ -49,63 +49,63 @@ When you activate a patch with **AAPS**, you **MUST** turn off every other devic
 
 #### Option 1: New installations
 
-If you are installing **AAPS** for the first time, the **Setup Wizard** guides you through the setup. Select **Medtrum** when you reach the **Pump** step.
+Jos asennat **AAPS**:n ensimmäistä kertaa, **Ohjattu käyttöönotto** opastaa sinut asetusten läpi. Valitse **Medtrum**, kun pääset **Pumppu**-vaiheeseen.
 
-If in doubt, you can also select **Virtual Pump** and select **Medtrum** later, after setting up **AAPS** (see option 2).
+Jos olet epävarma, voit myös valita **Virtuaalipumppu** -vaihtoehdon ja valita **Medtrum**-pumpun myöhemmin, kun **AAPS** on määritetty (katso vaihtoehto 2).
 
-![Setup Wizard pump step](../images/setup-wizard/Wizard-Pump.png)
+![Ohjatun käyttöönoton pumppuvaihe](../images/setup-wizard/Wizard-Pump.png)
 
-#### Option 2: The Configuration screen
+#### Vaihtoehto 2: Kokoonpano-näkymä
 
-On an existing installation you can select the **Medtrum** pump in [Configuration > Pump](#Config-Builder-pump):
+Olemassa olevassa asennuksessa voit valita **Medtrum**-pumpun kohdassa [Kokoonpano > Pumppu](#Config-Builder-pump):
 
-Open the top-left **menu** (☰), tap **Configuration** > **Pump**, and select the **Medtrum** card. Only one pump can be active at a time.
+Avaa vasemman yläkulman **valikko** (☰), napauta **Kokoonpano** > **Pumppu** ja valitse **Medtrum**-kortti. Only one pump can be active at a time.
 
-![Configuration > Pump with the Medtrum plugin](../images/v4/Configuration/configuration_pump_list_4.png)
+![Kokoonpano > Pumppu ja Medtrum-lisäosa](../images/v4/Configuration/configuration_pump_list_4.png)
 
-Once it is selected, the **Medtrum** card shows two buttons, **Settings** and **Open plugin**:
+Kun se on valittu, **Medtrum**-kortissa näkyy kaksi painiketta, **Asetukset** ja **Avaa lisäosa**:
 
-![The Medtrum plugin selected in Configuration > Pump](../images/v4/Pumps/medtrum_enabled.png)
+![Medtrum-lisäosa valittuna kohdassa Kokoonpano > Pumppu](../images/v4/Pumps/medtrum_enabled.png)
 
-**Open plugin** (or **Manage → Pump**) opens the Medtrum pump screen. You use it to change patches and to see the pump status. Before a patch is activated it looks like this:
+**Avaa lisäosa** (tai **Hallinta → Pumppu**) avaa Medtrumin pumppunäkymän. You use it to change patches and to see the pump status. Before a patch is activated it looks like this:
 
 ![Medtrum pump screen before pairing](../images/v4/Pumps/medtrum_pump_screen.png)
 
 (medtrum-step-2)=
 ### Step 2: Change Medtrum settings
 
-Tap **Settings** on the **Medtrum** card in **Configuration** > **Pump**. You can also tap the gear icon in the top-right corner of the Medtrum pump screen. This opens the **Medtrum pump settings**:
+Napauta **Asetukset** **Medtrum**-kortissa kohdassa **Kokoonpano** > **Pumppu**. You can also tap the gear icon in the top-right corner of the Medtrum pump screen. Tämä avaa **Medtrum-pumpun asetukset**:
 
 ![Medtrum driver settings](../images/v4/Pumps/medtrum_settings.png)
 
 ```{note}
-There is no **Serial Number** setting any more. **AAPS** finds your pump base with a Bluetooth scan the first time you activate a patch (see [Step 3](#medtrum-activate-patch)), and remembers its serial number. To use a different pump base, see [Unpair](#medtrum-unpair).
+**Sarjanumero**-asetusta ei enää ole. **AAPS** finds your pump base with a Bluetooth scan the first time you activate a patch (see [Step 3](#medtrum-activate-patch)), and remembers its serial number. To use a different pump base, see [Unpair](#medtrum-unpair).
 ```
 
-#### Alarm Settings
+#### Hälytysasetukset
 
 ***Default: Beep.***
 
 This setting changes the way that the pump alerts you when there is a warning or error.
 
-- **Beep**: the patch beeps on alarms and warnings.
-- **Silent**: the patch does not alert you on alarms and warnings.
+- **Äänimerkki**: patch piippaa hälytyksistä ja varoituksista.
+- **Äänetön**: patch ei ilmoita hälytyksistä eikä varoituksista.
 
 Note: In silent mode **AAPS** still sounds the alarm, depending on your phone's volume settings. If you do not respond to the alarm, the patch eventually beeps.
 
-#### Notification on pump warning
+#### Ilmoitus pumpun varoituksesta
 
 ***Default: Enabled.***
 
 This setting changes the way **AAPS** shows notifications for non-critical pump warnings. When enabled, a notification is shown on the phone when a pump warning occurs, including:
-- Low battery
+- Paristo vähissä
 - Low reservoir (20 units)
 - Patch expires soon
 
-We recommend leaving this enabled when the pump alarms are set to **Silent**. In either case these warnings are also shown on the Medtrum pump screen under [Active alarms](#medtrum-active-alarms).
+Suosittelemme pitämään tämän käytössä, kun pumpun hälytykset on asetettu tilaan **Äänetön**. In either case these warnings are also shown on the Medtrum pump screen under [Active alarms](#medtrum-active-alarms).
 
 (medtrum-patch-expiration)=
-#### Patch Expiration
+#### Patchin vanheneminen
 
 ***Default: Enabled.***
 
@@ -113,45 +113,45 @@ This setting changes the behavior of the patch. When enabled, the patch expires 
 
 If this setting is disabled, the patch does not warn you before it stops. With recent pump base firmware, a patch runs for 5 days at most.
 
-#### Pump expiry warning [hours]
+#### Pumpun vanhenemisvaroitus [tuntia]
 
 ***Default: 72 hours.***
 
 This setting changes the time of the expiration warning. When [Patch Expiration](#medtrum-patch-expiration) is enabled, **AAPS** shows a notification this many hours after activation.
 
-#### Hourly Maximum Insulin [Units]
+#### Tunnin enimmäisinsuliini [yksikköä]
 
 ***Default: 25U.***
 
-This setting changes the maximum amount of insulin that can be delivered in one hour. If this limit is exceeded, the patch suspends and gives an alarm. You can reset the alarm with the **Reset alarms** button on the pump screen, see [Reset alarms](#nano-reset-alarms).
+This setting changes the maximum amount of insulin that can be delivered in one hour. If this limit is exceeded, the patch suspends and gives an alarm. Voit kuitata hälytyksen pumppunäkymän **Nollaa hälytykset** -painikkeella, katso [Reset alarms](#nano-reset-alarms).
 
 Set this to a sensible value for your insulin requirements.
 
-#### Daily Maximum Insulin [Units]
+#### Päivän enimmäisinsuliini [yksikköä]
 
 ***Default: 80U.***
 
-This setting changes the maximum amount of insulin that can be delivered in one day. If this limit is exceeded, the patch suspends and gives an alarm. You can reset the alarm with the **Reset alarms** button on the pump screen, see [Reset alarms](#nano-reset-alarms).
+This setting changes the maximum amount of insulin that can be delivered in one day. If this limit is exceeded, the patch suspends and gives an alarm. Voit kuitata hälytyksen pumppunäkymän **Nollaa hälytykset** -painikkeella, katso [Reset alarms](#nano-reset-alarms).
 
 Set this to a sensible value for your insulin requirements.
 
-#### Scan on connection error
+#### Etsi pumppua yhteysvirheen jälkeen
 
 ***Default: Off.***
 
-Located under **Advanced Settings**.
+Löytyy kohdasta **Lisäasetukset**.
 
 Only enable this if you have connection problems. When enabled, the driver scans for the pump again before trying to reconnect to it. Make sure the Location permission for **AAPS** is set to "Allow all the time".
 
 ### Step 2b: AAPS alert settings
 
-These settings are not part of the Medtrum driver. Open them from the **Settings** (gear) icon in the top-right corner of the main screen. See [Settings](../SettingUpAaps/Preferences.md) for more.
+These settings are not part of the Medtrum driver. Avaa ne päänäkymän oikean yläkulman **Asetukset**-kuvakkeesta (ratas). See [Settings](../SettingUpAaps/Preferences.md) for more.
 
 #### BT Watchdog
 
-Open **Settings** > **Pump**:
+Avaa **Asetukset** > **Pumppu**:
 
-![Settings > Pump](../images/preferences/settings_pump.png)
+![Asetukset > Pumppu](../images/preferences/settings_pump.png)
 
 **BT Watchdog** switches off the phone's Bluetooth for one second if **AAPS** cannot connect to the pump. This may help on some phones where Bluetooth freezes.
 
@@ -159,11 +159,11 @@ Enable this setting if you often have connection problems with your pump.
 
 #### Local alerts
 
-Open **Settings** > **Local alerts**:
+Avaa **Asetukset** > **Paikalliset hälytykset**:
 
-![Settings > Local alerts](../images/preferences/settings_local_alerts.png)
+![Asetukset > Paikalliset hälytykset](../images/preferences/settings_local_alerts.png)
 
-##### Alert if pump is unreachable
+##### Hälytä, jos pumppuun ei saada yhteyttä
 
 ***Default: Enabled.***
 
@@ -171,7 +171,7 @@ This setting is forced on when the Medtrum driver is enabled. It alerts you when
 
 For safety reasons this setting cannot be disabled.
 
-##### Pump unreachable threshold
+##### Pumpun yhteyskatkon raja
 
 ***Default: 30 min.***
 
@@ -185,15 +185,15 @@ You can change this setting when using the Medtrum pump, but we recommend keepin
 **Before you continue:**
 - Have your Medtrum pump base and a new reservoir patch ready.
 - Turn off other devices that can talk to the Medtrum pump (PDM and Medtrum app).
-- Ideally, make sure **AAPS** is set up and a [profile is activated](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). If no profile is active, the activation starts with a **Profile required** step where you choose the profile to activate.
+- Ideally, make sure **AAPS** is set up and a [profile is activated](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Jos mikään profiili ei ole aktiivinen, aktivointi alkaa vaiheella **Profiili vaaditaan**, jossa valitset aktivoitavan profiilin.
 
 #### Start the activation
 
-Open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**. If you have set up [settings protection](#Preferences-protection), you must enter your password or PIN first.
+Avaa [Medtrumin pumppunäkymä](#nano-overview) (**Hallinta → Pumppu**) ja napauta **Vaihda patch**. If you have set up [settings protection](#Preferences-protection), you must enter your password or PIN first.
 
 If a patch is already active, you are asked to deactivate it first, see [Deactivate patch](#nano-deactivate-patch).
 
-The activation is a step-by-step wizard. Follow the prompts to fill and activate a new patch. Tap **Cancel** at any step to stop.
+The activation is a step-by-step wizard. Follow the prompts to fill and activate a new patch. Voit keskeyttää missä tahansa vaiheessa napauttamalla **Peruuta**.
 
 ```{important}
 Only put the patch on your body and insert the cannula when the wizard tells you to (after priming is complete).
@@ -201,12 +201,12 @@ Only put the patch on your body and insert the cannula when the wizard tells you
 
 The first steps you see depend on your setup:
 
-1. **Profile required**: only if no profile is active. Select the profile to apply, then continue.
-2. **Find Pump**: only the first time, or after you used [Unpair](#medtrum-unpair). Connect the pump base to a fresh patch to power it on. **AAPS** scans for nearby Medtrum pump bases (their names start with `MT`). Tap yours in the list. **AAPS** saves its serial number, then goes straight to filling the patch.
+1. **Profiili vaaditaan**: vain jos mikään profiili ei ole aktiivinen. Select the profile to apply, then continue.
+2. **Etsi pumppu**: vain ensimmäisellä kerralla tai sen jälkeen, kun olet käyttänyt toimintoa [Unpair](#medtrum-unpair). Connect the pump base to a fresh patch to power it on. **AAPS** scans for nearby Medtrum pump bases (their names start with `MT`). Tap yours in the list. **AAPS** saves its serial number, then goes straight to filling the patch.
 
-   ![Find Pump step scanning for a Medtrum pump base](../images/medtrum/activation/FindPump.png)
+   ![Etsi pumppu -vaihe etsii Medtrum-pumppuyksikköä](../images/medtrum/activation/FindPump.png)
 
-3. **Activate Patch**: only when **AAPS** already knows your pump base. The screen says "No active patch. Press **Next** to begin the activation process." Make sure the pump base is **not** connected to the patch yet, then tap **Next**.
+3. **Aktivoi patch**: vain kun **AAPS** tuntee jo pumppuyksikkösi. Näytössä lukee ”Ei aktiivista patchia. Aloita aktivointi painamalla **Seuraava**.” Varmista, että pumppuyksikköä **ei** ole vielä kytketty patchiin, ja napauta sitten **Seuraava**.
 
 ![Start Activation](../images/medtrum/activation/StartActivation.png)
 
@@ -216,7 +216,7 @@ The first steps you see depend on your setup:
 
 Connect the pump base to the patch, remove the residual air and fill the patch with insulin. A minimum of 70 units is needed for activation. The screen shows the reservoir level. Do not attach the patch to your body yet.
 
-When the patch is detected and filled, the **Next** button appears. Tap it.
+Kun patch on tunnistettu ja täytetty, **Seuraava**-painike tulee näkyviin. Tap it.
 
 #### Select insulin
 
@@ -226,7 +226,7 @@ This step only appears if you have more than one insulin set up in **AAPS**. Sel
 
 ![Half press](../images/medtrum/activation/HalfPress.png)
 
-Do **not** remove the safety lock. Half-press the needle button on the patch, then tap **Next** to start priming.
+Do **not** remove the safety lock. Paina patchin neulapainike puoliväliin ja aloita esitäyttö napauttamalla **Seuraava**.
 
 ![Prime progress](../images/medtrum/activation/PrimeProgress.png)
 
@@ -234,11 +234,11 @@ Wait for priming to complete.
 
 ![Prime complete](../images/medtrum/activation/PrimeComplete.png)
 
-When priming is complete, tap **Next** to continue.
+Kun esitäyttö on valmis, jatka napauttamalla **Seuraava**.
 
-#### Site Rotation
+#### Pistokohtien kierto
 
-This step only appears if you manage pump sites with [Site Rotation](#Aapsscreens-site-rotation) (setting **Manage pump site rotation**). Choose where you place the patch on your body, or skip this step.
+Tämä vaihe näkyy vain, jos hallitset pumpun pistokohtia [Pistokohtien kierto](#Aapsscreens-site-rotation) -toiminnolla (asetus **Hallitse pumpun pistokohtien kiertoa**). Choose where you place the patch on your body, or skip this step.
 
 #### Attach patch
 
@@ -246,7 +246,7 @@ This step only appears if you manage pump sites with [Site Rotation](#Aapsscreen
 
 Clean the skin and remove the stickers. Remove the safety lock, attach the patch to your body, and press the needle button to insert the cannula.
 
-Tap **Next** to activate the patch.
+Aktivoi patch napauttamalla **Seuraava**.
 
 #### Activate patch
 
@@ -258,7 +258,7 @@ Tap **Next** to activate the patch.
 
 ```{admonition} Older screenshot
 :class: note
-Apart from **Find Pump**, the activation screenshots above are from an earlier **AAPS** version and may look different in **AAPS** 4.
+Lukuun ottamatta **Etsi pumppu** -vaihetta yllä olevat aktivoinnin kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta ja voivat näyttää erilaisilta **AAPS** 4:ssä.
 ```
 
 It shows how many units are left in the patch. Tap **OK** to return to the pump screen.
@@ -271,29 +271,29 @@ After a new activation, [export your settings](../Maintenance/ExportImportSettin
 
 ### Deactivate patch
 
-To deactivate the active patch, open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**.
+Deaktivoi aktiivinen patch avaamalla [Medtrumin pumppunäkymä](#nano-overview) (**Hallinta → Pumppu**) ja napauttamalla **Vaihda patch**.
 
 ![Deactivate patch](../images/medtrum/activation/DeactivatePatch.png)
 
-You are asked to confirm that you want to deactivate the current patch. **This cannot be undone.** Tap **Next** to deactivate, or **Cancel** to return to the pump screen.
+You are asked to confirm that you want to deactivate the current patch. **Tätä ei voi perua.** Deaktivoi napauttamalla **Seuraava** tai palaa pumppunäkymään napauttamalla **Peruuta**.
 
 ![Deactivate progress](../images/medtrum/activation/DeactivateProgress.png)
 
-If **AAPS** cannot deactivate the patch (for example because the pump base has already been removed from the patch), tap **Discard** to forget the current patch session. You can then activate a new patch.
+Jos **AAPS** ei pysty deaktivoimaan patchia (esimerkiksi koska pumppuyksikkö on jo irrotettu patchista), unohda nykyinen patchin käyttöjakso napauttamalla **Hävitä**. You can then activate a new patch.
 
 ![Deactivate complete](../images/medtrum/activation/DeactivateComplete.png)
 
-When deactivation is complete, retract the needle and remove the patch from your body. Remove the pump base and dispose of the used patch. Tap **OK** to return to the pump screen, or **Next** to start activating a new patch.
+When deactivation is complete, retract the needle and remove the patch from your body. Remove the pump base and dispose of the used patch. Palaa pumppunäkymään napauttamalla **OK** tai aloita uuden patchin aktivointi napauttamalla **Seuraava**.
 
 (nano-resume-interrupted-activation)=
 
 ### Resume interrupted activation
 
-If a patch activation is interrupted, for example because the phone battery runs out, you can resume it. Open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**.
+If a patch activation is interrupted, for example because the phone battery runs out, you can resume it. Avaa [Medtrumin pumppunäkymä](#nano-overview) (**Hallinta → Pumppu**) ja napauta **Vaihda patch**.
 
 ![Resume interrupted activation](../images/medtrum/activation/ActivationInProgress.png)
 
-Tap **Next** to resume the activation. Tap **Discard** to reset the activation status, so you can activate a new patch.
+Jatka aktivointia napauttamalla **Seuraava**. Nollaa aktivoinnin tila napauttamalla **Hävitä**, jotta voit aktivoida uuden patchin.
 
 ![Reading activation status](../images/medtrum/activation/ReadingActivationStatus.png)
 
@@ -308,64 +308,64 @@ The driver reads the activation status from the pump. If this works, the wizard 
 
 ## Pump screen
 
-The Medtrum pump screen (**Manage → Pump**) shows the current status of the Medtrum patch. It also has buttons to change the patch, reset alarms and refresh the status. A banner at the top shows important states, for example **Patch not activated** or **Pump is suspended**.
+Medtrumin pumppunäkymä (**Hallinta → Pumppu**) näyttää Medtrum-patchin nykyisen tilan. It also has buttons to change the patch, reset alarms and refresh the status. Yläreunan banneri näyttää tärkeät tilat, esimerkiksi **Patchia ei ole aktivoitu** tai **Pumppu on keskeytetty**.
 
 ![Medtrum pump screen with an active patch](../images/v4/Pumps/medtrum_pump_screen_active.png)
 
 The screen can show these rows. Some rows only appear when they have a value.
 
-- **Last connection**: how long ago **AAPS** last connected to the pump.
-- **Last bolus**: the last bolus that was delivered.
-- **Battery**: the current battery voltage of the patch.
-- **Reservoir**: the current reservoir level.
-- **Serial number**: the serial number of your pump base.
-- **Pump state**: the current state of the pump. For example **Active** (the patch is activated and running normally) or **Stopped** (the patch is not activated).
-- **Base basal rate**: the basal rate from your profile that is running now.
-- **Temp basal**: the temporary basal rate, if one is running.
-- **Active bolus**: the bolus that is being delivered right now.
-- **Active alarms**: see [below](#medtrum-active-alarms).
-- **Pump type**: the model of your pump base.
-- **FW version**: the firmware version of the pump base.
-- **Patch no**: the sequence number of the activated patch. It goes up by one every time you activate a new patch.
-- **Activation**: the date and time the patch was activated, and how long ago that was.
-- **Patch expires**: the date and time when the patch expires. Shows **Not enabled** if [Patch Expiration](#medtrum-patch-expiration) is off.
+- **Viimeisin yhteys**: kuinka kauan sitten **AAPS** viimeksi muodosti yhteyden pumppuun.
+- **Viimeisin bolus**: viimeisin annosteltu bolus.
+- **Paristo**: patchin pariston nykyinen jännite.
+- **Säiliö**: säiliön nykyinen täyttötaso.
+- **Sarjanumero**: pumppuyksikkösi sarjanumero.
+- **Pumpun tila**: pumpun nykyinen tila. Esimerkiksi **Aktiivinen** (patch on aktivoitu ja toimii normaalisti) tai **Pysäytetty** (patchia ei ole aktivoitu).
+- **Perusbasaalitaso**: profiilisi basaalitaso, joka on nyt käynnissä.
+- **Tilapäinen basaali**: tilapäinen basaali, jos sellainen on käynnissä.
+- **Aktiivinen bolus**: bolus, jota annostellaan juuri nyt.
+- **Aktiiviset hälytykset**: katso [alempaa](#medtrum-active-alarms).
+- **Pumpun tyyppi**: pumppuyksikkösi malli.
+- **Laiteohjelmistoversio**: pumppuyksikön laiteohjelmistoversio.
+- **Patchin nro**: aktivoidun patchin järjestysnumero. It goes up by one every time you activate a new patch.
+- **Aktivointi**: patchin aktivoinnin päivämäärä ja kellonaika sekä kuinka kauan siitä on.
+- **Patch vanhenee**: päivämäärä ja kellonaika, jolloin patch vanhenee. Näyttää **Ei käytössä**, jos [Patch Expiration](#medtrum-patch-expiration) ei ole käytössä.
 
 (medtrum-active-alarms)=
-### Active alarms
+### Aktiiviset hälytykset
 
 This row shows any alarms that are active right now, for example a low reservoir or an expiring patch.
 
-### Refresh
+### Päivitä
 
 This button refreshes the status of the patch. It is only available when a patch is active and **AAPS** is not connected to the pump at that moment.
 
-### Change Patch
+### Vaihda patch
 
 This button starts the wizard to change the patch. See [Activate patch](#medtrum-activate-patch) for more information.
 
 (medtrum-unpair)=
-### Unpair
+### Pura pariliitos
 
-This button only appears when **AAPS** knows a pump base. It clears the stored pump base serial number and disconnects. The next time you activate a patch, **AAPS** scans for a pump base again (the **Find Pump** step). Use this if you switch to a different pump base. Only do this when no patch is active.
+This button only appears when **AAPS** knows a pump base. It clears the stored pump base serial number and disconnects. Kun seuraavan kerran aktivoit patchin, **AAPS** etsii pumppuyksikköä uudelleen (vaihe **Etsi pumppu**). Use this if you switch to a different pump base. Only do this when no patch is active.
 
 (nano-reset-alarms)=
 
-### Reset alarms
+### Nollaa hälytykset
 
-The **Reset alarms** button only appears on the pump screen when the patch has suspended itself, for example after a maximum daily insulin alarm. Tap it to reset the alarms and resume insulin delivery.
+**Nollaa hälytykset** -painike näkyy pumppunäkymässä vain, kun patch on itse keskeyttänyt annostelun, esimerkiksi päivittäisen enimmäisinsuliinimäärän hälytyksen jälkeen. Tap it to reset the alarms and resume insulin delivery.
 
-![Reset alarms](../images/medtrum/ResetAlarms.png)
+![Nollaa hälytykset](../images/medtrum/ResetAlarms.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump screen looks different, but the **Reset alarms** button works the same way.
+The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä pumppunäkymä näyttää erilaiselta, mutta **Nollaa hälytykset** -painike toimii samalla tavalla.
 ```
 
 ## Switching phone, export/import settings
 
 When you switch to a new phone, do the following:
 * [Export settings](../Maintenance/ExportImportSettings.md) on your old phone.
-* Transfer the settings file from the old phone to the new phone, and import it into **AAPS**. Tick **Also replace pump settings** on the import screen, otherwise the patch session is not transferred to the new phone.
+* Transfer the settings file from the old phone to the new phone, and import it into **AAPS**. Valitse tuontinäytössä **Korvaa myös pumpun asetukset**, muuten patchin käyttöjakso ei siirry uuteen puhelimeen.
 
 The imported settings file must be from the patch session you are using now, otherwise the patch will not connect (see [Tubeless pumps](#ExportImportSettings-tubeless-pumps)).
 
@@ -381,14 +381,14 @@ After a settings import, the driver syncs the history with the pump. This can ta
 
 If you have connection timeouts or other connection problems:
 - In the Android app settings for **AAPS**, set the Location permission to "Allow all the time".
-- Try enabling **Scan on connection error** (Medtrum settings > **Advanced Settings**) and **BT Watchdog** (**Settings** > **Pump**), see [Step 2](#medtrum-step-2).
+- Kokeile ottaa käyttöön **Etsi pumppua yhteysvirheen jälkeen** (Medtrum-asetukset > **Lisäasetukset**) ja **BT Watchdog** (**Asetukset** > **Pumppu**), katso [Vaihe 2](#medtrum-step-2).
 
 ### Bluetooth issues
 For known issues with Bluetooth connections, dropouts of pump/pods, or activation and connection issues [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md)
 
 ### Activation interrupted
 
-If the activation is interrupted, for example by an empty phone battery or a phone crash, you can resume it. Tap **Change Patch** on the pump screen and follow the steps in [Resume interrupted activation](#nano-resume-interrupted-activation).
+If the activation is interrupted, for example by an empty phone battery or a phone crash, you can resume it. Napauta pumppunäkymässä **Vaihda patch** ja noudata kohdan [Keskeytyneen aktivoinnin jatkaminen](#nano-resume-interrupted-activation) ohjeita.
 
 ### Preventing patch faults
 

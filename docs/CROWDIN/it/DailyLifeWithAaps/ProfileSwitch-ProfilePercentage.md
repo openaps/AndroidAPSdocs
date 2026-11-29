@@ -22,7 +22,7 @@ Ti serve almeno un **Profilo** salvato. A **Profile Percentage** is always appli
 
     <br />1. On the main screen, **tap the profile name** (next to the star icon). The [Profile screen](#ProfileSwitch-manage-v4) opens on the card of the running **Profile**, marked **ACTIVE**.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![Tocca il nome del profilo nella schermata principale per aprire la schermata Profilo](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. Per tenere lo stesso **Profilo**, lascia selezionata la scheda **ATTIVO**. To change **Profile** at the same time, swipe to another card.
     3. Tocca il pulsante rotondo **▶** (**Attiva**) in basso a destra. Si apre la schermata **Attiva**.

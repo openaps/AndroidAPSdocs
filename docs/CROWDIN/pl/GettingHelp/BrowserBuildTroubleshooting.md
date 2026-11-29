@@ -3,96 +3,96 @@
 # Budowanie w przeglądarce: rozwiązywanie problemów
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Na tej stronie zebrano wskazówki dotyczące rozwiązywania problemów z [Budowaniem w przeglądarce](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### Krok 1: repozytorium
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### „my-aaps already exists in this account”
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Repozytorium już istnieje](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Masz już to repozytorium, na przykład z wcześniejszej próby. Zamknij kartę GitHub, zostaw tę nazwę w kroku 1 na stronie konfiguracji i kontynuuj. Jeśli już wykonałeś dla niego kroki 2 i 3, Twój klucz nadal w nim jest: przejdź do [kroku 4](#aaps-builder-step4). Jeśli zostało utworzone wcześniejszą wersją strony konfiguracji, jeden raz zaktualizuj jego workflow zgodnie z opisem w [Aktualizowanie AAPS](#aaps-builder-updates). Wolisz zacząć od nowa? Wpisz inną nazwę, na przykład `my-aaps-2`, i użyj tego samego magazynu kluczy w kroku 2.
 
 (aaps-builder-ts-user-not-found)=
 
-#### "No GitHub user with this name"
+#### „No GitHub user with this name”
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![Brak użytkownika GitHub](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - **„No GitHub user with this name”** w kroku 1: wpisz swoją nazwę użytkownika GitHub, taką jak w profilu GitHub, a nie adres e-mail.
 - **Brak przycisku „Build AAPS” lub „Run workflow” albo repozytorium jest puste**: repozytorium nie zostało utworzone z szablonu. Usuń je (**Settings** → dół strony → **Delete this repository**) i wykonaj jeszcze raz [krok 1](#aaps-builder-step1) za pomocą przycisku **Create my private repository**.
 
-### Step 3: the secret
+### Krok 3: sekret
 
 (aaps-builder-ts-404)=
 
-#### "Page not found" (404)
+#### „Page not found” (404)
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
 - **„Page not found” (404), gdy strona konfiguracji otwiera GitHub**: zaloguj się na github.com w tej samej przeglądarce (GitHub pokazuje 404 dla prywatnych repozytoriów, gdy nie jesteś zalogowany). Jeśli jesteś zalogowany, nazwa użytkownika lub nazwa repozytorium w kroku 1 na stronie konfiguracji nie pasuje do twojego repozytorium. Wpisz dokładne nazwy.
 
-### Step 4: the build
+### Krok 4: budowanie
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### „This workflow does not exist”
 
 ![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Zaraz po utworzeniu repozytorium GitHub może jeszcze nie odczytać jego pliku workflow: na karcie **Actions** brakuje **Build AAPS** i nie ma przycisku **Run workflow**. Każda mała zmiana w pliku sprawia, że GitHub go odczyta:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. W swoim repozytorium otwórz **Code**, potem folder `.github`, potem `workflows`, a potem plik `build.yml`.
+2. Dotknij menu **⋯** w prawym górnym rogu pliku, a potem **Edit file… In place** (na komputerze kliknij ołówek).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Menu pliku](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Dotknij na samym końcu tekstu i dodaj pustą linię (Enter). Dotknij **Commit changes…** na górze.
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![Edytor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. Dotknij jeszcze raz **Commit changes**.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. Otwórz jeszcze raz kartę **Actions**: **Build AAPS** jest teraz na liście workflow (na telefonie listę otwiera ikona po lewej stronie **All workflows**). Dotknij go, a potem **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![Lista workflow](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### Budowanie nie udało się (czerwony krzyżyk)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. Na stronie konfiguracji dotknij **Open my builds** i dotknij budowania z czerwonym krzyżykiem.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Nieudane budowanie](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. Strona budowania pokazuje **Failure** i która część się nie udała: **AAPS / Check** (repozytorium, sekret, wersja lub wariant: nic nie zostało zbudowane) albo **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Strona budowania: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Przewiń w dół do **Annotations**, trzymając palec na tekście, a nie na diagramie. Czerwone linie wyjaśniają problem: dotknij **Show more**, aby przeczytać cały komunikat, a potem znajdź go poniżej.
 
    ![Adnotacje (Annotations)](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **„Secret KEYSTORE_SET is missing”**: wykonaj krok 3 na stronie konfiguracji.
 - **Budowanie zatrzymuje się z komunikatem „This repository is PUBLIC”**: w swoim repozytorium otwórz **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**, a potem zbuduj jeszcze raz.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
+- **„Version … does not exist”**: można budować tylko wydane wersje **AAPS**, czyli te ze [strony tagów](https://github.com/nightscout/AndroidAPS/tags) nightscout/AndroidAPS, na przykład `3.3.2.0`. Nazwa gałęzi, na przykład `dev`, nie działa. Użyj `latest` albo wpisz tag dokładnie tak, jak na liście.
 - **„Variant … is not supported”**: twój plik workflow jest w starszej wersji. Zastąp go, jak opisano w [Aktualizowanie AAPS](#aaps-builder-updates).
 - **„The secret is too short”**, **„The secret is not a valid code”** lub **„The secret does not contain a keystore”**: do sekretu wklejono zły tekst, często samo słowo `KEYSTORE_SET` albo tylko część kodu. W swoim repozytorium otwórz **Settings** → **Secrets and variables** → **Actions**, edytuj `KEYSTORE_SET` i jeszcze raz wklej długi kod z **Copy secret** (jeśli zamknąłeś stronę konfiguracji, najpierw wykonaj jeszcze raz krok 2).
 - **„Keystore, password or alias is wrong”**: sprawdź hasło i alias swojego magazynu kluczy, a potem wykonaj jeszcze raz kroki 2 i 3 na stronie konfiguracji.
 - **„Google Drive access has expired or was revoked”**: wykonaj jeszcze raz [krok 6](#aaps-builder-google-drive) i zaktualizuj sekret `GDRIVE_OAUTH2`.
 - **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Nigdy nie udostępniaj zawartości swoich sekretów.
+- **Inny błąd**: [przeczytaj log budowania](#aaps-ci-read-the-logs), a potem [uruchom budowanie ponownie](#aaps-ci-rerun). Jeśli znowu nie uda się w ten sam sposób, poproś o pomoc i podaj nazwę kroku, który się nie udał, oraz linie z błędem. Nigdy nie udostępniaj zawartości swoich sekretów.
 
-### Step 5: the app
+### Krok 5: aplikacja
 
 - **Brak linku Download albo otworzyła się aplikacja GitHub**: aplikacja GitHub nie potrafi pobierać zbudowanych aplikacji. Otwórz budowanie w Chrome, jak opisano w [kroku 5](#aaps-builder-step5). Aby linki GitHub nie otwierały się w aplikacji: Android **Ustawienia** → **Aplikacje** → **GitHub** → **Otwieraj domyślnie** (Open by default) → wyłącz **Otwieraj obsługiwane linki** (Open supported links).
 

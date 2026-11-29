@@ -399,12 +399,7 @@ Den er nyttig til at kontrollere de boluser, TBR'er og basalkommandoer, der er s
 
 2. Skærmen **Pod-historik** åbner med filteret **Alle** valgt. Den viser hver kommando med tidspunkt og resultat, nyeste først, grupperet efter dag. Brug filterknapperne øverst (f.eks. **Bolusser** eller **Basaler**) for kun at vise én type kommando. Tryk på tilbagepilen for at vende tilbage til DASH-pumpeskærmen.
 
-   ![Pod_history_3](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Pod_history_4](../images/DASH_images/Pod_History/Pod_history_4.jpg)
-
-   ```{admonition} Older screenshot
-   :class: note
-   Det andet skærmbillede ovenfor er fra en tidligere **AAPS**-version, hvor du valgte typen af kommando på en liste **Type**. I **AAPS** 4 bruger du filterknapperne, der er vist på det første skærmbillede.
-   ```
+   ![Filterknapperne i Pod-historik](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Listen i Pod-historik med TBR'er, en SMB og en basalkorrektion](../images/v4/Pumps/dash_pod_history_list.png)
 
    For boluser står bolustypen efter mængden, når det ikke er en normal bolus, f.eks. *0,05 IE (SMB)* eller *0,05 IE (Basalkorrektion)*. En basalkorrektion er en meget lille bolus (én pod-puls, 0,05 IE), som driveren selv sender. Du har ikke bedt om den.
 
@@ -495,18 +490,13 @@ Vælg, om **AAPS** skal afspille en lyd med sine notifikationer, når det er usi
 
 ## Alder på insulin og kanyle
 
-[Statuslinjen](#screens-sensor-level-battery) på hovedskærmen viser alderen på din insulin og kanyle. Med Omnipod virker de lidt anderledes end med pumper med slange.
+[Statuslinjen](#screens-sensor-level-battery) på hovedskærmen viser alderen på din insulin og kanyle. Med Omnipod virker de lidt anderledes end med pumper med slange: rækken for kanylen hedder **Patchpumpe**.
 
-**AAPS** registrerer automatisk et skift af kanyle og et skift af insulin, hver gang du aktiverer en pod. Det nulstiller alderen for **Insulin** og **Kanyle** efter hvert skift af pod. Du behøver ikke selv registrere dem med **Klargør/Fyld**. Det skyldes, at poden indsætter kanylen direkte i huden, hvor poden sidder: Omnipod bruger ikke en slange.
+**AAPS** registrerer automatisk et skift af kanyle og et skift af insulin, hver gang du aktiverer en pod. Det nulstiller alderen for **Patchpumpe** og **Insulin** efter hvert podskift. Du behøver ikke selv registrere dem med **Klargør/Fyld**. Det skyldes, at poden indsætter kanylen direkte i huden, hvor poden sidder: Omnipod bruger ikke en slange.
 
 Alderen for **Pumpebatteri** bliver ikke rapporteret: batteriet og insulinreservoiret er bygget ind i hver pod, og batteriet holder altid længere end selve poden (højst 80 timer).
 
-![ACT_1](../images/DASH_images/Actions_Tab/dash_actions_tab_careportal_ages.png)
-
-```{admonition} Older screenshot
-:class: note
-Skærmbilledet ovenfor er fra en tidligere **AAPS**-version, hvor disse aldre blev vist i afsnittet **Careportal** på fanen **Handlinger**. I **AAPS** 4 vises de i statuslinjen på hovedskærmen.
-```
+![Udvidet statuspanel med Omnipod DASH: alder for Patchpumpe og Insulin, ingen række for Pumpebatteri](../images/v4/Pumps/dash_status_panel.png)
 
 ### Niveau
 

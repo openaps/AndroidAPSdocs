@@ -1,13 +1,13 @@
 # CareLevo
 
-The CareLevo is a tubeless patch pump made by CareMedi. Each patch holds up to 300 U of insulin and is worn for up to 7 days (168 hours). It communicates with **AAPS** over your phone's Bluetooth, with no additional device.
+CareLevo 是 CareMedi 公司生产的一款无管贴片泵。每个贴片最多可装 300 U 胰岛素，最长可佩戴 7 天（168 小时）。它通过手机的蓝牙与 **AAPS** 通讯，不需要额外的设备。
 
 ```{admonition} New driver
 :class: warning
-The CareLevo driver is new in **AAPS**. Read this whole page before you activate your first patch, and keep the pump's own instructions for use at hand.
+CareLevo 驱动程序是 **AAPS** 中新加入的。在激活第一个贴片之前，请阅读本页全部内容，并把泵自带的使用说明书放在手边。
 ```
 
-The smallest dose the patch can deliver is 0.05 U. Set your basal rates in the **Profile** to a minimum of 0.05 U/h in steps of 0.05 U/h, otherwise the insulin the **Profile** expects and the insulin the patch delivers differ slightly. **AAPS** uses the basal rates the patch accepted.
+贴片能输注的最小剂量是 0.05 U。请把 **配置文件** 中的基础率设置为最低 0.05 U/h，步长为 0.05 U/h，否则 **配置文件** 预期的胰岛素量与贴片实际输注的胰岛素量会略有不同。 **AAPS** 使用贴片接受的基础率。
 
 ```{contents} Table of contents
 :depth: 1
@@ -16,149 +16,149 @@ The smallest dose the patch can deliver is 0.05 U. Set your basal rates in the *
 
 ## AAPS支持的胰岛素泵功能
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* Bolus in steps of 0.05 U.
-* Basal rates from 0.05 U/h to 15 U/h in steps of 0.05 U/h, with 30-minute basal segments.
-* Temporary basal rates set as an absolute rate, up to 12 hours.
-* Extended bolus up to 8 hours.
-* DST and timezone changes must be handled manually. The patch notifies you when the time zone changes.
+* 通过手机自带的蓝牙与 **AAPS** 通讯，不需要额外的通讯设备。
+* 大剂量步长为 0.05 U。
+* 基础率范围为 0.05 U/h 至 15 U/h，步长为 0.05 U/h，基础率时间段为 30 分钟。
+* 临时基础率以绝对速率设置，最长 12 小时。
+* 扩展大剂量最长 8 小时。
+* 夏令时和时区的变化必须手动处理。时区变化时，贴片会通知您。
 
-## Pump Setup
+## 泵设置
 
-1. Open the **menu** (☰) in the top-left corner of the **AAPS** main screen and select **Configuration**.
-1. Select **Carelevo** in the Pump section.
-1. Press the Back key to return to the main screen.
+1. 打开 **AAPS** 主界面左上角的**菜单**（☰），选择**配置**。
+1. 在“胰岛素泵”部分中选择 **Carelevo**。
+1. 按返回键回到主界面。
 
-![The Carelevo plugin selected in Configuration > Pump](../images/v4/Pumps/carelevo_enabled.png)
+![在配置 > 胰岛素泵中已选中的 Carelevo 插件](../images/v4/Pumps/carelevo_enabled.png)
 
 ## 设置
 
-Open the pump screen with **Manage → Pump** (or **Configuration → Pump → Open plugin**).
+用 **管理 → 胰岛素泵**（或 **配置 → 胰岛素泵 → 打开插件**）打开泵界面。
 
-Open the CareLevo settings by pressing the **Settings** (gear) icon in the upper right corner. Three settings are available:
+点击右上角的 **设置**（齿轮）图标，打开 CareLevo 设置。有三项设置：
 
-![Carelevo driver settings](../images/v4/Pumps/carelevo_settings.png)
+![Carelevo 驱动程序设置](../images/v4/Pumps/carelevo_settings.png)
 
-### Low Insulin Notification Setting
+### 胰岛素不足通知设置
 
-The patch notifies you when the insulin remaining in the reservoir reaches the chosen amount. It can be set from 20 U to 50 U in 5 U steps. The default is 30 U. Independently of this setting, the patch raises a critical alarm and stops delivering insulin when less than 10 U remain.
+当储药器中剩余的胰岛素达到所选的量时，贴片会通知您。可设置为 20 U 至 50 U，步长为 5 U。默认值为 30 U。无论此设置如何，当剩余胰岛素少于 10 U 时，贴片都会发出严重警报并停止输注胰岛素。
 
-### Patch Usage Notification Setting
+### 贴片使用通知设置
 
-The patch notifies you when it has been worn for the chosen number of hours, so you can plan the change. It can be set from 24 to 167 hours. The default is 116 hours.
+当贴片佩戴时间达到所选的小时数时，贴片会通知您，以便您计划更换。可设置为 24 至 167 小时。默认值为 116 小时。
 
-### Patch Info Alarm
+### 贴片信息警报
 
-When this is on, the patch beeps when a bolus, extended bolus or temporary basal starts and when it ends. The default is off.
+开启后，在大剂量、扩展大剂量或临时基础率开始和结束时，贴片会发出蜂鸣声。默认为关闭。
 
-## The pump screen
+## 泵界面
 
-![Carelevo pump screen without an active patch](../images/v4/Pumps/carelevo_pump_screen.png)
+![没有活动贴片时的 Carelevo 泵界面](../images/v4/Pumps/carelevo_pump_screen.png)
 
-The pump screen shows the **Bluetooth status** (No Active Patch, Disconnected or Connected), the **Serial No.** of the patch, its **Activation Time** and **Expiration**, the current **Basal Rate** and **Temp basal rate**, the **Insulin Remaining** (remaining / filled), the **Patch Time Remaining** and the **Total insulin delivered**.
+泵界面显示 **蓝牙状态**（没有活动贴片、已断开连接或已连接）、贴片的 **序号**、它的 **激活时间** 和 **过期时间**、当前的 **基础率** 和 **临时基础率**、**胰岛素余量**（剩余量 / 加注量）、**贴片剩余时间** 以及 **胰岛素总输注量**。
 
-The buttons depend on the state of the patch:
+显示哪些按钮取决于贴片的状态：
 
-* **Activate Patch**: starts the activation of a new patch, see below.
-* **Insulin Guide**: shows the twelve steps for filling a patch with insulin.
-* **Suspend Infusion** / **Resume Infusion**: pauses and restarts insulin delivery, see below.
-* **Discard Patch**: stops the current patch so a new one can be activated.
+* **激活贴片**：开始激活新贴片，见下文。
+* **胰岛素指南**：显示向贴片加注胰岛素的十二个步骤。
+* **暂停输注** / **继续输注**：暂停和重新开始胰岛素输注，见下文。
+* **丢弃贴片**：停止当前贴片，以便激活新贴片。
 
-## Activating a patch
+## 激活贴片
 
-Before you start, make sure a **Profile** is active in **AAPS** and that Bluetooth is on. The patch must be activated within a limited time once it is switched on; if the time runs out, the patch raises a **Patch Application Timeout** alarm and cannot be used.
+开始之前，请确保 **AAPS** 中有一个 **配置文件** 处于激活状态，并且蓝牙已打开。贴片开机后必须在限定时间内完成激活；如果超时，贴片会发出 **贴片安装超时** 警报，并且无法再使用。
 
-Press **Activate Patch** on the pump screen and follow the steps. You can cancel at any time before the needle is inserted; what you have entered is discarded.
+在泵界面上点击 **激活贴片**，然后按照步骤操作。在插入针头之前，您可以随时取消；您输入的内容会被丢弃。
 
-### Select the insulin
+### 选择胰岛素
 
-Confirm the insulin you use. The patch requires rapid-acting U-100 insulin.
+确认您使用的胰岛素。贴片需要使用速效 U-100 胰岛素。
 
-### Fill the patch with insulin
+### 向贴片加注胰岛素
 
-Fill the patch with 50 to 300 U, considering how long you will wear it. Press **Insulin Guide** if you need the filling instructions. Then tap the fill amount and select the amount you filled; **AAPS** uses it to show the insulin remaining.
+根据您计划佩戴的时间，向贴片加注 50 至 300 U 胰岛素。如果需要加注说明，请点击 **胰岛素指南**。然后点击加注量，选择您加注的量；**AAPS** 用它来显示胰岛素余量。
 
-### Connect the patch
+### 连接贴片
 
-1. Take the patch out of its blister and remove the needle cap.
-1. Press the power button of the patch for more than one second. After the beep, tap **Search Patch**.
-1. When the patch found is the right one, tap **Confirm**. Tap **Rescan** if it is not.
+1. 从吸塑包装中取出贴片，并取下针帽。
+1. 按住贴片的电源按钮 1 秒以上。听到提示音后，点击 **搜索贴片**。
+1. 如果找到的贴片正确，请点击 **确认**。如果不正确，请点击 **重新扫描**。
 
-### Safety check
+### 安全检查
 
-Once the patch is connected, press **Safety Check**. The patch tests itself and primes. Check that a droplet of insulin has formed at the needle tip. If no droplet is visible, press **Retry**. When the check is complete, press **Next**.
+贴片连接后，点击 **安全检查**。贴片会进行自检并充盈。检查针尖处是否已形成一滴胰岛素。如果看不到液滴，请点击 **重试**。检查完成后，点击 **下一步**。
 
-### Site and patch attachment
+### 选择部位并贴上贴片
 
-1. Select the site where you will wear the patch.
-1. Clean the site thoroughly with an alcohol swab.
-1. Remove the backing tape and attach the patch to your skin with the marked dot facing upward.
-1. Press **Next** once the patch is attached.
+1. 选择您要佩戴贴片的部位。
+1. 用酒精棉片彻底清洁该部位。
+1. 撕下背胶，将贴片贴到皮肤上，使标记点朝上。
+1. 贴好贴片后，点击 **下一步**。
 
-### Insert the needle
+### 插入针头
 
-1. Turn the safety cap in the direction of the arrow and remove it.
-1. Press the applicator push button all the way down and hold it for 10 seconds. A beep sounds when the needle is inserted.
-1. Remove the applicator and press **Confirm Insertion**.
+1. 沿箭头方向旋转安全帽并取下。
+1. 把敷贴器按钮完全按下，并保持 10 秒钟。针头插入时会发出提示音。
+1. 取下敷贴器，然后点击 **确认插入**。
 
-If the insertion fails, **AAPS** tells you how many attempts are left. When no attempt is left, the patch raises a **Needle Insertion Error** alarm and must be replaced.
+如果插入失败，**AAPS** 会告诉您还剩几次尝试机会。如果没有剩余的尝试机会，贴片会发出 **针头插入错误** 警报，必须更换贴片。
 
-Insulin delivery starts as soon as the insertion is confirmed.
+确认插入后，胰岛素输注立即开始。
 
-## Bolus messages
+## 大剂量消息
 
-If the patch refuses a bolus, **AAPS** tells you why. For example *Bolus can't be delivered. Bolus available: 2.8 U* means the patch can deliver only that amount now.
+如果贴片拒绝某个大剂量，**AAPS** 会告诉您原因。例如 *无法输注大剂量。可用大剂量：2.8 U* 表示贴片现在只能输注这么多。
 
-If you stop a bolus and the patch does not confirm the stop, **AAPS** waits for the bolus to end and records the amount the patch reports. If a bolus was not recorded (for example because it was stopped while it was running), **AAPS** adds it from the patch total and asks you to check IOB before you try again.
+如果您停止大剂量，而贴片没有确认停止，**AAPS** 会等待大剂量结束，并记录贴片报告的量。如果某个大剂量没有被记录（例如因为它在输注过程中被停止），**AAPS** 会根据贴片的总量把它补上，并请您在重试之前检查 IOB。
 
-## Suspending and resuming insulin delivery
+## 暂停和恢复胰岛素输注
 
-Press **Suspend Infusion** on the pump screen and select how long delivery should pause: from 30 minutes to 4 hours in 30-minute steps. Delivery does not resume by itself: when the pause is over, the patch raises a **Start Insulin** alert. Press **Resume Infusion** on the pump screen, or **Start Insulin** on the alert, and confirm.
+在泵界面上点击 **暂停输注**，然后选择暂停输注的时长：30 分钟至 4 小时，步长为 30 分钟。输注不会自动恢复：暂停结束时，贴片会发出 **启动胰岛素** 警报。在泵界面上点击 **继续输注**，或在警报中点击 **启动胰岛素**，然后确认。
 
-## Discarding a patch
+## 丢弃贴片
 
-Press **Discard Patch** on the pump screen and confirm. Insulin delivery stops and the patch can no longer be used. Remove the patch from your body and activate a new one.
+在泵界面上点击 **丢弃贴片**，然后确认。胰岛素输注停止，贴片不能再使用。把贴片从身上取下，然后激活一个新贴片。
 
-When a critical alarm has stopped the patch, the alarm offers **Deactivate Patch** instead. Pressing it discards the patch the same way.
+如果严重警报已使贴片停止，警报中会改为提供 **停用贴片**。点击它会以同样的方式丢弃贴片。
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+如果无法连接贴片，您仍然可以丢弃它。 **AAPS** 会移除它，并停止计算它的临时基础率和扩展大剂量，但贴片本身并没有收到停止命令。 **AAPS** 会警告您：*无法联系到贴片。它已从 AAPS 中移除，但并未被停止，可能仍在输注胰岛素。请将其取下。*请立即把贴片从身上取下。
 
 (carelevo-alarms-and-notifications)=
 
-## Alarms and notifications
+## 警报和通知
 
-The patch reports three levels of events. All of them are shown as **AAPS** notifications.
+贴片会报告三个级别的事件。所有事件都以 **AAPS** 通知的形式显示。
 
-### Critical alarms
+### 严重警报
 
-Insulin delivery has stopped. Act now:
+胰岛素输注已停止。请立即处理：
 
-* **Low Insulin**: less than 10 U remain. Deactivate the patch and change it.
-* **Patch Expired**: the patch reached the end of its life. Deactivate the patch and change it.
-* **Low Battery**: discard the patch and change it.
-* **High/Low Temperature**: move to a suitable temperature, between 40 ℉ and 99 ℉ (4.4 ℃ and 37.2 ℃).
-* **Auto-Off**: the patch stopped because the Auto-Off alert was ignored. Press **Start Insulin** to restart basal delivery.
-* **Patch Application Timeout**, **Self-Diagnosis Failed**, **Patch Error**, **Occlusion** and **Needle Insertion Error**: deactivate the patch and change it.
+* **胰岛素不足**：剩余胰岛素少于 10 U。停用贴片并更换。
+* **贴片过期**：贴片已到使用寿命。停用贴片并更换。
+* **低电量**：丢弃贴片并更换。
+* **高温/低温**：请移到温度合适的地方，温度在 40 ℉ 至 99 ℉（4.4 ℃ 至 37.2 ℃）之间。
+* **自动关闭**：由于忽略了“自动关闭”警报，贴片已停止。点击 **启动胰岛素** 重新开始基础率输注。
+* **贴片安装超时**、**自我诊断失败**、**贴片错误**、**堵塞** 和 **针头插入错误**：停用贴片并更换。
 
 ### Alerts
 
-Insulin delivery continues, but something needs your attention:
+胰岛素输注继续进行，但有情况需要您注意：
 
-* **Low Insulin**: the reservoir reached the amount set in **Low Insulin Notification Setting**. Prepare to change the patch.
-* **Patch Will Expire Soon** and **Patch Operating Life Expired**: change the patch.
-* **Low Battery**: prepare to change the patch.
-* **High/Low Temperature**: delivery is paused until the patch is back between 40 ℉ and 99 ℉ (4.4 ℃ and 37.2 ℃).
-* **Auto-Off**: tap **OK**. If ignored, the alert escalates to a critical alarm and delivery stops.
-* **Patch Activation Incomplete**: tap **OK** to complete the activation.
-* **Start Insulin**: the pause you set has ended. Tap **Start Insulin** to resume delivery.
-* **Turn Bluetooth On** and **BLE Not Connected**: the phone cannot reach the patch. Turn Bluetooth on or check the patch connection.
+* **胰岛素不足**：储药器已达到 **胰岛素不足通知设置** 中设置的量。请准备更换贴片。
+* **贴片即将到期** 和 **贴片使用寿命已到期**：更换贴片。
+* **低电量**：请准备更换贴片。
+* **高温/低温**：输注暂停，直到贴片温度回到 40 ℉ 至 99 ℉（4.4 ℃ 至 37.2 ℃）之间。
+* **自动关闭**：点击 **确定**。如果忽略此警报，它会升级为严重警报，并停止输注。
+* **贴片激活未完成**：点击 **确定** 完成激活。
+* **启动胰岛素**：您设置的暂停已结束。点击 **启动胰岛素** 恢复输注。
+* **开启蓝牙** 和 **BLE 未连接**：手机无法连接贴片。请打开蓝牙，或检查贴片连接。
 
-### Notices
+### 提示
 
-For information only: **Low Insulin**, **Patch Usage Time Notification** (the time set in **Patch Usage Notification Setting** has passed), **Patch Check Notification**, **Time Zone Change** and **Check Blood Glucose** (a set time after a bolus).
+仅供参考：**胰岛素不足**、**贴片使用时间通知**（已超过 **贴片使用通知设置** 中设置的时间）、**贴片检查通知**、**时区已更改** 和 **检查血糖**（大剂量后经过设定的时间）。
 
-The patch also reports when its own low glucose suspend (**LGS**) function starts or ends. **AAPS** does not use this function; the loop handles low glucose itself.
+贴片还会报告它自身的低血糖暂停（**LGS**）功能何时开始或结束。 **AAPS** 不使用此功能；低血糖由闭环自己处理。
 
 ## 获取帮助途径
 
-Report problems with the CareLevo driver on the [AAPS GitHub issues page](https://github.com/nightscout/AndroidAPS/issues) or in the AAPS community channels, see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md).
+请在 [AAPS GitHub 问题页面](https://github.com/nightscout/AndroidAPS/issues) 或 AAPS 社区频道中报告 CareLevo 驱动程序的问题，请参阅[我可以在哪里获得帮助](../GettingHelp/WhereCanIGetHelp.md)。

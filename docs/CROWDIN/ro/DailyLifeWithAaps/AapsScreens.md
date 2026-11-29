@@ -422,9 +422,9 @@ The new graph is added below the others — here a second additional graph with 
 
 Majoritatea utilizatorilor găsesc următoarea configurație a graficelor suplimentare ca adecvată:
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* Graficul 1 cu IOB, BAZ
+* Graficul 2 cu COB, Modificarea sensibilității
+* Graficul 3 cu abateri și impactul glicemiei.
 
 #### Insulină absolută (ABS)
 

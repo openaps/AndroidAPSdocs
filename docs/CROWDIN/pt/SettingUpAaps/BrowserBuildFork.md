@@ -34,11 +34,11 @@ Desça no ecrã seguinte e toque em **Create Fork**.
 ![fork_aaps_main](../images/Building-the-App/CI/ForkAAPS3.png)
 
 ```{note}
-You cannot fork and you see this?<br/><br/>
+Não consegue fazer o fork e vê isto?<br/><br/>
 **`No available destinations to fork this repository.`**<br/><br/>
-![Already forked](../images/Building-the-App/CI/ForkAAPS3b.png)<br/><br/>
-This means you already have an existing fork of AndroidAPS.<br/>
-Make sure it's up to date and continue to Preparation Steps.
+![Fork já existe](../images/Building-the-App/CI/ForkAAPS3b.png)<br/><br/>
+Isto significa que já tem um fork do AndroidAPS.<br/>
+Confirme que ele está atualizado e continue para os passos de preparação.
 ```
 
 ```{warning}

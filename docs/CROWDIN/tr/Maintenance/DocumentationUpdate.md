@@ -4,7 +4,7 @@ tocdepth: 1
 
 # Doküman güncellemeleri & değişiklikleri
 
-## October 2026
+## Ekim 2026
 
 - [AAPS Builder ile tarayıcıda oluşturma](#aaps-builder): oluşturma iş akışı sürüm 8, artık AAPS geliştiricileri tarafından [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) deposunda sürdürülüyor. Kurulum bir adım daha kısa: [kurulum sayfasının](#aaps-builder-setup) [1. adımı](#aaps-builder-step1), özel deponuzu o deponun bir kopyası olarak, oluşturma iş akışı içinde hazır şekilde oluşturur. Bu nedenle artık eklenecek bir iş akışı yoktur. Bundan sonra oluşturma adımları sizin için güncellenir: deponuz her oluşturmada AAPS geliştiricilerinin yayınladığı sürümü çalıştırır, sizin tarafınızda hiçbir değişiklik gerekmez (ve hâlâ otomatik oluşturma yoktur). Oluşturmanın kendisi değişmez ve mevcut deponuz çalışmaya devam eder. Bu otomatik güncellemeleri almak için `.github/workflows/build.yml` dosyanızı [AAPS'i güncelleme](#aaps-builder-updates) bölümünde anlatıldığı gibi bir kez değiştirin. `KEYSTORE_SET` secret'ınız olduğu gibi kalır. İsteğe bağlı [Google Drive adımı](#aaps-builder-google-drive) artık kurulum sayfasının kendisinde, telefonda veya bilgisayarda çalışıyor: hazırlık dosyası gerekmez @psonnera
 - [Akıllı saatler ve AAPS](#watches-external-companion-apps): **Samsung Tizen** bölümü **Harici yardımcı uygulamalar** oldu ve **AAPS** yayınını okuyan uygulamaları listeliyor (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 ve sonrası, xDrip+ olmadan doğrudan **AAPS**'e bağlanır: kurulum adımları eklendi, ayrıca [Konfigürasyon](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) ve [Uzaktan İzleme](../RemoteFeatures/RemoteMonitoring.md) sayfalarında özetlendi. Bluejay saatleri: GTS artık üretilmiyor, güncel model güncellendi @psonnera
@@ -26,7 +26,7 @@ tocdepth: 1
 - [Sözlük](../UsefulLinks/Glossary.md): **AID**, **FCL**, **HCL** ve **OS-AID** girdileri eklendi, **APS** ve **Closed Loop** girdilerinden bağlantı verildi @psonnera
 - Yeni sayfa [Android geliştirici doğrulaması](#android-developer-verification): Google'ın yaklaşan doğrulama zorunluluğunun kendi oluşturduğunuz uygulamaları yüklemeye etkisi ve ücretsiz yükleme yöntemleri (ADB, gelişmiş akış, sınırlı dağıtım hesabı) @psonnera
 
-## June 2026
+## Haziran 2026
 
 - [Tarayıcı ile oluşturma](#browser-build): önce karar verilen, çok sayfalı bir akışa dönüştürüldü (Fork → anahtar deposu Seçenek 1/Seçenek 2, her cihaz için ayrı sayfa → Google Drive → Oluşturma → Sorun giderme); iç içe sekmeler kaldırıldı ve File Manager Plus kurulumu belirgin bir adım yapıldı @psonnera
 - [Giriş](../Getting-Started/Introduction.md): terim *DIY* yerine *OS-AID* (Open-Source Automated Insulin Delivery) olarak değiştirildi, Trio ve Stelo eklendi, pompa/CGM uyumluluk tablosu güncellendi @tmhastings
@@ -97,175 +97,175 @@ AAPS 3.1 dokümantasyonu [burada](https://androidaps.readthedocs.io/en/3.1/index
 ***
 
 ```{dropdown} Older updates (2019 to 2022)
-**February 2022**
+**Şubat 2022**
 
-- [BG quality warning sign](#aaps-screens-bg-warning-sign) @tanja
-- [Medtronic pump update](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
-- [Necessary checks after update to AAPS 3.0](Update3_0.md) @tanja
+- [KŞ kalitesi uyarı işareti](#aaps-screens-bg-warning-sign) @tanja
+- [Medtronic pompa güncellemesi](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
+- [AAPS 3.0'a güncellemeden sonra gerekli kontroller](Update3_0.md) @tanja
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) @Freloner @robertrub @vanelsberg
-- Update docs for AAPS 3.0 (partly) @xJoe
-- [Wear OS for AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
+- AAPS 3.0 için dokümanlar güncellendi (kısmen) @xJoe
+- [AAPS 3.0 için Wear OS](../WearOS/WearOsSmartwatch.md) @peterleimbach
 
-**January 2022**
+**Ocak 2022**
 
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md) - update @tanja
+- [Android Studio'da Sorun Giderme](../GettingHelp/TroubleshootingAndroidStudio.md) - güncelleme @tanja
 
-**December 2021**
+**Aralık 2021**
 
-- [Building the APK](../SettingUpAaps/BuildingAaps.md) - update Android Studio Arctic Fox | 2020.3.1 @tanja
-- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) information added @MilosKozak
+- [APK'yı oluşturma](../SettingUpAaps/BuildingAaps.md) - Android Studio Arctic Fox | 2020.3.1 güncellemesi @tanja
+- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) bilgileri eklendi @MilosKozak
 
-**November 2021**
+**Kasım 2021**
 
-- Best practices for calibrating a Libre 2 sensor
-- [ISF](../UsefulLinks/FAQ.md) reformulation of impact
-- Update [troubleshooting Android studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- Removed patched [Dexcom](../CompatibleCgms/DexcomG6.md) app as it is obsolete
+- Libre 2 sensörünü kalibre etmek için en iyi yöntemler
+- [İDF](../UsefulLinks/FAQ.md) etkisinin yeniden açıklanması
+- [Android Studio'da sorun giderme](../GettingHelp/TroubleshootingAndroidStudio.md) güncellendi
+- Yamalı [Dexcom](../CompatibleCgms/DexcomG6.md) uygulaması artık kullanılmadığı için kaldırıldı
 
-**October 2021**
+**Ekim 2021**
 
-- [Release notes](ReleaseNotes.md) AAPS 3.0 beta
+- [Sürüm notları](ReleaseNotes.md) AAPS 3.0 beta
 
-**September 2021**
+**Eylül 2021**
 
-- Recommended computer specification to [build AAPS app](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
+- [AAPS uygulamasını oluşturmak](#Building-APK-recommended-specification-of-computer-for-building-apk-file) için önerilen bilgisayar özellikleri
 
-**June 2021**
+**Haziran 2021**
 
-- [Watchface sideload](../WearOS/WearOsSmartwatch.md)
+- [Saat arayüzünü elle yükleme (sideload)](../WearOS/WearOsSmartwatch.md)
 
-**April 2021**
+**Nisan 2021**
 
-- List of [communication devices](#CompatiblePumps-additional-communication-device) for Omnipod and Medtronic pumps
-- AAPS predictions in [Nightscout](#Nightscout-manual-nightscout-setup)
+- Omnipod ve Medtronic pompaları için [iletişim cihazlarının](#CompatiblePumps-additional-communication-device) listesi
+- [Nightscout](#Nightscout-manual-nightscout-setup)'ta AAPS tahminleri
 
-**March 2021**
+**Mart 2021**
 
-- Dev communication moved from gitter to [discord](https://discord.gg/4fQUWHZ4Mw)
+- Geliştirici iletişimi gitter'den [discord](https://discord.gg/4fQUWHZ4Mw)'a taşındı
 
-**February 2021**
+**Şubat 2021**
 
-- New navigation bar and [language switch](../NavigateDoc/ChangeLanguageVersion.md)
+- Yeni gezinme çubuğu ve [dil değiştirme](../NavigateDoc/ChangeLanguageVersion.md)
 
-**January 2021**
+**Ocak 2021**
 
-- [Action tab](#screens-action-tab) - more details on page 'AAPS screens'
-- Dexcom G6 with [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
-- Libre smart reader [battery level](#screens-sensor-level-battery)
-- [Objectives](#objectives-objective3) - new questions
-- Other [new AAPS 2.8.0 functions](#Releasenotes-version-2-8-0)
+- [Eylemler sekmesi](#screens-action-tab) - 'AAPS ekranları' sayfasında daha fazla ayrıntı
+- [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) ile Dexcom G6
+- Libre akıllı okuyucu [pil seviyesi](#screens-sensor-level-battery)
+- [Görevler](#objectives-objective3) - yeni sorular
+- Diğer [yeni AAPS 2.8.0 işlevleri](#Releasenotes-version-2-8-0)
 
-**December 2020**
+**Aralık 2020**
 
-- [Libre 2](../CompatibleCgms/Libre2.md) - patched app does not work with US sensors
-- [OpenAPS hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits)
-- Sony Smartwatch 3 Manual Installation of Google Play Service
+- [Libre 2](../CompatibleCgms/Libre2.md) - yamalı uygulama ABD sensörleriyle çalışmaz
+- [OpenAPS'te kodla sabitlenmiş sınırlar](#Open-APS-features-overview-of-hard-coded-limits)
+- Sony Smartwatch 3 için Google Play Hizmetleri'nin elle yüklenmesi
 
-**October 2020**
+**Ekim 2020**
 
-- Accu-Chek Combo - update [time adjustment daylight savings time](#time-adjustment-daylight-savings-time-dst)
-- Accu-Chek Insight - Option to [upload absolute values](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- Logs - more details about [folder location](../GettingHelp/AccessingLogFiles.md)
-- Omnipod Eros - status update
-- [SMS commands - time sync](../RemoteFeatures/SMSCommands.md)
+- Accu-Chek Combo - [yaz saati uygulaması için saat ayarı](#time-adjustment-daylight-savings-time-dst) güncellemesi
+- Accu-Chek Insight - [mutlak değerleri yükleme](#Accu-Chek-Insight-Pump-settings-in-aaps) seçeneği
+- Günlükler - [klasör konumu](../GettingHelp/AccessingLogFiles.md) hakkında daha fazla ayrıntı
+- Omnipod Eros - durum güncellemesi
+- [SMS komutları - saat senkronizasyonu](../RemoteFeatures/SMSCommands.md)
 
-**September 2020**
+**Eylül 2020**
 
-- Major update for new AAPS version 2.7
-- For details see the [release notes](#Releasenotes-version-2-7-0)
+- Yeni AAPS sürüm 2.7 için büyük güncelleme
+- Ayrıntılar için [sürüm notlarına](#Releasenotes-version-2-7-0) bakın
 
-**June 2020**
+**Haziran 2020**
 
-- Libre 2 - more details patched Libre Link app & use of Bluetooth transmitters
-- [Time zone traveling](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) with Libre 2
+- Libre 2 - yamalı Libre Link uygulaması ve Bluetooth vericilerinin kullanımı hakkında daha fazla ayrıntı
+- Libre 2 ile [saat dilimi değiştirerek seyahat](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md)
 
-**May 2020**
+**Mayıs 2020**
 
-- [Extended bolus only for Dana + Insight pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Insight deactivate vibration](#Accu-Chek-Insight-Pump-vibration) (firmware 3.x only)
-- [Minimal request rate](#Preferences-minimal-request-change) to reduce number of notifications in open loop mode
-- Patched Libre Link app - check if correctly patched
-- [Prediction lines](#aaps-screens-prediction-lines) - more details
+- [Yayma bolus yalnızca Dana + Insight pompaları için](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Insight titreşimi devre dışı bırakma](#Accu-Chek-Insight-Pump-vibration) (yalnızca üretici yazılımı 3.x)
+- Açık döngü modunda bildirim sayısını azaltmak için [minimum istek oranı](#Preferences-minimal-request-change)
+- Yamalı Libre Link uygulaması - doğru yamalanıp yamalanmadığını kontrol etme
+- [Tahmin çizgileri](#aaps-screens-prediction-lines) - daha fazla ayrıntı
 
-**April 2020**
+**Nisan 2020**
 
-- Backdate insulin (i.e. given by syringe)
-- Android 6 support will be discontinued in next master version
+- İnsülini geriye tarihleme (örneğin şırınga ile verilen)
+- Android 6 desteği bir sonraki ana sürümde sonlandırılacak
 
-**March 2020**
+**Mart 2020**
 
-- [Build apk with Android Studio 3.6.1](../SettingUpAaps/BuildingAaps.md)
-- [DanaRS with firmware v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **cannot currently be used with AAPS!**
-- [Extended bolus and switch to open loop](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Update apk with Android Studio 3.6.1](../Maintenance/UpdateToNewVersion.md)
+- [Android Studio 3.6.1 ile APK oluşturma](../SettingUpAaps/BuildingAaps.md)
+- [Üretici yazılımı v3 olan DanaRS](../CompatiblePumps/DanaRS-Insulin-Pump.md) **şu anda AAPS ile kullanılamaz!**
+- [Yayma bolus ve açık döngüye geçiş](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Android Studio 3.6.1 ile APK güncelleme](../Maintenance/UpdateToNewVersion.md)
 
-**February 2020**
+**Şubat 2020**
 
-- Automation caveats
-- [Autosens](#Open-APS-features-autosens) - short explanation
-- Careportal alternatives
-- [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) feature - closed loop will be disabled
-- New [Local Profile plugin](../SettingUpAaps/ConfigBuilder.md)
-- Sample Setup - update Dexcom G6
-- [Version 2.6.0](#Releasenotes-version-2-6-0) - major new features
-- [Wear complications](../WearOS/WearOsSmartwatch.md)
+- Otomasyon uyarıları
+- [Otoduyarlılık](#Open-APS-features-autosens) - kısa açıklama
+- Bakım portalı alternatifleri
+- [Yayma bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) özelliği - kapalı döngü devre dışı bırakılır
+- Yeni [Yerel Profil eklentisi](../SettingUpAaps/ConfigBuilder.md)
+- Örnek Kurulum - Dexcom G6 güncellemesi
+- [Sürüm 2.6.0](#Releasenotes-version-2-6-0) - önemli yeni özellikler
+- [Wear komplikasyonları](../WearOS/WearOsSmartwatch.md)
 
-**January 2020**
+**Ocak 2020**
 
-- [Manual carb correction](#screens-bolus-carbs) for faulty carb entries
-- [Image size](../SupportingAaps/HowToEditTheDocs.md) when editing docs
+- Hatalı karbonhidrat girişleri için [elle karbonhidrat düzeltmesi](#screens-bolus-carbs)
+- Dokümanları düzenlerken [resim boyutu](../SupportingAaps/HowToEditTheDocs.md)
 
-**December 2019**
+**Aralık 2019**
 
-- [Android Auto](../RemoteFeatures/AndroidAuto.md) - setup with screenshots
-- [Accu-Chek Insight & Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - workaround for usage
-- [Glimp](#Config-Builder-bg-source) - version 4.15.57 and newer supported
-- [Watchfaces](../WearOS/WearOsSmartwatch.md) - major update, way more details
-- [Watchface complications](#Watchfaces-complications) - use your favorite watchface with AAPS data
+- [Android Auto](../RemoteFeatures/AndroidAuto.md) - ekran görüntüleriyle kurulum
+- [Accu-Chek Insight & OtoAyar](#Accu-Chek-Insight-Pump-settings-in-aaps) - kullanım için geçici çözüm
+- [Glimp](#Config-Builder-bg-source) - 4.15.57 ve daha yeni sürümler desteklenir
+- [Saat arayüzleri](../WearOS/WearOsSmartwatch.md) - büyük güncelleme, çok daha fazla ayrıntı
+- [Saat arayüzü komplikasyonları](#Watchfaces-complications) - en sevdiğiniz saat arayüzünü AAPS verileriyle kullanın
 
-**November 2019**
+**Kasım 2019**
 
-- [Automation - deactivate when disabling loop](../DailyLifeWithAaps/Automations.md)
-- [Dexcom G6 replace transmitter update](#xdrip-replace-transmitter)
-- [Extended bolus - why they do not work in a loop context](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [FAQ - sports](#FAQ-sports)
-- [Homescreen - lines on graph](#aaps-screens-main-graph)
-- [Insight - Disable absolute values in NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [Medtronic pump - possible double entries](../CompatiblePumps/MedtronicPump.md)
-- [New Freestyle Libre 2 tutorial](../CompatibleCgms/Libre2.md)
-- [Profile switch with percentage - example](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
-- [SMS commands update](../RemoteFeatures/SMSCommands.md)
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- [Troubleshooting - link collection](../GettingHelp/GeneralTroubleshooting.md)
-- Update - quick walk-through for experienced users
-- Docs - update [edit](#edit-the-docs-code-syntax) and [translation](#translations-translation-of-the-documentation).
+- [Otomasyon - döngü devre dışı bırakıldığında devre dışı kalır](../DailyLifeWithAaps/Automations.md)
+- [Dexcom G6 verici değiştirme güncellemesi](#xdrip-replace-transmitter)
+- [Yayma bolus - döngüde neden çalışmaz](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [SSS - spor](#FAQ-sports)
+- [Ana ekran - grafikteki çizgiler](#aaps-screens-main-graph)
+- [Insight - NS Client'ta mutlak değerleri devre dışı bırakma](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [Medtronic pompa - olası çift girişler](../CompatiblePumps/MedtronicPump.md)
+- [Yeni Freestyle Libre 2 eğitimi](../CompatibleCgms/Libre2.md)
+- [Yüzde ile profil değişimi - örnek](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
+- [SMS komutları güncellemesi](../RemoteFeatures/SMSCommands.md)
+- [Android Studio'da Sorun Giderme](../GettingHelp/TroubleshootingAndroidStudio.md)
+- [Sorun giderme - bağlantı koleksiyonu](../GettingHelp/GeneralTroubleshooting.md)
+- Güncelleme - deneyimli kullanıcılar için hızlı gözden geçirme
+- Dokümanlar - [düzenleme](#edit-the-docs-code-syntax) ve [çeviri](#translations-translation-of-the-documentation) güncellemesi.
 
-**October 2019**
+**Ekim 2019**
 
-- [AAPS version 2.5](#Releasenotes-version-2-5-0) updates (especially on [update page](../Maintenance/UpdateToNewVersion.md))
-- [Accu-Chek Insight - log options](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [COB calculation on separate page](../DailyLifeWithAaps/CobCalculation.md)
-- [COB - wrong COB value detection](#CobCalculation-detection-of-wrong-cob-values)
-- [Dexcom G6 specific troubleshooting](#DexcomG6-troubleshooting-g6)
-- [Objectives update version 2.5](../SettingUpAaps/CompletingTheObjectives.md)
-- [Preferences update](../SettingUpAaps/Preferences.md)
-- [SGLT-2 inhibitors - do not use when looping](#PreparingForAaps-no-sglt-2-inhibitors)
-- [SMS Commands Troubleshooting](#SMSCommands-troubleshooting)
-- [xDrip - update G6 transmitter replacement](#xdrip-replace-transmitter)
+- [AAPS sürüm 2.5](#Releasenotes-version-2-5-0) güncellemeleri (özellikle [güncelleme sayfasında](../Maintenance/UpdateToNewVersion.md))
+- [Accu-Chek Insight - günlük seçenekleri](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [AKRB hesaplaması ayrı sayfada](../DailyLifeWithAaps/CobCalculation.md)
+- [AKRB - yanlış AKRB değerinin algılanması](#CobCalculation-detection-of-wrong-cob-values)
+- [Dexcom G6'ya özel sorun giderme](#DexcomG6-troubleshooting-g6)
+- [Görevler güncellemesi sürüm 2.5](../SettingUpAaps/CompletingTheObjectives.md)
+- [Tercihler güncellemesi](../SettingUpAaps/Preferences.md)
+- [SGLT-2 inhibitörleri - döngü kullanırken kullanmayın](#PreparingForAaps-no-sglt-2-inhibitors)
+- [SMS Komutlarında Sorun Giderme](#SMSCommands-troubleshooting)
+- [xDrip - G6 verici değiştirme güncellemesi](#xdrip-replace-transmitter)
 
-**September 2019**
+**Eylül 2019**
 
-- [Automate](../DailyLifeWithAaps/Automations.md)
-- [Bolus calculator](#AapsScreens-wrong-cob-detection) - slow carb absorption
-- [Nightscout security](#Nightscout-security-considerations)
-- [Profile timeshift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (more details)
-- [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md)
-- [What is a closed loop system?](#Introduction-what-does-hybrid-closed-loop-mean)
+- [Otomasyon](../DailyLifeWithAaps/Automations.md)
+- [Bolus hesaplayıcısı](#AapsScreens-wrong-cob-detection) - yavaş karbonhidrat emilimi
+- [Nightscout güvenliği](#Nightscout-security-considerations)
+- [Profil zaman kaydırma](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (daha fazla ayrıntı)
+- [Uzaktan İzleme](../RemoteFeatures/RemoteMonitoring.md)
+- [Kapalı döngü sistemi nedir?](#Introduction-what-does-hybrid-closed-loop-mean)
 
-**August 2019**
+**Ağustos 2019**
 
-- Dexcom G6 patched app region
-- [Dexcom G6 new transmitter](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
-- What do I need? - new structure & additional information
-- New structure
+- Dexcom G6 yamalı uygulama bölgesi
+- [Dexcom G6 yeni verici](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
+- İhtiyacım olanlar neler? - yeni yapı & ek bilgiler
+- Yeni yapı
 ```

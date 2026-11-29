@@ -12,7 +12,7 @@ We recommend using Nightscout.
 (SettingUpTheReportingServer-nightscout)=
 ## Nightscout
 
-Nightscout is a web application that can log and display your CGM data and **AAPS** data and creates reports. It is a powerful platform which has been integrated into **AAPS** for many years. It enables users and caregivers to track the patient's diabetes data in near real-time (only a few seconds may pass between data reception and data provision if there is a sufficient Internet connection between all components involved). It also carries the remote commands that caregivers send to **AAPS** from **AAPSClient** (see [Master ↔ Client control](#client-master-control)).
+Nightscout is a web application that can log and display your CGM data and **AAPS** data and creates reports. It is a powerful platform which has been integrated into **AAPS** for many years. Sen avulla käyttäjät ja heidän omaisensa voivat seurata potilaan diabetestietoja lähes reaaliajassa (tietojen vastaanoton ja tietojen saataville tulon välillä voi kulua vain muutama sekunti, jos kaikkien osien välillä on riittävä Internet-yhteys). Sen kautta kulkevat myös etäkomennot, joita omaiset lähettävät **AAPS**:lle **AAPSClient**-sovelluksesta (katso [Master ↔ Client -ohjaus](#client-master-control)).
 
 Nightscout is provided as open-source software. Anyone can create and operate a Nightscout server, using either free or paid-for services.
 
@@ -44,7 +44,7 @@ Tidepool has been available in **AAPS** since version 3.2 which was released in 
 
 ```{admonition} Tidepool with **AAPS** is only for reporting
 :class: danger
-As there is a delay of three hours between data income and data reporting when using **AAPS**, Tidepool is not suitable for sharing real-time information with caregivers.  
+Koska **AAPS**:ää käytettäessä tietojen saapumisen ja raportoinnin välillä on kolmen tunnin viive, Tidepool ei sovellu reaaliaikaisten tietojen jakamiseen omaisten kanssa.  
 On the other hand, Tidepool can be a great solution for sharing reports with a patient's endocrinologist if Nightscout is not an accepted solution.  
 ```
 
@@ -59,4 +59,4 @@ You do **not** need to use the uploader app to Tidepool: **AAPS** will upload bl
 
 ## Next step
 
-Once you have set up your reporting server, you can configure **AAPS** on your phone with the [Setup Wizard](./SetupWizard.md), which will also link **AAPS** to your reporting server.
+Kun olet ottanut raportointipalvelimen käyttöön, voit määrittää **AAPS**:n puhelimessasi [ohjatulla käyttöönotolla](./SetupWizard.md), joka myös yhdistää **AAPS**:n raportointipalvelimeesi.

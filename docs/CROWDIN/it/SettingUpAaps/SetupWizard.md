@@ -182,7 +182,7 @@ When you are done, press "**NEXT**" to go to the next screen.
 
 Questa schermata compare solo quando **AAPS** trova nella directory **AAPS** impostazioni esportate in precedenza ("Trovate impostazioni memorizzate"), per esempio quando reinstalli l'app o passi a un nuovo telefono.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Per ripristinare la configurazione precedente, premi "**Importa impostazioni**" — vedi [Creare e ripristinare i backup](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - Per iniziare con una nuova configurazione, premi "**AVANTI**" e continua con la Configurazione guidata.
 
 ![Import settings](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Press "**Nightscout URL**" and enter your personal Nightscout server address (th
 
 Premi "**Token di accesso Nightscout**" e inserisci il token di accesso del tuo server Nightscout. Senza questo token l'accesso non funziona. If you don't have it yet, please check the documentation for setting up the reporting server.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Lascia attivo "**Usa websockets**" per la comunicazione in tempo reale con Nightscout. I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni.
 
 The remaining sections can be left at their defaults for now. They are described here so you know where to find them later:
 

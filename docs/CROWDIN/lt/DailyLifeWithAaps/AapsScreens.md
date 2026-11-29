@@ -422,9 +422,9 @@ Naujas grafikas pridedamas po kitais – čia antrasis papildomas grafikas su **
 
 Daugumai naudotojų pakanka tokios papildomų grafikų konfigūracijos:
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* 1 grafikas su AIO, BAZ
+* 2 grafikas su AAO ir jautrumo pokyčiais
+* 3 grafikas su nuokrypiais ir glikemijos įtaka (KGĮ).
 
 #### Visas insulinas (ABS)
 

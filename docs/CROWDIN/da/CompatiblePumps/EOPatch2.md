@@ -37,11 +37,11 @@ Der er tre indstillinger:
 
 ![Indstillinger for EOPatch2](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Advarsler om lavt reservoir
 
 Der vises en advarsel, når den insulin, der er tilbage i patchen, falder til denne mængde eller mindre. Du kan sætte den fra 10 til 50 IE, i trin på 5 IE. Standard er 10 IE.
 
-### Patch Expiration Reminder
+### Påmindelse om Patch-udløb
 
 Minder dig om, hvor lang tid der er tilbage, før den nuværende patch udløber. Du kan sætte den fra 1 til 24 timer, i trin på 1 time. Standard er 4 timer.
 

@@ -36,17 +36,17 @@
 
 Если вы используете AAPS, обязательно включите трансляцию в настройках Inter-App в xDrip, чтобы данные передавались в AAPS.
 
-→ Hamburger Menu (1) → Settings (2) → Inter-app settings (3) → Broadcast locally **ON** (4)
+→ Сэндвич-меню (1) → Настройки (2) → Настройки интеграций с приложениями (3) → Локальная трансляция данных **ВКЛ** (4)
 
 Чтобы значения в AAPS совпадали со значениями в xDrip, включите `Send the displayed glucose value` (5).
 
-Enable Compatible Broadcast (6).
+Включите совместимую трансляцию (6).
 
 ![Основные настройки xDrip 4](../images/xDrip_Basic4.png)
 
 Если вы также включили `Accept treatments` в xDrip и `Enable broadcasts to xDrip` в модуле xDrip в AAPS, то xDrip будет получать от AAPS данные об инсулине, углеводах и базальной скорости.
 
-Если включить `Accept Calibrations`, xDrip будет использовать калибровки из AAPS. Be careful when you use this feature with Dexcom sensors: read [this](https://navid200.github.io/xDrip/docs/Calibrate-G6.html) first.
+Если включить `Accept Calibrations`, xDrip будет использовать калибровки из AAPS. Будьте осторожны при использовании этой функции с сенсорами Dexcom: сначала прочитайте [это](https://navid200.github.io/xDrip/docs/Calibrate-G6.html).
 
 Не забудьте отключить Import Sounds, чтобы xDrip не проигрывал мелодию каждый раз, когда AAPS отправляет изменение базала или профиля.
 
@@ -57,11 +57,11 @@ Enable Compatible Broadcast (6).
 #### Установить получателя
 
 - Если есть проблемы с локальной трансляцией (AAPS не получает значения ГК из xDrip), перейдите → Сэндвич-меню (1) → Настройки (2) → Настройки интеграций с приложениями (3) → Identify receiver (7) и введите `info.nightscout.androidaps` для сборки AAPS (если вы используете сборку PumpControl, введите вместо этого `info.nightscout.aapspumpcontrol`!!).
-- Внимание: Автокоррекция, как правило, меняет i на прописную букву. **Используйте только строчные буквы** при вводе `info.nightscout.androidaps` (или `info.nightscout.aapspumpcontrol` для PumpControl). Capital I would prevent the App from receiving BG values from xDrip.
+- Внимание: Автокоррекция, как правило, меняет i на прописную букву. **Используйте только строчные буквы** при вводе `info.nightscout.androidaps` (или `info.nightscout.aapspumpcontrol` для PumpControl). Прописная I не позволит AAPS получать данные ГК из xDrip.
     
     ![xDrip Basic Inter-app Settings Identify receiver](../images/xDrip_InterApp_NS.png)
 
-## Use AAPS to calibrate in xDrip
+## Используйте AAPS для калибровки в xDrip
 
 - Если вы хотите калибровать xDrip через AAPS, то в xDrip перейдите в Settings → Interapp Compatibility → Accept Calibrations и выберите ON. 
 - Другие варианты см. в Настройках → Менее распространенные настройки → Расширенная калибровка/Дополнительные параметры калибровки.
@@ -87,7 +87,7 @@ Enable Compatible Broadcast (6).
 
 #### Запуск, остановка и замена сенсоров
 
-Follow the instructions:
+Следуйте инструкциям:
 
 - [Запуск трансмиттера G6 или ONE](https://navid200.github.io/xDrip/docs/Starting-G6.html)
 - [Остановка и запуск сенсора G6 или ONE](https://navid200.github.io/xDrip/docs/Dexcom/StartG6Sensor.html)
@@ -119,7 +119,7 @@ Follow the instructions:
 
 ## Libre 1
 
-- Setup your NFC to Bluetooth bridge in xDrip
+- Настройте мост NFC - Bluetooth в xDrip
     
     → Сэндвич-меню (1) → Настройки (2) →Менее распространенные настройки (3) → Настройки Bluetooth (4)
 
@@ -168,7 +168,7 @@ Follow the instructions:
     
     ![xDrip: запуск трансмиттера Libre и сенсора 2](../images/xDrip_Libre_Transmitter02.png)
 
-- Start the sensor in xDrip.
+- Запустите сенсор в xDrip.
     
         {admonition} Предупреждение о безопасности
         :class: warning

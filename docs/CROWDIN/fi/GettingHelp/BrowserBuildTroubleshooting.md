@@ -94,7 +94,7 @@ Right after the repository is created, GitHub may not have read its workflow fil
 
 ### Step 5: the app
 
-- **No Download link, or the GitHub app opened**: the GitHub app cannot download builds. Open the build in Chrome as explained in [step 5](#aaps-builder-step5). To stop GitHub links opening in the app: Android **Settings** → **Apps** → **GitHub** → **Open by default** → turn off **Open supported links**.
+- **No Download link, or the GitHub app opened**: the GitHub app cannot download builds. Open the build in Chrome as explained in [step 5](#aaps-builder-step5). Jotta GitHub-linkit eivät avaudu sovelluksessa: Androidin **Asetukset** → **Sovellukset** → **GitHub** → **Avaa oletuksena** → kytke pois **Avaa tuetut linkit**.
 
 ## AAPS-CI Troubleshooting
 
@@ -130,7 +130,7 @@ Asking for help? Share the name of the failed step and the error lines (a screen
 (aaps-ci-update-secret)=
 #### Update a secret
 
-Many fixes mean replacing the value of a secret. In your GitHub copy of AndroidAPS, go to **Settings** → **Secrets and variables** → **Actions** and tap the pencil next to the secret.
+Many fixes mean replacing the value of a secret. Siirry AndroidAPS-kopiossasi GitHubissa kohtaan **Settings** → **Secrets and variables** → **Actions** ja napauta secretin vieressä olevaa kynää.
 
 ![Secrets list](../images/Building-the-App/CI/aaps_ci_secret_update_1.png)
 
@@ -183,7 +183,7 @@ Tap **Re-run jobs**. You can also start a new build from **Run workflow** as usu
 
   ![aaps_ci_google_access_3](../images/Building-the-App/CI/aaps_ci_google_access_3.png)
 
-  - Tap **Confirm**.
+  - Napauta **Vahvista**.
 
   ![aaps_ci_google_access_4](../images/Building-the-App/CI/aaps_ci_google_access_4_confirm.png)
 

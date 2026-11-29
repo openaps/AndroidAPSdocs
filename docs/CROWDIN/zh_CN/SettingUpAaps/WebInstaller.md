@@ -1,71 +1,71 @@
 (web-installer)=
 
-# AAPS web installer
+# AAPS 网页安装器
 
-Install the **AAPS** APK you built onto your Android phone, straight from this browser, over a USB cable. No command line, nothing to download. Installed this way (the ADB way), apps are **exempt from Google's Android developer verification**.
+直接在此浏览器中，通过 USB 数据线，把您构建的 **AAPS** APK 安装到您的 Android 手机上。不需要命令行，不需要下载任何东西。用这种方式（ADB 方式）安装的应用**不受 Google Android 开发者验证的限制**。
 
 ```{admonition} This page runs entirely in your browser
 :class: tip
 
-Your APK file and your phone's data never leave this computer: the page cannot send data anywhere (its *Content-Security-Policy* blocks all uploads; you can check this in the browser's developer tools, Network tab). Only ever use this page at its official address, linked from [Transferring and installing AAPS](#android-developer-verification-web) in the **AAPS** documentation.
+您的 APK 文件和手机数据永远不会离开这台电脑：本页面不能把数据发送到任何地方（它的 *Content-Security-Policy* 会阻止所有上传；您可以在浏览器的开发者工具的 Network（网络）标签中检查这一点）。请只在官方地址使用本页面，该地址的链接在 **AAPS** 文档的 [在智能手机上传输和安装AAPS](#android-developer-verification-web) 中。
 ```
 
 <noscript>
 
-**JavaScript is disabled.** This page needs JavaScript to talk to your phone.
+**JavaScript 已被禁用。** 本页面需要 JavaScript 才能与您的手机通讯。
 
 </noscript>
 
 <div id="aapsi-unsupported" class="aapsi-box aapsi-error" hidden>
 
-**This browser cannot talk to USB devices.** Please open this page in **Google Chrome**, **Microsoft Edge** or **Opera**, on a computer or an Android device. Firefox, Safari and all iPhone browsers do not support WebUSB.
+**此浏览器无法与 USB 设备通讯。** 请在电脑或 Android 设备上，用 **Google Chrome**、**Microsoft Edge** 或 **Opera** 打开本页面。 Firefox、Safari 以及所有 iPhone 浏览器都不支持 WebUSB。
 
 </div>
 
 (web-installer-prepare)=
 
-## Step 1 – Before you start
+## 第 1 步 – 开始之前
 
-- **Enable USB debugging** on the phone (one-time setup):
-  - Go to **Settings** > **About phone** and tap **Build number** seven times, until the phone confirms you are a developer.
-  - Back in the main **Settings**, open **Developer options** and switch on **USB debugging**.
-- Connect the phone with a **data-capable USB cable** (some charging cables cannot transfer data: if the phone is never detected, try another cable).
-- **Close Android Studio** and any other program that uses ADB: only one program can talk to the phone at a time.
-- Have your **AAPS APK file** ready on this computer (for the browser build, download it from your Google Drive first).
+- 在手机上**启用 USB 调试**（只需设置一次）：
+  - 进入 **设置** > **关于手机**，点击 **版本号** 七次，直到手机确认您已处于开发者模式。
+  - 回到 **设置** 主界面，打开 **开发者选项**，然后开启 **USB 调试**。
+- 用**支持数据传输的 USB 数据线**连接手机（有些充电线不能传输数据：如果一直检测不到手机，请换一根线试试）。
+- **关闭 Android Studio** 以及其他使用 ADB 的程序：同一时间只能有一个程序与手机通讯。
+- 在这台电脑上准备好您的 **AAPS APK 文件**（如果是浏览器构建，请先从您的 Google Drive 下载）。
 
-No computer? This page also works from Chrome on *another Android phone*, connected with a USB-C to USB-C cable.
+没有电脑？本页面也可以在*另一部 Android 手机*的 Chrome 中使用，用 USB-C 转 USB-C 数据线连接。
 
 (web-installer-connect)=
 
-## Step 2 – Connect your phone
+## 第 2 步 – 连接您的手机
 
-Click the button, then pick your phone in the list the browser shows.
+点击按钮，然后在浏览器显示的列表中选择您的手机。
 
-<button class="aapsi-btn" type="button" id="aapsi-connect-btn">Connect phone</button> <button class="aapsi-btn aapsi-secondary" type="button" id="aapsi-disconnect-btn" hidden>Disconnect</button>
+<button class="aapsi-btn" type="button" id="aapsi-connect-btn">连接手机</button> <button class="aapsi-btn aapsi-secondary" type="button" id="aapsi-disconnect-btn" hidden>断开连接</button>
 
 <span class="aapsi-status" id="aapsi-connect-status"></span>
 
 <div class="aapsi-box aapsi-warn" id="aapsi-authorize-hint" hidden>
 
-**Look at your phone now:** tap **Allow** on the "Allow USB debugging?" message, and tick *"Always allow from this computer"*. Don't see it? Unlock the phone's screen, or unplug and replug the cable.
+**现在请看您的手机：** 在“允许 USB 调试吗？”消息中点击 **允许**，并勾选 *“始终允许使用这台计算机进行调试”*。没有看到？解锁手机屏幕，或拔下数据线再重新插上。
 
 </div>
 
 <div id="aapsi-connect-help" hidden>
 
-```{admonition} The phone doesn't show up, or connecting fails?
+```{admonition} 手机没有显示，或连接失败？
 :class: note
 
-- Check that **USB debugging** is on ([step 1](#web-installer-prepare)) and the cable is a data cable.
-- Close **Android Studio**, or run `adb kill-server` if you have ADB installed, then unplug and replug the phone.
-- On Windows, an OEM USB driver installed for your phone can also hold the connection: unplug other Android tools and try again.
+- 检查 **USB 调试** 是否已开启（[第 1 步](#web-installer-prepare)），以及数据线是否支持数据传输。
+- 关闭 **Android Studio**，如果您装有 ADB，也可以运行 `adb kill-server`，然后拔下手机再重新插上。
+- 在 Windows 上，为您的手机安装的厂商（OEM）USB 驱动程序也可能占用连接：拔下其他 Android 工具后再试一次。
 ```
 
 </div>
 
 (web-installer-file)=
 
-## Step 3 – Choose your AAPS APK file
+## 第 3 步 – 选择您的 AAPS APK 文件
 
 <input type="file" id="aapsi-apk-input" accept=".apk" disabled />
 
@@ -73,11 +73,11 @@ Click the button, then pick your phone in the list the browser shows.
 
 (web-installer-install)=
 
-## Step 4 – Install
+## 第 4 步 – 安装
 
-Updating an existing **AAPS**? All its settings and history are kept, exactly like `adb install -r`.
+要更新已有的 **AAPS**？它的所有设置和历史记录都会保留，与 `adb install -r` 完全一样。
 
-<button class="aapsi-btn" type="button" id="aapsi-install-btn" disabled>Install on phone</button>
+<button class="aapsi-btn" type="button" id="aapsi-install-btn" disabled>安装到手机</button>
 
 <div id="aapsi-progress-wrap" hidden>
 
@@ -88,7 +88,7 @@ Updating an existing **AAPS**? All its settings and history are kept, exactly li
 
 <div class="aapsi-box aapsi-success" id="aapsi-result-success" hidden>
 
-**AAPS is installed.** You can unplug the phone. If this was your first installation, continue with the [Setup Wizard](SetupWizard.md).
+**AAPS 已安装。** 您可以拔下手机了。如果这是您第一次安装，请继续进行[设置向导](SetupWizard.md)。
 
 </div>
 
@@ -96,7 +96,7 @@ Updating an existing **AAPS**? All its settings and history are kept, exactly li
 
 <span id="aapsi-error-message"></span>
 
-Technical details:
+技术细节：
 
 <pre id="aapsi-error-details"></pre>
 
@@ -104,37 +104,37 @@ Technical details:
 
 ----
 
-Part of the **AAPS** documentation. Built on the open-source [Tango (ya-webadb)](https://github.com/yume-chan/ya-webadb) libraries (MIT license). Page source and build instructions: [openaps/AndroidAPSdocs](https://github.com/openaps/AndroidAPSdocs).
+**AAPS** 文档的一部分。基于开源的 [Tango (ya-webadb)](https://github.com/yume-chan/ya-webadb) 库构建（MIT 许可证）。页面源代码和构建说明：[openaps/AndroidAPSdocs](https://github.com/openaps/AndroidAPSdocs)。
 
-**AAPS** is a DIY system, not a commercial product: you build it, you install it, you are responsible for it. This page is provided by the community without any warranty.
+**AAPS** 是一个 DIY 系统，不是商业产品：由您构建，由您安装，由您负责。本页面由社区提供，不提供任何保证。
 
 <div id="aapsi-msgs" hidden>
 
-- <span data-aapsi-msg="noDetails">(no further details)</span>
-- <span data-aapsi-msg="errSignature">This APK was built with a different signing key than the AAPS already installed on the phone. Use the same keystore as before, or export your AAPS settings and uninstall the old AAPS first (uninstalling loses all its settings and history: export first!).</span>
-- <span data-aapsi-msg="errDowngrade">The phone already has a newer version of this app. To go back to an older version, export your settings and uninstall the current app first.</span>
-- <span data-aapsi-msg="errStorage">There is not enough free storage on the phone. Free up some space and try again.</span>
-- <span data-aapsi-msg="errInvalidApk">The phone does not recognize this file as a valid APK. Check that you selected the right file and that the download completed.</span>
-- <span data-aapsi-msg="errOldSdk">The Android version on this phone is too old for this APK.</span>
-- <span data-aapsi-msg="errCanceled">The installation was declined on the phone. Watch the phone's screen and allow the installation when asked.</span>
-- <span data-aapsi-msg="errBusy">Another program is using the phone's ADB connection. Close Android Studio (or run "adb kill-server"), unplug and replug the cable, then try again.</span>
-- <span data-aapsi-msg="errLost">The connection to the phone was lost. Check the cable, then connect again.</span>
-- <span data-aapsi-msg="errGeneric">The installation failed. See the technical details below, and ask for help on the AAPS community channels if needed.</span>
-- <span data-aapsi-msg="errDisconnectedDuringInstall">The phone was disconnected during the installation. Reconnect it and try again: nothing is broken.</span>
-- <span data-aapsi-msg="waitingPick">Waiting for you to pick a device…</span>
-- <span data-aapsi-msg="noDevice">No device selected. Is USB debugging enabled, and is the cable a data cable?</span>
-- <span data-aapsi-msg="connecting">Connecting…</span>
-- <span data-aapsi-msg="phoneDisconnected">The phone was disconnected.</span>
-- <span data-aapsi-msg="androidDevice">Android device</span>
-- <span data-aapsi-msg="connectedTo">Connected to {name}.</span>
-- <span data-aapsi-msg="couldNotConnect">Could not connect.</span>
-- <span data-aapsi-msg="disconnected">Disconnected.</span>
-- <span data-aapsi-msg="notApk">"{file}" is not an .apk file. Please select the AAPS APK you built.</span>
-- <span data-aapsi-msg="emptyFile">This file is empty. Please check the download and select it again.</span>
-- <span data-aapsi-msg="notRealApk">"{file}" does not look like a real APK file. Did you select the right file?</span>
-- <span data-aapsi-msg="selected">Selected: {file} ({size})</span>
-- <span data-aapsi-msg="copying">Copying to phone… {done} of {total}</span>
-- <span data-aapsi-msg="installingOnPhone">Installing on the phone… (this can take a minute)</span>
+- <span data-aapsi-msg="noDetails">（没有更多细节）</span>
+- <span data-aapsi-msg="errSignature">此 APK 的签名密钥与手机上已安装的 AAPS 不同。请使用与以前相同的密钥库（keystore），或者先导出您的 AAPS 设置，再卸载旧的 AAPS（卸载会丢失它的所有设置和历史记录：请先导出！）。</span>
+- <span data-aapsi-msg="errDowngrade">手机上已经有此应用的较新版本。要回到较旧的版本，请先导出您的设置，再卸载当前的应用。</span>
+- <span data-aapsi-msg="errStorage">手机上没有足够的可用存储空间。请释放一些空间，然后再试一次。</span>
+- <span data-aapsi-msg="errInvalidApk">手机不能把此文件识别为有效的 APK。请检查您是否选择了正确的文件，以及下载是否已完成。</span>
+- <span data-aapsi-msg="errOldSdk">此手机的 Android 版本太旧，无法安装此 APK。</span>
+- <span data-aapsi-msg="errCanceled">安装在手机上被拒绝了。请留意手机屏幕，在询问时允许安装。</span>
+- <span data-aapsi-msg="errBusy">另一个程序正在使用手机的 ADB 连接。关闭 Android Studio（或运行 "adb kill-server"），拔下数据线再重新插上，然后再试一次。</span>
+- <span data-aapsi-msg="errLost">与手机的连接已断开。请检查数据线，然后重新连接。</span>
+- <span data-aapsi-msg="errGeneric">安装失败。请查看下方的技术细节，如有需要，请在 AAPS 社区频道中寻求帮助。</span>
+- <span data-aapsi-msg="errDisconnectedDuringInstall">安装过程中手机断开了连接。请重新连接，然后再试一次：没有任何东西损坏。</span>
+- <span data-aapsi-msg="waitingPick">正在等待您选择设备…</span>
+- <span data-aapsi-msg="noDevice">未选择设备。 USB 调试是否已启用？数据线是否支持数据传输？</span>
+- <span data-aapsi-msg="connecting">正在连接…</span>
+- <span data-aapsi-msg="phoneDisconnected">手机已断开连接。</span>
+- <span data-aapsi-msg="androidDevice">Android 设备</span>
+- <span data-aapsi-msg="connectedTo">已连接到 {name}。</span>
+- <span data-aapsi-msg="couldNotConnect">无法连接。</span>
+- <span data-aapsi-msg="disconnected">已断开连接。</span>
+- <span data-aapsi-msg="notApk">“{file}”不是 .apk 文件。请选择您构建的 AAPS APK。</span>
+- <span data-aapsi-msg="emptyFile">此文件是空的。请检查下载，然后重新选择它。</span>
+- <span data-aapsi-msg="notRealApk">“{file}”看起来不像真正的 APK 文件。您选择的文件正确吗？</span>
+- <span data-aapsi-msg="selected">已选择：{file} ({size})</span>
+- <span data-aapsi-msg="copying">正在复制到手机… {done} / {total}</span>
+- <span data-aapsi-msg="installingOnPhone">正在安装到手机…（这可能需要一分钟）</span>
 - <span data-aapsi-msg="megabytes">{n} MB</span>
 
 </div>

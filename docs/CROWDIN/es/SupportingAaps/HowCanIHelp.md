@@ -8,13 +8,13 @@ Los desarrolladores son padres, madres, cuidadores, familiares y personas con di
 
 (donate-to-aaps)=
 
-### How can I donate?
+### ¿Cómo puedo donar?
 
-You can support **AAPS** in several ways:
+Puedes apoyar a **AAPS** de varias formas:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** dona en [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** ayuda a financiar el trabajo para que AAPS obtenga la certificación como producto sanitario en [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** envía a esta dirección **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## ¡Sé escribir código! ¿Cómo puedo participar?
 
@@ -33,7 +33,7 @@ Si traduces algo por primera vez, empieza por traducir los textos de la app, por
 
 También puedes empezar a traducir la documentación al mismo tiempo o más tarde.
 
-You can check the state of translations for the languages app and documentation [here](StateOfTranslations.md).
+Puedes ver el estado de las traducciones de la app y de la documentación para cada idioma [aquí](StateOfTranslations.md).
 
 * Si quieres traducir **la app** a otros idiomas (gracias), usa [crowdin](https://crowdin.com/project/androidaps).
 * Si quieres traducir **la documentación** a otros idiomas (gracias), usa [crowdin](https://crowdin.com/project/androidapsdocs). 

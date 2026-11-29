@@ -379,7 +379,7 @@ When using NSClientV3, all uploaders must use the Nightscout API v3. If another 
 - In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API) and enter it in the **Nightscout access token** (not your API Secret!). On **AAPSClient** you can scan the main phone's QR code instead, which sets up a token of the client's own. A client paired with the PIN gets its own token from the main phone after pairing. See [The client's own Nightscout token](#client-master-control-own-token).
 - This enables data to be read and written between both the Nightscout website and **AAPS**.
 - Verificați temeinic să nu existe greșeli de scriere în aceste setări, în cazul în care nu puteți îndeplini Obiectivul 1.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Lăsați „Utilizați websockets” activat (recomandat). Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane.
 
 (Preferences-nsclient-synchronization)=
 ### Sincronizare
@@ -479,19 +479,19 @@ Setările ar trebui să fie de la sine înțelese.
 
 **Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Swiping the alarm notification away in the notification tray mutes the alarm. Când deschideți **AAPS** mai târziu, o alarmă la care nu ați răspuns este afișată din nou.
+Când sună o alarmă, ecranul alarmei oferă **Amuțiți pentru 5 minute**, **Opriți sunetul** (ecranul rămâne deschis, ca să puteți citi mesajul) și **Opriți sunetul și închideți**. Swiping the alarm notification away in the notification tray mutes the alarm. Când deschideți **AAPS** mai târziu, o alarmă la care nu ați răspuns este afișată din nou.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Sunetul, volumul și vibrația alarmei
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Sunet**: sunetele alarmelor **AAPS** sunt incluse în aplicație și nu pot fi schimbate.
+- **Volum**: **AAPS** nu are o setare proprie pentru volum. Cu **Suprascrieți modul Nu Deranjați** activat, alarmele urmează volumul alarmelor telefonului. Când este dezactivat, ele urmează volumul notificărilor.
+- **Creșteți treptat volumul notificărilor** (activat implicit): alarma începe încet și devine tot mai puternică. Dezactivați-l pentru ca alarma să sune imediat la volum maxim.
+- **Vibrație**: în setările telefonului, mergeți la **Aplicații** > **AAPS** > **Notificări**. Lista **Alarme AAPS** apare acolo după prima alarmă. Apăsați pe o alarmă pentru a-i activa sau dezactiva **Vibrația**. Păstrați aceste alarme activate.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![Alarmele AAPS în setările de notificări ale telefonului](../images/preferences/settings_alarm_channels.png) ![Setarea de vibrație a unei alarme AAPS](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Alarmele de glicemie (mare, mică, fără date) vin de la aplicația CGM sau de la Nightscout: setați sunetul și vibrația lor acolo.
 
 (preferences-maintenance-settings)=
 ## Setări mentenanță

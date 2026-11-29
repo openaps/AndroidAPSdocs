@@ -78,7 +78,7 @@ If the sensor has been started with a Libreview account logged in, it is also po
 1. Install the Libre 3 app from Google Playstore
 2. Set up the Libre 3 app with the Libreview account with which the sensor was activated.
 3. Force stop the Juggluco app in the Android settings.
-4. In the Libre 3 menu, click "Start Sensor", select "Yes", "Next" and scan your sensor.
+4. Napsauta Libre 3 -valikossa ”Start Sensor” (käynnistä sensori), valitse ”Yes” (kyllä), ”Next” (seuraava) ja skannaa sensorisi.
 5. After some minutes, the BG-Values should be visible within Libre 3 App.
 
 In order to switch from the Libre 3 app to Juggluco, you need to force-stop Libre 3 app via Android settings and proceed with Step 1 & 2.

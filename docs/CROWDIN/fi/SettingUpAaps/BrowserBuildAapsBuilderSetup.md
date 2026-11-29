@@ -183,7 +183,7 @@ Want an e-mail when the build is done? GitHub only e-mails you when a build fail
 
    Getting "Page not found" (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise your username or repository name in step 1 does not match your repository: check them on github.com and type them in step 1.
 
-   To stop GitHub links opening in the app: Android Settings → Apps → GitHub → Open by default → turn off "Open supported links".
+   Jos et halua GitHub-linkkien avautuvan sovelluksessa: Androidin Asetukset → Sovellukset → GitHub → Avaa oletuksena → poista käytöstä ”Avaa tuetut linkit”.
 3. Tap the newest build with a green check ✅.
 4. Scroll down to the build summary and tap the big link "📱 Download AAPS …" (or scroll further down to "Artifacts" and tap aaps-….apk). Scroll with your finger on the text, not on the diagram of the build steps.
 5. When the download is done, tap the file and choose Install. If asked, allow installing apps from this source.

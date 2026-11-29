@@ -11,7 +11,7 @@
 
 ```{admonition} Which devices can run AAPSClient?
 :class: note
-From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. See the [table of downloads by device](#aapsclient-platforms).
+Nuo **AAPS** 4 versijos **AAPSClient** veikia Android telefonuose ir planšetėse, Wear OS laikrodžiuose ir kompiuteriuose (Windows, Mac ir Linux). iPhone telefonui paruošto failo atsisiųsti nėra: programėlę susikuriate patys. Žr. [atsisiunčiamų failų pagal įrenginį lentelę](#aapsclient-platforms).
 ```
 
 ```{contents} Table of contents
@@ -36,38 +36,38 @@ Tame pačiame sekėjo telefone greta galima įdiegti iki trijų klientų program
 (aapsclient-platforms)=
 ## Kaip gauti programėlę
 
-All the ready-made files are in the *Assets* list of the latest release on [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (click *Assets* at the bottom of the release to expand it). In the table, *x.y.z* stands for the version number. Choose the file that matches your device:
+Visi paruošti failai yra naujausios versijos sąraše *Assets* puslapyje [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (versijos apačioje spustelėkite *Assets*, kad sąrašas išsiskleistų). Lentelėje *x.y.z* reiškia versijos numerį. Pasirinkite failą, tinkantį jūsų įrenginiui:
 
-| Įrenginys               | File to download                    | Notes                                                                                                                                                                                        |
-| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Install it like the main app: see [Download and installation of AAPSClient](#RemoteControl_aapsclient) and [Transferring and installing](../SettingUpAaps/TransferringAndInstallingAaps.md). |
-| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Goes with the AAPSClient app on the phone. See [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md).                                                                                          |
-| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                                    |
-| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                                       |
-| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                                        |
-| iPhone                  | none                                | There is no App Store version and no download. You build the app yourself, see [AAPSClient on an iPhone](#aapsclient-iphone).                                                                |
+| Įrenginys                       | Atsisiunčiamas failas               | Notes                                                                                                                                                                                                               |
+| ------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android telefonas arba planšetė | `app-aapsclient-release_x.y.z.apk`  | Įdiekite taip pat kaip pagrindinę programėlę: žr. [AAPSClient atsisiuntimas ir įdiegimas](#RemoteControl_aapsclient) ir [AAPS perkėlimas ir įdiegimas telefone](../SettingUpAaps/TransferringAndInstallingAaps.md). |
+| Wear OS laikrodis               | `wear-aapsclient-release_x.y.z.apk` | Naudojamas kartu su AAPSClient programėle telefone. Žr. [Wear OS išmanusis laikrodis](../WearOS/WearOsSmartwatch.md).                                                                                               |
+| Windows kompiuteris             | `AAPSClient-x.y.z.msi`              | Atidarykite failą, kad įdiegtumėte.                                                                                                                                                                                 |
+| Mac                             | `AAPSClient-x.y.z.dmg`              | Žr. pastabą apie macOS po lentele.                                                                                                                                                                                  |
+| Linux (Debian, Ubuntu)          | `aapsclient_x.y.z_amd64.deb`        | Įdiekite jį savo paketų tvarkykle.                                                                                                                                                                                  |
+| iPhone                          | none                                | App Store versijos ir atsisiunčiamo failo nėra. Programėlę susikuriate patys, žr. [AAPSClient iPhone telefone](#aapsclient-iphone).                                                                                 |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. It is a second client app that installs next to the first one, so one device can follow two people (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** is not in the release assets: build it yourself ([build variants](#browserbuild-variant)).
+**Sekate du žmones?** Kiekvienas aukščiau nurodytas failas yra ir kaip *aapsclient2* / *AAPSClient2*. Tai antra kliento programėlė, kuri įdiegiama šalia pirmosios, todėl vienu įrenginiu galima sekti du žmones (žr. [Apie AAPSClient, AAPSClient2 ir AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** versijos failuose nėra: susikurkite ją patys ([kūrimo variantai](#browserbuild-variant)).
 
-**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Leave them out.
+**Failai, kurių nereikia:** *pumpcontrol* failai (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) nėra klientas. Jų nesiųskite.
 
-**Mac: the first start.** The app is not notarized by Apple, so macOS blocks it the first time you open it. Click *Done*, then open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*.
+**Mac: pirmas paleidimas.** Programėlė nepatvirtinta (notarized) Apple, todėl macOS ją užblokuoja, kai atidarote pirmą kartą. Spustelėkite *Done*, tada atidarykite *System Settings → Privacy & Security*, slinkite žemyn ir spustelėkite *Open Anyway*.
 
-**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. Set up **Nightscout** in the client, then on the master add the client with a **PIN** and type the 8-digit PIN in the client (**Pair with master**). See [Pairing with the master](#aapsclient-pairing-with-the-master).
+**Kompiuteris: kaip prisijungti.** Kompiuteris neturi kameros, todėl QR kodo nuskaityti negalima. Kliente nustatykite **Nightscout**, tada pagrindiniame įrenginyje pridėkite klientą su **PIN** kodu ir įveskite 8 skaitmenų PIN kliente (**Susieti su pagrindiniu įrenginiu**). Žr. [Susiejimas su pagrindiniu įrenginiu](#aapsclient-pairing-with-the-master).
 
-**Same version everywhere.** The master and all its clients must run the same **AAPS** version. When you update the master, update the clients too.
+**Visur ta pati versija.** Pagrindiniame įrenginyje ir visuose jo klientuose turi veikti ta pati **AAPS** versija. Kai atnaujinate pagrindinį įrenginį, atnaujinkite ir klientus.
 
 (aapsclient-iphone)=
-### AAPSClient on an iPhone
+### AAPSClient iPhone telefone
 
-There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
+App Store nėra **AAPSClient** ir nėra paruošto failo atsisiųsti, todėl programėlę susikuriate patys:
 
-- You need a Mac with **Xcode** and an Apple developer account.
-- The project is the `ios` folder of the [AndroidAPS repository on GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
-- A build for a real iPhone is signed with your own Apple developer team. A build for the iPhone simulator does not need one.
-- There is no step-by-step guide yet. This page will be updated when there is one.
+- Jums reikia Mac kompiuterio su **Xcode** ir Apple kūrėjo paskyros.
+- Projektas yra `ios` aplankas [AndroidAPS saugykloje GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
+- Programėlė tikram iPhone pasirašoma jūsų Apple kūrėjo komandos (developer team) raktu. Programėlei iPhone simuliatoriui to nereikia.
+- Išsamios instrukcijos kol kas nėra. Kai ji atsiras, šis puslapis bus atnaujintas.
 
-The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
+iPhone versija susiejama su pagrindiniu įrenginiu taip pat kaip ir kitos. Skirtingai nei kompiuterio versijos, iPhone gali nuskaityti pagrindinio įrenginio QR kodą savo kamera.
 
 ## Pirmas paleidimas: trumpesnis sąrankos vedlys
 
@@ -75,11 +75,11 @@ Pirmą kartą paleista **AAPSClient** vykdo tą patį **Sąrankos vedlį**, kur�
 
 1. **Sveiki**, **Licencinė sutartis su naudotoju**, **Leidimai** ir **Pagrindinis slaptažodis** – taip pat kaip pagrindinėje programėlėje, žr. [AAPS sąrankos vedlys](../SettingUpAaps/SetupWizard.md).
 2. Klientas **neklausia** **vienetų** ar **žemosios / aukštosios ribos**: jis jas paima iš pagrindinio telefono, kai tik prisijungia prie Nightscout. Vėliau juos galite matyti skiltyje **Nustatymai**, kur maža **telefono piktograma** rodo, kad jie [sinchronizuojami su pagrindiniu telefonu](#client-master-config-prefs). Juos redaguoti galima tik tada, kai pagrindinis įrenginys pasiekiamas.
-3. **Nustatyti iš pagrindinio įrenginio** – pagrindiniame įrenginyje atidarykite **Valdymas → Autorizuoti klientai**, pridėkite šį telefoną su **QR kodu** ir čia bakstelėkite **Nuskaityti QR kodą**. Vienas nuskaitymas nustato Nightscout su paties šio telefono prieigos raktu, o jei kodas skirtas susiejimui, taip pat susieja telefoną. Telefonas taip pat perima pavadinimą, kuriuo buvo pridėtas pagrindiniame įrenginyje, kaip savo egzemplioriaus pavadinimą (raidės su diakritiniais ženklais tampa paprastomis raidėmis, „Miloš“ tampa „Milos“). **Po nuskaitymo sąranka baigta**: vedlys užsidaro, nes tolesni žingsniai tik parodytų, ką padarė kodas. Jei QR kodo neturite, praleiskite šį žingsnį. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
+3. **Nustatyti iš pagrindinio įrenginio** – pagrindiniame įrenginyje atidarykite **Valdymas → Autorizuoti klientai**, pridėkite šį telefoną su **QR kodu** ir čia bakstelėkite **Nuskaityti QR kodą**. Vienas nuskaitymas nustato Nightscout su paties šio telefono prieigos raktu, o jei kodas skirtas susiejimui, taip pat susieja telefoną. Telefonas taip pat perima pavadinimą, kuriuo buvo pridėtas pagrindiniame įrenginyje, kaip savo egzemplioriaus pavadinimą (raidės su diakritiniais ženklais tampa paprastomis raidėmis, „Miloš“ tampa „Milos“). **Po nuskaitymo sąranka baigta**: vedlys užsidaro, nes tolesni žingsniai tik parodytų, ką padarė kodas. Jei QR kodo neturite, praleiskite šį žingsnį. (Kompiuteryje to padaryti negalima: jis neturi kameros, žr. [Kaip gauti programėlę](#aapsclient-platforms).)
 
    ![Žingsnis Nustatyti iš pagrindinio įrenginio su mygtuku Nuskaityti QR kodą](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Ryšys** – įskiepių sąraše yra tik tai, ko reikia sekėjui (NSClientV3, xDrip+, Wear, Išorinės susietos programėlės, Garmin). Jei QR kodo nenuskaitėte, įjunkite **NSClientV3** ir įveskite **tą patį Nightscout URL** kaip pagrindiniame telefone bei prieigos raktą, įjungę **WebSocket** – tiksliai taip, kaip aprašyta skyriuje [Sinchronizacija](#RemoteControl_aapsclient). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+4. **Ryšys** – įskiepių sąraše yra tik tai, ko reikia sekėjui (NSClientV3, xDrip+, Wear, Išorinės susietos programėlės, Garmin). Jei QR kodo nenuskaitėte, įjunkite **NSClientV3** ir įveskite **tą patį Nightscout URL** kaip pagrindiniame telefone bei prieigos raktą, įjungę **WebSocket** – tiksliai taip, kaip aprašyta skyriuje [Sinchronizacija](#RemoteControl_aapsclient). Nuotoliniam valdymui iš **AAPSClient** WebSocket yra **privalomi** abiejuose telefonuose.
 
    ![Žingsnis Ryšys kliento įrenginyje](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 

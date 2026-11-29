@@ -122,7 +122,7 @@ Volg deze stappen op Android 16; bij andere versies wijkt het iets af van de sch
 
    ![settings_apps_1](../images/setup-wizard/apps_search_blue_13-14.png)    ![settings_apps_2](../images/setup-wizard/apps_search_blue_12.png)    ![settings_apps_3](../images/setup-wizard/apps_search_blue_15.png)
 
-   1. On Android 12 click on `Battery`, on Android 13+ click on `App battery usage`.
+   1. Tik op Android 12 op `Battery` (Batterij), op Android 13+ op `App battery usage` (Batterijgebruik van app).
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
@@ -172,7 +172,7 @@ Ga terug met de pijl linksboven. De wizard toont nu "**Wachtwoord ingesteld!**":
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**RAAK JE HOOFDWACHTWOORD NIET KWIJT**. Schrijf het op, _bijv._ in Google Drive. Dat is een goede plek, want Google maakt er een back-up van voor je. Je smartphone of pc kan crashen, en dan heb je misschien geen actuele kopie. Als je je hoofdwachtwoord vergeet, kan het later moeilijk zijn om je profielconfiguratie en je voortgang in de **Doelen** terug te halen. See [How to reset the master password?](#FAQ-reset-master-password)
+**RAAK JE HOOFDWACHTWOORD NIET KWIJT**. Schrijf het op, _bijv._ in Google Drive. Dat is een goede plek, want Google maakt er een back-up van voor je. Je smartphone of pc kan crashen, en dan heb je misschien geen actuele kopie. Als je je hoofdwachtwoord vergeet, kan het later moeilijk zijn om je profielconfiguratie en je voortgang in de **Doelen** terug te halen. Zie [Hoe reset ik het hoofdwachtwoord?](#FAQ-reset-master-password)
 ```
 
 Als je klaar bent, druk je op "**VOLGENDE**" om naar het volgende scherm te gaan.
@@ -182,7 +182,7 @@ Als je klaar bent, druk je op "**VOLGENDE**" om naar het volgende scherm te gaan
 
 Dit scherm wordt alleen getoond als **AAPS** eerder geëxporteerde instellingen vindt in de **AAPS**-map ("Opgeslagen instellingen gevonden"), bijvoorbeeld als je de app opnieuw installeert of naar een nieuwe telefoon overstapt.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Om je vorige configuratie terug te zetten, druk je op "**Importeer instellingen**" — zie [Instellingen exporteren & importeren](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - Om met een nieuwe configuratie te beginnen, druk je op "**VOLGENDE**" en ga je verder met de wizard.
 
 ![Importeer instellingen](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Druk op "**Nightscout URL**" en vul het adres van je eigen Nightscout-server in 
 
 Druk op "**Nightscout toegangstoken**" en vul het toegangstoken voor je Nightscout-server in. Zonder dit token werkt de toegang niet. Heb je het nog niet, lees dan de documentatie over het instellen van de rapportageserver.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Laat "**Websockets gebruiken**" aan staan voor realtime communicatie met Nightscout. Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons.
 
 De overige delen kun je voorlopig op hun standaardwaarden laten staan. Ze worden hier beschreven, zodat je weet waar je ze later kunt vinden:
 
@@ -454,7 +454,7 @@ Als je een echte pomp kiest, vraagt **AAPS** om een bevestiging. Het kopieert na
 
 ![Bevestiging bij het kiezen van een echte pomp](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
-If the pump you select communicates over Bluetooth, **AAPS** asks for permission to connect to nearby devices once you finish the Wizard (see [Bluetooth permission](#setup-wizard-bluetooth-permission)).
+Als de pomp die je kiest via Bluetooth communiceert, vraagt **AAPS** na het afronden van de wizard om toestemming om verbinding te maken met apparaten in de buurt (zie [Bluetooth-machtiging](#setup-wizard-bluetooth-permission)).
 
 Als je je profiel al hebt ingesteld en weet hoe je je pomp verbindt, kun je hem nu gerust verbinden. Laat hem anders voorlopig op **Virtuele Pomp** staan — je kunt dit altijd aanpassen. Je kunt de Setup Wizard ook verlaten met de pijl linksboven en **AAPS** eerst wat bloedglucosewaarden laten tonen.
 
@@ -505,7 +505,7 @@ Druk op "**Open Doelen**":
 
 Hier starten we Doel 1, ook al is onze installatie op dit moment nog niet helemaal klaar om dit doel met succes te voltooien. Maar dit is het begin.
 
-Press the "**Start**" button of **Objective 1**:
+Druk op de knop "**Start**" van **Doel 1**:
 
 ![Lijst met doelen](../images/setup-wizard/Wizard-Objectives-List.png)
 

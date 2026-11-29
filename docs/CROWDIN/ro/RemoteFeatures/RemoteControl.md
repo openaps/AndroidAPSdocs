@@ -7,8 +7,8 @@
 
 There are four highly effective tools for remotely managing **AAPS**:
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), mainly for following: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [Comenzi SMS](#RemoteControl_SMS-Commands) (telefonul de urmărire poate fi Android sau iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (dispozitivul de urmărire este un telefon sau o tabletă Android ori un computer cu Windows, Mac sau Linux; pe un iPhone [construiți singur aplicația](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS sau alt calculator/dispozitiv), mai ales pentru urmărire: vedeți nota despre [controlul clientului](#client-master-control) din acea secțiune.  
+4) [Ceasuri inteligente](#RemoteControl_smartwatches) (Android)
 
 The first three are mostly appropriate for caregivers/parents, but smartwatches are very useful for caregivers/parents **and** for adults with diabetes themselves.
 
@@ -74,9 +74,9 @@ The user must ensure that __both__ the AAPS and AAPS Client phones are synched t
 
 - Introduceți **Codul de acces Nightscout** în aceleași setări. Please follow the notes [here](https://nightscout.github.io/nightscout/security/#create-a-token). On the **AAPS** phone use an **admin token**: with it **AAPS** makes a token of its own for each follower phone.
 
-- Enable **Use websockets** on **both** phones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. On both phones they also make synchronization faster, at the cost of slightly higher battery use.
+- Activați **Utilizați websockets** pe **ambele** telefoane. Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. Fără ele, **AAPSClient** poate urmări **AAPS**, dar nu îl poate controla. On both phones they also make synchronization faster, at the cost of slightly higher battery use.
 
-  Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+  Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets. Dacă conexiunea websocket se întrerupe mereu, controlul de la distanță nu funcționează. Vedeți [Depanare NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 ![Setări > NSClientV3 cu Adresa Nightscout, Codul de acces Nightscout și Utilizați websockets](../images/preferences/settings_nsclient.png)
 

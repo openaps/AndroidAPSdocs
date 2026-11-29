@@ -424,7 +424,7 @@ Yeni grafik diğerlerinin altına eklenir — burada **DYRLLK%** ve **SAPMA** i�
 
 * Graph 1 with IOB, BAS
 * Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* Sapmalar ve KŞ etkisi ile Grafik 3.
 
 #### Mutlak insülin (MUTLAK)
 

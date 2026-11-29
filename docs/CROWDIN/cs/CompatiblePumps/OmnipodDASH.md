@@ -25,7 +25,7 @@ Hlavní vlastnosti **Omnipod DASH** („DASH“):
 - Změny letního času a časového pásma se nepoužijí automaticky. Po změně času musíte pod aktualizovat ručně: stiskněte **Obnovit** na obrazovce pumpy DASH a pak stiskněte **Nastavit čas** (zobrazí se, když se časové pásmo podu a telefonu liší), nebo proveďte **přepnutí profilu** (viz [Změna časového pásma pro Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash podporuje bazál jen v krocích po 0,05 U/h. Pokud se pokusíte nastavit v **profilu AAPS** bazál v krocích po 0,01, AAPS vás nevaruje, i když pod dávku zaokrouhlí nahoru na kroky po 0,05. Když na obrazovce pumpy DASH otevřete **Historie Podu**, zobrazí se, že byl nastaven bazál 0,05. To také znamená, že nejnižší bazál, který DASH v **AAPS** dovolí, je 0,05 U/h.
 - Soubor s nastavením obsahuje aktivní relaci podu. Po každé aktivaci podu exportujte svá nastavení a před importem nastavení si přečtěte část [Export a import nastavení](#omnipod-dash-export-import).
-- Při nastavení nového bazálního profilu DASH pozastaví výdej, než nastaví nový bazální **profil**. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Podrobnosti najdete v části [Obnovení výdeje inzulínu](#omnipod-dash-resuming-insulin-delivery).
+- Při nastavení nového bazálního profilu DASH pozastaví výdej, než nastaví nový bazální **profil**. Pokud dojde k přerušení komunikace nebo k chybě, může výdej inzulínu zůstat pozastavený, dokud **AAPS** znovu nenastaví bazální profil (každých 15 minut) nebo dokud ho ručně neobnovíte. Podrobnosti najdete v části [Obnovení výdeje inzulínu](#omnipod-dash-resuming-insulin-delivery).
 - Pokud jsou nastavené výstrahy a pod se blíží konci životnosti, pod bude pípat, dokud výstrahy neztišíte. Podrobnosti najdete v části [Ztišení výstrah podu](#omnipod-dash-silencing-pod-alerts).
 - Existuje několik známých problémů s Bluetooth, které mohou způsobit potíže s aktivací podu. Známý problém a jeho řešení najdete na stránce [Problémy související s Bluetooth](../GettingHelp/BluetoothTroubleshooting.md).
 
@@ -189,7 +189,7 @@ Tlačítka ve spodní části obrazovky pumpy se mění podle stavu podu. Zobraz
 - **Ztišit výstrahy:** Zastaví pípání výstrah podu (například při konci životnosti podu nebo nízkém stavu zásobníku). Zobrazuje se jen tehdy, když má pod aktivní výstrahu. Viz [Ztišení výstrah podu](#omnipod-dash-silencing-pod-alerts).
 
 - **Obnovit dodávání inzulínu:** Obnoví výdej inzulínu na pozastaveném podu. Zobrazuje se jen tehdy, když je výdej pozastavený. Viz [Obnovení výdeje inzulínu](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *There is no **Suspend** button. Chcete-li na chvíli zastavit výdej inzulínu, použijte **Odpojit pumpu** z [ikony smyčky](#AapsScreens-loop-status) na hlavní obrazovce: viz [Odpojení pumpy](#pumps-cannulas-disconnecting).*
 
 - **Nastavit čas:** Nastaví pod na časové pásmo vašeho telefonu tak, že znovu odešle váš bazální **profil**. Zobrazuje se jen tehdy, když se časové pásmo podu liší od časového pásma vašeho telefonu.
 
@@ -399,12 +399,7 @@ Hodí se ke kontrole bolusů, TBR a bazálních příkazů, které byly do podu 
 
 2. Otevře se obrazovka **Historie Podu** s vybraným filtrem **Vše**. Obsahuje všechny příkazy s časem a výsledkem, nejnovější nahoře, seskupené podle dnů. Pomocí tlačítek filtru nahoře (například **Bolusy** nebo **Bazály**) zobrazíte jen jeden typ příkazů. Stisknutím šipky zpět se vrátíte na obrazovku pumpy DASH.
 
-   ![Pod_history_3](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Pod_history_4](../images/DASH_images/Pod_History/Pod_history_4.jpg)
-
-   ```{admonition} Older screenshot
-   :class: note
-   Druhý snímek obrazovky výše je ze starší verze **AAPS**, kde se typ příkazu vybíral ze seznamu **Type** (typ). V **AAPS** 4 používáte tlačítka filtru, která ukazuje první snímek obrazovky.
-   ```
+   ![Tlačítka filtru v Historii Podu](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Seznam v Historii Podu s dočasnými bazály (TBR), jedním SMB a korekcí bazálu](../images/v4/Pumps/dash_pod_history_list.png)
 
    U bolusů následuje za množstvím typ bolusu, pokud nejde o normální bolus, například *0,05 U (SMB)* nebo *0,05 U (Korekce bazálu)*. Korekce bazálu je velmi malý bolus (jeden pulz podu, 0,05 U), který ovladač posílá sám; vy jste o něj nežádali.
 
@@ -495,18 +490,13 @@ Zvolte, zda má **AAPS** přehrát zvuk se svými oznámeními, když si není j
 
 ## Stáří inzulínu a kanyly
 
-[Stavový řádek](#screens-sensor-level-battery) na hlavní obrazovce ukazuje stáří vašeho inzulínu a kanyly. U Omnipodu to funguje trochu jinak než u pump s hadičkou.
+[Stavový řádek](#screens-sensor-level-battery) na hlavní obrazovce ukazuje stáří vašeho inzulínu a kanyly. U Omnipodu to funguje trochu jinak než u pump s hadičkou: řádek kanyly se jmenuje **Patch pumpa**.
 
-**AAPS** při každé aktivaci podu automaticky zaznamená výměnu kanyly a výměnu inzulínu. Tím se stáří **Inzulín** a **Kanyla** po každé výměně podu vynuluje. Nemusíte je zaznamenávat sami pomocí **Plnění/doplňování**. Je to proto, že pod zavádí kanylu přímo do kůže v místě, kde je nalepený: Omnipod nepoužívá hadičku.
+**AAPS** při každé aktivaci podu automaticky zaznamená výměnu kanyly a výměnu inzulínu. Tím se po každé výměně podu vynuluje stáří položek **Patch pumpa** a **Inzulín**. Nemusíte je zaznamenávat sami pomocí **Plnění/doplňování**. Je to proto, že pod zavádí kanylu přímo do kůže v místě, kde je nalepený: Omnipod nepoužívá hadičku.
 
 Stáří **Baterie pumpy** se nehlásí: baterie i zásobník inzulínu jsou součástí každého podu a baterie vždy vydrží déle než samotný pod (maximálně 80 hodin).
 
-![ACT_1](../images/DASH_images/Actions_Tab/dash_actions_tab_careportal_ages.png)
-
-```{admonition} Older screenshot
-:class: note
-Snímek obrazovky výše je ze starší verze **AAPS**, kde se tato stáří zobrazovala v části **Péče** na kartě **Akce**. V **AAPS** 4 se zobrazují ve stavovém řádku na hlavní obrazovce.
-```
+![Rozbalený stavový panel s Omnipod DASH: stáří položek Patch pumpa a Inzulín, bez řádku Baterie pumpy](../images/v4/Pumps/dash_status_panel.png)
 
 ### Úroveň
 
@@ -543,7 +533,7 @@ Známé problémy s připojením Bluetooth, výpadky pump nebo podů a problémy
 
 ### Výdej pozastaven
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - The DASH pump screen has no **Suspend** button. Chcete-li na chvíli zastavit výdej inzulínu, stiskněte na hlavní obrazovce [ikonu smyčky](#AapsScreens-loop-status) a vyberte **Odpojit pumpu** s potřebnou dobou. **AAPS** nastaví v podu nulový **TBR** a vaše **IOB** zůstane správné. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
   - Během **přepnutí profilu** musí DASH pozastavit výdej, než nastaví nový bazální **profil**. Pokud komunikace mezi oběma příkazy selže, výdej může zůstat pozastavený. Když se to stane:
      - Nebude se vydávat žádný inzulín, to zahrnuje bazál, SMB, ruční bolusy atd.
      - Může se zobrazit oznámení, že jeden z příkazů není potvrzený: záleží na tom, kdy k selhání došlo.

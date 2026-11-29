@@ -16,7 +16,7 @@
 | ----------------------- | ---------------------------------------- | ---------------------------------------- | ------ |:--- |
 | [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                      | 最高支持至Meerkat版本                           | 8.2    | 17  |
 
-推荐版本是已内置适配的JVM版本。推荐版本同时也是构建**AAPS**的最低可用版本。若使用低于"推荐"的版本将**无法**完成构建。若选用其他版本，可能遭遇与JVM版本相关的兼容性问题。 See the [Troubleshooting Android Studio](#incompatible-gradle-jvm) page to help solve these issues. 若您当前的Android Studio版本未在下表中列出，则需先升级至支持版本。
+推荐版本是已内置适配的JVM版本。推荐版本同时也是构建**AAPS**的最低可用版本。若使用低于"推荐"的版本将**无法**完成构建。若选用其他版本，可能遭遇与JVM版本相关的兼容性问题。请参阅 [Android Studio 故障排除](#incompatible-gradle-jvm)页面，帮助解决这些问题。若您当前的Android Studio版本未在下表中列出，则需先升级至支持版本。
 
 Gradle版本由源代码仓库锁定，在拉取/更新代码时将自动获取正确版本。此处列出仅作参考，无需手动干预。
 
@@ -59,12 +59,12 @@ Gradle版本由源代码仓库锁定，在拉取/更新代码时将自动获取�
 
 ## 3.2.0.4构建过程中的帮助与支持
 
-若在构建**AAPS**应用时遇到困难，请先查阅专用[Android Studio故障排除](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html)章节。
+如果在构建 **AAPS** 应用的过程中遇到困难，有一个专门的 [**Android Studio 故障排除**](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html)章节，请先查阅。
 
 如果你认为构建说明中有错误、遗漏或令人困惑的地方，或者你仍然在努力解决问题，请联系[Facebook](https://www.facebook.com/groups/AndroidAPSUsers)或[Discord](https://discord.gg/4fQUWHZ4Mw)上的其他**AAPS**用户组。如果你想自己更改某些内容（如更新截图_等_），请提交一个[拉取请求（PR）](../SupportingAaps/HowToEditTheDocs.md)。
 
 ```{note}
-本页面同时展示了新版和经典版Android Studio用户界面的示例图片。
+本页面同时提供 **New**（新版）和旧版（**Classic**，经典版）Android Studio 用户界面的示例图片。
 ```
 
 ## 3.2.0.x至3.2.0.4更新概览
@@ -125,7 +125,7 @@ Gradle版本由源代码仓库锁定，在拉取/更新代码时将自动获取�
 * 等待下载完成，底部状态栏会显示进度。完成后，会显示成功消息。
 
   ```{note}
-  更新的文件可能不同！ This is not an indication of a problem.
+  更新的文件可能不同！这并不表示有问题。
   ```
 
 
@@ -153,7 +153,7 @@ Gradle版本由源代码仓库锁定，在拉取/更新代码时将自动获取�
 
 ![打开 Gradle 设置](../images/studioTroubleshooting/09_GradleSettings.png)
 
-- In **Gradle JDK** field (1), check if the appropriate version: **jbr-17** is selected. If not, click on the field, and see if it is already available in the list. If it is not in the list (the screenshot below shows a computer where only **jbr-21** is available), select **Download JDK...** (2).
+- 在 **Gradle JDK** 字段（1）中，检查是否选择了合适的版本：**jbr-17**。如果没有，请点击该字段，看看列表中是否已经有这个版本。如果列表中没有（下面的截图显示的是一台只有 **jbr-21** 可用的电脑），请选择 **Download JDK...**（2）。
 
 ![选择 JDK 17](../images/studioTroubleshooting/162_DownloadJDK.png)
 

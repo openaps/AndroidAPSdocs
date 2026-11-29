@@ -32,9 +32,9 @@ Pokud máte Nightscout hostovaný na Azure, tak spoustě lidí pomohl při probl
 
 Problémy s připojením do Azure lze také vyřešit nastavením HTTP protokolu na verzi 2.0 a zapnutím Websockets v Aplikačním nastavení
 
-    {admonition} Remote control needs websockets
+    {admonition} Vzdálené ovládání potřebuje websockety
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, a to na obou telefonech. Pokud se spojení přes websockety stále přerušuje, vzdálené ovládání nefunguje. Synchronizace dat funguje dál, ale pomaleji. Váš hosting Nightscoutu musí websockety podporovat.
 
 * Žádné hodnoty glykémie z Nightscoutu
 

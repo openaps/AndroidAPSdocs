@@ -30,7 +30,7 @@ Le tableau n'indique pas de date de fin pour chaque version d'AAPS. Si votre ver
 
 Android donne à chaque version du système un **niveau d'API**, c'est-à-dire un nombre utilisé par les applications. Par exemple, le niveau d'API 30 correspond à Android 11. Le tableau ci-dessous utilise les niveaux d'API des données des versions AAPS. La version d'AAPS de chaque ligne est la valeur indiquée pour le niveau d'API affiché. Ce n'est pas une liste complète des versions que vous pouvez installer.
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+Pour choisir une version d'AAPS pour votre téléphone, utilisez les [conseils sur les versions Android dans les notes de version](#maintenance-android-version-aaps-version).
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>

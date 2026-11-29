@@ -22,7 +22,7 @@ Potrzebujesz co najmniej jednego zapisanego **profilu**. **Procent profilu** zaw
 
     <br />1. Na ekranie głównym **dotknij nazwy profilu** (obok ikony gwiazdki). Otworzy się [ekran Profil](#ProfileSwitch-manage-v4) na karcie działającego **profilu**, oznaczonej **AKTYWNY**.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![Dotknij nazwy profilu na ekranie głównym, aby otworzyć ekran Profil](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. Aby zostawić ten sam **profil**, zostaw zaznaczoną kartę **AKTYWNY**. Aby jednocześnie zmienić **profil**, przesuń palcem do innej karty.
     3. Dotknij okrągłego przycisku **▶** (**Aktywuj**) w prawym dolnym rogu. Otworzy się ekran **Aktywuj**.

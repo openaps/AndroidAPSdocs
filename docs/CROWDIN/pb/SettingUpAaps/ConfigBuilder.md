@@ -21,7 +21,7 @@ Os plugins são agrupados por **categoria** — por exemplo _Suavização_, _Cal
 Dentro de uma categoria você vê os plugins disponíveis para ela. Nas categorias de escolha única, você escolhe o plugin ativo; algumas categorias permitem escolher vários (_“Escolha todas as opções aplicáveis.”_). Cada plugin oferece duas ações:
 
 - **Abrir plugin** — abre a tela própria do plugin.
-- **Settings** — opens the plugin's preferences (settings may be grouped into expandable sections).
+- **Configurações** — abre as preferências do plugin (as configurações podem estar agrupadas em seções que se expandem).
 
 ![Uma categoria com os seus plugins, cada um com “Abrir plugin” e “Configurações”](../images/v4/Configuration/configuration_open_plugin.png)
 
@@ -136,7 +136,7 @@ Só mude o pico para longe do valor recomendado se você entender o efeito disso
 #### Pico personalizado
 
 - Não existe um tipo de insulina separado "Oref Pico-Livre" no **AAPS** 4: digite qualquer **Pico** (de 35 a 120 minutos) diretamente no [editor de insulina](#Config-Builder-insulin), sem usar uma predefinição.
-- A custom peak is useful if you use an insulin that is not in the list, or a mixture of different insulins.
+- Um pico personalizado é útil se você usa uma insulina que não está na lista, ou uma mistura de insulinas diferentes.
 
 (Config-Builder-insulin-dia)=
 ### Duração da ação da insulina (DIA) e pico
@@ -189,9 +189,9 @@ Observe que, quando a DIA e o pico são ajustados dessa forma, cada ponto da cur
 #### Mais leitura sobre a configuração da DIA e do pico
 
 - [Detalhes técnicos e histórico do antecessor do AAPS, o OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html#understanding-the-new-iob-curves-based-on-exponential-activity-curves).
-- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) on Diabettech.
-- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) on See My CGM (archive).
-- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) and other articles on Bionic Wookie, recommending a DIA of 9h for Lyumjev, Fiasp, NovoRapid, Humalog.
+- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) (Por que erramos com frequência os tempos de duração da ação da insulina (DIA) que usamos, e por que isso importa) no Diabettech.
+- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) (Curvas de insulina exponenciais + Fiasp) no See My CGM (arquivo).
+- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) (Modelo revisado da Humalog em um loop fechado) e outros artigos no Bionic Wookie, que recomendam uma DIA de 9 h para Lyumjev, Fiasp, NovoRapid e Humalog.
 
 (Config-Builder-bg-source)=
 ## Fonte de BG
@@ -222,7 +222,7 @@ Role para baixo para ver as outras fontes:
 - Instara - app Instara
 - Glicemia aleatória - gera dados de glicose aleatórios para testes. Ela só pode ser ativada em uma compilação de engenharia (de desenvolvedor) com a **Bomba virtual**, por isso não pode ser usada em uma instalação normal do **AAPS**.
 
-## Smoothing
+## Suavização
 
 ![Configuração > Suavização](../images/v4/Configuration/configuration_smoothing.png)
 
@@ -233,7 +233,7 @@ Veja [Suavização dos dados de glicose](../CompatibleCgms/SmoothingBloodGlucose
 Escolha como o **AAPS** trata os valores que recebe do seu sensor:
 
 - **Sem calibração**: os valores do sensor são usados como estão. Use esta opção quando o sensor já tiver calibração de fábrica e for preciso. Esta é a opção padrão.
-- **Linear calibration**: **AAPS** corrects the sensor values with a slope and an offset that it computes from your fingerstick entries.
+- **Calibração linear**: o **AAPS** corrige os valores do sensor com uma inclinação (slope) e um deslocamento (offset) que calcula a partir das suas medições de glicose capilar.
 
 Como usar a **Calibração linear**:
 

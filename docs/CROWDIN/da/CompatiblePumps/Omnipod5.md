@@ -1,11 +1,11 @@
 (omnipod5)=
 # Omnipod 5
 
-These instructions are for using **Omnipod 5** pods with **AAPS**.
+Denne vejledning handler om at bruge **Omnipod 5**-pods med **AAPS**.
 
 ```{admonition} In development
 :class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+Omnipod 5-driveren er under udvikling. Den er endnu ikke en del af en udgivet **AAPS**-version og kører kun i test-builds. Skærme og trin på denne side kan stadig ændre sig før udgivelsen.
 ```
 
 ```{contents} Table of contents
@@ -14,245 +14,245 @@ The Omnipod 5 driver is in development. It is not part of a released **AAPS** ve
 ```
 
 (omnipod5-how-it-works)=
-## How AAPS uses Omnipod 5
+## Sådan bruger AAPS Omnipod 5
 
-The Omnipod 5 driver works in almost the same way as the [Omnipod DASH driver](../CompatiblePumps/OmnipodDASH.md):
+Omnipod 5-driveren virker næsten på samme måde som [Omnipod DASH-driveren](../CompatiblePumps/OmnipodDASH.md):
 
-- **AAPS** connects to the pod over the phone's Bluetooth. No RileyLink or other bridge device is needed.
-- **AAPS** connects only to send a command (for example a bolus or a **TBR**) or to read the pod status, and disconnects right after.
-- **AAPS** controls the pod as a normal pump: it sets the basal rates, **TBRs**, boluses and **SMBs**. The pod's own automated mode is never used.
-- The doses and limits are the same as for DASH: boluses in 0.05 U steps, basal rates in 0.05 U/h steps (minimum 0.05 U/h), **TBRs** up to 30 U/h for up to 12 hours.
-- Extended boluses are not supported.
+- **AAPS** forbinder til poden via telefonens Bluetooth. Der skal ikke bruges RileyLink eller en anden bro-enhed.
+- **AAPS** forbinder kun for at sende en kommando (f.eks. en bolus eller en **TBR**) eller for at læse pod-status, og afbryder lige bagefter.
+- **AAPS** styrer poden som en normal pumpe: den sætter basalrater, **TBR'er**, boluser og **SMB'er**. Podens egen automatiske tilstand bruges aldrig.
+- Doser og grænser er de samme som for DASH: boluser i trin på 0,05 IE, basalrater i trin på 0,05 E/t (mindst 0,05 E/t), **TBR'er** op til 30 E/t i op til 12 timer.
+- Forlængede boluser understøttes ikke.
 
-The main difference with DASH is the **personal certificate**. **AAPS** needs it to pair with an Omnipod 5 pod. You get it once, before you activate your first pod, by signing in with your GitHub account (see [Get your Omnipod 5 certificate](#omnipod5-certificate)).
+Den største forskel fra DASH er det **personlige certifikat**. **AAPS** skal bruge det for at parre med en Omnipod 5-pod. Du får det én gang, før du aktiverer din første pod, ved at logge ind med din GitHub-konto (se [Hent dit Omnipod 5-certifikat](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
 ## Krav
 
-- Omnipod 5 pods.
-- A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
-- A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
-- An internet connection on the phone the first time you activate a pod.
-- A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
+- Omnipod 5-pods.
+- En kompatibel Android-telefon med Bluetooth Low Energy (se [Telefoner](../Getting-Started/Phones.md)).
+- Et **AAPS**-build, der indeholder Omnipod 5-driveren.
+- En [GitHub-konto](#omnipod5-github-account) med en bekræftet e-mailadresse, som er mindst 7 dage gammel.
+- En internetforbindelse på telefonen, første gang du aktiverer en pod.
+- En understøttet [kontinuerlig glukosemåler (CGM)](../Getting-Started/CompatiblesCgms.md), som er forbundet til **AAPS** som normalt.
 
-### Safety first
+### Sikkerhed først
 
-Do not connect **AAPS** to a pod for the first time without:
+Forbind ikke **AAPS** til en pod første gang uden:
 
-1. Spare pods (3 or more).
-2. Spare insulin and equipment for injections.
-3. A working Omnipod 5 controller or app, in case **AAPS** fails.
+1. Ekstra pods (3 eller flere).
+2. Ekstra insulin og udstyr til injektioner.
+3. En Omnipod 5-controller eller -app, der virker, hvis **AAPS** svigter.
 
-### The pod only talks to AAPS
+### Poden taler kun med AAPS
 
-The device that activates a pod is the only device that can control it. Once **AAPS** has activated a pod, you cannot use your Omnipod 5 controller or app with that pod. Keep your controller or app anyway, as a backup for the next pod.
+Den enhed, der aktiverer en pod, er den eneste enhed, der kan styre den. Når **AAPS** har aktiveret en pod, kan du ikke bruge din Omnipod 5-controller eller -app med den pod. Behold alligevel din controller eller app som reserve til den næste pod.
 
-### The pod keeps delivering insulin without AAPS
+### Poden bliver ved med at levere insulin uden AAPS
 
-On activation, **AAPS** programs the basal rates of your active [**Profile**](../SettingUpAaps/YourAapsProfile.md) on the pod. **TBRs** set by **AAPS** run for a limited time. If the phone loses contact with the pod, the pod goes back to these basal rates when the **TBR** ends.
+Ved aktiveringen programmerer **AAPS** basalraterne fra din aktive [**profil**](../SettingUpAaps/YourAapsProfile.md) på poden. **TBR'er**, som **AAPS** sætter, kører i en begrænset tid. Hvis telefonen mister kontakten til poden, går poden tilbage til disse basalrater, når **TBR** slutter.
 
-### Profile limits
+### Grænser for profilen
 
-The same limits as for DASH apply:
+De samme grænser som for DASH gælder:
 
-- **AAPS** profiles only support basal rates that start on the full hour. A rate starting at 09:30 must be moved to 09:00 or 10:00.
-- Basal rates of 0 U/h are not supported in a **Profile**. Use a zero **TBR**, **Disconnect pump** or **Suspend loop** instead.
+- **AAPS**-profiler understøtter kun basalrater, der starter på hel time. En rate, der starter kl. 09:30, skal flyttes til 09:00 eller 10:00.
+- Basalrater på 0 E/t understøttes ikke i en **profil**. Brug i stedet en nul-**TBR**, **Afbryd pumpe** eller **Suspender loop**.
 
 (omnipod5-select)=
-## Select Omnipod 5 in AAPS
+## Vælg Omnipod 5 i AAPS
 
 1. Åbn **menuen** (☰) i øverste venstre hjørne af hovedskærmen, og vælg **Konfiguration**.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
-3. The **Omnipod 5** card now shows two buttons:
-   - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
-   - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
+2. Tryk på **Pumpe**, og vælg **Omnipod 5** (*»Pumpeintegration til Omnipod 5.«*).
+3. Kortet **Omnipod 5** viser nu to knapper:
+   - **Indstillinger** åbner [Omnipod 5-indstillinger](#omnipod5-settings).
+   - **Åbn plugin** åbner [Omnipod 5-pumpeskærmen](#omnipod5-pump-screen).
 
-![The Omnipod 5 plugin selected in Configuration > Pump](../images/v4/Pumps/omnipod5_enabled.png)
+![Omnipod 5-pluginet valgt i Konfiguration > Pumpe](../images/v4/Pumps/omnipod5_enabled.png)
 
 (omnipod5-pump-screen)=
-## The Omnipod 5 pump screen
+## Omnipod 5-pumpeskærmen
 
-Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod 5** card. This is where you activate and deactivate pods, refresh the pod status and look at the pod history.
+Åbn den med **Administrer** > **Pumpe** eller med **Åbn plugin** på kortet **Omnipod 5**. Her aktiverer og deaktiverer du pods, opdaterer pod-status og ser pod-historikken.
 
-Without an active pod, the **Pod Status** field shows **No Active Pod** and the **Activate Pod** button is shown:
+Uden en aktiv pod viser feltet **Pod-status** teksten **Ingen aktiv pod**, og knappen **Aktiver Pod** vises:
 
-![The Omnipod 5 pump screen without an active pod](../images/v4/Pumps/omnipod5_pump_screen.png)
+![Omnipod 5-pumpeskærmen uden en aktiv pod](../images/v4/Pumps/omnipod5_pump_screen.png)
 
-With an active pod, the screen shows the pod information and the **Deactivate Pod** button:
+Med en aktiv pod viser skærmen pod-informationen og knappen **Deaktiver Pod**:
 
-![The Omnipod 5 pump screen with an active pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
+![Omnipod 5-pumpeskærmen med en aktiv pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
 
-The fields and buttons are the same as on the DASH pump screen: see [Fields](#omnipod-dash-tab) and the button list below it. A few notes:
+Felterne og knapperne er de samme som på DASH-pumpeskærmen: se [Felter](#omnipod-dash-tab) og listen over knapper under den. Et par bemærkninger:
 
-- **Delivery Status** is only shown in engineering mode builds.
-- **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
-- There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- **Afgivelsesstatus** vises kun i builds med engineering mode.
+- **Reservoir** viser *Over 50,00 IE tilbage*, indtil poden har mindre end 50 enheder tilbage. Derefter viser den den nøjagtige mængde.
+- Efter en pod-fejl viser feltet **PDM-notifikation** fejlen, sådan som Omnipod 5-appen ville have vist den, f.eks. *Blokering registreret*, *Pod tom for insulin*, *Pod udløbet*, *Pod slukket* eller *Pod-fejl*.
+- Der er ingen knap til at sætte poden på pause. For at stoppe insulintilførslen et stykke tid skal du sætte en nul-**TBR**.
 
-The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
+Ikonet **Indstillinger** (tandhjul) i øverste højre hjørne åbner [Omnipod 5-indstillinger](#omnipod5-settings).
 
 (omnipod5-certificate)=
-## Get your Omnipod 5 certificate
+## Hent dit Omnipod 5-certifikat
 
-**AAPS** needs a personal certificate to pair with Omnipod 5 pods. You get it once, by signing in with GitHub. After that, you can activate new pods without an internet connection.
+**AAPS** skal bruge et personligt certifikat for at parre med Omnipod 5-pods. Du får det én gang ved at logge ind med GitHub. Derefter kan du aktivere nye pods uden internetforbindelse.
 
-You do not have to start this step yourself: when you press **Activate Pod** and no certificate is installed yet, **AAPS** opens the **Import certificate** screen first.
+Du behøver ikke selv starte dette trin: når du trykker på **Aktiver Pod**, og der endnu ikke er installeret et certifikat, åbner **AAPS** først skærmen **Importer certifikat**.
 
 (omnipod5-github-account)=
-### Your GitHub account
+### Din GitHub-konto
 
-Use the GitHub account you use to build **AAPS**. The account must:
+Brug den GitHub-konto, du bruger til at bygge **AAPS**. Kontoen skal:
 
-- have a **verified e-mail address**: you must have clicked the confirmation link that GitHub sent you,
-- be at least **7 days old**.
+- have en **bekræftet e-mailadresse**: du skal have klikket på bekræftelseslinket, som GitHub sendte dig,
+- være mindst **7 dage gammel**.
 
-If you do not have a GitHub account yet, see [Building AAPS](../SettingUpAaps/BuildingAaps.md). Create it at least a week before you plan to start with Omnipod 5.
+Hvis du endnu ikke har en GitHub-konto, se [Byg AAPS](../SettingUpAaps/BuildingAaps.md). Opret den mindst en uge før, du vil begynde med Omnipod 5.
 
 ### Trin
 
-1. Make sure the phone is connected to the internet. Open the Omnipod 5 pump screen and press **Activate Pod**.
+1. Sørg for, at telefonen har forbindelse til internettet. Åbn Omnipod 5-pumpeskærmen, og tryk på **Aktiver Pod**.
 
-   If there is no internet connection, **AAPS** shows *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.* Connect the phone to the internet and press **Try again**.
+   Hvis der ikke er internetforbindelse, viser **AAPS** *Kan ikke forbinde. Der skal bruges en internetforbindelse for at hente dit Omnipod 5-certifikat.* Forbind telefonen til internettet, og tryk på **Prøv igen**.
 
-   ![The Import certificate screen without an internet connection](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
+   ![Skærmen Importer certifikat uden internetforbindelse](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
 
-2. The **Import certificate** screen opens and loads the **Connect O5 to AAPS** page. Read it and press **Sign in with GitHub**.
+2. Skærmen **Importer certifikat** åbner og indlæser siden **Connect O5 to AAPS**. Læs den, og tryk på **Sign in with GitHub** (log ind med GitHub).
 
-   Your GitHub login is only used for this step. It is not stored by **AAPS**.
+   Dit GitHub-login bruges kun til dette trin. Det bliver ikke gemt af **AAPS**.
 
-   ![The Connect O5 to AAPS page](../images/v4/Pumps/omnipod5_certificate_github.png)
+   ![Siden Connect O5 to AAPS](../images/v4/Pumps/omnipod5_certificate_github.png)
 
-3. The GitHub sign-in page opens: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager is the service that issues your certificate. Enter your GitHub username or e-mail address and your password, and press **Sign in**.
+3. GitHubs login-side åbner: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager er den tjeneste, der udsteder dit certifikat. Indtast dit GitHub-brugernavn eller din e-mailadresse og din adgangskode, og tryk på **Sign in**.
 
-   ![The GitHub sign-in page](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
+   ![GitHubs login-side](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
 
-4. If you use two-factor authentication on GitHub, confirm the sign-in the way you usually do. For example, open the GitHub Mobile app and enter the digits shown on the phone.
+4. Hvis du bruger totrinsgodkendelse på GitHub, skal du bekræfte login, som du plejer. Åbn f.eks. appen GitHub Mobile, og indtast de cifre, der vises på telefonen.
 
-   ![The GitHub two-factor authentication page](../images/v4/Pumps/omnipod5_certificate_2fa.png)
+   ![GitHubs side til totrinsgodkendelse](../images/v4/Pumps/omnipod5_certificate_2fa.png)
 
-5. For a moment, *You are being redirected to the authorized application* is shown. Wait: you do not need to tap the link.
+5. Et øjeblik vises *You are being redirected to the authorized application*. Vent: du behøver ikke at trykke på linket.
 
-   ![The redirect page](../images/v4/Pumps/omnipod5_certificate_redirect.png)
+   ![Siden med viderestilling](../images/v4/Pumps/omnipod5_certificate_redirect.png)
 
-6. **AAPS** shows *Omnipod 5 certificate imported* and the activation wizard opens at the **Fill Pod** step. Continue with [Activate Pod](#omnipod5-activate-pod), step 2.
+6. **AAPS** viser *Omnipod 5-certifikat importeret*, og aktiveringsguiden åbner ved trinnet **Fyld Pod**. Fortsæt med [Aktiver Pod](#omnipod5-activate-pod), trin 2.
 
-GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) with *user:email* scope was authorized for your account. This is expected: the service only reads your e-mail address to check your account.
+GitHub sender dig en e-mail om, at en tredjepartsapplikation (*OSAID Keymanager*) med scope *user:email* er blevet godkendt til din konto. Det er forventet: tjenesten læser kun din e-mailadresse for at tjekke din konto.
 
-![The GitHub e-mail after signing in](../images/v4/Pumps/omnipod5_certificate_github_email.png)
+![E-mailen fra GitHub efter login](../images/v4/Pumps/omnipod5_certificate_github_email.png)
 
 ```{admonition} New phone or reinstall
 :class: note
-The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+Certifikatet gemmes krypteret på telefonen. Det er ikke en del af de eksporterede indstillinger. Efter en geninstallation af **AAPS** eller på en ny telefon beder **AAPS** dig om at logge ind med GitHub igen, næste gang du trykker på **Aktiver Pod**. Sørg for, at telefonen har internetforbindelse på det tidspunkt.
 ```
 
 (omnipod5-activate-pod)=
 ## Aktiver Pod
 
-1. Open the Omnipod 5 pump screen (**Manage** > **Pump**) and press **Activate Pod**.
+1. Åbn Omnipod 5-pumpeskærmen (**Administrer** > **Pumpe**), og tryk på **Aktiver Pod**.
 
-   The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
+   Første gang beder **AAPS** dig først om at [hente dit certifikat](#omnipod5-certificate).
 
    Hvis du aldrig før har aktiveret en **profil** i **AAPS**, viser guiden først trinnet **Profil påkrævet**: vælg den profil, der skal bruges ved aktiveringen, og fortsæt.
 
-2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. Fjern ikke podens nålehætte endnu.
+2. På trinnet **Fyld Pod** skal du fylde en ny pod med insulin nok til 3 dage, **mindst 80 enheder**. Lyt efter to bip fra poden: de betyder, at minimum på 80 enheder er fyldt i. Tøm fyldesprøjten helt, også efter de to bip. Fjern ikke podens nålehætte endnu.
 
-   ***NOTE:** Priming the pod uses about 3-10 units. Keep this in mind when you calculate the insulin you need for 3 days.*
+   ***BEMÆRK:** Klargøring af poden bruger ca. 3-10 enheder. Husk det, når du beregner, hvor meget insulin du skal bruge til 3 dage.*
 
-   Keep the new pod close to the phone and press **Next**.
+   Hold den nye pod tæt på telefonen, og tryk på **Næste**.
 
-   ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
+   ![Trinnet Fyld Pod](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. Hvis du bruger mere end én insulin i **AAPS**, vises trinnet **Vælg insulin**. **Will be activated** shows the insulin **AAPS** will use. Hvis du har fyldt poden med en anden insulin, så tryk på **Skift**, og vælg den. **AAPS** laver et **profilskift** med denne insulin, når aktiveringen er færdig. Tryk på **Næste**.
+3. Hvis du bruger mere end én insulin i **AAPS**, vises trinnet **Vælg insulin**. **Bliver aktiveret** viser den insulin, som **AAPS** vil bruge. Hvis du har fyldt poden med en anden insulin, så tryk på **Skift**, og vælg den. **AAPS** laver et **profilskift** med denne insulin, når aktiveringen er færdig. Tryk på **Næste**.
 
    ![Trinnet Vælg insulin](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. I trinnet **Initialiser Pod** parrer **AAPS** med den nye pod og klargør den. You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. Tryk på **Næste**.
+4. I trinnet **Initialiser Pod** parrer **AAPS** med den nye pod og klargør den. Du hører et klik og derefter en række tik, mens poden klargør sig selv. Når det er færdigt, vises knappen **Næste**. Tryk på **Næste**.
 
-   ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
+   ![Trinnet Initialiser Pod under parring](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![Trinnet Initialiser Pod, når det er færdigt](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
-   If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+   Hvis der vises en fejl som *Scanning mislykkedes* eller *Fandt for mange Pods*, skal du trykke på **Prøv igen**. Ved *Fandt for mange Pods* skal du først gå væk fra andre pods, der venter på at blive aktiveret.
 
-5. Hvis du styrer rotation af indstikssted for pumpen i **AAPS** (**Administrer rotation af indstikssted for pumpe** i indstillingerne for [Rotation af indstikssteder](#Aapsscreens-site-rotation)), vises trinnet **Indstikssted**. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. Hvis du styrer rotation af indstikssted for pumpen i **AAPS** (**Administrer rotation af indstikssted for pumpe** i indstillingerne for [Rotation af indstikssteder](#Aapsscreens-site-rotation)), vises trinnet **Indstikssted**. Tryk på kropsdiagrammet, hvor du vil sætte poden, og tryk på **Næste**, eller tryk på **Spring over**.
 
    ![Trinnet Indstikssted](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
-6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
+6. Forbered indstiksstedet: vask hænderne, rens huden med sæbe og vand eller en spritserviet, og lad den tørre helt.
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. Tryk på **Næste**.
+   På trinnet **Påsæt Pod** skal du fjerne podens nålehætte. Hvis kanylen eller noget andet stikker ud af poden, så **STOP**: tryk på **Annuller**, og start forfra med en ny pod. Hvis alt ser normalt ud, skal du fjerne beskyttelsespapiret fra klæbefladen og sætte poden på det valgte sted. Tryk på **Næste**.
 
-   ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
+   ![Trinnet Påsæt Pod](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
-7. A dialog asks you to confirm: *When you press OK, the cannula will be inserted.* **Press OK only when the pod is attached to your body.**
+7. En dialog beder dig bekræfte: *Når du trykker på OK, bliver kanylen indført.* **Tryk kun på OK, når poden sidder fast på din krop.**
 
-   ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
+   ![Bekræftelsen, før kanylen bliver indført](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. I trinnet **Indfør kanyle** sætter **AAPS** dit basalprogram, og poden indsætter kanylen. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. Tryk på **Næste**.
+8. I trinnet **Indfør kanyle** sætter **AAPS** dit basalprogram, og poden indsætter kanylen. Det kan tage 1-2 minutter. Når kanylen er indført, vises knappen **Næste**. Tryk på **Næste**.
 
-   ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
+   ***BEMÆRK:** Hvis du klemmer huden nær poden, før kanylen bliver indført, hjælper det kanylen med at glide let ind.*
 
-   ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
+   ![Trinnet Indfør kanyle i gang](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![Trinnet Indfør kanyle, når det er færdigt](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. Trinnet **Pod aktiveret** vises. Check that the cannula has been inserted correctly. Change the pod if you think it has not. Tryk på **Færdig**.
+9. Trinnet **Pod aktiveret** vises. Tjek, at kanylen er indført korrekt. Skift poden, hvis du tror, at den ikke er det. Tryk på **Færdig**.
 
-   ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
+   ![Trinnet Pod aktiveret](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
-10. The pump screen now shows your active pod, with **Pod Status** *Running*. **Activate Pod** is replaced by **Deactivate Pod**: you must deactivate the active pod before you can activate a new one.
+10. Pumpeskærmen viser nu din aktive pod med **Pod-status** *Kører*. **Aktiver Pod** er erstattet af **Deaktiver Pod**: du skal deaktivere den aktive pod, før du kan aktivere en ny.
 
-    ***NOTE:** Export your settings after each pod activation, and copy the file to a safe place off your phone (see [Export settings](../Maintenance/ExportImportSettings.md)).*
+    ***BEMÆRK:** Eksporter dine indstillinger efter hver aktivering af en pod, og kopier filen til et sikkert sted uden for telefonen (se [Eksporter indstillinger](../Maintenance/ExportImportSettings.md)).*
 
-If an activation stopped after the pod was primed, pressing **Activate Pod** continues from the **Attach Pod** step.
+Hvis en aktivering stoppede, efter at poden var klargjort, fortsætter **Aktiver Pod** fra trinnet **Påsæt Pod**.
 
 (omnipod5-daily-use)=
-## Deactivating, alerts and pod history
+## Deaktivering, alarmer og pod-historik
 
-These work in the same way as with DASH:
+De virker på samme måde som med DASH:
 
-- [Deactivate Pod](#omnipod-dash-deactivate-pod), and [Discarding a pod](#omnipod-dash-discard-pod) when the pod no longer responds.
-- [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
-- [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
-- [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [Deaktiver Pod](#omnipod-dash-deactivate-pod), og [Kassering af en pod](#omnipod-dash-discard-pod), når poden ikke længere svarer.
+- [Genoptagelse af insulintilførsel](#omnipod-dash-resuming-insulin-delivery), når tilførslen forblev suspenderet efter et **profilskift**.
+- [Gør pod-alarmer lydløse](#omnipod-dash-silencing-pod-alerts) for alarmerne om udløb og lavt reservoir.
+- [Se pod-historik](#omnipod-dash-view-pod-history), også de små *Basalkorrektion*-boluser, som driveren selv sender.
 
-A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
+En pod udløber 72 timer efter aktiveringen (**Pod udløber**). Den bliver ved med at levere insulin i en ekstra periode på 8 timer og stopper ved **Pod stopper endeligt**, 80 timer efter aktiveringen.
 
 (omnipod5-settings)=
-## Omnipod 5 settings
+## Omnipod 5-indstillinger
 
-Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
+Åbn dem med ikonet **Indstillinger** (tandhjul) på Omnipod 5-pumpeskærmen eller med **Indstillinger** på kortet **Omnipod 5** i **Konfiguration** > **Pumpe**.
 
-The settings are the same as the DASH settings, in three sections:
+Indstillingerne er de samme som DASH-indstillingerne, i tre afsnit:
 
-- [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
-- **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
+- [Bekræftelsesbip](#omnipod-dash-settings): bip fra poden ved bolus, basal, **SMB** og **TBR**.
+- **Alarmer**: påmindelsen om udløb, alarmen om udløb og alarmen om lavt reservoir. Når du ændrer dem, mens en pod er aktiv, sender **AAPS** de nye alarmindstillinger til poden.
+- **Notifikationer**: om **AAPS** afspiller en lyd, når den ikke er sikker på, at en **TBR**, **SMB** eller bolus blev leveret, og når tilførslen er suspenderet.
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+Der er intet afsnit **Avancerede indstillinger**: Bluetooth-binding (bonding) findes ikke for Omnipod 5.
 
 (omnipod5-troubleshooting)=
 ## Fejlfinding
 
-Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
+De fleste problemer er de samme som med DASH: se [Fejlfinding](#omnipod-dash-troubleshooting) og [Bluetooth-relaterede problemer](../GettingHelp/BluetoothTroubleshooting.md). Følgende gælder kun for Omnipod 5.
 
-### Certificate problems
+### Problemer med certifikatet
 
-- *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
-- The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
-- *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
-- *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *Kan ikke forbinde. Der skal bruges en internetforbindelse for at hente dit Omnipod 5-certifikat.*: forbind telefonen til internettet, og tryk på **Prøv igen**.
+- GitHub-login bliver afvist: tjek, at e-mailadressen på din GitHub-konto er bekræftet, og at kontoen er mindst 7 dage gammel.
+- *Fejl ved import af certifikat* eller *Certifikatet kunne ikke importeres. Prøv igen.*: gå tilbage til pumpeskærmen, og tryk på **Aktiver Pod** igen.
+- *Denne enheds WebView understøtter ikke certifikatbroen.*: opdater **Android System WebView** fra Google Play Butik, og prøv igen.
 
-### Uncertain commands
+### Usikre kommandoer
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+Hvis telefonen mister kontakten til poden, mens den sender en kommando, kan **AAPS** være usikker på, om kommandoen blev udført. Den viser så en notifikation, f.eks. *Kunne ikke bekræfte, om SMB (0,55 IE) lykkedes. Opdater pod-status for at bekræfte eller afvise denne kommando.*
 
-Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
+Tryk på **Opdater** på Omnipod 5-pumpeskærmen, når poden er inden for rækkevidde. Indtil den usikre kommando er bekræftet eller afvist, sender **AAPS** ikke nye boluser eller **TBR'er** (*En tidligere dosis kunne ikke bekræftes med poden, så en ny blev ikke sendt.*).
 
-### Pod faults
+### Pod-fejl
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Insulintilførsel stoppet. Skift Pod nu. Check your BG.*
+Når en pod svigter, stopper den med at levere insulin og bipper. **AAPS** viser en notifikation med fejlkoden. Feltet **PDM-notifikation** på pumpeskærmen fortæller dig, hvad der skete, ligesom Omnipod 5-appen ville gøre, f.eks. *Blokering registreret. Insulintilførsel stoppet. Skift Pod nu. Tjek dit BS.*
 
 Tjek dit blodsukker, og [deaktiver derefter poden](#omnipod-dash-deactivate-pod), og aktiver en ny. En pod, der har svigtet, kan ikke bruges igen.
 
 (omnipod5-help)=
 ## Hvor kan du få hjælp
 
-The Omnipod 5 driver is made by volunteers. Read this page and the [Omnipod DASH page](../CompatiblePumps/OmnipodDASH.md) first. Then ask in the *#AAPS* channel on **Discord** ([invite link](https://discord.gg/4fQUWHZ4Mw)) or see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md). Report bugs on [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) with your [log files](../GettingHelp/AccessingLogFiles.md).
+Omnipod 5-driveren er lavet af frivillige. Læs først denne side og [Omnipod DASH-siden](../CompatiblePumps/OmnipodDASH.md). Spørg derefter i kanalen *#AAPS* på **Discord** ([invitationslink](https://discord.gg/4fQUWHZ4Mw)), eller se [Hvor kan jeg få hjælp?](../GettingHelp/WhereCanIGetHelp.md). Rapporter fejl på [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) med dine [logfiler](../GettingHelp/AccessingLogFiles.md).

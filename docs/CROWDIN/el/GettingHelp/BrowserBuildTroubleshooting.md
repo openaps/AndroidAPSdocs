@@ -3,33 +3,33 @@
 # Δημιουργία μέσω browser: αντιμετώπιση προβλημάτων
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Αυτή η σελίδα συγκεντρώνει συμβουλές για την αντιμετώπιση προβλημάτων στη [Δημιουργία μέσω browser](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### Βήμα 1: το αποθετήριο
 
 (aaps-builder-ts-repo-exists)=
 
 #### "my-aaps already exists in this account"
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Το αποθετήριο υπάρχει ήδη](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Έχετε ήδη αυτό το αποθετήριο, για παράδειγμα από μια προηγούμενη προσπάθεια. Κλείστε την καρτέλα του GitHub, κρατήστε αυτό το όνομα στο βήμα 1 της σελίδας ρύθμισης και συνεχίστε. Αν έχετε κάνει ήδη τα βήματα 2 και 3 για αυτό, το κλειδί σας είναι ακόμα μέσα: συνεχίστε με το [βήμα 4](#aaps-builder-step4). Αν φτιάχτηκε με παλιότερη έκδοση της σελίδας ρύθμισης, ενημερώστε μία φορά το workflow του, όπως εξηγείται στην [Ενημέρωση AAPS](#aaps-builder-updates). Προτιμάτε να ξεκινήσετε από την αρχή; Πληκτρολογήστε άλλο όνομα, για παράδειγμα `my-aaps-2`, και χρησιμοποιήστε το ίδιο keystore στο βήμα 2.
 
 (aaps-builder-ts-user-not-found)=
 
 #### "No GitHub user with this name"
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![Δεν υπάρχει χρήστης GitHub](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - **"No GitHub user with this name"** στο βήμα 1: πληκτρολογήστε το όνομα χρήστη σας στο GitHub, όπως φαίνεται στο προφίλ σας στο GitHub, όχι το e-mail σας.
-- **No "Build AAPS" or "Run workflow" button, or the repository is empty**: the repository was not created from the template. Delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-step1) again with the **Create my private repository** button.
+- **Δεν υπάρχει κουμπί "Build AAPS" ή "Run workflow", ή το αποθετήριο είναι άδειο**: το αποθετήριο δεν δημιουργήθηκε από το πρότυπο (template). Διαγράψτε το (**Settings** → κάτω μέρος της σελίδας → **Delete this repository**) και κάντε ξανά το [βήμα 1](#aaps-builder-step1) με το κουμπί **Create my private repository**.
 
-### Step 3: the secret
+### Βήμα 3: το secret
 
 (aaps-builder-ts-404)=
 
@@ -39,62 +39,62 @@ You already have this repository, for example from an earlier attempt. Close the
 
 - **"Page not found" (404) όταν η σελίδα ρύθμισης ανοίγει το GitHub**: συνδεθείτε στο github.com στον ίδιο browser (το GitHub δείχνει 404 για ιδιωτικά αποθετήρια όταν δεν είστε συνδεδεμένοι). Αν είστε συνδεδεμένοι, το όνομα χρήστη ή το όνομα του αποθετηρίου στο βήμα 1 της σελίδας ρύθμισης δεν ταιριάζει με το αποθετήριό σας. Πληκτρολογήστε ακριβώς τα ονόματα.
 
-### Step 4: the build
+### Βήμα 4: το build
 
 (aaps-builder-ts-workflow-not-found)=
 
 #### "This workflow does not exist"
 
-![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
+![This workflow does not exist (το workflow δεν υπάρχει)](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Αμέσως μετά τη δημιουργία του αποθετηρίου, το GitHub μπορεί να μην έχει διαβάσει ακόμα το αρχείο workflow του: το **Build AAPS** λείπει από την καρτέλα **Actions** και δεν υπάρχει κουμπί **Run workflow**. Κάθε μικρή αλλαγή στο αρχείο κάνει το GitHub να το διαβάσει:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. Στο αποθετήριό σας, ανοίξτε **Code**, μετά τον φάκελο `.github`, μετά `workflows` και μετά το αρχείο `build.yml`.
+2. Πατήστε το μενού **⋯** πάνω δεξιά στο αρχείο και μετά **Edit file… In place** (σε υπολογιστή, κάντε κλικ στο μολύβι).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Μενού αρχείου](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Πατήστε στο τέλος του κειμένου και προσθέστε μια κενή γραμμή (Enter). Πατήστε **Commit changes…** στο πάνω μέρος.
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![Επεξεργαστής](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. Πατήστε ξανά **Commit changes**.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. Ανοίξτε ξανά την καρτέλα **Actions**: το **Build AAPS** είναι τώρα στη λίστα των workflow (σε τηλέφωνο, η λίστα ανοίγει με το εικονίδιο αριστερά από το **All workflows**). Πατήστε το και μετά **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![Λίστα των workflow](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### Το build απέτυχε (κόκκινος σταυρός)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. Στη σελίδα ρύθμισης, πατήστε **Open my builds** (άνοιγμα των builds μου) και πατήστε το build με τον κόκκινο σταυρό.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Build που απέτυχε](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. Η σελίδα του build δείχνει **Failure** και ποιο μέρος απέτυχε: **AAPS / Check** (το αποθετήριο, το secret, η έκδοση ή η παραλλαγή: δεν δημιουργήθηκε τίποτα) ή **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Σελίδα του build: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Κάντε κύλιση προς τα κάτω μέχρι το **Annotations**, με το δάχτυλο πάνω στο κείμενο, όχι πάνω στο διάγραμμα. Οι κόκκινες γραμμές εξηγούν το πρόβλημα: πατήστε **Show more** για να διαβάσετε όλο το μήνυμα και μετά βρείτε το παρακάτω.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
-- **"Secret KEYSTORE_SET is missing"**: do step 3 of the setup page.
+- **"Secret KEYSTORE_SET is missing"**: κάντε το βήμα 3 της σελίδας ρύθμισης.
 - **Το build σταματά με το μήνυμα "This repository is PUBLIC"**: στο αποθετήριό σας, ανοίξτε **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private** και μετά κάντε ξανά build.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
-- **"Variant … is not supported"**: your workflow file is an older version. Replace it as explained in [Updating AAPS](#aaps-builder-updates).
-- **"The secret is too short"**, **"The secret is not a valid code"** ή **"The secret does not contain a keystore"**: επικολλήθηκε λάθος κείμενο στο secret, συχνά η ίδια η λέξη `KEYSTORE_SET` ή μόνο ένα μέρος του κωδικού. In your repository, open **Settings** → **Secrets and variables** → **Actions**, edit `KEYSTORE_SET` and paste the long code from **Copy secret** again (redo step 2 of the setup page first if you closed it).
-- **"Keystore, password or alias is wrong"**: check your keystore's password and alias, then redo steps 2 and 3 of the setup page.
-- **"Google Drive access has expired or was revoked"**: redo [step 6](#aaps-builder-google-drive) and update the `GDRIVE_OAUTH2` secret.
-- **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Μη μοιράζεστε ποτέ το περιεχόμενο των secrets σας.
+- **"Version … does not exist"**: μπορείτε να κάνετε build μόνο εκδόσεις του **AAPS** που έχουν κυκλοφορήσει, αυτές στη [σελίδα tags](https://github.com/nightscout/AndroidAPS/tags) του nightscout/AndroidAPS, όπως η `3.3.2.0`. Ένα όνομα κλάδου, όπως `dev`, δεν λειτουργεί. Χρησιμοποιήστε `latest` ή πληκτρολογήστε ένα tag ακριβώς όπως είναι στη λίστα.
+- **"Variant … is not supported"**: το αρχείο workflow σας είναι παλιότερη έκδοση. Αντικαταστήστε το όπως εξηγείται στην [Ενημέρωση AAPS](#aaps-builder-updates).
+- **"The secret is too short"**, **"The secret is not a valid code"** ή **"The secret does not contain a keystore"**: επικολλήθηκε λάθος κείμενο στο secret, συχνά η ίδια η λέξη `KEYSTORE_SET` ή μόνο ένα μέρος του κωδικού. Στο αποθετήριό σας, ανοίξτε **Settings** → **Secrets and variables** → **Actions**, επεξεργαστείτε το `KEYSTORE_SET` και επικολλήστε ξανά τον μεγάλο κωδικό από το **Copy secret** (αν κλείσατε τη σελίδα ρύθμισης, κάντε πρώτα ξανά το βήμα 2).
+- **"Keystore, password or alias is wrong"**: ελέγξτε τον κωδικό και το alias του keystore σας και μετά κάντε ξανά τα βήματα 2 και 3 της σελίδας ρύθμισης.
+- **"Google Drive access has expired or was revoked"**: κάντε ξανά το [βήμα 6](#aaps-builder-google-drive) και ενημερώστε το secret `GDRIVE_OAUTH2`.
+- **"Process completed with exit code 1" και μια κόκκινη γραμμή με μόνο έναν σύνδεσμο προς το `services.gradle.org`**, μετά από λιγότερο από ένα λεπτό: το build δεν μπόρεσε να κατεβάσει το Gradle, ένα εργαλείο που χρειάζεται για να δημιουργήσει την εφαρμογή. Ο ιστότοπος του Gradle δεν απαντούσε. Το αποθετήριο και οι ρυθμίσεις σας είναι εντάξει. Περιμένετε μισή ώρα και μετά [τρέξτε ξανά το build](#aaps-ci-rerun).
+- **Άλλο σφάλμα**: [διαβάστε το log του build](#aaps-ci-read-the-logs) και μετά [τρέξτε ξανά το build](#aaps-ci-rerun). Αν αποτύχει ξανά με τον ίδιο τρόπο, ζητήστε βοήθεια και δώστε το όνομα του βήματος που απέτυχε και τις γραμμές του σφάλματος. Μη μοιράζεστε ποτέ το περιεχόμενο των secrets σας.
 
-### Step 5: the app
+### Βήμα 5: η εφαρμογή
 
-- **Δεν υπάρχει σύνδεσμος Download ή άνοιξε η εφαρμογή GitHub**: η εφαρμογή GitHub δεν μπορεί να κατεβάσει builds. Open the build in Chrome as explained in [step 5](#aaps-builder-step5). Για να μην ανοίγουν οι σύνδεσμοι του GitHub στην εφαρμογή: στο Android **Ρυθμίσεις** → **Εφαρμογές** → **GitHub** → **Άνοιγμα από προεπιλογή** → απενεργοποιήστε το **Άνοιγμα υποστηριζόμενων συνδέσμων**.
+- **Δεν υπάρχει σύνδεσμος Download ή άνοιξε η εφαρμογή GitHub**: η εφαρμογή GitHub δεν μπορεί να κατεβάσει builds. Ανοίξτε το build στο Chrome όπως εξηγείται στο [βήμα 5](#aaps-builder-step5). Για να μην ανοίγουν οι σύνδεσμοι του GitHub στην εφαρμογή: στο Android **Ρυθμίσεις** → **Εφαρμογές** → **GitHub** → **Άνοιγμα από προεπιλογή** → απενεργοποιήστε το **Άνοιγμα υποστηριζόμενων συνδέσμων**.
 
 ## Αντιμετώπιση προβλημάτων AAPS-CI
 
@@ -195,8 +195,8 @@ Right after the repository is created, GitHub may not have read its workflow fil
   - [Ενημερώστε το secret `GDRIVE_OAUTH2`](#aaps-ci-update-secret) στο αποθετήριό σας στο GitHub με το νέο token και μετά [τρέξτε ξανά το build](#aaps-ci-rerun).
 
 (aaps-ci-disable-software)=
-### Disable Software That May Interfere With OAuth Verification
-  - Disable any VPN or security app (firewall, antimalware,...) on the phone before trying to get the OAuth key.
+### Απενεργοποιήστε λογισμικό που μπορεί να εμποδίζει την επαλήθευση OAuth
+  - Απενεργοποιήστε κάθε VPN ή εφαρμογή ασφαλείας (τείχος προστασίας, antimalware,...) στο τηλέφωνο πριν προσπαθήσετε να πάρετε το κλειδί OAuth.
 
 (aaps-ci-actions-permission)=
 ### Ελέγξτε τις ρυθμίσεις αδειών του GitHub Actions

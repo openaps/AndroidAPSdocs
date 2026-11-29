@@ -2,7 +2,7 @@
 
 **Esta descripción es sólo para editar la documentación en inglés. Toda la información nueva se debe añadir primero en inglés. Si quieres traducir a otros idiomas (¡gracias!), usa [crowdin](https://crowdin.com/project/androidapsdocs).**
 
-For hints how to format text (headline, bold...) and set links please see the ["code syntax"](#edit-the-docs-code-syntax) section of this page.
+Para ver consejos sobre cómo dar formato al texto (títulos, negrita...) y poner enlaces, consulta la sección [«Sintaxis del código»](#edit-the-docs-code-syntax) de esta página.
 
 ## General
 
@@ -34,11 +34,11 @@ O haz clic en el icono del lápiz que aparece en la barra superior del contenido
 
 3. Cualquiera de las dos opciones del paso 2 creará una rama nueva en TU repositorio, donde se guardarán tus cambios. Haz tus cambios en el archivo.
 
-Usamos markdown para las páginas de la documentación. Los archivos tienen la extensión «.md». La especificación de Markdown no es fija y por ahora usamos myst_parser para nuestros archivos markdown. Take care to use the correct syntax as [described below](#edit-the-docs-code-syntax).
+Usamos markdown para las páginas de la documentación. Los archivos tienen la extensión «.md». La especificación de Markdown no es fija y por ahora usamos myst_parser para nuestros archivos markdown. Ten cuidado de usar la sintaxis correcta, como se [describe más abajo](#edit-the-docs-code-syntax).
 
 ![Editar rama](../images/docs_pr_edit_file.png)
 
-4. Has estado trabajando en la pestaña «<>Edit file». Select the "Preview changes" tab for a fresh look to make sure everything you changed looks like you meant it to (check for typos). Si ves que hace falta una mejora, vuelve a la pestaña de edición para hacer más mejoras. 
+4. Has estado trabajando en la pestaña «<>Edit file». Elige la pestaña «Preview changes» para ver todo con ojos nuevos y asegurarte de que todo lo que cambiaste se ve como querías (revisa las erratas). Si ves que hace falta una mejora, vuelve a la pestaña de edición para hacer más mejoras. 
 
 ![modo vista previa](../images/docs_pr_preview_changes.png)
 
@@ -54,7 +54,7 @@ Usamos markdown para las páginas de la documentación. Los archivos tienen la e
 
 ![Seguimiento de PR](../images/docs_pr_tracking.png)
 
-PD: Tu fork y tu rama seguirán en tu propia cuenta personal de GitHub. After you get a notification that your PR has been merged, you can delete your branch if you are done with it (Step 7's notification area will provide a link to delete the branch once it has been closed or merged). Para cambios futuros, si sigues este procedimiento, tus cambios siempre empezarán con una versión actualizada de los repositorios de AndroidAPSdocs. If you choose to use another method to start a PR (e.g., editing starting from your forked repo's master branch as the starting point), you will need to ensure your repo is up-to-date by performing a "compare" first and merging in any updates that have happened since you last updated your fork. Como la gente suele olvidar actualizar sus repositorios, te recomendamos usar el proceso de PR descrito arriba hasta que sepas hacer bien los «compares».
+PD: Tu fork y tu rama seguirán en tu propia cuenta personal de GitHub. Cuando recibas una notificación de que tu PR se ha fusionado, puedes borrar tu rama si ya no la necesitas (el área de notificaciones del paso 7 te dará un enlace para borrar la rama cuando se haya cerrado o fusionado). Para cambios futuros, si sigues este procedimiento, tus cambios siempre empezarán con una versión actualizada de los repositorios de AndroidAPSdocs. Si eliges otro método para empezar un PR (por ejemplo, editar empezando desde la rama master de tu repositorio con fork), primero tendrás que asegurarte de que tu repositorio está actualizado: haz un «compare» y fusiona todas las actualizaciones que haya habido desde la última vez que actualizaste tu fork. Como la gente suele olvidar actualizar sus repositorios, te recomendamos usar el proceso de PR descrito arriba hasta que sepas hacer bien los «compares».
 
 (edit-the-docs-code-syntax)=
 
@@ -69,7 +69,7 @@ Quien escribe solo marca, por ejemplo, un título como título de nivel 1, y el 
 La idea detrás de esto es que
 
 - quien escribe debe pensar primero en el texto y no en el formato,
-- the markdown text is open for exchange between different markdown tools instead of e.g. proprietary tools like Microsoft Word and
+- el texto markdown se puede usar con diferentes herramientas de markdown, en lugar de herramientas propietarias como, por ejemplo, Microsoft Word, y
 - puedes generar varios formatos de salida a partir de un solo archivo markdown.
 
 Markdown no es un estándar 100 % fijo e intentamos mantenernos lo más cerca posible del estándar para
@@ -219,9 +219,9 @@ Además, puedes añadir notas desplegables con información detallada, para que 
     Esto es una advertencia.
     
 
-    ```{admonition} Warning headline
+    ```{admonition} Título de la advertencia
     :class: warning
-    This is a warning.
+    Esto es una advertencia.
     ```
     
     #### Notas desplegables
@@ -244,7 +244,7 @@ Además, puedes añadir notas desplegables con información detallada, para que 
 
 ## Tablas
 
-Avoid using tables with long texts as the content is difficult to set in Markdown, they will usually not fit in a mobile phone screen width, and probably won't display the same after translation.
+Evita usar tablas con textos largos: su contenido es difícil de escribir en Markdown, normalmente no caben en el ancho de la pantalla de un teléfono y probablemente no se verán igual después de traducirlas.
 
 ## Guía de estilo
 
@@ -262,9 +262,9 @@ Avoid using tables with long texts as the content is difficult to set in Markdow
 
 Usa inglés sencillo siempre que sea posible. Esto ayuda a los lectores que no son nativos y también facilita la traducción de los documentos de AAPS a otros idiomas. Escribe como si conversaras con el usuario: imagina que estás sentado al otro lado de la mesa, frente a la persona para la que escribes. Recuerda: la mayoría de los usuarios de AAPS no tienen conocimientos de programación. La diabetes también tiene mucha jerga y muchas abreviaturas. Ten en cuenta que algunas personas pueden tener un diagnóstico reciente, tener menos experiencia que tú con la diabetes o haber recibido una formación diferente sobre la diabetes. Si usas una forma corta o una abreviatura, escríbela completa la primera vez que la uses, con la abreviatura justo detrás entre paréntesis, como “super micro bolus (SMB)”. Además, enlaza al glosario. Los términos técnicos que el lector quizá no conozca también se pueden añadir entre paréntesis.
 
-Instead of: *“What causes high postprandial BG peaks in closed loop?”*
+En lugar de: *“What causes high postprandial BG peaks in closed loop?”*
 
-Use: *“What causes a high BG peak **after lunch** (postprandial) in closed loop?”*
+Usa: *“What causes a high BG peak **after lunch** (postprandial) in closed loop?”*
 
 ##### Usa palabras sencillas que todos puedan entender
 
@@ -296,7 +296,7 @@ Sobre todo si grabas vídeos o haces capturas de pantalla, asegúrate de no most
 
 Las órdenes son la forma más rápida de dar instrucciones, pero a veces a quien escribe le da miedo dar órdenes y escribe “you should do this” en lugar de simplemente “do this”. Quizá a la gente le preocupa que las órdenes suenen demasiado duras. A menudo puedes resolverlo poniendo la palabra 'please' delante. Sin embargo, si algo se debe hacer sí o sí, es mejor no decir ‘please’, porque eso le da al lector la opción de negarse.
 
-Instead of: *“You should just think of it as a complete statement.”*
+En lugar de: *“You should just think of it as a complete statement.”*
 
 Usa: *“Think of it as a complete statement.”*
 
@@ -403,7 +403,7 @@ Un tutorial ayuda al alumno a conseguir una competencia básica. El usuario **ap
 
 - No menciones opciones, alternativas, etc. Sin ambigüedad
 
-- Transiciones entre pasos: termina cada paso con una frase que lleve al siguiente paso, como un flujo lógico. Example: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- Transiciones entre pasos: termina cada paso con una frase que lleve al siguiente paso, como un flujo lógico. Ejemplo: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
 
 - Título del **tutorial** (título de nivel 1)
 
@@ -453,7 +453,7 @@ El objetivo de una guía práctica es ayudar a un usuario que ya tiene experienc
 
 - CÓMO hacerlo
 
-- narrator directly talks to the reader: In this guide **you** will
+- el narrador habla directamente al lector: In this guide **you** will
 
 - Futuro -> para mostrar el objetivo final
 
@@ -489,7 +489,7 @@ El objetivo de una guía práctica es ayudar a un usuario que ya tiene experienc
         
         Usa imperativos condicionales.
         
-        *Refer to the x reference guide for a full list of options.*
+        *Consulta la guía de referencia de x para ver la lista completa de opciones.*
         
         No llenes tu guía práctica con todo lo que el usuario podría hacer en relación con x.
 

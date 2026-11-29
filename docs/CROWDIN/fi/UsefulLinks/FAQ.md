@@ -34,11 +34,11 @@ Thirdly, you have to learn and **understand the OpenAPS reference design to chec
 
 #### Password protection
 
-If you don't want your settings to be easily changed, you can protect them with a password, a PIN or your phone's biometric authentication (fingerprint, face). Open **Settings** > **Protection** > **Settings protection** and choose the type of protection. You can also protect the whole app or only boluses in the same place. See [Settings protection](#Preferences-settings-protection) for details.
+If you don't want your settings to be easily changed, you can protect them with a password, a PIN or your phone's biometric authentication (fingerprint, face). Avaa **Asetukset** > **Suojaus** > **Asetusten suojaus** ja valitse suojauksen tyyppi. You can also protect the whole app or only boluses in the same place. See [Settings protection](#Preferences-settings-protection) for details.
 
 #### Android Wear Smartwatches
 
-If you use the AAPS watch app to bolus or change settings, every request has to be confirmed on the watch: after you send it, the watch shows a summary with a **CONFIRM** button. See [Remote control from a Wear OS watch](../RemoteFeatures/RemoteControlWearOS.md).
+Jos annat bolukset tai muutat asetuksia AAPS:n kellosovelluksella, jokainen pyyntö on vahvistettava kellossa: lähettämisen jälkeen kello näyttää yhteenvedon ja **VAHVISTA**-painikkeen. See [Remote control from a Wear OS watch](../RemoteFeatures/RemoteControlWearOS.md).
 
 (FAQ-disconnect-pump)=
 
@@ -46,7 +46,7 @@ If you use the AAPS watch app to bolus or change settings, every request has to 
 
 If you take your pump off for showering, bathing, swimming, sports or other activities you must let AAPS know that no insulin is delivered to keep IOB correct.
 
-The pump can be disconnected using the [loop icon](#AapsScreens-loop-status) on the AAPS main screen: press it and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, press the icon again and pick a new duration: you don't need to reconnect first. See [Disconnecting the pump for showering or activity](#pumps-cannulas-disconnecting) for how to avoid a lack of insulin during long disconnections.
+Pumpun voi irrottaa AAPS:n päänäkymän [loop-kuvakkeella](#AapsScreens-loop-status): paina sitä ja valitse **Irrota pumppu** ja tarvitsemasi kesto. If the activity takes longer than planned, press the icon again and pick a new duration: you don't need to reconnect first. See [Disconnecting the pump for showering or activity](#pumps-cannulas-disconnecting) for how to avoid a lack of insulin during long disconnections.
 
 #### Recommendations not only based on one single CGM reading
 
@@ -70,7 +70,7 @@ You have to have the same emergency equipment with you like every other T1D with
 
 * Battery pack and cables to charge your smartphone, watch and (if needed) BT reader or Link device
 * Pump batteries
-* Access to your backups, both on the phone and in the cloud (e.g. Google Drive, Dropbox), so that you can set up AAPS again on another phone (see [Creating and restoring back-ups](../Maintenance/ExportImportSettings.md)): 
+* Pääsy varmuuskopioihisi sekä puhelimessa että pilvessä (esim. Google Drive, Dropbox), jotta voit ottaa AAPS:n uudelleen käyttöön toisessa puhelimessa (katso [Varmuuskopioiden luominen ja palauttaminen](../Maintenance/ExportImportSettings.md)): 
   * the current [apk](../SettingUpAaps/BuildingAaps.md) of AAPS and of any other apps you use (e.g. xDrip, Juggluco, BYODA).
   * your keystore file (from building the apk) and its password,
   * your latest settings export files from AAPS and your other apps,
@@ -80,9 +80,9 @@ You have to have the same emergency equipment with you like every other T1D with
 
 #### How to organize my backups?
 
-Export settings very regularly: after each pod or reservoir change, after modifying your profile, when you have validated an objective, if you change your pump… Even if nothing changes, export once a month. Keep several old export files.
+Vie asetukset hyvin säännöllisesti: jokaisen podin tai säiliön vaihdon jälkeen, kun olet muuttanut profiiliasi, kun olet suorittanut tehtävän, jos vaihdat pumppua… Vaikka mikään ei muuttuisi, vie asetukset kerran kuukaudessa. Keep several old export files.
 
-**AAPS** can do this for you: it can export your settings automatically (for example with an [Automation](#ExportImportSettings-Automating-Settings-Export) after each pod change) and save the export directly to a cloud folder (Google Drive). See [Creating and restoring back-ups](../Maintenance/ExportImportSettings.md).
+**AAPS** can do this for you: it can export your settings automatically (for example with an [Automation](#ExportImportSettings-Automating-Settings-Export) after each pod change) and save the export directly to a cloud folder (Google Drive). Katso [Varmuuskopioiden luominen ja palauttaminen](../Maintenance/ExportImportSettings.md).
 
 ### How can I safely and securely attach the CGM/FGM?
 
@@ -94,7 +94,7 @@ You can fix it. You can also purchase upper arm bracelets that fix the CGM/FGM w
 
 ### Why does OpenAPS AMA show "dia: 3" even though I have a different DIA in my profile?
 
-With **OpenAPS AMA** selected in **Configuration** > **APS**, **Open plugin** shows the data sent to the algorithm. In its **Profile** section, `dia` is always 3.0 or less:
+Kun **OpenAPS AMA** on valittu kohdassa **Kokoonpano** > **APS**, **Avaa lisäosa** näyttää algoritmille lähetetyt tiedot. Sen **Profiili**-osiossa `dia` on aina 3.0 tai vähemmän:
 
 ![OpenAPS AMA plugin screen with dia 3.0 in the profile data](../images/screens/openaps_ama_plugin.png)
 
@@ -110,19 +110,19 @@ In AMA, DIA actually doesn't mean the 'duration of insulin acting'. It is a para
 
 The NSClient status shows why no data is sent:
 
-* **Blocked by connectivity options**: the connection settings do not allow the current connection. For example, you are on cellular data but only Wi-Fi is allowed, or you are not on one of the allowed Wi-Fi networks (SSIDs).
-* **Blocked by charging options**: the connection settings only allow syncing while the phone is charging (or only on battery), and this is not the case right now.
-* **No connectivity**: the phone has no internet connection.
+* **Estetty yhteysasetusten vuoksi**: yhteysasetukset eivät salli nykyistä yhteyttä. For example, you are on cellular data but only Wi-Fi is allowed, or you are not on one of the allowed Wi-Fi networks (SSIDs).
+* **Estetty latausasetusten vuoksi**: yhteysasetukset sallivat synkronoinnin vain puhelimen latautuessa (tai vain akkuvirralla), eikä niin ole juuri nyt.
+* **Ei yhteyttä**: puhelimella ei ole internetyhteyttä.
 
-Check the [NSClient connection settings](#Preferences-nsclient): **Use cellular data**, **Use roaming**, **Use WiFi**, **WiFi SSID**, **Sync on battery** and **Sync while charging**.
+Tarkista [NSClientin yhteysasetukset](#Preferences-nsclient): **Käytä mobiilidataa**, **Käytä verkkovierailua**, **Käytä WiFi-yhteyttä**, **WiFi SSID**, **Synkronoi akkuvirralla** ja **Synkronoi latauksen aikana**.
 
 ### CGM settings
 
 (FAQ-advanced-filtering)=
 
-#### Why does AAPS say 'SMB always and after carbs disabled because active BG source doesn't support advanced filtering'?
+#### Miksi AAPS sanoo ”SMB aina ja hiilihydraattien jälkeen poistettu käytöstä, koska aktiivinen verensokerilähde ei tue edistynyttä suodatusta”?
 
-**Enable SMB always** and **Enable SMB after carbs** can only be used with a [trusted BG data source](#GettingStarted-TrustedBGSource): a sensor and CGM app that can tell **AAPS** which sensor the readings come from. With any other BG source, **AAPS** switches these two options off and shows this message. Check the list of trusted sources and, if your sensor is listed, make sure you use one of the CGM apps shown for it. See also [Smoothing blood glucose data](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+**Ota SMB aina käyttöön** ja **Ota SMB käyttöön hiilihydraattien jälkeen** ovat käytettävissä vain [luotetun verensokeritietojen lähteen](#GettingStarted-TrustedBGSource) kanssa: sensorin ja CGM-sovelluksen, joka pystyy kertomaan **AAPS**:lle, mistä sensorista lukemat tulevat. With any other BG source, **AAPS** switches these two options off and shows this message. Check the list of trusted sources and, if your sensor is listed, make sure you use one of the CGM apps shown for it. Katso myös [Verensokeritietojen tasoitus](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ### Pump
 
@@ -133,10 +133,10 @@ Looping can reduce the pump battery faster than normal use because the system in
 * reduce the length of time the LCD stays on (within pump settings menu)
 * reduce the length of time the backlight stays on (within pump settings menu)
 * select notification settings to a beep rather than vibrate (within pump settings menu)
-* only press the buttons on the pump to reload, use AAPS to view all history, battery level and reservoir volume.
-* AAPS app may often be closed to save energy or free RAM on some phones. When AAPS is reinitialized at each startup it establishes a Bluetooth connection to the pump, and re-reads the current basal rate and bolus history. This consumes battery. To see if this is happening, enable **Log app start event** in the NSClient **Advanced settings**: Nightscout will receive an event at every restart of AAPS, which makes it easy to track the issue. To reduce this happening, turn off battery optimization for AAPS so that the phone stops closing it down: see [battery savings](#FAQ-battery-savings) below.
+* paina pumpun painikkeita vain uudelleenlatausta varten, ja katso koko historia, pariston varaus ja säiliön insuliinimäärä AAPS:stä.
+* AAPS app may often be closed to save energy or free RAM on some phones. When AAPS is reinitialized at each startup it establishes a Bluetooth connection to the pump, and re-reads the current basal rate and bolus history. This consumes battery. Voit selvittää, tapahtuuko näin, ottamalla käyttöön asetuksen **Kirjaa sovelluksen käynnistys** NSClientin kohdassa **Lisäasetukset**: Nightscout saa tapahtuman jokaisesta AAPS:n uudelleenkäynnistyksestä, mikä helpottaa ongelman seuraamista. To reduce this happening, turn off battery optimization for AAPS so that the phone stops closing it down: see [battery savings](#FAQ-battery-savings) below.
 * clean battery terminals with alcohol wipe to ensure no manufacturing wax/grease remains.
-* for [Dana R/RS pumps](../CompatiblePumps/DanaRS-Insulin-Pump.md) the startup procedure draws a high current across the battery to purposefully break the passivation film (prevents loss of energy while in storage) but it doesn't always work to break it 100%. Either remove and reinsert battery 2-3 times until it does show 100% on screen, or use battery key to briefly short circuit battery before insertion by applying to both terminals for a split second.
+* for [Dana R/RS pumps](../CompatiblePumps/DanaRS-Insulin-Pump.md) the startup procedure draws a high current across the battery to purposefully break the passivation film (prevents loss of energy while in storage) but it doesn't always work to break it 100%. Joko poista paristo ja aseta se takaisin 2–3 kertaa, kunnes näytössä näkyy 100 %, tai käytä paristoavainta oikosulkeaksesi pariston hetkeksi ennen asettamista: kosketa sillä molempia napoja sekunnin murto-osan ajan.
 * see also more tips for [particular types of battery](#Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)
 
 #### Changing reservoirs and cannulas
@@ -149,7 +149,7 @@ You can find the AAPS wallpaper for your phone on the [phones page](#Phones-phon
 
 ### Daily usage
 
-Many of the situations below can be prepared once as a [scene](#scenes): a preset that switches profile, temp target and other settings with one tap. **AAPS** offers ready-made templates, for example *Exercise*, *Sleep*, *Alcohol* or *Bathing*.
+Many of the situations below can be prepared once as a [scene](#scenes): a preset that switches profile, temp target and other settings with one tap. **AAPS** tarjoaa valmiita malleja, esimerkiksi *Liikunta*, *Uni*, *Alkoholi* tai *Kylpeminen*.
 
 #### Hygiene
 
@@ -157,7 +157,7 @@ Many of the situations below can be prepared once as a [scene](#scenes): a prese
 
 ##### What to do when taking a shower or bath?
 
-You can remove the pump while taking a shower or bath. For this short period of time you may not need it, but you should tell AAPS that you've disconnected so that the IOB calculations are correct. See [description above](#FAQ-disconnect-pump). The *Bathing* [scene](#scenes) template does this for you.
+You can remove the pump while taking a shower or bath. For this short period of time you may not need it, but you should tell AAPS that you've disconnected so that the IOB calculations are correct. See [description above](#FAQ-disconnect-pump). [Tilannepohja](#scenes) *Kylpeminen* tekee tämän puolestasi.
 
 #### Work
 
@@ -175,13 +175,13 @@ So, you would have more carbohydrates on board, but at the same time the loop wo
 
 When looping you should try these steps:
 
-* Make a [profile switch](#ProfileSwitch-change-percentage) below 100%: tap the profile name on the main screen, tap the round **▶** button, then set **Percentage** and **Duration**.
-* Set an [activity temp target](#TempTargets-activity-temp-target) above your standard target. With a percentage below 100 % and a duration, the same **Activate** screen offers a **Temporary target / Activity** switch that starts both at once.
-* If you are using SMB make sure ["Enable SMB with high temp targets"](#Open-APS-features-enable-smb-with-high-temp-targets) and ["Enable SMB always"](#Open-APS-features-enable-smb-always) are disabled.
+* Tee [profiilin vaihto](#ProfileSwitch-change-percentage) alle 100 %:iin: napauta profiilin nimeä päänäkymässä, napauta pyöreää **▶**-painiketta ja aseta sitten **Prosenttiosuus** ja **Kesto**.
+* Set an [activity temp target](#TempTargets-activity-temp-target) above your standard target. Kun prosenttiosuus on alle 100 % ja kesto on asetettu, samassa **Aktivoi**-näkymässä on **Tilapäinen tavoite / Aktiivisuus** -kytkin, joka käynnistää molemmat kerralla.
+* Jos käytät SMB:tä, varmista, että [”Ota SMB käyttöön korkealla tilapäisellä tavoitteella”](#Open-APS-features-enable-smb-with-high-temp-targets) ja [”Ota SMB aina käyttöön”](#Open-APS-features-enable-smb-always) ovat pois päältä.
 
-Pre- and post-processing of these settings is important. Make the changes in time before sport and consider the effect of muscle filling.
+Pre- and post-processing of these settings is important. Tee muutokset ajoissa ennen liikuntaa ja ota huomioon lihasten glykogeenivarastojen täyttymisen vaikutus.
 
-The *Exercise* and *Post-exercise Night* [scene](#scenes) templates bundle these settings, so you can start them with one tap. If you do sports regularly at the same time (i.e. sports class in your gym) you can consider using [automation](../DailyLifeWithAaps/Automations.md) to start the profile switch and TT, or the scene. Location based automation might also be an idea but makes preprocessing more difficult.
+[Tilannepohjat](#scenes) *Liikunta* ja *Liikunnan jälkeinen yö* kokoavat nämä asetukset yhteen, joten voit käynnistää ne yhdellä napautuksella. If you do sports regularly at the same time (i.e. sports class in your gym) you can consider using [automation](../DailyLifeWithAaps/Automations.md) to start the profile switch and TT, or the scene. Location based automation might also be an idea but makes preprocessing more difficult.
 
 The percentage of the profile switch, the value for your activity temp target and best time for the changes are individual. Start on the safe side if you are looking for the right value for you (start with lower percentage and higher TT).
 
@@ -197,7 +197,7 @@ Drinking alcohol is risky in closed loop mode as the algorithm cannot predict th
 * setting high temp targets and deactivating UAM to avoid the loop increasing IOB due to an unannounced meal or
 * do a [profile switch](#ProfileSwitch-change-percentage) to noticeably less than 100% 
 
-The *Alcohol* [scene](#scenes) template is a starting point you can adapt to your own method.
+[Tilannepohja](#scenes) *Alkoholi* on lähtökohta, jota voit muokata oman tapasi mukaan.
 
 When drinking alcohol, you always have to have an eye on your CGM to manually avoid a hypoglycemia by eating carbs.
 
@@ -217,7 +217,7 @@ Some people have discovered problems with local broadcast (AAPS not receiving BG
 
 ![xDrip Basic Inter-app Settings Identify receiver](../images/xDrip_InterApp_NS.png)
 
-If you want different settings at night (for example a higher target), the *Sleep* [scene](#scenes) template is a good starting point.
+Jos haluat yöksi eri asetukset (esimerkiksi korkeamman tavoitteen), [tilannepohja](#scenes) *Uni* on hyvä lähtökohta.
 
 #### Traveling
 
@@ -279,9 +279,9 @@ Hint: Make a copy of an existing logfile and rename it to "engineering_mode" (no
 
 ### Objectives
 
-#### I'm stuck on an objective and need help.
+#### Olen jumissa tehtävässä ja tarvitsen apua.
 
-First read [Completing the Objectives](../SettingUpAaps/CompletingTheObjectives.md). If you are still stuck, screen capture the question and answers and post them on the Discord AAPS channel. Don't forget to tell which options you choose (or not) and why. You'll get hints and help but you'll need to find the answers.
+Lue ensin [Tehtävien suorittaminen](../SettingUpAaps/CompletingTheObjectives.md). If you are still stuck, screen capture the question and answers and post them on the Discord AAPS channel. Don't forget to tell which options you choose (or not) and why. You'll get hints and help but you'll need to find the answers.
 
 ### Settings, passwords and backups
 
@@ -292,13 +292,13 @@ First read [Completing the Objectives](../SettingUpAaps/CompletingTheObjectives.
 If you forgot your master password, you can reset it to your pump's serial number:
 
 1. Create an empty file named `PasswordReset` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`).
-2. Restart **AAPS**. Your pump must be connected: **AAPS** shows "Waiting for pump…" and needs to read the pump serial number within 30 seconds.
+2. Restart **AAPS**. Pumpun on oltava yhdistettynä: **AAPS** näyttää ”Odotetaan pumppua…” ja sen on luettava pumpun sarjanumero 30 sekunnin kuluessa.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  Käynnistä uudelleen sulkemalla **AAPS** kohdasta **valikko** (☰) > **Poistu** ja avaamalla se sitten uudelleen. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. Jos ”Odotetaan pumppua…” ei tule näkyviin, käytä **AAPS**:n Androidin **Sovelluksen tiedot** -näkymässä **Pakota lopetus** -toimintoa tai käynnistä puhelin uudelleen. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
 
-3. **AAPS** shows "Password set!": your master password is now your **pump serial number**. The `PasswordReset` file is deleted automatically.
+3. **AAPS** näyttää ”Salasana asetettu!”: pääsalasanasi on nyt **pumpun sarjanumero**. The `PasswordReset` file is deleted automatically.
 
-4. Open **Settings** > **Protection** > **Master password** and set a new password.
+4. Avaa **Asetukset** > **Suojaus** > **Pääsalasana** ja aseta uusi salasana.
 
 If the pump is not reached in time, nothing changes: check the pump connection and try again.
 
@@ -312,7 +312,7 @@ This only resets the master password. A settings, application or bolus password 
 
 #### Where can I find settings files?
 
-Settings files are stored in the `preferences` subfolder of the AAPS directory you chose in the [setup wizard](#SetupWizard-StoragePermission) (for example `/internal storage/AAPS/preferences`). If you set up a cloud folder (Google Drive), your exports can also be saved there. See [Creating and restoring back-ups](../Maintenance/ExportImportSettings.md).
+Settings files are stored in the `preferences` subfolder of the AAPS directory you chose in the [setup wizard](#SetupWizard-StoragePermission) (for example `/internal storage/AAPS/preferences`). If you set up a cloud folder (Google Drive), your exports can also be saved there. Katso [Varmuuskopioiden luominen ja palauttaminen](../Maintenance/ExportImportSettings.md).
 
 WARNING: Make sure not to lose your password as without it you will not be able to import an encrypted settings file!
 
@@ -324,13 +324,13 @@ You can only import settings (in AAPS v3 or v4) that were exported using AAPS v2
 
 If you use the same key to build the old and the new version, you won't even have to import settings. You can install the new version over the old one.
 
-There were some new objectives added. You'll need to validate them.
+Uusia tehtäviä on lisätty. You'll need to validate them.
 
 (FAQ-delete-treatments)=
 
 #### Where can I delete treatments?
 
-Open the **menu** (☰) and select **Treatments history**. Long press an entry to select it, tap more entries if needed, then tap the **trash can** icon and confirm. See [Treatments history](#aaps-screens-treatments).
+Avaa **valikko** (☰) ja valitse **Hoitohistoria**. Long press an entry to select it, tap more entries if needed, then tap the **trash can** icon and confirm. Katso [Hoitohistoria](#aaps-screens-treatments).
 
 ### Phone and connection problems
 
@@ -346,12 +346,12 @@ Open the **menu** (☰) and select **Treatments history**. Long press an entry t
 
 #### How to configure battery savings?
 
-Your phone may suspend **AAPS** and related apps (CGM app, Bluetooth) when you are not using it. **AAPS** then cannot do its work, and Bluetooth connections to the sensor and pump (or RileyLink) may be shut down, causing "pump unreachable" alerts and communication errors.
+Your phone may suspend **AAPS** and related apps (CGM app, Bluetooth) when you are not using it. Silloin **AAPS** ei voi tehdä työtään, ja Bluetooth-yhteydet sensoriin ja pumppuun (tai RileyLinkiin) voivat katketa, mikä aiheuttaa ”Pumppu ei ole tavoitettavissa” -hälytyksiä ja tiedonsiirtovirheitä.
 
 Turn off battery optimization for **AAPS**, your CGM app (e.g. xDrip) and the Bluetooth system app. The way to do this depends on the phone's brand, model and Android version:
 
 * see [Battery optimization](#generaltroubleshooting-android-related-issues) for Pixel, Samsung and Huawei phones,
-* in **AAPS**, open the **menu** (☰) > **About** and tap **Don't kill my app?**, or visit [Don't kill my app](https://dontkillmyapp.com/) for other brands.
+* avaa **AAPS**:ssä **valikko** (☰) > **Tietoja** ja napauta **Don't kill my app?**, tai muille merkeille käy sivustolla [Don't kill my app](https://dontkillmyapp.com/).
 
 If you are not sure that battery savings cause your problem, you can temporarily turn off all battery savings on the phone: your battery will drain faster, but you will quickly see if the problem goes away.
 
@@ -361,7 +361,7 @@ If you are not sure that battery savings cause your problem, you can temporarily
 
 Your phone may be suspending **AAPS** or even Bluetooth, causing it to lose the connection to the pump or RileyLink (see [battery savings](#FAQ-battery-savings) above).
 
-You can also change when the alert is raised: press the **Settings** (gear) icon on the top right of the main screen, then select **Local alerts** > **Pump unreachable threshold** (30 to 300 minutes). Check your pump's page: some recommend a value, e.g. 120 minutes for [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md).
+Voit myös muuttaa, milloin hälytys annetaan: paina päänäkymän oikeassa yläkulmassa olevaa **Asetukset**-kuvaketta (ratas) ja valitse sitten **Paikalliset hälytykset** > **Pumpun yhteyskatkon raja** (30–300 minuuttia). Check your pump's page: some recommend a value, e.g. 120 minutes for [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md).
 
 (FAQ-link-unresponsive)=
 
@@ -371,15 +371,15 @@ With some phones, there are Bluetooth disconnects from the Links (RL/OL/EmaLink)
 
 Some also have non responsive Links (AAPS says that they are connected but the Links can't reach or command the pump).
 
-First try the **Reset RileyLink** button on the pump screen (see your pump's page: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). If this does not help, the easiest way to get all these parts working together is:
+Kokeile ensin pumppunäkymän **Nollaa RileyLink** -painiketta (katso pumppusi sivu: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). If this does not help, the easiest way to get all these parts working together is:
 
 1. Power off the Link.
-2. Quit **AAPS** (**menu** (☰) > **Exit**).
+2. Sulje **AAPS** (**valikko** (☰) > **Poistu**).
 3. Long press the **AAPS** icon, open the Android **App info**, tap **Force stop**, then **Storage** > **Clear cache** (do NOT clear storage/data!).
 4. Rarely some phones may need a reboot here. You can try without reboot.
 5. Power on the Link.
 6. Start **AAPS**.
-7. On the pump screen, tap **Pair RileyLink** and select your Link again.
+7. Napauta pumppunäkymässä **Yhdistä RileyLink pariksi** ja valitse Link-laitteesi uudelleen.
 
 ### Remote control
 
@@ -409,7 +409,7 @@ A red warning badge on the BG source shortcut in the bottom bar (the red triangl
 
 Once the warning is gone, AAPS does not go back to **Closed Loop** by itself. Press the loop icon on the main screen and select **Closed Loop** again.
 
-Possible origin of the problem: xDrip and/or NS backfilling BGs.
+Ongelman mahdollinen syy: xDrip ja/tai NS täydentää verensokeriarvoja jälkikäteen (backfill).
 
 The yellow triangle of older versions meant unstable delay between each BG reading (BGs not received every 5 min regularly, or missing BGs), which often happens with Libre or after a G6 transmitter change. **AAPS** 4 no longer shows it: it recalculates the values in the background and the loop works correctly.
 
@@ -423,5 +423,5 @@ The Pod state is included in the exported settings, so an active Pod can be move
 
 Read these sections first:
 
-* [Export and import settings](#omnipod-dash-export-import) on the Omnipod DASH page, and [Tubeless pumps](#ExportImportSettings-tubeless-pumps): on the new phone, tick **Also replace pump settings** and use a file exported while wearing your current Pod,
+* [Asetusten vienti ja tuonti](#omnipod-dash-export-import) Omnipod DASH -sivulla ja [Letkuttomat pumput](#ExportImportSettings-tubeless-pumps): valitse uudessa puhelimessa **Korvaa myös pumpun asetukset** ja käytä tiedostoa, joka on viety nykyisen podisi ollessa käytössä,
 * [Discarding a pod](#omnipod-dash-discard-pod), to remove the Pod from the old phone afterwards. Keep the old phone in airplane mode until the Pod is discarded, so that the two phones never talk to the Pod at the same time.

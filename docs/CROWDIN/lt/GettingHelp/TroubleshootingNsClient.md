@@ -32,9 +32,9 @@ Jei jūsų svetainė veikia Azure, daugelio žmonių ryšio problemos sumažėjo
 
 Ryšio problemas Azure galima apeiti taip: Application settings nustatykite HTTP protocol į 2.0 ir Websockets į ON
 
-    {admonition} Remote control needs websockets
+    {admonition} Nuotoliniam valdymui reikia websockets
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. Jei websocket ryšys vis nutrūksta, nuotolinis valdymas neveikia. Duomenų sinchronizacija vis tiek veikia, bet lėčiau. Jūsų Nightscout talpinimo paslauga turi palaikyti websockets.
 
 * Iš Nightscout negaunama KG rodmenų
 

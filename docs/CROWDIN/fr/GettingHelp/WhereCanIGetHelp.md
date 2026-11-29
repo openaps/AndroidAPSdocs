@@ -1,4 +1,4 @@
-# Where can I get help?
+# Où puis-je obtenir de l'aide ?
 
 ## I'm stuck; what should I do? À qui puis-je demander ?
 

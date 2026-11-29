@@ -6,7 +6,7 @@ tocdepth: 1
 
 ## Οκτώβριος 2026
 
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 8, now maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository. Setting up is one step shorter: [step 1](#aaps-builder-step1) of the [setup page](#aaps-builder-setup) creates your private repository as a copy of that repository, with the build workflow already in it, so there is no workflow to add any more. From now on the build steps are updated for you: your repository runs the version released by the AAPS developers at every build, without any change on your side (and still no automatic build). The build itself does not change, and your existing repository keeps working. To get these automatic updates, replace your `.github/workflows/build.yml` once as explained in [Updating AAPS](#aaps-builder-updates). Your `KEYSTORE_SET` secret stays as it is. The optional [Google Drive step](#aaps-builder-google-drive) now works on the setup page itself, on a phone or a computer: no preparation file needed @psonnera
+- [Δημιουργία μέσω browser με το AAPS Builder](#aaps-builder): έκδοση 8 του workflow δημιουργίας, που τώρα συντηρείται από τους προγραμματιστές του AAPS στο αποθετήριο [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder). Η ρύθμιση έχει ένα βήμα λιγότερο: το [βήμα 1](#aaps-builder-step1) της [σελίδας ρύθμισης](#aaps-builder-setup) δημιουργεί το ιδιωτικό σας αποθετήριο ως αντίγραφο αυτού του αποθετηρίου, με το workflow δημιουργίας ήδη μέσα, οπότε δεν χρειάζεται πια να προσθέσετε workflow. Από εδώ και πέρα τα βήματα του build ενημερώνονται για εσάς: σε κάθε build, το αποθετήριό σας τρέχει την έκδοση που κυκλοφόρησαν οι προγραμματιστές του AAPS, χωρίς καμία αλλαγή από τη μεριά σας (και πάλι χωρίς αυτόματο build). Το ίδιο το build δεν αλλάζει, και το υπάρχον αποθετήριό σας συνεχίζει να λειτουργεί. Για να έχετε αυτές τις αυτόματες ενημερώσεις, αντικαταστήστε μία φορά το `.github/workflows/build.yml` σας όπως εξηγείται στην [Ενημέρωση AAPS](#aaps-builder-updates). Το secret `KEYSTORE_SET` σας μένει όπως είναι. Το προαιρετικό [βήμα του Google Drive](#aaps-builder-google-drive) λειτουργεί τώρα μέσα στην ίδια τη σελίδα ρύθμισης, σε τηλέφωνο ή υπολογιστή: δεν χρειάζεται αρχείο προετοιμασίας @psonnera
 - [Έξυπνα ρολόγια και AAPS](#watches-external-companion-apps): η ενότητα **Samsung Tizen** γίνεται **External Companion Apps** (εξωτερικές συνοδευτικές εφαρμογές) και αναφέρει τις εφαρμογές που διαβάζουν το broadcast του **AAPS** (WatchDrip+, GlucoDataHandler, G-Watch). Το [WatchDrip+](#watches-xiaomi-amazfit) 0.5 και νεότερο συνδέεται απευθείας στο **AAPS** χωρίς το xDrip+: προστέθηκαν βήματα ρύθμισης, που υπάρχουν και σε σύνοψη στις σελίδες [Διαμόρφωση](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) και [Απομακρυσμένη παρακολούθηση](../RemoteFeatures/RemoteMonitoring.md). Ρολόγια Bluejay: το GTS καταργήθηκε, ενημερώθηκε το τρέχον μοντέλο @psonnera
 - [Δημιουργία μέσω browser με το AAPS Builder](#aaps-builder): έκδοση 6 του workflow δημιουργίας. Τα βήματα δημιουργίας χρησιμοποιούν τώρα ακριβείς, ελεγμένες εκδόσεις των εργαλείων του GitHub και του μηχανήματος δημιουργίας. Η δημιουργία εξηγεί επίσης καθαρά πότε επικολλήθηκε λάθος κείμενο στο secret `KEYSTORE_SET`. Η [σελίδα ρύθμισης](#aaps-builder-setup) είναι τώρα μέρος της τεκμηρίωσης και μεταφράζεται. Ελέγχει το όνομα χρήστη σας στο GitHub και έχει πιο καθαρή βοήθεια για το secret, για το "Page not found" (404) και για την εφαρμογή GitHub. Αν το `.github/workflows/build.yml` σας γράφει έκδοση 5 ή παλαιότερη, αντικαταστήστε το όπως εξηγείται στο [Ενημέρωση του AAPS](#aaps-builder-updates) @psonnera
 - [Πρόγραμμα εγκατάστασης web του AAPS](#web-installer): είναι τώρα σελίδα της τεκμηρίωσης και μεταφράζεται όπως οι άλλες. Η παλιά διεύθυνση εξακολουθεί να λειτουργεί @psonnera
@@ -38,7 +38,7 @@ tocdepth: 1
 
 ## Ιανουάριος 2025
 
-- [3.4](#version3400) release and documentation update roll-up (Wizard, Computer build versions, Config Builder)
+- Έκδοση [3.4](#version3400) και συγκεντρωτική ενημέρωση της τεκμηρίωσης (Οδηγός, εκδόσεις για δημιουργία σε υπολογιστή, Διαμόρφωση)
 - Ενημέρωση της λίστας CGM. Αφαιρέθηκαν τα Dexcom G5, Tomato, Glimp.
 - [Περιβάλλον για την εναλλαγή σημείων](#Aapsscreens-site-rotation)
 - [Τρόπος λειτουργίας](#AapsScreens-running-mode)
@@ -52,7 +52,7 @@ tocdepth: 1
 
 - DiaKEM: οι νέες εγκαταστάσεις δεν λειτουργούν μετά την αναβάθμιση των διακομιστών @psonnera
 - Αφαιρέθηκε η τροποποιημένη εφαρμογή για το Libre 2 (παρωχημένη): δεν λειτουργεί με τους νέους αισθητήρες @psonnera
-- Reworked Omnipod DASH page @XiTatiON
+- Νέα μορφή της σελίδας Omnipod DASH @XiTatiON
 
 ## Αύγουστος 2025
 
@@ -97,175 +97,175 @@ tocdepth: 1
 ***
 
 ```{dropdown} Older updates (2019 to 2022)
-**February 2022**
+**Φεβρουάριος 2022**
 
-- [BG quality warning sign](#aaps-screens-bg-warning-sign) @tanja
-- [Medtronic pump update](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
-- [Necessary checks after update to AAPS 3.0](Update3_0.md) @tanja
+- [Σήμα προειδοποίησης για την ποιότητα της BG](#aaps-screens-bg-warning-sign) @tanja
+- [Ενημέρωση για την αντλία Medtronic](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
+- [Απαραίτητοι έλεγχοι μετά την ενημέρωση στο AAPS 3.0](Update3_0.md) @tanja
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) @Freloner @robertrub @vanelsberg
-- Update docs for AAPS 3.0 (partly) @xJoe
-- [Wear OS for AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
+- Ενημέρωση της τεκμηρίωσης για το AAPS 3.0 (εν μέρει) @xJoe
+- [Wear OS για το AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
 
-**January 2022**
+**Ιανουάριος 2022**
 
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md) - update @tanja
+- [Αντιμετώπιση προβλημάτων του Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md) - ενημέρωση @tanja
 
-**December 2021**
+**Δεκέμβριος 2021**
 
-- [Building the APK](../SettingUpAaps/BuildingAaps.md) - update Android Studio Arctic Fox | 2020.3.1 @tanja
-- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) information added @MilosKozak
+- [Δημιουργία του APK](../SettingUpAaps/BuildingAaps.md) - ενημέρωση για το Android Studio Arctic Fox | 2020.3.1 @tanja
+- Προστέθηκαν πληροφορίες για το [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) @MilosKozak
 
-**November 2021**
+**Νοέμβριος 2021**
 
-- Best practices for calibrating a Libre 2 sensor
-- [ISF](../UsefulLinks/FAQ.md) reformulation of impact
-- Update [troubleshooting Android studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- Removed patched [Dexcom](../CompatibleCgms/DexcomG6.md) app as it is obsolete
+- Καλές πρακτικές για τη βαθμονόμηση ενός αισθητήρα Libre 2
+- [ISF](../UsefulLinks/FAQ.md) - νέα διατύπωση για την επίδραση
+- Ενημέρωση της σελίδας [Αντιμετώπιση προβλημάτων του Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
+- Αφαιρέθηκε η τροποποιημένη εφαρμογή [Dexcom](../CompatibleCgms/DexcomG6.md), επειδή είναι πλέον παρωχημένη
 
-**October 2021**
+**Οκτώβριος 2021**
 
-- [Release notes](ReleaseNotes.md) AAPS 3.0 beta
+- [Σημειώσεις έκδοσης](ReleaseNotes.md) AAPS 3.0 beta
 
-**September 2021**
+**Σεπτέμβριος 2021**
 
-- Recommended computer specification to [build AAPS app](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
+- Προτεινόμενες προδιαγραφές υπολογιστή για να [δημιουργήσετε την εφαρμογή AAPS](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
 
-**June 2021**
+**Ιούνιος 2021**
 
-- [Watchface sideload](../WearOS/WearOsSmartwatch.md)
+- [Χειροκίνητη εγκατάσταση (sideload) watchface](../WearOS/WearOsSmartwatch.md)
 
-**April 2021**
+**Απρίλιος 2021**
 
-- List of [communication devices](#CompatiblePumps-additional-communication-device) for Omnipod and Medtronic pumps
-- AAPS predictions in [Nightscout](#Nightscout-manual-nightscout-setup)
+- Λίστα με [συσκευές επικοινωνίας](#CompatiblePumps-additional-communication-device) για αντλίες Omnipod και Medtronic
+- Προβλέψεις του AAPS στο [Nightscout](#Nightscout-manual-nightscout-setup)
 
-**March 2021**
+**Μάρτιος 2021**
 
-- Dev communication moved from gitter to [discord](https://discord.gg/4fQUWHZ4Mw)
+- Η επικοινωνία των προγραμματιστών μεταφέρθηκε από το gitter στο [discord](https://discord.gg/4fQUWHZ4Mw)
 
-**February 2021**
+**Φεβρουάριος 2021**
 
-- New navigation bar and [language switch](../NavigateDoc/ChangeLanguageVersion.md)
+- Νέα γραμμή πλοήγησης και [αλλαγή γλώσσας](../NavigateDoc/ChangeLanguageVersion.md)
 
-**January 2021**
+**Ιανουάριος 2021**
 
-- [Action tab](#screens-action-tab) - more details on page 'AAPS screens'
-- Dexcom G6 with [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
-- Libre smart reader [battery level](#screens-sensor-level-battery)
-- [Objectives](#objectives-objective3) - new questions
-- Other [new AAPS 2.8.0 functions](#Releasenotes-version-2-8-0)
+- [Καρτέλα ενεργειών](#screens-action-tab) - περισσότερες λεπτομέρειες στη σελίδα «Οθόνες του AAPS»
+- Dexcom G6 με [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
+- [Επίπεδο μπαταρίας](#screens-sensor-level-battery) του smart reader για Libre
+- [Βήματα](#objectives-objective3) - νέες ερωτήσεις
+- Άλλες [νέες λειτουργίες του AAPS 2.8.0](#Releasenotes-version-2-8-0)
 
-**December 2020**
+**Δεκέμβριος 2020**
 
-- [Libre 2](../CompatibleCgms/Libre2.md) - patched app does not work with US sensors
-- [OpenAPS hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits)
-- Sony Smartwatch 3 Manual Installation of Google Play Service
+- [Libre 2](../CompatibleCgms/Libre2.md) - η τροποποιημένη εφαρμογή δεν λειτουργεί με αισθητήρες των ΗΠΑ
+- [Σταθερά όρια (hard-coded) του OpenAPS](#Open-APS-features-overview-of-hard-coded-limits)
+- Sony Smartwatch 3 - χειροκίνητη εγκατάσταση του Google Play Service
 
-**October 2020**
+**Οκτώβριος 2020**
 
-- Accu-Chek Combo - update [time adjustment daylight savings time](#time-adjustment-daylight-savings-time-dst)
-- Accu-Chek Insight - Option to [upload absolute values](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- Logs - more details about [folder location](../GettingHelp/AccessingLogFiles.md)
-- Omnipod Eros - status update
-- [SMS commands - time sync](../RemoteFeatures/SMSCommands.md)
+- Accu-Chek Combo - ενημέρωση για τη [ρύθμιση ώρας στη θερινή ώρα](#time-adjustment-daylight-savings-time-dst)
+- Accu-Chek Insight - επιλογή για [ανέβασμα απόλυτων τιμών](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- Αρχεία καταγραφής - περισσότερες λεπτομέρειες για τη [θέση του φακέλου](../GettingHelp/AccessingLogFiles.md)
+- Omnipod Eros - ενημέρωση κατάστασης
+- [Εντολές SMS - συγχρονισμός ώρας](../RemoteFeatures/SMSCommands.md)
 
-**September 2020**
+**Σεπτέμβριος 2020**
 
-- Major update for new AAPS version 2.7
-- For details see the [release notes](#Releasenotes-version-2-7-0)
+- Μεγάλη ενημέρωση για τη νέα έκδοση 2.7 του AAPS
+- Για λεπτομέρειες δείτε τις [σημειώσεις έκδοσης](#Releasenotes-version-2-7-0)
 
-**June 2020**
+**Ιούνιος 2020**
 
-- Libre 2 - more details patched Libre Link app & use of Bluetooth transmitters
-- [Time zone traveling](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) with Libre 2
+- Libre 2 - περισσότερες λεπτομέρειες για την τροποποιημένη εφαρμογή Libre Link και τη χρήση πομπών Bluetooth
+- [Αλλαγή ζώνης ώρας](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) με το Libre 2
 
-**May 2020**
+**Μάιος 2020**
 
-- [Extended bolus only for Dana + Insight pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Insight deactivate vibration](#Accu-Chek-Insight-Pump-vibration) (firmware 3.x only)
-- [Minimal request rate](#Preferences-minimal-request-change) to reduce number of notifications in open loop mode
-- Patched Libre Link app - check if correctly patched
-- [Prediction lines](#aaps-screens-prediction-lines) - more details
+- [Εκτεταμένο bolus μόνο για τις αντλίες Dana και Insight](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Απενεργοποίηση δόνησης στο Insight](#Accu-Chek-Insight-Pump-vibration) (μόνο firmware 3.x)
+- [Ελάχιστη αλλαγή αιτήματος](#Preferences-minimal-request-change) για λιγότερες ειδοποιήσεις στη λειτουργία ανοιχτού κυκλώματος
+- Τροποποιημένη εφαρμογή Libre Link - έλεγχος αν η τροποποίηση έγινε σωστά
+- [Γραμμές πρόβλεψης](#aaps-screens-prediction-lines) - περισσότερες λεπτομέρειες
 
-**April 2020**
+**Απρίλιος 2020**
 
-- Backdate insulin (i.e. given by syringe)
-- Android 6 support will be discontinued in next master version
+- Καταχώρηση ινσουλίνης με παλαιότερη ώρα (π.χ. ινσουλίνη από σύριγγα)
+- Η υποστήριξη του Android 6 θα σταματήσει στην επόμενη έκδοση master
 
-**March 2020**
+**Μάρτιος 2020**
 
-- [Build apk with Android Studio 3.6.1](../SettingUpAaps/BuildingAaps.md)
-- [DanaRS with firmware v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **cannot currently be used with AAPS!**
-- [Extended bolus and switch to open loop](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Update apk with Android Studio 3.6.1](../Maintenance/UpdateToNewVersion.md)
+- [Δημιουργία του apk με το Android Studio 3.6.1](../SettingUpAaps/BuildingAaps.md)
+- Το [DanaRS με firmware v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **δεν μπορεί προς το παρόν να χρησιμοποιηθεί με το AAPS!**
+- [Εκτεταμένο bolus και αλλαγή σε ανοιχτό κύκλωμα](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Ενημέρωση του apk με το Android Studio 3.6.1](../Maintenance/UpdateToNewVersion.md)
 
-**February 2020**
+**Φεβρουάριος 2020**
 
-- Automation caveats
-- [Autosens](#Open-APS-features-autosens) - short explanation
-- Careportal alternatives
-- [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) feature - closed loop will be disabled
-- New [Local Profile plugin](../SettingUpAaps/ConfigBuilder.md)
-- Sample Setup - update Dexcom G6
-- [Version 2.6.0](#Releasenotes-version-2-6-0) - major new features
-- [Wear complications](../WearOS/WearOsSmartwatch.md)
+- Προσοχή στους αυτοματισμούς
+- [Autosens](#Open-APS-features-autosens) - σύντομη εξήγηση
+- Εναλλακτικές λύσεις για το Careportal
+- Λειτουργία [Εκτεταμένο bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) - το κλειστό κύκλωμα θα απενεργοποιηθεί
+- Νέο [πρόσθετο Local Profile (τοπικό προφίλ)](../SettingUpAaps/ConfigBuilder.md)
+- Παράδειγμα ρύθμισης - ενημέρωση για το Dexcom G6
+- [Έκδοση 2.6.0](#Releasenotes-version-2-6-0) - σημαντικές νέες λειτουργίες
+- [Επιπλοκές Wear](../WearOS/WearOsSmartwatch.md)
 
-**January 2020**
+**Ιανουάριος 2020**
 
-- [Manual carb correction](#screens-bolus-carbs) for faulty carb entries
-- [Image size](../SupportingAaps/HowToEditTheDocs.md) when editing docs
+- [Χειροκίνητη διόρθωση υδατανθράκων](#screens-bolus-carbs) για λάθος καταχωρήσεις υδατανθράκων
+- [Μέγεθος εικόνων](../SupportingAaps/HowToEditTheDocs.md) κατά την επεξεργασία της τεκμηρίωσης
 
-**December 2019**
+**Δεκέμβριος 2019**
 
-- [Android Auto](../RemoteFeatures/AndroidAuto.md) - setup with screenshots
-- [Accu-Chek Insight & Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - workaround for usage
-- [Glimp](#Config-Builder-bg-source) - version 4.15.57 and newer supported
-- [Watchfaces](../WearOS/WearOsSmartwatch.md) - major update, way more details
-- [Watchface complications](#Watchfaces-complications) - use your favorite watchface with AAPS data
+- [Android Auto](../RemoteFeatures/AndroidAuto.md) - ρύθμιση με στιγμιότυπα οθόνης
+- [Accu-Chek Insight και Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - λύση για τη χρήση
+- [Glimp](#Config-Builder-bg-source) - υποστηρίζεται η έκδοση 4.15.57 και νεότερες
+- [Watchfaces](../WearOS/WearOsSmartwatch.md) - μεγάλη ενημέρωση, πολύ περισσότερες λεπτομέρειες
+- [Επιπλοκές watchface](#Watchfaces-complications) - χρησιμοποιήστε το αγαπημένο σας watchface με δεδομένα του AAPS
 
-**November 2019**
+**Νοέμβριος 2019**
 
-- [Automation - deactivate when disabling loop](../DailyLifeWithAaps/Automations.md)
-- [Dexcom G6 replace transmitter update](#xdrip-replace-transmitter)
-- [Extended bolus - why they do not work in a loop context](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [FAQ - sports](#FAQ-sports)
-- [Homescreen - lines on graph](#aaps-screens-main-graph)
-- [Insight - Disable absolute values in NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [Medtronic pump - possible double entries](../CompatiblePumps/MedtronicPump.md)
-- [New Freestyle Libre 2 tutorial](../CompatibleCgms/Libre2.md)
-- [Profile switch with percentage - example](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
-- [SMS commands update](../RemoteFeatures/SMSCommands.md)
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- [Troubleshooting - link collection](../GettingHelp/GeneralTroubleshooting.md)
-- Update - quick walk-through for experienced users
-- Docs - update [edit](#edit-the-docs-code-syntax) and [translation](#translations-translation-of-the-documentation).
+- [Αυτοματισμός - απενεργοποίηση όταν απενεργοποιείται το κύκλωμα](../DailyLifeWithAaps/Automations.md)
+- [Dexcom G6 - ενημέρωση για την αλλαγή πομπού](#xdrip-replace-transmitter)
+- [Εκτεταμένο bolus - γιατί δεν λειτουργεί μέσα στο κύκλωμα](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Συχνές Ερωτήσεις - αθλητισμός](#FAQ-sports)
+- [Αρχική οθόνη - γραμμές στο γράφημα](#aaps-screens-main-graph)
+- [Insight - Απενεργοποίηση απόλυτων τιμών στο NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [Αντλία Medtronic - πιθανές διπλές καταχωρήσεις](../CompatiblePumps/MedtronicPump.md)
+- [Νέος οδηγός για το Freestyle Libre 2](../CompatibleCgms/Libre2.md)
+- [Αλλαγή προφίλ με ποσοστό - παράδειγμα](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
+- [Ενημέρωση των εντολών SMS](../RemoteFeatures/SMSCommands.md)
+- [Αντιμετώπιση προβλημάτων του Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
+- [Αντιμετώπιση προβλημάτων - συλλογή συνδέσμων](../GettingHelp/GeneralTroubleshooting.md)
+- Ενημέρωση - γρήγορος οδηγός για έμπειρους χρήστες
+- Τεκμηρίωση - ενημέρωση για την [επεξεργασία](#edit-the-docs-code-syntax) και τη [μετάφραση](#translations-translation-of-the-documentation).
 
-**October 2019**
+**Οκτώβριος 2019**
 
-- [AAPS version 2.5](#Releasenotes-version-2-5-0) updates (especially on [update page](../Maintenance/UpdateToNewVersion.md))
-- [Accu-Chek Insight - log options](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [COB calculation on separate page](../DailyLifeWithAaps/CobCalculation.md)
-- [COB - wrong COB value detection](#CobCalculation-detection-of-wrong-cob-values)
-- [Dexcom G6 specific troubleshooting](#DexcomG6-troubleshooting-g6)
-- [Objectives update version 2.5](../SettingUpAaps/CompletingTheObjectives.md)
-- [Preferences update](../SettingUpAaps/Preferences.md)
-- [SGLT-2 inhibitors - do not use when looping](#PreparingForAaps-no-sglt-2-inhibitors)
-- [SMS Commands Troubleshooting](#SMSCommands-troubleshooting)
-- [xDrip - update G6 transmitter replacement](#xdrip-replace-transmitter)
+- Ενημερώσεις για την [έκδοση 2.5 του AAPS](#Releasenotes-version-2-5-0) (ειδικά στη [σελίδα ενημέρωσης](../Maintenance/UpdateToNewVersion.md))
+- [Accu-Chek Insight - επιλογές καταγραφής](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [Ο υπολογισμός COB σε ξεχωριστή σελίδα](../DailyLifeWithAaps/CobCalculation.md)
+- [COB - εντοπισμός λάθος τιμής COB](#CobCalculation-detection-of-wrong-cob-values)
+- [Αντιμετώπιση προβλημάτων ειδικά για το Dexcom G6](#DexcomG6-troubleshooting-g6)
+- [Ενημέρωση των Βημάτων για την έκδοση 2.5](../SettingUpAaps/CompletingTheObjectives.md)
+- [Ενημέρωση των ρυθμίσεων](../SettingUpAaps/Preferences.md)
+- [Αναστολείς SGLT-2 - μην τους χρησιμοποιείτε με το κύκλωμα](#PreparingForAaps-no-sglt-2-inhibitors)
+- [Αντιμετώπιση προβλημάτων στις εντολές SMS](#SMSCommands-troubleshooting)
+- [xDrip - ενημέρωση για την αλλαγή πομπού G6](#xdrip-replace-transmitter)
 
-**September 2019**
+**Σεπτέμβριος 2019**
 
-- [Automate](../DailyLifeWithAaps/Automations.md)
-- [Bolus calculator](#AapsScreens-wrong-cob-detection) - slow carb absorption
-- [Nightscout security](#Nightscout-security-considerations)
-- [Profile timeshift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (more details)
-- [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md)
-- [What is a closed loop system?](#Introduction-what-does-hybrid-closed-loop-mean)
+- [Αυτοματισμός](../DailyLifeWithAaps/Automations.md)
+- [Οδηγός Bolus](#AapsScreens-wrong-cob-detection) - αργή απορρόφηση υδατανθράκων
+- [Ασφάλεια του Nightscout](#Nightscout-security-considerations)
+- [Χρονική μετατόπιση προφίλ](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (περισσότερες λεπτομέρειες)
+- [Απομακρυσμένη παρακολούθηση](../RemoteFeatures/RemoteMonitoring.md)
+- [Τι είναι ένα σύστημα κλειστού κυκλώματος;](#Introduction-what-does-hybrid-closed-loop-mean)
 
-**August 2019**
+**Αύγουστος 2019**
 
-- Dexcom G6 patched app region
-- [Dexcom G6 new transmitter](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
-- What do I need? - new structure & additional information
-- New structure
+- Dexcom G6 - περιοχή της τροποποιημένης εφαρμογής
+- [Νέος πομπός Dexcom G6](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
+- Τι χρειάζομαι; - νέα δομή και επιπλέον πληροφορίες
+- Νέα δομή
 ```

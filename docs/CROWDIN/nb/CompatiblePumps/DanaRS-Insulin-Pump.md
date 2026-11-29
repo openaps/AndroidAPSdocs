@@ -38,7 +38,7 @@
 
 * På pumpeskjermen trykker du på **Sammenkobling**. **AAPS** søker etter pumper i nærheten.
 
-* Tap the entry for your pump in the list. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* Trykk på oppføringen for pumpen din i listen. Hvis telefonen din fortsatt har en gammel Bluetooth-sammenkobling med denne pumpen (for eksempel etter at sammenkoblingen ble fjernet på selve pumpen, eller pumpen ble sammenkoblet med en annen telefon), fjerner **AAPS** den først og starter en ny sammenkobling. Du trenger ikke å fjerne pumpen i Bluetooth-innstillingene i Android.
     
     ![Sammenkoblingsskjermen med en Dana-pumpe som søket fant](../images/DanaRS_i_Pairing.png)
 

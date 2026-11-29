@@ -8,43 +8,43 @@
 
 ---
 
-Three methods are available to build the AAPS app:
+有三种方法可以构建 AAPS 应用：
 
-### Build with a browser (recommended)
+### 使用浏览器构建（推荐）
 
-You can build the app in a web browser using GitHub Actions. From an Android phone, the [AAPS Builder](#aaps-builder) setup page walks you through it, and you start each build yourself. From a computer or an iPhone, you can also build with a fork and save the app in your Google Drive.
+您可以使用 GitHub Actions 在网页浏览器中构建应用。在 Android 手机上，[AAPS Builder](#aaps-builder) 设置页面会一步一步引导您完成，每次构建都由您自己启动。在电脑或 iPhone 上，您也可以使用复刻（fork）进行构建，并把应用保存到您的 Google Drive 中。
 
 **[Follow these instructions.](./BrowserBuild.md)**
 
 ----
 
-### Build with Android Studio
+### 使用 Android Studio 构建
 
-You can build the app with your computer using Android Studio. This used to be the only build option, nowadays Android Studio is mostly used by developers who consider making code changes.
+您可以在电脑上使用 Android Studio 构建应用。这曾经是唯一的构建方式， 现在 Android Studio 主要由打算修改代码的开发者使用。
 
 **[Follow these instructions.](./ComputerBuild.md)**
 
 ----
 
-### Build using the command-line
+### 使用命令行构建
 
-This option is intended for those who prefer to build AAPS in local command-line, without installing Android Studio.
+此选项适合希望在本地命令行中构建 AAPS、而不安装 Android Studio 的用户。
 
 **[Follow these instructions.](./CLIBuild.md)**
 
 ----
 
 (building-aaps-troubleshooting)=
-## If the build fails
+## 如果构建失败
 
-Each build method has its own troubleshooting section:
+每种构建方法都有自己的故障排除部分：
 
-* **AAPS Builder**: [AAPS Builder troubleshooting](#aaps-builder-troubleshooting)
-* **Browser build** from a computer or an iPhone: [Browser build troubleshooting](#aaps-ci-troubleshooting)
-* **Android Studio**: [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
+* **AAPS Builder**：[AAPS Builder 故障排除](#aaps-builder-troubleshooting)
+* 在电脑或 iPhone 上进行**浏览器构建**：[浏览器构建：故障排除](#aaps-ci-troubleshooting)
+* **Android Studio**：[Android Studio 故障排除](../GettingHelp/TroubleshootingAndroidStudio.md)
 
-Lost your keystore or its password? See [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+丢失了密钥库或其密码？请参见[使用新的密钥库重新安装 AAPS](#reinstall-aaps)。
 
-If the app is built but does not install on your phone, see [Transferring and installing AAPS](TransferringAndInstallingAaps.md).
+如果应用已构建好，但无法安装到您的手机上，请参阅[在智能手机上传输和安装 AAPS](TransferringAndInstallingAaps.md)。
 
-If your problem is not listed, see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md).
+如果您的问题没有列出，请参阅[我可以在哪里获得帮助？](../GettingHelp/WhereCanIGetHelp.md)。

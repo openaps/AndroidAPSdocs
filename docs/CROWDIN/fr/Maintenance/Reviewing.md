@@ -73,7 +73,7 @@ Le **profil glycémique ambulatoire** (**AGP**) montre comment votre glycémie �
 
 - **Le graphique** : une journée, de minuit à minuit. La ligne est la **Médiane** (la moitié de vos mesures à cette heure étaient plus basses, l'autre moitié plus hautes). Autour d'elle, une bande contient la moitié centrale de vos mesures (**25–75%**) et une bande plus large la plupart d'entre elles (**10–90%**). Une bande étroite signifie que votre glycémie est semblable d'un jour à l'autre à cette heure. Des lignes pointillées marquent votre **Ligne BASSE**, 140 mg/dl (7,8 mmol/l) et votre **Ligne HAUTE**.
 - **Aperçu glycémique** : le temps passé dans votre plage, dans la plage étroite (70–140 mg/dl ou 3,9–7,8 mmol/l), au-dessus de votre plage et en dessous, puis votre glycémie **Moyenne** et **Médiane**. Votre plage est définie par la **Ligne BASSE** et la **Ligne HAUTE** réglées dans [Fourchette de visualisation](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Comme l'HbA1c ci-dessus, elles peuvent ne pas correspondre à vos analyses de sang de l'HbA1c.
+- **eA1c** et **GMI** : deux estimations de l'HbA1c calculées à partir de vos mesures MGC, affichées en % avec la même valeur en mmol/mol en dessous. Comme l'HbA1c ci-dessus, elles peuvent ne pas correspondre à vos analyses de sang de l'HbA1c.
 - **SD** (écart type) et **CV** (coefficient de variation) : combien votre glycémie varie. Une valeur plus basse signifie une glycémie plus stable.
 - **Jours** : le nombre de jours de données MGC utilisés.
 
@@ -89,6 +89,8 @@ Sous l'AGP, la carte **Pentagone glucose (CGP)** dessine cinq mesures de vos 14 
 
 - **DTQ brute** / **DTQ nettoyée** : choisissez la dose totale quotidienne telle qu'elle a été délivrée, ou la DTQ sans l'insuline des glucides.
 - **Décalage du cycle** : déplace le début du cycle (0 à 27 jours).
+
+![Statistiques : l'onglet Cycle avec le Cycle DTQ](../images/Maintenance/statistics_cycle.png)
 
 Il faut au moins 56 jours de données (2 cycles). Avec moins de données, la carte affiche **Pas assez de données (nécessite au moins 56 jours pour 2 cycles)**. Le schéma est calculé seulement quand vous ouvrez l'onglet **Cycle**, car il lit 168 jours de données.
 

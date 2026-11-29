@@ -96,11 +96,11 @@ Quand vous sélectionnez une carte de préréglage, sa **cible** et sa **durée*
 
     <br />### Activer une cible temporaire
     
-    Faites glisser jusqu'au préréglage voulu (ses valeurs sont chargées dans l'éditeur), ajustez si besoin la **cible**/la **durée** dans l'éditeur, puis appuyez sur **▶ Activer**. A confirmation shows the exact target, duration and reason before anything starts:
+    Faites glisser jusqu'au préréglage voulu (ses valeurs sont chargées dans l'éditeur), ajustez si besoin la **cible**/la **durée** dans l'éditeur, puis appuyez sur **▶ Activer**. Une confirmation affiche la cible exacte, la durée et la raison avant que quoi que ce soit démarre :
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![Confirmation d'activation](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    Après votre confirmation, la cible temporaire démarre tout de suite (ou à l'heure d'**Activation** choisie) et dure pendant la **durée** définie.
     
     ```{admonition} Modifier les valeurs ne sert qu'une fois — cela ne change pas le préréglage
     :class: important

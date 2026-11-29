@@ -131,7 +131,7 @@ Na elke keuze is een bevestiging nodig.
 
 Je moet uitzoeken waarom je dubbele BG-waarden krijgt:
 
-* Staat de Dexcom bridge aan op je Nightscout-site? Zet de bridge uit in het beheerpaneel van je Nightscout-installatie: pas de variabele "enable" aan en haal daar het deel "bridge" weg. (For Heroku [details can be found here](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
+* Staat de Dexcom bridge aan op je Nightscout-site? Zet de bridge uit in het beheerpaneel van je Nightscout-installatie: pas de variabele "enable" aan en haal daar het deel "bridge" weg. (Voor Heroku zijn [hier details te vinden](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
 * Uploaden meerdere bronnen je BG naar Nightscout? Als je de BYODA-app gebruikt, zet de upload dan aan in **AAPS**, maar niet in xDrip (als je dat gebruikt).
 * Heb je volgers die je BG ontvangen, maar die ook weer naar je Nightscout-site uploaden?
 * Laatste redmiddel: kies in de [NSClient-instellingen](#Preferences-nsclient) de instellingen voor Synchronisatie en zet de optie "Ontvang CGM gegevens van NS" uit.
@@ -247,7 +247,7 @@ Als de drempelwaarde voor waarschuwing wordt overschreden, worden de waarden in 
 
 Als de drempelwaarde voor alarm wordt overschreden, worden de waarden in rood weergegeven.
 
-The age is always shown in its short form, whatever the screen size: *4h* on the first day, *3d4h* later.
+De leeftijd wordt altijd in de korte vorm getoond, hoe groot het scherm ook is: *4h* op de eerste dag, *3d4h* daarna.
 
 De drempelwaarden kun je wijzigen via het kleine pictogram **Instellingen** dat verschijnt als de statusrij is **uitgeklapt** (pijltje rechts). Zie [Statusindicatoren](#Preferences-status-lights).
 
@@ -308,11 +308,11 @@ Dit werkt op dezelfde manier bij de [extra grafieken](#aaps-screens-additional-g
 
 (aaps-screens-graph-clock-change)=
 
-#### Clock changes
+#### Wijzigingen van de klok
 
-When the clock of the phone jumped, at a daylight saving change or in a new time zone, a dashed vertical line marks that moment in the BG graph, with a small clock icon at its foot. The same dashed line runs through the [additional graphs](#aaps-screens-additional-graphs) below.
+Als de klok van de telefoon versprongen is, bij de overgang naar zomer- of wintertijd of in een nieuwe tijdzone, markeert een gestippelde verticale lijn dat moment in de BG-grafiek, met een klein klokpictogram onderaan. Dezelfde gestippelde lijn loopt ook door de [extra grafieken](#aaps-screens-additional-graphs) hieronder.
 
-![The clock-change marker: a dashed line with a clock icon, next to the now line](../images/main/graph_clock_change.png)
+![De markering voor een klokwijziging: een gestippelde lijn met een klokpictogram, naast de lijn van nu](../images/main/graph_clock_change.png)
 
 (AapsScreens-activate-optional-information)=
 
@@ -342,7 +342,7 @@ Als **PRED** aan staat, tekent AAPS de voorspellingen als **stippellijnen** rech
 
 Als twee voorspellingen dezelfde waarden geven, liggen hun stippen over elkaar en zie je maar één van de kleuren (bijvoorbeeld UAM over IOB als de BG vlak is).
 
-* **COB** line (orange): [carbs on board](CobCalculation.md) (orange is used throughout AAPS for COB and carbs)
+* **COB**-lijn (oranje): [koolhydraten aan boord](CobCalculation.md) (oranje wordt overal in AAPS gebruikt voor COB en koolhydraten)
     
     Deze voorspellingslijn toont waar je BG (niet de COB zelf!) naartoe gaat op basis van de huidige instellingen van het **Profiel**, als de afwijkingen door koolhydraatopname gelijk blijven. Deze lijn wordt alleen getoond als je COB hebt.
 
@@ -364,7 +364,7 @@ Als twee voorspellingen dezelfde waarden geven, liggen hun stippen over elkaar e
 
 * **aCOB**-lijn (licht, doorzichtig oranje): versnelde koolhydraatopname
     
-    Similar to COB, but assuming a static 10 mg/dL/5m (0.555 mmol/L/5m) carb absorption rate. Verouderd en beperkt nuttig.
+    Net als COB, maar uitgaande van een vaste koolhydraatopname van 10 mg/dl/5m (0,555 mmol/l/5m). Verouderd en beperkt nuttig.
     
     *Deze lijn verschijnt alleen als het oudere [AMA](#Config-Builder-aps)-algoritme wordt gebruikt.*
 
@@ -422,9 +422,9 @@ De nieuwe grafiek wordt onder de andere toegevoegd. Hier een tweede extra grafie
 
 De meeste gebruikers vinden de volgende instelling van extra grafieken voldoende:
 
-* Graph 1 with IOB, BAS
-* Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* Grafiek 1 met IOB, BAS
+* Grafiek 2 met COB, Gevoeligheid wijziging
+* Grafiek 3 met Afwijkingen en BGI.
 
 #### Absolute insuline (ABS)
 
@@ -470,7 +470,7 @@ Toont de gevoeligheid zoals berekend door [DynamicISF](../DailyLifeWithAaps/Dyna
 
 Deze gegevens kunnen beschikbaar zijn als je een [Wear-smartwatch](../WearOS/WearOsSmartwatch.md) gebruikt. Zet ze aan in de **AAPS** Wear-app en geef toestemming voor gezondheidsgegevens.
 
-Steps are drawn as columns, and the heart rate as a curved line that breaks where the watch sent no data.
+Stappen worden getekend als kolommen, en de hartslag als een gebogen lijn die onderbroken is waar het horloge geen gegevens stuurde.
 
 #### Afwijkingen (DEV)
 
@@ -486,7 +486,7 @@ Deze lijn toont hoeveel de BG zou ‘moeten’ stijgen of dalen door alleen de i
 
 ![Afwijkingen en BGI](../images/main/graph_dev_bgi.png)
 
-Het is een goede combinatie om deze lijn samen met de afwijkingsbalken te tonen. They share the same scale, but it is a different one than the other optional data, so it is a good idea to display them on a separate graph, as shown above. De BGI-lijn vergelijken met de afwijkingsbalken is nog een manier om te begrijpen hoe de **BG** schommelt. Hier liggen op het moment dat met **1** is gemarkeerd de afwijkingsbalken ruim boven de BGI-lijn: de BG stijgt meer dan alleen de insulineactiviteit kan verklaren (bijvoorbeeld na koolhydraten). Op het moment dat met **2** is gemarkeerd liggen de afwijkingsbalken onder nul (rood): de BG is lager dan het algoritme verwachtte.
+Het is een goede combinatie om deze lijn samen met de afwijkingsbalken te tonen. Ze hebben dezelfde schaal, maar die is anders dan bij de andere optionele gegevens. Daarom is het een goed idee om ze in een aparte grafiek te tonen, zoals hierboven. De BGI-lijn vergelijken met de afwijkingsbalken is nog een manier om te begrijpen hoe de **BG** schommelt. Hier liggen op het moment dat met **1** is gemarkeerd de afwijkingsbalken ruim boven de BGI-lijn: de BG stijgt meer dan alleen de insulineactiviteit kan verklaren (bijvoorbeeld na koolhydraten). Op het moment dat met **2** is gemarkeerd liggen de afwijkingsbalken onder nul (rood): de BG is lager dan het algoritme verwachtte.
 
 ### Sectie F - QuickLaunch-werkbalk
 
@@ -508,13 +508,13 @@ Om een bepaalde hoeveelheid insuline te geven zonder de [bolus calculator](#aaps
 
 Als je **Start binnenkort eten TT** aanzet, kun je automatisch je [tijdelijk streefdoel voor binnenkort eten](#TempTargets-eating-soon-temp-target) starten.
 
-If you do not want to bolus through the pump but record an insulin amount (i.e. insulin given by pen) enable "**Bolus will be recorded only (not delivered by pump)**". Met een extra rij **Tijd**, ingesteld op **Nu**, kun je een insuline-injectie uit het verleden registreren: gebruik **-** / **+** om de tijd te wijzigen, of tik op het pijltje om de minuten te typen of een datum en tijd te kiezen.
+Als je geen bolus via de pomp wilt geven, maar een hoeveelheid insuline wilt registreren (bijv. insuline gegeven met een pen), zet dan "**Bolus wordt alleen geregistreerd (niet toegediend door pomp)**" aan. Met een extra rij **Tijd**, ingesteld op **Nu**, kun je een insuline-injectie uit het verleden registreren: gebruik **-** / **+** om de tijd te wijzigen, of tik op het pijltje om de minuten te typen of een datum en tijd te kiezen.
 
 ![De rij Tijd, ingeklapt](../images/v4/Screens/insulin_dialog_record_only_time.png) ![De rij Tijd, geopend met het pijltje](../images/v4/Screens/insulin_dialog_time_open.png)
 
 Met de knoppen **+0,5 / +1,0 / +2,0** kun je de hoeveelheid insuline snel verhogen. De stapwaarden kun je wijzigen in de [instellingen van de Bolus wizard](#Preferences-deliver-this-part-of-bolus-wizard-result).
 
-Het dialoogvenster Insuline kun je ook gebruiken als de pomp onderbroken of ontkoppeld is, bijv. om insuline te registreren die met een pen is gespoten. In this case, "**Bolus will be recorded only (not delivered by pump)**" is forced on (shown in red) and additional fields appear to select the insulin type and a **Time** offset for an injection made in the past:
+Het dialoogvenster Insuline kun je ook gebruiken als de pomp onderbroken of ontkoppeld is, bijv. om insuline te registreren die met een pen is gespoten. In dat geval staat "**Bolus wordt alleen geregistreerd (niet toegediend door pomp)**" verplicht aan (rood getoond), en verschijnen er extra velden om het insulinetype en een **Tijd**-verschuiving te kiezen voor een injectie uit het verleden:
 
 ![Dialoogvenster Insuline met ontkoppelde pomp](../images/main/insulin_dialog_pump_disconnected.png)
 
@@ -528,7 +528,7 @@ Bepaalde [vooraf ingestelde tijdelijke streefdoelen](#TempTargets-hypo-temp-targ
 
 **Koolhydraattijd**: wanneer ga je de koolhydraten eten, of wanneer heb je ze gegeten.
 
-**Duration**: To be used for ["extended carbs"](ExtendedCarbs.md). Deze rij is ingeklapt, zodat je er niet per ongeluk de grammen in typt: gebruik **-** / **+** om de waarde te wijzigen, of tik op het pijltje om de rij te openen en een waarde te typen.
+**Tijdsduur**: te gebruiken voor ["vertraagde koolhydraten"](ExtendedCarbs.md). Deze rij is ingeklapt, zodat je er niet per ongeluk de grammen in typt: gebruik **-** / **+** om de waarde te wijzigen, of tik op het pijltje om de rij te openen en een waarde te typen.
 
 Met de knoppen **+5 / +10 / +20** kun je de hoeveelheid koolhydraten snel verhogen.
 
@@ -620,20 +620,20 @@ Het veld **Koolhydraattijd** is voor een bolus vooraf: zo vertel je het systeem 
 
 ![Alarm instellen voor toekomstige koolhydraten](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-The reminder starts when the bolus has been delivered. While it runs, a **Time to eat** bar on the main screen counts down, with **Stop** and **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Besides **Silence alarm** (the screen stays open) and **Silence and close**, the alarm screen offers **+5 min**, which starts a new five-minute wait. Once it has rung, the bar reads *The time is up* with **+5 min** and **Dismiss**; **Silence and close** removes the bar too. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
+De herinnering start als de bolus is toegediend. Zolang hij loopt, telt een balk **Tijd om te eten** op het hoofdscherm af, met **Stop** en **+5 min**. **+5 min** zet het einde van het wachten vijf minuten later, en de balk toont de totale wachttijd. Als het zover is, gaat de herinnering af met een eigen geluid: een zachte kookwekker. Naast **Alarmen dempen** (het scherm blijft open) en **Dempen en sluiten** biedt het alarmscherm **+5 min**, dat opnieuw vijf minuten laat wachten. Als de herinnering is afgegaan, toont de balk *De tijd is om* met **+5 min** en **Negeren**; **Dempen en sluiten** haalt de balk ook weg. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. De balk en het alarm worden ook getoond in **AAPSClient** en op het [horloge](#WearOsSmartwatch-wizard-carb-time). De herinnering maakt geen timer in de klok-app van je telefoon. Laat Android **AAPS** geen alarmen instellen, dan vraagt de wizard je om in de Android-instellingen *Alarmen en herinneringen* toe te staan voor **AAPS**. Voor een koolhydraattijd in het verleden wordt de bel niet aangeboden.
 
-![The Time to eat bar on the main screen, with +5 min and Stop](../images/main/main_eat_reminder_bar.png)
+![De balk Tijd om te eten op het hoofdscherm, met +5 min en Stop](../images/main/main_eat_reminder_bar.png)
 
-![The Time to eat alarm screen: +5 min, Silence alarm, Silence and close](../images/main/eat_reminder_alarm.png)
+![Het alarmscherm Tijd om te eten: +5 min, Alarmen dempen, Dempen en sluiten](../images/main/eat_reminder_alarm.png)
 
-Het veld **BG** is meestal al ingevuld met de laatste waarde van je CGM. Wanneer jouw CGM het niet doet, dan is dit veld leeg. Als de waarde recent is, blijft de rij **BG** ingeklapt. The field follows new readings while the wizard is open, until you change it yourself.
+Het veld **BG** is meestal al ingevuld met de laatste waarde van je CGM. Wanneer jouw CGM het niet doet, dan is dit veld leeg. Als de waarde recent is, blijft de rij **BG** ingeklapt. Het veld volgt nieuwe metingen zolang de wizard open is, tot je het zelf wijzigt.
 
-De resultaatknop onderaan toont de voorgestelde bolus. Als je erop drukt, wordt om bevestiging gevraagd voordat er insuline wordt gegeven. While the confirmation is waiting, the loop gives no SMB, so the bolus you confirm is still right. If an SMB is being delivered at that moment, **OK** waits until it has finished.
+De resultaatknop onderaan toont de voorgestelde bolus. Als je erop drukt, wordt om bevestiging gevraagd voordat er insuline wordt gegeven. Zolang de bevestiging wacht, geeft de loop geen SMB, zodat de bolus die je bevestigt nog steeds klopt. Wordt er op dat moment een SMB toegediend, dan wacht **OK** tot die klaar is.
 
 Goed om te weten:
 
 * Als de berekende bolus hoger is dan je **[Maximum bolus](#Preferences-maximum-bolus)**, wordt hij verlaagd tot de maximale bolus, en toont de bevestiging de waarschuwing "Bolusbeperking toegepast". Een [QuickWizard](../DailyLifeWithAaps/QuickWizards.md) wordt in dat geval geweigerd.
-* When the bolus is only recorded (for example while the pump is disconnected), the "**Bolus will be recorded only (not delivered by pump)**" warning stays at the top of the dialog, also when you scroll.
+* Als de bolus alleen wordt geregistreerd (bijvoorbeeld als de pomp ontkoppeld is), blijft de waarschuwing "**Bolus wordt alleen geregistreerd (niet toegediend door pomp)**" bovenaan het dialoogvenster staan, ook als je scrolt.
 * Een bolus die je zelf geeft, gaat voor op een [SMB](#Open-APS-features-super-micro-bolus-smb) die nog moet worden gegeven: de SMB vervalt en de loop rekent opnieuw. Als er op dat moment een SMB wordt gegeven, wordt je bolus geweigerd met de melding "Er wordt nu een SMB toegediend. Probeer het opnieuw wanneer die klaar is." Er wordt geen insuline gegeven, en koolhydraten die je met die bolus hebt ingevoerd worden niet opgeslagen: wacht even en voer ze opnieuw in.
 
 (AapsScreens-wrong-cob-detection)=

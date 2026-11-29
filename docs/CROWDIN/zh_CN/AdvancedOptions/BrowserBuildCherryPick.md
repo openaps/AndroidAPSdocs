@@ -1,28 +1,28 @@
 (github-cherry-pick)=
 
-# Browser build: cherry-pick a commit
+# 浏览器构建：挑选（cherry-pick）提交
 
 ```{note}
-This is an optional, advanced operation. It only works if you build with a **fork** ([Browser build steps 1–4](../SettingUpAaps/BrowserBuild.md)). **AAPS Builder** repositories do not include this workflow.
+这是一项可选的高级操作。它只适用于使用**复刻（fork）**构建的情况（[浏览器构建第 1–4 步](../SettingUpAaps/BrowserBuild.md)）。 **AAPS Builder** 仓库不包含此工作流。
 ```
 
-Use this only when a developer asks you to test a specific change (they give you one or more commit hashes) before it is in a released version.
+只有在开发者请您在某个更改进入正式发布版本之前进行测试时（他们会给您一个或多个提交哈希值），才使用此功能。
 
-## Before you start
+## 开始之前
 
-- [Sync your fork](#Update-to-new-version-update-your-repo): this workflow builds the current state of your branch, not a version you pick from a list.
-- Google Drive must be authorized ([Step 3](../SettingUpAaps/BrowserBuildGoogleDrive.md)): the built app is saved there, like a normal build.
+- [同步您的复刻](#Update-to-new-version-update-your-repo)：此工作流构建的是您分支的当前状态，而不是您从列表中选择的版本。
+- 必须已授权 Google Drive（[第 3 步](../SettingUpAaps/BrowserBuildGoogleDrive.md)）：构建好的应用会像普通构建一样保存在那里。
 
-## Run the workflow
+## 运行工作流
 
-1. In your GitHub fork of AndroidAPS, open **Actions**.
-2. Expand **All workflows** and select **Cherry Pick CI (Pre-release Feature Backport)**.
-3. Tap **Run workflow** and fill in:
+1. 在您的 AndroidAPS GitHub 复刻中，打开 **Actions**。
+2. 展开 **All workflows**，然后选择 **Cherry Pick CI (Pre-release Feature Backport)**。
+3. 点击 **Run workflow**，然后填写：
 
    ![aaps_cherry-pick_ci](../images/Building-the-App/CI/aaps_cherry_pick_ci.png)
 
-   - **Use workflow from**: the branch to add the commits to, normally `master`.
-   - **Upstream repository**: where the commits come from. Keep `nightscout/AndroidAPS` unless the developer told you otherwise.
-   - **Commit hash(es) to cherry-pick**: the hash(es) you were given, separated by spaces.
-   - **Select Build Variant**: see [variants](#browserbuild-variant) (normally `fullRelease`).
-4. Tap **Run workflow**. When it completes, the app is in your Google Drive, as after a [normal build](../SettingUpAaps/BrowserBuildAPK.md).
+   - **Use workflow from**：要添加提交的分支，通常为 `master`。
+   - **Upstream repository**：提交的来源。除非开发者另有说明，否则请保留 `nightscout/AndroidAPS`。
+   - **Commit hash(es) to cherry-pick**：您得到的提交哈希值，用空格分隔。
+   - **Select Build Variant**：请参阅[变体](#browserbuild-variant)（通常为 `fullRelease`）。
+4. 点击 **Run workflow**（运行工作流）。完成后，应用会保存在您的 Google Drive 中，与[普通构建](../SettingUpAaps/BrowserBuildAPK.md)之后一样。

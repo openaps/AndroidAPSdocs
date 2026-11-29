@@ -11,7 +11,7 @@
 
 ```{admonition} Which devices can run AAPSClient?
 :class: note
-From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. See the [table of downloads by device](#aapsclient-platforms).
+החל מגרסה 4 של **AAPS**, **AAPSClient** פועלת בטלפונים ובטאבלטים עם Android, בשעוני Wear OS ובמחשבים (Windows, Mac ו-Linux). ל-iPhone אין קובץ מוכן להורדה: בונים את האפליקציה בעצמכם. ראו את [טבלת ההורדות לפי מכשיר](#aapsclient-platforms).
 ```
 
 ```{contents} Table of contents
@@ -36,38 +36,38 @@ From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on W
 (aapsclient-platforms)=
 ## השגת האפליקציה
 
-All the ready-made files are in the *Assets* list of the latest release on [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (click *Assets* at the bottom of the release to expand it). In the table, *x.y.z* stands for the version number. Choose the file that matches your device:
+כל הקבצים המוכנים נמצאים ברשימה *Assets* של הגרסה האחרונה ב-[GitHub](https://github.com/nightscout/AndroidAPS/releases/) (יש ללחוץ על *Assets* בתחתית הגרסה כדי לפתוח את הרשימה). בטבלה, *x.y.z* מציין את מספר הגרסה. יש לבחור את הקובץ שמתאים למכשיר שלכם:
 
-| מכשיר                   | File to download                    | Notes                                                                                                                                                                                        |
-| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Install it like the main app: see [Download and installation of AAPSClient](#RemoteControl_aapsclient) and [Transferring and installing](../SettingUpAaps/TransferringAndInstallingAaps.md). |
-| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Goes with the AAPSClient app on the phone. See [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md).                                                                                          |
-| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                                    |
-| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                                       |
-| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                                        |
-| iPhone                  | none                                | There is no App Store version and no download. You build the app yourself, see [AAPSClient on an iPhone](#aapsclient-iphone).                                                                |
+| מכשיר                  | קובץ להורדה                         | Notes                                                                                                                                                           |
+| ---------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| טלפון או טאבלט Android | `app-aapsclient-release_x.y.z.apk`  | ההתקנה כמו של האפליקציה הראשית: ראו [הורדה והתקנה של AAPSClient](#RemoteControl_aapsclient) ו[העברה והתקנה](../SettingUpAaps/TransferringAndInstallingAaps.md). |
+| שעון Wear OS           | `wear-aapsclient-release_x.y.z.apk` | עובד יחד עם אפליקציית AAPSClient בטלפון. ראו [שעון חכם Wear OS](../WearOS/WearOsSmartwatch.md).                                                                 |
+| מחשב Windows           | `AAPSClient-x.y.z.msi`              | יש לפתוח את הקובץ כדי להתקין.                                                                                                                                   |
+| Mac                    | `AAPSClient-x.y.z.dmg`              | ראו את ההערה על macOS מתחת לטבלה.                                                                                                                               |
+| Linux (Debian, Ubuntu) | `aapsclient_x.y.z_amd64.deb`        | יש להתקין בעזרת מנהל החבילות.                                                                                                                                   |
+| iPhone                 | none                                | אין גרסה ב-App Store ואין קובץ להורדה. בונים את האפליקציה בעצמכם, ראו [AAPSClient ב-iPhone](#aapsclient-iphone).                                                |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. It is a second client app that installs next to the first one, so one device can follow two people (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** is not in the release assets: build it yourself ([build variants](#browserbuild-variant)).
+**עוקבים אחרי שני אנשים?** כל קובץ שלמעלה קיים גם בתור *aapsclient2* / *AAPSClient2*. זו אפליקציית לקוח שנייה שמותקנת לצד הראשונה, כך שמכשיר אחד יכול לעקוב אחרי שני אנשים (ראו [על AAPSClient, AAPSClient2 ו-AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** לא נמצאת בקבצים של הגרסה: יש לבנות אותה בעצמכם ([וריאנטים של בנייה](#browserbuild-variant)).
 
-**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Leave them out.
+**קבצים שאין להשתמש בהם:** הקבצים של *pumpcontrol* (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) אינם אפליקציית לקוח. אין להוריד אותם.
 
-**Mac: the first start.** The app is not notarized by Apple, so macOS blocks it the first time you open it. Click *Done*, then open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*.
+**Mac: ההפעלה הראשונה.** האפליקציה לא עברה notarization (אישור) של Apple, ולכן macOS חוסם אותה בפעם הראשונה שפותחים אותה. יש ללחוץ על *Done*, ואז לפתוח את *System Settings → Privacy & Security*, לגלול למטה וללחוץ על *Open Anyway*.
 
-**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. Set up **Nightscout** in the client, then on the master add the client with a **PIN** and type the 8-digit PIN in the client (**Pair with master**). See [Pairing with the master](#aapsclient-pairing-with-the-master).
+**מחשב: איך להתחבר.** למחשב אין מצלמה, ולכן אי אפשר לסרוק את קוד ה-QR. יש להגדיר את **Nightscout** במכשיר הלקוח, ואז במכשיר הראשי להוסיף את מכשיר הלקוח עם **PIN** ולהקליד את קוד ה-PIN בן 8 הספרות במכשיר הלקוח (**צימוד למכשיר ראשי**). ראו [צימוד עם המכשיר הראשי](#aapsclient-pairing-with-the-master).
 
-**Same version everywhere.** The master and all its clients must run the same **AAPS** version. When you update the master, update the clients too.
+**אותה גרסה בכל מקום.** המכשיר הראשי וכל מכשירי הלקוח שלו חייבים להריץ את אותה גרסה של **AAPS**. כשמעדכנים את המכשיר הראשי, יש לעדכן גם את מכשירי הלקוח.
 
 (aapsclient-iphone)=
-### AAPSClient on an iPhone
+### AAPSClient ב-iPhone
 
-There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
+אין **AAPSClient** ב-App Store ואין קובץ מוכן להורדה, ולכן בונים את האפליקציה בעצמכם:
 
-- You need a Mac with **Xcode** and an Apple developer account.
-- The project is the `ios` folder of the [AndroidAPS repository on GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
-- A build for a real iPhone is signed with your own Apple developer team. A build for the iPhone simulator does not need one.
-- There is no step-by-step guide yet. This page will be updated when there is one.
+- צריך מחשב Mac עם **Xcode** וחשבון מפתח של Apple.
+- הפרויקט הוא התיקייה `ios` ב[מאגר AndroidAPS ב-GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
+- בנייה ל-iPhone אמיתי נחתמת עם צוות המפתחים (developer team) שלכם ב-Apple. בנייה לסימולטור של iPhone לא צריכה צוות כזה.
+- עדיין אין מדריך שלב אחר שלב. הדף הזה יעודכן כשיהיה מדריך.
 
-The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
+גרסת ה-iPhone מבצעת צימוד עם המכשיר הראשי כמו הגרסאות האחרות. בניגוד לגרסאות המחשב, ה-iPhone יכול לסרוק את קוד ה-QR של המכשיר הראשי בעזרת המצלמה שלו.
 
 ## הפעלה ראשונה: אשף התקנה קצר יותר
 
@@ -75,11 +75,11 @@ The iPhone version pairs with the master like the others. Unlike the computer ve
 
 1. **ברוכים הבאים**, **הסכם רישיון למשתמש**, **הרשאות** ו**סיסמה ראשית** — זהים לאפליקציה הראשית, ראו [אשף ההתקנה של AAPS](../SettingUpAaps/SetupWizard.md).
 2. מכשיר הלקוח **לא** שואל על **יחידות** או על **הסימון הנמוך / הגבוה**: הוא לוקח אותם מהטלפון הראשי ברגע שהוא מתחבר ל-Nightscout. אפשר לראות אותם אחר כך ב**הגדרות**, שם **סמל טלפון** קטן מראה שהם [מסונכרנים עם הטלפון הראשי](#client-master-config-prefs). אפשר לערוך אותם רק כשהמכשיר הראשי זמין.
-3. **הגדרה מהמכשיר הראשי** — במכשיר הראשי יש לפתוח את **ניהול ← לקוחות מורשים**, להוסיף את הטלפון הזה עם **קוד QR**, ולהקיש כאן על **סריקת קוד ה-QR**. סריקה אחת מגדירה את Nightscout עם אסימון משלו לטלפון הזה, ואם הקוד כולל צימוד, היא גם מצמדת את הטלפון. הטלפון גם מקבל כשם המופע שלו את השם שבו הוא נוסף במכשיר הראשי (אותיות עם סימנים מיוחדים הופכות לאותיות רגילות, "Miloš" הופך ל-"Milos"). **אחרי הסריקה, ההתקנה הסתיימה**: האשף נסגר, כי השלבים הבאים רק היו מציגים מה הקוד כבר עשה. בלי קוד QR, יש לדלג על שלב זה. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
+3. **הגדרה מהמכשיר הראשי** — במכשיר הראשי יש לפתוח את **ניהול ← לקוחות מורשים**, להוסיף את הטלפון הזה עם **קוד QR**, ולהקיש כאן על **סריקת קוד ה-QR**. סריקה אחת מגדירה את Nightscout עם אסימון משלו לטלפון הזה, ואם הקוד כולל צימוד, היא גם מצמדת את הטלפון. הטלפון גם מקבל כשם המופע שלו את השם שבו הוא נוסף במכשיר הראשי (אותיות עם סימנים מיוחדים הופכות לאותיות רגילות, "Miloš" הופך ל-"Milos"). **אחרי הסריקה, ההתקנה הסתיימה**: האשף נסגר, כי השלבים הבאים רק היו מציגים מה הקוד כבר עשה. בלי קוד QR, יש לדלג על שלב זה. (לא במחשב: אין לו מצלמה, ראו [השגת האפליקציה](#aapsclient-platforms).)
 
    ![השלב הגדרה מהמכשיר הראשי עם הלחצן סריקת קוד ה-QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **תקשורת** — רשימת התוספים מציעה רק את מה שטלפון עוקב צריך (NSClientV3, xDrip+, Wear, אפליקציות נלוות חיצוניות, Garmin). אם לא סרקתם קוד QR, יש להפעיל את **NSClientV3** ולהזין את **אותה כתובת URL של Nightscout** כמו בטלפון הראשי ואסימון גישה, עם **websockets** מופעלים — בדיוק כפי שמתואר ב[סנכרון](#RemoteControl_aapsclient). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+4. **תקשורת** — רשימת התוספים מציעה רק את מה שטלפון עוקב צריך (NSClientV3, xDrip+, Wear, אפליקציות נלוות חיצוניות, Garmin). אם לא סרקתם קוד QR, יש להפעיל את **NSClientV3** ולהזין את **אותה כתובת URL של Nightscout** כמו בטלפון הראשי ואסימון גישה, עם **websockets** מופעלים — בדיוק כפי שמתואר ב[סנכרון](#RemoteControl_aapsclient). Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים.
 
    ![שלב התקשורת במכשיר הלקוח](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 

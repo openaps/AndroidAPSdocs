@@ -14,7 +14,7 @@
 
 **Μειονεκτήματα**
 
-* Recommended only for experienced loopers. Some settings are not easy to recognize: you have to know from experience with a big Android AAPS phone how and where things are located. Some AAPS buttons are small and hard to tap: you need a precise touch, not stubby fingers.
+* Συνιστάται μόνο για έμπειρους χρήστες του κυκλώματος. Κάποιες ρυθμίσεις δεν αναγνωρίζονται εύκολα: πρέπει να ξέρετε από την εμπειρία σας με ένα μεγάλο τηλέφωνο Android με AAPS πώς και πού βρίσκονται τα πράγματα. Κάποια κουμπιά του AAPS είναι μικρά και δύσκολα στο πάτημα: χρειάζεστε ακριβές άγγιγμα, όχι χοντρά δάχτυλα.
 * Μπορεί να χρησιμοποιηθεί μόνο ως κινητό για το κύκλωμα. Είναι καλύτερα να έχετε ένα κανονικό smartphone στην τσέπη σας. 
 
 ### Βελτιστοποίηση διάρκειας μπαταρίας
@@ -43,6 +43,6 @@
 
 ### Remote Connection (απομακρυσμένη σύνδεση) για το Wear apk
 
-For certain smart watches, like the Samsung Galaxy, 'Remote connection' under Advanced features in the Galaxy Wearable app must be switched **on** to use the Jelly, **Wear.apk** & **AAPS** remotely via Wi-Fi.
+Σε ορισμένα έξυπνα ρολόγια, όπως το Samsung Galaxy, η ρύθμιση 'Remote connection' (Απομακρυσμένη σύνδεση) στα Advanced features (Προηγμένες λειτουργίες) της εφαρμογής Galaxy Wearable πρέπει να είναι **ενεργή**, για να χρησιμοποιείτε το Jelly, το **Wear.apk** & το **AAPS** απομακρυσμένα μέσω Wi-Fi.
 
 ![Galaxy Wearable, Προηγμένες λειτουργίες, Απομακρυσμένη σύνδεση ενεργοποιημένη](../images/wearos/galaxy_wearable_remote_connection.png)

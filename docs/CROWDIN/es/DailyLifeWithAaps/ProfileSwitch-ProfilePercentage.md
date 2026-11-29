@@ -10,7 +10,7 @@ Al empezar con **AAPS**, tienes que crear un **Perfil**, entender cómo hacer un
 
 - el trabajo nocturno o por turnos: se puede configurar un desplazamiento de hora en el **Perfil**. Cambia el número de horas del **Perfil** según cuánto más tarde o más temprano te vas a dormir o te despiertas.
 
-Why use a **Profile Percentage** rather than a temporary basal adjustment? To be more effective in its application a **Profile Percentage** applies a proportionate reduction or increase across: basal, ISF and I:C. Así **AAPS** calcula de forma equilibrada la insulina que administra. Reducir solo la basal en el **Perfil** de **AAPS** sirve de poco si el algoritmo sigue usando los mismos valores de ISF e I:C.
+¿Por qué usar un **Porcentaje del perfil** en lugar de un ajuste temporal de la basal? Para ser más eficaz, un **Porcentaje del perfil** aplica una reducción o un aumento proporcional a: basal, ISF e I:C. Así **AAPS** calcula de forma equilibrada la insulina que administra. Reducir solo la basal en el **Perfil** de **AAPS** sirve de poco si el algoritmo sigue usando los mismos valores de ISF e I:C.
 
 (ProfileSwitch-change-percentage)=
 
@@ -22,7 +22,7 @@ Necesitas al menos un **Perfil** guardado. Un **Porcentaje del perfil** siempre 
 
     <br />1. En la pantalla principal, **toca el nombre del perfil** (junto al icono de la estrella). Se abre la [pantalla de Perfil](#ProfileSwitch-manage-v4) en la tarjeta del **Perfil** en uso, marcada como **ACTIVO**.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![Toca el nombre del perfil en la pantalla principal para abrir la pantalla de Perfil](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. Para mantener el mismo **Perfil**, deja seleccionada la tarjeta **ACTIVO**. Para cambiar también de **Perfil**, desliza a otra tarjeta.
     3. Toca el botón redondo **▶** (**Activar**) abajo a la derecha. Se abre la pantalla **Activar**.
@@ -54,9 +54,9 @@ Necesitas al menos un **Perfil** guardado. Un **Porcentaje del perfil** siempre 
 
 En **AAPS** v4 los perfiles se administran y se activan desde la pantalla **Administrar** (navegación inferior) → **Perfil** (*«Gestionar y activar perfiles»*).
 
-La pantalla de Perfil muestra tus perfiles como un **carrusel de tarjetas que se deslizan**. La tarjeta del perfil en uso está marcada como **ACTIVO** y muestra su basal diaria total (p. ej. *∑ 30,15 U*). Below the selected card you see that profile's details — the **Insulin** type, and the **IC**, **ISF**, **basal** and **target** schedules with graphs.
+La pantalla de Perfil muestra tus perfiles como un **carrusel de tarjetas que se deslizan**. La tarjeta del perfil en uso está marcada como **ACTIVO** y muestra su basal diaria total (p. ej. *∑ 30,15 U*). Debajo de la tarjeta seleccionada ves los detalles de ese perfil: el tipo de **Insulina** y los horarios de **IC**, **ISF**, **basal** y **objetivo**, con gráficos.
 
-When a temporary switch is running, the **ACTIVE** card shows its percentage and time shift with the time left, for example *110% +2 h · 2 h 40 min*, above a progress bar. Both are refreshed every 30 seconds. The details below then have two columns: the values of the profile in blue, and the values in use with the percentage in red.
+Cuando hay un cambio temporal en curso, la tarjeta **ACTIVO** muestra su porcentaje y su desplazamiento horario con el tiempo restante, por ejemplo *110% +2 h · 2 h 40 min*, encima de una barra de progreso. Los dos se actualizan cada 30 segundos. Entonces los detalles de abajo tienen dos columnas: los valores del perfil en azul, y los valores en uso con el porcentaje aplicado en rojo.
 
 ![La pantalla de Perfil: carrusel de perfiles, detalles y barra de acciones](../images/v4/Profiles/profile_manage.png)
 
@@ -78,7 +78,7 @@ Selecciona un perfil y toca **▶ Activar**. La pantalla **Activar** te permite 
 
 ![La pantalla Activar: porcentaje, duración, desplazamiento de hora, hora](../images/v4/Profiles/profile_activate.png)
 
-- **Porcentaje** (30–250 %, empieza en 100 % cada vez): escala todo el perfil. 100 % lo usa tal cual; por ejemplo, 70 % reduce un 30 % la basal y la dosis de insulina calculada (tanto bolos de comida como correcciones). No cambia tus objetivos de glucosa ni la absorción de carbohidratos. See [Profile Percentage](#ProfileSwitch-profile-percentage) for the full effect.
+- **Porcentaje** (30–250 %, empieza en 100 % cada vez): escala todo el perfil. 100 % lo usa tal cual; por ejemplo, 70 % reduce un 30 % la basal y la dosis de insulina calculada (tanto bolos de comida como correcciones). No cambia tus objetivos de glucosa ni la absorción de carbohidratos. Consulta [Porcentaje del perfil](#ProfileSwitch-profile-percentage) para ver el efecto completo.
 - **Duración** (0–10080 minutos, es decir, hasta 7 días): cuánto dura el cambio. **0 = sin límite** (hasta que vuelvas a cambiar); un valor distinto de cero vuelve al perfil anterior cuando termina.
 - **Objetivo temporal / Actividad**: aparece solo cuando pones una **Duración** y un **Porcentaje** por debajo del 100 %. Actívalo para iniciar también un [objetivo temporal de Actividad](#TempTargets-activity-temp-target) con la misma duración, como harías antes del ejercicio.
 - **Desplazamiento de hora**: muestra *0h*; toca **Cambiar** para mover el horario hacia delante o hacia atrás hasta 23 horas (útil para el trabajo por turnos o los viajes). Consulta [Desplazamiento de hora](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile).
@@ -127,7 +127,7 @@ El efecto de un Porcentaje del **Perfil** se resume en la siguiente tabla:
 
 | Porcentaje del  
 cambio de perfil |    Efecto    |     I:C  
-g/U     | Example  
+g/U     | Ejemplo  
 15 g |          ISF  
 mmol/L/U  
 mg/dL/U          | U para bajar  
@@ -155,7 +155,7 @@ mg/dL/U          | U para bajar
 
 Un «desplazamiento de hora» en el **Perfil** mueve los ajustes del **Perfil** en el reloj del día («circadiano») el número de horas que indiques. Esto puede ser útil para:
 
-- **night shift or pattern workers**: work night shifts by altering the number of hours to how much later/earlier in the **Profile** the user will go to bed or wake up; 
+- **personas que trabajan de noche o por turnos**: para los turnos de noche, cambia el número de horas del **Perfil** según cuánto más tarde o más temprano te vas a dormir o te despiertas; 
 - **personas que cambian de zona horaria al viajar**; o
 - **niños con diabetes tipo 1**: que tienen una rutina fija para ir a dormir y una resistencia a la insulina ya prevista en su **Perfil**. Si por cualquier motivo el niño se va a acostar más tarde, el cuidador puede aplicar un «desplazamiento de hora» al **Perfil** del niño. Así **AAPS** reacciona a la resistencia a la insulina en el momento deseado.
 
@@ -171,7 +171,7 @@ La pregunta es siempre: ¿los ajustes del **Perfil** de qué hora deben sustitui
 
 ![Sentido del desplazamiento de hora en el cambio de perfil](../images/v4/Profiles/ProfileSwitch_PlusMinus2.png)
 
-This mechanism of taking snapshots of the **Profile** allows a much more precise calculation of the past and the possibility to track **Profile** changes.
+Este mecanismo de guardar copias instantáneas del **Perfil** permite un cálculo mucho más preciso del pasado y permite seguir los cambios del **Perfil**.
 
 (ProfileSwitch-keep-for-later)=
 

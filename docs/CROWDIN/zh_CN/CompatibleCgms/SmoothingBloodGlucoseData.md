@@ -1,12 +1,12 @@
 # 平滑血糖数据
 
-若**血糖**数据波动较大/存在噪点，**AAPS**可能错误计算胰岛素剂量导致高血糖或低血糖。 If you observe errors or experience jumpy data with your CGM it is important to disable the loop until the problem is resolved. 根据您使用的连续血糖监测仪(CGM)，此类问题可能源于**AAPS**中的CGM配置（如下文所述）；或是CGM传感器部位问题（可能需要更换传感器）。
+若**血糖**数据波动较大/存在噪点，**AAPS**可能错误计算胰岛素剂量导致高血糖或低血糖。如果您发现 CGM 出现错误或数据跳动，务必在问题解决之前停用闭环。根据您使用的连续血糖监测仪(CGM)，此类问题可能源于**AAPS**中的CGM配置（如下文所述）；或是CGM传感器部位问题（可能需要更换传感器）。
 
 ## 在AAPS内部进行数据平滑处理
 
-**AAPS** offers the option to smooth the data within **AAPS** rather than within the CGM app. Open the **menu** (☰), select [**Configuration**](../SettingUpAaps/ConfigBuilder.md), then **Smoothing**. There are four options, and only one can be active at a time: **No smoothing**, **Exponential smoothing**, **Average smoothing** and **Unscented Kalman Filter**.
+**AAPS** 提供在 **AAPS** 内部（而不是在 CGM 应用中）平滑数据的选项。打开**菜单**（☰），选择[**配置**](../SettingUpAaps/ConfigBuilder.md)，然后选择**平滑**。共有四个选项，同一时间只能启用一个：**无平滑**、**指数平滑**、**平均平滑**和**无迹卡尔曼滤波器**。
 
-![Configuration > Smoothing](../images/v4/Configuration/configuration_smoothing.png)
+![配置 > 平滑](../images/v4/Configuration/configuration_smoothing.png)
 
 ### 指数平滑法​
 
@@ -20,25 +20,25 @@
 
 仅当您的CGM数据在被传输至**AAPS**前已通过采集应用妥善平滑处理时，方可使用此选项。
 
-### Unscented Kalman Filter (UKF)
+### 无迹卡尔曼滤波器（UKF）
 
-This option uses a statistical model to continuously estimate your true glucose value and its rate of change from the incoming (possibly noisy) readings, automatically adapting to how noisy your sensor currently is. It also detects and rejects sudden outlier readings. It is a more advanced alternative to Exponential and Average smoothing, useful if you want the smoothing to adjust itself to your sensor's changing noise level rather than using a fixed method.
+此选项使用统计模型，根据传入的（可能有噪点的）读数，持续估算您真实的血糖值及其变化速度，并自动适应传感器当前的噪点程度。它还能检测并剔除突然出现的异常读数。它是比指数平滑和平均平滑更高级的替代方案，适合希望平滑能根据传感器不断变化的噪点水平自行调整，而不是使用固定方法的用户。
 
 (smoothing-xdrip-dexcom-g6)=
 
 ## 平滑处理使用建议
 
-You can also change the smoothing method automatically, for example depending on the sensor age, with the **Change smoothing** [Automation action](#automations-automation-action).
+您也可以自动更改平滑方法，例如根据传感器使用时间，使用**更改平滑方法** [自动化动作](#automations-automation-action)。
 
 |               | 指数平滑  | 均值平滑 | 无平滑处理 |
 | ------------- |:-----:|:----:|:-----:|
 | G5/G6/ONE     | 若存在噪点 |      |  推荐   |
 | G7/ONE+/Stelo | 若存在噪点 | 如果稳定 |       |
 
-Libre传感器数据存在噪点，可能需要进行平滑处理。 When using xDrip direct connection, or the patched app data source (receiving from another app, Juggluco included), [smoothing is already done inside the app](#libre2-value-smoothing-raw-values).
+Libre传感器数据存在噪点，可能需要进行平滑处理。使用 xDrip 直接连接或修改版应用数据源（从其他应用接收数据，包括 Juggluco）时，[平滑已在该应用内完成](#libre2-value-smoothing-raw-values)。
 
-| 传感器/数据源          | Juggluco | xDrip direct | xDrip bridge | xDrip patched app |
-| ---------------- |:--------:|:------------:|:------------:|:-----------------:|
-| Libre 1/14 天/Pro |   N.A.   |     N.A.     |     均值平滑     |       N.A.        |
-| Libre 2/2+ (EU)  |   均值平滑   |      无       |     均值平滑     |         无         |
-| Libre 2/2+/3/3+  |   均值平滑   |     N.A.     |     N.A.     |         无         |
+| 传感器/数据源          | Juggluco | xDrip 直接连接 | xDrip 桥接 | xDrip 修改版应用 |
+| ---------------- |:--------:|:----------:|:--------:|:-----------:|
+| Libre 1/14 天/Pro |   N.A.   |    N.A.    |   均值平滑   |    N.A.     |
+| Libre 2/2+ (EU)  |   均值平滑   |     无      |   均值平滑   |      无      |
+| Libre 2/2+/3/3+  |   均值平滑   |    N.A.    |   N.A.   |      无      |

@@ -32,9 +32,9 @@ Si tu sitio está alojado en Azure, muchas personas han encontrado que los probl
 
 Una solución temporal para los problemas de conexión en Azure es configurar en la configuración de la aplicación el protocolo HTTP en 2.0 y habilitar Websockets.
 
-    {admonition} Remote control needs websockets
+    {admonition} El control remoto necesita websockets
     :class: important
-    Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. If the websocket connection keeps dropping, remote control does not work. Data synchronization still works, but more slowly. Your Nightscout host must support websockets.
+    Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos. Si la conexión websocket se corta una y otra vez, el control remoto no funciona. La sincronización de datos sigue funcionando, pero más despacio. Tu servidor de Nightscout debe admitir websockets.
 
 * No hay lectura de glucosa en sangre de Nightscout
 
@@ -42,6 +42,6 @@ Si **AAPS** se conecta bien a Nightscout pero la glucosa aparece como N/A: en lo
 
 * Si aún recibes un error...
 
-Verifica el tamaño de tu base de datos en MongoDB (o a través del complemento de tamaño de la base de datos en Nightscout). Si estás utilizando el alojamiento gratuito en MongoDB, 496MB significa que está lleno y necesita ser limpiado. [Follow these Nightscout instructions for checking the size of your database and clearing out data](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
+Verifica el tamaño de tu base de datos en MongoDB (o a través del complemento de tamaño de la base de datos en Nightscout). Si estás utilizando el alojamiento gratuito en MongoDB, 496MB significa que está lleno y necesita ser limpiado. [Sigue estas instrucciones de Nightscout para verificar el tamaño de tu base de datos y eliminar datos](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
 
 Antes de borrar datos de tu base de datos y si aún no lo has configurado, deberías considerar donar tus datos de AAPS al proyecto Open Humans (para fines de investigación). Las instrucciones están en la [página de configuración de Open Humans](../SupportingAaps/OpenHumans.md).

@@ -1,16 +1,16 @@
 # Settings
 
-In **AAPS** v4 the preferences are found on the **Settings** screen. There are three routes to reach them — see [Making changes to your AAPS' configuration](../SettingUpAaps/ChangeAapsConfiguration.md) for details:
+**AAPS** v4:ssä asetukset löytyvät **Asetukset**-näkymästä. There are three routes to reach them — see [Making changes to your AAPS' configuration](../SettingUpAaps/ChangeAapsConfiguration.md) for details:
 
-1. Tap the **Settings** (gear) icon in the top-right corner of the main screen: all settings, grouped into expandable sections.
-2. In **Configuration**, tap "**Settings**" underneath an active plugin: only that plugin's settings.
-3. Use the **search bar** on top of the main screen: just start typing part of the text you are looking for. This finds individual settings (even those not visible in the Settings screen), dialogs and documentation.
+1. Napauta päänäkymän oikeassa yläkulmassa olevaa **Asetukset**-kuvaketta (ratas): kaikki asetukset laajennettaviin osioihin ryhmiteltyinä.
+2. Napauta **Kokoonpano**-näkymässä aktiivisen lisäosan alla olevaa kohtaa ”**Asetukset**”: vain kyseisen lisäosan asetukset.
+3. Use the **search bar** on top of the main screen: just start typing part of the text you are looking for. Näin löydät yksittäisiä asetuksia (myös niitä, jotka eivät näy Asetukset-näkymässä), ikkunoita ja dokumentaatiota.
 
 ![Search results for "target"](../images/preferences/settings_search.png)
 
-- **Sections** are opened and closed by tapping them. The sections you see depend on the plugins you have enabled and on [Simple mode](#preferences-simple-mode).
+- **Sections** are opened and closed by tapping them. Näkyvät osiot riippuvat käyttöön ottamistasi lisäosista ja [yksinkertaisesta tilasta](#preferences-simple-mode).
 
-![The Settings screen with its expandable sections](../images/v4/Configuration/settings_overview.png)
+![Asetukset-näkymä laajennettavine osioineen](../images/v4/Configuration/settings_overview.png)
 
 ```{contents}
 :backlinks: entry
@@ -20,9 +20,9 @@ In **AAPS** v4 the preferences are found on the **Settings** screen. There are t
 (Preferences-general)=
 ## General
 
-![Settings > General](../images/preferences/settings_general.png)
+![Asetukset > Yleiset](../images/preferences/settings_general.png)
 
-**Units**
+**Yksiköt**
 
 - Set units to mmol/L or mg/dL depending on your preferences.
 
@@ -37,20 +37,20 @@ In **AAPS** v4 the preferences are found on the **Settings** screen. There are t
 - On Android 12 this setting is not shown: **AAPS** always uses the language of the phone.
 - Setting hidden in [simple mode](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Simple mode**
+(preferences-simple-mode)= **Yksinkertainen tila**
 
-The **simple mode** is activated by default when you first install **AAPS**. In **simple mode**, a significant amount of settings is hidden and preferences are replaced by predefined values. You should switch off Simple mode once you become familiar with **AAPS** user interface and settings.
+**Yksinkertainen tila** on oletuksena käytössä, kun asennat **AAPS**:n ensimmäisen kerran. Kun **Yksinkertainen tila** on käytössä, suuri osa asetuksista on piilotettu, ja ne korvataan ennalta määritetyillä arvoilla. Poista yksinkertainen tila käytöstä, kun olet tutustunut **AAPS**:n käyttöliittymään ja asetuksiin.
 
-**Insulin concentration support**
+**Insuliinin pitoisuuden tuki**
 
 - Enables support for different insulin concentrations (U50, U200, ...). Only enable this if you really use a concentration other than U100, and read the warnings carefully.
 - Setting hidden in [simple mode](#preferences-simple-mode).
 
-**Keep screen on**
+**Pidä näyttö päällä**
 
 - Forces Android to keep the screen on at all times. This is useful for presentations etc. But it consumes a lot of battery power. Therefore, it is recommended to connect the smartphone to a charger cable.
 
-**Instance name**
+**Instanssin nimi**
 
 - The name of the person using this phone. It tells this **AAPS** instance apart in reports and synchronization, for example if two children with type 1 diabetes in your family use **AAPS**.
 - Used in the names of exported settings files.
@@ -64,28 +64,28 @@ The skin selection from **AAPS** 3.x (Original, Low resolution, Large display...
 (preferences-appearance)=
 ## Appearance
 
-![Settings > Appearance](../images/preferences/settings_appearance.png)
+![Asetukset > Ulkoasu](../images/preferences/settings_appearance.png)
 
 (Preferences-range-for-visualization)=
-### Range for visualization
+### Näytettävä alue
 
 Choose the high and low marks for the BG-graph on **AAPS** main screen and smartwatch. It is only the visualization, not the target range for your BG. Example: 70 - 180 mg/dL or 3.9 - 10 mmol/L
 
 (Preferences-show-notes-field-in-treatments-dialogs)=
-### Show notes in dialogs
+### Näytä muistiinpanot valintaikkunoissa
 
 Gives you the option to add short text notes to your treatments (bolus wizard, carbs, insulin...)
 
 Setting hidden in [simple mode](#preferences-simple-mode).
 
-### App Color Scheme
+### Sovelluksen värimalli
 
 Choose between the light theme, the dark theme, or following the phone's system setting.
 
 (Preferences-protection)=
 ## Protection
 
-![Settings > Protection](../images/preferences/settings_protection.png)
+![Asetukset > Suojaus](../images/preferences/settings_protection.png)
 
 Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
 
@@ -103,40 +103,40 @@ If you forgot your master password, see [How to reset the master password?](#FAQ
 ![Set master password](../images/preferences/master_password_dialog.png)
 
 (Preferences-settings-protection)=
-### Settings protection
+### Asetusten suojaus
 
 - Protect your settings with a password or phone's biometric authentication (i.e. [child is using **AAPS**](../RemoteFeatures/RemoteMonitoring.md)). If you enable this feature, you will be prompted for authentication each time you want to access any Settings related view.
 
-- The management screens (**Profile**, **Insulin settings**, **Temp Target**, **QuickWizard**) then open **read-only**. You can still activate or use an entry, but adding, editing, cloning and deleting are hidden until you unlock your settings. See [Settings protection now also locks the management screens](#v4changes-read-only-management).
+- Hallintanäkymät (**Profiili**, **Insuliiniasetukset**, **Tilapäinen tavoite**, **Pikalaskuri**) avautuvat silloin **vain luku -tilassa**. You can still activate or use an entry, but adding, editing, cloning and deleting are hidden until you unlock your settings. Katso [Asetusten suojaus lukitsee nyt myös hallintanäkymät](#v4changes-read-only-management).
 
 - Custom password should be used if you want to use master password just for securing [exported settings](../Maintenance/ExportImportSettings.md), and use a different one for editing the settings.
 
-- If you are using a custom password click on line "Settings password" to set password as described [above](#Preferences-master-password).
+- Jos käytät omaa salasanaa, napauta riviä ”Asetusten salasana” ja aseta salasana [yllä](#Preferences-master-password) kuvatulla tavalla.
 
 ### Application protection
 
 If the app is protected, you must enter the password or use the phone's biometric authentication to open **AAPS**, and again when you come back to it after the [protection timeout](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Jos peruutat kehotteen tai tunnistus epäonnistuu, **AAPS** näyttää ilmoituksen *Todennus epäonnistui* ja sulkee näkymänsä. It still runs in the background if it was opened successfully before.
 
 ### Bolus protection
 
 - Bolus protection might be useful if **AAPS** is used by a small child and you [bolus via SMS](../RemoteFeatures/SMSCommands.md).
 
-- **Bolus protection** can only be selected once **Settings protection** (Level 2) is set.
+- **Boluksen suojaus** voidaan valita vasta, kun **Asetusten suojaus** (taso 2) on asetettu.
 
-- In the example below, bolus protection uses the **Master password**: **AAPS** asks for it before opening a treatment dialog such as **Insulin**. With **Biometric**, if biometric authentication does not work, you can enter the master password instead.
+- Alla olevassa esimerkissä boluksen suojaus käyttää **Pääsalasana** -salasanaa: **AAPS** kysyy sitä ennen kuin se avaa hoitoikkunan, kuten **Insuliini**. Jos valitset **Biometrinen** ja biometrinen tunnistus ei toimi, voit syöttää sen sijaan pääsalasanan.
 
 ![Authentication required prompt asking for the master password](../images/preferences/bolus_protection_prompt.png)
 
 (Preferences-password-and-pin-retention)=
 ### Password and PIN retention
 
-**Protection timeout** defines how long (in seconds) the settings or bolus functionalities remain unlocked after you successfully enter the password.
+**Suojauksen aikakatkaisu** määrittää, kuinka kauan (sekunteina) asetukset tai bolustoiminnot pysyvät avattuina, kun olet syöttänyt salasanan oikein.
 
 ## Treatment safety
 
-![Settings > Safety](../images/preferences/settings_safety.png)
+![Asetukset > Turvallisuus](../images/preferences/settings_safety.png)
 
 (preferences-patient-type)=
 ### Patient age
@@ -154,7 +154,7 @@ If you cancel the prompt or the authentication fails, **AAPS** shows *Authorizat
 - It is recommended to set this to a sensible amount that corresponds roughly to the maximum amount of bolus insulin that you are ever likely to need for a meal or correction dose.
 - This restriction is also applied to the results of the bolus calculator.
 
-### Maximum carbs allowed
+### Suurin sallittu hiilihydraattimäärä
 
 - Defines the maximum amount of carbs, in grams, that **AAPS** bolus calculator is allowed to dose for.
 - This setting exists as a safety limit to prevent the delivery of a massive bolus due to accidental input or user error.
@@ -164,10 +164,10 @@ If you cancel the prompt or the authentication fails, **AAPS** shows *Authorizat
 
 The settings of your selected [BG source](#Config-Builder-bg-source) appear as their own section. For example with **xDrip+ BG**:
 
-![Settings > xDrip+ BG](../images/preferences/settings_xdrip.png)
+![Asetukset > xDrip+ BG](../images/preferences/settings_xdrip.png)
 
-- **Upload BG data to NS**: let **AAPS** upload the received BG values to Nightscout. Only enable this if the CGM app itself is not already uploading them.
-- **Log sensor change**: create a sensor change therapy event automatically when the sensor is inserted.
+- **Lähetä verensokeritiedot NS:ään**: **AAPS** lähettää vastaanotetut verensokeriarvot Nightscoutiin. Only enable this if the CGM app itself is not already uploading them.
+- **Kirjaa sensorin vaihto**: luo sensorin vaihdon hoitotapahtuma automaattisesti, kun sensori asetetaan.
 
 ## The main screen
 
@@ -176,20 +176,20 @@ In **AAPS** 3.x these settings were grouped in an "Overview" section. In **AAPS*
 (Preferences-buttons)=
 ### QuickLaunch buttons
 
-Define which action buttons are visible on the main screen: tap the small **gear** at the bottom center of the main screen ("Configure QuickLaunch") and **Add** the actions you want quick access to (treatments, CGM actions, careportal entries...).
+Määritä, mitkä toimintopainikkeet näkyvät päänäkymässä: napauta päänäkymän alareunan keskellä olevaa pientä **ratasta** (”Määritä pikatoiminnot”) ja lisää **Lisää**-painikkeella toiminnot, joihin haluat nopean pääsyn (hoidot, CGM-toiminnot, careportal-merkinnät...).
 
 ![Configure QuickLaunch](../images/preferences/quicklaunch_config.png)
 
 (Preferences-quick-wizard)=
-### Quick Wizard
+### Pikalaskuri
 
 Create customized buttons for certain standard meals or snacks which will be displayed on the main screen. Useful for standard meals frequently eaten.
 
-For each button, you define the carbs and calculation method for the bolus. Then, you define during which time period the button will be visible on your main screen - just one button per period. The button will not be visible if outside the specified time range or if you have enough IOB to cover the carbs defined in the QuickWizard button. If different times are specified for the different meals you will always have the appropriate standard meal button on the main screen, depending on the time of day.
+For each button, you define the carbs and calculation method for the bolus. Then, you define during which time period the button will be visible on your main screen - just one button per period. Painike ei näy määritetyn aikavälin ulkopuolella eikä silloin, kun aktiivista insuliinia (IOB) on tarpeeksi kattamaan Pikalaskuri-painikkeessa määritetyt hiilihydraatit. If different times are specified for the different meals you will always have the appropriate standard meal button on the main screen, depending on the time of day.
 
-To manage your Quick Wizard presets, type "QuickWizard" in the main screen search bar and open **QuickWizard - Manage quick wizard presets**.
+Voit hallita pikalaskurin esiasetuksiasi kirjoittamalla päänäkymän hakupalkkiin ”Pikalaskuri” ja avaamalla **Pikalaskuri - Hallitse pikalaskurin esiasetuksia**.
 
-If you click the quick wizard button **AAPS** will calculate and propose a bolus for those carbs based on your current ratios (considering blood glucose value or insulin on board if set up).
+Kun napautat Pikalaskuri-painiketta, **AAPS** laskee ja ehdottaa näille hiilihydraateille bolusta nykyisten suhteidesi perusteella (ottaen huomioon verensokeriarvon tai aktiivisen insuliinin, jos se on asetettu).
 
 The proposal has to be confirmed before insulin is delivered.
 
@@ -198,21 +198,21 @@ The proposal has to be confirmed before insulin is delivered.
 
 [Temporary targets (TT)](../DailyLifeWithAaps/TempTargets.md) allow you to change your blood glucose target for a certain time period. When setting a default TT, you can easily change your target for activity, eating soon etc.
 
-Tap the **target range** on the main screen to open the **Temp Target** screen. Swipe through the preset cards (Eating Soon, Activity, Hypo) and change the target and the duration of each preset under **Preset Settings**. Preset values are:
+Napauta päänäkymässä **tavoitealuetta**, niin **Tilapäinen tavoite** -näkymä avautuu. Selaa esiasetuskortteja (Ateria pian, Aktiivisuus, Hypo) ja muuta kunkin esiasetuksen tavoitetta ja kestoa kohdassa **Esiasetukset**. Preset values are:
 
 * Eating soon: target 90 mg/dL / 5.0 mmol/L, duration 45 min
 * Activity: target 140 mg/dL / 7.8 mmol/L, duration 90 min
 * Hypo: target 160 mg/dL / 8.9 mmol/L, duration 60 min
 
-![Temp Target presets](../images/preferences/temp_target_presets.png)
+![Tilapäisen tavoitteen esiasetukset](../images/preferences/temp_target_presets.png)
 
 Learn how to [activate Temp Targets here](#TempTargets-where-can-i-select-a-temp-target).
 
 ### Fill/Prime standard insulin amounts
 
-If you want to fill the tube or prime the cannula through **AAPS** you can do this with the **Prime/Fill** buttons in the expanded status panel of the main screen.
+Jos haluat täyttää letkun tai kanyylin **AAPS**:n kautta, voit tehdä sen päänäkymän laajennetun tilapaneelin **Esitäyttö/täyttö**-painikkeilla.
 
-The default amounts of the three fill buttons can be defined in the **Prime/Fill** settings, depending on the length of your catheter. Type "prime" in the main screen search bar to open them.
+Kolmen täyttöpainikkeen oletusmäärät voi määrittää **Esitäyttö/täyttö**-asetuksissa katetrisi pituuden mukaan. Type "prime" in the main screen search bar to open them.
 
 ![Prime/Fill standard amounts](../images/preferences/settings_prime_fill.png)
 
@@ -230,11 +230,11 @@ Status lights give a visual warning for:
 
 If the warning threshold is exceeded, values will be shown in yellow. If the critical threshold is exceeded, values will be shown in red.
 
-To change the thresholds, expand the status panel on the main screen (chevron on the right of the status row) and tap the small **Settings** icon next to "Status":
+Jos haluat muuttaa raja-arvoja, laajenna päänäkymän tilapaneeli (tilarivin oikealla puolella oleva nuoli) ja napauta ”Tila”-kohdan vieressä olevaa pientä **Asetukset**-kuvaketta:
 
 ![Status lights](../images/preferences/status_lights.png)
 
-Tap an item (**Cannula**, **Insulin**, **Sensor** or **Pump battery**) to open its warning and critical thresholds:
+Napauta kohdetta (**Kanyyli**, **Insuliini**, **Sensori** tai **Pumpun paristo**), niin sen varoitus- ja kriittiset raja-arvot avautuvat:
 
 ![Status lights thresholds for the cannula](../images/preferences/status_lights_cannula.png)
 
@@ -243,11 +243,11 @@ The last option allows you to import those settings from Nightscout if defined t
 (Preferences-deliver-this-part-of-bolus-wizard-result)=
 ### Bolus wizard settings
 
-Type "bolus" in the main screen search bar to open the **Bolus wizard** settings:
+Avaa **Boluslaskuri** -asetukset kirjoittamalla päänäkymän hakupalkkiin ”bolus”:
 
 ![Bolus wizard settings](../images/preferences/settings_bolus_wizard.png)
 
-**Bolus percentage** sets the [default percentage](#AapsScreens-section-j) of the bolus calculated when using the bolus wizard.
+**Boluksen prosenttiosuus** asettaa boluslaskurilla lasketun boluksen [oletusprosentin](#AapsScreens-section-j).
 
 Default is 100%: no correction. Even when setting a different value here, you can still change each time you use the bolus wizard. If this setting is 75 % and you had to bolus 10U, the bolus wizard will propose a meal bolus of only 7.5 units.
 
@@ -255,7 +255,7 @@ When using [SMB](#objectives-objective9), many people do not meal-bolus 100% of 
 * for people with slow digestion: sending all the bolus upfront can cause hypo because the insulin action is faster than the digestion.
 * to leave more room to **AAPS** to deal by itself with **BG rise**. In both cases, **AAPS** will compensate for the missing part of the bolus with SMBs, if/when deemed adequate.
 
-**Use bolus advisor**
+**Käytä bolusneuvojaa**
 
 When enabled, if you use the bolus wizard while you are in hyperglycemia, you will get a warning, prompting you if you wish to pre-bolus and eat later, when your **BG** gets back in range.
 
@@ -269,15 +269,15 @@ The Superbolus option of **AAPS** 3.x is not available as a setting in **AAPS** 
 See [AAPS screens > The main screen > Loop status](#AapsScreens-loop-status) to change loop mode now.
 
 (Preferences-minimal-request-change)=
-### Open mode minimum change
+### Open Loop -tilan pienin muutos
 
-When using **Open loop**, you will receive notifications every time **AAPS** recommends adjusting the basal rate. To reduce the number of notifications you can either use a [wider bg target range](#profile-glucose-targets) or increase the percentage of the "**Open mode minimum change**" setting. This defines the relative change required to trigger a notification.
+When using **Open loop**, you will receive notifications every time **AAPS** recommends adjusting the basal rate. Voit vähentää ilmoitusten määrää joko käyttämällä [laajempaa verensokerin tavoitealuetta](#profile-glucose-targets) tai suurentamalla asetuksen ”**Open Loop -tilan pienin muutos**” prosenttiarvoa. This defines the relative change required to trigger a notification.
 
-![Settings > Loop](../images/preferences/settings_loop.png)
+![Asetukset > Loop](../images/preferences/settings_loop.png)
 
 ## Advanced Meal Assist (AMA) or Super Micro Bolus (SMB)
 
-Depending on your settings in [Configuration > APS](../SettingUpAaps/ConfigBuilder.md) you can choose between two algorithms:
+[Kokoonpano > APS](../SettingUpAaps/ConfigBuilder.md) -asetustesi mukaan voit valita kahdesta algoritmista:
 
 - [Advanced meal assist (OpenAPS AMA)](#Open-APS-features-advanced-meal-assist-ama) - state of the algorithm in 2017
 - [Super Micro Bolus (OpenAPS SMB)](#Open-APS-features-super-micro-bolus-smb) - most recent algorithm recommended for beginners
@@ -293,26 +293,26 @@ All the settings for OpenAPS AMA are described in the dedicated section in [Key 
 
 All the settings for OpenAPS SMB are described in the dedicated section in [Key AAPS Features > Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb).
 
-The list of settings you see depends on your progress in the [Objectives](../SettingUpAaps/CompletingTheObjectives.md) and on [Simple mode](#preferences-simple-mode). On a new installation only **Use dynamic sensitivity** is shown. Once the objectives are completed, the section looks like this:
+Näkyvien asetusten luettelo riippuu edistymisestäsi [tehtävissä](../SettingUpAaps/CompletingTheObjectives.md) ja [yksinkertaisesta tilasta](#preferences-simple-mode). Uudessa asennuksessa näkyy vain **Käytä dynaamista herkkyyttä**. Kun tehtävät on suoritettu, osio näyttää tältä:
 
-![Settings > OpenAPS SMB, first part](../images/preferences/settings_openaps_smb_1.png)
+![Asetukset > OpenAPS SMB, ensimmäinen osa](../images/preferences/settings_openaps_smb_1.png)
 
-![Settings > OpenAPS SMB, SMB options](../images/preferences/settings_openaps_smb_2.png)
+![Asetukset > OpenAPS SMB, SMB-valinnat](../images/preferences/settings_openaps_smb_2.png)
 
-![Settings > OpenAPS SMB, UAM and carbs required](../images/preferences/settings_openaps_smb_3.png)
+![Asetukset > OpenAPS SMB, UAM ja tarvittavat hiilihydraatit](../images/preferences/settings_openaps_smb_3.png)
 
-**Advanced Settings** at the bottom of the section holds values that you normally do not have to change:
+Osion alareunan **Lisäasetukset** sisältää arvoja, joita sinun ei yleensä tarvitse muuttaa:
 
-![Settings > OpenAPS SMB > Advanced Settings](../images/preferences/settings_openaps_smb_advanced.png)
+![Asetukset > OpenAPS SMB > Lisäasetukset](../images/preferences/settings_openaps_smb_advanced.png)
 
-![Settings > OpenAPS SMB > Advanced Settings, continued](../images/preferences/settings_openaps_smb_advanced_2.png)
+![Asetukset > OpenAPS SMB > Lisäasetukset, jatkoa](../images/preferences/settings_openaps_smb_advanced_2.png)
 
 ## Absorption settings
 
-![Settings > Absorption settings](../images/preferences/settings_absorption.png)
+![Asetukset > Imeytymisasetukset](../images/preferences/settings_absorption.png)
 
 (Preferences-min_5m_carbimpact)=
-### SMB min 5m carbs impact (min_5m_carbimpact)
+### SMB: hiilihydraattien vähimmäisvaikutus / 5 min (min_5m_carbimpact)
 
 Setting hidden in [simple mode](#preferences-simple-mode).
 
@@ -343,7 +343,7 @@ Time at which any meal is considered absorbed; remaining carbs will be cut off. 
 
 ## Pump
 
-![Settings > Pump](../images/preferences/settings_pump.png)
+![Asetukset > Pumppu](../images/preferences/settings_pump.png)
 
 ### BT Watchdog
 
@@ -351,11 +351,11 @@ Activate BT watchdog if necessary (e.g. for Dana pumps). It switches off Bluetoo
 
 ## Pump settings
 
-The options here will vary depending on which pump driver you have selected in [Configuration > Pump](#Config-Builder-pump). Pair and set up your pump according to the [pump-related instructions](../Getting-Started/CompatiblePumps.md).
+Tämän osion valinnat vaihtelevat sen mukaan, minkä pumppuajurin olet valinnut kohdassa [Kokoonpano > Pumppu](#Config-Builder-pump). Pair and set up your pump according to the [pump-related instructions](../Getting-Started/CompatiblePumps.md).
 
-For example with the **Virtual Pump**, the section is called **Virtual pump settings**. You choose the **Pump type** the virtual pump imitates, and whether its status is uploaded to Nightscout:
+Esimerkiksi **Virtuaalipumppu**-lisäosalla osion nimi on **Virtuaalipumpun asetukset**. Valitset kohdassa **Pumpun tyyppi** pumpun, jota virtuaalipumppu jäljittelee, ja sen, lähetetäänkö sen tila Nightscoutiin:
 
-![Settings > Virtual pump settings](../images/preferences/settings_virtual_pump.png)
+![Asetukset > Virtuaalipumpun asetukset](../images/preferences/settings_virtual_pump.png)
 
 ## Tidepool
 
@@ -364,7 +364,7 @@ More information on the dedicated [Tidepool](../SettingUpAaps/Tidepool.md) page.
 (Preferences-nsclient)=
 ## NSClientV3
 
-![Settings > NSClientV3](../images/preferences/settings_nsclient.png)
+![Asetukset > NSClientV3](../images/preferences/settings_nsclient.png)
 
 The NSClient plugin (shown as **NSClientV3** in the configuration menu) synchronizes your data with Nightscout. It uses the Nightscout API v3.
 
@@ -376,10 +376,10 @@ When using NSClientV3, all uploaders must use the Nightscout API v3. If another 
 
 - Set your *Nightscout URL* (i.e. <https://yoursitename.yourplatform.dom>).
 - **Make sure that the URL is WITHOUT /api/v1/ at the end.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API) and enter it in the **Nightscout access token** (not your API Secret!). On **AAPSClient** you can scan the main phone's QR code instead, which sets up a token of the client's own. A client paired with the PIN gets its own token from the main phone after pairing. See [The client's own Nightscout token](#client-master-control-own-token).
+- Luo Nightscoutissa *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (V3 API:n käyttö vaatii [Nightscout 15](https://nightscout.github.io/update/update/) -version) ja syötä se kenttään **Nightscoutin käyttötunniste** (ei API Secretiä!). On **AAPSClient** you can scan the main phone's QR code instead, which sets up a token of the client's own. A client paired with the PIN gets its own token from the main phone after pairing. See [The client's own Nightscout token](#client-master-control-own-token).
 - This enables data to be read and written between both the Nightscout website and **AAPS**.
-- Double check for typos here if you are stuck in Objective 1.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Tarkista kirjoitusvirheet tästä, jos jumitut tehtävässä 1.
+- Pidä ”Käytä websocketeja” käytössä (suositeltu). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronization
@@ -390,7 +390,7 @@ Synchronization choices will depend on the way you will want to use **AAPS**.
 
 You can select which data you want to [upload and download to or from Nightscout](#Nightscout-aaps-settings).
 
-While client control is on (always in Simple Mode), these settings are hidden: **AAPS** is then in [hardened mode](#client-master-control-hardened-mode), takes no changes made directly in Nightscout and uploads all its data.
+Kun client-ohjaus on käytössä (aina yksinkertaisessa tilassa), nämä asetukset ovat piilossa: **AAPS** on silloin [kovennetussa tilassa](#client-master-control-hardened-mode), ei hyväksy suoraan Nightscoutissa tehtyjä muutoksia ja lähettää kaikki tietonsa.
 
 ### Alarm options
 
@@ -398,14 +398,14 @@ While client control is on (always in Simple Mode), these settings are hidden: *
 
 - Alarm options allows you to select which Nightscout alarms to use through the app. **AAPS** will alarm when a Nightscout alarm triggers.
 - For the alarms to sound you need to set the Urgent High, High, Low and Urgent Low alarm values in your [Nightscout variables](https://nightscout.github.io/nightscout/setup_variables/#alarms).
-- They will only work while you have a connection to Nightscout and are intended for parent/caregivers.
+- Ne toimivat vain, kun sinulla on yhteys Nightscoutiin, ja ne on tarkoitettu vanhemmille ja omaisille.
 - If you have the **CGM** source on your phone (i.e. xDrip or BYODA) then use those alarms instead of Nightscout Alarms.
 - NS announcements will echo Nightscout [announcements](https://nightscout.github.io/nightscout/discover/#announcement) in the **AAPS** notifications.
 - You can change stale data and urgent stale data alarms threshold when no data is received from Nightscout after a certain time.
 
 ### Remote control
 
-The switch "**Allow client control**" is no longer in these settings: it is at the top of **Manage → Authorized clients**, where the paired clients are managed. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page, including [hardened mode](#client-master-control-hardened-mode), which this switch turns on.
+Kytkin ”**Salli client-ohjaus**” ei ole enää näissä asetuksissa: se on kohdan **Hallinta → Valtuutetut clientit** yläosassa, jossa yhdistettyjä clienteja hallitaan. Katso oma sivunsa [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md), myös [kovennettu tila](#client-master-control-hardened-mode), jonka tämä kytkin ottaa käyttöön.
 
 ### Connection settings
 
@@ -431,86 +431,86 @@ More information on the dedicated [SMS Commands](../RemoteFeatures/SMSCommands.m
 (preferences-wear)=
 ## Wear
 
-This section is shown when the **Wear** plugin is enabled in [Configuration > Communication](#Config-Builder-wear). More information on the dedicated [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md) and [Operation of AAPS via your Wear OS smartwatch](../RemoteFeatures/RemoteControlWearOS.md) pages.
+Tämä osio näkyy, kun **Wear**-lisäosa on otettu käyttöön kohdassa [Kokoonpano > Viestintä](#Config-Builder-wear). Lisätietoja on omilla sivuillaan [AAPS:n määrittäminen Wear OS -kelloon](../WearOS/WearOsSmartwatch.md) ja [AAPS:n käyttö Wear OS -älykellolla](../RemoteFeatures/RemoteControlWearOS.md).
 
-![Settings > Wear](../images/preferences/settings_wear.png)
+![Asetukset > Wear](../images/preferences/settings_wear.png)
 
-- **Wear control**: allow treatments and other actions to be sent from the watch. Without it, the watch only displays data: the phone refuses any command from the watch, and tapping a complication that would open a control screen opens the **AAPS** menu on the watch instead.
+- **Wear-ohjaus**: sallii hoitojen ja muiden toimintojen lähettämisen kellosta. Ilman sitä kello vain näyttää tietoja: puhelin hylkää kaikki kellon komennot, ja komplikaation napauttaminen, joka avaisi ohjausnäkymän, avaa sen sijaan kellon **AAPS**-valikon.
 
-**Wear Wizard Settings** defines which calculations are included in the result of the bolus wizard on the watch. On the watch you only enter the carbs; these switches replace the choices you would make in the bolus wizard on the phone:
+**Kellon boluslaskurin asetukset** määrittää, mitkä laskelmat sisältyvät kellon boluslaskurin tulokseen. On the watch you only enter the carbs; these switches replace the choices you would make in the bolus wizard on the phone:
 
-- **Include BG in wizard**: add a correction for the difference between your current glucose and your target.
-- **Include temp target in wizard**: use the running temp target instead of the profile target for this correction.
-- **Include trend in wizard**: take the current glucose trend into account.
-- **Include COB in wizard**: add insulin for the carbs that are still on board.
-- **Include IOB in wizard**: subtract the insulin that is still on board.
+- **Sisällytä VS laskuriin**: lisää korjaus nykyisen glukoosiarvosi ja tavoitteesi erotukselle.
+- **Sisällytä tilapäinen tavoite laskuriin**: käytä tässä korjauksessa käynnissä olevaa tilapäistä tavoitetta profiilin tavoitteen sijaan.
+- **Sisällytä trendi laskuriin**: ota nykyinen glukoositrendi huomioon.
+- **Sisällytä COB laskuriin**: lisää insuliinia hiilihydraateille, jotka ovat vielä aktiivisia.
+- **Sisällytä IOB laskuriin**: vähennä insuliini, joka on vielä aktiivisena.
 
-![Settings > Wear > Wear Wizard Settings](../images/preferences/settings_wear_wear_wizard.png)
+![Asetukset > Wear > Kellon boluslaskurin asetukset](../images/preferences/settings_wear_wear_wizard.png)
 
-**Custom Watchface Settings** contains **Authorize custom watchfaces**. A custom watchface file can include values for some watch settings. When this switch is on, loading such a watchface is allowed to change those settings on the watch; when it is off, the watchface is loaded but the settings stay as they are:
+**Mukautetun kellotaulun asetukset** sisältää valinnan **Valtuuta mukautetut kellotaulut**. A custom watchface file can include values for some watch settings. When this switch is on, loading such a watchface is allowed to change those settings on the watch; when it is off, the watchface is loaded but the settings stay as they are:
 
-![Settings > Wear > Custom Watchface Settings](../images/preferences/settings_wear_custom_watchface.png)
+![Asetukset > Wear > Mukautetun kellotaulun asetukset](../images/preferences/settings_wear_custom_watchface.png)
 
-**General Settings** contains **Notify on SMB**, to get a notification on the watch each time an SMB is delivered:
+**Yleiset asetukset** sisältää valinnan **Ilmoita SMB:stä**, jolla saat kelloon ilmoituksen aina, kun SMB annostellaan:
 
-![Settings > Wear > General Settings](../images/preferences/settings_wear_general.png)
+![Asetukset > Wear > Yleiset asetukset](../images/preferences/settings_wear_general.png)
 
 ## Autotune
 
-This section is shown when the **Autotune** plugin is enabled in [Configuration > General](#Config-Builder-autotune). The settings are described on the dedicated [Autotune](../AdvancedOptions/Autotune.md) page.
+Tämä osio näkyy, kun **Autotune**-lisäosa on otettu käyttöön kohdassa [Kokoonpano > Yleiset](#Config-Builder-autotune). The settings are described on the dedicated [Autotune](../AdvancedOptions/Autotune.md) page.
 
-![Settings > Autotune](../images/preferences/settings_autotune.png)
+![Asetukset > Autotune](../images/preferences/settings_autotune.png)
 
 ## Automation
 
-![Settings > Automation](../images/preferences/settings_automation.png)
+![Asetukset > Automaatio](../images/preferences/settings_automation.png)
 
 Select which location service shall be used:
 
-- Use passive location: **AAPS** only takes locations if other apps are requesting it
-- Use network location: Location of your Wi-Fi
-- Use GPS location (Attention! May cause excessive battery drain!)
+- Käytä passiivista sijaintia: **AAPS** hakee sijainnin vain, jos muut sovellukset pyytävät sitä
+- Käytä verkkosijaintia: Wi-Fi-verkkosi sijainti
+- Käytä GPS-sijaintia (Huomio! May cause excessive battery drain!)
 
 ## Local alerts
 
-![Settings > Local alerts](../images/preferences/settings_local_alerts.png)
+![Asetukset > Paikalliset hälytykset](../images/preferences/settings_local_alerts.png)
 
 Settings should be self-explanatory.
 
-**Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
+**Ohita Älä häiritse -tila** (oletuksena päällä): **AAPS**:n hälytykset soivat, vaikka puhelin olisi äänettömällä tai Älä häiritse -tilassa. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
+Kun hälytys soi, hälytysnäytössä on valinnat **Mykistä 5 minuutiksi**, **Hiljennä hälytys** (näyttö pysyy auki, joten voit lukea viestin) ja **Hiljennä ja sulje**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
 
 (preferences-alarm-sound-volume-vibration)=
 ### Alarm sound, volume and vibration
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Ääni**: **AAPS**:n hälytysäänet ovat sisäänrakennettuja, eikä niitä voi vaihtaa.
+- **Volume**: **AAPS** has no volume setting of its own. Kun **Ohita Älä häiritse -tila** on päällä, hälytykset noudattavat puhelimen hälytysten äänenvoimakkuutta. With it off, they follow the notification volume.
+- **Lisää ilmoituksen äänenvoimakkuutta vähitellen** (oletuksena päällä): hälytys alkaa hiljaa ja voimistuu. Turn it off to ring at full volume right away.
+- **Värinä**: siirry puhelimen asetuksissa kohtaan **Sovellukset** > **AAPS** > **Ilmoitukset**. **AAPS-hälytykset** -luettelo näkyy siellä ensimmäisen hälytyksen jälkeen. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
 
 ![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
 
 - Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
 
 (preferences-maintenance-settings)=
-## Maintenance settings
+## Ylläpitoasetukset
 
-![Settings > Maintenance](../images/preferences/settings_maintenance.png)
+![Asetukset > Ylläpito](../images/preferences/settings_maintenance.png)
 
-**Email recipient**: Standard recipient of logs is <logs@aaps.app>.
+**Sähköpostin vastaanottaja**: lokien oletusvastaanottaja on <logs@aaps.app>.
 
-**Number of logs to send**: how many of the most recent log files are attached when you send logs.
+**Lähetettävien lokien määrä**: kuinka monta uusinta lokitiedostoa liitetään, kun lähetät lokit.
 
-**Data Choices**
+**Tietovalinnat**
 
 ![Data choices](../images/preferences/settings_data_choices.png)
 
 You can help develop **AAPS** further by sending crash reports to the developers.
 
-**Unattended Settings Export**<br/> By enabling this feature, you allow **AAPS** to execute settings exports without user intervention. For this the master password is securely stored on your phone (only) at the next manual export. The stored password will be used for up to 4 weeks. After 4 weeks you will be notified the password is about to expire. During a grace period of 1 week, the password can then be refreshed by manually exporting settings from the maintenance menu.
+**Asetusten automaattinen vienti**<br/> Kun otat tämän toiminnon käyttöön, sallit **AAPS**:n viedä asetukset ilman käyttäjän toimia. For this the master password is securely stored on your phone (only) at the next manual export. The stored password will be used for up to 4 weeks. After 4 weeks you will be notified the password is about to expire. During a grace period of 1 week, the password can then be refreshed by manually exporting settings from the maintenance menu.
 
-After the grace period of 1 week has passed the stored password expires and any automated settings export will abort while notifying the user, asking to reenter the password. [(**Automated settings exports**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) will be logged to the **AAPS** 'Careportal' and 'User entry' lists under Treatments.
+After the grace period of 1 week has passed the stored password expires and any automated settings export will abort while notifying the user, asking to reenter the password. [(**Automated settings exports**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) kirjataan **AAPS**:n 'Careportal'- ja 'Käyttäjän merkintä' -luetteloihin Hoidot-kohdassa.
 
 After enabling this option, make sure to perform a manual settings export, where you will be requested for your password, so that **AAPS** can store it.
 
@@ -524,15 +524,15 @@ If you need to send the logs to the developers, make sure you accurately describ
 
 You can find AAPS logs in your phone memory -> Android -> data -> info.nightscout.androidaps -> files.
 
-Log handling (log settings, sending and deleting logs) and file management are found on the **Maintenance** screen, opened from the **menu** (☰) in the top-left corner of the main screen:
+Lokien käsittely (lokiasetukset, lokien lähettäminen ja poistaminen) ja tiedostojen hallinta löytyvät **Ylläpito**-näkymästä, jonka avaat päänäkymän vasemman yläkulman **valikosta** (☰):
 
-![Maintenance screen](../images/preferences/maintenance_file_management.png)
+![Ylläpito-näkymä](../images/preferences/maintenance_file_management.png)
 
 (preferences-maintenance-logdirectory)=
 
 ### Setting the local AAPS directory
 
-The **Maintenance** screen also includes the **AAPS directory**. This setting allows the user to choose a directory on their phone where **AAPS** will store preferences, logs, and other files. Once a directory is chosen, its path (for example `Documents/AAPS`) is shown below **AAPS directory**, so you can always see where your files are saved.
+**Ylläpito**-näkymässä on myös **AAPS-kansio**. This setting allows the user to choose a directory on their phone where **AAPS** will store preferences, logs, and other files. Kun kansio on valittu, sen polku (esimerkiksi `Documents/AAPS`) näkyy kohdan **AAPS-kansio** alla, joten näet aina, minne tiedostosi tallennetaan.
 
 It is strongly recommended to use a directory directly in the main entry of your phone memory. Default is AAPS.
 
@@ -542,7 +542,7 @@ If you select a subdirectory of AAPS, you will see an error message. Tap "OK" an
 
 ![Local directory location](../images/preferences/maintenance_settings_wrongdirectory.png)
 
-Android can silently take the directory permission away, for example after you reinstall **AAPS** or clear its storage. When that happens, **AAPS** shows a persistent **Access to the AAPS directory was lost** notification and local settings export stops working until you come back here and select the directory again. Do this promptly, otherwise your backups on the phone are no longer refreshed.
+Android can silently take the directory permission away, for example after you reinstall **AAPS** or clear its storage. Kun näin käy, **AAPS** näyttää pysyvän ilmoituksen **Pääsy AAPS-kansioon menetettiin**, ja asetusten paikallinen vienti lakkaa toimimasta, kunnes palaat tänne ja valitset kansion uudelleen. Do this promptly, otherwise your backups on the phone are no longer refreshed.
 
 (preferences-maintenance-cloud)=
 
@@ -550,13 +550,13 @@ Android can silently take the directory permission away, for example after you r
 
 You can export your settings, logs and CSV data to a cloud service.
 
-1. Open the **menu** (☰), select **Maintenance** and tap **Cloud Directory** (under **File management**).
+1. Avaa **valikko** (☰), valitse **Ylläpito** ja napauta **Pilvikansio** (kohdan **Tiedostojen hallinta** alla).
 
-   ![Cloud Directory in the Maintenance menu](../images/preferences/maintenance_settings_cloud.png)
+   ![Pilvikansio Ylläpito-valikossa](../images/preferences/maintenance_settings_cloud.png)
 
-2. In **Select Storage Type**, select **Google Drive**.
+2. Valitse kohdassa **Valitse tallennustyyppi** vaihtoehto **Google Drive**.
 
-   ![Select Storage Type dialog](../images/preferences/maintenance_cloud_select_storage.png)
+   ![Valitse tallennustyyppi -ikkuna](../images/preferences/maintenance_cloud_select_storage.png)
 
 3. A Google sign-in page opens. Choose the Google account that will hold your backups (you can use a [dedicated Google account](../UsefulLinks/DedicatedGoogleAccountForAaps.md)).
 
@@ -566,20 +566,20 @@ You can export your settings, logs and CSV data to a cloud service.
 
    ![Google page asking to give AAPS access, with the Continue button](../images/preferences/maintenance_cloud_google_access.png)
 
-5. Back in **AAPS**, the message **Cloud storage authentication successful** appears at the bottom of the main screen:
+5. Kun palaat **AAPS**:ään, päänäkymän alareunaan tulee viesti **Tunnistautuminen pilvitallennukseen onnistui**:
 
-   ![Cloud storage authentication successful message](../images/preferences/maintenance_cloud_auth_success.png)
+   ![Tunnistautuminen pilvitallennukseen onnistui -viesti](../images/preferences/maintenance_cloud_auth_success.png)
 
-   In the **Maintenance** menu, **Cloud Directory** now has a green dot, and the **Cloud** buttons next to **Send logs**, **Export settings**, **Import settings** and **Export User Entries to Excel (csv)** are available.
+   **Ylläpito**-valikossa kohdassa **Pilvikansio** on nyt vihreä piste, ja **Pilvi**-painikkeet kohtien **Lähetä lokit**, **Vie asetukset**, **Tuo asetukset** ja **Vie käyttäjän merkinnät Exceliin (csv)** vieressä ovat käytettävissä.
 
-   ![Maintenance menu with cloud storage set up: Cloud buttons available and the clear icon on Cloud Directory](../images/preferences/maintenance_settings_cloud_ready.png)
+   ![Ylläpito-valikko, kun pilvitallennus on määritetty: Pilvi-painikkeet ovat käytettävissä, ja Pilvikansio-kohdassa on tyhjennyskuvake](../images/preferences/maintenance_settings_cloud_ready.png)
 
-To stop exporting to the cloud, tap the **✕** (**Clear Settings**) icon at the end of the **Cloud Directory** row in the **Maintenance** menu (it is shown once a cloud service is set up) and confirm **Clear Cloud Settings**. This switches back to local storage and clears the authorization.
+Jos haluat lopettaa viennin pilveen, napauta **Ylläpito**-valikon **Pilvikansio** -rivin lopussa olevaa **✕**-kuvaketta (**Tyhjennä asetukset**) (se näkyy, kun pilvipalvelu on määritetty) ja vahvista **Tyhjennä pilviasetukset**. This switches back to local storage and clears the authorization.
 
 ## Open Humans
 
 You can help the community by donating your data to research projects! Details are described on the [Open Humans page](../SupportingAaps/OpenHumans.md).
 
-In **Settings → Open Humans**, you can define when data shall be uploaded
+Kohdassa **Asetukset → Open Humans** voit määrittää, milloin tiedot lähetetään
 - only if connected to Wi-Fi
 - only if charging

@@ -30,7 +30,7 @@
 
 Το Android δίνει σε κάθε έκδοση του συστήματος ένα **επίπεδο API**, δηλαδή έναν αριθμό που χρησιμοποιούν οι εφαρμογές. Για παράδειγμα, το επίπεδο API 30 είναι το Android 11. Ο παρακάτω πίνακας χρησιμοποιεί επίπεδα API από τα δεδομένα εκδόσεων του AAPS. Η έκδοση του AAPS σε κάθε γραμμή είναι η τιμή που αναφέρεται για το επίπεδο API που φαίνεται. Αυτή δεν είναι πλήρης λίστα των εκδόσεων που μπορείτε να εγκαταστήσετε.
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+Για να επιλέξετε μια έκδοση του AAPS για το τηλέφωνό σας, χρησιμοποιήστε τις [οδηγίες για την έκδοση Android στις Σημειώσεις έκδοσης](#maintenance-android-version-aaps-version).
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
     const label = list => list.length === 1 ? list[0]
-      : list.length === 2 ? `${list[0]} and ${list[1]}`
-      : `${list[0]} to ${list[list.length - 1]}`;
+      : list.length === 2 ? `${list[0]} και ${list[1]}`
+      : `${list[0]} έως ${list[list.length - 1]}`;
     showRows('aaps-eol-versions', groups.reverse().map(g => [label(g.versions), g.endDate]));
     showRows('aaps-eol-android', android.map(entry => [
       entry.minAndroid === entry.maxAndroid
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Could not load AAPS version data. Δοκιμάστε ξανά αργότερα.';
+    status.textContent = 'Δεν ήταν δυνατή η φόρτωση των δεδομένων εκδόσεων του AAPS. Δοκιμάστε ξανά αργότερα.';
   }
 });
 </script>

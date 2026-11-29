@@ -74,7 +74,7 @@ L'utilisateur doit s'assurer que les téléphones AAPS et AAPS Client sont __tou
 
 - Saisissez votre **Jeton d'accès Nightscout** dans les mêmes paramètres. Suivez les notes [ici](https://nightscout.github.io/nightscout/security/#create-a-token). Sur le téléphone **AAPS**, utilisez un **jeton admin** : avec lui, **AAPS** crée son propre jeton pour chaque téléphone suiveur.
 
-- Enable **Use websockets** on **both** phones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. Sur les deux téléphones, ils rendent aussi la synchronisation plus rapide, mais consomment un peu plus de batterie.
+- Activez **Utiliser les websockets** sur les **deux** téléphones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. Sur les deux téléphones, ils rendent aussi la synchronisation plus rapide, mais consomment un peu plus de batterie.
 
   Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -130,7 +130,7 @@ Une montre connectée peut être un outil très utile pour aider à gérer **AAP
 (RemoteControl_nightscout)=
 ## 3) Nightscout
 
-En plus du serveur Nightscout dans « le Cloud », il existe aussi une application **Nightscout** dédiée, que vous pouvez télécharger directement depuis l'App Store sur votre iPhone. If you have an Android follower phone, there is not a dedicated Nightscout app and it is better to use [**AAPSClient**](#RemoteControl_aapsclient), or, if you only want to follow, and not send treatments you can download and install the [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) app from the Playstore.
+En plus du serveur Nightscout dans « le Cloud », il existe aussi une application **Nightscout** dédiée, que vous pouvez télécharger directement depuis l'App Store sur votre iPhone. Si vous avez un téléphone suiveur Android, il n'y a pas d'application Nightscout dédiée. Il vaut mieux utiliser [**AAPSClient**](#RemoteControl_aapsclient). Si vous voulez seulement suivre, sans envoyer de traitements, vous pouvez télécharger et installer l'application [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) depuis le Play Store.
 
 Une fois l'application **Nightscout** installée sur votre iPhone, ouvrez-la et suivez les instructions de configuration. Saisissez l'adresse de votre Nightscout (voir ci-dessous, à gauche). Sa forme peut varier selon l'hébergement de votre Nightscout. (_par ex._ http://youraddresshere.herokuapp.com). Saisissez ensuite l'API secret de votre Nightscout (voir ci-dessous, à droite). Si l'application ne vous demande pas votre mot de passe API, vous devez le saisir en touchant le cadenas en haut de l'application :
 

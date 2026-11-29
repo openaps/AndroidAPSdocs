@@ -111,7 +111,7 @@ No **AAPS** v4, a insulina marcada como **ATIVO** em **Gerenciar → Configuraç
 
 Ao atualizar, o **AAPS** mantém a insulina e a DIA que as suas trocas de perfil do v3 já tinham salvo. Se encontrar registros antigos com a insulina conhecida, mas sem a DIA, ele usa uma DIA padrão para eles e mostra uma mensagem uma vez, por exemplo *Registros antigos não tinham duração da insulina, por isso foi usado 9,0 horas para Lyumjev. Verifique suas configurações de insulina — os registros já migrados não são atualizados depois.* Quando vir essa mensagem, verifique as suas configurações de insulina.
 
-When you [import settings](../Maintenance/ExportImportSettings.md) exported from **AAPS** 3.x, **AAPS** adds the insulin of that backup to your insulin list and tells you which one, for example *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* This insulin is not in use yet: select the right insulin when you activate your profile, and do this before Nightscout downloads your older treatments.
+Quando você [importa configurações](../Maintenance/ExportImportSettings.md) exportadas do **AAPS** 3.x, o **AAPS** adiciona a insulina desse backup à sua lista de insulinas e diz qual é, por exemplo *Adicionado à sua lista de insulinas a partir do backup: Free-Peak Oref 38m 6h U100.* Essa insulina ainda não está em uso: selecione a insulina correta ao ativar o seu perfil, e faça isso antes que o Nightscout baixe os seus tratamentos antigos.
 
 ```{admonition} What you need to do
 :class: important

@@ -96,11 +96,11 @@ In closed loop mode, **SMB**:
 
     <br />### הפעלת יעד זמני
     
-    יש להחליק אל ההגדרה המוכנה הרצויה (הערכים שלה נטענים לעורך), אם רוצים לשנות את **היעד**/**משך הזמן** בעורך, ואז ללחוץ על **▶ הפעלה**. A confirmation shows the exact target, duration and reason before anything starts:
+    יש להחליק אל ההגדרה המוכנה הרצויה (הערכים שלה נטענים לעורך), אם רוצים לשנות את **היעד**/**משך הזמן** בעורך, ואז ללחוץ על **▶ הפעלה**. מוצג אישור עם היעד, משך הזמן והסיבה המדויקים לפני שמשהו מתחיל:
     
     ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    אחרי האישור היעד הזמני מתחיל מיד (או בזמן **הפעלה** שנבחר) ופועל לאורך **משך** הזמן שהוגדר.
     
     ```{admonition} שינוי המספרים הוא חד-פעמי: הוא לא משנה את ההגדרה המוכנה
     :class: important

@@ -7,7 +7,7 @@ tocdepth: 1
 ## October 2026
 
 - [Browser build with AAPS Builder](#aaps-builder): build workflow version 8, now maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository. Setting up is one step shorter: [step 1](#aaps-builder-step1) of the [setup page](#aaps-builder-setup) creates your private repository as a copy of that repository, with the build workflow already in it, so there is no workflow to add any more. From now on the build steps are updated for you: your repository runs the version released by the AAPS developers at every build, without any change on your side (and still no automatic build). The build itself does not change, and your existing repository keeps working. To get these automatic updates, replace your `.github/workflows/build.yml` once as explained in [Updating AAPS](#aaps-builder-updates). Your `KEYSTORE_SET` secret stays as it is. The optional [Google Drive step](#aaps-builder-google-drive) now works on the setup page itself, on a phone or a computer: no preparation file needed @psonnera
-- [Smartwatches and AAPS](#watches-external-companion-apps): the **Samsung Tizen** section becomes **External Companion Apps** and lists the apps that read the **AAPS** broadcast (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 and later connect directly to **AAPS** without xDrip+: setup steps added, also summarized in [Configuration](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) and [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md). Bluejay watches: GTS discontinued, current model updated @psonnera
+- [Älykellot ja AAPS](#watches-external-companion-apps): **Samsung Tizen** -osion nimi on nyt **Ulkoiset kumppanisovellukset**, ja siinä luetellaan sovellukset, jotka lukevat **AAPS**:n broadcast-lähetystä (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 and later connect directly to **AAPS** without xDrip+: setup steps added, also summarized in [Configuration](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) and [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md). Bluejay watches: GTS discontinued, current model updated @psonnera
 - [Browser build with AAPS Builder](#aaps-builder): build workflow version 6. The build steps now use exact, reviewed versions of GitHub's tools and build machine, and the build explains clearly when the wrong text was pasted into the `KEYSTORE_SET` secret. The [setup page](#aaps-builder-setup) is now part of the documentation and translated, checks your GitHub username, and has clearer help for the secret, "Page not found" (404) and the GitHub app. If your `.github/workflows/build.yml` says version 5 or earlier, replace it as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
 - [AAPS web installer](#web-installer): now a documentation page, translated like the others. The old address still works @psonnera
 - [Browser build with AAPS Builder](#aaps-builder): build workflow version 3 adds the `aapsclient3Release` variant (**AAPSClient3**, AAPS 4.0 and later). To build it, replace your `.github/workflows/build.yml` as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
@@ -38,10 +38,10 @@ tocdepth: 1
 
 ## January 2025
 
-- [3.4](#version3400) release and documentation update roll-up (Wizard, Computer build versions, Config Builder)
+- Julkaisu [3.4](#version3400) ja koottu dokumentaatiopäivitys (ohjattu käyttöönotto, Computer build -versiot, Kokoonpano)
 - CGM list update. Dexcom G5, Tomato, Glimp removed.
-- [Site rotation UI](#Aapsscreens-site-rotation)
-- [Running mode](#AapsScreens-running-mode)
+- [Pistokohtien kierron käyttöliittymä](#Aapsscreens-site-rotation)
+- [Käyttötila](#AapsScreens-running-mode)
 - [Autotune](../AdvancedOptions/Autotune.md)
 
 ## December 2025
@@ -81,7 +81,7 @@ tocdepth: 1
 ## October 2024
 
 - Update of several pages:
-  - [How long will it take](#preparing-how-long-will-it-take), [Component Overview](../Getting-Started/ComponentOverview.md), [Completing the objectives](../SettingUpAaps/CompletingTheObjectives.md), [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md), [Config Builder](../SettingUpAaps/ConfigBuilder.md) & [Preferences](../SettingUpAaps/Preferences.md), [AAPS screens](../DailyLifeWithAaps/AapsScreens.md) @emilise
+  - [Kuinka kauan se kestää](#preparing-how-long-will-it-take), [Järjestelmän osat](../Getting-Started/ComponentOverview.md), [Tehtävien suorittaminen](../SettingUpAaps/CompletingTheObjectives.md), [AAPS-profiilisi](../SettingUpAaps/YourAapsProfile.md), [Kokoonpano (Config Builder)](../SettingUpAaps/ConfigBuilder.md) & [Asetukset](../SettingUpAaps/Preferences.md), [AAPS:n näkymät](../DailyLifeWithAaps/AapsScreens.md) @emilise
   - [COB Calculation](../DailyLifeWithAaps/CobCalculation.md), [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
 - [Building instructions for Android Studio Ladybug](../SettingUpAaps/BuildingAaps.md) @tanja
 - Technical work (deployment process for the documentation, files organization...) @psonnera & @emilise
@@ -97,175 +97,175 @@ AAPS 3.1 documentation is available [here](https://androidaps.readthedocs.io/en/
 ***
 
 ```{dropdown} Older updates (2019 to 2022)
-**February 2022**
+**Helmikuu 2022**
 
-- [BG quality warning sign](#aaps-screens-bg-warning-sign) @tanja
-- [Medtronic pump update](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
-- [Necessary checks after update to AAPS 3.0](Update3_0.md) @tanja
+- [Verensokerin laadun varoitusmerkki](#aaps-screens-bg-warning-sign) @tanja
+- [Medtronic-pumpun päivitys](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
+- [Tarvittavat tarkistukset AAPS 3.0 -päivityksen jälkeen](Update3_0.md) @tanja
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) @Freloner @robertrub @vanelsberg
-- Update docs for AAPS 3.0 (partly) @xJoe
-- [Wear OS for AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
+- Dokumentaation päivitys AAPS 3.0:aa varten (osittain) @xJoe
+- [Wear OS ja AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
 
-**January 2022**
+**Tammikuu 2022**
 
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md) - update @tanja
+- [Android Studion vianmääritys](../GettingHelp/TroubleshootingAndroidStudio.md) – päivitys @tanja
 
-**December 2021**
+**Joulukuu 2021**
 
-- [Building the APK](../SettingUpAaps/BuildingAaps.md) - update Android Studio Arctic Fox | 2020.3.1 @tanja
-- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) information added @MilosKozak
+- [APK:n rakentaminen](../SettingUpAaps/BuildingAaps.md) – päivitys Android Studio Arctic Fox | 2020.3.1 @tanja
+- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) -tiedot lisätty @MilosKozak
 
-**November 2021**
+**Marraskuu 2021**
 
-- Best practices for calibrating a Libre 2 sensor
-- [ISF](../UsefulLinks/FAQ.md) reformulation of impact
-- Update [troubleshooting Android studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- Removed patched [Dexcom](../CompatibleCgms/DexcomG6.md) app as it is obsolete
+- Parhaat käytännöt Libre 2 -sensorin kalibrointiin
+- [ISF](../UsefulLinks/FAQ.md): vaikutuksen kuvaus muotoiltu uudelleen
+- [Android Studion vianmäärityksen](../GettingHelp/TroubleshootingAndroidStudio.md) päivitys
+- Muokattu (patched) [Dexcom](../CompatibleCgms/DexcomG6.md)-sovellus poistettu, koska se on vanhentunut
 
-**October 2021**
+**Lokakuu 2021**
 
-- [Release notes](ReleaseNotes.md) AAPS 3.0 beta
+- [Julkaisutiedot](ReleaseNotes.md) AAPS 3.0 beta
 
-**September 2021**
+**Syyskuu 2021**
 
-- Recommended computer specification to [build AAPS app](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
+- Suositeltu tietokoneen kokoonpano [AAPS-sovelluksen rakentamiseen](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
 
-**June 2021**
+**Kesäkuu 2021**
 
-- [Watchface sideload](../WearOS/WearOsSmartwatch.md)
+- [Kellotaulun sivulataus (sideload)](../WearOS/WearOsSmartwatch.md)
 
-**April 2021**
+**Huhtikuu 2021**
 
-- List of [communication devices](#CompatiblePumps-additional-communication-device) for Omnipod and Medtronic pumps
-- AAPS predictions in [Nightscout](#Nightscout-manual-nightscout-setup)
+- Luettelo Omnipod- ja Medtronic-pumppujen [viestintälaitteista](#CompatiblePumps-additional-communication-device)
+- AAPS:n ennusteet [Nightscoutissa](#Nightscout-manual-nightscout-setup)
 
-**March 2021**
+**Maaliskuu 2021**
 
-- Dev communication moved from gitter to [discord](https://discord.gg/4fQUWHZ4Mw)
+- Kehittäjien viestintä siirretty Gitteristä [Discordiin](https://discord.gg/4fQUWHZ4Mw)
 
-**February 2021**
+**Helmikuu 2021**
 
-- New navigation bar and [language switch](../NavigateDoc/ChangeLanguageVersion.md)
+- Uusi navigointipalkki ja [kielen vaihto](../NavigateDoc/ChangeLanguageVersion.md)
 
-**January 2021**
+**Tammikuu 2021**
 
-- [Action tab](#screens-action-tab) - more details on page 'AAPS screens'
-- Dexcom G6 with [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
-- Libre smart reader [battery level](#screens-sensor-level-battery)
-- [Objectives](#objectives-objective3) - new questions
-- Other [new AAPS 2.8.0 functions](#Releasenotes-version-2-8-0)
+- [Toiminnot-välilehti](#screens-action-tab) – lisätietoja sivulla ”AAPS:n näkymät”
+- Dexcom G6 ja [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
+- Libre-älylukijan [akun varaustaso](#screens-sensor-level-battery)
+- [Tehtävät](#objectives-objective3) – uusia kysymyksiä
+- Muut [AAPS 2.8.0:n uudet toiminnot](#Releasenotes-version-2-8-0)
 
-**December 2020**
+**Joulukuu 2020**
 
-- [Libre 2](../CompatibleCgms/Libre2.md) - patched app does not work with US sensors
-- [OpenAPS hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits)
-- Sony Smartwatch 3 Manual Installation of Google Play Service
+- [Libre 2](../CompatibleCgms/Libre2.md) – muokattu (patched) sovellus ei toimi yhdysvaltalaisten sensorien kanssa
+- [OpenAPS:n ehdottomat rajat](#Open-APS-features-overview-of-hard-coded-limits)
+- Sony Smartwatch 3: Google Play -palveluiden asentaminen käsin
 
-**October 2020**
+**Lokakuu 2020**
 
-- Accu-Chek Combo - update [time adjustment daylight savings time](#time-adjustment-daylight-savings-time-dst)
-- Accu-Chek Insight - Option to [upload absolute values](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- Logs - more details about [folder location](../GettingHelp/AccessingLogFiles.md)
-- Omnipod Eros - status update
-- [SMS commands - time sync](../RemoteFeatures/SMSCommands.md)
+- Accu-Chek Combo – päivitys: [ajan säätö kesäaikaan siirryttäessä](#time-adjustment-daylight-savings-time-dst)
+- Accu-Chek Insight – mahdollisuus [lähettää absoluuttiset arvot](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- Lokit – lisätietoja [kansion sijainnista](../GettingHelp/AccessingLogFiles.md)
+- Omnipod Eros – tilannepäivitys
+- [SMS-komennot – ajan synkronointi](../RemoteFeatures/SMSCommands.md)
 
-**September 2020**
+**Syyskuu 2020**
 
-- Major update for new AAPS version 2.7
-- For details see the [release notes](#Releasenotes-version-2-7-0)
+- Suuri päivitys uutta AAPS-versiota 2.7 varten
+- Lisätietoja on [julkaisutiedoissa](#Releasenotes-version-2-7-0)
 
-**June 2020**
+**Kesäkuu 2020**
 
-- Libre 2 - more details patched Libre Link app & use of Bluetooth transmitters
-- [Time zone traveling](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) with Libre 2
+- Libre 2 – lisätietoja muokatusta (patched) Libre Link -sovelluksesta ja Bluetooth-lähettimien käytöstä
+- [Aikavyöhykkeiden ylittäminen](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) Libre 2:n kanssa
 
-**May 2020**
+**Toukokuu 2020**
 
-- [Extended bolus only for Dana + Insight pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Insight deactivate vibration](#Accu-Chek-Insight-Pump-vibration) (firmware 3.x only)
-- [Minimal request rate](#Preferences-minimal-request-change) to reduce number of notifications in open loop mode
-- Patched Libre Link app - check if correctly patched
-- [Prediction lines](#aaps-screens-prediction-lines) - more details
+- [Jatkettu bolus vain Dana- ja Insight-pumpuille](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Insightin värinän poistaminen käytöstä](#Accu-Chek-Insight-Pump-vibration) (vain laiteohjelmisto 3.x)
+- [Pienin pyynnön muutos](#Preferences-minimal-request-change) ilmoitusten määrän vähentämiseksi open loop -tilassa
+- Muokattu (patched) Libre Link -sovellus – tarkista, onko muokkaus tehty oikein
+- [Ennusteviivat](#aaps-screens-prediction-lines) – lisätietoja
 
-**April 2020**
+**Huhtikuu 2020**
 
-- Backdate insulin (i.e. given by syringe)
-- Android 6 support will be discontinued in next master version
+- Insuliinin kirjaaminen jälkikäteen (esim. ruiskulla annettu)
+- Android 6:n tuki lopetetaan seuraavassa master-versiossa
 
-**March 2020**
+**Maaliskuu 2020**
 
-- [Build apk with Android Studio 3.6.1](../SettingUpAaps/BuildingAaps.md)
-- [DanaRS with firmware v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **cannot currently be used with AAPS!**
-- [Extended bolus and switch to open loop](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Update apk with Android Studio 3.6.1](../Maintenance/UpdateToNewVersion.md)
+- [APK:n rakentaminen Android Studio 3.6.1:llä](../SettingUpAaps/BuildingAaps.md)
+- [DanaRS ja laiteohjelmisto v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **ei tällä hetkellä toimi AAPS:n kanssa!**
+- [Jatkettu bolus ja vaihto open loop -tilaan](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [APK:n päivittäminen Android Studio 3.6.1:llä](../Maintenance/UpdateToNewVersion.md)
 
-**February 2020**
+**Helmikuu 2020**
 
-- Automation caveats
-- [Autosens](#Open-APS-features-autosens) - short explanation
-- Careportal alternatives
-- [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) feature - closed loop will be disabled
-- New [Local Profile plugin](../SettingUpAaps/ConfigBuilder.md)
-- Sample Setup - update Dexcom G6
-- [Version 2.6.0](#Releasenotes-version-2-6-0) - major new features
-- [Wear complications](../WearOS/WearOsSmartwatch.md)
+- Automaation varoitukset
+- [Autosens](#Open-APS-features-autosens) – lyhyt selitys
+- Careportalin vaihtoehdot
+- [Jatkettu bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) -toiminto – closed loop poistetaan käytöstä
+- Uusi [paikallinen profiili -lisäosa](../SettingUpAaps/ConfigBuilder.md)
+- Esimerkkikokoonpano – Dexcom G6 -päivitys
+- [Versio 2.6.0](#Releasenotes-version-2-6-0) – suuria uusia ominaisuuksia
+- [Wear-komplikaatiot](../WearOS/WearOsSmartwatch.md)
 
-**January 2020**
+**Tammikuu 2020**
 
-- [Manual carb correction](#screens-bolus-carbs) for faulty carb entries
-- [Image size](../SupportingAaps/HowToEditTheDocs.md) when editing docs
+- [Hiilihydraattien korjaus käsin](#screens-bolus-carbs) virheellisille hiilihydraattimerkinnöille
+- [Kuvien koko](../SupportingAaps/HowToEditTheDocs.md) dokumentaatiota muokattaessa
 
-**December 2019**
+**Joulukuu 2019**
 
-- [Android Auto](../RemoteFeatures/AndroidAuto.md) - setup with screenshots
-- [Accu-Chek Insight & Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - workaround for usage
-- [Glimp](#Config-Builder-bg-source) - version 4.15.57 and newer supported
-- [Watchfaces](../WearOS/WearOsSmartwatch.md) - major update, way more details
-- [Watchface complications](#Watchfaces-complications) - use your favorite watchface with AAPS data
+- [Android Auto](../RemoteFeatures/AndroidAuto.md) – määritys kuvakaappauksin
+- [Accu-Chek Insight ja Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) – kiertotie käyttöön
+- [Glimp](#Config-Builder-bg-source) – versiota 4.15.57 ja uudempia tuetaan
+- [Kellotaulut](../WearOS/WearOsSmartwatch.md) – suuri päivitys, paljon lisätietoja
+- [Kellotaulun komplikaatiot](#Watchfaces-complications) – käytä suosikkikellotauluasi AAPS:n tietojen kanssa
 
-**November 2019**
+**Marraskuu 2019**
 
-- [Automation - deactivate when disabling loop](../DailyLifeWithAaps/Automations.md)
-- [Dexcom G6 replace transmitter update](#xdrip-replace-transmitter)
-- [Extended bolus - why they do not work in a loop context](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [FAQ - sports](#FAQ-sports)
-- [Homescreen - lines on graph](#aaps-screens-main-graph)
-- [Insight - Disable absolute values in NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [Medtronic pump - possible double entries](../CompatiblePumps/MedtronicPump.md)
-- [New Freestyle Libre 2 tutorial](../CompatibleCgms/Libre2.md)
-- [Profile switch with percentage - example](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
-- [SMS commands update](../RemoteFeatures/SMSCommands.md)
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- [Troubleshooting - link collection](../GettingHelp/GeneralTroubleshooting.md)
-- Update - quick walk-through for experienced users
-- Docs - update [edit](#edit-the-docs-code-syntax) and [translation](#translations-translation-of-the-documentation).
+- [Automaatio – poistetaan käytöstä, kun loop poistetaan käytöstä](../DailyLifeWithAaps/Automations.md)
+- [Dexcom G6:n lähettimen vaihdon päivitys](#xdrip-replace-transmitter)
+- [Jatkettu bolus – miksi se ei toimi loopin kanssa](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [UKK – liikunta](#FAQ-sports)
+- [Aloitusnäyttö – kuvaajan viivat](#aaps-screens-main-graph)
+- [Insight – absoluuttisten arvojen poistaminen käytöstä NS Clientissa](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [Medtronic-pumppu – mahdolliset kaksoismerkinnät](../CompatiblePumps/MedtronicPump.md)
+- [Uusi Freestyle Libre 2 -opas](../CompatibleCgms/Libre2.md)
+- [Profiilin vaihto prosenttiosuudella – esimerkki](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
+- [SMS-komentojen päivitys](../RemoteFeatures/SMSCommands.md)
+- [Android Studion vianmääritys](../GettingHelp/TroubleshootingAndroidStudio.md)
+- [Vianmääritys – linkkikokoelma](../GettingHelp/GeneralTroubleshooting.md)
+- Päivitys – nopea läpikäynti kokeneille käyttäjille
+- Dokumentaatio – päivitetty [muokkaus](#edit-the-docs-code-syntax) ja [kääntäminen](#translations-translation-of-the-documentation).
 
-**October 2019**
+**Lokakuu 2019**
 
-- [AAPS version 2.5](#Releasenotes-version-2-5-0) updates (especially on [update page](../Maintenance/UpdateToNewVersion.md))
-- [Accu-Chek Insight - log options](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [COB calculation on separate page](../DailyLifeWithAaps/CobCalculation.md)
-- [COB - wrong COB value detection](#CobCalculation-detection-of-wrong-cob-values)
-- [Dexcom G6 specific troubleshooting](#DexcomG6-troubleshooting-g6)
-- [Objectives update version 2.5](../SettingUpAaps/CompletingTheObjectives.md)
-- [Preferences update](../SettingUpAaps/Preferences.md)
-- [SGLT-2 inhibitors - do not use when looping](#PreparingForAaps-no-sglt-2-inhibitors)
-- [SMS Commands Troubleshooting](#SMSCommands-troubleshooting)
-- [xDrip - update G6 transmitter replacement](#xdrip-replace-transmitter)
+- [AAPS-version 2.5](#Releasenotes-version-2-5-0) päivitykset (erityisesti [päivityssivulla](../Maintenance/UpdateToNewVersion.md))
+- [Accu-Chek Insight – lokiasetukset](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [COB-laskenta omalla sivullaan](../DailyLifeWithAaps/CobCalculation.md)
+- [COB – väärän COB-arvon tunnistus](#CobCalculation-detection-of-wrong-cob-values)
+- [Dexcom G6:n vianmääritys](#DexcomG6-troubleshooting-g6)
+- [Tehtävien päivitys, versio 2.5](../SettingUpAaps/CompletingTheObjectives.md)
+- [Asetusten päivitys](../SettingUpAaps/Preferences.md)
+- [SGLT-2:n estäjät – älä käytä loopin kanssa](#PreparingForAaps-no-sglt-2-inhibitors)
+- [SMS-komentojen vianmääritys](#SMSCommands-troubleshooting)
+- [xDrip – G6-lähettimen vaihdon päivitys](#xdrip-replace-transmitter)
 
-**September 2019**
+**Syyskuu 2019**
 
-- [Automate](../DailyLifeWithAaps/Automations.md)
-- [Bolus calculator](#AapsScreens-wrong-cob-detection) - slow carb absorption
-- [Nightscout security](#Nightscout-security-considerations)
-- [Profile timeshift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (more details)
-- [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md)
-- [What is a closed loop system?](#Introduction-what-does-hybrid-closed-loop-mean)
+- [Automaatiot](../DailyLifeWithAaps/Automations.md)
+- [Boluslaskuri](#AapsScreens-wrong-cob-detection) – hiilihydraattien hidas imeytyminen
+- [Nightscoutin tietoturva](#Nightscout-security-considerations)
+- [Profiilin ajansiirto](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (lisätietoja)
+- [Etäseuranta](../RemoteFeatures/RemoteMonitoring.md)
+- [Mikä on closed loop -järjestelmä?](#Introduction-what-does-hybrid-closed-loop-mean)
 
-**August 2019**
+**Elokuu 2019**
 
-- Dexcom G6 patched app region
-- [Dexcom G6 new transmitter](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
+- Dexcom G6:n muokatun (patched) sovelluksen alue
+- [Dexcom G6:n uusi lähetin](#xdrip-connect-g6-transmitter-for-the-first-time) (”firefly” / 8G...)
 - What do I need? - new structure & additional information
 - New structure
 ```

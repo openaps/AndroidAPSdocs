@@ -38,7 +38,7 @@ Android APS (**AAPS**) 是一个开放源码的安卓应用程序，适用于糖
 
 第9节）**“[帮助& 故障排查](GettingHelp/WhereCanIGetHelp.md)”**该章节介绍了如何获取**AAPS**帮助以及常见问题的排除。当遇到问题时，请优先查阅本文档：[故障排除](GettingHelp/GeneralTroubleshooting.md)中心按主题整理了大部分常见问题的解决方案，[FAQ](UsefulLinks/FAQ.md)页面收录了高频疑问解答。该指南能帮助您快速联系社区成员，解答疑问并规避常见问题。尽管很多人已经顺利用上了**AAPS**，但遇到疑难时仍需寻求帮助。得益于庞大的用户群，问题提出以后通常几个小时内就能收到回复。不要因为觉着自己的问题太低级就不好意思开口求助，没有不能问的问题。无论使用者经验水平如何，我们都鼓励积极提问以确保安全使用。本节还包含了 **AAPS** 和 **AAPSClient**（其配套数据查看应用）常见故障的排查方案，并说明当**AAPS**系统出现技术故障时，如何向开发者发送**AAPS**数据（日志文件）进行分析。
 
-第**10**节）**“[AAPS 高级功能选项](./AdvancedOptions/FullClosedLoop.md)”**该章节介绍了**AAPS**从混合闭环（_进餐等场景需手动推注_）过渡到全自动闭环（无需手动推注）的方法、[参数配置文件调整](./GettingHelp/ProfileTuning.md)和如何使用Autotune、发模式和工程模式。对绝大多数用户来说，**AAPS**的主版本（"Master"版）即可满足需求，但总会有些大牛，即便已经用的很好了，还想着继续折腾更深入的功能，这一节的内容主要是给他们看的。
+第**10**节）**“[AAPS 高级功能选项](./AdvancedOptions/FullClosedLoop.md)”**该章节介绍了**AAPS**从混合闭环（_进餐等场景需手动输注大剂量_）过渡到全自动闭环（无需手动输注大剂量）的方法、[参数配置文件调整](./GettingHelp/ProfileTuning.md)和如何使用Autotune、发模式和工程模式。对绝大多数用户来说，**AAPS**的主版本（"Master"版）即可满足需求，但总会有些大牛，即便已经用的很好了，还想着继续折腾更深入的功能，这一节的内容主要是给他们看的。
 
 第**11节）“[如何支持AAPS](SupportingAaps/HowCanIHelp.md)”**该章节介绍了如何为本项目提供支持。您可通过捐款、捐赠设备或贡献专业知识助力项目发展。也可自行提出或修改文档内容、协助[文档翻译](SupportingAaps/Translations.md)，并通过Open Humans项目共享个人数据。
 
@@ -72,9 +72,8 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 :caption: 文档使用手册
 :titlesonly:
 
-更改语言和版本 <./NavigateDoc/ChangeLanguageVersion.md>
-检索文档内容
- <./NavigateDoc/SearchDoc.md>
+切换语言与版本 <./NavigateDoc/ChangeLanguageVersion.md>
+文档搜索 <./NavigateDoc/SearchDoc.md>
 文档更新 <./Maintenance/DocumentationUpdate.md>
 ```
 ```{toctree}
@@ -82,9 +81,9 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 
 AAPS简介 <./Getting-Started/Introduction.md>
 前期准备工作 <./Getting-Started/PreparingForAaps.md>
-组件概览 <./Getting-Started/ComponentOverview.md>
+组件概述 <./Getting-Started/ComponentOverview.md>
 - 兼容的胰岛素泵 <./Getting-Started/CompatiblePumps.md>
-- 兼容的CGMs <./Getting-Started/CompatiblesCgms.md>
+- 兼容的 CGM 设备 <./Getting-Started/CompatiblesCgms.md>
 - 兼容的手机  <./Getting-Started/Phones.md>
 - 兼容的智能手表  <./Getting-Started/Watches.md>
 ```
@@ -110,8 +109,8 @@ AAPS简介 <./Getting-Started/Introduction.md>
 :caption: 4) 配置AAPS
 
 设置向导 <./SettingUpAaps/SetupWizard.md>
-AAPS个人资料 <./SettingUpAaps/YourAapsProfile.md>
-更改 AAPS 配置 <./SettingUpAaps/ChangeAapsConfiguration.md>
+您的 AAPS 配置文件 <./SettingUpAaps/YourAapsProfile.md>
+修改 AAPS 配置 <./SettingUpAaps/ChangeAapsConfiguration.md>
 - 配置（配置构建器） <./SettingUpAaps/ConfigBuilder.md>
 - 设置 <./SettingUpAaps/Preferences.md>
 完成目标 <./SettingUpAaps/CompletingTheObjectives.md>
@@ -122,23 +121,23 @@ AAPS个人资料 <./SettingUpAaps/YourAapsProfile.md>
 
 AAPS 界面 <./DailyLifeWithAaps/AapsScreens.md>
 AAPS 主要功能 <./DailyLifeWithAaps/KeyAapsFeatures.md>
-活性碳水计算 <./DailyLifeWithAaps/CobCalculation.md>
+活性碳水（COB）计算 <./DailyLifeWithAaps/CobCalculation.md>
 灵敏度检测 <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-动态ISF <./DailyLifeWithAaps/DynamicISF.md>
-配置文件切换 & 配置文件百分比 <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
+动态 ISF <./DailyLifeWithAaps/DynamicISF.md>
+配置文件切换与配置文件百分比 <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
 临时目标 <./DailyLifeWithAaps/TempTargets.md>
 扩展碳水 <./DailyLifeWithAaps/ExtendedCarbs.md>
-快速助手 <./DailyLifeWithAaps/QuickWizards.md>
-场景 <./DailyLifeWithAaps/Scenes.md>
-自动操作 <./DailyLifeWithAaps/Automations.md>
-快速启动工具栏 <./DailyLifeWithAaps/QuickLaunch.md>
-屏幕部件 <./DailyLifeWithAaps/Widgets.md>
+快速向导 <./DailyLifeWithAaps/QuickWizards.md>
+情景 <./DailyLifeWithAaps/Scenes.md>
+自动化 <./DailyLifeWithAaps/Automations.md>
+快速启动器工具栏 <./DailyLifeWithAaps/QuickLaunch.md>
+主屏幕小部件 <./DailyLifeWithAaps/Widgets.md>
 食物数据库 <./DailyLifeWithAaps/Food.md>
 全局搜索 <./DailyLifeWithAaps/GlobalSearch.md>
-信息回顾 <./Maintenance/Reviewing.md>
+查看您的数据 <./Maintenance/Reviewing.md>
 AAPS在儿童中的应用 <./DailyLifeWithAaps/AapsForChildren.md>
-胰岛素泵与管路 <./DailyLifeWithAaps/PumpsAndCannulas.md>
-时区变更 & 夏令时 <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
+泵和输注导管 <./DailyLifeWithAaps/PumpsAndCannulas.md>
+时区更改和夏令时 <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
 
 ```
 
@@ -146,11 +145,11 @@ AAPS在儿童中的应用 <./DailyLifeWithAaps/AapsForChildren.md>
 :caption: 6) AAPS 远程功能
 
 远程监控 <./RemoteFeatures/RemoteMonitoring.md>
-关注模式 <./RemoteFeatures/FollowingOnly.md>
-车在模式 <./RemoteFeatures/AndroidAuto.md>
+仅跟踪 <./RemoteFeatures/FollowingOnly.md>
+Android Auto <./RemoteFeatures/AndroidAuto.md>
 远程控制 <./RemoteFeatures/RemoteControl.md>
-AAPSClient应用 <./RemoteFeatures/AapsClient.md>
-主↔客户端控制 <./RemoteFeatures/ClientMasterControl.md>
+AAPSClient 应用 <./RemoteFeatures/AapsClient.md>
+主机 ↔ 客户端控制 <./RemoteFeatures/ClientMasterControl.md>
 短信指令 <./RemoteFeatures/SMSCommands.md>
 
 ```
@@ -168,26 +167,26 @@ AAPS Wear OS 版本 <./WearOS/BuildingAapsWearOS.md>
 ```{toctree}
 :caption: 8) AAPS 维护
 
-配置 导入 / 导出<./Maintenance/ExportImportSettings.md>
-AAPS 版本更新日志<./Maintenance/ReleaseNotes.md>
-AAPS v4 更新内容 <./Maintenance/V4Changes.md>
+导出/导入设置<./Maintenance/ExportImportSettings.md>
+AAPS 发布说明<./Maintenance/ReleaseNotes.md>
+AAPS v4 中的变化 <./Maintenance/V4Changes.md>
 AAPS 版本升级 <./Maintenance/UpdateToNewVersion.md>
 - 浏览器更新 (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
 - Android Studio更新 <./Maintenance/UpdateComputerBuild.md>
-End of life <./Maintenance/EndOfLife.md>
+版本终止日期 <./Maintenance/EndOfLife.md>
 
 ```
 
 ```{toctree}
-:caption: 9) 帮助& 故障排查
+:caption: 9) 帮助与故障排除
 
-AAPS 求助渠道<./GettingHelp/WhereCanIGetHelp.md>
-故障排查（从这里开始）<./GettingHelp/GeneralTroubleshooting.md>
-- 蓝牙故障排查 <./GettingHelp/BluetoothTroubleshooting.md>
-- NSClient故障排查<./GettingHelp/TroubleshootingNsClient.md>
-- Android Studio故障排查 <./GettingHelp/TroubleshootingAndroidStudio.md>
-- 浏览器构建故障排查 <./GettingHelp/BrowserBuildTroubleshooting.md>
-- 重新安装AAPS（新密钥） <./GettingHelp/ReinstallAaps.md>
+我可以在哪里获得 AAPS 帮助<./GettingHelp/WhereCanIGetHelp.md>
+故障排除（从这里开始）<./GettingHelp/GeneralTroubleshooting.md>
+- 蓝牙故障排除 <./GettingHelp/BluetoothTroubleshooting.md>
+- NSClient 故障排除<./GettingHelp/TroubleshootingNsClient.md>
+- Android Studio 故障排除 <./GettingHelp/TroubleshootingAndroidStudio.md>
+- 浏览器构建：故障排除 <./GettingHelp/BrowserBuildTroubleshooting.md>
+- 重新安装 AAPS（新密钥库） <./GettingHelp/ReinstallAaps.md>
 - 访问日志文件 <./GettingHelp/AccessingLogFiles.md>
 FAQ <./UsefulLinks/FAQ.md>
 ```
@@ -196,11 +195,11 @@ FAQ <./UsefulLinks/FAQ.md>
 :caption: 10) AAPS 高级选项
 
 全闭环 <./AdvancedOptions/FullClosedLoop.md>
-配置文件调校指南 <./GettingHelp/ProfileTuning.md>
+配置文件调整指南 <./GettingHelp/ProfileTuning.md>
 Autotune <./AdvancedOptions/Autotune.md>
 胰岛素浓度 <./AdvancedOptions/InsulinConcentration.md>
-Dev分支 <./AdvancedOptions/DevBranch.md>
-网页构建： cherry-pick版本 <./AdvancedOptions/BrowserBuildCherryPick.md>
+开发分支 <./AdvancedOptions/DevBranch.md>
+浏览器构建：挑选（cherry-pick）提交 <./AdvancedOptions/BrowserBuildCherryPick.md>
 
 ```
 ```{toctree}
@@ -209,8 +208,8 @@ Dev分支 <./AdvancedOptions/DevBranch.md>
 如何帮助<./SupportingAaps/HowCanIHelp.md>
 文档编辑 <./SupportingAaps/HowToEditTheDocs.md>
 应用与文档翻译 <./SupportingAaps/Translations.md>
-翻译状态 <./SupportingAaps/StateOfTranslations.md>
-Open Humans 数据上传 <./SupportingAaps/OpenHumans.md>
+翻译进度 <./SupportingAaps/StateOfTranslations.md>
+Open Humans 数据上传器 <./SupportingAaps/OpenHumans.md>
 
 ```
 ```{toctree}

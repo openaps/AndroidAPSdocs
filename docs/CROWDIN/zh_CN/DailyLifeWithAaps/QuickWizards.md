@@ -1,7 +1,7 @@
 (quickwizards)=
-# QuickWizards (one-tap boluses)
+# 快速向导（一键大剂量）
 
-A **QuickWizard** is a saved one-tap button for a recurring meal or situation. It carries a fixed amount of **carbs** (and how to dose for them), so you can deliver a bolus — or just log carbs — with a single tap and a confirmation, instead of opening the full bolus calculator every time.
+**快速向导**是一个已保存的一键按钮，用于经常重复的一餐或情况。它带有固定的**碳水化合物**量（以及为其计算剂量的方式），所以您只需点击一次并确认，就可以输注大剂量（或只记录碳水化合物），不必每次都打开完整的大剂量计算器。
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,96 +10,96 @@ A **QuickWizard** is a saved one-tap button for a recurring meal or situation. I
 
 ---
 
-## Opening QuickWizards
+## 打开快速向导
 
-Open the **Manage** screen (bottom navigation) and choose **QuickWizard** (*“Manage quick wizard presets”*).
-
----
-
-## Managing QuickWizards
-
-Your QuickWizards are shown as a **swipeable card carousel** (each card shows the button text, carbs and valid time range). The editor below configures the **selected** one; the bottom action bar has **➕ add**, **⧉ clone**, **🗑️ delete** and a **▶** button to run the selected QuickWizard.
-
-![The QuickWizard editor — mode, carbs, carb time and valid time range](../images/v4/QuickWizard/quickwizard_editor.png)
-
-The editor's main fields are:
-
-- **Button text** — the label shown on the button.
-- **Carbs** and **Carb Time** — the carb amount and its time offset.
-- **Valid Time Range** — see [Validity](#quickwizard_validity).
-- **Calculator Options** and **Device Selection** — see below.
+打开**管理**界面（底部导航栏），然后选择**快速向导**（*“管理快速向导预设”*）。
 
 ---
 
-## The three modes
+## 管理快速向导
 
-The selector at the top of the editor — **Wizard / Insulin / Carbs** — decides **what the button does** when tapped:
+您的快速向导显示为**可滑动的卡片轮播**（每张卡片显示按钮文本、碳水化合物和有效时间范围）。下方的编辑器用于设置**选中的**那一个；底部操作栏有 **➕ 添加**、**⧉ 克隆**、**🗑️ 删除**，以及一个用于运行选中快速向导的 **▶** 按钮。
 
-- **Wizard** — runs the full **bolus calculator** for the configured carbs, using your current **BG, IOB, COB and trend** (per the *Calculator Options* below). It delivers the *calculated* bolus and records the carbs. This is the classic quick wizard.
-- **Insulin** — delivers a **fixed, preset insulin amount** that you set — no calculation.
-- **Carbs** — records the configured **carbs only**, with **no bolus**.
+![快速向导编辑器：模式、碳水化合物、碳水化合物时间和有效时间范围](../images/v4/QuickWizard/quickwizard_editor.png)
 
----
+编辑器的主要字段有：
 
-## Calculator Options (Wizard mode)
-
-For a **Wizard**-mode button you choose which inputs the calculation uses:
-
-- **Use BG**, **Use COB**, **Use IOB** (with *Positive IOB only*), **Use Trend** (*All / Positive only / Negative only*), **Use Temp Target**, **Use Alarm**.
-- **Bolus percentage** — scale the calculated bolus.
-- **Add eCarbs** — also schedule extended carbs.
-
-![Calculator Options, Bolus percentage and Device Selection](../images/v4/QuickWizard/quickwizard_options.png)
+- **按钮文本**：按钮上显示的标签。
+- **碳水化合物**和**碳水化合物时间**：碳水化合物的量和它的时间偏移。
+- **有效时间范围**：请参阅[有效性](#quickwizard_validity)。
+- **计算器选项**和**选择设备**：见下文。
 
 ---
 
-## Validity — when the button appears
+## 三种模式
 
-(quickwizard_validity)= The **Valid Time Range** (*From / To*) controls **when** a QuickWizard is shown and usable. A button set to, say, **06:00–10:00** only appears in the morning — so a *Breakfast* QuickWizard does not clutter your screen (or get tapped by mistake) at dinner. Outside its window the button is hidden from the **Treatments** sheet and from the [QuickLaunch toolbar](QuickLaunch.md). A toolbar button is not deleted: it comes back when the window opens again.
+编辑器顶部的选择器（**向导 / 胰岛素 / 碳水化合物**）决定点击按钮时**按钮做什么**：
 
-When the valid time range is shorter than 4 hours, the button is also hidden for 30 minutes after you use it, so that the same meal is not entered twice by mistake.
+- **向导**：为设定的碳水化合物运行完整的**大剂量计算器**，使用您当前的**血糖、IOB、COB 和趋势**（按照下面的*计算器选项*）。它输注*计算出的*大剂量，并记录碳水化合物。这是传统的快速向导。
+- **胰岛素**：输注您设定的**固定的预设胰岛素量**，不做计算。
+- **碳水化合物**：**只记录**设定的碳水化合物，**不输注大剂量**。
 
 ---
 
-## Invocation points — where you use it
+## 计算器选项（向导模式）
 
-The **Device Selection** toggles decide where each QuickWizard appears:
+对于**向导**模式的按钮，您可以选择计算使用哪些输入：
 
-- **Show on Phone** — it appears in the **[Treatments](../Maintenance/V4Changes.md) sheet** (with the calculated dose shown right on the button). A QuickWizard shown on the phone can also be **pinned as a quick-action button on the overview**: open *Configure QuickLaunch* (the ⚙ on the [QuickLaunch](QuickLaunch.md) toolbar) and add it from the **Quick Wizard** category.
-- **Show on Watch** — it appears on the **Wear OS QuickWizard tile** (swipe to it in the watch's tile carousel, then tap a button to run it — just like the [Scene tile](#scenes-from-watch)).
+- **使用 血糖**、**使用 COB**、**使用 IOB**（带*仅限正IOB*）、**使用趋势**（*全部 / 仅正数 / 仅负数*）、**使用临时目标**、**使用警报**。
+- **大剂量百分比**：按比例调整计算出的大剂量。
+- **添加 eCarbs 扩展碳水**：同时安排扩展碳水。
+
+![计算器选项、大剂量百分比和选择设备](../images/v4/QuickWizard/quickwizard_options.png)
+
+---
+
+## 有效性：按钮何时出现
+
+(quickwizard_validity)= **有效时间范围**（*从 / 到*）控制快速向导**何时**显示并可以使用。例如设为 **06:00–10:00** 的按钮只在早上出现，这样*早餐*快速向导就不会在晚餐时占用您的屏幕（或被误点）。在时间窗口以外，按钮不会显示在**治疗**面板和[快速启动器工具栏](QuickLaunch.md)中。工具栏按钮不会被删除：时间窗口再次开始时，它会重新出现。
+
+当有效时间范围短于 4 小时时，按钮在您使用后还会隐藏 30 分钟，以免同一餐被误输入两次。
+
+---
+
+## 调用位置：在哪里使用
+
+**选择设备**开关决定每个快速向导出现在哪里：
+
+- **在手机上显示**：它出现在**[治疗](../Maintenance/V4Changes.md)面板**中（计算出的剂量直接显示在按钮上）。在手机上显示的快速向导也可以**固定为主界面上的快捷操作按钮**：打开*配置快速启动器*（[快速启动器](QuickLaunch.md)工具栏上的 ⚙），然后从**快速向导**类别中添加它。
+- **在手表上显示**：它出现在 **Wear OS 快速向导卡片**上（在手表的卡片轮播中滑动到它，然后点击一个按钮运行它，就像[情景卡片](#scenes-from-watch)一样）。
 
 ```{admonition} Don't see Device Selection?
 :class: note
-The **Device Selection** section only appears in the editor when the **Wear** plugin is enabled and its **Wear control** preference is on. Without it, every QuickWizard simply shows on the phone.
+只有启用了 **手表** 插件并且打开了它的 **穿戴控制** 选项时，编辑器中才会出现 **选择设备** 部分。否则，每个快速向导都只显示在手机上。
 ```
 
-On the phone the QuickWizards appear at the top of the **Treatments** bottom sheet:
+在手机上，快速向导显示在**治疗**底部面板的顶部：
 
-![QuickWizards (top) in the open Treatments bottom sheet](../images/v4/QuickWizard/quickwizard_in_treatments.png)
+![打开的治疗底部面板中的快速向导（顶部）](../images/v4/QuickWizard/quickwizard_in_treatments.png)
 
-…and as a quick-action button on the overview:
+……以及主界面上的快捷操作按钮：
 
-![A QuickWizard quick-action button on the overview](../images/v4/QuickWizard/quickwizard_overview.png)
+![主界面上的快速向导快捷操作按钮](../images/v4/QuickWizard/quickwizard_overview.png)
 
-![The QuickWizard tile on a Wear OS watch](../images/v4/QuickWizard/quickwizard_watch_tile.png)
+![Wear OS 手表上的快速向导卡片](../images/v4/QuickWizard/quickwizard_watch_tile.png)
 
-A paired **client** (**AAPSClient**) can also trigger a QuickWizard — the **master** computes and delivers it (see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md)).
+已配对的**客户端**（**AAPSClient**）也可以触发快速向导，由**主机**计算并输注（请参阅[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)）。
 
-Wherever it is triggered, tapping a QuickWizard always shows a **confirmation** (the master-authored confirmation, when triggered from a client or watch) before anything is delivered.
+无论在哪里触发，点击快速向导后，在输注任何内容之前总会显示**确认**（从客户端或手表触发时，是由主机生成的确认）。
 
-A QuickWizard is refused when its dose is above your max bolus, or when its carbs or eCarbs are above your max carbs (for example after you lowered the limit). When the carbs are above the limit, the button in the **Treatments** sheet is disabled. Edit the QuickWizard or the limit.
+如果快速向导的剂量高于您的最大大剂量，或者它的碳水化合物或 eCarbs 高于您的最大允许碳水（例如在您降低限制之后），快速向导会被拒绝。当碳水化合物高于限制时，**治疗**面板中的按钮会被禁用。请编辑快速向导或限制。
 
 ---
 
-## Adding and removing
+## 添加和删除
 
-- **➕ Add** — create a new QuickWizard.
-- **⧉ Clone** — duplicate one as a starting point.
-- **🗑️ Delete** — remove one.
+- **➕ 添加**：创建一个新的快速向导。
+- **⧉ 克隆**：复制一个作为起点。
+- **🗑️ 删除**：删除一个。
 
-With two or more QuickWizards you can also change their order in the carousel: tap the **Reorder** icon (⇅) in the top bar, step the centred card with the **◀ / ▶ move buttons**, then confirm with **✓**. (The controls look the same as [reordering profiles](ProfileSwitch-ProfilePercentage.md).)
+有两个或更多快速向导时，您还可以改变它们在轮播中的顺序：点击顶部栏中的**重新排序**图标（⇅），用 **◀ / ▶ 移动按钮**移动中间的卡片，然后点击 **✓** 确认。（这些控件与[调整配置文件顺序](ProfileSwitch-ProfilePercentage.md)的控件相同。）
 
-QuickWizards are part of the synced configuration, so they are shared across your master and paired clients.
+快速向导属于同步的配置，所以它们在您的主机和已配对的客户端之间共享。
 
 ---
 

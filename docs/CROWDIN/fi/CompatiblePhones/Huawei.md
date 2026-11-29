@@ -1,4 +1,4 @@
-# How to configure a Huawei phone
+# Huawei-puhelimen määrittäminen
 
 **Which phones this page covers:** Huawei phones running **EMUI 12 to EMUI 15**. All of these are based on Android 12, the minimum for the current version of **AAPS**. On a phone with an older EMUI version, you can only use an [older AAPS version](#maintenance-android-version-aaps-version).
 
@@ -8,13 +8,13 @@ Recent Huawei phones sold in China run HarmonyOS NEXT (HarmonyOS 5 and above). T
 
 Huawei phones close apps running in the background very aggressively. Apply all the settings below to **AAPS** and to your CGM app (for example xDrip+ or Juggluco), otherwise the loop and glucose readings may stop when the screen is off.
 
-Menu names can differ slightly between models. If you can't find a setting, type its name in the search bar at the top of **Settings**.
+Menu names can differ slightly between models. Jos et löydä asetusta, kirjoita sen nimi **Asetukset**-näkymän yläreunan hakukenttään.
 
 The screenshots below come from an older EMUI version. The settings are the same on EMUI 12 to 15.
 
 ## Ignore battery optimization
 
-1. Open **Settings > Apps > Apps**.
+1. Avaa **Asetukset > Sovellukset > Sovellukset**.
 2. Tap the menu **⋮** in the top right corner and select **Special access > Battery optimization**.
 3. Tap the arrow at the top of the list and select **All apps**.
 4. Select **AAPS** and choose **Don't allow**. Huawei won't optimize apps in this list anymore.
@@ -24,7 +24,7 @@ The screenshots below come from an older EMUI version. The settings are the same
 
 ## App launch: allow running in the background
 
-1. Open **Settings > Battery > App launch** (or **Settings > Apps > Apps >** select the app **> Battery > App launch**).
+1. Avaa **Asetukset > Akku > App launch** (tai **Asetukset > Sovellukset > Sovellukset >** valitse sovellus **> Akku > App launch**).
 2. Find **AAPS** and turn off **Manage automatically**.
 3. In the **Manage manually** window, turn on all three options: 
     - **Auto-launch**
@@ -46,7 +46,7 @@ Locked apps are not closed when you clear the recent apps list.
 
 ## Power saving mode
 
-Keep **Power saving mode** and **Ultra power saving** turned off (**Settings > Battery**). They close background apps regardless of the settings above.
+Pidä **Power saving mode** ja **Ultra power saving** poissa käytöstä (**Asetukset > Akku**). They close background apps regardless of the settings above.
 
 ## If AAPS still stops in the background
 

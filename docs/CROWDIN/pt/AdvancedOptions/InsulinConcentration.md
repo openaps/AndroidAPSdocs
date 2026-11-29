@@ -185,11 +185,11 @@ Quando parte de insulina U100, todo o seu perfil, os dados do histórico e os re
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+A nova insulina já está na bomba antes de o perfil com a nova concentração ser escrito na bomba. Até o perfil ser escrito, a bomba administra a quantidade errada de insulina.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Enquanto o perfil ainda não está escrito, o **AAPS** recusa bólus, SMB, TBR e bólus prolongados: *O perfil com a nova insulina ainda não está escrito na bomba. Não é possível administrar insulina até que seja escrito.* A purga e o cancelamento continuam a funcionar.
+- Se a escrita do perfil falhar, o **AAPS** dá o alarme **Falha na mudança de insulina** e volta a dá-lo em cada nova tentativa, até o perfil ser escrito. **Desligue ou retire a bomba**, verifique a sua glicose e, se precisar, administre insulina de outra forma. Volte a ligar a bomba só depois de o perfil ser escrito.
+- Se a própria purga falhar, a insulina também não é mudada. Se a nova insulina já estiver na bomba, não ligue a bomba e faça de novo a mudança de insulina.
 ```
 
 Se estiver a decorrer uma **Troca de Perfil** temporária (com duração) quando muda a insulina, a nova insulina também é dada ao perfil que volta quando a troca temporária termina. A insulina antiga não volta.

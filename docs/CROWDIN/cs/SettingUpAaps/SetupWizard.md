@@ -182,7 +182,7 @@ Až budete hotovi, stiskněte „**DALŠÍ**“ a přejděte na další obrazovk
 
 Tato obrazovka se zobrazí, jen když **AAPS** najde v adresáři **AAPS** dříve exportované nastavení („Nalezeno uložené nastavení“), například když aplikaci přeinstalujete nebo přecházíte na nový telefon.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Chcete-li obnovit předchozí konfiguraci, stiskněte „**Importovat nastavení**“ – viz [Vytváření a obnova záloh](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - Chcete-li začít s novou konfigurací, stiskněte „**DALŠÍ**“ a pokračujte v Průvodci.
 
 ![Importujte nastavení](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Stiskněte „**URL Nightscoutu**“ a zadejte adresu svého osobního serveru N
 
 Stiskněte „**Přístupový token Nightscoutu**“ a zadejte přístupový token k vašemu serveru Nightscout. Bez tohoto tokenu nebude přístup fungovat. Pokud ho ještě nemáte, podívejte se do dokumentace k nastavení reportovacího serveru.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Nechte zapnuté „**Použít websockety**“ pro komunikaci s Nightscoutem v reálném čase. Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, na obou telefonech.
 
 Ostatní části můžete zatím nechat ve výchozím nastavení. Popisujeme je zde, abyste později věděli, kde je najdete:
 

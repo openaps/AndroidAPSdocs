@@ -13,7 +13,7 @@ Temporary targets can be defined within those boundaries :
 | Minimum | 4 mmol/L or 72 mg/dL   |
 | Maximum | 10 mmol/L or 180 mg/dL |
 
-**AAPS** provides three built-in **Temp-Target** presets suitable for exercise (**Activity**), meals (**Eating Soon**) and predicted hypoglycemia (**Hypo**). They live on the **Temp Target** screen (**Manage** → **Temp Target**), which you can also open by simply tapping the **target chip** on the main screen.
+**AAPS**:ssä on kolme sisäänrakennettua **tilapäisen tavoitteen** esiasetusta: liikuntaan (**Aktiivisuus**), aterioihin (**Ateria pian**) ja ennakoituun hypoglykemiaan (**Hypo**). Ne löytyvät **Tilapäinen tavoite** -näkymästä (**Hallinta** → **Tilapäinen tavoite**), jonka voit avata myös napauttamalla päänäkymän **target chip** -painiketta.
 
 Users should have realistic expectations on the results that can be achieved when selecting a **Temp-Target** in **AAPS**. The success of attaining a desired **BG** target will vary depending on a multiple factors ranging from: the reliability of the user’s **AAPS** settings, overall **BG** control, **IOB**, insulin sensitivity, insulin resistance, level of exertion undertaken during the exercise and so forth.
 
@@ -23,7 +23,7 @@ The sections below summarize the features of **Temp-Target Activity**, **Temp-Ta
 
 ### TT - Activity
 
-![TT Activity](../images/v4/TempTarget/TempTarget2.png)
+![TT Aktiivisuus](../images/v4/TempTarget/TempTarget2.png)
 
 **BG Target (default preset, adjustable)**
 
@@ -46,7 +46,7 @@ Users may also wish to consider:
 
 ### TT - Eating soon
 
-![TT Eating soon](../images/v4/TempTarget/TempTarget1.png)
+![TT Ateria pian](../images/v4/TempTarget/TempTarget1.png)
 
 **BG Target (default preset, adjustable)**
 
@@ -78,67 +78,67 @@ In closed loop mode, **SMB**:
 
 (TempTargets-manage-v4)=
 
-## Setting and managing temporary targets (Manage → Temp Target)
+## Tilapäisten tavoitteiden asettaminen ja hallinta (Hallinta → Tilapäinen tavoite)
 
-In **AAPS** v4 you manage your TT **presets** and start a temporary target from the **Manage** screen (bottom navigation) → **Temp Target** (*“Manage and set temporary targets”*).
+**AAPS** v4:ssä hallitset TT-**esiasetuksiasi** ja aloitat tilapäisen tavoitteen **Hallinta**-näkymästä (alanavigointi) → **Tilapäinen tavoite** (*“Hallitse ja aseta tilapäisiä tavoitteita”*).
 
-![The Temp Target screen — preset carousel, editor and action bar](../images/v4/TempTarget/tt_management.png)
+![Tilapäinen tavoite -näkymä – esiasetusten karuselli, editori ja toimintopalkki](../images/v4/TempTarget/tt_management.png)
 
 The screen has three parts:
 
 1. **Preset carousel** (top) — swipe through your TT presets. Each card shows the preset's **name**, **target** and **duration**; the currently running TT is highlighted.
-2. **Editor** (middle) — the **Temporary target** and **Duration** that will actually be applied, plus an **Activation** date/time.
-3. **Action bar** (bottom) — **➕ add**, **delete** and the **▶ activate** button.
+2. **Editori** (keskellä) – **Tilapäinen tavoite** ja **Kesto**, joita todella käytetään, sekä **Aktivointi**-päivämäärä ja -aika (aloitus).
+3. **Toimintopalkki** (alhaalla) – **➕ Lisää**, **Poista** ja **▶ Aktivoi** -painike.
 
 Selecting a preset card loads its **target** and **duration** into the editor.
 
-```{admonition} Built-in vs custom presets :class: note The built-in presets — **Eating Soon**, **Activity** and **Hypo** — always exist and **cannot be deleted** (you can change their values and save, though). Any presets you create yourself are **custom** and can be edited or deleted freely.
+```{admonition} Sisäänrakennetut ja mukautetut esiasetukset :class: note Sisäänrakennetut esiasetukset – **Ateria pian**, **Aktiivisuus** ja **Hypo** – ovat aina olemassa, eikä niitä **voi poistaa** (voit kuitenkin muuttaa niiden arvoja ja tallentaa). Any presets you create yourself are **custom** and can be edited or deleted freely.
 
-    <br />### Activating a temporary target
+    <br />### Tilapäisen tavoitteen aktivointi
     
-    Swipe to the preset you want (its values load into the editor), optionally adjust the **target**/**duration** in the editor, then tap **▶ Activate**. A confirmation shows the exact target, duration and reason before anything starts:
+    Pyyhkäise haluamaasi esiasetukseen (sen arvot latautuvat editoriin), säädä halutessasi **tavoitetta**/**kestoa** editorissa ja napauta sitten **▶ Aktivoi**. Vahvistusikkunassa näkyy tarkka tavoite, kesto ja syy ennen kuin mitään käynnistyy:
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![Aktivoinnin vahvistus](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    Kun vahvistat, tilapäinen tavoite alkaa heti (tai valittuna **Aktivointi**-aikana) ja kestää asetetun **keston** ajan.
     
-    ```{admonition} Editing the numbers is a one-off — it does not change the preset
+    ```{admonition} Lukujen muokkaus koskee vain tätä kertaa – se ei muuta esiasetusta
     :class: important
-    The **target** and **duration** in the editor are the values **Activate** will use *right now*. If you change them, that change is **temporary**: it applies only to this activation and **does not modify the saved preset**. This lets you "tweak and activate" a one-off TT (for example activate *Activity* at a slightly different target today) without permanently altering the preset.
+    Editorin **tavoite** ja **kesto** ovat arvot, joita **Aktivoi** käyttää *juuri nyt*. If you change them, that change is **temporary**: it applies only to this activation and **does not modify the saved preset**. Näin voit ”säätää ja aktivoida” kertaluonteisen TT:n (esimerkiksi aktivoida *Aktiivisuus*-esiasetuksen tänään hieman eri tavoitteella) muuttamatta esiasetusta pysyvästi.
     
 
 ### Saving changes to a preset
 
-If you *do* want to keep an edited value, **Save** it: when the editor differs from the selected preset, a **Save** icon appears in the top toolbar. Tapping it stores the current **target** and **duration** (and name, for custom presets) back into the selected preset. For the built-in presets, a **Revert to defaults** button (↺) also appears in the action bar: it brings back the preset's default values.
+Jos *haluat* säilyttää muokatun arvon, tallenna se **Tallenna**-kuvakkeella: kun editorin arvot eroavat valitusta esiasetuksesta, yläpalkkiin tulee **Tallenna**-kuvake. Tapping it stores the current **target** and **duration** (and name, for custom presets) back into the selected preset. Sisäänrakennetuissa esiasetuksissa toimintopalkkiin tulee myös **Palauta oletukset** -painike (↺): se palauttaa esiasetuksen oletusarvot.
 
-![Temp Target screen with the Save icon and the Revert to defaults button](../images/v4/TempTarget/tt_preset_save_revert.png)
+![Tilapäinen tavoite -näkymä, jossa Tallenna-kuvake ja Palauta oletukset -painike](../images/v4/TempTarget/tt_preset_save_revert.png)
 
 So the rule of thumb is:
 
-- **Activate** → use the numbers **once** (preset unchanged).
-- **Save** → make the numbers the preset's **new defaults**.
+- **Aktivoi** → käytä lukuja **kerran** (esiasetus ei muutu).
+- **Tallenna** → tee luvuista esiasetuksen **uudet oletusarvot**.
 
 To put a built-in preset back the way it shipped, select it and tap the **↺ Revert** button — it appears in the action bar only for a **built-in** preset whose values currently differ from its factory defaults, and it restores that preset's original **target** and **duration**.
 
 ### Adding and removing presets
 
 - **➕ Add** — create a **new custom preset** from the current editor values. The new card appears in the carousel.
-- **Delete** — remove the selected **custom** preset. Built-in presets (*Eating Soon*, *Activity*, *Hypo*) cannot be deleted.
+- **Poista** – poistaa valitun **mukautetun** esiasetuksen. Sisäänrakennettuja esiasetuksia (*Ateria pian*, *Aktiivisuus*, *Hypo*) ei voi poistaa.
 
-Once you have at least two **custom** presets, you can also change their order in the carousel: tap the **Reorder** icon (⇅) in the top bar, step the centred card with the **◀ / ▶ move buttons**, then confirm with **✓**. The built-in presets keep their places — only custom presets can be moved. (The controls look the same as [reordering profiles](ProfileSwitch-ProfilePercentage.md).)
+Kun sinulla on vähintään kaksi **mukautettua** esiasetusta, voit myös muuttaa niiden järjestystä karusellissa: napauta yläpalkin **Järjestä uudelleen**-kuvaketta (⇅), siirrä keskellä olevaa korttia **◀ / ▶ -siirtopainikkeilla** ja vahvista lopuksi **✓**-painikkeella. The built-in presets keep their places — only custom presets can be moved. (The controls look the same as [reordering profiles](ProfileSwitch-ProfilePercentage.md).)
 
-Your presets are part of the synced configuration, so they are shared across your master and paired clients.
+Esiasetuksesi kuuluvat synkronoituihin asetuksiin, joten ne jaetaan master-laitteesi ja yhdistettyjen client-laitteiden kesken.
 
 ### Other ways to set a temporary target
 
 A temporary target can also be set without opening this screen:
 
-- with the **TT toggles in the Carbs dialog** — see [below](#TempTargets-carbs-dialog),
-- with a **preset button on the [QuickLaunch toolbar](QuickLaunch.md)** — the *Temp Target Presets* category in *Configure QuickLaunch* offers a one-tap button for each of your presets,
-- from a **Wear OS watch** (the **Temp Target** menu item / tile),
-- from a paired **client** — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md),
-- as part of a **[scene](Scenes.md)** (the *Temporary target* action), or
-- from an **Automation** rule (*Start temp target* / *Stop temp target*).
+- **Hiilihydraatit-valintaikkunan TT-kytkimillä** – katso [alla](#TempTargets-carbs-dialog),
+- **esiasetuspainikkeella [pikatoimintopalkissa](QuickLaunch.md)** – *Määritä pikatoiminnot* -kohdan *Tilapäisten tavoitteiden esiasetukset* -luokka tarjoaa yhden napautuksen painikkeen jokaiselle esiasetuksellesi,
+- **Wear OS -kellosta** (**Tilapäinen tavoite** -valikkokohta / -ruutu),
+- yhdistetystä **client-laitteesta** – katso [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md),
+- osana **[tilannetta](Scenes.md)** (*Tilapäinen tavoite* -toiminto), tai
+- **Automaatio**-säännöllä (*Aloita tilapäinen tavoite* / *Lopeta tilapäinen tavoite*).
 
 * * *
 
@@ -150,38 +150,38 @@ The quickest way is to tap the **target chip** on the main screen (it shows your
 
 ![Target chip on the main screen](../images/v4/TempTarget/TempTarget6.png)
 
-This opens the **Temp Target** screen described above — swipe to a preset and tap **▶ Activate**. The same screen is also reachable via **Manage** → **Temp Target**.
+Se avaa yllä kuvatun **Tilapäinen tavoite** -näkymän – pyyhkäise esiasetukseen ja napauta **▶ Aktivoi**. Samaan näkymään pääsee myös kohdasta **Hallinta** → **Tilapäinen tavoite**.
 
-(TempTargets-carbs-dialog)= When entering carbs, you don't need to open the **Temp Target** screen at all: the **Carbs dialog** (**Treatments** → **Carbs**) has **Start Hypo TT**, **Start Eating soon TT** and **Start Activity TT** toggles at the top. Switch one on and the corresponding preset is activated together with the carb entry:
+(TempTargets-carbs-dialog)= Kun syötät hiilihydraatteja, sinun ei tarvitse avata **Tilapäinen tavoite** -näkymää lainkaan: **Hiilihydraatit-valintaikkunan** (**Hoidot** → **Hiilihydraatit**) yläosassa on kytkimet **Aloita Hypo-TT**, **Aloita Ateria pian -TT** ja **Aloita Aktiivisuus-TT**. Switch one on and the corresponding preset is activated together with the carb entry:
 
-![TT toggles in the Carbs dialog](../images/v4/TempTarget/TempTarget5.png)
+![TT-kytkimet Hiilihydraatit-valintaikkunassa](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatic Hypo TT
+    {admonition} Automaattinen Hypo-TT
     :class: note
-    If you open the **Carbs dialog** while your glucose is below 72 mg/dL (4 mmol/L), **AAPS** pre-selects the **Start Hypo TT** toggle for you (unless a higher temporary target with a longer remaining duration is already running).
+    Jos avaat **Hiilihydraatit-valintaikkunan**, kun glukoosiarvosi on alle 72 mg/dL (4 mmol/L), **AAPS** valitsee **Aloita Hypo-TT** -kytkimen valmiiksi puolestasi (paitsi jos käynnissä on jo korkeampi tilapäinen tavoite, jonka jäljellä oleva kesto on pidempi).
 
 (TempTargets-change-preset-defaults)=
 
 ## Where can I change the default Temp-Target and override with my own preferences?
 
-Each preset's **target** and **duration** are edited directly on the **Temp Target** screen — there is no separate preferences entry for this anymore:
+Jokaisen esiasetuksen **tavoitetta** ja **kestoa** muokataan suoraan **Tilapäinen tavoite** -näkymässä – tälle ei ole enää erillistä kohtaa asetuksissa:
 
-1. Open the **Temp Target** screen (tap the target chip, or **Manage** → **Temp Target**).
+1. Avaa **Tilapäinen tavoite** -näkymä (napauta target chip -painiketta tai valitse **Hallinta** → **Tilapäinen tavoite**).
 2. Swipe to the preset you want to change.
-3. Adjust **Temporary target** and/or **Duration** in the editor.
-4. Tap the **Save** icon that appears in the top toolbar.
+3. Säädä editorissa **Tilapäinen tavoite**- ja/tai **Kesto**-arvoa.
+4. Napauta yläpalkkiin ilmestyvää **Tallenna**-kuvaketta.
 
-![Editing a preset — Save icon in the toolbar, Revert in the action bar](../images/v4/TempTarget/TempTarget7.png)
+![Esiasetuksen muokkaus – Tallenna-kuvake yläpalkissa, Revert toimintopalkissa](../images/v4/TempTarget/TempTarget7.png)
 
 While the editor differs from a built-in preset's factory values, a **↺ Revert** button also appears in the action bar — tap it to restore the preset's original target and duration.
 
 ## How do I cancel a Temp-Target?
 
-While a temporary target is running, the target chip on the main screen shows the target and its remaining time. Tap it — on the **Temp Target** screen the running preset is highlighted as **ACTIVE**, and a red **✗ Cancel** button appears at the end of the toolbar at the bottom, just left of the **▶ Activate** button. Tap it and confirm:
+While a temporary target is running, the target chip on the main screen shows the target and its remaining time. Napauta sitä – **Tilapäinen tavoite** -näkymässä käynnissä oleva esiasetus on korostettu merkinnällä **AKTIIVINEN**, ja alareunan työkalupalkin loppuun, heti **▶ Aktivoi** -painikkeen vasemmalle puolelle, tulee punainen **✗ Peruuta** -painike. Tap it and confirm:
 
 ![Cancelling a running temp target](../images/v4/TempTarget/TempTarget9.png)
 
-A running temporary target can also be stopped from a **Wear OS watch**, from a paired **client**, or by an **Automation** rule (*Stop temp target*).
+Käynnissä olevan tilapäisen tavoitteen voi pysäyttää myös **Wear OS -kellosta**, yhdistetystä **client-laitteesta** tai **Automaatio**-säännöllä (*Lopeta tilapäinen tavoite*).
 
 (TempTargets-hypo-temp-target)=
 
@@ -191,13 +191,13 @@ A running temporary target can also be stopped from a **Wear OS watch**, from a 
 
 Sometimes when hypo-treated carbs are eaten, the user's **BG** can rapidly rise, and **AAPS** will correct against the fast rising **BG** by enabling **SMBs**.
 
-Some users wish to avoid **SMBs** being given during **Temp-Target Hypo**. This is achieved by deactivating *'Enable SMB with high temp target'* in **Settings** → **OpenAPS SMB** (see further below):
+Some users wish to avoid **SMBs** being given during **Temp-Target Hypo**. Tämä tehdään poistamalla asetus *'Ota SMB käyttöön korkealla tilapäisellä tavoitteella'* käytöstä kohdassa **Asetukset** → **OpenAPS SMB** (katso tarkemmin alla):
 
-- Advanced, objective 9: the user can enable *“High temp target raises sensitivity”* for **Temp-Targets** of 100 mg/dL (5.6 mmol/L) or higher in OpenAPS SMB, **AAPS** will be more sensitive.
+- Edistynyt, tehtävä 9: käyttäjä voi ottaa OpenAPS SMB:ssä käyttöön asetuksen *“Korkea tilapäinen tavoite nostaa herkkyyttä”* **tilapäisille tavoitteille**, jotka ovat 100 mg/dL (5,6 mmol/L) tai korkeampia, jolloin **AAPS** on herkempi.
 
-- Advanced, objective 9: the user can deactivate *“Enable SMB with high temp target”*, so that even if **AAPS** has COB > 0, “Enable SMB with low temp target” or “Enable SMB always” enabled and OpenAPS SMB active, **AAPS** will not give SMBs while high temp targets are active.
+- Edistynyt, tehtävä 9: käyttäjä voi poistaa käytöstä asetuksen *“Ota SMB käyttöön korkealla tilapäisellä tavoitteella”*, jolloin **AAPS** ei anna SMB:itä korkeiden tilapäisten tavoitteiden aikana, vaikka **AAPS**:ssä olisi COB > 0, “Ota SMB käyttöön matalalla tilapäisellä tavoitteella” tai “Ota SMB aina käyttöön” olisi käytössä ja OpenAPS SMB aktiivinen.
 
-Note: if you open the **Carbs dialog** while your blood glucose is less than 72 mg/dL or 4 mmol/L, **AAPS** pre-selects the **Start Hypo TT** toggle automatically.
+Huomautus: jos avaat **Hiilihydraatit-valintaikkunan**, kun verensokerisi on alle 72 mg/dL tai 4 mmol/L, **AAPS** valitsee **Aloita Hypo-TT** -kytkimen automaattisesti valmiiksi.
 
 (TempTargets-activity-temp-target)=
 
@@ -209,11 +209,11 @@ To simplify **Temp-Target Activity**, the user can configure a default **Temp-Ta
 
 New users to **AAPS** may need to experiment and personalize their **Temp-Target Activity** default settings in order to optimize this feature to work best for them. Everyone is different when it comes to attaining stable BG control during exercise. See also the [sports section in FAQ](#FAQ-sports).
 
-Some users also prefer to activate a **Profile switch** (being a Profile decrease < 100% to reduce insulin delivery by **AAPS**) before and while **Temp-Target Activity** is on. You can start both in one step: tap the profile name on the main screen, tap the round **▶** button, set a **Percentage** below 100 % and a **Duration**, then switch on **Temporary target / Activity**. See [Change the Profile Percentage](#ProfileSwitch-change-percentage).
+Some users also prefer to activate a **Profile switch** (being a Profile decrease < 100% to reduce insulin delivery by **AAPS**) before and while **Temp-Target Activity** is on. Voit aloittaa molemmat yhdellä kertaa: napauta profiilin nimeä päänäkymässä, napauta pyöreää **▶**-painiketta, aseta **Prosenttiosuus** alle 100 % ja **Kesto** ja kytke sitten päälle **Tilapäinen tavoite / Aktiivisuus**. See [Change the Profile Percentage](#ProfileSwitch-change-percentage).
 
-Advanced, objective 9: users can enable *'High temp target raises sensitivity'* for **Temp-Targets** of 100 mg/dL (5.6 mmol/L) or higher in OpenAPS **SMB**. A target of 99 mg/dL (5.5 mmol/L) is a normal target, neither high nor low. Then **AAPS** is more sensitive.
+Edistynyt, tehtävä 9: käyttäjät voivat ottaa OpenAPS **SMB**:ssä käyttöön asetuksen *'Korkea tilapäinen tavoite nostaa herkkyyttä'* **tilapäisille tavoitteille**, jotka ovat 100 mg/dL (5,6 mmol/L) tai korkeampia. A target of 99 mg/dL (5.5 mmol/L) is a normal target, neither high nor low. Then **AAPS** is more sensitive.
 
-Additionally, if *'Enable SMB with high temp target'* is deactivated, **AAPS** will not deliver **SMBs**, even with COB > 0, *'Enable SMB with low temp target'* or *'Enable SMB always'* enabled and OpenAPS **SMB** active.
+Lisäksi, jos *'Ota SMB käyttöön korkealla tilapäisellä tavoitteella'* on pois käytöstä, **AAPS** ei anna **SMB**:itä, vaikka COB > 0, *'Ota SMB käyttöön matalalla tilapäisellä tavoitteella'* tai *'Ota SMB aina käyttöön'* olisi käytössä ja OpenAPS **SMB** aktiivinen.
 
 (TempTargets-eating-soon-temp-target)=
 
@@ -225,12 +225,12 @@ This can be an important tool for those users who do not pre bolus, however the 
 
 You can read more about the “Eating soon mode” in the article ['How to do “eating soon” mode'](https://diyps.org/2015/03/26/how-to-do-eating-soon-mode-diyps-lessons-learned/) or [here](https://diyps.org/tag/eating-soon-mode/).
 
-Advanced, [objective 9](#objectives-objective9): If you use OpenAPS SMB and have *'Low temp target lowers sensitivity'*, **AAPS** works a little bit more aggressively. For this option there is a requirement for **Temp-Target** to be 98 mg/dL (5.4 mmol/L) or lower.
+Edistynyt, [tehtävä 9](#objectives-objective9): Jos käytät OpenAPS SMB:tä ja asetus *'Matala tilapäinen tavoite laskee herkkyyttä'* on käytössä, **AAPS** toimii hieman aggressiivisemmin. For this option there is a requirement for **Temp-Target** to be 98 mg/dL (5.4 mmol/L) or lower.
 
 ## How do I turn off SMB during Temp-Targets?
 
-To action this open **Settings** → **OpenAPS SMB** and deactivate *'Enable SMB with high temp target'*.
+Tee tämä avaamalla **Asetukset** → **OpenAPS SMB** ja poistamalla *'Ota SMB käyttöön korkealla tilapäisellä tavoitteella'* käytöstä.
 
-![Enable SMB with high temp target preference](../images/v4/TempTarget/TempTargetSMB.png)
+![Ota SMB käyttöön korkealla tilapäisellä tavoitteella -asetus](../images/v4/TempTarget/TempTargetSMB.png)
 
-This will ensure **AAPS** will not give **SMBs**, even with COB > 0, *'Enable SMB with low temp target'* or *'Enable SMB always'* enabled and OpenAPS SMB active.
+Näin **AAPS** ei anna **SMB**:itä, vaikka COB > 0, *'Ota SMB käyttöön matalalla tilapäisellä tavoitteella'* tai *'Ota SMB aina käyttöön'* olisi käytössä ja OpenAPS SMB aktiivinen.

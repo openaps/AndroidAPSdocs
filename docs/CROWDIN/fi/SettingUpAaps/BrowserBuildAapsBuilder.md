@@ -185,7 +185,7 @@ The page checks the password and the alias on your device. **Keystore OK! Contin
 
    ![New key form with the password typed twice](../images/Building-the-App/CI/AapsBuilder41_NewKey.png)
 
-4. Tap **Download backup (aaps-keystore.jks)**. If Chrome asks **Download file again?**, an older backup with the same name is already on your phone: tap **Download again**. Chrome then saves the new key as `aaps-keystore (1).jks`: that is the file that goes with this key, keep it and don't mix it up with the older one.
+4. Tap **Download backup (aaps-keystore.jks)**. Jos Chrome kysyy **Download file again?** (ladataanko tiedosto uudelleen?), puhelimessasi on jo vanhempi samanniminen varmuuskopio: napauta **Download again** (lataa uudelleen). Chrome then saves the new key as `aaps-keystore (1).jks`: that is the file that goes with this key, keep it and don't mix it up with the older one.
 
    Keep these three together, somewhere safe off your phone (for example your own cloud storage):
 
@@ -280,7 +280,7 @@ If there is no **Build AAPS** or **Run workflow** button:
 
    The GitHub app cannot download builds. In the app, open the newest build, then tap **Artifacts ↗**, or tap the share icon at the top and choose **Chrome** (or **Copy link**, then paste the link in Chrome's address bar). The build opens in Chrome: continue with the next step there.
 
-   To stop GitHub links opening in the app: Android **Settings** → **Apps** → **GitHub** → **Open by default** → turn off **Open supported links**.
+   Jos et halua GitHub-linkkien avautuvan sovelluksessa: Androidin **Asetukset** → **Sovellukset** → **GitHub** → **Avaa oletuksena** → poista käytöstä **Avaa tuetut linkit**.
    ```
 
    ![Finished build: status Success and 2 artifacts](../images/Building-the-App/CI/AapsBuilder50_RunSummary.png)

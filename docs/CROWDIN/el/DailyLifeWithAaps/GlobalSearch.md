@@ -75,7 +75,7 @@ While the box is empty, **AAPS** shows your **Recent searches**, newest first (u
 - **Επιλογή** → ανοίγει τη ρύθμιση **στη θέση της** (πηγαίνει σε αυτήν μέσα στην οθόνη της).
 - **Τεκμηρίωση** → ανοίγει τη σελίδα στον browser σας.
 
-Opening settings and protected actions still respects your **[protection](#Preferences-protection)** (PIN/password), exactly as it would if you had navigated there by hand. Αφού κάνετε κάτι με ένα αποτέλεσμα, μπορείτε να πατήσετε **Πίσω** για να επιστρέψετε στα αποτελέσματα της αναζήτησης.
+Το άνοιγμα ρυθμίσεων και προστατευμένων ενεργειών ακολουθεί και πάλι την **[προστασία](#Preferences-protection)** σας (PIN/κωδικός πρόσβασης), ακριβώς όπως αν είχατε πάει εκεί με το χέρι. Αφού κάνετε κάτι με ένα αποτέλεσμα, μπορείτε να πατήσετε **Πίσω** για να επιστρέψετε στα αποτελέσματα της αναζήτησης.
 
 ---
 

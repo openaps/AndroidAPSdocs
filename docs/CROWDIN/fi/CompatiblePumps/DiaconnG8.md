@@ -14,19 +14,19 @@
 
 - Tap the **menu** (☰) in the top-left corner.
 
-![The menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
+![Valikko, jossa on Kokoonpano-kohta](../images/v4/Configuration/configuration_menu.png)
 
-- Tap **Configuration** > **Pump** and select **Diaconn G8**.
+- Napauta **Kokoonpano** > **Pumppu** ja valitse **Diaconn G8**.
 
-![Configuration > Pump with the Diaconn G8 plugin](../images/v4/Configuration/configuration_pump_list_3.png)
+![Kokoonpano > Pumppu ja Diaconn G8 -lisäosa](../images/v4/Configuration/configuration_pump_list_3.png)
 
-Once it is selected, the **Diaconn G8** card shows two buttons, **Settings** and **Open plugin**:
+Kun se on valittu, **Diaconn G8** -kortissa näkyy kaksi painiketta, **Asetukset** ja **Avaa lisäosa**:
 
-![The Diaconn G8 plugin selected in Configuration > Pump](../images/v4/Pumps/diaconn_g8_enabled.png)
+![Diaconn G8 -lisäosa valittuna kohdassa Kokoonpano > Pumppu](../images/v4/Pumps/diaconn_g8_enabled.png)
 
-**Settings** opens the settings of the Diaconn G8 driver (see [Diaconn G8 insulin pump option setting](#diaconn-g8-insulin-pump-option-setting) below).
+**Asetukset** avaa Diaconn G8 -ajurin asetukset (katso alla [Diaconn G8 -insuliinipumpun asetukset](#diaconn-g8-insulin-pump-option-setting)).
 
-**Open plugin** (or **Manage** > **Pump**) opens the Diaconn G8 pump screen. Before a pump is paired it looks like this:
+**Avaa lisäosa** (tai **Hallinta** > **Pumppu**) avaa Diaconn G8:n pumppunäkymän. Before a pump is paired it looks like this:
 
 ![Diaconn G8 pump screen before pairing](../images/v4/Pumps/diaconn_g8_pump_screen.png)
 
@@ -34,13 +34,13 @@ Once it is selected, the **Diaconn G8** card shows two buttons, **Settings** and
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 pairing starts from the **Pair** button on the pump screen; there is no **Selected pump** setting.
+The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä yhdistäminen aloitetaan pumppunäkymän **Yhdistä pariksi** -painikkeesta; **Valittu pumppu** -asetusta ei ole.
 ```
 
-- On the pump screen, tap **Pair**. The **Diaconn Pump Pairing** screen opens and **AAPS** scans for nearby pumps.
+- Napauta pumppunäkymässä **Yhdistä pariksi**. **Diaconn-pumpun pariksi yhdistäminen** -näkymä avautuu, ja **AAPS** hakee lähellä olevia pumppuja.
 - Tap your insulin pump's model number once it appears in the list (for example **DIACONN-65010**).
 
-![Diaconn Pump Pairing screen scanning for pumps](../images/DiaconnG8/DiaconnG8_05.png)
+![Diaconn-pumpun pariksi yhdistäminen -näkymä hakee pumppuja](../images/DiaconnG8/DiaconnG8_05.png)
 
 - There are two options to check your model number:
 
@@ -53,19 +53,19 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 pairing 
 
  ![image](../images/DiaconnG8/DiaconnG8_07.jpg)
 
-- When **Pairing successful!** is shown, tap **OK** to go back to the pump screen.
+- Kun näkyviin tulee **Pariksi yhdistäminen onnistui!**, palaa pumppunäkymään napauttamalla **OK**.
 
 ## Pump status check and log synchronization
 
-- Once your pump is connected, open the pump screen (**Manage** > **Pump**). It shows the pump status (battery, reservoir, last connection, last bolus, basal rate and more).
-- Tap **Refresh** to connect to the pump, update the status and synchronize the logs.
-- Tap **Pump history** to see the history read from the pump.
+- Kun pumppu on yhdistetty, avaa pumppunäkymä (**Hallinta** > **Pumppu**). It shows the pump status (battery, reservoir, last connection, last bolus, basal rate and more).
+- Napauttamalla **Päivitä** muodostat yhteyden pumppuun, päivität tilan ja synkronoit lokit.
+- Napauttamalla **Pumpun historia** näet pumpulta luetut historiatiedot.
 
 ![image](../images/DiaconnG8/DiaconnG8_08.jpg)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump status is shown on the pump screen (**Manage** > **Pump**) and synchronized with the **Refresh** button.
+The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä pumpun tila näkyy pumppunäkymässä (**Hallinta** > **Pumppu**), ja se synkronoidaan **Päivitä**-painikkeella.
 ```
 
 (diaconn-g8-bluetooth-troubleshooting)=
@@ -77,7 +77,7 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump
 ### Method 1) Restart AAPS, then check the pump again
 
 - Tap the **menu** (☰) in the top-left corner.
-- Tap **Exit** at the bottom of the menu.
+- Napauta valikon alaosassa **Poistu**.
 
 ![The menu with the Exit entry at the bottom](../images/v4/Configuration/configuration_menu.png)
 
@@ -93,11 +93,11 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump
 
 ![image](../images/DiaconnG8/DiaconnG8_12.jpg)
 
-- Unpair.
+- Pura pariliitos.
 
 ![image](../images/DiaconnG8/DiaconnG8_13.jpg)
 
-- In **AAPS**, open the pump screen (**Manage** > **Pump**), tap **Unpair** and confirm **Reset pairing information?**.
+- Avaa **AAPS**:ssä pumppunäkymä (**Hallinta** > **Pumppu**), napauta **Pura pariliitos** ja vahvista **Nollataanko pariliitoksen tiedot?**.
 - Repeat the Bluetooth pairing process for the pump (see above).
 
 ## Further Information
@@ -106,23 +106,23 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump
 
 ### Diaconn G8 Insulin pump option setting
 
-- **Configuration** > **Pump** > **Diaconn G8** > **Settings**
-- Or, on the pump screen (**Manage** > **Pump**), tap the settings icon (cog wheel) in the top-right corner.
+- **Kokoonpano** > **Pumppu** > **Diaconn G8** > **Asetukset**
+- Tai napauta pumppunäkymässä (**Hallinta** > **Pumppu**) oikean yläkulman asetuskuvaketta (ratas).
 
 ![Diaconn G8 driver settings](../images/v4/Pumps/diaconn_g8_settings.png)
 
-- **Bolus speed** sets how fast the pump delivers a bolus.
-- If the **Log reservoir change** option is activated, the relevant details are automatically uploaded to the careportal when an "Insulin Change" event occurs.
-- If the **Log needle change** option is activated, the relevant details are automatically uploaded to the careportal when a "Site Change" event occurs.
-- If the **Log tube change** option is activated, the relevant details are automatically added as a note when a "Tube Change" event occurs.
-- If the **Log battery change** option is activated, the relevant details are automatically uploaded to the careportal when a "Battery Change" event occurs. You can also record a battery change yourself with **Manage** > **Pump Battery Change**. (Note: To change the battery, please stop all in-progress injection functions before proceeding.)
-- **Diaconn Cloud Sync** sends the pump logs to the Diaconn Cloud.
+- **Bolusnopeus** määrittää, kuinka nopeasti pumppu antaa boluksen.
+- Jos **Kirjaa säiliön vaihto** -asetus on käytössä, tiedot lähetetään automaattisesti careportaliin, kun pumpussa tapahtuu ”Insulin Change” -tapahtuma.
+- Jos **Kirjaa neulan vaihto** -asetus on käytössä, tiedot lähetetään automaattisesti careportaliin, kun pumpussa tapahtuu ”Site Change” -tapahtuma.
+- Jos **Kirjaa letkun vaihto** -asetus on käytössä, tiedot lisätään automaattisesti muistiinpanoksi, kun pumpussa tapahtuu ”Tube Change” -tapahtuma.
+- Jos **Kirjaa pariston vaihto** -asetus on käytössä, tiedot lähetetään automaattisesti careportaliin, kun pumpussa tapahtuu ”Battery Change” -tapahtuma. Voit myös kirjata pariston vaihdon itse valitsemalla **Hallinta** > **Pumpun pariston vaihto**. (Note: To change the battery, please stop all in-progress injection functions before proceeding.)
+- **Diaconn-pilvisynkronointi** lähettää pumpun lokit Diaconn Cloudiin.
 
 ![Diaconn G8 actions menu](../images/DiaconnG8/DiaconnG8_15.jpg)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 a battery change is recorded with **Manage** > **Pump Battery Change**; there is no **Actions** tab.
+The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä pariston vaihto kirjataan valitsemalla **Hallinta** > **Pumpun pariston vaihto**; **Toiminnot**-välilehteä ei ole.
 ```
 
 ### Extended Bolus function

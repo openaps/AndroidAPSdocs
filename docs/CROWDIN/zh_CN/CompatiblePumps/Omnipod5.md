@@ -1,11 +1,11 @@
 (omnipod5)=
 # Omnipod 5
 
-These instructions are for using **Omnipod 5** pods with **AAPS**.
+本说明介绍如何在 **AAPS** 中使用 **Omnipod 5** Pod。
 
 ```{admonition} In development
 :class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+Omnipod 5 驱动程序仍在开发中。它还不属于任何已发布的 **AAPS** 版本，只能在测试构建版本中运行。本页中的界面和步骤在发布前仍可能改变。
 ```
 
 ```{contents} Table of contents
@@ -14,245 +14,245 @@ The Omnipod 5 driver is in development. It is not part of a released **AAPS** ve
 ```
 
 (omnipod5-how-it-works)=
-## How AAPS uses Omnipod 5
+## AAPS 如何使用 Omnipod 5
 
-The Omnipod 5 driver works in almost the same way as the [Omnipod DASH driver](../CompatiblePumps/OmnipodDASH.md):
+Omnipod 5 驱动程序的工作方式与 [Omnipod DASH 驱动程序](../CompatiblePumps/OmnipodDASH.md)几乎相同：
 
-- **AAPS** connects to the pod over the phone's Bluetooth. No RileyLink or other bridge device is needed.
-- **AAPS** connects only to send a command (for example a bolus or a **TBR**) or to read the pod status, and disconnects right after.
-- **AAPS** controls the pod as a normal pump: it sets the basal rates, **TBRs**, boluses and **SMBs**. The pod's own automated mode is never used.
-- The doses and limits are the same as for DASH: boluses in 0.05 U steps, basal rates in 0.05 U/h steps (minimum 0.05 U/h), **TBRs** up to 30 U/h for up to 12 hours.
-- Extended boluses are not supported.
+- **AAPS** 通过手机的蓝牙连接 Pod。不需要 RileyLink 或其他桥接设备。
+- **AAPS** 只在发送命令（例如大剂量或 **TBR**）或读取 Pod 状态时才连接，完成后立即断开。
+- **AAPS** 像控制普通泵一样控制 Pod：它设置基础率、**TBR**、大剂量和 **SMB**。 Pod 自带的自动模式从不使用。
+- 剂量和限制与 DASH 相同：大剂量步长 0.05 U，基础率步长 0.05 U/h（最小 0.05 U/h），**TBR** 最高 30 U/h，最长 12 小时。
+- 不支持扩展大剂量。
 
-The main difference with DASH is the **personal certificate**. **AAPS** needs it to pair with an Omnipod 5 pod. You get it once, before you activate your first pod, by signing in with your GitHub account (see [Get your Omnipod 5 certificate](#omnipod5-certificate)).
+与 DASH 的主要区别是**个人证书**。 **AAPS** 需要它才能与 Omnipod 5 Pod 配对。您只需在激活第一个 Pod 之前用您的 GitHub 账户登录一次来获取它（见[获取您的 Omnipod 5 证书](#omnipod5-certificate)）。
 
 (omnipod5-requirements)=
 ## 要求
 
-- Omnipod 5 pods.
-- A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
-- A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
-- An internet connection on the phone the first time you activate a pod.
-- A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
+- Omnipod 5 Pod。
+- 一部支持低功耗蓝牙（Bluetooth Low Energy）的兼容 Android 手机（见[手机](../Getting-Started/Phones.md)）。
+- 包含 Omnipod 5 驱动程序的 **AAPS** 构建版本。
+- 一个已验证电子邮件地址、注册至少 7 天的 [GitHub 账户](#omnipod5-github-account)。
+- 第一次激活 Pod 时，手机需要连接互联网。
+- 一个受支持的[连续血糖监测（CGM）](../Getting-Started/CompatiblesCgms.md)设备，像平常一样连接到 **AAPS**。
 
-### Safety first
+### 安全第一
 
-Do not connect **AAPS** to a pod for the first time without:
+在没有以下物品时，请不要第一次将 **AAPS** 连接到 Pod：
 
-1. Spare pods (3 or more).
-2. Spare insulin and equipment for injections.
-3. A working Omnipod 5 controller or app, in case **AAPS** fails.
+1. 备用 Pod（3 个或更多）。
+2. 备用胰岛素和注射用品。
+3. 一个可用的 Omnipod 5 控制器或 App，以防 **AAPS** 出现故障。
 
-### The pod only talks to AAPS
+### Pod 只与 AAPS 通讯
 
-The device that activates a pod is the only device that can control it. Once **AAPS** has activated a pod, you cannot use your Omnipod 5 controller or app with that pod. Keep your controller or app anyway, as a backup for the next pod.
+激活 Pod 的设备是唯一能控制它的设备。一旦 **AAPS** 激活了某个 Pod，您就不能再用 Omnipod 5 控制器或 App 控制这个 Pod。仍请保留您的控制器或 App，作为下一个 Pod 的备用方案。
 
-### The pod keeps delivering insulin without AAPS
+### 没有 AAPS 时 Pod 也会继续输注胰岛素
 
-On activation, **AAPS** programs the basal rates of your active [**Profile**](../SettingUpAaps/YourAapsProfile.md) on the pod. **TBRs** set by **AAPS** run for a limited time. If the phone loses contact with the pod, the pod goes back to these basal rates when the **TBR** ends.
+激活时，**AAPS** 会把您当前激活的[**配置文件**](../SettingUpAaps/YourAapsProfile.md)中的基础率写入 Pod。 **AAPS** 设置的 **TBR** 只运行一段有限的时间。如果手机与 Pod 失去联系，**TBR** 结束后 Pod 会回到这些基础率。
 
-### Profile limits
+### 配置文件限制
 
-The same limits as for DASH apply:
+与 DASH 相同的限制适用：
 
-- **AAPS** profiles only support basal rates that start on the full hour. A rate starting at 09:30 must be moved to 09:00 or 10:00.
-- Basal rates of 0 U/h are not supported in a **Profile**. Use a zero **TBR**, **Disconnect pump** or **Suspend loop** instead.
+- **AAPS** 配置文件只支持从整点开始的基础率。从 09:30 开始的基础率必须移到 09:00 或 10:00。
+- **配置文件**中不支持 0 U/h 的基础率。请改用零临时基础率（**TBR**）、**断开泵连接**或**暂停闭环**。
 
 (omnipod5-select)=
-## Select Omnipod 5 in AAPS
+## 在 AAPS 中选择 Omnipod 5
 
-1. Open the **menu** (☰) in the top-left corner of the main screen and select **Configuration**.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
-3. The **Omnipod 5** card now shows two buttons:
-   - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
-   - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
+1. 打开主界面左上角的**菜单**（☰），选择**配置**。
+2. 点击 **胰岛素泵**，然后选择 **Omnipod 5**（*“Omnipod 5 的泵集成。”*）。
+3. **Omnipod 5** 卡片上现在显示两个按钮：
+   - **设置**打开 [Omnipod 5 设置](#omnipod5-settings)。
+   - **打开插件**打开 [Omnipod 5 泵界面](#omnipod5-pump-screen)。
 
-![The Omnipod 5 plugin selected in Configuration > Pump](../images/v4/Pumps/omnipod5_enabled.png)
+![在“配置 > 胰岛素泵”中选择的 Omnipod 5 插件](../images/v4/Pumps/omnipod5_enabled.png)
 
 (omnipod5-pump-screen)=
-## The Omnipod 5 pump screen
+## Omnipod 5 泵界面
 
-Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod 5** card. This is where you activate and deactivate pods, refresh the pod status and look at the pod history.
+通过 **管理** > **胰岛素泵** 打开它，或点击 **Omnipod 5** 卡片上的 **打开插件**。在这里您可以激活和停用 Pod、刷新 Pod 状态以及查看 Pod 历史。
 
-Without an active pod, the **Pod Status** field shows **No Active Pod** and the **Activate Pod** button is shown:
+没有激活的 Pod 时，**Pod状态** 字段显示 **没有活动的 Pod**，并显示 **激活Pod** 按钮：
 
-![The Omnipod 5 pump screen without an active pod](../images/v4/Pumps/omnipod5_pump_screen.png)
+![没有激活 Pod 时的 Omnipod 5 泵界面](../images/v4/Pumps/omnipod5_pump_screen.png)
 
-With an active pod, the screen shows the pod information and the **Deactivate Pod** button:
+有激活的 Pod 时，界面显示 Pod 信息和 **停用Pod** 按钮：
 
-![The Omnipod 5 pump screen with an active pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
+![有激活 Pod 时的 Omnipod 5 泵界面](../images/v4/Pumps/omnipod5_pump_screen_active.png)
 
-The fields and buttons are the same as on the DASH pump screen: see [Fields](#omnipod-dash-tab) and the button list below it. A few notes:
+字段和按钮与 DASH 泵界面相同：见[字段](#omnipod-dash-tab)及其下方的按钮列表。几点说明：
 
-- **Delivery Status** is only shown in engineering mode builds.
-- **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
-- There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- **输注状态**只在工程模式构建版本中显示。
+- 在 Pod 剩余胰岛素少于 50 单位之前，**储药器**显示 *超过 50.00 U 剩余*。之后它显示准确的剩余量。
+- Pod 出现故障后，**PDM 通知**字段会像 Omnipod 5 App 那样显示该故障，例如 *检测到堵塞*、*Pod 胰岛素已用完*、*Pod 已过期*、*Pod 已关闭*或 *Pod 错误*。
+- 没有暂停 Pod 的按钮。如需暂时停止输注胰岛素，请设置零临时基础率（**TBR**）。
 
-The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
+右上角的 **设置**（齿轮）图标打开 [Omnipod 5 设置](#omnipod5-settings)。
 
 (omnipod5-certificate)=
-## Get your Omnipod 5 certificate
+## 获取您的 Omnipod 5 证书
 
-**AAPS** needs a personal certificate to pair with Omnipod 5 pods. You get it once, by signing in with GitHub. After that, you can activate new pods without an internet connection.
+**AAPS** 需要一个个人证书才能与 Omnipod 5 Pod 配对。您只需用 GitHub 登录一次来获取它。之后，您可以在没有互联网连接的情况下激活新的 Pod。
 
-You do not have to start this step yourself: when you press **Activate Pod** and no certificate is installed yet, **AAPS** opens the **Import certificate** screen first.
+您不必自己开始这一步：当您按下 **激活Pod** 而还没有安装证书时，**AAPS** 会先打开 **导入证书** 界面。
 
 (omnipod5-github-account)=
-### Your GitHub account
+### 您的 GitHub 账户
 
-Use the GitHub account you use to build **AAPS**. The account must:
+请使用您构建 **AAPS** 时所用的 GitHub 账户。该账户必须：
 
-- have a **verified e-mail address**: you must have clicked the confirmation link that GitHub sent you,
-- be at least **7 days old**.
+- 有一个**已验证的电子邮件地址**：您必须点击过 GitHub 发给您的确认链接，
+- 注册至少 **7 天**。
 
-If you do not have a GitHub account yet, see [Building AAPS](../SettingUpAaps/BuildingAaps.md). Create it at least a week before you plan to start with Omnipod 5.
+如果您还没有 GitHub 账户，请见[构建（Building）AAPS](../SettingUpAaps/BuildingAaps.md)。请至少在计划开始使用 Omnipod 5 的一周前创建它。
 
-### Steps
+### 步骤
 
-1. Make sure the phone is connected to the internet. Open the Omnipod 5 pump screen and press **Activate Pod**.
+1. 确认手机已连接互联网。打开 Omnipod 5 泵界面并按 **激活Pod**。
 
-   If there is no internet connection, **AAPS** shows *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.* Connect the phone to the internet and press **Try again**.
+   如果没有互联网连接，**AAPS** 会显示 *无法连接。需要互联网连接才能获取您的 Omnipod 5 证书。*请将手机连接到互联网，然后按 **重试**。
 
-   ![The Import certificate screen without an internet connection](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
+   ![没有互联网连接时的导入证书界面](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
 
-2. The **Import certificate** screen opens and loads the **Connect O5 to AAPS** page. Read it and press **Sign in with GitHub**.
+2. **导入证书** 界面打开，并加载 **Connect O5 to AAPS** 页面。阅读该页面，然后按 **Sign in with GitHub**（用 GitHub 登录）。
 
-   Your GitHub login is only used for this step. It is not stored by **AAPS**.
+   您的 GitHub 登录信息只用于这一步。 **AAPS** 不会保存它。
 
-   ![The Connect O5 to AAPS page](../images/v4/Pumps/omnipod5_certificate_github.png)
+   ![Connect O5 to AAPS 页面](../images/v4/Pumps/omnipod5_certificate_github.png)
 
-3. The GitHub sign-in page opens: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager is the service that issues your certificate. Enter your GitHub username or e-mail address and your password, and press **Sign in**.
+3. GitHub 登录页面打开：*Sign in to GitHub to continue to OSAID Keymanager*。 OSAID Keymanager 是为您签发证书的服务。输入您的 GitHub 用户名或电子邮件地址和密码，然后按 **Sign in**。
 
-   ![The GitHub sign-in page](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
+   ![GitHub 登录页面](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
 
-4. If you use two-factor authentication on GitHub, confirm the sign-in the way you usually do. For example, open the GitHub Mobile app and enter the digits shown on the phone.
+4. 如果您在 GitHub 上使用双重身份验证，请按您平常的方式确认登录。例如，打开 GitHub Mobile App，输入手机上显示的数字。
 
-   ![The GitHub two-factor authentication page](../images/v4/Pumps/omnipod5_certificate_2fa.png)
+   ![GitHub 双重身份验证页面](../images/v4/Pumps/omnipod5_certificate_2fa.png)
 
-5. For a moment, *You are being redirected to the authorized application* is shown. Wait: you do not need to tap the link.
+5. 页面会短暂显示 *You are being redirected to the authorized application*。请等待：您不需要点击该链接。
 
-   ![The redirect page](../images/v4/Pumps/omnipod5_certificate_redirect.png)
+   ![重定向页面](../images/v4/Pumps/omnipod5_certificate_redirect.png)
 
-6. **AAPS** shows *Omnipod 5 certificate imported* and the activation wizard opens at the **Fill Pod** step. Continue with [Activate Pod](#omnipod5-activate-pod), step 2.
+6. **AAPS** 显示 *Omnipod 5 证书已导入*，激活向导在 **填充 Pod** 步骤打开。请继续[激活 Pod](#omnipod5-activate-pod)的第 2 步。
 
-GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) with *user:email* scope was authorized for your account. This is expected: the service only reads your e-mail address to check your account.
+GitHub 会给您发一封电子邮件，说明一个具有 *user:email* 权限范围的第三方应用（*OSAID Keymanager*）已获得您账户的授权。这是正常的：该服务只读取您的电子邮件地址来检查您的账户。
 
-![The GitHub e-mail after signing in](../images/v4/Pumps/omnipod5_certificate_github_email.png)
+![登录后 GitHub 发来的电子邮件](../images/v4/Pumps/omnipod5_certificate_github_email.png)
 
 ```{admonition} New phone or reinstall
 :class: note
-The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+证书加密保存在手机上。它不包含在导出的设置中。重新安装 **AAPS** 后或在新手机上，下次您按 **激活Pod** 时，**AAPS** 会要求您再次用 GitHub 登录。请确保那时手机已连接互联网。
 ```
 
 (omnipod5-activate-pod)=
 ## Activate Pod
 
-1. Open the Omnipod 5 pump screen (**Manage** > **Pump**) and press **Activate Pod**.
+1. 打开 Omnipod 5 泵界面（**管理** > **胰岛素泵**），然后按 **激活Pod**。
 
-   The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
+   第一次时，**AAPS** 会先要求您[获取证书](#omnipod5-certificate)。
 
-   If you have never activated a **Profile** in **AAPS** before, the wizard first shows the **Profile required** step: select the profile to apply on activation and continue.
+   如果您之前从未在 **AAPS** 中激活过**配置文件**，向导会先显示**需要配置文件**步骤：选择激活时要使用的配置文件，然后继续。
 
-2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. Do not remove the pod's needle cap yet.
+2. 在 **填充 Pod** 步骤中，给新 Pod 注入足够 3 天使用的胰岛素，**至少 80 单位**。注意听 Pod 发出的两声蜂鸣：表示已注入最少的 80 单位。即使听到两声蜂鸣后，也要把注射器里的胰岛素全部推完。暂时不要取下 Pod 的针帽。
 
-   ***NOTE:** Priming the pod uses about 3-10 units. Keep this in mind when you calculate the insulin you need for 3 days.*
+   ***注意：**Pod 充盈会用掉大约 3-10 单位。计算 3 天所需的胰岛素时请考虑这一点。*
 
-   Keep the new pod close to the phone and press **Next**.
+   把新 Pod 放在手机附近，然后按 **下一步**。
 
-   ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
+   ![填充 Pod 步骤](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. If you use more than one insulin in **AAPS**, the **Select Insulin** step is shown. **Will be activated** shows the insulin **AAPS** will use. If you filled the pod with a different insulin, press **Change** and select it. **AAPS** applies a **Profile Switch** with this insulin when the activation is finished. Press **Next**.
+3. 如果您在 **AAPS** 中使用不止一种胰岛素，会显示**选择胰岛素**步骤。**将被激活**显示 **AAPS** 将使用的胰岛素。如果您在 Pod 中注入的是另一种胰岛素，请按**更改**并选择它。激活完成后，**AAPS** 会用这种胰岛素执行一次**配置文件切换**。按**下一步**。
 
-   ![The Select Insulin step](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
+   ![选择胰岛素步骤](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. On the **Initialize Pod** step, **AAPS** pairs with the new pod and primes it. You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. Press **Next**.
+4. 在**初始化Pod**步骤中，**AAPS** 会与新的 Pod 配对并进行充盈。您会听到一声咔嗒声，然后是 Pod 自行充盈时的一连串滴答声。完成后会出现 **下一步** 按钮。按**下一步**。
 
-   ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
+   ![配对过程中的初始化 Pod 步骤](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![完成后的初始化 Pod 步骤](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
-   If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+   如果显示 *扫描失败*或*发现过多Pods*等错误，请按 **重试**。对于*发现过多Pods*，请先远离其他正在等待激活的 Pod。
 
-5. If you manage pump site rotation in **AAPS** (**Manage pump site rotation** in the [Site Rotation](#Aapsscreens-site-rotation) settings), the **Site location** step is shown. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. 如果您在 **AAPS** 中管理泵部位轮换（[部位轮换](#Aapsscreens-site-rotation)设置中的**管理泵部位轮换**），会显示**安装位置**步骤。在身体图上点击您要放置 Pod 的位置，然后按 **下一步**，或按 **跳过**。
 
-   ![The Site location step](../images/v4/Pumps/omnipod5_wizard_site_location.png)
+   ![安装位置步骤](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
-6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
+6. 准备输注部位：洗手，用肥皂和水或酒精棉片清洁皮肤，并让它完全晾干。
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. Press **Next**.
+   在 **贴上 Pod** 步骤中，取下 Pod 的针帽。如果输注导管或其他东西从 Pod 中伸出，请**停止**：按 **取消**，然后用新的 Pod 重新开始。如果一切正常，撕下背胶保护纸，把 Pod 贴在选好的部位。按**下一步**。
 
-   ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
+   ![贴上 Pod 步骤](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
-7. A dialog asks you to confirm: *When you press OK, the cannula will be inserted.* **Press OK only when the pod is attached to your body.**
+7. 一个对话框要求您确认：*按下确定后，将植入输注导管。***只有在 Pod 已贴在身上时才按确定。**
 
-   ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
+   ![植入输注导管前的确认](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. On the **Insert Cannula** step, **AAPS** sets your basal schedule and the pod inserts the cannula. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. Press **Next**.
+8. 在**植入输注导管**步骤中，**AAPS** 会设置您的基础率时间表，Pod 会插入输注导管。这可能需要 1-2 分钟。输注导管植入后，会出现 **下一步** 按钮。按**下一步**。
 
-   ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
+   ***注意：**在植入输注导管前捏起 Pod 附近的皮肤，有助于输注导管顺利植入。*
 
-   ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
+   ![正在进行的植入输注导管步骤](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![完成后的植入输注导管步骤](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. The **Pod Activated** step is shown. Check that the cannula has been inserted correctly. Change the pod if you think it has not. Press **Finish**.
+9. 显示 **Pod 已激活**步骤。检查输注导管是否已正确植入。如果您认为没有正确植入，请更换 Pod。按**完成**。
 
-   ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
+   ![Pod 已激活步骤](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
-10. The pump screen now shows your active pod, with **Pod Status** *Running*. **Activate Pod** is replaced by **Deactivate Pod**: you must deactivate the active pod before you can activate a new one.
+10. 泵界面现在显示您激活的 Pod，**Pod状态**为 *正在运行*。**激活Pod** 被 **停用Pod** 取代：您必须先停用当前的 Pod，才能激活新的 Pod。
 
-    ***NOTE:** Export your settings after each pod activation, and copy the file to a safe place off your phone (see [Export settings](../Maintenance/ExportImportSettings.md)).*
+    ***注意：**每次激活 Pod 后都请导出设置，并把文件复制到手机以外的安全位置（见[导出设置](../Maintenance/ExportImportSettings.md)）。*
 
-If an activation stopped after the pod was primed, pressing **Activate Pod** continues from the **Attach Pod** step.
+如果激活在 Pod 充盈后中断了，按 **激活Pod** 会从 **贴上 Pod** 步骤继续。
 
 (omnipod5-daily-use)=
-## Deactivating, alerts and pod history
+## 停用、警报和 Pod 历史
 
-These work in the same way as with DASH:
+这些功能与 DASH 的工作方式相同：
 
-- [Deactivate Pod](#omnipod-dash-deactivate-pod), and [Discarding a pod](#omnipod-dash-discard-pod) when the pod no longer responds.
-- [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
-- [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
-- [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [停用 Pod](#omnipod-dash-deactivate-pod)，以及在 Pod 不再响应时[丢弃 Pod](#omnipod-dash-discard-pod)。
+- 在**配置文件切换**后输注一直处于暂停状态时，[恢复胰岛素输注](#omnipod-dash-resuming-insulin-delivery)。
+- 对到期和低药量警报[静默 Pod 警报](#omnipod-dash-silencing-pod-alerts)。
+- [查看 Pod 历史](#omnipod-dash-view-pod-history)，包括驱动程序自行发送的小量*基础率校正*大剂量。
 
-A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
+Pod 在激活 72 小时后到期（**Pod有效期限**）。它会在 8 小时的宽限期内继续输注胰岛素，并在激活 80 小时后的 **Pod 硬性终止** 时停止。
 
 (omnipod5-settings)=
-## Omnipod 5 settings
+## Omnipod 5 设置
 
-Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
+通过 Omnipod 5 泵界面上的 **设置**（齿轮）图标打开，或通过 **配置** > **胰岛素泵** 中 **Omnipod 5** 卡片上的 **设置** 打开。
 
-The settings are the same as the DASH settings, in three sections:
+这些设置与 DASH 设置相同，分为三个部分：
 
-- [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
-- **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
+- [确认蜂鸣音](#omnipod-dash-settings)：Pod 在大剂量、基础率、**SMB** 和 **TBR** 时发出蜂鸣。
+- **警报**：到期提醒、到期警报和低药量警报。如果您在 Pod 激活期间更改它们，**AAPS** 会把新的警报设置发送到 Pod。
+- **通知**：当 **AAPS** 不确定 **TBR**、**SMB** 或大剂量是否已输注时，以及输注被暂停时，是否播放声音。
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+没有 **高级设置** 部分：Omnipod 5 不支持蓝牙绑定（bonding）。
 
 (omnipod5-troubleshooting)=
 ## 故障排除
 
-Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
+大多数问题与 DASH 相同：见[故障排除](#omnipod-dash-troubleshooting)和[蓝牙故障排除](../GettingHelp/BluetoothTroubleshooting.md)。以下问题是 Omnipod 5 特有的。
 
-### Certificate problems
+### 证书问题
 
-- *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
-- The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
-- *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
-- *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *无法连接。需要互联网连接才能获取您的 Omnipod 5 证书。*：请将手机连接到互联网，然后按 **重试**。
+- GitHub 登录被拒绝：请检查您 GitHub 账户的电子邮件地址是否已验证，以及账户是否已注册至少 7 天。
+- *导入证书出错*或*无法导入证书。请重试。*：回到泵界面，再次按 **激活Pod**。
+- *此设备的 WebView 不支持证书桥接。*：请从 Google Play 商店更新 **Android System WebView**，然后重试。
 
-### Uncertain commands
+### 不确定的命令
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+如果手机在发送命令时与 Pod 失去联系，**AAPS** 可能无法确定该命令是否已执行。这时它会显示一条通知，例如 *无法确认 SMB 大剂量（0.55 U）是否成功。请刷新 Pod 状态以确认或否认该命令。*
 
-Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
+当 Pod 在通讯范围内时，请在 Omnipod 5 泵界面上按 **刷新**。在不确定的命令被确认或否认之前，**AAPS** 不会发送新的大剂量或 **TBR**（*之前的剂量无法与 Pod 确认，因此没有发送新的剂量。*）。
 
-### Pod faults
+### Pod 故障
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Insulin delivery stopped. Change Pod now. Check your BG.*
+Pod 发生故障时，会停止输注胰岛素并发出蜂鸣。 **AAPS** 会显示一条带有故障代码的通知。泵界面上的 **PDM 通知**字段会像 Omnipod 5 App 那样告诉您发生了什么，例如 *检测到堵塞。胰岛素输注已停止。请立即更换 Pod。检查您的血糖。*
 
-Check your blood glucose, then [deactivate the pod](#omnipod-dash-deactivate-pod) and activate a new one. A failed pod cannot be used again.
+请检查您的血糖，然后[停用该 Pod](#omnipod-dash-deactivate-pod)，并激活一个新的 Pod。已失效的 Pod 不能再使用。
 
 (omnipod5-help)=
 ## 获取帮助途径
 
-The Omnipod 5 driver is made by volunteers. Read this page and the [Omnipod DASH page](../CompatiblePumps/OmnipodDASH.md) first. Then ask in the *#AAPS* channel on **Discord** ([invite link](https://discord.gg/4fQUWHZ4Mw)) or see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md). Report bugs on [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) with your [log files](../GettingHelp/AccessingLogFiles.md).
+Omnipod 5 驱动程序由志愿者开发。请先阅读本页和 [Omnipod DASH 页面](../CompatiblePumps/OmnipodDASH.md)。然后在 **Discord** 上的 *#AAPS* 频道提问（[邀请链接](https://discord.gg/4fQUWHZ4Mw)），或见[我可以在哪里获得帮助](../GettingHelp/WhereCanIGetHelp.md)。请在 [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) 上报告错误，并附上您的[日志文件](../GettingHelp/AccessingLogFiles.md)。

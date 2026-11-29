@@ -1,17 +1,17 @@
 (aapsclient-app)=
-# The AAPSClient app
+# AAPSClient 应用
 
-**AAPSClient** is the accessory app of **AAPS**: a companion app for a second phone — typically a caregiver's — that **follows** the person using **AAPS**. From **AAPS** version 4, the caregiver can also **control** the loop remotely through signed commands. Both phones communicate through your **Nightscout** site; no direct connection between the phones is needed.
+**AAPSClient** 是 **AAPS** 的配套应用：它安装在第二部手机上（通常是照护者的手机），用来**关注**使用 **AAPS** 的人。从 **AAPS** 版本 4 开始，照护者还可以通过已签名的命令远程**控制**闭环。两部手机通过您的 **Nightscout** 网站通讯；两部手机之间不需要直接连接。
 
 ```{admonition} Wording used on this page
 :class: note
-- **Client** = a phone running **AAPSClient**.
-- **Master** = the main **AAPS** phone that owns the pump and runs the loop.
+- **客户端** = 运行 **AAPSClient** 的手机。
+- **主机** = 连接泵并运行闭环的 **AAPS** 主手机。
 ```
 
 ```{admonition} Which devices can run AAPSClient?
 :class: note
-From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. See the [table of downloads by device](#aapsclient-platforms).
+从 **AAPS** 版本 4 开始，**AAPSClient** 可以在 Android 手机和平板电脑、Wear OS 手表以及电脑（Windows、Mac 和 Linux）上运行。 iPhone 上没有现成的下载文件：您需要自己构建应用。请参阅[按设备分类的下载表](#aapsclient-platforms)。
 ```
 
 ```{contents} Table of contents
@@ -19,132 +19,132 @@ From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on W
 :local: true
 ```
 
-## What AAPSClient is (and is not)
+## AAPSClient 是什么（以及不是什么）
 
-**AAPSClient** looks and feels like **AAPS**, but it has **no loop of its own**:
+**AAPSClient** 的外观和使用感受与 **AAPS** 相似，但它**没有自己的闭环**：
 
-- It contains **no APS algorithm**, no **Objectives**, and **no pump drivers** — it never doses on its own.
-- The plugins used only by the main app (**SMS Communicator**, **Tidepool**, **Open Humans**) are not included either.
-- What it *does* contain: **NSClientV3** synchronization, the BG-source plugins, **xDrip+** broadcasting, and the **Wear OS** / **Garmin** connectors — everything needed to follow and to relay commands. A **Garmin** watch connected to a client can show the data, but carbs it sends are not entered and it cannot connect or disconnect the pump: the client shows a message, and you enter them in **AAPS** instead.
+- 它**没有 APS 算法**，没有**目标**（Objectives），也**没有泵驱动程序**——它从不自行输注胰岛素。
+- 只有主应用使用的插件（**SMS 短信通讯器**、**Tidepool**、**Open Humans**）也不包含在内。
+- 它*包含*的内容：**NSClientV3** 同步、血糖来源插件、**xDrip+** 广播，以及 **Wear OS** / **Garmin** 连接器——这些是关注闭环和转发命令所需的全部功能。连接到客户端的 **Garmin** 手表可以显示数据，但它发送的碳水化合物不会被录入，它也不能连接或断开泵：客户端会显示一条消息，您需要改为在 **AAPS** 中输入。
 
-Everything you trigger from **AAPSClient** is checked, capped, confirmed and **executed by the master** (the phone with the pump). The dedicated [Master ↔ Client control](ClientMasterControl.md) page explains how this works: how to pair the two phones, how the master writes the confirmation text you see, how a bolus started on the client is delivered, and what happens when the master is offline.
+您从 **AAPSClient** 触发的所有操作都会被检查、限制、确认，并**由主机执行**（主机是连接泵的手机）。专门的[主机 ↔ 客户端控制](ClientMasterControl.md)页面说明了它的工作方式：如何配对两部手机，主机如何生成您看到的确认文字，在客户端启动的大剂量如何输注，以及主机离线时会发生什么。
 
-## Versions: AAPSClient, AAPSClient2 and AAPSClient3
+## 版本：AAPSClient、AAPSClient2 和 AAPSClient3
 
-Up to three client apps can be installed side by side on the same follower phone, each following a **different** person: **AAPSClient** (yellow owl icon), **AAPSClient2** (blue owl) and — new in **AAPS** version 4 — **AAPSClient3** (green owl). They are functionally identical. Only the name and the color differ (app icon, widget background and the status section on the home screen), so you can tell them apart. Each app is paired with its own master. See [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions) for details.
+同一部关注者手机上最多可以同时安装三个客户端应用，每个应用关注**不同**的人：**AAPSClient**（黄色猫头鹰图标）、**AAPSClient2**（蓝色猫头鹰），以及 **AAPS** 版本 4 中新增的 **AAPSClient3**（绿色猫头鹰）。它们的功能完全相同。只有名称和颜色不同（应用图标、小部件背景和主界面上的状态区域），这样您可以区分它们。每个应用与它自己的主机配对。详情请参阅[关于 AAPSClient、AAPSClient2 和 AAPSClient3](#remotecontrol-aapsclient-versions)。
 
 (aapsclient-platforms)=
-## Getting the app
+## 获取应用
 
-All the ready-made files are in the *Assets* list of the latest release on [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (click *Assets* at the bottom of the release to expand it). In the table, *x.y.z* stands for the version number. Choose the file that matches your device:
+所有现成的文件都在 [GitHub](https://github.com/nightscout/AndroidAPS/releases/) 上最新发布版本的 *Assets* 列表中（点击发布版本底部的 *Assets* 将其展开）。在表格中，*x.y.z* 代表版本号。请选择与您的设备相符的文件：
 
-| Device                  | File to download                    | 备注                                                                                                                                                                                           |
-| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Install it like the main app: see [Download and installation of AAPSClient](#RemoteControl_aapsclient) and [Transferring and installing](../SettingUpAaps/TransferringAndInstallingAaps.md). |
-| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Goes with the AAPSClient app on the phone. See [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md).                                                                                          |
-| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                                    |
-| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                                       |
-| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                                        |
-| iPhone                  | 无                                   | There is no App Store version and no download. You build the app yourself, see [AAPSClient on an iPhone](#aapsclient-iphone).                                                                |
+| 设备                   | 要下载的文件                              | 备注                                                                                                                        |
+| -------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Android 手机或平板电脑      | `app-aapsclient-release_x.y.z.apk`  | 像安装主应用一样安装：请参阅[AAPSClient 的下载和安装](#RemoteControl_aapsclient)以及[传输和安装](../SettingUpAaps/TransferringAndInstallingAaps.md)。 |
+| Wear OS 手表           | `wear-aapsclient-release_x.y.z.apk` | 与手机上的 AAPSClient 应用配合使用。请参阅 [Wear OS 智能手表](../WearOS/WearOsSmartwatch.md)。                                                |
+| Windows 电脑           | `AAPSClient-x.y.z.msi`              | 打开该文件即可安装。                                                                                                                |
+| Mac                  | `AAPSClient-x.y.z.dmg`              | 请参阅表格下方关于 macOS 的说明。                                                                                                      |
+| Linux（Debian、Ubuntu） | `aapsclient_x.y.z_amd64.deb`        | 使用您的软件包管理器安装。                                                                                                             |
+| iPhone               | 无                                   | 没有 App Store 版本，也没有下载文件。您需要自己构建应用，请参阅[iPhone 上的 AAPSClient](#aapsclient-iphone)。                                          |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. It is a second client app that installs next to the first one, so one device can follow two people (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** is not in the release assets: build it yourself ([build variants](#browserbuild-variant)).
+**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. 它是第二个客户端应用，可以安装在第一个应用旁边，这样一台设备就可以关注两个人（请参阅[关于 AAPSClient、AAPSClient2 和 AAPSClient3](#remotecontrol-aapsclient-versions)）。 **AAPSClient3** 不在发布文件（Assets）中：请自己构建（[构建变体](#browserbuild-variant)）。
 
-**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Leave them out.
+**要忽略的文件：***pumpcontrol* 文件（`app-pumpcontrol-release_…`、`wear-pumpcontrol-release_…`）不是客户端。请不要使用它们。
 
-**Mac: the first start.** The app is not notarized by Apple, so macOS blocks it the first time you open it. Click *Done*, then open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*.
+**Mac：首次启动。**该应用没有经过 Apple 公证（notarized），所以第一次打开时 macOS 会阻止它。点击*完成*，然后打开*系统设置 → 隐私与安全性*，向下滚动并点击*仍要打开*。
 
-**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. Set up **Nightscout** in the client, then on the master add the client with a **PIN** and type the 8-digit PIN in the client (**Pair with master**). See [Pairing with the master](#aapsclient-pairing-with-the-master).
+**电脑：如何连接。**电脑没有摄像头，所以无法扫描二维码。在客户端中设置好 **Nightscout**，然后在主机上用 **PIN 码**添加客户端，并在客户端中（**与主机配对**）输入 8 位 PIN 码。请参阅[与主机配对](#aapsclient-pairing-with-the-master)。
 
-**Same version everywhere.** The master and all its clients must run the same **AAPS** version. When you update the master, update the clients too.
+**所有设备使用相同版本。**主机和它的所有客户端必须运行相同的 **AAPS** 版本。更新主机时，也请更新客户端。
 
 (aapsclient-iphone)=
-### AAPSClient on an iPhone
+### iPhone 上的 AAPSClient
 
-There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
+App Store 中没有 **AAPSClient**，也没有现成的文件可下载，所以您需要自己构建应用：
 
-- You need a Mac with **Xcode** and an Apple developer account.
-- The project is the `ios` folder of the [AndroidAPS repository on GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
-- A build for a real iPhone is signed with your own Apple developer team. A build for the iPhone simulator does not need one.
-- There is no step-by-step guide yet. This page will be updated when there is one.
+- 您需要一台装有 **Xcode** 的 Mac 和一个 Apple 开发者账户。
+- 项目位于 [GitHub 上的 AndroidAPS 仓库](https://github.com/nightscout/AndroidAPS/tree/master/ios)的 `ios` 文件夹中。
+- 用于真实 iPhone 的构建版本需要用您自己的 Apple 开发者团队签名。用于 iPhone 模拟器的构建版本不需要签名。
+- 目前还没有分步指南。有了指南后，本页会更新。
 
-The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
+iPhone 版本与其他版本一样与主机配对。与电脑版本不同，iPhone 可以用摄像头扫描主机的二维码。
 
-## First start: a shorter Setup Wizard
+## 首次启动：更短的设置向导
 
-On first start **AAPSClient** runs the same **Setup Wizard** you know from **AAPS**, but with far fewer steps — there is no profile, insulin, pump, APS or objectives configuration on a follower:
+首次启动时，**AAPSClient** 会运行您在 **AAPS** 中熟悉的同一个**设置向导**，但步骤少得多——关注者手机上没有配置文件、胰岛素、泵、APS 或目标的设置：
 
-1. **Welcome**, **license agreement**, **permissions** and **master password** — identical to the main app, see the [AAPS Setup Wizard](../SettingUpAaps/SetupWizard.md).
-2. The client does **not** ask for **units** or the **low/high marks**: it takes them from the main phone as soon as it is connected to Nightscout. You can see them later in **Settings**, where a small **phone icon** shows that they are [synchronized with the main phone](#client-master-config-prefs). They can only be edited while the master is reachable.
-3. **Set up from the master** — on the master, open **Manage → Authorized clients**, add this phone with a **QR code** and tap **Scan the QR code** here. One scan sets up Nightscout with a token of this phone's own and, with a code that pairs, also pairs the phone. The phone also takes the name it was added with on the master as its instance name (letters with accents become plain letters, "Miloš" becomes "Milos"). **After the scan, the setup is finished**: the wizard closes, because the next steps would only show what the code did. Without a QR code, skip this step. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
+1. **欢迎**、**许可协议**、**权限**和**主密码**——与主应用相同，请参阅 [AAPS 设置向导](../SettingUpAaps/SetupWizard.md)。
+2. 客户端**不会**询问**单位**或**低值/高值标记**：一旦连接到 Nightscout，它就会从主手机获取这些设置。之后您可以在**设置**中看到它们，一个小的**手机图标**表示它们[与主手机同步](#client-master-config-prefs)。只有在能连接到主机时，才能编辑这些设置。
+3. **从主机进行设置**——在主机上打开**管理 → 已授权的客户端**，用**二维码**添加这部手机，然后在这里点击**扫描该二维码**。扫描一次即可用这部手机自己的令牌设置好 Nightscout；如果二维码带有配对功能，还会同时完成手机配对。手机还会把在主机上添加它时使用的名称作为它的实例名称（带重音的字母会变成普通字母，“Miloš”会变成“Milos”）。**扫描后，设置即完成**：向导会关闭，因为后面的步骤只会显示二维码已经完成的设置。如果没有二维码，请跳过这一步。（电脑上不行：电脑没有摄像头，请参阅[获取应用](#aapsclient-platforms)。）
 
-   ![The Set up from the master step with the Scan the QR code button](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
+   ![带有“扫描该二维码”按钮的“从主机进行设置”步骤](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Communication** — the plugin list only offers what a follower needs (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token, with **websockets** enabled — exactly as described in [Synchronization](#RemoteControl_aapsclient). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+4. **通讯**——插件列表只提供关注者需要的插件（NSClientV3、xDrip+、Wear、外部配套应用、Garmin）。如果您没有扫描二维码，请启用 **NSClientV3**，输入与主手机**相同的 Nightscout URL** 和一个访问令牌，并启用 **websockets**——完全按照[同步](#RemoteControl_aapsclient)中的说明操作。在 **AAPSClient** 中使用远程控制时，两部手机都**必须**启用 websockets。
 
-   ![Communication step on the client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
+   ![客户端上的“通讯”步骤](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
-5. **Pair with master** — this step exists **only** on the client. It connects this device to the master over the secure command channel, with the PIN, and takes the name the phone was added with on the master, like the QR code. **After the pairing, the setup is finished.** You can also skip it and pair at any time later from **Manage → Pair with master**.
+5. **与主机配对**——这一步**只**在客户端上出现。它使用 PIN 码，通过安全的命令通道把这部设备连接到主机，并像二维码一样，使用在主机上添加手机时的名称。**配对后，设置即完成。**您也可以跳过这一步，之后随时在**管理 → 与主机配对**中配对。
 
-   ![Pair with master step in the client wizard](../images/v4/AapsClient/aapsclient_wizard_pair_step.png)
+   ![客户端向导中的“与主机配对”步骤](../images/v4/AapsClient/aapsclient_wizard_pair_step.png)
 
-6. **Who is using this phone?** — only when you did not pair in the wizard: the name of the person using this phone. It tells this instance apart in reports and synchronization.
+6. **谁在使用此手机？**——只在您没有在向导中配对时出现：填写使用这部手机的人的名字。它用来在报告和同步中区分这个实例。
 
 (aapsclient-pairing-with-the-master)=
 
-## Pairing with the master
+## 与主机配对
 
-On the **master**, open **Manage → Authorized clients** and add a client. There are two ways to pair:
+在**主机**上打开**管理 → 已授权的客户端**，然后添加一个客户端。配对有两种方式：
 
-- **With a QR code** (the quickest, if the phone has a camera): scan the code in the wizard step "**Set up from the master**" or from **Manage → Pair with master → Scan QR code**, and confirm with "**Use**". It sets up Nightscout too.
-- **With the PIN**: on the **client**, open the wizard step above (or **Manage → Pair with master**), type the one-time PIN shown on the master and press "**Pair**". The client then shows who it is about to trust — confirm with "**Pair**":
+- **使用二维码**（如果手机有摄像头，这是最快的方式）：在向导步骤“**从主机进行设置**”中，或在**管理 → 与主机配对 → 扫描二维码**中扫描二维码，然后点击“**使用**”确认。它也会设置好 Nightscout。
+- **使用 PIN 码**：在**客户端**上打开上述向导步骤（或**管理 → 与主机配对**），输入主机上显示的一次性 PIN 码，然后点击“**配对**”。然后客户端会显示它将要信任的设备——请点击“**配对**”确认：
 
-![Confirmation on the client before completing the pairing](../images/v4/AapsClient/aapsclient_pair_confirm.png)
+![完成配对前客户端上的确认界面](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-From the wizard, a successful pairing finishes the setup and opens the home screen. On the master the client appears as **Active** in the [Authorized clients](#client_master_master_setup) list. Afterwards, **Manage → Pair with master** shows "*Already paired*", the phone's role and whether hardened mode is on:
+在向导中，配对成功后设置即完成，并打开主界面。在主机上，该客户端会在[已授权的客户端](#client_master_master_setup)列表中显示为**已激活**。之后，**管理 → 与主机配对**会显示“*已配对*”、手机的角色以及强化模式是否开启：
 
-![Manage → Pair with master on a paired client: Already paired, Role: Caregiver, Hardened mode on](../images/v4/ClientMaster/pair_with_master_client.png) The full pairing procedure, security details and troubleshooting are on [Master ↔ Client control](#client_master_client_setup).
+![已配对客户端上的“管理 → 与主机配对”：已配对，角色：照护者，强化模式开启](../images/v4/ClientMaster/pair_with_master_client.png) 完整的配对步骤、安全细节和故障排除请参阅[主机 ↔ 客户端控制](#client_master_client_setup)。
 
-After pairing, the client gets a Nightscout token of its own from the master (if the master has an admin token), with only the rights a client needs, and stops using the token you may have entered. **AAPSClient** never writes treatments or BG to Nightscout itself: everything it does is sent to the master, which writes it. See [The client's own Nightscout token](#client-master-control-own-token).
+配对后，客户端会从主机获得它自己的 Nightscout 令牌（如果主机有管理员令牌），这个令牌只有客户端需要的权限；之后客户端不再使用您之前可能输入的令牌。 **AAPSClient** 从不自己向 Nightscout 写入治疗或血糖数据：它所做的一切都会发送给主机，由主机写入。请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
 
-The master decides what this phone may do with its **[role](#client-master-control-roles)** (Read-only, Meals, Caregiver or Admin). **Manage → Pair with master** shows the phone's role.
+主机通过这部手机的**[角色](#client-master-control-roles)**（只读、餐食、照护者或管理员）决定它可以做什么。**管理 → 与主机配对**会显示手机的角色。
 
-## The home screen
+## 主界面
 
-The client's home screen mirrors the followed loop:
+客户端的主界面显示所关注闭环的内容：
 
-![AAPSClient home screen](../images/v4/AapsClient/aapsclient_home.png)
+![AAPSClient 主屏幕](../images/v4/AapsClient/aapsclient_home.png)
 
-- **BG, graphs, IOB/COB and profile** come from Nightscout, just as the master uploaded them.
-- The **loop status** shown is the **master's** (a client has no loop of its own). Until the client has received the master's running mode from Nightscout, the running mode chip shows a **question mark** (unknown).
-- The **status card** shows the **followed pump's** reservoir and battery and the uploader battery, taken from the Nightscout device status — a client has no pump, so there is no local pump status and no pump management anywhere in the app.
-- The bottom bar offers **Treatments**, **Scenes** and **Manage** once the client is paired (only **Manage** before pairing) — there are no pump or objectives tabs.
+- **血糖、图表、IOB/COB 和配置文件**来自 Nightscout，与主机上传的内容完全一致。
+- 显示的**闭环状态**是**主机的**闭环状态（客户端没有自己的闭环）。在客户端从 Nightscout 收到主机的运行模式之前，运行模式标签会显示一个**问号**（未知）。
+- **状态卡片**显示**所关注的泵**的储药器和电池，以及上传器的电池，这些数据来自 Nightscout 的设备状态——客户端没有泵，所以应用中没有本地泵状态，也没有任何泵管理功能。
+- 客户端配对后，底部栏提供**治疗**、**情景**和**管理**（配对前只有**管理**）——没有泵或目标选项卡。
 
-## Treatments and actions
+## 治疗和操作
 
-Everything under **Manage** works like on the main app, with one important difference: on a client, actions that would change therapy (bolus, carbs, temp targets, scenes…) are **hidden until the device is paired**, and once paired they are **relayed to the master** for confirmation and execution — see [Using remote control](#client-master-control).
+**管理**下的所有功能与主应用相同，但有一个重要区别：在客户端上，会改变治疗的操作（大剂量、碳水化合物、临时目标、情景……）**在设备配对之前是隐藏的**；配对后，这些操作会**转发给主机**进行确认和执行——请参阅[使用远程控制](#client-master-control)。
 
-The **Profile** entry is the exception: it is shown even on an **unpaired** client, but opens **view-only** — the client shows the profiles it receives through Nightscout (it needs them for its own calculations), without edit or activate buttons. Once the client is **paired**, the profile list is synchronized with the master and you can edit and activate profiles from the client like any other remote action.
+**配置文件**入口是例外：即使在**未配对**的客户端上也会显示，但以**只读**方式打开——客户端显示它通过 Nightscout 收到的配置文件（它自己的计算需要这些配置文件），但没有编辑或激活按钮。客户端**配对**后，配置文件列表会与主机同步，您可以像其他远程操作一样，在客户端上编辑和激活配置文件。
 
-On an **unpaired** client, **Manage** only offers **Profile** and **Pair with master**:
+在**未配对**的客户端上，**管理**只提供**配置文件**和**与主机配对**：
 
-![The Manage screen on an unpaired client: only Profile and Pair with master](../images/v4/AapsClient/aapsclient_manage_unpaired.png)
+![未配对客户端上的“管理”界面：只有“配置文件”和“与主机配对”](../images/v4/AapsClient/aapsclient_manage_unpaired.png)
 
-The red banner "*Master device unreachable. Editing is disabled until the connection is restored.*" also appears on an unpaired client. This is expected: there is no master to reach yet. The banner disappears once the client is paired and the master is online.
+红色横幅“*主机设备无法访问。连接恢复前编辑功能已禁用。*”在未配对的客户端上也会出现。这是正常的：此时还没有可以连接的主机。客户端配对且主机在线后，横幅就会消失。
 
-Once the client is paired, the therapy actions appear:
+客户端配对后，治疗操作就会出现：
 
-![The Manage screen on a paired client, including the Pair with master entry](../images/v4/AapsClient/aapsclient_manage.png)
+![已配对客户端上的“管理”界面，包括“与主机配对”入口](../images/v4/AapsClient/aapsclient_manage.png)
 
-There is **no Pump entry** — a client has no pump.
+**没有泵入口**——客户端没有泵。
 
-If the master is not reachable, the same banner appears on a paired client: the therapy actions are greyed out, and anything you try is blocked before it is sent. The client notices that the master is offline when you try an action, and re-enables the actions once the master is back online.
+如果无法连接到主机，已配对的客户端上也会出现同样的横幅：治疗操作会变灰，您尝试的任何操作在发送前都会被阻止。当您尝试一个操作时，客户端会发现主机离线；主机重新在线后，客户端会重新启用这些操作。
 
-![The Manage screen on a paired client while the master is offline: actions greyed out under the banner](../images/v4/AapsClient/aapsclient_manage_master_offline.png)
+![主机离线时已配对客户端上的“管理”界面：横幅下方的操作变灰](../images/v4/AapsClient/aapsclient_manage_master_offline.png)
 
-## Settings synchronized with the master
+## 与主机同步的设置
 
-The active plugin **configuration** and many **preferences** are kept in sync between the master and its paired clients; synced items are marked with a small **phone icon** and are disabled (with a "*Master device unreachable*" banner) while the master cannot be reached. This is described in [Changing configuration and preferences](#client-master-config-prefs).
+主机与已配对的客户端之间会保持当前插件**配置**和许多**首选项**同步；同步的项目会用一个小的**手机图标**标记，在无法连接到主机时会被禁用（并显示“*主机设备无法访问*”横幅）。这在[更改配置和首选项](#client-master-config-prefs)中有说明。
 
-## AAPSClient on a smartwatch
+## 智能手表上的 AAPSClient
 
-A Wear OS watch can be paired with the **client** phone; its actions are relayed through the client to the master. See [Wear OS](../WearOS/WearOsSmartwatch.md) and the [smartwatch options in Remote control](#RemoteControl_smartwatches).
+Wear OS 手表可以与**客户端**手机配对；手表上的操作会通过客户端转发给主机。请参阅 [Wear OS](../WearOS/WearOsSmartwatch.md) 和[远程控制中的智能手表选项](#RemoteControl_smartwatches)。

@@ -9,7 +9,7 @@
 
 人的胰腺不仅能调节血糖，还有很多其他功能。然而，**“人工胰腺系统”（APS）**通常是指能自动地将血糖水平保持在健康范围内的系统。
 
-要实现这样的功能一般来说需要持续检测 **血糖水平**，用检测到的血糖值来 **测算（预测）** 并输注合适计量的**胰岛素**。每隔几分钟就重复一次这样的过程，7×24小时全天候运行。当需要人工干预或关注时，系统通过**警报**提示用户。该系统通常由**血糖仪**、**胰岛素泵**以及**控制设备**组成。在**AAPS**及其他开源闭环系统中，控制器通常是手机上的应用程序。多数商用闭环系统的程序内置在泵体中，手机 App 主要用于查看与操作。
+要实现这样的功能一般来说需要持续检测 **血糖水平**，用检测到的血糖值来 **测算（预测）** 并输注合适计量的**胰岛素**。每隔几分钟就重复一次这样的过程，7×24小时全天候运行。当需要干预或注意时，系统通过**警报**和**提醒**通知用户。该系统通常由**血糖仪**、**胰岛素泵**以及**控制设备**组成。在**AAPS**及其他开源闭环系统中，控制器通常是手机上的应用程序。多数商用闭环系统的程序内置在泵体中，手机 App 主要用于查看与操作。
 
 如果想了解闭环系统的发展背景与工作原理，可将这篇 2022 年综述文献作为入门参考资料。请注意，该文献发表早于当前主流闭环系统，不可作为现有产品的操作指南：
 
@@ -81,7 +81,7 @@ AAPS的“中枢”是您自己构建的 **应用程序**。构建过程有详�
 - 通过使用由**AAPS**控制的安卓手机，可以更方便地集中管理糖尿病设备（包括动态血糖仪和胰岛素泵等）。
 
 
-Ultimately, **AAPS** can empower individuals to better manage their diabetes, resulting in stable blood sugars and improved long term health outcomes.
+最终，**AAPS** 可以帮助人们更好地管理糖尿病，使血糖更稳定，并改善长期健康结果。
 
 ### 具体优势包括：
 
@@ -148,41 +148,41 @@ Aaps支持多种监控渠道（Sugarmate、Dexcom Follow、xDrip、Android Auto 
 
 ## AAPS与其他闭环系统的比较
 
-截至2023年6月，主流的开源闭环系统主要有四个：[OpenAPS](https://openaps.readthedocs.io/)、**AAPS**、[Loop](https://loopkit.github.io/loopdocs/#what-is-loop) 和 Trio（原FreeAPS X）。不同系统的功能差异见下表：
+截至 2023 年 6 月 25 日，主要的开源闭环系统有四个：[OpenAPS](https://openaps.readthedocs.io/)、**AAPS**、[Loop](https://loopkit.github.io/loopdocs/#what-is-loop) 和 [Trio](https://triodocs.org)（原 FreeAPS X）。不同系统的功能差异见下表：
 
 
-| Device type | 名称                                                               | [AAPS](https://wiki.aaps.app)     | [闭环（Loop）](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)      |
-| ----------- | ---------------------------------------------------------------- | --------------------------------- | ----------------------------------------------- | ----------------------------------------------------- | --------------------------------- |
-| 手机          | 安卓                                                               | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| 手机          | iPhone                                                           | ![不可用](../images/unavailable.png) | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| Rig         | 微电脑 (1)                                                          | ![不可用](../images/unavailable.png) | ![不可用](../images/unavailable.png)               | ![可用](../images/available.png)                        | ![不可用](../images/unavailable.png) |
-| PUMP        | [丹纳 I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| PUMP        | [丹纳 RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)               | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| PUMP        | [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)               | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| PUMP        | [Omnipod (Dash)](../CompatiblePumps/OmnipodDASH.md)              | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| PUMP        | [Omnipod (Eros)](../CompatiblePumps/OmnipodEros.md)              | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| PUMP        | [Diaconn G8](../CompatiblePumps/DiaconnG8.md)                    | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| PUMP        | [EOPatch 2](../CompatiblePumps/EOPatch2.md)                      | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| PUMP        | [Medtrum TouchCare Nano 200U](../CompatiblePumps/MedtrumNano.md) | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| PUMP        | [移宇 TouchCare 300U](../CompatiblePumps/MedtrumNano.md)           | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| PUMP        | [罗氏 Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)        | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| PUMP        | [罗氏 Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)       | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| PUMP        | [老版美敦力（Older Medtronic）](../CompatiblePumps/MedtronicPump.md)    | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![可用](../images/available.png)                        | ![可用](../images/available.png)    |
-| PUMP        | [Equil 5.3](../CompatiblePumps/Equil5.3.md)                      | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| PUMP        | [CareLevo](../CompatiblePumps/CareLevo.md)                       | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| PUMP        | [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)                | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| CGM         | [Dexcom G7/One+/Stelo](../CompatibleCgms/DexcomG7.md)            | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| CGM         | [德康 One](../CompatibleCgms/DexcomG6.md)                          | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| CGM         | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                       | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![可用](../images/available.png)                        | ![可用](../images/available.png)    |
-| CGM         | [Libre 3/3+](../CompatibleCgms/Libre3.md)                        | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| CGM         | [Libre 2/2+](../CompatibleCgms/Libre2.md)                        | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| CGM         | [Libre 1](../CompatibleCgms/Libre1.md)                           | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| CGM         | [Eversense](../CompatibleCgms/Eversense.md)                      | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
-| CGM         | [MM640g/MM630g](../CompatibleCgms/MM640g.md)                     | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| CGM         | [PocTech](../CompatibleCgms/PocTech.md)                          | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| CGM         | [欧泰 (Ottai)](../CompatibleCgms/OttaiM8.md)                       | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| CGM         | [Syai Tag](../CompatibleCgms/SyaiTagX1.md)                       | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
-| CGM         | [Nightscout 作为血糖数据源](../CompatibleCgms/CgmNightscoutUpload.md)   | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![可用](../images/available.png)                        | ![可用](../images/available.png)    |
+| 设备类型 | 名称                                                               | [AAPS](https://wiki.aaps.app)     | [闭环（Loop）](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)      |
+| ---- | ---------------------------------------------------------------- | --------------------------------- | ----------------------------------------------- | ----------------------------------------------------- | --------------------------------- |
+| 手机   | 安卓                                                               | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| 手机   | iPhone                                                           | ![不可用](../images/unavailable.png) | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| Rig  | 微电脑 (1)                                                          | ![不可用](../images/unavailable.png) | ![不可用](../images/unavailable.png)               | ![可用](../images/available.png)                        | ![不可用](../images/unavailable.png) |
+| PUMP | [丹纳 I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| PUMP | [丹纳 RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)               | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| PUMP | [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)               | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| PUMP | [Omnipod (Dash)](../CompatiblePumps/OmnipodDASH.md)              | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| PUMP | [Omnipod (Eros)](../CompatiblePumps/OmnipodEros.md)              | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| PUMP | [Diaconn G8](../CompatiblePumps/DiaconnG8.md)                    | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| PUMP | [EOPatch 2](../CompatiblePumps/EOPatch2.md)                      | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| PUMP | [Medtrum TouchCare Nano 200U](../CompatiblePumps/MedtrumNano.md) | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| PUMP | [移宇 TouchCare 300U](../CompatiblePumps/MedtrumNano.md)           | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| PUMP | [罗氏 Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)        | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| PUMP | [罗氏 Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)       | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| PUMP | [老版美敦力（Older Medtronic）](../CompatiblePumps/MedtronicPump.md)    | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![可用](../images/available.png)                        | ![可用](../images/available.png)    |
+| PUMP | [Equil 5.3](../CompatiblePumps/Equil5.3.md)                      | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| PUMP | [CareLevo](../CompatiblePumps/CareLevo.md)                       | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| PUMP | [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)                | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| CGM  | [Dexcom G7/One+/Stelo](../CompatibleCgms/DexcomG7.md)            | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| CGM  | [德康 One](../CompatibleCgms/DexcomG6.md)                          | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| CGM  | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                       | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![可用](../images/available.png)                        | ![可用](../images/available.png)    |
+| CGM  | [Libre 3/3+](../CompatibleCgms/Libre3.md)                        | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| CGM  | [Libre 2/2+](../CompatibleCgms/Libre2.md)                        | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| CGM  | [Libre 1](../CompatibleCgms/Libre1.md)                           | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| CGM  | [Eversense](../CompatibleCgms/Eversense.md)                      | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![不可用](../images/unavailable.png)                     | ![可用](../images/available.png)    |
+| CGM  | [MM640g/MM630g](../CompatibleCgms/MM640g.md)                     | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| CGM  | [PocTech](../CompatibleCgms/PocTech.md)                          | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| CGM  | [欧泰 (Ottai)](../CompatibleCgms/OttaiM8.md)                       | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| CGM  | [Syai Tag](../CompatibleCgms/SyaiTagX1.md)                       | ![可用](../images/available.png)    | ![不可用](../images/unavailable.png)               | ![不可用](../images/unavailable.png)                     | ![不可用](../images/unavailable.png) |
+| CGM  | [Nightscout 作为血糖数据源](../CompatibleCgms/CgmNightscoutUpload.md)   | ![可用](../images/available.png)    | ![可用](../images/available.png)                  | ![可用](../images/available.png)                        | ![可用](../images/available.png)    |
 
 _表格说明：_
 1. **Rig**是一种随身携带的小型计算机，不带显示器。支持的设备类型有两类：一类是 Intel Edison + Explorer 开发板；另一类是树莓派 + Explorer HAT 扩展板，或 Adafruit RFM69HCW Bonnet 射频板。最早的自动胰岛素输注系统采用该硬件方案，因为当时手机还无法运行对应算法的能力。用这些系统的已经越来越少，因为手机上的设置变得更容易，而且手机还带有显示屏。英特尔公司也停止了英特尔 Edison 的销售。优秀的 OpenAPS 算法 **oref0** 和 **oref1** 现已被整合到 AAPS 和 Trio 中。
@@ -209,7 +209,7 @@ _表格说明：_
 ## 像AAPS这样的开源系统安全吗？
 
 ### AAPS 系统的安全性
-更准确的问题可能是 "与我目前使用的胰岛素输注系统**相比**，它是否更安全？"因为没有一种胰岛素输注方法是零风险的。 **AAPS** 有许多制衡机制。 A recent [paper](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375) looked at the use of **AAPS** in a computer-simulated setup, which was an effective way to objectively trial how safe and effective the system is. More generally, many thousands of individuals worldwide are using open-source automated-insulin delivery systems, and uptake continues to increase globally.
+更准确的问题可能是 "与我目前使用的胰岛素输注系统**相比**，它是否更安全？"因为没有一种胰岛素输注方法是零风险的。 **AAPS** 有许多制衡机制。最近的一篇[论文](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375)研究了在计算机模拟环境中使用 **AAPS** 的情况，这是客观测试该系统安全性和有效性的一种有效方法。更广泛地说，全世界有成千上万的人在使用开源自动胰岛素输注系统，而且使用人数在全球范围内持续增加。
 
 任何使用无线电通信的电子设备都可能被黑客攻击，即便是非闭环的胰岛素泵也不例外。目前，我们没有发现有人试图通过入侵糖尿病医疗设备来伤天害理的情况。然而，有多种方法可以预防这种风险：
 
@@ -219,7 +219,7 @@ _表格说明：_
 
 3.  在线监控您的胰岛素输注情况。 Nightscout用户可以对各种各样的情况设置单独的警报提醒，包括那些比恶意攻击更可能发生的情况。除了过高过低以外，Nightscout还可以显示很多诊断指标，用来核实胰岛素泵是否按要求运行，包括目前的IOB、临时基础率历史、大剂量输入历史等。还可以主动提醒用户注意一些特殊情况，比如预计血糖偏高或偏低、储药器存量偏低以及胰岛素泵电量不足等。
 
-如果你的胰岛素泵受到恶意攻击，那么这些策略规则将大大降低风险。每个将要使用 **AAPS** 的用户都需要结合使用其他系统的情况权衡相关风险。
+如果你的胰岛素泵受到恶意攻击，那么这些策略规则将大大降低风险。每个打算使用 **AAPS** 的用户都需要权衡使用 **AAPS** 的风险与使用其他系统的风险。
 
 #### 关于过快改善血糖控制的安全注意事项
 
@@ -236,38 +236,38 @@ _表格说明：_
 (introduction-how-can-i-approach-discussing-aaps-with-my-clinical-team)=
 ## 如何与我的临床团队讨论AAPS？
 
-建议用户主动与临床医生沟通使用 **AAPS** 的意向。 Please do not be afraid to have an honest conversation with your diabetes team if you intend to use **AAPS** (or any other OS-AID loop, for that matter). 患者和医生之间的透明度和信任至关重要。
+建议用户主动与临床医生沟通使用 **AAPS** 的意向。如果您打算使用 **AAPS**（或任何其他 OS-AID 闭环），请不要害怕与您的糖尿病医疗团队坦诚交流。患者和医生之间的透明度和信任至关重要。
 
 ### 建议方法：
 与您的临床医生展开对话，确定他们对 CGM、泵、混合闭环和商业闭环等糖尿病治疗技术的熟悉程度，并了解他们对此类技术的态度。您的临床医生/内分泌科医生应具备基础技术认知，并愿意与您讨论他们所在地区的商业闭环产品的最新进展。
 
 #### 了解当地先例
 
-Obtain your clinicians/endocrinologists’ views on OS-AID loop _vs_ commercial looping, and gauge their knowledge in this area. Are they familiar with **AAPS** and can they share with you any helpful experience of working with patients with OS-AID looping?
+了解您的医生/内分泌科医生对 OS-AID 闭环 _vs_ 商用闭环的看法，并了解他们在这方面的知识。他们是否熟悉 **AAPS**？他们能否与您分享与使用 OS-AID 闭环的患者合作的有用经验？
 
-Ask if your team has any patients under their care who already use OS-AID looping. 因患者保密原则，医生未经许可不得透露他人信息。 However, if you want to, you **can** ask them to pass **your** contact details to an existing OS-AID looping patient if there is one the clinician feels you might "click” with, suggesting that you would be happy for the patient to contact you to discuss OS-AID looping. 临床医生没有义务这样做，但部分理解1型糖尿病同伴支持重要性的医生愿意配合。 You may also find it useful to meet local friendly OS-AID loopers. 此举非必需，请根据自身需求决定。
+问问您的医疗团队，他们照顾的患者中是否已经有人在使用 OS-AID 闭环。因患者保密原则，医生未经许可不得透露他人信息。不过，如果您愿意，您**可以**请医生把**您的**联系方式转交给一位正在使用 OS-AID 闭环的患者（如果医生觉得您可能和这位患者“合得来”），并说明您欢迎这位患者联系您，一起讨论 OS-AID 闭环。临床医生没有义务这样做，但部分理解1型糖尿病同伴支持重要性的医生愿意配合。您可能还会发现，结识当地友好的 OS-AID 闭环用户很有帮助。此举非必需，请根据自身需求决定。
 
 #### 国内和国际项目
 
 若临床团队对使用 **AAPS** 闭环持保留态度，以下论点可能会有所帮助：
 
-a) **AAPS** 系统是由患者及其护理人员设计的。核心设计遵循最高安全标准并深度整合患者真实体验。 There are many thousands of **AAPS** users worldwide. There is therefore likely to be other patients using OS-AID looping in your clinic's patient population (whether they know about it or not).
+a) **AAPS** 系统是由患者及其护理人员设计的。核心设计遵循最高安全标准并深度整合患者真实体验。全世界有成千上万的 **AAPS** 用户。因此，在您所在诊所的患者中，很可能也有其他人在使用 OS-AID 闭环（无论诊所是否知道）。
 
-b) Recent peer-reviewed published guidance in the internationally leading medical journal [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)(_1_) has confirmed that OS-AID loops are **safe** and **effective at improving diabetic control**, including time in range. There are regular articles in leading journals like [Nature](https://doi.org/10.1038/d41586-023-02648-9)(_3_) which highlight the progress of the OS-AID looping community.
+b) 国际领先的医学期刊 [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)（《柳叶刀》）(_1_) 最近发表的经同行评审的指南已经确认，OS-AID 闭环是**安全的**，并且**能有效改善糖尿病控制**，包括在目标范围的时间。 [Nature](https://doi.org/10.1038/d41586-023-02648-9)（《自然》）(_3_) 等领先期刊经常发表文章，介绍 OS-AID 闭环社区的进展。
 
-c) **AAPS** 采用渐进式迁移策略，从 "开环 "泵（open loop），到低血糖暂停（LGS），再到混合闭环（hybrid closed loop），用户需分阶段完成不用的学习目标。因此存在一个结构化流程，要求用户必须分阶段通过能力认证，并在启用闭环之前对其基本设置（基础率、ISF 和 ICR）进行调优。
+c) 开始使用 **AAPS** 时，需要通过完成一系列学习目标，_逐步_从“开环”泵治疗，经过低血糖暂停，过渡到混合“闭环”。因此存在一个结构化流程，要求用户必须分阶段通过能力认证，并在启用闭环之前对其基本设置（基础率、ISF 和 ICR）进行调优。
 
-d) Technical support is available to you from the OS-AID community through GitHub, Discord and Facebook closed groups.
+d) 您可以通过 GitHub、Discord 和 Facebook 非公开群组获得 OS-AID 社区的技术支持。
 
 e) 在诊所会议中，您将能够通过Nightscout/Tidepool平台整合**动态血糖仪（CGM）和胰岛素闭环/泵信息**数据，生成可视化报告（支持纸质/电子版呈递，如果您携带了笔记本电脑/平板电脑）。对动态血糖仪（CGM）和胰岛素数据的简化，将提升临床复盘效率并有助于优化治疗进展评估流程。
 
 f）如果您的团队仍然强烈反对，请将本文中提到的参考文章的打印版交给您的临床医生，并给他们提供**AAPS**临床医生部分的链接：[“面向临床医生——**AAPS**的一般介绍和指南”](../UsefulLinks/ClinicianGuideToAaps.md)
 
-#### Support for OS-AID looping by other clinicians
+#### 其他医生对 OS-AID 闭环的支持
 
-The paper published in the [Lancet Diabetes Endocrinology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_) (co-led by King’s and Guy’s and St Thomas’ NHS Foundation Trust, and co-led by Dr Sufyan Hussain, a consultant diabetologist and honorary senior lecturer from King’s in London) provides:
+发表在 [Lancet Diabetes Endocrinology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/) (_1_) 上的论文（由 King’s 和 Guy’s and St Thomas’ NHS Foundation Trust 共同牵头，并由伦敦 King’s 的糖尿病顾问医生和名誉高级讲师 Sufyan Hussain 博士共同牵头）提供了：
 
-a) **Assurance** for professionals that OS-AID artificial pancreas systems/ open source as a “safe and effective treatment” option for type 1 diabetes and provides guidance on recommendations, discussions, supports, documentation;
+a) 为专业人员提供**保证**：OS-AID 人工胰腺系统/开源系统是 1 型糖尿病的一种“安全有效的治疗”选择，并为建议、讨论、支持和记录提供指导；
 
 b)**确认**开源自动化胰岛素输注（“AID”）系统可提升各年龄/性别/族裔群体的血糖入框时间（TIR），降低血糖波动性，减少高/低血糖事件发生频率；
 
@@ -281,13 +281,13 @@ f) 强调这些开源系统并未经过与市售医疗技术相同的监管评�
 
 g) 一项建议是，应更新**监管和法律框架**，以确保明确规定允许对这些开源系统进行合乎道德且有效的治疗。
 
-另一篇发表在《[国际医疗法，2021](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)》期刊第_4_期上的论文也强调了英国医学总会的“同意指南”非常注重医生和患者共同做出决定。 The doctor should explain the potential benefits, risks, burdens and side-effects on OS-AID APS and may recommend a particular option without pressuring the patient.
+另一篇发表在《[国际医疗法，2021](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)》期刊第_4_期上的论文也强调了英国医学总会的“同意指南”非常注重医生和患者共同做出决定。医生应该解释 OS-AID APS 可能的好处、风险、负担和副作用，并且可以推荐某个特定选项，但不能给患者施加压力。
 
 治疗决定权归属患者，由患者综合临床与非临床因素自主选择治疗方案。
 
-If a doctor discovers in a clinic that their patient is looping with an OS-AID system, they are not exempted from their obligations to monitor the patient, simply because they did not prescribe the particular piece of technology the patient is using; clinicians must continue to monitor patients.
+如果医生在门诊中发现患者正在使用 OS-AID 系统进行闭环，医生不能仅仅因为没有开具患者所用的这项技术，就免除监测患者的义务；医生必须继续监测患者。
 
-医生（至少在英国）并没有被禁止开具未获许可的药物处方，并可行使​​临床裁量权。 They should therefore use their clinical judgement to decide if an OS-AID APS is suitable for a specific patient, and discuss what they consider to be the pros and cons with the patient.
+医生（至少在英国）并没有被禁止开具未获许可的药物处方，并可行使​​临床裁量权。因此，他们应该用自己的临床判断来决定 OS-AID APS 是否适合某位患者，并与患者讨论他们认为的优点和缺点。
 
 #### 上述引用的文章，以及其他有用的链接和立场声明，列于下方：
 
@@ -296,25 +296,25 @@ If a doctor discovers in a clinic that their patient is looping with an OS-AID s
 3. A DIY ‘bionic pancreas’ is changing diabetes care — what's next? [_Nature_ (2023), _620_, 940-941](https://doi.org/10.1038/d41586-023-02648-9)
 4. Prescribing unapproved medical devices? The case of DIY artificial pancreas systems [_Medical law international_, (2021), _21_, 42-68](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)
 5. [Berlin Institute of Health position statement, 2022](https://www.bihealth.org/en/notices/do-it-yourself-solutions-for-people-with-diabetes-are-safe-and-recommended)
-6. Do-It-Yourself Automated Insulin Delivery: A Health-care Practitioner User’s Guide (Diabetes Canada position and guide) [_Canadian Journal of Diabetes_ (2023), _47_, E8, 389-397](https://www.canadianjournalofdiabetes.com/article/S1499-2671(23)00138-7/fulltext)
+6. Do-It-Yourself Automated Insulin Delivery: A Health-care Practitioner User’s Guide（加拿大糖尿病协会立场与指南） [_Canadian Journal of Diabetes_ (2023), _47_, E8, 389-397](https://www.canadianjournalofdiabetes.com/article/S1499-2671(23)00138-7/fulltext)
 7.  Netherlands (EN/NL) - for clinicians - [how to help people on open source automated insulin delivery systems](https://www.diabetotech.com/blog/how-to-help-people-on-open-source-automated-insulin-delivery-systems)
 8. First Use of Open-Source Automated Insulin Delivery AndroidAPS in Full Closed-Loop Scenario: Pancreas4ALL Randomized Pilot Study [_Diabetes Technol. Ther._, 25, _5_, 2023](https://www.liebertpub.com/doi/pdf/10.1089/dia.2022.0562?casa_token=D13eFx5vCwwAAAAA:MYvO8hChbViXVJFgov1T11RXBPx2N_wOMThLHwl3TVUxbCuANegPrIFRC5R5VXx_S71FoQYW-qg)
 9. Pre-school and school-aged children benefit from the switch from a sensor-augmented pump to an AndroidAPS hybrid closed loop: A retrospective analysis [_Pediatr. Diabetes_ 2021, _22_, 594-604. 2021](https://onlinelibrary.wiley.com/doi/epdf/10.1111/pedi.13190)
-10. Outcomes of the OPEN project, an EU-funded project into the Outcomes of Patient’s Evidence with Novel, Do-it-Yourself Artificial Pancreas Technology (https://www.open-diabetes.eu/publications)
+10. OPEN 项目的成果。OPEN 是欧盟资助的项目，研究患者使用新型自制人工胰腺技术的证据结果（Outcomes of Patient’s Evidence with Novel, Do-it-Yourself Artificial Pancreas Technology）(https://www.open-diabetes.eu/publications)
 
 
 
 ## 为什么我不能直接下载 AAPS 并直接使用？
 
-本应用没有上架到Google Play - 出于法律要求，你必须通过源代码自行构建安装包。 **AAPS**是未获许可的产品，这意味着它没有得到任何国家任何监管机构的批准。使用 **AAPS** 被视为用户自主进行的​​医疗实验行为，相关风险由​​用户自行承担。
+**AAPS** 应用不在 Google Play 上提供：出于法律原因，您必须自己从源代码构建它。 **AAPS**是未获许可的产品，这意味着它没有得到任何国家任何监管机构的批准。使用 **AAPS** 被视为用户自主进行的​​医疗实验行为，相关风险由​​用户自行承担。
 
-构建该系统需要​​耐心、决心及技术知识的渐进积累​​。所有必要信息和支持均可从以下渠道获取：本文档库、线上资源平台或已有成功经验的实践者。 Many thousands of people have successfully built and are currently using **AAPS** worldwide.
+构建该系统需要​​耐心、决心及技术知识的渐进积累​​。所有必要信息和支持均可从以下渠道获取：本文档库、线上资源平台或已有成功经验的实践者。全世界有成千上万的人已经成功构建并正在使用 **AAPS**。
 
 **AAPS** 的开发人员对安全性有着​​极致要求，并致力于确保**AAPS**用户获得良好体验。因此每个用户（或未成年用户的监护人）必须遵循以下原则：
 
 - 自己建立 AAPS 系统，并完成各项**目标**能力认证，确保在​​启用 "闭环 "时拥有合理的个性化设置并了解 **AAPS** 的基本工作原理；
 
-- backs up their system by exporting and saving important files (like keystore and settings .json file) somewhere safe, so you can set up again quickly if needed;
+- 通过导出重要文件（例如密钥库和设置 .json 文件）并保存到安全的地方来备份系统，这样需要时您可以快速重新设置；
 
 - 及时升级至最新正式版；以及
 
@@ -322,12 +322,12 @@ If a doctor discovers in a clinic that their patient is looping with an OS-AID s
 
 ## AAPS 系统的连接性如何？
 
-**Figure 3 (below)** shows one example of the **AAPS** system for a user who does not require any followers interacting with the system. 图中未显示的其他开源软件和平台也可以集成进来。
+**图 3（下图）**展示了 **AAPS** 系统的一个示例，适用于不需要任何关注者与系统交互的用户。图中未显示的其他开源软件和平台也可以集成进来。
 
 ![21-06-23 AAPS connectivity no followers](../images/AAPS-connectivity-no-followers.png)
 
 
-**Figure 4 (below)** shows the full potential of the **AAPS** system for a user who has followers and needs to monitor and adjust the system remotely (like a child with type 1 diabetes). 图中未显示的其他开源软件和平台也可以集成进来。
+**图 4（下图）**展示了 **AAPS** 系统的全部功能，适用于有关注者、并需要远程监控和调整系统的用户（例如患有 1 型糖尿病的儿童）。图中未显示的其他开源软件和平台也可以集成进来。
 
 ![21-06-23 AAPS overview with followers](../images/AAPS-overview-with-followers.png)
 
@@ -345,20 +345,20 @@ David Burren [https://bionicwookie.com/](https://bionicwookie.com/)
 
 ## 哪些人可以从 AAPS 受益？
 
-| 用户类型                                        |
-| ------------------------------------------- |
-| ✔️ 1 型糖尿病患者                                 |
-| ✔️ 1 型糖尿病患者的照顾者或父母                          |
-| ✔️ 1 型糖尿病盲人用户                               |
-| ✔️ *clinicians and healthcare professionals |
+| 用户类型               |
+| ------------------ |
+| ✔️ 1 型糖尿病患者        |
+| ✔️ 1 型糖尿病患者的照顾者或父母 |
+| ✔️ 1 型糖尿病盲人用户      |
+| ✔️ *医生和医疗专业人员      |
 
-The above table assumes that the user has access to both a continuous glucose monitor and an insulin pump.
+上表假设用户既有连续血糖监测仪，也有胰岛素泵。
 
 * **AAPS**的所有数据均可通过数据共享平台（如Nightscout）提供给医护人员，包括动态血糖仪（CGM）数据实时监测​、胰岛素输注（insulin delivery）追踪​、碳水化合物登记（carbohydrate entries）记录、预测算法及参数设置（predictions and settings）可视化等。 Nightscout 的记录包括每日和每周报告，这些报告可以通过提供更准确的血糖控制数据和任何行为因素参考，协助医护人员与 1 型糖尿病患者进行讨论。
 
 (accessibility-for-users-aaps-who-are-partially-or-completely-blind)=
 
-### Accessibility for AAPS users who are partially or completely blind
+### 部分或完全失明的 AAPS 用户的无障碍使用
 
 #### AAPS 的日常使用：
 盲人可以使用 AAPS。在安卓设备上，操作系统有一个名为 TalkBack 的程序。作为操作系统的一部分，它允许通过语音输出进行屏幕定位。通过使用TalkBack功能，您可以在无需视力辅助的情况下操作您的智能手机和AAPS。
@@ -374,13 +374,13 @@ The above table assumes that the user has access to both a continuous glucose mo
 
 然后用回车键打开 "使用无显示屏计算机"。
 
-Under **Hear text read aloud**, select **turn on narrator** and **turn on audio display**, then click **apply**.
+在**听到朗读的文本**（Hear text read aloud）下，选择**打开讲述人**和**打开音频描述**，然后点击**应用**。
 
 或：
 
 2) 按 Windows 键，在搜索栏中输入 "控制面板"，用回车键打开。它会打开： "所有控制面板项目"。
 
-Press the letter E to get to “Ease of Access Centre”, open with Enter.
+按字母 E 进入 "轻松访问中心"，用回车键打开。
 
 然后用回车键打开 "使用无显示屏计算机"。
 

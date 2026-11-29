@@ -122,7 +122,7 @@ Sigue estos pasos en Android 16. En otras versiones los pasos serán un poco dis
 
    ![settings_apps_1](../images/setup-wizard/apps_search_blue_13-14.png)    ![settings_apps_2](../images/setup-wizard/apps_search_blue_12.png)    ![settings_apps_3](../images/setup-wizard/apps_search_blue_15.png)
 
-   1. On Android 12 click on `Battery`, on Android 13+ click on `App battery usage`.
+   1. En Android 12 toca `Battery`, en Android 13+ toca `App battery usage`.
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
@@ -172,7 +172,7 @@ Vuelve atrás con la flecha de la esquina superior izquierda. El asistente muest
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**NO PIERDAS TU CONTRASEÑA MAESTRA**. Anótala, _p. ej._ en Google Drive, que es un buen lugar porque Google hace copias de seguridad por ti. Tu teléfono o tu ordenador pueden fallar y quizá no tengas una copia actual. Si olvidas tu contraseña maestra, puede ser difícil recuperar más tarde la configuración de tu perfil y tu progreso en los **Objetivos**. See [How to reset the master password?](#FAQ-reset-master-password)
+**NO PIERDAS TU CONTRASEÑA MAESTRA**. Anótala, _p. ej._ en Google Drive, que es un buen lugar porque Google hace copias de seguridad por ti. Tu teléfono o tu ordenador pueden fallar y quizá no tengas una copia actual. Si olvidas tu contraseña maestra, puede ser difícil recuperar más tarde la configuración de tu perfil y tu progreso en los **Objetivos**. Mira [¿Cómo restablecer la contraseña maestra?](#FAQ-reset-master-password)
 ```
 
 Cuando termines, pulsa «**SIGUIENTE**» para ir a la siguiente pantalla.
@@ -182,7 +182,7 @@ Cuando termines, pulsa «**SIGUIENTE**» para ir a la siguiente pantalla.
 
 Esta pantalla solo se muestra cuando **AAPS** encuentra ajustes exportados antes en el directorio de **AAPS** («Configuración guardada encontrada»), por ejemplo cuando reinstalas la app o cambias a un teléfono nuevo.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Para restaurar tu configuración anterior, pulsa «**Importar ajustes**»; consulta [Exportar e importar ajustes](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - Para empezar con una configuración nueva, pulsa «**SIGUIENTE**» y continúa con el asistente.
 
 ![Importar ajustes](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Pulsa «**URL de Nightscout**» e introduce la dirección de tu servidor Nightsc
 
 Pulsa «**Token de acceso de Nightscout**» e introduce el token de acceso de tu servidor Nightscout. Sin este token, el acceso no funcionará. Si todavía no lo tienes, consulta la documentación sobre cómo configurar el servidor de informes.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Deja activado «**Usar WebSockets**» para tener comunicación en tiempo real con Nightscout. Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos.
 
 Por ahora puedes dejar las demás secciones con sus valores predeterminados. Las describimos aquí para que sepas dónde encontrarlas más tarde:
 
@@ -454,7 +454,7 @@ Cuando seleccionas una bomba real, **AAPS** pide una confirmación, porque copia
 
 ![Confirmación al seleccionar una bomba física](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
-If the pump you select communicates over Bluetooth, **AAPS** asks for permission to connect to nearby devices once you finish the Wizard (see [Bluetooth permission](#setup-wizard-bluetooth-permission)).
+Si la bomba que seleccionas se comunica por Bluetooth, **AAPS** pide permiso para conectarse a dispositivos cercanos cuando terminas el asistente (ver [Permiso de Bluetooth](#setup-wizard-bluetooth-permission)).
 
 Si ya has configurado tu perfil y sabes cómo conectar tu bomba, puedes conectarla ahora. Si no, deja la **Bomba virtual** por el momento. Puedes cambiarla en cualquier momento, o salir del Asistente de configuración con la flecha de la esquina superior izquierda y dejar que **AAPS** te muestre primero algunos valores de glucosa.
 
@@ -505,7 +505,7 @@ Pulsa «**Abrir Objetivos**»:
 
 Aquí empezamos el Objetivo 1, aunque ahora mismo nuestra configuración todavía no está lista para completar este objetivo. Pero este es el comienzo.
 
-Press the "**Start**" button of **Objective 1**:
+Pulsa el botón «**Iniciar**» del **Objetivo 1**:
 
 ![Lista de objetivos](../images/setup-wizard/Wizard-Objectives-List.png)
 

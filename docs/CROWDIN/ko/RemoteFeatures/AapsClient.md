@@ -11,7 +11,7 @@
 
 ```{admonition} Which devices can run AAPSClient?
 :class: note
-From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. See the [table of downloads by device](#aapsclient-platforms).
+**AAPS** 버전 4부터 **AAPSClient**는 Android 휴대폰과 태블릿, Wear OS 워치, 컴퓨터(Windows, Mac, Linux)에서 실행됩니다. iPhone용으로는 바로 다운로드할 수 있는 파일이 없습니다. 앱을 직접 빌드해야 합니다. [기기별 다운로드 표](#aapsclient-platforms)를 참조하십시오.
 ```
 
 ```{contents} Table of contents
@@ -36,38 +36,38 @@ From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on W
 (aapsclient-platforms)=
 ## 앱 받기
 
-All the ready-made files are in the *Assets* list of the latest release on [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (click *Assets* at the bottom of the release to expand it). In the table, *x.y.z* stands for the version number. Choose the file that matches your device:
+바로 사용할 수 있는 파일은 모두 [GitHub](https://github.com/nightscout/AndroidAPS/releases/)의 최신 릴리스에 있는 *Assets* 목록에 있습니다(릴리스 아래쪽의 *Assets*를 클릭하면 목록이 펼쳐집니다). 표에서 *x.y.z*는 버전 번호를 뜻합니다. 사용하는 기기에 맞는 파일을 고르십시오:
 
-| 장치                      | File to download                    | 참고                                                                                                                                                                                           |
-| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Install it like the main app: see [Download and installation of AAPSClient](#RemoteControl_aapsclient) and [Transferring and installing](../SettingUpAaps/TransferringAndInstallingAaps.md). |
-| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Goes with the AAPSClient app on the phone. See [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md).                                                                                          |
-| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                                    |
-| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                                       |
-| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                                        |
-| iPhone                  | none                                | There is no App Store version and no download. You build the app yourself, see [AAPSClient on an iPhone](#aapsclient-iphone).                                                                |
+| 장치                     | 다운로드할 파일                            | 참고                                                                                                                                                           |
+| ---------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Android 휴대폰 또는 태블릿     | `app-aapsclient-release_x.y.z.apk`  | 메인 앱과 같은 방법으로 설치하십시오: [AAPSClient 다운로드 및 설치](#RemoteControl_aapsclient)와 [AAPS를 스마트폰으로 옮기고 설치하기](../SettingUpAaps/TransferringAndInstallingAaps.md)를 참조하십시오. |
+| Wear OS 워치             | `wear-aapsclient-release_x.y.z.apk` | 휴대폰의 AAPSClient 앱과 함께 사용합니다. [Wear OS 스마트워치](../WearOS/WearOsSmartwatch.md)를 참조하십시오.                                                                         |
+| Windows 컴퓨터            | `AAPSClient-x.y.z.msi`              | 파일을 열어 설치하십시오.                                                                                                                                               |
+| Mac                    | `AAPSClient-x.y.z.dmg`              | 표 아래의 macOS 관련 참고를 확인하십시오.                                                                                                                                   |
+| Linux (Debian, Ubuntu) | `aapsclient_x.y.z_amd64.deb`        | 패키지 관리자로 설치하십시오.                                                                                                                                             |
+| iPhone                 | none                                | App Store 버전도 없고 다운로드할 파일도 없습니다. 앱을 직접 빌드해야 합니다. [iPhone에서 AAPSClient 사용](#aapsclient-iphone)을 참조하십시오.                                                       |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. It is a second client app that installs next to the first one, so one device can follow two people (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** is not in the release assets: build it yourself ([build variants](#browserbuild-variant)).
+**두 사람을 팔로우합니까?** 위의 각 파일에는 *aapsclient2* / *AAPSClient2* 버전도 있습니다. 이것은 첫 번째 앱 옆에 함께 설치되는 두 번째 클라이언트 앱이므로, 한 기기로 두 사람을 팔로우할 수 있습니다([AAPSClient, AAPSClient2 및 AAPSClient3 정보](#remotecontrol-aapsclient-versions) 참조). **AAPSClient3**는 릴리스 asset에 없습니다. 직접 빌드하십시오([빌드 변형](#browserbuild-variant)).
 
-**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Leave them out.
+**무시할 파일:** *pumpcontrol* 파일(`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`)은 클라이언트가 아닙니다. 이 파일은 사용하지 마십시오.
 
-**Mac: the first start.** The app is not notarized by Apple, so macOS blocks it the first time you open it. Click *Done*, then open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*.
+**Mac: 첫 시작.** 이 앱은 Apple의 공증(notarization)을 받지 않았으므로, 처음 열 때 macOS가 앱을 차단합니다. *완료*(Done)를 클릭한 다음 *시스템 설정 → 개인정보 보호 및 보안*(System Settings → Privacy & Security)을 열고, 아래로 스크롤하여 *그래도 열기*(Open Anyway)를 클릭하십시오.
 
-**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. Set up **Nightscout** in the client, then on the master add the client with a **PIN** and type the 8-digit PIN in the client (**Pair with master**). See [Pairing with the master](#aapsclient-pairing-with-the-master).
+**컴퓨터: 연결 방법.** 컴퓨터에는 카메라가 없으므로 QR 코드를 스캔할 수 없습니다. 클라이언트에서 **Nightscout**를 설정한 다음, 마스터에서 **PIN**으로 클라이언트를 추가하고 클라이언트(**마스터와 페어링**)에 8자리 PIN을 입력하십시오. [마스터와 페어링하기](#aapsclient-pairing-with-the-master)를 참조하십시오.
 
-**Same version everywhere.** The master and all its clients must run the same **AAPS** version. When you update the master, update the clients too.
+**모든 기기에서 같은 버전.** 마스터와 모든 클라이언트는 같은 **AAPS** 버전을 실행해야 합니다. 마스터를 업데이트하면 클라이언트도 업데이트하십시오.
 
 (aapsclient-iphone)=
-### AAPSClient on an iPhone
+### iPhone에서 AAPSClient 사용
 
-There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
+App Store에는 **AAPSClient**가 없고 바로 다운로드할 수 있는 파일도 없으므로, 앱을 직접 빌드해야 합니다:
 
-- You need a Mac with **Xcode** and an Apple developer account.
-- The project is the `ios` folder of the [AndroidAPS repository on GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
-- A build for a real iPhone is signed with your own Apple developer team. A build for the iPhone simulator does not need one.
-- There is no step-by-step guide yet. This page will be updated when there is one.
+- **Xcode**가 설치된 Mac과 Apple 개발자 계정이 필요합니다.
+- 프로젝트는 [GitHub의 AndroidAPS 저장소](https://github.com/nightscout/AndroidAPS/tree/master/ios)에 있는 `ios` 폴더입니다.
+- 실제 iPhone용 빌드는 자신의 Apple 개발자 팀으로 서명합니다. iPhone 시뮬레이터용 빌드에는 서명이 필요 없습니다.
+- 아직 단계별 안내는 없습니다. 안내가 준비되면 이 페이지를 업데이트합니다.
 
-The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
+iPhone 버전도 다른 버전과 같은 방법으로 마스터와 페어링합니다. 컴퓨터 버전과 달리 iPhone은 카메라로 마스터의 QR 코드를 스캔할 수 있습니다.
 
 ## 첫 시작: 더 짧은 설정 마법사
 
@@ -75,11 +75,11 @@ The iPhone version pairs with the master like the others. Unlike the computer ve
 
 1. **환영합니다**, **최종 사용자 라이선스 계약**, **권한**, **마스터 비밀번호** — 메인 앱과 같습니다. [AAPS 설정 마법사](../SettingUpAaps/SetupWizard.md)를 참조하십시오.
 2. 클라이언트는 **단위**나 **저혈당/고혈당 선**을 묻지 **않습니다**. Nightscout에 연결되는 즉시 메인 휴대폰에서 가져옵니다. 나중에 **설정**에서 볼 수 있으며, 작은 **휴대폰 아이콘**이 그 값이 [메인 휴대폰과 동기화됨](#client-master-config-prefs)을 보여 줍니다. 이 값은 마스터에 연결할 수 있을 때만 편집할 수 있습니다.
-3. **마스터에서 설정** — 마스터에서 **관리 → 허가된 클라이언트**를 열고 **QR 코드**로 이 휴대폰을 추가한 다음, 여기에서 **QR 코드 스캔**을 누르십시오. 한 번 스캔하면 이 휴대폰 전용 토큰으로 Nightscout가 설정되고, 페어링 코드인 경우 휴대폰 페어링도 함께 됩니다. 휴대폰은 마스터에서 추가할 때 사용한 이름을 인스턴스 이름으로 가져옵니다(악센트가 있는 글자는 일반 글자로 바뀝니다. "Miloš"는 "Milos"가 됩니다). **스캔이 끝나면 설정이 완료됩니다**. 다음 단계는 코드가 한 일을 보여 주기만 하므로 마법사가 닫힙니다. QR 코드가 없으면 이 단계를 건너뛰십시오. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
+3. **마스터에서 설정** — 마스터에서 **관리 → 허가된 클라이언트**를 열고 **QR 코드**로 이 휴대폰을 추가한 다음, 여기에서 **QR 코드 스캔**을 누르십시오. 한 번 스캔하면 이 휴대폰 전용 토큰으로 Nightscout가 설정되고, 페어링 코드인 경우 휴대폰 페어링도 함께 됩니다. 휴대폰은 마스터에서 추가할 때 사용한 이름을 인스턴스 이름으로 가져옵니다(악센트가 있는 글자는 일반 글자로 바뀝니다. "Miloš"는 "Milos"가 됩니다). **스캔이 끝나면 설정이 완료됩니다**. 다음 단계는 코드가 한 일을 보여 주기만 하므로 마법사가 닫힙니다. QR 코드가 없으면 이 단계를 건너뛰십시오. (컴퓨터에서는 안 됩니다. 컴퓨터에는 카메라가 없습니다. [앱 받기](#aapsclient-platforms)를 참조하십시오.)
 
    ![QR 코드 스캔 버튼이 있는 마스터에서 설정 단계](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **통신** — 플러그인 목록에는 팔로워에게 필요한 것만 있습니다(NSClientV3, xDrip+, 워치, 외부 연동 앱, Garmin). QR 코드를 스캔하지 않았다면 **NSClientV3**를 켜고, 메인 휴대폰과 **같은 Nightscout URL**과 액세스 토큰을 입력하고, **websockets**를 켜십시오. [동기화](#RemoteControl_aapsclient)에 설명된 그대로 하십시오. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+4. **통신** — 플러그인 목록에는 팔로워에게 필요한 것만 있습니다(NSClientV3, xDrip+, 워치, 외부 연동 앱, Garmin). QR 코드를 스캔하지 않았다면 **NSClientV3**를 켜고, 메인 휴대폰과 **같은 Nightscout URL**과 액세스 토큰을 입력하고, **웹소켓**을 켜십시오. [동기화](#RemoteControl_aapsclient)에 설명된 그대로 하십시오. **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다.
 
    ![클라이언트의 통신 단계](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 

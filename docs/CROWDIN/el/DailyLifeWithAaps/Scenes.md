@@ -99,7 +99,7 @@
 
 ![Το φύλλο Σενάρια της κάτω γραμμής πλοήγησης](../images/v4/Scenes/scenes_sheet.png)
 
-If [bolus protection](#Preferences-protection) is on, **AAPS** asks for it before a scene starts or ends. Changing a scene needs the [settings protection](#Preferences-settings-protection) instead.
+Αν η [προστασία bolus](#Preferences-protection) είναι ενεργή, το **AAPS** τη ζητά πριν ξεκινήσει ή τελειώσει ένα σενάριο. Για την αλλαγή ενός σεναρίου χρειάζεται αντί για αυτήν η [προστασία ρυθμίσεων](#Preferences-settings-protection).
 
 Πριν εφαρμοστεί οτιδήποτε, βλέπετε μια **επιβεβαίωση** που δείχνει ακριβώς τι θα κάνει το σενάριο, για να το ελέγξετε:
 

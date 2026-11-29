@@ -1,11 +1,11 @@
 (omnipod5)=
 # Omnipod 5
 
-These instructions are for using **Omnipod 5** pods with **AAPS**.
+Aceste instrucțiuni sunt pentru folosirea pompelor **Omnipod 5** cu **AAPS**.
 
 ```{admonition} In development
 :class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+Driverul Omnipod 5 este în dezvoltare. Nu face încă parte dintr-o versiune **AAPS** publicată și rulează doar în versiunile de test. Ecranele și pașii de pe această pagină se pot schimba până la publicare.
 ```
 
 ```{contents} Table of contents
@@ -14,245 +14,245 @@ The Omnipod 5 driver is in development. It is not part of a released **AAPS** ve
 ```
 
 (omnipod5-how-it-works)=
-## How AAPS uses Omnipod 5
+## Cum folosește AAPS pompa Omnipod 5
 
-The Omnipod 5 driver works in almost the same way as the [Omnipod DASH driver](../CompatiblePumps/OmnipodDASH.md):
+Driverul Omnipod 5 funcționează aproape la fel ca [driverul Omnipod DASH](../CompatiblePumps/OmnipodDASH.md):
 
-- **AAPS** connects to the pod over the phone's Bluetooth. No RileyLink or other bridge device is needed.
-- **AAPS** connects only to send a command (for example a bolus or a **TBR**) or to read the pod status, and disconnects right after.
-- **AAPS** controls the pod as a normal pump: it sets the basal rates, **TBRs**, boluses and **SMBs**. The pod's own automated mode is never used.
-- The doses and limits are the same as for DASH: boluses in 0.05 U steps, basal rates in 0.05 U/h steps (minimum 0.05 U/h), **TBRs** up to 30 U/h for up to 12 hours.
-- Extended boluses are not supported.
+- **AAPS** se conectează la pompă prin Bluetooth-ul telefonului. Nu este nevoie de RileyLink sau de alt dispozitiv de legătură (bridge).
+- **AAPS** se conectează doar pentru a trimite o comandă (de exemplu un bolus sau o **TBR**) sau pentru a citi starea pompei și se deconectează imediat după aceea.
+- **AAPS** controlează pompa ca pe o pompă obișnuită: setează ratele bazale, **TBR**-urile, bolusurile și **SMB**-urile. Modul automat propriu al pompei nu este folosit niciodată.
+- Dozele și limitele sunt aceleași ca la DASH: bolusuri în pași de 0,05 U, rate bazale în pași de 0,05 U/h (minimum 0,05 U/h), **TBR**-uri de până la 30 U/h, pentru maximum 12 ore.
+- Bolusurile extinse nu sunt acceptate.
 
-The main difference with DASH is the **personal certificate**. **AAPS** needs it to pair with an Omnipod 5 pod. You get it once, before you activate your first pod, by signing in with your GitHub account (see [Get your Omnipod 5 certificate](#omnipod5-certificate)).
+Principala diferență față de DASH este **certificatul personal**. **AAPS** are nevoie de el pentru a se asocia cu o pompă Omnipod 5. Îl obțineți o singură dată, înainte să activați prima pompă, conectându-vă cu contul GitHub (vedeți [Obțineți certificatul Omnipod 5](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
 ## Cerințe
 
-- Omnipod 5 pods.
-- A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
-- A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
-- An internet connection on the phone the first time you activate a pod.
-- A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
+- Pompe Omnipod 5.
+- Un telefon Android compatibil, cu Bluetooth Low Energy (vedeți [Telefoane](../Getting-Started/Phones.md)).
+- O versiune **AAPS** care conține driverul Omnipod 5.
+- Un [cont GitHub](#omnipod5-github-account) cu o adresă de e-mail verificată, creat de cel puțin 7 zile.
+- O conexiune la internet pe telefon, prima dată când activați o pompă.
+- Un [sistem de monitorizare continuă a glicemiei (CGM)](../Getting-Started/CompatiblesCgms.md) compatibil, conectat la **AAPS** ca de obicei.
 
-### Safety first
+### Siguranța înainte de toate
 
-Do not connect **AAPS** to a pod for the first time without:
+Nu conectați **AAPS** la o pompă pentru prima dată fără să aveți:
 
-1. Spare pods (3 or more).
-2. Spare insulin and equipment for injections.
-3. A working Omnipod 5 controller or app, in case **AAPS** fails.
+1. Pompe de rezervă (3 sau mai multe).
+2. Insulină de rezervă și materiale pentru injecții.
+3. O telecomandă sau o aplicație Omnipod 5 funcțională, în cazul în care **AAPS** nu funcționează.
 
-### The pod only talks to AAPS
+### Pompa comunică doar cu AAPS
 
-The device that activates a pod is the only device that can control it. Once **AAPS** has activated a pod, you cannot use your Omnipod 5 controller or app with that pod. Keep your controller or app anyway, as a backup for the next pod.
+Dispozitivul care activează o pompă este singurul dispozitiv care o poate controla. După ce **AAPS** a activat o pompă, nu mai puteți folosi telecomanda sau aplicația Omnipod 5 cu acea pompă. Păstrați totuși telecomanda sau aplicația, ca rezervă pentru următoarea pompă.
 
-### The pod keeps delivering insulin without AAPS
+### Pompa continuă să administreze insulină fără AAPS
 
-On activation, **AAPS** programs the basal rates of your active [**Profile**](../SettingUpAaps/YourAapsProfile.md) on the pod. **TBRs** set by **AAPS** run for a limited time. If the phone loses contact with the pod, the pod goes back to these basal rates when the **TBR** ends.
+La activare, **AAPS** programează în pompă ratele bazale ale [**Profilului**](../SettingUpAaps/YourAapsProfile.md) activ. **TBR**-urile setate de **AAPS** rulează pentru un timp limitat. Dacă telefonul pierde legătura cu pompa, pompa revine la aceste rate bazale când se termină **TBR**-ul.
 
-### Profile limits
+### Limitele profilului
 
-The same limits as for DASH apply:
+Se aplică aceleași limite ca la DASH:
 
-- **AAPS** profiles only support basal rates that start on the full hour. A rate starting at 09:30 must be moved to 09:00 or 10:00.
-- Basal rates of 0 U/h are not supported in a **Profile**. Use a zero **TBR**, **Disconnect pump** or **Suspend loop** instead.
+- Profilurile **AAPS** acceptă doar rate bazale care încep la oră fixă. O rată care începe la 09:30 trebuie mutată la 09:00 sau la 10:00.
+- Ratele bazale de 0 U/h nu sunt acceptate într-un **Profil**. Folosiți în schimb o **TBR** zero, **Deconectați pompa** sau **Suspendați bucla**.
 
 (omnipod5-select)=
-## Select Omnipod 5 in AAPS
+## Selectarea Omnipod 5 în AAPS
 
 1. Deschideți **meniul** (☰) din colțul din stânga sus al ecranului principal și selectați **Configurație**.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
-3. The **Omnipod 5** card now shows two buttons:
-   - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
-   - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
+2. Apăsați **Pompă** și selectați **Omnipod 5** (*„Integrarea pompei pentru Omnipod 5.”*).
+3. Cardul **Omnipod 5** afișează acum două butoane:
+   - **Setări** deschide [setările Omnipod 5](#omnipod5-settings).
+   - **Deschideți modulul** deschide [ecranul pompei Omnipod 5](#omnipod5-pump-screen).
 
-![The Omnipod 5 plugin selected in Configuration > Pump](../images/v4/Pumps/omnipod5_enabled.png)
+![Modulul Omnipod 5 selectat în Configurație > Pompă](../images/v4/Pumps/omnipod5_enabled.png)
 
 (omnipod5-pump-screen)=
-## The Omnipod 5 pump screen
+## Ecranul pompei Omnipod 5
 
-Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod 5** card. This is where you activate and deactivate pods, refresh the pod status and look at the pod history.
+Îl deschideți cu **Gestionați** > **Pompă** sau cu **Deschideți modulul** de pe cardul **Omnipod 5**. Aici activați și dezactivați pompele, actualizați starea pompei și consultați istoricul pompei.
 
-Without an active pod, the **Pod Status** field shows **No Active Pod** and the **Activate Pod** button is shown:
+Fără o pompă activă, câmpul **Stare pompă** afișează **Nicio pompă activă** și este afișat butonul **Activați pompa**:
 
-![The Omnipod 5 pump screen without an active pod](../images/v4/Pumps/omnipod5_pump_screen.png)
+![Ecranul pompei Omnipod 5 fără o pompă activă](../images/v4/Pumps/omnipod5_pump_screen.png)
 
-With an active pod, the screen shows the pod information and the **Deactivate Pod** button:
+Cu o pompă activă, ecranul afișează informațiile despre pompă și butonul **Dezactivați pompa**:
 
-![The Omnipod 5 pump screen with an active pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
+![Ecranul pompei Omnipod 5 cu o pompă activă](../images/v4/Pumps/omnipod5_pump_screen_active.png)
 
-The fields and buttons are the same as on the DASH pump screen: see [Fields](#omnipod-dash-tab) and the button list below it. A few notes:
+Câmpurile și butoanele sunt aceleași ca pe ecranul pompei DASH: vedeți [Câmpuri](#omnipod-dash-tab) și lista de butoane de sub această secțiune. Câteva observații:
 
-- **Delivery Status** is only shown in engineering mode builds.
-- **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
-- There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- **Stare administrare** este afișat doar în versiunile cu mod inginer.
+- **Rezervor** afișează *Peste 50,00 U rămase* până când în pompă rămân mai puțin de 50 de unități. Apoi afișează cantitatea exactă.
+- După o defecțiune a pompei, câmpul **Notificare telecomandă** afișează defecțiunea așa cum ar fi afișat-o aplicația Omnipod 5, de exemplu *Blocaj detectat*, *Pompa nu mai are insulină*, *Pompă expirată*, *Pompă oprită* sau *Eroare pompă*.
+- Nu există niciun buton pentru suspendarea pompei. Pentru a opri administrarea insulinei pentru un timp, setați o **TBR** zero.
 
-The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
+Pictograma **Setări** (roată dințată) din colțul din dreapta sus deschide [setările Omnipod 5](#omnipod5-settings).
 
 (omnipod5-certificate)=
-## Get your Omnipod 5 certificate
+## Obțineți certificatul Omnipod 5
 
-**AAPS** needs a personal certificate to pair with Omnipod 5 pods. You get it once, by signing in with GitHub. After that, you can activate new pods without an internet connection.
+**AAPS** are nevoie de un certificat personal pentru a se asocia cu pompele Omnipod 5. Îl obțineți o singură dată, conectându-vă cu GitHub. După aceea, puteți activa pompe noi fără conexiune la internet.
 
-You do not have to start this step yourself: when you press **Activate Pod** and no certificate is installed yet, **AAPS** opens the **Import certificate** screen first.
+Nu trebuie să porniți singur acest pas: când apăsați **Activați pompa** și nu este instalat încă niciun certificat, **AAPS** deschide mai întâi ecranul **Importați certificatul**.
 
 (omnipod5-github-account)=
-### Your GitHub account
+### Contul dumneavoastră GitHub
 
-Use the GitHub account you use to build **AAPS**. The account must:
+Folosiți contul GitHub pe care îl folosiți pentru a construi **AAPS**. Contul trebuie:
 
-- have a **verified e-mail address**: you must have clicked the confirmation link that GitHub sent you,
-- be at least **7 days old**.
+- să aibă o **adresă de e-mail verificată**: trebuie să fi apăsat linkul de confirmare pe care vi l-a trimis GitHub,
+- să fie creat de cel puțin **7 zile**.
 
-If you do not have a GitHub account yet, see [Building AAPS](../SettingUpAaps/BuildingAaps.md). Create it at least a week before you plan to start with Omnipod 5.
+Dacă nu aveți încă un cont GitHub, vedeți [Construire AAPS](../SettingUpAaps/BuildingAaps.md). Creați-l cu cel puțin o săptămână înainte de data la care vreți să începeți cu Omnipod 5.
 
 ### Pași
 
-1. Make sure the phone is connected to the internet. Open the Omnipod 5 pump screen and press **Activate Pod**.
+1. Asigurați-vă că telefonul este conectat la internet. Deschideți ecranul pompei Omnipod 5 și apăsați **Activați pompa**.
 
-   If there is no internet connection, **AAPS** shows *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.* Connect the phone to the internet and press **Try again**.
+   Dacă nu există conexiune la internet, **AAPS** afișează *Nu se poate conecta. Este necesară o conexiune la internet pentru a obține certificatul Omnipod 5.* Conectați telefonul la internet și apăsați **Încercați din nou**.
 
-   ![The Import certificate screen without an internet connection](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
+   ![Ecranul Importați certificatul fără conexiune la internet](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
 
-2. The **Import certificate** screen opens and loads the **Connect O5 to AAPS** page. Read it and press **Sign in with GitHub**.
+2. Se deschide ecranul **Importați certificatul** și se încarcă pagina **Connect O5 to AAPS**. Citiți-o și apăsați **Sign in with GitHub** (conectare cu GitHub).
 
-   Your GitHub login is only used for this step. It is not stored by **AAPS**.
+   Datele de conectare GitHub sunt folosite doar pentru acest pas. Ele nu sunt salvate de **AAPS**.
 
-   ![The Connect O5 to AAPS page](../images/v4/Pumps/omnipod5_certificate_github.png)
+   ![Pagina Connect O5 to AAPS](../images/v4/Pumps/omnipod5_certificate_github.png)
 
-3. The GitHub sign-in page opens: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager is the service that issues your certificate. Enter your GitHub username or e-mail address and your password, and press **Sign in**.
+3. Se deschide pagina de conectare GitHub: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager este serviciul care emite certificatul dumneavoastră. Introduceți numele de utilizator GitHub sau adresa de e-mail și parola, apoi apăsați **Sign in**.
 
-   ![The GitHub sign-in page](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
+   ![Pagina de conectare GitHub](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
 
-4. If you use two-factor authentication on GitHub, confirm the sign-in the way you usually do. For example, open the GitHub Mobile app and enter the digits shown on the phone.
+4. Dacă folosiți autentificarea în doi pași pe GitHub, confirmați conectarea așa cum o faceți de obicei. De exemplu, deschideți aplicația GitHub Mobile și introduceți cifrele afișate pe telefon.
 
-   ![The GitHub two-factor authentication page](../images/v4/Pumps/omnipod5_certificate_2fa.png)
+   ![Pagina GitHub pentru autentificarea în doi pași](../images/v4/Pumps/omnipod5_certificate_2fa.png)
 
-5. For a moment, *You are being redirected to the authorized application* is shown. Wait: you do not need to tap the link.
+5. Pentru un moment este afișat *You are being redirected to the authorized application*. Așteptați: nu trebuie să apăsați linkul.
 
-   ![The redirect page](../images/v4/Pumps/omnipod5_certificate_redirect.png)
+   ![Pagina de redirecționare](../images/v4/Pumps/omnipod5_certificate_redirect.png)
 
-6. **AAPS** shows *Omnipod 5 certificate imported* and the activation wizard opens at the **Fill Pod** step. Continue with [Activate Pod](#omnipod5-activate-pod), step 2.
+6. **AAPS** afișează *Certificatul Omnipod 5 a fost importat* și asistentul de activare se deschide la pasul **Umplere pompă**. Continuați cu [Activați pompa](#omnipod5-activate-pod), pasul 2.
 
-GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) with *user:email* scope was authorized for your account. This is expected: the service only reads your e-mail address to check your account.
+GitHub vă trimite un e-mail că o aplicație terță (*OSAID Keymanager*) cu permisiunea *user:email* a fost autorizată pentru contul dumneavoastră. Acest lucru este normal: serviciul citește doar adresa dumneavoastră de e-mail, pentru a verifica contul.
 
-![The GitHub e-mail after signing in](../images/v4/Pumps/omnipod5_certificate_github_email.png)
+![E-mailul de la GitHub după conectare](../images/v4/Pumps/omnipod5_certificate_github_email.png)
 
 ```{admonition} New phone or reinstall
 :class: note
-The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+Certificatul este salvat criptat pe telefon. Nu face parte din setările exportate. După o reinstalare a **AAPS** sau pe un telefon nou, **AAPS** vă cere să vă conectați din nou cu GitHub data viitoare când apăsați **Activați pompa**. Asigurați-vă că telefonul are conexiune la internet în acel moment.
 ```
 
 (omnipod5-activate-pod)=
 ## Activează pompă
 
-1. Open the Omnipod 5 pump screen (**Manage** > **Pump**) and press **Activate Pod**.
+1. Deschideți ecranul pompei Omnipod 5 (**Gestionați** > **Pompă**) și apăsați **Activați pompa**.
 
-   The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
+   Prima dată, **AAPS** vă cere mai întâi să [obțineți certificatul](#omnipod5-certificate).
 
    If you have never activated a **Profile** in **AAPS** before, the wizard first shows the **Profile required** step: select the profile to apply on activation and continue.
 
-2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. Nu scoateți încă capacul acului pompei.
+2. La pasul **Umplere pompă**, umpleți o pompă nouă cu suficientă insulină pentru 3 zile, **cel puțin 80 de unități**. Ascultați cele două semnale sonore ale pompei: ele înseamnă că minimul de 80 de unități a fost umplut. Goliți complet seringa de umplere, chiar și după cele două semnale sonore. Nu scoateți încă capacul acului pompei.
 
-   ***NOTE:** Priming the pod uses about 3-10 units. Keep this in mind when you calculate the insulin you need for 3 days.*
+   ***NOTĂ:** Amorsarea pompei folosește aproximativ 3-10 unități. Țineți cont de acest lucru când calculați insulina de care aveți nevoie pentru 3 zile.*
 
-   Keep the new pod close to the phone and press **Next**.
+   Țineți pompa nouă aproape de telefon și apăsați **Următor**.
 
-   ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
+   ![Pasul Umplere pompă](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. If you use more than one insulin in **AAPS**, the **Select Insulin** step is shown. **Will be activated** shows the insulin **AAPS** will use. Dacă ați umplut pompa cu o altă insulină, apăsați **Schimbați** și selectați-o. **AAPS** applies a **Profile Switch** with this insulin when the activation is finished. Apăsați **Următor**.
+3. If you use more than one insulin in **AAPS**, the **Select Insulin** step is shown. **Va fi activată** arată insulina pe care o va folosi **AAPS**. Dacă ați umplut pompa cu o altă insulină, apăsați **Schimbați** și selectați-o. **AAPS** applies a **Profile Switch** with this insulin when the activation is finished. Apăsați **Următor**.
 
    ![Pasul Selectați insulina](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. La pasul **Inițializare pompă**, **AAPS** se asociază cu pompa nouă și o amorsează. You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. Apăsați **Următor**.
+4. La pasul **Inițializare pompă**, **AAPS** se asociază cu pompa nouă și o amorsează. Auziți un clic, apoi o serie de ticăituri în timp ce pompa se amorsează singură. Când acest lucru s-a terminat, apare butonul **Următor**. Apăsați **Următor**.
 
-   ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
+   ![Pasul Inițializare pompă în timpul asocierii](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![Pasul Inițializare pompă la final](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
-   If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+   Dacă este afișată o eroare, cum ar fi *Scanare nereușită* sau *Au fost găsite prea multe pompe*, apăsați **Reîncercați**. Pentru *Au fost găsite prea multe pompe*, îndepărtați-vă mai întâi de alte pompe care așteaptă să fie activate.
 
-5. If you manage pump site rotation in **AAPS** (**Manage pump site rotation** in the [Site Rotation](#Aapsscreens-site-rotation) settings), the **Site location** step is shown. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. If you manage pump site rotation in **AAPS** (**Manage pump site rotation** in the [Site Rotation](#Aapsscreens-site-rotation) settings), the **Site location** step is shown. Apăsați pe diagrama corpului locul unde veți pune pompa și apăsați **Următor** sau apăsați **Omiteți**.
 
    ![Pasul Locul de inserție](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
-6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
+6. Pregătiți locul de infuzie: spălați-vă pe mâini, curățați pielea cu apă și săpun sau cu un șervețel cu alcool și lăsați-o să se usuce complet.
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. Apăsați **Următor**.
+   La pasul **Atașare pompă**, scoateți capacul acului pompei. Dacă iese canula sau orice altceva din pompă, **OPRIȚI-VĂ**: apăsați **Anulați** și începeți din nou cu o pompă nouă. Dacă totul arată normal, îndepărtați folia de pe adeziv și lipiți pompa pe locul ales. Apăsați **Următor**.
 
-   ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
+   ![Pasul Atașare pompă](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
-7. A dialog asks you to confirm: *When you press OK, the cannula will be inserted.* **Press OK only when the pod is attached to your body.**
+7. O fereastră vă cere să confirmați: *Când apăsați OK, canula va fi introdusă.* **Apăsați OK doar când pompa este atașată pe corp.**
 
-   ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
+   ![Confirmarea înainte de introducerea canulei](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. On the **Insert Cannula** step, **AAPS** sets your basal schedule and the pod inserts the cannula. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. Apăsați **Următor**.
+8. On the **Insert Cannula** step, **AAPS** sets your basal schedule and the pod inserts the cannula. Acest lucru poate dura 1-2 minute. Când canula a fost introdusă, apare butonul **Următor**. Apăsați **Următor**.
 
-   ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
+   ***NOTĂ:** Dacă prindeți pielea între degete lângă pompă înainte de introducerea canulei, canula intră mai ușor.*
 
-   ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
+   ![Pasul Inserare canulă în desfășurare](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![Pasul Inserare canulă la final](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. The **Pod Activated** step is shown. Check that the cannula has been inserted correctly. Change the pod if you think it has not. Apăsați **Finalizați**.
+9. The **Pod Activated** step is shown. Verificați dacă canula a fost introdusă corect. Schimbați pompa dacă credeți că nu a fost. Apăsați **Finalizați**.
 
-   ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
+   ![Pasul Pompă activată](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
-10. The pump screen now shows your active pod, with **Pod Status** *Running*. **Activate Pod** is replaced by **Deactivate Pod**: you must deactivate the active pod before you can activate a new one.
+10. Ecranul pompei arată acum pompa activă, cu **Stare pompă** *Rulează*. **Activați pompa** este înlocuit de **Dezactivați pompa**: trebuie să dezactivați pompa activă înainte să puteți activa una nouă.
 
-    ***NOTE:** Export your settings after each pod activation, and copy the file to a safe place off your phone (see [Export settings](../Maintenance/ExportImportSettings.md)).*
+    ***NOTĂ:** Exportați setările după fiecare activare a pompei și copiați fișierul într-un loc sigur, în afara telefonului (vedeți [Exportați setările](../Maintenance/ExportImportSettings.md)).*
 
-If an activation stopped after the pod was primed, pressing **Activate Pod** continues from the **Attach Pod** step.
+Dacă o activare s-a oprit după ce pompa a fost amorsată, apăsarea pe **Activați pompa** continuă de la pasul **Atașare pompă**.
 
 (omnipod5-daily-use)=
-## Deactivating, alerts and pod history
+## Dezactivare, alerte și istoricul pompei
 
-These work in the same way as with DASH:
+Acestea funcționează la fel ca la DASH:
 
-- [Deactivate Pod](#omnipod-dash-deactivate-pod), and [Discarding a pod](#omnipod-dash-discard-pod) when the pod no longer responds.
-- [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
-- [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
-- [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [Dezactivați pompa](#omnipod-dash-deactivate-pod) și [Renunțarea la o pompă](#omnipod-dash-discard-pod) când pompa nu mai răspunde.
+- [Reluarea administrării insulinei](#omnipod-dash-resuming-insulin-delivery) când administrarea a rămas suspendată după o **Schimbare de profil**.
+- [Oprirea alertelor pompei](#omnipod-dash-silencing-pod-alerts) pentru alertele de expirare și de rezervor aproape gol.
+- [Vizualizarea istoricului pompei](#omnipod-dash-view-pod-history), inclusiv bolusurile mici de *Corecție bazală* pe care driverul le trimite singur.
 
-A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
+O pompă expiră la 72 de ore după activare (**Pompa expiră**). Ea continuă să administreze insulină încă 8 ore (perioada de grație) și se oprește la **Oprire definitivă pompă**, la 80 de ore după activare.
 
 (omnipod5-settings)=
-## Omnipod 5 settings
+## Setări Omnipod 5
 
-Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
+Le deschideți cu pictograma **Setări** (roată dințată) de pe ecranul pompei Omnipod 5 sau cu **Setări** de pe cardul **Omnipod 5** din **Configurație** > **Pompă**.
 
-The settings are the same as the DASH settings, in three sections:
+Setările sunt aceleași ca setările DASH, în trei secțiuni:
 
-- [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
-- **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
+- [Semnale sonore de confirmare](#omnipod-dash-settings): semnalele sonore ale pompei pentru bolus, bazală, **SMB** și **TBR**.
+- **Alerte**: mementoul de expirare, alerta de expirare și alerta de rezervor aproape gol. Când le schimbați în timp ce o pompă este activă, **AAPS** trimite noile setări de alertă la pompă.
+- **Notificări**: dacă **AAPS** redă un sunet atunci când nu este sigur că o **TBR**, un **SMB** sau un bolus a fost administrat și atunci când administrarea este suspendată.
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+Nu există secțiunea **Setări avansate**: asocierea Bluetooth nu este disponibilă pentru Omnipod 5.
 
 (omnipod5-troubleshooting)=
 ## Depanare
 
-Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
+Majoritatea problemelor sunt aceleași ca la DASH: vedeți [Depanare](#omnipod-dash-troubleshooting) și [Depanarea Bluetooth](../GettingHelp/BluetoothTroubleshooting.md). Problemele de mai jos sunt specifice pentru Omnipod 5.
 
-### Certificate problems
+### Probleme cu certificatul
 
-- *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
-- The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
-- *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
-- *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *Nu se poate conecta. Este necesară o conexiune la internet pentru a obține certificatul Omnipod 5.*: conectați telefonul la internet și apăsați **Încercați din nou**.
+- Conectarea la GitHub este refuzată: verificați dacă adresa de e-mail a contului GitHub este verificată și dacă contul a fost creat de cel puțin 7 zile.
+- *Eroare la importul certificatului* sau *Certificatul nu a putut fi importat. Vă rugăm să încercați din nou.*: reveniți la ecranul pompei și apăsați din nou **Activați pompa**.
+- *WebView-ul acestui dispozitiv nu acceptă puntea pentru certificat.*: actualizați **Android System WebView** din Magazin Google Play și încercați din nou.
 
-### Uncertain commands
+### Comenzi incerte
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+Dacă telefonul pierde legătura cu pompa în timp ce trimite o comandă, **AAPS** poate să nu fie sigur dacă acea comandă a fost executată. Atunci afișează o notificare, de exemplu *Nu s-a putut verifica dacă bolusul SMB (0,55 U) a reușit. Reîmprospătați starea pompei pentru a confirma sau infirma această comandă.*
 
-Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
+Apăsați **Actualizați** pe ecranul pompei Omnipod 5 când pompa este în raza de acțiune. Până când comanda incertă este confirmată sau infirmată, **AAPS** nu trimite bolusuri sau **TBR**-uri noi (*O doză anterioară nu a putut fi confirmată cu pompa, așa că nu a fost trimisă una nouă.*).
 
-### Pod faults
+### Defecțiuni ale pompei
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Administrarea insulinei a fost oprită. Change Pod now. Check your BG.*
+Când o pompă se defectează, ea oprește administrarea insulinei și emite semnale sonore. **AAPS** afișează o notificare cu codul defecțiunii. Câmpul **Notificare telecomandă** de pe ecranul pompei vă spune ce s-a întâmplat, așa cum ar face aplicația Omnipod 5, de exemplu *Blocaj detectat. Administrarea insulinei a fost oprită. Change Pod now. Verificați glicemia.*
 
 Verificați-vă glicemia, apoi [dezactivați pompa](#omnipod-dash-deactivate-pod) și activați una nouă. A failed pod cannot be used again.
 
 (omnipod5-help)=
 ## Unde să obțineți ajutor
 
-The Omnipod 5 driver is made by volunteers. Read this page and the [Omnipod DASH page](../CompatiblePumps/OmnipodDASH.md) first. Then ask in the *#AAPS* channel on **Discord** ([invite link](https://discord.gg/4fQUWHZ4Mw)) or see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md). Report bugs on [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) with your [log files](../GettingHelp/AccessingLogFiles.md).
+Driverul Omnipod 5 este făcut de voluntari. Citiți mai întâi această pagină și [pagina Omnipod DASH](../CompatiblePumps/OmnipodDASH.md). Apoi întrebați pe canalul *#AAPS* de pe **Discord** ([link de invitație](https://discord.gg/4fQUWHZ4Mw)) sau vedeți [Unde pot primi ajutor](../GettingHelp/WhereCanIGetHelp.md). Raportați erorile în [GitHub issues](https://github.com/nightscout/AndroidAPS/issues), împreună cu [fișierele jurnal](../GettingHelp/AccessingLogFiles.md).

@@ -65,9 +65,9 @@ Release date: 31-10-2026
 **New features**
 
 - New user interface: phone app rebuilt in Jetpack Compose @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md) @MilosKozak
+- [Yleinen haku](../DailyLifeWithAaps/GlobalSearch.md) @MilosKozak
 - Kotlin Multiplatform migration, client for Windows, Mac, Linux desktop and iOS @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): save a set of actions and run them together @MilosKozak
+- [Tilanteet](../DailyLifeWithAaps/Scenes.md): tallenna joukko toimintoja ja suorita ne yhdessä @MilosKozak
 - [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md): send commands from a client phone to the master @MilosKozak
   - [Client roles](#client-master-control-roles): Read-only, Meals, Caregiver or Admin for each client @MilosKozak
   - [Hardened mode](#client-master-control-hardened-mode): with client control on, the master takes changes only from paired clients @MilosKozak
@@ -77,7 +77,7 @@ Release date: 31-10-2026
 - Insulin management: insulin catalogue, nicknames, selection in profile and wizard @Philoul
 - Calibration plugin @MilosKozak
 - [Smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md): Unscented Kalman Filter (UKF) @piecycle
-- New [automation actions](#automations-automation-action): **Change smoothing** @olorinmaia, and **Run**, **Enable** or **Disable scene** @MilosKozak
+- Uudet [automaatiotoiminnot](#automations-automation-action): **Vaihda tasoitus** @olorinmaia sekä **Suorita tilanne**, **Ota tilanne käyttöön** tai **Poista tilanne käytöstä** @MilosKozak
 - [Site rotation](#Aapsscreens-site-rotation): track and rotate infusion sites @Philoul @MilosKozak
 - [Autotune](../AdvancedOptions/Autotune.md) rework @Philoul
 - New [widgets](../DailyLifeWithAaps/Widgets.md) @MilosKozak @t1dude
@@ -105,13 +105,13 @@ Release date: 31-10-2026
 
 **Wear OS**
 
-- [Watch app](../WearOS/WearOsSmartwatch.md) rebuilt in Compose, new tiles and complications, automatic watch face install (Watch Face Push) on Wear OS 6+ @olorinmaia @Philoul
+- [Kellosovellus](../WearOS/WearOsSmartwatch.md) tehty uudelleen Composella, uudet ruudut ja komplikaatiot, kellotaulun automaattinen asennus (Watch Face Push) Wear OS 6:ssa ja uudemmissa @olorinmaia @Philoul
 - CustomWatchface available for WearOS 6.0 (GW7, GW8, GW9...) with a WFF dedicated watchface @Philoul @olorinmaia
-- CustomWatchface can now include 5 Complication slots you can customize (new feature only available for older watches) @Philoul
-- New [WFF watchface based on AAPS complications](#wearos-complications-watchface-setup) @olorinmaia
+- CustomWatchface voi nyt sisältää 5 mukautettavaa komplikaatiopaikkaa (uusi ominaisuus vain vanhemmille kelloille) @Philoul
+- Uusi [AAPS-komplikaatioihin perustuva WFF-kellotaulu](#wearos-complications-watchface-setup) @olorinmaia
 - Corrections in Bolus wizard and Quick wizard result @olorinmaia
 - New BG graph and Running mode activity in main menu @olorinmaia
-- Bolus wizard: [meal type](#WearOsSmartwatch-wizard-meal-type) page that splits the carbs like the phone wizard, and [carb time](#WearOsSmartwatch-wizard-carb-time) with the *time to eat* reminder on the watch @olorinmaia
+- Boluslaskuri: [Ateriatyyppi](#WearOsSmartwatch-wizard-meal-type)-sivu, joka jakaa hiilihydraatit kuten puhelimen boluslaskuri, ja [syöntiaika](#WearOsSmartwatch-wizard-carb-time) sekä *Aika syödä* -muistutus kellossa @olorinmaia
 - [Phone alarms on the watch](#WearOsSmartwatch-phone-alarms): the watch shows the alarm and offers Silence and Mute 5 min @olorinmaia
 
 **Build**
@@ -228,8 +228,8 @@ Release date: 08-03-2026
 **Cloud / Backup**
 
 - Add backup to Google Drive @Angus-repo
-- Notify UI on cloud storage error state change @Angus-repo
-- Allow both local and cloud storage at the same time @Angus-repo
+- Käyttöliittymälle ilmoitetaan pilvitallennuksen virhetilan muutoksesta @Angus-repo
+- Paikallinen tallennus ja pilvitallennus sallittu samanaikaisesti @Angus-repo
 
 **Tidepool**
 
@@ -269,7 +269,7 @@ Release date: 31-12-2025
 
 **New features**
 
-* Running mode @MilosKozak
+* Käyttötila @MilosKozak
   * Show [loop status history](#AapsScreens-running-mode) in treatment tabs
   * Show and allow changing [loop status from AAPSClient](#RemoteControl_aapsclient).<br>NB : needs the setting [NSClient > Synchronization > Receive Running mode events](#Preferences-nsclient-synchronization)
 * [New CGMs](../Getting-Started/CompatiblesCgms.md) : Glunovo, Intelligo, Sinocare
@@ -282,8 +282,8 @@ Release date: 31-12-2025
 * dramatically reduced battery usage @MilosKozak
 * UI improvements and fixes @olorinmaia
 * almost complete rewritten code to match current level of libs (WearOS 2 previously) @MilosKozak
-* 2 new complications for extended data @Philoul
-* Migrated to modern complication provider with DataStore @MilosKozak
+* 2 uutta komplikaatiota laajennetuille tiedoille @Philoul
+* Siirretty nykyaikaiseen komplikaatioiden tarjoajaan (complication provider) DataStoren kanssa @MilosKozak
 
 **Memory Leak Fixes**
 
@@ -382,7 +382,7 @@ Release date: 27-03-2025
 * Dash unbonding fix @Andreas
 * Garmin fixes @robertbuessow @suside
 * Fix of IOB displaying in dialogs @olorinmaia
-* Objectives spelling and validation improvements @MilosKozak
+* Tehtävien oikeinkirjoituksen ja tarkistusten parannuksia @MilosKozak
 * Fixed rendering of emulated TBRs @MilosKozak
 * Fixed bypassing security @tdrkDev
 
@@ -481,7 +481,7 @@ Release date: 29-12-2024
   * [Android Studio version called "Ladybug"](#Building-APK-recommended-specification-of-computer-for-building-apk-file) or above is required to build this version. If you already have an older version of Android Studio installed, you may need to <span style="color:red">configure the JVM version to 21</span>. See [Troubleshooting Android Studio > Incompatible Gradle JVM](#incompatible-gradle-jvm).
   * Tip - if you do not want to lose your **AAPS** history ALWAYS do an UPDATE and NOT an UNINSTALL/INSTALL. As a precaution, back up your current **AAPS** settings and old APK to revert to an old version should anything go wrong.
 * After upgrading:
-  * Set the new [“AAPS directory” setting](#preferences-maintenance-logdirectory), in the Maintenance tab.
+  * Määritä uusi [”AAPS-kansio” -asetus](#preferences-maintenance-logdirectory) Ylläpito-välilehdellä.
 
 **Detailed changes**
 
@@ -518,7 +518,7 @@ Release date: 29-12-2024
 * New [Automation triggers](#automations-automation-triggers) @jbr77rr
   * Cannula age, Insulin age, Battery age, Sensor age, Reservoir level, Pump battery level
 * Allowing negative carbs entry @MilosKozak
-* New Parameter [“AAPS directory”](#preferences-maintenance-settings) to choose a storage directory different from the default one.
+* Uusi parametri [”AAPS-kansio”](#preferences-maintenance-settings), jolla voit valita oletuksesta poikkeavan tallennuskansion.
 * Allow for [insulin records when pump suspended](#aaps-screens-buttons-insulin) @jbr77rr
 * Updated [Objective 2](#objectives-objective2) @MilosKozak
   * Check that master password is set and known

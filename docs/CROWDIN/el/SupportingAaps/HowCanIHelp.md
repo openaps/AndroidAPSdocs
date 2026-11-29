@@ -8,13 +8,13 @@
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Πώς μπορώ να κάνω δωρεά;
 
-You can support **AAPS** in several ways:
+Μπορείτε να στηρίξετε το **AAPS** με διάφορους τρόπους:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** κάντε δωρεά στο [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** βοηθήστε στη χρηματοδότηση της προσπάθειας να πιστοποιηθεί το AAPS ως ιατροτεχνολογικό προϊόν στο [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** στείλτε σε αυτή τη διεύθυνση **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## Μπορώ να γράψω κώδικα! Πώς μπορώ να συμμετάσχω;
 
@@ -33,7 +33,7 @@ You can support **AAPS** in several ways:
 
 Μπορείτε να μεταφράζετε και την τεκμηρίωση, παράλληλα ή αργότερα.
 
-You can check the state of translations for the languages app and documentation [here](StateOfTranslations.md).
+Μπορείτε να δείτε την κατάσταση των μεταφράσεων για την εφαρμογή και την τεκμηρίωση σε κάθε γλώσσα [εδώ](StateOfTranslations.md).
 
 * Αν θέλετε να μεταφράσετε **την εφαρμογή** σε άλλες γλώσσες (σας ευχαριστούμε), χρησιμοποιήστε το [crowdin](https://crowdin.com/project/androidaps).
 * Αν θέλετε να μεταφράσετε **την τεκμηρίωση** σε άλλες γλώσσες (σας ευχαριστούμε), χρησιμοποιήστε το [crowdin](https://crowdin.com/project/androidapsdocs). 

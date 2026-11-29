@@ -22,7 +22,7 @@ Freestyle Libre 3 (FSL3) потребує особливого налаштув�
 ### Крок 1: Налаштуйте Juggluco
 Завантажте і встановіть застосунок Juggluco [звідси](https://www.juggluco.nl/Juggluco/download.html). Виконайте інструкції [тут](https://www.juggluco.nl/Juggluco/libre3/)
 
-Переконайтеся, що ви надсилаєте значення глюкози в xDrip: у налаштуваннях Juggluco можна налаштувати надсилання значень глюкози в інші застосунки. Juggluco can send three types of such broadcasts: The **Patched Libre broadcast** was originally used by the patched Librelink app and can be used to send glucose values to xDrip.
+Переконайтеся, що ви надсилаєте значення глюкози в xDrip: у налаштуваннях Juggluco можна налаштувати надсилання значень глюкози в інші застосунки. Juggluco може надсилати три типи таких трансляцій: **Patched Libre broadcast** спочатку використовував пропатчений застосунок Librelink; ним можна надсилати значення глюкози в xDrip.
 
 ### Крок 2: Налаштуйте xDrip
 

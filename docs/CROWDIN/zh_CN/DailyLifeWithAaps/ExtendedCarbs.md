@@ -3,45 +3,45 @@
 
 ## 什么是eCarbs以及它们何时有用？
 
-在常规泵治疗中，扩展大剂量是一个很好的方式来处理富含脂肪或其他缓慢吸收的餐食，这些食物会使血糖升高的时间长于胰岛素的作用时间。然而，在闭环环境中，扩展输注并没有太多意义（并且存在技术难题），因为它们基本上是一个固定的、较高的临时基础率，这与闭环如何工作（即动态调整基础率）相悖。详情请参阅下文关于[扩展输注](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment)的部分。
+在常规泵治疗中，扩展大剂量是一个很好的方式来处理富含脂肪或其他缓慢吸收的餐食，这些食物会使血糖升高的时间长于胰岛素的作用时间。然而，在闭环环境中，扩展大剂量并没有太多意义（并且存在技术难题），因为它们基本上是一个固定的、较高的临时基础率，这与闭环的工作方式（即动态调整基础率）相悖。详情请参阅下文关于[扩展大剂量](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment)的部分。
 
-尽管如此，处理这类餐食的需求仍然存在。 Which is why AAPS supports so called extended carbs or eCarbs.
+尽管如此，处理这类餐食的需求仍然存在。因此 AAPS 支持所谓的扩展碳水化合物，即 eCarbs。
 
-eCarbs are carbs that are split up over several hours. 对于标准餐食，如果碳水化合物多于脂肪/蛋白质，通常只需提前输入碳水化合物（并根据需要减少初始输注量）就足以防止胰岛素过早输注。但对于吸收较慢的餐食，如果一开始就输入全部碳水化合物会导致SMB产生过多的IOB，此时可以使用eCarbs来更准确地模拟碳水化合物（以及为其他广义上的营养素输入的任何碳水化合物等价物）的吸收过程及其对血糖的影响。有了这些信息，闭环可以逐渐地给予SMBs来处理这些碳水化合物，这可以看作是一个动态的扩展输注（在没有SMBs的情况下也可以使用，但效果可能较差）。
+eCarbs 是分布在几个小时内的碳水化合物。对于标准餐食，如果碳水化合物多于脂肪/蛋白质，通常只需提前输入碳水化合物（并根据需要减少初始输注量）就足以防止胰岛素过早输注。但对于吸收较慢的餐食，如果一开始就输入全部碳水化合物会导致SMB产生过多的IOB，此时可以使用eCarbs来更准确地模拟碳水化合物（以及为其他广义上的营养素输入的任何碳水化合物等价物）的吸收过程及其对血糖的影响。有了这些信息，闭环可以更逐步地输注 SMB 来处理这些碳水化合物，这可以看作是一种动态的扩展大剂量（在没有 SMB 的情况下也应该可以使用，但效果可能较差）。
 
-**Note:** eCarbs aren't limited to fatty / protein heavy meals: they can also be used to help in any situation where there are influences that increase the blood sugar, e.g. other medication like corticosteroids.
+**注意：**eCarbs 不只用于高脂肪 / 高蛋白的餐食：在任何有因素使血糖升高的情况下，它们也可以帮助您，例如皮质类固醇等其他药物。
 
 ## 使用eCarbs的机制
 
-To enter eCarbs, open the **Carbs** dialog (**Treatments** → **Carbs**), enter the total carbs, set a **Duration**, and optionally shift the start with **Carb time** (*numbers below are just examples, you will need to try your own values to arrive at satisfactory glucose response for your use-cases*):
+要输入 eCarbs，请打开**碳水化合物**对话框（**治疗** → **碳水化合物**），输入碳水化合物总量，设置**持续时间**，还可以用**碳水时间**推移开始时间（*下面的数字只是示例，您需要尝试自己的数值，才能在您的使用场景中得到满意的血糖反应*）：
 
 ![输入碳水化合物](../images/eCarbs_Dialog.png)
 
-The eCarbs on the main screen: the number in brackets in the **COB** field shows the carbs still to come, and the **COB** graph shows each future eCarbs entry as an orange marker. If you don't see a **COB** graph, add one with **Add graph** below the graphs (see [AAPS screens](../DailyLifeWithAaps/AapsScreens.md)).
+主界面上的 eCarbs：**COB** 字段中括号里的数字表示还将吸收的碳水化合物，**COB** 图表把每个未来的 eCarbs 条目显示为一个橙色标记。如果您看不到 **COB** 图表，请用图表下方的**添加图表**添加一个（请参阅 [AAPS 界面](../DailyLifeWithAaps/AapsScreens.md)）。
 
-![eCarbs in the COB field and on the COB graph](../images/eCarbs_Graph.png)
+![COB 字段和 COB 图表中的 eCarbs](../images/eCarbs_Graph.png)
 
 (AapsScreens-carbs-type)=
-## Carbs type in the Bolus wizard: bread, cake or pizza
+## 大剂量向导中的碳水化合物类型：面包、蛋糕或披萨
 
-In the [Bolus wizard](#aaps-screens-bolus-wizard), three buttons below the **Carbs** field let you choose how fast your meal is absorbed. Pick one before you confirm. Depending on the type, **AAPS** takes a part of the carbs you typed as normal carbs, and adds [extended carbs ("eCarbs")](#Extended-Carbs-extended-carbs-ecarbs) later for slow, rich meals. Press the **(i)** icon next to the buttons to see the typical foods for the selected type and what it does to your carbs.
+在[大剂量向导](#aaps-screens-bolus-wizard)中，**碳水化合物**字段下方的三个按钮可以让您选择这一餐吸收得有多快。请在确认之前选择一个。根据类型，**AAPS** 把您输入的碳水化合物中的一部分作为普通碳水化合物，并为吸收慢的丰盛餐食在之后添加[扩展碳水化合物（“eCarbs”）](#Extended-Carbs-extended-carbs-ecarbs)。按下按钮旁边的 **(i)** 图标，可以查看所选类型的典型食物，以及它如何改变您的碳水化合物。
 
-| Type                | Typical foods (examples from the app)                                                                | Carbs now, used for the bolus | eCarbs added                                         |
-| ------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
-| **Bread** (default) | Bread, savory pastries, yogurt, fruit, potatoes, rice, oatmeal, vegetables                           | 100 %                         | 无                                                    |
-| **Cake**            | Dumplings, pasta, Asian dishes rich in carbs and fats, sweet and yeast pastries, cereals, honey, jam | 90 %                          | 20 %, starting 60 minutes later, spread over 2 hours |
-| **Pizza**           | Lasagna, pizza, hamburgers, fries, baked potatoes, chips                                             | 80 %                          | 35 %, starting 60 minutes later, spread over 3 hours |
+| 类型         | 典型食物（来自 App 的示例）                          | 现在的碳水化合物，用于计算大剂量 | 添加的 eCarbs              |
+| ---------- | ----------------------------------------- | ---------------- | ----------------------- |
+| **面包**（默认） | 面包、咸味糕点、酸奶、水果、土豆、米饭、燕麦片、蔬菜                | 100 %            | 无                       |
+| **蛋糕**     | 饺子、意大利面、富含碳水化合物和脂肪的亚洲菜、甜点和发酵面点、谷物早餐、蜂蜜、果酱 | 90 %             | 20 %，60 分钟后开始，分布在 2 小时内 |
+| **披萨**     | 千层面、披萨、汉堡、薯条、烤土豆、薯片                       | 80 %             | 35 %，60 分钟后开始，分布在 3 小时内 |
 
-**Example**: you type 100 g and choose **Pizza**. The bolus is calculated for 80 g, recorded now. 35 g of eCarbs start 1 hour later and are spread over 3 hours.
+**示例**：您输入 100 g 并选择**披萨**。大剂量按 80 g 计算，并立即记录。 35 g eCarbs 在 1 小时后开始，分布在 3 小时内。
 
-Good to know:
-* This is not a simple split: with **Cake** and **Pizza**, the carbs recorded add up to **more than you typed** (110 % and 115 %). The extra is only in the eCarbs.
-* The bolus only covers the carbs taken now. **AAPS** does not bolus up front for the eCarbs: the loop takes them into account once they start, like any other [eCarbs](#Extended-Carbs-extended-carbs-ecarbs).
-* If you set a **Carb time**, the eCarbs start 60 minutes after that time.
-* The confirmation dialog shows the eCarbs on their own line, _e.g._ "eCarbs 35g / 3h (+60min)".
-* Grams are rounded down to whole numbers.
-* The percentages, delays and durations are fixed; they can't be changed in the settings.
-* The choice is not remembered: the wizard opens on **Bread** every time.
+需要了解：
+* 这不是简单的拆分：选择**蛋糕**和**披萨**时，记录的碳水化合物加起来**多于您输入的量**（110 % 和 115 %）。多出的部分只在 eCarbs 中。
+* 大剂量只覆盖现在摄入的碳水化合物。 **AAPS** 不会为 eCarbs 提前输注大剂量：eCarbs 开始后，闭环会像对待其他 [eCarbs](#Extended-Carbs-extended-carbs-ecarbs) 一样考虑它们。
+* 如果您设置了**碳水时间**，eCarbs 在该时间之后 60 分钟开始。
+* 确认对话框把 eCarbs 单独显示在一行中，_例如_ “eCarbs 35 g / 3 h (+60 min)”。
+* 克数向下取整为整数。
+* 百分比、延迟和持续时间是固定的，不能在设置中更改。
+* 这个选择不会被记住：每次打开向导时都是**面包**。
 
 ______________________________________________________________________
 
@@ -51,43 +51,43 @@ ______________________________________________________________________
 
 ## 推荐设置、示例场景和重要注意事项
 
-推荐设置是使用OpenAPS SMB APS插件，启用SMBs以及*启用带有COB的SMB*偏好设置。
+推荐设置是使用 OpenAPS SMB APS 插件，启用 SMB，并启用*启用带活性碳水化合物(COB)的SMB*选项。
 
-A scenario e.g. for a Pizza might be to give a (partial) bolus up front via the *Bolus wizard* and then use the *Carbs* dialog to enter the remaining carbs for a duration of 4-6 hours, starting after 1 or 2 hours.
+例如，吃披萨时的一个场景可以是：先通过*大剂量向导*提前输注（部分）大剂量，然后使用*碳水化合物*对话框输入剩余的碳水化合物，持续时间为 4-6 小时，在 1 或 2 小时后开始。
 
-For a quicker start, the *Bolus wizard* can add eCarbs for you: choose the [carbs type](#AapsScreens-carbs-type) **Cake** or **Pizza** below the **Carbs** field (see above). The amounts and timing are fixed, so use the *Carbs* dialog instead if you want other values.
+为了更快开始，*大剂量向导*可以为您添加 eCarbs：在**碳水化合物**字段下方选择[碳水化合物类型](#AapsScreens-carbs-type) **蛋糕**或**披萨**（见上文）。数量和时间是固定的，所以如果您想要其他数值，请改用*碳水化合物*对话框。
 
-**重要注意事项**：当然，您需要尝试并确定哪些具体值对您有效。您可能还需要仔细调整*“限制SMB的基础分钟数”*设置，以使算法更激进或更保守。对于低碳水化合物、高脂肪/蛋白质的餐食，可能只使用eCarbs而无需手动输注就足够了（请参阅上面的博客文章）。当生成eCarbs时，还会创建一个Careportal备注来记录所有输入，以便更容易地迭代和改进输入。
+**重要注意事项**：当然，您需要尝试并确定哪些具体值对您有效。您还可以仔细调整*SMB 最长基础时长限制*设置，使算法更激进或更保守。对于低碳水化合物、高脂肪/蛋白质的餐食，可能只使用eCarbs而无需手动输注就足够了（请参阅上面的博客文章）。当生成 eCarbs 时，还会创建一条护理记录备注来记录所有输入，以便更容易地反复尝试和改进输入。
 
 (extended-bolus-and-why-they-wont-work-in-closed-loop-environment)=
-## Extended boluses and why they don't work in a closed-loop environment
+## 扩展大剂量以及它们为什么在闭环环境中不起作用
 
-如上所述，扩展大剂量或多波大剂量在闭环环境中实际上并不起作用。 [See below](#why-extended-boluses-won-t-work-in-a-closed-loop-environment) for details
+如上所述，扩展大剂量或多波大剂量在闭环环境中实际上并不起作用。详见[下文](#why-extended-boluses-won-t-work-in-a-closed-loop-environment)。
 
 (Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)=
 ### 扩展大剂量并切换到开环——仅限Dana和Insight泵
 
 有些人仍然希望在AAPS中使用扩展大剂量选项，以便按照他们习惯的方式处理特殊食物。
 
-That's why **AAPS** offers an extended bolus for users of Dana and Insight pumps: open **Manage** and select **Extended Bolus**.
+因此，**AAPS** 为 Dana 和 Insight 泵的用户提供扩展大剂量：打开**管理**并选择**扩展大剂量**。
 
-**AAPS** first warns you that the closed loop will be stopped while the extended bolus runs. Tap **OK** to continue:
+**AAPS** 首先会警告您：扩展大剂量运行期间，闭环将被停止。点击**确定**继续：
 
-![Warning: extended bolus stops closed loop mode](../images/extended_bolus_stops_loop.png)
+![警告：扩展大剂量会停止闭环模式](../images/extended_bolus_stops_loop.png)
 
-Enter the **Insulin** amount and the **Duration**, then tap the confirm button at the bottom and **OK**:
+输入**胰岛素**量和**持续时间**，然后点击底部的确认按钮并点击**确定**：
 
-![Extended bolus dialog with 2 U over 60 minutes](../images/extended_bolus_dialog.png)
+![扩展大剂量对话框，60 分钟内输注 2 U](../images/extended_bolus_dialog.png)
 
-On the Insight pump, the extended bolus is *not available* if [TBR emulation](#Accu-Chek-Insight-Pump-settings-in-aaps) is used.
+在 Insight 泵上，如果使用了 [TBR 模拟](#Accu-Chek-Insight-Pump-settings-in-aaps)，扩展大剂量*不可用*。
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the loop icon on the main screen changes), and closed loop is switched on again automatically when the extended bolus ends:
+扩展大剂量运行期间，闭环以**开环**模式运行（主界面上的闭环图标会改变），扩展大剂量结束后，闭环会自动重新开启：
 
-![Open Loop icon on the main screen while an extended bolus is running](../images/extended_bolus_main_screen.png)
+![扩展大剂量运行期间主界面上的开环图标](../images/extended_bolus_main_screen.png)
 
-The **Manage** menu shows a **Cancel** button with the rate and the elapsed / total time (for example **Cancel 2.00 U/h 1/60'**). Tap it to stop the extended bolus early:
+**管理**菜单会显示一个带有速率和已用时间 / 总时间的**取消**按钮（例如 **取消 2.00 U/h 1/60'**）。点击它可以提前停止扩展大剂量：
 
-![Cancel button of a running extended bolus in the Manage menu](../images/extended_bolus_running_manage.png)
+![管理菜单中正在运行的扩展大剂量的取消按钮](../images/extended_bolus_running_manage.png)
 
 (why-extended-boluses-won-t-work-in-a-closed-loop-environment)=
 ### 扩展大剂量在闭环环境中不起作用的原因

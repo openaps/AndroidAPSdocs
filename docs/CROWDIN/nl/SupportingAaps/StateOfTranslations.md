@@ -1,9 +1,9 @@
-# State of translation for the app and the documentation
+# Status van de vertaling van de app en de documentatie
 
 De status wordt eens per uur bijgewerkt en toont alleen de status in Crowdin.
 
 ```{tip}
-Be careful the percentage of proofreading is always lower than or equal to the percentage of translations but Crowdin shows it on top of the translations.
+Let op: het percentage proeflezen is altijd lager dan of gelijk aan het percentage vertaling, maar Crowdin toont het boven op de vertalingen.
 Kijk liever alleen naar het percentage vertaling om te zien of er nog werk te doen is.
 ```
 

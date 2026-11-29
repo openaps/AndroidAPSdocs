@@ -1,7 +1,7 @@
 (food)=
-# Food (your food database)
+# 食物（您的食物数据库）
 
-The **Food** database is your personal list of saved foods. Each entry stores a food's **carbs** (and, optionally, its fat, protein, energy and a category), so you can keep the things you eat often in one place and start a bolus from a saved food with its carbs already filled in.
+**食物**数据库是您个人保存的食物列表。每个条目保存一种食物的**碳水化合物**（以及可选的脂肪、蛋白质、能量和类别），这样您可以把经常吃的食物放在一个地方，并从已保存的食物开始输注大剂量，碳水化合物已经填好。
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,80 +10,80 @@ The **Food** database is your personal list of saved foods. Each entry stores a 
 
 ---
 
-## Opening the food database
+## 打开食物数据库
 
-Open the **Manage** screen (bottom navigation) and choose **Food** (*“Manage food database entries”*). In **AAPS** v4 Food is **no longer a plugin** — there is nothing to enable; it is a standalone screen reached from the [Manage sheet](#v4changes-manage).
-
----
-
-## The food list
-
-Your foods are shown as a scrollable list. Each row shows the food's **name**, its **portion / unit / category**, and its **carbs**:
-
-![The food database list, with search and the add button](../images/v4/Food/food_list.png)
-
-- **🔍 Search** (top) — filter the list by **name** (case-insensitive).
-- **Category filter** — chips let you narrow the list to a **category**; once a category is picked, **subcategory** chips appear for it. (Tap a selected chip again to clear it.)
-- **➕** (bottom-right) — add a new food (see below).
-- Tap a row to **edit** that food.
-
-If the list (or the current filter) has no entries, the screen shows **No data**.
+打开**管理**界面（底部导航栏），然后选择**食物**（*“管理食物数据库条目”*）。在 **AAPS** v4 中，食物**不再是插件**，不需要启用任何东西；它是一个独立的界面，从[管理面板](#v4changes-manage)进入。
 
 ---
 
-## Adding and editing a food
+## 食物列表
 
-Tap **➕** to add, or tap an existing row to edit. An editor opens as a bottom sheet (**Add Food** / **Edit Food**):
+您的食物显示为一个可滚动的列表。每一行显示食物的**名称**、**份量 / 单位 / 类别**，以及**碳水化合物**：
 
-![The food editor — name, category, portion, carbs and macros](../images/v4/Food/food_editor.png)
+![食物数据库列表，带搜索和添加按钮](../images/v4/Food/food_list.png)
 
-The fields are:
+- **🔍 搜索**（顶部）：按**名称**筛选列表（不区分大小写）。
+- **类别筛选**：用标签可以把列表缩小到一个**类别**；选中一个类别后，会出现它的**子类别**标签。（再次点击已选中的标签可以取消选择。）
+- **➕**（右下角）：添加新的食物（见下文）。
+- 点击一行可以**编辑**该食物。
 
-- **Name** — required (you can't save without it).
-- **Category** and **Subcategory** — optional, used to group/filter foods.
-- **Portion** and **Unit** — the typical serving size; **Unit** defaults to **g**.
-- **Carbs (g)** — the carbohydrate amount for the food.
-- **Fat (g)**, **Protein (g)**, **Energy (kJ)** — optional nutrition values.
+如果列表（或当前筛选结果）中没有条目，界面会显示**没有数据**。
 
-Tap **Save** to store it, or **Cancel** to discard. When editing an existing food the editor also has a **Delete** button.
+---
+
+## 添加和编辑食物
+
+点击 **➕** 添加，或点击已有的一行进行编辑。编辑器以底部面板的形式打开（**添加食物** / **编辑食物**）：
+
+![食物编辑器：名称、类别、份量、碳水化合物和宏量营养素](../images/v4/Food/food_editor.png)
+
+字段有：
+
+- **名称**：必填（没有名称无法保存）。
+- **类别**和**子类别**：可选，用于给食物分组和筛选。
+- **份量**和**单位**：通常的一份大小；**单位**默认为 **g**。
+- **碳水 (g)**：这种食物的碳水化合物量。
+- **脂肪（g）**、**蛋白质 (g)**、**能量（kJ）**：可选的营养值。
+
+点击**保存**进行保存，或点击**取消**放弃。编辑已有的食物时，编辑器中还有一个**删除**按钮。
 
 ```{admonition} Deleting is undoable
 :class: note
-Deleting a food shows a **“Food deleted”** message with an **Undo** action, so an accidental delete is easy to reverse.
+删除食物后会显示 **“食物已删除”** 消息和 **撤销** 操作，所以误删很容易恢复。
 ```
 
 ---
 
-## Using a food for a bolus
+## 用食物输注大剂量
 
-Each food row has a **calculator** button. Tapping it opens the **bolus wizard** with that food's **carbs** already filled in and the food's **name** added as the treatment note — so you confirm and deliver without re-typing the carbs.
+每个食物行都有一个**计算器**按钮。点击它会打开**大剂量向导**，该食物的**碳水化合物**已经填好，食物的**名称**被添加为治疗备注，所以您只需确认并输注，不必重新输入碳水化合物。
 
 ```{admonition} The carbs value is used as-is
 :class: note
-The food's stored **carbs** number is passed straight to the wizard — **AAPS** does not multiply it by the portion or by how much you ate. If you have a different amount, adjust the carbs in the wizard before confirming. (There is no food picker *inside* the bolus wizard or the carbs dialog; you start from the food row here.)
+食物中保存的 **碳水化合物** 数值会直接传给向导，**AAPS** 不会把它乘以份量或您吃的量。如果您吃的量不同，请在确认之前在向导中调整碳水化合物。（大剂量向导或碳水化合物对话框*内部*没有食物选择器；您需要从这里的食物行开始。）
 ```
 
 ---
 
-## Where foods come from (Nightscout sync)
+## 食物从哪里来（Nightscout 同步）
 
-The food database is shared through **Nightscout**, but **in one direction only**:
+食物数据库通过 **Nightscout** 共享，但**只有一个方向**：
 
-- **Download:** **AAPS** **reads** foods from your Nightscout site's **food database** and keeps the local list in sync with it. This runs as part of NSClient syncing, so a paired **client/follower** ends up with the same foods too.
-- **Upload:** **AAPS** does **not** push foods **to** Nightscout — NSClient does not support uploading food entries. Foods you create or edit **inside AAPS** therefore stay **on that device** and are not propagated to Nightscout or to your other devices.
+- **下载：****AAPS** 从您的 Nightscout 网站的**食物数据库****读取**食物，并使本地列表与它保持同步。这是 NSClient 同步的一部分，所以已配对的**客户端/关注者**最终也会有相同的食物。
+- **上传：****AAPS** **不会**把食物推送**到** Nightscout，NSClient 不支持上传食物条目。因此，您**在 AAPS 中**创建或编辑的食物会留**在该设备上**，不会传到 Nightscout 或您的其他设备。
 
 ```{admonition} Maintain your shared list in Nightscout
 :class: important
-Because food is **download-only**, the way to share one food list across your phone, your follower/[client](../RemoteFeatures/ClientMasterControl.md) and the rest of your setup is to maintain it in **Nightscout** (its built-in food editor). **AAPS** will pull those entries down. A food added only in **AAPS** is local to that device — and stays put: a download matches Nightscout entries by their Nightscout ID, so it adds and updates those but never overwrites or removes a food you created locally (a food is only removed when its Nightscout copy is deleted in Nightscout).
+因为食物 **只能下载**，所以要在您的手机、关注者/[客户端](../RemoteFeatures/ClientMasterControl.md)和其他设备之间共享同一个食物列表，方法是在 **Nightscout** 中维护它（使用它内置的食物编辑器）。 **AAPS** 会把这些条目下载下来。只在 **AAPS** 中添加的食物只存在于该设备上，并且会一直保留：下载时按 Nightscout ID 匹配 Nightscout 条目，所以它会添加和更新这些条目，但绝不会覆盖或删除您在本地创建的食物（只有当一种食物的 Nightscout 副本在 Nightscout 中被删除时，该食物才会被删除）。
 
-Note that the food database is **not** part of the master ↔ client signed control channel either — it travels purely as Nightscout data.
+请注意，食物数据库也**不**属于主机 ↔ 客户端签名控制通道，它只作为 Nightscout 数据传输。
 ```
 
 ---
 
-## Not on the watch
+## 不在手表上
 
-The food database is a **phone** feature — there is no food browser, tile or menu on a **Wear OS watch**.
+食物数据库是**手机**功能，**Wear OS 手表**上没有食物浏览器、卡片或菜单。
 
 ---
 

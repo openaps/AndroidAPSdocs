@@ -29,7 +29,7 @@ Nespěchejte, postupujte pomalu!
 - **<u>Vypněte</u> všechny [automatizace](../DailyLifeWithAaps/Automations.md)**
 - **<u>Vypněte</u> [DynISF](#Open-APS-features-DynamicISF), [AutoISF](#Open-APS-features-auto-isf), [AutoSens](#Open-APS-features-autosens)**, aby se nesnažily upravovat váš profil.
 - Během testování nedělejte žádné ruční zásahy (ruční bolus, dočasné cíle atd.): nechte systém používat pouze nastavení **profilu**.
-- For the [additional graphs](#AapsScreens-section-g-additional-graphs): on graph 1, use Insulin On Board and Basal. On graph 2, use Carbs On Board (and Sensitivity change). On graph 3, use Deviations and Blood Glucose Impact. Když žádáte o radu, vždy je mějte na svých snímcích obrazovky.
+- Pro [doplňkové grafy](#AapsScreens-section-g-additional-graphs): v grafu 1 zobrazte Zbývající inzulín a Bazál. V grafu 2 zobrazte Zbývající sacharidy (a Změnu citlivosti). V grafu 3 zobrazte Odchylky a Vliv na hladinu glukózy. Když žádáte o radu, vždy je mějte na svých snímcích obrazovky.
 - COB=0[*](#profiletuning-cob-zero)
 
 Dalším okolnostem je ideálně dobré se vyhnout, protože ovlivňují data a mohou vést ke špatným závěrům:

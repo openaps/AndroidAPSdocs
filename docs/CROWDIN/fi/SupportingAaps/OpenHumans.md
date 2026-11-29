@@ -25,20 +25,20 @@ Secret or private information such as your Nightscout URL or API secret will not
 ## Setup
 
 1. Create your account on [Open Humans](https://www.openhumans.org) if not already done. You can reuse your existing Google or Facebook accounts if you wish to.
-2. Enable the **Open Humans** plugin in [**Configuration** > **Communication**](../SettingUpAaps/ConfigBuilder.md).
+2. Ota **Open Humans** -lisäosa käyttöön kohdassa [**Kokoonpano** > **Viestintä**](../SettingUpAaps/ConfigBuilder.md).
 
-![Open Humans enabled in Configuration > Communication](../images/OHUploader1.png)
+![Open Humans käytössä kohdassa Kokoonpano > Viestintä](../images/OHUploader1.png)
 
-3. Tap **Settings** on the **Open Humans** card. You can restrict uploads to times when the phone uses Wi-Fi (**WiFi only**) and/or is charging (**Charging only**).
+3. Napauta **Open Humans** -kortin **Asetukset**-painiketta. Voit rajoittaa lataukset aikoihin, jolloin puhelin käyttää Wi-Fi-yhteyttä (**Vain WiFi**) ja/tai on latauksessa (**Vain latauksen aikana**).
 
 ![Open Humans settings with WiFi only and Charging only](../images/OHUploader_settings.png)
 
-4. Tap **Open plugin** on the **Open Humans** card, then tap **Setup**.
+4. Napauta **Open Humans** -kortin **Avaa lisäosa**-painiketta ja sitten **Määritä**-painiketta.
 
 ![Open Humans plugin screen with the Setup button](../images/OHUploader_setup.png)
 
-5. On the **Welcome to Open Humans** screen, tap **Next**. Read the **Consent** screen carefully: it shows the terms of use and which data is uploaded and not uploaded.
-6. Switch on **I understand and agree.** (1) and tap **Login to Open Humans** (2).
+5. Napauta **Tervetuloa Open Humansiin** -näytössä **Seuraava**. Lue **Suostumus**-näyttö huolellisesti: siinä näkyvät käyttöehdot ja se, mitkä tiedot ladataan ja mitkä eivät.
+6. Ota käyttöön **Ymmärrän ja hyväksyn.** (1) ja napauta **Kirjaudu Open Humansiin** (2).
 
 ![Open Humans Welcome and Consent screens in AAPS](../images/OHUploader2.png)
 
@@ -53,17 +53,17 @@ Secret or private information such as your Nightscout URL or API secret will not
 The screenshots above show an earlier version of the Open Humans website and still use the old project name **AndroidAPS Uploader**. The steps are the same.
 ```
 
-10. Back in **AAPS**, the **Final touches** screen asks whether you want to proceed. Tap **Proceed**.
-11. Wait until **We're done!** appears, then tap **Close**. From now on, your phone uploads data in the background from time to time.
-12. The **Open Humans** plugin screen now shows your **Project Member ID**. Tap **Upload now** if you want to start an upload right away.
-13. Tap **Logout** if you want to stop uploading data to Open Humans.
+10. Kun palaat **AAPS**:ään, **Viimeistely** -näyttö kysyy, haluatko jatkaa. Napauta **Jatka**.
+11. Odota, kunnes näkyviin tulee **Valmista!**, ja napauta sitten **Sulje**. From now on, your phone uploads data in the background from time to time.
+12. The **Open Humans** plugin screen now shows your **Project Member ID**. Napauta **Lähetä nyt**, jos haluat aloittaa latauksen heti.
+13. Napauta **Kirjaudu ulos**, jos haluat lopettaa tietojen lataamisen Open Humansiin.
 14. Android notification will inform you about running upload.
 
 ![Open Humans finish setup](../images/OHUploader3.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the confirmation screens are **Final touches** and **We're done!**, there is no queue size, and the buttons are **Upload now** and **Logout**.
+The screenshot above is from an earlier **AAPS** version. **AAPS** 4:ssä vahvistusnäytöt ovat **Viimeistely** ja **Valmista!**, jonon kokoa ei näytetä, ja painikkeet ovat **Lähetä nyt** ja **Kirjaudu ulos**.
 ```
 
 15. You can manage your data by logging in to the [Open Humans website](https://www.openhumans.org).

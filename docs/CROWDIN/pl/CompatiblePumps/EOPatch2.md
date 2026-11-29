@@ -37,11 +37,11 @@ Są trzy ustawienia:
 
 ![Ustawienia EOPatch2](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Alarmy niskiego poziomu zbiornika
 
 Ostrzeżenie pojawia się, gdy ilość insuliny w patchu spadnie do tej wartości lub niżej. Możesz ustawić od 10 do 50 U, w krokach co 5 U. Domyślnie jest 10 U.
 
-### Patch Expiration Reminder
+### Przypomnienie o wygaśnięciu Patcha
 
 Przypomina, ile czasu zostało do wygaśnięcia obecnego patcha. Możesz ustawić od 1 do 24 godzin, w krokach co 1 godzinę. Domyślnie są to 4 godziny.
 

@@ -58,9 +58,9 @@ WearOS 5, API level 34 (Android 14) имеет [ограничения](#Buildin
 
 (version400)=
 
-## Version 4.0.0
+## Версия 4.0.0
 
-Release date: 31-10-2026
+Дата выпуска: 31-10-2026
 
 **Новые функции**
 
@@ -128,7 +128,7 @@ Release date: 31-10-2026
 
 (version3426)=
 
-## Version 3.4.2.6
+## Версия 3.4.2.6
 
 - Equil: улучшена стабильность @MilosKozak
 
@@ -136,7 +136,7 @@ Release date: 31-10-2026
 
 (version3425)=
 
-**Version 3.4.2.5**
+**Версия 3.4.2.5**
 
 - Equil: исправлено состояние гонки @MilosKozak
 
@@ -144,7 +144,7 @@ Release date: 31-10-2026
 
 (version3424)=
 
-**Version 3.4.2.4**
+**Версия 3.4.2.4**
 
 - Исправления Equil @MilosKozak
 - Исправлена синхронизация профиля с NS @MilosKozak
@@ -153,7 +153,7 @@ Release date: 31-10-2026
 
 (version3423)=
 
-**Version 3.4.2.3**
+**Версия 3.4.2.3**
 
 - Dash: устранение дрейфа @nl-ruud
 - NSClientV3: исправлен пропуск данных после переподключения @MilosKozak
@@ -169,7 +169,7 @@ Release date: 31-10-2026
 
 (version3422)=
 
-**Version 3.4.2.2**
+**Версия 3.4.2.2**
 
 - Исправлены проблемы с Equil и Medtronic
 - Повышена безопасность Medtrum
@@ -178,7 +178,7 @@ Release date: 31-10-2026
 
 (version3421)=
 
-**Version 3.4.2.1**
+**Версия 3.4.2.1**
 
 - Equil: исправлены сопряжение и диалог прогресса @MilosKozak
 
@@ -186,9 +186,9 @@ Release date: 31-10-2026
 
 (version3420)=
 
-**Version 3.4.2.0**
+**Версия 3.4.2.0**
 
-Release date: 02-04-2026
+Дата выпуска: 02-04-2026
 
 - Equil: исправлено сопротивление для разных моделей @hhfcvmars
 - Tidepool: исправлена сессия @MilosKozak
@@ -199,9 +199,9 @@ Release date: 02-04-2026
 
 (version3410)=
 
-**Version 3.4.1.0**
+**Версия 3.4.1.0**
 
-Release date: 08-03-2026
+Дата выпуска: 08-03-2026
 
 **Ядро**
 
@@ -258,9 +258,9 @@ Release date: 08-03-2026
 
 (version3400)=
 
-**Version 3.4.0.0**
+**Версия 3.4.0.0**
 
-Release date: 31-12-2025
+Дата выпуска: 31-12-2025
 
 **Перед обновлением:**
 
@@ -388,9 +388,9 @@ Release date: 27-03-2025
 
 ---
 
-**Version 3.3.1.3**
+**Версия 3.3.1.3**
 
-Release date: 21-01-2025
+Дата выпуска: 21-01-2025
 
 **Исправления ошибок**
 
@@ -399,15 +399,15 @@ Release date: 21-01-2025
 * Garmin: улучшения для часов @swissalpine
 * Улучшения для часов @olorinmaia
 * Управление статусом цикла с часов @tdrkDev
-* Stability improvements
+* Улучшения стабильности
 
 *  **Может понадобиться заново [настроить Authenticator](#sms-commands-authenticator-setup).**
 
 ---
 
-**Version 3.3.1.2**
+**Версия 3.3.1.2**
 
-Release date: 15-01-2025
+Дата выпуска: 15-01-2025
 
 **Как обновиться**
 
@@ -427,9 +427,9 @@ Release date: 15-01-2025
 
 ---
 
-**Version 3.3.1.0**
+**Версия 3.3.1.0**
 
-Release date: 06-01-2025
+Дата выпуска: 06-01-2025
 
 **Изменения интерфейса**
 
@@ -454,9 +454,9 @@ Release date: 06-01-2025
 
 ---
 
-**Version 3.3.0.0**
+**Версия 3.3.0.0**
 
-Release date: 29-12-2024
+Дата выпуска: 29-12-2024
 
 **Основные функции**
 
@@ -568,94 +568,94 @@ Release date: 27-02-2024
 
 (version3200)=
 
-**Version 3.2.0.0 dedicated to @Philoul**
+**Версия 3.2.0.0, посвященная @Philoul**
 
-Release date: 23-10-2023
+Дата выпуска: 23-10-2023
 
-**Important hints**
+**Важные подсказки**
 
-- NS 15 is required
-- При использовании веб-сокетов в модуле NS v3 терапия, введенная через интерфейс NS (кнопка «плюс») и другими приложениями, использующими API v1, не отправляется в AAPS. This will be fixed in future release of NS. Всегда используйте один и тот же клиент (v1 или v3) в AAPS и AAPSClient, пока NS полностью не перейдет на v3 внутри. The same is valid for AAPS and AAPSClient itself.
-- Веб-сокеты в модуле v3 работают так же, как в модуле v1. Without websockets enabled AAPS schedules regularly downloads from NS which should lead to lower power consumption because NS is not permanently connected. С другой стороны, это означает задержки при обмене данными. Перед использованием обязательно прочитайте [здесь](#Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS) важные комментарии команды разработчиков!
-- If you are using xdrip as cgm source you must select it again after update due to internal changes
-- Tidepool can be used as a replacement of NS to pass first objective
-- If you send to xDrip+ you must configure xDrip synchronization plugin. In order to receive BGs from AAPS in xDrip, “xDrip+ Sync Follower” must be selected as source
-- If you want to switch to ComboV2 driver, Ruffy must be uninstalled and pump paired again to AAPS
-- In order to use DynISF plugin you have to start Objective 11 (all previous must be in finished state to allow start of 11)
+- Требуется NS 15
+- При использовании веб-сокетов в модуле NS v3 терапия, введенная через интерфейс NS (кнопка «плюс») и другими приложениями, использующими API v1, не отправляется в AAPS. Это будет исправлено в будущем релизе NS. Всегда используйте один и тот же клиент (v1 или v3) в AAPS и AAPSClient, пока NS полностью не перейдет на v3 внутри. То же самое верно и для самого AAPS и AAPSClient.
+- Веб-сокеты в модуле v3 работают так же, как в модуле v1. Без веб-сокетов AAPS по графику загружает данные из NS, что снижает энергопотребление т. к. NS не подключен постоянно. С другой стороны, это означает задержки при обмене данными. Перед использованием обязательно прочитайте [здесь](#Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS) важные комментарии команды разработчиков!
+- Если вы используете xdrip в качестве источника ГК, из-за внутренних изменений после обновления следует выбрать его снова
+- Для прохождения первой цели в качестве замены Nightscout может использоваться Tidepool
+- Если вы отправляете на xDrip+ необходимо настроить модуль синхронизации xDrip. Для получения показаний ГК от AAPS в xDrip, необходимо выбрать "xDrip+ Sync Follower" в качестве источника
+- Если вы хотите переключиться на ComboV2, следует деинсталлировать Ruffy и заново подключить помпу к AAPS
+- Для использования модуля DynISF необходимо запустить Цель 11 (все предыдущие должны быть завершены, чтобы разрешить запуск 11)
 
 **Изменения**
 
-- EOPatch2 / GlucomenDay pump driver @jungsomyeonggithub @MilosKozak
-- ComboV2 pump driver (no need of Ruffy) @dv1
-- Medtrum Nano driver @jbr7rr
+- EOPatch2 / GlucomenDay - драйверы помп @jungsomyeonggithub @MilosKozak
+- Драйвер помпы ComboV2 (нет необходимости в Ruffy) @dv1
+- Драйвер Medtrum Nano @jbr7rr
 - Поддержка корейской Dana-i @MilosKozak
-- Glunovo CGM support @christinadamianou
-- G7 support @MilosKozak @rICTx-T1D @khskekec
-- NSClient v3 plugin @MilosKozak
-- Tidepool support @MilosKozak
-- Smoothing plugin @MilosKozak, @justmara, Exponential smoothing @nichi (Tsunami), Average smoothing @jbr7rr
-- DynamicISF plugin @Chris Wilson, @tim2000s
-- Garmin watchface & HeartRate support @buessow
-- New logo @thiagomsoares
-- New watchface @Philoul
+- Поддержка мониторинга Glunovo @christinadamianou
+- Поддержка G7 @MilosKozak @rICTx-T1D @khskekec
+- Модуль NSClient v3 @MilosKozak
+- Поддержка Tidepool @MilosKozak
+- Модуль для сглаживания @MilosKozak, @justmara, экспоненциальное сглаживание @nichi (Tsunami), Среднее сглаживание @jbr7rr
+- Модуль DynamicISF @Chris Wilson, @tim2000s
+- Циферблат для Garmin & Поддержка сердцебиения @buessow
+- Новый логотип @thiagomsoares
+- Новый циферблат @Philoul
 - исправлено очень много ошибок версии 3.1
 - больше мест для добавления заметок @Sergey Zorchenko
-- UI fixes @MilosKozak @osodebailar @Andries-Smit @yodax @Philoul @dv1 @paravoid
-- new SMS commands LOOP LGS/CLOSED @pzadroga
-- wear translations @Andries-Smit
-- xdrip communication moved to separate module @MilosKozak
-- internal changes: updated libs versions, rx3 migration, new modules structure @MilosKozak
-- Diaconn driver fixes @miyeongkim
-- more database maintenance options @MilosKozak
+- Коррекция интерфейса @MilosKozak @osodebailar @Andries-Smit @yodax @Philoul @dv1 @paravoid
+- новые SMS команды LOOP LGS/CLOSED @pzadroga
+- переводы для wear @Andries-Smit
+- связь с xdrip перенесена в отдельный модуль @MilosKozak
+- внутренние изменения: обновленные версии библиотек, перенос rx3, новая структура модулей @MilosKozak
+- Исправления в драйвере Diaconn @miyeongkim
+- больше вариантов обслуживания базы данных @MilosKozak
 - AAPSClient показывает, подключен ли основной телефон к зарядке @MilosKozak
-- Изменение в мастере болюса. If CGM is not available percentage is ignored (ie 100% is used)
-- migration to kts build system @MilosKozak
-- improved CI integration @MilosKozak @buessow
+- Изменение в мастере болюса. Если ГК не доступна, процент игнорируется (используется 100%)
+- миграция на систему сборки Kts @MilosKozak
+- улучшена интеграция в CI @MilosKozak @buessow
 - очистка тестов @ryanhaining @MilosKozak
-- new 110k+ lines of code, changed 240k lines, 6884 changed files
+- новые 110k+ строк кода, изменены 240k строк, 6884 измененных файлов
 
 (Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Важные комментарии об использовании API v3 и v1 для Nightscout с AAPS**
 
-v1 is the old protocol used for exchanging data between NS web site and NS server. It has many limitations
-- v1 sends only 2 days of data
+v1 - это старый протокол обмена данными между сайтом NS и сервером NS. Он имеет много ограничений
+- v1 отправляет данные только за 2 дня
 - v1 при каждом переподключении отправляет все данные за 2 дня
 - использование веб-сокетов обязательно = постоянное соединение, больше расход батареи
-- during frequent disconnects to NS connection is paused for 15 minutes to prevent high data usage
+- во время частых отключений соединение с NS приостанавливается на 15 минут для предотвращения большого расходования данных
 
-v3 is new protocol. More safe and efficient
-- while using tokens you can better define access rights
-- protocol is more efficient on both sides (AAPS & NS)
-- It can read up to 3 months of data from NS
+v3 - новый протокол. Более безопасный и эффективный
+- при использовании токенов можно лучше определить права доступа
+- протокол эффективней с обеих сторон (AAPS & NS)
+- Он может читать до 3 месяцев данных NS
 - можно выбрать, использовать или не использовать веб-сокеты на каждом устройстве (использование — более быстрые обновления, без них — меньше расход энергии, но обновления медленнее, т. е. раз в несколько минут)
-- NSClient is not paused on disconnections
+- NSClient не приостанавливается при отключении
 
-LIMITATIONS
-- NS 15 must be used with AAPS 3.2
-- v3 doesn't see updates done by v1 protocol (probably it will be resolved in some future version of NS)
+ОГРАНИЧЕНИЯ
+- с AAPS 3.2 должен использоваться NS 15
+- v3 не видит обновления, созданные протоколом v1 (вероятно, это будет исправлено в будущих версиях NS)
 - в обратном направлении, из-за старого неэффективного способа отслеживания изменений, v1 видит изменения, сделанные через v3
 - помните, что NS пока внутри еще использует v1, поэтому при использовании v3 нельзя вводить данные через веб-интерфейс NS. Чтобы вводить данные удаленно, используйте AAPSClient или SMS
 
-RECOMMENDED SETTING
-- because of all above you should choose only one method and use it on all devices (remember all other uploaders at time of writing this are using v1). If you decide to go to v3, select v3 in AAPS and all AAPSClients
+РЕКОМЕНДУЕМЫЕ НАСТРОЙКИ
+- ввиду вышеизложенного следует выбрать только один метод и использовать его на всех устройствах (все действующие загрузчики в момент написания используют v1). Если вы решите перейти на v3, выберите v3 в AAPS и на всех AAPSClient
 - v3 предпочтительнее, так как эффективнее
-- using websockets or not using with v3 depends on your preference
-- НАСТОЯТЕЛЬНО рекомендуется, чтобы AAPS собирал все данные и затем загружал их в NS как единственный загрузчик. All other devices/applications should only read from NS. By doing it you'll prevent conflicts and sync errors. This is valid for getting BG data to NS using Dexcom Share connector etc. too
+- использование или неиспользование веб-сокетов с v3 зависит от ваших предпочтений
+- НАСТОЯТЕЛЬНО рекомендуется, чтобы AAPS собирал все данные и затем загружал их в NS как единственный загрузчик. Все остальные устройства/приложения должны читать только из NS. Тем самым вы предотвратите конфликты и ошибки синхронизации. Это также касается и передачи данных ГК в NS с помощью Dexcom Share и т. д
 
 ---
 
 (version3100)=
 
-**Version 3.1.0**
+**Версия 3.1.0**
 
-Release date: 19-07-2022
+Дата выпуска: 19-07-2022
 
 [Примечания к изменениям в версиях](https://github.com/nightscout/AndroidAPS/releases/tag/3.1.0)
 
 ---
 
-**Version 3.0.0**
+**Версия 3.0.0**
 
-Release date: 31-01-2022
+Дата выпуска: 31-01-2022
 
 [Примечания к изменениям в версиях](https://github.com/nightscout/AndroidAPS/releases/tag/3.0.0)
 
@@ -663,9 +663,9 @@ Release date: 31-01-2022
 
 (version2821)=
 
-## Version 2.8.2.1
+## Версия 2.8.2.1
 
-Release date: 05-10-2021
+Дата выпуска: 05-10-2021
 
 Это последняя версия с поддержкой Android 8. [Примечания к выпуску](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2.1)
 
@@ -681,9 +681,9 @@ Release date: 05-10-2021
 
 (version-2811)= (important-hints-2-8-1-1)=
 
-**Version 2.8.1.1**
+**Версия 2.8.1.1**
 
-Release date: 12-01-2021
+Дата выпуска: 12-01-2021
 
 [Примечания к изменениям в версиях](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.1.1)
 
@@ -691,9 +691,9 @@ Release date: 12-01-2021
 
 (Releasenotes-version-2-8-0)=
 
-**Version 2.8.0**
+**Версия 2.8.0**
 
-Release date: 01-01-2021
+Дата выпуска: 01-01-2021
 
 [Примечания к изменениям в версиях](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.0)
 
@@ -701,9 +701,9 @@ Release date: 01-01-2021
 
 (Releasenotes-version-2-7-0)=
 
-**Version 2.7.0**
+**Версия 2.7.0**
 
-Release date: 24-09-2020
+Дата выпуска: 24-09-2020
 
 [Примечания к изменениям в версиях](https://github.com/nightscout/AndroidAPS/releases/tag/2.7.0)
 
@@ -711,41 +711,41 @@ Release date: 24-09-2020
 
 (Releasenotes-version-2-6-1-4)=
 
-**Version 2.6.1.4**
+**Версия 2.6.1.4**
 
-Release date: 04-05-2020
+Дата выпуска: 04-05-2020
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2614)
 
 ---
 
-**Version 2.6.1.3**
+**Версия 2.6.1.3**
 
-Release date: 03-05-2020
+Дата выпуска: 03-05-2020
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2613)
 
 ---
 
-**Version 2.6.1.2**
+**Версия 2.6.1.2**
 
-Release date: 19-04-2020
+Дата выпуска: 19-04-2020
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2612)
 
 ---
 
-**Version 2.6.1.1**
+**Версия 2.6.1.1**
 
-Release date: 06-04-2020
+Дата выпуска: 06-04-2020
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2611)
 
 ---
 
-**Version 2.6.1**
+**Версия 2.6.1**
 
-Release date: 21-03-2020
+Дата выпуска: 21-03-2020
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-261)
 
@@ -753,17 +753,17 @@ Release date: 21-03-2020
 
 (Releasenotes-version-2-6-0)=
 
-**Version 2.6.0**
+**Версия 2.6.0**
 
-Release date: 29-02-2020
+Дата выпуска: 29-02-2020
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-260)
 
 ---
 
-**Version 2.5.1**
+**Версия 2.5.1**
 
-Release date: 31-10-2019
+Дата выпуска: 31-10-2019
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-251)
 
@@ -771,49 +771,49 @@ Release date: 31-10-2019
 
 (Releasenotes-version-2-5-0)=
 
-**Version 2.5.0**
+**Версия 2.5.0**
 
-Release date: 26-10-2019
+Дата выпуска: 26-10-2019
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-250)
 
 ---
 
-**Version 2.3**
+**Версия 2.3**
 
-Release date: 25-04-2019
+Дата выпуска: 25-04-2019
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-23)
 
 ---
 
-**Version 2.2.2**
+**Версия 2.2.2**
 
-Release date: 07-04-2019
+Дата выпуска: 07-04-2019
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-222)
 
 ---
 
-**Version 2.2**
+**Версия 2.2**
 
-Release date: 29-03-2019
+Дата выпуска: 29-03-2019
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-22)
 
 ---
 
-**Version 2.1**
+**Версия 2.1**
 
-Release date: 03-03-2019
+Дата выпуска: 03-03-2019
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-21)
 
 ---
 
-**Version 2.0**
+**Версия 2.0**
 
-Release date: 03-11-2018
+Дата выпуска: 03-11-2018
 
 [Примечания к изменениям в версиях](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-20)
 

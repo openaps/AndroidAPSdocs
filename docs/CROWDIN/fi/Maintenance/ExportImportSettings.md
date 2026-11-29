@@ -2,7 +2,7 @@
 
 When installing AAPS on your phone it becomes a "medical device" you rely on daily. It is highly recommended to have an emergency backup plan for when your phone gets defective, stolen or lost. Therefore, it is essential to prepare by asking yourself: "What if?"
 
-To restore your AAPS setup to an existing or new phone, it's important to keep following items in a secure location (read: not on your phone). Best practice is to keep at least two separate backups: on a local hard drive, USB stick and (preferred) on Cloud storage like Google Drive or Microsoft 365 OneDrive. By storing your backups in the cloud you'll always have everything needed accessible from your phone to restore your setup anywhere and anytime.
+To restore your AAPS setup to an existing or new phone, it's important to keep following items in a secure location (read: not on your phone). Paras käytäntö on säilyttää vähintään kaksi erillistä varmuuskopiota: paikallisella kiintolevyllä, USB-tikulla ja (suositeltavaa) pilvitallennuksessa, kuten Google Drivessa tai Microsoft 365 OneDrivessa. By storing your backups in the cloud you'll always have everything needed accessible from your phone to restore your setup anywhere and anytime.
 
 Consider acquiring a secondary backup phone and practicing restoring AAPS to ensure the backup phone works as expected. This step will give you confidence that your emergency plan is effective and that you can seamlessly continue using AAPS if your primary phone becomes unavailable.
 
@@ -15,7 +15,7 @@ To be able to restore, having the following items at hand is important:
 
 - Your **Android Studio keystore file** and associated **password**: Needed for (re)building the AAPS .APK installer file.
 - A recent copy of the **AAPS installer .APK**
-- A recent **settings export** file: For restoring important settings (which includes your objectives!).
+- Tuore **asetusten vientitiedosto**: tärkeiden asetusten palauttamiseen (sisältää myös tehtäväsi!).
 - Your **AAPS master password**
 - Backups of additional utilities: Such as BYODA and/or xDrip.
 - Personal notes on your setup.
@@ -40,32 +40,32 @@ In case your main **AAPS** phone is lost or damaged, having a copy of the APK av
 
 **How to back-up:** Maintain a copy on the computer used to build the APK with Android Studio. Additionally, it is recommended to use a cloud platform to store a copy of the installer APK. Make sure you know how to locate both backups when needed. Consider setting up dedicated folders to store these backups.
 
-### AAPS settings file (also referred to as 'Preferences')
+### AAPS:n asetustiedosto (kutsutaan myös nimellä ”Asetukset”)
 
 ```{admonition} Where are preferences stored on my phone?
 :class: tip
-You will find your settings in the **AAPS Directory** you have selected during [AAPS setup](#SetupWizard-StoragePermission).</br>
-You can also change the **AAPS directory** on the **Maintenance** screen (**menu** (☰) > **Maintenance**), see [Setting the local AAPS directory](#preferences-maintenance-logdirectory).
+Löydät asetuksesi kansiosta, jonka valitsit kohtaan **AAPS-kansio** [AAPS:n käyttöönotossa](#SetupWizard-StoragePermission).</br>
+Voit myös vaihtaa **AAPS-kansio**-asetuksen **Ylläpito**-näkymässä (**valikko** (☰) > **Ylläpito**), katso [Paikallisen AAPS-hakemiston asettaminen](#preferences-maintenance-logdirectory).
 ```
 
-With a copy of the APK installer file (see above) and your **Settings** file, you can quickly get up and running on an existing or new phone.
+APK-asennustiedoston kopion (katso yllä) ja **Asetukset**-tiedostosi avulla pääset nopeasti alkuun nykyisellä tai uudella puhelimella.
 
-The **Settings** file is used to customize the AAPS application to fit your specific setup. They encompass details such as your **Configuration** settings, objective status, third-party communication settings (e.g., Nightscout, Tidepool), automations, and profiles.
+**Asetukset**-tiedostolla AAPS-sovellus mukautetaan juuri sinun kokoonpanoosi sopivaksi. Niihin kuuluvat esimerkiksi **Kokoonpano**-asetukset, tehtävien tila, kolmansien osapuolten yhteysasetukset (esim. Nightscout, Tidepool), automaatiot ja profiilit.
 
-Exporting the AAPS settings to file enables you to restore its configuration to a specific point in time. As mentioned, in addition to all configuration settings, the export file also contains the status of your objectives, which you need to restore when **(re)installing** AAPS. Without this you will be required to redo all objectives from start to enable closed loop. Settings files also enable you to restore "last known good" settings for undoing any configuration changes.
+Exporting the AAPS settings to file enables you to restore its configuration to a specific point in time. Kuten mainittiin, kaikkien kokoonpanoasetusten lisäksi vientitiedosto sisältää myös tehtäviesi tilan, joka sinun on palautettava, kun **(uudelleen)asennat** AAPS:n. Ilman sitä sinun on tehtävä kaikki tehtävät uudelleen alusta, jotta voit ottaa closed loopin käyttöön. Settings files also enable you to restore "last known good" settings for undoing any configuration changes.
 
 **When to back-up AAPS settings:**
-* Each time you complete an objective to prevent losing your progress. _Without a copy of your **Settings** you will have to complete all objectives again in the event you need to re-install AAPS or replace your phone._
+* Aina kun suoritat tehtävän, jotta edistymisesi ei katoa. _Ilman **Asetukset**-kopiota joudut suorittamaan kaikki tehtävät uudelleen, jos joudut asentamaan AAPS:n uudelleen tai vaihtamaan puhelimesi._
 
-* Any time you plan to make significant changes to your configuration (change SMB settings, change insulin types, change pump, make changes to automations) you should back up your **Settings** before and after making the changes. This way you have your most recent settings as well as a copy of what they were before the changes in case you need to revert back to them.
+* Aina kun aiot tehdä merkittäviä muutoksia kokoonpanoosi (muutat SMB-asetuksia, vaihdat insuliinityyppiä, vaihdat pumppua tai muutat automaatioita), varmuuskopioi **Asetukset** ennen muutoksia ja niiden jälkeen. This way you have your most recent settings as well as a copy of what they were before the changes in case you need to revert back to them.
 
-* Tubeless pumps (Such as Omnipod and Medtrum) users only: the **Settings** file contains connection details on your current pod and can be used to restore connection to that pod with a new phone. If you do not have a copy of your preferences exported after you started your current pod you will need to start a new pod in the event you need to replace your current phone.
+* Vain letkuttomien pumppujen (kuten Omnipod ja Medtrum) käyttäjät: **Asetukset**-tiedosto sisältää nykyisen podisi yhteystiedot, ja sen avulla voit palauttaa yhteyden kyseiseen podiin uudella puhelimella. If you do not have a copy of your preferences exported after you started your current pod you will need to start a new pod in the event you need to replace your current phone.
 
 **How to back-up manually:**
 
-1. If this is your first time importing or exporting **Settings** you will need to set a master password in [Settings > Protection](#Preferences-master-password). Set a password and record this in a safe place. _You will be unable to access your **Settings** back-ups without this password._
+1. Jos tuot tai viet **Asetukset**-tiedoston ensimmäistä kertaa, sinun on asetettava pääsalasana kohdassa [Asetukset > Suojaus](#Preferences-master-password). Set a password and record this in a safe place. _Et pääse käsiksi **Asetukset**-varmuuskopioihisi ilman tätä salasanaa._
 
-2. From the **AAPS** main screen, open the **menu** (☰) > **Maintenance**. Choose where to save the file with the **Local** and **Cloud** chips next to **Export settings** (see **Exporting or Importing Settings** below), then tap **Export settings**. **AAPS** shows where the file will go: the file name for **Local**, **Google Drive** for **Cloud**. Tap **OK**.
+2. Avaa **AAPS**:n päänäkymästä **valikko** (☰) > **Ylläpito**. Valitse tiedoston tallennuspaikka **Vie asetukset** -rivin vieressä olevilla **Paikallinen**- ja **Pilvi**-painikkeilla (katso alta **Exporting or Importing Settings**) ja napauta sitten **Vie asetukset**. **AAPS** näyttää, minne tiedosto tallennetaan: tiedoston nimen, kun valittuna on **Paikallinen**, ja **Google Drive**, kun valittuna on **Pilvi**. Tap **OK**.
 
    ![Export settings to a local file](../images/Maintenance/export_settings_confirm_local.png)
 
@@ -75,11 +75,11 @@ Exporting the AAPS settings to file enables you to restore its configuration to 
 
    ![Master password for the export](../images/Maintenance/export_settings_password.png)
 
-   **Settings exported** (local) or **Cloud export successful** (cloud) confirms the export.
+   Ilmoitus **Asetukset viety** (paikallinen) tai **Pilvivienti onnistui** (pilvi) vahvistaa viennin.
 
    ![Settings exported message](../images/Maintenance/export_settings_done_local.png)
 
-   ![Cloud export successful message](../images/Maintenance/export_settings_done_cloud.png)
+   ![Ilmoitus ”Pilvivienti onnistui”](../images/Maintenance/export_settings_done_cloud.png)
 
 3. Using the file explorer on your phone (commonly called “Files” or “My Files”) navigate to Internal Storage > AAPS > preferences. Here you will see a copy of all exported preferences files. The file name should be `YYYY-MM-DD_Time_appname.json`. Upload this file to the cloud platform of your choice. Then from the cloud platform, also download a copy to your local computer.
 
@@ -89,43 +89,43 @@ Exporting the AAPS settings to file enables you to restore its configuration to 
 
 ```{admonition} Where are preferences stored on my phone?
 :class: tip
-You will find your settings in the **AAPS Directory** you have selected during [AAPS setup](#SetupWizard-StoragePermission).</br>
-You can also change the **AAPS directory** on the **Maintenance** screen (**menu** (☰) > **Maintenance**), see [Setting the local AAPS directory](#preferences-maintenance-logdirectory).
+Löydät asetuksesi kansiosta, jonka valitsit kohtaan **AAPS-kansio** [AAPS:n käyttöönotossa](#SetupWizard-StoragePermission).</br>
+Voit myös vaihtaa **AAPS-kansio**-asetuksen **Ylläpito**-näkymässä (**valikko** (☰) > **Ylläpito**), katso [Paikallisen AAPS-hakemiston asettaminen](#preferences-maintenance-logdirectory).
 ```
 
-It is recommended to do regular settings exports, especially before and after making configuration changes. You can choose to do exports **manually or (preferred) through automation**. Make sure to take a note of your AAPS master password and to backup your settings files by copying them off your phone to for instance a cloud storage location.
+It is recommended to do regular settings exports, especially before and after making configuration changes. You can choose to do exports **manually or (preferred) through automation**. Kirjoita AAPS:n pääsalasana muistiin ja varmuuskopioi asetustiedostosi kopioimalla ne pois puhelimestasi esimerkiksi pilvitallennukseen.
 
 **Note**: _The exported settings will be encrypted with your AAPS master password: without the master password used for exporting you will be unable to import the settings file!_
 
 If you forgot your master password, you can [reset it](#FAQ-reset-master-password), but settings files exported with the old password still need the old one.
 
 ### Exporting or Importing Settings
-To export or import settings, open the **menu** (☰) and select **Maintenance**. Under **File management**, the **Local** and **Cloud** chips next to **Export settings** and **Import settings** choose where the settings file is saved to or read from: **Local** is the AAPS directory on your phone, **Cloud** is available once a [Cloud Directory](#preferences-maintenance-cloud) is set up. Tapping a chip turns it on or off; at least one always stays selected, and both rows share the same choice. Then tap **Export settings** or **Import settings** itself to start.
+Kun haluat viedä tai tuoda asetuksia, avaa **valikko** (☰) ja valitse **Ylläpito**. Kohdassa **Tiedostojen hallinta** **Vie asetukset**- ja **Tuo asetukset** -rivien vieressä olevat **Paikallinen**- ja **Pilvi**-painikkeet valitsevat, mihin asetustiedosto tallennetaan tai mistä se luetaan: **Paikallinen** on puhelimesi AAPS-hakemisto, **Pilvi** on käytettävissä, kun [Pilvikansio](#preferences-maintenance-cloud) on määritetty. Tapping a chip turns it on or off; at least one always stays selected, and both rows share the same choice. Aloita sitten napauttamalla itse **Vie asetukset** tai **Tuo asetukset**.
 
-![Maintenance menu with the Export settings and Import settings rows](../images/Maintenance/maintenance_export_import.png)
+![Ylläpito-valikko, jossa ovat rivit Vie asetukset ja Tuo asetukset](../images/Maintenance/maintenance_export_import.png)
 
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automating Settings Export
 
-To automate settings exports [(**see Automation**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) open [**Settings** > **Maintenance**](#preferences-maintenance-settings), expand **Unattended Settings Export** and switch on **Enable automated settings export**.
+Automatisoidaksesi asetusten viennin [(**katso Automaatiot**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) avaa [**Asetukset** > **Ylläpito**](#preferences-maintenance-settings), laajenna **Asetusten automaattinen vienti** ja kytke päälle **Ota automaattinen asetusten vienti käyttöön**.
 
 You can now configure [Automation](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) to export settings, either on a regular basis (_i.e._ each week), or after a pod change.
 
 _**Note:** On importing settings, the user always needs to enter the AAPS master password!_
 
-![Settings > Maintenance > Unattended Settings Export with the Enable automated settings export switch](../images/Maintenance/settings_unattended_export.png)
+![Asetukset > Ylläpito > Asetusten automaattinen vienti ja Ota automaattinen asetusten vienti käyttöön -kytkin](../images/Maintenance/settings_unattended_export.png)
 
 (ExportImportSettings-restoring-from-your-backups-on-a-new-phone-or-fresh-installation-of-aaps)=
 ## Restoring from your backups on a new phone or fresh installation of AAPS
 
 ```{admonition} Where are preferences stored on my phone?
 :class: tip
-You will find your settings in the **AAPS Directory** you have selected during [AAPS setup](#SetupWizard-StoragePermission).</br>
-You can also change the **AAPS directory** on the **Maintenance** screen (**menu** (☰) > **Maintenance**), see [Setting the local AAPS directory](#preferences-maintenance-logdirectory).</br>
-If **AAPS** loses access to that directory (this can happen after a reinstall or after clearing the app's storage), it shows an **Access to the AAPS directory was lost** notification and stops saving settings to the phone until you [select the directory again](#preferences-maintenance-logdirectory).
+Löydät asetuksesi kansiosta, jonka valitsit kohtaan **AAPS-kansio** [AAPS:n käyttöönotossa](#SetupWizard-StoragePermission).</br>
+Voit myös vaihtaa **AAPS-kansio**-asetuksen **Ylläpito**-näkymässä (**valikko** (☰) > **Ylläpito**), katso [Paikallisen AAPS-hakemiston asettaminen](#preferences-maintenance-logdirectory).</br>
+Jos **AAPS** menettää pääsyn tähän hakemistoon (näin voi käydä uudelleenasennuksen tai sovelluksen tallennustilan tyhjentämisen jälkeen), se näyttää ilmoituksen **Access to the AAPS directory was lost** eikä tallenna asetuksia puhelimeen ennen kuin [valitset hakemiston uudelleen](#preferences-maintenance-logdirectory).
 ```
 
-Use these instructions if you have a back-up of your APK and **Settings** that you want to load on to a new phone or if you needed to delete and reinstall the APK on your existing phone for any reason.
+Käytä näitä ohjeita, jos sinulla on APK:n ja **Asetukset**-tiedoston varmuuskopio, jonka haluat ladata uuteen puhelimeen, tai jos jouduit jostain syystä poistamaan APK:n ja asentamaan sen uudelleen nykyiseen puhelimeesi.
 
 _If you are updating **AAPS** using an APK built with the same keystore you should not need to follow this process. However, it is still advised to create a back-up before you apply the update._
 
@@ -136,61 +136,61 @@ If needed, [set up your CGM/BG source receiver](../Getting-Started/CompatiblesCg
 (ExportImportSettings-tubeless-pumps)=
 ```{admonition} Tubeless pumps (Omnipod and Medtrum) users
 :class: warning
-The **Preferences** file contains the session of the pod or patch that was active when you exported it.
+**Asetukset**-tiedosto sisältää sen podin tai patchin käyttöjakson, joka oli aktiivinen, kun veit tiedoston.
 - **Export right after every pod or patch activation** and copy the file off your phone.
-- **Same phone, pod still running:** leave **Also replace pump settings** unticked. Your current pod is kept and only the other settings are imported.
-- **New phone taking over the pod:** tick **Also replace pump settings**, and only use a file exported during the pod you are wearing now. A file from an earlier pod replaces your current pod session, and you will need to start a new pod.
+- **Sama puhelin, podi edelleen käynnissä:** jätä **Korvaa myös pumpun asetukset** valitsematta. Your current pod is kept and only the other settings are imported.
+- **Uusi puhelin ottaa podin käyttöön:** valitse **Korvaa myös pumpun asetukset** ja käytä vain tiedostoa, joka on viety nyt käyttämäsi podin aikana. A file from an earlier pod replaces your current pod session, and you will need to start a new pod.
 - **An old pod session was imported by mistake:** **AAPS** keeps trying to reach that pod and you cannot activate a new one. Deactivate it; if that fails, discard it (see for example [Discarding a pod](#omnipod-dash-discard-pod) for Omnipod DASH).
 ```
 
 ```{admonition} Pump settings are kept unless you say otherwise
 :class: note
-By default, an import leaves your pump settings alone: the pump selected in **Configuration**, its pairing and all its other settings stay as they are on this phone. Tick **Also replace pump settings** on the import screen only when you restore onto a new phone that should take over the same pump. Settings that are not in the file are never deleted by an import.
+Oletuksena tuonti ei muuta pumppuasetuksiasi: **Kokoonpano**-kohdassa valittu pumppu, sen yhdistäminen ja kaikki sen muut asetukset pysyvät tässä puhelimessa ennallaan. Valitse tuontinäytössä **Korvaa myös pumpun asetukset** vain, kun palautat asetuksia uuteen puhelimeen, jonka on määrä ottaa sama pumppu käyttöön. Settings that are not in the file are never deleted by an import.
 ```
 
 1. Using the back-up copy of your APK from above, follow the instructions for a [new installation](../SettingUpAaps/TransferringAndInstallingAaps.md)
 
 2. Launch **AAPS** and allow any requested permissions
 
-3. Exit the Setup Wizard. We will be importing all the necessary settings from the back-up copy of **Settings**
+3. Poistu ohjatusta käyttöönotosta. Tuomme kaikki tarvittavat asetukset **Asetukset**-varmuuskopiosta
 
-4. From the **AAPS** main screen press **Grant** and allow all permissions listed in the **Permissions Required** panel on the top
+4. Paina **AAPS**:n päänäkymässä **Myönnä** ja anna kaikki käyttöoikeudet, jotka on lueteltu yläreunan **Käyttöoikeuksia tarvitaan** -paneelissa
 
 5. From the **AAPS** main screen, set the master password in [Settings > Protection](#Preferences-master-password) to the same password as you used with your back-ups.
 
-6. If you haven't done it yet, [set the **AAPS directory**](#preferences-maintenance-logdirectory): from the **AAPS** main screen, open the **menu** (☰) > **Maintenance** > **AAPS directory**.
+6. Jos et ole vielä tehnyt sitä, [aseta **AAPS-kansio**](#preferences-maintenance-logdirectory): avaa **AAPS**:n päänäkymästä **valikko** (☰) > **Ylläpito** > **AAPS-kansio**.
 
-7. From the **AAPS** main screen, open the **menu** (☰) > **Maintenance** > **Export settings** > type in the master password set above > **OK**. This will create the preferences folder if it does not already exist on your phone.
+7. Avaa **AAPS**:n päänäkymästä **valikko** (☰) > **Ylläpito** > **Vie asetukset** > kirjoita yllä asetettu pääsalasana > **OK**. This will create the preferences folder if it does not already exist on your phone.
 
-8. Download the back-up of your **Preferences** file from your cloud platform.
+8. Lataa **Asetukset**-tiedostosi varmuuskopio pilvipalvelustasi.
 
-9. Use your file explorer (commonly called “Files” or “My Files”) to move the file from your downloads to `/internal storage/AAPS/preferences` if your **AAPS Directory** has been set `/internal storage/AAPS`
+9. Siirrä tiedosto tiedostonhallinnalla (yleensä nimeltään ”Tiedostot” tai ”Omat tiedostot”) latauksista kansioon `/internal storage/AAPS/preferences`, jos **AAPS-kansio** on asetettu kansioon `/internal storage/AAPS`
 
-10. From the **AAPS** main screen, open the **menu** (☰) > **Maintenance** and tap **Import settings**. Select the preferences file you want to restore from (the newest is at the top). Make sure you select the correct preferences file, all .json files from the preferences folder (or from the cloud directory, with **Cloud**) will be shown.
+10. Avaa **AAPS**:n päänäkymästä **valikko** (☰) > **Ylläpito** ja napauta **Tuo asetukset**. Select the preferences file you want to restore from (the newest is at the top). Varmista, että valitset oikean asetustiedoston: kaikki preferences-kansion (tai **Pilvi**-valinnalla pilvihakemiston) .json-tiedostot näytetään.
 
     ![List of settings files to import](../images/Maintenance/import_settings_files.png)
 
-    **AAPS** shows the details of the file. Type the master password set above and tap **Decrypt & Review**.
+    **AAPS** shows the details of the file. Kirjoita yllä asetettu pääsalasana ja napauta **Pura salaus ja tarkista**.
 
-11. Once the file is decrypted, decide what to do with the pump settings. On a new phone that takes over the same pump, tick **Also replace pump settings** so the pairing and the pump settings come from the file. Leave the box unticked to keep the pump this phone is already paired with. Then tap **Import**.
+11. Once the file is decrypted, decide what to do with the pump settings. Jos uusi puhelin ottaa käyttöön saman pumpun, valitse **Korvaa myös pumpun asetukset**, jolloin yhdistäminen ja pumppuasetukset tulevat tiedostosta. Leave the box unticked to keep the pump this phone is already paired with. Napauta sitten **Tuo**.
 
-    ![Decrypted settings file with the Also replace pump settings box and the Import button](../images/Maintenance/import_settings_review.png)
+    ![Salauksesta purettu asetustiedosto, jossa on Korvaa myös pumpun asetukset -ruutu ja Tuo-painike](../images/Maintenance/import_settings_review.png)
 
-12. **AAPS** asks **Apply imported settings?** and tells you how many settings will change and, if you left the box unticked, how many pump settings are kept. Nothing has been written yet, so **Cancel** leaves your phone exactly as it was. Tap **OK** to apply.
+12. **AAPS** kysyy **Otetaanko tuodut asetukset käyttöön?** ja kertoo, kuinka monta asetusta muuttuu ja, jos jätit ruudun valitsematta, kuinka monta pumppuasetusta säilyy. Mitään ei ole vielä kirjoitettu, joten **Peruuta** jättää puhelimesi täsmälleen ennalleen. Tap **OK** to apply.
 
     ![Apply imported settings dialog](../images/Maintenance/import_settings_apply.png)
 
-13. **AAPS** applies the imported settings straight away, without restarting. Only the plugins whose settings changed are restarted. While this runs, **AAPS** shows **Applying settings…**; if the pump is busy, it shows **Waiting for pump…** and applies the settings once the pump is idle. If the pump is still busy after one minute, **AAPS** offers to try again. A **Settings applied** message confirms that the imported settings are in use. Any treatment you had queued while the import ran is dropped and **AAPS** tells you that it was cancelled, so nothing is sent to the pump twice.
+13. **AAPS** applies the imported settings straight away, without restarting. Only the plugins whose settings changed are restarted. Tämän aikana **AAPS** näyttää **Otetaan asetuksia käyttöön…**; jos pumppu on varattu, se näyttää **Odotetaan pumppua…** ja ottaa asetukset käyttöön, kun pumppu on vapaana. If the pump is still busy after one minute, **AAPS** offers to try again. Ilmoitus **Asetukset otettu käyttöön** vahvistaa, että tuodut asetukset ovat käytössä. Any treatment you had queued while the import ran is dropped and **AAPS** tells you that it was cancelled, so nothing is sent to the pump twice.
 
     ![Settings applied message](../images/Maintenance/import_settings_applied.png)
 
-If the file selected a pump that this version of **AAPS** does not have, **AAPS** falls back to the **Virtual Pump** and tells you so. Select your pump again in **Configuration** and check its settings.
+Jos tiedostossa on valittu pumppu, jota tässä **AAPS**-versiossa ei ole, **AAPS** vaihtaa **Virtuaalipumppu** -pumppuun ja kertoo siitä sinulle. Valitse pumppusi uudelleen kohdassa **Kokoonpano** ja tarkista sen asetukset.
 
-14. Tubeless pumps (Omnipod and Medtrum) users only - if you ticked **Also replace pump settings** and your **Preferences** were not backed up from the same pod you are currently using, you will need to start a new pod to begin insulin delivery.
+14. Vain letkuttomien pumppujen (Omnipod ja Medtrum) käyttäjät: jos valitsit **Korvaa myös pumpun asetukset** eikä **Asetukset**-varmuuskopiota ole tehty samasta podista, jota käytät nyt, sinun on käynnistettävä uusi podi, jotta insuliinin annostelu alkaa.
 
-**Troubleshooting:** if you are unable to get an active profile set from the **AAPS** main screen, open the **menu** (☰) in the top left > **Configuration** > **Pump** > switch to **Virtual Pump** > then switch back to your pump type
+**Vianmääritys:** jos et pysty asettamaan aktiivista profiilia **AAPS**:n päänäkymästä, avaa vasemmasta yläkulmasta **valikko** (☰) > **Kokoonpano** > **Pumppu** > vaihda **Virtuaalipumppu** -pumppuun > vaihda sitten takaisin omaan pumpputyyppiisi
 
 ### Note for Dana RS users
 
-- If you ticked **Also replace pump settings**, the pump connection settings are imported too: **AAPS** on your new phone will already "know" the pump and therefore not start a Bluetooth scan.
+- Jos valitsit **Korvaa myös pumpun asetukset**, myös pumpun yhteysasetukset tuodaan: uuden puhelimesi **AAPS** ”tuntee” pumpun jo valmiiksi eikä siksi aloita Bluetooth-hakua.
 - Please pair new phone and pump manually.

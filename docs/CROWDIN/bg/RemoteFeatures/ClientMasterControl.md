@@ -57,7 +57,7 @@
 - **Главният телефон** работи с обикновената компилация `full` на **AAPS** и е свързан с вашата помпа.
 - **Главният телефон** използва **NSClientV3** с вашия Nightscout и показва *свързан*. Дайте му **админ токен** за вашия Nightscout: с него главният телефон може да създаде собствен токен за всеки клиент и да го покаже на клиента като QR код.
 - **Клиентът** работи с **[AAPSClient](AapsClient.md)** (или **AAPSClient2** / **AAPSClient3** за още пациенти – вижте [За AAPSClient, AAPSClient2 и AAPSClient3](#remotecontrol-aapsclient-versions)). Той трябва да използва **същия** Nightscout. Ако го настроите с QR кода на главния телефон, клиентът получава адреса и токена за Nightscout от главния телефон; в противен случай първо сами настройте **NSClientV3** на него.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. Докато контролът от клиенти е включен, **AAPS** държи websockets включени на главния телефон и на свързаните клиенти. Your Nightscout host must support websockets.
+- Websockets са **задължителни** за отдалечен контрол от **AAPSClient** и на двата телефона. Командата е валидна само няколко секунди: без websockets тя не се изпълнява, вместо да пристигне със закъснение. Докато контролът от клиенти е включен, **AAPS** държи websockets включени на главния телефон и на свързаните клиенти. Хостингът на вашия Nightscout трябва да поддържа websockets.
 ```
 
 Свързването и синхронизацията са две различни неща:
@@ -134,7 +134,7 @@ PIN кодът защитава тайния ключ за свързване, �
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+Компютър без камера: използвайте PIN на него.
 ```
 
 #### Въвеждане на PIN
@@ -336,11 +336,11 @@ A computer without camera: use the PIN there.
 
 За проблеми с Nightscout / синхронизацията първо вижте [Отстраняване на неизправности с NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Сдвояване
 
-**The QR code options cannot be chosen in the New client dialog**
+**Вариантите с QR код не могат да бъдат избрани в диалога Нов клиент**
 
-The dialog says why:
+Диалогът казва защо:
 
 - *Не е админ токен*: дайте на главния телефон админ токен за вашия Nightscout или добавете клиента с **PIN**.
 - *Не е свързан*: изчакайте, докато главният телефон покаже *свързан* в **NSClientV3**.
@@ -353,19 +353,19 @@ The dialog says why:
 
 Изберете друго име или първо премахнете този клиент.
 
-**The client says "This code is from another AAPS version"**
+**Клиентът казва „Този код е от друга версия на AAPS“**
 
 Главният телефон и клиентът трябва да работят с **една и съща** версия на **AAPS**. Актуализирайте по-старата.
 
-**The client says "This code has expired"**
+**Клиентът казва „Този код е изтекъл“**
 
 Код, който свързва, работи около две минути. Добавете клиента отново на главния телефон, за да получите нов код.
 
-**The client says "This phone is paired already"**
+**Клиентът казва „Този телефон вече е свързан“**
 
 Първо го разкачете (**Управление → Свържи се с главния телефон → Разкачи**), след това сканирайте отново. Код **само Nightscout** работи и на свързан телефон.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**Свързването е отказано със съобщение „Тайният ключ за свързване не можа да бъде запазен“**
 
 Нищо не е променено. Започнете свързването отново. Ако продължава да не успява, рестартирайте **AAPSClient** и опитайте още веднъж.
 
@@ -387,7 +387,7 @@ The dialog says why:
 - двата телефона са свързани в **NSClientV3** към един и същ Nightscout сайт,
 - **websockets** са включени на двата телефона.
 
-Websockets са **задължителни** за отдалечен контрол от **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Websockets са **задължителни** за отдалечен контрол от **AAPSClient**. Ако връзката през websocket постоянно прекъсва, отдалеченият контрол не работи. Вижте [Отстраняване на неизправности с NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 **Главният телефон отказва команда**
 
@@ -399,15 +399,15 @@ Websockets са **задължителни** за отдалечен контр�
 
 ### Токени и настройки за Nightscout
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**Клиентът казва „Главният телефон го отказа: този телефон записва в Nightscout с друг токен, а не със собствения си“**
 
 Клиентът преди е използвал собствения си токен за Nightscout, а сега записва с друг, например след като в настройките му за Nightscout е въведен токен. Премахнете клиента на главния телефон и го добавете отново (вижте [Собственият токен за Nightscout на клиента](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**Картата на клиента показва „Използва токена … за Nightscout“ в червено**
 
 Клиентът все още записва с токен, който има повече права, отколкото са му нужни. Главният телефон изпраща на клиента собствения му токен след свързването, но само ако главният телефон има админ токен. Проверете токена на главния телефон или настройте клиента отново с QR код.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**Логът на NSClient на клиента показва „✕ SETTINGS … refused“ и настройките му вече не следват главния телефон**
 
 Някой друг е записал документа с настройките на главния телефон или главният телефон има нов ключ (например след като данните му са изчистени). Свързаният клиент сам получава новия ключ следващия път, когато се свърже с Nightscout. Телефон, който само чете Nightscout, се нуждае отново от QR кода на главния телефон (**Само четене от Nightscout → Покажи QR код**).
 

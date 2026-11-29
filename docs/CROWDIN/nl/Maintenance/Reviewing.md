@@ -54,7 +54,7 @@ Hieronder staan statistieken voor Tijd binnen nauw bereik (TITR), 70-140 mg/dl o
 
 **Bespreek je streefwaarden met je endocrinoloog**
 
-Jouw diabetes kan anders zijn. Bespreek alle voorgestelde streefwaarden met je endocrinoloog of je medisch team. If used correctly, AAPS’ statistics can be an effective tool to follow __BG__ trends and monitor progress.
+Jouw diabetes kan anders zijn. Bespreek alle voorgestelde streefwaarden met je endocrinoloog of je medisch team. Als je de statistieken van AAPS goed gebruikt, zijn ze een handig hulpmiddel om trends in je __BG__ te volgen en je vooruitgang te bekijken.
 
 ![Statistieken](../images/Maintenance/statistics3.png)
 
@@ -90,6 +90,8 @@ Onder het AGP tekent de kaart **Glucose Pentagon (CGP)** vijf maten van je gluco
 - **Onbewerkte TDD** / **Opgeschoond TDD**: kies de totale dagelijkse dosis zoals toegediend, of de TDD min de insuline voor koolhydraten.
 - **Cyclus verschuiving**: verschuift het begin van de cyclus (0 tot 27 dagen).
 
+![Statistieken: het tabblad Cyclus met het TDD-cycluspatroon](../images/Maintenance/statistics_cycle.png)
+
 Er zijn minstens 56 dagen aan gegevens (2 cycli) nodig. Met minder gegevens toont de kaart **Niet genoeg gegevens (minstens 56 dagen nodig voor 2 cycli)**. Het patroon wordt pas berekend als je het tabblad **Cyclus** opent, omdat het de gegevens van 168 dagen leest.
 
 (aaps-screens-treatments)=
@@ -117,7 +119,7 @@ Aan het einde van elke regel tonen kleine pictogrammen waar de gegevens vandaan 
 ![Koolhydraten & bolus](../images/Maintenance/TreatmentsView1.png)
 
 Op dit tabblad zie je het logboek van bolussen en koolhydraten. Bij elke bolus (regel **1**) staat de resterende IOB van die bolus naast de hoeveelheid insuline. De bolus kan komen van:
-* Meal (manually entered through the Insulin, Quick Wizard or Bolus Wizard buttons)
+* Maaltijd (handmatig ingevoerd via de knoppen Insuline, QuickWizard of Boluswizard)
 * SMB, als je de SMB-functie gebruikt
 
 De ingevoerde koolhydraten (regel **2**) worden getoond met hun hoeveelheid in grammen.
@@ -147,9 +149,9 @@ De **tijdelijke basaalstanden** die de loop heeft ingesteld, worden hier getoond
 * Positieve IOB als de tijdelijke basaal hoger was dan die in het profiel
 * Negatieve IOB bij een tijdelijke basaal van nul (zoals in regel **1**) of als de tijdelijke basaal lager was dan die in het profiel
 
-Deleting the entries only affects your reports in Nightscout and will probably distort your real IOB - it is not recommended.
+Het verwijderen van invoer verandert alleen je rapporten in Nightscout en maakt je echte IOB waarschijnlijk onjuist - dit wordt afgeraden.
 
-On the left of a line, a red S means “Suspend”: it happens when basal is not currently delivered. Dit is normaal, bijvoorbeeld tijdens het wisselen van een pod.
+Links op een regel betekent een rode S “Onderbreken” (Suspend): dit gebeurt als er op dat moment geen basaal wordt toegediend. Dit is normaal, bijvoorbeeld tijdens het wisselen van een pod.
 
 ### Tijdelijk streefdoel
 
@@ -178,7 +180,7 @@ Dit tabblad toont alle notities en careportal-invoer die in Nightscout zijn opge
 
 ![Bedrijfsmodus](../images/Maintenance/TreatmentsView6.png)
 
-This tab shows the history of [loop status](#AapsScreens-loop-status) changes: open, closed, LGS, suspend, disconnect.
+Dit tabblad toont de geschiedenis van wijzigingen in de [loopstatus](#AapsScreens-loop-status): open, gesloten, LGS, onderbreken, loskoppelen.
 
 ### Gebruikersinvoer
 

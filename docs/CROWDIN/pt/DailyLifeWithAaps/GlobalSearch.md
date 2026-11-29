@@ -16,7 +16,7 @@ Toque no campo **🔍 Pesquisar** no topo da **Visão geral** (ao lado do menu �
 
 ![Resultados da pesquisa global, agrupados por categoria](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Enquanto a caixa está vazia, o **AAPS** mostra as suas **Pesquisas recentes**, a mais recente primeiro (até dez). Toque numa para repetir essa pesquisa ou toque no **✕** no fim de uma linha para retirar da lista só essa pesquisa. Uma pesquisa é adicionada à lista quando abre um dos seus resultados, por isso palavras escritas a meio não são guardadas. A lista é guardada só neste telefone: não é incluída numa exportação das definições e não é enviada para o **AAPSClient**.
 
 Limpe a caixa com o **✕**, ou feche a pesquisa com o botão **Voltar** do dispositivo.
 
@@ -75,7 +75,7 @@ Toque num resultado para ir diretamente para ele:
 - **Preferência** → abre a definição **no sítio** (salta para ela dentro do seu ecrã).
 - **Documentação** → abre a página no seu navegador.
 
-Opening settings and protected actions still respects your **[protection](#Preferences-protection)** (PIN/password), exactly as it would if you had navigated there by hand. Depois de usar um resultado, pode premir **Voltar** para regressar aos resultados da pesquisa.
+Abrir definições e ações protegidas continua a respeitar a sua **[proteção](#Preferences-protection)** (PIN/senha), exatamente como se tivesse navegado até lá à mão. Depois de usar um resultado, pode premir **Voltar** para regressar aos resultados da pesquisa.
 
 ---
 

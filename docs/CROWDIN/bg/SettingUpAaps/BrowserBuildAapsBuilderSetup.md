@@ -53,7 +53,7 @@ Your repository:<code class="aapsb-repoUrl"></code>
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-You already have your repository: close the GitHub tab and go on with this page. If your key is already in it, continue with [step 4](#aaps-builder-setup-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+Вече имате своето хранилище: затворете раздела с GitHub и продължете с тази страница. Ако ключът ви вече е в него, продължете със [стъпка 4](#aaps-builder-setup-step4). Вижте [отстраняване на неизправности](#aaps-builder-ts-repo-exists).
 ```
 
 <div class="admonition dropdown">
@@ -63,10 +63,10 @@ The build steps are updated for you: at every build, your repository runs the ve
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
+   На компютър натиснете **иконата за копиране** („Copy raw file“) горе вдясно на файла. На телефон вместо това отворете <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">обикновената текстова версия</a>, задръжте пръст върху текста → **Избиране на всички** (Select all) → **Копиране** (Copy).
 2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+   Отваря `.github/workflows/build.yml` в <code class="aapsb-repoUrl"></code>. Докоснете менюто **⋯** горе вдясно на файла, след това **Edit file… In place** (на компютър натиснете молива).
 3. Заменете целия текст с копирания работен процес (на телефон: продължително натискане → **Избиране на всички** (Select all) → **Поставяне** (Paste)), след това натиснете **Commit changes…** два пъти. Първият ред на файла показва неговата версия.
 
 </div>
@@ -158,7 +158,7 @@ The build steps are updated for you: at every build, your repository runs the ve
 :class: warning
 
 1. Отворете хранилището си и проверете дали в него има папка `.github` с файла `workflows/build.yml`. Ако хранилището е празно, то не е създадено от шаблона: изтрийте го (**Settings** → най-долу на страницата → **Delete this repository**) и направете отново [стъпка 1](#aaps-builder-setup-step1) с бутона.
-2. The file is there, but GitHub shows "This workflow does not exist": see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+2. Файлът е там, но GitHub показва „This workflow does not exist“: вижте [отстраняване на неизправности](#aaps-builder-ts-workflow-not-found).
 3. Отворете раздела Actions. Ако пише, че работните процеси са изключени, натиснете зеления бутон, за да ги разрешите. След това натиснете „Build AAPS“ в списъка.
 ```
 
@@ -204,7 +204,7 @@ APK файлът не се показва под „Code“ във вашето 
    Google се отваря в нов раздел. Изберете своя профил в Google и разрешете на AAPS да вижда и променя собствените си файлове. Ако Google каже, че приложението не е потвърдено, докоснете „Advanced“ (разширени), след това „Go to …“ (към …).
 2. След това новият раздел показва грешка, например **„This site can't be reached“** или **„127.0.0.1 refused to connect“**. **Това е очаквано.** Отговорът на Google е в адреса на този раздел.
 
-   Tap the address bar of that tab, then the copy icon next to the address (on a computer: select the whole address and copy it). Той започва с `http://127.0.0.1:47913/`. Върнете се на тази страница до няколко минути: отговорът е валиден само за кратко време.
+   Докоснете адресната лента на този раздел, след това иконата за копиране до адреса (на компютър: изберете целия адрес и го копирайте). Той започва с `http://127.0.0.1:47913/`. Върнете се на тази страница до няколко минути: отговорът е валиден само за кратко време.
 3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>

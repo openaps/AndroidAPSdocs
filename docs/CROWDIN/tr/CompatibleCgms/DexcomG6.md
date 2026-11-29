@@ -21,7 +21,7 @@ Daha fazlasını Tim Street'in [www.diabettech.com](https://www.diabettech.com) 
 - Dexcom G6 ve ONE vericileri aynı anda Dexcom alıcısına (veya t:slim pompaya) ve telefonunuzdaki bir uygulamaya bağlanabilir.
 - xDrip'i alıcı olarak kullanırken önce Dexcom uygulamasını kaldırın. **xDrip'i ve Dexcom uygulamasını aynı anda vericiye bağlayamazsınız!**
 - Clarity'ye ihtiyacınız varsa ve xDrip alarmlarından yararlanmak istiyorsanız, xDrip'e yerel yayın ile [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)'yı (yalnızca G6) kullanın.
-- You can also use xDrip as a companion app of the official Dexcom app, but you might experience delays in BG readings. To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG6-notification-reader).
+- xDrip'i resmi Dexcom uygulamasının yardımcı uygulaması (companion app) olarak da kullanabilirsiniz, ancak KŞ ölçümlerinde gecikmeler yaşayabilirsiniz. Dexcom uygulamasının bildirimlerini xDrip olmadan, güvenilir bir veri kaynağı olarak okumak için [Bildirim okuyucu](#DexcomG6-notification-reader)'yu kullanın.
 - xDrip, güncel vericilerde her zaman vericinin [yerleşik algoritmasını](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) kullanır; bunu kapatmak için bir neden yoktur. [Önleyici yeniden başlatmalar](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) yalnızca eski vericilerde (ürün yazılımı 1.6.5.25 veya daha eski) çalışır; bu vericilerde sensörün 10 gün sonra durmasını önlemek için gereklidir. Yeni (Firefly) vericiler bunları yok sayar. Herhangi bir yeniden başlatmayı denemeden önce [Restart a sensor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) sayfasına bakın.
 - Sensörün ve vericinin kendisiyle ilgili her şey [xDrip Dexcom sayfasında](https://navid200.github.io/xDrip/docs/Dexcom_page.html) anlatılmıştır.
 
@@ -54,50 +54,50 @@ Dexcom BYODA artık uygulamanın çok eski bir sürümüdür ve güncellenemez.
 -   Değer almak için xDrip'te 'start sensor' komutu çalıştırılmalıdır. Bu, Build Your Own Dexcom App tarafından kontrol edilen mevcut sensörünüzü etkilemez.
 
 (DexcomG6-notification-reader)=
-## If using G6 or ONE with the Notification Reader
+## G6 veya ONE'ı Bildirim okuyucu ile kullanıyorsanız
 
-The official Dexcom G6 or ONE app stays connected to the transmitter. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+Resmi Dexcom G6 veya ONE uygulaması vericiye bağlı kalır. **AAPS**, glikoz değerini arada başka bir uygulama olmadan doğrudan Dexcom uygulamasının bildiriminden okur.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G6 and ONE apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Dexcom G6 ve ONE uygulamalarından gelen ölçümler [güvenilir bir KŞ veri kaynağıdır](#GettingStarted-TrustedBGSource): SMB'lere her zaman izin verilebilir.
 ```
 
-Compared to BYODA or xDrip, the Notification Reader has limits:
+BYODA veya xDrip ile karşılaştırıldığında Bildirim okuyucunun sınırları vardır:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
+- **Eğilim oku yoktur** ve **eksik verileri doldurma (backfill) yoktur**: Telefon kapalıyken veya menzil dışındayken kaçırılan ölçümler kaybolur.
+- Her ölçüm, sensör ölçümünün tam zamanını değil, bildirimin göründüğü zamanı alır.
+- Yalnızca 40 ile 405 mg/dL (2,2 ile 22,5 mmol/L) arasındaki değerler okunur. "LOW" ve "HIGH" okunmaz.
 
-### Set up the Dexcom app
+### Dexcom uygulamasını kurun
 
--   Keep the Dexcom app installed and connected to the transmitter.
--   Make sure the Dexcom app shows the current glucose value in its notification. Bildirimleri görünür kalmalıdır: Onları sessize almayın veya gizlemeyin.
--   Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+-   Dexcom uygulamasını yüklü ve vericiye bağlı tutun.
+-   Dexcom uygulamasının bildiriminde güncel glikoz değerini gösterdiğinden emin olun. Bildirimleri görünür kalmalıdır: Onları sessize almayın veya gizlemeyin.
+-   Dexcom uygulamasında **AAPS** ile aynı glikoz birimlerini (mg/dL veya mmol/L) kullanın. Aksi halde **AAPS** değeri okuyamaz.
 
 ### AAPS'te yapılandırma
 
--   Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+-   [**Konfigürasyon → KŞ kaynağı**](#Config-Builder-bg-source) içinde **Bildirim okuyucu** seçeneğini seçin ve değişikliği onaylayın.
 
-    ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+    ![KŞ kaynağı: Bildirim okuyucu seçildi](../images/NotificationReader_BgSource.png)
 
--   Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+-   Ana ekrana döndüğünüzde **AAPS**, **Gerekli İzinler** panelini gösterir. **Bildirim erişimi** satırında **İzin ver**'e dokunun.
 
-    ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+    ![Gerekli İzinler: Bildirim erişimi](../images/NotificationReader_Permissions.png)
 
--   Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+-   Android, bildirim erişimi listesini açar (adı Android sürümünüze bağlıdır, örneğin *Bildirimleri okuma, yanıtlama ve kontrol etme*). **AAPS**'i seçin, **Bildirim erişimine izin ver** seçeneğini açın ve **İzin ver** ile onaylayın.
 
-    ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+    ![Android, AAPS için bildirim erişimine izin verilmesini ister](../images/NotificationReader_AllowDialog.png)
 
-    Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+    Android, **AAPS**'in tüm bildirimlerinizi okuyabileceği konusunda uyarır. **AAPS** yalnızca desteklenen CGM uygulamalarının bildirimlerini okur ve diğer tüm bildirimleri yok sayar.
 
-    ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+    ![AAPS için bildirim erişimine izin verildi](../images/NotificationReader_AccessOn.png)
 
--   If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Sonra bildirim erişimi ekranına geri dönün ve izin verin.
--   Readings appear in **AAPS** when the Dexcom app shows a new value.
+-   **Bildirim erişimine izin ver** gri görünüyorsa (*Kısıtlanmış ayar tarafından kontrol ediliyor*), **AAPS** Play Store'dan yüklenmediği için Android bunu engeller. **AAPS** uygulama bilgilerini açın (**AAPS** simgesine uzun basın > **Uygulama bilgileri**), sağ üstteki üç nokta menüsüne dokunun ve **Kısıtlanmış ayarlara izin ver** seçeneğini seçin. Sonra bildirim erişimi ekranına geri dönün ve izin verin.
+-   Dexcom uygulaması yeni bir değer gösterdiğinde ölçümler **AAPS**'te görünür.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Dexcom uygulamasının bildirimi birden fazla glikoz değeri gösteriyorsa veya hiç göstermiyorsa **AAPS** o bildirimi atlar.
 ```
 
 

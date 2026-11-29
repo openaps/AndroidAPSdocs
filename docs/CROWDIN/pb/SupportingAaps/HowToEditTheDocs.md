@@ -2,7 +2,7 @@
 
 **Esta descrição serve apenas para editar a documentação em inglês. Todas as informações novas devem ser adicionadas primeiro em inglês. Se você quer traduzir para outras línguas (obrigado), use o [Crowdin](https://crowdin.com/project/androidapsdocs).**
 
-For hints how to format text (headline, bold...) and set links please see the ["code syntax"](#edit-the-docs-code-syntax) section of this page.
+Para dicas sobre como formatar texto (título, negrito...) e criar links, veja a seção ["sintaxe do código"](#edit-the-docs-code-syntax) desta página.
 
 ## Geral
 
@@ -34,7 +34,7 @@ Ou clique no ícone de lápis que aparece na barra superior do conteúdo da pág
 
 3. Qualquer uma das opções da Etapa 2 vai criar um novo branch no SEU repositório, onde as suas edições serão salvas. Faça as suas edições no arquivo.
 
-Usamos markdown para as páginas da documentação. Os arquivos têm o sufixo ".md". A especificação do Markdown não é fixa, e no momento usamos o myst_parser para os nossos arquivos markdown. Take care to use the correct syntax as [described below](#edit-the-docs-code-syntax).
+Usamos markdown para as páginas da documentação. Os arquivos têm o sufixo ".md". A especificação do Markdown não é fixa, e no momento usamos o myst_parser para os nossos arquivos markdown. Use a sintaxe correta, como [descrito abaixo](#edit-the-docs-code-syntax).
 
 ![Editar o branch](../images/docs_pr_edit_file.png)
 
@@ -54,7 +54,7 @@ Usamos markdown para as páginas da documentação. Os arquivos têm o sufixo ".
 
 ![Acompanhamento do PR](../images/docs_pr_tracking.png)
 
-PS: O seu fork e o seu branch continuam na sua conta pessoal do GitHub. After you get a notification that your PR has been merged, you can delete your branch if you are done with it (Step 7's notification area will provide a link to delete the branch once it has been closed or merged). Para edições futuras, se você seguir este procedimento, as edições sempre vão começar com uma versão atualizada dos repositórios AndroidAPSdocs. Se você escolher outro método para iniciar um PR (por exemplo, editar partindo do branch master do seu repositório com fork), você vai precisar garantir que o seu repositório esteja atualizado: primeiro faça um "compare" e faça o merge de todas as atualizações que aconteceram desde a última vez que você atualizou o seu fork. Como as pessoas costumam esquecer de atualizar os seus repositórios, recomendamos usar o processo de PR descrito acima até você se acostumar a fazer "compares".
+PS: O seu fork e o seu branch continuam na sua conta pessoal do GitHub. Depois de receber uma notificação de que o seu PR recebeu merge, você pode apagar o seu branch se não precisar mais dele (a área de notificações da Etapa 7 vai mostrar um link para apagar o branch quando ele for fechado ou receber merge). Para edições futuras, se você seguir este procedimento, as edições sempre vão começar com uma versão atualizada dos repositórios AndroidAPSdocs. Se você escolher outro método para iniciar um PR (por exemplo, editar partindo do branch master do seu repositório com fork), você vai precisar garantir que o seu repositório esteja atualizado: primeiro faça um "compare" e faça o merge de todas as atualizações que aconteceram desde a última vez que você atualizou o seu fork. Como as pessoas costumam esquecer de atualizar os seus repositórios, recomendamos usar o processo de PR descrito acima até você se acostumar a fazer "compares".
 
 (edit-the-docs-code-syntax)=
 
@@ -310,7 +310,7 @@ Exemplo de **voz ativa**:
 
 Exemplo de **voz passiva**:
 
-- *“The insulin (subject) is delivered (verb) by the pump (object).”*
+- *“The insulin (sujeito) is delivered (verbo) by the pump (objeto).”*
 
 *“delivered”* está na voz passiva aqui. O sujeito e o objeto trocam de lugar, em comparação com a frase na voz ativa. Tivemos que deixar a frase mais longa, acrescentando “is” e “by the”. Considere também começar com o verbo na voz ativa.
 

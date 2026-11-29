@@ -11,7 +11,7 @@
 
 ```{admonition} Which devices can run AAPSClient?
 :class: note
-From **AAPS** version 4, **AAPSClient** runs on Android phones and tablets, on Wear OS watches and on computers (Windows, Mac and Linux). On an iPhone there is no ready-made download: you build the app yourself. See the [table of downloads by device](#aapsclient-platforms).
+Od verzie 4 **AAPS** beží **AAPSClient** na telefónoch a tabletoch s Androidom, na hodinkách s Wear OS a na počítačoch (Windows, Mac a Linux). Pre iPhone nie je hotový súbor na stiahnutie: aplikáciu si zostavíte sami. Pozrite [tabuľku súborov na stiahnutie podľa zariadenia](#aapsclient-platforms).
 ```
 
 ```{contents} Table of contents
@@ -36,38 +36,38 @@ Na rovnakom telefóne sledujúceho môžu byť vedľa seba nainštalované až t
 (aapsclient-platforms)=
 ## Získanie aplikácie
 
-All the ready-made files are in the *Assets* list of the latest release on [GitHub](https://github.com/nightscout/AndroidAPS/releases/) (click *Assets* at the bottom of the release to expand it). In the table, *x.y.z* stands for the version number. Choose the file that matches your device:
+Všetky hotové súbory sú v zozname *Assets* najnovšieho vydania na [GitHube](https://github.com/nightscout/AndroidAPS/releases/) (kliknite na *Assets* v spodnej časti vydania, aby sa zoznam rozbalil). V tabuľke *x.y.z* znamená číslo verzie. Vyberte súbor, ktorý zodpovedá vášmu zariadeniu:
 
-| Zariadenie              | File to download                    | Poznámky                                                                                                                                                                                     |
-| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android phone or tablet | `app-aapsclient-release_x.y.z.apk`  | Install it like the main app: see [Download and installation of AAPSClient](#RemoteControl_aapsclient) and [Transferring and installing](../SettingUpAaps/TransferringAndInstallingAaps.md). |
-| Wear OS watch           | `wear-aapsclient-release_x.y.z.apk` | Goes with the AAPSClient app on the phone. See [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md).                                                                                          |
-| Windows computer        | `AAPSClient-x.y.z.msi`              | Open the file to install.                                                                                                                                                                    |
-| Mac                     | `AAPSClient-x.y.z.dmg`              | See the note on macOS below the table.                                                                                                                                                       |
-| Linux (Debian, Ubuntu)  | `aapsclient_x.y.z_amd64.deb`        | Install it with your package manager.                                                                                                                                                        |
-| iPhone                  | žiadne                              | There is no App Store version and no download. You build the app yourself, see [AAPSClient on an iPhone](#aapsclient-iphone).                                                                |
+| Zariadenie                       | Súbor na stiahnutie                 | Poznámky                                                                                                                                                                                       |
+| -------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Telefón alebo tablet s Androidom | `app-aapsclient-release_x.y.z.apk`  | Nainštalujte ho ako hlavnú aplikáciu: pozrite [Stiahnutie a inštalácia AAPSClient](#RemoteControl_aapsclient) a [Prenos a inštalácia AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md). |
+| Hodinky s Wear OS                | `wear-aapsclient-release_x.y.z.apk` | Patrí k aplikácii AAPSClient v telefóne. Pozrite [Inteligentné hodinky s Wear OS](../WearOS/WearOsSmartwatch.md).                                                                              |
+| Počítač s Windows                | `AAPSClient-x.y.z.msi`              | Na inštaláciu súbor otvorte.                                                                                                                                                                   |
+| Mac                              | `AAPSClient-x.y.z.dmg`              | Pozrite poznámku o macOS pod tabuľkou.                                                                                                                                                         |
+| Linux (Debian, Ubuntu)           | `aapsclient_x.y.z_amd64.deb`        | Nainštalujte ho pomocou správcu balíkov.                                                                                                                                                       |
+| iPhone                           | žiadne                              | Neexistuje verzia v App Store ani súbor na stiahnutie. Aplikáciu si zostavíte sami, pozrite [AAPSClient na iPhone](#aapsclient-iphone).                                                        |
 
-**Following two people?** Each file above also exists as *aapsclient2* / *AAPSClient2*. It is a second client app that installs next to the first one, so one device can follow two people (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** is not in the release assets: build it yourself ([build variants](#browserbuild-variant)).
+**Sledujete dvoch ľudí?** Každý súbor vyššie existuje aj ako *aapsclient2* / *AAPSClient2*. Je to druhá klientska aplikácia, ktorá sa nainštaluje vedľa prvej, takže jedno zariadenie môže sledovať dvoch ľudí (pozrite [O AAPSClient, AAPSClient2 a AAPSClient3](#remotecontrol-aapsclient-versions)). **AAPSClient3** nie je medzi súbormi vydania: zostavte si ho sami ([varianty zostavenia](#browserbuild-variant)).
 
-**Files to ignore:** the *pumpcontrol* files (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) are not a client. Leave them out.
+**Súbory, ktoré ignorujte:** súbory *pumpcontrol* (`app-pumpcontrol-release_…`, `wear-pumpcontrol-release_…`) nie sú klient. Vynechajte ich.
 
-**Mac: the first start.** The app is not notarized by Apple, so macOS blocks it the first time you open it. Click *Done*, then open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*.
+**Mac: prvé spustenie.** Aplikácia nie je notarizovaná spoločnosťou Apple, preto ju macOS pri prvom otvorení zablokuje. Kliknite na *Done* (Hotovo), potom otvorte *System Settings → Privacy & Security* (Nastavenia systému → Súkromie a bezpečnosť), posuňte sa nadol a kliknite na *Open Anyway* (Napriek tomu otvoriť).
 
-**Computer: how to connect.** A computer has no camera, so the QR code cannot be scanned. Set up **Nightscout** in the client, then on the master add the client with a **PIN** and type the 8-digit PIN in the client (**Pair with master**). See [Pairing with the master](#aapsclient-pairing-with-the-master).
+**Počítač: ako sa pripojiť.** Počítač nemá kameru, preto sa QR kód nedá naskenovať. V klientovi nastavte **Nightscout**, potom na hlavnom zariadení pridajte klienta pomocou **PIN kódu** a 8-miestny PIN kód zadajte v klientovi (**Spárovanie s hlavným zariadením**). Pozrite [Spárovanie s hlavným zariadením](#aapsclient-pairing-with-the-master).
 
-**Same version everywhere.** The master and all its clients must run the same **AAPS** version. When you update the master, update the clients too.
+**Všade rovnaká verzia.** Hlavné zariadenie a všetci jeho klienti musia mať rovnakú verziu **AAPS**. Keď aktualizujete hlavné zariadenie, aktualizujte aj klientov.
 
 (aapsclient-iphone)=
-### AAPSClient on an iPhone
+### AAPSClient na iPhone
 
-There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
+**AAPSClient** nie je v App Store a nie je ani hotový súbor na stiahnutie, preto si aplikáciu zostavíte sami:
 
-- You need a Mac with **Xcode** and an Apple developer account.
-- The project is the `ios` folder of the [AndroidAPS repository on GitHub](https://github.com/nightscout/AndroidAPS/tree/master/ios).
-- A build for a real iPhone is signed with your own Apple developer team. A build for the iPhone simulator does not need one.
-- There is no step-by-step guide yet. This page will be updated when there is one.
+- Potrebujete Mac s **Xcode** a vývojársky účet Apple.
+- Projekt je priečinok `ios` v [repozitári AndroidAPS na GitHube](https://github.com/nightscout/AndroidAPS/tree/master/ios).
+- Zostavenie pre skutočný iPhone sa podpisuje vaším vlastným vývojárskym tímom Apple. Zostavenie pre simulátor iPhonu ho nepotrebuje.
+- Zatiaľ neexistuje návod krok za krokom. Keď bude k dispozícii, táto stránka sa aktualizuje.
 
-The iPhone version pairs with the master like the others. Unlike the computer versions, the iPhone can scan the master's QR code with its camera.
+Verzia pre iPhone sa páruje s hlavným zariadením rovnako ako ostatné. Na rozdiel od verzií pre počítač môže iPhone naskenovať QR kód hlavného zariadenia kamerou.
 
 ## Prvé spustenie: kratší Sprievodca nastavením
 
@@ -75,11 +75,11 @@ Pri prvom spustení **AAPSClient** spustí rovnakého **Sprievodcu nastavením**
 
 1. **Vitajte**, **licenčná zmluva**, **povolenia** a **hlavné heslo** — rovnaké ako v hlavnej aplikácii, pozrite [Sprievodca nastavením AAPS](../SettingUpAaps/SetupWizard.md).
 2. Klient sa **nepýta** na **jednotky** ani na **dolnú/hornú značku**: prevezme ich z hlavného telefónu, hneď ako sa pripojí k Nightscoutu. Neskôr ich uvidíte v **Nastaveniach**, kde malá **ikona telefónu** ukazuje, že sú [synchronizované s hlavným telefónom](#client-master-config-prefs). Upravovať sa dajú iba vtedy, keď je hlavné zariadenie dostupné.
-3. **Nastavenie z hlavného zariadenia** — na hlavnom zariadení otvorte **Spravovať → Autorizovaní klienti**, pridajte tento telefón pomocou **QR kódu** a tu ťuknite na **Oskenovať QR kód**. Jedno naskenovanie nastaví Nightscout s vlastným tokenom tohto telefónu a pri kóde, ktorý páruje, telefón aj spáruje. Telefón tiež prevezme názov, s ktorým ho pridali na hlavnom zariadení, ako názov svojej inštancie (písmená s diakritikou sa zmenia na písmená bez diakritiky, „Miloš“ sa zmení na „Milos“). **Po naskenovaní je nastavenie hotové**: sprievodca sa zavrie, pretože ďalšie kroky by iba ukazovali, čo urobil kód. Bez QR kódu tento krok preskočte. (Not on a computer: it has no camera, see [Getting the app](#aapsclient-platforms).)
+3. **Nastavenie z hlavného zariadenia** — na hlavnom zariadení otvorte **Spravovať → Autorizovaní klienti**, pridajte tento telefón pomocou **QR kódu** a tu ťuknite na **Oskenovať QR kód**. Jedno naskenovanie nastaví Nightscout s vlastným tokenom tohto telefónu a pri kóde, ktorý páruje, telefón aj spáruje. Telefón tiež prevezme názov, s ktorým ho pridali na hlavnom zariadení, ako názov svojej inštancie (písmená s diakritikou sa zmenia na písmená bez diakritiky, „Miloš“ sa zmení na „Milos“). **Po naskenovaní je nastavenie hotové**: sprievodca sa zavrie, pretože ďalšie kroky by iba ukazovali, čo urobil kód. Bez QR kódu tento krok preskočte. (Na počítači nie: nemá kameru, pozrite [Získanie aplikácie](#aapsclient-platforms).)
 
    ![Krok Nastavenie z hlavného zariadenia s tlačidlom Oskenovať QR kód](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Komunikácia** — zoznam pluginov ponúka iba to, čo potrebuje sledujúci (NSClientV3, xDrip+, Wear, Externé sprievodné (Companion) aplikácie, Garmin). Ak ste nenaskenovali QR kód, zapnite **NSClientV3** a zadajte **rovnakú adresu URL Nightscoutu** ako na hlavnom telefóne a prístupový token, so zapnutými **websocketmi** — presne tak, ako je opísané v časti [Synchronizácia](#RemoteControl_aapsclient). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+4. **Komunikácia** — zoznam pluginov ponúka iba to, čo potrebuje sledujúci (NSClientV3, xDrip+, Wear, Externé sprievodné (Companion) aplikácie, Garmin). Ak ste nenaskenovali QR kód, zapnite **NSClientV3** a zadajte **rovnakú adresu URL Nightscoutu** ako na hlavnom telefóne a prístupový token, so zapnutými **websocketmi** — presne tak, ako je opísané v časti [Synchronizácia](#RemoteControl_aapsclient). Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch.
 
    ![Krok Komunikácia na klientovi](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 

@@ -121,7 +121,7 @@ Trykk på **Forkast patch** på pumpeskjermen og bekreft. Insulinleveringen stop
 
 Når en kritisk alarm har stoppet patchen, tilbyr alarmen **Deaktiver patch** i stedet. Trykker du på den, forkastes patchen på samme måte.
 
-If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
+Hvis du ikke får kontakt med patchen, kan du likevel forkaste den. **AAPS** fjerner den og slutter å telle med den midlertidige basalen og den forlengede bolusen fra den, men selve patchen har ikke fått beskjed om å stoppe. **AAPS** advarer deg: *Fikk ikke kontakt med patchen. Den ble fjernet fra AAPS, men ikke stoppet, og den kan fortsatt gi insulin. Ta den av.* Ta patchen av kroppen med en gang.
 
 (carelevo-alarms-and-notifications)=
 

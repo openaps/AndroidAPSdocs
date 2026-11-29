@@ -1,19 +1,19 @@
 (aaps-ci-ios-ipad)=
 
-# Option 1 · iPhone / iPad – Generate a new keystore
+# 选项 1 · iPhone / iPad – 生成新的密钥库
 
 ```{note}
-[Option 1](BrowserBuildO1.md) (generate a new keystore) on **iPhone / iPad** (iPad shown as an example).
+在 **iPhone / iPad** 上执行[选项 1](BrowserBuildO1.md)（生成新的密钥库）（以 iPad 为例）。
 ```
 
-## 1. Download the preparation file
+## 1. 下载准备文件
 
 :::{include} BrowserBuildDownloadPrep.md
 :::
 
-## 2. Open the preparation file and generate the keystore
+## 2. 打开准备文件并生成密钥库
 
-Compatible with iOS (using iPad as an example)
+适用于 iOS（以 iPad 为例）
 <!--crowdin: exclude-->
 
 <div align="center" style="max-width: 360px; margin: auto; margin-bottom: 2em;">
@@ -30,4 +30,4 @@ Compatible with iOS (using iPad as an example)
 
 ----
 
-**Next: [Step 3 – Authorize Google Drive](BrowserBuildGoogleDrive.md) →**
+**下一步：[第 3 步 – 授权 Google Drive](BrowserBuildGoogleDrive.md) →**

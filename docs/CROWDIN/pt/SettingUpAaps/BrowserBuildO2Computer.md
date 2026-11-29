@@ -28,7 +28,7 @@ Usar um computador (Windows/Mac/Linux)
   </div>
 </div>
 
-Install Simple Web Server<br/><br/> If you are a Windows or Mac user, you can install it from the Microsoft Store or the Mac App Store. Se o navegador perguntar se quer abrir a app da loja, permita.<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server_store.png)<br/><br/>
+Instale o Simple Web Server<br/><br/> Se usa Windows ou Mac, pode instalá-lo a partir da Microsoft Store ou da Mac App Store. Se o navegador perguntar se quer abrir a app da loja, permita.<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server_store.png)<br/><br/>
 
 Exemplo num Mac:
 
@@ -42,7 +42,7 @@ Exemplo num Mac:
 
 - Se vir este ecrã, o servidor já foi iniciado.<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server_step4.png)<br/><br/>
 
-- Não feche o Simple Web Server. Please switch to your browser and open<br/><br/> [http://127.0.0.1:8080/aaps-ci-preparation.html](http://127.0.0.1:8080/aaps-ci-preparation.html)<br/><br/>
+- Não feche o Simple Web Server. Mude para o seu navegador e abra<br/><br/> [http://127.0.0.1:8080/aaps-ci-preparation.html](http://127.0.0.1:8080/aaps-ci-preparation.html)<br/><br/>
 
 - Para os passos seguintes, veja o vídeo abaixo, a partir dos 2 minutos e 18 segundos.<br/><br/>
   <!--crowdin: exclude-->

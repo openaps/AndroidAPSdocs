@@ -1,6 +1,6 @@
 # Mogelijk toekomstige insulinepompen
 
-This is a list of some pumps on the market, the status of their support in other looping systems, and their status in AAPS. At the end there is some information about what a pump needs to be "Loop capable".
+Dit is een lijst van enkele insulinepompen op de markt, met de status van hun ondersteuning in andere loopsystemen en hun status in AAPS. Aan het einde staat informatie over wat een pomp nodig heeft om "loopbaar" te zijn.
 
     {contents} Inhoudsopgave
     :depth: 1
@@ -44,7 +44,7 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 ### Willcare insulinepomp ([Homepage](http://shinmyungmedi.com/en/))
 
-**Loop status:** At the moment it is not a Loop candidate, but their staff contacted us and they are interested in making the pump loopable (it seems to be missing only the get/set profile commands).
+**Loopstatus:** Op dit moment niet geschikt om mee te loopen, maar hun medewerkers hebben contact met ons opgenomen en ze willen de pomp loopbaar maken (het lijkt erop dat alleen de commando's om het profiel uit te lezen/in te stellen ontbreken).
 
 **Hardware-eisen voor AAPS:** Geen. Het lijkt erop dat hij Bluetooth gebruikt.
 

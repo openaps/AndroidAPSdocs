@@ -77,7 +77,7 @@ Trusted data sources allow **SMB** delivery, all the time.
 | Dexcom Stelo    |                                 xDrip (**Direct, Native**), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader))                                 |
 | Libre 2/2+ (EU) |                                  xDrip (OOP2), <br/>Juggluco (**xDrip broadcast** without xDrip, or **Patched Libre** with xDrip)                                  |
 | Libre 2/2+/3/3+ |                                              Juggluco (**xDrip broadcast** without xDrip, or **Patched Libre** with xDrip)                                               |
-| Syai, Ottai     |                      Syai or Ottai app (**Syai/Ottai** source or **Notification Reader**), <br/>Juggluco (**xDrip broadcast** without xDrip)                       |
+| Syai, Ottai     |                   Syai- tai Ottai-sovellus (**Syai/Ottai**-lähde tai **Ilmoitusten lukija**), <br/>Juggluco (**xDrip broadcast** ilman xDripiä)                    |
 
 **Note: xDrip Companion apps, Medtronic, Eversense and all other sensors are not trusted data sources.**
 

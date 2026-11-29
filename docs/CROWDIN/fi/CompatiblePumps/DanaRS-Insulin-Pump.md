@@ -19,28 +19,28 @@
 
 ## Pairing pump
 
-* Open the **menu** (☰) in the top-left corner of the **AAPS** main screen and select **Configuration**.
-* Tap **Pump** and select **Dana-i/RS**.
+* Avaa **AAPS**:n päänäkymän vasemman yläkulman **valikko** (☰) ja valitse **Kokoonpano**.
+* Napauta **Pumppu** ja valitse **Dana-i/RS**.
     
-    ![Configuration > Pump with the Dana-i/RS plugin](../images/v4/Configuration/configuration_pump_list_2.png)
+    ![Kokoonpano > Pumppu ja Dana-i/RS-lisäosa](../images/v4/Configuration/configuration_pump_list_2.png)
     
-    Once it is selected, the **Dana-i/RS** card shows two buttons, **Settings** and **Open plugin**:
+    Kun se on valittu, **Dana-i/RS**-kortissa näkyy kaksi painiketta, **Asetukset** ja **Avaa lisäosa**:
     
-    ![The Dana-i/RS plugin selected in Configuration > Pump](../images/v4/Pumps/dana_i_rs_enabled.png)
+    ![Dana-i/RS-lisäosa valittuna kohdassa Kokoonpano > Pumppu](../images/v4/Pumps/dana_i_rs_enabled.png)
     
-    **Settings** opens the settings of the Dana-i/RS driver:
+    **Asetukset** avaa Dana-i/RS-ajurin asetukset:
     
     ![Dana-i/RS driver settings](../images/v4/Pumps/dana_i_rs_settings.png)
     
-    **Open plugin** (or **Manage** > **Pump**) opens the Dana-i/RS pump screen. Before a pump is paired it looks like this:
+    **Avaa lisäosa** (tai **Hallinta** > **Pumppu**) avaa Dana-i/RS:n pumppunäkymän. Before a pump is paired it looks like this:
     
     ![Dana-i/RS pump screen before pairing](../images/v4/Pumps/dana_i_rs_pump_screen.png)
 
-* On the pump screen, tap **Pairing**. **AAPS** scans for nearby pumps.
+* Napauta pumppunäkymässä **Pariksi yhdistäminen**. **AAPS** scans for nearby pumps.
 
 * Tap the entry for your pump in the list. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
     
-    ![The Pairing screen listing a Dana pump found by the scan](../images/DanaRS_i_Pairing.png)
+    ![Pariksi yhdistäminen -näkymä, jossa haku on löytänyt Dana-pumpun](../images/DanaRS_i_Pairing.png)
 
 * **You have to confirm the pairing on the pump!** This works the same way as other Bluetooth pairings you may know (for example, smartphone and car audio).
     
@@ -48,29 +48,29 @@
 
 * Follow the pairing process based on the type and firmware of your pump:
     
-    * For DanaRS v1, **AAPS** asks for the **Pump password (v1 only)**. Enter your pump password (see [Default password](#DanaRS-Insulin-Pump-default-password)).
-    * For DanaRS v3, **AAPS** asks you to press OK on the pump and type the 2 sequences of numbers and letters shown on the pump. Keep the pump display on by pressing the minus button until you have finished. Then tap **Done**.
+    * DanaRS v1 -pumpussa **AAPS** kysyy **Pumpun salasana (vain v1)** -salasanaa. Enter your pump password (see [Default password](#DanaRS-Insulin-Pump-default-password)).
+    * For DanaRS v3, **AAPS** asks you to press OK on the pump and type the 2 sequences of numbers and letters shown on the pump. Keep the pump display on by pressing the minus button until you have finished. Napauta sitten **Valmis**.
     * For Dana-i and Dana-i2, the standard Android pairing dialog appears. Enter the 6-digit number shown on the pump.
 
-* When **Pairing successful!** is shown, tap **Done**.
+* Kun näkyviin tulee **Pariksi yhdistäminen onnistui!**, napauta **Valmis**.
     
-    ![Pairing successful!](../images/v4/Pumps/dana_i_rs_pairing_success.png)
+    ![Pariksi yhdistäminen onnistui!](../images/v4/Pumps/dana_i_rs_pairing_success.png)
     
     You are back on the pump screen, which now shows your pump's status.
     
     ![Dana-i/RS pump screen after pairing](../images/v4/Pumps/dana_i_rs_pump_screen_paired.png)
 
-* In **Settings**, select **Bolus speed** to change the default bolus speed (12 s/U, 30 s/U or 60 s/U).
+* Valitse kohdasta **Asetukset** **Bolusnopeus**, jos haluat muuttaa boluksen oletusnopeutta (12 s/U, 30 s/U tai 60 s/U).
 
 * Set basal step on pump to 0.01 U/h using Doctors menu (see pump user guide).
-* Set bolus step on pump to 0.05 U using Doctors menu (see pump user guide). **AAPS** reads the basal and bolus steps from the pump and uses them for every bolus, so a bolus always matches the step set on the pump. The pump screen shows them in the **Basal/Bolus step** row.
+* Set bolus step on pump to 0.05 U using Doctors menu (see pump user guide). **AAPS** reads the basal and bolus steps from the pump and uses them for every bolus, so a bolus always matches the step set on the pump. Pumppunäkymä näyttää ne **Basaalin/boluksen askel** -rivillä.
 * Enable extended boluses on pump
 
 ### Options shown only for some models
 
-* **Auto lock**: on a Dana-i2, the **User options** screen (on the pump screen, **Manage** > **Pump**) has an **Auto lock** switch for the pump's auto lock setting. Press **Save options to pump** after changing it.
-* **Easy mode**: on pump models that have an easy menu mode, the pump screen shows an **Easy mode** row with **On** or **Off**.
-* If a Dana-i2 refuses a bolus, **AAPS** shows the reason, for example *Pump is not primed*, *Not enough insulin in the reservoir* or *Easy sleep mode is on in the pump*.
+* **Automaattinen lukitus**: Dana-i2-pumpussa **Käyttäjän asetukset** -näkymässä (pumppunäkymässä, **Hallinta** > **Pumppu**) on **Automaattinen lukitus** -kytkin pumpun automaattisen lukituksen asetukselle. Paina muutoksen jälkeen **Tallenna asetukset pumppuun**.
+* **Easy mode**: pumppumalleissa, joissa on helppo valikkotila, pumppunäkymässä näkyy **Easy mode** -rivi, jonka arvo on **Päällä** tai **Pois**.
+* Jos Dana-i2 hylkää boluksen, **AAPS** näyttää syyn, esimerkiksi *Pumppua ei ole esitäytetty*, *Säiliössä ei ole tarpeeksi insuliinia* tai *Pumpussa on Easy sleep -tila päällä*.
 
 (DanaRS-Insulin-Pump-default-password)=
 
@@ -133,9 +133,9 @@ In case the connection between AAPS and Dana RS is lost during bolus insulin del
 ![Alarm insulin delivery](../images/DanaRS_Error_bolus.png)
 
 * In most cases this is just a communication issue and the correct amount of insulin is delivered.
-* Check in the pump history that the correct bolus was given. You can do this on the pump itself, or in **AAPS** on the pump screen (**Manage** > **Pump**) > **Pump history** > **Boluses**.
+* Check in the pump history that the correct bolus was given. Voit tehdä tämän pumpulla tai **AAPS**:ssä pumppunäkymässä (**Hallinta** > **Pumppu**) > **Pumpun historia** > **Bolukset**.
 * Delete the error entry in [treatments](#screens-bolus-carbs) if you wish.
-* The real amount is read and recorded at the next connection. To force this, tap **Refresh** on the pump screen, or just wait for the next connection.
+* The real amount is read and recorded at the next connection. Voit pakottaa tämän napauttamalla pumppunäkymässä **Päivitä** tai odottaa seuraavaa yhteyttä.
 
 ## Special note when switching phone
 
@@ -147,14 +147,14 @@ When switching to a new phone the following steps are necessary:
 ### DanaRS v1
 
 * **Manually pair** Dana RS with the new phone
-* If you tick **Also replace pump settings** when importing, the pump connection settings are imported too and AAPS on your new phone will already "know" the pump and therefore not start a Bluetooth scan. Therefore new phone and pump must be paired manually.
+* Jos valitset tuonnin yhteydessä **Korvaa myös pumpun asetukset**, myös pumpun yhteysasetukset tuodaan, jolloin uuden puhelimen AAPS ”tuntee” pumpun jo eikä aloita Bluetooth-hakua. Therefore new phone and pump must be paired manually.
 * Install AAPS on the new phone.
 * [Import settings](../Maintenance/ExportImportSettings.md) on your new phone
 
 ### DanaRS v3, Dana-i, Dana-i2
 
 * Start pairing procedure as described [above](#DanaRS-Insulin-Pump-pairing-pump).
-* Sometimes you may need to clear the pairing information in **AAPS** first. On the pump screen (**Manage** > **Pump**), tap **Unpair** and confirm **Reset pairing information?**. Then tap **Pairing** again.
+* Sometimes you may need to clear the pairing information in **AAPS** first. Napauta pumppunäkymässä (**Hallinta** > **Pumppu**) **Pura pariliitos** ja vahvista **Nollataanko pariliitoksen tiedot?**. Napauta sitten uudelleen **Pariksi yhdistäminen**.
 
 ## Timezone traveling with DanaRS, Dana-i and Dana-i2 pumps
 

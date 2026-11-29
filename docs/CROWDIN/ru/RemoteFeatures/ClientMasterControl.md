@@ -19,7 +19,7 @@
 
 ---
 
-## How it works
+## Как это работает
 
 ```{admonition} Coming from AAPS v3?
 :class: note
@@ -336,7 +336,7 @@ QR-код основного телефона можно отсканирова�
 
 При проблемах с Nightscout / синхронизацией сначала см. [Устранение неполадок NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Сопряжение
 
 **Варианты с QR-кодом нельзя выбрать в диалоге «Новый клиент»**
 

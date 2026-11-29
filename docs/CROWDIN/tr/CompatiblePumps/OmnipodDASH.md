@@ -399,12 +399,7 @@ Pod'a gönderilen bolusları, GBO'ları ve bazal komutlarını kontrol etmek iç
 
 2. **Pod Geçmişi** ekranı, **Tümü** filtresi seçili olarak açılır. Her komutu zamanı ve sonucuyla, en yenisi en üstte ve güne göre gruplanmış olarak listeler. Yalnızca bir komut türünü göstermek için üstteki filtre düğmelerini kullanın (örneğin **Boluslar** veya **Bazallar**). DASH pompa ekranına dönmek için geri okuna basın.
 
-   ![Pod_history_3](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Pod_history_4](../images/DASH_images/Pod_History/Pod_history_4.jpg)
-
-   ```{admonition} Older screenshot
-   :class: note
-   Yukarıdaki ikinci ekran görüntüsü, komut türünü bir **Tür** listesinden seçtiğiniz eski bir **AAPS** sürümüne aittir. **AAPS** 4'te ilk ekran görüntüsünde gösterilen filtre düğmelerini kullanırsınız.
-   ```
+   ![Pod Geçmişi filtre düğmeleri](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![GBO'lar, bir SMB ve bir bazal düzeltmesi içeren Pod Geçmişi listesi](../images/v4/Pumps/dash_pod_history_list.png)
 
    Boluslarda, normal bolus olmadığında miktarın ardından bolus türü gelir; örneğin *0,05 Ü (SMB)* veya *0,05 Ü (Bazal düzeltme)*. Bazal düzeltme, sürücünün kendiliğinden gönderdiği çok küçük bir bolustur (bir Pod darbesi, 0,05 Ü); bunu siz istemediniz.
 
@@ -495,18 +490,13 @@ Bir GBO'nun, SMB'nin veya bolusun verilip verilmediğinden emin olunamadığınd
 
 ## İnsülin ve kanül yaşı
 
-Ana ekrandaki [durum satırı](#screens-sensor-level-battery) insülininizin ve kanülünüzün yaşını gösterir. Omnipod'da bunlar hortumlu pompalardan biraz farklı çalışır.
+Ana ekrandaki [durum satırı](#screens-sensor-level-battery) insülininizin ve kanülünüzün yaşını gösterir. Omnipod ile bunlar, hortumlu pompalara göre biraz farklı çalışır: kanül satırının adı **Patch pompa**'dır.
 
-**AAPS**, her Pod etkinleştirdiğinizde otomatik olarak bir kanül değişimi ve bir insülin değişimi kaydeder. Bu, her Pod değişiminden sonra **İnsülin** ve **Kanül** yaşlarını sıfırlar. Bunları **Hazırla/doldur** ile kendiniz kaydetmeniz gerekmez. Bunun nedeni, Pod'un kanülü yapıştırıldığı yerde doğrudan cilde yerleştirmesidir: Omnipod hortum kullanmaz.
+**AAPS**, her Pod etkinleştirdiğinizde otomatik olarak bir kanül değişimi ve bir insülin değişimi kaydeder. Bu, her Pod değişiminden sonra **Patch pompa** ve **İnsülin** yaşlarını sıfırlar. Bunları **Hazırla/doldur** ile kendiniz kaydetmeniz gerekmez. Bunun nedeni, Pod'un kanülü yapıştırıldığı yerde doğrudan cilde yerleştirmesidir: Omnipod hortum kullanmaz.
 
 **Pompa pili** yaşı bildirilmez: pil ve insülin rezervuarı her Pod'un içinde yerleşiktir ve pil her zaman Pod'un kendisinden daha uzun dayanır (en fazla 80 saat).
 
-![ACT_1](../images/DASH_images/Actions_Tab/dash_actions_tab_careportal_ages.png)
-
-```{admonition} Older screenshot
-:class: note
-Yukarıdaki ekran görüntüsü, bu yaşların **Eylemler** sekmesinin **Careportal** bölümünde gösterildiği eski bir **AAPS** sürümüne aittir. **AAPS** 4'te bu yaşlar ana ekrandaki durum satırında gösterilir.
-```
+![Omnipod DASH ile genişletilmiş durum paneli: Patch pompa ve İnsülin yaşları, Pompa pili satırı yok](../images/v4/Pumps/dash_status_panel.png)
 
 ### Level
 

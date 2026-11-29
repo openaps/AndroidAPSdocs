@@ -145,7 +145,7 @@ Siga as instruções:
 
 ### Nível da bateria do leitor inteligente Libre
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- O nível de bateria de pontes como o MiaoMiao pode ser mostrado no AAPS (não no caso do Blucon).
 - Os detalhes estão na [página das capturas de ecrã](#screens-sensor-level-battery).
 
 ### Ligar o transmissor Libre e iniciar o sensor

@@ -1,125 +1,125 @@
-# xDrip settings
+# xDrip 设置
 
-If not already set up, download and install the latest xDrip release from the [xDrip releases page](https://github.com/NightscoutFoundation/xDrip/releases).
+如果还没有设置，请从 [xDrip 发布页面](https://github.com/NightscoutFoundation/xDrip/releases)下载并安装最新的 xDrip 版本。
 
-Disable battery optimization and allow background activity for the xDrip app.
+请为 xDrip 应用关闭电池优化，并允许后台活动。
 
 ## 所有CGM和FGM系统的基础设置
 
 ### 禁用Nightscout上传功能
 
-You shouldn't let any other app upload data (blood glucose and treatments) to Nightscout.
+不要让任何其他应用向 Nightscout 上传数据（血糖和治疗）。
 
-→ Hamburger Menu (1) → Settings (2) → Cloud Upload (3) → Nightscout Sync (REST-API) (4) → Switch **OFF** `Enabled` (5)
+→ 汉堡菜单 (1) → 设置 (2) → 云端上传 (3) → Nightscout 同步 (REST-API) (4) → 将 `已启用` 切换为 **关闭** (5)
 
-![xDrip Basic Settings 1](../images/xDrip_Basic1.png)
+![xDrip 基本设置 1](../images/xDrip_Basic1.png)
 
 #### 禁用自动校准和治疗功能
 
-Make sure `Automatic Calibration` (7) is deactivated. If the checkbox for `Automatic Calibration` is checked, activate `Download treatments` (6) once, then remove the checkbox for `Automatic Calibration` and deactivate `Download treatments` again.
+请确保 `自动校准`(7) 已停用。如果 `自动校准` 的复选框已勾选，请先启用一次 `下载治疗`(6)，然后取消勾选 `自动校准`，再次停用 `下载治疗`。
 
-![xDrip Basic Settings 2](../images/xDrip_Basic2.png)
+![xDrip 基本设置 2](../images/xDrip_Basic2.png)
 
-Tap `Extra Options`(8)
+点击 `额外选项`(8)
 
-    {admonition} Safety warning
+    {admonition} 安全警告
     :class: warning
-    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in AAPS leading to false COB and IOB.
+    您必须在 xDrip 中停用“上传治疗”，否则治疗记录可能在 AAPS 中重复，导致 COB 和 IOB 错误。
 
-Deactivate `Upload treatments`(9) and make sure you will **NOT** use `Back-fill data` (11).
+停用 `上传治疗`(9)，并确保**不要**使用 `数据回填`(11)。
 
-Option `Alert on failures` should also be deactivated (10). Otherwise you will get an alarm every 5 minutes in case Wi-Fi/mobile network issues or if the server is not available.
+`故障警报`选项也应停用 (10)。否则当Wi-Fi/移动网络出现故障或服务器不可用时，您将每5分钟收到一次警报。
 
-![xDrip Basic Settings 3](../images/xDrip_Basic3.png)
+![xDrip 基本设置 3](../images/xDrip_Basic3.png)
 
 ### **应用间设置**（广播）
 
-If you use AAPS, you must activate broadcasting in xDrip's Inter-App settings so the data is forwarded to AAPS.
+如果您使用 AAPS，必须在 xDrip 的应用间设置中启用广播，这样数据才会转发给 AAPS。
 
-→ Hamburger Menu (1) → Settings (2) → Inter-app settings (3) → Broadcast locally **ON** (4)
+→ 汉堡菜单 (1) → Settings (2) → Inter-app settings (3) → Broadcast locally **ON** (4)
 
-In order for the values to be identical in AAPS with respect to xDrip, you should activate `Send the displayed glucose value` (5).
+为了让 AAPS 中的数值与 xDrip 中的完全相同，您应该启用 `发送显示的血糖值`(5)。
 
-Enable Compatible Broadcast (6).
+启用兼容广播 (6)。
 
-![xDrip Basic Settings 4](../images/xDrip_Basic4.png)
+![xDrip 基本设置 4](../images/xDrip_Basic4.png)
 
-If you have also activated `Accept treatments` in xDrip and `Enable broadcasts to xDrip` in AAPS xDrip plugin, then xDrip will receive insulin, carbs and basal rate information from AAPS.
+如果您还在 xDrip 中启用了 `接受治疗`，并在 AAPS 的 xDrip 插件中启用了 `启用广播到 xDrip+`，xDrip 就会从 AAPS 接收胰岛素、碳水化合物和基础率信息。
 
-If you enable `Accept Calibrations`, xDrip will use the calibrations from AAPS. Be careful when you use this feature with Dexcom sensors: read [this](https://navid200.github.io/xDrip/docs/Calibrate-G6.html) first.
+如果您启用 `接受校准`，xDrip 会使用来自 AAPS 的校准。使用Dexcom传感器时启用此功能需谨慎：请先阅读[此说明](https://navid200.github.io/xDrip/docs/Calibrate-G6.html)。
 
-Remember to disable Import Sounds to avoid xDrip making a ringtone every time AAPS sends a basal/profile change.
+请记得关闭导入声音，以免每次 AAPS 发送基础率/配置文件更改时 xDrip 都发出铃声。
 
-![xDrip Basic Settings 5](../images/xDrip_Basic5.png)
+![xDrip 基本设置 5](../images/xDrip_Basic5.png)
 
 (xdrip-identify-receiver)=
 
 #### 识别接收器
 
-- If you discover problems with local broadcast (AAPS not receiving BG values from xDrip) go to → Hamburger Menu (1) Settings (2) → Inter-app settings (3) → Identify receiver (7) and enter `info.nightscout.androidaps` for AAPS build (if you are using PumpControl build, please enter `info.nightscout.aapspumpcontrol` instead!!).
-- 注意：自动校正功能有时会将字母i改为大写。输入`info.nightscout.androidaps`（或PumpControl版输入`info.nightscout.aapspumpcontrol`）时，**必须全部使用小写字母**。 Capital I would prevent the App from receiving BG values from xDrip.
+- 如果您发现本地广播有问题（AAPS 收不到来自 xDrip 的血糖值），请进入 → 汉堡菜单 (1) 设置 (2) → 应用间设置 (3) → 识别接收器 (7)，对于 AAPS 构建版本输入 `info.nightscout.androidaps`（如果您使用的是 PumpControl 构建版本，请改为输入 `info.nightscout.aapspumpcontrol`！！）。
+- 注意：自动校正功能有时会将字母i改为大写。输入`info.nightscout.androidaps`（或PumpControl版输入`info.nightscout.aapspumpcontrol`）时，**必须全部使用小写字母**。大写的 I 会使 App 无法从 xDrip 接收血糖值。
     
-    ![xDrip Basic Inter-app Settings Identify receiver](../images/xDrip_InterApp_NS.png)
+    ![xDrip 基本应用间设置中的识别接收器](../images/xDrip_InterApp_NS.png)
 
-## Use AAPS to calibrate in xDrip
+## 使用 AAPS 在 xDrip 中校准
 
-- If you want to be able to use AAPS to calibrate then in xDrip go to Settings → Interapp Compatibility → Accept Calibrations and select ON. 
+- 如果您希望能使用 AAPS 进行校准，请在 xDrip 中进入设置 → 应用间兼容性 → 接受校准，并选择“开启”。 
 - 您可能还需要查看设置→较少使用设置→高级校准设置中的选项。
 
 ## Dexcom传感器
 
-Everything related to the Dexcom sensor and transmitter themselves (starting, stopping, replacing, calibrating, troubleshooting) is documented and kept up to date in the [xDrip Dexcom documentation](https://navid200.github.io/xDrip/docs/Dexcom_page.html). Follow those instructions for the sensor; the settings connecting xDrip to **AAPS** (described above on this page) are the only AAPS-specific part.
+与 Dexcom 传感器和发射器本身有关的一切（启动、停止、更换、校准、故障排除）都记录在 [xDrip Dexcom 文档](https://navid200.github.io/xDrip/docs/Dexcom_page.html)中，并保持更新。传感器请按照这些说明操作；把 xDrip 连接到 **AAPS** 的设置（本页上文所述）是唯一与 AAPS 有关的部分。
 
 ### Dexcom G6 和 ONE
 
-- Set up xDrip following the [recommended settings](https://navid200.github.io/xDrip/docs/G6-Recommended-Settings.html).
+- 请按照[推荐设置](https://navid200.github.io/xDrip/docs/G6-Recommended-Settings.html)设置 xDrip。
 - Dexcom G6和ONE发射器可同时连接至Dexcom接收器（或替代使用的t:slim泵）及手机上的一个应用程序。
-- When using xDrip as receiver uninstall the Dexcom app first. **You cannot connect xDrip and the Dexcom app with the transmitter at the same time!**
-- If you need Clarity and want to profit from xDrip features, use the [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) with local broadcast to xDrip, or use xDrip as a Companion app receiving notifications from the official Dexcom app (with possible delays in BG readings).
+- 将 xDrip 用作接收器时，请先卸载 Dexcom 应用。**您不能同时将 xDrip 和 Dexcom 应用连接到发射器！**
+- 如果您需要 Clarity，又想使用 xDrip 的功能，请使用 [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)（自建 Dexcom 应用）并本地广播到 xDrip，或者把 xDrip 用作伴侣应用（Companion app），接收官方 Dexcom 应用的通知（血糖读数可能有延迟）。
 
-#### Sensor restarts
+#### 传感器重启
 
-- xDrip always uses the transmitter's [native algorithm](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) with current transmitters; there is no reason to disable it.
-- [Preemptive restarts](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) only function on old transmitters (firmware 1.6.5.25 or earlier), where they are needed to prevent the sensor stopping after 10 days. Recent (Firefly) transmitters ignore them.
-- Restarting a sensor on a Firefly transmitter requires [removing the transmitter](https://navid200.github.io/xDrip/docs/Remove-transmitter.html) and readings can be significantly in error after the restart, which is dangerous when looping: read [Restart a sensor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) in full and [calibrate carefully](https://navid200.github.io/xDrip/docs/Calibrate-after-G6Restart.html).
+- 对于当前的发射器，xDrip 总是使用发射器的[原生算法](https://navid200.github.io/xDrip/docs/Native-Algorithm.html)；没有理由禁用它。
+- [预防性重启](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html)只适用于旧的发射器（固件 1.6.5.25 或更早），在这些发射器上需要它来防止传感器在 10 天后停止。新的（Firefly）发射器会忽略它们。
+- 在 Firefly 发射器上重启传感器需要[取下发射器](https://navid200.github.io/xDrip/docs/Remove-transmitter.html)，而且重启后读数可能有很大误差，这在闭环时很危险：请完整阅读[重启传感器](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html)，并[谨慎校准](https://navid200.github.io/xDrip/docs/Calibrate-after-G6Restart.html)。
 
 (xdrip-connect-g6-transmitter-for-the-first-time)=
 
-#### Start, stop and replace sensors
+#### 启动、停止和更换传感器
 
-Follow the instructions:
+请按照以下说明操作：
 
-- [Start a G6 or ONE transmitter](https://navid200.github.io/xDrip/docs/Starting-G6.html)
-- [Stop and start a G6 or ONE sensor](https://navid200.github.io/xDrip/docs/Dexcom/StartG6Sensor.html)
-- [Remove the transmitter from a sensor](https://navid200.github.io/xDrip/docs/Remove-transmitter.html)
-- [Transmitter lifetime](https://navid200.github.io/xDrip/docs/Transmitter-lifetime.html) can only be extended ([hard reset](https://navid200.github.io/xDrip/docs/Hard-Reset.html)) on rebatteried or modified transmitters, not on Firefly.
+- [启动 G6 或 ONE 发射器](https://navid200.github.io/xDrip/docs/Starting-G6.html)
+- [停止并启动 G6 或 ONE 传感器](https://navid200.github.io/xDrip/docs/Dexcom/StartG6Sensor.html)
+- [从传感器上取下发射器](https://navid200.github.io/xDrip/docs/Remove-transmitter.html)
+- 只有在更换过电池或改装过的发射器上才能延长[发射器寿命](https://navid200.github.io/xDrip/docs/Transmitter-lifetime.html)（[硬重置](https://navid200.github.io/xDrip/docs/Hard-Reset.html)），在 Firefly 上不行。
 
 (xdrip-replace-transmitter)=
 
-#### Replace a transmitter
+#### 更换发射器
 
-- Turn the original Dexcom receiver off (if used) and do not turn it back on before xDrip shows readings.
-- Forget the device in xDrip (System Status → Forget Device) AND in the smartphone's Bluetooth settings (shown as DexcomXX where XX are the last two digits of the transmitter serial number).
-- Keep the old transmitter out of Bluetooth range to prevent reconnection.
-- Then follow [Start a G6 or ONE transmitter](https://navid200.github.io/xDrip/docs/Starting-G6.html).
+- 关闭原装 Dexcom 接收器（如果使用），在 xDrip 显示读数之前不要重新打开它。
+- 在 xDrip 中（系统状态 → 忘记设备）和智能手机的蓝牙设置中都要删除该设备（显示为 DexcomXX，其中 XX 是发射器序列号的最后两位数字）。
+- 让旧的发射器远离蓝牙范围，以防止重新连接。
+- 然后按照[启动 G6 或 ONE 发射器](https://navid200.github.io/xDrip/docs/Starting-G6.html)操作。
 
-### Dexcom G7, ONE+ and Stelo
+### Dexcom G7、ONE+ 和 Stelo
 
-- Follow the [G7, ONE+ and Stelo instructions](https://navid200.github.io/xDrip/docs/Dexcom/G7.html) (a recent xDrip release is required — see the linked page).
-- See also the [Dexcom G7, ONE+ and Stelo page](../CompatibleCgms/DexcomG7.md) for the available setups with **AAPS**.
+- 请按照 [G7、ONE+ 和 Stelo 说明](https://navid200.github.io/xDrip/docs/Dexcom/G7.html)操作（需要较新的 xDrip 版本，请参阅链接的页面）。
+- 另请参阅 [Dexcom G7、ONE+ 和 Stelo 页面](../CompatibleCgms/DexcomG7.md)，了解与 **AAPS** 配合使用的可用设置方式。
 
 (xdrip-troubleshooting-dexcom-g5-g6-and-xdrip)=
 
-### Troubleshooting Dexcom and xDrip
+### Dexcom 和 xDrip 故障排除
 
-- [G6/ONE connectivity troubleshooting](https://navid200.github.io/xDrip/docs/Connectivity-troubleshoot.html)
-- [G7/ONE+/Stelo troubleshooting](https://navid200.github.io/xDrip/docs/Dexcom/G7_Troubleshooting.html)
-- [Problem when starting a new sensor](https://navid200.github.io/xDrip/docs/Dexcom/SensorFailedStart.html)
-- Full list: see **Troubleshooting** on the [xDrip Dexcom page](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
+- [G6/ONE 连接故障排除](https://navid200.github.io/xDrip/docs/Connectivity-troubleshoot.html)
+- [G7/ONE+/Stelo 故障排除](https://navid200.github.io/xDrip/docs/Dexcom/G7_Troubleshooting.html)
+- [启动新传感器时的问题](https://navid200.github.io/xDrip/docs/Dexcom/SensorFailedStart.html)
+- 完整列表：请参阅 [xDrip Dexcom 页面](https://navid200.github.io/xDrip/docs/Dexcom_page.html)上的 **Troubleshooting**（故障排除）。
 
 ## Libre 1
 
-- Setup your NFC to Bluetooth bridge in xDrip
+- 在 xDrip 中设置 NFC 转蓝牙桥接器
     
     → 汉堡菜单 (1) → 设置 (2) → 较不常见的设置 (3) → 蓝牙设置 (4)
 
@@ -127,7 +127,7 @@ Follow the instructions:
     
     - 禁用看门狗功能，因为它们会重置手机蓝牙并中断您的泵连接。
     
-    ![xDrip Libre Bluetooth Settings 1](../images/xDrip_Libre_BTSettings1.png)
+    ![xDrip Libre 蓝牙设置 1](../images/xDrip_Libre_BTSettings1.png)
 
 - 您可以尝试启用以下设置（7）
     
@@ -137,38 +137,38 @@ Follow the instructions:
 
 - 若您频繁断开网桥连接或难以恢复连接，**请禁用这些设置**（8）。
     
-    ![xDrip Libre Bluetooth Settings 2](../images/xDrip_Libre_BTSettings2.png)
+    ![xDrip Libre 蓝牙设置 2](../images/xDrip_Libre_BTSettings2.png)
 
 - 除非您明确知道启用原因，否则请保持其他所有选项处于禁用状态。
     
-    ![xDrip Libre Bluetooth Settings 3](../images/xDrip_Libre_BTSettings3.png)
+    ![xDrip Libre 蓝牙设置 3](../images/xDrip_Libre_BTSettings3.png)
 
 ### Libre智能读卡器电池电量
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- MiaoMiao 等桥接器的电池电量可以在 AAPS 中显示（Blucon 不行）。
 - 详情请参阅[截图页面](#screens-sensor-level-battery)。
 
 ### 连接Libre发射器并启动传感器
 
-- If your sensor requires it (Libre 2 EU and Libre 1 US) install the latest out of process algorithm.
+- 如果您的传感器需要（欧盟版 Libre 2 和美国版 Libre 1），请安装最新的 out of process algorithm（独立进程算法）。
 
-- Your sensor must be already started using the vendor app or the reader (xDrip cannot start or stop Libre sensors).
+- 您的传感器必须已经用厂商应用或读卡器启动（xDrip 无法启动或停止 Libre 传感器）。
 
 - 将数据源设置为Libre蓝牙。
     
     → 汉堡菜单 (1) → 设置 (2) → 在硬件数据源中选择 Libre 蓝牙 (3)
     
-    ![xDrip Start Libre Transmitter & Sensor 1](../images/xDrip_Libre_Transmitter01.png)
+    ![xDrip 启动 Libre 发射器和传感器 1](../images/xDrip_Libre_Transmitter01.png)
 
 - 扫描蓝牙并连接桥接器。
     
     → 汉堡菜单 (1) → 扫描蓝牙 (2) → 扫描 (3)
     
-    - If xDrip can't find the bridge, make sure it's not connected to the vendor app. Put it in charge and reset it.
+    - 如果 xDrip 找不到桥接器，请确保它没有连接到厂商应用。请给它充电并重置它。
     
-    ![xDrip Start Libre Transmitter & Sensor 2](../images/xDrip_Libre_Transmitter02.png)
+    ![xDrip 启动 Libre 发射器和传感器 2](../images/xDrip_Libre_Transmitter02.png)
 
-- Start the sensor in xDrip.
+- 在 xDrip 中启动传感器。
     
         {admonition} 安全警告
         :class: warning
@@ -176,7 +176,7 @@ Follow the instructions:
     
     → 点击汉堡菜单(1) → 选择"启动传感器"(2) → 点击"启动传感器"(3) → 设置您使用读卡器或厂商应用启动传感器的准确时间。若非今日启动，请选择"不是今天"(4)。
 
-![xDrip Start Libre Transmitter & Sensor 3](../images/xDrip_Libre_Transmitter03.png)
+![xDrip 启动 Libre 发射器和传感器 3](../images/xDrip_Libre_Transmitter03.png)
 
 (xdrip-libre2-patched-app)=
 
@@ -186,8 +186,8 @@ Follow the instructions:
     
     → 汉堡菜单 (1) → 设置 (2) → 在硬件数据源中选择 Libre（修补版应用程序）(3)
     
-    ![xDrip Libre Patched app 1](../images/xDrip_Libre_Patched01.png)
+    ![xDrip Libre 修补版应用 1](../images/xDrip_Libre_Patched01.png)
 
-- 您可以在"较少使用的设置"→"额外日志设置"→"日志记录附加标签"下添加`BgReading:d,xdrip libre_receiver:v`。这将记录额外的错误信息以便故障排除。
+- 您可以在 Less Common Settings->Extra Logging Settings->Extra tags for logging 下添加 `BgReading:d,xdrip libre_receiver:v`。这将记录额外的错误信息以便故障排除。
 
-![xDrip LibreLink logging](../images/Libre2_Tags.png)
+![xDrip LibreLink 日志](../images/Libre2_Tags.png)

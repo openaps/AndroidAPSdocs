@@ -1,24 +1,24 @@
-# Build instructions for the command-line
+# 命令行构建说明
 
 ```{admonition} For users familiar with the command-line and git
 :class: note
 
-The simplest option to build AAPS is the [Browser build](./BrowserBuild.md) alternative.
+构建 AAPS 最简单的方法是使用另一种方式：[浏览器构建](./BrowserBuild.md)。
 ```
 
-Tested with Fedora and Debian Linux, other systems should work with minimal adjustments.
+已在 Fedora 和 Debian Linux 上测试，其他系统只需少量调整也应该可以使用。
 
 ## 要求
 
-Consult the minimum required Java version from [this table](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Install the appropriate OpenJDK package using the system package manager. For example in Debian, the packages are named like `openjdk-21-jdk`. It should include `javac` and `keytool` binaries.
+请在[此表](#Building-APK-recommended-specification-of-computer-for-building-apk-file)中查看所需的最低 Java 版本。使用系统的软件包管理器安装合适的 OpenJDK 软件包。例如在 Debian 中，软件包的名称类似 `openjdk-21-jdk`。它应该包含 `javac` 和 `keytool` 程序。
 
-Download the *Android Command line tools* package from the [Android Studio page](https://developer.android.com/studio#command-line-tools-only). Android Studio itself is not required. More information about installing this package is found in [sdkmanager docs](https://developer.android.com/tools/sdkmanager). After the package is installed, you should manually set two [environment variables](https://developer.android.com/tools/variables): `ANDROID_HOME` and `PATH`. Finally, run `sdkmanager --licenses` to finish the installation.
+从 [Android Studio 页面](https://developer.android.com/studio#command-line-tools-only)下载 *Android Command line tools* 软件包。不需要安装 Android Studio 本身。关于安装此软件包的更多信息，请参见 [sdkmanager 文档](https://developer.android.com/tools/sdkmanager)。安装软件包后，您需要手动设置两个[环境变量](https://developer.android.com/tools/variables)：`ANDROID_HOME` 和 `PATH`。最后，运行 `sdkmanager --licenses` 完成安装。
 
-## Building AAPS with Gradle wrapper
+## 使用 Gradle wrapper 构建 AAPS
 
-### 1. Generate a Java keystore file for signing AAPS
+### 1. 生成用于签名 AAPS 的 Java 密钥库（keystore）文件
 
-If you already have a keystore file for signing AAPS, reuse that.
+如果您已经有用于签名 AAPS 的密钥库文件，请继续使用它。
 
 ```sh
 keytool -genkeypair -v \
@@ -29,19 +29,19 @@ keytool -genkeypair -v \
   -validity 20000
 ```
 
-You will need the keystore file and passphrase every time you update AAPS.
+每次更新 AAPS 时，您都需要这个密钥库文件和密码。
 
-### 2. Compile the AAPS APK file
+### 2. 编译 AAPS APK 文件
 
-Clone the [git repo](https://github.com/nightscout/AndroidAPS) if not already cloned. AAPS uses the master branch for the latest stable version; ensure you are on the branch/tag you want to build.
+如果还没有克隆 [git 仓库](https://github.com/nightscout/AndroidAPS)，请先克隆。 AAPS 使用 master 分支发布最新的稳定版本；请确保您位于要构建的分支/标签上。
 
-Run `./gradlew :app:assembleFullRelease` in the repo. It automatically downloads Gradle, dependencies, and then compiles the code. When the build succeeds, you should have an unsigned APK at `app/build/outputs/apk/full/release/app-full-release-unsigned.apk`. It should have also installed an `apksigner` binary to `$ANDROID_HOME`. Update your `PATH` again.
+在仓库中运行 `./gradlew :app:assembleFullRelease`。它会自动下载 Gradle 和依赖项，然后编译代码。构建成功后，您应该会在 `app/build/outputs/apk/full/release/app-full-release-unsigned.apk` 得到一个未签名的 APK。它应该还会把 `apksigner` 程序安装到 `$ANDROID_HOME`。再次更新您的 `PATH`。
 
-### 3. Create a signed APK file from the unsigned one
+### 3. 用未签名的 APK 文件创建已签名的 APK 文件
 
 <!-- Suggest building outside the git repo, to minimize risk of accidental APK commits -->
 
-Change to your home directory and create a signed APK file:
+切换到您的主目录，然后创建已签名的 APK 文件：
 
 ```sh
 apksigner sign \
@@ -51,4 +51,4 @@ apksigner sign \
   ./AndroidAPS/app/build/outputs/apk/full/release/app-full-release-unsigned.apk
 ```
 
-Now you have `app-full-release-signed.apk` ready for installation or upgrade.
+现在您得到了 `app-full-release-signed.apk`，可以用来安装或升级。

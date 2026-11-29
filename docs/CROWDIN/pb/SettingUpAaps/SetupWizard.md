@@ -182,7 +182,7 @@ Quando terminar, toque em "**Avançar**" para ir para a próxima tela.
 
 Esta tela só é mostrada quando o **AAPS** encontra configurações exportadas antes no diretório do **AAPS** ("Configurações encontradas"), por exemplo quando você reinstala o app ou muda para um telefone novo.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Para restaurar a sua configuração anterior, toque em "**Importar configurações**" — veja [Criação e restauração de backups](../Maintenance/ExportImportSettings.md). Depois de uma importação bem-sucedida, o Assistente de Configuração é fechado: as configurações importadas substituem as etapas que faltam.
 - Para começar com uma configuração nova, toque em "**Avançar**" e continue com o assistente.
 
 ![Importar configurações](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Toque em "**URL do Nightscout**" e digite o endereço do seu servidor Nightscout
 
 Toque em "**Token de acesso do Nightscout**" e digite o token de acesso do seu servidor Nightscout. Sem este token, o acesso não funciona. Se você ainda não tem o token, consulte a documentação sobre a configuração do servidor de relatórios.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Os websockets são **obrigatórios** para o controle remoto pelo **AAPSClient**, nos dois telefones.
+Deixe "**Usar websockets**" ativado para a comunicação em tempo real com o Nightscout. Os websockets são **obrigatórios** para o controle remoto pelo **AAPSClient**, nos dois telefones.
 
 Por enquanto, as outras seções podem ficar com os valores padrão. Elas são descritas aqui para que você saiba onde encontrá-las mais tarde:
 
@@ -454,7 +454,7 @@ Quando você seleciona uma bomba real, o **AAPS** pede uma confirmação, porque
 
 ![Confirmação ao selecionar uma bomba física](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
-If the pump you select communicates over Bluetooth, **AAPS** asks for permission to connect to nearby devices once you finish the Wizard (see [Bluetooth permission](#setup-wizard-bluetooth-permission)).
+Se a bomba que você seleciona se comunica por Bluetooth, o **AAPS** pede permissão para se conectar a dispositivos próximos quando você terminar o assistente (veja [Permissão de Bluetooth](#setup-wizard-bluetooth-permission)).
 
 Se você já configurou o seu perfil e sabe como conectar a sua bomba, fique à vontade para conectá-la agora. Caso contrário, deixe na **Bomba virtual** por enquanto — você pode mudar a qualquer momento, ou sair do Assistente de Configuração pela seta no canto superior esquerdo e deixar o **AAPS** mostrar primeiro alguns valores de glicose.
 

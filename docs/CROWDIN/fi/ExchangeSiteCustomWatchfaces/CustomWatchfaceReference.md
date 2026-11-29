@@ -1,45 +1,45 @@
-# Custom Watchface Reference Document
+# Mukautetun kellotaulun viiteopas
 
-This page is for designers of new Watchfaces. It will list all the keywords and features available when you want to create or animate a new watchface.
+Tämä sivu on tarkoitettu uusien kellotaulujen suunnittelijoille. Sivulla luetellaan kaikki avainsanat ja ominaisuudet, joita voit käyttää, kun haluat luoda tai animoida uuden kellotaulun.
 
-- New features and keys available in Custom Watchface V2 (Wear apk 3.3.0 or above) are available [here](#cwf-reference-new-v2-features)
+- Custom Watchface V2:n uudet ominaisuudet ja avaimet (Wear apk 3.3.0 tai uudempi) löytyvät [täältä](#cwf-reference-new-v2-features)
 
-## Custom Watchface Format
+## Mukautetun kellotaulun muoto
 
-Custom Watchface is an open format designed for AAPS and associated to the new "AAPS (Custom)" watchface available on Watch.
+Custom Watchface on avoin muoto, joka on suunniteltu AAPS:lle. Se liittyy uuteen kellotauluun ”AAPS (Custom)”, joka on saatavilla kellossa.
 
-The Watchface file is a simple zip file, but to be recognized as a Watchface file, the zip file must contain the following files:
+Kellotaulutiedosto on tavallinen zip-tiedosto, mutta jotta se tunnistetaan kellotaulutiedostoksi, zip-tiedostossa pitää olla seuraavat tiedostot:
 
-- One image file named CustomWatchface (can be bitmap files `CustomWatchface.jpg`, `CustomWatchface.png` or a vector `CustomWatchface.svg`). This file is the little icon used to select the watchface when you click on "Load Watchface" button, and also the image visible within AAPS Wear plugin.
-- One file named `CustomWatchface.json` (see [JSON structure](#cwf-reference-json-structure) below). This second file is the core file that will include all information required to design the watchface. This json file must be valid (it's probably the most tricky point when you edit manually this file within a text editor, because a missing or additional comma is enough to break the json format). This JSON file must also include a `"metadata"` block with a `"name"` key with not empty value. This will be the name of your custom watchface (see [Metadata settings](#cwf-reference-metadata-settings) below)
-- the size of this zip should be as small as possible (less than about 500kb). If this file is too big, it will just be blocked and not transmitted to the watch.
+- Yksi kuvatiedosto, jonka nimi on CustomWatchface (se voi olla bittikarttatiedosto `CustomWatchface.jpg` tai `CustomWatchface.png` tai vektoritiedosto `CustomWatchface.svg`). Tämä tiedosto on pieni kuvake, jonka avulla kellotaulu valitaan, kun napautat painiketta ”Lataa kellotaulu”. Se on myös kuva, joka näkyy AAPS:n Wear-lisäosassa.
+- Yksi tiedosto, jonka nimi on `CustomWatchface.json` (katso alla [JSON-rakenne](#cwf-reference-json-structure)). Tämä toinen tiedosto on päätiedosto. Siinä on kaikki tiedot, joita kellotaulun suunnitteluun tarvitaan. Tämän json-tiedoston pitää olla kelvollinen (tämä on luultavasti hankalin kohta, kun muokkaat tiedostoa käsin tekstieditorilla, koska yksi puuttuva tai ylimääräinen pilkku riittää rikkomaan json-muodon). Tässä JSON-tiedostossa pitää olla myös lohko `"metadata"`, jossa on avain `"name"`, jonka arvo ei ole tyhjä. Tämä on mukautetun kellotaulusi nimi (katso alla [Metatietoasetukset](#cwf-reference-metadata-settings))
+- tämän zip-tiedoston pitää olla mahdollisimman pieni (alle noin 500 kt). Jos tämä tiedosto on liian suuri, se estetään eikä sitä lähetetä kelloon.
 
-The zip file can also contain some additional resource files:
+Zip-tiedostossa voi olla myös joitakin lisäresurssitiedostoja:
 
-- Hardcoded file names for images that will be used used in standard views included in the watchface (like `Background`, `CoverChart`... see [List of hardcoded resource files](#cwf-reference-list-of-hardcoded-resource-files) below). All these files can be either `jpg`, `png` or `svg` format. but for most of them, you will have to use `png` or `svg` that manage transparency (jpg are smaller in size compared to png, but with no transparency). Note that the best quality associated to the smallest size will generally be with svg files (vector format).
-- Additional resource files with free names. These additional files can be either image files, or font files (`ttf` and `otf` format are accepted for fonts). Note that for these additional files, the `filename` (without extension) will be used as the keyValue, within JSON file, to specify where or when these files should be used.
-  - image files are often used as background of text views or for dynamic animation (like battery level from 0% to 100%)
-  - font files allow you to use dedicated fonts within your watchface
+- Kiinteät kuvien tiedostonimet, joita käytetään kellotaulun vakionäkymissä (kuten `Background`, `CoverChart`... katso alla [Kiinteiden resurssitiedostojen luettelo](#cwf-reference-list-of-hardcoded-resource-files)). Kaikki nämä tiedostot voivat olla `jpg`-, `png`- tai `svg`-muodossa. mutta useimmille niistä sinun pitää käyttää `png`- tai `svg`-muotoa, jotka tukevat läpinäkyvyyttä (jpg-tiedostot ovat pienempiä kuin png-tiedostot, mutta niissä ei ole läpinäkyvyyttä). Huomaa, että paras laatu pienimmällä koolla saadaan yleensä svg-tiedostoilla (vektorimuoto).
+- Lisäresurssitiedostot, joiden nimet voit valita vapaasti. Nämä lisätiedostot voivat olla kuvatiedostoja tai fonttitiedostoja (fonteille hyväksytään `ttf`- ja `otf`-muoto). Huomaa, että näiden lisätiedostojen `filename` (ilman tiedostopäätettä) toimii json-tiedostossa avaimen arvona, jolla määritetään, missä tai milloin näitä tiedostoja käytetään.
+  - kuvatiedostoja käytetään usein tekstinäkymien taustana tai dynaamiseen animaatioon (esim. akun varaus 0 %:sta 100 %:iin)
+  - fonttitiedostojen avulla voit käyttää kellotaulussasi omia fontteja
 
 (cwf-reference-json-structure)=
 
-## JSON Structure
+## JSON-rakenne
 
-JSON files can be edited in Notepad (or notepad++) text editor (prefer notepad++ that recognize JSON and use color formatting)
+JSON-tiedostoja voi muokata Notepad- (tai notepad++-) tekstieditorilla (käytä mieluummin notepad++:aa, joka tunnistaa JSONin ja käyttää värimuotoilua)
 
-- it contains string keys `"string_key":` and key values that can be strings like `"key value"`, integer, boolean like `true`or `false` or block of data.
-- each value is separated by a comma `,`
-- A block of data starts by `{`  and ends by `}`
-- the json file is a whole block so it starts by  `{`  and ends by `}`, and inside this file all embedded blocks are associated to a `"key"` that should be unique within the block
-- To improve readability of json file, it's generally indented (each new key is on a new line, each new block is shifted on the right by 4 spaces characters)
+- se sisältää merkkijonoavaimia `"string_key":` ja avainten arvoja, jotka voivat olla merkkijonoja, kuten `"key value"`, kokonaislukuja, totuusarvoja, kuten `true` tai `false`, tai tietolohkoja.
+- arvot erotetaan toisistaan pilkulla `,`
+- Tietolohko alkaa merkillä `{`  ja päättyy merkkiin `}`
+- json-tiedosto on yksi kokonainen lohko, joten se alkaa merkillä  `{`  ja päättyy merkkiin `}`. Tiedoston sisällä kaikki sisäkkäiset lohkot liittyvät avaimeen `"key"`, jonka pitää olla lohkossa yksilöllinen
+- Jotta json-tiedostoa on helpompi lukea, se yleensä sisennetään (jokainen uusi avain on omalla rivillään, ja jokainen uusi lohko siirretään oikealle 4 välilyönnin verran)
 
 (cwf-reference-metadata-settings)=
 
-### Metadata Settings
+### Metatietoasetukset
 
-This block is the first block included into the json file and is mandatory. It contains all the information associated to this watchface, like the name, the author, the date of creation or update, the author version or the plugin version.
+Tämä lohko on json-tiedoston ensimmäinen lohko, ja se on pakollinen. Siinä ovat kaikki tähän kellotauluun liittyvät tiedot, kuten nimi, tekijä, luonti- tai päivityspäivä, tekijän versio tai lisäosan versio.
 
-See below an example of metadata block:
+Alla on esimerkki metatietolohkosta:
 
 ```text
 "metadata": {
@@ -52,17 +52,17 @@ See below an example of metadata block:
 },
 ```
 
-Note that `/` used for the date is a special character, so to be recognize correctly within json file, you have to put before an "escape" character `\`
+Huomaa, että päivämäärässä käytetty `/` on erikoismerkki. Jotta json-tiedosto lukee sen oikein, sen eteen pitää laittaa ”escape”-merkki `\`
 
-You can see in some json file an additional key `"filename"`, this key will be automatically created or updated when the custom watchface will be loaded within AAPS (it will be used to show to the user the zip filename within exports folder), so you can remove this key within metadata block.
+Joissakin json-tiedostoissa voi olla lisäavain `"filename"`. Tämä avain luodaan tai päivitetään automaattisesti, kun mukautettu kellotaulu ladataan AAPS:ään (sen avulla käyttäjälle näytetään zip-tiedoston nimi exports-kansiossa). Voit siis poistaa tämän avaimen metatietolohkosta.
 
 (cwf-reference-general-parameter-settings)=
 
-### General parameter settings
+### Yleiset parametrit
 
-After the first block with metadata, you will set some general parameters (see [List of general parameters](#cwf-reference-list-of-general-parameters) below), this allow you to set Graph colors (Carbs, Bolus, BG values...), and also default colors for value in range, hyper or hypo (default colors of BG value and arrows)
+Metatietolohkon jälkeen asetat joitakin yleisiä parametreja (katso alla [Yleisten parametrien luettelo](#cwf-reference-list-of-general-parameters)). Niillä voit asettaa kuvaajan värit (hiilihydraatit, bolus, verensokeriarvot...) sekä oletusvärit arvoille tavoitealueella, hyper tai hypo (verensokeriarvon ja nuolten oletusvärit)
 
-See below an example of general parameters
+Alla on esimerkki yleisistä parametreista
 
 ```text
 "highColor": "#FFFF00",
@@ -78,11 +78,11 @@ See below an example of general parameters
 ```
 (cwf-reference-imageview-settings)=
 
-### ImageView settings
+### ImageView-asetukset
 
-Custom image can be tuned using correct filename associated to each ImageView included into custom watchface Layout, then the json block is only here to define the position, the size, if the view is visible or not, and optionally tune the color:
+Mukautettua kuvaa voi muokata käyttämällä oikeaa tiedostonimeä, joka liittyy kuhunkin mukautetun kellotaulun asettelun ImageView-näkymään. Json-lohkossa määritetään silloin vain sijainti, koko, onko näkymä näkyvissä vai ei, ja haluttaessa väri:
 
-See below an example of an Image block for second_hand, (in this case there are no image included into zip file so default second hand image will be used, but tuned with a custom color.
+Alla on esimerkki Image-lohkosta second_hand-näkymälle (tässä tapauksessa zip-tiedostossa ei ole kuvaa, joten käytetään sekuntiviisarin oletuskuvaa, mutta omalla värillä).
 
 ```text
 "second_hand": {
@@ -94,7 +94,7 @@ See below an example of an Image block for second_hand, (in this case there are 
     "color": "#BC906A"
 }
 ```
-To have second_hand colored with default BG color (lowRange, midRange or highRange), you just have to modify the latest line with the keyValue `bgColor`
+Jos haluat värittää second_hand-näkymän verensokerin oletusvärillä (lowRange, midRange tai highRange), muuta vain viimeinen rivi avaimen arvoon `bgColor`
 
 ```json
     "color": "bgColor"
@@ -102,9 +102,9 @@ To have second_hand colored with default BG color (lowRange, midRange or highRan
 
 (cwf-reference-textview-settings)=
 
-### TextView settings
+### TextView-asetukset
 
-TextView have more available parameters compare to ImageView: you can tune rotation (integer value in degrees), textsize (integer value in pixel), gravity (to define if text value will be centered (default value), or aligned left or right), set the font, fontStyle and fontColor, and also background color of the TextView
+TextView-näkymässä on enemmän parametreja kuin ImageView-näkymässä: voit säätää kiertoa (kokonaisluku asteina), tekstin kokoa (kokonaisluku pikseleinä), tasausta (gravity: onko tekstiarvo keskitetty (oletusarvo) vai tasattu vasemmalle tai oikealle), asettaa fontin, fontStyle- ja fontColor-arvot sekä TextView-näkymän taustan värin
 
 ```text
 "basalRate": {
@@ -121,7 +121,7 @@ TextView have more available parameters compare to ImageView: you can tune rotat
     "fontColor": "#BDBDBD"
 },
 ```
-Note that if you don't want to manage one view within your watchface, then put the `"visibility"` key to `"gone"` but also set size and position outside visible area like that:
+Huomaa, että jos et halua käyttää jotakin näkymää kellotaulussasi, aseta avaimen `"visibility"` arvoksi `"gone"`, mutta aseta myös koko ja sijainti näkyvän alueen ulkopuolelle näin:
 
 ```text
 "second": {
@@ -138,23 +138,23 @@ Note that if you don't want to manage one view within your watchface, then put t
     "fontColor": "#BDBDBD"
 },
 ```
-If size and position are within visible area, you can get some "flash" of the hidden value during the refresh of the watchface.
+Jos koko ja sijainti ovat näkyvällä alueella, piilotettu arvo voi ”välähtää” näkyviin, kun kellotaulu päivittyy.
 
-If you want to customize background image of a text view, then you can use the key `"background":` and put the filename of image included into zip file as keyValue, you can also just change the background color using `"color:"` key.
+Jos haluat mukauttaa tekstinäkymän taustakuvaa, voit käyttää avainta `"background":` ja antaa avaimen arvoksi zip-tiedostoon sisältyvän kuvan tiedostonimen. Voit myös vain vaihtaa taustan värin avaimella `"color:"`.
 
 ```json
 "background": "fileName"
 ```
 
-You also have 4 specific textViews (named freetext1 to freetext4) that have a specific parameter `"textvalue":` that can be used to set for example a label
+Lisäksi on 4 erityistä tekstinäkymää (nimet freetext1–freetext4), joilla on erityinen parametri `"textvalue":`. Sillä voit asettaa esimerkiksi otsikon
 
 (cwf-reference-chartview-settings)=
 
-### ChartView settings
+### ChartView-asetukset
 
-Chart view is a very specific view that can share some parameters with ImageView or with TextView...
+Kuvaajanäkymä on hyvin erityinen näkymä, jolla voi olla samoja parametreja kuin ImageView- tai TextView-näkymällä...
 
-Standard settings for this view is very simple:
+Tämän näkymän perusasetukset ovat hyvin yksinkertaiset:
 
 ```text
 "chart": {
@@ -165,160 +165,160 @@ Standard settings for this view is very simple:
     "visibility": "visible"
 },
 ```
-The 2 additional parameters you can include for Chart view is a background color (default is transparent), using `"color"` key or a background image using `"background"` key.
+Kuvaajanäkymään voit lisätä 2 lisäparametria: taustavärin (oletus on läpinäkyvä) avaimella `"color"` tai taustakuvan avaimella `"background"`.
 
 (cwf-reference-how-to-build-watchface)=
 
-## How to build/design your first Watchface
+## Ensimmäisen kellotaulun rakentaminen ja suunnittelu
 
-### Tools required
+### Tarvittavat työkalut
 
-- Text editor: My advice is to use NotePad++ (or equivalent) that is a simple text editor, but added value is you can see formatted text with color code, so it's easier to detect errors. any simple text editor will do the job. Since the purpose is to tune json information.
-- Image editor (bitmap and/or vector)
-  - If you use Bitmap
-    - Image editor should be able to manage transparency (required for all image above background), and png format (if you used bitmap image)
-    - Background image can  be in jpg format (smaller that png)
-    - Image editor should allow you to measure in pixel graphical objects (can be a simple square) (top, left, width, height)
-    - Image editor should be able to show you colors with RRGGBB code in hexadecimal
-    - Image editor should be able to resize image to 400px x 400px (very important to work with this resolution)
-  - If you use Vector
-    - Vector image should be exported in svg format
+- Tekstieditori: suosittelen NotePad++:aa (tai vastaavaa). Se on yksinkertainen tekstieditori, mutta sen etu on, että teksti näkyy muotoiltuna värikoodein, joten virheet on helpompi löytää. mikä tahansa yksinkertainen tekstieditori käy. Koska tarkoitus on muokata json-tietoja.
+- Kuvankäsittelyohjelma (bittikartta ja/tai vektori)
+  - Jos käytät bittikarttaa
+    - Kuvankäsittelyohjelman pitää tukea läpinäkyvyyttä (tarvitaan kaikissa kuvissa taustan päällä) ja png-muotoa (jos käytät bittikarttakuvia)
+    - Taustakuva voi olla jpg-muodossa (pienempi kuin png)
+    - Kuvankäsittelyohjelmalla pitää pystyä mittaamaan graafisten kohteiden (voi olla yksinkertainen neliö) mitat pikseleinä (ylä, vasen, leveys, korkeus)
+    - Kuvankäsittelyohjelman pitää näyttää värit RRGGBB-koodina heksadesimaalimuodossa
+    - Kuvankäsittelyohjelman pitää pystyä muuttamaan kuvan kooksi 400 px x 400 px (on hyvin tärkeää käyttää tätä tarkkuutta)
+  - Jos käytät vektoria
+    - Vektorikuva pitää viedä svg-muodossa
 
-### Get template to not start from scratch
+### Pohjan hakeminen, jotta et aloita tyhjästä
 
-When you want to design your first watchface, the best is to start by the default watchface (this will ensure you to have latest version with all available views correctly sorted)
+Kun suunnittelet ensimmäistä kellotauluasi, on parasta aloittaa oletuskellotaulusta (näin saat varmasti uusimman version, jossa kaikki käytettävissä olevat näkymät ovat oikeassa järjestyksessä)
 
-- You can get zip file by clicking on "Export Template" button within Wear plugin and get zip file within AAPS/exports folder
-- Note that you will need to have a watch connected to AAPS to see Custom Watchface buttons (but watch is also required to check, test and tune your custom watchface)
+- Saat zip-tiedoston napauttamalla Wear-lisäosassa painiketta ”Vie pohja”. Zip-tiedosto tallentuu kansioon AAPS/exports
+- Huomaa, että kellon pitää olla yhdistetty AAPS:ään, jotta näet mukautetun kellotaulun painikkeet (kello tarvitaan joka tapauksessa mukautetun kellotaulun tarkistamiseen, testaamiseen ja hienosäätöön)
 
-Default watchface is very simple and zip file will contains only the 2 files:
+Oletuskellotaulu on hyvin yksinkertainen, ja zip-tiedostossa on vain 2 tiedostoa:
 
-- CustomWatchface.png (image of default watchface for WF selection)
+- CustomWatchface.png (oletuskellotaulun kuva kellotaulun valintaa varten)
 - CustomWatchface.json
 
-### Organize your files within your computer
+### Tiedostojen järjestäminen tietokoneella
 
-The easiest way to work is to have phone connected to the computer, and work with two specific folders:
+Helpoin tapa työskennellä on yhdistää puhelin tietokoneeseen ja käyttää kahta tiettyä kansiota:
 
-- one explorer opened on a specific folder that will have all files (json, bitmap images, vector images, fonts), and the CustomWatchface.zip file within it
-- another explorer (or navigation tree tuned) opened to have Phone/AAPS/exports folder available
+- yksi resurssienhallinta auki kansiossa, jossa ovat kaikki tiedostot (json, bittikarttakuvat, vektorikuvat, fontit) ja niiden lisäksi CustomWatchface.zip-tiedosto
+- toinen resurssienhallinta (tai sopivasti avattu kansiopuu), jossa on auki kansio Puhelin/AAPS/exports
 
-That way working is very easy: each time you tune json file with a text editor, image with image editor (bitmap or vector) you have to just:
+Näin työskentely on hyvin helppoa: aina kun muokkaat json-tiedostoa tekstieditorilla tai kuvaa kuvankäsittelyohjelmalla (bittikartta tai vektori), sinun pitää vain:
 
-1. save your modifications in each app
-2. drag and drop all files within CustomWatchface.zip file
-3. drag and drop CustomWatchface.zip into AAPS/exports folder of the phone
-4. send CustomWatchface to the watch to check the results
+1. tallentaa muutokset kussakin sovelluksessa
+2. vetää ja pudottaa kaikki tiedostot CustomWatchface.zip-tiedostoon
+3. vetää ja pudottaa CustomWatchface.zip puhelimen kansioon AAPS/exports
+4. lähettää CustomWatchface kelloon ja tarkistaa tulos
 
-### Initialize Watchface customization
+### Kellotaulun mukauttamisen aloittaminen
 
-First step you will have to define a watchface Name (necessary to select it easily for testing), and start to tune metadata keys at the beginning of json file
+Ensimmäiseksi sinun pitää määrittää kellotaulun nimi (tarvitaan, jotta se on helppo valita testausta varten) ja alkaa muokata metatietoavaimia json-tiedoston alussa
 
-Then you will have to define which information you want to show so which view should be visible or hidden.
+Sitten sinun pitää päättää, mitä tietoja haluat näyttää, eli mitkä näkymät ovat näkyvissä ja mitkä piilossa.
 
-- will you manage second or not?
-- do you want to design an analog watch or a digital watch (or both...)
+- näytätkö sekunnit vai et?
+- haluatko suunnitella analogisen kellon vai digitaalisen kellon (tai molemmat...)
 
-Now you can start to modify json file with the `"visibility":` key of each view set to `"visible"` or `"gone"` (if you want to keep or not the view)
+Nyt voit alkaa muokata json-tiedostoa: aseta kunkin näkymän avaimen `"visibility":` arvoksi `"visible"` tai `"gone"` (sen mukaan, haluatko pitää näkymän vai et)
 
-You can also start to tune approximately top, left margin and width height values to start organizing the watchface (these values will be tuned later using image editor)
+Voit myös alkaa säätää ylä- ja vasemman reunuksen sekä leveyden ja korkeuden arvoja suunnilleen, jotta saat kellotaulun järjestettyä (näitä arvoja hienosäädetään myöhemmin kuvankäsittelyohjelmalla)
 
-Note: everything is design within a **400px x 400px rectangle**. So everything will be position in absolute coordinates within this size.
+Huom.: kaikki suunnitellaan **400 px x 400 px -kokoisen suorakulmion** sisällä. Kaikki sijoitetaan siis absoluuttisilla koordinaateilla tämän koon sisälle.
 
-When you design your first watchface, you have to know that everything is organized by layer from the Back to the Top, so each view (ImageView or TextView) can hide something that is behind...
-
-
-
-![CustomWatchface layers](../images/CustomWatchface_1.jpg)
+Kun suunnittelet ensimmäistä kellotauluasi, sinun pitää tietää, että kaikki on järjestetty kerroksiin takimmaisesta päällimmäiseen. Siksi jokainen näkymä (ImageView tai TextView) voi peittää jotain, mikä on sen takana...
 
 
 
-Then within json file all views are sorted from the Back to the Top (this will help you to remember what is behind what...)
+![CustomWatchface-kerrokset](../images/CustomWatchface_1.jpg)
 
-If you design or tune your first custom watchface, start by simple things: change visibility of some views, include a dedicated background image without changing json file...
 
-### Manage colors
 
-Within json file, you will have several keys to specify colors: `"color"`, `"fontColor"`for views, but also `"highColor"`, `"midColor"`, `"lowColor"`, ... (see [List of General Parameters](#cwf-reference-list-of-general-parameters))
+Json-tiedostossa kaikki näkymät on järjestetty takimmaisesta päällimmäiseen (tämä auttaa muistamaan, mikä on minkäkin takana...)
 
-Colors are specified with a text field that starts by `#` followed by RRGGBB (Red, Green, Blue) values in hexadecimal format:
+Kun suunnittelet tai muokkaat ensimmäistä mukautettua kellotauluasi, aloita yksinkertaisista asioista: muuta joidenkin näkymien näkyvyyttä, lisää oma taustakuva muuttamatta json-tiedostoa...
 
-- `"#FFFFFF"` is white, and `"#000000"` is black, `"#FF0000"` is red...
+### Värien hallinta
 
-You can also include 2 additional values for alpha layer and specify a transparency level (AARRGGBB):
+Json-tiedostossa on useita avaimia värien määrittämiseen: `"color"` ja `"fontColor"` näkymille, mutta myös `"highColor"`, `"midColor"`, `"lowColor"`, ... (katso [Yleisten parametrien luettelo](#cwf-reference-list-of-general-parameters))
 
-- `"#00000000"`is completely transparent, and `"#FF000000"` is completely opaque ( so  `"#FF000000"` is equivalent to  `"#000000"`)
+Värit määritetään tekstikentällä, joka alkaa merkillä `#`, ja sen perässä ovat RRGGBB-arvot (punainen, vihreä, sininen) heksadesimaalimuodossa:
 
-You can also use the specific keyvalue `"bgColor"` to automatically use `"highColor"`, `"midColor"`, `"lowColor"` specified in general parameters according to BG Value:
+- `"#FFFFFF"` on valkoinen, `"#000000"` on musta, `"#FF0000"` on punainen...
 
-- `"fontColor": "bgColor",` will automatically set the font color of the view according to BG Value
-- Note that `sgv` (for BG Value) and `direction` (for trend arrow) views automatically apply BG colors set into general parameters (for these 2 views, if you want to have different colors, you will have to use advanced [dynData](#cwf-reference-dyndata-feature) feature with one step color...)
+Voit myös lisätä 2 arvoa alfakanavalle ja määrittää läpinäkyvyyden tason (AARRGGBB):
 
-For more information concerning ImageViews and `"color":` key, see dedicated chapter [Tune image color](#cwf-reference-tune-image-color) below.
+- `"#00000000"` on täysin läpinäkyvä ja `"#FF000000"` täysin peittävä ( `"#FF000000"` on siis sama kuin  `"#000000"`)
 
-### Include Hardcoded images
+Voit myös käyttää erityistä avaimen arvoa `"bgColor"`, jolloin käytetään automaattisesti yleisissä parametreissa määritettyjä värejä `"highColor"`, `"midColor"` ja `"lowColor"` verensokeriarvon mukaan:
 
-the easiest way to start tuning your watchface is to include within zip file some images with a specific names (see [List of Hardcoded resource files](#cwf-reference-list-of-hardcoded-resource-files))
+- `"fontColor": "bgColor",` asettaa näkymän fontin värin automaattisesti verensokeriarvon mukaan
+- Huomaa, että näkymät `sgv` (verensokeriarvo) ja `direction` (trendinuoli) käyttävät automaattisesti yleisissä parametreissa asetettuja verensokerin värejä (jos haluat näille 2 näkymälle eri värit, sinun pitää käyttää edistynyttä [dynData](#cwf-reference-dyndata-feature)-ominaisuutta yhden askeleen värillä...)
 
-- Image should be in `.jpg`, `.png` or `.svg` format. but be careful, jpg doesn't manage transparency, so should be only used for background layer. For all intermediate layers (cover_chart, cover_plate, hands) use either `.png`or `.svg` image
+Lisätietoja ImageView-näkymistä ja avaimesta `"color":` on alla omassa luvussaan [Kuvan värin muokkaaminen](#cwf-reference-tune-image-color).
 
-- If you have a vector image editor (like for example Illustrator), prefer this format that will produce small text files with `.svg` extension the best quality.
-- You should take care to use exact filename (including High/lower case)
+### Kiinteiden kuvien lisääminen
 
-Now if you want a dedicated background image, you only have to include within the zip file a file named `Background.jpg` (without changing anything else). Send the zip file to the watch and check the result!
+helpoin tapa aloittaa kellotaulun muokkaaminen on lisätä zip-tiedostoon kuvia, joilla on tietyt nimet (katso [Kiinteiden resurssitiedostojen luettelo](#cwf-reference-list-of-hardcoded-resource-files))
 
-If you want to customize hour_hand, minute_hand or second_hand for an analog watch, simply include `HourHand.png` (or `HourHand.svg`), `MinuteHand.png` and `SecondHand.png`.
+- Kuvan pitää olla `.jpg`-, `.png`- tai `.svg`-muodossa. mutta ole varovainen: jpg ei tue läpinäkyvyyttä, joten sitä pitää käyttää vain taustakerroksessa. Kaikissa välikerroksissa (cover_chart, cover_plate, hands) käytä joko `.png`- tai `.svg`-kuvaa
 
-- these images will automatically rotate around the center of the image, so the images should be set to 00:00:00 (and for a "full frame" analog watch, use a size of 400 x 400 px positioned at top 0 left 0)
+- Jos sinulla on vektorikuvien muokkausohjelma (esimerkiksi Illustrator), käytä mieluummin tätä muotoa. Se tuottaa pieniä tekstitiedostoja, joiden tiedostopääte on `.svg`, ja paras laatu.
+- Käytä tarkalleen oikeaa tiedostonimeä (myös isot ja pienet kirjaimet)
 
-You can also noticed within [List of Hardcoded resource files](#cwf-reference-list-of-hardcoded-resource-files) that for each image view, you have two additional hardcoded filenames `High` and `Low` (for example you can include other images named `BackgroundHigh.jpg` and `BackgroundLow.jpg` within zip file). then image will automatically change according to you BG level (within Range, Hyper or Hypo). See AIMICO watchface as example.
+Jos haluat oman taustakuvan, lisää vain zip-tiedostoon tiedosto nimeltä `Background.jpg` (muuta ei tarvitse muuttaa). Lähetä zip-tiedosto kelloon ja tarkista tulos!
+
+Jos haluat mukauttaa analogisen kellon näkymiä hour_hand, minute_hand tai second_hand, lisää vain tiedostot `HourHand.png` (tai `HourHand.svg`), `MinuteHand.png` ja `SecondHand.png`.
+
+- nämä kuvat kiertyvät automaattisesti kuvan keskipisteen ympäri, joten kuvien pitää näyttää aikaa 00:00:00 (ja ”koko ruudun” analogiselle kellolle käytä kokoa 400 x 400 px sijainnilla ylhäältä 0 ja vasemmalta 0)
+
+Huomaat myös [Kiinteiden resurssitiedostojen luettelosta](#cwf-reference-list-of-hardcoded-resource-files), että jokaiselle kuvanäkymälle on kaksi kiinteää lisätiedostonimeä `High` ja `Low` (voit esimerkiksi lisätä zip-tiedostoon muut kuvat nimillä `BackgroundHigh.jpg` ja `BackgroundLow.jpg`). silloin kuva vaihtuu automaattisesti verensokeritasosi mukaan (tavoitealueella, hyper tai hypo). Katso esimerkkinä AIMICO-kellotaulu.
 
 (cwf-reference-tune-image-color)=
 
-### Tune image color
+### Kuvan värin muokkaaminen
 
-`"color"` key can  be used to tune default image color:
+Avaimella `"color"` voi muokata kuvan oletusväriä:
 
-- applied on background view, it will set the background color (default black)
-- applied on cover_plate (simple dial) or hands, it will change the default image (white) by the color specified (including `"bgColor"`)
+- taustanäkymässä se asettaa taustan värin (oletus musta)
+- cover_plate-näkymässä (yksinkertainen numerotaulu) tai viisareissa se vaihtaa oletuskuvan (valkoinen) annettuun väriin (myös `"bgColor"`)
 
-When you apply `"color"` key on a bitmap image (`.jpg` or `.png`), color will apply an interesting effect on color saturation. So you will still recognize your bitmap.
+Kun käytät avainta `"color"` bittikarttakuvaan (`.jpg` tai `.png`), väri vaikuttaa kiinnostavasti värikylläisyyteen. Tunnistat siis edelleen bittikarttakuvasi.
 
-Finally on `.svg` image file, `"color"`key will have no effect, consider color of vector files as hardcoded within the image. If you want to change colors, you will have to include several `svg` files, and use advanced [dynData](#cwf-reference-dyndata-feature) feature to change it
+Lopuksi: `.svg`-kuvatiedostoon avaimella `"color"` ei ole vaikutusta. Vektoritiedostojen väri on kiinteä osa kuvaa. Jos haluat vaihtaa värejä, sinun pitää lisätä useita `svg`-tiedostoja ja vaihtaa niitä edistyneellä [dynData](#cwf-reference-dyndata-feature)-ominaisuudella
 
-### Use additional fonts for TextViews
+### Lisäfonttien käyttäminen TextView-näkymissä
 
-Several defaults font are already available within wear apk (see font keys included into [key values](#cwf-reference-key-values) chapter). But if you want to use additional fonts not available as default, you can include additional fonts within zip file:
+Wear apk:ssa on jo valmiina useita oletusfontteja (katso fonttiavaimet luvusta [Avainten arvot](#cwf-reference-key-values)). Jos kuitenkin haluat käyttää lisäfontteja, joita ei ole oletuksena, voit lisätä lisäfontteja zip-tiedostoon:
 
-- the 2 accepted font format are `.ttf` and `.otf` files
-- if you include a custom font within zip file, for example with a file named `myCustomFont.ttf`, then you will have to use the filename to use it within json file for a TextView:
+- hyväksytyt 2 fonttimuotoa ovat `.ttf`- ja `.otf`-tiedostot
+- jos lisäät zip-tiedostoon oman fontin, esimerkiksi tiedoston `myCustomFont.ttf`, sinun pitää käyttää TextView-näkymän json-tiedostossa sen tiedostonimeä:
 
 ```
 "font": "myCustomFont",
 ```
 
-Keep in mind that some fonts can be included into big files (and you are limited to a maximum size for zip file). So if you only use very few characters (numbers, `.`, `,`), you can use free tools to remove unused characters (for example [here](https://products.aspose.app/font/generator/ttf-to-ttf)) and then reduce font size.
+Muista, että jotkin fontit voivat olla suuria tiedostoja (ja zip-tiedoston koolla on yläraja). Jos käytät vain hyvin vähän merkkejä (numerot, `.`, `,`), voit poistaa käyttämättömät merkit ilmaisilla työkaluilla (esimerkiksi [täällä](https://products.aspose.app/font/generator/ttf-to-ttf)) ja pienentää näin fontin kokoa.
 
 (cwf-reference-advanced-features)=
 
-## Advanced features
+## Lisäominaisuudet
 
 (cwf-reference-preference-feature)=
 
-### Preferences Feature
+### Asetusominaisuus
 
-CustomWatchface can automatically tune some watch preferences to have the correct visualization of the watchface (if authorization is given within Wear preferencesby the user).
+CustomWatchface voi muuttaa joitakin kellon asetuksia automaattisesti, jotta kellotaulu näkyy oikein (jos käyttäjä on antanut luvan Wear-asetuksissa).
 
-But this feature should be used with care. Preferences are common with all other watchfaces. So several rules to respect with this feature:
+Tätä ominaisuutta pitää kuitenkin käyttää varoen. Asetukset ovat yhteisiä kaikkien muiden kellotaulujen kanssa. Tässä ominaisuudessa pitää siis noudattaa muutamia sääntöjä:
 
-- never set preferences concerning hidden views
-- try to maximize the visible views
-- feel free to oversize the width of certain views:
-  - TBR can be shown as percentage (small width, but also as absolute values much wider)
-  - delta or avg delta with detailed information can be wide
-  - same for iob2: this view can have total iob, but if detailed iob is selected, then text size can be very long
+- älä koskaan aseta asetuksia, jotka koskevat piilotettuja näkymiä
+- yritä pitää mahdollisimman monta näkymää näkyvissä
+- voit hyvin tehdä joistakin näkymistä tavallista leveämpiä:
+  - TBR voidaan näyttää prosentteina (kapea) mutta myös absoluuttisina arvoina (paljon leveämpi)
+  - delta tai keskimääräinen delta yksityiskohtaisine tietoineen voi olla leveä
+  - sama koskee iob2:ta: tässä näkymässä voi olla IOB yhteensä, mutta jos yksityiskohtainen IOB on valittu, teksti voi olla hyvin pitkä
 
-If you still need some very specific settings to have a correct display (in example below, if there is not enough space for detailed iob, you can "force" this parameter to `false` of your watch, you can include within metadata block some settings constraint like that
+Jos tarvitset silti hyvin erityisiä asetuksia, jotta näyttö on oikein (alla olevassa esimerkissä, jos yksityiskohtaiselle IOB:lle ei ole tarpeeksi tilaa, voit ”pakottaa” kellosi tämän parametrin arvoksi `false`), voit lisätä metatietolohkoon asetusrajoituksen tähän tapaan
 
 ```text
 "metadata": {
@@ -332,33 +332,33 @@ If you still need some very specific settings to have a correct display (in exam
 },
 ```
 
-If user authorize custom watchface to modify watch parameter (setting within wear plugin) then Show detailed iob will be set to "disable", and locked to disable (no modification of this parameter possible, until authorization is disabled within wear plugin parameter, or another watchface is selected)
+Jos käyttäjä sallii mukautetun kellotaulun muuttaa kellon parametreja (asetus Wear-lisäosassa), asetus ”Näytä yksityiskohtainen IOB” asetetaan pois käytöstä ja lukitaan pois käytöstä (tätä parametria ei voi muuttaa, ennen kuin lupa poistetaan Wear-lisäosan asetuksista tai valitaan toinen kellotaulu)
 
-- Note that when a user select a watchface, he can see the number of "required parameter" during watchface selection
+- Huomaa, että kun käyttäjä valitsee kellotaulun, hän näkee valinnan aikana ”pakollisten parametrien” määrän
 
-In example below Gota watchface has one required parameter. If authorization is not given it will be shown in white color, but authorization is given, then this parameter will be set and locked on the watch (in this case the number is in orange color)
+Alla olevassa esimerkissä Gota-kellotaululla on yksi pakollinen parametri. Jos lupaa ei ole annettu, luku näkyy valkoisena. Jos lupa on annettu, tämä parametri asetetaan ja lukitaan kellossa (silloin luku on oranssi)
 
-![Required parameters](../images/CustomWatchface_2.jpg)
+![Pakolliset parametrit](../images/CustomWatchface_2.jpg)
 
 
 
 (cwf-reference-twinview-feature)=
 
-### TwinView Feature
+### TwinView-ominaisuus
 
-Twin views provide an easy way to adjust the view position based on the visible views. This does not have the power of a layout entirely made up of LinearLayout, but can handle many common cases.
+Kaksosnäkymät (twin views) ovat helppo tapa säätää näkymän sijaintia sen mukaan, mitkä näkymät ovat näkyvissä. Tämä ei ole yhtä tehokas kuin kokonaan LinearLayoutista tehty asettelu, mutta se toimii monissa tavallisissa tapauksissa.
 
-In example below you can see AAPS (Cockpit) watchface with all views visible within settings, and the same watchface with "Show rig battery" disabled and "Show avg delta" disabled
+Alla olevassa esimerkissä näet AAPS (Cockpit) -kellotaulun, jossa kaikki näkymät ovat asetuksissa näkyvissä, ja saman kellotaulun, jossa ”Näytä laitteiston akku” ja ”Näytä keskimääräinen delta” ovat pois käytöstä
 
-![Twin Views](../images/CustomWatchface_3.jpg)
+![Kaksosnäkymät](../images/CustomWatchface_3.jpg)
 
-You can see that when one of the twin views is hidden, the other is shifted to be centered
+Näet, että kun toinen kaksosnäkymistä on piilossa, toista siirretään niin, että se on keskellä
 
-in this example, you can see that within `"uploader_battery"` block, we have `"twinView":` key is added to define `"rig_battery"` view, and in `"rig_battery"` block  `"twinView":` key define `"uploader_battery"` as twin. Then then additional key `"leftOffsetTwinHidden":` define the number of pixel to shift the view when twin is hidden.
+tässä esimerkissä näet, että lohkoon `"uploader_battery"` on lisätty avain `"twinView":`, joka määrittää näkymän `"rig_battery"`, ja lohkossa `"rig_battery"` avain `"twinView":` määrittää kaksoseksi näkymän `"uploader_battery"`. Sitten lisäavain `"leftOffsetTwinHidden":` määrittää, montako pikseliä näkymää siirretään, kun sen kaksonen on piilossa.
 
-To calculate this number, you can see that the difference between the leftMargin of each of the twin views is 50 pixels, so the offset to stay centered is half in one direction or the other.
+Tämän luvun laskemiseksi näet, että kaksosnäkymien leftMargin-arvojen ero on 50 pikseliä. Jotta näkymä pysyy keskellä, siirtymä on puolet tästä jompaankumpaan suuntaan.
 
-If the twin views are positioned vertically, in this case you must use the key `"topOffsetTwinHidden":`
+Jos kaksosnäkymät ovat pystysuunnassa, sinun pitää käyttää avainta `"topOffsetTwinHidden":`
 
 ```text
 "uploader_battery": {
@@ -394,33 +394,33 @@ If the twin views are positioned vertically, in this case you must use the key `
 ```
 (cwf-reference-dyndata-feature)=
 
-### DynData Feature
+### DynData-ominaisuus
 
-DynData is the most powerful feature if you want to include some animation within you watchface, according to some internal values (like BG value, BG level, delta, % of battery... see list of available data [here](#cwf-reference-dyndata-key-values))
+DynData on tehokkain ominaisuus, jos haluat lisätä kellotauluusi animaatiota joidenkin sisäisten arvojen mukaan (kuten verensokeriarvo, verensokeritaso, delta, akun varaus prosentteina... katso käytettävissä olevien tietojen luettelo [täällä](#cwf-reference-dyndata-key-values))
 
-To illustrate this feature, I will take the example of AAPS (SteamPunk) watchface:
+Käytän tämän ominaisuuden esimerkkinä AAPS (SteamPunk) -kellotaulua:
 
 ![CustomWatchface_4](../images/CustomWatchface_4.png)
 
-In this watchface, we will have to manage the [rotation of BG value](#cwf-reference-background-management) (from 30 degrees to 330 degrees) on the right, the [dynamic range of avg_delta](#cwf-reference-avg-delta-management) (scale up to 5mgdl, 10mgdl or 20mgdl according to value), the [rotation of pointer](#cwf-reference-dynamic-rotation-management) that should be synchronized to the scale, and also the different layer of the views...
+Tässä kellotaulussa pitää hallita oikealla olevan [verensokeriarvon kiertoa](#cwf-reference-background-management) (30 asteesta 330 asteeseen), [avg_delta-arvon dynaamista aluetta](#cwf-reference-avg-delta-management) (asteikko 5 mg/dL, 10 mg/dL tai 20 mg/dL arvon mukaan), [osoittimen kiertoa](#cwf-reference-dynamic-rotation-management), joka pitää tahdistaa asteikkoon, sekä näkymien eri kerroksia...
 
-To be able to manage this Watchface, see below all the images included into the zip file:
+Jotta voit hallita tätä kellotaulua, alla ovat kaikki zip-tiedostoon sisältyvät kuvat:
 
-Note: to be able to see the transparency, all these images are on a yellow background and surrounded by a red square
+Huom.: jotta läpinäkyvyys näkyy, kaikki nämä kuvat ovat keltaisella taustalla ja punaisen neliön ympäröiminä
 
-![Steampunk images](../images/CustomWatchface_5.jpg)
+![Steampunk-kuvat](../images/CustomWatchface_5.jpg)
 
-- On the first row, Background.jpg and CoverPlate.png will be automatically mapped with associated view (default views filename), and steampunk_pointer.png will be managed by dynData
-- On the second row you see the 3 scales of dynamic range for avg_delta that will also be managed by dynData
-- On the third row, chartBackground.jpg will be linked manually within chart view, HourHand.png and finally MinuteHand.png files will be automatically mapped with associated views
+- Ensimmäisellä rivillä Background.jpg ja CoverPlate.png yhdistetään automaattisesti niihin kuuluviin näkymiin (näkymien oletustiedostonimet), ja steampunk_pointer.png-tiedostoa hallitaan dynDatalla
+- Toisella rivillä näet avg_delta-arvon dynaamisen alueen 3 asteikkoa, joita myös hallitaan dynDatalla
+- Kolmannella rivillä chartBackground.jpg linkitetään käsin kuvaajanäkymään, ja HourHand.png- ja MinuteHand.png-tiedostot yhdistetään automaattisesti niihin kuuluviin näkymiin
 
 (cwf-reference-background-management)=
 
-#### Background management
+#### Taustan hallinta
 
-First, concerning BG value image, no choice here, it can only be in the background layer (otherwise it will be in front of the chart view and chart will not be visible!). So we will have to map BG value to the background, and then rotate background image according to BG value.
+Ensinnäkin verensokeriarvon kuvalle ei ole vaihtoehtoja: se voi olla vain taustakerroksessa (muuten se olisi kuvaajanäkymän edessä, eikä kuvaaja näkyisi!). Meidän pitää siis yhdistää verensokeriarvo taustaan ja sitten kiertää taustakuvaa verensokeriarvon mukaan.
 
-Within `"background"` block, we will include 2 dedicated keys to make this rotation:
+Lohkoon `"background"` lisätään 2 erityistä avainta tätä kiertoa varten:
 
 ```text
 "background": {
@@ -433,11 +433,11 @@ Within `"background"` block, we will include 2 dedicated keys to make this rotat
     "visibility": "visible"
 },
 ```
-`"dynData":` key will define which block should be used to define the animation (value, range, conversion...) here this block was named "rotateSgv" (choose an explicit name when you use this feature),
+Avain `"dynData":` määrittää, mitä lohkoa käytetään animaation määrittämiseen (arvo, alue, muunnos...). Tässä lohkon nimi on ”rotateSgv” (valitse selkeä nimi, kun käytät tätä ominaisuutta),
 
-`"rotationOffset": true,` will define that the expected animation according to value should be a rotation. (others available keys are `"leftOffset"` and `"topOffset"` if you want to create a slider)
+`"rotationOffset": true,` määrittää, että arvon mukainen animaatio on kierto. (muut käytettävissä olevat avaimet ovat `"leftOffset"` ja `"topOffset"`, jos haluat tehdä liukusäätimen)
 
-Now we will go at the end of the file, after the last view:
+Siirrytään nyt tiedoston loppuun, viimeisen näkymän jälkeen:
 
 ```text
 "second_hand": {
@@ -454,21 +454,21 @@ Now we will go at the end of the file, after the last view:
         "maxData": 330
     },
 ```
-You can see that after the latest view (`"second_hand"`), we added a new `"dynData": { ... }` block that  will contains all the animations:
+Näet, että viimeisen näkymän (`"second_hand"`) jälkeen lisättiin uusi lohko `"dynData": { ... }`, jossa ovat kaikki animaatiot:
 
-The block defined within `"background"`view was named `"rotateSgv"`, it's the first block you will find into `"dynData"`!
+Näkymässä `"background"` määritetyn lohkon nimi oli `"rotateSgv"`. Se on ensimmäinen lohko, jonka löydät lohkosta `"dynData"`!
 
-This block is simple: you have a first key named `"valueKey":` that will be used to define which value should be used. in this case `"sgv"` is a "keyValue" that defines BG value (note that in most cases the keyValue has the same name that the view that shows this information).
+Tämä lohko on yksinkertainen: siinä on ensin avain `"valueKey":`, jolla määritetään, mitä arvoa käytetään. tässä tapauksessa `"sgv"` on ”keyValue”, joka tarkoittaa verensokeriarvoa (huomaa, että useimmiten keyValue-arvolla on sama nimi kuin näkymällä, joka näyttää tämän tiedon).
 
-Concerning BG value, default min data is set to 39mgdl and max  data is set to 400mgdl (see [DynData reference key values](#cwf-reference-dyndata-key-values) below all available keyValues and associated min/max data values).
+Verensokeriarvon oletusarvoinen min data on 39 mg/dL ja max data 400 mg/dL (katso alla [DynData-avainten arvot](#cwf-reference-dyndata-key-values), jossa ovat kaikki käytettävissä olevat keyValue-arvot ja niiden min/max data -arvot).
 
-Within `"rotateSgv"` block the two additional keys (`"minData":` and `"maxData":`) will be used to tune min and max data to 30 and 330. With these min and max values, we will be able to directly use data value (without any conversion) to rotate background in degrees. In this situation all BG values above 330mgdl will be limited to 330, upper limit of the image.
+Lohkossa `"rotateSgv"` kahdella lisäavaimella (`"minData":` ja `"maxData":`) asetetaan pienin ja suurin arvo: 30 ja 330. Näillä min- ja max-arvoilla voimme käyttää tiedon arvoa suoraan (ilman muunnosta) taustan kiertämiseen asteina. Tässä tilanteessa kaikki yli 330 mg/dL:n verensokeriarvot rajataan arvoon 330, joka on kuvan yläraja.
 
-#### Chart management
+#### Kuvaajan hallinta
 
-Default background of chart is transparent, so to hide BG scale included into background image, we will need to include a dedicated background image (this image will include the overall shadows of Steampunk watchface). The link to chartBackground.jpg file is done with `"background":` key
+Kuvaajan oletustausta on läpinäkyvä. Jotta taustakuvan verensokeriasteikko peittyy, kuvaajaan pitää lisätä oma taustakuva (tässä kuvassa ovat Steampunk-kellotaulun yleiset varjot). Linkki chartBackground.jpg-tiedostoon tehdään avaimella `"background":`
 
-Of course, the sizing and positioning of the view must be done to the pixel!
+Näkymän koko ja sijainti pitää tietenkin asettaa pikselin tarkkuudella!
 
 ```text
 "chart": {
@@ -482,15 +482,15 @@ Of course, the sizing and positioning of the view must be done to the pixel!
 ```
 (cwf-reference-avg-delta-management)=
 
-#### Avg delta management
+#### Keskimääräisen deltan hallinta
 
-To be able to manage dynamic range of avg delta, we will use the four freetext views. freetext1 will be used to manage the image scale, and freetext2 to freetext4 will be used to manage pointer rotation according to scale.
+Keskimääräisen deltan dynaamisen alueen hallintaan käytämme neljää freetext-näkymää. freetext1 hallitsee kuvan asteikkoa, ja freetext2–freetext4 hallitsevat osoittimen kiertoa asteikon mukaan.
 
 **freetext1**
 
-As explain before, freetext views are in front of chart and in front of background, that's why we included transparent area to see these images (right side and bottom side of the image)
+Kuten aiemmin kerrottiin, freetext-näkymät ovat kuvaajan ja taustan edessä. Siksi kuviin on tehty läpinäkyvä alue, jotta nämä kuvat näkyvät (kuvan oikea reuna ja alareuna)
 
-Note that the removed bottom part of these images has been used as background of chart to have a perfect integration.
+Huomaa, että näistä kuvista poistettua alaosaa on käytetty kuvaajan taustana, jotta kokonaisuus sopii täydellisesti yhteen.
 
 ```text
 "freetext1": {
@@ -503,7 +503,7 @@ Note that the removed bottom part of these images has been used as background of
     "dynData": "avgDeltaBackground"
 },
 ```
-For this view we include the link to another `"dynData"`block named `avgDeltaBackground`. This block will manage avgDelta scale according to avgDelta value.
+Tässä näkymässä lisätään linkki toiseen `"dynData"`-lohkoon, jonka nimi on `avgDeltaBackground`. Tämä lohko hallitsee avgDelta-asteikkoa avgDelta-arvon mukaan.
 
 ```text
 "avgDeltaBackground": {
@@ -521,24 +521,24 @@ For this view we include the link to another `"dynData"`block named `avgDeltaBac
     "image8": "steampunk_gauge_mgdl_20"
 },
 ```
-- `"valueKey":` will make the link with `"avg_delta"` value
-- min and max Data will also limit the range to the maximum value available within this watchface (from -20mgdl to 20mgdl). For mmol users, keep in mind that all internal values are always in mgdl within AAPS.
+- `"valueKey":` linkittää arvoon `"avg_delta"`
+- min- ja max-arvot rajaavat myös alueen suurimpaan arvoon, joka tässä kellotaulussa on käytettävissä (-20 mg/dL:stä 20 mg/dL:iin). mmol/L-yksiköiden käyttäjät: muista, että AAPS:ssä kaikki sisäiset arvot ovat aina mg/dL-yksiköissä.
 
-Then we will see here how to manage dynamic background image according to value.
+Seuraavaksi katsotaan, miten dynaamista taustakuvaa hallitaan arvon mukaan.
 
-`"invalidImage":` is the key to manage image to show when we have an invalid data (or missing data). Here we make the link to additional resource image including into zip file with 5 mgdl scale
+`"invalidImage":` on avain, jolla määritetään kuva, joka näytetään, kun tieto on virheellinen (tai puuttuu). Tässä linkitetään zip-tiedostoon sisältyvään lisäkuvaan, jossa on 5 mg/dL:n asteikko
 
-Then we will use a series of images, starting from `"image1":` to `"image8":`. The number of provided images will define the number of steps between `minData` and `maxData`.
+Sitten käytämme sarjaa kuvia alkaen kuvasta `"image1":` kuvaan `"image8":` asti. Annettujen kuvien määrä määrittää askelten määrän arvojen `minData` ja `maxData` välillä.
 
-- `image1` will define image to show when avg_delta is equal or close to `minData` and the image with the highest number (here `image8`) will be used to define the image that should be shown when avg_delta is equal or close to `maxData`
-- between -20mgdl and 20mgdl, the overall range is 40mgdl, divided by 8 (number of images provided), we will have 8 steps of 5mgdl
-- Now we can map background images according to avg_delta value, starting from the lowest values: between -20 and -15, and also between -15 and -10 we will use  `steampunk_gauge_mgdl_20` for the scale, then between -10 and -5 `steampunk_gauge_mgdl_10`, and so on until +15 and +20 where we will again use `steampunk_gauge_mgdl_20` background image
+- `image1` määrittää kuvan, joka näytetään, kun avg_delta on yhtä suuri tai lähellä arvoa `minData`, ja suurimmalla numerolla oleva kuva (tässä `image8`) määrittää kuvan, joka näytetään, kun avg_delta on yhtä suuri tai lähellä arvoa `maxData`
+- välillä -20 mg/dL ja 20 mg/dL koko alue on 40 mg/dL. Kun se jaetaan 8:lla (annettujen kuvien määrä), saadaan 8 askelta, kukin 5 mg/dL
+- Nyt voimme yhdistää taustakuvat avg_delta-arvoon alkaen pienimmistä arvoista: välillä -20 ja -15 sekä välillä -15 ja -10 käytämme asteikkona kuvaa  `steampunk_gauge_mgdl_20`, sitten välillä -10 ja -5 kuvaa `steampunk_gauge_mgdl_10` ja niin edelleen aina väliin +15 ja +20 asti, jossa käytämme taas taustakuvaa `steampunk_gauge_mgdl_20`
 
 (cwf-reference-dynamic-rotation-management)=
 
-**freetext2 to freetext4**
+**freetext2–freetext4**
 
-For these views we will combine dynamic images and rotation feature explained before:
+Näissä näkymissä yhdistämme dynaamiset kuvat ja aiemmin selitetyn kierto-ominaisuuden:
 
 ```text
 "freetext2": {
@@ -572,7 +572,7 @@ For these views we will combine dynamic images and rotation feature explained be
     "rotationOffset": true
 },
 ```
-Here each view is dedicated to a specific scale (so is linked to a dedicated dynData block), you can also notice that `"rotationOffset":` key is enabled for these 3 views.Now take a look on the first dynData block:
+Tässä jokainen näkymä on tarkoitettu tietylle asteikolle (eli se on linkitetty omaan dynData-lohkoonsa). Huomaat myös, että avain `"rotationOffset":` on käytössä näissä 3 näkymässä. Katsotaan nyt ensimmäistä dynData-lohkoa:
 
 ```text
 "avgDelta5": {
@@ -594,19 +594,19 @@ Here each view is dedicated to a specific scale (so is linked to a dedicated dyn
     "image8": "null"
 },
 ```
-Here, even if dynamic range will be used only between -5 and +5 avg_delta data, it's important to keep the overall range of -20, +20mgdl to ensure that the pointer will be synchronize with the background during scale switches. That's why we keep the same overall range than for `avgDeltaBackground`  and the same number of steps (8 images).
+Vaikka dynaamista aluetta käytetään tässä vain avg_delta-tiedon välillä -5 ja +5, on tärkeää pitää koko alue -20, +20 mg/dL, jotta osoitin pysyy tahdissa taustan kanssa, kun asteikko vaihtuu. Siksi pidämme saman koko alueen kuin lohkossa `avgDeltaBackground`  ja saman askelmäärän (8 kuvaa).
 
-You can note that either `"invalidImage"` or several `"imagexx"` are with `"null"` key value (it could be any string not existing as a filename within zip file). When a filename is not found, then view background image will be transparent. So the setting ensure that pointer will only be visible for step 4 and step 5 (avg delta between -5mgdl and +5 mgdl), and will not be visible outside this range.
+Huomaa, että sekä `"invalidImage"` että useat `"imagexx"`-avaimet saavat avaimen arvon `"null"` (se voi olla mikä tahansa merkkijono, jota ei ole tiedostonimenä zip-tiedostossa). Kun tiedostonimeä ei löydy, näkymän taustakuva on läpinäkyvä. Asetus varmistaa siis, että osoitin näkyy vain askelissa 4 ja 5 (keskimääräinen delta välillä -5 mg/dL ja +5 mg/dL) eikä näy tämän alueen ulkopuolella.
 
-Now we can see a new block `"rotationOffset":` that will have inside two keys `"minValue":` and `"maxValue":`. These values are used to make the conversion between internal data (in mgdl), and the angle rotation we want to have.
+Nyt näemme uuden lohkon `"rotationOffset":`, jonka sisällä on kaksi avainta `"minValue":` ja `"maxValue":`. Näillä arvoilla tehdään muunnos sisäisen tiedon (mg/dL) ja halutun kiertokulman välillä.
 
-- Steampunk watchface is designed to have maximum from -30 degrees to 30 degrees rotation for the pointer. So according to the scale (here from -5mgdl to 5mgdl), we will want to have 30 degrees for these values. Because `minData` and `maxData`are 4 times greater, then the corresponding minValues and maxValues are 4 * 30 degrees so -120 and +120 degrees. But for all rotation above or below +-30 degrees the pointer will be hidden (no image visible), and the pointer will only be visible for values between -5 and +5mgdl... So it's exactly what is expected here.
+- Steampunk-kellotaulu on suunniteltu niin, että osoittimen kierto on enintään -30 asteesta 30 asteeseen. Asteikon mukaan (tässä -5 mg/dL:stä 5 mg/dL:iin) haluamme siis näille arvoille 30 astetta. Koska `minData` ja `maxData` ovat 4 kertaa suurempia, vastaavat minValue- ja maxValue-arvot ovat 4 * 30 astetta eli -120 ja +120 astetta. Mutta kaikilla kierroilla, jotka ovat yli tai alle +-30 astetta, osoitin on piilossa (kuvaa ei näy), ja osoitin näkyy vain arvoilla -5 ja +5 mg/dL välillä... Juuri niin kuin tässä halutaan.
 
-The other dynData blocks are defined the same way to tune `"avgDelta10"`and `"avgDelta20"`
+Muut dynData-lohkot määritetään samalla tavalla arvoille `"avgDelta10"` ja `"avgDelta20"`
 
-#### loop view
+#### loop-näkymä
 
-in Steampunk watchface loop green and red arrows (for status) are disabled, this is also managed with a dedicated dynData block associated to loop view.
+Steampunk-kellotaulussa loopin vihreät ja punaiset nuolet (tilaa varten) ovat poissa käytöstä. Tätäkin hallitaan erillisellä dynData-lohkolla, joka liittyy loop-näkymään.
 
 ```text
     "loopArrows": {
@@ -615,15 +615,15 @@ in Steampunk watchface loop green and red arrows (for status) are disabled, this
         "image2": "redArrows"
     }
 ```
-Because this block is only called by loop View, and default data managed by this view is loop information, then `"valueKey":` key is optional.
+Koska tätä lohkoa kutsuu vain loop-näkymä ja tämän näkymän oletustieto on loopin tieto, avain `"valueKey":` on valinnainen.
 
-Default `minData` and `maxData` for loop are defined to 0min and 28min, so with two images, all data values below 14 min will be shown with background `image1` and all data values above 14 min will be shown with `image2`. 14 min is exactly the threshold to switch from green arrow to red arrow.
+Loopin oletusarvot `minData` ja `maxData` ovat 0 min ja 28 min. Kahdella kuvalla kaikki alle 14 min arvot näytetään taustalla `image1` ja kaikki yli 14 min arvot kuvalla `image2`. 14 min on juuri se raja, jossa vihreä nuoli vaihtuu punaiseksi.
 
-In this example, `greyArrows`, `greenArrows` and `redArrows` files are not included into zip file, so these arrows are just removed (invisible), but you can use this block "as is" if you want to tune status arrows with custom background images.
+Tässä esimerkissä tiedostoja `greyArrows`, `greenArrows` ja `redArrows` ei ole zip-tiedostossa, joten nämä nuolet yksinkertaisesti poistuvat (näkymättömät). Voit kuitenkin käyttää tätä lohkoa sellaisenaan, jos haluat muokata tilanuolia omilla taustakuvilla.
 
-#### rig_battery and uploader_battery views
+#### rig_battery- ja uploader_battery-näkymät
 
-To finish the overview of dynData feature, we will take a look on battery management. The idea here is to customize text color according to battery level (from 0 to 100%)
+dynData-ominaisuuden esittelyn lopuksi katsotaan akun varauksen hallintaa. Ajatuksena on muuttaa tekstin väriä akun varauksen mukaan (0–100 %)
 
 ```text
 "uploader_battery": {
@@ -659,11 +659,11 @@ To finish the overview of dynData feature, we will take a look on battery manage
     "topOffsetTwinHidden": 13
 },
 ```
-You can see here that these both views share the same `dynData` block named `batteryIcons`. It's possible because by default attached data is the one of the view (to without specifying a  `"valueKey":` key within  `batteryIcons` block, it will be applied with `uploader_battery` data or `rig_battery` data according to the view).
+Näet tässä, että molemmat näkymät käyttävät samaa `dynData`-lohkoa, jonka nimi on `batteryIcons`. Tämä on mahdollista, koska oletuksena liitetty tieto on näkymän oma tieto (kun lohkossa  `batteryIcons` ei määritetä avainta  `"valueKey":`, lohkoa käytetään näkymän mukaan joko `uploader_battery`-tietoon tai `rig_battery`-tietoon).
 
-Note these two views also use TwinView feature explain [here](#cwf-reference-twinview-feature).
+Huomaa, että nämä kaksi näkymää käyttävät myös TwinView-ominaisuutta, joka on selitetty [täällä](#cwf-reference-twinview-feature).
 
-Now lets take a look on dynData block:
+Katsotaan nyt dynData-lohkoa:
 
 ```text
 "batteryIcons": {
@@ -675,27 +675,27 @@ Now lets take a look on dynData block:
     "fontColor5": "#000000"        
 },
 ```
-Here we use exactly the same logic that for dynamic background image, but with dedicated keys (`"invalidFontColor"` and  `"fontColor1"` to `"fontColor5"` to specify 5 steps of 20% each one).
+Tässä käytetään täsmälleen samaa logiikkaa kuin dynaamisessa taustakuvassa, mutta omilla avaimilla (`"invalidFontColor"` ja  `"fontColor1"`–`"fontColor5"`, joilla määritetään 5 askelta, kukin 20 %).
 
-- `"fontColor1"` (dark red) will be used for all values below 20%, and white will be used for all values above this threshold.
-- If you want to lower the threshold to "below 10%", you just have to add 5 additional keys from `"fontColor6"` to `"fontColor10"` , but you can also adjust each color if you want progressive variation from green to yellow, orange and red...
+- `"fontColor1"` (tummanpunainen) käytetään kaikilla alle 20 %:n arvoilla, ja valkoista käytetään kaikilla tätä rajaa suuremmilla arvoilla.
+- Jos haluat laskea rajan arvoon ”alle 10 %”, lisää vain 5 avainta lisää: `"fontColor6"`–`"fontColor10"` , mutta voit myös säätää jokaista väriä, jos haluat liukuvan muutoksen vihreästä keltaiseen, oranssiin ja punaiseen...
 
 (cwf-reference-dynpref-feature)=
 
-### DynPref Feature
+### DynPref-ominaisuus
 
-Before reading this chapter, you have to understand how [dynData](#cwf-reference-dyndata-feature) works, because DynPref is an advanced usage of DynData: You will now be able to adjust each DynData block according to preferences set by the user:
+Ennen kuin luet tämän luvun, sinun pitää ymmärtää, miten [dynData](#cwf-reference-dyndata-feature) toimii, koska DynPref on DynDatan edistynyt käyttötapa: voit nyt säätää jokaista DynData-lohkoa käyttäjän asettamien asetusten mukaan:
 
-To illustrate DynPref feature, we will use two example:
+Käytämme DynPref-ominaisuuden esittelyyn kahta esimerkkiä:
 
-- Steampunk watchface (simple use to include into the same watchface mgdl and mmol version, watchface will automatically switch according to unit selected into aaps).
-- AAPS V2 watchface will combine different preferences to be able to manage text color and background according to dark and match divider preferences.
+- Steampunk-kellotaulu (yksinkertainen käyttö: samaan kellotauluun sisältyvät mg/dL- ja mmol/L-versiot, ja kellotaulu vaihtuu automaattisesti AAPS:ssä valitun yksikön mukaan).
+- AAPS V2 -kellotaulu yhdistää eri asetuksia, jotta tekstin väriä ja taustaa voidaan hallita asetusten Tumma ja Taustan värinen erotin mukaan.
 
-#### Simple usage of dynPref within Steampunk watchface
+#### dynPrefin yksinkertainen käyttö Steampunk-kellotaulussa
 
-Within Steampunk, we have two sets of images according to units: `background` image that will have BG scale and will turn according to BG value. and `freeText1` that contains dynamic scale according to avgDelta value.To be able to have one watchface that will automatically show correct units, we should select image according to unit selected.
+Steampunkissa on kaksi kuvasarjaa yksikön mukaan: `background`-kuva, jossa on verensokeriasteikko ja joka kiertyy verensokeriarvon mukaan. ja `freeText1`, jossa on dynaaminen asteikko avgDelta-arvon mukaan. Jotta yksi kellotaulu näyttää automaattisesti oikeat yksiköt, kuva pitää valita valitun yksikön mukaan.
 
-To do that we will replace `dynData` key by a `dynPref`key within view block:
+Tätä varten korvaamme näkymälohkossa avaimen `dynData` avaimella `dynPref`:
 
 ```text
  "background": {
@@ -708,9 +708,9 @@ To do that we will replace `dynData` key by a `dynPref`key within view block:
     "visibility": "visible"
 },
 ```
-Usage of `dynPref`keys will be very close to `dynData`keys explained in previous chapter
+`dynPref`-avaimia käytetään hyvin samalla tavalla kuin edellisessä luvussa selitettyjä `dynData`-avaimia
 
-Now we will take a look at the end of the json file, after `dynData` block:
+Katsotaan nyt json-tiedoston loppua lohkon `dynData` jälkeen:
 
 ```text
 "dynData": {
@@ -737,22 +737,22 @@ Now we will take a look at the end of the json file, after `dynData` block:
     ...
 }
 ```
-You can see that the dynpref key defined within `background` view block (`"dynPref": "rotateSgv"`) exists into the `dynPref` json block included at the end of json file:
+Näet, että näkymälohkossa `background` määritetty dynPref-avain (`"dynPref": "rotateSgv"`) on json-tiedoston lopussa olevassa json-lohkossa `dynPref`:
 
-This block should contains a `"prefKey"`key that will define which preference should be used. In this example the key `"key_units"` is linked to units selected within AAPS on phone, and value is `"true"`if selected unit is mgdl, `"false"`if selected unit is mmol.
+Tässä lohkossa pitää olla avain `"prefKey"`, joka määrittää, mitä asetusta käytetään. Tässä esimerkissä avain `"key_units"` on linkitetty puhelimen AAPS:ssä valittuihin yksiköihin. Arvo on `"true"`, jos valittu yksikkö on mg/dL, ja `"false"`, jos valittu yksikkö on mmol/L.
 
-Then you will find two json blocks that will use "dynData" format, and that will be used according to selected preference
+Sitten löydät kaksi json-lohkoa, jotka käyttävät ”dynData”-muotoa ja joita käytetään valitun asetuksen mukaan
 
-Note that the "HardCoded" file name for Background image is now replaced by a dynamic image that will be the same whatever the BG value (`Background_mgdl.png`file if key_units is "true", `Background_mmol.png` if key_units is false), and we also include an `"invalidImage"` key to always have a background image even if no data has been received from the phone.
+Huomaa, että taustakuvan ”kiinteä” tiedostonimi korvataan nyt dynaamisella kuvalla, joka on sama verensokeriarvosta riippumatta (tiedosto `Background_mgdl.png`, jos key_units on ”true”, ja `Background_mmol.png`, jos key_units on false). Lisäksi lisäämme avaimen `"invalidImage"`, jotta taustakuva näkyy aina, vaikka puhelimesta ei olisi saatu tietoja.
 
-#### Combine different preferences within dynPref with AAPS V2
+#### Eri asetusten yhdistäminen dynPrefissä: AAPS V2
 
-Most of the time, when you set a preference, it's not to get "dynamic behavior", but only the results according to what you select, but within dynPref, it's considered as a dynamic feature...
+Useimmiten asetusta ei aseteta ”dynaamisen toiminnan” vuoksi vaan vain valinnan mukaisen tuloksen vuoksi. dynPrefissä sitä pidetään kuitenkin dynaamisena ominaisuutena...
 
-- when in `dynData`you specify one full block of parameters (with images, fontColor, Color, ...), with `dynPref`, you will be able to combine each parameter according to one specific preference.
-- Here we will see how match divider preference will be associated to dark preference to show when it's enabled (true) white text on black background on dark watchface (dark parameter true) or black text on white background on light watchface (dark false)...
+- kun `dynData`-lohkossa määrität yhden kokonaisen parametrilohkon (kuvat, fontColor, Color, ...), `dynPref`-lohkolla voit yhdistellä kutakin parametria jonkin tietyn asetuksen mukaan.
+- Tässä katsotaan, miten asetus Taustan värinen erotin yhdistetään Tumma-asetukseen, jotta kun se on käytössä (true), näytetään valkoinen teksti mustalla taustalla tummassa kellotaulussa (Tumma-parametri true) tai musta teksti valkoisella taustalla vaaleassa kellotaulussa (Tumma false)...
 
-First lets see the beginning of json file:
+Katsotaan ensin json-tiedoston alkua:
 
 ```text
 "dynPrefColor": "prefColorDark",
@@ -767,9 +767,9 @@ First lets see the beginning of json file:
     "dynPref": "dark"
 },
 ```
-`"dynPrefColor": "prefColorDark"` will specify the dynPref block of all default colors outside views. These colors will be tuned according to dark parameter within `"prefColorDark"`:
+`"dynPrefColor": "prefColorDark"` määrittää dynPref-lohkon kaikille näkymien ulkopuolisille oletusväreille. Näitä värejä muokataan Tumma-parametrin mukaan lohkossa `"prefColorDark"`:
 
-And at the end, within the `dynPref` block, you will have a specific dynPref block for default colors:
+Lopussa lohkon `dynPref` sisällä on oletusvärejä varten erityinen dynPref-lohko:
 
 ```text
 "prefColorDark": {
@@ -796,9 +796,9 @@ And at the end, within the `dynPref` block, you will have a specific dynPref blo
     }
 }
 ```
-The difference between this dynPref block and the other standard dynPref blocks used for views is that here you don't have a dynData block for each value of `"key_dark"` parameter, but only the list of main colors (`highColor`, `midColor` , ...)
+Ero tämän dynPref-lohkon ja näkymissä käytettyjen tavallisten dynPref-lohkojen välillä on se, että tässä ei ole dynData-lohkoa parametrin `"key_dark"` jokaiselle arvolle, vaan vain päävärien luettelo (`highColor`, `midColor` , ...)
 
-Lets now take a look on items included into the "divider banner" (in example below `"basalRate"` view linked to `"matchDivider"` dynPref view):
+Katsotaan nyt ”erotinpalkin” kohteita (alla olevassa esimerkissä näkymä `"basalRate"`, joka on linkitetty dynPref-näkymään `"matchDivider"`):
 
 ```text
 "basalRate": {
@@ -812,7 +812,7 @@ Lets now take a look on items included into the "divider banner" (in example bel
     "dynPref": "matchDivider"
 },
 ```
-Then within dynPref block, you can see that Match divider parameter (`key_match_divider` key), include the 2 blocks "true" and "false", but these two blocks are only used to define that view will use either "dark" dynBlock (so exactly the same background and text color than the otherviews outside the banner), or "white" dynBLock that will set opposite colors for background and text...
+Sitten dynPref-lohkossa näet, että Taustan värinen erotin -parametrissa (avain `key_match_divider`) on 2 lohkoa ”true” ja ”false”. Näillä kahdella lohkolla määritetään vain, käyttääkö näkymä ”dark”-dynBlockia (eli täsmälleen samaa taustan ja tekstin väriä kuin muut näkymät palkin ulkopuolella) vai ”white”-dynBLockia, joka asettaa taustalle ja tekstille vastakkaiset värit...
 
 ```text
 "matchDivider": {
@@ -836,13 +836,13 @@ Then within dynPref block, you can see that Match divider parameter (`key_match_
     }
 },
 ```
-Note that here you are within a "dynData" block, then to define a color or a fontColor, you will use a dynData (not specified here), and a single step (`"color1"` and `'fontColor1'` are used)
+Huomaa, että olet nyt ”dynData”-lohkon sisällä. Värin tai fontColorin määrittämiseen käytetään siis dynDataa (ei määritetty tässä) ja yhtä askelta (käytetään `"color1"` ja `'fontColor1'`)
 
-- for all parameter other than `image` default "invalid value (if not set specifically by `"invalidColor"` key or `"invalidFontColor"` keys) will be `"color1"` and `"fontColor1"`.
+- kaikilla muilla parametreilla kuin `image` oletusarvoinen ”virheellinen arvo” (jos sitä ei ole erikseen asetettu avaimella `"invalidColor"` tai avaimilla `"invalidFontColor"`) on `"color1"` ja `"fontColor1"`.
 
 
 
-Then we will see a third example with iob views (`iob1` and `iob2`), where we will use smaller text for detailed iob and bigger text for total iob:
+Sitten katsotaan kolmatta esimerkkiä IOB-näkymillä (`iob1` ja `iob2`), joissa käytämme pienempää tekstiä yksityiskohtaiselle IOB:lle ja suurempaa tekstiä IOB:lle yhteensä:
 
 ```text
 "iob1": {
@@ -869,7 +869,7 @@ Then we will see a third example with iob views (`iob1` and `iob2`), where we wi
     "dynPref": "prefIob2"
 },
 ```
-You will see within default view settings the text size (19 on `iob1` and 24 on `iob2`) and the two different `dynPref` block that should tune textsize (according to detailed iob parameter), and colors (according to dark parameter)
+Näet näkymän oletusasetuksissa tekstin koon (19 näkymässä `iob1` ja 24 näkymässä `iob2`) sekä kaksi eri `dynPref`-lohkoa, joiden pitää muokata tekstin kokoa (yksityiskohtaisen IOB:n parametrin mukaan) ja värejä (Tumma-parametrin mukaan)
 
 ```text
 "prefIob1": {
@@ -893,11 +893,11 @@ You will see within default view settings the text size (19 on `iob1` and 24 on 
     }
 },
 ```
-You can see here that according to detailed iob parameter (`"key_show_detailed_iob"` key), when it's "true" then textsize is defined to a fix value bigger than default (24 instead of 19): this is done using textsize "step" feature, within only one value so one step... (note that for all parameter others than images,if invalidTextSize is not set, then textsize1 will be used for invalid data)
+Näet tässä, että yksityiskohtaisen IOB:n parametrin (avain `"key_show_detailed_iob"`) mukaan, kun se on ”true”, tekstin koko asetetaan kiinteään arvoon, joka on oletusta suurempi (24 eikä 19). Tämä tehdään textsize-ominaisuuden ”askeleilla”, mutta vain yhdellä arvolla eli yhdellä askeleella... (huomaa, että kaikilla muilla parametreilla kuin kuvilla, jos invalidTextSize-arvoa ei ole asetettu, virheelliselle tiedolle käytetään arvoa textsize1)
 
-Then "dark" dynPref block will be used to set color and fontColor
+Sitten ”dark”-dynPref-lohkolla asetetaan color ja fontColor
 
-In this example the dynData block that will be used for iob1 view will be if detailed IOB is enabled and dark enabled:
+Tässä esimerkissä iob1-näkymälle käytetään tätä dynData-lohkoa, jos yksityiskohtainen IOB on käytössä ja Tumma on käytössä:
 
 ```text
 {
@@ -907,9 +907,9 @@ In this example the dynData block that will be used for iob1 view will be if det
 },
 ```
 
-So the text will be in white on black background and the size 24 will replace default size of 19 set into the view
+Teksti on siis valkoista mustalla taustalla, ja koko 24 korvaa näkymässä asetetun oletuskoon 19
 
-The dynData block that will be used for the same view iob1 if detailed IOB is disabled and dark disabled will be:
+Saman iob1-näkymän dynData-lohko, kun yksityiskohtainen IOB ei ole käytössä ja Tumma ei ole käytössä, on:
 
 ```text
 {
@@ -918,118 +918,118 @@ The dynData block that will be used for the same view iob1 if detailed IOB is di
 },
 ```
 
-Now the text will be in black on white background with a size of 19
+Nyt teksti on mustaa valkoisella taustalla, ja sen koko on 19
 
-#### Tips and tricks for dynPref
+#### Vinkkejä dynPrefin käyttöön
 
-- You can combine as many pref than you want, but be careful, the number of blocks to describe can increase very fast (it's exponential): if you chain 3 parameters and you want to define all situations, you will have 8 blocks to describe, if each parameter has only 2 values...
-- Be careful to not build "infinite loop" (for example if dynpref1 block should be completed by dynpref2 block that should be completed by dynpref1 block...). In this case the dynpref blocks will be considered as invalid...
-- Do not forget to include the numeric index after the key (when you use for example `"textsize"`key within a view, you will have to use `"textsize1"`within the dynPref  value block, because it's a "dynData" format, so linked to value with a single step in this case)
-- Only one key `"valueKey"` should be set for one view, so if the final `dynData` block is built from several `dynPref`blocks, do not include several `"valueKey"`  (and associated `"minData"`, `"maxData"`, ...)
+- Voit yhdistää niin monta asetusta kuin haluat, mutta ole varovainen: kuvattavien lohkojen määrä voi kasvaa hyvin nopeasti (eksponentiaalisesti). Jos ketjutat 3 parametria ja haluat määrittää kaikki tilanteet, sinun pitää kuvata 8 lohkoa, vaikka jokaisella parametrilla on vain 2 arvoa...
+- Varo tekemästä ”ikuista silmukkaa” (esimerkiksi jos dynpref1-lohko täydennetään dynpref2-lohkolla, joka täydennetään dynpref1-lohkolla...). Tässä tapauksessa dynPref-lohkoja pidetään virheellisinä...
+- Älä unohda lisätä numeroindeksiä avaimen perään (kun käytät näkymässä esimerkiksi avainta `"textsize"`, dynPref-arvolohkossa pitää käyttää avainta `"textsize1"`, koska se on ”dynData”-muodossa eli linkitetty arvoon, tässä tapauksessa yhdellä askeleella)
+- Yhdelle näkymälle pitää asettaa vain yksi avain `"valueKey"`. Jos lopullinen `dynData`-lohko rakennetaan useista `dynPref`-lohkoista, älä lisää useita `"valueKey"`-avaimia  (ja niihin liittyviä avaimia `"minData"`, `"maxData"`, ...)
 
 (cwf-reference-new-v2-features)=
 
-### New Features in CustomWatchface V2 (AAPS V3.3.0 or above)
+### CustomWatchface V2:n uudet ominaisuudet (AAPS V3.3.0 tai uudempi)
 
-Note that the watchfaces using these new features or views will require the latest wear apk built from 3.3.0 version of AAPS.
+Huomaa, että näitä uusia ominaisuuksia tai näkymiä käyttävät kellotaulut tarvitsevat uusimman wear apk:n, joka on rakennettu AAPS:n versiosta 3.3.0.
 
-If you use a zip "v2" with a watch that includes CustomWatchface V1, you will have missing information or wrong content into the watchface.
+Jos käytät ”v2”-zipiä kellossa, jossa on CustomWatchface V1, kellotaulusta puuttuu tietoja tai sisältö on väärä.
 
-CustomWatchface V2 includes these new features:
+CustomWatchface V2 sisältää nämä uudet ominaisuudet:
 
-- [New Status view](#cwf-reference-new-status-feature)
-- [New TempTarget view](#cwf-reference-new-temp-target-feature)
-- [New Reservoir Level view](#cwf-reference-new-reservoir-level-feature)
-- [New Formatting Feature](#cwf-reference-new-formating-feature)
-- [Show External data for Follower](#cwf-reference-show-external-datas) (up to 3 set of data within one single Watchface, for AAPS, AAPSCLIENT and AAPSCLIENT2)
+- [Uusi status-näkymä](#cwf-reference-new-status-feature)
+- [Uusi tilapäisen tavoitteen näkymä (TempTarget)](#cwf-reference-new-temp-target-feature)
+- [Uusi säiliön tason näkymä (Reservoir Level)](#cwf-reference-new-reservoir-level-feature)
+- [Uusi muotoiluominaisuus](#cwf-reference-new-formating-feature)
+- [Ulkoisten tietojen näyttäminen seuraajalle](#cwf-reference-show-external-datas) (enintään 3 tietojoukkoa yhdessä kellotaulussa: AAPS, AAPSCLIENT ja AAPSCLIENT2)
 
 (cwf-reference-new-status-feature)=
 
-#### New Status view
+#### Uusi status-näkymä
 
-The key of this view is `"status"` and associated block is automatically included into the template exported from wear apk "Custom Watchface V2" (built from AAPS 3.3.0 version or above)
+Tämän näkymän avain on `"status"`, ja siihen liittyvä lohko sisältyy automaattisesti pohjaan, joka viedään wear apk:sta ”Custom Watchface V2” (rakennettu AAPS:n versiosta 3.3.0 tai uudemmasta)
 
-This view was included into previous AAPS (NoChart), AAPS (BigChart) and AAPS (Large) previous existing watchfaces available and include a string value (built within wear apk).
+Tämä näkymä oli mukana aiemmissa kellotauluissa AAPS (NoChart), AAPS (BigChart) ja AAPS (Large), ja se sisältää merkkijonoarvon (joka rakennetaan wear apk:ssa).
 
-These previous watchfaces have been removed and replaced by 3 new custom watchfaces in AAPS 3.3.0.
+Nämä aiemmat kellotaulut on poistettu ja korvattu 3 uudella mukautetulla kellotaululla AAPS 3.3.0:ssa.
 
-- the minimum information is IOB value (always visible whatever IOB parameter into watch)
-- then you have detailed IOB values (BolusIOB|BasalIOB) if enabled within preferences
-- and BGI value (again if enabled within preferences)
+- vähimmäistieto on IOB-arvo (näkyy aina kellon IOB-parametrista riippumatta)
+- sitten yksityiskohtaiset IOB-arvot (BolusIOB|BasalIOB), jos ne ovat käytössä asetuksissa
+- ja BGI-arvo (myös jos se on käytössä asetuksissa)
 
-This `"status"` view is associated with `"key_show_loop_status"` key (within dynPref) to manage visibility.
+Tämä `"status"`-näkymä liittyy avaimeen `"key_show_loop_status"` (dynPrefissä), jolla hallitaan näkyvyyttä.
 
-This view could be managed in V1 using `"iob1"`, `"iob2"` and `"bgi"`  existing views, but with the need of complex dynPref settings to manage spacing within each information according to different settings selected within Watch.
+V1:ssä tätä näkymää voitiin hallita olemassa olevilla näkymillä `"iob1"`, `"iob2"` ja `"bgi"`  mutta silloin tarvittiin monimutkaisia dynPref-asetuksia, jotta tietojen väliset välit sopivat kellossa valittuihin eri asetuksiin.
 
 (cwf-reference-new-temp-target-feature)=
 
-#### New TempTarget view
+#### Uusi tilapäisen tavoitteen näkymä (TempTarget)
 
-The key of this view is `"tempTarget"` and associated block is automatically included into the template exported from wear apk "Custom Watchface V2" (built from AAPS 3.3.0 version or above).
+Tämän näkymän avain on `"tempTarget"`, ja siihen liittyvä lohko sisältyy automaattisesti pohjaan, joka viedään wear apk:sta ”Custom Watchface V2” (rakennettu AAPS:n versiosta 3.3.0 tai uudemmasta).
 
-It shows within watchface:
+Se näyttää kellotaulussa:
 
-- Profile target (single value or min-max target values) (default color in white)
-- Loop adjusted target (default color in Green)
-- Temp Target defined by user (default color in Yellow)
+- Profiilin tavoitteen (yksi arvo tai min–max-tavoitearvot) (oletusväri valkoinen)
+- Loopin säätämän tavoitteen (oletusväri vihreä)
+- Käyttäjän asettaman tilapäisen tavoitteen (oletusväri keltainen)
 
-This `"tempTarget"` view is associated with `"key_show_temp_target"` key (within dynPref) to manage visibility.
+Tämä `"tempTarget"`-näkymä liittyy avaimeen `"key_show_temp_target"` (dynPrefissä), jolla hallitaan näkyvyyttä.
 
-The DynData Key (associated with color information) is `"tempTarget"` (default DynData key associated with TempTarget View)
+DynData-avain (joka liittyy väritietoon) on `"tempTarget"` (TempTarget-näkymän oletusarvoinen DynData-avain)
 
-DynData value equals:
+DynData-arvo on:
 
-- 0 (Profile Target),
-- 1 (Loop Target) or
-- 2 (User Temp Target)
+- 0 (profiilin tavoite),
+- 1 (loopin tavoite) tai
+- 2 (käyttäjän tilapäinen tavoite)
 
-Note that this view is also available for external data (see [below](#cwf-reference-show-external-datas)) with `"tempTarget_Ext1"` and  `"tempTarget_Ext2"` keys (View and DynData)
+Huomaa, että tämä näkymä on käytettävissä myös ulkoisille tiedoille (katso [alla](#cwf-reference-show-external-datas)) avaimilla `"tempTarget_Ext1"` ja  `"tempTarget_Ext2"` (näkymä ja DynData)
 
 (cwf-reference-new-reservoir-level-feature)=
 
-#### New Reservoir Level view
+#### Uusi säiliön tason näkymä (Reservoir Level)
 
-The key of this view is `"reservoir"` and associated block is automatically included into the template exported from wear apk "Custom Watchface V2" (built from AAPS 3.3.0 version or above).
+Tämän näkymän avain on `"reservoir"`, ja siihen liittyvä lohko sisältyy automaattisesti pohjaan, joka viedään wear apk:sta ”Custom Watchface V2” (rakennettu AAPS:n versiosta 3.3.0 tai uudemmasta).
 
-This view show Reservoir level (in `U`) with a White default color, Yellow if Warning Level, Red if Urgent Level
+Tämä näkymä näyttää säiliön tason (yksikkönä `U`). Oletusväri on valkoinen, keltainen varoitustasolla ja punainen kiireellisellä tasolla
 
-This `"reservoir"` view is associated with `"key_show_reservoir_level"` key (within dynPref) to manage visibility.
+Tämä `"reservoir"`-näkymä liittyy avaimeen `"key_show_reservoir_level"` (dynPrefissä), jolla hallitaan näkyvyyttä.
 
-The DynData Keys associated with Reservoir Level are:
+Säiliön tasoon liittyvät DynData-avaimet ovat:
 
--  `"reservoir"`  (Default DynData Key associated with Reservoir Level view) associated with level in insulin `U`
-  - Min Value is 0.0 U
-  - Max Value is 500.0 U
+-  `"reservoir"`  (Reservoir Level -näkymän oletusarvoinen DynData-avain), joka liittyy insuliinin määrään yksikkönä `U`
+  - Pienin arvo on 0,0 U
+  - Suurin arvo on 500,0 U
 -  `"reservoirLevel"`
-  - 0 (Standard Level, White Color by default)
-  - 1 (Warning Level, Yellow color by default)
-  - 2 (Urgent Level, Red color by default)
+  - 0 (normaali taso, oletuksena valkoinen väri)
+  - 1 (varoitustaso, oletuksena keltainen väri)
+  - 2 (kiireellinen taso, oletuksena punainen väri)
 
-Note that this view is also available for external data (see [below](#cwf-reference-show-external-datas)) with `"reservoir_Ext1"`, `"reservoir_Ext2"`, `"reservoirLevel_Ext1"` and  `"reservoirLevel_Ext2"` keys (View and DynData).
+Huomaa, että tämä näkymä on käytettävissä myös ulkoisille tiedoille (katso [alla](#cwf-reference-show-external-datas)) avaimilla `"reservoir_Ext1"`, `"reservoir_Ext2"`, `"reservoirLevel_Ext1"` ja  `"reservoirLevel_Ext2"` (näkymä ja DynData).
 
 (cwf-reference-new-formating-feature)=
 
-#### New Formatting feature for DynData or DynPref
+#### Uusi muotoiluominaisuus DynDatalle tai DynPrefille
 
-You can now manage a custom formatting of raw values received by the watch and included in [dyndata key value table](#cwf-reference-dyndata-key-values) below.
+Voit nyt muotoilla itse raaka-arvoja, jotka kello vastaanottaa ja jotka ovat alla olevassa [dynData-avainten arvojen taulukossa](#cwf-reference-dyndata-key-values).
 
-To illustrate how this feature works, lets take as an example AAPS (Large) watchface and look at the results according to "time ago value" and the new "status" view visible or not:
+Tämän ominaisuuden toiminnan havainnollistamiseksi otetaan esimerkiksi AAPS (Large) -kellotaulu ja katsotaan tuloksia ”aika sitten -arvon” mukaan ja sen mukaan, onko uusi ”status”-näkymä näkyvissä vai ei:
 
 ![AAPS (Large)](../images/CustomWatchface_6.jpg)
 
-- In first screenshot in the left, status view is visible (with IOB, detailed IOB and BGI), so only 1/3 of the line is available to show timestamp (very compact information with `1'`, and for uploader battery information `U: 55%`)
-- In second screenshot, now `status`view has been hidden in watch parameter, so you have a lot of place available to show full label for timestamp information and uploader battery (`1 minute ago` and `Uploader : 55%`)
-- In the third screenshot in the right, you have exactly the same setting within watch, but now timestamp has changed and is above "1". now the custom watchface is able to show the label updated with plural management (`2 minutes ago`)
+- Ensimmäisessä kuvakaappauksessa vasemmalla status-näkymä on näkyvissä (IOB, yksityiskohtainen IOB ja BGI), joten aikaleiman näyttämiseen on käytettävissä vain 1/3 rivistä (hyvin tiivis tieto `1'`, ja lähettävän laitteen akun tieto `U: 55%`)
+- Toisessa kuvakaappauksessa `status`-näkymä on nyt piilotettu kellon parametreissa, joten tilaa on paljon aikaleiman ja lähettävän laitteen akun koko otsikon näyttämiseen (`1 minute ago` ja `Uploader : 55%`)
+- Kolmannessa kuvakaappauksessa oikealla kellossa on täsmälleen sama asetus, mutta nyt aikaleima on muuttunut ja on yli ”1”. nyt mukautettu kellotaulu voi näyttää päivitetyn otsikon niin, että monikko on oikein (`2 minutes ago`)
 
-I will not explain below how the whole views are managed within zip file (positioning of each view according to different settings), but I will only focus on the way we manage formatting feature and associated dynamic value within AAPS (Large) watchface.
+En selitä alla, miten kaikkia näkymiä hallitaan zip-tiedostossa (kunkin näkymän sijainti eri asetusten mukaan), vaan keskityn vain siihen, miten muotoiluominaisuutta ja siihen liittyvää dynaamista arvoa hallitaan AAPS (Large) -kellotaulussa.
 
 
 
-**This feature requires "dynamic block"** (it can be either a `dynData` block or a `dynPref` block)
+**Tämä ominaisuus vaatii ”dynaamisen lohkon”** (se voi olla joko `dynData`-lohko tai `dynPref`-lohko)
 
-- For AAPS (Large) Watchface, we wanted to have the format tuned according to parameters (short or long format according to `status` view visibility) so we used a `dynPref` block for that.
+- AAPS (Large) -kellotaulussa halusimme muodon, joka muuttuu parametrien mukaan (lyhyt tai pitkä muoto `status`-näkymän näkyvyyden mukaan), joten käytimme siihen `dynPref`-lohkoa.
 
-First lets start by the views:
+Aloitetaan näkymistä:
 
 ```text
 "uploader_battery": {
@@ -1064,16 +1064,16 @@ First lets start by the views:
     "fontColor": "#FFFFFF"
 },
 ```
-here the most important key is `"dynValue"`: Having this key information will enable dynamic management of raw value. the boolean behind (true or false) will define if value should be "converted or not"
+tässä tärkein avain on `"dynValue"`: tämä avain ottaa käyttöön raaka-arvon dynaamisen hallinnan. sen perässä oleva totuusarvo (true tai false) määrittää, ”muunnetaanko” arvo vai ei
 
-- `false`: raw value will be use as it is without any limitation or conversion
-- `true`: raw value will be converted (using `minData` and `maxData` keys in dynData block and using `minValue` and `maxValue` defined in dynData)
+- `false`: raaka-arvoa käytetään sellaisenaan ilman rajausta tai muunnosta
+- `true`: raaka-arvo muunnetaan (käyttäen dynData-lohkon avaimia `minData` ja `maxData` sekä dynDatassa määritettyjä arvoja `minValue` ja `maxValue`)
 
-For this watchface, raw values are used without any conversion, so for both views, `"dynValue"` key as been set to `false`.
+Tässä kellotaulussa raaka-arvoja käytetään ilman muunnosta, joten molemmissa näkymissä avain `"dynValue"` on asetettu arvoon `false`.
 
 
 
-Now we will take a look on `"uploader"` block defined within `"dynPref"`:
+Katsotaan nyt lohkoa `"uploader"`, joka on määritetty lohkossa `"dynPref"`:
 
 ```text
 "uploader": {
@@ -1090,30 +1090,30 @@ Now we will take a look on `"uploader"` block defined within `"dynPref"`:
     }
 },
 ```
-By default  `"uploader_battery"` view is linked to `"uploader_battery"` , so no need to add an explicit line with
+Oletuksena  näkymä `"uploader_battery"` on linkitetty tietoon `"uploader_battery"` , joten erillistä riviä ei tarvitse lisätä:
 
-`"valueKey": "uploader_battery"` (min value 0, max value 100, and raw value is percentage of phone battery)
+`"valueKey": "uploader_battery"` (pienin arvo 0, suurin arvo 100, ja raaka-arvo on puhelimen akun varaus prosentteina)
 
-The formatting string is included into `"textvalue1"` key (`"textvalue1"`, `"textvalue2"`, etc keys are linked to `"textvalue"` key that could be included into `view` block)
+Muotoilumerkkijono on avaimessa `"textvalue1"` (avaimet `"textvalue1"`, `"textvalue2"` jne. on linkitetty avaimeen `"textvalue"`, joka voi olla lohkossa `view`)
 
-- `"textvalue"`  key can be used with formatting information within the view block (in this situation format will be static, whatever the value or the settings)
-- If you want to modify formatting information according to settings or values, then all dynData feature can be applied, and the dedicated keys are `"invalidTextValue"` key (without "formatting information" because value is not valid) and `"textvalue1"`, `"textvalue2"`... (and as many values that you want to manage steps between minData and maxData)
-- the additional `"dynPref"` keys are used to define other blocks for positioning variation and color variation depending on visible views, dark and matchDivider settings
+- Avainta `"textvalue"`  voi käyttää muotoilutiedon kanssa näkymälohkossa (silloin muoto on kiinteä arvosta tai asetuksista riippumatta)
+- Jos haluat muuttaa muotoilutietoja asetusten tai arvojen mukaan, kaikkia dynData-ominaisuuksia voi käyttää. Omat avaimet ovat `"invalidTextValue"` (ilman ”muotoilutietoa”, koska arvo ei ole kelvollinen) ja `"textvalue1"`, `"textvalue2"`... (ja niin monta arvoa kuin haluat käyttää askeliin minDatan ja maxDatan välillä)
+- muilla `"dynPref"`-avaimilla määritetään muut lohkot sijainnin ja värin vaihtelulle näkyvien näkymien sekä asetusten Tumma ja Taustan värinen erotin mukaan
 
-Concerning now the formatting string, syntax is the following: `%[flags][width][.precision]f`
+Muotoilumerkkijonon syntaksi on seuraava: `%[flags][width][.precision]f`
 
-- `%` is the beginning of a formatting, `f` is the end and should be used for Double value conversion.
-  - Note that if you want to use `%` character within your string, you will have to use `%%` to specify that it's not a formatting string but percentage character.
-- `[flag]` is optional, mainly can be `+` if you always want a sign before the number, or `(` if you want negative values in parentheses
-- `[width]`  is optional, define the minimum number of characters to be written to the output
-- `[.precision]` used to define number of digits after radix point.
-  - Note that values are Double so it's wise to always set a precision (to avoid a lot of characters after radix point due to kotlin precision)
+- `%` aloittaa muotoilun, ja `f` on sen loppu. Sitä käytetään Double-arvon muuntamiseen.
+  - Huomaa, että jos haluat käyttää merkkijonossasi merkkiä `%`, sinun pitää kirjoittaa `%%`. Näin merkitään, että kyse ei ole muotoilumerkkijonosta vaan prosenttimerkistä.
+- `[flag]` on valinnainen. Se voi olla lähinnä `+`, jos haluat aina etumerkin luvun eteen, tai `(`, jos haluat negatiiviset arvot sulkeisiin
+- `[width]`  on valinnainen. Se määrittää tulostettavien merkkien vähimmäismäärän
+- `[.precision]` määrittää desimaalipilkun jälkeisten numeroiden määrän.
+  - Huomaa, että arvot ovat Double-tyyppisiä, joten tarkkuus kannattaa aina asettaa (jotta desimaalipilkun jälkeen ei tule paljon merkkejä Kotlinin tarkkuuden vuoksi)
 
-So in the above example `%.0f` will show Double value as an integer
+Yllä olevassa esimerkissä `%.0f` näyttää siis Double-arvon kokonaislukuna
 
 
 
-Let's now take a look on timestamp dynPref block to manage plural:
+Katsotaan nyt timestamp-näkymän dynPref-lohkoa, jolla hallitaan monikkoa:
 
 ```text
 "timestamp": {
@@ -1133,365 +1133,365 @@ Let's now take a look on timestamp dynPref block to manage plural:
     }
 },
 ```
-- here if `status` view is visible (so  `"key_show_loop_status"` key is `true`), a single format is used (`"textvalue1"`), with `'`  as "unit"
-- if  `status` view is hidden, you have 2 different format used one for 0 or 1 with singular, and another format for values above 2 with plural
-  - `"minData"` and `"maxData"` are used to define the range and be sure the switch from singular to plural will be done between 1 and 2 values
-  - Note that `"maxData"` (integer) has been set to 3 and not 2, just because Double data managed into the system is not integer, so a value a bit above or a bit lower 1 may have singular or plural format even if after rounding to integer, the value equals 1.
+- tässä jos `status`-näkymä on näkyvissä (eli avain  `"key_show_loop_status"` on `true`), käytetään yhtä muotoa (`"textvalue1"`), ja ”yksikkönä” on `'`
+- jos  `status`-näkymä on piilossa, käytössä on 2 eri muotoa: yksi arvoille 0 tai 1 yksikössä ja toinen muoto arvoille 2 ja yli monikossa
+  - `"minData"` ja `"maxData"` määrittävät alueen ja varmistavat, että vaihto yksiköstä monikkoon tapahtuu arvojen 1 ja 2 välillä
+  - Huomaa, että `"maxData"` (kokonaisluku) on asetettu arvoon 3 eikä 2, koska järjestelmän käsittelemä Double-tieto ei ole kokonaisluku. Siksi arvo, joka on vähän yli tai alle 1, voi saada yksikkö- tai monikkomuodon, vaikka kokonaisluvuksi pyöristettynä arvo on 1.
 
-- For `timestamp` view, it's important to set `"dynValue"` key to `false`,  otherwise because of formatting (singular/plural), all values above 3 will be limited to `3 minutes ago` with conversion using `maxData`...
+- `timestamp`-näkymässä on tärkeää asettaa avain `"dynValue"` arvoon `false`,  muuten muotoilun (yksikkö/monikko) vuoksi kaikki yli 3:n arvot rajataan muotoon `3 minutes ago`, koska muunnos käyttää arvoa `maxData`...
 
 
 
-**Additional comment concerning formatting feature**
+**Lisähuomioita muotoiluominaisuudesta**
 
-- keep in mind that the only dynamic values available are the one listed [here](#cwf-reference-dyndata-key-values)
-- All `BG` values are in mgdl unit, if you want to use formatting feature to show values in mmol units, you will have to manage mgdl to mmol conversion. Within a `dynData` or `dynPref` block, the key that should be used to name the block that will include `"minValue"`and `"maxValue"` for value conversion should be named `"dynValue": { ...  }`. (see [Dyn Data Keys](#cwf-reference-dyndata-keys))
-- If within a view you want to use a static formatting string, with `"textvalue"` key to define format, and `"dynValue"` key to define usage of dynamic value, then you will have to also use a `"dynData"` or a `"dynPref"`block (even if empty), to be able to use formatting feature.
-- `"textvalue1"`, `"textvalue2"` to textvalue*n* can be used without formatting feature to replace double value step by a dedicated text label (for example with `"day_name"` key value and  seven steps to define custom name of the dayx of the week, ... )
+- muista, että ainoat käytettävissä olevat dynaamiset arvot ovat ne, jotka on lueteltu [täällä](#cwf-reference-dyndata-key-values)
+- Kaikki `BG`-arvot ovat mg/dL-yksiköissä. Jos haluat näyttää arvot mmol/L-yksiköissä muotoiluominaisuudella, sinun pitää hoitaa muunnos mg/dL:stä mmol/L:ään itse. `dynData`- tai `dynPref`-lohkossa sen avaimen, jolla nimetään lohko, jossa ovat arvon muunnoksen `"minValue"` ja `"maxValue"`, nimen pitää olla `"dynValue": { ...  }`. (katso [DynData-avaimet](#cwf-reference-dyndata-keys))
+- Jos haluat käyttää näkymässä kiinteää muotoilumerkkijonoa niin, että avain `"textvalue"` määrittää muodon ja avain `"dynValue"` dynaamisen arvon käytön, sinun pitää käyttää myös lohkoa `"dynData"` tai `"dynPref"` (vaikka se olisi tyhjä), jotta muotoiluominaisuus toimii.
+- Avaimia `"textvalue1"`, `"textvalue2"` – textvalue*n* voi käyttää ilman muotoiluominaisuutta, jolloin double-arvon askel korvataan omalla tekstillä (esimerkiksi avaimen arvolla `"day_name"` ja seitsemällä askeleella voit määrittää viikonpäiville omat nimet, ... )
 
-- For full documentation you can see [Class Formatter](https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html)
+- Koko dokumentaatio on sivulla [Class Formatter](https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html)
 
 (cwf-reference-show-external-datas)=
 
-#### Show External data for Follower
+#### Ulkoisten tietojen näyttäminen seuraajalle
 
-Custom Watchface is now able to display on the same watchface up to 3 set of data: AAPS, AAPSCLIENT and AAPSCLIENT2
+Custom Watchface voi nyt näyttää samassa kellotaulussa enintään 3 tietojoukkoa: AAPS, AAPSCLIENT ja AAPSCLIENT2
 
-To use this feature, you need to:
+Tämän ominaisuuden käyttäminen edellyttää, että:
 
-- have at least 2 of the 3 following apps installed in phone (AAPS, AAPSCLIENT, AAPSCLIENT2)
-- enable Broadcast data in AAPSCLIENT and/or AAPSCLIENT2 to broadcast data to the main app used to sync with CustomWatchface (AAPS or AAPSCLIENT)
-- Use a CustomWatchface that implement Views with Key including `_Ext1` or `_Ext2` (see [Key and KeyValue reference](#cwf-reference-key-and-keyvalue-reference) below)
+- puhelimessa on asennettuna vähintään 2 seuraavista 3 sovelluksesta (AAPS, AAPSCLIENT, AAPSCLIENT2)
+- otat AAPSCLIENTissa ja/tai AAPSCLIENT2:ssa käyttöön asetuksen ”Jaa tiedot kelloon” (Broadcast data), jotta tiedot lähetetään pääsovellukseen, joka synkronoidaan CustomWatchfacen kanssa (AAPS tai AAPSCLIENT)
+- käytät CustomWatchfacea, jossa on näkymiä, joiden avaimessa on `_Ext1` tai `_Ext2` (katso alla [Avainten ja avainten arvojen viite](#cwf-reference-key-and-keyvalue-reference))
 
-Note that if main app in phone is AAPSCLIENT and secondary app which broadcast data is AAPSCLIENT2, you will have to enable `Switch external data in watchface` parameter within Custom Watchface dedicated parameter if you use a watchface which use standard views and Ext1 additional views (Ext1 is linked to AAPSCLIENT and Ext2 is linked to AAPSCLIENT2)
+Huomaa, että jos puhelimen pääsovellus on AAPSCLIENT ja toissijainen tietoja jakava sovellus on AAPSCLIENT2, sinun pitää ottaa käyttöön parametri `Vaihda ulkoiset tiedot kellotaulussa` mukautetun kellotaulun omissa parametreissa, jos käytät kellotaulua, jossa on vakionäkymät ja Ext1-lisänäkymät (Ext1 on linkitetty AAPSCLIENTiin ja Ext2 AAPSCLIENT2:een)
 
-Additionally three new views (`"patient_name"` , `"patient_name_Ext1"`  and `"patient_name_Ext2"` *) have been added to be able to automatically include patient name (set within AAPS preferences) within watchface (see example below)
+Lisäksi on lisätty kolme uutta näkymää (`"patient_name"` , `"patient_name_Ext1"`  ja `"patient_name_Ext2"` *), joilla potilaan nimi (asetetaan AAPS:n asetuksissa) voidaan lisätä kellotauluun automaattisesti (katso esimerkki alla)
 
 ![CustomWatchface_7](../images/CustomWatchface_7.png)
 
 (cwf-reference-key-and-keyvalue-reference)=
 
-## Key and KeyValue reference
+## Avainten ja avainten arvojen viite
 
 (cwf-reference-list-of-metadata-keys)=
 
-### List of Metadata keys
+### Metatietoavainten luettelo
 
 (cwf-reference-list-of-standard-metadata-keys)=
 
-#### List of Standard information metadata keys
+#### Vakiotietojen metatietoavainten luettelo
 
-| Key                | Comment                                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `"name"`           | Name of custom watchface                                                                                       |
-| `"author"`         | Name or pseudo of the author(s)                                                                                |
-| `"created_at"`     | Creation (or update) date, be careful `/` is a special character, so if you use it for the date put `\`before |
-| `"cwf_version"`    | Watchface plugin compatible with the design of your watchface                                                  |
-| `"author_version"` | The author can specify here the version of his watchface                                                       |
-| `"comment"`        | Free text that can be used to give some information or limitation of current watchface                         |
+| Avain              | Kommentti                                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `"name"`           | Mukautetun kellotaulun nimi                                                                                                  |
+| `"author"`         | Tekijän tai tekijöiden nimi tai nimimerkki                                                                                   |
+| `"created_at"`     | Luonti- (tai päivitys)päivä. Ole varovainen: `/` on erikoismerkki, joten jos käytät sitä päivämäärässä, laita sen eteen `\` |
+| `"cwf_version"`    | Kellotaululisäosa, joka on yhteensopiva kellotaulusi suunnittelun kanssa                                                     |
+| `"author_version"` | Tekijä voi ilmoittaa tässä kellotaulunsa version                                                                             |
+| `"comment"`        | Vapaa teksti, jolla voi antaa tietoja kellotaulusta tai kertoa sen rajoituksista                                             |
 
 (cwf-reference-preference-keys)=
 
-#### Preference keys
+#### Asetusavaimet
 
-| Key                           | Default value and Comment                                                                                                                                                                                                                                    |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"key_show_detailed_iob"`     | true will lock detailed IOB data on view `iob2`, then `iob1` (if visible and not replaced by an icon) will show iob total.<br />false will lock total iob on `iob2`view. can be used if the width of `iob2`is too small to show correctly detailed iob |
-| `"key_show_detailed_delta"`   | false (only if design is not compatible with the width of detailed delta for `delta`and `avg_delta` views)                                                                                                                                                   |
-| `"key_show_bgi"`              | true if your design requires `bgi` information                                                                                                                                                                                                               |
-| `"key_show_iob"`              | true if your design requires `iob1` or `iob2`views                                                                                                                                                                                                           |
-| `"key_show_cob"`              | true if your design requires `cob1` or `cob2`views                                                                                                                                                                                                           |
-| `"key_show_delta"`            | true if your design requires `delta` information                                                                                                                                                                                                             |
-| `"key_show_avg_delta"`        | true if your design requires `avg_delta` information                                                                                                                                                                                                         |
-| `"key_show_temp_target"`      | true if your design requires `tempTarget` information                                                                                                                                                                                                        |
-| `"key_show_reservoir_level"`  | true if your design requires `reservoir` information                                                                                                                                                                                                         |
-| `"key_show_uploader_battery"` | true if your design requires `uploader_battery` (phone battery) information                                                                                                                                                                                  |
-| `"key_show_rig_battery"`      | true if your design requires `rig_battery` information                                                                                                                                                                                                       |
-| `"key_show_temp_basal"`       | true if your design requires `basalRate` information                                                                                                                                                                                                         |
-| `"key_show_direction"`        | true if your design requires `direction` information (BG variation arrows)                                                                                                                                                                                   |
-| `"key_show_ago"`              | true if your design requires `timestamp` information (minutes ago for last received BG)                                                                                                                                                                      |
-| `"key_show_bg"`               | true if your design requires `sgv` information (BG value)                                                                                                                                                                                                    |
-| `"key_show_loop_status"`      | true if your design requires `loop` information (loop status and ago)                                                                                                                                                                                        |
-| `"key_show_week_number"`      | true if your design requires `week_number` information                                                                                                                                                                                                       |
-| `"key_show_date"`             | true if your design requires `Date`, `Month` or `Day of the week` information                                                                                                                                                                                |
+| Avain                         | Oletusarvo ja kommentti                                                                                                                                                                                                                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"key_show_detailed_iob"`     | true lukitsee yksityiskohtaisen IOB-tiedon näkymään `iob2`, ja silloin `iob1` (jos se on näkyvissä eikä sen tilalla ole kuvaketta) näyttää IOB:n yhteensä.<br />false lukitsee IOB:n yhteensä näkymään `iob2`. voidaan käyttää, jos `iob2`-näkymä on liian kapea yksityiskohtaisen IOB:n näyttämiseen oikein |
+| `"key_show_detailed_delta"`   | false (vain jos suunnittelu ei sovi yksityiskohtaisen deltan leveyteen näkymissä `delta` ja `avg_delta`)                                                                                                                                                                                                           |
+| `"key_show_bgi"`              | true, jos suunnittelusi tarvitsee tiedon `bgi`                                                                                                                                                                                                                                                                     |
+| `"key_show_iob"`              | true, jos suunnittelusi tarvitsee näkymät `iob1` tai `iob2`                                                                                                                                                                                                                                                        |
+| `"key_show_cob"`              | true, jos suunnittelusi tarvitsee näkymät `cob1` tai `cob2`                                                                                                                                                                                                                                                        |
+| `"key_show_delta"`            | true, jos suunnittelusi tarvitsee tiedon `delta`                                                                                                                                                                                                                                                                   |
+| `"key_show_avg_delta"`        | true, jos suunnittelusi tarvitsee tiedon `avg_delta`                                                                                                                                                                                                                                                               |
+| `"key_show_temp_target"`      | true, jos suunnittelusi tarvitsee tiedon `tempTarget`                                                                                                                                                                                                                                                              |
+| `"key_show_reservoir_level"`  | true, jos suunnittelusi tarvitsee tiedon `reservoir`                                                                                                                                                                                                                                                               |
+| `"key_show_uploader_battery"` | true, jos suunnittelusi tarvitsee tiedon `uploader_battery` (puhelimen akku)                                                                                                                                                                                                                                       |
+| `"key_show_rig_battery"`      | true, jos suunnittelusi tarvitsee tiedon `rig_battery`                                                                                                                                                                                                                                                             |
+| `"key_show_temp_basal"`       | true, jos suunnittelusi tarvitsee tiedon `basalRate`                                                                                                                                                                                                                                                               |
+| `"key_show_direction"`        | true, jos suunnittelusi tarvitsee tiedon `direction` (verensokerin muutoksen nuolet)                                                                                                                                                                                                                               |
+| `"key_show_ago"`              | true, jos suunnittelusi tarvitsee tiedon `timestamp` (minuutteja viimeisimmästä vastaanotetusta verensokeriarvosta)                                                                                                                                                                                                |
+| `"key_show_bg"`               | true, jos suunnittelusi tarvitsee tiedon `sgv` (verensokeriarvo)                                                                                                                                                                                                                                                   |
+| `"key_show_loop_status"`      | true, jos suunnittelusi tarvitsee tiedon `loop` (loopin tila ja aika)                                                                                                                                                                                                                                              |
+| `"key_show_week_number"`      | true, jos suunnittelusi tarvitsee tiedon `week_number`                                                                                                                                                                                                                                                             |
+| `"key_show_date"`             | true, jos suunnittelusi tarvitsee tiedon `Date`, `Month` tai `Day of the week`                                                                                                                                                                                                                                     |
 
-#### Internal keys
+#### Sisäiset avaimet
 
-| Key                   | Comment                                                                                                                                                                                       |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"filename"`          | This key will be created (or updated) automatically when the watchface is loaded and will contains local zip filename within exports folder                                                   |
-| `"cwf_authorization"` | this key will be created (when the watchface is loaded) and updated each time authorization preference is changed in Wear settings, and it will be used to synchronize authorization to watch |
+| Avain                 | Kommentti                                                                                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"filename"`          | Tämä avain luodaan (tai päivitetään) automaattisesti, kun kellotaulu ladataan, ja siinä on paikallisen zip-tiedoston nimi exports-kansiossa           |
+| `"cwf_authorization"` | tämä avain luodaan (kun kellotaulu ladataan) ja päivitetään aina, kun lupa-asetusta muutetaan Wear-asetuksissa. Sen avulla lupa synkronoidaan kelloon |
 
 (cwf-reference-list-of-general-parameters)=
 
-### List of General parameters
+### Yleisten parametrien luettelo
 
-| Key                      | Comment                                                                                                                                                                                                                                                   |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"highColor"`            | `"#FFFF00"`(default Yellow): Color of BG value, trend arrows and bg value in graph if bg is above upper limit (Hyper)                                                                                                                                     |
-| `"midColor"`             | `"#00FF00"`(default Green): Color of BG value, trend arrows and bg value in graph if bg is within range                                                                                                                                                   |
-| `"lowColor"`             | `"#FF0000"`(default Red): Color of BG value, trend arrows and bg value in graph if bg is below lower limit (Hypo)                                                                                                                                         |
-| `"lowBatColor"`          | `"#E53935"`(default Dark Red): Color of `uploader_battery` when value is low (below 30%)                                                                                                                                                                  |
-| `"carbColor"`            | `"#FB8C00"`(default Orange): Color of Carbs points within graph                                                                                                                                                                                           |
-| `"basalBackgroundColor"` | `"#0000FF"`(default Dark blue): Color of TBR curve within graph                                                                                                                                                                                           |
-| `"basalCenterColor"`     | `"#64B5F6"`(default Light blue): Color of Bolus or SMB points within graph                                                                                                                                                                                |
-| `"gridColor"`            | `"#FFFFFF"`(default White): Color of lines and text scale within graph                                                                                                                                                                                    |
-| `"pointSize"`            | 2 (default): size of points in graph (1 for small point, 2 for big points)                                                                                                                                                                                |
-| `"enableSecond"`         | false (default): specify if watchface will manage seconds or not within `time`, `second` or `second_hand` views. it's important to be consistent between view visibility and this overall setting that will allow update every second of time information |
-| `"dayNameFormat"`        | "E" (default): from "E" to "EEEE" specify dayname format (number, short name, full name)                                                                                                                                                                  |
-| `"monthFormat"`          | "MMM" (default): from "M" to "MMMM" specify month format (number, short name, full name)                                                                                                                                                                  |
+| Avain                    | Kommentti                                                                                                                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"highColor"`            | `"#FFFF00"`(oletus keltainen): verensokeriarvon, trendinuolten ja kuvaajan verensokeriarvojen väri, kun verensokeri on ylärajan yläpuolella (hyper)                                                                                  |
+| `"midColor"`             | `"#00FF00"`(oletus vihreä): verensokeriarvon, trendinuolten ja kuvaajan verensokeriarvojen väri, kun verensokeri on tavoitealueella                                                                                                  |
+| `"lowColor"`             | `"#FF0000"`(oletus punainen): verensokeriarvon, trendinuolten ja kuvaajan verensokeriarvojen väri, kun verensokeri on alarajan alapuolella (hypo)                                                                                    |
+| `"lowBatColor"`          | `"#E53935"`(oletus tummanpunainen): `uploader_battery`-näkymän väri, kun arvo on matala (alle 30 %)                                                                                                                                  |
+| `"carbColor"`            | `"#FB8C00"`(oletus oranssi): hiilihydraattipisteiden väri kuvaajassa                                                                                                                                                                 |
+| `"basalBackgroundColor"` | `"#0000FF"`(oletus tummansininen): TBR-käyrän väri kuvaajassa                                                                                                                                                                        |
+| `"basalCenterColor"`     | `"#64B5F6"`(oletus vaaleansininen): bolus- tai SMB-pisteiden väri kuvaajassa                                                                                                                                                         |
+| `"gridColor"`            | `"#FFFFFF"`(oletus valkoinen): kuvaajan viivojen ja asteikon tekstin väri                                                                                                                                                            |
+| `"pointSize"`            | 2 (oletus): kuvaajan pisteiden koko (1 pienille pisteille, 2 suurille pisteille)                                                                                                                                                     |
+| `"enableSecond"`         | false (oletus): määrittää, näyttääkö kellotaulu sekunnit näkymissä `time`, `second` tai `second_hand`. on tärkeää, että näkymien näkyvyys ja tämä yleinen asetus sopivat yhteen. Asetus sallii aikatiedon päivittämisen joka sekunti |
+| `"dayNameFormat"`        | "E" (oletus): "E"–"EEEE" määrittää viikonpäivän nimen muodon (numero, lyhyt nimi, koko nimi)                                                                                                                                         |
+| `"monthFormat"`          | "MMM" (oletus): "M"–"MMMM" määrittää kuukauden muodon (numero, lyhyt nimi, koko nimi)                                                                                                                                                |
 
 (cwf-reference-list-of-hardcoded-resource-files)=
 
-### List of HardCoded resource files
+### Kiinteiden resurssitiedostojen luettelo
 
-For most images, High and Low suffix allow tuning of image according to BG level (in Range, Hyper or Hypo)
+Useimmissa kuvissa päätteillä High ja Low voi muokata kuvaa verensokeritason mukaan (tavoitealueella, hyper tai hypo)
 
-| Filenames                                                       | Comment                                                                                                                                                                  |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CustomWatchface                                                 | Image shown for watchface selection and within Wear plugin                                                                                                               |
-| Background,<br />BackgroundHigh,<br />BackgroundLow | none (default black): Background image. background is always visible and default color is black if no image provided. Color can be modified to fit watchface design      |
-| CoverChart,<br />CoverChartHigh,<br />CoverChartLow | none (default): Image in front of Chart (transparency should be available to see Chart behind) Can be used to limit boundaries of graph                                  |
-| CoverPlate,<br />CoverPlateHigh,<br />CoverPlateLow | simple dial (default): image in front of all text values. transparency mandatory to see all values that are behind                                                       |
-| HourHand,<br />HourHandHigh,<br />HourHandLow       | hour_hand (default): image of hour hand. a default image is provided and can be colored to fit analog design. Note axis for rotation will be the center of the image     |
-| MinuteHand,<br />MinuteHandHigh,<br />MinuteHandLow | minute_hand (default): image of minute hand. a default image is provided and can be colored to fit analog design. Note axis for rotation will be the center of the image |
-| SecondHand,<br />SecondHandHigh,<br />SecondHandLow | second_hand (default): image of second hand. a default image is provided and can be colored to fit analog design. Note axis for rotation will be the center of the image |
-| ArrowNone                                                       | ?? (default): image shown when no valid arrow is available.                                                                                                              |
-| ArrowDoubleUp                                                   | ↑↑ (default): image of double arrow up                                                                                                                                   |
-| ArrowSingleUp                                                   | ↑ (default): image of single arrow up                                                                                                                                    |
-| Arrow45Up                                                       | ↗ (default): image of fortyfive arrow up                                                                                                                                 |
-| ArrowFlat                                                       | → (default): image of flat arrow                                                                                                                                         |
-| Arrow45Down                                                     | ↘ (default): image of fortyfive arrow down                                                                                                                               |
-| ArrowSingleDown                                                 | ↓ (default): image of single arrow down                                                                                                                                  |
-| ArrowDoubleDown                                                 | ↓↓ (default): image of double arrow down                                                                                                                                 |
+| Tiedostonimet                                                   | Kommentti                                                                                                                                                                     |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CustomWatchface                                                 | Kuva, joka näytetään kellotaulun valinnassa ja Wear-lisäosassa                                                                                                                |
+| Background,<br />BackgroundHigh,<br />BackgroundLow | ei mitään (oletus musta): taustakuva. tausta näkyy aina, ja oletusväri on musta, jos kuvaa ei ole annettu. Väriä voi muuttaa kellotaulun suunnitteluun sopivaksi              |
+| CoverChart,<br />CoverChartHigh,<br />CoverChartLow | ei mitään (oletus): kuva kuvaajan edessä (läpinäkyvyys tarvitaan, jotta kuvaaja näkyy takana). Voidaan käyttää kuvaajan reunojen rajaamiseen                                  |
+| CoverPlate,<br />CoverPlateHigh,<br />CoverPlateLow | yksinkertainen numerotaulu (oletus): kuva kaikkien tekstiarvojen edessä. läpinäkyvyys on pakollinen, jotta kaikki takana olevat arvot näkyvät                                 |
+| HourHand,<br />HourHandHigh,<br />HourHandLow       | hour_hand (oletus): tuntiviisarin kuva. oletuskuva on valmiina, ja sen voi värittää analogiseen suunnitteluun sopivaksi. Huomaa, että kierron akseli on kuvan keskipiste      |
+| MinuteHand,<br />MinuteHandHigh,<br />MinuteHandLow | minute_hand (oletus): minuuttiviisarin kuva. oletuskuva on valmiina, ja sen voi värittää analogiseen suunnitteluun sopivaksi. Huomaa, että kierron akseli on kuvan keskipiste |
+| SecondHand,<br />SecondHandHigh,<br />SecondHandLow | second_hand (oletus): sekuntiviisarin kuva. oletuskuva on valmiina, ja sen voi värittää analogiseen suunnitteluun sopivaksi. Huomaa, että kierron akseli on kuvan keskipiste  |
+| ArrowNone                                                       | ?? (oletus): kuva, joka näytetään, kun kelvollista nuolta ei ole.                                                                                                             |
+| ArrowDoubleUp                                                   | ↑↑ (oletus): kaksoisnuoli ylös -kuva                                                                                                                                          |
+| ArrowSingleUp                                                   | ↑ (oletus): yksi nuoli ylös -kuva                                                                                                                                             |
+| Arrow45Up                                                       | ↗ (oletus): 45 asteen nuoli ylös -kuva                                                                                                                                        |
+| ArrowFlat                                                       | → (oletus): vaakanuolen kuva                                                                                                                                                  |
+| Arrow45Down                                                     | ↘ (oletus): 45 asteen nuoli alas -kuva                                                                                                                                        |
+| ArrowSingleDown                                                 | ↓ (oletus): yksi nuoli alas -kuva                                                                                                                                             |
+| ArrowDoubleDown                                                 | ↓↓ (oletus): kaksoisnuoli alas -kuva                                                                                                                                          |
 
-For each above filenames, extension can be either `.jpg`, `.png` or `.svg`. But be careful, `.jpg`doesn't manage transparency (so most of the files should be with .png or .svg to not hide view that are behind...)
+Kaikkien yllä olevien tiedostonimien tiedostopääte voi olla `.jpg`, `.png` tai `.svg`. Mutta ole varovainen: `.jpg` ei tue läpinäkyvyyttä (joten useimpien tiedostojen pitää olla .png- tai .svg-muodossa, jotta ne eivät peitä takana olevia näkymiä...)
 
 (cwf-reference-list-of-view-keys)=
 
-### List of View keys
+### Näkymäavainten luettelo
 
-This list is sorted from background to foreground this is very important when you organize your watchface to know this order because some image or text can be hidden by other images.
+Tämä luettelo on järjestetty taustasta etualalle. Tämä järjestys on hyvin tärkeää tietää, kun järjestät kellotauluasi, koska muut kuvat voivat peittää joitakin kuvia tai tekstejä.
 
-Note: all keys including `_Ext1` or `_Ext2` at the end are new and dedicated for multi users Watchfaces.
+Huom.: kaikki avaimet, joiden lopussa on `_Ext1` tai `_Ext2`, ovat uusia ja tarkoitettu usean käyttäjän kellotauluille.
 
-| Key                                                                                    | Type of view        | Data attached                                                                                                                         | DynData Key                                                                                                                                      |
-| -------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"background"`                                                                         | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"chart"`                                                                              | Specific Chart View | Graphical curves                                                                                                                      |                                                                                                                                                  |
-| `"cover_chart"`                                                                        | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext1"`                                                                          | Text View           |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext2"`                                                                          | Text View           |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext3"`                                                                          | Text View           |                                                                                                                                       |                                                                                                                                                  |
-| `"freetext4"`                                                                          | Text View           |                                                                                                                                       |                                                                                                                                                  |
-| `"patient_name"` *<br/>`"patient_name_Ext1"` *<br/>`"patient_name_Ext2"` * | Text View           | Patient Name                                                                                                                          |                                                                                                                                                  |
-| `"iob1"`<br/>`"iob1_Ext1"` *<br/>`"iob1_Ext2"` *                           | Text View           | IOB label or IOB Total                                                                                                                |                                                                                                                                                  |
-| `"iob2"`<br/>`"iob2_Ext1"` *<br/>`"iob2_Ext2"` *                           | Text View           | IOB Total or IOB Detailed                                                                                                             |                                                                                                                                                  |
-| `"cob1"`<br/>`"cob1_Ext1"` *<br/>`"cob1_Ext2"` *                           | Text View           | Carb label                                                                                                                            |                                                                                                                                                  |
-| `"cob2"`<br/>`"cob2_Ext1"` *<br/>`"cob2_Ext2"` *                           | Text View           | COB Value                                                                                                                             |                                                                                                                                                  |
-| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                        | Text View           | Short delta (5 min)                                                                                                                   | delta<br/>delta_Ext1<br/>delta_Ext2                                                                                                  |
-| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *            | Text View           | Avg Delta (15 min)                                                                                                                    | avg_delta<br/>avg_delta_Ext1<br/>avg_delta_Ext2                                                                                  |
-| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *        | Text View           | BG Target (single value or min - max targets values)                                                                                  | tempTarget<br/>tempTarget_Ext1<br/>tempTarget_Ext2                                                                                   |
-| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *           | Text View           | Reservoir level                                                                                                                       | reservoir<br/>reservoirLevel<br/>reservoir_Ext1<br/>reservoirLevel_Ext1<br/>reservoir_Ext2<br/>reservoirLevel_Ext2 |
-| `"uploader_battery"`                                                                   | Text View           | phone battery level (%)                                                                                                               | uploader_battery                                                                                                                                 |
-| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *      | Text View           | rig battery level (%)                                                                                                                 | rig_battery<br/>rig_battery_Ext1<br/>rig_battery_Ext2                                                                            |
-| `"basalRate"`<br/>`"basalRate_Ext1"` *<br/>`"basalRate_Ext2"` *            | Text View           | % or absolute value                                                                                                                   |                                                                                                                                                  |
-| `"bgi"`<br/>`"bgi_Ext1"` *<br/>`"bgi_Ext2"` *                              | Text View           | mgdl/(5 min) or mmol/(5 min)                                                                                                          |                                                                                                                                                  |
-| `"status"` *<br/>`"status_Ext1"` *<br/>`"status_Ext2"` *                   | Text View           | Synthesis of IOB (whatever IOB setting in watch), Detailed IOB (according to setting in watch and BGI (according to setting in watch) |                                                                                                                                                  |
-| `"time"`                                                                               | Text View           | HH:MM or HH:MM:SS                                                                                                                     |                                                                                                                                                  |
-| `"hour"`                                                                               | Text View           | HH                                                                                                                                    |                                                                                                                                                  |
-| `"minute"`                                                                             | Text View           | MM                                                                                                                                    |                                                                                                                                                  |
-| `"second"`                                                                             | Text View           | SS                                                                                                                                    |                                                                                                                                                  |
-| `"timePeriod"`                                                                         | Text View           | AM or PM                                                                                                                              |                                                                                                                                                  |
-| `"day_name"`                                                                           | Text View           | name of the day (cf. dayNameFormat)                                                                                                   | day_name                                                                                                                                         |
-| `"day"`                                                                                | Text View           | DD date                                                                                                                               | day                                                                                                                                              |
-| `"week_number"`                                                                        | Text View           | (WW) week number                                                                                                                      | week_number                                                                                                                                      |
-| `"month"`                                                                              | Text View           | month name (cf. monthFormat)                                                                                                          |                                                                                                                                                  |
-| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                           | Text View           | min ago since last run and status (color arrows in background), color arrows can be tuned with DynData                                | loop                                                                                                                                             |
-| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *            | Image View          | TrendArrows                                                                                                                           | direction                                                                                                                                        |
-| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *            | Text View           | integer (min ago)                                                                                                                     | timestamp                                                                                                                                        |
-| `"sgv"`<br/>`"sgv_Ext1"` *<br/>`"sgv_Ext2"` *                              | Text View           | sgv value (mgdl or mmol)                                                                                                              | sgv<br />sgvLevel<br/>sgv_Ext1<br />sgvLevel_Ext1<br/>sgv_Ext2<br />sgvLevel_Ext2                                  |
-| `"cover_plate"`                                                                        | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"hour_hand"`                                                                          | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"minute_hand"`                                                                        | Image View          |                                                                                                                                       |                                                                                                                                                  |
-| `"second_hand"`                                                                        | Image View          |                                                                                                                                       |                                                                                                                                                  |
+| Avain                                                                                  | Näkymän tyyppi                       | Liitetty tieto                                                                                                                          | DynData-avain                                                                                                                                    |
+| -------------------------------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"background"`                                                                         | Kuvanäkymä (Image View)              |                                                                                                                                         |                                                                                                                                                  |
+| `"chart"`                                                                              | Erityinen kuvaajanäkymä (Chart View) | Graafiset käyrät                                                                                                                        |                                                                                                                                                  |
+| `"cover_chart"`                                                                        | Kuvanäkymä (Image View)              |                                                                                                                                         |                                                                                                                                                  |
+| `"freetext1"`                                                                          | Tekstinäkymä (Text View)             |                                                                                                                                         |                                                                                                                                                  |
+| `"freetext2"`                                                                          | Tekstinäkymä (Text View)             |                                                                                                                                         |                                                                                                                                                  |
+| `"freetext3"`                                                                          | Tekstinäkymä (Text View)             |                                                                                                                                         |                                                                                                                                                  |
+| `"freetext4"`                                                                          | Tekstinäkymä (Text View)             |                                                                                                                                         |                                                                                                                                                  |
+| `"patient_name"` *<br/>`"patient_name_Ext1"` *<br/>`"patient_name_Ext2"` * | Tekstinäkymä (Text View)             | Potilaan nimi                                                                                                                           |                                                                                                                                                  |
+| `"iob1"`<br/>`"iob1_Ext1"` *<br/>`"iob1_Ext2"` *                           | Tekstinäkymä (Text View)             | IOB-otsikko tai IOB yhteensä                                                                                                            |                                                                                                                                                  |
+| `"iob2"`<br/>`"iob2_Ext1"` *<br/>`"iob2_Ext2"` *                           | Tekstinäkymä (Text View)             | IOB yhteensä tai yksityiskohtainen IOB                                                                                                  |                                                                                                                                                  |
+| `"cob1"`<br/>`"cob1_Ext1"` *<br/>`"cob1_Ext2"` *                           | Tekstinäkymä (Text View)             | Hiilihydraattien otsikko                                                                                                                |                                                                                                                                                  |
+| `"cob2"`<br/>`"cob2_Ext1"` *<br/>`"cob2_Ext2"` *                           | Tekstinäkymä (Text View)             | COB-arvo                                                                                                                                |                                                                                                                                                  |
+| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                        | Tekstinäkymä (Text View)             | Lyhyt delta (5 min)                                                                                                                     | delta<br/>delta_Ext1<br/>delta_Ext2                                                                                                  |
+| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *            | Tekstinäkymä (Text View)             | Keskimääräinen delta (15 min)                                                                                                           | avg_delta<br/>avg_delta_Ext1<br/>avg_delta_Ext2                                                                                  |
+| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *        | Tekstinäkymä (Text View)             | Verensokerin tavoite (yksi arvo tai min–max-tavoitearvot)                                                                               | tempTarget<br/>tempTarget_Ext1<br/>tempTarget_Ext2                                                                                   |
+| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *           | Tekstinäkymä (Text View)             | Säiliön taso                                                                                                                            | reservoir<br/>reservoirLevel<br/>reservoir_Ext1<br/>reservoirLevel_Ext1<br/>reservoir_Ext2<br/>reservoirLevel_Ext2 |
+| `"uploader_battery"`                                                                   | Tekstinäkymä (Text View)             | puhelimen akun varaus (%)                                                                                                               | uploader_battery                                                                                                                                 |
+| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *      | Tekstinäkymä (Text View)             | laitteiston akun varaus (%)                                                                                                             | rig_battery<br/>rig_battery_Ext1<br/>rig_battery_Ext2                                                                            |
+| `"basalRate"`<br/>`"basalRate_Ext1"` *<br/>`"basalRate_Ext2"` *            | Tekstinäkymä (Text View)             | % tai absoluuttinen arvo                                                                                                                |                                                                                                                                                  |
+| `"bgi"`<br/>`"bgi_Ext1"` *<br/>`"bgi_Ext2"` *                              | Tekstinäkymä (Text View)             | mg/dL/(5 min) tai mmol/L/(5 min)                                                                                                        |                                                                                                                                                  |
+| `"status"` *<br/>`"status_Ext1"` *<br/>`"status_Ext2"` *                   | Tekstinäkymä (Text View)             | IOB:n yhteenveto (kellon IOB-asetuksesta riippumatta), yksityiskohtainen IOB (kellon asetuksen mukaan) ja BGI (kellon asetuksen mukaan) |                                                                                                                                                  |
+| `"time"`                                                                               | Tekstinäkymä (Text View)             | HH:MM tai HH:MM:SS                                                                                                                      |                                                                                                                                                  |
+| `"hour"`                                                                               | Tekstinäkymä (Text View)             | HH                                                                                                                                      |                                                                                                                                                  |
+| `"minute"`                                                                             | Tekstinäkymä (Text View)             | MM                                                                                                                                      |                                                                                                                                                  |
+| `"second"`                                                                             | Tekstinäkymä (Text View)             | SS                                                                                                                                      |                                                                                                                                                  |
+| `"timePeriod"`                                                                         | Tekstinäkymä (Text View)             | AM tai PM                                                                                                                               |                                                                                                                                                  |
+| `"day_name"`                                                                           | Tekstinäkymä (Text View)             | viikonpäivän nimi (ks. dayNameFormat)                                                                                                   | day_name                                                                                                                                         |
+| `"day"`                                                                                | Tekstinäkymä (Text View)             | DD päivämäärä                                                                                                                           | day                                                                                                                                              |
+| `"week_number"`                                                                        | Tekstinäkymä (Text View)             | (WW) viikkonumero                                                                                                                       | week_number                                                                                                                                      |
+| `"month"`                                                                              | Tekstinäkymä (Text View)             | kuukauden nimi (ks. monthFormat)                                                                                                        |                                                                                                                                                  |
+| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                           | Tekstinäkymä (Text View)             | minuutteja viimeisestä ajosta ja tila (värilliset nuolet taustalla). Värillisiä nuolia voi muokata DynDatalla                           | loop                                                                                                                                             |
+| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *            | Kuvanäkymä (Image View)              | Trendinuolet                                                                                                                            | direction                                                                                                                                        |
+| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *            | Tekstinäkymä (Text View)             | kokonaisluku (minuuttia sitten)                                                                                                         | timestamp                                                                                                                                        |
+| `"sgv"`<br/>`"sgv_Ext1"` *<br/>`"sgv_Ext2"` *                              | Tekstinäkymä (Text View)             | sgv-arvo (mg/dL tai mmol/L)                                                                                                             | sgv<br />sgvLevel<br/>sgv_Ext1<br />sgvLevel_Ext1<br/>sgv_Ext2<br />sgvLevel_Ext2                                  |
+| `"cover_plate"`                                                                        | Kuvanäkymä (Image View)              |                                                                                                                                         |                                                                                                                                                  |
+| `"hour_hand"`                                                                          | Kuvanäkymä (Image View)              |                                                                                                                                         |                                                                                                                                                  |
+| `"minute_hand"`                                                                        | Kuvanäkymä (Image View)              |                                                                                                                                         |                                                                                                                                                  |
+| `"second_hand"`                                                                        | Kuvanäkymä (Image View)              |                                                                                                                                         |                                                                                                                                                  |
 
-**View added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**Näkymä lisätty Custom Watchface V2.0:ssa tai uudemmassa (saatavilla AAPS 3.3.0 wear apk:ssa tai uudemmassa)*
 
 (cwf-reference-list-of-json-keys)=
 
-### List of Json keys
+### Json-avainten luettelo
 
 (cwf-reference-common-keys)=
 
-#### Common keys
+#### Yhteiset avaimet
 
- that can be used on all view types (Text View, image View, graph view)
+ joita voi käyttää kaikissa näkymätyypeissä (Text View, Image View, kuvaajanäkymä)
 
-| Key                      | type    | comment / value                                                                                                                                                                        |
-| ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"width"`                | int     | width of view in pixel                                                                                                                                                                 |
-| `"height"`               | int     | height of view in pixel                                                                                                                                                                |
-| `"topmargin"`            | int     | top margin in pixel                                                                                                                                                                    |
-| `"leftmargin"`           | int     | left margin in pixel                                                                                                                                                                   |
-| `"rotation"`             | int     | rotation angle in degrees                                                                                                                                                              |
-| `"visibility"`           | string  | see key value table                                                                                                                                                                    |
-| `"dynData"`              | string  | key block name that will specify dynamic data to link and associated animation (colors, image, shift, rotation)<br />`"dynData": "customName",` (see below )                     |
-| `"leftOffset"`           | boolean | include this key with key value true to enable horizontal shift (positive or negative value) due to dynData value                                                                      |
-| `"topOffset"`            | boolean | include this key with key value true to enable vertical shift (positive or negative value) due to dynData value                                                                        |
-| `"rotationOffset"`       | boolean | include this key with key value true to enable rotation (positive or negative value) due to dynData value                                                                              |
-| `"twinView"`             | string  | key of the other view (generally the other view also include the twinView parameter with the key of this view in it)                                                                   |
-| `"topOffsetTwinHidden"`  | int     | number of pixel to shift view position vertically if twin view is hidden (positive or negative value)<br />topOffsetTwinHidden = (topOffset twinView - topOffset thisView)/2     |
-| `"leftOffsetTwinHidden"` | int     | number of pixel to shift view position horizontally if twin view is hidden (positive or negative value)<br />leftOffsetTwinHidden= (leftOffset twinView - leftOffset thisView)/2 |
-| `"dynPref"`              | string  | key block name that will specify dynamic pref to link and associated animation (colors, image, shift, rotation)<br />`"dynPref": "customName",` (see below )                     |
+| Avain                    | tyyppi  | kommentti / arvo                                                                                                                                                                                     |
+| ------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"width"`                | int     | näkymän leveys pikseleinä                                                                                                                                                                            |
+| `"height"`               | int     | näkymän korkeus pikseleinä                                                                                                                                                                           |
+| `"topmargin"`            | int     | yläreunuksen koko pikseleinä                                                                                                                                                                         |
+| `"leftmargin"`           | int     | vasemman reunuksen koko pikseleinä                                                                                                                                                                   |
+| `"rotation"`             | int     | kiertokulma asteina                                                                                                                                                                                  |
+| `"visibility"`           | string  | katso avainten arvojen taulukko                                                                                                                                                                      |
+| `"dynData"`              | string  | avainlohkon nimi, joka määrittää linkitettävän dynaamisen tiedon ja siihen liittyvän animaation (värit, kuva, siirto, kierto)<br />`"dynData": "customName",` (katso alla )                    |
+| `"leftOffset"`           | boolean | lisää tämä avain arvolla true, jos haluat ottaa käyttöön vaakasuuntaisen siirron (positiivinen tai negatiivinen arvo) dynData-arvon mukaan                                                           |
+| `"topOffset"`            | boolean | lisää tämä avain arvolla true, jos haluat ottaa käyttöön pystysuuntaisen siirron (positiivinen tai negatiivinen arvo) dynData-arvon mukaan                                                           |
+| `"rotationOffset"`       | boolean | lisää tämä avain arvolla true, jos haluat ottaa käyttöön kierron (positiivinen tai negatiivinen arvo) dynData-arvon mukaan                                                                           |
+| `"twinView"`             | string  | toisen näkymän avain (yleensä toisessa näkymässä on myös twinView-parametri, jossa on tämän näkymän avain)                                                                                           |
+| `"topOffsetTwinHidden"`  | int     | montako pikseliä näkymää siirretään pystysuunnassa, jos kaksosnäkymä on piilossa (positiivinen tai negatiivinen arvo)<br />topOffsetTwinHidden = (topOffset twinView - topOffset thisView)/2   |
+| `"leftOffsetTwinHidden"` | int     | montako pikseliä näkymää siirretään vaakasuunnassa, jos kaksosnäkymä on piilossa (positiivinen tai negatiivinen arvo)<br />leftOffsetTwinHidden= (leftOffset twinView - leftOffset thisView)/2 |
+| `"dynPref"`              | string  | avainlohkon nimi, joka määrittää linkitettävän dynaamisen asetuksen ja siihen liittyvän animaation (värit, kuva, siirto, kierto)<br />`"dynPref": "customName",` (katso alla )                 |
 
 (cwf-reference-textview-keys)=
 
-#### TextView keys
+#### TextView-avaimet
 
-| Key            | type    | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| -------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"textsize"`   | int     | size of font in pixel (keep in mind that font can include top and bottom margin so the real text size will generally be smaller than the number of pixel set). Note that size should be smaller than view height to not be truncated                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `"gravity"`    | string  | see key value table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `"font"`       | string  | see key value table for available fonts.<br />Can also be font filename (without extension) for fonts included into zip file                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `"fontStyle"`  | string  | see key value table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `"fontColor"`  | string  | Manage color of the font<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `"allCaps"`    | boolean | true if you want text in uppercase (mainly day name or month name)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `"background"` | string  | `resource_filename` you can include a resource image as background of the text view (resource file will be resized to fit height and width of text view, but keeping image ratio). text value will be in front of background image.<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `"color"`      | string  | Manage the color of view Background or tune color of image (if bitmap only)<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value<br />- For default embedded image (hand, dial) color will be applied directly, for bitmap image (jpg or png) this will apply a saturation gradient filter on image<br />- For svg this parameter will have no effect (color of svg files cannot be modified)<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image |
-| `"textvalue"`  | string  | Key specific to the 4 free text views included into the layout (from freetext1 to freetext4), this allow you to set the text that should be included (can be a label, or just `:` if you want to add a separator between hour view and minute view...)  
-From Custom Watchface plugin v2 (AAPS 3.3), textvalue can be used to include a format string for the other textViews (to use with `dynValue` key and `dynData` or `dynPref`). for example                                                                                                                                                                                                                                                                                                                                                           |
-| `"dynValue"`*  | boolean | true if you want to include raw value in (double). Useful with `textvalue` key if you want a dedicated format to show value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Avain          | tyyppi  | kommentti                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"textsize"`   | int     | fontin koko pikseleinä (muista, että fontissa voi olla ylä- ja alareunus, joten todellinen tekstin koko on yleensä pienempi kuin asetettu pikselimäärä). Huomaa, että koon pitää olla pienempi kuin näkymän korkeus, jotta tekstiä ei katkaista                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `"gravity"`    | string  | katso avainten arvojen taulukko                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `"font"`       | string  | käytettävissä olevat fontit: katso avainten arvojen taulukko.<br />Voi olla myös fonttitiedoston nimi (ilman tiedostopäätettä) zip-tiedostoon sisältyville fonteille                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `"fontStyle"`  | string  | katso avainten arvojen taulukko                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `"fontColor"`  | string  | Hallitsee fontin väriä<br />`"#RRGGBB"`: värikoodi RGB-muodossa, heksadesimaaliarvot, #FF0000 on punainen<br />`"#AARRGGBB"`: AA sisältää alfatiedon (läpinäkyvyys), 00 on läpinäkyvä, FF on peittävä<br />`"bgColor"`: avaimen arvo bgColor on helppo tapa käyttää värejä highColor, midColor tai lowColor verensokeriarvon mukaan                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `"allCaps"`    | boolean | true, jos haluat tekstin isoilla kirjaimilla (lähinnä viikonpäivän tai kuukauden nimi)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `"background"` | string  | `resource_filename` voit lisätä resurssikuvan tekstinäkymän taustaksi (resurssitiedoston koko muutetaan tekstinäkymän korkeuteen ja leveyteen sopivaksi, mutta kuvasuhde säilyy). tekstiarvo on taustakuvan edessä.<br />- Huomaa, että tätä avainta voi käyttää myös `chart`-näkymässä, jolloin kuvaajalle asetetaan oma tausta taustakuvan eteen                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `"color"`      | string  | Hallitsee näkymän taustan väriä tai muokkaa kuvan väriä (vain bittikartta)<br />`"#RRGGBB"`: värikoodi RGB-muodossa, heksadesimaaliarvot, #FF0000 on punainen<br />`"#AARRGGBB"`: AA sisältää alfatiedon (läpinäkyvyys), 00 on läpinäkyvä, FF on peittävä<br />`"bgColor"`: avaimen arvo bgColor on helppo tapa käyttää värejä highColor, midColor tai lowColor verensokeriarvon mukaan<br />- Sisäänrakennettuun oletuskuvaan (viisari, numerotaulu) väri käytetään suoraan, bittikarttakuvaan (jpg tai png) käytetään kylläisyyden liukuväri-suodinta<br />- Svg-kuviin tällä parametrilla ei ole vaikutusta (svg-tiedostojen väriä ei voi muuttaa)<br />- Huomaa, että tätä avainta voi käyttää myös `chart`-näkymässä, jolloin kuvaajalle asetetaan oma tausta taustakuvan eteen |
+| `"textvalue"`  | string  | Avain koskee vain asetteluun sisältyviä 4 vapaan tekstin näkymää (freetext1–freetext4). Sillä voit asettaa näytettävän tekstin (se voi olla otsikko tai vain `:`, jos haluat lisätä erottimen tunti- ja minuuttinäkymän väliin...)  
+Custom Watchface -lisäosan versiosta v2 (AAPS 3.3) alkaen textvalue-avaimella voi lisätä muotoilumerkkijonon myös muihin tekstinäkymiin (käytetään avaimen `dynValue` ja lohkon `dynData` tai `dynPref` kanssa). esimerkiksi                                                                                                                                                                                                                                                                                                                                                        |
+| `"dynValue"`*  | boolean | true, jos haluat käyttää raaka-arvoa (double). Hyödyllinen avaimen `textvalue` kanssa, jos haluat näyttää arvon omassa muodossa                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
-**Key added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**Avain lisätty Custom Watchface V2.0:ssa tai uudemmassa (saatavilla AAPS 3.3.0 wear apk:ssa tai uudemmassa)*
 
 (cwf-reference-imageview-keys)=
 
-#### ImageView keys
+#### ImageView-avaimet
 
-| Key       | type   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| --------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"color"` | string | Manage the color of view Background or tune color of image (if bitmap only)<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value<br />- For default embedded image (hand, dial) color will be applied directly, for bitmap image (jpg or png) this will apply a saturation gradient filter on image<br />- For svg this parameter will have no effect (color of svg files cannot be modified)<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image |
+| Avain     | tyyppi | kommentti                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"color"` | string | Hallitsee näkymän taustan väriä tai muokkaa kuvan väriä (vain bittikartta)<br />`"#RRGGBB"`: värikoodi RGB-muodossa, heksadesimaaliarvot, #FF0000 on punainen<br />`"#AARRGGBB"`: AA sisältää alfatiedon (läpinäkyvyys), 00 on läpinäkyvä, FF on peittävä<br />`"bgColor"`: avaimen arvo bgColor on helppo tapa käyttää värejä highColor, midColor tai lowColor verensokeriarvon mukaan<br />- Sisäänrakennettuun oletuskuvaan (viisari, numerotaulu) väri käytetään suoraan, bittikarttakuvaan (jpg tai png) käytetään kylläisyyden liukuväri-suodinta<br />- Svg-kuviin tällä parametrilla ei ole vaikutusta (svg-tiedostojen väriä ei voi muuttaa)<br />- Huomaa, että tätä avainta voi käyttää myös `chart`-näkymässä, jolloin kuvaajalle asetetaan oma tausta taustakuvan eteen |
 
 (cwf-reference-chartview-keys)=
 
-#### ChartView keys
+#### ChartView-avaimet
 
-| Key            | type   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| -------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"color"`      | string | Manage the color of view Background or tune color of image (if bitmap only)<br />`"#RRGGBB"`: color code in RGB format, hexadecimal values #FF0000 is red<br />`"#AARRGGBB"`: AA include Alpha information (transparency), 00 is transparent, FF is opaque<br />`"bgColor"`: keyValue bgColor is an easy way to use highColor, midColor or lowColor according to BG value<br />- For default embedded image (hand, dial) color will be applied directly, for bitmap image (jpg or png) this will apply a saturation gradient filter on image<br />- For svg this parameter will have no effect (color of svg files cannot be modified)<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image |
-| `"background"` | string | `resource_filename` you can include a resource image as background of the text view (resource file will be resized to fit height and width of text view, but keeping image ratio). text value will be in front of background image.<br />- Note that this key can also be used for `chart` view to set a custom background to the chart, in front of background image                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Avain          | tyyppi | kommentti                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"color"`      | string | Hallitsee näkymän taustan väriä tai muokkaa kuvan väriä (vain bittikartta)<br />`"#RRGGBB"`: värikoodi RGB-muodossa, heksadesimaaliarvot, #FF0000 on punainen<br />`"#AARRGGBB"`: AA sisältää alfatiedon (läpinäkyvyys), 00 on läpinäkyvä, FF on peittävä<br />`"bgColor"`: avaimen arvo bgColor on helppo tapa käyttää värejä highColor, midColor tai lowColor verensokeriarvon mukaan<br />- Sisäänrakennettuun oletuskuvaan (viisari, numerotaulu) väri käytetään suoraan, bittikarttakuvaan (jpg tai png) käytetään kylläisyyden liukuväri-suodinta<br />- Svg-kuviin tällä parametrilla ei ole vaikutusta (svg-tiedostojen väriä ei voi muuttaa)<br />- Huomaa, että tätä avainta voi käyttää myös `chart`-näkymässä, jolloin kuvaajalle asetetaan oma tausta taustakuvan eteen |
+| `"background"` | string | `resource_filename` voit lisätä resurssikuvan tekstinäkymän taustaksi (resurssitiedoston koko muutetaan tekstinäkymän korkeuteen ja leveyteen sopivaksi, mutta kuvasuhde säilyy). tekstiarvo on taustakuvan edessä.<br />- Huomaa, että tätä avainta voi käyttää myös `chart`-näkymässä, jolloin kuvaajalle asetetaan oma tausta taustakuvan eteen                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 (cwf-reference-key-values)=
 
-### Key values
+### Avainten arvot
 
-| Key value                    | key        | comment                                                                           |
-| ---------------------------- | ---------- | --------------------------------------------------------------------------------- |
-| `"gone"`                     | visibility | view hidden                                                                       |
-| `"visible"`                  | visibility | view visible in watchface (but visibility can be enable or disable in parameters) |
-| `"center"`                   | gravity    | text is vertical and horizontal centered into the view                            |
-| `"left"`                     | gravity    | text is vertical centered but left aligned into the view                          |
-| `"right"`                    | gravity    | text is vertical centered but right aligned into the view                         |
-| `"sans_serif"`               | font       |                                                                                   |
-| `"default"`                  | font       |                                                                                   |
-| `"default_bold"`             | font       |                                                                                   |
-| `"monospace"`                | font       |                                                                                   |
-| `"serif"`                    | font       |                                                                                   |
-| `"roboto_condensed_bold"`    | font       |                                                                                   |
-| `"roboto_condensed_light"`   | font       |                                                                                   |
-| `"roboto_condensed_regular"` | font       |                                                                                   |
-| `"roboto_slab_light"`        | font       |                                                                                   |
-| `"normal"`                   | fontStyle  |                                                                                   |
-| `"bold"`                     | fontStyle  |                                                                                   |
-| `"bold_italic"`              | fontStyle  |                                                                                   |
-| `"italic"`                   | fontStyle  |                                                                                   |
+| Avaimen arvo                 | avain      | kommentti                                                                                             |
+| ---------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
+| `"gone"`                     | visibility | näkymä piilossa                                                                                       |
+| `"visible"`                  | visibility | näkymä näkyvissä kellotaulussa (mutta näkyvyyden voi ottaa käyttöön tai poistaa käytöstä asetuksissa) |
+| `"center"`                   | gravity    | teksti on keskitetty näkymään pysty- ja vaakasuunnassa                                                |
+| `"left"`                     | gravity    | teksti on keskitetty pystysuunnassa mutta tasattu näkymän vasempaan reunaan                           |
+| `"right"`                    | gravity    | teksti on keskitetty pystysuunnassa mutta tasattu näkymän oikeaan reunaan                             |
+| `"sans_serif"`               | font       |                                                                                                       |
+| `"default"`                  | font       |                                                                                                       |
+| `"default_bold"`             | font       |                                                                                                       |
+| `"monospace"`                | font       |                                                                                                       |
+| `"serif"`                    | font       |                                                                                                       |
+| `"roboto_condensed_bold"`    | font       |                                                                                                       |
+| `"roboto_condensed_light"`   | font       |                                                                                                       |
+| `"roboto_condensed_regular"` | font       |                                                                                                       |
+| `"roboto_slab_light"`        | font       |                                                                                                       |
+| `"normal"`                   | fontStyle  |                                                                                                       |
+| `"bold"`                     | fontStyle  |                                                                                                       |
+| `"bold_italic"`              | fontStyle  |                                                                                                       |
+| `"italic"`                   | fontStyle  |                                                                                                       |
 
 (cwf-reference-dyndata-keys)=
 
-### DynData keys
+### DynData-avaimet
 
-| Key                       | type   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"dynData"`               | block  | define the block of all dynamic data blocks that will be used for the views. generally after the last view.<br />All the keys defined within this block will be used as key Value within view block:<br />`"dynData": { dynData blocks }`<br />and each block is defined by a custom name and several keys inside:<br />`"customName": { one dynData block }`                                                                                                                         |
-| `"valueKey"`              | string | name of dynamic data to use (generally same that associated view key).<br />If not existing, the default will be the values used for the view that uses this block. <br />for example you can define one block to customize battery level percentage without specifying valueKey, and then use the same block to customize uploader_battery and rig_battery                                                                                                                                     |
-| `"minData"`               | int    | specify the minimum value to take into account for AAPS data : for example if value is sgv (unit mgdl internally), if minData is set to 50, all bg values below 50mgdl will be set to 50.<br />- Note that minData and maxData will be used to calculate dynamic values (in pixel or in degrees).                                                                                                                                                                                                       |
-| `"maxData"`               | int    | specify the maximum value to take into account for AAPS data : for example if value is sgv (unit mgdl internally), if maxData is set to 330, all bg values above 330mgdl will be set to 330.                                                                                                                                                                                                                                                                                                                  |
-| `"leftOffset"`            | block  | Specify the horizontal shift of the view according to min and max values in pixels.<br />- It includes `minValue` key, `maxValue` key and `invalidValue` key (optional)<br />- If data is below or equal minData, then the view will be shifted to minValue pixels, and if data is above or equal to maxData, then the view will be shifted to maxValue pixels<br />Note that to apply this shift, `leftOffset` should be set to true within the view                                       |
-| `"topOffset"`             | block  | Specify the vertical shift of the view according to min and max values in pixels.<br />- It includes `minValue` key, `maxValue` key and `invalidValue` key (optional)<br />- If data is below or equal minData, then the view will be shifted to minValue pixels, and if data is above or equal to maxData, then the view will be shifted to maxValue pixels<br />Note that to apply this shift topOffset should be set to true within the view                                             |
-| `"rotationOffset"`        | block  | Specify the rotation angle in degrees of the view according to min and max values.<br />- It includes `minValue` key, `maxValue` Key and `invalidValue` key (optional)<br />- If data is below or equal `minData`, then the view will rotate by `minValue` degrees, and if data is above or equal to `maxData`, then the view will rotate by `maxValue` degrees<br />Note that to apply this rotation, `rotationOffset` should be set to true within the view                               |
-| `"dynValue"`*             | block  | Specify the dynValue conversion from min and max range to min and max values.<br />- It includes `minValue` key, `maxValue` Key and `invalidValue` key (optional)<br />- If data is below or equal `minData`, then the dynValue sent will be minValue (converted to double) , and if data is above or equal to `maxData`, then the dynValue calculated will be maxValue (converted to double)<br />Note that to apply this conversion, `dynValue` key should be set to true within the view |
-| `"minValue"`              | int    | result value to apply to the view (key only applicable within a leftOffset, topOffset or rotationOffset block)                                                                                                                                                                                                                                                                                                                                                                                                |
-| `"maxValue"`              | int    | result value to apply to the view (key only applicable within a leftOffset, topOffset or rotationOffset block)                                                                                                                                                                                                                                                                                                                                                                                                |
-| `"invalidValue"`          | int    | result value to apply to the view if data is invalid (key only applicable within a leftOffset, topOffset or rotationOffset block)                                                                                                                                                                                                                                                                                                                                                                             |
-| `"invalidImage"`          | string | `resource_filename` to use for the ImageView or background TextView if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| image*1_to_n*           | string | `resource_filename` image to use for each step between minData (or close to minData) with `"image1"` and maxData (or close to maxData) with image*n*<br />If for example your put 5 images (from image1 to image5), the range between minData and maxData will be divided in 5 steps and according to data value, the corresponding image will be shown                                                                                                                                                 |
-| `"invalidFontColor"`      | string | Manage fontColor steps if the data is invalid<br />`"#RRGGBB"` or `"#AARRGGBB"`: Color to use if an invalid data is received (can be transparent if AA=00)                                                                                                                                                                                                                                                                                                                                              |
-| fontColor*1_to_n*       | string | Manage fontColor steps<br />`"#RRGGBB"` or `"#AARRGGBB"`: color to use for each step between minData (or close to minData) with `"fontColor1"` and maxData (or close to maxData) with fontColor*n*                                                                                                                                                                                                                                                                                                      |
-| `"invalidColor"`          | string | Manage background color or image color steps if the data is invalid<br />`"#RRGGBB"` or `"#AARRGGBB"`: Color to use if an invalid data is received (can be transparent if AA=00)                                                                                                                                                                                                                                                                                                                        |
-| color*1_to_n*           | string | Manage background color or image Color steps<br />`"#RRGGBB"` or `"#AARRGGBB"`: color to use for each step between minData (or close to minData) with `"color1"` and maxData (or close to maxData) with color*n*                                                                                                                                                                                                                                                                                        |
-| `"invalidTextSize"`       | int    | Manage text size steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| textsize*1_to_n*        | int    | Manage text size to use for each step between minData (or close to minData) with `"textsize1"` and maxData (or close to maxData) with textsize*n*                                                                                                                                                                                                                                                                                                                                                             |
-| `"invalidLeftOffset"`     | int    | Manage leftOffset steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| leftOffset*1_to_n*      | int    | Manage leftOffset to use for each step between minData (or close to minData) with `"leftOffset1"` and maxData (or close to maxData) with leftOffset*n*<br />Note, can be used with dynPref to shift a view when another is hidden...                                                                                                                                                                                                                                                                    |
-| `"invalidTopOffset"`      | int    | Manage topOffset steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| topOffset*1_to_n*       | int    | Manage topOffset to use for each step between minData (or close to minData) with topOffset1 and maxData (or close to maxData) with topOffset*n*<br />Note, can be used with dynPref to shift a view when another is hidden...                                                                                                                                                                                                                                                                           |
-| `"invalidRotationOffset"` | int    | Manage rotationOffset steps if the data is invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| rotationOffset*1_to_n*  | int    | Manage rotationOffset to use for each step between minData (or close to minData) with rotationOffset1 and maxData (or close to maxData) with rotationOffset*n*                                                                                                                                                                                                                                                                                                                                                |
-| `"invalidTextvalue"`*     | string | Manage textvalue if the data in invalid                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| textvalue*1_to_n* *     | string | Manage textvalue to use for each step between minData (or close to minData) with textvalue1 and maxData (or close to maxData) with textvalue*n*<br />Note, can include formatting string if `"dynValue"` is set to true within view                                                                                                                                                                                                                                                                     |
+| Avain                     | tyyppi | kommentti                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"dynData"`               | block  | määrittää lohkon, jossa ovat kaikki näkymissä käytettävät dynaamisen tiedon lohkot. yleensä viimeisen näkymän jälkeen.<br />Kaikkia tämän lohkon sisällä määritettyjä avaimia käytetään avaimen arvona näkymälohkossa:<br />`"dynData": { dynData blocks }`<br />ja jokainen lohko määritetään omalla nimellä ja sen sisällä olevilla avaimilla:<br />`"customName": { one dynData block }`                                                                                                |
+| `"valueKey"`              | string | käytettävän dynaamisen tiedon nimi (yleensä sama kuin siihen liittyvän näkymän avain).<br />Jos sitä ei ole, oletuksena käytetään sen näkymän arvoja, joka käyttää tätä lohkoa. <br />voit esimerkiksi määrittää yhden lohkon akun varauksen prosenttiarvon mukauttamiseen ilman valueKey-avainta ja käyttää sitten samaa lohkoa näkymien uploader_battery ja rig_battery mukauttamiseen                                                                                                             |
+| `"minData"`               | int    | määrittää pienimmän AAPS-tiedon arvon, joka otetaan huomioon: esimerkiksi jos arvo on sgv (sisäisesti mg/dL-yksiköissä) ja minData on 50, kaikki alle 50 mg/dL:n verensokeriarvot asetetaan arvoon 50.<br />- Huomaa, että minData- ja maxData-arvoilla lasketaan dynaamiset arvot (pikseleinä tai asteina).                                                                                                                                                                                                 |
+| `"maxData"`               | int    | määrittää suurimman AAPS-tiedon arvon, joka otetaan huomioon: esimerkiksi jos arvo on sgv (sisäisesti mg/dL-yksiköissä) ja maxData on 330, kaikki yli 330 mg/dL:n verensokeriarvot asetetaan arvoon 330.                                                                                                                                                                                                                                                                                                           |
+| `"leftOffset"`            | block  | Määrittää näkymän vaakasuuntaisen siirron pikseleinä min- ja max-arvojen mukaan.<br />- Se sisältää avaimet `minValue`, `maxValue` ja `invalidValue` (valinnainen)<br />- Jos tieto on pienempi tai yhtä suuri kuin minData, näkymää siirretään minValue pikseliä, ja jos tieto on suurempi tai yhtä suuri kuin maxData, näkymää siirretään maxValue pikseliä<br />Huomaa, että siirto toimii vain, jos näkymässä `leftOffset` on asetettu arvoon true                                           |
+| `"topOffset"`             | block  | Määrittää näkymän pystysuuntaisen siirron pikseleinä min- ja max-arvojen mukaan.<br />- Se sisältää avaimet `minValue`, `maxValue` ja `invalidValue` (valinnainen)<br />- Jos tieto on pienempi tai yhtä suuri kuin minData, näkymää siirretään minValue pikseliä, ja jos tieto on suurempi tai yhtä suuri kuin maxData, näkymää siirretään maxValue pikseliä<br />Huomaa, että siirto toimii vain, jos näkymässä topOffset on asetettu arvoon true                                              |
+| `"rotationOffset"`        | block  | Määrittää näkymän kiertokulman asteina min- ja max-arvojen mukaan.<br />- Se sisältää avaimet `minValue`, `maxValue` ja `invalidValue` (valinnainen)<br />- Jos tieto on pienempi tai yhtä suuri kuin `minData`, näkymä kiertyy `minValue` astetta, ja jos tieto on suurempi tai yhtä suuri kuin `maxData`, näkymä kiertyy `maxValue` astetta<br />Huomaa, että kierto toimii vain, jos näkymässä `rotationOffset` on asetettu arvoon true                                                       |
+| `"dynValue"`*             | block  | Määrittää dynValue-muunnoksen min–max-alueelta min- ja max-arvoihin.<br />- Se sisältää avaimet `minValue`, `maxValue` ja `invalidValue` (valinnainen)<br />- Jos tieto on pienempi tai yhtä suuri kuin `minData`, lähetetty dynValue on minValue (muunnettuna double-arvoksi), ja jos tieto on suurempi tai yhtä suuri kuin `maxData`, laskettu dynValue on maxValue (muunnettuna double-arvoksi)<br />Huomaa, että muunnos toimii vain, jos näkymässä avain `dynValue` on asetettu arvoon true |
+| `"minValue"`              | int    | näkymään käytettävä tulosarvo (avain on käytössä vain leftOffset-, topOffset- tai rotationOffset-lohkossa)                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `"maxValue"`              | int    | näkymään käytettävä tulosarvo (avain on käytössä vain leftOffset-, topOffset- tai rotationOffset-lohkossa)                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `"invalidValue"`          | int    | näkymään käytettävä tulosarvo, jos tieto on virheellinen (avain on käytössä vain leftOffset-, topOffset- tai rotationOffset-lohkossa)                                                                                                                                                                                                                                                                                                                                                                              |
+| `"invalidImage"`          | string | `resource_filename`, jota käytetään ImageView-näkymässä tai TextView-näkymän taustana, jos tieto on virheellinen                                                                                                                                                                                                                                                                                                                                                                                                   |
+| image*1_to_n*           | string | `resource_filename` kuva, jota käytetään jokaisessa askeleessa minDatan (tai sen lähellä) kuvasta `"image1"` maxDatan (tai sen lähellä) kuvaan image*n*<br />Jos lisäät esimerkiksi 5 kuvaa (image1–image5), minDatan ja maxDatan välinen alue jaetaan 5 askeleeseen, ja tiedon arvon mukaan näytetään vastaava kuva                                                                                                                                                                                         |
+| `"invalidFontColor"`      | string | Hallitsee fontColor-askeleita, jos tieto on virheellinen<br />`"#RRGGBB"` tai `"#AARRGGBB"`: väri, jota käytetään, jos vastaanotettu tieto on virheellinen (voi olla läpinäkyvä, jos AA=00)                                                                                                                                                                                                                                                                                                                  |
+| fontColor*1_to_n*       | string | Hallitsee fontColor-askeleita<br />`"#RRGGBB"` tai `"#AARRGGBB"`: väri jokaiselle askeleelle minDatan (tai sen lähellä) arvosta `"fontColor1"` maxDatan (tai sen lähellä) arvoon fontColor*n*                                                                                                                                                                                                                                                                                                                |
+| `"invalidColor"`          | string | Hallitsee taustan värin tai kuvan värin askeleita, jos tieto on virheellinen<br />`"#RRGGBB"` tai `"#AARRGGBB"`: väri, jota käytetään, jos vastaanotettu tieto on virheellinen (voi olla läpinäkyvä, jos AA=00)                                                                                                                                                                                                                                                                                              |
+| color*1_to_n*           | string | Hallitsee taustan värin tai kuvan värin askeleita<br />`"#RRGGBB"` tai `"#AARRGGBB"`: väri jokaiselle askeleelle minDatan (tai sen lähellä) arvosta `"color1"` maxDatan (tai sen lähellä) arvoon color*n*                                                                                                                                                                                                                                                                                                    |
+| `"invalidTextSize"`       | int    | Hallitsee tekstin koon askeleita, jos tieto on virheellinen                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| textsize*1_to_n*        | int    | Hallitsee tekstin kokoa jokaisessa askeleessa minDatan (tai sen lähellä) arvosta `"textsize1"` maxDatan (tai sen lähellä) arvoon textsize*n*                                                                                                                                                                                                                                                                                                                                                                       |
+| `"invalidLeftOffset"`     | int    | Hallitsee leftOffset-askeleita, jos tieto on virheellinen                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| leftOffset*1_to_n*      | int    | Hallitsee leftOffset-arvoa jokaisessa askeleessa minDatan (tai sen lähellä) arvosta `"leftOffset1"` maxDatan (tai sen lähellä) arvoon leftOffset*n*<br />Huom.: voidaan käyttää dynPrefin kanssa näkymän siirtämiseen, kun toinen näkymä on piilossa...                                                                                                                                                                                                                                                      |
+| `"invalidTopOffset"`      | int    | Hallitsee topOffset-askeleita, jos tieto on virheellinen                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| topOffset*1_to_n*       | int    | Hallitsee topOffset-arvoa jokaisessa askeleessa minDatan (tai sen lähellä) arvosta topOffset1 maxDatan (tai sen lähellä) arvoon topOffset*n*<br />Huom.: voidaan käyttää dynPrefin kanssa näkymän siirtämiseen, kun toinen näkymä on piilossa...                                                                                                                                                                                                                                                             |
+| `"invalidRotationOffset"` | int    | Hallitsee rotationOffset-askeleita, jos tieto on virheellinen                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| rotationOffset*1_to_n*  | int    | Hallitsee rotationOffset-arvoa jokaisessa askeleessa minDatan (tai sen lähellä) arvosta rotationOffset1 maxDatan (tai sen lähellä) arvoon rotationOffset*n*                                                                                                                                                                                                                                                                                                                                                        |
+| `"invalidTextvalue"`*     | string | Hallitsee textvalue-arvoa, jos tieto on virheellinen                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| textvalue*1_to_n* *     | string | Hallitsee textvalue-arvoa jokaisessa askeleessa minDatan (tai sen lähellä) arvosta textvalue1 maxDatan (tai sen lähellä) arvoon textvalue*n*<br />Huom.: voi sisältää muotoilumerkkijonon, jos `"dynValue"` on asetettu näkymässä arvoon true                                                                                                                                                                                                                                                                |
 
-**Key added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**Avain lisätty Custom Watchface V2.0:ssa tai uudemmassa (saatavilla AAPS 3.3.0 wear apk:ssa tai uudemmassa)*
 
 (cwf-reference-dyndata-key-values)=
 
-### DynData key values
+### DynData-avainten arvot
 
-| Key value                                                                                   | key      | comment                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"sgv"`<br/>`"sgv_Ext1"` *<br>`"sgv_Ext2"` *                                    | valueKey | default minData = 39 mgdl<br />default maxData = 400 mgdl<br />- Note that real maxData is linked to your sensor and units are always in mgdl for internal values                                                                                     |
-| `"sgvLevel"`<br/>`"sgvLevel_Ext1"` *<br/>`"sgvLevel_Ext2"` *                    | valueKey | default minData = -1 (Hypo)<br />default maxData = 1 (Hyper)<br />if BG is within Range = 0                                                                                                                                                           |
-| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *                 | valueKey | default minData = 1 (double Down)<br />default maxData = 7 (double Up)<br />flat arrow data = 4<br />Error or missing data = 0                                                                                                                  |
-| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                             | valueKey | default minData = -25 mgdl<br />default maxData = 25 mgdl<br />- Note that real min and maxData can be above, and units are always mgdl for internal values                                                                                           |
-| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *                 | valueKey | default minData = -25 mgdl<br />default maxData = 25 mgdl<br />- Note that real min and maxData can be above, and units are always mgdl for internal values                                                                                           |
-| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *             | valueKey | default minData = 0 (Profile Target)<br />default maxData = 2 (Temp Target)<br />Target is adjusted by the loop = 1<br/>Default or missing information = 0                                                                                      |
-| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *                | valueKey | default minData = 0 U<br />default maxData = 500 U                                                                                                                                                                                                          |
-| `"reservoirLevel"`*<br/>`"reservoirLevel_Ext1"` *<br/>`"reservoirLevel_Ext2"` * | valueKey | default minData = 0 (Standard Color)<br/>default maxData = 2 (Urgent Color)<br/>Warning Color = 1                                                                                                                                                     |
-| `"uploader_battery"`                                                                        | valueKey | default minData = 0 %<br />default maxData = 100%                                                                                                                                                                                                           |
-| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *           | valueKey | default minData = 0 %<br />default maxData = 100%                                                                                                                                                                                                           |
-| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *                 | valueKey | default minData = 0 min<br />default maxData = 60 min                                                                                                                                                                                                       |
-| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                                | valueKey | default minData = 0 min<br />default maxData = 28 min<br />- Note that status arrows are in green below 14 min and in red above 14 min so if you put 2 images, you can replace status background with your custom images with default min and maxData |
-| `"day"`                                                                                     | valueKey | default minData = 1<br />default maxData = 31                                                                                                                                                                                                               |
-| `"day_name"`                                                                                | valueKey | default minData = 1<br />default maxData = 7                                                                                                                                                                                                                |
-| `"month"`                                                                                   | valueKey | default minData = 1<br />default maxData = 12                                                                                                                                                                                                               |
-| `"week_number"`                                                                             | valueKey | default minData = 1<br />default maxData = 53                                                                                                                                                                                                               |
+| Avaimen arvo                                                                                | avain    | kommentti                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"sgv"`<br/>`"sgv_Ext1"` *<br>`"sgv_Ext2"` *                                    | valueKey | oletus minData = 39 mg/dL<br />oletus maxData = 400 mg/dL<br />- Huomaa, että todellinen maxData riippuu sensoristasi ja että sisäiset arvot ovat aina mg/dL-yksiköissä                                                             |
+| `"sgvLevel"`<br/>`"sgvLevel_Ext1"` *<br/>`"sgvLevel_Ext2"` *                    | valueKey | oletus minData = -1 (hypo)<br />oletus maxData = 1 (hyper)<br />jos verensokeri on tavoitealueella = 0                                                                                                                              |
+| `"direction"`<br/>`"direction_Ext1"` *<br/>`"direction_Ext2"` *                 | valueKey | oletus minData = 1 (kaksoisnuoli alas)<br />oletus maxData = 7 (kaksoisnuoli ylös)<br />vaakanuolen arvo = 4<br />Virhe tai puuttuva tieto = 0                                                                                |
+| `"delta"`<br/>`"delta_Ext1"` *<br/>`"delta_Ext2"` *                             | valueKey | oletus minData = -25 mg/dL<br />oletus maxData = 25 mg/dL<br />- Huomaa, että todelliset min- ja maxData-arvot voivat olla suurempia ja että sisäiset arvot ovat aina mg/dL-yksiköissä                                              |
+| `"avg_delta"`<br/>`"avg_delta_Ext1"` *<br/>`"avg_delta_Ext2"` *                 | valueKey | oletus minData = -25 mg/dL<br />oletus maxData = 25 mg/dL<br />- Huomaa, että todelliset min- ja maxData-arvot voivat olla suurempia ja että sisäiset arvot ovat aina mg/dL-yksiköissä                                              |
+| `"tempTarget"`*<br/>`"tempTarget_Ext1"` *<br/>`"tempTarget_Ext2"` *             | valueKey | oletus minData = 0 (profiilin tavoite)<br />oletus maxData = 2 (tilapäinen tavoite)<br />Loop on säätänyt tavoitetta = 1<br/>Oletus tai puuttuva tieto = 0                                                                    |
+| `"reservoir"`*<br/>`"reservoir_Ext1"` *<br/>`"reservoir_Ext2"` *                | valueKey | oletus minData = 0 U<br />oletus maxData = 500 U                                                                                                                                                                                          |
+| `"reservoirLevel"`*<br/>`"reservoirLevel_Ext1"` *<br/>`"reservoirLevel_Ext2"` * | valueKey | oletus minData = 0 (normaali väri)<br/>oletus maxData = 2 (kiireellinen väri)<br/>Varoitusväri = 1                                                                                                                                  |
+| `"uploader_battery"`                                                                        | valueKey | oletus minData = 0 %<br />oletus maxData = 100 %                                                                                                                                                                                          |
+| `"rig_battery"`<br/>`"rig_battery_Ext1"` *<br/>`"rig_battery_Ext2"` *           | valueKey | oletus minData = 0 %<br />oletus maxData = 100 %                                                                                                                                                                                          |
+| `"timestamp"`<br/>`"timestamp_Ext1"` *<br/>`"timestamp_Ext2"` *                 | valueKey | oletus minData = 0 min<br />oletus maxData = 60 min                                                                                                                                                                                       |
+| `"loop"`<br/>`"loop_Ext1"` *<br/>`"loop_Ext2"` *                                | valueKey | oletus minData = 0 min<br />oletus maxData = 28 min<br />- Huomaa, että tilanuolet ovat vihreitä alle 14 min ja punaisia yli 14 min. Jos lisäät 2 kuvaa, voit korvata tilan taustan omilla kuvillasi oletusarvoilla min- ja maxData |
+| `"day"`                                                                                     | valueKey | oletus minData = 1<br />oletus maxData = 31                                                                                                                                                                                               |
+| `"day_name"`                                                                                | valueKey | oletus minData = 1<br />oletus maxData = 7                                                                                                                                                                                                |
+| `"month"`                                                                                   | valueKey | oletus minData = 1<br />oletus maxData = 12                                                                                                                                                                                               |
+| `"week_number"`                                                                             | valueKey | oletus minData = 1<br />oletus maxData = 53                                                                                                                                                                                               |
 
-**Key added in Custom Watchface V2.0 or above (available on AAPS 3.3.0 wear apk or above)*
+**Avain lisätty Custom Watchface V2.0:ssa tai uudemmassa (saatavilla AAPS 3.3.0 wear apk:ssa tai uudemmassa)*
 
 (cwf-reference-dynpref-keys)=
 
-### DynPref keys
+### DynPref-avaimet
 
-| Key              | type   | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"dynPref"`      | block  | define the block of all dynamic preference blocks that will be used for the views. Generally after the last view or after the dynData block.<br />All the keys defined within this block will be used as key Value within view block:<br />`"dynPref": { dynPref blocks }`<br />and each block is defined by a custom name and several keys inside:<br />`"customName": { one dynPref block }`                                                                                                                 |
-| `"dynPref"`      | string | *Within a view Block*<br />name of dynamic dynPref block to use (generally same that associated view key or associated preference).                                                                                                                                                                                                                                                                                                                                                                                              |
-| `"dynPref"`      | string | *Within a partial dynData Block included into a dynPref Block*<br />name of dynamic dynPref block to use to complete the dynData block. This allow you to tune a dynData block according to several preferences                                                                                                                                                                                                                                                                                                                  |
-| `"dynPrefColor"` | string | this key is specific to the main block with all main colors (highColor, midColor, lowColor, graph colors...). you will use it if you want to tune main colors according to preferences                                                                                                                                                                                                                                                                                                                                                 |
-| `"prefKey"`      | string | specify the preference key Value that will be used to get user preferences (see [PrefKey values](#cwf-reference-prefkey-values) below). This key should be used within a `dynPref` block.<br />Then according to preference key, the `dynPref`block should contains as many keys than prefKey has values.<br />Note that most of the time preferences are "Boolean" so you should find within the dynPref block these two dynData blocks: <br />`"true": { dynData Block },`<br />`"false": { dynData Block }` |
-| `"true"`         | block  | most preferences will set a boolean `"true"` or `"false"`. You will specify the dynData block to use if preference selected by user is true.<br />Note that if the block also contains a `"dynPref":`key, the dynData block will be merged with other block. This allow you to tune for example color according to one preference, and textsize according to another preference                                                                                                                                                  |
-| `"false"`        | block  | most preferences will set a boolean `"true"` or `"false"`. You will specify the dynData block to use if preference selected by user is false.<br />Note that if the block also contains a `"dynPref":`key, the dynData block will be merged with other block. This allow you to tune for example color according to one preference, and textsize according to another preference                                                                                                                                                 |
+| Avain            | tyyppi | kommentti                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"dynPref"`      | block  | määrittää lohkon, jossa ovat kaikki näkymissä käytettävät dynaamisen asetuksen lohkot. Yleensä viimeisen näkymän tai dynData-lohkon jälkeen.<br />Kaikkia tämän lohkon sisällä määritettyjä avaimia käytetään avaimen arvona näkymälohkossa:<br />`"dynPref": { dynPref blocks }`<br />ja jokainen lohko määritetään omalla nimellä ja sen sisällä olevilla avaimilla:<br />`"customName": { one dynPref block }`                                                                                                  |
+| `"dynPref"`      | string | *Näkymälohkon sisällä*<br />käytettävän dynPref-lohkon nimi (yleensä sama kuin siihen liittyvän näkymän avain tai siihen liittyvä asetus).                                                                                                                                                                                                                                                                                                                                                                                           |
+| `"dynPref"`      | string | *dynPref-lohkoon sisältyvän osittaisen dynData-lohkon sisällä*<br />sen dynPref-lohkon nimi, jolla dynData-lohko täydennetään. Näin voit muokata dynData-lohkoa useiden asetusten mukaan                                                                                                                                                                                                                                                                                                                                             |
+| `"dynPrefColor"` | string | tämä avain koskee vain päälohkoa, jossa ovat kaikki päävärit (highColor, midColor, lowColor, kuvaajan värit...). käytät sitä, jos haluat muokata päävärejä asetusten mukaan                                                                                                                                                                                                                                                                                                                                                                |
+| `"prefKey"`      | string | määrittää asetusavaimen arvon, jolla käyttäjän asetukset haetaan (katso alla [PrefKey-arvot](#cwf-reference-prefkey-values)). Tätä avainta pitää käyttää `dynPref`-lohkon sisällä.<br />Asetusavaimen mukaan `dynPref`-lohkossa pitää sitten olla yhtä monta avainta kuin prefKey-avaimella on arvoja.<br />Huomaa, että useimmiten asetukset ovat totuusarvoja (”Boolean”), joten dynPref-lohkosta löytyy yleensä nämä kaksi dynData-lohkoa: <br />`"true": { dynData Block },`<br />`"false": { dynData Block }` |
+| `"true"`         | block  | useimmat asetukset asettavat totuusarvon `"true"` tai `"false"`. Määrität dynData-lohkon, jota käytetään, jos käyttäjän valitsema asetus on true.<br />Huomaa, että jos lohkossa on myös avain `"dynPref":`, dynData-lohko yhdistetään toiseen lohkoon. Näin voit muokata esimerkiksi väriä yhden asetuksen mukaan ja tekstin kokoa toisen asetuksen mukaan                                                                                                                                                                          |
+| `"false"`        | block  | useimmat asetukset asettavat totuusarvon `"true"` tai `"false"`. Määrität dynData-lohkon, jota käytetään, jos käyttäjän valitsema asetus on false.<br />Huomaa, että jos lohkossa on myös avain `"dynPref":`, dynData-lohko yhdistetään toiseen lohkoon. Näin voit muokata esimerkiksi väriä yhden asetuksen mukaan ja tekstin kokoa toisen asetuksen mukaan                                                                                                                                                                         |
 
 (cwf-reference-prefkey-values)=
 
-### PrefKey values
+### PrefKey-arvot
 
-All keys included into [Preference keys](#cwf-reference-preference-keys) chapter above can be used to tune view parameters
+Kaikkia yllä olevan luvun [Asetusavaimet](#cwf-reference-preference-keys) avaimia voi käyttää näkymän parametrien muokkaamiseen
 
-You can also use these additional keys below included into AAPS (Custom) specific parameters:
+Voit myös käyttää näitä alla olevia lisäavaimia, jotka sisältyvät AAPS (Custom) -kellotaulun omiin parametreihin:
 
-| Key                   | type    | comment                                                                                                                                                                                                                                                                                                                                                             |
-| --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"key_units"`         | boolean | *true*: if units selected on AAPS is mgdl<br />*false*: if units selected on AAPS is mmol                                                                                                                                                                                                                                                                     |
-| `"key_dark"`          | boolean | *true*: to use a dark background<br />*false*: to use a light background<br />Note: this parameter is often used in previous AAPS watchfaces (AAPS, AAPS V2...)                                                                                                                                                                                         |
-| `"key_match_divider"` | boolean | *true*: divider included into AAPS, AAPS v2 watchfaces will not be visible<br />*false*: divider included into AAPS, AAPS v2 watchfaces will be visible<br />Note: this setting is often combine with dark preference (using `dynPref` key into `dynData`block) to set text color (and background) on the same or opposite color than dark parameter... |
+| Avain                 | tyyppi  | kommentti                                                                                                                                                                                                                                                                                                                                                            |
+| --------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"key_units"`         | boolean | *true*: jos AAPS:ssä valittu yksikkö on mg/dL<br />*false*: jos AAPS:ssä valittu yksikkö on mmol/L                                                                                                                                                                                                                                                             |
+| `"key_dark"`          | boolean | *true*: tumma tausta<br />*false*: vaalea tausta<br />Huom.: tätä parametria käytetään usein aiemmissa AAPS-kellotauluissa (AAPS, AAPS V2...)                                                                                                                                                                                                            |
+| `"key_match_divider"` | boolean | *true*: erotin sisältyy AAPS:ään, AAPS v2 -kellotaulut eivät näy<br />*false*: erotin sisältyy AAPS:ään, AAPS v2 -kellotaulut näkyvät<br />Huom.: tätä asetusta yhdistetään usein Tumma-asetukseen (käyttämällä avainta `dynPref` lohkossa `dynData`), jotta tekstin väri (ja tausta) asetetaan samaksi tai vastakkaiseksi kuin Tumma-parametrin väri... |

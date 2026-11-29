@@ -2,8 +2,8 @@
 
 ```{admonition} This is NOT a medical advice
 :class: warning
-Please work with your care team for support and advice on your diabetes management.</br>
-Use this guide only once you have [set up your **Profile** correctly](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md), following all **AAPS** objectives.
+Tee diabeteksesi hoitoon liittyvää yhteistyötä hoitotiimisi kanssa ja pyydä heiltä tukea ja neuvoja.</br>
+Käytä tätä opasta vasta, kun olet [määrittänyt **profiilisi** oikein](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md) ja suorittanut kaikki **AAPS**:n tehtävät.
 ```
 
 This guide explains the logic of the OpenAPS algorithm results with a given __Profile__, and provides information about which values in **AAPS** may be adjusted when certain situations or patterns are observed. The suggestions about basal testing below may diverge from what your care team advises.
@@ -16,7 +16,7 @@ Using **closed loop** may make basal testing easier and may significantly reduce
 2. Carefully observe and compare, **over several days**, what is happening with your __BG__ and __IOB__.
 3. Keep an eye out for patterns with **AAPS** that happen around the same time (almost) everyday.
 4. It's important to do this over several days. Poor results tend to be yielded from using data observed on a single day to make __Profile’s__ adjustment decisions.
-5. After you have observed a repeatable pattern of behavior, e.g. at 1PM you see a spike in __BG__ or a negative __IOB__ value, only then start to make small changes to your __Profile__.
+5. Vasta kun olet havainnut toistuvan kaavan, esim. verensokerisi (__VS__) nousee piikkiin klo 13 tai __IOB__-arvo on negatiivinen, aloita pienet muutokset __profiiliisi__.
 6. It's important to limit the changes you make to one thing at a time. E.g. increase your basal by 10% around 1PM.
 7. After every change, it's important to monitor the impact on your __BG__ and __IOB__ for the next few days.
 8. Repeat this pattern, observe, decide, tweak again if needed
@@ -29,7 +29,7 @@ Don't rush, go slow!
 - **Turn <u>OFF</u> all [automations](../DailyLifeWithAaps/Automations.md)**
 - **Turn <u>OFF</u> [DynISF](#Open-APS-features-DynamicISF), [AutoISF](#Open-APS-features-auto-isf), [AutoSens](#Open-APS-features-autosens)** so that they will not try to adapt your profile.
 - Do not make manual user actions (manual bolus, temp targets etc…) while testing: let the system use the **Profile** settings only.
-- For the [additional graphs](#AapsScreens-section-g-additional-graphs): on graph 1, use Insulin On Board and Basal. On graph 2, use Carbs On Board (and Sensitivity change). On graph 3, use Deviations and Blood Glucose Impact. When asking for advice, always include those on your screenshots.
+- [Lisäkuvaajia](#AapsScreens-section-g-additional-graphs) varten: käytä kuvaajassa 1 kohtia ”Aktiivinen insuliini” ja ”Basaali”. Käytä kuvaajassa 2 kohtaa ”Aktiiviset hiilihydraatit” (ja ”Herkkyyden muutos”). Käytä kuvaajassa 3 kohtia ”Poikkeamat” ja ”Vaikutus verensokeriin”. When asking for advice, always include those on your screenshots.
 - COB=0[*](#profiletuning-cob-zero)
 
 Other considerations that should ideally be avoided, as they influence the data and can lead to poor conclusions:
@@ -92,7 +92,7 @@ If you observe the following patterns after a few days, consider the following c
 ![Stuck High](../images/troubleshooting/profiletuning/StuckHigh.png)
 
 - __Profile__ basal might not be strong enough (**SMBs** do not have enough "basal stock" to use)
-- A security ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) might have kicked in and is limiting insulin injection. Verify in the **APS** plugin screen (**Configuration → APS → Open plugin**); see [SMB](#Open-APS-features-super-micro-bolus-smb).
+- A security ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) might have kicked in and is limiting insulin injection. Tarkista asia **APS**-lisäosan näkymästä (**Kokoonpano → APS → Avaa lisäosa**); katso [SMB](#Open-APS-features-super-micro-bolus-smb).
 - Technical issue: site absorption, infusion set, ...
 
 ### Stuck Low
@@ -127,7 +127,7 @@ If you observe the following patterns after a few days, consider the following c
 
 1. First, you need the correct default basal settings in your **Profile**.
 2. Start on target, better without negative IOB.
-3. Record the total insulin given in **Manage → Pump** (or pump history) and call it Start insulin. Very accurately measure a known portion of carbs, and record the start time and Start IOB. Then enter carbs and bolus information into **AAPS** using the wizard (with the current configured I:C). Don't forget to eat the carbs ;)
+3. Kirjaa annetun insuliinin kokonaismäärä kohdasta **Hallinta → Pumppu** (tai pumpun historiasta) ja kutsu sitä aloitusinsuliiniksi (Start insulin). Very accurately measure a known portion of carbs, and record the start time and Start IOB. Then enter carbs and bolus information into **AAPS** using the wizard (with the current configured I:C). Don't forget to eat the carbs ;)
 4. After some hours, when COB=0[*](#profiletuning-cob-zero) and you're back on target, record end time, and note down the End IOB, check the total insulin given as before and call it End insulin. *NOTE: The time frame is NOT important, as long as it is longer than your digestion*
 5. From the difference between Start and End insulin amount, subtract/add the difference end IOB - start IOB. Then subtract the basal insulin calculated from your **Profile's** settings.
 6. If __BG__ is in target, you'll have the total insulin used to “digest” your carbs. Calculate your **I:C**.

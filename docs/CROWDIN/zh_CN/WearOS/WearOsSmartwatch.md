@@ -1,79 +1,79 @@
-# Set up AAPS on your Wear OS watch
+# 在您的 Wear OS 手表上设置 AAPS
 
-The instructions below apply to the **AAPS Wear** apk that you need to build. If you haven’t built it yet, see the linked guide [here](../WearOS/BuildingAapsWearOS.md). When building, make sure to use the same keystore file that you used for the phone **AAPS** apk.
+以下说明适用于您需要自己构建的 **AAPS Wear** apk。如果您还没有构建它，请参阅[此处](../WearOS/BuildingAapsWearOS.md)的指南。构建时，请务必使用与手机 **AAPS** apk 相同的密钥库（keystore）文件。
 
-You can also use some of the information for the **AAPSClient** and **PumpControl** **Wear** apk. Each **Wear** app will communicate with its matching phone app. 例如：AAPSClient Wear应用可用于显示AAPSClient数据，而不是AAPS数据。 When several client flavors (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) are installed side by side, each one's tiles carry a small header in that flavor's accent colour so you can tell them apart while swiping.
+其中部分信息也适用于 **AAPSClient** 和 **PumpControl** 的 **Wear** apk。每个 **Wear** 应用都会与其对应的手机应用通讯。例如：**AAPSClient Wear** 应用可用于显示 **AAPSClient** 的数据，而不是 **AAPS** 的数据。当同时安装了多个客户端版本（**AAPSClient**、**AAPSClient2**、**AAPSClient3**）时，每个版本的卡片上都有一个使用该版本强调色的小标题，这样您在滑动时就能区分它们。
 
 ## Wear OS版本与兼容性
 
 (wearos-watchface-changes)=
 
-### Wear OS watch face changes (impact on AAPS watchfaces)
+### Wear OS 表盘的变化（对 AAPS 表盘的影响）
 
 ```{admonition} Why newer Wear OS watches break AAPS watchfaces
 :class: warning
 
-In June 2025 Google [announced changes](https://android-developers.googleblog.com/2025/06/upcoming-changes-to-wear-os-watch-faces.html) that phase out the legacy watch face engine (the AndroidX / Wearable Support Library, or "WSL", engine) in favour of the newer declarative **Watch Face Format**. The **AAPS** custom watchfaces are built on the legacy engine, so the newer the Wear OS version, the more likely an AAPS watchface is to misbehave or stop working.
+2025 年 6 月，Google [宣布了变更](https://android-developers.googleblog.com/2025/06/upcoming-changes-to-wear-os-watch-faces.html)：逐步淘汰旧的表盘引擎（AndroidX / Wearable Support Library，即 “WSL” 引擎），改用较新的声明式 **Watch Face Format**（表盘格式）。 **AAPS** 自定义表盘是基于旧引擎构建的，因此 Wear OS 版本越新，AAPS 表盘出现异常或停止工作的可能性就越大。
 
-This affects the **watchfaces** specifically — AAPS **complications**, tiles and remote-control functions are not impacted. It is also why **a firmware/system update on a Wear OS watch can break AAPS watchfaces**, and a watch cannot be rolled back to an older Wear OS version afterwards. If your AAPS watchface currently works, **disable automatic watch updates**.
+这只影响**表盘**本身，AAPS **小工具**、卡片和远程控制功能不受影响。这也是为什么 **Wear OS 手表的固件/系统更新可能会使 AAPS 表盘无法使用**，而且更新后手表无法回退到旧的 Wear OS 版本。如果您的 AAPS 表盘目前工作正常，请**关闭手表的自动更新**。
 ```
 
-The table below summarises how Google's change affects the AAPS (legacy-engine) watchfaces by Wear OS version:
+下表按 Wear OS 版本总结了 Google 的变更对 AAPS（旧引擎）表盘的影响：
 
-| Wear OS version         | Base Android | API level | Impact on AAPS (legacy) watchfaces                                                                                                                                                          |
-| ----------------------- | ------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16   | 36        | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, or the AAPS V4 complications watchface |
-| Wear OS 5               | Android 14   | 34        | **Severe** — active (interactive) mode often fails, complications freeze, animations stop                                                                                                   |
-| Wear OS 4               | Android 13   | 33        | **Moderate** — throttling, missed updates, partial failures                                                                                                                                 |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11   | 30        | **Low** — legacy engine still supported                                                                                                                                                     |
+| Wear OS 版本              | 基础 Android 版本 | API 级别 | 对 AAPS（旧版）表盘的影响                                                                                       |
+| ----------------------- | ------------- | ------ | ----------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16    | 36     | **旧版表盘不再可用** - AAPS 会改为安装一个 [Watch Face Format 表盘](#wearos-aaps-v4-watchface)：您的自定义表盘，或 AAPS V4 小工具表盘 |
+| Wear OS 5               | Android 14    | 34     | **严重** - 活动（交互）模式经常失败，小工具停止更新，动画停止                                                                    |
+| Wear OS 4               | Android 13    | 33     | **中等** - 被限速、漏掉更新、部分功能失败                                                                              |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11    | 30     | **低** - 仍支持旧引擎                                                                                        |
 
-If your watch runs a version where AAPS watchfaces are unreliable, you can instead display AAPS data through **complications** on a compatible watchface, or use [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) with a complication, fed by the [External Companion Apps](#external-companion-apps) plugin of **AAPS**. On **Wear OS 6 and newer**, AAPS installs a replacement watchface built in the new format — see below.
+如果您的手表运行的版本上 AAPS 表盘不可靠，您可以改为在兼容的表盘上通过**小工具**显示 AAPS 数据，或者使用 [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) 配合小工具，数据由 **AAPS** 的[外部配套应用](#external-companion-apps)插件提供。在 **Wear OS 6 及更新版本**上，AAPS 会安装一个用新格式构建的替代表盘，见下文。
 
 (wearos-aaps-v4-watchface)=
 
-### Wear OS 6 and newer — the watchface AAPS installs
+### Wear OS 6 及更新版本：AAPS 安装的表盘
 
-Watches running **Wear OS 6 or newer** cannot run the classic AAPS watchfaces as watchfaces. For these watches the AAPS watch app brings two watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which of the two is on the watch:
+运行 **Wear OS 6 或更新版本**的手表无法把经典的 AAPS 表盘作为表盘运行。对于这些手表，AAPS 手表应用带有两个用 Google 新的 **Watch Face Format** 构建的表盘。 Wear OS 只允许一个应用安装**一个**表盘，因此您需要选择手表上使用两个中的哪一个：
 
-- **Custom watchface** (default): shows the custom watchface you loaded from the phone with **Load Watchface** (see [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface)). The watch draws your design as a picture, so every existing custom watchface works. The complication slots a custom watchface may define are **not available** in this picture, because Wear OS only delivers complication data to a real watchface. Long-press the face to reach its one setting: whether the always-on display shows a plain clock or your own design, dimmed.
-- **Complications watchface** (the **AAPS V4** watchface): its **seven complication slots** come **preconfigured with AAPS data**: BG value, IOB, COB, the [BG Graph complication](#Watchfaces-complications), basal rate / temp target, and the **Running Mode** icon in the top-left slot (tap it to change the loop mode from the watch). Tap the time at the top to open the watch's alarm app. You can change what each slot shows in the watch face editor.
+- **自定义表盘**（默认）：显示您在手机上用**加载表盘**加载的自定义表盘（见[更改为 AAPS 表盘](#WearOS_changing-to-AAPS-watchface)）。手表把您的设计作为一张图片绘制，因此所有现有的自定义表盘都能使用。自定义表盘可能定义的小工具位置在这张图片中**不可用**，因为 Wear OS 只向真正的表盘提供小工具数据。长按表盘可进入它唯一的设置：息屏显示时显示普通时钟，还是显示调暗的您自己的设计。
+- **小工具表盘**（**AAPS V4** 表盘）：它的**七个小工具位置**已**预先配置好 AAPS 数据**：血糖值、IOB、COB、[血糖图表小工具](#Watchfaces-complications)、基础率 / 临时目标，以及左上角位置的**运行模式**图标（点击它可以在手表上更改闭环模式）。点击顶部的时间可以打开手表的闹钟应用。您可以在表盘编辑器中更改每个位置显示的内容。
 
-You choose on the phone: open the **Wear** plugin and, under **Watchface installed on watch**, select one of the two. This card is only shown while a Wear OS 6 or newer watch is connected. **AAPS** asks you to confirm, because the watch replaces its face immediately. Switching away from the **Complications watchface** also resets the complications you changed in the watch face editor back to the defaults, and the confirmation says so. While the **Complications watchface** is selected, the custom watchface buttons are hidden and a preview of the face is shown instead. If you load a custom watchface while the **Complications watchface** is selected, **AAPS** reminds you to switch to **Custom watchface** to see it on the watch.
+在手机上选择：打开 **手表**（Wear）插件，在 **表盘已安装到手表** 下选择两者之一。只有在连接了 Wear OS 6 或更新版本的手表时，才会显示此卡片。 **AAPS** 会要求您确认，因为手表会立即更换表盘。从**小工具表盘**切换到其他表盘时，您在表盘编辑器中更改过的小工具也会恢复为默认值，确认提示中会说明这一点。选择**小工具表盘**时，自定义表盘的按钮会被隐藏，改为显示表盘的预览。如果您在选择了**小工具表盘**时加载了自定义表盘，**AAPS** 会提醒您切换到**自定义表盘**，才能在手表上看到它。
 
-- The selected watchface is **installed and activated automatically** the first time the AAPS watch app runs on such a watch, and it is **updated automatically** together with the watch app.
-- If you removed the watchface, an **Install watchface** entry appears at the bottom of the watch's AAPS **main menu** — tap it to reinstall.
+- AAPS 手表应用第一次在这类手表上运行时，所选的表盘会**自动安装并激活**，并会随手表应用一起**自动更新**。
+- 如果您删除了表盘，手表上 AAPS **主菜单**的底部会出现**安装表盘**一项，点击它即可重新安装。
 
-While a watch running Wear OS 5 or older is connected, the **Watchface installed on watch** card is not shown at all (the mechanism it relies on requires Wear OS 6); the classic watchfaces run there as before.
+连接的是运行 Wear OS 5 或更旧版本的手表时，**表盘已安装到手表**卡片完全不会显示（它所依赖的机制需要 Wear OS 6）；经典表盘在那里照常运行。
 
 (wearos-complications-watchface-setup)=
 
-### Complications watchface — recommended setup
+### 小工具表盘：推荐设置
 
-The **Complications watchface** has seven complication slots. Long-press the watchface, tap **Customize**, and pick a data source for each slot. The slots are numbered as in the watch face editor: **1** left, **2** centre, **3** right, **4** the graph, **5** bottom, **6** top-left and **7** top-right.
+**小工具表盘**有七个小工具位置。长按表盘，点击**自定义**，然后为每个位置选择一个数据来源。位置的编号与表盘编辑器中相同：**1** 左，**2** 中，**3** 右，**4** 图表，**5** 底部，**6** 左上，**7** 右上。
 
-| Default setup                                                                                   | Alternative setup                                                                                       |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| ![Complications watchface, default setup](../images/wearos/complications_watchface_default.png) | ![Complications watchface, alternative setup](../images/wearos/complications_watchface_alternative.png) |
+| 默认设置                                                                | 备选设置                                                                    |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| ![小工具表盘，默认设置](../images/wearos/complications_watchface_default.png) | ![小工具表盘，备选设置](../images/wearos/complications_watchface_alternative.png) |
 
-| Slot | Position  | Default                                                             | Alternative                           |
-| ---- | --------- | ------------------------------------------------------------------- | ------------------------------------- |
-| 1    | Left      | IoB Icon                                                            | CoB & IoB                             |
-| 2    | Centre    | Blood Glucose                                                       | Blood Glucose                         |
-| 3    | Right     | CoB Icon                                                            | BR & Target                           |
-| 4    | Graph     | BG Graph                                                            | BG Graph                              |
-| 5    | Bottom    | BR & Target                                                         | Uploader/Phone Battery                |
-| 6    | Top-left  | Running mode                                                        | Running mode                          |
-| 7    | Top-right | Uploader/Phone Battery, or an app shortcut to **AAPS Snooze Alert** | App shortcut to **AAPS Snooze Alert** |
+| 位置 | 位置 | 默认                              | 备选                   |
+| -- | -- | ------------------------------- | -------------------- |
+| 1  | 左  | IoB 图标                          | CoB & IoB            |
+| 2  | 中  | 血糖                              | 血糖                   |
+| 3  | 右  | CoB 图标                          | 基础率 & 目标             |
+| 4  | 图表 | 血糖图表                            | 血糖图表                 |
+| 5  | 底部 | 基础率 & 目标                        | 上传器/手机电池             |
+| 6  | 左上 | Running mode                    | Running mode         |
+| 7  | 右上 | 上传器/手机电池，或 **AAPS 警报延后**的应用快捷方式 | **AAPS 警报延后**的应用快捷方式 |
 
-The **AAPS Snooze Alert** shortcut is picked from the watch's own **App shortcut** complications. Tapping it snoozes the alarm that is sounding on the phone.
+**AAPS 警报延后**快捷方式要从手表自带的**应用快捷方式**小工具中选择。点击它会延后手机上正在响的警报。
 
 ```{tip}
-Turn on **Always-on display** on the watch (**Settings** > **Display**). The watchface then keeps showing your glucose when the wrist is down, instead of a blank or a plain clock.
+在手表上打开 **息屏显示**（**设置** > **显示**）。这样，手腕放下时表盘仍会显示您的血糖，而不是黑屏或普通时钟。
 ```
 
 ```{admonition} No complication data while the watch is locked
 :class: note
-If a **Lock type** is set under **Settings** > **Security and privacy**, the watch hides complication data while it is locked, and the watchface shows empty slots until you unlock it. To keep the data visible, turn off **Hide information** in the same menu.
+如果在 **设置** > **安全和隐私** 下设置了 **锁定类型**，手表锁定时会隐藏小工具数据，表盘上的位置会显示为空，直到您解锁。要让数据保持可见，请在同一菜单中关闭 **隐藏信息**。
 ```
 
 ### Wear OS 3
@@ -83,48 +83,48 @@ If a **Lock type** is set under **Settings** > **Security and privacy**, the wat
 
 (BuildingAapsWearOs-WearOS5)=
 
-### Wear OS 4 and Wear OS 5
+### Wear OS 4 和 Wear OS 5
 
-Example: Galaxy Watch 4, 5, 6, 7 and Ultra or Pixel Watch that have **not** been updated to Wear OS 6 yet. Check the version under **Settings** > **About watch** > **Software**.
+例如：**尚未**更新到 Wear OS 6 的 Galaxy Watch 4、5、6、7 和 Ultra，或 Pixel Watch。请在 **设置** > **关于手表** > **软件** 下查看版本。
 
-Install the **AAPS Wear** apk using [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) (for Wear OS 5 follow [this video](https://www.youtube.com/watch?v=yef_qGvcCnk)). All **AAPS Wear** functions work, but the classic **AAPS** watchfaces are limited as described in the table above: throttled on Wear OS 4, often failing on Wear OS 5.
+使用 [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) 安装 **AAPS Wear** apk（Wear OS 5 请参考[此视频](https://www.youtube.com/watch?v=yef_qGvcCnk)）。所有 **AAPS Wear** 功能都可以使用，但经典的 **AAPS** 表盘会受到上表所述的限制：在 Wear OS 4 上被限速，在 Wear OS 5 上经常失败。
 
 ```{admonition} Wear OS 5
 :class: warning
-On Wear OS 5 the AAPS watchface has to be selected with Wear Installer 2 right after installing the Wear app: the installer offers the **AAPS (Custom)** watchface at the end of the installation. If you accidentally switch to another watchface, repeat the installation. Changing the watchface settings (Dark, Matching divider, etc.) may not be possible.
+在 Wear OS 5 上，必须在安装 Wear 应用后立即用 Wear Installer 2 选择 AAPS 表盘：安装结束时，安装程序会提供 **AAPS（自定义）** 表盘。如果您不小心切换到了其他表盘，请重新安装一次。可能无法更改表盘设置（深色、匹配分隔线等）。
 
-If the classic watchface currently works for you, **disable automatic watch updates**: the next firmware update is likely to break it. If you update to Wear OS 6 anyway, read the section above: **AAPS** then installs its own watchface in the new format.
+如果经典表盘目前可以正常使用，请**关闭手表的自动更新**：下一次固件更新很可能会使它无法使用。如果您仍然更新到了 Wear OS 6，请阅读上面的部分：**AAPS** 随后会安装它自己的新格式表盘。
 ```
 
-If the watchface is too unreliable, consider [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) with a complication instead. It needs the [External Companion Apps](#external-companion-apps) plugin enabled in **AAPS**.
+如果表盘太不可靠，可以考虑改用 [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) 配合小工具。它需要在 **AAPS** 中启用[外部配套应用](#external-companion-apps)插件。
 
-### Wear OS 6 and newer
+### Wear OS 6 及更新版本
 
-Example: Galaxy Watch 4 and newer with One UI 8 Watch, Pixel Watch after the 2025 update. Most Galaxy and Pixel watches have received this update.
+例如：使用 One UI 8 Watch 的 Galaxy Watch 4 及更新型号，2025 年更新后的 Pixel Watch。大多数 Galaxy 和 Pixel 手表都已收到此更新。
 
-Install the **AAPS Wear** apk using [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV). The classic watchfaces are not available; **AAPS** installs the watchface selected on the phone automatically, see [the watchface AAPS installs](#wearos-aaps-v4-watchface). No limitation in **AAPS Wear** operations.
+使用 [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) 安装 **AAPS Wear** apk。经典表盘不可用；**AAPS** 会自动安装在手机上选择的表盘，见 [AAPS 安装的表盘](#wearos-aaps-v4-watchface)。 **AAPS Wear** 功能无限制。
 
-## How to set up a Samsung Galaxy Watch 4 smartwatch with **AAPS**
+## 如何将 Samsung Galaxy Watch 4 智能手表与 **AAPS** 配合设置
 
 本节假设您完全不了解智能手表，并为您提供有关热门手表**Galaxy Watch 4**的基本指导，随后是逐步在手表上安装**AAPS**的指南。
 
-_This guide was written for a Galaxy Watch running Wear OS 3._ On Wear OS 4 and later the watch asks for a **pairing code** when a phone or computer connects over ADB. Wear Installer 2 and the terminal procedure [below](#BuildingAapsWearOs-WearOS5-TShoot) both support it.
+_本指南是针对运行 Wear OS 3 的 Galaxy Watch 编写的。_在 Wear OS 4 及更新版本上，当手机或电脑通过 ADB 连接时，手表会要求输入**配对码**。 Wear Installer 2 和[下文](#BuildingAapsWearOs-WearOS5-TShoot)的终端步骤都支持这一点。
 
 这里是针对[Galaxy Watch 5](https://www.youtube.com/watch?v=Y5upzOIxwTU)和[Galaxy Watch 6](https://www.youtube.com/watch?v=D6bq20KzPW0)的基本设置指南。
 
 ## 智能手表基本操作
 
-After basic setup of your watch according to the video above, go to the playstore on the phone and download the following apps: "Galaxy Wearable", “Samsung” and either “Easy Fire tools” or "Wear Installer 2".
+按照上面的视频完成手表的基本设置后，在手机上进入 Play 商店并下载以下应用： “Galaxy Wearable”、“Samsung”，以及 “Easy Fire tools” 或 “Wear Installer 2” 二者之一。
 
 YouTube上有许多第三方视频可以帮助您熟悉新智能手表，例如：
 
 [https://www.youtube.com/watch?v=tSVkqWNmO2c](https://www.youtube.com/watch?v=tSVkqWNmO2c)
 
-“Galaxy Wearable”应用中也包含有说明手册部分。在手机上打开Galaxy Wearable，搜索手表，尝试将手表与手机配对。 Depending on your version, this may prompt you to install one more app, “galaxy watch 4 plugin”, from the playstore (takes a while to download). 在手机上安装此应用，然后再次尝试在Wearable应用中配对手表和手机。完成一系列菜单并勾选各种偏好设置。
+“Galaxy Wearable”应用中也包含有说明手册部分。在手机上打开Galaxy Wearable，搜索手表，尝试将手表与手机配对。根据您的版本，系统可能会提示您从 Play 商店再安装一个应用 “galaxy watch 4 plugin”（下载需要一段时间）。在手机上安装此应用，然后再次尝试在Wearable应用中配对手表和手机。完成一系列菜单并勾选各种偏好设置。
 
 ## 设置Samsung账户
 
-您需要确保用于设置Samsung账户的电子邮件账户的出生日期表明用户年满13岁，否则Samsung权限将非常难以批准。如果您为未满13岁的孩子提供了一个Gmail账户，并且正在使用该电子邮件地址，则不能简单地将其更改为成人账户。 One way around this is to modify the current date-of-birth to make the current age 12 years and 364 days old. 第二天，账户将转换为成人账户，您可以继续设置Samsung账户。
+您需要确保用于设置Samsung账户的电子邮件账户的出生日期表明用户年满13岁，否则Samsung权限将非常难以批准。如果您为未满13岁的孩子提供了一个Gmail账户，并且正在使用该电子邮件地址，则不能简单地将其更改为成人账户。一种解决方法是修改当前出生日期，使其当前年龄为12岁364天。第二天，账户将转换为成人账户，您可以继续设置Samsung账户。
 
 (remote-control-transferring-the-aaps-wear-app-onto-your-aaps-phone)=
 
@@ -132,16 +132,16 @@ YouTube上有许多第三方视频可以帮助您熟悉新智能手表，例如�
 
 您可以通过以下方式之一将Wear.apk从Android Studio加载到手机上：
 
-a) 使用USB电缆将AAPS Wear apk文件放到手机上，然后“侧载”到手表上。将Wear.apk通过USB传输到手机的下载文件夹中；或
+a) 使用 USB 数据线将 **AAPS** wear apk 文件放到手机上，然后“侧载”到手表上。将Wear.apk通过USB传输到手机的下载文件夹中；或
 
 b) 将Wear.apk从Android Studio剪切并粘贴到您的Gdrive上。
 
 
-To side-load AAPS onto the watch You can use either: 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge (ADB) Here we recommend Wear Installer 2, because the instructions and process in the video are so clear and well-explained. If Wear Installer 2 does not work for you, try Easy Fire Tools or ADB, both described below.
+您可以使用以下任一工具将 AAPS 侧载到手表上： 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge（ADB） 这里我们推荐 Wear Installer 2，因为视频中的说明和流程非常清楚，讲解得很好。如果 Wear Installer 2 对您不起作用，请尝试 Easy Fire Tools 或 ADB，两者在下文中都有介绍。
 
 ### Using Wear Installer 2 to side-load **AAPS** Wear from the phone onto the watch
 
- ![Wear Installer 2 app icon](../images/wearos/wear_installer2_icon.png)
+ ![Wear Installer 2 应用图标](../images/wearos/wear_installer2_icon.png)
 
 Wear Installer 2由[Malcolm Bryant](https://www.youtube.com/@Freepoc)开发，可以从Google Play下载到您的手机上，并可用于将AAPS Wear应用侧载到手表上。该应用包含一个方便的“如何侧载”的[视频](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV)。
 
@@ -149,44 +149,44 @@ Wear Installer 2由[Malcolm Bryant](https://www.youtube.com/@Freepoc)开发，�
 对于Wear OS 5手表，请参考[此视频](https://www.youtube.com/watch?v=yef_qGvcCnk)。故障排查见[下文](#BuildingAapsWearOs-WearOS5-TShoot)。
 ```
 
-This provides all the necessary detail (best to open the video on a separate device so you can watch it while setting up the phone).
+视频提供了所有需要的细节（最好在另一台设备上打开视频，这样您可以边看边设置手机）。
 
 如视频中所述，完成后，请关闭手表上的ADB调试，以避免耗尽智能手表的电池。
 
 Wear OS 5以下设备可选方案：
 
-### Use Easy Fire tools to side-load the **AAPS** wear on the watch
+### 使用 Easy Fire tools 将 **AAPS** wear 侧载到手表上
 
-1)   Download _[Easy Fire Tools](https://play.google.com/store/apps/details?id=de.agondev.easyfiretools&hl=en)_ from the Play Store onto phone
+1)   从 Play 商店将 _[Easy Fire Tools](https://play.google.com/store/apps/details?id=de.agondev.easyfiretools&hl=en)_ 下载到手机上
 
 ![image](../images/wearos/easyfire01.png)
 
-2)  Make yourself a developer in the watch (once set up and connected to phone):
+2)  在手表上开启开发者模式（手表设置完成并连接到手机之后）：
 
-Go to **Settings** > **System** > **About** > **Versions** (the menu names vary between watch brands — on some watches it is **About watch** > **Software info** > **Software version**).
+进入 **设置** > **系统** > **关于** > **版本**（不同品牌手表的菜单名称不同，在某些手表上是 **关于手表** > **软件信息** > **软件版本**）。
 
 ![image](../images/wearos/easyfire02.png)
 
-Rapidly tap on **Build number** (or **Software version**) several times until a message tells you that you are now a developer.
+快速点击 **版本号**（或 **软件版本**）几次，直到出现提示，告诉您已处于开发者模式。
 
 ![image](../images/wearos/easyfire03.png)
 
-Go back to **Settings** > **System**: a new **Developer options** menu is now shown.
+返回 **设置** > **系统**：现在会显示一个新的 **开发者选项** 菜单。
 
-In **Developer options**, turn on **ADB debugging** and **Wireless debugging**, and confirm the prompts. Wireless debugging then shows the watch's **IP address & Port**, something like: **192.168.1.214** : 5555. You only need the IP address (here **192.168.1.214**), not the port number after the colon. Note that the IP address can change, for example every time you change to a new phone handset for AAPS.
+在 **开发者选项** 中，打开 **ADB 调试** 和 **无线调试**，并确认提示。随后，无线调试会显示手表的 **IP 地址和端口**，类似于：**192.168.1.214** : 5555。您只需要 IP 地址（这里是 **192.168.1.214**），不需要冒号后面的端口号。请注意，IP 地址可能会变化，例如每次您为 AAPS 换用新手机时。
 
 ![image](../images/wearos/easyfire04.png)
 
-STEP 3)     Enter IP address _e.g._ **192.168.1.214** into Easy Fire tools on the phone (go into the left hamburger, settings and enter the IP address).
+第 3 步）在手机上的 Easy Fire tools 中输入 IP 地址，_例如_ **192.168.1.214**（打开左侧的汉堡菜单，进入设置并输入 IP 地址）。
 
 ![image](../images/wearos/easyfire05.png)
 
-然后点击右上角的插头插座图标。 It will turn green when connected.
+然后点击右上角的插头插座图标。连接成功后会变成绿色。
 
 ![image](../images/wearos/easyfire06.png)
 
 
-STEP 4) Follow the instructions [here](https://wearablestouse.com/blog/2022/01/04/install-apps-apk-samsung-galaxy-watch-4/?utm_content=cmp-true) to side-load (i.e. transfer)  aaps-wear.apk onto the smartwatch using Easy Fire tools
+第 4 步）按照[此处](https://wearablestouse.com/blog/2022/01/04/install-apps-apk-samsung-galaxy-watch-4/?utm_content=cmp-true)的说明，使用 Easy Fire tools 将 aaps-wear.apk 侧载（即传输）到智能手表上
 
 
 ![image](../images/wearos/easyfire07.png)
@@ -194,31 +194,31 @@ STEP 4) Follow the instructions [here](https://wearablestouse.com/blog/2022/01/0
 
 (BuildingAapsWearOs-WearOS5-TShoot)=
 
-### Using the terminal
-Connect your smartwatch and computer to the same Wi-Fi network.
+### 使用终端
+将智能手表和电脑连接到同一个 Wi-Fi 网络。
 
-- To install ADB download it from: https://developer.android.com/tools/releases/platform-tools
-- Open a terminal.
-- For Windows, create a new folder named `adb` under your disk `C:`. Open the `platform-tools-latest-windows.zip` file you downloaded above. Copy all files inside `platform-tools` to `C:\adb` and open this folder with a command prompt (right click and Open in Terminal). Type the command below to set the path to the folder where ADB is located: `setx PATH "%PATH%;C:\adb"`
-- For Mac instead of installing manually you can use homebrew: `brew install android-platform-tools`
+- 安装 ADB，请从以下地址下载： https://developer.android.com/tools/releases/platform-tools
+- 打开终端。
+- 在 Windows 上，在 `C:` 盘下新建一个名为 `adb` 的文件夹。打开您在上面下载的 `platform-tools-latest-windows.zip` 文件。将 `platform-tools` 中的所有文件复制到 `C:\adb`，并用命令提示符打开此文件夹（右键点击，选择“在终端中打开”）。输入以下命令，将路径设置为 ADB 所在的文件夹： `setx PATH "%PATH%;C:\adb"`
+- 在 Mac 上，您可以使用 homebrew，而不必手动安装： `brew install android-platform-tools`
 
-On the watch:
-- Go to Settings → About watch → **Software Information**
-- Tap Software version 7 times until you see Developer mode enabled.
-- Go to Settings → Developer options. Enable **ADB debugging**
-- Go to Settings → Developer options → Wireless debugging → **Pair new device**
+在手表上：
+- 进入 设置 → 关于手表 → **软件信息**
+- 点击 软件版本 7 次，直到看到已开启开发者模式的提示。
+- 进入 设置 → 开发者选项。启用 **ADB 调试**
+- 进入 设置 → 开发者选项 → 无线调试 → **配对新设备**
 
-You will see a Wi-Fi pairing code and IP address and port appearing:
+您会看到出现 Wi-Fi 配对码以及 IP 地址和端口：
 
-![Watch screen showing the Wi-Fi pairing code and IP address and port](../images/wearos/watch_wifi_pairing_code.png)
+![手表屏幕显示 Wi-Fi 配对码以及 IP 地址和端口](../images/wearos/watch_wifi_pairing_code.png)
 
-- In the terminal: `adb pair ipaddress:port` E.g. `adb pair 10.10.1.125:36299`
-- You will be asked for the pairing code. Enter it.
-- You will see a response:<br> `Successfully paired to 10.10.1.125:36299 [guid=adb-RXXXW20LMKJY-eh5zBj]`<br>
-- In the terminal type: <br>`adb devices`.<br> You should see something like:<br> `List of devices attached`<br> `10.10.1.125:36299  offline`<br> `adb-RFAW20LMKJY-eh5zBj._adb-tls-connect._tcp   device`<br>
+- 在终端中输入： `adb pair ipaddress:port` 例如： `adb pair 10.10.1.125:36299`
+- 系统会要求您输入配对码。输入配对码。
+- 您会看到如下回应：<br> `Successfully paired to 10.10.1.125:36299 [guid=adb-RXXXW20LMKJY-eh5zBj]`<br>
+- 在终端中输入：<br>`adb devices`。<br>您应该会看到类似以下内容：<br> `List of devices attached`<br> `10.10.1.125:36299  offline`<br> `adb-RFAW20LMKJY-eh5zBj._adb-tls-connect._tcp   device`<br>
 
-- Now go to the folder on your computer where the Wear apk is and type<br> `adb install wear-full.apk` <br>with wear-full.apk replaced by the name of your apk file.
-- You will see:<br> `Performing Streamed Install`<br> `Success`
+- 现在进入电脑上存放 Wear apk 的文件夹，然后输入<br> `adb install wear-full.apk` <br>并将 wear-full.apk 替换为您的 apk 文件名。
+- 您会看到：<br> `Performing Streamed Install`<br> `Success`
 
 
 (wear-os-5-troubleshooting)=
@@ -234,9 +234,9 @@ You will see a Wi-Fi pairing code and IP address and port appearing:
 **配对流程:**
 
 - 手表端：记录无线调试显示的IP地址
-- Wear Installer: Enter the IP in the Wear Installer app.
+- Wear Installer：在 Wear Installer 应用中输入 IP。
 - 选择"新配对"，记录配对码与端口号
-- Wear Installer: enter the pairing code + space + port number.
+- Wear Installer：输入配对码 + 空格 + 端口号。
 - Wear Installer应显示"配对成功"。若未显示，请退出Wear Installer后重新尝试。
 
 完成配对后即可安装AAPS wear apk：
@@ -247,42 +247,42 @@ You will see a Wi-Fi pairing code and IP address and port appearing:
 
 ## 从**AAPS**设置手表与手机的连接
 
-The final step is to configure **AAPS** on the phone to interact with **Wear.apk** on the watch. To do this, enable the Wear plugin:
+最后一步是在手机上配置 **AAPS**，使它能与手表上的 **Wear.apk** 交互。为此，请启用手表（Wear）插件：
 
 * 打开手机上的**AAPS**
 
-* Open the **menu** (☰) in the top-left corner and go to **Configuration** > **Communication**
+* 打开左上角的**菜单**（☰），进入 **配置** > **通讯**
 
-* Tick the **Wear** box
+* 勾选 **手表**（Wear）复选框
 
-![Configuration > Communication with Wear enabled](../images/v4/Configuration/configuration_communication_wear.png)
+![配置 > 通讯，已启用 Wear](../images/v4/Configuration/configuration_communication_wear.png)
 
-To bolus or take other actions from the watch, also turn on **Wear control** in [Settings > Wear](#preferences-wear).
+要从手表输注大剂量或执行其他操作，还需要在[设置 > 手表](#preferences-wear)中打开**穿戴控制**。
 
-To change to a different **AAPS**  watchface, long-press the watchface on the home screen of the watch and tap **Customize**. 然后向右滑动，直到您看到所有**AAPS**表盘。
+要更换为其他 **AAPS** 表盘，请在手表主屏幕上长按 表盘，然后点击 **自定义**。然后向右滑动，直到您看到所有**AAPS**表盘。
 
 如果已成功将**AAPS** Wear.apk侧载到智能手表上，它将如下所示：
 
 
-![Wear plugin showing the connected Galaxy Watch, and the AAPS app on the watch](../images/wearos/wear_apk_installed.png)
+![手表插件显示已连接的 Galaxy Watch，以及手表上的 AAPS 应用](../images/wearos/wear_apk_installed.png)
 
 
-For certain smart watches, like the Samsung Galaxy, 'Remote Connection' under Samsung Galaxy's Advanced Features must be switched **on** to use **Wear.apk** & **AAPS** remotely via Wi-Fi.
+对于某些智能手表（例如 Samsung Galaxy），必须**打开** Samsung Galaxy 高级功能下的“远程连接”，才能通过 Wi-Fi 远程使用 **Wear.apk** 和 **AAPS**。
 
-![Galaxy Wearable, Advanced features, Remote connection switched on](../images/wearos/galaxy_wearable_remote_connection.png)
+![Galaxy Wearable，高级功能，远程连接已打开](../images/wearos/galaxy_wearable_remote_connection.png)
 
 (wear-os-watch-phone-communication)=
 
-### 排查**AAPS**手表与**AAPS**手机之间的通信问题
+### 排查**AAPS**手表与**AAPS**手机之间的通讯问题
 
 1.  如果EasyFire tools无法连接或您收到“授权失败”>检查IP地址是否正确输入。
 2.  检查智能手表是否已连接到互联网（而不仅仅是通过蓝牙连接到手机）。
 3.  检查**AAPS**手机和智能手表是否已在Samsung应用中配对或链接。
 4.  重启手机和智能手表（即关闭并重新打开）也可能有所帮助。
-5.  Assuming you have managed to download the Wear.apk onto your phone but you are not receiving any BG data, _check_ that you have side-loaded the correct **AAPS** Wear apk onto the watch: the watch app of a browser build is the `aaps-wear-….apk` file, see [Building the Wear app](../WearOS/BuildingAapsWearOS.md). If the file you installed is any of the following: a) an **AAPSClient** Wear apk (while the phone runs **AAPS**); b) a `.aab` file; or c) a file with the word ‘debug’ in its name, you have not selected the correct Wear OS apk during the build.
+5.  如果您已经把 Wear.apk 下载到手机上，但没有收到任何血糖数据，请_检查_您侧载到手表上的 **AAPS** Wear apk 是否正确：浏览器构建的手表应用是 `aaps-wear-….apk` 文件，见[构建 AAPS Wear OS 应用](../WearOS/BuildingAapsWearOS.md)。如果您安装的文件是以下任一种： a) **AAPSClient** Wear apk（而手机上运行的是 **AAPS**）； b) `.aab` 文件；或 c) 文件名中带有 ‘debug’ 的文件， 说明您在构建时没有选择正确的 Wear OS apk。
 6.  检查您的路由器是否将设备彼此隔离。
 
-更多故障排除提示可在此处找到[here](https://freepoc.org/wear-installer-help-page/#:~:text=If%20you%20are%20having%20problems,your%20phone%20and%20your%20watch.)
+更多故障排除提示请见[此处](https://freepoc.org/wear-installer-help-page/#:~:text=If%20you%20are%20having%20problems,your%20phone%20and%20your%20watch.)。
 
 (WearOS_changing-to-AAPS-watchface)=
 
@@ -290,34 +290,34 @@ For certain smart watches, like the Samsung Galaxy, 'Remote Connection' under Sa
 
 在标准构建的AAPS Wear OS APK中有多个表盘可供选择。一旦您在手表上安装了AAPS Wear APK，它们将可用。以下是选择表盘的步骤：
 
-1. 在您的手表上（假设是WearOS），长按当前表盘以调出表盘选择器屏幕，并一直向右滚动，直到您看到“添加表盘”按钮并选择它
+1. 在您的手表上（假设是 WearOS），长按当前表盘以调出表盘选择器屏幕，并一直向右滚动，直到您看到“添加表盘”按钮，然后选择它
 
-![Watchface selector with the Add watch face button](../images/wearos/watchface_add.png)
+![表盘选择器和“添加表盘”按钮](../images/wearos/watchface_add.png)
 
-2. Scroll through the list until you find "AAPS (Custom)" (depending on the watch, the watch faces of installed apps are listed under a "Downloaded" section or grouped by app) and click the middle of the image to add it to your shortlist of current watchfaces. 不用担心“AAPS（自定义）”表盘的当前外观，我们将在下一步中选择您喜欢的皮肤。
+2. 在列表中滚动，直到找到“AAPS（自定义）”（根据手表不同，已安装应用的表盘会列在“已下载”部分下，或按应用分组），然后点击图片中间，把它添加到当前表盘的快捷列表中。不用担心“AAPS（自定义）”表盘的当前外观，我们将在下一步中选择您喜欢的皮肤。
 
-![List of AAPS watchfaces, with AAPS (Custom)](../images/wearos/watchface_list_aaps.png)
+![AAPS 表盘列表，包含 AAPS（自定义）](../images/wearos/watchface_list_aaps.png)
 
-3. Now open AAPS on your phone and open the Wear plugin: **Configuration** > **Communication** > **Wear** > **Open plugin** (tick **Wear** first if it is not enabled).
+3. 现在在手机上打开 AAPS，并打开手表插件：**配置** > **通讯** > **手表** > **打开插件**（如果 **手表** 尚未启用，请先勾选它）。
 
-![Wear plugin with the Custom Watchface card](../images/wearos/wear_plugin_custom_watchface.png)
+![带有自定义表盘卡片的手表插件](../images/wearos/wear_plugin_custom_watchface.png)
 
 4. 点击“加载表盘”按钮，并选择你喜欢的表盘。
 
-![Select Custom Watchface list](../images/wearos/select_custom_watchface.png)
+![选择自定义表盘列表](../images/wearos/select_custom_watchface.png)
 
-5. 检查您的手表，“AAPS（自定义）”表盘现在应该显示您选择的皮肤。给它几秒钟刷新。 The **Wear** screen on the phone now shows the name of the loaded watchface and a preview of it. **Infos Watchface** lists its details and the fields it contains, and **More watchfaces** opens the [exchange site](../ExchangeSiteCustomWatchfaces/index.md) where you can download other custom watchfaces. 您现在可以通过长按表盘，然后点击表盘图像上的“自定义”按钮来自定义小部件等。
+5. 检查您的手表，“AAPS（自定义）”表盘现在应该显示您选择的皮肤。给它几秒钟刷新。现在手机上的 **手表** 屏幕会显示已加载表盘的名称及其预览。**信息表盘** 列出表盘的详细信息和其中包含的字段，**更多表盘** 会打开[交换网站](../ExchangeSiteCustomWatchfaces/index.md)，您可以在那里下载其他自定义表盘。您现在可以长按表盘，然后点击表盘图像上的“自定义”按钮，来自定义小工具等。
 
 ```{admonition} Complications on a custom watchface
 :class: note
-Custom watchfaces made with version 3.0 or newer of the custom watchface format can contain up to five complication slots, with their position and size defined by the watchface (**Complication layout**). On the watch, long-press the watchface, tap **Customize** and tap **Complication 1** to **Complication 5** to choose the data source shown in each slot. The same rows are listed in the watch's AAPS app under **Settings** > **AAPS(Custom)**; tapping one there opens the same picker. **Complication type priority** decides whether a slot prefers a value or gauge, text, or an icon when the data source offers several. A changed priority only applies the next time you pick a data source for that slot.
+使用 3.0 或更新版本的自定义表盘格式制作的自定义表盘最多可包含五个小工具位置，其位置和大小由表盘定义（**小工具布局**）。在手表上长按表盘，点击 **自定义**，然后点击 **小工具 1** 到 **小工具 5**，为每个位置选择显示的数据来源。手表上的 AAPS 应用在 **设置** > **AAPS（自定义）** 下也列出了相同的行；在那里点击其中一行会打开同一个选择器。**小工具类型优先级** 决定当数据来源提供多种类型时，一个位置优先显示数值或仪表、文字，还是图标。更改后的优先级只在您下次为该位置选择数据来源时生效。
 
-These slots only work on watches running **Wear OS 5 or older**, where the custom watchface runs as a real watchface. On **Wear OS 6 and newer**, the custom watchface is shown as a picture without its complication slots, and steps 1 and 2 above are not needed: make sure **Custom watchface** is selected under **Watchface installed on watch** in the phone's **Wear** plugin (see [the watchface AAPS installs](#wearos-aaps-v4-watchface)).
+这些位置只在运行 **Wear OS 5 或更旧版本** 的手表上有效，因为在那里自定义表盘作为真正的表盘运行。在 **Wear OS 6 及更新版本** 上，自定义表盘以图片形式显示，没有小工具位置，也不需要上面的第 1 步和第 2 步：请确保在手机 **手表** 插件的 **表盘已安装到手表** 下选择了 **自定义表盘**（见 [AAPS 安装的表盘](#wearos-aaps-v4-watchface)）。
 ```
 
-## APSv2 watchface - Legend
+## AAPSv2 表盘 - 图例
 
-![Legend AAPSv2 watchface](../images/wearos/Watchface_Legend.png)
+![AAPSv2 表盘图例](../images/wearos/Watchface_Legend.png)
 
 A - 上次闭环运行以来的时间
 
@@ -325,7 +325,7 @@ B - 持续葡萄糖监测（CGM）读数
 
 C - 自上次CGM读数以来的分钟数
 
-D - change compared to last CGM reading (in mmol or mg/dL)
+D - 与上一次 CGM 读数相比的变化（单位为 mmol 或 mg/dL）
 
 E - 过去15分钟内CGM读数的平均变化
 
@@ -333,7 +333,7 @@ F - 手机电量
 
 G - 基础率（标准速率期间以U/h显示，临时基础率（TBR）期间以%显示）
 
-H - BGI (blood glucose impact) -> the degree to which BG “should” be rising or falling based on insulin activity alone.
+H - 血糖影响（BGI） -> 仅根据胰岛素活性，血糖“应该”上升或下降的程度。
 
 I - 碳水化合物（活性碳水化合物|未来的e-carbs）
 

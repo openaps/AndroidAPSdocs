@@ -53,7 +53,7 @@ Nebyl vytvořen ze šablony. Smažte ho (**Settings** → dole na stránce → *
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-You already have your repository: close the GitHub tab and go on with this page. If your key is already in it, continue with [step 4](#aaps-builder-setup-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+Repozitář už máte: zavřete kartu GitHubu a pokračujte na této stránce. Pokud v něm už je váš klíč, pokračujte [krokem 4](#aaps-builder-setup-step4). Viz [řešení problémů](#aaps-builder-ts-repo-exists).
 ```
 
 <div class="admonition dropdown">
@@ -61,12 +61,12 @@ You already have your repository: close the GitHub tab and go on with this page.
 
 The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Váš secret `KEYSTORE_SET` zůstává beze změny.
 
-1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
+1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Otevřít nejnovější workflow</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
-2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
+   Na počítači klikněte na **ikonu kopírování** („Copy raw file“) vpravo nahoře u souboru. Na telefonu místo toho otevřete <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">verzi jako prostý text</a>, podržte prst na textu → **Vybrat vše** → **Kopírovat**.
+2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Otevřít můj soubor workflow</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+   Otevře `.github/workflows/build.yml` v <code class="aapsb-repoUrl"></code>. Klepněte na nabídku **⋯** vpravo nahoře u souboru a potom na **Edit file… In place** (na počítači klikněte na tužku).
 3. Nahraďte celý text zkopírovaným workflow (na telefonu: podržte prst → **Vybrat vše** → **Vložit**) a potom dvakrát klikněte na **Commit changes…**. První řádek souboru ukazuje jeho verzi.
 
 </div>
@@ -158,7 +158,7 @@ Chcete e-mail, když je sestavení hotové? GitHub vám pošle e-mail jen tehdy,
 :class: warning
 
 1. Otevřete svůj repozitář a zkontrolujte, že obsahuje složku `.github` se souborem `workflows/build.yml`. Pokud je repozitář prázdný, nebyl vytvořen ze šablony: smažte ho (**Settings** → dole na stránce → **Delete this repository**) a znovu proveďte [krok 1](#aaps-builder-setup-step1) pomocí tlačítka.
-2. The file is there, but GitHub shows "This workflow does not exist": see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+2. Soubor tam je, ale GitHub ukazuje „This workflow does not exist“: viz [řešení problémů](#aaps-builder-ts-workflow-not-found).
 3. Otevřete kartu Actions. Pokud je tam napsáno, že workflow jsou vypnutá, klepněte na zelené tlačítko pro jejich povolení. Potom v seznamu klepněte na „Build AAPS“.
 ```
 
@@ -204,7 +204,7 @@ Chcete, aby se APK objevilo na vašem Disku Google (a zůstalo tam natrvalo)? P�
    Google se otevře na nové kartě. Zvolte svůj účet Google a povolte AAPS zobrazovat a měnit jeho vlastní soubory. Pokud Google hlásí, že aplikace není ověřená, klepněte na „Rozšířená nastavení“ („Advanced“) a potom na „Přejít na …“ („Go to …“).
 2. Pak nová karta zobrazí chybu, například **„Tento web není dostupný“** („This site can't be reached“) nebo **„127.0.0.1 refused to connect“**. **Tak to má být.** Odpověď Googlu je v adrese této karty.
 
-   Tap the address bar of that tab, then the copy icon next to the address (on a computer: select the whole address and copy it). Začíná na `http://127.0.0.1:47913/`. Během několika minut se vraťte na tuto stránku: odpověď platí jen krátkou dobu.
+   Klepněte na adresní řádek té karty a potom na ikonu kopírování vedle adresy (na počítači: označte celou adresu a zkopírujte ji). Začíná na `http://127.0.0.1:47913/`. Během několika minut se vraťte na tuto stránku: odpověď platí jen krátkou dobu.
 3. <label class="aapsb-label" for="aapsb-googleUrl">Sem vložte zkopírovanou adresu</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Získat GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>

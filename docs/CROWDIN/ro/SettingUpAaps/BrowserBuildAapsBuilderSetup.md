@@ -53,7 +53,7 @@ Nu a fost creat din șablon. Delete it (**Settings** → bottom of the page → 
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-You already have your repository: close the GitHub tab and go on with this page. If your key is already in it, continue with [step 4](#aaps-builder-setup-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+Aveți deja depozitul: închideți fila GitHub și continuați cu această pagină. Dacă cheia dumneavoastră este deja în el, continuați cu [pasul 4](#aaps-builder-setup-step4). Consultați [depanarea](#aaps-builder-ts-repo-exists).
 ```
 
 <div class="admonition dropdown">
@@ -61,12 +61,12 @@ You already have your repository: close the GitHub tab and go on with this page.
 
 The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Your `KEYSTORE_SET` secret stays as it is.
 
-1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
+1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Deschideți cel mai nou workflow</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
-2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
+   Pe un computer, faceți clic pe **pictograma de copiere** („Copy raw file”, copiere fișier brut) din dreapta sus a fișierului. Pe un telefon, deschideți în schimb <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">versiunea text simplu</a>, apăsați lung textul → **Selectați tot** → **Copiați**.
+2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Deschideți fișierul meu workflow</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+   Deschide `.github/workflows/build.yml` în <code class="aapsb-repoUrl"></code>. Apăsați meniul **⋯** din dreapta sus a fișierului, apoi **Edit file… In place** (editare fișier pe loc; pe un computer, faceți clic pe creion).
 3. Replace the whole text with the copied workflow (on a phone: press and hold → **Select all** → **Paste**), then click **Commit changes…** twice. The first line of the file shows its version.
 
 </div>
@@ -158,7 +158,7 @@ Want an e-mail when the build is done? GitHub only e-mails you when a build fail
 :class: warning
 
 1. Deschideți depozitul și verificați că are un dosar `.github` cu fișierul `workflows/build.yml`. If the repository is empty, it was not created from the template: delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-setup-step1) again with the button.
-2. The file is there, but GitHub shows "This workflow does not exist": see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+2. Fișierul există, dar GitHub afișează „This workflow does not exist” (acest workflow nu există): vedeți [depanarea](#aaps-builder-ts-workflow-not-found).
 3. Open the Actions tab. If it says workflows are disabled, click the green button to enable them. Then click "Build AAPS" in the list.
 ```
 
@@ -204,7 +204,7 @@ Want the APK to show up in your Google Drive (kept forever)? Adăugați încă u
    Google se deschide într-o filă nouă. Alegeți contul Google și permiteți AAPS să vadă și să modifice propriile fișiere. Dacă Google spune că aplicația nu este verificată, apăsați „Advanced” (avansat), apoi „Go to …” (accesați …).
 2. Then the new tab shows an error like **"This site can't be reached"** or **"127.0.0.1 refused to connect"**. **This is expected.** Google's answer is in the address of that tab.
 
-   Tap the address bar of that tab, then the copy icon next to the address (on a computer: select the whole address and copy it). Începe cu `http://127.0.0.1:47913/`. Come back to this page within a few minutes: the answer is only valid for a short time.
+   Apăsați bara de adrese a acelei file, apoi pictograma de copiere de lângă adresă (pe un computer: selectați toată adresa și copiați-o). Începe cu `http://127.0.0.1:47913/`. Come back to this page within a few minutes: the answer is only valid for a short time.
 3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>

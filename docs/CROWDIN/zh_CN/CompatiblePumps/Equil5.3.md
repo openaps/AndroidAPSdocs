@@ -9,124 +9,124 @@
 
 ## AAPS支持的胰岛素泵功能
 
-* Tubeless patch pump that communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
-* While the pump is suspended or stopped, **AAPS** records a 0 U/h temporary basal, so no basal insulin is counted in IOB.
-* DST and timezone changes must be handled manually.
+* 无导管贴片泵，通过手机自带的蓝牙与 **AAPS** 通讯，不需要额外的通讯设备。
+* **AAPS** 把 Equil 当作带 200 U 储药器的贴片泵：主界面会显示贴片泵的状态指示灯。装满储药器、充盈和更换电池都在泵的向导中完成，因此不提供 **泵电池更换**。
+* **充盈/填充** 可以在 **管理** 面板、快速启动器以及主界面展开后的状态面板中使用。只能在泵**离开底板**时使用，这样胰岛素会排到空气中：与每次充盈一样，它不计入 IOB，因此在泵已贴在身上时充盈，会输注闭环不知道的胰岛素。
+* 泵暂停或停止时，**AAPS** 会记录一个 0 U/h 的临时基础率，因此不会把基础胰岛素计入 IOB。
+* 夏令时和时区的变化必须手动处理。
 
 ## 硬件和软件要求
 * **Compatible Equil hardware**
 
-  Currently Equil 5.3 and 5.4 are supported.
+  目前支持 Equil 5.3 和 5.4。
 
-* **AAPS** built and installed using the [Build APK](../SettingUpAaps/BuildingAaps.md) instructions
+* 按照[构建 APK](../SettingUpAaps/BuildingAaps.md) 说明构建并安装的 **AAPS**
 
 ## 设置
 
 ### 选择 Equil 泵
 
-Open the **menu** (☰) in the top-left corner, choose **[Configuration](#Config-Builder-pump)**, and under **Pump** select **Equil**.
+打开左上角的**菜单**（☰），选择 **[配置](#Config-Builder-pump)**，然后在 **胰岛素泵** 下选择 **Equil**。
 
-Once it is selected, the **Equil** card shows two buttons, **Settings** and **Open plugin**:
+选择后，**Equil** 卡片上会显示两个按钮：**设置** 和 **打开插件**：
 
-![The Equil plugin selected in Configuration > Pump](../images/v4/Pumps/equil_enabled.png)
+![在 配置 > 胰岛素泵 中选择的 Equil 插件](../images/v4/Pumps/equil_enabled.png)
 
-**Open plugin** (or **Manage** → **Pump**) opens the Equil pump screen. Before a pump is paired it looks like this:
+**打开插件**（或 **管理** → **泵**）会打开 Equil 泵界面。配对泵之前，它看起来是这样的：
 
-![Equil pump screen before pairing](../images/v4/Pumps/equil_pump_screen.png)
+![配对前的 Equil 泵界面](../images/v4/Pumps/equil_pump_screen.png)
 
 ### 设置
 
-Open the Equil settings with **Settings** on the **Equil** card, or with the gear icon in the top-right corner of the pump screen.
+点击 **Equil** 卡片上的 **设置**，或泵界面右上角的齿轮图标，即可打开 Equil 设置。
 
-![Equil driver settings](../images/v4/Pumps/equil_settings.png)
+![Equil 驱动程序设置](../images/v4/Pumps/equil_settings.png)
 
-* **Low battery alarm**: warns you when the pump battery is low.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
-* **Alert tone**: how the pump alerts you: **Mute**, **Vibrate only**, **Tone only** or **Vibrate and tone**.
-* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)**, **3 U/min**, **6 U/min** or **12 U/min**. A faster bolus may give more occlusion alarms.
+* **低电量报警**：泵电池电量低时提醒您。
+* **储药器药量低警报**：储药器中的胰岛素量低时提醒您。
+* **警报铃声**：泵提醒您的方式：**静音**、**仅振动**、**仅声音** 或 **振动和铃声**。
+* **大剂量输注速度**：大剂量输注的快慢：**1.5 U/分 (标准)**、**3 U/分**、**6 U/分** 或 **12 U/分**。更快的大剂量可能触发更多堵塞警报。
 
-![The Bolus speed choices in the Equil settings](../images/v4/Pumps/equil_bolus_speed.png)
+![Equil 设置中的大剂量输注速度选项](../images/v4/Pumps/equil_bolus_speed.png)
 
 ```{admonition} Max basal and max bolus on the patch
 :class: note
-The patch itself refuses any basal rate above a maximum that **AAPS** programs into it. **AAPS** takes the higher of your **max basal** [setting](../SettingUpAaps/Preferences.md) and the highest hourly basal rate in your **Profile**, so the patch always accepts your profile and the temp basals the loop asks for. **AAPS** also sends your maximum allowed bolus to the patch.
+贴片本身会拒绝任何高于 **AAPS** 写入它的最大值的基础率。 **AAPS** 取您的 **最大基础率** [设置](../SettingUpAaps/Preferences.md) 和 **配置文件** 中最高的每小时基础率这两者中较大的一个，因此贴片总是接受您的配置文件以及闭环要求的临时基础率。 **AAPS** 也会把您允许的最大大剂量发送给贴片。
 
-When you change your **max basal** or **max bolus**, **AAPS** sends the new values to the patch automatically. They are also sent with every profile switch. There is nothing to set on the patch itself.
+当您更改 **最大基础率** 或 **最大大剂量** 时，**AAPS** 会自动把新值发送给贴片。每次配置文件切换时也会发送这些值。贴片本身不需要任何设置。
 ```
 
-### Pair the pump
+### 配对泵
 
-On the pump screen, press **Pair**. A wizard guides you through each step. The row of dots at the top shows how far along you are.
+在泵界面上，点击 **配对**。向导会引导您完成每一步。顶部的一排圆点显示您进行到了哪一步。
 
-If Android asks whether **AAPS** may find and connect to nearby devices, press **Allow**. **AAPS** needs this to find the pump.
+如果 Android 询问是否允许 **AAPS** 查找并连接附近的设备，请点击 **允许**。 **AAPS** 需要此权限才能找到泵。
 
-![Android asking for permission to find nearby devices](../images/Equil/activate1.png)
+![Android 请求查找附近设备的权限](../images/Equil/activate1.png)
 
-The wizard has these steps. Press **Next** to move on, or **Cancel** to leave the wizard.
+向导包含以下步骤。点击 **下一步** 继续，或点击 **取消** 退出向导。
 
-1. **Profile required**: only shown if you have never activated a **Profile** in **AAPS**. Select the profile to use and press **Activate profile**.
-1. **Assemble pump**: put together the pump, the filled reservoir and the charged battery.
+1. **需要配置文件**：仅当您从未在 **AAPS** 中激活过 **配置文件** 时显示。选择要使用的配置文件，然后点击 **激活配置文件**。
+1. **组装泵**：把泵、已装满的储药器和已充电的电池组装在一起。
 
-   ![Assemble pump step](../images/Equil/activate2.png)
+   ![组装泵步骤](../images/Equil/activate2.png)
 
-1. **Find Pump**: **AAPS** scans for nearby Equil pumps. Select your pump from the list.
+1. **查找泵**：**AAPS** 搜索附近的 Equil 泵。从列表中选择您的泵。
 
-   ![Find Pump step with an Equil pump in the list](../images/Equil/find_pump.png)
-1. **Pair device**: you can enter a pairing password in **Set pair password**. It must be 4 characters long, chosen from `ABCDEF0123456789`. Press **Pair**.
+   ![查找泵步骤，列表中有一台 Equil 泵](../images/Equil/find_pump.png)
+1. **设备配对**：您可以在 **设置配对密码** 中输入配对密码。密码必须是 4 个字符，从 `ABCDEF0123456789` 中选择。点击 **配对**。
 
-   ![Pair device step with the pairing password](../images/Equil/activate3.png)
+   ![设备配对步骤和配对密码](../images/Equil/activate3.png)
 
-1. **Select Insulin**: only shown if you have more than one insulin set up. Select the insulin in the reservoir.
-1. **Prime / Fill**: the pump must **not** be on its base plate. Press **Prime/Fill** and prime the reservoir until there is a drop of insulin on the needle tip. Press **Next**.
+1. **选择胰岛素**：仅当您设置了多种胰岛素时显示。选择储药器中的胰岛素。
+1. **充盈/填充**：泵**不能**装在底板上。点击 **充盈/填充**，充盈储药器，直到针尖上出现一滴胰岛素。按**下一步**。
 
-   ![Prime / Fill step](../images/Equil/prime_fill.png)
-1. **Site Rotation**: only shown if **Manage pump site rotation** is turned on in the site rotation settings. Tap where you will attach the pump, or press **Skip**.
-1. **Attach pump**: attach the pump to its base plate.
+   ![充盈/填充步骤](../images/Equil/prime_fill.png)
+1. **部位轮换**：仅当部位轮换设置中开启了 **管理泵部位轮换** 时显示。点击您要贴泵的位置，或点击 **跳过**。
+1. **安装泵**：把泵装到底板上。
 
-   ![Attach pump step](../images/Equil/attach_pump.png)
-1. **Prime cannula**: once the pump is on the base plate, press **Purge air** to remove air from the cannula. Press **Next**.
+   ![安装泵步骤](../images/Equil/attach_pump.png)
+1. **导管预充**：泵装到底板上后，点击 **排除空气**，排出输注导管中的空气。按**下一步**。
 
-   ![Prime cannula step with the Purge air button](../images/Equil/prime_cannula.png)
+   ![导管预充步骤和排除空气按钮](../images/Equil/prime_cannula.png)
 
-1. **Confirm**: put the pump on your body and press **Finish**.
+1. **确认**：把泵贴到身上，然后点击 **完成**。
 
-   ![Confirm step with the Finish button](../images/Equil/confirm.png)
+   ![确认步骤和完成按钮](../images/Equil/confirm.png)
 
 ```{warning}
-If you set your own pairing password (recommended for your safety), store it somewhere safe. The password is saved in the pump. The pump asks for it at every new pairing until you unpair it properly in **AAPS**. Until then, the pump also cannot be used with the original handheld controller (PDA).
+如果您设置了自己的配对密码（为了您的安全，建议设置），请把它保存在安全的地方。密码保存在泵中。每次重新配对时，泵都会要求输入此密码，直到您在 **AAPS** 中正确取消配对。在此之前，泵也不能与原厂手持控制器（PDA）一起使用。
 ```
 
-### Pump screen after pairing
+### 配对后的泵界面
 
-Once the pump is paired, the pump screen shows these buttons:
+泵配对后，泵界面会显示以下按钮：
 
-* **Refresh**: reads the state and the history of the pump now.
-* **Suspend** / **Resume delivery**: stop or restart insulin delivery.
-* **Change reservoir**: guides you through detaching the pump, fitting a new reservoir (and, if needed, a new battery), priming and attaching it again. The first step asks *Will you also put on a new infusion set (base plate and cannula)?*
-  * **Yes, new infusion set**: you choose the site, the cannula is primed, and **AAPS** records an insulin change and a cannula change.
-  * **No, only reservoir or battery**: the cannula is not primed and **AAPS** records only an insulin change.
+* **刷新**：立即读取泵的状态和历史记录。
+* **暂停** / **恢复输注**：停止或重新开始胰岛素输注。
+* **更换储药器**：引导您取下泵，装上新的储药器（如有需要，也装上新电池），充盈，然后重新安装。第一步会询问 *您是否也要更换新的输注装置（底板和套管）？*
+  * **是，更换新的输注装置**：您选择部位，输注导管会被充盈，**AAPS** 会记录一次胰岛素更换和一次输注导管更换。
+  * **否，仅更换储药器或电池**：输注导管不会被充盈，**AAPS** 只记录一次胰岛素更换。
 
-  After a reservoir change the battery level shows **-** until **AAPS** reads it again from the pump.
+  更换储药器后，电池电量显示为 **-**，直到 **AAPS** 再次从泵读取电量。
 
-  ![The first step of Change reservoir asks about a new infusion set](../images/Equil/change_reservoir_question.png)
+  ![更换储药器的第一步询问是否更换新的输注装置](../images/Equil/change_reservoir_question.png)
 
-* **History**: shows the events recorded by the pump.
-* **Unpair device**: guides you through detaching the pump and unpairing it from **AAPS**. This stops insulin delivery, moves the pump plunger back to the bottom, and deletes the pairing.
+* **历史**：显示泵记录的事件。
+* **取消配对设备**：引导您取下泵，并将其与 **AAPS** 取消配对。这会停止胰岛素输注，把泵的活塞退回到底部，并删除配对信息。
 
 ### 报警
 
-* The low insulin alarm sounds once at each level (10 U, 5 U and 2 U) and when the reservoir is empty. The low battery alarm sounds once at 10% and once at 5%. Each level alarms only once until the next reservoir change.
-* Pump alarms and stops are also recorded as announcements in the treatments, at the time the pump logged them, so you can see later when and why the pump stopped.
-* If the reservoir runs empty during a bolus, **AAPS** records only the insulin given until then and tells you both amounts.
+* 胰岛素量低警报在每个量（10 U、5 U 和 2 U）以及储药器用完时各响一次。低电量警报在 10% 时响一次，在 5% 时再响一次。在下次更换储药器之前，每个量只报警一次。
+* 泵的警报和停止也会按泵记录的时间作为通告保存在治疗记录中，因此您之后可以查看泵在何时、因何停止。
+* 如果大剂量输注过程中储药器用完，**AAPS** 只记录到那时为止已输注的胰岛素，并告诉您这两个数量。
 
 ## 获取帮助途径
 
-Development of the Equil driver is done by the community on a **volunteer** basis. Before requesting help, please:
+Equil 驱动程序由社区以**志愿**方式开发。在寻求帮助之前，请：
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
-2. **Ask** on the *#AAPS* channel on [Discord](https://discord.gg/4fQUWHZ4Mw), or in one of the other [community channels](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+1. **阅读**本文档的相关部分，确认该功能应该如何工作。
+2. 在 [Discord](https://discord.gg/4fQUWHZ4Mw) 的 *#AAPS* 频道，或在其他[社区频道](../GettingHelp/WhereCanIGetHelp.md)中**提问**。
+3. **报告错误**：先搜索[现有的问题（issues）](https://github.com/nightscout/AndroidAPS/issues)；如果没有找到您的问题，请创建一个[新问题](https://github.com/nightscout/AndroidAPS/issues)，并附上您的[日志文件](../GettingHelp/AccessingLogFiles.md)。
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+请求帮助时，请提供您的手机品牌和型号、Android 版本、**AAPS** 版本，以及对问题的简单描述（有什么变化，上次正常工作是什么时候）。

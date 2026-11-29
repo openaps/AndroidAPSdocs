@@ -74,7 +74,7 @@ Je potřeba, abyste u sebe měli stejné nouzové vybavení, jako všichni ostat
   * aktuální [apk](../SettingUpAaps/BuildingAaps.md) AAPS a všech dalších aplikací, které používáte (např. xDrip, Juggluco, BYODA).
   * soubor úložiště klíčů (ze sestavení apk) a jeho heslo,
   * poslední soubory s exportem nastavení z AAPS a z dalších aplikací,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * hlavní heslo **AAPS**: bez něj soubor s nastavením nenaimportujete. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 

@@ -57,7 +57,7 @@ Akcje, które można uruchomić z urządzenia opiekuna: **bolus**, **węglowodan
 - **Urządzenie pacjenta** (master) ma zwykłą wersję `full` **AAPS** i jest połączone z Twoją pompą.
 - **Urządzenie pacjenta** używa **NSClientV3** z Twoim Nightscout i pokazuje stan *połączono*. Daj mu **token administratora** Twojego Nightscout: dzięki niemu urządzenie pacjenta może utworzyć osobny token dla każdego urządzenia opiekuna i pokazać mu go jako kod QR.
 - **Urządzenie opiekuna** (client) ma aplikację **[AAPSClient](AapsClient.md)** (lub **AAPSClient2** / **AAPSClient3** dla kolejnych pacjentów — zobacz [O AAPSClient, AAPSClient2 i AAPSClient3](#remotecontrol-aapsclient-versions)). Musi używać **tego samego** Nightscout. Jeśli konfigurujesz je kodem QR z urządzenia pacjenta, urządzenie opiekuna dostaje z niego adres Nightscout i token; w przeciwnym razie najpierw sam skonfiguruj na nim **NSClientV3**.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. Gdy sterowanie z urządzenia opiekuna jest włączone, **AAPS** utrzymuje websockety włączone na urządzeniu pacjenta i na sparowanych urządzeniach opiekuna. Your Nightscout host must support websockets.
+- Websockety są **obowiązkowe** do zdalnego sterowania z **AAPSClient**, na obu telefonach. Polecenie jest ważne tylko przez kilka sekund: bez websocketów nie zostanie wykonane, zamiast dotrzeć za późno. Gdy sterowanie z urządzenia opiekuna jest włączone, **AAPS** utrzymuje websockety włączone na urządzeniu pacjenta i na sparowanych urządzeniach opiekuna. Twój serwer Nightscout musi obsługiwać websockety.
 ```
 
 Parowanie i synchronizacja to dwie różne rzeczy:
@@ -134,7 +134,7 @@ Skieruj aparat na kod. Urządzenie opiekuna pokazuje, co robi kod — adres Nigh
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+Komputer bez kamery: użyj tam kodu PIN.
 ```
 
 #### Wpisywanie PIN-u
@@ -336,11 +336,11 @@ Jeśli urządzenie opiekuna zostanie przywrócone z kopii zapasowej, która cofa
 
 Przy problemach z Nightscout / synchronizacją najpierw zobacz [Wskazówki dotyczące rozwiązywania problemów z NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Parowanie
 
-**The QR code options cannot be chosen in the New client dialog**
+**Nie można wybrać opcji kodu QR w oknie Nowe urządzenie opiekuna**
 
-The dialog says why:
+Okno wyjaśnia dlaczego:
 
 - *To nie jest token administratora*: daj urządzeniu pacjenta token administratora Twojego Nightscout albo dodaj urządzenie opiekuna za pomocą **PIN**.
 - *Nie połączono*: poczekaj, aż urządzenie pacjenta pokaże *połączono* w **NSClientV3**.
@@ -353,19 +353,19 @@ Jeden z Twoich tokenów Nightscout nazywa się `aaps-` i ta nazwa. Wybierz inną
 
 Wybierz inną nazwę albo najpierw usuń to urządzenie opiekuna.
 
-**The client says "This code is from another AAPS version"**
+**Urządzenie opiekuna pokazuje „Ten kod pochodzi z innej wersji AAPS”**
 
 Urządzenie pacjenta i urządzenie opiekuna muszą mieć **tę samą** wersję **AAPS**. Zaktualizuj starsze z nich.
 
-**The client says "This code has expired"**
+**Urządzenie opiekuna pokazuje „Ten kod wygasł”**
 
 Kod, który paruje, działa przez około dwie minuty. Dodaj urządzenie opiekuna ponownie na urządzeniu pacjenta, aby dostać nowy kod.
 
-**The client says "This phone is paired already"**
+**Urządzenie opiekuna pokazuje „Ten telefon jest już sparowany”**
 
 Najpierw go odłącz (**Zarządzaj → Sparuj z telefonem pacjenta → Odłącz**), potem zeskanuj ponownie. Kod **tylko Nightscout** działa też na sparowanym telefonie.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**Parowanie jest anulowane z komunikatem „Nie udało się zapisać klucza parowania na tym telefonie”**
 
 Nic nie zostało zmienione. Rozpocznij parowanie ponownie. Jeśli to nadal nie działa, uruchom ponownie **AAPSClient** i spróbuj jeszcze raz.
 
@@ -387,7 +387,7 @@ Sprawdź, czy:
 - oba telefony są połączone w **NSClientV3** z tą samą stroną Nightscout,
 - **websockety** są włączone na obu telefonach.
 
-Websockety są **obowiązkowe** dla zdalnego sterowania z **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Websockety są **obowiązkowe** dla zdalnego sterowania z **AAPSClient**. Jeśli połączenie websocket ciągle się zrywa, zdalne sterowanie nie działa. Zobacz [Wskazówki dotyczące rozwiązywania problemów z NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 **Urządzenie pacjenta odrzuca polecenie**
 
@@ -399,15 +399,15 @@ W [trybie silniejszych zabezpieczeń](#client-master-control-hardened-mode) jest
 
 ### Tokeny i ustawienia Nightscout
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**Urządzenie opiekuna pokazuje „Telefon pacjenta odrzucił żądanie: ten telefon zapisuje dane do Nightscout innym tokenem niż własny”**
 
 Urządzenie opiekuna używało wcześniej własnego tokenu Nightscout, a teraz zapisuje innym, na przykład po wpisaniu tokenu w jego ustawieniach Nightscout. Usuń urządzenie opiekuna na urządzeniu pacjenta i dodaj je ponownie (zobacz [Własny token Nightscout urządzenia opiekuna](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**Karta urządzenia opiekuna pokazuje na czerwono „Używa tokena Nightscout …”**
 
 Urządzenie opiekuna nadal zapisuje tokenem, który ma więcej uprawnień, niż potrzebuje. Po sparowaniu urządzenie pacjenta wysyła urządzeniu opiekuna jego własny token, ale tylko wtedy, gdy urządzenie pacjenta ma token administratora. Sprawdź token urządzenia pacjenta albo skonfiguruj urządzenie opiekuna ponownie kodem QR.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**Log NSClient na urządzeniu opiekuna pokazuje „✕ SETTINGS … refused”, a jego ustawienia już nie podążają za urządzeniem pacjenta**
 
 Ktoś inny zapisał dokument ustawień urządzenia pacjenta albo urządzenie pacjenta ma nowy klucz (na przykład po wyczyszczeniu jego danych). Sparowane urządzenie opiekuna samo pobierze nowy klucz przy następnym połączeniu z Nightscout. Telefon, który tylko odczytuje Nightscout, potrzebuje ponownie kodu QR urządzenia pacjenta (**Tylko odczyt Nightscout → Pokaż kod QR**).
 

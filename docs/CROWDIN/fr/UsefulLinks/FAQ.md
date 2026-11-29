@@ -74,7 +74,7 @@ Vous devez avoir avec vous le même équipement d'urgence que toute autre person
   * l'[apk](../SettingUpAaps/BuildingAaps.md) actuel d'AAPS et des autres applications que vous utilisez (par ex. xDrip, Juggluco, BYODA).
   * votre fichier keystore (créé lors de la compilation de l'apk) et son mot de passe,
   * vos derniers fichiers d'export des paramètres d'AAPS et de vos autres applications,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * votre mot de passe principal **AAPS** : sans lui, vous ne pouvez pas importer le fichier de paramètres. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -369,7 +369,7 @@ Vous pouvez aussi changer le moment où l'alerte est déclenchée : appuyez sur
 
 With some phones, there are Bluetooth disconnects from the Links (RL/OL/EmaLink).
 
-Some also have non responsive Links (AAPS says that they are connected but the Links can't reach or command the pump).
+Parfois, les Links ne répondent plus (AAPS indique qu'ils sont connectés, mais les Links ne peuvent pas joindre ou commander la pompe).
 
 Essayez d'abord le bouton **Réinitialiser le RileyLink** sur l'écran de la pompe (voir la page de votre pompe : [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). Si cela n'aide pas, le moyen le plus simple pour que tous ces éléments fonctionnent de nouveau ensemble est :
 

@@ -34,11 +34,11 @@
 ![fork_aaps_main](../images/Building-the-App/CI/ForkAAPS3.png)
 
 ```{note}
-You cannot fork and you see this?<br/><br/>
+Не вдається створити fork, і ви бачите це?<br/><br/>
 **`No available destinations to fork this repository.`**<br/><br/>
 ![Already forked](../images/Building-the-App/CI/ForkAAPS3b.png)<br/><br/>
-This means you already have an existing fork of AndroidAPS.<br/>
-Make sure it's up to date and continue to Preparation Steps.
+Це означає, що у вас уже є fork AndroidAPS.<br/>
+Переконайтеся, що він оновлений, і переходьте до кроків підготовки.
 ```
 
 ```{warning}

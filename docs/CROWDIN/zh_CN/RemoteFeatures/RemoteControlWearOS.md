@@ -5,453 +5,453 @@
 ## AAPS表盘
 
 ```{warning}
-The classic **AAPS** watchfaces run on Wear OS 5 and older only, and Wear OS 5 already limits them. On **Wear OS 6 and newer** the watch app installs one watchface in Google's Watch Face Format instead: your custom watchface as a picture, or the **Complications watchface**. See [Wear OS watch face changes](#wearos-watchface-changes) for what breaks on each Wear OS version, and [the watchface AAPS installs](#wearos-aaps-v4-watchface) for Wear OS 6.
+经典的 **AAPS** 表盘只能在 Wear OS 5 及更早版本上运行，而且 Wear OS 5 已经对它们有所限制。在 **Wear OS 6 及更新版本**上，手表应用会改为安装一个使用 Google 表盘格式（Watch Face Format）的表盘：以图片形式显示的您的自定义表盘，或者 **小工具表盘**。各 Wear OS 版本上哪些功能会失效，请参阅 [Wear OS 表盘的变化](#wearos-watchface-changes)；Wear OS 6 请参阅 [AAPS 安装的表盘](#wearos-aaps-v4-watchface)。
 ```
 
-On Wear OS 5 and older, several classic watchfaces are built into the **AAPS** watch app. They show the glucose value with delta, IOB, the active basal rate and a graph of the readings. Two taps work on them:
+在 Wear OS 5 及更早版本上，**AAPS** 手表应用内置了几款经典表盘。它们显示血糖值及增量、IOB、当前基础率和血糖读数图表。在这些表盘上可以使用两种点击操作：
 
-* Double-tap the glucose value to open the **AAPS** main menu
-* Double-tap the graph to change its time range
+* 双击血糖值，打开 **AAPS** 主菜单
+* 双击图表，更改其时间范围
 
-On every Wear OS version, the [complications](#Watchfaces-complications) and the [tiles](#WearOsSmartwatch-wear-os-tiles) described on this page work with any watchface that has room for them.
+在所有 Wear OS 版本上，本页介绍的[小工具](#Watchfaces-complications)和[卡片](#WearOsSmartwatch-wear-os-tiles)都可以用于任何有空间放置它们的表盘。
 
 ## 配置
 
-Enable **Wear** in [**Configuration** > **Communication**](#Config-Builder-wear).
+在 [**配置** > **通讯**](#Config-Builder-wear) 中启用 **手表**。
 
-To bolus or take other actions from the watch, turn on **Wear control**. The bolus wizard options for the watch are set in the same place: see [Settings > Wear](#preferences-wear). While **Wear control** is off, the phone refuses every treatment or mode change sent from the watch, and the watch shows *"Wear control is turned off in the Wear settings on the phone."*
+如需从手表输注大剂量或执行其他操作，请开启 **穿戴控制**。手表的大剂量向导选项也在同一位置设置：请参阅 [设置 > 手表](#preferences-wear)。当 **穿戴控制** 关闭时，手机会拒绝从手表发送的所有治疗或模式更改，手表会显示 *“手机上的 Wear 设置中已关闭 Wear 控制。”*
 
-With **Open plugin** on the **Wear** card you open the Wear screen:
+在 **手表** 卡片上点击 **打开插件**，即可打开手表界面：
 
-![Wear plugin screen](../images/screens/wear_plugin.png)
+![手表插件界面](../images/screens/wear_plugin.png)
 
-The top line shows the name of the connected watch, or **(No Watch Connected)**. From this screen you can
+第一行显示已连接手表的名称，或者 **(无手表连接)**。在此界面上您可以
 
 * 重新发送所有数据。如果手表有一段时间未连接，并且您想将信息推送到手表，这可能很有帮助。
 * 直接从手机打开手表上的设置。
-* Choose which watchface **AAPS** installs on the watch (**Watchface installed on watch**: your custom watchface, or the complications watchface). This card is only shown while a **Wear OS 6** or newer watch is connected. See [the watchface AAPS installs](#wearos-aaps-v4-watchface).
-* Manage the **Custom Watchface** (the card is shown while a watch is connected): **Load Watchface** sends a custom watchface to the watch, **Infos Watchface** lists the details of the loaded watchface and the fields it contains, **More watchfaces** opens the [exchange site](../ExchangeSiteCustomWatchfaces/index.md) in your browser, and **Export template** saves a template you can edit. A preview of the loaded watchface is shown below the buttons. See [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface).
+* 选择 **AAPS** 在手表上安装哪个表盘（**表盘已安装到手表**：您的自定义表盘，或者小工具表盘）。只有在连接了 **Wear OS 6** 或更新版本的手表时，才会显示此卡片。请参阅 [AAPS 安装的表盘](#wearos-aaps-v4-watchface)。
+* 管理 **自定义表盘**（连接手表时显示此卡片）：**加载表盘** 将自定义表盘发送到手表，**信息表盘** 列出已加载表盘的详细信息及其包含的字段，**更多表盘** 在浏览器中打开[交换网站](../ExchangeSiteCustomWatchfaces/index.md)，**导出模板** 保存一个您可以编辑的模板。按钮下方显示已加载表盘的预览。请参阅 [更换为 AAPS 表盘](#WearOS_changing-to-AAPS-watchface)。
 
-确保AAPS的通知在手表上未被阻止。操作的确认（例如，剂量、临时目标）会通过通知发送，您需要滑动并点击确认。
+确保AAPS的通知在手表上未被阻止。操作的确认（例如大剂量、临时目标）会通过通知发送，您需要滑动并点击确认。
 
 ## 访问AAPS主菜单
 
-![AAPS main menu on the watch](../images/wearos/main_menu.png)
+![手表上的 AAPS 主菜单](../images/wearos/main_menu.png)
 
-To open the main menu of **AAPS**, use one of these:
+打开 **AAPS** 主菜单的方法有以下几种：
 
-* open **AAPS** from the watch's app list
-* tap an **AAPS** complication that opens the menu, see [Complication related settings](#WearOsSmartwatch-complication-settings)
-* tap the **BG Graph** tile with its **Tap action** set to **Main Menu**, see [Tile settings](#WearOsSmartwatch-wear-os-tiles)
-* on a classic **AAPS** watchface, double-tap the glucose value
+* 从手表的应用列表中打开 **AAPS**
+* 点击一个可打开菜单的 **AAPS** 小工具，请参阅[小工具相关设置](#WearOsSmartwatch-complication-settings)
+* 点击 **点击操作** 设为 **主菜单** 的 **血糖图表** 卡片，请参阅[卡片设置](#WearOsSmartwatch-wear-os-tiles)
+* 在经典 **AAPS** 表盘上，双击血糖值
 
 (WearOsSmartwatch-loop-status)=
 
-## Loop Status screen
+## 闭环状态界面
 
-The **Loop Status** screen gives a summary of what the loop is doing, without taking out your phone. Open it from the AAPS main menu (**Loop status**, or **Status → Loop**), or by tapping the **Blood Glucose** complication. The **Status** menu also has a **Pump** page and a **TDD** page with the total daily doses.
+**闭环状态** 界面概括显示闭环正在做什么，无需拿出手机。可以从 AAPS 主菜单打开它（**闭环状态**，或 **状态 → 闭环**），也可以点击 **血糖** 小工具打开。**状态** 菜单中还有 **胰岛素泵** 页面和显示每日总剂量的 **TDD** 页面。
 
-![Status menu: Pump, Loop and TDD](../images/wearos/status_menu.png)
+![状态菜单：胰岛素泵、闭环和 TDD](../images/wearos/status_menu.png)
 
-![Loop Status screen](../images/wearos/loop_status.png)
+![闭环状态界面](../images/wearos/loop_status.png)
 
-The screen is a list of cards. Scroll down to see them all:
+该界面由一组卡片组成。向下滚动可查看全部卡片：
 
-* **Running mode** — the current mode (closed loop, open loop, LGS, suspended, disconnected…) and, for a temporary mode, how long it still runs.
-* **Loop result** — when the loop last ran, and the temporary basal or SMB it requested.
-* **Scene** — only while a [scene](#scenes-from-watch) is active: its name, the time left (or **Until ended** for a scene without end time) and the **Follow-up** scene that starts when it ends.
-* **Targets** — your target, and the temporary target if one is running.
-* **Profile** — the name of the active profile, with its **Percentage** and **Timeshift** when they are not the default values. A temporary profile switch is highlighted and shows how long it still runs and the profile it **Returns to** when it ends.
-* **Sensitivity** — the same lines as the sensitivity chip on the phone's main screen: the autosens value and the profile, variable and effective ISF.
+* **运行模式** — 当前模式（闭环、开环、LGS、已暂停、已断开……），如果是临时模式，还显示剩余时间。
+* **闭环结果** — 闭环上次运行的时间，以及它请求的临时基础率或 SMB。
+* **情景** — 仅在某个[情景](#scenes-from-watch)激活时显示：它的名称、剩余时间（没有结束时间的情景显示 **直到结束**），以及它结束时开始的 **后续** 情景。
+* **目标** — 您的目标，以及正在运行的临时目标（如果有）。
+* **配置文件** — 当前配置文件的名称；当 **百分比** 和 **时间偏移** 不是默认值时，也会显示它们。临时配置文件切换会突出显示，并显示剩余时间以及结束后 **返回至** 的配置文件。
+* **灵敏度** — 与手机主界面上灵敏度标签相同的几行：Autosens 值，以及配置文件 ISF、可变 ISF 和有效 ISF。
 
-A small scene icon next to a running mode, a temporary target or a profile switch means it was **set by the active scene**. The same icon is shown in the **Running mode** picker.
+运行模式、临时目标或配置文件切换旁边的小情景图标，表示它是 **由当前激活的情景模式设定** 的。**运行模式** 选择器中也会显示同样的图标。
 
-![Profile card with a temporary profile switch set by a scene](../images/wearos/loop_status_profile_scene.png)
+![带有由情景设定的临时配置文件切换的配置文件卡片](../images/wearos/loop_status_profile_scene.png)
 
 (WearOsSmartwatch-bolus-calculator)=
 
-## The bolus calculator on the watch
+## 手表上的大剂量计算器
 
-Open **Calculator** from the **AAPS** main menu, from the [Actions tile](#WearOsSmartwatch-wear-os-tiles) or from a complication set to open the wizard. It walks through a few pages, swipe from right to left to go on:
+从 **AAPS** 主菜单、[手动操作卡片](#WearOsSmartwatch-wear-os-tiles)或设为打开向导的小工具中打开 **计算器**。它分为几个页面，从右向左滑动可进入下一页：
 
-| 碳水化合物                                                           | Request                                                             | Result                                                            | Calculation                                                                       | Confirm                                                             |
-| --------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| ![Carbs page](../images/wearos/calculator/calculator_carbs.png) | ![Request page](../images/wearos/calculator/calculator_request.png) | ![Result page](../images/wearos/calculator/calculator_result.png) | ![Calculation details](../images/wearos/calculator/calculator_result_details.png) | ![Confirm page](../images/wearos/calculator/calculator_confirm.png) |
+| 碳水化合物                                                     | 请求                                                          | 结果                                                         | 计算                                                                 | 确认                                                          |
+| --------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------- |
+| ![碳水页面](../images/wearos/calculator/calculator_carbs.png) | ![请求页面](../images/wearos/calculator/calculator_request.png) | ![结果页面](../images/wearos/calculator/calculator_result.png) | ![计算详情](../images/wearos/calculator/calculator_result_details.png) | ![确认页面](../images/wearos/calculator/calculator_confirm.png) |
 
-1. **Carbs**: enter the carbs with the **+10**, **+5**, **−** and **+** buttons.
-2. **Request**: the last page before the phone takes over. It shows what you entered: the carbs, and the meal type, carb time and percentage when you use them, see [Optional pages](#WearOsSmartwatch-calculator-optional-pages). Tap the check mark to send it to the phone, which runs the calculation.
-3. **Result**: the bolus **AAPS** proposes, with the carbs under it: the carbs now and the eCarbs later, the carb time and the bell of the eat reminder. Adjust the dose with **−** and **+**, see below. Scroll down for the **Calculation** card: tap it to see every line of the calculation, the same as on the phone.
-4. **Confirm**: swipe to the second page and tap the check mark. The phone delivers the bolus and records the carbs.
+1. **碳水**：用 **+10**、**+5**、**−** 和 **+** 按钮输入碳水化合物。
+2. **请求**：由手机接手之前的最后一页。它显示您输入的内容：碳水化合物，以及您使用时的餐食类型、碳水时间和百分比，请参阅[可选页面](#WearOsSmartwatch-calculator-optional-pages)。点击对勾，将其发送到手机，由手机进行计算。
+3. **结果**：**AAPS** 建议的大剂量，下方是碳水化合物：现在的碳水和稍后的扩展碳水（eCarbs）、碳水时间以及进餐提醒的铃铛图标。用 **−** 和 **+** 调整剂量，见下文。向下滚动可看到 **计算** 卡片：点击它可查看计算的每一行，与手机上相同。
+4. **确认**：滑动到第二页，点击对勾。手机输注大剂量并记录碳水化合物。
 
 (WearOsSmartwatch-calculator-optional-pages)=
 
-### Optional pages
+### 可选页面
 
-Three watch settings each add a page after **Carbs**. They are off by default. Open the **AAPS** main menu, then **Settings** > **Interface**, and turn on the ones you want; when more than one is on, the pages come in the order **Meal type**, **Carb time**, **Percentage**. The dots at the bottom of the calculator show how many pages it has.
+三项手表设置分别会在 **碳水** 之后添加一个页面。它们默认关闭。打开 **AAPS** 主菜单，然后进入 **设置** > **界面**，开启您需要的选项；如果开启了多项，页面顺序为 **餐食类型**、**碳水时间**、**百分比**。计算器底部的圆点表示它有几个页面。
 
-| 设置                                                                                       | Meal type                                                               | Carb time                                                               | Percentage                                                                |
-| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Calculator settings on the watch](../images/wearos/calculator/calculator_settings.png) | ![Meal type page](../images/wearos/calculator/calculator_meal_type.png) | ![Carb time page](../images/wearos/calculator/calculator_carb_time.png) | ![Percentage page](../images/wearos/calculator/calculator_percentage.png) |
+| 设置                                                                | 餐食类型                                                            | 碳水时间                                                            | 百分比                                                             |
+| ----------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| ![手表上的计算器设置](../images/wearos/calculator/calculator_settings.png) | ![餐食类型页面](../images/wearos/calculator/calculator_meal_type.png) | ![碳水时间页面](../images/wearos/calculator/calculator_carb_time.png) | ![百分比页面](../images/wearos/calculator/calculator_percentage.png) |
 
-* **Calculator Meal Type**: **Bread**, **Cake** or **Pizza**, which splits the carbs of a slow meal into carbs now and eCarbs later, see [Choosing the meal type](#WearOsSmartwatch-wizard-meal-type).
-* **Calculator Carb Time**: the minutes until you eat, with a **Set alarm** bell for the eat reminder, see [Carb time and the eat reminder](#WearOsSmartwatch-wizard-carb-time).
-* **Calculator Percentage**: a percentage of the calculated bolus, for example 70 % when you want a smaller dose. It starts at the **Bolus percentage** of the phone's [Bolus wizard settings](#Preferences-deliver-this-part-of-bolus-wizard-result), 100 % unless you changed it. See also the note under [Adjusting the bolus on the result page](#WearOsSmartwatch-wizard-result).
+* **计算器餐食类型**：**面包**、**蛋糕** 或 **披萨**，将慢速进餐的碳水化合物分为现在的碳水和稍后的扩展碳水，请参阅[选择餐食类型](#WearOsSmartwatch-wizard-meal-type)。
+* **计算器碳水时间**：距离进餐还有多少分钟，并带有用于进餐提醒的 **设置闹钟** 铃铛，请参阅[碳水时间和进餐提醒](#WearOsSmartwatch-wizard-carb-time)。
+* **计算器百分比**：计算出的大剂量的百分比，例如想要较小剂量时设为 70%。它的初始值是手机[大剂量向导设置](#Preferences-deliver-this-part-of-bolus-wizard-result)中的 **大剂量百分比**，如果您没有更改过，则为 100%。另请参阅[在结果页面上调整大剂量](#WearOsSmartwatch-wizard-result)下的说明。
 
 (WearOsSmartwatch-wizard-result)=
 
-### Adjusting the bolus on the result page
+### 在结果页面上调整大剂量
 
-The result page shows the bolus **AAPS** proposes, together with a **−** and a **+** button. Use them to adjust the dose before you confirm it, without going back to the phone.
+结果页面显示 **AAPS** 建议的大剂量，以及一个 **−** 按钮和一个 **+** 按钮。在确认之前，可以用它们调整剂量，无需回到手机上操作。
 
-| Proposed                                                                          | More                                                                                | Less                                                                                   |
-| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| ![The proposed bolus](../images/wearos/calculator/calculator_result_proposed.png) | ![The bolus raised by 0.20 U](../images/wearos/calculator/calculator_result_up.png) | ![The bolus lowered by 0.10 U](../images/wearos/calculator/calculator_result_down.png) |
+| 建议值                                                                   | 更多                                                                     | 更少                                                                       |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| ![建议的大剂量](../images/wearos/calculator/calculator_result_proposed.png) | ![大剂量增加了 0.20 U](../images/wearos/calculator/calculator_result_up.png) | ![大剂量减少了 0.10 U](../images/wearos/calculator/calculator_result_down.png) |
 
-* Each press changes the bolus by **one step of your pump**, so the amounts offered always match what your pump can actually deliver.
-* **Press and hold** a button to keep changing the value. The longer you hold, the faster it goes.
-* You cannot go below **0 U**, nor above your **max bolus** setting.
+* 每按一次，大剂量会改变 **您的泵的一个步长**，因此显示的剂量总是与您的泵实际能输注的剂量一致。
+* **按住** 按钮可以连续改变数值。按住的时间越长，变化越快。
+* 剂量不能低于 **0 U**，也不能高于您的 **最大大剂量** 设置。
 
-The running total is shown on the result page, so you always see the amount you are about to confirm. The change is shown after the carbs, for example *(+0.20 U)*, and the button you used turns green for more or red for less.
+结果页面上会显示当前总量，因此您始终能看到即将确认的剂量。变化量显示在碳水化合物之后，例如 *(+0.20 U)*，您使用的按钮会变色：增加为绿色，减少为红色。
 
-If **AAPS** had to limit the dose, for example because the calculated bolus is above your **max bolus** setting, a warning line in amber below the total says so (for example *"Bolus constraint applied"*). The same applies to a limited carbs amount.
+如果 **AAPS** 不得不限制剂量，例如因为计算出的大剂量高于您的 **最大大剂量** 设置，总量下方会有一行琥珀色的警告说明（例如 *“已应用大剂量限制”*）。碳水化合物量受到限制时也是如此。
 
-```{admonition} This is not the same as Calculator Percentage :class: note The **Calculator Percentage** setting lets you enter a *percentage* of the calculated bolus **before** the result page appears. The **−** and **+** buttons adjust the *final amount* **on** the result page. You can use both.
+```{admonition} 这与“计算器百分比”不同 :class: note **计算器百分比** 设置让您在结果页面出现**之前**输入计算出的大剂量的一个*百分比*。 **−** 和 **+** 按钮是在结果页面**上**调整*最终剂量*。两者可以同时使用。
 
     <br />(WearOsSmartwatch-wizard-meal-type)=
     
-    ### Choosing the meal type
+    ### 选择餐食类型
     
-    The watch calculator can split the carbs of a slow meal into carbs now and eCarbs later, like the [carbs type](#AapsScreens-carbs-type) of the phone wizard. Turn on **Calculator Meal Type** in the watch's **Settings** > **Interface**. The setting is off by default, and then the **Meal type** page is skipped.
+    手表计算器可以将慢速进餐的碳水化合物分为现在的碳水和稍后的扩展碳水，就像手机向导中的[碳水类型](#AapsScreens-carbs-type)一样。在手表的 **设置** > **界面** 中开启 **计算器餐食类型**。此设置默认关闭，此时会跳过 **餐食类型** 页面。
     
-    * After you enter the carbs, a **Meal type** page shows three icons: **Bread**, **Cake** and **Pizza**. Tap an icon: its name and the carbs it gives show below the icons, for example *65 g* for bread, or *52+22 g* for pizza (52 g now and 22 g of eCarbs later). **Bread** is the default and keeps all the carbs now.
-    * The request and confirm pages show the carbs in the same way (*52+22 g*). The result page also shows when the eCarbs start and how long they last.
-    * The bolus is calculated only for the carbs eaten now. The split uses the same numbers as the phone wizard.
+    * 输入碳水化合物后，**餐食类型** 页面会显示三个图标：**面包**、**蛋糕** 和 **披萨**。点击一个图标：图标下方会显示它的名称和对应的碳水化合物量，例如面包为 *65 g*，披萨为 *52+22 g*（现在 52 g，稍后 22 g 扩展碳水）。**面包** 是默认值，所有碳水化合物都算作现在摄入。
+    * 请求页面和确认页面以同样的方式显示碳水化合物（*52+22 g*）。结果页面还会显示扩展碳水何时开始以及持续多久。
+    * 大剂量只按现在吃的碳水化合物计算。拆分使用的数值与手机向导相同。
     
     (WearOsSmartwatch-wizard-carb-time)=
     
-    ### Carb time and the eat reminder
+    ### 碳水时间和进餐提醒
     
-    With **Calculator Carb Time** turned on in the watch's **Settings** > **Interface**, a **Carb time** page follows the carbs: the minutes until you eat, like the [carb time](#aaps-screens-bolus-wizard) of the phone wizard. **Now** is the default. **−** and **+** move it in steps of 5 minutes, up to an hour before or after now. A time in the past is for carbs you have eaten already.
+    在手表的 **设置** > **界面** 中开启 **计算器碳水时间** 后，碳水页面之后会出现 **碳水时间** 页面：距离进餐还有多少分钟，就像手机向导中的[碳水时间](#aaps-screens-bolus-wizard)一样。默认值为 **现在**。 **−** 和 **+** 以 5 分钟为步长调整，最多可调到现在之前或之后 1 小时。过去的时间用于已经吃过的碳水化合物。
     
-    With a time in the future, a **Set alarm** bell appears under the value. It is on by default, tap it to turn it off. The request and result pages show the carb time, for example *+30 min*, and the bell. The phone records the carbs at that time, moves the eCarbs of the meal type with it, and starts its **time to eat** reminder.
+    如果是未来的时间，数值下方会出现 **设置闹钟** 铃铛。它默认开启，点击即可关闭。请求页面和结果页面会显示碳水时间（例如 *+30 min*）和铃铛。手机会在该时间记录碳水化合物，将餐食类型的扩展碳水一起移动，并开始 **吃饭时间** 提醒。
     
-    | Result | BG graph | Running | Time to eat |
+    | 结果 | 血糖图表 | 运行中 | 吃饭时间 |
     | --- | --- | --- | --- |
-    | ![Result page with a carb time](../images/wearos/calculator/calculator_result_carb_time.png) | ![The reminder in the BG graph](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![The running reminder](../images/wearos/eat_reminder/eat_reminder_running.png) | ![The reminder rings](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
+    | ![带有碳水时间的结果页面](../images/wearos/calculator/calculator_result_carb_time.png) | ![血糖图表中的提醒](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![正在运行的提醒](../images/wearos/eat_reminder/eat_reminder_running.png) | ![提醒响铃](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
     
-    The reminder also lives on the watch, so it rings when the phone is out of reach too:
+    提醒也保存在手表上，因此即使手机不在身边，它也会响铃：
     
-    * The **BG Graph** screen, the **BG Graph** tile and the graph of the **Complications watchface** draw a dashed orange line where the reminder rings, with the minutes left next to it.
-    * While it runs, a silent **Time to eat** notification with **Stop** and **+5 min** sits in the notification stream. It comes back when you swipe it away, until the reminder is over.
-    * When the time has come, the watch vibrates, and again every half minute for five minutes until you answer. The notification offers **Silence** and **+5 min**, and swiping it away silences it too.
+    * **血糖图表** 界面、**血糖图表** 卡片和 **小工具表盘** 的图表会在提醒响铃的时间点画一条橙色虚线，旁边显示剩余分钟数。
+    * 提醒运行期间，通知栏中会有一条静音的 **吃饭时间** 通知，带有 **停止** 和 **+5 min** 按钮。如果您把它滑走，它会再次出现，直到提醒结束。
+    * 时间到时，手表会振动，并在 5 分钟内每半分钟振动一次，直到您做出回应。通知提供 **静音** 和 **+5 min**，把通知滑走也会静音。
     
-    **Stop**, **Silence** and **+5 min** do the same on the watch, on the phone and on an **AAPSClient**, and all of them show the same reminder.
+    **停止**、**静音** 和 **+5 min** 在手表、手机和 **AAPSClient** 上的作用相同，它们都显示同一个提醒。
     
     (Watchfaces-complications)=
     
-    ## Complications
+    ## 小工具
     
-    _Complication_ is a term from traditional watchmaking, where it describes addition to the main watchface - as another small window or sub-dial (with date, day of the week, moon phase, etc.). Wear OS 2.0沿用了这一比喻，允许将自定义数据提供商（如天气、通知、健身计数器等）添加到任何支持小部件的表盘上。
+    _小工具_（Complication）一词来自传统制表业，指主表盘上附加的部分，例如另一个小窗口或副表盘（显示日期、星期、月相等）。 Wear OS 2.0 沿用了这一概念，允许将自定义数据提供方（如天气、通知、健身计数器等）添加到任何支持小工具的表盘上。
     
-    AAPS Wear OS app supports complications since build `2.6`, and allow any third party watchface that supports complications to be configured to display AAPS related data (BG with the trend, IOB, COB, etc.).
+    AAPS Wear OS 应用从 `2.6` 版本起支持小工具，任何支持小工具的第三方表盘都可以配置为显示 AAPS 相关数据（带趋势的血糖、IOB、COB 等）。
     
-    Complications also serve as **shortcut** to AAPS functions. 通过点击它们，您可以打开与AAPS相关的菜单和对话框（具体取决于小部件类型和配置）。
+    小工具还可以作为 AAPS 功能的 **快捷方式**。点击它们，您可以打开与 AAPS 相关的菜单和对话框（具体取决于小工具的类型和配置）。
     
-    ![The Complications watchface, every slot filled with an AAPS complication](../images/wearos/complications_on_watchface.png)
+    ![小工具表盘，每个位置都放了一个 AAPS 小工具](../images/wearos/complications_on_watchface.png)
     
-    ### Complication Types
+    ### 小工具类型
     
-    AAPS Wear OS app provides only raw data, according to predefined formats. 第三方表盘决定在哪里以及如何呈现小工具，包括其布局、边框、颜色和字体。 From many Wear OS complication types available, AAPS uses:
+    AAPS Wear OS 应用只按照预定义的格式提供原始数据。第三方表盘决定在哪里以及如何呈现小工具，包括其布局、边框、颜色和字体。在 Wear OS 提供的多种小工具类型中，AAPS 使用以下几种：
     
-    * `SHORT TEXT` - Contains two lines of text, 7 characters each, sometimes referred to as value and label. 通常呈现为一个圆圈或小型药丸形状内，一行位于另一行下方，或者并排显示。这是一种空间非常有限的小部件。 AAPS会尝试删除不必要的字符以适应这种限制：例如，通过四舍五入值、删除值前后的零等。
-    * `LONG TEXT` - Contains two lines of text, about 20 characters each. 通常渲染在矩形或长药丸形状内——一行在另一行下方。它用于更多细节和文本状态。
-    * `RANGED VALUE` - Used for values from predefined range, like a percentage. 它包含图标、标签，通常渲染为圆形进度表盘。
-    * `LARGE IMAGE` - Custom background image that can be used (when supported by watchface) as background.
-    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - A small icon. In a `SMALL IMAGE` slot AAPS draws it in its own colour; in a `MONOCHROMATIC IMAGE` slot the watchface tints it.
+    * `SHORT TEXT` - 包含两行文字，每行 7 个字符，有时称为数值和标签。通常显示在一个圆圈或小药丸形状内，上下排列或并排显示。这是一种空间非常有限的小工具。 AAPS会尝试删除不必要的字符以适应这种限制：例如，通过四舍五入值、删除值前后的零等。
+    * `LONG TEXT` - 包含两行文字，每行约 20 个字符。通常渲染在矩形或长药丸形状内——一行在另一行下方。它用于更多细节和文本状态。
+    * `RANGED VALUE` - 用于预定义范围内的数值，例如百分比。它包含图标、标签，通常渲染为圆形进度表盘。
+    * `LARGE IMAGE` - 自定义背景图片，可用作背景（需要表盘支持）。
+    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - 一个小图标。在 `SMALL IMAGE` 位置中，AAPS 用自己的颜色绘制图标；在 `MONOCHROMATIC IMAGE` 位置中，由表盘为图标着色。
     
-    ### Complication Setup
+    ### 小工具设置
     
-    To add complication to watchface, configure it by long press and clicking the gear icon below. 具体配置方式取决于表盘的设计——您可以点击占位符，或者进入表盘的小部件设置菜单。 AAPS的小部件在AAPS菜单项下分组显示。
+    要将小工具添加到表盘，请长按表盘，然后点击下方的齿轮图标进行配置。具体方法取决于表盘的设计：您可以点击占位符，或者进入表盘的小工具设置菜单。 AAPS 的小工具在 AAPS 菜单项下分组显示。
     
-    在表盘上配置小部件时，Wear OS会展示并筛选能够适配表盘所选小部件位置的小部件列表。如果在列表中找不到特定的小部件，很可能是因为其类型不适用于该位置。
+    在表盘上配置小工具时，Wear OS 会筛选并显示能放入表盘所选位置的小工具列表。如果在列表中找不到某个小工具，很可能是因为它的类型不适用于该位置。
     
-    ### Complications provided by AAPS
+    ### AAPS 提供的小工具
     
-    AAPS provides the complications below. "Opens" is what a tap does with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings).
+    AAPS 提供以下小工具。“打开”表示在 **小工具点击操作** 保持为 **默认** 时点击的效果，请参阅[小工具相关设置](#WearOsSmartwatch-complication-settings)。
     
-    **Glucose**
+    **血糖**
     
-    * **Blood Glucose** (`SHORT TEXT`, opens _Loop Status_): the glucose value with the trend arrow on the first line, the age of the reading and the delta on the second.
-    * **Blood Glucose (large)** (`SHORT TEXT`, opens _BG Graph_): the glucose value alone on the first line, so the watchface can draw it big. The age and the trend arrow are on the second line.
-    * **BG Graph** (`SMALL IMAGE` / `LARGE IMAGE`, opens _BG Graph_): the BG graph as a picture, for watchfaces with an image slot. This is the graph on the **Complications watchface**.
-    * **Full Status** (`LONG TEXT`, opens _Menu_): most of the data in one line: the glucose value with the trend arrow, the delta and the age of the reading, then carbs on board, insulin on board and the basal rate.
-    * **Full Status (flipped)** (`LONG TEXT`, opens _Menu_): the same, with the two lines swapped, for watchfaces that show only one of the two lines of a `LONG TEXT` slot.
+    * **血糖**（`SHORT TEXT`，打开 _闭环状态_）：第一行是血糖值和趋势箭头，第二行是读数的时长和增量。
+    * **血糖（大）**（`SHORT TEXT`，打开 _血糖图表_）：第一行只显示血糖值，因此表盘可以把它显示得很大。时长和趋势箭头在第二行。
+    * **血糖图表**（`SMALL IMAGE` / `LARGE IMAGE`，打开 _血糖图表_）：以图片形式显示血糖图表，适用于有图片位置的表盘。这就是 **小工具表盘** 上的图表。
+    * **完整状态**（`LONG TEXT`，打开 _菜单_）：一行内显示大部分数据：血糖值和趋势箭头、增量和读数的时长，然后是活性碳水化合物、活性胰岛素和基础率。
+    * **完整状态（翻转）**（`LONG TEXT`，打开 _菜单_）：内容相同，但两行交换，适用于只显示 `LONG TEXT` 位置中一行的表盘。
     
-    **Insulin and carbs**
+    **胰岛素和碳水化合物**
     
-    * **IoB Icon** (`SHORT TEXT`, opens _Bolus_): insulin on board with a syringe icon.
-    * **IoB Detailed** (`SHORT TEXT`, opens _Bolus_): total insulin on board on the first line, the bolus and basal parts on the second.
-    * **CoB Icon** (`SHORT TEXT`, opens _Wizard_): carbs on board with a carbs icon.
-    * **CoB Detailed** (`SHORT TEXT`, opens _Wizard_): the carbs on board now on the first line, the carbs still to come (eCarbs) on the second.
-    * **CoB & IoB** (`SHORT TEXT`, opens _Wizard_): insulin on board on the first line, carbs on board on the second.
+    * **IoB 图标**（`SHORT TEXT`，打开 _大剂量_）：带注射器图标的活性胰岛素。
+    * **IoB 详情**（`SHORT TEXT`，打开 _大剂量_）：第一行是活性胰岛素总量，第二行是大剂量部分和基础率部分。
+    * **CoB 图标**（`SHORT TEXT`，打开 _向导_）：带碳水图标的活性碳水化合物。
+    * **CoB 详情**（`SHORT TEXT`，打开 _向导_）：第一行是当前的活性碳水化合物，第二行是尚未开始的碳水化合物（扩展碳水）。
+    * **CoB & IoB**（`SHORT TEXT`，打开 _向导_）：第一行是活性胰岛素，第二行是活性碳水化合物。
     
-    **Basal and target**
+    **基础率和目标**
     
-    * **Basal rate** (`SHORT TEXT`, opens _Menu_): the current basal rate.
-    * **BR & IoB** (`SHORT TEXT`, opens _Menu_): insulin on board on the first line, the basal rate on the second.
-    * **BR & Target** (`SHORT TEXT`, opens _Temp Target_): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-    * **Target** (`SHORT TEXT`, opens _Temp Target_): the target on the first line and, while a temporary target runs, its time left on the second.
-    * **BR, CoB & IoB** (`SHORT TEXT`, opens _Menu_): the basal rate on the first line, carbs on board and insulin on board on the second.
+    * **基础率**（`SHORT TEXT`，打开 _菜单_）：当前基础率。
+    * **BR & IoB**（`SHORT TEXT`，打开 _菜单_）：第一行是活性胰岛素，第二行是基础率。
+    * **基础率 & 目标**（`SHORT TEXT`，打开 _临时目标_）：第一行是目标，临时目标运行时还显示剩余时间，第二行是基础率。
+    * **目标**（`SHORT TEXT`，打开 _临时目标_）：第一行是目标；临时目标运行时，第二行是它的剩余时间。
+    * **BR, CoB & IoB**（`SHORT TEXT`，打开 _菜单_）：第一行是基础率，第二行是活性碳水化合物和活性胰岛素。
     
-    **Loop and phone**
+    **闭环和手机**
     
-    * **Running mode** (`SMALL IMAGE` / `ICON`, opens _Running mode picker_): the current loop mode as an icon: closed loop, open loop, low glucose suspend, suspended, disconnected or disabled. A tap opens a picker with the mode changes allowed right now, for example **Suspend loop**, **Disconnect pump**, **Resume loop** or **Reconnect pump**. The same picker is in the **AAPS** main menu under **Running mode**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Status_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. It updates together with the other **AAPS** data, usually every 5 minutes with a new reading.
+    * **运行模式**（`SMALL IMAGE` / `ICON`，打开 _运行模式选择器_）：用图标显示当前的闭环模式：闭环、开环、低血糖暂停、已暂停、已断开或已禁用。点击后会打开一个选择器，列出当前允许的模式更改，例如 **暂停闭环**、**断开泵连接**、**恢复闭环** 或 **重新连接泵**。 **AAPS** 主菜单中的 **运行模式** 下也有同样的选择器。
+    * **上传器/手机电池**（`RANGED VALUE` / `SHORT TEXT` / `ICON`，打开 _状态_）：运行 **AAPS** 的手机的电量，可显示为带电池图标的仪表、数字，或只显示图标。它与其他 **AAPS** 数据一起更新，通常每 5 分钟随新的读数更新一次。
     
-    The **Running mode** picker, as opened from the complication, the main menu or the Running mode tile:
+    从小工具、主菜单或运行模式卡片打开的 **运行模式** 选择器：
     
-    ![Running mode picker with the modes you can switch to](../images/wearos/running_mode_picker.png)
+    ![运行模式选择器，列出可以切换到的模式](../images/wearos/running_mode_picker.png)
     
     (WearOsSmartwatch-complication-settings)=
     
-    ### Complication related settings
+    ### 小工具相关设置
     
-    In the **AAPS** main menu on the watch, open **Settings** > **Complication**:
+    在手表上的 **AAPS** 主菜单中，打开 **设置** > **小工具**：
     
-    ![Settings > Complication on the watch](../images/wearos/settings_complication.png)
+    ![手表上的 设置 > 小工具](../images/wearos/settings_complication.png)
     
-    * **Complication Tap Action** (default `Default`): what a tap on an **AAPS** complication opens, for all complications at once:
-      * _Default_: what the complication itself opens, see the list above
-      * _Menu_: the **AAPS** main menu
-      * _Calculator_: the bolus calculator
-      * _Treatment_: the treatment dialog, insulin and carbs
-      * _eCarbs_: the eCarbs dialog
-      * _Status_: the status menu
-      * _Running mode_: the running mode picker. Needs **Wear control** turned on in the phone's Wear settings, otherwise the main menu opens instead.
-      * _None_: a tap does nothing
-    * **BG graph time range** (default `3 hours`): how many hours the **BG Graph** complication shows, 1, 3 or 6. The BG Graph tile has its own setting.
-    * **Unicode in Complications** (default `On`): the complications use Unicode symbols like `Δ` for the delta, `⁞` as separator and `⎍` for the basal rate. How they look depends on the font of the watchface. Turn this `Off` when a watchface draws them as boxes or blanks.
+    * **小工具点击操作**（默认 `Default`）：点击 **AAPS** 小工具时打开的内容，对所有小工具同时生效：
+      * _默认_：小工具本身打开的内容，见上面的列表
+      * _菜单_：**AAPS** 主菜单
+      * _计算器_：大剂量计算器
+      * _治疗_：治疗对话框，胰岛素和碳水化合物
+      * _扩展碳水_：扩展碳水对话框
+      * _状态_：状态菜单
+      * _运行模式_：运行模式选择器。需要在手机的手表设置中开启 **穿戴控制**，否则会改为打开主菜单。
+      * _无_：点击无反应
+    * **血糖图表时间范围**（默认 `3 hours`）：**血糖图表** 小工具显示的小时数：1、3 或 6。血糖图表卡片有自己的设置。
+    * **小工具中的 Unicode**（默认 `On`）：小工具使用 Unicode 符号，例如用 `Δ` 表示增量，用 `⁞` 作为分隔符，用 `⎍` 表示基础率。它们的显示效果取决于表盘的字体。如果表盘将它们显示为方框或空白，请将此项设为 `Off`。
     
     (WearOsSmartwatch-wear-os-tiles)=
     
-    ## Wear OS Tiles
+    ## Wear OS 卡片
     
-    Tiles are the pages you reach by swiping from the watchface. **AAPS** brings seven of them, each a set of up to four buttons. A tap on a button opens the matching dialog on the watch, or asks you to confirm, and the phone then does the work. A tile is a shortcut, not a status display: it does not hold the state of the phone app.
+    卡片（Tiles）是从表盘滑动后看到的页面。 **AAPS** 提供七个卡片，每个卡片最多有四个按钮。点击按钮会在手表上打开相应的对话框，或者请您确认，然后由手机完成操作。卡片是快捷方式，不是状态显示：它不保存手机应用的状态。
     
-    Before using the tiles, turn on **Wear control** in [Settings > Wear](#preferences-wear).
+    使用卡片之前，请在[设置 > 手表](#preferences-wear)中开启 **穿戴控制**。
     
-    ### Adding a tile
+    ### 添加卡片
     
-    There are two ways, depending on your watch and phone:
+    根据您的手表和手机，有两种方法：
     
-    1. On the watch: swipe from the watchface past the last tile to **Add tile** and pick an **AAPS** tile. On most watches a long-press on a tile also opens the add and remove view.
-    2. On the phone, in the companion app for your watch (**Galaxy Wearable** for Samsung, **Wear OS** for other brands): open **Tiles**, tap **Add** and pick the **AAPS** tiles you want. The order of the tiles can be changed by dragging.
+    1. 在手表上：从表盘滑过最后一个卡片，到达 **添加卡片**（Add tile），然后选择一个 **AAPS** 卡片。在大多数手表上，长按卡片也可以打开添加和移除视图。
+    2. 在手机上，打开手表的配套应用（Samsung 手表用 **Galaxy Wearable**，其他品牌用 **Wear OS**）：打开 **卡片**（Tiles），点击 **添加**，然后选择您需要的 **AAPS** 卡片。可以通过拖动更改卡片的顺序。
     
-    ![The seven AAPS tiles in the companion app](../images/wearos/tiles/tiles_list_companion_app.png)
+    ![配套应用中的七个 AAPS 卡片](../images/wearos/tiles/tiles_list_companion_app.png)
     
-    ### Tile settings
+    ### 卡片设置
     
-    The **Actions**, **Temp Target**, **BG Graph** and **Scene** tiles have settings on the watch. Open the **AAPS** main menu, then **Settings** > **Tiles**, and pick the tile. A long-press on the tile also opens its settings, except on Pixel watches. The other three tiles are filled from the phone and have nothing to set on the watch.
+    **手动操作**、**临时目标**、**血糖图表** 和 **情景** 卡片在手表上有设置。打开 **AAPS** 主菜单，然后进入 **设置** > **卡片**，并选择卡片。长按卡片也可以打开它的设置，Pixel 手表除外。其他三个卡片的内容来自手机，在手表上无需设置。
     
-    | Main menu | Settings | Tiles |
+    | 主菜单 | 设置 | 卡片 |
     | --- | --- | --- |
-    | ![AAPS main menu, Settings](../images/wearos/tiles/tile_settings_menu.png) | ![Settings, Tiles](../images/wearos/tiles/tile_settings_settings.png) | ![Tiles, pick the tile](../images/wearos/tiles/tile_settings_tiles.png) |
+    | ![AAPS 主菜单，设置](../images/wearos/tiles/tile_settings_menu.png) | ![设置，卡片](../images/wearos/tiles/tile_settings_settings.png) | ![卡片，选择卡片](../images/wearos/tiles/tile_settings_tiles.png) |
     
-    The settings of a tile are a list of its four places. Tap a place to pick what it shows, or **None** to leave it empty.
+    卡片的设置是它的四个位置的列表。点击一个位置，选择它显示的内容，或选择 **无** 让它保持空白。
     
-    | Long-press on the tile | Settings of the Temp Target tile |
+    | 长按卡片 | 临时目标卡片的设置 |
     | --- | --- |
-    | ![Long-press on a tile, tap the pencil](../images/wearos/tiles/tile_settings_long_press.png) | ![Temp Target tile settings, one entry per place](../images/wearos/tiles/tile_settings_temp_target.png) |
+    | ![长按卡片，点击铅笔图标](../images/wearos/tiles/tile_settings_long_press.png) | ![临时目标卡片设置，每个位置一项](../images/wearos/tiles/tile_settings_temp_target.png) |
     
-    Every tile has four places. A tile with more entries than that shows the first four.
+    每个卡片都有四个位置。如果卡片的条目多于四个，只显示前四个。
     
-    ### Actions tile
+    ### 手动操作卡片
     
-    ![Actions tile](../images/wearos/tiles/tile_actions.png)
+    ![手动操作卡片](../images/wearos/tiles/tile_actions.png)
     
-    Shortcuts to the dialogs of the **AAPS** watch app. Pick up to four of these in the tile settings:
+    **AAPS** 手表应用中各对话框的快捷方式。在卡片设置中最多选择以下四项：
     
-    * **Calc**: the bolus calculator, with a carbs input, an optional percentage [1] and an optional meal type [2]
-    * **Treat**: insulin and carbs in one go
-    * **Insulin**: a bolus, entered in units
-    * **Carbs**: carbs, also extended carbs. A **negative** amount is accepted, down to your current COB, to correct carbs you entered earlier. Carb removals are shown on the watch's BG graph.
-    * **eCarbs**: extended carbs
-    * **TempT**: a temporary target with a custom target and duration
-    * **Profile switch**: a profile switch with percentage, time shift and duration
+    * **计算**：大剂量计算器，带碳水化合物输入、可选的百分比 [1] 和可选的餐食类型 [2]
+    * **治疗**：一次输入胰岛素和碳水化合物
+    * **胰岛素**：以单位输入的大剂量
+    * **碳水**：碳水化合物，也可以是扩展碳水。可以输入 **负数**，最低到您当前的 COB，用于更正之前输入的碳水化合物。减去的碳水化合物会显示在手表的血糖图表上。
+    * **扩展碳水**：扩展碳水化合物
+    * **临时目标**：自定义目标值和持续时间的临时目标
+    * **配置文件切换**：带百分比、时间偏移和持续时间的配置文件切换
     
-    ![Actions tile settings: one entry per place](../images/wearos/tiles/tile_settings_actions.png)
+    ![手动操作卡片设置：每个位置一项](../images/wearos/tiles/tile_settings_actions.png)
     
-    The dialogs the buttons open. Swipe from right to left to reach the next page of a dialog, and tap the check mark on the last page to send the request to the phone:
+    这些按钮打开的对话框。从右向左滑动可进入对话框的下一页，在最后一页点击对勾即可将请求发送到手机：
     
-    | Treat | Insulin | Carbs | eCarbs | TempT | Profile switch |
+    | 治疗 | 胰岛素 | 碳水 | 扩展碳水 | 临时目标 | 配置文件切换 |
     | --- | --- | --- | --- | --- | --- |
-    | ![Treatment dialog, insulin page](../images/wearos/dialogs/dialog_treatment.png) | ![Insulin dialog](../images/wearos/dialogs/dialog_insulin.png) | ![Carbs dialog](../images/wearos/dialogs/dialog_carbs.png) | ![eCarbs dialog](../images/wearos/dialogs/dialog_ecarbs.png) | ![Temp Target dialog, duration page](../images/wearos/dialogs/dialog_temp_target.png) | ![Profile switch dialog](../images/wearos/dialogs/dialog_profile_switch.png) |
+    | ![治疗对话框，胰岛素页面](../images/wearos/dialogs/dialog_treatment.png) | ![胰岛素对话框](../images/wearos/dialogs/dialog_insulin.png) | ![碳水对话框](../images/wearos/dialogs/dialog_carbs.png) | ![扩展碳水对话框](../images/wearos/dialogs/dialog_ecarbs.png) | ![临时目标对话框，持续时间页面](../images/wearos/dialogs/dialog_temp_target.png) | ![配置文件切换对话框](../images/wearos/dialogs/dialog_profile_switch.png) |
     
-    [1] In the watch's **Settings** > **Interface**, turn on **Calculator Percentage** to show the percentage input in the bolus calculator. The default percentage comes from the phone's ["Bolus percentage"](#Preferences-deliver-this-part-of-bolus-wizard-result). The other calculator settings are those of the phone under **Settings** > **Bolus wizard settings**.
+    [1] 在手表的 **设置** > **界面** 中开启 **计算器百分比**，即可在大剂量计算器中显示百分比输入。默认百分比来自手机的[“大剂量百分比”](#Preferences-deliver-this-part-of-bolus-wizard-result)。其他计算器设置是手机上 **设置** > **大剂量向导设置** 中的设置。
     
-    [2] In the watch's **Settings** > **Interface**, turn on **Calculator Meal Type** to show the **Meal type** page, where you pick **Bread**, **Cake** or **Pizza** to split the carbs of a slow meal into carbs now and eCarbs later. See [Choosing the meal type](#WearOsSmartwatch-wizard-meal-type).
+    [2] 在手表的 **设置** > **界面** 中开启 **计算器餐食类型**，即可显示 **餐食类型** 页面，您可以在其中选择 **面包**、**蛋糕** 或 **披萨**，将慢速进餐的碳水化合物分为现在的碳水和稍后的扩展碳水。请参阅[选择餐食类型](#WearOsSmartwatch-wizard-meal-type)。
     
-    ### Temp Target tile
+    ### 临时目标卡片
     
-    ![Temp Target tile](../images/wearos/tiles/tile_temp_target.png)
+    ![临时目标卡片](../images/wearos/tiles/tile_temp_target.png)
     
-    Temporary targets from the phone's presets. Set the duration and the target of each preset on the phone under **Settings** > [Default temp targets](#Preferences-default-temp-targets). Pick up to four of these in the tile settings:
+    来自手机预设的临时目标。请在手机的 **设置** > [默认临时目标](#Preferences-default-temp-targets) 中设置每个预设的持续时间和目标值。在卡片设置中最多选择以下四项：
     
-    * **Activity**: for sport
-    * **Eating**: eating soon, a lower target so there is more insulin on board at the meal
-    * **Hypo**: a higher target during a hypo treatment
-    * **Manual**: a custom target and duration
-    * **Cancel**: stops the running temporary target. The button is shown only while a temporary target is running.
+    * **活动**：用于运动
+    * **马上吃饭**：即将进餐，使用较低的目标，使进餐时有更多活性胰岛素
+    * **低血糖**：低血糖处理期间使用较高的目标
+    * **手动**：自定义目标值和持续时间
+    * **取消**：停止正在运行的临时目标。只有在临时目标运行时才显示此按钮。
     
-    ### Quick Wizard tile
+    ### 快速向导卡片
     
-    ![Quick Wizard tile](../images/wearos/tiles/tile_quick_wizard.png)
+    ![快速向导卡片](../images/wearos/tiles/tile_quick_wizard.png)
     
-    The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. A carbs entry shows its carbs in g, an insulin entry its fixed dose in U. A tap runs the entry after a confirmation on the watch. There is nothing to set on the watch: edit the entries on the phone, and turn on **Show on Watch** under **Device Selection** for each entry you want on the tile. Outside the valid hours of all your entries, the tile shows **No config available**.
+    手机上开启了 **在手表上显示** 的[快速向导](#quickwizards)条目，在其有效时间段内显示。碳水化合物条目显示其碳水化合物量（g），胰岛素条目显示其固定剂量（U）。点击后，在手表上确认，即运行该条目。在手表上无需设置：请在手机上编辑条目，并在每个需要显示在卡片上的条目的 **选择设备** 下开启 **在手表上显示**。当不在任何条目的有效时间段内时，卡片显示 **无可用配置**。
     
-    ![A QuickWizard entry with Show on Watch turned on, and the tile it appears on](../images/wearos/quickwizard_watch_phone.png)
+    ![一个开启了“在手表上显示”的快速向导条目，以及显示它的卡片](../images/wearos/quickwizard_watch_phone.png)
     
-    ### Scene tile
+    ### 情景卡片
     
-    ![Scene tile](../images/wearos/tiles/tile_scene.png)
+    ![情景卡片](../images/wearos/tiles/tile_scene.png)
     
-    The [Scenes](#scenes-from-watch) of the phone. Each of the four places is set to **Automatic**, **None** or one scene in the tile settings. An **Automatic** place takes the next scene from the phone's list that no other place has claimed. A place set to a scene that no longer exists on the phone shows **Unavailable**.
+    手机上的[情景](#scenes-from-watch)。在卡片设置中，四个位置中的每一个都可以设为 **自动**、**无** 或某个情景。设为 **自动** 的位置会使用手机列表中下一个未被其他位置占用的情景。如果某个位置设定的情景在手机上已不存在，该位置显示 **不可用**。
     
-    ![Scene tile settings, four places set to Automatic](../images/wearos/tiles/tile_settings_scene.png)
+    ![情景卡片设置，四个位置都设为自动](../images/wearos/tiles/tile_settings_scene.png)
     
-    ### Running mode tile
+    ### 运行模式卡片
     
-    ![Running mode tile](../images/wearos/tiles/tile_running_mode.png)
+    ![运行模式卡片](../images/wearos/tiles/tile_running_mode.png)
     
-    The [running modes](#aaps-screens-running-mode) you can switch to from the current one, with the same icons as on the phone: closed loop, low glucose suspend, open loop, disable loop, suspend loop and disconnect pump, or resume and reconnect while one of those runs. **Suspend loop** and **Disconnect pump** ask for a duration first. The phone decides which modes are offered, the watch shows the first four and leaves out **Disable loop** when **Suspend loop** is on the list.
+    显示从当前模式可以切换到的[运行模式](#aaps-screens-running-mode)，图标与手机上相同：闭环、低血糖暂停、开环、禁用闭环、暂停闭环和断开泵连接；当其中一种模式运行时，则显示恢复和重新连接。**暂停闭环** 和 **断开泵连接** 会先要求输入持续时间。由手机决定提供哪些模式，手表显示前四个；当列表中有 **暂停闭环** 时，不显示 **禁用闭环**。
     
-    ### User Action tile
+    ### 用户操作卡片
     
-    ![User Action tile](../images/wearos/tiles/tile_user_action.png)
+    ![用户操作卡片](../images/wearos/tiles/tile_user_action.png)
     
-    One button for each [automation](#automations-automation-triggers) on the phone whose trigger is **User action**. A tap asks you to confirm, then the phone runs the automation's actions. The buttons are named after the automations, so give them short names. There is nothing to set on the watch.
+    手机上每个触发器为 **用户操作** 的[自动化](#automations-automation-triggers)规则各对应一个按钮。点击后会请您确认，然后手机运行该自动化规则的动作。按钮以自动化规则的名称命名，因此请给它们起简短的名称。在手表上无需设置。
     
-    ### BG Graph tile
+    ### 血糖图表卡片
     
-    ![BG Graph tile](../images/wearos/tiles/tile_bg_graph.png)
+    ![血糖图表卡片](../images/wearos/tiles/tile_bg_graph.png)
     
-    The glucose value with arrow, delta and age, below it IOB, COB, basal rate and target, and the BG graph with predictions, boluses, carbs and SMBs. Two settings on the watch: **Time range** (1, 3 or 6 hours) and **Tap action**, which opens the full **BG Graph**, the **Main Menu** or the **Loop Status** screen.
+    显示血糖值及箭头、增量和时长，下方是 IOB、COB、基础率和目标，以及带有预测、大剂量、碳水化合物和 SMB 的血糖图表。手表上有两项设置：**时间范围**（1、3 或 6 小时）和 **点击操作**，后者可打开完整的 **血糖图表**、**主菜单** 或 **闭环状态** 界面。
     
-    ![The BG Graph screen](../images/wearos/bg_graph.png)
+    ![血糖图表界面](../images/wearos/bg_graph.png)
     
-    ![BG Graph tile settings: Time range and Tap action](../images/wearos/tiles/tile_settings_bg_graph.png)
+    ![血糖图表卡片设置：时间范围和点击操作](../images/wearos/tiles/tile_settings_bg_graph.png)
     
-    ## Always on
+    ## 常亮显示
     
-    This section and the next apply to the classic **AAPS** watchfaces on Wear OS 5 and older. On Wear OS 6 the **Complications watchface** has an always-on display of its own, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+    本节和下一节适用于 Wear OS 5 及更早版本上的经典 **AAPS** 表盘。在 Wear OS 6 上，**小工具表盘** 有自己的常亮显示，请参阅[AAPS 安装的表盘](#wearos-aaps-v4-watchface)。
     
     Android Wear OS智能手表的长电池寿命是一个挑战。一些智能手表在充电前可使用长达30小时。为优化电源节省，在不使用时应关闭显示屏。大多数手表支持“常亮”显示。
     
     自AAPS版本3起，我们可以在常亮模式下使用“简化用户界面（Simplify UI）”。该界面仅包含血糖值、趋势方向和时间。此界面经过功耗优化，通过降低刷新频率、精简信息显示及减少OLED屏幕像素激活量，实现显示屏能耗节省。
     
-    The simplified UI mode is available for the Digital Style and Custom watchfaces. The simplified UI is optional and is configured through the watch face settings (long press the watch face and click “edit” or the gear icon). Select the configuration “Simplify UI" and set it to “Always On Mode” or “Always On and Charging”.
+    简化界面模式适用于 Digital Style 和自定义表盘。简化界面是可选的，可以在表盘设置中配置（长按表盘，点击“编辑”或齿轮图标）。选择配置项“简化界面”，并将其设为“总是打开模式”或“充电时始终亮屏”。
     
-    ### Night-time mode
+    ### 夜间模式
     
-    While charging, it would be helpful if the display could stay “always-on” and show your blood glucose during the night. 然而，标准表盘的亮度过高，信息过多，而且细节在困倦的眼睛看来很难阅读。因此，我们添加了一个选项，让表盘仅在充电时（如果在配置中设置）简化用户界面。
+    充电时，如果显示屏能保持“常亮”并在夜间显示您的血糖，会很有帮助。然而，标准表盘的亮度过高，信息过多，而且细节在困倦的眼睛看来很难阅读。因此，我们添加了一个选项，让表盘仅在充电时（如果在配置中设置）简化用户界面。
     
-    The simplified UI mode is available for the Digital Style and Custom watchfaces. The simplified UI is optional and is configured through the watch face settings (long press the watch face and click “edit” or the gear icon). Select the configuration “Simplify UI" and set it to “During Charging” or “Always On and Charging”.
+    简化界面模式适用于 Digital Style 和自定义表盘。简化界面是可选的，可以在表盘设置中配置（长按表盘，点击“编辑”或齿轮图标）。选择配置项“简化界面”，并将其设为“充电中”或“充电时始终亮屏”。
     
-    Android开发者选项使您的手表能够在充电时保持唤醒状态。 To make the developer options available, see the [official documentation](https://developer.android.com/training/wearables/get-started/debugging). Set the “Stay awake when charging” to “on” in the developer options.
+    Android开发者选项使您的手表能够在充电时保持唤醒状态。如何启用开发者选项，请参阅[官方文档](https://developer.android.com/training/wearables/get-started/debugging)。在开发者选项中将“充电时保持唤醒状态”（Stay awake when charging）设为“开启”。
     
     注意：并非所有显示屏都能很好地处理常亮状态。它可能会导致屏幕烧屏，尤其是在较旧的OLED显示屏上。手表通常会调暗显示屏以防止烧屏；请查阅您的用户手册、制造商网站或互联网以获取建议。
     
-    ![Watchface Nightstand](../images/wearos/Watchface_nightstand.jpg)
+    ![床头钟表盘](../images/wearos/Watchface_nightstand.jpg)
     
-    ![Simplified UI](../images/wearos/Watchface_simplified_ui.png)
+    ![简化界面](../images/wearos/Watchface_simplified_ui.png)
     
     (WearOsSmartwatch-phone-alarms)=
     
-    ## Phone alarms on the watch
+    ## 手机警报在手表上的显示
     
-    ![A phone alarm on the watch](../images/wearos/alarm/phone_alarm_ringing.png)
+    ![手表上显示的手机警报](../images/wearos/alarm/phone_alarm_ringing.png)
     
-    The watch shows the alarms of the phone, so you see why the phone makes a sound and can answer from the wrist. The watch vibrates, and again every half minute for five minutes until you answer. A notification shows the title and the text of the alarm, with the same answers as the [time to eat](#WearOsSmartwatch-wizard-carb-time) reminder:
+    手表会显示手机的警报，因此您可以知道手机为什么发出声音，并可以直接在手腕上回应。手表会振动，并在 5 分钟内每半分钟振动一次，直到您做出回应。通知会显示警报的标题和内容，回应方式与[吃饭时间](#WearOsSmartwatch-wizard-carb-time)提醒相同：
     
-    * **Silence**, or a swipe: the alarm stops, and the alarm screen on the phone closes.
-    * **Mute 5 min**: the alarm stops and rings again after five minutes, on the phone and on the watch.
+    * **静音**，或滑走通知：警报停止，手机上的警报界面关闭。
+    * **静音 5 分**：警报停止，5 分钟后在手机和手表上再次响起。
     
-    Two kinds of alarm reach the watch:
+    有两种警报会发送到手表：
     
-    * The alarm screen of the phone (pump errors, automation alarms, BG alarms): **Silence** and **Mute 5 min**.
-    * Urgent notifications with a sound, like *Pump unreachable* or a Nightscout alarm: **Silence** only. The phone has only **Dismiss** for those, and they come back by themselves while their cause lasts.
+    * 手机的警报界面（泵错误、自动化警报、血糖警报）：**静音** 和 **静音 5 分**。
+    * 带声音的紧急通知，例如 *泵无法连接* 或 Nightscout 警报：只有 **静音**。手机上这些通知只有 **关闭**，只要原因仍然存在，它们就会自动再次出现。
     
-    The *time to eat* reminder is not sent this way: the watch rings that one by itself.
+    *吃饭时间* 提醒不通过这种方式发送：它由手表自己响铃。
     
-    ## Snooze Alert shortcut
+    ## 警报延后快捷方式
     
-    The watch [shows the alarm](#WearOsSmartwatch-phone-alarms) itself; the shortcut is a second way to silence it, with one press. 可以创建快捷方式以暂停AAPS的警报/提醒。通过手表静音声音既方便又快捷，无需伸手拿手机。 Note: you still have to check your alarm message on your phone and handle it accordingly, but you can check that later. When your watch has two buttons, you can assign a key to the `AAPS Snooze Alert` program.
+    手表会自己[显示警报](#WearOsSmartwatch-phone-alarms)；此快捷方式是另一种静音方式，只需按一下。可以创建一个快捷方式来延后 AAPS 的警报。通过手表静音声音既方便又快捷，无需伸手拿手机。注意：您仍然需要查看手机上的警报消息并做相应处理，但可以稍后再查看。如果您的手表有两个按键，可以为 `AAPS Snooze Alert`（AAPS 警报延后）程序指定一个按键。
     
-    To link the button on the Samsung Watch 4 go to `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
+    要在 Samsung Watch 4 上关联按键，请进入 `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`（设置 > 高级功能 > 自定义按键 > 按两次 > AAPS 警报延后）
     
-    On a watchface with complications, an **App shortcut** complication set to **AAPS Snooze Alert** does the same with a tap. The [alternative setup of the Complications watchface](#wearos-complications-watchface-setup) uses its top-right slot for it.
+    在带小工具的表盘上，设为 **AAPS 警报延后** 的 **应用快捷方式**（App shortcut）小工具点击一下即可起到同样的作用。[小工具表盘的另一种设置](#wearos-complications-watchface-setup)将右上角的位置用于此功能。
     
-    ### Snooze xDrip
+    ### 延后 xDrip 警报
     
-    When you use xDrip and have xDrip installed on the watch, the 'AAPS Snooze Alert' shortcut will also Snooze any xDrip alarm. 
+    如果您使用 xDrip，并且在手表上安装了 xDrip，“AAPS 警报延后”快捷方式也会延后所有 xDrip 警报。 
     
     
-    ## Performance and battery life tips
+    ## 性能和电池续航建议
     
-    Wear OS watches are very power-constrained devices. 手表表壳的大小限制了内置电池的容量。尽管在硬件和软件方面取得了最近的进步，Wear OS手表仍然需要每天充电。
+    Wear OS 手表是电量非常有限的设备。手表表壳的大小限制了内置电池的容量。尽管在硬件和软件方面取得了最近的进步，Wear OS手表仍然需要每天充电。
     
-    If an experienced battery span is shorter than a day (from dawn to dusk), here are some tips to troubleshoot the issues.
+    如果实际电池续航不到一天（从早到晚），以下是一些排查问题的建议。
     
-    Main battery-demanding areas are:
+    主要的耗电来源有：
     
-    * Active display with a backlight on (for LED) or in full intensity mode (for OLED)
-    * Rendering on screen
-    * Radio communication over Bluetooth
+    * 开启背光的活动显示（LED 屏幕）或全亮度模式（OLED 屏幕）
+    * 屏幕渲染
+    * 蓝牙无线通讯
     
-    Since we cannot compromise on communication (we need up-to-date data) and want to have the most recent data rendered, most of the optimizations can be done in _display time_ area:
+    由于我们不能在通讯上妥协（我们需要最新的数据），又希望显示最新的数据，所以大部分优化可以在 _显示时间_ 方面进行：
     
-    * Stock watchfaces are usually better optimized than custom one, downloaded from the store.
-    * It is better to use watchfaces that limit the amount of rendered data in inactive / dimmed mode.
-    * Be aware when mixing other Complications, like third party weather widgets, or other - utilizing data from external sources.
-    * Start with simpler watchfaces. 一次添加一个复杂功能，并观察它们对电池寿命的影响。
-    * Use a dark theme on the watchface. On OLED displays fewer lit pixels mean less power and less burn-in.
-    * Check what performs better on your watch: AAPS stock watchfaces or other watchfaces with AAPS Complications.
-    * Observe over a few days, with different activity profiles. 大多数手表会在瞥视、移动和其他使用相关触发条件下激活显示屏。
-    * Check your global system settings that affect performance: notifications, backlight/active display timeout, when GPS is activated.
-    * Check [list of tested phones and watches](#Phones-list-of-tested-phones) and [ask community](../GettingHelp/WhereCanIGetHelp.md) for other users experiences and reported battery lifetime.
-    * **We cannot guarantee that data displayed on watchface or complication is up-to-date**. 最终，何时更新表盘或复杂功能由Wear OS决定。即使AAPS应用请求更新，系统也可能会为了节省电量而决定推迟或忽略更新。当手表电量不足且有疑问时，请务必通过手机上的主AAPS应用进行再次确认。
+    * 原厂表盘通常比从商店下载的自定义表盘优化得更好。
+    * 最好使用在非活动/调暗模式下减少显示数据量的表盘。
+    * 混合使用其他小工具时要注意，例如第三方天气小工具或其他使用外部数据源的小工具。
+    * 从较简单的表盘开始。一次只添加一个小工具，并观察它们对电池续航的影响。
+    * 在表盘上使用深色主题。在 OLED 显示屏上，亮起的像素越少，耗电越少，烧屏也越少。
+    * 检查在您的手表上哪种方式表现更好：AAPS 原厂表盘，还是带 AAPS 小工具的其他表盘。
+    * 观察几天，在不同的活动情况下比较。大多数手表会在瞥视、移动和其他使用相关触发条件下激活显示屏。
+    * 检查影响性能的全局系统设置：通知、背光/活动显示超时、GPS 何时启用。
+    * 查看[已测试的手机和手表列表](#Phones-list-of-tested-phones)，并[询问社区](../GettingHelp/WhereCanIGetHelp.md)，了解其他用户的经验和反馈的电池续航时间。
+    * **我们无法保证表盘或小工具上显示的数据是最新的**。最终，何时更新表盘或小工具由 Wear OS 决定。即使AAPS应用请求更新，系统也可能会为了节省电量而决定推迟或忽略更新。当手表电量不足且有疑问时，请务必通过手机上的主AAPS应用进行再次确认。
     
     (Watchfaces-troubleshooting-the-wear-app)=
     
-    ## Troubleshooting the wear app
+    ## 手表应用故障排除
     
-    If the watch shows no data or old data, first check the connection between the watch and the phone, see [Troubleshooting the AAPS watch - AAPS phone communication](#wear-os-watch-phone-communication). For a watch on Wear OS 5, see also the [general troubleshooting recommendations for Wear OS 5](#wear-os-5-troubleshooting). A complication that does not update has the same causes as a tile or watchface that does not update, so check those first.
+    如果手表不显示数据或显示旧数据，请先检查手表与手机之间的连接，请参阅[AAPS 手表与 AAPS 手机通讯故障排除](#wear-os-watch-phone-communication)。对于 Wear OS 5 手表，另请参阅[Wear OS 5 的常规故障排除建议](#wear-os-5-troubleshooting)。小工具不更新的原因与卡片或表盘不更新的原因相同，因此请先检查那些方面。
     
-    ## Additional AAPS custom watchfaces are also available
+    ## 还有更多 AAPS 自定义表盘
     
-    [Here](../ExchangeSiteCustomWatchfaces/index.md) you can download Zip-Files with custom watchfaces made by other users.
+    您可以在[这里](../ExchangeSiteCustomWatchfaces/index.md)下载其他用户制作的自定义表盘 ZIP 文件。
     
-    ## Build your own watchface
+    ## 制作您自己的表盘
     
-    If you want to build your own watchface, follow the [guide here](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
+    如果您想制作自己的表盘，请按照[这里的指南](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md)操作。
     
-    Once you have built a custom watchface, you can share your own **AAPS** custom watchface with others, the zip-file can be uploaded in the folder "ExchangeSiteCustomWatchfaces" via a Pull Request into GitHub. 在合并拉取请求期间，文档团队将提取CustomWatchface.png文件，并使用ZIP文件的文件名。
+    制作好自定义表盘后，您可以与他人分享您自己的 **AAPS** 自定义表盘：可以通过 GitHub 上的拉取请求（Pull Request）将 zip 文件上传到 "ExchangeSiteCustomWatchfaces" 文件夹。在合并拉取请求时，文档团队会提取 CustomWatchface.png 文件，并在其文件名前加上 ZIP 文件的文件名。
     
     (WearOsSmartwatch-complications-watchface-download)=
     
-    ## Make your own version of the Complications watchface
+    ## 制作您自己版本的小工具表盘
     
-    The **Complications watchface** that **AAPS** installs on Wear OS 6 (see [the watchface AAPS installs](#wearos-aaps-v4-watchface)) is made with Samsung's **Watch Face Studio**. Its project file is free to download, so you can change it to your taste, or use it on a watch with Wear OS 5 or older where **AAPS** does not install it:
+    **AAPS** 在 Wear OS 6 上安装的 **小工具表盘**（请参阅[AAPS 安装的表盘](#wearos-aaps-v4-watchface)）是用 Samsung 的 **Watch Face Studio** 制作的。它的项目文件可以免费下载，因此您可以按自己的喜好修改它，或者在 **AAPS** 不会安装它的 Wear OS 5 或更早版本的手表上使用它：
     
-    [Complications watchface (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
+    [小工具表盘（AAPS V4），zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
     
-    The zip holds four files:
+    该 zip 文件包含四个文件：
     
-    * `AAPS V4_0_2.wfs`: the project. Open it in [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), change what you like, and install it on the watch from there.
-    * `com.watchfacestudio.aapsv4.apk`: the watchface as it is, ready to install with [adb](https://developer.android.com/tools/releases/platform-tools): `adb install com.watchfacestudio.aapsv4.apk` with the watch connected over ADB debugging.
-    * `README.txt`: the two recommended complication setups, the same as on the [Wear OS page](#wearos-complications-watchface-setup).
-    * `AAPS V4.png`: a preview.
+    * `AAPS V4_0_2.wfs`：项目文件。在 [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html) 中打开它，修改您想要的内容，然后从那里安装到手表上。
+    * `com.watchfacestudio.aapsv4.apk`：原样的表盘，可以用 [adb](https://developer.android.com/tools/releases/platform-tools) 直接安装：在手表通过 ADB 调试连接后运行 `adb install com.watchfacestudio.aapsv4.apk`。
+    * `README.txt`：两种推荐的小工具设置，与 [Wear OS 页面](#wearos-complications-watchface-setup)上的相同。
+    * `AAPS V4.png`：预览图。
     
-    ```{admonition} This is not a custom watchface
+    ```{admonition} 这不是自定义表盘
     :class: note
-    The zip is not a custom watchface for **Load Watchface** in the **Wear** plugin, and the phone cannot install it. It must be unzipped and installed on the watch with Watch Face Studio or adb, as above.
+    此 zip 文件不是可以在 **手表** 插件中用 **加载表盘** 加载的自定义表盘，手机也无法安装它。必须先解压，然后用 Watch Face Studio 或 adb 安装到手表上，方法如上。

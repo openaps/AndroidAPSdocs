@@ -3,96 +3,96 @@
 # Zostavenie v prehliadači: riešenie problémov
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Na tejto stránke sú tipy na riešenie problémov pri [zostavení v prehliadači](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### Krok 1: repozitár
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### „my-aaps already exists in this account“
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Repozitár už existuje](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Tento repozitár už máte, napríklad z predchádzajúceho pokusu. Zatvorte kartu GitHubu, ponechajte tento názov v kroku 1 stránky nastavenia a pokračujte. Ak ste preň už urobili kroky 2 a 3, váš kľúč je v ňom stále: pokračujte [krokom 4](#aaps-builder-step4). Ak vznikol v staršej verzii stránky nastavenia, raz aktualizujte jeho workflow podľa postupu v časti [Aktualizácia AAPS](#aaps-builder-updates). Chcete začať odznova? Zadajte iný názov, napríklad `my-aaps-2`, a v kroku 2 použite to isté úložisko kľúčov.
 
 (aaps-builder-ts-user-not-found)=
 
-#### "No GitHub user with this name"
+#### „No GitHub user with this name“
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![Používateľ GitHubu neexistuje](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - **„No GitHub user with this name“** v kroku 1: zadajte svoje používateľské meno na GitHube tak, ako je uvedené vo vašom profile GitHub, nie e-mail.
 - **Chýba tlačidlo „Build AAPS“ alebo „Run workflow“, alebo je repozitár prázdny**: repozitár nevznikol zo šablóny. Vymažte ho (**Settings** → spodná časť stránky → **Delete this repository**) a urobte [krok 1](#aaps-builder-step1) znova pomocou tlačidla **Vytvoriť môj súkromný repozitár**.
 
-### Step 3: the secret
+### Krok 3: secret
 
 (aaps-builder-ts-404)=
 
-#### "Page not found" (404)
+#### „Page not found“ (404)
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
 - **„Page not found“ (404), keď stránka nastavenia otvorí GitHub**: prihláste sa na github.com v tom istom prehliadači (GitHub ukazuje 404 pri súkromných repozitároch, keď nie ste prihlásení). Ak ste prihlásení, používateľské meno alebo názov repozitára v kroku 1 stránky nastavenia sa nezhoduje s vaším repozitárom. Zadajte presné názvy.
 
-### Step 4: the build
+### Krok 4: zostavenie
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### „This workflow does not exist“
 
-![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
+![This workflow does not exist (tento workflow neexistuje)](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Hneď po vytvorení repozitára GitHub ešte nemusí mať načítaný jeho súbor workflow: na karte **Actions** chýba **Build AAPS** a nie je tam tlačidlo **Run workflow**. Akákoľvek malá zmena v súbore spôsobí, že ho GitHub načíta:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. Vo svojom repozitári otvorte **Code**, potom priečinok `.github`, potom `workflows` a potom súbor `build.yml`.
+2. Ťuknite na ponuku **⋯** vpravo hore v súbore a potom na **Edit file… In place** (v počítači kliknite na ceruzku).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Ponuka súboru](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Ťuknite úplne na koniec textu a pridajte prázdny riadok (Enter). Ťuknite hore na **Commit changes…**.
 
    ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. Znova ťuknite na **Commit changes**.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. Znova otvorte kartu **Actions**: **Build AAPS** je teraz v zozname workflowov (v telefóne sa zoznam otvorí ikonou vľavo od **All workflows**). Ťuknite naň a potom na **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![Zoznam workflowov](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### Zostavenie zlyhalo (červený krížik)
 
 1. Na stránke nastavenia ťuknite na **Otvoriť moje zostavenia** a potom na zostavenie s červeným krížikom.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Zlyhané zostavenie](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. Stránka zostavenia ukazuje **Failure** a ktorá časť zlyhala: **AAPS / Check** (repozitár, secret, verzia alebo variant: nič sa nezostavilo) alebo **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Stránka zostavenia: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Posuňte sa nadol na **Annotations**, prstom na texte, nie na diagrame. Červené riadky vysvetľujú problém: ťuknite na **Show more**, aby ste si prečítali celú správu, a potom ju nájdite nižšie.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **„Secret KEYSTORE_SET is missing“**: urobte krok 3 stránky nastavenia.
 - **Zostavenie sa zastaví s hlásením „This repository is PUBLIC“**: vo svojom repozitári otvorte **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private** a potom zostavte znova.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
+- **„Version … does not exist“**: zostaviť sa dajú iba vydané verzie **AAPS**, tie zo [stránky tagov](https://github.com/nightscout/AndroidAPS/tags) repozitára nightscout/AndroidAPS, napríklad `3.3.2.0`. Názov vetvy, napríklad `dev`, nefunguje. Použite `latest` alebo zadajte tag presne tak, ako je v zozname.
 - **„Variant … is not supported“**: váš súbor workflow je staršia verzia. Nahraďte ho podľa postupu v časti [Aktualizácia AAPS](#aaps-builder-updates).
 - **„The secret is too short“**, **„The secret is not a valid code“** alebo **„The secret does not contain a keystore“**: do secretu sa vložil nesprávny text, často samotné slovo `KEYSTORE_SET` alebo iba časť kódu. Vo svojom repozitári otvorte **Settings** → **Secrets and variables** → **Actions**, upravte `KEYSTORE_SET` a znova vložte dlhý kód z tlačidla **Kopírovať secret** (ak ste stránku nastavenia zavreli, najprv zopakujte jej krok 2).
 - **„Keystore, password or alias is wrong“**: skontrolujte heslo a alias svojho úložiska kľúčov a potom zopakujte kroky 2 a 3 stránky nastavenia.
 - **„Google Drive access has expired or was revoked“**: zopakujte [krok 6](#aaps-builder-google-drive) a aktualizujte secret `GDRIVE_OAUTH2`.
 - **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Nikdy nezdieľajte obsah svojich secretov.
+- **Iná chyba**: [prečítajte si log zostavenia](#aaps-ci-read-the-logs) a potom [spustite zostavenie znova](#aaps-ci-rerun). Ak znova zlyhá rovnako, požiadajte o pomoc a uveďte názov kroku, ktorý zlyhal, a riadky s chybou. Nikdy nezdieľajte obsah svojich secretov.
 
-### Step 5: the app
+### Krok 5: aplikácia
 
 - **Chýba odkaz Download alebo sa otvorila aplikácia GitHub**: aplikácia GitHub nedokáže sťahovať zostavenia. Otvorte zostavenie v Chrome podľa postupu v [kroku 5](#aaps-builder-step5). Aby sa odkazy GitHubu neotvárali v aplikácii: Android **Nastavenia** → **Aplikácie** → **GitHub** → **Otvárať predvolene** (Open by default) → vypnite **Otvárať podporované odkazy** (Open supported links).
 

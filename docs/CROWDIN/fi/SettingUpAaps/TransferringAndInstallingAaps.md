@@ -1,6 +1,6 @@
 # Transferring and Installing AAPS on your smartphone
 
-In the previous section, [building **AAPS**](../SettingUpAaps/BuildingAaps.md), you built the **AAPS** app (which is an .apk file) on a computer.
+Edellisessä osiossa, [**AAPS**:n rakentaminen](../SettingUpAaps/BuildingAaps.md), teit tietokoneella **AAPS**-sovelluksen (joka on .apk-tiedosto).
 
 The next steps are to **transfer** the **AAPS** APK file (as well as other apps you may need, like BYODA, xDrip or another CGM receiver app) to your Android smartphone, and then **install** the app(s). Following installation of **AAPS** on the smartphone, you will then be able to move onto [**configuring the AAPS loop**](../SettingUpAaps/SetupWizard.md).
 
@@ -49,7 +49,7 @@ Launch the apk installation by tapping the filename in the Google Drive App on t
 
 ![launch the apk installation](../images/install/GoogleDriveMobileUploadedAPK.png)
 
-In case you get a security notice that you are not allowed to install apps from Google Drive at the moment, tap "Settings" and allow it for that short moment, then disallow it afterwards, as it is a security risk to leave it enabled all the time.
+Jos saat turvallisuusilmoituksen, jonka mukaan sovellusten asentaminen Google Drivesta ei tällä hetkellä ole sallittua, napauta ”Asetukset” ja salli asennus vain tämän hetken ajaksi. Estä se sen jälkeen uudelleen, koska jatkuvasti sallittuna se on tietoturvariski.
 
 ![Security Notice Google Drive](../images/install/GoogleDriveMobileMissingSecuritySetting.png)
 
@@ -78,7 +78,7 @@ Once you have transferred the file by dragging it across, open the "Downloads" f
 
 ![The apk file in the Downloads folder](../images/install/install_01_downloads_apk.png)
 
-The first time, Android tells you that the phone is not allowed to install unknown apps from this source. Press "**Settings**":
+The first time, Android tells you that the phone is not allowed to install unknown apps from this source. Paina ”**Asetukset**”:
 
 ![Security notice for unknown apps](../images/install/install_02_unknown_apps_notice.png)
 
@@ -90,7 +90,7 @@ Press the apk file again and select "**Install**":
 
 ![Install prompt](../images/install/install_05_install_prompt.png)
 
-When the installation is finished, press "**Open**" to start **AAPS**, or "**Done**" to open it later:
+Kun asennus on valmis, käynnistä **AAPS** painamalla ”**Avaa**” tai paina ”**Valmis**”, jos haluat avata sen myöhemmin:
 
 ![App installed](../images/install/install_07_app_installed.png)
 
@@ -163,8 +163,8 @@ ADB (Android Debug Bridge) is Google's official tool for installing apps from a 
 
 One-time preparation:
 
-1. On your phone, enable the hidden developer options: go to **Settings** > **About phone** (on some phones **Software information**) and tap **Build number** seven times, until the phone confirms you are a developer.
-1. Go back to the main **Settings**, open the new **Developer options** entry and enable **USB debugging**.
+1. Ota puhelimessa käyttöön piilotetut kehittäjäasetukset: avaa **Asetukset** > **Tietoja puhelimesta** (joissakin puhelimissa **Ohjelmistotiedot**) ja napauta **Koontiversion numero** seitsemän kertaa, kunnes puhelin vahvistaa, että olet kehittäjä.
+1. Palaa **Asetukset**-päävalikkoon, avaa uusi kohta **Kehittäjäasetukset** ja ota käyttöön **USB-virheenkorjaus**.
 1. On your computer, make sure ADB is available:
    - If you use **Android Studio**, ADB is already installed with it.
    - Otherwise, download Google's free [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) and unzip the folder. No installation is needed; ADB is the `adb` program inside that folder.
@@ -216,11 +216,11 @@ The web installer also works from **Chrome on another Android phone** with a USB
 
 Google provides an escape hatch for experienced users who understand the risks of installing unverified apps, called the **advanced flow**. Google started rolling it out to phones in August 2026, ahead of enforcement, so you can set it up now. It is a one-time setup on the phone itself, which **takes 24 hours** to complete:
 
-1. Enable the hidden developer options (see step 1 of the ADB method above), then open **Settings** > **Developer options** > **Apps from unverified developers**.
+1. Ota käyttöön piilotetut kehittäjäasetukset (katso yllä olevan ADB-menetelmän vaihe 1) ja avaa sitten **Asetukset** > **Kehittäjäasetukset** > **Apps from unverified developers**.
 1. Turn on **Allow apps from unverified developers**. The phone asks for your screen lock to confirm it is you.
 1. The phone asks whether someone is asking you to turn on this setting, and explains that banks, government agencies or police would never ask you to do so. Read the warning and confirm that nobody is pressuring or guiding you (this is a protection against scammers).
 1. **Restart your phone.** This starts a one-time **24-hour waiting period**.
-1. After 24 hours, go back to **Settings** > **Developer options** > **Apps from unverified developers** to finish the setup.
+1. Palaa 24 tunnin kuluttua kohtaan **Asetukset** > **Kehittäjäasetukset** > **Apps from unverified developers** viimeistelläksesi asetuksen.
 1. Choose whether to allow unverified apps for **7 days** or **indefinitely**. For **AAPS**, choose **indefinitely**, otherwise your next update will be blocked once the 7 days have passed.
 
 After this setup, installing or updating the **AAPS** APK works as it does today, with one extra warning that the app is from an unverified developer — tap **Install anyway**.
@@ -258,7 +258,7 @@ For this reason, step-by-step instructions cannot be written yet. This section w
 
 - Building **AAPS** yourself, with any of the three [build methods](BuildingAaps.md).
 - Your GitHub account, your build repository (AAPS Builder) or fork, and your keystore.
-- Your installed **AAPS** app, your settings and your [objectives](CompletingTheObjectives.md).
+- Asennettu **AAPS**-sovelluksesi, asetuksesi ja [tehtäväsi](CompletingTheObjectives.md).
 - Phones without Google services, and [ADB installations](#android-developer-verification-adb) in general.
 
 ## Where to get help

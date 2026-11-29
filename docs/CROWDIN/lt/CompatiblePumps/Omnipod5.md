@@ -1,11 +1,11 @@
 (omnipod5)=
 # Omnipod 5
 
-These instructions are for using **Omnipod 5** pods with **AAPS**.
+Šie nurodymai skirti **Omnipod 5** Pod naudoti su **AAPS**.
 
 ```{admonition} In development
 :class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+Omnipod 5 tvarkyklė dar kuriama. Ji dar neįtraukta į išleistą **AAPS** versiją ir veikia tik bandomosiose versijose. Iki išleidimo šiame puslapyje aprašyti ekranai ir žingsniai dar gali pasikeisti.
 ```
 
 ```{contents} Table of contents
@@ -14,245 +14,245 @@ The Omnipod 5 driver is in development. It is not part of a released **AAPS** ve
 ```
 
 (omnipod5-how-it-works)=
-## How AAPS uses Omnipod 5
+## Kaip AAPS naudoja Omnipod 5
 
-The Omnipod 5 driver works in almost the same way as the [Omnipod DASH driver](../CompatiblePumps/OmnipodDASH.md):
+Omnipod 5 tvarkyklė veikia beveik taip pat kaip [Omnipod DASH tvarkyklė](../CompatiblePumps/OmnipodDASH.md):
 
-- **AAPS** connects to the pod over the phone's Bluetooth. No RileyLink or other bridge device is needed.
-- **AAPS** connects only to send a command (for example a bolus or a **TBR**) or to read the pod status, and disconnects right after.
-- **AAPS** controls the pod as a normal pump: it sets the basal rates, **TBRs**, boluses and **SMBs**. The pod's own automated mode is never used.
-- The doses and limits are the same as for DASH: boluses in 0.05 U steps, basal rates in 0.05 U/h steps (minimum 0.05 U/h), **TBRs** up to 30 U/h for up to 12 hours.
-- Extended boluses are not supported.
+- **AAPS** prie Pod jungiasi per telefono Bluetooth. RileyLink ar kito tilto įrenginio nereikia.
+- **AAPS** prisijungia tik tam, kad išsiųstų komandą (pavyzdžiui, bolusą arba **laikiną bazę**) arba nuskaitytų Pod būklę, ir iškart atsijungia.
+- **AAPS** valdo Pod kaip įprastą pompą: nustato valandines bazes, **laikinas bazes**, bolusus ir **SMB**. Paties Pod automatinis režimas niekada nenaudojamas.
+- Dozės ir ribos tokios pat kaip DASH: bolusai 0,05 V žingsniais, valandinė bazė 0,05 V/val. žingsniais (mažiausiai 0,05 V/val.), **laikinos bazės** iki 30 V/val. ir iki 12 valandų.
+- Ištęsti bolusai nepalaikomi.
 
-The main difference with DASH is the **personal certificate**. **AAPS** needs it to pair with an Omnipod 5 pod. You get it once, before you activate your first pod, by signing in with your GitHub account (see [Get your Omnipod 5 certificate](#omnipod5-certificate)).
+Pagrindinis skirtumas nuo DASH yra **asmeninis sertifikatas**. **AAPS** jo reikia, kad galėtų susieti Omnipod 5 Pod. Jį gaunate vieną kartą, prieš aktyvuodami pirmąjį Pod, prisijungę su savo GitHub paskyra (žr. [Gaukite Omnipod 5 sertifikatą](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
 ## Reikalavimai
 
-- Omnipod 5 pods.
-- A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
-- A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
-- An internet connection on the phone the first time you activate a pod.
-- A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
+- Omnipod 5 Pod.
+- Suderinamas Android telefonas su Bluetooth Low Energy (žr. [Telefonai](../Getting-Started/Phones.md)).
+- **AAPS** versija, kurioje yra Omnipod 5 tvarkyklė.
+- [GitHub paskyra](#omnipod5-github-account) su patvirtintu el. pašto adresu, ne jaunesnė nei 7 dienų.
+- Interneto ryšys telefone, kai pirmą kartą aktyvuojate Pod.
+- Palaikomas [nuolatinis gliukozės jutiklis (NGJ)](../Getting-Started/CompatiblesCgms.md), kaip įprasta prijungtas prie **AAPS**.
 
-### Safety first
+### Saugumas pirmiausia
 
-Do not connect **AAPS** to a pod for the first time without:
+Nejunkite **AAPS** prie Pod pirmą kartą, jei neturite:
 
-1. Spare pods (3 or more).
-2. Spare insulin and equipment for injections.
-3. A working Omnipod 5 controller or app, in case **AAPS** fails.
+1. Atsarginių Pod (3 ar daugiau).
+2. Atsarginio insulino ir priemonių injekcijoms.
+3. Veikiančio Omnipod 5 valdiklio ar programėlės, jei **AAPS** sugestų.
 
-### The pod only talks to AAPS
+### Pod bendrauja tik su AAPS
 
-The device that activates a pod is the only device that can control it. Once **AAPS** has activated a pod, you cannot use your Omnipod 5 controller or app with that pod. Keep your controller or app anyway, as a backup for the next pod.
+Pod valdyti gali tik tas įrenginys, kuris jį aktyvavo. Kai **AAPS** aktyvavo Pod, su tuo Pod nebegalite naudoti savo Omnipod 5 valdiklio ar programėlės. Vis tiek pasilikite valdiklį ar programėlę kaip atsarginę priemonę kitam Pod.
 
-### The pod keeps delivering insulin without AAPS
+### Pod tiekia insuliną ir be AAPS
 
-On activation, **AAPS** programs the basal rates of your active [**Profile**](../SettingUpAaps/YourAapsProfile.md) on the pod. **TBRs** set by **AAPS** run for a limited time. If the phone loses contact with the pod, the pod goes back to these basal rates when the **TBR** ends.
+Aktyvuodama Pod, **AAPS** įrašo į jį jūsų aktyvaus [**profilio**](../SettingUpAaps/YourAapsProfile.md) valandines bazes. **AAPS** nustatytos **laikinos bazės** veikia ribotą laiką. Jei telefonas praranda ryšį su Pod, pasibaigus **laikinai bazei** Pod grįžta prie šių valandinių bazių.
 
-### Profile limits
+### Profilio apribojimai
 
-The same limits as for DASH apply:
+Galioja tie patys apribojimai kaip DASH:
 
-- **AAPS** profiles only support basal rates that start on the full hour. A rate starting at 09:30 must be moved to 09:00 or 10:00.
-- Basal rates of 0 U/h are not supported in a **Profile**. Use a zero **TBR**, **Disconnect pump** or **Suspend loop** instead.
+- **AAPS** profiliai palaiko tik valandines bazes, kurios prasideda pilną valandą. Valandinę bazę, kuri prasideda 09:30, reikia perkelti į 09:00 arba 10:00.
+- 0 V/val. valandinės bazės **profilyje** nepalaikomos. Vietoj to naudokite nulinę **laikiną bazę**, **Atjungti pompą** arba **Sustabdyti ciklą**.
 
 (omnipod5-select)=
-## Select Omnipod 5 in AAPS
+## Omnipod 5 pasirinkimas AAPS
 
 1. Atidarykite **meniu** (☰) viršutiniame kairiajame pagrindinio ekrano kampe ir pasirinkite **Konfigūracija**.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
-3. The **Omnipod 5** card now shows two buttons:
-   - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
-   - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
+2. Bakstelėkite **Pompa** ir pasirinkite **Omnipod 5** (*„Omnipod 5 pompos integracija.“*).
+3. Kortelėje **Omnipod 5** dabar rodomi du mygtukai:
+   - **Nustatymai** atidaro [Omnipod 5 nustatymus](#omnipod5-settings).
+   - **Atidaryti įskiepį** atidaro [Omnipod 5 pompos ekraną](#omnipod5-pump-screen).
 
-![The Omnipod 5 plugin selected in Configuration > Pump](../images/v4/Pumps/omnipod5_enabled.png)
+![Omnipod 5 įskiepis, pasirinktas skiltyje Konfigūracija > Pompa](../images/v4/Pumps/omnipod5_enabled.png)
 
 (omnipod5-pump-screen)=
-## The Omnipod 5 pump screen
+## Omnipod 5 pompos ekranas
 
-Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod 5** card. This is where you activate and deactivate pods, refresh the pod status and look at the pod history.
+Atidarykite jį per **Valdymas** > **Pompa** arba mygtuku **Atidaryti įskiepį** kortelėje **Omnipod 5**. Čia aktyvuojate ir išjungiate Pod, atnaujinate Pod būklę ir peržiūrite Pod istoriją.
 
-Without an active pod, the **Pod Status** field shows **No Active Pod** and the **Activate Pod** button is shown:
+Kai aktyvaus Pod nėra, lauke **Pod būklė** rodoma **Nėra aktyvaus Pod** ir rodomas mygtukas **Aktyvuoti Pod**:
 
-![The Omnipod 5 pump screen without an active pod](../images/v4/Pumps/omnipod5_pump_screen.png)
+![Omnipod 5 pompos ekranas be aktyvaus Pod](../images/v4/Pumps/omnipod5_pump_screen.png)
 
-With an active pod, the screen shows the pod information and the **Deactivate Pod** button:
+Kai Pod aktyvus, ekrane rodoma Pod informacija ir mygtukas **Išjungti Pod**:
 
-![The Omnipod 5 pump screen with an active pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
+![Omnipod 5 pompos ekranas su aktyviu Pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
 
-The fields and buttons are the same as on the DASH pump screen: see [Fields](#omnipod-dash-tab) and the button list below it. A few notes:
+Laukai ir mygtukai tokie patys kaip DASH pompos ekrane: žr. [Laukai](#omnipod-dash-tab) ir po juo esantį mygtukų sąrašą. Keletas pastabų:
 
-- **Delivery Status** is only shown in engineering mode builds.
-- **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
-- There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- **Insulino tiekimo būklė** rodoma tik inžinerinio režimo versijose.
+- **Rezervuaras** rodo *Liko daugiau nei 50,00 V*, kol Pod lieka mažiau nei 50 vienetų. Tada rodomas tikslus kiekis.
+- Po Pod gedimo lauke **PDM pranešimai** gedimas rodomas taip, kaip jį būtų parodžiusi Omnipod 5 programėlė, pavyzdžiui, *Aptiktas užsikimšimas*, *Pod baigėsi insulinas*, *Pod naudojimo pabaiga*, *Pod išsijungė* arba *Pod klaida*.
+- Mygtuko Pod sustabdyti nėra. Jei norite kuriam laikui sustabdyti insulino tiekimą, nustatykite nulinę **laikiną bazę**.
 
-The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
+Piktograma **Nustatymai** (krumpliaratis) viršutiniame dešiniajame kampe atidaro [Omnipod 5 nustatymus](#omnipod5-settings).
 
 (omnipod5-certificate)=
-## Get your Omnipod 5 certificate
+## Gaukite Omnipod 5 sertifikatą
 
-**AAPS** needs a personal certificate to pair with Omnipod 5 pods. You get it once, by signing in with GitHub. After that, you can activate new pods without an internet connection.
+**AAPS** reikia asmeninio sertifikato, kad galėtų susieti Omnipod 5 Pod. Jį gaunate vieną kartą, prisijungę su GitHub. Po to naujus Pod galite aktyvuoti be interneto ryšio.
 
-You do not have to start this step yourself: when you press **Activate Pod** and no certificate is installed yet, **AAPS** opens the **Import certificate** screen first.
+Šio žingsnio pradėti patiems nereikia: kai paspaudžiate **Aktyvuoti Pod**, o sertifikatas dar neįdiegtas, **AAPS** pirmiausia atidaro ekraną **Importuoti sertifikatą**.
 
 (omnipod5-github-account)=
-### Your GitHub account
+### Jūsų GitHub paskyra
 
-Use the GitHub account you use to build **AAPS**. The account must:
+Naudokite tą GitHub paskyrą, su kuria kuriate **AAPS**. Paskyra turi:
 
-- have a **verified e-mail address**: you must have clicked the confirmation link that GitHub sent you,
-- be at least **7 days old**.
+- turėti **patvirtintą el. pašto adresą**: turite būti paspaudę patvirtinimo nuorodą, kurią jums atsiuntė GitHub,
+- būti ne jaunesnė nei **7 dienų**.
 
-If you do not have a GitHub account yet, see [Building AAPS](../SettingUpAaps/BuildingAaps.md). Create it at least a week before you plan to start with Omnipod 5.
+Jei GitHub paskyros dar neturite, žr. [AAPS kūrimas](../SettingUpAaps/BuildingAaps.md). Susikurkite ją bent savaitę prieš tai, kai planuojate pradėti naudoti Omnipod 5.
 
 ### Žingsniai
 
-1. Make sure the phone is connected to the internet. Open the Omnipod 5 pump screen and press **Activate Pod**.
+1. Įsitikinkite, kad telefonas prijungtas prie interneto. Atidarykite Omnipod 5 pompos ekraną ir paspauskite **Aktyvuoti Pod**.
 
-   If there is no internet connection, **AAPS** shows *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.* Connect the phone to the internet and press **Try again**.
+   Jei interneto ryšio nėra, **AAPS** rodo *Nepavyko prisijungti. Omnipod 5 sertifikatui gauti reikia interneto ryšio.* Prijunkite telefoną prie interneto ir paspauskite **Bandyti dar kartą**.
 
-   ![The Import certificate screen without an internet connection](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
+   ![Ekranas „Importuoti sertifikatą“ be interneto ryšio](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
 
-2. The **Import certificate** screen opens and loads the **Connect O5 to AAPS** page. Read it and press **Sign in with GitHub**.
+2. Atsidaro ekranas **Importuoti sertifikatą** ir jame įkeliamas puslapis **Connect O5 to AAPS**. Perskaitykite jį ir paspauskite **Sign in with GitHub** (prisijungti su GitHub).
 
-   Your GitHub login is only used for this step. It is not stored by **AAPS**.
+   Jūsų GitHub prisijungimo duomenys naudojami tik šiam žingsniui. **AAPS** jų nesaugo.
 
-   ![The Connect O5 to AAPS page](../images/v4/Pumps/omnipod5_certificate_github.png)
+   ![Puslapis „Connect O5 to AAPS“](../images/v4/Pumps/omnipod5_certificate_github.png)
 
-3. The GitHub sign-in page opens: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager is the service that issues your certificate. Enter your GitHub username or e-mail address and your password, and press **Sign in**.
+3. Atsidaro GitHub prisijungimo puslapis: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager yra paslauga, kuri išduoda jūsų sertifikatą. Įveskite savo GitHub naudotojo vardą arba el. pašto adresą ir slaptažodį, tada paspauskite **Sign in**.
 
-   ![The GitHub sign-in page](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
+   ![GitHub prisijungimo puslapis](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
 
-4. If you use two-factor authentication on GitHub, confirm the sign-in the way you usually do. For example, open the GitHub Mobile app and enter the digits shown on the phone.
+4. Jei GitHub naudojate dviejų veiksnių autentifikavimą, patvirtinkite prisijungimą taip, kaip darote paprastai. Pavyzdžiui, atidarykite programėlę GitHub Mobile ir įveskite skaitmenis, rodomus telefone.
 
-   ![The GitHub two-factor authentication page](../images/v4/Pumps/omnipod5_certificate_2fa.png)
+   ![GitHub dviejų veiksnių autentifikavimo puslapis](../images/v4/Pumps/omnipod5_certificate_2fa.png)
 
-5. For a moment, *You are being redirected to the authorized application* is shown. Wait: you do not need to tap the link.
+5. Trumpam parodoma *You are being redirected to the authorized application*. Palaukite: nuorodos bakstelėti nereikia.
 
-   ![The redirect page](../images/v4/Pumps/omnipod5_certificate_redirect.png)
+   ![Nukreipimo puslapis](../images/v4/Pumps/omnipod5_certificate_redirect.png)
 
-6. **AAPS** shows *Omnipod 5 certificate imported* and the activation wizard opens at the **Fill Pod** step. Continue with [Activate Pod](#omnipod5-activate-pod), step 2.
+6. **AAPS** parodo *Omnipod 5 sertifikatas importuotas*, ir aktyvavimo vedlys atsidaro žingsnyje **Užpildykite Pod**. Tęskite nuo skyriaus [Aktyvuoti Pod](#omnipod5-activate-pod) 2 žingsnio.
 
-GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) with *user:email* scope was authorized for your account. This is expected: the service only reads your e-mail address to check your account.
+GitHub atsiunčia jums el. laišką, kad jūsų paskyrai buvo autorizuota trečiosios šalies programa (*OSAID Keymanager*) su *user:email* apimtimi (scope). Taip ir turi būti: paslauga tik nuskaito jūsų el. pašto adresą, kad patikrintų paskyrą.
 
-![The GitHub e-mail after signing in](../images/v4/Pumps/omnipod5_certificate_github_email.png)
+![GitHub el. laiškas po prisijungimo](../images/v4/Pumps/omnipod5_certificate_github_email.png)
 
 ```{admonition} New phone or reinstall
 :class: note
-The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+Sertifikatas telefone saugomas užšifruotas. Jis neįtraukiamas į eksportuotus nustatymus. Iš naujo įdiegus **AAPS** arba naujame telefone, **AAPS** paprašys vėl prisijungti su GitHub, kai kitą kartą paspausite **Aktyvuoti Pod**. Įsitikinkite, kad tuo metu telefonas turi interneto ryšį.
 ```
 
 (omnipod5-activate-pod)=
 ## Activate Pod
 
-1. Open the Omnipod 5 pump screen (**Manage** > **Pump**) and press **Activate Pod**.
+1. Atidarykite Omnipod 5 pompos ekraną (**Valdymas** > **Pompa**) ir paspauskite **Aktyvuoti Pod**.
 
-   The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
+   Pirmą kartą **AAPS** pirmiausia paprašys [gauti sertifikatą](#omnipod5-certificate).
 
    Jei **AAPS** dar niekada neaktyvavote **profilio**, vedlys pirmiausia parodo žingsnį **Reikalingas profilis**: pasirinkite profilį, kuris bus pritaikytas aktyvuojant, ir tęskite.
 
-2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. Kol kas nenuimkite Pod adatos dangtelio.
+2. Žingsnyje **Užpildykite Pod** užpildykite naują Pod insulinu, kurio pakaktų 3 dienoms, **ne mažiau kaip 80 vienetų**. Klausykite, kada Pod du kartus pypteli: tai reiškia, kad pripildytas mažiausias 80 vienetų kiekis. Visiškai ištuštinkite pildymo švirkštą, net jei jau išgirdote du pyptelėjimus. Kol kas nenuimkite Pod adatos dangtelio.
 
-   ***NOTE:** Priming the pod uses about 3-10 units. Keep this in mind when you calculate the insulin you need for 3 days.*
+   ***PASTABA:** Pod užpildymui sunaudojama apie 3–10 vienetų. Turėkite tai omenyje skaičiuodami, kiek insulino reikės 3 dienoms.*
 
-   Keep the new pod close to the phone and press **Next**.
+   Laikykite naują Pod arti telefono ir paspauskite **Toliau**.
 
-   ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
+   ![Žingsnis „Užpildykite Pod“](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. Jei **AAPS** naudojate daugiau nei vieną insuliną, rodomas žingsnis **Pasirinkite insuliną**. **Will be activated** shows the insulin **AAPS** will use. Jei Pod užpildėte kitu insulinu, paspauskite **Keisti** ir jį pasirinkite. Baigus aktyvavimą, **AAPS** su šiuo insulinu atlieka **profilio keitimą**. Paspauskite **Toliau**.
+3. Jei **AAPS** naudojate daugiau nei vieną insuliną, rodomas žingsnis **Pasirinkite insuliną**. **Bus aktyvuotas** rodo insuliną, kurį naudos **AAPS**. Jei Pod užpildėte kitu insulinu, paspauskite **Keisti** ir jį pasirinkite. Baigus aktyvavimą, **AAPS** su šiuo insulinu atlieka **profilio keitimą**. Paspauskite **Toliau**.
 
    ![Žingsnis „Pasirinkite insuliną“](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. Žingsnyje **Inicijuoti Pod** **AAPS** susieja naują Pod ir jį užpildo. You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. Paspauskite **Toliau**.
+4. Žingsnyje **Inicijuoti Pod** **AAPS** susieja naują Pod ir jį užpildo. Kol Pod užsipildo, išgirsite spragtelėjimą, o po jo – tiksėjimo garsus. Kai tai baigiasi, atsiranda mygtukas **Toliau**. Paspauskite **Toliau**.
 
-   ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
+   ![Žingsnis „Inicijuoti Pod“ susiejimo metu](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![Baigtas žingsnis „Inicijuoti Pod“](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
-   If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+   Jei rodoma klaida, pavyzdžiui, *Nuskaityti nepavyko* arba *Aptikta per daug Pod įrenginių*, paspauskite **Bandyti dar kartą**. Jei rodoma *Aptikta per daug Pod įrenginių*, pirmiausia atsitraukite nuo kitų Pod, kurie laukia aktyvavimo.
 
-5. Jei infuzijos vietų rotaciją valdote **AAPS** (nustatymas **Valdyti infuzijos vietų rotaciją** skiltyje [Vietų rotacija](#Aapsscreens-site-rotation)), rodomas žingsnis **Infuzijos vieta**. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. Jei infuzijos vietų rotaciją valdote **AAPS** (nustatymas **Valdyti infuzijos vietų rotaciją** skiltyje [Vietų rotacija](#Aapsscreens-site-rotation)), rodomas žingsnis **Infuzijos vieta**. Kūno schemoje bakstelėkite, kur dėsite Pod, ir paspauskite **Toliau** arba paspauskite **Praleisti**.
 
    ![Žingsnis „Infuzijos vieta“](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
-6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
+6. Paruoškite infuzijos vietą: nusiplaukite rankas, nuvalykite odą muilu ir vandeniu arba spiritine servetėle ir leiskite jai visiškai išdžiūti.
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. Paspauskite **Toliau**.
+   Žingsnyje **Priklijuokite Pod** nuimkite Pod adatos dangtelį. Jei iš Pod kyšo kaniulė ar kas nors kita, **SUSTOKITE**: paspauskite **Atšaukti** ir pradėkite iš naujo su nauju Pod. Jei viskas atrodo įprastai, nuimkite lipnios juostos apsaugą ir priklijuokite Pod pasirinktoje vietoje. Paspauskite **Toliau**.
 
-   ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
+   ![Žingsnis „Priklijuokite Pod“](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
-7. A dialog asks you to confirm: *When you press OK, the cannula will be inserted.* **Press OK only when the pod is attached to your body.**
+7. Atsiranda patvirtinimo langas: *Kai paspausite OK, kaniulė bus įvesta.* **Spauskite OK tik tada, kai Pod priklijuotas prie kūno.**
 
-   ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
+   ![Patvirtinimas prieš įvedant kaniulę](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. Žingsnyje **Įvesti kaniulę** **AAPS** nustato jūsų valandinės bazės grafiką, o Pod įveda kaniulę. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. Paspauskite **Toliau**.
+8. Žingsnyje **Įvesti kaniulę** **AAPS** nustato jūsų valandinės bazės grafiką, o Pod įveda kaniulę. Tai gali užtrukti 1–2 minutes. Kai kaniulė įvesta, atsiranda mygtukas **Toliau**. Paspauskite **Toliau**.
 
-   ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
+   ***PASTABA:** Jei prieš įvedant kaniulę suimsite odą šalia Pod, kaniulė įeis sklandžiau.*
 
-   ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
+   ![Vykdomas žingsnis „Įvesti kaniulę“](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![Baigtas žingsnis „Įvesti kaniulę“](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. Rodomas žingsnis **Pod aktyvuotas**. Check that the cannula has been inserted correctly. Change the pod if you think it has not. Paspauskite **Baigti**.
+9. Rodomas žingsnis **Pod aktyvuotas**. Patikrinkite, ar kaniulė įvesta teisingai. Jei manote, kad ne, pakeiskite Pod. Paspauskite **Baigti**.
 
-   ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
+   ![Žingsnis „Pod aktyvuotas“](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
-10. The pump screen now shows your active pod, with **Pod Status** *Running*. **Activate Pod** is replaced by **Deactivate Pod**: you must deactivate the active pod before you can activate a new one.
+10. Pompos ekrane dabar rodomas jūsų aktyvus Pod, o lauke **Pod būklė** rodoma *Vykdoma*. Vietoj **Aktyvuoti Pod** rodomas **Išjungti Pod**: prieš aktyvuodami naują Pod, turite išjungti aktyvų.
 
-    ***NOTE:** Export your settings after each pod activation, and copy the file to a safe place off your phone (see [Export settings](../Maintenance/ExportImportSettings.md)).*
+    ***PASTABA:** Po kiekvieno Pod aktyvavimo eksportuokite nustatymus ir nukopijuokite failą į saugią vietą ne telefone (žr. [Eksportuoti nustatymus](../Maintenance/ExportImportSettings.md)).*
 
-If an activation stopped after the pod was primed, pressing **Activate Pod** continues from the **Attach Pod** step.
+Jei aktyvavimas nutrūko jau užpildžius Pod, paspaudus **Aktyvuoti Pod** tęsiama nuo žingsnio **Priklijuokite Pod**.
 
 (omnipod5-daily-use)=
-## Deactivating, alerts and pod history
+## Išjungimas, perspėjimai ir Pod istorija
 
-These work in the same way as with DASH:
+Tai veikia taip pat kaip su DASH:
 
-- [Deactivate Pod](#omnipod-dash-deactivate-pod), and [Discarding a pod](#omnipod-dash-discard-pod) when the pod no longer responds.
-- [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
-- [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
-- [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [Išjungti Pod](#omnipod-dash-deactivate-pod) ir [Pod pašalinimas](#omnipod-dash-discard-pod), kai Pod nebeatsako.
+- [Insulino tiekimo atnaujinimas](#omnipod-dash-resuming-insulin-delivery), kai po **profilio keitimo** insulino tiekimas liko sustabdytas.
+- [Pod perspėjimų nutildymas](#omnipod-dash-silencing-pod-alerts): naudojimo pabaigos ir senkančio rezervuaro perspėjimams.
+- [Pod istorijos peržiūra](#omnipod-dash-view-pod-history), įskaitant nedidelius *Bazės korekcija* bolusus, kuriuos tvarkyklė siunčia pati.
 
-A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
+Pod naudojimo laikas baigiasi praėjus 72 valandoms po aktyvavimo (**Pod naudojimo pabaiga**). Dar 8 valandas papildomo laiko jis tiekia insuliną ir sustoja ties **Pod veikimo pabaiga**, praėjus 80 valandų po aktyvavimo.
 
 (omnipod5-settings)=
-## Omnipod 5 settings
+## Omnipod 5 nustatymai
 
-Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
+Atidarykite juos piktograma **Nustatymai** (krumpliaratis) Omnipod 5 pompos ekrane arba mygtuku **Nustatymai** kortelėje **Omnipod 5** skiltyje **Konfigūracija** > **Pompa**.
 
-The settings are the same as the DASH settings, in three sections:
+Nustatymai tokie patys kaip DASH nustatymai, suskirstyti į tris skyrius:
 
-- [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
-- **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
+- [Patvirtinimo signalai](#omnipod-dash-settings): Pod pyptelėjimai suleidžiant bolusą, valandinę bazę, **SMB** ir **laikiną bazę**.
+- **Perspėjimai**: naudojimo pabaigos priminimas, naudojimo pabaigos perspėjimas ir senkančio rezervuaro perspėjimas. Jei juos pakeičiate, kai Pod aktyvus, **AAPS** išsiunčia naujus perspėjimų nustatymus į Pod.
+- **Pranešimai**: ar **AAPS** leidžia garsą, kai nėra tikra, ar **laikina bazė**, **SMB** ar bolusas buvo suleisti, ir kai insulino tiekimas sustabdytas.
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+Skyriaus **Papildomi nustatymai** nėra: Omnipod 5 negali naudoti Bluetooth susiejimo.
 
 (omnipod5-troubleshooting)=
 ## Troubleshooting
 
-Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
+Dauguma problemų tokios pat kaip su DASH: žr. [Trikčių šalinimas](#omnipod-dash-troubleshooting) ir [Bluetooth trikčių šalinimas](../GettingHelp/BluetoothTroubleshooting.md). Toliau aprašytos problemos būdingos tik Omnipod 5.
 
-### Certificate problems
+### Sertifikato problemos
 
-- *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
-- The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
-- *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
-- *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *Nepavyko prisijungti. Omnipod 5 sertifikatui gauti reikia interneto ryšio.*: prijunkite telefoną prie interneto ir paspauskite **Bandyti dar kartą**.
+- GitHub prisijungimas atmetamas: patikrinkite, ar jūsų GitHub paskyros el. pašto adresas patvirtintas ir ar paskyra ne jaunesnė nei 7 dienų.
+- *Klaida importuojant sertifikatą* arba *Nepavyko importuoti sertifikato. Bandykite dar kartą.*: grįžkite į pompos ekraną ir vėl paspauskite **Aktyvuoti Pod**.
+- *Šio įrenginio WebView nepalaiko sertifikato tilto.*: atnaujinkite **Android System WebView** iš Google Play parduotuvės ir bandykite dar kartą.
 
-### Uncertain commands
+### Neaiškios komandos
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+Jei siunčiant komandą telefonas praranda ryšį su Pod, **AAPS** gali nežinoti, ar komanda buvo įvykdyta. Tada rodomas pranešimas, pavyzdžiui, *Nepavyko patikrinti, ar SMB (0,55 V) suleistas. Atnaujinkite Pod būklę, kad patvirtintumėte arba paneigtumėte šią komandą.*
 
-Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
+Kai Pod bus pasiekiamas, Omnipod 5 pompos ekrane paspauskite **Atnaujinti**. Kol neaiški komanda nepatvirtinta ar nepaneigta, **AAPS** nesiunčia naujų bolusų ar **laikinų bazių** (*Ankstesnės dozės nepavyko patvirtinti su Pod, todėl nauja dozė neišsiųsta.*).
 
-### Pod faults
+### Pod gedimai
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Insulino tiekimas sustabdytas. Pakeiskite Pod. Check your BG.*
+Kai Pod sugenda, jis nustoja tiekti insuliną ir pypsi. **AAPS** rodo pranešimą su gedimo kodu. Lauke **PDM pranešimai** pompos ekrane parodoma, kas atsitiko, taip, kaip parodytų Omnipod 5 programėlė, pavyzdžiui, *Aptiktas užsikimšimas. Insulino tiekimas sustabdytas. Pakeiskite Pod. Pasitikrinkite glikemiją.*
 
 Pasitikrinkite gliukozės kiekį kraujyje, tada [išjunkite Pod](#omnipod-dash-deactivate-pod) ir aktyvuokite naują. Sugedusio Pod pakartotinai naudoti negalima.
 
 (omnipod5-help)=
 ## Kur gauti pagalbos
 
-The Omnipod 5 driver is made by volunteers. Read this page and the [Omnipod DASH page](../CompatiblePumps/OmnipodDASH.md) first. Then ask in the *#AAPS* channel on **Discord** ([invite link](https://discord.gg/4fQUWHZ4Mw)) or see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md). Report bugs on [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) with your [log files](../GettingHelp/AccessingLogFiles.md).
+Omnipod 5 tvarkyklę kuria savanoriai. Pirmiausia perskaitykite šį puslapį ir [Omnipod DASH puslapį](../CompatiblePumps/OmnipodDASH.md). Tada klauskite *#AAPS* kanale **Discord** ([pakvietimo nuoroda](https://discord.gg/4fQUWHZ4Mw)) arba žr. [Kur gauti pagalbos?](../GettingHelp/WhereCanIGetHelp.md) Apie klaidas praneškite [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) ir pridėkite savo [žurnalų failus](../GettingHelp/AccessingLogFiles.md).

@@ -182,7 +182,7 @@ Kai baigsite, spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
 
 Šis ekranas rodomas tik tada, kai **AAPS** randa anksčiau eksportuotus nustatymus **AAPS** aplanke („Rasti išsaugoti nustatymai“), pavyzdžiui, kai iš naujo įdiegiate programėlę ar pereinate prie naujo telefono.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Kad atkurtumėte ankstesnę konfigūraciją, spauskite „**Importuoti nustatymus**“ – žr. [Nustatymų eksportavimas ir importavimas](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - Kad pradėtumėte nuo naujos konfigūracijos, spauskite „**TOLIAU**“ ir tęskite vedlį.
 
 ![Importuokite nustatymus](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Spauskite „**Nightscout URL**“ ir įveskite savo asmeninio Nightscout server
 
 Spauskite „**Nightscout prieigos raktas**“ ir įveskite savo Nightscout serverio prieigos raktą. Be šio prieigos rakto prieiga neveiks. Jei jo dar neturite, perskaitykite ataskaitų serverio nustatymo dokumentaciją.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Palikite įjungtą „**Naudoti WebSocket**“, kad ryšys su Nightscout vyktų realiuoju laiku. Nuotoliniam valdymui iš **AAPSClient** WebSocket yra **privalomi** abiejuose telefonuose.
 
 Kitas skiltis kol kas galite palikti su numatytosiomis reikšmėmis. Jos aprašytos čia, kad vėliau žinotumėte, kur jų ieškoti:
 

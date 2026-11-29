@@ -1,48 +1,48 @@
-# Timezone Change and Daylight Saving
+# 时区更改和夏令时
 
-When the time zone of your phone changes, **AAPS** calculates **IOB**, basal and sensitivity for the past again from scratch, about 10 seconds after the change. While this runs, the graphs and values on the main screen may take a moment to update.
+当手机的时区改变时，**AAPS** 会在更改后约 10 秒，从头重新计算过去的 **IOB**、基础率和灵敏度。在计算期间，主界面上的图表和数值可能需要一点时间才能更新。
 
 (timezone-traveling-with-pumps)=
 
-## Timezone change for Omnipod Dash
+## Omnipod Dash 的时区更改
 
-* Refresh the pump status in **Manage → Pump**
-* Temporarily select a different **Profile** and then switch back to your original or desired **Profile**
+* 在 **管理 → 泵** 中刷新泵的状态
+* 临时选择另一个 **配置文件**，然后切换回原来的或您想要的 **配置文件**
 
-## Timezone change for DanaR, Korean DanaR
+## DanaR、韩国版 DanaR 的时区更改
 
 手机更改时区没有问题，因为泵不使用历史记录。
 
 (timezone-traveling-danarv2-danars)=
 
-## Timezone change for DanaRv2, DanaRS, Dana-i
+## DanaRv2、DanaRS、Dana-i 的时区更改
 
-These pumps require special care because **AAPS** uses history from the pump but the records in pump do not have timezone stamp. **This means that if you change time zone in your phone, records will be read with different time zone and will be doubled.**
+这些泵需要特别注意，因为 **AAPS** 使用泵中的历史记录，而泵中的记录没有时区标记。**这意味着，如果您更改手机的时区，记录会以不同的时区被读取，并且会重复。**
 
 为避免这种情况，有两种可能的方法：
 
 ### 选项1：保持家乡时间并使用时间偏移配置文件
 
-* Turn off 'Automatic date and time' in your phone's settings (manual time zone change).
+* 在手机设置中关闭“自动确定日期和时间”（手动更改时区）。
 
-* Your phone must keep your standard time as at home for the whole travel period.
+* 在整个旅行期间，您的手机必须保持家乡的标准时间。
 
-* Time-shift your **Profile** according to time difference between home time and destination time.
+* 根据家乡时间和目的地时间的时差，对您的 **配置文件** 进行时间偏移。
    
-   * Tap the **Profile** name on the main screen to open the [Profile screen](#ProfileSwitch-manage-v4)
-   * Select your **Profile** and tap **▶ Activate**
-   * Set '**Time shift**' according to your destination and tap **Activate**.
+   * 点击主界面上的 **配置文件** 名称，打开[配置文件界面](#ProfileSwitch-manage-v4)
+   * 选择您的 **配置文件**，然后点击 **▶ 激活**
+   * 根据目的地设置“**时间偏移**”，然后点击 **激活**。
    
    ![带时间偏移的配置文件切换](../images/v4/Profiles/ProfileSwitchTimeShift2.png)
    
-   * e.g. Vienna -> New York: **Profile Switch** +6 hours
-   * e.g. Vienna -> Sydney: **Profile Switch** -8 hours
+   * 例如 维也纳 -> 纽约：**配置文件切换** +6 小时
+   * 例如 维也纳 -> 悉尼：**配置文件切换** -8 小时
 
 ### 选项2：删除泵的历史记录
 
 * 在手机设置中关闭“自动日期和时间”（手动更改时区）。
 
-When you get off the plane:
+下飞机后：
 
 * 关闭泵。
 * 更改手机时区。
@@ -54,81 +54,81 @@ When you get off the plane:
 
 (timezone-traveling-insight)=
 
-## Timezone Change for Insight
+## Insight 的时区更改
 
 驱动程序会自动将泵的时间调整为手机的时间。
 
-Insight还会记录历史条目，记录时间更改的时刻以及从（旧）时间到（新）时间的更改。 So the correct time can be determined in **AAPS** despite the time change.
+Insight还会记录历史条目，记录时间更改的时刻以及从（旧）时间到（新）时间的更改。因此，尽管时间发生了变化，**AAPS** 仍能确定正确的时间。
 
-It may cause inaccuracies in the **TDDs**. 但这应该不成问题。 
+这可能导致 **每日总剂量（TDD）** 不准确。但这应该不成问题。 
 
-因此，Insight用户无需担心时区变化和时间变化。但这一规则有一个例外：Insight泵配有一个小型的内部电池，用于在更换“真实”电池时供电以保持时间等设置。 If changing battery takes too long this internal battery runs out of energy, the clock is reset and you are asked to enter time and date after inserting a new battery. 在这种情况下，由于无法正确识别正确的时间，AAPS（先进自动泵送系统）在计算时会跳过电池更换之前的所有记录。
+因此，Insight用户无需担心时区变化和时间变化。但这一规则有一个例外：Insight泵配有一个小型的内部电池，用于在更换“真实”电池时供电以保持时间等设置。如果更换电池的时间太长，内部电池的电量会耗尽，时钟会被重置，装入新电池后会要求您输入时间和日期。在这种情况下，由于无法正确识别时间，AAPS 在计算时会跳过电池更换之前的所有记录。
 
-## Timezone Change for Accu-Chek Combo
+## Accu-Chek Combo 的时区更改
 
-The [Combo driver](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) automatically adjusts the time of the pump to the time of the phone. The Combo cannot store timezones, only local time, which is precisely what the driver programs into the pump. 此外，它还在AAPS的本地偏好设置中存储时区，以便能够将泵的本地时间转换为具有时区偏移的完整时间戳。用户无需执行任何操作；如果Combo的时间与手机的当前时间相差太大，泵的时间会自动调整。
+[Combo 驱动程序](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) 会自动把泵的时间调整为手机的时间。 Combo 不能存储时区，只能存储当地时间，而驱动程序写入泵的正是当地时间。此外，它还在AAPS的本地首选项中存储时区，以便能够将泵的本地时间转换为具有时区偏移的完整时间戳。用户无需执行任何操作；如果Combo的时间与手机的当前时间相差太大，泵的时间会自动调整。
 
-请注意，这需要一些时间，因为它只能在远程终端模式下进行，而该模式通常较慢。这是Combo（组合设备）的一个限制，无法克服。
+请注意，这需要一些时间，因为它只能在远程终端模式下进行，而该模式通常较慢。这是 Combo 的一个限制，无法克服。
 
-## Timezone Change for Medtrum
+## Medtrum 的时区更改
 
 驱动程序会自动将泵的时间调整为手机的时间。
 
-Time zone changes keep the history intact, only TDD may be affected. Manually changing the time on the phone can cause problems with the history and **IOB**. If you change time manually double check the **IOB**.
+时区更改会保持历史记录完整，只有 TDD 可能受到影响。在手机上手动更改时间可能导致历史记录和 **IOB** 出现问题。如果您手动更改了时间，请再次检查 **IOB**。
 
-When the time zone or time changes running **TBRs** are stopped.
+当时区或时间改变时，正在运行的 **临时基础率（TBR）** 会被停止。
 
 (time-adjustment-daylight-savings-time-dst)=
 
-## DAYLIGHT SAVING (DST)
+## 夏令时（DST）
 
-Time adjustment for daylight savings time.
+夏令时的时间调整。
 
-Depending on your pump and CGM setup, jumps in time can lead to problems with **AAPS** to function correctly. For some pumps it is better to make time zone adjustments while awake before DST takes place and not during the night.
+根据您的泵和 CGM 设置，时间跳变可能导致 **AAPS** 无法正常工作。对于某些泵，最好在夏令时生效之前、在您醒着时调整时区，而不是在夜间。
 
-### DST automatic adjustment for most pumps
+### 大多数泵的夏令时自动调整
 
-* However, the **Loop** will be deactivated for 3 hours AFTER the DST switch (usually 1am onwards) has taken place and **AAPS** will default to background basal as selected in your **Profile**. This is done for safety reasons - **IOB** may be too high due to duplicated bolus prior to DST change.
-* After DST has taken place, make a **Profile Switch** to the desired **Profile** to enable the **Loop**: tap the profile name on the main screen, then the round **▶** button (see [Activating a profile](#ProfileSwitch-manage-v4)).
-* You will also receive a notification on **AAPS** main screen prior to DST change that the **Loop** has been disabled temporarily. This message will appear without beep, vibration or similar sound.
+* 但是，在夏令时切换（通常从凌晨 1 点起）之后的 3 小时内，**闭环** 会被停用，**AAPS** 会默认使用您 **配置文件** 中设定的基础率。这样做是出于安全原因——由于夏令时更改之前的大剂量被重复记录，**IOB** 可能过高。
+* 夏令时生效后，请进行一次 **配置文件切换**，切换到您想要的 **配置文件**，以启用 **闭环**：点击主界面上的配置文件名称，然后点击圆形的 **▶** 按钮（参见[激活配置文件](#ProfileSwitch-manage-v4)）。
+* 在夏令时更改之前，您还会在 **AAPS** 主界面上收到一条通知，告诉您 **闭环** 已被临时禁用。此消息出现时没有提示音、振动或类似声音。
 
-If you bolus with **AAPS'** calculator please do not use **COB** and **IOB** data unless you are sure this data is absolutely correct. Take caution and do not use this feature for a couple of hours after DST switch has taken place.
+如果您使用 **AAPS** 的计算器输注大剂量，除非您确定 **COB** 和 **IOB** 数据完全正确，否则请不要使用这些数据。请小心，在夏令时切换后的几个小时内不要使用此功能。
 
-### DST for Accu-Chek Insight
-
-* 夏令时的更改会自动进行。无需任何操作。
-
-### DST for Accu-Chek Combo
+### Accu-Chek Insight 的夏令时
 
 * 夏令时的更改会自动进行。无需任何操作。
 
-### DST for Medtrum
+### Accu-Chek Combo 的夏令时
 
 * 夏令时的更改会自动进行。无需任何操作。
 
-### DST for Omnipod Dash
+### Medtrum 的夏令时
 
-* Either allow **AAPS** to temporarily default to background basal after DST has taken place as explained above.
-* Otherwise, if you do not want **AAPS** to temporarily default to background basal overnight, you can change the time zone the day before DST is due to take place to avoid overnight disruption. NOTE THIS OPTION MAY CAUSE YOUR POD TO PREMATURELY EXPIRE. PLEASE HAVE SUPPLIES WITH YOU IF OPTING FOR THE FEATURE BELOW.
+* 夏令时的更改会自动进行。无需任何操作。
+
+### Omnipod Dash 的夏令时
+
+* 要么如上所述，允许 **AAPS** 在夏令时生效后临时默认使用基础率。
+* 否则，如果您不希望 **AAPS** 在夜间临时默认使用基础率，可以在夏令时生效的前一天更改时区，以避免夜间中断。注意：此选项可能导致您的 Pod 提前过期。如果选择使用下面的功能，请随身携带备用耗材。
 
 #### 夏令时更改前的操作
 
-1. Switch OFF any Phone's settings that automatically sets the Phone's time zone, so the user can change to a desired time zone that does not use DST. How to enable this will depend on your smartphone and Android version.
+1. 关闭手机中所有自动设置手机时区的设置，这样用户就可以改用一个不使用夏令时的时区。如何启用取决于您的智能手机和 Android 版本。
    
-   * Some phones have two settings, one for automatic setting of the time (which ideally should remain on) and one for automatic setting of the time zone (which you must turn OFF: **Set automatically** under **Time zone** in the screenshot below).
-   * Unfortunately, some Android versions have a single switch to enable automatic setting of both the time and the timezone. 现在你必须将其关闭。
+   * 有些手机有两个设置：一个用于自动设置时间（最好保持开启），另一个用于自动设置时区（您必须将其关闭：下方截图中 **时区** 下的 **自动设置**）。
+   * 遗憾的是，有些 Android 版本只有一个开关，同时启用时间和时区的自动设置。现在你必须将其关闭。
 
 ![Screenshot_20260329-110315 (1)](../images/android_date_time_automatic.png)
 
-2. Find a timezone that has the same time as your current location but doesn't use DST.
+2. 找一个与您当前所在地时间相同、但不使用夏令时的时区。
    
    * 可以在[https://greenwichmeantime.com/countries](https://greenwichmeantime.com/countries/)找到这些国家的列表。
-   * For Central European Time (CET) this could be "Brazzaville" (Congo). Change your phone's timezone to Congo.
+   * 对于中欧时间（CET），可以选择“布拉柴维尔”（刚果）。把手机的时区改为刚果。
 
 ![Screenshot_20260329-111830](../images/android_date_time_manual.png)
 
-3. In **AAPS** refresh your pump and switch to your desired **Profile**.
+3. 在 **AAPS** 中刷新泵，并切换到您想要的 **配置文件**。
 
-4. Check **AAPS's** **IOB** and **COB** and if this is inaccurate disable the **Loop** for at least one DIA or the maximum carb absorption time (**Absorption max time**), whichever is longer.
+4. 检查 **AAPS** 的 **IOB** 和 **COB**；如果不准确，请禁用 **闭环**，时间至少为一个 DIA 或最长碳水吸收时间（**吸收最长时间**），以较长者为准。
 
-5. Actions to take after the clock change. A good time to make revert to local time zone is with low **IOB**. E.g. an hour before a meal such as breakfast. Ideally your **COB** and **IOB** should both be close to zero.
+5. 时钟更改后的操作。在 **IOB** 较低时恢复到当地时区比较好。例如在早餐等进餐前一小时。理想情况下，您的 **COB** 和 **IOB** 都应接近零。

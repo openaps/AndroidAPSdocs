@@ -12,7 +12,7 @@
 
 ## Βήμα 1 – Δημιουργήστε το ιδιωτικό αποθετήριο build
 
-This creates your own private copy of AAPS Builder in your GitHub account: a repository with the build workflow already in it. Μόνο εσείς μπορείτε να δείτε το αποθετήριο και τις εφαρμογές που δημιουργεί. **Δεν** χρειάζεται να κάνετε fork το AndroidAPS: ο πηγαίος κώδικας του AAPS κατεβαίνει από το επίσημο αποθετήριο AndroidAPS σε κάθε build.
+Αυτό δημιουργεί το δικό σας ιδιωτικό αντίγραφο του AAPS Builder στον λογαριασμό σας στο GitHub: ένα αποθετήριο που έχει ήδη μέσα το build workflow. Μόνο εσείς μπορείτε να δείτε το αποθετήριο και τις εφαρμογές που δημιουργεί. **Δεν** χρειάζεται να κάνετε fork το AndroidAPS: ο πηγαίος κώδικας του AAPS κατεβαίνει από το επίσημο αποθετήριο AndroidAPS σε κάθε build.
 
 <label class="aapsb-label" for="aapsb-user">Your GitHub username (το όνομα χρήστη σας στο GitHub)</label>
 <input class="aapsb-input" type="text" id="aapsb-user" autocomplete="username" spellcheck="false" placeholder="my-github-name" />
@@ -26,54 +26,54 @@ This creates your own private copy of AAPS Builder in your GitHub account: a rep
 Κρατήστε το προτεινόμενο όνομα. Έχετε ήδη δημιουργήσει το αποθετήριό σας με άλλο όνομα; Γράψτε εδώ ακριβώς αυτό το όνομα.
 
 ```{note}
-**Already have an AAPS Builder repository** (made with an earlier version of this page)? Do not create a new one: type its exact name here, skip the button below, and update its workflow once: see **Updating your copy** at the end of this step. Your secrets stay as they are.
+**Έχετε ήδη ένα αποθετήριο AAPS Builder** (φτιαγμένο με παλαιότερη έκδοση αυτής της σελίδας); Μη δημιουργήσετε νέο: γράψτε εδώ το ακριβές όνομά του, παραλείψτε το παρακάτω κουμπί και ενημερώστε μία φορά το workflow του: δείτε **Updating your copy** (ενημέρωση του αντιγράφου σας) στο τέλος αυτού του βήματος. Τα secrets σας μένουν όπως είναι.
 
-If you want a new repository anyway, choose a name you don't have yet, for example `my-aaps-2`, and use the same keystore in step 2.
+Αν θέλετε παρ' όλα αυτά νέο αποθετήριο, διαλέξτε ένα όνομα που δεν έχετε ακόμα, για παράδειγμα `my-aaps-2`, και χρησιμοποιήστε το ίδιο keystore στο βήμα 2.
 
-Do not type the name of your fork of AndroidAPS: a fork is public, and it already builds with its own **AAPS CI** workflow.
+Μη γράψετε το όνομα του fork σας του AndroidAPS: ένα fork είναι δημόσιο και κάνει ήδη build με το δικό του workflow **AAPS CI**.
 ```
 
 Your repository:<code class="aapsb-repoUrl"></code>
 
-Check this name before you use the buttons below: the page remembers the name from your last visit.
+Ελέγξτε αυτό το όνομα πριν χρησιμοποιήσετε τα παρακάτω κουμπιά: η σελίδα θυμάται το όνομα από την τελευταία σας επίσκεψη.
 
 <a class="aapsb-btn" id="aapsb-createRepo" target="_blank" rel="noopener">Create my private repository</a>
 
-On the GitHub page that opens, everything is already filled in: the template `nightscout/aaps-builder`, your account as owner, the name of your repository, and **Private**. Do not change anything, and leave **Include all branches** unticked.
+Στη σελίδα του GitHub που ανοίγει, όλα είναι ήδη συμπληρωμένα: το πρότυπο `nightscout/aaps-builder`, ο λογαριασμός σας ως κάτοχος (owner), το όνομα του αποθετηρίου σας και το **Private** (ιδιωτικό). Μην αλλάξετε τίποτα και αφήστε το **Include all branches** χωρίς τικ.
 
 1. Πατήστε το πράσινο κουμπί **Create repository**.
-2. GitHub shows your new repository with a folder `.github` and a file `README.md`: the build workflow is in it. Επιστρέψτε σε αυτή τη σελίδα για το βήμα 2.
+2. Το GitHub δείχνει το νέο σας αποθετήριο με έναν φάκελο `.github` και ένα αρχείο `README.md`: εκεί μέσα είναι το build workflow. Επιστρέψτε σε αυτή τη σελίδα για το βήμα 2.
 
 ```{admonition} Your new repository is empty (no files)?
 :class: warning
 
-It was not created from the template. Delete it (**Settings** → bottom of the page → **Delete this repository**), then tap **Create my private repository** again.
+Δεν δημιουργήθηκε από το πρότυπο. Διαγράψτε το (**Settings** → κάτω μέρος της σελίδας → **Delete this repository**) και μετά πατήστε ξανά **Create my private repository**.
 ```
 
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-You already have your repository: close the GitHub tab and go on with this page. If your key is already in it, continue with [step 4](#aaps-builder-setup-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+Έχετε ήδη το αποθετήριό σας: κλείστε την καρτέλα του GitHub και συνεχίστε σε αυτή τη σελίδα. Αν το κλειδί σας είναι ήδη μέσα, συνεχίστε με το [βήμα 4](#aaps-builder-setup-step4). Δείτε την [αντιμετώπιση προβλημάτων](#aaps-builder-ts-repo-exists).
 ```
 
 <div class="admonition dropdown">
 <p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Your `KEYSTORE_SET` secret stays as it is.
+The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Το secret σας `KEYSTORE_SET` μένει όπως είναι.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
+   Σε υπολογιστή, πατήστε το **εικονίδιο αντιγραφής** ("Copy raw file") πάνω δεξιά στο αρχείο. Σε τηλέφωνο, ανοίξτε αντί γι' αυτό την <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">έκδοση απλού κειμένου</a>, πατήστε παρατεταμένα το κείμενο → **Select all** (Επιλογή όλων) → **Copy** (Αντιγραφή).
 2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
-3. Replace the whole text with the copied workflow (on a phone: press and hold → **Select all** → **Paste**), then click **Commit changes…** twice. The first line of the file shows its version.
+   Ανοίγει το `.github/workflows/build.yml` στο <code class="aapsb-repoUrl"></code>. Πατήστε το μενού **⋯** πάνω δεξιά στο αρχείο και μετά **Edit file… In place** (σε υπολογιστή, πατήστε το μολύβι).
+3. Αντικαταστήστε όλο το κείμενο με το workflow που αντιγράψατε (σε τηλέφωνο: παρατεταμένο πάτημα → **Select all** (Επιλογή όλων) → **Paste** (Επικόλληση)) και μετά πατήστε δύο φορές **Commit changes…**. Η πρώτη γραμμή του αρχείου δείχνει την έκδοσή του.
 
 </div>
 
 (aaps-builder-setup-step2)=
 
-## Step 2 – Your signing key
+## Βήμα 2 – Το κλειδί υπογραφής σας
 
 Η εφαρμογή πρέπει να υπογραφεί με το δικό σας κλειδί. Χρησιμοποιείτε πάντα το ίδιο κλειδί. Αλλιώς, για να ενημερώσετε, πρέπει να απεγκαταστήσετε το AAPS (και να χάσετε τις ρυθμίσεις του). Επιλέξτε μία από τις δύο καρτέλες.
 
@@ -134,22 +134,22 @@ The build steps are updated for you: at every build, your repository runs the ve
 
 `````
 (aaps-builder-setup-step3)=
-## Step 3 – Give the key to your repository
-<span id="aapsb-s3wait">Finish step 2 first.</span>
+## Βήμα 3 – Δώστε το κλειδί στο αποθετήριό σας
+<span id="aapsb-s3wait">Ολοκληρώστε πρώτα το βήμα 2.</span>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Ανοίγει: <code class="aapsb-repoUrl"></code> Βλέπετε "Page not found" (404); Ελέγξτε πρώτα ότι είστε συνδεδεμένοι στο github.com σε αυτόν τον browser: το GitHub δείχνει 404 για ιδιωτικά αποθετήρια όταν δεν είστε συνδεδεμένοι. Αλλιώς, το όνομα χρήστη ή το όνομα αποθετηρίου στο βήμα 1 δεν ταιριάζει με το αποθετήριό σας: ελέγξτε τα στο github.com και γράψτε τα στο βήμα 1. 2. Πατήστε "Copy name" και μετά επικολλήστε το στο μικρό πεδίο "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Πατήστε "Copy secret" και μετά επικολλήστε τον μακρύ κώδικα στο μεγάλο πλαίσιο "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Το secret είναι ένας πολύ μακρύς κώδικας (χιλιάδες χαρακτήρες), ΟΧΙ η λέξη KEYSTORE_SET. Αντιγράψτε και επικολλήστε πρώτα το όνομα και μετά τον μακρύ κώδικα. 4. Πατήστε "Add secret". Έτοιμο. Δεν χρειάζεται να το κάνετε ποτέ ξανά.
 </div>
 (aaps-builder-setup-step4)=
-## Step 4 – Build the app
+## Βήμα 4 – Δημιουργήστε την εφαρμογή
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
 
    Ανοίγει: <code class="aapsb-repoUrl"></code>
 
    Βλέπετε "Page not found" (404); Ελέγξτε πρώτα ότι είστε συνδεδεμένοι στο github.com σε αυτόν τον browser: το GitHub δείχνει 404 για ιδιωτικά αποθετήρια όταν δεν είστε συνδεδεμένοι. Αλλιώς, το όνομα χρήστη ή το όνομα αποθετηρίου στο βήμα 1 δεν ταιριάζει με το αποθετήριό σας: ελέγξτε τα στο github.com και γράψτε τα στο βήμα 1. Άνοιξε αντί γι' αυτό η εφαρμογή GitHub; Πατήστε "RUN WORKFLOW", ελέγξτε την έκδοση και την παραλλαγή (variant) και πατήστε ξανά "RUN WORKFLOW". Αν η εφαρμογή δείχνει ακόμα "Nothing to see here", τραβήξτε τη λίστα προς τα κάτω για να δείτε το build σας.
-2. If asked, click the green button to enable workflows.
-The list of workflows shows two entries: use "Build AAPS". Ignore "AAPS Builder": it holds the build steps and has no "Run workflow" button.
+2. Αν σας ζητηθεί, πατήστε το πράσινο κουμπί για να ενεργοποιήσετε τα workflows.
+Η λίστα των workflows δείχνει δύο εγγραφές: χρησιμοποιήστε το "Build AAPS". Αγνοήστε το "AAPS Builder": περιέχει τα βήματα του build και δεν έχει κουμπί "Run workflow".
 3. Πατήστε "Run workflow" και μετά το πράσινο κουμπί "Run workflow". Το "latest" δημιουργεί την πιο νέα έκδοση του AAPS. ***συμβουλή:*** *μπορείτε να δημιουργήσετε άλλη έκδοση γράφοντας το όνομα του [tag](https://github.com/nightscout/AndroidAPS/tags) της αντί για "latest"*
 4. Περιμένετε περίπου 15–30 λεπτά. Ένα πράσινο τικ σημαίνει ότι τελείωσε.
 Θέλετε ένα email όταν τελειώσει το build; Το GitHub σας στέλνει email μόνο όταν ένα build αποτύχει. Για να παίρνετε email και όταν πετύχει: στο github.com, ανοίξτε την εικόνα του προφίλ σας → Settings → Notifications → System → Actions και αποεπιλέξτε το "Only notify for failed workflows".
@@ -157,14 +157,14 @@ The list of workflows shows two entries: use "Build AAPS". Ignore "AAPS Builder"
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
 
-1. Open your repository and check that it has a folder `.github` with the file `workflows/build.yml`. If the repository is empty, it was not created from the template: delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-setup-step1) again with the button.
-2. The file is there, but GitHub shows "This workflow does not exist": see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+1. Ανοίξτε το αποθετήριό σας και ελέγξτε ότι έχει έναν φάκελο `.github` με το αρχείο `workflows/build.yml`. Αν το αποθετήριο είναι κενό, δεν δημιουργήθηκε από το πρότυπο: διαγράψτε το (**Settings** → κάτω μέρος της σελίδας → **Delete this repository**) και κάντε ξανά το [βήμα 1](#aaps-builder-setup-step1) με το κουμπί.
+2. Το αρχείο υπάρχει, αλλά το GitHub δείχνει "This workflow does not exist": δείτε την [αντιμετώπιση προβλημάτων](#aaps-builder-ts-workflow-not-found).
 3. Ανοίξτε την καρτέλα Actions. Αν λέει ότι τα workflows είναι απενεργοποιημένα, πατήστε το πράσινο κουμπί για να τα ενεργοποιήσετε. Μετά πατήστε "Build AAPS" στη λίστα.
 ```
 
 (aaps-builder-setup-step5)=
 
-## Step 5 – Install on your phone
+## Βήμα 5 – Εγκατάσταση στο τηλέφωνό σας
 
 ```{admonition} Before every update: back up your settings!
 :class: warning
@@ -191,31 +191,31 @@ The list of workflows shows two entries: use "Build AAPS". Ignore "AAPS Builder"
 
 Το APK δεν φαίνεται στο "Code" του αποθετηρίου σας, μόνο στη σελίδα του build. Φυλάσσεται για 14 ημέρες.
 
-Νέα έκδοση του AAPS; Back up your settings, then build it with [step 4](#aaps-builder-setup-step4). Το αποθετήριό σας δεν δημιουργεί ποτέ τίποτα μόνο του.
+Νέα έκδοση του AAPS; Κάντε αντίγραφο ασφαλείας των ρυθμίσεών σας και μετά δημιουργήστε τη με το [βήμα 4](#aaps-builder-setup-step4). Το αποθετήριό σας δεν δημιουργεί ποτέ τίποτα μόνο του.
 
 (aaps-builder-setup-step6)=
 
-## Step 6 – Optional: get the app in Google Drive
+## Βήμα 6 – Προαιρετικά: η εφαρμογή στο Google Drive
 
-Θέλετε το APK να εμφανίζεται στο Google Drive σας (και να μένει εκεί για πάντα); Add one more secret, GDRIVE_OAUTH2. This page gets it from Google for you. AAPS can then only see and change the files it creates in your Google Drive, nothing else.
+Θέλετε το APK να εμφανίζεται στο Google Drive σας (και να μένει εκεί για πάντα); Προσθέστε ένα ακόμα secret, το GDRIVE_OAUTH2. Αυτή η σελίδα το παίρνει από την Google για εσάς. Τότε το AAPS μπορεί να βλέπει και να αλλάζει μόνο τα αρχεία που δημιουργεί το ίδιο στο Google Drive σας, τίποτα άλλο.
 
 1. <a class="aapsb-btn" id="aapsb-googleAuth" target="_blank" rel="noopener">Connect Google Drive</a>
 
-   Google opens in a new tab. Choose your Google account and allow AAPS to see and change its own files. If Google says the app is not verified, tap "Advanced", then "Go to …".
-2. Then the new tab shows an error like **"This site can't be reached"** or **"127.0.0.1 refused to connect"**. **This is expected.** Google's answer is in the address of that tab.
+   Η Google ανοίγει σε νέα καρτέλα. Επιλέξτε τον λογαριασμό σας Google και επιτρέψτε στο AAPS να βλέπει και να αλλάζει τα δικά του αρχεία. Αν η Google πει ότι η εφαρμογή δεν είναι επαληθευμένη, πατήστε "Advanced" (Σύνθετες ρυθμίσεις) και μετά "Go to …" (Μετάβαση σε …).
+2. Μετά η νέα καρτέλα δείχνει ένα σφάλμα όπως **"This site can't be reached"** ή **"127.0.0.1 refused to connect"**. **Αυτό είναι αναμενόμενο.** Η απάντηση της Google είναι στη διεύθυνση αυτής της καρτέλας.
 
-   Tap the address bar of that tab, then the copy icon next to the address (on a computer: select the whole address and copy it). It starts with `http://127.0.0.1:47913/`. Come back to this page within a few minutes: the answer is only valid for a short time.
-3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
+   Πατήστε τη γραμμή διευθύνσεων αυτής της καρτέλας και μετά το εικονίδιο αντιγραφής δίπλα στη διεύθυνση (σε υπολογιστή: επιλέξτε ολόκληρη τη διεύθυνση και αντιγράψτε την). Ξεκινά με `http://127.0.0.1:47913/`. Επιστρέψτε σε αυτή τη σελίδα μέσα σε λίγα λεπτά: η απάντηση ισχύει μόνο για λίγο χρόνο.
+3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here (επικολλήστε εδώ τη διεύθυνση που αντιγράψατε)</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>
 
 4. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets2" target="_blank" rel="noopener">Open the secrets page</a>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+   Ανοίγει: <code class="aapsb-repoUrl"></code>
 
-   Getting "Page not found" (404)? Ελέγξτε πρώτα ότι είστε συνδεδεμένοι στο github.com σε αυτόν τον browser: το GitHub δείχνει 404 για ιδιωτικά αποθετήρια όταν δεν είστε συνδεδεμένοι. Αλλιώς, το όνομα χρήστη ή το όνομα αποθετηρίου στο βήμα 1 δεν ταιριάζει με το αποθετήριό σας: ελέγξτε τα στο github.com και γράψτε τα στο βήμα 1.
-5. Tap "Copy name", then paste it into the small "Name" field: `GDRIVE_OAUTH2` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="gdrive">Copy name</button>
-6. Tap "Copy secret", then paste the code into the big "Secret" box: <code id="aapsb-gdrivePreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="gdriveValue">Copy secret</button> <span class="aapsb-msg" id="aapsb-gdriveCopyMsg"></span>
+   Βλέπετε "Page not found" (404); Ελέγξτε πρώτα ότι είστε συνδεδεμένοι στο github.com σε αυτόν τον browser: το GitHub δείχνει 404 για ιδιωτικά αποθετήρια όταν δεν είστε συνδεδεμένοι. Αλλιώς, το όνομα χρήστη ή το όνομα αποθετηρίου στο βήμα 1 δεν ταιριάζει με το αποθετήριό σας: ελέγξτε τα στο github.com και γράψτε τα στο βήμα 1.
+5. Πατήστε "Copy name" και μετά επικολλήστε το στο μικρό πεδίο "Name": `GDRIVE_OAUTH2` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="gdrive">Copy name</button>
+6. Πατήστε "Copy secret" και μετά επικολλήστε τον κώδικα στο μεγάλο πλαίσιο "Secret": <code id="aapsb-gdrivePreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="gdriveValue">Copy secret</button> <span class="aapsb-msg" id="aapsb-gdriveCopyMsg"></span>
 7. Πατήστε "Add secret".
 
 </div>
@@ -223,7 +223,7 @@ The list of workflows shows two entries: use "Build AAPS". Ignore "AAPS Builder"
 ```{admonition} Already have a GDRIVE_OAUTH2 value?
 :class: dropdown
 
-A value from the AAPS preparation page of the other browser build works too: open the secrets page, add the name `GDRIVE_OAUTH2` and paste your value. See [Save the builds in Google Drive](#aaps-builder-google-drive).
+Λειτουργεί και μια τιμή από τη σελίδα προετοιμασίας του AAPS της άλλης δημιουργίας μέσω browser: ανοίξτε τη σελίδα των secrets, προσθέστε το όνομα `GDRIVE_OAUTH2` και επικολλήστε την τιμή σας. Δείτε [Αποθήκευση των builds στο Google Drive](#aaps-builder-google-drive).
 ```
 
 Από το επόμενο build, τα APK αποθηκεύονται και στο Google Drive, στον φάκελο AAPS/&lt;version&gt;.
@@ -232,39 +232,39 @@ A value from the AAPS preparation page of the other browser build works too: ope
 
 ----
 
-Όλα σε αυτή τη σελίδα εκτελούνται στον browser σας. Το κλειδί και οι κωδικοί σας δεν στέλνονται ποτέ πουθενά, εκτός από εκεί όπου τα επικολλάτε εσείς. Μόνο το όνομα χρήστη σας στο GitHub στέλνεται στο GitHub, για να ελεγχθεί ότι υπάρχει. In step 6, the Google answer is sent only to Google, to get GDRIVE_OAUTH2. The build workflow is maintained by the AAPS developers in [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder), based on AAPS Builder (AGPL-3.0).
+Όλα σε αυτή τη σελίδα εκτελούνται στον browser σας. Το κλειδί και οι κωδικοί σας δεν στέλνονται ποτέ πουθενά, εκτός από εκεί όπου τα επικολλάτε εσείς. Μόνο το όνομα χρήστη σας στο GitHub στέλνεται στο GitHub, για να ελεγχθεί ότι υπάρχει. Στο βήμα 6, η απάντηση της Google στέλνεται μόνο στην Google, για να πάρετε το GDRIVE_OAUTH2. Το build workflow συντηρείται από τους προγραμματιστές του AAPS στο [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) και βασίζεται στο AAPS Builder (AGPL-3.0).
 
 <div id="aapsb-msgs" hidden>
 
 - <span data-aapsb-msg="copied">Ο μακρύς κώδικας αντιγράφηκε: επικολλήστε τον στο μεγάλο πλαίσιο "Secret" και μετά πατήστε "Add secret".</span>
 - <span data-aapsb-msg="copiedName">Το όνομα αντιγράφηκε: επικολλήστε το στο μικρό πεδίο "Name".</span>
 - <span data-aapsb-msg="userOk">✓ Ο χρήστης GitHub βρέθηκε.</span>
-- <span data-aapsb-msg="userBad">✗ Δεν υπάρχει χρήστης GitHub με αυτό το όνομα. Use your username (shown in your GitHub profile), not your e-mail.</span>
-- <span data-aapsb-msg="copiedShort">Copied ✓</span>
-- <span data-aapsb-msg="needUser">Enter your GitHub username in step 1 first.</span>
-- <span data-aapsb-msg="errPipe">Passwords and alias cannot contain the character |</span>
-- <span data-aapsb-msg="errNoFile">Choose your keystore file.</span>
-- <span data-aapsb-msg="errEmpty">Fill in password and alias.</span>
-- <span data-aapsb-msg="errPass">Wrong keystore password.</span>
-- <span data-aapsb-msg="errKeyPass">Wrong key password.</span>
-- <span data-aapsb-msg="errAlias">Alias not found in the keystore. Διαθέσιμα: {aliases}</span>
+- <span data-aapsb-msg="userBad">✗ Δεν υπάρχει χρήστης GitHub με αυτό το όνομα. Γράψτε το όνομα χρήστη σας (φαίνεται στο προφίλ σας στο GitHub), όχι το email σας.</span>
+- <span data-aapsb-msg="copiedShort">Αντιγράφηκε ✓</span>
+- <span data-aapsb-msg="needUser">Γράψτε πρώτα το όνομα χρήστη σας στο GitHub στο βήμα 1.</span>
+- <span data-aapsb-msg="errPipe">Οι κωδικοί και το alias δεν μπορούν να περιέχουν τον χαρακτήρα |</span>
+- <span data-aapsb-msg="errNoFile">Επιλέξτε το αρχείο keystore σας.</span>
+- <span data-aapsb-msg="errEmpty">Συμπληρώστε τον κωδικό και το alias.</span>
+- <span data-aapsb-msg="errPass">Λάθος κωδικός keystore.</span>
+- <span data-aapsb-msg="errKeyPass">Λάθος κωδικός κλειδιού.</span>
+- <span data-aapsb-msg="errAlias">Το alias δεν βρέθηκε στο keystore. Διαθέσιμα: {aliases}</span>
 - <span data-aapsb-msg="errFormat">Αυτό δεν μοιάζει με αρχείο keystore.</span>
-- <span data-aapsb-msg="okHave">Keystore OK! Continue with step 3.</span>
-- <span data-aapsb-msg="okHaveUnchecked">Keystore read. Ο κωδικός θα ελεγχθεί κατά το build. Continue with step 3.</span>
-- <span data-aapsb-msg="errShort">The password must be at least 8 characters.</span>
-- <span data-aapsb-msg="errAscii">Use only a–z, A–Z, 0–9 and symbols such as ! ? # – χωρίς κενά, χωρίς γράμματα με τόνους και όχι |</span>
+- <span data-aapsb-msg="okHave">Keystore OK! Συνεχίστε με το βήμα 3.</span>
+- <span data-aapsb-msg="okHaveUnchecked">Το keystore διαβάστηκε. Ο κωδικός θα ελεγχθεί κατά το build. Συνεχίστε με το βήμα 3.</span>
+- <span data-aapsb-msg="errShort">Ο κωδικός πρέπει να έχει τουλάχιστον 8 χαρακτήρες.</span>
+- <span data-aapsb-msg="errAscii">Χρησιμοποιήστε μόνο a–z, A–Z, 0–9 και σύμβολα όπως ! ? # – χωρίς κενά, χωρίς γράμματα με τόνους και όχι |</span>
 - <span data-aapsb-msg="errMatch">Οι κωδικοί δεν είναι ίδιοι.</span>
 - <span data-aapsb-msg="working">Δημιουργία κλειδιού…</span>
-- <span data-aapsb-msg="okNew">Key created. Download the backup below, then continue with step 3.</span>
-- <span data-aapsb-msg="gNoUrl">Paste the whole address of the Google tab first.</span>
-- <span data-aapsb-msg="gNoCode">This address has no answer from Google. Copy the whole address of the tab that shows the error, starting with http://127.0.0.1:47913/</span>
-- <span data-aapsb-msg="gDenied">Google access was not allowed. Tap "Connect Google Drive" again and allow access.</span>
-- <span data-aapsb-msg="gOldUrl">This address belongs to an older attempt. Tap "Connect Google Drive" again and use the new address.</span>
-- <span data-aapsb-msg="gWorking">Asking Google…</span>
-- <span data-aapsb-msg="gFailed">Google did not accept it ({error}). The answer is valid only for a few minutes and only once: tap "Connect Google Drive" again.</span>
-- <span data-aapsb-msg="gNoRefresh">Google sent no long-term access. Tap "Connect Google Drive" again.</span>
-- <span data-aapsb-msg="gOk">GDRIVE_OAUTH2 is ready. Add it as a secret below.</span>
-- <span data-aapsb-msg="gCopied">Code copied: paste it in the big "Secret" box, then tap "Add secret".</span>
+- <span data-aapsb-msg="okNew">Το κλειδί δημιουργήθηκε. Κατεβάστε το αντίγραφο ασφαλείας παρακάτω και μετά συνεχίστε με το βήμα 3.</span>
+- <span data-aapsb-msg="gNoUrl">Επικολλήστε πρώτα ολόκληρη τη διεύθυνση της καρτέλας της Google.</span>
+- <span data-aapsb-msg="gNoCode">Αυτή η διεύθυνση δεν έχει απάντηση από την Google. Αντιγράψτε ολόκληρη τη διεύθυνση της καρτέλας που δείχνει το σφάλμα, που ξεκινά με http://127.0.0.1:47913/</span>
+- <span data-aapsb-msg="gDenied">Η πρόσβαση στην Google δεν επιτράπηκε. Πατήστε ξανά "Connect Google Drive" και επιτρέψτε την πρόσβαση.</span>
+- <span data-aapsb-msg="gOldUrl">Αυτή η διεύθυνση είναι από μια παλαιότερη προσπάθεια. Πατήστε ξανά "Connect Google Drive" και χρησιμοποιήστε τη νέα διεύθυνση.</span>
+- <span data-aapsb-msg="gWorking">Ερώτηση στην Google…</span>
+- <span data-aapsb-msg="gFailed">Η Google δεν το δέχτηκε ({error}). Η απάντηση ισχύει μόνο για λίγα λεπτά και μόνο μία φορά: πατήστε ξανά "Connect Google Drive".</span>
+- <span data-aapsb-msg="gNoRefresh">Η Google δεν έστειλε μόνιμη πρόσβαση. Πατήστε ξανά "Connect Google Drive".</span>
+- <span data-aapsb-msg="gOk">Το GDRIVE_OAUTH2 είναι έτοιμο. Προσθέστε το ως secret παρακάτω.</span>
+- <span data-aapsb-msg="gCopied">Ο κώδικας αντιγράφηκε: επικολλήστε τον στο μεγάλο πλαίσιο "Secret" και μετά πατήστε "Add secret".</span>
 
 </div>
 

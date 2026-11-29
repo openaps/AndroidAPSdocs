@@ -3,96 +3,96 @@
 # 브라우저 빌드: 문제 해결
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+이 페이지는 [브라우저 빌드](../SettingUpAaps/BrowserBuild.md)의 문제 해결 팁을 모은 것입니다.
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### 1단계: 저장소
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### "my-aaps already exists in this account"(이 계정에 my-aaps가 이미 있음)
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![이미 있는 저장소](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+이 저장소가 이미 있습니다. 예를 들어 이전에 시도할 때 만들어졌을 수 있습니다. GitHub 탭을 닫고, 설정 페이지의 1단계에서 그 이름을 그대로 두고 계속 진행하십시오. 그 저장소로 이미 2단계와 3단계를 했다면 키가 아직 저장소에 들어 있습니다: [4단계](#aaps-builder-step4)로 계속하십시오. 저장소를 이전 버전의 설정 페이지로 만들었다면, [AAPS 업데이트](#aaps-builder-updates)에 설명된 대로 워크플로를 한 번 업데이트하십시오. 처음부터 새로 시작하고 싶습니까? 다른 이름(예: `my-aaps-2`)을 입력하고, 2단계에서 같은 키 저장소를 사용하십시오.
 
 (aaps-builder-ts-user-not-found)=
 
 #### "이 이름의 GitHub 사용자가 없습니다"
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![GitHub 사용자 없음](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - 1단계에서 **"이 이름의 GitHub 사용자가 없습니다"**라는 메시지가 표시되는 경우: 이메일이 아니라 GitHub 프로필에 표시된 GitHub 사용자 이름을 입력하십시오.
 - **"Build AAPS" 또는 "Run workflow" 버튼이 없거나 저장소가 비어 있는 경우**: 저장소가 템플릿으로 만들어지지 않았습니다. 그 저장소를 삭제하고(**Settings** → 페이지 맨 아래 → **Delete this repository**) **Create my private repository** 버튼으로 [1단계](#aaps-builder-step1)를 다시 하십시오.
 
-### Step 3: the secret
+### 3단계: secret
 
 (aaps-builder-ts-404)=
 
-#### "Page not found" (404)
+#### "Page not found"(404)
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
 - **설정 페이지가 GitHub를 열 때 "Page not found"(404)가 표시되는 경우**: 같은 브라우저에서 github.com에 로그인하십시오(로그인하지 않으면 GitHub는 비공개 저장소에 대해 404를 표시합니다). 로그인되어 있다면 설정 페이지 1단계의 사용자 이름 또는 저장소 이름이 자신의 저장소와 맞지 않는 것입니다. 이름을 정확히 입력하십시오.
 
-### Step 4: the build
+### 4단계: 빌드
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### "This workflow does not exist"(이 워크플로가 없음)
 
-![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
+![This workflow does not exist(이 워크플로가 없음)](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+저장소를 만든 직후에는 GitHub가 아직 워크플로 파일을 읽지 않았을 수 있습니다: **Actions** 탭에 **Build AAPS**가 없고, **Run workflow** 버튼도 없습니다. 파일을 조금이라도 바꾸면 GitHub가 파일을 읽습니다:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. 저장소에서 **Code**(코드)를 연 다음, `.github` 폴더, `workflows` 폴더, 그리고 `build.yml` 파일을 차례로 여십시오.
+2. 파일 오른쪽 위의 **⋯** 메뉴를 누른 다음 **Edit file… In place**를 누르십시오(컴퓨터에서는 연필 아이콘을 클릭하십시오).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![파일 메뉴](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. 텍스트의 맨 끝을 누르고 빈 줄을 하나 추가하십시오(Enter). 위쪽의 **Commit changes…**를 누르십시오.
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![편집기](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. **Commit changes**(변경 사항 커밋)를 다시 누르십시오.
 
-   ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
+   ![Commit changes(변경 사항 커밋)](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. **Actions** 탭을 다시 여십시오: 이제 워크플로 목록에 **Build AAPS**가 있습니다(휴대폰에서는 **All workflows** 왼쪽의 아이콘으로 목록이 열립니다). 그것을 누른 다음 **Run workflow**를 누르십시오.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![워크플로 목록](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### 빌드 실패(빨간색 X 표시)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. 설정 페이지에서 **Open my builds**(내 빌드 열기)를 누르고, 빨간색 X 표시가 있는 빌드를 누르십시오.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![실패한 빌드](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. 빌드 페이지에 **Failure**(실패)와 실패한 부분이 표시됩니다: **AAPS / Check**(저장소, secret, 버전 또는 변형: 아무것도 빌드되지 않음) 또는 **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![빌드 페이지: Failure(실패)](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. 다이어그램이 아니라 텍스트 위에 손가락을 대고 **Annotations**까지 아래로 스크롤하십시오. 빨간색 줄이 문제를 설명합니다: 전체 메시지를 읽으려면 **Show more**(더 보기)를 누른 다음, 아래에서 그 메시지를 찾으십시오.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **"Secret KEYSTORE_SET is missing"**(KEYSTORE_SET secret이 없음): 설정 페이지의 3단계를 하십시오.
 - **빌드가 "This repository is PUBLIC"(이 저장소는 공개 상태입니다)로 멈추는 경우**: 저장소에서 **Settings**(설정) → **General**(일반) → **Danger Zone**(위험 구역) → **Change visibility**(공개 범위 변경) → **Private**(비공개)를 연 다음 다시 빌드하십시오.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
+- **"Version … does not exist"**(버전 …이 존재하지 않음): 출시된 **AAPS** 버전만 빌드할 수 있습니다. nightscout/AndroidAPS의 [태그 페이지](https://github.com/nightscout/AndroidAPS/tags)에 있는 버전(예: `3.3.2.0`)입니다. `dev` 같은 브랜치 이름은 사용할 수 없습니다. `latest`를 사용하거나, 목록에 있는 태그를 정확히 그대로 입력하십시오.
 - **"Variant … is not supported"**(변형 …은 지원되지 않음): 워크플로 파일이 이전 버전입니다. [AAPS 업데이트](#aaps-builder-updates)에 설명된 대로 파일을 바꾸십시오.
 - **"The secret is too short"**(secret이 너무 짧음), **"The secret is not a valid code"**(secret이 올바른 코드가 아님) 또는 **"The secret does not contain a keystore"**(secret에 키 저장소가 없음): secret에 잘못된 텍스트를 붙여 넣었습니다. 흔히 `KEYSTORE_SET`이라는 단어 자체나 코드의 일부만 붙여 넣은 경우입니다. 저장소에서 **Settings** → **Secrets and variables** → **Actions**를 열고, `KEYSTORE_SET`을 편집하여 **Copy secret**으로 복사한 긴 코드를 다시 붙여 넣으십시오(설정 페이지를 닫았다면 먼저 설정 페이지의 2단계를 다시 하십시오).
 - **"Keystore, password or alias is wrong"**(키 저장소, 비밀번호 또는 별칭이 틀림): 키 저장소의 비밀번호와 별칭을 확인한 다음 설정 페이지의 2단계와 3단계를 다시 하십시오.
 - **"Google Drive access has expired or was revoked"**(Google Drive 액세스가 만료되었거나 취소됨): [6단계](#aaps-builder-google-drive)를 다시 하고 `GDRIVE_OAUTH2` secret을 업데이트하십시오.
 - **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. secret의 내용은 절대 공유하지 마십시오.
+- **다른 오류**: [빌드 로그를 읽은](#aaps-ci-read-the-logs) 다음 [빌드를 다시 실행](#aaps-ci-rerun)하십시오. 같은 방식으로 다시 실패하면, 실패한 단계의 이름과 오류 줄을 알려 주며 도움을 요청하십시오. secret의 내용은 절대 공유하지 마십시오.
 
-### Step 5: the app
+### 5단계: 앱
 
 - **Download 링크가 없거나 GitHub 앱이 열린 경우**: GitHub 앱은 빌드를 다운로드할 수 없습니다. [5단계](#aaps-builder-step5)에 설명된 대로 Chrome에서 빌드를 여십시오. GitHub 링크가 앱에서 열리지 않게 하려면: Android **Settings**(설정) → **Apps**(애플리케이션) → **GitHub** → **Open by default**(기본으로 열기) → **Open supported links**(지원되는 링크 열기)를 끄십시오.
 

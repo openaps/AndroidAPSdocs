@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# Inzulinska pumpa AP550
 
-_Insulin Pump uAP 550S_
+_Inzulinska pumpa uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_Ove upute služe za postavljanje AAPS-a i pumpe ako koristite uAP 550S. Upravljački program komunicira s pumpom putem Bluetooth LE._
 
-The pump runs on standard **AAA batteries**.
+Pumpa radi sa standardnim **baterijama AAA**.
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## Uparivanje pumpe
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* Na glavnom zaslonu AAPS-a dodirnite izbornik s tri crtice u gornjem lijevom kutu i idite na **Konfiguracija**.
+* U odjeljku Pumpa odaberite **AP550**. ![AAPS AP550 u Konfiguraciji](../images/AP550/configureBuilder.jpg)
+* Otvara se zaslon pregleda AP550. Dodirnite karticu veze na kojoj piše **„Inzulinska pumpa nije uparena“** („Insulin pump not bound“). Možete dodirnuti i donji gumb **„Upari“**
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![AAPS AP550 pregled, nije upareno](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* Pokreće se čarobnjak za uparivanje. Pumpu možete pronaći na dva načina:
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **Skeniranje** — čarobnjak 15 sekundi traži pumpe u blizini i prikazuje ih po nazivu i serijskom broju (serijski broj pumpe nalazi se na naljepnici na stražnjoj strani). Dodirnite svoju pumpu na popisu.
+  2. **QR kod** — dodirnite „Skeniraj QR kod“ („QR code scan“) i usmjerite kameru prema QR kodu na **stražnjoj strani pumpe**. QR kod sadrži model i serijski broj. AAPS zatim traži sve dok ne pronađe pumpu s tim serijskim brojem.
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![AP550 čarobnjak za uparivanje, skeniranje](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* AAPS se spaja s pumpom („Bluetooth is connecting...“ – Bluetooth se spaja).
+* **Unesite 6-znamenkasti kod za uparivanje koji prikazuje pumpa.** Kod morate potvrditi i na pumpi. To radi kao obično Bluetooth uparivanje, na primjer telefona i audio sustava u automobilu. ![AP550 unos koda za uparivanje](../images/AP550/Enter_pairing_code.jpg)
+* Ako je kod pogrešan, možete pokušati još jednom. Nakon drugog pogrešnog koda veza se prekida i počinjete ponovno od koraka skeniranja.
+* Kada uparivanje uspije, vidjet ćete „Pump pair successes“ (pumpa je uspješno uparena). Dodirnite U redu za povratak na pregled.
 
-## Operating the pump
+## Rukovanje pumpom
 
-The default password to enter the menu on the pump is **211**.
+Zadana lozinka za ulaz u izbornik na pumpi je **211**.
 
 
-### Unlocking the pump
+### Otključavanje pumpe
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **Dvaput dodirnite krug na zaslonu** da biste probudili zaslon.
+2. Dodirnite **gumb za otključavanje**.
+3. **Prijeđite prstom prema gore** da biste otključali. ![AP550 otključavanje pumpe](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### Gumbi pumpe
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+U tablici ispod navedeni su uobičajeni gumbi na pumpi AP550 i što svaki od njih radi. Jedna snimka zaslona može prikazivati više gumba odjednom; tada se slika proteže kroz više redaka, a svaki gumb ima svoj redak s opisom.
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>Gumb</th>
     <th>Opis</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="gumbi"></td>
+    <td>1: Zaustavi isporuku inzulina</td>
   </tr>
   <tr><td>2: bolus</td></tr>
-  <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>3: bazal</td></tr>
+  <tr><td>4: Change the infusion set (zamjena infuzijskog seta)</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="gumbi"></td>
+    <td>1: Postavke</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2: Povijest</td></tr>
+  <tr><td>3: Podaci o uređaju</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="izbornik bazala"></td>
+    <td>1: Normalna bazalna stopa</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2: Privremena bazalna stopa</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="gumbi"></td>
+    <td>1: Postavi privremenu bazalnu stopu kao postotak.</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2: Postavi privremenu bazalnu stopu kao brzinu (J/h)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="gumbi"></td>
+    <td>1: Ručni bolus</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2: Unaprijed postavljeni bolus</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="gumbi"></td>
     <td>1: Alarm</td>
   </tr>
-  <tr><td>2: Time</td></tr>
-  <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>2: Vrijeme</td></tr>
+  <tr><td>3: Infuzija</td></tr>
+  <tr><td>4: Bežična veza</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="gumbi"></td>
+    <td>1: Postavke bolusa</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2: Prag niske razine spremnika</td></tr>
+  <tr><td>3: Maksimalni bazal</td></tr>
+  <tr><td>4: Maksimalni bolus</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### Zamjena spremnika i infuzijskog seta
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+Gumb **Change the infusion set** (zamjena infuzijskog seta) u glavnom izborniku koristi se uvijek kada se put isporuke inzulina mora otvoriti. Postoje dvije situacije:
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* inzulin u spremniku je potrošen i spremnik se mora zamijeniti novim:
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550 zamjena spremnika, koraci 1 do 3](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550 zamjena spremnika, koraci 4 do 6](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550 zamjena spremnika, koraci 7 do 9](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550 zamjena spremnika, koraci 10 do 12](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550 zamjena spremnika, koraci 13 i 14](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* infuzijski set (cijev i kanila) mora se zamijeniti:
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550 samo punjenje, koraci 1 do 3](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550 samo punjenje, koraci 4 do 6](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550 samo punjenje, koraci 7 do 9](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550 samo punjenje, koraci 10 do 12](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### Alarmi pumpe
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+Pumpa prikazuje zaslon alarma kada nešto traži vašu pažnju. Slika ispod prikazuje alarme onako kako se pojavljuju na pumpi, zajedno s gumbima koje možete pritisnuti. Svaki alarm objašnjen je u tablici.
 
 
 <table>
   <tr>
     <th>Alarm</th>
-    <th>Meaning / what to do</th>
+    <th>Značenje / što učiniti</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="alarmi pumpe"></td>
+    <td><strong>H1 Pump battery empty</strong> (baterija pumpe je prazna) — baterije AAA su prazne. Odmah ih zamijenite.</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 Abnormal pump motor</strong> (neispravan motor pumpe) — pumpa je otkrila kvar motora. Prestanite koristiti pumpu i obratite se svom dobavljaču.</td></tr>
+  <tr><td><strong>H3 Insulin depleted</strong> (inzulin je potrošen) — inzulin je potrošen. Isporuku nije moguće dovršiti.</td></tr>
+  <tr><td><strong>H4 Occlusion</strong> (začepljenje) — cijev ili kanila je začepljena. Provjerite infuzijski set i po potrebi ga zamijenite.</td></tr>
+  <tr><td><strong>L1 Reservoir empty</strong> (spremnik je prazan) — spremnik nije otkriven.</td></tr>
+  <tr><td><strong>L2 Pipeline detachment</strong> (odvajanje cijevi) — cijev se odvojila. Ponovno spojite ili zamijenite infuzijski set.</td></tr>
+  <tr><td><strong>L3 Low battery</strong> (slaba baterija) — baterije su gotovo prazne. Uskoro ih zamijenite.</td></tr>
+  <tr><td><strong>L4 Insufficient insulin</strong> (nedovoljno inzulina) — preostali inzulin je ispod praga alarma.</td></tr>
 </table>
 
-### Pump prompts
+### Poruke pumpe
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+Osim alarma, pumpa prikazuje i **poruke**: kratke zaslone koji traže da potvrdite radnju ili vas obavještavaju o stanju pumpe. Tablica ispod prikazuje svaki zaslon s porukom i objašnjava što znači.
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>Poruka</th><th>Značenje</th>
+    <th>Poruka</th><th>Značenje</th>
+    <th>Poruka</th><th>Značenje</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="poruka 1"></td>
+    <td>Uređaj je predugo bio isključen. Ponovno postavite vrijeme.</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="poruka 2"></td>
+    <td>Vrijednost je veća od maksimalne. Unesite ponovno.</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="poruka 3"></td>
+    <td>Isporučeno ** J prije ** minuta.</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="poruka 4"></td>
+    <td>Za ovaj bolus može se isporučiti najviše ** J.</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="poruka 5"></td>
+    <td>Dosegnuto je 4-satno ograničenje bolusa: ** J.</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="poruka 6"></td>
+    <td>Dosegnuto je dnevno ograničenje bolusa: ** J.</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="poruka 7"></td>
+    <td>Bolus je prekinut. Provjerite zapis.</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="poruka 8"></td>
+    <td>Infuziju nije moguće nastaviti dok traje trenutni alarm.</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="poruka 9"></td>
+    <td>Bolus je u tijeku. Zamjena infuzijskog seta nije dopuštena.</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="poruka 10"></td>
+    <td>Privremena bazalna stopa je u tijeku. Zamjena infuzijskog seta nije dopuštena.</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="poruka 11"></td>
+    <td>Bolus je u tijeku. Uređivanje nije dopušteno.</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="poruka 12"></td>
+    <td>Privremena bazalna stopa je u tijeku. Uređivanje nije dopušteno.</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="poruka 13"></td>
+    <td>Doza je 0. Nije moguće postaviti.</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="poruka 14"></td>
+    <td>Infuzija je pauzirana. Idite na početni zaslon da biste nastavili infuziju.</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="poruka 15"></td>
+    <td>Sve infuzije su pauzirane. Uređivanje nije dopušteno.</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="poruka 16"></td>
+    <td>Nije nova baterija.</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="poruka 17"></td>
+    <td>Zamijenite bateriju.</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="poruka 18"></td>
+    <td>Ponovno postavite vrijeme.</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="poruka 19"></td>
+    <td>Ponovno postavite parametre inzulinske pumpe.</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="poruka 20"></td>
+    <td>Postoji nedovršena radnja.</td>
   </tr>
 </table>
 
-## Overview screen
+## Zaslon pregleda
 
-The AP550 overview screen shows the state of the pump:
+Zaslon pregleda AP550 prikazuje stanje pumpe:
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* Kartica veze na vrhu: dodirnite je da biste se **spojili** ili **odspojili**.
+* Retci s podacima: serijski broj, baterija, zadnja uspostava veze, dnevne jedinice, spremnik, osnovna bazalna stopa, korak bazala, korak bolusa, firmware, maksimalni bolus, maksimalni bazal.
+* **Povijest pumpe** — bolusi, privremeni bazali, alarmi, ponovna punjenja i drugo. Ova povijest dolazi iz same pumpe i ostaje na telefonu.
+* **Stop pump Injection / Resume pump Injection** (zaustavi / nastavi isporuku) — obustavlja ili nastavlja isporuku pumpe. AAPS od vas najprije traži potvrdu.
+* **Connect Status** (stanje veze) — popis prošlih događaja spajanja i odspajanja.
+* **Turn pump sound on/off** (uključi/isključi zvuk pumpe) — uključuje ili isključuje zvuk pumpe. AAPS od vas najprije traži potvrdu.
 
 ## Postavke
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+Otvorite postavke pumpe putem Konfiguracije (zupčanik pokraj AP550):
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
-* **Unpair** — forgets the pump.
+* **Visualize basal as percentage** (prikaži bazal kao postotak) — pumpa koristi privremene bazale u postocima (10 % – 300 %). Kada je ovo uključeno, AAPS šalje i prikazuje privremene bazale kao postotak umjesto u J/h.
+* **Hypoglycemia risk alert** (upozorenje o riziku od hipoglikemije) — pumpa upozorava kada je niska glukoza vjerojatna u bliskoj budućnosti. AAPS provjerava rizik jednom dnevno i nakon svakog bolusa.
+* **Raspari** — upravljački program zaboravlja pumpu.
 
-## Bolus limits
+## Ograničenja bolusa
 
-The pump and the driver limit how much insulin can be given:
+Pumpa i upravljački program ograničavaju koliko se inzulina može dati:
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* Maksimalni pojedinačni bolus — postavlja se na pumpi.
+* **Ukupno 4-satno ograničenje bolusa** — 2× maksimalni bolus pumpe.
+* **Ukupno dnevno ograničenje bolusa** — 4× maksimalni bolus pumpe.
 
-AAPS blocks a bolus which would go over one of these limits.
+AAPS blokira bolus koji bi prešao jedno od ovih ograničenja.
 
-## Errors and alarms
+## Pogreške i alarmi
 
-### Errors during insulin delivery
+### Pogreške tijekom isporuke inzulina
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+Ako se veza izgubi dok bolus traje (na primjer kada se udaljite od telefona), AAPS prikazuje poruku da je izgubio vezu s pumpom i traži da **na pumpi provjerite koliko je bolusa stvarno isporučeno**. Stvarna količina očitava se s pumpe pri sljedećem spajanju.
 
-### Delivery error codes
+### Kodovi pogrešaka isporuke
 
-When a delivery fails, the pump reports a code. The most important ones:
+Kada isporuka ne uspije, pumpa javlja kod. Najvažniji kodovi:
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| Kod | Značenje                                                         |
+| --- | ---------------------------------------------------------------- |
+| 01  | Ručno pauzirana isporuka                                         |
+| 03  | Neispravan motor pumpe                                           |
+| 04  | Baterija pumpe je prazna                                         |
+| 05  | Dosegnuto je ograničenje dnevne doze                             |
+| 06  | Začepljenje (začepljena cijev pumpe)                             |
+| 07  | Spremnik prazan                                                  |
+| 08  | Odvajanje cijevi                                                 |
+| 09  | Bolus veći od maksimuma pumpe                                    |
+| 10  | Slaba baterija — ili na pumpi već traje bolus / privremeni bazal |
+| 12  | Pogreška komunikacije, ponovno spojite pumpu                     |
 
 ### Problemi s vezom
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+Dok AAPS pokušava doći do pumpe, podsjeća vas svakih nekoliko minuta:
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. Provjerite je li pumpa u dometu.
+2. Provjerite je li Bluetooth uključen na pumpi i telefonu.
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+Ako AAPS ne primi podatke o glukozi u krvi dulje od 10 minuta, prikazuje obavijest („AAPS blood glucose data lost“ – izgubljeni podaci o GUK-u) kako biste mogli provjeriti vezu.
 
-### Basal profile mismatch
+### Bazalni profil se ne podudara
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+Ako se bazalni profil na pumpi ne podudara s profilom u AAPS-u, pumpa javlja svoju stopu (na primjer „pump basal rate: 0.80 U/h, please reset profile“ – bazalna stopa pumpe je 0,80 J/h, ponovno postavite profil). Ponovno pošaljite profil iz AAPS-a.
 
-## Unpair and switching phone
+## Rasparivanje i promjena telefona
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **Raspari** — u postavkama pumpe dodirnite „Raspari“ i potvrdite. Upravljački program zaboravlja adresu i serijski broj pumpe. Pumpa ostaje uparena u Bluetooth postavkama Androida; ako želite, možete je i tamo ukloniti.
+* **Uparivanje druge pumpe** — jednostavno ponovno pokrenite čarobnjak za uparivanje. Uparivanje nove pumpe zamjenjuje staru registraciju, a povijest stare pumpe se ne spaja s novom.
+* **Promjena telefona** — rasparite pumpu na starom telefonu (ili je samo ponovno uparite), zatim [izvezite postavke](../Maintenance/ExportImportSettings.md) na starom telefonu, instalirajte AAPS na novi telefon i [uvezite postavke](../Maintenance/ExportImportSettings.md). Ako se veza ne vrati, ponovno uparite pumpu kako je opisano [gore](#AP550-Insulin-Pump-pairing-pump).
 
-## Timezone traveling with AP550
+## Promjena vremenske zone s AP550
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+AP550 ne podržava promjene vremena veće od 24 sata. Ako putujete kroz vremenske zone, AAPS ažurira vrijeme na pumpi pri sljedećem spajanju nakon što se vrijeme na telefonu promijeni. Ako je razlika veća od 24 sata, AAPS traži da najprije provjerite vrijeme na telefonu i na pumpi.
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+Imajte na umu da pomaci vremena na pumpi mogu uzrokovati pogrešne zapise bazala u povijesti pumpe. Pogledajte i [Promjena vremenske zone s pumpama](#timezone-traveling-with-pumps).

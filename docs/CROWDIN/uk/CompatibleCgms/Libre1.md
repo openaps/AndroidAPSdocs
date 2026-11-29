@@ -10,12 +10,12 @@
 Деякі мости ще можна купити:
 
 -   [MiaoMiao Reader](https://www.miaomiao.cool/) (версія 1, 2 або 3), також є на AliExpress.
--   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). Також є на AliExpress.
+-   Bubble / Mini / Nano від європейських продавців ([BubbleShop](https://bubbleshop.eu/)) або для користувачів із Росії [тут](https://vk.com/saharmonitor/). Також є на AliExpress.
 -   Atom для користувачів із Росії.
 
 ## 1. Використання xDrip
 
--   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
+-   xDrip підтримує Miaomiao, Blucon, Atom і LibreAlarm.
 -   Ви можете спокійно завантажити [останній APK (стабільний)](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk). Якщо вам потрібні нові функції, використовуйте останню версію [Nightly Snapshot](https://github.com/NightscoutFoundation/xDrip/releases).
 -   Виконайте інструкції з налаштування на [сторінці налаштувань xDrip](../CompatibleCgms/xDrip.md).
 -    Для Libre 1 US (і Libre 2 EU) вам також потрібен OOP2.

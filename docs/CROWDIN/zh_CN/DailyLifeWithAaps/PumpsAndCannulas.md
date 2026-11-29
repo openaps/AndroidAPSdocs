@@ -1,66 +1,66 @@
-# Pumps and cannulas
+# 泵和输注导管
 
 ## 更换输注套装：胰岛素储药器和输注管路
 
-以下描述的步骤仅适用于管路泵，不适用于类似Omnipod、Medtrum Nano、Accu-Chek Solo等贴片泵。 This procedure is sometimes referred to as a "set change", with a "full" set change including the insulin reservoir and cannula, and a "partial" set change referring to a change of cannula only.
+以下描述的步骤仅适用于管路泵，不适用于类似Omnipod、Medtrum Nano、Accu-Chek Solo等贴片泵。这个操作有时称为“换管路”（set change）：“完整”更换包括胰岛素储药器和输注导管，“部分”更换只更换输注导管。
 
-Patch pumps fill and prime themselves in their own activation wizard, and their cannula is already in the body. **AAPS** does not offer a prime for them: **Prime/Fill** is not shown in the **Manage** sheet or in QuickLaunch. The exception is the [Equil](../CompatiblePumps/Equil5.3.md), which can be taken off its base plate and primed into the air. See the page of your pump in [Compatible pumps](../Getting-Started/CompatiblePumps.md).
+贴片泵在自己的激活向导中自行填充和充盈，它们的输注导管已经在体内。 **AAPS** 不为它们提供充盈功能：**管理** 面板和快速启动器中不显示 **充盈/填充**。例外是 [Equil](../CompatiblePumps/Equil5.3.md)，它可以从底板上取下，并在空气中充盈。请参阅[兼容的胰岛素泵](../Getting-Started/CompatiblePumps.md)中您的泵的页面。
 
 通过**AAPS**无法进行物理储药器的更换，必须通过泵本身直接进行。一旦完成，这些更换需要在**AAPS**中手动记录。
 
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### 更换胰岛素储药器和输注管路的指引
 
-1. In **AAPS**, disconnect the pump: press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** for 1 hour. The icon changes to a grey plug icon, indicating that the pump is disconnected.
+1. 在 **AAPS** 中断开泵连接：点击主界面上的[闭环图标](#AapsScreens-loop-status)，选择 **断开泵连接** 1 小时。图标会变成灰色的插头图标，表示泵已断开。
 
 2. 进行更换胰岛素储药器的实际操作：手动把胰岛素泵取下，根据生产商的操作指引更换胰岛素储药器和输注管路
 
 3. 排气/给管路充盈胰岛素：这步请在泵上操作完成请务必消除管路中的任何气泡。
 
-4. 把新的留置针打入身体并和新的管路进行连接一旦插入管路并拔出针头后，连接的套管现在会有一个小的气泡，这个气泡也需要进行排气处理。 To announce this in **AAPS** and prime the site: open **Prime/Fill** (in the expanded status panel on the main screen, in the **Manage** sheet, or as a [QuickLaunch](QuickLaunch.md) button) and tick **Record pump site change** and/or **Record insulin cartridge change** as appropriate to record the change. Now press the default insulin cannula prime amount (it is usually around 0.3 U, but check this value is correct for your cannula) and select **OK**. Read the summary message, and confirm to execute the priming by tapping **OK**.
+4. 把新的留置针打入身体并和新的管路进行连接一旦插入管路并拔出针头后，连接的套管现在会有一个小的气泡，这个气泡也需要进行排气处理。要在 **AAPS** 中登记更换并充盈新部位：打开 **充盈/填充**（在主界面展开的状态面板中、在 **管理** 面板中，或作为[快速启动器](QuickLaunch.md)按钮），根据情况勾选 **记录泵管路更换** 和/或 **记录胰岛素储药器更换** 来记录这次更换。现在点击默认的输注导管充盈量（通常约为 0.3 U，但请检查这个值对您的输注导管是否正确），然后选择 **确定**。阅读摘要信息，然后点击 **确定** 确认执行充盈。
 
-   ![Prime/Fill in the Manage sheet with a tube pump](../images/v4/Screens/manage_sheet_tube_pump.png)
+   ![使用管路泵时，管理面板中的充盈/填充](../images/v4/Screens/manage_sheet_tube_pump.png)
 
 
-5. Reconnect the pump in **AAPS**: press the grey plug icon and select **Reconnect pump** to continue looping.
+5. 在 **AAPS** 中重新连接泵：点击灰色插头图标，选择 **重新连接泵**，继续闭环。
 
 ### 有关胰岛素/管路更换的有用信息
 
-* Logging a pump site change resets Autosens to 100%. It also resets the corresponding cannula/insulin status lights and ages on the **AAPS** main screen.
+* 记录泵位置变更会把 Autosens 重置为 100%。它还会重置 **AAPS** 主界面上对应的输注导管/胰岛素状态灯和使用时间。
 
-* You can set/adjust the default prime amounts in the **Prime/Fill** settings — type "prime" in the main screen search bar to open them (see [Preferences](../SettingUpAaps/Preferences.md)). 查看您的管路盒中的使用手册，了解应该为您的管路和留置针充盈多少单位（取决于针长和管长）。
+* 您可以在 **充盈/填充** 设置中设置或调整默认充盈量：在主界面的搜索栏中输入 "prime" 即可打开（请参阅[首选项](../SettingUpAaps/Preferences.md)）。查看您的管路盒中的使用手册，了解应该为您的管路和留置针充盈多少单位（取决于针长和管长）。
 
-* Insulin delivered using the prime function is not taken into account by **AAPS** when calculating insulin on board (IOB), and is marked in the [Treatments history](#aaps-screens-treatments) as "Prime".
-* **Prime/Fill** also works while the pump is [disconnected](#pumps-cannulas-disconnecting) in **AAPS**, so you do not need to reconnect the pump before priming a new set. It is refused only while the pump itself reports that it is suspended.
+* **AAPS** 计算活性胰岛素（IOB）时，不计算用充盈功能输注的胰岛素。这些胰岛素在[治疗历史](#aaps-screens-treatments)中标记为 "Prime"（充盈）。
+* 在 **AAPS** 中泵[断开](#pumps-cannulas-disconnecting)时，**充盈/填充** 也可以使用，所以充盈新管路前，您不需要先重新连接泵。只有当泵本身报告它已暂停时，才会拒绝充盈。
 
-* Any insulin bolused from the pump during a pump disconnection will also not be taken into account by **AAPS**. If you happen to bolus directly from the pump while **AAPS** is disconnected, once you reconnect the pump you can announce this insulin (without bolusing it) in the **Insulin** dialog (see [To announce delivered insulin without actually bolusing](#pumps-cannulas-announce-insulin) below).
+* 泵断开期间直接从泵输注的大剂量，**AAPS** 也不会计算在内。如果您在 **AAPS** 中泵已断开时直接从泵输注了大剂量，重新连接泵后，您可以在 **胰岛素** 对话框中登记这些胰岛素（不输注）（请参阅下文[在不实际输注的情况下登记已输注的胰岛素](#pumps-cannulas-announce-insulin)）。
 
 ### 留置针、底板、管路和/或泵的问题
 
-If you are confident that you haven't received any insulin for a period of time, despite **AAPS** recording that you have, and you know exactly when the issue started (_e.g._ you remove the cannula and see that the cannula was kinked during the insertion process) you can correct this in **AAPS**, while being aware that the insulin may in fact have been delivered but may be slow to act for some reason.
+如果您确定在一段时间内没有得到任何胰岛素，而 **AAPS** 却记录为已输注，并且您确切知道问题何时开始（_例如_您取下输注导管后，发现输注导管在植入时已经弯折），您可以在 **AAPS** 中更正。但请注意，胰岛素实际上可能已经输注，只是由于某种原因起效较慢。
 
 ```{admonition} Caution - Risk of Hypoglycemia
 :class: danger
-只有在极端谨慎的情况下，才应从AAPS中删除胰岛素输送记录，以防胰岛素实际上已经输送，并在接下来的24小时内密切监测血糖。
+从 **AAPS** 中删除胰岛素输注记录时必须极其小心，因为胰岛素可能 _已经_ 输注了。删除后，请在接下来的 24 小时内密切监测血糖。
 ```
 
-To remove boluses and SMBs which you know have not been delivered, open the **menu** (☰), select [Treatments history](#aaps-screens-treatments) and, on the **Carbs and bolus** tab, conservatively delete the logged boluses starting from the point the incident happened. This will correct the "insulin on board" (IOB) value which is key for **AAPS**' calculations; if you now return to the main screen you will see that the IOB has reduced. 请注意，您无法删除AAPS计算已输送的基础胰岛素，因此AAPS仍会将其纳入考虑。
+要删除您确定没有输注的大剂量和 SMB，请打开 **菜单**（☰），选择[治疗历史](#aaps-screens-treatments)，在 **碳水与大剂量** 标签页上，从问题发生的时间点开始，谨慎地删除记录的大剂量。这会更正活性胰岛素（IOB）的值，这个值对 **AAPS** 的计算非常关键。现在回到主界面，您会看到 IOB 已经减少。请注意，您无法删除 **AAPS** 计算为已输注的基础胰岛素，因此 **AAPS** 仍会将其计算在内。
 
-In less obvious cases of insulin delivery problems _e.g._ leakages, occlusions or tunneling where either you are not sure when the issue started, or think some of the insulin was delivered, you need to be careful. You may detect these issues either by "smelling" the insulin, seeing a wet adhesive, encountering high glucose values or by getting an alarm. As you will never know how much insulin you got into your skin (which might be starting to work after a while) it will be hard to determine the correct amount of insulin which needs to be deducted from the current "insulin on board" (IOB) value. 一种策略是在解决胰岛素输送问题后，暂停循环5小时（或您的特定胰岛素作用持续时间），然后再恢复闭环。这将确保在您重新启动闭环时，IOB是正确的。
+在不太明显的胰岛素输注问题中，_例如_渗漏、堵塞或隧道效应（胰岛素沿导管流出），您不确定问题何时开始，或者认为部分胰岛素已经输注，这时您需要非常小心。您可能通过“闻到”胰岛素的气味、看到胶贴潮湿、遇到高血糖值或收到警报来发现这些问题。因为您永远不会知道有多少胰岛素进入了皮肤（这些胰岛素可能过一段时间才开始起效），所以很难确定需要从当前活性胰岛素（IOB）值中减去多少胰岛素。一种方法是：在解决胰岛素输注问题后，暂停闭环 5 小时（或您的胰岛素作用持续时间），然后再恢复闭环。这将确保在您重新启动闭环时，IOB是正确的。
 
 (pumps-cannulas-disconnecting)=
 ## 断开泵进行淋浴或活动
 
-如果您为了淋浴、洗澡、游泳、接触性运动或其他活动而取下泵，您必须让**AAPS**知道没有输送胰岛素，以保持IOB的正确性。 The pump can be disconnected using the [loop icon](#AapsScreens-loop-status) on the main screen: press it and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, open the same dialog again and pick a new duration under **Disconnect pump**: the disconnection is extended and the new duration starts from now. You do not need to reconnect first.
+如果您为了淋浴、洗澡、游泳、接触性运动或其他活动而取下泵，您必须让**AAPS**知道没有输送胰岛素，以保持IOB的正确性。可以通过主界面上的[闭环图标](#AapsScreens-loop-status)断开泵：点击它，选择 **断开泵连接** 和您需要的时长。如果活动时间比计划的长，请再次打开同一个对话框，在 **断开泵连接** 下选择新的时长：断开时间会延长，新的时长从现在开始计算。您不需要先重新连接。
 
-由于泵断开时您没有接收到任何胰岛素，因此您应该每两小时重新连接一次，以补充缺失的基础胰岛素。您可以通过连接、输送缺失的基础胰岛素量（例如，过去两小时的量），然后再断开连接来实现这一点。这有助于避免胰岛素严重缺乏，从而可能导致糖尿病酮症酸中毒（DKA）。如果活动期间重新连接泵不方便（例如，输注针部位被潜水衣覆盖等），可以考虑使用笔式注射器进行注射。 This manual injection can be logged in **AAPS**, and doesn't have to be logged at the time of injection (just make a note of the time of injection) since you can announce the insulin and backdate the time the insulin was actually given when you reconnect the pump.
+由于泵断开时您没有接收到任何胰岛素，因此您应该每两小时重新连接一次，以补充缺失的基础胰岛素。您可以这样做：连接泵，把缺失的基础胰岛素量（_例如_过去两小时的量）作为大剂量输注，然后再断开。这有助于避免胰岛素严重缺乏，从而可能导致糖尿病酮症酸中毒（DKA）。如果活动期间重新连接泵不方便（输注导管部位被潜水衣覆盖_等_），可以考虑改用胰岛素笔注射。这次手动注射可以记录在 **AAPS** 中，而且不必在注射时立即记录（只需记下注射时间），因为重新连接泵时，您可以登记这些胰岛素，并把时间改回实际注射的时间。
 
 (pumps-cannulas-announce-insulin)=
 ## 在不实际输送胰岛素的情况下宣布已输送胰岛素
 
-To announce insulin delivered from the pump either while **AAPS** was disconnected, or from pen injections: open the [Insulin dialog](#aaps-screens-buttons-insulin) (**Treatments** in the bottom navigation, or a QuickLaunch button), enter the amount in units and enable **Bolus will be recorded only (not delivered by pump)**. A **Time** row (set to **Now**) then lets you record the actual time of the injection: you can ignore it if the injection was given recently. If the bolus was given some time ago, use **-** to move the time back (_e.g._ -30 min), or open the row with the chevron to pick the exact date and time. 然后，**AAPS**将考虑胰岛素作用持续时间，并相应地计算系统中剩余的胰岛素量。
+要登记 **AAPS** 断开期间从泵输注的胰岛素，或用胰岛素笔注射的胰岛素：打开[胰岛素对话框](#aaps-screens-buttons-insulin)（底部导航栏中的 **治疗**，或快速启动器按钮），输入单位数，并启用 **仅记录大剂量数值(泵不会输注)**。然后，**时间** 一行（设为 **现在**）可以记录实际注射时间：如果刚刚注射，可以不用管它。如果大剂量是一段时间以前注射的，请用 **-** 把时间往前调（_例如_ -30 分钟），或者点击箭头展开这一行，选择准确的日期和时间。然后，**AAPS**将考虑胰岛素作用持续时间，并相应地计算系统中剩余的胰岛素量。
 
-If you are using **AAPS** as a caregiver, you can remotely disconnect (and reconnect) the pump very easily by [SMS command](../RemoteFeatures/SMSCommands.md) using commands such as "pump disconnect 120" and "pump connect 120". 远程断开的持续时间范围为1-120分钟（在此示例中为120分钟）。如果**AAPS**手机对您来说不方便访问（例如，被埋在正在跑向游泳综合体的孩子的泵带中，或被青少年紧密守护或正在使用），这将非常有用。
+如果您作为照护者使用 **AAPS**，可以通过[短信指令](../RemoteFeatures/SMSCommands.md)很方便地远程断开（和重新连接）泵，例如使用 "pump disconnect 120" 和 "pump connect 120" 这样的指令。远程断开的持续时间范围为1-120分钟（在此示例中为120分钟）。如果**AAPS**手机对您来说不方便访问（例如，被埋在正在跑向游泳综合体的孩子的泵带中，或被青少年紧密守护或正在使用），这将非常有用。
 
 ## 活动后重新连接泵
 
@@ -70,48 +70,48 @@ a) 只需在**AAPS**中重新连接泵（灰色变为绿色，表示闭环），
 
 _或_
 
-b) If you want to be more aggressive (for example, you are heading for hyperglycemia), you can open the [Bolus wizard](#aaps-screens-bolus-wizard) and bolus for zero carbs, to immediately deliver the calculated missing insulin as a bolus.
+b) 如果您想更积极一些（例如血糖正在升高），可以打开[大剂量向导](#aaps-screens-bolus-wizard)，按 0 克碳水化合物计算大剂量，把计算出的缺失胰岛素立即作为大剂量输注。
 
 您偏好的策略高度个性化，最好通过试错来确定。
 
 
 (Aapsscreens-site-rotation)=
-## Site Rotation
+## 部位轮换
 
-**Manage → Site Rotation** opens the Site Rotation Dialog in View mode:
+**管理 → 部位轮换** 会以查看模式打开部位轮换对话框：
 
-- With the two buttons at the top (cannula icon and sensor icon), you can show Cannula sites only, Sensor sites only, or both
-- All Cannula change and Sensor change events from the past 45 days are available.
-- Click on a Site area, or in one entry in the list below to filter the list with only entries in selected area. The selected area will be highlighted in light green color.
-- Tap the **pencil** icon next to an entry to open the Edit view and update its Site location, Arrow or Note
+- 用顶部的两个按钮（输注导管图标和传感器图标），您可以只显示输注导管部位、只显示传感器部位，或者两者都显示
+- 可以查看过去 45 天内所有的输注导管更换和传感器更换事件。
+- 点击一个部位区域，或点击下方列表中的一条记录，列表就只显示所选区域的记录。所选区域会以浅绿色高亮显示。
+- 点击记录旁边的 **铅笔** 图标，打开编辑视图，更新它的部位、箭头或备注
 
-![View Mode](../images/SiteRotation/ViewMode.png)
+![查看模式](../images/SiteRotation/ViewMode.png)
 
-- The **cog** icon (upper right) opens the settings: **User profile for site rotation** opens a dialog where you choose **Man**, **Woman** or **Child**, and the **Manage pump site rotation** and **Manage CGM site rotation** switches select which sites you manage.
+- **齿轮** 图标（右上角）打开设置：**部位轮换配置** 会打开一个对话框，您可以在其中选择 **男性**、**女性** 或 **儿童**；**管理泵部位轮换** 和 **管理 CGM 部位轮换** 开关用于选择您要管理哪些部位。
 
 ![设置](../images/SiteRotation/Settings.png)
 
-![User profile for site rotation dialog](../images/SiteRotation/Type.png)
+![部位轮换配置对话框](../images/SiteRotation/Type.png)
 
-*Note: this setting decides whether the Site Rotation dialog (Edit mode) opens automatically when a new entry is made with the "Prime/Fill" button or the "Sensor Insert" button.*
+*注意：这个设置决定用“充盈/填充”按钮或“传感器植入”按钮新建记录时，是否自动打开部位轮换对话框（编辑模式）。*
 
-- For Site change done directly from Pump, you have to open the View Mode and Edit the new entry to select Location and Arrow
+- 如果是直接在泵上更换的部位，您需要打开查看模式，编辑新记录，选择部位和箭头
 
-Edit Mode allows you to select Location, Arrow, and Note associated to selected Entry:
+编辑模式可以为所选记录选择部位、箭头和备注：
 
-- The entry being edited is shown below the body images, with its type icon (cannula or sensor)
-- Front and back views are shown side by side: tap the area where you placed it
-- Once a site is selected (highlighted in green), the list below shows all entries made in this site in the past 45 days.
+- 正在编辑的记录显示在人体图下方，并带有类型图标（输注导管或传感器）
+- 正面和背面视图并排显示：点击您放置的位置
+- 选择一个部位后（以绿色高亮显示），下方列表会显示过去 45 天内在这个部位的所有记录。
 
-![Edit Mode](../images/SiteRotation/EditMode.png)
+![编辑模式](../images/SiteRotation/EditMode.png)
 
-- You can add an optional arrow by tapping the arrow icon at the right of the entry: the **Select Arrow** dialog lets you specify a sub-location or the pod orientation
+- 您可以点击记录右侧的箭头图标，添加一个可选的箭头：**选择箭头** 对话框可以让您指定更细的位置或 Pod 的方向
 
-![Position](../images/SiteRotation/EditModeSub.png)
+![位置](../images/SiteRotation/EditModeSub.png)
 
-- You can also add a **Note** about the selected site
-- Tap the **save** icon (upper right) to record the site
+- 您还可以为所选部位添加 **备注**
+- 点击 **保存** 图标（右上角）记录该部位
 
-Filtering can be done graphically on the image, or clicking a therapy event in the list To remove filtering, just click on the image outside any sites
+可以在图片上直接筛选，或点击列表中的一条治疗事件进行筛选 要取消筛选，只需点击图片上任何部位以外的地方
 
-![Filtering](../images/SiteRotation/Filtering.png)
+![筛选](../images/SiteRotation/Filtering.png)

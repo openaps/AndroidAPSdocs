@@ -42,7 +42,7 @@ Er zijn ook verschillende commerciële systemen met hybride gesloten loop op de 
 
 **Figuur 1**. Basisoverzicht van Android APS (kunstmatig alvleeskliersysteem), AAPS.
 
-Android APS (**AAPS**) is a hybrid closed loop system, or Artificial Pancreas System (APS). Het berekent de insulinedoses met bewezen [OpenAPS](https://openaps.org/)-algoritmes (een set regels), ontwikkeld door de #WeAreNotWaiting T1D-gemeenschap.
+Android APS (**AAPS**) is een systeem met hybride gesloten loop, oftewel een kunstmatig alvleeskliersysteem (APS). Het berekent de insulinedoses met bewezen [OpenAPS](https://openaps.org/)-algoritmes (een set regels), ontwikkeld door de #WeAreNotWaiting T1D-gemeenschap.
 
 Omdat OpenAPS alleen werkt met bepaalde oudere insulinepompen, werd **AAPS** (dat met veel meer insulinepompen werkt) in 2016 voor het eerst ontwikkeld voor een familielid met type 1-diabetes. Sinds die begindagen is **AAPS** voortdurend ontwikkeld en verfijnd door een team vrijwillige computerontwikkelaars en andere enthousiastelingen die verbinding hebben met de type 1 diabetes wereld. Vandaag wordt **AAPS** wereldwijd door vele duizenden mensen gebruikt. Het is een zeer aanpasbaar en veelzijdig systeem, en omdat het open-source is, is het ook eenvoudig compatibel met veel andere open-source diabetessoftware en -platforms. De fundamentele onderdelen van het huidige **AAPS**-systeem worden uiteengezet in **Figuur 1** hierboven.
 
@@ -54,7 +54,7 @@ Het “brein” van AAPS is een **app** die je zelf bouwt. Hiervoor zijn gedetai
 
 Op de **Android-smartphone** moet naast **AAPS** ook nog een andere app geïnstalleerd zijn. Deze [extra app](../Getting-Started/CompatiblesCgms.md) ontvangt via Bluetooth glucosegegevens van een sensor (**2**) en stuurt de gegevens dan binnen de telefoon door naar de **AAPS-app**.
 
-De **AAPS-app** gebruikt een besluitvormingsproces (**algoritme**) van OpenAPS. Beginners start out using the basic **oref0** algorithm, but it is possible to switch to using the newer **oref1** algorithm as you progress with AAPS. Welk algoritme je gebruikt (oref0 of oref1), is afhankelijk van welk algoritme het beste bij je specifieke situatie past.  In beide gevallen houdt het algoritme rekening met meerdere factoren en voert het snelle berekeningen uit telkens wanneer een nieuwe meting van de sensor komt. Het algoritme stuurt dan via Bluetooth instructies naar de insulinepomp (**3**) over hoeveel insuline die moet geven. Alle informatie kan via mobiele data of wifi naar het internet worden gestuurd (**4**). Deze gegevens kunnen ook met volgers worden gedeeld, indien gewenst, en/of verzameld voor analyse. Je kunt ook een [smartwatch](../Getting-Started/Watches.md) (**5**) met de telefoon koppelen om je gegevens in één oogopslag te zien en, met sommige horloges, eenvoudige opdrachten naar **AAPS** te sturen.
+De **AAPS-app** gebruikt een besluitvormingsproces (**algoritme**) van OpenAPS. Beginners beginnen met het basis **oref0** algoritme, maar het is mogelijk om over te schakelen naar het nieuwere **oref1** algoritme als je meer ervaring hebt met AAPS. Welk algoritme je gebruikt (oref0 of oref1), is afhankelijk van welk algoritme het beste bij je specifieke situatie past.  In beide gevallen houdt het algoritme rekening met meerdere factoren en voert het snelle berekeningen uit telkens wanneer een nieuwe meting van de sensor komt. Het algoritme stuurt dan via Bluetooth instructies naar de insulinepomp (**3**) over hoeveel insuline die moet geven. Alle informatie kan via mobiele data of wifi naar het internet worden gestuurd (**4**). Deze gegevens kunnen ook met volgers worden gedeeld, indien gewenst, en/of verzameld voor analyse. Je kunt ook een [smartwatch](../Getting-Started/Watches.md) (**5**) met de telefoon koppelen om je gegevens in één oogopslag te zien en, met sommige horloges, eenvoudige opdrachten naar **AAPS** te sturen.
 
 ## Wat zijn de voordelen van het AAPS systeem?
 
@@ -98,13 +98,13 @@ Gebruikers kunnen makkelijk modules of functies toevoegen of verwijderen, en **A
 
  a) Je kunt 30 min voor het eten een lagere **BG**-streefwaarde instellen; de streefwaarde kan zo laag zijn als 72 mg/dl (4,0 mmol/l).
 
- b) If you are insulin-resistant resulting in high blood sugars, **AAPS** allows you to set an **automation** rule to activate when BG rises above 8 mmol/L (144 mg/dL), switching to (for example) a 120% profile (resulting in a 20% increase in basal and strengthening of other factors too, compared to your normal **profile** setting). De automatisering werkt volgens de ingestelde tijdsperiode. Een dergelijke automatisering zou alleen actief kunnen zijn op bepaalde dagen van de week, op bepaalde momenten van de dag en zelfs op bepaalde plaatsen.
+ b) Als je insulineresistent bent en daardoor hoge bloedsuikers hebt, kun je in **AAPS** een regel voor **automatisering** instellen die actief wordt als de BG boven 8 mmol/l (144 mg/dl) stijgt. Die schakelt dan (bijvoorbeeld) over naar een profiel van 120% (dat geeft 20% meer basaal en ook sterkere andere factoren, vergeleken met je normale **profiel**). De automatisering werkt volgens de ingestelde tijdsperiode. Een dergelijke automatisering zou alleen actief kunnen zijn op bepaalde dagen van de week, op bepaalde momenten van de dag en zelfs op bepaalde plaatsen.
 
- c) If your child is on a trampoline with no advance notice, **AAPS** allows insulin suspension for a set time period, directly via the phone.
+ c) Als je kind zonder waarschuwing op een trampoline springt, kun je met **AAPS** de insuline voor een bepaalde tijd onderbreken, direct via de telefoon.
 
- d) After reconnecting a tubed pump which has been disconnected for swimming, **AAPS** will calculate the basal insulin you have missed while disconnected and deliver it carefully, according to your current BG. Eventuele insuline die niet nodig is, kan worden overschreven door simpelweg de gemiste basaalsnelheid te ‘annuleren’.
+ d) Als je een pomp met slang opnieuw aansluit nadat je die hebt losgekoppeld om te zwemmen, berekent **AAPS** de basale insuline die je tijdens het loskoppelen hebt gemist en geeft die voorzichtig, op basis van je huidige BG. Eventuele insuline die niet nodig is, kan worden overschreven door simpelweg de gemiste basaalsnelheid te ‘annuleren’.
 
- e) **AAPS** biedt de mogelijkheid om verschillende profielen voor uiteenlopende situaties in te stellen en eenvoudig daartussen te wisselen. For example, features which make the algorithm quicker to bring down elevated BG (like supermicro boluses (“**SMB**”) and unannounced meals (“**UAM**”)) can be set to only work during the daytime, if you are worried about night-time hypos.
+ e) **AAPS** biedt de mogelijkheid om verschillende profielen voor uiteenlopende situaties in te stellen en eenvoudig daartussen te wisselen. Functies die het algoritme helpen om een hoge BG sneller te verlagen (zoals supermicrobolussen (“**SMB**”) en niet-aangekondigde maaltijden (“**UAM**”)) kun je bijvoorbeeld zo instellen dat ze alleen overdag werken, als je je zorgen maakt over hypo's 's nachts.
 
 Dit zijn slechts voorbeelden; alle functies samen geven enorm veel flexibiliteit voor het dagelijks leven, zoals sport, ziekte, hormonale cycli _enz._ Uiteindelijk is het aan de gebruiker om te bepalen hoe deze flexibiliteit wordt benut, en bestaat er geen universele automatiseringsoplossing hiervoor.
 
@@ -126,7 +126,7 @@ Met **AAPS** is het eenvoudig om zaken bij te houden zoals: insulineniveaus in d
 **AAPS** geeft mensen die nu niet zelf kunnen betalen of geen vergoeding/verzekering hebben, toegang tot een systeem met hybride gesloten loop dat in ontwikkeling jaren voorloopt op de commerciële systemen. Je hebt op dit moment een rapportageserver (Nightscout of Tidepool) nodig om **AAPS** in te stellen, maar die is niet nodig voor het dagelijks gebruik van de **AAPS**-loop. Veel mensen blijven Nightscout gebruiken om hun gegevens te verzamelen en om op afstand te volgen. Hoewel **AAPS** zelf gratis is, kunnen er kosten (€ 0 – € 12) verbonden zijn aan het opzetten van Nightscout via een van de verschillende platforms; dit hangt af van het gewenste ondersteuningsniveau (zie de vergelijkingstabel) en of je Nightscout na de installatie wilt blijven gebruiken. **AAPS** werkt met veel betaalbare [Android-telefoons](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) (vanaf ongeveer € 150). Er zijn verschillende versies beschikbaar voor specifieke locaties en talen, en AAPS kan ook worden gebruikt door mensen die [blind](#accessibility-for-users-aaps-who-are-partially-or-completely-blind) zijn.
 
 #### 9) Ondersteuning
-Geen enkel geautomatiseerd insulinetoedieningssysteem is perfect. Commerciële en open-sourcesystemen vertonen veel dezelfde problemen, zowel op het gebied van communicatie als bij tijdelijke hardwarestoringen. Er is ondersteuning beschikbaar vanuit de gemeenschap van AAPS-gebruikers op Facebook, Discord en GitHub – mensen van over de hele wereld die AAPS hebben ontworpen en ontwikkeld, en het momenteel gebruiken. Er zijn ook Facebook-ondersteuningsgroepen en er is hulp beschikbaar vanuit klinieken of commerciële bedrijven voor de commerciële APS-systemen; het is de moeite waard om te spreken met gebruikers of voormalige gebruikers van deze systemen om feedback te krijgen over veelvoorkomende problemen, de kwaliteit van het educatieve programma en het niveau van de doorlopende ondersteuning.
+Geen enkel geautomatiseerd insulinetoedieningssysteem is perfect. Commerciële en open-sourcesystemen vertonen veel dezelfde problemen, zowel op het gebied van communicatie als bij tijdelijke hardwarestoringen. Er is ondersteuning beschikbaar vanuit de gemeenschap van AAPS-gebruikers op Facebook, Discord en GitHub – mensen van over de hele wereld die **AAPS** hebben ontworpen en ontwikkeld, en het momenteel gebruiken. Er zijn ook Facebook-ondersteuningsgroepen en er is hulp beschikbaar vanuit klinieken of commerciële bedrijven voor de commerciële APS-systemen; het is de moeite waard om te spreken met gebruikers of voormalige gebruikers van deze systemen om feedback te krijgen over veelvoorkomende problemen, de kwaliteit van het educatieve programma en het niveau van de doorlopende ondersteuning.
 
 #### 10) Voorspelbaarheid, transparantie en veiligheid
 **AAPS** is transparant, logisch en voorspelbaar. Daardoor merk je misschien sneller wanneer een instelling niet goed is, en kun je die dan aanpassen. Je kunt precies zien wat het systeem doet en waarom, en je kunt de grenzen instellen waarbinnen het werkt; zo liggen de controle (en de verantwoordelijkheid) in jouw handen. Dit kan de gebruiker vertrouwen en een betere nachtrust bieden.
@@ -300,7 +300,7 @@ Het is artsen (althans in het Verenigd Koninkrijk) niet verboden om geneesmiddel
 7.  Nederland (EN/NL) – voor behandelaars – [how to help people on open source automated insulin delivery systems](https://www.diabetotech.com/blog/how-to-help-people-on-open-source-automated-insulin-delivery-systems)
 8. First Use of Open-Source Automated Insulin Delivery AndroidAPS in Full Closed-Loop Scenario: Pancreas4ALL Randomized Pilot Study [_Diabetes Technol. Ther._, 25, _5_, 2023](https://www.liebertpub.com/doi/pdf/10.1089/dia.2022.0562?casa_token=D13eFx5vCwwAAAAA:MYvO8hChbViXVJFgov1T11RXBPx2N_wOMThLHwl3TVUxbCuANegPrIFRC5R5VXx_S71FoQYW-qg)
 9. Pre-school and school-aged children benefit from the switch from a sensor-augmented pump to an AndroidAPS hybrid closed loop: A retrospective analysis [_Pediatr. Diabetes_ 2021, _22_, 594-604. 2021](https://onlinelibrary.wiley.com/doi/epdf/10.1111/pedi.13190)
-10. Outcomes of the OPEN project, an EU-funded project into the Outcomes of Patient’s Evidence with Novel, Do-it-Yourself Artificial Pancreas Technology (https://www.open-diabetes.eu/publications)
+10. Resultaten van het OPEN-project, een door de EU gefinancierd project over de Outcomes of Patient’s Evidence with Novel, Do-it-Yourself Artificial Pancreas Technology (https://www.open-diabetes.eu/publications)
 
 
 
@@ -380,7 +380,7 @@ of:
 
 2) Druk op de Windows-toets, typ "Configuratiescherm" in het zoekveld en open dit door op Enter te drukken. Het venster “Alle Configuratiescherm-onderdelen” wordt geopend.
 
-Press the letter E to get to “Ease of Access Centre”, open with Enter.
+Druk op de letter T om naar “Toegankelijkheidscentrum” te gaan en open het met Enter.
 
 Open vervolgens "Computer zonder beeldscherm gebruiken" met Enter.
 

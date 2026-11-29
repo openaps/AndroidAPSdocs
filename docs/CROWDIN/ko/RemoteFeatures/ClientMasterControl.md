@@ -57,7 +57,7 @@
 - **마스터**는 일반 `full` **AAPS** 빌드를 실행하며 펌프에 연결되어 있습니다.
 - **마스터**는 Nightscout와 함께 **NSClientV3**를 사용하며 *연결됨*으로 표시됩니다. 마스터에 Nightscout의 **관리자 토큰**을 주십시오. 그러면 마스터가 각 클라이언트용 토큰을 직접 만들어 QR 코드로 클라이언트에 보여 줄 수 있습니다.
 - **클라이언트**는 **[AAPSClient](AapsClient.md)**를 실행합니다(다른 환자용으로 **AAPSClient2** / **AAPSClient3**도 가능합니다. [AAPSClient, AAPSClient2, AAPSClient3 정보](#remotecontrol-aapsclient-versions)를 참조하십시오). 클라이언트는 **같은** Nightscout를 사용해야 합니다. 마스터의 QR 코드로 설정하면 클라이언트는 Nightscout 주소와 토큰을 마스터에서 받습니다. 그렇지 않으면 먼저 클라이언트에서 **NSClientV3**를 직접 설정하십시오.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. 클라이언트 제어가 켜져 있는 동안 **AAPS**는 마스터와 페어링된 클라이언트에서 웹소켓을 켜 둡니다. Your Nightscout host must support websockets.
+- **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다. 명령은 몇 초 동안만 유효합니다. 웹소켓이 없으면 명령은 늦게 도착하는 대신 실패합니다. 클라이언트 제어가 켜져 있는 동안 **AAPS**는 마스터와 페어링된 클라이언트에서 웹소켓을 켜 둡니다. Nightscout 호스트가 웹소켓을 지원해야 합니다.
 ```
 
 페어링과 동기화는 서로 다른 것입니다:
@@ -134,7 +134,7 @@ PIN은 Nightscout를 통해 교환되는 페어링 비밀 키를 보호합니다
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+카메라가 없는 컴퓨터에서는 PIN을 사용하십시오.
 ```
 
 #### PIN 입력하기
@@ -336,11 +336,11 @@ A computer without camera: use the PIN there.
 
 Nightscout / 동기화 문제는 먼저 [NSClient 문제 해결](../GettingHelp/TroubleshootingNsClient.md)을 참조하십시오.
 
-### Pairing
+### 페어링
 
-**The QR code options cannot be chosen in the New client dialog**
+**새 클라이언트 대화 상자에서 QR 코드 옵션을 선택할 수 없음**
 
-The dialog says why:
+대화 상자에 그 이유가 표시됩니다:
 
 - *관리자 토큰이 아님*: 마스터에 Nightscout의 관리자 토큰을 주거나, **PIN**으로 클라이언트를 추가하십시오.
 - *연결되지 않음*: 마스터의 **NSClientV3**에 *연결됨*이 표시될 때까지 기다리십시오.
@@ -353,19 +353,19 @@ The dialog says why:
 
 다른 이름을 선택하거나 먼저 그 클라이언트를 삭제하십시오.
 
-**The client says "This code is from another AAPS version"**
+**클라이언트에 "이 코드는 다른 AAPS 버전에서 만들어졌습니다"라고 표시됨**
 
 마스터와 클라이언트는 **같은** 버전의 **AAPS**를 실행해야 합니다. 오래된 쪽을 업데이트하십시오.
 
-**The client says "This code has expired"**
+**클라이언트에 "이 코드는 만료되었습니다"라고 표시됨**
 
 페어링하는 코드는 약 2분 동안 유효합니다. 새 코드를 받으려면 마스터에서 클라이언트를 다시 추가하십시오.
 
-**The client says "This phone is paired already"**
+**클라이언트에 "이 휴대폰은 이미 페어링되어 있습니다"라고 표시됨**
 
 먼저 페어링을 해제한 다음(**관리 → 마스터와 페어링 → 페어링 해제**) 다시 스캔하십시오. **Nightscout만** 코드는 페어링된 휴대폰에서도 작동합니다.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**"페어링 비밀 키를 저장할 수 없어서 페어링이 취소되었습니다"로 페어링이 취소됨**
 
 아무것도 바뀌지 않았습니다. 페어링을 다시 시작하십시오. 계속 실패하면 **AAPSClient**를 다시 시작하고 한 번 더 시도하십시오.
 
@@ -387,7 +387,7 @@ The dialog says why:
 - 두 휴대폰 모두 **NSClientV3**에서 같은 Nightscout 사이트에 연결되어 있는지,
 - 두 휴대폰 모두 **웹소켓**이 켜져 있는지.
 
-**AAPSClient**에서 원격 제어를 하려면 웹소켓이 **필수**입니다. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+**AAPSClient**에서 원격 제어를 하려면 웹소켓이 **필수**입니다. 웹소켓 연결이 계속 끊기면 원격 제어가 작동하지 않습니다. [NSClient 문제 해결](../GettingHelp/TroubleshootingNsClient.md)을 참조하십시오.
 
 **마스터가 명령을 거부함**
 
@@ -399,15 +399,15 @@ The dialog says why:
 
 ### Nightscout 토큰과 설정
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**클라이언트에 "마스터가 거부했습니다: 이 휴대폰은 자기 토큰이 아닌 다른 토큰으로 Nightscout에 기록합니다"라고 표시됨**
 
 클라이언트가 전에는 자기 Nightscout 토큰을 사용했지만 지금은 다른 토큰으로 기록합니다. 예를 들어 Nightscout 설정에 토큰을 입력한 뒤에 이렇게 됩니다. 마스터에서 클라이언트를 삭제하고 다시 추가하십시오([클라이언트의 자기 Nightscout 토큰](#client-master-control-own-token) 참조).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**클라이언트 카드에 "Nightscout 토큰 …을(를) 사용합니다"가 빨간색으로 표시됨**
 
 클라이언트가 아직 필요보다 많은 권한을 가진 토큰으로 기록합니다. 마스터는 페어링 후 클라이언트에 클라이언트 자신의 토큰을 보내지만, 마스터에 관리자 토큰이 있을 때만 보냅니다. 마스터의 토큰을 확인하거나, QR 코드로 클라이언트를 다시 설정하십시오.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**클라이언트의 NSClient 로그에 "✕ SETTINGS … refused"가 표시되고, 설정이 더 이상 마스터를 따르지 않음**
 
 다른 누군가가 마스터의 설정 문서를 기록했거나, 마스터에 새 키가 생겼습니다(예: 데이터를 지운 뒤). 페어링된 클라이언트는 다음에 Nightscout에 연결할 때 새 키를 스스로 받습니다. Nightscout를 읽기만 하는 휴대폰은 마스터의 QR 코드가 다시 필요합니다(**Nightscout 읽기만 → QR 코드 표시**).
 

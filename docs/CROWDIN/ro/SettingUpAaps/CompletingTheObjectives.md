@@ -126,7 +126,7 @@ Dacă folosiți bucla deschisă cu o pompă virtuală, **opriți-vă aici**. Ap�
 ![blank](../images/blank.png)
 
 (objectives-objective6)=
-## Obiectivul 6: Începerea închiderii buclei cu Suspendare la Hipoglicemie
+## Obiectivul 6: Începerea închiderii buclei cu Suspendare la glicemie scăzută
 
 ![Semn de avertizare](../images/sign_warning.png)
 ```{admonition} Closed loop will not correct high **BG** values in **Objective 6** as it is limited to **Low Glucose Suspend** only!

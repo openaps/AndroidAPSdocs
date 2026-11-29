@@ -97,175 +97,175 @@ AAPS 3.1 문서는 [여기](https://androidaps.readthedocs.io/en/3.1/index.html)
 ***
 
 ```{dropdown} Older updates (2019 to 2022)
-**February 2022**
+**2022년 2월**
 
-- [BG quality warning sign](#aaps-screens-bg-warning-sign) @tanja
-- [Medtronic pump update](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
-- [Necessary checks after update to AAPS 3.0](Update3_0.md) @tanja
+- [혈당 품질 경고 표시](#aaps-screens-bg-warning-sign) @tanja
+- [Medtronic 펌프 업데이트](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
+- [AAPS 3.0 업데이트 후 필요한 확인 사항](Update3_0.md) @tanja
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) @Freloner @robertrub @vanelsberg
-- Update docs for AAPS 3.0 (partly) @xJoe
-- [Wear OS for AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
+- AAPS 3.0용 문서 업데이트 (일부) @xJoe
+- [AAPS 3.0용 Wear OS](../WearOS/WearOsSmartwatch.md) @peterleimbach
 
-**January 2022**
+**2022년 1월**
 
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md) - update @tanja
+- [Android Studio 문제 해결](../GettingHelp/TroubleshootingAndroidStudio.md) - 업데이트 @tanja
 
-**December 2021**
+**2021년 12월**
 
-- [Building the APK](../SettingUpAaps/BuildingAaps.md) - update Android Studio Arctic Fox | 2020.3.1 @tanja
-- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) information added @MilosKozak
+- [APK 빌드](../SettingUpAaps/BuildingAaps.md) - Android Studio Arctic Fox | 2020.3.1 업데이트 @tanja
+- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) 정보 추가 @MilosKozak
 
-**November 2021**
+**2021년 11월**
 
-- Best practices for calibrating a Libre 2 sensor
-- [ISF](../UsefulLinks/FAQ.md) reformulation of impact
-- Update [troubleshooting Android studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- Removed patched [Dexcom](../CompatibleCgms/DexcomG6.md) app as it is obsolete
+- Libre 2 센서 보정을 위한 좋은 방법
+- [ISF](../UsefulLinks/FAQ.md) 영향에 대한 설명 다시 작성
+- [Android Studio 문제 해결](../GettingHelp/TroubleshootingAndroidStudio.md) 업데이트
+- 패치된 [Dexcom](../CompatibleCgms/DexcomG6.md) 앱은 더 이상 쓰이지 않으므로 삭제
 
-**October 2021**
+**2021년 10월**
 
-- [Release notes](ReleaseNotes.md) AAPS 3.0 beta
+- AAPS 3.0 베타 [릴리스 노트](ReleaseNotes.md)
 
-**September 2021**
+**2021년 9월**
 
-- Recommended computer specification to [build AAPS app](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
+- [AAPS 앱 빌드](#Building-APK-recommended-specification-of-computer-for-building-apk-file)를 위한 권장 컴퓨터 사양
 
-**June 2021**
+**2021년 6월**
 
-- [Watchface sideload](../WearOS/WearOsSmartwatch.md)
+- [워치 페이스 사이드로드](../WearOS/WearOsSmartwatch.md)
 
-**April 2021**
+**2021년 4월**
 
-- List of [communication devices](#CompatiblePumps-additional-communication-device) for Omnipod and Medtronic pumps
-- AAPS predictions in [Nightscout](#Nightscout-manual-nightscout-setup)
+- Omnipod 및 Medtronic 펌프용 [통신 장치](#CompatiblePumps-additional-communication-device) 목록
+- [Nightscout](#Nightscout-manual-nightscout-setup)의 AAPS 예측
 
-**March 2021**
+**2021년 3월**
 
-- Dev communication moved from gitter to [discord](https://discord.gg/4fQUWHZ4Mw)
+- 개발자 소통 채널을 gitter에서 [discord](https://discord.gg/4fQUWHZ4Mw)로 옮김
 
-**February 2021**
+**2021년 2월**
 
-- New navigation bar and [language switch](../NavigateDoc/ChangeLanguageVersion.md)
+- 새 탐색 바와 [언어 전환](../NavigateDoc/ChangeLanguageVersion.md)
 
-**January 2021**
+**2021년 1월**
 
-- [Action tab](#screens-action-tab) - more details on page 'AAPS screens'
-- Dexcom G6 with [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
-- Libre smart reader [battery level](#screens-sensor-level-battery)
-- [Objectives](#objectives-objective3) - new questions
-- Other [new AAPS 2.8.0 functions](#Releasenotes-version-2-8-0)
+- [동작 탭](#screens-action-tab) - 'AAPS 화면' 페이지에 자세한 설명 추가
+- [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)과 함께 사용하는 Dexcom G6
+- Libre smart reader [배터리 잔량](#screens-sensor-level-battery)
+- [목표](#objectives-objective3) - 새 질문
+- 기타 [새 AAPS 2.8.0 기능](#Releasenotes-version-2-8-0)
 
-**December 2020**
+**2020년 12월**
 
-- [Libre 2](../CompatibleCgms/Libre2.md) - patched app does not work with US sensors
-- [OpenAPS hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits)
-- Sony Smartwatch 3 Manual Installation of Google Play Service
+- [Libre 2](../CompatibleCgms/Libre2.md) - 패치된 앱은 미국 센서와 작동하지 않음
+- [OpenAPS 고정 한계값](#Open-APS-features-overview-of-hard-coded-limits)
+- Sony Smartwatch 3에 Google Play 서비스 수동 설치
 
-**October 2020**
+**2020년 10월**
 
-- Accu-Chek Combo - update [time adjustment daylight savings time](#time-adjustment-daylight-savings-time-dst)
-- Accu-Chek Insight - Option to [upload absolute values](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- Logs - more details about [folder location](../GettingHelp/AccessingLogFiles.md)
-- Omnipod Eros - status update
-- [SMS commands - time sync](../RemoteFeatures/SMSCommands.md)
+- Accu-Chek Combo - [서머타임(DST) 시간 조정](#time-adjustment-daylight-savings-time-dst) 업데이트
+- Accu-Chek Insight - [절대값 업로드](#Accu-Chek-Insight-Pump-settings-in-aaps) 옵션
+- 로그 - [폴더 위치](../GettingHelp/AccessingLogFiles.md)에 대한 자세한 설명
+- Omnipod Eros - 상태 업데이트
+- [SMS 명령 - 시간 동기화](../RemoteFeatures/SMSCommands.md)
 
-**September 2020**
+**2020년 9월**
 
-- Major update for new AAPS version 2.7
-- For details see the [release notes](#Releasenotes-version-2-7-0)
+- 새 AAPS 버전 2.7에 맞춘 대규모 업데이트
+- 자세한 내용은 [릴리스 노트](#Releasenotes-version-2-7-0)를 참조하십시오
 
-**June 2020**
+**2020년 6월**
 
-- Libre 2 - more details patched Libre Link app & use of Bluetooth transmitters
-- [Time zone traveling](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) with Libre 2
+- Libre 2 - 패치된 Libre Link 앱과 Bluetooth 트랜스미터 사용에 대한 자세한 설명
+- Libre 2와 함께 [시간대 여행](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md)
 
-**May 2020**
+**2020년 5월**
 
-- [Extended bolus only for Dana + Insight pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Insight deactivate vibration](#Accu-Chek-Insight-Pump-vibration) (firmware 3.x only)
-- [Minimal request rate](#Preferences-minimal-request-change) to reduce number of notifications in open loop mode
-- Patched Libre Link app - check if correctly patched
-- [Prediction lines](#aaps-screens-prediction-lines) - more details
+- [확장 볼러스는 Dana + Insight 펌프에서만 사용 가능](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Insight 진동 끄기](#Accu-Chek-Insight-Pump-vibration) (펌웨어 3.x만 해당)
+- 개방 루프 모드에서 알림 수를 줄이기 위한 [최소 요청 변경](#Preferences-minimal-request-change)
+- 패치된 Libre Link 앱 - 올바르게 패치되었는지 확인
+- [예측선](#aaps-screens-prediction-lines) - 자세한 설명
 
-**April 2020**
+**2020년 4월**
 
-- Backdate insulin (i.e. given by syringe)
-- Android 6 support will be discontinued in next master version
+- 인슐린을 지난 시간으로 입력 (예: 주사기로 주입한 경우)
+- 다음 master 버전에서 Android 6 지원이 중단됩니다
 
-**March 2020**
+**2020년 3월**
 
-- [Build apk with Android Studio 3.6.1](../SettingUpAaps/BuildingAaps.md)
-- [DanaRS with firmware v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **cannot currently be used with AAPS!**
-- [Extended bolus and switch to open loop](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Update apk with Android Studio 3.6.1](../Maintenance/UpdateToNewVersion.md)
+- [Android Studio 3.6.1로 apk 빌드](../SettingUpAaps/BuildingAaps.md)
+- [펌웨어 v3의 DanaRS](../CompatiblePumps/DanaRS-Insulin-Pump.md)는 **현재 AAPS와 함께 사용할 수 없습니다!**
+- [확장 볼러스와 개방 루프로 전환](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Android Studio 3.6.1로 apk 업데이트](../Maintenance/UpdateToNewVersion.md)
 
-**February 2020**
+**2020년 2월**
 
-- Automation caveats
-- [Autosens](#Open-APS-features-autosens) - short explanation
-- Careportal alternatives
-- [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) feature - closed loop will be disabled
-- New [Local Profile plugin](../SettingUpAaps/ConfigBuilder.md)
-- Sample Setup - update Dexcom G6
-- [Version 2.6.0](#Releasenotes-version-2-6-0) - major new features
-- [Wear complications](../WearOS/WearOsSmartwatch.md)
+- 자동화 주의 사항
+- [Autosens](#Open-APS-features-autosens) - 짧은 설명
+- 케어포털 대안
+- [확장 볼러스](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) 기능 - 폐쇄 루프가 비활성화됩니다
+- 새 [로컬 프로파일 플러그인](../SettingUpAaps/ConfigBuilder.md)
+- 구성 예시 - Dexcom G6 업데이트
+- [버전 2.6.0](#Releasenotes-version-2-6-0) - 주요 새 기능
+- [워치 컴플리케이션](../WearOS/WearOsSmartwatch.md)
 
-**January 2020**
+**2020년 1월**
 
-- [Manual carb correction](#screens-bolus-carbs) for faulty carb entries
-- [Image size](../SupportingAaps/HowToEditTheDocs.md) when editing docs
+- 잘못된 탄수화물 입력을 고치는 [수동 탄수화물 교정](#screens-bolus-carbs)
+- 문서 편집 시 [이미지 크기](../SupportingAaps/HowToEditTheDocs.md)
 
-**December 2019**
+**2019년 12월**
 
-- [Android Auto](../RemoteFeatures/AndroidAuto.md) - setup with screenshots
-- [Accu-Chek Insight & Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - workaround for usage
-- [Glimp](#Config-Builder-bg-source) - version 4.15.57 and newer supported
-- [Watchfaces](../WearOS/WearOsSmartwatch.md) - major update, way more details
-- [Watchface complications](#Watchfaces-complications) - use your favorite watchface with AAPS data
+- [Android Auto](../RemoteFeatures/AndroidAuto.md) - 스크린샷과 함께 설정 방법
+- [Accu-Chek Insight 및 Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - 함께 사용하기 위한 해결 방법
+- [Glimp](#Config-Builder-bg-source) - 버전 4.15.57 이상 지원
+- [워치 페이스](../WearOS/WearOsSmartwatch.md) - 대규모 업데이트, 훨씬 자세한 설명
+- [워치 페이스 컴플리케이션](#Watchfaces-complications) - 좋아하는 워치 페이스에서 AAPS 데이터 사용
 
-**November 2019**
+**2019년 11월**
 
-- [Automation - deactivate when disabling loop](../DailyLifeWithAaps/Automations.md)
-- [Dexcom G6 replace transmitter update](#xdrip-replace-transmitter)
-- [Extended bolus - why they do not work in a loop context](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [FAQ - sports](#FAQ-sports)
-- [Homescreen - lines on graph](#aaps-screens-main-graph)
-- [Insight - Disable absolute values in NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [Medtronic pump - possible double entries](../CompatiblePumps/MedtronicPump.md)
-- [New Freestyle Libre 2 tutorial](../CompatibleCgms/Libre2.md)
-- [Profile switch with percentage - example](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
-- [SMS commands update](../RemoteFeatures/SMSCommands.md)
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- [Troubleshooting - link collection](../GettingHelp/GeneralTroubleshooting.md)
-- Update - quick walk-through for experienced users
-- Docs - update [edit](#edit-the-docs-code-syntax) and [translation](#translations-translation-of-the-documentation).
+- [자동화 - 루프를 비활성화하면 자동화도 비활성화](../DailyLifeWithAaps/Automations.md)
+- [Dexcom G6 트랜스미터 교체 업데이트](#xdrip-replace-transmitter)
+- [확장 볼러스 - 루프에서 작동하지 않는 이유](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [FAQ - 운동](#FAQ-sports)
+- [홈 화면 - 그래프의 선](#aaps-screens-main-graph)
+- [Insight - NS Client에서 절대값 비활성화](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [Medtronic 펌프 - 중복 항목이 생길 수 있음](../CompatiblePumps/MedtronicPump.md)
+- [새 Freestyle Libre 2 튜토리얼](../CompatibleCgms/Libre2.md)
+- [퍼센트를 사용한 프로파일 전환 - 예시](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
+- [SMS 명령 업데이트](../RemoteFeatures/SMSCommands.md)
+- [Android Studio 문제 해결](../GettingHelp/TroubleshootingAndroidStudio.md)
+- [문제 해결 - 링크 모음](../GettingHelp/GeneralTroubleshooting.md)
+- 업데이트 - 경험 많은 사용자를 위한 빠른 안내
+- 문서 - [편집](#edit-the-docs-code-syntax) 및 [번역](#translations-translation-of-the-documentation) 업데이트.
 
-**October 2019**
+**2019년 10월**
 
-- [AAPS version 2.5](#Releasenotes-version-2-5-0) updates (especially on [update page](../Maintenance/UpdateToNewVersion.md))
-- [Accu-Chek Insight - log options](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [COB calculation on separate page](../DailyLifeWithAaps/CobCalculation.md)
-- [COB - wrong COB value detection](#CobCalculation-detection-of-wrong-cob-values)
-- [Dexcom G6 specific troubleshooting](#DexcomG6-troubleshooting-g6)
-- [Objectives update version 2.5](../SettingUpAaps/CompletingTheObjectives.md)
-- [Preferences update](../SettingUpAaps/Preferences.md)
-- [SGLT-2 inhibitors - do not use when looping](#PreparingForAaps-no-sglt-2-inhibitors)
-- [SMS Commands Troubleshooting](#SMSCommands-troubleshooting)
-- [xDrip - update G6 transmitter replacement](#xdrip-replace-transmitter)
+- [AAPS 버전 2.5](#Releasenotes-version-2-5-0) 업데이트 (특히 [업데이트 페이지](../Maintenance/UpdateToNewVersion.md))
+- [Accu-Chek Insight - 로그 옵션](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [COB 계산을 별도 페이지로 이동](../DailyLifeWithAaps/CobCalculation.md)
+- [COB - 잘못된 COB 값 감지](#CobCalculation-detection-of-wrong-cob-values)
+- [Dexcom G6 관련 문제 해결](#DexcomG6-troubleshooting-g6)
+- [목표 업데이트 버전 2.5](../SettingUpAaps/CompletingTheObjectives.md)
+- [설정 업데이트](../SettingUpAaps/Preferences.md)
+- [SGLT-2 억제제 - 루프 사용 중에는 사용하지 마십시오](#PreparingForAaps-no-sglt-2-inhibitors)
+- [SMS 명령 문제 해결](#SMSCommands-troubleshooting)
+- [xDrip - G6 트랜스미터 교체 업데이트](#xdrip-replace-transmitter)
 
-**September 2019**
+**2019년 9월**
 
-- [Automate](../DailyLifeWithAaps/Automations.md)
-- [Bolus calculator](#AapsScreens-wrong-cob-detection) - slow carb absorption
-- [Nightscout security](#Nightscout-security-considerations)
-- [Profile timeshift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (more details)
-- [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md)
-- [What is a closed loop system?](#Introduction-what-does-hybrid-closed-loop-mean)
+- [자동화](../DailyLifeWithAaps/Automations.md)
+- [볼러스 계산기](#AapsScreens-wrong-cob-detection) - 느린 탄수화물 흡수
+- [Nightscout 보안](#Nightscout-security-considerations)
+- [프로파일 시간 이동](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (자세한 설명)
+- [원격 모니터링](../RemoteFeatures/RemoteMonitoring.md)
+- [폐쇄 루프 시스템이란 무엇입니까?](#Introduction-what-does-hybrid-closed-loop-mean)
 
-**August 2019**
+**2019년 8월**
 
-- Dexcom G6 patched app region
-- [Dexcom G6 new transmitter](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
-- What do I need? - new structure & additional information
-- New structure
+- Dexcom G6 패치된 앱 지역
+- [Dexcom G6 새 트랜스미터](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
+- 무엇이 필요합니까? - 새 구조 및 추가 정보
+- 새 구조
 ```

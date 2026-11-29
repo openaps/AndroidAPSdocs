@@ -90,7 +90,7 @@ To read about the safety features of the algorithms, known as oref0 and oref1, [
 
 #### 2) Hardware flexibility
 
-**AAPS** works with a wide range of insulin pumps and sensors and offers flexibility as life changes. So for example, if you develop an allergy to Dexcom sensor patch glue, you could switch to using a Libre sensor instead. Users don't have to rebuild or reinstall the **AAPS** app, just select a different pump or BG source in **Configuration** to change your hardware. **AAPS** is independent of particular pump drivers and also contains a "virtual pump" so users can safely experiment before using it on themselves.
+**AAPS** works with a wide range of insulin pumps and sensors and offers flexibility as life changes. So for example, if you develop an allergy to Dexcom sensor patch glue, you could switch to using a Libre sensor instead. Käyttäjien ei tarvitse rakentaa (build) tai asentaa **AAPS**-sovellusta uudelleen. Laitteiston vaihtamiseksi riittää, että valitset toisen pumpun tai verensokerin lähteen kohdassa **Kokoonpano**. **AAPS** is independent of particular pump drivers and also contains a "virtual pump" so users can safely experiment before using it on themselves.
 
 #### 3) Highly customisable, with wide parameters
 
@@ -229,7 +229,7 @@ A rapid reduction in HbA1c and improved blood glucose control sounds appealing. 
 
 Use a tested, fully functioning FDA or CE approved insulin pump and CGM for an artificial pancreas loop. Hardware or software modifications to these components can cause unexpected insulin dosing, causing significant risk to the user. If you find or get offered broken, modified or self-made insulin pumps or CGM receivers, do not use these for creating an AAPS system.
 
-Use original supplies such as inserters, cannulas and insulin containers approved by the manufacturer of your pump and CGM. Using untested or modified supplies can cause CGM inaccuracy and insulin dosing errors. Insulin is highly dangerous when misdosed - please do not play with your life by hacking your supplies.
+Käytä alkuperäisiä tarvikkeita, kuten asettimia, kanyyleja ja insuliinisäiliöitä, jotka pumppusi ja CGM:si valmistaja on hyväksynyt. Using untested or modified supplies can cause CGM inaccuracy and insulin dosing errors. Insulin is highly dangerous when misdosed - please do not play with your life by hacking your supplies.
 
 Do not take SGLT-2 inhibitors (gliflozins) when using **AAPS** as they incalculably lower blood sugar levels. Combining this effect with a system that lowers basal rates in order to increase BG is dangerous, there is more detail about this in the main [safety section](#preparing-safety-first).
 
@@ -261,7 +261,7 @@ d) Technical support is available to you from the OS-AID community through GitHu
 
 e) You will be able to provide **both CGM and insulin looping/pumping information** as combined reports at clinic meetings (through Nightscout or Tidepool), either printed out or on-screen (if you bring a laptop/tablet). The streamlining of both CGM and insulin data will allow more effective use of your clinician’s time to review your reports and aid their discussions in assessing your progress.
 
-f) If there is still strong objection from your team, hand your clinician printouts of the reference articles linked here in the text, and give them the link to the **AAPS** clinicians section: [For Clinicians – A General Introduction and Guide to **AAPS**](../UsefulLinks/ClinicianGuideToAaps.md)
+f) Jos hoitotiimisi vastustaa edelleen voimakkaasti, anna lääkärillesi tulosteet tässä tekstissä linkitetyistä viiteartikkeleista ja anna hänelle linkki **AAPS**:n lääkäreille tarkoitettuun osioon: [Terveydenhuollon ammattilaisille – yleinen johdanto ja opas **AAPS**:ään](../UsefulLinks/ClinicianGuideToAaps.md)
 
 #### Support for OS-AID looping by other clinicians
 
@@ -312,7 +312,7 @@ Setting up the system requires patience, determination and the gradual developme
 
 The developers of **AAPS** take safety incredibly seriously, and want others to have a good experience of using **AAPS**. That is why it is essential that every user (or carer, if the user is a child):
 
-- builds the AAPS system themself and works through the **objectives** so that they have reasonably good personalised settings and understand the basics of how **AAPS** works by the time they “close the loop”;
+- tekee (build) AAPS-järjestelmän itse ja käy läpi **Tehtävät**, jotta hänellä on kohtuullisen hyvät henkilökohtaiset asetukset ja hän ymmärtää **AAPS**:n toiminnan perusteet siihen mennessä, kun hän ”sulkee loopin”;
 
 - backs up their system by exporting and saving important files (like keystore and settings .json file) somewhere safe, so you can set up again quickly if needed;
 
@@ -368,23 +368,23 @@ As a user you will build the AAPS app in Android Studio. Many people use Microso
 
 How you do this depends on your operating system, two methods are outlined below:
 
-1) In the Windows Start menu, enter “Control Panel” in the search field, open with Enter. It opens: “All Control Panel Items”.
+1) In the Windows Start menu, enter “Control Panel” in the search field, open with Enter. Avautuu ”Kaikki ohjauspaneelin kohteet” (All Control Panel Items).
 
-Open the "Ease of Access Centre".
+Avaa ”Helppokäyttökeskus” (Ease of Access Centre).
 
-Then open “Use computer without a display” with Enter.
+Avaa sitten ”Käytä tietokonetta ilman näyttöä” (Use computer without a display) Enter-näppäimellä.
 
-Under **Hear text read aloud**, select **turn on narrator** and **turn on audio display**, then click **apply**.
+Valitse kohdassa **Kuule teksti ääneen luettuna** (Hear text read aloud) **Ota Lukija käyttöön** (turn on narrator) ja **Ota äänikuvaus käyttöön** (turn on audio display) ja napsauta sitten **Käytä** (apply).
 
 or:
 
-2) Press Windows key and enter “Control Panel” in the search field, open with Enter. It opens: “All Control Panel Items”.
+2) Press Windows key and enter “Control Panel” in the search field, open with Enter. Avautuu ”Kaikki ohjauspaneelin kohteet” (All Control Panel Items).
 
-Press the letter E to get to “Ease of Access Centre”, open with Enter.
+Paina E-kirjainta päästäksesi kohtaan ”Helppokäyttökeskus” (Ease of Access Centre) ja avaa se Enter-näppäimellä.
 
-Then open “Use computer without a display” with Enter.
+Avaa sitten ”Käytä tietokonetta ilman näyttöä” (Use computer without a display) Enter-näppäimellä.
 
-There, at the bottom, you will find the checkbox “Enable Java Access Bridge”, select it.
+Sieltä löydät alareunasta valintaruudun ”Enable Java Access Bridge”; valitse se.
 
 Done, just close the window! The screen reader should work now.
 

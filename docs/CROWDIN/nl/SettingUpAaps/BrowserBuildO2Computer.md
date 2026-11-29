@@ -28,7 +28,7 @@ Een computer gebruiken (Windows/Mac/Linux)
   </div>
 </div>
 
-Install Simple Web Server<br/><br/> If you are a Windows or Mac user, you can install it from the Microsoft Store or the Mac App Store. Vraagt je browser of de store-app geopend mag worden, sta dit dan toe.<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server_store.png)<br/><br/>
+Installeer Simple Web Server<br/><br/> Gebruik je Windows of een Mac, dan kun je het installeren via de Microsoft Store of de Mac App Store. Vraagt je browser of de store-app geopend mag worden, sta dit dan toe.<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server_store.png)<br/><br/>
 
 Voorbeeld op een Mac:
 
@@ -42,9 +42,9 @@ Voorbeeld op een Mac:
 
 - Als je dit scherm ziet, is de server gestart.<br/><br/> ![simple_http_server](../images/Building-the-App/CI/aaps_ci_simple_http_server_step4.png)<br/><br/>
 
-- Sluit Simple Web Server niet af. Please switch to your browser and open<br/><br/> [http://127.0.0.1:8080/aaps-ci-preparation.html](http://127.0.0.1:8080/aaps-ci-preparation.html)<br/><br/>
+- Sluit Simple Web Server niet af. Ga naar je browser en open<br/><br/> [http://127.0.0.1:8080/aaps-ci-preparation.html](http://127.0.0.1:8080/aaps-ci-preparation.html)<br/><br/>
 
-- For the subsequent steps, please refer to the video below, starting from 2 minutes 18 seconds.<br/><br/>
+- Bekijk voor de volgende stappen de video hieronder, vanaf 2 minuten en 18 seconden.<br/><br/>
   <!--crowdin: exclude-->
   <div align="center" style="max-width: 360px; margin: auto; margin-bottom: 2em;">
     <div style="position: relative; width: 100%; aspect-ratio: 9/16;">

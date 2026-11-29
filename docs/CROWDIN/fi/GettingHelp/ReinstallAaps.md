@@ -19,11 +19,11 @@ If you still have your keystore, you don't need this page: reuse it and [update 
 (reinstall-aaps-before)=
 ## Before you start
 
-- Uninstalling **AAPS** deletes all its settings, your [objectives](../SettingUpAaps/CompletingTheObjectives.md) and the current pump connection. You get them back by importing your **settings file**, so make sure you have a recent one.
+- **AAPS**:n poistaminen poistaa kaikki sen asetukset, [tehtäväsi](../SettingUpAaps/CompletingTheObjectives.md) ja nykyisen pumppuyhteyden. You get them back by importing your **settings file**, so make sure you have a recent one.
 - The settings file does not contain your treatment and glucose history. If you upload to [Nightscout](../SettingUpAaps/SettingUpTheReportingServer.md), you can load it back after the reinstall (step 8).
 - You need your [**master password**](#Preferences-master-password): the settings file is encrypted with it. Resetting a forgotten master password does not help here: a settings file can only be imported with the password it was exported with (see [How to reset the master password?](#FAQ-reset-master-password)).
 - **Omnipod and Medtrum users:** read [Tubeless pumps](#ExportImportSettings-tubeless-pumps) first. Your settings file must have been exported during the pod or patch you are wearing now.
-- If needed, [set up your CGM/BG source receiver](../Getting-Started/CompatiblesCgms.md) before you start.
+- [Määritä tarvittaessa CGM:n tai verensokerilähteen vastaanotin](../Getting-Started/CompatiblesCgms.md) ennen kuin aloitat.
 
 (reinstall-aaps-steps)=
 ## Steps
@@ -35,7 +35,7 @@ The pictures show a move from **AAPS** 3.4 (steps 1 to 3) to **AAPS** 4 (steps 6
 
 Export your settings with the **AAPS** currently installed on your phone. See [Settings Export](#ExportImportSettings-Settings-Export) for details.
 
-In **AAPS** 3.4: open **Maintenance** and tap **Export options**. Under **User Settings**, tick **Local Storage** and tap **OK**.
+**AAPS** 3.4:ssä: avaa **Ylläpito** ja napauta **Export options**. Under **User Settings**, tick **Local Storage** and tap **OK**.
 
 *Note: you can also use [Cloud Storage](#preferences-maintenance-cloud) to have a safety backup copy: that's a good idea, but keep Local Storage for recovering settings quickly.*
 
@@ -43,13 +43,13 @@ In **AAPS** 3.4: open **Maintenance** and tap **Export options**. Under **User S
 
 The button now reads **Export settings (local)**. Tap it.
 
-![Maintenance with the Export settings (local) button](../images/ReinstallAaps/reinstall_export_settings_local.png)
+![Ylläpito-näkymä ja Vie asetukset (Paikallinen) -painike](../images/ReinstallAaps/reinstall_export_settings_local.png)
 
 **AAPS** shows the name of the file it will create. Tap **OK**, type your master password and tap **OK**.
 
 ![Export settings confirmation with the file name](../images/ReinstallAaps/reinstall_export_confirm.png)
 
-In **AAPS** 4: open **Maintenance**, select the **Local** chip next to **Export settings** and tap **Export settings**.
+**AAPS** 4:ssä: avaa **Ylläpito**, valitse **Vie asetukset** -kohdan vierestä **Paikallinen** ja napauta **Vie asetukset**.
 
 (reinstall-aaps-copy)=
 ### 2. Copy the settings file off your phone
@@ -63,7 +63,7 @@ This step is not mandatory but recommended if you use [DynISF](#Open-APS-feature
 
 Make sure Nightscout has all your data before you uninstall.
 
-Open **NSClient**, tap the **Full synchronization** button at the bottom of the screen, then **OK**.
+Avaa **NSClient**, napauta näytön alareunan **Täysi synkronointi** -painiketta ja sitten **OK**.
 
 ![NSClient screen with the Full synchronization button](../images/ReinstallAaps/reinstall_ns_fullsync_menu_before.png)
 
@@ -71,7 +71,7 @@ Open **NSClient**, tap the **Full synchronization** button at the bottom of the 
 
 ![Full synchronization confirmation](../images/ReinstallAaps/reinstall_ns_fullsync_confirm.png)
 
-**AAPS** then offers to clean up its database. **OK** removes data older than 3 months from the phone, which makes the synchronization much faster. **Cancel** synchronizes without cleaning up. The phone database is deleted when you uninstall anyway, so both are fine.
+**AAPS** then offers to clean up its database. **OK** removes data older than 3 months from the phone, which makes the synchronization much faster. **Peruuta** synkronoi siivoamatta. The phone database is deleted when you uninstall anyway, so both are fine.
 
 ![Database cleanup question](../images/ReinstallAaps/reinstall_ns_fullsync_cleanup.png)
 
@@ -85,56 +85,56 @@ Leave **AAPS** running until the synchronization is finished.
 (reinstall-aaps-uninstall)=
 ### 5. Uninstall AAPS
 
-In your phone's **Settings** > **Apps** > **AAPS**, tap **Uninstall** and confirm with **OK**.
+Napauta puhelimesi kohdassa **Asetukset** > **Sovellukset** > **AAPS** **Poista asennus** ja vahvista valitsemalla **OK**.
 
 ![App info of AAPS with the Uninstall button](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
 
 (reinstall-aaps-install)=
 ### 6. Install and start the new AAPS
 
-[Install](../SettingUpAaps/TransferringAndInstallingAaps.md) the new apk and start **AAPS**. The [setup wizard](../SettingUpAaps/SetupWizard.md) asks for the permissions **AAPS** needs: tap **Grant** for each of them. This also turns [battery optimization](#setup-wizard-bluetooth-battery-optimisation) off again.
+[Install](../SettingUpAaps/TransferringAndInstallingAaps.md) the new apk and start **AAPS**. [Ohjattu käyttöönotto](../SettingUpAaps/SetupWizard.md) pyytää **AAPS**:n tarvitsemat käyttöoikeudet: napauta jokaisen kohdalla **Myönnä**. This also turns [battery optimization](#setup-wizard-bluetooth-battery-optimisation) off again.
 
-![Permissions Required list of the setup wizard](../images/ReinstallAaps/reinstall_permissions.png)
+![Ohjatun käyttöönoton Permissions Required -luettelo](../images/ReinstallAaps/reinstall_permissions.png)
 
-For **AAPS Directory**, select the same **AAPS** folder as before (the one with the **preferences** folder in it), tap **Use this folder** and **Allow**.
+Valitse kohtaan **AAPS-kansio** sama **AAPS**-kansio kuin aiemmin (se, jossa on **preferences**-kansio), napauta **Käytä tätä kansiota** ja **Salli**.
 
 ![Selecting the existing AAPS folder](../images/ReinstallAaps/reinstall_aaps_directory.png)
 
-When **AAPS** finds your exported settings, the setup wizard shows a [Stored settings found](#setup-wizard-import-settings) screen where you can import them. You can also close the wizard and import from **Maintenance** as described below.
+Kun **AAPS** löytää viedyt asetuksesi, ohjattu käyttöönotto näyttää [Tallennettuja asetuksia löytyi](#setup-wizard-import-settings) -näkymän, jossa voit tuoda ne. Voit myös sulkea ohjatun toiminnon ja tuoda asetukset **Ylläpito**-näkymästä alla kuvatulla tavalla.
 
 (reinstall-aaps-import)=
 ### 7. Import your settings
 
 If the settings file is no longer on your phone, copy it back to the **preferences** folder of your **AAPS** directory.
 
-Open the menu (☰) > **Maintenance**, select the **Local** chip next to **Import settings** and tap **Import settings**.
+Avaa valikko (☰) > **Ylläpito**, valitse **Tuo asetukset** -kohdan vierestä **Paikallinen** ja napauta **Tuo asetukset**.
 
-![Maintenance with Import settings](../images/ReinstallAaps/reinstall_maintenance_import.png)
+![Ylläpito-näkymä ja Tuo asetukset](../images/ReinstallAaps/reinstall_maintenance_import.png)
 
 The list shows each file with its **AAPS** version and how old it is. Choose the file you exported in step 1.
 
 ![List of settings files to import](../images/ReinstallAaps/reinstall_import_file_list.png)
 
-You don't need to set a master password in the new **AAPS** first. Type the master password you used for the export in **Decryption password** and tap **Decrypt**. **File was encrypted with a different password** is expected: the new **AAPS** doesn't know your password yet. The import restores it with your other settings.
+You don't need to set a master password in the new **AAPS** first. Kirjoita kenttään **Salauksen purkamisen salasana** pääsalasana, jota käytit viennissä, ja napauta **Pura salaus**. Ilmoitus **Tiedosto salattiin eri salasanalla** on odotettu: uusi **AAPS** ei vielä tunne salasanaasi. The import restores it with your other settings.
 
 ![Decryption password for the settings file](../images/ReinstallAaps/reinstall_import_password.png)
 
-Tick **Also replace pump settings**: without it, your pump and its settings are not restored. Omnipod and Medtrum users: only tick it if the file was exported during your current pod or patch (see [Tubeless pumps](#ExportImportSettings-tubeless-pumps)).
+Valitse **Korvaa myös pumpun asetukset**: ilman sitä pumppuasi ja sen asetuksia ei palauteta. Omnipod and Medtrum users: only tick it if the file was exported during your current pod or patch (see [Tubeless pumps](#ExportImportSettings-tubeless-pumps)).
 
-![Also replace pump settings ticked](../images/ReinstallAaps/reinstall_import_replace_pump.png)
+![Korvaa myös pumpun asetukset valittuna](../images/ReinstallAaps/reinstall_import_replace_pump.png)
 
-Tap **Import**, then **OK** to apply the settings and **OK** again on **Settings applied**.
+Napauta **Tuo**, sitten **OK** ottaaksesi asetukset käyttöön ja vielä **OK** ilmoituksessa **Asetukset otettu käyttöön**.
 
 ![Apply imported settings confirmation](../images/ReinstallAaps/reinstall_import_apply.png)
 
 (reinstall-aaps-nightscout-after)=
 ### 8. Get your history back from Nightscout
 
-Open the menu (☰) > [**Configuration**](../SettingUpAaps/ChangeAapsConfiguration.md) > **Communication** and tap **Open plugin** under **NSClientV3**. Check that the status shows **Connected**. If it doesn't, see [Troubleshooting NSClient](TroubleshootingNsClient.md).
+Avaa valikko (☰) > [**Kokoonpano**](../SettingUpAaps/ChangeAapsConfiguration.md) > **Viestintä** ja napauta **NSClientV3**-kohdan alla **Avaa lisäosa**. Tarkista, että tilana näkyy **Yhdistetty**. If it doesn't, see [Troubleshooting NSClient](TroubleshootingNsClient.md).
 
 ![Communication with the NSClientV3 Open plugin button](../images/ReinstallAaps/reinstall_ns_open_plugin.png)
 
-Tap the **Full synchronization** button at the bottom of the screen and **OK**. The database is new, so you can answer the cleanup question either way.
+Napauta näytön alareunan **Täysi synkronointi** -painiketta ja **OK**. The database is new, so you can answer the cleanup question either way.
 
 ![NSClientV3 screen with the Full synchronization button](../images/ReinstallAaps/reinstall_ns_fullsync_menu_after.png)
 

@@ -67,7 +67,7 @@ If you are interested in setting up a standalone watch, read the posts and comme
 
 **AAPS** code contains an app extension that can be installed on [**Wear OS** smartwatches](https://wearos.google.com/#oem-carousel).
 
-![Configuration > Communication with Wear enabled](../images/v4/Configuration/configuration_communication_wear.png)
+![Kokoonpano > Viestintä, Wear käytössä](../images/v4/Configuration/configuration_communication_wear.png)
 
 Verify your smartwatch satisfies **AAPS** [prerequisites](#maintenance-android-version-aaps-version).
 
@@ -77,10 +77,10 @@ The first three smartwatch options require the smartwatch to have **Wear OS** in
 
 **Wear OS** is the operating system which runs on some modern Android smartwatches. If the description of the smartwatch indicates only _compatibility_ with Android and iOS - it does not mean it is running Wear OS. It may be some other sort of Vendor specific operating system which is not compatible with **AAPS**. To support installation and use of any version of **AAPS** or **AAPSClient**, a smartwatch must be running **Wear OS 3.0, 3.2 or 3.5** (Android 11, API level 30) **or newer**. Each Wear OS release follows the Android version it is based on: **Wear OS 3** is Android 11 (API level 30), **Wear OS 4** is Android 13 (API level 33), **Wear OS 5** is Android 14 (API level 34) and **Wear OS 6** is Android 16 (API level 36). Watches on Wear OS 2 cannot run **AAPS**.
 
-If you install **AAPS** wear.apk on a **Wear OS** watch, there are a range of different custom **AAPS** watchfaces which can be selected. Alternatively, you can use a standard smartphone watchface, with your **AAPS** information included in small tiles known as “complications” on the face. A complication is any feature that is displayed on a watchface in addition to the time.
+If you install **AAPS** wear.apk on a **Wear OS** watch, there are a range of different custom **AAPS** watchfaces which can be selected. Voit myös käyttää älykellon tavallista kellotaulua, jossa **AAPS**:n tiedot näkyvät kellotaulun pienissä ruuduissa, joita kutsutaan ”komplikaatioiksi”. Komplikaatio on mikä tahansa ominaisuus, joka näkyy kellotaulussa kellonajan lisäksi.
 
 ```{note}
-Recent **Wear OS** changes progressively break the custom **AAPS** watchfaces (the higher the Wear OS version, the more severe), although **complications** keep working. Before buying or updating a watch, read [Wear OS watch face changes](#wearos-watchface-changes).
+Viimeaikaiset **Wear OS** -muutokset rikkovat vähitellen mukautettuja **AAPS**-kellotauluja (mitä uudempi Wear OS -versio, sitä vakavammin), mutta **komplikaatiot** toimivat edelleen. Before buying or updating a watch, read [Wear OS watch face changes](#wearos-watchface-changes).
 ```
 
 
@@ -90,7 +90,7 @@ After [installing **AAPS** onto your watch](../WearOS/WearOsSmartwatch.md), you 
 
 ![image](../images/watches/watchfaces_aaps_selection.png)
 
-These are the basic screens embedded in **AAPS**, there are [more watchfaces](#WearOS_changing-to-AAPS-watchface) and you can also use [complications](#Watchfaces-complications).
+Nämä ovat **AAPS**:n sisäänrakennetut perusnäkymät. [Kellotauluja on enemmänkin](#WearOS_changing-to-AAPS-watchface), ja voit käyttää myös [komplikaatioita](#Watchfaces-complications).
 
 ### How would I operate a Wear OS watch from day-to-day?
 
@@ -98,16 +98,16 @@ Further details about the watchfaces, and day-to-day use, including how to make 
 
 (Watchfaces-tizen)= (watches-external-companion-apps)=
 
-## External Companion Apps
+## Ulkoiset kumppanisovellukset
 
-**AAPS** can broadcast its status to other apps installed on the same phone: glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Several watch companion apps read this broadcast and display the data on watches that **AAPS** does not support directly. To send the data, enable **External Companion Apps** in **Configuration** > **Communication** (see [External Companion Apps](#external-companion-apps) on the Configuration page). The broadcast is sent with each new reading and cannot be requested: a refresh button in the companion app has no effect on **AAPS**.
+**AAPS** can broadcast its status to other apps installed on the same phone: glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Several watch companion apps read this broadcast and display the data on watches that **AAPS** does not support directly. Jos haluat lähettää tiedot, ota **Ulkoiset kumppanisovellukset** käyttöön kohdassa **Kokoonpano** > **Viestintä** (katso [Ulkoiset kumppanisovellukset](#external-companion-apps) Kokoonpano-sivulla). The broadcast is sent with each new reading and cannot be requested: a refresh button in the companion app has no effect on **AAPS**.
 
-![Configuration > Communication: the External Companion Apps card](../images/v4/Configuration/configuration_external_companion_apps.png)
+![Kokoonpano > Viestintä: Ulkoiset kumppanisovellukset -kortti](../images/v4/Configuration/configuration_external_companion_apps.png)
 
 Companion apps known to use this broadcast:
 
 - [WatchDrip+](https://bigdigital.home.blog/) for Xiaomi and Amazfit watches, see [Xiaomi and Amazfit watches](#watches-xiaomi-amazfit) below.
-- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) for Wear OS watches, as a complication or a widget. It is a useful fallback on Wear OS versions where the **AAPS** watchfaces are unreliable, see [Set up AAPS on your Wear OS watch](../WearOS/WearOsSmartwatch.md). Its companion app GlucoDataAuto shows the same data in a car with Android Auto.
+- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) Wear OS -kelloille, komplikaationa tai widgetinä. It is a useful fallback on Wear OS versions where the **AAPS** watchfaces are unreliable, see [Set up AAPS on your Wear OS watch](../WearOS/WearOsSmartwatch.md). Its companion app GlucoDataAuto shows the same data in a car with Android Auto.
 - [G-Watch app](https://play.google.com/store/apps/details?id=sk.trupici.g_watch) for Samsung Tizen watches, and its later Wear OS port. In earlier **AAPS** versions the plugin was named **Samsung Tizen** after this app.
 
 ```{warning}
@@ -120,16 +120,16 @@ The **G-Watch app** and its **Wear OS** port are no longer maintained, and Samsu
 
 There are some watch faces for Garmin that integrate with [AAPS](https://apps.garmin.com/search?keywords=androidaps), on the Garmin ConnectIQ store.
 
-![Configuration > Communication: the Garmin card](../images/v4/Configuration/configuration_garmin.png)
+![Kokoonpano > Viestintä: Garmin-kortti](../images/v4/Configuration/configuration_garmin.png)
 
-[AAPS Glucose Watch](https://apps.garmin.com/apps/3d163641-8b13-456e-84c3-470ecd781fb1) integrates directly with **AAPS**. It shows loop status data (insulin on board, temporary basal) in addition to glucose readings and sends heart rate readings to **AAPS**. It is available in the ConnectIQ store; enable the **Garmin** plugin in **Configuration → Communication**. ![AAPS Glucose Watch watchface with numbered fields](../images/watches/Garmin_WF-annotated.png)
+[AAPS Glucose Watch](https://apps.garmin.com/apps/3d163641-8b13-456e-84c3-470ecd781fb1) integrates directly with **AAPS**. It shows loop status data (insulin on board, temporary basal) in addition to glucose readings and sends heart rate readings to **AAPS**. Se on saatavilla ConnectIQ-kaupassa; ota **Garmin**-lisäosa käyttöön kohdassa **Kokoonpano → Viestintä**. ![AAPS Glucose Watch watchface with numbered fields](../images/watches/Garmin_WF-annotated.png)
 
-1. Highest and lowest glucose values on the graph
+1. Kuvaajan korkein ja matalin glukoosiarvo
 2. Glucose change per minute
 3. Insulin on board (IOB)
 4. Time since the last glucose reading (minutes:seconds)
 5. Temporary basal rate, as a percentage of the profile basal rate
-6. Glucose graph of the last 2 hours
+6. Viimeisten 2 tunnin glukoosikuvaaja
 7. Current glucose value
 
 
@@ -159,8 +159,8 @@ Here below some of the follow-only watch options popular with **AAPS** users:
 
 Since version 0.5, **WatchDrip+** reads its data directly from **AAPS**, without xDrip+ as a relay. On the **AAPS** phone:
 
-1. Enable **External Companion Apps** in **Configuration** > **Communication**, see [above](#watches-external-companion-apps). It provides the current glucose, delta, trend arrow, IOB and pump status.
-2. Enable the **xDrip** plugin in **Configuration** > **Communication** and turn on **Send status to xDrip+** in its settings. It provides the IOB/COB status line, and the glucose graph on the watch fills in after a few readings.
+1. Ota **Ulkoiset kumppanisovellukset** käyttöön kohdassa **Kokoonpano** > **Viestintä**, katso [yllä](#watches-external-companion-apps). It provides the current glucose, delta, trend arrow, IOB and pump status.
+2. Ota **xDrip**-lisäosa käyttöön kohdassa **Kokoonpano** > **Viestintä** ja kytke sen asetuksista päälle **Lähetä tila xDrip+:aan**. Se antaa IOB/COB-tilarivin, ja kellon glukoosikuvaaja täyttyy muutaman lukeman jälkeen.
 3. If xDrip+ is installed on the phone, disable its **Broadcast Service API** (xDrip+ > Settings > Inter-app settings) so that the watch does not receive the data twice. If xDrip+ was only relaying data to the watch, you can uninstall it.
 
 The refresh button of WatchDrip+ has no effect with **AAPS**: the data arrives with each new reading.

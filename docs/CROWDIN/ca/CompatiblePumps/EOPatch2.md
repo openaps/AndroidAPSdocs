@@ -37,11 +37,11 @@ Hi ha tres opcions de configuració:
 
 ![Configuració d'EOPatch2](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Alertes de reservori baix
 
 Apareix un avís quan la insulina que queda al patch baixa fins a aquesta quantitat o menys. El podeu definir entre 10 i 50 U, en passos de 5 U. El valor per defecte és 10 U.
 
-### Patch Expiration Reminder
+### Recordatori d'expiració del patch
 
 Us recorda quant temps queda abans que caduqui el patch actual. El podeu definir entre 1 i 24 hores, en passos d'1 hora. El valor per defecte és 4 hores.
 

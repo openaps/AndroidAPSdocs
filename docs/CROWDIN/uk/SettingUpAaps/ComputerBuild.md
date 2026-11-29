@@ -108,7 +108,7 @@ Git — це програма, яка дозволяє відстежувати 
 (BuildingAaps-steps-for-installing-git)=
 #### Кроки встановлення Git
 
-1.  Перевірте, чи **Git** у вас уже не встановлено. You can do this by typing “git” in the Windows search bar – if you see **“Git bash”** or some other form of Git, it is already installed and you can go straight to [installing Android Studio](#Building-APK-install-android-studio):
+1.  Перевірте, чи **Git** у вас уже не встановлено. Для цього введіть «git» у рядку пошуку Windows. Якщо ви бачите **“Git bash”** або іншу форму Git, він уже встановлений, і можна одразу перейти до [встановлення Android Studio](#Building-APK-install-android-studio):
 
 
 ![Git_installed](../images/Building-the-App/001_check_git_installed.png)

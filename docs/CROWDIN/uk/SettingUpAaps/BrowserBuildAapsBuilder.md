@@ -153,7 +153,7 @@
 ```
 
 ```{tip}
-GitHub каже **my-aaps already exists in this account**? Ваш репозиторій уже є: закрийте вкладку GitHub і продовжуйте на сторінці налаштування. Якщо ваш ключ уже в ньому, продовжуйте з [кроку 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+GitHub каже **my-aaps already exists in this account**? Ваш репозиторій уже є: закрийте вкладку GitHub і продовжуйте на сторінці налаштування. Якщо ваш ключ уже в ньому, продовжуйте з [кроку 4](#aaps-builder-step4). Дивіться [усунення проблем](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
@@ -372,7 +372,7 @@ Google зупиняє доступ, якщо ви не збираєте 6 міс
 
 ## Усунення несправностей
 
-Something went wrong? Див. [Усунення проблем з AAPS Builder](#aaps-builder-troubleshooting).
+Щось пішло не так? Див. [Усунення проблем з AAPS Builder](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:

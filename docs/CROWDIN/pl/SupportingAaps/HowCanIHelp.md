@@ -8,13 +8,13 @@ Twórcy to rodzice, opiekunowie, bliscy i osoby z cukrzycą. Pracują razem, aby
 
 (donate-to-aaps)=
 
-### How can I donate?
+### Jak mogę przekazać darowiznę?
 
-You can support **AAPS** in several ways:
+Możesz wspierać **AAPS** na kilka sposobów:
 
-* **Nightscout Foundation:** donate at [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
-* **Ko-fi:** help fund the effort to get AAPS certified as a medical device at [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
-* **Bitcoin:** send to this address **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
+* **Nightscout Foundation:** przekaż darowiznę na [donate.nightscoutfoundation.org](https://donate.nightscoutfoundation.org/).
+* **Ko-fi:** wesprzyj finansowo starania o certyfikację AAPS jako wyrobu medycznego na [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
+* **Bitcoin:** wyślij na ten adres **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
 ## Potrafię programować! Jak mogę dołączyć?
 

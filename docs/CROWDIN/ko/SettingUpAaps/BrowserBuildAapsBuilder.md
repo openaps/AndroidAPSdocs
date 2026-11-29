@@ -102,7 +102,7 @@ AAPS Builder의 빌드도 Google Drive에 저장하려면 [6단계](#aaps-builde
 
 설정 페이지는 각 GitHub 페이지를 Chrome의 새 탭에서 엽니다. 설정 페이지로 돌아오려면 Chrome 주소 표시줄 옆의 탭 버튼(숫자가 있는 사각형)을 누르고 AAPS Builder 설정 페이지를 선택하십시오.
 
-![Tab switcher](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
+![탭 전환 버튼](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
 설정 페이지는 모두 브라우저 안에서만 실행됩니다: 키와 비밀번호는 직접 붙여 넣는 GitHub secret 외에는 어디로도 보내지지 않습니다. GitHub에는 GitHub 사용자 이름만 보내지며, 이는 그 이름이 있는지 확인하기 위한 것입니다. GitHub 사용자 이름과 저장소 이름을 기억하므로, 언제든 다시 돌아와 secret 페이지나 빌드를 다시 열 수 있습니다.
 
@@ -146,14 +146,14 @@ AAPS Builder의 빌드도 Google Drive에 저장하려면 [6단계](#aaps-builde
 
    GitHub에 새 저장소가 표시됩니다: `.github` 폴더(빌드 워크플로가 들어 있음)와 `README.md` 파일이 있습니다. 2단계를 하려면 **설정 페이지 탭으로 돌아가십시오**: Chrome 주소 표시줄 옆의 탭 버튼을 누르고 설정 페이지를 선택하십시오.
 
-   ![New repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
+   ![새 저장소](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
 **새 저장소가 비어 있고** 파일이 없습니까? 템플릿으로 만들어지지 않은 것이며, 빌드할 수 없습니다. 그 저장소를 삭제한 다음(**Settings** → 페이지 맨 아래 → **Delete this repository**(이 저장소 삭제)), 설정 페이지에서 **Create my private repository**를 다시 누르십시오.
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+GitHub에 **my-aaps already exists in this account**(이 계정에 my-aaps가 이미 있음)가 표시됩니까? 저장소가 이미 있습니다: GitHub 탭을 닫고 설정 페이지에서 계속 진행하십시오. 키가 이미 저장소에 들어 있다면 [4단계](#aaps-builder-step4)로 계속하십시오. [문제 해결](#aaps-builder-ts-repo-exists)을 참조하십시오.
 ```
 
 (aaps-builder-step2)=
@@ -261,7 +261,7 @@ GitHub에 **Page not found**(페이지를 찾을 수 없음, 404)가 표시됩�
 **Build AAPS** 또는 **Run workflow** 버튼이 없는 경우:
 
 - 저장소를 열고 `.github` 폴더에 `workflows/build.yml` 파일이 있는지 확인하십시오. 저장소가 비어 있으면 템플릿으로 만들어지지 않은 것입니다: 그 저장소를 삭제하고(**Settings** → 페이지 맨 아래 → **Delete this repository**) 버튼을 사용해 [1단계](#aaps-builder-step1)를 다시 하십시오.
-- The file is there, but GitHub shows **This workflow does not exist**: see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+- 파일은 있지만 GitHub에 **This workflow does not exist**(이 워크플로가 없음)가 표시되면 [문제 해결](#aaps-builder-ts-workflow-not-found)을 참조하십시오.
 - **Actions** 탭을 여십시오. 워크플로가 비활성화되어 있다고 표시되면 초록색 버튼을 눌러 활성화한 다음, 목록에서 **Build AAPS**를 누르십시오.
 
 (aaps-builder-step5)=
@@ -323,25 +323,25 @@ GitHub에 **Page not found**(페이지를 찾을 수 없음, 404)가 표시됩�
 
 2. Google 계정을 선택하고 액세스를 허용하십시오. Google에서 앱이 확인되지 않았다고 표시하면 **Advanced**(고급)를 누른 다음 **Go to …**(…(으)로 이동)를 누르십시오.
 
-   ![Choose an account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
+   ![Choose an account(계정 선택)](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
-   ![Continue](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
+   ![Continue(계속)](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. 그러면 새 탭에 **This site can't be reached**(사이트에 연결할 수 없음) 또는 **127.0.0.1 refused to connect**(127.0.0.1에서 연결을 거부함) 같은 오류가 표시됩니다. **이것은 정상입니다:** Google의 응답은 그 탭의 주소에 들어 있습니다. Tap the address bar, then the copy icon next to the address (on a computer: select the whole address and copy it). 주소는 `http://127.0.0.1:47913/`로 시작합니다.
+3. 그러면 새 탭에 **This site can't be reached**(사이트에 연결할 수 없음) 또는 **127.0.0.1 refused to connect**(127.0.0.1에서 연결을 거부함) 같은 오류가 표시됩니다. **이것은 정상입니다:** Google의 응답은 그 탭의 주소에 들어 있습니다. 주소 표시줄을 누른 다음, 주소 옆의 복사 아이콘을 누르십시오(컴퓨터에서는 주소 전체를 선택하여 복사하십시오). 주소는 `http://127.0.0.1:47913/`로 시작합니다.
 
-   ![This site can't be reached](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
+   ![This site can't be reached(사이트에 연결할 수 없음)](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
-   ![Copy icon](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
+   ![복사 아이콘](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
 4. 몇 분 안에 설정 페이지 탭으로 돌아가십시오: Google의 응답은 짧은 시간 동안 한 번만 유효합니다. 주소를 **Paste the copied address here**(복사한 주소를 여기에 붙여 넣기)에 붙여 넣고 **Get GDRIVE_OAUTH2**(GDRIVE_OAUTH2 받기)를 누르십시오. 페이지에 **GDRIVE_OAUTH2가 준비되었습니다**라는 메시지가 표시됩니다.
 
-   ![Address pasted](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
+   ![붙여 넣은 주소](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
    ![GDRIVE_OAUTH2가 준비되었습니다](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. **Open the secrets page**(secret 페이지 열기)를 누르십시오. **Copy name**을 누른 다음 작은 **Name** 칸에 붙여 넣으십시오(이름은 `GDRIVE_OAUTH2`입니다). **Copy secret**을 누르고, 큰 **Secret** 상자에 붙여 넣은 다음 **Add secret**을 누르십시오.
 
-   ![Add the secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
+   ![secret 추가하기](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
 다음 빌드부터는 APK가 Google Drive에도 저장됩니다.
 
@@ -364,7 +364,7 @@ GitHub에 **Page not found**(페이지를 찾을 수 없음, 404)가 표시됩�
 **워크플로 파일의 업데이트**는 드뭅니다: **Run workflow** 양식이 바뀔 때(예: 새 빌드 변형), 또는 저장소를 이전 버전의 설정 페이지(짧은 워크플로 파일만 있는 빈 저장소)나 이전 템플릿으로 만든 경우 한 번만 필요합니다. [문서 업데이트 및 변경 사항](../Maintenance/DocumentationUpdate.md) 페이지에 그런 경우가 안내됩니다. `KEYSTORE_SET` secret은 그대로 둡니다. 설정 페이지에서 1단계 끝에 있는 **Updating your copy**(복사본 업데이트)를 여십시오:
 
 1. **Open the newest workflow**(최신 워크플로 열기)를 누르십시오. 컴퓨터에서는 파일 오른쪽 위의 **복사 아이콘**("Copy raw file")을 클릭하십시오. 휴대폰에서는 대신 **일반 텍스트 버전**을 열고, 텍스트를 길게 누른 다음 **Select all**(모두 선택)과 **Copy**(복사)를 누르십시오.
-2. Tap **Open my workflow file**, then the **⋯** menu at the top right of the file and **Edit file… In place** (on a computer, click the pencil).
+2. **Open my workflow file**(내 워크플로 파일 열기)을 누른 다음, 파일 오른쪽 위의 **⋯** 메뉴를 누르고 다음을 누르십시오: **Edit file… In place**를 누르십시오(컴퓨터에서는 연필 아이콘을 클릭하십시오).
 3. 전체 텍스트를 복사한 워크플로로 바꾸십시오(휴대폰에서는 길게 눌러 **Select all**, 그다음 **Paste**(붙여넣기)).
 4. **Commit changes…**를 누른 다음 **Commit changes**(변경 사항 커밋)를 누르십시오.
 
@@ -372,7 +372,7 @@ GitHub에 **Page not found**(페이지를 찾을 수 없음, 404)가 표시됩�
 
 ## Troubleshooting
 
-Something went wrong? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+문제가 발생했습니다? [AAPS Builder 문제 해결](#aaps-builder-troubleshooting)을 참조하십시오.
 
 ```{toctree}
 :hidden:

@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# AP550 insulinpumpe
 
-_Insulin Pump uAP 550S_
+_Insulinpumpe uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_Denne vejledning beskriver, hvordan du konfigurerer AAPS og din pumpe, hvis du bruger uAP 550S. Driveren taler med pumpen via Bluetooth LE._
 
-The pump runs on standard **AAA batteries**.
+Pumpen bruger almindelige **AAA-batterier**.
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## Parring af pumpen
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* På hovedskærmen i AAPS trykker du på hamburgermenuen øverst til venstre og går til **Konfiguration**.
+* Vælg **AP550** i afsnittet om pumpe. ![AAPS AP550 i Konfiguration](../images/AP550/configureBuilder.jpg)
+* Oversigtsskærmen for AP550 åbnes. Tryk på forbindelseskortet, hvor der står **»Insulinpumpe ikke parret«**. Du kan også trykke på knappen nederst, **»Par«**
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![AAPS AP550-oversigt, ikke parret](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* Parringsguiden starter. Du kan finde pumpen på to måder:
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **Scan** — guiden søger efter pumper i nærheden i 15 sekunder og viser dem med navn og serienummer (pumpens serienummer står på mærkaten på bagsiden). Tryk på din pumpe på listen.
+  2. **QR-kode** — tryk på »Scan QR-kode«, og ret kameraet mod QR-koden på **bagsiden af pumpen**. QR-koden indeholder model og serienummer. AAPS søger derefter, indtil den finder pumpen med dette serienummer.
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![AP550 parringsguide, scanning](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* AAPS forbinder til pumpen (»Bluetooth forbinder...«).
+* **Indtast den 6-cifrede parringskode, som vises på pumpen.** Du skal også bekræfte koden på pumpen. Det virker som en normal Bluetooth-parring, f.eks. mellem telefon og bilradio. ![AP550 indtast parringskoden](../images/AP550/Enter_pairing_code.jpg)
+* Hvis koden er forkert, kan du prøve én gang mere. Efter endnu en forkert kode afbrydes forbindelsen, og du starter forfra ved scanningen.
+* Når parringen lykkes, ser du »Pumpen er parret«. Tryk på OK for at gå tilbage til oversigten.
 
-## Operating the pump
+## Betjening af pumpen
 
-The default password to enter the menu on the pump is **211**.
+Standardadgangskoden til menuen på pumpen er **211**.
 
 
-### Unlocking the pump
+### Lås pumpen op
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **Dobbelttryk på cirklen på skærmen** for at vække skærmen.
+2. Tryk på **knappen til oplåsning**.
+3. **Stryg opad** for at låse op. ![AP550 lås pumpen op](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### Pumpens knapper
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+Tabellen nedenfor viser de almindelige knapper på AP550-pumpen, og hvad hver knap gør. Et skærmbillede kan vise flere knapper på én gang; så strækker billedet sig over flere rækker, og hver knap har sin egen række med en beskrivelse.
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>Knap</th>
     <th>Beskrivelse</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="knapper"></td>
+    <td>1: Stop pump Injection (stop insulintilførslen)</td>
   </tr>
   <tr><td>2: bolus</td></tr>
   <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>4: Change the infusion set (skift infusionssæt)</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="knapper"></td>
+    <td>1: Settings (indstillinger)</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2: History (historik)</td></tr>
+  <tr><td>3: Device Info (oplysninger om enheden)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basalmenu"></td>
+    <td>1: Normal Basal Rate (normal basalrate)</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2: Temporary Basal Rate (midlertidig basalrate)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="knapper"></td>
+    <td>1: Sæt en midlertidig basalrate som procent.</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2: Sæt en midlertidig basalrate som rate</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="knapper"></td>
+    <td>1: Manual Bolus (manuel bolus)</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2: Preset Bolus (forudindstillet bolus)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="knapper"></td>
     <td>1: Alarm</td>
   </tr>
-  <tr><td>2: Time</td></tr>
+  <tr><td>2: Time (tid)</td></tr>
   <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>4: Wireless (trådløs)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="knapper"></td>
+    <td>1: Bolus Settings (bolusindstillinger)</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2: Low Reservoir Threshold (grænse for lavt reservoir)</td></tr>
+  <tr><td>3: Max basal (maks. basal)</td></tr>
+  <tr><td>4: Max bolus (maks. bolus)</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### Skift af reservoir og infusionssæt
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+Knappen **Change the infusion set** i hovedmenuen bruges, hver gang slangen til insulintilførslen skal åbnes. Der er to situationer:
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* insulinen i reservoiret er brugt op, og reservoiret skal skiftes til et nyt:
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550 skift reservoir, trin 1 til 3](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550 skift reservoir, trin 4 til 6](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550 skift reservoir, trin 7 til 9](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550 skift reservoir, trin 10 til 12](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550 skift reservoir, trin 13 og 14](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* infusionssættet (slange og kanyle) skal skiftes:
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550 kun klargøring, trin 1 til 3](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550 kun klargøring, trin 4 til 6](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550 kun klargøring, trin 7 til 9](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550 kun klargøring, trin 10 til 12](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### Pumpens alarmer
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+Pumpen viser en alarmskærm, når noget kræver din opmærksomhed. Billedet nedenfor viser alarmerne, som de ser ud på pumpen, sammen med de knapper, du kan trykke på. Hver alarm er forklaret i tabellen.
 
 
 <table>
   <tr>
     <th>Alarm</th>
-    <th>Meaning / what to do</th>
+    <th>Betydning / hvad du skal gøre</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pumpens alarmer"></td>
+    <td><strong>H1 Pump battery empty</strong> — AAA-batterierne er tomme. Skift dem med det samme.</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 Abnormal pump motor</strong> — pumpen har fundet en fejl i motoren. Stop med at bruge pumpen, og kontakt din leverandør.</td></tr>
+  <tr><td><strong>H3 Insulin depleted</strong> — insulinen er brugt op. Tilførslen kan ikke gøres færdig.</td></tr>
+  <tr><td><strong>H4 Occlusion</strong> — slangen eller kanylen er blokeret. Kontroller infusionssættet, og skift det om nødvendigt.</td></tr>
+  <tr><td><strong>L1 Reservoir empty</strong> — intet reservoir fundet.</td></tr>
+  <tr><td><strong>L2 Pipeline detachment</strong> — slangen er gået løs. Tilslut infusionssættet igen, eller skift det.</td></tr>
+  <tr><td><strong>L3 Low battery</strong> — batterierne er næsten tomme. Skift dem snart.</td></tr>
+  <tr><td><strong>L4 Insufficient insulin</strong> — den resterende insulin er under alarmgrænsen.</td></tr>
 </table>
 
-### Pump prompts
+### Pumpens meddelelser
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+Ud over alarmer viser pumpen også **meddelelser**: korte skærme, der beder dig bekræfte en handling, eller som fortæller dig om pumpens tilstand. Tabellen nedenfor viser hver meddelelsesskærm og forklarer, hvad den betyder.
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>Meddelelse</th><th>Betydning</th>
+    <th>Meddelelse</th><th>Betydning</th>
+    <th>Meddelelse</th><th>Betydning</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="meddelelse 1"></td>
+    <td>Enheden har været slukket for længe. Indstil tiden igen.</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="meddelelse 2"></td>
+    <td>Værdien er over maksimum. Indtast igen.</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="meddelelse 3"></td>
+    <td>Tilført ** IE for ** minutter siden.</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="meddelelse 4"></td>
+    <td>Der kan højst tilføres ** IE for denne bolus.</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="meddelelse 5"></td>
+    <td>Bolusgrænsen for 4 timer er nået: ** IE.</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="meddelelse 6"></td>
+    <td>Den daglige bolusgrænse er nået: ** IE.</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="meddelelse 7"></td>
+    <td>Bolus afbrudt. Kontroller registreringen.</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="meddelelse 8"></td>
+    <td>Tilførslen kan ikke genoptages, så længe den aktuelle alarm er aktiv.</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="meddelelse 9"></td>
+    <td>Bolus i gang. Det er ikke tilladt at skifte infusionssæt.</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="meddelelse 10"></td>
+    <td>Midlertidig basalrate i gang. Det er ikke tilladt at skifte infusionssæt.</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="meddelelse 11"></td>
+    <td>Bolus i gang. Det er ikke tilladt at redigere.</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="meddelelse 12"></td>
+    <td>Midlertidig basalrate i gang. Det er ikke tilladt at redigere.</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="meddelelse 13"></td>
+    <td>Dosis er 0. Kan ikke indstilles.</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="meddelelse 14"></td>
+    <td>Tilførsel sat på pause. Gå til startskærmen for at genoptage tilførslen.</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="meddelelse 15"></td>
+    <td>Al tilførsel er sat på pause. Det er ikke tilladt at redigere.</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="meddelelse 16"></td>
+    <td>Ikke et nyt batteri.</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="meddelelse 17"></td>
+    <td>Skift batteriet.</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="meddelelse 18"></td>
+    <td>Indstil tiden igen.</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="meddelelse 19"></td>
+    <td>Indstil insulinpumpens parametre igen.</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="meddelelse 20"></td>
+    <td>Der er en handling, som ikke er gjort færdig.</td>
   </tr>
 </table>
 
-## Overview screen
+## Oversigtsskærm
 
-The AP550 overview screen shows the state of the pump:
+Oversigtsskærmen for AP550 viser pumpens tilstand:
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* Forbindelseskortet øverst: tryk på det for at **forbinde** eller **afbryde forbindelsen**.
+* Rækker med oplysninger: serienummer, batteri, sidste forbindelse, daglige enheder, reservoir, standardbasalrate, basaltrin, bolustrin, firmware, maks. bolus, maks. basal.
+* **Pumpehistorik** — boluser, midlertidige basaler, alarmer, påfyldninger og mere. Denne historik kommer fra selve pumpen og bliver på telefonen.
+* **Stop insulintilførsel / Genoptag insulintilførsel** — sæt pumpen på pause, eller genoptag pumpen. AAPS beder dig bekræfte først.
+* **Forbindelsesstatus** — en liste over tidligere hændelser, hvor forbindelsen blev oprettet eller afbrudt.
+* **Slå pumpelyd til/fra** — slå lyden på pumpen fra eller til. AAPS beder dig bekræfte først.
 
 ## Indstillinger
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+Åbn pumpens indstillinger via Konfiguration (tandhjulet ved siden af AP550):
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
-* **Unpair** — forgets the pump.
+* **Vis basal som procent** — pumpen bruger midlertidige basaler i procent (10% – 300%). Når dette er slået til, sender og viser AAPS midlertidige basaler i procent i stedet for E/t.
+* **Advarsel om risiko for hypoglykæmi** — pumpen advarer, når et lavt blodsukker er sandsynligt i den nærmeste fremtid. AAPS kontrollerer risikoen én gang om dagen og efter hver bolus.
+* **Ophæv parring** — glemmer pumpen.
 
-## Bolus limits
+## Bolusgrænser
 
-The pump and the driver limit how much insulin can be given:
+Pumpen og driveren begrænser, hvor meget insulin der kan gives:
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* Maksimal enkelt bolus — indstilles på pumpen.
+* **Samlet bolusgrænse for 4 timer** — 2× pumpens maks. bolus.
+* **Samlet daglig bolusgrænse** — 4× pumpens maks. bolus.
 
-AAPS blocks a bolus which would go over one of these limits.
+AAPS blokerer en bolus, som ville gå over en af disse grænser.
 
-## Errors and alarms
+## Fejl og alarmer
 
-### Errors during insulin delivery
+### Fejl under insulintilførsel
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+Hvis forbindelsen mistes, mens en bolus er i gang (f.eks. hvis du går væk fra telefonen), viser AAPS en besked om, at den har mistet forbindelsen til pumpen, og beder dig **kontrollere på pumpen, hvor meget bolus der faktisk blev givet**. Den faktiske mængde læses fra pumpen ved næste forbindelse.
 
-### Delivery error codes
+### Fejlkoder ved tilførsel
 
-When a delivery fails, the pump reports a code. The most important ones:
+Når en tilførsel mislykkes, sender pumpen en kode. De vigtigste:
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| Kode | Betydning                                                                      |
+| ---- | ------------------------------------------------------------------------------ |
+| 01   | Injektion sat på pause manuelt                                                 |
+| 03   | Unormal pumpemotor                                                             |
+| 04   | Pumpebatteri tomt                                                              |
+| 05   | Daglig dosisgrænse nået                                                        |
+| 06   | Okklusion (blokering i pumpens slange)                                         |
+| 07   | Reservoir tomt                                                                 |
+| 08   | Slangen er gået løs                                                            |
+| 09   | Bolus over pumpens maksimum                                                    |
+| 10   | Lavt batteri — eller en bolus / midlertidig basal er allerede i gang på pumpen |
+| 12   | Kommunikationsfejl, forbind pumpen igen                                        |
 
 ### Forbindelsesproblemer
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+Mens AAPS prøver at nå pumpen, minder den dig om det med få minutters mellemrum:
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. Kontroller, at pumpen er inden for rækkevidde.
+2. Kontroller, at Bluetooth er slået til på pumpen og telefonen.
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+Hvis AAPS ikke modtager blodsukkerdata i over 10 minutter, viser den en notifikation (»AAPS blodsukkerdata mistet«), så du kan kontrollere forbindelsen.
 
-### Basal profile mismatch
+### Basalprofilen passer ikke
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+Hvis basalprofilen på pumpen ikke passer med profilen i AAPS, melder pumpen sin egen rate (f.eks. »pumpens basalrate: 0,80 E/t, indstil profilen igen«). Send din profil igen fra AAPS.
 
-## Unpair and switching phone
+## Ophæv parring og skift af telefon
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **Ophæv parring** — i pumpens indstillinger trykker du på »Ophæv parring« og bekræfter. Driveren glemmer pumpens adresse og serienummer. Pumpen forbliver parret i Androids Bluetooth-indstillinger; du kan også fjerne den der, hvis du vil.
+* **Par en anden pumpe** — start blot parringsguiden igen. Når du parrer en ny pumpe, erstatter den den gamle registrering, og historikken fra den gamle pumpe bliver ikke lagt sammen.
+* **Skift af telefon** — ophæv parringen på den gamle telefon (eller par bare igen), og [eksporter indstillingerne](../Maintenance/ExportImportSettings.md) på den gamle telefon, installer AAPS på den nye telefon, og [importer indstillingerne](../Maintenance/ExportImportSettings.md). Hvis forbindelsen ikke kommer tilbage, skal du parre pumpen igen som beskrevet [ovenfor](#AP550-Insulin-Pump-pairing-pump).
 
-## Timezone traveling with AP550
+## Skift af tidszone med AP550
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+AP550 understøtter ikke tidsændringer på over 24 timer. Hvis du rejser over tidszoner, opdaterer AAPS pumpens tid ved næste forbindelse, efter at telefonens tid er ændret. Hvis forskellen er over 24 timer, beder AAPS dig først kontrollere tiden på telefonen og pumpen.
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+Husk, at tidsforskydninger på pumpen kan give forkerte basalregistreringer i pumpehistorikken. Se også [Skift af tidszone med pumper](#timezone-traveling-with-pumps).

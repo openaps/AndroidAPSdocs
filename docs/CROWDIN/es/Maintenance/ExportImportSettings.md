@@ -8,7 +8,7 @@ Piensa en tener un segundo teléfono de reserva y practica la restauración de A
 
 ```{admonition} Android backups and phone-transfer tools do not carry your AAPS settings
 :class: warning
-Since **AAPS** 4.0 the settings are kept in an encrypted store on the phone, and they are left out of the Google backup and of the phone-to-phone transfer of a new phone. A settings export, as described on this page, is the only way to carry them over.
+Desde **AAPS** 4.0, los ajustes se guardan cifrados en el teléfono, y no se incluyen en la copia de seguridad de Google ni en la transferencia de teléfono a teléfono cuando cambias a un teléfono nuevo. Una exportación de ajustes, como se describe en esta página, es la única forma de pasarlos.
 ```
 
 Para poder restaurar, es importante tener a mano lo siguiente:
@@ -59,11 +59,11 @@ Exportar los ajustes de AAPS a un archivo te permite restaurar su configuración
 
 * Siempre que vayas a hacer cambios importantes en tu configuración (cambiar los ajustes de SMB, cambiar el tipo de insulina, cambiar de bomba, cambiar automatizaciones), debes hacer una copia de seguridad de tus **Ajustes** antes y después de los cambios. Así tienes tus ajustes más recientes y también una copia de cómo eran antes de los cambios, por si necesitas volver a ellos.
 
-* Tubeless pumps (Such as Omnipod and Medtrum) users only: the **Settings** file contains connection details on your current pod and can be used to restore connection to that pod with a new phone. Si no tienes una copia de tus preferencias exportada después de empezar tu pod actual, tendrás que empezar un pod nuevo si necesitas cambiar tu teléfono actual.
+* Solo para usuarios de bombas sin tubo (como Omnipod y Medtrum): el archivo de **Ajustes** contiene los datos de conexión de tu pod actual y se puede usar para restaurar la conexión con ese pod en un teléfono nuevo. Si no tienes una copia de tus preferencias exportada después de empezar tu pod actual, tendrás que empezar un pod nuevo si necesitas cambiar tu teléfono actual.
 
 **Cómo hacer la copia de seguridad a mano:**
 
-1. If this is your first time importing or exporting **Settings** you will need to set a master password in [Settings > Protection](#Preferences-master-password). Pon una contraseña y anótala en un lugar seguro. _Sin esta contraseña no podrás acceder a las copias de seguridad de tus **Ajustes**._
+1. Si es la primera vez que importas o exportas **Ajustes**, tienes que poner una contraseña maestra en [Ajustes > Protección](#Preferences-master-password). Pon una contraseña y anótala en un lugar seguro. _Sin esta contraseña no podrás acceder a las copias de seguridad de tus **Ajustes**._
 
 2. En la pantalla principal de **AAPS**, abre el **menú** (☰) > **Mantenimiento**. Elige dónde guardar el archivo con los chips **Local** y **Nube** junto a **Exportar ajustes** (ver **Exportar o importar ajustes** abajo) y después toca **Exportar ajustes**. **AAPS** muestra dónde se guardará el archivo: el nombre del archivo para **Local** y **Google Drive** para **Nube**. Toca **Ok**.
 
@@ -97,7 +97,7 @@ Se recomienda exportar los ajustes con regularidad, sobre todo antes y después 
 
 **Nota**: _Los ajustes exportados se cifran con tu contraseña maestra de AAPS: sin la contraseña maestra usada para exportar no podrás importar el archivo de ajustes._
 
-If you forgot your master password, you can [reset it](#FAQ-reset-master-password), but settings files exported with the old password still need the old one.
+Si olvidaste tu contraseña maestra, puedes [restablecerla](#FAQ-reset-master-password), pero los archivos de ajustes exportados con la contraseña antigua siguen necesitando la antigua.
 
 ### Exportar o importar ajustes
 Para exportar o importar ajustes, abre el **menú** (☰) y elige **Mantenimiento**. En **Gestión de archivos**, los chips **Local** y **Nube** junto a **Exportar ajustes** e **Importar ajustes** eligen dónde se guarda o desde dónde se lee el archivo de ajustes: **Local** es el directorio de AAPS en tu teléfono; **Nube** está disponible cuando hay un [Directorio en la nube](#preferences-maintenance-cloud) configurado. Al tocar un chip, se activa o se desactiva; al menos uno queda siempre elegido, y las dos filas usan la misma elección. Después toca **Exportar ajustes** o **Importar ajustes** para empezar.
@@ -107,7 +107,7 @@ Para exportar o importar ajustes, abre el **menú** (☰) y elige **Mantenimient
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatizar la exportación de ajustes
 
-To automate settings exports [(**see Automation**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) open [**Settings** > **Maintenance**](#preferences-maintenance-settings), expand **Unattended Settings Export** and switch on **Enable automated settings export**.
+Para exportar los ajustes de forma automática [(**ver Automatización**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), abre [**Ajustes** > **Mantenimiento**](#preferences-maintenance-settings), despliega **Exportación de ajustes desatendida** y activa **Habilitar exportación automática de ajustes**.
 
 Puedes configurar una [Automatización](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) para exportar los ajustes con regularidad (_p. ej._ cada semana) o después de cambiar el pod.
 
@@ -178,7 +178,7 @@ Por defecto, una importación no cambia los ajustes de tu bomba: la bomba elegid
 
 12. **AAPS** pregunta **¿Aplicar la configuración importada?** y te dice cuántos ajustes van a cambiar y, si dejaste la casilla sin marcar, cuántos ajustes de la bomba se mantienen. Todavía no se ha escrito nada, así que **Cancelar** deja tu teléfono exactamente como estaba. Toca **Ok** para aplicar.
 
-    ![Apply imported settings dialog](../images/Maintenance/import_settings_apply.png)
+    ![Diálogo ¿Aplicar la configuración importada?](../images/Maintenance/import_settings_apply.png)
 
 13. **AAPS** aplica los ajustes importados en el momento, sin reiniciarse. Solo se reinician los complementos cuyos ajustes han cambiado. Mientras tanto, **AAPS** muestra **Aplicando configuraciones...**; si la bomba está ocupada, muestra **Esperando a la bomba…** y aplica los ajustes cuando la bomba queda libre. Si la bomba sigue ocupada después de un minuto, **AAPS** ofrece volver a intentarlo. El mensaje **Configuración aplicada** confirma que los ajustes importados ya están en uso. Cualquier tratamiento que estuviera en cola durante la importación se descarta y **AAPS** te avisa de que se canceló, para que nada se envíe dos veces a la bomba.
 

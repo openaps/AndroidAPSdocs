@@ -74,7 +74,7 @@ Trebuie să aveți cu dumneavoastră același echipament de urgență ca oricare
   * the current [apk](../SettingUpAaps/BuildingAaps.md) of AAPS and of any other apps you use (e.g. xDrip, Juggluco, BYODA).
   * your keystore file (from building the apk) and its password,
   * cele mai recente fișiere de export al setărilor din AAPS și din celelalte aplicații,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * parola principală **AAPS**: fără ea nu puteți importa fișierul de setări. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 

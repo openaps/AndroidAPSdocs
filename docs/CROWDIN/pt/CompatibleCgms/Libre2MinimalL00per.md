@@ -313,7 +313,7 @@ No ecrã **BT Device** (deslize para a esquerda), pode verificar mais detalhes d
 
 - **Usar leituras NFC da app LL DEPOIS de terminar a associação/emparelhamento no xDrip**: pode fazer leituras NFC, mas a associação/emparelhamento com o xDrip tem de estar terminada primeiro. Olhe sempre para o xDrip e veja se está perto da leitura dos 5 minutos (por exemplo, há 4 minutos). Se estiver perto dos 5 min, espere pela nova leitura BT e só depois faça a leitura NFC. Se o fizer na altura errada, vai perturbar o processo BT no xDrip e não receberá leituras BT. Pode demorar algum tempo a voltar a associar e a transmitir, e às vezes a ligação BT do sensor pode ser “roubada” pela app LL. No entanto, entre estas leituras BT, não tive problemas em fazer uma leitura NFC e desativar a app logo a seguir. Não tenho a certeza se a app LL tem de ser desativada todas as vezes, mas desativo-a por segurança.
 
-- **What is going on?** When a Bluetooth connection is made a private shared key is created that is needed to allow communication between the sensor and the calling application/device. É muito provável que a app LL ou o leitor criem uma nova chave privada partilhada para a comunicação durante a ligação. Isto significa que, após a associação, o xDrip não conhece a nova chave e não vai conseguir comunicar com o sensor.
+- **O que está a acontecer?** Quando é feita uma ligação Bluetooth, é criada uma chave privada partilhada, necessária para a comunicação entre o sensor e a aplicação/dispositivo que o chama. É muito provável que a app LL ou o leitor criem uma nova chave privada partilhada para a comunicação durante a ligação. Isto significa que, após a associação, o xDrip não conhece a nova chave e não vai conseguir comunicar com o sensor.
 
   - Vários utilizadores relatam que a app LL pode ser aberta de novo depois de iniciar o sensor com sucesso e de receber leituras no xDrip. Nas permissões Android da app LL, basta desligar a definição **Allow Location**. Depois disto, deve conseguir usar a app LL e o xDrip ao mesmo tempo. Recomendo que não escolha uma app predefinida para as leituras NFC e que escolha em cada leitura NFC a app com que quer ler o sensor. E NÃO SE ESQUEÇA: na próxima mudança de sensor, force o fecho da app LL após a leitura NFC inicial de aquecimento do sensor novo. Depois de o sensor estar configurado e a enviar leituras para o xDrip, pode voltar a abrir a app LL.
 
@@ -347,7 +347,7 @@ No ecrã **BT Device** (deslize para a esquerda), pode verificar mais detalhes d
 
 &nbsp;
 
-- **3rd party NFC scanning device no longer required** 3rd party NFC scanning devices such as (Miaomiao or Blucon) are no longer needed *(but can still be used)* to collect readings as the sensor alone can deliver them now via Bluetooth. Menos hardware significa menos coisas que podem falhar, menos dispositivos para carregar e uma configuração mais minimalista.
+- **Já não é preciso um leitor NFC de terceiros** Leitores NFC de terceiros, como o Miaomiao ou o Blucon, já não são necessários *(mas ainda podem ser usados)* para recolher as leituras, porque agora o próprio sensor as pode enviar por Bluetooth. Menos hardware significa menos coisas que podem falhar, menos dispositivos para carregar e uma configuração mais minimalista.
 
 &nbsp;
 
@@ -379,7 +379,7 @@ No ecrã **BT Device** (deslize para a esquerda), pode verificar mais detalhes d
 
 &nbsp;
 
-- **Os leitores NFC de terceiros ainda podem ser usados**. Sim, indiquei isto como desvantagem, mas também queria dizer que, se algo correr mal com o sensor e a app LL ficar com o controlo dele, pode sempre voltar a colocar um leitor NFC no sensor para obter leituras no xDrip. You can also use this device instead of a direct Bluetooth connection if you are more comfortable with a setup consisting of a 3rd party NFC scanning device (Miaomiao, Blucon). Às vezes, alguns telefones não funcionam bem com a associação Bluetooth nativa ao sensor e com a obtenção dos dados. Pode usar estes dispositivos como reserva ou no uso normal; de qualquer forma, continua a ter esta opção.
+- **Os leitores NFC de terceiros ainda podem ser usados**. Sim, indiquei isto como desvantagem, mas também queria dizer que, se algo correr mal com o sensor e a app LL ficar com o controlo dele, pode sempre voltar a colocar um leitor NFC no sensor para obter leituras no xDrip. Também pode usar um destes dispositivos em vez de uma ligação Bluetooth direta, se se sentir mais à vontade com uma configuração com um leitor NFC de terceiros (Miaomiao, Blucon). Às vezes, alguns telefones não funcionam bem com a associação Bluetooth nativa ao sensor e com a obtenção dos dados. Pode usar estes dispositivos como reserva ou no uso normal; de qualquer forma, continua a ter esta opção.
 - Se planeia usar o **leitor FSL** como dispositivo NFC para fazer leituras, TEM DE iniciar o sensor FSL2 com a **PRIMEIRA leitura NFC**, para o aquecer, **PRIMEIRO COM O LEITOR**.
 
 &nbsp;

@@ -21,7 +21,7 @@
 У категорії ви бачите плагіни, доступні для неї. У категоріях з одним вибором ви вибираєте активний плагін; у деяких категоріях можна вибрати кілька (_«Виберіть усі потрібні.»_). Кожен плагін має дві дії:
 
 - **Відкрити плагін** — відкриває власний екран плагіна.
-- **Settings** — opens the plugin's preferences (settings may be grouped into expandable sections).
+- **Налаштування** — відкриває параметри плагіна (налаштування можуть бути згруповані в розділи, які можна розгорнути).
 
 ![Категорія з плагінами, кожен з кнопками «Відкрити плагін» і «Налаштування»](../images/v4/Configuration/configuration_open_plugin.png)
 
@@ -136,7 +136,7 @@
 #### Власний пік
 
 - В **AAPS** 4 немає окремого типу інсуліну «Free-Peak Oref»: введіть будь-який **Пік** (від 35 до 120 хвилин) прямо в [редакторі інсуліну](#Config-Builder-insulin), без шаблону.
-- A custom peak is useful if you use an insulin that is not in the list, or a mixture of different insulins.
+- Власний пік корисний, якщо ви використовуєте інсулін, якого немає в списку, або суміш різних інсулінів.
 
 (Config-Builder-insulin-dia)=
 ### Тривалість дії інсуліну (DIA) і пік
@@ -189,9 +189,9 @@ AAPS моделює перебіг дії інсуліну в часі мате�
 #### Додаткові матеріали про налаштування DIA і піку
 
 - [Технічні подробиці та історія від попередника AAPS — OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html#understanding-the-new-iob-curves-based-on-exponential-activity-curves).
-- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) on Diabettech.
-- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) on See My CGM (archive).
-- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) and other articles on Bionic Wookie, recommending a DIA of 9h for Lyumjev, Fiasp, NovoRapid, Humalog.
+- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) (чому ми часто помиляємося з тривалістю дії інсуліну (DIA) і чому це важливо) на Diabettech.
+- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) (експоненціальні криві інсуліну + Fiasp) на See My CGM (архів).
+- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) (переглянута модель Humalog у закритій петлі) та інші статті на Bionic Wookie, які радять DIA 9 год для Lyumjev, Fiasp, NovoRapid, Humalog.
 
 (Config-Builder-bg-source)=
 ## Джерело ГК
@@ -222,7 +222,7 @@ AAPS моделює перебіг дії інсуліну в часі мате�
 - Instara — застосунок Instara
 - Випадкова ГК — генерує випадкові дані ГК для тестування. Її можна ввімкнути лише в інженерній збірці (для розробників) з **Віртуальною помпою**, тому у звичайній установці **AAPS** її використовувати не можна.
 
-## Smoothing
+## Згладжування
 
 ![Конфігурація > Згладжування](../images/v4/Configuration/configuration_smoothing.png)
 
@@ -233,7 +233,7 @@ AAPS моделює перебіг дії інсуліну в часі мате�
 Виберіть, як **AAPS** обробляє значення, які отримує від вашого сенсора:
 
 - **Без калібрування**: значення сенсора використовуються такими, як є. Використовуйте цей варіант, якщо сенсор уже відкалібрований на заводі й точний. Це значення за замовчуванням.
-- **Linear calibration**: **AAPS** corrects the sensor values with a slope and an offset that it computes from your fingerstick entries.
+- **Лінійне калібрування**: **AAPS** коригує значення сенсора за нахилом і зсувом, які обчислює з ваших вимірювань з пальця.
 
 Як користуватися **Лінійним калібруванням**:
 

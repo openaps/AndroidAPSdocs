@@ -30,7 +30,7 @@ Lentelėje nurodyta ne kiekvienos AAPS versijos galiojimo pabaigos data. Jei jū
 
 Android kiekvienai sistemos versijai suteikia **API lygį** – tai skaičius, kurį naudoja programėlės. Pavyzdžiui, API lygis 30 yra Android 11. Toliau esančioje lentelėje naudojami API lygiai iš AAPS versijų duomenų. Kiekvienoje eilutėje nurodyta AAPS versija, kuri duomenyse pateikta tam API lygiui. Tai nėra pilnas versijų, kurias galite įdiegti, sąrašas.
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+Norėdami pasirinkti AAPS versiją savo telefonui, vadovaukitės [Android versijų patarimais versijų pastabose](#maintenance-android-version-aaps-version).
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
     const label = list => list.length === 1 ? list[0]
-      : list.length === 2 ? `${list[0]} and ${list[1]}`
-      : `${list[0]} to ${list[list.length - 1]}`;
+      : list.length === 2 ? `${list[0]} ir ${list[1]}`
+      : `${list[0]} – ${list[list.length - 1]}`;
     showRows('aaps-eol-versions', groups.reverse().map(g => [label(g.versions), g.endDate]));
     showRows('aaps-eol-android', android.map(entry => [
       entry.minAndroid === entry.maxAndroid
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Could not load AAPS version data. Bandykite vėliau.';
+    status.textContent = 'Nepavyko įkelti AAPS versijų duomenų. Bandykite vėliau.';
   }
 });
 </script>

@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# AP550 인슐린 펌프
 
-_Insulin Pump uAP 550S_
+_인슐린 펌프 uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_이 안내는 uAP 550S를 사용할 때 AAPS와 펌프를 설정하는 방법입니다. 드라이버는 Bluetooth LE로 펌프와 통신합니다._
 
-The pump runs on standard **AAA batteries**.
+펌프는 일반 **AAA 건전지**를 사용합니다.
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## 펌프 페어링
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* AAPS 홈 화면에서 왼쪽 위의 햄버거 메뉴를 누르고 **구성 관리자**로 이동하십시오.
+* 펌프 부분에서 **AP550**을 선택하십시오. ![AAPS AP550 구성 관리자](../images/AP550/configureBuilder.jpg)
+* AP550 개요 화면이 열립니다. 다음과 같이 표시된 연결 카드를 누르십시오: **"인슐린 펌프가 연결되지 않음"**. 아래쪽의 **"페어링"** 버튼을 눌러도 됩니다.
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![AAPS AP550 개요, 페어링 안 됨](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* 페어링 마법사가 시작됩니다. 펌프를 찾는 방법은 두 가지입니다:
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **스캔** — 마법사가 15초 동안 주변의 펌프를 찾고, 이름과 일련번호로 목록을 보여 줍니다(펌프 일련번호는 뒷면 라벨에 있습니다). 목록에서 사용자의 펌프를 누르십시오.
+  2. **QR 코드** — "QR 코드 스캔"을 누르고 카메라를 **펌프 뒷면**의 QR 코드에 대십시오. QR 코드에는 모델과 일련번호가 들어 있습니다. 그다음 AAPS는 이 일련번호의 펌프를 찾을 때까지 스캔합니다.
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![AP550 페어링 마법사, 스캔](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* AAPS가 펌프에 연결합니다("블루투스 연결 중...").
+* **펌프에 표시된 6자리 페어링 코드를 입력하십시오.** 펌프에서도 코드를 확인해야 합니다. 휴대폰과 자동차 오디오처럼 일반적인 블루투스 페어링과 같은 방식입니다. ![AP550 페어링 코드 입력](../images/AP550/Enter_pairing_code.jpg)
+* 코드가 틀리면 한 번 더 시도할 수 있습니다. 두 번째로 코드가 틀리면 연결이 끊어지고, 스캔 단계부터 다시 시작해야 합니다.
+* 페어링에 성공하면 "펌프 페어링 성공"이 표시됩니다. 확인을 눌러 개요 화면으로 돌아가십시오.
 
-## Operating the pump
+## 펌프 조작
 
-The default password to enter the menu on the pump is **211**.
+펌프의 메뉴에 들어가는 기본 비밀번호는 **211**입니다.
 
 
-### Unlocking the pump
+### 펌프 잠금 해제
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **화면의 원을 두 번 누르면** 화면이 켜집니다.
+2. **잠금 해제 버튼**을 누르십시오.
+3. **위로 밀어** 잠금을 해제하십시오. ![AP550 펌프 잠금 해제](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### 펌프 버튼
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+아래 표는 AP550 펌프의 일반적인 버튼과 각 버튼의 기능을 보여 줍니다. 한 화면 사진에 여러 버튼이 함께 있을 수 있습니다. 이 경우 사진이 여러 행에 걸쳐 있고, 각 버튼은 설명 행을 따로 가집니다.
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>버튼</th>
     <th>설명</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="버튼"></td>
+    <td>1: Stop pump Injection (펌프 주입 정지)</td>
   </tr>
-  <tr><td>2: bolus</td></tr>
-  <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>2: bolus (볼러스)</td></tr>
+  <tr><td>3: basal (기저)</td></tr>
+  <tr><td>4: Change the infusion set (주입 세트 교체)</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="버튼"></td>
+    <td>1: Settings (설정)</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2: History (이력)</td></tr>
+  <tr><td>3: Device Info (장치 정보)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="기저 메뉴"></td>
+    <td>1: Normal Basal Rate (일반 기저 주입량)</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2: Temporary Basal Rate (임시 기저 주입량)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="버튼"></td>
+    <td>1: 임시 기저 주입량을 퍼센트로 설정합니다.</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2: 임시 기저 주입량을 주입 속도(U/h)로 설정합니다</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="버튼"></td>
+    <td>1: Manual Bolus (수동 볼러스)</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2: Preset Bolus (미리 설정한 볼러스)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
-    <td>1: Alarm</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="버튼"></td>
+    <td>1: Alarm (알람)</td>
   </tr>
-  <tr><td>2: Time</td></tr>
-  <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>2: Time (시간)</td></tr>
+  <tr><td>3: Infusion (주입)</td></tr>
+  <tr><td>4: Wireless (무선)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="버튼"></td>
+    <td>1: Bolus Settings (볼러스 설정)</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2: Low Reservoir Threshold (레저버 부족 기준값)</td></tr>
+  <tr><td>3: Max basal (최대 기저)</td></tr>
+  <tr><td>4: Max bolus (최대 볼러스)</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### 레저버와 주입 세트 교체
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+주입 경로를 열어야 할 때는 언제나 메인 메뉴의 **Change the infusion set**(주입 세트 교체) 버튼을 사용합니다. 두 가지 경우가 있습니다:
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* 레저버의 인슐린을 다 써서 레저버를 새것으로 바꿔야 할 때:
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550 레저버 교체, 1~3단계](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550 레저버 교체, 4~6단계](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550 레저버 교체, 7~9단계](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550 레저버 교체, 10~12단계](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550 레저버 교체, 13단계와 14단계](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* 주입 세트(튜브와 캐뉼라)를 바꿔야 할 때:
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550 프라이밍만, 1~3단계](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550 프라이밍만, 4~6단계](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550 프라이밍만, 7~9단계](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550 프라이밍만, 10~12단계](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### 펌프 알람
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+확인이 필요한 일이 생기면 펌프에 알람 화면이 표시됩니다. 아래 사진은 펌프에 표시되는 알람과 누를 수 있는 버튼을 보여 줍니다. 각 알람의 설명은 표에 있습니다.
 
 
 <table>
   <tr>
     <th>Alarm</th>
-    <th>Meaning / what to do</th>
+    <th>의미 / 해야 할 일</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="펌프 알람"></td>
+    <td><strong>H1 Pump battery empty</strong>(펌프 건전지 방전) — AAA 건전지가 다 닳았습니다. 즉시 교체하십시오.</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 Abnormal pump motor</strong>(펌프 모터 이상) — 펌프가 모터 고장을 감지했습니다. 펌프 사용을 멈추고 공급업체에 연락하십시오.</td></tr>
+  <tr><td><strong>H3 Insulin depleted</strong>(인슐린 소진) — 인슐린이 다 떨어졌습니다. 주입을 끝낼 수 없습니다.</td></tr>
+  <tr><td><strong>H4 Occlusion</strong>(막힘) — 튜브나 캐뉼라가 막혔습니다. 주입 세트를 확인하고 필요하면 교체하십시오.</td></tr>
+  <tr><td><strong>L1 Reservoir empty</strong>(레저버 없음) — 레저버가 감지되지 않습니다.</td></tr>
+  <tr><td><strong>L2 Pipeline detachment</strong>(튜브 분리) — 튜브가 빠졌습니다. 주입 세트를 다시 연결하거나 교체하십시오.</td></tr>
+  <tr><td><strong>L3 Low battery</strong>(건전지 부족) — 건전지가 거의 다 닳았습니다. 곧 교체하십시오.</td></tr>
+  <tr><td><strong>L4 Insufficient insulin</strong>(인슐린 부족) — 남은 인슐린이 알람 기준값보다 적습니다.</td></tr>
 </table>
 
-### Pump prompts
+### 펌프 안내 메시지
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+펌프는 알람 외에도 **안내 메시지**를 표시합니다. 이것은 동작을 확인하도록 요청하거나 펌프 상태를 알려 주는 짧은 화면입니다. 아래 표는 각 안내 메시지 화면과 그 의미를 보여 줍니다.
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>안내 메시지</th><th>의미</th>
+    <th>안내 메시지</th><th>의미</th>
+    <th>안내 메시지</th><th>의미</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="안내 메시지 1"></td>
+    <td>기기의 전원이 너무 오래 꺼져 있었습니다. 시간을 다시 설정하십시오.</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="안내 메시지 2"></td>
+    <td>값이 최댓값을 넘습니다. 다시 입력하십시오.</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="안내 메시지 3"></td>
+    <td>** 분 전에 ** U를 주입했습니다.</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="안내 메시지 4"></td>
+    <td>이 볼러스는 최대 ** U까지 주입할 수 있습니다.</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="안내 메시지 5"></td>
+    <td>4시간 볼러스 한도에 도달했습니다: ** U.</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="안내 메시지 6"></td>
+    <td>하루 볼러스 한도에 도달했습니다: ** U.</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="안내 메시지 7"></td>
+    <td>볼러스가 중단되었습니다. 기록을 확인하십시오.</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="안내 메시지 8"></td>
+    <td>현재 알람 상태에서는 주입을 재개할 수 없습니다.</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="안내 메시지 9"></td>
+    <td>볼러스 주입 중입니다. 주입 세트를 교체할 수 없습니다.</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="안내 메시지 10"></td>
+    <td>임시 기저 주입 중입니다. 주입 세트를 교체할 수 없습니다.</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="안내 메시지 11"></td>
+    <td>볼러스 주입 중입니다. 편집할 수 없습니다.</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="안내 메시지 12"></td>
+    <td>임시 기저 주입 중입니다. 편집할 수 없습니다.</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="안내 메시지 13"></td>
+    <td>용량이 0입니다. 설정할 수 없습니다.</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="안내 메시지 14"></td>
+    <td>주입이 일시 정지되었습니다. 주입을 재개하려면 홈 화면으로 가십시오.</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="안내 메시지 15"></td>
+    <td>모든 주입이 일시 정지되었습니다. 편집할 수 없습니다.</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="안내 메시지 16"></td>
+    <td>새 건전지가 아닙니다.</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="안내 메시지 17"></td>
+    <td>건전지를 교체하십시오.</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="안내 메시지 18"></td>
+    <td>시간을 다시 설정하십시오.</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="안내 메시지 19"></td>
+    <td>인슐린 펌프 설정값을 다시 설정하십시오.</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="안내 메시지 20"></td>
+    <td>끝나지 않은 작업이 있습니다.</td>
   </tr>
 </table>
 
-## Overview screen
+## 개요 화면
 
-The AP550 overview screen shows the state of the pump:
+AP550 개요 화면에는 펌프 상태가 표시됩니다:
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* 맨 위의 연결 카드: 누르면 **연결** 또는 **연결 해제**합니다.
+* 정보 행: 일련번호, 배터리, 마지막 연결, 하루 주입량, 레저버, 기본 기저 주입량, 기저 단위, 볼러스 단위, 펌웨어, 최대 볼러스, 최대 기저.
+* **펌프 이력** — 볼러스, 임시 기저, 알람, 레저버 채우기 등. 이 이력은 펌프에서 직접 가져오며 휴대폰에만 저장됩니다.
+* **펌프 주입 정지 / 펌프 주입 재개** — 펌프 주입을 멈추거나 다시 시작합니다. AAPS가 먼저 확인을 요청합니다.
+* **연결 상태** — 지난 연결 및 연결 해제 이벤트 목록.
+* **펌프 소리 켜기/끄기** — 펌프 소리를 끄거나 켭니다. AAPS가 먼저 확인을 요청합니다.
 
 ## 설정
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+구성 관리자에서 펌프 설정을 여십시오(AP550 옆의 톱니바퀴):
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
-* **Unpair** — forgets the pump.
+* **기저를 퍼센트로 표시** — 이 펌프는 퍼센트 임시 기저를 사용합니다 (10 % – 300 %). 이 설정을 켜면 AAPS는 임시 기저를 U/h 대신 퍼센트로 보내고 표시합니다.
+* **저혈당 위험 경고** — 가까운 시간 안에 저혈당이 올 가능성이 높으면 펌프가 경고합니다. AAPS는 하루에 한 번, 그리고 볼러스를 할 때마다 위험을 확인합니다.
+* **페어링 해제** — 펌프 정보를 지웁니다.
 
-## Bolus limits
+## 볼러스 한도
 
-The pump and the driver limit how much insulin can be given:
+펌프와 드라이버는 줄 수 있는 인슐린 양을 제한합니다:
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* 1회 최대 볼러스 — 펌프에서 설정합니다.
+* **4시간 총 볼러스 한도** — 펌프 최대 볼러스의 2배.
+* **하루 총 볼러스 한도** — 펌프 최대 볼러스의 4배.
 
-AAPS blocks a bolus which would go over one of these limits.
+AAPS는 이 한도 중 하나라도 넘게 되는 볼러스를 막습니다.
 
-## Errors and alarms
+## 오류와 알람
 
-### Errors during insulin delivery
+### 인슐린 주입 중 오류
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+볼러스 주입 중에 연결이 끊어지면(예를 들어 휴대폰에서 멀어진 경우), AAPS는 펌프와 통신이 끊어졌다는 메시지를 표시하고 **실제로 주입된 볼러스 양을 펌프에서 확인하도록** 요청합니다. 실제 양은 다음 연결 때 펌프에서 읽어 옵니다.
 
-### Delivery error codes
+### 주입 오류 코드
 
-When a delivery fails, the pump reports a code. The most important ones:
+주입에 실패하면 펌프가 코드를 보고합니다. 가장 중요한 코드는 다음과 같습니다:
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| 코드 | 의미                                     |
+| -- | -------------------------------------- |
+| 01 | 수동으로 주입을 일시 정지함                        |
+| 03 | 펌프 모터 이상                               |
+| 04 | 펌프 건전지 방전                              |
+| 05 | 하루 용량 한도에 도달함                          |
+| 06 | 막힘(펌프 튜브 막힘)                           |
+| 07 | 레저버 비어 있음                              |
+| 08 | 튜브 분리                                  |
+| 09 | 볼러스가 펌프 최댓값을 넘음                        |
+| 10 | 건전지 부족 — 또는 펌프에서 이미 볼러스 / 임시 기저가 진행 중임 |
+| 12 | 통신 오류, 펌프를 다시 연결하십시오                   |
 
 ### 연결 문제
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+AAPS가 펌프에 연결하려고 하는 동안 몇 분마다 다음을 알려 줍니다:
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. 펌프가 검색 가능한 거리 안에 있는지 확인하십시오.
+2. 펌프와 휴대폰의 블루투스가 켜져 있는지 확인하십시오.
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+AAPS가 10분 넘게 혈당 데이터를 받지 못하면 알림("AAPS 혈당 데이터 끊김")을 표시하므로 연결을 확인할 수 있습니다.
 
-### Basal profile mismatch
+### 기저 프로파일 불일치
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+펌프의 기저 프로파일이 AAPS의 프로파일과 맞지 않으면, 펌프는 자체 주입량을 보고합니다(예: "펌프 기저 주입량: 0.80 U/h, 프로파일을 다시 설정하십시오"). AAPS에서 프로파일을 다시 보내십시오.
 
-## Unpair and switching phone
+## 페어링 해제와 휴대폰 교체
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **페어링 해제** — 펌프 설정에서 "페어링 해제"를 누르고 확인하십시오. 드라이버가 펌프 주소와 일련번호를 지웁니다. 펌프는 Android 블루투스 설정에는 계속 페어링된 상태로 남습니다. 원하면 그곳에서도 삭제할 수 있습니다.
+* **다른 펌프 페어링** — 페어링 마법사를 다시 시작하기만 하면 됩니다. 새 펌프를 페어링하면 이전 등록을 대신하며, 이전 펌프의 이력은 합쳐지지 않습니다.
+* **휴대폰 교체** — 이전 휴대폰에서 페어링을 해제한 다음(또는 그냥 다시 페어링), 이전 휴대폰에서 [설정 내보내기](../Maintenance/ExportImportSettings.md)를 하고, 새 휴대폰에 AAPS를 설치한 다음 [설정 가져오기](../Maintenance/ExportImportSettings.md)를 하십시오. 연결이 돌아오지 않으면 [위에서](#AP550-Insulin-Pump-pairing-pump) 설명한 대로 펌프를 다시 페어링하십시오.
 
-## Timezone traveling with AP550
+## AP550 사용 중 시간대 이동
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+AP550은 24시간이 넘는 시간 변경을 지원하지 않습니다. 여러 시간대를 이동하면, 휴대폰 시간이 바뀐 후 다음 연결 때 AAPS가 펌프 시간을 업데이트합니다. 차이가 24시간을 넘으면 AAPS는 먼저 휴대폰과 펌프의 시간을 확인하도록 요청합니다.
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+펌프의 시간이 바뀌면 펌프 이력에 잘못된 기저 기록이 생길 수 있다는 점에 유의하십시오. [펌프 사용 중 시간대 이동](#timezone-traveling-with-pumps)도 참조하십시오.

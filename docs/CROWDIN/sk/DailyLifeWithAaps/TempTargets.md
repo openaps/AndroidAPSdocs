@@ -96,11 +96,11 @@ Keď vyberiete kartu predvoľby, jej **cieľ** a **trvanie** sa načítajú do e
 
     <br />### Aktivácia dočasného cieľa
     
-    Potiahnite prstom na požadovanú predvoľbu (jej hodnoty sa načítajú do editora), podľa potreby upravte **cieľ**/**trvanie** v editore a potom ťuknite na **▶ Aktivovať**. A confirmation shows the exact target, duration and reason before anything starts:
+    Potiahnite prstom na požadovanú predvoľbu (jej hodnoty sa načítajú do editora), podľa potreby upravte **cieľ**/**trvanie** v editore a potom ťuknite na **▶ Aktivovať**. Pred spustením sa zobrazí potvrdenie s presným cieľom, trvaním a dôvodom:
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![Potvrdenie aktivácie](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    Po potvrdení sa dočasný cieľ spustí hneď (alebo v zvolenom čase **Aktivácie**) a beží počas nastaveného **trvania**.
     
     ```{admonition} Úprava čísel platí len raz – predvoľbu nezmení
     :class: important

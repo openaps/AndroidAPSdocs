@@ -125,7 +125,7 @@ Par exemple, si le débit basal le plus élevé de votre profil est de 0,5 U/h, 
 
 (Open-APS-features-maximum-total-iob-openaps-cant-go-over)=
 
-### Max IOB for SMB
+### IA max pour SMB
 
 Cette valeur détermine l'**Insuline Active** maximale (IA basale et bolus) sous laquelle **AAPS** reste quand il fonctionne en boucle fermée. On l'appelle aussi **maxIOB**.
 
@@ -339,7 +339,7 @@ Les paramètres codés en dur dans **AAPS** sont :
 
 *Voir aussi l'[aperçu des limites fixes](#Open-APS-features-overview-of-hard-coded-limits).*
 
-### Max IOB for AMA
+### IA max pour AMA
 
 This parameter limits the maximum of basal IOB where **AAPS** still works. Si l'IA est plus élevée, AAPS arrête de délivrer de l'insuline basale additionnelle jusqu'à ce que l'IA de basale repasse sous la limite.
 

@@ -13,7 +13,7 @@
 -   Bubble / Mini / Nano from European vendors ([BubbleShop](https://bubbleshop.eu/)) or for Russian users [here](https://vk.com/saharmonitor/). Также доступны на AliExpress.
 -   Atom для российских пользователей.
 
-## 1. Using xDrip
+## 1. Использование xDrip
 
 -   xDrip supports Miaomiao, Blucon, Atom and LibreAlarm.
 -   Вы можете безопасно загрузить [ новую (стабильную) версию APK ](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk), если только вам не нужны новейшие функции. В этом случае следует загружать т. н. [Ночную сборку](https://github.com/NightscoutFoundation/xDrip/releases).

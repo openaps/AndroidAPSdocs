@@ -53,7 +53,7 @@ Ji sukurta ne iš šablono. Ištrinkite ją (**Settings** → puslapio apačia �
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-You already have your repository: close the GitHub tab and go on with this page. If your key is already in it, continue with [step 4](#aaps-builder-setup-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+Savo saugyklą jau turite: uždarykite GitHub skirtuką ir tęskite šiame puslapyje. Jei jūsų raktas jau joje, tęskite nuo [4 žingsnio](#aaps-builder-setup-step4). Žr. skyrių [Trikčių šalinimas](#aaps-builder-ts-repo-exists).
 ```
 
 <div class="admonition dropdown">
@@ -63,10 +63,10 @@ The build steps are updated for you: at every build, your repository runs the ve
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
+   Kompiuteryje spauskite **kopijavimo piktogramą** („Copy raw file“) failo viršuje dešinėje. Telefone vietoj to atidarykite <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">paprasto teksto versiją</a>, palaikykite paspaudę tekstą → **Select all** → **Copy**.
 2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+   Atidaro `.github/workflows/build.yml` saugykloje <code class="aapsb-repoUrl"></code>. Bakstelėkite meniu **⋯** failo viršuje dešinėje, tada **Edit file… In place** (kompiuteryje spustelėkite pieštuką).
 3. Pakeiskite visą tekstą nukopijuota darbo eiga (telefone: palaikykite paspaudę → **Select all** → **Paste**), tada du kartus spauskite **Commit changes…**. Pirmoje failo eilutėje rodoma jo versija.
 
 </div>
@@ -158,7 +158,7 @@ Norite gauti el. laišką, kai kūrimas baigsis? GitHub siunčia el. laišką ti
 :class: warning
 
 1. Atidarykite savo saugyklą ir patikrinkite, ar joje yra aplankas `.github` su failu `workflows/build.yml`. Jei saugykla tuščia, ji sukurta ne iš šablono: ištrinkite ją (**Settings** → puslapio apačia → **Delete this repository**) ir vėl atlikite [1 žingsnį](#aaps-builder-setup-step1) su mygtuku.
-2. The file is there, but GitHub shows "This workflow does not exist": see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+2. Failas yra, bet GitHub rodo „This workflow does not exist“: žr. [trikčių šalinimą](#aaps-builder-ts-workflow-not-found).
 3. Atidarykite skirtuką Actions. Jei rašoma, kad darbo eigos išjungtos, spauskite žalią mygtuką, kad jas įjungtumėte. Tada sąraše spauskite „Build AAPS“.
 ```
 
@@ -204,7 +204,7 @@ Norite, kad APK atsirastų jūsų Google Drive (saugomas visam laikui)? Pridėki
    Google atsidaro naujame skirtuke. Pasirinkite savo Google paskyrą ir leiskite AAPS matyti ir keisti jos pačios failus. Jei Google rašo, kad programėlė nepatvirtinta, spauskite „Advanced“, tada „Go to …“.
 2. Tada naujame skirtuke rodoma klaida, pvz., **„This site can't be reached“** arba **„127.0.0.1 refused to connect“**. **Taip ir turi būti.** Google atsakymas yra to skirtuko adrese.
 
-   Tap the address bar of that tab, then the copy icon next to the address (on a computer: select the whole address and copy it). Jis prasideda `http://127.0.0.1:47913/`. Grįžkite į šį puslapį per kelias minutes: atsakymas galioja tik trumpai.
+   Bakstelėkite to skirtuko adreso juostą, tada kopijavimo piktogramą šalia adreso (kompiuteryje: pažymėkite visą adresą ir nukopijuokite jį). Jis prasideda `http://127.0.0.1:47913/`. Grįžkite į šį puslapį per kelias minutes: atsakymas galioja tik trumpai.
 3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>

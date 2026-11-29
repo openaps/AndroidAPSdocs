@@ -37,11 +37,11 @@ Ci sono tre impostazioni:
 
 ![EOPatch2 settings](../images/v4/Pumps/eopatch_settings.png)
 
-### Low Reservoir Alerts
+### Avvisi livello serbatoio basso
 
 A warning appears when the insulin left in the patch drops to this amount or less. Puoi impostarla da 10 a 50 U, a passi di 5 U. Il valore predefinito è 10 U.
 
-### Patch Expiration Reminder
+### Promemoria scadenza patch
 
 Reminds you how much time is left before the current patch expires. Puoi impostarlo da 1 a 24 ore, a passi di 1 ora. Il valore predefinito è 4 ore.
 

@@ -116,14 +116,14 @@
 ![Кривая инсулина с пиком Novorapid](../images/Profile/ConfBuild_Insulin_RAO.png)
 
 - рекомендуется для Humalog, Novolog и Novorapid (в **AAPS** v3 назывался _Rapid-Acting Oref_)
-- Peak = 75 minutes after injection
+- Пик = 75 минут после инъекции
 
-#### Fiasp
+#### Фиасп
 
 ![Кривая инсулина с пиком Fiasp](../images/Profile/ConfBuild_Insulin_URO.png)
 
 - рекомендуется для Fiasp (в **AAPS** v3 назывался _Ultra-Rapid Oref_)
-- Peak = 55 minutes after injection
+- Пик = 55 минут после инъекции
 
 (Config-Builder-lyumjev)=
 #### Lyumjev
@@ -131,7 +131,7 @@
 ![Кривая инсулина с пиком Lyumjev](../images/Profile/ConfBuild_Insulin_L.png)
 
 - рекомендуется для Lyumjev
-- Peak = 45 minutes after injection
+- Пик = 45 минут после инъекции
 
 #### Свой пик
 
@@ -222,7 +222,7 @@ AAPS описывает ход действия инсулина математ�
 - Instara - приложение Instara
 - Случайные значения ГК - создает случайные данные ГК для тестирования. Его можно включить только в инженерной сборке (для разработчиков) с **Виртуальной помпой**, поэтому в обычной установке **AAPS** его использовать нельзя.
 
-## Smoothing
+## Сглаживание
 
 ![Конфигурация > Сглаживание](../images/v4/Configuration/configuration_smoothing.png)
 

@@ -182,7 +182,7 @@ Android вимагає для застосунків спеціальний до
 
 Цей екран показується лише тоді, коли **AAPS** знаходить у каталозі **AAPS** раніше експортовані налаштування («Знайдено збережені налаштування»), наприклад, коли ви перевстановлюєте застосунок або переходите на новий телефон.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Щоб відновити попередню конфігурацію, натисніть «**Імпорт налаштувань**» — див. [Створення та відновлення резервних копій](../Maintenance/ExportImportSettings.md). Після успішного імпорту майстер налаштування закривається: імпортовані налаштування замінюють решту кроків.
 - Щоб почати з нової конфігурації, натисніть «**ДАЛІ**» і продовжуйте роботу з майстром.
 
 ![Імпортуйте налаштування](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Android вимагає для застосунків спеціальний до
 
 Натисніть «**Токен доступу Nightscout**» і введіть токен доступу для вашого сервера Nightscout. Без цього токена доступ не працюватиме. Якщо у вас його ще немає, перегляньте документацію про налаштування сервера звітів.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets **обов'язкові** для віддаленого керування з **AAPSClient** на обох телефонах.
+Залиште ввімкненим «**Використовувати websockets**» для звʼязку з Nightscout у реальному часі. Websockets **обов'язкові** для віддаленого керування з **AAPSClient** на обох телефонах.
 
 Інші розділи поки що можна залишити з типовими значеннями. Їх описано тут, щоб ви знали, де знайти їх пізніше:
 
@@ -454,7 +454,7 @@ Leave "**Use websockets**" enabled for real-time communication with Nightscout. 
 
 ![Підтвердження під час вибору апаратної помпи](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
-If the pump you select communicates over Bluetooth, **AAPS** asks for permission to connect to nearby devices once you finish the Wizard (see [Bluetooth permission](#setup-wizard-bluetooth-permission)).
+Якщо вибрана помпа працює через Bluetooth, після завершення майстра **AAPS** попросить дозвіл на підключення до пристроїв поблизу (див. [Дозвіл Bluetooth](#setup-wizard-bluetooth-permission)).
 
 Якщо ви вже налаштували профіль і знаєте, як підключити помпу, можете підключити її зараз. Інакше поки що залиште **Віртуальна помпа** — ви можете змінити її будь-коли або вийти з Майстра налаштування стрілкою у верхньому лівому куті, щоб **AAPS** спочатку показав вам кілька значень глюкози крові.
 

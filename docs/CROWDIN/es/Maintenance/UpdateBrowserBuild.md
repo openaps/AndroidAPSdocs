@@ -9,7 +9,7 @@
 **AAPS** no está disponible para descargar, debido a la normativa sobre productos sanitarios. Es legal compilar la app para tu propio uso, ¡pero no debes dar una copia a otras personas! Consulta la página de [preguntas frecuentes](../UsefulLinks/FAQ.md) para más detalles.
 
 ```{note}
-In case you want to upgrade **AAPS** with a browser for the first time: copy your back-up keystore file to your Google Drive. Luego sigue el [procedimiento de compilación de **AAPS** en el navegador](../SettingUpAaps/BrowserBuild.md) en lugar de esta guía. En lugar de crear un almacén de claves nuevo, debes seleccionar el que has copiado desde tu ordenador.
+Si quieres actualizar **AAPS** con un navegador por primera vez: copia el archivo de copia de seguridad de tu almacén de claves a tu Google Drive. Luego sigue el [procedimiento de compilación de **AAPS** en el navegador](../SettingUpAaps/BrowserBuild.md) en lugar de esta guía. En lugar de crear un almacén de claves nuevo, debes seleccionar el que has copiado desde tu ordenador.
 Este paso solo es obligatorio la primera vez; en las siguientes actualizaciones podrás seguir esta guía.
 ```
 
@@ -57,7 +57,7 @@ Nota: si has modificado tu copia de AndroidAPS por error, verás esta pantalla. 
 
 ![Descartar cambios no deseados](../images/update/CI/GitHubUpdate4.png)
 
-You have now synchronized (updated) your own copy with the latest release of **AAPS**. ¡Buen trabajo!
+Ya has sincronizado (actualizado) tu propia copia con la última versión de **AAPS**. ¡Buen trabajo!
 
 ![Repositorio sincronizado](../images/update/CI/GitHubUpdate5.png)
 
@@ -73,17 +73,17 @@ You have now synchronized (updated) your own copy with the latest release of **A
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Keep the branch set to master. In **Select AAPS Version**, check that **4.0.0**, the newest version at the top of the list, is selected. If your fork is not up to date, the preselected version is an older one: if you run the workflow with the form as it opens, you rebuild that older version and your app is not updated. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
+5. Deja la rama en master. En **Select AAPS Version**, comprueba que está seleccionada **4.0.0**, la versión más reciente, arriba en la lista. Si tu fork no está actualizado, la versión preseleccionada es una más antigua: si ejecutas el workflow con el formulario tal como se abre, vuelves a compilar esa versión antigua y tu app no se actualiza. Elige la [variante](#browserbuild-variant) (fullRelease) y luego toca Run workflow.
 
    ```{note}
-   The list of versions is part of the workflow in your fork. If **4.0.0** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   La lista de versiones forma parte del workflow de tu fork. Si falta **4.0.0**, tu fork todavía no está sincronizado: vuelve a [Actualizar tu repositorio de GitHub](#Update-to-new-version-update-your-repo).
    ```
 
 
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. Verás el mensaje Workflow run was successfully requested. Actualiza la página del navegador y podrás seguir el progreso de la compilación. Cuando la acción termine, la acción AAPS CI mostrará una marca verde. You have successfully built the updated version of **AAPS**. Esto significa que el APK del máster y el APK para Wear se guardan ahora directamente en tu Google Drive (como se ve abajo). El APK de AAPSClient se puede descargar desde Github > nightscout > AndroidAPS [aquí](https://github.com/nightscout/AndroidAPS/releases)
+6. Verás el mensaje Workflow run was successfully requested. Actualiza la página del navegador y podrás seguir el progreso de la compilación. Cuando la acción termine, la acción AAPS CI mostrará una marca verde. Has compilado con éxito la versión actualizada de **AAPS**. Esto significa que el APK del máster y el APK para Wear se guardan ahora directamente en tu Google Drive (como se ve abajo). El APK de AAPSClient se puede descargar desde Github > nightscout > AndroidAPS [aquí](https://github.com/nightscout/AndroidAPS/releases)
 
 
 ![Seguir el workflow](../images/update/CI/GitHubActions4.png)

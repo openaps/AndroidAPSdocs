@@ -64,8 +64,8 @@ Using non-U100 insulin in an AAPS loop requires meticulous configuration to alig
 This method involves tricking AAPS into thinking the patient's insulin needs are lower than they are, to compensate for the pump delivering more concentrated insulin than it is designed for. The use case below is for U200 concentration put into the pump, designed for U100.
 
 - **The Core Problem:** A pump designed for U100 is calibrated to deliver **10 µL** for **1 unit**. If you fill it with U200 (1 unit of U200 corresponds to **5 µL** of insulin), when you select **1 unit** on the pump it delivers **10 µL** of insulin, but that volume now contains **2 units of U200 insulin**. This leads to a 100% overdose.
-- **The "Profile Switch 50%" Solution:** To correct this, the patient's entire therapy profile is scaled to be "twice as weak" inside AAPS.
-  1. The user creates a new profile based on their standard U100 profile, using the "Profile Switch **50%**" function.
+- **Ratkaisu ”profiilin vaihto 50 %”:** Tämän korjaamiseksi potilaan koko hoitoprofiili skaalataan AAPS:ssä ”kaksi kertaa heikommaksi”.
+  1. Käyttäjä luo tavallisen U100-profiilinsa pohjalta uuden profiilin käyttämällä toimintoa ”profiilin vaihto **50 %**”.
   1. This creates a new profile where:
      - **Basal rates** are halved.
      - **Insulin-to-Carb Ratio (IC)** is doubled (e.g. 1:10g becomes 1:20g).
@@ -142,11 +142,11 @@ To provide clarity, the user interface shows both real and concentrated units wh
 
 ### Enabling the feature
 
-Due to the inherent safety risks, this parameter is not enabled by default. To activate it, finish Objective 3 and enable **Insulin concentration support** within General Settings.
+Due to the inherent safety risks, this parameter is not enabled by default. Ota se käyttöön suorittamalla tehtävä 3 ja ottamalla käyttöön **Insuliinin pitoisuuden tuki** kohdassa Yleiset asetukset.
 
 ### Create a new insulin with another concentration
 
-To create an insulin with another concentration, first open **Manage → Insulin settings**.
+Jos haluat luoda insuliinin eri pitoisuudella, avaa ensin **Hallinta → Insuliiniasetukset**.
 
 - Click the "+" icon at the bottom of the screen.
 - Select the new expected concentration from the dropdown menu (U10, U20, U50, U100, U200 are available).
@@ -158,7 +158,7 @@ To create an insulin with another concentration, first open **Manage → Insulin
 - Adjust peak time, Duration of Insulin Action (DIA), and customize the Insulin Nickname (optional).
 - Use the save button at the top right of the screen.
 
-At this step the insulin has been created, but cannot be selected directly from **Insulin settings**.
+Tässä vaiheessa insuliini on luotu, mutta sitä ei voi valita suoraan **Insuliiniasetukset** -näkymästä.
 
 ### Switch concentration from U100 to Uxxx (AAPS 4)
 
@@ -170,16 +170,16 @@ For safety reasons, AAPS only records a concentration switch during a Reservoir 
 When you start from U100 insulin, all your profile, historical data and reports are consistent with the International Units standard, so the switch is very "easy":
 
 - For a Patch/Pod pump, you have a dedicated step when you change the pump, to select the insulin you put into it.
-- For a tube pump, click the Prime/Fill button (for Insulin Change) within the Overview (expanded status bar view), then click the "Change" button.
+- Letkupumpussa napauta Esitäyttö/täyttö-painiketta (insuliinin vaihtoa varten) päänäkymässä (laajennettu tilapalkki) ja napauta sitten ”Vaihda”-painiketta.
 
 1. Select the target concentration in the dropdown menu (e.g. `U200`).
-1. Then select the right insulin below. Until you confirm, the caption above its name says **Will be activated** (instead of **Currently active**).
+1. Then select the right insulin below. Kunnes vahvistat, insuliinin nimen yläpuolella lukee **Otetaan käyttöön** (eikä **Nyt käytössä**).
 
-   ![An insulin picked but not confirmed yet: Will be activated](../images/v4/Insulin/insulin_will_be_activated.png)
+   ![Valittu mutta vielä vahvistamaton insuliini: Otetaan käyttöön](../images/v4/Insulin/insulin_will_be_activated.png)
 
-1. **Important:** the concentration switch is only recorded within AAPS after the Profile Switch is applied to the pump.
+1. **Tärkeää:** pitoisuuden vaihto kirjataan AAPS:ään vasta, kun profiilin vaihto on viety pumppuun.
    - This step is mandatory for all Patch/Pod pumps.
-   - For tube pumps, wait for the Profile Switch to be applied to the pump, or within **Manage → Profile** or **Insulin settings**.
+   - Letkupumpuissa odota, että profiilin vaihto viedään pumppuun, tai tee se kohdassa **Hallinta → Profiili** tai **Insuliiniasetukset**.
 
 That's all!
 
@@ -188,11 +188,11 @@ That's all!
 The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
 
 - While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
+- Jos profiilin kirjoittaminen epäonnistuu, **AAPS** antaa **Insuliinin vaihto epäonnistui** -hälytyksen ja toistaa sen jokaisella uudella yrityksellä, kunnes profiili on kirjoitettu. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
 - If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
 ```
 
-If a temporary **Profile Switch** (one with a duration) is running when you change the insulin, the new insulin is also given to the profile that comes back when the temporary switch ends. The old insulin does not come back.
+Jos tilapäinen **profiilin vaihto** (vaihto, jolla on kesto) on käynnissä, kun vaihdat insuliinin, uusi insuliini annetaan myös profiilille, joka palaa käyttöön tilapäisen vaihdon päättyessä. The old insulin does not come back.
 
 ### Switch concentration for users with U200 insulin associated with a 50% profile (AAPS 4)
 
@@ -201,13 +201,13 @@ When you start from U200 already used in your pump, but associated with a 50% pr
 Keep in mind that the most difficult part will probably not be how to manage the switch correctly within AAPS, but rather to train your brain again to think "IU" instead of "CU". All standard values for boluses (breakfast, lunch, dinner...) will be twice as high, the same for your TDDs, basal rates, etc. You have to be very cautious not to make errors during the first several weeks, until you "think again" in International Units.
 
 - First, prepare a new profile with all values consistent with International Units:
-  - Do a temporary Profile Switch 200% of your standard running profile.
-  - Open the menu (☰) → **Treatments**, go to the **Profile switch** tab and clone the new 200% profile (see [Clone a Profile switch](#your-aaps-profile-clone-profile-switch)).
+  - Tee tilapäinen 200 %:n profiilin vaihto tavallisesta käytössä olevasta profiilistasi.
+  - Avaa valikko (☰) → **Hoidot**, siirry **Profiilin vaihto** -välilehdelle ja kloonaa uusi 200 %:n profiili (katso [Profiilin vaihdon kloonaus](#your-aaps-profile-clone-profile-switch)).
   - Switch back to your standard profile until the next Reservoir or Patch change.
-  - Go to **Manage → Profile** and rename this new profile with an explicit name (it will be your future profile associated with U200 insulin set in AAPS 4).
+  - Siirry kohtaan **Hallinta → Profiili** ja nimeä tämä uusi profiili selkeällä nimellä (siitä tulee tuleva profiilisi, joka liittyy AAPS 4:ssä asetettuun U200-insuliiniin).
 - If you use the Dynamic ISF (DynISF) feature, you have to disable it for at least one week:
   - All your history recorded within AAPS or Nightscout is in the wrong units (CU), half the real value in International Units. Wait at least one week with the U200 insulin running before re-enabling it.
-- You are now ready to switch insulin (with a new U200 defined within **Insulin settings**) on the following Insulin Change or Pod Change.
+- Nyt olet valmis vaihtamaan insuliinin (uudella **Insuliiniasetukset** -näkymässä määritetyllä U200-insuliinilla) seuraavan insuliinin vaihdon tai podin vaihdon yhteydessä.
 - Once the new U200 insulin is correctly applied, don't forget to apply the new standard profile defined in the first step.
 
 ## How to manage external boluses with different pens?
@@ -223,4 +223,4 @@ Keep in mind that all pen graduations are in International Units, so whatever th
 
 Things are much simpler with the internal management of concentration within AAPS: just select the expected amount on the pen (whatever the pen and corresponding insulin used), and record it within AAPS.
 
-- Within the Insulin button, if you select an external bolus, you can select any type of insulin defined within **Insulin settings** (mainly U100, U200 for pens). That way you get a very precise calculated IOB, even if the peak/DIA of the insulin used with the pen is very different from the peak/DIA used in the pump.
+- Kun valitset Insuliini-painikkeen kautta ulkoisen boluksen, voit valita minkä tahansa **Insuliiniasetukset** -näkymässä määritetyn insuliinityypin (kynille lähinnä U100, U200). That way you get a very precise calculated IOB, even if the peak/DIA of the insulin used with the pen is very different from the peak/DIA used in the pump.

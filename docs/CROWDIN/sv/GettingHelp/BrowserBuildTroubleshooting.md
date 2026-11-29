@@ -3,33 +3,33 @@
 # Bygge i webbläsaren: felsökning
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Denna sida samlar felsökningstips för [Bygge i webbläsaren](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### Steg 1: repot
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### "my-aaps already exists in this account" (my-aaps finns redan i det här kontot)
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Repot finns redan](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Du har redan det här repot, till exempel från ett tidigare försök. Stäng GitHub-fliken, behåll det namnet i steg 1 på inställningssidan och fortsätt. Om du redan har gjort steg 2 och 3 för det finns din nyckel kvar i det: fortsätt med [steg 4](#aaps-builder-step4). Om det skapades med en äldre version av inställningssidan, uppdatera dess arbetsflöde en gång enligt [Uppdatera AAPS](#aaps-builder-updates). Vill du hellre börja om från början? Skriv ett annat namn, till exempel `my-aaps-2`, och använd samma keystore i steg 2.
 
 (aaps-builder-ts-user-not-found)=
 
-#### "No GitHub user with this name"
+#### "Det finns ingen GitHub-användare med det här namnet"
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![Ingen GitHub-användare](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - **"Det finns ingen GitHub-användare med det här namnet"** i steg 1: skriv ditt användarnamn på GitHub, så som det visas i din GitHub-profil, inte din e-postadress.
 - **Ingen knapp "Build AAPS" eller "Run workflow", eller repot är tomt**: repot skapades inte från mallen. Ta bort det (**Settings** → längst ned på sidan → **Delete this repository**) och gör [steg 1](#aaps-builder-step1) igen med knappen **Create my private repository** (skapa mitt privata repo).
 
-### Step 3: the secret
+### Steg 3: hemligheten
 
 (aaps-builder-ts-404)=
 
@@ -39,60 +39,60 @@ You already have this repository, for example from an earlier attempt. Close the
 
 - **"Page not found" (404) när inställningssidan öppnar GitHub**: logga in på github.com i samma webbläsare (GitHub visar 404 för privata repon när du inte är inloggad). Om du är inloggad stämmer inte användarnamnet eller namnet på repot i steg 1 på inställningssidan med ditt repo. Skriv de exakta namnen.
 
-### Step 4: the build
+### Steg 4: bygget
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### "This workflow does not exist" (arbetsflödet finns inte)
 
 ![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Direkt efter att repot har skapats kanske GitHub inte har läst dess arbetsflödesfil än: **Build AAPS** saknas på fliken **Actions**, och det finns ingen knapp **Run workflow**. Varje liten ändring i filen får GitHub att läsa den:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. Öppna **Code** i ditt repo, sedan mappen `.github`, sedan `workflows` och sedan filen `build.yml`.
+2. Tryck på menyn **⋯** uppe till höger i filen och sedan på **Edit file… In place** (på en dator klickar du på pennan).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Filmenyn](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Tryck allra sist i texten och lägg till en tom rad (Enter). Tryck på **Commit changes…** högst upp.
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![Redigeraren](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. Tryck på **Commit changes** igen.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. Öppna fliken **Actions** igen: **Build AAPS** finns nu i listan med arbetsflöden (på en telefon öppnas listan med ikonen till vänster om **All workflows**). Tryck på det och sedan på **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![Lista med arbetsflöden](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### Bygget misslyckades (rött kryss)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. Tryck på **Open my builds** (öppna mina byggen) på inställningssidan och tryck på bygget med det röda krysset.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Misslyckat bygge](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. Byggets sida visar **Failure** och vilken del som misslyckades: **AAPS / Check** (repot, hemligheten, versionen eller varianten: inget byggdes) eller **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Byggets sida: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Scrolla ned till **Annotations** med fingret på texten, inte på diagrammet. De röda raderna förklarar problemet: tryck på **Show more** för att läsa hela meddelandet och leta sedan upp det nedan.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **"Secret KEYSTORE_SET is missing"**: gör steg 3 på inställningssidan.
 - **Bygget stoppar med "This repository is PUBLIC"**: öppna **Settings** (inställningar) → **General** → **Danger Zone** → **Change visibility** (ändra synlighet) → **Private** (privat) i ditt repo och bygg sedan igen.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
+- **"Version … does not exist"**: bara släppta versioner av **AAPS** kan byggas, de som finns på [sidan med taggar](https://github.com/nightscout/AndroidAPS/tags) i nightscout/AndroidAPS, till exempel `3.3.2.0`. Ett grennamn som `dev` fungerar inte. Använd `latest`, eller skriv en tagg exakt som den står i listan.
 - **"Variant … is not supported"**: din arbetsflödesfil är en äldre version. Ersätt den enligt [Uppdatera AAPS](#aaps-builder-updates).
 - **"The secret is too short"**, **"The secret is not a valid code"** eller **"The secret does not contain a keystore"**: fel text klistrades in i hemligheten, ofta själva ordet `KEYSTORE_SET`, eller bara en del av koden. Öppna **Settings** → **Secrets and variables** → **Actions** i ditt repo, redigera `KEYSTORE_SET` och klistra in den långa koden från **Copy secret** (kopiera hemlighet) igen (gör först om steg 2 på inställningssidan om du har stängt den).
 - **"Keystore, password or alias is wrong"**: kontrollera lösenordet och aliaset för din keystore och gör sedan om steg 2 och 3 på inställningssidan.
 - **"Google Drive access has expired or was revoked"**: gör om [steg 6](#aaps-builder-google-drive) och uppdatera hemligheten `GDRIVE_OAUTH2`.
 - **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Dela aldrig innehållet i dina hemligheter.
+- **Ett annat fel**: [läs byggloggen](#aaps-ci-read-the-logs) och [kör sedan bygget igen](#aaps-ci-rerun). Om det misslyckas igen på samma sätt, be om hjälp och ange namnet på steget som misslyckades och felraderna. Dela aldrig innehållet i dina hemligheter.
 
-### Step 5: the app
+### Steg 5: appen
 
 - **Ingen länk Download, eller GitHub-appen öppnades**: GitHub-appen kan inte ladda ned byggen. Öppna bygget i Chrome enligt [steg 5](#aaps-builder-step5). För att GitHub-länkar inte ska öppnas i appen: Android **Settings** (Inställningar) → **Apps** (Appar) → **GitHub** → **Open by default** (Öppna som standard) → stäng av **Open supported links** (Öppna länkar som stöds).
 

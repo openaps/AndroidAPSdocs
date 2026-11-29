@@ -1,24 +1,24 @@
 # 未来（可能）的泵驱动程序
 
-This is a list of some pumps on the market, the status of their support in other looping systems, and their status in AAPS. At the end there is some information about what a pump needs to be "Loop capable".
+这是市场上部分泵的列表，包括它们在其他闭环系统中的支持状态，以及在 AAPS 中的状态。最后还有一些信息，说明泵需要满足哪些条件才能 “支持闭环”。
 
-    {contents} Table of contents
+    {contents} 目录
     :depth: 1
     :local: true
 
-## Pumps in AAPS integration phase
+## 正在集成到 AAPS 中的泵
 
-**Coming soon:** drivers for these pumps are in development and already running in test builds.
+**即将推出：**这些泵的驱动程序正在开发中，已经在测试版本中运行。
 
-Omnipod 5 ([Homepage](https://www.omnipod.com/))
+Omnipod 5（[主页](https://www.omnipod.com/)）
 
-![Omnipod 5 driver in development](../images/future-pumps/omnipod5-driver.png)
+![开发中的 Omnipod 5 驱动程序](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+关于开发中的驱动程序如何工作，请参见 [Omnipod 5](../CompatiblePumps/Omnipod5.md)。
 
-Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
+Tandem: t:Mobi（[主页](https://www.tandemdiabetes.com/)）
 
-![Tandem t:Mobi driver in development](../images/future-pumps/tandem-mobi-driver.png)
+![开发中的 Tandem t:Mobi 驱动程序](../images/future-pumps/tandem-mobi-driver.png)
 
 ## 能闭环的泵
 
@@ -28,19 +28,19 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 **硬件要求 AAPS：** 无。似乎启用了蓝牙。
 
-### Tandem: t:slim X3 ([Homepage](https://www.tandemdiabetes.com/about-us/pipeline))
+### Tandem: t:slim X3（[主页](https://www.tandemdiabetes.com/about-us/pipeline)）
 
-**Loop status:** Possible future Loop candidate. The hope is that t:slim X3 will allow full control from a phone, which would enable AAPS support, but the timeline and features are still unknown.
+**闭环状态：**将来可能成为闭环候选。希望 t:slim X3 能允许通过手机完全控制，这样 AAPS 就可以支持它，但时间表和功能仍然未知。
 
-**硬件要求 AAPS：** 无。 It is expected to be Bluetooth enabled.
+**硬件要求 AAPS：** 无。预计它将支持蓝牙。
 
-**Comments:** Not yet released. t:slim X3 appears to be repeatedly deprioritized on Tandem's roadmap in favour of t:Mobi (including a tubeless version) and Sigi (their patch pump).
+**备注：**尚未发布。在 Tandem 的产品路线图中，t:slim X3 的优先级似乎一再被降低，让位于 t:Mobi（包括无管版本）和 Sigi（他们的贴片泵）。
 
-### Twiist ([Homepage](https://www.twiist.com/))
+### Twiist（[主页](https://www.twiist.com/)）
 
-**Loop status:** Loop candidate.
+**闭环状态：**闭环候选。
 
-**硬件要求 AAPS：** 无。 It is Bluetooth enabled.
+**硬件要求 AAPS：** 无。它支持蓝牙。
 
 ### Willcare Insulin pump ([首页](http://shinmyungmedi.com/en/))
 
@@ -50,13 +50,13 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 **备注：** 由于该公司有意与AAPS整合，可能会自行实现相关功能。
 
-### Ypsopump ([Homepage](https://www.ypsomed.com/))
+### Ypsopump（[主页](https://www.ypsomed.com/)）
 
-**Loop status:** Loop candidate. The pump's Bluetooth protocol has been reverse-engineered by the community, so communicating with it is possible in principle.
+**闭环状态：**闭环候选。社区已经对这款泵的蓝牙协议进行了逆向工程，所以原则上可以与它通讯。
 
-**硬件要求 AAPS：** 无。 It is Bluetooth enabled.
+**硬件要求 AAPS：** 无。它支持蓝牙。
 
-**Comments:** The Ypsopump protects its Bluetooth communication with heavy third-party encryption. Working with it is technically demanding, which makes building and maintaining a reliable driver hard. There is no production-ready AAPS driver yet.
+**备注：**Ypsopump 用很强的第三方加密来保护它的蓝牙通讯。处理这种加密在技术上要求很高，因此很难开发和维护一个可靠的驱动程序。目前还没有可以正式使用的 AAPS 驱动程序。
 
 ## 不再销售的泵（公司已停止运营）
 
@@ -78,11 +78,11 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 ### Tandem: t:slim X2 ([主页](https://www.tandemdiabetes.com/))
 
-**Comments:** The Tandem Bluetooth protocol has been reverse-engineered, but on the t:slim X2 only boluses can be delivered — basal delivery cannot be controlled — so it cannot be used safely for looping. This is unlikely to change unless Tandem allows full control of the X2 from a phone, which would more probably arrive with the t:slim X3 instead.
+**备注：**Tandem 的蓝牙协议已经被逆向工程，但在 t:slim X2 上只能输注大剂量，无法控制基础率输注，所以不能安全地用于闭环。除非 Tandem 允许通过手机完全控制 X2，否则这种情况不太可能改变；更可能的是 t:slim X3 才会提供这种控制。
 
 ### Accu-Chek Solo
 
-**备注：** 社区未能成功与Solo泵通信。
+**备注：** 社区未能成功与Solo泵通讯。
 
 ## 泵实现闭环的要求
 

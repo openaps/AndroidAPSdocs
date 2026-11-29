@@ -201,10 +201,10 @@ La colonne *Auth* des tableaux ci-dessous indique si une telle authentification 
 
 ### Données MGC
 
-| Commande   | Auth | Fonction et *Réponse*                                                                                                                                                                                                             |
-| ---------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BG         | Non  | Renvoie : dernière glycémie, delta, IA (bolus et basal), GA<br/>*Dernière Gly : 5.6 il y a 4min, Delta : -0,2 mmol, IA : 0.20U (Bolus : 0.10U Basal : 0.10U)*                                                               |
-| CAL 5.6/90 | Oui  | Will calibrate the CGM with a value of 5.6/90<br/>(use the value appropriate to your glucose units)<br/>Works only if properly set-up in **AAPS**.<br/>*Calibration sent. Receiving must be enabled in xDrip+.* |
+| Commande   | Auth | Fonction et *Réponse*                                                                                                                                                                                                                                   |
+| ---------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BG         | Non  | Renvoie : dernière glycémie, delta, IA (bolus et basal), GA<br/>*Dernière Gly : 5.6 il y a 4min, Delta : -0,2 mmol, IA : 0.20U (Bolus : 0.10U Basal : 0.10U)*                                                                                     |
+| CAL 5.6/90 | Oui  | Étalonne le MGC avec la valeur 5.6/90<br/>(utilisez la valeur qui correspond à votre unité de glycémie)<br/>Fonctionne seulement si c'est bien configuré dans **AAPS**.<br/>*Étalonnage envoyé. Receiving must be enabled in xDrip+.* |
 
 ### Pompe
 
@@ -233,7 +233,7 @@ Certaines pompes acceptent un débit basal temporaire seulement en pourcentage, 
 | ----------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | LOOP STATUS       | Non  | Response depends on actual status:<br/> - *Loop is disabled* if the loop is disabled<br/> - *Loop is enabled* if the loop is closed, open or LGS<br/> - *Pump disconnected* if the pump is disconnected<br/> - *Suspended (10 m)* if the loop is suspended |
 | LOOP STOP/DISABLE | Oui  | La pompe revient au débit basal programmé.<br/>*La Boucle a été désactivée*                                                                                                                                                                                                  |
-| LOOP SUSPEND 20   | Oui  | *Loop suspended*                                                                                                                                                                                                                                                                   |
+| LOOP SUSPEND 20   | Oui  | *Boucle Suspendue*                                                                                                                                                                                                                                                                 |
 | LOOP RESUME       | Oui  | *Boucle relancée*                                                                                                                                                                                                                                                                  |
 | LOOP CLOSED       | Oui  | *Current running mode: Closed Loop*                                                                                                                                                                                                                                                |
 | LOOP LGS          | Oui  | *Current running mode: Low Glucose Suspend*                                                                                                                                                                                                                                        |

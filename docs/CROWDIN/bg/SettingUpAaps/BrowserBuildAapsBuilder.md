@@ -102,7 +102,7 @@
 
 Страницата за настройка отваря всяка страница на GitHub в нов раздел на Chrome. За да се върнете към страницата за настройка, докоснете бутона за раздели до адресната лента на Chrome (квадратът с число) и изберете страницата за настройка на AAPS Builder.
 
-![Tab switcher](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
+![Превключване между разделите](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
 Страницата за настройка работи изцяло във вашия браузър: вашият ключ и паролите никога не се изпращат никъде, освен в секрета в GitHub, в който сами ги поставяте. Към GitHub се изпраща само вашето потребителско име в GitHub, за да се провери дали съществува. Тя запомня вашето потребителско име в GitHub и името на хранилището, така че можете да се върнете към нея по всяко време, за да отворите отново страницата със секретите или компилациите си.
 
@@ -146,14 +146,14 @@
 
    GitHub показва вашето ново хранилище: то съдържа папка `.github` (с работния процес за компилиране) и файл `README.md`. **Върнете се в раздела със страницата за настройка** за стъпка 2: докоснете бутона за раздели до адресната лента на Chrome и изберете страницата за настройка.
 
-   ![New repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
+   ![Ново хранилище (New repository)](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
 **Новото ви хранилище е празно**, без файлове? То не е създадено от шаблона и не може да компилира. Изтрийте го (**Settings** → най-долу на страницата → **Delete this repository**), след това докоснете отново **Create my private repository** на страницата за настройка.
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+GitHub казва **my-aaps already exists in this account** (my-aaps вече съществува в този профил)? Вече имате своето хранилище: затворете раздела с GitHub и продължете със страницата за настройка. Ако ключът ви вече е в него, продължете със [стъпка 4](#aaps-builder-step4). Вижте [отстраняване на неизправности](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
@@ -261,7 +261,7 @@ GitHub показва **Page not found** (404)? Първо проверете д
 Ако няма бутон **Build AAPS** или **Run workflow**:
 
 - Отворете хранилището си и проверете дали в него има папка `.github` с файла `workflows/build.yml`. Ако хранилището е празно, то не е създадено от шаблона: изтрийте го (**Settings** → най-долу на страницата → **Delete this repository**) и направете отново [стъпка 1](#aaps-builder-step1) с бутона.
-- The file is there, but GitHub shows **This workflow does not exist**: see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+- Файлът е там, но GitHub показва **This workflow does not exist**: вижте [отстраняване на неизправности](#aaps-builder-ts-workflow-not-found).
 - Отворете раздела **Actions**. Ако пише, че работните процеси са изключени, докоснете зеления бутон, за да ги разрешите, след това докоснете **Build AAPS** в списъка.
 
 (aaps-builder-step5)=
@@ -323,25 +323,25 @@ GitHub показва **Page not found** (404)? Първо проверете д
 
 2. Изберете своя профил в Google и разрешете достъпа. Ако Google каже, че приложението не е потвърдено, докоснете **Advanced** (разширени), след това **Go to …** (към …).
 
-   ![Choose an account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
+   ![Choose an account (избор на профил)](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
-   ![Continue](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
+   ![Continue (продължаване)](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. След това новият раздел показва грешка, например **This site can't be reached** или **127.0.0.1 refused to connect**. **Това е очаквано:** отговорът на Google е в адреса на този раздел. Tap the address bar, then the copy icon next to the address (on a computer: select the whole address and copy it). Той започва с `http://127.0.0.1:47913/`.
+3. След това новият раздел показва грешка, например **This site can't be reached** или **127.0.0.1 refused to connect**. **Това е очаквано:** отговорът на Google е в адреса на този раздел. Докоснете адресната лента, след това иконата за копиране до адреса (на компютър: изберете целия адрес и го копирайте). Той започва с `http://127.0.0.1:47913/`.
 
-   ![This site can't be reached](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
+   ![„This site can't be reached“ (сайтът не може да бъде достигнат)](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
-   ![Copy icon](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
+   ![Икона за копиране](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
 4. Върнете се в раздела със страницата за настройка до няколко минути: отговорът на Google е валиден само за кратко време и само веднъж. Поставете адреса в **Paste the copied address here** и докоснете **Get GDRIVE_OAUTH2**. Страницата показва **GDRIVE_OAUTH2 is ready**.
 
-   ![Address pasted](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
+   ![Поставеният адрес](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
-   ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
+   ![GDRIVE_OAUTH2 е готов](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. Докоснете **Open the secrets page**. Докоснете **Copy name**, след това поставете името в малкото поле **Name** (името е `GDRIVE_OAUTH2`). Докоснете **Copy secret**, поставете го в голямото поле **Secret** и докоснете **Add secret**.
 
-   ![Add the secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
+   ![Добавяне на секрета](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
 От следващата компилация APK файловете се запазват и в Google Drive.
 
@@ -364,7 +364,7 @@ Google спира достъпа, ако не компилирате 6 месе�
 **Актуализациите на вашия файл с работния процес** са редки: само когато формулярът **Run workflow** се промени, например за нов вариант на компилацията, или веднъж, ако хранилището ви е създадено с по-стара версия на страницата за настройка (празно хранилище с кратък файл с работен процес) или от стария шаблон. Страницата [Актуализации и промени в документацията](../Maintenance/DocumentationUpdate.md) съобщава за това. Вашият секрет `KEYSTORE_SET` остава непроменен. На страницата за настройка отворете **Updating your copy** (актуализиране на вашето копие) в края на стъпка 1:
 
 1. Докоснете **Open the newest workflow**. На компютър натиснете **иконата за копиране** („Copy raw file“) горе вдясно на файла. На телефон вместо това отворете **обикновената текстова версия** (plain-text version), задръжте пръст върху текста, след това изберете **Избиране на всички** (Select all) и **Копиране** (Copy).
-2. Tap **Open my workflow file**, then the **⋯** menu at the top right of the file and **Edit file… In place** (on a computer, click the pencil).
+2. Докоснете **Open my workflow file**, след това менюто **⋯** горе вдясно на файла и **Edit file… In place** (на компютър натиснете молива).
 3. Заменете целия текст с копирания работен процес (на телефон с продължително натискане: **Избиране на всички** (Select all), след това **Поставяне** (Paste)).
 4. Докоснете **Commit changes…**, след това **Commit changes**.
 
@@ -372,7 +372,7 @@ Google спира достъпа, ако не компилирате 6 месе�
 
 ## Отстраняване на неизправности
 
-Something went wrong? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+Нещо се обърка? Вижте [Отстраняване на неизправности с AAPS Builder](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:

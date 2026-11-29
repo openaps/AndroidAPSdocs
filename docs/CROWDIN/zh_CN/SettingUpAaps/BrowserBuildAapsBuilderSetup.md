@@ -1,270 +1,270 @@
 (aaps-builder-setup)=
 
-# AAPS Builder setup page
+# AAPS Builder 设置页面
 
-Build your own **AAPS** app in GitHub. No programs to install, no terminal. Takes about 10 minutes the first time, then you start each build yourself.
+在 GitHub 中构建您自己的 **AAPS** 应用。无需安装程序，无需终端。第一次大约需要 10 分钟，之后每次构建都由您自己启动。
 
-Each step is explained in more detail, with screenshots, in [Browser build with AAPS Builder](#aaps-builder). Keep that page open in another tab.
+每一步在 [使用 AAPS Builder 进行浏览器构建](#aaps-builder) 中都有更详细的说明和截图。请在另一个标签页中保持该页面打开。
 
-The buttons below open GitHub in a new Chrome tab. To come back to this page, tap the tab button next to Chrome's address bar (the square with a number) and choose this page.
+下面的按钮会在新的 Chrome 标签页中打开 GitHub。要回到此页面，请点击 Chrome 地址栏旁边的标签页按钮（带数字的方框），然后选择此页面。
 
 (aaps-builder-setup-step1)=
 
-## Step 1 – Create your private build repository
+## 第 1 步 – 创建您的私有构建仓库
 
-This creates your own private copy of AAPS Builder in your GitHub account: a repository with the build workflow already in it. Only you can see it and the apps it builds. You do **not** need to fork AndroidAPS: the AAPS source code is downloaded from the official AndroidAPS repository at every build.
+这会在您的 GitHub 账户中创建您自己的 AAPS Builder 私有副本：一个已经包含构建工作流的仓库。只有您能看到它和它构建的应用。您**不**需要复刻（fork）AndroidAPS：每次构建时，AAPS 源代码都会从官方 AndroidAPS 仓库下载。
 
-<label class="aapsb-label" for="aapsb-user">Your GitHub username</label>
+<label class="aapsb-label" for="aapsb-user">您的 GitHub 用户名</label>
 <input class="aapsb-input" type="text" id="aapsb-user" autocomplete="username" spellcheck="false" placeholder="my-github-name" />
 <span class="aapsb-msg" id="aapsb-userMsg"></span>
 
-First log in to github.com in this browser (no account? create one for free). Then come back here. Use your username (shown in your GitHub profile), not your e-mail: the page asks GitHub whether this username exists.
+请先在此浏览器中登录 github.com（没有账户？可以免费创建一个）。然后回到这里。请使用您的用户名（显示在您的 GitHub 个人资料中），不要使用电子邮件：此页面会向 GitHub 查询这个用户名是否存在。
 
-<label class="aapsb-label" for="aapsb-repo">Name of your repository</label>
+<label class="aapsb-label" for="aapsb-repo">您的仓库名称</label>
 <input class="aapsb-input" type="text" id="aapsb-repo" spellcheck="false" placeholder="my-aaps" />
 
-Keep the suggestion. Already created your repository with another name? Type that exact name here.
+请保留建议的名称。已经用其他名称创建了仓库？请在这里准确输入那个名称。
 
 ```{note}
-**Already have an AAPS Builder repository** (made with an earlier version of this page)? Do not create a new one: type its exact name here, skip the button below, and update its workflow once: see **Updating your copy** at the end of this step. Your secrets stay as they are.
+**已经有 AAPS Builder 仓库**（用此页面的较早版本创建）？不要创建新仓库：请在这里准确输入它的名称，跳过下面的按钮，并更新一次它的工作流：请参阅此步骤末尾的 **更新您的副本**。您的 secret 保持不变。
 
-If you want a new repository anyway, choose a name you don't have yet, for example `my-aaps-2`, and use the same keystore in step 2.
+如果您仍然想要一个新仓库，请选择一个您还没有用过的名称，例如 `my-aaps-2`，并在第 2 步中使用同一个密钥库。
 
-Do not type the name of your fork of AndroidAPS: a fork is public, and it already builds with its own **AAPS CI** workflow.
+不要输入您的 AndroidAPS fork 的名称：fork 是公开的，而且它已经用自己的 **AAPS CI** 工作流进行构建。
 ```
 
-Your repository: <code class="aapsb-repoUrl"></code>
+您的仓库：<code class="aapsb-repoUrl"></code>
 
-Check this name before you use the buttons below: the page remembers the name from your last visit.
+使用下面的按钮之前，请检查这个名称：此页面会记住您上次访问时的名称。
 
-<a class="aapsb-btn" id="aapsb-createRepo" target="_blank" rel="noopener">Create my private repository</a>
+<a class="aapsb-btn" id="aapsb-createRepo" target="_blank" rel="noopener">创建我的私有仓库</a>
 
-On the GitHub page that opens, everything is already filled in: the template `nightscout/aaps-builder`, your account as owner, the name of your repository, and **Private**. Do not change anything, and leave **Include all branches** unticked.
+在打开的 GitHub 页面上，所有内容都已填好：模板 `nightscout/aaps-builder`、作为所有者的您的账户、您的仓库名称，以及 **Private**（私有）。请不要更改任何内容，并保持 **Include all branches** 为未勾选状态。
 
-1. Click the green **Create repository** button.
-2. GitHub shows your new repository with a folder `.github` and a file `README.md`: the build workflow is in it. Come back to this page for step 2.
+1. 点击绿色的 **Create repository** 按钮。
+2. GitHub 会显示您的新仓库，其中有一个 `.github` 文件夹和一个 `README.md` 文件：构建工作流就在里面。然后回到此页面进行第 2 步。
 
 ```{admonition} Your new repository is empty (no files)?
 :class: warning
 
-It was not created from the template. Delete it (**Settings** → bottom of the page → **Delete this repository**), then tap **Create my private repository** again.
+它不是用模板创建的。请删除它（**Settings** → 页面底部 → **Delete this repository**），然后再次点击 **创建我的私有仓库**。
 ```
 
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-You already have your repository: close the GitHub tab and go on with this page. If your key is already in it, continue with [step 4](#aaps-builder-setup-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+您已经有自己的仓库了：请关闭 GitHub 标签页，继续使用此页面。如果您的密钥已经在仓库中，请继续[第 4 步](#aaps-builder-setup-step4)。请参阅[故障排除](#aaps-builder-ts-repo-exists)。
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">更新您的副本（已有的 AAPS Builder 仓库）</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Your `KEYSTORE_SET` secret stays as it is.
+构建步骤会为您自动更新：每次构建时，您的仓库都会运行 AAPS 开发者在 nightscout/aaps-builder 中发布的版本，您的仓库中什么都不会改变。只有当[文档更新与变更](../Maintenance/DocumentationUpdate.md)中发布通知时（例如新增构建变体），或者您的仓库是用此页面的较早版本或旧模板创建的（此时只需更新一次），您才需要替换工作流文件。您的 `KEYSTORE_SET` secret 保持不变。
 
-1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
+1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">打开最新的工作流</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
-2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
+   在电脑上，请点击文件右上角的 **复制图标**（“Copy raw file”）。在手机上，请改为打开<a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">纯文本版本</a>，长按文字 → **全选** → **复制**。
+2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">打开我的工作流文件</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
-3. Replace the whole text with the copied workflow (on a phone: press and hold → **Select all** → **Paste**), then click **Commit changes…** twice. The first line of the file shows its version.
+   在 <code class="aapsb-repoUrl"></code> 中打开 `.github/workflows/build.yml`。点击文件右上角的 **⋯** 菜单，然后点击 **Edit file… In place**（在电脑上，请点击铅笔图标）。
+3. 用复制的工作流替换全部文字（在手机上：长按 → **全选** → **粘贴**），然后点击两次 **Commit changes…**。文件的第一行显示它的版本。
 
 </div>
 
 (aaps-builder-setup-step2)=
 
-## Step 2 – Your signing key
+## 第 2 步 – 您的签名密钥
 
-The app must be signed with your own key. Always use the same key, otherwise you have to uninstall AAPS (and lose its settings) to update. Choose one of the two tabs.
+应用必须用您自己的密钥签名。请始终使用同一个密钥，否则更新时您必须卸载 AAPS（并丢失它的设置）。请选择两个标签页中的一个。
 
 `````{tab-set}
 
-````{tab-item} I already have a keystore
-For example from Android Studio (.jks).
+````{tab-item} 我已有密钥库
+例如来自 Android Studio（.jks）。
 
-<label class="aapsb-label" for="aapsb-ksFile">Keystore file</label>
+<label class="aapsb-label" for="aapsb-ksFile">密钥库文件</label>
 <input type="file" id="aapsb-ksFile" accept=".jks,.keystore,.p12,.pfx,application/octet-stream">
 
-<label class="aapsb-label" for="aapsb-ksPass">Keystore password</label>
+<label class="aapsb-label" for="aapsb-ksPass">密钥库密码</label>
 <input class="aapsb-input" type="password" id="aapsb-ksPass" autocomplete="off">
 
-<label class="aapsb-label" for="aapsb-ksAlias">Key alias</label>
+<label class="aapsb-label" for="aapsb-ksAlias">密钥别名</label>
 <select class="aapsb-input" id="aapsb-ksAliasSel" hidden></select>
 <input class="aapsb-input" type="text" id="aapsb-ksAlias" autocomplete="off" spellcheck="false" placeholder="key0">
 
-<label class="aapsb-check"><input type="checkbox" id="aapsb-samePass" checked> Key password is the same as the keystore password</label>
+<label class="aapsb-check"><input type="checkbox" id="aapsb-samePass" checked> 密钥密码与密钥库密码相同</label>
 
 <div id="aapsb-keyPassWrap" hidden>
 
-<label class="aapsb-label" for="aapsb-keyPass">Key password</label>
+<label class="aapsb-label" for="aapsb-keyPass">密钥密码</label>
 <input class="aapsb-input" type="password" id="aapsb-keyPass" autocomplete="off">
 
 </div>
 
-<button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
+<button class="aapsb-btn" type="button" id="aapsb-haveGo">检查并继续</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
 ````
 
-````{tab-item} Create a new key
-First time building AAPS? A new key is created here in your browser. Nothing is sent anywhere.
+````{tab-item} 创建新密钥
+第一次构建 AAPS？新密钥会在这里、在您的浏览器中创建。不会发送到任何地方。
 
-<label class="aapsb-label" for="aapsb-newPass">Choose a password (at least 8 characters, no accented letters)</label>
+<label class="aapsb-label" for="aapsb-newPass">选择一个密码（至少 8 个字符，不要使用带重音符号的字母）</label>
 <input class="aapsb-input" type="password" id="aapsb-newPass" autocomplete="new-password">
 
-<label class="aapsb-label" for="aapsb-newPass2">Repeat the password</label>
+<label class="aapsb-label" for="aapsb-newPass2">再次输入密码</label>
 <input class="aapsb-input" type="password" id="aapsb-newPass2" autocomplete="new-password">
 
-<button class="aapsb-btn" type="button" id="aapsb-newGo">Create key</button> <span class="aapsb-msg" id="aapsb-newMsg"></span>
+<button class="aapsb-btn" type="button" id="aapsb-newGo">创建密钥</button> <span class="aapsb-msg" id="aapsb-newMsg"></span>
 
 <div class="aapsb-box" id="aapsb-backupBox" hidden>
 
-**Save a backup of your key!**
+**请保存密钥的备份！**
 
-Download the file. Keep these three together, somewhere safe off your phone (e.g. your own cloud storage):
+下载该文件。请把以下三样东西放在一起，保存在手机以外的安全地方（例如您自己的云存储）：
 
-- the file `aaps-keystore.jks`
-- your password
-- the alias of the key: **`key0`**
+- 文件 `aaps-keystore.jks`
+- 您的密码
+- 密钥的别名：**`key0`**
 
-You will need all three if you ever build AAPS another way, e.g. with Android Studio.
+如果您以后用其他方式构建 AAPS（例如使用 Android Studio），这三样都需要。
 
-<button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (aaps-keystore.jks)</button>
+<button class="aapsb-btn" type="button" id="aapsb-downloadKs">下载备份（aaps-keystore.jks）</button>
 
 </div>
 ````
 
 `````
 (aaps-builder-setup-step3)=
-## Step 3 – Give the key to your repository
-<span id="aapsb-s3wait">Finish step 2 first.</span>
+## 第 3 步 – 把密钥交给您的仓库
+<span id="aapsb-s3wait">请先完成第 2 步。</span>
 
 <div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Opens: <code class="aapsb-repoUrl"></code> Getting "Page not found" (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise your username or repository name in step 1 does not match your repository: check them on github.com and type them in step 1. 2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Copy and paste the name first, then the long code. 4. Tap "Add secret". Done, you never need to do this again.
+  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">打开 secret 页面</a> 打开：<code class="aapsb-repoUrl"></code> 出现“Page not found”（404）？请先检查您是否已在此浏览器中登录 github.com：未登录时，GitHub 对私有仓库显示 404。否则，第 1 步中的用户名或仓库名称与您的仓库不一致：请在 github.com 上核对，并在第 1 步中输入正确的名称。 2. 点击“复制名称”，然后把它粘贴到小的“Name”字段中：`KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">复制名称</button> 3. 点击“复制 secret”，然后把这段长代码粘贴到大的“Secret”框中：<code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">复制 secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> secret 是一段很长的代码（几千个字符），而不是 KEYSTORE_SET 这个词。请先复制并粘贴名称，再复制并粘贴长代码。 4. 点击“Add secret”。完成，您以后不需要再做这一步。
 </div>
 (aaps-builder-setup-step4)=
-## Step 4 – Build the app
+## 第 4 步 – 构建应用
 
-1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
+1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">打开构建页面</a>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+   打开：<code class="aapsb-repoUrl"></code>
 
-   Getting "Page not found" (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise your username or repository name in step 1 does not match your repository: check them on github.com and type them in step 1. The GitHub app opened instead? Tap "RUN WORKFLOW", check the version and variant, and tap "RUN WORKFLOW" again. If the app still shows "Nothing to see here", pull the list down to see your build.
-2. If asked, click the green button to enable workflows.
-The list of workflows shows two entries: use "Build AAPS". Ignore "AAPS Builder": it holds the build steps and has no "Run workflow" button.
-3. Click "Run workflow", then the green "Run workflow" button. "latest" builds the newest AAPS version. ***tip:*** *you can build another version by typing its [tag](https://github.com/nightscout/AndroidAPS/tags) name instead of "latest"*
-4. Wait about 15–30 minutes. A green check means it is done.
-Want an e-mail when the build is done? GitHub only e-mails you when a build fails. To also get one when it succeeds: on github.com, open your profile picture → Settings → Notifications → System → Actions, and untick "Only notify for failed workflows".
+   出现“Page not found”（404）？请先检查您是否已在此浏览器中登录 github.com：未登录时，GitHub 对私有仓库显示 404。否则，第 1 步中的用户名或仓库名称与您的仓库不一致：请在 github.com 上核对，并在第 1 步中输入正确的名称。 打开的是 GitHub 应用？点击“RUN WORKFLOW”，检查版本和变体，然后再次点击“RUN WORKFLOW”。如果应用仍然显示“Nothing to see here”，请向下拉动列表以显示您的构建。
+2. 如果有提示，请点击绿色按钮启用工作流。
+工作流列表中有两项：请使用“Build AAPS”。请忽略“AAPS Builder”：它保存构建步骤，没有“Run workflow”按钮。
+3. 点击“Run workflow”，然后点击绿色的“Run workflow”按钮。 “latest”会构建最新的 AAPS 版本。***提示：****您可以输入其他版本的 [tag](https://github.com/nightscout/AndroidAPS/tags)（标签）名称来代替“latest”，从而构建该版本*
+4. 请等待大约 15–30 分钟。出现绿色对勾表示构建完成。
+想在构建完成时收到电子邮件？ GitHub 只在构建失败时给您发电子邮件。如果构建成功时也想收到邮件：在 github.com 上，打开您的头像 → Settings → Notifications → System → Actions，然后取消勾选“Only notify for failed workflows”。
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
 
-1. Open your repository and check that it has a folder `.github` with the file `workflows/build.yml`. If the repository is empty, it was not created from the template: delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-setup-step1) again with the button.
-2. The file is there, but GitHub shows "This workflow does not exist": see [troubleshooting](#aaps-builder-ts-workflow-not-found).
-3. Open the Actions tab. If it says workflows are disabled, click the green button to enable them. Then click "Build AAPS" in the list.
+1. 请打开您的仓库，检查其中是否有 `.github` 文件夹和 `workflows/build.yml` 文件。如果仓库是空的，说明它不是用模板创建的：请删除它（**Settings** → 页面底部 → **Delete this repository**），然后用按钮重新执行[第 1 步](#aaps-builder-setup-step1)。
+2. 文件存在，但 GitHub 显示“This workflow does not exist”：请参阅[故障排除](#aaps-builder-ts-workflow-not-found)。
+3. 打开 Actions 标签页。如果显示工作流已被禁用，请点击绿色按钮启用它们。然后点击列表中的“Build AAPS”。
 ```
 
 (aaps-builder-setup-step5)=
 
-## Step 5 – Install on your phone
+## 第 5 步 – 在手机上安装
 
 ```{admonition} Before every update: back up your settings!
 :class: warning
 
-1. In AAPS: Maintenance → Export settings. (Do this regularly anyway, e.g. after a profile change or once a month.)
-2. Copy the exported file OFF the phone, e.g. to Google Drive or Dropbox. A backup that only lives on the phone is lost together with the phone.
-3. Keep the APK files and several older exports there too. Then you can always go back.
+1. 在 AAPS 中：维护 → 导出设置。（无论如何都应定期这样做，例如在更改配置文件后或每月一次。）
+2. 请把导出的文件复制到手机以外的地方，例如 Google Drive 或 Dropbox。只保存在手机上的备份会和手机一起丢失。
+3. 也请把 APK 文件和几个较早的导出文件保存在那里。这样您随时都可以回到以前的版本。
 
-[How to export settings](#ExportImportSettings-Settings-Export) · [AAPS FAQ: how to organize backups](#FAQ-organize-backups)
+[如何导出设置](#ExportImportSettings-Settings-Export) · [AAPS 常见问题：如何管理备份](#FAQ-organize-backups)
 ```
 
-1. Open this page on your phone, in the web browser (Chrome). Log in to github.com if asked.
-2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openRuns" target="_blank" rel="noopener">Open my builds</a>
+1. 请在手机的网页浏览器（Chrome）中打开此页面。如果需要，请登录 github.com。
+2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openRuns" target="_blank" rel="noopener">打开我的构建</a>
 
-   The GitHub app opened instead? It cannot download builds. In the app, open the newest build and tap "Artifacts ↗", or tap the share icon and choose Chrome (or "Copy link", then paste the link in Chrome's address bar). Continue in Chrome.
+   打开的是 GitHub 应用？它无法下载构建。在应用中，打开最新的构建并点击“Artifacts ↗”，或者点击分享图标并选择 Chrome（或选择“复制链接”，然后把链接粘贴到 Chrome 的地址栏中）。然后在 Chrome 中继续。
 
-   Getting "Page not found" (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise your username or repository name in step 1 does not match your repository: check them on github.com and type them in step 1.
+   出现“Page not found”（404）？请先检查您是否已在此浏览器中登录 github.com：未登录时，GitHub 对私有仓库显示 404。否则，第 1 步中的用户名或仓库名称与您的仓库不一致：请在 github.com 上核对，并在第 1 步中输入正确的名称。
 
-   To stop GitHub links opening in the app: Android Settings → Apps → GitHub → Open by default → turn off "Open supported links".
-3. Tap the newest build with a green check ✅.
-4. Scroll down to the build summary and tap the big link "📱 Download AAPS …" (or scroll further down to "Artifacts" and tap aaps-….apk). Scroll with your finger on the text, not on the diagram of the build steps.
-5. When the download is done, tap the file and choose Install. If asked, allow installing apps from this source.
-6. aaps-wear-….apk is for a smartwatch. Skip it if you do not use one.
+   要让 GitHub 链接不再在应用中打开：Android 设置 → 应用 → GitHub → 默认打开 → 关闭“打开支持的链接”。
+3. 点击最新的带绿色对勾 ✅ 的构建。
+4. 向下滚动到构建摘要，然后点击大的链接“📱 Download AAPS …”（或者继续向下滚动到“Artifacts”，然后点击 aaps-….apk）。请用手指在文字上滚动，不要在构建步骤的图上滚动。
+5. 下载完成后，点击该文件并选择“安装”。如果系统询问，请允许安装来自此来源的应用。
+6. aaps-wear-….apk 用于智能手表。如果您不使用智能手表，请跳过它。
 
-The APK is not shown under "Code" in your repository, only on the build page. It is kept for 14 days.
+APK 不会显示在您仓库的“Code”下，只显示在构建页面上。它会保留 14 天。
 
-New AAPS version? Back up your settings, then build it with [step 4](#aaps-builder-setup-step4). Your repository never builds anything by itself.
+有新的 AAPS 版本？请先备份您的设置，然后用[第 4 步](#aaps-builder-setup-step4)构建它。您的仓库永远不会自己构建任何东西。
 
 (aaps-builder-setup-step6)=
 
-## Step 6 – Optional: get the app in Google Drive
+## 第 6 步 – 可选：在 Google Drive 中获取应用
 
-Want the APK to show up in your Google Drive (kept forever)? Add one more secret, GDRIVE_OAUTH2. This page gets it from Google for you. AAPS can then only see and change the files it creates in your Google Drive, nothing else.
+想让 APK 出现在您的 Google Drive 中（永久保存）？再添加一个 secret：GDRIVE_OAUTH2。此页面会为您从 Google 获取它。这样 AAPS 只能查看和更改它自己在您的 Google Drive 中创建的文件，不能访问其他任何内容。
 
-1. <a class="aapsb-btn" id="aapsb-googleAuth" target="_blank" rel="noopener">Connect Google Drive</a>
+1. <a class="aapsb-btn" id="aapsb-googleAuth" target="_blank" rel="noopener">连接 Google Drive</a>
 
-   Google opens in a new tab. Choose your Google account and allow AAPS to see and change its own files. If Google says the app is not verified, tap "Advanced", then "Go to …".
-2. Then the new tab shows an error like **"This site can't be reached"** or **"127.0.0.1 refused to connect"**. **This is expected.** Google's answer is in the address of that tab.
+   Google 会在新标签页中打开。请选择您的 Google 账户，并允许 AAPS 查看和更改它自己的文件。如果 Google 提示该应用未经验证，请点击“高级”，然后点击“转至……”。
+2. 然后新的标签页会显示错误，例如 **“无法访问此网站”**（This site can't be reached）或 **“127.0.0.1 拒绝了连接请求”**（127.0.0.1 refused to connect）。**这是正常的。**Google 的回复就在该标签页的地址中。
 
-   Tap the address bar of that tab, then the copy icon next to the address (on a computer: select the whole address and copy it). It starts with `http://127.0.0.1:47913/`. Come back to this page within a few minutes: the answer is only valid for a short time.
-3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
+   点击该标签页的地址栏，然后点击地址旁边的复制图标（在电脑上：选中整个地址并复制）。地址以 `http://127.0.0.1:47913/` 开头。请在几分钟内回到此页面：该回复只在很短的时间内有效。
+3. <label class="aapsb-label" for="aapsb-googleUrl">在此粘贴复制的地址</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">获取 GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>
 
-4. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets2" target="_blank" rel="noopener">Open the secrets page</a>
+4. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets2" target="_blank" rel="noopener">打开 secret 页面</a>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+   打开：<code class="aapsb-repoUrl"></code>
 
-   Getting "Page not found" (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise your username or repository name in step 1 does not match your repository: check them on github.com and type them in step 1.
-5. Tap "Copy name", then paste it into the small "Name" field: `GDRIVE_OAUTH2` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="gdrive">Copy name</button>
-6. Tap "Copy secret", then paste the code into the big "Secret" box: <code id="aapsb-gdrivePreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="gdriveValue">Copy secret</button> <span class="aapsb-msg" id="aapsb-gdriveCopyMsg"></span>
-7. Tap "Add secret".
+   出现“Page not found”（404）？请先检查您是否已在此浏览器中登录 github.com：未登录时，GitHub 对私有仓库显示 404。否则，第 1 步中的用户名或仓库名称与您的仓库不一致：请在 github.com 上核对，并在第 1 步中输入正确的名称。
+5. 点击“复制名称”，然后把它粘贴到小的“Name”字段中：`GDRIVE_OAUTH2` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="gdrive">复制名称</button>
+6. 点击“复制 secret”，然后把代码粘贴到大的“Secret”框中：<code id="aapsb-gdrivePreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="gdriveValue">复制 secret</button> <span class="aapsb-msg" id="aapsb-gdriveCopyMsg"></span>
+7. 点击“Add secret”。
 
 </div>
 
 ```{admonition} Already have a GDRIVE_OAUTH2 value?
 :class: dropdown
 
-A value from the AAPS preparation page of the other browser build works too: open the secrets page, add the name `GDRIVE_OAUTH2` and paste your value. See [Save the builds in Google Drive](#aaps-builder-google-drive).
+另一种浏览器构建的 AAPS 准备页面得到的值也可以使用：打开 secret 页面，添加名称 `GDRIVE_OAUTH2` 并粘贴您的值。请参阅[把构建保存到 Google Drive](#aaps-builder-google-drive)。
 ```
 
-Next build, the APKs are also saved in Google Drive in the folder AAPS/&lt;version&gt;.
+下一次构建时，APK 也会保存到 Google Drive 的 AAPS/&lt;version&gt; 文件夹中。
 
-If you do not build for 6 months, or change your Google password, Google stops the access. The build then says so: redo this step.
+如果您 6 个月没有构建，或者更改了 Google 密码，Google 会停止访问权限。构建会提示这一点：请重新执行此步骤。
 
 ----
 
-Everything on this page runs in your browser. Your key and passwords are never sent anywhere except where you paste them yourself. Only your GitHub username is sent to GitHub, to check that it exists. In step 6, the Google answer is sent only to Google, to get GDRIVE_OAUTH2. The build workflow is maintained by the AAPS developers in [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder), based on AAPS Builder (AGPL-3.0).
+此页面上的所有操作都在您的浏览器中运行。您的密钥和密码不会发送到任何地方，除了您自己粘贴它们的地方。只有您的 GitHub 用户名会发送给 GitHub，用于检查它是否存在。在第 6 步中，Google 的回复只会发送给 Google，用于获取 GDRIVE_OAUTH2。构建工作流由 AAPS 开发者在 [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) 中维护，基于 AAPS Builder（AGPL-3.0）。
 
 <div id="aapsb-msgs" hidden>
 
-- <span data-aapsb-msg="copied">Long code copied: paste it in the big "Secret" box, then tap "Add secret".</span>
-- <span data-aapsb-msg="copiedName">Name copied: paste it in the small "Name" field.</span>
-- <span data-aapsb-msg="userOk">✓ GitHub user found.</span>
-- <span data-aapsb-msg="userBad">✗ No GitHub user with this name. Use your username (shown in your GitHub profile), not your e-mail.</span>
-- <span data-aapsb-msg="copiedShort">Copied ✓</span>
-- <span data-aapsb-msg="needUser">Enter your GitHub username in step 1 first.</span>
-- <span data-aapsb-msg="errPipe">Passwords and alias cannot contain the character |</span>
-- <span data-aapsb-msg="errNoFile">Choose your keystore file.</span>
-- <span data-aapsb-msg="errEmpty">Fill in password and alias.</span>
-- <span data-aapsb-msg="errPass">Wrong keystore password.</span>
-- <span data-aapsb-msg="errKeyPass">Wrong key password.</span>
-- <span data-aapsb-msg="errAlias">Alias not found in the keystore. Available: {aliases}</span>
-- <span data-aapsb-msg="errFormat">This does not look like a keystore file.</span>
-- <span data-aapsb-msg="okHave">Keystore OK! Continue with step 3.</span>
-- <span data-aapsb-msg="okHaveUnchecked">Keystore read. The password will be checked when you build. Continue with step 3.</span>
-- <span data-aapsb-msg="errShort">The password must be at least 8 characters.</span>
-- <span data-aapsb-msg="errAscii">Use only a–z, A–Z, 0–9 and symbols such as ! ? # – no spaces, no accented letters and not |</span>
-- <span data-aapsb-msg="errMatch">The passwords do not match.</span>
-- <span data-aapsb-msg="working">Creating key…</span>
-- <span data-aapsb-msg="okNew">Key created. Download the backup below, then continue with step 3.</span>
-- <span data-aapsb-msg="gNoUrl">Paste the whole address of the Google tab first.</span>
-- <span data-aapsb-msg="gNoCode">This address has no answer from Google. Copy the whole address of the tab that shows the error, starting with http://127.0.0.1:47913/</span>
-- <span data-aapsb-msg="gDenied">Google access was not allowed. Tap "Connect Google Drive" again and allow access.</span>
-- <span data-aapsb-msg="gOldUrl">This address belongs to an older attempt. Tap "Connect Google Drive" again and use the new address.</span>
-- <span data-aapsb-msg="gWorking">Asking Google…</span>
-- <span data-aapsb-msg="gFailed">Google did not accept it ({error}). The answer is valid only for a few minutes and only once: tap "Connect Google Drive" again.</span>
-- <span data-aapsb-msg="gNoRefresh">Google sent no long-term access. Tap "Connect Google Drive" again.</span>
-- <span data-aapsb-msg="gOk">GDRIVE_OAUTH2 is ready. Add it as a secret below.</span>
-- <span data-aapsb-msg="gCopied">Code copied: paste it in the big "Secret" box, then tap "Add secret".</span>
+- <span data-aapsb-msg="copied">长代码已复制：请把它粘贴到大的“Secret”框中，然后点击“Add secret”。</span>
+- <span data-aapsb-msg="copiedName">名称已复制：请把它粘贴到小的“Name”字段中。</span>
+- <span data-aapsb-msg="userOk">✓ 已找到 GitHub 用户。</span>
+- <span data-aapsb-msg="userBad">✗ 没有这个名称的 GitHub 用户。请使用您的用户名（显示在您的 GitHub 个人资料中），不要使用电子邮件。</span>
+- <span data-aapsb-msg="copiedShort">已复制 ✓</span>
+- <span data-aapsb-msg="needUser">请先在第 1 步中输入您的 GitHub 用户名。</span>
+- <span data-aapsb-msg="errPipe">密码和别名不能包含字符 |</span>
+- <span data-aapsb-msg="errNoFile">请选择您的密钥库文件。</span>
+- <span data-aapsb-msg="errEmpty">请填写密码和别名。</span>
+- <span data-aapsb-msg="errPass">密钥库密码错误。</span>
+- <span data-aapsb-msg="errKeyPass">密钥密码错误。</span>
+- <span data-aapsb-msg="errAlias">在密钥库中找不到该别名。可用的别名：{aliases}</span>
+- <span data-aapsb-msg="errFormat">这看起来不是密钥库文件。</span>
+- <span data-aapsb-msg="okHave">密钥库正常！请继续第 3 步。</span>
+- <span data-aapsb-msg="okHaveUnchecked">已读取密钥库。密码会在构建时检查。请继续第 3 步。</span>
+- <span data-aapsb-msg="errShort">密码至少需要 8 个字符。</span>
+- <span data-aapsb-msg="errAscii">只能使用 a–z、A–Z、0–9 和符号，例如 ! ? # 等符号，不能有空格、带重音符号的字母，也不能有 |</span>
+- <span data-aapsb-msg="errMatch">两次输入的密码不一致。</span>
+- <span data-aapsb-msg="working">正在创建密钥……</span>
+- <span data-aapsb-msg="okNew">密钥已创建。请下载下面的备份，然后继续第 3 步。</span>
+- <span data-aapsb-msg="gNoUrl">请先粘贴 Google 标签页的完整地址。</span>
+- <span data-aapsb-msg="gNoCode">这个地址中没有 Google 的回复。请复制显示错误的那个标签页的完整地址，它以 http://127.0.0.1:47913/ 开头</span>
+- <span data-aapsb-msg="gDenied">未允许 Google 访问。请再次点击“连接 Google Drive”并允许访问。</span>
+- <span data-aapsb-msg="gOldUrl">这个地址属于较早的一次尝试。请再次点击“连接 Google Drive”并使用新的地址。</span>
+- <span data-aapsb-msg="gWorking">正在询问 Google……</span>
+- <span data-aapsb-msg="gFailed">Google 没有接受（{error}）。该回复只在几分钟内有效，并且只能使用一次：请再次点击“连接 Google Drive”。</span>
+- <span data-aapsb-msg="gNoRefresh">Google 没有发送长期访问权限。请再次点击“连接 Google Drive”。</span>
+- <span data-aapsb-msg="gOk">GDRIVE_OAUTH2 已就绪。请在下面把它添加为 secret。</span>
+- <span data-aapsb-msg="gCopied">代码已复制：请把它粘贴到大的“Secret”框中，然后点击“Add secret”。</span>
 
 </div>
 

@@ -57,7 +57,7 @@ Actions that can be triggered from a client: **bolus**, **carbs / eCarbs**, **te
 - The **master** runs the normal `full` **AAPS** build and is connected to your pump.
 - The **master** uses **NSClientV3** with your Nightscout and is showing *connected*. Give it an **admin token** of your Nightscout: with it the master can make a token of its own for each client and show it to the client as a QR code.
 - The **client** runs **[AAPSClient](AapsClient.md)** (or **AAPSClient2** / **AAPSClient3** for further patients — see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). Deve usare lo **stesso** Nightscout. If you set it up with the master's QR code, the client gets its Nightscout address and token from the master; otherwise set up **NSClientV3** on it yourself first.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. While client control is on, **AAPS** keeps websockets on, on the master and on paired clients. Your Nightscout host must support websockets.
+- I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni. Un comando è valido solo per pochi secondi: senza websocket non riesce invece di arrivare in ritardo. While client control is on, **AAPS** keeps websockets on, on the master and on paired clients. Il tuo host di Nightscout deve supportare i websocket.
 ```
 
 Pairing and synchronization are two different things:
@@ -134,7 +134,7 @@ Point the camera at the code. The client shows what the code does — the Nights
 
 ```{admonition} Scanning is available on Android
 :class: note
-A computer without camera: use the PIN there.
+Un computer senza fotocamera: lì usa il PIN.
 ```
 
 #### Inserire il PIN
@@ -336,11 +336,11 @@ If a client is restored from a backup that rolls its command counter backwards, 
 
 For Nightscout / synchronization problems first see [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Associazione
 
-**The QR code options cannot be chosen in the New client dialog**
+**Le opzioni con codice QR non si possono scegliere nella finestra Nuovo client**
 
-The dialog says why:
+La finestra ne spiega il motivo:
 
 - *Not an admin token*: give the master an admin token of your Nightscout, or add the client with the **PIN**.
 - *Not connected*: wait until the master shows *connected* in **NSClientV3**.
@@ -353,19 +353,19 @@ Uno dei tuoi token Nightscout si chiama `aaps-` più questo nome. Scegli un altr
 
 Choose another name, or remove that client first.
 
-**The client says "This code is from another AAPS version"**
+**Il client dice "Questo codice è di un'altra versione di AAPS"**
 
 Master e client devono usare la **stessa** versione di **AAPS**. Update the older one.
 
-**The client says "This code has expired"**
+**Il client dice "Questo codice è scaduto"**
 
 A code that pairs works for about two minutes. Add the client again on the master to get a new code.
 
-**The client says "This phone is paired already"**
+**Il client dice "Questo telefono è già accoppiato"**
 
 Unpair it first (**Manage → Pair with master → Unpair**), then scan again. A **Nightscout only** code works on a paired phone too.
 
-**Pairing is cancelled with "The pairing secret could not be stored"**
+**L'accoppiamento viene annullato con "Impossibile salvare il segreto di accoppiamento"**
 
 Nothing was changed. Avvia di nuovo l'accoppiamento. Se continua a non riuscire, riavvia **AAPSClient** e prova ancora una volta.
 
@@ -387,7 +387,7 @@ Controlla che:
 - entrambi i telefoni siano collegati in **NSClientV3** allo stesso sito Nightscout,
 - i **websockets** siano attivi su entrambi i telefoni.
 
-I websockets sono **obbligatori** per il controllo remoto da **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+I websockets sono **obbligatori** per il controllo remoto da **AAPSClient**. Se la connessione websocket cade spesso, il controllo remoto non funziona. Vedi [Risoluzione problemi di NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 **Il master rifiuta un comando**
 
@@ -399,15 +399,15 @@ Questo è normale in [modalità protetta](#client-master-control-hardened-mode).
 
 ### Token e impostazioni di Nightscout
 
-**The client says "The master refused it: this phone writes to Nightscout with another token than its own"**
+**Il client dice "Il master l'ha rifiutato: questo telefono scrive su Nightscout con un token diverso dal suo"**
 
 The client used its own Nightscout token before and now writes with another one, for example after a token was typed into its Nightscout settings. Remove the client on the master and add it again (see [The client's own Nightscout token](#client-master-control-own-token)).
 
-**The client's card shows "Uses the Nightscout token …" in red**
+**La scheda del client mostra in rosso "Usa il token Nightscout …"**
 
 The client still writes with a token that has more rights than it needs. Dopo l'accoppiamento il master invia al client il suo token, ma solo se il master ha un token admin. Controlla il token del master, oppure configura di nuovo il client con un codice QR.
 
-**The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
+**Il log di NSClient sul client mostra "✕ SETTINGS … refused" e le sue impostazioni non seguono più il master**
 
 Somebody else wrote the master's settings document, or the master has a new key (for example after its data was cleared). Un client accoppiato riceve da solo la nuova chiave la prossima volta che si collega a Nightscout. A phone that only reads Nightscout needs the master's QR code again (**Read Nightscout only → show the code**).
 

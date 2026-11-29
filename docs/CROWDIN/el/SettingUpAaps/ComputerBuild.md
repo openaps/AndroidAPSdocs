@@ -29,7 +29,7 @@
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                     | δοκιμάστηκε έως Quail 4                               | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                     | δοκιμάστηκε έως Quail 4                               | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                     | δοκιμάστηκε έως Quail 4                               | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                    | Latest                                                | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                    | Τελευταία                                             | 9.8    | 21  |
 
 Η «προτεινόμενη έκδοση» περιέχει ήδη την κατάλληλη έκδοση JVM. Η προτεινόμενη έκδοση είναι επίσης η ελάχιστη έκδοση που μπορείτε να χρησιμοποιήσετε για το build του **AAPS**. **ΔΕΝ** θα μπορείτε να κάνετε build με έκδοση παλαιότερη από την «προτεινόμενη». Αν χρησιμοποιείτε άλλη έκδοση, μπορεί να έχετε προβλήματα που σχετίζονται με την έκδοση του JVM. Δείτε τη σελίδα [Αντιμετώπιση προβλημάτων του Android Studio](#troubleshooting_androidstudio-uncommitted-changes) για να λύσετε αυτά τα προβλήματα. Αν η τρέχουσα έκδοση του Android Studio δεν υπάρχει στον πίνακα, πρέπει πρώτα να την ενημερώσετε.
 
@@ -41,27 +41,27 @@
 <tbody>
   <tr>
     <th class="tg-baqh">Λειτουργικό σύστημα (μόνο 64 bit)</th>
-    <td class="tg-baqh">Windows 10 or higher</td>
-    <td class="tg-baqh">macOS 12 or higher</td>
-    <td class="tg-baqh">Any Linux distribution that supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 or later</td>
+    <td class="tg-baqh">Windows 10 ή νεότερα</td>
+    <td class="tg-baqh">macOS 12 ή νεότερο</td>
+    <td class="tg-baqh">Οποιαδήποτε διανομή Linux που υποστηρίζει Gnome, KDE ή Unity DE,&nbsp;&nbsp;GNU C Library (glibc) 2.31 ή νεότερη</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">CPU (μόνο 64 bit)</th>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">virtualization support</a> (Intel VT-x or AMD-V) enabled in the BIOS</td>
-    <td class="tg-baqh">Apple Silicon (M1 or newer), or 6th generation Intel Core or newer (support for Intel Macs is being phased out)</td>
-    <td class="tg-baqh">x86_64 CPU from 2017 or newer (Intel 8th generation Core i5, AMD Ryzen, or newer) with virtualization support (Intel VT-x or AMD-V) enabled in the BIOS</td>
+    <td class="tg-baqh">CPU x86_64 από το 2017 ή νεότερη (Intel Core i5 8ης γενιάς, AMD Ryzen ή νεότερη) με <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">υποστήριξη εικονικοποίησης</a> (Intel VT-x ή AMD-V) ενεργοποιημένη στο BIOS</td>
+    <td class="tg-baqh">Apple Silicon (M1 ή νεότερο), ή Intel Core 6ης γενιάς ή νεότερο (η υποστήριξη για Mac με Intel σταματά σταδιακά)</td>
+    <td class="tg-baqh">CPU x86_64 από το 2017 ή νεότερη (Intel Core i5 8ης γενιάς, AMD Ryzen ή νεότερη) με υποστήριξη εικονικοποίησης (Intel VT-x ή AMD-V) ενεργοποιημένη στο BIOS</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">RAM</th>
-    <td class="tg-baqh" colspan="3"><p align="center">16GB or more (8GB is the strict minimum for Android Studio alone, 32GB is recommended)</td>
+    <td class="tg-baqh" colspan="3"><p align="center">16GB ή περισσότερη (τα 8GB είναι το απόλυτο ελάχιστο μόνο για το Android Studio, προτείνονται 32GB)</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Δίσκος</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 32GB free space. Συνιστάται SSD.</td>
+    <td class="tg-baqh" colspan="3"><p align="center">Τουλάχιστον 32GB ελεύθερος χώρος. Συνιστάται SSD.</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Ανάλυση οθόνης</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 minimum (1920 x 1080 recommended)<br></td>
+    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 τουλάχιστον (προτείνεται 1920 x 1080)<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
@@ -108,12 +108,12 @@
 (BuildingAaps-steps-for-installing-git)=
 #### Βήματα για την εγκατάσταση του Git
 
-1.  Ελέγξτε αν έχετε ήδη εγκατεστημένο το **Git**. You can do this by typing “git” in the Windows search bar – if you see **“Git bash”** or some other form of Git, it is already installed and you can go straight to [installing Android Studio](#Building-APK-install-android-studio):
+1.  Ελέγξτε αν έχετε ήδη εγκατεστημένο το **Git**. Μπορείτε να το κάνετε αν γράψετε «git» στη γραμμή αναζήτησης των Windows. Αν δείτε το **“Git bash”** ή κάποια άλλη μορφή του Git, είναι ήδη εγκατεστημένο και μπορείτε να πάτε κατευθείαν στην [εγκατάσταση του Android Studio](#Building-APK-install-android-studio):
 
 
 ![Git_installed](../images/Building-the-App/001_check_git_installed.png)
 
-2. If you don’t have Git installed, download and install the latest version for your system from the "Download" section [**here**](https://git-scm.com/downloads). Κάθε πρόσφατη έκδοση του Git πρέπει να δουλεύει. Επιλέξτε τη σωστή έκδοση για το σύστημά σας: Mac, Windows ή Linux.
+2. Αν δεν έχετε εγκατεστημένο το Git, κατεβάστε και εγκαταστήστε την τελευταία έκδοση για το σύστημά σας από την ενότητα "Download" [**εδώ**](https://git-scm.com/downloads). Κάθε πρόσφατη έκδοση του Git πρέπει να δουλεύει. Επιλέξτε τη σωστή έκδοση για το σύστημά σας: Mac, Windows ή Linux.
 
 **Σημείωση για χρήστες Mac:** η σελίδα του Git θα σας ζητήσει επίσης να εγκαταστήσετε ένα επιπλέον πρόγραμμα, το "homebrew", που βοηθά στην εγκατάσταση. Αν εγκαταστήσετε το Git μέσω homebrew, δεν χρειάζεται να αλλάξετε καμία ρύθμιση.
 
@@ -170,7 +170,7 @@
 
 ![Installation_Complete](../images/Building-the-App/015_InstallLadybug.png)
 
-In the last step, click on "Finish" to start Android Studio for the first time.
+Στο τελευταίο βήμα, κάντε κλικ στο "Finish" για να ξεκινήσετε το Android Studio για πρώτη φορά.
 
 ![Completing_Android_Studio_Setup](../images/Building-the-App/016_InstallLadybug.png)
 
@@ -302,7 +302,7 @@ In the last step, click on "Finish" to start Android Studio for the first time.
 
 ![Version_control_Git](../images/Building-the-App/038_SettingsGit.png)
 
-Check if **Android Studio** can automatically locate the correct **Path to Git executable** by clicking the button "Test" (1):
+Ελέγξτε αν το **Android Studio** μπορεί να βρει αυτόματα τη σωστή διαδρομή **Path to Git executable**, κάνοντας κλικ στο κουμπί "Test" (1):
 
 ![Git Executable](../images/Building-the-App/039_GitTest.png)
 
@@ -369,7 +369,7 @@ Check if **Android Studio** can automatically locate the correct **Path to Git e
 
 ```{admonition} WARNING!
 :class: warning
-Σημειώστε κάπου πού είναι αποθηκευμένο το keystore σας. You will need it when you build the next AAPS update!
+Σημειώστε κάπου πού είναι αποθηκευμένο το keystore σας. Θα το χρειαστείτε όταν δημιουργήσετε την επόμενη ενημέρωση του AAPS!
 ```
 
 * Τώρα επιλέξτε έναν απλό κωδικό πρόσβασης (και σημειώστε τον), γράψτε τον στο πεδίο κωδικού (2) και επιβεβαιώστε τον (2).

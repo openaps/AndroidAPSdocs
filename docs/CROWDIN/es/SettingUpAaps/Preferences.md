@@ -28,13 +28,13 @@ En **AAPS** v4, las preferencias están en la pantalla **Ajustes**. Hay tres for
 
 **KEEP**
 
-- By default **AAPS** follows the language of the phone (recommended).
+- Por defecto, **AAPS** usa el idioma del teléfono (recomendado).
 
-- If you want **AAPS** in another language than the phone, choose it here. On Android 13 and newer, **AAPS** registers it as its own app language in Android, so all its screens, the main screen, the widgets and the way numbers are written follow it.
+- Si quieres **AAPS** en otro idioma distinto al del teléfono, elígelo aquí. En Android 13 y versiones más nuevas, **AAPS** lo registra en Android como su propio idioma de la app, así que todas sus pantallas, la pantalla principal, los widgets y la forma de escribir los números lo siguen.
 - The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
 
 - Cuando cambias el idioma, los textos de **AAPS** pasan al nuevo idioma de inmediato. Si algunos textos siguen en el idioma anterior, reinicia **AAPS**.
-- On Android 12 this setting is not shown: **AAPS** always uses the language of the phone.
+- En Android 12 este ajuste no se muestra: **AAPS** siempre usa el idioma del teléfono.
 - Ajuste oculto en el [modo sencillo](#preferences-simple-mode).
 
 (preferences-simple-mode)= **Modo sencillo**
@@ -96,7 +96,7 @@ A custom password or PIN that you never entered counts as no protection: **AAPS*
 
 Obligatoria para poder [exportar los ajustes](../Maintenance/ExportImportSettings.md), porque están cifrados desde la versión 2.7.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Si olvidaste tu contraseña maestra, mira [¿Cómo restablecer la contraseña maestra?](#FAQ-reset-master-password)
 
 **La protección biométrica puede no funcionar en teléfonos OnePlus. Es un problema conocido de OnePlus en algunos teléfonos.**
 
@@ -143,7 +143,7 @@ El **Tiempo de espera de protección** define cuánto tiempo (en segundos) sigue
 
 - Los límites de seguridad se fijan según la edad que eliges en este ajuste.
 - Si empiezas a alcanzar estos límites fijos (como el bolo máximo), es el momento de subir un nivel.
-- It's a bad idea to select higher than real age because it can lead to overdosing by entering the wrong value in the insulin dialog (by skipping the decimal separator, for example).
+- Es mala idea elegir una edad mayor que la real, porque puede llevar a una sobredosis si se introduce un valor incorrecto en el diálogo de insulina (por ejemplo, si se olvida el separador decimal).
 - Si quieres saber los números concretos de estos límites de seguridad fijos, busca la función del algoritmo que usas en [esta página](../DailyLifeWithAaps/KeyAapsFeatures.md).
 
 (Preferences-maximum-bolus)=
@@ -282,7 +282,7 @@ Según tus ajustes en [Configuración > APS](../SettingUpAaps/ConfigBuilder.md),
 - [Advanced Meal Assist (OpenAPS AMA)](#Open-APS-features-advanced-meal-assist-ama): estado del algoritmo en 2017
 - [Super Micro Bolus (OpenAPS SMB)](#Open-APS-features-super-micro-bolus-smb): el algoritmo más reciente, recomendado para principiantes
 
-As of [**AAPS** version 3.3](#version3300), the [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md) feature has been moved into OpenAPS SMB.
+Desde la [versión 3.3 de **AAPS**](#version3300), la función [ISF Dinámico](../DailyLifeWithAaps/DynamicISF.md) forma parte de OpenAPS SMB.
 
 ### OpenAPS AMA
 
@@ -379,7 +379,7 @@ Con NSClientV3, todos los programas que suben datos deben usar la API v3 de Nigh
 - En Nightscout, crea un *[token de administrador (Admin)](https://nightscout.github.io/nightscout/security/#create-a-token)* (necesitas [Nightscout 15](https://nightscout.github.io/update/update/) para usar la API V3) e introdúcelo en **Token de acceso de Nightscout** (¡no tu API Secret!). En **AAPSClient** puedes escanear en su lugar el código QR del teléfono principal, que crea un token propio para el cliente. Un cliente emparejado con el PIN recibe su propio token del teléfono principal después del emparejamiento. Consulta [El token de Nightscout propio del cliente](#client-master-control-own-token).
 - Esto permite leer y escribir datos entre el sitio web de Nightscout y **AAPS**.
 - Si te quedas atascado en el Objetivo 1, revisa bien que no haya errores de escritura aquí.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Deja activado «Usar WebSockets» (recomendado). Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos.
 
 (Preferences-nsclient-synchronization)=
 ### KEEP
@@ -418,7 +418,7 @@ El interruptor «**Permitir el control del cliente**» ya no está en estos ajus
 - Para borrar todos los SSID, escribe un espacio en blanco en el campo.
 
 (Preferences-advanced-settings-nsclient)=
-### Advanced settings (NSClientV3)
+### Ajustes avanzados (NSClientV3)
 
 ![Ajustes avanzados de NSClient](../images/preferences/settings_nsclient_advanced.png)
 
@@ -477,21 +477,21 @@ Elige qué servicio de ubicación se debe usar:
 
 Los ajustes se explican por sí mismos.
 
-**Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
+**Anular el modo "No molestar"** (activado por defecto): las alarmas de **AAPS** suenan aunque el teléfono esté en silencio o en «No molestar». Desactívalo si **AAPS** debe respetar esos modos: entonces las alarmas no suenan y, en «No molestar», solo vibran, en el teléfono y en el reloj. Las sugerencias del lazo que llegan durante «No molestar» se muestran sin sonido.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
+Cuando suena una alarma, la pantalla de la alarma ofrece **Silenciar por 5 minutos**, **Silenciar alarma** (la pantalla sigue abierta, así puedes leer el mensaje) y **Silenciar y cerrar**. Si deslizas la notificación de la alarma para quitarla de la barra de notificaciones, la alarma se silencia. Cuando abras **AAPS** más tarde, se mostrará otra vez una alarma que no hayas respondido.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Sonido, volumen y vibración de las alarmas
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Sonido**: los sonidos de las alarmas de **AAPS** vienen incluidos en la app y no se pueden cambiar.
+- **Volumen**: **AAPS** no tiene un ajuste de volumen propio. Con **Anular el modo "No molestar"** activado, las alarmas siguen el volumen de alarma del teléfono. Con el ajuste desactivado, siguen el volumen de las notificaciones.
+- **Aumentar gradualmente el volumen de las notificaciones** (activado por defecto): la alarma empieza a sonar bajo y va subiendo el volumen. Desactívalo para que suene a todo volumen desde el principio.
+- **Vibración**: en los ajustes del teléfono, ve a **Aplicaciones** > **AAPS** > **Notificaciones**. La lista **Alarmas de AAPS** aparece allí después de la primera alarma. Toca una alarma para activar o desactivar su **Vibración**. Mantén estas alarmas activadas.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![Alarmas de AAPS en los ajustes de notificaciones del teléfono](../images/preferences/settings_alarm_channels.png) ![Ajuste de vibración de una alarma de AAPS](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Las alarmas de glucosa (alta, baja, sin datos) vienen de tu app de MCG o de Nightscout: configura su sonido y vibración allí.
 
 (preferences-maintenance-settings)=
 ## Ajustes de mantenimiento
@@ -508,7 +508,7 @@ When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence a
 
 Puedes ayudar a mejorar **AAPS** enviando informes de errores (crash reports) a los desarrolladores.
 
-**Exportación de ajustes desatendida**<br/> Si activas esta función, permites que **AAPS** exporte los ajustes sin que tengas que intervenir. For this the master password is securely stored on your phone (only) at the next manual export. La contraseña guardada se usará durante un máximo de 4 semanas. Pasadas 4 semanas, recibirás un aviso de que la contraseña está a punto de caducar. Durante un periodo de gracia de 1 semana, puedes renovar la contraseña exportando los ajustes de forma manual desde el menú de mantenimiento.
+**Exportación de ajustes desatendida**<br/> Si activas esta función, permites que **AAPS** exporte los ajustes sin que tengas que intervenir. Para ello, la contraseña maestra se guarda de forma segura (solo) en tu teléfono en la siguiente exportación manual. La contraseña guardada se usará durante un máximo de 4 semanas. Pasadas 4 semanas, recibirás un aviso de que la contraseña está a punto de caducar. Durante un periodo de gracia de 1 semana, puedes renovar la contraseña exportando los ajustes de forma manual desde el menú de mantenimiento.
 
 Cuando termina el periodo de gracia de 1 semana, la contraseña guardada caduca y cualquier exportación automática de ajustes se cancela con un aviso al usuario, que le pide volver a introducir la contraseña. Las [(**exportaciones automáticas de ajustes**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) se registrarán en las listas 'Portal de cuidados' y 'Entrada de usuario' de **AAPS**, en Tratamientos.
 

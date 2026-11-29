@@ -9,7 +9,7 @@
 Το **AAPS** δεν είναι διαθέσιμο για λήψη, λόγω των κανονισμών για τις ιατρικές συσκευές. Είναι νόμιμο να κάνετε build της εφαρμογής για δική σας χρήση, αλλά δεν πρέπει να δίνετε αντίγραφο σε άλλους! Δείτε τη σελίδα [Συχνές Ερωτήσεις](../UsefulLinks/FAQ.md) για λεπτομέρειες.
 
 ```{note}
-In case you want to upgrade **AAPS** with a browser for the first time: copy your back-up keystore file to your Google Drive. Μετά ακολουθήστε τη [διαδικασία Δημιουργίας του **AAPS** μέσω browser](../SettingUpAaps/BrowserBuild.md) αντί για αυτόν τον οδηγό. Αντί να δημιουργήσετε νέο keystore, πρέπει να επιλέξετε αυτό που αντιγράψατε από τον υπολογιστή σας.
+Αν θέλετε να αναβαθμίσετε το **AAPS** μέσω browser για πρώτη φορά: αντιγράψτε το αντίγραφο ασφαλείας του αρχείου keystore στο Google Drive σας. Μετά ακολουθήστε τη [διαδικασία Δημιουργίας του **AAPS** μέσω browser](../SettingUpAaps/BrowserBuild.md) αντί για αυτόν τον οδηγό. Αντί να δημιουργήσετε νέο keystore, πρέπει να επιλέξετε αυτό που αντιγράψατε από τον υπολογιστή σας.
 Αυτό είναι υποχρεωτικό μόνο την πρώτη φορά. Στις επόμενες αναβαθμίσεις θα μπορείτε να ακολουθείτε αυτόν τον οδηγό.
 ```
 
@@ -57,7 +57,7 @@ In case you want to upgrade **AAPS** with a browser for the first time: copy you
 
 ![Απόρριψη ανεπιθύμητων αλλαγών](../images/update/CI/GitHubUpdate4.png)
 
-You have now synchronized (updated) your own copy with the latest release of **AAPS**. Μπράβο.
+Τώρα έχετε συγχρονίσει (ενημερώσει) το δικό σας αντίγραφο με την τελευταία έκδοση του **AAPS**. Μπράβο.
 
 ![Το αποθετήριο συγχρονίστηκε](../images/update/CI/GitHubUpdate5.png)
 
@@ -73,17 +73,17 @@ You have now synchronized (updated) your own copy with the latest release of **A
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Keep the branch set to master. In **Select AAPS Version**, check that **4.0.0**, the newest version at the top of the list, is selected. If your fork is not up to date, the preselected version is an older one: if you run the workflow with the form as it opens, you rebuild that older version and your app is not updated. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
+5. Αφήστε τον κλάδο (branch) στο master. Στο **Select AAPS Version** (επιλογή έκδοσης AAPS), ελέγξτε ότι είναι επιλεγμένη η **4.0.0**, η πιο νέα έκδοση, στην κορυφή της λίστας. Αν το fork σας δεν είναι ενημερωμένο, η προεπιλεγμένη έκδοση είναι μια παλιότερη: αν τρέξετε το workflow με τη φόρμα όπως ανοίγει, θα κάνετε ξανά build αυτής της παλιότερης έκδοσης και η εφαρμογή σας δεν θα ενημερωθεί. Επιλέξτε την [παραλλαγή (variant)](#browserbuild-variant) (fullRelease) και μετά πατήστε Run workflow.
 
    ```{note}
-   The list of versions is part of the workflow in your fork. If **4.0.0** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   Η λίστα των εκδόσεων είναι μέρος του workflow στο fork σας. Αν λείπει η **4.0.0**, το fork σας δεν έχει συγχρονιστεί ακόμα: γυρίστε πίσω στην [Ενημέρωση του αποθετηρίου σας στο GitHub](#Update-to-new-version-update-your-repo).
    ```
 
 
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. Θα δείτε το μήνυμα Workflow run was successfully requested. Ανανεώστε τη σελίδα του browser και θα μπορείτε να παρακολουθείτε την πρόοδο του build. Όταν τελειώσει η ενέργεια, το AAPS CI θα δείχνει ένα πράσινο σημάδι ελέγχου (tick). You have successfully built the updated version of **AAPS**. Αυτό σημαίνει ότι τα apk για το Master και το Wear αποθηκεύονται τώρα απευθείας στο Google Drive σας (όπως παρακάτω). Το apk του AAPSClient μπορείτε να το κατεβάσετε από το Github > nightscout > AndroidAPS [εδώ](https://github.com/nightscout/AndroidAPS/releases)
+6. Θα δείτε το μήνυμα Workflow run was successfully requested. Ανανεώστε τη σελίδα του browser και θα μπορείτε να παρακολουθείτε την πρόοδο του build. Όταν τελειώσει η ενέργεια, το AAPS CI θα δείχνει ένα πράσινο σημάδι ελέγχου (tick). Έχετε κάνει με επιτυχία build της ενημερωμένης έκδοσης του **AAPS**. Αυτό σημαίνει ότι τα apk για το Master και το Wear αποθηκεύονται τώρα απευθείας στο Google Drive σας (όπως παρακάτω). Το apk του AAPSClient μπορείτε να το κατεβάσετε από το Github > nightscout > AndroidAPS [εδώ](https://github.com/nightscout/AndroidAPS/releases)
 
 
 ![Παρακολούθηση του workflow](../images/update/CI/GitHubActions4.png)

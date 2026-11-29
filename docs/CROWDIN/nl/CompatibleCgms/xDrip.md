@@ -10,7 +10,7 @@ Zet batterijoptimalisatie uit en sta activiteit op de achtergrond toe voor de xD
 
 Laat geen andere app gegevens (bloedglucose en behandelingen) naar Nightscout uploaden.
 
-→ Hamburger Menu (1) → Settings (2) → Cloud Upload (3) → Nightscout Sync (REST-API) (4) → Switch **OFF** `Enabled` (5)
+→ Hamburger Menu (1) → Settings (2) → Cloud Upload (3) → Nightscout Sync (REST-API) (4) → zet `Enabled` **UIT** (5)
 
 ![xDrip basisinstellingen 1](../images/xDrip_Basic1.png)
 
@@ -34,7 +34,7 @@ Ook de optie `Alert on failures` moet uit staan (10). Anders krijg je elke 5 min
 
 ### **Inter-app Settings** (Broadcast)
 
-If you use AAPS, you must activate broadcasting in xDrip's Inter-App settings so the data is forwarded to AAPS.
+Als je AAPS gebruikt, moet je in xDrip broadcasting aanzetten in de Inter-App settings, zodat de gegevens naar AAPS worden doorgestuurd.
 
 → Hamburger Menu (1) → Settings (2) → Inter-app settings (3) → Broadcast locally **AAN** (4)
 

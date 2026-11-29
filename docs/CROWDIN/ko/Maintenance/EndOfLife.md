@@ -30,7 +30,7 @@
 
 Android는 각 시스템 버전에 **API 레벨**을 부여합니다. API 레벨은 앱이 사용하는 숫자입니다. 예를 들어 API 레벨 30은 Android 11입니다. 아래 표는 AAPS 버전 데이터에 있는 API 레벨을 사용합니다. 각 행의 AAPS 버전은 표시된 API 레벨에 대해 목록에 있는 값입니다. 설치할 수 있는 모든 버전의 전체 목록은 아닙니다.
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+휴대폰에 맞는 AAPS 버전을 고르려면 [릴리스 노트의 Android 버전 안내](#maintenance-android-version-aaps-version)를 사용하십시오.
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
     const label = list => list.length === 1 ? list[0]
-      : list.length === 2 ? `${list[0]} and ${list[1]}`
-      : `${list[0]} to ${list[list.length - 1]}`;
+      : list.length === 2 ? `${list[0]} 및 ${list[1]}`
+      : `${list[0]} ~ ${list[list.length - 1]}`;
     showRows('aaps-eol-versions', groups.reverse().map(g => [label(g.versions), g.endDate]));
     showRows('aaps-eol-android', android.map(entry => [
       entry.minAndroid === entry.maxAndroid
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Could not load AAPS version data. 나중에 다시 시도하십시오.';
+    status.textContent = 'AAPS 버전 데이터를 불러올 수 없습니다. 나중에 다시 시도하십시오.';
   }
 });
 </script>

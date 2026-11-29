@@ -5,17 +5,17 @@ Las dos opciones de almacén de claves (Opción 1 y Opción 2) usan el mismo arc
 ````{admonition} Note
 :class: note
 
-1. Si abres esta página desde dentro de una app (con una vista web), puede que el archivo HTML no se descargue. Please copy the URL and open it in your browser instead:
+1. Si abres esta página desde dentro de una app (con una vista web), puede que el archivo HTML no se descargue. En ese caso, copia la URL y ábrela en tu navegador:
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/download/release-v1.1.2/aaps-ci-preparation.html
 ```
-Or visit the latest release page:
+O visita la página de la última versión:
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/latest
 ```
 
-2. Backup copy hosted on this site:
- - If the external link is also unavailable, you can use this backup file to download.
+2. Copia de respaldo alojada en este sitio:
+ - Si el enlace externo tampoco está disponible, puedes descargar este archivo de respaldo.
 <!--crowdin:disable-->
 
 ```{eval-rst}

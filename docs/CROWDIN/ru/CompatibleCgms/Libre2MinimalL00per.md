@@ -390,7 +390,7 @@ xDrip можно настроить с помощью QR-кода ниже. Ег
 
 (minimallooper-definitions)=
 
-### Definitions
+### Определения
 
 - **BT** - Bluetooth
 

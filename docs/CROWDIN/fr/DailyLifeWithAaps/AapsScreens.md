@@ -342,7 +342,7 @@ Quand **PRÉD** est activé, AAPS dessine ses prédictions en **lignes pointill�
 
 Quand deux prédictions donnent les mêmes valeurs, leurs points se superposent et vous ne voyez qu'une des couleurs (par exemple, RNS par-dessus IA quand la glycémie est stable).
 
-* **COB** line (orange): [carbs on board](CobCalculation.md) (orange is used throughout AAPS for COB and carbs)
+* Ligne **GA** (orange) : [glucides actifs](CobCalculation.md) (l'orange est utilisé partout dans AAPS pour les GA et les glucides)
     
     Cette ligne de prédiction montre comment votre glycémie (et pas les GA eux-mêmes) devrait évoluer sur la base de votre **Profil** actuel, en supposant que les déviations liées à l'absorption des glucides restent constantes. Cette ligne n'apparaît que s'il y a des GA connus.
 
@@ -424,7 +424,7 @@ La plupart des utilisateurs apprécient la configuration suivante pour les graph
 
 * Graph 1 with IOB, BAS
 * Graph 2 with COB, Sensitivity change
-* Graph 3 with Deviations and BGI.
+* Graphique 3 avec Déviations et Impact glycémique.
 
 #### Insuline absolue (ABS)
 
@@ -528,7 +528,7 @@ Certaines [cibles temporaires prédéfinies](#TempTargets-hypo-temp-target) (Hyp
 
 **Heure des glucides** : quand allez-vous manger / avez-vous mangé les glucides.
 
-**Duration**: To be used for ["extended carbs"](ExtendedCarbs.md). Cette ligne est repliée, pour que vous n'y tapiez pas les grammes par erreur : utilisez **-** / **+** pour la changer, ou appuyez sur le chevron pour l'ouvrir et taper une valeur.
+**Durée** : à utiliser pour les [« glucides étendus »](ExtendedCarbs.md). Cette ligne est repliée, pour que vous n'y tapiez pas les grammes par erreur : utilisez **-** / **+** pour la changer, ou appuyez sur le chevron pour l'ouvrir et taper une valeur.
 
 Vous pouvez utiliser les boutons **+5 / +10 / +20** pour augmenter rapidement la quantité de glucides.
 

@@ -1,154 +1,154 @@
 (quicklaunch)=
-# QuickLaunch (overview quick-action toolbar)
+# 快速启动器（主界面快速操作工具栏）
 
-**QuickLaunch** is the small **quick-action toolbar** that floats at the bottom of the **AAPS** overview, just above the bottom navigation. It is a customizable row of one-tap buttons: you decide which actions live there, in which order, so the things you do most often are always one tap away on the main screen.
+**快速启动器**（QuickLaunch）是一个小型的**快速操作工具栏**，它浮动在 **AAPS** 主界面的底部，位于底部导航栏的正上方。它是一排可以自定义的一键按钮：您决定放哪些操作、按什么顺序排列，这样您最常用的操作在主界面上总是只需点一下。
 
 ```{contents} Table of contents
 :depth: 2
 :local: true
 ```
 
-![The QuickLaunch toolbar on the overview](../images/v4/QuickLaunch/quicklaunch_toolbar.png)
+![主界面上的快速启动器工具栏](../images/v4/QuickLaunch/quicklaunch_toolbar.png)
 
 ---
 
-## Using the toolbar
+## 使用工具栏
 
-The toolbar sits on the **overview**, between the graphs and the bottom navigation:
+工具栏位于**主界面**上，在图表和底部导航栏之间：
 
-![The QuickLaunch toolbar in place on the overview](../images/v4/QuickLaunch/quicklaunch_overview.png)
+![快速启动器工具栏在主界面上的位置](../images/v4/QuickLaunch/quicklaunch_overview.png)
 
-- **Tap** an icon to run its action — exactly as if you had opened it from its normal screen (a bolus or treatment still shows its usual confirmation first).
-- **Long-press** an icon to see a **tooltip** with the action's name and a short description.
-- If you add **more buttons than fit** on screen, the extra ones move into an **overflow menu** (the **⋮** button at the end of the toolbar).
-- Each icon keeps its action's **color** (e.g. insulin, carbs, temp target), so it is recognizable at a glance.
+- **点击**图标即可运行它的操作，效果与从它平常的界面打开完全相同（大剂量或治疗仍会先显示平常的确认）。
+- **长按**图标会显示一个**提示框**，其中有该操作的名称和简短说明。
+- 如果您添加的按钮**多于屏幕能显示的数量**，多出的按钮会移入**溢出菜单**（工具栏末尾的 **⋮** 按钮）。
+- 每个图标保留其操作的**颜色**（例如胰岛素、碳水化合物、临时目标），所以一眼就能认出。
 
 ```{admonition} The toolbar is always there
 :class: note
-The last button is always **Configure QuickLaunch** (the **⚙️** gear). It cannot be removed, so you can always reach the configuration screen straight from the toolbar. By default the toolbar contains just two buttons — the **Bolus wizard** and this gear.
+最后一个按钮始终是 **配置快速启动器**（**⚙️** 齿轮）。它不能被删除，所以您总是可以直接从工具栏进入配置界面。默认情况下，工具栏只有两个按钮：**大剂量向导** 和这个齿轮。
 ```
 
 ---
 
-## Configuring QuickLaunch
+## 配置快速启动器
 
-Tap the **⚙️** gear on the toolbar (or open **[Configuration](../SettingUpAaps/ConfigBuilder.md) → … → Configure QuickLaunch**) to open the **Configure QuickLaunch** screen (*“Customize quick-action buttons on overview”*).
+点击工具栏上的 **⚙️** 齿轮（或打开 **[配置](../SettingUpAaps/ConfigBuilder.md) → … → 配置快速启动器**），打开**配置快速启动器**界面（*“自定义主界面上的快速操作按钮”*）。
 
-![Configure QuickLaunch — Selected actions, then the catalog of actions to add](../images/v4/QuickLaunch/quicklaunch_config.png)
+![配置快速启动器：已选操作，下面是可添加操作的目录](../images/v4/QuickLaunch/quicklaunch_config.png)
 
-The screen has two parts:
+该界面有两部分：
 
-- **Selected actions** (at the top) — the buttons currently on your toolbar, in toolbar order.
-- A **catalog** below it — every action you can add, grouped by category. Each catalog entry has a **➕** button to add it.
+- **已选操作**（在顶部）：当前在您工具栏上的按钮，按工具栏中的顺序排列。
+- 下面是一个**目录**：您可以添加的所有操作，按类别分组。每个目录条目都有一个 **➕** 按钮，用来添加它。
 
-### Selected actions — reorder, edit, remove
+### 已选操作：排序、编辑、删除
 
-Each selected action has:
+每个已选操作有：
 
-- a **⠿ drag handle** — press and drag to **reorder** the buttons (the order here is the order on the toolbar),
-- a **−** button — **remove** it from the toolbar,
-- and, for a **Profile** shortcut only, a **✏️** button to edit its percentage/duration (see [Profile shortcuts](#profile-shortcuts)).
+- 一个 **⠿ 拖动手柄**：按住并拖动可以**重新排序**按钮（这里的顺序就是工具栏上的顺序），
+- 一个 **−** 按钮：将它从工具栏**删除**，
+- 另外，仅**配置文件**快捷方式有一个 **✏️** 按钮，用来编辑其百分比/持续时间（参见[配置文件快捷方式](#profile-shortcuts)）。
 
-Changes take effect **immediately** — there is no separate *Save*. Adding an action drops it at the end of the toolbar; reorder it from there.
+更改**立即**生效，没有单独的*保存*。添加的操作会放在工具栏的末尾，您可以再从那里调整顺序。
 
 ---
 
-## The action categories
+## 操作类别
 
-The catalog groups everything you can add into the following categories, in this order. Categories that have nothing to offer (e.g. you have no scenes) are simply not shown.
+目录将所有可添加的内容按以下类别分组，顺序如下。没有可提供内容的类别（例如您没有任何情景）不会显示。
 
-### Treatment
+### 治疗
 
-The everyday treatment and CGM dialogs:
+日常的治疗和 CGM 对话框：
 
-- **Insulin** — deliver a bolus manually.
-- **Carbs** — record carbs without insulin.
-- **Bolus wizard** — open the bolus calculator.
-- **Treatment** — record insulin and carbs together.
-- **CGM** — open your CGM app (e.g. xDrip).
-- **Calibration** — calibrate the CGM sensor.
+- **胰岛素**：手动输注大剂量。
+- **碳水**：记录碳水化合物，不输注胰岛素。
+- **大剂量向导**：打开大剂量计算器。
+- **治疗**：同时记录胰岛素和碳水化合物。
+- **CGM**：打开您的 CGM 应用（例如 xDrip）。
+- **校准**：校准 CGM 传感器。
 
-### Care Portal
+### 护理记录
 
-The care-portal events and device-maintenance records:
+护理记录事件和设备维护记录：
 
-- **BG Check**, **Note**, **Exercise**, **Question**, **Announcement**,
-- **Sensor Insert**, **Pump Battery Change**, **Pump Site Change**, **Prime/Fill**, **Site Rotation**.
+- **指血检查**、**备注**、**运动**、**问题**、**通告**，
+- **传感器植入**、**泵电池更换**、**泵位置变更**、**充盈/填充**、**部位轮换**。
 
-**Prime/Fill** and **Pump Battery Change** are only offered when your pump uses them. Patch pumps, for example, fill and change the battery in their own activation steps, so these entries are not shown for them (as in the **Manage** sheet).
+只有当您的泵使用 **充盈/填充** 和 **泵电池更换** 时，才会提供这两项。例如，贴片泵在它们自己的激活步骤中完成填充和更换电池，所以这些条目不会为它们显示（与**管理**面板中相同）。
 
-![The Care Portal category in the catalog](../images/v4/QuickLaunch/quicklaunch_categories_2.png)
+![目录中的护理记录类别](../images/v4/QuickLaunch/quicklaunch_categories_2.png)
 
-These are the same entries you would otherwise reach through the **[Treatments](#v4changes-treatments)** and **[Manage](#v4changes-manage)** sheets — QuickLaunch just puts the ones you use on the overview.
+这些条目与您通过**[治疗](#v4changes-treatments)**和**[管理](#v4changes-manage)**面板进入的条目相同，快速启动器只是把您常用的条目放到主界面上。
 
-### Manage
+### 管理
 
-The screens of the **[Manage](#v4changes-manage)** sheet, in the same order, so you can open the one you use most from the toolbar:
+**[管理](#v4changes-manage)**面板中的各个界面，顺序相同，这样您可以从工具栏打开最常用的那个：
 
-- **Profile**, **Insulin settings** (manage and activate insulin configurations — named differently from **Insulin** on purpose, because that button delivers a bolus), **Temp Target**, **QuickWizard**, **Scenes**, **Automation**, **Food**,
-- **Running mode** — close or open the loop, suspend it, or disconnect the pump,
-- **Authorized clients** — only on a master or a paired client.
+- **配置文件**、**胰岛素设置**（管理和激活胰岛素配置；它的名称特意与**胰岛素**不同，因为那个按钮会输注大剂量）、**临时目标**、**快速向导**、**情景**、**自动操作**、**食物**，
+- **运行模式**：闭合或开启闭环、暂停闭环，或断开泵连接，
+- **已授权的客户端**：仅在主机或已配对的客户端上显示。
 
-These buttons open the screen; they do not start anything by themselves. To start a scene or a QuickWizard in one tap, add it from the **Scenes** or **Quick Wizard** category below.
+这些按钮只打开界面，它们自己不会启动任何操作。要一键启动情景或快速向导，请从下面的**情景**或**快速向导**类别中添加。
 
-![The Manage category in the catalog](../images/v4/QuickLaunch/quicklaunch_categories_manage.png) ![The Manage category, continued](../images/v4/QuickLaunch/quicklaunch_categories_manage_2.png)
+![目录中的管理类别](../images/v4/QuickLaunch/quicklaunch_categories_manage.png) ![管理类别（续）](../images/v4/QuickLaunch/quicklaunch_categories_manage_2.png)
 
 ### 快速向导
 
-Each of your **[QuickWizard](QuickWizards.md)** presets can be added as a button, so a recurring meal is one tap from the overview. The button carries the preset's name and shows the carbs/insulin amount; tapping it runs the QuickWizard with its usual confirmation.
+您的每个**[快速向导](QuickWizards.md)**预设都可以添加为按钮，这样常吃的一餐在主界面上只需点一下。按钮上有预设的名称，并显示碳水化合物/胰岛素的量；点击它会运行快速向导，并显示平常的确认。
 
-QuickWizards set to show on the watch only are not offered. A QuickWizard button on the toolbar follows the same rules as in the **Treatments** sheet: it is hidden outside its [valid time range](#quickwizard_validity) and for a short time after use. It stays in your toolbar configuration and comes back when the QuickWizard can be used again.
+设置为仅在手表上显示的快速向导不会提供。工具栏上的快速向导按钮遵循与**治疗**面板中相同的规则：在其[有效时间范围](#quickwizard_validity)之外以及使用后的短时间内会被隐藏。它会保留在您的工具栏配置中，当该快速向导可以再次使用时会重新出现。
 
-### Scenes
+### 情景
 
-Each enabled **[scene](Scenes.md)** can be added as a button. Tapping it asks for confirmation, then activates the scene (the same bundle of actions you would get from the Scenes screen). This category appears only if you have at least one scene.
+每个已启用的**[情景](Scenes.md)**都可以添加为按钮。点击它会先要求确认，然后激活该情景（与从情景界面得到的同一组动作）。只有当您至少有一个情景时，才会出现此类别。
 
-The tooltip and the catalog show the same summary as **Manage → Scenes**, for example *"3 actions, 2 h → Cooldown"*, where the name after the arrow is the follow-up scene.
+提示框和目录显示与**管理 → 情景**中相同的摘要，例如*“3 个动作，2 小时 → Cooldown”*，箭头后面的名称是后续情景。
 
-### 自动操作
+### 自动化
 
-Your **user-action** automation rules (the ones you trigger by hand) can be added as buttons. Tapping one asks for confirmation, then runs that rule's actions.
+您的**用户操作**自动化规则（由您手动触发的规则）可以添加为按钮。点击它会先要求确认，然后运行该规则的动作。
 
 ```{admonition} Automation buttons run on the master
 :class: note
-Automation executes on the **master**, so automation shortcuts are offered and run only on the master. They are not available on a paired **[client](../RemoteFeatures/ClientMasterControl.md)**.
+自动化在 **主机** 上执行，所以自动化快捷方式只在主机上提供和运行。它们在已配对的 **[客户端](../RemoteFeatures/ClientMasterControl.md)** 上不可用。
 ```
 
-### Temp Target Presets
+### 临时目标预设
 
-Each of your **[Temp Target](TempTargets.md)** presets can be added as a button (its name, its target and its duration are shown, for example *"Eating soon — 5.0 mmol/L, 45 min"*). Tapping it asks for confirmation, then starts that temp target.
+您的每个**[临时目标](TempTargets.md)**预设都可以添加为按钮（显示其名称、目标值和持续时间，例如*“马上吃饭：5.0 mmol/L，45 min”*）。点击它会先要求确认，然后启动该临时目标。
 
-![The dynamic categories — Quick Wizard and Temp Target Presets (Scenes and Automation appear when you have some)](../images/v4/QuickLaunch/quicklaunch_dynamic.png)
+![动态类别：快速向导和临时目标预设（当您有情景和自动化时，它们也会出现）](../images/v4/QuickLaunch/quicklaunch_dynamic.png)
 
 (profile-shortcuts)=
 ### 配置文件
 
-Every **[profile](ProfileSwitch-ProfilePercentage.md)** can be added as a **shortcut** that performs a **profile switch** in one tap. Unlike most shortcuts, a Profile shortcut carries its own **percentage** and **duration**, which you set after adding it with the **✏️** button:
+每个**[配置文件](ProfileSwitch-ProfilePercentage.md)**都可以添加为**快捷方式**，一键执行**配置文件切换**。与大多数快捷方式不同，配置文件快捷方式带有自己的**百分比**和**持续时间**，在添加后用 **✏️** 按钮设置：
 
-- **Percentage** (30–250 %, in steps of 5 %) — scale the profile when it is applied. 100 % uses it as-is.
-- **Duration** (0–10080 min, that is up to 7 days, in steps of 10 min) — how long the switch lasts. **0 = Permanent** (until you switch again).
+- **百分比**（30–250 %，每步 5 %）：应用配置文件时按此比例调整。 100 % 表示按原样使用。
+- **持续时间**（0–10080 min，即最多 7 天，每步 10 min）：切换持续多长时间。 **0 = 永久**（直到您再次切换）。
 
-![Profile shortcuts and plugin categories in the catalog](../images/v4/QuickLaunch/quicklaunch_categories.png)
+![目录中的配置文件快捷方式和插件类别](../images/v4/QuickLaunch/quicklaunch_categories.png)
 
-This lets you keep several buttons for the **same** profile at different strengths — for example *“Profile 100 %”* and *“Profile 70 % for 2 h”* — and apply either with a single tap. (You can add the same profile more than once with different settings.)
+这样您可以为**同一个**配置文件保留几个不同强度的按钮，例如*“Profile 100 %”*和*“Profile 70 % for 2 h”*，并且一键应用其中任何一个。（您可以用不同的设置多次添加同一个配置文件。）
 
-### Plugins
+### 插件
 
-![Plugin shortcuts in the catalog](../images/v4/QuickLaunch/quicklaunch_categories_6.png)
+![目录中的插件快捷方式](../images/v4/QuickLaunch/quicklaunch_categories_6.png)
 
-Finally, any **enabled plugin** that has its own screen can be added as a shortcut to open it directly. These are grouped by plugin type — **Pump**, **BG Source**, **APS**, **Loop**, **Sensitivity detection**, **Smoothing**, **Calibration**, **Constraints**, **Communication** and **General** — so you can, for instance, jump straight to your pump or loop screen from the overview.
+最后，任何有自己界面的**已启用插件**都可以添加为快捷方式，用来直接打开它。它们按插件类型分组：**胰岛素泵**、**血糖来源**、**APS**、**闭环**、**灵敏度检测**、**平滑**、**校准**、**约束条件**、**通讯**和**一般**，所以您可以从主界面直接跳转到泵或闭环界面。
 
 ---
 
-## QuickLaunch and Master/Client
+## 快速启动器与主机/客户端
 
-Unlike most of your settings, the **QuickLaunch toolbar is configured per device** — it is stored **locally and is not synced** between your master and paired clients, so each device keeps its own set of buttons. (It *is* included in a settings **backup/export**, so a restore brings it back on the same device.)
+与您的大多数设置不同，**快速启动器工具栏是按设备配置的**：它保存在**本地，不会同步**到主机和已配对的客户端之间，所以每台设备保留自己的一组按钮。（它*会*包含在设置**备份/导出**中，所以恢复后会在同一台设备上重新出现。）
 
-What each device can put on its toolbar still depends on what it has: QuickWizards, scenes, temp-target presets and profiles all sync, so a client's catalog offers the same items — you simply choose them per device. A few details to know:
+每台设备能放到工具栏上的内容仍取决于它拥有的内容：快速向导、情景、临时目标预设和配置文件都会同步，所以客户端的目录提供相同的条目，您只需在每台设备上分别选择。需要了解的几个细节：
 
-- Buttons whose target no longer exists (a deleted QuickWizard, scene or preset, a disabled rule) are **skipped automatically**.
-- **Automation** shortcuts are offered and run only on the **master** (automation executes on the master). Scene, QuickWizard, temp-target and profile buttons are available on a client.
-- When you tap a button on a client that must run on the master (a bolus, temp target, profile switch or scene), the **master** carries it out and authors the confirmation. See [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md).
+- 目标已不存在的按钮（已删除的快速向导、情景或预设，已禁用的规则）会被**自动跳过**。
+- **自动化**快捷方式只在**主机**上提供和运行（自动化在主机上执行）。情景、快速向导、临时目标和配置文件按钮在客户端上可用。
+- 当您在客户端上点击一个必须在主机上运行的按钮（大剂量、临时目标、配置文件切换或情景）时，由**主机**执行它并签发确认。参见[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)。
 
 ---
 

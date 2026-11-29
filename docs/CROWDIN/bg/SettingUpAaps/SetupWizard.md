@@ -182,7 +182,7 @@ Android изисква специално разрешение за прилож
 
 Този екран се показва само когато **AAPS** намери по-рано експортирани настройки в директорията на **AAPS** („Открити са предишни настройки“), например когато инсталирате приложението отново или минавате на нов телефон.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- За да възстановите предишната си конфигурация, натиснете „**Импорт настройки**“ – вижте [Експорт и импорт на настройките](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - За да започнете с нова конфигурация, натиснете „**Следващ**“ и продължете със съветника.
 
 ![Импорт настройки](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@ Android изисква специално разрешение за прилож
 
 Натиснете „**Токен за достъп до Nightscout**“ и въведете токена за достъп до вашия Nightscout сървър. Без този токен достъпът няма да работи. Ако все още нямате такъв, моля, вижте документацията за настройване на сървъра за отчети.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Оставете „**Използвай websockets**“ включено за връзка с Nightscout в реално време. Websockets са **задължителни** за отдалечен контрол от **AAPSClient** и на двата телефона.
 
 Останалите раздели засега могат да останат с настройките по подразбиране. Те са описани тук, за да знаете къде да ги намерите по-късно:
 

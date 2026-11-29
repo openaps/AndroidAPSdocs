@@ -61,12 +61,12 @@
 
 The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Ваш секрет `KEYSTORE_SET` остается как есть.
 
-1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
+1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Открыть последний workflow</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
-2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
+   На компьютере нажмите **значок копирования** («Copy raw file») вверху справа над файлом. На телефоне вместо этого откройте <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">текстовую версию</a>, нажмите на текст и удерживайте → **Выбрать все** → **Копировать**.
+2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Открыть мой файл workflow</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Нажмите меню **⋯** вверху справа над файлом, затем **Edit file… In place** (на компьютере нажмите на карандаш).
+   Открывает `.github/workflows/build.yml` в <code class="aapsb-repoUrl"></code>. Нажмите меню **⋯** вверху справа над файлом, затем **Edit file… In place** (на компьютере нажмите на карандаш).
 3. Замените весь текст скопированным workflow (на телефоне: нажмите и удерживайте → **Выбрать все** → **Вставить**), затем дважды нажмите **Commit changes…**. Первая строка файла показывает его версию.
 
 </div>

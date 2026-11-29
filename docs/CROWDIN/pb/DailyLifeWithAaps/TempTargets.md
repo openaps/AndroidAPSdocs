@@ -36,7 +36,7 @@ Dependendo do nível de **glicose**, o **AAPS** vai "diminuir" o uso de insulina
 No modo loop fechado, o **SMB**:
 
 - *pode ser* desativado (explicado mais abaixo); e/ou
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- a basal pode ser ativada se o **AAPS** estiver com **IOB** negativa ou < 0.
 
 Os usuários também podem considerar:
 
@@ -74,7 +74,7 @@ O AAPS vai tentar alcançar 160 mg/dl ou 8,9 mmol/l por 1 hora
 No modo loop fechado, o **SMB**:
 
 - *pode ser* desativado (explicado mais abaixo); e/ou
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- a basal pode ser ativada se o **AAPS** estiver com **IOB** negativa ou < 0.
 
 (TempTargets-manage-v4)=
 
@@ -88,7 +88,7 @@ A tela tem três partes:
 
 1. **Carrossel de predefinições** (em cima) — deslize entre as suas predefinições de TT. Cada cartão mostra o **nome**, o **alvo** e a **duração** da predefinição; o TT em execução no momento fica destacado.
 2. **Editor** (no meio) — o **Alvo Temporário** e a **Duração** que serão realmente aplicados, além da data/hora de **Ativação**.
-3. **Action bar** (bottom) — **➕ add**, **delete** and the **▶ activate** button.
+3. **Barra de ações** (embaixo) — **➕ adicionar**, **excluir** e o botão **▶ ativar**.
 
 Selecionar um cartão de predefinição carrega o **alvo** e a **duração** dele no editor.
 
@@ -96,11 +96,11 @@ Selecionar um cartão de predefinição carrega o **alvo** e a **duração** del
 
     <br />### Ativar um alvo temporário
     
-    Deslize até a predefinição que você quer (os valores dela são carregados no editor), se quiser ajuste o **alvo**/a **duração** no editor e toque em **▶ Ativar**. A confirmation shows the exact target, duration and reason before anything starts:
+    Deslize até a predefinição que você quer (os valores dela são carregados no editor), se quiser ajuste o **alvo**/a **duração** no editor e toque em **▶ Ativar**. Uma confirmação mostra o alvo, a duração e o motivo exatos antes de qualquer coisa começar:
     
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+    ![Confirmação de ativação](../images/v4/TempTarget/TempTarget8.png)
     
-    After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
+    Depois que você confirma, o alvo temporário começa na hora (ou no horário de **Ativação** escolhido) e dura pelo tempo definido em **duração**.
     
     ```{admonition} Editar os números vale só uma vez — não muda a predefinição
     :class: important
@@ -123,7 +123,7 @@ Para deixar uma predefinição incluída como ela veio de fábrica, selecione-a 
 ### Adicionar e remover predefinições
 
 - **➕ Adicionar** — cria uma **nova predefinição personalizada** a partir dos valores atuais do editor. O novo cartão aparece no carrossel.
-- **Delete** — remove the selected **custom** preset. As predefinições incluídas (*Comer em breve*, *Atividade*, *Hipo*) não podem ser excluídas.
+- **Excluir** — remove a predefinição **personalizada** selecionada. As predefinições incluídas (*Comer em breve*, *Atividade*, *Hipo*) não podem ser excluídas.
 
 Quando você tem pelo menos duas predefinições **personalizadas**, também pode mudar a ordem delas no carrossel: toque no ícone **Reordenar** (⇅) na barra superior, mova o cartão do centro com os **botões de mover ◀ / ▶** e confirme com **✓**. As predefinições incluídas ficam no mesmo lugar — só as predefinições personalizadas podem ser movidas. (Os controles são iguais aos de [reordenar perfis](ProfileSwitch-ProfilePercentage.md).)
 

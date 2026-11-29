@@ -19,11 +19,11 @@ That means that:
 
 **AAPS** always shows a status notification with your current glucose, IOB and COB. This is the notification that Android Auto displays in the car. There is nothing to switch on in **AAPS**, but Android must allow **AAPS** to show notifications.
 
-On your phone, open **Settings** > **Apps** > **AAPS** > **Notifications** and make sure **All AAPS notifications** is on.
+Avaa puhelimessasi **Asetukset** > **Sovellukset** > **AAPS** > **Ilmoitukset** ja varmista, että **Kaikki AAPS-ilmoitukset** on päällä.
 
 ![All AAPS notifications switched on](../images/android_auto_notifications_all.png)
 
-Scroll down and make sure **Ongoing status** is on: this is the channel of the status notification.
+Vieritä alas ja varmista, että **Jatkuva tila** on päällä: tämä on tilailmoituksen kanava.
 
 ![Ongoing status notification channel switched on](../images/android_auto_ongoing_channel.png)
 

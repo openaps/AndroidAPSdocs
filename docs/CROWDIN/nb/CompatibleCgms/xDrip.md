@@ -145,7 +145,7 @@ Følg instruksjonene:
 
 ### Batterinivå for Libre-senderen
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- Batterinivået til sendere som MiaoMiao kan vises i AAPS (ikke Blucon).
 - Du finner detaljer på [siden med skjermbilder](#screens-sensor-level-battery).
 
 ### Koble til Libre-senderen og start sensoren

@@ -74,7 +74,7 @@ Su savimi turite turėti tas pačias pagalbos priemones kaip ir kiekvienas 1 tip
   * dabartinis AAPS ir kitų jūsų naudojamų programėlių (pvz., xDrip, Juggluco, BYODA) [apk](../SettingUpAaps/BuildingAaps.md),
   * jūsų raktų saugyklos failas (sukurtas kuriant apk) ir jo slaptažodis,
   * naujausi AAPS ir kitų programėlių nustatymų eksporto failai,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * jūsų **AAPS** pagrindinis slaptažodis: be jo negalėsite importuoti nustatymų failo. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 

@@ -13,20 +13,20 @@ Dit is de aanbevolen manier om AAPS te bouwen vanaf een **Android-telefoon**. He
 
 **AAPS Builder** bouwt de AAPS-app voor je in GitHub, de gratis website voor het bewaren van code. Je hoeft niets op je telefoon te installeren en geen voorbereidingsbestand te openen.
 
-A setup page walks you through it. De eerste keer duurt het ongeveer 10 minuten:
+Een instellingspagina leidt je er stap voor stap doorheen. De eerste keer duurt het ongeveer 10 minuten:
 
-1. Create your own **private copy** of AAPS Builder in your GitHub account: the setup page opens GitHub with everything filled in, you only confirm. The build workflow, the file that tells GitHub how to build AAPS, is already in it.
-2. Create or upload your **signing key** (the keystore).
-3. Give the key to your repository as a GitHub **secret**.
-4. **Build** the app. One build takes 15 to 30 minutes.
-5. **Download and install** the app on your phone.
+1. Maak je eigen **privé-kopie** van AAPS Builder in je GitHub-account: de instellingspagina opent GitHub met alles al ingevuld, jij hoeft alleen te bevestigen. De build-workflow, het bestand dat GitHub vertelt hoe AAPS gebouwd moet worden, zit er al in.
+2. Maak of upload je **ondertekeningssleutel** (de keystore).
+3. Geef de sleutel aan je repository als een GitHub **secret**.
+4. **Bouw** de app. Eén build duurt 15 tot 30 minuten.
+5. **Download en installeer** de app op je telefoon.
 
 Je hoeft AndroidAPS **niet** te forken: de broncode van AAPS wordt bij elke build gedownload uit de officiële AndroidAPS-repository. Je hebt ook **geen** Google Drive nodig: je downloadt de app direct van GitHub.
 
 ```{admonition} Where the code comes from
 :class: note
 
-The build workflow is maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository, and your repository is a copy of it. The [workflow](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml) in your copy is short: it runs the [build steps](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/aaps-builder.yml) kept in that repository, so improvements reach you without any change to your repository. You can read both files. Tijdens het bouwen downloadt de workflow alleen de officiële AAPS-broncode en de eigen buildtools van GitHub. Je keystore verlaat nooit je browser en je privé-repository.
+De build-workflow wordt door de AAPS-ontwikkelaars onderhouden in de repository [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder), en jouw repository is daar een kopie van. De [workflow](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml) in je kopie is kort: hij voert de [buildstappen](https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/aaps-builder.yml) uit die in die repository staan. Zo krijg je verbeteringen zonder dat er iets in je repository verandert. Je kunt beide bestanden lezen. Tijdens het bouwen downloadt de workflow alleen de officiële AAPS-broncode en de eigen buildtools van GitHub. Je keystore verlaat nooit je browser en je privé-repository.
 ```
 
 (aaps-builder-before-you-start)=
@@ -37,11 +37,11 @@ Je hebt nodig:
 
 - Een **GitHub-account** (gratis). Als je er nog geen hebt, maak er dan eerst een aan op [github.com](https://github.com/signup).
 - Een **webbrowser**: Chrome op je telefoon, of een willekeurige browser op een computer. Log in die browser in op github.com voordat je begint.
-- **Heb je de GitHub-app op je telefoon?** Die mag je houden. Sommige knoppen van de instellingspagina openen dan de app in plaats van Chrome. Building works in the app, but the app **cannot download** the finished AAPS: [step 5](#aaps-builder-step5) shows how to switch to Chrome for the download.
+- **Heb je de GitHub-app op je telefoon?** Die mag je houden. Sommige knoppen van de instellingspagina openen dan de app in plaats van Chrome. Bouwen werkt in de app, maar de app **kan de klare AAPS niet downloaden**: [stap 5](#aaps-builder-step5) laat zien hoe je voor het downloaden naar Chrome overstapt.
 - Je **bestaande keystore** (`.jks`-bestand), het wachtwoord en de alias ervan, als je AAPS al eerder gebouwd hebt en het wilt bijwerken zonder opnieuw te installeren.
 
 ```{warning}
-**Je build-repository moet privé blijven.** Alles wat een build maakt, is zichtbaar voor iedereen die de repository kan zien. De instellingspagina maakt een privé-repository voor je aan. Never change it to public, and don't **fork** AAPS Builder instead: a fork is always public.
+**Je build-repository moet privé blijven.** Alles wat een build maakt, is zichtbaar voor iedereen die de repository kan zien. De instellingspagina maakt een privé-repository voor je aan. Maak hem nooit openbaar (public), en maak in plaats daarvan ook geen **fork** van AAPS Builder: een fork is altijd openbaar.
 
 Een privé-repository krijgt elke maand 2000 gratis GitHub Actions-minuten. Dat is genoeg voor meerdere builds.
 ```
@@ -69,7 +69,7 @@ Kies niet **Een nieuwe sleutel maken**. AAPS die met een nieuwe sleutel gebouwd 
 
 Welke situatie is de jouwe?
 
-- **Je hebt Optie 2 gebruikt** (je hebt je eigen keystore uit Android Studio geüpload), en je hebt het `.jks`-bestand, de wachtwoorden en de alias nog: dan hoef je hier niets te doen. Use that file in step 2.
+- **Je hebt Optie 2 gebruikt** (je hebt je eigen keystore uit Android Studio geüpload), en je hebt het `.jks`-bestand, de wachtwoorden en de alias nog: dan hoef je hier niets te doen. Gebruik dat bestand in stap 2.
 - **Je hebt Optie 1 gebruikt** (het voorbereidingsbestand heeft je sleutel gemaakt), of je hebt je keystore-bestand niet meer: exporteer hem dan uit je fork zoals hieronder.
 
 Zo exporteer je je keystore uit je fork:
@@ -82,7 +82,7 @@ Zo exporteer je je keystore uit je fork:
    - `keyStoreInfo.txt`: je `KEYSTORE_PASSWORD`, `KEY_PASSWORD` en `ALIAS` (meestal `key0`).
 5. Kopieer `keystore.jks` naar je telefoon (of naar Google Drive, zodat je hem daar kunt kiezen).
 
-In [step 2](#aaps-builder-step2) of the setup page:
+In [stap 2](#aaps-builder-step2) van de instellingspagina:
 
 1. Tik op **Ik heb al een keystore**.
 2. Kies bij **Keystore-bestand** het bestand `keystore.jks`.
@@ -92,17 +92,17 @@ In [step 2](#aaps-builder-step2) of the setup page:
 
 Bewaar `keystore.zip` en het `ZIP_PASSWORD` op een veilige plek buiten je telefoon: het is de back-up van je sleutel.
 
-To also save the builds of AAPS Builder in Google Drive, do [step 6](#aaps-builder-google-drive): the setup page gets a new `GDRIVE_OAUTH2` for you. Je kunt je fork houden tot AAPS die met AAPS Builder gebouwd is op je telefoon geïnstalleerd is.
+Om de builds van AAPS Builder ook in Google Drive op te slaan, doe je [stap 6](#aaps-builder-google-drive): de instellingspagina haalt een nieuwe `GDRIVE_OAUTH2` voor je op. Je kunt je fork houden tot AAPS die met AAPS Builder gebouwd is op je telefoon geïnstalleerd is.
 
 ## Open de instellingspagina
 
 **→ [Open de instellingspagina van AAPS Builder](#aaps-builder-setup)**
 
-The setup page is part of this documentation, in your language. Keep this page open in another tab as well: the sections below explain each step of the setup page in more detail, with screenshots.
+De instellingspagina hoort bij deze documentatie en is in jouw taal. Houd deze pagina ook open in een ander tabblad: de delen hieronder leggen elke stap van de instellingspagina uitgebreider uit, met schermafbeeldingen.
 
 De instellingspagina opent elke GitHub-pagina in een nieuw tabblad van Chrome. Om terug te gaan naar de instellingspagina, tik je op de tabbladknop naast de adresbalk van Chrome (het vierkantje met een getal) en kies je de instellingspagina van AAPS Builder.
 
-![Tab switcher](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
+![Tabbladwisselaar](../images/Building-the-App/CI/AapsBuilder36_TabSwitcher.png)
 
 De instellingspagina werkt helemaal in je browser: je sleutel en wachtwoorden worden nergens naartoe gestuurd, behalve naar het GitHub-secret waarin je ze zelf plakt. Alleen je GitHub-gebruikersnaam wordt naar GitHub gestuurd, om te controleren of die bestaat. De pagina onthoudt je GitHub-gebruikersnaam en de naam van je repository. Zo kun je er altijd naar terugkeren om je secrets-pagina of je builds opnieuw te openen.
 
@@ -112,7 +112,7 @@ De instellingspagina werkt helemaal in je browser: je sleutel en wachtwoorden wo
 
 ## Stap 1 – Maak je privé build-repository
 
-This step creates your own private copy of AAPS Builder in your GitHub account, with the build workflow already in it. Alleen jij kunt hem zien, en ook de apps die hij bouwt.
+Deze stap maakt je eigen privé-kopie van AAPS Builder in je GitHub-account, waar de build-workflow al in zit. Alleen jij kunt hem zien, en ook de apps die hij bouwt.
 
 1. Zorg dat je in deze browser bent ingelogd op github.com.
 
@@ -121,48 +121,48 @@ This step creates your own private copy of AAPS Builder in your GitHub account, 
 3. Laat bij **Naam van je repository** de voorgestelde naam `my-aaps` staan. Als je je repository al met een andere naam gemaakt hebt, typ dan precies die naam.
 
    ```{note}
-   **Already have an AAPS Builder repository** (made with an earlier version of the setup page)? Maak dan geen nieuwe: typ precies de naam ervan, sla **Mijn privé-repository maken** over en werk de workflow één keer bij zoals uitgelegd in [AAPS bijwerken](#aaps-builder-updates). Your secrets stay as they are. If you want a new repository anyway, choose a name you don't have yet, for example `my-aaps-2`, and use the same keystore in step 2.
+   **Heb je al een AAPS Builder-repository** (gemaakt met een eerdere versie van de instellingspagina)? Maak dan geen nieuwe: typ precies de naam ervan, sla **Mijn privé-repository maken** over en werk de workflow één keer bij zoals uitgelegd in [AAPS bijwerken](#aaps-builder-updates). Je secrets blijven zoals ze zijn. Wil je toch een nieuwe repository? Kies dan een naam die je nog niet hebt, bijvoorbeeld `my-aaps-2`, en gebruik dezelfde keystore in stap 2.
 
-   Don't type the name of your fork of AndroidAPS: a fork is public, and it already builds with its own **AAPS CI** workflow.
+   Typ niet de naam van je fork van AndroidAPS: een fork is openbaar, en die bouwt al met zijn eigen workflow **AAPS CI**.
    ```
 
    ![Stap 1 van de instellingspagina ingevuld](../images/Building-the-App/CI/AapsBuilder31_Step1Filled.png)
 
-4. Controleer de regel **Je repository:**. Daar staat `github.com/<your username>/my-aaps`. The setup page remembers the name from your last visit: check it every time before you use its buttons.
+4. Controleer de regel **Je repository:**. Daar staat `github.com/<your username>/my-aaps`. De instellingspagina onthoudt de naam van je vorige bezoek: controleer hem elke keer voordat je de knoppen gebruikt.
 
 5. Tik op **Mijn privé-repository maken**.
 
    ![De regel met de repository en de knop Mijn privé-repository maken](../images/Building-the-App/CI/AapsBuilder33_Step1Button.png)
 
-6. GitHub opens **Create a new repository** in a new tab. Everything is already filled in: under **Start with a template**, the template `nightscout/aaps-builder` with **Include all branches** off, and under **General**, your account as **Owner** and the name you chose.
+6. GitHub opent **Create a new repository** in een nieuw tabblad. Alles is al ingevuld: onder **Start with a template** de template `nightscout/aaps-builder` met **Include all branches** uit, en onder **General** je account als **Owner** en de naam die je gekozen hebt.
 
    ![GitHub-pagina Create a new repository](../images/Building-the-App/CI/AapsBuilder32_GitHubNewRepo.png)
 
-   Don't change anything.
+   Verander niets.
 
-7. Scroll down: under **Configuration**, **Choose visibility** is already **Private**. Tap the green **Create repository** button.
+7. Scrol naar beneden: onder **Configuration** staat **Choose visibility** al op **Private**. Tik op de groene knop **Create repository**.
 
-   ![Visibility Private and the Create repository button](../images/Building-the-App/CI/AapsBuilder34_GitHubCreate.png)
+   ![Zichtbaarheid Private en de knop Create repository](../images/Building-the-App/CI/AapsBuilder34_GitHubCreate.png)
 
-   GitHub shows your new repository: it contains a folder `.github` (with the build workflow) and a file `README.md`. **Ga terug naar het tabblad van de instellingspagina** voor stap 2: tik op de tabbladknop naast de adresbalk van Chrome en kies de instellingspagina.
+   GitHub toont je nieuwe repository: daarin staan een map `.github` (met de build-workflow) en een bestand `README.md`. **Ga terug naar het tabblad van de instellingspagina** voor stap 2: tik op de tabbladknop naast de adresbalk van Chrome en kies de instellingspagina.
 
-   ![New repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
+   ![Nieuwe repository](../images/Building-the-App/CI/AapsBuilder35_RepoCreated.png)
 
 ```{warning}
-**Your new repository is empty**, with no files? It was not created from the template, and it cannot build. Verwijder hem (**Settings** → onderaan de pagina → **Delete this repository**) en tik daarna op de instellingspagina opnieuw op **Mijn privé-repository maken**.
+**Is je nieuwe repository leeg**, zonder bestanden? Dan is hij niet gemaakt vanuit de template, en hij kan niet bouwen. Verwijder hem (**Settings** → onderaan de pagina → **Delete this repository**) en tik daarna op de instellingspagina opnieuw op **Mijn privé-repository maken**.
 ```
 
 ```{tip}
-GitHub says **my-aaps already exists in this account**? You already have your repository: close the GitHub tab and go on with the setup page. If your key is already in it, continue with [step 4](#aaps-builder-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+Zegt GitHub **my-aaps already exists in this account**? Je hebt je repository al: sluit het GitHub-tabblad en ga verder op de instellingspagina. Staat je sleutel er al in, ga dan verder met [stap 4](#aaps-builder-step4). Zie [probleemoplossing](#aaps-builder-ts-repo-exists).
 ```
 
 (aaps-builder-step2)=
 
-## Step 2 – Your signing key
+## Stap 2 – Je ondertekeningssleutel
 
 De app moet met je eigen sleutel ondertekend worden. Kies een van de twee tabbladen. Lees eerst de [waarschuwing over een nieuwe of bestaande sleutel](#aaps-builder-before-you-start).
 
-![Setup page step 2: the two key options](../images/Building-the-App/CI/AapsBuilder40_Step3.png)
+![Stap 2 van de instellingspagina: de twee sleutelopties](../images/Building-the-App/CI/AapsBuilder40_Step3.png)
 
 ### Ik heb al een keystore
 
@@ -173,7 +173,7 @@ De app moet met je eigen sleutel ondertekend worden. Kies een van de twee tabbla
 5. Als je sleutelwachtwoord anders is dan het keystore-wachtwoord, zet dan het vinkje bij **Het sleutelwachtwoord is hetzelfde als het keystore-wachtwoord** uit en typ het sleutelwachtwoord.
 6. Tik op **Controleren en doorgaan**.
 
-De pagina controleert het wachtwoord en de alias op je apparaat. **Keystore OK! Continue with step 3.** means everything is right. Als er staat dat het wachtwoord gecontroleerd wordt tijdens het bouwen, ga dan toch verder: de build laat je weten als er iets fout is.
+De pagina controleert het wachtwoord en de alias op je apparaat. **Keystore OK! Continue with step 3.** betekent dat alles goed is. Als er staat dat het wachtwoord gecontroleerd wordt tijdens het bouwen, ga dan toch verder: de build laat je weten als er iets fout is.
 
 ### Een nieuwe sleutel maken
 
@@ -199,13 +199,13 @@ De pagina controleert het wachtwoord en de alias op je apparaat. **Keystore OK! 
 
 (aaps-builder-step3)=
 
-## Step 3 – Give the key to your repository
+## Stap 3 – Geef de sleutel aan je repository
 
-Step 3 unlocks when step 2 is done. Je sleutel, de wachtwoorden en de alias worden samengevoegd tot één waarde: het secret `KEYSTORE_SET`.
+Stap 3 wordt beschikbaar als stap 2 klaar is. Je sleutel, de wachtwoorden en de alias worden samengevoegd tot één waarde: het secret `KEYSTORE_SET`.
 
 1. Tik op **De pagina met secrets openen**.
 
-![Setup page step 3](../images/Building-the-App/CI/AapsBuilder43_Step4.png)
+![Stap 3 van de instellingspagina](../images/Building-the-App/CI/AapsBuilder43_Step4.png)
 
 2. GitHub opent de pagina **New secret** van je repository. Op een telefoon staat die onder het instellingenmenu: scrol naar beneden.
 
@@ -227,7 +227,7 @@ GitHub toont **Page not found** (404)? Controleer eerst of je in deze browser be
 
 (aaps-builder-step4)=
 
-## Step 4 – Build the app
+## Stap 4 – De app bouwen
 
 1. Tik op de instellingspagina op **De buildpagina openen**. GitHub opent de pagina **Build AAPS** van je repository.
 
@@ -235,12 +235,12 @@ GitHub toont **Page not found** (404)? Controleer eerst of je in deze browser be
 
    Als in plaats daarvan de **GitHub-app** opent: tik op **RUN WORKFLOW**, controleer de versie en de variant, en tik nog een keer op **RUN WORKFLOW**. De app kan nog steeds **Nothing to see here** tonen: trek de lijst naar beneden om hem te vernieuwen en je build te zien. Ga daarna verder met stap 4 hieronder.
 
-2. If GitHub asks, tap the green button to enable workflows.
+2. Als GitHub erom vraagt, tik dan op de groene knop om workflows aan te zetten.
 
-   The list of workflows shows two entries: use **Build AAPS**. Ignore **AAPS Builder**: it holds the build steps and has no **Run workflow** button.
+   De lijst met workflows toont twee items: gebruik **Build AAPS**. Negeer **AAPS Builder**: daarin staan de buildstappen en het heeft geen knop **Run workflow**.
 
 3. Tik op **Run workflow**. Er opent een klein formulier:
-   - **Version**: keep `latest` to build the newest AAPS release, or type a release number such as `4.0.0`.
+   - **Version**: laat `latest` staan om de nieuwste AAPS-release te bouwen, of typ een releasenummer zoals `4.0.0`.
    - **Variant**: laat `fullRelease` staan voor normaal gebruik met een pomp. De andere varianten worden uitgelegd bij [buildvarianten](#browserbuild-variant). `aapsclient3Release` bouwt **AAPSClient3**, beschikbaar vanaf **AAPS**-versie 4.0 (zie [Over AAPSClient, AAPSClient2 en AAPSClient3](#remotecontrol-aapsclient-versions)).
    - Tik op de groene knop **Run workflow**.
 
@@ -260,13 +260,13 @@ GitHub toont **Page not found** (404)? Controleer eerst of je in deze browser be
 
 Als er geen knop **Build AAPS** of **Run workflow** is:
 
-- Open your repository and check that it has a folder `.github` with the file `workflows/build.yml`. If the repository is empty, it was not created from the template: delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-step1) again with the button.
-- The file is there, but GitHub shows **This workflow does not exist**: see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+- Open je repository en controleer of er een map `.github` met het bestand `workflows/build.yml` in staat. Is de repository leeg, dan is hij niet gemaakt vanuit de template: verwijder hem (**Settings** → onderaan de pagina → **Delete this repository**) en doe [stap 1](#aaps-builder-step1) opnieuw met de knop.
+- Het bestand is er, maar GitHub toont **This workflow does not exist**: zie [probleemoplossing](#aaps-builder-ts-workflow-not-found).
 - Open het tabblad **Actions**. Als er staat dat workflows uitgeschakeld zijn, tik dan op de groene knop om ze aan te zetten en tik daarna op **Build AAPS** in de lijst.
 
 (aaps-builder-step5)=
 
-## Step 5 – Install the app on your phone
+## Stap 5 – De app op je telefoon installeren
 
 ```{warning}
 **Voor elke update**: [exporteer je instellingen](#ExportImportSettings-Automating-Settings-Export) in AAPS en kopieer het bestand **naar een plek buiten de telefoon** (Google Drive, Dropbox…). Bewaar daar ook een paar oudere exports en de APK-bestanden, zodat je altijd terug kunt.
@@ -313,39 +313,39 @@ Vanaf september 2026 kan Google's [Android developer verification](#android-deve
 
 (aaps-builder-google-drive)=
 
-## Step 6 (optional) – Also save the app in Google Drive
+## Stap 6 (optioneel) – De app ook in Google Drive opslaan
 
 Je kunt elke build ook laten opslaan in je Google Drive, in de map `AAPS/<version>`. Dit is optioneel: de app is altijd beschikbaar op de buildpagina.
 
-Hiervoor is nog één secret nodig: `GDRIVE_OAUTH2`. Step 6 of the setup page gets it from Google for you, on a phone or a computer. **AAPS** can then only see and change the files it creates in your Google Drive, nothing else.
+Hiervoor is nog één secret nodig: `GDRIVE_OAUTH2`. Stap 6 van de instellingspagina haalt het voor je op bij Google, op een telefoon of een computer. **AAPS** kan dan alleen de bestanden zien en wijzigen die het zelf in je Google Drive maakt, verder niets.
 
-1. Tik op de instellingspagina op **Google Drive verbinden**. Google opens in a new tab.
+1. Tik op de instellingspagina op **Google Drive verbinden**. Google opent in een nieuw tabblad.
 
-2. Choose your Google account and allow access. If Google says the app is not verified, tap **Advanced**, then **Go to …**.
+2. Kies je Google-account en sta de toegang toe. Zegt Google dat de app niet geverifieerd is? Tik dan op **Advanced** (Geavanceerd) en daarna op **Go to …** (Ga naar …).
 
-   ![Choose an account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
+   ![Kies een account](../images/Building-the-App/CI/AapsBuilder61_GoogleChoose.png)
 
-   ![Continue](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
+   ![Doorgaan](../images/Building-the-App/CI/AapsBuilder63_GoogleContinue.png)
 
-3. The new tab then shows an error such as **This site can't be reached** or **127.0.0.1 refused to connect**. **This is expected:** Google's answer is in the address of that tab. Tap the address bar, then the copy icon next to the address (on a computer: select the whole address and copy it). It starts with `http://127.0.0.1:47913/`.
+3. Het nieuwe tabblad toont dan een foutmelding zoals **This site can't be reached** (Kan deze site niet bereiken) of **127.0.0.1 refused to connect**. **Dat is normaal:** het antwoord van Google staat in het adres van dat tabblad. Tik op de adresbalk en dan op het kopieerpictogram naast het adres (op een computer: selecteer het hele adres en kopieer het). Het begint met `http://127.0.0.1:47913/`.
 
-   ![This site can't be reached](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
+   ![Kan deze site niet bereiken](../images/Building-the-App/CI/AapsBuilder64_GoogleAnswer.png)
 
-   ![Copy icon](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
+   ![Kopieerpictogram](../images/Building-the-App/CI/AapsBuilder65_CopyAddress.png)
 
-4. Go back to the setup page tab within a few minutes: Google's answer is only valid for a short time, and only once. Plak het adres in het veld **Plak hier het gekopieerde adres** en tik op **GDRIVE_OAUTH2 ophalen**. The page shows **GDRIVE_OAUTH2 is ready**.
+4. Ga binnen een paar minuten terug naar het tabblad van de instellingspagina: het antwoord van Google is maar korte tijd geldig, en maar één keer. Plak het adres in het veld **Plak hier het gekopieerde adres** en tik op **GDRIVE_OAUTH2 ophalen**. De pagina toont **GDRIVE_OAUTH2 is ready**.
 
-   ![Address pasted](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
+   ![Adres geplakt](../images/Building-the-App/CI/AapsBuilder67_Pasted.png)
 
-   ![GDRIVE_OAUTH2 is ready](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
+   ![GDRIVE_OAUTH2 is klaar](../images/Building-the-App/CI/AapsBuilder68_Ready.png)
 
 5. Tik op **De pagina met secrets openen**. Tik op **Naam kopiëren** en plak het in het kleine veld **Name** (de naam is `GDRIVE_OAUTH2`). Tik op **Secret kopiëren**, plak het in het grote vak **Secret** en tik op **Add secret**.
 
-   ![Add the secret](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
+   ![Het secret toevoegen](../images/Building-the-App/CI/AapsBuilder69_AddSecret.png)
 
 Vanaf de volgende build worden de APK's ook in Google Drive opgeslagen.
 
-Already have a `GDRIVE_OAUTH2` value from the preparation file of the other browser build methods? It works too: add it as the `GDRIVE_OAUTH2` secret.
+Heb je al een waarde voor `GDRIVE_OAUTH2` uit het voorbereidingsbestand van de andere manieren van bouwen in de browser? Die werkt ook: voeg hem toe als het secret `GDRIVE_OAUTH2`.
 
 Google stopt de toegang als je 6 maanden niet bouwt, of als je je Google-wachtwoord wijzigt. De build laat je dat dan weten: doe deze stappen dan opnieuw. Zie [Google refresh token verlopen](#aaps-ci-google-token-expired).
 
@@ -355,24 +355,24 @@ Google stopt de toegang als je 6 maanden niet bouwt, of als je je Google-wachtwo
 
 Je repository bouwt nooit iets uit zichzelf: jij bepaalt wanneer je bouwt, welke versie en welke variant. Als er een nieuwe AAPS-versie uitkomt:
 
-1. [Back up your settings](#aaps-builder-step5) as explained in step 5.
-2. Build the new version as in [step 4](#aaps-builder-step4). Laat `latest` staan, of typ het releasenummer.
-3. Download and install it as in [step 5](#aaps-builder-step5).
+1. [Maak een back-up van je instellingen](#aaps-builder-step5) zoals uitgelegd in stap 5.
+2. Bouw de nieuwe versie zoals in [stap 4](#aaps-builder-step4). Laat `latest` staan, of typ het releasenummer.
+3. Download en installeer hem zoals in [stap 5](#aaps-builder-step5).
 
-**Updates of the build steps** reach you by themselves: at every build, your repository runs the build steps released by the AAPS developers in nightscout/aaps-builder. Nothing changes in your repository, and there is no automatic build.
+**Updates van de buildstappen** krijg je vanzelf: bij elke build voert je repository de buildstappen uit die de AAPS-ontwikkelaars in nightscout/aaps-builder hebben uitgebracht. Er verandert niets in je repository, en er is geen automatische build.
 
-**Updates of your workflow file** are rare: only when the **Run workflow** form changes, for example for a new build variant, or once if your repository was made with an earlier version of the setup page (an empty repository with a short workflow file) or from the old template. The [Docs updates & changes](../Maintenance/DocumentationUpdate.md) page says so. Your `KEYSTORE_SET` secret stays as it is. On the setup page, open **Updating your copy** at the end of step 1:
+**Updates van je workflowbestand** zijn zeldzaam: alleen als het formulier **Run workflow** verandert, bijvoorbeeld voor een nieuwe buildvariant, of één keer als je repository gemaakt is met een eerdere versie van de instellingspagina (een lege repository met een kort workflowbestand) of vanuit de oude template. De pagina [Updates & wijzigingen in de documentatie](../Maintenance/DocumentationUpdate.md) meldt dat. Je secret `KEYSTORE_SET` blijft zoals het is. Open op de instellingspagina **Updating your copy** aan het eind van stap 1:
 
-1. Tik op **De nieuwste workflow openen**. On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the **plain-text version** instead, press and hold the text, then **Select all** and **Copy**.
-2. Tik op **Mijn workflowbestand openen**, dan rechtsboven in het bestand op het menu **⋯** en op **Edit file… In place** (on a computer, click the pencil).
-3. Replace the whole text with the copied workflow (long press on a phone: **Select all**, then **Paste**).
-4. Tap **Commit changes…**, then **Commit changes**.
+1. Tik op **De nieuwste workflow openen**. Op een computer klik je rechtsboven in het bestand op het **kopieerpictogram** ("Copy raw file"). Op een telefoon open je in plaats daarvan de **plain-text version** (versie als platte tekst), houd je de tekst ingedrukt en kies je **Alles selecteren** en **Kopiëren**.
+2. Tik op **Mijn workflowbestand openen**, dan rechtsboven in het bestand op het menu **⋯** en op **Edit file… In place** (op een computer: klik op het potlood).
+3. Vervang de hele tekst door de gekopieerde workflow (op een telefoon lang drukken: **Alles selecteren**, dan **Plakken**).
+4. Tik op **Commit changes…** en dan op **Commit changes**.
 
-The first line of the file shows its version.
+De eerste regel van het bestand toont de versie.
 
 ## Probleemoplossing
 
-Something went wrong? See [AAPS Builder troubleshooting](#aaps-builder-troubleshooting).
+Er is iets misgegaan? Zie [Probleemoplossing voor AAPS Builder](#aaps-builder-troubleshooting).
 
 ```{toctree}
 :hidden:

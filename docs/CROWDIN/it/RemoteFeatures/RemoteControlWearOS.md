@@ -309,13 +309,13 @@ If **AAPS** had to limit the dose, for example because the calculated bolus is a
     
     The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. Una voce di carboidrati mostra i suoi carboidrati in g, una voce di insulina la sua dose fissa in U. Un tocco esegue la voce dopo una conferma sull'orologio. There is nothing to set on the watch: edit the entries on the phone, and turn on **Show on Watch** under **Device Selection** for each entry you want on the tile. Outside the valid hours of all your entries, the tile shows **No config available**.
     
-    ![A QuickWizard entry with Show on Watch turned on, and the tile it appears on](../images/wearos/quickwizard_watch_phone.png)
+    ![Una voce di Assistente Rapido con Mostra sull'orologio attivo, e il tile in cui appare](../images/wearos/quickwizard_watch_phone.png)
     
-    ### Scene tile
+    ### Tile Scena
     
-    ![Scene tile](../images/wearos/tiles/tile_scene.png)
+    ![Tile Scena](../images/wearos/tiles/tile_scene.png)
     
-    The [Scenes](#scenes-from-watch) of the phone. Each of the four places is set to **Automatic**, **None** or one scene in the tile settings. An **Automatic** place takes the next scene from the phone's list that no other place has claimed. A place set to a scene that no longer exists on the phone shows **Unavailable**.
+    Le [Scene](#scenes-from-watch) del telefono. Each of the four places is set to **Automatic**, **None** or one scene in the tile settings. An **Automatic** place takes the next scene from the phone's list that no other place has claimed. A place set to a scene that no longer exists on the phone shows **Unavailable**.
     
     ![Scene tile settings, four places set to Automatic](../images/wearos/tiles/tile_settings_scene.png)
     
@@ -361,17 +361,17 @@ If **AAPS** had to limit the dose, for example because the calculated bolus is a
     
     Note: not all displays can handle always-on very well. It can cause screen burn-in, especially on the older OLED displays. The watches will generally dim the display to prevent burn-in; please check your owner’s manual, the manufacturing, or the internet for advice.
     
-    ![Watchface Nightstand](../images/wearos/Watchface_nightstand.jpg)
+    ![Quadrante da comodino](../images/wearos/Watchface_nightstand.jpg)
     
-    ![Simplified UI](../images/wearos/Watchface_simplified_ui.png)
+    ![Interfaccia semplificata](../images/wearos/Watchface_simplified_ui.png)
     
     (WearOsSmartwatch-phone-alarms)=
     
-    ## Phone alarms on the watch
+    ## Allarmi del telefono sull'orologio
     
-    ![A phone alarm on the watch](../images/wearos/alarm/phone_alarm_ringing.png)
+    ![Un allarme del telefono sull'orologio](../images/wearos/alarm/phone_alarm_ringing.png)
     
-    The watch shows the alarms of the phone, so you see why the phone makes a sound and can answer from the wrist. L'orologio vibra, e di nuovo ogni mezzo minuto per cinque minuti finché non rispondi. A notification shows the title and the text of the alarm, with the same answers as the [time to eat](#WearOsSmartwatch-wizard-carb-time) reminder:
+    L'orologio mostra gli allarmi del telefono, così vedi perché il telefono suona e puoi rispondere dal polso. L'orologio vibra, e di nuovo ogni mezzo minuto per cinque minuti finché non rispondi. A notification shows the title and the text of the alarm, with the same answers as the [time to eat](#WearOsSmartwatch-wizard-carb-time) reminder:
     
     * **Silence**, or a swipe: the alarm stops, and the alarm screen on the phone closes.
     * **Mute 5 min**: the alarm stops and rings again after five minutes, on the phone and on the watch.

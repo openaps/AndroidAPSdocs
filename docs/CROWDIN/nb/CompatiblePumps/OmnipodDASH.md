@@ -25,7 +25,7 @@ Viktige egenskaper ved **Omnipod DASH** («DASH»):
 - Sommertid og tidssonebytter brukes ikke automatisk. Etter en klokkeendring må du oppdatere poden manuelt: trykk på **Oppdater** på DASH-pumpeskjermen, og trykk deretter på **Angi tid** (vises når tidssonen på poden og telefonen er ulik), eller gjør et **Profilbytte** (se [Tidssonebytte for Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash støtter bare basaldoser i steg på 0,05 E/t. Hvis du prøver å sette basal med steg på 0,01 i **AAPS-profilen** din, gir AAPS ingen advarsel, selv om poden runder dosen opp til steg på 0,05. Hvis du åpner **Pod-historikk** på DASH-pumpeskjermen, viser den at basal ble satt til 0,05. Det betyr også at den laveste basaldosen DASH tillater i **AAPS**, er 0,05 E/t.
 - Innstillingsfilen inneholder den aktive pod-økten. Eksporter innstillingene dine etter hver pod-aktivering, og se [Eksportere og importere innstillinger](#omnipod-dash-export-import) før du importerer innstillinger.
-- Når en ny basalprofil settes, pauser DASH leveringen før den nye basal-**profilen** settes. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Se avsnittet [Gjenoppta insulinleveringen](#omnipod-dash-resuming-insulin-delivery) for detaljer.
+- Når en ny basalprofil settes, pauser DASH leveringen før den nye basal-**profilen** settes. Hvis kommunikasjonen blir brutt eller det oppstår en feil, kan leveringen forbli pauset til **AAPS** setter basalprofilen på nytt (hvert 15. minutt), eller til du gjenopptar den manuelt. Se avsnittet [Gjenoppta insulinleveringen](#omnipod-dash-resuming-insulin-delivery) for detaljer.
 - Hvis varsler er satt opp og poden er i ferd med å utløpe, fortsetter poden å pipe til varslene dempes, se [Dempe pod-varsler](#omnipod-dash-silencing-pod-alerts) for detaljer.
 - Det finnes en rekke kjente problemer med Bluetooth som kan gi problemer med pod-aktivering. Se [Feilsøking av Bluetooth](../GettingHelp/BluetoothTroubleshooting.md) for det kjente problemet og løsninger på disse problemene.
 
@@ -150,7 +150,7 @@ Ikonet **Innstillinger** (tannhjulet) øverst til høyre åpner [Dash-innstillin
 
 - **Pod avslutter:** Slutten på podens ekstraperiode (8 timer etter **Pod utløper**, for en maksimal levetid på 80 timer). Teksten blir gul når ekstraperioden starter (ved **Pod utløper**), og rød de siste 4 timene før den endelige slutten. I ekstraperioden viser den også tiden som er igjen, for eksempel *(17 min igjen)*. Poden slutter å levere insulin ved den endelige slutten, og må byttes.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![Pod utløper i gult og Pod avslutter i rødt, mindre enn en time før den endelige slutten](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Podstatus:** Tilstanden til poden: **Ingen aktiv Pod**, **Oppsett pågår**, **Kjører**, **Pauset** eller, etter en pod-feil, **ALARM**.
 
@@ -189,7 +189,7 @@ Knappene nederst på pumpeskjermen endrer seg med tilstanden til poden. Bare kna
 - **Demp varsler:** Stopper varselpipene fra poden (for eksempel for utløp eller lavt reservoar). Vises bare mens poden har et aktivt varsel. Se [Dempe pod-varsler](#omnipod-dash-silencing-pod-alerts).
 
 - **Gjenoppta levering:** Gjenopptar insulinleveringen på en pauset pod. Vises bare når leveringen er pauset. Se [Gjenoppta insulinleveringen](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Det finnes ingen **Pause**-knapp. For å stoppe insulinleveringen en stund bruker du **Koble fra pumpen** fra [loop-ikonet](#AapsScreens-loop-status) på hovedskjermen: se [Koble fra pumpen](#pumps-cannulas-disconnecting).*
 
 - **Angi tid:** Oppdaterer poden til tidssonen på telefonen din ved å sende basal-**profilen** din på nytt. Vises bare når tidssonen på poden er en annen enn tidssonen på telefonen din.
 
@@ -301,7 +301,7 @@ Slik deaktiverer du en pod (enten fordi den er utløpt, eller fordi den har svik
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![Bekreftelsen før poden deaktiveres](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. Steget **Deaktiverer Pod** vises mens **AAPS** deaktiverer poden. Poden piper for å bekrefte at deaktiveringen var vellykket.
 
@@ -399,12 +399,7 @@ Den er nyttig for å kontrollere bolusene, de midlertidige basalene og basalkomm
 
 2. Skjermen **Pod-historikk** åpnes med filteret **Alle** valgt. Den lister opp hver kommando med tidspunkt og resultat, nyeste først, gruppert etter dag. Bruk filterknappene øverst (for eksempel **Boluser** eller **Basaldoser**) for å vise bare én type kommando. Trykk på tilbakepilen for å gå tilbake til DASH-pumpeskjermen.
 
-   ![Pod_history_3](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Pod_history_4](../images/DASH_images/Pod_History/Pod_history_4.jpg)
-
-   ```{admonition} Older screenshot
-   :class: note
-   Det andre skjermbildet ovenfor er fra en tidligere **AAPS**-versjon, der du valgte kommandotypen fra en **Type**-liste. I **AAPS** 4 bruker du filterknappene som vises i det første skjermbildet.
-   ```
+   ![Filterknappene i Pod-historikk](../images/DASH_images/Pod_History/Pod_history_3.jpg) ![Listen i Pod-historikk med midlertidige basaler, en SMB og en basalkorreksjon](../images/v4/Pumps/dash_pod_history_list.png)
 
    For boluser følges mengden av bolustypen når det ikke er en vanlig bolus, for eksempel *0,05 E (SMB)* eller *0,05 E (Basalkorreksjon)*. En basalkorreksjon er en svært liten bolus (én pod-puls, 0,05 E) som driveren sender på egen hånd; du har ikke bedt om den.
 
@@ -495,18 +490,13 @@ Velg om **AAPS** skal spille av en lyd med varslingene sine når det er usikkert
 
 ## Alder på insulin og kanyle
 
-[Statusraden](#screens-sensor-level-battery) på hovedskjermen viser alderen på insulinet og kanylen din. Med Omnipod virker disse litt annerledes enn med slangepumper.
+[Statusraden](#screens-sensor-level-battery) på hovedskjermen viser alderen på insulinet og kanylen din. Med Omnipod fungerer disse litt annerledes enn med slangepumper: kanyleraden heter **Patch-pumpe**.
 
-**AAPS** registrerer automatisk et kanylebytte og et insulinbytte hver gang du aktiverer en pod. Dette nullstiller alderen på **Insulin** og **Kanyle** etter hvert pod-bytte. Du trenger ikke å registrere dem selv med **Prime/fylling**. Det er fordi poden setter kanylen rett inn i huden der den er festet: Omnipod bruker ikke slange.
+**AAPS** registrerer automatisk et kanylebytte og et insulinbytte hver gang du aktiverer en pod. Dette nullstiller alderen for **Patch-pumpe** og **Insulin** etter hvert podbytte. Du trenger ikke å registrere dem selv med **Prime/fylling**. Det er fordi poden setter kanylen rett inn i huden der den er festet: Omnipod bruker ikke slange.
 
 Alder på **Pumpebatteri** rapporteres ikke: batteriet og insulinreservoaret er innebygd i hver pod, og batteriet varer alltid lenger enn selve poden (maksimalt 80 timer).
 
-![ACT_1](../images/DASH_images/Actions_Tab/dash_actions_tab_careportal_ages.png)
-
-```{admonition} Older screenshot
-:class: note
-Skjermbildet ovenfor er fra en tidligere **AAPS**-versjon, der disse aldrene ble vist i delen **Helseportal** på fanen **Handlinger**. I **AAPS** 4 vises de i statusraden på hovedskjermen.
-```
+![Utvidet statuspanel med Omnipod DASH: alder for Patch-pumpe og Insulin, ingen rad for Pumpebatteri](../images/v4/Pumps/dash_status_panel.png)
 
 ### Nivå
 
@@ -543,7 +533,7 @@ For kjente problemer med Bluetooth-tilkoblinger, frafall av pumpe/pods, eller pr
 
 ### Levering pauset
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - DASH-pumpeskjermen har ingen **Pause**-knapp. For å stoppe insulinleveringen en stund trykker du på [loop-ikonet](#AapsScreens-loop-status) på hovedskjermen og velger **Koble fra pumpen** med varigheten du trenger. **AAPS** setter en **midlertidig basal** på null på poden og holder **Aktivt insulin (IOB)** riktig. Se [Koble fra pumpen](#pumps-cannulas-disconnecting).
   - Ved **profilbytter** må DASH pause leveringen før den nye basal-**profilen** settes. Hvis kommunikasjonen svikter mellom de to kommandoene, kan leveringen forbli pauset. Når dette skjer:
      - Det blir ingen insulinlevering, og det gjelder basal, SMB, manuell bolus osv.
      - Det kan komme et varsel om at en av kommandoene er ubekreftet: det avhenger av når feilen oppsto.

@@ -7,7 +7,7 @@ If you don't want to set up an **AAPS**-dedicated Gmail account, you can just go
 ```{admonition} Advantages of a dedicated Google account for AAPS
 :class: dropdown
 
-- Dedicated Google Drive space means you will not risk filling up your personal Google Drive limit with **Export settings**.
+- Erillinen Google Drive -tila tarkoittaa, ettei henkilökohtainen Google Drive -tallennustilasi uhkaa täyttyä **Vie asetukset** -tiedostoista.
 - Each version of **AAPS** (and supporting apps like xDrip, BYODA, etc) will be stored in one single place which is independent of your computer hardware. If your PC or phone is stolen/lost/broken you will still have access.
 - By harmonizing the setup, it will make online support simpler across users with similar folder structure.
 - Depending on the setup (see below), you will have a separate identity as an alias to communicate within the community which can protect your privacy. 

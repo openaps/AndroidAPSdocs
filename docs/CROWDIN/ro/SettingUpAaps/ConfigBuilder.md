@@ -2,53 +2,53 @@
 
 ```{admonition} Coming from AAPS v3?
 :class: note
-The **Config Builder** is now called **Configuration** and is in the **menu** (☰). See [What changed in AAPS v4](#v4-changes).
+**Config Builder** se numește acum **Configurație** și se află în **meniu** (☰). Vedeți [Ce s-a schimbat în AAPS v4](#v4-changes).
 ```
 
-**Configuration** is where you choose which plugins are active (CGM, pump, APS algorithm, sensitivity, sync, …) and open each plugin and its settings. The [walkthrough](#configuration-v4) is below; the rest of this page describes each section in detail.
+În **Configurație** alegeți ce module sunt active (CGM, pompă, algoritm APS, sensibilitate, sincronizare, …) și deschideți fiecare modul și setările lui. The [walkthrough](#configuration-v4) is below; the rest of this page describes each section in detail.
 
 (configuration-v4)=
-## Configuration in AAPS v4
+## Configurația în AAPS v4
 
-In **AAPS** v4, tap the **menu** (☰) in the **top-left** corner of the main screen and choose **Configuration** (_“Set up your configuration (CGM, pump, …) and enable features”_).
+În **AAPS** v4, apăsați **meniul** (☰) din colțul **din stânga sus** al ecranului principal și alegeți **Configurație** (_„Configurați sistemul (CGM, pompă, …) și activați funcții”_).
 
-![The top-left menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
+![Meniul din stânga sus cu intrarea Configurație](../images/v4/Configuration/configuration_menu.png)
 
-Plugins are grouped by **category** — for example _Smoothing_, _Calibration_, _Sensitivity detection_, _APS_, _Communication_ and _General_. Each row shows the category name and the **currently active** plugin (e.g. _APS → OpenAPS SMB_). Apăsați un rând pentru a deschide o categorie.
+Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Each row shows the category name and the **currently active** plugin (e.g. _APS → OpenAPS SMB_). Apăsați un rând pentru a deschide o categorie.
 
-![The Configuration screen, listing plugin categories](../images/v4/Configuration/configuration_plugins.png)
+![Ecranul Configurație, cu lista categoriilor de module](../images/v4/Configuration/configuration_plugins.png)
 
-Inside a category you see the plugins available for it. For single-choice categories you pick the active one; some categories are multi-select (_“Choose any that apply”_). Each plugin offers two actions:
+În interiorul unei categorii vedeți modulele disponibile pentru ea. For single-choice categories you pick the active one; some categories are multi-select (_“Choose any that apply”_). Fiecare modul are două acțiuni:
 
-- **Open plugin** — opens the plugin's own screen.
-- **Settings** — opens the plugin's preferences (settings may be grouped into expandable sections).
+- **Deschideți modulul** — deschide ecranul propriu al modulului.
+- **Setări** — deschide preferințele modulului (setările pot fi grupate în secțiuni care se extind).
 
-![A category showing its plugins, each with “Open plugin” and “Settings”](../images/v4/Configuration/configuration_open_plugin.png)
+![O categorie cu modulele ei, fiecare cu „Deschideți modulul” și „Setări”](../images/v4/Configuration/configuration_open_plugin.png)
 
 (configuration_sync_icon)=
-### The mobile icon — “synced from the master”
+### Pictograma telefon — „sincronizat de la dispozitivul principal”
 
-A small **mobile (phone) icon** next to a category or setting means that item is **synchronized from the master** — its value/selection is delivered to this device over the NSClientV3 (Nightscout) channel.
+O mică **pictogramă telefon** lângă o categorie sau o setare înseamnă că acel element este **sincronizat de la dispozitivul principal** — valoarea/selecția lui este transmisă pe acest dispozitiv prin canalul NSClientV3 (Nightscout).
 
-On a **client** (**AAPSClient**) these items are **kept in sync with the master**. The icon is only shown on a client, so it does not appear in the screenshot above, which was taken on the main **AAPS** app. On a client it typically appears on _Smoothing_, _Calibration_, _Sensitivity detection_ and _APS_. Exactly how the master and clients stay aligned — and which settings you can change from either side — is covered under [Master ↔ Client control](#client-master-config-prefs).
+On a **client** (**AAPSClient**) these items are **kept in sync with the master**. Pictograma este afișată doar pe un client, de aceea nu apare în captura de ecran de mai sus, care a fost făcută în aplicația principală **AAPS**. Pe un client apare de obicei la _Netezire_, _Calibrare_, _Detectare sensibilitate_ și _APS_. Exactly how the master and clients stay aligned — and which settings you can change from either side — is covered under [Master ↔ Client control](#client-master-config-prefs).
 
-The same icon also appears **inside the settings**, next to the individual preferences that are synced. In the example below _Absorption cutoff_ carries the icon; settings without the icon are configured per device:
+The same icon also appears **inside the settings**, next to the individual preferences that are synced. În exemplul de mai jos, _Limită de absorbție_ are pictograma; setările fără pictogramă se configurează pe fiecare dispozitiv:
 
-![A plugin's settings — the mobile icon marks the synced preferences](../images/v4/ClientMaster/preferences_synced_icon.png)
+![Setările unui modul — pictograma telefon marchează preferințele sincronizate](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Items **without** the icon are configured **per device**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL**, **access token** and **websockets** are set on each phone individually, so they do **not** show the mobile icon.
+Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL**, **access token** and **websockets** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 
 (Config-Builder-tab-or-hamburger-menu)=
-## Opening a plugin screen
+## Deschiderea ecranului unui modul
 
-Each plugin screen is opened in one of these ways (the tabs and the eye checkbox of **AAPS** v3 are gone, see [What changed in AAPS v4](#v4-changes)):
+Ecranul fiecărui modul se deschide în unul dintre aceste moduri (filele și căsuța cu ochi din **AAPS** v3 nu mai există, vedeți [Ce s-a schimbat în AAPS v4](#v4-changes)):
 
-- **Configuration** → the plugin's category → **Open plugin**,
-- the **Manage** sheet of the bottom navigation, for the screens you use most (Profile, Insulin settings, Pump, Automation, Food...),
-- a [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) button that you add yourself,
-- the **search bar** on the main screen.
+- **Configurație** → categoria modulului → **Deschideți modulul**,
+- panoul **Gestionați** din bara de navigare de jos, pentru ecranele pe care le folosiți cel mai des (Profil, Setări insulină, Pompă, Automatizare, Mâncare...),
+- un buton [Lansare rapidă](../DailyLifeWithAaps/QuickLaunch.md) pe care îl adăugați singur,
+- **bara de căutare** de pe ecranul principal.
 
 ```{contents}
 :backlinks: entry
@@ -59,103 +59,103 @@ Each plugin screen is opened in one of these ways (the tabs and the eye checkbox
 
 ## Profil
 
-This module cannot be disabled as it is a core part of **AAPS**.
+Acest modul nu poate fi dezactivat, deoarece este o parte de bază a **AAPS**.
 
-See [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) for a basic understanding of what goes inside your **Profile**.
+Vedeți [Profilul dumneavoastră AAPS](../SettingUpAaps/YourAapsProfile.md) pentru a înțelege pe scurt ce conține **Profilul** dumneavoastră.
 
 (insulin)=
 (Config-Builder-insulin)=
 ## Insulină
 
-![Insulin settings](../images/manage/insulin_settings.png)
+![Setări insulină](../images/manage/insulin_settings.png)
 
-In **AAPS** 4 the insulin is no longer a plugin selected in **Configuration**. Open **Manage → Insulin settings** to set up the insulin you are using.
+În **AAPS** 4, insulina nu mai este un modul selectat în **Configurație**. Deschideți **Gestionați → Setări insulină** pentru a configura insulina pe care o folosiți.
 
 The insulin editor lets you:
 
-- give the insulin an **Insulin nickname** so it is easy to recognise,
-- set the **Peak** (time to maximum insulin activity, in minutes) and the **DIA** (Duration of Insulin Action, in hours), either by typing the value or using the **–** / **+** buttons,
-- tap a **Load peak from** preset button — **Novorapid** (75 min), **Fiasp** (55 min) or **Lyumjev** (45 min) — to fill in the standard peak time for that insulin in one step.
+- dați insulinei un **Pseudonim insulină**, ca să o recunoașteți ușor,
+- setați **Vârf** (timpul până la activitatea maximă a insulinei, în minute) și **DIA** (durata de acțiune a insulinei, în ore), fie scriind valoarea, fie folosind butoanele **–** / **+**,
+- apăsați un buton presetat **Încărcați vârful de la** — **Novorapid** (75 min), **Fiasp** (55 min) sau **Lyumjev** (45 min) — pentru a completa dintr-un singur pas timpul de vârf standard pentru acea insulină.
 
 Intervalele permise sunt aceleași, indiferent de insulina folosită:
 
-- **DIA**: 5 to 9 hours (5 to 10 hours if the patient type is set to **Pregnant**). See [Duration of insulin action (DIA) and peak](#Config-Builder-insulin-dia) to choose a value.
-- **Peak**: 35 to 120 minutes.
+- **DIA**: între 5 și 9 ore (între 5 și 10 ore dacă tipul de pacient este setat la **Sarcină**). Vedeți [Durata de acțiune a insulinei (DIA) și vârful](#Config-Builder-insulin-dia) pentru a alege o valoare.
+- **Vârf**: între 35 și 120 de minute.
 
-The **IOB** (insulin on board) and **Activity** curves shown at the bottom of the editor update as you change the values, so you can see straight away how your settings shape the insulin action.
+Curbele **IOB** (insulina activă) și **Activitatea insulinei** afișate în partea de jos a editorului se actualizează când schimbați valorile, astfel încât vedeți imediat cum influențează setările acțiunea insulinei.
 
-More information to understand the Insulin Profile as shown in **AAPS** [here](#AapsScreens-insulin-profile).
+Mai multe informații pentru a înțelege profilul insulinei așa cum este afișat în **AAPS** găsiți [aici](#AapsScreens-insulin-profile).
 
 (Config-Builder-insulin-change-active)=
 ### Schimbarea insulinei folosite (DIA sau vârf)
 
-The insulin marked **ACTIVE** is the one your running profile uses. Its fields are greyed out: you cannot edit or delete it. This way, the insulin name shown in your running profile always matches the settings actually in use.
+Insulina marcată **ACTIV** este cea folosită de profilul dumneavoastră curent. Its fields are greyed out: you cannot edit or delete it. This way, the insulin name shown in your running profile always matches the settings actually in use.
 
 To change the DIA or peak you are using:
 
-1. Open **Manage → Insulin settings**. If the screen opens read-only (a **✏️ pencil** in the top bar), tap the pencil and unlock your settings.
-2. Tap **+** (_Add new insulin_). **AAPS** creates a copy of the insulin shown on screen.
-3. Set the new **Peak** and/or **DIA**, then tap the save icon (top right).
-4. Tap **▶** (_Activate insulin_) and confirm. The new insulin becomes **ACTIVE**.
+1. Deschideți **Gestionați → Setări insulină**. Dacă ecranul se deschide doar pentru citire (un **✏️ creion** în bara de sus), apăsați creionul și deblocați setările.
+2. Apăsați **+** (_Adăugați o nouă insulină_). **AAPS** creează o copie a insulinei afișate pe ecran.
+3. Setați noile valori pentru **Vârf** și/sau **DIA**, apoi apăsați pictograma de salvare (dreapta sus).
+4. Apăsați **▶** (_Activați insulina_) și confirmați. Noua insulină devine **ACTIV**.
 
 ```{admonition} The name includes peak and DIA
 :class: note
-**AAPS** adds the peak, DIA and concentration to the insulin name automatically (for example _Fiasp 55m 8h U100_), so you can tell your configurations apart at a glance.
+**AAPS** adaugă automat vârful, DIA și concentrația la numele insulinei (de exemplu _Fiasp 55m 8h U100_), astfel încât să puteți deosebi dintr-o privire configurațiile.
 ```
 
 You can delete the old insulin once it is no longer active.
 
-### The "Load peak from" presets
+### Presetările „Încărcați vârful de la”
 
-In **AAPS** 4 there is no list of insulin types to choose from. Every insulin uses the same exponential activity curve; only its **Peak** and **DIA** differ. The **Load peak from** presets in the insulin editor fill in the recommended peak for the most common insulins in one tap (the small ⓘ next to **Load peak from** lists them with their peak values). You can still adjust the **Peak** and **DIA** afterwards.
+În **AAPS** 4 nu mai există o listă de tipuri de insulină din care să alegeți. Every insulin uses the same exponential activity curve; only its **Peak** and **DIA** differ. The **Load peak from** presets in the insulin editor fill in the recommended peak for the most common insulins in one tap (the small ⓘ next to **Load peak from** lists them with their peak values). You can still adjust the **Peak** and **DIA** afterwards.
 
 Schimbați vârful față de valoarea recomandată doar dacă înțelegeți efectul acestei schimbări. [Graficul curbei insulinei](#AapsScreens-insulin-profile) vă ajută să înțelegeți curbele.
 
 #### Novorapid
 
-![Insulin curve with the Novorapid peak](../images/Profile/ConfBuild_Insulin_RAO.png)
+![Curba insulinei cu vârful Novorapid](../images/Profile/ConfBuild_Insulin_RAO.png)
 
-- recommended for Humalog, Novolog and Novorapid (called _Rapid-Acting Oref_ in **AAPS** v3)
-- Peak = 75 minutes after injection
+- recomandat pentru Humalog, Novolog și Novorapid (numit _Rapid-Acting Oref_ în **AAPS** v3)
+- Vârf = 75 de minute după injectare
 
 #### Fiasp
 
-![Insulin curve with the Fiasp peak](../images/Profile/ConfBuild_Insulin_URO.png)
+![Curba insulinei cu vârful Fiasp](../images/Profile/ConfBuild_Insulin_URO.png)
 
-- recommended for Fiasp (called _Ultra-Rapid Oref_ in **AAPS** v3)
-- Peak = 55 minutes after injection
+- recomandat pentru Fiasp (numit _Ultra-Rapid Oref_ în **AAPS** v3)
+- Vârf = 55 de minute după injectare
 
 (Config-Builder-lyumjev)=
 #### Lyumjev
 
-![Insulin curve with the Lyumjev peak](../images/Profile/ConfBuild_Insulin_L.png)
+![Curba insulinei cu vârful Lyumjev](../images/Profile/ConfBuild_Insulin_L.png)
 
-- recommended for Lyumjev
-- Peak = 45 minutes after injection
+- recomandat pentru Lyumjev
+- Vârf = 45 de minute după injectare
 
-#### Custom peak
+#### Vârf personalizat
 
-- There is no separate "Free-Peak Oref" insulin type in **AAPS** 4: enter any **Peak** (35 to 120 minutes) directly in the [insulin editor](#Config-Builder-insulin), without using a preset.
-- A custom peak is useful if you use an insulin that is not in the list, or a mixture of different insulins.
+- În **AAPS** 4 nu există un tip separat de insulină „Free-Peak Oref”: introduceți orice **Vârf** (între 35 și 120 de minute) direct în [editorul de insulină](#Config-Builder-insulin), fără să folosiți o presetare.
+- Un vârf personalizat este util dacă folosiți o insulină care nu este în listă sau un amestec de insuline diferite.
 
 (Config-Builder-insulin-dia)=
-### Duration of insulin action (DIA) and peak
+### Durata de acțiune a insulinei (DIA) și vârful
 
 ```{warning}
-In looping, decreasing DIA or peak will always increase administered insulin. DIA works differently in AAPS than in commercial AID systems, and careless changes to these settings can change insulin dosing in a way which is much larger or smaller than expected.
+În buclă, scăderea DIA sau a vârfului va crește întotdeauna cantitatea de insulină administrată. DIA funcționează în AAPS altfel decât în sistemele AID comerciale, iar schimbările făcute fără atenție la aceste setări pot modifica dozele de insulină mult mai mult sau mult mai puțin decât vă așteptați.
 ```
 
-AAPS models the timeline of insulin action with a mathematical formula, configured using **DIA** and the closely related **peak** settings. DIA este durata teoretică până când IOB ajunge la zero, iar vârful este momentul în care efectul insulinei este cel mai puternic. This yields an IOB curve and an activity curve, which is simply the **rate** of IOB decay.
+AAPS modelează desfășurarea în timp a acțiunii insulinei cu o formulă matematică, configurată prin setările **DIA** și **vârf**, care sunt strâns legate între ele. DIA este durata teoretică până când IOB ajunge la zero, iar vârful este momentul în care efectul insulinei este cel mai puternic. Din acestea rezultă o curbă IOB și o curbă de activitate, care este pur și simplu **viteza** cu care scade IOB.
 
-Consider that when AAPS is looping, it's normal to have periods of [zero-temping](#Open-APS-features-super-micro-bolus-smb). This missing basal insulin is fully subtracted from the IOB, explaining why IOB will in practice reach zero many hours earlier than the configured DIA. You can inspect [bolus IOB and basal IOB](#aaps-screens-iob-cob-basal-sens) separately from the main screen.
+Rețineți că atunci când AAPS rulează bucla este normal să aveți perioade de [bazală temporară zero](#Open-APS-features-super-micro-bolus-smb). This missing basal insulin is fully subtracted from the IOB, explaining why IOB will in practice reach zero many hours earlier than the configured DIA. Puteți vedea separat [IOB din bolus și IOB din bazală](#aaps-screens-iob-cob-basal-sens) pe ecranul principal.
 
-To configure DIA and peak, tap **Manage** in the main screen, and then tap **Insulin settings**. AAPS displays the active insulin configuration like this:
+Pentru a configura DIA și vârful, apăsați **Gestionați** pe ecranul principal, apoi apăsați **Setări insulină**. AAPS displays the active insulin configuration like this:
 
-![Sample insulin configuration](../images/manage/insulin_profile.png)
+![Exemplu de configurație a insulinei](../images/manage/insulin_profile.png)
 
-In this example, the peak setting is 55 minutes, DIA is 8 hours and [insulin concentration](#Insulin-Concentration) is the standard 100 IU/mL.
+În acest exemplu, vârful este setat la 55 de minute, DIA la 8 ore, iar [concentrația insulinei](#Insulin-Concentration) este cea standard, de 100 UI/mL.
 
-Due to the influence of zero-temping explained above and the formula used for IOB decay in AAPS, most users set a clearly higher DIA than in commercial systems. In general, many people find that a **DIA** of 9h works well for them. After you have more experience with AAPS and have a well-tuned profile, you can try to find personalized DIA and peak settings with the information below.
+Due to the influence of zero-temping explained above and the formula used for IOB decay in AAPS, most users set a clearly higher DIA than in commercial systems. În general, multe persoane constată că o **DIA** de 9 ore funcționează bine pentru ele. After you have more experience with AAPS and have a well-tuned profile, you can try to find personalized DIA and peak settings with the information below.
 
 ````{admonition} Details on the impact of DIA and peak configuration
 :class: dropdown
@@ -186,118 +186,118 @@ Rețineți că atunci când DIA și vârful sunt modificate în acest fel, fieca
 
 ````
 
-#### Further reading on DIA and peak configuration
+#### Lecturi suplimentare despre configurarea DIA și a vârfului
 
-- [Technical details and historical background from the AAPS predecessor, OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html#understanding-the-new-iob-curves-based-on-exponential-activity-curves).
-- [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) on Diabettech.
-- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) on See My CGM (archive).
-- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) and other articles on Bionic Wookie, recommending a DIA of 9h for Lyumjev, Fiasp, NovoRapid, Humalog.
+- [Detalii tehnice și istoric de la predecesorul AAPS, OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/understanding-insulin-on-board-calculations.html#understanding-the-new-iob-curves-based-on-exponential-activity-curves).
+- [De ce greșim în mod regulat în privința duratei de acțiune a insulinei (DIA) pe care o folosim și de ce contează…](https://www.diabettech.com/insulin/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/) pe Diabettech.
+- [Exponential Insulin Curves + Fiasp](https://web.archive.org/web/20220630154425/http://seemycgm.com/2017/10/21/exponential-insulin-curves-fiasp/) pe See My CGM (arhivă).
+- [Revised Humalog model in a closed loop](https://bionicwookiee.com/2022/04/13/revised-humalog-model-in-a-closed-loop/) și alte articole pe Bionic Wookie, care recomandă un DIA de 9 ore pentru Lyumjev, Fiasp, NovoRapid, Humalog.
 
 (Config-Builder-bg-source)=
 ## Sursă valoare glicemie
-Select the blood glucose source you are using. See [BG Source](../Getting-Started/CompatiblesCgms.md) page for more setup information.
+Selectați sursa de monitorizare a glicemiei din sânge pe care o folosiți. See [BG Source](../Getting-Started/CompatiblesCgms.md) page for more setup information.
 
-![Configuration > BG Source](../images/v4/Configuration/configuration_bg_source.png)
+![Configurație > Sursă glicemie](../images/v4/Configuration/configuration_bg_source.png)
 
-Scroll down to see the other sources:
+Derulați în jos pentru a vedea celelalte surse:
 
-![Configuration > BG Source, continued](../images/v4/Configuration/configuration_bg_source_2.png)
+![Configurație > Sursă glicemie, continuare](../images/v4/Configuration/configuration_bg_source_2.png)
 
-![Configuration > BG Source, end of the list](../images/v4/Configuration/configuration_bg_source_3.png)
+![Configurație > Sursă glicemie, sfârșitul listei](../images/v4/Configuration/configuration_bg_source_3.png)
 
-- [xDrip+ BG](../CompatibleCgms/xDrip.md) - also for compatible apps such as [Juggluco](../CompatibleCgms/Juggluco.md)
-- [NSClient BG](../CompatibleCgms/CgmNightscoutUpload.md) - only if you know what you are doing, see [BG Source](../Getting-Started/CompatiblesCgms.md).
+- [Glicemie xDrip+](../CompatibleCgms/xDrip.md) - și pentru aplicații compatibile, cum ar fi [Juggluco](../CompatibleCgms/Juggluco.md)
+- [Glicemie NSClient](../CompatibleCgms/CgmNightscoutUpload.md) - doar dacă știți ce faceți, vedeți [Sursă glicemie](../Getting-Started/CompatiblesCgms.md).
 - [MM640g](../CompatibleCgms/MM640g.md)
-- Glimp - only version 4.15.57 and newer are supported
+- Glimp - doar versiunea 4.15.57 și versiuni mai noi sunt acceptate
 - [BYODA (Build Your Own Dexcom App)](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app).
-- MicroTech CGM App - for the Aidex / LinX CGM
+- Aplicația MicroTech CGM - pentru CGM-ul Aidex / LinX
 - [Poctech](../CompatibleCgms/PocTech.md)
-- Tomato (MiaoMiao) - Tomato App for MiaoMiao device
-- [Glunovo](https://infinovo.com/) - Glunovo App for Glunovo CGM system
-- Intelligo - Intelligo App
-- Syai/Ottai - for the Syai and Ottai apps (see [Syai Tag](../CompatibleCgms/SyaiTagX1.md) and [Ottai](../CompatibleCgms/OttaiM8.md))
-- SI App - patched SI App or Sibionics App for Sibionics CGM
-- Sino App - patched app for Sinocare CGM
-- Notification Reader - reads glucose values from the notifications shown by official CGM apps (Dexcom, Medtronic, Eversense, etc.)
-- Instara - Instara App
-- Random BG - generates random BG data for testing. It can only be enabled in an engineering (developer) build with the **Virtual Pump**, so in a normal **AAPS** installation it cannot be used.
+- Tomato (MiaoMiao) - aplicația Tomato pentru dispozitivul MiaoMiao
+- [Glunovo](https://infinovo.com/) - aplicația Glunovo pentru sistemul CGM Glunovo
+- Intelligo - aplicația Intelligo
+- Syai/Ottai - pentru aplicațiile Syai și Ottai (vedeți [Syai Tag](../CompatibleCgms/SyaiTagX1.md) și [Ottai](../CompatibleCgms/OttaiM8.md))
+- Aplicația SI - aplicația SI modificată sau aplicația Sibionics pentru CGM-ul Sibionics
+- Aplicația Sino - aplicație modificată pentru CGM-ul Sinocare
+- Cititor notificări - citește valorile glicemiei din notificările afișate de aplicațiile CGM oficiale (Dexcom, Medtronic, Eversense etc.)
+- Instara - aplicația Instara
+- Glicemie generată aleatoriu - generează date de glicemie aleatorii pentru testare. It can only be enabled in an engineering (developer) build with the **Virtual Pump**, so in a normal **AAPS** installation it cannot be used.
 
-## Smoothing
+## Netezire
 
-![Configuration > Smoothing](../images/v4/Configuration/configuration_smoothing.png)
+![Configurație > Netezire](../images/v4/Configuration/configuration_smoothing.png)
 
-See [Smoothing blood glucose data](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+Vedeți [Netezirea datelor de glicemie](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ## Calibrare
 
-Choose how **AAPS** treats the values it receives from your sensor:
+Alegeți cum tratează **AAPS** valorile pe care le primește de la senzor:
 
-- **No calibration**: the sensor values are used as they are. Use this when the sensor is already factory-calibrated and accurate. This is the default.
-- **Linear calibration**: **AAPS** corrects the sensor values with a slope and an offset that it computes from your fingerstick entries.
+- **Fără calibrare**: valorile senzorului sunt folosite așa cum sunt. Use this when the sensor is already factory-calibrated and accurate. This is the default.
+- **Calibrare liniară**: **AAPS** corectează valorile senzorului cu o pantă și un decalaj pe care le calculează din valorile măsurate de dumneavoastră din deget.
 
-How to use **Linear calibration**:
+Cum folosiți **Calibrare liniară**:
 
 1. Selectați **Calibrare liniară** în categoria **Calibrare**.
 2. Când puneți un senzor nou, înregistrați schimbarea senzorului: folosiți **Înregistrați schimbarea senzorului** pe ecranul de calibrare sau introduceți o inserare de senzor CGM în Careportal. Astfel **AAPS** știe când a început sesiunea senzorului. Dacă **AAPS** observă o pauză de peste 30 de minute între citiri, vă poate cere să marcați o schimbare de senzor; această întrebare apare doar pe dispozitivul principal, nu pe un client.
 3. Deschideți modulul și apăsați **Adăugați calibrare**. Introduceți valoarea măsurată din deget. **AAPS** pairs it with the sensor value from the last 10 minutes.
 
-A calibration is accepted only when:
+O calibrare este acceptată doar dacă:
 
-- a sensor change is logged and at least **2 hours** have passed since then (warm-up),
-- your glucose is stable. If it changes too fast, the dialog tells you and shows the limit,
-- there is a CGM reading from the last 10 minutes,
-- it is for the current moment. Nu puteți introduce valori mai vechi măsurate din deget.
+- este înregistrată o schimbare de senzor și au trecut cel puțin **2 ore** de atunci (încălzire),
+- glicemia dumneavoastră este stabilă. Dacă se schimbă prea repede, dialogul vă spune acest lucru și arată limita,
+- există o valoare CGM din ultimele 10 minute,
+- este pentru momentul actual. Nu puteți introduce valori mai vechi măsurate din deget.
 
-How the correction works:
+Cum funcționează corecția:
 
-- **AAPS** draws a straight line through the pairs of the current sensor: `corrected value = slope × sensor value + offset`.
-- Newer pairs count more than older ones: a pair that is 2 days old counts about 37 %, a 4-day-old pair about 14 %. Astfel, linia urmează senzorul atunci când acesta deviază.
-- At least **2 pairs** are needed.
-- If the pairs are close together (less than 54 mg/dL / 3 mmol/L apart), only the values are shifted (offset, no slope).
-- The slope is kept between 0.55 and 1.6. A slope outside this range is limited to the nearest value.
-- Safety limit: if the correction at 100 mg/dL (5.5 mmol/L) would be more than ±30 mg/dL (1.7 mmol/L), no correction is applied. Aceasta vă protejează de o valoare introdusă greșit.
+- **AAPS** trasează o linie dreaptă prin perechile senzorului curent: `corrected value = slope × sensor value + offset` (valoare corectată = pantă × valoarea senzorului + decalaj).
+- Perechile mai noi contează mai mult decât cele mai vechi: o pereche veche de 2 zile contează cam 37 %, o pereche veche de 4 zile cam 14 %. Astfel, linia urmează senzorul atunci când acesta deviază.
+- Sunt necesare cel puțin **2 perechi**.
+- Dacă perechile sunt apropiate (diferență mai mică de 54 mg/dL / 3 mmol/L), valorile sunt doar deplasate (decalaj, fără pantă).
+- Panta este menținută între 0,55 și 1,6. O pantă din afara acestui interval este limitată la cea mai apropiată valoare.
+- Limită de siguranță: dacă la 100 mg/dL (5,5 mmol/L) corecția ar fi mai mare de ±30 mg/dL (1,7 mmol/L), nu se aplică nicio corecție. Aceasta vă protejează de o valoare introdusă greșit.
 
-What it changes:
+Ce schimbă:
 
-- The corrected value is used everywhere: the BG on the main screen, the graph and the loop. Citirile senzorului în sine nu sunt modificate. Corecția este aplicată peste ele, și pentru citirile anterioare ale senzorului actual.
-- A new sensor change starts from zero. Perechile de la senzorii anteriori nu mai contează.
-- On the graph, a calibration is shown as a marker at the fingerstick value.
-- Calibrations are synchronized through Nightscout, so your clients show the same corrected values.
+- Valoarea corectată este folosită peste tot: glicemia de pe ecranul principal, graficul și bucla. Citirile senzorului în sine nu sunt modificate. Corecția este aplicată peste ele, și pentru citirile anterioare ale senzorului actual.
+- O nouă schimbare de senzor pornește de la zero. Perechile de la senzorii anteriori nu mai contează.
+- Pe grafic, o calibrare este afișată ca un marcaj la valoarea măsurată din deget.
+- Calibrările sunt sincronizate prin Nightscout, astfel încât clienții dumneavoastră arată aceleași valori corectate.
 
-Check and remove entries:
+Verificarea și eliminarea înregistrărilor:
 
-- **Open plugin** shows the status (for example _Slope 0.85, mid-range correction -0.4_), a chart of your pairs with the line, and the list of entries.
-- If an entry is wrong (for example, you had sugar on your finger), tap the bin icon next to it. Linia este calculată din nou imediat.
+- **Deschideți modulul** arată starea (de exemplu _Panta 0,85, corecția la mijlocul intervalului -0,4_), un grafic al perechilor cu linia și lista înregistrărilor.
+- Dacă o înregistrare este greșită (de exemplu, aveați zahăr pe deget), apăsați pictograma coș de gunoi de lângă ea. Linia este calculată din nou imediat.
 
 ```{admonition} Using xDrip+ as BG source?
 :class: note
-xDrip+ has its own calibration. Calibrate in one place only, so that the sensor values are not corrected twice.
+xDrip+ are propria calibrare. Calibrați doar într-un singur loc, ca valorile senzorului să nu fie corectate de două ori.
 ```
 
 ```{admonition} Calibrate with care
 :class: warning
-A wrong fingerstick value leads to wrong glucose values and therefore to wrong insulin dosing. Wash your hands before measuring, and do not calibrate while your glucose is changing fast.
+O valoare greșită măsurată din deget duce la valori greșite ale glicemiei și, prin urmare, la doze greșite de insulină. Spălați-vă pe mâini înainte de măsurare și nu calibrați cât timp glicemia se schimbă rapid.
 ```
 
-![Configuration > Calibration](../images/v4/Configuration/configuration_calibration.png)
+![Configurație > Calibrare](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
 ## Pompă
-Alegeți tipul de pompă pe care îl folosiți. See [Compatible pumps](../Getting-Started/CompatiblePumps.md) page for more setup information.
+Alegeți tipul de pompă pe care îl folosiți. Vedeți pagina [Pompele compatibile](../Getting-Started/CompatiblePumps.md) pentru mai multe informații despre configurare.
 
-![Configuration > Pump](../images/v4/Configuration/configuration_pump_list_1.png)
+![Configurație > Pompă](../images/v4/Configuration/configuration_pump_list_1.png)
 
 Derulați în jos pentru a vedea toate driverele de pompă:
 
-![Configuration > Pump, continued](../images/v4/Configuration/configuration_pump_list_2.png)
+![Configurație > Pompă, continuare](../images/v4/Configuration/configuration_pump_list_2.png)
 
-![Configuration > Pump, continued](../images/v4/Configuration/configuration_pump_list_3.png)
+![Configurație > Pompă, continuare](../images/v4/Configuration/configuration_pump_list_3.png)
 
-![Configuration > Pump, end of the list](../images/v4/Configuration/configuration_pump_list_4.png)
+![Configurație > Pompă, sfârșitul listei](../images/v4/Configuration/configuration_pump_list_4.png)
 
-When you select another pump, **AAPS** asks you to confirm the change:
+Când selectați altă pompă, **AAPS** vă cere să confirmați schimbarea:
 
-![Switch plugin confirmation](../images/v4/Pumps/switch_plugin_dialog.png)
+![Confirmarea schimbării modulului](../images/v4/Pumps/switch_plugin_dialog.png)
 
 - [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)
 - Dana R Korean (pentru pompa DanaR vândută în Coreea)
@@ -305,8 +305,8 @@ When you select another pump, **AAPS** asks you to confirm the change:
 - [Dana-i/RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)
 - [Accu Chek Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)
 - [Accu Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)
-- Omnipod for [Omnipod Eros](../CompatiblePumps/OmnipodEros.md)
-- Dash for [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md)
+- Omnipod pentru [Omnipod Eros](../CompatiblePumps/OmnipodEros.md)
+- Dash pentru [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md)
 - [Medtronic](../CompatiblePumps/MedtronicPump.md)
 - [Diaconn G8](../CompatiblePumps/DiaconnG8.md)
 - [EOPatch2](../CompatiblePumps/EOPatch2.md)
@@ -314,158 +314,158 @@ When you select another pump, **AAPS** asks you to confirm the change:
 - [Equil 5.3](../CompatiblePumps/Equil5.3.md)
 - [Carelevo](../CompatiblePumps/CareLevo.md)
 - [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)
-- Virtual pump: open loop - **AAPS** suggestions only
-  - as you make your first steps with **AAPS**, during the first [objectives](../SettingUpAaps/CompletingTheObjectives.md)
+- Pompă virtuală: buclă deschisă - doar sugestii de la **AAPS**
+  - când faceți primii pași cu **AAPS**, în timpul primelor [obiective](../SettingUpAaps/CompletingTheObjectives.md)
   - pentru pompa care încă nu are driver
 
 (config-builder-wrong-pump-data)=
 ### Mesaj: „Datele vin de la o pompă diferită”
 
-**AAPS** remembers the pump it is connected to (pump type and serial number). If it receives data from another pump, for example after your pump was replaced by a new one of the same model, it shows this message and ignores the data from that pump:
+**AAPS** reține pompa la care este conectat (tipul pompei și numărul de serie). If it receives data from another pump, for example after your pump was replaced by a new one of the same model, it shows this message and ignores the data from that pump:
 
-![Data is coming from different pump](../images/Screen_DifferentPump.png)
+![Datele vin de la o pompă diferită](../images/Screen_DifferentPump.png)
 
-To use the new pump, change the pump driver: select **Virtual pump**, confirm, then select your pump again. **AAPS** then registers the pump it is connected to now.
+Pentru a folosi pompa nouă, schimbați driverul de pompă: selectați **Pompă virtuală**, confirmați, apoi selectați din nou pompa dumneavoastră. Apoi **AAPS** înregistrează pompa la care este conectat acum.
 
 (Config-Builder-sensitivity-detection)=
 
 ## Detectare Sensibilitate
 
-![Configuration > Sensitivity detection](../images/v4/Configuration/configuration_sensitivity_detection.png)
+![Configurație > Detectare sensibilitate](../images/v4/Configuration/configuration_sensitivity_detection.png)
 
-Alegeți tipul de detecție a sensibilității. For more details of different designs please [read on here](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Această funcție analizează în timp real datele istorice și face ajustări dacă consideră că reacționați mai sensibil (sau invers, sunteți mai rezistent) la insulină decât de obicei. More details about how the sensitivity ratio itself is calculated can be found in [Key AAPS Features > Autosens](#Open-APS-features-autosens).
+Alegeți tipul de detecție a sensibilității. Pentru mai multe detalii despre diferitele variante, [citiți aici](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Această funcție analizează în timp real datele istorice și face ajustări dacă consideră că reacționați mai sensibil (sau invers, sunteți mai rezistent) la insulină decât de obicei. Mai multe detalii despre modul în care este calculat raportul de sensibilitate găsiți în [Funcțiile principale ale AAPS > Autosens](#Open-APS-features-autosens).
 
-You can view your sensitivity on the main screen in an [additional graph](#AapsScreens-section-g-additional-graphs), by selecting SENS% and watching the white line. Note, you need to be in [Objective 8](#objectives-objective8) in order to let Sensitivity Detection/[Autosens](#Open-APS-features-autosens) automatically adjust the amount of insulin delivered. Înainte de a ajunge la acest obiectiv, procentajul Autosens / linia din grafic este afișată doar pentru informare.
+Puteți vedea sensibilitatea pe ecranul principal într-un [grafic suplimentar](#AapsScreens-section-g-additional-graphs), selectând SENS% și urmărind linia albă. Rețineți că trebuie să fiți la [Obiectivul 8](#objectives-objective8) pentru ca detectarea sensibilității/[Autosens](#Open-APS-features-autosens) să poată ajusta automat cantitatea de insulină administrată. Înainte de a ajunge la acest obiectiv, procentajul Autosens / linia din grafic este afișată doar pentru informare.
 
 ### Setări absorbție
-If you use Oref1 with **SMB** you must change **min_5m_carbimpact** to 8. The value is only used during gaps in **CGM** readings or when physical activity "uses up" all the blood glucose rise that would otherwise cause **AAPS** to decay COB. At times when [carb absorption](../DailyLifeWithAaps/CobCalculation.md) can't be dynamically worked out based on your blood's reactions it inserts a default decay to your carbs. Practic, este un sistem de siguranță.
+Dacă folosiți Oref1 cu **SMB**, trebuie să schimbați **min_5m_carbimpact** la 8. Valoarea este folosită doar în timpul golurilor dintre valorile **CGM** sau când activitatea fizică „consumă” toată creșterea glicemiei care altfel ar face ca **AAPS** să scadă COB. Atunci când [absorbția carbohidraților](../DailyLifeWithAaps/CobCalculation.md) nu poate fi calculată dinamic pe baza reacțiilor glicemiei dumneavoastră, se aplică o scădere implicită a carbohidraților. Practic, este un sistem de siguranță.
 
 (Config-Builder-aps)=
 ## APS
 
-![Configuration > APS](../images/v4/Configuration/configuration_aps.png)
+![Configurație > APS](../images/v4/Configuration/configuration_aps.png)
 
-Selectați algoritmul APS dorit pentru ajustări ale terapiei. You can view the active detail of the chosen algorithm with **Open plugin**.
+Selectați algoritmul APS dorit pentru ajustări ale terapiei. Puteți vedea detaliile active ale algoritmului ales cu **Deschideți modulul**.
 - OpenAPS AMA
   - Asistență Avansată pentru Masă: algoritmul mai vechi nu mai este recomandat.
   - Pe scurt, avantajul este că, după ce îți administrezi un bolus pentru masă, sistemul poate crește mai rapid nivelul temporar al insulinei DACĂ introduci corect valorile pentru carbohidrați.
 - [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb)
   - Super Micro Bolus: cel mai recent algoritm recomandat pentru toți utilizatorii.
-  - In contrast to AMA, SMB does not use temporary basal rates to control glucose levels, but mainly small **Super Micro Boluses**.
-  - Note : It is recommended to use this algorithm from the beginning, even though you will not actually get SMBs delivered until [Objective 9](#objectives-objective9).
+  - Spre deosebire de AMA, SMB nu folosește rate bazale temporare pentru a controla glicemia, ci în principal **Super Micro Bolusuri** mici.
+  - Notă: Este recomandat să folosiți acest algoritm de la început, chiar dacă nu veți primi efectiv SMB-uri până la [Obiectivul 9](#objectives-objective9).
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Experimental algorithm for advanced users. Apare în listă doar după ce obiectivele sunt îndeplinite.
 
-If switching from AMA to SMB algorithm, _min_5m_carbimpact_ must be changed manually to **8** (default value for SMB) in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+Dacă treceți de la algoritmul AMA la SMB, _min_5m_carbimpact_ trebuie schimbat manual la **8** (valoarea implicită pentru SMB) în [Setări → Setări absorbție](#Preferences-min_5m_carbimpact).
 
 ## Buclă
 
-This module cannot be disabled as it is a core part of **AAPS**.
+Acest modul nu poate fi dezactivat, deoarece este o parte de bază a **AAPS**.
 
-![Configuration > Loop](../images/v4/Configuration/configuration_loop.png)
+![Configurație > Buclă](../images/v4/Configuration/configuration_loop.png)
 
 ## Constrângeri
 
-![Configuration > Constraints](../images/v4/Configuration/configuration_constraints.png)
+![Configurație > Constrângeri](../images/v4/Configuration/configuration_constraints.png)
 
 ### Obiective
 
-**AAPS** has a learning program (a series of objectives) that you have to fulfill step by step. Acesta ar trebui să vă ghideze să configurați în siguranță un sistem de buclă închisă.
+**AAPS** are un program de învățare (o serie de obiective) pe care trebuie să îl parcurgeți pas cu pas. Acesta ar trebui să vă ghideze să configurați în siguranță un sistem de buclă închisă.
 
-See [Objectives](../SettingUpAaps/CompletingTheObjectives.md) page for more information.
+Vedeți pagina [Obiective](../SettingUpAaps/CompletingTheObjectives.md) pentru mai multe informații.
 
 ## Comunicare
 
-In this category (called **Synchronization** in **AAPS** v3), you choose if/where you want **AAPS** to send your data to.
+În această categorie (numită **Sincronizare** în **AAPS** v3) alegeți dacă și unde doriți ca **AAPS** să trimită datele dumneavoastră.
 
-![Configuration > Communication](../images/v4/Configuration/configuration_communication.png)
+![Configurație > Comunicare](../images/v4/Configuration/configuration_communication.png)
 
 Derulați în jos pentru a vedea restul listei:
 
-![Configuration > Communication, continued](../images/v4/Configuration/configuration_communication_2.png)
+![Configurație > Comunicare, continuare](../images/v4/Configuration/configuration_communication_2.png)
 
 ### NSClientV3
 
-Can be used as a [reporting server](../SettingUpAaps/SettingUpTheReportingServer.md) and/or for [remote monitoring](../RemoteFeatures/RemoteMonitoring.md), [remote control](../RemoteFeatures/RemoteControl.md).
+Poate fi folosit ca [server de raportare](../SettingUpAaps/SettingUpTheReportingServer.md) și/sau pentru [monitorizare la distanță](../RemoteFeatures/RemoteMonitoring.md), [control de la distanță](../RemoteFeatures/RemoteControl.md).
 
-See [Synchronization with the reporting server](#SetupWizard-synchronization-with-the-reporting-server-and-more) to set up NSClientV3 synchronization.
+Vedeți [Sincronizarea cu serverul de raportare](#SetupWizard-synchronization-with-the-reporting-server-and-more) pentru a configura sincronizarea NSClientV3.
 
 ### Tidepool
 
-Can be used as a [reporting server](../SettingUpAaps/SettingUpTheReportingServer.md).
+Poate fi folosit ca [server de raportare](../SettingUpAaps/SettingUpTheReportingServer.md).
 
-See [Tidepool](../SettingUpAaps/Tidepool.md).
+Vedeți [Tidepool](../SettingUpAaps/Tidepool.md).
 
 ### xDrip
 
-Used to **send** data such as glucose values and treatments to xDrip+ on the same phone. Its settings also hold **Send status to xDrip+**, a status line with IOB and COB that xDrip+ and some watch companion apps display.
+Folosit pentru a **trimite** date, cum ar fi valorile glicemiei și tratamentele, către xDrip+ de pe același telefon. Setările lui conțin și **Trimiteți starea către xDrip+**, un rând de stare cu IOB și COB pe care îl afișează xDrip+ și unele aplicații însoțitoare pentru ceas.
 
 ### Open Humans
 
-See [Open Humans](../SupportingAaps/OpenHumans.md).
+Vedeți [Open Humans](../SupportingAaps/OpenHumans.md).
 
 (Config-Builder-wear)=
 ### Ceas
-Monitor and control **AAPS** from a Wear OS watch. Setting up the watch is explained on [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md). After enabling the plugin, choose its options in [Settings > Wear](#preferences-wear). Using the watch is explained on [Operation of AAPS via your Wear OS smartwatch](../RemoteFeatures/RemoteControlWearOS.md).
+Monitorizați și controlați **AAPS** de pe un ceas Wear OS. Configurarea ceasului este explicată pe pagina [Ceas inteligent Wear OS](../WearOS/WearOsSmartwatch.md). După ce activați modulul, alegeți opțiunile lui în [Setări > Ceas](#preferences-wear). Folosirea ceasului este explicată pe pagina [Operarea AAPS prin intermediul ceasului inteligent Wear OS](../RemoteFeatures/RemoteControlWearOS.md).
 
 (external-companion-apps)=
 ### Aplicații tip companion externe
 
-Broadcasts **AAPS** status data on the phone so that other apps installed on it can display it — for example watch or widget companion apps. The broadcast includes glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Enable it only if a companion app you use asks for this data.
+Transmite datele de stare **AAPS** pe telefon, astfel încât alte aplicații instalate pe el să le poată afișa — de exemplu aplicații însoțitoare pentru ceas sau widgeturi. The broadcast includes glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Enable it only if a companion app you use asks for this data.
 
-Apps known to read this broadcast are [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi and Amazfit watches), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS complications and widgets, and Android Auto through GlucoDataAuto) and the G-Watch app. Their setup is described on [Smartwatches and AAPS](#watches-external-companion-apps). Some of them also use **Send status to xDrip+** from the **xDrip** plugin above for a status line with IOB and COB.
+Aplicațiile cunoscute care citesc aceste date sunt [WatchDrip+](https://bigdigital.home.blog/) (ceasuri Xiaomi și Amazfit), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (complicații și widgeturi Wear OS, precum și Android Auto prin GlucoDataAuto) și aplicația G-Watch. Configurarea lor este descrisă pe pagina [Ceasurile inteligente și AAPS](#watches-external-companion-apps). Unele dintre ele folosesc și **Trimiteți starea către xDrip+** din modulul **xDrip** de mai sus, pentru un rând de stare cu IOB și COB.
 
-In earlier versions this plugin was called **Samsung Tizen**, after the [G-Watch app for Samsung Tizen watches](#Watchfaces-tizen) it was first made for.
+În versiunile mai vechi, acest modul se numea **Samsung Tizen**, după [aplicația G-Watch pentru ceasurile Samsung Tizen](#Watchfaces-tizen), pentru care a fost creat inițial.
 
 ### Garmin
 
 Conexiune la dispozitivul Garmin (Fenix, Edge…)
 ## Tratamente
-Open the **menu** (☰) and select [Treatments history](#aaps-screens-treatments) to see the treatments that have been recorded. Should you wish to edit or delete an entry (e.g. you ate less carbs than you expected) then select 'Remove' and enter the new value (change the time if necessary) through **Treatments → Carbs** in the bottom navigation (see [Carbs](#screens-bolus-carbs)).
+Deschideți **meniul** (☰) și selectați [Istoricul tratamentelor](#aaps-screens-treatments) pentru a vedea tratamentele care au fost înregistrate. Dacă doriți să modificați sau să ștergeți o înregistrare (de ex. ați mâncat mai puțini carbohidrați decât vă așteptați), selectați „Eliminați” și introduceți noua valoare (schimbați ora dacă este necesar) prin **Tratamente → Carbohidrați** din bara de navigare de jos (vedeți [Carbohidrați](#screens-bolus-carbs)).
 
 ## General
 
-In **AAPS** 4 the **General** category of **Configuration** only lists **Autotune**. Celelalte funcții descrise mai jos sunt mereu disponibile și nu mai trebuie activate aici; fiecare paragraf spune unde le găsiți.
+În **AAPS** 4, categoria **General** din **Configurație** conține doar **Autotune**. Celelalte funcții descrise mai jos sunt mereu disponibile și nu mai trebuie activate aici; fiecare paragraf spune unde le găsiți.
 
-![Configuration > General](../images/v4/Configuration/configuration_general.png)
+![Configurație > General](../images/v4/Configuration/configuration_general.png)
 
 ### Privire de ansamblu
 
-The [main screen](#AapsScreens-the-homescreen) of **AAPS** is not a plugin any more and has no settings of its own in **Configuration**. The options that used to be here are in **Settings** (gear icon): [Show notes in dialogs](#Preferences-show-notes-field-in-treatments-dialogs), [Status lights](#Preferences-status-lights) and the [Bolus percentage](#Preferences-deliver-this-part-of-bolus-wizard-result) used by the bolus wizard. The super bolus option of **AAPS** 3.x is [not available as a setting](#Preferences-advanced-settings-overview) in **AAPS** 4.
+[Ecranul principal](#AapsScreens-the-homescreen) al **AAPS** nu mai este un modul și nu are setări proprii în **Configurație**. Opțiunile care erau aici se află acum în **Setări** (pictograma roată dințată): [Afișați notele în dialoguri](#Preferences-show-notes-field-in-treatments-dialogs), [Lumini de stare](#Preferences-status-lights) și [Procentaj bolus](#Preferences-deliver-this-part-of-bolus-wizard-result) folosit de asistentul de bolusare. Opțiunea super bolus din **AAPS** 3.x [nu mai este disponibilă ca setare](#Preferences-advanced-settings-overview) în **AAPS** 4.
 
 (Config-Builder-actions)=
 ### Acțiuni
 
-The Actions tab of **AAPS** 3.x no longer exists. Its buttons are now in the **Manage** sheet — see [Where did the Actions tab go?](#screens-action-tab).
+Fila Acțiuni din **AAPS** 3.x nu mai există. Butoanele ei se află acum în panoul **Gestionați** — vedeți [Unde a dispărut fila Acțiuni?](#screens-action-tab).
 
 ### Automatizare
 
-**Manage → Automation** lets you manage your [Automations](../DailyLifeWithAaps/Automations.md), starting at [Objective 10](#objectives-objective10).
+**Gestionați → Automatizare** vă permite să gestionați [automatizările](../DailyLifeWithAaps/Automations.md), începând cu [Obiectivul 10](#objectives-objective10).
 
 (Config-Builder-sms-communicator)=
 ### Comunicator SMS
-Allows remote caregivers to control some **AAPS** features via SMS, see [SMS Commands](../RemoteFeatures/SMSCommands.md) for more setup information.
+Permite îngrijitorilor să controleze de la distanță anumite funcții ale **AAPS** prin SMS, vedeți [Comenzi prin mesaje SMS](../RemoteFeatures/SMSCommands.md) pentru mai multe informații despre configurare.
 
 ### Mâncare
-**Manage → Food** displays the food presets defined in the Nightscout food database, see [Nightscout Readme](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods) for more setup information.
+**Gestionați → Mâncare** afișează presetările de alimente definite în baza de date cu alimente din Nightscout; vedeți [Nightscout Readme](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods) pentru mai multe informații despre configurare.
 
-Note: Entries cannot be used in the **AAPS** calculator. (Numai vizualizare)
+Notă: Înregistrările nu pot fi folosite în calculatorul **AAPS**. (Numai vizualizare)
 
 (Config-Builder-autotune)=
 ### Autotune
 
-You can enable Autotune, see [here](../AdvancedOptions/Autotune.md).
+Puteți activa Autotune, vedeți [aici](../AdvancedOptions/Autotune.md).
 
 ### Mentenanță
 
-Open the **menu** (☰) and select **Maintenance** to export / import settings and manage log files.
+Deschideți **meniul** (☰) și selectați **Mentenanță** pentru a exporta / importa setările și pentru a gestiona fișierele jurnal.
 
-![Maintenance screen, log files](../images/screens/maintenance.png)
+![Ecranul Mentenanță, fișiere jurnal](../images/screens/maintenance.png)
 
-![Maintenance screen, file management](../images/screens/maintenance_2.png)
+![Ecranul Mentenanță, gestionarea fișierelor](../images/screens/maintenance_2.png)
 
-![Maintenance screen, database management](../images/screens/maintenance_3.png)
+![Ecranul Mentenanță, gestionarea bazei de date](../images/screens/maintenance_3.png)
 
 ### Configurarea Sistemului (Config Builder)
 
-Now called **Configuration**: this current page.
+Acum se numește **Configurație**: pagina curentă.

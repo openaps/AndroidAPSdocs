@@ -122,7 +122,7 @@
 
    ![settings_apps_1](../images/setup-wizard/apps_search_blue_13-14.png)    ![settings_apps_2](../images/setup-wizard/apps_search_blue_12.png)    ![settings_apps_3](../images/setup-wizard/apps_search_blue_15.png)
 
-   1. On Android 12 click on `Battery`, on Android 13+ click on `App battery usage`.
+   1. Στο Android 12 πατήστε `Battery` (Μπαταρία), στο Android 13+ πατήστε `App battery usage` (Χρήση μπαταρίας εφαρμογής).
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
@@ -172,7 +172,7 @@
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-**ΜΗ ΧΑΣΕΤΕ ΤΟΝ ΚΥΡΙΟ ΚΩΔΙΚΟ ΣΑΣ**. Σημειώστε τον κάπου, _π.χ._ στο Google Drive. Είναι καλή θέση, γιατί η Google κρατά αντίγραφα ασφαλείας για εσάς. Το τηλέφωνο ή ο υπολογιστής σας μπορεί να χαλάσει και να μην έχετε κανένα αντίγραφο. Αν ξεχάσετε τον Κύριο κωδικό σας, μπορεί να είναι δύσκολο να ανακτήσετε αργότερα τις ρυθμίσεις του προφίλ σας και την πρόοδό σας στα **Βήματα**. See [How to reset the master password?](#FAQ-reset-master-password)
+**ΜΗ ΧΑΣΕΤΕ ΤΟΝ ΚΥΡΙΟ ΚΩΔΙΚΟ ΣΑΣ**. Σημειώστε τον κάπου, _π.χ._ στο Google Drive. Είναι καλή θέση, γιατί η Google κρατά αντίγραφα ασφαλείας για εσάς. Το τηλέφωνο ή ο υπολογιστής σας μπορεί να χαλάσει και να μην έχετε κανένα αντίγραφο. Αν ξεχάσετε τον Κύριο κωδικό σας, μπορεί να είναι δύσκολο να ανακτήσετε αργότερα τις ρυθμίσεις του προφίλ σας και την πρόοδό σας στα **Βήματα**. Δείτε [Πώς επαναφέρω τον κύριο κωδικό;](#FAQ-reset-master-password)
 ```
 
 Όταν τελειώσετε, πατήστε «**ΕΠΟΜΕΝΟ**» για να πάτε στην επόμενη οθόνη.
@@ -182,7 +182,7 @@
 
 Αυτή η οθόνη εμφανίζεται μόνο όταν το **AAPS** βρει ρυθμίσεις που εξάγατε παλαιότερα στον φάκελο **AAPS** («Βρέθηκαν αποθηκευμένες ρυθμίσεις»), για παράδειγμα όταν εγκαθιστάτε ξανά την εφαρμογή ή περνάτε σε νέο τηλέφωνο.
 
-- To restore your previous configuration, press "**Import settings**" — see [Export & import settings](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
+- Για να επαναφέρετε την προηγούμενη διαμόρφωσή σας, πατήστε «**Εισαγωγή ρυθμίσεων**» — δείτε [Εξαγωγή και εισαγωγή ρυθμίσεων](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
 - Για να ξεκινήσετε με νέα διαμόρφωση, πατήστε «**ΕΠΟΜΕΝΟ**» και συνεχίστε με τον Οδηγό.
 
 ![Εισαγωγή ρυθμίσεων](../images/setup-wizard/Wizard-ImportSettings.png)
@@ -243,7 +243,7 @@
 
 Πατήστε «**Διακριτικό πρόσβασης Nightscout**» και εισάγετε το διακριτικό πρόσβασης (access token) για τον διακομιστή Nightscout σας. Χωρίς αυτό το διακριτικό η πρόσβαση δεν θα λειτουργήσει. Αν δεν το έχετε ακόμα, δείτε την τεκμηρίωση για τη ρύθμιση του διακομιστή αναφορών.
 
-Leave "**Use websockets**" enabled for real-time communication with Nightscout. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+Αφήστε ενεργό το «**Χρήση websockets**» για επικοινωνία σε πραγματικό χρόνο με το Nightscout. Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα.
 
 Οι υπόλοιπες ενότητες μπορούν να μείνουν με τις προεπιλογές προς το παρόν. Τις περιγράφουμε εδώ για να ξέρετε πού θα τις βρείτε αργότερα:
 
@@ -454,7 +454,7 @@ Leave "**Use websockets**" enabled for real-time communication with Nightscout. 
 
 ![Επιβεβαίωση κατά την επιλογή πραγματικής αντλίας](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
-If the pump you select communicates over Bluetooth, **AAPS** asks for permission to connect to nearby devices once you finish the Wizard (see [Bluetooth permission](#setup-wizard-bluetooth-permission)).
+Αν η αντλία που επιλέγετε επικοινωνεί μέσω Bluetooth, το **AAPS** ζητά άδεια για σύνδεση με κοντινές συσκευές όταν τελειώσετε τον Οδηγό (δείτε [Άδεια Bluetooth](#setup-wizard-bluetooth-permission)).
 
 Αν έχετε ήδη ρυθμίσει το προφίλ σας και ξέρετε πώς να συνδέσετε την αντλία σας, μπορείτε να τη συνδέσετε τώρα. Αλλιώς αφήστε την **Εικονική Αντλία** προς το παρόν — μπορείτε να την αλλάξετε οποιαδήποτε στιγμή. Ή βγείτε από τον Οδηγό εγκατάστασης με το βέλος πάνω αριστερά και αφήστε το **AAPS** να σας δείξει πρώτα κάποιες τιμές γλυκόζης αίματος.
 
@@ -505,7 +505,7 @@ If the pump you select communicates over Bluetooth, **AAPS** asks for permission
 
 Εδώ ξεκινάμε το 1ο Βήμα, παρόλο που αυτή τη στιγμή η εγκατάστασή μας δεν είναι ακόμα πλήρως έτοιμη για να ολοκληρώσουμε με επιτυχία αυτό το Βήμα. Αλλά αυτή είναι η αρχή.
 
-Press the "**Start**" button of **Objective 1**:
+Πατήστε το κουμπί «**Έναρξη**» του **Βήματος 1**:
 
 ![Λίστα Βημάτων](../images/setup-wizard/Wizard-Objectives-List.png)
 

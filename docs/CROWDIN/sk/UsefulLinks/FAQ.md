@@ -74,7 +74,7 @@ Musíte mať so sebou rovnaké núdzové vybavenie ako každý iný človek s di
   * aktuálny [súbor APK](../SettingUpAaps/BuildingAaps.md) AAPS a všetkých ďalších aplikácií, ktoré používate (napr. xDrip, Juggluco, BYODA).
   * váš súbor úložiska kľúčov (zo zostavenia APK) a jeho heslo,
   * vaše najnovšie súbory exportu nastavení z AAPS a z ďalších aplikácií,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * vaše hlavné heslo **AAPS**: bez neho nemôžete importovať súbor s nastaveniami. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 

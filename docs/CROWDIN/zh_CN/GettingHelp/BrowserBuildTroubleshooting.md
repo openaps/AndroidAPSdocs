@@ -1,214 +1,214 @@
 (aaps-ci-troubleshooting)=
 
-# Browser build: troubleshooting
+# 浏览器构建：故障排除
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+本页收集了 [AAPS 浏览器构建指南](../SettingUpAaps/BrowserBuild.md) 的故障排除提示。
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### 第 1 步：仓库
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### “my-aaps already exists in this account”（此账户中已存在 my-aaps）
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![仓库已存在](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+您已经有这个仓库了，例如之前尝试时创建的。关闭 GitHub 标签页，在设置页面的第 1 步中保留这个名称，然后继续。如果您已经为它完成了第 2 步和第 3 步，您的密钥仍然在里面：请继续[第 4 步](#aaps-builder-step4)。如果它是用旧版本的设置页面创建的，请按照[更新 AAPS](#aaps-builder-updates) 中的说明更新一次它的工作流。您想重新开始？请输入另一个名称，例如 `my-aaps-2`，并在第 2 步中使用同一个密钥库。
 
 (aaps-builder-ts-user-not-found)=
 
-#### "No GitHub user with this name"
+#### “没有使用此名称的 GitHub 用户”
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![没有该 GitHub 用户](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
-- **"No GitHub user with this name"** in step 1: type your GitHub username, as shown in your GitHub profile, not your e-mail.
-- **No "Build AAPS" or "Run workflow" button, or the repository is empty**: the repository was not created from the template. Delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-step1) again with the **Create my private repository** button.
+- 第 1 步中出现**“没有使用此名称的 GitHub 用户”**：请输入您的 GitHub 用户名（与您的 GitHub 个人资料中显示的一样），而不是您的电子邮件地址。
+- **没有“Build AAPS”或“Run workflow”按钮，或者仓库是空的**：说明该仓库不是从模板创建的。删除它（**Settings** → 页面底部 → **Delete this repository**），然后用**创建我的私有仓库**按钮重新完成[第 1 步](#aaps-builder-step1)。
 
-### Step 3: the secret
+### 第 3 步：secret
 
 (aaps-builder-ts-404)=
 
-#### "Page not found" (404)
+#### “Page not found”（404，找不到页面）
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
-- **"Page not found" (404) when the setup page opens GitHub**: log in to github.com in the same browser (GitHub shows 404 for private repositories when you are not logged in). If you are logged in, the username or repository name in step 1 of the setup page does not match your repository. Type the exact names.
+- **设置页面打开 GitHub 时显示“Page not found”（404）**：请在同一个浏览器中登录 github.com（未登录时，GitHub 对私有仓库会显示 404）。如果您已经登录，说明设置页面第 1 步中的用户名或仓库名称与您的仓库不一致。请输入准确的名称。
 
-### Step 4: the build
+### 第 4 步：构建
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### “This workflow does not exist”（此工作流不存在）
 
-![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
+![This workflow does not exist（此工作流不存在）](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+仓库刚创建后，GitHub 可能还没有读取它的工作流文件：**Actions** 选项卡中没有 **Build AAPS**，也没有 **Run workflow** 按钮。对该文件做任何小的修改都会让 GitHub 读取它：
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. 在您的仓库中打开 **Code**，然后依次打开文件夹 `.github`、`workflows` 和文件 `build.yml`。
+2. 点击文件右上角的 **⋯** 菜单，然后点击 **Edit file… In place**（在电脑上，点击铅笔图标）。
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![文件菜单](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. 点击文本的最末尾，添加一个空行（回车键）。点击顶部的 **Commit changes…**（提交更改）。
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![编辑器](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. 再次点击 **Commit changes**。
 
-   ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
+   ![Commit changes（提交更改）](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. 再次打开 **Actions** 选项卡：**Build AAPS** 现在出现在工作流列表中（在手机上，点击 **All workflows** 左侧的图标打开这个列表）。点击它，然后点击 **Run workflow**。
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![工作流列表](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### 构建失败（红色叉号）
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. 在设置页面上，点击**打开我的构建**，然后点击带有红色叉号的构建。
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![失败的构建](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. 构建页面会显示 **Failure**（失败），以及失败的部分：**AAPS / Check**（仓库、secret、版本或变体有问题：什么都没有构建）或 **AAPS / Build AAPS**。
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![构建页面：Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. 向下滚动到 **Annotations**（注释），滚动时手指放在文字上，不要放在图表上。红色的行说明了问题：点击 **Show more**（显示更多）阅读完整的消息，然后在下面找到它。
 
-   ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
+   ![Annotations（注释）](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
-- **"Secret KEYSTORE_SET is missing"**: do step 3 of the setup page.
-- **The build stops with "This repository is PUBLIC"**: in your repository, open **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**, then build again.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
-- **"Variant … is not supported"**: your workflow file is an older version. Replace it as explained in [Updating AAPS](#aaps-builder-updates).
-- **"The secret is too short"**, **"The secret is not a valid code"** or **"The secret does not contain a keystore"**: the wrong text was pasted into the secret, often the word `KEYSTORE_SET` itself, or only part of the code. In your repository, open **Settings** → **Secrets and variables** → **Actions**, edit `KEYSTORE_SET` and paste the long code from **Copy secret** again (redo step 2 of the setup page first if you closed it).
-- **"Keystore, password or alias is wrong"**: check your keystore's password and alias, then redo steps 2 and 3 of the setup page.
-- **"Google Drive access has expired or was revoked"**: redo [step 6](#aaps-builder-google-drive) and update the `GDRIVE_OAUTH2` secret.
-- **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Never share the content of your secrets.
+- **“Secret KEYSTORE_SET is missing”**（缺少 KEYSTORE_SET secret）：请完成设置页面的第 3 步。
+- **构建停止并显示“This repository is PUBLIC”**（此仓库是公开的）：在您的仓库中打开 **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**，然后重新构建。
+- **“Version … does not exist”**（版本 … 不存在）：只能构建 **AAPS** 已发布的版本，也就是 nightscout/AndroidAPS 的[标签页面](https://github.com/nightscout/AndroidAPS/tags)上列出的版本，例如 `3.3.2.0`。 `dev` 这样的分支名称不能用。请使用 `latest`，或者完全按照列表输入一个标签。
+- **“Variant … is not supported”**（不支持变体 …）：您的工作流文件是旧版本。请按照[更新 AAPS](#aaps-builder-updates) 中的说明替换它。
+- **“The secret is too short”**（secret 太短）、**“The secret is not a valid code”**（secret 不是有效的代码）或 **“The secret does not contain a keystore”**（secret 中不包含密钥库）：粘贴到 secret 中的文字不对，通常是粘贴了 `KEYSTORE_SET` 这个词本身，或者只粘贴了代码的一部分。在您的仓库中打开 **Settings** → **Secrets and variables** → **Actions**，编辑 `KEYSTORE_SET`，然后重新粘贴通过**复制 secret** 得到的长代码（如果您已经关闭了设置页面，请先重新完成第 2 步）。
+- **“Keystore, password or alias is wrong”**（密钥库、密码或别名错误）：请检查您的密钥库的密码和别名，然后重新完成设置页面的第 2 步和第 3 步。
+- **“Google Drive access has expired or was revoked”**（Google Drive 访问权限已过期或已被撤销）：请重新完成[第 6 步](#aaps-builder-google-drive)，并更新 `GDRIVE_OAUTH2` secret。
+- 在不到一分钟后出现**“Process completed with exit code 1”，并且有一条只包含 `services.gradle.org` 链接的红色行**：说明构建无法下载 Gradle，这是构建应用所需的一个工具。 Gradle 网站没有响应。您的仓库和设置都没有问题。等待半小时，然后[重新运行构建](#aaps-ci-rerun)。
+- **其他错误**：[阅读构建日志](#aaps-ci-read-the-logs)，然后[重新运行构建](#aaps-ci-rerun)。如果再次以同样的方式失败，请带上失败步骤的名称和错误行寻求帮助。切勿分享您的 secret 的内容。
 
-### Step 5: the app
+### 第 5 步：应用
 
-- **No Download link, or the GitHub app opened**: the GitHub app cannot download builds. Open the build in Chrome as explained in [step 5](#aaps-builder-step5). To stop GitHub links opening in the app: Android **Settings** → **Apps** → **GitHub** → **Open by default** → turn off **Open supported links**.
+- **没有 Download 链接，或者打开了 GitHub 应用**：GitHub 应用无法下载构建版本。请按照[第 5 步](#aaps-builder-step5)中的说明，在 Chrome 中打开构建。要阻止 GitHub 链接在应用中打开：Android **设置** → **应用** → **GitHub** → **默认打开** → 关闭**打开支持的链接**。
 
-## AAPS-CI Troubleshooting
+## AAPS-CI 故障排除
 
 (aaps-ci-read-the-logs)=
-### First: find out what went wrong
+### 第一步：找出问题所在
 
-When a build fails, GitHub keeps a log of every step. The log tells you which step failed and why. Read it before you try anything else: the error message is what you look for on this page, and what helpers will ask for.
+构建失败时，GitHub 会保存每个步骤的日志。日志会告诉您哪个步骤失败了以及失败的原因。在尝试其他操作之前请先阅读日志：您要在本页查找的就是其中的错误信息，帮助您的人也会向您要这些信息。
 
-1. In your GitHub copy of AndroidAPS, open **Actions**. A failed build has a red cross. Tap its name.
+1. 在您的 GitHub 中的 AndroidAPS 副本里，打开 **Actions**。失败的构建带有一个红色叉号。点击它的名称。
 
-   ![Failed run in the Actions list](../images/Building-the-App/CI/aaps_ci_logs_1_runs.png)
+   ![Actions 列表中失败的运行](../images/Building-the-App/CI/aaps_ci_logs_1_runs.png)
 
-2. The run summary shows **Failure** and, below, the job that failed (**Build AAPS**, with a red cross).
+2. 运行摘要显示 **Failure**（失败），下方是失败的作业（**Build AAPS**，带有红色叉号）。
 
-   ![Run summary](../images/Building-the-App/CI/aaps_ci_logs_2_summary.png)
+   ![运行摘要](../images/Building-the-App/CI/aaps_ci_logs_2_summary.png)
 
-3. Scroll down to **Annotations** and tap the red **Build AAPS** line.
+3. 向下滚动到 **Annotations**（注释），然后点击红色的 **Build AAPS** 行。
 
-   ![Annotations](../images/Building-the-App/CI/aaps_ci_logs_3_annotations.png)
+   ![Annotations（注释）](../images/Building-the-App/CI/aaps_ci_logs_3_annotations.png)
 
-4. The job opens. Steps with a grey tick worked. The step with the red cross is the one that failed: GitHub opens it for you. The steps after it were skipped (grey circle).
+4. 作业会打开。带有灰色对勾的步骤已成功。带有红色叉号的步骤就是失败的步骤：GitHub 会为您自动展开它。它之后的步骤被跳过了（灰色圆圈）。
 
-   ![Job steps](../images/Building-the-App/CI/aaps_ci_logs_4_job.png)
+   ![作业步骤](../images/Building-the-App/CI/aaps_ci_logs_4_job.png)
 
-5. Read the lines just above `Error: Process completed with exit code 1.`: they explain the problem. In this example, the step **Retrieving Google Drive access token** failed with `invalid_grant` and `Token has been expired or revoked.`, see [Google Refresh Token Expired](#aaps-ci-google-token-expired).
+5. 请阅读 `Error: Process completed with exit code 1.` 正上方的几行：它们说明了问题所在。在这个例子中，步骤 **Retrieving Google Drive access token** 失败，显示 `invalid_grant` 和 `Token has been expired or revoked.`，请参阅 [Google 刷新令牌已过期](#aaps-ci-google-token-expired)。
 
-   ![Error in the log](../images/Building-the-App/CI/aaps_ci_logs_5_error.png)
+   ![日志中的错误](../images/Building-the-App/CI/aaps_ci_logs_5_error.png)
 
 ```{tip}
-Asking for help? Share the name of the failed step and the error lines (a screenshot like the one above is fine). Never share the content of your secrets.
+需要求助？请提供失败步骤的名称和错误行（像上面那样的截图就可以）。切勿分享您的 secret 的内容。
 ```
 
 (aaps-ci-update-secret)=
-#### Update a secret
+#### 更新 secret
 
-Many fixes mean replacing the value of a secret. In your GitHub copy of AndroidAPS, go to **Settings** → **Secrets and variables** → **Actions** and tap the pencil next to the secret.
+很多修复方法都需要替换某个 secret 的值。在您的 GitHub 中的 AndroidAPS 副本里，打开 **Settings** → **Secrets and variables** → **Actions**，然后点击 secret 旁边的铅笔图标。
 
-![Secrets list](../images/Building-the-App/CI/aaps_ci_secret_update_1.png)
+![Secret 列表](../images/Building-the-App/CI/aaps_ci_secret_update_1.png)
 
-Enter or paste the new value and tap **Update secret**. GitHub never shows the old value: the field is always empty.
+输入或粘贴新的值，然后点击 **Update secret**（更新 secret）。 GitHub 从不显示旧的值：该字段始终是空的。
 
-![Update secret](../images/Building-the-App/CI/aaps_ci_secret_update_2.png)
+![Update secret（更新 secret）](../images/Building-the-App/CI/aaps_ci_secret_update_2.png)
 
 (aaps-ci-rerun)=
-#### Run the build again after a fix
+#### 修复后重新运行构建
 
-Once you have fixed the cause, you do not need to start from scratch: open the failed run, tap **...** (top right), then **Re-run failed jobs**.
+修复原因后，您不需要从头开始：打开失败的运行，点击 **...**（右上角），然后点击 **Re-run failed jobs**（重新运行失败的作业）。
 
-![Re-run menu](../images/Building-the-App/CI/aaps_ci_rerun_1.png)
+![重新运行菜单](../images/Building-the-App/CI/aaps_ci_rerun_1.png)
 
-Tap **Re-run jobs**. You can also start a new build from **Run workflow** as usual.
+点击 **Re-run jobs**（重新运行作业）。您也可以像平常一样，通过 **Run workflow** 开始一次新的构建。
 
-![Re-run dialog](../images/Building-the-App/CI/aaps_ci_rerun_2.png)
+![重新运行对话框](../images/Building-the-App/CI/aaps_ci_rerun_2.png)
 
 (aaps-ci-preparation-web)=
-### aaps-ci-preparation web page
-  - The preparation page is displayed by a temporary local server (for example Simple Web Server on a computer), which also receives the Google refresh token.
-  - If you see the screen below, the local server has stopped or is not reachable.
-  - Close the preparation page, check that the local server is running, then reopen aaps-ci-preparation.html the same way as in Step 2 and complete the remaining steps. This is needed in particular when creating the initial Google connection during setup.
+### aaps-ci-preparation 网页
+  - 准备页面由一个临时的本地服务器（例如电脑上的 Simple Web Server）显示，这个服务器也会接收 Google 刷新令牌。
+  - 如果您看到下面的界面，说明本地服务器已经停止或无法访问。
+  - 关闭准备页面，检查本地服务器是否正在运行，然后按照第 2 步中的相同方法重新打开 aaps-ci-preparation.html，并完成剩下的步骤。在设置过程中首次建立 Google 连接时尤其需要这样做。
 
   ![aaps_ci_html_not_found](../images/Building-the-App/CI/aaps_ci_html_not_found.png)
 
 (aaps-ci-google-token-expired)=
-### Google Refresh Token Expired
-  - Google OAuth2 refresh tokens will expire if not used for 6 months, and may also become invalid under other conditions (e.g., you have changed your Google account password, or manually revoked access). For more details, see the [Google OAuth2 documentation](https://developers.google.com/identity/protocols/oauth2).
-  - In the [build log](#aaps-ci-read-the-logs), the step **Retrieving Google Drive access token** fails with `invalid_grant` and `Token has been expired or revoked.`:
+### Google 刷新令牌已过期
+  - Google OAuth2 刷新令牌如果 6 个月未使用就会过期，在其他情况下也可能失效（例如，您更改了 Google 账户密码，或手动撤销了访问权限）。更多详情请参阅 [Google OAuth2 文档](https://developers.google.com/identity/protocols/oauth2)。
+  - 在[构建日志](#aaps-ci-read-the-logs)中，步骤 **Retrieving Google Drive access token** 失败，显示 `invalid_grant` 和 `Token has been expired or revoked.`：
 
   ![aaps_ci_token_expired](../images/Building-the-App/CI/aaps_ci_token_expired.png)
 
-  - If your build fails due to an expired or revoked Google refresh token, you will need to redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps to obtain a new `GDRIVE_OAUTH2` token, [update the secret](#aaps-ci-update-secret) in your GitHub repository, then [re-run the build](#aaps-ci-rerun).
-  - If the authorization fails again, or Google does not ask for your consent anymore, remove the existing AAPS access from your Google Account first, see [below](#aaps-ci-google-remove-access).
+  - 如果您的构建因为 Google 刷新令牌过期或被撤销而失败，您需要重新完成 [Google Drive 授权](#aaps-ci-google-drive-auth)步骤以获取新的 `GDRIVE_OAUTH2` 令牌，在您的 GitHub 仓库中[更新 secret](#aaps-ci-update-secret)，然后[重新运行构建](#aaps-ci-rerun)。
+  - 如果授权再次失败，或者 Google 不再请求您的同意，请先从您的 Google 账户中删除现有的 AAPS 访问权限，请参阅[下文](#aaps-ci-google-remove-access)。
 
 (aaps-ci-google-remove-access)=
-### Remove AAPS Access From Your Google Account And Restart The Authorization
-  - If the Google Drive authorization keeps failing, or you want to start again from a clean state, first remove the access you previously gave to AAPS, then redo the authorization.
-  - On your phone, open [https://myaccount.google.com](https://myaccount.google.com), tap **Security**, scroll down to **Your connections to third-party apps & services** and open the list of linked apps. You can also go directly to [https://myaccount.google.com/connections](https://myaccount.google.com/connections).
-  - Tap **AAPS** in the list.
+### 从您的 Google 账户中删除 AAPS 的访问权限并重新开始授权
+  - 如果 Google Drive 授权一直失败，或者您想从干净的状态重新开始，请先删除您之前授予 AAPS 的访问权限，然后重新进行授权。
+  - 在手机上打开 [https://myaccount.google.com](https://myaccount.google.com)，点击**安全性**，向下滚动到**您与第三方应用和服务之间的关联**（Your connections to third-party apps & services），然后打开已关联应用的列表。您也可以直接打开 [https://myaccount.google.com/connections](https://myaccount.google.com/connections)。
+  - 点击列表中的 **AAPS**。
 
   ![aaps_ci_google_access_1](../images/Building-the-App/CI/aaps_ci_google_access_1.png)
 
-  - The page shows the access you gave to AAPS (the Google Drive files used with the app). Tap **Delete all** to remove the connection, or tap **See details** to review it first.
+  - 该页面显示您授予 AAPS 的访问权限（与该应用一起使用的 Google Drive 文件）。点击**全部删除**（Delete all）删除该关联，或者先点击**查看详情**（See details）查看。
 
   ![aaps_ci_google_access_2](../images/Building-the-App/CI/aaps_ci_google_access_2.png)
 
-  - On the details page, tap **Remove all access**.
+  - 在详情页面上，点击**移除所有访问权限**（Remove all access）。
 
   ![aaps_ci_google_access_3](../images/Building-the-App/CI/aaps_ci_google_access_3.png)
 
-  - Tap **Confirm**.
+  - 点击**确认**。
 
   ![aaps_ci_google_access_4](../images/Building-the-App/CI/aaps_ci_google_access_4_confirm.png)
 
-  - Google confirms that AAPS no longer has access. AAPS no longer appears in the list of linked apps.
+  - Google 会确认 AAPS 已不再拥有访问权限。 AAPS 不再出现在已关联应用的列表中。
 
   ![aaps_ci_google_access_5](../images/Building-the-App/CI/aaps_ci_google_access_5_removed.png)
 
-  - Now restart the authorization cleanly: close **both** the preparation page and the file manager app, reopen aaps-ci-preparation.html from the file manager and redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps. Google will ask you to grant access again and the page will provide a new `GDRIVE_OAUTH2` token.
-  - [Update the `GDRIVE_OAUTH2` secret](#aaps-ci-update-secret) in your GitHub repository with the new token, then [re-run the build](#aaps-ci-rerun).
+  - 现在干净地重新开始授权：关闭准备页面和文件管理器应用（**两者都要**关闭），从文件管理器重新打开 aaps-ci-preparation.html，然后重新完成 [Google Drive 授权](#aaps-ci-google-drive-auth)步骤。 Google 会再次请求您授予访问权限，页面会提供一个新的 `GDRIVE_OAUTH2` 令牌。
+  - 在您的 GitHub 仓库中用新令牌[更新 `GDRIVE_OAUTH2` secret](#aaps-ci-update-secret)，然后[重新运行构建](#aaps-ci-rerun)。
 
 (aaps-ci-disable-software)=
-### Disable Software That May Interfere With OAuth Verification
-  - Disable any VPN or security app (firewall, antimalware,...) on the phone before trying to get the OAuth key.
+### 禁用可能干扰 OAuth 验证的软件
+  - 在尝试获取 OAuth 密钥之前，请先禁用手机上的所有 VPN 或安全应用（防火墙、反恶意软件等）。
 
 (aaps-ci-actions-permission)=
-### Check GitHub Actions Permission Settings
-  - Make sure GitHub Actions policies are set to “Allow all actions and reusable workflows” (Settings → Actions → General). If you change it, press **Save** below the options.
+### 检查 GitHub Actions 权限设置
+  - 请确保 GitHub Actions 策略设置为“Allow all actions and reusable workflows”（允许所有操作和可重复使用的工作流）（Settings → Actions → General）。如果您更改了它，请点击选项下方的**保存**。
 
   ![aaps_ci_actions_permission](../images/Building-the-App/CI/aaps-ci-actions-permission.png)
 
 `actions/checkout@v4` and `actions/setup-java@v4` are not allowed to be used in `xxxxx/AndroidAPS`. Actions in this workflow must be: within a repository owned by `xxxxx`
 
 (aaps-ci-workflow-permissions)=
-### Check GitHub Workflow Permissions Settings
-  - If the build fails immediately with an "Invalid workflow file" error similar to the one below, the default workflow permissions of your repository are too restrictive:
+### 检查 GitHub 工作流权限设置
+  - 如果构建立即失败，并出现与下面类似的“Invalid workflow file”（无效的工作流文件）错误，说明您的仓库的默认工作流权限限制太严格：
 
 ```
 Invalid workflow file
@@ -217,19 +217,19 @@ Error calling workflow 'xxxxx/AndroidAPS/.github/workflows/cleanup-workflow-runs
 The nested job 'cleanup' is requesting 'actions: write', but is only allowed 'actions: none'.
 ```
 
-  - Make sure Workflow permissions are set to “Read and write permissions” (Settings → Actions → General → Workflow permissions), then save and re-run the build workflow.
+  - 请确保 Workflow permissions 设置为“Read and write permissions”（读写权限）（Settings → Actions → General → Workflow permissions），然后保存并重新运行构建工作流。
 
   ![aaps_ci_workflow_permissions](../images/Building-the-App/CI/aaps-ci-workflow-permissions.jpg)
 
 (aaps-ci-password-special-characters)=
-### Build Fails Checking The Keystore Password
-  - In the [build log](#aaps-ci-read-the-logs), the step **Validating keystore, alias and password** fails with `Either KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, or KEY_ALIAS is incorrect`, followed by `Keystore was tampered with, or password was incorrect`. The build stops there: the keystore and passwords are checked before AAPS is built.
+### 构建在检查密钥库密码时失败
+  - 在[构建日志](#aaps-ci-read-the-logs)中，步骤 **Validating keystore, alias and password** 失败，显示 `Either KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, or KEY_ALIAS is incorrect`，之后是 `Keystore was tampered with, or password was incorrect`。构建会在这里停止：在构建 AAPS 之前会先检查密钥库和密码。
 
-  ![Wrong keystore password in the build log](../images/Building-the-App/CI/aaps_ci_password_wrong.png)
+  ![构建日志中的密钥库密码错误](../images/Building-the-App/CI/aaps_ci_password_wrong.png)
 
-  - The build workflow keeps every character of your passwords intact. Enter `KEYSTORE_PASSWORD` and `KEY_PASSWORD` exactly as they are, without adding a backslash or any other escape character. If you added backslashes, [update the secrets](#aaps-ci-update-secret) with the password exactly as it is. The example below is wrong: the password is `Example2026`, the backslash was added.
+  - 构建工作流会完整保留您密码中的每个字符。请完全按原样输入 `KEYSTORE_PASSWORD` 和 `KEY_PASSWORD`，不要添加反斜杠或任何其他转义字符。如果您添加了反斜杠，请用原样的密码[更新这些 secret](#aaps-ci-update-secret)。下面的例子是错误的：密码是 `Example2026`，反斜杠是多加的。
 
-  ![Password entered with an added backslash](../images/Building-the-App/CI/aaps_ci_password_escaped.png)
+  ![添加了反斜杠的密码](../images/Building-the-App/CI/aaps_ci_password_escaped.png)
 
-  - If the build still fails when signing the APK although your password is correct, and the password contains `$`, a backtick, `"` or `\`, the workflow file in your fork is older than September 2026 and still parses these characters. [Sync your fork](#Update-to-new-version-update-your-repo) with the latest dev, then re-run the build workflow.
-  - The vertical bar `|` is a special case. The preparation page of [Option 1](#aaps-ci-option1) combines the keystore, passwords and alias into one `KEYSTORE_SET` secret separated by `|`, and the workflow splits it on that character. The password generated by the preparation page contains only letters and digits, so this cannot happen with Option 1. It can only happen if you assembled a `KEYSTORE_SET` secret yourself from a password containing `|`. In that case, delete `KEYSTORE_SET` and enter the separate secrets of [Option 2](#aaps-ci-option2) instead.
+  - 如果您的密码正确，但构建在为 APK 签名时仍然失败，而且密码包含 `$`、反引号、`"` 或 `\`，说明您复刻中的工作流文件早于 2026 年 9 月，仍然会解析这些字符。将[您的复刻同步](#Update-to-new-version-update-your-repo)到最新的 dev，然后重新运行构建工作流。
+  - 竖线 `|` 是一个特殊情况。[选项 1](#aaps-ci-option1) 的准备页面会把密钥库、密码和别名合并成一个 `KEYSTORE_SET` secret，用 `|` 分隔，工作流再按这个字符把它拆开。准备页面生成的密码只包含字母和数字，所以使用选项 1 时不会出现这个问题。只有当您自己用包含 `|` 的密码组合出 `KEYSTORE_SET` secret 时，才会出现这个问题。这种情况下，请删除 `KEYSTORE_SET`，改为输入[选项 2](#aaps-ci-option2) 中的各个单独的 secret。

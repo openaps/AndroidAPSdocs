@@ -1,13 +1,13 @@
 # 组件概述
 
-**AAPS** is not just a (self-built) application; it is one of several modules of your closed loop system. Before deciding on components, it is a good idea to look at the component documentation.
+**AAPS** 不只是一个（自己构建的）应用；它是您的闭环系统的几个模块之一。在选择组件之前，最好先看一下组件的文档。
 
 ![组件概览](../images/modules.png)
 
 ```{admonition} IMPORTANT SAFETY NOTICE
-:class:重要
+:class: important
 
-本文档中讨论的**AAPS**安全功能的基础建立在用于构建您系统的硬件的安全功能之上。为了实现自动化胰岛素给药闭环，至关重要的是，您必须仅使用经过测试、功能完备且获得您所在国家官方机构批准的胰岛素泵和持续葡萄糖监测系统（CGM）。对这些组件进行硬件或软件修改可能会导致胰岛素给药量出现意外，从而给用户带来重大风险。如果您发现或得到的是损坏的、经过修改的或自制的胰岛素泵或持续葡萄糖监测接收器，**请不要使用**这些设备来创建**AAPS**系统。
+本文档中讨论的 **AAPS** 安全功能，是建立在您用来组成系统的硬件的安全功能之上的。为了实现自动化胰岛素给药闭环，至关重要的是，您必须仅使用经过测试、功能完备且获得您所在国家官方机构批准的胰岛素泵和持续葡萄糖监测系统（CGM）。对这些组件进行硬件或软件修改可能会导致胰岛素给药量出现意外，从而给用户带来重大风险。如果您发现或得到的是损坏的、经过修改的或自制的胰岛素泵或持续葡萄糖监测接收器，**请不要使用**这些设备来创建**AAPS**系统。
 
 此外，只使用原装耗材也同样重要，例如经胰岛素泵和动态血糖仪厂商认证过的助针器、留置针和储药器等。使用未经测试的或修改过的耗材可能导致动态血糖仪失准和胰岛素计量错误。剂量不当的胰岛素非常危险，破解设备/擅自改造耗材是拿你的生命开玩笑，别这么干。
 
@@ -18,72 +18,72 @@
 
 ### 为您的糖尿病治疗确定一项优质的个体化用药算法。
 
-Even though this is not something to create or buy, it is probably the most underestimated 'module' — but it is essential. When you let an algorithm help manage your diabetes, it needs to know the right settings so it does not make severe mistakes. 即使您仍然缺少其他模块，您也可以与您的糖尿病团队一起验证和调整您的**配置文件（Profile）**。
+虽然这不是需要制作或购买的东西，但它可能是最容易被低估的 “模块”，而它又是必不可少的。当您让算法帮助管理您的糖尿病时，算法需要知道正确的设置，这样才不会犯严重的错误。即使您仍然缺少其他模块，您也可以与您的糖尿病团队一起验证和调整您的**配置文件（Profile）**。
 
 **配置文件（Profile）**通常包括：
 
 - BR (基础率，Basal rates): 提供基础（背景）胰岛素;
 - ISF（胰岛素敏感系数）：表示注射1单位胰岛素后，您的血糖水平将降低的幅度；
-- CR (carb ratio): how many grams of carbohydrate are covered by one unit of insulin.
+- CR（碳水系数）：一单位胰岛素可以覆盖多少克碳水化合物。
 
 大多数闭环系统使用以24小时为周期的基础率（BR）、胰岛素敏感因子（ISF）和碳水化合物比率（CR），这些参数会根据一天中激素引起的胰岛素敏感性变化而进行调整。
 
-Alongside your **Profile**, you also need to configure your **insulin** in **Manage → Insulin settings**, including its DIA (duration of insulin action) — see [Insulin settings](#Config-Builder-insulin-dia).
+除了您的**配置文件**之外，您还需要在**管理 → 胰岛素设置**中设置您的**胰岛素**，包括它的 DIA（胰岛素作用持续时间），请参见[胰岛素设置](#Config-Builder-insulin-dia)。
 
-More information about your **Profile** [on the dedicated page](../SettingUpAaps/YourAapsProfile.md).
+关于您的**配置文件（Profile）**的更多信息，请[访问专用页面](../SettingUpAaps/YourAapsProfile.md)。
 
 ### 手机
 
-See the dedicated page [Phones](../Getting-Started/Phones.md).
+请参阅专题页面[手机](../Getting-Started/Phones.md)。
 
 ### 胰岛素泵
 
-See the dedicated page [Compatible Pumps](../Getting-Started/CompatiblePumps.md).
+请参阅专题页面[兼容的胰岛素泵](../Getting-Started/CompatiblePumps.md)。
 
-**Advantages and disadvantages of some pump models**
+**一些泵型号的优点和缺点**
 
-The Combo, the Insight and the older Medtronic are solid pumps, and loopable. The Combo has the advantage of many more infusion set types to choose from as it has a standard Luer-Lock. And the battery is a default one you can buy at any gas station, 24-hour convenience store and if you really need one, you can steal/borrow it from the remote control in the hotel room ;-).
+Combo、Insight以及较旧的Medtronic都是可靠的泵，并且可以实现闭环控制。 Combo 泵的优点是它使用标准的鲁尔接口（Luer-Lock），所以可以选择的输注管路类型多得多。而且它的电池是普通的电池，您可以在任何加油站、24小时便利店买到。如果您真的急需电池，还可以从酒店房间的遥控器里“偷”一个或者“借”一个来用哦 ;-)。
 
-The advantages of the DanaR/RS and Dana-i vs. the Combo as the pump of choice however are:
+然而，与Combo泵相比，选择DanaR/RS和Dana-i泵的优势在于：
 
 - Dana-i/RS的初次配对更为简单。但您通常只需要做一次配对，所以它只会在您想用不同的泵测试新功能时产生影响。
 - 到目前为止，Combo泵是通过屏幕解析来工作的。通常这种方法效果很好，但速度较慢。但对于闭环控制来说，这并不重要，因为所有工作都是在后台完成的。不过，您仍然需要更多的时间来保持连接，因此蓝牙连接断开的风险也更高，如果您在注射大剂量胰岛素的同时做饭并远离手机，这种情况就不太容易避免。
-- Combo泵会在临时基础率（TBR）结束时震动，而DanaR泵会在进行超微大剂量（SMB）时震动（或发出蜂鸣声）。在夜间，您可能更频繁地使用临时基础率（TBR），而不是方波大剂量输注（SMB）。  Dana-i/RS泵可以进行配置，使其既不发出蜂鸣声也不震动。
+- Combo泵会在临时基础率（TBR）结束时震动，而DanaR泵会在进行超微大剂量（SMB）时震动（或发出蜂鸣声）。在夜间，您可能更频繁地使用临时基础率（TBR），而不是 SMB。  Dana-i/RS泵可以进行配置，使其既不发出蜂鸣声也不震动。
 - 通过快速读取Dana-i/RS胰岛素泵历史数据并输入碳水化合物信息，用户可在离线状态下实现跨设备无缝切换，并在获取动态血糖仪（CGM）数据后实时恢复闭环输注系统运作。
-- 所有**AAPS**可以通信的泵在出厂时都具有防水功能。只有Dana泵还因其密封的电池舱和储液罐填充系统而享有“保修期内的防水”保障。
+- 所有**AAPS**可以通讯的泵在出厂时都具有防水功能。只有Dana泵还因其密封的电池舱和储药器填充系统而享有“保修期内的防水”保障。
 
 ### 血糖数据源
 
-See the dedicated page [Compatible CGMs](../Getting-Started/CompatiblesCgms.md).
+请参阅专题页面[兼容的CGM设备](../Getting-Started/CompatiblesCgms.md)。
 
 ### **AAPS**的-.apk文件
 
-The main component of the system. In order to install the app, you have to build the apk-file yourself first. Instructions are [here](../SettingUpAaps/BuildingAaps.md).
+该系统的主要组件。要安装此应用程序，您必须先自行构建apk文件。相关说明请见[此处](../SettingUpAaps/BuildingAaps.md)。
 
 ### 报告服务器
 
-A reporting server displays your glucose and treatment data, and creates reports for detailed analysis. There are currently two reporting servers available for use with AAPS: [Nightscout](#SettingUpTheReportingServer-nightscout) and [Tidepool](#SettingUpTheReportingServer-tidepool). They both provide ways to visualize your diabetes data over time, provide statistics about the **time in range** (TIR) and other measures.
+报告服务器会显示您的血糖和治疗数据，并生成报告以供详细分析。目前有两个报告服务器可以与 AAPS 一起使用：[Nightscout](#SettingUpTheReportingServer-nightscout) 和 [Tidepool](#SettingUpTheReportingServer-tidepool)。它们都可以把您一段时间内的糖尿病数据可视化，并提供**在目标范围的时间**（TIR）和其他指标的统计。
 
-The Reporting server is independent of the other modules. If you don’t want to use a reporting server, you should know that it is not mandatory for running **AAPS** in the long term. But you still need to set one up, as it is required to fulfill [**Objective 1**](#objectives-objective1).
+报告服务器独立于其他模块。如果您不想使用报告服务器，应该知道它并不是长期运行**AAPS**的必需条件。但您仍然需要设置一个，因为完成[**目标 1**](#objectives-objective1) 需要它。
 
-Additional information on how to set up your reporting server can be found [here](../SettingUpAaps/SettingUpTheReportingServer.md).
+有关如何设置报告服务器的更多信息，请见[此处](../SettingUpAaps/SettingUpTheReportingServer.md)。
 
 ## 可选模块
 
 ### 智能手表
 
-You can choose any smartwatch running **Wear OS 3** or newer. See [Watches](../Getting-Started/Watches.md) for details.
+您可以选择任何运行 **Wear OS 3** 或更新版本的智能手表。详情请参见[智能手表与AAPS](../Getting-Started/Watches.md)。
 
-Users are creating a [list of tested phones and watches](#Phones-list-of-tested-phones). There are different watchfaces for use with **AAPS**, which you can find [here](../WearOS/WearOsSmartwatch.md).
+用户们正在创建一个[经过测试的手机和手表清单](#Phones-list-of-tested-phones)。有不同的表盘可与**AAPS**配合使用，您可以在[此处](../WearOS/WearOsSmartwatch.md)找到它们。
 
 ### xDrip
 
-Even if you don't need the xDrip app as your **BG Source**, you can still use it, for example for alarms or a different blood glucose display. You can have as many alarms as you want, specify the time when an alarm should be active, choose whether it can override silent mode, etc. Some xDrip information can be found [here](../CompatibleCgms/xDrip.md). Please be aware that the documentation for this app is not always up to date, as it changes quickly.
+即使您不需要把 xDrip 应用用作**血糖来源**，您仍然可以使用它，例如用于警报或用另一种方式显示血糖。您可以设置任意多个警报，指定警报在什么时间生效，选择警报是否可以忽略静音模式等。关于 xDrip 的一些信息可以在[此处](../CompatibleCgms/xDrip.md)找到。请注意，这个应用变化很快，所以它的文档不一定总是最新的。
 
 ## 在等待模块时该做什么
 
-It sometimes takes a while to get all the modules for closing the loop. But no worries, there are a lot of things you can do while waiting. It is **necessary** to check and (where appropriate) adapt basal rates (BR), insulin-carb ratio (IC), insulin-sensitivity-factors (ISF) etc. And maybe open loop can be a good way to test the system and get familiar with **AAPS**. Using this mode, **AAPS** gives treatment recommendations you can manually execute.
+有时需要一段时间来准备所有用于闭环控制的模块。但别担心，在等待期间有很多事情可以做。**必须**检查并（在需要时）调整基础率（BR）、碳水系数（IC）、胰岛素敏感系数（ISF）等。而且，开环模式可能是一个测试系统并熟悉**AAPS**的好方法。在使用此模式时，**AAPS**会提供治疗建议，您可以手动执行这些建议。
 
-You can keep on reading through the docs here, get in touch with other loopers online or offline, [read](../UsefulLinks/BackgroundReading.md) documentations or what other loopers write (even if you have to be careful, not everything is correct or good for you to reproduce).
+您可以继续在这里阅读文档，与其他闭环用户进行线上或线下交流，[阅读](../UsefulLinks/BackgroundReading.md)相关文档或其他闭环用户的心得（当然，您需要注意，并非所有内容都是正确的或适合您去尝试的）。
 
-**Done?** If you have your **AAPS** components all together (congrats!) or at least enough to start in open loop mode, you should first read through the [Objective description](../SettingUpAaps/CompletingTheObjectives.md) before each new Objective, and set up your hardware.
+**完成了吗？** 如果您已经准备好所有 **AAPS** 组件（恭喜！），或者至少足以开始使用开环模式，那么在开始每个新目标之前，您应该先阅读[目标说明](../SettingUpAaps/CompletingTheObjectives.md)，并设置好您的硬件。

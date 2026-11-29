@@ -14,7 +14,7 @@
 
 Подробнее в [статье](https://www.diabettech.com/artificial-pancreas/diy-looping-and-cgm/) опубликованной Tim Street на сайте [www.diabettech.com](https://www.diabettech.com).
 
-## If using G6 or ONE with xDrip
+## При использовании G6 или ONE с xDrip
 
 - Если xDrip еще не настроен, скачайте [xDrip](https://github.com/NightscoutFoundation/xDrip) и настройте его по странице [Настройки xDrip](../CompatibleCgms/xDrip.md).
 - Выберите xDrip в [**Конфигурация → Источник ГК**](#Config-Builder-bg-source).
@@ -48,7 +48,7 @@ Dexcom BYODA — это уже очень старая версия прилож
 
 -   Если значения не поступают, выберите любой другой источник данных, а затем снова выберите **Самост собран прилож Dexcom** (BYODA). Так появится запрос разрешений, нужных для связи между AAPS и трансляцией BYODA.
 
-### Settings for xDrip
+### Настройки для xDrip
 
 -   Выберите '640G/Eversense' в качестве источника данных.
 -   Чтобы получать значения, в xDrip нужно выполнить команду «Start sensor» (запустить сенсор). Это не повлияет на сенсор контролируемый самостоятельно собранным приложением Dexcom.

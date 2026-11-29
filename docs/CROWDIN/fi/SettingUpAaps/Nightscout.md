@@ -4,9 +4,9 @@
 
 ## Security considerations
 
-Nightscout is the reporting and monitoring server of **AAPS**: **AAPS** uploads your data to it, and you or your caregivers look at it on the Nightscout website or in follower apps. It holds your medical data, profiles and treatments, so it is worth thinking about securing your Nightscout website.
+Nightscout on **AAPS**:n raportointi- ja seurantapalvelin: **AAPS** lataa tietosi sinne, ja sinä tai omaisesi katsotte niitä Nightscout-verkkosivustolla tai seuraajasovelluksissa. It holds your medical data, profiles and treatments, so it is worth thinking about securing your Nightscout website.
 
-In **AAPS** 4, remote control does not go through the Nightscout website. While client control is on ([hardened mode](#client-master-control-hardened-mode)), treatments or targets typed directly into Nightscout are **not applied** by **AAPS**. Remote commands come from a paired **AAPSClient** instead — see [Master ↔ Client control](#client-master-control).
+In **AAPS** 4, remote control does not go through the Nightscout website. Kun client-ohjaus on käytössä ([kovennettu tila](#client-master-control-hardened-mode)), **AAPS** **ei käytä** hoitotapahtumia tai tavoitteita, jotka on syötetty suoraan Nightscoutiin. Remote commands come from a paired **AAPSClient** instead — see [Master ↔ Client control](#client-master-control).
 
 Exercise maximum caution if using Nightscout as your AAPS BG data source.
 
@@ -20,12 +20,12 @@ Nightscout `API_SECRET` is your site main password: don't share it publicly.
 
 ### AAPS settings
 
-Accepting data from Nightscout (profile changes, treatments, ...) is optional and turned off by default. The switches described below are hidden while client control is on (hardened mode) and in [simple mode](#preferences-simple-mode).
+Accepting data from Nightscout (profile changes, treatments, ...) is optional and turned off by default. Alla kuvatut kytkimet ovat piilossa, kun client-ohjaus on käytössä (kovennettu tila), sekä [yksinkertaisessa tilassa](#preferences-simple-mode).
 
-* Access the **Synchronization** settings of the NSClientV3 plugin with either 1) **Settings** (gear icon on the main screen) -> **NSClientV3** -> **Synchronization**, or 2) **Configuration** (☰ menu) -> **Communication** -> "**Settings**" under NSClientV3.
-* Enable "Upload data to NS".
-* "Upload BG data to NS" is in the settings of your BG source (**Configuration → BG Source → Settings**). Enable it, unless your AAPS BG data source is Nightscout: in that case **do not** enable it.
-* Do not enable "Receive CGM data from NS" unless Nightscout is your BG data source.
+* Avaa NSClientV3-lisäosan **Synkronointi**-asetukset jommallakummalla tavalla: 1) **Asetukset** (päänäkymän rataskuvake) -> **NSClientV3** -> **Synkronointi**, tai 2) **Kokoonpano** (☰-valikko) -> **Viestintä** -> NSClientV3:n alla oleva ”**Asetukset**”.
+* Ota käyttöön ”Lähetä tiedot NS:ään”.
+* ”Lähetä verensokeritiedot NS:ään” löytyy verensokerilähteesi asetuksista (**Kokoonpano → Verensokerilähde → Asetukset**). Enable it, unless your AAPS BG data source is Nightscout: in that case **do not** enable it.
+* Älä ota käyttöön ”Vastaanota CGM-tiedot NS:stä” -asetusta, ellei Nightscout ole verensokerilähteesi.
 
 #### Do not sync from Nightscout
 
@@ -35,8 +35,8 @@ Keeping all the "Receive … from NS" options disabled makes sure no Nightscout 
 
 #### Accept changes from Nightscout
 
-Enabling these options allows you to change AAPS settings through Nightscout, like profiles modifications and switch, temporary targets and adding carbs that will be taken into account by AAPS. They are only shown when client control and simple mode are off.  
-Note that insulin treatments will only be used for calculations like "Do not bolus, record only".
+Enabling these options allows you to change AAPS settings through Nightscout, like profiles modifications and switch, temporary targets and adding carbs that will be taken into account by AAPS. Ne näkyvät vain, kun client-ohjaus ja yksinkertainen tila ovat pois käytöstä.  
+Huomaa, että insuliinihoitoja käytetään vain laskelmissa, kuten ”Do not bolus, record only” -merkinnöissä.
 
 ![Nightscout receive options enabled](../images/NSsafety3.png)
 
@@ -62,11 +62,11 @@ It is assumed you already have a Nightscout site, if not visit the [Nightscout](
     * `PUMP_WARN_BATT_P` = `51`
     * `PUMP_URGENT_BATT_P` = `26` 
 
-* Save the modifications. Your Nightscout site should now allow you to display the pills. You can force default display adding them in `SHOW_PLUGINS`.
+* Save the modifications. Nightscout-sivustosi pitäisi nyt näyttää pillerit (pills). You can force default display adding them in `SHOW_PLUGINS`.
   
   * `SHOW_PLUGINS` = `careportal boluscalc food bwp cage sage iage iob cob basal dbsize pushover pump openaps`
   
-  ![Nightscout Pills](../images/nightscout1.png)
+  ![Nightscoutin pillerit (pills)](../images/nightscout1.png)
 
 ## Nightscout as a paid SaaS (Software as a Service)
 

@@ -74,7 +74,7 @@ AAPS се използва за управление на помпата и за
   * текущия [apk](../SettingUpAaps/BuildingAaps.md) на AAPS и на всички други приложения, които използвате (напр. xDrip, Juggluco, BYODA).
   * файла с хранилището за ключове (от компилирането на apk) и паролата за него,
   * последните файлове с експорт на настройките от AAPS и от другите ви приложения,
-  * your **AAPS** master password: you cannot import the settings file without it. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * главната парола на **AAPS**: без нея не можете да импортирате файла с настройки. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 

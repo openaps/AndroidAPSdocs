@@ -1,7 +1,7 @@
 (widgets)=
-# Home screen widgets
+# 主屏幕小部件
 
-**AAPS** provides widgets that you can add to your phone's home screen. A widget shows your current data without opening the app. Tap a widget to open **AAPS**.
+**AAPS** 提供可以添加到手机主屏幕上的小部件。小部件无需打开应用即可显示您的当前数据。点击小部件即可打开 **AAPS**。
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,70 +10,70 @@
 
 ---
 
-## Available widgets
+## 可用的小部件
 
-Five widgets are available. They are listed under **AAPS** in the Android widget picker:
+共有五个小部件可用。它们列在 Android 小部件选择器中的 **AAPS** 下：
 
-![AAPS widgets in the Android widget picker](../images/widgets/widget_picker_aaps.png)
+![Android 小部件选择器中的 AAPS 小部件](../images/widgets/widget_picker_aaps.png)
 
-| Widget                            | Default size | What it shows                                                                                                                                                                                                                                              |
-| --------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **AAPS widget**                   | 5 × 2        | The status block of the main screen: BG with trend and delta, the loop mode as an icon beside the profile name, target, sensitivity (shown as on the main screen), IOB and COB. The texts shrink to fit the size you give the widget instead of being cut. |
-| **AAPS glucose circle**           | 2 × 2        | The BG circle of the main screen: a ring in the BG colour, the trend arc, the delta, the BG value and the time since the last reading.                                                                                                                     |
-| **AAPS Small**                    | 2 × 2        | Profile name, BG with trend arrow, time since the last reading, delta, IOB and COB.                                                                                                                                                                        |
-| **AAPS BG + IOB + COB (compact)** | 4 × 1        | One line with BG and trend arrow, IOB and COB.                                                                                                                                                                                                             |
-| **AAPS BG graph**                 | 3 × 1        | The BG value with a small graph of the recent readings.                                                                                                                                                                                                    |
+| 小部件                       | 默认大小  | 显示内容                                                                                           |
+| ------------------------- | ----- | ---------------------------------------------------------------------------------------------- |
+| **AAPS 小部件**              | 5 × 2 | 主界面的状态区：带趋势和增量的血糖、配置文件名称旁边以图标显示的闭环模式、目标、灵敏度（与主界面上的显示方式相同）、IOB 和 COB。文字会缩小以适应您给小部件设置的大小，而不会被截断。 |
+| **AAPS 血糖圆环**             | 2 × 2 | 主界面上的血糖圆环：一个血糖颜色的圆环、趋势弧线、增量、血糖值以及距上次读数的时间。                                                     |
+| **AAPS 小**                | 2 × 2 | 配置文件名称、带趋势箭头的血糖、距上次读数的时间、增量、IOB 和 COB。                                                         |
+| **AAPS 血糖 + IOB+COB（紧凑）** | 4 × 1 | 一行显示血糖和趋势箭头、IOB 和 COB。                                                                         |
+| **AAPS 血糖图表**             | 3 × 1 | 血糖值，以及最近读数的小图表。                                                                                |
 
-The **AAPS widget**, the **glucose circle** and the **Small** widget on a home screen:
+主屏幕上的 **AAPS 小部件**、**血糖圆环** 和 **小** 小部件：
 
-![AAPS widget, glucose circle and Small widget on the home screen](../images/widgets/home_widgets_full_circle_small.png)
+![主屏幕上的 AAPS 小部件、血糖圆环和“小”小部件](../images/widgets/home_widgets_full_circle_small.png)
 
-The **compact** widget and the **BG graph** widget:
+**紧凑** 小部件和 **血糖图表** 小部件：
 
-![Compact widget and BG graph widget on the home screen](../images/widgets/home_widgets_compact_graph.png)
+![主屏幕上的紧凑小部件和血糖图表小部件](../images/widgets/home_widgets_compact_graph.png)
 
-BG values use the same colours as in **AAPS**: green in range, yellow above range, red below range.
-
----
-
-## Adding a widget
-
-The exact steps depend on your phone and its launcher. On most phones:
-
-1. Long-press an empty area of the home screen and select **Widgets**.
-
-   ![The widget picker](../images/widgets/widget_picker_list.png)
-
-2. Open **AAPS** in the list and tap the widget you want.
-3. Press **Add** (or drag the widget to the place you want).
-
-   ![The Add button below the selected widget](../images/widgets/widget_picker_add_button.png)
-
-The widget is placed on the home screen. Right after adding it, it is shown with handles: drag a handle to **resize** the widget, or drag the widget to move it. The glucose circle can be resized to any size.
-
-![A widget just added, with its resize handles and the settings button](../images/widgets/widget_glucose_circle_added.png)
-
-If the home screen page is full, the phone puts the widget on a new page.
+血糖值使用与 **AAPS** 中相同的颜色：在范围内为绿色，高于范围为黄色，低于范围为红色。
 
 ---
 
-## Widget configuration
+## 添加小部件
 
-Tap the **pencil** button shown on the widget just after you added it. Later, long-press the widget to get the handles and the pencil back.
+具体步骤取决于您的手机及其启动器（桌面应用）。在大多数手机上：
 
-The **Widget configuration** dialog has two settings:
+1. 长按主屏幕上的空白区域，然后选择 **小部件**（名称因手机而异，例如“微件”或“小组件”）。
 
-- **Configure opacity** — how opaque the background of the widget is. A low value lets the wallpaper show through.
-- **Use black color** — use a black background instead of the default one.
+   ![小部件选择器](../images/widgets/widget_picker_list.png)
 
-![Widget configuration](../images/widgets/widget_configuration.png)
+2. 在列表中打开 **AAPS**，然后点击您想要的小部件。
+3. 点击 **添加**（或者把小部件拖到您想要的位置）。
 
-Each widget has its own configuration.
+   ![所选小部件下方的“添加”按钮](../images/widgets/widget_picker_add_button.png)
+
+小部件会被放到主屏幕上。刚添加后，小部件周围会显示控制点：拖动控制点可以**调整小部件大小**，拖动小部件可以移动它。血糖圆环可以调整为任意大小。
+
+![刚添加的小部件，带有调整大小的控制点和设置按钮](../images/widgets/widget_glucose_circle_added.png)
+
+如果主屏幕页面已满，手机会把小部件放到一个新页面上。
 
 ---
 
-## Good to know
+## 小部件配置
 
-- A widget only **displays** data. You cannot bolus or change anything from a widget.
-- The widget is refreshed by **AAPS**. If **AAPS** is not running, or if Android restricts it in the background, the widget may show old data. Check the time since the last reading, and make sure **AAPS** is excluded from [battery optimization](#SetupWizard-StoragePermission).
-- With **AAPSClient**, **AAPSClient2** and **AAPSClient3**, the widget background is yellow, blue or green, so that you can tell the apps apart. Raise the opacity in the widget configuration if the color is hard to see. See [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions).
+刚添加小部件后，点击小部件上显示的 **铅笔** 按钮。以后，长按小部件可以再次显示控制点和铅笔按钮。
+
+**小部件配置** 对话框有两项设置：
+
+- **配置透明度** — 小部件背景的不透明程度。数值越低，越能透出壁纸。
+- **使用黑色** — 使用黑色背景代替默认背景。
+
+![小部件配置](../images/widgets/widget_configuration.png)
+
+每个小部件都有自己的配置。
+
+---
+
+## 须知
+
+- 小部件只**显示**数据。您不能通过小部件输注大剂量或更改任何内容。
+- 小部件由 **AAPS** 刷新。如果 **AAPS** 没有运行，或者 Android 在后台限制了它，小部件可能会显示旧数据。请检查距上次读数的时间，并确保 **AAPS** 已从[电池优化](#SetupWizard-StoragePermission)中排除。
+- 使用 **AAPSClient**、**AAPSClient2** 和 **AAPSClient3** 时，小部件背景分别为黄色、蓝色或绿色，以便您区分这些应用。如果颜色不容易看清，请在小部件配置中提高不透明度。请参见[关于 AAPSClient、AAPSClient2 和 AAPSClient3](#remotecontrol-aapsclient-versions)。

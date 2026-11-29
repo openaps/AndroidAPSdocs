@@ -1,16 +1,16 @@
-# Completing the Objectives
+# Tehtävien suorittaminen
 
-**AAPS** has a series of **Objectives** required to be completed to help the user progress from basic open looping to hybrid closed looping and full **AAPS** functionality. Completing the **Objectives** aims to ensure you have:
+**AAPS**:ssä on sarja tehtäviä (**Tehtävät**), jotka on suoritettava. Ne auttavat käyttäjää etenemään yksinkertaisesta open loop -käytöstä hybrid closed loop -käyttöön ja **AAPS**:n kaikkiin toimintoihin. **Tehtävien** suorittamisen tarkoitus on varmistaa, että:
 
 * Configured everything correctly in your **AAPS** setup;
 * Learned about the essential features of **AAPS**; and
 * A basic understanding of what your system can do, in order to help instill confidence when using **AAPS**.
 
-When **AAPS** is installed for the first time, each objective must be completed before moving on to the next one. New features will gradually be unlocked as progress is made through each **Objective**.
+Kun **AAPS** asennetaan ensimmäistä kertaa, jokainen tehtävä on suoritettava ennen kuin voit siirtyä seuraavaan. New features will gradually be unlocked as progress is made through each **Objective**.
 
 **Objectives 1 to 8** will guide you from configuring **AAPS** on your smartphone to “basic” hybrid closed looping. This will take about 6 weeks to complete. You can proceed up to **Objective 5** using a virtual pump (and using some other method of insulin delivery in the meantime). **Objectives 9 and 10** are designed to test more advanced **AAPS** features with the aim of better control of your diabetes, and will take up to 3 months to complete, possibly longer. Further details on an estimated breakdown of time can be obtained here: [How long will it take?](#preparing-how-long-will-it-take)
 
-As well as progressing through the **Objectives**, if required, you can also remove your progress and [go back to an earlier objective](#CompletingTheObjectives-go-back-in-objectives).
+**Tehtävissä** etenemisen lisäksi voit tarvittaessa myös poistaa edistymisesi ja [palata aiempaan tehtävään](#CompletingTheObjectives-go-back-in-objectives).
 
 ## Backup your settings
 
@@ -20,51 +20,51 @@ As well as progressing through the **Objectives**, if required, you can also rem
 Exporting your **AAPS** settings is recommended after completing each **Objective**!
 ```
 
-It is strongly recommended that you [export your settings](../Maintenance/ExportImportSettings.md) after completing each objective to avoid losing any progress made in **AAPS**. This exporting process creates a **settings file** (.json) which should be backed-up in one or more safe places (e.g. Google Drive, hard disk, email attachment _etc._). This ensures that any progress made in **AAPS** is saved. If your phone is lost or if you accidentally delete your progress, the json file can be re-loaded to **AAPS** by importing a recent settings file. Having a backup **settings file** is also required if a new **AAPS** smartphone is required for any reason (upgrading/lost/broken phone _etc._)
+On erittäin suositeltavaa, että [viet asetuksesi](../Maintenance/ExportImportSettings.md) jokaisen tehtävän suorittamisen jälkeen, jotta et menetä **AAPS**:ssä saavuttamaasi edistymistä. This exporting process creates a **settings file** (.json) which should be backed-up in one or more safe places (e.g. Google Drive, hard disk, email attachment _etc._). This ensures that any progress made in **AAPS** is saved. If your phone is lost or if you accidentally delete your progress, the json file can be re-loaded to **AAPS** by importing a recent settings file. Having a backup **settings file** is also required if a new **AAPS** smartphone is required for any reason (upgrading/lost/broken phone _etc._)
 
-The **settings** file will save not only your progress through the **Objectives**, but also all your **AAPS** settings such as **max bolus** _etc._
+**Asetustiedostoon** tallentuu sekä edistymisesi **tehtävissä** että kaikki **AAPS**-asetuksesi, kuten **maksimibolus** _jne._
 
-The **Objectives** will need to be restarted from the beginning should you fail to have a backup of your settings and anything happens to your **AAPS** smartphone. Progressing through the **Objectives** takes time, and having to re-complete them again because for example you lost your smartphone, is a situation to be best avoided.
+**Tehtävät** on aloitettava alusta, jos sinulla ei ole asetuksistasi varmuuskopiota ja **AAPS**-älypuhelimellesi tapahtuu jotain. **Tehtävien** läpikäyminen vie aikaa, ja niiden suorittamista uudelleen esimerkiksi kadonneen älypuhelimen vuoksi kannattaa välttää.
 
 (objectives-objective1)=
 ## Objective 1: Setting up visualization and monitoring, analyzing basals and ratios
 
 **Objective 1** requires the user to set up their basic technical setup in **AAPS**. No progress can be made until this step has been completed.
 
-- Select the correct CGM/FGM in [Configuration → BG Source](#Config-Builder-bg-source). See [BG Source](../Getting-Started/CompatiblesCgms.md) for more information.
-- Select the correct Pump in [Configuration → Pump](#Config-Builder-pump) to ensure your pump can communicate with **AAPS**. Select **virtual pump** if you are using a pump model with no **AAPS** driver for looping, or if you want to work through the early **Objectives** while using another system for insulin delivery. See [insulin pump](../Getting-Started/CompatiblePumps.md) for more information.
+- Valitse oikea CGM/FGM kohdassa [Kokoonpano → Verensokerilähde](#Config-Builder-bg-source). See [BG Source](../Getting-Started/CompatiblesCgms.md) for more information.
+- Valitse oikea pumppu kohdassa [Kokoonpano → Pumppu](#Config-Builder-pump), jotta pumppusi voi viestiä **AAPS**:n kanssa. Valitse **Virtuaalipumppu**, jos käytät pumppumallia, jolle **AAPS**:ssä ei ole loopin käyttöön sopivaa ajuria, tai jos haluat käydä ensimmäiset **tehtävät** läpi käyttäen insuliinin annosteluun toista järjestelmää. See [insulin pump](../Getting-Started/CompatiblePumps.md) for more information.
 - If using Nightscout:
   - Follow instructions in [Nightscout](../SettingUpAaps/Nightscout.md) page to ensure **Nightscout** can receive and display **AAPS** data.
-  - Note that the URL in **NSClientV3** must be **_without_ "/api/v1/"** at the end - see [Settings → NSClientV3](#Preferences-nsclient).
+  - Huomaa, että **NSClientV3**:n URL-osoitteen lopussa **_ei saa_ olla ”/api/v1/”** – katso [Asetukset → NSClientV3](#Preferences-nsclient).
 - If using Tidepool:
   - Follow instructions in [Tidepool](../SettingUpAaps/Tidepool.md) page to ensure **Tidepool** can receive and display **AAPS** data.
 
 Note: *You may need to wait for the next sensor glucose reading to arrive before **AAPS** will recognize it.*
 
 (objectives-objective2)=
-## Objective 2: Learn how to control AAPS
+## Tehtävä 2: Opi ohjaamaan AAPS:ää
 
-**Objective 2** requires several ‘tasks’ to be actioned as shown in the screenshot below. Each task shows its status (**1**): the orange "**Not completed yet**" turns into "**Completed, well done!**" as soon as **AAPS** has registered the action. Tap **Hint** (**2**) underneath a task to open the related documentation, in case you are not familiar with a specific action yet.
+**Objective 2** requires several ‘tasks’ to be actioned as shown in the screenshot below. Jokainen tehtävä näyttää tilansa (**1**): oranssi ”**Ei vielä suoritettu**” muuttuu muotoon ”**Suoritettu, hienoa!**” heti, kun **AAPS** on rekisteröinyt toiminnon. Napauta tehtävän alla olevaa **Vihje**-painiketta (**2**), niin siihen liittyvä dokumentaatio avautuu, jos jokin toiminto ei ole sinulle vielä tuttu.
 
-![Screenshot objective 2](../images/objectives/Objective2_V2_5.png)
+![Kuvakaappaus: tehtävä 2](../images/objectives/Objective2_V2_5.png)
 
 Tasks to complete **Objective 2** are:
 - Set your **Profile** to 90% for a duration of 10 min.
-  - _Hint_: Tap your Profile name on the main screen to open the **Profile** screen, then use the **Activate** (▶) button and set percentage and duration. More information in [Profile switch & Profile Percentage](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+  - _Vihje_: Napauta päänäkymässä profiilisi nimeä, niin **Profiili**-näkymä avautuu. Käytä sitten **Aktivoi** (▶) -painiketta ja aseta prosenttiosuus ja kesto. More information in [Profile switch & Profile Percentage](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Note_: **AAPS** does not accept basal rates below 0.05U/hr. If your **Profile** includes rates 0.05U/hr or lower you will need to create a temporary **Profile** with higher basal rates before completing this task. Switch back to your normal **Profile** after completing this task.
 - Simulate "taking a shower" by [disconnecting your pump](#AapsScreens-loop-status) in **AAPS** for a duration of 1h.
-  - _Hint_: press the loop icon on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
+  - _Vihje_: paina päänäkymän loop-kuvaketta, niin Loop-valintaikkuna avautuu, ja valitse sitten kesto kohdasta **Irrota pumppu**.
 - End "taking a shower" by reconnecting your pump.
-  - _Hint_: press the "disconnected"-icon to open the loop dialog again and choose **Reconnect Pump**.
+  - _Vihje_: paina ”disconnected”-kuvaketta, niin loop-ikkuna avautuu uudelleen, ja valitse **Yhdistä pumppu uudelleen**.
 - Set a custom [**Temporary Target**](../DailyLifeWithAaps/TempTargets.md) with a duration of 10 min.
-  - _Hint_: press the target range on the main screen to bring up the temporary target screen.
+  - _Vihje_: paina päänäkymän tavoitealuetta, niin tilapäisen tavoitteen näkymä avautuu.
 - Display the **Loop** plugin's content.
-  - _Hint_: open **Configuration → Loop** and tap "**Open plugin**".
+  - _Vihje_: avaa **Kokoonpano → Loop** ja napauta ”**Avaa lisäosa**”.
 - Use scroll or zoom on the BG chart to look at larger or smaller time frames.
 
 
 (objectives-objective3)=
-## Objective 3: Prove your knowledge
+## Tehtävä 3: Osoita tietosi
 
 **Objective 3** requires the user to pass a multiple-choice exam which is designed to test your **AAPS** knowledge.
 
@@ -80,21 +80,21 @@ For each question, there may be more than one answer that is correct! If an inco
 
 ```{admonition} __What happens if new question(s) are added to an Objective when I update to a newer version of AAPS?__
 :class: note
-From time to time, new features are added to **AAPS** which may require a new question to be added to the **Objectives**, particularly **Objective 3**. As a result, any new question added to **Objective 3** will be marked as “incomplete” because **AAPS** will require you to action this. Do not worry, as each **Objective** is independent, you will **not lose the existing functionality of AAPS**, providing the other **Objectives** remain completed.
+**AAPS**:ään lisätään aika ajoin uusia ominaisuuksia, joiden vuoksi **tehtäviin**, erityisesti **tehtävään 3**, voidaan joutua lisäämään uusi kysymys. As a result, any new question added to **Objective 3** will be marked as “incomplete” because **AAPS** will require you to action this. Älä huoli: koska jokainen **tehtävä** on itsenäinen, **et menetä AAPS:n nykyisiä toimintoja**, kunhan muut **tehtävät** pysyvät suoritettuina.
 ```
 
-## Objective 4: Starting on an open loop
+## Tehtävä 4: Aloitus open loopilla
 
-The purpose of **Objective 4** is to recognize how often **AAPS** will evaluate the user's basal rate against glucose levels, and recommend temporary basal rate adjustments. As part of this **Objective**, you will activate open looping for the first time, and will accept 20 proposed temporary basal rate changes, and if required, apply these manually on your pump. You will also observe the impact of [**Temporary Targets**](../DailyLifeWithAaps/TempTargets.md). If you are not familiar with setting a temporary basal rate change in **AAPS** yet, see the pump actions in the **Manage** sheet ([Where did the Actions tab go?](#screens-action-tab)).
+The purpose of **Objective 4** is to recognize how often **AAPS** will evaluate the user's basal rate against glucose levels, and recommend temporary basal rate adjustments. As part of this **Objective**, you will activate open looping for the first time, and will accept 20 proposed temporary basal rate changes, and if required, apply these manually on your pump. You will also observe the impact of [**Temporary Targets**](../DailyLifeWithAaps/TempTargets.md). Jos tilapäisen basaalin asettaminen **AAPS**:ssä ei ole sinulle vielä tuttua, katso pumpun toiminnot **Hallinta**-paneelista ([Minne Actions-välilehti katosi?](#screens-action-tab)).
 
 The minimal time to complete this objective: **7 days**. This is a mandatory wait time. It is not possible to proceed to the next **Objective**, even if all basal rate changes were enacted already.
 
-- Select Open Loop by pressing the [Loop icon](#AapsScreens-loop-status) on the main screen and choosing **Open Loop** as running mode.
+- Valitse Open Loop painamalla päänäkymän [Loop-kuvaketta](#AapsScreens-loop-status) ja valitsemalla käyttötilaksi **Open Loop**.
 - Manually enact at least 20 of the temporary basal rate suggestions over a period of 7 days; key them into your (physical) pump and confirm in AAPS that you have accepted them. Ensure these basal rate adjustments show up in **AAPS** and **Nightscout**.
-- Use [**Temp Targets**](../DailyLifeWithAaps/TempTargets.md) when necessary. After treating a hypo, use the predefined "hypo temp target" to prevent the system from overcorrecting upon the bounce back.
-- If you are still in [Simple Mode](#preferences-simple-mode) at this point, now is probably a good time to switch it off.
+- Käytä [**tilapäisiä tavoitteita**](../DailyLifeWithAaps/TempTargets.md) tarvittaessa. After treating a hypo, use the predefined "hypo temp target" to prevent the system from overcorrecting upon the bounce back.
+- Jos käytät tässä vaiheessa yhä [yksinkertaista tilaa](#preferences-simple-mode), nyt on luultavasti hyvä hetki poistaa se käytöstä.
 
-To reduce the number of proposed basal rate changes while in Open Loop, you can still use the tips described in [**Objective 3**](#objectives-objective3). Additionally, you can change the minimum percentage for recommended basal rate changes with the "**Open mode minimum change**" setting in **Settings → Loop**. The higher the value, the fewer change notifications you will receive.
+To reduce the number of proposed basal rate changes while in Open Loop, you can still use the tips described in [**Objective 3**](#objectives-objective3). Lisäksi voit muuttaa suositeltujen basaalimuutosten vähimmäisprosenttia asetuksella ”**Open Loop -tilan pienin muutos**” kohdassa **Asetukset → Loop**. The higher the value, the fewer change notifications you will receive.
 
 ![Open Loop minimal request change](../images/objectives/OpenLoop_MinimalRequestChange2.png)
 
@@ -106,11 +106,11 @@ You don't need to action each and every system recommendation!
 (objectives-objective5)=
 ## Objective 5: Understanding your open loop, including its temp basal recommendations
 
-As part of **Objective 5** you will start to understand how temporary basal recommendations are derived. This includes the [determination of basal logic](#aaps-screens-how-predictions-become-a-dosing-decision), analyzing the impact by observing [prediction lines in **AAPS Overview**](#aaps-screens-prediction-lines) (or Nightscout) and looking at the detailed calculations shown on the **OpenAPS SMB** plugin screen (**Configuration → APS → Open plugin**).
+As part of **Objective 5** you will start to understand how temporary basal recommendations are derived. Tähän kuuluu [basaalin määrityslogiikka](#aaps-screens-how-predictions-become-a-dosing-decision), vaikutuksen analysointi seuraamalla [ennusteviivoja **AAPS**-päänäkymässä](#aaps-screens-prediction-lines) (tai Nightscoutissa) sekä **OpenAPS SMB** -lisäosan näkymässä (**Kokoonpano → APS → Avaa lisäosa**) näkyvien yksityiskohtaisten laskelmien tarkastelu.
 
 Estimated time to complete this objective: **7 days**.
 
-This **Objective** requires you to determine and set your “Maximum basal rate” (max-basal) value as described in [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to). This value can be set in [Settings → OpenAPS SMB](#Preferences-openaps-smb-settings). In [simple mode](#preferences-simple-mode), **AAPS** sets this value automatically and you don't need to change it. If you are still using a virtual pump, make sure this safety setting is set in both **AAPS** and your insulin pump.
+Tässä **tehtävässä** sinun on määritettävä ja asetettava ”Maksimibasaalitaso” (max-basal) -arvosi sivulla [OpenAPS-ominaisuudet](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to) kuvatulla tavalla. Tämän arvon voi asettaa kohdassa [Asetukset → OpenAPS SMB](#Preferences-openaps-smb-settings). [Yksinkertaisessa tilassa](#preferences-simple-mode) **AAPS** asettaa tämän arvon automaattisesti, eikä sinun tarvitse muuttaa sitä. If you are still using a virtual pump, make sure this safety setting is set in both **AAPS** and your insulin pump.
 
 You might wish to set your [**Profile** BG target](#profile-glucose-targets) higher than usual until you are comfortable with **AAPS**' calculations and settings. You may wish to experiment with adjusting your **BG target** in your **Profile** being in a tighter range (say, 1 or less mmol/L [20 mg/dL or less] wide) and observe the resulting behavior.
 
@@ -119,7 +119,7 @@ You might wish to set your [**Profile** BG target](#profile-glucose-targets) hig
 ```{admonition} If you have been using a virtual pump, change to a real insulin pump now!
 :class: note
 
-If you are open looping with a virtual pump **stop here**. Only tap **Verify** at the end of this **Objective** once you have changed to using a "real" pump which delivers insulin.
+If you are open looping with a virtual pump **stop here**. Napauta tämän **tehtävän** lopussa **Tarkista** vasta, kun olet siirtynyt käyttämään ”oikeaa” pumppua, joka annostelee insuliinia.
 
 ```
 
@@ -154,27 +154,27 @@ This means that when you are on **Objective 6**, if sensor glucose levels are dr
 ![Example negative IOB](../images/objectives/Objective6_negIOB.png)
 
 - Set your target range slightly higher than you usually would aim at, just to be safe and to add a safety buffer.
-- Enable 'Low Glucose Suspend' mode by pressing the Loop icon on the main screen and choosing **Low Glucose Suspend** as running mode.
+- Ota käyttöön ”Low Glucose Suspend” -tila painamalla päänäkymän Loop-kuvaketta ja valitsemalla käyttötilaksi **Low Glucose Suspend**.
 - Watch active temporary basals by looking at the turquoise basal text on the OVERVIEW screen or the turquoise basal render as part of the OVERVIEW graph.
 - You may temporarily experience spikes following treated hypos without being able to increase basals on the rebound.
 
 (objectives-objective7)=
 ## Objective 7: Tuning the closed loop, raising maxIOB above 0 and gradually lowering BG targets
 
-To complete **Objective 7** you have to close your loop and raise your [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over). **maxIOB** was zeroed out automatically in **Objective 6**, due to the Low Glucose Suspend mode. This is no longer the case. **AAPS** will start to use your defined maxIOB value to correct high glucose values. In [simple mode](#preferences-simple-mode), **AAPS** sets maxIOB automatically and you don't need to change it.
+To complete **Objective 7** you have to close your loop and raise your [maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over). **maxIOB** was zeroed out automatically in **Objective 6**, due to the Low Glucose Suspend mode. This is no longer the case. **AAPS** will start to use your defined maxIOB value to correct high glucose values. [Yksinkertaisessa tilassa](#preferences-simple-mode) **AAPS** asettaa maxIOB-arvon automaattisesti, eikä sinun tarvitse muuttaa sitä.
 
 Minimal time to complete this objective: **1 day**. This is a mandatory wait time. It is not possible to proceed to the next **Objective** until this period of time has expired.
 
-- Select **Closed Loop** by pressing the [Loop icon](#AapsScreens-loop-status) on the main screen and choosing **Closed Loop** as running mode. Stay in **Closed Loop** over a period of 1 day.
+- Valitse **Closed Loop** painamalla päänäkymän [Loop-kuvaketta](#AapsScreens-loop-status) ja valitsemalla käyttötilaksi **Closed Loop**. Stay in **Closed Loop** over a period of 1 day.
 
-- Slowly raise your 'Max IOB for SMB' (in OpenAPS called 'max-iob') above 0, until you find the settings that work best for you.
+- Nosta ”Max IOB SMB:lle” -arvoa (OpenAPS:ssä nimeltään ”max-iob”) vähitellen yli 0:n, kunnes löydät sinulle parhaiten sopivat asetukset.
 
 The default recommendation for this setting is “**average meal bolus + 3x max daily basal**”, where “max daily basal” is the maximum hourly value in any time segment of the day.
 
 ![max daily basal](../images/MaxDailyBasal2.png)
 
 This recommendation should be seen as a starting point. If you use this rule but are experiencing AAPS delivering too much insulin as glucose levels rise, you may need to :
-* lower the "Max IOB for SMB" value;
+* laskettava ”Max IOB SMB:lle” -arvoa;
 * review your **Profile** settings, only making one adjustment at a time.
 
 Alternatively, if you are very insulin resistant, raise the **maxIOB** value very cautiously.
@@ -188,9 +188,9 @@ As part of this **objective**, you will revisit your **Profile**'s performance a
 
 Minimal time to complete this objective: **7 days**. This is a mandatory wait time. It is not possible to proceed to the next **Objective** until this period of time has expired.
 
-Enable [Autosens](../DailyLifeWithAaps/KeyAapsFeatures.md) over a period of 7 days (in [simple mode](#preferences-simple-mode) it is enabled by default) and watch [**Overview**'s graph white line](#AapsScreens-section-g-additional-graphs) showing your insulin sensitivity rising or falling due to exercise or hormones etc. Keep an eye on the **OpenAPS SMB** plugin screen (**Configuration → APS → Open plugin**) which shows **AAPS** adjusting the sensitivity, basals and targets accordingly.
+Enable [Autosens](../DailyLifeWithAaps/KeyAapsFeatures.md) over a period of 7 days (in [simple mode](#preferences-simple-mode) it is enabled by default) and watch [**Overview**'s graph white line](#AapsScreens-section-g-additional-graphs) showing your insulin sensitivity rising or falling due to exercise or hormones etc. Seuraa **OpenAPS SMB** -lisäosan näkymää (**Kokoonpano → APS → Avaa lisäosa**), josta näet, miten **AAPS** säätää herkkyyttä, basaaleja ja tavoitteita sen mukaisesti.
 
-This is a good time to review your settings for [Sensitivity Detection](#Config-Builder-sensitivity-detection). You can view your sensitivity on the main screen in an [additional graph](#AapsScreens-section-g-additional-graphs).
+This is a good time to review your settings for [Sensitivity Detection](#Config-Builder-sensitivity-detection). Voit tarkastella herkkyyttäsi päänäkymän [lisäkuvaajassa](#AapsScreens-section-g-additional-graphs).
 
 Additionally, you can use [Autotune](#autotune-how-autotune-calculates-adjustments) as a one off to check your basals remain accurate or do a traditional basal test.
 
@@ -199,52 +199,52 @@ Additionally, you can use [Autotune](#autotune-how-autotune-calculates-adjustmen
 
 In **Objective 9**, you will tackle and use **"Super Micro Bolus (SMB)"** as one core functionality. After working through the mandatory readings you will have a good understanding of what SMBs are, how these work, and why basal is set to zero temporarily after SMBs are given (zero-temping).
 
-Minimal time to complete this objective: **28 days**. This is a mandatory wait time. You can’t proceed to the next Objective before this time is up.
+Minimal time to complete this objective: **28 days**. This is a mandatory wait time. Seuraavaan tehtävään ei voi siirtyä ennen kuin tämä aika on kulunut.
 
 - The [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb) and [oref1 coverage in the openAPS docs](https://openaps.readthedocs.io/en/latest/docs/Customize-Iterate/oref1.html) are must-reads to understand **SMB** and the concept of **zero-temping**.
-- Once done, you can [raise maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) to get **SMBs** working more effectively. maxIOB now includes all **IOB**, not just accumulated basal. This threshold pauses **SMBs** until IOB drops below this value (_e.g._ **maxIOB** is set to 7U and a bolus of 8U is given to cover a meal: SMBs will be paused and not given unless **IOB** drops below 7U). A good start is setting **maxIOB** = **average meal bolus + 3x max daily basal** where "max daily basal" is the maximum hourly value in any time segment of the day. See [objective 7](#objectives-objective7) as reference.
-- Evaluate your carb absorption rate and consider changing the “min_5m_carbimpact”-parameter in [Settings → Absorption settings → min_5m_carbimpact](#Preferences-min_5m_carbimpact) if you find it too slow or too fast.
+- Once done, you can [raise maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) to get **SMBs** working more effectively. maxIOB now includes all **IOB**, not just accumulated basal. This threshold pauses **SMBs** until IOB drops below this value (_e.g._ **maxIOB** is set to 7U and a bolus of 8U is given to cover a meal: SMBs will be paused and not given unless **IOB** drops below 7U). A good start is setting **maxIOB** = **average meal bolus + 3x max daily basal** where "max daily basal" is the maximum hourly value in any time segment of the day. Katso vertailukohdaksi [tehtävä 7](#objectives-objective7).
+- Arvioi hiilihydraattiesi imeytymisnopeutta ja harkitse ”min_5m_carbimpact”-parametrin muuttamista kohdassa [Asetukset → Imeytymisasetukset → min_5m_carbimpact](#Preferences-min_5m_carbimpact), jos imeytyminen on mielestäsi liian hidasta tai liian nopeaa.
 
 (objectives-objective10)=
-## Objective 10: Automation
+## Tehtävä 10: Automaatio
 
 **Automations** become available when **Objective 10** is started.
 
-Minimal time to complete this objective: **28 days**. This is a mandatory wait time. You can’t proceed to the next Objective before this time is up.
+Minimal time to complete this objective: **28 days**. This is a mandatory wait time. Seuraavaan tehtävään ei voi siirtyä ennen kuin tämä aika on kulunut.
 
 Read the documentation page [Automation](../DailyLifeWithAaps/Automations.md) first.
 
 Set up the most basic automation rule; for example trigger an Android notification in a few minutes:
-- Open **Manage → Automation** and tap the **+** button (**Add rule**).
-- Enter a **Task name**, for example "My first automation notification".
-- Under **Condition**, tap "**EDIT**".
-  - Tap "**Add trigger**" and select "**Time**". **AAPS** creates an entry for today at the current time.
+- Avaa **Hallinta → Automaatio** ja napauta **+**-painiketta (**Lisää sääntö**).
+- Kirjoita **Säännön nimi**, esimerkiksi ”My first automation notification”.
+- Napauta kohdassa **Ehto** ”**MUOKKAA**”.
+  - Napauta ”**Lisää laukaisin**” ja valitse ”**Aika**”. **AAPS** creates an entry for today at the current time.
   - Change the time so that it triggers in a few minutes.
-  - Tap the **Save** icon (top right) to go back to the rule.
-- Under **Action**, tap "**ADD**" and select "**Notification**".
+  - Palaa sääntöön napauttamalla **Tallenna**-kuvaketta (oikeassa yläkulmassa).
+- Napauta kohdassa **Toiminto** ”**LISÄÄ**” ja valitse ”**Ilmoitus**”.
   - Enter a message in the action card, for example "My first automation".
-- Tap the **Save** icon (top right) and make sure the rule is **Enabled**.
+- Napauta **Tallenna**-kuvaketta (oikeassa yläkulmassa) ja varmista, että sääntö on **Käytössä**.
 - Wait until the time triggers the notification (note that depending on your phone, it can be a few minutes late)
 
 You can then experiment with setting up a more useful **Automation**. The documentation page gives a few examples, and you can search for "Automation" screenshots on the [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) group. There is also a dedicated channel in the [Discord](https://discord.gg/4fQUWHZ4Mw) community.
 
-For example, if you eat the same thing for breakfast at the same time every morning before school/work, you can create an **Automation** such as "before-breakfast-target" to set a slightly lower **Temporary Target** 30 minutes before having breakfast. In such case, your condition is likely to include "recurring time" which consists of selecting specific days of the week (Monday, Tuesday, Wednesday, Thursday, Friday) and a specific time (06:30 am). The action will consist of "Start temp target" with a lower than usual target value and a 30 minutes duration.
+For example, if you eat the same thing for breakfast at the same time every morning before school/work, you can create an **Automation** such as "before-breakfast-target" to set a slightly lower **Temporary Target** 30 minutes before having breakfast. Tällöin ehtoosi kuuluu todennäköisesti ”Toistuva aika”, jossa valitaan tietyt viikonpäivät (maanantai, tiistai, keskiviikko, torstai, perjantai) ja tietty kellonaika (6.30). Toimintona on ”Aloita tilapäinen tavoite”, jossa tavoitearvo on tavallista matalampi ja kesto 30 minuuttia.
 
-## When all objectives are completed
+## Kun kaikki tehtävät on suoritettu
 
-Once you have accomplished all the **Objectives**, the list shows each of them with a tick and the date it was accomplished. The **Objectives** item disappears from the bottom navigation; you can still open the list with **Configuration → Constraints → Objectives → Open plugin**.
+Kun olet suorittanut kaikki **tehtävät**, luettelossa näkyy jokaisen kohdalla valintamerkki ja suorituspäivä. **Tehtävät**-kohta katoaa alanavigoinnista; voit silti avata luettelon kohdasta **Kokoonpano → Rajoitukset → Tehtävät → Avaa lisäosa**.
 
-![All objectives accomplished](../images/objectives/objectives_completed.png)
+![Kaikki tehtävät suoritettu](../images/objectives/objectives_completed.png)
 
-Press "**More**" under an objective to see its tasks again:
+Paina tehtävän alla olevaa ”**Näytä lisää**”, niin näet sen tehtävät uudelleen:
 
-![Details of an accomplished objective](../images/objectives/objective_1_details.png)
+![Suoritetun tehtävän tiedot](../images/objectives/objective_1_details.png)
 
 (CompletingTheObjectives-go-back-in-objectives)=
-## Go back in objectives
+## Paluu aiempiin tehtäviin
 
-If you wish to go back in the **Objectives** for whatever reason, open the finished **Objective** with "**More**" and tap "**Reset finished state**":
+Jos haluat jostain syystä palata aiempiin **tehtäviin**, avaa suoritettu **tehtävä** ”**Näytä lisää**”-painikkeella ja napauta ”**Nollaa suoritettu tila**”:
 
-![Go back in objectives](../images/objectives/Objective_ClearFinished.png)
+![Paluu aiempiin tehtäviin](../images/objectives/Objective_ClearFinished.png)
 
-In the same way, the **Objective** you are currently working on can be restarted with "**Reset started state**".
+Samalla tavalla **tehtävän**, jota parhaillaan suoritat, voi aloittaa alusta valitsemalla ”**Nollaa aloitettu tila**”.

@@ -336,7 +336,7 @@ Hvis en klient bliver gendannet fra en sikkerhedskopi, som sætter dens kommando
 
 Ved problemer med Nightscout / synkronisering skal du først se [Fejlfinding af NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-### Pairing
+### Parring
 
 **QR-kode-mulighederne kan ikke vælges i dialogen Ny klient**
 

@@ -53,7 +53,7 @@ It was not created from the template. Delete it (**Settings** → bottom of the 
 ```{admonition} GitHub says "my-aaps already exists in this account"?
 :class: tip
 
-You already have your repository: close the GitHub tab and go on with this page. If your key is already in it, continue with [step 4](#aaps-builder-setup-step4). See [troubleshooting](#aaps-builder-ts-repo-exists).
+Hai già il tuo repository: chiudi la scheda di GitHub e vai avanti con questa pagina. Se la tua chiave è già nel repository, continua con il [passo 4](#aaps-builder-setup-step4). Vedi [risoluzione problemi](#aaps-builder-ts-repo-exists).
 ```
 
 <div class="admonition dropdown">
@@ -61,12 +61,12 @@ You already have your repository: close the GitHub tab and go on with this page.
 
 The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Il tuo secret `KEYSTORE_SET` resta com'è.
 
-1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
+1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Apri il workflow più recente</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
-2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
+   Su un computer, clicca sull'**icona di copia** ("Copy raw file") in alto a destra del file. Su un telefono, apri invece la <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">versione in solo testo</a>, tieni premuto sul testo → **Select all** → **Copy**.
+2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Apri il mio file workflow</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+   Apre `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tocca il menu **⋯** in alto a destra del file, poi **Edit file… In place** (su un computer, clicca sulla matita).
 3. Replace the whole text with the copied workflow (on a phone: press and hold → **Select all** → **Paste**), then click **Commit changes…** twice. La prima riga del file mostra la sua versione.
 
 </div>
@@ -158,7 +158,7 @@ Want an e-mail when the build is done? GitHub only e-mails you when a build fail
 :class: warning
 
 1. Apri il tuo repository e controlla che abbia una cartella `.github` con il file `workflows/build.yml`. If the repository is empty, it was not created from the template: delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-setup-step1) again with the button.
-2. The file is there, but GitHub shows "This workflow does not exist": see [troubleshooting](#aaps-builder-ts-workflow-not-found).
+2. Il file c'è, ma GitHub mostra "This workflow does not exist" (questo workflow non esiste): vedi la [risoluzione dei problemi](#aaps-builder-ts-workflow-not-found).
 3. Apri la scheda Actions. Se dice che i workflow sono disattivati, clicca il pulsante verde per attivarli. Then click "Build AAPS" in the list.
 ```
 
@@ -204,7 +204,7 @@ Vuoi che l'APK compaia nel tuo Google Drive (conservato per sempre)? Aggiungi un
    Google si apre in una nuova scheda. Choose your Google account and allow AAPS to see and change its own files. If Google says the app is not verified, tap "Advanced", then "Go to …".
 2. Then the new tab shows an error like **"This site can't be reached"** or **"127.0.0.1 refused to connect"**. **È normale.** La risposta di Google è nell'indirizzo di quella scheda.
 
-   Tap the address bar of that tab, then the copy icon next to the address (on a computer: select the whole address and copy it). Inizia con `http://127.0.0.1:47913/`. Come back to this page within a few minutes: the answer is only valid for a short time.
+   Tocca la barra degli indirizzi di quella scheda, poi l'icona di copia accanto all'indirizzo (su un computer: seleziona tutto l'indirizzo e copialo). Inizia con `http://127.0.0.1:47913/`. Come back to this page within a few minutes: the answer is only valid for a short time.
 3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>

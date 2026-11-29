@@ -9,7 +9,7 @@
 ../CompatiblePhones/Huawei.md
 ```
 
-The current version of **AAPS** (4.0) requires an Android smartphone with Google **Android 12.0 or above**. 如果你正考虑购买一部新手机（截至 2026 年 1 月），**建议首选 Android 16 系统**，不推荐使用 Android 15。
+当前版本的 **AAPS**（4.0）需要一部运行 **Google Android 12.0 或更高版本**的 Android 智能手机。如果你正考虑购买一部新手机（截至 2026 年 1 月），**建议首选 Android 16 系统**，不推荐使用 Android 15。
 
 请在 [Facebook 或 Discord](../GettingHelp/WhereCanIGetHelp.md) 上查看关于此主题的最新更新。
 
@@ -20,17 +20,17 @@ The current version of **AAPS** (4.0) requires an Android smartphone with Google
 
 (Phones-list-of-tested-phones)=
 
-## List of tested phones
+## 经过测试的手机列表
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). Contribute by filling out the [Google form](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) and adding your setup!
+我们维护着一份[经过测试的硬件组合](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true)列表，您可以[通过一个友好的界面浏览](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/)。欢迎填写 [Google 表单](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform)，添加您的设备组合，为列表做贡献！
 
 此列表提供了用户关于手机与**AAPS**以及特定泵和CGM配合使用的反馈。它可以帮助您检查您的手机/泵/CGM是否已被其他用户成功使用。
 
-该文档为只读文件。 With CTRL-F, you can search in the text of the Google sheet.
+该文档为只读文件。使用 CTRL-F，您可以在 Google 表格的文本中搜索。
 
-要记录您对硬件设置的测试，请填写此[表格](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform)。 After you fill in the form data, the sheet is updated automatically every 5 minutes.
+要记录您对硬件设置的测试，请填写此[表格](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform)。填写表单数据后，表格每 5 分钟自动更新一次。
 
-Any problems with the spreadsheet, please contact its maintainer, *@theodoor5137*, on Discord, or see the page on [how to get help](../GettingHelp/WhereCanIGetHelp.md).
+如果表格有任何问题，请在 Discord 上联系表格维护者 *@theodoor5137*，或参阅[如何获得帮助](../GettingHelp/WhereCanIGetHelp.md)页面。
 
 ## 我没找到我的手机。
 
@@ -40,7 +40,7 @@ Any problems with the spreadsheet, please contact its maintainer, *@theodoor5137
 
 (Phones-phone-wallpaper)=
 
-## Phone wallpaper
+## 手机壁纸
 
 如果您想用更多**AAPS**元素装饰您的手机，您可以在[此处](../images/bg_phone.jpg)下载背景图片！
 

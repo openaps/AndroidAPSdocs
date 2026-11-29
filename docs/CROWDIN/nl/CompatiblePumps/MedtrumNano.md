@@ -384,7 +384,7 @@ Als je time-outs of andere verbindingsproblemen hebt:
 - Probeer **Scan bij verbindingsfout** (Medtrum-instellingen > **Geavanceerde instellingen**) en **BT Watchdog** (**Instellingen** > **Pomp**) aan te zetten, zie [Stap 2](#medtrum-step-2).
 
 ### Bluetooth-problemen
-Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/pods, of problemen met activeren en verbinden: zie [Bluetooth-probleemoplossing](../GettingHelp/BluetoothTroubleshooting.md)
+Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/Pods, of problemen met activeren en verbinden: zie [Bluetooth-probleemoplossing](../GettingHelp/BluetoothTroubleshooting.md)
 
 ### Activering onderbroken
 
@@ -402,5 +402,5 @@ Al het ontwikkelwerk voor de Medtrum-driver wordt door de community op **vrijwil
 
 -  **Niveau 0:** Lees het betreffende deel van deze documentatie, zodat je begrijpt hoe de functie waarmee je problemen hebt hoort te werken.
 -  **Niveau 1:** Als je nog steeds problemen ondervindt die je niet met behulp van dit document kunt oplossen, ga dan naar het *#Medtrum*-kanaal op **Discord** via [deze uitnodigingslink](https://discord.gg/4fQUWHZ4Mw).
--  **Level 2:** Search existing issues to see if your issue has already been reported at [Issues](https://github.com/nightscout/AAPS/issues). If it exists, please confirm/comment/add information on your problem. Zo niet, maak dan een [nieuw issue](https://github.com/nightscout/AndroidAPS/issues) aan en voeg [je logbestanden](../GettingHelp/AccessingLogFiles.md) toe.
+-  **Niveau 2:** Zoek in de bestaande issues of je probleem al gemeld is bij [Issues](https://github.com/nightscout/AAPS/issues). Als het er al staat, bevestig het dan, reageer erop of voeg informatie over je probleem toe. Zo niet, maak dan een [nieuw issue](https://github.com/nightscout/AndroidAPS/issues) aan en voeg [je logbestanden](../GettingHelp/AccessingLogFiles.md) toe.
 -  **Wees geduldig - de meeste leden van onze community zijn vriendelijke vrijwilligers, en het oplossen van problemen kost vaak tijd en geduld van zowel gebruikers als ontwikkelaars.**

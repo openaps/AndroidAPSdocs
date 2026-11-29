@@ -1,7 +1,7 @@
 (global-search)=
-# Global search
+# Yleinen haku
 
-**AAPS** v4 has a **global search** box at the top of the main screen. Type a word and it looks across the whole app at once — plugins, dialogs, settings screens, individual preferences — and, if you are online, the **AndroidAPS documentation** too. It is the fastest way to jump to a setting or screen without remembering where it lives.
+**AAPS** v4 has a **global search** box at the top of the main screen. Kirjoita sana, niin haku käy läpi koko sovelluksen kerralla — lisäosat, valintaikkunat, asetusnäkymät ja yksittäiset asetukset — ja, jos olet verkossa, myös **AndroidAPS-dokumentaation**. It is the fastest way to jump to a setting or screen without remembering where it lives.
 
 ```{contents} Table of contents
 :depth: 2
@@ -12,13 +12,13 @@
 
 ## Opening search
 
-Tap the **🔍 Search** field at the top of the **Overview** (next to the ☰ menu). Start typing and results appear as you type (after a short pause), grouped by category:
+Napauta **🔍 Hae** -kenttää **päänäkymän** yläreunassa (☰-valikon vieressä). Start typing and results appear as you type (after a short pause), grouped by category:
 
 ![Global search results, grouped by category](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Kun kenttä on tyhjä, **AAPS** näyttää **Viimeisimmät haut** -luettelon, uusin ensin (enintään kymmenen). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
 
-Clear the box with the **✕**, or close search with the device **Back** button.
+Tyhjennä kenttä **✕**-painikkeella tai sulje haku laitteen **Takaisin**-painikkeella.
 
 ---
 
@@ -38,11 +38,11 @@ This means a guide or forum post written in English still leads you to the right
 
 Results are grouped into these categories:
 
-- **Plugins** — every plugin visible in your build (the same ones listed under [Configuration](../SettingUpAaps/ConfigBuilder.md)). Each plugin row carries its **enable switch**, so you can enable or disable a plugin right from the results — tapping the row of a disabled (toggleable) plugin enables it.
-- **Dialogs** — the treatment/action and management screens (Bolus wizard, Insulin, Extended bolus, Calibration, Temp Target, Profile, …). Screens that don't apply to your build are left out (for example *Pair with master* on a master, *Authorized clients* on a client).
-- **Preference categories** — the settings **screens** and sub-screens, both built-in (General, Appearance, Protection, Alerts, Maintenance, …) and from plugins, plus the small settings groups reached from dialogs (Fill buttons, Insulin/Carbs button steps, status-light thresholds, wizard settings, …).
-- **Preferences** — every **individual setting** that has a title. These are filtered to your build/mode, so you only see settings that actually apply (APS / NSClient / pump-control).
-- **Documentation** — pages from the online **AndroidAPS docs** (see below).
+- **Lisäosat** — jokainen buildissasi näkyvä lisäosa (samat, jotka on lueteltu [kokoonpanossa](../SettingUpAaps/ConfigBuilder.md)). Each plugin row carries its **enable switch**, so you can enable or disable a plugin right from the results — tapping the row of a disabled (toggleable) plugin enables it.
+- **Valintaikkunat** — hoito-, toiminto- ja hallintanäkymät (Boluslaskuri, Insuliini, Jatkettu bolus, Kalibrointi, Tilapäinen tavoite, Profiili, …). Näkymät, jotka eivät koske buildiasi, jätetään pois (esimerkiksi *Yhdistä pariksi masterin kanssa* master-laitteessa ja *Valtuutetut clientit* client-laitteessa).
+- **Asetusryhmät** — asetusten **näkymät** ja alanäkymät, sekä sisäänrakennetut (Yleiset, Ulkoasu, Suojaus, Hälytykset, Ylläpito, …) että lisäosien omat, sekä dialogeista avattavat pienet asetusryhmät (Täyttö-painikkeet, Insuliini- ja Hiilihydraatit-painikkeiden askeleet, tilavalojen kynnysarvot, boluslaskurin asetukset, …).
+- **Asetukset** — jokainen **yksittäinen asetus**, jolla on otsikko. These are filtered to your build/mode, so you only see settings that actually apply (APS / NSClient / pump-control).
+- **Dokumentaatio** — sivut verkossa olevasta **AndroidAPS-dokumentaatiosta** (katso alla).
 
 ```{admonition} Settings that belong to a disabled plugin
 :class: note
@@ -55,13 +55,13 @@ A preference whose plugin is currently **disabled** still shows up — **greyed 
 
 ## Documentation results (online)
 
-While the local search runs, **AAPS** also queries the official **AndroidAPS documentation** (hosted on ReadTheDocs) in parallel. Matching pages appear in a **Documentation** group at the bottom, each with a 📖 icon, the section title and a short snippet:
+While the local search runs, **AAPS** also queries the official **AndroidAPS documentation** (hosted on ReadTheDocs) in parallel. Osuvat sivut näkyvät alareunassa **Dokumentaatio**-ryhmässä, kukin 📖-kuvakkeen, osion otsikon ja lyhyen otteen kanssa:
 
 ![Documentation (wiki) results with snippets](../images/v4/Search/search_documentation.png)
 
 - If the documentation is translated into your app language, **AAPS** searches the translated pages and the English pages at the same time. Pages in your language come first, then the English pages that were not already found.
 - Tapping a documentation result opens that page in your **browser**.
-- Documentation search needs **internet** — when you are offline you get a *“Documentation search requires internet connection”* note instead, and the local (in-app) results still work normally.
+- Dokumentaatiohaku vaatii **internetyhteyden** — kun olet offline-tilassa, näet sen sijaan huomautuksen *“Dokumentaation haku vaatii internetyhteyden”*, ja paikalliset (sovelluksen sisäiset) tulokset toimivat edelleen normaalisti.
 
 ---
 
@@ -70,12 +70,12 @@ While the local search runs, **AAPS** also queries the official **AndroidAPS doc
 Tap a result to go straight to it:
 
 - **Plugin** → opens that plugin.
-- **Dialog** → opens that screen or dialog.
+- **Valintaikkuna** → avaa näkymän tai valintaikkunan.
 - **Preference category** → opens that settings screen.
 - **Preference** → opens the setting **in place** (jumps to it within its screen).
-- **Documentation** → opens the page in your browser.
+- **Dokumentaatio** → avaa sivun selaimessasi.
 
-Opening settings and protected actions still respects your **[protection](#Preferences-protection)** (PIN/password), exactly as it would if you had navigated there by hand. After you act on a result you can press **Back** to return to your search results.
+Opening settings and protected actions still respects your **[protection](#Preferences-protection)** (PIN/password), exactly as it would if you had navigated there by hand. Kun olet käyttänyt tulosta, voit palata hakutuloksiin painamalla **Takaisin**.
 
 ---
 
@@ -84,7 +84,7 @@ Opening settings and protected actions still respects your **[protection](#Prefe
 Two special queries list a whole category at once:
 
 - `%PLUGINS%` — list **all** plugins.
-- `%DIALOGS%` — list **all** dialogs/action screens.
+- `%DIALOGS%` — listaa **kaikki** valintaikkunat ja toimintonäkymät.
 
 ---
 

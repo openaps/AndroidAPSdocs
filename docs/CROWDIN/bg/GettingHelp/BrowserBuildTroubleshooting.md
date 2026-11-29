@@ -3,96 +3,96 @@
 # Отстраняване на неизправности при компилиране в браузъра
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Тази страница събира съвети за отстраняване на неизправности при [Компилиране в браузъра](../SettingUpAaps/BrowserBuild.md).
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### Стъпка 1: хранилището
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### „my-aaps already exists in this account“ (my-aaps вече съществува в този профил)
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Хранилището вече съществува](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Вече имате това хранилище, например от по-ранен опит. Затворете раздела с GitHub, запазете това име в стъпка 1 на страницата за настройка и продължете. Ако вече сте направили стъпки 2 и 3 за него, ключът ви все още е в него: продължете със [стъпка 4](#aaps-builder-step4). Ако е създадено с по-стара версия на страницата за настройка, актуализирайте веднъж работния му процес, както е обяснено в [Актуализиране на AAPS](#aaps-builder-updates). Предпочитате да започнете отначало? Въведете друго име, например `my-aaps-2`, и използвайте същото хранилище за ключове в стъпка 2.
 
 (aaps-builder-ts-user-not-found)=
 
-#### "No GitHub user with this name"
+#### „No GitHub user with this name“ (няма потребител в GitHub с това име)
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![Няма такъв потребител в GitHub](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - **„No GitHub user with this name“** в стъпка 1: въведете потребителското си име в GitHub, както е показано във вашия профил в GitHub, а не вашия имейл.
 - **Няма бутон „Build AAPS“ или „Run workflow“ или хранилището е празно**: хранилището не е създадено от шаблона. Изтрийте го (**Settings** → най-долу на страницата → **Delete this repository**) и направете отново [стъпка 1](#aaps-builder-step1) с бутона **Create my private repository**.
 
-### Step 3: the secret
+### Стъпка 3: секретът
 
 (aaps-builder-ts-404)=
 
-#### "Page not found" (404)
+#### „Page not found“ (404)
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
 - **„Page not found“ (404), когато страницата за настройка отваря GitHub**: влезте в github.com в същия браузър (GitHub показва 404 за частни хранилища, когато не сте влезли). Ако сте влезли, потребителското име или името на хранилището в стъпка 1 на страницата за настройка не съвпада с вашето хранилище. Въведете точните имена.
 
-### Step 4: the build
+### Стъпка 4: компилацията
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### „This workflow does not exist“ (този работен процес не съществува)
 
 ![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Веднага след създаването на хранилището GitHub може още да не е прочел файла с работния процес: **Build AAPS** липсва в раздела **Actions** и няма бутон **Run workflow**. Всяка малка промяна във файла кара GitHub да го прочете:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. Във вашето хранилище отворете **Code**, след това папката `.github`, след това `workflows`, след това файла `build.yml`.
+2. Докоснете менюто **⋯** горе вдясно на файла, след това **Edit file… In place** (на компютър натиснете молива).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Менюто на файла](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Докоснете съвсем в края на текста и добавете празен ред (Enter). Докоснете **Commit changes…** горе.
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![Редактор](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. Докоснете отново **Commit changes**.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. Отворете отново раздела **Actions**: **Build AAPS** вече е в списъка с работни процеси (на телефон списъкът се отваря с иконата вляво от **All workflows**). Докоснете го, след това **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![Списък с работни процеси](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### Компилацията е неуспешна (червен кръст)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. На страницата за настройка докоснете **Open my builds** и докоснете компилацията с червения кръст.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Неуспешна компилация](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. Страницата на компилацията показва **Failure** и коя част е неуспешна: **AAPS / Check** (хранилището, секретът, версията или вариантът: нищо не е компилирано) или **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Страницата на компилацията: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Превъртете надолу до **Annotations**, с пръст върху текста, а не върху диаграмата. Червените редове обясняват проблема: докоснете **Show more**, за да прочетете цялото съобщение, след това го намерете по-долу.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **„Secret KEYSTORE_SET is missing“**: направете стъпка 3 на страницата за настройка.
 - **Компилацията спира със съобщението „This repository is PUBLIC“**: във вашето хранилище отворете **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**, след това компилирайте отново.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
+- **„Version … does not exist“**: могат да се компилират само издадени версии на **AAPS** – тези от [страницата с тагове](https://github.com/nightscout/AndroidAPS/tags) на nightscout/AndroidAPS, например `3.3.2.0`. Име на клон, например `dev`, не работи. Използвайте `latest` или въведете таг точно както е в списъка.
 - **„Variant … is not supported“**: вашият файл с работния процес е по-стара версия. Заменете го, както е обяснено в [Актуализиране на AAPS](#aaps-builder-updates).
 - **„The secret is too short“**, **„The secret is not a valid code“** или **„The secret does not contain a keystore“**: в секрета е поставен грешен текст – често самата дума `KEYSTORE_SET` или само част от кода. Във вашето хранилище отворете **Settings** → **Secrets and variables** → **Actions**, редактирайте `KEYSTORE_SET` и поставете отново дългия код от **Copy secret** (първо направете отново стъпка 2 на страницата за настройка, ако сте я затворили).
 - **„Keystore, password or alias is wrong“**: проверете паролата и псевдонима на хранилището за ключове, след това направете отново стъпки 2 и 3 на страницата за настройка.
 - **„Google Drive access has expired or was revoked“**: направете отново [стъпка 6](#aaps-builder-google-drive) и актуализирайте секрета `GDRIVE_OAUTH2`.
 - **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Никога не споделяйте съдържанието на своите секрети.
+- **Друга грешка**: [прочетете лога на компилацията](#aaps-ci-read-the-logs), след това [стартирайте компилацията отново](#aaps-ci-rerun). Ако отново е неуспешна по същия начин, потърсете помощ, като посочите името на неуспешната стъпка и редовете с грешката. Никога не споделяйте съдържанието на своите секрети.
 
-### Step 5: the app
+### Стъпка 5: приложението
 
 - **Няма връзка Download или се отвори приложението GitHub**: приложението GitHub не може да изтегля компилации. Отворете компилацията в Chrome, както е обяснено в [стъпка 5](#aaps-builder-step5). За да спрете отварянето на връзки към GitHub в приложението: Android **Настройки** (Settings) → **Приложения** (Apps) → **GitHub** → **Отваряне по подразбиране** (Open by default) → изключете **Отваряне на поддържаните връзки** (Open supported links).
 

@@ -1,6 +1,6 @@
-# Building the Wear AAPS app
+# Wear AAPS -sovelluksen rakentaminen
 
-The **AAPS** app for a Wear OS smartwatch (the **Wear apk**, `aaps-wear-….apk`) is a separate installation file from the **AAPS** phone app. You need both: the phone app runs the loop, the watch app shows its data and can send commands to it. The watch app is installed from the phone, see [Set up AAPS on your Wear OS watch](WearOsSmartwatch.md).
+The **AAPS** app for a Wear OS smartwatch (the **Wear apk**, `aaps-wear-….apk`) is a separate installation file from the **AAPS** phone app. You need both: the phone app runs the loop, the watch app shows its data and can send commands to it. Kellon sovellus asennetaan puhelimesta, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).
 
 The two apps only work together when they match:
 
@@ -51,7 +51,7 @@ Where to find the Wear apk:
 
 Keep the Wear apk together with the phone apk in your backups. With **AAPS Builder**, the files stay on the build page for 14 days only.
 
-Next: install the Wear apk on the watch, see [Set up AAPS on your Wear OS watch](WearOsSmartwatch.md).
+Seuraavaksi: asenna Wear-apk kelloon, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).
 
 (building-aaps-wear-os-android-studio)=
 
@@ -70,7 +70,7 @@ Select "**fullRelease**" to generate the **AAPS** Wear apk file.
 
 If you prefer, you can build **“pumpcontrolRelease”** instead, from the drop-down menu, which will allow you to just remotely control the pump but without looping.
 
-Next: install the Wear apk on the watch, see [Set up AAPS on your Wear OS watch](WearOsSmartwatch.md).
+Seuraavaksi: asenna Wear-apk kelloon, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).
 
 (building-aaps-wear-os-troubleshooting)=
 
@@ -92,4 +92,4 @@ Follow [Build instructions for the command-line](../SettingUpAaps/CLIBuild.md) a
 ./gradlew :wear:assembleFullRelease
 ```
 
-The unsigned Wear apk is written under `wear/build/outputs/apk/full/release/`. Sign it with `apksigner` exactly like the phone apk, then install it on the watch, see [Set up AAPS on your Wear OS watch](WearOsSmartwatch.md).
+The unsigned Wear apk is written under `wear/build/outputs/apk/full/release/`. Allekirjoita se `apksigner`-työkalulla täsmälleen kuten puhelimen apk ja asenna se sitten kelloon, katso [AAPS:n määrittäminen Wear OS -kelloon](WearOsSmartwatch.md).

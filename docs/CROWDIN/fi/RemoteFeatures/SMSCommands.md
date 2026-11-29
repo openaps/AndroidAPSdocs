@@ -17,7 +17,7 @@ Most remote adjustments (temp targets, carbs, profile switches and, once the cli
 
 ## Safety First
 
-If you enable **SMS Communicator** in **AAPS**, consider that the phone which is set up to give remote commands could be stolen, and/or used by someone else. Always lock your phone handset with at least a PIN. A strong password and/ or biometric lock are highly recommended, and ensure this is different from your APK Master password (the password which is required to export **AAPS** settings).
+Jos otat **SMS-viestintä** -lisäosan käyttöön **AAPS**:ssä, muista, että puhelin, josta etäkomentoja annetaan, voidaan varastaa ja/tai joku muu voi käyttää sitä. Always lock your phone handset with at least a PIN. A strong password and/ or biometric lock are highly recommended, and ensure this is different from your APK Master password (the password which is required to export **AAPS** settings).
 
 Additionally, it is recommended to allow a [second phone number](#SMSCommands-authorized-phone-numbers) for SMS commands. This way, you can use the second number to [disable](#SMSCommands-other) SMS communicator in case your main remote phone gets compromised.
 
@@ -59,7 +59,7 @@ On your phone, go to **Apps > AAPS > Permissions**. Make sure **SMS** and **Phon
 
 ```{admonition} "App was denied access to SMS"
 :class: tip
-Android can block the **SMS** permission for apps that were not installed from an app store, like **AAPS**. If you see this message when you grant the **SMS** permission, open the phone's **Settings > Apps > AAPS**, tap the **⋮** menu (top right) and select **Allow restricted settings**. Then grant the **SMS** permission again.
+Android can block the **SMS** permission for apps that were not installed from an app store, like **AAPS**. Jos näet tämän viestin antaessasi **SMS**-luvan, avaa puhelimen **Asetukset > Sovellukset > AAPS**, napauta oikean yläkulman **⋮**-valikkoa ja valitse **Salli rajoitetut asetukset**. Then grant the **SMS** permission again.
 ```
 
 ![App was denied access to SMS](../images/remote_control_and_following/sms_permission_restricted.png)
@@ -76,11 +76,11 @@ Some options may be greyed out, due to needing admin via a family account if the
 
 ### AAPS settings
 
-Now that the phone settings have been checked, in the **AAPS** app itself, go to [**Configuration** → **Communication**](../SettingUpAaps/ConfigBuilder.md) and enable the **SMS Communicator** plugin.
+Kun puhelimen asetukset on tarkistettu, siirry itse **AAPS**-sovelluksessa kohtaan [**Kokoonpano** → **Viestintä**](../SettingUpAaps/ConfigBuilder.md) ja ota **SMS-viestintä** -lisäosa käyttöön.
 
-Open the **SMS Communicator** settings.
+Avaa **SMS-viestintä** -asetukset.
 
-Enable **Allow remote commands via SMS**. The **Additional mandatory PIN at token end** and **Authenticator setup** options only appear once this is enabled:
+Ota käyttöön **Salli etäkomennot SMS-viesteillä**. Asetukset **Pakollinen lisä-PIN kertakäyttökoodin lopussa** ja **Todennussovelluksen määritys** tulevat näkyviin vasta, kun tämä on otettu käyttöön:
 
 ![SMS Communicator settings](../images/remote_control_and_following/sms_communicator_settings.png)
 
@@ -93,18 +93,18 @@ Enter the caregiver phone number(s). Include the country code and exclude the fi
 * FR phone number:  +33612344567
 * _etc._
 
-Note that the “+” in front of the number may or may not be required based on your location. To determine this, send a sample text which will show the received format on the **SMS Communicator** plugin screen (**Configuration** → **Communication** → **SMS Communicator** → **Open plugin**).
+Note that the “+” in front of the number may or may not be required based on your location. Selvitä tämä lähettämällä testiviesti: vastaanotettu muoto näkyy **SMS-viestintä** -lisäosan näkymässä (**Kokoonpano** → **Viestintä** → **SMS-viestintä** → **Avaa lisäosa**).
 
 If you have more than one phone number to add, separate them by semicolons, with **NO space between numbers** (this is critical!). Select **OK**:
 
 ![Allowed phone numbers](../images/remote_control_and_following/sms_allowed_numbers.png)
 
-#### Remote bolus min distance
+#### Etäboluksen vähimmäisväli
 
 - You can define the minimum delay (in minutes) between two boluses issued via SMS.
 - For safety reasons you have to add at least two authorized phone numbers to edit this value.
 
-#### Additional mandatory PIN at token end
+#### Pakollinen lisä-PIN kertakäyttökoodin lopussa
 
 For safety reasons, the reply code must be followed by a PIN. Choose a PIN which you (and any other caregivers) are going to use at the end of the authenticator code when the SMS command is sent.
 
@@ -115,30 +115,30 @@ PIN requirements are:
 
 For a safer PIN, do not use the same digit many times (_e.g._ 111111) or a sequence (_e.g._ 123456).
 
-![Additional mandatory PIN at token end](../images/remote_control_and_following/sms_pin.png)
+![Pakollinen lisä-PIN kertakäyttökoodin lopussa](../images/remote_control_and_following/sms_pin.png)
 
 #### Authenticator setup
 
-* Tap **Authenticator setup** and follow the step-by-step instructions on the screen.
+* Napauta **Todennussovelluksen määritys** ja noudata näytön vaiheittaisia ohjeita.
 * Open your installed authenticator app on the _caregiver’s phone_, set up a new connection and
 * Use the caregiver phone to scan the QR code shown under **Scan code to setup AAPS OTP codes**.
 
 ![Authenticator setup with QR code](../images/remote_control_and_following/sms_authenticator_setup.png)
 
-* Under **Test One-Time-Password**, enter the one-time passcode from the authenticator app on the caregiver phone followed by your PIN in **Code to check**:
+* Kirjoita kohdan **Testaa kertakäyttöistä salasanaa** alla kenttään **Tarkistettava koodi** omaisen puhelimen todennussovelluksen kertakäyttökoodi ja sen perään PIN-koodisi:
 
 Example:
 * The token from the authenticator app is 457051
 * Your mandatory PIN is 2401
 * Code to check: 4570512401
 
-If the entry is correct, the red text “WRONG PIN” will change automatically to a green “OK”. **There is no button you can press!** The process is now complete, there is no “OK” button you need to press after entering the code:
+Jos syöte on oikein, punainen teksti ”VÄÄRÄ PIN” muuttuu automaattisesti vihreäksi ”OK”-tekstiksi. **There is no button you can press!** The process is now complete, there is no “OK” button you need to press after entering the code:
 
 ![Test One-Time-Password and Reset Authenticators](../images/remote_control_and_following/sms_authenticator_test.png)
 
 You should now be set up with SMS commands.
 
-Use the **Reset Authenticators** button at the bottom of the **Authenticator setup** screen if you want to remove provisioned authenticators. (By resetting authenticator you make ALL already provisioned authenticators invalid. You will need to set them up again.)
+Käytä **Todennussovelluksen määritys** -näkymän alareunan **Nollaa todennussovellukset** -painiketta, jos haluat poistaa määritetyt todennussovellukset. (By resetting authenticator you make ALL already provisioned authenticators invalid. You will need to set them up again.)
 
 ## SMS commands usage
 
@@ -166,11 +166,11 @@ If your command is successful, you will receive a reply to confirm this. If ther
 
 Remote bolusing of insulin can be done via **SMS Commands** or through a paired **AAPSClient** (see [Master ↔ Client control](#client-master-control)); it cannot be done through the Nightscout website. Carbs can be announced through SMS or **AAPSClient** as well. With SMS, it is not possible to send both carbs and insulin commands in one single SMS message. These commands must be sent separately as follows:
 
-1)  Send the insulin bolus (_e.g._“bolus 2” will command a bolus of 2 units) through SMS commands is equivalent to **Treatments** → **Insulin** in **AAPS**. 2)  Send the carbs (_e.g._ “carbs 20” will announce 20g of carbs). This is equivalent to **Treatments** → **Carbs** in **AAPS**.
+1)  Lähetä insuliinibolus (_esim._”bolus 2” antaa 2 yksikön boluksen) SMS-komennolla; tämä vastaa **AAPS**:n kohtaa **Hoidot** → **Insuliini**. 2)  Send the carbs (_e.g._ “carbs 20” will announce 20g of carbs). Tämä vastaa **AAPS**:n kohtaa **Hoidot** → **Hiilihydraatit**.
 
 To avoid hypos, it is a good idea to start conservatively, by bolusing **less insulin** than would be needed according to your carb ratio, because you are not taking into account the current glucose level or glucose trend.
 
-**The order in which you send these commands is important**. If you announce a large amount of carbs by any route, and have SMBs enabled, **AAPS** may immediately respond by giving a partial bolus of insulin. So, if you then try to send an insulin bolus _after_ announcing the carbs, you may have a frustrating delay and a “bolus in progress” message, and you then need to check what has been given as an SMB. Or, if you do not realise an SMB is being delivered, and your own subsequent bolus is also successful, too much insulin may be delivered for the meal overall. Therefore, if bolusing for meals remotely, always send the insulin bolus _before_ the carb announcement. If you prefer, you can combine **AAPSClient** with SMS commands: carbs entered on a paired **AAPSClient** need no authentication code and are therefore quicker than SMS commands. Carbs or other treatments entered on the Nightscout website are **not** applied while client control is on; **AAPS** is then in [hardened mode](#client-master-control-hardened-mode).
+**The order in which you send these commands is important**. If you announce a large amount of carbs by any route, and have SMBs enabled, **AAPS** may immediately respond by giving a partial bolus of insulin. So, if you then try to send an insulin bolus _after_ announcing the carbs, you may have a frustrating delay and a “bolus in progress” message, and you then need to check what has been given as an SMB. Or, if you do not realise an SMB is being delivered, and your own subsequent bolus is also successful, too much insulin may be delivered for the meal overall. Therefore, if bolusing for meals remotely, always send the insulin bolus _before_ the carb announcement. If you prefer, you can combine **AAPSClient** with SMS commands: carbs entered on a paired **AAPSClient** need no authentication code and are therefore quicker than SMS commands. Nightscout-verkkosivulla kirjattuja hiilihydraatteja tai muita hoitoja **ei** oteta käyttöön, kun client-ohjaus on päällä; **AAPS** on silloin [kovennetussa tilassa](#client-master-control-hardened-mode).
 
 (SMSCommands-commands)=
 ## Commands
@@ -189,7 +189,7 @@ The **SMS Commands Tables** below show all the possible SMS commands. _Example v
 (authentication-or-not)=
 ### Authentication or not?
 
-Some SMS commands give an immediate response, and some SMS commands require strong **authentication** through the Authenticator app. A simple enquiry like “**BG**” (which requests an update on current glucose) is quick to type, doesn't need authenticating, and returns the **AAPS** status information shown below:
+Some SMS commands give an immediate response, and some SMS commands require strong **authentication** through the Authenticator app. Yksinkertainen kysely, kuten ”**VS**” (joka pyytää nykyisen glukoosiarvon), on nopea kirjoittaa, ei vaadi tunnistautumista ja palauttaa alla näkyvät **AAPS**:n tilatiedot:
 
 ![image](../images/remote_control_and_following/remote-control-06.png)
 
@@ -212,7 +212,7 @@ The *Auth* column in the tables below, indicates whether such a strong authentic
 | -------------------- | ---- | ---------------------------------------------------------------------------------------------------- |
 | PUMP                 | No   | LastConn: 1 min ago<br/>Temp: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batt: 100 |
 | PUMP DISCONNECT *30* | Yes  | To disconnect pump for *30* minutes                                                                  |
-| PUMP CONNECT         | Yes  | Pump reconnected                                                                                     |
+| PUMP CONNECT         | Yes  | Pumppu yhdistetty uudelleen                                                                          |
 
 ### Basal
 
@@ -224,19 +224,19 @@ The *Auth* column in the tables below, indicates whether such a strong authentic
 | BASAL 30% 50      | Yes  | To start basal 30% for 50 min    |
 | BASAL STOP/CANCEL | Yes  | To stop temp basal               |
 
-Some pumps take a temp basal only in percent, others only in U/h. If you use the other form, **AAPS** answers *"This pump takes a temp basal only in percent, not in U/h."* (or the reverse) and sets nothing. The duration must be a multiple of your pump's temp basal duration step.
+Some pumps take a temp basal only in percent, others only in U/h. Jos käytät toista muotoa, **AAPS** vastaa *”Tämä pumppu hyväksyy tilapäisen basaalin vain prosentteina, ei U/h-arvona.”* (tai päinvastoin) eikä aseta mitään. The duration must be a multiple of your pump's temp basal duration step.
 
 
 ### Loop
 
-| Command           | Auth | Function & *Response*                                                                                                                                                                                                                                                              |
-| ----------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LOOP STATUS       | No   | Response depends on actual status:<br/> - *Loop is disabled* if the loop is disabled<br/> - *Loop is enabled* if the loop is closed, open or LGS<br/> - *Pump disconnected* if the pump is disconnected<br/> - *Suspended (10 m)* if the loop is suspended |
-| LOOP STOP/DISABLE | Yes  | The pump will revert to the pre-programmed basal rate.<br/>*Loop has been disabled*                                                                                                                                                                                          |
-| LOOP SUSPEND 20   | Yes  | *Loop suspended*                                                                                                                                                                                                                                                                   |
-| LOOP RESUME       | Yes  | *Loop resumed*                                                                                                                                                                                                                                                                     |
-| LOOP CLOSED       | Yes  | *Current running mode: Closed Loop*                                                                                                                                                                                                                                                |
-| LOOP LGS          | Yes  | *Current running mode: Low Glucose Suspend*                                                                                                                                                                                                                                        |
+| Command           | Auth | Function & *Response*                                                                                                                                                                                                                                                                        |
+| ----------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LOOP STATUS       | No   | Vastaus riippuu todellisesta tilasta:<br/> - *Loop ei ole käytössä*, jos loop on pois käytöstä<br/> - *Loop on käytössä*, jos loop on closed, open tai LGS<br/> - *Pumppu irrotettu*, jos pumppu on irrotettu<br/> - *Keskeytetty (10 min)*, jos loop on keskeytetty |
+| LOOP STOP/DISABLE | Yes  | Pumppu palaa ohjelmoituun basaalitasoon.<br/>*Loop on poistettu käytöstä*                                                                                                                                                                                                              |
+| LOOP SUSPEND 20   | Yes  | *Loop keskeytetty*                                                                                                                                                                                                                                                                           |
+| LOOP RESUME       | Yes  | *Loopia jatkettu*                                                                                                                                                                                                                                                                            |
+| LOOP CLOSED       | Yes  | *Current running mode: Closed Loop*                                                                                                                                                                                                                                                          |
+| LOOP LGS          | Yes  | *Nykyinen käyttötila: Low Glucose Suspend*                                                                                                                                                                                                                                                   |
 
 ### Bolus
 
@@ -294,7 +294,7 @@ The percentage must be between 30 and 250 %, as in the app. A value outside this
 
 2)  **You cannot cancel automations** or **set user-defined targets** but there are approximate solutions: As an example, imagine the normal profile target is 5.5. You have set an automation in AAPS, to always set a high target of 7.0 between 2.30pm and 3.30pm because of a sports class in school, and a condition of the automation is that “no temp target exists”. This week, you have been told at short notice that the sports class is cancelled, and is being replaced by a pizza-eating session, but your kid is already at school with the **AAPS** phone. If the high temporary target of 7.0 is started by the automation, and you cancel it (on the **AAPS** phone, or remotely) the conditions for the automation are still met and **AAPS** will simply set the high target again, a minute later.
 
-**If you did have access to the AAPS phone**, you could uncheck/modify the automation, or, if you don’t want to do that, you could simply set a new temp target of 5.6 for 60 min by pressing on the target on the main screen, or via **Manage** → **Temp Target**. This would prevent the automation from setting the high target of 7.0.
+**Jos pääsisit käsiksi AAPS-puhelimeen**, voisit poistaa automaation käytöstä tai muokata sitä, tai jos et halua tehdä niin, voisit yksinkertaisesti asettaa uuden tilapäisen tavoitteen 5,6 60 minuutiksi painamalla päänäkymän tavoitetta tai valitsemalla **Hallinta** → **Tilapäinen tavoite**. This would prevent the automation from setting the high target of 7.0.
 
 **If you don’t have access to the AAPS phone** SMS commands can be used for an approximate fix: for example, by using the command “target meal” to set a target of 5.0 for 45 mins (other default targets are 8.0 for activity or hypo, see Table). However, with SMS commands you cannot specify a _specific_ value target value (of 5.6 for 60 minutes, for example), you would need to use **AAPSClient** to do this.
 
@@ -348,6 +348,6 @@ If the other app is installed on multiple phones make sure to deactivate upload 
 (sms-commands-too-many-messages)=
 ### I am getting far too many text messages from SMS Commands. Can I reduce the frequency, or make them stop?
 
-Using SMS commands may generate a lot of automated messages from the **AAPS** phone to the caregiver’s phone. You will also receive messages, for example “basal profile in pump updated” if you have automations set up in **AAPS**. It can be useful to have unlimited SMS allowance on your **AAPS** phone plan (and for each caregiver phone used) if a lot of SMS will be sent, and to deactivate SMS notifications, alarms or vibrations on all phones. It is not possible to use SMS commands and not receive these updates. Because of this, you may want an alternative way to communicate directly with your child (if they are old enough), instead of SMS. Common alternative communication apps used by **AAPS** caregivers include WhatsApp, LINE, Telegram, and Facebook Messenger.
+Using SMS commands may generate a lot of automated messages from the **AAPS** phone to the caregiver’s phone. Saat myös viestejä, esimerkiksi ”Pumpun basaaliprofiili päivitetty”, jos **AAPS**:ssä on automaatioita. It can be useful to have unlimited SMS allowance on your **AAPS** phone plan (and for each caregiver phone used) if a lot of SMS will be sent, and to deactivate SMS notifications, alarms or vibrations on all phones. It is not possible to use SMS commands and not receive these updates. Because of this, you may want an alternative way to communicate directly with your child (if they are old enough), instead of SMS. Common alternative communication apps used by **AAPS** caregivers include WhatsApp, LINE, Telegram, and Facebook Messenger.
 
-It is possible to disable the "Basal profile in pump updated" SMS, when the Profile change originated from Nightscout. To do this, create a file named **exactly** `do_not_send_sms_on_profile_change` in the `extra` dir of your AAPS directory.
+”Pumpun basaaliprofiili päivitetty” -tekstiviestin voi poistaa käytöstä, kun profiilin muutos on tullut Nightscoutista. To do this, create a file named **exactly** `do_not_send_sms_on_profile_change` in the `extra` dir of your AAPS directory.

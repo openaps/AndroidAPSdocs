@@ -2,37 +2,37 @@
 
 ```{admonition} Coming from AAPS v3?
 :class: note
-The **Config Builder** is now called **Configuration** and is in the **menu** (☰). See [What changed in AAPS v4](#v4-changes).
+**Config Builder** on nyt nimeltään **Kokoonpano**, ja se löytyy **valikosta** (☰). Katso [Mitä AAPS v4:ssä muuttui](#v4-changes).
 ```
 
-**Configuration** is where you choose which plugins are active (CGM, pump, APS algorithm, sensitivity, sync, …) and open each plugin and its settings. The [walkthrough](#configuration-v4) is below; the rest of this page describes each section in detail.
+**Kokoonpano**-näkymässä valitset, mitkä lisäosat (plugins) ovat käytössä (CGM, pumppu, APS-algoritmi, herkkyys, synkronointi, …) and open each plugin and its settings. The [walkthrough](#configuration-v4) is below; the rest of this page describes each section in detail.
 
 (configuration-v4)=
-## Configuration in AAPS v4
+## Kokoonpano-näkymä AAPS v4:ssä
 
-In **AAPS** v4, tap the **menu** (☰) in the **top-left** corner of the main screen and choose **Configuration** (_“Set up your configuration (CGM, pump, …) and enable features”_).
+Napauta **AAPS** v4:ssä päänäkymän **vasemmassa yläkulmassa** olevaa **valikkoa** (☰) ja valitse **Kokoonpano** (_“Määritä kokoonpanosi (CGM, pumppu, …) ja ota ominaisuuksia käyttöön”_).
 
-![The top-left menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
+![Vasemman yläkulman valikko ja sen Kokoonpano-kohta](../images/v4/Configuration/configuration_menu.png)
 
-Plugins are grouped by **category** — for example _Smoothing_, _Calibration_, _Sensitivity detection_, _APS_, _Communication_ and _General_. Each row shows the category name and the **currently active** plugin (e.g. _APS → OpenAPS SMB_). Tap a row to open a category.
+Lisäosat on ryhmitelty **luokkiin** — esimerkiksi _Tasoitus_, _Kalibrointi_, _Herkkyyden tunnistus_, _APS_, _Viestintä_ ja _Yleiset_. Each row shows the category name and the **currently active** plugin (e.g. _APS → OpenAPS SMB_). Tap a row to open a category.
 
-![The Configuration screen, listing plugin categories](../images/v4/Configuration/configuration_plugins.png)
+![Kokoonpano-näkymä, jossa näkyvät lisäosien luokat](../images/v4/Configuration/configuration_plugins.png)
 
-Inside a category you see the plugins available for it. For single-choice categories you pick the active one; some categories are multi-select (_“Choose any that apply”_). Each plugin offers two actions:
+Inside a category you see the plugins available for it. Yhden valinnan luokissa valitset käytössä olevan lisäosan; joissakin luokissa voi valita useita (_“Valitse kaikki sopivat”_). Each plugin offers two actions:
 
-- **Open plugin** — opens the plugin's own screen.
-- **Settings** — opens the plugin's preferences (settings may be grouped into expandable sections).
+- **Avaa lisäosa** — avaa lisäosan oman näkymän.
+- **Asetukset** — avaa lisäosan asetukset (asetukset voivat olla ryhmitelty laajennettaviin osioihin).
 
-![A category showing its plugins, each with “Open plugin” and “Settings”](../images/v4/Configuration/configuration_open_plugin.png)
+![Luokka ja sen lisäosat, joissa kussakin on ”Avaa lisäosa” ja ”Asetukset”](../images/v4/Configuration/configuration_open_plugin.png)
 
 (configuration_sync_icon)=
 ### The mobile icon — “synced from the master”
 
 A small **mobile (phone) icon** next to a category or setting means that item is **synchronized from the master** — its value/selection is delivered to this device over the NSClientV3 (Nightscout) channel.
 
-On a **client** (**AAPSClient**) these items are **kept in sync with the master**. The icon is only shown on a client, so it does not appear in the screenshot above, which was taken on the main **AAPS** app. On a client it typically appears on _Smoothing_, _Calibration_, _Sensitivity detection_ and _APS_. Exactly how the master and clients stay aligned — and which settings you can change from either side — is covered under [Master ↔ Client control](#client-master-config-prefs).
+**Client-laitteessa** (**AAPSClient**) nämä kohteet **pidetään synkronoituina master-puhelimen kanssa**. Kuvake näkyy vain client-laitteessa, joten se ei näy yllä olevassa kuvakaappauksessa, joka on otettu **AAPS**-pääsovelluksesta. Client-laitteessa se näkyy yleensä kohdissa _Tasoitus_, _Kalibrointi_, _Herkkyyden tunnistus_ ja _APS_. Se, miten master ja client-laitteet pysyvät yhdenmukaisina — ja mitä asetuksia voit muuttaa kummastakin laitteesta — kuvataan kohdassa [Master ↔ Client -ohjaus](#client-master-config-prefs).
 
-The same icon also appears **inside the settings**, next to the individual preferences that are synced. In the example below _Absorption cutoff_ carries the icon; settings without the icon are configured per device:
+The same icon also appears **inside the settings**, next to the individual preferences that are synced. Alla olevassa esimerkissä kuvake on asetuksessa _Imeytymisen katkaisu_; asetukset, joissa kuvaketta ei ole, määritetään laitekohtaisesti:
 
 ![A plugin's settings — the mobile icon marks the synced preferences](../images/v4/ClientMaster/preferences_synced_icon.png)
 
@@ -45,10 +45,10 @@ Items **without** the icon are configured **per device**. The most important exa
 
 Each plugin screen is opened in one of these ways (the tabs and the eye checkbox of **AAPS** v3 are gone, see [What changed in AAPS v4](#v4-changes)):
 
-- **Configuration** → the plugin's category → **Open plugin**,
-- the **Manage** sheet of the bottom navigation, for the screens you use most (Profile, Insulin settings, Pump, Automation, Food...),
-- a [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) button that you add yourself,
-- the **search bar** on the main screen.
+- **Kokoonpano** → lisäosan luokka → **Avaa lisäosa**,
+- alanavigoinnin **Hallinta**-paneeli useimmin käyttämillesi näkymille (Profiili, Insuliiniasetukset, Pumppu, Automaatio, Ruoka...),
+- itse lisäämäsi [pikatoimintopalkin](../DailyLifeWithAaps/QuickLaunch.md) painike,
+- päänäkymän **hakupalkki**.
 
 ```{contents}
 :backlinks: entry
@@ -69,34 +69,34 @@ See [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) for a basic underst
 
 ![Insulin settings](../images/manage/insulin_settings.png)
 
-In **AAPS** 4 the insulin is no longer a plugin selected in **Configuration**. Open **Manage → Insulin settings** to set up the insulin you are using.
+**AAPS** 4:ssä insuliini ei ole enää **Kokoonpano**-näkymässä valittava lisäosa. Avaa **Hallinta → Insuliiniasetukset** ja määritä käyttämäsi insuliini.
 
 The insulin editor lets you:
 
-- give the insulin an **Insulin nickname** so it is easy to recognise,
-- set the **Peak** (time to maximum insulin activity, in minutes) and the **DIA** (Duration of Insulin Action, in hours), either by typing the value or using the **–** / **+** buttons,
-- tap a **Load peak from** preset button — **Novorapid** (75 min), **Fiasp** (55 min) or **Lyumjev** (45 min) — to fill in the standard peak time for that insulin in one step.
+- anna insuliinille **Insuliinin lempinimi**, jotta se on helppo tunnistaa,
+- aseta **Huippu** (aika insuliinin suurimpaan vaikutukseen minuutteina) ja **DIA** (insuliinin vaikutusaika tunteina) joko kirjoittamalla arvo tai **–** / **+** -painikkeilla,
+- napauta jotakin **Lataa huippuaika lähteestä** -esiasetuspainiketta — **Novorapid** (75 min), **Fiasp** (55 min) tai **Lyumjev** (45 min) — niin kyseisen insuliinin tavallinen huippuaika täytetään yhdellä kertaa.
 
 The allowed ranges are the same whatever insulin you use:
 
 - **DIA**: 5 to 9 hours (5 to 10 hours if the patient type is set to **Pregnant**). See [Duration of insulin action (DIA) and peak](#Config-Builder-insulin-dia) to choose a value.
-- **Peak**: 35 to 120 minutes.
+- **Huippu**: 35–120 minuuttia.
 
-The **IOB** (insulin on board) and **Activity** curves shown at the bottom of the editor update as you change the values, so you can see straight away how your settings shape the insulin action.
+Editorin alareunassa näkyvät **IOB**- (aktiivinen insuliini) ja **Aktiivisuus**-käyrät päivittyvät, kun muutat arvoja, joten näet heti, miten asetuksesi muovaavat insuliinin vaikutusta.
 
 More information to understand the Insulin Profile as shown in **AAPS** [here](#AapsScreens-insulin-profile).
 
 (Config-Builder-insulin-change-active)=
 ### Changing the insulin in use (DIA or peak)
 
-The insulin marked **ACTIVE** is the one your running profile uses. Its fields are greyed out: you cannot edit or delete it. This way, the insulin name shown in your running profile always matches the settings actually in use.
+Insuliini, jossa on merkintä **AKTIIVINEN**, on se, jota käytössä oleva profiilisi käyttää. Its fields are greyed out: you cannot edit or delete it. This way, the insulin name shown in your running profile always matches the settings actually in use.
 
 To change the DIA or peak you are using:
 
-1. Open **Manage → Insulin settings**. If the screen opens read-only (a **✏️ pencil** in the top bar), tap the pencil and unlock your settings.
-2. Tap **+** (_Add new insulin_). **AAPS** creates a copy of the insulin shown on screen.
-3. Set the new **Peak** and/or **DIA**, then tap the save icon (top right).
-4. Tap **▶** (_Activate insulin_) and confirm. The new insulin becomes **ACTIVE**.
+1. Avaa **Hallinta → Insuliiniasetukset**. If the screen opens read-only (a **✏️ pencil** in the top bar), tap the pencil and unlock your settings.
+2. Napauta **+** (_Lisää uusi insuliini_). **AAPS** creates a copy of the insulin shown on screen.
+3. Aseta uusi **Huippu** ja/tai **DIA** ja napauta sitten tallennuskuvaketta (oikeassa yläkulmassa).
+4. Tap **▶** (_Activate insulin_) and confirm. Uusi insuliini saa merkinnän **AKTIIVINEN**.
 
 ```{admonition} The name includes peak and DIA
 :class: note
@@ -105,9 +105,9 @@ To change the DIA or peak you are using:
 
 You can delete the old insulin once it is no longer active.
 
-### The "Load peak from" presets
+### ”Lataa huippuaika lähteestä” -esiasetukset
 
-In **AAPS** 4 there is no list of insulin types to choose from. Every insulin uses the same exponential activity curve; only its **Peak** and **DIA** differ. The **Load peak from** presets in the insulin editor fill in the recommended peak for the most common insulins in one tap (the small ⓘ next to **Load peak from** lists them with their peak values). You can still adjust the **Peak** and **DIA** afterwards.
+In **AAPS** 4 there is no list of insulin types to choose from. Kaikki insuliinit käyttävät samaa eksponentiaalista aktiivisuuskäyrää; vain niiden **Huippu** ja **DIA** eroavat. Insuliinieditorin **Lataa huippuaika lähteestä** -esiasetukset täyttävät yleisimpien insuliinien suositellun huippuajan yhdellä napautuksella (pieni ⓘ **Lataa huippuaika lähteestä** -kohdan vieressä luettelee ne huippuarvoineen). Voit silti säätää **Huippu**- ja **DIA**-arvoja jälkikäteen.
 
 Only change the peak away from its recommended value if you understand the effect of doing so. The [insulin curve graph](#AapsScreens-insulin-profile) helps you to understand the curves.
 
@@ -135,7 +135,7 @@ Only change the peak away from its recommended value if you understand the effec
 
 #### Custom peak
 
-- There is no separate "Free-Peak Oref" insulin type in **AAPS** 4: enter any **Peak** (35 to 120 minutes) directly in the [insulin editor](#Config-Builder-insulin), without using a preset.
+- **AAPS** 4:ssä ei ole erillistä ”Free-Peak Oref” -insuliinityyppiä: syötä mikä tahansa **Huippu** (35–120 minuuttia) suoraan [insuliinieditorissa](#Config-Builder-insulin) ilman esiasetusta.
 - A custom peak is useful if you use an insulin that is not in the list, or a mixture of different insulins.
 
 (Config-Builder-insulin-dia)=
@@ -145,11 +145,11 @@ Only change the peak away from its recommended value if you understand the effec
 In looping, decreasing DIA or peak will always increase administered insulin. DIA works differently in AAPS than in commercial AID systems, and careless changes to these settings can change insulin dosing in a way which is much larger or smaller than expected.
 ```
 
-AAPS models the timeline of insulin action with a mathematical formula, configured using **DIA** and the closely related **peak** settings. DIA is the theoretical duration until IOB reaches zero and peak is the point in time when the effect of insulin is strongest. This yields an IOB curve and an activity curve, which is simply the **rate** of IOB decay.
+AAPS mallintaa insuliinin vaikutuksen aikajanaa matemaattisella kaavalla, joka määritetään **DIA**-asetuksella ja siihen läheisesti liittyvällä **Huippu**-asetuksella (huippuaika). DIA is the theoretical duration until IOB reaches zero and peak is the point in time when the effect of insulin is strongest. This yields an IOB curve and an activity curve, which is simply the **rate** of IOB decay.
 
-Consider that when AAPS is looping, it's normal to have periods of [zero-temping](#Open-APS-features-super-micro-bolus-smb). This missing basal insulin is fully subtracted from the IOB, explaining why IOB will in practice reach zero many hours earlier than the configured DIA. You can inspect [bolus IOB and basal IOB](#aaps-screens-iob-cob-basal-sens) separately from the main screen.
+Consider that when AAPS is looping, it's normal to have periods of [zero-temping](#Open-APS-features-super-micro-bolus-smb). This missing basal insulin is fully subtracted from the IOB, explaining why IOB will in practice reach zero many hours earlier than the configured DIA. Voit tarkastella [bolus-IOB:tä ja basaali-IOB:tä](#aaps-screens-iob-cob-basal-sens) erikseen päänäkymästä.
 
-To configure DIA and peak, tap **Manage** in the main screen, and then tap **Insulin settings**. AAPS displays the active insulin configuration like this:
+Määritä DIA ja huippuaika napauttamalla päänäkymässä **Hallinta** ja sitten **Insuliiniasetukset**. AAPS displays the active insulin configuration like this:
 
 ![Sample insulin configuration](../images/manage/insulin_profile.png)
 
@@ -197,20 +197,20 @@ Note that when DIA and peak are adjusted in this fashion, every point in the cur
 ## BG Source
 Select the blood glucose source you are using. See [BG Source](../Getting-Started/CompatiblesCgms.md) page for more setup information.
 
-![Configuration > BG Source](../images/v4/Configuration/configuration_bg_source.png)
+![Kokoonpano > Verensokerilähde](../images/v4/Configuration/configuration_bg_source.png)
 
 Scroll down to see the other sources:
 
-![Configuration > BG Source, continued](../images/v4/Configuration/configuration_bg_source_2.png)
+![Kokoonpano > Verensokerilähde, jatkoa](../images/v4/Configuration/configuration_bg_source_2.png)
 
-![Configuration > BG Source, end of the list](../images/v4/Configuration/configuration_bg_source_3.png)
+![Kokoonpano > Verensokerilähde, luettelon loppu](../images/v4/Configuration/configuration_bg_source_3.png)
 
 - [xDrip+ BG](../CompatibleCgms/xDrip.md) - also for compatible apps such as [Juggluco](../CompatibleCgms/Juggluco.md)
 - [NSClient BG](../CompatibleCgms/CgmNightscoutUpload.md) - only if you know what you are doing, see [BG Source](../Getting-Started/CompatiblesCgms.md).
 - [MM640g](../CompatibleCgms/MM640g.md)
 - Glimp - only version 4.15.57 and newer are supported
 - [BYODA (Build Your Own Dexcom App)](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app).
-- MicroTech CGM App - for the Aidex / LinX CGM
+- MicroTech CGM -sovellus - Aidex / LinX CGM -järjestelmälle
 - [Poctech](../CompatibleCgms/PocTech.md)
 - Tomato (MiaoMiao) - Tomato App for MiaoMiao device
 - [Glunovo](https://infinovo.com/) - Glunovo App for Glunovo CGM system
@@ -220,26 +220,26 @@ Scroll down to see the other sources:
 - Sino App - patched app for Sinocare CGM
 - Notification Reader - reads glucose values from the notifications shown by official CGM apps (Dexcom, Medtronic, Eversense, etc.)
 - Instara - Instara App
-- Random BG - generates random BG data for testing. It can only be enabled in an engineering (developer) build with the **Virtual Pump**, so in a normal **AAPS** installation it cannot be used.
+- Random BG - generates random BG data for testing. Sen voi ottaa käyttöön vain engineering-versiossa (kehittäjäversio) **Virtuaalipumppu**-lisäosan kanssa, joten tavallisessa **AAPS**-asennuksessa sitä ei voi käyttää.
 
-## Smoothing
+## Tasoitus
 
-![Configuration > Smoothing](../images/v4/Configuration/configuration_smoothing.png)
+![Kokoonpano > Tasoitus](../images/v4/Configuration/configuration_smoothing.png)
 
-See [Smoothing blood glucose data](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+Katso [Verensokeritietojen tasoitus](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ## Calibration
 
 Choose how **AAPS** treats the values it receives from your sensor:
 
-- **No calibration**: the sensor values are used as they are. Use this when the sensor is already factory-calibrated and accurate. This is the default.
-- **Linear calibration**: **AAPS** corrects the sensor values with a slope and an offset that it computes from your fingerstick entries.
+- **Ei kalibrointia**: sensoriarvoja käytetään sellaisenaan. Use this when the sensor is already factory-calibrated and accurate. This is the default.
+- **Lineaarinen kalibrointi**: **AAPS** korjaa sensoriarvoja kulmakertoimella (slope) ja siirtymällä (offset), jotka se laskee sormenpäämittaustesi merkinnöistä.
 
-How to use **Linear calibration**:
+**Lineaarinen kalibrointi** -asetuksen käyttö:
 
-1. Select **Linear calibration** in the **Calibration** category.
-2. When you insert a new sensor, log the sensor change: use **Log sensor change** on the calibration screen, or enter a CGM sensor insert in the Careportal. This tells **AAPS** when the sensor session started. If **AAPS** notices a gap of more than 30 minutes in the readings, it may ask you to mark a sensor change; this prompt appears on the master only, not on a client.
-3. Open the plugin and tap **Add calibration**. Enter your fingerstick value. **AAPS** pairs it with the sensor value from the last 10 minutes.
+1. Valitse **Kalibrointi**-luokasta **Lineaarinen kalibrointi**.
+2. Kun otat uuden sensorin käyttöön, kirjaa sensorin vaihto: käytä kalibrointinäkymän **Kirjaa sensorin vaihto** -toimintoa tai tee Careportalissa CGM sensor insert -merkintä. This tells **AAPS** when the sensor session started. Jos **AAPS** huomaa lukemissa yli 30 minuutin aukon, se voi pyytää sinua merkitsemään sensorin vaihdon; tämä kehote näkyy vain master-puhelimessa, ei client-laitteessa.
+3. Avaa lisäosa ja napauta **Lisää kalibrointi**. Enter your fingerstick value. **AAPS** pairs it with the sensor value from the last 10 minutes.
 
 A calibration is accepted only when:
 
@@ -259,14 +259,14 @@ How the correction works:
 
 What it changes:
 
-- The corrected value is used everywhere: the BG on the main screen, the graph and the loop. The sensor readings themselves are not changed. The correction is applied on top, also to the earlier readings of the current sensor.
+- Korjattua arvoa käytetään kaikkialla: päänäkymän verensokeriarvossa, kuvaajassa ja loopissa. The sensor readings themselves are not changed. The correction is applied on top, also to the earlier readings of the current sensor.
 - A new sensor change starts from zero. Pairs from earlier sensors no longer count.
 - On the graph, a calibration is shown as a marker at the fingerstick value.
-- Calibrations are synchronized through Nightscout, so your clients show the same corrected values.
+- Kalibroinnit synkronoidaan Nightscoutin kautta, joten client-laitteesi näyttävät samat korjatut arvot.
 
 Check and remove entries:
 
-- **Open plugin** shows the status (for example _Slope 0.85, mid-range correction -0.4_), a chart of your pairs with the line, and the list of entries.
+- **Avaa lisäosa** näyttää tilan (esimerkiksi _Slope 0.85, mid-range correction -0.4_), kaavion pareistasi ja niiden suorasta sekä merkintöjen luettelon.
 - If an entry is wrong (for example, you had sugar on your finger), tap the bin icon next to it. The line is calculated again at once.
 
 ```{admonition} Using xDrip+ as BG source?
@@ -279,21 +279,21 @@ xDrip+ has its own calibration. Calibrate in one place only, so that the sensor 
 A wrong fingerstick value leads to wrong glucose values and therefore to wrong insulin dosing. Wash your hands before measuring, and do not calibrate while your glucose is changing fast.
 ```
 
-![Configuration > Calibration](../images/v4/Configuration/configuration_calibration.png)
+![Kokoonpano > Kalibrointi](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
 ## Pump
 Select the pump you are using. See [Compatible pumps](../Getting-Started/CompatiblePumps.md) page for more setup information.
 
-![Configuration > Pump](../images/v4/Configuration/configuration_pump_list_1.png)
+![Kokoonpano > Pumppu](../images/v4/Configuration/configuration_pump_list_1.png)
 
 Scroll down to see all the pump drivers:
 
-![Configuration > Pump, continued](../images/v4/Configuration/configuration_pump_list_2.png)
+![Kokoonpano > Pumppu, jatkoa](../images/v4/Configuration/configuration_pump_list_2.png)
 
-![Configuration > Pump, continued](../images/v4/Configuration/configuration_pump_list_3.png)
+![Kokoonpano > Pumppu, jatkoa](../images/v4/Configuration/configuration_pump_list_3.png)
 
-![Configuration > Pump, end of the list](../images/v4/Configuration/configuration_pump_list_4.png)
+![Kokoonpano > Pumppu, luettelon loppu](../images/v4/Configuration/configuration_pump_list_4.png)
 
 When you select another pump, **AAPS** asks you to confirm the change:
 
@@ -315,7 +315,7 @@ When you select another pump, **AAPS** asks you to confirm the change:
 - [Carelevo](../CompatiblePumps/CareLevo.md)
 - [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)
 - Virtual pump: open loop - **AAPS** suggestions only
-  - as you make your first steps with **AAPS**, during the first [objectives](../SettingUpAaps/CompletingTheObjectives.md)
+  - kun otat ensimmäisiä askeleitasi **AAPS**:n kanssa, ensimmäisten [tehtävien](../SettingUpAaps/CompletingTheObjectives.md) aikana
   - for pump which doesn't have any driver yet
 
 (config-builder-wrong-pump-data)=
@@ -325,17 +325,17 @@ When you select another pump, **AAPS** asks you to confirm the change:
 
 ![Data is coming from different pump](../images/Screen_DifferentPump.png)
 
-To use the new pump, change the pump driver: select **Virtual pump**, confirm, then select your pump again. **AAPS** then registers the pump it is connected to now.
+Jos haluat käyttää uutta pumppua, vaihda pumppuajuri: valitse **Virtuaalipumppu**, vahvista ja valitse sitten oma pumppusi uudelleen. **AAPS** then registers the pump it is connected to now.
 
 (Config-Builder-sensitivity-detection)=
 
 ## Sensitivity Detection
 
-![Configuration > Sensitivity detection](../images/v4/Configuration/configuration_sensitivity_detection.png)
+![Kokoonpano > Herkkyyden tunnistus](../images/v4/Configuration/configuration_sensitivity_detection.png)
 
 Select the type of sensitivity detection. For more details of different designs please [read on here](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). This will analyze historical data on the go and make adjustments if it recognizes that you are reacting more sensitively (or conversely, more resistant) to insulin than usual. More details about how the sensitivity ratio itself is calculated can be found in [Key AAPS Features > Autosens](#Open-APS-features-autosens).
 
-You can view your sensitivity on the main screen in an [additional graph](#AapsScreens-section-g-additional-graphs), by selecting SENS% and watching the white line. Note, you need to be in [Objective 8](#objectives-objective8) in order to let Sensitivity Detection/[Autosens](#Open-APS-features-autosens) automatically adjust the amount of insulin delivered. Before reaching that objective, the Autosens percentage / the line in your graph is displayed for information only.
+Voit tarkastella herkkyyttäsi päänäkymän [lisäkuvaajassa](#AapsScreens-section-g-additional-graphs) valitsemalla SENS% ja seuraamalla valkoista viivaa. Huomaa, että sinun on oltava [tehtävässä 8](#objectives-objective8), jotta herkkyyden tunnistus/[Autosens](#Open-APS-features-autosens) voi säätää annosteltavan insuliinin määrää automaattisesti. Before reaching that objective, the Autosens percentage / the line in your graph is displayed for information only.
 
 ### Absorption settings
 If you use Oref1 with **SMB** you must change **min_5m_carbimpact** to 8. The value is only used during gaps in **CGM** readings or when physical activity "uses up" all the blood glucose rise that would otherwise cause **AAPS** to decay COB. At times when [carb absorption](../DailyLifeWithAaps/CobCalculation.md) can't be dynamically worked out based on your blood's reactions it inserts a default decay to your carbs. Basically, it is a failsafe.
@@ -343,46 +343,46 @@ If you use Oref1 with **SMB** you must change **min_5m_carbimpact** to 8. The va
 (Config-Builder-aps)=
 ## APS
 
-![Configuration > APS](../images/v4/Configuration/configuration_aps.png)
+![Kokoonpano > APS](../images/v4/Configuration/configuration_aps.png)
 
-Select the desired APS algorithm for therapy adjustments. You can view the active detail of the chosen algorithm with **Open plugin**.
+Select the desired APS algorithm for therapy adjustments. Voit tarkastella valitun algoritmin aktiivisia tietoja **Avaa lisäosa** -toiminnolla.
 - OpenAPS AMA
   - Advanced Meal Assist: older algorithm not recommended anymore.
   - In simple terms, the benefits are after you give yourself a meal bolus, the system can high-temp more quickly IF you enter carbs reliably.
 - [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb)
   - Super Micro Bolus: most recent algorithm recommended for all users.
   - In contrast to AMA, SMB does not use temporary basal rates to control glucose levels, but mainly small **Super Micro Boluses**.
-  - Note : It is recommended to use this algorithm from the beginning, even though you will not actually get SMBs delivered until [Objective 9](#objectives-objective9).
+  - Huomaa: Tätä algoritmia suositellaan käytettäväksi alusta asti, vaikka SMB-annoksia ei todellisuudessa annostella ennen [tehtävää 9](#objectives-objective9).
 - [Auto ISF](#Open-APS-features-auto-isf)
-  - Experimental algorithm for advanced users. It is only listed once the objectives are completed.
+  - Experimental algorithm for advanced users. Se näkyy luettelossa vasta, kun tehtävät on suoritettu.
 
-If switching from AMA to SMB algorithm, _min_5m_carbimpact_ must be changed manually to **8** (default value for SMB) in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+Jos vaihdat AMA-algoritmista SMB-algoritmiin, _min_5m_carbimpact_ on muutettava käsin arvoon **8** (SMB:n oletusarvo) kohdassa [Asetukset → Imeytymisasetukset](#Preferences-min_5m_carbimpact).
 
 ## Loop
 
 This module cannot be disabled as it is a core part of **AAPS**.
 
-![Configuration > Loop](../images/v4/Configuration/configuration_loop.png)
+![Kokoonpano > Loop](../images/v4/Configuration/configuration_loop.png)
 
 ## Constraints
 
-![Configuration > Constraints](../images/v4/Configuration/configuration_constraints.png)
+![Kokoonpano > Rajoitukset](../images/v4/Configuration/configuration_constraints.png)
 
 ### Objectives
 
-**AAPS** has a learning program (a series of objectives) that you have to fulfill step by step. This should guide you safely through setting up a closed loop system.
+**AAPS**:ssä on oppimisohjelma (sarja tehtäviä), joka sinun on suoritettava vaihe vaiheelta. This should guide you safely through setting up a closed loop system.
 
-See [Objectives](../SettingUpAaps/CompletingTheObjectives.md) page for more information.
+Katso lisätietoja sivulta [Tehtävien suorittaminen](../SettingUpAaps/CompletingTheObjectives.md).
 
 ## Communication
 
-In this category (called **Synchronization** in **AAPS** v3), you choose if/where you want **AAPS** to send your data to.
+Tässä luokassa (**AAPS** v3:ssa nimeltään **Synkronointi**) valitset, lähettääkö **AAPS** tietojasi ja minne.
 
-![Configuration > Communication](../images/v4/Configuration/configuration_communication.png)
+![Kokoonpano > Viestintä](../images/v4/Configuration/configuration_communication.png)
 
 Scroll down to see the rest of the list:
 
-![Configuration > Communication, continued](../images/v4/Configuration/configuration_communication_2.png)
+![Kokoonpano > Viestintä, jatkoa](../images/v4/Configuration/configuration_communication_2.png)
 
 ### NSClientV3
 
@@ -398,7 +398,7 @@ See [Tidepool](../SettingUpAaps/Tidepool.md).
 
 ### xDrip
 
-Used to **send** data such as glucose values and treatments to xDrip+ on the same phone. Its settings also hold **Send status to xDrip+**, a status line with IOB and COB that xDrip+ and some watch companion apps display.
+Used to **send** data such as glucose values and treatments to xDrip+ on the same phone. Sen asetuksissa on myös **Lähetä tila xDrip+:aan**: tilarivi, jossa näkyvät IOB ja COB ja jonka xDrip+ ja jotkin kellojen kumppanisovellukset näyttävät.
 
 ### Open Humans
 
@@ -406,14 +406,14 @@ See [Open Humans](../SupportingAaps/OpenHumans.md).
 
 (Config-Builder-wear)=
 ### Wear
-Monitor and control **AAPS** from a Wear OS watch. Setting up the watch is explained on [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md). After enabling the plugin, choose its options in [Settings > Wear](#preferences-wear). Using the watch is explained on [Operation of AAPS via your Wear OS smartwatch](../RemoteFeatures/RemoteControlWearOS.md).
+Monitor and control **AAPS** from a Wear OS watch. Kellon käyttöönotto kuvataan sivulla [AAPS:n määrittäminen Wear OS -kelloon](../WearOS/WearOsSmartwatch.md). Kun olet ottanut lisäosan käyttöön, valitse sen asetukset kohdassa [Asetukset > Wear](#preferences-wear). Using the watch is explained on [Operation of AAPS via your Wear OS smartwatch](../RemoteFeatures/RemoteControlWearOS.md).
 
 (external-companion-apps)=
-### External Companion Apps
+### Ulkoiset kumppanisovellukset
 
 Broadcasts **AAPS** status data on the phone so that other apps installed on it can display it — for example watch or widget companion apps. The broadcast includes glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Enable it only if a companion app you use asks for this data.
 
-Apps known to read this broadcast are [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi and Amazfit watches), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS complications and widgets, and Android Auto through GlucoDataAuto) and the G-Watch app. Their setup is described on [Smartwatches and AAPS](#watches-external-companion-apps). Some of them also use **Send status to xDrip+** from the **xDrip** plugin above for a status line with IOB and COB.
+Apps known to read this broadcast are [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi and Amazfit watches), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS complications and widgets, and Android Auto through GlucoDataAuto) and the G-Watch app. Their setup is described on [Smartwatches and AAPS](#watches-external-companion-apps). Osa niistä käyttää myös yllä olevan **xDrip**-lisäosan **Lähetä tila xDrip+:aan** -asetusta tilariviin, jossa näkyvät IOB ja COB.
 
 In earlier versions this plugin was called **Samsung Tizen**, after the [G-Watch app for Samsung Tizen watches](#Watchfaces-tizen) it was first made for.
 
@@ -421,33 +421,33 @@ In earlier versions this plugin was called **Samsung Tizen**, after the [G-Watch
 
 Connection to Garmin device (Fenix, Edge...)
 ## Treatments
-Open the **menu** (☰) and select [Treatments history](#aaps-screens-treatments) to see the treatments that have been recorded. Should you wish to edit or delete an entry (e.g. you ate less carbs than you expected) then select 'Remove' and enter the new value (change the time if necessary) through **Treatments → Carbs** in the bottom navigation (see [Carbs](#screens-bolus-carbs)).
+Avaa **valikko** (☰) ja valitse [Hoitohistoria](#aaps-screens-treatments) nähdäksesi kirjatut hoitotapahtumat. Jos haluat muokata tai poistaa merkinnän (esim. söit vähemmän hiilihydraatteja kuin odotit), valitse 'Poista' ja syötä uusi arvo (muuta aikaa tarvittaessa) alanavigoinnin kohdassa **Hoidot → Hiilihydraatit** (katso [Hiilihydraatit](#screens-bolus-carbs)).
 
 ## General
 
-In **AAPS** 4 the **General** category of **Configuration** only lists **Autotune**. The other features described below are always available and no longer need to be enabled here; each paragraph says where to find them.
+**AAPS** 4:ssä **Kokoonpano**-näkymän **Yleiset**-luokassa on vain **Autotune**. The other features described below are always available and no longer need to be enabled here; each paragraph says where to find them.
 
-![Configuration > General](../images/v4/Configuration/configuration_general.png)
+![Kokoonpano > Yleiset](../images/v4/Configuration/configuration_general.png)
 
 ### Overview
 
-The [main screen](#AapsScreens-the-homescreen) of **AAPS** is not a plugin any more and has no settings of its own in **Configuration**. The options that used to be here are in **Settings** (gear icon): [Show notes in dialogs](#Preferences-show-notes-field-in-treatments-dialogs), [Status lights](#Preferences-status-lights) and the [Bolus percentage](#Preferences-deliver-this-part-of-bolus-wizard-result) used by the bolus wizard. The super bolus option of **AAPS** 3.x is [not available as a setting](#Preferences-advanced-settings-overview) in **AAPS** 4.
+**AAPS**:n [päänäkymä](#AapsScreens-the-homescreen) ei ole enää lisäosa, eikä sillä ole omia asetuksia **Kokoonpano**-näkymässä. Täällä aiemmin olleet asetukset ovat nyt kohdassa **Asetukset** (rataskuvake): [Näytä muistiinpanot valintaikkunoissa](#Preferences-show-notes-field-in-treatments-dialogs), [Tilavalot](#Preferences-status-lights) ja boluslaskurin käyttämä [Boluksen prosenttiosuus](#Preferences-deliver-this-part-of-bolus-wizard-result). The super bolus option of **AAPS** 3.x is [not available as a setting](#Preferences-advanced-settings-overview) in **AAPS** 4.
 
 (Config-Builder-actions)=
 ### Actions
 
-The Actions tab of **AAPS** 3.x no longer exists. Its buttons are now in the **Manage** sheet — see [Where did the Actions tab go?](#screens-action-tab).
+The Actions tab of **AAPS** 3.x no longer exists. Sen painikkeet ovat nyt **Hallinta**-paneelissa — katso [Minne Actions-välilehti katosi?](#screens-action-tab).
 
 ### Automation
 
-**Manage → Automation** lets you manage your [Automations](../DailyLifeWithAaps/Automations.md), starting at [Objective 10](#objectives-objective10).
+**Hallinta → Automaatio** -kohdassa voit hallita [automaatioitasi](../DailyLifeWithAaps/Automations.md) [tehtävästä 10](#objectives-objective10) alkaen.
 
 (Config-Builder-sms-communicator)=
 ### SMS Communicator
-Allows remote caregivers to control some **AAPS** features via SMS, see [SMS Commands](../RemoteFeatures/SMSCommands.md) for more setup information.
+Antaa omaisten ohjata joitakin **AAPS**:n toimintoja etänä tekstiviestein, katso lisää käyttöönotto-ohjeita sivulta [SMS-komennot](../RemoteFeatures/SMSCommands.md).
 
 ### Food
-**Manage → Food** displays the food presets defined in the Nightscout food database, see [Nightscout Readme](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods) for more setup information.
+**Hallinta → Ruoka** näyttää Nightscoutin ruokatietokantaan määritetyt ruokien esiasetukset, katso lisää käyttöönotto-ohjeita [Nightscoutin Readme-tiedostosta](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods).
 
 Note: Entries cannot be used in the **AAPS** calculator. (View only)
 
@@ -458,14 +458,14 @@ You can enable Autotune, see [here](../AdvancedOptions/Autotune.md).
 
 ### Maintenance
 
-Open the **menu** (☰) and select **Maintenance** to export / import settings and manage log files.
+Avaa **valikko** (☰) ja valitse **Ylläpito**, kun haluat viedä tai tuoda asetuksia ja hallita lokitiedostoja.
 
-![Maintenance screen, log files](../images/screens/maintenance.png)
+![Ylläpito-näkymä, lokitiedostot](../images/screens/maintenance.png)
 
-![Maintenance screen, file management](../images/screens/maintenance_2.png)
+![Ylläpito-näkymä, tiedostojen hallinta](../images/screens/maintenance_2.png)
 
-![Maintenance screen, database management](../images/screens/maintenance_3.png)
+![Ylläpito-näkymä, tietokannan hallinta](../images/screens/maintenance_3.png)
 
 ### Config Builder
 
-Now called **Configuration**: this current page.
+Nykyään nimeltään **Kokoonpano**: tämä sivu.

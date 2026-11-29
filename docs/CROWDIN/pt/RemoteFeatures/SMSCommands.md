@@ -201,10 +201,10 @@ A coluna *Aut.* nas tabelas abaixo indica se cada comando exige esta autenticaç
 
 ### Dados do CGM
 
-| Comando    | Aut. | Função e *Resposta*                                                                                                                                                                                                                  |
-| ---------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| BG         | Não  | Devolve: última glicose, delta, IA (bólus e basal), HCA<br/>*Última GLIC: 5.6 4min atrás, Delta: -0,2 mmol, IA: 0.20U (Bólus: 0.10U Basal: 0.10U)*                                                                             |
-| CAL 5.6/90 | Sim  | Will calibrate the CGM with a value of 5.6/90<br/>(use the value appropriate to your glucose units)<br/>Works only if properly set-up in **AAPS**.<br/>*Calibration sent. Receção tem de estar ativada na xDrip+.* |
+| Comando    | Aut. | Função e *Resposta*                                                                                                                                                                                                                 |
+| ---------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BG         | Não  | Devolve: última glicose, delta, IA (bólus e basal), HCA<br/>*Última GLIC: 5.6 4min atrás, Delta: -0,2 mmol, IA: 0.20U (Bólus: 0.10U Basal: 0.10U)*                                                                            |
+| CAL 5.6/90 | Sim  | Calibra o CGM com o valor 5.6/90<br/>(use o valor adequado às suas unidades de glicose)<br/>Só funciona se estiver bem configurado no **AAPS**.<br/>*Calibração enviada. Receção tem de estar ativada na xDrip+.* |
 
 ### Bomba
 
@@ -233,7 +233,7 @@ Algumas bombas só aceitam uma basal temporária em percentagem, outras só em U
 | ----------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | LOOP STATUS       | Não  | A resposta depende do estado real:<br/> - *Loop está desativado* se o loop estiver desativado<br/> - *Loop ativado* se o loop estiver fechado, aberto ou em SGB<br/> - *Bomba desligada* se a bomba estiver desligada<br/> - *Suspenso (10 m)* se o loop estiver suspenso |
 | LOOP STOP/DISABLE | Sim  | A bomba volta à taxa basal programada.<br/>*Loop foi desativado*                                                                                                                                                                                                                            |
-| LOOP SUSPEND 20   | Sim  | *Loop suspended*                                                                                                                                                                                                                                                                                  |
+| LOOP SUSPEND 20   | Sim  | *Loop suspenso*                                                                                                                                                                                                                                                                                   |
 | LOOP RESUME       | Sim  | *Loop retomado*                                                                                                                                                                                                                                                                                   |
 | LOOP CLOSED       | Sim  | *Modo de funcionamento atual: Loop Fechado*                                                                                                                                                                                                                                                       |
 | LOOP LGS          | Sim  | *Modo de funcionamento atual: Suspensão Glicose Baixa*                                                                                                                                                                                                                                            |

@@ -61,12 +61,12 @@ Repozitorij već imate: zatvorite karticu GitHuba i nastavite s ovom stranicom. 
 
 The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Vaša tajna `KEYSTORE_SET` ostaje kakva jest.
 
-1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
+1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Otvori najnoviji workflow</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. On a phone, open the <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">plain-text version</a> instead, press and hold the text → **Select all** → **Copy**.
-2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
+   Na računalu kliknite **ikonu za kopiranje** („Copy raw file“) gore desno iznad datoteke. Na telefonu umjesto toga otvorite <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">verziju s običnim tekstom</a>, pritisnite i držite tekst → **Odaberi sve** → **Kopiraj**.
+2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Otvori moju datoteku workflowa</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Dodirnite izbornik **⋯** gore desno iznad datoteke, a zatim **Edit file… In place** (na računalu kliknite olovku).
+   Otvara `.github/workflows/build.yml` u <code class="aapsb-repoUrl"></code>. Dodirnite izbornik **⋯** gore desno iznad datoteke, a zatim **Edit file… In place** (na računalu kliknite olovku).
 3. Zamijenite cijeli tekst kopiranim workflowom (na telefonu: pritisnite i držite → **Odaberi sve** → **Zalijepi**), a zatim dvaput kliknite **Commit changes…**. Prvi redak datoteke prikazuje njezinu verziju.
 
 </div>

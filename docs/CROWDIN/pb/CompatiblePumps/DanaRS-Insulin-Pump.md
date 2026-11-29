@@ -38,7 +38,7 @@
 
 * Na tela da bomba, toque em **Pareamento**. O **AAPS** procura bombas próximas.
 
-* Tap the entry for your pump in the list. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
+* Toque na sua bomba na lista. Se o seu telefone ainda tem um pareamento Bluetooth antigo com esta bomba (por exemplo, depois que a bomba foi despareada na própria bomba, ou pareada com outro telefone), o **AAPS** remove esse pareamento primeiro e inicia um novo pareamento. Você não precisa remover a bomba nas configurações de Bluetooth do Android.
     
     ![A tela de pareamento com uma bomba Dana encontrada na busca](../images/DanaRS_i_Pairing.png)
 

@@ -21,7 +21,7 @@
 - Трансмитерите на Dexcom G6 и ONE могат едновременно да бъдат свързани с приемника на Dexcom (или алтернативно с помпата t:slim) и едно приложение на телефона ви.
 - Когато използвате xDrip като приемник, първо деинсталирайте приложението Dexcom. **Не можете да свържете едновременно xDrip и приложението Dexcom с трансмитера!**
 - Ако ви трябва Clarity и искате да използвате алармите на xDrip, използвайте [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) (само за G6) с локално излъчване към xDrip.
-- You can also use xDrip as a companion app of the official Dexcom app, but you might experience delays in BG readings. To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG6-notification-reader).
+- Можете също да използвате xDrip като придружаващо приложение (companion app) на официалното приложение Dexcom, но стойностите на КЗ може да идват със закъснение. За да четете известията на приложението Dexcom без xDrip, като надежден източник на данни, използвайте [Четец на Нотификации](#DexcomG6-notification-reader).
 - При текущите трансмитери xDrip винаги използва [вградения алгоритъм (native algorithm)](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) на трансмитера; няма причина да го изключвате. [Превантивните рестартирания (preemptive restarts)](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) работят само при стари трансмитери (фърмуер 1.6.5.25 или по-стар), при които са нужни, за да не спре сензорът след 10 дни; новите трансмитери (Firefly) ги пренебрегват. Прочетете [Рестартиране на сензор](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html), преди да опитате каквото и да е рестартиране.
 - Всичко, свързано със самите сензор и трансмитер, е описано на [страницата за Dexcom в документацията на xDrip](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
 
@@ -54,50 +54,50 @@ Dexcom BYODA вече е много стара версия на приложе�
 -   За да получавате стойности, в xDrip трябва да изпълните командата „start sensor“. Това няма да засегне текущия ви сензор, управляван от Build Your Own Dexcom App.
 
 (DexcomG6-notification-reader)=
-## If using G6 or ONE with the Notification Reader
+## Ако използвате G6 или ONE с Четец на Нотификации
 
-The official Dexcom G6 or ONE app stays connected to the transmitter. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+Официалното приложение Dexcom G6 или ONE остава свързано с трансмитера. **AAPS** чете стойността на глюкозата директно от известието на приложението Dexcom, без друго приложение между тях.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G6 and ONE apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Стойностите от приложенията Dexcom G6 и ONE са [надежден източник на данни за КЗ](#GettingStarted-TrustedBGSource): SMB могат да бъдат разрешени по всяко време.
 ```
 
-Compared to BYODA or xDrip, the Notification Reader has limits:
+В сравнение с BYODA или xDrip, Четецът на Нотификации има ограничения:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
+- **Няма стрелка за тенденцията** и **няма попълване на пропуските (backfill)**: стойностите, пропуснати докато телефонът е бил изключен или извън обхват, се губят.
+- Всяка стойност получава времето, в което се е появило известието, а не точното време на измерването от сензора.
+- Четат се само стойности между 40 и 405 mg/dl (2,2 и 22,5 mmol/l). „LOW“ и „HIGH“ не се четат.
 
-### Set up the Dexcom app
+### Настройте приложението Dexcom
 
--   Keep the Dexcom app installed and connected to the transmitter.
--   Make sure the Dexcom app shows the current glucose value in its notification. Известията му трябва да остават видими: не ги заглушавайте и не ги скривайте.
--   Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+-   Оставете приложението Dexcom инсталирано и свързано с трансмитера.
+-   Уверете се, че приложението Dexcom показва текущата стойност на глюкозата в известието си. Известията му трябва да остават видими: не ги заглушавайте и не ги скривайте.
+-   Използвайте в приложението Dexcom същите мерни единици за глюкозата (mg/dl или mmol/l) като в **AAPS**. Иначе **AAPS** не може да прочете стойността.
 
 ### Конфигурация в AAPS
 
--   Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+-   Изберете **Четец на Нотификации** в [**Конфигурация → Източник на КЗ**](#Config-Builder-bg-source) и потвърдете смяната.
 
-    ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+    ![Източник на КЗ: избран е Четец на Нотификации](../images/NotificationReader_BgSource.png)
 
--   Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+-   Обратно на главния екран **AAPS** показва **Нужни са разрешения**. До **Достъп до Нотификации** докоснете **Позволи**.
 
-    ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+    ![Нужни са разрешения: Достъп до Нотификации](../images/NotificationReader_Permissions.png)
 
--   Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+-   Android отваря своя списък с достъп до известията (името му зависи от версията на Android, например *Notification read, reply & control*). Изберете **AAPS**, включете **Разрешаване на достъпа до известията** (Allow notification access) и потвърдете с **Разрешаване** (Allow).
 
-    ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+    ![Android иска да разрешите достъпа до известията за AAPS](../images/NotificationReader_AllowDialog.png)
 
-    Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+    Android предупреждава, че **AAPS** може да чете всичките ви известия. **AAPS** чете само известията на поддържаните приложения за CGM и пренебрегва всички останали.
 
-    ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+    ![Достъпът до известията е разрешен за AAPS](../images/NotificationReader_AccessOn.png)
 
--   If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. След това се върнете на екрана за достъп до известията и го разрешете.
--   Readings appear in **AAPS** when the Dexcom app shows a new value.
+-   Ако **Разрешаване на достъпа до известията** (Allow notification access) е в сиво (*Контролира се от ограничена настройка* (Controlled by Restricted Setting)), Android го блокира, защото **AAPS** не е инсталиран от Play Store. Отворете информацията за приложението **AAPS** (продължително натискане на иконата на **AAPS** > **Информация за приложението** (App info)), докоснете менюто с трите точки горе вдясно и изберете **Разрешаване на ограничените настройки** (Allow restricted settings). След това се върнете на екрана за достъп до известията и го разрешете.
+-   Стойностите се появяват в **AAPS**, когато приложението Dexcom покаже нова стойност.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Ако известието на приложението Dexcom показва повече от едно число за глюкозата или нито едно, **AAPS** пропуска това известие.
 ```
 
 

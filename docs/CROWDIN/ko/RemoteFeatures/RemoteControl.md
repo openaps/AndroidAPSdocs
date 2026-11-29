@@ -7,8 +7,8 @@
 
 **AAPS**를 원격으로 관리하는 매우 효과적인 도구가 네 가지 있습니다:
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), mainly for following: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [SMS 명령](#RemoteControl_SMS-Commands) (팔로워 휴대폰은 Android 또는 iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (팔로워 장치는 Android 휴대폰이나 태블릿, 또는 Windows, Mac, Linux 컴퓨터; iPhone에서는 [앱을 직접 빌드](#aapsclient-iphone)합니다) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS 또는 다른 컴퓨터/장치), 주로 팔로우용: 그 섹션의 [클라이언트 제어](#client-master-control)에 대한 참고를 확인하십시오.  
+4) [스마트워치](#RemoteControl_smartwatches) (Android)
 
 처음 세 가지는 주로 보호자/부모에게 맞지만, 스마트워치는 보호자/부모**와** 당뇨병이 있는 성인 본인 모두에게 매우 유용합니다.
 
@@ -74,9 +74,9 @@ __AAPSClient__ apk를 팔로워 휴대폰에 설치했으면, Nightscout 15를 �
 
 - 같은 설정에 **Nightscout 액세스 토큰**을 입력하십시오. [여기](https://nightscout.github.io/nightscout/security/#create-a-token)의 안내를 따르십시오. **AAPS** 휴대폰에서는 **admin 토큰**을 사용하십시오: 이 토큰으로 **AAPS**가 팔로워 휴대폰마다 자체 토큰을 만듭니다.
 
-- Enable **Use websockets** on **both** phones. Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. Without them, **AAPSClient** can follow **AAPS** but cannot control it. 두 휴대폰 모두에서 웹소켓은 동기화도 빠르게 하지만, 배터리를 조금 더 사용합니다.
+- **두 휴대폰 모두**에서 **웹소켓 사용**을 켜십시오. **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다. 웹소켓이 없으면 **AAPSClient**는 **AAPS**를 팔로우할 수는 있지만 제어할 수는 없습니다. 두 휴대폰 모두에서 웹소켓은 동기화도 빠르게 하지만, 배터리를 조금 더 사용합니다.
 
-  Your Nightscout host must support websockets. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+  Nightscout 호스트가 웹소켓을 지원해야 합니다. 웹소켓 연결이 계속 끊기면 원격 제어가 작동하지 않습니다. [NSClient 문제 해결](../GettingHelp/TroubleshootingNsClient.md)을 참조하십시오.
 
 ![설정 > Nightscout URL, Nightscout 액세스 토큰, 웹소켓 사용이 있는 NSClientV3](../images/preferences/settings_nsclient.png)
 

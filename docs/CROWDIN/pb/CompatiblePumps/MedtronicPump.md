@@ -75,7 +75,7 @@ Ao configurar o AAPS para funcionar com a sua bomba Medtronic, você precisa def
 
 - **Número de série da Bomba**: Aparece na parte de trás da sua bomba e começa com SN. Digite somente os 6 números mostrados, sem nenhuma letra (por exemplo, 123456).
 - **Tipo de Bomba**: O modelo de bomba que você usa (por exemplo, 522). 
-- **Frequência da Bomba**: Há duas opções, conforme o local onde a sua bomba foi distribuída originalmente. Please check the [FAQ](#MedtronicPump-faq) if you are unsure which option to select: 
+- **Frequência da Bomba**: Há duas opções, conforme o local onde a sua bomba foi distribuída originalmente. Veja o [FAQ](#MedtronicPump-faq) se não tiver certeza de qual opção selecionar: 
     - para EUA e Canadá, a frequência usada é 916 MHz
     - para o resto do mundo, a frequência usada é 868 MHz
 - **Máxima Basal na Bomba (U/h)**: Deve ser igual ao valor definido na sua bomba (veja Configuração da bomba acima). Mais uma vez, escolha este valor com cuidado, pois ele define quanto o AAPS pode administrar pela sua taxa basal. Na prática, isso define a taxa basal temporária máxima. Por exemplo, definir este valor como quatro vezes a sua maior taxa basal padrão permite uma taxa basal temporária de 400%. O valor máximo permitido pela bomba é 34,9 unidades por hora.

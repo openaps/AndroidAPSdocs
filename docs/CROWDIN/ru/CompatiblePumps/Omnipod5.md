@@ -1,11 +1,11 @@
 (omnipod5)=
 # Omnipod 5
 
-These instructions are for using **Omnipod 5** pods with **AAPS**.
+Эти инструкции описывают, как использовать Pod **Omnipod 5** с **AAPS**.
 
 ```{admonition} In development
 :class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+Драйвер Omnipod 5 находится в разработке. Он еще не входит в выпущенную версию **AAPS** и работает только в тестовых сборках. Экраны и шаги на этой странице еще могут измениться до выпуска.
 ```
 
 ```{contents} Table of contents
@@ -14,245 +14,245 @@ The Omnipod 5 driver is in development. It is not part of a released **AAPS** ve
 ```
 
 (omnipod5-how-it-works)=
-## How AAPS uses Omnipod 5
+## Как AAPS работает с Omnipod 5
 
-The Omnipod 5 driver works in almost the same way as the [Omnipod DASH driver](../CompatiblePumps/OmnipodDASH.md):
+Драйвер Omnipod 5 работает почти так же, как [драйвер Omnipod DASH](../CompatiblePumps/OmnipodDASH.md):
 
-- **AAPS** connects to the pod over the phone's Bluetooth. No RileyLink or other bridge device is needed.
-- **AAPS** connects only to send a command (for example a bolus or a **TBR**) or to read the pod status, and disconnects right after.
-- **AAPS** controls the pod as a normal pump: it sets the basal rates, **TBRs**, boluses and **SMBs**. The pod's own automated mode is never used.
-- The doses and limits are the same as for DASH: boluses in 0.05 U steps, basal rates in 0.05 U/h steps (minimum 0.05 U/h), **TBRs** up to 30 U/h for up to 12 hours.
-- Extended boluses are not supported.
+- **AAPS** подключается к Pod через Bluetooth телефона. RileyLink или другое промежуточное устройство не нужно.
+- **AAPS** подключается только для того, чтобы отправить команду (например, болюс или **TBR**) или прочитать статус Pod, и сразу после этого отключается.
+- **AAPS** управляет Pod как обычной помпой: устанавливает базальные скорости, **TBR**, болюсы и **SMB**. Собственный автоматический режим Pod никогда не используется.
+- Дозы и пределы такие же, как у DASH: болюсы с шагом 0,05 ед, базальные скорости с шагом 0,05 ед/ч (минимум 0,05 ед/ч), **TBR** до 30 ед/ч на срок до 12 часов.
+- Пролонгированные болюсы не поддерживаются.
 
-The main difference with DASH is the **personal certificate**. **AAPS** needs it to pair with an Omnipod 5 pod. You get it once, before you activate your first pod, by signing in with your GitHub account (see [Get your Omnipod 5 certificate](#omnipod5-certificate)).
+Главное отличие от DASH — **личный сертификат**. Он нужен **AAPS** для сопряжения с Pod Omnipod 5. Вы получаете его один раз, до активации первого Pod, когда входите в свою учетную запись GitHub (см. [Получение сертификата Omnipod 5](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
 ## Что потребуется:
 
-- Omnipod 5 pods.
-- A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
-- A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
-- An internet connection on the phone the first time you activate a pod.
-- A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
+- Pod Omnipod 5.
+- Совместимый телефон Android с Bluetooth Low Energy (см. [Телефоны](../Getting-Started/Phones.md)).
+- Сборка **AAPS**, в которой есть драйвер Omnipod 5.
+- [Учетная запись GitHub](#omnipod5-github-account) с подтвержденным адресом электронной почты, созданная не менее 7 дней назад.
+- Подключение телефона к интернету при первой активации Pod.
+- Поддерживаемая [система непрерывного мониторинга глюкозы (CGM)](../Getting-Started/CompatiblesCgms.md), подключенная к **AAPS** как обычно.
 
-### Safety first
+### Безопасность прежде всего
 
-Do not connect **AAPS** to a pod for the first time without:
+Не подключайте **AAPS** к Pod в первый раз, если у вас нет:
 
-1. Spare pods (3 or more).
-2. Spare insulin and equipment for injections.
-3. A working Omnipod 5 controller or app, in case **AAPS** fails.
+1. запасных Pod (3 или больше);
+2. запасного инсулина и всего нужного для инъекций;
+3. работающего контроллера или приложения Omnipod 5 на случай, если **AAPS** не сработает.
 
-### The pod only talks to AAPS
+### Pod связывается только с AAPS
 
-The device that activates a pod is the only device that can control it. Once **AAPS** has activated a pod, you cannot use your Omnipod 5 controller or app with that pod. Keep your controller or app anyway, as a backup for the next pod.
+Устройство, которое активирует Pod, — единственное устройство, которое может им управлять. После того как **AAPS** активировал Pod, вы не можете использовать с этим Pod контроллер или приложение Omnipod 5. Все равно сохраните контроллер или приложение как запасной вариант для следующего Pod.
 
-### The pod keeps delivering insulin without AAPS
+### Pod продолжает подавать инсулин без AAPS
 
-On activation, **AAPS** programs the basal rates of your active [**Profile**](../SettingUpAaps/YourAapsProfile.md) on the pod. **TBRs** set by **AAPS** run for a limited time. If the phone loses contact with the pod, the pod goes back to these basal rates when the **TBR** ends.
+При активации **AAPS** программирует в Pod базальные скорости вашего активного [**Профиля**](../SettingUpAaps/YourAapsProfile.md). **TBR**, установленные **AAPS**, действуют ограниченное время. Если телефон теряет связь с Pod, Pod возвращается к этим базальным скоростям, когда **TBR** заканчивается.
 
-### Profile limits
+### Ограничения профиля
 
-The same limits as for DASH apply:
+Действуют те же ограничения, что и для DASH:
 
-- **AAPS** profiles only support basal rates that start on the full hour. A rate starting at 09:30 must be moved to 09:00 or 10:00.
-- Basal rates of 0 U/h are not supported in a **Profile**. Use a zero **TBR**, **Disconnect pump** or **Suspend loop** instead.
+- Профили **AAPS** поддерживают только базальные скорости, которые начинаются в начале часа. Скорость, которая начинается в 09:30, нужно перенести на 09:00 или 10:00.
+- Базальные скорости 0 ед/ч в **Профиле** не поддерживаются. Вместо этого используйте нулевой **TBR**, **Отключить помпу** или **Приостановить цикл**.
 
 (omnipod5-select)=
-## Select Omnipod 5 in AAPS
+## Выбор Omnipod 5 в AAPS
 
 1. Откройте **меню** (☰) в левом верхнем углу главного экрана и выберите **Конфигурация**.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
-3. The **Omnipod 5** card now shows two buttons:
-   - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
-   - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
+2. Нажмите **Помпа** и выберите **Omnipod 5** (*«Интеграция с помпой Omnipod 5.»*).
+3. На карточке **Omnipod 5** теперь две кнопки:
+   - **Настройки** открывает [настройки Omnipod 5](#omnipod5-settings).
+   - **Открыть модуль** открывает [экран помпы Omnipod 5](#omnipod5-pump-screen).
 
-![The Omnipod 5 plugin selected in Configuration > Pump](../images/v4/Pumps/omnipod5_enabled.png)
+![Модуль Omnipod 5 выбран в разделе «Конфигурация > Помпа»](../images/v4/Pumps/omnipod5_enabled.png)
 
 (omnipod5-pump-screen)=
-## The Omnipod 5 pump screen
+## Экран помпы Omnipod 5
 
-Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod 5** card. This is where you activate and deactivate pods, refresh the pod status and look at the pod history.
+Откройте его через **Управление** > **Помпа** или кнопкой **Открыть модуль** на карточке **Omnipod 5**. Здесь вы активируете и деактивируете Pod, обновляете статус Pod и смотрите историю Pod.
 
-Without an active pod, the **Pod Status** field shows **No Active Pod** and the **Activate Pod** button is shown:
+Без активного Pod в поле **Статус Pod** указано **Нет активных Pod** и видна кнопка **Активировать Pod**:
 
-![The Omnipod 5 pump screen without an active pod](../images/v4/Pumps/omnipod5_pump_screen.png)
+![Экран помпы Omnipod 5 без активного Pod](../images/v4/Pumps/omnipod5_pump_screen.png)
 
-With an active pod, the screen shows the pod information and the **Deactivate Pod** button:
+С активным Pod на экране видна информация о Pod и кнопка **Деактивировать Pod**:
 
-![The Omnipod 5 pump screen with an active pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
+![Экран помпы Omnipod 5 с активным Pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
 
-The fields and buttons are the same as on the DASH pump screen: see [Fields](#omnipod-dash-tab) and the button list below it. A few notes:
+Поля и кнопки такие же, как на экране помпы DASH: см. [Поля](#omnipod-dash-tab) и список кнопок под ним. Несколько замечаний:
 
-- **Delivery Status** is only shown in engineering mode builds.
-- **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
-- There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- **Статус подачи** виден только в сборках с режимом отладки.
+- В поле **Резервуар** указано *Осталось более 50,00 ед*, пока в Pod не останется меньше 50 единиц. После этого показано точное количество.
+- После сбоя Pod в поле **Уведомление PDM** показан сбой так, как его показало бы приложение Omnipod 5, например *Обнаружена закупорка*, *В Pod закончился инсулин*, *Срок работы Pod истек*, *Pod отключился* или *Ошибка Pod*.
+- Кнопки для приостановки Pod нет. Чтобы остановить подачу инсулина на время, установите нулевой **TBR**.
 
-The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
+Значок **Настройки** (шестеренка) в правом верхнем углу открывает [настройки Omnipod 5](#omnipod5-settings).
 
 (omnipod5-certificate)=
-## Get your Omnipod 5 certificate
+## Получение сертификата Omnipod 5
 
-**AAPS** needs a personal certificate to pair with Omnipod 5 pods. You get it once, by signing in with GitHub. After that, you can activate new pods without an internet connection.
+Для сопряжения с Pod Omnipod 5 **AAPS** нужен личный сертификат. Вы получаете его один раз, когда входите через GitHub. После этого вы можете активировать новые Pod без подключения к интернету.
 
-You do not have to start this step yourself: when you press **Activate Pod** and no certificate is installed yet, **AAPS** opens the **Import certificate** screen first.
+Вам не нужно начинать этот шаг самим: когда вы нажимаете **Активировать Pod**, а сертификат еще не установлен, **AAPS** сначала открывает экран **Импорт сертификата**.
 
 (omnipod5-github-account)=
-### Your GitHub account
+### Ваша учетная запись GitHub
 
-Use the GitHub account you use to build **AAPS**. The account must:
+Используйте ту учетную запись GitHub, с которой вы собираете **AAPS**. Учетная запись должна:
 
-- have a **verified e-mail address**: you must have clicked the confirmation link that GitHub sent you,
-- be at least **7 days old**.
+- иметь **подтвержденный адрес электронной почты**: вы должны были нажать ссылку подтверждения, которую вам прислал GitHub;
+- быть создана не менее **7 дней назад**.
 
-If you do not have a GitHub account yet, see [Building AAPS](../SettingUpAaps/BuildingAaps.md). Create it at least a week before you plan to start with Omnipod 5.
+Если у вас еще нет учетной записи GitHub, см. [Сборка AAPS](../SettingUpAaps/BuildingAaps.md). Создайте ее не меньше чем за неделю до того, как вы планируете начать работу с Omnipod 5.
 
 ### Шаги
 
-1. Make sure the phone is connected to the internet. Open the Omnipod 5 pump screen and press **Activate Pod**.
+1. Убедитесь, что телефон подключен к интернету. Откройте экран помпы Omnipod 5 и нажмите **Активировать Pod**.
 
-   If there is no internet connection, **AAPS** shows *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.* Connect the phone to the internet and press **Try again**.
+   Если подключения к интернету нет, **AAPS** показывает *Не удалось подключиться. Для получения сертификата Omnipod 5 нужно подключение к интернету.* Подключите телефон к интернету и нажмите **Повторить попытку**.
 
-   ![The Import certificate screen without an internet connection](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
+   ![Экран «Импорт сертификата» без подключения к интернету](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
 
-2. The **Import certificate** screen opens and loads the **Connect O5 to AAPS** page. Read it and press **Sign in with GitHub**.
+2. Открывается экран **Импорт сертификата**, и на нем загружается страница **Connect O5 to AAPS**. Прочитайте ее и нажмите **Sign in with GitHub** (войти через GitHub).
 
-   Your GitHub login is only used for this step. It is not stored by **AAPS**.
+   Ваши данные для входа в GitHub используются только на этом шаге. **AAPS** их не сохраняет.
 
-   ![The Connect O5 to AAPS page](../images/v4/Pumps/omnipod5_certificate_github.png)
+   ![Страница Connect O5 to AAPS](../images/v4/Pumps/omnipod5_certificate_github.png)
 
-3. The GitHub sign-in page opens: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager is the service that issues your certificate. Enter your GitHub username or e-mail address and your password, and press **Sign in**.
+3. Открывается страница входа GitHub: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager — это сервис, который выдает ваш сертификат. Введите имя пользователя GitHub или адрес электронной почты и пароль, затем нажмите **Sign in**.
 
-   ![The GitHub sign-in page](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
+   ![Страница входа GitHub](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
 
-4. If you use two-factor authentication on GitHub, confirm the sign-in the way you usually do. For example, open the GitHub Mobile app and enter the digits shown on the phone.
+4. Если в GitHub вы используете двухфакторную аутентификацию, подтвердите вход так, как вы делаете это обычно. Например, откройте приложение GitHub Mobile и введите цифры, которые показаны на телефоне.
 
-   ![The GitHub two-factor authentication page](../images/v4/Pumps/omnipod5_certificate_2fa.png)
+   ![Страница двухфакторной аутентификации GitHub](../images/v4/Pumps/omnipod5_certificate_2fa.png)
 
-5. For a moment, *You are being redirected to the authorized application* is shown. Wait: you do not need to tap the link.
+5. На короткое время появляется *You are being redirected to the authorized application*. Подождите: нажимать на ссылку не нужно.
 
-   ![The redirect page](../images/v4/Pumps/omnipod5_certificate_redirect.png)
+   ![Страница перенаправления](../images/v4/Pumps/omnipod5_certificate_redirect.png)
 
-6. **AAPS** shows *Omnipod 5 certificate imported* and the activation wizard opens at the **Fill Pod** step. Continue with [Activate Pod](#omnipod5-activate-pod), step 2.
+6. **AAPS** показывает *Сертификат Omnipod 5 импортирован*, и мастер активации открывается на шаге **Заполнить Pod**. Продолжайте с шага 2 раздела [Активация Pod](#omnipod5-activate-pod).
 
-GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) with *user:email* scope was authorized for your account. This is expected: the service only reads your e-mail address to check your account.
+GitHub присылает вам письмо о том, что для вашей учетной записи авторизовано стороннее приложение (*OSAID Keymanager*) с областью доступа *user:email*. Так и должно быть: сервис только читает ваш адрес электронной почты, чтобы проверить учетную запись.
 
-![The GitHub e-mail after signing in](../images/v4/Pumps/omnipod5_certificate_github_email.png)
+![Письмо от GitHub после входа](../images/v4/Pumps/omnipod5_certificate_github_email.png)
 
 ```{admonition} New phone or reinstall
 :class: note
-The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+Сертификат хранится на телефоне в зашифрованном виде. Он не входит в экспорт настроек. После переустановки **AAPS** или на новом телефоне **AAPS** попросит вас снова войти через GitHub, когда вы в следующий раз нажмете **Активировать Pod**. Убедитесь, что в этот момент телефон подключен к интернету.
 ```
 
 (omnipod5-activate-pod)=
 ## Activate Pod
 
-1. Open the Omnipod 5 pump screen (**Manage** > **Pump**) and press **Activate Pod**.
+1. Откройте экран помпы Omnipod 5 (**Управление** > **Помпа**) и нажмите **Активировать Pod**.
 
-   The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
+   В первый раз **AAPS** сначала попросит вас [получить сертификат](#omnipod5-certificate).
 
    Если вы еще ни разу не активировали **профиль** в **AAPS**, мастер сначала покажет шаг **Требуется профиль**: выберите профиль, который будет применен при активации, и продолжите.
 
-2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. Пока не снимайте колпачок с иглы Pod.
+2. На шаге **Заполнить Pod** заполните новый Pod инсулином на 3 дня, **не меньше 80 единиц**. Дождитесь двух звуковых сигналов от Pod: они значат, что заполнено минимум 80 единиц. Полностью опустошите шприц для заполнения, даже после двух звуковых сигналов. Пока не снимайте колпачок с иглы Pod.
 
-   ***NOTE:** Priming the pod uses about 3-10 units. Keep this in mind when you calculate the insulin you need for 3 days.*
+   ***ПРИМЕЧАНИЕ:** На заполнение (прайм) Pod уходит примерно 3–10 единиц. Помните об этом, когда рассчитываете количество инсулина на 3 дня.*
 
-   Keep the new pod close to the phone and press **Next**.
+   Держите новый Pod рядом с телефоном и нажмите **Далее**.
 
-   ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
+   ![Шаг «Заполнить Pod»](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. Если вы используете в **AAPS** больше одного инсулина, показывается шаг **Укажите инсулин**. **Will be activated** shows the insulin **AAPS** will use. Если вы заполнили Pod другим инсулином, нажмите **Изменить** и выберите его. Когда активация завершится, **AAPS** выполнит **переключение профиля** с этим инсулином. Нажмите **Далее**.
+3. Если вы используете в **AAPS** больше одного инсулина, показывается шаг **Укажите инсулин**. В поле **Будет активирован** показан инсулин, который будет использовать **AAPS**. Если вы заполнили Pod другим инсулином, нажмите **Изменить** и выберите его. Когда активация завершится, **AAPS** выполнит **переключение профиля** с этим инсулином. Нажмите **Далее**.
 
    ![Шаг «Укажите инсулин»](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. На шаге **Инициализировать Pod** **AAPS** выполняет сопряжение с новым Pod и заполняет его (прайм). You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. Нажмите **Далее**.
+4. На шаге **Инициализировать Pod** **AAPS** выполняет сопряжение с новым Pod и заполняет его (прайм). Вы услышите щелчок, а затем серию тикающих звуков, пока Pod сам выполняет заполнение (прайм). Когда это закончится, появится кнопка **Далее**. Нажмите **Далее**.
 
-   ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
+   ![Шаг «Инициализировать Pod» во время сопряжения](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![Шаг «Инициализировать Pod» после завершения](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
-   If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+   Если показана ошибка, например *Ошибка сканирования* или *Найдено слишком много подов*, нажмите **Повторить**. При ошибке *Найдено слишком много подов* сначала отойдите от других Pod, которые ждут активации.
 
-5. Если вы ведете учет мест установки помпы в **AAPS** (**Места установки помпы** в настройках [Места установки](#Aapsscreens-site-rotation)), показывается шаг **Место установки**. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. Если вы ведете учет мест установки помпы в **AAPS** (**Места установки помпы** в настройках [Места установки](#Aapsscreens-site-rotation)), показывается шаг **Место установки**. Нажмите на схеме тела место, куда вы установите Pod, и нажмите **Далее** или нажмите **Пропустить**.
 
    ![Шаг «Место установки»](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
-6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
+6. Подготовьте место инфузии: вымойте руки, очистите кожу водой с мылом или спиртовой салфеткой и дайте ей полностью высохнуть.
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. Нажмите **Далее**.
+   На шаге **Подключить Pod** снимите с Pod колпачок с иглы. Если катетер или что-то другое выступает из Pod, **ОСТАНОВИТЕСЬ**: нажмите **Отменить** и начните заново с новым Pod. Если все выглядит нормально, снимите защиту с клейкого слоя и приклейте Pod на выбранное место. Нажмите **Далее**.
 
-   ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
+   ![Шаг «Подключить Pod»](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
-7. A dialog asks you to confirm: *When you press OK, the cannula will be inserted.* **Press OK only when the pod is attached to your body.**
+7. Появляется диалог с просьбой подтвердить: *При нажатии OK будет установлен катетер.* **Нажимайте OK только тогда, когда Pod уже приклеен к телу.**
 
-   ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
+   ![Подтверждение перед установкой катетера](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. На шаге **Вставить катетер** **AAPS** задает ваш график базала, и Pod вводит катетер. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. Нажмите **Далее**.
+8. На шаге **Вставить катетер** **AAPS** задает ваш график базала, и Pod вводит катетер. Это может занять 1–2 минуты. Когда катетер установлен, появляется кнопка **Далее**. Нажмите **Далее**.
 
-   ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
+   ***ПРИМЕЧАНИЕ:** Если перед установкой катетера собрать кожу в складку рядом с Pod, катетер войдет легче.*
 
-   ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
+   ![Шаг «Вставить катетер» в процессе](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![Шаг «Вставить катетер» после завершения](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. Показан шаг **Pod активирован**. Check that the cannula has been inserted correctly. Change the pod if you think it has not. Нажмите **Готово**.
+9. Показан шаг **Pod активирован**. Проверьте, что катетер установлен правильно. Если вы думаете, что нет, замените Pod. Нажмите **Готово**.
 
-   ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
+   ![Шаг «Pod активирован»](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
-10. The pump screen now shows your active pod, with **Pod Status** *Running*. **Activate Pod** is replaced by **Deactivate Pod**: you must deactivate the active pod before you can activate a new one.
+10. Теперь экран помпы показывает ваш активный Pod, в поле **Статус Pod** указано *Выполняется*. Вместо кнопки **Активировать Pod** теперь видна кнопка **Деактивировать Pod**: прежде чем активировать новый Pod, нужно деактивировать активный.
 
-    ***NOTE:** Export your settings after each pod activation, and copy the file to a safe place off your phone (see [Export settings](../Maintenance/ExportImportSettings.md)).*
+    ***ПРИМЕЧАНИЕ:** После каждой активации Pod экспортируйте настройки и скопируйте файл в надежное место вне телефона (см. [Экспорт настроек](../Maintenance/ExportImportSettings.md)).*
 
-If an activation stopped after the pod was primed, pressing **Activate Pod** continues from the **Attach Pod** step.
+Если активация остановилась после заполнения Pod, кнопка **Активировать Pod** продолжит ее с шага **Подключить Pod**.
 
 (omnipod5-daily-use)=
-## Deactivating, alerts and pod history
+## Деактивация, оповещения и история Pod
 
-These work in the same way as with DASH:
+Это работает так же, как с DASH:
 
-- [Deactivate Pod](#omnipod-dash-deactivate-pod), and [Discarding a pod](#omnipod-dash-discard-pod) when the pod no longer responds.
-- [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
-- [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
-- [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [Деактивация Pod](#omnipod-dash-deactivate-pod) и [Сброс Pod](#omnipod-dash-discard-pod), когда Pod больше не отвечает.
+- [Возобновление подачи инсулина](#omnipod-dash-resuming-insulin-delivery), когда подача осталась приостановленной после **Переключения профиля**.
+- [Отключение звуковых оповещений Pod](#omnipod-dash-silencing-pod-alerts) для оповещений об окончании срока работы и о низком уровне в резервуаре.
+- [Просмотр истории Pod](#omnipod-dash-view-pod-history), включая небольшие болюсы *Коррекция базала*, которые драйвер отправляет сам.
 
-A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
+Срок работы Pod истекает через 72 часа после активации (**Срок действия Pod истекает**). Pod продолжает подавать инсулин в течение дополнительного периода 8 часов и останавливается в момент **Полная остановка Pod**, через 80 часов после активации.
 
 (omnipod5-settings)=
-## Omnipod 5 settings
+## Настройки Omnipod 5
 
-Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
+Откройте их значком **Настройки** (шестеренка) на экране помпы Omnipod 5 или кнопкой **Настройки** на карточке **Omnipod 5** в разделе **Конфигурация** > **Помпа**.
 
-The settings are the same as the DASH settings, in three sections:
+Настройки такие же, как настройки DASH, в трех разделах:
 
-- [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
-- **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
+- [Звуковые сигналы подтверждения](#omnipod-dash-settings): звуковые сигналы Pod для болюса, базала, **SMB** и **TBR**.
+- **Оповещения**: напоминание об окончании срока работы, оповещение об окончании срока работы и оповещение о низком уровне в резервуаре. Если вы меняете их, когда Pod активен, **AAPS** отправляет новые настройки оповещений в Pod.
+- **Уведомления**: подает ли **AAPS** звуковой сигнал, когда не уверен, что **TBR**, **SMB** или болюс были введены, и когда подача приостановлена.
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+Раздела **Дополнительные настройки** нет: сопряжение Bluetooth (bonding) для Omnipod 5 недоступно.
 
 (omnipod5-troubleshooting)=
 ## Устранение неполадок
 
-Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
+Большинство проблем такие же, как с DASH: см. [Устранение неполадок](#omnipod-dash-troubleshooting) и [Проблемы с Bluetooth](../GettingHelp/BluetoothTroubleshooting.md). Далее описаны проблемы, которые есть только у Omnipod 5.
 
-### Certificate problems
+### Проблемы с сертификатом
 
-- *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
-- The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
-- *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
-- *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *Не удалось подключиться. Для получения сертификата Omnipod 5 нужно подключение к интернету.*: подключите телефон к интернету и нажмите **Повторить попытку**.
+- GitHub отказывает во входе: проверьте, что адрес электронной почты вашей учетной записи GitHub подтвержден и что учетная запись создана не менее 7 дней назад.
+- *Ошибка импорта сертификата* или *Не удалось импортировать сертификат. Повторите попытку.*: вернитесь на экран помпы и снова нажмите **Активировать Pod**.
+- *WebView на этом устройстве не поддерживает передачу сертификата.*: обновите **Android System WebView** в Google Play и попробуйте снова.
 
-### Uncertain commands
+### Неподтвержденные команды
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+Если телефон теряет связь с Pod во время отправки команды, **AAPS** может не знать, была ли команда выполнена. Тогда он показывает уведомление, например *Не удалось проверить, выполнен ли болюс SMB (0,55 ед). Обновите статус Pod, чтобы подтвердить или опровергнуть эту команду.*
 
-Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
+Когда Pod будет в зоне связи, нажмите **Обновить** на экране помпы Omnipod 5. Пока неподтвержденная команда не подтверждена или не опровергнута, **AAPS** не отправляет новые болюсы и **TBR** (*Предыдущую дозу не удалось подтвердить с Pod, поэтому новая доза не отправлена.*).
 
-### Pod faults
+### Сбои Pod
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Подача инсулина остановлена. Замените Pod. Check your BG.*
+При сбое Pod прекращает подачу инсулина и подает звуковые сигналы. **AAPS** показывает уведомление с кодом сбоя. Поле **Уведомление PDM** на экране помпы сообщает, что произошло, так же, как приложение Omnipod 5, например *Обнаружена закупорка. Подача инсулина остановлена. Замените Pod. Проверьте ГК.*
 
 Проверьте уровень глюкозы крови, затем [деактивируйте Pod](#omnipod-dash-deactivate-pod) и активируйте новый. Вышедший из строя Pod нельзя использовать снова.
 
 (omnipod5-help)=
 ## Куда обращаться за помощью
 
-The Omnipod 5 driver is made by volunteers. Read this page and the [Omnipod DASH page](../CompatiblePumps/OmnipodDASH.md) first. Then ask in the *#AAPS* channel on **Discord** ([invite link](https://discord.gg/4fQUWHZ4Mw)) or see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md). Report bugs on [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) with your [log files](../GettingHelp/AccessingLogFiles.md).
+Драйвер Omnipod 5 сделан волонтерами. Сначала прочитайте эту страницу и [страницу Omnipod DASH](../CompatiblePumps/OmnipodDASH.md). Затем задайте вопрос в канале *#AAPS* на **Discord** ([ссылка-приглашение](https://discord.gg/4fQUWHZ4Mw)) или см. [Где получить помощь?](../GettingHelp/WhereCanIGetHelp.md). Сообщайте об ошибках в [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) и прикладывайте свои [файлы журналов](../GettingHelp/AccessingLogFiles.md).

@@ -30,7 +30,7 @@
 
 Android дає кожній версії системи **рівень API** — це число, яке використовують застосунки. Наприклад, рівень API 30 — це Android 11. Таблиця нижче використовує рівні API з даних про версії AAPS. Версія AAPS у кожному рядку — це значення, вказане для показаного рівня API. Це не повний список версій, які ви можете встановити.
 
-To choose an AAPS version for your phone, use the [Android version guidance in the Release Notes](#maintenance-android-version-aaps-version).
+Щоб вибрати версію AAPS для вашого телефону, скористайтеся [порадами щодо версій Android у Примітках до випуску](#maintenance-android-version-aaps-version).
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>

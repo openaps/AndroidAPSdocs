@@ -4,58 +4,58 @@ Freestyle Libre 3 (FSL3) 需要特殊设置才能将血糖值传输至AAPS系统
 
 ![FL3](../images/libre3/libre3_juggluco_xdrip_data_flow.jpeg)
 
-以下实现方法需配合使用独立应用程序Juggluco。 It uses Juggluco to receive raw, 1-minute interval data from the sensor which is then passed to xDrip or AAPS. 新传感器既可通过Libre 3应用程序启动，也可直接在Juggluco中激活。以下指南说明了使用Juggluco应用程序启动传感器的流程。若传感器启动时已登录Libreview账户，接收端可在Juggluco和Libre 3应用之间切换使用。
+以下实现方法需配合使用独立应用程序Juggluco。此方法使用 Juggluco 从传感器接收 1 分钟间隔的原始数据，然后把数据传给 xDrip 或 AAPS。新传感器既可通过Libre 3应用程序启动，也可直接在Juggluco中激活。以下指南说明了使用Juggluco应用程序启动传感器的流程。若传感器启动时已登录Libreview账户，接收端可在Juggluco和Libre 3应用之间切换使用。
 
 当传感器通过Libre 3应用启动时，Juggluco也可将数据传输至LibreView平台，以便与医疗保健提供者共享。
 
-Within xDrip the sensor can be calibrated in the range of -40 mg/dL to +20 mg/dL (-2.2 mmol/L to +1.1 mmol/L) to compensate for differences between a manual meter reading and the sensor readings.
+在 xDrip 中，可以在 -40 mg/dL 至 +20 mg/dL（-2.2 mmol/L 至 +1.1 mmol/L）的范围内校准传感器，以补偿手动血糖仪读数与传感器读数之间的差异。
 
-## Method 1: use 1-minute readings directly
-**AAPS** is tailored for 5-minute readings. Therefore processing 1-minute values has occasional limitations.
+## 方法 1：直接使用 1 分钟读数
+**AAPS** 是为 5 分钟读数设计的。因此，处理 1 分钟数值有时会有局限。
 
-See [here](#juggluco-to-aaps).
+请参见[此处](#juggluco-to-aaps)。
 
 
-## Method 2: convert 1-minute readings into 5-minute values via xDrip
-This method uses Juggluco to receive raw, 1-minute interval data from the sensor which is then passed to xDrip to be smoothed into 5-minute interval data to be passed to AAPS.
+## 方法 2：通过 xDrip 把 1 分钟读数转换为 5 分钟数值
+此方法使用 Juggluco 从传感器接收 1 分钟间隔的原始数据，然后把数据传给 xDrip，由 xDrip 平滑为 5 分钟间隔的数据，再传给 AAPS。
 
 ### 步骤 1：设置 Juggluco
 从[此处](https://www.juggluco.nl/Juggluco/download.html)下载并安装 Juggluco 应用程序。按照[此处](https://www.juggluco.nl/Juggluco/libre3/)的说明进行操作
 
-Make sure you send the glucose values to xDrip: In Juggluco's settings you can configure Juggluco to send its glucose value to other apps. Juggluco can send three types of such broadcasts: The **Patched Libre broadcast** was originally used by the patched Librelink app and can be used to send glucose values to xDrip.
+请确保您把血糖值发送到 xDrip：在 Juggluco 的设置中，您可以设置 Juggluco 把血糖值发送给其他应用。 Juggluco 可以发送三种这样的广播：**Patched Libre broadcast** 最初由修改版 Librelink 应用使用，可用于把血糖值发送给 xDrip。
 
 ### 步骤 2：设置 xDrip
 
-The blood glucose values are received by the xDrip app on the smartphone.
+智能手机上的 xDrip 应用接收血糖值。
 
-- If not already set up then download [xDrip](https://github.com/NightscoutFoundation/xDrip) and follow the instructions on [xDrip settings page](../CompatibleCgms/xDrip.md).
-- In xDrip select "Libre2 (patched app)" as data source.
+- 如果还没有设置，请下载 [xDrip](https://github.com/NightscoutFoundation/xDrip)，并按照 [xDrip 设置页面](../CompatibleCgms/xDrip.md)上的说明操作。
+- 在 xDrip 中选择 "Libre2 (patched app)" 作为数据来源。
 - 如有需要，请在"较少使用的设置→额外日志设置→日志记录额外标签"下输入"BgReading:d,xdrip libre_receiver:v"。这将记录额外的错误信息以便故障排除。
 
-![xDrip LibreLink logging](../images/Libre2_Tags.png)
+![xDrip LibreLink 日志](../images/Libre2_Tags.png)
 
-- Technically, the current blood sugar value is transmitted to xDrip every minute. 默认情况下，加权平均滤波器会基于过去25分钟的数据计算平滑值。您可通过NFC扫描功能菜单调整该时段参数。
+- 从技术上讲，当前血糖值每分钟传输到 xDrip 一次。默认情况下，加权平均滤波器会基于过去25分钟的数据计算平滑值。您可通过NFC扫描功能菜单调整该时段参数。
 
   → 汉堡菜单 → 设置 → NFC 扫描功能 → 使用 xxx 方法时平滑 libre 3 数据
 
-  ![xDrip advanced settings Libre 2 & raw values](../images/libre3/xDrip_Libre3_Smooth.png)
+  ![xDrip Libre 2 高级设置和原始值](../images/libre3/xDrip_Libre3_Smooth.png)
 
 
 
 ### 步骤3：在xDrip中启动传感器
 
-In xDrip start the sensor with "Start Sensor" and "not today". 无需将手机紧贴传感器。实际上，"启动传感器"功能并不会真正启动任何Libre 3传感器，也不会与其产生任何物理交互。 This is simply to indicate xDrip that a new sensor is delivering blood sugar levels. If available, enter two blood-measured values for the initial calibration. Now the blood glucose values should be displayed in xDrip every 5 minutes. 若因手机距离过远导致数值遗漏，系统将不会进行数据回填。
+在 xDrip 中用 "Start Sensor" 和 "not today" 启动传感器。无需将手机紧贴传感器。实际上，"启动传感器"功能并不会真正启动任何Libre 3传感器，也不会与其产生任何物理交互。这只是告诉 xDrip 有一个新传感器正在提供血糖值。如果可以，请输入两个指血测量值作为初始校准。现在 xDrip 中应每 5 分钟显示一次血糖值。若因手机距离过远导致数值遗漏，系统将不会进行数据回填。
 
 如果仍然没有数据，请至少等待15-20分钟。
 
-After a sensor change xDrip will automatically detect the new sensor and will delete all calibration data. You may check your blood glucose after activation and make a new initial calibration.
+更换传感器后，xDrip 会自动识别新传感器，并删除所有校准数据。激活后您可以检查血糖，并重新进行一次初始校准。
 
-### Step 4: Configure AAPS
+### 步骤 4：配置 AAPS
 
-- See [here](#juggluco-to-xdrip) and come back.
+- 请参见[此处](#juggluco-to-xdrip)，然后回到本页。
 
-- If **AAPS** does not receive BG values when phone is in airplane mode, use "Identify receiver"
-- Turn off Smoothing (done in xDrip already)
+- 如果手机处于飞行模式时 **AAPS** 收不到血糖值，请使用 "Identify receiver"
+- 关闭平滑（xDrip 中已经平滑过）
 
 ## 后续传感器更换
 
@@ -69,7 +69,7 @@ After a sensor change xDrip will automatically detect the new sensor and will de
 
 ![Terminate sensor](../images/libre3/step_14.jpg)
 
-Note: When two sensors are active Juggluco will send the most recent value from either sensor to xDrip. If the sensors are not calibrated to read BG similarly, this may result in jumpy BG values being reported to xDrip. 如果不慎终止了错误的传感器，只需重新扫描该传感器即可重新激活。
+注意：当有两个传感器同时工作时，Juggluco 会把两个传感器中最新的数值发送给 xDrip。如果两个传感器读出的血糖值不相近（没有校准一致），xDrip 收到的血糖值可能会来回跳动。如果不慎终止了错误的传感器，只需重新扫描该传感器即可重新激活。
 
 ## 在Libre 3和Juggluco应用之间切换传感器
 
@@ -86,7 +86,7 @@ Note: When two sensors are active Juggluco will send the most recent value from 
 (libre3-experiences-and-troubleshooting)=
 ## 经验和故障排除
 
-### 排查Libre3与Juggluco连接问题
+### 排查 Libre3 -> Juggluco 连接问题
 
 - 请确保您使用的是最新版Juggluco应用
 - 请按照本指南检查您的设置
@@ -99,4 +99,4 @@ Note: When two sensors are active Juggluco will send the most recent value from 
 
 原始说明：[jkaltes 网站](https://www.juggluco.nl/Juggluco/libre3/)
 
-Additional GitHub repo: [GitHub link](https://github.com/maheini/FreeStyle-Libre-3-patch)
+其他 GitHub 仓库：[GitHub 链接](https://github.com/maheini/FreeStyle-Libre-3-patch)
