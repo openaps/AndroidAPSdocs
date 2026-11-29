@@ -23,7 +23,7 @@ Vanaf **AAPS** versie 4 werkt **AAPSClient** op Android-telefoons en -tablets, o
 
 **AAPSClient** ziet eruit en werkt als **AAPS**, maar heeft **geen eigen loop**:
 
-- Het bevat **geen APS-algoritme**, geen **Doelen** en **geen pompdrivers**: het doseert nooit zelf.
+- Het bevat **geen APS-algoritme**, geen **leerdoelen** en **geen pompdrivers**: het doseert nooit zelf.
 - De plugins die alleen de hoofdapp gebruikt (**SMS Commando's**, **Tidepool**, **Open Humans**), zitten er ook niet in.
 - Wat het *wel* bevat: synchronisatie met **NSClientV3**, de BG-bron plugins, **xDrip+**-uitzending en de koppelingen met **Wear OS** / **Garmin**: alles wat nodig is om te volgen en opdrachten door te sturen. Een **Garmin**-horloge dat met een client verbonden is, kan de gegevens tonen. Maar koolhydraten die het verstuurt, worden niet ingevoerd, en het kan de pomp niet verbinden of loskoppelen: de client toont een melding, en je voert ze in **AAPS** in.
 
@@ -69,11 +69,11 @@ Er is geen **AAPSClient** in de App Store en geen kant-en-klaar bestand om te do
 
 De iPhone-versie koppelt met de master net als de andere versies. Anders dan de computerversies kan de iPhone de QR-code van de master scannen met zijn camera.
 
-## Eerste start: een kortere Setup Wizard
+## Eerste start: een kortere Installatiewizard
 
-Bij de eerste start doorloopt **AAPSClient** dezelfde **Setup Wizard** die je kent van **AAPS**, maar met veel minder stappen: op een volger stel je geen profiel, insuline, pomp, APS of doelen in:
+Bij de eerste start doorloopt **AAPSClient** dezelfde **Installatiewizard** die je kent van **AAPS**, maar met veel minder stappen: op een volger stel je geen profiel, insuline, pomp, APS of leerdoelen in:
 
-1. **Welkom**, **licentieovereenkomst**, **Machtigingen** en **Hoofdwachtwoord**: hetzelfde als in de hoofdapp, zie de [Setup Wizard van AAPS](../SettingUpAaps/SetupWizard.md).
+1. **Welkom**, **licentieovereenkomst**, **Machtigingen** en **Hoofdwachtwoord**: hetzelfde als in de hoofdapp, zie de [Installatiewizard van AAPS](../SettingUpAaps/SetupWizard.md).
 2. De client vraagt **niet** naar de **eenheden** of de **LAAG/HOOG grens**: die neemt hij over van de AAPS-telefoon zodra hij met Nightscout verbonden is. Je kunt ze later zien in **Instellingen**, waar een klein **telefoonicoon** laat zien dat ze [gesynchroniseerd zijn met de AAPS-telefoon](#client-master-config-prefs). Je kunt ze alleen bewerken als de master bereikbaar is.
 3. **Instellen vanaf de master**: open op de master **Beheren → Geautoriseerde clients**, voeg deze telefoon toe met een **QR-code** en tik hier op **Scan de QR-code**. Eén scan stelt Nightscout in met een eigen token voor deze telefoon en, met een code die koppelt, koppelt hij ook de telefoon. De telefoon neemt ook de naam over waarmee hij op de master is toegevoegd, als naam van dit exemplaar (letters met accenten worden gewone letters, "Miloš" wordt "Milos"). **Na de scan is het instellen klaar**: de wizard sluit, omdat de volgende stappen alleen zouden laten zien wat de code al heeft gedaan. Heb je geen QR-code? Sla deze stap dan over. (Niet op een computer: die heeft geen camera, zie [De app downloaden](#aapsclient-platforms).)
 
@@ -117,7 +117,7 @@ Het startscherm van de client is een kopie van de gevolgde loop:
 - **BG, grafieken, IOB/COB en profiel** komen van Nightscout, precies zoals de master ze heeft geüpload.
 - De getoonde **loopstatus** is die van de **master** (een client heeft geen eigen loop). Zolang de client de bedrijfsmodus van de master nog niet van Nightscout heeft ontvangen, toont de chip voor de bedrijfsmodus een **vraagteken** (onbekend).
 - De **statuskaart** toont het reservoir en de batterij van de **gevolgde pomp** en de batterij van de uploader, uit de apparaatstatus in Nightscout. Een client heeft geen pomp, dus er is nergens in de app een eigen pompstatus of pompbeheer.
-- De onderste balk toont **Behandelingen**, **Scènes** en **Beheren** zodra de client gekoppeld is (vóór het koppelen alleen **Beheren**). Er zijn geen tabbladen voor de pomp of de doelen.
+- De onderste balk toont **Behandelingen**, **Scènes** en **Beheren** zodra de client gekoppeld is (vóór het koppelen alleen **Beheren**). Er zijn geen tabbladen voor de pomp of de leerdoelen.
 
 ## Behandelingen en acties
 
