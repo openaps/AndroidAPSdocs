@@ -1,54 +1,54 @@
 (github-fork)=
 
-# Browser build – Step 1: Create your GitHub fork
+# Selainrakennus – vaihe 1: Luo GitHub-fork
 
 ```{note}
-This is **Step 1** of the [Browser build](BrowserBuild.md).
+Tämä on [selainrakennuksen](BrowserBuild.md) **vaihe 1**.
 ```
 
-You will need to store your personal Android Java Key and Google Drive information as secrets in GitHub (later in the process, we will explain how).
+Sinun on tallennettava henkilökohtainen Android Java -avaimesi ja Google Driven tiedot GitHubiin secreteinä (selitämme myöhemmin, miten).
 
-Since this cannot be done inside the public repository of AndroidAPS, you need to make your personal copy of the source code (called a fork).
+Koska tätä ei voi tehdä AndroidAPS:n julkisessa repositoriossa, sinun on tehtävä lähdekoodista oma kopio (fork).
 
-## GitHub account
+## GitHub-tili
 
-You need to [create a GitHub account](https://github.com/signup) if you don't have one yet.  
-You can sign up with your email, or you can sign up with Google. Follow the registration and verification process.
+Jos sinulla ei vielä ole GitHub-tiliä, [luo GitHub-tili](https://github.com/signup).  
+Voit rekisteröityä sähköpostiosoitteellasi tai Google-tilillä. Seuraa rekisteröinti- ja vahvistusohjeita.
 
-When you have an account, [sign in to GitHub](https://github.com/login).
+Kun sinulla on tili, [kirjaudu GitHubiin](https://github.com/login).
 
-## Fork AndroidAPS
+## AndroidAPS:n forkkaaminen
 
-Open the official AndroidAPS repository following [this link](https://github.com/nightscout/AndroidAPS).
+Avaa virallinen AndroidAPS-repositorio [tästä linkistä](https://github.com/nightscout/AndroidAPS).
 
-Tap on the fork icon. This will create a copy inside your own account.
+Napauta fork-kuvaketta. Tämä luo kopion omalle tilillesi.
 
 ![fork_aaps](../images/Building-the-App/CI/ForkAAPS.png)
 
-Scroll down the next screen and tap **Create Fork**.
+Vieritä seuraavassa näkymässä alas ja napauta **Create Fork**.
 
 ![fork_aaps_confirm](../images/Building-the-App/CI/ForkAAPS2.png)
 
-*Note: you can **unselect** "Copy the master branch only" if you will want to build developer versions or customizations.*
+*Huomaa: voit **poistaa valinnan** kohdasta ”Copy the master branch only”, jos haluat rakentaa kehittäjäversioita tai muokattuja versioita.*
 
 ![fork_aaps_main](../images/Building-the-App/CI/ForkAAPS3.png)
 
 ```{note}
-You cannot fork and you see this?<br/><br/>
+Etkö voi forkata, ja näet tämän?<br/><br/>
 **`No available destinations to fork this repository.`**<br/><br/>
 ![Already forked](../images/Building-the-App/CI/ForkAAPS3b.png)<br/><br/>
-This means you already have an existing fork of AndroidAPS.<br/>
-Make sure it's up to date and continue to Preparation Steps.
+Tämä tarkoittaa, että sinulla on jo AndroidAPS:n fork.<br/>
+Varmista, että se on ajan tasalla, ja jatka valmisteluvaiheisiin.
 ```
 
 ```{warning}
-**Never delete your fork without having done a backup of your secrets!**
+**Älä koskaan poista forkkiasi ottamatta ensin varmuuskopiota secreteistäsi!**
 ```
 
-GitHub now displays your personal copy of AndroidAPS. Leave this web browser tab open.
+GitHub näyttää nyt oman AndroidAPS-kopiosi. Jätä tämä selaimen välilehti auki.
 
 ![forked_aaps](../images/Building-the-App/CI/ForkAAPS4.png)
 
 ----
 
-**Next: [Step 2 – Create your signing keystore](BrowserBuildKeystore.md) →**
+**Seuraavaksi: [Vaihe 2 – Luo allekirjoitus-keystore](BrowserBuildKeystore.md) →**
