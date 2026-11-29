@@ -8,7 +8,7 @@ __AAPS__ 提供了多种功能，用于远程监控患 1 型糖尿病的孩子�
 
 - 孩子的泵由孩子手机上的 __AAPS__ 控制。
 - 照护者可以在自己的 Android 手机上使用 **AAPSClient apk** 远程跟踪并查看所有相关数据，例如血糖水平、活性碳水化合物、活性胰岛素等（**AAPSClient** 的 iPhone 版本正在开发中，请参阅 [AAPSClient 应用](AapsClient.md)）。在 __AAPS__ 中修改的设置会同步到 __AAPSClient__，反之亦然。
-- Caregivers can be alarmed by using **xDrip app in follower mode** on their Android phone if xDrip companion mode is set up.
+- 如果设置了 xDrip 配套模式，照护者可以在自己的 Android 手机上使用**关注者模式下的 xDrip 应用**接收警报。
 - 使用 [短信指令](../RemoteFeatures/SMSCommands.md) 远程控制 __AAPS__ 时，有双重身份验证保护。
 - 通过 __AAPSClient__ 进行远程控制时，使用的是 **AAPS** 4 中引入的签名指令通道：客户端必须先与主机**配对**（使用二维码或 PIN 码），并且每条指令都由主机确认和执行。每部照护者手机都可以有自己的[角色](#client-master-control-roles)，从只读到完全控制，请参阅 [主机 ↔ 客户端控制](#client-master-control)。
 
