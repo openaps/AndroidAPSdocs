@@ -1,7 +1,7 @@
 (client-master-control)=
 # Controllo Master ↔ Client (controllo remoto firmato)
 
-From **AAPS** version 4, a follower phone running **AAPSClient** can do much more than *announce* treatments through Nightscout: once it has been **paired** with the main phone, it can send **signed commands** that the main phone (the **master**) checks, confirms and executes — including delivering an **insulin bolus** on the master's pump.
+Da **AAPS** versione 4, un telefono che segue, con **AAPSClient**, può fare molto più che *annunciare* i trattamenti tramite Nightscout: dopo essere stato **accoppiato** con il telefono principale, può inviare **comandi firmati** che il telefono principale (il **master**) controlla, conferma ed esegue, compresa l'erogazione di un **bolo di insulina** con il micro del master.
 
 Questa pagina spiega come funziona, come configurarlo e come usarlo.
 
@@ -12,9 +12,9 @@ Questa pagina spiega come funziona, come configurarlo e come usarlo.
 
 ```{admonition} Wording used on this page
 :class: note
-- **Master** = the main **AAPS** phone that owns the pump and runs the loop (the `full` app).
-- **Client** = an **AAPSClient** phone with no pump that follows and now also *controls* the master.
-- Entrambi i telefoni devono essere collegati allo **stesso Nightscout**. All communication still travels through Nightscout — no direct connection between the phones is needed.
+- **Master** = il telefono **AAPS** principale, che ha il micro e gestisce il loop (l'app `full`).
+- **Client** = un telefono con **AAPSClient**, senza micro, che segue il master e ora lo *controlla* anche.
+- Entrambi i telefoni devono essere collegati allo **stesso Nightscout**. Tutta la comunicazione passa ancora da Nightscout: non serve nessuna connessione diretta tra i telefoni.
 ```
 
 ---
@@ -23,114 +23,114 @@ Questa pagina spiega come funziona, come configurarlo e come usarlo.
 
 ```{admonition} Coming from AAPS v3?
 :class: note
-In **AAPS** v3, **AAPSClient** could only write unsigned care-portal treatments to Nightscout, and could not deliver a bolus. Remote control now needs a one-time [pairing](#client_master_master_setup). Vedi anche [Cosa è cambiato in AAPS v4](#v4changes-remote-control).
+In **AAPS** v3, **AAPSClient** poteva solo scrivere su Nightscout trattamenti del Careportal non firmati e non poteva erogare un bolo. Ora il controllo remoto richiede un [accoppiamento](#client_master_master_setup) da fare una sola volta. Vedi anche [Cosa è cambiato in AAPS v4](#v4changes-remote-control).
 ```
 
-**AAPS** v4 uses a dedicated **Client-Control** channel. It still rides on your Nightscout site (in the `settings` collection), but every message is **cryptographically signed** with a secret that only the two phones know. The secret is handed over once, during **pairing**, and replaced by a new one right after it, so it never travels in clear text.
+**AAPS** v4 usa un canale dedicato, il **Client-Control**. Passa ancora dal tuo sito Nightscout (nella raccolta `settings`), ma ogni messaggio è **firmato in modo crittografico** con un segreto che conoscono solo i due telefoni. Il segreto viene consegnato una sola volta, durante l'**accoppiamento**, e subito dopo viene sostituito da uno nuovo, così non viaggia mai in chiaro.
 
 Il principio guida è **il master comanda**:
 
-1. The client sends an *intent* (“bolus 2 U”, “start the Exercise scene”, “set this temp target”…).
-2. The **master** re-computes and **caps** the action against its **own** live data (profile, IOB, COB, current temp target, pump), and **authors the exact confirmation** the user will see.
-3. The client (or watch) shows the **master's** confirmation text — it never builds its own.
-4. On confirmation the master **executes once** and reports the result back to the client.
+1. Il client invia un'*intenzione* (“bolo di 2 U”, “avvia la scena Esercizio”, “imposta questo Target Temporaneo”…).
+2. Il **master** ricalcola l'azione e la **limita** in base ai **propri** dati in tempo reale (profilo, IOB, COB, Target Temporaneo attuale, micro) e **scrive lui stesso la conferma** che vedrà l'utente.
+3. Il client (o l'orologio) mostra il testo di conferma **del master**: non ne crea mai uno suo.
+4. Dopo la conferma il master **esegue una sola volta** e invia il risultato al client.
 
 Cosa significa per te:
 
-- **Signed commands**: only the clients you paired can send commands (per-client pairing secret and signature). I comandi vecchi o ripetuti vengono rifiutati.
-- **A role for each client**: you decide what each client may do, from *Read-only* to *Admin* — see [Client roles](#client-master-control-roles).
+- **Comandi firmati**: solo i client che hai accoppiato possono inviare comandi (segreto di accoppiamento e firma per ogni client). I comandi vecchi o ripetuti vengono rifiutati.
+- **Un ruolo per ogni client**: decidi tu cosa può fare ogni client, da *Sola lettura* ad *Amministratore*. Vedi [Ruoli dei client](#client-master-control-roles).
 - **Bolo di insulina da un client**: il master lo eroga con il suo micro e il client mostra l'avanzamento dell'erogazione.
-- **The master decides**: it caps every action against its own constraints and writes the confirmation shown on the client.
-- **Only paired clients change therapy**: while client control is on, the master no longer takes treatments or changes typed directly into Nightscout — see [Hardened mode](#client-master-control-hardened-mode).
-- **Each client gets its own Nightscout token** with only the rights a client needs — see [The client's own Nightscout token](#client-master-control-own-token).
+- **Decide il master**: limita ogni azione in base ai propri limiti e scrive la conferma mostrata sul client.
+- **Solo i client accoppiati cambiano la terapia**: quando il controllo client è attivo, il master non accetta più trattamenti o modifiche inseriti direttamente in Nightscout. Vedi [Modalità protetta](#client-master-control-hardened-mode).
+- **Ogni client ha il suo token Nightscout**, con solo i diritti di cui un client ha bisogno. Vedi [Il token Nightscout del client](#client-master-control-own-token).
 - **Master offline**: le azioni vengono bloccate con un messaggio chiaro.
 - **Revocare un client** richiede un solo tocco (per ogni client), oppure usa l'interruttore del master per fermare tutti i client.
 
-Actions that can be triggered from a client: **bolus**, **carbs / eCarbs**, **temporary target** (set & cancel), **profile switch**, **loop / running-mode** change, **temp basal** (set & cancel), **extended bolus** (set & cancel), **insulin selection**, and **[scenes](../DailyLifeWithAaps/Scenes.md)**. A subset of bidirectional **preferences** is also kept in sync between master and clients.
+Azioni che si possono avviare da un client: **bolo**, **carboidrati / CHO estesi**, **Target Temporaneo** (imposta e annulla), **cambio profilo**, cambio di **loop / modalità di esecuzione**, **basale temporanea** (imposta e annulla), **bolo esteso** (imposta e annulla), **scelta dell'insulina** e **[scene](../DailyLifeWithAaps/Scenes.md)**. Anche una parte delle **preferenze** viene mantenuta sincronizzata in entrambe le direzioni tra master e client.
 
 ---
 
-## Roles and prerequisites
+## Ruoli e requisiti
 
 ```{admonition} Before you start
 :class: important
-- The **master** runs the normal `full` **AAPS** build and is connected to your pump.
-- The **master** uses **NSClientV3** with your Nightscout and is showing *connected*. Give it an **admin token** of your Nightscout: with it the master can make a token of its own for each client and show it to the client as a QR code.
-- The **client** runs **[AAPSClient](AapsClient.md)** (or **AAPSClient2** / **AAPSClient3** for further patients — see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). Deve usare lo **stesso** Nightscout. If you set it up with the master's QR code, the client gets its Nightscout address and token from the master; otherwise set up **NSClientV3** on it yourself first.
-- I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni. Un comando è valido solo per pochi secondi: senza websocket non riesce invece di arrivare in ritardo. While client control is on, **AAPS** keeps websockets on, on the master and on paired clients. Il tuo host di Nightscout deve supportare i websocket.
+- Il **master** usa la normale versione `full` di **AAPS** ed è collegato al tuo micro.
+- Il **master** usa **NSClientV3** con il tuo Nightscout e mostra *connesso*. Dagli un **token admin** del tuo Nightscout: così il master può creare un token proprio per ogni client e mostrarlo al client come codice QR.
+- Il **client** usa **[AAPSClient](AapsClient.md)** (o **AAPSClient2** / **AAPSClient3** per altri pazienti, vedi [Informazioni su AAPSClient, AAPSClient2 e AAPSClient3](#remotecontrol-aapsclient-versions)). Deve usare lo **stesso** Nightscout. Se lo configuri con il codice QR del master, il client riceve dal master l'indirizzo di Nightscout e il token. Altrimenti configura prima tu **NSClientV3** sul client.
+- I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni. Un comando è valido solo per pochi secondi: senza websocket non riesce invece di arrivare in ritardo. Quando il controllo client è attivo, **AAPS** tiene attivi i websockets sul master e sui client accoppiati. Il tuo host di Nightscout deve supportare i websocket.
 ```
 
-Pairing and synchronization are two different things:
+Accoppiamento e sincronizzazione sono due cose diverse:
 
-- **Synchronization** (data: BG, treatments, profile) is set up as before — see [Synchronization](#RemoteControl_aapsclient). The master's QR code can do it for you on the client.
-- **Pairing** (control: the signed command channel described here) is the new step below.
+- La **Sincronizzazione** (dati: glicemia, trattamenti, profilo) si configura come prima. Vedi [Sincronizzazione](#RemoteControl_aapsclient). Il codice QR del master può farlo al posto tuo sul client.
+- L'**Accoppiamento** (controllo: il canale dei comandi firmati descritto qui) è il nuovo passaggio qui sotto.
 
 ---
 
 ## Configurazione
 
 (client_master_master_setup)=
-### 1. On the master — enable control and add a client
+### 1. Sul master: attiva il controllo e aggiungi un client
 
 Sul master apri la schermata **Gestisci** e scegli **Client autorizzati**.
 
-Attiva **Consenti controllo client** (di default è **disattivato**). This is the master kill-switch: with it off, no client can send commands, but your paired clients are kept so you can turn it back on later. Turning it on also turns on [Hardened mode](#client-master-control-hardened-mode), shown as "*Hardened mode on*" with an **(i)** that explains it. In [Simple Mode](#preferences-simple-mode) client control is always on, so the switch is not shown.
+Attiva **Consenti controllo client** (di default è **disattivato**). È l'interruttore generale del master: se è disattivato, nessun client può inviare comandi, ma i client accoppiati restano salvati, così puoi riattivarlo più tardi. Attivandolo si attiva anche la [Modalità protetta](#client-master-control-hardened-mode), mostrata come "*Modalità protetta attiva*" con una **(i)** che la spiega. Nella [Modalità semplice](#preferences-simple-mode) il controllo client è sempre attivo, quindi l'interruttore non c'è.
 
-![Authorized clients screen on the master](../images/v4/ClientMaster/authorized_clients_master.png)
+![La schermata Client autorizzati sul master](../images/v4/ClientMaster/authorized_clients_master.png)
 
 Tocca il pulsante **+** (in basso a destra) per aggiungere un client. Nella finestra **Nuovo client**:
 
-1. Enter a **device name**, so you can recognize it in the list.
+1. Inserisci un **nome del dispositivo**, per riconoscerlo nell'elenco.
 2. Scegli **come viene configurato il telefono** (vedi la tabella qui sotto).
-3. Scegli il suo **[ruolo](#client-master-control-roles)**. Nothing is selected for you: the right role depends on who uses the phone.
+3. Scegli il suo **[ruolo](#client-master-control-roles)**. Non c'è nessuna scelta predefinita: il ruolo giusto dipende da chi usa il telefono.
 
-![New client dialog on the master: device name, how the phone is set up, and its role](../images/v4/ClientMaster/new_client_master.png)
+![La finestra Nuovo client sul master: nome del dispositivo, come viene configurato il telefono e il suo ruolo](../images/v4/ClientMaster/new_client_master.png)
 
-| Way                                      | Cosa riceve il nuovo telefono                                                 | Use it when                                                                                                  |
-| ---------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Codice QR: Nightscout e associazione** | the Nightscout address, its own Nightscout token and the pairing, in one scan | the new phone has a camera: the quickest way, nothing to type                                                |
-| **Codice QR: Solo Nightscout**           | the Nightscout address and its own Nightscout token, no pairing               | il telefono deve solo **mostrare** i dati e non inviare mai comandi                                          |
-| **PIN**                                  | the pairing only; it keeps the Nightscout settings it has                     | il telefono non ha una fotocamera (o il master non può creare token); deve essere già collegato a Nightscout |
+| Modalità                                 | Cosa riceve il nuovo telefono                                                                | Quando usarla                                                                                                |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Codice QR: Nightscout e associazione** | l'indirizzo di Nightscout, il suo token Nightscout e l'accoppiamento, con una sola scansione | il nuovo telefono ha una fotocamera: è il modo più veloce, non serve scrivere nulla                          |
+| **Codice QR: Solo Nightscout**           | l'indirizzo di Nightscout e il suo token Nightscout, senza accoppiamento                     | il telefono deve solo **mostrare** i dati e non inviare mai comandi                                          |
+| **PIN**                                  | solo l'accoppiamento; mantiene le impostazioni di Nightscout che ha già                      | il telefono non ha una fotocamera (o il master non può creare token); deve essere già collegato a Nightscout |
 
-The two QR code ways need an **admin token** in the master's **NSClientV3** settings, because the master makes the client's token in Nightscout. Without one, the QR code options are shown but cannot be chosen, and the dialog says why; the **PIN** always works.
+Le due modalità con codice QR richiedono un **token admin** nelle impostazioni di **NSClientV3** del master, perché il master crea il token del client in Nightscout. Senza il token admin, le opzioni con codice QR sono visibili ma non si possono scegliere, e la finestra ne spiega il motivo. Il **PIN** funziona sempre.
 
 #### Con un codice QR
 
-Tocca **OK**: il master crea il token Nightscout del client e mostra un **codice QR**. A code that also pairs works for about **two minutes**; the screen counts down and closes by itself when the client has paired. Scan it on the new phone as described in [On the client](#client_master_client_setup).
+Tocca **OK**: il master crea il token Nightscout del client e mostra un **codice QR**. Un codice che esegue anche l'accoppiamento funziona per circa **due minuti**. La schermata fa il conto alla rovescia e si chiude da sola quando il client si è accoppiato. Scansionalo con il nuovo telefono come descritto in [Sul client](#client_master_client_setup).
 
 ```{admonition} The QR code is a secret
 :class: warning
-Anyone who sees the QR code can read your Nightscout, and a code that pairs also carries the pairing. Mostralo solo al nuovo telefono. **AAPS** blocca gli screenshot mentre il codice è sullo schermo.
+Chiunque veda il codice QR può leggere il tuo Nightscout, e un codice che accoppia contiene anche l'accoppiamento. Mostralo solo al nuovo telefono. **AAPS** blocca gli screenshot mentre il codice è sullo schermo.
 ```
 
-![The master's QR code screen with its countdown (code blurred)](../images/v4/ClientMaster/qr_code_master.png)
+![La schermata del codice QR sul master con il conto alla rovescia (codice sfocato)](../images/v4/ClientMaster/qr_code_master.png)
 
 #### Con un PIN
 
-Tap **OK**: the master displays an 8-digit **pairing PIN**, shown in two groups of four (for example `1234 5678`). This PIN is **one-time** and **expires after about two minutes**. Come per il codice QR, il master rifiuta un nome di client che è già nella sua lista: ogni client riceve il proprio token Nightscout con il suo nome.
+Tocca **OK**: il master mostra un **PIN di accoppiamento** a 8 cifre, in due gruppi di quattro (per esempio `1234 5678`). Questo PIN è **monouso** e **scade dopo circa due minuti**. Come per il codice QR, il master rifiuta un nome di client che è già nella sua lista: ogni client riceve il proprio token Nightscout con il suo nome.
 
-![Master pairing screen showing the one-time PIN (the PIN shown here is expired)](../images/v4/ClientMaster/pairing_pin_master.png)
+![La schermata di accoppiamento del master con il PIN monouso (il PIN mostrato qui è scaduto)](../images/v4/ClientMaster/pairing_pin_master.png)
 
 ```{admonition} The pairing PIN is a secret
 :class: warning
-The PIN protects the pairing secret that is exchanged through Nightscout. Share it only with the device you are pairing, do not post it publicly, and let it expire if you do not use it. Puoi sempre generare un nuovo PIN toccando di nuovo **+**.
+Il PIN protegge il segreto di accoppiamento che viene scambiato tramite Nightscout. Condividilo solo con il dispositivo che stai accoppiando, non pubblicarlo, e lascialo scadere se non lo usi. Puoi sempre generare un nuovo PIN toccando di nuovo **+**.
 ```
 
 (client_master_client_setup)=
-### 2. On the client — pair with the master
+### 2. Sul client: accoppiati con il master
 
 #### Scansionare il codice QR
 
 Puoi scansionare il codice QR del master in due punti:
 
-- in the client's **Setup Wizard**, on the step "**Set up from the master**", which comes before the Nightscout step. One scan then sets up Nightscout and, with a code that pairs, also the pairing, so the setup is finished: the wizard closes and the home screen opens;
-- at any time later from **Manage → Pair with master → Scan QR code**.
+- nella **Configurazione guidata** del client, al passaggio "**Configura dal master**", che viene prima del passaggio di Nightscout. Una sola scansione configura Nightscout e, con un codice che accoppia, anche l'accoppiamento. Così la configurazione è finita: la procedura guidata si chiude e si apre la schermata principale;
+- in qualsiasi momento dopo, da **Gestisci → Accoppia con master → Scansiona il codice QR**.
 
-The first time, **AAPSClient** asks for the **camera** permission. If you refuse it, the screen says that the camera is needed, and you can allow it with **Try again** or pair with the PIN instead.
+La prima volta, **AAPSClient** chiede il permesso per la **fotocamera**. Se lo rifiuti, la schermata dice che serve la fotocamera, e puoi consentirla con **Riprova** oppure accoppiarti con il PIN.
 
-Point the camera at the code. The client shows what the code does — the Nightscout address and, for a code that pairs, the master it pairs with — and asks "**Use this code?**". Tap **Use**: the client turns on **NSClientV3**, replaces its Nightscout address and token with the ones from the code and turns on websockets. A code that pairs also pairs the phone; it says hello to the master as soon as it has connected to Nightscout.
+Inquadra il codice con la fotocamera. Il client mostra cosa fa il codice (l'indirizzo di Nightscout e, per un codice che accoppia, il master con cui si accoppia) e chiede "**Utilizzare questo codice?**". Tocca **Usa**: il client attiva **NSClientV3**, sostituisce il suo indirizzo e il suo token Nightscout con quelli del codice e attiva i websockets. Un codice che accoppia accoppia anche il telefono, che saluta il master appena si collega a Nightscout.
 
-![The client's Set up from the master wizard step](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
+![Il passaggio Configura dal master nella procedura guidata del client](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
 ```{admonition} Scanning is available on Android
 :class: note
@@ -139,88 +139,88 @@ Un computer senza fotocamera: lì usa il PIN.
 
 #### Inserire il PIN
 
-On the client, open **Manage → Pair with master** (or the wizard step **Pair with master**, after the Nightscout step), **enter the 8-digit PIN** shown on the master and tap **Pair**. The client uses the PIN to securely retrieve the pairing offer through Nightscout, then asks "**Pair with this master?**" and shows the master's identifier. Tap **Pair** to confirm (see [Pairing with the master](#aapsclient-pairing-with-the-master) for a screenshot).
+Sul client apri **Gestisci → Accoppia con master** (oppure il passaggio della procedura guidata **Accoppia con master**, dopo il passaggio di Nightscout), **inserisci il PIN a 8 cifre** mostrato sul master e tocca **Accoppia**. Il client usa il PIN per recuperare in modo sicuro l'offerta di accoppiamento tramite Nightscout, poi chiede "**Accoppiare con questo master?**" e mostra l'identificativo del master. Tocca **Accoppia** per confermare (vedi [Accoppiamento con il master](#aapsclient-pairing-with-the-master) per uno screenshot).
 
-![Pair-with-master screen on the client before pairing — enter the PIN here](../images/v4/ClientMaster/pair_with_master_unpaired.png)
+![La schermata Accoppia con master sul client prima dell'accoppiamento: inserisci qui il PIN](../images/v4/ClientMaster/pair_with_master_unpaired.png)
 
-#### After pairing
+#### Dopo l'accoppiamento
 
-Once a client is paired it sends a **Hello** to the master and appears in the master's **Authorized clients** list as **Active**, with a *“last seen”* time. The client knows its [role](#client-master-control-roles) from the pairing, so it shows the right buttons at once. A pairing made in the Setup Wizard finishes the wizard. In the same step the two phones replace the pairing secret with a new one that never travelled (see [Security notes](#client-master-control-security)), and a client that was set up with the PIN gets its own Nightscout token (see [The client's own Nightscout token](#client-master-control-own-token)). A client can be paired with **one** master at a time; to pair with a different master, **Unpair** first.
+Quando un client è accoppiato, invia un **Hello** (saluto) al master e compare nell'elenco **Client autorizzati** del master come **Attivo**, con l'ora dell'*“ultimo accesso”*. Il client conosce il proprio [ruolo](#client-master-control-roles) dall'accoppiamento, quindi mostra subito i pulsanti giusti. Un accoppiamento fatto nella Configurazione guidata conclude la procedura guidata. Nello stesso passaggio i due telefoni sostituiscono il segreto di accoppiamento con uno nuovo, che non è mai stato trasmesso (vedi [Note sulla sicurezza](#client-master-control-security)). Un client configurato con il PIN riceve il suo token Nightscout (vedi [Il token Nightscout del client](#client-master-control-own-token)). Un client può essere accoppiato con **un solo** master alla volta. Per accoppiarlo con un altro master, prima **Disaccoppia**.
 
-![Pair-with-master screen on the client (already-paired state)](../images/v4/ClientMaster/pair_with_master_client.png)
+![La schermata Accoppia con master sul client (già accoppiato)](../images/v4/ClientMaster/pair_with_master_client.png)
 
 ### 3. Gestire i client
 
 Dalla schermata **Client autorizzati** del master puoi, in qualsiasi momento:
 
-- **Cambiare il ruolo** di un client con la riga di quattro pulsanti sotto il suo nome. The new role takes effect at once, without pairing again.
-- **See which Nightscout token** a client writes with: "*Own Nightscout token*" is what you want. A red line "*Uses the Nightscout token …, which has more rights than a client needs*" means the client still uses a token with more rights, usually your admin token — see [The client's own Nightscout token](#client-master-control-own-token).
-- **Revoke** a single client — tap the **trash** icon next to it. The client can no longer send commands until it is paired again. Its own Nightscout token is deleted too, so it can no longer read your Nightscout either.
-- **Stop all control** without losing the pairings — turn off **Allow client control**.
+- **Cambiare il ruolo** di un client con la riga di quattro pulsanti sotto il suo nome. Il nuovo ruolo ha effetto subito, senza accoppiare di nuovo.
+- **Vedere con quale token Nightscout** scrive un client: quello che vuoi vedere è "*Token Nightscout proprio*". Una riga rossa "*Usa il token Nightscout …, che ha più diritti di quelli che servono a un client*" significa che il client usa ancora un token con più diritti, di solito il tuo token admin. Vedi [Il token Nightscout del client](#client-master-control-own-token).
+- **Revocare** un solo client: tocca l'icona del **cestino** accanto. Il client non può più inviare comandi finché non viene accoppiato di nuovo. Anche il suo token Nightscout viene eliminato, quindi non può più nemmeno leggere il tuo Nightscout.
+- **Fermare ogni controllo** senza perdere gli accoppiamenti: disattiva **Consenti controllo client**.
 
-Phones set up with **QR code: Nightscout only** are listed below the clients, under "**Read Nightscout only**". For each of them you can show the QR code again (to set up the same phone again) or delete its token, which ends its access to your Nightscout.
+I telefoni configurati con **Codice QR: Solo Nightscout** sono elencati sotto i client, alla voce "**Solo lettura di Nightscout**". Per ciascuno puoi mostrare di nuovo il codice QR (per configurare di nuovo lo stesso telefono) o eliminare il suo token, così non può più accedere al tuo Nightscout.
 
-![Authorized clients with a paired client (role buttons, own Nightscout token) and a phone under Read Nightscout only](../images/v4/ClientMaster/authorized_clients_roles.png)
+![Client autorizzati con un client accoppiato (pulsanti dei ruoli, token Nightscout proprio) e un telefono sotto Solo lettura di Nightscout](../images/v4/ClientMaster/authorized_clients_roles.png)
 
 ---
 
 (client-master-control-roles)=
 ## Ruoli dei client
 
-Each paired client has a **role**. The master checks it for every command, and the client shows only what its role allows. A new role takes effect at once, without pairing again. The roles build on each other: each one can do everything the one before it can.
+Ogni client accoppiato ha un **ruolo**. Il master lo controlla a ogni comando e il client mostra solo ciò che il suo ruolo permette. Un nuovo ruolo ha effetto subito, senza accoppiare di nuovo. I ruoli si sommano: ognuno può fare tutto quello che può fare il precedente.
 
-| Ruolo              | Il client può                                                                                                                                                                                                                 |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Sola lettura**   | solo mostrare i dati. It stays paired, so it is ready when you give it a higher role.                                                                                                                                         |
-| **Pasti**          | give a bolus, use the bolus wizard and QuickWizard, enter carbs, and stop a running bolus. Carbs entered here can make the loop give more insulin.                                                                            |
-| **Caregiver**      | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations and removing records. It cannot change settings or presets. |
-| **Amministratore** | do everything, settings and presets included (QuickWizard, temp target presets, scenes, profiles, automation, insulin).                                                                                                       |
+| Ruolo              | Il client può                                                                                                                                                                                                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sola lettura**   | solo mostrare i dati. Resta accoppiato, quindi è pronto quando gli dai un ruolo più alto.                                                                                                                                                                              |
+| **Pasti**          | fare un bolo, usare il Calcolatore e l'Assistente Rapido, inserire carboidrati e fermare un bolo in corso. I carboidrati inseriti qui possono far erogare più insulina al loop.                                                                                        |
+| **Caregiver**      | fare tutto quello che fa un utente in **AAPS**: Target Temporanei, cambio di profilo e di insulina, modalità del loop, basale temporanea, bolo esteso, scene, eventi del Careportal, calibrazioni e rimozione di record. Non può cambiare le impostazioni né i preset. |
+| **Amministratore** | fare tutto, comprese le impostazioni e i preset (Assistente Rapido, preset dei Target Temporanei, scene, profili, automazione, insulina).                                                                                                                              |
 
-La **(i)** in alto nella schermata **Client autorizzati** mostra la stessa spiegazione. On the client, **Manage → Pair with master** shows the phone's own role.
+La **(i)** in alto nella schermata **Client autorizzati** mostra la stessa spiegazione. Sul client, **Gestisci → Accoppia con master** mostra il ruolo del telefono.
 
 ---
 
 (client-master-control-hardened-mode)=
 ## Modalità protetta
 
-When **Allow client control** is on, the master is in **hardened mode**: it takes changes only from paired clients. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps.
+Quando **Consenti controllo client** è attivo, il master è in **modalità protetta**: accetta modifiche solo dai client accoppiati. **Non** accetta trattamenti, Target Temporanei, cambi di profilo, cambi della modalità di esecuzione o cancellazioni fatti direttamente in Nightscout, per esempio sul sito di Nightscout o in altre app.
 
-- The settings for accepting data from Nightscout (**NSClientV3 → Synchronization**) are hidden while hardened mode is on; **AAPS** uses them as if they were off.
-- The master still **uploads** all its data to Nightscout, BG included, and keeps **websockets** on.
-- If the master gets its **BG from Nightscout**, it still takes BG from there.
-- To load the history on a **new** master, use **Full sync** in **NSClientV3**: it takes everything that is in Nightscout, profiles included.
-- [SMS commands](SMSCommands.md) are not affected.
+- Le impostazioni per accettare i dati da Nightscout (**NSClientV3 → Sincronizzazione**) sono nascoste quando la modalità protetta è attiva; **AAPS** le usa come se fossero disattivate.
+- Il master **carica** comunque tutti i suoi dati su Nightscout, glicemia compresa, e tiene attivi i **websockets**.
+- Se il master prende la **glicemia da Nightscout**, continua a prenderla da lì.
+- Per caricare lo storico su un master **nuovo**, usa **Sincronizzazione completa** in **NSClientV3**: prende tutto quello che c'è in Nightscout, profili compresi.
+- I [comandi SMS](SMSCommands.md) non sono interessati.
 
-A paired client follows the master's hardened mode: it keeps websockets on, and the same Nightscout settings are hidden on it. An unpaired client keeps its own settings.
+Un client accoppiato segue la modalità protetta del master: tiene attivi i websockets e le stesse impostazioni di Nightscout sono nascoste anche su di lui. Un client non accoppiato mantiene le proprie impostazioni.
 
 La [Modalità semplice](#preferences-simple-mode) attiva sempre la modalità protetta. Per disattivarla, esci dalla Modalità semplice e disattiva **Consenti controllo client** sul master.
 
 ```{admonition} Why hardened mode
 :class: note
-Everything a paired client sends is signed, checked and confirmed by the master. A treatment typed into the Nightscout website is not: anybody with write access to your Nightscout could add it. In hardened mode only signed commands can change what the master does.
+Tutto quello che invia un client accoppiato viene firmato, controllato e confermato dal master. Un trattamento scritto sul sito di Nightscout no: chiunque abbia accesso in scrittura al tuo Nightscout potrebbe aggiungerlo. In modalità protetta solo i comandi firmati possono cambiare ciò che fa il master.
 ```
 
 ---
 
 (client-master-control-own-token)=
-## The client's own Nightscout token
+## Il token Nightscout del client
 
-A client does not need an admin token. It only reads your Nightscout and sends its commands to the master through it; it uploads nothing itself. So the master gives each client a Nightscout token of its own, with just these rights:
+Un client non ha bisogno di un token admin. Legge soltanto il tuo Nightscout e attraverso di esso invia i comandi al master; non carica nulla da solo. Per questo il master dà a ogni client un token Nightscout proprio, con solo questi diritti:
 
 - leggere tutto,
-- write to the `settings` collection, the channel to the master,
-- snooze Nightscout alarms.
+- scrivere nella raccolta `settings`, il canale verso il master,
+- mettere in pausa gli allarmi di Nightscout.
 
-The token belongs to a Nightscout role named **`aaps-client`**, which the master creates the first time it needs it. You can see the role and the tokens (named `aaps-` and the client's name) in the **Admin tools** of your Nightscout site. If the role is changed there, the master sets it back the next time it makes a token or you open **Authorized clients**.
+Il token appartiene a un ruolo di Nightscout chiamato **`aaps-client`**, che il master crea la prima volta che gli serve. Puoi vedere il ruolo e i token (chiamati `aaps-` più il nome del client) negli **Strumenti di amministrazione** (Admin tools) del tuo sito Nightscout. Se il ruolo viene modificato lì, il master lo ripristina la prossima volta che crea un token o che apri **Client autorizzati**.
 
-How a client gets its token:
+Come un client ottiene il suo token:
 
 - **Configurato con un codice QR**: il token è nel codice.
-- **Paired with the PIN** (or paired before this existed): after pairing, the master sends the client its own token through the paired channel, encrypted. The client first checks that a login with it works, then uses it instead of the token it had. This needs an admin token on the master; without one, the client keeps its token, and its card on the master shows the red line.
+- **Accoppiato con il PIN** (o accoppiato prima che esistesse questa funzione): dopo l'accoppiamento, il master invia al client il suo token tramite il canale accoppiato, cifrato. Il client controlla prima che l'accesso con quel token funzioni, poi lo usa al posto del token che aveva. Serve un token admin sul master; senza, il client tiene il suo token e la sua scheda sul master mostra la riga rossa.
 
-**A client keeps its own token.** Once the master has seen a client write with its own token, it takes that client's commands only with that token. A command written with another token (for example an admin token typed into the client later, or another client's token) is refused, even though the client is paired, and the client says "*The master refused it: this phone writes to Nightscout with another token than its own*". Its card on the master says so in red. The client still shows as online, so you can see what is wrong. Per risolvere, rimuovi il client sul master e aggiungilo di nuovo.
+**Un client tiene il suo token.** Quando il master ha visto un client scrivere con il proprio token, accetta i comandi di quel client solo con quel token. Un comando scritto con un altro token (per esempio un token admin inserito più tardi nel client, o il token di un altro client) viene rifiutato, anche se il client è accoppiato, e il client dice "*Il master l'ha rifiutato: questo telefono scrive su Nightscout con un token diverso dal suo*". La sua scheda sul master lo segnala in rosso. Il client risulta comunque online, così puoi capire cosa non va. Per risolvere, rimuovi il client sul master e aggiungilo di nuovo.
 
-The master never deletes or changes a Nightscout token it did not make (one with other roles than `aaps-client`): those are yours. It deletes a client's own token when you remove the client.
+Il master non elimina e non modifica mai un token Nightscout che non ha creato (uno con ruoli diversi da `aaps-client`): quelli sono tuoi. Elimina il token di un client quando rimuovi il client.
 
 ---
 
@@ -228,41 +228,41 @@ The master never deletes or changes a Nightscout token it did not make (one with
 
 ### Avviare un'azione dal client
 
-Use the client exactly as you would the phone itself: open **Carbs**, **Insulin**, **Temp Target**, **Profile**, **Scenes**, the **Manage** sheet, etc., and fill in the values.
+Usa il client esattamente come useresti il telefono stesso: apri **CHO**, **Insulina**, **Target Temporaneo**, **Profilo**, **Scene**, il foglio **Gestisci**, ecc., e inserisci i valori.
 
-When you confirm, the client briefly shows **“Contacting master…”**, the **master** computes and caps the action, and the client then displays the **master's own confirmation** — the exact lines, values and colors the master would show on its own screen. Review them and tap **OK** to go ahead.
+Quando confermi, il client mostra per un attimo **“Contatto master…”**, il **master** calcola e limita l'azione, poi il client mostra la **conferma scritta dal master**: le stesse righe, valori e colori che il master mostrerebbe sul suo schermo. Controllali e tocca **OK** per andare avanti.
 
-![A scene confirmation authored by the master and shown on the client](../images/v4/ClientMaster/confirmation_master_authored.png)
+![La conferma di una scena scritta dal master e mostrata sul client](../images/v4/ClientMaster/confirmation_master_authored.png)
 
-The same applies to a simple carbs entry — the amount shown for confirmation is the one the master computed:
+Lo stesso vale per un semplice inserimento di carboidrati: la quantità mostrata per la conferma è quella calcolata dal master:
 
 ![Conferma dei carboidrati scritta dal master](../images/v4/ClientMaster/carbs_confirmation_client.png)
 
-After you confirm, the master executes the action once and the result is reflected back on the client.
+Dopo la tua conferma, il master esegue l'azione una sola volta e il risultato viene mostrato anche sul client.
 
 ### Bolo di insulina da un client
 
-This is the main new capability in v4. A bolus started on a client is **delivered by the master on its pump**; the master caps it against its own constraints, and the client shows **live delivery progress** while it runs (and an alarm if the pump reports a failure).
+È la principale novità della v4. Un bolo avviato su un client viene **erogato dal master con il suo micro**. Il master lo limita in base ai propri limiti e il client mostra l'**avanzamento dell'erogazione in tempo reale** mentre procede (e un allarme se il micro segnala un guasto).
 
 ```{admonition} Boluses are always confirmed and capped on the master
 :class: note
-Un client non decide mai da solo la quantità erogata. The master recomputes and caps it, you confirm the master-authored amount, and only then is it delivered.
+Un client non decide mai da solo la quantità erogata. Il master la ricalcola e la limita, tu confermi la quantità scritta dal master e solo allora viene erogata.
 ```
 
 (clientmastercontrol-when-the-master-is-offline)=
 ### Quando il master è offline
 
-If the master is not reachable (its phone is off/asleep, not connected to Nightscout, or websockets are down), control actions on the client are **blocked before anything is sent**, and you get a clear message. Nothing is half-applied.
+Se il master non è raggiungibile (il suo telefono è spento o in sospensione, non è collegato a Nightscout, o i websockets non funzionano), le azioni di controllo sul client vengono **bloccate prima che venga inviato qualsiasi cosa** e ricevi un messaggio chiaro. Nulla viene applicato a metà.
 
 ![Messaggio del client quando il master è offline](../images/v4/ClientMaster/master_offline_error.png)
 
-The client re-checks reachability automatically and re-enables control once the master is back online.
+Il client controlla da solo se il master è raggiungibile e riattiva il controllo appena il master torna online.
 
 (clientmastercontrol-wear-os-on-a-client)=
 
 ### Wear OS (orologio) su un client
 
-A watch paired to a **client** phone relays its actions through the client to the master (watch → client → master). The watch shows the **master's** confirmation lines and the real result, just like the phone. Setting up the watch is unchanged — see [Wear OS](../WearOS/WearOsSmartwatch.md).
+Un orologio accoppiato a un telefono **client** trasmette le sue azioni tramite il client al master (orologio → client → master). L'orologio mostra le righe di conferma **del master** e il risultato reale, proprio come il telefono. La configurazione dell'orologio non cambia: vedi [AAPS su smartwatch Wear OS](../WearOS/WearOsSmartwatch.md).
 
 
 <!-- 📷 SCREENSHOT NEEDED (optional): watch confirmation screen relayed from the master,
@@ -271,39 +271,39 @@ A watch paired to a **client** phone relays its actions through the client to th
 ---
 
 (client-master-config-prefs)=
-## Changing configuration and preferences
+## Cambiare configurazione e preferenze
 
-Pairing does more than relay one-off actions — it also keeps the **configuration** and many **preferences** aligned between the master and its clients.
+L'accoppiamento non serve solo a trasmettere azioni singole: mantiene anche allineate tra il master e i suoi client la **configurazione** e molte **preferenze**.
 
 ### Configurazione (quali plugin sono attivi)
 
-The active **plugins** (APS algorithm, sensitivity, smoothing, …) are chosen on the **master** and **mirrored** to every paired client. On a client these selections are marked with a small **mobile icon** in the [Configuration](#configuration_sync_icon) screen — change them on the master and the clients follow automatically and vice versa.
+I **plugin** attivi (algoritmo APS, sensibilità, smoothing, …) si scelgono sul **master** e vengono **replicati** su ogni client accoppiato. Su un client queste scelte sono segnate con una piccola **icona del telefono** nella schermata [Configurazione](#configuration_sync_icon): cambiale sul master e i client seguono in automatico, e viceversa.
 
 Su un client l'icona del telefono compare su *Smoothing*, *Calibrazione*, *Rilevamento sensibilità* e *APS* (sincronizzati dal master), ma non su *Comunicazione*:
 
-![Configuration list on a client — the mobile icon marks the categories synced with the master](../images/v4/ClientMaster/configuration_client.png)
+![L'elenco Configurazione su un client: l'icona del telefono segna le categorie sincronizzate con il master](../images/v4/ClientMaster/configuration_client.png)
 
-Connection details that are unique to each device — most importantly the **NSClient Nightscout URL / access token** — are *not* synced. Each phone has its own; on a client they come from the master's QR code, or you set them yourself.
+I dati di connessione propri di ogni dispositivo, soprattutto l'**URL di Nightscout / token di accesso di NSClient**, *non* vengono sincronizzati. Ogni telefono ha i suoi; su un client arrivano dal codice QR del master, oppure li imposti tu.
 
 ### Profili
 
-Your **profile list** is also kept in sync between the master and its paired clients. On a paired client, **Manage → Profile** shows the same profiles as the master; you can **edit** a profile or **activate** one, and — like every other command — the change is sent to the **master**, applied there, and synced back.
+Anche l'**elenco dei profili** viene mantenuto sincronizzato tra il master e i suoi client accoppiati. Su un client accoppiato, **Gestisci → Profilo** mostra gli stessi profili del master; puoi **modificare** un profilo o **attivarne** uno e, come ogni altro comando, la modifica viene inviata al **master**, applicata lì e sincronizzata di nuovo.
 
-The first time you activate a profile on a newly installed client, the client may show "*No insulin is in use yet*" and ask you to **select the insulin**. Choose the insulin that is active on the master (**Manage → Insulin settings** on the master shows it).
+La prima volta che attivi un profilo su un client appena installato, il client può mostrare "*Nessuna insulina è ancora in uso*" e chiederti di **selezionare l'insulina**. Scegli l'insulina attiva sul master (la vedi in **Gestisci → Impostazioni insulina** sul master).
 
-On a client that is **not paired**, the Profile screen is still available but **view-only**: the client shows the profiles it receives through Nightscout (it needs them for its own calculations), but there is no edit or activate button — there is no master to send the change to.
+Su un client **non accoppiato**, la schermata Profilo è disponibile ma in **sola visualizzazione**: il client mostra i profili che riceve tramite Nightscout (gli servono per i suoi calcoli), ma non ci sono pulsanti per modificare o attivare, perché non c'è un master a cui inviare la modifica.
 
-### Preferences
+### Preferenze
 
-A subset of **preferences** is **bidirectional**: you can change them on the **master or on a paired client**, and the change is synchronized to the other side. When you change such a preference on a client, it is sent to the master over the signed channel, applied there, and the authoritative value is sent back — so what you see on the client is always what the master stored. Se la stessa preferenza viene cambiata su due dispositivi quasi nello stesso momento, **vince la modifica più recente**. For a setting with a slider, the new value is sent when you lift your finger.
+Una parte delle **preferenze** è **bidirezionale**: puoi cambiarla sul **master o su un client accoppiato** e la modifica viene sincronizzata sull'altro lato. Quando cambi una di queste preferenze su un client, viene inviata al master sul canale firmato, applicata lì e il valore ufficiale viene rimandato indietro. Così quello che vedi sul client è sempre quello salvato dal master. Se la stessa preferenza viene cambiata su due dispositivi quasi nello stesso momento, **vince la modifica più recente**. Per un'impostazione con cursore, il nuovo valore viene inviato quando sollevi il dito.
 
-Dentro le impostazioni, la stessa piccola **icona del telefono** segna le singole preferenze sincronizzate. In the example below *Absorption cutoff* is synced (mobile icon), while settings without the icon are device-local:
+Dentro le impostazioni, la stessa piccola **icona del telefono** segna le singole preferenze sincronizzate. Nell'esempio qui sotto *Taglio di assorbimento* è sincronizzato (icona del telefono), mentre le impostazioni senza icona sono locali al dispositivo:
 
-![A plugin's settings — the mobile icon marks the synced preferences](../images/v4/ClientMaster/preferences_synced_icon.png)
+![Le impostazioni di un plugin: l'icona del telefono segna le preferenze sincronizzate](../images/v4/ClientMaster/preferences_synced_icon.png)
 
 ```{admonition} The master must be online to change synced settings from a client
 :class: note
-Because the master is the authority for the stored value, editing a master-controlled configuration item or a bidirectional preference from a client requires the master to be **reachable**. When the master is offline those controls are disabled on the client (see [When the master is offline](#clientmastercontrol-when-the-master-is-offline)).
+Poiché il master è l'autorità per il valore salvato, modificare da un client un elemento di configurazione controllato dal master o una preferenza bidirezionale richiede che il master sia **raggiungibile**. Quando il master è offline, questi controlli sono disattivati sul client (vedi [Quando il master è offline](#clientmastercontrol-when-the-master-is-offline)).
 ```
 
 ---
@@ -313,28 +313,28 @@ Because the master is the authority for the stored value, editing a master-contr
 
 ```{admonition} How the channel is protected
 :class: tip
-- **Pairing secret**: the master hands it to the client once — protected by the PIN in a Nightscout document, or inside the QR code — and both store it encrypted.
-- **A new secret right after pairing**: the client's first message after pairing starts a key exchange, and from then on both phones use a secret that never travelled. A secret that someone may have seen (a photographed QR code, a PIN offer read from Nightscout) is of no use afterwards. Phones paired before this existed do the same once after the update.
-- **Ogni comando è firmato** (HMAC). The master rejects anything whose signature does not match a paired client.
-- **Replay is prevented** by a per-client monotonic counter, and every command **expires** after a short time-to-live.
-- **Least rights in Nightscout**: each client has its [own Nightscout token](#client-master-control-own-token), which can only read and write to the client-control channel. Once it has used it, the master takes its commands only with that token. Removing the client deletes it.
+- **Segreto di accoppiamento**: il master lo consegna al client una sola volta, protetto dal PIN in un documento Nightscout o dentro il codice QR, ed entrambi lo salvano cifrato.
+- **Un nuovo segreto subito dopo l'accoppiamento**: il primo messaggio del client dopo l'accoppiamento avvia uno scambio di chiavi, e da quel momento i due telefoni usano un segreto che non è mai stato trasmesso. Un segreto che qualcuno può aver visto (un codice QR fotografato, un'offerta con PIN letta da Nightscout) dopo non serve più a nulla. I telefoni accoppiati prima che esistesse questa funzione la eseguono una volta dopo l'aggiornamento.
+- **Ogni comando è firmato** (HMAC). Il master rifiuta tutto ciò che ha una firma che non corrisponde a un client accoppiato.
+- **I comandi ripetuti vengono bloccati** da un contatore crescente per ogni client, e ogni comando **scade** dopo un breve tempo di validità.
+- **Diritti minimi in Nightscout**: ogni client ha il suo [token Nightscout proprio](#client-master-control-own-token), che può solo leggere e scrivere nel canale del controllo client. Dopo che l'ha usato, il master accetta i suoi comandi solo con quel token. Rimuovere il client lo elimina.
 - **Solo modifiche firmate**: in [modalità protetta](#client-master-control-hardened-mode) il master ignora le modifiche alla terapia scritte direttamente in Nightscout.
-- **The master signs what it shares**: the settings, the client list and the "master is alive" sign that the master puts in Nightscout for its clients carry the master's signature. A client takes them only when the signature is the master's, so another client's token cannot change them. The client learns the master's key when it pairs, or from the QR code for a phone that only reads Nightscout. Un documento rifiutato compare nel log di NSClient come "*✕ SETTINGS … refused*".
-- **You stay in control**: give each client the [role](#client-master-control-roles) it needs, revoke a client with one tap, or disable everything with **Allow client control**.
+- **Il master firma ciò che condivide**: le impostazioni, l'elenco dei client e il segnale "il master è attivo" che il master mette in Nightscout per i suoi client portano la firma del master. Un client li accetta solo se la firma è quella del master, quindi il token di un altro client non può modificarli. Il client impara la chiave del master quando si accoppia, oppure dal codice QR per un telefono che legge soltanto Nightscout. Un documento rifiutato compare nel log di NSClient come "*✕ SETTINGS … refused*".
+- **Il controllo resta a te**: dai a ogni client il [ruolo](#client-master-control-roles) che gli serve, revoca un client con un tocco, oppure disattiva tutto con **Consenti controllo client**.
 ```
 
 ```{admonition} After restoring a backup
 :class: warning
-If a client is restored from a backup that rolls its command counter backwards, the master will reject its next commands as replays. Simply **unpair and pair again** to recover.
+Se un client viene ripristinato da un backup che riporta indietro il suo contatore dei comandi, il master rifiuterà i suoi prossimi comandi perché li considera ripetuti. Per risolvere basta **disaccoppiare e accoppiare di nuovo**.
 ```
 
 ---
 
 (client-master-control-troubleshooting)=
 
-## Troubleshooting
+## Risoluzione problemi
 
-For Nightscout / synchronization problems first see [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
+Per problemi di Nightscout / sincronizzazione, vedi prima [Risoluzione problemi di NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
 ### Associazione
 
@@ -342,40 +342,40 @@ For Nightscout / synchronization problems first see [Troubleshooting NSClient](.
 
 La finestra ne spiega il motivo:
 
-- *Not an admin token*: give the master an admin token of your Nightscout, or add the client with the **PIN**.
-- *Not connected*: wait until the master shows *connected* in **NSClientV3**.
+- *Non è un token admin*: dai al master un token admin del tuo Nightscout, oppure aggiungi il client con il **PIN**.
+- *Non connesso*: aspetta che il master mostri *connesso* in **NSClientV3**.
 
 **"Nightscout ha un token con questo nome e altri diritti"**
 
 Uno dei tuoi token Nightscout si chiama `aaps-` più questo nome. Scegli un altro nome per il client.
 
-**"A client with this name is in the list already"**
+**"Esiste già un client con questo nome nell'elenco"**
 
-Choose another name, or remove that client first.
+Scegli un altro nome, oppure rimuovi prima quel client.
 
 **Il client dice "Questo codice è di un'altra versione di AAPS"**
 
-Master e client devono usare la **stessa** versione di **AAPS**. Update the older one.
+Master e client devono usare la **stessa** versione di **AAPS**. Aggiorna quello più vecchio.
 
 **Il client dice "Questo codice è scaduto"**
 
-A code that pairs works for about two minutes. Add the client again on the master to get a new code.
+Un codice che accoppia funziona per circa due minuti. Aggiungi di nuovo il client sul master per ottenere un nuovo codice.
 
 **Il client dice "Questo telefono è già accoppiato"**
 
-Unpair it first (**Manage → Pair with master → Unpair**), then scan again. A **Nightscout only** code works on a paired phone too.
+Prima disaccoppialo (**Gestisci → Accoppia con master → Disaccoppia**), poi scansiona di nuovo. Un codice **Solo Nightscout** funziona anche su un telefono accoppiato.
 
 **L'accoppiamento viene annullato con "Impossibile salvare il segreto di accoppiamento"**
 
-Nothing was changed. Avvia di nuovo l'accoppiamento. Se continua a non riuscire, riavvia **AAPSClient** e prova ancora una volta.
+Non è stato cambiato nulla. Avvia di nuovo l'accoppiamento. Se continua a non riuscire, riavvia **AAPSClient** e prova ancora una volta.
 
 **Il client dice che non è accoppiato**
 
-Pair again from **Manage → Pair with master**. Controlla che il client sia **Attivo** nell'elenco **Client autorizzati** del master.
+Accoppia di nuovo da **Gestisci → Accoppia con master**. Controlla che il client sia **Attivo** nell'elenco **Client autorizzati** del master.
 
-**Nothing happens after pairing**
+**Dopo l'accoppiamento non succede nulla**
 
-Make sure **Allow client control** is ON on the master, and that the master is connected to Nightscout.
+Controlla che **Consenti controllo client** sia attivo sul master e che il master sia collegato a Nightscout.
 
 ### Comandi
 
@@ -393,7 +393,7 @@ I websockets sono **obbligatori** per il controllo remoto da **AAPSClient**. Se 
 
 Il master controlla di nuovo ogni comando in base al suo stato attuale: per esempio, il profilo scelto non esiste più, oppure il tipo di micro non corrisponde. Controlla sul master.
 
-**Treatments entered on the Nightscout website are not applied**
+**I trattamenti inseriti sul sito di Nightscout non vengono applicati**
 
 Questo è normale in [modalità protetta](#client-master-control-hardened-mode). Inseriscili invece su un client accoppiato.
 
@@ -401,19 +401,19 @@ Questo è normale in [modalità protetta](#client-master-control-hardened-mode).
 
 **Il client dice "Il master l'ha rifiutato: questo telefono scrive su Nightscout con un token diverso dal suo"**
 
-The client used its own Nightscout token before and now writes with another one, for example after a token was typed into its Nightscout settings. Remove the client on the master and add it again (see [The client's own Nightscout token](#client-master-control-own-token)).
+Il client prima usava il suo token Nightscout e ora scrive con un altro, per esempio dopo che un token è stato scritto nelle sue impostazioni di Nightscout. Rimuovi il client sul master e aggiungilo di nuovo (vedi [Il token Nightscout del client](#client-master-control-own-token)).
 
 **La scheda del client mostra in rosso "Usa il token Nightscout …"**
 
-The client still writes with a token that has more rights than it needs. Dopo l'accoppiamento il master invia al client il suo token, ma solo se il master ha un token admin. Controlla il token del master, oppure configura di nuovo il client con un codice QR.
+Il client scrive ancora con un token che ha più diritti di quelli che gli servono. Dopo l'accoppiamento il master invia al client il suo token, ma solo se il master ha un token admin. Controlla il token del master, oppure configura di nuovo il client con un codice QR.
 
 **Il log di NSClient sul client mostra "✕ SETTINGS … refused" e le sue impostazioni non seguono più il master**
 
-Somebody else wrote the master's settings document, or the master has a new key (for example after its data was cleared). Un client accoppiato riceve da solo la nuova chiave la prossima volta che si collega a Nightscout. A phone that only reads Nightscout needs the master's QR code again (**Read Nightscout only → show the code**).
+Qualcun altro ha scritto il documento delle impostazioni del master, oppure il master ha una nuova chiave (per esempio dopo la cancellazione dei suoi dati). Un client accoppiato riceve da solo la nuova chiave la prossima volta che si collega a Nightscout. Un telefono che legge soltanto Nightscout ha bisogno di nuovo del codice QR del master (**Solo lettura di Nightscout → mostra il codice**).
 
-**A client can no longer read Nightscout**
+**Un client non riesce più a leggere Nightscout**
 
-Its token was deleted, for example because the client was removed on the master. Aggiungilo di nuovo.
+Il suo token è stato eliminato, per esempio perché il client è stato rimosso sul master. Aggiungilo di nuovo.
 
 ---
 
