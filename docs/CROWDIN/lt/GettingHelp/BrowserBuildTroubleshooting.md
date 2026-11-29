@@ -3,96 +3,96 @@
 # Kūrimas naršyklėje: trikčių šalinimas
 
 ```{note}
-This page collects troubleshooting tips for the [Browser build](../SettingUpAaps/BrowserBuild.md).
+Šiame puslapyje surinkti patarimai, kaip šalinti [kūrimo naršyklėje](../SettingUpAaps/BrowserBuild.md) triktis.
 ```
 
 (aaps-builder-troubleshooting)=
 
 ## AAPS Builder
 
-### Step 1: the repository
+### 1 žingsnis: saugykla
 
 (aaps-builder-ts-repo-exists)=
 
-#### "my-aaps already exists in this account"
+#### „my-aaps already exists in this account“
 
-![Repository already exists](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
+![Saugykla jau yra](../images/Building-the-App/CI/AapsBuilder70_RepoExists.png)
 
-You already have this repository, for example from an earlier attempt. Close the GitHub tab, keep that name in step 1 of the setup page and go on. If you already did steps 2 and 3 for it, your key is still in it: continue with [step 4](#aaps-builder-step4). If it was made with an earlier version of the setup page, update its workflow once as explained in [Updating AAPS](#aaps-builder-updates). You prefer a fresh start? Type another name, for example `my-aaps-2`, and use the same keystore in step 2.
+Šią saugyklą jau turite, pavyzdžiui, iš ankstesnio bandymo. Uždarykite GitHub skirtuką, sąrankos puslapio 1 žingsnyje palikite tą patį pavadinimą ir tęskite. Jei jai jau atlikote 2 ir 3 žingsnius, jūsų raktas vis dar joje: tęskite nuo [4 žingsnio](#aaps-builder-step4). Jei ji buvo sukurta su ankstesne sąrankos puslapio versija, vieną kartą atnaujinkite jos darbo eigą, kaip paaiškinta skyriuje [AAPS atnaujinimas](#aaps-builder-updates). Norite pradėti iš naujo? Įveskite kitą pavadinimą, pavyzdžiui, `my-aaps-2`, ir 2 žingsnyje naudokite tą pačią raktų saugyklą.
 
 (aaps-builder-ts-user-not-found)=
 
-#### "No GitHub user with this name"
+#### „No GitHub user with this name“
 
-![No GitHub user](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
+![Nėra tokio GitHub naudotojo](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
 - **„No GitHub user with this name“** 1 žingsnyje: įveskite savo GitHub naudotojo vardą, kaip jis rodomas jūsų GitHub profilyje, ne el. pašto adresą.
 - **Nėra mygtuko „Build AAPS“ arba „Run workflow“, arba saugykla tuščia**: saugykla nebuvo sukurta iš šablono. Ištrinkite ją (**Settings** → puslapio apačia → **Delete this repository**) ir dar kartą atlikite [1 žingsnį](#aaps-builder-step1) su mygtuku **Create my private repository**.
 
-### Step 3: the secret
+### 3 žingsnis: slaptoji reikšmė
 
 (aaps-builder-ts-404)=
 
-#### "Page not found" (404)
+#### „Page not found“ (404)
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
 - **„Page not found“ (404), kai sąrankos puslapis atidaro GitHub**: toje pačioje naršyklėje prisijunkite prie github.com (kai nesate prisijungę, GitHub privačioms saugykloms rodo 404). Jei esate prisijungę, sąrankos puslapio 1 žingsnyje nurodytas naudotojo vardas arba saugyklos pavadinimas nesutampa su jūsų saugykla. Įveskite tikslius pavadinimus.
 
-### Step 4: the build
+### 4 žingsnis: kūrimas
 
 (aaps-builder-ts-workflow-not-found)=
 
-#### "This workflow does not exist"
+#### „This workflow does not exist“
 
-![This workflow does not exist](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
+![This workflow does not exist (darbo eiga neegzistuoja)](../images/Building-the-App/CI/AapsBuilder71_WorkflowNotFound.png)
 
-Right after the repository is created, GitHub may not have read its workflow file yet: **Build AAPS** is missing from the **Actions** tab, and there is no **Run workflow** button. Any small change to the file makes GitHub read it:
+Iškart sukūrus saugyklą, GitHub gali dar nebūti nuskaitęs jos darbo eigos failo: skirtuke **Actions** nėra **Build AAPS** ir nėra mygtuko **Run workflow**. Bet koks nedidelis failo pakeitimas priverčia GitHub jį nuskaityti:
 
-1. In your repository, open **Code**, then the folder `.github`, then `workflows`, then the file `build.yml`.
-2. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+1. Savo saugykloje atidarykite **Code**, tada aplanką `.github`, tada `workflows`, tada failą `build.yml`.
+2. Bakstelėkite meniu **⋯** failo viršuje dešinėje, tada **Edit file… In place** (kompiuteryje spustelėkite pieštuką).
 
-   ![File menu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
+   ![Failo meniu](../images/Building-the-App/CI/AapsBuilder72_FileMenu.png)
 
-3. Tap at the very end of the text and add an empty line (Enter). Tap **Commit changes…** at the top.
+3. Bakstelėkite pačiame teksto gale ir pridėkite tuščią eilutę (Enter). Viršuje bakstelėkite **Commit changes…**.
 
-   ![Editor](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
+   ![Redaktorius](../images/Building-the-App/CI/AapsBuilder73_Editor.png)
 
-4. Tap **Commit changes** again.
+4. Dar kartą bakstelėkite **Commit changes**.
 
    ![Commit changes](../images/Building-the-App/CI/AapsBuilder74_CommitDialog.png)
 
-5. Open the **Actions** tab again: **Build AAPS** is now in the list of workflows (on a phone, the list opens with the icon at the left of **All workflows**). Tap it, then **Run workflow**.
+5. Vėl atidarykite skirtuką **Actions**: **Build AAPS** dabar yra darbo eigų sąraše (telefone sąrašas atsidaro paspaudus piktogramą kairėje nuo **All workflows**). Bakstelėkite jį, tada **Run workflow**.
 
-   ![List of workflows](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
+   ![Darbo eigų sąrašas](../images/Building-the-App/CI/AapsBuilder75_WorkflowsSidebar.png)
 
 (aaps-builder-ts-build-failed)=
 
-#### The build failed (red cross)
+#### Kūrimas nepavyko (raudonas kryžiukas)
 
-1. On the setup page, tap **Open my builds** and tap the build with the red cross.
+1. Sąrankos puslapyje bakstelėkite **Open my builds** ir bakstelėkite kūrimą su raudonu kryžiuku.
 
-   ![Failed build](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
+   ![Nepavykęs kūrimas](../images/Building-the-App/CI/AapsBuilder76_RunsList.png)
 
-2. The page of the build shows **Failure**, and which part failed: **AAPS / Check** (the repository, the secret, the version or the variant: nothing was built) or **AAPS / Build AAPS**.
+2. Kūrimo puslapyje rodoma **Failure** ir kuri dalis nepavyko: **AAPS / Check** (saugykla, slaptoji reikšmė, versija ar variantas: niekas nebuvo sukurta) arba **AAPS / Build AAPS**.
 
-   ![Build page: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
+   ![Kūrimo puslapis: Failure](../images/Building-the-App/CI/AapsBuilder77_RunFailed.png)
 
-3. Scroll down to **Annotations**, with your finger on the text, not on the diagram. The red lines explain the problem: tap **Show more** to read the whole message, then find it below.
+3. Slinkite žemyn iki **Annotations**, pirštu liesdami tekstą, o ne diagramą. Raudonos eilutės paaiškina problemą: bakstelėkite **Show more**, kad perskaitytumėte visą pranešimą, tada raskite jį toliau.
 
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **„Secret KEYSTORE_SET is missing“**: atlikite sąrankos puslapio 3 žingsnį.
 - **Kūrimas sustoja su pranešimu „This repository is PUBLIC“**: savo saugykloje atidarykite **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**, tada kurkite dar kartą.
-- **"Version … does not exist"**: only released versions of **AAPS** can be built, the ones on the [tags page](https://github.com/nightscout/AndroidAPS/tags) of nightscout/AndroidAPS, such as `3.3.2.0`. A branch name such as `dev` doesn't work. Use `latest`, or type a tag exactly as listed.
+- **„Version … does not exist“**: galima kurti tik išleistas **AAPS** versijas, esančias nightscout/AndroidAPS [žymių (tags) puslapyje](https://github.com/nightscout/AndroidAPS/tags), pavyzdžiui, `3.3.2.0`. Atšakos pavadinimas, pavyzdžiui, `dev`, neveikia. Naudokite `latest` arba įveskite žymę (tag) tiksliai taip, kaip ji nurodyta sąraše.
 - **„Variant … is not supported“**: jūsų darbo eigos failas yra senesnės versijos. Pakeiskite jį, kaip aprašyta skyriuje [AAPS atnaujinimas](#aaps-builder-updates).
 - **„The secret is too short“**, **„The secret is not a valid code“** arba **„The secret does not contain a keystore“**: į slaptąją reikšmę įklijuotas netinkamas tekstas, dažnai pats žodis `KEYSTORE_SET` arba tik dalis kodo. Savo saugykloje atidarykite **Settings** → **Secrets and variables** → **Actions**, redaguokite `KEYSTORE_SET` ir dar kartą įklijuokite ilgą kodą iš **Copy secret** (jei sąrankos puslapį uždarėte, pirmiausia iš naujo atlikite jo 2 žingsnį).
 - **„Keystore, password or alias is wrong“**: patikrinkite savo raktų saugyklos slaptažodį ir pseudonimą, tada iš naujo atlikite sąrankos puslapio 2 ir 3 žingsnius.
 - **„Google Drive access has expired or was revoked“**: iš naujo atlikite [6 žingsnį](#aaps-builder-google-drive) ir atnaujinkite slaptąją reikšmę `GDRIVE_OAUTH2`.
 - **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Another error**: [read the build log](#aaps-ci-read-the-logs), then [run the build again](#aaps-ci-rerun). If it fails again the same way, ask for help with the name of the failed step and the error lines. Niekada nesidalykite savo slaptųjų reikšmių turiniu.
+- **Kita klaida**: [perskaitykite kūrimo žurnalą](#aaps-ci-read-the-logs), tada [paleiskite kūrimą dar kartą](#aaps-ci-rerun). Jei vėl nepavyksta tokiu pačiu būdu, kreipkitės pagalbos, nurodydami nepavykusio žingsnio pavadinimą ir klaidos eilutes. Niekada nesidalykite savo slaptųjų reikšmių turiniu.
 
-### Step 5: the app
+### 5 žingsnis: programėlė
 
 - **Nėra nuorodos Download arba atsidarė GitHub programėlė**: GitHub programėlė negali atsisiųsti kūrimų. Atidarykite kūrimą Chrome, kaip aprašyta [5 žingsnyje](#aaps-builder-step5). Kad GitHub nuorodos nebūtų atidaromos programėlėje: Android **Settings** → **Apps** → **GitHub** → **Open by default** → išjunkite **Open supported links**.
 
