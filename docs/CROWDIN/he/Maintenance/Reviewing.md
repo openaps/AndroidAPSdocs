@@ -14,11 +14,11 @@
 - הגרפים מציגים את אותם נתונים כמו הגרפים במסך הראשי (BG, טיפולים, בזאלי, IOB, COB, פעילות, סטיות...).
 
 (reviewing-statistics)=
-## AAPS Statistics
+## סטטיסטיקת AAPS
 
-**AAPS** provides basic monitoring statistics.
+**AAPS** מספק נתונים סטטיסטיים בסיסיים לניטור.
 
-Most values are referenced by ADA 2023 [recommendations](https://diabetesjournals.org/care/article/46/Supplement_1/S97/148053/6-Glycemic-Targets-Standards-of-Care-in-Diabetes).
+רוב הערכים מבוססים על [המלצות](https://diabetesjournals.org/care/article/46/Supplement_1/S97/148053/6-Glycemic-Targets-Standards-of-Care-in-Diabetes) ADA 2023.
 
 כדי לפתוח אותה, יש לפתוח את **התפריט** (☰) ולבחור **סטטיסטיקה**.
 
@@ -48,21 +48,21 @@ Most values are referenced by ADA 2023 [recommendations](https://diabetesjournal
 
 זמן בטווח (**TIR**): 70-180 mg/dL או 3.9-10 mmol/L.
 
-**TIR** information is available for 7 and 30 days, depending on the amount of data available within the **AAPS** database.
+מידע **TIR** זמין ל-7 ול-30 ימים, בהתאם לכמות הנתונים הזמינים במסד הנתונים של **AAPS**.
 
 סטטיסטיקה של זמן בטווח צר (TITR) 70-140 mg/dL או 3.9-7.8 mmol/L זמינה למטה (המסך מציג את הטווח הזה כ-70-141).
 
 **יש לדון ביעדים עם האנדוקרינולוג שלכם**
 
-Your diabetes may vary. יש לדון בכל יעד מוצע עם האנדוקרינולוג או עם הצוות הרפואי המטפל שלכם. בשימוש נכון, הסטטיסטיקה של AAPS יכולה להיות כלי יעיל למעקב אחר מגמות __רמת הסוכר בדם__ ולניטור ההתקדמות.
+הסוכרת שלכם עשויה להיות שונה. יש לדון בכל יעד מוצע עם האנדוקרינולוג או עם הצוות הרפואי המטפל שלכם. בשימוש נכון, הסטטיסטיקה של AAPS יכולה להיות כלי יעיל למעקב אחר מגמות __רמת הסוכר בדם__ ולניטור ההתקדמות.
 
 ![Statistics](../images/Maintenance/statistics3.png)
 
 למטה, הכרטיס **זמן בטווח (TIR) של Dexcom** מציג סטטיסטיקה מפורטת של **TIR** ל-14 ימים.
 
-**SD**: Standard Deviation, an [indicator](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3125941/) of BG variability (the highest = the worst).
+**SD**: סטיית תקן, [מדד](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3125941/) לשונות הסוכר בדם (גבוה יותר = גרוע יותר).
 
-HbA1c: the estimate of the resulting glycated hemoglobin, based on the average of CGM measurements. This is an indicative value that might not match blood HbA1c tests.
+HbA1c: אומדן ההמוגלובין המסוכרר המתקבל, על סמך ממוצע מדידות CGM. זהו ערך להערכה בלבד, שעשוי לא להתאים לבדיקות HbA1c בדם.
 
 ![Statistics](../images/Maintenance/statistics4.png)
 
@@ -73,7 +73,7 @@ HbA1c: the estimate of the resulting glycated hemoglobin, based on the average o
 
 - **התרשים**: יום אחד מחצות עד חצות. הקו הוא ה**חציון** (חצי מהקריאות שלכם באותה שעה היו נמוכות ממנו, וחצי היו גבוהות ממנו). סביבו, רצועה אחת מכילה את החצי האמצעי של הקריאות שלכם (**25–75%**) ורצועה רחבה יותר מכילה את רובן (**10–90%**). רצועה צרה פירושה שרמת הגלוקוז שלכם דומה מיום ליום באותה שעה. קווים מקווקווים מסמנים את ה**סימון נמוך**, את 140 mg/dL (7.8 mmol/L) ואת ה**סימון גבוה** שלכם.
 - **סקירה גליקמית**: הזמן שעבר בטווח שלכם, בטווח הצר (70–140 mg/dL או 3.9–7.8 mmol/L), מעל הטווח שלכם ומתחתיו, ואחר כך ה**ממוצע** וה**חציון** של הגלוקוז שלכם. הטווח שלכם הוא ה**סימון נמוך** וה**סימון גבוה** שהוגדרו ב[טווח להצגה](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. כמו ה-HbA1c שלמעלה, ייתכן שהם לא יתאימו לבדיקות HbA1c בדם שלכם.
+- **eA1c** ו-**GMI**: שתי הערכות של HbA1c שמחושבות מערכי ה-CGM, מוצגות ב-% ומתחתן אותו ערך ב-mmol/mol. כמו ה-HbA1c שלמעלה, ייתכן שהם לא יתאימו לבדיקות HbA1c בדם שלכם.
 - **SD** (סטיית תקן) ו-**CV** (מקדם השונות): כמה רמת הגלוקוז שלכם משתנה. ערך נמוך יותר פירושו גלוקוז יציב יותר.
 - **ימים**: כמה ימים של נתוני CGM שימשו לחישוב.
 
@@ -161,7 +161,7 @@ HbA1c: the estimate of the resulting glycated hemoglobin, based on the average o
 
 ### החלפת פרופיל
 
-![Profile Switch](../images/Maintenance/TreatmentsView4.png)
+![החלפת פרופיל](../images/Maintenance/TreatmentsView4.png)
 
 כאן ניתן לראות את היסטוריית החלפות הפרופיל. ייתכן שתראו כמה רשומות בכל פעם שמחליפים פרופיל: שורה **1**, שנשמרת גם ב-NS וגם בהיסטוריית המשאבה, מתאימה להחלפה עצמה. שורה **2**, שנשמרת ב-Nightscout אבל לא בהיסטוריית המשאבה, מתאימה לבקשה להחלפת פרופיל שהמשתמש ביצע.
 
@@ -190,8 +190,8 @@ HbA1c: the estimate of the resulting glycated hemoglobin, based on the average o
 
 ------
 
-## What is the difference between Nightscout vs Tidepool?
+## מה ההבדל בין Nightscout ל-Tidepool?
 
-Nightscout can facilitate the user’s storage of **AAPS’** data and offers a wide range of [reporting tools](https://nightscout.github.io/nightscout/reports/).
+Nightscout יכול לסייע באחסון נתוני **AAPS** ומציע מגוון רחב של [כלי דיווח](https://nightscout.github.io/nightscout/reports/).
 
-Whereas, Tidepool allows the user to [review their data](https://www.tidepool.org/viewing-your-data) and provides [simple sharing with your endo team](https://www.tidepool.org/providers/how-it-works#tidepool-data-platform).
+לעומתו, Tidepool מאפשר לכם [לסקור את הנתונים שלכם](https://www.tidepool.org/viewing-your-data) ומספק [שיתוף פשוט עם הצוות האנדוקרינולוגי שלכם](https://www.tidepool.org/providers/how-it-works#tidepool-data-platform).
