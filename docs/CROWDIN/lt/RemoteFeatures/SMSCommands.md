@@ -53,7 +53,7 @@ Prižiūrinčio asmens telefone atsisiųskite (iš App Store arba Google Play) i
 
 ### Patikrinkite telefono nustatymus
 
-Telefone eikite į **Apps > AAPS > Permissions** (programėlės, leidimai). Įsitikinkite, kad **SMS** ir **Phone** (telefonas) leidžiami.
+Telefone eikite į **Programos > AAPS > Leidimai** (Apps, Permissions). Įsitikinkite, kad **SMS** ir **Phone** (telefonas) leidžiami.
 
 ![image](../images/remote_control_and_following/remote-control-08.png)
 
