@@ -85,9 +85,9 @@
 (reinstall-aaps-uninstall)=
 ### 5. הסרת ההתקנה של AAPS
 
-בטלפון, ב-**Settings** (הגדרות) > **Apps** (אפליקציות) > **AAPS**, הקישו על **Uninstall** (הסרת התקנה) ואשרו עם **OK**.
+בטלפון, ב-**הגדרות** > **אפליקציות** > **AAPS**, הקישו על **הסרת התקנה** ואשרו עם **אישור**.
 
-![פרטי האפליקציה AAPS עם הלחצן Uninstall](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
+![פרטי האפליקציה AAPS עם הלחצן "הסרת התקנה"](../images/ReinstallAaps/reinstall_uninstall_appinfo.png)
 
 (reinstall-aaps-install)=
 ### 6. התקנה והפעלה של AAPS החדש
