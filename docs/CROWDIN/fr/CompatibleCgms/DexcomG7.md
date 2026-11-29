@@ -30,7 +30,7 @@ Dexcom BYODA est maintenant une très ancienne version de l'application et ne pe
 -   Désinstallez l'application Dexcom d'origine
 -   Installez l'apk téléchargé
 -   Saisissez le code du capteur dans l'application patchée
--   After a short time BYODA should pick up the sensor signal.
+-   Au bout d'un court moment, BYODA devrait capter le signal du capteur.
 
 (DexcomG7-xdrip-companion-app)=
 
