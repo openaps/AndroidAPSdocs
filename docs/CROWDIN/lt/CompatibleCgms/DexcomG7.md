@@ -40,9 +40,9 @@ Oficiali Dexcom programėlė lieka prijungta prie jutiklio. xDrip nuskaito gliuk
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** nelaiko xDrip Companion App režimu [patikimu glikemijos duomenų šaltiniu](#GettingStarted-TrustedBGSource): SMB ne visada leidžiami.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+Jei norite Dexcom programėlės pranešimus skaityti be xDrip ir kaip patikimą duomenų šaltinį, naudokite [Pranešimų skaitytuvą](#DexcomG7-notification-reader).
 ```
 
 ### Dexcom programėlės pranešimų skaitymas
@@ -106,49 +106,49 @@ Reikia 9.0 ar naujesnės versijos
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. Pranešimų skaitytuvas (G7, ONE+ ir Stelo)
 
-Oficiali Dexcom programėlė lieka prijungta prie jutiklio. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+Oficiali Dexcom programėlė lieka prijungta prie jutiklio. **AAPS** gliukozės reikšmę skaito tiesiai iš Dexcom programėlės pranešimo, be jokios tarpinės programėlės.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Dexcom G7, ONE+ ir Stelo programėlių rodmenys yra [patikimas glikemijos duomenų šaltinis](#GettingStarted-TrustedBGSource): SMB galima leisti visada.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+Palyginti su kitais šiame puslapyje aprašytais būdais, Pranešimų skaitytuvas turi apribojimų:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **Nėra tendencijos rodyklės** ir **nėra trūkstamų duomenų užpildymo (backfill)**: rodmenys, praleisti, kai telefonas buvo išjungtas arba už ryšio ribų, prarandami.
+- Kiekvienam rodmeniui priskiriamas pranešimo atsiradimo laikas, o ne tikslus jutiklio rodmens laikas.
+- Skaitomos tik reikšmės nuo 40 iki 405 mg/dL (nuo 2,2 iki 22,5 mmol/l). „LOW“ ir „HIGH“ neskaitomi.
+- Stelo rodmenį pateikia kas 15 minučių.
 
-### Set up the Dexcom app
+### Dexcom programėlės nustatymas
 
 - Palikite Dexcom programėlę įdiegtą ir prijungtą prie jutiklio.
-- Make sure the Dexcom app shows the current glucose value in its notification. Jos pranešimai turi likti matomi: jų nenutildykite ir neslėpkite.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- Įsitikinkite, kad Dexcom programėlė savo pranešime rodo dabartinę gliukozės reikšmę. Jos pranešimai turi likti matomi: jų nenutildykite ir neslėpkite.
+- Dexcom programėlėje naudokite tuos pačius gliukozės vienetus (mg/dL arba mmol/l) kaip ir **AAPS**. Kitaip **AAPS** negalės nuskaityti reikšmės.
 
 ### Konfigūravimas AAPS
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- Skiltyje [**Konfigūracija → Glikemijos šaltinis**](#Config-Builder-bg-source) pasirinkite **Pranešimų skaitytuvas** ir patvirtinkite pakeitimą.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![Glikemijos šaltinis: pasirinktas Pranešimų skaitytuvas](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- Grįžus į pagrindinį ekraną, **AAPS** rodo **Reikalingi leidimai**. Šalia **Prieiga prie pranešimų** bakstelėkite **Suteikti**.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![Reikalingi leidimai: Prieiga prie pranešimų](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android atidaro prieigos prie pranešimų sąrašą (jo pavadinimas priklauso nuo Android versijos, pvz., *Notification read, reply & control*). Pasirinkite **AAPS**, įjunkite **Allow notification access** (leisti pasiekti pranešimus) ir patvirtinkite paspausdami **Allow** (leisti).
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android prašo leisti AAPS pasiekti pranešimus](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android įspėja, kad **AAPS** galėtų skaityti visus jūsų pranešimus. **AAPS** skaito tik palaikomų NGJ programėlių pranešimus, o visų kitų nepaiso.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![Prieiga prie pranešimų leista AAPS programėlei](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Tada grįžkite į prieigos prie pranešimų ekraną ir leiskite prieigą.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- Jei **Allow notification access** yra pilkas (*Controlled by Restricted Setting*), Android jį blokuoja, nes **AAPS** įdiegta ne iš Play Store. Atverkite **AAPS** programėlės informaciją (ilgai spauskite **AAPS** piktogramą > **App info**), viršuje dešinėje spauskite trijų taškų meniu ir pasirinkite **Allow restricted settings**. Tada grįžkite į prieigos prie pranešimų ekraną ir leiskite prieigą.
+- Rodmenys **AAPS** atsiranda, kai Dexcom programėlė parodo naują reikšmę.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Jei Dexcom programėlės pranešime rodomas daugiau nei vienas gliukozės skaičius arba nerodomas nė vienas, **AAPS** šį pranešimą praleidžia.
 ```
