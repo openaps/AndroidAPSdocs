@@ -377,5 +377,5 @@
 ```{toctree}
 :hidden:
 
-AAPS Builder setup page <BrowserBuildAapsBuilderSetup.md>
+Σελίδα ρύθμισης του AAPS Builder <BrowserBuildAapsBuilderSetup.md>
 ```
