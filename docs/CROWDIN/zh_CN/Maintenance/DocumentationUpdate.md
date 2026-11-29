@@ -6,7 +6,7 @@ tocdepth: 1
 
 ## 2026年10月
 
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 8, now maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository. Setting up is one step shorter: [step 1](#aaps-builder-step1) of the [setup page](#aaps-builder-setup) creates your private repository as a copy of that repository, with the build workflow already in it, so there is no workflow to add any more. From now on the build steps are updated for you: your repository runs the version released by the AAPS developers at every build, without any change on your side (and still no automatic build). The build itself does not change, and your existing repository keeps working. To get these automatic updates, replace your `.github/workflows/build.yml` once as explained in [Updating AAPS](#aaps-builder-updates). Your `KEYSTORE_SET` secret stays as it is. The optional [Google Drive step](#aaps-builder-google-drive) now works on the setup page itself, on a phone or a computer: no preparation file needed @psonnera
+- [使用 AAPS Builder 进行浏览器构建](#aaps-builder)：构建工作流版本 8，现在由 AAPS 开发者在 [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) 仓库中维护。设置少了一步：[设置页面](#aaps-builder-setup)的[第 1 步](#aaps-builder-step1)会把您的私有仓库创建为该仓库的副本，其中已经包含构建工作流，因此不再需要添加工作流。从现在起，构建步骤会自动为您更新：每次构建时，您的仓库都会运行 AAPS 开发者发布的版本，您无需做任何更改（仍然没有自动构建）。构建本身没有变化，您现有的仓库仍然可以使用。要获得这些自动更新，请按照[更新 AAPS](#aaps-builder-updates) 中的说明，替换一次您的 `.github/workflows/build.yml`。您的 `KEYSTORE_SET` secret 保持不变。可选的[Google Drive 步骤](#aaps-builder-google-drive)现在直接在设置页面上完成，在手机或电脑上都可以：无需准备文件 @psonnera
 - [智能手表与AAPS](#watches-external-companion-apps)：**Samsung Tizen** 部分改为**外部配套应用**，并列出读取 **AAPS** 广播的应用（WatchDrip+、GlucoDataHandler、G-Watch）。 [WatchDrip+](#watches-xiaomi-amazfit) 0.5 及更高版本无需 xDrip+ 即可直接连接 **AAPS**：新增了设置步骤，并在[配置](#external-companion-apps)、[Wear OS](../WearOS/WearOsSmartwatch.md) 和[远程监控](../RemoteFeatures/RemoteMonitoring.md)中提供了摘要。 Bluejay 手表：GTS 已停产，更新了当前型号 @psonnera
 - [使用 AAPS Builder 进行浏览器构建](#aaps-builder)：构建工作流版本 6。构建步骤现在使用 GitHub 工具和构建机器的确切且经过审核的版本；如果在 `KEYSTORE_SET` secret 中粘贴了错误的文本，构建会清楚地说明。[设置页面](#aaps-builder-setup)现在是文档的一部分并已翻译，它会检查您的 GitHub 用户名，并对 secret、“Page not found”（404）和 GitHub 应用提供更清楚的帮助。如果您的 `.github/workflows/build.yml` 显示版本 5 或更早，请按照[更新 AAPS](#aaps-builder-updates) 中的说明替换它 @psonnera
 - [AAPS 网页安装器](#web-installer)：现在是一个文档页面，和其他页面一样会被翻译。旧地址仍然可用 @psonnera
@@ -38,7 +38,7 @@ tocdepth: 1
 
 ## 2025年1月
 
-- [3.4](#version3400) release and documentation update roll-up (Wizard, Computer build versions, Config Builder)
+- [3.4](#version3400) 版本发布及文档更新汇总（向导、电脑构建版本、配置构建器）
 - CGM 列表更新。已移除 Dexcom G5、Tomato、Glimp。
 - [部位轮换界面](#Aapsscreens-site-rotation)
 - [Running mode](#AapsScreens-running-mode)
@@ -52,7 +52,7 @@ tocdepth: 1
 
 - DiaKEM：服务器升级后，新安装无法使用 @psonnera
 - 移除了 Libre 2 修改版应用（已过时）：它不适用于新传感器 @psonnera
-- Reworked Omnipod DASH page @XiTatiON
+- 重写了 Omnipod DASH 页面 @XiTatiON
 
 ## August 2025
 
@@ -76,15 +76,15 @@ tocdepth: 1
 ## 2024年11月
 
 - [您的 AAPS 配置文件](../SettingUpAaps/YourAapsProfile.md)更新 @emilise
-- Reorganization of [Wear OS Smartwatches](../WearOS/BuildingAapsWearOS.md) content @psonnera
+- 重新组织了[Wear OS 智能手表](../WearOS/BuildingAapsWearOS.md)的内容 @psonnera
 
 ## 2024年10月
 
 - 多个页面更新：
-  - [How long will it take](#preparing-how-long-will-it-take), [Component Overview](../Getting-Started/ComponentOverview.md), [Completing the objectives](../SettingUpAaps/CompletingTheObjectives.md), [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md), [Config Builder](../SettingUpAaps/ConfigBuilder.md) & [Preferences](../SettingUpAaps/Preferences.md), [AAPS screens](../DailyLifeWithAaps/AapsScreens.md) @emilise
+  - [需要多长时间](#preparing-how-long-will-it-take)、[组件概述](../Getting-Started/ComponentOverview.md)、[完成目标](../SettingUpAaps/CompletingTheObjectives.md)、[您的 AAPS 配置文件](../SettingUpAaps/YourAapsProfile.md)、[配置构建器](../SettingUpAaps/ConfigBuilder.md)与[首选项](../SettingUpAaps/Preferences.md)、[AAPS 界面](../DailyLifeWithAaps/AapsScreens.md) @emilise
   - [活性碳水（COB）计算](../DailyLifeWithAaps/CobCalculation.md)、[动态ISF](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
 - [Android Studio Ladybug的构建说明](../SettingUpAaps/BuildingAaps.md) @tanja
-- Technical work (deployment process for the documentation, files organization...) @psonnera & @emilise
+- 技术工作（文档的部署流程、文件组织……）@psonnera 和 @emilise
 
 ***
 
@@ -97,175 +97,175 @@ AAPS 3.1版文档[在此处](https://androidaps.readthedocs.io/en/3.1/index.html
 ***
 
 ```{dropdown} Older updates (2019 to 2022)
-**February 2022**
+**2022年2月**
 
-- [BG quality warning sign](#aaps-screens-bg-warning-sign) @tanja
-- [Medtronic pump update](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
-- [Necessary checks after update to AAPS 3.0](Update3_0.md) @tanja
+- [血糖质量警告标志](#aaps-screens-bg-warning-sign) @tanja
+- [Medtronic 泵更新](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
+- [更新至 AAPS 3.0 后的必要检查](Update3_0.md) @tanja
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) @Freloner @robertrub @vanelsberg
-- Update docs for AAPS 3.0 (partly) @xJoe
-- [Wear OS for AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
+- 更新 AAPS 3.0 的文档（部分）@xJoe
+- [AAPS 3.0 的 Wear OS](../WearOS/WearOsSmartwatch.md) @peterleimbach
 
-**January 2022**
+**2022年1月**
 
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md) - update @tanja
+- [Android Studio 故障排除](../GettingHelp/TroubleshootingAndroidStudio.md) - 更新 @tanja
 
-**December 2021**
+**2021年12月**
 
-- [Building the APK](../SettingUpAaps/BuildingAaps.md) - update Android Studio Arctic Fox | 2020.3.1 @tanja
-- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) information added @MilosKozak
+- [构建 APK](../SettingUpAaps/BuildingAaps.md) - 更新为 Android Studio Arctic Fox | 2020.3.1 @tanja
+- 新增 [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) 信息 @MilosKozak
 
-**November 2021**
+**2021年11月**
 
-- Best practices for calibrating a Libre 2 sensor
-- [ISF](../UsefulLinks/FAQ.md) reformulation of impact
-- Update [troubleshooting Android studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- Removed patched [Dexcom](../CompatibleCgms/DexcomG6.md) app as it is obsolete
+- 校准 Libre 2 传感器的最佳做法
+- 重新表述 [ISF](../UsefulLinks/FAQ.md) 的影响
+- 更新 [Android Studio 故障排除](../GettingHelp/TroubleshootingAndroidStudio.md)
+- 移除了已过时的修改版 [Dexcom](../CompatibleCgms/DexcomG6.md) 应用
 
-**October 2021**
+**2021年10月**
 
-- [Release notes](ReleaseNotes.md) AAPS 3.0 beta
+- AAPS 3.0 beta 的[发布说明](ReleaseNotes.md)
 
-**September 2021**
+**2021年9月**
 
-- Recommended computer specification to [build AAPS app](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
+- [构建 AAPS 应用](#Building-APK-recommended-specification-of-computer-for-building-apk-file)的推荐电脑配置
 
-**June 2021**
+**2021年6月**
 
-- [Watchface sideload](../WearOS/WearOsSmartwatch.md)
+- [表盘侧载](../WearOS/WearOsSmartwatch.md)
 
-**April 2021**
+**2021年4月**
 
-- List of [communication devices](#CompatiblePumps-additional-communication-device) for Omnipod and Medtronic pumps
-- AAPS predictions in [Nightscout](#Nightscout-manual-nightscout-setup)
+- 适用于 Omnipod 和 Medtronic 泵的[通讯设备](#CompatiblePumps-additional-communication-device)列表
+- [Nightscout](#Nightscout-manual-nightscout-setup) 中的 AAPS 预测
 
-**March 2021**
+**2021年3月**
 
-- Dev communication moved from gitter to [discord](https://discord.gg/4fQUWHZ4Mw)
+- 开发者交流从 gitter 迁移到 [discord](https://discord.gg/4fQUWHZ4Mw)
 
-**February 2021**
+**2021年2月**
 
-- New navigation bar and [language switch](../NavigateDoc/ChangeLanguageVersion.md)
+- 新的导航栏和[语言切换](../NavigateDoc/ChangeLanguageVersion.md)
 
-**January 2021**
+**2021年1月**
 
-- [Action tab](#screens-action-tab) - more details on page 'AAPS screens'
-- Dexcom G6 with [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
-- Libre smart reader [battery level](#screens-sensor-level-battery)
-- [Objectives](#objectives-objective3) - new questions
-- Other [new AAPS 2.8.0 functions](#Releasenotes-version-2-8-0)
+- [手动操作标签页](#screens-action-tab) - “AAPS 屏幕”页面中有更多细节
+- 使用[自建 Dexcom 应用（BYODA）](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)的 Dexcom G6
+- Libre 智能读取器的[电池电量](#screens-sensor-level-battery)
+- [目标](#objectives-objective3) - 新的问题
+- 其他 [AAPS 2.8.0 新功能](#Releasenotes-version-2-8-0)
 
-**December 2020**
+**2020年12月**
 
-- [Libre 2](../CompatibleCgms/Libre2.md) - patched app does not work with US sensors
-- [OpenAPS hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits)
-- Sony Smartwatch 3 Manual Installation of Google Play Service
+- [Libre 2](../CompatibleCgms/Libre2.md) - 修改版应用不适用于美国传感器
+- [OpenAPS 硬编码限制](#Open-APS-features-overview-of-hard-coded-limits)
+- Sony Smartwatch 3 手动安装 Google Play 服务
 
-**October 2020**
+**2020年10月**
 
-- Accu-Chek Combo - update [time adjustment daylight savings time](#time-adjustment-daylight-savings-time-dst)
-- Accu-Chek Insight - Option to [upload absolute values](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- Logs - more details about [folder location](../GettingHelp/AccessingLogFiles.md)
-- Omnipod Eros - status update
-- [SMS commands - time sync](../RemoteFeatures/SMSCommands.md)
+- Accu-Chek Combo - 更新[夏令时时间调整](#time-adjustment-daylight-savings-time-dst)
+- Accu-Chek Insight - [上传绝对值](#Accu-Chek-Insight-Pump-settings-in-aaps)的选项
+- 日志 - 关于[文件夹位置](../GettingHelp/AccessingLogFiles.md)的更多细节
+- Omnipod Eros - 状态更新
+- [短信指令 - 时间同步](../RemoteFeatures/SMSCommands.md)
 
-**September 2020**
+**2020年9月**
 
-- Major update for new AAPS version 2.7
-- For details see the [release notes](#Releasenotes-version-2-7-0)
+- 新版 AAPS 2.7 的重大更新
+- 详情请参阅[发布说明](#Releasenotes-version-2-7-0)
 
-**June 2020**
+**2020年6月**
 
-- Libre 2 - more details patched Libre Link app & use of Bluetooth transmitters
-- [Time zone traveling](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) with Libre 2
+- Libre 2 - 关于修改版 Libre Link 应用和蓝牙发射器使用的更多细节
+- 使用 Libre 2 时的[时区旅行](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md)
 
-**May 2020**
+**2020年5月**
 
-- [Extended bolus only for Dana + Insight pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Insight deactivate vibration](#Accu-Chek-Insight-Pump-vibration) (firmware 3.x only)
-- [Minimal request rate](#Preferences-minimal-request-change) to reduce number of notifications in open loop mode
-- Patched Libre Link app - check if correctly patched
-- [Prediction lines](#aaps-screens-prediction-lines) - more details
+- [扩展大剂量仅适用于 Dana 和 Insight 泵](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Insight 关闭振动](#Accu-Chek-Insight-Pump-vibration)（仅限固件 3.x）
+- [最小请求变化](#Preferences-minimal-request-change)，用于减少开环模式下的通知数量
+- 修改版 Libre Link 应用 - 检查是否正确修改
+- [预测线](#aaps-screens-prediction-lines) - 更多细节
 
-**April 2020**
+**2020年4月**
 
-- Backdate insulin (i.e. given by syringe)
-- Android 6 support will be discontinued in next master version
+- 补记胰岛素（例如用注射器注射的胰岛素）
+- 下一个 master 版本将不再支持 Android 6
 
-**March 2020**
+**2020年3月**
 
-- [Build apk with Android Studio 3.6.1](../SettingUpAaps/BuildingAaps.md)
-- [DanaRS with firmware v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **cannot currently be used with AAPS!**
-- [Extended bolus and switch to open loop](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Update apk with Android Studio 3.6.1](../Maintenance/UpdateToNewVersion.md)
+- [使用 Android Studio 3.6.1 构建 apk](../SettingUpAaps/BuildingAaps.md)
+- [固件 v3 的 DanaRS](../CompatiblePumps/DanaRS-Insulin-Pump.md) **目前无法与 AAPS 一起使用！**
+- [扩展大剂量与切换到开环](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [使用 Android Studio 3.6.1 更新 apk](../Maintenance/UpdateToNewVersion.md)
 
-**February 2020**
+**2020年2月**
 
-- Automation caveats
-- [Autosens](#Open-APS-features-autosens) - short explanation
-- Careportal alternatives
-- [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) feature - closed loop will be disabled
-- New [Local Profile plugin](../SettingUpAaps/ConfigBuilder.md)
-- Sample Setup - update Dexcom G6
-- [Version 2.6.0](#Releasenotes-version-2-6-0) - major new features
-- [Wear complications](../WearOS/WearOsSmartwatch.md)
+- 自动化的注意事项
+- [Autosens](#Open-APS-features-autosens) - 简短说明
+- 护理记录的替代方案
+- [扩展大剂量](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)功能 - 闭环将被禁用
+- 新的[本地配置文件插件](../SettingUpAaps/ConfigBuilder.md)
+- 示例设置 - 更新 Dexcom G6
+- [版本 2.6.0](#Releasenotes-version-2-6-0) - 重要的新功能
+- [Wear 小工具](../WearOS/WearOsSmartwatch.md)
 
-**January 2020**
+**2020年1月**
 
-- [Manual carb correction](#screens-bolus-carbs) for faulty carb entries
-- [Image size](../SupportingAaps/HowToEditTheDocs.md) when editing docs
+- 针对错误碳水化合物输入的[手动碳水化合物校正](#screens-bolus-carbs)
+- 编辑文档时的[图片大小](../SupportingAaps/HowToEditTheDocs.md)
 
-**December 2019**
+**2019年12月**
 
-- [Android Auto](../RemoteFeatures/AndroidAuto.md) - setup with screenshots
-- [Accu-Chek Insight & Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - workaround for usage
-- [Glimp](#Config-Builder-bg-source) - version 4.15.57 and newer supported
-- [Watchfaces](../WearOS/WearOsSmartwatch.md) - major update, way more details
-- [Watchface complications](#Watchfaces-complications) - use your favorite watchface with AAPS data
+- [Android Auto](../RemoteFeatures/AndroidAuto.md) - 带截图的设置说明
+- [Accu-Chek Insight 与 Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - 使用时的变通方法
+- [Glimp](#Config-Builder-bg-source) - 支持 4.15.57 及更新版本
+- [表盘](../WearOS/WearOsSmartwatch.md) - 重大更新，更多细节
+- [表盘小工具](#Watchfaces-complications) - 在您喜欢的表盘上使用 AAPS 数据
 
-**November 2019**
+**2019年11月**
 
-- [Automation - deactivate when disabling loop](../DailyLifeWithAaps/Automations.md)
-- [Dexcom G6 replace transmitter update](#xdrip-replace-transmitter)
-- [Extended bolus - why they do not work in a loop context](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [FAQ - sports](#FAQ-sports)
-- [Homescreen - lines on graph](#aaps-screens-main-graph)
-- [Insight - Disable absolute values in NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [Medtronic pump - possible double entries](../CompatiblePumps/MedtronicPump.md)
-- [New Freestyle Libre 2 tutorial](../CompatibleCgms/Libre2.md)
-- [Profile switch with percentage - example](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
-- [SMS commands update](../RemoteFeatures/SMSCommands.md)
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- [Troubleshooting - link collection](../GettingHelp/GeneralTroubleshooting.md)
-- Update - quick walk-through for experienced users
-- Docs - update [edit](#edit-the-docs-code-syntax) and [translation](#translations-translation-of-the-documentation).
+- [自动化 - 禁用闭环时停用](../DailyLifeWithAaps/Automations.md)
+- [Dexcom G6 更换发射器更新](#xdrip-replace-transmitter)
+- [扩展大剂量 - 为什么在闭环中不起作用](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [常见问题 - 运动](#FAQ-sports)
+- [主界面 - 图表中的线条](#aaps-screens-main-graph)
+- [Insight - 在 NS Client 中禁用绝对值](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [Medtronic 泵 - 可能出现重复记录](../CompatiblePumps/MedtronicPump.md)
+- [新的 Freestyle Libre 2 教程](../CompatibleCgms/Libre2.md)
+- [按百分比切换配置文件 - 示例](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
+- [短信指令更新](../RemoteFeatures/SMSCommands.md)
+- [Android Studio 故障排除](../GettingHelp/TroubleshootingAndroidStudio.md)
+- [故障排除 - 链接合集](../GettingHelp/GeneralTroubleshooting.md)
+- 更新 - 为有经验用户提供的快速指南
+- 文档 - 更新[编辑](#edit-the-docs-code-syntax)和[翻译](#translations-translation-of-the-documentation)。
 
-**October 2019**
+**2019年10月**
 
-- [AAPS version 2.5](#Releasenotes-version-2-5-0) updates (especially on [update page](../Maintenance/UpdateToNewVersion.md))
-- [Accu-Chek Insight - log options](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [COB calculation on separate page](../DailyLifeWithAaps/CobCalculation.md)
-- [COB - wrong COB value detection](#CobCalculation-detection-of-wrong-cob-values)
-- [Dexcom G6 specific troubleshooting](#DexcomG6-troubleshooting-g6)
-- [Objectives update version 2.5](../SettingUpAaps/CompletingTheObjectives.md)
-- [Preferences update](../SettingUpAaps/Preferences.md)
-- [SGLT-2 inhibitors - do not use when looping](#PreparingForAaps-no-sglt-2-inhibitors)
-- [SMS Commands Troubleshooting](#SMSCommands-troubleshooting)
-- [xDrip - update G6 transmitter replacement](#xdrip-replace-transmitter)
+- [AAPS 2.5 版本](#Releasenotes-version-2-5-0)更新（特别是[更新页面](../Maintenance/UpdateToNewVersion.md)）
+- [Accu-Chek Insight - 日志选项](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [在单独页面中介绍 COB 计算](../DailyLifeWithAaps/CobCalculation.md)
+- [COB - 检测错误的 COB 值](#CobCalculation-detection-of-wrong-cob-values)
+- [Dexcom G6 专门的故障排除](#DexcomG6-troubleshooting-g6)
+- [目标更新（2.5 版本）](../SettingUpAaps/CompletingTheObjectives.md)
+- [首选项更新](../SettingUpAaps/Preferences.md)
+- [SGLT-2 抑制剂 - 闭环时请勿使用](#PreparingForAaps-no-sglt-2-inhibitors)
+- [短信指令故障排除](#SMSCommands-troubleshooting)
+- [xDrip - 更新 G6 发射器更换](#xdrip-replace-transmitter)
 
-**September 2019**
+**2019年9月**
 
-- [Automate](../DailyLifeWithAaps/Automations.md)
-- [Bolus calculator](#AapsScreens-wrong-cob-detection) - slow carb absorption
-- [Nightscout security](#Nightscout-security-considerations)
-- [Profile timeshift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (more details)
-- [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md)
-- [What is a closed loop system?](#Introduction-what-does-hybrid-closed-loop-mean)
+- [自动化](../DailyLifeWithAaps/Automations.md)
+- [大剂量计算器](#AapsScreens-wrong-cob-detection) - 碳水化合物缓慢吸收
+- [Nightscout 安全](#Nightscout-security-considerations)
+- [配置文件时间偏移](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile)（更多细节）
+- [远程监控](../RemoteFeatures/RemoteMonitoring.md)
+- [什么是闭环系统？](#Introduction-what-does-hybrid-closed-loop-mean)
 
-**August 2019**
+**2019年8月**
 
-- Dexcom G6 patched app region
-- [Dexcom G6 new transmitter](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
-- What do I need? - new structure & additional information
-- New structure
+- Dexcom G6 修改版应用的区域
+- [Dexcom G6 新发射器](#xdrip-connect-g6-transmitter-for-the-first-time)（“firefly” / 8G...）
+- 我需要什么？ - 新结构与补充信息
+- 新结构
 ```
