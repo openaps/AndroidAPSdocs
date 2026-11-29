@@ -38,7 +38,7 @@
 
 - [*Stable*](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk)：最新的经过测试的稳定版本。
 
-- **NOTE: new sensors require an updated OOP2 app, for this it is recommended to use at least the latest xDrip release (Stable) version, matching the latest OOP2.**
+- **注意：新传感器需要更新的 OOP2 应用，因此建议至少使用最新的 xDrip 发布版（Stable），与最新的 OOP2 配合使用。**
 
  
 
@@ -82,7 +82,7 @@
 
 (minimallooper-started-sensor)=
 
-### 如果我的传感器已经启动了怎么办？ Can I still get readings in xDrip? 可以！
+### 如果我的传感器已经启动了怎么办？我还能在 xDrip 中获得读数吗？可以！
 
 很多人问过这个方法能否用于已经在运行的传感器，我可以肯定地回答：**可以**，您可以启动一个正在运行的传感器。
 
@@ -94,7 +94,7 @@
 
 ## 如何使用 LL 和 xDrip 以原生蓝牙模式启动 FSL2 传感器
 
-*注意：如果截图中的某些设置没有用方框特别标出，并且是未勾选（即已禁用）的，请保持它们为禁用状态。截图中显示的所有设置都是一套可以正常工作的配置。 If you want to experiment turning other features on/off after you have a working sensor, you are free to do so at your own risk.*
+*注意：如果截图中的某些设置没有用方框特别标出，并且是未勾选（即已禁用）的，请保持它们为禁用状态。截图中显示的所有设置都是一套可以正常工作的配置。如果在传感器正常工作后，您想尝试打开或关闭其他功能，可以自行尝试，风险自负。*
 
 (minimallooper-step1)=
 
@@ -253,7 +253,7 @@
 
 ### 第 7 步：等待 60 秒，然后再次用 NFC 扫描传感器
 
-A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth device that xDrip will use to retrieve the readings. 完成后，您会看到一条通知 **NEW SENSOR STARTED**。
+需要进行第二次 NFC 扫描，才能把传感器**添加**为 xDrip 获取读数所用的蓝牙设备。完成后，您会看到一条通知 **NEW SENSOR STARTED**。
 
 ![xDrip 扫描](../images/minimal00per/xdripscan2.png)
 
@@ -288,7 +288,7 @@ A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth devi
 
 ### 第 9 步：确认传感器已连接并在发送数据
 
-点击 xDrip 主界面（Overview）左上角的汉堡菜单，然后选择 **系统状态**。在 System Status 界面上，当前的 **Bluetooth Device:** 字段会显示 FSL2 的蓝牙名称，格式为 **ABB___XXXXXXXXXXX**，其中 XXX 代表传感器序列号。 The **Connection Status** field displays **Connected** and the **Sensor Start:** field displays the time the sensor was started.
+点击 xDrip 主界面（Overview）左上角的汉堡菜单，然后选择 **系统状态**。在 System Status 界面上，当前的 **Bluetooth Device:** 字段会显示 FSL2 的蓝牙名称，格式为 **ABB___XXXXXXXXXXX**，其中 XXX 代表传感器序列号。 **Connection Status** 字段显示 **Connected**，**Sensor Start:** 字段显示传感器的启动时间。
 
 ![xDrip 扫描](../images/minimal00per/xdripSSlog.png)
 
@@ -301,8 +301,8 @@ A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth devi
 - **Phone Service State:** 手机上一次与传感器建立蓝牙连接的时间（应少于 5 分钟前）
 - **Bluetooth Device:** 显示当前连接状态（**Connected** 或 **Disconnected**）
 - **Device Mac Address**：这是传感器的硬件 ID
-- **Bluetooth Pairing**: This should be **<u>Disabled, tap to enable</u>**. 注意不要点击这里。如果不小心点了，请再点击，直到它恢复为 disabled。
-- **Slowest wake up**：可以忽略此项。 xDrip doesn't spend its time waiting for readings: it will start expecting them after a certain time (traditionally 5 minutes). 如果那时没有数据到来，您会看到 "Woke up early"，意思是 xDrip 以为数据已经准备好了，但实际上没有。 Slowest wake up 是正常接收数据之前遇到的最长延迟。
+- **Bluetooth Pairing**：这里应显示 **<u>Disabled, tap to enable</u>**。注意不要点击这里。如果不小心点了，请再点击，直到它恢复为 disabled。
+- **Slowest wake up**：可以忽略此项。 xDrip 不会一直等待读数：它会在一定时间后（通常是 5 分钟）才开始等待读数。如果那时没有数据到来，您会看到 "Woke up early"，意思是 xDrip 以为数据已经准备好了，但实际上没有。 Slowest wake up 是正常接收数据之前遇到的最长延迟。
 - **Next Wake up**：应显示 5 分钟
 
 ![xDrip 扫描](../images/minimal00per/xdripSStat.png)
@@ -313,9 +313,9 @@ A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth devi
 
 - **在 xDrip 中完成绑定/配对之后再使用 LL 进行 NFC 扫描**：您可以进行 NFC 扫描，但必须先完成 xDrip 的绑定/配对过程。请始终查看 xDrip，看看是否接近 5 分钟的读数时间（例如 4 分钟前）；如果接近 5 分钟，请等新的蓝牙读数到来后，再进行 NFC 扫描。如果您在错误的时间扫描，会干扰 xDrip 的蓝牙过程，导致收不到蓝牙读数，可能需要一段时间才能重新绑定并再次传输，有时传感器的蓝牙连接还可能被 LL “抢走”。不过，在这些蓝牙读数之间进行一次 NFC 扫描，然后马上禁用该应用，我从来没有遇到过问题。我不确定是否每次都需要禁用 LL，但为了安全起见，我都会禁用它。
 
-- **What is going on?** When a Bluetooth connection is made a private shared key is created that is needed to allow communication between the sensor and the calling application/device. 在连接过程中，LL 应用或读取器很可能会创建一个新的私有共享密钥用于通讯。这意味着绑定后，xDrip 不知道新的密钥，将无法与传感器通信。
+- **这是怎么回事？** 建立蓝牙连接时，会创建一个私有共享密钥，传感器与调用它的应用/设备之间需要这个密钥才能通讯。在连接过程中，LL 应用或读取器很可能会创建一个新的私有共享密钥用于通讯。这意味着绑定后，xDrip 不知道新的密钥，将无法与传感器通信。
 
-  - Several users have reported that the LL app can be restarted after successfully starting the sensor and receiving readings in xDrip. 在 LL 应用的 Android 权限中，您只需要关闭**允许使用位置信息**设置。完成之后，您应该就可以同时使用 LL 应用和 xDrip 了。我建议您不要为 NFC 扫描选择默认应用，而是在每次 NFC 扫描时选择用哪个应用读取传感器。另外，请不要忘记：下次更换传感器时，在对新传感器进行初始预热 NFC 扫描后，要强行停止 LL 应用。传感器配置完成并在 xDrip 中收到读数后，您就可以再次打开 LL 应用。
+  - 有几位用户报告说，在成功启动传感器并在 xDrip 中收到读数后，可以重新打开 LL 应用。在 LL 应用的 Android 权限中，您只需要关闭**允许使用位置信息**设置。完成之后，您应该就可以同时使用 LL 应用和 xDrip 了。我建议您不要为 NFC 扫描选择默认应用，而是在每次 NFC 扫描时选择用哪个应用读取传感器。另外，请不要忘记：下次更换传感器时，在对新传感器进行初始预热 NFC 扫描后，要强行停止 LL 应用。传感器配置完成并在 xDrip 中收到读数后，您就可以再次打开 LL 应用。
 
 &nbsp;
 
@@ -347,13 +347,13 @@ A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth devi
 
 &nbsp;
 
-- **3rd party NFC scanning device no longer required** 3rd party NFC scanning devices such as (Miaomiao or Blucon) are no longer needed *(but can still be used)* to collect readings as the sensor alone can deliver them now via Bluetooth. 硬件越少，出问题的地方就越少，需要充电的设备也越少，配置也更简单。
+- **不再需要第三方 NFC 扫描设备** 不再需要第三方 NFC 扫描设备（例如 Miaomiao 或 Blucon）来收集读数*（但仍然可以使用）*，因为现在传感器自己就能通过蓝牙发送读数。硬件越少，出问题的地方就越少，需要充电的设备也越少，配置也更简单。
 
 &nbsp;
 
 - **当 FSL2 传感器是先用 FSL 读取器启动的时候，您仍然可以用 FSL2 读取器（版本 1 已更新固件，或版本 2）进行 NFC 扫描获取读数。** 在传感器通过蓝牙与 xDrip 绑定后，FSL2 独立读取器仍可用于扫描这个正在使用的传感器以获取读数。
 
-  - You **MUST** start the sensor with the very first NFC scan to initiate sensor warmup **with the FSL Reader FIRST**. 从这时起，其他软件应用也能从现在已激活的传感器获取 NFC 读数。
+  - 您**必须****先用 FSL 读取器**进行第一次 NFC 扫描来启动传感器，开始传感器预热。从这时起，其他软件应用也能从现在已激活的传感器获取 NFC 读数。
 - 据我了解，FSL2 传感器（只要它没有建立连接，也没有在尝试建立连接）每隔正好 2 分钟就会通过 BLE 广播它的存在（和可用状态）（任何能扫描蓝牙设备的蓝牙设备都能看到）。哪个设备最先响应这个广播，就赢得了这场“比赛”，并且是*唯一*被允许连接和读取传感器的设备，因为在 NFC 扫描连接过程中会创建一个私有共享密钥，用来解密 FSL 2 的通讯。之后，其他没有这个私有共享密钥、可能也在尝试连接的设备就无法使用这个传感器了。看来不管“对手”是谁，FSL 2 读取器总能赢得这场比赛。
 
 &nbsp;
@@ -375,12 +375,12 @@ A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth devi
 &nbsp;
 
 - **您不能同时运行 LL 和 xDrip 来获取蓝牙读数**。 LL 总是会试图“抢走”与传感器的蓝牙连接和绑定。如果发生这种情况，在这个传感器剩下的使用期内，您只能使用 LL。所以同时运行这些应用并不总是可行的。正如我下面提到的，您可以启用 LL 应用并进行 NFC 扫描，获取 LL 读数（如果您需要比较，或者想为自己或内分泌科医生的报告获取历史数据），但获取读数后应马上禁用它，并且不要在 xDrip 即将获取蓝牙读数前的一分钟内尝试这样做。我不确定在这种情况下使用 FSL2 读取器会怎样，以后我会测试。
-- Several users have reported that the LL app can be restarted after successfully starting the sensor and receiving readings in xDrip. 在 LL 应用的 Android 权限中，您只需要关闭**允许使用位置信息**设置。完成之后，您应该就可以同时使用 LL 应用和 xDrip 了。我建议您不要为 NFC 扫描选择默认应用，而是在每次 NFC 扫描时选择用哪个应用读取传感器。另外，请不要忘记：下次更换传感器时，在对新传感器进行初始预热 NFC 扫描后，要强行停止 LL 应用。传感器配置完成并在 xDrip 中收到读数后，您就可以再次打开 LL 应用。
+- 有几位用户报告说，在成功启动传感器并在 xDrip 中收到读数后，可以重新打开 LL 应用。在 LL 应用的 Android 权限中，您只需要关闭**允许使用位置信息**设置。完成之后，您应该就可以同时使用 LL 应用和 xDrip 了。我建议您不要为 NFC 扫描选择默认应用，而是在每次 NFC 扫描时选择用哪个应用读取传感器。另外，请不要忘记：下次更换传感器时，在对新传感器进行初始预热 NFC 扫描后，要强行停止 LL 应用。传感器配置完成并在 xDrip 中收到读数后，您就可以再次打开 LL 应用。
 
 &nbsp;
 
-- **仍然可以使用第三方 NFC 扫描设备**。是的，我把这一点列为缺点，但我也想指出，如果传感器出了问题，被 LL 控制了，您总是可以退回去，在传感器上放一个 NFC 扫描设备，在 xDrip 中获取读数。 You can also use this device instead of a direct Bluetooth connection if you are more comfortable with a setup consisting of a 3rd party NFC scanning device (Miaomiao, Blucon). 有时某些手机与传感器的原生蓝牙绑定和数据获取配合得不好。您可以把这些设备作为备用，也可以日常使用，无论哪种方式，您仍然有这个选择。
-- If you are planning on using the **FSL Reader** as an NFC scanning device to take readings, you MUST start the FSL2 sensor with the **VERY FIRST NFC scan** to warm up the sensor with the **READER FIRST**.
+- **仍然可以使用第三方 NFC 扫描设备**。是的，我把这一点列为缺点，但我也想指出，如果传感器出了问题，被 LL 控制了，您总是可以退回去，在传感器上放一个 NFC 扫描设备，在 xDrip 中获取读数。如果您更习惯使用由第三方 NFC 扫描设备（Miaomiao、Blucon）组成的配置，也可以用这种设备代替直接蓝牙连接。有时某些手机与传感器的原生蓝牙绑定和数据获取配合得不好。您可以把这些设备作为备用，也可以日常使用，无论哪种方式，您仍然有这个选择。
+- 如果您打算把 **FSL 读取器**作为 NFC 扫描设备来获取读数，您必须**先用读取器**进行**第一次 NFC 扫描**来启动 FSL2 传感器并让它预热。
 
 &nbsp;
 
@@ -399,7 +399,7 @@ A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth devi
 - **FSL** - FreeStyle Libre
   - **Libre 1 (FSL1)** - 仅 NFC。传感器的第一个版本
 
-  - **Libre 2 (FSL2)** - Bluetooth and NFC. 传感器的第二个版本。
+  - **Libre 2 (FSL2)** - 蓝牙和 NFC。传感器的第二个版本。
 
   - **Libre 3 (FSL3)** - 蓝牙和 NFC。传感器的第三个版本，体积更小。 OOP2 不支持（请参阅 Juggluco）。
 
@@ -413,7 +413,7 @@ A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth devi
 
 - **OOP1** - Out of Process Algorithm version 1（进程外算法第 1 版），一个第三方应用。它接收原始数值（由传感器通过蓝牙或 NFC 扫描发送给 xDrip），然后用一个算法（与传感器芯片上的硬件算法非常相似）处理这些原始数值，并把校准后的血糖值（由 OOP1 算法校准，而不是由 xDrip 自己的校准功能校准）返回给 xDrip，用于显示，或在需要时再用 xDrip 的校准功能（用指血校准）进一步处理。
 
-- **OOP2** - Out of Process Algorithm version 2, the 3rd party app that receives encrypted data delivered from the FSL 2 sensor (by Bluetooth or NFC scan) and then decrypts the encrypted data. 解密后，数据会发送给 xDrip。
+- **OOP2** - Out of Process Algorithm version 2（进程外算法第 2 版），一个第三方应用。它接收 FSL 2 传感器（通过蓝牙或 NFC 扫描）发送的加密数据，然后解密这些数据。解密后，数据会发送给 xDrip。
 
  
 
@@ -425,7 +425,7 @@ A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth devi
 
 - 请确保在 Android 设置中已打开手机的 NFC 功能。
 - NFC 读取器必须兼容 **ISO 15693** 标签。某些 Cubot 手机很难使用。
-- Look into your phone documentation to identify the NFC antenna position. 把手机靠近传感器，并停留 10 秒：xDrip 的 NFC 读取比厂家应用或读取器需要更长时间。
+- 请查看您手机的说明文档，找到 NFC 天线的位置。把手机靠近传感器，并停留 10 秒：xDrip 的 NFC 读取比厂家应用或读取器需要更长时间。
 - 扫描传感器之前，请尝试关闭 xDrip。
 - 请确保没有其他应用想读取传感器（扫描时您可能会看到一个选择不同应用的列表：请选择 xDrip，但不要移动手机）。
 - 请尝试 xDrip NFC 设置 *Use faster multi-block reading method* 和 *Use Any-tag optimized reading method* 的所有组合，通常这两个选项都为 **off** 时，NFC 扫描最可靠。
@@ -474,4 +474,4 @@ A second NFC scan is needed in order to **ADD** the sensor as the Bluetooth devi
 2. xDrip 菜单 -> System status -> Forget device
 3. 用 xDrip NFC 扫描传感器。至少等待一分钟
 4. xDrip 菜单 -> 启动传感器。至少等待一分钟
-5. Scan the sensor with xDrip NFC, a few times, always waiting at least one minute between two scans.
+5. 用 xDrip NFC 扫描传感器几次，两次扫描之间至少等待一分钟。
