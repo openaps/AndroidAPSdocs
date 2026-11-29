@@ -74,7 +74,7 @@ Você precisa levar o mesmo equipamento de emergência que qualquer outra pessoa
   * o [apk](../SettingUpAaps/BuildingAaps.md) atual do AAPS e de todos os outros apps que você usa (por exemplo, xDrip, Juggluco, BYODA).
   * o seu arquivo de keystore (da compilação do apk) e a senha dele,
   * os seus arquivos mais recentes de exportação de configurações do AAPS e dos seus outros apps,
-  * your **AAPS** master password: you cannot import the settings file without it. Se você a esqueceu, veja [Como redefinir a senha mestra?](#FAQ-reset-master-password)
+  * a sua senha mestra do **AAPS**: sem ela, você não consegue importar o arquivo de configurações. Se você a esqueceu, veja [Como redefinir a senha mestra?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
@@ -369,7 +369,7 @@ Você também pode mudar quando o alerta é disparado: toque no ícone **Configu
 
 Com alguns telefones, há desconexões do Bluetooth com os Links (RL/OL/EmaLink).
 
-Some also have non responsive Links (AAPS says that they are connected but the Links can't reach or command the pump).
+Alguns também têm Links que não respondem (o AAPS diz que estão conectados, mas os Links não conseguem alcançar ou comandar a bomba).
 
 Primeiro tente o botão **Redefinir RileyLink** na tela da bomba (veja a página da sua bomba: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). Se isso não ajudar, a forma mais fácil de fazer todas essas partes funcionarem juntas é:
 
