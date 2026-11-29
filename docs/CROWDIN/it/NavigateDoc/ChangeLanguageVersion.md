@@ -1,23 +1,23 @@
 # Cambiare lingua e versione
 
-The documentation you are currently reading is available in several languages and is specific to a given version of **AAPS**. Puoi cambiare sia la lingua sia la versione dal menu in basso a destra dello schermo.
+La documentazione che stai leggendo è disponibile in più lingue ed è specifica per una versione di **AAPS**. Puoi cambiare sia la lingua sia la versione dal menu in basso a destra dello schermo.
 
 ```{note}
-Click on the bar at the bottom right of the screen to open the language and version selection menu.
+Fai clic sulla barra in basso a destra dello schermo per aprire il menu di selezione della lingua e della versione.
 ```
 
-![Open language menu](../images/documentation_language_menu.png)
+![Apri il menu della lingua](../images/documentation_language_menu.png)
 
 ## Cambiare lingua
 
-In the menu, select the language you want to read the documentation in.
+Nel menu seleziona la lingua in cui vuoi leggere la documentazione.
 
-Feel welcome to join [Crowdin](https://crowdin.com/project/androidapsdocs) translators and proofreaders to help translate the documentation into your language.
+Se vuoi, unisciti ai traduttori e ai revisori su [Crowdin](https://crowdin.com/project/androidapsdocs) per aiutare a tradurre la documentazione nella tua lingua.
 
 ## Cambiare versione
 
-La versione attuale è mostrata in basso a destra dello schermo. To switch to a different version, click on the current version and select the version you need.
+La versione attuale è mostrata in basso a destra dello schermo. Per passare a un'altra versione, fai clic sulla versione attuale e seleziona quella che ti serve.
 
 ```{warning}
-When changing language and/or version, you might get a 404 - Page not found, if the language or version page doesn't exist. This will frequently happen when switching version but should not happen when changing language: the page will show in English if not translated yet.
+Quando cambi lingua e/o versione, potresti trovare un errore 404 - Pagina non trovata, se la pagina per quella lingua o versione non esiste. Succede spesso quando cambi versione, ma non dovrebbe succedere quando cambi lingua: se la pagina non è ancora tradotta, viene mostrata in inglese.
 ```
