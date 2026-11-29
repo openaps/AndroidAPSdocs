@@ -40,9 +40,9 @@ Den officiella Dexcom-appen förblir ansluten till sensorn. xDrip läser glukosv
 
 ```{admonition} Not a trusted data source
 :class: note
-**AAPS** does not consider xDrip in Companion App mode a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs are not allowed all the time.
+**AAPS** räknar inte xDrip i läget Companion App som en [pålitlig BG-källa](#GettingStarted-TrustedBGSource): SMB är inte tillåtna hela tiden.
 
-To read the Dexcom app notifications without xDrip, as a trusted data source, use the [Notification Reader](#DexcomG7-notification-reader).
+För att läsa Dexcom-appens aviseringar utan xDrip, som en pålitlig BG-källa, använder du [Läsare för aviseringar](#DexcomG7-notification-reader).
 ```
 
 ### Läs Dexcom-appens aviseringar
@@ -106,49 +106,49 @@ Version 9.0 eller senare krävs
 
 (DexcomG7-notification-reader)=
 
-## 5. Notification Reader (G7, ONE+ and Stelo)
+## 5. Läsare för aviseringar (G7, ONE+ och Stelo)
 
-Den officiella Dexcom-appen förblir ansluten till sensorn. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
+Den officiella Dexcom-appen förblir ansluten till sensorn. **AAPS** läser glukosvärdet direkt från Dexcom-appens avisering, utan någon annan app emellan.
 
 ```{admonition} Trusted data source
 :class: note
-Readings from the Dexcom G7, ONE+ and Stelo apps are a [trusted BG data source](#GettingStarted-TrustedBGSource): SMBs can be allowed all the time.
+Värden från apparna för Dexcom G7, ONE+ och Stelo är en [pålitlig BG-källa](#GettingStarted-TrustedBGSource): SMB kan tillåtas hela tiden.
 ```
 
-Compared to the other methods on this page, the Notification Reader has limits:
+Jämfört med de andra metoderna på den här sidan har Läsare för aviseringar begränsningar:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
-- Each reading gets the time the notification appeared, not the exact time of the sensor reading.
-- Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
-- Stelo gives a reading every 15 minutes.
+- **Ingen trendpil** och **ingen ifyllning av saknade data (backfill)**: värden som missas när telefonen var avstängd eller utom räckvidd går förlorade.
+- Varje värde får tiden då aviseringen visades, inte den exakta tiden för sensorns mätning.
+- Bara värden mellan 40 och 405 mg/dl (2,2 och 22,5 mmol/l) läses. "LOW" och "HIGH" läses inte.
+- Stelo ger ett värde var 15:e minut.
 
-### Set up the Dexcom app
+### Ställ in Dexcom-appen
 
 - Behåll Dexcom-appen installerad och ansluten till sensorn.
-- Make sure the Dexcom app shows the current glucose value in its notification. Dess aviseringar måste fortsätta att synas: stäng inte av ljudet för dem och dölj dem inte.
-- Use the same glucose units (mg/dL or mmol/L) in the Dexcom app as in **AAPS**. Otherwise **AAPS** cannot read the value.
+- Se till att Dexcom-appen visar det aktuella glukosvärdet i sin avisering. Dess aviseringar måste fortsätta att synas: stäng inte av ljudet för dem och dölj dem inte.
+- Använd samma glukosenhet (mg/dl eller mmol/l) i Dexcom-appen som i **AAPS**. Annars kan **AAPS** inte läsa värdet.
 
 ### Inställningar i AAPS
 
-- Select **Notification Reader** in [**Configuration → BG Source**](#Config-Builder-bg-source) and confirm the switch.
+- Välj **Läsare för aviseringar** i [**Konfiguration → BG-källa**](#Config-Builder-bg-source) och bekräfta bytet.
 
-  ![BG Source: Notification Reader selected](../images/NotificationReader_BgSource.png)
+  ![BG-källa: Läsare för aviseringar vald](../images/NotificationReader_BgSource.png)
 
-- Back on the main screen, **AAPS** shows **Permissions Required**. Next to **Notification Access**, tap **Grant**.
+- Tillbaka på huvudskärmen visar **AAPS** **Behörigheter krävs**. Tryck på **Bevilja** bredvid **Åtkomst till aviseringar**.
 
-  ![Permissions Required: Notification Access](../images/NotificationReader_Permissions.png)
+  ![Behörigheter krävs: Åtkomst till aviseringar](../images/NotificationReader_Permissions.png)
 
-- Android opens its notification access list (its name depends on your Android version, for example *Notification read, reply & control*). Select **AAPS**, turn on **Allow notification access** and confirm with **Allow**.
+- Android öppnar sin lista över åtkomst till aviseringar (namnet beror på din Android-version, till exempel *Notification read, reply & control*). Välj **AAPS**, slå på **Tillåt åtkomst till aviseringar** och bekräfta med **Tillåt**.
 
-  ![Android asks to allow notification access for AAPS](../images/NotificationReader_AllowDialog.png)
+  ![Android frågar om AAPS ska få åtkomst till aviseringar](../images/NotificationReader_AllowDialog.png)
 
-  Android warns that **AAPS** could read all your notifications. **AAPS** only reads the notifications of supported CGM apps and ignores all others.
+  Android varnar för att **AAPS** skulle kunna läsa alla dina aviseringar. **AAPS** läser bara aviseringarna från CGM-appar som stöds och ignorerar alla andra.
 
-  ![Notification access allowed for AAPS](../images/NotificationReader_AccessOn.png)
+  ![Åtkomst till aviseringar tillåten för AAPS](../images/NotificationReader_AccessOn.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because **AAPS** was not installed from the Play Store. Open the **AAPS** app info (long press the **AAPS** icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Gå sedan tillbaka till skärmen för åtkomst till aviseringar och tillåt den.
-- Readings appear in **AAPS** when the Dexcom app shows a new value.
+- Om **Tillåt åtkomst till aviseringar** är gråmarkerat (*Styrs av begränsad inställning*) blockerar Android det, eftersom **AAPS** inte installerades från Play Butik. Öppna appinformationen för **AAPS** (tryck länge på **AAPS**-ikonen > **Appinfo**), tryck på menyn med tre punkter uppe till höger och välj **Tillåt begränsade inställningar**. Gå sedan tillbaka till skärmen för åtkomst till aviseringar och tillåt den.
+- Värdena visas i **AAPS** när Dexcom-appen visar ett nytt värde.
 
 ```{warning}
-If the Dexcom app notification shows more than one glucose number, or none, **AAPS** skips that notification.
+Om Dexcom-appens avisering visar mer än ett glukosvärde, eller inget, hoppar **AAPS** över den aviseringen.
 ```
