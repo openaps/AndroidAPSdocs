@@ -379,7 +379,7 @@ Když používáte NSClientV3, musí všechny uploadery používat Nightscout AP
 - V Nightscoutu vytvořte *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (pro API V3 je potřeba [Nightscout 15](https://nightscout.github.io/update/update/)) a zadejte ho do pole **Přístupový token Nightscoutu** (ne váš API Secret!). V **AAPSClient** můžete místo toho naskenovat QR kód z hlavního telefonu, který nastaví vlastní token klienta. Klient spárovaný pomocí PINu dostane po spárování vlastní token z hlavního telefonu. Viz [Vlastní Nightscout token klienta](#client-master-control-own-token).
 - Toto umožňuje čtení a zápis dat mezi webem Nightscout a **AAPS**.
 - Pokud se nemůžete dostat přes Cíl 1, zkontrolujte, zda zde nemáte překlep.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- Nechte „Použít websockety“ zapnuté (doporučeno). Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, na obou telefonech.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronizace
@@ -479,19 +479,19 @@ Nastavení by měla být srozumitelná sama o sobě.
 
 **Přebít režim Nerušit** (ve výchozím stavu zapnuto): alarmy **AAPS** zvoní, i když je telefon ztlumený nebo v režimu Nerušit. Vypněte to, pokud má **AAPS** tyto režimy respektovat: alarmy pak nezvoní a v režimu Nerušit jen vibrují, v telefonu i na hodinkách. Návrhy smyčky, které přijdou během režimu Nerušit, se zobrazí bez zvuku.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Když oznámení alarmu na panelu oznámení odsunete, alarm se ztlumí. Když později otevřete **AAPS**, alarm, na který jste nereagovali, se zobrazí znovu.
+Když alarm zazvoní, obrazovka alarmu nabízí **Ztlumit na 5 minut**, **Ztišit alarm** (obrazovka zůstane otevřená, abyste si mohli přečíst zprávu) a **Ztišit a zavřít**. Když oznámení alarmu na panelu oznámení odsunete, alarm se ztlumí. Když později otevřete **AAPS**, alarm, na který jste nereagovali, se zobrazí znovu.
 
 (preferences-alarm-sound-volume-vibration)=
-### Alarm sound, volume and vibration
+### Zvuk, hlasitost a vibrace alarmu
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
-- **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
-- **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
-- **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
+- **Zvuk**: zvuky alarmů **AAPS** jsou vestavěné a nelze je změnit.
+- **Hlasitost**: **AAPS** nemá vlastní nastavení hlasitosti. Když je zapnuté **Přebít režim Nerušit**, alarmy se řídí hlasitostí budíku v telefonu. Když je vypnuté, řídí se hlasitostí oznámení.
+- **Postupně zvyšovat hlasitost oznámení** (ve výchozím stavu zapnuto): alarm začne potichu a postupně zesiluje. Vypněte to, pokud má alarm zvonit hned plnou hlasitostí.
+- **Vibrace**: v nastavení telefonu jděte do **Aplikace** > **AAPS** > **Oznámení**. Seznam **AAPS alarmy** se tam objeví po prvním alarmu. Klepnutím na alarm zapnete nebo vypnete jeho **Vibrace**. Tyto alarmy nechte zapnuté.
 
-![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
+![Alarmy AAPS v nastavení oznámení telefonu](../images/preferences/settings_alarm_channels.png) ![Nastavení vibrací jednoho alarmu AAPS](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- Alarmy glykémie (vysoká, nízká, žádná data) pocházejí z vaší aplikace CGM nebo z Nightscoutu: zvuk a vibrace nastavte tam.
 
 (preferences-maintenance-settings)=
 ## Nastavení údržby
