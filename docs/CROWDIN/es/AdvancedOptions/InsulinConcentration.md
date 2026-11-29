@@ -185,11 +185,11 @@ Si empiezas con insulina U100, todo tu perfil, tus datos históricos y tus infor
 
 ```{admonition} If the profile cannot be written to the pump
 :class: warning
-The new insulin is already in the pump before the profile with the new concentration is written to it. Until it is written, the pump gives the wrong amount of insulin.
+La nueva insulina ya está en la bomba antes de que se escriba en ella el perfil con la nueva concentración. Hasta que se escribe, la bomba administra una cantidad de insulina incorrecta.
 
-- While the profile is not written yet, **AAPS** refuses boluses, SMBs, TBRs and extended boluses: *The profile with the new insulin is not written to the pump yet. Insulin cannot be given until it is written.* Prime and cancelling still work.
-- If writing the profile fails, **AAPS** raises an **Insulin change failed** alarm, and raises it again at every retry until the profile is written. **Disconnect or remove the pump**, check your BG and give insulin another way if you need it. Connect the pump again only after the profile is written.
-- If the prime itself fails, the insulin is not switched either. If the new insulin is already in the pump, do not connect the pump, and run the insulin change again.
+- Mientras el perfil no está escrito, **AAPS** rechaza bolos, SMB, TBR y bolos extendidos: *El perfil con la nueva insulina aún no se ha escrito en la bomba. No se puede administrar insulina hasta que se haya escrito.* El cebado y la cancelación siguen funcionando.
+- Si falla la escritura del perfil, **AAPS** da la alarma **Fallo en el cambio de insulina**, y la vuelve a dar en cada reintento hasta que el perfil se escribe. **Desconecta o retira la bomba**, comprueba tu glucosa y, si lo necesitas, ponte insulina de otra forma. Vuelve a conectar la bomba solo después de que el perfil se haya escrito.
+- Si falla el propio cebado, la insulina tampoco se cambia. Si la nueva insulina ya está en la bomba, no conectes la bomba y vuelve a hacer el cambio de insulina.
 ```
 
 Si al cambiar la insulina hay un **Cambio de perfil** temporal (con duración) en curso, la nueva insulina también se asigna al perfil que vuelve cuando termina el cambio temporal. La insulina antigua no vuelve.
