@@ -1,7 +1,7 @@
 (scenes)=
-# Scenes (situation presets)
+# 情景（情景预设）
 
-A **scene** is a named preset that applies a **bundle of actions at once** — for example a *Sleep*, *Exercise* or *Sick Day* preset that switches your profile, sets a temporary target, toggles SMB and adds a care-portal note with a single tap, optionally for a set duration.
+**情景**是一个有名称的预设，它可以**一次执行一组动作**。例如一个*睡眠*、*运动*或*生病日*预设：只需点击一次，就能切换配置文件、设置临时目标、开启或关闭 SMB，并添加一条护理记录备注，也可以只在设定的时长内生效。
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,172 +10,172 @@ A **scene** is a named preset that applies a **bundle of actions at once** — f
 
 ---
 
-## What is a scene
+## 什么是情景
 
-Instead of changing several things by hand every time a recurring situation comes up, you set them up once as a scene and activate it with one tap. A scene can bundle any of these actions:
+有些情况会反复出现。您不必每次都手动更改多项设置，只需把它们设置一次，保存为一个情景，以后点击一次即可激活。一个情景可以包含以下任意动作：
 
-- **Profile switch** — switch profile and/or scale it by percentage (e.g. 70 %).
-- **Temporary target** — set a temp target (e.g. *Activity*, *Eating soon*, or a custom value).
-- **SMB on/off** — enable or disable super-micro-boluses while the scene is active.
-- **Loop mode** — change the running mode (e.g. to a more conservative mode).
-- **Care-portal note** — log an event (e.g. *Exercise*, *Sickness*) so it shows on the graph and in Nightscout.
+- **配置文件切换**：切换配置文件和/或按百分比调整（例如 70%）。
+- **临时目标**：设置一个临时目标（例如*活动*、*马上吃饭*或自定义值）。
+- **SMB 开/关**：在情景激活期间启用或禁用 SMB（微型大剂量）。
+- **闭环模式**：更改运行模式（例如改为更保守的模式）。
+- **护理记录备注**：记录一个事件（例如*运动*、*生病*），使它显示在图表和 Nightscout 中。
 
-A scene also has a **duration** — a fixed time (minutes/hours/days) or *Indefinite (manual end)* — and an **end action** that runs when it finishes: either a **notification**, or it can **chain** into another scene (for example *Sick Day → Exercise*).
-
----
-
-## Managing scenes
-
-Open **Manage → Scenes** to see, create, edit, enable/disable and reorder your scenes.
-
-![The Scenes management screen](../images/v4/Scenes/scenes_list.png)
-
-Each scene card shows:
-
-- a **checkbox** to enable/disable the scene,
-- an **icon** and **name**,
-- a summary — *“N actions, duration”*, and the **→ chained scene** if it chains into another one,
-- and three buttons: **▶ activate**, **✏️ edit**, **🗑️ delete**.
-
-Tap the **+** button to create a new scene.
+情景还有一个**持续时间**（固定时长：分钟/小时/天，或*无限时长（手动结束）*）和一个**结束动作**，在情景结束时运行：可以是一条**通知**，也可以**衔接**到另一个情景（例如*生病日 → 运动*）。
 
 ---
 
-## Creating or editing a scene
+## 管理情景
 
-### Start from a template
+打开**管理 → 情景**，可以查看、创建、编辑、启用/禁用情景，并调整它们的顺序。
 
-To **create** a scene, tap the **+** button on the Scenes screen. The first step is **Start from template**: pick a ready-made scene for a common situation — *Exercise*, *Sick Day*, *Sick Day — Vomiting*, *Sleep*, *Post-exercise Night*, *Pre-meal*, *Alcohol*, *Driving*, *Bathing*, *Luteal Phase*, *Hot Weather*, *Medical Procedure* — or start from a *Blank* scene. Each template **pre-fills the recommended actions** and you can adjust everything in the following steps. For example, the *Sleep* template lasts 8 hours and sets a temporary target: it selects your *Custom* temp target preset if you have one, otherwise you choose a preset in the *Temporary target* step.
+![情景管理界面](../images/v4/Scenes/scenes_list.png)
 
-![“Start from template” — pick a starting point](../images/v4/Scenes/templates_picker.png)
+每张情景卡片显示：
 
-After you pick a template, its purpose is explained — *when* and *why* to use it — before you continue:
+- 一个**复选框**，用于启用/禁用该情景，
+- 一个**图标**和**名称**，
+- 一段摘要：*“N 个动作，持续时间”*；如果它衔接到另一个情景，还会显示**→ 后续情景**，
+- 以及三个按钮：**▶ 激活**、**✏️ 编辑**、**🗑️ 删除**。
 
-![A template's explanation](../images/v4/Scenes/template_explanation.png)
-
-### Step through the actions
-
-The rest of the editor is a short **step-by-step** wizard. Each step is one action type with an *“Include … in scene”* switch — turn it on only for the actions you want this scene to perform, and leave the rest off.
-
-![The scene editor — the Profile switch step](../images/v4/Scenes/scene_editor.png)
-
-Work through the steps with **Next**/**Back**: *Profile switch*, *Temporary target*, *SMB*, *Loop mode*, *Care-portal note*, then the **duration**, the **end action** (notify or chain into another scene), and finally the scene's **name and icon**. Save when you are done. (To **edit** an existing scene, tap its **✏️** button — you go straight into these steps.)
-
-Each step starts with a short explanation of what the action does. The steps look like this, here with the *Exercise* template:
-
-**Temporary target** — pick one of your temp target presets:
-
-![The Temporary target step](../images/v4/Scenes/scene_editor_step3.png)
-
-**SMB** — enable or disable SMB while the scene is active:
-
-![The SMB step](../images/v4/Scenes/scene_editor_step4.png)
-
-**Running mode** — optionally change the loop mode:
-
-![The Running mode step](../images/v4/Scenes/scene_editor_step5.png)
-
-**Careportal** — the event type and note to log:
-
-![The Careportal step](../images/v4/Scenes/scene_editor_step6.png)
-
-**Duration** — how long the scene stays active; 0 means until you end it yourself:
-
-![The Duration step](../images/v4/Scenes/scene_editor_step7.png)
-
-**Follow-up scene** — optionally the scene that starts when this one ends:
-
-![The Follow-up scene step](../images/v4/Scenes/scene_editor_followup.png)
-
-**Scene** — the name and the icon. Press **Finish** to save:
-
-![The name and icon step](../images/v4/Scenes/scene_editor_step9.png)
+点击 **+** 按钮可创建新情景。
 
 ---
 
-## Activating a scene
+## 创建或编辑情景
 
-Activate a scene from the **Scenes** list (the **▶** button) or from the **Scenes** entry in the bottom navigation. In the **Scenes** sheet of the bottom navigation, each scene shows the same summary as in the Scenes list, and the **pencil** at the top of the sheet opens **Manage → Scenes** to create or edit your scenes.
+### 从模板开始
 
-![The Scenes sheet of the bottom navigation](../images/v4/Scenes/scenes_sheet.png)
+要**创建**情景，请在情景界面上点击 **+** 按钮。第一步是**从模板开始**：为常见情况选择一个现成的情景，包括*运动*、*生病日*、*生病日 — 呕吐*、*睡眠*、*运动后夜晚*、*餐前*、*饮酒*、*驾驶*、*沐浴*、*黄体期*、*高温天气*、*医疗诊疗*，或者从*空白*情景开始。每个模板都会**预先填入推荐的动作**，您可以在后面的步骤中调整所有内容。例如，*睡眠*模板持续 8 小时并设置一个临时目标：如果您有*自定义*临时目标预设，它会选择该预设；否则请在*临时目标*步骤中选择一个预设。
 
-If [bolus protection](#Preferences-protection) is on, **AAPS** asks for it before a scene starts or ends. Changing a scene needs the [settings protection](#Preferences-settings-protection) instead.
+![“从模板开始”：选择一个起点](../images/v4/Scenes/templates_picker.png)
 
-Before anything is applied you get a **confirmation** that lists exactly what the scene will do, so you can review it:
+选择模板后，会先说明它的用途：*何时*以及*为什么*使用它，然后您再继续：
 
-![Scene activation confirmation, listing the bundled actions](../images/v4/Scenes/scene_confirmation.png)
+![模板的说明](../images/v4/Scenes/template_explanation.png)
 
-If the scene chains into another one, the confirmation ends with **→** and the name of that follow-up scene, the same way it is shown in the Scenes list.
+### 逐步设置各个动作
 
-When you start the scene from the **Scenes** entry of the bottom navigation, the confirmation is a simpler dialog with the same list of actions. Press **OK** to activate:
+编辑器的其余部分是一个简短的**分步**向导。每一步对应一种动作类型，并带有一个*“在情景中包含……”*开关：只为您希望此情景执行的动作打开开关，其余的保持关闭。
 
-![Scene confirmation when started from the bottom navigation](../images/v4/Scenes/scene_confirmation_from_sheet.png)
+![情景编辑器：配置文件切换步骤](../images/v4/Scenes/scene_editor.png)
 
-After you confirm, the actions are applied and the **active scene** is shown at the top of the overview with an **End Scene** button. If the scene chains into another one, the banner also names that follow-up scene:
+用**下一步**/**返回**依次完成各步骤：*配置文件切换*、*临时目标*、*SMB*、*闭环模式*、*护理记录备注*，然后是**持续时间**、**结束动作**（通知或衔接到另一个情景），最后是情景的**名称和图标**。完成后请保存。（要**编辑**现有情景，请点击它的 **✏️** 按钮，您会直接进入这些步骤。）
 
-![The active-scene banner on the overview, with the End Scene button](../images/v4/Scenes/scene_active_banner.png)
+每一步开头都有一段简短说明，介绍该动作的作用。各步骤如下所示，这里以*运动*模板为例：
 
-The scene's actions stay in effect until:
+**临时目标**：选择您的一个临时目标预设：
 
-- its **duration** ends (the **end action** runs — a notification, or it chains into the next scene), or
-- you tap **End Scene** to end it manually. If the scene chains into another one, you get two choices: **Skip to** the follow-up scene (the active scene ends and the follow-up starts now), or **End Scene** (the active scene ends and the follow-up does not start).
+![临时目标步骤](../images/v4/Scenes/scene_editor_step3.png)
 
-A scene without follow-up only asks you to confirm:
+**SMB**：在情景激活期间启用或禁用 SMB：
 
-![End Scene dialog](../images/v4/Scenes/scene_end_dialog.png)
+![SMB 步骤](../images/v4/Scenes/scene_editor_step4.png)
 
-Ending a scene **reverts** the changes it made (for example the profile switch and temp target it started). The **End Scene** dialog lists what will be undone, for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Careportal entries made by the scene stay: the dialog then says *CarePortal entries will not be reverted*. The confirmation asks *End scene "..." and revert changes?* and lists what will be undone, one line per change: for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Care-portal notes stay: the list then ends with *CarePortal entries will not be reverted*. You get the same confirmation whether you end the scene from the banner on the main screen or from the Scenes screen.
+**运行模式**：可选，更改闭环模式：
 
-While a scene is active, the profile and the target on the main screen carry a small scene icon when the scene set them. The **Scenes** sheet of the bottom navigation stays available to start another scene:
+![运行模式步骤](../images/v4/Scenes/scene_editor_step5.png)
 
-![The Scenes sheet while a scene is active](../images/v4/Scenes/scenes_sheet_active.png)
+**护理记录**：要记录的事件类型和备注：
 
-When the duration runs out on its own, the changes are reverted straight away and the banner changes to **Scene ended** with a **Dismiss** button. Dismissing only clears the banner from the screen — the scene itself is already over, so automation rules and a chained scene carry on without waiting for it.
+![护理记录步骤](../images/v4/Scenes/scene_editor_step6.png)
 
----
+**持续时间**：情景保持激活的时长；0 表示直到您自己结束它：
 
-## Triggering scenes from Automation
+![持续时间步骤](../images/v4/Scenes/scene_editor_step7.png)
 
-A scene does not have to be started by hand — **Automation** can run it for you. When you add an action to an automation rule (**Manage → Automation**), the action picker has a **Scenes** category:
+**后续情景**：可选，在此情景结束时启动的情景：
 
-- **Run scene** — activate a scene when the rule's triggers fire (for example at a set time, when you arrive somewhere, or when glucose crosses a threshold).
-- **Enable scene** / **Disable scene** — make a scene available (or unavailable) without activating it.
+![后续情景步骤](../images/v4/Scenes/scene_editor_followup.png)
 
-![The “Scenes” actions in the Automation action picker](../images/v4/Scenes/automation_scene_action.png)
+**情景**：名称和图标。按**完成**保存：
 
-Automation can also **react to** a scene: the trigger list includes a **Scene** trigger, so a rule can run only while a particular scene is active. Combined with a scene's **end action** (revert, notify, or chain into another scene), this lets scenes start, follow on and finish automatically.
+![名称和图标步骤](../images/v4/Scenes/scene_editor_step9.png)
 
 ---
 
-## Scenes with Master/Client and a watch
+## 激活情景
 
-The **currently active scene is synchronized** across all of your paired devices — activate it on one phone and the others show it too.
+可以在**情景**列表中（**▶** 按钮）激活情景，也可以在底部导航栏的**情景**入口中激活。在底部导航栏的**情景**面板中，每个情景显示的摘要与情景列表中相同。面板顶部的**铅笔**图标会打开**管理 → 情景**，用于创建或编辑情景。
 
-A paired **client** (**AAPSClient**) can also activate or end a scene: the request is sent to the **master**, which authors the confirmation and applies the scene on its own state. See [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for how that works.
+![底部导航栏的情景面板](../images/v4/Scenes/scenes_sheet.png)
+
+如果开启了[大剂量保护](#Preferences-protection)，**AAPS** 会在情景开始或结束前要求验证。更改情景则需要[设置保护](#Preferences-settings-protection)。
+
+在执行任何操作之前，您会看到一个**确认**，其中准确列出了此情景将要做的事情，方便您检查：
+
+![情景激活确认，列出所包含的动作](../images/v4/Scenes/scene_confirmation.png)
+
+如果此情景衔接到另一个情景，确认的最后会显示 **→** 和后续情景的名称，显示方式与情景列表中相同。
+
+如果您从底部导航栏的**情景**入口启动情景，确认是一个更简单的对话框，动作列表相同。按**确定**激活：
+
+![从底部导航栏启动时的情景确认](../images/v4/Scenes/scene_confirmation_from_sheet.png)
+
+确认后，各动作即被执行，**当前激活的情景**显示在主界面顶部，并带有一个**结束情景**按钮。如果此情景衔接到另一个情景，横幅中也会显示后续情景的名称：
+
+![主界面上的激活情景横幅，带有结束情景按钮](../images/v4/Scenes/scene_active_banner.png)
+
+情景的动作会一直生效，直到：
+
+- 它的**持续时间**结束（此时运行**结束动作**：一条通知，或衔接到下一个情景），或
+- 您点击**结束情景**手动结束它。如果此情景衔接到另一个情景，您有两个选择：**跳转到**后续情景（当前情景结束，后续情景立即开始），或**结束情景**（当前情景结束，后续情景不会开始）。
+
+没有后续情景的情景只要求您确认：
+
+![结束情景对话框](../images/v4/Scenes/scene_end_dialog.png)
+
+结束情景会**撤销**它所做的更改（例如它启动的配置文件切换和临时目标）。**结束情景**对话框会列出将被撤销的内容，例如*取消临时目标*、*撤销配置文件更改*、*重新启用 SMB*或*取消运行模式强制覆盖*。情景创建的护理记录条目会保留：此时对话框会显示*护理记录不会被还原*。确认会询问*结束情景 "..." 并恢复更改？*，并列出将被撤销的内容，每项更改一行：例如*取消临时目标*、*撤销配置文件更改*、*重新启用 SMB*或*取消运行模式强制覆盖*。护理记录备注会保留：此时列表最后会显示*护理记录不会被还原*。无论您是从主界面上的横幅还是从情景界面结束情景，都会看到相同的确认。
+
+情景激活期间，如果主界面上的配置文件和目标是由该情景设置的，它们旁边会显示一个小的情景图标。底部导航栏的**情景**面板仍然可用，可以启动另一个情景：
+
+![情景激活时的情景面板](../images/v4/Scenes/scenes_sheet_active.png)
+
+当持续时间自行结束时，更改会立即撤销，横幅变为**情景已结束**，并带有一个**关闭**按钮。关闭只会把横幅从屏幕上移除。情景本身已经结束，因此自动化规则和衔接的情景会继续运行，不会等待它。
+
+---
+
+## 通过自动化触发情景
+
+情景不一定要手动启动，**自动化**可以为您运行它。当您向自动化规则添加动作时（**管理 → 自动化**），动作选择器中有一个**情景**类别：
+
+- **运行情景**：当规则的触发器触发时激活一个情景（例如在设定的时间、当您到达某个地点时，或当血糖越过某个阈值时）。
+- **开启情景** / **禁用情景**：让一个情景可用（或不可用），但不激活它。
+
+![自动化动作选择器中的“情景”动作](../images/v4/Scenes/automation_scene_action.png)
+
+自动化也可以**响应**情景：触发器列表中有一个**情景**触发器，因此规则可以只在某个情景激活时运行。再结合情景的**结束动作**（撤销、通知或衔接到另一个情景），情景就可以自动开始、接续和结束。
+
+---
+
+## 主机/客户端和手表上的情景
+
+**当前激活的情景会同步**到您所有已配对的设备：在一部手机上激活它，其他设备也会显示。
+
+已配对的**客户端**（**AAPSClient**）也可以激活或结束情景：请求会发送到**主机**，由主机生成确认，并在主机自身的状态上执行情景。具体方法请参阅[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)。
 
 (scenes-from-watch)=
-### From a Wear OS watch
+### 在 Wear OS 手表上
 
-Scenes are available on a **Wear OS watch** as a **Scene tile**. Swipe to the **Scene** tile in the watch's tile carousel (add it from the carousel's tile list first if it isn't there yet) and tap the scene you want to start:
+在 **Wear OS 手表**上，情景以**情景卡片**的形式提供。在手表的卡片轮播中滑动到**情景**卡片（如果还没有，请先从轮播的卡片列表中添加），然后点击您要启动的情景：
 
-![The Scene tile on a Wear OS watch](../images/v4/Scenes/scene_watch_tile.png)
+![Wear OS 手表上的情景卡片](../images/v4/Scenes/scene_watch_tile.png)
 
-The tile has four slots. By default each slot fills itself **automatically** with the next of your enabled scenes, in the order they have on the phone. To choose yourself, **long-press the tile** and open its settings: for each of the four slots you can keep **Automatic**, pin a **specific scene**, or select **None** to leave the slot empty. A slot pinned to a scene that has since been deleted or disabled shows **Unavailable** — pick another scene for it.
+该卡片有四个位置。默认情况下，每个位置会**自动**填入您已启用的下一个情景，顺序与手机上的顺序相同。如果想自己选择，请**长按该卡片**并打开它的设置：对四个位置中的每一个，您都可以保持**自动**、固定一个**指定情景**，或选择**无**让该位置保持空白。如果某个位置固定的情景后来被删除或禁用，该位置会显示**不可用**，请为它选择另一个情景。
 
-The watch then shows a confirmation — tap **✓** to activate, or swipe back to cancel:
+然后手表会显示一个确认：点击 **✓** 激活，或向后滑动取消：
 
-![Confirming a scene on the watch](../images/v4/Scenes/scene_watch_confirm.png)
+![在手表上确认情景](../images/v4/Scenes/scene_watch_confirm.png)
 
-Just like on a client, the **master authors the confirmation and runs the scene**; the watch only relays the request (via the client phone, if the watch is paired to a client).
+与客户端一样，**由主机生成确认并运行情景**；手表只是转发请求（如果手表与客户端配对，则经由客户端手机转发）。
 
-While a scene is running — or its **Scene ended** banner is still showing on the phone — the tile shows an **End** button with the name of the scene under it. Tap it to end the active scene, or to clear the leftover banner, from your wrist.
+当情景正在运行时，或者手机上仍显示它的**情景已结束**横幅时，卡片会显示一个**结束**按钮，按钮下方是情景的名称。点击它可以在手腕上结束当前情景，或清除残留的横幅。
 
-If the running scene chains into another one, the tile also shows a **Skip** button with the name of the follow-up scene under it. These are the same two choices as on the phone:
+如果正在运行的情景衔接到另一个情景，卡片还会显示一个**跳过**按钮，按钮下方是后续情景的名称。这与手机上的两个选择相同：
 
-- **End** — the active scene ends. The confirmation tells you that the follow-up will not start.
-- **Skip** — the active scene ends and the follow-up scene starts now. The confirmation names both scenes.
+- **结束**：当前情景结束。确认中会告诉您后续情景不会开始。
+- **跳过**：当前情景结束，后续情景立即开始。确认中会显示两个情景的名称。
 
-The watch's [Loop Status screen](#WearOsSmartwatch-loop-status) also shows the active scene, the time it has left and its follow-up.
+手表的[闭环状态界面](#WearOsSmartwatch-loop-status)也会显示当前激活的情景、剩余时间以及它的后续情景。
 
 ---
 
