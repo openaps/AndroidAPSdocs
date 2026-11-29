@@ -1,11 +1,11 @@
 (omnipod5)=
 # Omnipod 5
 
-These instructions are for using **Omnipod 5** pods with **AAPS**.
+Bu talimatlar, **Omnipod 5** Pod'larını **AAPS** ile kullanmak içindir.
 
 ```{admonition} In development
 :class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+Omnipod 5 sürücüsü geliştirme aşamasındadır. Henüz yayımlanmış bir **AAPS** sürümünün parçası değildir ve yalnızca test sürümlerinde çalışır. Bu sayfadaki ekranlar ve adımlar yayımlanmadan önce hâlâ değişebilir.
 ```
 
 ```{contents} Table of contents
@@ -14,245 +14,245 @@ The Omnipod 5 driver is in development. It is not part of a released **AAPS** ve
 ```
 
 (omnipod5-how-it-works)=
-## How AAPS uses Omnipod 5
+## AAPS, Omnipod 5'i nasıl kullanır
 
-The Omnipod 5 driver works in almost the same way as the [Omnipod DASH driver](../CompatiblePumps/OmnipodDASH.md):
+Omnipod 5 sürücüsü, [Omnipod DASH sürücüsü](../CompatiblePumps/OmnipodDASH.md) ile neredeyse aynı şekilde çalışır:
 
-- **AAPS** connects to the pod over the phone's Bluetooth. No RileyLink or other bridge device is needed.
-- **AAPS** connects only to send a command (for example a bolus or a **TBR**) or to read the pod status, and disconnects right after.
-- **AAPS** controls the pod as a normal pump: it sets the basal rates, **TBRs**, boluses and **SMBs**. The pod's own automated mode is never used.
-- The doses and limits are the same as for DASH: boluses in 0.05 U steps, basal rates in 0.05 U/h steps (minimum 0.05 U/h), **TBRs** up to 30 U/h for up to 12 hours.
-- Extended boluses are not supported.
+- **AAPS**, Pod'a telefonun Bluetooth'u üzerinden bağlanır. RileyLink veya başka bir köprü cihazı gerekmez.
+- **AAPS** yalnızca bir komut göndermek (örneğin bir bolus veya bir **GBO**) ya da Pod durumunu okumak için bağlanır ve hemen ardından bağlantıyı keser.
+- **AAPS**, Pod'u normal bir pompa gibi kontrol eder: bazal oranları, **GBO**'ları, bolusları ve **SMB**'leri ayarlar. Pod'un kendi otomatik modu hiçbir zaman kullanılmaz.
+- Dozlar ve sınırlar DASH ile aynıdır: bolus 0,05 Ü adımlarla, bazal oranlar 0,05 Ü/sa adımlarla (en az 0,05 Ü/sa), **GBO**'lar en fazla 30 Ü/sa ve en fazla 12 saat.
+- Yayma boluslar desteklenmez.
 
-The main difference with DASH is the **personal certificate**. **AAPS** needs it to pair with an Omnipod 5 pod. You get it once, before you activate your first pod, by signing in with your GitHub account (see [Get your Omnipod 5 certificate](#omnipod5-certificate)).
+DASH'ten temel farkı **kişisel sertifikadır**. **AAPS**, bir Omnipod 5 Pod'u ile eşleşmek için bu sertifikaya ihtiyaç duyar. Sertifikayı ilk Pod'unuzu etkinleştirmeden önce bir kez, GitHub hesabınızla oturum açarak alırsınız (bkz. [Omnipod 5 sertifikanızı alın](#omnipod5-certificate)).
 
 (omnipod5-requirements)=
 ## Requirements
 
-- Omnipod 5 pods.
-- A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
-- A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
-- An internet connection on the phone the first time you activate a pod.
-- A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
+- Omnipod 5 Pod'ları.
+- Bluetooth Low Energy destekli uyumlu bir Android telefon (bkz. [Telefonlar](../Getting-Started/Phones.md)).
+- Omnipod 5 sürücüsünü içeren bir **AAPS** sürümü.
+- Doğrulanmış bir e-posta adresi olan ve en az 7 günlük bir [GitHub hesabı](#omnipod5-github-account).
+- İlk kez bir Pod etkinleştirdiğinizde telefonda internet bağlantısı.
+- **AAPS**'e her zamanki gibi bağlanmış, desteklenen bir [Sürekli Glikoz Monitörü (CGM)](../Getting-Started/CompatiblesCgms.md).
 
-### Safety first
+### Önce Güvenlik
 
-Do not connect **AAPS** to a pod for the first time without:
+Aşağıdakiler olmadan **AAPS**'i bir Pod'a ilk kez bağlamayın:
 
-1. Spare pods (3 or more).
-2. Spare insulin and equipment for injections.
-3. A working Omnipod 5 controller or app, in case **AAPS** fails.
+1. Yedek Pod'lar (3 veya daha fazla).
+2. Yedek insülin ve enjeksiyon malzemeleri.
+3. **AAPS** çalışmazsa diye çalışan bir Omnipod 5 kontrol cihazı veya uygulaması.
 
-### The pod only talks to AAPS
+### Pod yalnızca AAPS ile konuşur
 
-The device that activates a pod is the only device that can control it. Once **AAPS** has activated a pod, you cannot use your Omnipod 5 controller or app with that pod. Keep your controller or app anyway, as a backup for the next pod.
+Bir Pod'u etkinleştiren cihaz, onu kontrol edebilen tek cihazdır. **AAPS** bir Pod'u etkinleştirdikten sonra, Omnipod 5 kontrol cihazınızı veya uygulamanızı o Pod ile kullanamazsınız. Yine de kontrol cihazınızı veya uygulamanızı bir sonraki Pod için yedek olarak saklayın.
 
-### The pod keeps delivering insulin without AAPS
+### Pod, AAPS olmadan da insülin vermeye devam eder
 
-On activation, **AAPS** programs the basal rates of your active [**Profile**](../SettingUpAaps/YourAapsProfile.md) on the pod. **TBRs** set by **AAPS** run for a limited time. If the phone loses contact with the pod, the pod goes back to these basal rates when the **TBR** ends.
+Etkinleştirme sırasında **AAPS**, etkin [**Profil**](../SettingUpAaps/YourAapsProfile.md)inizin bazal oranlarını Pod'a programlar. **AAPS** tarafından ayarlanan **GBO**'lar sınırlı bir süre çalışır. Telefonun Pod ile bağlantısı kesilirse, **GBO** bittiğinde Pod bu bazal oranlara geri döner.
 
-### Profile limits
+### Profil sınırları
 
-The same limits as for DASH apply:
+DASH ile aynı sınırlar geçerlidir:
 
-- **AAPS** profiles only support basal rates that start on the full hour. A rate starting at 09:30 must be moved to 09:00 or 10:00.
-- Basal rates of 0 U/h are not supported in a **Profile**. Use a zero **TBR**, **Disconnect pump** or **Suspend loop** instead.
+- **AAPS** profilleri yalnızca tam saatte başlayan bazal oranları destekler. 09:30'da başlayan bir oran 09:00'a veya 10:00'a taşınmalıdır.
+- Bir **Profil**de 0 Ü/sa bazal oranlar desteklenmez. Bunun yerine sıfır **GBO**, **Pompa bağlantısını kes** veya **Döngüyü askıya al** kullanın.
 
 (omnipod5-select)=
-## Select Omnipod 5 in AAPS
+## AAPS'te Omnipod 5'i seçme
 
 1. Ana ekranın sol üst köşesindeki **menüyü** (☰) açın ve **Konfigürasyon**'u seçin.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
-3. The **Omnipod 5** card now shows two buttons:
-   - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
-   - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
+2. **Pompa**'ya dokunun ve **Omnipod 5**'i seçin (*"Omnipod 5 için pompa entegrasyonu."*).
+3. **Omnipod 5** kartında artık iki düğme gösterilir:
+   - **Ayarlar**, [Omnipod 5 ayarlarını](#omnipod5-settings) açar.
+   - **Eklentiyi aç**, [Omnipod 5 pompa ekranını](#omnipod5-pump-screen) açar.
 
-![The Omnipod 5 plugin selected in Configuration > Pump](../images/v4/Pumps/omnipod5_enabled.png)
+![Konfigürasyon > Pompa içinde seçilmiş Omnipod 5 eklentisi](../images/v4/Pumps/omnipod5_enabled.png)
 
 (omnipod5-pump-screen)=
-## The Omnipod 5 pump screen
+## Omnipod 5 pompa ekranı
 
-Open it with **Manage** > **Pump**, or with **Open plugin** on the **Omnipod 5** card. This is where you activate and deactivate pods, refresh the pod status and look at the pod history.
+Bu ekranı **Yönet** > **Pompa** ile veya **Omnipod 5** kartındaki **Eklentiyi aç** ile açın. Burada Pod'ları etkinleştirir ve devre dışı bırakır, Pod durumunu yeniler ve Pod geçmişine bakarsınız.
 
-Without an active pod, the **Pod Status** field shows **No Active Pod** and the **Activate Pod** button is shown:
+Etkin bir Pod yokken **Pod Durumu** alanında **Aktif Pod Yok** yazar ve **Pod'u Etkinleştir** düğmesi gösterilir:
 
-![The Omnipod 5 pump screen without an active pod](../images/v4/Pumps/omnipod5_pump_screen.png)
+![Etkin Pod olmadan Omnipod 5 pompa ekranı](../images/v4/Pumps/omnipod5_pump_screen.png)
 
-With an active pod, the screen shows the pod information and the **Deactivate Pod** button:
+Etkin bir Pod varken ekran Pod bilgilerini ve **Pod'u Devre Dışı Bırak** düğmesini gösterir:
 
-![The Omnipod 5 pump screen with an active pod](../images/v4/Pumps/omnipod5_pump_screen_active.png)
+![Etkin bir Pod ile Omnipod 5 pompa ekranı](../images/v4/Pumps/omnipod5_pump_screen_active.png)
 
-The fields and buttons are the same as on the DASH pump screen: see [Fields](#omnipod-dash-tab) and the button list below it. A few notes:
+Alanlar ve düğmeler DASH pompa ekranındakilerle aynıdır: bkz. [Alanlar](#omnipod-dash-tab) ve altındaki düğme listesi. Birkaç not:
 
-- **Delivery Status** is only shown in engineering mode builds.
-- **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
-- There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- **İletim Durumu** yalnızca mühendislik modu sürümlerinde gösterilir.
+- **Rezervuar**, Pod'da 50 üniteden az kalana kadar *50,00 Ü üzeri kaldı* gösterir. Ardından tam miktarı gösterir.
+- Bir Pod hatasından sonra **PDM Bildirimi** alanı hatayı Omnipod 5 uygulamasının göstereceği şekilde gösterir, örneğin *Tıkanma tespit edildi*, *Pod'da İnsülin Kalmadı*, *Pod Süresi Doldu*, *Pod Kapandı* veya *Pod Hatası*.
+- Pod'u askıya almak için bir düğme yoktur. İnsülin iletimini bir süre durdurmak için sıfır **GBO** ayarlayın.
 
-The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
+Sağ üst köşedeki **Ayarlar** (dişli) simgesi [Omnipod 5 ayarlarını](#omnipod5-settings) açar.
 
 (omnipod5-certificate)=
-## Get your Omnipod 5 certificate
+## Omnipod 5 sertifikanızı alın
 
-**AAPS** needs a personal certificate to pair with Omnipod 5 pods. You get it once, by signing in with GitHub. After that, you can activate new pods without an internet connection.
+**AAPS**, Omnipod 5 Pod'ları ile eşleşmek için kişisel bir sertifikaya ihtiyaç duyar. Bu sertifikayı bir kez, GitHub ile oturum açarak alırsınız. Bundan sonra yeni Pod'ları internet bağlantısı olmadan etkinleştirebilirsiniz.
 
-You do not have to start this step yourself: when you press **Activate Pod** and no certificate is installed yet, **AAPS** opens the **Import certificate** screen first.
+Bu adımı kendiniz başlatmanız gerekmez: **Pod'u Etkinleştir**'e bastığınızda henüz bir sertifika yüklü değilse **AAPS** önce **Sertifikayı içe aktar** ekranını açar.
 
 (omnipod5-github-account)=
-### Your GitHub account
+### GitHub hesabınız
 
-Use the GitHub account you use to build **AAPS**. The account must:
+**AAPS**'i oluşturmak için kullandığınız GitHub hesabını kullanın. Hesabın şu koşulları sağlaması gerekir:
 
-- have a **verified e-mail address**: you must have clicked the confirmation link that GitHub sent you,
-- be at least **7 days old**.
+- **doğrulanmış bir e-posta adresi** olmalıdır: GitHub'ın size gönderdiği onay bağlantısına tıklamış olmanız gerekir,
+- en az **7 günlük** olmalıdır.
 
-If you do not have a GitHub account yet, see [Building AAPS](../SettingUpAaps/BuildingAaps.md). Create it at least a week before you plan to start with Omnipod 5.
+Henüz bir GitHub hesabınız yoksa bkz. [AAPS'i oluşturma](../SettingUpAaps/BuildingAaps.md). Hesabı, Omnipod 5'e başlamayı planladığınız tarihten en az bir hafta önce oluşturun.
 
 ### Adımlar
 
-1. Make sure the phone is connected to the internet. Open the Omnipod 5 pump screen and press **Activate Pod**.
+1. Telefonun internete bağlı olduğundan emin olun. Omnipod 5 pompa ekranını açın ve **Pod'u Etkinleştir**'e basın.
 
-   If there is no internet connection, **AAPS** shows *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.* Connect the phone to the internet and press **Try again**.
+   İnternet bağlantısı yoksa **AAPS** şunu gösterir: *Bağlanılamıyor. Omnipod 5 sertifikanızı almak için internet bağlantısı gerekir.* Telefonu internete bağlayın ve **Tekrar dene**'ye basın.
 
-   ![The Import certificate screen without an internet connection](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
+   ![İnternet bağlantısı olmadan Sertifikayı içe aktar ekranı](../images/v4/Pumps/omnipod5_certificate_no_internet.png)
 
-2. The **Import certificate** screen opens and loads the **Connect O5 to AAPS** page. Read it and press **Sign in with GitHub**.
+2. **Sertifikayı içe aktar** ekranı açılır ve **Connect O5 to AAPS** sayfasını yükler. Sayfayı okuyun ve **Sign in with GitHub**'a (GitHub ile oturum aç) basın.
 
-   Your GitHub login is only used for this step. It is not stored by **AAPS**.
+   GitHub girişiniz yalnızca bu adım için kullanılır. **AAPS** tarafından saklanmaz.
 
-   ![The Connect O5 to AAPS page](../images/v4/Pumps/omnipod5_certificate_github.png)
+   ![Connect O5 to AAPS sayfası](../images/v4/Pumps/omnipod5_certificate_github.png)
 
-3. The GitHub sign-in page opens: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager is the service that issues your certificate. Enter your GitHub username or e-mail address and your password, and press **Sign in**.
+3. GitHub oturum açma sayfası açılır: *Sign in to GitHub to continue to OSAID Keymanager*. OSAID Keymanager, sertifikanızı veren hizmettir. GitHub kullanıcı adınızı veya e-posta adresinizi ve parolanızı girin ve **Sign in**'e (Oturum aç) basın.
 
-   ![The GitHub sign-in page](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
+   ![GitHub oturum açma sayfası](../images/v4/Pumps/omnipod5_certificate_sign_in.png)
 
-4. If you use two-factor authentication on GitHub, confirm the sign-in the way you usually do. For example, open the GitHub Mobile app and enter the digits shown on the phone.
+4. GitHub'da iki faktörlü kimlik doğrulama kullanıyorsanız oturum açmayı her zamanki gibi onaylayın. Örneğin GitHub Mobile uygulamasını açın ve telefonda gösterilen rakamları girin.
 
-   ![The GitHub two-factor authentication page](../images/v4/Pumps/omnipod5_certificate_2fa.png)
+   ![GitHub iki faktörlü kimlik doğrulama sayfası](../images/v4/Pumps/omnipod5_certificate_2fa.png)
 
-5. For a moment, *You are being redirected to the authorized application* is shown. Wait: you do not need to tap the link.
+5. Kısa bir süre *You are being redirected to the authorized application* (yetkilendirilmiş uygulamaya yönlendiriliyorsunuz) mesajı gösterilir. Bekleyin: bağlantıya dokunmanız gerekmez.
 
-   ![The redirect page](../images/v4/Pumps/omnipod5_certificate_redirect.png)
+   ![Yönlendirme sayfası](../images/v4/Pumps/omnipod5_certificate_redirect.png)
 
-6. **AAPS** shows *Omnipod 5 certificate imported* and the activation wizard opens at the **Fill Pod** step. Continue with [Activate Pod](#omnipod5-activate-pod), step 2.
+6. **AAPS**, *Omnipod 5 sertifikası içe aktarıldı* mesajını gösterir ve etkinleştirme sihirbazı **Pod'u Doldur** adımında açılır. [Pod'u Etkinleştirme](#omnipod5-activate-pod) bölümünün 2. adımıyla devam edin.
 
-GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) with *user:email* scope was authorized for your account. This is expected: the service only reads your e-mail address to check your account.
+GitHub size, hesabınız için *user:email* kapsamına sahip bir üçüncü taraf uygulamaya (*OSAID Keymanager*) yetki verildiğini bildiren bir e-posta gönderir. Bu beklenen bir durumdur: hizmet, hesabınızı kontrol etmek için yalnızca e-posta adresinizi okur.
 
-![The GitHub e-mail after signing in](../images/v4/Pumps/omnipod5_certificate_github_email.png)
+![Oturum açtıktan sonra gelen GitHub e-postası](../images/v4/Pumps/omnipod5_certificate_github_email.png)
 
 ```{admonition} New phone or reinstall
 :class: note
-The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+Sertifika telefonda şifrelenmiş olarak saklanır. Dışa aktarılan ayarların bir parçası değildir. **AAPS**'i yeniden kurduktan sonra veya yeni bir telefonda, bir sonraki **Pod'u Etkinleştir**'e basışınızda **AAPS** sizden tekrar GitHub ile oturum açmanızı ister. O anda telefonun internet bağlantısı olduğundan emin olun.
 ```
 
 (omnipod5-activate-pod)=
 ## Pod'u Etkinleştirme
 
-1. Open the Omnipod 5 pump screen (**Manage** > **Pump**) and press **Activate Pod**.
+1. Omnipod 5 pompa ekranını açın (**Yönet** > **Pompa**) ve **Pod'u Etkinleştir**'e basın.
 
-   The first time, **AAPS** first asks you to [get your certificate](#omnipod5-certificate).
+   İlk seferde **AAPS** sizden önce [sertifikanızı almanızı](#omnipod5-certificate) ister.
 
    Daha önce **AAPS**'te hiç **Profil** etkinleştirmediyseniz, sihirbaz önce **Profil gerekli** adımını gösterir: etkinleştirmede uygulanacak profili seçin ve devam edin.
 
-2. On the **Fill Pod** step, fill a new pod with enough insulin for 3 days, **at least 80 units**. Listen for two beeps from the pod: they mean the minimum of 80 units has been filled. Empty the fill syringe completely, even after the two beeps. Pod'un iğne kapağını henüz çıkarmayın.
+2. **Pod'u Doldur** adımında yeni bir Pod'u 3 gün yetecek kadar, **en az 80 ünite** insülinle doldurun. Pod'dan iki bip sesi gelmesini dinleyin: bu sesler en az 80 ünitenin doldurulduğu anlamına gelir. İki bip sesinden sonra bile doldurma şırıngasını tamamen boşaltın. Pod'un iğne kapağını henüz çıkarmayın.
 
-   ***NOTE:** Priming the pod uses about 3-10 units. Keep this in mind when you calculate the insulin you need for 3 days.*
+   ***NOT:** Pod'u hazırlamak (prime) yaklaşık 3-10 ünite kullanır. 3 gün için gereken insülini hesaplarken bunu unutmayın.*
 
-   Keep the new pod close to the phone and press **Next**.
+   Yeni Pod'u telefona yakın tutun ve **İleri**'ye basın.
 
-   ![The Fill Pod step](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
+   ![Pod'u Doldur adımı](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. **AAPS**'te birden fazla insülin kullanıyorsanız **İnsülin Seçin** adımı gösterilir. **Will be activated** shows the insulin **AAPS** will use. Pod'u farklı bir insülinle doldurduysanız **Değiştir**'e basın ve o insülini seçin. Etkinleştirme bittiğinde **AAPS** bu insülinle bir **Profil değişimi** uygular. **İleri**'ye basın.
+3. **AAPS**'te birden fazla insülin kullanıyorsanız **İnsülin Seçin** adımı gösterilir. **Etkinleştirilecek**, **AAPS**'in kullanacağı insülini gösterir. Pod'u farklı bir insülinle doldurduysanız **Değiştir**'e basın ve o insülini seçin. Etkinleştirme bittiğinde **AAPS** bu insülinle bir **Profil değişimi** uygular. **İleri**'ye basın.
 
    ![İnsülin Seçin adımı](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
-4. **Pod'u Başlat** adımında **AAPS** yeni Pod ile eşleşir ve onu hazırlar (prime). You hear a click, then a series of ticks while the pod primes itself. When this has finished, the **Next** button appears. **İleri**'ye basın.
+4. **Pod'u Başlat** adımında **AAPS** yeni Pod ile eşleşir ve onu hazırlar (prime). Pod kendini hazırlarken bir tık sesi ve ardından bir dizi tıkırtı sesi duyarsınız. Bu işlem bittiğinde **İleri** düğmesi görünür. **İleri**'ye basın.
 
-   ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
+   ![Eşleşme sırasında Pod'u Başlat adımı](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![Bittiğinde Pod'u Başlat adımı](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
-   If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+   *Tarama başarısız oldu* veya *Çok fazla Pod bulundu* gibi bir hata gösterilirse **Tekrar dene**'ye basın. *Çok fazla Pod bulundu* hatasında önce etkinleştirilmeyi bekleyen diğer Pod'lardan uzaklaşın.
 
-5. Pompa bölge rotasyonunu **AAPS**'te yönetiyorsanız ([Bölge Rotasyonu](#Aapsscreens-site-rotation) ayarlarında **Pompa bölge rotasyonunu yönetin**), **Bölge konumu** adımı gösterilir. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
+5. Pompa bölge rotasyonunu **AAPS**'te yönetiyorsanız ([Bölge Rotasyonu](#Aapsscreens-site-rotation) ayarlarında **Pompa bölge rotasyonunu yönetin**), **Bölge konumu** adımı gösterilir. Vücut şemasında Pod'u yerleştireceğiniz yere dokunun ve **İleri**'ye basın ya da **Atla**'ya basın.
 
    ![Bölge konumu adımı](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
-6. Prepare the infusion site: wash your hands, clean the skin with soap and water or an alcohol wipe, and let it dry completely.
+6. İnfüzyon bölgesini hazırlayın: ellerinizi yıkayın, cildi sabun ve suyla veya alkollü mendille temizleyin ve tamamen kurumasını bekleyin.
 
-   On the **Attach Pod** step, remove the pod's needle cap. If the cannula or anything else sticks out of the pod, **STOP**: press **Cancel** and start again with a new pod. If everything looks normal, remove the adhesive backing and stick the pod to the chosen site. **İleri**'ye basın.
+   **Pod'u Tak** adımında Pod'un iğne kapağını çıkarın. Kanül veya başka bir şey Pod'dan dışarı çıkıyorsa **DURUN**: **Vazgeç**'e basın ve yeni bir Pod ile baştan başlayın. Her şey normal görünüyorsa yapışkanın koruyucu kağıdını çıkarın ve Pod'u seçtiğiniz bölgeye yapıştırın. **İleri**'ye basın.
 
-   ![The Attach Pod step](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
+   ![Pod'u Tak adımı](../images/v4/Pumps/omnipod5_wizard_attach_pod.png)
 
-7. A dialog asks you to confirm: *When you press OK, the cannula will be inserted.* **Press OK only when the pod is attached to your body.**
+7. Bir iletişim kutusu onay ister: *Tamam'a bastığınızda kanül yerleştirilecektir.* **Tamam'a yalnızca Pod vücudunuza takılıysa basın.**
 
-   ![The confirmation before the cannula is inserted](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
+   ![Kanül yerleştirilmeden önceki onay](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. **Kanül Yerleştir** adımında **AAPS** bazal programınızı ayarlar ve Pod kanülü yerleştirir. This can take 1-2 minutes. When the cannula has been inserted, the **Next** button appears. **İleri**'ye basın.
+8. **Kanül Yerleştir** adımında **AAPS** bazal programınızı ayarlar ve Pod kanülü yerleştirir. Bu işlem 1-2 dakika sürebilir. Kanül yerleştirildiğinde **İleri** düğmesi görünür. **İleri**'ye basın.
 
-   ***NOTE:** Pinching the skin near the pod before the cannula is inserted helps the cannula go in smoothly.*
+   ***NOT:** Kanül yerleştirilmeden önce Pod'un yakınındaki cildi sıkıştırmak, kanülün sorunsuz girmesine yardımcı olur.*
 
-   ![The Insert Cannula step in progress](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![The Insert Cannula step when finished](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
+   ![Devam eden Kanül Yerleştir adımı](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![Bittiğinde Kanül Yerleştir adımı](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. **Pod Etkinleştirildi** adımı gösterilir. Check that the cannula has been inserted correctly. Change the pod if you think it has not. **Bitir**'e basın.
+9. **Pod Etkinleştirildi** adımı gösterilir. Kanülün doğru yerleştirildiğini kontrol edin. Doğru yerleştirilmediğini düşünüyorsanız Pod'u değiştirin. **Bitir**'e basın.
 
-   ![The Pod Activated step](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
+   ![Pod Etkinleştirildi adımı](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
-10. The pump screen now shows your active pod, with **Pod Status** *Running*. **Activate Pod** is replaced by **Deactivate Pod**: you must deactivate the active pod before you can activate a new one.
+10. Pompa ekranı artık etkin Pod'unuzu gösterir; **Pod Durumu** *Çalışıyor* olur. **Pod'u Etkinleştir**'in yerini **Pod'u Devre Dışı Bırak** alır: yeni bir Pod etkinleştirmeden önce etkin Pod'u devre dışı bırakmanız gerekir.
 
-    ***NOTE:** Export your settings after each pod activation, and copy the file to a safe place off your phone (see [Export settings](../Maintenance/ExportImportSettings.md)).*
+    ***NOT:** Her Pod etkinleştirmesinden sonra ayarlarınızı dışa aktarın ve dosyayı telefonunuzun dışında güvenli bir yere kopyalayın (bkz. [Ayarları dışa aktar](../Maintenance/ExportImportSettings.md)).*
 
-If an activation stopped after the pod was primed, pressing **Activate Pod** continues from the **Attach Pod** step.
+Bir etkinleştirme Pod hazırlandıktan sonra durduysa, **Pod'u Etkinleştir**'e basmak işlemi **Pod'u Tak** adımından sürdürür.
 
 (omnipod5-daily-use)=
-## Deactivating, alerts and pod history
+## Devre dışı bırakma, alarmlar ve Pod geçmişi
 
-These work in the same way as with DASH:
+Bunlar DASH ile aynı şekilde çalışır:
 
-- [Deactivate Pod](#omnipod-dash-deactivate-pod), and [Discarding a pod](#omnipod-dash-discard-pod) when the pod no longer responds.
-- [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
-- [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
-- [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [Pod'u Devre Dışı Bırakma](#omnipod-dash-deactivate-pod) ve Pod artık yanıt vermediğinde [Pod'u çıkarma](#omnipod-dash-discard-pod).
+- Bir **Profil değişimi**nden sonra iletim askıda kaldığında [İnsülin İletimine Devam Etme](#omnipod-dash-resuming-insulin-delivery).
+- Süre sonu ve düşük rezervuar alarmları için [Pod Alarmlarını Susturma](#omnipod-dash-silencing-pod-alerts).
+- Sürücünün kendiliğinden gönderdiği küçük *Bazal düzeltme* bolusları dahil [Pod Geçmişini Görüntüleme](#omnipod-dash-view-pod-history).
 
-A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
+Bir Pod'un süresi etkinleştirmeden 72 saat sonra dolar (**Pod Sona Erme**). Pod 8 saatlik ek süre boyunca insülin vermeye devam eder ve etkinleştirmeden 80 saat sonra, **Pod Zorunlu Sonu** zamanında durur.
 
 (omnipod5-settings)=
-## Omnipod 5 settings
+## Omnipod 5 ayarları
 
-Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
+Ayarları Omnipod 5 pompa ekranındaki **Ayarlar** (dişli) simgesiyle veya **Konfigürasyon** > **Pompa** içindeki **Omnipod 5** kartında **Ayarlar** ile açın.
 
-The settings are the same as the DASH settings, in three sections:
+Ayarlar DASH ayarlarıyla aynıdır ve üç bölümdedir:
 
-- [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
-- **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
+- [Onay Bipleri](#omnipod-dash-settings): bolus, bazal, **SMB** ve **GBO** için Pod bip sesleri.
+- **Alarmlar**: süre sonu hatırlatıcısı, süre sonu alarmı ve düşük rezervuar uyarısı. Bir Pod etkinken bunları değiştirdiğinizde **AAPS** yeni alarm ayarlarını Pod'a gönderir.
+- **Bildirimler**: **AAPS**'in bir **GBO**, **SMB** veya bolusun iletildiğinden emin olmadığında ve iletim askıya alındığında ses çalıp çalmayacağı.
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+**Gelişmiş Ayarlar** bölümü yoktur: Bluetooth eşleşmesi Omnipod 5 için mevcut değildir.
 
 (omnipod5-troubleshooting)=
 ## Troubleshooting
 
-Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
+Çoğu sorun DASH ile aynıdır: bkz. [Sorun giderme](#omnipod-dash-troubleshooting) ve [Bluetooth sorunlarını giderme](../GettingHelp/BluetoothTroubleshooting.md). Aşağıdakiler Omnipod 5'e özgüdür.
 
-### Certificate problems
+### Sertifika sorunları
 
-- *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
-- The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
-- *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
-- *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *Bağlanılamıyor. Omnipod 5 sertifikanızı almak için internet bağlantısı gerekir.*: telefonu internete bağlayın ve **Tekrar dene**'ye basın.
+- GitHub oturum açma isteği reddediliyor: GitHub hesabınızın e-posta adresinin doğrulandığını ve hesabın en az 7 günlük olduğunu kontrol edin.
+- *Sertifika içe aktarılırken hata oluştu* veya *Sertifika içe aktarılamadı. Lütfen tekrar deneyin.*: pompa ekranına geri dönün ve tekrar **Pod'u Etkinleştir**'e basın.
+- *Bu cihazın WebView bileşeni sertifika köprüsünü desteklemiyor.*: **Android System WebView** uygulamasını Google Play Store'dan güncelleyin ve tekrar deneyin.
 
-### Uncertain commands
+### Belirsiz komutlar
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+Telefonun Pod ile bağlantısı bir komut gönderilirken kesilirse **AAPS**, komutun yerine getirilip getirilmediğinden emin olamayabilir. Bu durumda bir bildirim gösterir, örneğin *SMB bolusunun (0,55 Ü) başarılı olup olmadığı doğrulanamadı. Bu komutun sonucunu teyit etmek veya reddetmek için Pod durumunu yenileyin.*
 
-Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
+Pod kapsama alanına girdiğinde Omnipod 5 pompa ekranında **Yenile**'ye basın. Belirsiz komut teyit edilene veya reddedilene kadar **AAPS** yeni bolus veya **GBO** göndermez (*Önceki bir doz Pod ile doğrulanamadı, bu yüzden yeni doz gönderilmedi.*).
 
-### Pod faults
+### Pod hataları
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. İnsülin iletimi durdu. Pod'u şimdi değiştirin. Check your BG.*
+Bir Pod arızalandığında insülin vermeyi durdurur ve bip sesi çıkarır. **AAPS**, hata kodunu içeren bir bildirim gösterir. Pompa ekranındaki **PDM Bildirimi** alanı, Omnipod 5 uygulamasının yapacağı gibi ne olduğunu size söyler, örneğin *Tıkanma tespit edildi. İnsülin iletimi durdu. Pod'u şimdi değiştirin. KŞ'nizi kontrol edin.*
 
 Kan şekerinizi kontrol edin, ardından [Pod'u devre dışı bırakın](#omnipod-dash-deactivate-pod) ve yeni bir Pod etkinleştirin. Arızalanan bir Pod yeniden kullanılamaz.
 
 (omnipod5-help)=
 ## Nereden yardım alabilirsiniz?
 
-The Omnipod 5 driver is made by volunteers. Read this page and the [Omnipod DASH page](../CompatiblePumps/OmnipodDASH.md) first. Then ask in the *#AAPS* channel on **Discord** ([invite link](https://discord.gg/4fQUWHZ4Mw)) or see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md). Report bugs on [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) with your [log files](../GettingHelp/AccessingLogFiles.md).
+Omnipod 5 sürücüsü gönüllüler tarafından geliştirilmektedir. Önce bu sayfayı ve [Omnipod DASH sayfasını](../CompatiblePumps/OmnipodDASH.md) okuyun. Ardından **Discord**'daki *#AAPS* kanalında sorun ([davet bağlantısı](https://discord.gg/4fQUWHZ4Mw)) veya bkz. [Nereden yardım alabilirim?](../GettingHelp/WhereCanIGetHelp.md) Hataları [günlük dosyalarınızla](../GettingHelp/AccessingLogFiles.md) birlikte [GitHub issues](https://github.com/nightscout/AndroidAPS/issues) üzerinden bildirin.
