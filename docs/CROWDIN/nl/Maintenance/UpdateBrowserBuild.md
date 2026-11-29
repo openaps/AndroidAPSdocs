@@ -9,7 +9,7 @@ Heb je AAPS gebouwd met **AAPS Builder**? Dan heb je deze pagina niet nodig: zie
 **AAPS** kun je niet downloaden, vanwege de regels voor medische hulpmiddelen. Je mag de app legaal bouwen voor eigen gebruik, maar je mag geen kopie aan anderen geven! Zie de [FAQ-pagina](../UsefulLinks/FAQ.md) voor meer informatie.
 
 ```{note}
-In case you want to upgrade **AAPS** with a browser for the first time: copy your back-up keystore file to your Google Drive. Volg daarna de [procedure om **AAPS** in de browser te bouwen](../SettingUpAaps/BrowserBuild.md) in plaats van deze handleiding. Maak geen nieuwe keystore, maar kies de keystore die je van je computer hebt gekopieerd.
+Wil je **AAPS** voor het eerst met een browser bijwerken? Kopieer dan je back-up van het keystore-bestand naar je Google Drive. Volg daarna de [procedure om **AAPS** in de browser te bouwen](../SettingUpAaps/BrowserBuild.md) in plaats van deze handleiding. Maak geen nieuwe keystore, maar kies de keystore die je van je computer hebt gekopieerd.
 Dit hoeft alleen de eerste keer. Voor de volgende updates kun je deze handleiding volgen.
 ```
 
@@ -57,7 +57,7 @@ Let op: als je je kopie van AndroidAPS per ongeluk hebt gewijzigd, zie je dit sc
 
 ![Ongewenste wijzigingen weggooien](../images/update/CI/GitHubUpdate4.png)
 
-You have now synchronized (updated) your own copy with the latest release of **AAPS**. Goed gedaan.
+Je hebt nu je eigen kopie gesynchroniseerd (bijgewerkt) met de nieuwste release van **AAPS**. Goed gedaan.
 
 ![Repo gesynchroniseerd](../images/update/CI/GitHubUpdate5.png)
 
@@ -73,17 +73,17 @@ You have now synchronized (updated) your own copy with the latest release of **A
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Keep the branch set to master. In **Select AAPS Version**, check that **4.0.0**, the newest version at the top of the list, is selected. If your fork is not up to date, the preselected version is an older one: if you run the workflow with the form as it opens, you rebuild that older version and your app is not updated. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
+5. Laat de branch op master staan. Controleer bij **Select AAPS Version** of **4.0.0** gekozen is, de nieuwste versie bovenaan de lijst. Is je fork niet bijgewerkt, dan is de vooraf gekozen versie een oudere. Start je de workflow met het formulier zoals het opent, dan bouw je die oudere versie opnieuw en wordt je app niet bijgewerkt. Kies de [variant](#browserbuild-variant) (fullRelease) en tik dan op Run workflow.
 
    ```{note}
-   The list of versions is part of the workflow in your fork. If **4.0.0** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   De lijst met versies is deel van de workflow in je fork. Ontbreekt **4.0.0**, dan is je fork nog niet gesynchroniseerd: ga terug naar [Werk je GitHub-repository bij](#Update-to-new-version-update-your-repo).
    ```
 
 
 
 ![Run Workflow](../images/update/CI/GitHubActions3.png)
 
-6. Je ziet de melding Workflow run was successfully requested. Vernieuw de pagina in je browser. Dan kun je de voortgang van het bouwen volgen. Als de actie klaar is, toont de AAPS CI-actie een groen vinkje. You have successfully built the updated version of **AAPS**. Dit betekent dat de Master- en Wear-apk nu direct in je Google Drive worden opgeslagen (zie hieronder). De AAPSClient apk kun je downloaden via Github > nightscout > AndroidAPS [hier](https://github.com/nightscout/AndroidAPS/releases)
+6. Je ziet de melding Workflow run was successfully requested. Vernieuw de pagina in je browser. Dan kun je de voortgang van het bouwen volgen. Als de actie klaar is, toont de AAPS CI-actie een groen vinkje. Je hebt de bijgewerkte versie van **AAPS** gebouwd. Dit betekent dat de Master- en Wear-apk nu direct in je Google Drive worden opgeslagen (zie hieronder). De AAPSClient apk kun je downloaden via Github > nightscout > AndroidAPS [hier](https://github.com/nightscout/AndroidAPS/releases)
 
 
 ![Workflow volgen](../images/update/CI/GitHubActions4.png)
