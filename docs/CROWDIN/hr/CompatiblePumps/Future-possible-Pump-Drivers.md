@@ -14,7 +14,7 @@ Omnipod 5 ([početna stranica](https://www.omnipod.com/))
 
 ![Upravljački program za Omnipod 5 u razvoju](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Pogledajte [Omnipod 5](../CompatiblePumps/Omnipod5.md) za opis rada upravljačkog programa koji je u razvoju.
 
 Tandem: t:Mobi ([početna stranica](https://www.tandemdiabetes.com/))
 
