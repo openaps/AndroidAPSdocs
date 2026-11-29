@@ -1,6 +1,6 @@
 # Accu-Chek Insight
 
-**תוכנה זו היא חלק מפתרון לבלב מלאכותי בשיטת עשו זאת בעצמכם ואינה מוצר, אך היא דורשת מכם לקרוא, ללמוד ולהבין את המערכת, כולל אופן השימוש בה. It is not something that does all your diabetes management for you but allows you to improve your diabetes and your quality of life, if you're willing to put in the time required. Don't rush into it, but allow yourself time to learn. You alone are responsible for what you do with it.**
+**תוכנה זו היא חלק מפתרון לבלב מלאכותי בשיטת עשו זאת בעצמכם ואינה מוצר, אך היא דורשת מכם לקרוא, ללמוד ולהבין את המערכת, כולל אופן השימוש בה. היא אינה מנהלת עבורכם את כל הטיפול בסוכרת, אך מאפשרת לכם לשפר את מצב הסוכרת ואת איכות חייכם, אם אתם מוכנים להשקיע את הזמן הנדרש. אל תמהרו להתחיל, אלא אפשרו לעצמכם זמן ללמוד. אתם בלבד אחראים למה שאתם עושים באמצעותה.**
 
 ```{admonition} משאבת Accu-Chek Insight יוצאת משימוש :class: note
 
@@ -108,7 +108,7 @@ Roche יוצאת משוק משאבות האינסולין, כדי למקד את 
     
     * **ביטול רטט בעת הזרקת בולוס אוטומטית**: מונע ממשאבת Insight לרטוט כאשר היא נותנת בולוס אוטומטי (SMB או בזאלי זמני עם הדמיית TBR). זמין רק בקושחת Insight 3.x.
     
-    * **משך זמן התאוששות מינימלי [s]** ו-**משך זמן התאוששות מקסימלי [s]**: כמה זמן **AAPS** מחכה לפני ניסיון נוסף, אחרי ניסיון חיבור שנכשל. You can choose from 0 to 20 seconds. אם יש בעיות חיבור, כדאי לבחור זמן המתנה ארוך יותר.
+    * **משך זמן התאוששות מינימלי [s]** ו-**משך זמן התאוששות מקסימלי [s]**: כמה זמן **AAPS** מחכה לפני ניסיון נוסף, אחרי ניסיון חיבור שנכשל. ניתן לבחור בין 0 ל-20 שניות. אם יש בעיות חיבור, כדאי לבחור זמן המתנה ארוך יותר.
         <br><br>דוגמה: מינימום משך התאוששות = 5 ומקסימום משך התאוששות = 20
         <br><br>אין חיבור -> המתנה <b>5</b> שניות.
           <br>  ניסיון חוזר -> אין חיבור -> המתנה <b>6</b> שניות.
@@ -138,55 +138,55 @@ Roche יוצאת משוק משאבות האינסולין, כדי למקד את 
     צילום המסך למעלה הוא מגרסה קודמת של **AAPS**. ב-**AAPS** 4 מסך המשאבה נראה אחרת, ויש בו גם לחצן **ביטול צימוד**.
     
 
-## Settings in the pump
+## הגדרות במשאבה
 
-Configure alarms in the pump as follows:
+הגדירו את ההתראות במשאבה כך:
 
 * Menu > Settings > Device settings > Mode settings > Quiet > Signal > Sound
-* Menu > Settings > Device settings > Mode settings > Quiet > Volume > 0 (remove all bars)
+* Menu > Settings > Device settings > Mode settings > Quiet > Volume > 0 (הסירו את כל הפסים)
 * Menu > Modes > Signal mode > Quiet
 
 כך יושתקו כל ההתראות מהמשאבה, ו-AAPS יוכל להחליט אם התראה רלוונטית עבורכם. אם AAPS אינו מאשר התראה, עוצמתה תגבר (תחילה צפצוף, ולאחר מכן רטט).
 
 (Accu-Chek-Insight-Pump-vibration)=
 
-### Vibration
+### רטט
 
 בהתאם לגרסת הקושחה של המשאבה, ה-Insight תרטוט בקצרה בכל פעם שניתן בולוס (למשל, כאשר AAPS נותן SMB או כאשר הדמיית TBR נותנת בולוס ממושך).
 
-* Firmware 1.x: No vibration by design.
-* Firmware 2.x: Vibration cannot be disabled.
+* קושחה 1.x: אין רטט, כך תוכננה המערכת.
+* קושחה 2.x: לא ניתן להשבית את הרטט.
 * קושחה 3.x: AAPS נותן בולוס בשקט.
 
-Firmware version can be found in the menu.
+ניתן למצוא את גרסת הקושחה בתפריט.
 
-## Battery replacement
+## החלפת סוללה
 
-חיי הסוללה של Insight בעת שימוש בלולאה נעים בין 10 ל-14 ימים, ולכל היותר 20 ימים. The user reporting this is using Energizer lithium batteries.
+חיי הסוללה של Insight בעת שימוש בלולאה נעים בין 10 ל-14 ימים, ולכל היותר 20 ימים. המשתמש שדיווח על כך משתמש בסוללות ליתיום של Energizer.
 
-The Insight pump has a small internal battery to keep essential functions like the clock running while you are changing the removable battery. If changing the battery takes too long, this internal battery may run out of power, the clock will reset, and you will be asked to enter a new time and date after inserting a new battery. If this happens, all entries in AAPS prior to the battery change will no longer be included in calculations as the correct time cannot be identified properly.
+למשאבת Insight יש סוללה פנימית קטנה השומרת על פעילותן של פונקציות חיוניות, כגון השעון, בזמן החלפת הסוללה הנשלפת. אם החלפת הסוללה נמשכת זמן רב מדי, הסוללה הפנימית עשויה להתרוקן, השעון יתאפס ותתבקשו להזין שעה ותאריך חדשים לאחר הכנסת סוללה חדשה. אם הדבר קורה, כל הרשומות ב-AAPS מלפני החלפת הסוללה לא ייכללו עוד בחישובים, מכיוון שלא ניתן לזהות כראוי את הזמן הנכון.
 
 (Accu-Chek-Insight-Pump-insight-specific-errors)=
 
-## Insight specific errors
+## שגיאות ייחודיות ל-Insight
 
 ### בולוס ממושך
 
 יש להשתמש רק בבולוס ממושך אחד בכל פעם, כי כמה בולוסים ממושכים בו-זמנית עלולים לגרום לשגיאות.
 
-### Time out
+### תם הזמן הקצוב
 
 לפעמים משאבת Insight לא עונה בזמן ש-**AAPS** מקים את החיבור. **AAPS** מציג אז את ההודעה "מגבלת זמן במהלך לחיצת יד - אתחול בלוטות'".
 
-![Insight Reset Bluetooth](../images/Insight_ResetBT.png)
+![איפוס Bluetooth ב-Insight](../images/Insight_ResetBT.png)
 
 אם זה קורה, יש לכבות את ה-Bluetooth במשאבה וגם בטלפון לכ-10 שניות, ואז להפעיל אותו שוב.
 
-## Crossing time zones with Insight pump
+## מעבר בין אזורי זמן עם משאבת Insight
 
-For information on traveling across time zones see section [Timezone traveling with pumps](#timezone-traveling-insight).
+למידע על נסיעות בין אזורי זמן, ראו את הסעיף [נסיעות בין אזורי זמן עם משאבות](#timezone-traveling-insight).
 
-## Where to get help
+## היכן לקבל עזרה
 
 הפיתוח של מנהל ההתקן של Insight נעשה על ידי הקהילה על בסיס **התנדבותי**. לפני שמבקשים עזרה, יש:
 
