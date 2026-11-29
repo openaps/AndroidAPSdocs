@@ -114,7 +114,7 @@ Als xDrip niet de gegevensbron van **AAPS** is, maar je BG-gegevens kunt tonen v
 
 ![Afbeelding](../images/remote_control_and_following/xdrip4ios.jpg)
 
-xDripSwift was created from porting the original xDrip app to iOS and evolved into "xDrip for iOS", written as **xDrip4iOS**.
+xDripSwift is ontstaan door de originele xDrip-app naar iOS over te zetten. Daarna is het verder ontwikkeld tot "xDrip for iOS", geschreven als **xDrip4iOS**.
 
 ```{admonition} Further detail about how to attempt to obtain the original **xDrip4iOS** app
 :class: dropdown
@@ -150,7 +150,7 @@ De [xDrip4iOS Facebook-groep](https://www.facebook.com/groups/853994615056838/an
 * Apple iPad (softwareversie 13.0 of hoger nodig)
 * Google Android (sla de web-app op je startscherm op)
 
-Gebruikers van Sugarmate melden dat je het in de VS met Apple CarPlay kunt gebruiken om glucosewaarden te tonen tijdens het rijden. Het is nog niet bekend of dit ook in landen buiten de VS werkt. If you know more about this, please add details in here to the documentation by completing a [pull request](../SupportingAaps/HowToEditTheDocs.md), which is quick and easy to do.
+Gebruikers van Sugarmate melden dat je het in de VS met Apple CarPlay kunt gebruiken om glucosewaarden te tonen tijdens het rijden. Het is nog niet bekend of dit ook in landen buiten de VS werkt. Als je hier meer over weet, voeg dan details toe aan de documentatie met een [pull request](../SupportingAaps/HowToEditTheDocs.md). Dat is snel en makkelijk.
 
 
 ### [Spike](https://spike-app.com/) (iOS)
