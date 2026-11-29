@@ -1,54 +1,54 @@
-# Full Closed Loop
+# לולאה סגורה מלאה
 
 ```{contents} In this page
 :backlinks: entry
 :depth: 2
 ```
 
-The main attraction of Full Closed Looping **FCL** is that it has the potential to mimic an artificial pancreas and make daily management easier without having the need to bolus for meals.
+היתרון המרכזי של לולאה סגורה מלאה **FCL** הוא הפוטנציאל שלה לחקות לבלב מלאכותי ולהקל על הניהול היומיומי, ללא צורך במתן בולוס לארוחות.
 
-Whilst **hybrid closed loop** ('HCL') is algorithm based, it still requires the user to manually deliver boluses prior to meals. As a result, the loop may go into a temporary shut-off (temporary zero basal) to prevent over delivery of insulin.
+אף ש**לולאה סגורה היברידית** ('HCL') מבוססת על אלגוריתם, היא עדיין מחייבת את המשתמש לתת בולוסים באופן ידני לפני ארוחות. כתוצאה מכך, הלולאה עשויה להפסיק זמנית את ההזרקה (בזאלי זמני של אפס) כדי למנוע מתן עודף של אינסולין.
 
-In **FCL** mealsize-related bolus are no longer required: leave it to the algorithm!  **AAPS** יכול לטפל בארוחות בלי שהמשתמש ייתן בולוס כלשהו ובלי הזנת פחמימות, במצב שנקרא "ארוחות לא מוכרזות" **('UAM')**. **UAM** allows **AAPS** to better tolerate incorrect carb inputs by being more aggressive.
+ב-**FCL** כבר אין צורך בבולוסים בהתאם לגודל הארוחה: השאירו זאת לאלגוריתם!  **AAPS** יכול לטפל בארוחות בלי שהמשתמש ייתן בולוס כלשהו ובלי הזנת פחמימות, במצב שנקרא "ארוחות לא מוכרזות" **('UAM')**. **UAM** מאפשר ל-**AAPS** להתמודד טוב יותר עם הזנת פחמימות שגויה באמצעות פעולה אגרסיבית יותר.
 
-## What to expect?
+## למה לצפות?
 
-There are many published studies on the favourable results **FCL** can achieve. For further reading refer to the following:
+פורסמו מחקרים רבים על התוצאות החיוביות ש-**FCL** יכול להשיג. לקריאה נוספת, ראו:
 
-1) ![NationalLibraryOfMedicine](../images/Logo_of_U.S._National_Library_of_Medicine.png) ![PubMed](../images/US-NLM-PubMed-Logo.png) National Library of Medicine, PubMed [First Use of Open-Source Automated Insulin Delivery AndroidAPS in Full Closed-Loop Scenario: Pancreas4ALL Randomized Pilot Study](https://pubmed.ncbi.nlm.nih.gov/36826996/);
+1) ![NationalLibraryOfMedicine](../images/Logo_of_U.S._National_Library_of_Medicine.png) ![PubMed](../images/US-NLM-PubMed-Logo.png) הספרייה הלאומית לרפואה, PubMed [שימוש ראשון ב-AndroidAPS למתן אינסולין אוטומטי בקוד פתוח בתרחיש של לולאה סגורה מלאה: מחקר חלוץ אקראי Pancreas4ALL](https://pubmed.ncbi.nlm.nih.gov/36826996/);
 
-2) ![NationalLibraryOfMedicine](../images/Logo_of_U.S._National_Library_of_Medicine.png) ClinicalTrials.gov National Library of Medicine, Clinical Trial [Feasibility and Safety Study of the Automated Insulin Delivery Closed Loop System Pancreas4ALL (ASAP)](https://www.clinicaltrials.gov/study/NCT04835350?term=Feasibility%20and%20Safety%20Study%20of%20the%20Automated%20Insulin%20Delivery%20Closed%20Loop%20System%20Pancreas4ALL%20(ASAP)&rank=1)
+2) ![NationalLibraryOfMedicine](../images/Logo_of_U.S._National_Library_of_Medicine.png) ClinicalTrials.gov הספרייה הלאומית לרפואה, ניסוי קליני [מחקר היתכנות ובטיחות של מערכת הלולאה הסגורה למתן אינסולין אוטומטי Pancreas4ALL (ASAP)](https://www.clinicaltrials.gov/study/NCT04835350?term=Feasibility%20and%20Safety%20Study%20of%20the%20Automated%20Insulin%20Delivery%20Closed%20Loop%20System%20Pancreas4ALL%20(ASAP)&rank=1)
 
-Success for **FCL** requires the user to:
+כדי להצליח עם **FCL**, על המשתמש:
 
-- check whether they met the **FCL** requisites;
-- set up **Automations** that are tailored for  their daily management’s needs; and
-- fine tune and adjust the **AAPS** settings (notably **Automations**).
-
-
-## General considerations why (not to) move from HCL to FCL
-
-**FCL** is not for everyone:
-
-- Some **FCL** users achieve TIR (70-180) around 90% and HbA1c under 6%, however other users prefer tighter control. במיוחד, כדי לצמצם ערכים מעל 140 mg/dL בתזונה עם פחמימות מהירות, כנראה יהיה צורך בבולוס מראש.
-- **AAPS** tuning can be challenging. הוא אינו מתאים למשתמשים ש-AAPS מעמיס עליהם יותר מדי.  You will need to dedicate a few weeks in order to adjust and fine tune your **FCL**. Investing such time can yield better results and **BG** control.
-- Meal management may become easier, however exercise can still be challenging in **FCL**. Most of us like to limit sports snacks in an attempt to control body weight.
-- Difficulties still remain to establish a **FCL** for kids (discussed below).
+- לבדוק אם הוא עומד בדרישות **FCL**;
+- להגדיר **אוטומציות** המותאמות לצורכי הניהול היומיומי שלו; וכן
+- לכוונן ולהתאים במדויק את הגדרות **AAPS** (במיוחד את ה**אוטומציות**).
 
 
-## Well-tuned hybrid closed loop
+## שיקולים כלליים בעד ונגד מעבר מ-HCL ל-FCL
 
-מומלץ קודם לבסס **HCL** מכוונן היטב, לפני ששוקלים מעבר ל-**FCL**.  Success with **FCL** requires a highly personalised individualised tuning of the user’s setting so that **AAPS** can give insulin to closely mimic YOUR successful hybrid closed loop mode.
+**FCL** אינו מתאים לכולם:
 
-**FCL** requires the user to set up and tune their **Automations**. However the user must have a confident understanding of their insulin management needs before embarking on **FCL**. Errors can be masked with counter-errors. This can create an unstable **FCL** system, and make it hard to later correct. You should expect to reach a comparable %TIR with your FCL as you see today in your **HCL**.
+- חלק ממשתמשי **FCL** משיגים זמן בטווח TIR (70-180) של כ-90% ו-HbA1c מתחת ל-6%, אך משתמשים אחרים מעדיפים איזון הדוק יותר. במיוחד, כדי לצמצם ערכים מעל 140 mg/dL בתזונה עם פחמימות מהירות, כנראה יהיה צורך בבולוס מראש.
+- כוונון **AAPS** עשוי להיות מאתגר. הוא אינו מתאים למשתמשים ש-AAPS מעמיס עליהם יותר מדי.  עליכם להקדיש כמה שבועות להתאמה ולכוונון מדויק של **FCL** שלכם. השקעת זמן זו עשויה להניב תוצאות טובות יותר ואיזון טוב יותר של **הסוכר בדם**.
+- ניהול הארוחות עשוי להיות קל יותר, אך פעילות גופנית עדיין יכולה להיות מאתגרת ב-**FCL**. רובנו מעדיפים להגביל חטיפים בזמן ספורט בניסיון לשלוט במשקל הגוף.
+- עדיין קיימים קשיים בהקמת **FCL** לילדים (נדון בהמשך).
+
+
+## לולאה סגורה היברידית מכווננת היטב
+
+מומלץ קודם לבסס **HCL** מכוונן היטב, לפני ששוקלים מעבר ל-**FCL**.  הצלחה עם **FCL** מחייבת כוונון אישי מאוד של הגדרות המשתמש, כדי ש-**AAPS** יוכל לתת אינסולין באופן שיחקה היטב את מצב הלולאה הסגורה ההיברידית המוצלח שלכם.
+
+**FCL** מחייב את המשתמש להגדיר ולכוונן את ה**אוטומציות** שלו. עם זאת, על המשתמש להבין בביטחון את צורכי ניהול האינסולין שלו לפני תחילת השימוש ב-**FCL**. שגיאות עלולות להיות מוסתרות על ידי שגיאות נגדיות. הדבר עלול ליצור מערכת **FCL** לא יציבה ולהקשות על תיקונה בהמשך. עליכם לצפות להגיע עם FCL לאחוז זמן בטווח %TIR דומה לזה שאתם רואים כיום ב-**HCL** שלכם.
 
 **FCL הוא מערך של אוטומציות שהמשתמש בונה בעצמו (DIY). המשתמש קובע אותו על סמך ניתוח הנתונים שלו, הן מה-HCL המוצלח שלו והן מהניסיון הראשוני עם FCL בזמן כוונון ההגדרות.**
 
-## Fast insulin (Lyumjev, Fiasp)
+## אינסולין מהיר (Lyumjev, Fiasp)
 
-**FCL** requires fast insulin.  זאת כדי שבתחילת עליית **הסוכר בדם** בעקבות ארוחה, **FCL** יוכל לשמור את **הסוכר בדם** בטווח (לפי ההגדרה המקובלת, מתחת ל-180 mg/dL (10 mmol/L)).
+**FCL** דורש אינסולין מהיר.  זאת כדי שבתחילת עליית **הסוכר בדם** בעקבות ארוחה, **FCL** יוכל לשמור את **הסוכר בדם** בטווח (לפי ההגדרה המקובלת, מתחת ל-180 mg/dL (10 mmol/L)).
 
-A modelling study (details see LINK FullLoop V2/March2023; there section 2.2) can show in quantitative terms that *faster insulins*
+מחקר מידול (לפרטים ראו LINK FullLoop V2/March2023; סעיף 2.2 שם) יכול להראות באופן כמותי ש*אינסולינים מהירים יותר*
 
 Source:
 
@@ -56,240 +56,240 @@ Source:
 
 
 
-IEEE Control Systems Magazine, ResearchGate [The Artificial Pancreas and Meal Control: An Overview of Postprandial Glucose Regulation in Type 1 Diabetes](https://www.researchgate.net/publication/322866519_The_Artificial_Pancreas_and_Meal_Control_An_Overview_of_Postprandial_Glucose_Regulation_in_Type_1_Diabetes);
+IEEE Control Systems Magazine, ResearchGate [הלבלב המלאכותי ובקרת ארוחות: סקירה של ויסות הגלוקוז לאחר ארוחה בסוכרת סוג 1](https://www.researchgate.net/publication/322866519_The_Artificial_Pancreas_and_Meal_Control_An_Overview_of_Postprandial_Glucose_Regulation_in_Type_1_Diabetes);
 
 - יביאו לשיאי **סוכר בדם** נמוכים משמעותית מאשר אינסולינים איטיים יותר;
-- tolerate a couple of minutes delayed first meal bolus while not incurring unacceptable height of peaks; and
+- יאפשרו עיכוב של כמה דקות בבולוס הארוחה הראשון בלי לגרום לשיאים בגובה בלתי קביל; וכן
 - יצמצמו את ההשפעה של כמויות פחמימות שונות (גודל הארוחה) על שיא **הסוכר בדם**.
 
-**FCL** is unlikely to be effective with insulin other than Lyumjev or Fiasp, unless the user is on a very moderate to low carb diet.
+לא סביר ש-**FCL** יהיה יעיל עם אינסולין שאינו Lyumjev או Fiasp, אלא אם המשתמש מקפיד על תזונה עם כמות פחמימות מתונה מאוד עד נמוכה.
 
-עם זאת, Fiasp או Lyumjev עלולים לגרום לחסימות תכופות במשאבה, גם לאחר שיפור של דברים כמו אורך המחט. It is important to have an eye on the cannula or pod time. Many users find 48 hours to be the efficacy insulin limit before resulting in cannula/pod failure.
+עם זאת, Fiasp או Lyumjev עלולים לגרום לחסימות תכופות במשאבה, גם לאחר שיפור של דברים כמו אורך המחט. חשוב לעקוב אחר זמן השימוש בצינורית או בפוד. משתמשים רבים מוצאים ש-48 שעות הן גבול יעילות האינסולין לפני שמתרחש כשל בצינורית/בפוד.
 
-## Prerequisites
+## דרישות מוקדמות
 
-נדרשים ערכי **סוכר בדם** וחיבור Bluetooth יציב כדי להבטיח ש-**AAPS** יוכל לפעול באופן מיטבי בלי לאבד זמן יקר. **FCL** requires a 24/7 technically stable system:
+נדרשים ערכי **סוכר בדם** וחיבור Bluetooth יציב כדי להבטיח ש-**AAPS** יוכל לפעול באופן מיטבי בלי לאבד זמן יקר. **FCL** דורש מערכת יציבה מבחינה טכנית 24/7:
 
-- **ביצועי ה-CGM** שלכם. ה-CGM לא אמור להפיק ערכי **סוכר בדם** קופצניים, ש-**FCL** עלול לפרש בטעות כסימן לתחילת ארוחה. Similarly, **CGM** calibrations can produce jumpy results.
-- how and where any **CGM** smoothing is done, and what this might imply for your tuning. במיוחד: כיצד מוגדרת הדלתא, וכיצד AAPS מזהה אותה כסימן לתחילת ארוחה.
+- **ביצועי ה-CGM** שלכם. ה-CGM לא אמור להפיק ערכי **סוכר בדם** קופצניים, ש-**FCL** עלול לפרש בטעות כסימן לתחילת ארוחה. באופן דומה, כיולים של **CGM** עלולים להפיק תוצאות קופצניות.
+- כיצד והיכן מתבצעת החלקה כלשהי של נתוני **CGM**, ומה עשויות להיות ההשלכות על הכוונון שלכם. במיוחד: כיצד מוגדרת הדלתא, וכיצד AAPS מזהה אותה כסימן לתחילת ארוחה.
 - יציבות Bluetooth של המשאבה ושל ה-CGM;
-- avoiding (or at least early recognition of) pump occlusion;
-- data flow and your phone's apps used and difference between days of sensor usage;
-- keeping all **AAPS** components well charged and in spare parts close proximity; and
-- actioning cannula (or pod) changes always early enough to lower the risk of occlusion;
+- מניעת חסימות במשאבה (או לפחות זיהוי מוקדם שלהן);
+- זרימת הנתונים, האפליקציות שבהן אתם משתמשים בטלפון שלכם וההבדלים בין ימי השימוש בחיישן;
+- שמירה על טעינה טובה של כל רכיבי **AAPS** ועל חלקי חילוף בקרבת מקום; וכן
+- החלפת הצינורית (או הפוד) תמיד מוקדם מספיק כדי להפחית את הסיכון לחסימה;
 
-The above will vary depending on your **AAPS** component system and your lifestyle.
+האמור לעיל ישתנה בהתאם לרכיבי מערכת **AAPS** שלכם ולאורח החיים שלכם.
 
-## Meal-related limitations
+## מגבלות הקשורות לארוחות
 
-- Setting up a **FCL** may be easier for people whose diets do not consist of food components with a rapid high effect on **BG**, and meal patterns that do not wildly vary day-to-day. This does not necessarily mean low carb.
+- הגדרת **FCL** עשויה להיות קלה יותר למי שתזונתם אינה מורכבת ממזונות בעלי השפעה מהירה וגבוהה על **הסוכר בדם**, ושדפוסי הארוחות שלהם אינם משתנים מאוד מיום ליום. אין פירוש הדבר בהכרח תזונה דלת פחמימות.
 
-- Fat or protein rich diets, or slow digestion/gastroparesis, make things easier rather than harder for **FCL**  because late carbs nicely cover for inevitable “tails” of late action from bolus needed around peak time.
+- תזונה עשירה בשומן או בחלבון, או עיכול איטי/גסטרופרזיס, מקלים על **FCL**, מכיוון שפחמימות שנספגות מאוחר מכסות היטב את הזנבות הבלתי נמנעים של הפעולה המאוחרת של הבולוס הנדרש סביב זמן השיא.
 
-### Glycemic index and effect on blood glucose
+### מדד גליקמי והשפעה על הסוכר בדם
 
 האתגר של מצב **UAM** גדל ככל שעולה ההשפעה על הסוכר בדם ('EBG')
 
-- Start moderate/low, and tune your **Profile's** settings. Only then, "test" meals with high **EBG**.
-- Consider a < 50% initial bolus if consuming very high **EBG**.
+- התחילו בהשפעה מתונה/נמוכה וכווננו את הגדרות ה**פרופיל** שלכם. רק לאחר מכן, "בדקו" ארוחות עם **EBG** גבוה.
+- שקלו בולוס התחלתי של < 50% בעת צריכת מזון עם **EBG** גבוה מאוד.
 
-1) **No EBG**: e.g. fresh meat, fish, eggs, bacon, oils, cheese. 2) **Low EBG**: e.g. fresh vegetables and berries, mushrooms, nuts, milk, yoghurt, cottage cheese. 3) **Moderate EBG**: e.g. whole grain bread/noodles, potatoes, wild rice, oats, dried fruits. 4) **EBG גבוה**: למשל לחמי חיטה, בגט, טוסט, ופל, עוגיות, מחית תפוחי אדמה, אטריות, אורז. 5) **Very High EBG**: e.g. sugar, sweet drinks, fruit juices, cornflakes, candy, sweets, potato chips, salty pretzel sticks.
+1) **ללא EBG**: למשל בשר טרי, דגים, ביצים, בייקון, שמנים, גבינה. 2) **EBG נמוך**: למשל ירקות טריים ופירות יער, פטריות, אגוזים, חלב, יוגורט, גבינת קוטג'. 3) **EBG מתון**: למשל לחם/אטריות מדגנים מלאים, תפוחי אדמה, אורז בר, שיבולת שועל, פירות יבשים. 4) **EBG גבוה**: למשל לחמי חיטה, בגט, טוסט, ופל, עוגיות, מחית תפוחי אדמה, אטריות, אורז. 5) **EBG גבוה מאוד**: למשל סוכר, משקאות ממותקים, מיצי פירות, קורנפלקס, סוכריות, ממתקים, צ'יפס, מקלות בייגלה מלוחים.
 
-![Glycemic index and effect on blood glucose](../images/fullClosedLoop01.png)
+![מדד גליקמי והשפעה על הסוכר בדם](../images/fullClosedLoop01.png)
 
-The most difficult meals for **FCL** are those foods exclusively very high and high **EBG** components (see red in the picture): Not only does **BG** shoot up rapidly, but also there is little fat/protein/fibre component to balance the inevitable “tail” of insulin activity that would come with attempts to control the high glucose earlier on.
+הארוחות הקשות ביותר עבור **FCL** הן מזונות המורכבים אך ורק מרכיבים עם **EBG** גבוה וגבוה מאוד (ראו באדום בתמונה): לא רק ש**הסוכר בדם** מזנק במהירות, אלא שיש גם מעט שומן/חלבון/סיבים לאיזון הזנב הבלתי נמנע של פעילות האינסולין, שנוצר עקב הניסיונות לשלוט בגלוקוז הגבוה מוקדם יותר.
 
-Erratic consumption of snacks and sweet drinks that are loaded with fast absorbing carbs is problematic for **FCL**.
+צריכה לא סדירה של חטיפים ומשקאות ממותקים העמוסים בפחמימות הנספגות במהירות היא בעייתית עבור **FCL**.
 
 
-## Preparing for activity/sports
+## הכנה לפעילות/ספורט
 
-When exercising or being active, with a pump or hybrid closed loop it is recommended that the user reduces **IOB** prior to exercise.
+בעת פעילות גופנית או פעילות אחרת עם משאבה או לולאה סגורה היברידית, מומלץ למשתמש להפחית את **האינסולין הפעיל** לפני הפעילות.
 
-With **FCL**, the algorithm is tuned to detect **UAM** and automatically deliver insulin to counter **BG** rises.  יש להגדיר **יעד זמני** גבוה ו**אחוז פרופיל** נמוך יותר זמן רב לפני כל פעילות (כך שיהיו בתוקף כבר סביב תחילת הארוחה).
+ב-**FCL**, האלגוריתם מכוונן לזיהוי **UAM** ולמתן אינסולין אוטומטי כדי להתמודד עם עליות ב**סוכר בדם**.  יש להגדיר **יעד זמני** גבוה ו**אחוז פרופיל** נמוך יותר זמן רב לפני כל פעילות (כך שיהיו בתוקף כבר סביב תחילת הארוחה).
 
-Unusual or erratic exercise activity levels present difficulties for **FCL**. Planning ahead is required for exercise (especially if you want to reduce the need for rescue carbs/snacks during sports low). לאחר יום פעיל מומלץ להגדיר **אחוז פרופיל** נמוך יותר ללילה, אחרי שארוחת הערב התעכלה במלואה: יש להגדיר ב**אוטומציות** יעד **סוכר בדם** מוגבה (>100 mg/dL), כאשר ב**הגדרות** של **AAPS** האפשרות **הפעלת SMB עם יעד זמני גבוה** כבויה.
+רמות פעילות גופנית חריגות או לא סדירות יוצרות קשיים עבור **FCL**. פעילות גופנית דורשת תכנון מראש (במיוחד אם ברצונכם להפחית את הצורך בפחמימות/חטיפים לתיקון היפוגליקמיה בזמן ספורט). לאחר יום פעיל מומלץ להגדיר **אחוז פרופיל** נמוך יותר ללילה, אחרי שארוחת הערב התעכלה במלואה: יש להגדיר ב**אוטומציות** יעד **סוכר בדם** מוגבה (>100 mg/dL), כאשר ב**הגדרות** של **AAPS** האפשרות **הפעלת SMB עם יעד זמני גבוה** כבויה.
 
-## Hurdles for kids
+## קשיים עבור ילדים
 
-**FCL** can present extra challenges for children and these include:
+**FCL** עשוי להציב אתגרים נוספים לילדים, ובהם:
 
 - ייתכן ש-Lyumjev או Fiasp אינם זמינים או אינם נסבלים היטב.
 - הקצב הבזאלי השעתי עשוי להיות נמוך מאוד, ולכן הוא בסיס חלש ל-**SMBs** גדולים.
-- Diet may be rich in sweet components. With the typical low blood volume of a small body, strong tendency towards very high **BG** spikes.
-- Growth hormones and going through marked changes of insulin sensitivity makes it difficult to keep the **FCL** accurately tuned.
+- התזונה עשויה להיות עשירה ברכיבים מתוקים. עם נפח הדם הנמוך האופייני לגוף קטן, קיימת נטייה חזקה לזינוקים גבוהים מאוד ב**סוכר בדם**.
+- הורמוני גדילה ושינויים ניכרים ברגישות לאינסולין מקשים לשמור על כוונון מדויק של **FCL**.
 
 
-## Enabling boosted SMBs: safety
+## הפעלת SMBs מוגדלים: בטיחות
 
-In **HCL** safety restrictions are implemented regarding bolus sizes that can be automatically given by the loop.
+ב-**HCL** מיושמות מגבלות בטיחות על גודל הבולוסים שהלולאה יכולה לתת אוטומטית.
 
-**FCL** loopers no longer need to give a sizable bolus around meal start. The impact of this means that restrictions in size limits for **SMBs** must be widened to make the loop capable of delivering large enough **SMBs**.
+משתמשי לולאת **FCL** כבר אינם צריכים לתת בולוס משמעותי סביב תחילת הארוחה. משמעות הדבר היא שיש להרחיב את מגבלות הגודל של **SMBs** כדי שהלולאה תוכל לתת **SMBs** גדולים מספיק.
 
 אם משתמשים ב-**AAPS** בגרסה הרשמית (Master), מומלץ להגדיר ב**הגדרות** של **AAPS** את גודל ה-**SMB** המרבי המותר, כדי ש-**FCL** יוכל לתת אותו (maxUAMSMBBasalMinutes=120, כלומר כמות בזאלי של 2 שעות לפי השעה הזו ביום).
 
 אם הקצב הבזאלי שלכם נמוך מאוד, מגבלות **SMB** הנגזרות ממנו עלולות להיות נמוכות מדי כדי לאפשר שליטה מספקת בעליות ב**סוכר בדם** לאחר ארוחות. פתרון אפשרי אחד הוא להימנע מתזונה שגורמת לזינוקים חזקים ב**סוכר בדם**. לאלגוריתם [Auto ISF](#Open-APS-features-auto-isf) (זמין רק בגרסת פיתוח (dev) עם מצב הנדסה) יש הגדרה **הרחבת הטווח המרבי של SMB**, שמרחיבה את המקסימום הרגיל של כמות בזאלי של 2 שעות במכפיל >1, ומאפשרת להעלות את **יחס מתן SMB** מעל ברירת המחדל של 50%.
 
-**Follow the instructions to enable AAPS to mimic your bolussing via a couple of SMBs**.
+**פעלו לפי ההוראות כדי לאפשר ל-AAPS לחקות את מתן הבולוס שלכם באמצעות כמה SMBs**.
 
 יש לבדוק מדי פעם את מסך התוסף **APS** (**הגדרות תצורה → APS → פתיחת תוסף**) כדי לראות אם ה-**SMBs** מורשים להיות גדולים מספיק כדי לתת את האינסולין שהלולאה צריכה סביב תחילת הארוחות.
 
-If not, your tuning efforts will sometimes come to nothing!
+אם לא, מאמצי הכוונון שלכם יהיו לעיתים לשווא!
 
 
 ```{admonition} Boosting **ISF** can become dangerous
 :class: danger
 
-יש לעקוב ולנתח בקפידה את גודל ה-**SMB** זמן קצר לאחר תחילת הארוחה. Tune in steps, and do not vary more than 1 or 2 parameters at a time.
+יש לעקוב ולנתח בקפידה את גודל ה-**SMB** זמן קצר לאחר תחילת הארוחה. כווננו בהדרגה, ואל תשנו יותר מ-1 או 2 פרמטרים בכל פעם.
 
-Your **AAPS'** setting must be sufficiently set up to cope with your (!) variety of meals.
+ההגדרות של **AAPS** שלכם חייבות להיות מותאמות מספיק כדי להתמודד עם מגוון הארוחות שלכם (!).
 ```
 
-## Meal detection/your Automations for boosting
+## זיהוי ארוחות/האוטומציות שלכם להגברה
 
-For successful **FCL**, **ISF** is the key tuning parameter. בעת שימוש ב-**AAPS** Master + **אוטומציות**, **יש להפעיל אוטומטית שינוי פרופיל ל-> 100% עם זיהוי ארוחה** (באמצעות ערכי הדלתא של הגלוקוז), כדי לספק **ISF** אגרסיבי יותר.
+להצלחת **FCL**, **ISF** הוא פרמטר הכוונון המרכזי. בעת שימוש ב-**AAPS** Master + **אוטומציות**, **יש להפעיל אוטומטית שינוי פרופיל ל-> 100% עם זיהוי ארוחה** (באמצעות ערכי הדלתא של הגלוקוז), כדי לספק **ISF** אגרסיבי יותר.
 
-**AAPS** Master מאפשר **פרופיל** זמני של עד 130% במצב **HCL**. Boosting the **ISF** is done in 3 steps:
+**AAPS** Master מאפשר **פרופיל** זמני של עד 130% במצב **HCL**. הגברת **ISF** נעשית ב-3 שלבים:
 
 - שלב 1 - בדקו ב**פרופיל** את ה-**ISF** החל בשעת הארוחה הזו, ובדקו אם למשל Autosens מציע שינוי המתחשב במצב הרגישות הנוכחי של הגוף לאינסולין (בשעות האחרונות).
-- Step 2 - apply a factor (1/Profile%, as set in **Automation**) to boost **ISF**.
-- Step 3 - check that the suggested **ISF** falls within set safety limits.
+- שלב 2 - החילו מקדם (1/Profile%, כפי שהוגדר ב**אוטומציה**) כדי להגביר את **ISF**.
+- שלב 3 - בדקו שה-**ISF** המוצע נמצא בגבולות הבטיחות שהוגדרו.
 
-### FCL's Automation templates
+### תבניות אוטומציה של FCL
 
-Boxes to tick at the top. You have the option:
+תיבות סימון בחלק העליון. יש לכם אפשרות:
 
-- In your **Automation** list, you can tick the check-mark (to the left of each field) OFF => This de-activates that **Automation**. For instance you can do this for all breakfast related **FCL** **Automations** to go to **HCL** for breakfast(s).
+- ברשימת ה**אוטומציות** שלכם, ניתן להסיר את סימן הסימון (משמאל לכל שדה), OFF => פעולה זו משביתה את ה**אוטומציה** הזו. לדוגמה, ניתן לעשות זאת לכל ה**אוטומציות** של **FCL** הקשורות לארוחת בוקר, כדי לעבור ל-**HCL** לארוחות הבוקר.
 
-- בכל כלל **אוטומציה** ניתן לסמן את התיבה "פעולות משתמש" => אז הפעולות שהוגדרו לא יבוצעו אוטומטית כאשר התנאים מתקיימים. Rather, the **AAPS** main screen will alert you whenever your **FCL** would automatically give a **SMB**. You have the opportunity then to say ‘yes’ or ‘no’. This is extremely useful in your tuning phase.
+- בכל כלל **אוטומציה** ניתן לסמן את התיבה "פעולות משתמש" => אז הפעולות שהוגדרו לא יבוצעו אוטומטית כאשר התנאים מתקיימים. במקום זאת, מסך הבית של **AAPS** יתריע בכל פעם ש-**FCL** שלכם היה נותן **SMB** אוטומטית. אז תוכלו לומר כן או לא. הדבר שימושי מאוד בשלב הכוונון שלכם.
 
 תכונה זו יכולה להועיל במצבים מסוימים, כמו תסמונת "foot to floor" (רגל לרצפה), שבה יש עלייה פתאומית ב**סוכר בדם** בקימה בבוקר, אבל המשתמש רוצה למנוע תגובה אוטומטית מלאה של "ארוחת בוקר התחילה".
 
-The section below provides guidance how to bundle **Automation’s** Conditions and how to tackle situations in which the **AAPS** should increase (or decrease) insulin delivery. As **ISF** cannot directly be tuned, raising **Profile Percentage** over 100% will do the same for our purposes.
+הסעיף שלהלן מסביר כיצד לקבץ תנאים ב**אוטומציה** וכיצד להתמודד עם מצבים שבהם **AAPS** צריך להגדיל (או להפחית) את מתן האינסולין. מכיוון שלא ניתן לכוונן ישירות את **ISF**, העלאת **אחוז הפרופיל** מעל 100% תשיג את אותה תוצאה למטרותינו.
 
-### Automated big SMBs at bg rise
+### SMBs גדולים אוטומטיים בעת עליית סוכר
 
 המפתח להצלחת **FCL**: **בתחילת עליית הסוכר בדם בעקבות ארוחה, הלולאה חייבת לתת SMBs אוטומטיים גדולים מאוד מהר ככל האפשר**, כדי "להשלים" את כמות ה-**IOB** הנדרשת (השוו לבולוס שאתם נותנים בדרך כלל לארוחה דומה ב-**HCL**!)
 
 כדי להשיג זאת, יש לנתח את נתוני ה-**HCL** שלכם כדי לקבוע אילו ערכי **דלתא** כנראה אינם קשורים לארוחה ואילו כן.
 
 - מכיוון שניתן להגדיר את ה**אוטומציה** בתוך חלון זמן מוגדר מראש, יש צורך לנתח רק את חלון הזמן הזה.
-- If you do very different kinds of meals (e.g. a rather high carb breakfast, but low carb lunch) you can choose to do two different (sets of) **Automations** for each of the time slots.
-- Exclude the nights if you see occasional jumps from a compression lows
+- אם הארוחות שלכם שונות מאוד זו מזו (למשל ארוחת בוקר עשירה למדי בפחמימות, אך ארוחת צהריים דלת פחמימות), ניתן לבחור להגדיר שתי קבוצות שונות של **אוטומציות** למשבצות הזמן המתאימות.
+- הוציאו את הלילות אם אתם רואים מדי פעם קפיצות לאחר ערכים נמוכים עקב לחץ על החיישן.
 - בדרך כלל, מספיק להשתמש רק בדלתא של 5 הדקות האחרונות.
 - אך ניתן להשתמש גם באחד מערכי הדלתא הממוצעת. באמצעות השוואת ערכי הדלתא בתנאי ה**אוטומציות** שלכם, תוכלו אפילו להגדיר פעולות ברמות אגרסיביות שונות בהתאם לשאלה אם **הסוכר בדם** עולה בקצב מואץ או לא.
 
-> ( delta – short avg delta )>n   is a term that could be used for acceleration detection , to trigger first **SMB** at earliest sign of rising **BG**. -                                                                             
+> ( delta – short avg delta )>n הוא ביטוי שניתן להשתמש בו לזיהוי האצה, כדי להפעיל את ה-**SMB** הראשון בסימן המוקדם ביותר לעלייה ב**סוכר בדם**. -                                                                             
 > זהירות: לא ניתן להשתמש בזה עם ערכי **CGM** באיכות ירודה או מוחלקים מאוד!
 
-**CGM** עם נתונים לא רציפים מציב את המשתמש במצב בעייתי, מכיוון שכדי לשמור על הבטיחות עליכם להגדיר בזהירות ובשמרנות איזו דלתא היא סימן ודאי לכך שארוחה התחילה. This means:
+**CGM** עם נתונים לא רציפים מציב את המשתמש במצב בעייתי, מכיוון שכדי לשמור על הבטיחות עליכם להגדיר בזהירות ובשמרנות איזו דלתא היא סימן ודאי לכך שארוחה התחילה. משמעות הדבר:
 
-- **FCL** loses additional time, resulting in higher **BG** peaks and lower %**TIR**;
+- **FCL** מאבד זמן נוסף, והתוצאה היא שיאי **סוכר בדם** גבוהים יותר ו-%**TIR** נמוך יותר;
 - אינכם יכולים להשתמש בדלתא מוקדמת יותר או קטנה יותר, שעלולה להפעיל גם ללא ארוחה את ה-**SMBs** שאמורים להחליף בולוס של המשתמש ב-**FCL**.
 
-Furthermore, first rises after a meal are characterized by **low iob** present. With that in mind, an Automation(#1) for a dinner might look like this:
+בנוסף, העליות הראשונות לאחר ארוחה מתאפיינות בכמות **אינסולין פעיל נמוכה**. בהתחשב בכך, אוטומציה (#1) לארוחת ערב עשויה להיראות כך:
 
 ![אוטומציה #1: דלתא של 8 ומעלה ו-IOB מתחת ל-4 בשעות הערב מפעילה פרופיל של 130% למשך 12 דקות](../images/fullClosedLoop02.png)
 
-Automation #1
+אוטומציה #1
 
-If Conditions apply, **AAPS** would give 1 or 2 **SMBs** in the next 12 minutes, using a boosted **ISF** according to the set elevated **Profile Percentage** (in the example, a 30% boost of insulinReq). As long as these Conditions apply, the **Automation**  rule extends by another 12 minutes. A low carb meal might have slower **BG** rise characteristics. היא תוכל להפיק תועלת מאוטומציה נוספת (#2), שנכנסת לפעולה בדלתא נמוכה יותר ומספקת הגברת אינסולין חלשה יותר.
+אם התנאים מתקיימים, **AAPS** ייתן 1 או 2 **SMBs** במהלך 12 הדקות הבאות, באמצעות **ISF** מוגבר בהתאם ל**אחוז הפרופיל** הגבוה שהוגדר (בדוגמה, הגברה של 30% ב-insulinReq). כל עוד התנאים האלה מתקיימים, כלל ה**אוטומציה** מתארך ב-12 דקות נוספות. ארוחה דלת פחמימות עשויה להתאפיין בעלייה איטית יותר ב**סוכר בדם**. היא תוכל להפיק תועלת מאוטומציה נוספת (#2), שנכנסת לפעולה בדלתא נמוכה יותר ומספקת הגברת אינסולין חלשה יותר.
 
 ![אוטומציה #2: דלתא של 5 ומעלה ו-IOB מתחת ל-5.5 מפעילה פרופיל של 115% למשך 12 דקות](../images/fullClosedLoop03.png)
 
-The same **Automation** probably will kick in also in higher carb meals, once the steep rise as defined in Automation#1 is over.
+אותה **אוטומציה** כנראה תיכנס לפעולה גם בארוחות עשירות יותר בפחמימות, לאחר סיום העלייה התלולה שהוגדרה באוטומציה #1.
 
-You need to “stage” these two (+ maybe a third) **Automations** to fit with what you see in your meal (variety) => Setting appropriate jump sizes, **iob** criteria, and amplifications will be an iterative tuning process.  Also, if you include appropriate time slots in the Conditions, you can easy do different Automations for your different daily meals times (breakfast, lunch, dinner).
+עליכם לדרג את שתי ה**אוטומציות** האלה (ואולי גם שלישית) כך שיתאימו למה שאתם רואים במגוון הארוחות שלכם => הגדרת גדלי קפיצה מתאימים, קריטריונים של **אינסולין פעיל** ומידת ההגברה תהיה תהליך כוונון חוזר.  בנוסף, אם תכללו בתנאים משבצות זמן מתאימות, תוכלו להגדיר בקלות אוטומציות שונות לזמני הארוחות היומיות השונות שלכם (בוקר, צהריים, ערב).
 
-Note that, still in the rise phase (!), the "overflow" of **iob** must be blocked so that the late effects of the **insulin** (the "**tail**" after 3-5 hours) will not exceed the braking capacity of the loop through zero-temping (“taking away” basal, to reduce hypo risk).
+שימו לב שכבר בשלב העלייה (!), יש לחסום עודף של **אינסולין פעיל**, כדי שההשפעות המאוחרות של **האינסולין** (ה"**זנב**" לאחר 3-5 שעות) לא יחרגו מיכולת הבלימה של הלולאה באמצעות בזאלי זמני של אפס (הפחתת הבזאלי כדי לצמצם את הסיכון להיפוגליקמיה).
 
-With large meals there is **sometimes a second increase**. By then, usually also the iob has dropped a bit, and the more aggressive Automations take effect again. (ודאו שתנאי האינסולין הפעיל באוטומציה #2 לא הוגדר נמוך מדי, כדי שזה יוכל לקרות).
+בארוחות גדולות יש **לעיתים עלייה שנייה**. עד אז, בדרך כלל גם האינסולין הפעיל כבר ירד מעט, והאוטומציות האגרסיביות יותר נכנסות שוב לפעולה. (ודאו שתנאי האינסולין הפעיל באוטומציה #2 לא הוגדר נמוך מדי, כדי שזה יוכל לקרות).
 
-Soon after a few initial **SMBs** are given comes a **balanced phase** where moderate delivery of insulin should cover the additional carbs absorbed. (למעט בארוחות דלות פחמימות, שבהן הלולאה עשויה לראות עלייה חלשה מדי ב**סוכר בדם** ולעבור כבר עכשיו מיד לבזאלי זמני של אפס).
+זמן קצר לאחר מתן כמה **SMBs** ראשוניים מגיע **שלב מאוזן**, שבו מתן אינסולין מתון אמור לכסות את הפחמימות הנוספות הנספגות. (למעט בארוחות דלות פחמימות, שבהן הלולאה עשויה לראות עלייה חלשה מדי ב**סוכר בדם** ולעבור כבר עכשיו מיד לבזאלי זמני של אפס).
 
-The **AAPS** main screen (where you see cob=0 in **UAM** full loop) might in this phase ask for more carbs required. In **UAM** mode that simply means, you could make a very rough plausibility check: Is that amount of carbs likely in your body, un-absorbed from your meal just about an hour ago (about which you gave your loop no info)?
+מסך הבית של **AAPS** (שבו מוצג cob=0 בלולאה מלאה במצב **UAM**) עשוי בשלב זה לבקש פחמימות נוספות. במצב **UAM** פירוש הדבר פשוט שניתן לבצע בדיקת סבירות גסה מאוד: האם סביר שכמות זו של פחמימות נמצאת בגופכם ועדיין לא נספגה מהארוחה שאכלתם לפני כשעה (ושעליה לא מסרתם ללולאה מידע)?
 
 
-### iob threshold
+### סף אינסולין פעיל
 
-Often, **Automations** #1 and/or #2 make iob rise to heights that typically are enough for **your** meals. For personalised tuning, look in your **HCL** data at the max iob values that occur with well-managed meals (often: your meal bolus), and above which magnitude a hypo (or requirement for extra carbs) occurred at the end.
+לעיתים קרובות, **אוטומציות** #1 ו/או #2 מעלות את האינסולין הפעיל לכמות שבדרך כלל מספיקה לארוחות **שלכם**. לכוונון אישי, בדקו בנתוני ה-**HCL** שלכם את ערכי האינסולין הפעיל המרביים בארוחות שנוהלו היטב (לעיתים קרובות: בולוס הארוחה שלכם), ומעל איזו כמות התרחשה בסוף היפוגליקמיה (או נדרשו פחמימות נוספות).
 
-Sensible **iob thresholds** at which you should reduce aggressiveness of your loop, might not be the same for every meal. But especially in the first hour after the start of a meal, which is very crucial in the **UAM** mode. הדבר שונה אצל כל משתמש. אצל חלק מהמשתמשים נספגים רק כ-30 גרם בשעה, וייתכן שניתן להגדיר כמות **אינסולין פעיל** משמעותית שאינה תלויה בארוחה המדויקת.
+**ספי אינסולין פעיל** סבירים, שבהם עליכם להפחית את האגרסיביות של הלולאה, עשויים להשתנות בין ארוחות. אך במיוחד בשעה הראשונה לאחר תחילת ארוחה, שהיא חשובה מאוד במצב **UAM**. הדבר שונה אצל כל משתמש. אצל חלק מהמשתמשים נספגים רק כ-30 גרם בשעה, וייתכן שניתן להגדיר כמות **אינסולין פעיל** משמעותית שאינה תלויה בארוחה המדויקת.
 
-For exceptional meals, or to lower it if sports follow, the **iob** threshold can rapidly be set differently in your **Automation**.
+לארוחות חריגות, או להפחתת הסף אם צפויה פעילות ספורטיבית לאחר מכן, ניתן להגדיר במהירות סף **אינסולין פעיל** אחר ב**אוטומציה** שלכם.
 
 אוטומציה (#3), "iobTH reached => **SMBs** off", מוגדרת לסיום ההגברה האגרסיבית של **SMB** (או להשהייתה עד שיגיע גל נוסף של עליית סוכר הקשורה לפחמימות).
 
 ![אוטומציה #3: IOB של 5.5 ומעלה, כשאין יעד זמני פעיל, מפעילה יעד זמני של 111 mg/dL](../images/fullClosedLoop04.png)
 
-Automation #3
+אוטומציה #3
 
-It tells the loop that above your set **iob threshold** it's better not to use any more **SMBs**
+היא מורה ללולאה שמעל **סף האינסולין הפעיל** שהגדרתם, עדיף לא להשתמש ב-**SMBs** נוספים.
 
 - הדוגמה עושה זאת באמצעות הגדרת TT=111 (מספר שרירותי למדי; בחרו מספר>100 שקל לכם לזהות ככיבוי האוטומטי של **SMB**)
 - ב[הגדרות → OpenAPS SMB](#Preferences-openaps-smb-settings) של **AAPS**, באופן כללי אין לאפשר **SMB** ביעד מוגבה.                                                                                                                   
   האינסולין הנדרש יינתן אז בזהירות רבה הרבה יותר, דרך צוואר הבקבוק של **TBRs** (בזאלי זמני)
 
-**Caution: Automation #3 only works when there is no active TT.** So, in case you worked with EatingSoonTT, it must be ended by that time, which usually should be 30-40 minutes after meal start.
+**זהירות: אוטומציה #3 פועלת רק כאשר אין TT פעיל.** לכן, אם השתמשתם ב-EatingSoonTT, הוא חייב להסתיים עד אז, בדרך כלל 30-40 דקות לאחר תחילת הארוחה.
 
-One way to do this is to set up an **Automation** Condition that ends an eventually running EatingSoonTT under the Condition **iob**>65% * iobTH.
-> דרכים לעבודה עם EatingSoonTT חלק ממשתמשי הלולאה מגדירים EatingSoonTT כשעה או יותר לפני תחילת הארוחה (בלחיצה על לחצן TT, או אוטומטית באמצעות הורדת יעד **הסוכר בדם** ב**פרופיל** אם זמני הארוחות קבועים למדי), רק כדי להבטיח **סוכר בדם** נמוך בתחילת הארוחה וכמות **אינסולין פעיל** מעט מוגדלת. אך בהנחה ש-**FCL** תמיד מתקדם לעבר היעד, ייתכן שהתועלת מכך אינה רבה, ואולי תעדיפו להגדיר **אוטומציה** שמגדירה EatingSoonTT בעת זיהוי תחילת ארוחה (דלתא של הגלוקוז, או האצה = delta > avg delta). A low **TT** is important in this stage because any **SMB** is calculated by your loop using (predicted glucose minus TT)/sens, so a small TT makes the resulting insulinReq bigger.
+דרך אחת לעשות זאת היא להגדיר תנאי **אוטומציה** שמסיים EatingSoonTT אם הוא פועל, כאשר מתקיים התנאי **iob**>65% * iobTH.
+> דרכים לעבודה עם EatingSoonTT חלק ממשתמשי הלולאה מגדירים EatingSoonTT כשעה או יותר לפני תחילת הארוחה (בלחיצה על לחצן TT, או אוטומטית באמצעות הורדת יעד **הסוכר בדם** ב**פרופיל** אם זמני הארוחות קבועים למדי), רק כדי להבטיח **סוכר בדם** נמוך בתחילת הארוחה וכמות **אינסולין פעיל** מעט מוגדלת. אך בהנחה ש-**FCL** תמיד מתקדם לעבר היעד, ייתכן שהתועלת מכך אינה רבה, ואולי תעדיפו להגדיר **אוטומציה** שמגדירה EatingSoonTT בעת זיהוי תחילת ארוחה (דלתא של הגלוקוז, או האצה = delta > avg delta). **TT** נמוך חשוב בשלב זה, מכיוון שהלולאה מחשבת כל **SMB** באמצעות (הגלוקוז החזוי פחות TT)/sens, ולכן TT קטן מגדיל את insulinReq המתקבל.
 
 לאחר מתן ה-**SMB**s המוגברים הראשונים, ה-iobTH שהגדרתם ו**אוטומציה** #3 אמורים ליצור איזון טוב: להגביל את שיא הגלוקוז, אבל גם לא לגרום להיפוגליקמיה לאחר הארוחה.
 
-אם תכולת הפחמימות בארוחת הבוקר שלכם שונה משמעותית מזו שבארוחת הערב הממוצעת שלכם, ייתכן שתפיקו תועלת מהגדרת **אוטומציות** החלות בשעות היום המתאימות, עם **iobTH** שונה (ואולי גם ערכי דלתא שונים והגדרת **אחוז פרופיל** שונה). Both, you with defining your meal spectrum and settings (notably, **iobTH**), and the loop managing the unfolding **BG** curve, must accept certain peak heights for reducing hypo danger towards the end of the **DIAs** from **SMBs**.
+אם תכולת הפחמימות בארוחת הבוקר שלכם שונה משמעותית מזו שבארוחת הערב הממוצעת שלכם, ייתכן שתפיקו תועלת מהגדרת **אוטומציות** החלות בשעות היום המתאימות, עם **iobTH** שונה (ואולי גם ערכי דלתא שונים והגדרת **אחוז פרופיל** שונה). גם אתם, בעת הגדרת מגוון הארוחות וההגדרות שלכם (במיוחד **iobTH**), וגם הלולאה, בעת ניהול עקומת **הסוכר בדם** המתפתחת, חייבים לקבל שיאים בגבהים מסוימים כדי להפחית את סכנת ההיפוגליקמיה לקראת סוף **משכי פעילות האינסולין (DIAs)** של **SMBs**.
 
-### Stagnation at high bg values
+### התייצבות בערכי סוכר גבוהים
 
 אם לאחר ארוחה "עשירה" רואים התייצבות ממושכת ב**ערך סוכר גבוה**, **אוטומציה** #4 (בהמשך), "post-meal High", עוזרת להתמודד עם תנגודת הנגרמת מחומצות שומן: לאחר ארוחות של כמה מנות, פיצה גדולה ושמנונית או ערב ראקלט, עקומת הגלוקוז עשויה ליצור שתי דבשות או, לעיתים קרובות מאוד, רמה גבוהה וממושכת.
 
 ![אוטומציה #4: גלוקוז מעל 160 mg/dL ו-Autosens מתחת ל-120% מפעילה פרופיל של 120% למשך 15 דקות](../images/fullClosedLoop05.png)
 
-Automation #4
+אוטומציה #4
 
 ![אוטומציה #5: פרופיל ב-120% וגלוקוז מתחת ל-150 mg/dL מחזירה לפרופיל הרגיל](../images/fullClosedLoop06.png)
 
-Automation #5
+אוטומציה #5
 
-Automation #4, “post-meal High”, is also suitable in hybrid closed loop.
+אוטומציה #4, "post-meal High", מתאימה גם ללולאה סגורה היברידית.
 
-In addition, a termination-Automation #5, “Stop pmH”, is needed, so that the aggressiveness of the insulin administration is reduced, as soon as the glucose value is falling. (However, often the loop will limit more insulin anyways for hypo prevention because predicted glucose runs low already).
+בנוסף, נדרשת אוטומציית סיום #5, "Stop pmH", כדי להפחית את האגרסיביות של מתן האינסולין ברגע שערך הגלוקוז יורד. (עם זאת, לעיתים קרובות הלולאה תגביל ממילא מתן אינסולין נוסף כדי למנוע היפוגליקמיה, מכיוון שהגלוקוז החזוי כבר נמוך).
 
-## Hypo prevention
+## מניעת היפוגליקמיה
 
-The core problem is that the **UAM** **FCL** (without carb inputs) can have **no idea how many g of carbs are still available** for absorption, and might use up that “tail” insulin, without you going into a hypo from it.
+הבעיה המרכזית היא של-**UAM** **FCL** (ללא הזנת פחמימות) **אין דרך לדעת כמה גרם פחמימות עדיין זמינים** לספיגה ועשויים לנצל את אינסולין הזנב הזה בלי שתגיעו בגללו להיפוגליקמיה.
 
-Using boosted **SMBs**, the **FCL** “caught up” with what we formerly did with a meal bolus. But, **at the “tail” end of insulin activity, hypo prevention can become a serious topic**.
+באמצעות **SMBs** מוגדלים, **FCL** השיג את מה שעשינו בעבר באמצעות בולוס ארוחה. אך **בקצה הזנב של פעילות האינסולין, מניעת היפוגליקמיה יכולה להפוך לסוגיה רצינית**.
 
-In preparation for **FCL**, the user must take a closer look at the **time course of iob** for typical meals, and judge **when it becomes too much, and how you can catch that by tuning your Automations**. That is possible because we have several adjusting screws. It can be a challenge to get this right
+כהכנה ל-**FCL**, על המשתמש לבחון מקרוב את **השינוי באינסולין הפעיל לאורך זמן** בארוחות טיפוסיות, ולהעריך **מתי הכמות נעשית גדולה מדי וכיצד ניתן לזהות זאת באמצעות כוונון האוטומציות**. הדבר אפשרי מכיוון שיש לנו כמה פרמטרים להתאמה. השגת האיזון הנכון עשויה להיות מאתגרת.
 
-באופן כללי, אין טעם להמשיך לשפר את ההגדרות עבור סוג אחד של ארוחה. Once you have a good-enough setting e.g. for one kind of lunch you frequently have, test how this works with other kinds, and how you would “compromise”.
+באופן כללי, אין טעם להמשיך לשפר את ההגדרות עבור סוג אחד של ארוחה. לאחר שהגעתם להגדרה טובה מספיק, למשל לסוג ארוחת צהריים שאתם אוכלים לעיתים קרובות, בדקו כיצד היא פועלת עם סוגים אחרים ואיזו פשרה תעשו.
 
-In order to prevent hypo in post-meal hours 3 – 5, reduce the aggressiveness before too much iob comes together. Specific approaches:
+כדי למנוע היפוגליקמיה בשעות 3 – 5 לאחר הארוחה, הפחיתו את האגרסיביות לפני שמצטברת כמות גדולה מדי של אינסולין פעיל. גישות מסוימות:
 
-- Become milder and milder with the **ISF** already during the glucose rise, as in Automation examples #1 and #2 given.
-- Define the iob threshold, from which **AAPS** is made significantly more cautious (Automation #3, above). שימו לב שה-**אינסולין הפעיל** הזה יכול לעלות מעל הסף בגלל ה-**SMB** האחרון שניתן לפני שהכלל נכנס לתוקף, ולאחר מכן גם בגלל TBRs אם הלולאה רואה insulinReq. פחמימות שנספגות יוצרות תנועה נגדית לעבר אינסולין פעיל נמוך יותר.
-- The iob threshold could be differentiated according to meals: By cloning the automations, you could easily differentiate for breakfast, lunch, and dinner time slots (or even for geo-locations, like company cafeteria, or at mother-in-law etc)
-> ניתן ליצור הבחנות נוספות בתוך משבצות הזמן האלה באמצעות הגדרת יעדים זמניים שונים לארוחות דלות פחמימות לעומת ארוחות עם פחמימות מהירות וכדומה. כך תוכלו "לקודד" סוגי ארוחות שונים שעשויים להתרחש בשעה זו ביום, ולהפעיל אותם באמצעות **אוטומציות** שכווננו במיוחד עבורם. This is probably not necessary, unless your diet habits do vary a lot.
+- הפחיתו בהדרגה את האגרסיביות של **ISF** כבר בזמן עליית הגלוקוז, כפי שמוצג בדוגמאות האוטומציה #1 ו-#2.
+- הגדירו את סף האינסולין הפעיל שמעליו **AAPS** נעשה זהיר משמעותית (אוטומציה #3 לעיל). שימו לב שה-**אינסולין הפעיל** הזה יכול לעלות מעל הסף בגלל ה-**SMB** האחרון שניתן לפני שהכלל נכנס לתוקף, ולאחר מכן גם בגלל TBRs אם הלולאה רואה insulinReq. פחמימות שנספגות יוצרות תנועה נגדית לעבר אינסולין פעיל נמוך יותר.
+- ניתן להגדיר סף אינסולין פעיל שונה לפי הארוחות: באמצעות שכפול האוטומציות, ניתן להבחין בקלות בין משבצות הזמן של ארוחות הבוקר, הצהריים והערב (או אפילו בין מיקומים גאוגרפיים, כגון חדר האוכל בעבודה או אצל החמות).
+> ניתן ליצור הבחנות נוספות בתוך משבצות הזמן האלה באמצעות הגדרת יעדים זמניים שונים לארוחות דלות פחמימות לעומת ארוחות עם פחמימות מהירות וכדומה. כך תוכלו "לקודד" סוגי ארוחות שונים שעשויים להתרחש בשעה זו ביום, ולהפעיל אותם באמצעות **אוטומציות** שכווננו במיוחד עבורם. כנראה אין בכך צורך, אלא אם הרגלי התזונה שלכם משתנים מאוד.
 
 לפני אתגר של ארוחה מיוחדת, ניתן להעלות את סף ה**אינסולין הפעיל**, או לבצע שינוי אחר באחת מהאוטומציות תוך פחות מ-5 שניות, ישירות בטלפון עם AAPS (**ניהול → אוטומציה**).
 
-The hypo danger some hours after the meal is essentially a question of whether your meal composition was such, that the **insulin tails from fighting the bulk of carbs** will be **consumed by “extended carbs”** (excessive/delayed carb absorption/protein/fat/fibre).
+סכנת ההיפוגליקמיה כמה שעות לאחר הארוחה תלויה בעיקר בשאלה אם הרכב הארוחה מאפשר ל**זנבות האינסולין שנועד להתמודד עם רוב הפחמימות** להיות **מנוצלים על ידי פחמימות ממושכות** (ספיגת פחמימות עודפת/מאוחרת/חלבון/שומן/סיבים).
 
-Over time you will learn patterns, tune your Automations – maybe even adjust your eating habits a bit, e.g. just enjoy the occasional late little(!) snack that may help maintain a good **balance of insulin activity and carb absorption** for the **entire** meal (digestion, absorption) time, and thus make life for your loop (and for yourself) easier.
+עם הזמן תלמדו דפוסים, תכווננו את האוטומציות שלכם, ואולי אף תשנו מעט את הרגלי האכילה שלכם. למשל, פשוט ליהנות מדי פעם מחטיף קטן (!) מאוחר, שעשוי לסייע לשמור על **איזון טוב בין פעילות האינסולין לספיגת הפחמימות** במשך **כל** זמן הארוחה (העיכול והספיגה), ובכך להקל על הלולאה שלכם (ועליכם).
 
-### Order of programmed Automations
+### סדר האוטומציות המתוכנתות
 
-Problems can arise with overlapping definitions in **Automations**. Example: The problem is that delta >8 is also delta >5, i.e. there may be two competing **Automations** What does the loop do then? הלולאה מחליטה תמיד לפי הסדר שבו ה**אוטומציות** מופיעות ב**ניהול → אוטומציה**.  Example: The delta > +8 rule must come first (and launch the strongest boost if all conditions apply); then comes the check for delta >5 (and a milder response). If done the other way round, the delta>8 rule would never come into effect because the delta>5 already applies, case closed.
-> Tip for Automations: Order changes are very easy to make. ב**ניהול → אוטומציה**, יש לגעת ולהחזיק את הידית **=** מימין לכלל ולגרור אותה למיקום אחר.
+עלולות להתעורר בעיות כאשר יש הגדרות חופפות ב**אוטומציות**. לדוגמה: הבעיה היא ש-delta >8 הוא גם delta >5, כלומר ייתכן שיש שתי **אוטומציות** מתחרות. מה עושה הלולאה במקרה כזה? הלולאה מחליטה תמיד לפי הסדר שבו ה**אוטומציות** מופיעות ב**ניהול → אוטומציה**.  לדוגמה: הכלל delta > +8 חייב להופיע ראשון (ולהפעיל את ההגברה החזקה ביותר אם כל התנאים מתקיימים); לאחריו מגיעה הבדיקה של delta >5 (ותגובה מתונה יותר). אם הסדר הפוך, הכלל delta>8 לעולם לא ייכנס לתוקף, מכיוון שהכלל delta>5 כבר מתקיים והבדיקה מסתיימת.
+> טיפ לאוטומציות: קל מאוד לשנות את הסדר. ב**ניהול → אוטומציה**, יש לגעת ולהחזיק את הידית **=** מימין לכלל ולגרור אותה למיקום אחר.
 
-Also it is very easy and quick to adjust any conditions or actions at any time, within seconds, just on your AAPS smartphone; for instance if you head into a very special eating event. (But don’t forget to set it back to normal on/for the next day).
+בנוסף, קל ומהיר מאוד להתאים כל תנאי או פעולה בכל עת, תוך שניות, ישירות בטלפון שבו מותקן AAPS; למשל אם אתם עומדים להשתתף באירוע עם אכילה חריגה במיוחד. (אך אל תשכחו להחזיר את ההגדרה למצב הרגיל ביום הבא או לקראתו).
 
 (full-closed-loop-troubleshooting)=
 
 ## פתרון תקלות
 
-### How to get back into Hybrid Closed Loop
+### חזרה ללולאה סגורה היברידית
 
 ניתן לבטל את הסימון בתיבות של ה**אוטומציות** הקשורות ל-**FCL**, ולחזור לתת בולוס לארוחות ולהזין שוב פחמימות. אם הסרתם את הכפתורים **אינסולין** או **מחשבון** מהמסך הראשי, ניתן להוסיף אותם שוב בהגדרות [סרגל ההפעלה המהירה (QuickLaunch)](#quicklaunch) (הם תמיד נשארים זמינים תחת **טיפולים** בסרגל הניווט התחתון). שימו לב שעכשיו שוב באחריותכם לתת בולוס לארוחות.
 
@@ -299,49 +299,49 @@ Also it is very easy and quick to adjust any conditions or actions at any time, 
 
 
 
-### Are the pre-conditions for FCL still given?
+### האם התנאים המוקדמים ל-FCL עדיין מתקיימים?
 
-- Is the basic **Profile** still correct?
-- Has the **CGM** quality deteriorated
-- Refer to pre-requisites (above).
+- האם ה**פרופיל** הבסיסי עדיין נכון?
+- האם איכות ה-**CGM** הידרדרה
+- ראו את הדרישות המוקדמות (לעיל).
 
-### Glucose goes too high
+### הגלוקוז עולה גבוה מדי
 
-- Meals are not recognized asap
-    - Check regarding Bluetooth (in)stability
+- הארוחות אינן מזוהות במהירות האפשרית
+    - בדקו את יציבות Bluetooth
     - בדקו אם ניתן להגדיר ערכי דלתא קטנים יותר להפעלת ה-**SMB** הראשון
     - נסו אפריטיף או מרק כמה דקות לפני תחילת הארוחה
-- SMBs are too weak
+- ה-SMBs חלשים מדי
     - בדקו את סדר ה**אוטומציות** (למשל: דלתא גדולה לפני דלתא קטנה)
     - בדקו (בזמן אמת) במסך התוסף **APS** אם הבזאלי השעתי בפרופיל ומספר הדקות שהוגדר (עד 120) מגבילים את גודל ה-SMB המותר
     - בדקו (בזמן אמת) במסך התוסף **APS** אם יש להגדיל את אחוז הפרופיל (%profile)
-- If all your settings are at the limit, you may have to live with the temporary high, or adjust your diet.
-> אם אתם מוכנים לבדוק גרסת פיתוח (dev), [Auto ISF](#Open-APS-features-auto-isf) מאפשר גם גודלי SMB גדולים עוד יותר. Some users also resort to using a small pre-bolus in their “FCL”. However, this interferes with how glucose curve and hence detection of rises and triggered **SMBs** behave, and is therefore not easy to implement with convincing overall benefit.
-- An important observation by pilot users was, that how your glucose and iob curves approach meal start matters a lot regarding how you peak from carbs: Going down (e.g. towards a set EatingSoonTT), building some iob, and curving already towards strong positive acceleration seems very helpful to keep peaks low.
+- אם כל ההגדרות שלכם נמצאות בגבול המותר, ייתכן שתצטרכו להשלים עם הסוכר הגבוה הזמני או להתאים את התזונה שלכם.
+> אם אתם מוכנים לבדוק גרסת פיתוח (dev), [Auto ISF](#Open-APS-features-auto-isf) מאפשר גם גודלי SMB גדולים עוד יותר. חלק מהמשתמשים נותנים גם בולוס קטן מראש ב-"FCL" שלהם. עם זאת, הדבר משפיע על התנהגות עקומת הגלוקוז, ובהתאם לכך גם על זיהוי העליות ועל ה-**SMBs** המופעלים, ולכן לא קל ליישם זאת באופן שמספק תועלת כוללת משכנעת.
+- תצפית חשובה של המשתמשים הראשונים הייתה שהאופן שבו עקומות הגלוקוז והאינסולין הפעיל שלכם מתקרבות לתחילת הארוחה משפיע מאוד על גובה השיא בעקבות הפחמימות: ירידה (למשל לעבר EatingSoonTT שהוגדר), צבירת אינסולין פעיל מסוים ועקומה שכבר פונה לכיוון האצה חיובית חזקה נראות מועילות מאוד לשמירה על שיאים נמוכים.
 
-### Glucose goes too low
+### הגלוקוז יורד נמוך מדי
 
-- Meals are falsely recognized
+- ארוחות מזוהות בטעות
     - בדקו אם ניתן להגדיר ערכי דלתא גדולים יותר להפעלת ה-**SMB** הראשון
     - סמנו "פעולות משתמש" באוטומציה הקשורה, כדי שבעתיד תוכלו להחליט באותו רגע לחסום את הפעלת האוטומציה אם היא אינה קשורה לארוחה
-    - To prevent snacks from triggering **SMBs** as for a meal, set a TT>100 when snacking (as you would do in sports and for anti-hypo snacks, anyways)
-- SMBs deliver overall too much insulin
+    - כדי למנוע מחטיפים להפעיל **SMBs** כמו בארוחה, הגדירו TT>100 בזמן אכילת חטיף (כפי שהייתם עושים ממילא בספורט ובאכילת חטיפים למניעת היפוגליקמיה)
+- ה-SMBs נותנים יותר מדי אינסולין בסך הכול
     - בדקו (בזמן אמת) במסך התוסף **APS** אם יש להקטין את **הרחבת הטווח המרבי של SMB**
     - בדקו (בזמן אמת) במסך התוסף **APS** אם יש להקטין את **אחוז הפרופיל**
-    - SMB delivery ratio probably can be set smaller. Note in this case, it works across the board for all **SMBs** (all time slots),
-- Problems with insulin “tail” after meals
-    - You may need to take a snack (seeing hypo prediction) or glucose tablets (if already in hypo zone). But note that the carbs required the loop might tell you at some point are very likely exaggerated as the loop has absolutely zero info on your carb intake (while you may be able to guess how much more, incl. from fats and proteins) is still waiting to be absorbed.
-    - A valuable information would be whether the problem originates mostly in the bg rise phase already. Then setting a lower iobTH might be an easy remedy.
-    - If the need for additional carbs happens frequently, note down how many grams were needed (not counting what you eventually took too much and required extra insulin again).  Then use your profile IC value to estimate how much insulin less the **SMB** should have delivered, and go with this info into your tuning (regarding the **Percentage Profile** in **Automations**, or maybe also your set iobTH). הדבר עשוי לנגוע ב-**SMBs** שניתנו כשהגלוקוז היה גבוה, או גם ב-**SMBs** שניתנו בזמן עליית **הסוכר בדם**.
-    - It could well be that you simply have to accept higher **BG** peaks for not going low. או לשנות את התזונה לתזונה עם פחות פחמימות ויותר חלבון ושומן.
+    - כנראה ניתן להגדיר יחס מתן SMB קטן יותר. שימו לב שבמקרה זה השינוי חל על כל ה-**SMBs** (בכל משבצות הזמן),
+- בעיות בזנב האינסולין לאחר ארוחות
+    - ייתכן שתצטרכו לאכול חטיף (אם מוצגת תחזית להיפוגליקמיה) או טבליות גלוקוז (אם אתם כבר בתחום ההיפוגליקמיה). אך שימו לב שכמות הפחמימות הנדרשת שעליה הלולאה עשויה להודיע לכם בשלב מסוים כנראה מוגזמת, מכיוון שללולאה אין שום מידע על צריכת הפחמימות שלכם (בעוד שאתם עשויים להעריך כמה עוד, כולל משומנים ומחלבונים, עדיין ממתינות לספיגה).
+    - מידע מועיל יהיה אם הבעיה נובעת בעיקר כבר משלב עליית הסוכר. במקרה כזה, הגדרת iobTH נמוך יותר עשויה להיות פתרון פשוט.
+    - אם הצורך בפחמימות נוספות מתעורר לעיתים קרובות, רשמו כמה גרם נדרשו (בלי לספור את הכמות העודפת שאולי אכלתם ושדרשה שוב אינסולין נוסף).  לאחר מכן השתמשו בערך IC של הפרופיל שלכם כדי להעריך כמה פחות אינסולין היה על ה-**SMB** לתת, והשתמשו במידע זה בכוונון (של **אחוז הפרופיל** ב**אוטומציות**, או אולי גם של iobTH שהגדרתם). הדבר עשוי לנגוע ב-**SMBs** שניתנו כשהגלוקוז היה גבוה, או גם ב-**SMBs** שניתנו בזמן עליית **הסוכר בדם**.
+    - ייתכן מאוד שפשוט תצטרכו לקבל שיאי **סוכר בדם** גבוהים יותר כדי לא להגיע לערכים נמוכים. או לשנות את התזונה לתזונה עם פחות פחמימות ויותר חלבון ושומן.
 
 
-### More info
+### מידע נוסף
 
 הקפידו לשמור על קשר עם משתמשי **FCL** אחרים.
 
 דיון על לולאה סגורה מלאה באמצעות אוטומציות:
 
-- English:   [Discord Channel](https://discord.gg/ChXj8BaKwA)
+- אנגלית: [ערוץ Discord](https://discord.gg/ChXj8BaKwA)
 
-- German:  [German Looper Community](https://de.loopercommunity.org/t/ueber-die-kategorie-full-loop/10107)
+- גרמנית: [קהילת הלולאה הגרמנית](https://de.loopercommunity.org/t/ueber-die-kategorie-full-loop/10107)
