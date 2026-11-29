@@ -2,7 +2,7 @@
 
 本节将解释什么是**配置文件切换（Profile Switch）**和**配置文件百分比（Profile Percentage）**。您可以在[您的 AAPS 配置文件](#your-aaps-profile-create-and-edit-profiles)中了解如何创建**配置文件**。
 
-当您初次开始使用 **AAPS** 时，您需要创建一个**配置文件**，了解如何进行**配置文件切换**，并了解**配置文件百分比**在 **AAPS** 中的作用。 The features of a **Profile Switch** or **Profile Percentage** can be particularly beneficial for:
+当您初次开始使用 **AAPS** 时，您需要创建一个**配置文件**，了解如何进行**配置文件切换**，并了解**配置文件百分比**在 **AAPS** 中的作用。**配置文件切换**或**配置文件百分比**功能对以下情况特别有帮助：
 
 - 月经周期：可以在**自动化**中设置**配置文件**内的百分比调整，以便 **AAPS** 能够适应激素周期的不同阶段以及预计的胰岛素抵抗。
 
@@ -10,7 +10,7 @@
 
 - 夜班或轮班工作者：可以在**配置文件**中为轮班工作者设置时间偏移，方法是把**配置文件**中的小时数改为用户推迟或提前睡觉或起床的时间。
 
-Why use a **Profile Percentage** rather than a temporary basal adjustment? To be more effective in its application a **Profile Percentage** applies a proportionate reduction or increase across: basal, ISF and I:C. 这确保了**AAPS**在计算用户的胰岛素摄入量时采用平衡的方法。如果算法继续为ISF和I:C提供相同的比例，仅通过基础量减少在用户的**AAPS****配置文件**中获益甚微。
+为什么使用**配置文件百分比**而不是临时调整基础率？为了更有效，**配置文件百分比**会按比例降低或增加以下各项：基础率、ISF 和 I:C。这确保了**AAPS**在计算用户的胰岛素摄入量时采用平衡的方法。如果算法继续为ISF和I:C提供相同的比例，仅通过基础量减少在用户的**AAPS****配置文件**中获益甚微。
 
 (ProfileSwitch-change-percentage)=
 
@@ -22,7 +22,7 @@ Why use a **Profile Percentage** rather than a temporary basal adjustment? To be
 
     <br />1. 在主界面上，**点击配置文件名称**（星形图标旁边）。[配置文件界面](#ProfileSwitch-manage-v4)会打开，并显示正在运行的**配置文件**的卡片，卡片上标有**激活**。
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+       ![在主界面上点击配置文件名称以打开配置文件界面](../images/v4/Profiles/ProfileSwitch2.png)
     
     2. 若要保留同一个**配置文件**，请保持选中**激活**卡片。若要同时更换**配置文件**，请滑动到另一张卡片。
     3. 点击右下角的圆形 **▶** 按钮（**激活**）。**激活**界面随即打开。
@@ -54,13 +54,13 @@ Why use a **Profile Percentage** rather than a temporary basal adjustment? To be
 
 在 **AAPS** v4 中，配置文件在**管理**界面（底部导航栏）→ **配置文件**（*“管理和激活配置文件”*）中进行管理和激活。
 
-配置文件界面将您的配置文件显示为**可滑动的卡片轮播**。正在运行的配置文件的卡片标有**激活**，并显示其每日基础率总量（例如 *∑ 30.15 U*）。 Below the selected card you see that profile's details — the **Insulin** type, and the **IC**, **ISF**, **basal** and **target** schedules with graphs.
+配置文件界面将您的配置文件显示为**可滑动的卡片轮播**。正在运行的配置文件的卡片标有**激活**，并显示其每日基础率总量（例如 *∑ 30.15 U*）。在所选卡片下方，您可以看到该配置文件的详细信息：**胰岛素**类型，以及带图表的 **IC**、**ISF**、**基础率**和**目标**时间表。
 
-When a temporary switch is running, the **ACTIVE** card shows its percentage and time shift with the time left, for example *110% +2 h · 2 h 40 min*, above a progress bar. Both are refreshed every 30 seconds. The details below then have two columns: the values of the profile in blue, and the values in use with the percentage in red.
+当临时切换正在运行时，**激活**卡片会在进度条上方显示其百分比、时间偏移和剩余时间，例如 *110% +2 h · 2 h 40 min*。两者每 30 秒刷新一次。此时下方的详细信息分为两列：蓝色为配置文件的数值，红色为应用百分比后正在使用的数值。
 
 ![配置文件界面：配置文件轮播、详细信息和操作栏](../images/v4/Profiles/profile_manage.png)
 
-The buttons at the bottom act on the **selected** profile: **➕ Add**, **✏️ Edit**, **⧉ Clone** and **Delete**, and the round **▶ Activate** button on the right. 关于如何在编辑器中填写四个时间表（IC / ISF / BAS / TARG），请参阅[创建和编辑配置文件](#your-aaps-profile-create-and-edit-profiles)。
+底部的按钮作用于**所选**的配置文件：**➕ 添加**、**✏️ 编辑**、**⧉ 克隆**和**删除**，以及右侧的圆形**▶ 激活**按钮。关于如何在编辑器中填写四个时间表（IC / ISF / BAS / TARG），请参阅[创建和编辑配置文件](#your-aaps-profile-create-and-edit-profiles)。
 
 **⧉ 克隆**使用常用于表示*复制*的双方框图标，但这里没有需要粘贴的内容：它一步就完成复制。确认*克隆配置文件 "Normal"？*后，一个名为 *Normal 副本* 的新配置文件会添加到轮播的末尾并被选中，可以直接进行**✏️ 编辑**（在那里您也可以重命名它）。这与从治疗历史中克隆过去的**配置文件切换**不同，后者会创建一个*已应用百分比和时间偏移*的新配置文件。请参阅[保存配置文件切换以供后续使用](#ProfileSwitch-keep-for-later)。
 
@@ -78,7 +78,7 @@ The buttons at the bottom act on the **selected** profile: **➕ Add**, **✏️
 
 ![激活界面：百分比、持续时间、时间偏移、时间](../images/v4/Profiles/profile_activate.png)
 
-- **百分比**（30–250%，每次都从 100% 开始）：按比例调整整个配置文件。 100% 表示按原样使用；例如，70% 会将基础率和计算出的胰岛素剂量（餐时大剂量和矫正大剂量）都减少 30%。它不会改变您的血糖目标或碳水吸收。 See [Profile Percentage](#ProfileSwitch-profile-percentage) for the full effect.
+- **百分比**（30–250%，每次都从 100% 开始）：按比例调整整个配置文件。 100% 表示按原样使用；例如，70% 会将基础率和计算出的胰岛素剂量（餐时大剂量和矫正大剂量）都减少 30%。它不会改变您的血糖目标或碳水吸收。完整效果请参阅[配置文件百分比](#ProfileSwitch-profile-percentage)。
 - **持续时间**（0–10080 分钟，即最多 7 天）：切换持续多长时间。 **0 = 无限期**（直到您再次切换）；非零值会在结束时恢复到之前的配置文件。
 - **临时目标 / 活动**：只有在您设置了**持续时间**并且**百分比**低于 100% 时才会出现。打开它，可以同时启动一个相同持续时间的[活动临时目标](#TempTargets-activity-temp-target)，就像您在运动前所做的那样。
 - **时间偏移**：显示 *0h*；点击**更改**可以将时间表向前或向后移动最多 23 小时（适用于轮班工作或旅行）。请参阅[时间偏移](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile)。
@@ -127,27 +127,27 @@ The buttons at the bottom act on the **selected** profile: **➕ Add**, **✏️
 
 | 配置文件切换  
 百分比 |   影响   |     I:C  
-g/U      | Example  
+g/U      | 示例  
 15 g |          ISF  
 mmol/L/U  
-mg/dL/U          | U to lower  
+mg/dL/U          | 降低以下值所需 U  
 2mmol/L  
 40mg/dL |
-|:------------:|:------:|:------------------:|:--------------:|:------------------------------------------:|:------------------------------:|
+|:------------:|:------:|:------------------:|:---------:|:------------------------------------------:|:-----------------------------:|
 |     90%      |   较弱   | 5/0.9  
-= **5.55** |     2.7 U      | 2.2/0.9  
+= **5.55** |   2.7 U   | 2.2/0.9  
 =**2.4**  
   
 40/0.9  
-=**44.4** |             0.8 U              |
-|   **100%**   | **标准** |       **5**        |    **3 U**     |                **2.2  
-40**                |           **0.9** U            |
+=**44.4** |             0.8 U             |
+|   **100%**   | **标准** |       **5**        |  **3 U**  |                **2.2  
+40**                |           **0.9** U           |
 |     130%     |   较强   | 5/1.3  
-=**3.85**  |     3.9 U      | 2.2/1.3  
+=**3.85**  |   3.9 U   | 2.2/1.3  
 =**1.7**  
   
 40/1.3  
-=**30.8** |             1.2 U              |
+=**30.8** |             1.2 U             |
 
 (ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile)=
 
@@ -155,7 +155,7 @@ mg/dL/U          | U to lower
 
 用户**配置文件**功能中的“时间偏移”可以将用户的**配置文件**设置围绕日常时钟（“昼夜节律”）移动到所需的小时数。这可以有助于以下情况：
 
-- **night shift or pattern workers**: work night shifts by altering the number of hours to how much later/earlier in the **Profile** the user will go to bed or wake up; 
+- **夜班或轮班工作者**：通过更改**配置文件**中的小时数，反映用户睡觉或起床时间推迟或提前了多少，以适应夜班工作； 
 - **旅行中更改时区的用户**；或
 - **1型糖宝**：在其**配置文件**中考虑到其固定的睡觉时间和胰岛素抵抗。如果出于某种原因，孩子预计睡觉时间较晚，看护者可以对孩子的**配置文件**应用“时间偏移”，以便**AAPS**在用户设定的时间段内对胰岛素抵抗做出反应。
 
@@ -171,7 +171,7 @@ mg/dL/U          | U to lower
 
 ![配置文件切换时间偏移方向](../images/v4/Profiles/ProfileSwitch_PlusMinus2.png)
 
-This mechanism of taking snapshots of the **Profile** allows a much more precise calculation of the past and the possibility to track **Profile** changes.
+这种为**配置文件**保存快照的机制可以更精确地计算过去的数据，并且可以追踪**配置文件**的变化。
 
 (ProfileSwitch-keep-for-later)=
 
