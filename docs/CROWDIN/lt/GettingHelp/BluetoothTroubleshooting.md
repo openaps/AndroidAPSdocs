@@ -29,11 +29,11 @@ Jei pompos ir NGJ ryšys nutrūksta, patikrinkite, ar tai nustatyta teisingai.
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission)=
 
-## Programėlės, naudojančios Android leidimą „Nearby devices“, gali nutraukti ryšį ir trukdyti aktyvuoti Pod
+## Programėlės, naudojančios Android leidimą „Netoliese esantys įrenginiai“, gali nutraukti ryšį ir trukdyti aktyvuoti Pod
 
 Android leidžia valdyti, ką kiekviena programėlė gali daryti ar pasiekti jūsų telefone. Tam naudojama leidimų sistema. Kiekvienai įdiegtai programėlei galite leisti arba uždrausti tam tikrus leidimus, pvz., prieigą prie failų įrenginyje, prieigą prie Bluetooth, netoliese esančių įrenginių paiešką ir kt.
 
-Kad veiktų, **AAPS** reikia kelių konkrečių leidimų. Vienas iš jų, būtinas Pod veikimui, yra leidimas „Nearby devices“. Šio leidimo reikia ir daugeliui kitų programėlių. Bendruomenė pastebėjo, kad kai kuriuose įrenginiuose kai kurios programėlės, gavusios šį leidimą, gali trukdyti aktyvuoti naujus Pod.
+Kad veiktų, **AAPS** reikia kelių konkrečių leidimų. Vienas iš jų, būtinas Pod veikimui, yra leidimas „Netoliese esantys įrenginiai“. Šio leidimo reikia ir daugeliui kitų programėlių. Bendruomenė pastebėjo, kad kai kuriuose įrenginiuose kai kurios programėlės, gavusios šį leidimą, gali trukdyti aktyvuoti naujus Pod.
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission-known-apps)=
 
@@ -48,7 +48,7 @@ Norėdami aptarti, kurias programėles įtraukti į šį sąrašą, Discord kana
 
 - **myBMW** Programėlė MyBMW trukdė veikti Medtrum Nano ir Omnipod DASH. Programėlė MyBMW leidimo „find nearby devices“ prašo tik vieną kartą. Jei jo nesuteiksite, programėlė vis tiek veikia visiškai gerai
 
-- **Amazon Alexa**  Kai kuriems žmonėms problemą išsprendė leidimo „Nearby devices“ atšaukimas programėlei Alexa, tačiau tada nebegalima susieti Matter IoT įrenginių
+- **Amazon Alexa**  Kai kuriems žmonėms problemą išsprendė leidimo „Netoliese esantys įrenginiai“ atšaukimas programėlei Alexa, tačiau tada nebegalima susieti Matter IoT įrenginių
 
 - **MINI app**  Atrodo, kad ši programėlė sukurta pagal myBMW programėlę, todėl gali elgtis taip pat
 
@@ -78,11 +78,11 @@ Atlikite šiuos veiksmus, kad atšauktumėte leidimą „Nearby device“ visoms
 
    ![android_priv_control](../images/android_16/android_priv_control.png)
 
-3. Slinkite žemyn ir paspauskite **Nearby devices (1)** (netoliese esantys įrenginiai).
+3. Slinkite žemyn ir paspauskite **Netoliese esantys įrenginiai (1)** (Nearby devices).
 
    ![android_perm_man_nearby_dev](../images/android_16/android_perm_man_nearby_dev.png)
 
-4. Browse the list of apps and press on the app you wish to revoke **Nearby devices** permissions for.
+4. Peržiūrėkite programėlių sąrašą ir pasirinkite programėlę, kuriai norite atšaukti leidimą **Netoliese esantys įrenginiai**.
 
    Šiame vadove leidimas atšaukiamas programėlei **Android Auto (1)**.
 
@@ -105,7 +105,7 @@ Jei nežinote, kuri programėlė sukelia problemą, atšaukite leidimą visoms (
 
 1. Jei reikia, skyriuje **Kaip atšaukti „Nearby device“ leidimą kitoms programėlėms** rasite, kaip atidaryti programėlių privatumo nustatymus. Atidarę **Nearby device** nustatymus, pereikite prie 2 žingsnio.
 
-2. Browse the list of apps and press on the app you wish to allow **Nearby devices** permissions for.
+2. Peržiūrėkite programėlių sąrašą ir pasirinkite programėlę, kuriai norite suteikti leidimą **Netoliese esantys įrenginiai**.
 
    Šiame vadove leidimas suteikiamas programėlei **Android Auto (1)**.
 
@@ -113,7 +113,7 @@ Jei nežinote, kuri programėlė sukelia problemą, atšaukite leidimą visoms (
 
    ![android_auto_nearby_dev_missing](../images/android_16/android_auto_nearby_dev_missing.png)
 
-3. To show hidden system apps press the **three-dot menu (⋮) (1)** in the top right corner, then press **"Show system" (2)**. Dabar sąraše turėtumėte matyti paslėptą sistemos programėlę **Android Auto (3)**.
+3. Kad matytumėte paslėptas sistemos programėles, viršutiniame dešiniajame kampe paspauskite **trijų taškų meniu (⋮) (1)**, tada **„Rodyti sistemą“ (2)**. Dabar sąraše turėtumėte matyti paslėptą sistemos programėlę **Android Auto (3)**.
 
 ```{admonition} Find your app
 :class: tip
