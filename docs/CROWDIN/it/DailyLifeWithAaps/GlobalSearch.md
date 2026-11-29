@@ -1,7 +1,7 @@
 (global-search)=
 # Ricerca globale
 
-**AAPS** v4 ha una casella di **ricerca globale** in alto nella schermata principale. Type a word and it looks across the whole app at once — plugins, dialogs, settings screens, individual preferences — and, if you are online, the **AndroidAPS documentation** too. It is the fastest way to jump to a setting or screen without remembering where it lives.
+**AAPS** v4 ha una casella di **ricerca globale** in alto nella schermata principale. Scrivi una parola e la ricerca guarda in tutta l'app in una volta: plugin, finestre di dialogo, schermate delle impostazioni, singole preferenze e, se sei online, anche la **documentazione di AndroidAPS**. È il modo più veloce per arrivare a un'impostazione o a una schermata senza ricordare dove si trova.
 
 ```{contents} Table of contents
 :depth: 2
@@ -12,25 +12,25 @@
 
 ## Aprire la ricerca
 
-Tap the **🔍 Search** field at the top of the **Overview** (next to the ☰ menu). Start typing and results appear as you type (after a short pause), grouped by category:
+Tocca il campo **🔍 Cerca** in alto nella schermata **Panoramica** (accanto al menu ☰). Inizia a scrivere: i risultati compaiono mentre scrivi (dopo una breve pausa) e sono raggruppati per categoria:
 
 ![Risultati della ricerca globale, raggruppati per categoria](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Finché la casella è vuota, **AAPS** mostra le tue **Ricerche recenti**, dalla più recente (fino a dieci). Tocca una ricerca per ripeterla, oppure tocca la **✕** alla fine di una riga per togliere solo quella ricerca dall'elenco. Una ricerca viene aggiunta all'elenco quando apri uno dei suoi risultati, quindi le parole scritte a metà non vengono salvate. L'elenco è salvato solo su questo telefono: non è incluso in un'esportazione delle impostazioni e non viene inviato ad **AAPSClient**.
 
-Clear the box with the **✕**, or close search with the device **Back** button.
+Svuota la casella con la **✕**, oppure chiudi la ricerca con il pulsante **Indietro** del dispositivo.
 
 ---
 
-## Search in English *or* your own language
+## Cerca in inglese *o* nella tua lingua
 
-This is the part worth knowing: search matches against **both** the text in your **selected language** **and** the original **English** text.
+Questa è la parte da conoscere: la ricerca confronta **sia** il testo nella **lingua che hai scelto** **sia** il testo originale in **inglese**.
 
-- If your app is in, say, German or Czech, you can type the **localized** word **or** the **English** word — either finds the setting.
-- A match on the **localized** title ranks highest, then the **English** title, then the localized and English **descriptions**.
-- Matching ignores **accents/diacritics** (so *ů* matches *u*, *é* matches *e*) and is **case-insensitive**.
+- Se la tua app è, per esempio, in tedesco o in ceco, puoi scrivere la parola **tradotta** **oppure** la parola **inglese**: in entrambi i casi trovi l'impostazione.
+- Una corrispondenza con il titolo **tradotto** ha la priorità più alta, poi viene il titolo **inglese**, poi le **descrizioni** tradotte e inglesi.
+- La ricerca ignora **accenti e segni diacritici** (quindi *ů* corrisponde a *u* e *é* corrisponde a *e*) e **non distingue maiuscole e minuscole**.
 
-This means a guide or forum post written in English still leads you to the right setting even when your phone shows everything translated.
+Così una guida o un post del forum scritti in inglese ti portano comunque all'impostazione giusta, anche se il tuo telefono mostra tutto tradotto.
 
 ---
 
@@ -38,44 +38,44 @@ This means a guide or forum post written in English still leads you to the right
 
 I risultati sono raggruppati in queste categorie:
 
-- **Plugins** — every plugin visible in your build (the same ones listed under [Configuration](../SettingUpAaps/ConfigBuilder.md)). Each plugin row carries its **enable switch**, so you can enable or disable a plugin right from the results — tapping the row of a disabled (toggleable) plugin enables it.
-- **Dialogs** — the treatment/action and management screens (Bolus wizard, Insulin, Extended bolus, Calibration, Temp Target, Profile, …). Screens that don't apply to your build are left out (for example *Pair with master* on a master, *Authorized clients* on a client).
-- **Preference categories** — the settings **screens** and sub-screens, both built-in (General, Appearance, Protection, Alerts, Maintenance, …) and from plugins, plus the small settings groups reached from dialogs (Fill buttons, Insulin/Carbs button steps, status-light thresholds, wizard settings, …).
-- **Preferences** — every **individual setting** that has a title. These are filtered to your build/mode, so you only see settings that actually apply (APS / NSClient / pump-control).
-- **Documentation** — pages from the online **AndroidAPS docs** (see below).
+- **Plugin**: tutti i plugin presenti nella tua versione (gli stessi elencati in [Configurazione](../SettingUpAaps/ConfigBuilder.md)). Ogni riga di plugin ha il suo **interruttore di attivazione**, quindi puoi attivare o disattivare un plugin direttamente dai risultati. Se tocchi la riga di un plugin disattivato (che si può attivare), lo attivi.
+- **Finestre di dialogo**: le schermate dei trattamenti, delle azioni e della gestione (Calcolatore, Insulina, Bolo esteso, Calibrazione, Target Temporaneo, Profilo, …). Le schermate che non valgono per la tua versione non compaiono (per esempio *Accoppia con master* su un master, *Client autorizzati* su un client).
+- **Categorie di preferenze**: le **schermate** delle impostazioni e le loro sottoschermate, sia quelle integrate (Generale, Aspetto, Protezione, Avvisi, Manutenzione, …) sia quelle dei plugin. Ci sono anche i piccoli gruppi di impostazioni che si raggiungono dalle finestre di dialogo (pulsanti Riempi, passi dei pulsanti Insulina/Carboidrati, soglie delle spie di stato, impostazioni del calcolatore, …).
+- **Preferenze**: ogni **singola impostazione** che ha un titolo. Sono filtrate in base alla tua versione e modalità, quindi vedi solo le impostazioni che valgono davvero (APS / NSClient / controllo del micro).
+- **Documentazione**: pagine della **documentazione online di AndroidAPS** (vedi sotto).
 
 ```{admonition} Settings that belong to a disabled plugin
 :class: note
-A preference whose plugin is currently **disabled** still shows up — **greyed out** and not tappable — with a *“Plugin … disabled”* note, so you can tell the setting exists and which plugin to enable to reach it.
+Una preferenza il cui plugin è **disattivato** compare comunque, **in grigio** e non selezionabile, con la nota *“Plugin … disattivato”*. Così capisci che l'impostazione esiste e quale plugin devi attivare per raggiungerla.
 
-![A greyed-out setting from a disabled plugin](../images/v4/Search/search_disabled_plugin.png)
+![Un'impostazione in grigio di un plugin disattivato](../images/v4/Search/search_disabled_plugin.png)
 ```
 
 ---
 
 ## Risultati della documentazione (online)
 
-While the local search runs, **AAPS** also queries the official **AndroidAPS documentation** (hosted on ReadTheDocs) in parallel. Le pagine trovate compaiono in un gruppo **Documentazione** in fondo, ognuna con un'icona 📖, il titolo della sezione e un breve estratto:
+Mentre la ricerca locale è in corso, **AAPS** interroga in parallelo anche la **documentazione di AndroidAPS** ufficiale (ospitata su ReadTheDocs). Le pagine trovate compaiono in un gruppo **Documentazione** in fondo, ognuna con un'icona 📖, il titolo della sezione e un breve estratto:
 
-![Documentation (wiki) results with snippets](../images/v4/Search/search_documentation.png)
+![Risultati della documentazione (wiki) con gli estratti](../images/v4/Search/search_documentation.png)
 
-- If the documentation is translated into your app language, **AAPS** searches the translated pages and the English pages at the same time. Pages in your language come first, then the English pages that were not already found.
-- Tapping a documentation result opens that page in your **browser**.
-- Documentation search needs **internet** — when you are offline you get a *“Documentation search requires internet connection”* note instead, and the local (in-app) results still work normally.
+- Se la documentazione è tradotta nella lingua della tua app, **AAPS** cerca nello stesso momento nelle pagine tradotte e in quelle inglesi. Prima vengono le pagine nella tua lingua, poi quelle inglesi non già trovate.
+- Se tocchi un risultato della documentazione, la pagina si apre nel **browser**.
+- La ricerca nella documentazione richiede **internet**: se sei offline compare invece la nota *“La ricerca della documentazione richiede connessione internet”*, e i risultati locali (nell'app) funzionano normalmente.
 
 ---
 
 ## Aprire un risultato
 
-Tap a result to go straight to it:
+Tocca un risultato per andare subito lì:
 
 - **Plugin** → apre quel plugin.
 - **Finestra di dialogo** → apre quella schermata o finestra.
 - **Categoria di preferenze** → apre quella schermata delle impostazioni.
-- **Preference** → opens the setting **in place** (jumps to it within its screen).
-- **Documentation** → opens the page in your browser.
+- **Preferenza** → apre l'impostazione **direttamente sul posto** (salta a essa dentro la sua schermata).
+- **Documentazione** → apre la pagina nel browser.
 
-L'apertura delle impostazioni e delle azioni protette rispetta sempre la tua **[protezione](#Preferences-protection)** (PIN/password), proprio come se ci fossi arrivato a mano. After you act on a result you can press **Back** to return to your search results.
+L'apertura delle impostazioni e delle azioni protette rispetta sempre la tua **[protezione](#Preferences-protection)** (PIN/password), proprio come se ci fossi arrivato a mano. Dopo aver agito su un risultato, puoi premere **Indietro** per tornare ai risultati della ricerca.
 
 ---
 
@@ -83,14 +83,14 @@ L'apertura delle impostazioni e delle azioni protette rispetta sempre la tua **[
 
 Due ricerche speciali elencano un'intera categoria in una volta:
 
-- `%PLUGINS%` — list **all** plugins.
-- `%DIALOGS%` — list **all** dialogs/action screens.
+- `%PLUGINS%`: elenca **tutti** i plugin.
+- `%DIALOGS%`: elenca **tutte** le finestre di dialogo e le schermate di azione.
 
 ---
 
 ```{admonition} The index stays current
 :class: note
-The search index is built the first time you search and kept ready after that. It is rebuilt automatically when you **enable/disable a plugin** or **change the app language**, so results always reflect your current setup.
+L'indice della ricerca viene creato la prima volta che cerchi e poi resta pronto. Viene ricreato in automatico quando **attivi o disattivi un plugin** o **cambi la lingua dell'app**, così i risultati rispecchiano sempre la tua configurazione attuale.
 ```
 
 ---
