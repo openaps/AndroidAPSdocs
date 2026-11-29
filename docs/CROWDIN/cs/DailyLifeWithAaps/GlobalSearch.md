@@ -16,7 +16,7 @@ Klepněte na pole **🔍 Hledat** v horní části **Přehledu** (vedle nabídky
 
 ![Výsledky globálního vyhledávání seskupené podle kategorií](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Když je pole prázdné, **AAPS** zobrazuje vaše **Nedávná vyhledávání**, od nejnovějšího (nejvýše deset). Klepnutím na jedno z nich hledání znovu spustíte. Klepnutím na **✕** na konci řádku odstraníte ze seznamu jen toto hledání. Hledání se do seznamu přidá, až když otevřete některý z jeho výsledků, takže se neukládají nedopsaná slova. Seznam se ukládá jen v tomto telefonu: není součástí exportu nastavení a neodesílá se do **AAPSClient**.
 
 Pole vymažete tlačítkem **✕**, vyhledávání zavřete tlačítkem **Zpět** na zařízení.
 
