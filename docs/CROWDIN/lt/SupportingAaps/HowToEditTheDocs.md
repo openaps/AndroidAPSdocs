@@ -403,7 +403,7 @@ Mokomoji medžiaga padeda mokiniui įgyti pagrindinių įgūdžių. Naudotojas *
 
 - Nekalbėkite apie parinktis / alternatyvas / …. Jokio dviprasmiškumo
 
-- Perėjimai tarp žingsnių: žingsnį baikite sakiniu, kuris logiškai veda į kitą žingsnį. Pavyzdys: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- Perėjimai tarp žingsnių: žingsnį baikite sakiniu, kuris logiškai veda į kitą žingsnį. Pavyzdys: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. Tam kitame žingsnyje pakeisite ugniasienės nustatymus.*
 
 - **Mokomosios medžiagos** pavadinimas (1 lygio antraštė)
 
@@ -427,15 +427,15 @@ Mokomoji medžiaga padeda mokiniui įgyti pagrindinių įgūdžių. Naudotojas *
         
         Aprašykite, ką besimokantysis atliks (pastaba: ne „you will learn…“ (jūs išmoksite…)).
         
-        *First, do x. Now, do y. Now that you have done y, do z.*
+        *First, do x. Now, do y. Dabar, kai atlikote y, atlikite z.*
         
         Jokios vietos dviprasmiškumui ar abejonėms.
         
-        *We must always do x before we do y because… (see Explanation for more details).*
+        *Visada turime atlikti x prieš atlikdami y, nes… (daugiau informacijos žr. skyriuje „Paaiškinimas“).*
         
         Veiksmus paaiškinkite kuo trumpiau ir kuo paprastesne kalba. Pateikite nuorodą į išsamesnį paaiškinimą.
         
-        *The output should look something like this…*
+        *Rezultatas turėtų atrodyti maždaug taip…*
         
         Aiškiai pasakykite besimokančiajam, ko tikėtis.
         
@@ -443,7 +443,7 @@ Mokomoji medžiaga padeda mokiniui įgyti pagrindinių įgūdžių. Naudotojas *
         
         Duokite besimokančiajam daug užuominų, kad jis galėtų įsitikinti, jog eina teisingu keliu, ir susiorientuotų.
         
-        *You have built a secure, three-layer hylomorphic stasis engine…*
+        *Sukūrėte saugų trijų sluoksnių hilomorfinį stazės variklį…*
         
         Aprašykite (ir saikingai pagirkite), ką besimokantysis pasiekė (pastaba: ne „you have learned…“ (jūs išmokote…))
 
@@ -489,7 +489,7 @@ Instrukcijos tikslas – padėti jau įgudusiam naudotojui teisingai atlikti kon
         
         Naudokite sąlyginę liepiamąją nuosaką.
         
-        *Refer to the x reference guide for a full list of options.*
+        *Visą parinkčių sąrašą rasite x informaciniame vadove.*
         
         Neperkraukite praktinės instrukcijos viskuo, ką naudotojas galėtų daryti su x.
 
@@ -521,7 +521,7 @@ Paaiškinimas paaiškina, pagilina ir praplečia skaitytojo supratimą apie tem�
     
     - **Paaiškinimo kalba**
     
-    *The reason for x is because historically, y…*
+    *x priežastis ta, kad istoriškai y…*
     
     Paaiškinkite.
     
@@ -533,7 +533,7 @@ Paaiškinimas paaiškina, pagilina ir praplečia skaitytojo supratimą apie tem�
     
     Pateikite kontekstą, kuris padeda skaitytojui.
     
-    *Some users prefer w (because z). This can be a good approach, but…*
+    *Kai kurie naudotojai renkasi w (nes z). This can be a good approach, but…*
     
     Palyginkite alternatyvas.
     
