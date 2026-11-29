@@ -9,7 +9,7 @@
 
 虽然**混合闭环**（“HCL”）是基于算法的，但它仍然需要用户在餐前手动进行餐前大剂量注射。因此，闭环可能会进入临时关闭状态（临时零基础率），以防止输注过多胰岛素。
 
-在**FCL**中，不再需要根据餐量输注大剂量：将工作交给算法！  **AAPS** can handle meals without the user giving any bolus, and without making carb inputs, in a mode called ‘un-announced meals’ **(‘UAM’)**. **UAM** 通过更积极的方式，使 **AAPS** 能够更好地容忍不正确的碳水化合物输入。
+在**FCL**中，不再需要根据餐量输注大剂量：将工作交给算法！  **AAPS** 可以在用户不输注任何大剂量、也不输入碳水化合物的情况下处理进餐，这种模式称为“未报备进餐”**（UAM）**。 **UAM** 通过更积极的方式，使 **AAPS** 能够更好地容忍不正确的碳水化合物输入。
 
 ## 可以期待什么？
 
@@ -31,14 +31,14 @@
 **FCL**并不适合所有人：
 
 - 部分**FCL**用户可实现TIR（70-180）约90%和HbA1c低于6%，但其他用户可能希望更严格控制。特别是，如果饮食中有快速碳水化合物，要尽量减少超过 140 mg/dL 的血糖值，可能需要提前输注大剂量（提前大剂量）。
-- **AAPS**调校具有挑战性。 It is not for those users who feel overwhelmed by AAPS.  您需要花费几周时间来调整和微调您的 **FCL**。投入这些时间可以产生更好的结果和 **BG** 控制。
+- **AAPS**调校具有挑战性。它不适合那些觉得 AAPS 太复杂、难以应付的用户。您需要花费几周时间来调整和微调您的 **FCL**。投入这些时间可以产生更好的结果和 **BG** 控制。
 - 进餐管理可能更轻松，但**FCL**中的运动管理仍具挑战性。多数人希望通过限制运动零食来控制体重。
 - 为儿童建立 **FCL** 仍然存在困难（下文讨论）。
 
 
 ## Well-tuned hybrid closed loop
 
-It is advisable to first establish a well-tuned **HCL** before considering the transition to **FCL**.  **FCL**成功需要高度个性化的设置调校，使**AAPS**能通过胰岛素输送精确模拟您成功的混合闭环模式。
+建议先建立一个调校良好的 **HCL**，然后再考虑转向 **FCL**。  **FCL**成功需要高度个性化的设置调校，使**AAPS**能通过胰岛素输送精确模拟您成功的混合闭环模式。
 
 **FCL**需要用户设置和调校**自动化规则**。但用户必须充分理解自身胰岛素管理需求后才能开始**FCL**。错误可能会被反向错误所掩盖，导致**FCL**系统不稳定，后期难以纠正。您应预期FCL的%TIR与当前**HCL**水平相当。
 
@@ -58,7 +58,7 @@ It is advisable to first establish a well-tuned **HCL** before considering the t
 
 IEEE Control Systems Magazine, ResearchGate [The Artificial Pancreas and Meal Control: An Overview of Postprandial Glucose Regulation in Type 1 Diabetes](https://www.researchgate.net/publication/322866519_The_Artificial_Pancreas_and_Meal_Control_An_Overview_of_Postprandial_Glucose_Regulation_in_Type_1_Diabetes);
 
-- will result in significantly lower **BG** peaks than slower insulins;
+- 与较慢的胰岛素相比，会使**血糖**峰值明显更低；
 - 能容忍首次餐时大剂量延迟数分钟，同时不产生不可接受的高峰值；
 - 尽量减少不同碳水化合物量（餐量）对**血糖**峰值的影响。
 
@@ -70,9 +70,9 @@ IEEE Control Systems Magazine, ResearchGate [The Artificial Pancreas and Meal Co
 
 需要有**血糖**值和稳定的蓝牙连接，才能确保 **AAPS** 以最佳方式运行，而不会损失宝贵的时间。 **FCL**需要24/7技术稳定系统：
 
-- your **CGM’s performance**. Your CGM should not produce jumpy **BG** values that could be misinterpreted by **FCL** as a sign of a starting meal. 同样，**CGM** 校准可能会产生跳跃的结果。
+- 您的 **CGM 的性能**。您的 CGM 不应产生跳动的**血糖**值，因为 **FCL** 可能会把它误认为开始进餐的迹象。同样，**CGM** 校准可能会产生跳跃的结果。
 - 任何 **CGM** 平滑的处理方式和位置，以及这对您的调整可能意味着什么。特别是 delta 是如何定义的，以及 AAPS 如何将其识别为开始进餐的迹象。
-- Bluetooth stability for the pump and CGM;
+- 泵和 CGM 的蓝牙稳定性；
 - 避免（或至少及早识别）泵阻塞；
 - 数据流和您手机上使用的应用程序以及传感器使用天数之间的差异；
 - 保持所有**AAPS**组件充足电量并备有备用件；
@@ -88,12 +88,12 @@ IEEE Control Systems Magazine, ResearchGate [The Artificial Pancreas and Meal Co
 
 ### 升糖指数与血糖影响
 
-The challenge for the **UAM** mode rises with rising 'Effect on Blood Glucose' ('EBG')
+**UAM** 模式的难度会随着“对血糖的影响”（EBG）的增加而增加
 
 - 从中/低EBG开始，调校**配置文件**设置。然后"测试"高**EBG**餐食。
 - 如果摄入极高**EBG**，考虑初始大剂量<50%。
 
-1) **无EBG**：如新鲜肉类、鱼类、鸡蛋、培根、油类、奶酪。 2) **低EBG**：如新鲜蔬菜和浆果、蘑菇、坚果、牛奶、酸奶、奶酪。 3) **中EBG**：如全麦面包/面条、土豆、野米、燕麦、干果。 4) **High EBG**: e.g. wheat breads, baguette, toast, waffles, cookies, mash potatoes, noodles, rice. 5) **极高EBG**：如糖、甜饮、果汁、玉米片、糖果、薯片、咸脆棒。
+1) **无EBG**：如新鲜肉类、鱼类、鸡蛋、培根、油类、奶酪。 2) **低EBG**：如新鲜蔬菜和浆果、蘑菇、坚果、牛奶、酸奶、奶酪。 3) **中EBG**：如全麦面包/面条、土豆、野米、燕麦、干果。 4) **高 EBG**：例如小麦面包、法棍、吐司、华夫饼、饼干、土豆泥、面条、米饭。 5) **极高EBG**：如糖、甜饮、果汁、玉米片、糖果、薯片、咸脆棒。
 
 ![升糖指数与血糖影响](../images/fullClosedLoop01.png)
 
@@ -108,14 +108,14 @@ The challenge for the **UAM** mode rises with rising 'Effect on Blood Glucose' (
 
 在**FCL**中，算法被调校为检测**UAM**并自动输送胰岛素对抗**血糖**上升。应在任何活动开始前尽早设置较高的**临时目标**和较低的**配置文件百分比**（在用餐开始时左右已生效）。
 
-异常或不定期的运动水平会给**FCL**带来困难。锻炼需要提前计划（特别是如果您想减少运动期间低血糖时对急救碳水化合物/零食的需求）。 After an active day it is recommended that a lower  **Percentage Profile** is set for overnight after the evening meal is fully digested: set in **Automations** an elevated (>100 mg/dL) **BG**  target, with **Enable SMB with high temp target** switched off in **AAPS** **Settings**.
+异常或不定期的运动水平会给**FCL**带来困难。锻炼需要提前计划（特别是如果您想减少运动期间低血糖时对急救碳水化合物/零食的需求）。在活动较多的一天之后，建议在晚餐完全消化后，为夜间设置较低的**配置文件百分比**：在**自动化**中设置升高的（>100 mg/dL）**血糖**目标，同时在 **AAPS** 的**设置**中关闭**启用具有高临时目标的 SMB**。
 
 ## 儿童面临的困难
 
 **FCL** 可能给儿童带来额外的挑战，其中包括：
 
-- Lyumjev or Fiasp may not be available or well tolerated.
-- Hourly basal rate may be very low, providing a poor basis for big **SMBs**.
+- 可能买不到 Lyumjev 或 Fiasp，或者身体不能很好地耐受。
+- 每小时基础率可能很低，这样就很难给出大的 **SMB**。
 - 饮食可能富含甜食。由于儿童身体通常血容量较低，因此很容易出现非常高的 **BG** 峰值。
 - 生长激素和胰岛素敏感性显著变化使**FCL**难以准确调校。
 
@@ -149,9 +149,9 @@ The challenge for the **UAM** mode rises with rising 'Effect on Blood Glucose' (
 
 **FCL**成功的关键调校参数是**ISF**。当使用 **AAPS** Master + **自动化**时，**必须在识别到膳食时（通过葡萄糖增量）自动触发 > 100% 的配置文件更改**，并提供强化的 **ISF**。
 
-**AAPS** Master allows up to 130% temporary **Profile** in **HCL** mode. 提升 **ISF** 分 3 个步骤完成：
+master 版本的 **AAPS** 在 **HCL** 模式下最多允许 130% 的临时**配置文件**。提升 **ISF** 分 3 个步骤完成：
 
-- Step 1 -  review the **ISF** applicable for this meal time hour within the **Profile**, and see whether e.g. Autosens suggest a modification that takes care of the current (last few hours’) insulin sensitivity status of the body.
+- 第 1 步：查看**配置文件**中适用于这个进餐时段的 **ISF**，并看看例如 Autosens 是否建议了修改，以考虑身体当前（最近几小时）的胰岛素敏感性状态。
 - 第2步 - 应用系数（1/配置文件%，在**自动化规则**中设置）增强**ISF**。
 - 步骤 3 - 检查建议的 **ISF** 是否在设定的安全限制范围内。
 
@@ -163,15 +163,15 @@ The challenge for the **UAM** mode rises with rising 'Effect on Blood Glucose' (
 
 - 对于每个**自动化**规则，您可以勾选“用户操作”框 => 这样当条件适用时，定义的动作不会自动执行。相反，当您的 **FCL** 会自动给出 **SMB** 时，**AAPS** 主屏幕会提醒您。然后您有机会说“是”或“否”。这在调校阶段非常有用。
 
-This feature can be useful for certain situations like “foot to floor” syndrome where there is a sudden rise in **BG** when getting up in the morning, but the user wants to prevent a fully automatic “breakfast started” response.
+这个功能在某些情况下很有用，例如“脚着地”综合征：早上起床时**血糖**突然上升，但用户不希望出现全自动的“早餐已开始”反应。
 
 下文指导如何组合**自动化规则**条件，以及如何处理**AAPS**需要增加/减少胰岛素输送的情况。由于 **ISF** 不能直接调整，因此将**配置文件百分比**提高到 100% 以上将达到我们的目的。
 
 ### 血糖上升时自动给予大的 SMB
 
-The key to successful **FCL**: **at the beginning of BG increases from meals, very large automatic SMBs must be given by the loop as quickly as possible** “to catch up” with the required **IOB** needed (compare with your typical administered bolus for similar meal in **HCL**!)
+成功 **FCL** 的关键：**在进餐引起的血糖开始上升时，闭环必须尽快给出非常大的自动 SMB**，以“赶上”所需的 **IOB**（请与您在 **HCL** 中对类似餐食通常输注的大剂量比较！）
 
-To achieve this, data from your **HCL** should be analyzed to determine which **deltas** might not be meal-related and which might be.
+为此，应分析您 **HCL** 的数据，以确定哪些 **delta** 可能与进餐无关，哪些可能有关。
 
 - 由于您可以把**自动化**规则限定在一个预先设定的时间窗口内，您只需要分析这个时间窗口。
 - 如果餐型差异大（如高碳早餐、低碳午餐），可为不同时段设置不同**规则集**。
@@ -180,7 +180,7 @@ To achieve this, data from your **HCL** should be analyzed to determine which **
 - 也可使用平均delta。通过比较**自动化规则**条件中的 delta，您甚至可以根据**血糖**是否加速上升，定义不同激进程度的动作。
 
 > ( delta – short avg delta )>n 可以用作检测加速度的项，在**血糖**上升的最早迹象出现时触发第一个 **SMB**。 -                                                                             
-> Caution: not possible to use with poor or highly smoothened **CGM** values!
+> 注意：如果 **CGM** 的值质量差或经过强烈平滑，则无法使用！
 
 数据不稳定的 **CGM** 会让用户处于不利地位，因为为了安全起见，您需要“保守”地定义哪个增量肯定是开始进餐的迹象。这意味着：
 
@@ -203,9 +203,9 @@ To achieve this, data from your **HCL** should be analyzed to determine which **
 
 请注意，仍在上升阶段（！）时，就必须阻止 **iob** 的“溢出”，这样**胰岛素**的后期作用（3-5 小时后的“**尾部**”）才不会超过闭环通过零临时基础率（“拿走”基础率，以降低低血糖风险）所能提供的制动能力。
 
-对于大餐，**有时会出现第二次升高**。此时IOB通常已下降，更积极的规则再次生效。 (Check that your iob condition in Automation #2 is not set too low for this to happen).
+对于大餐，**有时会出现第二次升高**。此时IOB通常已下降，更积极的规则再次生效。（请检查自动化 #2 中的 iob 条件没有设得太低，以免发生这种情况。）
 
-在最初几次 **SMB** 给予后不久，就会出现一个**平衡阶段**，此时适度的胰岛素输送应该可以覆盖额外吸收的碳水化合物。 (Except in low carb meals, where the loop might see too weak of a **BG** rise, and go into zero-temping right away already now).
+在最初几次 **SMB** 给予后不久，就会出现一个**平衡阶段**，此时适度的胰岛素输送应该可以覆盖额外吸收的碳水化合物。（低碳水化合物餐除外：此时闭环可能看到的**血糖**上升太弱，并且现在就立即进入零临时基础率。）
 
 **AAPS**主屏幕（**UAM**全闭环下显示cob=0）在此阶段可能提示需要更多碳水。在**UAM**模式下，这仅需简单合理性检查：这些碳水是否可能来自约1小时前进餐未吸收的部分？
 
@@ -214,11 +214,11 @@ To achieve this, data from your **HCL** should be analyzed to determine which **
 
 通常，**自动化规则** #1 和/或 #2 会使 iob 升高到一般足以应对**您的**餐食的水平。个性化调校需查看**HCL**数据中管理良好餐食（通常是您的餐时大剂量）的最大IOB值，以及超过该值后出现低血糖（或需要额外碳水）的情况。
 
-您应该降低闭环激进程度的合理 **iob 阈值**，对于每顿饭可能不尽相同。但尤其是在用餐开始后的第一个小时，这在 **UAM** 模式下至关重要。 It will differ for each user. 对于某些用户来说，每小时仅吸收约 30 克，并且可以定义一个与确切膳食无关的有意义的 **iob**。
+您应该降低闭环激进程度的合理 **iob 阈值**，对于每顿饭可能不尽相同。但尤其是在用餐开始后的第一个小时，这在 **UAM** 模式下至关重要。每个用户的情况都不同。对于某些用户来说，每小时仅吸收约 30 克，并且可以定义一个与确切膳食无关的有意义的 **iob**。
 
 对于特殊膳食，或者如果随后进行运动则降低该值，可以在您的**自动化**中快速设置不同的 **iob** 阈值。
 
-Automation (#3), "iobTH reached => **SMBs** off”, is defined to end (or pause, until another wave of carb-related rise hits) the aggressive **SMB** boosting.
+自动化（#3）“达到 iobTH => 关闭 **SMB**”用于结束（或暂停，直到下一波与碳水化合物相关的上升到来）激进的 **SMB** 增强。
 
 ![自动化 #3：IOB 为 5.5 或更大且没有正在运行的临时目标时，启动 111 mg/dL 的临时目标](../images/fullClosedLoop04.png)
 
@@ -233,7 +233,7 @@ Automation (#3), "iobTH reached => **SMBs** off”, is defined to end (or pause,
 **注意：规则#3仅在无活动TT时有效**。 例如，如果您使用EatingSoonTT，必须在该时间结束（通常餐后30-40分钟）。
 
 一种做法是设置一个**自动化**条件，在条件 **iob**>65% * iobTH 满足时，结束可能正在运行的 EatingSoonTT。
-> 使用 EatingSoonTT 的方法 一些闭环使用者会在用餐开始前大约一小时或更长时间设置 EatingSoonTT（通过按下 TT 按钮，或者如果用餐时间段相当固定，则通过降低的**配置文件****BG** 目标自动设置），只是为了保证较低的起始 **BG** 和略微增加的 **iob**。 But, assuming the **FCL** is always en route towards target, this might not yield much and you may prefer to define an **Automation** that sets an EatingSoonTT at recognition of meal start (glucose delta, or acceleration = delta > avg delta). 在此阶段，较低的**临时目标（TT）**至关重要，因为闭环系统会通过（预测血糖值减去TT）/胰岛素敏感系数来计算每个**超级微剂量（SMB）**，因此较小的TT值会使最终所需的胰岛素剂量（insulinReq）增大。
+> 使用 EatingSoonTT 的方法 一些闭环使用者会在用餐开始前大约一小时或更长时间设置 EatingSoonTT（通过按下 TT 按钮，或者如果用餐时间段相当固定，则通过降低的**配置文件****BG** 目标自动设置），只是为了保证较低的起始 **BG** 和略微增加的 **iob**。但是，假设 **FCL** 总是在朝目标值靠近，这样做可能效果不大，您可能更愿意定义一个**自动化**规则，在识别到进餐开始时（血糖 delta，或加速度 = delta > 平均 delta）设置 EatingSoonTT。在此阶段，较低的**临时目标（TT）**至关重要，因为闭环系统会通过（预测血糖值减去TT）/胰岛素敏感系数来计算每个**超级微剂量（SMB）**，因此较小的TT值会使最终所需的胰岛素剂量（insulinReq）增大。
 
 在给予了最初的增强 **SMB** 之后，您设定的 iobTH 和**自动化** #3 应该取得良好的平衡：既限制血糖峰值，又不会在餐后导致低血糖。
 
@@ -268,7 +268,7 @@ Automation (#3), "iobTH reached => **SMBs** off”, is defined to end (or pause,
 为了防止餐后 3-5 小时发生低血糖，在 iob 聚集过多之前降低激进程度。具体方法：
 
 - 在血糖升高期间即开始逐渐减缓**ISF**，如提供的自动化示例#1和#2所示。
-- 定义使**AAPS**明显更谨慎的IOB阈值（规则#3）。 Note this **iob** can be exceeded, by the last **SMB** before it went into effect; and then further by TBRs if the loop sees insulinReq. Carbs getting absorbed will provide a counter-movement towards lower iob.
+- 定义使**AAPS**明显更谨慎的IOB阈值（规则#3）。请注意，这个 **iob** 可能会被超过：一是被它生效前的最后一次 **SMB** 超过；如果闭环看到 insulinReq，还会被临时基础率进一步超过。正在吸收的碳水化合物会产生反向作用，使 iob 降低。
 - IOB阈值可根据餐次进行差异化设置：通过克隆自动化规则，可轻松为早餐、午餐和晚餐时段分别设定不同阈值（甚至可根据地理位置差异，如公司食堂或岳母家等场景进行个性化配置）。
 > 可在此时段内进一步细分：通过为低碳水化合物与快速碳水化合物等不同类型餐食设定不同临时目标（TTs），从而预置该时段可能出现的不同餐类配置，并通过专门调校的**自动化规则**进行调用。除非饮食习惯差异大，否则可能无需此操作。
 
@@ -310,7 +310,7 @@ Automation (#3), "iobTH reached => **SMBs** off”, is defined to end (or pause,
 - 餐食未被及时识别
     - 检查蓝牙稳定性
     - 检查您是否可以设置更小的增量来触发第一个 **SMB**
-    - Experiment with an aperitif, soup a couple of minutes before meal start
+    - 尝试在进餐开始前几分钟先喝开胃酒或汤
 - SMB强度不足
     - 检查**自动化规则**的顺序（例如：大 delta 在小 delta 之前）
     - 在 **APS** 插件界面中（实时）检查：每小时的配置文件基础率和设定的分钟数（最多 120）是否限制了允许的 SMB 大小
@@ -323,7 +323,7 @@ Automation (#3), "iobTH reached => **SMBs** off”, is defined to end (or pause,
 
 - 误识别餐食
     - 检查您是否可以设置更大的增量来触发第一个 **SMB**
-    - Click “User action” in the related Automation, so in the future you can ad hoc decide to block execution of the Automation if not meal-related
+    - 在相关的自动化规则中勾选“用户操作”，这样以后如果不是因为进餐，您可以临时决定阻止该自动化规则执行
     - 为避免零食像正餐一样触发 **SMB**，吃零食时请设置 TT>100（就像您在运动时和吃预防低血糖的零食时本来就会做的那样）
 - SMB总体过量
     - 在 **APS** 插件界面中（实时）检查：**SMB 最大范围扩展**是否必须设得更小
@@ -332,8 +332,8 @@ Automation (#3), "iobTH reached => **SMBs** off”, is defined to end (or pause,
 - 餐后胰岛素“拖尾”问题
     - 您可能需要吃点零食（看到低血糖预测）或葡萄糖片（如果已经处于低血糖区）。但需注意：闭环系统在某个时间点提示您所需的碳水化合物量很可能被高估，因为系统完全无法获取您的实际碳水摄入数据（尽管您可能自行估算包括脂肪和蛋白质在内的待吸收营养总量）。
     - 关键信息在于：问题是否主要源于血糖上升阶段初期。那么，将胰岛素活性阈值（iobTH）设低可能是个简单的解决方案。
-    - 若频繁需要额外补充碳水化合物，请记录所需克数（不包括因过量摄入而需再次追加胰岛素的部分）。然后用您配置文件中的碳水系数（IC）估算 **SMB** 本应少输注多少胰岛素，并将这些信息用于调校（涉及**自动化**中的**配置文件百分比**，或者您设定的 iobTH）。 This may relate to the **SMBs** given when glucose was high, or also to the **SMBs** during the **BG** rise.
-    - 这可能意味着您需要接受更高的**血糖**峰值以避免低血糖。 Or change diet to something with lower amounts of carbs, and higher amount of protein and fats.
+    - 若频繁需要额外补充碳水化合物，请记录所需克数（不包括因过量摄入而需再次追加胰岛素的部分）。然后用您配置文件中的碳水系数（IC）估算 **SMB** 本应少输注多少胰岛素，并将这些信息用于调校（涉及**自动化**中的**配置文件百分比**，或者您设定的 iobTH）。这可能与血糖高时给予的 **SMB** 有关，也可能与**血糖**上升期间的 **SMB** 有关。
+    - 这可能意味着您需要接受更高的**血糖**峰值以避免低血糖。或者改变饮食，选择碳水化合物较少、蛋白质和脂肪较多的食物。
 
 
 ### More info
