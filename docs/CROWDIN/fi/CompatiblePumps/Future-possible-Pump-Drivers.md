@@ -1,64 +1,64 @@
-# Future (possible) Pump Drivers
+# Tulevat (mahdolliset) pumput
 
-This is a list of some pumps on the market, the status of their support in other looping systems, and their status in AAPS. At the end there is some information about what a pump needs to be "Loop capable".
+Tämä on luettelo joistakin markkinoilla olevista pumpuista, niiden tuesta muissa loop-järjestelmissä ja niiden tilasta AAPS:ssä. Lopussa on tietoa siitä, mitä pumpulta vaaditaan, jotta se on ”loop-kelpoinen”.
 
-    {contents} Table of contents
+    {contents} Sisällysluettelo
     :depth: 1
     :local: true
 
-## Pumps in AAPS integration phase
+## Pumput, joiden AAPS-integraatio on työn alla
 
-**Coming soon:** drivers for these pumps are in development and already running in test builds.
+**Tulossa pian:** näiden pumppujen ajurit ovat kehitteillä, ja ne toimivat jo testiversioissa.
 
-Omnipod 5 ([Homepage](https://www.omnipod.com/))
+Omnipod 5 ([Kotisivu](https://www.omnipod.com/))
 
-![Omnipod 5 driver in development](../images/future-pumps/omnipod5-driver.png)
+![Omnipod 5 -ajuri on kehitteillä](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Katso sivulta [Omnipod 5](../CompatiblePumps/Omnipod5.md), miten kehitteillä oleva ajuri toimii.
 
-Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
+Tandem: t:Mobi ([Kotisivu](https://www.tandemdiabetes.com/))
 
-![Tandem t:Mobi driver in development](../images/future-pumps/tandem-mobi-driver.png)
+![Tandem t:Mobi -ajuri on kehitteillä](../images/future-pumps/tandem-mobi-driver.png)
 
-## Pumps that are Loopable
+## Pumput, joita voi käyttää loopin kanssa
 
-### Kaleido ([Homepage](https://www.hellokaleido.com/))
+### Kaleido ([Kotisivu](https://www.hellokaleido.com/))
 
-**Loop status:** Pump is a Loop candidate, but protocol is unknown at the time. No interest in open source from the vendor.
+**Loop-tila:** Pumppu on loop-ehdokas, mutta sen protokolla ei ole toistaiseksi tiedossa. Valmistaja ei ole kiinnostunut avoimesta lähdekoodista.
 
-**Hardware requirement for AAPS:** None. It seems to be BT enabled.
+**AAPS:n laitteistovaatimus:** ei mitään. Siinä näyttää olevan Bluetooth.
 
-### Tandem: t:slim X3 ([Homepage](https://www.tandemdiabetes.com/about-us/pipeline))
+### Tandem: t:slim X3 ([Kotisivu](https://www.tandemdiabetes.com/about-us/pipeline))
 
-**Loop status:** Possible future Loop candidate. The hope is that t:slim X3 will allow full control from a phone, which would enable AAPS support, but the timeline and features are still unknown.
+**Loop-tila:** Mahdollinen tuleva loop-ehdokas. Toiveena on, että t:slim X3:a voisi ohjata kokonaan puhelimesta, mikä mahdollistaisi AAPS-tuen, mutta aikataulu ja ominaisuudet ovat vielä tuntemattomia.
 
-**Hardware requirement for AAPS:** None. It is expected to be Bluetooth enabled.
+**AAPS:n laitteistovaatimus:** ei mitään. Siinä odotetaan olevan Bluetooth.
 
-**Comments:** Not yet released. t:slim X3 appears to be repeatedly deprioritized on Tandem's roadmap in favour of t:Mobi (including a tubeless version) and Sigi (their patch pump).
+**Kommentit:** Ei vielä julkaistu. t:slim X3 näyttää siirtyvän Tandemin tiekartalla toistuvasti t:Mobin (myös letkuttoman version) ja Sigin (yrityksen patch-pumppu) taakse.
 
-### Twiist ([Homepage](https://www.twiist.com/))
+### Twiist ([Kotisivu](https://www.twiist.com/))
 
-**Loop status:** Loop candidate.
+**Loop-tila:** Loop-ehdokas.
 
-**Hardware requirement for AAPS:** None. It is Bluetooth enabled.
+**AAPS:n laitteistovaatimus:** ei mitään. Siinä on Bluetooth.
 
-### Willcare Insulin pump ([Homepage](http://shinmyungmedi.com/en/))
+### Willcare-insuliinipumppu ([Kotisivu](http://shinmyungmedi.com/en/))
 
-**Loop status:** At the moment it is not a Loop candidate, but their staff contacted us and they are interested in making the pump loopable (it seems to be missing only the get/set profile commands).
+**Loop-tila:** Tällä hetkellä se ei ole loop-ehdokas, mutta yrityksen henkilökunta otti meihin yhteyttä, ja he ovat kiinnostuneita tekemään pumpusta loop-kelpoisen (siitä näyttää puuttuvan vain profiilin haku- ja asetuskomennot).
 
-**Hardware requirement for AAPS:** None. It seems to be BT enabled.
+**AAPS:n laitteistovaatimus:** ei mitään. Siinä näyttää olevan Bluetooth.
 
-**Comments:** Since company is interested in integration with AAPS, they might do implementation themselves.
+**Kommentit:** Koska yritys on kiinnostunut integroinnista AAPS:ään, se saattaa tehdä toteutuksen itse.
 
-### Ypsopump ([Homepage](https://www.ypsomed.com/))
+### Ypsopump ([Kotisivu](https://www.ypsomed.com/))
 
-**Loop status:** Loop candidate. The pump's Bluetooth protocol has been reverse-engineered by the community, so communicating with it is possible in principle.
+**Loop-tila:** Loop-ehdokas. Yhteisö on selvittänyt pumpun Bluetooth-protokollan takaisinmallinnuksella (reverse engineering), joten sen kanssa viestiminen on periaatteessa mahdollista.
 
-**Hardware requirement for AAPS:** None. It is Bluetooth enabled.
+**AAPS:n laitteistovaatimus:** ei mitään. Siinä on Bluetooth.
 
-**Comments:** The Ypsopump protects its Bluetooth communication with heavy third-party encryption. Working with it is technically demanding, which makes building and maintaining a reliable driver hard. There is no production-ready AAPS driver yet.
+**Kommentit:** Ypsopump suojaa Bluetooth-viestintänsä vahvalla kolmannen osapuolen salauksella. Sen kanssa työskentely on teknisesti vaativaa, minkä vuoksi luotettavan ajurin tekeminen ja ylläpito on vaikeaa. Tuotantokäyttöön valmista AAPS-ajuria ei vielä ole.
 
-## Pumps no longer sold (companies no longer operating)
+## Pumput, joita ei enää myydä (yritykset lopettaneet toimintansa)
 
 ### Animas Vibe
 
@@ -68,53 +68,53 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 ### Accu-Chek Insight
 
-**Comments:** End of support March 2025.
+**Kommentit:** Tuki päättyi maaliskuussa 2025.
 
-## Pumps that aren't Loopable
+## Pumput, joita ei voi käyttää loopin kanssa
 
 ### Medtronic Bluetooth
 
-**Comments:** Medtronic [withdrew](https://www.tidepool.org/blog/tidepool-loop-partner-update-ace-pumps).
+**Kommentit:** Medtronic [vetäytyi](https://www.tidepool.org/blog/tidepool-loop-partner-update-ace-pumps).
 
-### Tandem: t:slim X2 ([Homepage](https://www.tandemdiabetes.com/))
+### Tandem: t:slim X2 ([Kotisivu](https://www.tandemdiabetes.com/))
 
-**Comments:** The Tandem Bluetooth protocol has been reverse-engineered, but on the t:slim X2 only boluses can be delivered — basal delivery cannot be controlled — so it cannot be used safely for looping. This is unlikely to change unless Tandem allows full control of the X2 from a phone, which would more probably arrive with the t:slim X3 instead.
+**Kommentit:** Tandemin Bluetooth-protokolla on selvitetty takaisinmallinnuksella, mutta t:slim X2:lla voi antaa vain boluksia – basaalin annostelua ei voi ohjata –, joten sitä ei voi käyttää turvallisesti loopin kanssa. Tämä tuskin muuttuu, ellei Tandem salli X2:n täyttä ohjausta puhelimesta, mikä tulee todennäköisemmin vasta t:slim X3:n myötä.
 
 ### Accu-Chek Solo
 
-**Comments:** No community success in communicating with the Solo pump.
+**Kommentit:** Yhteisö ei ole onnistunut viestimään Solo-pumpun kanssa.
 
-## Requirements for pumps being loopable
+## Vaatimukset, jotta pumppua voi käyttää loopin kanssa
 
-**Prerequisite**
+**Edellytys**
 
-- Pump has to support some kind of remote control. (BT, Radio frequency, etc)
-- Protocol is hacked/documented/etc.
+- Pumpun on tuettava jonkinlaista etäohjausta. (BT, radiotaajuus jne.)
+- Protokolla on murrettu, dokumentoitu tms.
 
-**Minimal requirement**
+**Vähimmäisvaatimus**
 
-- Set Temporary Basal Rate
-- Get Status
-- Cancel Temporary Basal Rate
+- Tilapäisen basaalitason asettaminen
+- Tilan hakeminen
+- Tilapäisen basaalitason peruminen
 
-**For oref1(SMB) or Bolusing:**
+**Oref1:lle (SMB) tai bolusten antamiseen:**
 
-- Set Bolus
+- Boluksen antaminen
 
-**Good to have**
+**Hyvä olla**
 
-- Cancel Bolus
-- Get Basal Profile (almost requirement)
-- Set Basal Profile (nice to have)
-- Read History 
+- Boluksen peruminen
+- Basaaliprofiilin hakeminen (lähes pakollinen)
+- Basaaliprofiilin asettaminen (hyvä olla)
+- Historiatietojen lukeminen 
 
-**Other (not required but good to have)**
+**Muut (ei pakollisia, mutta hyvä olla)**
 
-- Set Extended Bolus
-- Cancel Extended Bolus
-- Read History
-- Read TDD
+- Jatketun boluksen antaminen
+- Jatketun boluksen peruminen
+- Historiatietojen lukeminen
+- Päivän kokonaisinsuliiniannoksen (TDD) lukeminen
 
-### Other pumps support
+### Muiden pumppujen tuki
 
-If you have any other pumps you would like to see status on, please contact us on discord.
+Jos haluat tietää jonkin muun pumpun tilanteen, ota meihin yhteyttä Discordissa.
