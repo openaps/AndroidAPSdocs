@@ -25,7 +25,7 @@ Característiques principals de l'**Omnipod DASH** («DASH»):
 - Els canvis d'horari d'estiu i de zona horària no s'apliquen automàticament. Després d'un canvi d'hora, heu d'actualitzar el pod manualment: premeu **Actualitzar** a la pantalla de la bomba DASH i després premeu **Configurar hora** (apareix quan la zona horària del pod i la del telèfon són diferents) o feu un **canvi de perfil** (vegeu [Canvi de zona horària amb Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash només admet la taxa basal en passos de 0,05 U/h. Si intenteu establir la basal en passos de 0,01 al vostre **perfil d'AAPS**, AAPS no mostrarà cap avís, tot i que el pod arrodonirà la taxa a passos de 0,05. Si obriu l'**Historial del pod** a la pantalla de la bomba DASH, hi veureu que s'ha establert una basal de 0,05. Això també vol dir que la taxa basal més baixa que admet el DASH a **AAPS** és 0,05 U/h.
 - El fitxer de configuració conté la sessió activa del pod. Exporteu la configuració després de cada activació de pod, i llegiu [Exportar i importar la configuració](#omnipod-dash-export-import) abans d'importar una configuració.
-- Quan s'estableix un nou perfil basal, DASH suspèn el lliurament abans d'establir el nou **perfil** basal. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Vegeu la secció [Reprendre el lliurament d'insulina](#omnipod-dash-resuming-insulin-delivery) per a més detalls.
+- Quan s'estableix un nou perfil basal, DASH suspèn el lliurament abans d'establir el nou **perfil** basal. Si hi ha una interrupció o un error de comunicació, el lliurament pot quedar suspès fins que **AAPS** torni a establir el perfil basal (cada 15 minuts) o el repreneu manualment. Vegeu la secció [Reprendre el lliurament d'insulina](#omnipod-dash-resuming-insulin-delivery) per a més detalls.
 - Si les alertes estan configurades i el pod està a punt de caducar, el pod continuarà fent bips fins que silencieu les alertes; vegeu [Silenciar les alertes del pod](#omnipod-dash-silencing-pod-alerts) per a més detalls.
 - Hi ha diversos problemes coneguts amb el Bluetooth que poden causar problemes en l'activació del pod. Vegeu [Problemes relacionats amb el Bluetooth](../GettingHelp/BluetoothTroubleshooting.md) per al problema conegut i les solucions.
 
@@ -150,7 +150,7 @@ La icona **Configuració** (engranatge) de la cantonada superior dreta obre la [
 
 - **Fi definitiva del pod:** El final del període de gràcia del pod (8 hores després de **El pod expira**, per a una vida màxima del pod de 80 hores). El text es torna groc quan comença el període de gràcia (a **El pod expira**) i vermell durant les últimes 4 hores abans de la fi definitiva. Durant el període de gràcia també mostra el temps que queda, per exemple *(queden 17m)*. El pod deixa de lliurar insulina a la fi definitiva i s'ha de canviar.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![«El pod expira» en groc i «Fi definitiva del pod» en vermell, menys d'una hora abans de la fi definitiva](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Estat pod:** L'estat del pod: **Cap pod actiu**, **Configuració en curs**, **Funcionant**, **Suspès** o, després d'un error del pod, **ALARM**.
 
@@ -189,7 +189,7 @@ Els botons de la part inferior de la pantalla de la bomba canvien segons l'estat
 - **Silenciar alertes:** Atura els bips d'alerta del pod (per exemple, de caducitat del pod o de reservori baix). Només es mostra mentre el pod té una alerta activa. Vegeu [Silenciar les alertes del pod](#omnipod-dash-silencing-pod-alerts).
 
 - **Reprendre lliurament:** Reprèn el lliurament d'insulina d'un pod suspès. Només es mostra quan el lliurament està suspès. Vegeu [Reprendre el lliurament d'insulina](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *No hi ha cap botó **Suspendre**. Per aturar el lliurament d'insulina una estona, feu servir **Desconnectar bomba** des de la [icona del llaç](#AapsScreens-loop-status) a la pantalla principal: vegeu [Desconnectar la bomba](#pumps-cannulas-disconnecting).*
 
 - **Configurar hora:** Posa el pod a la zona horària del telèfon tornant a enviar el vostre **perfil** basal. Només es mostra quan la zona horària del pod és diferent de la del telèfon.
 
@@ -301,7 +301,7 @@ Per desactivar un pod (perquè ha caducat o perquè ha fallat):
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![La confirmació abans de desactivar el pod](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. Es mostra el pas **Desactivant pod** mentre **AAPS** desactiva el pod. El pod fa bips per confirmar que la desactivació s'ha fet correctament.
 
@@ -533,7 +533,7 @@ Per a problemes coneguts amb connexions Bluetooth, talls de connexió amb bombes
 
 ### Lliurament suspès
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - La pantalla de la bomba DASH no té cap botó **Suspendre**. Per aturar el lliurament d'insulina una estona, premeu la [icona del llaç](#AapsScreens-loop-status) a la pantalla principal i seleccioneu **Desconnectar bomba** amb la durada que necessiteu. **AAPS** posa una **TBR** de zero al pod i manté correcte el vostre **IOB**. Vegeu [Desconnectar la bomba](#pumps-cannulas-disconnecting).
   - Durant els **canvis de perfil**, DASH ha de suspendre el lliurament abans d'establir el nou **perfil** basal. Si la comunicació falla entre les dues ordres, el lliurament pot quedar suspès. Quan passa això:
      - No hi haurà lliurament d'insulina, això inclou la basal, els SMB, els bolus manuals, etc.
      - Pot aparèixer un avís que una de les ordres no està confirmada: depèn de quan s'ha produït l'error.
