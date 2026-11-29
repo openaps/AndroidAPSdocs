@@ -10,15 +10,15 @@
 - Als er een nieuwe release is, krijg je in de **AAPS** app zelf een informatiebalk over de nieuwe versie.
 - De nieuwe versie wordt bij de release ook op Facebook aangekondigd.
 - Lees na de release de [Release notes](ReleaseNotes.md) goed door, en stel je vragen aan de community op Facebook of Discord, voordat je gaat bijwerken.
-- Updating from **AAPS** 3.x? Read [What changed in AAPS v4](V4Changes.md) first: it lists the features that moved, were renamed or were removed.
-- Do not forget to [export your settings](ExportImportSettings.md). When you import them again after the update, you choose whether the pump settings are replaced too.
+- Bijwerken vanaf **AAPS** 3.x? Lees eerst [Wat is er veranderd in AAPS v4](V4Changes.md): daar staan de functies die verplaatst zijn, een nieuwe naam hebben gekregen of verwijderd zijn.
+- Vergeet niet [je instellingen te exporteren](ExportImportSettings.md). Als je ze na de update weer importeert, kies je of de pompinstellingen ook vervangen worden.
 
 ## AAPS bijwerken door in de browser te bouwen
 
 Heb je je AAPS app al eerder in de browser gebouwd? Volg de instructies voor de manier die je hebt gebruikt:
 
-- **AAPS Builder**: you build from the **Build AAPS** page of your private repository (usually named `my-aaps`) and download the app from GitHub. Follow [Updating AAPS with AAPS Builder](#aaps-builder-updates). Er is geen fork om te synchroniseren.
-- **Fork and preparation file**: you run the **AAPS-CI** workflow in your own copy (fork) of AndroidAPS, a repository named `AndroidAPS` in your GitHub account, and the app lands in your Google Drive. Follow [Update with a browser (fork)](./UpdateBrowserBuild.md).
+- **AAPS Builder**: je bouwt vanaf de pagina **Build AAPS** van je privé-repository (meestal `my-aaps` genoemd) en downloadt de app van GitHub. Volg [AAPS bijwerken met AAPS Builder](#aaps-builder-updates). Er is geen fork om te synchroniseren.
+- **Fork en voorbereidingsbestand**: je start de workflow **AAPS-CI** in je eigen kopie (fork) van AndroidAPS, een repository met de naam `AndroidAPS` in je GitHub-account, en de app komt in je Google Drive terecht. Volg [Bijwerken met een browser (fork)](./UpdateBrowserBuild.md).
 
 ## AAPS bijwerken met Android Studio
 
@@ -30,14 +30,14 @@ Gebruik [dezelfde instructies](../SettingUpAaps/CLIBuild.md) als toen je AAPS ee
 
 (Update-to-new-version-check-aaps-version-on-phone)=
 
-## After the update
+## Na de update
 
-These steps are the same for every build method. Kijk in de [Release notes](../Maintenance/ReleaseNotes.md) of er speciale instructies zijn na de update.
+Deze stappen zijn hetzelfde voor elke manier van bouwen. Kijk in de [Release notes](../Maintenance/ReleaseNotes.md) of er speciale instructies zijn na de update.
 
 Nadat je de nieuwe apk hebt geïnstalleerd:
 
-- you can check the **AAPS** version on your phone by opening the **menu** (☰) on the top left and then **About** (as per the screenshot below). The current **AAPS** version can be viewed;
-- make sure you have imported your settings; and
-- please check your **AAPS** settings under **Settings** and ensure these remain accurate.
+- je kunt de versie van **AAPS** op je telefoon controleren: open linksboven het **menu** (☰) en kies dan **Over** (zie de schermafbeelding hieronder). kun je de huidige versie van **AAPS** bekijken;
+- zorg dat je je instellingen hebt geïmporteerd; en
+- controleer je instellingen van **AAPS** onder **Instellingen** en zorg dat ze nog kloppen.
 
 ![Venster Over met de geïnstalleerde AAPS-versie](../images/update/about_dialog_version.png)
