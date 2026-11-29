@@ -1,7 +1,7 @@
 (global-search)=
-# Global search
+# 全局搜索
 
-**AAPS** v4 has a **global search** box at the top of the main screen. Type a word and it looks across the whole app at once — plugins, dialogs, settings screens, individual preferences — and, if you are online, the **AndroidAPS documentation** too. It is the fastest way to jump to a setting or screen without remembering where it lives.
+**AAPS** v4 在主界面顶部有一个**全局搜索**框。输入一个词，它会同时在整个应用中查找——插件、对话框、设置界面、单个首选项——如果您在线，还会查找 **AndroidAPS 文档**。这是不用记住位置就能直接跳到某个设置或界面的最快方法。
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,87 +10,87 @@
 
 ---
 
-## Opening search
+## 打开搜索
 
-Tap the **🔍 Search** field at the top of the **Overview** (next to the ☰ menu). Start typing and results appear as you type (after a short pause), grouped by category:
+点击**主界面**顶部（☰ 菜单旁边）的 **🔍 搜索** 栏。开始输入后，结果会随着输入出现（稍等片刻后），并按类别分组：
 
-![Global search results, grouped by category](../images/v4/Search/search_results.png)
+![全局搜索结果，按类别分组](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+当搜索框为空时，**AAPS** 会显示您的**最近搜索**，最新的在前（最多十条）。点击其中一条可再次运行该搜索，或点击行末的 **✕**，只从列表中移除该搜索。只有当您打开某次搜索的一个结果时，该搜索才会被加入列表，因此输入了一半的词不会被保留。该列表只存储在这部手机上：它不包含在设置导出中，也不会发送到 **AAPSClient**。
 
-Clear the box with the **✕**, or close search with the device **Back** button.
-
----
-
-## Search in English *or* your own language
-
-This is the part worth knowing: search matches against **both** the text in your **selected language** **and** the original **English** text.
-
-- If your app is in, say, German or Czech, you can type the **localized** word **or** the **English** word — either finds the setting.
-- A match on the **localized** title ranks highest, then the **English** title, then the localized and English **descriptions**.
-- Matching ignores **accents/diacritics** (so *ů* matches *u*, *é* matches *e*) and is **case-insensitive**.
-
-This means a guide or forum post written in English still leads you to the right setting even when your phone shows everything translated.
+用 **✕** 清空搜索框，或用设备的 **返回** 按钮关闭搜索。
 
 ---
 
-## What search covers
+## 用英文*或*您自己的语言搜索
 
-Results are grouped into these categories:
+这一点值得了解：搜索会**同时**匹配您**所选语言**的文字**和**原始的**英文**文字。
 
-- **Plugins** — every plugin visible in your build (the same ones listed under [Configuration](../SettingUpAaps/ConfigBuilder.md)). Each plugin row carries its **enable switch**, so you can enable or disable a plugin right from the results — tapping the row of a disabled (toggleable) plugin enables it.
-- **Dialogs** — the treatment/action and management screens (Bolus wizard, Insulin, Extended bolus, Calibration, Temp Target, Profile, …). Screens that don't apply to your build are left out (for example *Pair with master* on a master, *Authorized clients* on a client).
-- **Preference categories** — the settings **screens** and sub-screens, both built-in (General, Appearance, Protection, Alerts, Maintenance, …) and from plugins, plus the small settings groups reached from dialogs (Fill buttons, Insulin/Carbs button steps, status-light thresholds, wizard settings, …).
-- **Preferences** — every **individual setting** that has a title. These are filtered to your build/mode, so you only see settings that actually apply (APS / NSClient / pump-control).
-- **Documentation** — pages from the online **AndroidAPS docs** (see below).
+- 例如，如果您的应用是德语或捷克语，您可以输入**本地化**的词**或****英文**词——两者都能找到该设置。
+- 匹配**本地化**标题的结果排在最前面，其次是**英文**标题，然后是本地化和英文的**描述**。
+- 匹配时忽略**重音/变音符号**（因此 *ů* 匹配 *u*，*é* 匹配 *e*），并且**不区分大小写**。
+
+这意味着，即使您的手机把所有内容都显示为翻译后的文字，用英文写的指南或论坛帖子仍能带您找到正确的设置。
+
+---
+
+## 搜索的范围
+
+结果分为以下类别：
+
+- **插件**——您的构建版本中可见的每个插件（与[配置](../SettingUpAaps/ConfigBuilder.md)中列出的相同）。每个插件行都带有**启用开关**，因此您可以直接在结果中启用或禁用插件——点击已禁用的（可切换的）插件所在的行会启用它。
+- **对话框**——治疗/操作界面和管理界面（大剂量向导、胰岛素、扩展大剂量、校准、临时目标、配置文件……）。不适用于您的构建版本的界面不会显示（例如主机上的*与主机配对*，客户端上的*已授权的客户端*）。
+- **首选项类别**——设置**界面**及其子界面，包括内置的（一般、外观、保护、警报、维护……）和来自插件的，还有从对话框进入的小设置组（填充按钮、胰岛素/碳水化合物按钮步长、状态指示灯阈值、向导设置……）。
+- **首选项设置**——每个有标题的**单项设置**。这些会按您的构建版本/模式进行筛选，因此您只会看到真正适用的设置（APS / NSClient / 泵控制）。
+- **文档**——来自在线 **AndroidAPS 文档** 的页面（见下文）。
 
 ```{admonition} Settings that belong to a disabled plugin
 :class: note
-A preference whose plugin is currently **disabled** still shows up — **greyed out** and not tappable — with a *“Plugin … disabled”* note, so you can tell the setting exists and which plugin to enable to reach it.
+插件当前已 **禁用** 的首选项仍会显示——**显示为灰色**、不能点击——并带有 *“插件 … 已禁用”* 的提示，因此您可以知道该设置存在，以及需要启用哪个插件才能使用它。
 
-![A greyed-out setting from a disabled plugin](../images/v4/Search/search_disabled_plugin.png)
+![已禁用插件中显示为灰色的设置](../images/v4/Search/search_disabled_plugin.png)
 ```
 
 ---
 
-## Documentation results (online)
+## 文档结果（在线）
 
-While the local search runs, **AAPS** also queries the official **AndroidAPS documentation** (hosted on ReadTheDocs) in parallel. Matching pages appear in a **Documentation** group at the bottom, each with a 📖 icon, the section title and a short snippet:
+在本地搜索运行的同时，**AAPS** 还会并行查询官方的 **AndroidAPS 文档**（托管在 ReadTheDocs 上）。匹配的页面会出现在底部的**文档**组中，每个页面都带有 📖 图标、章节标题和一小段摘要：
 
-![Documentation (wiki) results with snippets](../images/v4/Search/search_documentation.png)
+![带摘要的文档（wiki）结果](../images/v4/Search/search_documentation.png)
 
-- If the documentation is translated into your app language, **AAPS** searches the translated pages and the English pages at the same time. Pages in your language come first, then the English pages that were not already found.
-- Tapping a documentation result opens that page in your **browser**.
-- Documentation search needs **internet** — when you are offline you get a *“Documentation search requires internet connection”* note instead, and the local (in-app) results still work normally.
-
----
-
-## Opening a result
-
-Tap a result to go straight to it:
-
-- **Plugin** → opens that plugin.
-- **Dialog** → opens that screen or dialog.
-- **Preference category** → opens that settings screen.
-- **Preference** → opens the setting **in place** (jumps to it within its screen).
-- **Documentation** → opens the page in your browser.
-
-Opening settings and protected actions still respects your **[protection](#Preferences-protection)** (PIN/password), exactly as it would if you had navigated there by hand. After you act on a result you can press **Back** to return to your search results.
+- 如果文档已翻译成您的应用语言，**AAPS** 会同时搜索翻译后的页面和英文页面。您的语言的页面排在前面，然后是尚未找到的英文页面。
+- 点击文档结果会在您的**浏览器**中打开该页面。
+- 文档搜索需要**互联网**——离线时您会看到 *“文档搜索需要互联网连接”* 的提示，而本地（应用内）结果仍能正常使用。
 
 ---
 
-## Power-user shortcuts
+## 打开结果
 
-Two special queries list a whole category at once:
+点击结果即可直接跳转：
 
-- `%PLUGINS%` — list **all** plugins.
-- `%DIALOGS%` — list **all** dialogs/action screens.
+- **插件** → 打开该插件。
+- **对话框** → 打开该界面或对话框。
+- **首选项类别** → 打开该设置界面。
+- **首选项设置** → **直接定位**到该设置（在其所在界面中跳到它）。
+- **文档** → 在浏览器中打开该页面。
+
+打开设置和受保护的操作时，仍然遵守您的 **[保护](#Preferences-protection)**（PIN 码/密码），与您手动进入时完全一样。处理完结果后，您可以按 **返回** 回到搜索结果。
+
+---
+
+## 高级用户快捷方式
+
+有两个特殊的搜索词可以一次列出整个类别：
+
+- `%PLUGINS%`——列出**所有**插件。
+- `%DIALOGS%`——列出**所有**对话框/操作界面。
 
 ---
 
 ```{admonition} The index stays current
 :class: note
-The search index is built the first time you search and kept ready after that. It is rebuilt automatically when you **enable/disable a plugin** or **change the app language**, so results always reflect your current setup.
+搜索索引在您第一次搜索时建立，之后会一直保持就绪。当您 **启用/禁用插件** 或 **更改应用语言** 时，索引会自动重建，因此结果总是反映您当前的设置。
 ```
 
 ---
