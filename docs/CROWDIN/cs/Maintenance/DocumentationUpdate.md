@@ -97,175 +97,175 @@ Dokumentace AAPS 3.1 je k dispozici [zde](https://androidaps.readthedocs.io/en/3
 ***
 
 ```{dropdown} Older updates (2019 to 2022)
-**February 2022**
+**Únor 2022**
 
-- [BG quality warning sign](#aaps-screens-bg-warning-sign) @tanja
-- [Medtronic pump update](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
-- [Necessary checks after update to AAPS 3.0](Update3_0.md) @tanja
+- [Varovná značka kvality glykémie](#aaps-screens-bg-warning-sign) @tanja
+- [Aktualizace pumpy Medtronic](../CompatiblePumps/MedtronicPump.md) @dottedfingertips
+- [Nutné kontroly po aktualizaci na AAPS 3.0](Update3_0.md) @tanja
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) @Freloner @robertrub @vanelsberg
-- Update docs for AAPS 3.0 (partly) @xJoe
-- [Wear OS for AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
+- Aktualizace dokumentace pro AAPS 3.0 (částečně) @xJoe
+- [Wear OS pro AAPS 3.0](../WearOS/WearOsSmartwatch.md) @peterleimbach
 
-**January 2022**
+**Leden 2022**
 
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md) - update @tanja
+- [Řešení problémů s Android Studiem](../GettingHelp/TroubleshootingAndroidStudio.md) – aktualizace @tanja
 
-**December 2021**
+**Prosinec 2021**
 
-- [Building the APK](../SettingUpAaps/BuildingAaps.md) - update Android Studio Arctic Fox | 2020.3.1 @tanja
-- [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) information added @MilosKozak
+- [Sestavení APK](../SettingUpAaps/BuildingAaps.md) – aktualizace na Android Studio Arctic Fox | 2020.3.1 @tanja
+- Přidány informace o [Dana-i](../CompatiblePumps/DanaRS-Insulin-Pump.md) @MilosKozak
 
-**November 2021**
+**Listopad 2021**
 
-- Best practices for calibrating a Libre 2 sensor
-- [ISF](../UsefulLinks/FAQ.md) reformulation of impact
-- Update [troubleshooting Android studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- Removed patched [Dexcom](../CompatibleCgms/DexcomG6.md) app as it is obsolete
+- Doporučený postup pro kalibraci senzoru Libre 2
+- [ISF](../UsefulLinks/FAQ.md) – nové vysvětlení vlivu
+- Aktualizace stránky [Řešení problémů s Android Studiem](../GettingHelp/TroubleshootingAndroidStudio.md)
+- Odstraněna upravená aplikace [Dexcom](../CompatibleCgms/DexcomG6.md), protože je zastaralá
 
-**October 2021**
+**Říjen 2021**
 
-- [Release notes](ReleaseNotes.md) AAPS 3.0 beta
+- [Poznámky k vydání](ReleaseNotes.md) AAPS 3.0 beta
 
-**September 2021**
+**Září 2021**
 
-- Recommended computer specification to [build AAPS app](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
+- Doporučená specifikace počítače pro [sestavení aplikace AAPS](#Building-APK-recommended-specification-of-computer-for-building-apk-file)
 
-**June 2021**
+**Červen 2021**
 
-- [Watchface sideload](../WearOS/WearOsSmartwatch.md)
+- [Ruční instalace ciferníku (sideload)](../WearOS/WearOsSmartwatch.md)
 
-**April 2021**
+**Duben 2021**
 
-- List of [communication devices](#CompatiblePumps-additional-communication-device) for Omnipod and Medtronic pumps
-- AAPS predictions in [Nightscout](#Nightscout-manual-nightscout-setup)
+- Seznam [komunikačních zařízení](#CompatiblePumps-additional-communication-device) pro pumpy Omnipod a Medtronic
+- Predikce AAPS v [Nightscoutu](#Nightscout-manual-nightscout-setup)
 
-**March 2021**
+**Březen 2021**
 
-- Dev communication moved from gitter to [discord](https://discord.gg/4fQUWHZ4Mw)
+- Komunikace vývojářů se přesunula z gitteru na [discord](https://discord.gg/4fQUWHZ4Mw)
 
-**February 2021**
+**Únor 2021**
 
-- New navigation bar and [language switch](../NavigateDoc/ChangeLanguageVersion.md)
+- Nový navigační panel a [přepínač jazyka](../NavigateDoc/ChangeLanguageVersion.md)
 
-**January 2021**
+**Leden 2021**
 
-- [Action tab](#screens-action-tab) - more details on page 'AAPS screens'
-- Dexcom G6 with [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
-- Libre smart reader [battery level](#screens-sensor-level-battery)
-- [Objectives](#objectives-objective3) - new questions
-- Other [new AAPS 2.8.0 functions](#Releasenotes-version-2-8-0)
+- [Karta Akce](#screens-action-tab) – více podrobností na stránce „Obrazovky AAPS“
+- Dexcom G6 s aplikací [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app)
+- [Stav baterie](#screens-sensor-level-battery) čtečky Libre smart reader
+- [Cíle](#objectives-objective3) – nové otázky
+- Další [nové funkce AAPS 2.8.0](#Releasenotes-version-2-8-0)
 
-**December 2020**
+**Prosinec 2020**
 
-- [Libre 2](../CompatibleCgms/Libre2.md) - patched app does not work with US sensors
-- [OpenAPS hard-coded limits](#Open-APS-features-overview-of-hard-coded-limits)
-- Sony Smartwatch 3 Manual Installation of Google Play Service
+- [Libre 2](../CompatibleCgms/Libre2.md) – upravená aplikace nefunguje se senzory z USA
+- [Pevně naprogramované limity OpenAPS](#Open-APS-features-overview-of-hard-coded-limits)
+- Sony Smartwatch 3 – ruční instalace služeb Google Play
 
-**October 2020**
+**Říjen 2020**
 
-- Accu-Chek Combo - update [time adjustment daylight savings time](#time-adjustment-daylight-savings-time-dst)
-- Accu-Chek Insight - Option to [upload absolute values](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- Logs - more details about [folder location](../GettingHelp/AccessingLogFiles.md)
-- Omnipod Eros - status update
-- [SMS commands - time sync](../RemoteFeatures/SMSCommands.md)
+- Accu-Chek Combo – aktualizace [úpravy času při změně na letní čas](#time-adjustment-daylight-savings-time-dst)
+- Accu-Chek Insight – možnost [nahrávat absolutní hodnoty](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- Záznamy (logy) – více podrobností o [umístění složky](../GettingHelp/AccessingLogFiles.md)
+- Omnipod Eros – aktuální stav
+- [SMS příkazy – synchronizace času](../RemoteFeatures/SMSCommands.md)
 
-**September 2020**
+**Září 2020**
 
-- Major update for new AAPS version 2.7
-- For details see the [release notes](#Releasenotes-version-2-7-0)
+- Velká aktualizace pro novou verzi AAPS 2.7
+- Podrobnosti najdete v [poznámkách k vydání](#Releasenotes-version-2-7-0)
 
-**June 2020**
+**Červen 2020**
 
-- Libre 2 - more details patched Libre Link app & use of Bluetooth transmitters
-- [Time zone traveling](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) with Libre 2
+- Libre 2 – více podrobností o upravené aplikaci Libre Link a o používání vysílačů Bluetooth
+- [Cestování přes časová pásma](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) s Libre 2
 
-**May 2020**
+**Květen 2020**
 
-- [Extended bolus only for Dana + Insight pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Insight deactivate vibration](#Accu-Chek-Insight-Pump-vibration) (firmware 3.x only)
-- [Minimal request rate](#Preferences-minimal-request-change) to reduce number of notifications in open loop mode
-- Patched Libre Link app - check if correctly patched
-- [Prediction lines](#aaps-screens-prediction-lines) - more details
+- [Prodloužený bolus jen pro pumpy Dana a Insight](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Vypnutí vibrací u Insight](#Accu-Chek-Insight-Pump-vibration) (jen firmware 3.x)
+- [Minimální změna požadavku](#Preferences-minimal-request-change) pro menší počet oznámení v režimu otevřené smyčky
+- Upravená aplikace Libre Link – kontrola, zda je správně upravená
+- [Predikční křivky](#aaps-screens-prediction-lines) – více podrobností
 
-**April 2020**
+**Duben 2020**
 
-- Backdate insulin (i.e. given by syringe)
-- Android 6 support will be discontinued in next master version
+- Zpětné zadání inzulínu (tj. podaného stříkačkou)
+- Podpora Androidu 6 skončí v příští verzi master
 
-**March 2020**
+**Březen 2020**
 
-- [Build apk with Android Studio 3.6.1](../SettingUpAaps/BuildingAaps.md)
-- [DanaRS with firmware v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **cannot currently be used with AAPS!**
-- [Extended bolus and switch to open loop](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [Update apk with Android Studio 3.6.1](../Maintenance/UpdateToNewVersion.md)
+- [Sestavení APK v Android Studiu 3.6.1](../SettingUpAaps/BuildingAaps.md)
+- [DanaRS s firmwarem v3](../CompatiblePumps/DanaRS-Insulin-Pump.md) **zatím nelze s AAPS používat!**
+- [Prodloužený bolus a přepnutí na otevřenou smyčku](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Aktualizace APK v Android Studiu 3.6.1](../Maintenance/UpdateToNewVersion.md)
 
-**February 2020**
+**Únor 2020**
 
-- Automation caveats
-- [Autosens](#Open-APS-features-autosens) - short explanation
-- Careportal alternatives
-- [Extended bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) feature - closed loop will be disabled
-- New [Local Profile plugin](../SettingUpAaps/ConfigBuilder.md)
-- Sample Setup - update Dexcom G6
-- [Version 2.6.0](#Releasenotes-version-2-6-0) - major new features
-- [Wear complications](../WearOS/WearOsSmartwatch.md)
+- Upozornění k automatizaci
+- [Autosens](#Open-APS-features-autosens) – krátké vysvětlení
+- Alternativy k Péči
+- Funkce [Prodloužený bolus](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) – uzavřená smyčka bude vypnuta
+- Nový [plugin Lokální profil](../SettingUpAaps/ConfigBuilder.md)
+- Ukázkové nastavení – aktualizace Dexcom G6
+- [Verze 2.6.0](#Releasenotes-version-2-6-0) – velké nové funkce
+- [Komplikace pro Wear](../WearOS/WearOsSmartwatch.md)
 
-**January 2020**
+**Leden 2020**
 
-- [Manual carb correction](#screens-bolus-carbs) for faulty carb entries
-- [Image size](../SupportingAaps/HowToEditTheDocs.md) when editing docs
+- [Ruční oprava sacharidů](#screens-bolus-carbs) pro chybně zadané sacharidy
+- [Velikost obrázků](../SupportingAaps/HowToEditTheDocs.md) při úpravách dokumentace
 
-**December 2019**
+**Prosinec 2019**
 
-- [Android Auto](../RemoteFeatures/AndroidAuto.md) - setup with screenshots
-- [Accu-Chek Insight & Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) - workaround for usage
-- [Glimp](#Config-Builder-bg-source) - version 4.15.57 and newer supported
-- [Watchfaces](../WearOS/WearOsSmartwatch.md) - major update, way more details
-- [Watchface complications](#Watchfaces-complications) - use your favorite watchface with AAPS data
+- [Android Auto](../RemoteFeatures/AndroidAuto.md) – nastavení se snímky obrazovky
+- [Accu-Chek Insight a Autotune](#Accu-Chek-Insight-Pump-settings-in-aaps) – jak je přesto používat
+- [Glimp](#Config-Builder-bg-source) – podporována verze 4.15.57 a novější
+- [Ciferníky](../WearOS/WearOsSmartwatch.md) – velká aktualizace, mnohem více podrobností
+- [Komplikace ciferníku](#Watchfaces-complications) – používejte svůj oblíbený ciferník s daty z AAPS
 
-**November 2019**
+**Listopad 2019**
 
-- [Automation - deactivate when disabling loop](../DailyLifeWithAaps/Automations.md)
-- [Dexcom G6 replace transmitter update](#xdrip-replace-transmitter)
-- [Extended bolus - why they do not work in a loop context](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
-- [FAQ - sports](#FAQ-sports)
-- [Homescreen - lines on graph](#aaps-screens-main-graph)
-- [Insight - Disable absolute values in NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [Medtronic pump - possible double entries](../CompatiblePumps/MedtronicPump.md)
-- [New Freestyle Libre 2 tutorial](../CompatibleCgms/Libre2.md)
-- [Profile switch with percentage - example](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
-- [SMS commands update](../RemoteFeatures/SMSCommands.md)
-- [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
-- [Troubleshooting - link collection](../GettingHelp/GeneralTroubleshooting.md)
-- Update - quick walk-through for experienced users
-- Docs - update [edit](#edit-the-docs-code-syntax) and [translation](#translations-translation-of-the-documentation).
+- [Automatizace – vypnutí při zakázání smyčky](../DailyLifeWithAaps/Automations.md)
+- [Dexcom G6 – aktualizace výměny vysílače](#xdrip-replace-transmitter)
+- [Prodloužený bolus – proč nefunguje se smyčkou](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
+- [Časté dotazy – sport](#FAQ-sports)
+- [Hlavní obrazovka – křivky v grafu](#aaps-screens-main-graph)
+- [Insight – vypnutí absolutních hodnot v NS Client](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [Pumpa Medtronic – možné zdvojené záznamy](../CompatiblePumps/MedtronicPump.md)
+- [Nový návod pro Freestyle Libre 2](../CompatibleCgms/Libre2.md)
+- [Přepnutí profilu s procentem – příklad](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
+- [Aktualizace SMS příkazů](../RemoteFeatures/SMSCommands.md)
+- [Řešení problémů s Android Studiem](../GettingHelp/TroubleshootingAndroidStudio.md)
+- [Řešení problémů – sbírka odkazů](../GettingHelp/GeneralTroubleshooting.md)
+- Aktualizace – rychlý přehled pro zkušené uživatele
+- Dokumentace – aktualizace stránek [úpravy](#edit-the-docs-code-syntax) a [překladu](#translations-translation-of-the-documentation).
 
-**October 2019**
+**Říjen 2019**
 
-- [AAPS version 2.5](#Releasenotes-version-2-5-0) updates (especially on [update page](../Maintenance/UpdateToNewVersion.md))
-- [Accu-Chek Insight - log options](#Accu-Chek-Insight-Pump-settings-in-aaps)
-- [COB calculation on separate page](../DailyLifeWithAaps/CobCalculation.md)
-- [COB - wrong COB value detection](#CobCalculation-detection-of-wrong-cob-values)
-- [Dexcom G6 specific troubleshooting](#DexcomG6-troubleshooting-g6)
-- [Objectives update version 2.5](../SettingUpAaps/CompletingTheObjectives.md)
-- [Preferences update](../SettingUpAaps/Preferences.md)
-- [SGLT-2 inhibitors - do not use when looping](#PreparingForAaps-no-sglt-2-inhibitors)
-- [SMS Commands Troubleshooting](#SMSCommands-troubleshooting)
-- [xDrip - update G6 transmitter replacement](#xdrip-replace-transmitter)
+- Aktualizace pro [AAPS verze 2.5](#Releasenotes-version-2-5-0) (hlavně na [stránce o aktualizaci](../Maintenance/UpdateToNewVersion.md))
+- [Accu-Chek Insight – možnosti záznamů (logů)](#Accu-Chek-Insight-Pump-settings-in-aaps)
+- [Kalkulace COB na samostatné stránce](../DailyLifeWithAaps/CobCalculation.md)
+- [COB – detekce chybné hodnoty COB](#CobCalculation-detection-of-wrong-cob-values)
+- [Řešení problémů specifických pro Dexcom G6](#DexcomG6-troubleshooting-g6)
+- [Aktualizace cílů pro verzi 2.5](../SettingUpAaps/CompletingTheObjectives.md)
+- [Aktualizace předvoleb](../SettingUpAaps/Preferences.md)
+- [Inhibitory SGLT-2 – nepoužívat při smyčce](#PreparingForAaps-no-sglt-2-inhibitors)
+- [Řešení problémů se SMS příkazy](#SMSCommands-troubleshooting)
+- [xDrip – aktualizace výměny vysílače G6](#xdrip-replace-transmitter)
 
-**September 2019**
+**Září 2019**
 
 - [Automate](../DailyLifeWithAaps/Automations.md)
-- [Bolus calculator](#AapsScreens-wrong-cob-detection) - slow carb absorption
-- [Nightscout security](#Nightscout-security-considerations)
-- [Profile timeshift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (more details)
-- [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md)
-- [What is a closed loop system?](#Introduction-what-does-hybrid-closed-loop-mean)
+- [Bolusová kalkulačka](#AapsScreens-wrong-cob-detection) – pomalé vstřebávání sacharidů
+- [Zabezpečení Nightscoutu](#Nightscout-security-considerations)
+- [Posun času profilu](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) (více podrobností)
+- [Vzdálený dohled](../RemoteFeatures/RemoteMonitoring.md)
+- [Co je systém uzavřené smyčky?](#Introduction-what-does-hybrid-closed-loop-mean)
 
-**August 2019**
+**Srpen 2019**
 
-- Dexcom G6 patched app region
-- [Dexcom G6 new transmitter](#xdrip-connect-g6-transmitter-for-the-first-time) ("firefly" / 8G...)
-- What do I need? - new structure & additional information
-- New structure
+- Region upravené aplikace Dexcom G6
+- [Nový vysílač Dexcom G6](#xdrip-connect-g6-transmitter-for-the-first-time) („firefly“ / 8G...)
+- Co potřebuji? - nová struktura a další informace
+- Nová struktura
 ```
