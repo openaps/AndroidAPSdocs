@@ -6,7 +6,7 @@
 חשוב לדעת: בניגוד ל-G6, המערכות G7, ONE+ ו-Stelo אינן מחליקות את הערכים, לא באפליקציה ולא במקלט. [לפרטים נוספים על כך](https://www.dexcom.com/en-us/faqs/why-does-past-cgm-data-look-different-from-past-data-on-receiver-and-follow-app).
 
 ```{admonition} Smoothing method 
-Read [Smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) suggestions to use for Dexcom G7/ONE+/Stelo
+קראו את ההצעות ל[שיטת החלקה](../CompatibleCgms/SmoothingBloodGlucoseData.md) לשימוש עם Dexcom G7/ONE+/Stelo
 ```
 
 ## 1. xDrip (חיבור ישיר ל-G7, ONE+ או Stelo)
@@ -21,15 +21,15 @@ Read [Smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) suggesti
 
 ```{admonition} Old app version
 :class: warning
-Dexcom BYODA is now a very old version of the app and cannot be updated. לא זמין עבור ONE+ או Stelo.
+Dexcom BYODA היא כעת גרסה ישנה מאוד של האפליקציה ולא ניתן לעדכן אותה. לא זמין עבור ONE+ או Stelo.
 ```
 
 -   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) תומכת בשידור מקומי אל AAPS
 
--   This app lets you use your Dexcom G7 with any Android smartphone.
--   Uninstall the original Dexcom app
--   Install the downloaded apk
--   Enter sensor code in patched app
+-   אפליקציה זו מאפשרת להשתמש ב-Dexcom G7 עם כל טלפון Android חכם.
+-   הסירו את אפליקציית Dexcom המקורית
+-   התקינו את קובץ ה-apk שהורדתם
+-   הזינו את קוד החיישן באפליקציה המתוקנת
 -   לאחר זמן קצר, BYODA אמורה לקלוט את אות החיישן.
 
 (DexcomG7-xdrip-companion-app)=
@@ -92,17 +92,17 @@ Dexcom BYODA is now a very old version of the app and cannot be updated. לא ז
 
 נדרשת גרסה 9.0+
 
-- Disable the app previously connected to the sensor: Uninstall the app or use "Force Stop." Disable "Nearby Devices" permission in app settings. Restrict the app's battery usage.
+- השביתו את האפליקציה שהייתה מחוברת קודם לחיישן: הסירו אותה או השתמשו ב-"Force Stop". השביתו את ההרשאה "Nearby Devices" בהגדרות האפליקציה. הגבילו את שימוש האפליקציה בסוללה.
 
-- Forget the sensor in Bluetooth settings: In Android settings, find the sensor in bonded devices and select "Forget." Dexcom G7 sensor names start with DXCM.
+- בטלו את שיוך החיישן בהגדרות Bluetooth: בהגדרות Android, מצאו את החיישן במכשירים המשויכים ובחרו "Forget". שמות חיישני Dexcom G7 מתחילים ב-DXCM.
 
-- Avoid interference from other sensors: Keep old Dexcom sensors out of Bluetooth range.
+- מנעו הפרעות מחיישנים אחרים: הרחיקו חיישני Dexcom ישנים מטווח Bluetooth.
 
-- Connect the G7 sensor to Juggluco: Open Juggluco → Left menu → Photo. Scan the data matrix on the G7 sensor's applicator. Wait up to 5 minutes for Juggluco to find the sensor.
+- חברו את חיישן G7 ל-Juggluco: פתחו Juggluco → התפריט השמאלי → Photo. סרקו את קוד ה-data matrix שעל מתקן ההחדרה של חיישן G7. המתינו עד 5 דקות עד ש-Juggluco ימצא את החיישן.
 
-- Pairing requirements: Agree to pair the sensor with Juggluco. Ensure the screen isn’t locked during pairing. If pairing fails, wait 5 minutes before trying again.
+- דרישות צימוד: אשרו את צימוד החיישן ל-Juggluco. ודאו שהמסך אינו נעול בזמן הצימוד. אם הצימוד נכשל, המתינו 5 דקות לפני שתנסו שוב.
 
-- Exception: Wear OS watches can bond without pressing an agree button.
+- חריג: שעוני Wear OS יכולים לבצע שיוך ללא לחיצה על לחצן אישור.
 
 (DexcomG7-notification-reader)=
 
