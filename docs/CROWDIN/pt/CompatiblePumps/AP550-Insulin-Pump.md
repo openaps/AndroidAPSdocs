@@ -1,310 +1,310 @@
-# AP550 Insulin Pump
+# Bomba de insulina AP550
 
-_Insulin Pump uAP 550S_
+_Bomba de insulina uAP 550S_
 
-_These instructions are for configuring AAPS and your pump if you use uAP 550S. The driver talks to the pump over Bluetooth LE._
+_Estas instruções servem para configurar o AAPS e a sua bomba, se usar a uAP 550S. O controlador comunica com a bomba por Bluetooth LE._
 
-The pump runs on standard **AAA batteries**.
+A bomba funciona com **pilhas AAA** normais.
 
 (AP550-Insulin-Pump-pairing-pump)=
 ## Emparelhar a bomba
 
-* On the AAPS homescreen press the hamburger menu on the top left corner and go to **Config Builder**.
-* In the pump section select **AP550**. ![AAPS AP550 configure builder](../images/AP550/configureBuilder.jpg)
-* The AP550 overview screen opens. Tap the connection card which says **"Insulin pump not bound"**. You can also click the bottom botton **"Pair"**
+* No ecrã inicial do AAPS, prima o menu (três linhas) no canto superior esquerdo e vá a **Configuração**.
+* Na secção da bomba, selecione **AP550**. ![Configuração do AAPS para a AP550](../images/AP550/configureBuilder.jpg)
+* Abre-se o ecrã de resumo da AP550. Toque no cartão de ligação que diz **«Bomba de insulina não associada»**. Também pode premir o botão **«Emparelhar»** em baixo
 
-  ![AAPS AP550 overview, not paired](../images/AP550/unbound.jpg)
+  ![Resumo da AP550, não emparelhada](../images/AP550/unbound.jpg)
 
-* The pair wizard starts. You can find the pump in two ways:
+* O assistente de emparelhamento começa. Pode encontrar a bomba de duas formas:
 
-  1. **Scan** — the wizard scans for nearby pumps for 15 seconds and lists them by name and serial number(The pump serial number is on the back label.). Tap your pump in the list.
-  2. **QR code** — tap "QR code scan" and point the camera at the QR code on the **back of the pump**. The QR code holds the model and serial number. AAPS then scans until it finds the pump with this serial number.
+  1. **Procurar** — o assistente procura bombas próximas durante 15 segundos e mostra-as por nome e número de série (o número de série da bomba está na etiqueta da parte de trás). Toque na sua bomba na lista.
+  2. **Código QR** — toque em «Ler código QR» e aponte a câmara para o código QR na **parte de trás da bomba**. O código QR contém o modelo e o número de série. Depois, o AAPS procura até encontrar a bomba com este número de série.
 
-  ![AP550 pair wizard, scan](../images/AP550/pair.jpg)
+  ![Assistente de emparelhamento da AP550, procura](../images/AP550/pair.jpg)
 
-* AAPS connects to the pump ("Bluetooth is connecting...").
-* **Enter the 6-digit pairing code shown on the pump.** You must also confirm the code on the pump. This works like a normal Bluetooth pairing, for example phone and car audio. ![AP550 enter the pairing code](../images/AP550/Enter_pairing_code.jpg)
-* If the code is wrong you can try once more. After a second wrong code the link drops and you start again at the scan step.
-* When pairing succeeds you see "Pump pair successes". Press OK to return to the overview.
+* O AAPS liga-se à bomba («O Bluetooth está a ligar...»).
+* **Introduza o código de emparelhamento de 6 dígitos que aparece na bomba.** Também tem de confirmar o código na bomba. Funciona como um emparelhamento Bluetooth normal, por exemplo entre o telefone e o rádio do carro. ![AP550, introduzir o código de emparelhamento](../images/AP550/Enter_pairing_code.jpg)
+* Se o código estiver errado, pode tentar mais uma vez. Depois de um segundo código errado, a ligação cai e começa de novo no passo de procura.
+* Quando o emparelhamento tem sucesso, aparece «Emparelhamento da bomba concluído». Prima OK para voltar ao resumo.
 
-## Operating the pump
+## Utilizar a bomba
 
-The default password to enter the menu on the pump is **211**.
+A senha predefinida para entrar no menu da bomba é **211**.
 
 
-### Unlocking the pump
+### Desbloquear a bomba
 
-1. **Double-tap the circle on the screen** to wake the screen up.
-2. Tap the **unlock button**.
-3. **Swipe up** to unlock. ![AP550 unlock the pump](../images/AP550/unlock_the_pump.jpg)
+1. **Toque duas vezes no círculo do ecrã** para acordar o ecrã.
+2. Toque no **botão de desbloqueio**.
+3. **Deslize para cima** para desbloquear. ![AP550, desbloquear a bomba](../images/AP550/unlock_the_pump.jpg)
 
-### Pump buttons
+### Botões da bomba
 
-The table below lists the common buttons on the AP550 pump and what each one does. A single screenshot may show several buttons at once; in that case the image spans multiple rows and each button gets its own description row.
+A tabela abaixo mostra os botões comuns da bomba AP550 e o que faz cada um. Uma imagem pode mostrar vários botões ao mesmo tempo; nesse caso, a imagem ocupa várias linhas e cada botão tem a sua própria linha de descrição.
 
 <table>
   <tr>
-    <th>Button</th>
+    <th>Botão</th>
     <th>Descrição</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="buttons"></td>
-    <td>1: Stop pump Injection</td>
+    <td rowspan="4"><img src="../images/AP550/page-1.jpg" alt="botões"></td>
+    <td>1: Stop pump Injection (parar a injeção da bomba)</td>
   </tr>
-  <tr><td>2: bolus</td></tr>
-  <tr><td>3: basal</td></tr>
-  <tr><td>4: Change the infusion set</td></tr>
+  <tr><td>2: bolus (bólus)</td></tr>
+  <tr><td>3: basal (basal)</td></tr>
+  <tr><td>4: Change the infusion set (trocar o conjunto de infusão)</td></tr>
 
   <!-- Group 2: one screenshot containing 2 buttons -->
   <tr>
-    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="buttons"></td>
-    <td>1: Settings</td>
+    <td rowspan="3"><img src="../images/AP550/page-2.jpg" alt="botões"></td>
+    <td>1: Settings (definições)</td>
   </tr>
-  <tr><td>2: History</td></tr>
-  <tr><td>3: Device Info</td></tr>
+  <tr><td>2: History (histórico)</td></tr>
+  <tr><td>3: Device Info (informação do dispositivo)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="basal menu"></td>
-    <td>1: Normal Basal Rate</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3.jpg" alt="menu basal"></td>
+    <td>1: Normal Basal Rate (taxa basal normal)</td>
   </tr>
-  <tr><td>2: Temporary Basal Rate</td></tr>
+  <tr><td>2: Temporary Basal Rate (taxa basal temporária)</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="buttons"></td>
-    <td>1: Set a temporary basal rate as a percentage.</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-3-2.jpg" alt="botões"></td>
+    <td>1: Definir uma basal temporária em percentagem.</td>
   </tr>
-  <tr><td>2: Set a temporary basal rate as a rate</td></tr>
+  <tr><td>2: Definir uma basal temporária como taxa</td></tr>
 
   <tr>
-    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="buttons"></td>
-    <td>1: Manual Bolus</td>
+    <td rowspan="2"><img src="../images/AP550/page-1-2.jpg" alt="botões"></td>
+    <td>1: Manual Bolus (bólus manual)</td>
   </tr>
-  <tr><td>2: Preset Bolus</td></tr>
+  <tr><td>2: Preset Bolus (bólus predefinido)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="buttons"></td>
-    <td>1: Alarm</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1.jpg" alt="botões"></td>
+    <td>1: Alarm (alarme)</td>
   </tr>
-  <tr><td>2: Time</td></tr>
-  <tr><td>3: Infusion</td></tr>
-  <tr><td>4: Wireless</td></tr>
+  <tr><td>2: Time (hora)</td></tr>
+  <tr><td>3: Infusion (infusão)</td></tr>
+  <tr><td>4: Wireless (sem fios)</td></tr>
 
   <tr>
-    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="buttons"></td>
-    <td>1: Bolus Settings</td>
+    <td rowspan="4"><img src="../images/AP550/page-2-1-3.jpg" alt="botões"></td>
+    <td>1: Bolus Settings (definições de bólus)</td>
   </tr>
-  <tr><td>2: Low Reservoir Threshold</td></tr>
-  <tr><td>3: Max basal</td></tr>
-  <tr><td>4: Max bolus</td></tr>
+  <tr><td>2: Low Reservoir Threshold (limite de reservatório baixo)</td></tr>
+  <tr><td>3: Max basal (basal máxima)</td></tr>
+  <tr><td>4: Max bolus (bólus máximo)</td></tr>
 
 </table>
 
-### Changing the reservoir and infusion set
+### Trocar o reservatório e o conjunto de infusão
 
-The **Change the infusion set** button in the main menu is used whenever the delivery line has to be opened. There are two situations:
+O botão **Change the infusion set** (trocar o conjunto de infusão) do menu principal é usado sempre que a linha de administração tem de ser aberta. Há duas situações:
 
-* the insulin in the reservoir is used up and the reservoir has to be replaced with a new one:
+* a insulina do reservatório acabou e o reservatório tem de ser trocado por um novo:
 
-  ![AP550 change reservoir, steps 1 to 3](../images/AP550/rewind_change_reservoir_1.jpg)
+  ![AP550, trocar o reservatório, passos 1 a 3](../images/AP550/rewind_change_reservoir_1.jpg)
 
-  ![AP550 change reservoir, steps 4 to 6](../images/AP550/rewind_change_reservoir_2.jpg)
+  ![AP550, trocar o reservatório, passos 4 a 6](../images/AP550/rewind_change_reservoir_2.jpg)
 
-  ![AP550 change reservoir, steps 7 to 9](../images/AP550/rewind_change_reservoir_3.jpg)
+  ![AP550, trocar o reservatório, passos 7 a 9](../images/AP550/rewind_change_reservoir_3.jpg)
 
-  ![AP550 change reservoir, steps 10 to 12](../images/AP550/rewind_change_reservoir_4.jpg)
+  ![AP550, trocar o reservatório, passos 10 a 12](../images/AP550/rewind_change_reservoir_4.jpg)
 
-  ![AP550 change reservoir, steps 13 and 14](../images/AP550/rewind_change_reservoir_5.jpg)
+  ![AP550, trocar o reservatório, passos 13 e 14](../images/AP550/rewind_change_reservoir_5.jpg)
 
-* the infusion set (tubing and cannula) has to be replaced:
+* o conjunto de infusão (tubo e cânula) tem de ser trocado:
 
-  ![AP550 prime only, steps 1 to 3](../images/AP550/prime_only_1.jpg)
+  ![AP550, só purgar, passos 1 a 3](../images/AP550/prime_only_1.jpg)
 
-  ![AP550 prime only, steps 4 to 6](../images/AP550/prime_only_2.jpg)
+  ![AP550, só purgar, passos 4 a 6](../images/AP550/prime_only_2.jpg)
 
-  ![AP550 prime only, steps 7 to 9](../images/AP550/prime_only_3.jpg)
+  ![AP550, só purgar, passos 7 a 9](../images/AP550/prime_only_3.jpg)
 
-  ![AP550 prime only, steps 10 to 12](../images/AP550/prime_only_4.jpg)
+  ![AP550, só purgar, passos 10 a 12](../images/AP550/prime_only_4.jpg)
 
 
-### Pump alarms
+### Alarmes da bomba
 
-The pump shows an alarm screen when something needs your attention. The picture below shows the alarms as they appear on the pump, together with the buttons you can press. Each alarm is explained in the table.
+A bomba mostra um ecrã de alarme quando algo precisa da sua atenção. A imagem abaixo mostra os alarmes como aparecem na bomba, com os botões que pode premir. Cada alarme é explicado na tabela.
 
 
 <table>
   <tr>
     <th>Alarme</th>
-    <th>Meaning / what to do</th>
+    <th>Significado / o que fazer</th>
   </tr>
   <tr>
-    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="pump alarms"></td>
-    <td><strong>H1 Pump battery empty</strong> — the AAA batteries are empty. Replace them immediately.</td>
+    <td rowspan="9"><img src="../images/AP550/alarm.jpg" alt="alarmes da bomba"></td>
+    <td><strong>H1 Pump battery empty</strong> (pilhas da bomba vazias) — as pilhas AAA estão vazias. Troque-as imediatamente.</td>
   </tr>
-  <tr><td><strong>H2 Abnormal pump motor</strong> — the pump detected a motor fault. Stop using the pump and contact your supplier.</td></tr>
-  <tr><td><strong>H3 Insulin depleted</strong> — Insulin depleted. Unable to complete delivery.</td></tr>
-  <tr><td><strong>H4 Occlusion</strong> — the tubing or cannula is blocked. Check the infusion set and replace it if needed.</td></tr>
-  <tr><td><strong>L1 Reservoir empty</strong> —  No reservoir detected.</td></tr>
-  <tr><td><strong>L2 Pipeline detachment</strong> — the tubing has come off. Reconnect or replace the infusion set.</td></tr>
-  <tr><td><strong>L3 Low battery</strong> — the batteries are almost empty. Replace them soon.</td></tr>
-  <tr><td><strong>L4 Insufficient insulin</strong> — The remaining insulin is below the alarm threshold.</td></tr>
+  <tr><td><strong>H2 Abnormal pump motor</strong> (motor da bomba anormal) — a bomba detetou uma avaria no motor. Deixe de usar a bomba e contacte o seu fornecedor.</td></tr>
+  <tr><td><strong>H3 Insulin depleted</strong> (insulina esgotada) — a insulina acabou. Não é possível terminar a administração.</td></tr>
+  <tr><td><strong>H4 Occlusion</strong> (oclusão) — o tubo ou a cânula estão bloqueados. Verifique o conjunto de infusão e troque-o, se for preciso.</td></tr>
+  <tr><td><strong>L1 Reservoir empty</strong> (reservatório vazio) — não foi detetado nenhum reservatório.</td></tr>
+  <tr><td><strong>L2 Pipeline detachment</strong> (tubo solto) — o tubo soltou-se. Volte a ligar ou troque o conjunto de infusão.</td></tr>
+  <tr><td><strong>L3 Low battery</strong> (pilhas fracas) — as pilhas estão quase vazias. Troque-as em breve.</td></tr>
+  <tr><td><strong>L4 Insufficient insulin</strong> (insulina insuficiente) — a insulina que resta está abaixo do limite de alarme.</td></tr>
 </table>
 
-### Pump prompts
+### Avisos da bomba
 
-Besides alarms, the pump also shows **prompts**: short screens that ask you to confirm an action or that inform you about the state of the pump. The table below shows each prompt screen and explains what it means.
+Além dos alarmes, a bomba também mostra **avisos**: ecrãs curtos que pedem para confirmar uma ação ou que informam sobre o estado da bomba. A tabela abaixo mostra cada ecrã de aviso e explica o que significa.
 
 
 <table>
   <tr>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
-    <th>Prompt</th><th>Meaning</th>
+    <th>Aviso</th><th>Significado</th>
+    <th>Aviso</th><th>Significado</th>
+    <th>Aviso</th><th>Significado</th>
   </tr>
 
   <!-- Row 1: prompts 1–3 -->
   <tr>
-    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="prompt 1"></td>
-    <td>The device has been powered off for too long. Please reset the time.</td>
-    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="prompt 2"></td>
-    <td>The value exceeds the maximum. Please re-enter.</td>
-    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="prompt 3"></td>
-    <td>Infused ** U ** minutes ago.</td>
+    <td><img src="../images/AP550/prompt-01.jpg" width="140" alt="aviso 1"></td>
+    <td>O dispositivo esteve desligado durante demasiado tempo. Acerte a hora outra vez.</td>
+    <td><img src="../images/AP550/prompt-02.jpg" width="140" alt="aviso 2"></td>
+    <td>O valor é maior do que o máximo. Introduza-o outra vez.</td>
+    <td><img src="../images/AP550/prompt-03.jpg" width="140" alt="aviso 3"></td>
+    <td>Foram administradas ** U há ** minutos.</td>
   </tr>
 
   <!-- Row 2: prompts 4–6 -->
   <tr>
-    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="prompt 4"></td>
-    <td>A maximum of ** U can be infused for this bolus.</td>
-    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="prompt 5"></td>
-    <td>The 4-hour bolus limit has been reached: ** U.</td>
-    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="prompt 6"></td>
-    <td>The daily bolus limit has been reached: ** U.</td>
+    <td><img src="../images/AP550/prompt-04.jpg" width="140" alt="aviso 4"></td>
+    <td>Pode ser administrado no máximo ** U neste bólus.</td>
+    <td><img src="../images/AP550/prompt-05.jpg" width="140" alt="aviso 5"></td>
+    <td>Foi atingido o limite de bólus de 4 horas: ** U.</td>
+    <td><img src="../images/AP550/prompt-06.jpg" width="140" alt="aviso 6"></td>
+    <td>Foi atingido o limite diário de bólus: ** U.</td>
   </tr>
 
   <!-- Row 3: prompts 7–9 -->
   <tr>
-    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="prompt 7"></td>
-    <td>Bolus aborted. Please check the record.</td>
-    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="prompt 8"></td>
-    <td>Infusion cannot be resumed under the current alarm condition.</td>
-    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="prompt 9"></td>
-    <td>Bolus in progress. Changing the infusion set is not allowed.</td>
+    <td><img src="../images/AP550/prompt-07.jpg" width="140" alt="aviso 7"></td>
+    <td>Bólus interrompido. Verifique o registo.</td>
+    <td><img src="../images/AP550/prompt-08.jpg" width="140" alt="aviso 8"></td>
+    <td>Não é possível retomar a administração com o alarme atual.</td>
+    <td><img src="../images/AP550/prompt-09.jpg" width="140" alt="aviso 9"></td>
+    <td>Bólus em curso. Não é permitido trocar o conjunto de infusão.</td>
   </tr>
 
   <!-- Row 4: prompts 10–12 -->
   <tr>
-    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="prompt 10"></td>
-    <td>Temporary basal rate in progress. Changing the infusion set is not allowed.</td>
-    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="prompt 11"></td>
-    <td>Bolus in progress. Editing is not allowed.</td>
-    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="prompt 12"></td>
-    <td>Temporary basal rate in progress. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-10.jpg" width="140" alt="aviso 10"></td>
+    <td>Basal temporária em curso. Não é permitido trocar o conjunto de infusão.</td>
+    <td><img src="../images/AP550/prompt-11.jpg" width="140" alt="aviso 11"></td>
+    <td>Bólus em curso. Não é permitido editar.</td>
+    <td><img src="../images/AP550/prompt-12.jpg" width="140" alt="aviso 12"></td>
+    <td>Basal temporária em curso. Não é permitido editar.</td>
   </tr>
 
   <!-- Row 5: prompts 13–15 -->
   <tr>
-    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="prompt 13"></td>
-    <td>Dose is 0. Unable to set.</td>
-    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="prompt 14"></td>
-    <td>Infusion paused. Please go to the home screen to resume infusion.</td>
-    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="prompt 15"></td>
-    <td>All infusions are paused. Editing is not allowed.</td>
+    <td><img src="../images/AP550/prompt-13.jpg" width="140" alt="aviso 13"></td>
+    <td>A dose é 0. Não é possível definir.</td>
+    <td><img src="../images/AP550/prompt-14.jpg" width="140" alt="aviso 14"></td>
+    <td>Administração em pausa. Vá ao ecrã inicial para retomar a administração.</td>
+    <td><img src="../images/AP550/prompt-15.jpg" width="140" alt="aviso 15"></td>
+    <td>Todas as administrações estão em pausa. Não é permitido editar.</td>
   </tr>
 
   <!-- Row 6: prompts 16–18 -->
   <tr>
-    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="prompt 16"></td>
-    <td>Not a new battery.</td>
-    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="prompt 17"></td>
-    <td>Please replace the battery.</td>
-    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="prompt 18"></td>
-    <td>Please reset the time.</td>
+    <td><img src="../images/AP550/prompt-16.jpg" width="140" alt="aviso 16"></td>
+    <td>Não é uma pilha nova.</td>
+    <td><img src="../images/AP550/prompt-17.jpg" width="140" alt="aviso 17"></td>
+    <td>Troque a pilha.</td>
+    <td><img src="../images/AP550/prompt-18.jpg" width="140" alt="aviso 18"></td>
+    <td>Acerte a hora outra vez.</td>
   </tr>
 
   <!-- Row 7: prompts 19–21 -->
   <tr>
-    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="prompt 19"></td>
-    <td>Please reset the insulin pump parameters.</td>
-    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="prompt 20"></td>
-    <td>There is an unfinished operation.</td>
+    <td><img src="../images/AP550/prompt-19.jpg" width="140" alt="aviso 19"></td>
+    <td>Volte a definir os parâmetros da bomba de insulina.</td>
+    <td><img src="../images/AP550/prompt-20.jpg" width="140" alt="aviso 20"></td>
+    <td>Há uma operação por terminar.</td>
   </tr>
 </table>
 
-## Overview screen
+## Ecrã de resumo
 
-The AP550 overview screen shows the state of the pump:
+O ecrã de resumo da AP550 mostra o estado da bomba:
 
-* Connection card at the top: tap it to **connect** or **disconnect**.
-* Info rows: serial number, battery, last connection, daily units, reservoir, base basal rate, basal step, bolus step, firmware, max bolus, max basal.
-* **Pump History** — boluses, temp basals, alarms, refills and more. This history comes from the pump itself and stays on the phone.
-* **Stop pump Injection / Resume pump Injection** — suspend or resume the pump. AAPS asks you to confirm first.
-* **Connect Status** — a list of past connect and disconnect events.
-* **Turn pump sound on/off** — mute or unmute the pump. AAPS asks you to confirm first.
+* Cartão de ligação no topo: toque nele para **ligar** ou **desligar**.
+* Linhas de informação: número de série, bateria, última ligação, unidades diárias, reservatório, taxa basal do perfil, incremento basal, incremento de bólus, firmware, bólus máximo, basal máxima.
+* **Histórico da Bomba** — bólus, basais temporárias, alarmes, enchimentos e mais. Este histórico vem da própria bomba e fica no telefone.
+* **Parar injeção da bomba / Retomar injeção da bomba** — suspende ou retoma a bomba. O AAPS pede-lhe primeiro uma confirmação.
+* **Estado da ligação** — uma lista de ligações e desligamentos anteriores.
+* **Ligar/desligar o som da bomba** — liga ou desliga o som da bomba. O AAPS pede-lhe primeiro uma confirmação.
 
 ## Definições
 
-Open the pump settings through Config Builder (gear wheel next to AP550):
+Abra as definições da bomba em Configuração (roda dentada ao lado de AP550):
 
-* **Visualize basal as percentage** — the pump uses percent temp basals (10 % – 300 %). When this is on, AAPS sends and shows temp basals as a percent instead of U/h.
-* **Hypoglycemia risk alert** — the pump warns when a low glucose is likely in the near future. AAPS checks the risk once a day and after every bolus.
-* **Unpair** — forgets the pump.
+* **Mostrar a basal em percentagem** — a bomba usa basais temporárias em percentagem (10 % – 300 %). Quando esta opção está ativa, o AAPS envia e mostra as basais temporárias em percentagem em vez de U/h.
+* **Alerta de risco de hipoglicemia** — a bomba avisa quando é provável uma glicose baixa num futuro próximo. O AAPS verifica o risco uma vez por dia e depois de cada bólus.
+* **Desemparelhar** — esquece a bomba.
 
-## Bolus limits
+## Limites de bólus
 
-The pump and the driver limit how much insulin can be given:
+A bomba e o controlador limitam a quantidade de insulina que pode ser dada:
 
-* Maximum single bolus — set on the pump.
-* **4-hour total bolus limit** — 2× the pump max bolus.
-* **Daily total bolus limit** — 4× the pump max bolus.
+* Bólus único máximo — definido na bomba.
+* **Limite total de bólus em 4 horas** — 2× o bólus máximo da bomba.
+* **Limite total diário de bólus** — 4× o bólus máximo da bomba.
 
-AAPS blocks a bolus which would go over one of these limits.
+O AAPS bloqueia um bólus que ultrapasse um destes limites.
 
-## Errors and alarms
+## Erros e alarmes
 
-### Errors during insulin delivery
+### Erros durante a administração de insulina
 
-If the connection is lost while a bolus is running (for example you walk away from the phone), AAPS shows a message that it lost communication with the pump and asks you to **check on the pump how much bolus was actually delivered**. The real amount is read from the pump on the next connection.
+Se a ligação se perder enquanto um bólus está a ser dado (por exemplo, se se afastar do telefone), o AAPS mostra uma mensagem a dizer que perdeu a comunicação com a bomba e pede-lhe para **verificar na bomba quanto bólus foi realmente administrado**. A quantidade real é lida da bomba na ligação seguinte.
 
-### Delivery error codes
+### Códigos de erro de administração
 
-When a delivery fails, the pump reports a code. The most important ones:
+Quando uma administração falha, a bomba envia um código. Os mais importantes:
 
-| Code | Meaning                                                              |
-| ---- | -------------------------------------------------------------------- |
-| 01   | Manually paused injection                                            |
-| 03   | Abnormal pump motor                                                  |
-| 04   | Pump battery empty                                                   |
-| 05   | Daily dose limit reached                                             |
-| 06   | Occlusion (pump pipeline blockage)                                   |
-| 07   | Reservoir empty                                                      |
-| 08   | Pipeline detachment                                                  |
-| 09   | Bolus over the pump maximum                                          |
-| 10   | Low battery — or a bolus / temp basal is already running on the pump |
-| 12   | Communication error, please reconnect the pump                       |
+| Código | Significado                                                              |
+| ------ | ------------------------------------------------------------------------ |
+| 01     | Injeção pausada manualmente                                              |
+| 03     | Motor da bomba anormal                                                   |
+| 04     | Pilhas da bomba vazias                                                   |
+| 05     | Limite diário de dose atingido                                           |
+| 06     | Oclusão (tubo da bomba bloqueado)                                        |
+| 07     | Reservatório vazio                                                       |
+| 08     | Tubo solto                                                               |
+| 09     | Bólus acima do máximo da bomba                                           |
+| 10     | Pilhas fracas — ou já está a correr um bólus / basal temporária na bomba |
+| 12     | Erro de comunicação, volte a ligar a bomba                               |
 
 ### Problemas de ligação
 
-While AAPS tries to reach the pump it reminds you every few minutes:
+Enquanto o AAPS tenta chegar à bomba, lembra-o a cada poucos minutos:
 
-1. Please confirm that the pump is within searchable range.
-2. Please confirm that the pump and phone bluetooth are enabled.
+1. Confirme que a bomba está dentro do alcance de pesquisa.
+2. Confirme que o Bluetooth da bomba e do telefone está ativado.
 
-If AAPS receives no blood glucose data for over 10 minutes it shows a notification ("AAPS blood glucose data lost") so you can check the connection.
+Se o AAPS não receber dados de glicose durante mais de 10 minutos, mostra uma notificação («Dados de glicose do AAPS perdidos») para que possa verificar a ligação.
 
-### Basal profile mismatch
+### O perfil basal não coincide
 
-If the basal profile on the pump does not match the profile in AAPS, the pump reports its own rate (for example "pump basal rate: 0.80 U/h, please reset profile"). Re-send your profile from AAPS.
+Se o perfil basal da bomba não coincidir com o perfil do AAPS, a bomba envia a sua própria taxa (por exemplo, «taxa basal da bomba: 0,80 U/h, reponha o perfil»). Volte a enviar o seu perfil a partir do AAPS.
 
-## Unpair and switching phone
+## Desemparelhar e mudar de telefone
 
-* **Unpair** — in the pump settings press "Unpair" and confirm. The driver forgets the pump address and serial number. The pump stays paired in the Android Bluetooth settings; you can remove it there too if you want.
-* **Pair a different pump** — simply start the pair wizard again. Pairing a new pump replaces the old registration, and the history of the old pump is not merged.
-* **Switching phone** — unpair on the old phone (or just pair again), then [export settings](../Maintenance/ExportImportSettings.md) on the old phone, install AAPS on the new phone, and [import settings](../Maintenance/ExportImportSettings.md). If the connection does not come back, pair the pump again as described [above](#AP550-Insulin-Pump-pairing-pump).
+* **Desemparelhar** — nas definições da bomba, prima «Desemparelhar» e confirme. O controlador esquece o endereço e o número de série da bomba. A bomba continua emparelhada nas definições de Bluetooth do Android; também a pode remover aí, se quiser.
+* **Emparelhar outra bomba** — basta iniciar de novo o assistente de emparelhamento. Emparelhar uma nova bomba substitui o registo antigo, e o histórico da bomba antiga não é juntado.
+* **Mudar de telefone** — desemparelhe no telefone antigo (ou simplesmente emparelhe de novo), depois [exporte as definições](../Maintenance/ExportImportSettings.md) no telefone antigo, instale o AAPS no telefone novo e [importe as definições](../Maintenance/ExportImportSettings.md). Se a ligação não voltar, emparelhe a bomba de novo, como descrito [acima](#AP550-Insulin-Pump-pairing-pump).
 
-## Timezone traveling with AP550
+## Viajar entre fusos horários com a AP550
 
-The AP550 does not support time changes over 24 hours. If you travel across time zones, AAPS updates the pump time on the next connection after the phone time has changed. If the difference is over 24 hours, AAPS asks you to check the time on the phone and the pump first.
+A AP550 não suporta mudanças de hora de mais de 24 horas. Se viajar entre fusos horários, o AAPS atualiza a hora da bomba na ligação seguinte, depois de a hora do telefone ter mudado. Se a diferença for maior do que 24 horas, o AAPS pede-lhe para verificar primeiro a hora no telefone e na bomba.
 
-Keep in mind that time shifts on the pump can cause wrong basal records in the pump history. See also [Timezone traveling with pumps](#timezone-traveling-with-pumps).
+Tenha em atenção que as mudanças de hora na bomba podem causar registos de basal errados no histórico da bomba. Veja também [Viajar entre fusos horários com bombas](#timezone-traveling-with-pumps).
