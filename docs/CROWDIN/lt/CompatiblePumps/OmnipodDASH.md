@@ -25,7 +25,7 @@ Pagrindinės **Omnipod DASH** („DASH“) savybės:
 - Vasaros laiko ir laiko juostos pakeitimai automatiškai nepritaikomi. Pasikeitus laikui, Pod turite atnaujinti rankiniu būdu: DASH pompos ekrane paspauskite **Atnaujinti**, tada paspauskite **Nustatyti laiką** (rodomas, kai Pod ir telefono laiko juostos skiriasi) arba atlikite **profilio keitimą** (žr. [Laiko juostos keitimas su Omnipod Dash](#timezone-traveling-with-pumps)).
 - Dash palaiko tik valandinę bazę 0,05 V/val. žingsniais. Jei savo **AAPS profilyje** bandote nustatyti valandinę bazę 0,01 žingsniais, AAPS neįspės, nors Pod suapvalins reikšmę iki 0,05 žingsnio. Jei DASH pompos ekrane atidarysite **Pod istorija**, ten bus parodyta, kad nustatyta 0,05 valandinė bazė. Tai taip pat reiškia, kad mažiausia DASH valandinė bazė, leidžiama **AAPS**, yra 0,05 V/val.
 - Nustatymų faile yra aktyvi Pod sesija. Eksportuokite nustatymus po kiekvieno Pod aktyvavimo, o prieš importuodami nustatymus perskaitykite skyrių [Nustatymų eksportavimas ir importavimas](#omnipod-dash-export-import).
-- Nustatydamas naują valandinės bazės profilį, DASH sustabdo insulino tiekimą prieš nustatydamas naują valandinės bazės **profilį**. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. Daugiau informacijos rasite skyriuje [Insulino tiekimo atnaujinimas](#omnipod-dash-resuming-insulin-delivery).
+- Nustatydamas naują valandinės bazės profilį, DASH sustabdo insulino tiekimą prieš nustatydamas naują valandinės bazės **profilį**. Jei nutrūksta ryšys arba įvyksta klaida, tiekimas gali likti sustabdytas, kol **AAPS** vėl nustatys bazinį profilį (kas 15 minučių) arba kol jį atnaujinsite rankiniu būdu. Daugiau informacijos rasite skyriuje [Insulino tiekimo atnaujinimas](#omnipod-dash-resuming-insulin-delivery).
 - Jei perspėjimai nustatyti ir Pod naudojimo laikas tuoj baigsis, Pod pypsės tol, kol perspėjimai bus nutildyti. Daugiau informacijos rasite skyriuje [Pod perspėjimų nutildymas](#omnipod-dash-silencing-pod-alerts).
 - Yra keletas žinomų Bluetooth problemų, dėl kurių gali nepavykti aktyvuoti Pod. Žinomas problemas ir jų sprendimus rasite puslapyje [Bluetooth trikčių šalinimas](../GettingHelp/BluetoothTroubleshooting.md).
 
@@ -112,7 +112,7 @@ Norėdami patikrinti, ar pasirinkta **Omnipod Dash**, atidarykite **Valdymas** (
 
 (omnipod-dash-tab)=
 
-## The DASH pump screen
+## DASH pompos ekranas
 
 DASH pompos ekrane valdote savo Pod: juos aktyvuojate ir išjungiate, atnaujinate Pod būklę, nutildote perspėjimus ir peržiūrite Pod istoriją. Jį atidarysite per **Valdymas** > **Pompa** arba mygtuku **Atidaryti įskiepį** **Omnipod Dash** kortelėje skiltyje **Konfigūracija** > **Pompa**.
 
@@ -150,7 +150,7 @@ O taip ekranas atrodo su aktyviu Pod:
 
 - **Pod veikimo pabaiga:** Pod papildomo laiko pabaiga (8 valandos po **Pod naudojimo pabaiga**, iš viso Pod gali veikti ne ilgiau kaip 80 valandų). Tekstas tampa geltonas, kai prasideda papildomas laikas (ties **Pod naudojimo pabaiga**), ir raudonas paskutines 4 valandas iki veikimo pabaigos. Papildomo laiko metu taip pat rodoma, kiek laiko liko, pavyzdžiui, *(17m remaining)*. Veikimo pabaigoje Pod nustoja tiekti insuliną, todėl jį reikia pakeisti.
 
-  ![Pod Expires in yellow and Pod Hard End in red, less than an hour before the hard end](../images/v4/Pumps/dash_pump_screen_grace_period.png)
+  ![„Pod naudojimo pabaiga“ geltonai ir „Pod veikimo pabaiga“ raudonai, likus mažiau nei valandai iki galutinės pabaigos](../images/v4/Pumps/dash_pump_screen_grace_period.png)
 
 - **Pod būklė:** Pod būsena: **Nėra aktyvaus Pod**, **Nustatoma**, **Vykdoma**, **Sustabdyta** arba, po Pod gedimo, **ALARM**.
 
@@ -189,7 +189,7 @@ Mygtukai pompos ekrano apačioje keičiasi pagal Pod būseną. Rodomi tik tie my
 - **Nutildyti perspėjimus:** Sustabdo Pod perspėjimų pypsėjimą (pavyzdžiui, dėl Pod naudojimo pabaigos ar senkančio rezervuaro). Rodomas tik tada, kai Pod turi aktyvų perspėjimą. Žr. [Pod perspėjimų nutildymas](#omnipod-dash-silencing-pod-alerts).
 
 - **Atnaujinti insulino tiekimą:** Atnaujina insulino tiekimą sustabdytame Pod. Rodomas tik tada, kai insulino tiekimas sustabdytas. Žr. [Insulino tiekimo atnaujinimas](#omnipod-dash-resuming-insulin-delivery).
-  - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [loop icon](#AapsScreens-loop-status) on the main screen: see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Mygtuko **Sustabdyti** nėra. Norėdami kuriam laikui sustabdyti insulino tiekimą, naudokite **Atjungti pompą** per [ciklo piktogramą](#AapsScreens-loop-status) pagrindiniame ekrane: žr. [Pompos atjungimas](#pumps-cannulas-disconnecting).*
 
 - **Nustatyti laiką:** Pakeičia Pod laiko juostą į telefono laiko juostą, iš naujo išsiųsdamas jūsų valandinės bazės **profilį**. Rodomas tik tada, kai Pod laiko juosta skiriasi nuo telefono laiko juostos.
 
@@ -301,7 +301,7 @@ Norėdami išjungti Pod (nes baigėsi jo naudojimo laikas arba jis sugedo):
 
    ![Deactivate_Pod_3](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_3.jpg)
 
-   ![The confirmation before deactivating the pod](../images/v4/Pumps/dash_deactivate_confirm.png)
+   ![Patvirtinimas prieš išjungiant Pod](../images/v4/Pumps/dash_deactivate_confirm.png)
 
 3. Kol **AAPS** išjungia Pod, rodomas žingsnis **Pod išjungiamas**. Pod pypteli, patvirtindamas, kad išjungimas pavyko.
 
@@ -533,7 +533,7 @@ Dėl žinomų Bluetooth ryšio problemų, pompos / Pod ryšio nutrūkimų arba a
 
 ### Insulino tiekimas sustabdytas
 
-  - The DASH pump screen has no **Suspend** button. To stop insulin delivery for a while, press the [loop icon](#AapsScreens-loop-status) on the main screen and select **Disconnect pump** with the duration you need. **AAPS** sets a zero **TBR** on the pod and keeps your **IOB** correct. See [Disconnecting the pump](#pumps-cannulas-disconnecting).
+  - DASH pompos ekrane nėra mygtuko **Sustabdyti**. Norėdami kuriam laikui sustabdyti insulino tiekimą, paspauskite [ciklo piktogramą](#AapsScreens-loop-status) pagrindiniame ekrane ir pasirinkite **Atjungti pompą** su reikiama trukme. **AAPS** nustato Pod nulinę laikiną bazę (**TBR**) ir išlaiko teisingą **AIO**. Žr. [Pompos atjungimas](#pumps-cannulas-disconnecting).
   - **Profilio keitimo** metu DASH turi sustabdyti insulino tiekimą prieš nustatydamas naują valandinės bazės **profilį**. Jei tarp šių dviejų komandų nutrūksta ryšys, insulino tiekimas gali likti sustabdytas. Kai taip atsitinka:
      - Insulinas visai netiekiamas: nėra valandinės bazės, SMB, rankinių bolusų ir pan.
      - Gali būti rodomas pranešimas, kad viena iš komandų nepatvirtinta: tai priklauso nuo to, kada įvyko klaida.
