@@ -76,7 +76,7 @@ CareLevo 드라이버는 **AAPS**에 새로 추가되었습니다. 첫 번째 �
 
 ### 패치에 인슐린 채우기
 
-착용할 기간을 고려하여 패치에 50~300 U를 채우십시오. 채우는 방법이 필요하면 **인슐린 채우기 가이드**를 누르십시오. 그런 다음 인슐린 양 입력 버튼을 누르고 채운 양을 선택하십시오. **AAPS**는 이 값으로 인슐린 잔량을 표시합니다.
+착용할 기간을 고려하여 패치에 50~300 U를 채우십시오. 채우는 방법이 필요하면 **인슐린 채우기 가이드**를 누르십시오. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
 
 ### 패치 연결
 
