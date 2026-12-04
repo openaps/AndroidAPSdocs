@@ -76,7 +76,7 @@ Bekreft insulinet du bruker. Patchen krever hurtigvirkende U-100-insulin.
 
 ### Fyll patchen med insulin
 
-Fyll patchen med 50 til 300 E, ut fra hvor lenge du skal bruke den. Trykk på **Insulinveiledning** hvis du trenger fylleinstruksjonene. Trykk så på fyllmengden og velg mengden du fylte; **AAPS** bruker den til å vise gjenværende insulin.
+Fyll patchen med 50 til 300 E, ut fra hvor lenge du skal bruke den. Trykk på **Insulinveiledning** hvis du trenger fylleinstruksjonene. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
 
 ### Koble til patchen
 
