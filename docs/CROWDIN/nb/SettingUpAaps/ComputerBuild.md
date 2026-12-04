@@ -29,7 +29,8 @@ Se [FAQ-siden](../UsefulLinks/FAQ.md) for detaljer.
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                      | testet opptil Quail 4                                  | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                      | testet opptil Quail 4                                  | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                      | testet opptil Quail 4                                  | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                     | Nyeste                                                 | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                     | Rabbit 2 (2026.2.2)                                    | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                     | Nyeste                                                 | 9.9    | 21  |
 
 Den «foretrukne versjonen» leveres med den riktige JVM-versjonen. Den foretrukne versjonen er også den eldste versjonen du kan bruke for å bygge **AAPS**. Du kan **IKKE** bygge med en versjon som er eldre enn den «foretrukne». Hvis du bruker en annen versjon, kan du få problemer knyttet til JVM-versjonen. Se siden [Feilsøking av Android Studio](#troubleshooting_androidstudio-uncommitted-changes) for hjelp til å løse disse problemene. Hvis din nåværende Android Studio-versjon ikke står i tabellen, må du oppdatere den først.
 
