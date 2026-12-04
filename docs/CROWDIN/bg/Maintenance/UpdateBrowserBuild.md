@@ -73,10 +73,10 @@
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Оставете избран клон master. В **Select AAPS Version** (избор на версия на AAPS) проверете дали е избрана **4.0.0** – най-новата версия най-горе в списъка. Ако вашият fork не е актуален, предварително избраната версия е по-стара: ако стартирате workflow с формуляра, както се отваря, ще компилирате отново тази по-стара версия и приложението ви няма да се актуализира. Изберете [варианта](#browserbuild-variant) (fullRelease) и след това докоснете Run workflow.
+5. Оставете избран клон master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Ако вашият fork не е актуален, предварително избраната версия е по-стара: ако стартирате workflow с формуляра, както се отваря, ще компилирате отново тази по-стара версия и приложението ви няма да се актуализира. Изберете [варианта](#browserbuild-variant) (fullRelease) и след това докоснете Run workflow.
 
    ```{note}
-   Списъкът с версии е част от workflow във вашия fork. Ако **4.0.0** липсва, вашият fork още не е синхронизиран: върнете се към [Актуализирайте своето хранилище (repository) в GitHub](#Update-to-new-version-update-your-repo).
+   Списъкът с версии е част от workflow във вашия fork. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 
