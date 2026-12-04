@@ -29,7 +29,8 @@ Szczegóły znajdziesz na stronie [FAQ](../UsefulLinks/FAQ.md).
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                 | testowane do Quail 4                                   | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                 | testowane do Quail 4                                   | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                 | testowane do Quail 4                                   | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                | Najnowsza                                              | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                | Rabbit 2 (2026.2.2)                                    | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                | Najnowsza                                              | 9.9    | 21  |
 
 „Zalecana wersja” zawiera odpowiednią wersję JVM. Zalecana wersja jest też minimalną wersją, której możesz użyć do zbudowania **AAPS**. **NIE** zbudujesz aplikacji w wersji starszej niż „zalecana”. Jeśli używasz innej wersji, mogą wystąpić problemy związane z wersją JVM. Zobacz stronę [Rozwiązywanie problemów z Android Studio](#troubleshooting_androidstudio-uncommitted-changes), aby rozwiązać te problemy. Jeśli Twojej obecnej wersji Android Studio nie ma w tabeli, MUSISZ ją najpierw zaktualizować.
 
