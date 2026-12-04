@@ -65,7 +65,8 @@ Metingen van de Dexcom G6- en ONE-apps zijn een [vertrouwde bron van BG-gegevens
 
 Vergeleken met BYODA of xDrip heeft de Notificatielezer beperkingen:
 
-- **Geen trendpijl** en **geen backfill**: metingen die gemist worden terwijl de telefoon uit stond of buiten bereik was, gaan verloren.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Elke meting krijgt de tijd waarop de notificatie verscheen, niet de exacte tijd van de sensormeting.
 - Alleen waarden tussen 40 en 405 mg/dl (2,2 en 22,5 mmol/l) worden gelezen. "LOW" en "HIGH" worden niet gelezen.
 
