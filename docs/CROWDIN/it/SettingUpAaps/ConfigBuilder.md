@@ -14,7 +14,12 @@ In **AAPS** v4, tocca il **menu** (☰) nell'**angolo in alto a sinistra** della
 
 ![Il menu in alto a sinistra con la voce Configurazione](../images/v4/Configuration/configuration_menu.png)
 
-I plugin sono raggruppati per **categoria**, per esempio _Smoothing_, _Calibrazione_, _Rilevamento sensibilità_, _APS_, _Comunicazione_ e _Generale_. Ogni riga mostra il nome della categoria e il plugin **attualmente attivo** (ad es. _APS → OpenAPS SMB_). Tocca una riga per aprire una categoria.
+I plugin sono raggruppati per **categoria**, per esempio _Smoothing_, _Calibrazione_, _Rilevamento sensibilità_, _APS_, _Comunicazione_ e _Generale_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![La schermata Configurazione, con l'elenco delle categorie di plugin](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Le voci **senza** l'icona sono configurate **su ogni dispositivo**. L'esempio pi
 
 Puoi aprire la schermata di ogni plugin in uno di questi modi (le schede e la casella con l'occhio di **AAPS** v3 non ci sono più, vedi [Cosa è cambiato in AAPS v4](#v4-changes)):
 
-- **Configurazione** → la categoria del plugin → **Apri plugin**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - il pannello **Gestisci** nella barra di navigazione in basso, per le schermate che usi di più (Profilo, Impostazioni insulina, Micro, Automazione, Cibo...),
 - un pulsante di [Avvio Rapido](../DailyLifeWithAaps/QuickLaunch.md) che aggiungi tu,
 - la **barra di ricerca** nella schermata principale.
