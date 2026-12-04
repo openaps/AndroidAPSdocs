@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-2026년 10월 31일: 버전 4.0.0이 출시되었습니다. [릴리스 노트](#latestrelease)에서 새로운 내용을 확인하고, [업데이트 안내](./Maintenance/UpdateToNewVersion.md)에 따라 업데이트하십시오.
+30 November 2026: Version 4.0.1 is out. [릴리스 노트](#latestrelease)에서 새로운 내용을 확인하고, [업데이트 안내](./Maintenance/UpdateToNewVersion.md)에 따라 업데이트하십시오.
 
 ```
 
@@ -69,154 +69,155 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 
 ## AAPS 문서 목차
 
+### Using this documentation
+
 ```{toctree}
-:caption: 이 문서 사용하기
 :titlesonly:
 
-언어와 버전 변경 <./NavigateDoc/ChangeLanguageVersion.md>
-문서 검색 <./NavigateDoc/SearchDoc.md>
-문서 업데이트 <./Maintenance/DocumentationUpdate.md>
-```
-```{toctree}
-:caption: 1) 시작하기
-
-APS와 AAPS 소개 <./Getting-Started/Introduction.md>
-AAPS 시작 준비하기 <./Getting-Started/PreparingForAaps.md>
-구성 요소 개요 <./Getting-Started/ComponentOverview.md>
-- 호환 펌프 <./Getting-Started/CompatiblePumps.md>
-- 호환 CGM <./Getting-Started/CompatiblesCgms.md>
-- 스마트폰 <./Getting-Started/Phones.md>
-- 스마트워치와 AAPS <./Getting-Started/Watches.md>
+./NavigateDoc/ChangeLanguageVersion.md
+./NavigateDoc/SearchDoc.md
+./Maintenance/DocumentationUpdate.md
 ```
 
-```{toctree}
-:caption: 2) 앱 빌드
+### 1) Getting started
 
-AAPS 전용 Google 계정(선택 사항) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-AAPS 빌드 <./SettingUpAaps/BuildingAaps.md>
-- 브라우저 빌드 <./SettingUpAaps/BrowserBuild.md>
-- Android Studio 빌드 <./SettingUpAaps/ComputerBuild.md>
-- 명령줄 빌드 안내 <./SettingUpAaps/CLIBuild.md>
-AAPS를 스마트폰으로 옮기고 설치하기 <./SettingUpAaps/TransferringAndInstallingAaps.md>
-```
 ```{toctree}
-:caption: 3) 리포팅 서버 설정하기
-
-리포팅 서버 설정하기 <./SettingUpAaps/SettingUpTheReportingServer.md>
-- Nightscout <./SettingUpAaps/Nightscout.md>
-- Tidepool <./SettingUpAaps/Tidepool.md>
-```
-```{toctree}
-:caption: 4) AAPS 구성하기
-
-AAPS 설정 마법사 <./SettingUpAaps/SetupWizard.md>
-AAPS 프로파일 <./SettingUpAaps/YourAapsProfile.md>
-AAPS 구성 변경하기 <./SettingUpAaps/ChangeAapsConfiguration.md>
-- 구성 (구성 관리자) <./SettingUpAaps/ConfigBuilder.md>
-- 설정 <./SettingUpAaps/Preferences.md>
-목표 완료하기 <./SettingUpAaps/CompletingTheObjectives.md>
+./Getting-Started/Introduction.md
+./Getting-Started/PreparingForAaps.md
+./Getting-Started/ComponentOverview.md
+- <./Getting-Started/CompatiblePumps.md>
+- <./Getting-Started/CompatiblesCgms.md>
+- <./Getting-Started/Phones.md>
+- <./Getting-Started/Watches.md>
 ```
 
+### 2) Build the app
+
 ```{toctree}
-:caption: 5) AAPS와 함께하는 일상
-
-AAPS 화면 <./DailyLifeWithAaps/AapsScreens.md>
-AAPS 주요 기능 <./DailyLifeWithAaps/KeyAapsFeatures.md>
-COB 계산 <./DailyLifeWithAaps/CobCalculation.md>
-민감도 감지 <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-동적 ISF (DynISF) <./DailyLifeWithAaps/DynamicISF.md>
-프로파일 전환과 프로파일 퍼센트 <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-임시 목표 <./DailyLifeWithAaps/TempTargets.md>
-확장 탄수화물 / "eCarbs" <./DailyLifeWithAaps/ExtendedCarbs.md>
-빠른 마법사 (한 번 탭으로 볼러스) <./DailyLifeWithAaps/QuickWizards.md>
-장면 (상황별 프리셋) <./DailyLifeWithAaps/Scenes.md>
-자동화 <./DailyLifeWithAaps/Automations.md>
-QuickLaunch (개요 화면의 빠른 작업 툴바) <./DailyLifeWithAaps/QuickLaunch.md>
-홈 화면 위젯 <./DailyLifeWithAaps/Widgets.md>
-음식 (음식 데이터베이스) <./DailyLifeWithAaps/Food.md>
-전체 검색 <./DailyLifeWithAaps/GlobalSearch.md>
-데이터 검토 <./Maintenance/Reviewing.md>
-어린이를 위한 AAPS <./DailyLifeWithAaps/AapsForChildren.md>
-펌프와 캐뉼라 <./DailyLifeWithAaps/PumpsAndCannulas.md>
-시간대 변경과 서머타임 <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
-
+./UsefulLinks/DedicatedGoogleAccountForAaps.md
+./SettingUpAaps/BuildingAaps.md
+- <./SettingUpAaps/BrowserBuild.md>
+- <./SettingUpAaps/ComputerBuild.md>
+- <./SettingUpAaps/CLIBuild.md>
+./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
+### 3) Setting up the reporting server
+
 ```{toctree}
-:caption: 6) AAPS 원격 기능
-
-원격 모니터링 <./RemoteFeatures/RemoteMonitoring.md>
-AAPS 팔로우하기 (AAPS 시스템과 상호 작용 없음) <./RemoteFeatures/FollowingOnly.md>
-Android Auto <./RemoteFeatures/AndroidAuto.md>
-AAPS 원격 제어 <./RemoteFeatures/RemoteControl.md>
-AAPSClient 앱 <./RemoteFeatures/AapsClient.md>
-마스터 ↔ 클라이언트 제어 (서명된 원격 제어) <./RemoteFeatures/ClientMasterControl.md>
-SMS 명령 <./RemoteFeatures/SMSCommands.md>
-
-```
-```{toctree}
-:caption: 7) Wear OS 스마트워치
-
-Wear AAPS 앱 빌드 <./WearOS/BuildingAapsWearOS.md>
-Wear OS 워치에 AAPS 설정하기 <./WearOS/WearOsSmartwatch.md>
-Wear OS 스마트워치로 AAPS 사용하기 <./RemoteFeatures/RemoteControlWearOS.md>
-사용자 지정 워치 페이스 참조 문서 <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-사용자 지정 워치 페이스 교환 사이트 <./ExchangeSiteCustomWatchfaces/index.md>
-
+./SettingUpAaps/SettingUpTheReportingServer.md
+- <./SettingUpAaps/Nightscout.md>
+- <./SettingUpAaps/Tidepool.md>
 ```
 
+### 4) Configure AAPS
+
 ```{toctree}
-:caption: 8) AAPS 정비
-
-백업 만들기와 복원하기 <./Maintenance/ExportImportSettings.md>
-릴리스 노트 <./Maintenance/ReleaseNotes.md>
-AAPS v4의 변경 사항 <./Maintenance/V4Changes.md>
-새 버전 또는 브랜치로 업데이트 <./Maintenance/UpdateToNewVersion.md>
-- 브라우저로 업데이트 (fork) <./Maintenance/UpdateBrowserBuild.md>
-- Android Studio로 업데이트 <./Maintenance/UpdateComputerBuild.md>
-지원 종료 <./Maintenance/EndOfLife.md>
-
+./SettingUpAaps/SetupWizard.md
+./SettingUpAaps/YourAapsProfile.md
+./SettingUpAaps/ChangeAapsConfiguration.md
+- <./SettingUpAaps/ConfigBuilder.md>
+- <./SettingUpAaps/Preferences.md>
+./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-```{toctree}
-:caption: 9) 도움말 및 문제 해결
+### 5) Daily Life with AAPS
 
-어디에서 도움을 받을 수 있습니까? <./GettingHelp/WhereCanIGetHelp.md>
-문제 해결 <./GettingHelp/GeneralTroubleshooting.md>
-- 블루투스 관련 문제 <./GettingHelp/BluetoothTroubleshooting.md>
-- NSClient 문제 해결 <./GettingHelp/TroubleshootingNsClient.md>
-- Android Studio 문제 해결 <./GettingHelp/TroubleshootingAndroidStudio.md>
-- 브라우저 빌드: 문제 해결 <./GettingHelp/BrowserBuildTroubleshooting.md>
-- 새 키 저장소로 AAPS 재설치하기 <./GettingHelp/ReinstallAaps.md>
-- 로그파일 접근하기 <./GettingHelp/AccessingLogFiles.md>
-루프 사용자를 위한 FAQ <./UsefulLinks/FAQ.md>
+```{toctree}
+./DailyLifeWithAaps/AapsScreens.md
+./DailyLifeWithAaps/KeyAapsFeatures.md
+./DailyLifeWithAaps/CobCalculation.md
+./DailyLifeWithAaps/SensitivityDetectionAndCob.md
+./DailyLifeWithAaps/DynamicISF.md
+./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md
+./DailyLifeWithAaps/TempTargets.md
+./DailyLifeWithAaps/ExtendedCarbs.md
+./DailyLifeWithAaps/QuickWizards.md
+./DailyLifeWithAaps/Scenes.md
+./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/QuickLaunch.md
+./DailyLifeWithAaps/Widgets.md
+./DailyLifeWithAaps/Food.md
+./DailyLifeWithAaps/GlobalSearch.md
+./Maintenance/Reviewing.md
+./DailyLifeWithAaps/AapsForChildren.md
+./DailyLifeWithAaps/PumpsAndCannulas.md
+./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
+### 6) Remote AAPS features
+
 ```{toctree}
-:caption: 10) AAPS 고급 옵션
-
-완전 폐쇄 루프 <./AdvancedOptions/FullClosedLoop.md>
-AAPS 프로파일 조정 <./GettingHelp/ProfileTuning.md>
-Autotune 플러그인 사용 방법 <./AdvancedOptions/Autotune.md>
-인슐린 농도 <./AdvancedOptions/InsulinConcentration.md>
-개발 브랜치 <./AdvancedOptions/DevBranch.md>
-브라우저 빌드: 커밋 cherry-pick 하기 <./AdvancedOptions/BrowserBuildCherryPick.md>
-
+./RemoteFeatures/RemoteMonitoring.md
+./RemoteFeatures/FollowingOnly.md
+./RemoteFeatures/AndroidAuto.md
+./RemoteFeatures/RemoteControl.md
+./RemoteFeatures/AapsClient.md
+./RemoteFeatures/ClientMasterControl.md
+./RemoteFeatures/SMSCommands.md
 ```
+
+### 7) Wear OS Smartwatches
+
 ```{toctree}
-:caption: 11) AAPS를 지원하는 방법
-
-AAPS를 돕는 방법 <./SupportingAaps/HowCanIHelp.md>
-문서 편집 방법 <./SupportingAaps/HowToEditTheDocs.md>
-AAPS 앱 또는 문서의 문자열을 번역하는 방법 <./SupportingAaps/Translations.md>
-앱과 문서의 번역 상태 <./SupportingAaps/StateOfTranslations.md>
-Open Humans 업로더 <./SupportingAaps/OpenHumans.md>
-
+./WearOS/BuildingAapsWearOS.md
+./WearOS/WearOsSmartwatch.md
+./RemoteFeatures/RemoteControlWearOS.md
+./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md
+./ExchangeSiteCustomWatchfaces/index.md
 ```
-```{toctree}
-:caption: 12) 참고 자료
 
-용어 <./UsefulLinks/Glossary.md>
-시작하기 전에 읽어 두면 좋은 자료 <./UsefulLinks/BackgroundReading.md>
-임상의를 위한 AAPS 일반 소개와 가이드 <./UsefulLinks/ClinicianGuideToAaps.md>
+### 8) Maintenance of AAPS
+
+```{toctree}
+./Maintenance/ExportImportSettings.md
+./Maintenance/ReleaseNotes.md
+./Maintenance/V4Changes.md
+./Maintenance/UpdateToNewVersion.md
+- <./Maintenance/UpdateBrowserBuild.md>
+- <./Maintenance/UpdateComputerBuild.md>
+./Maintenance/EndOfLife.md
+```
+
+### 9) Help & Troubleshooting
+
+```{toctree}
+./GettingHelp/WhereCanIGetHelp.md
+./GettingHelp/GeneralTroubleshooting.md
+- <./GettingHelp/BluetoothTroubleshooting.md>
+- <./GettingHelp/TroubleshootingNsClient.md>
+- <./GettingHelp/TroubleshootingAndroidStudio.md>
+- <./GettingHelp/BrowserBuildTroubleshooting.md>
+- <./GettingHelp/ReinstallAaps.md>
+- <./GettingHelp/AccessingLogFiles.md>
+./UsefulLinks/FAQ.md
+```
+
+### 10) Advanced AAPS options
+
+```{toctree}
+./AdvancedOptions/FullClosedLoop.md
+./GettingHelp/ProfileTuning.md
+./AdvancedOptions/Autotune.md
+./AdvancedOptions/InsulinConcentration.md
+./AdvancedOptions/DevBranch.md
+./AdvancedOptions/BrowserBuildCherryPick.md
+```
+
+### 11) How to support AAPS
+
+```{toctree}
+./SupportingAaps/HowCanIHelp.md
+./SupportingAaps/HowToEditTheDocs.md
+./SupportingAaps/Translations.md
+./SupportingAaps/StateOfTranslations.md
+./SupportingAaps/OpenHumans.md
+```
+
+### 12) Resources
+
+```{toctree}
+./UsefulLinks/Glossary.md
+./UsefulLinks/BackgroundReading.md
+./UsefulLinks/ClinicianGuideToAaps.md
 ```
