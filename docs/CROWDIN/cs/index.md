@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-31. října 2026: Vyšla verze 4.0.0. V [poznámkách k vydání](#latestrelease) zjistíte, co je nového. Pro aktualizaci postupujte podle [návodu k aktualizaci](./Maintenance/UpdateToNewVersion.md).
+30 November 2026: Version 4.0.1 is out. V [poznámkách k vydání](#latestrelease) zjistíte, co je nového. Pro aktualizaci postupujte podle [návodu k aktualizaci](./Maintenance/UpdateToNewVersion.md).
 
 ```
 
@@ -69,154 +69,155 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 
 ## Obsah dokumentace AAPS
 
+### Using this documentation
+
 ```{toctree}
-:caption: Používání této dokumentace
 :titlesonly:
 
-Změna jazyka a verze <./NavigateDoc/ChangeLanguageVersion.md>
-Vyhledávání v dokumentaci <./NavigateDoc/SearchDoc.md>
-Aktualizace a změny dokumentace <./Maintenance/DocumentationUpdate.md>
-```
-```{toctree}
-:caption: 1) Začínáme
-
-Úvod do APS a AAPS <./Getting-Started/Introduction.md>
-Příprava na začátek s AAPS <./Getting-Started/PreparingForAaps.md>
-Přehled komponent <./Getting-Started/ComponentOverview.md>
-- Kompatibilní pumpy <./Getting-Started/CompatiblePumps.md>
-- Kompatibilní CGM <./Getting-Started/CompatiblesCgms.md>
-- Telefony <./Getting-Started/Phones.md>
-- Chytré hodinky a AAPS <./Getting-Started/Watches.md>
+./NavigateDoc/ChangeLanguageVersion.md
+./NavigateDoc/SearchDoc.md
+./Maintenance/DocumentationUpdate.md
 ```
 
-```{toctree}
-:caption: 2) Sestavení aplikace
+### 1) Getting started
 
-Samostatný účet Google pro AAPS (volitelné) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-Sestavení AAPS <./SettingUpAaps/BuildingAaps.md>
-- Sestavení v prohlížeči <./SettingUpAaps/BrowserBuild.md>
-- Sestavení v Android Studiu <./SettingUpAaps/ComputerBuild.md>
-- Návod na sestavení z příkazové řádky <./SettingUpAaps/CLIBuild.md>
-Přenos a instalace AAPS na váš telefon <./SettingUpAaps/TransferringAndInstallingAaps.md>
-```
 ```{toctree}
-:caption: 3) Nastavení reportovacího serveru
-
-Nastavení reportovacího serveru <./SettingUpAaps/SettingUpTheReportingServer.md>
-- Nightscout <./SettingUpAaps/Nightscout.md>
-- Tidepool <./SettingUpAaps/Tidepool.md>
-```
-```{toctree}
-:caption: 4) Konfigurace AAPS
-
-Průvodce nastavením AAPS <./SettingUpAaps/SetupWizard.md>
-Váš profil AAPS <./SettingUpAaps/YourAapsProfile.md>
-Změna konfigurace AAPS <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Konfigurace (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Nastavení <./SettingUpAaps/Preferences.md>
-Plnění cílů <./SettingUpAaps/CompletingTheObjectives.md>
+./Getting-Started/Introduction.md
+./Getting-Started/PreparingForAaps.md
+./Getting-Started/ComponentOverview.md
+- <./Getting-Started/CompatiblePumps.md>
+- <./Getting-Started/CompatiblesCgms.md>
+- <./Getting-Started/Phones.md>
+- <./Getting-Started/Watches.md>
 ```
 
+### 2) Build the app
+
 ```{toctree}
-:caption: 5) Každodenní život s AAPS
-
-Obrazovky AAPS <./DailyLifeWithAaps/AapsScreens.md>
-Klíčové funkce AAPS <./DailyLifeWithAaps/KeyAapsFeatures.md>
-Kalkulace COB <./DailyLifeWithAaps/CobCalculation.md>
-Detekce citlivosti <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-Dynamická ISF (DynISF) <./DailyLifeWithAaps/DynamicISF.md>
-Přepnutí profilu a procento profilu <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-Dočasné cíle <./DailyLifeWithAaps/TempTargets.md>
-Rozložené sacharidy / „eCarbs“ <./DailyLifeWithAaps/ExtendedCarbs.md>
-Rychlé bolusy (bolusy jedním klepnutím) <./DailyLifeWithAaps/QuickWizards.md>
-Scény (předvolby situací) <./DailyLifeWithAaps/Scenes.md>
-Automatizace <./DailyLifeWithAaps/Automations.md>
-Rychlé spuštění (panel rychlých akcí v přehledu) <./DailyLifeWithAaps/QuickLaunch.md>
-Widgety na domovské obrazovce <./DailyLifeWithAaps/Widgets.md>
-Potraviny (vaše databáze potravin) <./DailyLifeWithAaps/Food.md>
-Globální vyhledávání <./DailyLifeWithAaps/GlobalSearch.md>
-Kontrola dat <./Maintenance/Reviewing.md>
-AAPS pro děti <./DailyLifeWithAaps/AapsForChildren.md>
-Pumpy a kanyly <./DailyLifeWithAaps/PumpsAndCannulas.md>
-Změna časového pásma a letní čas <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
-
+./UsefulLinks/DedicatedGoogleAccountForAaps.md
+./SettingUpAaps/BuildingAaps.md
+- <./SettingUpAaps/BrowserBuild.md>
+- <./SettingUpAaps/ComputerBuild.md>
+- <./SettingUpAaps/CLIBuild.md>
+./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
+### 3) Setting up the reporting server
+
 ```{toctree}
-:caption: 6) Vzdálené funkce AAPS
-
-Vzdálený dohled <./RemoteFeatures/RemoteMonitoring.md>
-Sledování AAPS (bez interakce s AAPS systémem) <./RemoteFeatures/FollowingOnly.md>
-Android Auto <./RemoteFeatures/AndroidAuto.md>
-Vzdálené ovládání AAPS <./RemoteFeatures/RemoteControl.md>
-Aplikace AAPSClient <./RemoteFeatures/AapsClient.md>
-Ovládání master ↔ klient <./RemoteFeatures/ClientMasterControl.md>
-SMS příkazy <./RemoteFeatures/SMSCommands.md>
-
-```
-```{toctree}
-:caption: 7) Chytré hodinky s Wear OS
-
-Sestavení aplikace AAPS pro hodinky Wear OS <./WearOS/BuildingAapsWearOS.md>
-Nastavení AAPS na hodinkách s Wear OS <./WearOS/WearOsSmartwatch.md>
-Ovládání AAPS pomocí chytrých hodinek s Wear OS <./RemoteFeatures/RemoteControlWearOS.md>
-Referenční příručka vlastního ciferníku <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-Stránka pro vlastní ciferníky <./ExchangeSiteCustomWatchfaces/index.md>
-
+./SettingUpAaps/SettingUpTheReportingServer.md
+- <./SettingUpAaps/Nightscout.md>
+- <./SettingUpAaps/Tidepool.md>
 ```
 
+### 4) Configure AAPS
+
 ```{toctree}
-:caption: 8) Údržba AAPS
-
-Export/import nastavení <./Maintenance/ExportImportSettings.md>
-Poznámky k vydání AAPS <./Maintenance/ReleaseNotes.md>
-Co se změnilo v AAPS v4 <./Maintenance/V4Changes.md>
-Aktualizace na novou verzi AAPS <./Maintenance/UpdateToNewVersion.md>
-- Aktualizace v prohlížeči (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
-- Aktualizace v Android Studiu <./Maintenance/UpdateComputerBuild.md>
-Konec podpory <./Maintenance/EndOfLife.md>
-
+./SettingUpAaps/SetupWizard.md
+./SettingUpAaps/YourAapsProfile.md
+./SettingUpAaps/ChangeAapsConfiguration.md
+- <./SettingUpAaps/ConfigBuilder.md>
+- <./SettingUpAaps/Preferences.md>
+./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-```{toctree}
-:caption: 9) Pomoc a řešení problémů
+### 5) Daily Life with AAPS
 
-Kde mohu získat pomoc? <./GettingHelp/WhereCanIGetHelp.md>
-Řešení problémů (začněte zde) <./GettingHelp/GeneralTroubleshooting.md>
-- Problémy související s Bluetooth <./GettingHelp/BluetoothTroubleshooting.md>
-- Řešení problémů s NSClientem <./GettingHelp/TroubleshootingNsClient.md>
-- Řešení problémů s Android Studiem <./GettingHelp/TroubleshootingAndroidStudio.md>
-- Sestavení v prohlížeči: řešení problémů <./GettingHelp/BrowserBuildTroubleshooting.md>
-- Přeinstalace AAPS s novým úložištěm klíčů <./GettingHelp/ReinstallAaps.md>
-- Zpřístupnění log souborů <./GettingHelp/AccessingLogFiles.md>
-Nejčastější otázky uživatelů APS <./UsefulLinks/FAQ.md>
+```{toctree}
+./DailyLifeWithAaps/AapsScreens.md
+./DailyLifeWithAaps/KeyAapsFeatures.md
+./DailyLifeWithAaps/CobCalculation.md
+./DailyLifeWithAaps/SensitivityDetectionAndCob.md
+./DailyLifeWithAaps/DynamicISF.md
+./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md
+./DailyLifeWithAaps/TempTargets.md
+./DailyLifeWithAaps/ExtendedCarbs.md
+./DailyLifeWithAaps/QuickWizards.md
+./DailyLifeWithAaps/Scenes.md
+./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/QuickLaunch.md
+./DailyLifeWithAaps/Widgets.md
+./DailyLifeWithAaps/Food.md
+./DailyLifeWithAaps/GlobalSearch.md
+./Maintenance/Reviewing.md
+./DailyLifeWithAaps/AapsForChildren.md
+./DailyLifeWithAaps/PumpsAndCannulas.md
+./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
+### 6) Remote AAPS features
+
 ```{toctree}
-:caption: 10) Pokročilé možnosti AAPS
-
-Plně uzavřená smyčka <./AdvancedOptions/FullClosedLoop.md>
-Ladění profilu AAPS <./GettingHelp/ProfileTuning.md>
-Autotune <./AdvancedOptions/Autotune.md>
-Koncentrace inzulínu <./AdvancedOptions/InsulinConcentration.md>
-Vývojová větev <./AdvancedOptions/DevBranch.md>
-Sestavení v prohlížeči: cherry-pick commitu <./AdvancedOptions/BrowserBuildCherryPick.md>
-
+./RemoteFeatures/RemoteMonitoring.md
+./RemoteFeatures/FollowingOnly.md
+./RemoteFeatures/AndroidAuto.md
+./RemoteFeatures/RemoteControl.md
+./RemoteFeatures/AapsClient.md
+./RemoteFeatures/ClientMasterControl.md
+./RemoteFeatures/SMSCommands.md
 ```
+
+### 7) Wear OS Smartwatches
+
 ```{toctree}
-:caption: 11) Jak podpořit AAPS
-
-Jak pomoci s AAPS <./SupportingAaps/HowCanIHelp.md>
-Jak upravovat dokumentaci <./SupportingAaps/HowToEditTheDocs.md>
-Jak překládat texty pro aplikaci AAPS nebo dokumentaci <./SupportingAaps/Translations.md>
-Stav překladu textů pro aplikaci a dokumentaci <./SupportingAaps/StateOfTranslations.md>
-Open Humans Uploader <./SupportingAaps/OpenHumans.md>
-
+./WearOS/BuildingAapsWearOS.md
+./WearOS/WearOsSmartwatch.md
+./RemoteFeatures/RemoteControlWearOS.md
+./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md
+./ExchangeSiteCustomWatchfaces/index.md
 ```
-```{toctree}
-:caption: 12) Zdroje
 
-Slovníček <./UsefulLinks/Glossary.md>
-Užitečné informace k prostudování, než začnete <./UsefulLinks/BackgroundReading.md>
-Pro lékaře – obecný úvod a průvodce k AAPS <./UsefulLinks/ClinicianGuideToAaps.md>
+### 8) Maintenance of AAPS
+
+```{toctree}
+./Maintenance/ExportImportSettings.md
+./Maintenance/ReleaseNotes.md
+./Maintenance/V4Changes.md
+./Maintenance/UpdateToNewVersion.md
+- <./Maintenance/UpdateBrowserBuild.md>
+- <./Maintenance/UpdateComputerBuild.md>
+./Maintenance/EndOfLife.md
+```
+
+### 9) Help & Troubleshooting
+
+```{toctree}
+./GettingHelp/WhereCanIGetHelp.md
+./GettingHelp/GeneralTroubleshooting.md
+- <./GettingHelp/BluetoothTroubleshooting.md>
+- <./GettingHelp/TroubleshootingNsClient.md>
+- <./GettingHelp/TroubleshootingAndroidStudio.md>
+- <./GettingHelp/BrowserBuildTroubleshooting.md>
+- <./GettingHelp/ReinstallAaps.md>
+- <./GettingHelp/AccessingLogFiles.md>
+./UsefulLinks/FAQ.md
+```
+
+### 10) Advanced AAPS options
+
+```{toctree}
+./AdvancedOptions/FullClosedLoop.md
+./GettingHelp/ProfileTuning.md
+./AdvancedOptions/Autotune.md
+./AdvancedOptions/InsulinConcentration.md
+./AdvancedOptions/DevBranch.md
+./AdvancedOptions/BrowserBuildCherryPick.md
+```
+
+### 11) How to support AAPS
+
+```{toctree}
+./SupportingAaps/HowCanIHelp.md
+./SupportingAaps/HowToEditTheDocs.md
+./SupportingAaps/Translations.md
+./SupportingAaps/StateOfTranslations.md
+./SupportingAaps/OpenHumans.md
+```
+
+### 12) Resources
+
+```{toctree}
+./UsefulLinks/Glossary.md
+./UsefulLinks/BackgroundReading.md
+./UsefulLinks/ClinicianGuideToAaps.md
 ```
