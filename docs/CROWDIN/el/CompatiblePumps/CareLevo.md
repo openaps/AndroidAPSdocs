@@ -76,7 +76,7 @@
 
 ### Γέμισμα του Patch με ινσουλίνη
 
-Γεμίστε το Patch με 50 έως 300 U, ανάλογα με το πόσο καιρό θα το φορέσετε. Πατήστε **Οδηγός ινσουλίνης** αν χρειάζεστε τις οδηγίες γεμίσματος. Μετά πατήστε την ποσότητα πλήρωσης και επιλέξτε την ποσότητα που γεμίσατε. Το **AAPS** τη χρησιμοποιεί για να δείχνει την ινσουλίνη που απομένει.
+Γεμίστε το Patch με 50 έως 300 U, ανάλογα με το πόσο καιρό θα το φορέσετε. Πατήστε **Οδηγός ινσουλίνης** αν χρειάζεστε τις οδηγίες γεμίσματος. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
 
 ### Σύνδεση του Patch
 
