@@ -29,7 +29,8 @@
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                       | 已測試至 Quail 4                             | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                       | 已測試至 Quail 4                             | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                       | 已測試至 Quail 4                             | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2（2026.2.2）                       | 最新版本                                     | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2（2026.2.2）                       | Rabbit 2（2026.2.2）                       | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2（2026.2.2）                       | 最新版本                                     | 9.9    | 21  |
 
 "首選版本"已打包與適當的JVM版本。首選版本也是你可以用來建立**AAPS**的最小版本。你**無法**在比"首選"版本更舊的版本上建立。如果使用不同的版本，你可能會遇到與JVM版本相關的問題。請參閱 [Android Studio 問題排除](#troubleshooting_androidstudio-uncommitted-changes) 頁面以協助解決這些問題。如果你當前的 Android Studio 版本未在表格中列出，你必須先更新它。
 
