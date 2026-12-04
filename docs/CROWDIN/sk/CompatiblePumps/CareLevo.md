@@ -76,7 +76,7 @@ Potvrďte inzulín, ktorý používate. Náplasťová pumpa potrebuje rýchlo p�
 
 ### Naplnenie náplasťovej pumpy inzulínom
 
-Náplasťovú pumpu naplňte 50 až 300 U podľa toho, ako dlho ju budete nosiť. Ak potrebujete návod na plnenie, stlačte **Sprievodca inzulínom**. Potom ťuknite na naplnené množstvo a vyberte množstvo, ktoré ste naplnili. **AAPS** ho používa na zobrazenie zostávajúceho inzulínu.
+Náplasťovú pumpu naplňte 50 až 300 U podľa toho, ako dlho ju budete nosiť. Ak potrebujete návod na plnenie, stlačte **Sprievodca inzulínom**. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
 
 ### Pripojenie náplasťovej pumpy
 
