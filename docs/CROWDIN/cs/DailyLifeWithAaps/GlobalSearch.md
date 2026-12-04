@@ -38,7 +38,7 @@ Díky tomu vás návod nebo příspěvek na fóru napsaný anglicky stále doved
 
 Výsledky jsou seskupené do těchto kategorií:
 
-- **Pluginy** – všechny pluginy viditelné ve vašem sestavení (stejné, jaké jsou uvedené v [Konfiguraci](../SettingUpAaps/ConfigBuilder.md)). Každý řádek pluginu má svůj **přepínač zapnutí**, takže plugin můžete zapnout nebo vypnout přímo z výsledků – klepnutím na řádek vypnutého (přepínatelného) pluginu ho zapnete.
+- **Pluginy** – všechny pluginy viditelné ve vašem sestavení (stejné, jaké jsou uvedené v [Konfiguraci](../SettingUpAaps/ConfigBuilder.md)). Každý řádek pluginu má svůj **přepínač zapnutí**, takže plugin můžete zapnout nebo vypnout přímo z výsledků – klepnutím na řádek vypnutého (přepínatelného) pluginu ho zapnete. If your settings are [protected](#Preferences-settings-protection), switching a plugin asks for your settings password.
 - **Dialogy** – obrazovky ošetření/akcí a správy (Bolusová kalkulačka, Inzulín, Prodloužený bolus, Kalibrace, Dočasný cíl, Profil, …). Obrazovky, které se vašeho sestavení netýkají, jsou vynechány (například *Párovat s hlavním zařízením* na hlavním zařízení, *Autorizovaní klienti* na klientovi).
 - **Kategorie předvoleb** – **obrazovky** a podobrazovky nastavení, vestavěné (Obecné, Vzhled, Ochrana, Výstrahy, Údržba, …) i z pluginů, a také malé skupiny nastavení dostupné z dialogů (tlačítka plnění, kroky tlačítek Inzulín/Sacharidy, meze stavových kontrolek, nastavení kalkulačky, …).
 - **Předvolby** – každé **jednotlivé nastavení**, které má název. Ty jsou filtrované podle vašeho sestavení/režimu, takže vidíte jen nastavení, která opravdu platí (APS / NSClient / ovládání pumpy).
