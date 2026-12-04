@@ -511,7 +511,7 @@ Ekran pompy DASH pokazuje poziom tak:
 
 Dodatkowa uwaga:
   * **SMS** – W odpowiedziach SMS zwraca wartość albo 50+U, gdy jest ponad 50 jednostek.
-  * **Nightscout** – Wysyła do Nightscout wartość 50, gdy jest ponad 50 jednostek (wersja 14.07 i starsze). Nowsze wersje zgłaszają wartość 50+, gdy jest ponad 50 jednostek.
+  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
 
 (omnipod-dash-troubleshooting)=
 
