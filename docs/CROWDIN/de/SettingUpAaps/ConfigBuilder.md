@@ -14,7 +14,12 @@ Tippe in **AAPS** v4 **oben links** auf dem Startbildschirm auf das **Menü** (�
 
 ![The top-left menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
 
-Die Module sind nach **Kategorien** gruppiert, zum Beispiel _Glättung_, _Kalibrierung_, _Erkennung der Insulinempfindlichkeit_, _APS_, _Kommunikation_ und _Allgemeines_. Jede Zeile zeigt den Namen der Kategorie und das **gerade aktive** Modul (z. B. _APS → OpenAPS SMB_). Tippe auf eine Zeile, um eine Kategorie zu öffnen.
+Die Module sind nach **Kategorien** gruppiert, zum Beispiel _Glättung_, _Kalibrierung_, _Erkennung der Insulinempfindlichkeit_, _APS_, _Kommunikation_ und _Allgemeines_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![The Configuration screen, listing plugin categories](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Einträge **ohne** das Symbol werden **pro Gerät** festgelegt. Das wichtigste B
 
 Jeder Modul-Bildschirm lässt sich auf einem dieser Wege öffnen (die Reiter und das Augen-Kästchen aus **AAPS** v3 gibt es nicht mehr, siehe [Änderungen mit AAPS Version 4](#v4-changes)):
 
-- **Konfiguration** → die Kategorie des Moduls → **Plugin öffnen**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - das Fenster **Verwalten** in der unteren Navigationsleiste, für die Bildschirme, die Du am häufigsten nutzt (Profil, Insulineinstellungen, Pumpe, Automatisierung, Lebensmittel …),
 - ein [Schnellstart](../DailyLifeWithAaps/QuickLaunch.md)-Knopf, den Du selbst hinzufügst,
 - das **Suchfeld** auf dem Startbildschirm.
