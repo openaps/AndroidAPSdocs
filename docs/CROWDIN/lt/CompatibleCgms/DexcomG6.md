@@ -65,7 +65,8 @@ Dexcom G6 ir ONE programėlių rodmenys yra [patikimas glikemijos duomenų šalt
 
 Palyginti su BYODA ar xDrip, Pranešimų skaitytuvas turi apribojimų:
 
-- **Nėra tendencijos rodyklės** ir **nėra trūkstamų duomenų užpildymo (backfill)**: rodmenys, praleisti, kai telefonas buvo išjungtas arba už ryšio ribų, prarandami.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Kiekvienam rodmeniui priskiriamas pranešimo atsiradimo laikas, o ne tikslus jutiklio rodmens laikas.
 - Skaitomos tik reikšmės nuo 40 iki 405 mg/dL (nuo 2,2 iki 22,5 mmol/l). „LOW“ ir „HIGH“ neskaitomi.
 
