@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-31 באוקטובר 2026: גרסה 4.0.0 יצאה. עיינו ב[הערות הגרסה](#latestrelease) כדי לראות מה חדש, ופעלו לפי ההוראות ב[מדריך העדכון](./Maintenance/UpdateToNewVersion.md) כדי לעדכן.
+30 November 2026: Version 4.0.1 is out. עיינו ב[הערות הגרסה](#latestrelease) כדי לראות מה חדש, ופעלו לפי ההוראות ב[מדריך העדכון](./Maintenance/UpdateToNewVersion.md) כדי לעדכן.
 
 ```
 
@@ -69,154 +69,155 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 
 ## תוכן העניינים של תיעוד AAPS
 
+### Using this documentation
+
 ```{toctree}
-:caption: שימוש בתיעוד זה
 :titlesonly:
 
-שינוי השפה והגרסה <./NavigateDoc/ChangeLanguageVersion.md>
-חיפוש בתיעוד <./NavigateDoc/SearchDoc.md>
-עדכוני התיעוד <./Maintenance/DocumentationUpdate.md>
-```
-```{toctree}
-:caption: 1) תחילת העבודה
-
-מבוא ל-APS ול-AAPS <./Getting-Started/Introduction.md>
-מתכוננים להתחיל עם AAPS <./Getting-Started/PreparingForAaps.md>
-סקירת רכיבים <./Getting-Started/ComponentOverview.md>
-- משאבות תואמות <./Getting-Started/CompatiblePumps.md>
-- מערכות CGM תואמות <./Getting-Started/CompatiblesCgms.md>
-- טלפונים  <./Getting-Started/Phones.md>
-- שעונים חכמים ו־AAPS  <./Getting-Started/Watches.md>
+./NavigateDoc/ChangeLanguageVersion.md
+./NavigateDoc/SearchDoc.md
+./Maintenance/DocumentationUpdate.md
 ```
 
-```{toctree}
-:caption: 2) בניית האפליקציה
+### 1) Getting started
 
-חשבון Google ייעודי ל-AAPS (לא חובה) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-בניית AAPS <./SettingUpAaps/BuildingAaps.md>
-- בנייה בדפדפן <./SettingUpAaps/BrowserBuild.md>
-- בנייה ב-Android Studio <./SettingUpAaps/ComputerBuild.md>
-- הוראות בנייה משורת הפקודה <./SettingUpAaps/CLIBuild.md>
-העברה והתקנה של AAPS בטלפון החכם <./SettingUpAaps/TransferringAndInstallingAaps.md>
-```
 ```{toctree}
-:caption: 3) הגדרת שרת הדיווח
-
-הגדרת שרת הדיווח <./SettingUpAaps/SettingUpTheReportingServer.md>
-- Nightscout <./SettingUpAaps/Nightscout.md>
-- Tidepool <./SettingUpAaps/Tidepool.md>
-```
-```{toctree}
-:caption: 4) הגדרת AAPS
-
-אשף ההתקנה של AAPS <./SettingUpAaps/SetupWizard.md>
-פרופיל AAPS שלכם <./SettingUpAaps/YourAapsProfile.md>
-ביצוע שינויים בתצורת AAPS שלכם <./SettingUpAaps/ChangeAapsConfiguration.md>
-- הגדרות תצורה (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- הגדרות <./SettingUpAaps/Preferences.md>
-השלמת המשימות <./SettingUpAaps/CompletingTheObjectives.md>
+./Getting-Started/Introduction.md
+./Getting-Started/PreparingForAaps.md
+./Getting-Started/ComponentOverview.md
+- <./Getting-Started/CompatiblePumps.md>
+- <./Getting-Started/CompatiblesCgms.md>
+- <./Getting-Started/Phones.md>
+- <./Getting-Started/Watches.md>
 ```
 
+### 2) Build the app
+
 ```{toctree}
-:caption: 5) חיי היומיום עם AAPS
-
-מסכי AAPS <./DailyLifeWithAaps/AapsScreens.md>
-תכונות מרכזיות של AAPS <./DailyLifeWithAaps/KeyAapsFeatures.md>
-חישוב פחמימות פעילות (COB) <./DailyLifeWithAaps/CobCalculation.md>
-זיהוי רגישות <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-ISF דינמי (DynISF) <./DailyLifeWithAaps/DynamicISF.md>
-החלפת פרופיל ואחוז הפרופיל <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-יעדים זמניים <./DailyLifeWithAaps/TempTargets.md>
-פחמימות ממושכות <./DailyLifeWithAaps/ExtendedCarbs.md>
-אשף מהיר (בולוס בלחיצה אחת) <./DailyLifeWithAaps/QuickWizards.md>
-תרחישים (הגדרות מוכנות למצבים) <./DailyLifeWithAaps/Scenes.md>
-אוטומציה <./DailyLifeWithAaps/Automations.md>
-הפעלה מהירה (סרגל הפעולות המהירות במסך הראשי) <./DailyLifeWithAaps/QuickLaunch.md>
-ווידג'טים למסך הבית <./DailyLifeWithAaps/Widgets.md>
-מזון (מסד נתוני המזון שלכם) <./DailyLifeWithAaps/Food.md>
-חיפוש כללי <./DailyLifeWithAaps/GlobalSearch.md>
-סקירת הנתונים שלכם <./Maintenance/Reviewing.md>
-AAPS לילדים <./DailyLifeWithAaps/AapsForChildren.md>
-משאבות וצינוריות <./DailyLifeWithAaps/PumpsAndCannulas.md>
-שינוי אזור זמן ושעון קיץ <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
-
+./UsefulLinks/DedicatedGoogleAccountForAaps.md
+./SettingUpAaps/BuildingAaps.md
+- <./SettingUpAaps/BrowserBuild.md>
+- <./SettingUpAaps/ComputerBuild.md>
+- <./SettingUpAaps/CLIBuild.md>
+./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
+### 3) Setting up the reporting server
+
 ```{toctree}
-:caption: 6) תכונות AAPS מרחוק
-
-ניטור מרחוק <./RemoteFeatures/RemoteMonitoring.md>
-מעקב אחר AAPS (ללא התערבות במערכת AAPS) <./RemoteFeatures/FollowingOnly.md>
-Android Auto <./RemoteFeatures/AndroidAuto.md>
-שליטה מרחוק ב-AAPS <./RemoteFeatures/RemoteControl.md>
-האפליקציה AAPSClient <./RemoteFeatures/AapsClient.md>
-שליטה בין מכשיר ראשי ↔ מכשיר לקוח (שליטה מרחוק חתומה) <./RemoteFeatures/ClientMasterControl.md>
-פקודות SMS <./RemoteFeatures/SMSCommands.md>
-
-```
-```{toctree}
-:caption: 7) שעונים חכמים עם Wear OS
-
-בניית אפליקציית Wear של AAPS <./WearOS/BuildingAapsWearOS.md>
-הגדרת AAPS בשעון Wear OS <./WearOS/WearOsSmartwatch.md>
-תפעול AAPS בעזרת שעון Wear OS <./RemoteFeatures/RemoteControlWearOS.md>
-מסמך עזר לפני שעון מותאמים אישית <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-אתר לשיתוף פני שעון מותאמים אישית <./ExchangeSiteCustomWatchfaces/index.md>
-
+./SettingUpAaps/SettingUpTheReportingServer.md
+- <./SettingUpAaps/Nightscout.md>
+- <./SettingUpAaps/Tidepool.md>
 ```
 
+### 4) Configure AAPS
+
 ```{toctree}
-:caption: 8) תחזוקת AAPS
-
-יצירה ושחזור של גיבויים <./Maintenance/ExportImportSettings.md>
-הערות גרסה <./Maintenance/ReleaseNotes.md>
-מה השתנה ב-AAPS v4 <./Maintenance/V4Changes.md>
-עדכון לגרסה חדשה או לענף חדש <./Maintenance/UpdateToNewVersion.md>
-- עדכון בדפדפן (fork) <./Maintenance/UpdateBrowserBuild.md>
-- עדכון באמצעות Android Studio <./Maintenance/UpdateComputerBuild.md>
-סוף התמיכה <./Maintenance/EndOfLife.md>
-
+./SettingUpAaps/SetupWizard.md
+./SettingUpAaps/YourAapsProfile.md
+./SettingUpAaps/ChangeAapsConfiguration.md
+- <./SettingUpAaps/ConfigBuilder.md>
+- <./SettingUpAaps/Preferences.md>
+./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-```{toctree}
-:caption: 9) עזרה ופתרון תקלות
+### 5) Daily Life with AAPS
 
-איפה אפשר לקבל עזרה? <./GettingHelp/WhereCanIGetHelp.md>
-פתרון תקלות <./GettingHelp/GeneralTroubleshooting.md>
-- בעיות הקשורות ל־Bluetooth <./GettingHelp/BluetoothTroubleshooting.md>
-- פתרון תקלות ב-NSClient <./GettingHelp/TroubleshootingNsClient.md>
-- פתרון תקלות ב-Android Studio <./GettingHelp/TroubleshootingAndroidStudio.md>
-- בנייה בדפדפן: פתרון תקלות <./GettingHelp/BrowserBuildTroubleshooting.md>
-- התקנה מחדש של AAPS עם keystore חדש <./GettingHelp/ReinstallAaps.md>
-- גישה לקובצי היומן <./GettingHelp/AccessingLogFiles.md>
-שאלות נפוצות של לופרים <./UsefulLinks/FAQ.md>
+```{toctree}
+./DailyLifeWithAaps/AapsScreens.md
+./DailyLifeWithAaps/KeyAapsFeatures.md
+./DailyLifeWithAaps/CobCalculation.md
+./DailyLifeWithAaps/SensitivityDetectionAndCob.md
+./DailyLifeWithAaps/DynamicISF.md
+./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md
+./DailyLifeWithAaps/TempTargets.md
+./DailyLifeWithAaps/ExtendedCarbs.md
+./DailyLifeWithAaps/QuickWizards.md
+./DailyLifeWithAaps/Scenes.md
+./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/QuickLaunch.md
+./DailyLifeWithAaps/Widgets.md
+./DailyLifeWithAaps/Food.md
+./DailyLifeWithAaps/GlobalSearch.md
+./Maintenance/Reviewing.md
+./DailyLifeWithAaps/AapsForChildren.md
+./DailyLifeWithAaps/PumpsAndCannulas.md
+./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
+### 6) Remote AAPS features
+
 ```{toctree}
-:caption: 10) אפשרויות AAPS מתקדמות
-
-לולאה סגורה מלאה <./AdvancedOptions/FullClosedLoop.md>
-כוונון הפרופיל של AAPS <./GettingHelp/ProfileTuning.md>
-שימוש בתוסף Autotune <./AdvancedOptions/Autotune.md>
-ריכוז האינסולין <./AdvancedOptions/InsulinConcentration.md>
-ענף הפיתוח <./AdvancedOptions/DevBranch.md>
-בנייה בדפדפן: cherry-pick של קומיט <./AdvancedOptions/BrowserBuildCherryPick.md>
-
+./RemoteFeatures/RemoteMonitoring.md
+./RemoteFeatures/FollowingOnly.md
+./RemoteFeatures/AndroidAuto.md
+./RemoteFeatures/RemoteControl.md
+./RemoteFeatures/AapsClient.md
+./RemoteFeatures/ClientMasterControl.md
+./RemoteFeatures/SMSCommands.md
 ```
+
+### 7) Wear OS Smartwatches
+
 ```{toctree}
-:caption: 11) איך לתמוך ב־AAPS
-
-איך לעזור ל-AAPS <./SupportingAaps/HowCanIHelp.md>
-כיצד לערוך את התיעוד <./SupportingAaps/HowToEditTheDocs.md>
-כיצד לתרגם מחרוזות לאפליקציית AAPS או לתיעוד <./SupportingAaps/Translations.md>
-סטטוס תרגום האפליקציה והתיעוד <./SupportingAaps/StateOfTranslations.md>
-Open Humans Uploader (העלאת נתונים ל-Open Humans) <./SupportingAaps/OpenHumans.md>
-
+./WearOS/BuildingAapsWearOS.md
+./WearOS/WearOsSmartwatch.md
+./RemoteFeatures/RemoteControlWearOS.md
+./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md
+./ExchangeSiteCustomWatchfaces/index.md
 ```
-```{toctree}
-:caption: 12) מקורות מידע
 
-מילון מונחים <./UsefulLinks/Glossary.md>
-חומרים שימושיים לקריאה לפני שמתחילים <./UsefulLinks/BackgroundReading.md>
-לצוותים רפואיים – מבוא כללי ומדריך ל־AAPS <./UsefulLinks/ClinicianGuideToAaps.md>
+### 8) Maintenance of AAPS
+
+```{toctree}
+./Maintenance/ExportImportSettings.md
+./Maintenance/ReleaseNotes.md
+./Maintenance/V4Changes.md
+./Maintenance/UpdateToNewVersion.md
+- <./Maintenance/UpdateBrowserBuild.md>
+- <./Maintenance/UpdateComputerBuild.md>
+./Maintenance/EndOfLife.md
+```
+
+### 9) Help & Troubleshooting
+
+```{toctree}
+./GettingHelp/WhereCanIGetHelp.md
+./GettingHelp/GeneralTroubleshooting.md
+- <./GettingHelp/BluetoothTroubleshooting.md>
+- <./GettingHelp/TroubleshootingNsClient.md>
+- <./GettingHelp/TroubleshootingAndroidStudio.md>
+- <./GettingHelp/BrowserBuildTroubleshooting.md>
+- <./GettingHelp/ReinstallAaps.md>
+- <./GettingHelp/AccessingLogFiles.md>
+./UsefulLinks/FAQ.md
+```
+
+### 10) Advanced AAPS options
+
+```{toctree}
+./AdvancedOptions/FullClosedLoop.md
+./GettingHelp/ProfileTuning.md
+./AdvancedOptions/Autotune.md
+./AdvancedOptions/InsulinConcentration.md
+./AdvancedOptions/DevBranch.md
+./AdvancedOptions/BrowserBuildCherryPick.md
+```
+
+### 11) How to support AAPS
+
+```{toctree}
+./SupportingAaps/HowCanIHelp.md
+./SupportingAaps/HowToEditTheDocs.md
+./SupportingAaps/Translations.md
+./SupportingAaps/StateOfTranslations.md
+./SupportingAaps/OpenHumans.md
+```
+
+### 12) Resources
+
+```{toctree}
+./UsefulLinks/Glossary.md
+./UsefulLinks/BackgroundReading.md
+./UsefulLinks/ClinicianGuideToAaps.md
 ```
