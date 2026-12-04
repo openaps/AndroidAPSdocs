@@ -29,7 +29,8 @@ AAPS 앱을 빌드하는 전통적인 방법입니다.
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                       | Quail 4까지 테스트됨                           | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                       | Quail 4까지 테스트됨                           | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                       | Quail 4까지 테스트됨                           | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                      | 최신                                       | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                      | Rabbit 2 (2026.2.2)                      | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                      | 최신                                       | 9.9    | 21  |
 
 "권장 버전"에는 알맞은 JVM 버전이 함께 들어 있습니다. 권장 버전은 **AAPS**를 빌드할 때 사용할 수 있는 최소 버전이기도 합니다. "권장" 버전보다 오래된 버전으로는 빌드할 수 **없습니다**. 다른 버전을 사용하면 JVM 버전과 관련된 문제가 생길 수 있습니다. 이 문제를 해결하려면 [Android Studio 문제 해결](#troubleshooting_androidstudio-uncommitted-changes) 페이지를 참조하십시오. 현재 Android Studio 버전이 표에 없으면 먼저 Android Studio를 업데이트해야 합니다.
 
