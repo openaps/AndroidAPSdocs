@@ -511,7 +511,7 @@ DASH 펌프 화면은 잔량을 다음과 같이 표시합니다:
 
 추가 참고:
   * **SMS** - SMS 응답에서 값을 반환하며, 50 U를 넘으면 50+U를 반환합니다.
-  * **Nightscout** - 50 U를 넘으면 Nightscout에 50 값을 업로드합니다 (14.07 버전 이하). 더 새로운 버전은 50 U를 넘으면 50+ 값을 보고합니다.
+  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
 
 (omnipod-dash-troubleshooting)=
 
