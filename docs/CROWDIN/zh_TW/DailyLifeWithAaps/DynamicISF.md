@@ -121,7 +121,7 @@ TDD 將使用以下數值的組合：
 
 ### DynamicISF 調整敏感度
 
-此設定（*「使用 DynamicISF 時調整敏感度計算」*）會取代 Autosens，並以過去 24 小時的 **TDD**／過去 7 天的 **TDD** 為依據，增加或減少基礎率，方式與標準 Autosens 相同。若選項中啟用根據敏感性調整目標，則此計算值也會用來調整目標值。與 Autosens 不同，此選項不調整**ISF**值。
+此設定（*「使用 DynamicISF 時調整敏感度計算」*）會取代 Autosens，並以過去 24 小時的 **TDD**／過去 7 天的 **TDD** 為依據，增加或減少基礎率，方式與標準 Autosens 相同。若選項中啟用根據敏感性調整目標，則此計算值也會用來調整目標值。與 Autosens 不同，此選項不調整**ISF**值。 If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## 啟用動態 ISF 時需考慮的事項
