@@ -29,7 +29,8 @@
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                       | 已测试至 Quail 4                             | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                       | 已测试至 Quail 4                             | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                       | 已测试至 Quail 4                             | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                      | 最新版本                                     | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                      | Rabbit 2 (2026.2.2)                      | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                      | 最新版本                                     | 9.9    | 21  |
 
 推荐版本是已内置适配的JVM版本。推荐版本同时也是构建**AAPS**的最低可用版本。若使用低于"推荐"的版本将**无法**完成构建。若选用其他版本，可能遭遇与JVM版本相关的兼容性问题。请参考[Android Studio问题排查指南](#troubleshooting_androidstudio-uncommitted-changes)解决。若您当前的Android Studio版本未在下表中列出，则需先升级至支持版本。
 
