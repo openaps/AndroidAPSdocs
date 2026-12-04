@@ -14,7 +14,12 @@
 
 ![Viršutinis kairysis meniu su punktu Konfigūracija](../images/v4/Configuration/configuration_menu.png)
 
-Įskiepiai sugrupuoti pagal **kategorijas**, pavyzdžiui, _Glodinimas_, _Kalibravimas_, _Jautrumo nustatymas_, _DKS_, _Ryšys_ ir _Bendrieji_. Kiekvienoje eilutėje rodomas kategorijos pavadinimas ir **šiuo metu aktyvus** įskiepis (pvz., _DKS → OpenAPS SMB_). Palieskite eilutę, kad atidarytumėte kategoriją.
+Įskiepiai sugrupuoti pagal **kategorijas**, pavyzdžiui, _Glodinimas_, _Kalibravimas_, _Jautrumo nustatymas_, _DKS_, _Ryšys_ ir _Bendrieji_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Konfigūracijos ekranas su įskiepių kategorijomis](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. Svarb
 
 Kiekvieną įskiepio ekraną galima atidaryti vienu iš šių būdų (**AAPS** v3 skirtukų ir akies žymimojo langelio nebėra, žr. [Kas pasikeitė AAPS v4](#v4-changes)):
 
-- **Konfigūracija** → įskiepio kategorija → **Atidaryti įskiepį**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - apatinės navigacijos meniu **Valdymas** – dažniausiai naudojamiems ekranams (Profilis, Insulino nustatymai, Pompa, Automatizacija, Maistas...),
 - [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) mygtukas, kurį pridedate patys,
 - **paieškos juosta** pagrindiniame ekrane.
